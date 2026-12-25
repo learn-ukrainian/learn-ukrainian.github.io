@@ -18,10 +18,11 @@ from scripts.a1_course.page import ACUTE, CYRILLIC, Fault, Page, plain
 
 APOSTROPHE = re.compile("[’ʼ]")  # the word table and VESUM write '
 WORD = re.compile("[А-Яа-яЄєІіЇїҐґЁё\u0301'-]+")
+WHOLE_WORD = re.compile("[А-Яа-яЄєІіЇїҐґЁё\u0301]+(?:['-][А-Яа-яЄєІіЇїҐґЁё\u0301]+)*")  # without a quotation mark at its end
 VOWEL = re.compile("[аеєиіїоуюя]", re.I)
 GAP = re.compile(r"\S*(?:_|\[blank\])\S*")  # a word with a gap is not a word yet
 FOREIGN = re.compile("[A-Za-zÀ-ž“”]+")  # Russian letters stay: a word with them is a fault
-COUNTED = re.compile(r"(?<![а-яіїєґ'])(?:два|дві|три|чотири)[\s-]+[а-яіїєґ]")  # a numeral can move the stress of its noun
+COUNTED = re.compile(r"(?<![а-яіїєґ])(?<![а-яіїєґ]')(?:два|дві|три|чотири)[\s-]+[а-яіїєґ]")  # a numeral can move the stress of its noun
 
 
 def phrases(page: Page) -> list[tuple[str, str]]:
@@ -50,15 +51,14 @@ def page_words(page: Page) -> dict[str, str]:
     return {w: p for w, p in places.items() if not any(sign != w and sign.startswith(w) for sign in signs)}
 
 
-def _counted(page: Page) -> list[str]:
-    """Phrases with a numeral, also in a completed exercise. Only the dictionaries can judge these."""
-    texts = [text for text, _ in [*phrases(page), *completed(page)]]
-    return [text for text in texts if COUNTED.search(plain(text))]
+def _shown(text: str) -> str:
+    """A text as the learner reads it: the exercises show **bold** without its marks. Each apostrophe is written '."""
+    return APOSTROPHE.sub("'", text.replace("**", ""))
 
 
 def digest(page: Page) -> str:
-    # Another key can make “дві се́стри” from the same words, so the completed phrase counts too.
-    texts = {text for text, _ in phrases(page)} | set(_counted(page))
+    # The options hold the same words for each key, but another key makes another sentence.
+    texts = {text for text, _ in [*phrases(page), *(done for done in completed(page) if len(done[0].split()) > 1)]}
     return hashlib.sha256("\n".join(sorted(texts)).encode()).hexdigest()
 
 
@@ -72,7 +72,7 @@ def phrase_stress(page: Page) -> dict[str, list]:
 
     # A gap breaks the phrase, so the words on its two sides are not read together.
     texts = [(GAP.sub(" | ", line.text), line.place) for line in page.lines] + completed(page)
-    pieces = {piece: place for text, place in reversed(texts) for piece in FOREIGN.split(text)}
+    pieces = {piece: place for text, place in reversed(texts) for piece in FOREIGN.split(_shown(text))}
     printed = {word.lower() for piece in pieces for word in words(piece) if ACUTE in word}
     faults, right, free = [], set(), set()
     for piece, place in reversed(pieces.items()):
@@ -80,7 +80,7 @@ def phrase_stress(page: Page) -> dict[str, list]:
         # word whose stress the phrase decides.
         marked = WORD.sub(lambda w: VOWEL.sub(lambda v: v[0] + ACUTE, w[0].replace(ACUTE, "")), piece)
         decided = {plain(marked[: fault["span"][0]]): fault for fault in check_sentence_stress(marked)}
-        found = list(WORD.finditer(piece))
+        found = list(WHOLE_WORD.finditer(piece))
         for match in found:
             word, fault = match[0], decided.get(plain(piece[: match.start()]))
             if fault is None:
@@ -250,7 +250,8 @@ def ukrainian_faults(page: Page, facts: dict[str, Any] | None, row: dict, table:
     if not facts or facts["sha256"] != digest(page):
         state = "is old: the Ukrainian changed after it" if facts else "is missing"
         return [Fault(page.lesson, "receipt", f"the dictionary receipt {state}; run the check with --receipts")]
-    if "phrases" not in facts and _counted(page):
+    texts = [text for text, _ in [*phrases(page), *completed(page)]]
+    if "phrases" not in facts and any(COUNTED.search(plain(_shown(text))) for text in texts):
         reason = "the dictionary receipt is older than the check of stress after a numeral; run the check with --receipts"
         return [Fault(page.lesson, "receipt", reason)]
     places, now = page_words(page), phrase_stress(page)

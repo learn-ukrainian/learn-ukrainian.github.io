@@ -148,6 +148,7 @@ def test_english_directions_glossary_labels_and_credits_are_not_lesson_headings(
         ("У ме́не кіт. У мене кіт. Мене́ зва́ти кіт.", None),
         ("Кіт у ___ мене́ зва́ти.", None),
         ("Ме́не зва́ти кіт. У ме́не кіт.", "the stress of “Ме́не” is wrong: мене́"),
+        ("Кіт і 'у ме́не' кіт.", None),
     ],
 )
 def test_the_command_refuses_a_stress_that_the_phrase_makes_wrong(
@@ -184,16 +185,46 @@ def fill_in(sentence: str, answer: str, options: list[str], heard: str) -> dict:
     return {"englishOnly": True, "items": [item]}
 
 
+@pytest.mark.parametrize("sentence", ["У ___ кіт.", "**У** ___ кіт."])  # the exercise shows bold without its marks
 @pytest.mark.parametrize(("key", "right"), [("ме́не", True), ("мене́", False)])
 def test_a_key_with_a_wrong_stress_is_refused_in_its_sentence(
-    key: str, right: bool, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    key: str, right: bool, sentence: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Defect: the key of an exercise makes “у мене́”; the recording says “у ме́не”, and nothing reads the whole sentence."""
-    part = fill_in("У ___ кіт.", key, ["мене́", "ме́не"], "У ме́не кіт.")
+    part = fill_in(sentence, key, ["мене́", "ме́не"], "У ме́не кіт.")
     part["items"] += PARTS["FillIn"]["items"]
     html = built_lesson({**PARTS, "FillIn": part}, letters=ALL_LETTERS)
     code, out = run(tmp_path, capsys, html, change=fact("мене", stress=["мене́"]))
     assert (code, "in “у мене” the stress of “мене́” is wrong: ме́не" in out) == (0 if right else 1, not right), out
+
+
+def test_a_receipt_does_not_excuse_the_next_key(tmp_path: Path) -> None:
+    """Defect: “ме́не” was right only in a phrase; the key of another exercise changes to it, and the old receipt passes."""
+    pages = []
+    for key in ("мене́", "ме́не"):
+        parts = fill_in("У ___ кіт.", "ме́не", ["мене́", "ме́не"], "У ме́не кіт.")
+        parts["items"] += fill_in("___ зва́ти кіт.", key, ["мене́", "ме́не"], "Мене зва́ти кіт.")["items"]
+        pages.append(page_at(tmp_path, 18, island("FillIn", parts)))
+    receipt = facts(pages[0].path) | ukrainian.phrase_stress(pages[0]) | {"sha256": ukrainian.digest(pages[0])}
+    assert ukrainian.phrase_stress(pages[0])["right"] == ["ме́не"]
+    assert ukrainian.phrase_stress(pages[1])["right"] == []
+    found = [str(fault) for fault in ukrainian.ukrainian_faults(pages[1], receipt, lesson(18), [])]
+    assert len(found) == 1 and "receipt is old" in found[0]
+
+
+@pytest.mark.parametrize(("sentence", "right"), [("Дві сім’ї́.", True), ("Дві сімʼї́.", True), ("Дві сі́м’ї.", False)])
+def test_every_apostrophe_is_a_letter_of_its_word(
+    sentence: str,
+    right: bool,
+    sentence_stress_db: object,  # noqa: F811
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """Defect: the right “дві сім’ї́” is refused, because the word is cut at the apostrophe of the page. ULIF: сім'ї́ is the
+    genitive singular, сі́м'ї the plural."""
+    monkeypatch.setattr("scripts.verification.stress._expected_numeral_noun_indices", lambda *_: {4})
+    faults = ukrainian.phrase_stress(page_at(tmp_path, 18, f"<p>{sentence}</p>"))["phrases"]
+    assert faults == ([] if right else [["Title", "in “дві сім'ї” the stress of “сі́м'ї” is wrong: сім'ї́"]])
 
 
 def test_another_key_after_a_numeral_needs_a_new_receipt(
