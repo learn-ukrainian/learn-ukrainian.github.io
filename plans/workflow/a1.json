@@ -147,12 +147,12 @@
         "kind": "a1_sound",
         "path": "plans/a1-course/lessons/{slug}/receipt.json",
         "section": "sound",
-        "required_fields": ["word", "said", "instead", "by", "away", "vowels"]
+        "required_fields": ["word", "said", "instead", "by", "away", "vowels", "stress"]
       }
     },
     {
       "id": "teacher_read",
-      "title": "Teacher reading by Gemini Neon (tutor text, finished page and tiled pictures, plan and standing decisions; does not judge recordings)",
+      "title": "Teacher reading by Gemini Neon in parts plus whole (tutor text, finished page and tiled pictures, plan and standing decisions; flags headings or English explanations that could be taken for a grammar term or mislead a beginner; does not judge recordings)",
       "required_for_publish": true,
       "required_since": "2026-12-25",
       "needs": ["sound"],
@@ -281,6 +281,10 @@
       "required_for_publish": true,
       "required_since": "2026-12-25",
       "needs": ["review_of_record"],
+      "applies_to": {
+        "lessons": [1, 2, 3, 4, 27, 56, 84, 108],
+        "when_open_question": true
+      },
       "redo": {
         "role": "owner",
         "invalidates": [
@@ -299,7 +303,8 @@
       "proof": {
         "kind": "owner_read",
         "path": "plans/teacher-reads/owner-reads/a1/{slug}.json",
-        "reject_agents": true
+        "reject_agents": true,
+        "allowed_identities": ["owner", "site-owner", "operator"]
       }
     },
     {
@@ -348,8 +353,9 @@
         "/a1/{slug}/"
       ],
       "proof": {
-        "kind": "file",
-        "path": "plans/teacher-reads/a1/{slug}.json"
+        "kind": "live_check",
+        "path": "plans/teacher-reads/live-checks/a1/{slug}.json",
+        "required_fields": ["page", "url", "checked_at", "fingerprint"]
       }
     }
   ],

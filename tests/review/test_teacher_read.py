@@ -109,6 +109,7 @@ def _write_a1_receipt(
                 "by": -3.2,
                 "away": 0.1,
                 "vowels": [[4, 293.0, 2475.0]],
+                "stress": [],
             }
         }
     }
@@ -294,6 +295,7 @@ def test_changed_a1_recording_does_not_invalidate_teacher_read(tmp_path: Path) -
     _write_workflow(tmp_path, "a1")
     dist = tmp_path / "site/dist"
     _write_a1_lesson(tmp_path, dist, number=1, audio_bytes=b"original-sound")
+    fp_before = tr.extract_page_content("a1/lesson-01", root=tmp_path, dist=dist).fingerprint
     _, faults = tr.record_reading(
         "a1/lesson-01",
         model="gemini-4-neon-high",
@@ -305,6 +307,10 @@ def test_changed_a1_recording_does_not_invalidate_teacher_read(tmp_path: Path) -
         dist=dist,
     )
     assert faults == []
+    # Rewrite the recording with different bytes; teacher reading must stay valid.
+    (dist / "audio/a1/lesson-01/pryvit.mp3").write_bytes(b"replaced-audio-bytes-after-swap")
+    fp_after = tr.extract_page_content("a1/lesson-01", root=tmp_path, dist=dist).fingerprint
+    assert fp_after == fp_before
     assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
 
 
@@ -333,6 +339,53 @@ def test_a1_index_ignores_open_count_growth_but_catches_prose_change(tmp_path: P
         lesson2_open=True,
     )
     assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+    # Editing actual learner prose on a1/index must invalidate the teacher reading.
+    _write_a1_index(
+        tmp_path,
+        dist,
+        open_line="Lessons 1 to 2 are open. The course is still being written, and the next lessons open as they are finished.",
+        unit_state="2 of 8 open",
+        example="Мене звати Олена.",
+        lesson2_open=True,
+    )
+    prose_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("learner text changed since teacher read" in f for f in prose_faults)
+
+
+def test_client_only_astro_island_prop_change_invalidates_fingerprint(tmp_path: Path) -> None:
+    """Defect class: editing quiz/exercise text inside a client:only astro-island on a page without data-say goes uncaught."""
+    _write_workflow(tmp_path, "a2")
+    dist = tmp_path / "site/dist"
+    page_file = dist / "a2/bridge/index.html"
+    page_file.parent.mkdir(parents=True, exist_ok=True)
+    props_v1 = json.dumps({"questions": [1, [[0, {"question": [0, "Де живе мама?"]}]]]})
+    props_v2 = json.dumps({"questions": [1, [[0, {"question": [0, "Де працює тато?"]}]]]})
+    page_file.write_text(
+        f"<!doctype html><html><body><main><h1>Міст</h1><astro-island props='{props_v1}'></astro-island></main></body></html>\n",
+        encoding="utf-8",
+    )
+    fp1 = tr.extract_page_content("a2/bridge", root=tmp_path, dist=dist).fingerprint
+    _, rfaults = tr.record_reading(
+        "a2/bridge",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        read_fingerprint=fp1,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        root=tmp_path,
+        dist=dist,
+    )
+    assert rfaults == []
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+    page_file.write_text(
+        f"<!doctype html><html><body><main><h1>Міст</h1><astro-island props='{props_v2}'></astro-island></main></body></html>\n",
+        encoding="utf-8",
+    )
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("learner text changed since teacher read" in f for f in faults)
 
 
 def test_waiting_list_allows_unchanged_precheck_page_and_blocks_edits(tmp_path: Path) -> None:
@@ -395,11 +448,26 @@ def test_waiting_list_is_strictly_shrink_only_against_git_base(tmp_path: Path) -
 
 
 def test_workflow_step_cannot_be_removed_without_owner_decision_link(tmp_path: Path) -> None:
-    """Defect class: a required step is quietly dropped from plans/workflow/<kind>.json without an owner decision."""
+    """Defect class: a required step is dropped, disabled, weakened, or its workflow file deleted without an owner decision."""
     _init_git_repo(tmp_path)
     _write_workflow(tmp_path, "a1")
     _git(tmp_path, "add", ".")
     _git(tmp_path, "commit", "-m", "base")
+
+    # Deleting plans/workflow/a1.json removes every step and MUST fail closed.
+    (tmp_path / "plans/workflow/a1.json").unlink()
+    del_faults = tr.check_workflows(root=tmp_path, base_ref="main")
+    assert any("workflow file was deleted without an owner_decision link" in f for f in del_faults)
+
+    # Weakening required_for_publish or changing proof contract without an owner_decision link MUST fail.
+    weakened = [
+        {"id": "plan", "title": "Plan", "required_for_publish": True, "needs": [], "proof": {"kind": "file"}},
+        {"id": "teacher_read", "title": "Teacher", "required_for_publish": False, "needs": ["plan"], "proof": {"kind": "other"}},
+    ]
+    _write_workflow(tmp_path, "a1", steps=weakened, removed=[])
+    weak_faults = tr.check_workflows(root=tmp_path, base_ref="main")
+    assert any("weakened 'required_for_publish'" in f for f in weak_faults)
+    assert any("changed 'proof' contract" in f for f in weak_faults)
 
     # Dropping teacher_read without an owner_decision link MUST fail.
     only_plan = [{"id": "plan", "title": "Plan", "required_for_publish": True, "needs": [], "proof": {"kind": "file"}}]
@@ -459,9 +527,69 @@ def test_open_must_and_unproved_decline_block_publication(tmp_path: Path) -> Non
                 "status": "declined",
                 "proof": "VESUM verify_words FOUND; ULIF attests modern Ukrainian norm",
             },
-        ]
+        ],
+        step_timestamps={
+            "teacher_read": "2026-12-25T10:00:00Z",
+            "teacher_repairs": "2026-12-25T10:30:00Z",
+            "teacher_reread": "2026-12-25T11:00:00Z",
+        },
     )
     assert clean == []
+
+
+def test_record_requires_matching_read_fingerprint_and_explicit_reread_for_repairs(tmp_path: Path) -> None:
+    """Defect class: record stamps unread edited text or credits a skipped second teacher reading after repairs."""
+    _write_workflow(tmp_path, "life")
+    _write_bio(tmp_path, "shevchenko", published=True, text="Перша версія.")
+    old_fp = tr.extract_page_content("bio/shevchenko", root=tmp_path).fingerprint
+    # Edit text after the first reading; recording with old_fp MUST fail closed without writing.
+    _write_bio(tmp_path, "shevchenko", published=True, text="Виправлена версія.")
+    with pytest.raises(ValueError, match="text changed after teacher reading"):
+        tr.record_reading(
+            "bio/shevchenko",
+            model=VALID_MODEL,
+            tutor_sha256=VALID_TUTOR_SHA,
+            read_fingerprint=old_fp,
+            date_str=VALID_DATE,
+            could_count=0,
+            must=[{"place": "p1", "issue": "typo", "status": "repaired"}],
+            root=tmp_path,
+        )
+    assert not tr.record_path("bio/shevchenko", tmp_path).exists()
+
+    # Recording a repaired MUST without an explicit step_timestamps.teacher_reread MUST fail validation.
+    new_fp = tr.extract_page_content("bio/shevchenko", root=tmp_path).fingerprint
+    _, missing_reread = tr.record_reading(
+        "bio/shevchenko",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        read_fingerprint=new_fp,
+        date_str=VALID_DATE,
+        recorded_at="2026-12-25T11:00:00Z",
+        could_count=0,
+        must=[{"place": "p1", "issue": "typo", "status": "repaired"}],
+        root=tmp_path,
+    )
+    assert any("teacher_reread" in f for f in missing_reread)
+
+    # With explicit ordered teacher_read -> teacher_repairs -> teacher_reread timestamps, it passes.
+    _, ok = tr.record_reading(
+        "bio/shevchenko",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        read_fingerprint=new_fp,
+        date_str=VALID_DATE,
+        step_timestamps={
+            "teacher_read": "2026-12-25T10:00:00Z",
+            "teacher_repairs": "2026-12-25T10:30:00Z",
+            "teacher_reread": "2026-12-25T11:00:00Z",
+        },
+        could_count=0,
+        must=[{"place": "p1", "issue": "typo", "status": "repaired"}],
+        root=tmp_path,
+    )
+    assert ok == []
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref=None) == ([], 1)
 
 
 def test_deterministic_a1_checks_catch_all_four_defect_classes(tmp_path: Path) -> None:
@@ -548,18 +676,42 @@ def test_open_conditions_blocks_14189_and_14527_patterns(tmp_path: Path) -> None
 
 
 def test_prepare_and_start_build_plan_packet_and_respect_limits(tmp_path: Path) -> None:
-    """Defect class: packet exceeds 8-file/8-MiB limits, leaks private tutor text, includes audio.tar, or mishandles HOLD."""
-    dist = tmp_path / "site/dist"
-    _write_a1_lesson(tmp_path, dist, number=1)
+    """Defect class: packet exceeds 8-file/8-MiB limits, leaks private tutor text into repo or brief, includes audio.tar, or mishandles HOLD."""
+    repo = tmp_path / "repo"
+    dist = repo / "site/dist"
+    _write_a1_lesson(repo, dist, number=1)
     tutor = tmp_path / "private-tutor.md"
     tutor.write_text("SECRET_TUTOR_DIRECTIVE_DO_NOT_INLINE\n", encoding="utf-8")
+
+    # Security: --out-dir inside the repository checkout MUST be refused before writing tutor.md.
+    inside_dir = repo / "plans/teacher-reads/pkt"
+    with pytest.raises(ValueError, match="lies inside the repository root"):
+        tr.prepare_reading(
+            "a1/lesson-01",
+            out_dir=inside_dir,
+            tutor_path=tutor,
+            root=repo,
+            dist=dist,
+            skip_screenshot=True,
+        )
+    assert not (inside_dir / "tutor.md").exists()
+    with pytest.raises(ValueError, match="lies inside the repository root"):
+        tr.prepare_section_readings(
+            "a1/lesson-01",
+            out_dir=inside_dir,
+            tutor_path=tutor,
+            root=repo,
+            dist=dist,
+            skip_screenshot=True,
+        )
+    assert not (inside_dir / "tutor.md").exists()
 
     out_dir = tmp_path / "packet"
     manifest = tr.prepare_reading(
         "a1/lesson-01",
         out_dir=out_dir,
         tutor_path=tutor,
-        root=tmp_path,
+        root=repo,
         dist=dist,
         skip_screenshot=True,
     )
@@ -574,6 +726,7 @@ def test_prepare_and_start_build_plan_packet_and_respect_limits(tmp_path: Path) 
     assert "plan.md" in brief
     assert "About the plan" in brief
     assert "Do not judge recordings" in brief
+    assert "taken for a grammar term or could mislead a beginner" in brief
 
     # Oversized single input (> 8 MiB) must be refused before launch.
     big = tmp_path / "too-big.bin"
@@ -601,7 +754,7 @@ def test_prepare_and_start_build_plan_packet_and_respect_limits(tmp_path: Path) 
             out_dir=tmp_path / "start-packet",
             tutor_path=tutor,
             starter_path=starter,
-            root=tmp_path,
+            root=repo,
             dist=dist,
             dry_run=True,
             order=True,
@@ -617,14 +770,24 @@ def test_prepare_and_start_build_plan_packet_and_respect_limits(tmp_path: Path) 
 
 
 def test_owner_read_record_required_and_rejects_agents(tmp_path: Path) -> None:
-    """Defect class: owner_read is missing, stale, or satisfied by an agent/bot identity instead of the owner."""
+    """Defect class: owner_read is missing, stale, or satisfied by an agent/bot/unknown identity instead of an allowlisted owner."""
     _write_workflow(
         tmp_path,
         "a1",
         steps=[
             {"id": "sound", "title": "Sound", "required_for_publish": True, "needs": [], "proof": {"kind": "a1_sound"}},
             {"id": "teacher_read", "title": "Teacher", "required_for_publish": True, "needs": ["sound"], "proof": {"kind": "teacher_read"}},
-            {"id": "owner_read", "title": "Owner", "required_for_publish": True, "needs": ["teacher_read"], "proof": {"kind": "owner_read", "reject_agents": True}},
+            {
+                "id": "owner_read",
+                "title": "Owner",
+                "required_for_publish": True,
+                "needs": ["teacher_read"],
+                "proof": {
+                    "kind": "owner_read",
+                    "reject_agents": True,
+                    "allowed_identities": ["owner", "site-owner", "operator"],
+                },
+            },
         ],
     )
     dist = tmp_path / "site/dist"
@@ -646,8 +809,23 @@ def test_owner_read_record_required_and_rejects_agents(tmp_path: Path) -> None:
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     assert any("missing owner_read record" in f for f in faults)
 
-    # Agent identities must never satisfy owner_read.
-    for fake_actor in ("claude-opus-5-6", "gpt-6.2-sol", "gemini-4-neon", "eggbot"):
+    # Non-allowlisted identities (agents, bots, CTO, council, unknown names) must NEVER satisfy owner_read.
+    for fake_actor in (
+        "claude-opus-5-6",
+        "gpt-6.2-sol",
+        "gpt-6",
+        "gpt-6.3",
+        "openai",
+        "kimi",
+        "fable",
+        "cto",
+        "council",
+        "claude5",
+        "codex2",
+        "gemini-4-neon",
+        "eggbot",
+        "unknown-person",
+    ):
         _, ofaults = tr.record_owner_read(
             "a1/lesson-01",
             approved_by=fake_actor,
@@ -656,9 +834,9 @@ def test_owner_read_record_required_and_rejects_agents(tmp_path: Path) -> None:
             root=tmp_path,
             dist=dist,
         )
-        assert any("agent/bot identity" in f for f in ofaults), fake_actor
+        assert any("not in the allowed owner identities" in f for f in ofaults), fake_actor
 
-    # Human owner approval at the exact fingerprint and after teacher_read passes.
+    # Allowlisted owner approval at the exact fingerprint and after teacher_read passes.
     _, ok_faults = tr.record_owner_read(
         "a1/lesson-01",
         approved_by="site-owner",
@@ -669,6 +847,77 @@ def test_owner_read_record_required_and_rejects_agents(tmp_path: Path) -> None:
     )
     assert ok_faults == []
     assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+    # A PR cannot self-widen allowed_identities in plans/workflow/a1.json against base_ref.
+    _init_git_repo(tmp_path)
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "base")
+    widened_wf = json.loads((tmp_path / "plans/workflow/a1.json").read_text(encoding="utf-8"))
+    widened_wf["steps"][2]["proof"]["allowed_identities"].append("gpt-6")
+    (tmp_path / "plans/workflow/a1.json").write_text(json.dumps(widened_wf, indent=2) + "\n", encoding="utf-8")
+    tr.record_owner_read(
+        "a1/lesson-01",
+        approved_by="gpt-6",
+        recorded_at="2026-12-25T12:00:00Z",
+        source="#14576",
+        allowed_identities=frozenset({"gpt-6"}),
+        root=tmp_path,
+        dist=dist,
+    )
+    widen_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert any("changed 'proof' contract" in f for f in widen_faults)
+    assert any("not in the allowed owner identities" in f for f in widen_faults)
+
+
+def test_owner_read_applies_only_to_documented_a1_lessons_and_open_questions(tmp_path: Path) -> None:
+    """Defect class: CI blocks A1 lesson 5 (not on owner list, no open question) or fails to demand owner_read on lesson 1 / open-question lessons."""
+    _write_workflow(
+        tmp_path,
+        "a1",
+        steps=[
+            {"id": "sound", "title": "Sound", "required_for_publish": True, "needs": [], "proof": {"kind": "a1_sound"}},
+            {"id": "teacher_read", "title": "Teacher", "required_for_publish": True, "needs": ["sound"], "proof": {"kind": "teacher_read"}},
+            {
+                "id": "owner_read",
+                "title": "Owner",
+                "required_for_publish": True,
+                "needs": ["teacher_read"],
+                "applies_to": {"lessons": [1, 2, 3, 4, 27, 56, 84, 108], "when_open_question": True},
+                "proof": {"kind": "owner_read", "reject_agents": True, "allowed_identities": ["owner", "site-owner", "operator"]},
+            },
+        ],
+    )
+    dist = tmp_path / "site/dist"
+    _write_a1_lesson(tmp_path, dist, number=5)
+    tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        recorded_at="2026-12-25T11:00:00Z",
+        could_count=0,
+        must=[],
+        root=tmp_path,
+        dist=dist,
+    )
+    # Lesson 5 without open questions publishes cleanly without owner_read.
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+    # Lesson 5 WITH an open question for the owner requires owner_read.
+    tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        recorded_at="2026-12-25T11:00:00Z",
+        owner_question=True,
+        could_count=0,
+        must=[],
+        root=tmp_path,
+        dist=dist,
+    )
+    q_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("missing owner_read record" in f for f in q_faults)
 
 
 def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) -> None:
@@ -712,6 +961,7 @@ def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) 
                 "by": -1.0,
                 "away": 0.0,
                 "vowels": [],
+                "stress": [],
                 "listened": True,
             }
         },
@@ -732,11 +982,31 @@ def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) 
                 "by": -3.2,
                 "away": 0.1,
                 "vowels": [],
+                "stress": [],
             }
         },
     )
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     assert any("'instead' must be a string" in f for f in faults)
+
+    # Missing 'stress' list fails closed (per #14579).
+    _write_a1_receipt(
+        tmp_path,
+        number=1,
+        sound={
+            "/audio/a1/lesson-01/pryvit.mp3": {
+                "text": "Приві́т!",
+                "word": "привіт",
+                "said": "привіт",
+                "instead": "привід",
+                "by": -3.2,
+                "away": 0.1,
+                "vowels": [],
+            }
+        },
+    )
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("old receipt does not count" in f for f in faults)
 
     # A model given only a transcript never counts as a listener.
     _write_a1_receipt(
@@ -751,6 +1021,7 @@ def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) 
                 "by": -3.2,
                 "away": 0.1,
                 "vowels": [],
+                "stress": [],
                 "listened": True,
                 "listener_mode": "transcript",
             }
@@ -772,6 +1043,7 @@ def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) 
                 "by": -3.2,
                 "away": 0.1,
                 "vowels": [],
+                "stress": [],
             }
         },
     )
@@ -831,7 +1103,8 @@ def test_step_ordering_refuses_step_done_before_earlier_needed_step(tmp_path: Pa
 
 def test_prepare_page_txt_includes_all_paginated_exercise_items(tmp_path: Path) -> None:
     """Defect class: page.txt given to the teacher shows only item 1 of a paginated exercise and hides later items."""
-    dist = tmp_path / "site/dist"
+    repo = tmp_path / "repo"
+    dist = repo / "site/dist"
     cs_props = json.dumps(
         {
             "instruction": [0, "Listen and count the syllables."],
@@ -852,12 +1125,12 @@ def test_prepare_page_txt_includes_all_paginated_exercise_items(tmp_path: Path) 
       <astro-island opts='{{"name":"CountSyllables"}}' props='{cs_props}'><p>Only item 1 rendered in SSR: кіт</p></astro-island>
     </section>
     """
-    _write_a1_lesson(tmp_path, dist, number=1, extra_main=extra)
+    _write_a1_lesson(repo, dist, number=1, extra_main=extra)
     tutor = tmp_path / "tutor.md"
     tutor.write_text("Tutor text\n", encoding="utf-8")
     out_dir = tmp_path / "pkt"
     tr.prepare_reading(
-        "a1/lesson-01", out_dir=out_dir, tutor_path=tutor, root=tmp_path, dist=dist, skip_screenshot=True
+        "a1/lesson-01", out_dir=out_dir, tutor_path=tutor, root=repo, dist=dist, skip_screenshot=True
     )
     page_txt = (out_dir / "page.txt").read_text(encoding="utf-8")
     assert "Instruction: Listen and count the syllables." in page_txt
@@ -893,9 +1166,10 @@ def test_section_readings_groups_h2s_maps_tiles_and_keeps_full_context(tmp_path:
     assert [p.name for p in parts[3]["tiles"]] == ["page-3.png"]
 
     # prepare_section_readings writes per-part briefs + whole brief with tutor/page/plan and <= 8 inputs each.
-    dist = tmp_path / "site/dist"
+    repo = tmp_path / "repo"
+    dist = repo / "site/dist"
     extra = "".join(f"<section><h2>{h['text']}</h2><p>Привіт</p></section>" for h in h2s)
-    _write_a1_lesson(tmp_path, dist, number=1, extra_main=extra)
+    _write_a1_lesson(repo, dist, number=1, extra_main=extra)
     tutor = tmp_path / "tutor.md"
     tutor.write_text("SECRET_TUTOR_TEXT\n", encoding="utf-8")
     out_dir = tmp_path / "sec-pkt"
@@ -904,7 +1178,7 @@ def test_section_readings_groups_h2s_maps_tiles_and_keeps_full_context(tmp_path:
         out_dir=out_dir,
         tutor_path=tutor,
         max_parts=4,
-        root=tmp_path,
+        root=repo,
         dist=dist,
         skip_screenshot=True,
     )
@@ -917,6 +1191,95 @@ def test_section_readings_groups_h2s_maps_tiles_and_keeps_full_context(tmp_path:
         brief = Path(part["brief"]).read_text(encoding="utf-8")
         assert "SECRET_TUTOR_TEXT" not in brief
         assert "page.txt" in brief and "plan.md" in brief
+        assert "taken for a grammar term or could mislead a beginner" in brief
         for heading in part["headings"]:
             assert heading in brief
     assert Path(manifest["whole"]["brief"]).is_file()
+
+
+def test_malformed_workflow_and_invalid_dist_route_fail_closed(tmp_path: Path) -> None:
+    """Defect class: non-list removed_steps crashes with traceback or invalid-route Ukrainian page is silently skipped."""
+    wf = tmp_path / "plans/workflow/a1.json"
+    wf.parent.mkdir(parents=True, exist_ok=True)
+    wf.write_text(
+        json.dumps(
+            {
+                "schema": "page-workflow.v1",
+                "kind": "a1",
+                "title": "A1",
+                "url_template": "/a1/{slug}/",
+                "steps": [{"id": "plan", "title": "Plan", "required_for_publish": True, "needs": [], "proof": {"kind": "file"}}],
+                "removed_steps": "not-a-list",
+            }
+        ),
+        encoding="utf-8",
+    )
+    wf_faults = tr.check_workflows(root=tmp_path, base_ref=None)
+    assert any("'removed_steps' must be a list" in f for f in wf_faults)
+
+    dist = tmp_path / "site/dist"
+    bad_page = dist / "a2/My_Page/index.html"
+    bad_page.parent.mkdir(parents=True, exist_ok=True)
+    bad_page.write_text("<html><body><main><h1>Привіт</h1></main></body></html>", encoding="utf-8")
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("a2/My_Page" in f and "invalid route name" in f for f in faults)
+
+
+def test_live_check_record_validates_url_timestamp_and_fingerprint(tmp_path: Path) -> None:
+    """Defect class: live_check accepts a non-https URL, a time before publish, or a stale page fingerprint."""
+    _write_workflow(
+        tmp_path,
+        "a1",
+        steps=[
+            {"id": "teacher_read", "title": "Teacher", "required_for_publish": True, "needs": [], "proof": {"kind": "teacher_read"}},
+            {"id": "publish", "title": "Publish", "required_for_publish": True, "needs": ["teacher_read"], "proof": {"kind": "file"}},
+            {
+                "id": "live_check",
+                "title": "Live",
+                "required_for_publish": False,
+                "needs": ["publish"],
+                "proof": {"kind": "live_check", "path": "plans/teacher-reads/live-checks/a1/{slug}.json"},
+            },
+        ],
+    )
+    dist = tmp_path / "site/dist"
+    _write_a1_lesson(tmp_path, dist, number=1)
+    tr.record_reading(
+        "a1/lesson-01",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "publish": "2026-12-25T12:00:00Z"},
+        could_count=0,
+        must=[],
+        root=tmp_path,
+        dist=dist,
+    )
+
+    # Non-https URL and timestamp before publish MUST both fail.
+    _, bad_url = tr.record_live_check(
+        "a1/lesson-01",
+        url="http://localhost:4321/a1/lesson-01/",
+        checked_at="2026-12-25T11:00:00Z",
+        root=tmp_path,
+        dist=dist,
+    )
+    assert any("public https:// address" in f for f in bad_url)
+    early_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("step 'live_check'" in f and "before earlier needed step 'publish'" in f for f in early_faults)
+
+    # Valid https URL, timestamp after publish, and matching fingerprint passes.
+    _, ok = tr.record_live_check(
+        "a1/lesson-01",
+        url="https://learn-ukrainian.github.io/a1/lesson-01/",
+        checked_at="2026-12-25T12:30:00Z",
+        root=tmp_path,
+        dist=dist,
+    )
+    assert ok == []
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+    # Changing the page invalidates the live_check fingerprint.
+    _write_a1_lesson(tmp_path, dist, number=1, heading="Changed")
+    stale_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("live_check fingerprint does not match" in f for f in stale_faults)
