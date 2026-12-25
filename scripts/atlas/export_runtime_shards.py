@@ -3,16 +3,16 @@
 Deterministic, read-only over ``atlas.db``. Does not deploy, does not change the
 live ``/lexicon/<slug>`` route, and never commits the generated tree.
 
-Memory is bounded by one shard, not the corpus: records are replayed from the
-read-only database by indexed lookups, shard candidates are gzip-streamed with an
-early abort past their size cap, accepted leaves are written straight into a
-staging tree, uncapped objects (terminal search shards) are gzip-streamed to
+Memory is bounded by one shard, not the corpus: each record is rendered once from
+the read-only database into an unnamed temporary file and read back from it,
+shard candidates are gzip-streamed with an early abort past their size cap,
+accepted leaves are written straight into a staging tree, uncapped objects (terminal search shards) are gzip-streamed to
 their file at every compression level (level 0's stored-block framing is
 planned from the length, then streamed from a replay), oversized buckets' error
 sizes are counted, never held, and ``current.json`` is switched (last,
 atomically) only after the whole tree (and, with ``--verify``, its streamed
-verification) is installed. Search rows are kept as locators and replayed from
-the read snapshot, never retained.
+verification) is installed. Search rows are kept as locators, replayed from the
+read snapshot once and read back from a temporary file, never retained.
 Installed version trees are immutable: a same-dataVersion tree with different
 bytes is installed beside the first as ``<dataVersion>-transport-<sha256>``.
 """
@@ -33,9 +33,11 @@ import shutil
 import sqlite3
 import struct
 import sys
+import tempfile
 import unicodedata
 import uuid
 import zlib
+from array import array
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
@@ -44,6 +46,7 @@ from pathlib import Path
 from typing import Any, BinaryIO
 
 import ijson
+from lu_machinery.common.scratch import ensure_scratch_root
 
 # Allow ``python scripts/atlas/export_runtime_shards.py`` (not only ``-m``).
 if __package__ is None or __package__ == "":
@@ -503,9 +506,9 @@ def _sorted_provenance_rows(rows: Iterable[sqlite3.Row]) -> list[dict[str, str |
 # ---------------------------------------------------------------------------
 # Bounded-memory runtime export (#8672)
 #
-# The exporter never holds the corpus: records are replayed one at a time from
-# the read-only SQLite source by indexed slug lookups, only compact partition
-# metadata (slug + slug-hash digest, search rank + postings) stays resident, and
+# The exporter never holds the corpus: records are rendered one at a time from the
+# read-only SQLite source into a temporary file, only compact partition metadata
+# (slug + slug-hash digest, search rank + postings, file offsets) stays resident, and
 # every candidate shard is serialised and gzip-streamed with an early abort as
 # soon as the compressed size passes its cap. Accepted leaves are written to a
 # staging tree immediately; only their descriptors are kept.
@@ -528,6 +531,38 @@ def _dumps(payload: Any) -> str:
 
 def _fragment_bytes(payload: Any) -> bytes:
     return _dumps(payload).encode("utf-8")
+
+
+class FragmentSpool:
+    """Serialised rows in an unnamed temporary file: rendered once, read back for every shard probe.
+
+    A shard trie reads a row once per level it descends, so rendering on demand
+    repeats the same work several times. Only one file offset per row stays resident.
+    """
+
+    __slots__ = ("_ends", "_file")
+
+    def __init__(self) -> None:
+        self._file = tempfile.TemporaryFile(dir=ensure_scratch_root())  # noqa: SIM115  lives as long as the spool
+        self._ends = array("Q", [0])
+
+    def add(self, fragment: bytes) -> int:
+        """Append one row; return the handle that reads it back."""
+        self._file.seek(self._ends[-1])
+        self._file.write(fragment)
+        self._ends.append(self._ends[-1] + len(fragment))
+        return len(self._ends) - 2
+
+    def read(self, handle: int) -> bytes:
+        start, end = self._ends[handle], self._ends[handle + 1]
+        self._file.seek(start)
+        fragment = self._file.read(end - start)
+        if len(fragment) != end - start:
+            raise ExportError("a rendered row is incomplete in the temporary file")
+        return fragment
+
+    def close(self) -> None:
+        self._file.close()
 
 
 class EntryReplay:
@@ -805,14 +840,14 @@ class SearchFamilyIndex:
 
     No serialised row body is retained. ``locators[rank]`` identifies the source
     row at global sort ``rank`` (article slug / alias rowid) and ``replay`` re-reads
-    it from the read snapshot on demand, so memory follows the locator and index
-    key metadata, never the gloss bodies. ``postings`` is ``(index key, rank)``
+    it once from the read snapshot into a temporary file, so memory follows the
+    locator and index key metadata, never the gloss bodies. ``postings`` is ``(index key, rank)``
     sorted, so every shard prefix is one contiguous range and shard row sets are
     just sorted unique ranks. Global rank order equals the historical per-shard
     order because both sort keys are total.
     """
 
-    __slots__ = ("_replay", "locators", "postings")
+    __slots__ = ("_handles", "_replay", "_rows", "locators", "postings")
 
     def __init__(
         self,
@@ -823,13 +858,17 @@ class SearchFamilyIndex:
         self.locators = locators
         self.postings = postings
         self._replay = replay
+        self._rows = FragmentSpool()
+        self._handles = array("q", [-1]) * len(locators)
 
     def __len__(self) -> int:
         return len(self.locators)
 
     def fragment(self, rank: int) -> bytes:
-        """Canonical JSON of the row at global sort ``rank``, replayed from the source."""
-        return _fragment_bytes(self._replay(self.locators[rank]))
+        """Canonical JSON of the row at global sort ``rank``, replayed from the source once."""
+        if self._handles[rank] < 0:
+            self._handles[rank] = self._rows.add(_fragment_bytes(self._replay(self.locators[rank])))
+        return self._rows.read(self._handles[rank])
 
     def iter_fragments(self) -> Iterator[bytes]:
         for rank in range(len(self.locators)):
@@ -2644,8 +2683,9 @@ def export_runtime_shards(
     verify: bool = False,
 ) -> dict[str, Any]:
     conn = open_readonly_db(db_path)
+    entries = FragmentSpool()
     try:
-        # One read snapshot for the whole export: the replay passes re-read rows.
+        # One read snapshot for the whole export: the search rows are read again.
         conn.execute("BEGIN")
         counts = _site_build_entry_model_gates(conn)
         meta_rows = {
@@ -2661,12 +2701,14 @@ def export_runtime_shards(
         practice_levels = load_practice_levels_by_slug(deck_dir if include_decks else None)
         replay = EntryReplay(conn, practice_levels_by_slug=practice_levels)
 
-        # Pass 1: identity hash + compact partition metadata; no record is retained.
+        # Pass 1: identity hash + compact partition metadata; each record goes to the temporary file.
         hasher = DataVersionHasher(generated_at=generated_at)
         route_meta: list[tuple[bytes, str]] = []
+        entry_handles: dict[str, int] = {}
         article_kinds = 0
         for record in replay.iter_records():
             hasher.add_entry(record)
+            entry_handles[record["slug"]] = entries.add(_fragment_bytes(record))
             route_meta.append((slug_digest(record["slug"]), record["slug"]))
             article_kinds += record["kind"] == "article"
         withholding = {
@@ -2708,10 +2750,10 @@ def export_runtime_shards(
         base_root = out_dir / base_path
         stage = StagedVersion(base_root, data_version)
         try:
-            # Pass 2: replay each accepted leaf straight into the staging tree.
+            # Pass 2: stream each accepted leaf straight into the staging tree.
             entry_index, entry_descriptors = build_entry_shards(
                 route_meta,
-                lambda slug: _fragment_bytes(replay.record_for_slug(slug)),
+                lambda slug: entries.read(entry_handles[slug]),
                 data_version=data_version,
                 max_gzip_bytes=entry_max_gzip_bytes,
                 compression_level=compression_level,
@@ -2825,6 +2867,7 @@ def export_runtime_shards(
             stage.discard()
         return report
     finally:
+        entries.close()
         conn.close()
 
 
