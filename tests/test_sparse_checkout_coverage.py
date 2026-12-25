@@ -14,6 +14,7 @@ from __future__ import annotations
 import ast
 import re
 import subprocess
+import sys
 import textwrap
 from collections.abc import Iterator
 from pathlib import Path
@@ -41,7 +42,8 @@ UNPROVEN = {
 }
 
 _START = re.compile(
-    r"""(?<![\w./-])(?:"?\$\{?PY(?:THON)?(?:_BIN)?\}?"?|(?:[\w.-]*/)*python[\d.]*)(?=\s)"""
+    # A path to Python or a variable such as $PYTHON_BIN, quoted or not.
+    r"""(?<![\w./${}-])["']?(?:[\w./${}-]*/)?(?:python[\d.]*|\$\{?\w*PY(?:THON)?(?:_BIN)?\}?)["']?(?=\s)"""
     r"""(?:\s+-[A-Za-z]*[IBEPsSuOq])*\s+(?:"""
     r"""-m\s+(?P<module>[\w.]+)"""
     r"""|-c\s+(?:'(?P<single>[^']*)'|"(?P<double>[^"]*)")"""
@@ -55,6 +57,7 @@ _OTHER_START = re.compile(
     r"(?:node|npm|npx|make|uv|bash|sh|source|pytest|ruff|mypy|pre-commit)[ \t]",
     re.MULTILINE,
 )
+_PYTHON_LEFT = re.compile(r"""(?:^|[\s/"'(|;&])python[\d.]*["']?(?=$|[\s;|&)])""")
 _OTHER_SOURCE = (".sh", ".js", ".mjs", ".cjs", ".ts")
 _SCRIPTED_CHECKOUT = re.compile(r"\bgit\b[^\n]*\s(?:sparse-checkout|--sparse)\b")
 _CHOOSES_MODULE = {"import_module", "__import__", "run_module", "run_path", "spec_from_file_location"}
@@ -65,6 +68,9 @@ class _Repository:
         self.root = root
         self.rules = scratch / "sparse-checkout-rules"
         self.files = self._git("ls-files", "-z")
+        sources = [path.removesuffix(".py").split("/") for path in self.files if path.endswith(".py")]
+        # Every name under which some folder on sys.path could offer a module of this repository.
+        self.names = {part for source in sources for part in source} - sys.stdlib_module_names
 
     def _git(self, *command: str, paths: str = "") -> frozenset[str]:
         listed = subprocess.run(
@@ -103,9 +109,10 @@ class _Repository:
 
 def _may_run(condition: str, inputs: dict[str, object]) -> bool:
     """False only when a comparison with a known action input already rules the step out."""
-    for part in condition.split("&&"):
+    for part in condition.split("&&") if "||" not in condition else ():
         match = re.fullmatch(r"\s*inputs\.([\w-]+)\s*([!=]=)\s*'([^']*)'\s*", part)
-        value = str(inputs.get(match[1], "${{")) if match else "${{"
+        value = inputs.get(match[1], "${{") if match else "${{"
+        value = str(value).lower() if isinstance(value, bool) else str(value)
         if match and "${{" not in value and (value == match[3]) != (match[2] == "=="):
             return False
     return True
@@ -119,7 +126,7 @@ def _is_partial(step: dict) -> bool:
 def _imports(tree: ast.AST, package: list[str]) -> Iterator[tuple[str, str | None]]:
     """``(module, name)`` of each import, those inside functions included; ``name`` is None for ``import``."""
     for node in ast.iter_child_nodes(tree):
-        if isinstance(node, ast.If) and ast.unparse(node.test).endswith("TYPE_CHECKING"):
+        if isinstance(node, ast.If) and ast.unparse(node.test) in ("TYPE_CHECKING", "typing.TYPE_CHECKING"):
             yield from _imports(ast.Module(node.orelse, []), package)
             continue
         if isinstance(node, ast.Import):
@@ -168,6 +175,7 @@ class _Job:
         names = {name.removeprefix("./") for name in re.findall(r"[\w./-]+", rest)}
         if (
             step.get("shell", "bash") not in ("bash", "sh")
+            or _PYTHON_LEFT.search(rest)
             or _OTHER_START.search(rest)
             or any(name.endswith(_OTHER_SOURCE) for name in names & whole)
         ):
@@ -199,10 +207,10 @@ class _Job:
             self._follow(textwrap.dedent(code), "a step's own code", [], ("",))
         elif path in self.repository.files:
             self._module(path, "is started by a step", ("", f"{path.rpartition('/')[0]}/"))
-        elif module and (
-            found := self.repository.module(f"{module}.__main__", ("",)) or self.repository.module(module, ("",))
-        ):
-            self._module(found, "is started by a step", ("",))
+        elif module and self.repository.module(module, ("",)):
+            main = f"{module}.__main__"
+            started = main if self.repository.module(main, ("",)) else module
+            self._follow(f"import {started}", "python -m in a step", [], ("",))
         elif module and module.split(".")[0] == "lu_machinery":
             self.unproven.add(RELEASE)
         elif module != "pip":
@@ -223,6 +231,8 @@ class _Job:
             path = self.repository.module(f"{module}.{name}", folders) if name else None
             if path := path or self.repository.module(module, folders):
                 self._module(path, why, folders)
+            elif module.split(".")[0] in self.repository.names:
+                self.unproven.add(f"{origin} imports {module}, which is not found from the folders known here")
             # Importing a.b.c runs a and a.b when the checkout has them. Without them Python
             # still finds a.b.c, so a left-out __init__.py alone is not a missing file.
             parts = module.split(".")
@@ -277,6 +287,12 @@ def test_jobs_that_cannot_be_proven_are_listed(partial_jobs: dict[str, _Job]) ->
         ("cp app/data.json out.json", "app/ci/", {"app/data.json"}, False),
         ("npm run build", "app/ci/", set(), True),
         ('python3 "$SCRIPT"', "app/ci/", set(), True),
+        ('"${RUNNER_TEMP}/venv/bin/python" -m app.ci.split', "app/ci/", {"app/common/client.py"}, False),
+        ('"$LU_PYTHON" -m app.ci.split', "app/ci/", {"app/common/client.py"}, False),
+        # The program reaches the module through another folder on sys.path.
+        ("python3 -c 'import sys; sys.path.insert(0, \"app\"); import common.client'", "app/ci/", set(), True),
+        # python -m runs the package's own __init__.py first.
+        ("python3 -m app.plain", "app/*.py", {"app/common/client.py"}, False),
     ],
 )
 def test_a_left_out_file_or_unreadable_program_is_reported(
@@ -286,7 +302,8 @@ def test_a_left_out_file_or_unreadable_program_is_reported(
     step = {"uses": "actions/checkout@0", "with": {"sparse-checkout": listed, "sparse-checkout-cone-mode": False}}
     files = {
         ".github/workflows/new.yml": yaml.safe_dump({"jobs": {"new": {"steps": [step, {"run": run}]}}}),
-        "app/__init__.py": "",
+        "app/__init__.py": "from app.common import client\n",
+        "app/plain.py": "",
         "app/ci/split.py": "def main():\n    from app.common import client\n",
         "app/common/__init__.py": "",
         "app/common/client.py": "import json\n",
