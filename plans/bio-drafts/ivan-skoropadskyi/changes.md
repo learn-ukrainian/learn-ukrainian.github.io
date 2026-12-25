@@ -41,3 +41,6 @@ A script compared the two texts in order. The plan of the story is Astra's: the 
 - «Що про нього розповідають»: five common sentences next to what the sources say.
 - «Після розповіді»: four stops with quotations to compare and open questions. No quiz.
 - «Де розходяться свідчення»: twelve points on which the sources part, mostly dates.
+- The page: 3 maps with 27 stops at 15 places, 19 dates, 51 word cards, a list of relatives, a portrait as the cover and 8 more pictures.
+- Two pictures carried the wrong name in the source pack. «Skoropadsky 1721.jpg» is no universal. It is a record of a gift for the Dormition Cathedral of the Kyiv Cave Monastery, with the hetman's own signature. «Корпус келій 2.jpg» shows gravestones inside the warm church, not the building with the cells. The captions say what is in the pictures.
+- `whats_new.published` in the entry is a provisional date. The publishing step sets the real one.
