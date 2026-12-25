@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -179,6 +181,31 @@ def test_expand_headword_formula_handles_brackets_parens_slashes_and_valency() -
     assert "за вухами залящало" in normed
     assert "аж за вухами лящить" in normed
     assert not any("кого" in v for v in normed)
+
+
+@pytest.mark.parametrize(
+    "call",
+    [
+        "from scripts.atlas.ulif_idioms.match import expand_headword_formula as f; f(clause)",
+        # The unclosed bracket keeps the register splitter from cutting the tail off first.
+        "from scripts.atlas.ulif_idioms.clean import parse_idiom_article as f; "
+        "f(clause.replace('кого', 'кого (', 1) + '. Значення.', source_id='ulif')",
+    ],
+    ids=["match", "clean"],
+)
+def test_repeated_valency_tail_with_foreign_ending_does_not_backtrack_exponentially(call: str) -> None:
+    """Defect class: a valency pattern that reads «і без додатка» in two ways needs 2**n steps to reject a tail."""
+    # 60 repetitions mean 2**60 steps on an ambiguous pattern, so the generous limit only ends a hung child.
+    code = f"clause = 'бити кого' + ' і без додатка' * 60 + 'x'; {call}"
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        cwd=Path(__file__).resolve().parents[2],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
+    )
+    assert result.returncode == 0, result.stderr
 
 
 def test_match_all_ulif_idioms_refuses_unverified_proof() -> None:
