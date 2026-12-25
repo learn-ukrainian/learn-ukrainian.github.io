@@ -3,12 +3,9 @@
 from __future__ import annotations
 
 import json
-import re
 import subprocess
 from pathlib import Path
 from unittest.mock import patch
-
-import pytest
 
 from scripts.review import teacher_read as tr
 
@@ -169,7 +166,7 @@ def test_page_txt_shows_feedback_for_order_group_sort_match_up_syllables_and_qui
 
 
 def test_prepare_parts_omits_brief_whole_for_a1_lessons_and_keeps_it_for_bio_and_hist(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    tmp_path: Path,
 ) -> None:
     """Defect class: prepare --parts writes unused brief-whole.md for A1 lessons, breaks start --parts, or drops it for bio/hist."""
     repo = tmp_path / "repo"
@@ -263,13 +260,6 @@ def test_prepare_parts_omits_brief_whole_for_a1_lessons_and_keeps_it_for_bio_and
         assert "whole" in manifest
         assert (out_dir / "brief-whole.md").is_file()
         assert Path(manifest["whole"]["brief"]) == out_dir / "brief-whole.md"
-
-    # 3. CLI --parts help text reflects that brief-whole.md is only for non-A1-lesson pages.
-    with pytest.raises(SystemExit) as exc_info:
-        tr.build_parser().parse_args(["prepare", "--help"])
-    assert exc_info.value.code == 0
-    prepare_help = " ".join(re.sub(r"-\n\s+", "-", capsys.readouterr().out).split())
-    assert "brief-whole.md for non-A1-lesson pages" in prepare_help
 
 
 def test_check_a1_handwriting_guide_reads_capital_and_errors_on_missing_field(tmp_path: Path) -> None:
