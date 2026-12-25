@@ -1535,7 +1535,8 @@ def test_section_readings_groups_h2s_maps_tiles_and_keeps_full_context(tmp_path:
         assert "taken for a grammar term or could mislead a beginner" in brief
         for heading in part["headings"]:
             assert heading in brief
-    assert Path(manifest["whole"]["brief"]).is_file()
+    assert "whole" not in manifest
+    assert not (out_dir / "brief-whole.md").exists()
 
 
 def test_malformed_workflow_and_invalid_dist_route_fail_closed(tmp_path: Path) -> None:
@@ -2342,7 +2343,7 @@ def test_bio_hist_a1_page_txt_contains_every_visible_word_and_plan_and_start_fla
         )
     assert code == 0
     assert manifest["mode"] == "parts"
-    assert len(launched) == len(manifest["parts"]) + 1
+    assert len(launched) == len(manifest["parts"])
     assert all("--ukrainian" in cmd for cmd in launched)
 
 

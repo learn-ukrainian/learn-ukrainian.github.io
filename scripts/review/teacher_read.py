@@ -1040,12 +1040,18 @@ def _render_readable_page_txt(
                     if isinstance(q_sound, dict) and q_sound.get("text"):
                         snd_label = f" [audio: {q_sound['text']}]"
                     emitted_here.append(f"- Q: {q.get('question', '')}{snd_label}")
-                    reasons = q.get("optionWhy") or []
+                    reasons = q.get("optionWhy")
                     for n, opt in enumerate(q.get("options", []) or []):
                         if isinstance(opt, dict):
                             mark = " [correct]" if opt.get("correct") else ""
-                            why = f" (feedback: {reasons[n]})" if n < len(reasons) and reasons[n] else ""
+                            why = (
+                                f" (feedback: {reasons[n]})"
+                                if isinstance(reasons, list) and n < len(reasons) and reasons[n]
+                                else ""
+                            )
                             emitted_here.append(f"  - {opt.get('text', '')}{mark}{why}")
+                    if reasons is None and str(q.get("explanation") or "").strip():
+                        emitted_here.append(f"  (feedback: {str(q['explanation']).strip()})")
             elif comp_name == "FillIn":
                 for item in props.get("items", []) or []:
                     if isinstance(item, dict):
@@ -1061,25 +1067,42 @@ def _render_readable_page_txt(
             elif comp_name == "CountSyllables":
                 for item in props.get("items", []) or []:
                     if isinstance(item, dict):
-                        emitted_here.append(f"- Count syllables: {item.get('word', '')} ({item.get('translation', '')}) -> {item.get('correct', '')}")
+                        reason = str(item.get("explanation") or "").strip()
+                        why = f" (feedback: {reason})" if reason else ""
+                        emitted_here.append(
+                            f"- Count syllables: {item.get('word', '')} ({item.get('translation', '')}) -> {item.get('correct', '')}{why}"
+                        )
             elif comp_name == "MatchUp" or comp_name == "MatchUpAloud":
                 for pair in props.get("pairs", []) or []:
                     if isinstance(pair, dict):
-                        emitted_here.append(f"- Match: {pair.get('left', '')} = {pair.get('right', '')}")
+                        reason = str(pair.get("why") or "").strip()
+                        why = f" (feedback: {reason})" if reason else ""
+                        emitted_here.append(f"- Match: {pair.get('left', '')} = {pair.get('right', '')}{why}")
             elif comp_name == "Order":
                 items = props.get("items", []) or []
                 order_idx = props.get("correct_order", []) or []
                 ordered = [items[i] for i in order_idx if isinstance(i, int) and 0 <= i < len(items)]
-                emitted_here.append("- Put in order: " + " → ".join(str(x) for x in ordered))
+                explanation = str(props.get("explanation") or "").strip()
+                why = f" (feedback: {explanation})" if explanation else ""
+                emitted_here.append("- Put in order: " + " → ".join(str(x) for x in ordered) + why)
             elif comp_name == "GroupSort":
                 groups = props.get("groups", {}) or {}
                 if isinstance(groups, dict):
                     for gname, gitems in groups.items():
-                        words_list = [
-                            x.get("text", str(x)) if isinstance(x, dict) else str(x)
-                            for x in (gitems or [])
-                        ]
-                        emitted_here.append(f"- Group {gname}: {', '.join(words_list)}")
+                        entries = gitems or []
+                        if any(isinstance(x, dict) and str(x.get("why") or "").strip() for x in entries):
+                            emitted_here.append(f"- Group {gname}:")
+                            for x in entries:
+                                text = x.get("text", str(x)) if isinstance(x, dict) else str(x)
+                                reason = str(x.get("why") or "").strip() if isinstance(x, dict) else ""
+                                why = f" (feedback: {reason})" if reason else ""
+                                emitted_here.append(f"  - {text}{why}")
+                        else:
+                            words_list = [
+                                x.get("text", str(x)) if isinstance(x, dict) else str(x)
+                                for x in entries
+                            ]
+                            emitted_here.append(f"- Group {gname}: {', '.join(words_list)}")
             elif comp_name == "LetterGrid":
                 letters = props.get("letters", []) or []
                 cards_txt = [
@@ -1467,11 +1490,28 @@ def check_a1_lesson_html(
                     taught_letters.add(ch)
                     if ch in UKRAINIAN_VOWELS:
                         taught_vowels.add(ch)
-    for _, comp_name, props in components:
+    for heading, comp_name, props in components:
         if comp_name == "HandwritingGuide":
-            for item in props.get("letters", []) or []:
-                if isinstance(item, dict) and isinstance(item.get("upper"), str):
-                    taught_letters.add(item["upper"].lower())
+            raw_letters = props.get("letters")
+            if not isinstance(raw_letters, list):
+                faults.append(f"{label}: {heading}: HandwritingGuide is missing a 'letters' list")
+                continue
+            for idx, item in enumerate(raw_letters, 1):
+                capital = item.get("capital") if isinstance(item, dict) else None
+                cyrillic = (
+                    [ch for ch in _plain_uk(capital) if CYRILLIC_RE.fullmatch(ch)]
+                    if isinstance(capital, str)
+                    else []
+                )
+                if not cyrillic:
+                    faults.append(
+                        f"{label}: {heading}: HandwritingGuide entry #{idx} is missing a Cyrillic 'capital' letter"
+                    )
+                    continue
+                for ch in cyrillic:
+                    taught_letters.add(ch)
+                    if ch in UKRAINIAN_VOWELS:
+                        taught_vowels.add(ch)
         elif comp_name == "WatchAndRepeat":
             for item in props.get("items", []) or []:
                 if isinstance(item, dict) and isinstance(item.get("letter"), str):
@@ -2886,7 +2926,7 @@ def prepare_section_readings(
     allow_preview: bool = False,
     skip_screenshot: bool = False,
 ) -> dict[str, Any]:
-    """Prepare section-by-section briefs (each with full page.txt, plan.md and matching phone tiles) plus a whole-page brief."""
+    """Prepare section-by-section briefs (each with full page.txt, plan.md and matching phone tiles), plus brief-whole.md for non-A1-lesson pages."""
     validate_page_name(page)
     _assert_out_dir_outside_repo(out_dir, root)
     if not tutor_path.is_file():
@@ -2958,15 +2998,7 @@ def prepare_section_readings(
             }
         )
 
-    whole_task = f"{base_task}-all"[:48]
-    whole_inputs = [*shared_inputs, *all_tiles]
-    _validate_inputs(whole_inputs)
-    whole_brief = out_dir / "brief-whole.md"
-    whole_brief.write_text(
-        _render_brief(page, whole_task, [p.name for p in whole_inputs]), encoding="utf-8"
-    )
-
-    return {
+    manifest: dict[str, Any] = {
         "mode": "parts",
         "page": page,
         "fingerprint": content.fingerprint,
@@ -2974,12 +3006,22 @@ def prepare_section_readings(
         "plan_sha256": plan_sha,
         "recordings_checked": False,
         "parts": part_entries,
-        "whole": {
+    }
+    if not re.fullmatch(r"a1/lesson-\d+", page):
+        whole_task = f"{base_task}-all"[:48]
+        whole_inputs = [*shared_inputs, *all_tiles]
+        _validate_inputs(whole_inputs)
+        whole_brief = out_dir / "brief-whole.md"
+        whole_brief.write_text(
+            _render_brief(page, whole_task, [p.name for p in whole_inputs]), encoding="utf-8"
+        )
+        manifest["whole"] = {
             "task_id": whole_task,
             "brief": str(whole_brief),
             "inputs": [str(p) for p in whole_inputs],
-        },
-    }
+        }
+
+    return manifest
 
 
 def start_reading(
@@ -3047,10 +3089,11 @@ def start_reading(
             rc = _launch_one(part["task_id"], part["brief"], part["inputs"])
             if rc != 0 and exit_code == 0:
                 exit_code = rc
-        whole = manifest["whole"]
-        rc = _launch_one(whole["task_id"], whole["brief"], whole["inputs"])
-        if rc != 0 and exit_code == 0:
-            exit_code = rc
+        whole = manifest.get("whole")
+        if whole is not None:
+            rc = _launch_one(whole["task_id"], whole["brief"], whole["inputs"])
+            if rc != 0 and exit_code == 0:
+                exit_code = rc
         return exit_code, manifest
 
     manifest = prepare_reading(
@@ -4224,7 +4267,7 @@ def build_parser() -> argparse.ArgumentParser:
         p_run.add_argument(
             "--parts",
             action="store_true",
-            help="Build one focused brief per section group (plus brief-whole.md), each with full page.txt and plan.md.",
+            help="Build one focused brief per section group (plus brief-whole.md for non-A1-lesson pages), each with full page.txt and plan.md.",
         )
         p_run.add_argument(
             "--max-parts",
