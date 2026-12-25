@@ -119,6 +119,7 @@ function getEffectiveHeteronymRecord(
   const own = (heteronym.enrichment ?? {}) as Enrichment;
   const entry = {
     ...heteronym,
+    course_usage: undefined,
     heteronyms: Array.isArray(baseRecord.entry.heteronyms) ? [] : undefined,
     lemma: heteronym.headword || heteronym.lemma,
     url_slug: baseRecord.slug,
@@ -401,9 +402,12 @@ function WordAtlasArticleBody({
             </section>
           )}
 
-          {renderedTier.tier !== "rich" && (
+          {renderedTier.tier !== "rich" &&
+            (!(renderable.meaning && renderable.morphology && renderable.translation) || sourceWaitingLayers.length > 0) && (
             <div className="atlas-section atlas-enrichment-note" data-atlas-tier={renderedTier.tier}>
-              <p><ChromeText k="atlas.enrichmentPending" /></p>
+              {!(renderable.meaning && renderable.morphology && renderable.translation) && (
+                <p><ChromeText k="atlas.enrichmentPending" /></p>
+              )}
               {sourceWaitingLayers.length > 0 && (
                 <details className="marked-forms atlas-source-waiting">
                   <summary><ChromeText k="atlas.sourceWaiting" /></summary>
@@ -1477,6 +1481,9 @@ export default function WordAtlasArticle({
   const singleRecord = heteronyms?.length === 1
     ? getEffectiveHeteronymRecord(record, heteronyms[0])
     : record;
+  const sharedCourseUsage = hasHeteronyms
+    ? (record.entry.course_usage ?? []).filter((usage) => usage.track !== "folk")
+    : [];
 
   return (
     <div className={`${styles.root} word-atlas`} data-word-atlas="">
@@ -1485,6 +1492,23 @@ export default function WordAtlasArticle({
         <a className="atlas-button filter" href={safeHref("/lexicon/") ?? undefined}>До Атласу</a>
         <span className="poc-label">Атлас слів (Лексикон)</span>
       </div>
+
+      {hasHeteronyms && sharedCourseUsage.length > 0 && (
+        <section className="atlas-section atlas-shared-course-usage">
+          <h2>У курсі — модулі з написанням «{record.entry.lemma}»</h2>
+          <p className="atlas-muted">
+            Посилання стосуються написання «{record.entry.lemma}» і можуть відповідати будь-якому з наголосів нижче.
+          </p>
+          {sharedCourseUsage.map((usage) => (
+            <div key={`${usage.track}-${usage.module_num}-${usage.slug}`} className="used-in-card">
+              <span className="module-id">{`${TRACK_LABELS_UK[usage.track] ?? usage.track.toUpperCase()} M${String(usage.module_num).padStart(2, "0")}`}</span>
+              <span className="module-title">{usage.slug}</span>
+              <span className="lesson-gloss">{CONTEXT_LABELS_UK[usage.context] ?? usage.context}</span>
+              <a href={safeHref(`/${usage.track}/${usage.slug}/`) ?? undefined}>відкрити →</a>
+            </div>
+          ))}
+        </section>
+      )}
 
       {hasHeteronyms && (
         <nav className="atlas-heteronym-nav" role="tablist" aria-label="Омографи з різним наголосом">

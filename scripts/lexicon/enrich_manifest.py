@@ -8896,12 +8896,345 @@ def _qualify_short(
     return "" if role["role"] == "meaning" else "role_" + role["role"]
 
 
+_STAGE_A_KAIKKI_POS = {
+    "noun": "noun", "verb": "verb", "adj": "adj", "adjective": "adj", "adv": "adv", "adverb": "adv",
+}
+_STAGE_A_RARE_TAGS = frozenset({"rare", "archaic", "dated", "obsolete", "dialectal", "historical"})
+_STAGE_A_SKIP_SENSE_TAGS = frozenset({"form-of", "alt-of", "misspelling", "soft-redirect"})
+_STAGE_A_RUSSIAN_LETTERS_RE = re.compile(r"[ыэёъЫЭЁЪ]")
+_STAGE_A_TOKEN_RE = re.compile(r"[А-Яа-яІіЇїЄєҐґ\u0301’ʼ'-]+")
+
+
+def _stage_a_clean_ulif_text(text: str) -> str:
+    """Normalize repeated combining acutes and token spacing in ULIF phraseology."""
+    cleaned = re.sub(r"\u0301+", "\u0301", text)
+    cleaned = re.sub(r"\s+([,.;:!?])", r"\1", cleaned)
+    cleaned = re.sub(r"([(\[«“])\s+", r"\1", cleaned)
+    cleaned = re.sub(r"\s+([)\]»”])", r"\1", cleaned)
+    cleaned = re.sub(r"(?<=[^\W\d_])\s+-\s+(?=[^\W\d_])", "-", cleaned)
+    cleaned = re.sub(r"\s+’\s+", "’", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _stage_a_kaikki_index(
+    lemmas: set[str], *, path: Path | None = None,
+) -> tuple[dict[tuple[str, str], list[dict[str, Any]]], set[str]]:
+    """Index stressed-headword Kaikki/Wiktionary rows for exact case-sensitive lemmas.
+
+    Returns ``(by_lemma_pos, capitalized_proper_lemmas)`` so proper-noun Wiktionary
+    entries (e.g. ``Одіссея``) never leak into common-noun articles (``одіссея``).
+    """
+    source_path = path
+    if source_path is None:
+        env_path = os.environ.get("KAIKKI_UK_JSONL_PATH")
+        source_path = Path(env_path) if env_path else (Path.home() / ".cache" / "learn-ukrainian-kaikki" / "kaikki-uk.jsonl")
+    if not source_path.is_file():
+        return {}, set()
+    lower_targets = {lemma.lower() for lemma in lemmas}
+    by_lemma_pos: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    proper_lemmas: set[str] = set()
+    with source_path.open(encoding="utf-8") as handle:
+        for line in handle:
+            obj = json.loads(line)
+            word = str(obj.get("word") or "").strip()
+            if not word or word.lower() not in lower_targets:
+                continue
+            raw_pos = str(obj.get("pos") or "").strip().lower()
+            if word != word.lower() or raw_pos == "name":
+                proper_lemmas.add(word.lower())
+            if word not in lemmas:
+                continue
+            pos = _STAGE_A_KAIKKI_POS.get(raw_pos)
+            if not pos:
+                continue
+            canons = sorted({
+                str(f.get("form") or "").strip().lower()
+                for f in (obj.get("forms") or [])
+                if isinstance(f, dict) and "canonical" in (f.get("tags") or []) and str(f.get("form") or "").strip()
+            })
+            if not canons:
+                continue
+            glosses: list[str] = []
+            all_tags: list[set[str]] = []
+            for sense in obj.get("senses") or []:
+                if not isinstance(sense, dict):
+                    continue
+                tags = {str(t) for t in (sense.get("tags") or [])}
+                if tags & _STAGE_A_SKIP_SENSE_TAGS:
+                    continue
+                sense_glosses = [str(g).strip() for g in (sense.get("glosses") or []) if str(g).strip()]
+                if not sense_glosses:
+                    continue
+                all_tags.append(tags)
+                for gloss in sense_glosses:
+                    if gloss not in glosses:
+                        glosses.append(gloss)
+            etym = clean_html_entities(str(obj.get("etymology_text") or "").strip())
+            if etym.startswith("Etymology tree\n"):
+                parts = [part.strip() for part in etym.split("\n\n") if part.strip()]
+                etym = parts[-1] if len(parts) > 1 else ""
+            if etym and not (_kaikki_etymology_text_is_usable(etym) and _kaikki_etymology_is_decolonized(etym)):
+                etym = ""
+            by_lemma_pos.setdefault((word, pos), []).append({
+                "canons": canons,
+                "glosses": glosses,
+                "non_rare_senses": sum(1 for tags in all_tags if not (tags & _STAGE_A_RARE_TAGS)),
+                "all_rare": bool(all_tags) and all(bool(tags & _STAGE_A_RARE_TAGS) for tags in all_tags),
+                "etymology": etym,
+            })
+    return by_lemma_pos, proper_lemmas
+
+
+def _stage_a_kaikki_matches(
+    kaikki_index: dict[tuple[str, str], list[dict[str, Any]]],
+    lemma: str, pos: str, head: str, *, allow_dual_stress: bool = False,
+) -> list[dict[str, Any]]:
+    tag = _STAGE_A_KAIKKI_POS.get(pos, pos)
+    records = kaikki_index.get((lemma, tag)) or []
+    head_l = head.lower()
+    exact = [rec for rec in records if rec["canons"] == [head_l]]
+    if exact:
+        return exact
+    if allow_dual_stress and len(records) == 1 and head_l in records[0]["canons"]:
+        return records
+    return []
+
+
+def _stage_a_reading_translation(
+    conn: SQLiteConnection, lemma: str, pos: str, head: str,
+    kaikki_index: dict[tuple[str, str], list[dict[str, Any]]], *, allow_dual_stress: bool = False,
+) -> dict[str, Any] | None:
+    """Return stressed-headword-bound English from Kaikki/Wiktionary or dmklinger."""
+    bilingual_pos = {"adj": "adjective", "adv": "adverb"}.get(pos, pos)
+    matches = _stage_a_kaikki_matches(kaikki_index, lemma, pos, head, allow_dual_stress=allow_dual_stress)
+    glosses: list[str] = []
+    for rec in matches:
+        for gloss in rec["glosses"]:
+            if gloss not in glosses:
+                glosses.append(gloss)
+    if glosses:
+        return {"en": glosses[:6], "source": KAIKKI_SOURCE, "pos": bilingual_pos}
+    try:
+        rows = conn.execute(
+            "SELECT id, translations FROM dmklinger_uk_en WHERE word=? AND pos=?",
+            (head, bilingual_pos),
+        ).fetchall()
+    except sqlite3.Error:
+        rows = []
+    if len(rows) == 1:
+        parsed = _parse_translations(rows[0][1])[:6]
+        if parsed:
+            return {"en": parsed, "source": _TRANSLATION_SOURCE, "pos": bilingual_pos}
+    return None
+
+
+def _stage_a_reading_etymology(
+    lemma: str, pos: str, head: str,
+    kaikki_index: dict[tuple[str, str], list[dict[str, Any]]], *, allow_dual_stress: bool = False,
+) -> dict[str, Any] | None:
+    """Return decolonized, stressed-headword-bound Kaikki etymology when unique."""
+    matches = _stage_a_kaikki_matches(kaikki_index, lemma, pos, head, allow_dual_stress=allow_dual_stress)
+    if len(matches) == 1 and matches[0]["etymology"]:
+        return {"text": matches[0]["etymology"], "source": KAIKKI_SOURCE}
+    return None
+
+
+def _stage_a_ulif_idioms(conn: SQLiteConnection, reading: dict[str, Any]) -> dict[str, Any] | None:
+    """Extract ULIF phraseology bound to this exact ULIF entry_id."""
+    from scripts.lexicon.source_heteronyms import ULIF_LABEL, ULIF_URL
+
+    try:
+        rows = conn.execute(
+            "SELECT source_order, payload_json FROM ulif_dictua_sections "
+            "WHERE entry_id=? AND kind='phraseology' ORDER BY source_order",
+            (reading["entry_id"],),
+        ).fetchall()
+    except sqlite3.Error:
+        return None
+    if not rows:
+        return None
+    try:
+        entry_forms = {
+            str(r[0]).lower().replace("’", "'").replace("ʼ", "'")
+            for r in conn.execute("SELECT form_unstressed FROM ulif_forms WHERE entry_id=?", (reading["entry_id"],))
+            if r[0]
+        }
+    except sqlite3.Error:
+        entry_forms = set()
+    entry_forms.add(reading["head"].replace("\u0301", "").lower().replace("’", "'").replace("ʼ", "'"))
+
+    items: list[dict[str, Any]] = []
+    for _, raw_payload in rows:
+        try:
+            payload = json.loads(raw_payload)
+        except (ValueError, TypeError):
+            continue
+        if not isinstance(payload, dict):
+            continue
+        full_text = _stage_a_clean_ulif_text(str(payload.get("text") or ""))
+        if not full_text:
+            continue
+        if _STAGE_A_IDEOLOGY.search(full_text.lower()) or cites_soviet_dictionary_outside_context(full_text):
+            continue
+        # Continuation sense (e.g. "2. що. ...") belongs to the previous idiom.
+        if re.match(r"^[2-9]\.\s", full_text) and items:
+            items[-1]["definition"] = f"{items[-1]['definition']} {full_text}".strip()
+            continue
+        raw_html = str(payload.get("raw_html") or "")
+        bold_match = re.search(r"<b>(.*?)</b>", raw_html, re.DOTALL)
+        if bold_match:
+            phrase_raw = re.sub(r"<[^>]+>", "", bold_match.group(1))
+        else:
+            terms = payload.get("terms") or []
+            phrase_raw = str(terms[0].get("text") or "") if terms and isinstance(terms[0], dict) else ""
+        phrase = _stage_a_clean_ulif_text(phrase_raw)
+        phrase = re.sub(r"\s*(?:\.\s*\d+\.|\.)\s*$", "", phrase).strip()
+        if not phrase:
+            continue
+        phrase_tokens = [
+            tok.replace("\u0301", "").lower().replace("’", "'").replace("ʼ", "'")
+            for tok in _STAGE_A_TOKEN_RE.findall(phrase)
+        ]
+        if not any(tok in entry_forms for tok in phrase_tokens):
+            continue
+        remainder = full_text
+        if full_text.startswith(phrase):
+            remainder = full_text[len(phrase):].lstrip(" .")
+        elif "." in full_text:
+            remainder = full_text.split(".", 1)[1].strip()
+        if not remainder:
+            continue
+        items.append({
+            "text": phrase,
+            "phrase": phrase,
+            "definition": remainder,
+            "source": ULIF_LABEL,
+            "source_url": ULIF_URL,
+        })
+    if not items:
+        return None
+    return {"source": ULIF_LABEL, "source_url": ULIF_URL, "items": items}
+
+
+def _stage_a_clean_course_usage(source: dict[str, Any]) -> list[dict[str, Any]]:
+    """Return spelling-level lesson references excluding the retired folk track."""
+    return [
+        row for row in (source.get("course_usage") or [])
+        if isinstance(row, dict) and row.get("slug") and row.get("track") and row.get("track") != "folk"
+    ]
+
+
+def _stage_a_literary_matches_reading(
+    conn: SQLiteConnection, reading: dict[str, Any], lemma: str, text: str,
+) -> bool:
+    """Keep a literary example only when it is Ukrainian and unambiguously inflects this lemma."""
+    from scripts.verification.vesum import verify_words
+
+    if not text or _STAGE_A_RUSSIAN_LETTERS_RE.search(text):
+        return False
+    if _STAGE_A_IDEOLOGY.search(text.lower()) or cites_soviet_dictionary_outside_context(text):
+        return False
+    try:
+        own_forms = {
+            str(r[0]).lower().replace("’", "'").replace("ʼ", "'")
+            for r in conn.execute("SELECT form_unstressed FROM ulif_forms WHERE entry_id=?", (reading["entry_id"],))
+            if r[0]
+        }
+    except sqlite3.Error:
+        return False
+    if not own_forms:
+        return False
+    tokens = [
+        tok.replace("\u0301", "").lower().replace("’", "'").replace("ʼ", "'")
+        for tok in _STAGE_A_TOKEN_RE.findall(text)
+    ]
+    matched = sorted({tok for tok in tokens if tok in own_forms})
+    if not matched:
+        return False
+    lemma_norm = lemma.lower().replace("’", "'").replace("ʼ", "'")
+    vesum_res = verify_words(matched)
+    for tok in matched:
+        analyses = vesum_res.get(tok) or []
+        if not analyses or not all(
+            str(row.get("lemma") or "").lower().replace("’", "'").replace("ʼ", "'") == lemma_norm
+            for row in analyses
+        ):
+            continue
+        variants = tuple({tok, tok.replace("'", "’"), tok.replace("'", "ʼ")})
+        placeholders = ",".join("?" for _ in variants)
+        other_eids = conn.execute(
+            f"SELECT 1 FROM ulif_forms WHERE form_unstressed IN ({placeholders}) AND entry_id!=? LIMIT 1",
+            (*variants, reading["entry_id"]),
+        ).fetchone()
+        if not other_eids:
+            return True
+    return False
+
+
+def _stage_a_order_sides(
+    conn: SQLiteConnection,
+    lemma: str,
+    sides: list[dict[str, Any]],
+    readings: list[dict[str, Any]],
+    kaikki_index: dict[tuple[str, str], list[dict[str, Any]]],
+    source: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Order stress readings so the common/CEFR-attested reading opens first."""
+    if len(sides) <= 1:
+        return sides
+    try:
+        puls_rows = conn.execute(
+            "SELECT pos FROM puls_cefr WHERE lower(word)=?",
+            (lemma.lower(),),
+        ).fetchall()
+    except sqlite3.Error:
+        puls_rows = []
+    source_stress = str(((source or {}).get("enrichment") or {}).get("stress", {}).get("form") or "").lower()
+
+    scored: list[tuple[tuple[int, int, int, int, int], dict[str, Any]]] = []
+    for idx, (side, reading) in enumerate(zip(sides, readings, strict=True)):
+        head = side["headword"]
+        pos = side["pos"]
+        bilingual_pos = {"adj": "adjective", "adv": "adverb"}.get(pos, pos)
+        label = str(reading.get("label") or "")
+        puls_match = 0
+        for (ppos,) in puls_rows:
+            ppos_s = str(ppos or "")
+            if pos == "verb" and (
+                ("недок." in ppos_s and "недоконаного" in label)
+                or ("док." in ppos_s and " доконаного" in label and "недоконаного" not in label)
+            ):
+                puls_match = 1
+                break
+        kmatches = _stage_a_kaikki_matches(kaikki_index, lemma, pos, head)
+        k_non_rare = sum(rec["non_rare_senses"] for rec in kmatches)
+        k_all_rare = bool(kmatches) and all(rec["all_rare"] for rec in kmatches)
+        try:
+            dmk_rows = conn.execute(
+                "SELECT translations FROM dmklinger_uk_en WHERE word=? AND pos=?",
+                (head, bilingual_pos),
+            ).fetchall()
+            dmk_count = len(_parse_translations(dmk_rows[0][0])) if len(dmk_rows) == 1 else 0
+        except sqlite3.Error:
+            dmk_count = 0
+        attested_common = 1 if (not k_all_rare and (k_non_rare > 0 or dmk_count > 0)) else 0
+        primary_stress = 1 if (not k_all_rare and source_stress and head.lower() == source_stress) else 0
+        # Negative idx preserves ULIF order on ties when sorting descending.
+        key = (puls_match, attested_common, dmk_count + k_non_rare, primary_stress, -idx)
+        scored.append((key, side))
+    scored.sort(key=lambda item: item[0], reverse=True)
+    return [side for _, side in scored]
+
+
 def _stage_a_sides(
     conn: SQLiteConnection, lemma: str, sides: list[dict[str, Any]], previous: list[dict[str, Any]],
+    *, kaikki_index: dict[tuple[str, str], list[dict[str, Any]]] | None = None,
+    source: dict[str, Any] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     from scripts.lexicon.source_heteronyms import ULIF_LABEL, ULIF_URL, LookupUnavailable, printed_morphology
 
-    result, audit = [], []
+    kindex = kaikki_index or {}
+    result, kept_readings, audit = [], [], []
     for side, prior in zip(sides, previous, strict=True):
         head, pos = side["headword"], side["pos"]
         reading, card, reason = stage_a_reading(conn, lemma, pos, head)
@@ -8927,9 +9260,96 @@ def _stage_a_sides(
             clean["short_label"] = card["definitions"][0]
         if morphology := printed_morphology(conn, reading):
             clean["morphology"] = morphology
+        reading_enrichment: dict[str, Any] = {}
+        if translation := _stage_a_reading_translation(conn, lemma, pos, head, kindex):
+            reading_enrichment["translation"] = translation
+        if etymology := _stage_a_reading_etymology(lemma, pos, head, kindex):
+            reading_enrichment["etymology"] = etymology
+        if reading_enrichment:
+            clean["enrichment"] = reading_enrichment
+        if idioms := _stage_a_ulif_idioms(conn, reading):
+            clean["sections"] = {"idioms": idioms}
         result.append(clean)
+        kept_readings.append(reading)
         audit.append({"head": head, "reason": reason, "card": card, "reading": reading})
-    return result, audit
+    ordered = _stage_a_order_sides(conn, lemma, result, kept_readings, kindex, source=source)
+    return ordered, audit
+
+
+def _stage_a_single_reading_preserve(
+    conn: SQLiteConnection,
+    source: dict[str, Any],
+    target: dict[str, Any],
+    reading: dict[str, Any],
+    pos: str | None,
+    lemma: str,
+    kaikki_index: dict[tuple[str, str], list[dict[str, Any]]],
+    proper_lemmas: set[str],
+) -> None:
+    """Keep non-faulty public fields for articles with a single ULIF reading.
+
+    Prefers stressed Kaikki/dmklinger/ULIF where available and only drops
+    existing public content for a proven defect (mixed-language Goroh,
+    proper/common Kaikki mix, split-phrase mirror synonyms, Soviet/imperial
+    etymology framing, or non-matching/Russian literary quotations).
+    """
+    enrichment = target.setdefault("enrichment", {})
+    block = source.get("enrichment") or {}
+
+    if "translation" not in enrichment:
+        tr = block.get("translation") or {}
+        tr_en = tr.get("en")
+        tr_src = str(tr.get("source") or "")
+        is_faulty_tr = (
+            not isinstance(tr_en, list)
+            or not any(isinstance(item, str) and item.strip() for item in tr_en)
+            or tr_src == "Горох (переклад)"
+            or " (base form " in tr_src
+            or " (diminutive of " in tr_src
+            or (tr_src.startswith("kaikki/") and lemma.lower() in proper_lemmas)
+        )
+        if not is_faulty_tr:
+            enrichment["translation"] = tr
+        elif source.get("gloss") and not target.get("gloss"):
+            target["gloss"] = source["gloss"]
+
+    if "etymology" not in enrichment:
+        et = block.get("etymology") or {}
+        et_text = str(et.get("text") or "").strip()
+        et_src = str(et.get("source") or "")
+        if (
+            et_text
+            and "(etymology of base form " not in et_src
+            and _kaikki_etymology_text_is_usable(et_text)
+            and _kaikki_etymology_is_decolonized(et_text)
+            and not _STAGE_A_IDEOLOGY.search(et_text.lower())
+            and not cites_soviet_dictionary_outside_context(et_text)
+        ):
+            enrichment["etymology"] = et
+
+    if "idioms" not in (target.get("sections") or {}):
+        idioms = (source.get("sections") or {}).get("idioms") or {}
+        if idioms.get("items") and not any(
+            _STAGE_A_IDEOLOGY.search(f"{item.get('phrase', '')} {item.get('definition', '')}".lower())
+            or cites_soviet_dictionary_outside_context(f"{item.get('phrase', '')} {item.get('definition', '')}")
+            for item in idioms["items"]
+            if isinstance(item, dict)
+        ):
+            target.setdefault("sections", {})["idioms"] = idioms
+
+    if "synonyms" not in (target.get("sections") or {}):
+        syns = (source.get("sections") or {}).get("synonyms") or {}
+        syn_src = str(syns.get("source") or "")
+        is_split_mirror = syn_src == "Словник синонімів української мови" and bool(syns.get("mirror_source_urls"))
+        if syns.get("items") and not is_split_mirror and not cites_soviet_dictionary_outside_context(syn_src):
+            target.setdefault("sections", {})["synonyms"] = syns
+
+    if "literary_attestation" not in enrichment:
+        lit = block.get("literary_attestation") or {}
+        lit_text = str(lit.get("text") or "").strip()
+        if lit_text and _stage_a_literary_matches_reading(conn, reading, lemma, lit_text):
+            enrichment["literary_attestation"] = lit
+
 
 
 def _lemma_evidence(conn: SQLiteConnection, reading: dict[str, Any]) -> dict[str, Any]:
@@ -9203,6 +9623,8 @@ def project_stage_a(inputs: Path, output: Path) -> None:
                 "SELECT 1 FROM sum20_articles WHERE wordid=1031 AND quarantine_reason=''"
             ).fetchone():
                 raise LookupUnavailable("Stage A source control missing")
+            enrolled_lemmas = {e["lemma"] for e in entries if e["url_slug"] in enrolled}
+            kaikki_index, proper_lemmas = _stage_a_kaikki_index(enrolled_lemmas)
             for entry in entries:
                 slug, lemma = entry["url_slug"], entry["lemma"]
                 row = audit[slug] = {"kind": routes[slug], "source": entry.get("primary_source")}
@@ -9221,12 +9643,17 @@ def project_stage_a(inputs: Path, output: Path) -> None:
                     row["cohort"] = cohort
                     entry = {"url_slug": slug, "lemma": lemma, "entry_type": "lemma", "gloss": None,
                              "pos": None, "heteronyms": []}
+                    if cohort != "known_hold" and (course_usage := _stage_a_clean_course_usage(source)):
+                        entry["course_usage"] = course_usage
                 if routes[slug] == "form_route":
                     row["reason"] = "form_route"
                 elif slug in groups:
                     if cohort != "stress_group":
                         raise ValueError("unapproved Stage A stress group")
-                    sides, evidence = _stage_a_sides(conn, lemma, groups[slug], previous[slug]["readings"])
+                    sides, evidence = _stage_a_sides(
+                        conn, lemma, groups[slug], previous[slug]["readings"],
+                        kaikki_index=kaikki_index, source=source,
+                    )
                     entry["heteronyms"] = sides
                     row.update(reason="stress_group", readings=evidence)
                 elif slug in official or baseline[slug][1]:
@@ -9257,16 +9684,37 @@ def project_stage_a(inputs: Path, output: Path) -> None:
                         row["role"] = role
                         if refusal := _qualify_short(reading, role):
                             reason, card = refusal, None
-                    if card and reading:
+                    if reading and cohort in ("ordinary_fill", "ordinary_hold"):
                         entry["pos"] = pos
                         entry["enrichment"] = {
                             "stress": {"form": reading["head"], "source": ULIF_LABEL},
-                            "definition_cards": [card],
+                            "definition_cards": [card] if card else [],
                         }
                         if morphology := printed_morphology(conn, reading):
                             entry["enrichment"]["morphology"] = morphology
-                        row["optional"] = _lemma_evidence(conn, reading)
-                        _stage_a_optional(conn, source, entry, reading, row["optional"])
+                        ulif_count = conn.execute(
+                            "SELECT COUNT(*) FROM ulif_dictua_entries WHERE normalized_query=?",
+                            (lemma.replace("’", "'").replace("ʼ", "'"),),
+                        ).fetchone()[0]
+                        single_ulif = ulif_count == 1
+                        if card:
+                            row["optional"] = _lemma_evidence(conn, reading)
+                            _stage_a_optional(conn, source, entry, reading, row["optional"])
+                        if pos:
+                            if translation := _stage_a_reading_translation(
+                                conn, lemma, pos, reading["head"], kaikki_index, allow_dual_stress=single_ulif,
+                            ):
+                                entry["enrichment"]["translation"] = translation
+                            if etymology := _stage_a_reading_etymology(
+                                lemma, pos, reading["head"], kaikki_index, allow_dual_stress=single_ulif,
+                            ):
+                                entry["enrichment"]["etymology"] = etymology
+                        if idioms := _stage_a_ulif_idioms(conn, reading):
+                            entry.setdefault("sections", {})["idioms"] = idioms
+                        if single_ulif:
+                            _stage_a_single_reading_preserve(
+                                conn, source, entry, reading, pos, lemma, kaikki_index, proper_lemmas,
+                            )
                     row.update(reason=reason, card=card)
                 else:
                     row["reason"] = "outside_unnamed_inventory"

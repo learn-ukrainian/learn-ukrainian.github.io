@@ -8168,3 +8168,147 @@ def test_stage_a_withholds_unlemmatized_literary_attestation_and_goroh_translati
         assert "form_notes" in target.get("sections", {})
         assert "wikisource_url" not in target.get("wiki_reference", {})
         assert target["wiki_reference"]["wiktionary_url"].startswith("https://uk.wiktionary.org/")
+
+
+def test_stage_a_reading_bound_kaikki_and_dmklinger_preserve_per_reading_english_and_decolonized_etymology(
+    stage_a_store, tmp_path,
+):
+    """Defect class: stage_a_reading_loses_bound_english_or_leaks_proper_noun_or_imperial_etymology."""
+    db = stage_a_store
+    db.execute("CREATE TABLE dmklinger_uk_en(id INTEGER, word TEXT, pos TEXT, translations TEXT)")
+    db.execute(
+        "INSERT INTO dmklinger_uk_en VALUES (1, 'замо́к', 'noun', ?)",
+        (json.dumps(["lock (fastener)"]),),
+    )
+    kaikki_file = tmp_path / "kaikki.jsonl"
+    kaikki_rows = [
+        {
+            "word": "замок", "pos": "noun",
+            "forms": [{"form": "за́мок", "tags": ["canonical"]}],
+            "senses": [{"glosses": ["castle"]}],
+            "etymology_text": "Borrowed from Polish zamek (“castle”).",
+        },
+        {
+            "word": "замок", "pos": "noun",
+            "forms": [{"form": "замо́к", "tags": ["canonical"]}],
+            "senses": [{"glosses": ["lock"]}],
+            "etymology_text": "Compare Russian замо́к (zamók).",
+        },
+        {
+            "word": "Одіссея", "pos": "name",
+            "forms": [{"form": "Одіссе́я", "tags": ["canonical"]}],
+            "senses": [{"glosses": ["the Odyssey"]}],
+        },
+        {
+            "word": "одіссея", "pos": "noun",
+            "forms": [{"form": "одіссе́я", "tags": ["canonical"]}],
+            "senses": [{"glosses": ["odyssey"]}],
+        },
+    ]
+    kaikki_file.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in kaikki_rows) + "\n", encoding="utf-8")
+
+    kindex, proper = enrich_manifest_module._stage_a_kaikki_index({"замок", "одіссея"}, path=kaikki_file)
+    assert "одіссея" in proper
+    assert enrich_manifest_module._stage_a_reading_translation(db, "замок", "noun", "за́мок", kindex)["en"] == ["castle"]
+    assert enrich_manifest_module._stage_a_reading_translation(db, "замок", "noun", "замо́к", kindex)["en"] == ["lock"]
+    # Capitalized proper noun Одіссея never leaks into lowercase одіссея.
+    assert enrich_manifest_module._stage_a_reading_translation(db, "одіссея", "noun", "одіссе́я", kindex)["en"] == ["odyssey"]
+    # Decolonized etymology passes; Russian-comparison etymology is withheld.
+    assert enrich_manifest_module._stage_a_reading_etymology("замок", "noun", "за́мок", kindex)["text"] == "Borrowed from Polish zamek (“castle”)."
+    assert enrich_manifest_module._stage_a_reading_etymology("замок", "noun", "замо́к", kindex) is None
+
+
+def test_stage_a_ulif_idioms_bind_to_entry_id_and_reject_unrelated_headword_phrases(stage_a_store):
+    """Defect class: stage_a_idiom_cross_reading_leak_or_continuation_split."""
+    db = stage_a_store
+    db.execute("CREATE TABLE ulif_forms(entry_id INTEGER, form_unstressed TEXT)")
+    db.execute("INSERT INTO ulif_forms VALUES (17014, 'амперметр'), (17014, 'амперметри')")
+    db.execute("ALTER TABLE ulif_dictua_sections ADD COLUMN source_order INTEGER DEFAULT 0")
+    p1 = json.dumps({
+        "raw_html": "<p><b>амперме́́тр то́чний .</b> 1. Перше значення .</p>",
+        "text": "амперме́́тр то́чний . 1. Перше значення .",
+        "terms": [{"text": "амперме́́тр то́чний ."}],
+    }, ensure_ascii=False)
+    p2 = json.dumps({
+        "raw_html": "<p>2. Друге значення .</p>",
+        "text": "2. Друге значення .",
+        "terms": [{"text": "випадковий уривок"}],
+    }, ensure_ascii=False)
+    p3 = json.dumps({
+        "raw_html": "<p><b>чужи́й ви́раз .</b> Не містить форми слова .</p>",
+        "text": "чужи́й ви́раз . Не містить форми слова .",
+        "terms": [{"text": "чужи́й ви́раз ."}],
+    }, ensure_ascii=False)
+    db.execute("INSERT INTO ulif_dictua_sections VALUES (10, 17014, 'phraseology', ?, 0)", (p1,))
+    db.execute("INSERT INTO ulif_dictua_sections VALUES (11, 17014, 'phraseology', ?, 1)", (p2,))
+    db.execute("INSERT INTO ulif_dictua_sections VALUES (12, 17014, 'phraseology', ?, 2)", (p3,))
+
+    idioms = enrich_manifest_module._stage_a_ulif_idioms(db, {"entry_id": 17014, "head": "амперме́тр"})
+    assert idioms is not None
+    assert len(idioms["items"]) == 1
+    assert idioms["items"][0]["phrase"] == "амперме́тр то́чний"
+    assert "1. Перше значення." in idioms["items"][0]["definition"]
+    assert "2. Друге значення." in idioms["items"][0]["definition"]
+
+
+def test_stage_a_orders_stress_pairs_by_puls_aspect_and_non_rare_attestation(stage_a_store):
+    """Defect class: rare_homograph_opens_before_common_reading."""
+    db = stage_a_store
+    db.execute("CREATE TABLE puls_cefr(word TEXT, pos TEXT)")
+    db.execute("INSERT INTO puls_cefr VALUES ('виникати', 'дієслово (недок.)')")
+    db.execute("CREATE TABLE dmklinger_uk_en(id INTEGER, word TEXT, pos TEXT, translations TEXT)")
+    db.execute("INSERT INTO dmklinger_uk_en VALUES (1, 'виника́ти', 'verb', ?)", (json.dumps(["arise", "emerge"]),))
+    sides = [
+        {"headword": "ви́никати", "pos": "verb"},
+        {"headword": "виника́ти", "pos": "verb"},
+    ]
+    readings = [
+        {"head": "ви́никати", "label": "дієслово доконаного виду"},
+        {"head": "виника́ти", "label": "дієслово недоконаного виду"},
+    ]
+    ordered = enrich_manifest_module._stage_a_order_sides(db, "виникати", sides, readings, {})
+    assert [s["headword"] for s in ordered] == ["виника́ти", "ви́никати"]
+
+
+def test_stage_a_single_reading_preserve_keeps_public_fields_and_blocks_faulty_sources(stage_a_store, monkeypatch):
+    """Defect class: single_reading_article_loses_public_english_or_keeps_russian_literary_quote."""
+    from scripts.verification import vesum
+
+    db = stage_a_store
+    db.execute("CREATE TABLE ulif_forms(entry_id INTEGER, form_unstressed TEXT)")
+    db.execute("INSERT INTO ulif_forms VALUES (17014, 'амперметр'), (99999, 'чужий')")
+    monkeypatch.setattr(vesum, "verify_words", lambda words: {
+        w: [{"lemma": "амперметр", "pos": "noun", "tags": "noun:inanim:m:v_naz"}] if w == "амперметр" else []
+        for w in words
+    })
+    reading = {"entry_id": 17014, "head": "амперме́тр"}
+    source = {
+        "lemma": "амперметр",
+        "pos": "noun",
+        "enrichment": {
+            "translation": {"en": ["ammeter"], "source": "e2u.org.ua (Rysin, Starko et al.)"},
+            "literary_attestation": {"text": "Точний амперметр показав струм.", "source": "literary_fts"},
+        },
+        "sections": {
+            "synonyms": {"source": "Словник синонімів української мови", "mirror_source_urls": ["https://slovnyk.me/x"], "items": ["split"]},
+        },
+    }
+    target: dict[str, object] = {"enrichment": {}}
+    enrich_manifest_module._stage_a_single_reading_preserve(db, source, target, reading, "noun", "амперметр", {}, set())
+    assert target["enrichment"]["translation"] == source["enrichment"]["translation"]
+    assert target["enrichment"]["literary_attestation"] == source["enrichment"]["literary_attestation"]
+    assert "synonyms" not in target.get("sections", {})
+
+    # Russian text in literary quotation and Goroh mixed-language translation must be withheld.
+    bad_source = {
+        "lemma": "амперметр",
+        "pos": "noun",
+        "enrichment": {
+            "translation": {"en": ["cattle", "rinder"], "source": "Горох (переклад)"},
+            "literary_attestation": {"text": "Аще кто амперметр дворъ или иное.", "source": "literary_fts"},
+        },
+    }
+    bad_target: dict[str, object] = {"enrichment": {}}
+    enrich_manifest_module._stage_a_single_reading_preserve(db, bad_source, bad_target, reading, "noun", "амперметр", {}, set())
+    assert "translation" not in bad_target["enrichment"]
+    assert "literary_attestation" not in bad_target["enrichment"]
