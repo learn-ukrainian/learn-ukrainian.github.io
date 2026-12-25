@@ -394,6 +394,8 @@ class _recovery_Transport:
                             "headRefOid": self.head,
                             "isMergeQueueEnabled": True,
                             "id": "PR_fixture_42",
+                            "title": "change",
+                            "labels": {"totalCount": 0, "pageInfo": {"hasNextPage": False}, "nodes": []},
                             "viewerMergeHeadlineText": "change (#42)",
                             "viewerMergeBodyText": "change",
                         }
