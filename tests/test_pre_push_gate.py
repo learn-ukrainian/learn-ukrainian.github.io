@@ -1321,7 +1321,7 @@ def release_pair(repo: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Pat
             with Path({str(attempts)!r}).open("a") as log:
                 print(name, file=log)
             root = Path.cwd()
-            head = subprocess.check_output([{GIT!r}, "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            head = subprocess.check_output([{GIT!r}, "rev-parse", "HEAD"], cwd=root, text=True, timeout=30).strip()
             assert sys.flags.isolated
             assert sys.argv[1:] == [
                 "--project-root", str(root), "--check", "--print-manifest", "--inputs-commit", head,
