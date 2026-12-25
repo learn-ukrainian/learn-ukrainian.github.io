@@ -1,0 +1,268 @@
+"""The check of the sounds must stop a recording that says something else, and must not stop a good one. The model is
+replaced by answers written here, and the vowels are made from their resonances."""
+
+from __future__ import annotations
+
+import base64
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy
+import pytest
+
+from scripts.a1_course import vowels
+from scripts.a1_course.vowels import (
+    centres,
+    hear,
+    judge,
+    judge_pair,
+    letters,
+    main,
+    one_sound_away,
+    stressed,
+    told_apart,
+)
+
+BLANK = 0
+VOCABULARY = {"[PAD]": BLANK, "|": 1} | {letter: n for n, letter in enumerate("абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'-", 2)}
+VOCABULARY["[UNK]"] = len(VOCABULARY)
+HALIA, ANNA = vowels.VOICES["halia"], vowels.VOICES["anna"]
+
+
+def answers(said: str, unsure: dict[int, tuple[str, float]] | None = None) -> Any:
+    """What the model answers for a recording that says ``said``: each letter for one moment, silence around it.
+    ``unsure`` gives a letter a rival with its share of the probability; “?” is a sound the model does not know."""
+    signs = {" ": "|", "?": "[UNK]"}
+    rows, silence = [], numpy.eye(len(VOCABULARY))[BLANK] + 1e-4
+    for i, letter in enumerate(said):
+        shares = numpy.full(len(VOCABULARY), 1e-4)
+        rival, share = (unsure or {}).get(i, (letter, 0.0))
+        shares[VOCABULARY[signs.get(letter, letter)]] = 1 - share
+        shares[VOCABULARY[signs.get(rival, rival)]] += share
+        quiet = numpy.full(len(VOCABULARY), 1e-4)
+        quiet[BLANK] = 1
+        rows += [quiet] * 4 + [shares]
+    rows += [quiet] * 4 if said else [silence] * 40
+    table = numpy.array(rows)
+    return numpy.log(table / table.sum(1, keepdims=True))
+
+
+def fact(said: str, text: str, /, **change: Any) -> dict[str, Any]:
+    """The facts about a recording that says ``said`` and is given for ``text``; its sound is silence."""
+    return hear(answers(said), numpy.zeros(16000), text, VOCABULARY, BLANK) | change
+
+
+def vowel(first: float, second: float, seconds: float = 0.4) -> Any:
+    """A voice of 150 Hz with two resonances, as in a vowel."""
+    from scipy.signal import lfilter
+
+    rate = vowels.RATE
+    sound = numpy.zeros(int(seconds * rate))
+    sound[:: rate // 150] = 1
+    sound = lfilter([1], [1, -1.9, 0.9025], sound)  # a real voice is weaker in its high tones
+    for hertz, width in ((first, 60), (second, 90), (3400, 150), (4300, 200)):
+        size = numpy.exp(-numpy.pi * width / rate)
+        sound = lfilter([1], [1, -2 * size * numpy.cos(2 * numpy.pi * hertz / rate), size**2], sound)
+    return sound / abs(sound).max()
+
+
+@pytest.mark.parametrize(
+    ("said", "text"),
+    [
+        ("кіт", "кит"),
+        ("кит", "кіт"),
+        ("нибо", "не́бо"),
+        ("дєнь", "день"),
+        ("вада", "вода́"),
+        ("ґора", "гора́"),
+        ("рис", "рись"),
+        ("грип", "гриб"),
+        ("молок", "молоко́"),
+        ("ода", "вода́"),
+        ("дорога", "друг"),
+        ("задоволений я задоволений", "я задово́лений"),
+    ],
+)
+def test_a_recording_that_says_something_else_is_wrong(said: str, text: str) -> None:
+    """Defect class: a recording with one wrong sound, a missing end or quite another word passes as its word."""
+    wrong, _ = judge(text, fact(said, text), None)
+    assert len(wrong) == 1
+    assert f"not “{letters(text)}”" in wrong[0]
+    assert judge(said, fact(said, said), None) == ([], [])
+
+
+def test_another_word_is_wrong_even_when_it_is_also_near() -> None:
+    """Defect class: a small doubt about one sound hides that the recording says quite another word."""
+    wrong, doubtful = judge("бу́ти", fact("бути", "бу́ти", said="вчитель", by=1.0, away=6.0), None)
+    assert (wrong, doubtful) == (["says “вчитель”, not “бути”"], [])
+
+
+def test_a_recording_shorter_than_its_text_is_wrong() -> None:
+    """Defect class: a cut file stops the whole run with an error, so nothing is known about any recording."""
+    text = "Добрий день, дуже приємно познайомитись!"
+    short = hear(answers("добр"), vowel(400, 2000, 0.2), text, VOCABULARY, BLANK)
+    assert judge(text, short, None) == (["says “добр”, not “" + letters(text) + "”"], [])
+
+
+def test_a_pause_between_words_hides_nothing() -> None:
+    """Defect class: a pause gives two spaces, or the model an unknown sign, and another text is only doubtful."""
+    for said in ("вчитель  добрий", "вчитель ? добрий"):
+        assert judge("мама", fact(said, "мама"), None) == (["says “вчитель добрий”, not “мама”"], [])
+
+
+def test_silence_is_wrong() -> None:
+    """Defect class: an empty or broken file passes, because no wrong sound is heard in it."""
+    assert judge("кит", fact("", "кит"), None) == (["says nothing, not “кит”"], [])
+
+
+def test_an_unclear_sound_goes_to_a_person() -> None:
+    """Defect class: a recording between two words stops the lesson, or nobody hears of it."""
+    unclear = hear(answers("лист", {1: ("і", 0.7)}), numpy.zeros(16000), "лист", VOCABULARY, BLANK)
+    assert judge("лист", unclear, None) == ([], ["says “ліст”, not “лист”"])
+
+
+def test_weak_vowels_may_come_near_each_other() -> None:
+    """Defect class: a good recording is stopped because “е” and “и” sound alike without stress, as they should."""
+    weak, strong = one_sound_away("метро", {4}), one_sound_away("небо", {1})
+    assert "митро" not in weak
+    assert "нибо" in strong
+    assert "дожка" not in one_sound_away("дошка", {1})  # beside another consonant a voice may change by rule
+
+
+@pytest.mark.parametrize(
+    ("text", "places"),
+    [("вода́", {3}), ("кит", {1}), ("До́брий день!", {1, 8}), ("Мене́ зва́ти …", {3, 7}), ("ім’я́", {3}), ("вода", set())],
+)
+def test_the_stress_is_found_in_the_letters(text: str, places: set[int]) -> None:
+    """Defect class: the measured vowel of a phrase is judged by the stress of another letter."""
+    assert stressed(text) == places
+    assert all(letters(text)[place] in vowels.VOWELS for place in places)
+
+
+def test_the_vowel_is_measured_and_not_guessed() -> None:
+    """Defect class: the resonances of “и” and “і” are mixed up or lie far from the real ones."""
+    for first, second in ((300, 2700), (420, 1900)):
+        measured = vowels._formants(vowel(first, second), 0.05, 0.3)
+        assert measured == pytest.approx((vowels.bark(first), vowels.bark(second)), abs=0.3)
+    assert vowels._formants(numpy.zeros(8000), 0.1, 0.12) is None
+    assert vowels._formants(numpy.zeros(0), 0.1, 0.4) is None  # a broken file
+
+
+@pytest.mark.parametrize(
+    ("text", "place", "distance", "result"),
+    [
+        ("дим", 1, 0.5, "wrong"),
+        ("дим", 1, 0.8, "doubtful"),
+        ("дим", 1, 1.6, "good"),
+        ("кни́га", 2, 0.3, "wrong"),
+        ("мо́рити", 3, 0.3, "doubtful"),  # without stress
+        ("легки́й", 4, 0.3, "doubtful"),  # beside й the vowel comes near і by itself
+        ("ми є", 1, 0.3, "doubtful"),
+        ("Ми ро́бимо", 1, 0.4, "doubtful"),  # in a phrase
+        ("дім", 1, 0.0, "good"),
+    ],
+)
+def test_the_letter_y_must_not_sound_like_i(text: str, place: int, distance: float, result: str) -> None:
+    """Defect class: “дим” by a speaker whose и is nearly і passes, because every recogniser writes “дим”; or a vowel
+    that its neighbours changed stops a good recording."""
+    heard = fact(letters(text), text, vowels=[[place, HALIA[0], HALIA[1] - distance]])
+    wrong, doubtful = judge(text, heard, HALIA)
+    assert ("wrong" if wrong else "doubtful" if doubtful else "good") == result
+    assert judge(text, heard, None) == ([], [])  # nothing to compare with
+
+
+def test_each_speaker_is_judged_by_their_own_voice() -> None:
+    """Defect class: a man's or a stranger's и is compared with the і of another person."""
+    low = [2.5, 12.6]
+    heard = [("Taras", word, fact(word, word, vowels=[[1, *low]])) for word in ("дім", "кіт", "ліс")]
+    middle = centres([*heard, ("Olia", "сік", heard[0][2]), (None, "сік", heard[0][2])])
+    assert middle["Taras"] == pytest.approx(tuple(low))
+    assert middle["anna"] == ANNA
+    assert not {"Olia", None} & middle.keys()  # one word is too little to know a voice
+
+
+def test_only_words_that_differ_in_a_near_sound_are_a_pair() -> None:
+    """Defect class: any two short words count as a pair, or a real one such as “рис” and “рись” is missed."""
+    pairs = [("дім", "дим"), ("Рис", "рись"), ("гриб", "грип"), ("коза́", "коса́"), ("не", "ні"), ("го́ри", "хо́ри")]
+    assert [told_apart(*pair) for pair in pairs] == [1, 3, 3, 2, 1, 0]
+    assert [told_apart(*pair[::-1]) for pair in pairs] == [1, 3, 3, 2, 1, 0]  # the order means nothing
+    others = [("сік", "сім"), ("дім", "дім"), ("тут", "так"), ("рис", "рися"), ("ми", "ти")]
+    assert [told_apart(*pair) for pair in others] == [None] * 5
+
+
+@pytest.mark.parametrize(
+    ("speakers", "distance", "result"),
+    [
+        (("halia", "halia"), 0.4, "wrong"),
+        (("halia", "halia"), 0.8, "doubtful"),
+        (("anna", "anna"), 1.7, "good"),
+        (("anna", "halia"), 1.7, "wrong"),
+        (("", ""), 1.7, "wrong"),
+    ],
+)
+def test_a_pair_must_differ_clearly_and_in_one_voice(speakers: tuple[str, str], distance: float, result: str) -> None:
+    """Defect class: an exercise asks to tell “дім” from “дим” when they sound the same, or by who is speaking."""
+    one = (speakers[0], "дім", fact("дім", "дім", vowels=[[1, 3.0, 15.0]]))
+    other = (speakers[1], "дим", fact("дим", "дим", vowels=[[1, 3.0, 15.0 - distance]]))
+    wrong, doubtful = judge_pair(one, other)
+    assert ("wrong" if wrong else "doubtful" if doubtful else "good") == result
+    assert judge_pair(one, (speakers[0], "сім", other[2])) == ([], [])
+
+
+def test_a_vowel_that_cannot_be_measured_is_not_called_clear() -> None:
+    """Defect class: a pair passes because nothing was measured."""
+    one, other = ("anna", "дім", fact("дім", "дім")), ("anna", "дим", fact("дим", "дим"))
+    assert judge_pair(one, other)[1] == ["“дім” and “дим” must be told apart by ear, but a vowel could not be measured"]
+
+
+def test_a_plain_list_names_the_recording_to_use(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: for a word with several recordings a wrong one is taken, or Commons comes before Anna Ohoiko; or a
+    long run that was stopped begins again."""
+    says = {"a.mp3": "кіт", "b.mp3": "кит", "c.mp3": "кит", "d.mp3": "лист", "e.mp3": "лис"}
+    for name in says:
+        (tmp_path / name).write_bytes(name.encode())
+    commons, anna = "https://commons.wikimedia.org/wiki/File:x.ogg", "https://www.ukrainianlessons.com/x/"
+    rows = [("a.mp3", "кит", "x", anna), ("b.mp3", "кит", "y", commons), ("c.mp3", "кит", "x", anna), ("d.mp3", "лист")]
+    rows.append(("e.mp3", "ліс"))  # its only recording is wrong, so there is none to use
+    (tmp_path / "list.tsv").write_text("".join("\t".join(row) + "\n" for row in rows), encoding="utf-8")
+    asked: list[str] = []
+
+    def hear_all(recordings: Any) -> Any:
+        for path, text in recordings:
+            asked.append(path.name)
+            yield fact(says[path.name], text) | ({"by": 1.0, "instead": "ліст"} if path.name == "d.mp3" else {})
+
+    monkeypatch.setattr(vowels, "hear_all", hear_all)
+    options = [str(tmp_path / "list.tsv"), "--facts", str(tmp_path / "f.jsonl"), "--page", str(tmp_path / "p.html")]
+    assert main(options) == 1
+    printed = [line.split("\t") for line in capsys.readouterr().out.splitlines()]
+    assert [(line[0], line[3]) for line in printed] == [
+        ("wrong", ""),
+        ("good", ""),
+        ("good", "use"),
+        ("doubtful", "use"),
+        ("wrong", ""),
+    ]
+    assert printed[0][4] == "says “кіт”, not “кит”"
+    page = (tmp_path / "p.html").read_text(encoding="utf-8")
+    assert page.count("<audio") == 1
+    assert base64.b64encode(b"d.mp3").decode() in page
+    facts = (tmp_path / "f.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len([json.loads(line) for line in facts]) == 5
+    (tmp_path / "b.mp3").write_bytes(b"a new file")
+    asked.clear()
+    main(options)
+    assert asked == ["b.mp3"]
+
+
+def test_a_list_with_a_missing_file_is_refused(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: a file that is not there, or a line without a word, counts as checked."""
+    (tmp_path / "list.tsv").write_text("no.mp3\tкит\n", encoding="utf-8")
+    assert main([str(tmp_path / "list.tsv")]) == 2
+    (tmp_path / "no.mp3").write_bytes(b"")
+    (tmp_path / "list.tsv").write_text("no.mp3\tб\n", encoding="utf-8")
+    assert main([str(tmp_path / "list.tsv")]) == 2
+    assert "no Ukrainian word" in capsys.readouterr().err
