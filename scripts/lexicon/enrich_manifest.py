@@ -9041,6 +9041,7 @@ def _stage_a_optional(
             evidence["translation_id"] = rows[0][0]
             enrichment["translation"] = translation
     elif (translation.get("en") and translation.get("source") and translation.get("pos", pos) in (pos, source["pos"])
+            and translation["source"] != "Горох (переклад)"
             and " (base form " not in translation["source"] and " (diminutive of " not in translation["source"]):
         enrichment["translation"] = translation
     if source.get("gloss") and any(p.get("source_locator") for p in source.get("source_provenance") or []):
@@ -9048,10 +9049,6 @@ def _stage_a_optional(
     for field in ("etymology", "cefr"):
         if (block.get(field) or {}).get("source"):
             enrichment[field] = block[field]
-    citation = block.get("literary_attestation") or {}
-    if (citation.get("source") and citation.get("chunk_id") and re.search(
-            rf"(?<![\wʼ’'-]){re.escape(lemma)}(?![\wʼ’'-])", citation.get("text", ""))):
-        enrichment["literary_attestation"] = citation
     wiki = source.get("wiki_reference") or {}
     article = wiki.get("wikipedia") or {}
     if wiki.get("attribution") and (not article or (

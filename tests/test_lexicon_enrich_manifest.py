@@ -8124,3 +8124,25 @@ def test_stage_a_bilingual_list_must_match_one_stressed_record(stage_a_store):
     assert project() == (translation, 1)
     translation["en"].append("different reading")
     assert project() == (None, None)
+
+
+def test_stage_a_withholds_unlemmatized_literary_attestation_and_goroh_translation(stage_a_store):
+    """Defect class: wrong_reading_literary_attestation and mixed-language Goroh translation."""
+    reading, card, _ = enrich_manifest_module.stage_a_reading(stage_a_store, "амперметр", "noun", None)
+    source = {
+        "lemma": "амперметр",
+        "pos": "noun",
+        "enrichment": {
+            "translation": {"en": ["cattle", "rinder"], "source": "Горох (переклад)"},
+            "literary_attestation": {
+                "source": "literary_fts",
+                "chunk_id": "653fcba4_c0000",
+                "text": "амперметр у чужому значенні",
+            },
+        },
+    }
+    target: dict[str, object] = {"enrichment": {"definition_cards": [card]}}
+    enrich_manifest_module._stage_a_optional(stage_a_store, source, target, reading, {"reason": "single_reading"})
+    assert "translation" not in target["enrichment"]
+    assert "literary_attestation" not in target["enrichment"]
+    assert target["enrichment"]["definition_cards"] == [card]
