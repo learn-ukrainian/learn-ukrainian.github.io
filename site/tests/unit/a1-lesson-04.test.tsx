@@ -10,6 +10,7 @@ import OddOneOut from '@site/src/components/OddOneOut';
 import { QuizQuestion } from '@site/src/components/Quiz';
 import TypeWords from '@site/src/components/TypeWords';
 import { UnjumbleQuestion } from '@site/src/components/Unjumble';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
 import { exercises, keyboard, lesson, own, recordings } from '@site/src/data/a1/lessons/lesson-04/lesson';
 import { parseProse } from '@site/src/trail-post/lesson/lesson';
 
@@ -53,6 +54,15 @@ describe('A1 lesson 4: recordings', () => {
       for (const token of parseProse(text, lesson.sounds)) if (token.type === 'text') expect(token.text).not.toMatch(/[{}*[\]]/);
     }
   });
+});
+
+test('defect class: the exercise with the videos shows the address of a recording', () => {
+  for (const item of exercises.watch) {
+    const { container } = render(<WatchAndRepeat onClickOnly isUkrainian={false} items={[item]} />);
+    expect(container.textContent).toContain(item.word);
+    expect(container.textContent).not.toContain('/audio/');
+    cleanup();
+  }
 });
 
 const questions = (['riceOrLynx', 'whichOne', 'onTheStreet', 'check'] as const)

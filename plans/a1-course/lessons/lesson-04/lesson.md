@@ -76,7 +76,7 @@ Signs often use capitals. You now know every letter on these five.
 
 In Ukrainian, “letter” is **лі́тера** ▶ and “sound” is **звук** ▶. The soft sign **Ь** has no sound of its own. It shows that the consonant before it is soft.
 
-In lesson 2 you heard soft consonants before **і**, as in **сік** ▶. In **день** ▶ there’s no vowel after the last consonant, so **ь** tells you it’s soft. It does the same between two consonants, as in **О́льга** ▶.
+In lesson 2 you heard soft consonants before **і**, as in **сік** ▶. In **день** ▶ there’s no vowel after the last consonant, so **ь** tells you it’s soft. It does the same in the middle of **О́льга** ▶, between two consonants.
 
 Sometimes a soft consonant is all that distinguishes one word from another.
 

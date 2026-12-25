@@ -119,3 +119,20 @@ The same reader found the lesson ready after three changes. All three are made.
 | With **з** and **б** you can also read … | With the new letters you can also read … | The phrases need **я** and **й** as well. |
 | **Мене́ зва́ти Андрі́й.** with two play signs | one play sign | Every other line with two recordings has one. |
 | Capital **З**: “… curl to the left. The stroke to the next letter …” | “Here the pen lifts.” in between | As with small **б**. |
+
+## The page
+
+The page has the text of [`lesson.md`](lesson.md). These things look different on it:
+
+| In the text | On the page | Why |
+| --- | --- | --- |
+| Exercises 8 and 9, letters and then words by hand | One exercise, 8, so the page has 14 exercises | The handwriting of lesson 1 is one guided exercise too, after the letters are explained. |
+| The jug on the cover and in part 5 | The jug on the cover only | One drawing isn’t shown twice on a page. |
+| The conversation on the street with one ▶ for a line | A button for each word or set phrase | Nobody has recorded the sentences. |
+| The words of part 7 in one table | Words first, phrases under them | A phrase needs a wider column. |
+| “How it’s joined”, “A usual slip” | “Join”, “A usual mistake” | The headings of the handwriting block in lesson 1. |
+| A choice of words in a table | A short question above it, such as “Which word do you hear?” | The quiz needs a question to show. |
+
+After exercises 1, 3 and 11 the page plays the word or the sentence and leaves its button on the screen.
+
+The page job also changed the text in two places. син, суп and Як вас зва́ти? now stand among the words to recognise, because lesson 4 uses them before the course teaches them. The sentence about О́льга puts the name in the middle, so that its full stop can’t slip to a line of its own on a phone.

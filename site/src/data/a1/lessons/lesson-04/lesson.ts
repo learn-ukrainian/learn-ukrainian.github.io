@@ -166,7 +166,7 @@ export const exercises = {
     odd('ь', ['den', 'syn', 'sil', 'hotel'], 'syn', 'син ends in н, with no letter after it.'),
   ],
   watch: sixLetters.filter(([upper]) => upper !== 'Ь').map(([upper, word, , video]) => ({
-    video: `https://www.youtube.com/watch?v=${video}`, letter: `${upper} ${upper.toLowerCase()}`, word: recordings[word].uk, sound: url(word),
+    video: `https://www.youtube.com/watch?v=${video}`, letter: `${upper} ${upper.toLowerCase()}`, word: recordings[word].uk,
   })),
   isItTrue: [
     shown(wide('bread'), 'A loaf of bread with three cuts on top', 'Це хліб.', true, 'хліб is bread.', 'khlib'),
@@ -261,9 +261,12 @@ export const exercises = {
 export const keyboard = [['й', 'у', 'е', 'н', 'г', 'з'], ['х', 'і', 'а', 'р', 'о', 'л'], ['д', 'я', 'м', 'и', 'ь', 'б']];
 
 export const words = {
-  use: cards('ya', 'vowel-i', 'den', 'dobryi', 'khlib', 'dobre', 'mahazyn', 'druh', 'dobryi-den', 'do-pobachennia'),
-  recognise: cards('yak-spravy', 'buvai', 'podruha', 'druzi', 'litera', 'zvuk', 'yak-vas-zvaty', 'bank', 'hotel', 'muzei', 'yohurt', 'sup', 'sil', 'zub', 'syn',
+  use: cards('ya', 'vowel-i', 'den', 'dobryi', 'khlib', 'dobre', 'mahazyn', 'druh'),
+  usePhrases: cards('dobryi-den', 'do-pobachennia'),
+  recognise: cards('podruha', 'druzi', 'litera', 'zvuk', 'bank', 'hotel', 'muzei', 'yohurt', 'sup', 'sil', 'zub', 'syn',
     'rys', 'rys-soft', 'bulka', 'bulka-soft', 'hryb', 'hryp', 'koza', 'kosa', 'holod', 'kholod'),
+  // Phrases need the wide column of a list on its own.
+  recognisePhrases: cards('yak-spravy', 'buvai', 'yak-vas-zvaty'),
 };
 
 /** The recordings of some voices, named in English and linked to their source. A joined phrase is named by its words. */
@@ -315,7 +318,7 @@ export const lesson: Lesson = {
       title: 'The soft sign',
       blocks: [
         { p: 'In Ukrainian, “letter” is {litera} and “sound” is {zvuk}. The soft sign **Ь** has no sound of its own. It shows that the consonant before it is soft.' },
-        { p: 'In lesson 2 you heard soft consonants before **і**, as in {sik}. In {den} there’s no vowel after the last consonant, so **ь** tells you it’s soft. It does the same between two consonants, as in {olha}.' },
+        { p: 'In lesson 2 you heard soft consonants before **і**, as in {sik}. In {den} there’s no vowel after the last consonant, so **ь** tells you it’s soft. It does the same in the middle of {olha}, between two consonants.' },
         { p: 'Sometimes a soft consonant is all that distinguishes one word from another.' },
         { table: [['{rys} rice', '{rys-soft} lynx'], ['{bulka} bread roll', '{bulka-soft} bubble']], head: ['Hard', 'Soft'] },
         { p: '**Ь** never begins a word.' },
@@ -407,8 +410,10 @@ export const lesson: Lesson = {
       blocks: [
         { heading: 'To use' },
         { list: words.use, columns: 2 },
+        { list: words.usePhrases },
         { heading: 'To recognise' },
         { list: words.recognise, columns: 2 },
+        { list: words.recognisePhrases },
         { exercise: { kind: 'type', name: 'Spelling', instruction: 'Type the word you hear without the stress mark.', items: exercises.type, rows: keyboard } },
       ],
     },

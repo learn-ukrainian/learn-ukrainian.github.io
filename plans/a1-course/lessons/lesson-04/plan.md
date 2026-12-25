@@ -2,7 +2,7 @@
 
 The title is the one in `plans/a1-course/lessons.tsv`. “Six letters, and a loaf of bread” stands under it.
 
-Text: [`lesson.md`](lesson.md), complete. The page is a second job. It uses the template of lesson 1 (PR #14267).
+Text: [`lesson.md`](lesson.md), complete. The page is [`lesson.ts`](../../../../site/src/data/a1/lessons/lesson-04/lesson.ts), on the template of lesson 1. [`edit-notes.md`](edit-notes.md) lists where the two look different.
 Afterwards the learner reads six more letters, knows what Ь does, hears a voiced from a voiceless consonant, buys bread politely, and answers Як справи?
 
 ## Situation
@@ -19,11 +19,11 @@ The reading in part 6 brings the day back without a new word.
 | 1 Six letters | Б З Г Й Я Ь, each with print, handwriting, words and a video; Й and И; the two jobs of Я; five signs | 1 to 3 | 12 |
 | 2 The soft sign | лі́тера and звук; what Ь does; рис and рись, бу́лка and бу́лька | 4, 5 | 6 |
 | 3 Voiced and voiceless | four pairs of consonants, three pairs of words, the voiced end of a word | 6, 7 | 7 |
-| 4 By hand | the six letters explained one by one, then traced; words with joins | 8, 9 | 11 |
-| 5 In the shop | the talk in the shop, до́брий, і, bread and salt | 10 | 6 |
-| 6 A friend on the street | Як спра́ви?, the two ways to say goodbye, the name phrases in print, друг, по́друга, дру́зі, a short reading | 11 to 13 | 10 |
-| 7 Words from this lesson | to use, to recognise | 14 | 4 |
-| 8 A short check | six questions | 15 | 2 |
+| 4 By hand | the six letters explained one by one, then traced; words with joins | 8 | 11 |
+| 5 In the shop | the talk in the shop, до́брий, і, bread and salt | 9 | 6 |
+| 6 A friend on the street | Як спра́ви?, the two ways to say goodbye, the name phrases in print, друг, по́друга, дру́зі, a short reading | 10 to 12 | 10 |
+| 7 Words from this lesson | to use, to recognise | 13 | 4 |
+| 8 A short check | six questions | 14 | 2 |
 
 58 minutes together. This is an estimate; nobody has timed a learner. The letter videos on the cards are extra.
 
@@ -38,25 +38,24 @@ The reading in part 6 brings the day back without a new word.
 | 5 With ь or without? | FillIn | spelling the soft sign by ear | 6 |
 | 6 The last sound | GroupSort | voiced and voiceless at the end | 8 |
 | 7 Which one is it? | Quiz | the pairs by ear | 5 |
-| 8 Letters by hand | Handwriting | the six letters | 6 |
-| 9 Words by hand | Handwriting | joins; two words without help | 6 |
-| 10 Your turn in the shop | DialogueBox | saying one’s own lines | 6 |
-| 11 Phrases and meanings | MatchUp | five phrases | 5 |
-| 12 Sentences | Unjumble | word order | 5 |
-| 13 On the street | Quiz | understanding the reading | 3 |
-| 14 Spelling | TypeWords | spelling by ear on Ukrainian keys | 6 |
-| 15 Six questions | Quiz | a look back | 6 |
+| 8 Letters and words by hand | Handwriting | the six letters, joins, two words without help | 12 |
+| 9 Your turn in the shop | DialogueBox | saying one’s own lines | 6 |
+| 10 Phrases and meanings | MatchUp | five phrases | 5 |
+| 11 Sentences | Unjumble | word order | 5 |
+| 12 On the street | Quiz | understanding the reading | 3 |
+| 13 Spelling | TypeWords | spelling by ear on Ukrainian keys | 6 |
+| 14 Six questions | Quiz | a look back | 6 |
 
-Fifteen exercises, eleven types, 83 items. All types are the site’s own.
+Fourteen exercises, eleven types, 83 items. All types are the site’s own.
 OddOneOut, TrueFalse and Unjumble are not in lessons 1 and 2. Lesson 3 keeps Anagram, CountSyllables, PracticeStress, Order and ImageToLetter.
-`scripts/a1_course/exercises.py` has no rule for OddOneOut, TrueFalse and Unjumble yet. The page job adds the three.
-Exercise 12 gives the English sentence with each item, because Де сік і хліб? is as correct as Де хліб і сік?
+`scripts/a1_course/exercises.py` has a rule for each of the three.
+Exercise 11 gives the English sentence with each item, because Де сік і хліб? is as correct as Де хліб і сік?
 
 ## Words
 
 All words that `words.tsv` gives lesson 4 are in the text, with добре and справа as PR #14267 moves them.
-Back from earlier lessons: Ольга, це, не, а, там, тут, сік, кіт, син, суп, рис, мама, тато, Дякую!, Будь ласка!, Привіт!, Як вас звати?, and from lesson 3 де, він, ти, Мене звати … and Як тебе звати?
-To recognise only, because the letters or the pairs need them: банк, готель, музей, йогурт, сіль, зуб, рис, рись, булка, булька, гриб, грип, коза, коса, голод, холод, подруга, Бувай! (lesson 10 teaches it for use).
+Back from earlier lessons: Ольга, це, не, а, там, тут, сік, кіт, рис, мама, тато, Дякую!, Будь ласка!, Привіт!, Як вас звати?, and from lesson 3 де, він, ти, Мене звати … and Як тебе звати?
+To recognise only, because the letters or the pairs need them: син and суп (lessons 18 and 29 teach them for use), банк, готель, музей, йогурт, сіль, зуб, рис, рись, булка, булька, гриб, грип, коза, коса, голод, холод, подруга, Бувай! (lesson 10 teaches it for use).
 Printed Ukrainian uses only the letters of lessons 1 to 4. The two exceptions are Дякую! (ю) and До побачення! (ч), which the learner hears; the text says so.
 магазин is a shop here; журнал comes in lesson 5. The text doesn’t say that магазин can never be anything else, because ULIF has a second noun.
 
@@ -68,10 +67,7 @@ The way of each letter follows І. А. Гусельнікова, «Мій пер
 Г, Я and Ь are not in part 1, and part 2 was not found. They follow the same author’s «Зошит-шаблон з письма. 1 клас», Ранок, 2018, ISBN 978-617-09-0135-4, which uses the same model letters.
 The usual mistakes are the writer’s own. A teacher should confirm them.
 
-The drawings in `site/src/components/letterStrokes.ts` differ from the copybook in two letters, and the page job must bring them together with the text:
-
-- small **б** has no stroke from the bottom of the oval to the next letter;
-- **я** is drawn in two strokes, the copybook writes it in one.
+The drawings in `site/src/components/letterStrokes.ts` follow the copybook. Small **б** has its stroke from the bottom of the oval to the next letter, and **я** is written in one stroke.
 
 ## Language checks
 
@@ -109,19 +105,19 @@ The words that return in the sentences (це, не, а, там, тут, мама
 
 ## Drawings
 
-All from `site/src/trail-post/art/register.json`, used unchanged. Lessons 1 to 3 use none of them.
+All from `site/src/trail-post/art/register.json`. Lessons 1 to 3 use none of them.
 
 | Place | Drawing | Source |
 | --- | --- | --- |
-| Cover and part 5 | `apples-and-jug`, a loaf and apples beside a jug | [Jug, early 20th century, KN-21707](https://honchar.org.ua/collections/detail/1128), Malyi Rozhyn |
+| Cover | `apples-and-jug`, a loaf and apples beside a jug | [Jug, early 20th century, KN-21707](https://honchar.org.ua/collections/detail/1128), Malyi Rozhyn |
 | 3 Voiced and voiceless | `twin-pots`, two pots with one handle, for the pairs | [Twin pots by Vasyl Shostopalets, 1872, KN-8060](https://honchar.org.ua/collections/detail/519), Sokal |
 | 6 A friend on the street | `market-tram`, a tram, a tower and a stall | [Decorated egg “Fish”, 1950–1980, NDF-3189](https://honchar.org.ua/collections/detail/1357), Ivano-Frankivsk region |
 
-To draw for the exercises, in the manner of `lesson-01/pictures.ts`: bread, a shop window, a mushroom, a tooth, rice, a lynx, a bread roll, a bubble, and houses with the signs ГОТЕЛЬ and МУЗЕЙ. The five signs of part 1 can reuse the sign of lesson 1.
+The pictures of the exercises and the five signs are drawn for this lesson, in [`pictures.ts`](../../../../site/src/data/a1/lessons/lesson-04/pictures.ts).
 
 ## Open
 
-- **No person has listened to the files yet.** On 24 December 2026 only their existence and their readers were checked, because Commons limited the downloads. The pairs come first: рис and рись, булка and булька, коза and коса, голод and холод, гриб and грип. In lesson 1 one file of a pair said the other word. If a pair fails, exercises 4 to 7 and the tables of parts 2 and 3 need another.
-- The sentences have no recording as a whole. On the page every word of a sentence is its own button, as in lesson 2. Exercise 12 plays the words one after another.
-- Anna Ohoiko’s letter videos are linked, not watched to the end by a person for exercise 2.
-- `scripts/a1_course` reads a built page. Here only its text rules were run, on `lesson.md`.
+- **No person has listened to the recordings yet.** A speech recogniser heard every file, and [`receipt.json`](receipt.json) keeps what it heard. It doubts nine of this lesson’s own: булка, голод, гриб, грип, рись, сіль, Це, Як тебе звати? and йогурт. Short words often mislead it. Measured, each pair differs as it should: з, г and б have voice, с, х and п have none or less, and рись and булька have the brighter sound beside the consonant that a soft consonant gives.
+- The joined sentences come from single words, sometimes in two voices. “Мене звати Андрій.” is one of them. The conversation on the street has a button for each word.
+- Anna Ohoiko’s six letter videos open in the page. YouTube asked the test browser to prove that it isn’t a robot, so nobody has seen them play there.
+- The usual slips in the handwriting are the writer’s own. A teacher should confirm them.
