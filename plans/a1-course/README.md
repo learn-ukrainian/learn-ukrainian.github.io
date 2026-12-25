@@ -204,6 +204,7 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; none is lost, silent, cut, late or much louder than the others |
 | Sounds | each recording clearly says its word: no і for и, no и for і or е, no а for a weak о, no hard ґ for г, no soft consonant before е or и, no missing end; two words that an exercise asks to tell apart by ear differ clearly and are said by one speaker |
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
+| Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
 
 CI has no dictionaries. So the writer runs the check with `--receipts`: it asks VESUM and the stress sources and
 writes their answers to `lessons/lesson-NN/receipt.json`, which is committed with the lesson. When the Ukrainian on

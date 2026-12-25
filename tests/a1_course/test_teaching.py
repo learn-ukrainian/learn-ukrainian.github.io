@@ -6,7 +6,9 @@ import pytest
 
 from scripts.a1_course import course, text, ukrainian
 from scripts.a1_course.page import Page, plain, read_page
-from tests.a1_course.test_check import facts, island
+from tests.a1_course.test_check import ALL_LETTERS, PARTS, facts, island, run
+from tests.a1_course.test_check import lesson as built_lesson
+from tests.test_stress import sentence_stress_db  # noqa: F401  (a fixture)
 
 
 def lesson(number: int) -> dict:
@@ -133,3 +135,58 @@ def test_english_directions_glossary_labels_and_credits_are_not_lesson_headings(
     assert not text.unit_faults(page_at(tmp_path, 29, body), 4)
     bad = body.replace("Read / Ми", "Read")
     assert len(text.unit_faults(page_at(tmp_path, 29, bad), 4)) == 1
+
+
+@pytest.mark.parametrize(
+    ("sentences", "reason"),
+    [
+        ("У мене́ кіт.", "in “у мене” the stress of “мене́” is wrong: ме́не"),
+        ("Мене́ зва́ти кіт. У мене кіт.", "“у мене” needs a stress mark, and the lesson never prints ме́не"),
+        ("У ме́не кіт. У мене кіт. Мене́ зва́ти кіт.", None),
+        ("Кіт у ___ мене́ зва́ти.", None),
+    ],
+)
+def test_the_command_refuses_a_stress_that_the_phrase_makes_wrong(
+    sentences: str, reason: str | None, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect: “у мене́” passes, or an unmarked “у мене” does, because each stress of the word is right somewhere."""
+    code, out = run(tmp_path, capsys, built_lesson(PARTS, letters=ALL_LETTERS, text=f"<p>{sentences}</p>"))
+    assert (code, (reason or "0 fault(s)") in out) == (1 if reason else 0, True), out
+
+
+@pytest.mark.parametrize(
+    ("sentence", "faults"),
+    [
+        ("Два брати́.", ["in “два брати” the stress of “брати́” is wrong: бра́ти"]),
+        ("Дві сестри.", ["“дві сестри” needs a stress mark, and the lesson never prints сестри́"]),
+        ("Два бра́ти. Два брати.", []),
+    ],
+)
+def test_a_noun_after_a_numeral_is_checked_with_the_dictionaries(
+    sentence: str,
+    faults: list[str],
+    sentence_stress_db: object,  # noqa: F811
+    tmp_path: Path,
+) -> None:
+    """Defect: “два брати́” passes, because “брати́” is right without the numeral."""
+    page = page_at(tmp_path, 18, f"<p>{sentence}</p>")
+    assert ukrainian.phrase_stress(page) == [["Title", fault] for fault in faults]
+
+
+@pytest.mark.parametrize("known", [None, [["talk", "wrong stress"]], []])
+def test_ci_does_not_pass_a_numeral_that_no_dictionary_has_seen(known: list | None, tmp_path: Path) -> None:
+    """Defect: CI has no dictionaries, so an old receipt or one with a fault would let “два брати́” through."""
+    page = page_at(tmp_path, 18, "<p>Два брати́.</p>")
+    receipt = facts(page.path) | ({} if known is None else {"phrases": known})
+    found = [str(f) for f in ukrainian.ukrainian_faults(page, receipt, lesson(18), [])]
+    assert any("older than the check of stress" in f for f in found) == (known is None)
+    assert any("wrong stress" in f for f in found) == bool(known)
+
+
+def test_receipts_are_not_written_when_the_stress_check_is_blind(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect: without a complete ULIF the sentence check says nothing, and its silence is stored as a pass."""
+    monkeypatch.setattr("scripts.verification.stress.check_sentence_stress", lambda _: [])
+    with pytest.raises(ValueError, match="misses a known fault"):
+        ukrainian.ask_dictionaries(page_at(tmp_path, 18, "<p>Два брати́.</p>"))

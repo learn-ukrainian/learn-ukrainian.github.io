@@ -452,7 +452,7 @@ def test_receipts_renew_sound_time_only_when_recording_changes(tmp_path: Path) -
     receipt = folder / "receipt.json"
     old = "2001-01-01T00:00:00Z"
     sound = {SOUND: {"sha256": "a" * 64, "loudness": -18}}
-    receipt.write_text(json.dumps({"ukrainian": facts(page), "sound": sound, "sound_recorded_at": old}))
+    receipt.write_text(json.dumps({"ukrainian": {**facts(page), "phrases": []}, "sound": sound, "sound_recorded_at": old}))
     course_data = SimpleNamespace(table={"lessons.tsv": [ROW], "words.tsv": TABLE}.__getitem__, LETTERS=[])
     with patch.object(check, "listen", return_value=sound):
         check.check_lesson(1, [page], course_data, tmp_path / "dist", tmp_path, tmp_path, write=True)
@@ -490,12 +490,16 @@ def test_a_receipt_holds_what_the_dictionaries_say(tmp_path: Path, capsys: pytes
     places = ["--dist", str(tmp_path / "dist"), "--data", str(tmp_path), "--receipt-dir", str(tmp_path)]
     course = SimpleNamespace(table={"lessons.tsv": [ROW], "words.tsv": []}.__getitem__, LETTERS=["маотук"])
     problem = {"problems": [{"form": "кушать", "locations": [[1, 0, 6]]}]}
+    moved = {"word": "брати́", "phrase": "два брати́", "expected": ["бра́ти"]}
     with (
         patch.object(check, "tables", lambda: course),
         patch("scripts.verification.vesum.verify_words", lambda _: vesum),
         patch("scripts.verification.stress.verify_stresses", stresses),
         patch("scripts.verification.check_text.check_text", lambda **_: problem),
+        patch("scripts.verification.stress.check_sentence_stress", lambda text: [moved] if "брати" in text else []),
     ):
+        old = json.dumps({"ukrainian": {**facts(folder / "index.html")}})  # written before phrases were checked
+        (tmp_path / "lesson-01/receipt.json").write_text(old, encoding="utf-8")
         check.main([*places, "--receipts"])
         out = capsys.readouterr().out
         check.main([*places, "--receipts"])
@@ -506,6 +510,7 @@ def test_a_receipt_holds_what_the_dictionaries_say(tmp_path: Path, capsys: pytes
     assert receipt["words"]["олена"] == {"lemmas": ["Олена"], "stress": ["оле́на"], "name": "always"}
     assert receipt["words"]["роман"] == {"lemmas": ["Роман", "роман"], "stress": ["ро́ман", "рома́н"], "name": "always"}
     assert receipt["words"]["зима"]["name"] == "perhaps"
+    assert receipt["phrases"] == []
     assert receipt["russianisms"] == [{"form": "кушать", "place": "Hello!"}]
     assert "for a person: no dictionary has the stress of “кушать”" in out
     assert "for a person: “за́мок” can also be “замо́к”" in out

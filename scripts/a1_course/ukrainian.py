@@ -20,6 +20,7 @@ WORD = re.compile("[А-Яа-яЄєІіЇїҐґЁё\u0301'-]+")
 VOWEL = re.compile("[аеєиіїоуюя]", re.I)
 GAP = re.compile(r"\S*(?:_|\[blank\])\S*")  # a word with a gap is not a word yet
 FOREIGN = re.compile("[A-Za-zÀ-ž“”]+")  # Russian letters stay: a word with them is a fault
+COUNTED = re.compile(r"(?<![а-яіїєґ'])(?:два|дві|три|чотири)[\s-]+[а-яіїєґ]")  # a numeral can move the stress of its noun
 
 
 def phrases(page: Page) -> list[tuple[str, str]]:
@@ -52,12 +53,41 @@ def digest(page: Page) -> str:
     return hashlib.sha256("\n".join(sorted(text for text, _ in phrases(page))).encode()).hexdigest()
 
 
+def phrase_stress(page: Page) -> list[list[str]]:
+    """Stress that the phrase decides, not the word: “у ме́не” beside “мене́”, “два бра́ти” beside “брати́”. Each fault is
+    a place and a reason. A noun after a numeral needs the dictionaries; without them only the pronouns are checked."""
+    from scripts.verification.stress import check_sentence_stress
+
+    # A gap breaks the phrase, so the words on its two sides are not read together.
+    pieces = {
+        piece: line.place for line in reversed(page.lines) for piece in FOREIGN.split(GAP.sub(" | ", line.text))
+    }
+    printed = {word.lower() for piece in pieces for word in words(piece) if ACUTE in word}
+    found = []
+    for piece, place in reversed(pieces.items()):
+        # The check passes over a word without a mark. With a mark on every vowel, the word is reported
+        # wherever the phrase decides its stress.
+        marked = WORD.sub(lambda w: w[0] if ACUTE in w[0] else VOWEL.sub(lambda v: v[0] + ACUTE, w[0]), piece)
+        for fault in check_sentence_stress(marked):
+            right = " or ".join(fault["expected"])
+            if fault["word"] in piece:
+                reason = f"in “{plain(fault['phrase'])}” the stress of “{fault['word']}” is wrong: {right}"
+            elif printed.isdisjoint(form.lower() for form in fault["expected"]):
+                reason = f"“{plain(fault['phrase'])}” needs a stress mark, and the lesson never prints {right}"
+            else:  # as with single words, one mark in the lesson is enough
+                continue
+            found.append([place, reason])
+    return found
+
+
 def ask_dictionaries(page: Page) -> dict[str, Any]:
     """What VESUM, ULIF and the calque lists say about the lesson. Needs the local dictionaries."""
     from scripts.verification.check_text import check_text
-    from scripts.verification.stress import verify_stresses
+    from scripts.verification.stress import check_sentence_stress, verify_stresses
     from scripts.verification.vesum import verify_words
 
+    if not check_sentence_stress(f"два брати{ACUTE}"):  # it says nothing at all when a dictionary is missing
+        raise ValueError("the check of stress in a sentence misses a known fault: VESUM or ULIF is not complete here")
     texts, places = zip(*phrases(page), strict=True)
     forms = sorted({plain(word) for text in texts for word in words(text)})
     vesum = verify_words([spelling for form in forms for spelling in (form, form.capitalize(), form.upper())])
@@ -71,7 +101,7 @@ def ask_dictionaries(page: Page) -> dict[str, Any]:
     for start in range(0, len(asked), 500):
         for row in verify_stresses(asked[start : start + 500])["words"]:
             stresses[row["input"].lower()] |= {reading["stressed_form"].lower() for reading in row["readings"]}
-    facts: dict[str, Any] = {"sha256": digest(page), "words": {}, "russianisms": []}
+    facts: dict[str, Any] = {"sha256": digest(page), "words": {}, "russianisms": [], "phrases": phrase_stress(page)}
     for form in forms:
         analyses = [row for spelling in (form, form.capitalize(), form.upper()) for row in vesum.get(spelling) or []]
         fact: dict[str, Any] = {"lemmas": sorted({row["lemma"] for row in analyses}), "stress": sorted(stresses[form])}
@@ -198,10 +228,14 @@ def ukrainian_faults(page: Page, facts: dict[str, Any] | None, row: dict, table:
     if not facts or facts["sha256"] != digest(page):
         state = "is old: the Ukrainian changed after it" if facts else "is missing"
         return [Fault(page.lesson, "receipt", f"the dictionary receipt {state}; run the check with --receipts")]
+    if "phrases" not in facts and any(COUNTED.search(plain(text)) for text, _ in phrases(page)):
+        reason = "the dictionary receipt is older than the check of stress after a numeral; run the check with --receipts"
+        return [Fault(page.lesson, "receipt", reason)]
     places = page_words(page)
     found = [
         (place, f"VESUM has no form “{w}”") for w, place in places.items() if not facts["words"][plain(w)]["lemmas"]
     ]
     found += [(bad["place"], f"Russianism “{bad['form']}”") for bad in facts["russianisms"]]
     found += [*_stress_faults(places, facts, table), *_table_faults(page, places, facts, row, table)]
+    found += [(place, reason) for place, reason in [*facts.get("phrases", []), *phrase_stress(page)]]
     return [Fault(page.lesson, place, reason) for place, reason in dict.fromkeys(found)]

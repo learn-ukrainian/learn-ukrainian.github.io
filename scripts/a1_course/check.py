@@ -104,7 +104,8 @@ def check_lesson(
     receipt = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     about = sources(page, data / f"lesson-{number:02d}/lesson.ts", SITE)
     if write:
-        if receipt.get("ukrainian", {}).get("sha256") != digest(page):
+        known = receipt.get("ukrainian", {})
+        if known.get("sha256") != digest(page) or "phrases" not in known:
             receipt["ukrainian"] = ask_dictionaries(page)
         sound = listen(page, dist, receipt.get("sound", {}), about)
         # A new sound check invalidates later readings. Reusing the same
