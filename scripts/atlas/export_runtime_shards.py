@@ -65,6 +65,7 @@ from scripts.atlas.word_card_certification import (
 )
 from scripts.etymology.transliterate import transliterate
 from scripts.lexicon.source_attribution import withhold_legacy_soviet_citations
+from scripts.lexicon.source_heteronyms import stage_a_inventory, validate_named_definitions, validate_projection
 
 try:
     from lu_machinery.lib.readonly_sqlite import SQLiteConnection
@@ -547,6 +548,28 @@ class EntryReplay:
     ) -> None:
         self._conn = conn
         self._practice_levels_by_slug = practice_levels_by_slug
+        try:
+            metadata = {
+                key: json.loads(raw) for key, raw in conn.execute(
+                    "SELECT key, value_json FROM manifest_metadata WHERE key IN ('stage_a_projection','stage_a_descriptions')"
+                )
+            }
+        except (TypeError, ValueError) as exc:
+            raise ExportError("Unreadable Stage A description inventory or projection") from exc
+        self._descriptions = metadata.get("stage_a_descriptions")
+        if "stage_a_descriptions" in metadata and (
+            not isinstance(self._descriptions, dict)
+            or not all(isinstance(digest, str) for digest in self._descriptions.values())
+        ):
+            raise ExportError("Invalid Stage A description inventory")
+        try:
+            self._seals = stage_a_inventory(metadata)
+        except ValueError as exc:
+            raise ExportError(str(exc)) from exc
+        if self._seals:
+            public = conn.execute("SELECT slug FROM article_payloads WHERE is_public_route=1")
+            if set(self._seals).difference(row[0] for row in public):
+                raise ExportError("missing Stage A public route")
         self.withholding: dict[str, Any] = {
             "stage": "export", "entries_touched": 0, "citations_withheld": 0, "by_section": {},
             "clauses_withheld": 0, "items_withheld": 0, "items_kept": 0, "gate_notes_removed": 0,
@@ -593,6 +616,15 @@ class EntryReplay:
         if not isinstance(entry, dict):
             raise ExportError(f"payload_json for {row['slug']!r} is not an object")
 
+        slug = str(row["slug"])
+        if slug in self._seals:
+            try:
+                validate_projection(slug, entry, self._seals)
+            except ValueError as exc:
+                raise ExportError(str(exc)) from exc
+            if (row["entry_type"] != entry["entry_type"] or row["display_head"] != entry["lemma"]
+                    or row["cefr"] != ((entry.get("enrichment") or {}).get("cefr") or {}).get("level")):
+                raise ExportError("changed Stage A search fields")
         is_word_card = looks_like_card(entry)
         if is_word_card:
             _runtime_card(entry, row["entry_type"])
@@ -608,8 +640,12 @@ class EntryReplay:
 
         try:
             entry, withdrawn = withhold_legacy_soviet_citations(entry)
+            validate_named_definitions(entry, self._descriptions)
+            validate_projection(slug, entry, self._seals)
+            if self._descriptions is not None and not entry.get("form_of") and row["gloss"] != entry.get("gloss"):
+                raise ValueError("unapproved Atlas search description")
         except ValueError as exc:
-            raise ExportError(f"СУМ-11 citation withholding failed for {row['slug']!r}: {exc}") from exc
+            raise ExportError(f"Atlas definition or СУМ-11 citation withholding failed for {row['slug']!r}: {exc}") from exc
         self.withholding["entries_touched"] += withdrawn["entries_touched"]
         self.withholding["citations_withheld"] += withdrawn["citations_withheld"]
         for metric in ("clauses_withheld", "items_withheld", "items_kept", "gate_notes_removed",
@@ -645,6 +681,8 @@ class EntryReplay:
                ORDER BY relation, related_slug, provenance, component_role""",
             (slug,),
         ).fetchall()
+        if slug in self._seals and relations:
+            raise ExportError("unbound Stage A lexical relation")
         provenance = conn.execute(
             """SELECT source_family, source_locator, extraction_mode
                FROM article_provenance

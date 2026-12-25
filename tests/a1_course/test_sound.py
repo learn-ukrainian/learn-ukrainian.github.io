@@ -193,6 +193,21 @@ def test_the_source_is_read_from_the_lesson(lesson: str, known: dict, tmp_path: 
     assert ("kava.mp3: has no source we may use" in faults) == (not known)
 
 
+@pytest.mark.site_toolchain
+def test_a_lesson_with_a_drawing_of_the_register_has_sources(tmp_path: Path, folder: Path) -> None:
+    """Defect class: a lesson shows a scene of the art register, and the check stops instead of reading its sources."""
+    (tmp_path / "index.html").write_text(PAGE.format(more=""), encoding="utf-8")
+    page = read_page(tmp_path / "index.html", 1)
+    data = tmp_path / "lesson.ts"
+    register = SITE / "src/trail-post/art/scenes"
+    data.write_text(
+        f"import {{ scene }} from '{register}';\nexport const cover = scene('bird-whistles');\n"
+        f"export const recordings = {{ kava: {{ source: '{FILE}' }} }};",
+        encoding="utf-8",
+    )
+    assert sound.sources(page, data, SITE) == {"kava": FILE}
+
+
 def test_what_the_recogniser_doubts_goes_to_a_person() -> None:
     """Defect class: a wrong word is lost, or the machine decides alone."""
     facts = {"/a.mp3": {"text": "кит", "heard": "Кіт."}, "/b.mp3": {"text": "Приві́т!", "heard": "Привіт."}}

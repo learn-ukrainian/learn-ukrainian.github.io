@@ -4,9 +4,15 @@ import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import { pickChipColor } from './chipColors';
 import { shuffleNotCorrect } from './utils';
+import SayWord, { AnswerSound, type ItemSound } from './SayWord';
 import { stripStress, toGraphemes } from './graphemes';
 
 interface AnagramQuestionProps {
+  /**
+   * @schemaDescription Recording to listen to before answering; it plays again after the answer.
+   * @ukrainianText false
+   */
+  sound?: ItemSound;
   /**
    * @schemaDescription Scrambled value consumed by this component.
    * @ukrainianText true
@@ -34,7 +40,7 @@ interface AnagramQuestionProps {
   isUkrainian?: boolean;
 }
 
-export function AnagramQuestion({ scrambled, answer, hint, explanation, isUkrainian }: AnagramQuestionProps) {
+export function AnagramQuestion({ scrambled, answer, hint, explanation, sound, isUkrainian }: AnagramQuestionProps) {
   // Parse scrambled letters (space-separated) and shuffle so they're never in correct order
   const letters = useMemo(() => {
     const rawLetters = scrambled.split(' ').filter(l => l.trim());
@@ -126,6 +132,7 @@ export function AnagramQuestion({ scrambled, answer, hint, explanation, isUkrain
 
   return (
     <div className={styles.anagramQuestion} data-activity="anagram-question">
+      {sound && <SayWord url={sound.url} label="the word" />}
       {hint && <p className={styles.hint}>💡 {hint}</p>}
       {/* Answer Zone */}
       <div
@@ -207,6 +214,7 @@ export function AnagramQuestion({ scrambled, answer, hint, explanation, isUkrain
         >
           {isCorrect ? correctLabel : `${incorrectLabel} ${answer}`}
           {explanation && <p className={styles.explanation} data-activity="explanation">{explanation}</p>}
+          <AnswerSound sounds={sound} />
         </div>
       )}
     </div>
@@ -214,6 +222,11 @@ export function AnagramQuestion({ scrambled, answer, hint, explanation, isUkrain
 }
 
 interface AnagramItem {
+  /**
+   * @schemaDescription Recording to listen to before answering; it plays again after the answer.
+   * @ukrainianText false
+   */
+  sound?: ItemSound;
   /**
    * @schemaDescription Scrambled value consumed by this component.
    * @ukrainianText true
@@ -281,6 +294,7 @@ export default function Anagram({ items, instruction, children, isUkrainian: bak
             answer={item.answer}
             hint={item.hint}
             explanation={item.explanation}
+            sound={item.sound}
             isUkrainian={isUkrainian}
           />
         )) : children}

@@ -1,0 +1,84 @@
+---
+// Design 2 of the A1 entrance: the first lesson as a letter, and the course as one sheet of stamps.
+import './a1.css';
+import './stamps.css';
+import Scene from '../entrance/Scene.astro';
+import TrailPostShell from '../shell/TrailPostShell.astro';
+import Able from './Able.astro';
+import Lessons from './Lessons.astro';
+import Start from './Start.astro';
+import { openLine, openState, type Unit } from './course';
+import { FREE, LANGUAGE, STEPS, TIME } from './words';
+
+interface Props {
+  units: Unit[];
+}
+const { units } = Astro.props;
+---
+<TrailPostShell lang="en" title="Ukrainian for beginners" section={{ href: Astro.url.pathname, name: 'Ukrainian for beginners' }} marks={['sun']}>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <a slot="tools" href="#course">All lessons</a>
+  <div class="a1 a1-stamps">
+    <div class="wrap letter">
+      <div class="hail">
+        <h1><span data-for="new">Your first Ukrainian lesson</span><span data-for="back" hidden>Your Ukrainian lessons</span></h1>
+        <p class="opening" data-for="new">You don’t need to know a single letter yet. The course begins with the alphabet and a greeting. By the end you can talk with a friend about your life, in Ukrainian.</p>
+        <Start units={units} />
+        <p class="state">{openLine(units)} {FREE}</p>
+      </div>
+      <figure class="big">
+        <div class="paper"><div class="stamp"><Scene id="bird-with-letter" /></div></div>
+        <figcaption>Drawn for this site after <a href="https://honchar.org.ua/collections/detail/2066">a painting by Halyna Kalenchenko, Ivan Honchar Museum, Kyiv</a></figcaption>
+      </figure>
+    </div>
+
+    <section class="lesson">
+      <div class="wrap">
+        <h2>How a lesson goes</h2>
+        <ol class="steps">
+          {STEPS.map(({ name, text }) => <li><b>{name}</b><span>{text}</span></li>)}
+        </ol>
+        <p>{TIME} {LANGUAGE}</p>
+      </div>
+    </section>
+
+    <section class="wrap after">
+      <h2>What you can do after the course</h2>
+      <Able units={units} count={4} />
+    </section>
+
+    <section id="course" class="wrap">
+      <h2>The whole course on one sheet</h2>
+      <p>Each stamp is a unit and says what you can do after it. It opens to show its lessons.</p>
+      <div class="sheet">
+        {units.map((unit) => {
+          const open = openState(unit) !== 'coming';
+          return (
+            <details id={`unit-${unit.number}`} name="unit">
+              <summary>
+                <span class="stamp">
+                  {unit.scene
+                    ? <Scene id={unit.scene} />
+                    : <span class="scene blank" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#tp-m-sun" /></svg></span>}
+                  <small>Unit {unit.number} <em class:list={{ tag: open }}>{openState(unit)}</em></small>
+                  <b>{unit.title}</b>
+                  <span class="goal">{unit.goal}</span>
+                  <span class="more">Lessons</span>
+                </span>
+              </summary>
+              <div class="drawer">
+                {!open && <p>These lessons are not open yet.</p>}
+                <Lessons unit={unit} />
+              </div>
+            </details>
+          );
+        })}
+      </div>
+      <p class="foot">The drawings were made for this site after objects in Ukrainian museums.</p>
+    </section>
+  </div>
+</TrailPostShell>
+<script>
+  import { initReturn } from './last-lesson';
+  initReturn();
+</script>

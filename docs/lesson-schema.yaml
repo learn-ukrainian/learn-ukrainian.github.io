@@ -2,7 +2,7 @@ schema_version: "1.0"
 generator_version: "1.0.0"
 generated_from:
   components_dir: site/src/components/{*.tsx, *.astro}
-  components_sha256: 6d519574628d7deda44df7e1d6881581fdb1261158bd5c73b6d8988962138a14
+  components_sha256: f4e35a259d4988e4d97a2681cda7e6cb194412776bfba9429f858cfbcb78e470
   config_tables_sha256: 630f93d171d2daa5a6b90fc452350fe1915a503db02207c72716ad38e570bad1
   lesson_contract_sha256: aa26f331d9277420224d39028ebaa1ebee39b7590a62d53764366a88afdf067b
 components:
@@ -34,6 +34,10 @@ components:
         default: false
     nested_types:
       AnagramItem:
+      - name: sound
+        type: ItemSound
+        description: Recording to listen to before answering; it plays again after the answer.
+        ukrainian_text: 'false'
       - name: scrambled
         type: string
         description: Scrambled value consumed by this component.
@@ -352,6 +356,11 @@ components:
         description: Array of activity items rendered by the component.
         ukrainian_text: 'true'
       optional:
+      - name: isUkrainian
+        type: boolean
+        description: UI language flag for Ukrainian labels and feedback.
+        ukrainian_text: 'false'
+        default: false
       - name: instruction
         type: string
         description: Instruction shown to the learner above the activity.
@@ -362,6 +371,10 @@ components:
         ukrainian_text: 'false'
     nested_types:
       CountSyllablesItem:
+      - name: sound
+        type: ItemSound
+        description: Recording to listen to before answering; it plays again after the answer.
+        ukrainian_text: 'false'
       - name: word
         type: string
         description: Ukrainian word shown to the learner.
@@ -944,6 +957,10 @@ components:
         description: Array of activity items rendered by the component.
         ukrainian_text: 'true'
       optional:
+      - name: englishOnly
+        type: boolean
+        description: Keeps labels, help and feedback in English whatever the site language is, for learners who cannot read Ukrainian yet.
+        ukrainian_text: 'false'
       - name: instruction
         type: string
         description: Instruction shown to the learner above the activity.
@@ -955,6 +972,10 @@ components:
         default: false
     nested_types:
       FillInItem:
+      - name: sound
+        type: ItemSound
+        description: Recording to listen to before answering; it plays again after the answer.
+        ukrainian_text: 'false'
       - name: sentence
         type: string
         description: Sentence shown to the learner.
@@ -1165,6 +1186,14 @@ components:
         description: Groups value consumed by this component.
         ukrainian_text: 'true'
       optional:
+      - name: sounds
+        type: Record<string, string>
+        description: Recordings by word; a tile plays its word when it is tapped.
+        ukrainian_text: 'false'
+      - name: englishOnly
+        type: boolean
+        description: Keeps labels, help and feedback in English whatever the site language is, for learners who cannot read Ukrainian yet.
+        ukrainian_text: 'false'
       - name: instruction
         type: string
         description: Instruction shown to the learner above the activity.
@@ -1178,6 +1207,65 @@ components:
     example:
       groups: {}
       instruction: Приклад
+    deprecated: false
+    deprecation_reason: null
+  Handwriting:
+    tab: lesson
+    level_scope: *id001
+    activity_type: null
+    placement: n/a
+    props:
+      required:
+      - name: lines
+        type: string[]
+        description: Letters, words or sentences shown in joined handwriting, one tracing pad each.
+        ukrainian_text: 'true'
+      optional:
+      - name: instruction
+        type: string
+        description: Instruction shown to the learner above the pads.
+        ukrainian_text: 'false'
+      - name: print
+        type: boolean
+        description: Shows printed letters with numbered strokes instead of joined handwriting.
+        ukrainian_text: 'false'
+      - name: copy
+        type: string
+        description: One word to write on an empty line, without a model to trace.
+        ukrainian_text: 'true'
+      - name: guided
+        type: boolean
+        description: 'Set when a HandwritingGuide stands before the practice: the two then link to each other.'
+        ukrainian_text: 'false'
+    nested_types: {}
+    example:
+      lines:
+      - Приклад
+      instruction: Приклад
+    deprecated: false
+    deprecation_reason: null
+  HandwritingGuide:
+    tab: lesson
+    level_scope: *id001
+    activity_type: null
+    placement: n/a
+    props:
+      required:
+      - name: letters
+        type: LetterGuide[]
+        description: The letters to teach, made by letterGuides() from their capitals.
+        ukrainian_text: 'false'
+      - name: words
+        type: string[]
+        description: Two or three words of the lesson, written as one joined line.
+        ukrainian_text: 'true'
+      optional: []
+    nested_types: {}
+    example:
+      letters:
+      - <LetterGuide>
+      words:
+      - Приклад
     deprecated: false
     deprecation_reason: null
   HashTabSync:
@@ -1279,6 +1367,14 @@ components:
         default: false
     nested_types:
       ImageToLetterItem:
+      - name: sound
+        type: ItemSound
+        description: Recording heard after the answer.
+        ukrainian_text: 'false'
+      - name: alt
+        type: string
+        description: What a drawing shows, without naming the answer.
+        ukrainian_text: 'false'
       - name: cue_image
         type: ChoiceImage
         description: The cited picture's alt text and publication credit.
@@ -1341,6 +1437,18 @@ components:
         ukrainian_text: 'true'
     nested_types:
       LetterEntry:
+      - name: handwriting
+        type: string
+        description: Picture of the letter written by hand.
+        ukrainian_text: 'false'
+      - name: sound
+        type: string
+        description: Recording of the key word.
+        ukrainian_text: 'false'
+      - name: video
+        type: string
+        description: YouTube id of a video about the letter; it loads only when it is started.
+        ukrainian_text: 'false'
       - name: upper
         type: string
         description: Upper value consumed by this component.
@@ -1545,6 +1653,23 @@ components:
       pairs:
       - <MatchPair>
       instruction: <ReactNode>
+    deprecated: false
+    deprecation_reason: null
+  MatchUpAloud:
+    tab: lesson
+    level_scope: *id001
+    activity_type: null
+    placement: n/a
+    props:
+      required:
+      - name: sounds
+        type: Record<string, string>
+        description: Recordings by left item; a left tile plays when it is tapped.
+        ukrainian_text: 'false'
+      optional: []
+    nested_types: {}
+    example:
+      sounds: <Record<string, string>>
     deprecated: false
     deprecation_reason: null
   MechanicsPractice:
@@ -1776,6 +1901,10 @@ components:
         description: Zero-based order indices for the correct sequence.
         ukrainian_text: 'false'
       optional:
+      - name: sounds
+        type: Record<string, string>
+        description: Recordings by line; a line plays when it is tapped.
+        ukrainian_text: 'false'
       - name: explanation
         type: string
         description: Feedback explanation shown after the learner checks the order.
@@ -2389,8 +2518,20 @@ components:
         description: UI language flag for Ukrainian labels and feedback.
         ukrainian_text: 'false'
         default: false
+      - name: englishOnly
+        type: boolean
+        description: Keeps labels, help and feedback in English whatever the site language is, for learners who cannot read Ukrainian yet.
+        ukrainian_text: 'false'
     nested_types:
       QuizQuestionItem:
+      - name: sounds
+        type: ItemSound[]
+        description: Recordings shown with the feedback; the first one plays at once.
+        ukrainian_text: 'true'
+      - name: image
+        type: '{ src: string; alt: string }'
+        description: Optional picture shown under the question; alt describes it without giving the answer.
+        ukrainian_text: 'false'
       - name: host
         type: '{ kind: string; url?: string; label?: string; audioStart?: number; audioEnd?: number; credit?: AudioCredit; }'
         description: Locked media host with optional audio bounds in seconds and a linked source credit.
@@ -2604,6 +2745,35 @@ components:
     example:
       title: Приклад
       children: <p>Приклад вмісту.</p>
+    deprecated: false
+    deprecation_reason: null
+  SayWord:
+    tab: lesson
+    level_scope: *id001
+    activity_type: null
+    placement: n/a
+    props:
+      required:
+      - name: url
+        type: string
+        description: Address of the recording.
+        ukrainian_text: 'false'
+      optional:
+      - name: text
+        type: string
+        description: The word or phrase on the button; leave it out when the learner must not see it yet.
+        ukrainian_text: 'true'
+      - name: mark
+        type: string
+        description: Part of the text to show in colour, such as the vowel a row is about.
+        ukrainian_text: 'true'
+      - name: label
+        type: string
+        description: Spoken label for a button without text, in English.
+        ukrainian_text: 'false'
+    nested_types: {}
+    example:
+      url: Приклад
     deprecated: false
     deprecation_reason: null
   Select:
@@ -2826,6 +2996,29 @@ components:
     example:
       title: Приклад
       sourceText: Приклад
+      instruction: Приклад
+    deprecated: false
+    deprecation_reason: null
+  StressWords:
+    tab: lesson
+    level_scope: *id001
+    activity_type: null
+    placement: n/a
+    props:
+      required:
+      - name: sounds
+        type: ItemSound[]
+        description: Words with their stress mark and recording; the mark is hidden until the answer.
+        ukrainian_text: 'true'
+      optional:
+      - name: instruction
+        type: string
+        description: Instruction shown to the learner above the exercise.
+        ukrainian_text: 'false'
+    nested_types: {}
+    example:
+      sounds:
+      - <ItemSound>
       instruction: Приклад
     deprecated: false
     deprecation_reason: null
@@ -3116,6 +3309,52 @@ components:
       instruction: Приклад
     deprecated: false
     deprecation_reason: null
+  TypeWords:
+    tab: lesson
+    level_scope: *id001
+    activity_type: null
+    placement: n/a
+    props:
+      required:
+      - name: items
+        type: TypeWordsItem[]
+        description: Words or sentences to type, shown one at a time.
+        ukrainian_text: 'true'
+      - name: rows
+        type: string[][]
+        description: Rows of the on-page keyboard, holding only letters already taught.
+        ukrainian_text: 'true'
+      optional:
+      - name: instruction
+        type: string
+        description: Instruction shown to the learner above the exercise.
+        ukrainian_text: 'false'
+    nested_types:
+      TypeWordsItem:
+      - name: sound
+        type: ItemSound
+        description: Recording to listen to before answering; it plays again after the answer.
+        ukrainian_text: 'false'
+      - name: prompt
+        type: string
+        description: What to type, given in English.
+        ukrainian_text: 'false'
+      - name: answers
+        type: string[]
+        description: Every answer that counts as right; the first one is shown on request.
+        ukrainian_text: 'true'
+      - name: image
+        type: '{ src: string; alt: string }'
+        description: Optional picture beside the prompt.
+        ukrainian_text: 'false'
+    example:
+      items:
+      - <TypeWordsItem>
+      rows:
+      - - Приклад
+      instruction: Приклад
+    deprecated: false
+    deprecation_reason: null
   Unjumble:
     tab: activities
     level_scope:
@@ -3348,6 +3587,10 @@ components:
         description: Array of activity items rendered by the component.
         ukrainian_text: 'true'
       optional:
+      - name: onClickOnly
+        type: boolean
+        description: Asks YouTube for nothing until a video is started; then plays it from the privacy address. Without the label “Repeat!”, which looks like a button.
+        ukrainian_text: 'false'
       - name: title
         type: string
         description: Display title shown above the component.
@@ -3402,6 +3645,10 @@ components:
     props:
       required: []
       optional:
+      - name: onClickOnly
+        type: boolean
+        description: Shows a plain button and asks YouTube for nothing until it is pressed; then plays from the privacy address.
+        ukrainian_text: 'false'
       - name: url
         type: string
         description: External URL for the embedded or linked resource.

@@ -16,6 +16,7 @@ order that each writer gets is in the repository:
 
 - [Order for the first writer](orders-first-writer.md)
 - [Order for the second writer](orders-second-writer.md)
+- [One Page, One Pull Request](../runbooks/one-page-one-pull-request.md) (branch, PR ownership, and reviewer independence across stages)
 
 How true are the published pages? After correction, a random sample of 573 sentences still had 8 faults, about 1 to 2 in
 100. The measurement and its limits:
@@ -23,9 +24,14 @@ How true are the published pages? After correction, a random sample of 573 sente
 
 ## How One Biography Is Made
 
+From 2026-12-25 onward, every new life or history lesson runs on **one branch and one pull request** from the collector's
+first ten claims through the finished page: see [One Page, One Pull Request](../runbooks/one-page-one-pull-request.md)
+for stage ownership and keeping reviewers independent of every author family on the branch.
+
 1. **Sources.** A collector gathers letters, documents, chronicles and scholarly work into one file, the *source
-   pack*. Each claim in it has a number, the exact words of its source, the page and a link, and is marked as fact,
-   dispute, guess or legend. Page numbers, names and titles are looked up here, once, in the opened
+   pack*. Each claim in it has a number, the exact words of its source (at most 25 words per excerpt), the page and a
+   link, and is marked as fact, dispute, guess or legend. The collector opens the single draft pull request with the
+   first ten claims and pushes after each part. Page numbers, names and titles are looked up here, once, in the opened
    source. A mistake found later is corrected everywhere at the same time. The collector then goes back to 30 random
    claims. Another model reads the pack too, but not always: by 2026-12-24 it had read 16 of 26 packs, and
    not yet the newest ones. (Example: [#14294](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14294).)
@@ -139,6 +145,7 @@ Newest first.
 
 | Date | What changed | Why | Pull request |
 | --- | --- | --- | --- |
+| 2026-12-25 | One branch and one pull request per page from the collector's first ten claims to publication ([One Page, One Pull Request](../runbooks/one-page-one-pull-request.md)); excerpts capped at 25 words | Opening separate PRs for the source pack, first text, and finished page tripled the open-PR pile, and a 40-minute collector run without incremental pushes lost its work when stopped by the provider | [#14271](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14271) |
 | 2026-12-24 | Each life or lesson gets its own rhythm; the model page sets only the parts and the depth | On each of the 25 public lives a sentence has on average about 8 to 12 words. One life reads well, but ten in a row may sound like one voice. In all 16 lives of which we compared both texts, the second edit had made the sentences shorter, by about one word on average | [#14454](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14454) |
 | 2026-12-24 | The second writer records the source of every added or changed fact before building the page, and both orders stand in the repository | In six pages with 90 faults, the second edit brought 47: 2.4 per 1,000 new words, against 0.4 in the first text. Its order asked for more scenes, but not for a recorded check | [#14439](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14439), [#14454](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14454) |
 | 2026-12-24 | Two models from different companies compare every statement, not one | One model alone misses about a quarter of the faults | [#14439](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14439) |

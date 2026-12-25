@@ -125,6 +125,8 @@ def sources(page: Page, lesson_data: Path, site: Path) -> dict[str, str]:
         "--bundle",
         "--format=esm",
         "--log-level=error",
+        # Only Vite knows `import.meta.glob`, which the art register uses; here every drawing gets a stand-in address.
+        '--banner:js=import.meta.glob = () => new Proxy({}, { get: () => "drawing" });',
         *(f"--loader:.{kind}=empty" for kind in ("webp", "png", "jpg", "svg")),
     ]
     code = subprocess.run(bundle, input=ask, capture_output=True, check=True, timeout=60, text=True).stdout

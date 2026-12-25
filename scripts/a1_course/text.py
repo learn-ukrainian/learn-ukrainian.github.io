@@ -1,5 +1,5 @@
 """What the text of an A1 lesson must not hold: production notes, descriptions of sounds, orders outside an exercise,
-and directions in Ukrainian before the learner can read them."""
+directions in Ukrainian before the learner can read them, and a syllable called a beat."""
 
 from __future__ import annotations
 
@@ -31,6 +31,14 @@ ORDER = re.compile(
     r"|[Rr]emember|[Cc]ompare|[Ff]ind|[Ww]rite|[Tt]race|[Ll]earn(?! Ukrainian\b)|[Tt]ake|[Oo]pen|[Gg]o|[Pp]oint|[Cc]opy|[Tt]ype|[Ii]magine"
     r"|[Tt]hink|[Cc]over|[Cc]ount|[Mm]atch|[Pp]ick|[Uu]se|[Pp]ut|[Mm]ake|[Dd]o|[Dd]on[’']t|[Ll]et[’']s)\b(?! you\b)[^.!?]*)"
 )
+# A syllable is a syllable, also for a beginner. The beat of a song or a heart is another matter, so only a beat that is
+# counted, compared or placed in a word is meant.
+BEAT = re.compile(
+    r"\b(?:a|one|two|three|four|five|six|\d+|how many|each|every|first|second|third|last|next|strong(?:er|est)?"
+    r"|stressed|weak(?:er)?|long|short|extra)\s+beats?\b(?! of (?:the |a )?(?:heart|music|song|drum))"
+    r"|\bbeats? (?:in|of) (?:a|the|each|every|this|that) (?:word|name|greeting|phrase)\b",
+    re.I,
+)
 APOLOGY = "AI apology text"  # as the shared scan calls it
 TAUGHT_APOLOGY = re.compile(r"\bsorry,? (?:but )?I\b", re.I)
 # Units 1-6 explain in English and give directions in English; from unit 7 on, familiar directions are Ukrainian.
@@ -47,6 +55,8 @@ def _line_faults(line: Line, unit: int, title: str) -> Iterator[str]:
         yield f"a note about the making of the lesson, “{found[0]}”: {_described(line)}"
     if found := SOUND_DESCRIPTION.search(line.text):
         yield f"describes how something sounds, “{found[0]}”: {_described(line)}"
+    if found := BEAT.search(line.text):
+        yield f"calls a syllable a beat, “{found[0]}”: {_described(line)}"
     may_order = line.in_exercise or line.text == title  # the outline has titles such as “Don't wait!”
     if line.kind in ("text", "heading") and not may_order and (found := ORDER.search(line.text)):
         yield f"gives an order outside an exercise: “{found[1][:90]}”"

@@ -3,9 +3,20 @@ import { isA1ActivityPage, useBakedActivityIsUkrainian } from '../lib/i18n/useCh
 import styles from './Activities.module.css';
 import directStyles from './Direct.module.css';
 import { useShuffledChoices } from './utils';
+import { AnswerSound, playSound, type ItemSound } from './SayWord';
 import type { ChoiceImage } from './Quiz';
 
 interface ImageToLetterItem {
+  /**
+   * @schemaDescription Recording heard after the answer.
+   * @ukrainianText false
+   */
+  sound?: ItemSound;
+  /**
+   * @schemaDescription What a drawing shows, without naming the answer.
+   * @ukrainianText false
+   */
+  alt?: string;
   /** @schemaDescription The cited picture's alt text and publication credit. */
   cue_image?: ChoiceImage;
   /**
@@ -72,8 +83,8 @@ interface ImageToLetterProps {
 }
 
 // Mirrors the asset-path branch of image_to_letter_image_kind() in
-// scripts/build/activity_renderer.py; anything else is an emoji shown as text.
-const IMAGE_ASSET_PATH = /^[A-Za-z0-9_./-]+\.(?:png|jpe?g|webp|svg)$/;
+// scripts/build/activity_renderer.py, plus drawings kept in a page's own code; anything else is an emoji shown as text.
+const IMAGE_ASSET_PATH = /^(?:[A-Za-z0-9_./-]+\.(?:png|jpe?g|webp|svg)|data:image\/svg\+xml,.+)$/;
 
 export default function ImageToLetter({
   items,
@@ -139,6 +150,7 @@ export default function ImageToLetter({
       // explicit Next/Finish button advances or completes.
       setAnswered(true);
     } else {
+      playSound(item.sound?.url);
       const newWrong = wrongCount + 1;
       setWrongCount(newWrong);
       if (newWrong >= 2) {
@@ -209,7 +221,7 @@ export default function ImageToLetter({
         {IMAGE_ASSET_PATH.test(item.emoji) ? (
           <img
             src={item.emoji}
-            alt={item.cue_image?.alt ?? (isUkrainian && isA1ActivityPage() ? 'Зображення' : 'Picture prompt')}
+            alt={item.alt ?? item.cue_image?.alt ?? (isUkrainian && isA1ActivityPage() ? 'Зображення' : 'Picture prompt')}
             className={directStyles.itlImage}
             data-activity="itl-image"
           />
@@ -275,6 +287,8 @@ export default function ImageToLetter({
         {answered && item.explanation && (
           <p className={directStyles.warNote}>{item.explanation}</p>
         )}
+        {answered && <AnswerSound sounds={item.sound} />}
+
         {answered && (
           <button className={styles.submitButton} onClick={handleNext}>
             {nextLabel}
