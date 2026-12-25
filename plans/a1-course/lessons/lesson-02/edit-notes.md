@@ -70,4 +70,4 @@ The page has every sentence, question, answer and reason of [`lesson.md`](lesson
 | The words of part 7 | The same words, in the order of the lesson's word list block | The block sorts them under “use” and “recognise”. |
 | A windmill | Its day print stays at night. | The text speaks of red flowers, and only the day print has them. |
 
-In exercise 11 the metro and the bank are only heard. Р and б are not taught yet, so the page does not print their Ukrainian names.
+In exercise 11 the metro and the bank are only heard. Lesson 1 has already shown and played both words, метро on a sign and банк on the card of Б. Their letters Р and Б are taught in lessons 3 and 4, so this page does not print the two names.
