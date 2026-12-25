@@ -82,6 +82,10 @@ _CLASS_QUOTE_SPAN = re.compile(
     r'<(\w+)\b[^>]*\bclass="[^"]*\b(?:say|old|src-w|src-raw)\b[^"]*"[^>]*>[^<]*</\1>', re.I
 )
 OPEN_STRAIGHT_BAD_BEFORE = re.compile(r"[\w.,!?;:)]")
+INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
+CLAUSE_SPLIT_BEFORE = re.compile(r"(?:[.!?]\s+|\s+—\s+|:\s+)")
+CLAUSE_SPLIT_AFTER = re.compile(r"(?:[.!?](?:\s|$)|\s+—\s+|:\s+)")
+CLAUSE_WORD_RE = re.compile(rf"[A-Za-z]{{2,}}|[{UK}]{{2,}}")
 
 JSON_SKIP_KEYS = frozenset(
     ["file", "id", "to", "era", "approved", "published", "updated", "type", "kind", "layer", "mark", "swatch", "stop", "en", "en_title", "evidenceRefs", "sha256", "page"]
@@ -126,7 +130,8 @@ RU_LEXICOGRAPHER_SURNAME_RE = re.compile(
     re.I,
 )
 DICT_CONTEXT_RE = re.compile(
-    r"(?<![А-Яа-яЄєІіЇїҐґ])(?:словник|словарь|тлумачн|тлумаченн)"
+    r"(?<![А-Яа-яЄєІіЇїҐґ])(?:словник|словар(?:ь|я|ю|ем|ём|е|и|ей|ям|ями|ях)(?![А-Яа-яЄєІіЇїҐґ])"
+    r"|тлумачн|тлумачен(?:н|ь(?![А-Яа-яЄєІіЇїҐґ])))"
     r"|(?<![А-Яа-яЄєІіЇїҐґ])наголос(?:у|ові|ом|і|е|и|ів|ам|ами|ах)?(?![А-Яа-яЄєІіЇїҐґ])",
     re.I,
 )
@@ -214,7 +219,9 @@ class ProperNameIndex:
         vowel_groups: dict[str, set[str]] = defaultdict(set)
         for tok in self.prop_forms:
             stem = _rough_stem(tok)
-            stem_groups[_orth_key(stem)][stem].add(tok)
+            okey = _orth_key(stem)
+            if len(okey) >= 4:
+                stem_groups[okey][stem].add(tok)
             if len(tok) >= 5:
                 vowel_groups[_vowel_key(tok)].add(tok)
         self.stem_groups = {k: dict(v) for k, v in stem_groups.items()}
@@ -284,7 +291,7 @@ def _extract_prose_segments(lines_list: list[str], path: Path) -> dict[int, list
                 result[n] = vals
         return result
 
-    if suffix == ".mdx":
+    if suffix in (".mdx", ".md"):
         in_fm = in_fence = in_open_tag = False
         for n, line in enumerate(lines_list, start=1):
             s = line.strip()
@@ -397,11 +404,31 @@ def _extract_prose_segments(lines_list: list[str], path: Path) -> dict[int, list
 
 
 def _clean_for_typography(raw: str) -> str:
-    return seminar._sanitize_text_line(TAG_RE.sub(" ", raw))
+    return seminar._sanitize_text_line(INLINE_CODE_RE.sub("_", TAG_RE.sub(" ", raw)))
 
 
-def _find_straight_uk_quotes(clean: str) -> Iterator[str]:
-    """Yield balanced straight double-quoted spans containing Ukrainian letters."""
+def _in_english_clause(clean: str, start: int, end: int) -> bool:
+    """Return True when the local clause around ``clean[start:end]`` is English prose quoting Ukrainian."""
+    b_words = CLAUSE_WORD_RE.findall(CLAUSE_SPLIT_BEFORE.split(clean[:start])[-1])
+    a_words = CLAUSE_WORD_RE.findall(CLAUSE_SPLIT_AFTER.split(clean[end:])[0])
+    prev_w = b_words[-1] if b_words else ""
+    next_w = a_words[0] if a_words else ""
+    prev_en, next_en = bool(prev_w) and prev_w.isascii(), bool(next_w) and next_w.isascii()
+    if not (prev_en or next_en):
+        return False
+    if prev_en and next_en:
+        return True
+    prev_uk, next_uk = bool(prev_w) and not prev_w.isascii(), bool(next_w) and not next_w.isascii()
+    local = b_words + a_words
+    en_cnt = sum(1 for w in local if w.isascii())
+    uk_cnt = len(local) - en_cnt
+    if not (prev_uk or next_uk):
+        return en_cnt >= uk_cnt and (uk_cnt == 0 or prev_en or en_cnt > uk_cnt)
+    return en_cnt >= 3 and en_cnt > uk_cnt
+
+
+def _find_straight_uk_quotes(clean: str) -> Iterator[tuple[int, int, str]]:
+    """Yield (start, end, span) for balanced straight double-quoted spans containing Ukrainian letters."""
     i, length = 0, len(clean)
     while i < length:
         if clean[i] != '"':
@@ -420,7 +447,7 @@ def _find_straight_uk_quotes(clean: str) -> Iterator[str]:
             continue
         span = clean[i : end + 1]
         if HAS_UK.search(span):
-            yield span
+            yield i, end + 1, span
         i = end + 1
 
 
@@ -450,9 +477,10 @@ def _typography_findings(raw: str, *, strict_apostrophe: bool = True) -> Iterato
             word,
         )
 
-    for span in _find_straight_uk_quotes(clean):
-        yield ("error", f"straight quotation marks around Ukrainian {_short(span)}",
-               "use Ukrainian guillemets «…» (and „…“ inside «…»)", "quotes", span)
+    for q_start, q_end, span in _find_straight_uk_quotes(clean):
+        if not _in_english_clause(clean, q_start, q_end):
+            yield ("error", f"straight quotation marks around Ukrainian {_short(span)}",
+                   "use Ukrainian guillemets «…» (and „…“ inside «…»)", "quotes", span)
 
     if "“" in clean:
         q_text = "".join(Q_TAG_SPAN.findall(raw)) if "<q" in raw or "<Q" in raw else ""
@@ -462,7 +490,9 @@ def _typography_findings(raw: str, *, strict_apostrophe: bool = True) -> Iterato
             if before.count("«") > before.count("»") or (q_text and span in q_text):
                 yield ("error", f"English curly quotes inside «…»: {_short(span)}",
                        "use nested Ukrainian quotes „…“ inside «…»", "quotes", span)
-            elif not (HAS_LATIN_WORD.search(before + " " + after) and not HAS_UK.search(before + " " + after)):
+            elif not _in_english_clause(clean, m.start(), m.end()) and not (
+                HAS_LATIN_WORD.search(before + " " + after) and not HAS_UK.search(before + " " + after)
+            ):
                 yield ("error", f"English curly quotes around Ukrainian: {_short(span)}",
                        "use Ukrainian guillemets «…»", "quotes", span)
 
@@ -795,7 +825,10 @@ def _proper_name_line_findings(
         seen_tokens.add(tok)
         shown = _display_apos(tok)
         stem = _rough_stem(tok)
-        other_stem = [f for st, fs in sorted(index.stem_groups.get(_orth_key(stem), {}).items()) if st != stem for f in sorted(fs)]
+        okey = _orth_key(stem)
+        other_stem = [
+            f for st, fs in sorted(index.stem_groups.get(okey, {}).items()) if st != stem for f in sorted(fs)
+        ] if len(okey) >= 4 else []
         if other_stem:
             alt = _display_apos(other_stem[0])
             pages = sorted(p for p in index.prop_forms.get(other_stem[0], ()) if p != current_page) or sorted(index.prop_forms.get(other_stem[0], ()))

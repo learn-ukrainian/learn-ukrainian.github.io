@@ -335,6 +335,122 @@ def test_yaml_multiline_scalars_report_exact_source_lines_for_changed_lines() ->
     assert check.scan_text(yml, act_yaml, lines={3, 4, 6, 7, 9, 10, 12, 14}) == []
 
 
+def test_yaml_multiline_blank_lines_indent_and_trailing_comments() -> None:
+    """Fails when blank lines, deeper indentation, block comments or trailing comments shift YAML line numbers."""
+    act_yaml = Path("/repo/curriculum/l2-uk-en/b1/demo/activities.yaml")
+    yml = (
+        "items:\n"  # L1
+        "  - folded: >-\n"  # L2
+        "      Чистий початок.\n"  # L3
+        "\n"  # L4 (blank line inside folded block)
+        '        Відступлений рядок із "помилкою" тут.\n'  # L5
+        "\n"  # L6
+        "      Ще рядок із м'ячем.\n"  # L7
+        "    literal: |2 # block comment\n"  # L8
+        "      Чисто.\n"  # L9
+        "\n"  # L10
+        '      Тут "друга помилка".\n'  # L11
+        "    # trailing comment with \"лапки\" on L12\n"  # L12
+        "    keep: |+\n"  # L13
+        "      Чисто.\n"  # L14
+        "      Тут п'ять.\n"  # L15
+        "\n"  # L16
+        "  - next: ok\n"  # L17
+    )
+    findings = check.scan_text(yml, act_yaml)
+    assert [(f.line, f.kind) for f in findings] == [
+        (5, "quotes"),
+        (7, "apostrophe"),
+        (11, "quotes"),
+        (15, "apostrophe"),
+    ], findings
+
+
+@pytest.mark.parametrize(
+    ("line", "path"),
+    [
+        ('Keep the transport vocabulary clean. Use **зупинка**, not "остановка". Use', MDX),
+        ('with **Добрий день**, not "Здрастуйте".', MDX),
+        ('asks "кому?".', MDX),
+        ('Перша - образна: **"вийти сухим із води" literally evokes leaving water dry**.', MDX),
+        ('Можна написати: **The Ukrainian idiom "водити за ніс" literally means "to lead by the nose".**', MDX),
+        ('- statement: In "Книга є на столі.", столі is a locative form.', ACTIVITIES),
+        ("explanation: Сестра́ — жіно́чого ро́ду (вона́). — \"Сестра́\" is feminine (вона́).", ACTIVITIES),
+    ],
+)
+def test_english_clauses_quoting_ukrainian_stay_quiet(line: str, path: Path) -> None:
+    """Fails when an English sentence quoting a Ukrainian word is flagged as a Ukrainian quotation error."""
+    assert check.scan_text(line, path) == []
+
+
+@pytest.mark.parametrize(
+    ("line", "path"),
+    [
+        ('Decision rule: не питаємо "яке слово красивіше?".', MDX),
+        ('- question: Чому "двері" є pluralia tantum?', ACTIVITIES),
+    ],
+)
+def test_ukrainian_clauses_with_latin_terms_still_flag_straight_quotes(line: str, path: Path) -> None:
+    """Fails when sparing English clauses accidentally hides straight quotes in Ukrainian prose containing Latin terms."""
+    findings = check.scan_text(line, path)
+    assert any(f.level == "error" and f.kind == "quotes" for f in findings), findings
+
+
+def test_inline_backticks_inside_straight_quotes_do_not_misalign_spans() -> None:
+    """Fails when inline backticks at the end of a straight-quoted Ukrainian span cause cross-sentence quote pairing."""
+    line = (
+        'Не пиши тільки **"тут помилка"**; напиши **"після `від` потрібен родовий: `від двох заявок`"**. '
+        'Не пиши тільки **"пасив невдалий"**.'
+    )
+    findings = check.scan_text(line, MDX)
+    texts = [f.text for f in findings if f.kind == "quotes"]
+    assert len(texts) == 3, texts
+    assert not any("Не пиши тільки" in t for t in texts), texts
+
+
+def test_markdown_frontmatter_and_jsx_tags_stay_quiet() -> None:
+    """Fails when YAML frontmatter or JSX component tags in .md lessons trigger straight-quote errors."""
+    mod_md = Path("/repo/curriculum/l2-uk-en/a2/demo/module.md")
+    text = (
+        "---\n"
+        'title: "Академічне письмо"\n'
+        "---\n\n"
+        '<DialogueBox title="Фото в телефоні" exchanges={[\n'
+        "  { speaker: 'Леся', text: 'Привіт!' },\n"
+        "]} />\n"
+    )
+    assert check.scan_text(text, mod_md) == []
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        '"text": "Перевірено по словарю Ушакова.",',
+        '"text": "Значення взято из словаря Ожегова.",',
+        '"text": "Етимологія в словаре Фасмера.",',
+        '"text": "За кількома тлумачень Ушакова значення інше.",',
+    ],
+)
+def test_oblique_dictionary_stems_with_lexicographer_surname_are_errors(line: str) -> None:
+    """Fails when oblique Russian dictionary stems beside a banned lexicographer surname evade Check 3."""
+    findings = check.scan_text(line, ENTRY)
+    assert any(f.level == "error" and f.kind == "forbidden-source" for f in findings), findings
+
+
+def test_short_three_letter_stems_do_not_merge_unrelated_names(tmp_path: Path) -> None:
+    """Fails when unrelated proper names sharing only a 3-letter stem (Галле, Галлом, Галею) trigger a false conflict."""
+    for slug, body in (
+        ("a", "Книжку видали у місті Галле у 1866 році."),
+        ("b", "Автора хроніки звуть Галлом Анонімом."),
+        ("c", "Удома Олену кликали Галею з дитинства."),
+    ):
+        p = tmp_path / f"site/src/data/bio/entries/{slug}/entry.json"
+        p.parent.mkdir(parents=True)
+        p.write_text(f'{{"published": true, "chapters": [{{"paragraphs": [{{"text": ["{body}"]}}]}}]}}', encoding="utf-8")
+    conflicts = check.proper_name_conflicts(check.collect_published_names(tmp_path))
+    assert conflicts == [], conflicts
+
+
 def test_known_findings_ratchet_refuses_new_entries_and_allows_shrinking(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Fails when known_text_findings.json is allowed to grow instead of only getting shorter."""
     monkeypatch.setattr(check, "PROJECT_ROOT", tmp_path)
