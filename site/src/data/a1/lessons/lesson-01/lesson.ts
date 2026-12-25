@@ -93,7 +93,7 @@ export const recordings = {
   olena: zhenia('Оле́на', 'Olena', 'Олена.ogg'),
   iryna: zhenia('Іри́на', 'Iryna', 'Ірина.ogg'),
   oksana: zhenia('Окса́на', 'Oksana', 'Оксана.ogg'),
-  kyiv: zhenia('Ки́їв', 'Kyiv', 'Київ.ogg'),
+  kyiv: tohaomg('Ки́їв', 'Kyiv', 'Київ.wav'),
   'you-dobryi-den': svitlana('До́брий день!', 'Hello! (your line)', 'добрий_день.ogg'),
   'you-duzhe-pryiemno': svitlana('Ду́же приє́мно!', 'Nice to meet you! (your line)', 'дуже_приємно.ogg'),
   'vowel-a': halia('а', 'the vowel highlighted in Andrii', 'а.ogg'),
