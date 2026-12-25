@@ -1,0 +1,62 @@
+# Demian Mnohohrishnyi: what the second edition changed
+
+GPT-6.3 Astra wrote the first text (draft PR #14566) from the source pack in PR #14549. Claude Opus 5.6 wrote this second edition. The order of the story, its chapter titles (one now has a longer name) and most of its scenes are Astra's. `scenes.md` and `fact-check.md` are unchanged and describe the first text.
+
+`draft.md` and the page are generated from the same text, so they say the same. `additions.md` sets every sentence that states a fact beside the exact words of its source.
+
+## The weak places
+
+**Who the early osavul was (claim 7).** The story gives both views: some historians take the osavul Demian of 1649–1650 for him, others for Lisovets. The errand of 1650 with Danylo Nechai is told only on the condition «якщо це таки наш Дем’ян». Who holds which view stands in «Де розходяться свідчення».
+
+**What he and Doroshenko were negotiating (claims 45–49, 57, 62).** The first text gave the historians' views. The story now also has what Mnohohrishnyi himself did: he told Moscow of the reconciliation and told the tsar's envoys openly that he was writing to Doroshenko (¶49). The money for Doroshenko's army is told as the plotters' charge, with «нібито» (¶55). His answer under torture comes before the historians (¶69), and then Zhukovskyi, Horobets, Shevchuk and the Kyiv archivists each say what they think (¶70–71). The story does not choose between them.
+
+**The date and the road of the arrest (claims 63–67, 70–71).** The night of 12–13 March is the old style; Zhukovskyi's 23 March is the same night in the new style, so this is no disagreement about the day, and the page says so. Demian's road is Baturyn, Konotop, Putyvl, Moscow. Vasyl has a chapter and two map stops of his own, because Borysenko and the editors of the universals have him caught in Kyiv on 6 April, while Zhukovskyi has the brothers taken together. The difference stands in «Де розходяться свідчення».
+
+## Scenes and details that came in
+
+| Where | What | Why |
+| --- | --- | --- |
+| ¶1–2 | The text of the order about the musicians: their «elder brother», their register, the money for the church | The first text knew only the title of the document. The story can now open with what the order says |
+| ¶4 | «Вибився з „мужиків“» | It shows how unusual a peasant's son was among the hetmans |
+| ¶7–8 | What Briukhovetskyi signed in 1665 and what was agreed in 1667 | A reader who knows nothing of the time can now see why the left bank rose |
+| ¶12 | «З усіх міст гнати воєвод, аж поки останнього не виженуть» | The whole life turns on this order, and it comes back in ¶17, ¶20 and ¶82 |
+| ¶18 | The cold that sent the Tatars home | It explains why he could now bargain in safety |
+| ¶20 | The end of his sentence: «хоч один за одним померти, а їх не хочемо» | The first text stopped it halfway |
+| ¶23–24 | «Всі враз заговорили»; why the frightened officers begged him all together | The scene of the closed yard had no reason |
+| ¶25–26 | What the envoys complained of; 161 and 408 captives who came home | The war had ordinary people in it |
+| ¶27 | Adamovych's first denunciation, in January 1669 | The road to the arrest begins here |
+| ¶33 | Korop in ruins, freed from taxes for five years | Six days after Hlukhiv he was in the country his family came from |
+| ¶36, ¶43–45 | One man, Roman Rakushka: the robbed treasurer, the priest who brought the curse, perhaps the chronicler | The reader meets him three times and can weigh his words |
+| ¶42, ¶75 | The mill for his nephew, less than a year before the exile | One boy's fate shows the whole turn |
+| ¶50–51 | More of his speech to Savin; the demand about the river Sozh | «Король нам буде радий» can no longer be read without the sentence after it |
+| ¶52 | The rumour about Solonyna | It explains his anger in ¶53 |
+| ¶53 | He had confirmed Domontovych's villages less than two years earlier | The man he struck was one he had praised |
+| ¶63–64 | The Maksakivskyi and Bratskyi monasteries had received his charters | They are the ones that turned his brother away |
+| ¶65 | Hvyntivka hurried to denounce him and was arrested too | The third of the men from Sedniv |
+| ¶82 | The man told to drive out the last voivode ends as one | Two facts of the pack, set side by side |
+
+## What was cut or moved
+
+- The titles of studies and encyclopedias no longer interrupt the story. A historian is named only where historians disagree or where the words are his.
+- The dates of his colonelcy, the property left after him, Velychko's Arkhangelsk and the style of the calendar went to «Де розходяться свідчення».
+- Sentences that told the reader what the sources do not say were cut, unless the gap itself matters (the song, the words of the women, the music).
+
+## Corrections made by the check
+
+- **Velychko on Chernihiv (claim 17).** The pack gives «здався після невеликого опору» as Velychko's words. They are Valerii Shevchuk's note. Velychko says that the prince «поєднався після недовгого воєнного змагання» with the colonel. The story quotes Velychko.
+- **Who brought the curse (claim 103).** The translation of Hrabianka's chronicle has two men, Rakusha and «Braslavskyi». In the Eyewitness Chronicle and in Dzyra's study it is one man, the archpriest of Bratslav.
+- **Korop, 12 March 1669.** The contents list of the universals places this document in Hlukhiv. The document itself is dated in Korop, and the story follows it.
+- **Four phrases without a passage** were in my earlier version and are out: that the yard gates stayed open, that the officers nodded, that he «robbed» Rakushka, and that Savin was called an envoy.
+- **Three quotations from the Eyewitness Chronicle** had modernised letters. They now have the letters of the 1971 edition.
+- **The dinner of 17 April 1670.** Borysenko calls it a Christmas dinner, which cannot be right for April. The story says only «святковий обід».
+- Eighteen quotations come from scanned pages whose machine text is spoilt. They were read on the page image.
+
+## Language
+
+Forms and stress were checked in ULIF and VESUM, meanings in ULIF, SUM-20 and, for the words they lack, in VTS. SUM-11 and Russian-language sources were not used. Quotations keep the spelling of the edition they come from.
+
+## Least certain
+
+- Most scenes rest on one essay, Volodymyr Borysenko's of 1994, which gives no archive references. Where another source tells it differently, the page says so.
+- That Rakushka wrote the Eyewitness Chronicle is a hypothesis. The story says so twice.
+- Nobody knows where exactly near Korop the family lived. The first map stop there is marked as approximate.
