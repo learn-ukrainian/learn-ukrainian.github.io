@@ -516,6 +516,22 @@ def test_fetch_wikipedia_and_slovnyk_me_ingest_stop_batch_on_403_refusal(
     assert rc == 1
     assert sm_calls == ["слово1"]
 
+    # 3. slovnyk_me_ingest.py also stops on HTTP 200 Cloudflare-challenge outage
+    sm_calls.clear()
+
+    def fake_fetch_entries_cf200(word: str, *, outages=None, **_kwargs):
+        sm_calls.append(word)
+        if outages is not None:
+            outages.append({"dictionary_slug": "vts", "word": word, "error": "HTTP 200"})
+        return []
+
+    monkeypatch.setattr(sm_ingest, "fetch_entries", fake_fetch_entries_cf200)
+    rc_cf = sm_ingest.main(
+        ["--db", str(sm_db), "--db-role", "staging", "--create-db", "--sleep", "0", "слово1", "слово2"]
+    )
+    assert rc_cf == 1
+    assert sm_calls == ["слово1"]
+
 
 def test_request_identity_module_is_stdlib_only() -> None:
     """Defect class: scripts/lib/request_identity.py pulls heavy or network imports into standalone CLIs."""

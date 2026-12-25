@@ -189,17 +189,18 @@ def ingest_words(
                 err_text = str(outage.get("error") or "")
                 err_low = err_text.lower()
                 if (
-                    err_text in {"HTTP 401", "HTTP 403", "HTTP 429"}
+                    err_text in {"HTTP 200", "HTTP 401", "HTTP 403", "HTTP 429"}
                     or "cloudflare" in err_low
                     or "challenge" in err_low
                 ):
                     code = 403
-                    for candidate in (401, 403, 429):
+                    for candidate in (200, 401, 403, 429):
                         if str(candidate) in err_text:
                             code = candidate
                             break
                     slug = str(outage.get("dictionary_slug") or "")
-                    raise AccessRefusedError(f"{SLOVNYK_ME_BASE}/dict/{slug}", code, err_text)
+                    detail = "Cloudflare challenge" if code == 200 else err_text
+                    raise AccessRefusedError(f"{SLOVNYK_ME_BASE}/dict/{slug}", code, detail)
             # #9005: a failed fetch is not "no entry"; say so rather than print a bare count.
             failed = sorted({f"{o['dictionary_slug']} ({o['error']})" for o in outages})
             note = f" — UNAVAILABLE: {', '.join(failed)}"
