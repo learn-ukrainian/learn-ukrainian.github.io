@@ -51,8 +51,12 @@ PARTS: dict[str, dict] = {
     "TypeWords": {"rows": [["н", "і"]], "items": [{"answers": ["ні"], "sound": said("ні")}]},
     "DialogueBox": {"isUkrainian": False, "exchanges": [{"text": "До́брий день!", "translationEn": "Hello!", "audioUrl": SOUND}]},
     "WatchAndRepeat": {"isUkrainian": False, "items": [{"video": "https://www.youtube.com/watch?v=hvB3VpcR3ZE", "letter": "А"}]},
-    "Handwriting": {"lines": ["мама", "так"], "copy": "так"},
+    "Handwriting": {"guided": True, "lines": ["К к", "мама", "так"], "copy": "так"},
 }  # fmt: skip
+TAUGHT_LETTERS = {
+    "letters": [{"capital": "К", "small": "к", "next": "а", "joinText": "It runs up to а."}],
+    "words": ["мама", "так"],
+}
 
 
 def encoded(value: object) -> list:
@@ -67,9 +71,10 @@ def island(name: str, props: dict, shown: str = "") -> str:
 
 
 def lesson(parts: dict[str, dict], *, title: str = "Hello!", number: str = "Lesson 1", text: str = "", letters: str = "",
-           after: str = "", shown: str = "") -> str:  # fmt: skip
+           after: str = "", shown: str = "", guide: str | None = None) -> str:  # fmt: skip
+    guide = f"<h3>How к is written</h3>{island('HandwritingGuide', TAUGHT_LETTERS) if guide is None else guide}"
     exercises = "".join(
-        f"<h3>Exercise {n}. {name}</h3>{island(name, {'instruction': 'Choose one.', **props}, shown)}"
+        f"{guide if name == 'Handwriting' else ''}<h3>Exercise {n}. {name}</h3>{island(name, {'instruction': 'Choose one.', **props}, shown)}"
         for n, (name, props) in enumerate(parts.items(), 1)
     )
     return (
@@ -177,6 +182,14 @@ PAGE_FAULTS = [
     ({"after": f"<h3>Exercise 15. Mute</h3>{island('StressWords', PARTS['StressWords'])}"}, "is not told what to do"),
     ({"after": f"<h3>Exercise 15. New</h3>{island('Crossword', {})}"}, "the exercise type Crossword has no rule yet"),
     ({"after": f"<h2>More</h2>{island('Quiz', PARTS['Quiz'])}"}, "stands outside an exercise"),
+    ({"text": "<p>That greeting has two beats.</p>"}, "calls a syllable a beat, “two beats”"),
+    ({"text": "<p>Each beat in a word has a vowel.</p>"}, "calls a syllable a beat"),
+    ({"text": island("Quiz", {"questions": [{"optionWhy": ["The stronger beat is the last."]}]})}, "calls a syllable a beat"),
+    ({"guide": ""}, "no teaching part (HandwritingGuide) stands directly before the practice"),
+    ({"guide": island("HandwritingGuide", TAUGHT_LETTERS) + island("DialogueBox", PARTS["DialogueBox"])}, "no teaching part"),
+    ({"guide": island("HandwritingGuide", {**TAUGHT_LETTERS, "letters": []})}, "letters that nothing teaches: к"),
+    ({"guide": island("HandwritingGuide", {**TAUGHT_LETTERS, "words": []})}, "needs two or three joined words"),
+    ({"parts": {**PARTS, "Handwriting": {"lines": ["мама"]}}}, "does not link back to its teaching part"),
     ({"shown": "кіт has і in the middle."}, "the answer stands on the page before the learner answers"),
 ]  # fmt: skip
 
@@ -186,7 +199,7 @@ def test_a_fault_on_the_page_is_caught(
     change: dict, reason: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Defect class: a text, course or numbering fault reaches the reader."""
-    code, out = run(tmp_path, capsys, lesson(PARTS, **{"letters": ALL_LETTERS, **change}))
+    code, out = run(tmp_path, capsys, lesson(**{"parts": PARTS, "letters": ALL_LETTERS, **change}))
     assert (code, reason in out) == (1, True), out
 
 
@@ -279,6 +292,8 @@ def test_a_lesson_is_found_by_itself(
     [
         ("MarkTheWordsActivity", {"text": "Я ба́чу дім.", "correctWords": ["дім"]}),
         ("Handwriting", {"copy": None}),
+        ("Handwriting", {"print": True, "guided": None, "lines": ["Т т"], "copy": None}),  # printed letters need no teaching part
+        ("DialogueBox", {"exchanges": [{**PARTS["DialogueBox"]["exchanges"][0], "translationEn": "Two beats of music. My heart beats."}]}),
         ("FillIn", {"items": [{**PARTS["FillIn"]["items"][0], "mode": "orthography", "sentence": "с[blank]р",
                                "explanation": "", "optionWhy": ["No: сір.", "Yes: сир."]}]}),
         ("MatchUpAloud", {"pairs": [{**pair, "right": "a short word"} for pair in PARTS["MatchUpAloud"]["pairs"]]}),
@@ -306,7 +321,7 @@ def test_the_whole_outline_can_pass() -> None:
         faults += text.text_faults(page, 20)
     assert faults == []
 
-    page.lines = [Line(line, "talk", "text", False) for line in ("Lesson 2", "Дя́кую! Будь ла́ска!", "Як спра́ви?")]
+    page.lines = [Line(line, "talk", "text", False) for line in ("Lesson 2", "Дя́кую! Будь ла́ска!")]
     assert course.course_faults(page, {"title": page.title}, words, tables.LETTERS) == []
 
 
@@ -465,3 +480,19 @@ def test_a_receipt_holds_what_the_dictionaries_say(tmp_path: Path, capsys: pytes
     assert receipt["russianisms"] == [{"form": "кушать", "place": "Hello!"}]
     assert "for a person: no dictionary has the stress of “кушать”" in out
     assert "for a person: “за́мок” can also be “замо́к”" in out
+
+
+def test_find_lessons_reads_public_a1_lesson_and_skips_preview_redirect(tmp_path: Path) -> None:
+    """Defect class: preview_redirect_collides_with_public_lesson_check."""
+    data = tmp_path / "data"
+    (data / "lesson-01").mkdir(parents=True)
+    dist = tmp_path / "dist"
+    public_page = dist / "a1/lesson-01/index.html"
+    public_page.parent.mkdir(parents=True)
+    public_page.write_text("<html><body><main><h1>Hello!</h1></main></body></html>", encoding="utf-8")
+    redirect_stub = dist / "preview/a1-lesson-01/index.html"
+    redirect_stub.parent.mkdir(parents=True)
+    redirect_stub.write_text(
+        '<!doctype html><meta http-equiv="refresh" content="0;url=/a1/lesson-01/">', encoding="utf-8"
+    )
+    assert check.find_lessons(dist, data) == {1: [public_page]}

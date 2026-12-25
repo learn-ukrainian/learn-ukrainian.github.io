@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
+import styles from './SayWord.module.css';
 
 interface YouTubeVideoProps {
+  /**
+   * @schemaDescription Shows a plain button and asks YouTube for nothing until it is pressed; then plays from the privacy address.
+   * @ukrainianText false
+   */
+  onClickOnly?: boolean;
   /**
    * @schemaDescription External URL for the embedded or linked resource.
    * @ukrainianText false
@@ -23,7 +29,7 @@ function extractVideoId(url: string): string | null {
   return match ? match[1] : null;
 }
 
-export default function YouTubeVideo({ url, id, label }: YouTubeVideoProps) {
+export default function YouTubeVideo({ url, id, label, onClickOnly = false }: YouTubeVideoProps) {
   const [playing, setPlaying] = useState(false);
   const videoId = id || (url ? extractVideoId(url) : null);
 
@@ -32,6 +38,25 @@ export default function YouTubeVideo({ url, id, label }: YouTubeVideoProps) {
       <a href={url} target="_blank" rel="noopener noreferrer">
         {label || url}
       </a>
+    );
+  }
+
+  if (onClickOnly) {
+    return (
+      <div className={styles.video} data-activity="video" data-playing={playing}>
+        {playing && (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1`}
+            title={label || 'Video'}
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        )}
+        <button type="button" onClick={() => setPlaying(!playing)} aria-label={`${playing ? 'Close' : 'Play'} the video: ${label ?? videoId}`}>
+          {playing ? '✕ Close' : '▶ Video'}
+        </button>
+      </div>
     );
   }
 

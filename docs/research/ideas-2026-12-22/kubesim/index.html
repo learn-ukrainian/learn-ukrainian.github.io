@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KubeSim — Діагностика інцидентів у браузері | KubeDojo</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #dbe3ee;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
+      --ok: #059669;
+      --ok-bg: #ecfdf5;
+      --ok-border: #a7f3d0;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --err: #dc2626;
+      --err-bg: #fef2f2;
+      --err-border: #fecaca;
+      --term-bg: #0b1220;
+      --term-ink: #e2e8f0;
+      --term-prompt: #34d399;
+      --term-err: #fca5a5;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.875em;
+      background: #e9eef7;
+      color: #0f172a;
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1a3a7a 100%);
+      color: #ffffff;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #326ce5;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: block;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .pill-stat {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .seg-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .daily-strip {
+      max-width: 1320px;
+      margin: 0.85rem auto 0;
+      padding: 0 1rem;
+    }
+    .daily-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .daily-copy {
+      font-size: 0.88rem;
+      color: var(--ink);
+      flex: 1 1 280px;
+    }
+    .daily-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #eff6ff; border-color: #93c5fd; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+    .btn-ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+    .btn-ok:hover { background: #047857; }
+    .btn-sm { padding: 0.3rem 0.65rem; font-size: 0.78rem; }
+
+    .layout {
+      max-width: 1320px;
+      margin: 0.85rem auto 2rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .sidebar-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .filter-row {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.7rem;
+    }
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-chip[aria-pressed="true"] {
+      background: #dbeafe;
+      border-color: #60a5fa;
+      color: #1e40af;
+    }
+
+    .incident-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .inc-item {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      color: var(--ink);
+    }
+    .inc-item:hover { border-color: #93c5fd; background: #f8fbff; }
+    .inc-item[aria-current="true"] {
+      border-color: var(--primary);
+      background: #eff6ff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+    }
+    .inc-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .inc-item-title {
+      font-weight: 700;
+      font-size: 0.86rem;
+      line-height: 1.3;
+    }
+    .inc-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .badge-err { background: var(--err-bg); color: var(--err); border-color: var(--err-border); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .badge-blue { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .badge-gray { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      min-width: 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      min-width: 0;
+    }
+
+    .brief-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.55rem;
+    }
+    .brief-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brief-badges {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-top: 0.35rem;
+    }
+    .brief-text {
+      margin: 0.5rem 0 0.75rem;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+    .context-links {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .context-links a { overflow-wrap: anywhere; }
+
+    .topology-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+    }
+    .topo-node {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+      background: var(--surface-alt);
+    }
+    .topo-node.healthy { border-color: var(--ok-border); background: var(--ok-bg); }
+    .topo-node.broken { border-color: var(--err-border); background: var(--err-bg); }
+    .topo-node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .topo-node-sub {
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: var(--mono);
+      word-break: break-word;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+    .chip-cmd {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 7px;
+      padding: 0.3rem 0.55rem;
+      cursor: pointer;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .chip-cmd:hover { border-color: var(--primary); background: #eff6ff; }
+
+    .terminal-box {
+      background: var(--term-bg);
+      color: var(--term-ink);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+    }
+    .terminal-out {
+      padding: 0.8rem;
+      min-height: 210px;
+      max-height: 340px;
+      overflow-y: auto;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .term-entry { margin-bottom: 0.75rem; }
+    .term-cmd { color: var(--term-prompt); font-weight: 700; }
+    .term-err { color: var(--term-err); }
+    .terminal-form {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.75rem;
+      background: #111b2e;
+      border-top: 1px solid #1e293b;
+    }
+    .term-prefix {
+      color: var(--term-prompt);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .term-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .yaml-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.6rem;
+    }
+    .yaml-select {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .yaml-area {
+      width: 100%;
+      min-height: 250px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      padding: 0.8rem;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: var(--term-bg);
+      color: var(--term-ink);
+      resize: vertical;
+    }
+    .yaml-msg {
+      margin-top: 0.5rem;
+      font-size: 0.82rem;
+      font-family: var(--mono);
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .check-row.pass { background: var(--ok-bg); border-color: var(--ok-border); }
+    .check-row.fail { background: var(--err-bg); border-color: var(--err-border); }
+
+    .hint-box {
+      margin-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.8rem;
+    }
+    .hint-item {
+      margin-top: 0.45rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      font-size: 0.85rem;
+    }
+
+    .debrief-card {
+      background: var(--ok-bg);
+      border: 2px solid var(--ok);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .debrief-title {
+      margin: 0 0 0.4rem;
+      color: #065f46;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .debrief-note {
+      margin-top: 0.65rem;
+      font-size: 0.78rem;
+      color: #065f46;
+    }
+
+    .provenance-foot {
+      max-width: 1320px;
+      margin: 0 auto 2rem;
+      padding: 0 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .incident-list {
+        flex-direction: row;
+        overflow-x: auto;
+        max-width: 100%;
+        padding-bottom: 0.3rem;
+        scroll-snap-type: x proximity;
+      }
+      .inc-item {
+        width: 225px;
+        min-width: 225px;
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+      }
+      .brief-title { font-size: 1.08rem; }
+      .terminal-out { max-height: 250px; min-height: 170px; font-size: 0.76rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">K</div>
+        <div>
+          <span class="brand-title" id="ui-brand-title">KubeDojo · KubeSim</span>
+          <span class="brand-sub" id="ui-brand-sub">Браузерний тренажер діагностики інцидентів Kubernetes</span>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <span class="pill-stat" id="ui-solved-pill">0 / 6 розв'язано</span>
+        <div class="seg-group" role="group" aria-label="Study mode">
+          <button type="button" class="seg-btn" id="btn-mode-guided" aria-pressed="true">Навчальний</button>
+          <button type="button" class="seg-btn" id="btn-mode-exam" aria-pressed="false">Іспит</button>
+        </div>
+        <div class="seg-group" role="group" aria-label="Language">
+          <button type="button" class="seg-btn" id="btn-lang-uk" aria-pressed="true">UA</button>
+          <button type="button" class="seg-btn" id="btn-lang-en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="daily-strip" aria-label="Daily Dojo connection">
+    <div class="daily-card">
+      <div class="daily-copy" id="ui-daily-banner-text"></div>
+      <div class="daily-actions">
+        <button type="button" class="btn btn-sm" id="btn-sim-daily"></button>
+        <button type="button" class="btn btn-sm hidden" id="btn-clear-daily"></button>
+      </div>
+    </div>
+  </section>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h2 class="sidebar-title" id="ui-sidebar-title">Інциденти з лабораторій</h2>
+        <span class="badge badge-gray" id="ui-data-source-badge">JSON</span>
+      </div>
+      <div class="filter-row" id="ui-filters"></div>
+      <div class="incident-list" id="ui-incident-list"></div>
+    </aside>
+
+    <section class="workspace">
+      <article class="card">
+        <div class="brief-header">
+          <div>
+            <h1 class="brief-title" id="ui-inc-title"></h1>
+            <div class="brief-badges" id="ui-inc-badges"></div>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-reset-inc"></button>
+        </div>
+        <p class="brief-text" id="ui-inc-brief"></p>
+        <div class="context-links" id="ui-context-links"></div>
+      </article>
+
+      <article class="card">
+        <div class="sidebar-head">
+          <h2 class="sidebar-title" id="ui-topo-title">Стан кластера наживо</h2>
+          <span class="badge" id="ui-overall-status"></span>
+        </div>
+        <div class="topology-grid" id="ui-topology"></div>
+      </article>
+
+      <article class="debrief-card hidden" id="ui-debrief-card" aria-live="polite">
+        <h2 class="debrief-title" id="ui-debrief-title"></h2>
+        <p id="ui-debrief-text" style="margin:0 0 0.6rem;font-size:0.9rem;"></p>
+        <div class="daily-actions" id="ui-debrief-links"></div>
+        <p class="debrief-note" id="ui-debrief-note"></p>
+      </article>
+
+      <article class="card">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" class="tab-btn" id="tab-terminal" aria-selected="true"></button>
+          <button type="button" role="tab" class="tab-btn" id="tab-yaml" aria-selected="false"></button>
+          <button type="button" role="tab" class="tab-btn" id="tab-checks" aria-selected="false"></button>
+        </div>
+
+        <div id="panel-terminal" role="tabpanel">
+          <div class="quick-chips" id="ui-quick-chips"></div>
+          <div class="terminal-box">
+            <div class="terminal-out" id="ui-term-out" aria-live="polite"></div>
+            <form class="terminal-form" id="ui-term-form" autocomplete="off">
+              <span class="term-prefix">$</span>
+              <input type="text" class="term-input" id="ui-term-input" spellcheck="false" />
+              <button type="submit" class="btn btn-primary btn-sm" id="btn-run-cmd"></button>
+            </form>
+          </div>
+        </div>
+
+        <div id="panel-yaml" role="tabpanel" class="hidden">
+          <div class="yaml-toolbar">
+            <select class="yaml-select" id="ui-yaml-select" aria-label="Object manifest"></select>
+            <div class="daily-actions">
+              <button type="button" class="btn btn-sm" id="btn-yaml-reload"></button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-yaml-apply"></button>
+            </div>
+          </div>
+          <textarea class="yaml-area" id="ui-yaml-editor" spellcheck="false" aria-label="YAML manifest editor"></textarea>
+          <div class="yaml-msg" id="ui-yaml-msg" aria-live="polite"></div>
+        </div>
+
+        <div id="panel-checks" role="tabpanel" class="hidden">
+          <ul class="check-list" id="ui-check-list"></ul>
+          <div class="hint-box" id="ui-hint-box">
+            <div class="sidebar-head">
+              <h3 class="sidebar-title" id="ui-hint-heading"></h3>
+              <button type="button" class="btn btn-sm" id="btn-next-hint"></button>
+            </div>
+            <div id="ui-hint-list"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="provenance-foot" id="ui-provenance"></footer>
+
+  <script src="./data/offline-mirror.js"></script>
+  <script src="./sim-engine.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const KUBESIM_STORAGE_KEY = 'kubedojo-kubesim-v1';
+      const DAILY_STATE_KEY = 'kubedojo-daily-v1';
+      const DAILY_STATS_KEY = 'kubedojo-daily-stats-v1';
+
+      const STRINGS = {
+        uk: {
+          brandSub: 'Браузерний тренажер діагностики інцидентів Kubernetes (автономний режим)',
+          modeGuided: 'Навчальний',
+          modeExam: 'Іспит',
+          sidebarTitle: 'Інциденти з лабораторій',
+          filterAll: 'Усі',
+          filterDaily: 'З Daily Dojo',
+          filterPods: 'Помилки Pod',
+          filterSvc: 'Сервіси',
+          solvedCount: (n, total) => `${n} / ${total} розв'язано`,
+          statusBroken: 'Несправність активна',
+          statusFixed: 'Інцидент розв\'язано',
+          resetBtn: 'Скинути інцидент',
+          topoTitle: 'Стан кластера наживо',
+          tabTerminal: 'Термінал kubectl',
+          tabYaml: 'Редактор YAML',
+          tabChecks: 'Перевірки та підказки',
+          runBtn: 'Виконати',
+          cmdPlaceholder: 'kubectl get pods -n practice (або k describe ...)',
+          yamlReload: 'Оновити з кластера',
+          yamlApply: 'Застосувати маніфест (kubectl apply)',
+          hintHeading: 'Поступові підказки',
+          hintNext: 'Показати підказку',
+          hintLocked: 'Спочатку виконайте хоча б одну діагностичну команду (kubectl get / describe / logs), щоб відкрити підказки.',
+          hintExamHidden: 'У режимі іспиту підказки приховано. Перевіряйте стан через kubectl та вкладку перевірок.',
+          hintDone: 'Усі підказки для цього інциденту вже відкрито.',
+          dailyEmpty: 'Зв\'язок із Daily Dojo: браузер читає локальні ключі kubedojo-daily-v1 та kubedojo-daily-stats-v1 (лише для читання). Зараз пропусків немає.',
+          dailyActive: (n) => `Зв'язок із Daily Dojo: знайдено інциденти (${n}), пов'язані з вашими недавніми помилками або повторенням у Daily Dojo.`,
+          dailySimBtn: 'Імітувати помилку в Daily Dojo',
+          dailyClearBtn: 'Очистити імітацію',
+          dailyTag: 'З Daily Dojo',
+          solvedTag: 'Розв\'язано',
+          minLabel: (m) => `${m} хв`,
+          lessonLink: 'Відкрити урок KubeDojo',
+          dailyLink: 'Практика в Daily Dojo',
+          killercodaLink: 'Повна лабораторія Killercoda',
+          debriefTitle: 'Інцидент розв\'язано — усі перевірки пройдено!',
+          debriefNote: 'Прогрес тренажера збережено окремо в kubedojo-kubesim-v1. Реальну лабораторну роботу Killercoda (kubedojo-labs) ця вправа не позначає завершеною.',
+          welcomeTerm: 'Кластер KubeSim готовий (namespace: practice, alias k=kubectl). Введіть команду або натисніть швидку кнопку вище.',
+          sourceHttp: 'HTTP JSON',
+          sourceOffline: 'Автономно',
+          checkPass: 'Пройдено',
+          checkFail: 'Не пройдено',
+          provenance: (meta, src) =>
+            `Дані скомпільовано з ${meta.labsRepo} (${meta.k8sLabsInRepo} лабораторій Kubernetes із ${meta.totalLabsInRepo}) та ${meta.kubeDojoRepo} (${meta.dailyPacksInRepo} пакетів Daily Dojo). Джерело завантаження: ${src}.`,
+        },
+        en: {
+          brandSub: 'Zero-cluster browser Kubernetes incident simulator (offline-capable)',
+          modeGuided: 'Guided',
+          modeExam: 'Exam',
+          sidebarTitle: 'Compiled Lab Incidents',
+          filterAll: 'All',
+          filterDaily: 'From Daily Dojo',
+          filterPods: 'Pod failures',
+          filterSvc: 'Services',
+          solvedCount: (n, total) => `${n} / ${total} solved`,
+          statusBroken: 'Incident active',
+          statusFixed: 'Incident resolved',
+          resetBtn: 'Reset incident',
+          topoTitle: 'Live Cluster Status',
+          tabTerminal: 'kubectl Terminal',
+          tabYaml: 'YAML Editor',
+          tabChecks: 'Checks & Hints',
+          runBtn: 'Run',
+          cmdPlaceholder: 'kubectl get pods -n practice (or k describe ...)',
+          yamlReload: 'Reload live YAML',
+          yamlApply: 'Apply manifest (kubectl apply)',
+          hintHeading: 'Progressive Hints',
+          hintNext: 'Show next hint',
+          hintLocked: 'Run at least one diagnostic command (kubectl get / describe / logs) before unlocking hints.',
+          hintExamHidden: 'Hints are hidden in Exam mode. Diagnose via kubectl and verify in the checklist.',
+          hintDone: 'All hints for this incident are shown.',
+          dailyEmpty: 'Daily Dojo bridge: reads local kubedojo-daily-v1 and kubedojo-daily-stats-v1 (read-only). No missed units found right now.',
+          dailyActive: (n) => `Daily Dojo bridge: ${n} incident(s) matched your recent Daily Dojo misses or due reviews.`,
+          dailySimBtn: 'Simulate Daily Dojo miss',
+          dailyClearBtn: 'Clear simulation',
+          dailyTag: 'From Daily Dojo',
+          solvedTag: 'Solved',
+          minLabel: (m) => `${m} min`,
+          lessonLink: 'Open KubeDojo lesson',
+          dailyLink: 'Daily Dojo unit',
+          killercodaLink: 'Full Killercoda lab',
+          debriefTitle: 'Incident resolved — all assertions passed!',
+          debriefNote: 'Simulator progress is stored separately in kubedojo-kubesim-v1 and never marks the external Killercoda lab (kubedojo-labs) complete.',
+          welcomeTerm: 'KubeSim cluster ready (namespace: practice, alias k=kubectl). Type a command or tap a quick command above.',
+          sourceHttp: 'HTTP JSON',
+          sourceOffline: 'Offline',
+          checkPass: 'Passed',
+          checkFail: 'Pending',
+          provenance: (meta, src) =>
+            `Compiled from ${meta.labsRepo} (${meta.k8sLabsInRepo} Kubernetes labs of ${meta.totalLabsInRepo}) and ${meta.kubeDojoRepo} (${meta.dailyPacksInRepo} Daily Dojo packs). Loaded via: ${src}.`,
+        },
+      };
+
+      const app = {
+        lang: 'uk',
+        mode: 'guided',
+        filter: 'all',
+        tab: 'terminal',
+        payload: null,
+        dataSource: 'offline',
+        activeId: null,
+        cluster: null,
+        termLog: [],
+        revealedHints: 0,
+        solved: {},
+        dailyRecs: {},
+        historyIdx: -1,
+      };
+
+      function safeReadStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch {
+          return null;
+        }
+      }
+
+      function safeWriteStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function safeRemoveStorage(key) {
+        try {
+          window.localStorage.removeItem(key);
+        } catch {
+          // ignore restricted storage
+        }
+      }
+
+      function loadSolved() {
+        try {
+          const raw = safeReadStorage(KUBESIM_STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' && parsed.solved && typeof parsed.solved === 'object'
+            ? parsed.solved
+            : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function markSolved(incidentId) {
+        app.solved[incidentId] = {
+          solvedAt: new Date().toISOString(),
+          mode: app.mode,
+        };
+        safeWriteStorage(KUBESIM_STORAGE_KEY, JSON.stringify({ version: 1, solved: app.solved }));
+      }
+
+      function refreshDailyRecommendations() {
+        const rawState = safeReadStorage(DAILY_STATE_KEY);
+        const rawStats = safeReadStorage(DAILY_STATS_KEY);
+        app.dailyRecs = window.KubeSimEngine.computeDailyRecommendations(
+          app.payload.incidents,
+          rawState,
+          rawStats,
+        );
+      }
+
+      function activeIncident() {
+        return app.payload.incidents.find((i) => i.id === app.activeId) || app.payload.incidents[0];
+      }
+
+      /** Safely render inline backtick code spans without innerHTML. */
+      function renderInlineCode(container, text) {
+        container.textContent = '';
+        const parts = String(text || '').split(/(`[^`]+`)/g);
+        for (const part of parts) {
+          if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+            const code = document.createElement('code');
+            code.textContent = part.slice(1, -1);
+            container.appendChild(code);
+          } else if (part) {
+            container.appendChild(document.createTextNode(part));
+          }
+        }
+      }
+
+      function selectIncident(id) {
+        const inc = app.payload.incidents.find((x) => x.id === id) || app.payload.incidents[0];
+        app.activeId = inc.id;
+        app.cluster = window.KubeSimEngine.createCluster(inc);
+        app.termLog = [{ cmd: null, out: STRINGS[app.lang].welcomeTerm, ok: true }];
+        app.revealedHints = 0;
+        app.historyIdx = -1;
+        populateYamlSelector();
+        renderAll();
+      }
+
+      function populateYamlSelector() {
+        const sel = document.getElementById('ui-yaml-select');
+        sel.textContent = '';
+        const objs = app.cluster.getState().objects;
+        for (const obj of objs) {
+          const ns = obj.metadata?.namespace || 'practice';
+          const opt = document.createElement('option');
+          opt.value = `${obj.kind}|${ns}|${obj.metadata.name}`;
+          opt.textContent = `${obj.kind} / ${obj.metadata.name} (${ns})`;
+          sel.appendChild(opt);
+        }
+        loadSelectedYaml();
+      }
+
+      function loadSelectedYaml() {
+        const sel = document.getElementById('ui-yaml-select');
+        const editor = document.getElementById('ui-yaml-editor');
+        const val = sel.value || '';
+        const [kind, ns, name] = val.split('|');
+        if (kind && name) {
+          editor.value = app.cluster.getYaml(kind, ns, name);
+        }
+        document.getElementById('ui-yaml-msg').textContent = '';
+      }
+
+      function executeTerminalCommand(cmdText) {
+        const trimmed = String(cmdText || '').trim();
+        if (!trimmed) return;
+        const res = app.cluster.runCommand(trimmed);
+        if (res.clear) {
+          app.termLog = [];
+        } else {
+          app.termLog.push({ cmd: trimmed, out: res.output, ok: res.ok });
+        }
+        if (res.isMutation) {
+          populateYamlSelector();
+        }
+        checkCompletion();
+        renderAll();
+        const outEl = document.getElementById('ui-term-out');
+        outEl.scrollTop = outEl.scrollHeight;
+      }
+
+      function checkCompletion() {
+        const evalRes = app.cluster.evaluateAssertions();
+        if (evalRes.passed) {
+          markSolved(app.activeId);
+        }
+        return evalRes;
+      }
+
+      function renderAll() {
+        const t = STRINGS[app.lang];
+        const inc = activeIncident();
+        const st = app.cluster.getState();
+        const evalRes = app.cluster.evaluateAssertions();
+
+        document.documentElement.lang = app.lang;
+        document.getElementById('ui-brand-sub').textContent = t.brandSub;
+        document.getElementById('btn-mode-guided').textContent = t.modeGuided;
+        document.getElementById('btn-mode-exam').textContent = t.modeExam;
+        document.getElementById('btn-mode-guided').setAttribute('aria-pressed', String(app.mode === 'guided'));
+        document.getElementById('btn-mode-exam').setAttribute('aria-pressed', String(app.mode === 'exam'));
+        document.getElementById('btn-lang-uk').setAttribute('aria-pressed', String(app.lang === 'uk'));
+        document.getElementById('btn-lang-en').setAttribute('aria-pressed', String(app.lang === 'en'));
+
+        const solvedTotal = app.payload.incidents.filter((i) => Boolean(app.solved[i.id])).length;
+        document.getElementById('ui-solved-pill').textContent = t.solvedCount(solvedTotal, app.payload.incidents.length);
+
+        // Daily Dojo bridge card
+        const recCount = Object.keys(app.dailyRecs).length;
+        document.getElementById('ui-daily-banner-text').textContent =
+          recCount > 0 ? t.dailyActive(recCount) : t.dailyEmpty;
+        document.getElementById('btn-sim-daily').textContent = t.dailySimBtn;
+        const clearBtn = document.getElementById('btn-clear-daily');
+        clearBtn.textContent = t.dailyClearBtn;
+        clearBtn.classList.toggle('hidden', recCount === 0);
+
+        // Sidebar filters & list
+        document.getElementById('ui-sidebar-title').textContent = t.sidebarTitle;
+        document.getElementById('ui-data-source-badge').textContent =
+          app.dataSource === 'http' ? t.sourceHttp : t.sourceOffline;
+
+        const filterRow = document.getElementById('ui-filters');
+        filterRow.textContent = '';
+        const filterDefs = [
+          ['all', t.filterAll],
+          ['daily', t.filterDaily],
+          ['pods', t.filterPods],
+          ['svc', t.filterSvc],
+        ];
+        for (const [key, label] of filterDefs) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'filter-chip';
+          b.textContent = label;
+          b.setAttribute('aria-pressed', String(app.filter === key));
+          b.addEventListener('click', () => {
+            app.filter = key;
+            renderAll();
+          });
+          filterRow.appendChild(b);
+        }
+
+        const listEl = document.getElementById('ui-incident-list');
+        listEl.textContent = '';
+        const visibleIncidents = app.payload.incidents.filter((item) => {
+          if (app.filter === 'daily') return Boolean(app.dailyRecs[item.id]);
+          if (app.filter === 'pods') return item.labId === 'cka-5.2-application-failures';
+          if (app.filter === 'svc') return item.labId === 'cka-5.6-services';
+          return true;
+        });
+        for (const item of visibleIncidents) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'inc-item';
+          btn.setAttribute('aria-current', String(item.id === inc.id));
+          btn.addEventListener('click', () => selectIncident(item.id));
+
+          const top = document.createElement('div');
+          top.className = 'inc-item-top';
+          const title = document.createElement('span');
+          title.className = 'inc-item-title';
+          title.textContent = app.lang === 'uk' ? item.titleUk : item.titleEn;
+          top.appendChild(title);
+
+          if (app.solved[item.id]) {
+            const ok = document.createElement('span');
+            ok.className = 'badge badge-ok';
+            ok.textContent = t.solvedTag;
+            top.appendChild(ok);
+          }
+
+          const meta = document.createElement('div');
+          meta.className = 'inc-item-meta';
+          const fam = document.createElement('span');
+          fam.className = 'badge badge-gray';
+          fam.textContent = item.failureFamily;
+          meta.appendChild(fam);
+
+          const tm = document.createElement('span');
+          tm.textContent = `${item.labId} · ${t.minLabel(item.estimatedMinutes)}`;
+          meta.appendChild(tm);
+
+          if (app.dailyRecs[item.id]) {
+            const dTag = document.createElement('span');
+            dTag.className = 'badge badge-blue';
+            dTag.textContent = t.dailyTag;
+            meta.appendChild(dTag);
+          }
+
+          btn.appendChild(top);
+          btn.appendChild(meta);
+          listEl.appendChild(btn);
+        }
+
+        // Brief card
+        document.getElementById('ui-inc-title').textContent = app.lang === 'uk' ? inc.titleUk : inc.titleEn;
+        document.getElementById('btn-reset-inc').textContent = t.resetBtn;
+        const badges = document.getElementById('ui-inc-badges');
+        badges.textContent = '';
+        for (const [cls, txt] of [
+          ['badge-blue', `${inc.track} · ${inc.labId} #${inc.stepNumber}`],
+          ['badge-gray', inc.failureFamily],
+          ['badge-gray', t.minLabel(inc.estimatedMinutes)],
+        ]) {
+          const sp = document.createElement('span');
+          sp.className = `badge ${cls}`;
+          sp.textContent = txt;
+          badges.appendChild(sp);
+        }
+        if (app.dailyRecs[inc.id]) {
+          const sp = document.createElement('span');
+          sp.className = 'badge badge-warn';
+          sp.textContent = `${t.dailyTag}: ${app.dailyRecs[inc.id][0].unitId}`;
+          badges.appendChild(sp);
+        }
+
+        renderInlineCode(document.getElementById('ui-inc-brief'), app.lang === 'uk' ? inc.briefUk : inc.briefEn);
+
+        const ctxLinks = document.getElementById('ui-context-links');
+        ctxLinks.textContent = '';
+        const aLesson = document.createElement('a');
+        aLesson.href = app.lang === 'uk' ? inc.lesson.urlUk : inc.lesson.urlEn;
+        aLesson.target = '_blank';
+        aLesson.rel = 'noopener';
+        aLesson.textContent = `${t.lessonLink}: ${app.lang === 'uk' ? inc.lesson.titleUk : inc.lesson.titleEn}`;
+        ctxLinks.appendChild(aLesson);
+
+        if (inc.dailyUnits && inc.dailyUnits[0]) {
+          const aDaily = document.createElement('a');
+          aDaily.href = inc.dailyUnits[0].dailyUrl;
+          aDaily.target = '_blank';
+          aDaily.rel = 'noopener';
+          aDaily.textContent = `${t.dailyLink}: ${inc.dailyUnits[0].packId}`;
+          ctxLinks.appendChild(aDaily);
+        }
+
+        const aLab = document.createElement('a');
+        aLab.href = inc.lesson.killercodaUrl;
+        aLab.target = '_blank';
+        aLab.rel = 'noopener';
+        aLab.textContent = `${t.killercodaLink} (${inc.lesson.killercodaDuration})`;
+        ctxLinks.appendChild(aLab);
+
+        // Live topology
+        document.getElementById('ui-topo-title').textContent = t.topoTitle;
+        const overall = document.getElementById('ui-overall-status');
+        overall.className = `badge ${evalRes.passed ? 'badge-ok' : 'badge-err'}`;
+        overall.textContent = evalRes.passed ? t.statusFixed : t.statusBroken;
+
+        const topo = document.getElementById('ui-topology');
+        topo.textContent = '';
+        for (const obj of st.objects) {
+          const ns = obj.metadata?.namespace || 'practice';
+          const name = obj.metadata?.name;
+          const card = document.createElement('div');
+          if (obj.kind === 'Pod') {
+            const rt = st.runtime[`Pod:${ns}:${name}`];
+            card.className = `topo-node ${rt.ready ? 'healthy' : 'broken'}`;
+            const h = document.createElement('div');
+            h.className = 'topo-node-head';
+            const left = document.createElement('span');
+            left.textContent = `Pod/${name}`;
+            const right = document.createElement('span');
+            right.className = `badge ${rt.ready ? 'badge-ok' : 'badge-err'}`;
+            right.textContent = `${rt.statusText} (${rt.readyRatio})`;
+            h.appendChild(left);
+            h.appendChild(right);
+            const sub = document.createElement('div');
+            sub.className = 'topo-node-sub';
+            const c = (obj.spec?.containers || [])[0] || {};
+            sub.textContent = `image=${c.image} | IP=${rt.podIP} | restarts=${rt.restarts}`;
+            card.appendChild(h);
+            card.appendChild(sub);
+          } else if (obj.kind === 'Service') {
+            const ep = st.endpoints[`Service:${ns}:${name}`];
+            const ok = ep.addresses.length > 0 && ep.reachable;
+            card.className = `topo-node ${ok ? 'healthy' : 'broken'}`;
+            const h = document.createElement('div');
+            h.className = 'topo-node-head';
+            const left = document.createElement('span');
+            left.textContent = `Service/${name}`;
+            const right = document.createElement('span');
+            right.className = `badge ${ok ? 'badge-ok' : 'badge-err'}`;
+            right.textContent = ep.addresses.length
+              ? (ep.reachable ? 'Endpoints OK' : 'Port mismatch')
+              : 'Endpoints: <none>';
+            h.appendChild(left);
+            h.appendChild(right);
+            const sub = document.createElement('div');
+            sub.className = 'topo-node-sub';
+            const epStr = ep.addresses.length ? ep.addresses.map((a) => `${a.ip}:${ep.targetPort}`).join(',') : '<none>';
+            sub.textContent = `port=${ep.servicePort} -> targetPort=${ep.targetPort} | ep=${epStr}`;
+            card.appendChild(h);
+            card.appendChild(sub);
+          }
+          topo.appendChild(card);
+        }
+
+        // Debrief card
+        const debriefCard = document.getElementById('ui-debrief-card');
+        debriefCard.classList.toggle('hidden', !evalRes.passed);
+        if (evalRes.passed) {
+          document.getElementById('ui-debrief-title').textContent = t.debriefTitle;
+          renderInlineCode(document.getElementById('ui-debrief-text'), app.lang === 'uk' ? inc.debriefUk : inc.debriefEn);
+          document.getElementById('ui-debrief-note').textContent = t.debriefNote;
+          const dLinks = document.getElementById('ui-debrief-links');
+          dLinks.textContent = '';
+          const nextIdx = (app.payload.incidents.findIndex((i) => i.id === inc.id) + 1) % app.payload.incidents.length;
+          const nextInc = app.payload.incidents[nextIdx];
+          const btnNext = document.createElement('button');
+          btnNext.type = 'button';
+          btnNext.className = 'btn btn-ok btn-sm';
+          btnNext.textContent = app.lang === 'uk' ? `Наступний інцидент: ${nextInc.titleUk}` : `Next incident: ${nextInc.titleEn}`;
+          btnNext.addEventListener('click', () => selectIncident(nextInc.id));
+          dLinks.appendChild(btnNext);
+
+          const kc = document.createElement('a');
+          kc.href = inc.lesson.killercodaUrl;
+          kc.target = '_blank';
+          kc.rel = 'noopener';
+          kc.className = 'btn btn-sm';
+          kc.textContent = `${t.killercodaLink} (${inc.lesson.killercodaDuration})`;
+          dLinks.appendChild(kc);
+        }
+
+        // Tabs
+        document.getElementById('tab-terminal').textContent = t.tabTerminal;
+        document.getElementById('tab-yaml').textContent = t.tabYaml;
+        const passCount = evalRes.results.filter((r) => r.passed).length;
+        document.getElementById('tab-checks').textContent = `${t.tabChecks} (${passCount}/${evalRes.results.length})`;
+
+        for (const tabKey of ['terminal', 'yaml', 'checks']) {
+          document.getElementById(`tab-${tabKey}`).setAttribute('aria-selected', String(app.tab === tabKey));
+          document.getElementById(`panel-${tabKey}`).classList.toggle('hidden', app.tab !== tabKey);
+        }
+
+        // Quick command chips
+        const chipsEl = document.getElementById('ui-quick-chips');
+        chipsEl.textContent = '';
+        for (const cmd of inc.quickCommands || []) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip-cmd';
+          btn.textContent = cmd;
+          btn.title = cmd;
+          btn.addEventListener('click', () => executeTerminalCommand(cmd));
+          chipsEl.appendChild(btn);
+        }
+
+        // Terminal output
+        document.getElementById('btn-run-cmd').textContent = t.runBtn;
+        document.getElementById('ui-term-input').placeholder = t.cmdPlaceholder;
+        const outEl = document.getElementById('ui-term-out');
+        outEl.textContent = '';
+        for (const entry of app.termLog) {
+          const div = document.createElement('div');
+          div.className = 'term-entry';
+          if (entry.cmd) {
+            const c = document.createElement('div');
+            c.className = 'term-cmd';
+            c.textContent = `$ ${entry.cmd}`;
+            div.appendChild(c);
+          }
+          const o = document.createElement('div');
+          if (!entry.ok) o.className = 'term-err';
+          o.textContent = entry.out;
+          div.appendChild(o);
+          outEl.appendChild(div);
+        }
+
+        // YAML toolbar
+        document.getElementById('btn-yaml-reload').textContent = t.yamlReload;
+        document.getElementById('btn-yaml-apply').textContent = t.yamlApply;
+
+        // Checks & hints
+        const checkList = document.getElementById('ui-check-list');
+        checkList.textContent = '';
+        for (const r of evalRes.results) {
+          const li = document.createElement('li');
+          li.className = `check-row ${r.passed ? 'pass' : 'fail'}`;
+          const lbl = document.createElement('span');
+          renderInlineCode(lbl, app.lang === 'uk' ? r.labelUk : r.labelEn);
+          const status = document.createElement('span');
+          status.className = `badge ${r.passed ? 'badge-ok' : 'badge-err'}`;
+          status.textContent = `${r.passed ? t.checkPass : t.checkFail} · ${r.detail}`;
+          li.appendChild(lbl);
+          li.appendChild(status);
+          checkList.appendChild(li);
+        }
+
+        const hintHeading = document.getElementById('ui-hint-heading');
+        const hintBtn = document.getElementById('btn-next-hint');
+        const hintList = document.getElementById('ui-hint-list');
+        hintHeading.textContent = t.hintHeading;
+        hintList.textContent = '';
+        const hints = app.lang === 'uk' ? inc.hintsUk : inc.hintsEn;
+
+        if (app.mode === 'exam') {
+          hintBtn.classList.add('hidden');
+          const p = document.createElement('p');
+          p.style.fontSize = '0.84rem';
+          p.style.color = 'var(--muted)';
+          p.textContent = t.hintExamHidden;
+          hintList.appendChild(p);
+        } else {
+          hintBtn.classList.remove('hidden');
+          hintBtn.textContent = t.hintNext;
+          hintBtn.disabled = st.inspectionCount === 0 || app.revealedHints >= hints.length;
+          if (st.inspectionCount === 0) {
+            const p = document.createElement('p');
+            p.style.fontSize = '0.84rem';
+            p.style.color = 'var(--muted)';
+            p.textContent = t.hintLocked;
+            hintList.appendChild(p);
+          } else {
+            for (let i = 0; i < app.revealedHints && i < hints.length; i += 1) {
+              const box = document.createElement('div');
+              box.className = 'hint-item';
+              renderInlineCode(box, `${i + 1}. ${hints[i]}`);
+              hintList.appendChild(box);
+            }
+            if (app.revealedHints >= hints.length) {
+              const p = document.createElement('p');
+              p.style.fontSize = '0.8rem';
+              p.style.color = 'var(--muted)';
+              p.textContent = t.hintDone;
+              hintList.appendChild(p);
+            }
+          }
+        }
+
+        // Provenance footer
+        document.getElementById('ui-provenance').textContent = t.provenance(
+          app.payload.generatedFrom,
+          app.dataSource === 'http' ? './data/incidents.json' : 'offline-mirror.js',
+        );
+      }
+
+      async function loadPayload() {
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          try {
+            const res = await fetch('./data/incidents.json', { cache: 'no-store' });
+            if (res.ok) {
+              app.dataSource = 'http';
+              return await res.json();
+            }
+          } catch {
+            // fall through to offline mirror
+          }
+        }
+        if (window.__KUBESIM_OFFLINE_DATA__) {
+          app.dataSource = 'offline';
+          return window.__KUBESIM_OFFLINE_DATA__;
+        }
+        throw new Error('Could not load KubeSim incident data.');
+      }
+
+      function bindEvents() {
+        document.getElementById('btn-mode-guided').addEventListener('click', () => {
+          app.mode = 'guided';
+          renderAll();
+        });
+        document.getElementById('btn-mode-exam').addEventListener('click', () => {
+          app.mode = 'exam';
+          renderAll();
+        });
+        document.getElementById('btn-lang-uk').addEventListener('click', () => {
+          app.lang = 'uk';
+          renderAll();
+        });
+        document.getElementById('btn-lang-en').addEventListener('click', () => {
+          app.lang = 'en';
+          renderAll();
+        });
+        document.getElementById('btn-reset-inc').addEventListener('click', () => {
+          app.cluster.reset();
+          app.termLog = [{ cmd: null, out: STRINGS[app.lang].welcomeTerm, ok: true }];
+          app.revealedHints = 0;
+          populateYamlSelector();
+          renderAll();
+        });
+
+        for (const tabKey of ['terminal', 'yaml', 'checks']) {
+          document.getElementById(`tab-${tabKey}`).addEventListener('click', () => {
+            app.tab = tabKey;
+            if (tabKey === 'yaml') loadSelectedYaml();
+            renderAll();
+          });
+        }
+
+        const termForm = document.getElementById('ui-term-form');
+        const termInput = document.getElementById('ui-term-input');
+        termForm.addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const cmd = termInput.value;
+          termInput.value = '';
+          app.historyIdx = -1;
+          executeTerminalCommand(cmd);
+        });
+        termInput.addEventListener('keydown', (ev) => {
+          const hist = app.cluster.getState().history;
+          if (!hist.length) return;
+          if (ev.key === 'ArrowUp') {
+            ev.preventDefault();
+            app.historyIdx = app.historyIdx === -1 ? hist.length - 1 : Math.max(0, app.historyIdx - 1);
+            termInput.value = hist[app.historyIdx];
+          } else if (ev.key === 'ArrowDown') {
+            ev.preventDefault();
+            if (app.historyIdx === -1) return;
+            app.historyIdx += 1;
+            if (app.historyIdx >= hist.length) {
+              app.historyIdx = -1;
+              termInput.value = '';
+            } else {
+              termInput.value = hist[app.historyIdx];
+            }
+          }
+        });
+
+        document.getElementById('ui-yaml-select').addEventListener('change', loadSelectedYaml);
+        document.getElementById('btn-yaml-reload').addEventListener('click', loadSelectedYaml);
+        document.getElementById('btn-yaml-apply').addEventListener('click', () => {
+          const editor = document.getElementById('ui-yaml-editor');
+          const msgEl = document.getElementById('ui-yaml-msg');
+          try {
+            const result = app.cluster.applyYamlText(editor.value);
+            msgEl.style.color = 'var(--ok)';
+            msgEl.textContent = `kubectl apply: ${result}`;
+            app.termLog.push({ cmd: 'kubectl apply -f manifest.yaml', out: result, ok: true });
+            populateYamlSelector();
+            checkCompletion();
+            renderAll();
+          } catch (err) {
+            msgEl.style.color = 'var(--err)';
+            msgEl.textContent = `YAML error: ${err.message}`;
+          }
+        });
+
+        document.getElementById('btn-next-hint').addEventListener('click', () => {
+          app.revealedHints += 1;
+          renderAll();
+        });
+
+        // Simulate realistic kubedojo-daily-v1 + kubedojo-daily-stats-v1 lapses
+        document.getElementById('btn-sim-daily').addEventListener('click', () => {
+          const today = new Date().toISOString().slice(0, 10);
+          const sampleState = {
+            version: 1,
+            streak: { current: 2, best: 4, lastActiveDate: today, resumedAfterGap: false },
+            units: {
+              'k8s-basics-1-3-r1-running-is-not-ready': {
+                completedAt: today,
+                lastReviewedAt: today,
+                nextReviewAt: today,
+                intervalIndex: 0,
+                reviewCount: 2,
+                lastOutcome: 'missed',
+              },
+              'k8s-basics-1-5-r2-every-pair-must-match': {
+                completedAt: today,
+                lastReviewedAt: today,
+                nextReviewAt: today,
+                intervalIndex: 0,
+                reviewCount: 1,
+                lastOutcome: 'missed',
+              },
+            },
+          };
+          const sampleStats = {
+            version: 1,
+            since: today,
+            firstTry: { '1-2': [1, 3], '3-6': [0, 0], '7-13': [0, 0], '14-29': [0, 0], '30-59': [0, 0], '60+': [0, 0] },
+            reasked: [1, 2],
+            accepted: 0,
+            lapses: {
+              'k8s-basics-1-3-r1-running-is-not-ready': 2,
+              'k8s-basics-1-5-r2-every-pair-must-match': 1,
+            },
+            secondsHist: [0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          };
+          safeWriteStorage(DAILY_STATE_KEY, JSON.stringify(sampleState));
+          safeWriteStorage(DAILY_STATS_KEY, JSON.stringify(sampleStats));
+          refreshDailyRecommendations();
+          app.filter = 'daily';
+          selectIncident('cka-5.2-step4-readiness');
+        });
+
+        document.getElementById('btn-clear-daily').addEventListener('click', () => {
+          safeRemoveStorage(DAILY_STATE_KEY);
+          safeRemoveStorage(DAILY_STATS_KEY);
+          refreshDailyRecommendations();
+          app.filter = 'all';
+          renderAll();
+        });
+      }
+
+      async function init() {
+        app.payload = await loadPayload();
+        app.solved = loadSolved();
+        refreshDailyRecommendations();
+
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get('lang');
+        if (qLang === 'uk' || qLang === 'en') app.lang = qLang;
+        const qMode = params.get('mode');
+        if (qMode === 'guided' || qMode === 'exam') app.mode = qMode;
+        const qInc = params.get('incident') || window.location.hash.replace(/^#/, '');
+        const allowedIds = new Set(app.payload.incidents.map((i) => i.id));
+        const startId = allowedIds.has(qInc) ? qInc : app.payload.incidents[0].id;
+
+        bindEvents();
+        selectIncident(startId);
+      }
+
+      init().catch((err) => {
+        document.body.textContent = `KubeSim load error: ${err.message}`;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -528,12 +528,12 @@
               "word": 31,
               "label": "мечеть"
             },
-            ", ",
+            ". Згодом біля неї з’явилися ",
             {
               "word": 32,
               "label": "медресе"
             },
-            ", школу і їдальню для бідних. Згодом з’явилася й лікарня. Усе разом назвали Хасекі, як називали й саму Гюррем."
+            ", школа, їдальня для бідних і лікарня. Усе разом назвали Хасекі, як називали й саму Гюррем."
           ],
           "evidence": "<strong>47. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=28\">Єрмоленко 2010, с. 11</a>.</strong> <span lang=\"en\">«royal architect Sinan built her a charitable complex at the Avret Pazari»</span> — «султанський архітектор Сінан збудував їй доброчинний заклад на Аврет-Базарі». <strong><a href=\"https://islamansiklopedisi.org.tr/hurrem-sultan\">Балтаджі 1998, с. 498–500</a>.</strong> <span lang=\"tr\">«Osmanlı kaynaklarında ise hemen sadece Haseki Sultan olarak geçer»</span> — «В османських джерелах її звуть майже тільки Хасекі Султан»."
         },
@@ -583,7 +583,7 @@
             },
             " коло Гробу Господнього."
           ],
-          "evidence": "<strong>51. Документ і припущення. <a href=\"https://escholarship.org/uc/item/0cs6f5k5\">Маром і Цадок 2023, с. 2</a>.</strong> <span lang=\"en\">«established by Roxellana»</span> — «заснована Роксоланою»; <span lang=\"en\">«dated 958AH/1552 CE»</span> — «датована 958 роком гіджри, або 1552-м». <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 194</a>.</strong> «податок, накладений на християнських прочан коло Гроба Господнього в Єрусалимі». Ідеться там про «боговгодний будинок за-для бідних мусулман» і мечет, міста Кримський не називає. Дослідження грамоти — Рой Маром і Ран Цадок."
+          "evidence": "<strong>51. Документ і переказ. <a href=\"https://escholarship.org/uc/item/0cs6f5k5\">Маром і Цадок 2023, с. 2</a>.</strong> <span lang=\"en\">«established by Roxellana»</span> — «заснована Роксоланою»; <span lang=\"en\">«dated 958AH/1552 CE»</span> — «датована 958 роком гіджри, або 1552-м». <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 194</a>.</strong> «податок, накладений на христіянських прочан коло Гроба Господнього в Єрусалимі». Ідеться там про «боговгодний будинок за-для бідних мусулман» і мечет, міста Кримський не називає. Дослідження грамоти — Рой Маром і Ран Цадок."
         }
       ]
     },
@@ -1416,7 +1416,7 @@
     {
       "paragraph": 47,
       "date": "1538–1539",
-      "event": "Сінан збудував для Гюррем мечеть, школи та їдальню на Аврет-Базарі.",
+      "event": "Сінан збудував для Гюррем мечеть на Аврет-Базарі.",
       "link": "На жіночому ринку ↗"
     },
     {

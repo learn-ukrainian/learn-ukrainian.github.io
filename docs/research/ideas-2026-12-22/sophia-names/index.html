@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Твоє ім’я на стіні Софії</title>
+<style>
+:root{--ink:#2a1d14;--soft:#6d5846;--wall:#f3e6cf;--card:#fffaf0;--line:#d9c3a0;--ochre:#a8541f;--blue:#1f4e79}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.55 Georgia,"Noto Serif","DejaVu Serif",serif}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.08;margin:0 0 10px;letter-spacing:-.01em}
+.lead{max-width:44em;margin:0 0 20px}
+[lang=en]{color:var(--soft)}
+form{display:flex;gap:10px;max-width:560px}
+input{flex:1;min-width:0;font:inherit;font-size:24px;padding:10px 14px;border:2px solid var(--ochre);border-radius:8px;background:var(--card);color:var(--ink)}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;min-height:44px}
+form button{background:var(--ochre);border-color:var(--ochre);color:#fff;font-size:20px;padding:0 22px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 26px}
+h2{font-size:28px;margin:0 0 4px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;margin-top:16px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pic{background:#2a1d14;height:300px;display:flex;align-items:center;justify-content:center;color:#e9d8b9}
+.pic img{max-width:100%;max-height:100%;display:block}
+.pic.drawing{background:#000}
+.body{padding:16px 18px 18px}
+.reading{font-size:25px;line-height:1.35;margin:0 0 8px;overflow-wrap:anywhere}
+.trans{font-size:19px;margin:0 0 10px}
+.meta{font-size:15px;color:var(--soft);margin:0}
+.ending{border-left:5px solid var(--blue);background:#eaf1f7;padding:12px 16px;margin:14px 0 4px}
+.ending b{font-size:22px;color:var(--blue)}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 18px;border-top:1px solid var(--line)}
+.nav span{margin:0 auto;font-size:15px;color:var(--soft)}
+svg{width:100%;height:auto;display:block}
+figure{margin:0;padding:14px}
+figcaption{font-size:14px;color:var(--soft)}
+a{color:var(--blue)}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<h1>Твоє ім’я на стіні Софії</h1>
+<p class="lead" lang="en">For six centuries people scratched their names and prayers into the plaster of Saint Sophia in Kyiv. Type your name and see who carried it there before you.</p>
+<form id="f"><input id="q" aria-label="Ім’я / Your name" placeholder="Іван, Olena, Mark…" autocomplete="off"><button>Шукати</button></form>
+<div class="chips" id="chips"></div>
+<section id="out" aria-live="polite"></section>
+<footer>
+<p lang="en">Photographs, drawings, readings and translations load live from the <a href="https://saintsophia.dh.gu.se/">Saint Sophia inscriptions portal</a> (University of Gothenburg with the National Conservation Area “St. Sophia of Kyiv”); drawings by Viacheslav Korniienko, CC BY-NC. Nothing from the portal is stored here except record numbers, dates and wall positions.</p>
+<p lang="en">Prototype. A bare name may sometimes label a saint. Dates are the scholars’ ranges. Only records with a Ukrainian translation are searched, so a missing name is not proof of absence.</p>
+</footer>
+</main>
+<script src="names.js"></script>
+<script>
+const D = window.SOPHIA, $ = id => document.getElementById(id);
+const API = "https://saintsophia.dh.gu.se/api/inscriptions/inscription/";
+// English and other spellings a visitor may type -> the name in the index.
+const ALIAS = {};
+`Іван: ivan john johann jean juan giovanni йоан іоан ваня|Ян: jan ian yan|Федір: fedir theodore teodor ted федор|Микола: mykola nicholas nick nikola николай
+Петро: petro peter pedro pierre петр|Василь: vasyl basil vasil|Степан: stepan stephen steven steve stefan стефан|Яків: yakiv jacob james jakob jacques
+Михайло: mykhailo michael mike michel miguel mihail михаїл|Андрій: andrii andriy andrew andreas andre|Григорій: hryhorii hryhoriy gregory greg грицько
+Семен: semen simeon|Юрій: yurii yuriy yuri george georg юрко георгій|Костянтин: kostiantyn constantine konstantin|Ілля: illia illya elijah elias
+Мартин: martyn martin|Олександр: oleksandr alexander alex саша|Лазар: lazar lazarus|Яким: yakym joachim|Павло: pavlo paul pablo|Дмитро: dmytro dmitri demetrius
+Тимофій: tymofii timothy tim|Йосип: yosyp joseph josef joe осип|Анна (Ганна): anna hanna anne ann hannah анна ганна аня|Симон: symon simon|Марко: marko mark marc marcus марк
+Данило: danylo daniel dan данііл|Дем'ян: demian damian|Гнат: hnat ihnat ignatius ігнат|Хома: khoma thomas tom фома|Роман: roman|Климент: clement klym клим
+Гаврило: havrylo gabriel|Кузьма: kuzma|Антон: anton anthony antonio антоній|Адам: adam|Самійло: samiilo samuel sam самуїл|Матвій: matvii matthew matt|Остап: ostap eustace
+Лука: luka luke lucas|Олекса (Олексій): oleksa oleksii oleksiy alexis олекса олексій|Давид: davyd david|Захар: zakhar zachary|Мойсей: moses|Агафія: agatha
+Макар: makar|Тарас: taras|Кирило: kyrylo cyril|Марія: mariia maria mary marie марійка|Марина: maryna marina|Софія: sofiia sofia sophia|Христина: khrystyna christina
+Максим: maksym maxim max|Нестор: nestor|Денис: denys denis dennis|Роберт: robert|Пилип: pylyp philip|Ксенія (Оксана): kseniia oksana ксенія оксана|Володимир: volodymyr
+Святослав: sviatoslav|Варвара: varvara barbara|Олег: oleh oleg|Богдан: bohdan bogdan|Уляна: uliana juliana|Віктор: viktor victor|Катерина: kateryna catherine katherine kate катя
+Євдокія: yevdokiia|В'ячеслав: viacheslav|Ірина: iryna irene irina|Борис: borys boris|Олена: olena helen helena elena|Лев: lev leo|Лаврентій: lawrence|Адріан: adrian|Феодосій (Тодосій): todosii тодось
+Станіслав: stanislav stanislaw|Томаш: tomasz|Валентин: valentyn valentine|Жизнобуд: zhyznobud`.split(/[|\n]/).forEach(l => {
+  const [name, forms] = l.split(": "); forms.split(" ").forEach(a => ALIAS[a] = name); });
+const norm = s => s.trim().toLowerCase().normalize("NFC").replace(/[’ʼ`]/g, "'");
+Object.keys(D.names).forEach(n => ALIAS[norm(n)] = n);
+
+const text = h => new DOMParser().parseFromString(h || "", "text/html").body.textContent.replace(/\s+/g, " ").trim();
+// The portal's font puts some old letters in the private-use area.
+const letters = s => s.normalize("NFC").replace(/\ue026/g, "Ѳ").replace(/\ue027/g, "ѳ").replace(/\ue02f/g, "ꙗ");
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+const when = r => !r[1] || r[0] === r[1] ? `${r[0]}` : `${r[0]}–${r[1]}`;
+const forms = n => { const t = n % 10, h = n % 100; return t === 1 && h !== 11 ? "напис" : t > 1 && t < 5 && (h < 12 || h > 14) ? "написи" : "написів"; };
+
+function plan(hits, current) {
+  const k = Math.cos(50.453 * Math.PI / 180), pts = Object.values(D.panels).flatMap(p => p.flat()).map(([x, y]) => [x * k, -y]);
+  const x0 = Math.min(...pts.map(p => p[0])), x1 = Math.max(...pts.map(p => p[0])), y0 = Math.min(...pts.map(p => p[1])), y1 = Math.max(...pts.map(p => p[1]));
+  const s = 300 / (x1 - x0), P = ([x, y]) => `${((x * k - x0) * s + 10).toFixed(1)},${((-y - y0) * s + 10).toFixed(1)}`;
+  const line = (lines, st) => lines.map(l => `<polyline points="${l.map(P).join(" ")}" fill="none" stroke-linecap="round" ${st}/>`).join("");
+  let g = "";
+  for (const lines of Object.values(D.panels)) g += line(lines, 'stroke="#c9ae85" stroke-width="3"');
+  for (const t of hits) g += line(D.panels[t], 'stroke="#a8541f" stroke-width="6"');
+  g += line(D.panels[current], 'stroke="#1f4e79" stroke-width="11"');
+  return `<svg viewBox="0 0 320 ${((y1 - y0) * s + 20).toFixed(0)}" role="img" aria-label="План собору зі стінами, де є це ім’я">${g}</svg>`;
+}
+
+let turn = 0;
+async function show(name, ids, i) {
+  const my = ++turn, id = ids[i], r = D.records[id], card = $("card");
+  $("plan").innerHTML = plan(new Set(ids.map(x => D.records[x][2])), r[2]);
+  $("pos").textContent = `${i + 1} / ${ids.length}`;
+  $("prev").onclick = () => show(name, ids, (i - 1 + ids.length) % ids.length);
+  $("next").onclick = () => show(name, ids, (i + 1) % ids.length);
+  card.replaceChildren(el("div", "pic", "…"));
+  let x;
+  try { const a = await fetch(`${API}${id}/?depth=2`, { signal: AbortSignal.timeout(15000) }); if (!a.ok) throw 0; x = await a.json(); }
+  catch { if (my === turn) card.replaceChildren(el("div", "body", "Портал Софії зараз не відповідає. Спробуй ще раз трохи згодом.")); return; }
+  if (my !== turn) return;
+  const pic = el("div", "pic"), img = new Image(), body = el("div", "body");
+  const photo = `${x.inscription_iiif_url}900,/0/default.jpg`, draw = (x.korniienko_image || []).find(k => k.type_of_image === "Drawing");
+  img.alt = `Напис № ${x.title} на стіні Софії Київської`; img.src = draw ? draw.url : photo; pic.classList.toggle("drawing", !!draw); pic.append(img);
+  const reading = letters(text(x.interpretative_edition || x.transcription));
+  if (reading) { const p = el("p", "reading", reading); p.lang = "orv"; body.append(p); }
+  body.append(el("p", "trans", text(x.translation_ukr)));
+  if ((D.ovy[name] || []).includes(id)) {
+    const m = reading.replace(/[\[\](){}<>?|]/g, "").match(/раб\S*\s+(?:с?во[єеѥ]\S*|тво[єеѥ]\S*),?\s+([^\s.,]+)/i);
+    const box = el("div", "ending"); box.append(el("b", "", `${m ? m[1].replace(/\//g, "") : ""} → ${D.dative[name]}`));
+    const p = el("div"); p.lang = "en"; p.textContent = "The same ending, still alive. This is the dative you use today for “to " + name + "”: ";
+    const a = el("a", "", "learn it in lesson A2"); a.href = "https://learn-ukrainian.github.io/a2/dative-nouns/"; p.append(a, "."); box.append(p); body.append(box);
+  }
+  const meta = el("p", "meta", `${when(r)} · № ${x.title} · `), a = el("a", "", "запис на порталі"); a.href = `https://saintsophia.dh.gu.se/inscriptions/id/${id}`; meta.append(a); body.append(meta);
+  if (draw) {
+    const b = el("button", "", "Показати фото стіни"); let on = true;
+    b.onclick = () => { on = !on; img.src = on ? draw.url : photo; pic.classList.toggle("drawing", on); b.textContent = on ? "Показати фото стіни" : "Показати прорис"; };
+    body.append(b);
+  }
+  card.replaceChildren(pic, body);
+}
+
+function search(raw) {
+  const q = norm(raw), name = ALIAS[q], out = $("out"); if (!q) return;
+  $("q").value = raw;
+  if (!name) {
+    const near = Object.keys(D.names).filter(n => norm(n)[0] === q[0]).slice(0, 8);
+    out.replaceChildren(el("h2", "", "Цього імені ми ще не знайшли."));
+    const p = el("p", "", "Not found yet. Thousands of inscriptions are still being read. Names nearby:"); p.lang = "en"; out.append(p);
+    const c = el("div", "chips"); (near.length ? near : ["Іван", "Анна (Ганна)"]).forEach(n => c.append(chip(n))); out.append(c); return;
+  }
+  const lead = new Set(D.ovy[name] || []), ids = [...D.names[name]].sort((a, b) => lead.has(b) - lead.has(a) || D.records[b][3] - D.records[a][3] || D.records[a][0] - D.records[b][0]);
+  const lo = Math.min(...ids.map(i => D.records[i][0]));
+  out.innerHTML = `<h2></h2><div class="grid"><div class="card"><div id="card"></div><div class="nav"><button id="prev" aria-label="Попередній напис">←</button><span id="pos"></span><button id="next" aria-label="Наступний напис">→</button></div></div>
+  <div class="card"><figure><div id="plan"></div><figcaption>Собор, намальований самими написами. Синім позначено цей напис, рудим інші стіни з цим іменем.</figcaption></figure></div></div>`;
+  out.querySelector("h2").textContent = `${name}: ${ids.length} ${forms(ids.length)}, найдавніший не раніше ${lo} року`;
+  show(name, ids, 0);
+}
+function chip(n) { const b = el("button", "", n); b.type = "button"; b.onclick = () => { location.hash = encodeURIComponent(n); }; return b; }
+["Іван", "Борис", "Марко", "Анна (Ганна)", "Володимир", "Олена", "Андрій", "Святополк", "Жизнобуд"].forEach(n => $("chips").append(chip(n)));
+$("f").onsubmit = e => { e.preventDefault(); const v = $("q").value; if (decodeURIComponent(location.hash.slice(1)) === v) search(v); else location.hash = encodeURIComponent(v); };
+const go = () => search(decodeURIComponent(location.hash.slice(1)) || "Марко");
+addEventListener("hashchange", go); go();
+</script>
+</body>
+</html>

@@ -2,13 +2,9 @@ lesson	word	lemma	stressed	also	pos	english	status	first_met	returns	puls	grac_p
 1	мама	мама	ма́ма		noun f	mum	use	read	2 9 18 37	A1	129.1		мама#2		SUM-20	ULIF
 1	тато	тато	та́то		noun m	dad	use	read	2 9 22 24 25	A1	47.1		тато#1		SUM-20	ULIF
 1	тут	тут	тут		adverb	here	use	read	2 9 25 37 92	A1	692.4		тут#1		SUM-20	ULIF
-1	там	там	там		adverb	there	use	read	2 9 25	A1	656.5		там#1		SUM-20	ULIF
 1	так	так	так		particle	yes	use	read	2 9 12 20 30	A1	1798.7		так#2		SUM-20	ULIF
 1	привіт	привіт	приві́т		interjection	hi; hello	use	ear	3 9 10 25 92	A1	14.9		привіт#1		SUM-20	ULIF
 1	як	як	як		adverb	how	use	ear	2 9 10 14 95	A1	4076.0		як#2		SUM-20	ULIF
-1	добре	добре	до́бре		adverb	well; fine; OK	use	ear	2 9 12 31	A1	251.2		добре#2		VTS	ULIF
-1	справа	справа	спра́ва		noun f	matter; Як справи? = How are you?	understand	ear	2	A2	794.1		справа#1	робота, праця; завдання; питання	ULIF	ULIF
-1	мак	мак	мак		noun m	poppy	understand	read	9	B1	9.7		мак#2		SUM-20	ULIF
 2	це	це	це		pronoun	this is; it is	use	read	3 6 9 15 16 31	A1	4917.7				SUM-20	one syllable
 2	не	не	не		particle	not	use	read	3 7 9 12 16 28	A1	9921.2		не#1		SUM-20	ULIF
 2	ні	ні	ні		particle	no	use	read	3 9 14 15 39	A1	567.9		ні#1		SUM-20	ULIF
@@ -17,8 +13,10 @@ lesson	word	lemma	stressed	also	pos	english	status	first_met	returns	puls	grac_p
 2	кіт	кіт	кіт		noun m	cat; male cat	use	read	3 9 20 40	A1	30.8		кіт#2		SUM-20	ULIF
 2	дякувати	дякувати	дя́кувати		verb impf	to thank; Дякую! = Thank you!	use	ear	5 9 10 35	A1	200.8		дякувати#1	складати подяку	ULIF	ULIF
 2	будь ласка	будь ласка	будь ла́ска		phrase	please; you're welcome	use	ear	3 9 16 27	-	-		будь ласка#1		State Standard	ULIF
+2	там	там	там		adverb	there	use	read	3 9 25	A1	656.5		там#1		SUM-20	ULIF
 2	село	село	село́		noun n	village	understand	read	5	A1	366.2		село#2		SUM-20	ULIF
 2	кіно	кіно	кіно́		noun n	cinema; films	understand	read	9	A1	43.8		кіно#1		SUM-20	ULIF
+2	мак	мак	мак		noun m	poppy	understand	read	9	B1	9.7		мак#2		SUM-20	ULIF
 3	хто	хто	хто		pronoun	who	use	read	4 9 15 39	A1	820.4				SUM-20	one syllable
 3	де	де	де		adverb	where	use	read	4 9 25 40 81	A1	825.1		де#1		VTS	ULIF
 3	він	він	він		pronoun	he	use	read	4 9 16 19 22 44	A1	5437.8				SUM-20	one syllable
@@ -37,8 +35,10 @@ lesson	word	lemma	stressed	also	pos	english	status	first_met	returns	puls	grac_p
 4	хліб	хліб	хліб		noun m	bread	use	read	5 9 30 41	A1	68.8		хліб#2	печений	ULIF	ULIF
 4	магазин	магазин	магази́н		noun m	shop	use	read	7 9 31	A1	74.9		магазин#2	крамниця	ULIF	ULIF
 4	до побачення	до побачення	до поба́чення		phrase	goodbye	use	ear	5 9 13 27	-	-		до побачення#1		State Standard	ULIF
+4	добре	добре	до́бре		adverb	well; fine; OK	use	read	9 12 31	A1	251.2		добре#2		VTS	ULIF
 4	звук	звук	звук		noun m	sound	understand	read	6	A2	45.1		звук#1	в музиці, лінгвістиці	ULIF	ULIF
 4	літера	літера	лі́тера		noun f	letter (of the alphabet)	understand	read	6	A2	18.1		літера#1		SUM-20	ULIF
+4	справа	справа	спра́ва		noun f	matter; Як справи? = How are you?	understand	read	9	A2	794.1		справа#1	робота, праця; завдання; питання	ULIF	ULIF
 5	жити	жити	жи́ти		verb impf	to live	use	read	6 9 25 43	A1	304.2		жити#1		VTS	ULIF
 5	в	в	в	у	preposition	in	use	read	6 9 25 47 61 70	A1	13847.1		в#1		SUM-20	ULIF
 5	Україна	Україна	Украї́на		noun f	Ukraine	use	read	8 9 10 48	-	4167.3		україна#1	назва країни	ULIF	ULIF

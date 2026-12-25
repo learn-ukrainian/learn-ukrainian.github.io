@@ -14,27 +14,32 @@ interface Props {
   title: string;
   section: { href: string; name: string };
   marks?: A1OrnamentId[];
+  /** The language of the page and of the frame around it. English is for beginners who cannot read Ukrainian yet. */
+  lang?: 'uk' | 'en';
   /** Exact origins this page alone may read data from and show images from. */
   origins?: { connect: string[]; images: string[] };
 }
 
-const { title, section, marks = [], origins = { connect: [], images: [] } } = Astro.props;
+const { title, section, marks = [], lang = 'uk', origins = { connect: [], images: [] } } = Astro.props;
 const allow = (extra: string[]) => ["'self'", 'https://learn-ukrainian.goatcounter.com', ...extra].join(' ');
 const policy = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src ${allow(origins.images)}; font-src 'self'; connect-src ${allow(origins.connect)}; object-src 'none'; base-uri 'self';`;
 const path = Astro.url.pathname;
 const menu = buildTrailPostMenuDestinations(path);
 const paired = section.href === newsPath;
+const chrome = CHROME_STRINGS[lang];
+const nameOf = (item: { uk: string; en?: string }) => (lang === 'en' && item.en) || item.uk;
+const both = (item: { href: string; en?: string }) => lang === 'uk' && (paired || item.href === newsPath) && item.en;
 const links = buildTrailPostFooterLinks(path).filter(item => item.href !== section.href);
 ---
 <!doctype html>
-<html lang="uk" data-trail-post data-section={section.href}>
+<html lang={lang} data-trail-post data-section={section.href}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Content-Security-Policy" content={policy} />
-    <title>{title} · {labels.courseTitleSuffix.uk}</title>
+    <title>{title} · {labels.courseTitleSuffix[lang]}</title>
     <link rel="icon" href="/favicon.svg" />
     <slot name="head" />
     <script is:inline>
@@ -84,7 +89,7 @@ const links = buildTrailPostFooterLinks(path).filter(item => item.href !== secti
   </head>
   <body id="top">
     <Fragment set:html={buildOrnamentSpriteMarkup(['lozenge', ...marks])} />
-    <a class="skip" href="#main">{labels.content.uk} {paired && <span lang="en">{labels.content.en}</span>}</a>
+    <a class="skip" href="#main">{labels.content[lang]} {paired && <span lang="en">{labels.content.en}</span>}</a>
     <header class="mast">
       <div class="wrap bar">
         <a class="brand" href={section.href}>
@@ -94,15 +99,15 @@ const links = buildTrailPostFooterLinks(path).filter(item => item.href !== secti
         <div class="tools">
           <slot name="tools" />
           <button id="theme" class="only-js" type="button">
-            <span class="sun" aria-label={labels.day.uk} role="img">☀</span>
-            <span class="moon" aria-label={labels.night.uk} role="img">☾</span>
+            <span class="sun" aria-label={labels.day[lang]} role="img">☀</span>
+            <span class="moon" aria-label={labels.night[lang]} role="img">☾</span>
           </button>
           <details class="site-menu">
-            <summary><span aria-hidden="true">☰</span><span>{CHROME_STRINGS.uk['nav.menu']}</span></summary>
-            <nav aria-label={CHROME_STRINGS.uk['nav.menu']}>
+            <summary><span aria-hidden="true">☰</span><span>{chrome['nav.menu']}</span></summary>
+            <nav aria-label={chrome['nav.menu']}>
               {menu.map(item => <a href={item.href} aria-current={item.active ? 'page' : undefined}>
-                {item.uk}
-                {(paired || item.href === newsPath) && item.en && <span lang="en">{item.en}</span>}
+                {nameOf(item)}
+                {both(item) && <span lang="en">{item.en}</span>}
               </a>)}
             </nav>
           </details>
@@ -116,9 +121,9 @@ const links = buildTrailPostFooterLinks(path).filter(item => item.href !== secti
         {section.name} {paired && <span lang="en">{CHROME_STRINGS.en['nav.whatsNew']}</span>}
       </a>
       {links.map(item => <a href={item.href}>
-        {item.uk} {(paired || item.href === newsPath) && item.en && <span lang="en">{item.en}</span>}
+        {nameOf(item)} {both(item) && <span lang="en">{item.en}</span>}
       </a>)}
-      {section.href !== '/privacy/' && <a href="/privacy/">Що ми рахуємо {paired && <span lang="en">What we count</span>}</a>}
+      {section.href !== '/privacy/' && <a href="/privacy/">{lang === 'en' ? 'What we count' : 'Що ми рахуємо'} {paired && <span lang="en">What we count</span>}</a>}
       <slot name="footer" />
     </footer>
     <script>import { initLearnSignal } from '../learn-signal'; initLearnSignal();</script>

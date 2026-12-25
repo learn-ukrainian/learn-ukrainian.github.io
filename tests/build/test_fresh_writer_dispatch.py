@@ -78,3 +78,16 @@ def test_codex_account_without_a_codex_writer_is_refused_before_dispatch(tmp_pat
     assert refused.value.code == 2
     assert "--codex-account requires a codex writer" in capsys.readouterr().err
     assert dispatched == []
+
+
+def test_codex_account_with_a_fake_seat_is_refused_before_dispatch(tmp_path, dispatched, capsys):
+    """Defect class: a fake-seat run looks as if it used an account it never used (#14120)."""
+    ran = tmp_path / "fake_seat_ran"
+    fake_seat = tmp_path / "fake_seat.py"
+    fake_seat.write_text(f"open({str(ran)!r}, 'w').close()\n", encoding="utf-8")
+    with pytest.raises(SystemExit) as refused:
+        _run("write", tmp_path, *SEATS["write"], "--codex-account", "b-sub", "--fake-seat", str(fake_seat))
+    assert refused.value.code == 2
+    assert "--fake-seat never uses a Codex account" in capsys.readouterr().err
+    assert dispatched == []
+    assert not ran.exists()

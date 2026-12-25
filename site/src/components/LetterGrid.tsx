@@ -1,8 +1,25 @@
 import React from 'react';
 import styles from './Activities.module.css';
 import directStyles from './Direct.module.css';
+import SayWord from './SayWord';
+import YouTubeVideo from './YouTubeVideo';
 
 interface LetterEntry {
+  /**
+   * @schemaDescription Picture of the letter written by hand.
+   * @ukrainianText false
+   */
+  handwriting?: string;
+  /**
+   * @schemaDescription Recording of the key word.
+   * @ukrainianText false
+   */
+  sound?: string;
+  /**
+   * @schemaDescription YouTube id of a video about the letter; it loads only when it is started.
+   * @ukrainianText false
+   */
+  video?: string;
   /**
    * @schemaDescription Upper value consumed by this component.
    * @ukrainianText true
@@ -69,7 +86,7 @@ export default function LetterGrid({ letters, title, instruction }: LetterGridPr
           <strong>{instruction}</strong>
         </p>
       )}
-      <div className={directStyles.letterGrid}>
+      <div className={`${directStyles.letterGrid} ${letters.some((letter) => letter.handwriting) ? directStyles.letterGridRich : ''}`}>
         {letters.map((letter) => (
           <div
             key={letter.upper}
@@ -86,11 +103,17 @@ export default function LetterGrid({ letters, title, instruction }: LetterGridPr
           >
             <div className={directStyles.letterCardUpper}>{letter.upper}</div>
             <div className={directStyles.letterCardLower}>{letter.lower}</div>
+            {letter.handwriting && <img src={letter.handwriting} alt={`${letter.upper} ${letter.lower} by hand`} className={directStyles.letterCardHand} />}
             {letter.emoji && <div className={directStyles.letterCardEmoji}>{letter.emoji}</div>}
-            {letter.key_word && <div className={directStyles.letterCardWord}>{letter.key_word}</div>}
+            {letter.key_word && (
+              <div className={directStyles.letterCardWord}>
+                {letter.sound ? <SayWord url={letter.sound} text={letter.key_word} /> : letter.key_word}
+              </div>
+            )}
             {letter.note && (
               <div className={directStyles.letterCardNote}>{letter.note}</div>
             )}
+            {letter.video && <YouTubeVideo id={letter.video} label={`the letter ${letter.upper}`} onClickOnly />}
           </div>
         ))}
       </div>
