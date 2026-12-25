@@ -2,8 +2,14 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
+import sqlite3
+from pathlib import Path
+
 import pytest
 
+from scripts.atlas.ulif_idioms.build import build_idioms_dataset
 from scripts.atlas.ulif_idioms.clean import (
     FRAZ_2003_SOURCE_ID,
     RESIDUAL_CONTROL_RE,
@@ -14,6 +20,7 @@ from scripts.atlas.ulif_idioms.clean import (
     parse_idiom_article,
     validate_no_forbidden_sources,
 )
+from scripts.atlas.ulif_idioms.corpus_freq import build_fts5_phrase_query, score_idioms_in_corpus
 from scripts.atlas.ulif_idioms.extract import (
     UlifFirstEntryText,
     UlifIdiomLink,
@@ -22,6 +29,12 @@ from scripts.atlas.ulif_idioms.extract import (
     normalize_idiom_key,
     parse_phraseology_page_html,
     resolve_homonym_links,
+)
+from scripts.atlas.ulif_idioms.fetch import (
+    IdiomFetchLedger,
+    OpenFetchTarget,
+    build_open_fetch_list,
+    fetch_open_idioms,
 )
 from scripts.atlas.ulif_idioms.match import (
     EquivalenceProof,
@@ -33,6 +46,8 @@ from scripts.atlas.ulif_idioms.match import (
     norm_punct,
     prove_ulif_2003_equivalence,
 )
+from scripts.lexicon import ulif_raw_cache
+from scripts.lexicon.runner import fetch_ulif_homonyms as fuh
 
 
 def test_clean_frazeolohichnyi_headwords_strips_lingvo_xml_and_braces() -> None:
@@ -270,3 +285,277 @@ def test_prove_and_match_cascades_exact_formula_euphony_ulif_first_and_open() ->
     assert records["зовсім невідомий"].match_tier == "open"
     assert records["зовсім невідомий"].open_reason is not None
     assert tiers["open"] == 1
+
+
+def test_score_idioms_in_corpus_counts_exact_fts5_chunks_across_present_tables(tmp_path: Path) -> None:
+    """Defect class: corpus frequency counter drops FTS tables, mis-quotes apostrophes, or fails on partial fixtures."""
+    db_path = tmp_path / "sources.db"
+    conn = sqlite3.connect(db_path)
+    conn.executescript(
+        """
+        CREATE VIRTUAL TABLE literary_fts USING fts5(title, text, tokenize='unicode61');
+        CREATE VIRTUAL TABLE textbooks_fts USING fts5(title, text, tokenize='unicode61');
+        INSERT INTO literary_fts(title, text) VALUES ('t1', 'Вони жили під рукою біля річки.');
+        INSERT INTO literary_fts(title, text) VALUES ('t2', 'Усе було під рукою, і робота кипіла.');
+        INSERT INTO textbooks_fts(title, text) VALUES ('tb1', 'Фразеологізм під рукою означає близько.');
+        INSERT INTO textbooks_fts(title, text) VALUES ('tb2', 'Це ні риба ні м’ясо у реченні.');
+        """
+    )
+    conn.commit()
+    conn.close()
+
+    assert build_fts5_phrase_query("під руко\u0301ю") == '"під рукою"'
+    scores = score_idioms_in_corpus(
+        {
+            "під рукою": "під руко\u0301ю",
+            "ні риба ні м'ясо": "ні ри\u0301ба ні м'я\u0301со",
+            "невідомий зворот": "невідо\u0301мий зворо\u0301т",
+        },
+        sources_db=db_path,
+    )
+    assert scores["під рукою"].total_chunks == 3
+    assert scores["під рукою"].breakdown == {"literary": 2, "textbooks": 1}
+    assert scores["ні риба ні м'ясо"].total_chunks == 1
+    assert scores["невідомий зворот"].total_chunks == 0
+
+
+def _fake_viewstate(tag: str) -> str:
+    return (
+        f'<input type="hidden" name="__VIEWSTATE" value="VS_{tag}" />'
+        f'<input type="hidden" name="__EVENTVALIDATION" value="EV_{tag}" />'
+        f'<input type="hidden" name="__VIEWSTATEGENERATOR" value="GEN1" />'
+    )
+
+
+def test_fetch_open_idioms_enforces_rate_limit_cap_resumability_and_403_stop(tmp_path: Path) -> None:
+    """Defect class: fetcher bypasses >=1s delay, runs unbounded without opt-in, fails to resume, or ignores HTTP 403."""
+    target1 = OpenFetchTarget(
+        idiom_key="новий зворот",
+        display_name="нови\u0301й зворо\u0301т",
+        spelling="зворот",
+        homonym_index=1,
+        entry_key="зворот#1",
+        option_order=2,
+        option_value="нови\u0301й зворо\u0301т ",
+        reason="open",
+    )
+    with pytest.raises(ValueError, match="delay_seconds"):
+        fetch_open_idioms([target1], state_dir=tmp_path / "bad_delay", delay_seconds=0.5, scanner=lambda: False)
+    with pytest.raises(ValueError, match="unbounded fetch refused"):
+        fetch_open_idioms([target1], state_dir=tmp_path / "bad_limit", limit=None, scanner=lambda: False)
+
+    # Virtual register mock transport
+    calls: list[tuple[str, dict[str, str] | None]] = []
+
+    def fake_transport(method: str, fields: dict[str, str] | None) -> fuh.HttpResult:
+        calls.append((method, dict(fields) if fields is not None else None))
+        if method == "GET" and fields is None:
+            html_body = (
+                f"<form>{_fake_viewstate('seed')}"
+                f'<input type="submit" name="{fuh.SEARCH_BUTTON}" value="Search" /></form>'
+            )
+            return fuh.HttpResult(200, html_body, {})
+        if method == "GET" and fields and "start" in fields:
+            payload = json.dumps({"total": 100, "items": [{"order": 10, "uid": 42, "word": "зворот"}]})
+            return fuh.HttpResult(200, payload, {})
+        assert fields is not None
+        if fuh.SEARCH_BUTTON in fields:
+            html_body = (
+                f"<form>{_fake_viewstate('search')}"
+                f'<input id="ContentPlaceHolder1_registryCenterOrder" value="10" /></form>'
+            )
+            return fuh.HttpResult(200, html_body, {})
+        if fields.get("__EVENTTARGET") == fuh.REGISTRY_SELECT:
+            html_body = f"<form>{_fake_viewstate('entry')}<a id='ContentPlaceHolder1_phras'></a></form>"
+            return fuh.HttpResult(200, html_body, {})
+        if fields.get("__EVENTTARGET") == "ctl00$ContentPlaceHolder1$phras":
+            html_body = (
+                f"<form>{_fake_viewstate('phras')}"
+                '<div class="p_cl"><p><b>пе\u0301рший зворо\u0301т.</b> Перше значення.</p></div>'
+                '<select id="ContentPlaceHolder1_phras_lb" name="ctl00$ContentPlaceHolder1$phras_lb">'
+                '<option value="пе\u0301рший зворо\u0301т">пе\u0301рший зворо\u0301т</option>'
+                '<option value="нови\u0301й зворо\u0301т ">нови\u0301й зворо\u0301т</option>'
+                "</select></form>"
+            )
+            return fuh.HttpResult(200, html_body, {})
+        if fields.get("__EVENTTARGET") == "ctl00$ContentPlaceHolder1$phras_lb":
+            assert fields.get("ctl00$ContentPlaceHolder1$phras_lb") == "нови\u0301й зворо\u0301т "
+            html_body = (
+                f"<form>{_fake_viewstate('phras2')}"
+                '<div class="p_cl"><p><b>нови\u0301й зворо\u0301т.</b> Свіже значення. '
+                "Приклад у тексті (І. Франко).</p></div>"
+                '<select id="ContentPlaceHolder1_phras_lb" name="ctl00$ContentPlaceHolder1$phras_lb">'
+                '<option value="нови\u0301й зворо\u0301т ">нови\u0301й зворо\u0301т</option>'
+                "</select></form>"
+            )
+            return fuh.HttpResult(200, html_body, {})
+        raise AssertionError(f"unexpected request: {method} {fields}")
+
+    now = [100.0]
+    sleeps: list[float] = []
+
+    def fake_clock() -> float:
+        return now[0]
+
+    def fake_sleep(sec: float) -> None:
+        sleeps.append(sec)
+        now[0] += sec
+
+    state_dir = tmp_path / "fetch_state"
+    summary1 = fetch_open_idioms(
+        [target1],
+        state_dir=state_dir,
+        delay_seconds=1.1,
+        limit=20,
+        transport=fake_transport,
+        sleep=fake_sleep,
+        clock=fake_clock,
+        scanner=lambda: False,
+    )
+    assert summary1["stop_reason"] == "completed"
+    assert summary1["stored"] == 1
+    assert summary1["requests_made"] == 6
+    assert all(s >= 1.1 for s in sleeps)
+
+    # Verify resumability: second run skips already-stored idiom with 0 HTTP requests!
+    calls_before = len(calls)
+    summary2 = fetch_open_idioms(
+        [target1],
+        state_dir=state_dir,
+        delay_seconds=1.1,
+        limit=20,
+        transport=fake_transport,
+        sleep=fake_sleep,
+        clock=fake_clock,
+        scanner=lambda: False,
+    )
+    assert summary2["skipped_already_stored"] == 1
+    assert summary2["requests_made"] == 0
+    assert len(calls) == calls_before
+
+    # Verify HTTP 403 stops immediately
+    target2 = OpenFetchTarget("інший", "і\u0301нший", "інший", 1, "інший#1", 1, "і\u0301нший", "open")
+    summary_403 = fetch_open_idioms(
+        [target2],
+        state_dir=tmp_path / "fetch_403",
+        delay_seconds=1.0,
+        limit=5,
+        transport=lambda _m, _f: fuh.HttpResult(403, "Forbidden", {}),
+        sleep=fake_sleep,
+        clock=fake_clock,
+        scanner=lambda: False,
+    )
+    assert summary_403["stop_reason"] == "http_403_forbidden"
+
+
+def test_build_idioms_dataset_end_to_end_with_ordering_and_fetch_merge(tmp_path: Path) -> None:
+    """Defect class: end-to-end builder drops open targets, misorders idioms, or breaks SHA-256 manifest."""
+    sources_db = tmp_path / "sources.db"
+    raw_cache_db = tmp_path / "ulif_raw.sqlite"
+    ledger_db = tmp_path / "ledger.sqlite"
+    fetch_state_dir = tmp_path / "fetch_state"
+    out_dir = tmp_path / "out"
+
+    # Seed sources.db
+    scon = sqlite3.connect(sources_db)
+    scon.executescript(
+        """
+        CREATE TABLE ulif_dictua_entries (
+            id INTEGER PRIMARY KEY, normalized_query TEXT, homonym_index INTEGER,
+            canonical_headword TEXT, grammatical_label TEXT, sense_gloss TEXT
+        );
+        CREATE TABLE frazeolohichnyi (
+            id INTEGER PRIMARY KEY, word TEXT, definition TEXT, text TEXT, source TEXT
+        );
+        CREATE VIRTUAL TABLE literary_fts USING fts5(title, text, tokenize='unicode61');
+        INSERT INTO ulif_dictua_entries VALUES (1, 'рука', 1, 'рука́', 'іменник жіночого роду', '');
+        INSERT INTO literary_fts(title, text) VALUES ('a', 'У нього золоті руки, каже кожен.');
+        INSERT INTO literary_fts(title, text) VALUES ('b', 'Золоті руки творять дива.');
+        INSERT INTO literary_fts(title, text) VALUES ('c', 'Тримав інструмент під рукою.');
+        """
+    )
+    scon.executemany(
+        "INSERT INTO frazeolohichnyi VALUES (?, ?, ?, ?, ?)",
+        [
+            (
+                1,
+                "під рукою {{</fras>}}",
+                "під рук[']о[/']ю. Зовсім близько. Усе було під рукою (М. Стельмах).",
+                "",
+                "Фразеологічний словник",
+            ),
+            (
+                2,
+                "золоті руки {{</fras>}}",
+                "золот[']і[/'] р[']у[/']ки. Умілий майстер. У нього золоті руки (З газети).",
+                "",
+                "Фразеологічний словник",
+            ),
+        ],
+    )
+    scon.commit()
+    scon.close()
+
+    # Seed ULIF raw cache + ledger
+    page_html = (
+        '<div class="p_cl"><p><b>під руко\u0301ю.</b> Зовсім близько. Усе було під рукою (М. Стельмах).</p></div>'
+        '<select id="ContentPlaceHolder1_phras_lb" name="ctl00$ContentPlaceHolder1$phras_lb">'
+        '<option value="під руко\u0301ю">під руко\u0301ю</option>'
+        '<option value="золоті\u0301 ру\u0301ки">золоті\u0301 ру\u0301ки</option>'
+        '<option value="рідкі\u0301сна рука\u0301">рідкі\u0301сна рука\u0301</option>'
+        '<option value="ще відкри\u0301тий">ще відкри\u0301тий</option>'
+        "</select>"
+    ).encode("utf-8")
+    page_sha = hashlib.sha256(page_html).hexdigest()
+    ulif_raw_cache.put(page_sha, page_html, stored_at="2026-12-25T00:00:00Z", path=raw_cache_db)
+
+    lcon = sqlite3.connect(ledger_db)
+    lcon.execute(
+        "CREATE TABLE responses (id INTEGER PRIMARY KEY, spelling TEXT, homonym_index INTEGER, tab_kind TEXT, response_sha256 TEXT)"
+    )
+    lcon.execute("INSERT INTO responses VALUES (1, 'рука', 1, 'phraseology', ?)", (page_sha,))
+    lcon.commit()
+    lcon.close()
+
+    # Seed one fetched ULIF idiom in fetch_state_dir
+    fl = IdiomFetchLedger(fetch_state_dir / "idiom_fetch_ledger.sqlite")
+    fl.record(
+        OpenFetchTarget("рідкісна рука", "рідкі\u0301сна рука\u0301", "рука", 1, "рука#1", 3, "рідкі\u0301сна рука\u0301", "open"),
+        state="stored",
+        response_sha256="c" * 64,
+        clean_text="рідкі\u0301сна рука\u0301. Особливий вираз (З газети).",
+    )
+    fl.close()
+
+    # Verify build_open_fetch_list orders targets cleanly
+    open_list = build_open_fetch_list(
+        {"ще відкритий": ("ще відкри\u0301тий", "open")},
+        [UlifIdiomLink("рука", 1, "рука#1", 4, "ще відкри\u0301тий", "ще відкритий")],
+    )
+    assert len(open_list) == 1 and open_list[0].spelling == "рука"
+
+    summary = build_idioms_dataset(
+        sources_db=sources_db,
+        raw_cache_db=raw_cache_db,
+        ledger_db=ledger_db,
+        output_dir=out_dir,
+        fetch_state_dir=fetch_state_dir,
+        proof_sample_size=1,
+    )
+    assert summary["counts"]["distinct_ulif_idioms"] == 4
+    assert summary["counts"]["resolved_idioms"] == 3
+    assert summary["counts"]["open_idioms"] == 1
+    assert summary["counts"]["match_tiers"]["9_ulif_fetched"] == 1
+
+    idioms_file = out_dir / "ulif_idioms.json"
+    sha_line = (out_dir / "ulif_idioms.sha256").read_text(encoding="utf-8").strip()
+    assert sha_line.startswith(summary["idioms_sha256"])
+
+    data = json.loads(idioms_file.read_text(encoding="utf-8"))
+    ruka_idioms = data["words"]["рука#1"]["idioms"]
+    # "золоті руки" has 2 corpus chunks > "під рукою" (1) > rest (0)
+    assert [it["idiom_key"] for it in ruka_idioms[:2]] == ["золоті руки", "під рукою"]
+    assert ruka_idioms[0]["corpus_chunks"] == 2
+    assert ruka_idioms[1]["corpus_chunks"] == 1
+    assert len(data["open_idioms"]) == 1
+    assert data["open_idioms"][0]["idiom_key"] == "ще відкритий"
