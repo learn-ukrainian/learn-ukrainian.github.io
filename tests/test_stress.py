@@ -143,6 +143,41 @@ def test_every_entry_corrects_its_own_form() -> None:
     assert not idle
 
 
+def test_mapped_table_answers_as_a_copied_one() -> None:
+    """Defect: the mapped table reads other stress marks than the file holds."""
+    import marisa_trie
+
+    copied = marisa_trie.BytesTrie()
+    copied.load(str(stress._trie_path()))
+    mapped = stress._load_trie()
+    assert len(mapped) == len(copied)
+    # Every word in «зам», words with several stresses and with one, and an unknown word.
+    words = [*copied.keys("зам"), "мука", "воно", "розбір", "нісенітнийко"]
+    assert len(words) > 100
+    assert [stress._trie_value(mapped, word) for word in words] == [stress._trie_value(copied, word) for word in words]
+    assert stress._trie_value(mapped, "замок") and stress._trie_value(mapped, "нісенітнийко") is None
+
+
+@pytest.mark.skipif(not Path("/proc/self/maps").exists(), reason="needs the Linux list of mapped files")
+def test_table_is_mapped_not_copied() -> None:
+    """Defect: every sources server holds its own 12 MB copy of the stress table."""
+    stress._load_trie()
+    assert str(stress._trie_path()) in Path("/proc/self/maps").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("damage", ["missing", "empty", "foreign", "cut"])
+def test_unusable_table_is_an_error_not_a_miss(damage: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect: a missing or damaged table passes for one that knows no word."""
+    path = tmp_path / "stress.trie"
+    whole = stress._trie_path().read_bytes()
+    content = {"empty": b"", "foreign": b"x" * 5000, "cut": whole[:-100]}.get(damage)
+    if content is not None:
+        path.write_bytes(content)
+    monkeypatch.setattr(stress, "_trie_path", lambda: path)
+    with pytest.raises(FileNotFoundError if damage == "missing" else RuntimeError):
+        stress._load_trie()
+
+
 @pytest.fixture
 def sentence_stress_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """Read-only SQLite ULIF/orthography/VESUM snapshot for noun-exception and sentence-stress tests."""
