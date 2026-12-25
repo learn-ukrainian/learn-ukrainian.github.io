@@ -107,9 +107,34 @@ the plan, prior and next lessons and standing decisions. Ask whether a heading o
 be mistaken for a grammar term or mislead a beginner. Report doubts about the plan separately. Sound is checked
 in step 6. Only the fingerprint of the private tutor instructions goes in the repository.
 
-Before step 13, CI checks the teacher record, any required owner record and the sound receipt. The publisher runs
-`.venv/bin/python -m scripts.review.teacher_read check-conditions --issue-json ... --pr-json ...`
-to confirm that no ticket condition or review point remains open.
+Before step 13, CI checks the teacher record, any required owner record and the sound receipt.
+The publisher checks open conditions with a fresh copy of the issue, PR and all pages of review threads.
+`gh pr view` omits threads. A missing list stops publication, and an empty list means there are no threads.
+Set `issue` and `pr` to their numbers and `out` to a private scratch directory outside the checkout.
+
+```bash
+set -e
+gh issue view "$issue" --json title,body > "$out/issue.json"
+gh pr view "$pr" --json title,body,reviews,comments > "$out/pr-fields.json"
+gh api graphql --paginate -F pr="$pr" -f query='
+  query($pr: Int!, $endCursor: String) {
+    repository(owner: "learn-ukrainian", name: "learn-ukrainian.github.io") {
+      pullRequest(number: $pr) {
+        reviewThreads(first: 100, after: $endCursor) {
+          nodes { isResolved path }
+          pageInfo { hasNextPage endCursor }
+        }
+      }
+    }
+  }' --jq '.data.repository.pullRequest.reviewThreads.nodes' > "$out/thread-pages.json"
+jq -e --slurpfile pages "$out/thread-pages.json" '
+  if ($pages | length) > 0 and all($pages[]; type == "array")
+  then . + {reviewThreads: ($pages | add)}
+  else error("Missing review thread data") end
+' "$out/pr-fields.json" > "$out/pr.json"
+.venv/bin/python -m scripts.review.teacher_read check-conditions \
+  --issue-json "$out/issue.json" --pr-json "$out/pr.json"
+```
 
 **Replacing even one word recording** makes step 6 and every later step outdated, even when the text
 fingerprint stays the same. Run `.venv/bin/python -m scripts.a1_course.check N --receipts` for lesson N.

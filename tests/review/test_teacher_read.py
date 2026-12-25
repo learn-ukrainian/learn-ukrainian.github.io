@@ -452,7 +452,7 @@ def test_changed_sound_cannot_keep_old_time_or_baseline_exemption(tmp_path: Path
     assert any(("before-check" if waiting else "sound_recorded_at") in f for f in faults)
 
 
-@pytest.mark.parametrize("repair", ["sound", "text"])
+@pytest.mark.parametrize("repair", ["sound", "text", "reread"])
 def test_old_live_proof_does_not_block_repaired_page_before_publication(tmp_path: Path, repair: str) -> None:
     dist = _real_a1_lesson(tmp_path)
     _write_a1_receipt(tmp_path, recorded_at="2026-12-25T01:00:00Z")
@@ -467,7 +467,11 @@ def test_old_live_proof_does_not_block_repaired_page_before_publication(tmp_path
         _write_a1_receipt(tmp_path, recorded_at="2026-12-25T10:00:00Z")
     else:
         _write_a1_lesson(tmp_path, dist, heading="New title", create_receipt=False)
-    _settle_lesson(tmp_path, 1, 11, published=False)
+    path = _settle_lesson(tmp_path, 1, 11, published=False)
+    if repair == "reread":
+        data = json.loads(path.read_text())
+        data["step_timestamps"]["teacher_read"] = "2026-12-25T02:00:00Z"
+        path.write_text(json.dumps(data))
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
 
 
@@ -834,16 +838,29 @@ def test_open_conditions_blocks_14189_and_14527_patterns(tmp_path: Path) -> None
     pr_faults = tr.check_open_conditions(pr_data=pr_14527, a1_receipt=receipt_14527, label="#14527")
     assert any("open review point in PR comment" in f for f in pr_faults)
     assert any("unlistened sound doubts" in f and "abetka.mp3" in f for f in pr_faults)
+    thread = {"isResolved": False, "path": "lesson.md"}
+    assert any("lesson.md" in f for f in tr.check_open_conditions(pr_data={"reviewThreads": [thread]}))
+    thread["isResolved"] = True
+    assert tr.check_open_conditions(pr_data={"review_threads": [thread]}) == []
+    assert any("reviewThreads" in f for f in pr_faults)
 
     # Settled issue + clean PR + listened receipt passes.
     assert (
         tr.check_open_conditions(
             issue_data={"title": "Done", "body": "- [x] **AC-05** — Owner read and approved.\n"},
-            pr_data={"title": "Clean", "body": "Done", "reviews": [{"state": "APPROVED"}], "comments": []},
+            pr_data={"title": "Clean", "body": "Done", "reviews": [{"state": "APPROVED"}], "comments": [], "reviewThreads": []},
             a1_receipt={"sound": {"/audio/a1/lesson-01/abetka.mp3": {"text": "абе́тка", "heard": "Об'єдка", "listened": True}}},
         )
         == []
     )
+
+
+@pytest.mark.parametrize("threads", [None, [None], [{}], [{"isResolved": "false"}]])
+def test_unverifiable_review_threads_must_block_publication(tmp_path: Path, threads: object) -> None:
+    path = tmp_path / "pr.json"
+    args = ["check-conditions", "--pr-json", str(path)]
+    path.write_text(json.dumps({"reviewThreads": threads}))
+    assert tr.main(args) == 1
 
 
 def test_prepare_and_start_build_plan_packet_and_respect_limits(tmp_path: Path) -> None:

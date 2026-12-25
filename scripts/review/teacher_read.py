@@ -1174,16 +1174,17 @@ def check_open_conditions(
         for match in UNCHECKED_BOX_RE.finditer(body):
             item = _clean_space(match.group(1))
             faults.append(f"{label}: open PR condition ({pr_title}): [ ] {item}")
-        raw_threads = pr_data.get("reviewThreads")
-        if raw_threads is None:
-            raw_threads = pr_data.get("review_threads")
+        # gh pr view omits threads. Only an explicit empty list proves there were none.
+        raw_threads = pr_data.get("reviewThreads", pr_data.get("review_threads"))
         if isinstance(raw_threads, list):
             for thread in raw_threads:
-                if isinstance(thread, dict) and thread.get("isResolved") is False:
+                if not isinstance(thread, dict) or not isinstance(thread.get("isResolved"), bool):
+                    faults.append(f"{label}: each PR review thread needs a boolean isResolved")
+                elif not thread["isResolved"]:
                     path = thread.get("path") or "review thread"
                     faults.append(f"{label}: unresolved review thread on {path}")
-        elif raw_threads is not None:
-            faults.append(f"{label}: PR reviewThreads must be a list")
+        else:
+            faults.append(f"{label}: PR reviewThreads must be a list from GitHub GraphQL")
         raw_reviews = pr_data.get("reviews")
         if isinstance(raw_reviews, list):
             for review in raw_reviews:
@@ -2788,8 +2789,8 @@ def check_all(
             # A live check belongs to the published version. Its unchanged
             # record cannot attest to a repair that has yet to go live.
             checked = parse_utc_timestamp(live_rec.get("checked_at")) if live_rec else None
-            read = parse_utc_timestamp(step_ts.get("teacher_read"))
-            if checked and read and checked < read and base_ref is not None:
+            readings = (parse_utc_timestamp(step_ts.get(step)) for step in ("teacher_read", "teacher_reread"))
+            if checked and base_ref is not None and any(read and checked < read for read in readings):
                 live_rel = live_check_path(page, root).relative_to(root).as_posix()
                 prior_live, err = _git_json_at_ref(root, base_ref, live_rel)
                 if err:
@@ -2877,7 +2878,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Skip git base comparison (for isolated fixtures without git history).",
     )
     p_check.add_argument("--issue-json", type=Path, default=None, help="Optional JSON dump of linked issue to check for open conditions.")
-    p_check.add_argument("--pr-json", type=Path, default=None, help="Optional JSON dump of PR to check for open review points.")
+    pr_help = (
+        "Combine gh pr view --json title,body,reviews,comments with the reviewThreads list "
+        "from gh api graphql --paginate (see plans/a1-course/README.md, step 13)."
+    )
+    p_check.add_argument("--pr-json", type=Path, default=None, help=pr_help)
 
     p_a1 = sub.add_parser("check-a1", help="Run the four deterministic A1 lesson checks on built HTML.")
     p_a1.add_argument("lesson", type=int, help="A1 lesson number (e.g. 1)")
@@ -2886,7 +2891,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_cond = sub.add_parser("check-conditions", help="Check ticket/PR JSON and optional A1 receipt for open conditions or review points.")
     p_cond.add_argument("--issue-json", type=Path, default=None, help="JSON file from `gh issue view --json title,body,comments`")
-    p_cond.add_argument("--pr-json", type=Path, default=None, help="JSON file from `gh pr view --json title,body,reviews,comments,reviewThreads`")
+    p_cond.add_argument("--pr-json", type=Path, default=None, help=pr_help)
     p_cond.add_argument("--receipt", type=Path, default=None, help="Optional A1 lesson receipt.json to check for unlistened sound doubts.")
     p_cond.add_argument("--label", default="publication", help="Label printed in fault lines.")
 
