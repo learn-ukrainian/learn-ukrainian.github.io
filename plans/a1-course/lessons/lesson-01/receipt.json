@@ -1,6 +1,6 @@
 {
  "ukrainian": {
-  "sha256": "f540ea1595315b1afd618005cf5ab7211beb4fc10a74f60faf07f2e72f0e8d43",
+  "sha256": "18eeb87af8540dfde34088a9d0fdba02bbce4e4b41a36a4b41e87faa51c51443",
   "words": {
    "абетка": { "lemmas": [ "абетка" ], "stress": [ "абе́тка" ] },
    "андрій": { "lemmas": [ "Андрій" ], "stress": [ "андрі́й" ], "name": "always" },
@@ -74,7 +74,6 @@
   "/audio/a1/lesson-01/abetka.mp3": { "text": "абе́тка", "sha256": "6e561820e3a8f5efa9d3e2baf7167dc45f0db613356fb37d066b93dc599ed899", "seconds": 1.21, "wait": 0.06, "loudness": -19.0, "edge": -53.6, "heard": "Об'єдка." },
   "/audio/a1/lesson-01/andrii.mp3": { "text": "Андрі́й", "sha256": "750efaad6068d651b972bbc66ba8f48861f42e18c048db4be7e22b53009cfd20", "seconds": 0.77, "wait": 0.05, "loudness": -18.0, "edge": -34.9, "heard": "Андрій." },
   "/audio/a1/lesson-01/anna-hello.mp3": { "text": "До́брий день! Мене́ зва́ти А́нна. Як вас зва́ти?", "sha256": "01e27511ed646310d9dc9817090d1b7ab89fb8078c4d986e965c8e6e65e6f339", "seconds": 4.03, "wait": 0.06, "loudness": -19.2, "edge": -62.6, "heard": "Добрій день. Мене звати Анна. Як вас звати?" },
-  "/audio/a1/lesson-01/anna-question.mp3": { "text": "Мене́ зва́ти А́нна. Як вас зва́ти?", "sha256": "ca019da2162d9371e046a4cda393b58df1b330b63642cfc2d6a760398084629f", "seconds": 3.04, "wait": 0.06, "loudness": -19.2, "edge": -62.6, "heard": "Мене звати Анна. Як вас звати?" },
   "/audio/a1/lesson-01/apteka.mp3": { "text": "апте́ка", "sha256": "fc168ed57b1e7a01473bf9f1bead634d7750d75cab7c8f7bf03c1784353c5fcc", "seconds": 0.74, "wait": 0.04, "loudness": -18.8, "edge": -54.6, "heard": "Аптека" },
   "/audio/a1/lesson-01/bank.mp3": { "text": "банк", "sha256": "8b70680ffe931bd95ef59686398fe25378e7bc91939e7fc3860fb67d5c72b299", "seconds": 0.62, "wait": 0.04, "loudness": -18.2, "edge": -53.2, "heard": "Банк" },
   "/audio/a1/lesson-01/borshch.mp3": { "text": "борщ", "sha256": "72a8b7c3fa98926494ec7992d14c199a2ead4e9ff0571a194c128240d36760d7", "seconds": 0.8, "wait": 0.06, "loudness": -18.1, "edge": -84.8, "heard": "Борщ." },
