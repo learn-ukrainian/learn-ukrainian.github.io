@@ -198,6 +198,12 @@ def test_a_key_with_a_wrong_stress_is_refused_in_its_sentence(
     assert (code, "in “у мене” the stress of “мене́” is wrong: ме́не" in out) == (0 if right else 1, not right), out
 
 
+def test_broken_exercise_data_does_not_stop_the_command(tmp_path: Path) -> None:
+    """Defect: an exercise with data of another shape ends the check, before the exercise rule can name it."""
+    page = page_at(tmp_path, 18, "<p>У мене́ кіт.</p>" + island("FillIn", {"items": ["x", {"sentence": "У ___"}]}))
+    assert len(ukrainian.phrase_stress(page)["phrases"]) == 1
+
+
 def test_a_receipt_does_not_excuse_the_next_key(tmp_path: Path) -> None:
     """Defect: “ме́не” was right only in a phrase; the key of another exercise changes to it, and the old receipt passes."""
     pages = []

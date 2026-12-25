@@ -85,7 +85,7 @@ def completed(page: Page) -> list[tuple[str, str]]:
         (item["answer"].join(_around_gap(item)), part.place)
         for part in page.components if part.name == "FillIn"
         for item in part.props.get("items") or []
-        if isinstance(item.get("sentence"), str) and isinstance(item.get("answer"), str)
+        if isinstance(item, dict) and isinstance(item.get("sentence"), str) and isinstance(item.get("answer"), str)
     ]  # fmt: skip
 
 
