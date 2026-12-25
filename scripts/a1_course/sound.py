@@ -29,6 +29,10 @@ COMMONS = "https://commons.wikimedia.org/wiki/File:"  # credited by a link to th
 # Dialogues of the free course PodorozhiUA, credited like a file on Commons. Their licence (CC BY-NC-ND) allows only the
 # whole, unchanged file, so nobody may make one louder or cut the silence before it.
 PODOROZHI = "https://podorozhiua.com/"
+# SHA-256 of their files as the publisher gives them. Nobody can hear from a copy that a line is missing.
+PODOROZHI_WHOLE = {
+    "dc9be1fce9da66ea6dd3624173109dee5388c33dc1b01dee28d6c9fbebc2b575",  # wp-content/uploads/2018/08/1.3-4-audio.mp3
+}
 
 
 def _letters(text: str) -> str:
@@ -212,6 +216,8 @@ def sound_faults(
         elif not fact or fact["sha256"] != _sha256(path) or fact["text"] != on_page[address]:
             found.append((address, "nobody has checked this recording; run the check with --receipts"))
         else:
+            if unchanged and fact["sha256"] not in PODOROZHI_WHOLE:
+                found.append((address, "is not the publisher's whole, unchanged file"))
             if fact["loudness"] < -60 or fact["seconds"] < 0.15:
                 found.append((address, "is silent or empty"))
             elif abs(fact["loudness"] - middle) > LOUDER and not unchanged:

@@ -154,6 +154,11 @@ COURSE_CREDIT = (
 )
 
 
+def publish(monkeypatch: pytest.MonkeyPatch, path: Path) -> None:
+    """From now on this file is the one the publisher gives."""
+    monkeypatch.setattr(sound, "PODOROZHI_WHOLE", {sound._sha256(path)})
+
+
 @pytest.mark.parametrize("change", [{"volume": 0.03}, {"wait": 0.7}])
 def test_a_recording_that_may_not_be_changed_is_taken_as_it_is(
     change: dict[str, float], tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
@@ -161,6 +166,7 @@ def test_a_recording_that_may_not_be_changed_is_taken_as_it_is(
     """Defect class: the check asks for a louder or shorter copy of a file whose licence forbids any change."""
     tone(folder / "sut.mp3")
     tone(folder / "kava.mp3", **change)
+    publish(monkeypatch, folder / "kava.mp3")
     more = '<button data-say="/audio/a1/lesson-01/sut.mp3">вода́</button>' + COURSE_CREDIT
     assert faults(tmp_path, monkeypatch, more, COURSE) == ""
     assert "kava.mp3: " in faults(tmp_path, monkeypatch, more)  # any other source must be repaired
@@ -180,7 +186,24 @@ def test_a_recording_that_may_not_be_changed_must_still_be_whole_and_credited(
 ) -> None:
     """Defect class: a silent, cut or uncredited file passes because its licence forbids changes."""
     tone(folder / "kava.mp3", **change)
+    publish(monkeypatch, folder / "kava.mp3")
     assert f"kava.mp3: {reason}" in faults(tmp_path, monkeypatch, more, COURSE)
+
+
+def test_a_copy_cut_in_a_pause_is_caught(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: a copy that ends in a pause, with lines missing after it, passes once the receipts are renewed."""
+    path = folder / "kava.mp3"
+    tone(path, end=0.4)
+    with wave.open(str(path), "rb") as line:
+        shape, samples = line.getparams(), line.readframes(line.getnframes())
+    for lines in (2, 1):  # the publisher's file has two lines with a pause between them, the copy only the first
+        with wave.open(str(path), "wb") as out:
+            out.setparams(shape)
+            out.writeframes(samples * lines)
+        if lines == 2:
+            publish(monkeypatch, path)
+            assert faults(tmp_path, monkeypatch, COURSE_CREDIT, COURSE) == ""
+    assert "kava.mp3: is not the publisher's whole" in faults(tmp_path, monkeypatch, COURSE_CREDIT, COURSE)
 
 
 def test_a_copied_recording_is_caught(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
