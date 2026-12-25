@@ -35,16 +35,22 @@ import sys
 from pathlib import Path
 
 import yaml
+from lu_machinery.storage.topology import StoreId, StoreRefusal, resolve_store, unavailable_store_path
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_MANIFEST = ROOT / "site" / "src" / "data" / "lexicon-manifest.json"
-DEFAULT_VESUM = ROOT / "data" / "vesum.db"
-DEFAULT_SOURCES_DB = ROOT / "data" / "sources.db"
 DEFAULT_CURRICULUM = ROOT / "curriculum" / "l2-uk-en" / "curriculum.yaml"
 # Curated (lemma, section) retractions the shrink gate permits even without a
 # gate-ran provenance marker (e.g. a manually-edited manifest). Co-located with this
 # script so it is always present in worktrees (unlike gitignored data/).
 DEFAULT_SHRINK_ALLOWLIST = ROOT / "scripts" / "lexicon" / "shrink_allowlist.yaml"
+
+
+def _store_path(store: StoreId, explicit: Path | None) -> Path:
+    if explicit is not None:
+        return explicit
+    resolved = resolve_store(store, ROOT)
+    return unavailable_store_path(store) if isinstance(resolved, StoreRefusal) else resolved.path
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -207,8 +213,8 @@ def conformance(
     manifest: dict,
     *,
     curriculum_path: Path = DEFAULT_CURRICULUM,
-    vesum_path: Path = DEFAULT_VESUM,
-    sources_path: Path = DEFAULT_SOURCES_DB,
+    vesum_path: Path | None = None,
+    sources_path: Path | None = None,
 ) -> list:
     """Run the deterministic §8 Atlas conformance gates on the manifest.
 
@@ -236,11 +242,13 @@ def conformance(
     )
     # Pass paths, not opened lookups: validate() opens read-only VESUM/heritage
     # lookups and closes them in its finally block.
+    vesum_db = _store_path("vesum", vesum_path)
+    sources_db = _store_path("sources", sources_path)
     return validate(
         manifest,
-        vesum=vesum_path if vesum_path.exists() else None,
+        vesum=vesum_db if vesum_db.exists() else None,
         curriculum=curriculum,
-        heritage=sources_path if sources_path.exists() else None,
+        heritage=sources_db if sources_db.exists() else None,
     )
 
 
@@ -251,8 +259,8 @@ def run(
     *,
     run_conformance: bool = False,
     curriculum_path: Path = DEFAULT_CURRICULUM,
-    vesum_path: Path = DEFAULT_VESUM,
-    sources_path: Path = DEFAULT_SOURCES_DB,
+    vesum_path: Path | None = None,
+    sources_path: Path | None = None,
     shrink_allowlist_path: Path | None = None,
 ) -> int:
     manifest = load_manifest(manifest_path)
@@ -308,10 +316,12 @@ def run(
 
     conf: list = []
     if run_conformance:
+        vesum_db = _store_path("vesum", vesum_path)
+        sources_db = _store_path("sources", sources_path)
         conf = conformance(
-            manifest, curriculum_path=curriculum_path, vesum_path=vesum_path, sources_path=sources_path
+            manifest, curriculum_path=curriculum_path, vesum_path=vesum_db, sources_path=sources_db
         )
-        vesum_note = "" if vesum_path.exists() else " (lemma_in_vesum skipped — no data/vesum.db)"
+        vesum_note = "" if vesum_db.exists() else " (lemma_in_vesum skipped — no data/vesum.db)"
         print(f"\n=== CONFORMANCE (§8 atlas gates){vesum_note} ===")
         if not conf:
             print("  CLEAN — 0 violations")
@@ -358,12 +368,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Skip the §8 conformance gates and run structural hazards only.",
     )
     p.add_argument("--curriculum", type=Path, default=DEFAULT_CURRICULUM, help="curriculum.yaml for cross-link gate.")
-    p.add_argument("--vesum", type=Path, default=DEFAULT_VESUM, help="VESUM db for the lemma_in_vesum gate.")
+    p.add_argument("--vesum", type=Path, default=None, help="VESUM db for the lemma_in_vesum gate (default: resolved vesum store).")
     p.add_argument(
         "--sources",
         type=Path,
-        default=DEFAULT_SOURCES_DB,
-        help="sources.db for the Грінченко/ЕСУМ heritage fallback on VESUM-gap lemmas (#3211).",
+        default=None,
+        help="sources.db for the Грінченко/ЕСУМ heritage fallback on VESUM-gap lemmas (#3211; default: resolved sources store).",
     )
     p.add_argument(
         "--shrink-allowlist",
