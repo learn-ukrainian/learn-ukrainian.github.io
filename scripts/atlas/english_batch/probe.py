@@ -32,7 +32,6 @@ from collections import Counter
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 HERE = Path(__file__).resolve().parent
 TESTSET = HERE / "testset.jsonl"
@@ -347,41 +346,39 @@ def usage_tokens(usage: object) -> int | None:
 
 def run(requests: list[Request], out: Path, *, python: str, label: str, dry_run: bool,
         runner: Callable[[list[str]], subprocess.CompletedProcess] | None = None) -> None:
-    """Start each request as its own read-only dispatch task, wait for it and store reply and record."""
+    """Start every request as its own read-only dispatch task, then wait for each and store reply and record."""
     runner = runner or (lambda argv: subprocess.run(argv, capture_output=True, text=True, check=False, timeout=9000))
     for sub in ("requests", "replies", "records"):
         (out / sub).mkdir(parents=True, exist_ok=True)
-    ledger = out / "ledger.jsonl"
+    started_ok: list[tuple[Request, str, str | None]] = []
     for request in requests:
         prompt = out / "requests" / f"{request.name}.md"
         prompt.write_text(render_prompt(request), encoding="utf-8")
         task_id = f"eb-{label}-{request.name}"
         started = runner(dispatch_argv(request, prompt, task_id, python, dry_run))
-        entry: dict[str, Any] = {"request": request.name, "task_id": task_id, "returncode": started.returncode,
-                 "prompt_sha256": file_sha256(prompt)}
-        info = _json_object(started.stdout)
-        entry["run_nonce"] = info.get("run_nonce")
-        with ledger.open("a", encoding="utf-8") as handle:
+        nonce = _json_object(started.stdout).get("run_nonce")
+        entry = {"request": request.name, "task_id": task_id, "returncode": started.returncode,
+                 "run_nonce": nonce, "prompt_sha256": file_sha256(prompt), "dry_run": dry_run}
+        with (out / "ledger.jsonl").open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(entry) + "\n")
         print(f"{request.name}: dispatch exit {started.returncode} task {task_id}", file=sys.stderr)
         if started.returncode != 0:
             print(started.stderr[-2000:], file=sys.stderr)
-            continue
-        if dry_run:
-            for suffix, folder in ((".txt", "replies"), (".record.json", "records")):
+        elif dry_run:
+            for suffix, folder, ext in ((".txt", "replies", ".txt"), (".record.json", "records", ".json")):
                 sample = SAMPLES / f"{request.name}{suffix}"
                 if sample.is_file():
-                    target = out / folder / f"{request.name}{'.txt' if folder == 'replies' else '.json'}"
-                    target.write_text(sample.read_text(encoding="utf-8"), encoding="utf-8")
-            continue
+                    (out / folder / f"{request.name}{ext}").write_text(sample.read_text(encoding="utf-8"),
+                                                                        encoding="utf-8")
+        else:
+            started_ok.append((request, task_id, nonce))
+    for request, task_id, nonce in started_ok:
         wait = [python, "-m", "lu_machinery.dispatch", "wait", task_id, "--reply", "--keepalive-interval", "0"]
-        if entry["run_nonce"]:
-            wait += ["--run-nonce", entry["run_nonce"]]
-        waited = runner(wait)
+        waited = runner(wait + (["--run-nonce", nonce] if nonce else []))
         record = _json_object(waited.stdout)
         text = record.pop("result", None)
-        if text is None and record.get("record_path"):
-            result_file = Path(record["record_path"]).with_suffix(".result")
+        if text is None and record.get("result_file"):
+            result_file = Path(record["result_file"])
             text = result_file.read_text(encoding="utf-8") if result_file.is_file() else None
         (out / "records" / f"{request.name}.json").write_text(json.dumps(record, ensure_ascii=False, indent=1),
                                                               encoding="utf-8")

@@ -6,8 +6,8 @@ Give the English for that one meaning only, not for the word's other meanings.
 Accuracy (from the Ukrainian tutor protocol):
 - A confident wrong answer is worse than none. Check, never guess.
 - Read the Ukrainian meaning as Ukrainian. Never go by way of Russian: a word that looks like a Russian word
-  can mean something else in Ukrainian (неділя is Sunday, not week).
-- Watch the stress: за́мок and замо́к are different words.
+  can mean something else in Ukrainian (дивитися is to look, not to marvel).
+- Watch the stress: words written alike can be different words with different stress.
 - When tools are available, check with the learn-ukrainian Sources tools first: `query_ulif` for the headword
   and short meaning, `query_sum20` (СУМ-20) for meaning and usage, `verify_words` (VESUM) for forms,
   `check_russian_shadow` and `search_style_guide` for Russianisms, `search_idioms` for idioms.

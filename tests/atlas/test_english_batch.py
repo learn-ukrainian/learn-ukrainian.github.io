@@ -70,6 +70,14 @@ def test_prompt_lists_each_row_once_without_category_or_source_reference():
     assert not re.search(r"\b(idiom|trap|polysemy|homograph)\b", prompt.split("## Rows")[1])
 
 
+def test_instruction_examples_give_away_no_test_word():
+    """Defect: an example in the model instruction names a test word and so hands over its answer."""
+    instruction = probe.normalize_word(probe.INSTRUCTION.read_text(encoding="utf-8"))
+    words = set(re.findall(r"[а-яіїєґ']+", instruction))
+    leaked = [r["word"] for r in ROWS if r["category"] != "idiom" and probe.normalize_word(r["word"]) in words]
+    assert leaked == []
+
+
 def test_scoring_finds_missing_doubled_swapped_and_empty_answers():
     """Defect: the automatic checks miss a missing, doubled, swapped (echo of another row) or empty answer."""
     neon = probe.score_request(_request("neon", 10), _sample("neon-s010-r01"))
@@ -127,6 +135,15 @@ def test_live_run_waits_with_the_nonce_and_stores_the_sealed_reply(tmp_path):
     assert "--reply" in calls[1]
     results = probe.load_results(tmp_path, [request])
     assert results[request.name]["swapped"] == ["w002", "w003"] and results[request.name]["tokens"] == 5000
+
+    # A starter that is not the task's parent gets no sealed reply; the record's result file is read instead.
+    result_file = tmp_path / "task.result"
+    result_file.write_text(_sample("neon-s010-r01"), encoding="utf-8")
+    record.pop("result")
+    record.update({"result_unavailable": "caller_not_parent", "result_file": str(result_file)})
+    neon = _request("neon", 10)
+    probe.run([neon], tmp_path, python="py", label="t", dry_run=False, runner=fake)
+    assert probe.load_results(tmp_path, [neon])[neon.name]["missing"] == ["w004"]
 
 
 def test_blind_sheet_hides_model_and_size_and_checks_the_reader(tmp_path):
