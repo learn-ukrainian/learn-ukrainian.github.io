@@ -93,6 +93,7 @@ When in doubt: V7 doc overrides → V6 doc fills in → V5 doc fills in.
 - `docs/SCRIPTS.md` — commands and scripts
 - `docs/MONITOR-API.md` — Monitor API endpoints
 - `docs/agent-runtime-guide.md` — agent CLI invocation adapter layer
+- `docs/runbooks/computer-voice.md` — how computer-made Ukrainian lesson audio is generated, checked, and credited when no human recording exists
 
 ---
 
