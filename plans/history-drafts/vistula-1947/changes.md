@@ -41,7 +41,7 @@ The story has about 2,610 words, and the box «Хто такі лемки» has 
 - The cross that was given back, the wound and the wish to live (Patriyarkhat, 1998).
 - Two-year-old Iryna, who hid her bread for the men (Nashe Slovo, 2017).
 - The hole in the cellar wall through which the Tkachyks met (Hovanska, 2005).
-- The baptism record that decided who had to leave Mushynka (Hovanska, 2005).
+- The metryka, the parish birth certificate, that decided who had to leave Mushynka (Hovanska, 2005).
 - Mrs Vasylevska, whose son was born on the way (Stets, p. 324).
 - Andrii Ozhekhovskyi and the mines in the grass (interview, 2017).
 - Olha Kitchak, who did not know for months whether her parents were alive (Hovanska, 2005).
