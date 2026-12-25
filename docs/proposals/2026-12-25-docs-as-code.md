@@ -10,7 +10,7 @@
 
 Our public repositories hold over 4,600 documentation files; in Learn Ukrainian, the one censused so far, nearly two-thirds (992 of 1,538) are stale or obsolete. On 25 December a hand-edited guide listed a decided reading step as not part of the work because it matched what happened instead of what was decided.
 
-**What we build first.** All four repositories and future projects share one tool, one settings file each, with no repository named inside. Standing decisions extend our register with review dates so they never expire alone. Page steps live in structured files that generate tables. Checks compare against the trusted base: removing a step or decision, publishing without proof, or changing mapped code without its document (or a confirmed reason) stops the change. Everywhere at once, touching undocumented behaviour updates that part's document, and a ratchet stops undocumented parts growing. Writers get two runbooks and onboarding at task start, tried by an unfamiliar agent.
+**What we build first.** All four repositories and future projects share one tool, one settings file each, with no repository named inside. Standing decisions extend our register with review dates so they never expire alone. Page steps live in structured files that generate tables. Checks against the trusted base stop removing or weakening steps, decisions, mappings, or exclusions, publishing without proof, or changing any exact-mapped file without its document (or a confirmed reason). Everywhere at once, touching undocumented behaviour updates that part's document, and a ratchet stops undocumented parts growing. Writers get two runbooks and onboarding at task start, tried by an unfamiliar agent.
 
 **Safety net and what waits.** On 8 January, the first look (2027-01-08), an independent audit checks fixed limits; two failures return the code rule to a warning. Cleanup waits beside the work; nothing old is deleted or moved before your approval.
 
@@ -82,9 +82,9 @@ In **the same pull request as the core**, update these six files together:
 
 4. **Trusted-base anti-weakening check (`--base origin/<base>`):**
    - Compares the PR head against the **trusted base commit** (`git show <base_sha>:<path>`), not only head self-consistency.
-   - Refuses removing or weakening any required workflow step, proof type, prerequisite, `post_publish` obligation, active decision, or privacy/search exclusion (`content_searchable: false`), or deleting a file holding them, unless `decisions.yaml` links a replacement decision (`superseded_by` pointing to a new active entry with `date`, `authority`, and `link`).
-   - **Taking the decision and the step out in the same PR does not get around it**, because both existed on the trusted base.
-   - **Renamed or split code needs no decision:** when a mapped code file is renamed or split, the check follows the document's `verified_against` mapping to the new path(s) in the same pull request. Only a `verified_against` mapping that **disappears without a new place** stops unless a reviewer-confirmed reason explains its removal.
+   - Refuses removing or weakening any required workflow step, proof type, prerequisite, `post_publish` obligation, active decision, `verified_against` mapping (including weakening an exact file mapping to a directory match), or exclusion (including privacy/search exclusions such as `content_searchable: false` and adding or widening check exclusions), or deleting a file holding them, unless `decisions.yaml` links a replacement decision (`superseded_by` pointing to a new active entry with `date`, `authority`, and `link`) — or, for a `verified_against` mapping without a new place, a reason that the independent reviewer confirms.
+   - **Taking the decision and the protected step, mapping, or exclusion out in the same PR does not get around it**, because both existed on the trusted base.
+   - **Renamed or split files need no decision:** when an exact-mapped file is renamed or split, the check follows the document's `verified_against` mapping to the new exact path(s) in the same pull request. Weakening an exact `verified_against` mapping to a directory match is refused without a linked replacement decision; a `verified_against` mapping that disappears without a new place is refused without a linked replacement decision or a reason that the independent reviewer confirms.
 
 5. **Code-to-document parity:**
    - Living Markdown docs declare YAML front matter (distinct from `decisions.yaml`, where `review_by` lives):
@@ -97,7 +97,7 @@ In **the same pull request as the core**, update these six files together:
      verified_against: [lu_machinery/api/page_life.py]
      generated_from: []  # optional; ticket, superseded_by, blind_trial_verified as needed
      ```
-   - When a PR changes a non-test code file matching an **exact `verified_against` path**, the PR must include a substantive update to that document, or one line `Doc-Impact: none (<reason>)` that the independent reviewer confirms.
+   - When a PR changes **any file** matching an **exact `verified_against` path** (not only non-test code — every file with an exact mapping, including tests, configs, workflows, and scripts), the PR must include a substantive update to that document, or one line `Doc-Impact: none (<reason>)` that the independent reviewer confirms.
    - **A new date alone never counts:** the diff check strips `last_verified`-only edits and refuses if no substantive doc change remains.
    - **A match by directory only warns** and never stops the PR.
 
@@ -119,11 +119,11 @@ For documents that steer work (page steps, runbooks, rules), **a weekly report i
 
 | Stops (blocks CI / merge) | Warns and gives the document owner a point |
 | --- | --- |
-| Required step or active decision removed or weakened without a linked replacement | Review date has passed (`review_by` on standing decisions; `last_verified` + `review_in_days` on Living docs) |
+| Required step, active decision, `verified_against` mapping (including exact-to-directory weakening), or exclusion removed or weakened without a linked replacement (or, for a mapping without a new place, a reviewer-confirmed reason) | Review date has passed (`review_by` on standing decisions; `last_verified` + `review_in_days` on Living docs) |
 | Generated part differs from its source | Match is only by directory, or uncertain |
 | Publication without a required proof (including missing live-page proof for live check) | An unrelated old document |
-| A path that a document describes (`verified_against`) is deleted without moving/updating the mapping, or a mapping disappears without a new place and without a reviewer-confirmed reason | A task starts with an old runbook (it starts, with a visible note) |
-| Exact-mapped code changed with no substantive doc edit and no confirmed `Doc-Impact: none (<reason>)` | — |
+| An exact `verified_against` mapping is weakened to a directory match without a linked replacement, a mapped path is deleted without updating the mapping to its new exact path(s), or a mapping disappears without a new place and without a linked replacement or a reviewer-confirmed reason | A task starts with an old runbook (it starts, with a visible note) |
+| Any file with an exact `verified_against` mapping changed with no substantive doc edit and no confirmed `Doc-Impact: none (<reason>)` | — |
 | New code part added without a document, or undocumented-parts count rising above the base (ratchet) | — |
 
 - **Urgent repair deferral:** an urgent repair may bring its document within **7 calendar days** (`Doc-Defer: <owner> <YYYY-MM-DD> <reason>`) with a named owner — **never for publication or safety**.
