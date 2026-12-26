@@ -551,9 +551,46 @@
           "words": "09499edc",
           "kind": "stronger",
           "said": "До них прийшли двоє полковників, Тетеря і миргородський Григорій Лісницький.",
-          "why": "Грушевський на с. 740 (iur90702.htm) називає лише «миргородський Лісницький» без імені «Григорій», і в примітці чи на сторінці не вказано іншого джерела для цього імені"
+          "why": "Грушевський на с. 740 (iur90702.htm) називає лише «миргородський Лісницький» без імені «Григорій», і в примітці чи на сторінці не вказано іншого джерела для цього імені",
+          "settled": "corrected"
         }
       ]
+    },
+    {
+      "page": "hist/pereiaslav-1654",
+      "date": "2026-12-26",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 5,
+      "of": 707,
+      "text": "6c4fde59",
+      "ids": "552c3313 73a645de f659eb2b 691e5245 ada5e879",
+      "faults": [
+        {
+          "words": "77ebcc7f",
+          "kind": "reference",
+          "said": "Грушевський, с. 740 ⟨http://litopys.org.ua/hrushrus/iur90702.htm⟩.",
+          "why": "Примітка називає лише с. 740, але перше речення абзацу («Прийшли до них з Тетериного подвіря від гетьмана два полковни- / ки: сам Тетеря і миргородський Лісницький») починається в останньому рядку с. 739 вид. 1928 р. і переноситься на с. 740, тому точний діапазон сторінок — с. 739–740. Решта абзацу й обидві цитати справді на с. 740, а вебсторінка iur90702.htm містить увесь уривок.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "hist/pereiaslav-1654",
+      "date": "2026-12-26",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 707,
+      "text": "3b513609",
+      "ids": "d40b6898",
+      "faults": []
     }
   ],
   "sentences": {
@@ -567,7 +604,7 @@
     "sections 1": "950e6dcf ed4bf926 11084b2d c9713a3d 54ed44f2 9b35c319 618b958a 35ff6a5b b66b5daa 7dec4ada b8bc6f8b 0377fa66 ee979c64 c294476f 94b29ca0 ffbbd7e8 fd059558 6baaf975 fa81e064 4e9f6cd4 6f7c62eb 1792884d 020b3649",
     "sections 2": "fe060a0e b1c63fbd 9d5fa481 c125b226 52559690 94392568 58072b1f ac29e9b3 781b215b 769087c0 fdafb0df e511019e 3a879430 8647af9d 0aaae39a fdd39cd5 0217ce95 c121c74e 6d7ca6a5 a85c58f4 6a65e58b 191fdcf2 c76e8c03 344b3a7e b9e6cec2 fb2b132d 90a0a648 a6efc92d 7b782c2a d01a65c1 7ca27b77 944dde02 57f2d44a ca79bae4 564b06e0 c2cfb030 5b8ff8d5 d43d866d b49b82c1 567dd221 ab2b6fcc cce2fa17 138302b2 bf7a15ce 8946e203 9d0b3136 9d310231 ee3df26e 1628d866 aab7f3cd 8099d6f4 4493235c 6267c198 e25f22da 9e2e84b9 b1d75e3a 9656937f 8d563018 f542464f f8cce495 c3abe831 7ee78baa f7d5ef82 4b341aee 56a08a97 1ae2d5b4 f0ec377f 85e01e60",
     "sections 3": "eb5dc474 0dfd23d6 2e80f621 d04fccc9 a6cd0520 993f3c67 201de989 1282ca69 f30be039 a19240ea 4b0770d9 903282e2 7747495d 25469901 8c829d3f e56a2fd7 be7d4e4b 7cbf4ef3 f06ca066 e5269714 bf406f6a 9ae8ea18 49360faf a066fd60 dce4f1c4 625acd72 84c8f096 aff6f6bb 57ef88cd 564c1206 c55d95d3 f6df1e64 450deee3 923c3084 084a626a eb2b2fc8 6881e877 e3fad5eb 0be29b5b 5fc95e3a f2c0af20 e4978f4b 314394e3 e62afbe1 4a01676c e2bdbc37 a5ebc299 f6d176cf d6859493 e30034da 5ac47f04 3f2372bd 76a6989e e1318cf8 a24cd656 b01a77a7 8c69fc9e 052aa11f b33b3923 ec7788cf 90445b9c 8ee8a220 8e191abb 1c978a6b 2cee148b",
-    "sections 4": "952cb465 73d06827 4e864116 4e933639 6c8e6cad 5716bd55 70e53e60 adea59b5 55aef959 e1ede750 954f8e52 772a23df 4fcfc965 1792732b c4c69f3f 33648a13 e9e28d20 642d24b8 ad01249c 580512f1 229503a5 aebef7a6 fce1171e 930ffcc1 589ed5b0 6377589e 14d438df d5dcb132 3ee8b410 3ecd5ed6 26dfe6cb 6f4d693a 55bc7fe8 aeacd2ab 23239e92 f8e6adcf 644ac420 d6be6e7b 176c39cc a59015b5 84e912f8 7f94ceb5 273355f8 f1789b01 ff2e4605 b2931335 0c942253 b38e28fb 406d5fa8 26f43e6b 792aa595 beb20a17 1a9b1500 e9f63d6e edc81079 5ff113e9 b9cd2db5 914066b6 675b0a7f c5560bb6",
+    "sections 4": "552c3313 73d06827 4e864116 4e933639 6c8e6cad 5716bd55 70e53e60 adea59b5 55aef959 e1ede750 954f8e52 772a23df 4fcfc965 1792732b c4c69f3f 33648a13 e9e28d20 642d24b8 ad01249c 580512f1 229503a5 aebef7a6 fce1171e 930ffcc1 73a645de f659eb2b 691e5245 d5dcb132 3ee8b410 d40b6898 26dfe6cb 6f4d693a 55bc7fe8 aeacd2ab 23239e92 f8e6adcf 644ac420 d6be6e7b 176c39cc a59015b5 84e912f8 7f94ceb5 273355f8 f1789b01 ff2e4605 b2931335 0c942253 b38e28fb 406d5fa8 26f43e6b 792aa595 beb20a17 1a9b1500 e9f63d6e edc81079 5ff113e9 b9cd2db5 914066b6 675b0a7f c5560bb6",
     "sections 5": "ac4699fe afdccef2 d0151d95 c210eb3c 3256cc45 36e1c71d 3665f7e2 a35f1b0c d0b8da98 e064be51 cbff94de 138c238f 7466b1ff a62cc344 a689f0b2 e295f246 7cb87053 e39ab68b eba58f19 88a75237 f5311440 b190c5b2 a8cccade e63c1d89 5c201d08 a5175f38 608b2072 e198efed 7fdcc79d 516261fe bdbf9ffb db5a1649 211a4aba",
     "sections 6": "686947ab 625058be f958e366 359ab9ae 272e800e 533d52ce 428fc7b1 45488be3 28a401a1 232d8791 32a380ea 9c6e4508 85f45d85 a5e2a861 6c576826",
     "sections 7": "bab06a05 d9f18d17 f3401698 c39cd1f5 5c7255b3 0cb688ca 9f331f98 45726b41 f97f79e7 049049dc 4b8c5196 613d0d6e 3fbfe315 f8304aa3 0c35e3cb 9100b85b b3251aad 3b6aa0dd 79b831f4 3c325591 543aa4c5 0887c0fd 75374761 f1a0af9b a0f32d68 bd4c87b3 499f01cf 4fffc5b9 772f84b3 cc094f24 86a2d546 f6abe8f4 2709b14b 60138b1a dddbeed4 973cd573 3071fc2c 0d7e0f08 6d769f3a a6c36a6c 4348bb5b 69098e6b 74369796 11ad27e4",

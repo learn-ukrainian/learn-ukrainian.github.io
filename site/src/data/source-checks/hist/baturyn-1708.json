@@ -887,9 +887,24 @@
           "words": "8c8005a3",
           "kind": "reference",
           "said": "Павленко 2008, с. 18–20 ⟨https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pd…",
-          "why": "У примітці вказано «с. 18–20», але посилання #page=20 веде на друковану с. 19, минаючи с. 18 (#page=19), з якої починається епізод про київського воєводу Д. Голіцина і царський наказ"
+          "why": "У примітці вказано «с. 18–20», але посилання #page=20 веде на друковану с. 19, минаючи с. 18 (#page=19), з якої починається епізод про київського воєводу Д. Голіцина і царський наказ",
+          "settled": "corrected"
         }
       ]
+    },
+    {
+      "page": "hist/baturyn-1708",
+      "date": "2026-12-26",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 609,
+      "text": "9dee82ab",
+      "ids": "f4095cbf",
+      "faults": []
     }
   ],
   "sentences": {
@@ -903,7 +918,7 @@
     "sections 1": "ab92e89f d492de7d f0f9b427 3b929290 2ec0ca88 9e649573 a2a5da15 d971a728 b4bcff32 f8d9797c 2e257805 9ae8aef6 e26ac336 b6771bae db69d9c3 923b437a 4e59e379 03dcd673 25ac10de 44151d2f 2770e8c9 0de86b8a",
     "sections 2": "9cff2293 0d1dcabf 01a602da 323921aa caec6ea8 15094cea 15495056 37d2b0a3 7157ab56 39f185d1 0efe4d5e 2bb466c7 86c03c7a 93ffeb4f 9e0437e8 dcda6016 010b5646 60f2234f 27607a7e 5cbcf2b5 af7eb27d a19da85e 0c707386 704da7b8 49a4c6a9 012a41ed b0857ccb 1efaa219 51eefbaa 282f8887 8eb96e63 b4434adc 9fc11cd0",
     "sections 3": "d26438c8 e51bc298 c126f962 e66841c6 084d2fa0 4dc5e4c4 bb7559ea 42252c47 f8c43f05 f8c1024b 4ee4713c 67d3db4d 4b0e4a8f fbc20417 f70e80f9 775deea6 f6d59824 1b307920 552be683 1fc02e49 31679eae ab9f6915 783e0965 331f805c 404ca6ab 2805b309 0c4c6d2e a371ceb7 f66ece35",
-    "sections 4": "98d42dfa d90d6278 b64eafe8 debec9d3 f11b3ab0 14a37781 ba32eeb2 f64b794a fd06b55e f3426b76 cd676c0d e11d9e8f fb887df5 3584f163 ab37f2c1 9c0043a9 b4169398 b264aa42 34712ad1 699e1499 f0a1aac2 dfe4bc0b ff661313 2f62c629 c2242c82 4673405f bb776afb 1b4c8634 ce7fb39c b5b97f02 15979f8b 36a01a7f f34886b3 71daf8ba c9c3a5b5 c9892f1f 1916eb55 7dc48a51 3d8e1445 b5e422b1 1eef2a51 f99c5345 9dbc292f 3df41e2d a8caa399 6d4e1b21 0b68054b b16a58cc 375772f4 53ab836e 0948bb01 17b95897",
+    "sections 4": "98d42dfa d90d6278 b64eafe8 debec9d3 f11b3ab0 14a37781 ba32eeb2 f64b794a fd06b55e f3426b76 cd676c0d e11d9e8f fb887df5 3584f163 ab37f2c1 9c0043a9 b4169398 b264aa42 34712ad1 699e1499 f0a1aac2 dfe4bc0b ff661313 2f62c629 c2242c82 4673405f f4095cbf 1b4c8634 ce7fb39c b5b97f02 15979f8b 36a01a7f f34886b3 71daf8ba c9c3a5b5 c9892f1f 1916eb55 7dc48a51 3d8e1445 b5e422b1 1eef2a51 f99c5345 9dbc292f 3df41e2d a8caa399 6d4e1b21 0b68054b b16a58cc 375772f4 53ab836e 0948bb01 17b95897",
     "sections 5": "77020716 dabf86a2 feae7406 ffebf4a1 7dd5f928 9231a3df b633f96c 72abcfb0 46911e65 f7e7fff5 e7c4a758 4c61852f e1417f4e 46bcb46f 148db315 7a836e49 0e18e2ae 63b61336 3df7b340 c13328c7 393fe849 875ff529 932039f2 d5d9b3eb 019107a0",
     "sections 6": "4f07241c baa9eedb c55de32b aeffed9c 849e4745 372de43a 0bc2e4f5 0ddd1cf8 b79243c2 892c5743 e18af3f8 b8abca81 eff559d2 529036c4 3ca2fedd b82338bb 17e8252c eae04b6f b937c82c 167bf968 b68d5ae8 491ba563 f30fa3d6 5f29358b fbebb146 27b19c01 04c8ff91 3a7069f7 de8f84ea b79e1e63 5ea7f6df c1b3e106 da398763 3356fe18",
     "sections 7": "fd276937 78d60b48 f8a00d0f 50ccd583 279f14ca 67d99911 cb651424 f7150097 1b3e94d4 cad90d5a d25a90ac 51f93051 fe5b5c98 d3797201 3a394762 7f943c08 6ac79e0f 14a69b36 f111b14b 464c8658 317f6199 3983a0a0 d4f28d52 7616222e 528e5c82 9ed63f71 900948fd 59c6e6ba 3af03ae7 4bbb743e 1018bfe1 0bb87eea f3136c0b eb3d2004 cd67a9c8 7c27c0fe 12572669",
