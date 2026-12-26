@@ -1,6 +1,10 @@
+// @vitest-environment node
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { Window, type HTMLDetailsElement } from 'happy-dom';
 import { describe, expect, test } from 'vitest';
+import CourseLayout from '../../src/layouts/CourseLayout.astro';
 
 const EXPECTED_MEDIA_SRC =
   "media-src 'self' https://www.buzzsprout.com https://audio.buzzsprout.com https://storage.buzzsprout.com https://e786f826.delivery.rocketcdn.me";
@@ -137,5 +141,35 @@ describe('CourseLayout CSP & Clickjacking Hardening', () => {
     // Navigation denied (sandboxed frame): the page stays hidden and nothing throws.
     const denied = run(true, true);
     expect(denied.appended).toHaveLength(1);
+  });
+
+  test.each([
+    [390, false],
+    [899, false],
+    [900, true],
+    [1366, true],
+  ])('defect class: lesson_list_painted_before_it_closes at %i px the list is open=%s before its body arrives', async (width, open) => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(CourseLayout, {
+      props: {
+        title: 'Lesson',
+        sidebar: {
+          backHref: '/a2/', backLabel: 'A2', positionLabel: '1 / 1', progressDone: 1, progressTotal: 1,
+          links: [{ href: '/a2/lesson/', label: 'Lesson', num: '1', active: true }],
+        },
+      },
+    });
+    // All the browser has when it can first paint the list: the page up to the list's body.
+    const start = html.indexOf('<details class="lu-sidebar"');
+    const end = html.indexOf('<div class="lu-sidebar-body"');
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    const page = new Window().document;
+    page.body.innerHTML = html.slice(start, end);
+    const matchMedia = (query: string) => ({ matches: width <= Number(query.match(/max-width: (\d+)px/)![1]) });
+    for (const script of page.querySelectorAll('script')) {
+      new Function('window', 'document', script.textContent!)({ matchMedia }, page);
+    }
+    expect((page.querySelector('.lu-sidebar') as HTMLDetailsElement).open).toBe(open);
   });
 });
