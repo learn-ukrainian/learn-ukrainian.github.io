@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import subprocess
-from datetime import date
+from datetime import UTC, date, datetime
 from itertools import pairwise
 from pathlib import Path
 
@@ -205,6 +205,75 @@ def test_new_page_is_refused_without_any_one_approved_step(tmp_path: Path, route
         _finish(tmp_path, page, without=step["id"])
         faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
         assert any(f"missing required step '{step['id']}'" in fault for fault in faults), step["id"]
+
+
+def _publish(root: Path, page: str, *, pull_request: int | None, body: str = "", posted: str = "2026-12-26T06:00:00Z",
+             thread: str = "issues/14150") -> list[str]:
+    """Set the time and place of the final review, then run the check that opens its comment."""
+    path = tr.record_path(page, root)
+    data = json.loads(path.read_text())
+    url = f"https://github.com/learn-ukrainian/learn-ukrainian.github.io/{thread}#issuecomment-1"
+    data["verdicts"] = {"final_read": url}
+    data["step_timestamps"] |= {"final_read": posted, "publish": "2026-12-26T09:00:00Z"}
+    path.write_text(json.dumps(data))
+    comment = {"body": f"final_read {page} {data['fingerprint']}\nVERDICT: APPROVED\n{body}", "created_at": posted}
+    return tr.check_all(root=root, no_dist=True, base_ref="main", verify_comments=True, pull_request=pull_request,
+                        comment_fetcher=lambda _: comment, now=datetime(2026, 12, 26, 12, tzinfo=UTC))[0]
+
+
+def test_hidden_page_returns_only_with_a_final_review_of_this_publication(
+    tmp_path: Path, route: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A page that was hidden for a reason goes public again on the approval from before."""
+    page = f"{route}/story"
+    times = {"published": "2026-12-26T04:00:00Z"}
+
+    def commit(stamp: str, **kwargs: object) -> None:
+        monkeypatch.setenv("GIT_COMMITTER_DATE", stamp)
+        _page(tmp_path, page, **times, **kwargs)
+        _git(tmp_path, "add", str(tr.story_source_path(page, tmp_path)))
+        _git(tmp_path, "commit", "-m", stamp)
+
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2026-12-26T01:00:00Z")
+    _base(tmp_path, page, **times)
+    commit("2026-12-26T05:30:00Z", title="Corrected story")
+    commit("2026-12-26T07:00:00Z", title="Corrected story", public=False)
+    _page(tmp_path, page, title="Corrected story", **times)
+    _finish(tmp_path, page)
+    # The switch was turned off after this review, yet the text is the same: only the pull request is missing.
+    assert [f for f in _publish(tmp_path, page, pull_request=77) if "pull request #77" in f]
+    assert [f for f in _publish(tmp_path, page, pull_request=77, body="Publishes in #770") if "#77 " in f]
+    assert [f for f in _publish(tmp_path, page, pull_request=None, body="#77") if "--pull-request" in f]
+    assert _publish(tmp_path, page, pull_request=77, body="Publishes in #77") == []
+    assert _publish(tmp_path, page, pull_request=77, thread="pull/77") == []
+    early = _publish(tmp_path, page, pull_request=77, body="#77", posted="2026-12-26T05:20:00Z")
+    assert len(early) == 1 and "older than the last change of the text (2026-12-26T05:30:00Z)" in early[0]
+
+
+def test_correction_of_a_public_page_needs_no_new_publication_review(tmp_path: Path, route: str) -> None:
+    """A small correction of a public page owes a review as if the page had been hidden."""
+    page = f"{route}/story"
+    _base(tmp_path, page, published="2026-12-26T04:00:00Z")
+    _page(tmp_path, page, title="Corrected story", published="2026-12-26T04:00:00Z")
+    _finish(tmp_path, page)
+    assert _publish(tmp_path, page, pull_request=77) == []
+
+
+def test_hidden_page_from_before_the_check_loses_its_exemption(tmp_path: Path, route: str) -> None:
+    """A page on the list of old public pages can be hidden and return without any final review."""
+    page = f"{route}/story"
+    old = {"published": "2026-12-25T04:00:00Z"}
+    _page(tmp_path, page, title="Story", **old)
+    baseline = tr.waiting_path(tmp_path)
+    baseline.parent.mkdir(parents=True)
+    baseline.write_text(json.dumps({page: tr.extract_page_content(page, root=tmp_path).fingerprint}))
+    _base(tmp_path, page, **old)
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
+    _page(tmp_path, page, title="Story", public=False, **old)
+    _git(tmp_path, "commit", "-am", "hide")
+    _page(tmp_path, page, title="Story", **old)
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
+    assert len(faults) == 1 and "goes from hidden to public" in faults[0]
 
 
 def test_checks_repeated_after_a_repair_keep_the_first_reading_but_need_a_reread(route: str) -> None:
