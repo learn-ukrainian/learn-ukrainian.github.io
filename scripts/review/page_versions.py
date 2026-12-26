@@ -101,10 +101,14 @@ def read_index(raw: bytes, page: str) -> dict[str, Any]:
 
 def _edition(row: dict[str, Any], *, kept: bool) -> None:
     fields = {"version", "date", "change", "sha256"}
+    if kept and isinstance(row, dict) and row.get("state") == "former" and "bundle_sha256" in row:
+        if not isinstance(row["bundle_sha256"], str) or not re.fullmatch("[a-f0-9]{64}", row["bundle_sha256"]):
+            raise ValueError("invalid archived bundle")
+        fields.add("bundle_sha256")
     if isinstance(row, dict) and "proof" in row:
         proof = row["proof"]
         if (
-            row.get("version") == "0.9"
+            str(row.get("version")).startswith(("0.9", "draft of "))
             or not isinstance(proof, dict)
             or set(proof) != {"head", "sha256", "inputs_sha256"}
             or any(
@@ -122,7 +126,9 @@ def _edition(row: dict[str, Any], *, kept: bool) -> None:
         or (kept and row["state"] not in ("waiting", "former"))
     ):
         raise ValueError("invalid edition fields or state")
-    if not re.fullmatch(r"0\.9|[1-9][0-9]*\.(?:0|[1-9][0-9]*)", row["version"]):
+    if not re.fullmatch(r"0\.9|(?:draft of )?[1-9][0-9]*\.(?:0|[1-9][0-9]*)", row["version"]) or (
+        row["version"].startswith("draft of ") and kept
+    ):
         raise ValueError("invalid version")
     date = dt.date.fromisoformat(row["date"])
     if date.isoformat() != row["date"] or date > dt.datetime.now(dt.UTC).date():
@@ -190,9 +196,13 @@ def _proofs(root: Path, page: str) -> tuple[set[Path], set[Path]]:
     elif track == "hist":
         shared.add(Path("site/src/data/history/eras.json"))
     proofs = set()
+    templates = []
     for step in _json(_path(root, workflow).read_bytes())["steps"]:
-        template = step["proof"].get("path")
-        if not template or step["id"] == "version":
+        if step["id"] != "version":
+            proof = step["proof"]
+            templates.extend([proof.get("path"), *proof.get("paths", [])])
+    for template in templates:
+        if not template:
             continue
         name, err = teacher._resolve_step_proof_path(template, page, root)
         if not name or err:
@@ -241,31 +251,48 @@ def _snapshot(root: Path, page: str, ref: str | None = None) -> tuple[dict[str, 
     return manifest, {hashes[str(p)]: b for p, b in data.items() if p not in shared}
 
 
-def _manifest(page: str, digest: str) -> Path:
+def _manifest(page: str, digest: str, bundle: str | None = None) -> Path:
     if not PAGE.fullmatch(page) or not re.fullmatch("[a-f0-9]{64}", digest):
         raise ValueError("invalid edition identity")
-    return INDEX / page / digest / "manifest.json"
+    if bundle is not None and not re.fullmatch("[a-f0-9]{64}", bundle):
+        raise ValueError("invalid bundle digest")
+    return INDEX / page / digest / (f"{bundle}.json" if bundle else "manifest.json")
 
 
-def _archive(root: Path, page: str, row: dict[str, Any], ref: str) -> dict[Path, bytes]:
+def _previous(root: Path, page: str, row: dict[str, Any], ref: str) -> tuple[dict[str, Any], dict[str, bytes]]:
     manifest, blobs = _snapshot(root, page, ref)
     digest = row["sha256"]
     if manifest["sha256"] != digest:
         raise ValueError("base does not contain this edition")
     saved = _manifest(page, digest)
-    if _git(root, "ls-tree", "--end-of-options", ref, "--", str(saved)):
-        frozen = _json(_git(root, "show", f"{ref}:{saved}"))
-        if manifest["baseline"] is None:
-            manifest["baseline"] = frozen.get("baseline")
-        if manifest != frozen:
-            raise ValueError("proofs no longer match the earlier archive")
+    if (
+        manifest["baseline"] is None
+        and f"plans/teacher-reads/{page}.json" not in manifest["files"]
+        and _git(root, "ls-tree", "--end-of-options", ref, "--", str(saved))
+    ):
+        manifest["baseline"] = _json(_git(root, "show", f"{ref}:{saved}"))["baseline"]
+    return manifest, blobs
+
+
+def _archive(root: Path, page: str, row: dict[str, Any]) -> tuple[dict[str, Any], dict[Path, bytes]]:
+    manifest, blobs = _previous(root, page, row, "HEAD")
+    former = _former(row)
+    saved = _manifest(page, row["sha256"])
+    raw = _encode(manifest)
+    # A new live check or reading can follow a restore. Keep both sets of receipts.
+    if _path(root, saved).exists() and _path(root, saved).read_bytes() != raw:
+        former["bundle_sha256"] = _sha(raw)
+        saved = _manifest(page, row["sha256"], former["bundle_sha256"])
     writes = {INDEX / "blobs" / key: data for key, data in blobs.items()}
-    writes[saved] = _encode(manifest)
-    return writes
+    writes[saved] = raw
+    return former, writes
 
 
-def _load(root: Path, page: str, digest: str) -> tuple[dict[str, Any], dict[Path, bytes]]:
-    meta = _json(_path(root, _manifest(page, digest)).read_bytes())
+def _load(root: Path, page: str, digest: str, bundle: str | None = None) -> tuple[dict[str, Any], dict[Path, bytes]]:
+    raw = _path(root, _manifest(page, digest, bundle)).read_bytes()
+    if bundle and _sha(raw) != bundle:
+        raise ValueError("damaged receipt manifest")
+    meta = _json(raw)
     if (
         set(meta) != {"schema", "page", "sha256", "files", "shared", "baseline"}
         or meta["schema"] != "page-bundle.v1"
@@ -347,6 +374,10 @@ def _former(row: dict[str, Any]) -> dict[str, Any]:
     return {**row, "state": "former"}
 
 
+def _selected(row: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in row.items() if k not in ("state", "bundle_sha256")}
+
+
 def _restorable(meta: dict[str, Any]) -> None:
     if teacher.BAD_RECORDING_HASHES.keys() & set(meta["files"].values()):
         raise ValueError("withdrawn recording")
@@ -363,15 +394,17 @@ def switch(root: Path, page: str, digest: str) -> None:
     if not target:
         raise ValueError("not a previously public edition")
     selected = index["selected"]
-    meta, files = _load(root, page, digest)
+    if selected["version"].startswith("draft of "):
+        raise ValueError("finish the draft before switching")
+    meta, files = _load(root, page, digest, target.get("bundle_sha256"))
     _restorable(meta)
     current, _ = _snapshot(root, page)
     if meta["shared"] != current["shared"]:
         raise ValueError("shared inputs changed; review this edition again")
-    writes = _archive(root, page, selected, "HEAD")
+    former, writes = _archive(root, page, selected)
     index["kept"].remove(target)
-    index["kept"].append(_former(selected))
-    index["selected"] = {k: v for k, v in target.items() if k != "state"}
+    index["kept"].append(former)
+    index["selected"] = _selected(target)
     writes.update(files)
     writes[INDEX / page / "index.json"] = _encode(index)
     _apply(root, writes, set(map(Path, current["files"])) - files.keys())
@@ -387,25 +420,29 @@ def prepare(root: Path, page: str, kind: str, change: str) -> None:
         raise ValueError("uncommitted index changes")
     digest = fingerprint(root, page)
     writes: dict[Path, bytes] = {}
-    if digest == old["sha256"] and old["version"] != "0.9":
-        raise ValueError("a new release needs changed content")
-    if digest != old["sha256"]:
-        writes = _archive(root, page, old, "HEAD")
-        index["kept"].append(_former(old))
-    if kind == "draft":
-        if old["version"] != "0.9" or digest == old["sha256"]:
-            raise ValueError("expected a changed 0.9 page")
-        version = "0.9"
+    pending = old["version"].startswith("draft of ")
+    changed = digest != old["sha256"]
+    if changed and not pending:
+        former, writes = _archive(root, page, old)
+        index["kept"].append(former)
+    previous = [r["version"] for r in index["kept"] if r["state"] == "former"]
+    if kind in ("draft", "draft-rewrite"):
+        if not changed:
+            raise ValueError("expected changed page content")
+        target = next_version(previous, "rewrite" if kind == "draft-rewrite" else "correction")
+        version = "0.9" if target == "1.0" else f"draft of {target}"
     else:
-        previous = [r["version"] for r in index["kept"] if r["state"] == "former"] + [old["version"]]
         version = next_version(previous, kind)
+        predecessor = "0.9" if version == "1.0" else f"draft of {version}"
+        if changed or old["version"] != predecessor:
+            raise ValueError("first commit the matching draft")
     index["selected"] = {
         "version": version,
         "date": dt.datetime.now(dt.UTC).date().isoformat(),
         "change": change,
         "sha256": digest,
     }
-    if kind != "draft":
+    if kind not in ("draft", "draft-rewrite"):
         index["selected"]["proof"] = _release(root, page)
     raw = _encode(index)
     read_index(raw, page)
@@ -418,10 +455,10 @@ def _canonical_sha(data: dict[str, Any]) -> str:
 
 
 def _binding(bundle: dict[str, Any]) -> str:
-    """The live confirmation follows publication. Archive it without making it a prerequisite."""
+    """Bind the page and its pre-publication receipts. Shared files are checked at promotion."""
     live = f"plans/teacher-reads/live-checks/{bundle['page']}.json"
     files = {path: digest for path, digest in bundle.get("files", {}).items() if path != live}
-    return _canonical_sha({**bundle, "files": files})
+    return _canonical_sha({**bundle, "files": files, "shared": {}})
 
 
 def publication_proof(
@@ -463,7 +500,7 @@ def _release(root: Path, page: str) -> dict[str, str]:
     actual, _ = _snapshot(root, page)
     proof = publication_proof(publication, workflow, page, rec, actual)
     proved, _ = _snapshot(root, page, proof["head"])
-    if _binding(actual) != _binding(proved) or actual["baseline"] is not None:
+    if _binding(actual) != _binding(proved) or actual["shared"] != proved["shared"] or actual["baseline"] is not None:
         raise ValueError("publisher proved a different page or proof set")
     errors, _ = teacher.check_all(root=root, base_ref=None, no_dist=True)
     if errors:
@@ -478,30 +515,39 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
     kept = old["kept"].copy() if old else []
     changed = before and before["sha256"] != row["sha256"]
     restore = next((r for r in kept if r["sha256"] == row["sha256"]), None)
-    if row["version"] != "0.9":
+    pending = row["version"].startswith("draft of ")
+    was_pending = before.get("version", "").startswith("draft of ")
+    if not pending and row["version"] != "0.9":
         bundle, _ = _snapshot(root, page)
         if not row.get("proof") or row["proof"]["inputs_sha256"] != _binding(bundle) or bundle["baseline"] is not None:
             raise ValueError("missing proof or changed release inputs")
     if restore:
-        if restore != _former(row):
+        if was_pending or restore["state"] != "former" or _selected(restore) != row:
             raise ValueError("cannot promote a waiting or modified edition")
         kept.remove(restore)
-    if changed:
-        for path, data in _archive(root, page, before, ref).items():
-            if _path(root, path).read_bytes() != data:
-                raise ValueError("previous edition was not kept intact")
-        kept.append(_former(before))
+    if changed and not was_pending:
+        if len(record["kept"]) <= len(kept):
+            raise ValueError("previous edition missing")
+        former = record["kept"][len(kept)]
+        if former["state"] != "former" or _selected(former) != before:
+            raise ValueError("previous edition changed")
+        expected, _ = _previous(root, page, before, ref)
+        saved, _ = _load(root, page, before["sha256"], former.get("bundle_sha256"))
+        # A concurrent change to another page can advance a shared catalog on the base.
+        if saved != {**expected, "shared": saved["shared"]}:
+            raise ValueError("previous edition was not kept intact")
+        kept.append(former)
     if record["kept"][: len(kept)] != kept or any(r["state"] != "waiting" for r in record["kept"][len(kept) :]):
         raise ValueError("history changed without an exact exchange")
     for item in record["kept"]:
-        meta, _ = _load(root, page, item["sha256"])
+        meta, _ = _load(root, page, item["sha256"], item.get("bundle_sha256"))
         if item["version"] != "0.9" and (not item.get("proof") or item["proof"]["inputs_sha256"] != _binding(meta)):
             raise ValueError("unbound proof on kept release")
     if restore:
-        manifest = _manifest(page, row["sha256"])
+        manifest = _manifest(page, row["sha256"], restore.get("bundle_sha256"))
         if _git(root, "show", f"{ref}:{manifest}") != _path(root, manifest).read_bytes():
             raise ValueError("restore requires a trusted base manifest")
-        meta, _ = _load(root, page, row["sha256"])
+        meta, _ = _load(root, page, row["sha256"], restore.get("bundle_sha256"))
         _restorable(meta)
         actual, _ = _snapshot(root, page)
         if actual["baseline"] is None:
@@ -509,19 +555,22 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
         if actual != meta:
             raise ValueError("switch changed archived inputs or proofs")
         return True
-    if row["version"] != "0.9":
-        if before != row:
-            if not old or (not changed and before["version"] != "0.9"):
-                raise ValueError("a release needs a reviewed predecessor")
-            previous = [r["version"] for r in old["kept"] if r["state"] == "former"] + [before["version"]]
-            if row["version"] not in {next_version(previous, kind) for kind in ("correction", "rewrite")}:
-                raise ValueError("skipped release")
-    elif before and before["version"] != "0.9":
-        raise ValueError("cannot demote a release")
+    if before != row:
+        previous = [r["version"] for r in kept if r["state"] == "former"]
+        targets = {next_version(previous, kind) for kind in ("correction", "rewrite")}
+        if pending:
+            if not changed or "1.0" in targets or row["version"].removeprefix("draft of ") not in targets:
+                raise ValueError("invalid draft target")
+        elif row["version"] != "0.9":
+            predecessor = "0.9" if row["version"] == "1.0" else f"draft of {row['version']}"
+            if changed or row["version"] not in targets or before.get("version") != predecessor:
+                raise ValueError("missing draft or skipped release")
+        elif before and before["version"] != "0.9":
+            raise ValueError("cannot demote a release")
     return False
 
 
-def check(root: Path, base_ref: str | None = None) -> tuple[list[str], int]:
+def check(root: Path, base_ref: str | None = None, *, publication: bool = False) -> tuple[list[str], int]:
     """Collect per-page errors so a missing index cannot hide another page."""
     public = pages(root)
     if not public:
@@ -571,7 +620,10 @@ def check(root: Path, base_ref: str | None = None) -> tuple[list[str], int]:
             edition = record["selected"]
             if edition["sha256"] != fingerprint(root, page):
                 raise ValueError("stale version record: page inputs changed")
-            if edition["version"] != "0.9":
+            if edition["version"].startswith("draft of "):
+                if publication:
+                    raise ValueError("unpromoted draft, keep the live edition")
+            elif edition["version"] != "0.9":
                 receipt = json.loads(teacher.record_path(page, root).read_bytes(), object_pairs_hook=unique_fields)
                 if (
                     not isinstance(receipt, dict)
@@ -660,7 +712,7 @@ Related: docs/runbooks/page-versions.md, scripts.review.teacher_read, #14750""",
         "--prepare",
         nargs=3,
         metavar=("PAGE", "KIND", "SENTENCE"),
-        help="Keep HEAD and record the edit (draft, correction or rewrite). Default: check only.",
+        help="Keep HEAD and record the edit (draft, draft-rewrite, correction or rewrite). Default: check only.",
     )
     mode.add_argument(
         "--switch",
@@ -668,6 +720,7 @@ Related: docs/runbooks/page-versions.md, scripts.review.teacher_read, #14750""",
         metavar=("PAGE", "SHA256"),
         help="Restore an exact former edition by its 64-character digest. Default: check only.",
     )
+    mode.add_argument("--publication", action="store_true", help="Refuse unpromoted drafts before deploying HEAD.")
     args = parser.parse_args()
     try:
         if args.draft:
@@ -677,7 +730,7 @@ Related: docs/runbooks/page-versions.md, scripts.review.teacher_read, #14750""",
             prepare(ROOT, *args.prepare)
         if args.switch:
             switch(ROOT, *args.switch)
-        faults, count = check(ROOT, args.base_ref or "HEAD")
+        faults, count = check(ROOT, args.base_ref or "HEAD", publication=args.publication)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         print(f"page versions: cannot read sources or base ({exc})", file=sys.stderr)
         return 2

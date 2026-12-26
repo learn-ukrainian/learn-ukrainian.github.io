@@ -10,7 +10,7 @@ The publication flag or lesson route still controls visibility.
 Start with the current public edition committed at HEAD. Finish the page,
 pictures, recordings and review files. Use one sentence for readers, in
 English for A1 and Ukrainian for lives and history. For a **new** page, save
-the output of the first command as its index. For a **changed** 0.9 page,
+the output of the first command as its index. For an **existing** page,
 run the second command before committing the edits.
 
 ```sh
@@ -18,11 +18,15 @@ run the second command before committing the edits.
 .venv/bin/python -m scripts.review.page_versions --prepare a1/lesson-01 draft "We corrected the map."
 ```
 
-Preparation keeps the old edition from HEAD and writes the new index.
+Use `draft` for corrections and `draft-rewrite` for rewrites. Preparation
+keeps the previous public edition from HEAD and writes the new index.
+After 1.0 the new text goes to main as “draft of 1.1” or “draft of 2.0”.
+Keep serving the previous release until promotion. Never publish a draft.
 Include the archive, index, sources and receipts in the same pull request.
 A digest covers the page key, paths and bytes. Git-ignored scratch is excluded.
 A manifest binds the pictures, recordings and proofs and records the hashes
-of shared layouts and catalogs. Shared files stay in place.
+of shared layouts and catalogs. Shared files stay in place. A later receipt
+gets a separate manifest so both readings survive.
 
 ## Promote after the publisher has checked the page
 
@@ -57,4 +61,6 @@ Stop on any error. Never restore withdrawn audio or add an entry to
 coordinator before adding more than 30 MB. Inspect the built page at 390
 and 1280 pixels and check that only the selected edition appears. Submit
 one page per pull request. CI checks the files and proof references. The
-publisher must confirm the trusted result again before release.
+publisher must run `.venv/bin/python -m scripts.review.page_versions --publication`
+and confirm the trusted result again before deployment. A refusal keeps
+the current site live.

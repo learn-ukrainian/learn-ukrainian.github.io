@@ -318,7 +318,11 @@ def test_ci_requires_result_binding_and_rejects_later_receipt_edits(tmp_path: Pa
     _write(index, json.dumps(row))
     assert versions.check(tmp_path, "HEAD")[0]
     bundle, _ = versions._snapshot(tmp_path, page)
-    row["selected"]["proof"] = {"head": "b" * 40, "sha256": "a" * 64, "inputs_sha256": versions._canonical_sha(bundle)}
+    row["selected"]["proof"] = {
+        "head": "b" * 40,
+        "sha256": "a" * 64,
+        "inputs_sha256": versions._canonical_sha({**bundle, "shared": {}}),
+    }
     _write(index, json.dumps(row))
     assert versions.check(tmp_path, "HEAD") == ([], 1)
     _write(rec, rec.read_text() + "\n")
@@ -340,3 +344,116 @@ def test_later_live_check_cannot_invalidate_earlier_publication_result(tmp_path:
     assert versions.publication_proof(result, workflow, page, {}, before) == versions.publication_proof(
         result, workflow, page, {}, after
     )
+
+
+def _publisher(root: Path, page: str) -> dict[str, str]:
+    """Supply an isolated publisher at the committed main tip for the transition tests."""
+    workflow = json.loads(versions.teacher.workflow_path_for_page(page, root).read_bytes())
+    head = versions._git(root, "rev-parse", "HEAD").decode().strip()
+    result = {
+        "head": head,
+        "steps": {s["id"]: "proved" for s in workflow["steps"] if s["required_for_publish"]},
+        "verdict": "proved",
+    }
+    bundle, _ = versions._snapshot(root, page, head)
+    return versions.publication_proof(result, workflow, page, {}, bundle)
+
+
+def _released_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    source = _public_story(root)
+    page = "bio/story"
+    _write(versions.teacher.waiting_path(root), "{}")
+    verdict = {"final_read": "https://github.com/unit/public/pull/42#issuecomment-1"}
+    _write(versions.teacher.record_path(page, root), json.dumps({"page": page, "verdicts": verdict}))
+    _commit(root, "Read first edition")
+    monkeypatch.setattr(versions, "_release", _publisher)
+    versions.prepare(root, page, "correction", "First reading.")
+    assert versions.check(root, "HEAD") == ([], 1)
+    _commit(root, "First release")
+    return source
+
+
+def test_main_can_receive_changed_text_before_the_proof_for_a_correction_and_rewrite(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = _released_story(tmp_path, monkeypatch)
+    page = "bio/story"
+    for prior, kind, expected in [("1.0", "correction", "1.1"), ("1.1", "rewrite", "2.0")]:
+        with pytest.raises(ValueError):
+            versions.prepare(tmp_path, page, "draft", "Same bytes.")
+        _write(source, json.dumps({"published": True, "title": kind}))
+        versions.prepare(tmp_path, page, "draft" if kind == "correction" else "draft-rewrite", "New text.")
+        assert versions.check(tmp_path, "HEAD") == ([], 1)
+        record = versions._index(tmp_path, page)
+        assert record["selected"]["version"] == f"draft of {expected}"
+        assert versions.check(tmp_path, "HEAD", publication=True)[0]
+        assert record["kept"][-1]["version"] == prior
+        head = _commit(tmp_path, "Publish the changed page")
+        versions.prepare(tmp_path, page, kind, "Read the revision.")
+        row = versions._index(tmp_path, page)["selected"]
+        assert row["version"] == expected and row["proof"]["head"] == head
+        assert versions.check(tmp_path, "HEAD") == ([], 1)
+        assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+        _commit(tmp_path, "Record the release")
+
+
+def test_catalog_growth_preserves_release(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _released_story(tmp_path, monkeypatch)
+    _write(tmp_path / "site/src/data/bio/people.json", '[{"name":"Someone else"}]')
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+
+
+def test_another_catalog_entry_landing_during_review_preserves_the_base_edition(tmp_path: Path) -> None:
+    source = _public_story(tmp_path)
+    _write(source, '{"published":true,"title":"Changed"}')
+    versions.prepare(tmp_path, "bio/story", "draft", "Updated title.")
+    catalog = _write(tmp_path / "site/src/data/bio/people.json", "[]")
+    versions._git(tmp_path, "add", str(catalog))
+    base = versions._git(tmp_path, "write-tree").decode().strip()
+    assert versions.check(tmp_path, base) == ([], 1)
+
+
+def test_post_switch_live_check_survives_the_return_trip_without_replacing_saved_proof(tmp_path: Path) -> None:
+    source = _public_story(tmp_path)
+    page = "bio/story"
+    old = versions.fingerprint(tmp_path, page)
+    _write(source, '{"published":true,"title":"Other"}')
+    new = versions.fingerprint(tmp_path, page)
+    versions.prepare(tmp_path, page, "draft", "Updated title.")
+    _commit(tmp_path, "Second")
+    frozen = tmp_path / versions._manifest(page, old)
+    original = frozen.read_bytes()
+    versions.switch(tmp_path, page, old)
+    _commit(tmp_path, "Restore")
+    live, faults = versions.teacher.record_live_check(
+        page, url="https://learn-ukrainian.github.io/bio/story/", checked_at="2026-12-25T12:30:00Z", root=tmp_path
+    )
+    assert not faults
+    confirmation = live.read_bytes()
+    _commit(tmp_path, "Record the live check")
+    versions.switch(tmp_path, page, new)
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+    assert not live.exists() and frozen.read_bytes() == original
+    _commit(tmp_path, "Return")
+    versions.switch(tmp_path, page, old)
+    assert live.read_bytes() == confirmation
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+
+
+def test_alternate_history_sources_are_bound_and_restored(tmp_path: Path) -> None:
+    page = "hist/battle"
+    source = _write(tmp_path / "site/src/data/history/lessons/battle/lesson.json", '{"published":true}')
+    _write(tmp_path / "plans/workflow/history.json", (versions.ROOT / "plans/workflow/history.json").read_text())
+    _write(versions.teacher.waiting_path(tmp_path), json.dumps({page: "a" * 64}))
+    sources = _write(tmp_path / "plans/history-drafts/battle/sources.md", "Original evidence")
+    _record(tmp_path, page)
+    _commit(tmp_path, "History")
+    original, _ = versions._snapshot(tmp_path, page)
+    _write(sources, "Changed evidence")
+    edited, _ = versions._snapshot(tmp_path, page)
+    assert versions._binding(original) != versions._binding(edited)
+    _write(source, '{"published":true,"title":"Other"}')
+    versions.prepare(tmp_path, page, "draft", "Updated title.")
+    _commit(tmp_path, "Update")
+    versions.switch(tmp_path, page, original["sha256"])
+    assert sources.read_text() == "Original evidence"
