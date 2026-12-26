@@ -353,6 +353,7 @@ class PageContent:
     lines: tuple[str, ...]
     recordings: tuple[tuple[str, str], ...]
     fingerprint: str
+    pictures: tuple[str, ...] = ()
 
 
 def validate_page_name(page: str) -> str:
@@ -838,6 +839,23 @@ def discover_dist_pages(dist: Path) -> list[str]:
     return found
 
 
+def _life_pictures(src: Path, data: dict[str, Any]) -> list[str]:
+    """Mirror imagesFor in the biography catalog, including the opening and both scales."""
+    pictures = []
+    for picture in [data.get("opening"), *data.get("pictures", [])]:
+        if not isinstance(picture, dict) or "file" not in picture:
+            continue
+        stem = picture["file"]
+        if not isinstance(stem, str) or not stem or Path(stem).name != stem:
+            raise ValueError("invalid biography picture name")
+        for suffix in (".webp", "@2x.webp"):
+            image = src.with_name(stem + suffix)
+            if image.is_symlink() or not image.is_file():
+                raise ValueError(f"missing biography picture {image.name}")
+            pictures.append(f"{image.name}:{sha256_file(image)}")
+    return pictures
+
+
 def extract_page_content(
     page: str,
     *,
@@ -847,6 +865,7 @@ def extract_page_content(
 ) -> PageContent:
     """Compute canonical learner lines, recording digests and SHA-256 fingerprint."""
     validate_page_name(page)
+    pictures: list[str] = []
     use_story_json = page.startswith(("bio/", "hist/")) and page not in ("bio/index", "hist/index")
     if use_story_json and story_source_path(page, root).is_file():
         src = story_source_path(page, root)
@@ -855,6 +874,8 @@ def extract_page_content(
             raise ValueError(f"{src}: expected a JSON object")
         lines: list[str] = []
         _walk_story_json(data, "", lines)
+        if page.startswith("bio/"):
+            pictures = _life_pictures(src, data)
         recordings: list[tuple[str, str]] = []
     else:
         resolved_dist = dist if dist is not None else root / "site/dist"
@@ -868,12 +889,13 @@ def extract_page_content(
             resolved_dist,
             normalize_a1_index=(page == "a1/index"),
         )
-    fp = _fingerprint_payload(page, lines)
+    fp = _fingerprint_payload(page, [*lines, *pictures])
     return PageContent(
         page=page,
         lines=tuple(lines),
         recordings=tuple(recordings),
         fingerprint=fp,
+        pictures=tuple(pictures),
     )
 
 
@@ -1814,6 +1836,8 @@ def validate_a1_sound_section(
         if not isinstance(fact, dict):
             faults.append(f"{label}: receipt.json sound entry {addr!r} must be a JSON object")
             continue
+        if fact.get("listened") is True and not (isinstance(fact.get("listener"), str) and fact["listener"].strip()):
+            faults.append(f"{label}: {addr} listened requires a named listener")
         has_new = all(k in fact for k in NEW_SOUND_REQUIRED_FIELDS)
         if not has_new:
             if require_new_format:
@@ -2323,6 +2347,11 @@ def _check_verdicts(
         if not stamp or not isinstance(times, dict) or stamp != parse_utc_timestamp(times.get(step)):
             faults.append(f"{label} creation time does not match the recorded step")
         body = body.replace("\r\n", "\n")
+        run = record.get("sound_check_run")
+        if step == "final_read" and isinstance(run, dict):
+            expected = f"Sound run: {run.get('run_id')} {record.get('sound_sha256')}"
+            if expected not in body.splitlines():
+                faults.append(f"{label} must confirm the main-server sound run and sound digest")
         fingerprints = [str(record.get("fingerprint"))]
         must = record.get("must")
         if step == "ukrainian_check" and isinstance(must, list) and any(
@@ -2737,7 +2766,7 @@ def _quote_text(text: str) -> str:
 def _save_read_text(out_dir: Path, content: PageContent, rendered: str = "") -> Path:
     """Keep the original fingerprint inputs and the reader's view across repairs."""
     path = out_dir / f"read-{content.fingerprint.split(':')[-1]}.json"
-    snapshot = {"lines": content.lines, "rendered": rendered}
+    snapshot = {"lines": [*content.lines, *content.pictures], "rendered": rendered}
     path.write_text(json.dumps(snapshot, ensure_ascii=False), encoding="utf-8")
     return path
 
@@ -3394,11 +3423,16 @@ def validate_record_data(
             f"{page}: 'before_fingerprint' must be a canonical sha256-b64:... or 64-char hex digest"
         )
 
+    from lu_machinery.review.model_catalog import load_model_catalog
+
+    models = load_model_catalog()["models"]
     for role_key in ("writer", "editor", "reviewer"):
         if role_key in data:
             role_val = data[role_key]
             if not isinstance(role_val, str) or not role_val.strip():
                 faults.append(f"{page}: '{role_key}' must be a non-empty string")
+            elif role_val not in models:
+                faults.append(f"{page}: '{role_key}' needs an exact model ID from the catalogue")
 
     raw_writer = data.get("writer")
     raw_editor = data.get("editor")
@@ -4183,6 +4217,18 @@ def check_all(
                 )
         elif page in waiting:
             if current_fp is not None and waiting[page] != current_fp:
+                # The original pre-check list covered only text. Preserve it exactly while the files
+                # of a life are unchanged in Git. New readings always bind their actual bytes.
+                if (page.startswith("bio/") and page_content and base_ref
+                        and waiting[page] == _fingerprint_payload(page, list(page_content.lines))):
+                    folder = story_source_path(page, root).parent.relative_to(root)
+                    paths = [str(folder / item.rsplit(":", 1)[0]) for item in page_content.pictures]
+                    result = subprocess.run(
+                        ["git", "--literal-pathspecs", "diff", "--quiet", base_ref, "--", *paths],
+                        cwd=root, timeout=30, check=False,
+                    )
+                    if result.returncode == 0:
+                        continue
                 faults.append(
                     f"{page}: learner text changed on a pre-check public page "
                     f"(baseline={waiting[page][:16]}, current={current_fp[:16]}); "
