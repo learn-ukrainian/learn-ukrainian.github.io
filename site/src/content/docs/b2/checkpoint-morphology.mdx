@@ -21,6 +21,7 @@ import Cloze from '@site/src/components/Cloze';
 import Select from '@site/src/components/Select';
 import Translate from '@site/src/components/Translate';
 import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
 import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
 import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
 import EssayResponse from '@site/src/components/EssayResponse';
@@ -187,7 +188,9 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 ### Морфемні підказки
 
-<MarkTheWords client:only='react' isUkrainian={true} instruction="Позначте слова, у яких морфемний елемент допомагає зрозуміти значення або граматичну форму." text="Учасник і координаторка підготували узгодження правил, щоб прозорість процедури стала помітнішою; офіційно документ опублікували по-українському." answers={JSON.parse(`["Учасник", "координаторка", "узгодження", "прозорість", "помітнішою", "офіційно", "опублікували", "по-українському"]`)} />
+<MarkTheWords client:only='react' isUkrainian={true}>
+  <MarkTheWordsActivity instruction="Позначте слова, у яких морфемний елемент допомагає зрозуміти значення або граматичну форму." text="Учасник і координаторка підготували узгодження правил, щоб прозорість процедури стала помітнішою; офіційно документ опублікували по-українському." correctWords={JSON.parse(`["Учасник", "координаторка", "узгодження", "прозорість", "помітнішою", "офіційно", "опублікували", "по-українському"]`)} />
+</MarkTheWords>
 
 ## Морфологічний аудит та редагування
 
