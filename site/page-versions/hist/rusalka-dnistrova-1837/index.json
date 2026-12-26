@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/rusalka-dnistrova-1837",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "606f86ebe42be4f88e30b5d99c2506f6b3a41356f76d9fc1d24b1b35d9c78198"
+  },
+  "kept": []
+}
