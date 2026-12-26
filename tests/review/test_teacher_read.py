@@ -3139,7 +3139,7 @@ def test_existing_public_a2_correction_passes_without_workflow_and_persists_afte
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, "a2/aspect-mastery"),
         root=tmp_path,
         dist=dist,
     )
@@ -3161,7 +3161,7 @@ def test_existing_public_a2_correction_passes_without_workflow_and_persists_afte
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, "a2/aspect-mastery"),
         root=tmp_path,
         dist=dist,
     )
@@ -3206,7 +3206,7 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, "a2/brand-new"),
         root=tmp_path,
         dist=dist,
     )
@@ -3231,7 +3231,7 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, "b1/existing-b1"),
         root=tmp_path,
         dist=dist,
     )
@@ -3265,7 +3265,7 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, "a2/existing-a2"),
         root=tmp_path,
         dist=dist,
     )
@@ -3285,7 +3285,7 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, "a2/record-first"),
         root=tmp_path,
         dist=dist,
     )
@@ -3307,7 +3307,7 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, "a2/draft-first"),
         root=tmp_path,
         dist=dist,
     )
