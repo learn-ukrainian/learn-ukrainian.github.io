@@ -444,22 +444,40 @@
 
 /* ============= 8. FLASHCARDS ============= */
 .flashcards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.875rem;
   margin: 1.25rem 0;
 }
 
+/* Both faces share one grid cell, so the card is as tall as its longer face.
+   Outside a deck its text never sets its width (the daily card sits between buttons). */
 .flashcard {
   perspective: 600px;
-  height: 130px;
+  display: grid;
+  grid-template-rows: minmax(130px, auto);
   cursor: pointer;
+  contain: inline-size;
+  overflow-wrap: anywhere;
+}
+
+/* A card is never narrower than its longest word: not every browser can hyphenate
+   Ukrainian. break-word, unlike anywhere, keeps that word in the minimum width. */
+.flashcards > .flashcard {
+  flex: 1 1 160px;
+  max-width: 100%;
+  contain: none;
+  overflow-wrap: break-word;
+}
+
+.flashcard [lang='uk'] {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 10 3 3;
 }
 
 .flashcard-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
+  display: grid;
   transition: transform 0.5s;
   transform-style: preserve-3d;
 }
@@ -470,9 +488,7 @@
 
 .flashcard-front,
 .flashcard-back {
-  position: absolute;
-  width: 100%;
-  height: 100%;
+  grid-area: 1 / 1;
   backface-visibility: hidden;
   border-radius: var(--lesson-radius);
   display: flex;
@@ -480,6 +496,7 @@
   align-items: center;
   justify-content: center;
   padding: 0.875rem;
+  text-align: center;
   box-shadow: var(--lesson-shadow);
 }
 
@@ -566,7 +583,7 @@
 
 /* ============= RESPONSIVE ============= */
 @media (max-width: 600px) {
-  .flashcards {
-    grid-template-columns: repeat(2, 1fr);
+  .flashcards > .flashcard {
+    flex-basis: calc(50% - 0.4375rem);
   }
 }
