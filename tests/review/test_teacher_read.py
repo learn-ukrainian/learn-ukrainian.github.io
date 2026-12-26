@@ -724,7 +724,9 @@ def _exercise_repair_faults(root: Path, fault: str | None = None) -> tuple[list[
         (lesson / "activities.yaml").write_text("answers: [писав]\n", encoding="utf-8")
     frozen_import = "import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';\n"
     old = _write_exercise_page(
-        root, [("Unjumble", ORDER_WORDS), ("MarkTheWords", {"isUkrainian": False})], frozen_import + ORDER + "\n\n" + FROZEN_MARK
+        root,
+        [("Unjumble", ORDER_WORDS), ("MarkTheWords", {} if fault == "exercise-gone" else {"isUkrainian": False})],
+        frozen_import + ORDER + "\n\n" + FROZEN_MARK.replace(" isUkrainian={false}", "" if fault == "exercise-gone" else " isUkrainian={false}"),
     )
     waiting = tr.waiting_path(root)
     waiting.parent.mkdir(parents=True)
@@ -745,9 +747,16 @@ def _exercise_repair_faults(root: Path, fault: str | None = None) -> tuple[list[
         ORDER.replace(" />", " isUkrainian={true} />") + "\n\n" + mark,
         "Прочитайте довгий текст." if fault == "word-outside" else "Прочитайте текст.",
     )
-    if fault == "built-page-only":
-        html = root / "site/dist/b1/verbs/index.html"
-        html.write_text(html.read_text(encoding="utf-8").replace("Прочитайте", "Перепишіть"), encoding="utf-8")
+    html = root / "site/dist/b1/verbs/index.html"
+    built = html.read_text(encoding="utf-8")
+    built_changes = {
+        "built-text": ("Прочитайте", "Перепишіть"),
+        "built-answer": ('[0, "писав"]', '[0, "довго"]'),
+        "exercise-gone": (built[built.rindex("<astro-island"):], "</main></body></html>"),
+    }
+    if fault in built_changes:
+        assert built_changes[fault][0] in built
+        html.write_text(built.replace(*built_changes[fault]), encoding="utf-8")
         new = tr.extract_page_content("b1/verbs", root=root, dist=root / "site/dist").fingerprint
     if fault == "typed-by-hand":
         new = "sha256-v2-b64:" + "A" * 43
@@ -771,9 +780,9 @@ def test_exercise_repair_that_changes_words_or_sources_needs_a_reading(tmp_path:
     assert any("before-check.json" in f and "b1/verbs" in f for f in with_page)
 
 
-@pytest.mark.parametrize("fault", ["built-page-only", "typed-by-hand"])
+@pytest.mark.parametrize("fault", ["built-text", "built-answer", "exercise-gone", "typed-by-hand"])
 def test_exercise_repair_must_match_the_built_page(tmp_path: Path, fault: str) -> None:
-    """Defect class: a template changes other words of the page, or the new fingerprint is not that of the page."""
+    """Defect class: a template or component shows other words than the source, or the new fingerprint is not that of the page."""
     assert any("b1/verbs" in f for f in _exercise_repair_faults(tmp_path, fault)[1])
 
 

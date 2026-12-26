@@ -569,11 +569,11 @@ def _normalize_a1_index_dom(main: Tag) -> None:
 
 
 def _extract_html_main_fast(
-    raw_html: str, island_view: Callable[[Tag, list[str]], list[str]] | None = None
+    raw_html: str, island_view: Callable[[Tag, dict[str, Any]], dict[str, Any]] | None = None
 ) -> tuple[list[str], set[str]]:
     """Fast extraction of <main> text (excluding shared site frame) plus images, maps, sounds and <astro-island props>.
 
-    ``island_view`` replaces the lines of one island; ``_repair_refusal`` undoes a repair with it.
+    ``island_view`` replaces the props of one island; ``_repair_refusal`` undoes a repair with it.
     """
     main_match = re.search(r"<main\b[^>]*>([\s\S]*?)</main>", raw_html, re.IGNORECASE)
     region = main_match.group(1) if main_match else raw_html
@@ -601,9 +601,9 @@ def _extract_html_main_fast(
                 raw_props = None
             if isinstance(raw_props, dict):
                 decoded = {k: _decode_astro_prop(v) for k, v in raw_props.items()}
-                own: list[str] = []
-                _astro_strings_and_sounds(decoded, "", own, island_sounds)
-                island_strings.extend(island_view(island, own) if island_view else own)
+                if island_view is not None:
+                    decoded = island_view(island, decoded)
+                _astro_strings_and_sounds(decoded, "", island_strings, island_sounds)
     cleaned_region = "".join(str(child) for child in container.contents)
     lines = _html_lines(cleaned_region)
     lines.extend(svg_labels)
@@ -4208,8 +4208,8 @@ def _unchanged_story(content: PageContent, baseline: str, root: Path, base_ref: 
 _UI_LANGUAGE = r"(?: isUkrainian=\{(?P<%s>true|false)\})?"
 _EXERCISE_RE = re.compile(
     r"^<MarkTheWords client:only='react'" + _UI_LANGUAGE % "frozen_ui" + r">\n"
-    r"  <MarkTheWordsActivity(?P<words> instruction=\"[^\"\n]*\" text=\"[^\"\n]*\")"
-    r" correctWords=(?P<answers>\{JSON\.parse\(`[^`\n]*`\)\}) />\n</MarkTheWords>$"
+    r"  <MarkTheWordsActivity(?P<words> instruction=\"(?P<instruction>[^\"\n]*)\" text=\"(?P<text>[^\"\n]*)\")"
+    r" correctWords=\{JSON\.parse\(`(?P<answers>[^`\n]*)`\)\} />\n</MarkTheWords>$"
     r"|^<MarkTheWords client:only='react'" + _UI_LANGUAGE % "mark_ui" + r"(?P<mark> instruction=.*) />$"
     r"|^<Unjumble client:only='react'(?P<order> .*?)" + _UI_LANGUAGE % "order_ui" + r" />$",
     re.MULTILINE,
@@ -4217,17 +4217,20 @@ _EXERCISE_RE = re.compile(
 _FROZEN_IMPORT = "import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';\n"
 
 
-def _exercise_forms(mdx: str) -> tuple[str, list[tuple[str, bool, list[str]]]]:
+def _exercise_forms(mdx: str) -> tuple[str, list[tuple[str, dict[str, Any], dict[str, Any] | None]]]:
     """Return a page source with these exercises in one form, and what each one looked like before:
-    its component, whether its words were frozen and its button language as a fingerprint line."""
-    forms: list[tuple[str, bool, list[str]]] = []
+    its component, its button language as a prop and, if they were frozen, its words as props."""
+    forms: list[tuple[str, dict[str, Any], dict[str, Any] | None]] = []
 
     def one_form(match: re.Match[str]) -> str:
-        frozen = match["words"] is not None
         name = "Unjumble" if match["order"] is not None else "MarkTheWords"
         language = match["frozen_ui"] or match["mark_ui"] or match["order_ui"]
-        forms.append((name, frozen, [f"isUkrainian={language}"] if language else []))
-        props = f"{match['words']} answers={match['answers']}" if frozen else match["mark"] or match["order"]
+        props, frozen_words = match["mark"] or match["order"], None
+        if match["words"] is not None:
+            props = f"{match['words']} answers={{JSON.parse(`{match['answers']}`)}}"
+            frozen_words = {key: html.unescape(match[key]) for key in ("instruction", "text")}
+            frozen_words["answers"] = json.loads(match["answers"])
+        forms.append((name, {"isUkrainian": language == "true"} if language else {}, frozen_words))
         return f"<{name} client:only='react'{props} />"
 
     return _EXERCISE_RE.sub(one_form, mdx.replace(_FROZEN_IMPORT, "")), forms
@@ -4237,9 +4240,9 @@ def _repair_refusal(page: str, baseline: str, *, root: Path, base_ref: str, dist
     """Return why the fingerprint of a pre-check page may not move, or None for a proven repair.
 
     Proven means: the lesson text and activity sources equal the base; the page source equals the base
-    except for the form of a repaired exercise, so its words and answers are the same; and the built
-    page with that repair undone still has the old fingerprint. Without ``dist`` the last point is left
-    to the Frontend job, which also compares the new entry with the built page.
+    except for the form of a repaired exercise, so its words and answers are the same; the built exercise
+    shows those same words; and the built page with the repair undone still has the old fingerprint.
+    Without ``dist`` the built page is left to the Frontend job, which also compares the new entry with it.
     """
     sources = f"curriculum/l2-uk-en/{page}"
     for name in ("module.md", "activities.yaml"):
@@ -4256,27 +4259,30 @@ def _repair_refusal(page: str, baseline: str, *, root: Path, base_ref: str, dist
     base_mdx, err = _git_text_at_ref(root, base_ref, mdx_rel)
     if base_mdx is None:
         return err or f"{mdx_rel} is not on the base"
-    base_source, forms = _exercise_forms(base_mdx)
     try:
+        base_source, forms = _exercise_forms(base_mdx)
         if _exercise_forms((root / mdx_rel).read_text(encoding="utf-8"))[0] != base_source:
             return f"{mdx_rel} changes more than the form of an exercise"
         if dist is None:
             return None
         raw_html = built_html_path(page, dist).read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as exc:
+    except (OSError, ValueError) as exc:
         return f"cannot read the page ({exc})"
 
-    def before(island: Tag, own: list[str]) -> list[str]:
-        opts = str(island.get("opts") or "")
-        if not forms or f'"name":"{forms[0][0]}"' not in opts:
-            return own
-        name, frozen, language = forms.pop(0)
-        words = [] if frozen else [line for line in own if line not in ("isUkrainian=true", "isUkrainian=false")]
-        return language + words if name == "MarkTheWords" else words + language
+    def before(island: Tag, props: dict[str, Any]) -> dict[str, Any]:
+        if not forms or f'"name":"{forms[0][0]}"' not in str(island.get("opts") or ""):
+            return props
+        name, language, frozen_words = forms.pop(0)
+        words = {key: value for key, value in props.items() if key != "isUkrainian"}
+        if frozen_words is not None:
+            if words != frozen_words:
+                return props
+            words = {}
+        return language | words if name == "MarkTheWords" else words | language
 
     lines, _ = _extract_html_main_fast(raw_html, before)
-    if _fingerprint_payload(page, lines) != baseline:
-        return "text outside the repaired exercise changed"
+    if forms or _fingerprint_payload(page, lines) != baseline:
+        return "the built page changes more than the form of an exercise"
     return None
 
 
