@@ -360,15 +360,19 @@ type BrowseRow = {
       return true;
     };
 
-  // Rows now in the list. When they still open the wanted rows, only the rest is
-  // added: building a long letter again for each chunk blocked the page.
-  let shownRows: BrowseRow[] = [];
+  // While letter, class, query and data stay the same, only the new rows are added:
+  // building a long letter again for each chunk blocked the page.
+  let shownView: unknown[] = [];
+  let shownCount = 0;
   const showRows = (rows: BrowseRow[]): void => {
     if (!list) return;
-    const kept = shownRows.every((row, index) => row === rows[index]) ? shownRows.length : 0;
+    const view = [state.letter, state.cls, state.q, state.rows];
+    const sameView = view.every((part, index) => part === shownView[index]);
+    const kept = sameView && rows.length >= shownCount ? shownCount : 0;
     if (kept === 0) list.innerHTML = "";
     list.insertAdjacentHTML("beforeend", rows.slice(kept).map(rowHtml).join(""));
-    shownRows = rows;
+    shownView = view;
+    shownCount = rows.length;
   };
 
   function render(): void {
