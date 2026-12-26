@@ -23,20 +23,29 @@ def _features(row: dict) -> set[str]:
         atoms.update(grammar.tags)
     # Additional entry POS labels not mapped by the forms parser.
     labels = {
-        # Common gender (суддя, голова 'chair'): a noun without a gender, so the
-        # entry joins both the masculine and feminine VESUM analyses.
+        # Common-gender (суддя, голова 'chair', дбаха) and mixed-gender nouns:
+        # omit gender so the entry joins every attested VESUM gender.
         "іменник чоловічого або жіночого роду": ("noun",),
+        "іменник жіночого або чоловічого роду": ("noun",),
+        "іменник чоловічого або середнього роду": ("noun",),
+        "іменник жіночого або середнього роду": ("noun",),
         "сполучник": ("conj",),
         "займенник": ("noun", "pron"),
         "прізвище": ("noun", "prop"),
         "власна назва": ("noun", "prop"),
         "множинний іменник": ("noun", "p"),
+        "абревіатура": ("noun",),
         "вигук": ("intj",),
         "прийменник": ("prep",),
         "частка": ("part",),
         "числівник": ("numr",),
         "числівник кількісний": ("numr",),
+        # два, оба, обидва: plural in VESUM (numr:p:...), while ULIF headers carry
+        # gender columns without an explicit plural header.
+        'числівник типу "два"': ("numr", "p"),
         "числівник порядковий": ("adj", "numr"),
+        # Biaspectual verbs (абонувати, телефонувати): omit aspect to join both.
+        "дієслово недоконаного і доконаного виду": ("verb",),
         "дієприкметник": ("adj", "adjp"),
     }
     atoms.update(labels.get(label, ()))
@@ -74,11 +83,20 @@ def select_analyses(vesum: list[dict], supplied: set[str], lemma: str | None) ->
     ]
 
 
+_GUARDED_FEATURE_KEYS = frozenset({"upos", "Animacy", "Aspect", "Gender"})
+
+
+def _row_lemma(row: dict) -> str:
+    from scripts.verification.stress import _strip_stress
+
+    return normalize_ulif_dictua_query(_strip_stress(row["entry_key"].rsplit("#", 1)[0]))
+
+
 def joined_analyses(row: dict, vesum: list[dict]) -> list[dict]:
     """A row must positively join the entry lemma and a known, matching POS."""
     from scripts.verification.stress import _strip_stress
 
-    lemma = normalize_ulif_dictua_query(_strip_stress(row["entry_key"].rsplit("#", 1)[0]))
+    lemma = _row_lemma(row)
     features = _features(row)
     pos = {t for t in features if t.startswith("upos=")}
     return [
@@ -89,6 +107,51 @@ def joined_analyses(row: dict, vesum: list[dict]) -> list[dict]:
         and any(t.startswith("upos=") for t in analysis_features(v))
         and compatible(features, analysis_features(v))
     ]
+
+
+def _guarded_same_lemma_candidates(
+    candidate_rows: list[tuple[dict, set[str], tuple[int, ...]]],
+    analysis: dict,
+    supplied: set[str],
+) -> list[tuple[dict, set[str]]]:
+    """Fail-closed same-lemma join when checked ULIF rows for *analysis* agree on one stress.
+
+    Covers a selected VESUM analysis left uncovered by strict morphological
+    matching (e.g., an adjective vocative ``v_kly`` absent from ULIF's six-case
+    table, or a plural ``nv`` analysis beside singular-only ULIF rows). Enforces
+    exact normalized lemma, single known matching POS (keeping NOUN/PROPN
+    separate), animate/inanimate, aspect, and gender separation, bound
+    homonym/lemma filters already applied to *candidate_rows*, and fails closed
+    whenever matching rows carry more than one distinct stress position.
+    """
+    from scripts.verification.stress import _strip_stress
+
+    v_lemma = normalize_ulif_dictua_query(_strip_stress(analysis.get("lemma", "")))
+    v_features = analysis_features(analysis)
+    v_pos = {t for t in v_features if t.startswith("upos=")}
+    if not v_lemma or not v_pos:
+        return []
+    v_guarded = {t for t in v_features if t.split("=", 1)[0] in _GUARDED_FEATURE_KEYS}
+
+    matched: list[tuple[dict, set[str], tuple[int, ...]]] = []
+    for row, features, indices in candidate_rows:
+        if _row_lemma(row) != v_lemma:
+            continue
+        row_pos = {t for t in features if t.startswith("upos=")}
+        if len(row_pos) != 1:
+            continue
+        row_guarded = {t for t in features if t.split("=", 1)[0] in _GUARDED_FEATURE_KEYS}
+        if not compatible(row_guarded, v_guarded):
+            continue
+        if supplied and not compatible(row_guarded, supplied):
+            continue
+        matched.append((row, features, indices))
+
+    if not matched:
+        return []
+    if len({indices for _, _, indices in matched}) != 1:
+        return []
+    return [(row, {t for t in features if compatible({t}, v_features)}) for row, features, _ in matched]
 
 
 def compatible(required: set[str], supplied: set[str]) -> bool:
@@ -106,7 +169,14 @@ def compatible(required: set[str], supplied: set[str]) -> bool:
     return all(left[key] & right[key] for key in left.keys() & right.keys())
 
 
-def readings(form: str, *, supplied: set[str], lemma: str | None, vesum: list[dict]) -> list[dict[str, Any]]:
+def readings(
+    form: str,
+    *,
+    supplied: set[str],
+    lemma: str | None,
+    vesum: list[dict],
+    homonym: int | None = None,
+) -> list[dict[str, Any]]:
     """Return each stress choice once, retaining every supporting form row."""
     from scripts.verification.stress import (
         _build_match,
@@ -116,21 +186,32 @@ def readings(form: str, *, supplied: set[str], lemma: str | None, vesum: list[di
         _verb_override_readings,
     )
 
-    # The Atlas builder and its validator read ULIF here, not through verify_stress.
-    corrected = _verb_override_readings(
-        form, select_analyses(vesum, supplied, lemma), override_data=_load_override_data()
-    )
-    vesum = [v for v in vesum if not any(v in match["vesum_analyses"] for match in corrected)]
+    if homonym is not None and (isinstance(homonym, bool) or not isinstance(homonym, int) or homonym < 1):
+        return []
+
+    corrected: list[dict[str, Any]] = []
+    if homonym is None:
+        # The Atlas builder and its validator read ULIF here, not through verify_stress.
+        corrected = _verb_override_readings(
+            form, select_analyses(vesum, supplied, lemma), override_data=_load_override_data()
+        )
+        vesum = [v for v in vesum if not any(v in match["vesum_analyses"] for match in corrected)]
 
     with one_generation():  # every spelling is read from the same generation
         rows = ulif_stress_rows(form)
         if lemma or form != form.lower():
             for spelling in (form.lower(), form.title()):
                 rows += [row for row in ulif_stress_rows(spelling) if row not in rows]
+    selected_vesum = select_analyses(vesum, supplied, lemma)
+    candidate_rows: list[tuple[dict, set[str], tuple[int, ...]]] = []
     selected: list[tuple[dict, set[str], list[dict]]] = []
+    by_row_key: dict[Any, int] = {}
+    strict_row_keys: set[Any] = set()
     for row in rows:
         indices = json.loads(row["stress_vowel_indices"])
         if not indices or any(i < 0 or i >= len(form) for i in indices):
+            continue
+        if homonym is not None and (type(row.get("homonym_index")) is not int or row["homonym_index"] != homonym):
             continue
         if lemma:
             bare = normalize_ulif_dictua_query(_strip_stress(lemma))
@@ -142,12 +223,54 @@ def readings(form: str, *, supplied: set[str], lemma: str | None, vesum: list[di
             ):
                 continue
         features = _features(row)
+        candidate_rows.append((row, features, tuple(indices)))
         if supplied and not compatible(features, supplied):
             continue
-        witnesses = joined_analyses(row, select_analyses(vesum, supplied, lemma))
+        witnesses = joined_analyses(row, selected_vesum)
         if not witnesses:
             continue
-        selected.append((row, features, witnesses))
+        row_key = row.get("id", id(row))
+        by_row_key[row_key] = len(selected)
+        strict_row_keys.add(row_key)
+        selected.append((row, features, list(witnesses)))
+
+    if selected_vesum and candidate_rows:
+        covered = [v for _, _, witnesses in selected for v in witnesses]
+        for analysis in selected_vesum:
+            if analysis in covered:
+                continue
+            fallback_rows = _guarded_same_lemma_candidates(candidate_rows, analysis, supplied)
+            if not fallback_rows:
+                continue
+            covered.append(analysis)
+            for row, fallback_features in fallback_rows:
+                row_key = row.get("id", id(row))
+                existing_idx = by_row_key.get(row_key)
+                if existing_idx is not None:
+                    existing_row, existing_features, existing_witnesses = selected[existing_idx]
+                    if analysis not in existing_witnesses:
+                        existing_witnesses.append(analysis)
+                    merged_features = (
+                        existing_features if row_key in strict_row_keys else existing_features & fallback_features
+                    )
+                    selected[existing_idx] = (existing_row, merged_features, existing_witnesses)
+                else:
+                    by_row_key[row_key] = len(selected)
+                    selected.append((row, fallback_features, [analysis]))
+
+    if homonym is not None and selected:
+        matched_vesum: list[dict] = []
+        for _, _, witnesses in selected:
+            for witness in witnesses:
+                if witness not in matched_vesum:
+                    matched_vesum.append(witness)
+        corrected = _verb_override_readings(form, matched_vesum, override_data=_load_override_data())
+        if corrected:
+            selected = [
+                (row, features, remaining)
+                for row, features, witnesses in selected
+                if (remaining := [v for v in witnesses if not any(v in match["vesum_analyses"] for match in corrected)])
+            ]
 
     # If a supplied case/number is represented, omit lemma-only rows, which
     # otherwise could reintroduce a stress rejected by the paradigm filter.

@@ -23,7 +23,7 @@ if str(_PROJECT_ROOT) not in sys.path:
 from lu_machinery.common.repo_root import main_checkout_root
 from lu_machinery.lib.readonly_sqlite import open_readonly, refuse_writable_corpus_database
 from lu_machinery.storage.artifacts import write_artifact
-from lu_machinery.storage.topology import StoreBinding, StoreRefusal, resolve_store
+from lu_machinery.storage.topology import StoreBinding, StoreRefusal, resolve_store, unavailable_store_path
 
 from scripts.audit.checks.cross_file_integrity import extract_ukrainian_words
 from scripts.audit.checks.russicism_detection import check_russicisms, check_ua_gec_calques
@@ -34,8 +34,23 @@ from scripts.wiki.embedding_manifest import DEFAULT_MANIFEST_DB, EmbeddingManife
 from scripts.wiki.quality_gate import _check_citation_registry
 from scripts.wiki.sources_db import search_style_guide
 
-DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "sources.db"
 DEFAULT_REPORT_PATH = PROJECT_ROOT / "data" / "corpus_audit" / "ukrainian_wiki_a1_ingest_report.md"
+
+
+def _resolve_db_path(db_path: Path | None = None) -> Path:
+    if db_path is not None:
+        return db_path
+    resolved = resolve_store("sources", PROJECT_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        raise FileNotFoundError(f"sources.db unavailable ({resolved.reason})")
+    return resolved.path
+
+
+def __getattr__(name: str) -> Path:
+    if name == "DEFAULT_DB_PATH":
+        resolved = resolve_store("sources", PROJECT_ROOT)
+        return unavailable_store_path("sources") if isinstance(resolved, StoreRefusal) else resolved.path
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 DEFAULT_MIN_WORDS = 40
 DEFAULT_MAX_CHARS = 900
 DEFAULT_CHUNK_MIN_CHARS = 50
@@ -219,9 +234,10 @@ def ensure_ukrainian_wiki_manifest(manifest_db: Path = DEFAULT_MANIFEST_DB) -> i
 
 def migrate_ukrainian_wiki_corpus(
     *,
-    db_path: Path = DEFAULT_DB_PATH,
+    db_path: Path | None = None,
     manifest_db: Path = DEFAULT_MANIFEST_DB,
 ) -> None:
+    db_path = _resolve_db_path(db_path)
     db_path.parent.mkdir(parents=True, exist_ok=True)
     refuse_writable_corpus_database(str(db_path))
     conn = sqlite3.connect(str(db_path))
@@ -235,7 +251,7 @@ def migrate_ukrainian_wiki_corpus(
 
 def encode_ukrainian_wiki_corpus(
     *,
-    db_path: Path = DEFAULT_DB_PATH,
+    db_path: Path | None = None,
     manifest_db: Path = DEFAULT_MANIFEST_DB,
     encoder: Any | None = None,
     progress_callback: Any | None = None,
@@ -723,13 +739,14 @@ def _write_passages(
 def ingest_article(
     article_path: Path,
     *,
-    db_path: Path = DEFAULT_DB_PATH,
+    db_path: Path | None = None,
     manifest_db: Path = DEFAULT_MANIFEST_DB,
     min_words: int = DEFAULT_MIN_WORDS,
     max_chars: int = DEFAULT_MAX_CHARS,
     min_chunk_chars: int = DEFAULT_CHUNK_MIN_CHARS,
     min_vesum_coverage: float = DEFAULT_VESUM_MIN_COVERAGE,
 ) -> tuple[AdmissionReport, int]:
+    db_path = _resolve_db_path(db_path)
     migrate_ukrainian_wiki_corpus(db_path=db_path, manifest_db=manifest_db)
     report = run_admission_gates(article_path, min_vesum_coverage=min_vesum_coverage)
     if not report.passed:
@@ -816,15 +833,18 @@ def _suspicious_thresholds(chunk_counts: list[int]) -> tuple[float, float]:
     return max(0.0, q1 - 1.5 * iqr), q3 + 1.5 * iqr
 
 
-def _open_sources_reader(path: Path) -> sqlite3.Connection:
+def _open_sources_reader(path: Path | None = None) -> sqlite3.Connection:
     """Read the Sources store. ``path`` is the canonical store or a fixture."""
-    candidate = Path(path)
-    if not candidate.is_absolute():
-        candidate = Path.cwd() / candidate
+    binding = None
+    if path is not None:
+        candidate = Path(path)
+        if not candidate.is_absolute():
+            candidate = Path.cwd() / candidate
+        binding = StoreBinding("sources", candidate)
     resolved = resolve_store(
         "sources",
         main_checkout_root(PROJECT_ROOT),
-        binding=StoreBinding("sources", candidate),
+        binding=binding,
     )
     if isinstance(resolved, StoreRefusal):
         raise FileNotFoundError(resolved.reason)
@@ -836,7 +856,7 @@ def run_smoke_queries(
     *,
     track: str,
     limit: int = 5,
-    db_path: Path = DEFAULT_DB_PATH,
+    db_path: Path | None = None,
 ) -> list[SmokeQueryResult]:
     conn = _open_sources_reader(db_path)
     conn.row_factory = sqlite3.Row
@@ -1014,7 +1034,7 @@ def write_ingest_report(
 def ingest_articles(
     article_root: Path,
     *,
-    db_path: Path = DEFAULT_DB_PATH,
+    db_path: Path | None = None,
     manifest_db: Path = DEFAULT_MANIFEST_DB,
     report_path: Path = DEFAULT_REPORT_PATH,
     min_words: int = DEFAULT_MIN_WORDS,
@@ -1023,6 +1043,7 @@ def ingest_articles(
     min_vesum_coverage: float = DEFAULT_VESUM_MIN_COVERAGE,
     recursive: bool = False,
 ) -> list[ArticleIngestResult]:
+    db_path = _resolve_db_path(db_path)
     migrate_ukrainian_wiki_corpus(db_path=db_path, manifest_db=manifest_db)
     article_paths = _collect_article_paths(article_root, recursive=recursive)
     _warn_cross_track_slug_collisions(article_paths)
@@ -1143,7 +1164,7 @@ def _build_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("article", type=Path, help="Compiled wiki markdown path or a directory of compiled articles.")
-    parser.add_argument("--db-path", type=Path, default=DEFAULT_DB_PATH, help=f"Override sources DB path (default: {DEFAULT_DB_PATH}).")
+    parser.add_argument("--db-path", type=Path, default=None, help="Override sources DB path (default: resolved sources store).")
     parser.add_argument(
         "--manifest-db",
         type=Path,

@@ -25,6 +25,7 @@ if str(ROOT) not in sys.path:
 
 from lu_machinery.common.jsonl import jsonl_lines as split_jsonl_lines
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
+from lu_machinery.storage.topology import StoreRefusal, resolve_store
 
 from scripts.atlas.teacher_vesum_attest import content_tokens
 from scripts.lexicon.build_data_manifest import _lemma_key, _slug_for_url
@@ -304,7 +305,13 @@ def _cefr(entry: dict[str, Any]) -> tuple[str, str] | None:
 
 def _puls_cefr_level(word: str, sources_db: Path | None = None) -> tuple[str, str] | None:
     """Lookup PULS CEFR for a single token (deterministic, local sources.db)."""
-    db = sources_db or (ROOT / "data" / "sources.db")
+    if sources_db is not None:
+        db = sources_db
+    else:
+        resolved = resolve_store("sources", ROOT)
+        if isinstance(resolved, StoreRefusal):
+            return None
+        db = resolved.path
     if not db.is_file():
         return None
     try:
