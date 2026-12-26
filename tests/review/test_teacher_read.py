@@ -714,10 +714,11 @@ def _write_exercise_page(root: Path, exercises: list[tuple[str, dict[str, object
     return tr.extract_page_content("b1/verbs", root=root, dist=root / "site/dist").fingerprint
 
 
-def _exercise_repair_faults(root: Path, fault: str | None = None, *, main_moved: bool = False) -> tuple[list[str], list[str]]:
+def _exercise_repair_faults(root: Path, fault: str | None = None, other_work: str | None = None) -> tuple[list[str], list[str]]:
     """Repair both exercises of a pre-check page, with one fault. Return the faults without and with the built page.
 
-    With ``main_moved``, other work landed on main after the base that CI names, and is part of the tree under test.
+    ``other_work`` changed the component before this repair: "landed" is on main, but CI still names the older base;
+    "queued" is an earlier entry of the merge queue, which CI names as the base, and main is still older.
     """
     _init_git_repo(root)
     lesson = root / "curriculum/l2-uk-en/b1/verbs"
@@ -743,12 +744,16 @@ def _exercise_repair_faults(root: Path, fault: str | None = None, *, main_moved:
     waiting.write_text(json.dumps({} if fault == "not-listed" else {"b1/verbs": old}), encoding="utf-8")
     _git(root, "add", "curriculum", "plans", "scripts", "site/src")
     _git(root, "commit", "-m", "base")
-    if main_moved:
-        _git(root, "checkout", "-b", "newest-main")
-        (root / "scripts/other_work.py").write_text("DONE = True\n", encoding="utf-8")
-        _git(root, "add", "scripts")
+    original = code["component"].read_text(encoding="utf-8")
+    if other_work:
+        _git(root, "checkout", "-b", "other-work")
+        code["component"].write_text("export default () => newer;\n", encoding="utf-8")
+        _git(root, "add", "site/src")
         _git(root, "commit", "-m", "other work")
-        _git(root, "update-ref", "refs/remotes/origin/main", "HEAD")
+        _git(root, "update-ref", "refs/remotes/origin/main", "other-work" if other_work == "landed" else "main")
+    base_ref = "other-work" if other_work == "queued" else "main"
+    if fault == "undoes-other-work":
+        code["component"].write_text(original, encoding="utf-8")
 
     if fault == "activities":
         (lesson / "activities.yaml").write_text("answers: [довго]\n", encoding="utf-8")
@@ -780,23 +785,26 @@ def _exercise_repair_faults(root: Path, fault: str | None = None, *, main_moved:
         new = "sha256-v2-b64:" + "A" * 43
     waiting.write_text(json.dumps({"b1/verbs": new}), encoding="utf-8")
     return (
-        tr.check_all(root=root, no_dist=True, base_ref="main")[0],
-        tr.check_all(root=root, dist=root / "site/dist", base_ref="main")[0],
+        tr.check_all(root=root, no_dist=True, base_ref=base_ref)[0],
+        tr.check_all(root=root, dist=root / "site/dist", base_ref=base_ref)[0],
     )
 
 
-@pytest.mark.parametrize("main_moved", [False, True])
-def test_repaired_exercise_moves_its_fingerprint_without_a_new_reading(tmp_path: Path, main_moved: bool) -> None:
+@pytest.mark.parametrize("other_work", [None, "landed", "queued"])
+def test_repaired_exercise_moves_its_fingerprint_without_a_new_reading(tmp_path: Path, other_work: str | None) -> None:
     """Defect class: a dead exercise stays dead because its repair moves the fingerprint though no word changed,
-    or because the files of other work that landed on main are counted as part of the repair."""
-    assert _exercise_repair_faults(tmp_path, main_moved=main_moved) == ([], [])
+    or because the files of other work on main or in the merge queue are counted as part of the repair."""
+    assert _exercise_repair_faults(tmp_path, other_work=other_work) == ([], [])
 
 
-@pytest.mark.parametrize("main_moved", [False, True])
-@pytest.mark.parametrize("fault", ["answer", "word-outside", "activities", "lesson-text", "component", "other-page", "frontend-scope", "not-listed"])
-def test_exercise_repair_that_changes_words_or_sources_needs_a_reading(tmp_path: Path, fault: str, main_moved: bool) -> None:
+@pytest.mark.parametrize(
+    ("fault", "other_work"),
+    [(fault, None) for fault in ("answer", "word-outside", "activities", "lesson-text", "component", "other-page", "frontend-scope", "not-listed")]
+    + [("undoes-other-work", "landed"), ("undoes-other-work", "queued")],
+)
+def test_exercise_repair_that_changes_words_or_sources_needs_a_reading(tmp_path: Path, fault: str, other_work: str | None) -> None:
     """Defect class: changed words, any other changed file, or an unlisted page pass as the repair of an exercise."""
-    without_page, with_page = _exercise_repair_faults(tmp_path, fault, main_moved=main_moved)
+    without_page, with_page = _exercise_repair_faults(tmp_path, fault, other_work)
     assert any("before-check.json" in f and "b1/verbs" in f for f in without_page)
     assert any("before-check.json" in f and "b1/verbs" in f for f in with_page)
 

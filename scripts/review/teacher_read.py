@@ -4242,25 +4242,24 @@ def _beyond_repair(moved: list[str], *, root: Path, base_ref: str) -> str | None
     The list is closed: the page files of the moved entries, the waiting list and the manifest of hashes.
     So lesson text, activity sources, site code and this check itself equal the base.
 
-    CI tests a pull request together with the newest main but names an older base. A file therefore counts
-    only if it also differs from the main commit under test; one that equals it came from main.
+    CI tests a pull request together with the newest main but can name an older base. The files are then
+    compared with the main commit under test. In the merge queue the named base is the newer one and stays.
     """
     def git(*args: str) -> str | None:
         done = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, timeout=30, check=False)
         return done.stdout if done.returncode == 0 else None
 
     main_under_test = (git("merge-base", "origin/main", "HEAD") or "").strip()
-    changed: list[set[str]] = []
-    for ref in filter(None, (base_ref, main_under_test)):
-        names = git("diff", "--name-only", "--no-renames", "-z", ref, "--")
-        if names is None:
-            return f"cannot compare with {ref}"
-        changed.append(set(names.split("\0")))
+    if main_under_test and git("merge-base", "--is-ancestor", base_ref, main_under_test) is not None:
+        base_ref = main_under_test
+    changed = git("diff", "--name-only", "--no-renames", "-z", base_ref, "--")
+    if changed is None:
+        return f"cannot compare with {base_ref}"
     allowed = {(DOCS_CONTENT_DIR_REL / f"{page}.mdx").as_posix() for page in moved} | {
         (RECORDS_DIR_REL / WAITING_FILENAME).as_posix(),
         "curriculum/l2-uk-en/curriculum_manifest.sha256.json",
     }
-    others = sorted(set.intersection(*changed) - allowed - {""})
+    others = sorted(set(changed.split("\0")) - allowed - {""})
     return f"the same change also touches {', '.join(others[:3])}" if others else None
 
 
