@@ -204,7 +204,7 @@ class TestParsing:
         assert activities[0].blanks[0].answer == "читаю"
 
     def test_parse_mark_the_words_accepts_schema_target_words(self, parser, tmp_path):
-        """Schema-valid mark-the-words activities render correctWords in MDX."""
+        """The island receives target_words under the lesson schema’s required answers field."""
         activity_path = tmp_path / "activities.yaml"
         activity_path.write_text(
             """
@@ -225,7 +225,7 @@ class TestParsing:
 
         assert len(activities) == 1
         assert activities[0].answers == ["Сторож", "ключ", "плащ"]
-        assert 'correctWords={JSON.parse(`["Сторож", "ключ", "плащ"]`)}' in mdx
+        assert 'answers={JSON.parse(`["Сторож", "ключ", "плащ"]`)}' in mdx
 
     def test_parse_unjumble_accepts_correct_order(self, parser, tmp_path):
         """Schema-style unjumble activities can use correct_order for the answer."""
