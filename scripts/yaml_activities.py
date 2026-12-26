@@ -2443,7 +2443,15 @@ class ActivityParser:
         ans = self._dump_safe_json(
             [w for word in activity.answers for w in (str(word).split() if " " in str(word) else [str(word)])]
         )
-        return f'### {self._escape_jsx(activity.title)}\n\n<MarkTheWords client:only=\'react\'{self._activity_locale_prop(is_ukrainian_forced)}>\n  <MarkTheWordsActivity instruction="{self._escape_jsx(str(activity.instruction))}" text="{self._escape_jsx(str(activity.text))}" correctWords={{JSON.parse(`{ans}`)}} />\n</MarkTheWords>'
+        # Pass data through the island boundary. Astro turns nested JSX into static HTML.
+        # Keep the A1 locale unset, but give word exercises Ukrainian feedback even in early A2.
+        locale = self._activity_locale_prop(None if is_ukrainian_forced is None else True)
+        return (
+            f"### {self._escape_jsx(activity.title)}\n\n"
+            f"<MarkTheWords client:only='react'{locale}"
+            f' instruction="{self._escape_jsx(str(activity.instruction))}"'
+            f' text="{self._escape_jsx(str(activity.text))}" answers={{JSON.parse(`{ans}`)}} />'
+        )
 
     def _translate_to_mdx(self, activity: TranslateActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or "Translate"
