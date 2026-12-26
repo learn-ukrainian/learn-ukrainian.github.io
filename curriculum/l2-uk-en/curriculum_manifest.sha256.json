@@ -930,7 +930,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-practice-exam/activities.yaml",
-      "sha256": "39390b30f7a9c30855fab8581c124e0f1a1fb55abce891d4bdcdb3c169de07f3"
+      "sha256": "26c6b3ad12bf85d04b2ec7a81bfbf6f9b27a82cafe29b1208aba92363d1d4ca5"
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-practice-exam/module.md",
@@ -13310,7 +13310,7 @@
     },
     {
       "path": "site/src/content/docs/a2/a2-practice-exam.mdx",
-      "sha256": "10c9e7c6159d933fde15d5689ef1f1e7f9ad0680f53048b1fa61a4bd8f1e66ce"
+      "sha256": "8b390e8005f692edba4285e626acc9180e2d57f9916bab3663d6e3bc6e393e16"
     },
     {
       "path": "site/src/content/docs/a2/all-cases-practice.mdx",
