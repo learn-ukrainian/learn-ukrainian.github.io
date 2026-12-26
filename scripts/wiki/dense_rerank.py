@@ -51,8 +51,28 @@ except ModuleNotFoundError as exc:
     from lu_machinery.lib.readonly_sqlite import SQLiteConnection  # type: ignore[no-redef]
     from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly  # type: ignore[no-redef]
 
-DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "sources.db"
+from lu_machinery.storage.topology import StoreRefusal, resolve_store, unavailable_store_path
+
+if False:  # TYPE_CHECKING-free static hint for mypy compat import in cold_encode.py
+    DEFAULT_DB_PATH: Path
+
 DEFAULT_MANIFEST_DB = PROJECT_ROOT / "data" / "embeddings" / "manifest.db"
+
+
+def _resolve_sources_db(explicit: Path | None = None) -> Path:
+    if explicit is not None:
+        return explicit
+    resolved = resolve_store("sources", PROJECT_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        raise FileNotFoundError(f"sources.db unavailable ({resolved.reason})")
+    return resolved.path
+
+
+def __getattr__(name: str) -> Path:
+    if name == "DEFAULT_DB_PATH":
+        resolved = resolve_store("sources", PROJECT_ROOT)
+        return unavailable_store_path("sources") if isinstance(resolved, StoreRefusal) else resolved.path
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 DEFAULT_MODEL_ID = MODEL_ID
 EMBEDDING_DIMS = 1024
 #: Set to ``1`` to keep the BGE-M3 encoder out of the process; dense rerank
@@ -944,7 +964,7 @@ CORPUS_UNIT_LOADERS: dict[str, Callable[[SQLiteConnection], Iterator[CorpusUnit]
 }
 
 
-def load_corpus_units(corpus: str, *, db_path: Path = DEFAULT_DB_PATH) -> list[CorpusUnit]:
+def load_corpus_units(corpus: str, *, db_path: Path | None = None) -> list[CorpusUnit]:
     """Load all units for ``corpus``, applying the central chunking
     policy from ``wiki.chunking``.
 
@@ -965,7 +985,7 @@ def load_corpus_units(corpus: str, *, db_path: Path = DEFAULT_DB_PATH) -> list[C
     policy = policy_for(corpus)
     tokenizer = _get_tokenizer()
 
-    conn = _open_readonly(str(db_path))
+    conn = _open_readonly(str(_resolve_sources_db(db_path)))
     try:
         units: list[CorpusUnit] = []
         for raw_unit in loader(conn):
@@ -1095,7 +1115,7 @@ def plan_shard_groups(corpus: str, units: Sequence[CorpusUnit]) -> list[list[Cor
 def cold_encode_corpus(
     corpus: str,
     *,
-    db_path: Path = DEFAULT_DB_PATH,
+    db_path: Path | None = None,
     manifest_db: Path = DEFAULT_MANIFEST_DB,
     resume: bool = False,
     encoder=None,
