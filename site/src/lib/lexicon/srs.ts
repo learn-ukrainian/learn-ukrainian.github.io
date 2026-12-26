@@ -1238,11 +1238,12 @@ export function loadState(
   }
   if (activeState && activeStorage === resolved && activeState.raw === raw) {
     if (activeState.flags.storageWriteFailed) return activeState;
-    if (raw && activeReviewsRecorded) {
+    if (raw) {
       // Settings live under a separate key and can change independently.
       const { settings, corrupt } = loadSettings(resolved);
       activeState.settings = settings;
       activeState.flags.settingsCorrupt = corrupt;
+      if (!activeReviewsRecorded) maybeBackfillReviewEvents(activeState, resolved);
       return activeState;
     }
   }
@@ -1337,7 +1338,7 @@ function maybeBackfillReviewEvents(state: LoadedSrsState, storage: StorageLike):
     return;
   }
   try {
-    backfillReviewEventsFromSrsReviews(
+    const { added, skippedExisting } = backfillReviewEventsFromSrsReviews(
       state.reviews,
       storage,
       {
@@ -1346,7 +1347,8 @@ function maybeBackfillReviewEvents(state: LoadedSrsState, storage: StorageLike):
       },
       state.reviewAggregates,
     );
-    activeReviewsRecorded = true;
+    // An event log that is not readable yet accounts for none of them: check again on the next load.
+    activeReviewsRecorded = added + skippedExisting === state.reviews.length;
   } catch {
     // Event-log backfill is progressive enhancement; derived SRS already loaded.
   }
@@ -1364,8 +1366,6 @@ export function saveState(
   if (state.flags.corrupt || state.flags.migrationFailed) {
     return { ok: false, error: new Error('SRS storage is corrupt') };
   }
-  // A direct save may add reviews without events, and a refused one leaves changes nobody stored.
-  activeReviewsRecorded = false;
   const previousRaw = state.raw;
   let nextRaw: string;
   try {
@@ -1382,6 +1382,8 @@ export function saveState(
   state.raw = nextRaw;
   activeState = state;
   activeStorage = storage;
+  // Direct saves may introduce reviews without recording their events.
+  activeReviewsRecorded = false;
   state.flags.backupWritten = false;
 
   try {
@@ -1565,6 +1567,7 @@ export function rateCard(
   const reviewDate = rawDate instanceof Date ? rawDate : new Date(rawDate ?? Date.now());
   // Check for a newer snapshot from another tab before mutating or saving it.
   const state = loadState(currentStorage());
+  const earlierRecorded = activeReviewsRecorded || state.reviews.length === 0;
   const scheduler = fsrs(state.settings.params);
   const parsed = lemmaId.includes('::') ? parseCardKey(lemmaId) : null;
   const effectiveLemmaId = parsed && !parsed.quarantined ? parsed.lemmaId : lemmaId;
@@ -1600,7 +1603,7 @@ export function rateCard(
       },
       storage,
     );
-    activeReviewsRecorded = event !== null;
+    activeReviewsRecorded = earlierRecorded && event !== null;
   } catch {
     // Event log is progressive enhancement; derived SRS state already persisted.
   }
@@ -1629,6 +1632,8 @@ export function restoreSrsFromReviewEventExport(
   );
   const { updated } = mergeFoldedCardsIntoSrs(state.cards, folded);
   const saved = saveState(state, storage, receivedAt);
+  // Read storage again rather than let the next answer save cards that were refused here.
+  if (!saved.ok && !state.flags.storageWriteFailed) activeState = null;
   return { ...imported, updated, persisted: saved.ok };
 }
 
