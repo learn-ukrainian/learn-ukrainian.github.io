@@ -279,6 +279,14 @@ const isActive = (href: string) => {
       }
       @media (max-width: 820px) {
         .lu-search-link { display: none; }
+        .lu-header :is(.lu-theme-toggle, .lu-locale-toggle, .lu-mobile-menu summary) { min-height: 44px; }
+        /* Beside the buttons the name takes two lines instead of losing its second word. */
+        .lu-header .lu-logo {
+          gap: 8px;
+          font-size: min(1rem, 4.5vw);
+          line-height: 1.15;
+          white-space: normal;
+        }
       }
       .lu-search-link-label {
         position: absolute;
