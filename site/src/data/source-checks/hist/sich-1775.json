@@ -490,6 +490,42 @@
       "text": "aecec8d6",
       "ids": "45bbd7c1 abe93b55",
       "faults": []
+    },
+    {
+      "page": "hist/sich-1775",
+      "date": "2026-12-26",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 76,
+      "of": 713,
+      "text": "aecec8d6",
+      "ids": "3dec7ac9 4c510bad 7506a045 bb220b43 a0c207a2 ad6a30e6 1f2730ac 5b816510 f7243ff8 8c958b2b d03e29f5 34f14386 7264b5bf dc44453b 38fa7561 258aec15 8f649c10 bcece3dd 02b7c254 3beecf14 f836f4a6 6e5d3c3e 6bb2c744 556efa8f c8aa9cac 9ab5966a f9c81454 d087a2de 2e5a2db4 13bb6e96 814d6a1b 4e270aa5 c6a23775 651eafd2 6c3b60ce 7e6a4713 70486d14 f7bb9229 fddb6ac8 2ecc90dd 9de996c9 4fce82ce a16cb17b eb1381c6 0551d04c 5fa97082 de117a52 c2c14a7e 4f32ac01 56d7e3e6 92b5a3bb 3ea8d997 e6bf491b 002d3a47 006f2ff2 c27b4bc1 321e5542 5063895b b256e47a e7bbf035 07666bc8 a4ac2384 44466db0 f6859f84 7f92f9c6 a2d74529 f674119a 2e90a5c6 6669eea4 5131b2b7 45bbd7c1 abe93b55 b0afbe04 eabb0465 dc10234c 86f322ad",
+      "faults": [
+        {
+          "words": "5be7ce70",
+          "kind": "reference",
+          "said": "Петро Калнишевський — кошовий отаман, якого козаки обрали очолювати Січ.",
+          "why": "Жодна зі сторінок, наведених у примітці до цього блоку («Петро Калнишевський та його доба», с. 397, 402, 403, 406; Голобуцький, с. 529), не повідомляє про обрання П. Калнишевського козаками — на с. 397, 402 і 406 він лише згаданий як кошовий отаман. Про обрання йдеться у Сегеди на с. 70, якого в примітці до цього блоку не зазначено.",
+          "settled": "kept: виправлено: примітка 4 тепер називає Сегеду, с. 70, де сказано про обрання"
+        },
+        {
+          "words": "3536044d",
+          "kind": "reference",
+          "said": "3 серпня, через два місяці після оточення Січі, вийшов маніфест Катерини II про її знищення.",
+          "why": "У примітці вказано Полонську-Василенко, т. 2, с. 138 (#page=139), але дата 3 серпня і вказівка «через два місяці після зруйнування Січі» (після оточення 4 червня) містяться на попередній с. 137 (#page=138), а на с. 138 іде лише розбір змісту маніфесту.",
+          "settled": "kept: виправлено: примітка 36 тепер веде на с. 137–138, де стоять дата і слова «через два місяці»"
+        },
+        {
+          "words": "96fd5a5b",
+          "kind": "stronger",
+          "said": "З Москви на заслання",
+          "why": "Жодне з наведених у примітці джерел не згадує, що П. Головатого й І. Глобу відправили на заслання саме з Москви: йдеться лише про їхнє заслання до Сибіру після ліквідації Січі.",
+          "settled": "kept: Полонська 1927, с. 167: старшину «відправлено до Москви, а потім заслано — Кальнишевського до Соловецького манастиря, суддю й писаря — до сибірських манастирів»"
+        }
+      ]
     }
   ],
   "sentences": {
@@ -500,13 +536,13 @@
     "period": "898c5255",
     "cover": "bb0d3dc2 321cd068 d452b67d ddca519a 653154ef 3241643d 0109ccdc",
     "nav": "1a28b8a8 b6ac9205 5b23d36e 96951c44 adab11ce 55551a45",
-    "sections 1": "674145a8 aaa0c902 0cac1892 00838d08 a64fea5d c577c39c de1fca0f fd790d1e 5f08522d 4f5ff949 f006182f f4239edb 58291759 7882e81c 1e89cf21 99197b3a e92dfafd bbc3da8e b2383619 44ee2721 8d89892b 8189b6c4 da9187d8 363829b3 3dec7ac9 4c510bad 7506a045 bb220b43 eeadf0fe a0c207a2 ad6a30e6 dc2ef584 1f2730ac 5b816510",
+    "sections 1": "674145a8 aaa0c902 0cac1892 00838d08 a64fea5d c577c39c de1fca0f fd790d1e 5f08522d 4f5ff949 f006182f f4239edb 58291759 7882e81c 1e89cf21 99197b3a e92dfafd bbc3da8e b2383619 44ee2721 8d89892b 8189b6c4 da9187d8 363829b3 3dec7ac9 4c510bad 7506a045 bb220b43 eeadf0fe a0c207a2 ad6a30e6 dc2ef584 1f2730ac",
     "sections 2": "f7243ff8 a792be58 4a571392 517ce4a5 0622dd52 18390194 5804f48b b4efaf16 7e476ba8 c758dc4f 82808dba d95b2115 d2044eb1 69dbfee9 aa73300e 6e32661a a2dc4ad4 e4b02ef1 051ddf37 4eb0a657 2ca8fdc4 2c1c1bf0 816816ca 66f262c5 3e92b300 024ef585 a67de318 c54280c1 f21b76f3 0a9ddfb4 0aadcd97 5a4d89e0 07e9161b 54818252 9875ebe3 213f8f82 8c958b2b 622e3e74 f013ede4 c2d0d83f 4cecaee8 d03e29f5 34f14386 7264b5bf dc44453b",
     "sections 3": "37fdbf37 9ebe9ba3 35684319 4ca7d635 e74b6855 71b643e4 17ace406 81355eba 9fe8776b 6f9e037c 0da4e8ee 91948942 e858cea3 412d1b70 2d20ded6 94cebc7b 399dddf2 b319ac92 f6b3af9e a6818b12 92371051 beef38ff 89606e1b 5e70ff06 089b9d97 7dc3a6af dc41165f aa83c375 5cbc558a 30004728 b8886cfd 92cc89e6 b85b6b23 34d418a5 d4a0af8c 2286300e 0857d600 2eab5743 e97afcbe be7d1955 1d6f1fc7 e71be7d5 4f204a26 ece63b45 ab808b41 21df15bd 8598d2f6",
     "sections 4": "f600e86e 937e4666 21de78fd a0a9a81e 8bf40e2a bd9e003f eed618a3 87e6b75a 45bba857 8f7da8a8 2f8ebded 1212ad06 7d518aaa 2ae37ac7 7247ed8c d5a02b38 27951a0b 1f3558d4 a79c0d87 9118463c eb45cdd6 8686a5f7 1f9f31e6 4a227eea baf2dc7e 702fa7c4 6d1d98fa 3929a42b 52717397 f0320ca6 b07615eb 7faf1aba",
     "sections 5": "1b9c20c5 a886ecee 2ee09c59 b930c458 acc149e2 c260c949 24eb55f8 02172dc1 073befea f05902d7 2447dc7a 318115e1 ab7ebf2d 3773cb8b 45ff9144 1a58184c 91239c30 7f7e1453 9625bd01 cfa64567 ffef19a7 c528e081 1a5515ed e48e68d8 6e760da6 91de3a9f e35e0e7f 3a4450b5 d39077fd a164d072 9fcf2b75 92613a66 bf153fd3 b222d5fe 4cd253e6 052187a7 cec6992c 5e4597c1 6c9ab7d9 9ff27409 1c550d4f 20d48dee adc70545 435b31d6 4b41e090 d681ead1 74892389 f02cb9b7 efd18d37 7720f9d3 c30e0f66 b14866ab a584e9b0",
     "sections 6": "95b8e8d9 bd7d5650 349f8417 c96c9862 b446615a 0273086d d95ff10a 94239aa8 ed89b3e2 8287c40c 234724b9 c02727ce c83d307d 28721d24 5f6aed87 3d701b9c 399ea95f",
-    "sections 7": "38fa7561 00fb71b5 4898fb31 5543f490 a100023a b0650fed b4237817 1aaa71a6 4dd51d23 174f05cf b2ba0582 c5c6906b 5f04e28c 4d234a9a 7f5ee31e 258aec15 5742f39f dd4b8580 8f649c10 bcece3dd 0485313f d0aef98a 02b7c254 3beecf14",
+    "sections 7": "38fa7561 00fb71b5 4898fb31 5543f490 a100023a b0650fed b4237817 1aaa71a6 4dd51d23 174f05cf b2ba0582 c5c6906b 5f04e28c 4d234a9a 7f5ee31e 258aec15 5742f39f dd4b8580 8f649c10 bcece3dd 0485313f d0aef98a 02b7c254",
     "sections 8": "f836f4a6 cef055dc 485afdea 063d9989 9240b23a f13b4d57 8dd2ddfc 5b91685c 7c1d53da 3798eb1e 90e7fdf6 ad5f3996 1abbda3d 0f21e677 c85e862a 6f04b564 f0022e1a b9b669ae b219b4d5 e47f3a0e 63f62c24 f385c9d5 3a1b54bb 40cea863 dda23ace 73d12a0b 8679ac89 21520839 4c946c71 4cf4a57a ce51fe67 e67ccf91 ccb436f8 c8ab3827 d6af4281 4825e7ca 65ed8414 dcaa4809 1b9ca949 e03d597f 55eef342 ce4408c2 c5203b37 6e5d3c3e 6bb2c744 556efa8f 4a7c5a01 7735f963 c8aa9cac 9ab5966a f9c81454 09bffbed c65fba13 f43491e4 a3822b69 1517a133 40ccdd18 0fbb0a9a 05cc0540 1d5e0ad5 648f409f 415a544d 60762af1 f58ecedf 5348f2de 1baf44f4 bc470083 19c392ac 12caf1ed 0a06bf96",
     "sections 9": "d087a2de b7398b91 756ff349 8561859d 840098ad a98c9cd4 1c70b5c6 fae44b96 d5e37ac5 ffe3ae9b bc2069f0 61b47933 96300087 02ce2e71 4e5af2b1 930faad2 a2c9638c bf49dc88 8f7cb2f4 388f764b da7047d2 3c74a5c1 2be7b24f 2e5a2db4 13bb6e96 814d6a1b 6f2fb3ee 117e1c65 5d85e2b5 7ad12020 4e270aa5 6853a35b 06c22837 d2aeef39 1e602fc3 43fb56d4 cef1719d 8a6754df ffb534a6 3ec0f811 c1113c2b",
     "sections 10": "c6a23775 e53425c1 ba1f7234 0729ff03 3538548c fce14a40 527a0356 09a5203d 6d8c8b4c f7213942 a344eb2b 6b79972c e9525be7 cc7ac868 a8c6892b 651eafd2 a35504f9 6c3b60ce 7e6a4713 70486d14 f7bb9229 fddb6ac8 5537c7af e82d22cd 2ecc90dd 9de996c9 4fce82ce a16cb17b d498ee18 eb1381c6 b5545137 809842bd febf6d72 75378b54 aceb3dbc 45729a7a d0c4c223 e821059b 2782f11b b1dd1171 e7f4a3b4 f190a7ff 32582b2e d5b84d3e 90255ca1 0551d04c e377c896 5fa97082 de117a52 4e81e558 c2c14a7e 4f32ac01 56d7e3e6 92b5a3bb b3ab62c2 3ea8d997 6296e358 afe38d15 d96ebd24 a1db0481 05f49049",

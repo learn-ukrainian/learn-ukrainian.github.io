@@ -1031,6 +1031,20 @@
       "text": "58e0529a",
       "ids": "fbfa2f07",
       "faults": []
+    },
+    {
+      "page": "hist/rusalka-dnistrova-1837",
+      "date": "2026-12-26",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 61,
+      "of": 617,
+      "text": "58e0529a",
+      "ids": "347fe116 ee72cc27 1ce6d15e f31df261 0c65e2fb c4870510 6bf2fc19 b1af24cc fbfa2f07 83f980ce 2d6cdfb4 0866a959 587feb3b 4adb6c93 542af0f9 bcaa8ae6 7923c19e 815376fa 86f2e16d 2b6b7629 8f7608cc 54a748ca f1257ee5 092f371c ae044098 ba8bb2c6 3c014390 2300216a f4d41b10 5f9fe071 c94456b1 4cc2bab2 128bf022 99d1168d 2ecebc65 bb5ec534 7083dc26 a186aaec 7d12b6e4 860a785b 479e55e0 a259ede9 237648df 2c0d0267 c13082d5 09113dd5 7075cd32 b02b384c 06df34e3 36071838 e6701ea8 247f075c 5dfc6153 9c0eb7bb 9e49705c c51dcfab 4a124c98 bd99d2b6 bcd435dd d4769acc 3c57c236",
+      "faults": []
     }
   ],
   "sentences": {

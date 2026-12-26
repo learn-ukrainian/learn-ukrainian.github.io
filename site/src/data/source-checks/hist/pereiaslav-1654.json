@@ -609,13 +609,15 @@
           "words": "d727cfd2",
           "kind": "reference",
           "said": "Енциклопедія історії України: «Богданович-Зарудний Самійло» ⟨https://www.history.org.ua/?termin=Bogdanovych_Z⟩, «Тетеря Павло» ⟨https://www.history.org.ua/?t…",
-          "why": "У Енциклопедії історії України стаття має заголовок «Тетеря Павло Іванович», а не «Тетеря Павло» (пропущено по батькові)."
+          "why": "У Енциклопедії історії України стаття має заголовок «Тетеря Павло Іванович», а не «Тетеря Павло» (пропущено по батькові).",
+          "settled": "corrected"
         },
         {
           "words": "2f83bc0c",
           "kind": "stronger",
           "said": "У 1659 році молодому Юрієві Хмельницькому показали нібито справжні «Богданові статті».",
-          "why": "Жодне з названих у примітці джерел (ЕІУ «Березневі статті 1654 р.», Мицик с. 93–94, Яковлів с. 76, 83) не називає Юрія Хмельницького «молодим» і не згадує його віку."
+          "why": "Жодне з названих у примітці джерел (ЕІУ «Березневі статті 1654 р.», Мицик с. 93–94, Яковлів с. 76, 83) не називає Юрія Хмельницького «молодим» і не згадує його віку.",
+          "settled": "corrected"
         },
         {
           "words": "688b0c8f",
@@ -635,7 +637,8 @@
           "words": "647198f6",
           "kind": "stronger",
           "said": "воєвода: начальник війська. У Московській державі також правитель міста, а в Речі Посполитій — голова воєводства. ВТС ⟨https://slovnyk.me/dict/vts/%D0%B2%D0%…",
-          "why": "ВТС не згадує ні Московської держави (пише «У давній Русі та інших слов'янських державах ... правитель міста, округу в 16-18 ст.»), ні Речі Посполитої (пише «У Польщі – голова воєводства»)."
+          "why": "ВТС не згадує ні Московської держави (пише «У давній Русі та інших слов'янських державах ... правитель міста, округу в 16-18 ст.»), ні Речі Посполитої (пише «У Польщі – голова воєводства»).",
+          "settled": "corrected"
         }
       ]
     }
@@ -658,14 +661,14 @@
     "sections 8": "4cc8d11a 69a096d0 b96789d1 24aee3ff a70c3377 e114a411 7fcb9a26 d40da13e b720f1a0 2203e93f 1dae07d1 30789637 4fd24b8f 935125b9 8ddef39a 834f3c08 e4601876 0d6f6e09 0f1763fd 77cbe075 e607dfd5 41f95206 2d508f8d a42615b1 c80422f9 86df946d 5a0d8d54 30e8e80a e8788305 5b0373ac 776c7cc2 05391d28 2c16ff5d b0f855d3 aa59551e 969e79a7 c3f37d75 d0d1fba1 67a167be ddc218a2 cc1fe61d 82fa5e14 7f0e54f8 f8384c22 9a65c5ef 65918b97 1eccef80 7d5cf2bc 15dd1f40 7911d0b1 e97c0e24 c58b46b2 e4ffb200 6dc5f57b e209e5ed",
     "sections 9": "81b993fe a1318a46 14cd39b7 934e8f9b 65715b28 af4a4701 459a3d93 ee389a82 dc2a679a 67e3f585 1b0a60bd 177ce934 8218cc28 d7697caa 4e0c1ee9 91ed411c 548d11ea 6b8bb2d5 5148b934 0ca13616 b9feb01b aa813b7a 8a38eaa1 7e7beba7 5259e318 3bcdbdf7 1b92d105 4ff932dc 7a04d5fb 34a10ceb be8cac37 fe0a254a 7b35cfac 3a0f1892 cb7f5bbb",
     "sections 10": "8a860435 15868a81 1d12a057 5335bc7a 4432292f 558da100 e4176e67 158f9266 7b8de244 3e100eff dd46dd04 db956239 7b8e80e6 31341791 4ee048a5 cb529eba 9f2726f9 98f2876d e6d097fb",
-    "sections 11": "49ac8cd3 327f5f1e 3f900299 4ca3b3ea 041bb5e9 460a5f11 cc72258f b722288c 3b6af65f 5cb3607c 2659c7d5 041e4319 4f92c9f3 3580a5fe e3a2acc0 686ecc65 6b923c3f 2e0ae57c 687f93a1 6999af7f 3ad45a99 cf607f40 f0c593af d5ef9887 1b8c6660 29904464 00586e6f b94c47d6 d19ac11f a31c0adc",
+    "sections 11": "327f5f1e 3f900299 4ca3b3ea 041bb5e9 460a5f11 cc72258f b722288c 3b6af65f 5cb3607c 2659c7d5 041e4319 4f92c9f3 3580a5fe e3a2acc0 686ecc65 6b923c3f 2e0ae57c 687f93a1 6999af7f 3ad45a99 cf607f40 f0c593af 29904464 00586e6f",
     "sections 12": "1f6f8123 dc077043 114ef126 a73403ae bf6e713f ff78d2cf 7b86f5c8 65aacbd1 35eeac88 c118d74e d9ebb5a6 8adb5710 633e3545 e1fdc363 21fbdbbb",
     "sections 13": "492aa2f6 7605ddab 88cde773 8ed4883a bdf1ab20 9a561510 04f965fd 5bf30e51 be349da5 06ad00d8 944443ba d94fe8f5 3af7b5c1 6a076c40 c77bb6a2 b715e88a 3ad2fcd7 a3dd5023 d17e27ae eb9f4bab 9fb41e62 8b697b8f 54ad5758 8bfb0880 9cc48965 392282ca 75d5b7f4 c898ebf8 caba5182 88bf4b7d bf8afe85 9f97f991 ce4ab660 6ba3f99f b9742430 12cc57ad 2508c4c9 2797f5dc ceeaf71f bd33311b fec40fc7 0df2dcf1 f158bfc5 bea860ea d11732fe 2842d22c",
     "sections 14": "4cb8f774 766cbce8 0f561885 66ec9f39 180d1195 afd5bb3e 566bd472 14b57fa6 4b386a95 55c80164 1eea87f1 4573f17f 153b7bca f98325bf a4158cd7 1efec3f7 29e14915 08a70997 110d9050 897a772f 0a8e7c91 0056a383 ed0877f2 5014939c 57b847cb 768b798c 1924fcca 3680d074 d31291ce cd91e678 746e186c e68cc477 be36616f b96d9db7 5d77428c aefb1f97 54b2df5d 2abf611f 4eb331d1 69a7adc3 a9d2dc9e d6642fa6 f6965dab 6548fefd 2fb5679a d3976998 2dc09013",
     "sections 15": "d8992421 a826f1db ffa06888 29f1f813 931649bc b03ecfbe 924f743c 396b9834 49853dcb 91d37c29 4bb36568 7cee988e 7b748847 b8ded41e 2e93b173 23144d94 95a244df 91d37c29 2b0296bb 6767dae2 b17c4925 0d32cead 99548c82 af9bc91b f55be04d 91d37c29 67445b0d f9230bc9 ca516afa db39fd6a cfc27bf3 988b68b8 d1231185 91d37c29 4f89ee8d cac0db40 64dcd2b6",
     "sections 16": "c3080632 0b153b85 f4f50b30 386d193f a9d28189 67649885 337877b1 1f3f8ee2 3a2dc8e9 a2537570 c04222d0 a7731757 5fe3ddcd d1683630 b5df6279 0725db35 690e17b8 db38ef4b",
     "sections 17": "e36256f2 6c5dd3cd 0d8f4a4b 8f61480a 6c0e9ed9 8ba24b3b de701592 b7e0c510 c0b13a8b b1e1b249 89261a81 b57c78ed 6e073013 d7826741 7b8d7a60 ff6b9afc 83482468 bb382490 93274af6 31d05085 d4d00eee caf25c4d 021fc03e fca46198 fbe506e9 5faa4ccc",
-    "sections 18": "e1009221 27437f38 a47fed73 dae626ec 87c785de 3cf6ecc3 07d05873 5afaf182 f4bf491a 4ef7bf72 973a2970 7c996170 9a203737 2e172d22 4e3a1a85 f52ecbe6 3af344bf 70cd9369 3cc0ad6f 4294331d 8205e2c7 b0668b56 449d7ff3 d52ad8a5 1d1001ee 2a6610ee c8d07093 91dfdd58 17297883 ef6a9dfb aa8bb26b",
+    "sections 18": "27437f38 a47fed73 dae626ec 87c785de 3cf6ecc3 07d05873 5afaf182 f4bf491a 4ef7bf72 973a2970 7c996170 9a203737 2e172d22 4e3a1a85 f52ecbe6 3af344bf 70cd9369 3cc0ad6f 4294331d 8205e2c7 b0668b56 449d7ff3 d52ad8a5 2a6610ee c8d07093 91dfdd58 17297883 ef6a9dfb aa8bb26b",
     "sections 19": "b2a7792b ce2021f2 a8daecef 5b7068e3 064e1692 a1c0d9b7 f0eea06b ad3b22ec eb656aad d88100b7 1daf7bae 0421b63a 425b3e2e bc324738 973178b6 6be71003 18c3f27b",
     "whats_new": "a58eabc3 d76a7834 7f461b20 4fa767bc 80dd2e83 7bb7fa8b"
   }
