@@ -1,14 +1,19 @@
-"""Verbs whose present is wrong in ULIF (``verb_overrides``). The trie has the same wrong marks, so it stands in
-for ULIF here; VESUM is given with each case."""
+"""Verbs whose present is wrong in ULIF (``verb_overrides``), accusative-singular noun exceptions, and sentence-level
+stress checks (#13883). The trie has the same wrong verb marks, so it stands in for ULIF for verb tests; noun and
+sentence tests use the captured read-only ULIF/VESUM snapshot in ``tests/fixtures/stress/sentence-stress.json``."""
 
 from __future__ import annotations
 
+import json
+import sqlite3
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
 from scripts.lexicon import teacher_deck_shard
 from scripts.verification import stress, ulif_stress
+from scripts.wiki import sources_db
 
 
 def _analysis(row: str) -> dict[str, str]:
@@ -136,3 +141,230 @@ def test_every_entry_corrects_its_own_form() -> None:
         ):
             idle.append(lemma)
     assert not idle
+
+
+def test_mapped_table_answers_as_a_copied_one() -> None:
+    """Defect: the mapped table reads other stress marks than the file holds."""
+    import marisa_trie
+
+    copied = marisa_trie.BytesTrie()
+    copied.load(str(stress._trie_path()))
+    mapped = stress._load_trie()
+    assert len(mapped) == len(copied)
+    # Every word in «зам», words with several stresses and with one, and an unknown word.
+    words = [*copied.keys("зам"), "мука", "воно", "розбір", "нісенітнийко"]
+    assert len(words) > 100
+    assert [stress._trie_value(mapped, word) for word in words] == [stress._trie_value(copied, word) for word in words]
+    assert stress._trie_value(mapped, "замок") and stress._trie_value(mapped, "нісенітнийко") is None
+
+
+@pytest.mark.skipif(not Path("/proc/self/maps").exists(), reason="needs the Linux list of mapped files")
+def test_table_is_mapped_not_copied() -> None:
+    """Defect: every sources server holds its own 12 MB copy of the stress table."""
+    stress._load_trie()
+    assert str(stress._trie_path()) in Path("/proc/self/maps").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("damage", ["missing", "empty", "foreign", "cut"])
+def test_unusable_table_is_an_error_not_a_miss(damage: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect: a missing or damaged table passes for one that knows no word."""
+    path = tmp_path / "stress.trie"
+    whole = stress._trie_path().read_bytes()
+    content = {"empty": b"", "foreign": b"x" * 5000, "cut": whole[:-100]}.get(damage)
+    if content is not None:
+        path.write_bytes(content)
+    monkeypatch.setattr(stress, "_trie_path", lambda: path)
+    with pytest.raises(FileNotFoundError if damage == "missing" else RuntimeError):
+        stress._load_trie()
+
+
+@pytest.fixture
+def sentence_stress_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """Read-only SQLite ULIF/orthography/VESUM snapshot for noun-exception and sentence-stress tests."""
+    capture = json.loads((Path(__file__).parent / "fixtures/stress/sentence-stress.json").read_text(encoding="utf-8"))
+    path = tmp_path / "sentence-stress.sqlite"
+    with sqlite3.connect(path) as conn:
+        for table, rows in (
+            ("ulif_forms_build", [capture["build"]]),
+            ("ulif_dictua_entries", capture["entries"]),
+            ("ulif_forms", capture["forms"]),
+            ("slovnyk_me_entries", capture["orthography"]),
+        ):
+            columns = list(rows[0])
+            conn.execute(f"CREATE TABLE {table} ({','.join(columns)})")
+            conn.executemany(
+                f"INSERT INTO {table} VALUES ({','.join('?' for _ in columns)})",
+                [[row[column] for column in columns] for row in rows],
+            )
+    conn = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, check_same_thread=False)
+    conn.row_factory = sqlite3.Row
+    monkeypatch.setenv("LU_SOURCES_DB", str(path))
+    monkeypatch.setattr(
+        stress,
+        "_vesum_lookup",
+        lambda form: [dict(row) for row in capture["vesum"].get(form.lower(), [])],
+    )
+    try:
+        with sources_db.using_connection(conn):
+            yield conn
+    finally:
+        conn.close()
+
+
+def test_voda_accusative_override_replaces_wrong_ulif_form_without_mutating_db(sentence_stress_db) -> None:
+    """Defect: verify_stress repeats ULIF's wrong accusative singular 'воду́' instead of sourced 'во́ду' (#13883)."""
+    ok_res = stress.verify_stress("во́ду")
+    assert ok_res["status"] == "ok"
+    assert ok_res["stress_source"] == "override"
+    (match,) = ok_res["matches"]
+    assert match["stressed_form"] == "во́ду"
+    assert match["input_mismatch"] is False
+    assert any(src.get("corrects") == "ULIF" for src in match["evidence"])
+    assert stress.spoken_stressed_form(match) == "во́ду"
+
+    wrong_res = stress.verify_stress("воду́")
+    assert wrong_res["matches"][0]["input_mismatch"] is True
+    assert "ULIF has another stress" in stress.stress_call_summary(wrong_res)
+
+    # Underlying ULIF row stays untouched (not silently edited).
+    raw = sentence_stress_db.execute(
+        "SELECT form_stressed FROM ulif_forms WHERE entry_key = 'вода#1' AND form_unstressed = 'воду'"
+    ).fetchone()
+    assert raw["form_stressed"] == "воду́"
+
+
+@pytest.mark.parametrize(
+    ("bare", "first", "second"),
+    [
+        ("весну", "ве́сну", "весну́"),
+        ("зиму", "зи́му", "зиму́"),
+    ],
+)
+def test_dual_authority_accusative_nouns_accept_both_stresses(
+    sentence_stress_db, bare: str, first: str, second: str
+) -> None:
+    """Defect: accusative singular nouns with two attested Ukrainian stresses reject one valid authority (#13883)."""
+    res = stress.verify_stress(bare)
+    assert res["status"] == "ok"
+    assert res["stress_source"] == "override"
+    (match,) = res["matches"]
+    assert match["dual_stress"] is True
+    assert set(match["variants"]) == {first, second}
+    assert stress.spoken_stressed_form(match) is None
+    assert stress.verify_stress(first)["matches"][0]["input_mismatch"] is False
+    assert stress.verify_stress(second)["matches"][0]["input_mismatch"] is False
+
+
+def test_tsinu_keeps_single_general_accusative_stress_from_ulif(sentence_stress_db) -> None:
+    """Defect: fixed-idiom 'ці́ну' widens general accusative 'ціну́' to dual stress and drops its spoken form (F1)."""
+    res = stress.verify_stress("ціну́")
+    assert res["status"] == "ok"
+    assert res["stress_source"] == "ulif"
+    (match,) = res["matches"]
+    assert match["stressed_form"] == "ціну́"
+    assert match["input_mismatch"] is False
+    assert stress.spoken_stressed_form(match) == "ціну́"
+    assert stress.verify_stress("ці́ну")["matches"][0]["input_mismatch"] is True
+
+
+@pytest.mark.parametrize(
+    ("sentence", "wrong_word", "expected"),
+    [
+        ("У мене́ є брат.", "мене́", ["ме́не"]),
+        ("Приї́дь до мене́ за́втра.", "мене́", ["ме́не"]),
+        ("А у тебе́ є сестра́?", "тебе́", ["те́бе"]),
+        ("Він подиви́вся на себе́.", "себе́", ["се́бе"]),
+        ("Він пройшо́в повз мене́.", "мене́", ["ме́не"]),
+        ("У Тебе́ є кни́га?", "Тебе́", ["Те́бе"]),
+        ("У ме́не́ є кіт.", "ме́не́", ["ме́не"]),
+    ],
+)
+def test_sentence_stress_flags_wrong_pronoun_stress_after_preposition(
+    sentence: str, wrong_word: str, expected: list[str]
+) -> None:
+    """Defect: pronoun stress that fails to shift after a preposition (у тебе́, у мене́, до мене́) slips past."""
+    findings = stress.check_sentence_stress(sentence)
+    assert len(findings) == 1
+    assert findings[0]["rule"] == "pronoun_after_preposition"
+    assert findings[0]["word"] == wrong_word
+    assert findings[0]["expected"] == expected
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "У ме́не є брат.",
+        "Приї́дь до ме́не за́втра.",
+        "А у те́бе є сестра́?",
+        "А в те́бе є кни́га?",
+        "Він подиви́вся на се́бе.",
+        "Мене́ зва́ти Оле́на.",
+        "Я ба́чу тебе́.",
+        "У тебе є сестра?",
+        "О, тебе́ вже кли́чуть.",
+        "Це ко́ло мене́ ціка́вить.",
+        "Голова́ ра́ди мене́ запроси́в.",
+        "Ця по́за мене́ диву́є.",
+    ],
+)
+def test_sentence_stress_accepts_valid_pronoun_sentences(sentence: str) -> None:
+    """Defect: valid pronoun stress with or without a preposition raises a false alarm."""
+    assert stress.check_sentence_stress(sentence) == []
+
+
+@pytest.mark.parametrize(
+    ("sentence", "wrong_word", "expected"),
+    [
+        ("У ме́не два брати́.", "брати́", ["бра́ти"]),
+        ("У ме́не три брати́.", "брати́", ["бра́ти"]),
+        ("У ме́не чоти́ри брати́.", "брати́", ["бра́ти"]),
+        ("У ме́не два ста́рші брати́.", "брати́", ["бра́ти"]),
+        ("У ме́не два-три брати́.", "брати́", ["бра́ти"]),
+        ("У ме́не дві се́стри.", "се́стри", ["сестри́"]),
+        ("У кімна́ті два ві́кна.", "ві́кна", ["вікна́"]),
+        ("Скажи́ два слова́.", "слова́", ["сло́ва"]),
+        ("У цьо́му сло́ві два склади́.", "склади́", ["скла́ди"]),
+    ],
+)
+def test_sentence_stress_flags_wrong_noun_stress_after_numeral(
+    sentence_stress_db, sentence: str, wrong_word: str, expected: list[str]
+) -> None:
+    """Defect: noun stress that fails to shift after два/дві/три/чотири (два брати́, дві се́стри) slips past."""
+    findings = stress.check_sentence_stress(sentence)
+    assert len(findings) == 1
+    assert findings[0]["rule"] == "noun_after_numeral"
+    assert findings[0]["word"] == wrong_word
+    assert findings[0]["expected"] == expected
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "У ме́не два бра́ти.",
+        "У ме́не три бра́ти.",
+        "У ме́не чоти́ри бра́ти.",
+        "У ме́не два мої́ бра́ти.",
+        "У ме́не дві сестри́.",
+        "У кімна́ті два вікна́.",
+        "Скажи́ два сло́ва.",
+        "У цьо́му сло́ві два скла́ди.",
+        "У ме́не два ко́льори.",
+        "У ме́не два кольори́.",
+        "У ме́не два брати.",
+        "Їх було́ два: брати́ пішли́.",
+        "У ме́не дві ді́ти.",
+        "У не́ї два імена́.",
+    ],
+)
+def test_sentence_stress_accepts_valid_numeral_sentences(sentence_stress_db, sentence: str) -> None:
+    """Defect: valid noun stress after два/дві/три/чотири, punctuation boundary, or suppletive plural false-alarms."""
+    assert stress.check_sentence_stress(sentence) == []
+
+
+def test_sentence_stress_without_sources_db_still_checks_pronouns_and_does_not_crash() -> None:
+    """Defect: missing Sources DB crashes check_sentence_stress instead of checking pronouns and failing closed."""
+    assert stress.check_sentence_stress("У ме́не два брати́.") == []
+    findings = stress.check_sentence_stress("У тебе́ два брати́.")
+    assert len(findings) == 1
+    assert findings[0]["rule"] == "pronoun_after_preposition"
+    assert findings[0]["expected"] == ["те́бе"]

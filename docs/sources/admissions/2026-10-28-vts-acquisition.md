@@ -226,3 +226,130 @@ identical. Each of the 192,502 staging-located ВТС rows in the active generat
 shares its store key with a row these three files produce, so the import either
 updates it or finds it already correct, and none keeps a wrong position. The corrected
 rows reach readers only in a new Sources generation, published separately.
+
+### Published generation and 50-word source proof (#13923)
+
+A read-only audit on 2026-12-25 (UTC), opening the active store through
+`lu_machinery.storage.topology.resolve_store` and
+`lu_machinery.lib.readonly_sqlite.open_readonly` without writing to any
+database, verified that the published generation holds the corrected harvest.
+
+| Field | Value |
+| --- | --- |
+| Selected generation | `sources.20261219T173955Z-db66648454b9.db` |
+| Receipt | `sources.20261219T173955Z-db66648454b9.db.receipt.json` (`sources-generation.receipt.v1`, `state: published`, `mode: publish`, `published_at: 2026-12-19T17:39:55Z`, `previous: sources.20261219T154133Z-2d38c12febb2.db`) |
+| SHA-256 (verified by `verify_selection_hash` at `2026-12-25T23:46:41Z`) | `db66648454b915b0f10c72ac9b3e131598e27855661feda89a120a91e1f1bffc` |
+| File size | `7,899,013,120` bytes |
+| Staging-imported ВТС rows (`slovnyk-staging-ingest/1`) | `202,110` (`132,778` in positions `0–132,891`; `69,332` in `132,892–202,269`) |
+| Distinct frozen positions (`staging:vts#position=%`) | `202,110` (span `0–202,269`; `160` rejected positions absent, reconciling `202,110 + 160 = 202,270`) |
+| Shared positions | `0` |
+| Legacy cache ВТС rows (`slovnyk-cache-ingest/2`) | `9` pre-existing combining-form rows (`авто...`, `агро...`, `аеро...`, `анти...`, `архі...`, `астро...`, `аудіо...`, `ауто...`, `екс-...`, manifest positions `152–46,128`, untouched because staging rejects `prefix_entry` and never deletes existing rows; `5` of the `9` hold bounded 200-character text whose `content_sha256` does not match `text` and are excluded by the full-article SHA-256 gate) |
+| Total `dictionary_slug = 'vts'` rows | `202,119` (`202,110` staging + `9` legacy cache) |
+| ВТС rows without text (`text IS NULL OR trim(text) = ''`) | `0` |
+| Staging rows with `content_sha256 != sha256(text)` | `0` |
+
+To verify the newly harvested range against the live source, a stratified random
+sample of **50** positions was drawn without replacement from the **69,378**
+frozen positions `132,892–202,269` (`69,332` mapped + `46` rejected: `35`
+`prefix_entry` and `11` `key_mismatch`) using Python `random.Random(13923)`:
+**45** mapped rows and **5** rejected positions. Each page was fetched once
+between `2026-12-25T23:46:57Z` and `2026-12-25T23:50:13Z` from
+`https://slovnyk.me/dict/vts/<quote(target, safe='')>` using the project's
+collector `User-Agent` (`DEFAULT_USER_AGENT` from `scripts/wiki/slovnyk_me.py`,
+imported by `scripts/ingest/slovnyk_me_ingest.py`), a 4-second quiet interval
+between requests, a 30-second timeout, `allow_redirects=False`, and at most one
+retry after a transient error. All **50/50** pages returned HTTP 200 on the
+first attempt (`0` unreadable, `0` replacements needed).
+
+Comparison against the stored database rows and the raw fetched article HTML:
+
+- **Harvest and import fidelity (45/45 mapped, 5/5 rejected):** every mapped
+  row matches the live page parsed by `_parse_slovnyk_entry` byte-for-byte on
+  headword, full entry text, `source_url`, `content_sha256`, and all Unicode
+  combining acute (`U+0301`) primary headword stress marks (`43/45` single-homonym
+  entries) as well as literal source ASCII backtick stress marks (`2/45`
+  multi-homonym entries: `провозитися`, `товчія`). Zero stray mid-word spaces
+  occurred. All 5 rejected positions are absent from `slovnyk_me_entries` (by
+  both `cache_path` and `source_url`) and `_staging_key` on the live parsed
+  headword reproduces each documented rejection reason (`3` `prefix_entry`, `2`
+  `key_mismatch`).
+- **Inline HTML stress marks (12/45 mapped differ from rendered HTML):** on 12
+  of the 45 mapped pages (and 2 of the 5 rejected pages), `slovnyk.me` marks
+  stress on secondary forms, inflectional endings, and phraseological
+  sub-entries with HTML `<u>vowel</u>` tags (24 tags across the 12 mapped
+  entries). `_SlovnykArticleParser` strips HTML tags with an empty-string join
+  (avoiding mid-word spaces, #6465) and therefore drops those 24 `<u>`-encoded
+  inline stress marks while keeping all primary headword stress intact.
+
+What these numbers mean for the whole (exact 95% confidence intervals):
+
+- **Harvest / text / headword / primary-stress mismatch rate** (`0/45` mapped):
+  point estimate **0.0%** (**0** rows), exact 95% Clopper–Pearson CI
+  **0.0%–7.9%**, or **0–5,457** of the 69,332 new mapped rows (hypergeometric
+  finite-population 95% upper bound: **5,455**; if uniform across all 202,110
+  mapped rows: **0–15,908**).
+- **Invalid-rejection rate** (`0/5` rejected): point estimate **0.0%** (**0**
+  positions), exact 95% hypergeometric CI **0–22** of the 46 rejected positions
+  in `132,892–202,269` (**0.0%–47.8%**; binomial Clopper–Pearson upper bound
+  **52.2%**, **25** positions).
+- **Dropped HTML `<u>` inline stress marks** (`12/45` mapped): point estimate
+  **26.7%** (**18,489** of the 69,332 new mapped rows), exact 95%
+  Clopper–Pearson CI **14.6%–41.9%**, or **10,125–29,082** of the 69,332 new
+  mapped rows (if uniform across all 202,110 mapped rows: point estimate
+  **53,896**, 95% CI **29,516–84,775**). Stress repair is an explicit non-goal
+  of #13923 (tracked under #8579), and ВТС is used in this project only for
+  meaning gaps where ULIF, ВЕСУМ, and СУМ-20 have nothing—never as a stress
+  authority.
+
+| Position | Stratum | Headword | Result | What differs |
+| ---: | --- | --- | --- | --- |
+| 135,004 | mapped | призбирувач | Equal | — |
+| 135,175 | mapped | прикінчувати | Different | Headword, full text, and `U+0301` primary stress equal; drops 3 HTML `<u>` inline stress marks: `прикінч<u>и</u>ти`, `-ч<u>у</u>`, `-ч<u>и</u>ш` |
+| 136,076 | mapped | приписатися | Equal | — |
+| 138,036 | mapped | провозитися | Different | Headword, full text, and source literal backtick primary stress (``пров`озитися``, ``провоз`итися``) equal; drops 2 HTML `<u>` inline stress marks: `-ож<u>у</u>ся`, `-<u>о</u>зишся` |
+| 138,593 | mapped | продряпуватися | Different | Headword, full text, and `U+0301` primary stress equal; drops 1 HTML `<u>` inline stress mark: `продр<u>я</u>патися` |
+| 139,252 | mapped | пром'ятий | Equal | — |
+| 143,001 | mapped | північноєвропейський | Equal | — |
+| 146,597 | mapped | пірофітовий | Different | Headword, full text, and `U+0301` primary stress equal; drops 2 HTML `<u>` inline stress marks: `Піроф<u>і</u>тові`, `в<u>о</u>дорості` |
+| 148,463 | mapped | ратифікація | Equal | — |
+| 151,230 | mapped | розвора | Equal | — |
+| 151,810 | mapped | роздимати | Equal | — |
+| 153,748 | mapped | розпочати | Equal | — |
+| 157,689 | mapped | сальпінгостоматопластика | Equal | — |
+| 159,786 | mapped | сек'юриті | Equal | — |
+| 161,429 | mapped | синусфлебіт | Equal | — |
+| 163,011 | mapped | скореговано | Equal | — |
+| 164,065 | mapped | словенці | Different | Headword, full text, and `U+0301` primary stress equal; drops 2 HTML `<u>` inline stress marks: `слов<u>е</u>нець`, `слов<u>е</u>нка` |
+| 165,848 | mapped | спайка | Equal | — |
+| 167,883 | mapped | спірит | Equal | — |
+| 168,238 | rejected | `сто[/'][']їще` | Equal (rejected) | Absent from store; live headword confirms `key_mismatch` (target `сто[-_][_]їще`) |
+| 169,126 | rejected | `стерео...` | Equal (rejected) | Absent from store; live headword confirms `prefix_entry` (target `стерео_2a9`) |
+| 170,122 | mapped | страхопуд | Equal | — |
+| 171,432 | mapped | суничник | Equal | — |
+| 174,737 | mapped | текстиль | Equal | — |
+| 174,903 | mapped | телекомплекс | Equal | — |
+| 176,791 | mapped | товчія | Different | Headword, full text, and source literal backtick primary stress (``товч`ія``, ``товчі`я``) equal; drops 1 HTML `<u>` inline stress mark: `-<u>ї</u>` |
+| 178,961 | mapped | трихомоноз | Equal | — |
+| 180,727 | mapped | увіз | Different | Headword, full text, and `U+0301` primary stress equal; drops 1 HTML `<u>` inline stress mark: `ув<u>о</u>зу` |
+| 180,749 | mapped | увічнення | Different | Headword, full text, and `U+0301` primary stress equal; drops 1 HTML `<u>` inline stress mark: `(вв<u>і</u>чнення)` |
+| 181,660 | mapped | уклінно | Different | Headword, full text, and `U+0301` primary stress equal; drops 4 HTML `<u>` inline stress marks: `Укл<u>і</u>нно`, `прош<u>у</u>`, `Укл<u>і</u>нно`, `д<u>я</u>кую` |
+| 181,756 | mapped | укрупнювання | Equal | — |
+| 185,863 | rejected | `флу[/'][']ер` | Equal (rejected) | Absent from store; live headword confirms `key_mismatch` (target `флу[-_][_]ер`) |
+| 186,276 | rejected | `фоно...` | Equal (rejected) | Absent from store; live headword confirms `prefix_entry` (target `фоно`) |
+| 188,406 | mapped | халабудистість | Equal | — |
+| 189,031 | mapped | хилитися | Different | Headword, full text, and `U+0301` primary stress equal; drops 1 HTML `<u>` inline stress mark: `-л<u>ю</u>ся` |
+| 189,557 | mapped | хмародер | Equal | — |
+| 189,861 | mapped | холінолітичний | Equal | — |
+| 189,919 | mapped | хонінгувати | Different | Headword, full text, and `U+0301` primary stress equal; drops 2 HTML `<u>` inline stress marks: `-<u>у</u>ю`, `-<u>у</u>єш` |
+| 190,448 | mapped | хроніст | Equal | — |
+| 190,916 | mapped | царський | Different | Headword, full text, and `U+0301` primary stress equal; drops 4 HTML `<u>` inline stress marks: `Ц<u>а</u>рська`, `гор<u>і</u>лка`, `Ц<u>а</u>рські`, `ск<u>і</u>фи` |
+| 190,990 | mapped | циркульний | Equal | — |
+| 192,079 | rejected | `цито...` | Equal (rejected) | Absent from store; live headword confirms `prefix_entry` (target `цито`) |
+| 192,116 | mapped | цитотрофобласт | Equal | — |
+| 192,491 | mapped | цілепокладання | Equal | — |
+| 196,721 | mapped | шкатулочка | Equal | — |
+| 197,724 | mapped | штаб-ротмістрський | Equal | — |
+| 199,293 | mapped | ярутка | Equal | — |
+| 199,593 | mapped | єдиновірний | Equal | — |
+| 199,998 | mapped | ізолятор | Equal | — |
+| 200,223 | mapped | ілеоцистопластика | Equal | — |
