@@ -1,4 +1,5 @@
 ---
+import { activityRetryScript } from '../../lib/activity-retry';
 import '../../styles/course.css';
 import './trail-post-a1.css';
 import '../place/place.css';
@@ -85,6 +86,7 @@ const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix.uk}`;
     {description && <meta name="description" content={description} />}
     <link rel="icon" href="/favicon.svg" />
     <slot name="head" />
+    <script is:inline data-activity-retry set:html={activityRetryScript} />
     <script is:inline>
       (() => {
         const query = window.matchMedia('(prefers-color-scheme: dark)');

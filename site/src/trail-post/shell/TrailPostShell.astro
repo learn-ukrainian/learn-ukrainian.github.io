@@ -1,4 +1,5 @@
 ---
+import { activityRetryScript } from '../../lib/activity-retry';
 import '@fontsource/noto-sans/400.css';
 import '@fontsource/noto-sans/400-italic.css';
 import '@fontsource/noto-sans/600.css';
@@ -42,6 +43,7 @@ const links = buildTrailPostFooterLinks(path).filter(item => item.href !== secti
     <title>{title} · {labels.courseTitleSuffix[lang]}</title>
     <link rel="icon" href="/favicon.svg" />
     <slot name="head" />
+    <script is:inline data-activity-retry set:html={activityRetryScript} />
     <script is:inline>
       if (window.top !== window.self) {
         document.documentElement.hidden = true;
