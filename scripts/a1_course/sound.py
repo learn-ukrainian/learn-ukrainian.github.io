@@ -177,6 +177,16 @@ def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[
     return facts
 
 
+def named_listener(value: object) -> bool:
+    if not isinstance(value, str):
+        return False
+    words = re.findall(r"[^\W\d_]+", value.casefold())
+    placeholders = {"todo", "none", "na", "script", "checked", "tbd", "unknown", "name", "listener",
+                    "person", "nobody", "yes", "true"}
+    letters = "".join(words)
+    return len(letters) > 1 and letters not in placeholders and not placeholders.issuperset(words)
+
+
 def sound_verdicts(
     page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]]
 ) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
@@ -197,10 +207,7 @@ def sound_verdicts(
     doubtful = [
         (address, reason)
         for addresses, (_, doubts) in results
-        if not all(
-            facts[address].get("listened") is True and isinstance(facts[address].get("listener"), str)
-            and facts[address]["listener"].strip() for address in addresses
-        )
+        if not all(facts[a].get("listened") is True and named_listener(facts[a].get("listener")) for a in addresses)
         for address in addresses
         for reason in doubts
     ]
