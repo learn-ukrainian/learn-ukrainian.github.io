@@ -720,12 +720,15 @@ def _exercise_repair_faults(root: Path, fault: str | None = None) -> tuple[list[
     lesson = root / "curriculum/l2-uk-en/b1/verbs"
     lesson.mkdir(parents=True)
     (lesson / "module.md").write_text("Прочитайте текст.\n", encoding="utf-8")
-    if fault != "no-source-on-base":
-        (lesson / "activities.yaml").write_text("answers: [писав]\n", encoding="utf-8")
+    (lesson / "activities.yaml").write_text("answers: [писав]\n", encoding="utf-8")
     frozen_import = "import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';\n"
-    code = {"component": root / "site/src/components/MarkTheWords.tsx", "package": root / "packages/activity-kit/src/utils.tsx"}
+    code = {
+        "component": root / "site/src/components/MarkTheWords.tsx",
+        "other-page": root / "site/src/content/docs/b1/nouns.mdx",
+        "frontend-scope": root / "scripts/ci/frontend_change_denominator.json",
+    }
     for file in code.values():
-        file.parent.mkdir(parents=True)
+        file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text("export default () => text;\n", encoding="utf-8")
     old = _write_exercise_page(
         root,
@@ -735,7 +738,7 @@ def _exercise_repair_faults(root: Path, fault: str | None = None) -> tuple[list[
     waiting = tr.waiting_path(root)
     waiting.parent.mkdir(parents=True)
     waiting.write_text(json.dumps({} if fault == "not-listed" else {"b1/verbs": old}), encoding="utf-8")
-    _git(root, "add", "curriculum", "packages", "plans", "site/src")
+    _git(root, "add", "curriculum", "plans", "scripts", "site/src")
     _git(root, "commit", "-m", "base")
 
     if fault == "activities":
@@ -778,9 +781,9 @@ def test_repaired_exercise_moves_its_fingerprint_without_a_new_reading(tmp_path:
     assert _exercise_repair_faults(tmp_path) == ([], [])
 
 
-@pytest.mark.parametrize("fault", ["answer", "word-outside", "activities", "lesson-text", "component", "package", "no-source-on-base", "not-listed"])
+@pytest.mark.parametrize("fault", ["answer", "word-outside", "activities", "lesson-text", "component", "other-page", "frontend-scope", "not-listed"])
 def test_exercise_repair_that_changes_words_or_sources_needs_a_reading(tmp_path: Path, fault: str) -> None:
-    """Defect class: changed words, a changed source or component, or an unlisted page pass as the repair of an exercise."""
+    """Defect class: changed words, any other changed file, or an unlisted page pass as the repair of an exercise."""
     without_page, with_page = _exercise_repair_faults(tmp_path, fault)
     assert any("before-check.json" in f and "b1/verbs" in f for f in without_page)
     assert any("before-check.json" in f and "b1/verbs" in f for f in with_page)

@@ -4236,27 +4236,35 @@ def _exercise_forms(mdx: str) -> tuple[str, list[tuple[str, dict[str, Any], dict
     return _EXERCISE_RE.sub(one_form, mdx.replace(_FROZEN_IMPORT, "")), forms
 
 
+def _beyond_repair(moved: list[str], *, root: Path, base_ref: str) -> str | None:
+    """Return why entries may not move together with the other changed files, or None.
+
+    The list is closed: the page files of the moved entries, the waiting list and the manifest of hashes.
+    So lesson text, activity sources, site code and this check itself equal the base.
+    """
+    changed = subprocess.run(
+        ["git", "diff", "--name-only", "--no-renames", "-z", base_ref, "--"],
+        cwd=root, capture_output=True, text=True, timeout=30, check=False,
+    )
+    if changed.returncode != 0:
+        return f"cannot compare with {base_ref}"
+    allowed = {(DOCS_CONTENT_DIR_REL / f"{page}.mdx").as_posix() for page in moved} | {
+        (RECORDS_DIR_REL / WAITING_FILENAME).as_posix(),
+        "curriculum/l2-uk-en/curriculum_manifest.sha256.json",
+    }
+    others = sorted(set(changed.stdout.split("\0")) - allowed - {""})
+    return f"the same change also touches {', '.join(others[:3])}" if others else None
+
+
 def _repair_refusal(page: str, baseline: str, *, root: Path, base_ref: str, dist: Path | None) -> str | None:
     """Return why the fingerprint of a pre-check page may not move, or None for a proven repair.
 
-    Proven means: the lesson text, the activity sources and the site code equal the base; the page source
+    ``_beyond_repair`` has shown that everything else equals the base. Proven means here: the page source
     equals the base except for the form of a repaired exercise, so its words and answers are the same; the
     built exercise has those same words; and the built page with the repair undone still has the old
-    fingerprint.
-    Without ``dist`` the built page is left to the Frontend job, which also compares the new entry with it.
+    fingerprint. Without ``dist`` the built page is left to the Frontend job, which also
+    compares the new entry with it.
     """
-    sources = f"curriculum/l2-uk-en/{page}"
-    for name in ("module.md", "activities.yaml"):
-        text, err = _git_text_at_ref(root, base_ref, f"{sources}/{name}")
-        if text is None:
-            return err or f"{sources}/{name} is not on the base"
-    # The fingerprint covers what a page hands to an exercise, not the code that shows it. That code must be known.
-    if subprocess.run(
-        ["git", "diff", "--quiet", base_ref, "--", sources, "site", "packages", ":(exclude)site/src/content"],
-        cwd=root, timeout=30, check=False,
-    ).returncode != 0:
-        return f"{sources} or the code of the site differs from the base"
-
     mdx_rel = (DOCS_CONTENT_DIR_REL / f"{page}.mdx").as_posix()
     base_mdx, err = _git_text_at_ref(root, base_ref, mdx_rel)
     if base_mdx is None:
@@ -4356,10 +4364,10 @@ def check_all(
                     faults.append(
                         f"before-check.json: cannot add {page} (list of pre-check public pages may only shrink)"
                     )
-                for page in sorted(set(waiting) & set(base_waiting)):
-                    if waiting[page] == base_waiting[page]:
-                        continue
-                    refusal = _repair_refusal(
+                moved = [page for page in sorted(set(waiting) & set(base_waiting)) if waiting[page] != base_waiting[page]]
+                beyond_repair = _beyond_repair(moved, root=root, base_ref=base_ref) if moved else None
+                for page in moved:
+                    refusal = beyond_repair or _repair_refusal(
                         page,
                         base_waiting[page],
                         root=root,
