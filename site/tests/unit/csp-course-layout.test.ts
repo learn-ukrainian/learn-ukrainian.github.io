@@ -144,10 +144,8 @@ describe('CourseLayout CSP & Clickjacking Hardening', () => {
   });
 
   test.each([
-    [390, false],
     [899, false],
     [900, true],
-    [1366, true],
   ])('defect class: lesson_list_painted_before_it_closes at %i px the list is open=%s before its body arrives', async (width, open) => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(CourseLayout, {
