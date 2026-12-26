@@ -930,11 +930,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-practice-exam/activities.yaml",
-      "sha256": "eab8f7ec05aa2c8516be5a77ac54d711649f81623d564e1343917a60509f235b"
+      "sha256": "26c6b3ad12bf85d04b2ec7a81bfbf6f9b27a82cafe29b1208aba92363d1d4ca5"
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-practice-exam/module.md",
-      "sha256": "9c6416a6c21feec7cdc6fe2cffdb957590da5948bce6b63124bec6b59ddeeaca"
+      "sha256": "938b70ed34d90a62b39ca2f711de0b0d48f69300243ece8c13976abe42772b8b"
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-practice-exam/resources.yaml",
@@ -942,7 +942,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/a2-practice-exam/vocabulary.yaml",
-      "sha256": "d64da48591ef2ab5c5c9861ff15657d4b75b6ebf62fab50c627bc7bbbf474cdb"
+      "sha256": "1e9020f20339621140bdb073815fba7f49938a9b41a5d343ab6f28dcac83b173"
     },
     {
       "path": "curriculum/l2-uk-en/a2/all-cases-practice/activities.yaml",
@@ -978,11 +978,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-in-past/activities.yaml",
-      "sha256": "4ac77d8f36c66a93d1d029dae70d2ff21c39ee705c2f0daee42315f0c649886f"
+      "sha256": "10945e04ad36f09079c8888cf6315b0baf70b31546b99483ba36185d3cef34b8"
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-in-past/module.md",
-      "sha256": "e6e29e766f45c452c066a707869847acfd0c3e8c022ab28ffea570ba3889788e"
+      "sha256": "57a39061b3169f4366a02ce1f54971caa626f834d10aefc8546985b669063a6d"
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-in-past/resources.yaml",
@@ -990,7 +990,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-in-past/vocabulary.yaml",
-      "sha256": "ade51b49f91f30a4e2dcf0e6f3dae98637b23dd191e19b8fa57dc1b700f2fa43"
+      "sha256": "ffca72f7d6f8ba98ce0ac3e77fcaee14b467b9a4ff08966b2fca81f6471ebe44"
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-in-vocabulary/activities.yaml",
@@ -1010,11 +1010,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-mastery/activities.yaml",
-      "sha256": "5f83718e6ca35277c26b9adab0f80ac3cddcfaf51b1c5b27e2adce2a1c471878"
+      "sha256": "62386eec82e0919cfffaecb53b6c1b433eb187881d67b24161a3730b7a2f56ed"
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-mastery/module.md",
-      "sha256": "b7988f1fcd70ca343ae948715832e76d4a16fb9dea0e1ce926b1467c7588e735"
+      "sha256": "8a82578506a7a8179701716302be96f902066a80b85b79b2f5b5d7c479a12886"
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-mastery/resources.yaml",
@@ -1022,7 +1022,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-mastery/vocabulary.yaml",
-      "sha256": "8b35e9fe298c267560df2a229482fe8d1e2bedda3ee77107379a294ef2cf67a9"
+      "sha256": "e17e7cbc6463ab8e98b7128ea63e070716df716c298205028699af94855df5c2"
     },
     {
       "path": "curriculum/l2-uk-en/a2/because-and-although/activities.yaml",
@@ -13310,7 +13310,7 @@
     },
     {
       "path": "site/src/content/docs/a2/a2-practice-exam.mdx",
-      "sha256": "85b3f100c44d8078dd1102ca1cdaaee7b62cbc35d0078cf17518f1f08999ed02"
+      "sha256": "8b390e8005f692edba4285e626acc9180e2d57f9916bab3663d6e3bc6e393e16"
     },
     {
       "path": "site/src/content/docs/a2/all-cases-practice.mdx",
@@ -13322,7 +13322,7 @@
     },
     {
       "path": "site/src/content/docs/a2/aspect-in-past.mdx",
-      "sha256": "96a3e66fa896ce58b87e63aefba08fc549e047187f7aae162c259ff1e7f15498"
+      "sha256": "93aafc7e1abff3d630ba8b987da7c2b58a80594b5c33f7c671ca183d155e954f"
     },
     {
       "path": "site/src/content/docs/a2/aspect-in-vocabulary.mdx",
@@ -13330,7 +13330,7 @@
     },
     {
       "path": "site/src/content/docs/a2/aspect-mastery.mdx",
-      "sha256": "634ff5ee4970f7c04c98febe845713907529557648f7203bffda249cc7dee2c4"
+      "sha256": "739cd3f7336ab7428381aaabfa24306174bde6e466db5a0a32dc29bf55efc004"
     },
     {
       "path": "site/src/content/docs/a2/because-and-although.mdx",
