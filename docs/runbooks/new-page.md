@@ -124,8 +124,9 @@ same reading packet before you can publish.
 3. **Settle every `MUST`,** a point that is wrong or misleads a learner. Repair it, or decline it with proof; if Neon does not
    accept the proof, ask the coordinator. `COULD` is a matter of taste, and you choose. After a repair, build and prepare
    again, and Neon reads what changed, until nothing wrong is left. Tell the coordinator about each doubt on the plan and
-   each question for the owner, and keep them for the record. In A1 `edit-notes.md`, include exactly one line
-   `Question for the owner: none` or replace `none` with the question.
+   each question for the owner, and keep them for the record. In A1 `edit-notes.md`, every line that names the
+   owner and asks for something is open until it ends with `settled: <answer>`; with no question, write
+   `Questions for the owner: none`.
 4. **Record** the reading, with the fingerprint of the text that was read last and the real times in UTC
    (`YYYY-MM-DDTHH:MM:SSZ`):
 
@@ -172,7 +173,10 @@ must be replaced. The check compares all near pairs in an exercise, even across 
 (`required_since`). For a page published before 26 December 2026 the reading alone is enough: no other times, models or links.
 The dictionary and source checks have their own records and stay necessary.
 
-Changing either size of a life’s opening or interior pictures changes its fingerprint. Prepare another reading.
+Prepare another reading after changing either size of a picture or the announcement on a life or history lesson.
+The reader sees the scenes, course outline and unit sources when present. The packet includes the A1 plan
+up to `Changes to the text` and the SHA-256 digests of the whole plan and `fact-check.md`. This binds the
+reading to those files without showing earlier findings. Give each lesson its own plan and editing notes.
 
 ## Publication
 
@@ -200,7 +204,9 @@ The coordinator does this, or you when your order says so.
    `Refs #12` on separate lines. Collect the PR and review
    threads as in [the A1 course guide](../../plans/a1-course/README.md#how-a-lesson-is-made). Run
    `.venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$out/pr.json" --linked-issues`
-   to check every linked ticket and its comments. After resolving a point, replace its original heading or line
+   with `number` and `files` from the PR to check page tickets and comments. Each changed page needs
+   a linked ticket naming its slug in the title or body. Reference parent epics separately with `Refs`. CI reports
+   open points on the pull request and refuses them in the merge queue. After resolving a point, replace its original heading or line
    with `MUST: resolved`. For a clean report write `MUST: none` on one line. On a fresh `build:shell`, run `.venv/bin/python -m scripts.review.teacher_read check --verify-github-comments`.
 5. **Land** with the `full-send` skill, when the approval and green CI are on the same head. Take off `[hold]` and the `hold`
    label first.

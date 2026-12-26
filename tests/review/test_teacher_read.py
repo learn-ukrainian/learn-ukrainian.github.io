@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+import yaml
 
 from scripts.review import teacher_read as tr
 
@@ -327,7 +328,7 @@ def test_changed_learner_text_or_stress_invalidates_record_but_metadata_does_not
         text="Князь їхав до міста.",
         card="коза́к",
         extra={
-            "whats_new": {"published": "2026-12-26T12:00:00Z", "uk": "Інший анонс."},
+            "whats_new": {"published": "2026-12-26T12:00:00Z", "uk": "Коротко."},
             "maps": ['<svg viewBox="0 0 9 9"><path d="M9,9"/><text>Київ</text></svg>'],
         },
     )
@@ -3332,7 +3333,7 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
 def test_case_4_30_4_31_every_linked_ticket_is_checked(word: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """An unchecked box on the second ticket cannot disappear behind a clean first one."""
     pr = tmp_path / "pr.json"
-    pr.write_text(json.dumps({"body": f"Refs #9\n{word} #12", "comments": [], "reviewThreads": []}))
+    pr.write_text(json.dumps({"body": f"Refs #9\n{word} #12", "comments": [], "reviewThreads": [], "files": []}))
     tickets = {9: "", 12: "- [ ] Listen again"}
     monkeypatch.setattr(tr, "fetch_ticket", lambda n: {"body": tickets[n], "comments": []}, raising=False)
     args = ["check-conditions", "--pr-json", str(pr), "--linked-issues"]
@@ -3611,6 +3612,8 @@ def test_case_4_14_accepts_a_repaired_line_as_the_reader_saw_it(tmp_path: Path, 
     pytest.param("I will approve {page} {fp} once the sound is repaired", False, id="4-02"),
     pytest.param("Approved {page}\n{fp}", True, id="4-03"),
     pytest.param("Approved {page} {fp}, no changes needed", True, id="4-04"),
+    pytest.param("OK to publish {page} {fp}.", True, id="4-05-alone"),
+    pytest.param("Approved {page} {fp}. Looks good!", True, id="H-13"),
     pytest.param("Approved {page}\n{fp}\nOK to publish", True, id="4-05"),
     pytest.param("The owner says approve {page} {fp}", False, id="4-06"),
     pytest.param("Approved by the owner: {page} {fp}", False, id="4-06-relay"),
@@ -3655,18 +3658,46 @@ def test_case_4_07_old_owner_comment_cannot_be_redated_in_the_record(tmp_path: P
     assert check() == []
 
 
-@pytest.mark.parametrize(("note", "accepted"), [
-    pytest.param("The owner should decide.", False, id="4-25"),
-    pytest.param("Open questions: all answered\nQuestion for the owner: none", True, id="4-26"),
-    pytest.param("Question for the owner: keep this example?", False, id="question"),
-    pytest.param("Question for the owner: none\nQuestion for the owner: keep it?", False, id="duplicate"),
+@pytest.mark.parametrize("note", [
+    "Questions for the owner: none",
+    "**Question for the owner:** none.",
+    "- No question for the owner",
+    "Open questions: all answered",
+    "## Owner questions: answered: keep both photos",
+    "1. Should the owner keep the photo? Settled: yes, keep it.",
+    "The owner approved the photo on 24 December.",
 ])
-def test_case_4_25_4_26_require_one_owner_question_field(tmp_path: Path, note: str, accepted: bool) -> None:
-    dist = _real_a1_lesson(tmp_path, 5)
-    _settle_lesson(tmp_path, 5, 11)
-    (tmp_path / "plans/a1-course/lessons/lesson-05/edit-notes.md").write_text(note)
-    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
-    assert (not faults) == accepted, faults
+def test_settled_owner_lines_need_no_owner_reading(tmp_path: Path, note: str) -> None:
+    """Defect class (4-26): honest notes without an open question are refused."""
+    assert _owner_line_faults(tmp_path, note) == []
+
+
+@pytest.mark.parametrize("note", [
+    pytest.param("The owner should decide whether to keep this.", id="N-13"),
+    pytest.param("Operator: keep it?", id="operator"),
+    pytest.param("## Questions for the owner", id="heading"),
+    pytest.param("*Owner:*\n- Keep the photo?", id="italic-title"),
+    pytest.param("**Owner**\n\nKeep the photo?", id="bare-title"),
+    pytest.param("For the owner\n\n- Keep the photo?", id="for-owner"),
+    pytest.param("## Questions for the owner\n- Answered: keep the caption.\n- Keep the photo?", id="settled-first-entry"),
+    pytest.param("This needs the owner's\ndecision.", id="wrapped"),
+    pytest.param("Second question for the owner: keep or drop the metro photo.", id="no-question-mark"),
+    pytest.param("| Photo | ask the owner |", id="table"),
+    pytest.param("Question for the owner, not yet answered: keep or drop the photo.", id="not-yet-answered"),
+    pytest.param("Owner question: settled:", id="empty-answer"),
+    pytest.param("Owner question: answered: keep it?", id="answer-asks"),
+])
+def test_case_n13_owner_line_is_open_by_default(tmp_path: Path, note: str) -> None:
+    """Defect class (N-13, 4-25): an owner question passes because its wording or place is not recognised."""
+    faults = _owner_line_faults(tmp_path, "Questions for the owner: none\n" + note)
+    assert any(f"line 2: “{note.splitlines()[0]}”" in fault for fault in faults), faults
+
+
+def _owner_line_faults(root: Path, note: str) -> list[str]:
+    dist = _real_a1_lesson(root, 5)
+    _settle_lesson(root, 5, 11)
+    (root / "plans/a1-course/lessons/lesson-05/edit-notes.md").write_text(note)
+    return tr.check_all(root=root, dist=dist, base_ref=None)[0]
 
 
 def test_unreadable_edit_notes_cannot_hide_a_question(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -3705,9 +3736,16 @@ def test_case_4_16_4_17_display_names_cannot_hide_self_review(tmp_path: Path, wr
 
 
 @pytest.mark.parametrize("suffix", [".webp", "@2x.webp"])
-def test_case_4_33_exchanging_life_pictures_invalidates_the_reading(tmp_path: Path, suffix: str) -> None:
-    page = "bio/test-person"
-    src = _write_bio(tmp_path, extra={"opening": {"file": "cover"}, "pictures": [{"file": "inside"}]})
+@pytest.mark.parametrize("page", ["bio/test-person", "hist/test-event"], ids=["4-33", "N-18"])
+def test_swapping_story_pictures_invalidates_the_reading(tmp_path: Path, suffix: str, page: str) -> None:
+    if page.startswith("bio"):
+        src = _write_bio(tmp_path, extra={"opening": {"file": "cover"}, "pictures": [{"file": "inside"}]})
+    else:
+        src = _write_hist(tmp_path)
+        data = json.loads(src.read_text())
+        data["cover"] = {"file": "cover"}
+        data["sections"][0]["blocks"].append({"picture": {"file": "inside"}})
+        src.write_text(json.dumps(data))
     for name in ("cover", "inside"):
         for scale in (".webp", "@2x.webp"):
             src.with_name(name + scale).write_bytes(name.encode())
@@ -3753,5 +3791,172 @@ def test_case_4_11_listened_needs_a_listener_on_the_recording(tmp_path: Path) ->
     fact = next(iter(receipt["sound"].values()))
     fact["listened"] = True
     assert tr.validate_a1_sound_section(receipt)
+    for placeholder in ("todo", "None", "n/a", "script", "checked", "TBD", "unknown", "script checked", "n.a.", "--", "x", "z"):
+        fact["listener"] = placeholder
+        assert tr.validate_a1_sound_section(receipt)
     fact["listener"] = "listener-A"
     assert not tr.validate_a1_sound_section(receipt)
+
+
+@pytest.mark.parametrize("page", ["bio/test-person", "hist/test-event"], ids=["N-19a", "N-19b"])
+def test_changed_announcement_invalidates_new_and_legacy_readings(tmp_path: Path, page: str) -> None:
+    src = (_write_bio if page.startswith("bio") else _write_hist)(tmp_path)
+    data = json.loads(src.read_text())
+    data.pop("whats_new", None)
+    src.write_text(json.dumps(data))
+    legacy = tr.extract_page_content(page, root=tmp_path).fingerprint
+    waiting = tr.waiting_path(tmp_path)
+    waiting.parent.mkdir(parents=True)
+    waiting.write_text(json.dumps({page: legacy}))
+    data["whats_new"] = {"en": "Original"}
+    src.write_text(json.dumps(data))
+    _init_git_repo(tmp_path)
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "published")
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
+    first = tr.extract_page_content(page, root=tmp_path)
+    data["whats_new"]["en"] = "Revised"
+    src.write_text(json.dumps(data))
+    assert tr.extract_page_content(page, root=tmp_path).fingerprint != first.fingerprint
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main")[0]
+
+
+@pytest.mark.parametrize(("page", "folder"), [("bio/test-person", "bio"), ("hist/test-event", "history")])
+def test_n22b_fact_check_binds_plan_without_scenes(tmp_path: Path, page: str, folder: str) -> None:
+    proof = tmp_path / f"plans/{folder}-drafts" / page.split("/")[1] / "fact-check.md"
+    proof.parent.mkdir(parents=True)
+    proof.write_text("Old source")
+    first = tr.build_plan_packet(page, root=tmp_path)
+    assert "Old source" not in first and tr.sha256_file(proof) in first
+    proof.write_text("Other source")
+    assert tr.build_plan_packet(page, root=tmp_path) != first
+
+
+@pytest.mark.parametrize("source", ["lessons/lesson-05/plan.md", "outline.md", "sources/unit-01.md"])
+def test_n08_late_plan_edits_require_another_reading(tmp_path: Path, source: str) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    path = tmp_path / "plans/a1-course" / source
+    path.write_text("# Lesson 5 plan\n## Changes to the text\nEarlier finding")
+    packet = tr.build_plan_packet("a1/lesson-05", root=tmp_path)
+    if source.endswith("plan.md"):
+        assert "Earlier finding" not in packet and tr.sha256_file(path) in packet
+    else:
+        assert path.read_text() in packet
+    _settle_lesson(tmp_path, 5, 11)
+    path.write_text(path.read_text().replace("Earlier finding", "New finding"))
+    assert any("plan_sha256" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0])
+
+
+@pytest.mark.parametrize("file", ["plan.md", "edit-notes.md", "rewrapped"], ids=["4-15", "N-14", "wrap"])
+def test_renumbering_and_changing_one_word_cannot_disguise_a_copy(tmp_path: Path, file: str) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    lessons = tmp_path / "plans/a1-course/lessons"
+    wrap = file == "rewrapped"
+    file = "plan.md" if wrap else file
+    original = lessons / "lesson-01" / file
+    original.parent.mkdir()
+    original.write_text("# Lesson 1 plan\nQuestion for the owner: none\n" + "\n".join(f"Sentence {i}" for i in range(10)))
+    copy = original.read_text().replace("Lesson 1", "Lesson 5")
+    (lessons / "lesson-05" / file).write_text(copy.replace("\nSentence", " Sentence") if wrap else copy.replace("Sentence 0", "Other"))
+    _settle_lesson(tmp_path, 5, 11)
+    assert any(file in f and "copy" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0])
+
+
+@pytest.mark.parametrize("where", ["issue_data", "pr_data"])
+@pytest.mark.parametrize(("body", "comment"), [("", "- [ ] Listen"), ("MUST: check it", "")], ids=["N-17a", "N-17b"])
+def test_open_work_in_either_place_blocks_publication(where: str, body: str, comment: str) -> None:
+    data = {"body": body, "comments": [{"body": comment}], "reviewThreads": []}
+    assert tr.check_open_conditions(**{where: data})
+
+
+@pytest.mark.parametrize("summary", ["none (0 findings)", "0 (all resolved)", "all resolved"])
+def test_h12_a_zero_finding_summary_leaves_no_open_work(summary: str) -> None:
+    assert not tr.check_open_conditions(issue_data={"comments": [{"body": f"MUST: {summary}"}]})
+
+
+@pytest.mark.parametrize("file", [
+    "site/src/content/docs/a2/reading.mdx", "site/public/audio/a1/lesson-05/sound.mp3",
+    "plans/a1-course/lessons/lesson-05/receipt.json", "site/src/data/bio/entries/subject/entry.json",
+    "site/src/data/history/lessons/battle/lesson.json", "plans/teacher-reads/a1/lesson-05.json",
+])
+def test_n16_unrelated_ticket_cannot_stand_in_for_page(file: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    ticket = {"title": "Work on lesson-050", "body": "Completed", "comments": []}
+    monkeypatch.setattr(tr, "fetch_ticket", lambda n: ticket)
+    pr = {"body": "Refs #100", "files": [{"path": file}]}
+    assert tr.check_linked_tickets(pr)
+    ticket["title"] = "Read lesson-05, reading, subject and battle"
+    assert not tr.check_linked_tickets(pr)
+    assert tr.check_linked_tickets({"body": "Refs #100"})  # Without a file list nothing proves the page.
+
+
+@pytest.mark.parametrize("epic", [
+    {"body": "## Acceptance\n- [ ] **AC-01** Parent"},
+    {"body": "- [ ] lesson-05\n- [ ] lesson-06", "labels": [{"name": "epic"}]},
+], ids=["acceptance-list", "label-and-page-names"])
+def test_h11_open_epic_cannot_block_a_clean_page_ticket(monkeypatch: pytest.MonkeyPatch, epic: dict) -> None:
+    tickets = {1: {"title": "a1/lesson-05", "comments": []}, 2: epic}
+    monkeypatch.setattr(tr, "fetch_ticket", tickets.__getitem__)
+    pr = {"body": "Closes #1\nRefs #2", "files": [{"path": "site/src/data/a1/lessons/lesson-05/lesson.ts"}]}
+    assert not tr.check_linked_tickets(pr)
+    tickets[1]["comments"] = [{"body": "- [ ] Listen again"}]
+    assert tr.check_linked_tickets(pr)
+
+
+@pytest.mark.parametrize(("event", "changed", "checked"), [
+    pytest.param("merge_group", "site/src/content/docs/a2/aspect.mdx", True, id="N-21-a2"),
+    pytest.param("merge_group", "site/public/audio/a1/lesson-05/mama.mp3", True, id="N-21-audio"),
+    pytest.param("merge_group", "plans/a1-course/lessons/lesson-05/receipt.json", True, id="N-21-receipt"),
+    pytest.param("pull_request", "site/src/data/a1/lessons/lesson-05/lesson.ts", True, id="pull-request"),
+    pytest.param("merge_group", "README.md", False, id="only-the-base-moved"),
+])
+def test_n21_ci_step_blocks_the_merge_group_and_only_reports_on_a_pull_request(
+    tmp_path: Path, event: str, changed: str, checked: bool,
+) -> None:
+    """Defect class: a page lands with an open point, or its last review waits for a step that waits for the review."""
+    workflow = yaml.safe_load((tr.ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
+    step = next(s for s in workflow["jobs"]["checks"]["steps"] if s.get("name") == "Teacher read open conditions")
+    assert f"github.event_name == '{event}'" in step["if"]
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _init_git_repo(repo)
+    # The base moved after the pull request was opened. Its page is not part of the change.
+    for name in ("plans/teacher-reads/a2/other.json", changed):
+        (repo / name).parent.mkdir(parents=True, exist_ok=True)
+        (repo / name).write_text("{}")
+        _git(repo, "add", ".")
+        _git(repo, "commit", "-m", name)
+    python = repo / ".venv/bin/python"
+    gh = tmp_path / "bin/gh"
+    for tool, script in (
+        (python, 'echo CHECKED; cat "$5"; exit 1'),
+        (gh, 'if [ "$1" = pr ]; then test "$3" = 77 && echo "{}"; else echo "[]"; fi'),
+    ):
+        tool.parent.mkdir(parents=True)
+        tool.write_text(f"#!/usr/bin/env bash\n{script}\n")
+        tool.chmod(0o755)
+    env = {
+        **os.environ, "PATH": f"{gh.parent}:{os.environ['PATH']}", "RUNNER_TEMP": str(tmp_path), "REPO": "owner/repo",
+        "EVENT_NAME": event,
+        "PR_NUMBER": "77" if event == "pull_request" else "",
+        "QUEUE_REF": f"refs/heads/gh-readonly-queue/main/pr-77-{'a' * 40}" if event == "merge_group" else "",
+    }
+    result = subprocess.run(["bash", "-e", "-c", step["run"]], cwd=repo, env=env, capture_output=True, text=True,
+                            check=False, timeout=30)
+    assert ("CHECKED" in result.stdout) == checked, result.stderr
+    assert result.returncode == int(checked and event == "merge_group"), result.stderr
+    assert (f'"path": "{changed}"' in result.stdout) == checked and "other.json" not in result.stdout
+
+
+def test_n07_unrelated_verdict_thread_cannot_approve_page(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(tr, "fetch_ticket", lambda n: {"title": "a1/lesson-05", "comments": []})
+    path = tr.record_path("a1/lesson-05", tmp_path)
+    path.parent.mkdir(parents=True)
+    pr = {"number": 123, "body": "Refs #14150", "files": [{"path": path.relative_to(tmp_path).as_posix()}]}
+    pr_file = tmp_path / "pr.json"
+    pr_file.write_text(json.dumps({**pr, "reviewThreads": []}))
+    for thread in ("issues/1", "issues/14150", "pull/123"):
+        links = {**VALID_VERDICTS, "final_read": VALID_VERDICTS["final_read"].replace("issues/14150", thread)}
+        path.write_text(json.dumps({"verdicts": links}))
+        result = tr.main(["check-conditions", "--pr-json", str(pr_file), "--linked-issues"], root=tmp_path)
+        assert result == int(thread == "issues/1")
