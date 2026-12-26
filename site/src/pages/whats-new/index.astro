@@ -61,8 +61,8 @@ function displayDate(instant: string, lang: keyof typeof dates) {
                 <p>{item[lang]}</p>
               </div>
             ))}
-            {item.opening && <img class="portrait" alt="" src={item.href + item.opening.file + '.webp'}
-              srcset={item.href + item.opening.file + '@2x.webp 2x'} />}
+            {item.opening && <img class="portrait" alt="" src={newsPath + 'portrait/' + item.id + '.webp'}
+              width="240" height="300" loading="lazy" />}
             {item.id === 'collection-bio' && <>
               <img class="portrait book day" src={day} alt="" />
               <img class="portrait book night" src={night} alt="" />
@@ -105,7 +105,7 @@ function displayDate(instant: string, lang: keyof typeof dates) {
   .meta a:hover,h2 a:hover {text-decoration:underline}
   h2 span {font:400 .76em/1 var(--sans);white-space:nowrap}
   article p {margin:0;text-wrap:pretty}
-  .portrait {grid-area:1/2;width:80%;max-width:7rem;aspect-ratio:4/5;object-fit:cover;object-position:50% 24%;border-radius:50% 50% .4rem .4rem / 33% 33% .4rem .4rem;outline:1px solid var(--rule);outline-offset:4px;justify-self:center}
+  .portrait {grid-area:1/2;width:80%;max-width:7rem;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 24%;border-radius:50% 50% .4rem .4rem / 33% 33% .4rem .4rem;outline:1px solid var(--rule);outline-offset:4px;justify-self:center}
   .book {width:100%;aspect-ratio:3/2;border-radius:50% 50% .45rem .45rem / 16% 16% .45rem .45rem}
   .night,:global([data-theme=dark]) .day {display:none}
   :global([data-theme=dark]) .night {display:block}

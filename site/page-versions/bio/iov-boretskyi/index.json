@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/iov-boretskyi",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "7f3298859c8e32bc0d95be1ab10006f1ef65ac2dcfef5ec0b9d0afdba63f5658"
+  },
+  "kept": []
+}

@@ -432,6 +432,32 @@ scan in place; see
 [secret-scanning.md](secret-scanning.md#blobless-ci-checkout-fr-58). The
 `full-history-audit` dispatch keeps a full clone.
 
+### A slow download does not end the run (#14744)
+
+A checkout normally takes 2 to 57 s. On 2026-12-26 a few took 9 to 15 minutes instead, and
+five queue runs were cancelled inside `git fetch` before any test ran. It hit the 333 MB
+shallow fetch and the 1.1 GB full one alike: git has no limit on a slow connection, so the
+fetch never failed and the three attempts built into `actions/checkout` were never used.
+
+- `ci.yml` sets `GIT_HTTP_LOW_SPEED_LIMIT` and `GIT_HTTP_LOW_SPEED_TIME`: under 1 MB/s for
+  60 s, git fails the fetch and `actions/checkout` fetches the same commit again. A shallow
+  fetch is quiet for about 17 s while GitHub packs it, so do not set the time near that.
+- `actions/checkout` does not repeat a failed `git checkout`, where a blobless clone downloads
+  its files. Every checkout step therefore also has a 3-minute limit and one second try
+  directly after it, with the same inputs. The second try can fail the job. Nothing after it
+  is repeated.
+
+In the job log, look for `Operation too slow` and for the step `Second try at the checkout`.
+To count the queue runs that still ended in a checkout since a date (at most one in fifty is
+the target):
+
+```bash
+gh run list --workflow ci.yml --event merge_group --created '>=2026-12-27' --limit 50 --json databaseId -q '.[].databaseId' | xargs -P8 -I@ gh api --paginate 'repos/learn-ukrainian/learn-ukrainian.github.io/actions/runs/@/jobs?per_page=100' -q '.jobs[]|select(any(.steps[];(.name|test("actions/checkout|Second try at the checkout")) and (.conclusion=="failure" or .conclusion=="cancelled")))|.run_id' | sort -u | wc -l
+```
+
+The count includes the Fleet security jobs, whose checkouts live in the shared workflow and
+have neither the limit nor the second try.
+
 ## Shard setup
 
 Per shard: checkout (shallow; full history on the history shard), the Python

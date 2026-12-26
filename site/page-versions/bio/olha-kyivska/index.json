@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/olha-kyivska",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "f3935d29b5ee0572d258a32743592375a6f3e2aa01a6f97e34badde6d8c2f23d"
+  },
+  "kept": []
+}

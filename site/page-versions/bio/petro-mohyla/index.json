@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/petro-mohyla",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "0d9ed64a896254c7db5430c46d49b8240ec1d0fd0690781a1650a56f1491e4ae"
+  },
+  "kept": []
+}

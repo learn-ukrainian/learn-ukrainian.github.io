@@ -4,6 +4,40 @@ const origin = 'https://learn-ukrainian.github.io';
 const path = '/whats-new/';
 const feed = path + 'atom.xml';
 
+test.describe('3x phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+  test('news images stay within 480 pixels and offscreen portraits load lazily', async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const portraits = page.locator('article img:not(.book)');
+    const eager = await portraits.evaluateAll((images) =>
+      images
+        .filter(
+          (img) =>
+            img.getBoundingClientRect().top >= innerHeight &&
+            img.getAttribute('loading') !== 'lazy',
+        )
+        .map((img) => img.getAttribute('src')),
+    );
+    const oversized = await page.evaluate(async () => {
+      const failures = [];
+      for (const img of document.images) {
+        img.scrollIntoView({ block: 'center' });
+        await img.decode();
+        // A density descriptor scales naturalWidth down. Check the actual bitmap in that case.
+        const bitmap = img.srcset ? await createImageBitmap(img) : undefined;
+        const width = bitmap?.width ?? img.naturalWidth;
+        bitmap?.close();
+        if (width > 480) failures.push([img.currentSrc, width]);
+      }
+      return failures;
+    });
+    expect.soft(oversized).toEqual([]);
+    expect(eager).toEqual([]);
+  });
+});
+
 test('Atom discovery and each bilingual announcement agree with the served XML and lead to published pages', async ({
   page,
   request,
@@ -106,6 +140,10 @@ for (const javaScriptEnabled of [true, false]) {
             )
               errors.push(article.id);
             for (const img of article.querySelectorAll('img')) {
+              if (img.offsetWidth && img.loading === 'lazy' && !img.complete) {
+                img.scrollIntoView({ block: 'center' });
+                await img.decode();
+              }
               if (img.offsetWidth && !img.naturalWidth) errors.push(img.src);
             }
           }

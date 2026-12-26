@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/petro-doroshenko",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "d60613749bade749a07421571076c84fdb90d4c31e97dd96fdfb87f5dea9f675"
+  },
+  "kept": []
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/yurii-nemyrych",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "d58757fa64bca73072abb4a2e6d7b93d2c173c78407aecf377aa73f7c97a62d0"
+  },
+  "kept": []
+}

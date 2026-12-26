@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/granite-1990",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "dc974bdde5332c204baa19759ab7d2f61d49d76662f7a389fa659e46d5ef6170"
+  },
+  "kept": []
+}
