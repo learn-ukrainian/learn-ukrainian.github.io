@@ -1810,11 +1810,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/relative-clauses/activities.yaml",
-      "sha256": "a4182b37467b4d83c71ec5f95a7a6bf55db407f928e1de7deb6c1a4ca40811a2"
+      "sha256": "a9807d97324a94503a0bd402a411cd29fba05c2e92be9e4fe815e0b464110762"
     },
     {
       "path": "curriculum/l2-uk-en/a2/relative-clauses/module.md",
-      "sha256": "3c94015272902b2aa9e08572fc6f6c7e2c83a369b81a5e165b49ac39ddab3b0c"
+      "sha256": "866895d5d125fceee9fb6dca829649246159d672bbf1a0dd3ecc76ebdd024b27"
     },
     {
       "path": "curriculum/l2-uk-en/a2/relative-clauses/resources.yaml",
@@ -1830,7 +1830,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/services-and-communication/module.md",
-      "sha256": "cf71e396715fcdce79fa530d777f38a8cda271202d00337a30c02299476785dd"
+      "sha256": "db783bf3906349f89fcb6422dc8ac1eef2e95207487a1adb73849bd7687e29c5"
     },
     {
       "path": "curriculum/l2-uk-en/a2/services-and-communication/resources.yaml",
@@ -1842,11 +1842,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/shopping-and-health/activities.yaml",
-      "sha256": "ef9960fd11749975e1073034e0f7c02d86981345483172d2ca3f09c2489879d3"
+      "sha256": "4c21d64e87047196fdd48572547db0e64d5a50f7eda7b21195fc13e3d5087245"
     },
     {
       "path": "curriculum/l2-uk-en/a2/shopping-and-health/module.md",
-      "sha256": "287584f9ccfb4347ffe396f9c8782e9198617a5d5acdaec59dbaafff626f9065"
+      "sha256": "f5fc09a2b7064e555141c0e0e84bb21ace5b46890ab9bf9af74d4d8a95e251c8"
     },
     {
       "path": "curriculum/l2-uk-en/a2/shopping-and-health/resources.yaml",
@@ -1854,7 +1854,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/shopping-and-health/vocabulary.yaml",
-      "sha256": "aec6550f1d6d71973db43f629954e23a4ef77f989c79eac29e4278037504aa5c"
+      "sha256": "1ef0e0cc9417b77fe62838971586e2b5aea30f269060a895ab7fd493566b1a62"
     },
     {
       "path": "curriculum/l2-uk-en/a2/sviy-and-sebe/activities.yaml",
@@ -13534,15 +13534,15 @@
     },
     {
       "path": "site/src/content/docs/a2/relative-clauses.mdx",
-      "sha256": "b122c88d90468a125fd0537c90676bc8fdf79c61154c9d221ef817ce321a3adb"
+      "sha256": "f14e0845feba4d914159db0e87afaff99558066e227584d661b9daf19623a8c5"
     },
     {
       "path": "site/src/content/docs/a2/services-and-communication.mdx",
-      "sha256": "bfa75e2c25c4545a6cf2da83f5dce7ae36cac18411e452d013432911cae2caf4"
+      "sha256": "0420d628d6e83e032d8f1e0f5a0efd40b96ccf11ffafd06a8e6c0b179b777aa4"
     },
     {
       "path": "site/src/content/docs/a2/shopping-and-health.mdx",
-      "sha256": "63a798713866caf3058a6f24f4a2cfa01414127971eb0364ddda0ec97afb7f4d"
+      "sha256": "40a43217bb3b6ae5b6f817b427d5fa0c16c64a015ca9588a8fbac02dbe721a6d"
     },
     {
       "path": "site/src/content/docs/a2/sviy-and-sebe.mdx",

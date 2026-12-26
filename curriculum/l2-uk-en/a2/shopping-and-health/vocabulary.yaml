@@ -23,11 +23,11 @@
   pos: noun
   gender: m
   example: "Візьму шматок хліба."
-- word: здоров'я
+- word: здоров’я
   translation: health
   pos: noun
   gender: n
-  example: "Для здоров'я важливо спати."
+  example: "Для здоров’я важливо спати."
 - word: температура
   translation: fever, temperature
   pos: noun
