@@ -51,6 +51,13 @@ What the guide does not tell you:
 - **The computer voice is not ready for lessons.** The lesson check accepts only recordings by Anna Ohoiko and from
   Wikimedia Commons ([Computer Voice](computer-voice.md), section 1). If neither has the word, ask the coordinator.
 
+Before you build, make sure of two things. Without them the checks below refuse the lesson:
+
+- The column `teaches` of [`lessons.tsv`](../../plans/a1-course/lessons.tsv) says what the lesson teaches. It selects the
+  checks and the teacher's questions ([what each kind needs](../../plans/a1-course/README.md#what-is-checked-in-each-lesson)).
+  If it does not fit your lesson, ask the coordinator.
+- The main text stands in one section with the ID `main-text`. The check counts its words.
+
 Build and check lesson N (`NN` has two digits):
 
 ```bash
@@ -95,7 +102,12 @@ the build, and do not commit it before publication.
 
 Gemini Neon reads the finished page as a teacher. `<page>` is `a1/lesson-NN`, `bio/<slug>` or `hist/<slug>`. `prepare`
 and `record` need the private tutor text: set `LU_TEACHER_TUTOR_PATH` or add `--tutor <file>`. If you have neither, ask the
-coordinator. The text never goes into the repository.
+coordinator. The text never goes into the repository. CI checks the digest in `docs/workflow/tutor.sha256`.
+When the tutor text changes, the CTO updates that digest and gives the reason in the same change.
+Refresh every reading whose tutor or plan packet changes, including changes to shared course tables.
+Pages still on the pre-check list keep their exemption while unchanged.
+Use the page's checked-in plan for publication. An experimental plan passed with `--plan` must produce the
+same reading packet before you can publish.
 
 1. **Prepare.** This prints the fingerprint of the page text and writes a brief for each part and one for the whole page. Add
    `--dist <dist>` for a hidden page:
@@ -104,21 +116,32 @@ coordinator. The text never goes into the repository.
    .venv/bin/python -m scripts.review.teacher_read prepare <page> --out-dir "$LU_TASK_SCRATCH/read" --parts
    ```
 
-2. **Read.** The coordinator gives the briefs to Gemini Neon, which changes no files.
+2. **Read.** The coordinator gives the briefs to Gemini Neon, which changes no files. For an A1 lesson only the briefs of
+   the parts are used, not the one for the whole page.
 3. **Settle every `MUST`,** a point that is wrong or misleads a learner. Repair it, or decline it with proof; if Neon does not
    accept the proof, ask the coordinator. `COULD` is a matter of taste, and you choose. After a repair, build and prepare
    again, and Neon reads what changed, until nothing wrong is left. Tell the coordinator about each doubt on the plan and
-   each question for the owner, and keep them for the record.
+   each question for the owner, and keep them for the record. In A1 `edit-notes.md`, include exactly one line
+   `Question for the owner: none` or replace `none` with the question.
 4. **Record** the reading, with the fingerprint of the text that was read last and the real times in UTC
    (`YYYY-MM-DDTHH:MM:SSZ`):
 
    ```bash
    .venv/bin/python -m scripts.review.teacher_read record <page> --model gemini-4-neon-high \
-     --read-fingerprint <fingerprint> --must-file <must.json> --could <number of COULD points> \
+     --read-fingerprint <fingerprint> --response-file <answer.txt> --must-file <must.json> --could <number> \
      --recorded-at <first reading> --step-ts teacher_reread=<last reading>
    ```
 
-   `must.json` is a list of objects with `place`, `issue`, `status` (`repaired` or `declined`) and, for `declined`, `proof`.
+   Keep Neon's public answers in `answer.txt` for every page, including entrances, lives and history lessons.
+   Copy each part's JSON answer on its own line in reading order. Keep the original lines when adding a rereading.
+   Each answer repeats the page fingerprint and the plan and tutor digests from its brief. Its `must` list contains
+   one object per point with `place`, `issue` and `quote` (the exact passage to fix). An empty list means no points.
+   After a repair, supply `--before-fingerprint <original>`. Keep intermediate answers with their own digests.
+   For each version with a repair, add `--before-text <read-….json>` using the file that `prepare` saved in
+   the reading directory. Keep these snapshots in scratch. The command checks each quote against the original.
+   The quoted passage must have changed and the last answer must match the current page, plan and tutor.
+   The answer goes into the public record. Never include the private tutor text, prompts or a private transcript.
+   In the same order, put one object per point in `must.json` with `place`, `issue`, `status` (`repaired` or `declined`) and `proof`.
    Add `--about-plan "<doubt>"` for each doubt on the plan and `--owner-question` when a question for the owner is open. Without
    them the check does not ask for the owner reading of the lesson. Each run writes the whole record again, so give every
    option again, these two included.
@@ -127,6 +150,12 @@ coordinator. The text never goes into the repository.
 elsewhere: `sound` from the receipt and `owner_read` from its own record. Add `final_read` (when the final review ended) and
 `publish` (when you freeze the page for landing) at the end. That commit moves the head, so the old approval and the old CI
 run no longer count. The reviewer of record confirms the new head, and CI runs again.
+
+For A1 lessons add `--writer <model> --editor <model> --reviewer <model>` and the full GitHub comment links
+`--ukrainian-check-url <link> --final-read-url <link>`. Ask each reviewer to include the step name
+(`ukrainian_check` or `final_read`), page name and fingerprint in the verdict, with `VERDICT: APPROVED` on its own
+line when approved. If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint.
+The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.
 
 ## Publication
 
@@ -138,16 +167,23 @@ The coordinator does this, or you when your order says so.
 2. **Get the review of record** on the pushed head with the `review-loop` skill and `--review-profile ukrainian`. The reviewer
    comes from a model family that has no commit on the branch.
 3. **Owner reading of an A1 lesson.** It is needed for the lessons in `owner_read.applies_to` of `a1.json`, and when the
-   teacher record holds a question for the owner or a doubt about the plan. Only the owner approves. You record the link:
+   teacher record holds a question for the owner or a doubt about the plan. Only the owner approves. After the
+   final review, the owner can copy this sentence and fill in the page and its current fingerprint.
+
+   `Approved <page> <fingerprint>. OK to publish.`
+
+   Keep any explanation in a separate comment. Record the link to the approval.
 
    ```bash
    .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <link or #number>
    ```
 
-4. **Prove that nothing is open.** For every kind of page, run the block after "Before step 13" in the
-   [A1 course guide](../../plans/a1-course/README.md#how-a-lesson-is-made). It collects the issue, the pull request and its
-   review threads for `check-conditions`, which checks nothing without them. Then, on a fresh `build:shell`:
-   `.venv/bin/python -m scripts.review.teacher_read check`.
+4. **Prove that nothing is open.** Give each ticket its own keyword in the PR body, such as `Refs #9` and
+   `Refs #12` on separate lines. Collect the PR and review
+   threads as in [the A1 course guide](../../plans/a1-course/README.md#how-a-lesson-is-made). Run
+   `.venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$out/pr.json" --linked-issues`
+   to check every linked ticket and its comments. After resolving a point, replace its original heading or line
+   with `MUST: resolved`. For a clean report write `MUST: none` on one line. On a fresh `build:shell`, run `.venv/bin/python -m scripts.review.teacher_read check --verify-github-comments`.
 5. **Land** with the `full-send` skill, when the approval and green CI are on the same head. Take off `[hold]` and the `hold`
    label first.
 6. **Look at the public page** when the site is deployed, and record it:

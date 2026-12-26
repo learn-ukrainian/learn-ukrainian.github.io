@@ -65,12 +65,15 @@ from scripts.lexicon.runner.ulif_dictua_parse import (
     parse_ulif_paradigm,
     parse_ulif_relation_groups,
 )
+from scripts.lib.request_identity import build_user_agent
 
 ULIF_URL = "https://lcorp.ulif.org.ua/dictua/"
 REGISTRY_FEED_URL = ULIF_URL + "registry-feed.aspx"
-USER_AGENT = (
-    "learn-ukrainian-atlas/1.0 (noncommercial educational ULIF per-lemma fetch; issue #5230; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+USER_AGENT = build_user_agent(
+    "learn-ukrainian-atlas",
+    "1.0",
+    "noncommercial educational ULIF per-lemma fetch",
+    "issue #5230",
 )
 MIN_DELAY_SECONDS = 1.0
 REQUEST_TIMEOUT_SECONDS = 30

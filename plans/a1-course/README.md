@@ -7,7 +7,7 @@ It is a draft until the independent Ukrainian review approves it. The findings o
 | --- | --- |
 | [`words-by-lesson.md`](words-by-lesson.md) | The readable page. Written from the tables; do not edit it. |
 | `words.tsv` | One row a word: where it is new, where it returns, meaning, stress, level, sources, doubts. |
-| `lessons.tsv` | The outline: number, unit, title, example sentence, lesson or review. |
+| `lessons.tsv` | The outline: number, unit, title, example sentence, lesson or review, and what it teaches. |
 | `standard-exceptions.tsv` | Words of the State Standard's lists that are not in the course, each with the reason. |
 | `check_words.py` | Checks the list. `--self-test` plants errors that must be caught. `--page` writes the page. |
 
@@ -32,7 +32,7 @@ one A1 textbook has 1,656.
 - **Load.** A lesson brings back at most 44 words, a review at most 77 (Unit 4, because of the hundreds).
   Most need only one line of practice.
 - **By ear.** In lessons 1-6 a word with a letter not yet taught is marked `ear`. The learner hears it first.
-- **Closed sets.** Lessons 13, 21, 31, 50, 51, 70 and 71 teach numbers, days, months or hours. A set is
+- **Closed sets.** The table marks the lessons that teach numbers, days, months or hours. A set is
   taught whole, so these lessons may have more words to use than the others.
 - **Forms.** `lemma` is the VESUM headword when the course teaches another form (`відчинено`, `навушники`).
   `also` has the feminine, a second form, or a plural the learner needs at once (`діти`, `люди`, `очі`).
@@ -80,10 +80,45 @@ them as bad, but the law and PULS use `поліцейський`, so the learner
   plan of the lesson, and draw the letter yourself. Then `letterStrokes.ts` gets the form and `letterGuides.ts` the arrows and
   the texts; the lesson only names its letters: `letterGuides('П', 'Р')`.
 
+## What is checked in each lesson
+
+The `teaches` column in [lessons.tsv](lessons.tsv) selects the checks and the teacher's questions.
+It follows the [outline](outline.md). A lesson can have several entries separated by semicolons.
+For example, lesson 29 has `conversation; grammar: accusative of things`. Lesson 26 has `review`.
+The lesson plan gives the details. Of 114 lessons, 93 are ordinary lessons, 14 are reviews and
+seven teach letters or handwriting.
+
+| The lesson teaches | What to check |
+| --- | --- |
+| All lessons | Can a beginner solve each exercise with the words and forms taught so far? Check the key, feedback, spelling, stress, dictionary forms and possible Russianisms. Check the language and length against the unit. The word table schedules later practice. |
+| Grammar | Show one new point in a situation before explaining it. Have learners use it in sentences. Look for forms taught too early. |
+| Conversation | Would people say this? Keep the right form of address. Give the learner a turn. |
+| A closed set | Include every member and practise each by ear and in writing, including those met earlier. |
+| Letters or handwriting | Check example words, handwriting, italics and the letters needed for each exercise. |
+| Review | Introduce no words or grammar. Bring back the unit's words and grammar. Finish with the task the unit promised. |
+
+Give the main passage the section ID `main-text`. The check counts Ukrainian words in its prose and
+dialogue lines, including one-letter words. Lesson 1 uses its original `hello` section. The five
+length bands come from the outline. The share of Ukrainian letters in the lesson prose is printed
+for guidance. Units 1–6 keep English directions, units 4–6 have bilingual teaching headings and familiar
+instructions switch to Ukrainian from unit 7. The teacher judges the explanations against the unit.
+
+A `closed set` entry names the members by their `word` in `words.tsv`. A `TypeWords` dictation
+can cover both listening and writing. The check uses the dictionary readings of inflected answers.
+Run the course checker and the teacher’s automatic checks before the reading. The teacher receives the questions for the selected kinds,
+the unit sequence, and the grammar and words taught earlier.
+
 ## How a lesson is made
 
 The exact ordered workflow and its proof records live in [`plans/workflow/a1.json`](../workflow/a1.json). A step without
 its record stops the next one, and a step can only be removed with a link to the owner's decision.
+
+Owner readings and workflow decisions link one full GitHub comment URL (`#issuecomment-<ID>` or `#discussion_r<ID>`)
+with an explicit non-negated owner approval line naming the page and fingerprint (or workflow file and step). Because
+automated workers currently post under the same GitHub login as the owner, `scripts/review/teacher_read.py` rejects
+GitHub App posts and agent-attributed comment bodies, but full login-level separation would require a separate bot
+account. To stamp `sound_check_run` provenance in `receipt.json`, the reviewer runs `--receipts` on the configured
+main server (`LEARN_UKRAINIAN_SERVER_ROLE=main-server`).
 
 | Step | Who |
 | --- | --- |
@@ -93,7 +128,7 @@ its record stops the next one, and a step can only be removed with a link to the
 | 4. Edit the English and tone, propose any Ukrainian changes and record the edits in the lesson's `edit-notes.md` | Astra |
 | 5. Run every check that fits what this lesson teaches with `scripts/a1_course/check.py` and `scripts/review/teacher_read.py check-a1`, then repair what the checks find | the writer |
 | 6. Try Anna Ohoiko's free recordings first, then Wikimedia Commons, then our own computer voice. Check the sound. A model given only a transcript cannot count as a listener. | sound worker |
-| 7. Read the finished page as a teacher in parts and as a whole, using the private tutor instructions, lesson plan and phone images | Gemini Neon |
+| 7. Read the finished page as a teacher, section by section, using the private tutor instructions, lesson plan and phone images | Gemini Neon |
 | 8. Check the Ukrainian against the dictionaries | Sol |
 | 9. Repair each confirmed problem from both readings or record evidence for declining it in `plans/teacher-reads/` | page worker |
 | 10. Check each repair again until the problem is resolved | the reader who raised the point |
@@ -102,8 +137,8 @@ its record stops the next one, and a step can only be removed with a link to the
 | 13. Freeze and publish the lesson after the review of record and any required owner approval | publisher |
 | 14. Check the public page and record the result with `record-live` | Gemini Neon |
 
-For step 7, `scripts/review/teacher_read.py prepare --parts` includes every exercise item, tiled phone pictures,
-the plan, prior and next lessons and standing decisions. Ask whether a heading or English explanation could
+For step 7, `scripts/review/teacher_read.py prepare --parts` writes one order for each group of
+sections. Each order includes every exercise item, tiled phone pictures, the plan, prior and next lessons and standing decisions. Ask whether a heading or English explanation could
 be mistaken for a grammar term or mislead a beginner. Report doubts about the plan separately. Sound is checked
 in step 6. Only the fingerprint of the private tutor instructions goes in the repository.
 
@@ -133,7 +168,7 @@ jq -e --slurpfile pages "$out/thread-pages.json" '
   else error("Missing review thread data") end
 ' "$out/pr-fields.json" > "$out/pr.json"
 .venv/bin/python -m scripts.review.teacher_read check-conditions \
-  --issue-json "$out/issue.json" --pr-json "$out/pr.json"
+  --pr-json "$out/pr.json" --linked-issues
 ```
 
 **Replacing even one word recording** makes step 6 and every later step outdated, even when the text
@@ -176,6 +211,7 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; none is lost, silent, cut, late or much louder than the others |
 | Sounds | each recording clearly says its word: no і for и, no и for і or е, no а for a weak о, no hard ґ for г, no soft consonant before е or и, no missing end; two words that an exercise asks to tell apart by ear differ clearly and are said by one speaker |
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
+| Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
 
 CI has no dictionaries. So the writer runs the check with `--receipts`: it asks VESUM and the stress sources and
 writes their answers to `lessons/lesson-NN/receipt.json`, which is committed with the lesson. When the Ukrainian on

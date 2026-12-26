@@ -39,6 +39,7 @@ import scripts  # noqa: F401  (binds the product roots for the installed release
 
 try:
     from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
+    from lu_machinery.storage.topology import StoreRefusal, resolve_store
 except ModuleNotFoundError as exc:
     # Script execution puts the script directory on sys.path, so the
     # top-level package is absent (exc.name == "scripts"). Any other
@@ -52,6 +53,7 @@ except ModuleNotFoundError as exc:
     if str(_scripts_dir) not in sys.path:
         sys.path.insert(0, str(_scripts_dir))
     from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly  # type: ignore[no-redef]
+    from lu_machinery.storage.topology import StoreRefusal, resolve_store  # type: ignore[no-redef]
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -2257,8 +2259,21 @@ def verify_deck_with_vesum(
     Hyphenated repeated forms and particle combinations are validated directly
     or through their constituent elements.
     """
-    default_db = PROJECT_ROOT / "data/vesum.db"
-    resolved_path = Path(vesum_db_path) if vesum_db_path else default_db
+    if vesum_db_path is not None:
+        resolved_path = Path(vesum_db_path)
+    else:
+        resolved = resolve_store("vesum", PROJECT_ROOT)
+        if isinstance(resolved, StoreRefusal):
+            return {
+                "total_cards": len(cards),
+                "target_tokens_count": 0,
+                "missing_targets": [],
+                "empty_cards": [],
+                "vesum_verified": None,
+                "status": "skipped",
+                "message": f"VESUM database unavailable ({resolved.reason})",
+            }
+        resolved_path = resolved.path
 
     if not resolved_path.exists() or resolved_path.stat().st_size == 0:
         return {
