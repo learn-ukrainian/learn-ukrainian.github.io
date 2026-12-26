@@ -1737,9 +1737,9 @@ def check_linked_tickets(pr: dict[str, Any], *, closing_only: bool = False, root
             links[number] = closes or links.get(number, False)
     if not links and not closing_only:
         return ["No linked ticket for this page. Add Refs #N to the pull request body."]
-    files = pr.get("files", [])
+    files = pr.get("files", [] if closing_only else None)
     if not isinstance(files, list) or not all(isinstance(f, dict) and isinstance(f.get("path"), str) for f in files):
-        return ["Unreadable PR file list"]
+        return ["No readable file list of the pull request. Add number,files to gh pr view --json."]
     paths = {f["path"] for f in files}
     tickets: dict[str, set[int]] = {page: set() for path in paths if (page := _changed_page(path))}
     faults = []
@@ -1754,9 +1754,9 @@ def check_linked_tickets(pr: dict[str, Any], *, closing_only: bool = False, root
                 named.add(page)
         # A reference to a parent epic must not import its backlog. Never skip
         # a closing link or mistake a page's own acceptance list for an epic.
-        if not closes and not named and len(links) > 1 and (
-            any(isinstance(label, dict) and label.get("name") == "epic" for label in ticket.get("labels", []))
-            or (re.search(r"(?im)^## Acceptance\b", body) and re.search(r"\bAC-\d+", body))
+        if not closes and len(links) > 1 and (
+            any(isinstance(label, dict) and label.get("name") == "epic" for label in ticket.get("labels") or [])
+            or (not named and re.search(r"(?im)^## Acceptance\b", body) and re.search(r"\bAC-\d+", body))
         ):
             continue
         for page in named:
@@ -4395,7 +4395,7 @@ def check_all(
             if owner_rec is None:
                 extra_q = (
                     f" (open in edit-notes.md: {'; '.join(open_owner_lines)}. Once answered, end the line with "
-                    "“settled: <answer>” or tick its box. With no question write “Questions for the owner: none”)"
+                    "“settled: <answer>” and tick any open box. With no question write “Questions for the owner: none”)"
                 ) if open_owner_lines else ""
                 faults.append(
                     f"{page}: missing owner_read record at "

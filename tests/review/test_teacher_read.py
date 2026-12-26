@@ -3333,7 +3333,7 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
 def test_case_4_30_4_31_every_linked_ticket_is_checked(word: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """An unchecked box on the second ticket cannot disappear behind a clean first one."""
     pr = tmp_path / "pr.json"
-    pr.write_text(json.dumps({"body": f"Refs #9\n{word} #12", "comments": [], "reviewThreads": []}))
+    pr.write_text(json.dumps({"body": f"Refs #9\n{word} #12", "comments": [], "reviewThreads": [], "files": []}))
     tickets = {9: "", 12: "- [ ] Listen again"}
     monkeypatch.setattr(tr, "fetch_ticket", lambda n: {"body": tickets[n], "comments": []}, raising=False)
     args = ["check-conditions", "--pr-json", str(pr), "--linked-issues"]
@@ -3886,10 +3886,15 @@ def test_n16_unrelated_ticket_cannot_stand_in_for_page(file: str, monkeypatch: p
     assert tr.check_linked_tickets(pr)
     ticket["title"] = "Read lesson-05, reading, subject and battle"
     assert not tr.check_linked_tickets(pr)
+    assert tr.check_linked_tickets({"body": "Refs #100"})  # Without a file list nothing proves the page.
 
 
-def test_h11_open_epic_cannot_block_a_clean_page_ticket(monkeypatch: pytest.MonkeyPatch) -> None:
-    tickets = {1: {"title": "a1/lesson-05", "comments": []}, 2: {"body": "## Acceptance\n- [ ] **AC-01** Parent"}}
+@pytest.mark.parametrize("epic", [
+    {"body": "## Acceptance\n- [ ] **AC-01** Parent"},
+    {"body": "- [ ] lesson-05\n- [ ] lesson-06", "labels": [{"name": "epic"}]},
+], ids=["acceptance-list", "label-and-page-names"])
+def test_h11_open_epic_cannot_block_a_clean_page_ticket(monkeypatch: pytest.MonkeyPatch, epic: dict) -> None:
+    tickets = {1: {"title": "a1/lesson-05", "comments": []}, 2: epic}
     monkeypatch.setattr(tr, "fetch_ticket", tickets.__getitem__)
     pr = {"body": "Closes #1\nRefs #2", "files": [{"path": "site/src/data/a1/lessons/lesson-05/lesson.ts"}]}
     assert not tr.check_linked_tickets(pr)
