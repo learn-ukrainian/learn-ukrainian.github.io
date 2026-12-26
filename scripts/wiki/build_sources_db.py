@@ -184,6 +184,7 @@ CREATE TRIGGER IF NOT EXISTS textbooks_ai AFTER INSERT ON textbooks BEGIN
     INSERT INTO textbooks_fts(rowid, title, text) VALUES (new.id, new.title, new.text);
 END;
 CREATE INDEX IF NOT EXISTS idx_textbooks_subject ON textbooks(subject);
+CREATE INDEX IF NOT EXISTS idx_textbooks_chunk_id ON textbooks(chunk_id);
 
 CREATE TABLE IF NOT EXISTS external_articles (
     id INTEGER PRIMARY KEY,
@@ -241,6 +242,8 @@ CREATE TRIGGER IF NOT EXISTS literary_ai AFTER INSERT ON literary_texts BEGIN
 END;
 CREATE INDEX IF NOT EXISTS idx_literary_period ON literary_texts(language_period);
 CREATE INDEX IF NOT EXISTS idx_literary_work_id ON literary_texts(work_id);
+CREATE INDEX IF NOT EXISTS idx_literary_source_file ON literary_texts(source_file);
+CREATE INDEX IF NOT EXISTS idx_literary_chunk_id ON literary_texts(chunk_id);
 CREATE INDEX IF NOT EXISTS idx_literary_period_genre ON literary_texts(language_period, genre);
 
 -- === Standard indexed tables (dictionaries — headword lookup) ===
