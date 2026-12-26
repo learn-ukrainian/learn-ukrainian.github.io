@@ -1,33 +1,33 @@
 - word: пора року
   translation: season
   pos: phrase
-  example: "Моя улюблена пора року - осінь."
+  example: "Моя улюблена пора року — осінь."
 - word: весна
   translation: spring
   pos: noun
-  example: "Навесні дерева розквітають."
+  example: "Весна — моя улюблена пора року."
 - word: літо
   translation: summer
   pos: noun
-  example: "Улітку часто спекотно."
+  example: "Це літо було спекотне."
 - word: осінь
   translation: autumn, fall
   pos: noun
-  example: "Восени листя жовтіє."
+  example: "Настала золота осінь."
 - word: зима
   translation: winter
   pos: noun
-  example: "Узимку може бути мороз."
+  example: "Цього року зима холодна."
 - word: погода
   translation: weather
   pos: noun
   example: "Яка сьогодні погода?"
 - word: сонячно
-  translation: sunny
+  translation: (it is) sunny
   pos: adverb
   example: "Сьогодні сонячно."
 - word: хмарно
-  translation: cloudy
+  translation: (it is) cloudy
   pos: adverb
   example: "Хмарно, але тепло."
 - word: дощ
@@ -46,8 +46,12 @@
   translation: to blossom
   pos: verb
   example: "Навесні все розквітає."
+- word: танути
+  translation: to melt (process)
+  pos: verb
+  example: "Сніг танув цілий день."
 - word: розтанути
-  translation: to melt
+  translation: to melt away (result)
   pos: verb
   example: "Сніг нарешті розтанув."
 - word: свято
@@ -62,10 +66,10 @@
   translation: Christmas
   pos: noun
   example: "На Різдво ми готуємо кутю."
-- word: Святий Вечір
-  translation: Christmas Eve, Holy Evening
-  pos: phrase
-  example: "Святий Вечір - це вечеря перед Різдвом."
+- word: Святвечір
+  translation: Christmas Eve
+  pos: noun
+  example: "Святвечір — вечір напередодні Різдва."
 - word: Новий рік
   translation: New Year
   pos: phrase
@@ -77,15 +81,19 @@
 - word: Вербна неділя
   translation: Palm Sunday
   pos: phrase
-  example: "Вербна неділя є перед Великоднем."
+  example: "Вербну неділю відзначають за тиждень до Великодня."
 - word: писанка
   translation: decorated Easter egg
   pos: noun
   example: "Мені подобаються кольорові писанки."
+- word: крашанка
+  translation: Easter egg dyed a single colour
+  pos: noun
+  example: "У кошику лежать червоні крашанки."
 - word: кутя
   translation: kutia, Christmas ritual dish
   pos: noun
-  example: "Кутя - різдвяна страва."
+  example: "Кутя — різдвяна страва."
 - word: колядка
   translation: Christmas carol
   pos: noun
@@ -105,7 +113,7 @@
 - word: День Незалежності
   translation: Independence Day
   pos: phrase
-  example: "День Незалежності - державне свято."
+  example: "День Незалежності — державне свято."
 - word: День Конституції
   translation: Constitution Day
   pos: phrase
@@ -113,7 +121,11 @@
 - word: захисник
   translation: defender, masculine
   pos: noun
-  example: "У цей день згадують захисників і захисниць України."
+  example: "Мій брат — захисник України."
+- word: захисниця
+  translation: defender, feminine
+  pos: noun
+  example: "Моя сестра — захисниця України."
 - word: врожай
   translation: harvest
   pos: noun

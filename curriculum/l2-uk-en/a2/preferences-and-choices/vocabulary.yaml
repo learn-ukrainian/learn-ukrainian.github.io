@@ -7,7 +7,7 @@
   pos: noun
   example: "На мою думку, зустріч має бути короткою."
 - word: подобатися
-  translation: to be liked
+  translation: to appeal to, to be liked
   pos: verb
   example: "Мені подобається цей фільм."
 - word: воліти
@@ -23,11 +23,11 @@
   pos: noun
   example: "Це складний вибір для групи."
 - word: згоден
-  translation: agree, masculine
+  translation: in agreement, masculine
   pos: adjective
-  example: "Я згоден з цією думкою."
+  example: "Я згоден із цією думкою."
 - word: згодна
-  translation: agree, feminine
+  translation: in agreement, feminine
   pos: adjective
   example: "Я згодна, але маю питання."
 - word: погоджуватися
@@ -39,7 +39,7 @@
   pos: adverb
   example: "Безумовно, це зручний варіант."
 - word: рація
-  translation: rightness, reason in the phrase мати рацію
+  translation: rightness (мати рацію — to be right)
   pos: noun
   example: "Ви маєте рацію."
 - word: інакше
@@ -49,15 +49,15 @@
 - word: дозволити
   translation: to allow, to permit
   pos: verb
-  example: "Дозвольте не погодитися з цією думкою."
+  example: "Дозвольте не погодитися із цією думкою."
 - word: незгода
   translation: disagreement
   pos: noun
-  example: "Ввічлива незгода має причину."
+  example: "Він пояснив свою незгоду."
 - word: навпаки
   translation: on the contrary
   pos: adverb
-  example: "Навпаки, я вважаю, що це добрий план."
+  example: "Тобі холодно? А мені, навпаки, спекотно."
 - word: переконаний
   translation: convinced, masculine
   pos: adjective
@@ -76,20 +76,20 @@
   example: "Варто почати раніше, адже зустріч довга."
 - word: по-перше
   translation: firstly
-  pos: phrase
+  pos: adverb
   example: "По-перше, це дешевше."
 - word: по-друге
   translation: secondly
-  pos: phrase
+  pos: adverb
   example: "По-друге, це ближче до дому."
 - word: крім того
   translation: besides, moreover
   pos: phrase
   example: "Крім того, вокзал ближче до центру."
 - word: на завершення
-  translation: in conclusion, to finish
+  translation: in conclusion
   pos: phrase
-  example: "На завершення, це спокійніший варіант."
+  example: "На завершення додам, що квитки вже є."
 - word: компроміс
   translation: compromise
   pos: noun

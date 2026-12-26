@@ -1682,19 +1682,19 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/nature-and-traditions/activities.yaml",
-      "sha256": "d4c04ae4cf6354fa63b8c14163b0b692f737c1f9a5160129f0416240e15b7a2e"
+      "sha256": "47d771ade91432bb48908d5d7e76946760b2e816e978d73521f6f0eb38d2d3c6"
     },
     {
       "path": "curriculum/l2-uk-en/a2/nature-and-traditions/module.md",
-      "sha256": "3d6c5da51a4c459f0dcdc2414daa90e4f05eab4bd1e3805c61d6a4d98bb073cb"
+      "sha256": "a5d634432ffc6f64439998bcc1dacaee06d1a034e0f005d4df5cc84f941517f8"
     },
     {
       "path": "curriculum/l2-uk-en/a2/nature-and-traditions/resources.yaml",
-      "sha256": "9df7512e5b27f75593f918d868f3f5b0de9d6a1cfef27ed0652d87226a15134e"
+      "sha256": "75a797406fd659421bc22394a2ec1547b09f943f6f9d82a31430496c7cf3b14b"
     },
     {
       "path": "curriculum/l2-uk-en/a2/nature-and-traditions/vocabulary.yaml",
-      "sha256": "1d9de8e482d532b5e9642b73e4c20a071ff2c20b7066414d4732f9c71fee4a2d"
+      "sha256": "c27992f17466f1b9a1f2f7f3635ecf752375668d39b62c190e27dae50c496f89"
     },
     {
       "path": "curriculum/l2-uk-en/a2/numerals-and-cases/activities.yaml",
@@ -1762,19 +1762,19 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/preferences-and-choices/activities.yaml",
-      "sha256": "262e798b4009a3194c3fd80068e9d121e367da7b0191f805dc54ac1e1edab636"
+      "sha256": "255671f1a81495329bd3b47b4e66342433d710119fbf0aa4c6b752cd4b31ce03"
     },
     {
       "path": "curriculum/l2-uk-en/a2/preferences-and-choices/module.md",
-      "sha256": "8b4ac81d303724833187bb144ad29cc771ab31b5b045de5a4213e3f94e55f0b5"
+      "sha256": "3caf661e19988ae9414e537a5bf6402ddb20aa3de8a216f8ea485ed428a395cc"
     },
     {
       "path": "curriculum/l2-uk-en/a2/preferences-and-choices/resources.yaml",
-      "sha256": "4feaecb2972def8d81d4a0859652782a65c6a043532a54f8b20854b43f878688"
+      "sha256": "dc8b3247c61de7f15f701619dbc104ba60820c4b733acc28f557595981458c61"
     },
     {
       "path": "curriculum/l2-uk-en/a2/preferences-and-choices/vocabulary.yaml",
-      "sha256": "4673251997f54ad2ca7a2d85502cc026dc6acf2a36925acb8928188a22e197a4"
+      "sha256": "62d696e6172c6d2863de25ee5e0920574643a26e0b1463f6c381988a19b1d847"
     },
     {
       "path": "curriculum/l2-uk-en/a2/purpose-clauses/activities.yaml",
@@ -1794,19 +1794,19 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/real-conditionals/activities.yaml",
-      "sha256": "869ac9624381e7fb4e716703fede62bbffa52acac13f822235b1bea63f3d90ad"
+      "sha256": "767da11f48ede0fabc851f74f17678e48310a91a44a2d01e07be3031528896e5"
     },
     {
       "path": "curriculum/l2-uk-en/a2/real-conditionals/module.md",
-      "sha256": "19d374fabc7dbbdddca17dc219f141ac90b1b4884b6405b0e00f07b0125ab621"
+      "sha256": "dbb6b5f29d49b1d771fab9d6670f494f29718538b074d99878282ad5bb923f0d"
     },
     {
       "path": "curriculum/l2-uk-en/a2/real-conditionals/resources.yaml",
-      "sha256": "e15466f40fd223f150817fbc259bc5f66d0cb4da5ea67b13c2bb328714e56193"
+      "sha256": "53be8834f5a8199e4eaa3691cf3c29d9192391be6af57444513a63ea4a6b8a22"
     },
     {
       "path": "curriculum/l2-uk-en/a2/real-conditionals/vocabulary.yaml",
-      "sha256": "3652fddf4fa6ffad59941e3b4b70414e9551965c894b0ff4a254cb137e98caf4"
+      "sha256": "53474dfdc74ba7b3de56f61cee37b67da0a9c192f31b312827ac8236a9731007"
     },
     {
       "path": "curriculum/l2-uk-en/a2/relative-clauses/activities.yaml",
@@ -13502,7 +13502,7 @@
     },
     {
       "path": "site/src/content/docs/a2/nature-and-traditions.mdx",
-      "sha256": "ff2e08eb6dfbe0dc2ff8ce054c60c8118b9237d97f65934db68a8dba751dee79"
+      "sha256": "c8bde0806828831d6cba4958ba88f6ce94f5db39ada1443d94b67cc8b4181111"
     },
     {
       "path": "site/src/content/docs/a2/numerals-and-cases.mdx",
@@ -13522,7 +13522,7 @@
     },
     {
       "path": "site/src/content/docs/a2/preferences-and-choices.mdx",
-      "sha256": "e0d0205dbbfc5b6d61c7ef31997705312f04939f677365e8d757240bb7e17a14"
+      "sha256": "5ef893eabd416bea4acd302f7d8a8b165002642bd210b926656ea8aab88b6681"
     },
     {
       "path": "site/src/content/docs/a2/purpose-clauses.mdx",
@@ -13530,7 +13530,7 @@
     },
     {
       "path": "site/src/content/docs/a2/real-conditionals.mdx",
-      "sha256": "1fb4427c561d96554109a5d579e925261dae132d98ce7e756cbe11865e791d98"
+      "sha256": "55f1c68d64db8e2113501c1ffeec520bc55f34fedc30b8db02a056bbc2096dc2"
     },
     {
       "path": "site/src/content/docs/a2/relative-clauses.mdx",
