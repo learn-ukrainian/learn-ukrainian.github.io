@@ -149,7 +149,7 @@
             {
               "id": "n4",
               "n": "4",
-              "html": "<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIu&amp;P21DBN=&amp;S21FMT=eiu_all&amp;S21P03=TRN%3D&amp;S21STR=Litovsko_moskovska_viyna_1512_1522\">Борис Черкас, «Литовсько-московська війна 1512–1522»</a> подає дату 31 липня, <a href=\"https://localhistory.org.ua/texts/statti/bitva-velika-i-krivava-z-moskovitom/\">Володимир Гуцул</a> — 30 липня. Там само про шлях до Вільна."
+              "html": "<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIu&amp;P21DBN=&amp;S21FMT=eiu_all&amp;S21P03=TRN%3D&amp;S21STR=Litovsko_moskovska_viyna_1512_1522\">Борис Черкас у статті «Литовсько-московська війна 1512–1522»</a> подає дату 31 липня, <a href=\"https://localhistory.org.ua/texts/statti/bitva-velika-i-krivava-z-moskovitom/\">Володимир Гуцул</a> — 30 липня. Там само про шлях до Вільна."
             }
           ]
         },
@@ -487,7 +487,7 @@
           "body": [
             {
               "type": "text",
-              "html": "А чому московити не вдарили, поки перейшла тільки половина? Посол Герберштейн переказує відповідь головного <a class=\"word\" href=\"#w-voievoda\">воєводи</a> Івана Челядніна. Розіб’ємо цих — лишаться ті. Хай перейдуть усі, тоді й поженемо їх до Москви, як худобу. Чи справді він так сказав? Герберштейн при цьому не був. Але згодом він бачив Челядніна, і ми ще побачимо, де саме."
+              "html": "А чому московити не вдарили, коли перейшла тільки половина? Посол Герберштейн переказує відповідь головного <a class=\"word\" href=\"#w-voievoda\">воєводи</a> Івана Челядніна. Розіб’ємо цих — лишаться ті. Хай перейдуть усі, тоді й поженемо їх до Москви, як худобу. Чи справді він так сказав? Герберштейн при цьому не був. Але згодом він бачив Челядніна, і ми ще побачимо, де саме."
             }
           ],
           "notes": [
@@ -807,7 +807,7 @@
           "body": [
             {
               "type": "text",
-              "html": "Після обіду їх відіслали до короля. Челядніна тримали у Вільні в залізі. Там його й побачив Герберштейн, коли їхав послом до Москви. Утішав, як умів, і позичив кілька золотих. Борг повернули в Москві: бранці написали туди листи."
+              "html": "Після обіду їх відіслали до короля. Челядніна тримали у Вільні в кайданах. Там його й побачив Герберштейн, коли їхав послом до Москви. Утішав, як умів, і позичив кілька золотих. Борг повернули в Москві: бранці написали туди листи."
             }
           ],
           "notes": [
@@ -1046,7 +1046,7 @@
                 {
                   "id": "n39",
                   "n": "39",
-                  "html": "«Свідки» — <a href=\"https://www.m-zharkikh.name/uk/History/Monographs/SmolenskWar1512-14/Sources/Sep1514.html\">лист короля від 25 вересня</a>. <a href=\"https://archive.org/details/idiariidimarinos19sanu/page/n204/mode/1up\">Щоденник Марино Санудо, стовпець 385</a>. <a href=\"https://www.llti.lt/failai/SLL21_Str_Ciurinskas.pdf#page=5\">Мінтаутас Чюрінскас, с. 321</a>."
+                  "html": "«Свідки» — <a href=\"https://www.m-zharkikh.name/uk/History/Monographs/SmolenskWar1512-14/Sources/Sep1514.html\">лист короля від 25 вересня</a>. <a href=\"https://archive.org/details/idiariidimarinos19sanu/page/n204/mode/1up\">Щоденник Маріно Санудо, стовпець 385</a>. <a href=\"https://www.llti.lt/failai/SLL21_Str_Ciurinskas.pdf#page=5\">Мінтаутас Чюрінскас, с. 321</a>."
                 }
               ]
             }
@@ -1074,7 +1074,7 @@
             {
               "id": "n40",
               "n": "40",
-              "html": "Дереворит із книжки Анджея Кшицького, друкарня Яна Галлера, 1515 рік: <a href=\"https://rcin.org.pl/Content/240663/WA303_277012_A512-67-2023_OiR-Niedzwiedz.pdf#page=10\">Якуб Нєдзьвєдзь, с. 67–68</a>. Подвійний хрест на щиті й хоругві — знак литовського війська. <a href=\"https://localhistory.org.ua/texts/statti/bitva-velika-i-krivava-z-moskovitom/\">Гуцул</a> називає це єдиним прижиттєвим портретом Острозького."
+              "html": "Дереворит із книжки Анджея Кшицького, друкарня Яна Галлера, 1515 рік: <a href=\"https://rcin.org.pl/Content/240663/WA303_277012_A512-67-2023_OiR-Niedzwiedz.pdf#page=10\">Якуб Недзведзь, с. 67–68</a>. Подвійний хрест на щиті й хоругві — знак литовського війська. <a href=\"https://localhistory.org.ua/texts/statti/bitva-velika-i-krivava-z-moskovitom/\">Гуцул</a> називає це єдиним прижиттєвим портретом Острозького."
             }
           ]
         },
@@ -1115,7 +1115,7 @@
             {
               "id": "n41",
               "n": "41",
-              "html": "<a href=\"https://localhistory.org.ua/rubrics/painting/bitva-pid-orsheiu-sim-faktiv-pro-kartinu-na-iakii-zobrazhena-velika-peremoga-nad-moskovitami/\">Гуцул про картину</a>, розділи 2, 3 і 5. Він датує її 1525–1535 роками. <a href=\"https://rcin.org.pl/Content/240663/WA303_277012_A512-67-2023_OiR-Niedzwiedz.pdf#page=11\">Нєдзьвєдзь (с. 69)</a> припускає, що її намалювали в 1540-х."
+              "html": "<a href=\"https://localhistory.org.ua/rubrics/painting/bitva-pid-orsheiu-sim-faktiv-pro-kartinu-na-iakii-zobrazhena-velika-peremoga-nad-moskovitami/\">Гуцул про картину</a>, розділи 2, 3 і 5. Він датує її 1525–1535 роками. <a href=\"https://rcin.org.pl/Content/240663/WA303_277012_A512-67-2023_OiR-Niedzwiedz.pdf#page=11\">Недзведзь (с. 69)</a> припускає, що її намалювали в 1540-х."
             }
           ]
         },
@@ -1326,7 +1326,7 @@
             {
               "mark": "4",
               "name": "Вільно",
-              "html": "Столиця Литви, тепер Вільнюс. Тут писав Пізон і сидів у залізі Челяднін.",
+              "html": "Столиця Литви, тепер Вільнюс. Тут писав Пізон і сидів у кайданах Челяднін.",
               "to": "p10"
             },
             {
@@ -1431,7 +1431,7 @@
             },
             {
               "date": "1515",
-              "here": "У Кракові надрукували дереворит із битвою. <a href=\"https://rcin.org.pl/Content/240663/WA303_277012_A512-67-2023_OiR-Niedzwiedz.pdf#page=10\">Нєдзьвєдзь</a>",
+              "here": "У Кракові надрукували дереворит із битвою. <a href=\"https://rcin.org.pl/Content/240663/WA303_277012_A512-67-2023_OiR-Niedzwiedz.pdf#page=10\">Недзведзь</a>",
               "world": "Королі й імператор з’їхалися до Відня і помирилися. <a href=\"https://heritage.oa.edu.ua/assets/files/ulyanovskyi_KIO.pdf\">Ульяновський, с. 54</a>"
             },
             {
@@ -1606,7 +1606,7 @@
             {
               "id": "w-zasidka",
               "word": "за́сідка",
-              "meaning": "місце, де ховаються, щоб напасти зненацька."
+              "meaning": "місце, де ховаються, щоб напасти зненацька, або загін вояків, які там чатують."
             },
             {
               "id": "w-kelykh",
