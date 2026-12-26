@@ -532,7 +532,7 @@
   flex: 1 1 160px;
   max-width: 100%;
   display: grid;
-  grid-template-rows: minmax(130px, auto);
+  grid-template: minmax(130px, auto) / 100%;
   height: auto;
   overflow-wrap: break-word;
   text-align: center;
@@ -540,6 +540,7 @@
 
 .flashcards .flashcard-inner {
   display: grid;
+  grid-template-columns: 100%;
   height: auto;
 }
 
@@ -548,6 +549,11 @@
   position: static;
   grid-area: 1 / 1;
   height: auto;
+}
+
+/* A word wider than the whole row breaks inside its card. */
+.flashcards .flashcard span {
+  max-width: 100%;
 }
 
 .flashcards [lang='uk'] {

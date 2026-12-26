@@ -25,9 +25,11 @@ const pageCards: Card[] = ['a1-v1', 'a2'].flatMap((level) => {
 });
 const longestWord = (text: string) => Math.max(...text.split(/\s+/).map((word) => word.length));
 const longest = (size: (card: Card) => number) => [...pageCards].sort((a, b) => size(b) - size(a)).slice(0, 50);
+const wideWord = 'щ'.repeat(40); // wider than a whole row on a phone
 const cards = [...new Set([
   // Longer than any card today: the card must grow in height, not only in width.
   { front: 'слово '.repeat(40), back: 'word '.repeat(40), subtitle: 'пояснення '.repeat(10) },
+  { front: wideWord, back: wideWord },
   ...longest((card) => longestWord(card.front)),
   ...longest((card) => longestWord(card.back)),
   ...longest((card) => card.front.length),
@@ -57,11 +59,14 @@ describe('flashcards on a phone', () => {
 
   it.each([320, 360, 390, 1440])('no face cuts off, spills or splits a word at %ipx', async (width) => {
     await page.setViewportSize({ width, height: 800 });
-    const faults = await page.evaluate(() => {
+    const faults = await page.evaluate((wideWord) => {
       const found: string[] = [];
       const range = document.createRange();
+      const deck = document.querySelector('.flashcards')!.getBoundingClientRect();
       for (const face of document.querySelectorAll('.flashcard-front, .flashcard-back')) {
         const box = face.getBoundingClientRect();
+        // A face that grows with its text can still leave the deck, and with it the screen.
+        if (box.left < deck.left - 1 || box.right > deck.right + 1) found.push(`wider than the deck: ${face.textContent}`);
         for (const span of face.querySelectorAll('span')) {
           const node = span.firstChild!;
           for (const word of node.textContent!.matchAll(/[\p{L}\u0301'’ʼ]+/gu)) {
@@ -72,12 +77,13 @@ describe('flashcards on a phone', () => {
               found.push(`outside: ${word[0]}`);
             }
             // Chrome under test has no hyphenation dictionary, so any break is one without a hyphen.
-            if (lines.some((r) => r.top - lines[0].top > lines[0].height / 2)) found.push(`split: ${word[0]}`);
+            // Only a word that no row can hold may be split.
+            if (word[0] !== wideWord && lines.some((r) => r.top - lines[0].top > lines[0].height / 2)) found.push(`split: ${word[0]}`);
           }
         }
       }
       return found;
-    });
+    }, wideWord);
     expect(faults).toEqual([]);
   });
 
