@@ -1,0 +1,25 @@
+{
+  "page": "a2/instrumental-adjectives-pronouns",
+  "fingerprint": "sha256-v2-b64:gOXfDFeG-TFOJvE54lLW9M5MvKC8xQDS2J5a81l0IWM",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "4be22fdbe2fe2213c1768f791434bb43de3d2a9a8c8cc714331f20db74a10c0b",
+  "model": "gemini-4-neon",
+  "date": "2026-12-26",
+  "recordings_checked": false,
+  "could_count": 3,
+  "about_plan": [
+    "content_outline (Присвійні та вказівні займенники) contradicts itself and Правопис 2019 § 110 by writing «його/її/їхній не змінюються (його — незмінне, їхній відмінюється як прикметник)»: only possessive його and її are indeclinable, while їхній declines like a soft-group adjective (the finished page states this correctly).",
+    "content_outline and vocabulary_hints.recommended include «цим вечором (this evening — часове)», which is unidiomatic for 'this evening' in Ukrainian (normally «сьогодні ввечері» or genitive «цього вечора»; instrumental «вечором» is natural with descriptive modifiers like «теплим літнім вечором», which the page wisely used instead).",
+    "content_outline calls for a full declension table across all cases («повна таблиця відмінювання для твердої та м'якої груп прикметників») in a module dedicated specifically to the instrumental singular; the page sensibly limits tables to Nominative → Instrumental singular.",
+    "references (Голуб Grade 6, с. 179) overgeneralizes that «присвійні займенники відмінюються як прикметники»: per Правопис 2019 § 110, наш/ваш follow hard-group adjectives and їхній follows soft-group adjectives, whereas мій/твій/свій have their own pronominal declension and possessive його/її do not decline.",
+    "dialogue_situations uses «зі своєю старшою сестрою», but свій is missing from objectives and vocabulary_hints (the finished page properly adds свій and їхній to the lesson and vocabulary)."
+  ],
+  "must": [],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:gOXfDFeG-TFOJvE54lLW9M5MvKC8xQDS2J5a81l0IWM\", \"plan_sha256\": \"4be22fdbe2fe2213c1768f791434bb43de3d2a9a8c8cc714331f20db74a10c0b\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Підсумок\", \"issue\": \"Phrasing this in the singular after the general plural hard-group rule reads awkwardly and sounds narrower than what the lesson taught earlier (синій, літній, домашній); e.g. «У прикметників м’якої групи (як-от синій, літній, домашній) пишемо -ім.» would be smoother.\", \"quote\": \"У прикметника синій м’якої групи пишемо -ім.\"}, {\"place\": \"Прикметники твердої групи: добрим, доброю\", \"issue\": \"Grammatically correct, though «гарний брат» is a slightly unusual collocation in everyday speech compared with «з гарним другом» or «зі старшим братом».\", \"quote\": \"з гарним братом\"}, {\"place\": \"Типові помилки\", \"issue\": \"Minor extra space after the opening parenthesis.\", \"quote\": \"під тією лампою ( та → тією)\"}], \"about_plan\": [\"content_outline (Присвійні та вказівні займенники) contradicts itself and Правопис 2019 § 110 by writing «його/її/їхній не змінюються (його — незмінне, їхній відмінюється як прикметник)»: only possessive його and її are indeclinable, while їхній declines like a soft-group adjective (the finished page states this correctly).\", \"content_outline and vocabulary_hints.recommended include «цим вечором (this evening — часове)», which is unidiomatic for 'this evening' in Ukrainian (normally «сьогодні ввечері» or genitive «цього вечора»; instrumental «вечором» is natural with descriptive modifiers like «теплим літнім вечором», which the page wisely used instead).\", \"content_outline calls for a full declension table across all cases («повна таблиця відмінювання для твердої та м'якої груп прикметників») in a module dedicated specifically to the instrumental singular; the page sensibly limits tables to Nominative → Instrumental singular.\", \"references (Голуб Grade 6, с. 179) overgeneralizes that «присвійні займенники відмінюються як прикметники»: per Правопис 2019 § 110, наш/ваш follow hard-group adjectives and їхній follows soft-group adjectives, whereas мій/твій/свій have their own pronominal declension and possessive його/її do not decline.\", \"dialogue_situations uses «зі своєю старшою сестрою», but свій is missing from objectives and vocabulary_hints (the finished page properly adds свій and їхній to the lesson and vocabulary).\"]}\n",
+  "response_sha256": "dcfbcae64b7d4b62ca17afafd3125adf92091289938e47a16f874d9e95aead60",
+  "must_count": 0,
+  "recorded_at": "2026-12-26T03:04:35Z",
+  "step_timestamps": {
+    "teacher_reread": "2026-12-26T03:04:35Z"
+  }
+}
