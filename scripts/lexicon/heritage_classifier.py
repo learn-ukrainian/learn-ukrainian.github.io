@@ -30,8 +30,8 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from lu_machinery.lib.readonly_sqlite import SQLiteConnection
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
+from lu_machinery.storage.topology import StoreRefusal, resolve_store, unavailable_store_path
 
-SOURCES_DB = ROOT / "data" / "sources.db"
 LT_REPLACEMENTS = ROOT / "registry" / "lt_replacements.json"
 HERITAGE_PAIRS_YAML = ROOT / "registry" / "lexicon" / "heritage_pairs.yaml"
 
@@ -968,45 +968,11 @@ if hasattr(os, "register_at_fork"):
         os.register_at_fork(after_in_child=_clear_thread_local_cache_in_child)
 
 
-@lru_cache(maxsize=1)
-def _resolve_primary_checkout() -> Path | None:
-    """Primary checkout root via the shared ``.git`` common dir (#6571).
-
-    Returns None outside a git repo so callers fall back honestly.
-    """
-    try:
-        from lu_machinery.guardrails.worktree_containment import (
-            NotAGitRepositoryError,
-            resolve_main_root,
-        )
-    except ImportError:  # repo root on sys.path instead of scripts/
-        from lu_machinery.guardrails.worktree_containment import (  # type: ignore[no-redef]
-            NotAGitRepositoryError,
-            resolve_main_root,
-        )
-    try:
-        return resolve_main_root(ROOT)
-    except NotAGitRepositoryError:
-        return None
-
-
 def _source_db_path(db_path: str | Path | None = None) -> Path:
-    target = Path(db_path) if db_path is not None else SOURCES_DB
-    if target.is_file() and target.stat().st_size >= 1_000_000:
-        return target
-    # Sparse worktree fallback: the multi-GB sources.db lives only in the
-    # primary checkout. Try the worktree-local path first (often a symlink into
-    # it), then the primary checkout resolved from the shared .git common dir
-    # instead of a hardcoded absolute path (#6571).
-    primary = ROOT / "data" / "sources.db"
-    if primary.is_file() and primary.stat().st_size >= 1_000_000:
-        return primary
-    primary_checkout = _resolve_primary_checkout()
-    if primary_checkout is not None:
-        abs_primary = primary_checkout / "data" / "sources.db"
-        if abs_primary.is_file() and abs_primary.stat().st_size >= 1_000_000:
-            return abs_primary
-    return target
+    if db_path is not None:
+        return Path(db_path)
+    resolved = resolve_store("sources", ROOT)
+    return unavailable_store_path("sources") if isinstance(resolved, StoreRefusal) else resolved.path
 
 
 def _get_thread_local_conn(source_db: Path) -> SQLiteConnection:

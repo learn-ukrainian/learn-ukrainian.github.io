@@ -14,7 +14,6 @@ JSONL schemas:
   derived from `subtitles`, so existing DB ingestion keeps working.
 
 Usage:
-    .venv/bin/python scripts/wiki/fetch_external_sources.py --ulp-blogs
     .venv/bin/python scripts/wiki/fetch_external_sources.py --other-blogs
     .venv/bin/python scripts/wiki/fetch_external_sources.py --channel-name realna-istoria
     .venv/bin/python scripts/wiki/fetch_external_sources.py --channel https://www.youtube.com/@SomeChannel
@@ -53,6 +52,10 @@ import scripts  # noqa: F401  (binds the product roots for the installed release
 # isort: split
 from lu_machinery.common.http_status import has_http_status
 from lu_machinery.common.repo_root import project_interpreter
+
+from scripts.lib.request_identity import AccessRefusedError, build_user_agent
+
+USER_AGENT = build_user_agent("learn-ukrainian-external-sources")
 
 CACHE_DIR = PROJECT_ROOT / "data" / "external_articles"
 EXT_RESOURCES = PROJECT_ROOT / "docs" / "resources" / "external_resources.yaml"
@@ -207,9 +210,13 @@ def fetch_blog_article(url: str) -> dict[str, Any] | None:
         resp = requests.get(
             url,
             timeout=30,
-            headers={"User-Agent": "Mozilla/5.0 (learn-ukrainian curriculum project)"},
+            headers={"User-Agent": USER_AGENT},
         )
+        if resp.status_code in {401, 403, 429}:
+            raise AccessRefusedError(url, resp.status_code)
         resp.raise_for_status()
+    except AccessRefusedError:
+        raise
     except Exception as e:
         print(f"  ❌ {url}: {e}")
         return None
@@ -268,7 +275,11 @@ def fetch_blogs(urls: list[str], output_file: Path) -> None:
                 continue
 
             print(f"  [{i}/{len(urls)}] {url[:80]}")
-            article = fetch_blog_article(url)
+            try:
+                article = fetch_blog_article(url)
+            except AccessRefusedError as exc:
+                print(f"  🛑 {exc}")
+                raise
             if article:
                 f.write(json.dumps(article, ensure_ascii=False) + "\n")
                 f.flush()
@@ -1017,7 +1028,11 @@ def main() -> None:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="Registered YouTube channels:\n" + channel_names,
     )
-    parser.add_argument("--ulp-blogs", action="store_true", help="Fetch ULP blog articles")
+    parser.add_argument(
+        "--ulp-blogs",
+        action="store_true",
+        help="Disabled under #8999 (ukrainianlessons.com terms forbid crawling)",
+    )
     parser.add_argument("--other-blogs", action="store_true", help="Fetch non-ULP articles")
     parser.add_argument("--all-blogs", action="store_true", help="Fetch all blog articles")
 
@@ -1083,13 +1098,23 @@ def main() -> None:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     urls = load_external_urls()
 
-    if args.ulp_blogs or args.all_blogs or args.all:
-        print(f"\n🌐 Fetching {len(urls['ulp_blogs'])} ULP blog articles...")
-        fetch_blogs(urls["ulp_blogs"], CACHE_DIR / "ulp_blogs.jsonl")
+    if args.ulp_blogs:
+        print(
+            "  🛑 ULP website blog scraping is disabled under #8999 "
+            "(ukrainianlessons.com terms forbid crawling; see docs/sources/permissions-register.yaml).",
+            file=sys.stderr,
+        )
+        raise SystemExit(1)
 
     if args.other_blogs or args.all_blogs or args.all:
+        if args.all_blogs or args.all:
+            print("  ⏭️  Skipping ULP website blogs (disabled under #8999).")
         print(f"\n🌐 Fetching {len(urls['other_blogs'])} other blog articles...")
-        fetch_blogs(urls["other_blogs"], CACHE_DIR / "other_blogs.jsonl")
+        try:
+            fetch_blogs(urls["other_blogs"], CACHE_DIR / "other_blogs.jsonl")
+        except AccessRefusedError as exc:
+            print(f"  🛑 Stopping blog fetch: {exc}", file=sys.stderr)
+            raise SystemExit(1) from exc
 
     for channel in channels:
         _fetch_channel(channel)

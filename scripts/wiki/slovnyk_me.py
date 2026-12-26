@@ -22,6 +22,7 @@ try:
     from lu_machinery.lib.readonly_sqlite import SQLiteConnection
 
     from scripts.audit.sum11_sovietization_scan import classify_entry
+    from scripts.lib.request_identity import build_user_agent
 except ModuleNotFoundError as exc:
     # Script execution puts the script directory on sys.path, so the
     # top-level package is absent (exc.name == "scripts"). Any other
@@ -34,12 +35,14 @@ except ModuleNotFoundError as exc:
     from lu_machinery.lib.readonly_sqlite import SQLiteConnection  # type: ignore[no-redef]
 
     from audit.sum11_sovietization_scan import classify_entry  # type: ignore[no-redef]
+    from lib.request_identity import build_user_agent  # type: ignore[no-redef]
 
 SLOVNYK_ME_BASE = "https://slovnyk.me"
-DEFAULT_USER_AGENT = (
-    "learn-ukrainian-slovnyk-me/1.0 "
-    "(noncommercial educational verification; issue 1715; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+DEFAULT_USER_AGENT = build_user_agent(
+    "learn-ukrainian-slovnyk-me",
+    "1.0",
+    "noncommercial educational verification",
+    "issue 1715",
 )
 
 # Canonical slugs are taken from https://slovnyk.me/ direct dictionary links.
