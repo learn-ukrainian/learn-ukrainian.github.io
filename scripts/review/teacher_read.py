@@ -4240,8 +4240,9 @@ def _repair_refusal(page: str, baseline: str, *, root: Path, base_ref: str, dist
     """Return why the fingerprint of a pre-check page may not move, or None for a proven repair.
 
     Proven means: the lesson text and activity sources equal the base; the page source equals the base
-    except for the form of a repaired exercise, so its words and answers are the same; the built exercise
-    shows those same words; and the built page with the repair undone still has the old fingerprint.
+    except for the form of a repaired exercise, so its words and answers are the same; the components equal
+    the base if the exercise was frozen; the built exercise has those same words; and the built page with
+    the repair undone still has the old fingerprint.
     Without ``dist`` the built page is left to the Frontend job, which also compares the new entry with it.
     """
     sources = f"curriculum/l2-uk-en/{page}"
@@ -4249,12 +4250,6 @@ def _repair_refusal(page: str, baseline: str, *, root: Path, base_ref: str, dist
         text, err = _git_text_at_ref(root, base_ref, f"{sources}/{name}")
         if text is None:
             return err or f"{sources}/{name} is not on the base"
-    if subprocess.run(
-        ["git", "--literal-pathspecs", "diff", "--quiet", base_ref, "--", sources],
-        cwd=root, timeout=30, check=False,
-    ).returncode != 0:
-        return f"{sources} differs from the base"
-
     mdx_rel = (DOCS_CONTENT_DIR_REL / f"{page}.mdx").as_posix()
     base_mdx, err = _git_text_at_ref(root, base_ref, mdx_rel)
     if base_mdx is None:
@@ -4263,6 +4258,13 @@ def _repair_refusal(page: str, baseline: str, *, root: Path, base_ref: str, dist
         base_source, forms = _exercise_forms(base_mdx)
         if _exercise_forms((root / mdx_rel).read_text(encoding="utf-8"))[0] != base_source:
             return f"{mdx_rel} changes more than the form of an exercise"
+        # Learners first see the words of a frozen exercise after its repair, so the code that shows them must be known.
+        shown_by = ["site/src/components", "site/src/lib"] if any(words for *_, words in forms) else []
+        if subprocess.run(
+            ["git", "--literal-pathspecs", "diff", "--quiet", base_ref, "--", sources, *shown_by],
+            cwd=root, timeout=30, check=False,
+        ).returncode != 0:
+            return f"{' or '.join([sources, *shown_by])} differs from the base"
         if dist is None:
             return None
         raw_html = built_html_path(page, dist).read_text(encoding="utf-8")
@@ -4273,7 +4275,7 @@ def _repair_refusal(page: str, baseline: str, *, root: Path, base_ref: str, dist
         if not forms or f'"name":"{forms[0][0]}"' not in str(island.get("opts") or ""):
             return props
         name, language, frozen_words = forms.pop(0)
-        words = {key: value for key, value in props.items() if key != "isUkrainian"}
+        words = {k: v for k, v in props.items() if k != "isUkrainian" or not isinstance(v, bool)}
         if frozen_words is not None:
             if words != frozen_words:
                 return props
