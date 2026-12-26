@@ -1074,7 +1074,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-foundations/activities.yaml",
-      "sha256": "8a720eb403e32d986b88bdddd76ff85ded69170528a487de24c5eb5f5da52f3e"
+      "sha256": "619b2b6764ab209a56063f6e847aa6f0d78f53d98cd351caf7924e35a6226c9c"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-foundations/module.md",
@@ -1134,7 +1134,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-syntax/vocabulary.yaml",
-      "sha256": "9c70e79e1a943f083ace5dc9548ec119992fb609f0f564a021c183027266684a"
+      "sha256": "92ba40327f5ef0c0e6a1e1aca986c01a7325a71922db0fa6eea51e11bb6480a1"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-verbs/activities.yaml",
@@ -1142,7 +1142,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-verbs/module.md",
-      "sha256": "f04a3b64bb4196a046b00a79669df36baf9a54e109dcd892baaeb2c2381e1f35"
+      "sha256": "2cfc1261acb0181f5d37c461aabe1f784e1cae51a2d05c33361c10ee34944f7f"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-verbs/resources.yaml",
@@ -13346,7 +13346,7 @@
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-foundations.mdx",
-      "sha256": "5975f224a8b8928494bd1153c0c9b2433c9a27fdc1caeeca5a898dc563105529"
+      "sha256": "8e26e36115057f6baa3b064d43f92530355dd09338aafbf67b4f2388357b22fa"
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-genitive.mdx",
@@ -13362,7 +13362,7 @@
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-verbs.mdx",
-      "sha256": "83309d0c141f40e8c5b13afde21719a68b946d7452fcc7644aa5d0937861bff3"
+      "sha256": "ebe7c35eae749d7c0dd51456215ead3de5b8c8b39855bb3a6de300f71056a835"
     },
     {
       "path": "site/src/content/docs/a2/comparison.mdx",
