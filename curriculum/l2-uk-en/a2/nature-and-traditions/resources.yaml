@@ -1,15 +1,15 @@
-- title: "ULP: How to talk about the weather in Ukrainian"
+- title: "Як розповісти про погоду"
   role: article
   source_ref: "docs/resources/external_resources.yaml: a2-nature-and-traditions"
   url: "https://www.ukrainianlessons.com/fmu28/"
-  notes: "Catalog-backed weather vocabulary reference for A2 seasonal descriptions."
-- title: "ULP 1-16: Talking about weather in Ukrainian"
+  notes: "Повторіть слова про погоду в різні пори року."
+- title: "Розмова про погоду"
   role: podcast
   source_ref: "docs/resources/external_resources.yaml: a2-nature-and-traditions"
   url: "https://www.ukrainianlessons.com/episode16/"
-  notes: "Listening support for weather expressions in context."
-- title: "ULP: Ukrainian Holidays and Traditions"
+  notes: "Послухайте, як запитати про погоду й відповісти на запитання."
+- title: "Українські свята й традиції"
   role: article
   source_ref: "docs/resources/external_resources.yaml: b1-ukrainski-sviata-ta-festyvali"
   url: "https://www.ukrainianlessons.com/ukrainian-holidays/"
-  notes: "Optional cultural follow-up; use for broad orientation, not as a script for the lesson."
+  notes: "Знайдіть знайому традицію та розкажіть про неї."

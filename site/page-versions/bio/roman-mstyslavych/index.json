@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/roman-mstyslavych",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "2fe9fe8ecf913c52149945adae423c1565c91fc9867d39fe7daf2266f313ae2b"
+  },
+  "kept": []
+}

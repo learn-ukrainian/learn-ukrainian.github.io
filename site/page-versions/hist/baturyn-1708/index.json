@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/baturyn-1708",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "dc2ea6cd3188315b798a50f02b7767bb0827c30e0c9cdc4f88b2dbc1be755d48"
+  },
+  "kept": []
+}

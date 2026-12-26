@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/sofia-walls",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "64d4c375fc80d9f79952b569f1ea407837df978cde62d420db8072748ca37360"
+  },
+  "kept": []
+}

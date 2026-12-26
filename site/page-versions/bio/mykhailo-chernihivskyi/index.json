@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/mykhailo-chernihivskyi",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "53e9a1e95eb4340ed9764a52e548429ad5bce0bb05d62009fd03a0dc9001797d"
+  },
+  "kept": []
+}

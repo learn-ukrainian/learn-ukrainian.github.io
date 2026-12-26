@@ -262,13 +262,15 @@ def test_two_words_of_an_exercise_must_be_told_apart(questions: list, tmp_path: 
         ("/dim.mp3", "“дім” and “дим” must be told apart by ear, but their vowels are only 0.3 Bark apart")
     ]
     apart = NEAR | {"dym": {"vowels": [[1, 3.8, 13.0]]}}
-    assert verdicts(tmp_path, quiz(*questions), voices, **apart) == ([], [])
+    wrong, doubtful = verdicts(tmp_path, quiz(*questions), voices, **apart)
+    assert not wrong and [address for address, _ in doubtful] == ["/dym.mp3"]
+    assert verdicts(tmp_path, quiz(*questions), {"dim": "anna", "dym": "anna"}, **apart) == ([], [])
     assert "one speaker does not say both" in verdicts(tmp_path, quiz(*questions), {"dim": "olia"}, **apart)[0][0][1]
 
 
-def test_words_of_different_questions_are_not_compared(tmp_path: Path) -> None:
-    """Defect class: a good lesson is stopped because two speakers say “ні” and “не” in questions that do not ask it."""
-    page = quiz((["він", "ні"], [NI]), (["не", "де"], [("ne", "не")]))
+def test_words_of_different_exercises_are_not_compared(tmp_path: Path) -> None:
+    """Defect class: a good lesson is stopped because two speakers say “ні” and “не” in two separate exercises."""
+    page = quiz((["він", "ні"], [NI])) + quiz((["не", "де"], [("ne", "не")]))
     assert verdicts(tmp_path, page, {"ni": "anna", "ne": "halia"}) == ([], [])
 
 
@@ -279,7 +281,7 @@ def test_a_person_settles_a_doubt_and_not_a_wrong_recording(tmp_path: Path) -> N
     wrong, doubtful = verdicts(tmp_path, page, {}, **change)
     assert wrong == [("/dym.mp3", "says “дім”, not “дим”")]
     assert doubtful == [("/dim.mp3", "says “дем”, not “дім”")]
-    listened = {name: fact | {"listened": True} for name, fact in change.items()}
+    listened = {name: fact | {"listened": True, "listener": "listener-A"} for name, fact in change.items()}
     assert verdicts(tmp_path, page, {}, **listened) == (wrong, [])
 
 
@@ -287,7 +289,7 @@ def test_a_wrong_recording_stops_the_lesson(tmp_path: Path, folder: Path, monkey
     """Defect class: the check knows that a recording says something else, or may do so, and the lesson passes."""
     assert "kava.mp3: says “каза”, not “кава”" in faults(tmp_path, monkeypatch, by=8.0, instead="каза")
     assert "kava.mp3: a person must listen" in faults(tmp_path, monkeypatch, by=1.0, instead="каза")
-    assert "kava.mp3" not in faults(tmp_path, monkeypatch, by=1.0, instead="каза", listened=True)
+    assert "kava.mp3" not in faults(tmp_path, monkeypatch, by=1.0, instead="каза", listened=True, listener="listener-A")
 
 
 def test_a_receipt_without_sounds_is_old(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -302,12 +304,12 @@ def test_a_receipt_without_sounds_is_old(tmp_path: Path, folder: Path, monkeypat
     heard.clear()
     without_stress = {key: value for key, value in now[address].items() if key != "stress"}
     assert [fault.place for fault in sound.said_faults(page, {address: without_stress}, {})] == ["recordings"]
-    again = sound.listen(page, tmp_path, {**now, address: without_stress | {"listened": True}}, {})
+    again = sound.listen(page, tmp_path, {**now, address: without_stress | {"listened": True, "listener": "listener-A"}}, {})
     assert (heard, again) == (["ка́ва"], now)  # whoever listened before did not know of the stress
     heard.clear()
-    renewed = sound.listen(page, tmp_path, {**now, address: old | {"listened": True}}, {})
+    renewed = sound.listen(page, tmp_path, {**now, address: old | {"listened": True, "listener": "listener-A"}}, {})
     assert heard == ["ка́ва"]
-    assert renewed == {**now, address: now[address] | {"listened": True}}
+    assert renewed == {**now, address: now[address] | {"listened": True, "listener": "listener-A"}}
 
 
 def test_a_word_hidden_on_the_page_is_heard_too(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -403,3 +405,30 @@ def test_a_waiting_lesson_fails_as_soon_as_it_changes(
 def test_the_waiting_list_gets_no_new_lesson() -> None:
     """Defect class: a new lesson with wrong recordings is waved through by a new entry instead of being repaired."""
     assert set(check.WAITING) <= {1}, "a new entry needs a decision of the owner of the course"
+
+
+def test_case_S_c_weak_vowel_pair_needs_a_listener(tmp_path: Path) -> None:
+    page = quiz((["one", "two"], [("a", "гриби́"), ("b", "греби́")]))
+    wrong, doubtful = verdicts(tmp_path, page, {"a": "anna", "b": "anna"})
+    assert not wrong and {addr for addr, _ in doubtful} == {"/a.mp3", "/b.mp3"}
+
+
+def test_case_S_e_different_options_do_not_hide_two_speakers(tmp_path: Path) -> None:
+    page = quiz((["house", "tree"], [DIM]), (["smoke", "fire"], [DYM]))
+    wrong, _ = verdicts(tmp_path, page, {"dim": "anna", "dym": "halia"})
+    assert wrong
+
+
+def test_case_4_11_no_listener_means_the_doubt_is_still_open(tmp_path: Path) -> None:
+    page = '<button data-say="/dim.mp3">дім</button>'
+    fact = {"by": 1.0, "instead": "дем", "listened": True}
+    for placeholder in (" ToDo ", "none", "n/a", "script", "checked", "TBD", "unknown", "script checked", "n.a.", "--", "x", "a"):
+        assert verdicts(tmp_path, page, {}, dim={**fact, "listener": placeholder})[1]
+    assert verdicts(tmp_path, page, {}, dim=fact)[1]
+    assert not verdicts(tmp_path, page, {}, dim={**fact, "listener": "listener-A"})[1]
+
+
+def test_case_S_e_plain_play_buttons_are_also_part_of_the_exercise(tmp_path: Path) -> None:
+    page = '<h2>Exercise 1. Words</h2><button data-say="/dim.mp3">дім</button><button data-say="/dym.mp3">дим</button>'
+    wrong, _ = verdicts(tmp_path, page, {"dim": "anna", "dym": "halia"})
+    assert wrong

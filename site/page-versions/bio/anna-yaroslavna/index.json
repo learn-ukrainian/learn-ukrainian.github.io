@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/anna-yaroslavna",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "642d68280d6e588d8b8fb0f0d3e2cb9e82f7b1509dd61d69efeba882baf3d8b4"
+  },
+  "kept": []
+}

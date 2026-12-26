@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/monomakh",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "399771ccf5e5a604d4186cd0ae833e131e1a2cb522fb27dff2465dc9fe57dcd8"
+  },
+  "kept": []
+}

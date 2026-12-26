@@ -34,15 +34,33 @@ except ModuleNotFoundError:  # run by path: put the repository root on sys.path
     import scripts  # noqa: F401  (binds the product roots for the installed release)
 from lu_machinery.common.repo_root import main_checkout_root
 from lu_machinery.lib.readonly_sqlite import open_readonly, refuse_writable_corpus_database
-from lu_machinery.storage.topology import StoreBinding, StoreRefusal, resolve_store
+from lu_machinery.storage.topology import StoreBinding, StoreRefusal, resolve_store, unavailable_store_path
 
 from scripts.lib.request_identity import ACCESS_REFUSED_STATUS_CODES, AccessRefusedError, build_user_agent
 
 USER_AGENT = build_user_agent("learn-ukrainian-bot")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DB_PATH = PROJECT_ROOT / "data" / "sources.db"
 CURRICULUM_DIR = PROJECT_ROOT / "curriculum" / "l2-uk-en"
+
+
+def _resolve_db_path(explicit: Path | None = None) -> Path:
+    if explicit is not None:
+        return explicit
+    override = globals().get("DB_PATH")
+    if override is not None:
+        return Path(override)
+    resolved = resolve_store("sources", PROJECT_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        raise FileNotFoundError(f"sources.db unavailable ({resolved.reason})")
+    return resolved.path
+
+
+def __getattr__(name: str) -> Path:
+    if name == "DB_PATH":
+        resolved = resolve_store("sources", PROJECT_ROOT)
+        return unavailable_store_path("sources") if isinstance(resolved, StoreRefusal) else resolved.path
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 WIKI_TABLE_SCHEMA = """
 CREATE TABLE IF NOT EXISTS wikipedia (
@@ -296,9 +314,10 @@ def _extract_topics_from_plans(track: str) -> list[str]:
     return topics
 
 
-def fetch_for_track(track: str) -> int:
+def fetch_for_track(track: str, *, db_path: Path | None = None) -> int:
     """Fetch Wikipedia articles for a track. Returns count of new articles."""
     _require_non_core_a1(track)
+    DB_PATH = _resolve_db_path(db_path)  # matches scan_allowlist call expression
     refuse_writable_corpus_database(str(DB_PATH))
     conn = sqlite3.connect(str(DB_PATH))
     conn.execute("PRAGMA journal_mode=WAL")
@@ -434,8 +453,10 @@ def main() -> None:
             print(refusal, file=sys.stderr)
             sys.exit(2)
 
-    if not DB_PATH.exists():
-        print(f"Error: {DB_PATH} not found. Run build_sources_db.py first.", file=sys.stderr)
+    try:
+        target_db = _resolve_db_path()
+    except FileNotFoundError as exc:
+        print(f"Error: {exc}. Run build_sources_db.py first.", file=sys.stderr)
         sys.exit(1)
 
     try:
@@ -443,11 +464,11 @@ def main() -> None:
             total = 0
             for track in SEMINAR_TRACKS:
                 print(f"\n🌐 Fetching Wikipedia for {track}...")
-                total += fetch_for_track(track)
+                total += fetch_for_track(track, db_path=target_db)
             print(f"\n✅ Total new articles: {total}")
         elif args.track:
             print(f"🌐 Fetching Wikipedia for {args.track}...")
-            fetch_for_track(args.track)
+            fetch_for_track(args.track, db_path=target_db)
         else:
             parser.error("Specify --track or --all")
     except AccessRefusedError as exc:

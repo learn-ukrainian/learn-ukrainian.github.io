@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/meletii-smotrytskyi",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "5dc3b9cfe1c95b14d44ca281f412f6d5a4a23e09d1b7229095e31ee4b1022aaa"
+  },
+  "kept": []
+}

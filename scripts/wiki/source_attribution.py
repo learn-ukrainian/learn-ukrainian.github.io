@@ -30,9 +30,16 @@ except ModuleNotFoundError as exc:
     from lu_machinery.lib.readonly_sqlite import SQLiteConnection  # type: ignore[no-redef]
     from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly  # type: ignore[no-redef]
 
-DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "sources.db"
+from lu_machinery.storage.topology import (
+    ENV_SOURCES_DB,
+    STORE_FILES,
+    StoreRefusal,
+    is_network_filesystem_path,
+    resolve_store,
+    unavailable_store_path,
+)
 
-ENV_SOURCES_DB = "LU_SOURCES_DB"
+DEFAULT_DB_PATH: Path | None = None
 
 _CHUNK_SUFFIX_RE = re.compile(r"(_[cs]\d+)$", re.IGNORECASE)
 _TRAILING_DIGITS_RE = re.compile(r"(\d+)$")
@@ -383,43 +390,28 @@ def _maybe_text(value: object) -> str | None:
     return text or None
 
 
-def _import_is_network_filesystem_path():
-    try:
-        from lu_machinery.storage.topology import is_network_filesystem_path
-    except ImportError:  # pragma: no cover - legacy ``scripts/``-on-path imports
-        from lu_machinery.storage.topology import is_network_filesystem_path  # type: ignore
-    return is_network_filesystem_path
-
-
 def _effective_db_path() -> Path:
-    override = os.environ.get(ENV_SOURCES_DB)
-    if override:
-        candidate = Path(override).expanduser()
-        if _import_is_network_filesystem_path()(candidate):
-            raise ValueError(
-                f"{ENV_SOURCES_DB} must not point at network storage; refused {candidate}"
-            )
-        return candidate
-
-    db_path = DEFAULT_DB_PATH
-    if db_path.exists() and db_path.stat().st_size > 0:
-        return db_path
-
-    # In a dispatch worktree, data/ is sparse-excluded (or holds an empty 0-byte
-    # placeholder a read-write opener once created) — fall back to the main checkout's
-    # populated DB. Worktrees nest arbitrarily deep: scripts/dispatch.py uses
-    # `.worktrees/dispatch/<agent>/<name>`, so the old `PROJECT_ROOT.parent.name
-    # == ".worktrees"` check (which only matched the shallow `.worktrees/<name>`
-    # layout) silently failed and the compile got an EMPTY DB. Walk UP to the
-    # `.worktrees` ancestor and use the repo root (its parent) as the DB home.
-    for ancestor in PROJECT_ROOT.parents:
-        if ancestor.name == ".worktrees":
-            fallback = ancestor.parent / "data" / db_path.name
-            if fallback.exists() and fallback.stat().st_size > 0:
-                return fallback
-            break
-
-    return db_path
+    if DEFAULT_DB_PATH is not None:
+        candidate = Path(DEFAULT_DB_PATH)
+        if not (
+            candidate.name == STORE_FILES["sources"][0]
+            and candidate.parent.name == "data"
+            and candidate.parent.parent == PROJECT_ROOT
+        ):
+            if is_network_filesystem_path(candidate):
+                raise ValueError(f"sources store must not point at network storage ({candidate})")
+            return candidate
+    resolved = resolve_store("sources", PROJECT_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        if resolved.reason.startswith("locality_"):
+            raise ValueError(f"sources store must not point at network storage ({resolved.reason})")
+        if resolved.reason == "store_missing":
+            env_override = os.environ.get(ENV_SOURCES_DB)
+            if env_override and is_network_filesystem_path(Path(env_override).expanduser()):
+                raise ValueError(f"sources store must not point at network storage ({env_override})")
+            return unavailable_store_path("sources")
+        raise ValueError(f"sources store unavailable ({resolved.reason})")
+    return resolved.path
 
 
 def connect_sources_db() -> SQLiteConnection:

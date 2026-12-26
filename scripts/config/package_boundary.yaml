@@ -374,6 +374,9 @@ files:
   scripts/review/integration_check.py:
     reason: Drives the curriculum review path through a built lesson module.
     role: product
+  scripts/review/page_versions.py:
+    reason: Checks edition records against the public lesson and biography sources.
+    role: product
   scripts/review/prompts/check.py:
     reason: Checks a rendered plan or lesson review prompt against its pinned documents.
     role: product

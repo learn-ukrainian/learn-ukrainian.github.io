@@ -4,7 +4,8 @@ Every public learner page with Ukrainian text across all curricula (current and
 future) must carry a settled teacher reading in ``plans/teacher-reads/<page>.json``
 and belong to a kind with a workflow file in ``plans/workflow/<kind>.json``.
 Pages already public before this check stand in ``plans/teacher-reads/before-check.json``,
-which may only shrink.
+which may only shrink. An entry moves to a new fingerprint only when ``_repair_refusal`` finds
+that a generated exercise was repaired and no word changed.
 
 The teacher reading hands Gemini Neon three things:
 1. the private Ukrainian tutor text (SHA-256 recorded, text never in this repo);
@@ -44,6 +45,7 @@ from bs4 import BeautifulSoup
 from bs4.element import Tag
 
 from scripts.a1_course.course import teacher_questions, teaching
+from scripts.a1_course.sound import named_listener
 
 # Recordings proven wrong by ear and by sound check: refused by SHA-256 hash everywhere,
 # kept in lockstep with scripts/a1_course/check.py (enforced by test_known_bad_recording_hash_*).
@@ -169,8 +171,8 @@ NON_CURRICULUM_PREFIXES = (
     "lexicon-v2/",
 )
 WORKFLOW_KIND_ALIASES = {"bio": "life", "hist": "history"}
-# Biographies (bio -> life.json) and history lessons (hist -> history.json) have no workflow file yet:
-# require only the teacher reading record for these two kinds until their workflow files exist.
+# Biographies (bio -> life.json) and history lessons (hist -> history.json) need only the teacher
+# reading record in a tree without their workflow files. check_workflows refuses their deletion.
 KINDS_WITHOUT_WORKFLOW_YET = frozenset({"bio", "hist"})
 SHARED_FRAME_SELECTORS = (
     "nav.lu-breadcrumbs, details.lu-sidebar, aside.lesson-companion, "
@@ -208,7 +210,6 @@ NOT_READ_JSON_KEYS = frozenset(
         "type",
         "until",
         "updated",
-        "whats_new",
         "width",
         "year",
     }
@@ -278,7 +279,7 @@ OWNER_READ_ALLOWED_KEYS = OWNER_READ_REQUIRED_KEYS | OWNER_READ_OPTIONAL_KEYS
 LIVE_CHECK_REQUIRED_KEYS = frozenset({"page", "url", "checked_at", "fingerprint"})
 LIVE_CHECK_OPTIONAL_KEYS = frozenset({"checked_by", "note"})
 LIVE_CHECK_ALLOWED_KEYS = LIVE_CHECK_REQUIRED_KEYS | LIVE_CHECK_OPTIONAL_KEYS
-MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof"})
+MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof", "before_count", "correct_before"})
 MIN_PROOF_LEN = 12
 VACUOUS_PROOFS = frozenset(
     {
@@ -323,7 +324,15 @@ VACUOUS_PROOF_PHRASE_RE = re.compile(
     re.IGNORECASE,
 )
 EDIT_NOTES_ROLE_RE = re.compile(r"^\s*(?:[-*]\s*)?(writer|editor)\s*[:=]\s*(.+?)\s*$", re.IGNORECASE | re.MULTILINE)
-OWNER_QUESTION_RE = re.compile(r"^Question for the owner:[ \t]*(.*)$", re.MULTILINE)
+MARKDOWN_MARK_RE = re.compile(r"[*`~#>|\[\]]|\b_+|_+\b|^\s*(?:[-+]|\d+[.)])\s")
+OWNER_RE = re.compile(r"\b(?:owners?|operators?)\b")
+OWNER_ASKING_RE = re.compile(
+    r"\?|:$|\b(?:questions?|ask|decide|decision|choose|choice|approve|approval|confirm|needs?|should|must|waiting|whether)\b"
+)
+OWNER_SETTLED_RE = re.compile(
+    r"^(?:questions? for the owner: none|no questions? for the owner)\.?$"
+    r"|(?:^|[^\w\s] ?)(?:settled|answered): [^?]*\w[^?]*$"
+)
 LESSON_HEADER_RE = re.compile(r"^\s*#\s+Lesson\s+(\d+)\b", re.IGNORECASE | re.MULTILINE)
 LESSON_HEADER_LINE_RE = re.compile(r"^\s*#\s+Lesson\s+\d+[^\n]*$", re.IGNORECASE | re.MULTILINE)
 OWNER_DECISION_LINK_RE = GITHUB_COMMENT_URL_RE
@@ -353,6 +362,7 @@ class PageContent:
     lines: tuple[str, ...]
     recordings: tuple[tuple[str, str], ...]
     fingerprint: str
+    pictures: tuple[str, ...] = ()
 
 
 def validate_page_name(page: str) -> str:
@@ -558,8 +568,13 @@ def _normalize_a1_index_dom(main: Tag) -> None:
         node.decompose()
 
 
-def _extract_html_main_fast(raw_html: str) -> tuple[list[str], set[str]]:
-    """Fast extraction of <main> text (excluding shared site frame) plus images, maps, sounds and <astro-island props>."""
+def _extract_html_main_fast(
+    raw_html: str, island_view: Callable[[Tag, dict[str, Any]], dict[str, Any]] | None = None
+) -> tuple[list[str], set[str]]:
+    """Fast extraction of <main> text (excluding shared site frame) plus images, maps, sounds and <astro-island props>.
+
+    ``island_view`` replaces the props of one island; ``_repair_refusal`` undoes a repair with it.
+    """
     main_match = re.search(r"<main\b[^>]*>([\s\S]*?)</main>", raw_html, re.IGNORECASE)
     region = main_match.group(1) if main_match else raw_html
     soup = BeautifulSoup(region, "lxml")
@@ -586,6 +601,8 @@ def _extract_html_main_fast(raw_html: str) -> tuple[list[str], set[str]]:
                 raw_props = None
             if isinstance(raw_props, dict):
                 decoded = {k: _decode_astro_prop(v) for k, v in raw_props.items()}
+                if island_view is not None:
+                    decoded = island_view(island, decoded)
                 _astro_strings_and_sounds(decoded, "", island_strings, island_sounds)
     cleaned_region = "".join(str(child) for child in container.contents)
     lines = _html_lines(cleaned_region)
@@ -838,6 +855,31 @@ def discover_dist_pages(dist: Path) -> list[str]:
     return found
 
 
+def _story_pictures(src: Path, data: dict[str, Any]) -> list[str]:
+    """History illustrations can occur inside nested sections and blocks."""
+    def files(value: Any):
+        if isinstance(value, list):
+            for item in value:
+                yield from files(item)
+        elif isinstance(value, dict):
+            for key, item in value.items():
+                if key == "file":
+                    yield item
+                else:
+                    yield from files(item)
+
+    pictures = []
+    for stem in files(data):
+        if not isinstance(stem, str) or not stem or Path(stem).name != stem:
+            raise ValueError("invalid story picture name")
+        for suffix in (".webp", "@2x.webp"):
+            image = src.with_name(stem + suffix)
+            if image.is_symlink() or not image.is_file():
+                raise ValueError(f"missing story picture {image.name}")
+            pictures.append(f"{image.name}:{sha256_file(image)}")
+    return pictures
+
+
 def extract_page_content(
     page: str,
     *,
@@ -847,6 +889,7 @@ def extract_page_content(
 ) -> PageContent:
     """Compute canonical learner lines, recording digests and SHA-256 fingerprint."""
     validate_page_name(page)
+    pictures: list[str] = []
     use_story_json = page.startswith(("bio/", "hist/")) and page not in ("bio/index", "hist/index")
     if use_story_json and story_source_path(page, root).is_file():
         src = story_source_path(page, root)
@@ -855,6 +898,7 @@ def extract_page_content(
             raise ValueError(f"{src}: expected a JSON object")
         lines: list[str] = []
         _walk_story_json(data, "", lines)
+        pictures = _story_pictures(src, data)
         recordings: list[tuple[str, str]] = []
     else:
         resolved_dist = dist if dist is not None else root / "site/dist"
@@ -868,12 +912,13 @@ def extract_page_content(
             resolved_dist,
             normalize_a1_index=(page == "a1/index"),
         )
-    fp = _fingerprint_payload(page, lines)
+    fp = _fingerprint_payload(page, [*lines, *pictures])
     return PageContent(
         page=page,
         lines=tuple(lines),
         recordings=tuple(recordings),
         fingerprint=fp,
+        pictures=tuple(pictures),
     )
 
 
@@ -1180,10 +1225,29 @@ def _render_readable_page_txt(
     return "\n".join(out).strip() + "\n"
 
 
+def _story_plan(folder: Path) -> list[str]:
+    """Bind earlier findings without showing them to the independent reader."""
+    scenes = folder / "scenes.md"
+    facts = folder / "fact-check.md"
+    sections = []
+    if scenes.is_file():
+        sections.append("## scenes.md\n\n" + scenes.read_text(encoding="utf-8"))
+    if facts.is_file():
+        sections.append(f"fact-check.md SHA-256: {sha256_file(facts)}")
+    return sections
+
+
 def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None = None) -> str:
     """Build a concise plan + prior/next context + standing owner decisions file for the reader."""
     if extra_plan is not None and not re.fullmatch(r"a1/lesson-\d+", page):
         return extra_plan.read_text(encoding="utf-8")
+
+    if page.startswith("a2/") and page != "a2/index" and page.count("/") == 1:
+        plan = root / "curriculum/l2-uk-en/plans" / f"{validate_page_name(page)}.yaml"
+        try:
+            return plan.read_text(encoding="utf-8")
+        except FileNotFoundError:
+            pass  # A page without a plan keeps the generic packet.
 
     sections: list[str] = [f"# Plan and standing decisions for `{page}`"]
     if page.startswith("a1/"):
@@ -1237,15 +1301,18 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                         for r in lesson_words
                     )
                 )
-            plan_file = course_dir / "lessons" / f"lesson-{nn}" / "plan.md"
-            if extra_plan is not None:  # in place of the plan of the lesson; the questions of its kind stay
-                sections.append("## Lesson plan\n\n" + extra_plan.read_text(encoding="utf-8").strip())
-            elif plan_file.is_file():
-                # Keep the pedagogical order section of plan.md, leaving out internal build/CI notes.
-                raw_plan = plan_file.read_text(encoding="utf-8")
-                cut = raw_plan.find("\n## Changes to the text")
-                excerpt = raw_plan[:cut].strip() if cut != -1 else raw_plan.strip()
-                sections.append("## Lesson plan\n\n" + excerpt)
+            plan_file = extra_plan or course_dir / "lessons" / f"lesson-{nn}" / "plan.md"
+            if extra_plan or plan_file.is_file():
+                raw = plan_file.read_bytes()
+                excerpt = raw.decode("utf-8").partition("## Changes to the text")[0].strip()
+                sections.append(f"## Lesson plan\n\n{excerpt}\n\nFull plan SHA-256: {sha256_bytes(raw)}")
+            inputs = [("Course outline", course_dir / "outline.md")]
+            unit = _a1_unit_for_lesson(num, root)
+            if unit:
+                inputs.append(("Unit sources", course_dir / f"sources/unit-{unit}.md"))
+            for title, path in inputs:
+                if path.is_file():
+                    sections.append(f"## {title}\n\n" + path.read_text(encoding="utf-8"))
         elif page == "a1/index":
             outline_file = course_dir / "outline.md"
             if outline_file.is_file():
@@ -1273,9 +1340,7 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                         meta_lines.append(f"- **{label}:** {val.strip()}")
                 if meta_lines:
                     sections.append("## Biography metadata\n\n" + "\n".join(meta_lines))
-        scenes_file = root / "plans/bio-drafts" / slug / "scenes.md"
-        if scenes_file.is_file():
-            sections.append("## Biography plan (scenes)\n\n" + scenes_file.read_text(encoding="utf-8").strip())
+        sections.extend(_story_plan(root / "plans/bio-drafts" / slug))
         sections.append(
             "## Standing decisions of the owner (Biographies)\n\n"
             "- Written in natural, plain Ukrainian for learners; every hard or archaic word has a stressed word card.\n"
@@ -1295,9 +1360,7 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                         meta_lines.append(f"- **{label}:** {str(val).strip()}")
                 if meta_lines:
                     sections.append("## History lesson metadata\n\n" + "\n".join(meta_lines))
-        scenes_file = root / "plans/history-drafts" / slug / "scenes.md"
-        if scenes_file.is_file():
-            sections.append("## History lesson plan (scenes)\n\n" + scenes_file.read_text(encoding="utf-8").strip())
+        sections.extend(_story_plan(root / "plans/history-drafts" / slug))
         sections.append(
             "## Standing decisions of the owner (History)\n\n"
             "- Written in natural, clear Ukrainian for learners; glossary terms carry stress marks.\n"
@@ -1649,40 +1712,106 @@ def fetch_ticket(number: int) -> dict[str, Any]:
     return issue
 
 
-def check_linked_tickets(pr: dict[str, Any], *, closing_only: bool = False) -> list[str]:
-    """Use the publisher's Markdown and keyword rules. Only local tickets satisfy this gate."""
+def _changed_page(path: str) -> str | None:
+    for pattern, kind in (
+        (r"site/src/data/bio/entries/([^/]+)/", "bio"),
+        (r"site/src/data/history/lessons/([^/]+)/", "hist"),
+        (r"(?:site/src/data/a1|plans/a1-course)/lessons/(lesson-\d+)/", "a1"),
+        (r"site/public/audio/a1/(lesson-\d+)/", "a1"),
+        (r"plans/bio-drafts/([^/]+)/(?:changes|additions)\.md$", "bio"),
+        (r"plans/history-drafts/([^/]+)/(?:changes|additions)\.md$", "hist"),
+        (r"site/src/data/(?:language|source)-checks/bio/([^/]+)\.json$", "bio"),
+        (r"site/src/data/(?:language|source)-checks/hist/([^/]+)\.json$", "hist"),
+    ):
+        if match := re.match(pattern, path):
+            return f"{kind}/{match[1]}"
+    if path == "site/src/pages/a1/index.astro":
+        return "a1/index"
+    if match := re.fullmatch(r"site/src/content/docs/(.+)\.mdx?", path):
+        return match[1]
+    if match := re.fullmatch(r"plans/teacher-reads/(?:(?:owner-reads|live-checks)/)?(.+/.+)\.json", path):
+        return match[1]
+    return None
+
+
+def check_linked_tickets(pr: dict[str, Any], *, closing_only: bool = False, root: Path = ROOT) -> list[str]:
+    """Require a page ticket for each changed page, without inheriting an epic's backlog."""
     from lu_machinery.ci.pr_issue_link import ISSUE_LINK_RE, markdown_prose
 
     repo = "/".join(EXPECTED_GITHUB_REPO)
-    numbers = {
-        int(match["url_num"] or match["num"])
-        for match in ISSUE_LINK_RE.finditer(markdown_prose(pr.get("body") or ""))
-        if (match["url_repo"] or match["slug"] or repo).lower() == repo
-        and (not closing_only or not match["kw"].lower().startswith("ref"))
-    }
-    if not numbers and not closing_only:
+    links: dict[int, bool] = {}
+    for match in ISSUE_LINK_RE.finditer(markdown_prose(pr.get("body") or "")):
+        if (match["url_repo"] or match["slug"] or repo).lower() != repo:
+            continue
+        number = int(match["url_num"] or match["num"])
+        closes = not match["kw"].lower().startswith("ref")
+        if closes or not closing_only:
+            links[number] = closes or links.get(number, False)
+    if not links and not closing_only:
         return ["No linked ticket for this page. Add Refs #N to the pull request body."]
+    files = pr.get("files", [] if closing_only else None)
+    if not isinstance(files, list) or not all(isinstance(f, dict) and isinstance(f.get("path"), str) for f in files):
+        return ["No readable file list of the pull request. Add number,files to gh pr view --json."]
+    paths = {f["path"] for f in files}
+    tickets: dict[str, set[int]] = {page: set() for path in paths if (page := _changed_page(path))}
     faults = []
-    for number in sorted(numbers):
-        faults.extend(check_open_conditions(issue_data=fetch_ticket(number), label=f"#{number}"))
+    for number, closes in links.items():
+        ticket = fetch_ticket(number)
+        body = ticket.get("body") or ""
+        text = f"{ticket.get('title', '')}\n{body}"
+        named = set()
+        for page in tickets:
+            slug = page if page.endswith("/index") else page.split("/")[-1]
+            if re.search(rf"(?<![\w-]){re.escape(slug)}(?![\w-])", text, re.I):
+                named.add(page)
+        # A reference to a parent epic must not import its backlog. Never skip
+        # a closing link or mistake a page's own acceptance list for an epic.
+        if not closes and len(links) > 1 and (
+            any(isinstance(label, dict) and label.get("name") == "epic" for label in ticket.get("labels") or [])
+            or (not named and re.search(r"(?im)^## Acceptance\b", body) and re.search(r"\bAC-\d+", body))
+        ):
+            continue
+        for page in named:
+            tickets[page].add(number)
+        faults.extend(check_open_conditions(issue_data=ticket, label=f"#{number}"))
+    for page, numbers in tickets.items():
+        if not numbers:
+            faults.append(f"No linked ticket names {page}")
+        path = record_path(page, root)
+        if path.relative_to(root).as_posix() in paths and path.is_file():
+            record, error = _load_json_dict(path, page)
+            if error:
+                faults.append(error)
+            verdicts = (record or {}).get("verdicts")
+            if not isinstance(verdicts, dict):
+                continue  # The record check requires verdicts according to the page workflow.
+            for step, url in verdicts.items():
+                parsed = _parse_github_comment_url(url)
+                if not parsed or (int(parsed[3]) not in numbers and int(parsed[3]) != pr.get("number")):
+                    faults.append(f"{page}: {step} verdict must be on this PR or its page ticket")
     return faults
 
 
-def _open_musts(data: dict[str, Any], label: str) -> list[str]:
+def _open_items(data: dict[str, Any], label: str, kind: str) -> list[str]:
     from lu_machinery.ci.pr_issue_link import markdown_prose
 
     comments = data.get("comments", [])
     if not isinstance(comments, list):
         return [f"{label}: missing comment list"]
     faults = []
-    for comment in comments:
-        if not isinstance(comment, dict) or not isinstance(comment.get("body"), str):
+    for item in [{"body": data.get("body") or ""}, *comments]:
+        if not isinstance(item, dict) or not isinstance(item.get("body"), str):
             faults.append(f"{label}: unreadable comment")
             continue
-        for line in markdown_prose(comment["body"]).splitlines():
+        for box in UNCHECKED_BOX_RE.finditer(item["body"]):
+            faults.append(f"{label}: open {kind} condition: [ ] {_clean_space(box[1])}")
+        for line in markdown_prose(item["body"]).splitlines():
             match = re.match(r"^\s*(?:\[\s*\]\s*|\|\s*)?MUST\b\s*:?\s*(.*)$", line)
-            if match and not re.fullmatch(r"(?:none|0|resolved|closed)[.!]?", match[1].strip(), re.I):
-                faults.append(f"{label}: open MUST in comment: {_clean_space(line)[:160]}")
+            if match and not re.fullmatch(
+                r"(?:none|0|resolved|closed|all resolved)(?:\s*\((?:0 findings?|all resolved)\))?[.!]?",
+                match[1].strip(), re.I,
+            ):
+                faults.append(f"{label}: open MUST: {_clean_space(line)[:160]}")
     return faults
 
 
@@ -1697,20 +1826,9 @@ def check_open_conditions(
     faults: list[str] = []
 
     if issue_data is not None:
-        faults.extend(_open_musts(issue_data, label))
-        title = issue_data.get("title") or label
-        body = str(issue_data.get("body") or "")
-        for match in UNCHECKED_BOX_RE.finditer(body):
-            item = _clean_space(match.group(1))
-            faults.append(f"{label}: open ticket condition ({title}): [ ] {item}")
-
+        faults.extend(_open_items(issue_data, label, "ticket"))
     if pr_data is not None:
-        faults.extend(_open_musts(pr_data, label))
-        pr_title = pr_data.get("title") or label
-        body = str(pr_data.get("body") or "")
-        for match in UNCHECKED_BOX_RE.finditer(body):
-            item = _clean_space(match.group(1))
-            faults.append(f"{label}: open PR condition ({pr_title}): [ ] {item}")
+        faults.extend(_open_items(pr_data, label, "PR"))
         # gh pr view omits threads. Only an explicit empty list proves there were none.
         raw_threads = pr_data.get("reviewThreads", pr_data.get("review_threads"))
         if isinstance(raw_threads, list):
@@ -1814,6 +1932,8 @@ def validate_a1_sound_section(
         if not isinstance(fact, dict):
             faults.append(f"{label}: receipt.json sound entry {addr!r} must be a JSON object")
             continue
+        if fact.get("listened") is True and not named_listener(fact.get("listener")):
+            faults.append(f"{label}: {addr} listened requires a named listener")
         has_new = all(k in fact for k in NEW_SOUND_REQUIRED_FIELDS)
         if not has_new:
             if require_new_format:
@@ -1934,6 +2054,131 @@ def _resolve_step_proof_path(
     return resolved, None
 
 
+def _repeated_after_repair(
+    steps: list[Any], step_id: str, dep: str, times: dict[str, dt.datetime]
+) -> bool:
+    """A text repair repeats earlier checks. The first reading keeps its time if another step needs both."""
+    return any(
+        repair != dep and repair in times and times[step_id] < times[repair] <= times[dep]
+        for later in steps
+        if isinstance(later, dict) and later.get("id") != step_id
+        and isinstance(later.get("needs"), list) and dep in later["needs"]
+        for repair in later["needs"]
+    )
+
+
+def _changed_after_reading(record: dict[str, Any]) -> bool:
+    """The reader's own answers prove a repair: an earlier one was given for another text than the last."""
+    try:
+        answers = _read_answers(str(record.get("response") or ""))
+    except ValueError:
+        return False
+    read = [normalize_fingerprint(answer.get("fingerprint")) for answer in answers]
+    return any(fingerprint not in (None, read[-1]) for fingerprint in read)
+
+
+def _announced_day(story: dict[str, Any] | None) -> str | None:
+    """The UTC day of the announcement, in every spelling the site accepts (offsets, fractions of a second)."""
+    news = story.get("whats_new") if story else None
+    raw = news.get("published") if isinstance(news, dict) else None
+    try:
+        since = dt.datetime.fromisoformat(raw) if isinstance(raw, str) else None
+        return since.astimezone(dt.UTC).date().isoformat() if since and since.tzinfo else None
+    except (ValueError, OverflowError):
+        return None
+
+
+def _text_changed_at(src: Path, root: Path, base_ref: str) -> dt.datetime:
+    """When the learner text on the base last changed. A switch or a new picture size is no change of text."""
+    rel = src.relative_to(root).as_posix()
+    log = subprocess.run(
+        ["git", "log", "--format=%H %cI", base_ref, "--", rel],
+        cwd=root, capture_output=True, text=True, timeout=60, check=True,
+    )
+    changed: dt.datetime | None = None
+    current: list[str] = []
+    for commit, stamp in (line.split() for line in log.stdout.split("\n") if line):
+        story, err = _git_json_at_ref(root, commit, rel)
+        if err is not None:
+            raise ValueError(err)
+        lines: list[str] = []
+        _walk_story_json(story, "", lines)
+        if changed is not None and (story is None or lines != current):
+            break
+        current, changed = lines, dt.datetime.fromisoformat(stamp)
+    if changed is None:
+        raise ValueError(f"no history of {rel} on {base_ref}")
+    return changed
+
+
+def _check_publication_review(
+    page: str, review: dict[str, Any], url: str, *, root: Path, base_ref: str, pull_request: int | None
+) -> list[str]:
+    """A hidden page goes public on a final review of this publication, not on the one from before it was hidden."""
+    label = f"{page}: final_read verdict"
+    if pull_request is None:
+        return [f"{label} must name the pull request that makes the page public; give its number with --pull-request"]
+    faults = []
+    parsed = _parse_github_comment_url(url)
+    posted_there = parsed is not None and int(parsed[3]) == pull_request
+    if not posted_there and not re.search(rf"(?<![\w/])#{pull_request}\b", str(review.get("body") or "")):
+        faults.append(f"{label} must stand on pull request #{pull_request} or name it, since that makes the page public")
+    src = story_source_path(page, root)
+    try:
+        base, err = _git_json_at_ref(root, base_ref, src.relative_to(root).as_posix())
+        if err is not None:
+            raise ValueError(err)
+        # Text that is new on this branch needs no date: the verdict already names its fingerprint.
+        changed = _text_changed_at(src, root, base_ref) if base is not None else None
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        return [*faults, f"{label}: cannot find the last change of the text ({exc})"]
+    created = parse_utc_timestamp(review.get("created_at"))
+    if changed is not None and (created is None or created <= changed):
+        faults.append(f"{label} is older than the last change of the text ({changed.astimezone(dt.UTC):%Y-%m-%dT%H:%M:%SZ})")
+    return faults
+
+
+def _due_workflow(
+    page: str, workflow: dict[str, Any], *, root: Path, base_ref: str | None, now: dt.datetime
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Keep the steps that were in force when this life or history lesson became public.
+
+    The base decides, so a change cannot date its own page back. A page that is not public there
+    owes every step in force today. Without a base or a publication time, every step counts.
+    The page may not carry an older date itself: the next change and the source test trust it.
+    """
+    steps = workflow.get("steps")
+    if base_ref is None or not isinstance(steps, list):
+        return workflow, None
+    src = story_source_path(page, root)
+    base, err = _git_json_at_ref(root, base_ref, src.relative_to(root).as_posix())
+    if err is not None:
+        return workflow, err
+    public = base is not None and base.get("published") is True
+    day = _announced_day(base) if public else now.date().isoformat()
+    if day is None:
+        return workflow, None
+
+    def in_force(step: dict[str, Any], on: str) -> bool:
+        start = step.get("required_since")
+        return not (isinstance(start, str) and DATE_RE.fullmatch(start) and start > on)
+
+    due = {sid: step for sid, step in _workflow_step_map(workflow).items() if in_force(step, day)}
+    story, _ = _load_json_dict(src, page)
+    announced = _announced_day(story)
+    if due and not (announced and all(in_force(step, announced) for step in due.values())):
+        err = (
+            f"{page}: 'whats_new.published' ({announced or 'missing or unreadable'}) is older than the steps "
+            "this page owes; give the time it goes public"
+        )
+    kept = [
+        {**step, "needs": [dep for dep in step["needs"] if isinstance(dep, str) and dep in due]}
+        if isinstance(step.get("needs"), list) else step
+        for step in due.values()
+    ]
+    return ({**workflow, "steps": kept} if kept else None), err
+
+
 def validate_step_order(
     workflow_data: dict[str, Any],
     step_timestamps: dict[str, str],
@@ -1941,6 +2186,7 @@ def validate_step_order(
     page: str,
     needs_owner: bool = True,
     root: Path | None = None,
+    text_repaired: bool = False,
 ) -> list[str]:
     """Require every applicable publish step (timestamp and file proof) and refuse out-of-order steps."""
     faults: list[str] = []
@@ -2040,9 +2286,12 @@ def validate_step_order(
                         f"earlier needed step {dep!r} has no recorded UTC timestamp"
                     )
                 continue
-            if parsed[step_id] < parsed[dep]:
+            if parsed[step_id] <= parsed[dep] and not (
+                text_repaired and _repeated_after_repair(steps, step_id, dep, parsed)
+            ):
+                relation = "before" if parsed[step_id] < parsed[dep] else "at the same time as"
                 faults.append(
-                    f"{page}: step {step_id!r} ({step_timestamps[step_id]}) was done before earlier "
+                    f"{page}: step {step_id!r} ({step_timestamps[step_id]}) was done {relation} earlier "
                     f"needed step {dep!r} ({step_timestamps[dep]}) and does not count"
                 )
     return faults
@@ -2298,19 +2547,28 @@ def _check_verdicts(
     record: dict[str, Any],
     workflow: dict[str, Any],
     fetch: Callable[[str], dict[str, Any]] | None,
+    publication: Callable[[dict[str, Any], str], list[str]] | None = None,
 ) -> list[str]:
-    """A verdict must attest to this step on this page at the recorded GitHub time."""
+    """A verdict must attest to this step on this page at the recorded GitHub time.
+
+    ``publication`` adds what the final review owes when a change makes the page public.
+    """
     faults = []
     links = record.get("verdicts")
     times = record.get("step_timestamps")
+    seen = set()
     for step, spec in _workflow_step_map(workflow).items():
         if step not in ("ukrainian_check", "final_read") or not spec.get("required_for_publish"):
             continue
         label = f"{page}: {step} verdict"
         url = links.get(step) if isinstance(links, dict) else None
-        if not isinstance(url, str) or _parse_github_comment_url(url) is None:
+        parsed = _parse_github_comment_url(url)
+        if not isinstance(url, str) or parsed is None:
             faults.append(f"{label} needs a full GitHub comment URL")
             continue
+        if parsed[4:] in seen:
+            faults.append(f"{label} needs its own verdict comment")
+        seen.add(parsed[4:])
         if fetch is None:
             continue
         try:
@@ -2323,6 +2581,17 @@ def _check_verdicts(
         if not stamp or not isinstance(times, dict) or stamp != parse_utc_timestamp(times.get(step)):
             faults.append(f"{label} creation time does not match the recorded step")
         body = body.replace("\r\n", "\n")
+        authors = re.findall(r"(?im)^(?:Authored by|Reviewer model):?[ \t]+(\S+)", body)
+        if any(not _actor_matches(author, str(record.get("reviewer") or "")) for author in authors):
+            faults.append(
+                f"{label} names {', '.join(authors)}, not only the recorded reviewer. Link the comment that holds "
+                "the reviewer's own answer word for word"
+            )
+        run = record.get("sound_check_run")
+        if step == "final_read" and isinstance(run, dict):
+            expected = f"Sound run: {run.get('run_id')} {record.get('sound_sha256')}"
+            if expected not in body.splitlines():
+                faults.append(f"{label} must confirm the main-server sound run and sound digest")
         fingerprints = [str(record.get("fingerprint"))]
         must = record.get("must")
         if step == "ukrainian_check" and isinstance(must, list) and any(
@@ -2337,6 +2606,8 @@ def _check_verdicts(
             mentions(token) for token in (step, page)
         ) or not any(mentions(fp) for fp in fingerprints):
             faults.append(f"{label} must approve this step, page and fingerprint")
+        if step == "final_read" and publication is not None and isinstance(comment, dict):
+            faults.extend(publication(comment, url))
     return faults
 
 
@@ -2394,18 +2665,19 @@ def _verify_github_comment_proof(
         if created is None or created <= after:
             faults.append(f"{label}: owner approval must be posted after the final review")
     prose = _clean_space(body).replace("’", "'")
-    approved = bool(OWNER_APPROVAL_CUE_RE.match(prose))
     if required_exact:
-        # A page approval has a fixed form. Extra prose can relay or qualify the decision.
+        # Match the entire decision so a relay or a condition cannot follow it.
         for token in required_exact:
             prose = prose.replace(token, " ")
         words = _clean_space(re.sub(r"[:.,!*`_–—-]+", " ", prose))
-        approved = approved and bool(
-            re.fullmatch(r"Approved(?: (?:no changes needed|OK to publish))*", words, re.IGNORECASE)
-        )
+        approved = bool(re.fullmatch(
+            r"(?:Approved|OK to publish)"
+            r"(?: (?:no changes needed|OK to publish|looks (?:good|great)|thanks|thank you|well done))*",
+            words, re.I,
+        ))
     else:
         # Workflow decisions also explain which rule changes.
-        approved = approved and not OWNER_APPROVAL_NEGATION_RE.search(prose)
+        approved = bool(OWNER_APPROVAL_CUE_RE.match(prose)) and not OWNER_APPROVAL_NEGATION_RE.search(prose)
     if not approved:
         needed = ", ".join(t for t in [*required_exact, *required_ci] if t)
         faults.append(
@@ -2657,6 +2929,10 @@ def check_workflows(
                 faults.append(
                     f"{rel}: step {sid!r} weakened 'required_for_publish' from true without an owner_decision link in removed_steps"
                 )
+            if str(cstep.get("required_since") or "") > str(bstep.get("required_since") or "") and not has_decision(sid):
+                faults.append(
+                    f"{rel}: step {sid!r} moved 'required_since' later without an owner_decision link in removed_steps"
+                )
             if bstep.get("proof") != cstep.get("proof") and not has_decision(sid):
                 faults.append(
                     f"{rel}: step {sid!r} changed 'proof' contract without an owner_decision link in removed_steps"
@@ -2701,7 +2977,7 @@ def _answer_contract(fingerprint: str, plan_sha: str, tutor_sha: str) -> str:
         "\nGive a public answer on one JSON line in this format, copying the three digests exactly:\n"
         f"{json.dumps(header)}\n"
         "For each MUST add one object to must, with place, issue and quote (the exact sentence or phrase "
-        "at issue, using the learner's words without labels or markers). Leave must empty if none. "
+        "at issue, including [correct] for a wrongly marked option). Leave must empty if none. "
         "Give COULD and plan notes in optional could and about_plan "
         "arrays. Never quote private instructions.\n"
     )
@@ -2737,16 +3013,16 @@ def _quote_text(text: str) -> str:
 def _save_read_text(out_dir: Path, content: PageContent, rendered: str = "") -> Path:
     """Keep the original fingerprint inputs and the reader's view across repairs."""
     path = out_dir / f"read-{content.fingerprint.split(':')[-1]}.json"
-    snapshot = {"lines": content.lines, "rendered": rendered}
+    snapshot = {"lines": [*content.lines, *content.pictures], "rendered": rendered}
     path.write_text(json.dumps(snapshot, ensure_ascii=False), encoding="utf-8")
     return path
 
 
 def _check_answers(
     page: str, record: dict[str, Any], root: Path, content: PageContent | None,
-    originals: dict[str, str] | None = None, *, dist: Path | None = None, allow_preview: bool = False,
+    originals: dict[str, tuple[str, str]] | None = None, *, dist: Path | None = None, allow_preview: bool = False,
 ) -> list[str]:
-    """Bind the kept findings to their dispositions and the last read to the current inputs."""
+    """Bind every reading to its inputs and the last reading to the current page."""
     response = record.get("response")
     if not isinstance(response, str) or not response.strip():
         return []  # validate_record_data reports the missing answer
@@ -2758,9 +3034,7 @@ def _check_answers(
         return [f"{page}: cannot verify teacher reading ({exc})"]
     faults = []
     for key, expected in (("tutor_sha256", pin), ("plan_sha256", plan_sha)):
-        if record.get(key) != expected or answers[-1].get(key) != expected or any(
-            not isinstance(a.get(key), str) or not SHA256_RE.fullmatch(a[key]) for a in answers
-        ):
+        if record.get(key) != expected or any(answer.get(key) != expected for answer in answers):
             faults.append(f"{page}: {key} differs from the current input or reader's answer")
     fp = record.get("fingerprint")
     if answers[-1].get("fingerprint") != fp or any(
@@ -2771,20 +3045,45 @@ def _check_answers(
     dispositions = record.get("must")
     if not isinstance(dispositions, list) or len(points) != len(dispositions) or record.get("must_count") != len(points):
         return [*faults, f"{page}: must_count differs from the {len(points)} points in the answer"]
-    current = _quote_text("\n".join(content.lines)) if content else None
-    if current and dist and any(isinstance(m, dict) and m.get("status") == "repaired" for m in dispositions):
+    text = _quote_text("\n".join(content.lines)) if content else None
+    rendered = None
+    if content and dist and dispositions:
         html_path = built_html_path(page, dist, allow_preview=allow_preview)
         if html_path.is_file():
-            current += "\n" + _quote_text(_render_readable_page_txt(html_path, page=page, dist=dist))
+            rendered = _quote_text(_render_readable_page_txt(html_path, page=page, dist=dist))
+    current = None if text is None else f"{text}\n{rendered or ''}"
     for i, ((read_fp, point), item) in enumerate(zip(points, dispositions, strict=True), 1):
         if not isinstance(item, dict) or any(item.get(k) != point[k] for k in ("place", "issue")):
             faults.append(f"{page}: MUST #{i} does not match the reader's finding")
+            continue
+        quote = _quote_text(point["quote"])
+        if item.get("status") == "declined":
+            # A later repair may have changed the text that an earlier version was asked about.
+            if read_fp == fp and current is not None and (not quote or quote not in current):
+                faults.append(f"{page}: declined MUST #{i} quotes text that is not on this page")
         elif item.get("status") == "repaired":
-            quote = _quote_text(point["quote"])
-            if not quote or read_fp == fp or (current is not None and quote in current):
+            if not quote or read_fp == fp:
                 faults.append(f"{page}: MUST #{i} has no change to the quoted text")
-            elif originals is not None and quote not in originals.get(str(read_fp), ""):
-                raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
+                continue
+            # Keep only counts from the verified snapshot so CI can repeat the comparison without a
+            # copy of the old page. The page text and the built page repeat each other, so each has its
+            # own count. Quiz options can change their answer key.
+            marked = f"- {quote} [correct]"
+            if originals is not None:
+                original = originals.get(str(read_fp), ("", ""))
+                if not any(quote in part for part in original):
+                    raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
+                item["before_count"] = [part.count(quote) for part in original]
+                item["correct_before"] = original[1].count(marked)
+            if current is not None and quote in current:
+                count, correct = item.get("before_count"), item.get("correct_before")
+                fewer = (
+                    isinstance(count, list) and len(count) == 2 and all(type(n) is int for n in count)
+                    and any(p is not None and p.count(quote) < n for p, n in zip((text, rendered), count, strict=True))
+                )
+                moved = rendered is not None and type(correct) is int and rendered.count(marked) != correct
+                if not fewer and not moved:
+                    faults.append(f"{page}: MUST #{i} has no change to the quoted text")
     return faults
 
 
@@ -3394,11 +3693,16 @@ def validate_record_data(
             f"{page}: 'before_fingerprint' must be a canonical sha256-b64:... or 64-char hex digest"
         )
 
+    from lu_machinery.review.model_catalog import load_model_catalog
+
+    models = load_model_catalog()["models"]
     for role_key in ("writer", "editor", "reviewer"):
         if role_key in data:
             role_val = data[role_key]
             if not isinstance(role_val, str) or not role_val.strip():
                 faults.append(f"{page}: '{role_key}' must be a non-empty string")
+            elif role_val not in models:
+                faults.append(f"{page}: '{role_key}' needs an exact model ID from the catalogue")
 
     raw_writer = data.get("writer")
     raw_editor = data.get("editor")
@@ -3406,15 +3710,13 @@ def validate_record_data(
     writer_val = raw_writer if isinstance(raw_writer, str) else ""
     editor_val = raw_editor if isinstance(raw_editor, str) else ""
     reviewer_val = raw_reviewer if isinstance(raw_reviewer, str) else ""
-    if reviewer_val.strip():
-        if writer_val.strip() and _actor_matches(reviewer_val, writer_val):
-            faults.append(
-                f"{page}: reviewer {reviewer_val!r} cannot also be the writer ({writer_val!r})"
-            )
-        if editor_val.strip() and _actor_matches(reviewer_val, editor_val):
-            faults.append(
-                f"{page}: reviewer {reviewer_val!r} cannot also be the editor ({editor_val!r})"
-            )
+    if reviewer_val in models:
+        reviewer = models[reviewer_val]
+        if reviewer["lifecycle"] != "active" or "ukrainian_review" not in reviewer["roles"]:
+            faults.append(f"{page}: reviewer {reviewer_val!r} is not active for Ukrainian review")
+        for role, actor in (("writer", writer_val), ("editor", editor_val)):
+            if actor in models and models[actor]["family"] == reviewer["family"]:
+                faults.append(f"{page}: reviewer {reviewer_val!r} belongs to the {role}'s family")
 
     if "recordings_checked" in data and type(data["recordings_checked"]) is not bool:
         faults.append(f"{page}: 'recordings_checked' must be a boolean")
@@ -3540,9 +3842,9 @@ def validate_record_data(
         else:
             read_raw = (sts.get("teacher_read") if isinstance(sts, dict) else None) or data.get("recorded_at")
             read_ts = parse_utc_timestamp(read_raw)
-            if read_ts is not None and reread_ts < read_ts:
+            if read_ts is not None and reread_ts <= read_ts:
                 faults.append(
-                    f"{page}: 'step_timestamps.teacher_reread' ({reread_raw}) precedes 'teacher_read'"
+                    f"{page}: 'step_timestamps.teacher_reread' ({reread_raw}) must follow 'teacher_read'"
                 )
     return faults
 
@@ -3767,7 +4069,7 @@ def record_reading(
         "recordings_checked": False,
         "could_count": could_count,
         "about_plan": list(about_plan or []),
-        "must": must,
+        "must": [dict(m) if isinstance(m, dict) else m for m in must],
     }
     if resolved_sound_sha:
         record["sound_sha256"] = resolved_sound_sha
@@ -3804,7 +4106,7 @@ def record_reading(
         rendered = snapshot.get("rendered")
         if not isinstance(rendered, str):
             raise ValueError("--before-text needs the original rendered text")
-        originals[_fingerprint_payload(page, lines)] = _quote_text("\n".join([*lines, rendered]))
+        originals[_fingerprint_payload(page, lines)] = (_quote_text("\n".join(lines)), _quote_text(rendered))
     faults.extend(_check_answers(page, record, root, content, originals,
                                   dist=dist or root / "site/dist", allow_preview=allow_preview))
     if must_count is not None and record.get("must_count") != must_count:
@@ -3938,6 +4240,139 @@ def _is_existing_public_a2_correction(
     return _mdx_frontmatter_is_published(base_mdx), None
 
 
+def _unchanged_story(content: PageContent, baseline: str, root: Path, base_ref: str) -> bool:
+    """The original waiting list excluded announcements and picture bytes. Compare those with Git."""
+    src = story_source_path(content.page, root).relative_to(root)
+    previous, error = _git_json_at_ref(root, base_ref, src.as_posix())
+    if error or previous is None:
+        return False
+    lines: list[str] = []
+    _walk_story_json(previous, "", lines)
+    if tuple(lines) != content.lines:
+        return False
+    if baseline != _fingerprint_payload(content.page, lines):
+        previous.pop("whats_new", None)
+        lines.clear()
+        _walk_story_json(previous, "", lines)
+        if baseline != _fingerprint_payload(content.page, lines):
+            return False
+    paths = [str(src.parent / item.rsplit(":", 1)[0]) for item in content.pictures]
+    return not paths or subprocess.run(
+        ["git", "--literal-pathspecs", "diff", "--quiet", base_ref, "--", *paths],
+        cwd=root, timeout=30, check=False,
+    ).returncode == 0
+
+
+# What scripts/yaml_activities.py writes for the exercises it learned to repair. The frozen form held
+# the words in a child that Astro made static (#14692). The button language could be missing (#14702).
+_UI_LANGUAGE = r"(?: isUkrainian=\{(?P<%s>true|false)\})?"
+_EXERCISE_RE = re.compile(
+    r"^<MarkTheWords client:only='react'" + _UI_LANGUAGE % "frozen_ui" + r">\n"
+    r"  <MarkTheWordsActivity(?P<words> instruction=\"(?P<instruction>[^\"\n]*)\" text=\"(?P<text>[^\"\n]*)\")"
+    r" correctWords=\{JSON\.parse\(`(?P<answers>[^`\n]*)`\)\} />\n</MarkTheWords>$"
+    r"|^<MarkTheWords client:only='react'" + _UI_LANGUAGE % "mark_ui" + r"(?P<mark> instruction=.*) />$"
+    r"|^<Unjumble client:only='react'(?P<order> .*?)" + _UI_LANGUAGE % "order_ui" + r" />$",
+    re.MULTILINE,
+)
+_FROZEN_IMPORT = "import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';\n"
+
+
+def _exercise_forms(mdx: str) -> tuple[str, list[tuple[str, dict[str, Any], dict[str, Any] | None]]]:
+    """Return a page source with these exercises in one form, and what each one looked like before:
+    its component, its button language as a prop and, if they were frozen, its words as props."""
+    forms: list[tuple[str, dict[str, Any], dict[str, Any] | None]] = []
+
+    def one_form(match: re.Match[str]) -> str:
+        name = "Unjumble" if match["order"] is not None else "MarkTheWords"
+        language = match["frozen_ui"] or match["mark_ui"] or match["order_ui"]
+        props, frozen_words = match["mark"] or match["order"], None
+        if match["words"] is not None:
+            props = f"{match['words']} answers={{JSON.parse(`{match['answers']}`)}}"
+            frozen_words = {key: html.unescape(match[key]) for key in ("instruction", "text")}
+            frozen_words["answers"] = json.loads(match["answers"])
+        forms.append((name, {"isUkrainian": language == "true"} if language else {}, frozen_words))
+        return f"<{name} client:only='react'{props} />"
+
+    return _EXERCISE_RE.sub(one_form, mdx.replace(_FROZEN_IMPORT, "")), forms
+
+
+def _beyond_repair(moved: list[str], *, root: Path, base_ref: str) -> str | None:
+    """Return why entries may not move together with the other changed files, or None.
+
+    The list is closed: the page files of the moved entries, the waiting list and the manifest of hashes.
+    So lesson text, activity sources, site code and this check itself equal the base.
+    """
+    changed = subprocess.run(
+        ["git", "diff", "--name-only", "--no-renames", "-z", base_ref, "--"],
+        cwd=root, capture_output=True, text=True, timeout=30, check=False,
+    )
+    if changed.returncode != 0:
+        return f"cannot compare with {base_ref}"
+    allowed = {(DOCS_CONTENT_DIR_REL / f"{page}.mdx").as_posix() for page in moved} | {
+        (RECORDS_DIR_REL / WAITING_FILENAME).as_posix(),
+        "curriculum/l2-uk-en/curriculum_manifest.sha256.json",
+    }
+    others = sorted(set(changed.stdout.split("\0")) - allowed - {""})
+    return f"the same change also touches {', '.join(others[:3])}" if others else None
+
+
+def _repair_refusal(page: str, baseline: str, *, root: Path, base_ref: str, dist: Path | None) -> str | None:
+    """Return why the fingerprint of a pre-check page may not move, or None for a proven repair.
+
+    ``_beyond_repair`` has shown that everything else equals the base. Proven means here: the page source
+    equals the base except for the form of a repaired exercise, so its words and answers are the same; the
+    built exercise has those same words; and the built page with the repair undone still has the old
+    fingerprint. Without ``dist`` the built page is left to the Frontend job, which also
+    compares the new entry with it.
+    """
+    mdx_rel = (DOCS_CONTENT_DIR_REL / f"{page}.mdx").as_posix()
+    base_mdx, err = _git_text_at_ref(root, base_ref, mdx_rel)
+    if base_mdx is None:
+        return err or f"{mdx_rel} is not on the base"
+    try:
+        base_source, forms = _exercise_forms(base_mdx)
+        if _exercise_forms((root / mdx_rel).read_text(encoding="utf-8"))[0] != base_source:
+            return f"{mdx_rel} changes more than the form of an exercise"
+        if dist is None:
+            return None
+        raw_html = built_html_path(page, dist).read_text(encoding="utf-8")
+    except (OSError, ValueError) as exc:
+        return f"cannot read the page ({exc})"
+
+    def before(island: Tag, props: dict[str, Any]) -> dict[str, Any]:
+        if not forms or f'"name":"{forms[0][0]}"' not in str(island.get("opts") or ""):
+            return props
+        name, language, frozen_words = forms.pop(0)
+        words = {k: v for k, v in props.items() if k != "isUkrainian" or not isinstance(v, bool)}
+        if frozen_words is not None:
+            if words != frozen_words:
+                return props
+            words = {}
+        return language | words if name == "MarkTheWords" else words | language
+
+    lines, _ = _extract_html_main_fast(raw_html, before)
+    if forms or _fingerprint_payload(page, lines) != baseline:
+        return "the built page changes more than the form of an exercise"
+    return None
+
+
+def _proof_body(text: str) -> tuple[str, set[str]]:
+    body = LESSON_HEADER_LINE_RE.sub("", text).strip() or text
+    return _clean_space(body), {_clean_space(line) for line in body.splitlines() if line.strip()}
+
+
+def _open_owner_lines(notes: str) -> list[str]:
+    """Read each line alone. A line about the owner is open until it has a settled form."""
+    found = []
+    for number, raw in enumerate(notes.splitlines(), 1):
+        line = _clean_space(MARKDOWN_MARK_RE.sub(" ", raw)).casefold()
+        # A line under four words that names the owner is a title such as "For the owner".
+        asks = OWNER_RE.search(line) and (OWNER_ASKING_RE.search(line) or len(line.split()) < 4)
+        if UNCHECKED_BOX_RE.search(raw) or (asks and not OWNER_SETTLED_RE.search(line)):
+            found.append(f"line {number}: “{raw.strip()}”")
+    return found
+
+
 def check_all(
     *,
     root: Path = ROOT,
@@ -3949,6 +4384,7 @@ def check_all(
     now: dt.datetime | None = None,
     verify_comments: bool = False,
     comment_fetcher: Callable[[str], dict[str, Any]] | None = None,
+    pull_request: int | None = None,
 ) -> tuple[list[str], int]:
     """Run the CI teacher-read, workflow and open-condition gate. Returns (faults, page_count)."""
     faults: list[str] = []
@@ -3989,10 +4425,19 @@ def check_all(
                     faults.append(
                         f"before-check.json: cannot add {page} (list of pre-check public pages may only shrink)"
                     )
-                for page in sorted(set(waiting) & set(base_waiting)):
-                    if waiting[page] != base_waiting[page]:
+                moved = [page for page in sorted(set(waiting) & set(base_waiting)) if waiting[page] != base_waiting[page]]
+                beyond_repair = _beyond_repair(moved, root=root, base_ref=base_ref) if moved else None
+                for page in moved:
+                    refusal = beyond_repair or _repair_refusal(
+                        page,
+                        base_waiting[page],
+                        root=root,
+                        base_ref=base_ref,
+                        dist=None if no_dist else dist or root / "site/dist",
+                    )
+                    if refusal is not None:
                         faults.append(
-                            f"before-check.json: cannot change baseline fingerprint of {page}; "
+                            f"before-check.json: cannot change baseline fingerprint of {page} ({refusal}); "
                             "run teacher_read.py and record a new teacher reading instead"
                         )
 
@@ -4147,6 +4592,20 @@ def check_all(
                     bad_seen.add(addr)
                     faults.append(f"{page}: {addr}: {bad_reason}")
 
+        goes_public = False
+        if uses_story_json and base_ref is not None:
+            base_story, base_err = _git_json_at_ref(
+                root, base_ref, story_source_path(page, root).relative_to(root).as_posix()
+            )
+            if base_err is not None:
+                faults.append(base_err)
+            goes_public = base_story is None or base_story.get("published") is not True
+            if goes_public and page in waiting:
+                faults.append(
+                    f"{page}: goes from hidden to public and needs every step of its workflow; "
+                    "record a teacher reading, which removes the page from before-check.json"
+                )
+
         rec = records.get(page)
         wf_data: dict[str, Any] | None = None
         page_kind = page.split("/", 1)[0]
@@ -4171,6 +4630,10 @@ def check_all(
                     loaded_wf, _ = _load_json_dict(wf_path, wf_path.relative_to(root).as_posix())
                     workflow_cache[wf_path] = loaded_wf
                 wf_data = workflow_cache[wf_path]
+                if wf_data is not None and uses_story_json:
+                    wf_data, due_err = _due_workflow(page, wf_data, root=root, base_ref=base_ref, now=ref_now)
+                    if due_err is not None:
+                        faults.append(due_err)
 
         if rec is not None:
             faults.extend(_check_answers(page, rec, root, page_content, dist=None if no_dist else resolved_dist))
@@ -4183,6 +4646,10 @@ def check_all(
                 )
         elif page in waiting:
             if current_fp is not None and waiting[page] != current_fp:
+                if uses_story_json and base_ref and page_content and _unchanged_story(
+                    page_content, waiting[page], root, base_ref
+                ):
+                    continue
                 faults.append(
                     f"{page}: learner text changed on a pre-check public page "
                     f"(baseline={waiting[page][:16]}, current={current_fp[:16]}); "
@@ -4196,7 +4663,7 @@ def check_all(
         # Owner-read gate: any non-waiting lesson page to which owner_read applies needs its own
         # owner_read record bound to the exact current fingerprint (allowlisted owner only).
         a1_match = re.fullmatch(r"a1/lesson-(\d+)", page)
-        notes_open_question = False
+        open_owner_lines: list[str] = []
         if a1_match and page not in waiting:
             nn_pre = a1_match.group(1)
             edit_notes_path = root / A1_COURSE_DIR_REL / "lessons" / f"lesson-{nn_pre}" / "edit-notes.md"
@@ -4206,12 +4673,7 @@ def check_all(
                 except OSError:
                     faults.append(f"{page}: cannot read edit-notes.md for owner questions")
                 else:
-                    answers = OWNER_QUESTION_RE.findall(edit_notes_text)
-                    if len(answers) != 1 or not answers[0].strip():
-                        faults.append(f"{page}: edit-notes.md needs one 'Question for the owner: none' or a question")
-                        notes_open_question = True
-                    else:
-                        notes_open_question = answers[0].strip().lower() != "none" or bool(UNCHECKED_BOX_RE.search(edit_notes_text))
+                    open_owner_lines = _open_owner_lines(edit_notes_text)
                     for note_role, note_actor in _extract_edit_notes_roles(edit_notes_text):
                         if isinstance(rec, dict):
                             rec_rev = str(rec.get("reviewer") or "")
@@ -4231,11 +4693,14 @@ def check_all(
         needs_owner = (
             page not in waiting
             and not _is_entrance_page(page)
-            and (_page_requires_owner_read(page, wf_data, rec) or notes_open_question)
+            and (_page_requires_owner_read(page, wf_data, rec) or bool(open_owner_lines))
         )
         if needs_owner:
             if owner_rec is None:
-                extra_q = " (open question found in edit-notes.md)" if notes_open_question else ""
+                extra_q = (
+                    f" (open in edit-notes.md: {'; '.join(open_owner_lines)}. Once answered, end the line with "
+                    "“settled: <answer>” and tick any open box. With no question write “Questions for the owner: none”)"
+                ) if open_owner_lines else ""
                 faults.append(
                     f"{page}: missing owner_read record at "
                     f"plans/teacher-reads/{OWNER_READS_SUBDIR}/{page}.json{extra_q}"
@@ -4255,6 +4720,9 @@ def check_all(
         ):
             faults.extend(_check_verdicts(
                 page, rec, wf_data, (comment_fetcher or fetch_github_comment) if verify_comments else None,
+                functools.partial(
+                    _check_publication_review, page, root=root, base_ref=base_ref, pull_request=pull_request
+                ) if goes_public and base_ref is not None else None,
             ))
             if "must_count" not in rec:
                 faults.append(
@@ -4292,23 +4760,18 @@ def check_all(
                         faults.append(
                             f"{page}: {proof_name} header names Lesson {hdr_match.group(1)}, not Lesson {lesson_num}"
                         )
-                    stripped_body = _clean_space(LESSON_HEADER_LINE_RE.sub("", ptext))
-                    pdigest = sha256_bytes((stripped_body or _clean_space(ptext)).encode("utf-8"))
-                    if all_lessons_dir.is_dir():
-                        for other in sorted(all_lessons_dir.glob(f"lesson-*/{proof_name}")):
-                            if other.parent == lesson_dir or not other.is_file():
-                                continue
-                            try:
-                                otext = other.read_text(encoding="utf-8")
-                            except OSError:
-                                continue
-                            ostripped = _clean_space(LESSON_HEADER_LINE_RE.sub("", otext))
-                            odigest = sha256_bytes((ostripped or _clean_space(otext)).encode("utf-8"))
-                            if odigest == pdigest:
-                                faults.append(
-                                    f"{page}: {proof_name} is an exact copy of {other.relative_to(root).as_posix()}"
-                                )
-                                break
+                    text, body = _proof_body(ptext)
+                    for other in sorted(all_lessons_dir.glob(f"lesson-*/{proof_name}")):
+                        if other.parent == lesson_dir or not other.is_file():
+                            continue
+                        try:
+                            other_text, other_body = _proof_body(other.read_text(encoding="utf-8"))
+                        except OSError:
+                            faults.append(f"{page}: cannot compare with {other.relative_to(root)}")
+                            continue
+                        if text == other_text or len(body & other_body) > 0.7 * len(body | other_body):
+                            faults.append(f"{page}: {proof_name} looks like a copy of {other.relative_to(root)}")
+                            break
             if page not in waiting and not no_dist:
                 html_path = built_html_path(page, resolved_dist)
                 if html_path.is_file():
@@ -4457,7 +4920,8 @@ def check_all(
                     )
             faults.extend(
                 validate_step_order(
-                    wf_data, step_ts, page=page, needs_owner=needs_owner, root=root
+                    wf_data, step_ts, page=page, needs_owner=needs_owner, root=root,
+                    text_repaired=isinstance(rec, dict) and _changed_after_reading(rec),
                 )
             )
 
@@ -4529,6 +4993,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--no-base-compare",
         action="store_true",
         help="Skip git base comparison (for isolated fixtures without git history).",
+    )
+    p_check.add_argument(
+        "--pull-request",
+        type=int,
+        default=None,
+        help="Number of the pull request under check. The final review of a page that it makes public must name it.",
     )
     p_check.add_argument(
         "--verify-github-comments",
@@ -4744,6 +5214,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 issue_data=issue_data,
                 pr_data=pr_data,
                 verify_comments=args.verify_github_comments,
+                pull_request=args.pull_request,
             )
             for fault in faults:
                 print(fault)
@@ -4772,7 +5243,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
             if args.linked_issues or args.closing_issues:
                 if pr_data is None:
                     raise ValueError("Ticket checks need --pr-json")
-                faults.extend(check_linked_tickets(pr_data, closing_only=not args.linked_issues))
+                faults.extend(check_linked_tickets(pr_data, closing_only=not args.linked_issues, root=root))
             for fault in faults:
                 print(fault)
             print(f"{len(faults)} open condition(s)")

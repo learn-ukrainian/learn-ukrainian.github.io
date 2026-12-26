@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/kyiv-1240",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "fef959c5b670cd49d121f4e9e39895bf986c9b1acad39181dfab13ddece8fcd0"
+  },
+  "kept": []
+}

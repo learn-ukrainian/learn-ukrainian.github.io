@@ -72,6 +72,7 @@ export interface ClipMediaElement {
   readonly ended: boolean;
   readonly seeking: boolean;
   readonly readyState: number;
+  readonly error?: Pick<MediaError, 'code'> | null;
   playbackRate: number;
   getAttribute(name: string): string | null;
   play(): Promise<void> | void;
@@ -516,10 +517,11 @@ export function createClipPlaybackController(
     callbacks.onStateChange('playing');
 
     const el = ensureAudio();
-    const sameLoadedSource = loadedBaseUrl === baseUrl && el.readyState >= 1;
+    // A failed download can leave both the URL and metadata intact. Setting src clears the error.
+    const canReuseSource = loadedBaseUrl === baseUrl && !el.error;
 
     if (bounds) {
-      if (sameLoadedSource) {
+      if (canReuseSource && el.readyState >= 1) {
         trySeek(bounds.start);
         session.awaitingInitialSeek =
           el.seeking ||
@@ -540,7 +542,7 @@ export function createClipPlaybackController(
         }
       }
     } else {
-      if (loadedBaseUrl !== baseUrl || el.getAttribute('src') !== baseUrl) {
+      if (!canReuseSource || el.getAttribute('src') !== baseUrl) {
         el.src = baseUrl;
         loadedBaseUrl = baseUrl;
       }

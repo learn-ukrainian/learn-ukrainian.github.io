@@ -1,7 +1,7 @@
 - word: іменник
   translation: noun
   pos: noun
-  example: "Слово 'книга' - це іменник."
+  example: "Слово «книга» — це іменник."
 - word: прикметник
   translation: adjective
   pos: noun
@@ -11,33 +11,33 @@
   pos: noun
   example: "Дієслово називає дію."
 - word: займенник
-  translation: pronoun
+  translation: pronoun (includes words like my and this)
   pos: noun
-  example: "Слово 'він' - це займенник."
+  example: "Слова «він», «мій» і «цей» — займенники."
 - word: числівник
-  translation: numeral
+  translation: numeral (number word)
   pos: noun
-  example: "Слово 'п'ять' - це числівник."
+  example: "Слово «п’ять» — це числівник."
 - word: прислівник
   translation: adverb
   pos: noun
-  example: "Слово 'швидко' - це прислівник."
+  example: "Слово «швидко» — це прислівник."
 - word: прийменник
   translation: preposition
   pos: noun
-  example: "Після прийменника 'до' вживаємо родовий."
+  example: "Після прийменника «до» вживаємо родовий."
 - word: сполучник
   translation: conjunction
   pos: noun
-  example: "Сполучник 'бо' показує причину."
+  example: "Сполучник «бо» показує причину."
 - word: частка
   translation: particle
   pos: noun
-  example: "Слово 'не' може бути часткою."
+  example: "У реченні «Я не сплю» слово «не» — частка."
 - word: вигук
   translation: interjection
   pos: noun
-  example: "Слово 'ой!' - це вигук."
+  example: "Слово «ой» — це вигук."
 - word: частина мови
   translation: part of speech
   pos: phrase
@@ -53,19 +53,19 @@
 - word: родовий відмінок
   translation: genitive case
   pos: phrase
-  example: "Після 'немає' часто стоїть родовий відмінок."
+  example: "Після «немає» часто стоїть родовий відмінок."
 - word: давальний відмінок
   translation: dative case
   pos: phrase
-  example: "У слові 'мені' маємо давальний відмінок."
+  example: "У сполуці «допоможи мені» займенник «мені» стоїть у давальному відмінку."
 - word: знахідний відмінок
   translation: accusative case
   pos: phrase
-  example: "У реченні 'Я бачу книгу' слово 'книгу' має знахідний відмінок."
+  example: "У реченні «Я бачу книгу» слово «книгу» стоїть у знахідному відмінку."
 - word: орудний відмінок
   translation: instrumental case
   pos: phrase
-  example: "У фразі 'пишу ручкою' є орудний відмінок."
+  example: "У фразі «пишу ручкою» слово «ручкою» стоїть в орудному відмінку."
 - word: місцевий відмінок
   translation: locative case
   pos: phrase
@@ -73,23 +73,23 @@
 - word: кличний відмінок
   translation: vocative case
   pos: phrase
-  example: "У звертанні 'Олено!' маємо кличний відмінок."
+  example: "У звертанні «Олено!» маємо кличний відмінок."
 - word: рід
-  translation: gender
+  translation: grammatical gender
   pos: noun
-  example: "Іменники мають граматичний рід."
+  example: "Іменник «тато» чоловічого роду."
 - word: чоловічий рід
   translation: masculine gender
   pos: phrase
-  example: "Слово 'стіл' має чоловічий рід."
+  example: "Іменник «стіл» чоловічого роду."
 - word: жіночий рід
   translation: feminine gender
   pos: phrase
-  example: "Слово 'книга' має жіночий рід."
+  example: "Іменник «книга» жіночого роду."
 - word: середній рід
   translation: neuter gender
   pos: phrase
-  example: "Слово 'місто' має середній рід."
+  example: "Іменник «місто» середнього роду."
 - word: однина
   translation: singular
   pos: noun
@@ -97,7 +97,7 @@
 - word: множина
   translation: plural
   pos: noun
-  example: "Множина означає багато предметів."
+  example: "«Міста» в реченні «Це великі міста» — форма множини."
 - word: питання
   translation: question
   pos: noun
@@ -111,10 +111,10 @@
   pos: noun
   example: "Метамова допомагає говорити про граматику."
 - word: закінчення
-  translation: ending
+  translation: grammatical ending
   pos: noun
   example: "Закінчення допомагає побачити форму слова."
-- word: роль у реченні
-  translation: role in a sentence
-  pos: phrase
-  example: "Роль у реченні допомагає визначити відмінок."
+- word: число
+  translation: grammatical number
+  pos: noun
+  example: "Визначте число іменника. Книга — однина, книги — множина у фразі «нові книги»."
