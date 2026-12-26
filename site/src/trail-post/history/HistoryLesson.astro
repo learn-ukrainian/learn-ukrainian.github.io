@@ -88,8 +88,10 @@ const letters = lesson.letters &&
     </section>)}
     {next && <p class="l-next"><a href={next.href}>{nextTitle}</a></p>}
   </article>
-  <button type="button" id="back" class="l-back" hidden>Назад до карти</button>
-  <button type="button" id="here" class="l-here" hidden></button>
+  <div class="l-dock">
+    <button type="button" id="back" class="l-back" hidden>Назад до карти</button>
+    <button type="button" id="here" class="l-here" hidden></button>
+  </div>
   <div class="story" data-era={lesson.era}>
     <dialog id="index" aria-label="Зміст">
       <div class="dtop">Зміст<button type="button" aria-label="Закрити">×</button></div>

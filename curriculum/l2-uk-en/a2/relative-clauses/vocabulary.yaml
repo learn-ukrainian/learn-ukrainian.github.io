@@ -1,29 +1,33 @@
 - word: який
-  translation: which, that
+  translation: who, which, that (masculine nominative or inanimate accusative)
   pos: pronoun
   example: "Ось стіл, який стоїть біля вікна."
 - word: яка
-  translation: which, that
+  translation: who, which, that (feminine nominative)
   pos: pronoun
   example: "Це квартира, яка має балкон."
 - word: яке
-  translation: which, that
+  translation: which, that (neuter nominative or accusative)
   pos: pronoun
   example: "Це місто, яке я люблю."
 - word: які
-  translation: which, that
+  translation: who, which, that (plural nominative or inanimate accusative)
   pos: pronoun
   example: "Це друзі, які живуть поруч."
 - word: яку
-  translation: which, that
+  translation: whom, which, that (feminine accusative)
   pos: pronoun
   example: "Книжка, яку я читаю, цікава."
 - word: якого
-  translation: whom, which
+  translation: whom, which, that (here masculine animate accusative)
   pos: pronoun
-  example: "Чоловік, якого я бачу, мій сусід."
+  example: "Чоловік, якого я бачу, — мій сусід."
+- word: яких
+  translation: whom, which, that (here plural animate accusative)
+  pos: pronoun
+  example: "Це друзі, яких я бачу."
 - word: котрий
-  translation: which, that (formal)
+  translation: who, which, that (alternative to який)
   pos: pronoun
   example: "Це будинок, котрий стоїть на розі."
 - word: де
@@ -39,7 +43,7 @@
   pos: adverb
   example: "Це станція, звідки їде автобус."
 - word: означальний
-  translation: attributive, descriptive
+  translation: attributive (relative clause)
   pos: adjective
   example: "Означальне речення описує іменник."
 - word: описувати
@@ -57,11 +61,11 @@
 - word: підрядна частина
   translation: subordinate clause
   pos: phrase
-  example: "Підрядна частина починається після коми."
+  example: "У реченні «Ось стіл, який я купив» підрядна частина — «який я купив»."
 - word: узгоджуватися
-  translation: to agree
+  translation: to match in gender or number (grammar)
   pos: verb
-  example: "Який узгоджується з іменником."
+  example: "«Який» узгоджується з іменником."
 - word: рід
   translation: gender
   pos: noun
@@ -69,15 +73,15 @@
 - word: число
   translation: number
   pos: noun
-  example: "Які показує множину."
+  example: "Форма «які» вказує на множину."
 - word: затишний
   translation: cozy
   pos: adjective
   example: "Кафе, де ми зустрілися, було затишне."
-- word: знаходитися
+- word: міститися
   translation: to be located
   pos: verb
-  example: "Ресторан знаходиться біля парку."
+  example: "Ресторан міститься біля парку."
 - word: стояти
   translation: to stand, to be situated
   pos: verb

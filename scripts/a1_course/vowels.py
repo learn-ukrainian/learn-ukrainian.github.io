@@ -305,6 +305,8 @@ def judge(text: str, fact: dict[str, Any], centre: tuple[float, float] | None) -
         said = fact["said"] if fact["away"] > ODD else fact["instead"]
         sure = fact["by"] > WRONG or fact["away"] > OTHER_WORD
         (wrong if sure else doubtful).append(f"says “{said}”, not “{word}”")
+    if centre is None and not wrong and not doubtful and "и" in word:
+        doubtful.append(f"no measured і for the speaker of “{word}”")
     for i, *vowel in fact["vowels"] if centre else []:
         if word[i] != "и" or (distance := _distance(vowel, centre or vowel)) >= CLOSE:
             continue
@@ -344,6 +346,10 @@ def judge_pair(
     names = f"“{letters(one[1])}” and “{letters(other[1])}”"
     if not one[0] or one[0] != other[0]:
         return [f"{names} must be told apart by ear, but one speaker does not say both"], []
+    if {letters(text)[place : place + 1] for _, text, _ in (one, other)} == {"е", "и"} and all(
+        place not in stressed(text) for _, text, _ in (one, other)
+    ):
+        return [], [f"{names} differ only in unstressed е and и"]
     sounds = [next((vowel for i, *vowel in fact["vowels"] if i == place), None) for _, _, fact in (one, other)]
     if {letters(text)[place : place + 1] for _, text, _ in (one, other)} != {"и", "і"}:
         return [], []  # the spellings were compared for each recording
@@ -388,7 +394,7 @@ def main(argv: list[str] | None = None) -> int:
         epilog="Examples:\n"
         "  .venv/bin/python -m scripts.a1_course.vowels words.tsv --facts heard.jsonl --page doubts.html\n"
         "The list has one recording on a line, with tabs: file, word with its stress mark, speaker, source address.\n"
-        "Speaker and source may be empty. “и” is judged only for a speaker with three words with a stressed “і”.\n"
+        "Speaker and source may be empty. Without a measured “і” for that speaker, “и” needs a listener.\n"
         "Outputs: for each recording “good”, “doubtful” or “wrong”, the word, the file and the reason. “use” marks the\n"
         "recording to take for a word: the best result, then Anna Ohoiko before Wikimedia Commons before others.\n"
         "With --facts a run that was stopped goes on where it was: a file that did not change is not heard again.\n"

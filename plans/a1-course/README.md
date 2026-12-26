@@ -113,6 +113,13 @@ the unit sequence, and the grammar and words taught earlier.
 The exact ordered workflow and its proof records live in [`plans/workflow/a1.json`](../workflow/a1.json). A step without
 its record stops the next one, and a step can only be removed with a link to the owner's decision.
 
+Owner readings and workflow decisions link one full GitHub comment URL (`#issuecomment-<ID>` or `#discussion_r<ID>`)
+with an explicit non-negated owner approval line naming the page and fingerprint (or workflow file and step). Because
+automated workers currently post under the same GitHub login as the owner, `scripts/review/teacher_read.py` rejects
+GitHub App posts and agent-attributed comment bodies, but full login-level separation would require a separate bot
+account. To stamp `sound_check_run` provenance in `receipt.json`, the reviewer runs `--receipts` on the configured
+main server (`LEARN_UKRAINIAN_SERVER_ROLE=main-server`).
+
 | Step | Who |
 | --- | --- |
 | 1. Gather the sources for the unit in `sources/unit-NN.md`, using its two-digit number | course planner |
@@ -143,7 +150,7 @@ Set `issue` and `pr` to their numbers and `out` to a private scratch directory o
 ```bash
 set -e
 gh issue view "$issue" --json title,body > "$out/issue.json"
-gh pr view "$pr" --json title,body,reviews,comments > "$out/pr-fields.json"
+gh pr view "$pr" --json number,title,body,headRefOid,reviews,comments,files > "$out/pr-fields.json"
 gh api graphql --paginate -F pr="$pr" -f query='
   query($pr: Int!, $endCursor: String) {
     repository(owner: "learn-ukrainian", name: "learn-ukrainian.github.io") {
@@ -161,7 +168,7 @@ jq -e --slurpfile pages "$out/thread-pages.json" '
   else error("Missing review thread data") end
 ' "$out/pr-fields.json" > "$out/pr.json"
 .venv/bin/python -m scripts.review.teacher_read check-conditions \
-  --issue-json "$out/issue.json" --pr-json "$out/pr.json"
+  --pr-json "$out/pr.json" --linked-issues
 ```
 
 **Replacing even one word recording** makes step 6 and every later step outdated, even when the text

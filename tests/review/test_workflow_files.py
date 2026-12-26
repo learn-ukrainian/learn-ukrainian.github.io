@@ -1,0 +1,273 @@
+"""Contracts shared by the publishing check and Monitor for lives and history lessons."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+from datetime import date
+from itertools import pairwise
+from pathlib import Path
+
+import pytest
+from lu_machinery.api import page_life
+
+from scripts.review import teacher_read as tr
+from tests.review.test_teacher_read import VALID_ROLES, VALID_TUTOR_SHA, VALID_VERDICTS, _answer
+
+pytestmark = pytest.mark.parametrize("route", ["bio", "hist"])
+
+
+def test_source_pack_is_one_unpublished_page_and_uses_the_public_route(
+    tmp_path: Path, route: str
+) -> None:
+    """A loose discovery pattern can turn the pack folder itself into a second page."""
+    page = f"{route}/story"
+    workflow = tr.workflow_path_for_page(page)
+    target = tr.workflow_path_for_page(page, tmp_path)
+    target.parent.mkdir(parents=True)
+    target.write_bytes(workflow.read_bytes())
+    drafts = "history" if route == "hist" else "bio"
+    pack = tmp_path / f"plans/{drafts}-drafts/story-sources/sources.md"
+    pack.parent.mkdir(parents=True)
+    pack.write_text("One claim")
+    # Some collectors also kept their scene list beside the pack.
+    pack.with_name("scenes.md").write_text("First scene")
+    flows, errors, reason = page_life.load_workflows(tmp_path)
+    assert not errors and reason is None
+    (flow,) = flows
+    assert page_life.discover_pages(tmp_path, flow) == ["story"]
+    assert tr.public_pages(tmp_path) == []
+    assert tmp_path / flow["steps"][0]["proof"]["path"].format(slug="story") == pack
+    assert flow["url_template"].format(slug="story") == f"/{page}/"
+    source = tr.story_source_path(page, tmp_path)
+    assert tmp_path / flow["pages"]["page_file"].format(slug="story") == source
+    source.parent.mkdir(parents=True)
+    source.write_text(json.dumps({"published": True, "title": "Story"}))
+    assert tr.public_pages(tmp_path) == [page]
+    assert page_life.discover_pages(tmp_path, flow) == ["story"]
+
+
+def test_repaired_text_cannot_keep_stale_checks_or_bypass_review(route: str) -> None:
+    """Lost prerequisites or redo links can leave a source correction with an old approval."""
+    page = f"{route}/story"
+    workflow = json.loads(tr.workflow_path_for_page(page).read_text())
+    steps = workflow["steps"]
+    by_id = {step["id"]: step for step in steps}
+    order = list(by_id)
+    assert order[order.index("language_check"):] == [
+        "language_check", "source_check", "teacher_read", "teacher_repairs", "teacher_reread",
+        "final_read", "publish", "live_check",
+    ]
+    assert by_id["source_check"]["proof"]["path"].format(slug="story") == f"site/src/data/source-checks/{page}.json"
+    assert by_id["language_check"]["proof"]["path"].format(slug="story") == f"site/src/data/language-checks/{page}.json"
+    assert by_id["source_check"]["proof"]["min_checkers"] == 2
+    assert {"language_check", "source_check", "teacher_reread", "final_read", "publish", "live_check"} <= set(
+        by_id["teacher_repairs"]["redo"]["invalidates"]
+    )
+    assert "language_check" in by_id["source_check"]["redo"]["invalidates"]
+    for index, (earlier, later) in enumerate(pairwise(steps)):
+        assert set(order[index + 1:]) <= set(earlier["redo"]["invalidates"])
+        times = {step["id"]: "2026-12-26T10:00:00Z" for step in steps}
+        times[earlier["id"]] = "2026-12-26T11:00:00Z"
+        faults = tr.validate_step_order(workflow, times, page=page)
+        assert any(
+            f"step '{later['id']}'" in fault and f"before earlier needed step '{earlier['id']}'" in fault
+            for fault in faults
+        )
+    assert by_id["live_check"]["required_for_publish"] is False
+    assert all(step["required_for_publish"] for step in steps if step["id"] != "live_check")
+
+
+def test_workflow_does_not_backdate_proofs_or_block_unchanged_public_text(
+    tmp_path: Path, route: str
+) -> None:
+    """A new workflow must preserve the baseline exemption only for identical learner text."""
+    page = f"{route}/story"
+    workflow = tr.workflow_path_for_page(page, tmp_path)
+    workflow.parent.mkdir(parents=True)
+    workflow.write_bytes(tr.workflow_path_for_page(page).read_bytes())
+    source = tr.story_source_path(page, tmp_path)
+    source.parent.mkdir(parents=True)
+    published = "2026-12-25T04:00:00Z"
+    data = {"published": True, "title": "Story", "whats_new": {"published": published}}
+    source.write_text(json.dumps(data))
+    baseline = tr.waiting_path(tmp_path)
+    baseline.parent.mkdir(parents=True)
+    baseline.write_text(json.dumps({page: tr.extract_page_content(page, root=tmp_path).fingerprint}))
+    for step in json.loads(workflow.read_text())["steps"]:
+        assert date.fromisoformat(step["required_since"]) > date.fromisoformat(published[:10])
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref=None) == ([], 1)
+    source.write_text(json.dumps({**data, "title": "Changed story"}))
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref=None)
+    assert any("learner text changed" in fault for fault in faults)
+
+
+def _git(root: Path, *args: str) -> None:
+    subprocess.run(
+        ["git", "-c", "user.name=ci", "-c", "user.email=ci@example.com", *args],
+        cwd=root, check=True, capture_output=True, timeout=30,
+    )
+
+
+def _page(root: Path, page: str, *, title: str, published: str, public: bool = True) -> None:
+    source = tr.story_source_path(page, root)
+    source.parent.mkdir(parents=True, exist_ok=True)
+    source.write_text(json.dumps({"published": public, "title": title, "whats_new": {"published": published}}))
+
+
+def _base(root: Path, page: str, **kwargs: object) -> None:
+    target = tr.workflow_path_for_page(page, root)
+    target.parent.mkdir(parents=True)
+    target.write_bytes(tr.workflow_path_for_page(page).read_bytes())
+    _page(root, page, title="Story", **kwargs)
+    _git(root, "init", "-b", "main")
+    _git(root, "add", ".")
+    _git(root, "commit", "-m", "base")
+
+
+def _record(root: Path, page: str, **kwargs: object) -> None:
+    _, faults = tr.record_reading(
+        page, model="gemini-4-neon", tutor_sha256=VALID_TUTOR_SHA, date_str="2026-12-26", could_count=0,
+        must=[], response=_answer(root, page), root=root, **kwargs,
+    )
+    assert faults == []
+
+
+def _steps(page: str) -> list[dict]:
+    steps = json.loads(tr.workflow_path_for_page(page).read_text())["steps"]
+    return [step for step in steps if step["required_for_publish"]]
+
+
+def _finish(root: Path, page: str, *, without: str | None = None) -> None:
+    """Leave every proof the approved workflow asks for, except those of one step."""
+    times = {}
+    for minute, step in enumerate(_steps(page)):
+        if step["id"] == without:
+            continue
+        times[step["id"]] = f"2026-12-26T05:{minute:02d}:00Z"
+        if step["proof"]["kind"] == "file":
+            proof = root / step["proof"]["path"].format(slug=page.split("/")[1])
+            proof.parent.mkdir(parents=True, exist_ok=True)
+            if not proof.exists():
+                proof.write_text("proof")
+    _record(root, page, step_timestamps=times, verdicts=VALID_VERDICTS, **VALID_ROLES)
+
+
+@pytest.mark.parametrize("published", ["2026-12-25T04:00:00Z", "2026-12-26T01:00:00.000+02:00"])
+def test_correction_owes_only_the_steps_in_force_when_the_page_went_public(
+    tmp_path: Path, route: str, published: str
+) -> None:
+    """Steps approved after publication can block every later correction of a public page."""
+    page = f"{route}/story"
+    _base(tmp_path, page, published=published)
+    _page(tmp_path, page, title="Corrected story", published=published)
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
+    assert faults == [f"{page}: public page has no teacher-read record in plans/teacher-reads/{page}.json"]
+    _record(tmp_path, page)
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
+
+
+@pytest.mark.parametrize(
+    ("public", "published"), [(True, "2026-12-26T00:00:00Z"), (False, "2026-12-25T04:00:00Z")]
+)
+def test_page_published_under_the_workflow_cannot_claim_the_exemption(
+    tmp_path: Path, route: str, public: bool, published: str
+) -> None:
+    """A new page with an older announcement, or a date changed back later, can skip the approved steps."""
+    page = f"{route}/story"
+    _base(tmp_path, page, published=published, public=public)
+    _page(tmp_path, page, title="Corrected story", published="2026-12-25T04:00:00Z")
+    _record(tmp_path, page)
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
+    assert {step["id"] for step in _steps(page) if any(f"required step '{step['id']}'" in fault for fault in faults)} == {
+        step["id"] for step in _steps(page)
+    }
+    # With every step done, the old date alone would still free the page from its source record and its next correction.
+    # The site accepts offsets and fractions of a second too.
+    for old in ("2026-12-25T04:00:00Z", "2026-12-25T04:00:00.000Z", "2026-12-26T01:00:00+02:00", "soon"):
+        _page(tmp_path, page, title="Corrected story", published=old)
+        _finish(tmp_path, page)
+        faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
+        assert len(faults) == 1 and "'whats_new.published'" in faults[0], old
+    _page(tmp_path, page, title="Corrected story", published="2026-12-25T23:00:00.000-02:00")
+    _finish(tmp_path, page)
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
+
+
+def test_new_page_is_refused_without_any_one_approved_step(tmp_path: Path, route: str) -> None:
+    """A page can go public although one approved step was never done."""
+    page = f"{route}/story"
+    _base(tmp_path, page, published="2026-12-26T04:00:00Z", public=False)
+    _page(tmp_path, page, title="Story", published="2026-12-26T04:00:00Z")
+    _finish(tmp_path, page)
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
+    for step in _steps(page):
+        _finish(tmp_path, page, without=step["id"])
+        faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
+        assert any(f"missing required step '{step['id']}'" in fault for fault in faults), step["id"]
+
+
+def test_checks_repeated_after_a_repair_keep_the_first_reading_but_need_a_reread(route: str) -> None:
+    """True times of repeated checks can refuse a repaired page, or a reading before the only check can pass."""
+    page = f"{route}/story"
+    workflow = json.loads(tr.workflow_path_for_page(page).read_text())
+    times = {step["id"]: f"2026-12-26T{hour:02d}:00:00Z" for hour, step in enumerate(workflow["steps"])}
+    repaired = times["teacher_repairs"]
+    times |= {"language_check": repaired.replace("00:00Z", "10:00Z"), "source_check": repaired.replace("00:00Z", "20:00Z")}
+
+    def early(times: dict[str, str], *, text_repaired: bool = True) -> set[str]:
+        faults = tr.validate_step_order(workflow, times, page=page, text_repaired=text_repaired)
+        return {fault.split("'")[1] for fault in faults}
+
+    assert early(times) == set()
+    assert early(times, text_repaired=False) == {"teacher_read"}
+    late = times["teacher_reread"].replace("00:00Z", "30:00Z")
+    assert early({**times, "source_check": late}) == {"teacher_reread"}
+    assert early({**times, "source_check": late, "teacher_repairs": late}) == {"teacher_reread"}
+    assert "teacher_read" in early({**times, "teacher_repairs": times["teacher_reread"]})
+
+
+def test_reading_without_a_repair_cannot_come_before_the_source_check(tmp_path: Path, route: str) -> None:
+    """A clean reading made before the only source check can pass as if a repair had repeated that check."""
+    page = f"{route}/story"
+    _base(tmp_path, page, published="2026-12-26T04:00:00Z", public=False)
+    _page(tmp_path, page, title="Story", published="2026-12-26T04:00:00Z")
+    _finish(tmp_path, page)
+    record = tr.record_path(page, tmp_path)
+    data = json.loads(record.read_text())
+    data["step_timestamps"]["source_check"] = data["step_timestamps"]["teacher_repairs"]
+    # The fingerprint of an older draft is no proof that a reading came before the change.
+    data["before_fingerprint"] = "0" * 64
+    record.write_text(json.dumps(data))
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
+    assert len(faults) == 1 and "step 'teacher_read'" in faults[0]
+    data["response"] = _answer(tmp_path, page, fingerprint="0" * 64) + "\n" + data["response"]
+    data["response_sha256"] = tr.sha256_bytes(data["response"].encode())
+    record.write_text(json.dumps(data))
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
+
+
+def test_malformed_need_is_reported_by_the_full_check(tmp_path: Path, route: str) -> None:
+    """A need that is not a step name can end the check with a traceback instead of its fault."""
+    page = f"{route}/story"
+    _base(tmp_path, page, published="2026-12-25T04:00:00Z", public=False)
+    _page(tmp_path, page, title="Story", published="2026-12-26T04:00:00Z")
+    target = tr.workflow_path_for_page(page, tmp_path)
+    workflow = json.loads(target.read_text())
+    workflow["steps"][1]["needs"] = [{"id": "sources"}]
+    target.write_text(json.dumps(workflow))
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
+    assert any("'scenes'" in fault and "needs" in fault for fault in faults)
+
+
+def test_a_later_start_of_a_step_needs_the_owner(tmp_path: Path, route: str) -> None:
+    """Moving the first day of a step switches it off for new pages without any decision."""
+    page = f"{route}/story"
+    _base(tmp_path, page, published="2026-12-25T04:00:00Z")
+    target = tr.workflow_path_for_page(page, tmp_path)
+    workflow = json.loads(target.read_text())
+    assert tr.check_workflows(root=tmp_path, base_ref="main") == []
+    workflow["steps"][3]["required_since"] = "2027-12-26"
+    target.write_text(json.dumps(workflow))
+    faults = tr.check_workflows(root=tmp_path, base_ref="main")
+    assert len(faults) == 1 and "step 'fact_check' moved 'required_since' later" in faults[0]

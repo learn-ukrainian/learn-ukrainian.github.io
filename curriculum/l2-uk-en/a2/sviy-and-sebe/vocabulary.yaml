@@ -5,7 +5,7 @@
 - word: своя
   translation: one's own, feminine
   pos: pronoun
-  example: "Олена взяла свою сумку."
+  example: "У неї є своя думка."
 - word: своє
   translation: one's own, neuter
   pos: pronoun
@@ -15,29 +15,29 @@
   pos: pronoun
   example: "Ми перевірили свої квитки."
 - word: свого
-  translation: one's own, genitive
+  translation: one's own (masculine/neuter genitive singular or masculine animate accusative singular)
   pos: pronoun
   example: "Він не знайшов свого паспорта."
 - word: своїй
-  translation: one's own, dative feminine
+  translation: one's own (feminine dative or locative singular)
   pos: pronoun
   example: "Вона допомагає своїй сестрі."
 - word: своїм
-  translation: one's own, instrumental masculine/neuter
+  translation: one's own (masculine/neuter instrumental or locative singular, or plural dative)
   pos: pronoun
   example: "Я пишаюся своїм містом."
-- word: горджуся
-  translation: I am proud, first-person form of гордитися
-  pos: verb
-  example: "Я горджуся своїм містом."
 - word: своїми
   translation: one's own, instrumental plural
   pos: pronoun
   example: "Ми зустрілися зі своїми друзями."
+- word: горджуся
+  translation: I am proud, first-person form of гордитися
+  pos: verb
+  example: "Я горджуся своїм містом."
 - word: себе
   translation: oneself, accusative/genitive
   pos: pronoun
-  example: "Вона бачить себе у дзеркалі."
+  example: "Вона бачить себе в дзеркалі."
 - word: собі
   translation: oneself, dative/locative
   pos: pronoun
@@ -45,31 +45,32 @@
 - word: собою
   translation: oneself, instrumental
   pos: pronoun
-  example: "Ми взяли документи з собою."
-- word: з собою
+  example: "Ми взяли документи із собою."
+- word: із собою
   translation: with oneself
   pos: phrase
-  example: "Візьміть паспорт з собою."
+  example: "Візьміть паспорт із собою."
 - word: у себе
-  translation: at one's place, in oneself
+  translation: at one's own place
   pos: phrase
-  example: "Я залишив ключі у себе."
+  example: "Я приймаю друзів у себе."
 - word: при собі
   translation: on oneself, with oneself
   pos: phrase
-  example: "На іспит треба мати паспорт при собі."
+  example: "На іспиті треба мати паспорт при собі."
 - word: почуватися
-  translation: to feel
+  translation: to feel (well, tired, etc.)
   pos: verb
   example: "Я почуваюся добре."
 - word: почувати себе
-  translation: to feel oneself
+  translation: to feel (well, calm, etc.)
   pos: phrase
   example: "Вона почуває себе спокійно."
-- word: вести себе
-  translation: to behave
+- word: брати на себе
+  translation: to take on (a task)
   pos: phrase
-  example: "Він веде себе спокійно."
+  example: "Я беру на себе цю роботу."
+
 - word: бути собою
   translation: to be oneself
   pos: phrase
@@ -85,11 +86,11 @@
 - word: дзеркало
   translation: mirror
   pos: noun
-  example: "Вона бачить себе у дзеркалі."
+  example: "Біля дверей висить дзеркало."
 - word: парасолька
   translation: umbrella
   pos: noun
-  example: "Я завжди беру з собою парасольку."
+  example: "Я завжди беру із собою парасольку."
 - word: власний
   translation: own
   pos: adjective
