@@ -10,6 +10,7 @@ import {
   isPublicTrack,
 } from '../lib/public-tracks';
 import { catalog as bioCatalog } from '../trail-post/bio/catalog';
+import { units as a1CourseUnits } from '../trail-post/a1/course';
 
 type TrackStats = Record<string, { modules?: number } | number>;
 
@@ -97,6 +98,8 @@ const roadmapCoreRows: { label: string; descKey: ChromeKey }[] = [
 ];
 
 const publishedBiographies = isPublicTrack('bio') ? bioCatalog().entries : [];
+const a1CourseLessons = a1CourseUnits.flatMap((unit) => unit.lessons);
+const a1OpenLessonCount = a1CourseLessons.filter((lesson) => lesson.href).length;
 ---
 
 <CourseLayout
@@ -236,7 +239,18 @@ const publishedBiographies = isPublicTrack('bio') ? bioCatalog().entries : [];
                 <span class="track-title">
                   {track.titleKey ? <ChromeText k={track.titleKey} /> : track.titleFallback}
                 </span>
-                <span class="track-meta">{moduleCount(track.id)} <ChromeText k="stats.modules" /> · <ChromeText k={track.statusKey} /></span>
+                <span class="track-meta">
+                  {track.id === 'a1' ? (
+                    <span class="lu-i18n">
+                      <span data-loc="en" lang="en">{a1OpenLessonCount} of {a1CourseLessons.length} lessons open</span>
+                      <span data-loc="uk" lang="uk">{a1OpenLessonCount} із {a1CourseLessons.length} уроків відкрито</span>
+                    </span>
+                  ) : (
+                    <>
+                      {moduleCount(track.id)} <ChromeText k="stats.modules" /> · <ChromeText k={track.statusKey} />
+                    </>
+                  )}
+                </span>
               </a>
             </li>
           ))}

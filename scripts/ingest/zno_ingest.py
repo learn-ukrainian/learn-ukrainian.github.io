@@ -18,6 +18,7 @@ from urllib.parse import urljoin, urlparse
 from lu_machinery.lib.readonly_sqlite import refuse_writable_corpus_database
 
 from scripts.ingest.apply_zno_annotations import apply_worksheet_annotations
+from scripts.lib.request_identity import build_user_agent
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY_ROOT = ROOT / "registry"
@@ -827,10 +828,7 @@ def ingest_documents(conn: sqlite3.Connection):
 
 
 # Local command-line acquisition policy; intentionally no shared network layer.
-USER_AGENT = (
-    "LearnUkrainianBot/1.0 "
-    "(+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
-)
+USER_AGENT = build_user_agent("LearnUkrainianBot")
 _access_stopped = False
 _robots_delays: dict[str, float] = {}
 _robots_states: dict[str, dict | None] = {}

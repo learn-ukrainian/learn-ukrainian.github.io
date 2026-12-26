@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Перший справжній рядок</title>
+<style>
+:root{--bg:#faf5e8;--surface:#fffdf6;--muted:#f3e7d2;--text:#123b35;--soft:#465e57;--accent:#a2351c;--on:#fffdf6;--rule:#c9c3aa;--ok:#13604f;--focus:#1146bf;
+--serif:Georgia,"Times New Roman","Noto Serif",serif;--sans:Arial,"Noto Sans",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10232b;--surface:#19333b;--muted:#264550;--text:#fff2d6;--soft:#c0d4cd;--accent:#ffb786;--on:#12222d;--rule:#506364;--ok:#a2e8c2;--focus:#ffe343;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 var(--sans)}
+header,main,footer{max-width:1060px;margin:0 auto;padding:0 18px}
+header{padding-top:22px}
+h1{font:700 clamp(28px,5vw,44px)/1.1 var(--serif);margin:0}
+h2{font:700 24px/1.2 var(--serif);margin:0 0 4px}
+.en{color:var(--soft);font-size:15px}
+body:not([data-level=a1]) .en{display:none}
+.where{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 14px}
+.levels{display:flex;gap:6px;margin:0 0 6px}
+.levels button{flex:1;min-width:0}
+button,.btn{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--rule);border-radius:9px;min-height:44px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.main{background:var(--accent);color:var(--on);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.slide{display:flex;align-items:center;gap:14px}
+.slide input{flex:1;min-width:0;height:44px;accent-color:var(--accent)}
+.slide output{font:700 19px var(--serif);min-width:9.2em;text-align:right}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 20px}
+@media(max-width:700px){nav{grid-template-columns:1fr 1fr}.slide{flex-wrap:wrap}.slide input{flex-basis:100%}.slide output{text-align:left}}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:22px 22px 18px;margin:12px 0}
+.line{font:400 clamp(25px,4.4vw,42px)/1.4 var(--serif);margin:10px 0 12px;overflow-wrap:anywhere}
+.small .line{font-size:clamp(20px,2.6vw,25px);margin:4px 0 6px}
+.w{all:unset;cursor:pointer;border-bottom:2px dotted var(--rule);border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.w:hover,.w[aria-expanded=true]{border-bottom:2px solid var(--accent);color:var(--accent)}
+.w:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.w.new{border-bottom:3px solid var(--accent)}
+.by{margin:0;color:var(--soft)}
+.by b{color:var(--text)}
+.know{margin:14px 0 0;color:var(--ok);font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.word{background:var(--muted);border-radius:10px;padding:12px 16px;margin:10px 0 0}
+.word strong{font:700 26px var(--serif)}
+.word p{margin:3px 0}
+.trans{font:italic 19px/1.45 var(--serif);margin:12px 0 0}
+.tag{display:inline-block;font-size:14px;color:var(--soft);border:1px solid var(--rule);border-radius:20px;padding:1px 10px}
+.group{margin:22px 0 0}
+.next{border-style:dashed;color:var(--soft)}
+.writers{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:12px 0}
+.writers button{justify-content:space-between;text-align:left;gap:10px}
+.lock{opacity:.68}
+select{font:inherit;min-height:44px;border-radius:9px;border:1px solid var(--rule);background:var(--surface);color:var(--text);padding:6px 10px;max-width:100%}
+.team{margin:30px 0 0;border-top:1px solid var(--rule);padding-top:12px;color:var(--soft);font-size:15px}
+.team table{border-collapse:collapse;margin:8px 0}
+@media(max-width:700px){.team table{font-size:12.5px}.team td,.team th{padding-right:7px!important}}
+.team td,.team th{border-bottom:1px solid var(--rule);padding:3px 12px 3px 0;text-align:right}
+.team td:first-child,.team th:first-child{text-align:left}
+footer{padding-top:14px;padding-bottom:50px;color:var(--soft);font-size:14px}
+a{color:var(--accent)}
+</style>
+</head>
+<body data-level="a1">
+<header>
+<h1>Перший справжній рядок</h1>
+<div class="en" lang="en">The first true line</div>
+<section class="where" aria-label="Твій урок">
+<div class="levels" id="levels" role="group" aria-label="Рівень"></div>
+<div class="slide"><input id="lesson" type="range" min="1" aria-label="Урок"><output id="here" for="lesson"></output></div>
+</section>
+<nav role="tablist" id="tabs"></nav>
+</header>
+<main id="view" aria-live="polite"></main>
+<footer>
+<div class="team" lang="en"><b>For the team, not for learners.</b> <span id="team"></span></div>
+</footer>
+<script src="data.js"></script>
+<script>
+const D = FTL, $ = id => document.getElementById(id), A = "\u0301";
+const LV = D.levels.map(([k, n], i, a) => ({k, n, base: a.slice(0, i).reduce((s, x) => s + x[1], 0)}));
+const lvOf = u => LV.find(l => u <= l.base + l.n);
+const name = u => { const l = lvOf(u); return `${l.k.toUpperCase()}, урок ${u - l.base}`; };
+const inLesson = u => { const l = lvOf(u); return `в уроці ${u - l.base} (${l.k.toUpperCase()})`; };
+const TABS = [["lesson", "Кінець уроку", "End of a lesson"], ["mine", "Що я вже можу читати?", "What can I read now?"], ["writers", "Письменники", "Writers"], ["bio", "На сторінці біографії", "On a biography page"]];
+const S = Object.assign({u: 19, v: "lesson", who: "", bio: "Іван Франко"}, Object.fromEntries(new URLSearchParams(location.hash.slice(1))));
+S.u = Math.min(554, Math.max(1, Math.trunc(+S.u) || 19));
+if (!TABS.some(([k]) => k === S.v)) S.v = "lesson";
+if (!D.lines.some(l => l.who === S.who)) S.who = "";
+if (!D.lines.some(l => l.who === S.bio)) S.bio = "Іван Франко";
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); for (const k of kids) if (k != null) e.append(k); return e; };
+const en = t => el("div", {className: "en", lang: "en", textContent: t});
+const both = (uk, e) => { const d = el("div", {}, uk); d.append(en(e)); return d; };
+const open = () => D.lines.filter(l => l.lesson <= S.u).reverse();
+const locked = () => D.lines.filter(l => l.lesson > S.u);
+
+function wordCard(w) {
+  const [form, lemma, taught, unlocked, slug, kind] = w, box = el("div", {className: "word"});
+  box.append(el("strong", {textContent: form.replace(/^./, c => kind === 2 ? c : c.toLowerCase())}));
+  const row = (uk, e, v) => box.append(el("p", {}, `${uk}: `, el("b", {textContent: v}), " ", el("span", {className: "en", lang: "en", textContent: `(${e})`})));
+  const where = (uk, e, u) => box.append(el("p", {}, `${uk} ти вивчаєш `, el("b", {textContent: inLesson(u)}), ". ", el("span", {className: "en", lang: "en", textContent: `(${e})`})));
+  if (kind === 2) box.append(el("p", {}, "Це власна назва. ", el("span", {className: "en", lang: "en", textContent: "(a name)"})));
+  if (form.replaceAll(A, "").toLowerCase() !== lemma.toLowerCase()) row("Початкова форма", "dictionary form", lemma);
+  if (kind === 1) box.append(el("p", {textContent: "Це слово для тебе нове."}));
+  else if (kind === 0) where("Це слово", "you learn this word there", taught);
+  if (kind !== 1 && unlocked > taught) where("Цю форму", "you learn this form there", unlocked);
+  if (slug) box.append(el("p", {}, el("a", {href: `https://learn-ukrainian.github.io/lexicon/${encodeURIComponent(slug)}/`, textContent: "Відкрити в Атласі слів"})));
+  return box;
+}
+
+function lineCard(l, small) {
+  const card = el("article", {className: "card" + (small ? " small" : "")}), p = el("p", {className: "line"}), slot = el("div");
+  let rest = l.line;
+  for (const w of l.words) {
+    const plain = w[0].replaceAll(A, ""), at = rest.indexOf(plain);
+    put(rest.slice(0, at)); rest = rest.slice(at + plain.length);
+    const b = el("button", {className: "w" + (w[5] === 1 ? " new" : ""), type: "button", textContent: plain});
+    b.setAttribute("aria-expanded", "false");
+    b.onclick = () => {
+      const was = b.getAttribute("aria-expanded") === "true";
+      p.querySelectorAll(".w").forEach(x => x.setAttribute("aria-expanded", "false"));
+      b.setAttribute("aria-expanded", String(!was)); slot.replaceChildren(...(was ? [] : [wordCard(w)]));
+    };
+    p.append(b);
+  }
+  put(rest);
+  function put(t) { t.split(" / ").forEach((x, i) => { if (i) p.append(el("br")); p.append(x); }); }
+  const fresh = l.words.filter(w => w[5] === 1).map(w => w[1]);
+  card.append(el("span", {className: "tag", textContent: name(l.lesson)}), p, el("p", {className: "by"}, el("b", {textContent: l.who}), ` · «${l.work}»`, l.note ? ` · ${l.note}` : ""), slot);
+  if (small) return card;
+  card.append(el("div", {className: "know"}, fresh.length ? `Тут для тебе лише одне нове слово: ${fresh.join(", ")}.` : both("Ти знаєш тут кожне слово.", "You know every word here. Tap a word to see where you learned it.")));
+  const tools = el("div", {className: "tools"});
+  if (l.en && lvOf(S.u).k === "a1") {  // no English translation from A2 on (IMMERSION_POLICIES)
+    const t = el("p", {className: "trans", lang: "en", textContent: l.en, hidden: true}), b = el("button", {type: "button"}, both("Перевір себе", "Check yourself"));
+    b.onclick = () => { t.hidden = !t.hidden; };
+    tools.append(b); card.append(t);
+  }
+  const pr = el("button", {type: "button", className: "main"}, both("Додати слова до практики", "Add the words to practice"));
+  pr.querySelectorAll(".en").forEach(x => x.style.color = "inherit");
+  pr.onclick = () => { toPractice(l); pr.replaceWith(el("a", {className: "btn", href: "https://learn-ukrainian.github.io/practice/", textContent: "Слова додано. Відкрити практику"})); };
+  if (deckWords(l).length) tools.append(pr);  // «І я — це ти.» has only one- and two-letter words
+  card.append(tools);
+  return card;
+}
+
+// The same record Practice Hub reads today (CustomSet in site/src/lib/lexicon/custom-decks.ts).
+const deckWords = l => [...new Set(l.words.filter(w => w[5] !== 2 && w[1].length > 2).map(w => w[1]))];
+function toPractice(l) {
+  const key = "learn_ukrainian_custom_sets_v1", id = "true_line_" + l.id + "_" + l.lesson, now = new Date().toISOString();
+  const lemma_keys = deckWords(l);
+  try {
+    const sets = JSON.parse(localStorage.getItem(key) || "[]").filter(s => s.id !== id);
+    sets.push({id, title: `${l.who}: ${l.work}`, description: l.line, lemma_keys, created_at: now, updated_at: now, device_id: localStorage.getItem("learn_ukrainian_device_id") || "demo", revision: 1});
+    localStorage.setItem(key, JSON.stringify(sets));
+  } catch { /* storage is blocked; the demo still shows the next step */ }
+}
+
+const nextCard = l => l && el("div", {className: "card next"}, both(`Далі: ${name(l.lesson)} — ${l.who}`, "Your next line"));
+const wait = l => el("div", {className: "card next"}, both(`Перший рядок чекає на тебе ${inLesson(l.lesson)}.`, "Your first line is waiting for you there."));
+
+const VIEWS = {
+  lesson() {
+    const l = open()[0];
+    if (!l) return [wait(D.lines[0])];
+    return [el("h2", {textContent: l.lesson === S.u ? "Рядок цього уроку" : "Твій найновіший рядок"}), en(l.lesson === S.u ? "The line of this lesson" : "Your latest line"), lineCard(l), nextCard(locked()[0])];
+  },
+  mine() {
+    const o = open(), out = [el("h2", {textContent: "Що я вже можу читати?"}), en("What can I read now?")];
+    if (!o.length) return [...out, wait(D.lines[0])];
+    out.push(el("p", {}, `Рядків: ${o.length}. Авторів: ${new Set(o.map(l => l.who)).size}.`));
+    out.push(nextCard(locked()[0]) || "");
+    for (const v of [...LV].reverse()) {
+      const g = o.filter(l => lvOf(l.lesson) === v);
+      if (g.length) out.push(el("section", {className: "group"}, el("h2", {textContent: v.k.toUpperCase()}), ...g.map(l => lineCard(l, true))));
+    }
+    return out;
+  },
+  writers() {
+    const names = [...new Set(D.lines.map(l => l.who))], grid = el("div", {className: "writers"}), out = [el("h2", {textContent: "Письменники"}), en("Pick a writer. The number shows how many of the chosen lines you can read.")];
+    for (const w of names) {
+      const ls = D.lines.filter(l => l.who === w), n = ls.filter(l => l.lesson <= S.u).length;
+      const b = el("button", {type: "button", className: n ? "" : "lock"}, el("span", {textContent: w}), el("b", {textContent: `${n}/${ls.length}`}));
+      b.setAttribute("aria-pressed", String(S.who === w)); b.onclick = () => { S.who = S.who === w ? "" : w; draw(); };
+      grid.append(b);
+    }
+    if (S.who) out.push(...writer(S.who));
+    out.push(grid);
+    return out;
+  },
+  bio() {
+    const sel = el("select", {ariaLabel: "Постать"});
+    [...new Set(D.lines.map(l => l.who))].forEach(w => sel.append(el("option", {textContent: w, selected: w === S.bio})));
+    sel.onchange = () => { S.bio = sel.value; draw(); };
+    return [sel, el("div", {className: "card"}, el("span", {className: "tag", textContent: "Біографія"}), el("h2", {textContent: S.bio}), el("p", {className: "by", lang: "en", textContent: "(The biography stands here.)"})),
+      el("h2", {textContent: "Читай самостійно"}), en("Read it yourself"), ...writer(S.bio, true)];
+  },
+};
+function writer(w, plain) {
+  const ls = D.lines.filter(l => l.who === w), o = ls.filter(l => l.lesson <= S.u), next = ls.find(l => l.lesson > S.u), out = [];
+  if (!plain) out.push(el("h2", {textContent: w}));
+  out.push(...o.reverse().map(l => lineCard(l, !plain)));
+  if (next) out.push(el("div", {className: "card next"}, both(`${o.length ? "Наступний рядок" : "Перший рядок"}: ${name(next.lesson)}`, "You will be able to read it there")));
+  return out;
+}
+
+function team() {
+  const w = S.v === "bio" ? S.bio : S.v === "writers" && S.who, c = w ? D.counts[w] : D.all, sum = (a, b) => c.reduce((s, [u, n]) => u > a && u <= b ? s + n : s, 0);
+  const t = el("table"); t.append(el("tr", {}, ...["Level", ...LV.map(l => l.k.toUpperCase())].map(x => el("th", {textContent: x}))), el("tr", {}, el("td", {textContent: "Lines found"}), ...LV.map(l => el("td", {textContent: sum(l.base, l.base + l.n).toLocaleString("en")}))));
+  $("team").replaceChildren(`The search found ${sum(0, S.u).toLocaleString("en")} lines ${w ? "by " + w : "by all writers"} with no unknown word up to this lesson. Only the 30 chosen by an editor are shown above.`, t,
+    "Every line is copied from our literature corpus with its passage number. Stress follows ULIF; the plan names the exceptions. Nothing leaves this page: the practice deck is saved in this browser only.");
+}
+
+function draw() {
+  const l = lvOf(S.u); document.body.dataset.level = l.k;
+  $("levels").replaceChildren(...LV.map(v => { const b = el("button", {type: "button", textContent: v.k.toUpperCase()}); b.setAttribute("aria-pressed", String(v === l)); b.onclick = () => { S.u = v.base + v.n; draw(); }; return b; }));
+  const r = $("lesson"); r.max = l.n; r.value = S.u - l.base; $("here").textContent = name(S.u); r.setAttribute("aria-valuetext", name(S.u));
+  $("tabs").replaceChildren(...TABS.map(([k, uk, e]) => { const b = el("button", {type: "button", role: "tab"}, both(uk, e)); b.setAttribute("aria-selected", String(k === S.v)); if (k === S.v) b.querySelector(".en").style.color = "inherit"; b.onclick = () => { S.v = k; draw(); }; return b; }));
+  $("view").replaceChildren(...VIEWS[S.v]().filter(Boolean)); team();
+  history.replaceState(null, "", "#" + new URLSearchParams({u: S.u, v: S.v, ...(S.who && {who: S.who}), bio: S.bio}));
+}
+$("lesson").oninput = e => { S.u = lvOf(S.u).base + +e.target.value; draw(); };
+draw();
+</script>
+</body>
+</html>

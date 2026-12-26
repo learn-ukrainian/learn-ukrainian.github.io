@@ -116,6 +116,16 @@ def test_site_touch_runs_frontend() -> None:
     assert "decision=run" in line
 
 
+@pytest.mark.parametrize(
+    "path",
+    ["plans/teacher-reads/a1/lesson-01.json", "plans/workflow/a1.json", "scripts/review/teacher_read.py"],
+)
+def test_teacher_read_change_alone_runs_frontend(path: str) -> None:
+    """A record, workflow or checker change must reach the built-page Teacher reads check."""
+    run, _, matched = scope.decide_from_changed([path], denominator=scope.load_denominator(_DENOMINATOR))
+    assert run and matched == [path]
+
+
 def test_cyrillic_site_path_runs_frontend() -> None:
     """Non-ASCII under site/ must decide run (F1: quotePath must not C-quote it away)."""
     path = "site/src/слово.ts"
@@ -283,6 +293,10 @@ def test_ci_yml_frontend_job_runs_only_through_the_scope_step() -> None:
     assert "github.event.merge_group.base_sha" in steps[scope_index]["env"]["BASE_SHA"]
     for step in steps[scope_index + 1 :]:
         assert step.get("if") == "steps.scope.outputs.run == 'true'", step
+    # The unit and browser tests of the build run by that same decision.
+    assert frontend["outputs"] == {"run": "${{ steps.scope.outputs.run }}"}
+    assert jobs["frontend-tests"]["needs"] == ["frontend"]
+    assert jobs["frontend-tests"]["if"] == "needs.frontend.outputs.run == 'true'"
 
 
 def _declared_selector_graph(manifest: dict) -> dict:
@@ -310,3 +324,14 @@ def test_component_ownership_does_not_expand_frontend_cheap_exit() -> None:
     assert set(owned["components"]) == set(components.NODE_IDS)
     run, _, matched = scope.decide_from_changed(["scripts/config.py", "docs/a.md"])
     assert run is False and matched == []
+
+
+def test_teacher_checker_selection_keeps_harness_and_frontend_consumers() -> None:
+    """A harness-only assignment misses the built pages checked by teacher_read."""
+    from lu_machinery.ci import components
+
+    manifest = components.load_manifest(_REPO_ROOT / "scripts/ci/components.json")
+    path = "scripts/review/teacher_read.py"
+    graph = _declared_selector_graph(manifest)
+    assert "harness" in components.affected([path], manifest, graph)["components"]
+    assert not components.parity_gaps([path], manifest, _REPO_ROOT, graph)

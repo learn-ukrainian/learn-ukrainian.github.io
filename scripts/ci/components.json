@@ -533,6 +533,12 @@
     "scripts/practice/euphony_stem_engine.py": [
       "shared-core"
     ],
+    "scripts/review/teacher_read.py": [
+      "harness",
+      "atlas-frontend",
+      "practice-frontend",
+      "curriculum-display"
+    ],
     "services.sh": [
       "harness"
     ],

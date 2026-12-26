@@ -9,11 +9,22 @@ Issue: #430 (LLM self-validation and URL validation)
 """
 
 import re
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
+
+try:
+    import scripts  # binds the product roots for the installed release
+except ModuleNotFoundError:  # run by path: put the repository root on sys.path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    import scripts  # noqa: F401  (binds the product roots for the installed release)
+
+from scripts.lib.request_identity import build_user_agent
+
+USER_AGENT = build_user_agent("learn-ukrainian-resource-check")
 
 
 class SimpleHTMLParser(HTMLParser):
@@ -76,7 +87,7 @@ def fetch_url_content(url: str, timeout: int = 10) -> tuple[bool, str, str]:
 
         req = urllib.request.Request(
             url,
-            headers={'User-Agent': 'Mozilla/5.0 (compatible; LearnUkrainian/1.0)'}
+            headers={'User-Agent': USER_AGENT}
         )
         with urllib.request.urlopen(req, timeout=timeout) as response:  # nosec B310 — scheme validated above
             raw_html = response.read()

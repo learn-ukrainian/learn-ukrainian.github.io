@@ -35,6 +35,11 @@ export function shuffleNotCorrect<T>(array: T[], correctOrder: T[]): T[] {
   return result;
 }
 
+/** Tells a screen reader to switch voice for text that is only Ukrainian. */
+export function ukrainianLang(text: string): 'uk' | undefined {
+    return /[\u0400-\u04FF]/.test(text) && !/[A-Za-z]/.test(text) ? 'uk' : undefined;
+}
+
 /**
  * Parse simple markdown (bold **text**) and return React elements
  */
@@ -48,7 +53,7 @@ export function parseMarkdown(text: string): React.ReactNode {
         // Check if this part is bold (**text**)
         if (part.startsWith('**') && part.endsWith('**')) {
             const boldText = part.slice(2, -2);
-            return <strong key={index}>{boldText}</strong>;
+            return <strong key={index} lang={ukrainianLang(boldText)}>{boldText}</strong>;
         }
         return part;
     });

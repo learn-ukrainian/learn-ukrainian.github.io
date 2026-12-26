@@ -2049,12 +2049,13 @@ def _open_conn(db_path: Path, *, read_only: bool = False, thread_bound: bool = F
     # than silently returning empty rowsets — see §race-condition
     # comment on `_SQLITE_BUSY_TIMEOUT_MS` above.
     conn.execute(f"PRAGMA busy_timeout = {_SQLITE_BUSY_TIMEOUT_MS}")
-    if thread_bound:
-        conn.execute("PRAGMA cache_size = -131072")
-        # Published generations use atomic replacement. Mutable files can be
-        # truncated in place, which makes mapped pages unsafe to read.
-        if _is_readonly_generation(db_path, db_path.stat().st_mode):
-            conn.execute("PRAGMA mmap_size = 2147483648")
+    # SQLite's default page cache (2 MB) stays: every worker thread owns a reader, and a
+    # larger one is private memory per thread for pages the system already caches
+    # (agentic-machinery/machinery#3475).
+    # Published generations use atomic replacement. Mutable files can be
+    # truncated in place, which makes mapped pages unsafe to read.
+    if thread_bound and _is_readonly_generation(db_path, db_path.stat().st_mode):
+        conn.execute("PRAGMA mmap_size = 2147483648")
     if read_only and getattr(conn, _READER_CACHE_ATTR, None) is None:
         try:
             setattr(conn, _READER_CACHE_ATTR, {})
