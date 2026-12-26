@@ -519,8 +519,13 @@ jobs:
       - name: Teacher read records
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          QUEUE_REF: ${{ github.event.merge_group.head_ref }}
           GH_TOKEN: ${{ github.token }}
-        run: .venv/bin/python -m scripts.review.teacher_read check --no-dist --verify-github-comments --base-ref "${BASE_SHA:-origin/main}"
+        run: |
+          if [[ "$QUEUE_REF" =~ /pr-([0-9]+)-[0-9a-f]+$ ]]; then PR_NUMBER="${BASH_REMATCH[1]}"; fi
+          .venv/bin/python -m scripts.review.teacher_read check --no-dist --verify-github-comments \
+            --base-ref "${BASE_SHA:-origin/main}" ${PR_NUMBER:+--pull-request "$PR_NUMBER"}
       # A pull request still waits for its last review, so it only gets the report. The merge group blocks.
       - name: Teacher read open conditions
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
@@ -542,6 +547,8 @@ jobs:
           git diff --no-renames --name-only HEAD^1 HEAD -- \
             plans/teacher-reads/ plans/workflow/ site/src/pages/a1/index.astro site/src/data/a1/lessons/ site/src/data/bio/entries/ site/src/data/history/lessons/ \
             site/src/content/docs/a2/ site/public/audio/ 'plans/a1-course/lessons/*/receipt.json' \
+            'plans/a1-course/lessons/*/edit-notes.md' 'plans/*-drafts/*/changes.md' 'plans/*-drafts/*/additions.md' \
+            'site/src/data/language-checks/*/*.json' site/src/data/source-checks/ \
             > "$tmp_dir/changed-raw.txt"
           set +e
           grep -v '^plans/teacher-reads/before-check\.json$' "$tmp_dir/changed-raw.txt" > "$tmp_dir/changed.txt"

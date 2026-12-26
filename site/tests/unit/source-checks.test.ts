@@ -91,7 +91,14 @@ const ok = { verdict: 'ok', source: 'Лист короля, с. 190', words: 'п
 const all = (verdicts: Record<string, object> = {}) =>
   readerText(page).map(({ id }) => ({ ...(verdicts[id] ?? ok), id }));
 const check = (record: object | undefined, checker: string, more = {}) =>
-  addCheck(record, { page, answers: all(), checker, wrote: [opus], date: '2026-12-24', ...more });
+  addCheck(record ?? { page: 'bio/x' }, {
+    page,
+    answers: all(),
+    checker,
+    wrote: [opus],
+    date: '2026-12-24',
+    ...more,
+  });
 const compared = check(check(undefined, sol), neon);
 
 describe('the text of a page', () => {
@@ -377,6 +384,61 @@ describe('the record', () => {
       answers,
     });
     expect(problems('bio/x', later, mixed).join()).toContain('the same text');
+  });
+
+  // Two readers of nothing, or of another page, opened a page that nobody had compared.
+  const other = JSON.parse(JSON.stringify(page).replaceAll(/[а-яіїєґ]{4,}/g, (word) => word + 'х'));
+  const foreign = [sol, neon].reduce<object | undefined>(
+    (record, checker) =>
+      check(record, checker, {
+        page: other,
+        answers: readerText(other).map(({ id }) => ({ ...ok, id })),
+      }),
+    undefined,
+  ) as any;
+  it.each([
+    ['0 of 0 sentences', compared.checks.map((one: object) => ({ ...one, read: 0, of: 0 }))],
+    ['another page', foreign.checks],
+    [
+      'another page under the numbers of this one',
+      foreign.checks.map((one: object, i: number) => ({
+        ...one,
+        read: compared.checks[i].read,
+        of: compared.checks[i].of,
+        text: compared.checks[i].text,
+      })),
+    ],
+    ['a text without its sentences', compared.checks.map(({ ids: _, ...one }: any) => one)],
+  ])('does not count readings of %s', (_, checks) => {
+    expect(problems('bio/x', page, compared)).toEqual([]);
+    expect(problems('bio/x', page, { ...compared, checks }).join()).toContain('two models');
+  });
+
+  it('refuses the whole record of another page', () => {
+    expect(problems('bio/y', page, compared).join()).toContain('the record of bio/x');
+  });
+
+  it('asks for a sentence that was added to the list although no check holds it', () => {
+    const later = changed('восени', 'навесні');
+    const { id } = readerText(later).find(({ text }) => text.includes('навесні'))!;
+    const sentences = { ...compared.sentences, more: id };
+    expect(problems('bio/x', later, { ...compared, sentences }).join()).toContain(`[${id}]`);
+  });
+
+  it('keeps the old readings of a public page through a correction, and no others', () => {
+    const name = 'hist/kruty-1918';
+    const [now, record] = [loadPage(name), loadRecord(name)];
+    const fixed = JSON.parse(JSON.stringify(now));
+    fixed.title += ' знову';
+    const again = [...order(name, fixed, record, 'RULES').matchAll(/^- \[(\w+)\]/gm)];
+    expect(again.length).toBeGreaterThan(0);
+    const answers = again.map(([, id]) => ({ ...ok, id }));
+    expect(problems(name, fixed, check(record, sol, { page: fixed, answers }))).toEqual([]);
+    for (const checks of [
+      loadRecord('hist/pereiaslav-1654').checks,
+      record.checks.map((one: object) => ({ ...one, read: 0, of: 0 })),
+    ])
+      expect(problems(name, now, { ...record, checks }).join()).toContain('two models');
   });
 
   it('knows one model by all its names, and the time of publication in any zone', () => {

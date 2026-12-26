@@ -172,6 +172,11 @@ final verdict. Copy the values from the new receipt. A person who settles a doub
 records their name in `"listener"` on each recording. Renew the receipt after listening. A wrong recording
 must be replaced. The check compares all near pairs in an exercise, even across questions with different options.
 
+**The source check keeps the numbers of the sentences that each checker answered** (`ids`). A whole reading counts only when
+these numbers give the text it names and more than half of the page still stands as it was read. After a larger rewrite,
+let two models read the whole page again: `source:order -- <page> --all`. Whole readings from before 26 December 2026
+are listed in `site/scripts/source-check.mjs` and stay valid.
+
 **A correction of a life or history lesson** owes only the steps that were in force when the page was published
 (`required_since`). For a page published before 26 December 2026 the reading alone is enough: no other times, models or links.
 The dictionary and source checks have their own records and stay necessary.
@@ -186,7 +191,9 @@ reading to those files without showing earlier findings. Give each lesson its ow
 The coordinator does this, or you when your order says so.
 
 1. **Switch the page on in the pull request of the page, before the review of record.** A page that already landed hidden gets
-   one small publication pull request. Set `"published": true` in `entry.json` of a life or `lesson.json` of a history lesson, and put a life into `series.json`.
+   one small publication pull request. So does a page that was public and was hidden again. Its final review (`final_read`)
+   must be newer than the last change of the text on `main` and must stand on that pull request or name it, like `#123`.
+   Earlier readings of the same text stay valid. A page on the pre-check list loses its exemption when it is hidden. Set `"published": true` in `entry.json` of a life or `lesson.json` of a history lesson, and put a life into `series.json`.
    `whats_new.published` is the time the page goes public. If you change `whats_new` or
    any other text now, repeat the checks of the text first. An A1 lesson has no switch.
 2. **Get the review of record** on the pushed head with the `review-loop` skill and `--review-profile ukrainian`. The reviewer
@@ -210,7 +217,8 @@ The coordinator does this, or you when your order says so.
    with `number` and `files` from the PR to check page tickets and comments. Each changed page needs
    a linked ticket naming its slug in the title or body. Reference parent epics separately with `Refs`. CI reports
    open points on the pull request and refuses them in the merge queue. After resolving a point, replace its original heading or line
-   with `MUST: resolved`. For a clean report write `MUST: none` on one line. On a fresh `build:shell`, run `.venv/bin/python -m scripts.review.teacher_read check --verify-github-comments`.
+   with `MUST: resolved`. For a clean report write `MUST: none` on one line. On a fresh `build:shell`, run `.venv/bin/python -m scripts.review.teacher_read check --verify-github-comments --pull-request <number>`.
+   A change of only the editing notes, the dictionary receipt or the source receipt needs the page ticket too.
 5. **Land** with the `full-send` skill, when the approval and green CI are on the same head. Take off `[hold]` and the `hold`
    label first.
 6. **Look at the public page** when the site is deployed, and record it:

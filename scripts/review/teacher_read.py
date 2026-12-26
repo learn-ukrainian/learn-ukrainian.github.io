@@ -1718,6 +1718,10 @@ def _changed_page(path: str) -> str | None:
         (r"site/src/data/history/lessons/([^/]+)/", "hist"),
         (r"(?:site/src/data/a1|plans/a1-course)/lessons/(lesson-\d+)/", "a1"),
         (r"site/public/audio/a1/(lesson-\d+)/", "a1"),
+        (r"plans/bio-drafts/([^/]+)/(?:changes|additions)\.md$", "bio"),
+        (r"plans/history-drafts/([^/]+)/(?:changes|additions)\.md$", "hist"),
+        (r"site/src/data/(?:language|source)-checks/bio/([^/]+)\.json$", "bio"),
+        (r"site/src/data/(?:language|source)-checks/hist/([^/]+)\.json$", "hist"),
     ):
         if match := re.match(pattern, path):
             return f"{kind}/{match[1]}"
@@ -2082,6 +2086,56 @@ def _announced_day(story: dict[str, Any] | None) -> str | None:
         return since.astimezone(dt.UTC).date().isoformat() if since and since.tzinfo else None
     except (ValueError, OverflowError):
         return None
+
+
+def _text_changed_at(src: Path, root: Path, base_ref: str) -> dt.datetime:
+    """When the learner text on the base last changed. A switch or a new picture size is no change of text."""
+    rel = src.relative_to(root).as_posix()
+    log = subprocess.run(
+        ["git", "log", "--format=%H %cI", base_ref, "--", rel],
+        cwd=root, capture_output=True, text=True, timeout=60, check=True,
+    )
+    changed: dt.datetime | None = None
+    current: list[str] = []
+    for commit, stamp in (line.split() for line in log.stdout.splitlines()):
+        story, err = _git_json_at_ref(root, commit, rel)
+        if err is not None:
+            raise ValueError(err)
+        lines: list[str] = []
+        _walk_story_json(story, "", lines)
+        if changed is not None and (story is None or lines != current):
+            break
+        current, changed = lines, dt.datetime.fromisoformat(stamp)
+    if changed is None:
+        raise ValueError(f"no history of {rel} on {base_ref}")
+    return changed
+
+
+def _check_publication_review(
+    page: str, review: dict[str, Any], url: str, *, root: Path, base_ref: str, pull_request: int | None
+) -> list[str]:
+    """A hidden page goes public on a final review of this publication, not on the one from before it was hidden."""
+    label = f"{page}: final_read verdict"
+    if pull_request is None:
+        return [f"{label} must name the pull request that makes the page public; give its number with --pull-request"]
+    faults = []
+    parsed = _parse_github_comment_url(url)
+    posted_there = parsed is not None and int(parsed[3]) == pull_request
+    if not posted_there and not re.search(rf"(?<![\w/])#{pull_request}\b", str(review.get("body") or "")):
+        faults.append(f"{label} must stand on pull request #{pull_request} or name it, since that makes the page public")
+    src = story_source_path(page, root)
+    try:
+        base, err = _git_json_at_ref(root, base_ref, src.relative_to(root).as_posix())
+        if err is not None:
+            raise ValueError(err)
+        # Text that is new on this branch needs no date: the verdict already names its fingerprint.
+        changed = _text_changed_at(src, root, base_ref) if base is not None else None
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        return [*faults, f"{label}: cannot find the last change of the text ({exc})"]
+    created = parse_utc_timestamp(review.get("created_at"))
+    if changed is not None and (created is None or created <= changed):
+        faults.append(f"{label} is older than the last change of the text ({changed.astimezone(dt.UTC):%Y-%m-%dT%H:%M:%SZ})")
+    return faults
 
 
 def _due_workflow(
@@ -2493,8 +2547,12 @@ def _check_verdicts(
     record: dict[str, Any],
     workflow: dict[str, Any],
     fetch: Callable[[str], dict[str, Any]] | None,
+    publication: Callable[[dict[str, Any], str], list[str]] | None = None,
 ) -> list[str]:
-    """A verdict must attest to this step on this page at the recorded GitHub time."""
+    """A verdict must attest to this step on this page at the recorded GitHub time.
+
+    ``publication`` adds what the final review owes when a change makes the page public.
+    """
     faults = []
     links = record.get("verdicts")
     times = record.get("step_timestamps")
@@ -2548,6 +2606,8 @@ def _check_verdicts(
             mentions(token) for token in (step, page)
         ) or not any(mentions(fp) for fp in fingerprints):
             faults.append(f"{label} must approve this step, page and fingerprint")
+        if step == "final_read" and publication is not None and isinstance(comment, dict):
+            faults.extend(publication(comment, url))
     return faults
 
 
@@ -4324,6 +4384,7 @@ def check_all(
     now: dt.datetime | None = None,
     verify_comments: bool = False,
     comment_fetcher: Callable[[str], dict[str, Any]] | None = None,
+    pull_request: int | None = None,
 ) -> tuple[list[str], int]:
     """Run the CI teacher-read, workflow and open-condition gate. Returns (faults, page_count)."""
     faults: list[str] = []
@@ -4531,6 +4592,20 @@ def check_all(
                     bad_seen.add(addr)
                     faults.append(f"{page}: {addr}: {bad_reason}")
 
+        goes_public = False
+        if uses_story_json and base_ref is not None:
+            base_story, base_err = _git_json_at_ref(
+                root, base_ref, story_source_path(page, root).relative_to(root).as_posix()
+            )
+            if base_err is not None:
+                faults.append(base_err)
+            goes_public = base_story is None or base_story.get("published") is not True
+            if goes_public and page in waiting:
+                faults.append(
+                    f"{page}: goes from hidden to public and needs every step of its workflow; "
+                    "record a teacher reading, which removes the page from before-check.json"
+                )
+
         rec = records.get(page)
         wf_data: dict[str, Any] | None = None
         page_kind = page.split("/", 1)[0]
@@ -4645,6 +4720,9 @@ def check_all(
         ):
             faults.extend(_check_verdicts(
                 page, rec, wf_data, (comment_fetcher or fetch_github_comment) if verify_comments else None,
+                functools.partial(
+                    _check_publication_review, page, root=root, base_ref=base_ref, pull_request=pull_request
+                ) if goes_public and base_ref is not None else None,
             ))
             if "must_count" not in rec:
                 faults.append(
@@ -4917,6 +4995,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Skip git base comparison (for isolated fixtures without git history).",
     )
     p_check.add_argument(
+        "--pull-request",
+        type=int,
+        default=None,
+        help="Number of the pull request under check. The final review of a page that it makes public must name it.",
+    )
+    p_check.add_argument(
         "--verify-github-comments",
         action="store_true",
         help="Open GitHub verdict and owner comments and verify the step, time, page and approval as applicable.",
@@ -5130,6 +5214,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 issue_data=issue_data,
                 pr_data=pr_data,
                 verify_comments=args.verify_github_comments,
+                pull_request=args.pull_request,
             )
             for fault in faults:
                 print(fault)
