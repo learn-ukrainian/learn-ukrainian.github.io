@@ -406,6 +406,19 @@ entries:
       - {path: docs/best-practices/word-atlas-design.md, lifecycle: draft, evidence: "Own front-matter status: DRAFT (2026-05-23), owner line asks for operator sign-off."}
       - {path: docs/best-practices/api-ui-improvements-proposal.md, lifecycle: draft, evidence: "Own status line: v1 proposal (2026-05-18); no acceptance recorded."}
 
+  - id: onboarding
+    kind: doc_family
+    paths: [docs/onboarding/**]
+    purpose: Short role-specific onboarding pages delivered at task start so an unfamiliar agent can begin safely without searching the repository.
+    keywords: [onboarding, writer onboarding, first page, cold start, new writer, sources, runbook map]
+    lifecycle: active
+    owner: docs-knowledge
+    entrypoints:
+      - {topic: "writer onboarding: sources, prohibitions, runbooks, and whom to ask", path: docs/onboarding/writer.md}
+    query:
+      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/onboarding"}
+    content_searchable: true
+
   - id: runbooks
     kind: doc_family
     paths: [docs/runbooks/*, docs/ci/data-tier-selection.md]
@@ -420,6 +433,9 @@ entries:
       - {topic: "reference sense bindings, formula records and the A1 book meanings check", path: docs/runbooks/reference-sense-bindings.md}
       - {topic: agent seat onboarding, path: docs/runbooks/agent-seat-onboarding.md}
       - {topic: "learner signals: visits, half read, read to the end, exercises finished, went on", path: docs/runbooks/learner-signals.md}
+      - {topic: "one page, one pull request: single branch and PR lifecycle for biographies and history lessons", path: docs/runbooks/one-page-one-pull-request.md}
+      - {topic: "new page runbook: build and publish an A1 lesson, biography, or history lesson", path: docs/runbooks/new-page.md}
+      - {topic: "repair a public page runbook: fix a reported fault on a public A1 lesson, biography, or history lesson", path: docs/runbooks/repair-page.md}
     query:
       - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/runbooks"}
     content_searchable: true

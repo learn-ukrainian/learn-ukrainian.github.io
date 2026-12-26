@@ -84,10 +84,12 @@ const TRACKS: Record<string, TrackOverview> = {
   },
   a1: {
     label: 'A1',
-    title: a1NewIsPrimary ? 'A1 · 60-minute lessons' : 'A1 · new edition in preparation',
+    title: a1NewIsPrimary ? 'Ukrainian from the beginning' : 'A1 · new edition in preparation',
     eyebrow: 'A1 course',
-    subtitle: 'Expanded lessons grouped under module landings.',
-    status: a1NewIsPrimary ? 'Opening module available' : 'New edition in preparation',
+    subtitle: a1NewIsPrimary
+      ? 'A course for beginners starting with Lesson 1; further lessons open as they are finished.'
+      : 'Expanded lessons grouped under module landings.',
+    status: a1NewIsPrimary ? 'Lesson 1 open' : 'New edition in preparation',
     family: 'core', state: 'test', heroVariant: 'core', points: [], pattern: ['lessons', 'four tabs'],
   },
   a2: {
@@ -293,9 +295,11 @@ export async function getStaticPaths() {
   const normalizeDocId = (id: string) => id.replace(/\.mdx?$/, '').replace(/\/index$/, '');
   // File routes own these sections, including their landing pages.
   const dedicated = new Set(['bio', 'hist']);
+  // `site/src/pages/a1/index.astro` owns `/a1/`; keep existing `/a1/<module>/` docs reachable here.
+  const dedicatedLandings = new Set(['a1']);
   const publicLessonPrefixes = new Set(PUBLIC_TRACK_IDS.filter((id) => !dedicated.has(id)));
   const hiddenDocs = new Set(['a1-v1/review-clears-needs-human']);
-  const configuredTracks = [...publicLessonPrefixes];
+  const configuredTracks = [...publicLessonPrefixes].filter((id) => !dedicatedLandings.has(id));
   const pathDocs = await getCollection('docs');
   const landingDocsByPathTrack = new Map<string, DocsEntry>();
   const docs = pathDocs.filter((entry) => {
@@ -303,7 +307,7 @@ export async function getStaticPaths() {
     const track = id.split('/')[0];
     if (!isPublicTrack(track) || dedicated.has(track)) return false;
     if (id !== 'index' && id === track) {
-      landingDocsByPathTrack.set(track, entry);
+      if (!dedicatedLandings.has(track)) landingDocsByPathTrack.set(track, entry);
       return false;
     }
     if (!publicLessonPrefixes.has(track)) return false;

@@ -39,6 +39,7 @@ from lu_machinery.storage import generations as _storage_generations
 
 from scripts.curriculum.evidence import codes, db_identity, tags
 from scripts.lexicon.runner.ulif_dictua_parse import lookup_ulif_label
+from scripts.lib.request_identity import build_user_agent
 from scripts.rag.word_identity import APOSTROPHES, normalize_evidence_form
 from scripts.verification import stress, vesum
 from scripts.wiki.sources_db import CachedReaderConnection, normalize_ulif_dictua_query, using_connection
@@ -1581,12 +1582,9 @@ def heritage_hit_digest(hit: Mapping[str, Any]) -> str:
     return row_digest({key: value for key, value in hit.items() if key != "row_sha256"})
 
 
-# Same honest identifying form used by LinkChecker (its FAQ). This is a robot,
-# not a claim to be a particular browser. RFC 9110 §10.2.3 defines Retry-After.
-LINKCHECK_USER_AGENT = (
-    "Mozilla/5.0 (compatible; learn-ukrainian-linkcheck/1.0; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io)"
-)
+# Honest identifying User-Agent with public project contact (#8999).
+# RFC 9110 §10.2.3 defines Retry-After.
+LINKCHECK_USER_AGENT = build_user_agent("learn-ukrainian-linkcheck")
 LIVE_LINK = "live"
 URL_CHECK_ATTEMPTS = 3
 URL_RETRY_CAP = 5.0

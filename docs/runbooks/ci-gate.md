@@ -126,7 +126,8 @@ Operator approval under the gate freeze, 2026-10-23.
 | PR changed tests and guards | PRs execute changed test files, tests that import changed files, tests that name a changed file as text, and all explicit guards; full tiers exit without duplicate execution. |
 | PR repository invariants | PR events only. Runs the marker-only `repo_wide` selection and publishes `pr-invariants-proof`; skipped on full tiers. |
 | MDX compiler checks | Every event. Runs the real MDX compiler and Chrome sandbox regressions (`-m site_toolchain`) beside Frontend. |
-| Frontend | Every event. Builds and tests the site only when the diff touches the frontend denominator. |
+| Frontend | Every event. Builds the site only when the diff touches the frontend denominator. |
+| Frontend tests | Whenever Frontend built the site. The browser suite in four parallel parts, the first with the unit tests, on that one build. |
 | Refresh pytest durations | Full tier only. Freezes one file-weight snapshot for every shard (below). |
 | pytest (1..N) | Full tier only. The full `not atlas_release and not slow and not site_toolchain` suite, split over N static shards. |
 | pytest report | Whole-run checks over every shard; records the tested tree, commit, PR and run, then the runner-normalized file durations. |
@@ -287,7 +288,12 @@ measurement proof; the driver owns the declaration dependency and observation.
 ## Frontend: one hydrate, one recorded build (#9718)
 
 The Frontend step runs `npm run hydrate` once, then
-`site/tests/helpers/ci-build-artifact.ts record` runs `astro build` once. The
+`site/tests/helpers/ci-build-artifact.ts record` runs `astro build` once, beside the
+dictionary export. The job packs `dist/`, the record and the hydrated inputs into the
+artifact `frontend-build`; each part of `Frontend tests` unpacks it over its own checkout
+of the same commit. The Playwright parts are split by `--shard`, which puts every test into
+exactly one part; `PWTEST_SHARD_WEIGHTS` (tests per part) only evens out their time. CI Gate
+requires every part unless Frontend reports that it built nothing. The
 record (under `$RUNNER_TEMP`) keeps the complete build log and exit code, writes a
 fresh nonce into `dist/`, and stores the input identity: HEAD, the tracked
 working-tree diff and the content hash of every file under `site/src/data`,
@@ -299,7 +305,8 @@ runner. Such a file is hashed after the build, listed in the record's
 changes or removes an existing input fails verification. A failed build fails
 the step at once.
 
-The generated-artifact drift check runs directly after the build. Then:
+The generated-artifact drift check runs directly after the build. Then, in the
+first part of `Frontend tests`:
 
 1. `npm run test:unit:ci` verifies the record, then runs the same Vitest
    selection and excludes as `test:unit`, without a second hydrate, with

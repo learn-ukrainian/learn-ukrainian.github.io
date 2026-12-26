@@ -25,6 +25,8 @@ CATALOGUES = (453, 556)  # catalogue A (intentions) and catalogue B (topics)
 LETTERS = ["маотук", "ніесцл", "привхд", "бзгйяь", "юєїчшж", "щфґ'"]  # new letters of lessons 1-6
 # first and last unit: (new words a lesson, of them to use)
 BUDGET = {(1, 2): (10, 8), (3, 3): (12, 9), (4, 6): (15, 10), (7, 14): (16.5, 11)}
+# Lesson 1 alone has 6 words, because letter-by-letter teaching starts in lesson 2.
+OWN_BUDGET = {1: (6, 6)}
 # Standard forms that VESUM also reads as another, taught word (час, стіл); here only this reading counts.
 READINGS = {"часові": "часовий", "столові": "столовий"}
 ACUTE, WORD = "\u0301", re.compile(r"[А-Яа-яЄєІіЇїҐґ’'-]+")
@@ -116,8 +118,9 @@ def check(words: list[dict], lessons: list[dict], exceptions: list[dict], src: S
         block = [n for n, row in course.items() if first <= row["unit"] <= last and row["kind"] == "lesson"]
         sizes = [(len(by_lesson[n]), sum(r["status"] == "use" for r in by_lesson[n])) for n in block]
         for n, (size, used) in zip(block, sizes, strict=True):
-            if abs(size - total) > 2 or abs(used - use) > (size if course[n]["closed_set"] else 2):
-                errors.append(f"AC-01 lesson {n}: {size} words, {used} to use; the budget is {total} and {use}")
+            most, active = OWN_BUDGET.get(n, (total, use))
+            if abs(size - most) > 2 or abs(used - active) > (size if course[n]["closed_set"] else 2):
+                errors.append(f"AC-01 lesson {n}: {size} words, {used} to use; the budget is {most} and {active}")
         for name, i, aim in (("words", 0, total), ("words to use", 1, use)):
             mean = sum(s[i] for s in sizes) / len(sizes)
             if abs(mean - aim) > 1:
@@ -275,6 +278,8 @@ def page(words: list[dict], lessons: list[dict]) -> str:
             continue
         out += [f"*{lesson['example']}*", ""]
         for status, label in (("use", "To use"), ("understand", "To understand")):
+            if not any(row["lesson"] == lesson["lesson"] and row["status"] == status for row in words):
+                continue
             out += [f"**{label}**", ""]
             for row in words:
                 if row["lesson"] == lesson["lesson"] and row["status"] == status:

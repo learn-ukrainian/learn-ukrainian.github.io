@@ -366,7 +366,7 @@
     },
     {
       "n": 54,
-      "years": "бл. 1691–1803",
+      "years": "1691 або бл. 1715–1803",
       "stage": "last-sich",
       "source": "https://history.org.ua/?termin=Kalnyshevsky_P",
       "checked": true
@@ -2203,6 +2203,13 @@
       "years": "нар. 1980",
       "stage": "maidan",
       "source": "https://rusaggression.gov.ua/ua/event-article.html?object=6f8c5f1800ee5b637345eb78e616dda7",
+      "checked": true
+    },
+    {
+      "n": 334,
+      "years": "близько 1700–1745",
+      "stage": "last-sich",
+      "source": "https://history.org.ua/?termin=Dovbush_O",
       "checked": true
     },
     {

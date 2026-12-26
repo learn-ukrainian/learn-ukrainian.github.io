@@ -1,0 +1,152 @@
+/* The parts of the A1 entrance: the state of a lesson, the way back, the steps. */
+.a1 {
+  --good: light-dark(#216655, #89d7bb);
+}
+.a1 :is(ul, ol) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.a1 em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--soft);
+}
+.a1 .tag {
+  padding: 0.05rem 0.55rem;
+  border: 1px solid var(--good);
+  border-radius: 1rem;
+  font: 700 0.8rem/1.5 var(--sans);
+  color: var(--good);
+}
+.a1 :is(.state, .kept) {
+  margin: 0.9rem 0 0;
+  max-width: 36rem;
+  font-size: 0.97rem;
+  color: var(--soft);
+}
+.a1 .choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0;
+}
+.a1 .choices :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.97rem;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.a1 .steps {
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  gap: 1.3rem 1.6rem;
+  margin-block: 1.5rem;
+}
+.a1 .steps li {
+  counter-increment: step;
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  line-height: 1.5;
+}
+.a1 .steps b {
+  font: 700 1.25rem/1.3 var(--serif);
+}
+.a1 .steps b::before {
+  content: counter(step) '. ';
+  color: var(--primary);
+}
+
+/* Running text with a hanging number. In a flex row, a long title and its state broke each other's words. */
+.a1 .lessons li {
+  padding: 0.3rem 0 0.3rem 2.6rem;
+  text-indent: -2.6rem;
+}
+.a1 .lessons li > * {
+  text-indent: 0;
+}
+.a1 .lessons li > :not(:last-child) {
+  margin-right: 0.4rem;
+}
+.a1 .lessons i {
+  display: inline-block;
+  width: 1.9rem;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--soft);
+}
+.a1 .lessons a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.7rem;
+  min-height: 44px;
+  font: 700 1.22rem/1.25 var(--serif);
+}
+.a1 .lessons em:not(.tag) {
+  font-size: 0.88rem;
+}
+.a1 [data-here]::after {
+  content: 'you were here';
+  font: 400 0.9rem var(--sans);
+  color: var(--soft);
+}
+
+/* The start is one filled button with its words inside. */
+.a1 .start {
+  display: block;
+  max-width: 32rem;
+  padding: 1.1rem min(1.4rem, 6vw);
+  color: var(--lu-on-primary-fill);
+  background: var(--primary);
+  border: 0;
+  border-radius: 0.6rem;
+  text-decoration: none;
+}
+.a1 .start > span {
+  display: grid;
+  gap: 0.2rem;
+}
+.a1 a.start small {
+  color: inherit;
+}
+.a1 .start b {
+  text-decoration: none;
+  /* Enlarged text keeps a long title whole. */
+  font: 700 clamp(1.4rem, 7vw, 1.7rem) / 1.2 var(--serif);
+}
+.a1 .start b::after {
+  content: ' →';
+}
+.a1 .start:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.a1 .able {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1.5rem 2rem;
+  margin-block: 1.3rem 1rem;
+}
+.a1 .able li {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+}
+.a1 .able q {
+  quotes: none;
+  margin-top: 0.3rem;
+  font: 1.22rem/1.35 var(--serif);
+}
+.a1 .able span {
+  font-size: 0.95rem;
+  color: var(--soft);
+}

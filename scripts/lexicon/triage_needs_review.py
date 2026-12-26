@@ -29,13 +29,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from lu_machinery.storage.topology import StoreRefusal, resolve_store
+
 from scripts.lexicon.build_data_manifest import _slug_for_url
 from scripts.lexicon.lemma_normalization import strip_acute_stress
 from scripts.verification.vesum import verify_words
 from scripts.wiki import sources_db as sdb
 
 DEFAULT_CANDIDATES = PROJECT_ROOT / "data" / "lexicon" / "grow_candidates.json"
-DEFAULT_SOURCES_DB = PROJECT_ROOT / "data" / "sources.db"
 DEFAULT_OUT = PROJECT_ROOT / "data" / "lexicon" / "needs-review-triage.json"
 DEFAULT_SUMMARY = PROJECT_ROOT / "data" / "lexicon" / "needs-review-triage-summary.md"
 
@@ -431,7 +432,7 @@ def _md_cell(value: str) -> str:
 def run_triage(
     *,
     candidates_path: Path = DEFAULT_CANDIDATES,
-    db_path: Path | None = DEFAULT_SOURCES_DB,
+    db_path: Path | None = None,
     vesum_db: Path | None = None,
     out_path: Path = DEFAULT_OUT,
     summary_path: Path = DEFAULT_SUMMARY,
@@ -564,8 +565,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--db",
         type=Path,
-        default=DEFAULT_SOURCES_DB,
-        help=f"Path to sources.db (default: {DEFAULT_SOURCES_DB})",
+        default=None,
+        help="Path to sources.db (default: resolved sources store)",
     )
     parser.add_argument(
         "--vesum-db",
@@ -625,10 +626,21 @@ def main(argv: Sequence[str] | None = None) -> int:
             "(pass --probe for read-only counts, or --write to emit triage files)"
         )
 
+    db_path = args.db
+    if db_path is None:
+        resolved = resolve_store("sources", PROJECT_ROOT)
+        if isinstance(resolved, StoreRefusal):
+            print(f"error: sources database unavailable ({resolved.reason})", file=sys.stderr)
+            return 2
+        db_path = resolved.path
+    if not _resolve(db_path).is_file():
+        print(f"error: sources database not found: {db_path}", file=sys.stderr)
+        return 2
+
     try:
         result = run_triage(
             candidates_path=args.candidates,
-            db_path=args.db,
+            db_path=db_path,
             vesum_db=args.vesum_db,
             out_path=args.out,
             summary_path=args.summary_out,

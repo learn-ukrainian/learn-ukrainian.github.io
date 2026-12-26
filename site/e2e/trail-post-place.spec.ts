@@ -346,7 +346,7 @@ if (HAS_PREVIEW) {
         await expect(page.locator('[data-tp-place-status="no-save"]')).toBeVisible();
         await maybeShot(page, 'place-desktop-5-switched-off.png');
 
-        // Clear asks once; Cancel preserves; Confirm removes only lu-trail:v1:a1-v1.
+        // Confirm clears the position while keeping the explicit opt-out.
         await page.locator('[data-tp-place-action="clear-open"]').click();
         await expect(page.locator('[data-tp-place-confirm="open"]')).toBeVisible();
         await page.locator('[data-tp-place-action="clear-cancel"]').click();
@@ -356,9 +356,13 @@ if (HAS_PREVIEW) {
 
         await page.locator('[data-tp-place-action="clear-open"]').click();
         await page.locator('[data-tp-place-action="clear-confirm"]').click();
-        expect(
-          await page.evaluate((key) => window.localStorage.getItem(key), TRAIL_POST_A1_STORAGE_KEY),
-        ).toBeNull();
+        await page.reload();
+        await expect(page.locator('[data-tp-place-status="no-save"]')).toBeVisible();
+        await page.locator('.tp-reader [role="tab"]').nth(1).click();
+        expect(await page.evaluate(
+          (key) => JSON.parse(window.localStorage.getItem(key)!),
+          TRAIL_POST_A1_STORAGE_KEY,
+        )).toMatchObject({ enabled: false, lesson: null, tab: null, anchor: null });
 
         // Every unrelated key stays byte-for-byte identical.
         const remaining = await page.evaluate((keys) => {

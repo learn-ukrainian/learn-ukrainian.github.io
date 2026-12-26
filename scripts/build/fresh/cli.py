@@ -931,6 +931,8 @@ def main(argv: list[str] | None = None) -> int:
         writer = args.writer if args.command == "write" else (args.writer_seat or "").partition(":")[0]
         if writer != "codex":
             parser.error("--codex-account requires a codex writer")
+        if args.command == "write" and args.fake_seat is not None:
+            parser.error("--fake-seat never uses a Codex account; drop --codex-account or --fake-seat")
 
     try:
         validate_module(args.level, args.slug)
