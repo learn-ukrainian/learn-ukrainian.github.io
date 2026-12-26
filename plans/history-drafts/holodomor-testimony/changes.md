@@ -84,3 +84,9 @@ There is no picture of a dead or dying person. The family photograph of the Boka
 - Title in English: The Holodomor: testimonies that survived
 - Ukrainian: У хаті знайшли пів хлібини, а вчительці веліли записати десять. Через пів століття вона розповіла, як було.
 - English: They found half a loaf in the house, and the teacher was told to write down ten. Half a century later she told what had happened.
+
+## Source and teacher corrections, 26 December
+
+The two complete readings covered the same 559 entries. The latest table in [additions.md](additions.md) records the opened passages. The account now distinguishes what Maria was ordered to write from the notebook itself. The daughters’ proposal and their parents’ work appear without an invented sequence. The reader learns how the consul translated the letter before question 5. The word cards distinguish the Soviet label from the dictionary meaning and describe grain procurement as an action.
+
+The earlier tables describe the earlier drafts. The current text is in [draft.md](draft.md) and its two reading copies in [render](render/). The proposed announcement above is outside the hidden lesson and needs a source check when added to the page.
