@@ -90,3 +90,7 @@ There is no picture of a dead or dying person. The family photograph of the Boka
 The two complete readings covered the same 559 entries. The latest table in [additions.md](additions.md) records the opened passages. The account now distinguishes what Maria was ordered to write from the notebook itself. The daughters’ proposal and their parents’ work appear without an invented sequence. The reader learns how the consul translated the letter before question 5. The word cards distinguish the Soviet label from the dictionary meaning and describe grain procurement as an action.
 
 The earlier tables describe the earlier drafts. The current text is in [draft.md](draft.md) and its two reading copies in [render](render/). The proposed announcement above is outside the hidden lesson and needs a source check when added to the page.
+
+The diary entry on p. 321 restores the passage that the editors shortened on p. 310. The two references now distinguish the place of writing from the school. The last three scene references in the additions table explain how the full passages changed the choices in the first outline.
+
+The museum directions use a lowercase generic park name under § 50.11 of the 2019 spelling rules. The phone captures used for the next reading cover the same page after scrolling through its photographs and waiting for each to load.
