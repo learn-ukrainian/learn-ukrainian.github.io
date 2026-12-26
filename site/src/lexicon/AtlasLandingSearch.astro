@@ -6,6 +6,8 @@ import ChromeText from "../components/chrome/ChromeText.astro";
   <label for="atlas-query"><ChromeText k="nav.search" /></label>
   <input id="atlas-query" type="search" autocomplete="off" spellcheck="false"
     placeholder="офіс / ofis / office" enterkeyhint="search" aria-controls="atlas-results" />
+  <ul id="atlas-results" aria-live="polite"></ul>
+  <!-- Below the rows, so that a changing status never moves them. -->
   <div role="status">
     <span id="atlas-loading" hidden><ChromeText k="search.loadingCode" />…</span>
     <span id="atlas-empty" hidden><ChromeText k="search.emptyCode" /></span>
@@ -14,12 +16,11 @@ import ChromeText from "../components/chrome/ChromeText.astro";
       <button type="button"><ChromeText k="practice.retry" /></button>
     </span>
   </div>
-  <ul id="atlas-results" aria-live="polite"></ul>
 </search>
 
 <script>
   import { lexiconArticlePath } from "../lib/lexicon/atlas-lexicon-path";
-  import { prepareLandingSearch } from "../lib/lexicon/search";
+  import { landingLetter, prepareLandingSearch, type SearchRow } from "../lib/lexicon/search";
 
   const input = document.querySelector<HTMLInputElement>("#atlas-query")!;
   const results = document.querySelector<HTMLUListElement>("#atlas-results")!;
@@ -27,13 +28,32 @@ import ChromeText from "../components/chrome/ChromeText.astro";
   const empty = document.getElementById("atlas-empty")!;
   const error = document.getElementById("atlas-error")!;
   const base = import.meta.env.BASE_URL;
-  let pending: Promise<ReturnType<typeof prepareLandingSearch>> | undefined;
+  type Search = ReturnType<typeof prepareLandingSearch>;
+  const letters = new Map<string, Promise<Search | undefined>>();
+  let pending: Promise<Search> | undefined;
+  let complete = false;
   let revision = 0;
 
-  async function load() {
-    const response = await fetch(base.replace(/\/$/, "") + "/lexicon/landing-search.json");
+  async function load(file: string) {
+    const response = await fetch(base.replace(/\/$/, "") + "/lexicon/" + file);
     if (!response.ok) throw new Error("Atlas lookup unavailable");
     return prepareLandingSearch(await response.json());
+  }
+
+  /** The small file with every word that starts like the query. Without it the full file still answers. */
+  async function loadLetter(query: string) {
+    const letter = landingLetter(query);
+    if (!letter || complete) return;
+    if (!letters.has(letter)) {
+      letters.set(letter, load(`landing-search/${letter}.json`).catch(() => undefined));
+    }
+    return letters.get(letter);
+  }
+
+  async function loadAll() {
+    const search = await load("landing-search.json");
+    complete = true;
+    return search;
   }
 
   async function update(openFirst = false) {
@@ -44,16 +64,14 @@ import ChromeText from "../components/chrome/ChromeText.astro";
     loading.hidden = !query;
     if (!query) return;
 
-    try {
-      pending ??= load().catch((reason) => {
-        pending = undefined;
-        throw reason;
-      });
-      const search = await pending;
-      if (current !== revision) return;
-      const matches = search(query);
-      empty.hidden = matches.length > 0;
-      for (const row of matches) {
+    let shown: SearchRow[] = [];
+    const show = (matches: SearchRow[]) => {
+      // The early rows are the first rows of the full answer, unless a new version was published in between.
+      if (shown.some((row, i) => row.s !== matches[i]?.s)) {
+        results.replaceChildren();
+        shown = [];
+      }
+      for (const row of matches.slice(shown.length)) {
         const link = document.createElement("a");
         link.href = lexiconArticlePath(encodeURIComponent(row.s), base);
         const head = document.createElement("strong");
@@ -65,7 +83,28 @@ import ChromeText from "../components/chrome/ChromeText.astro";
         item.append(link);
         results.append(item);
       }
-      if (openFirst) results.querySelector("a")?.click();
+      shown = matches;
+      if (openFirst && matches.length) {
+        openFirst = false;
+        results.querySelector("a")?.click();
+      }
+    };
+
+    const letter = loadLetter(query);
+    letter.then((search) => {
+      if (search && current === revision && !complete) show(search(query, true));
+    });
+    try {
+      // The full file starts after the first letter file, so that the two do not share a slow connection.
+      pending ??= letter.then(loadAll).catch((reason) => {
+        pending = undefined;
+        throw reason;
+      });
+      const search = await pending;
+      if (current !== revision) return;
+      const matches = search(query);
+      show(matches);
+      empty.hidden = matches.length > 0;
     } catch {
       if (current === revision) error.hidden = false;
     } finally {
