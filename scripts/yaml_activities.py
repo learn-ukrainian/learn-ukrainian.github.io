@@ -285,6 +285,9 @@ class ErrorCorrectionActivity:
     items: list[ErrorCorrectionItem] = field(default_factory=list)
 
 
+MARK_THE_WORDS_ANSWER_FIELDS = ("correct_words", "target_words", "targets", "answers")
+
+
 @dataclass
 class MarkTheWordsActivity:
     type: str = "mark-the-words"
@@ -1273,9 +1276,7 @@ class ActivityParser:
     def _parse_mark_the_words(self, data: dict) -> MarkTheWordsActivity:
         # Support both old and new field names for backwards compatibility
         raw_text = data.get("passage") or data.get("text", "")
-        correct_words = (
-            data.get("correct_words") or data.get("target_words") or data.get("targets") or data.get("answers", [])
-        )
+        correct_words: list[str] = next((data[key] for key in MARK_THE_WORDS_ANSWER_FIELDS if data.get(key)), [])
 
         # Robust extraction from various markdown formats
         extracted_answers = []
