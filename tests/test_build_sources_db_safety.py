@@ -864,3 +864,91 @@ def test_dmklinger_fixture_build_and_monotonic_rebuild(tmp_path, existing):
         assert conn.execute("SELECT word,pos,translations FROM dmklinger_uk_en ORDER BY id").fetchall() == [
             ("sample", "noun", '["one", "new item"]'), ("sample", "noun", '["duplicate"]'),
         ]
+
+
+def test_first_time_build_without_db_path_creates_store_and_dry_run_succeeds(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: first-time build_sources_db.py without --db-path fails with store_missing on an empty data/ dir."""
+    repo = tmp_path / "repo"
+    (repo / "data").mkdir(parents=True)
+    empty = tmp_path / "empty"
+    empty.mkdir()
+
+    monkeypatch.delenv("LU_SOURCES_DB", raising=False)
+    monkeypatch.setattr(bs, "PROJECT_ROOT", repo)
+    monkeypatch.setattr(bs, "EXTERNAL_DIR", empty)
+    monkeypatch.setattr(bs, "DEFAULT_MANIFEST_DB", tmp_path / "embeddings" / "manifest.db")
+
+    dry_target = bs.build(external_dir=empty, textbook_dir=empty, gdrive_dir=empty, dry_run=True)
+    assert dry_target == repo / "data" / "sources.db"
+    assert not dry_target.exists()
+
+    with patch.object(bs, "_ingest_jsonl", return_value=0):
+        built = bs.build(external_dir=empty, textbook_dir=empty, gdrive_dir=empty)
+    assert built == repo / "data" / "sources.db"
+    assert built.is_file()
+
+
+def test_linked_worktree_implicit_build_refuses_without_mutating_primary_selector(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: implicit build_sources_db --force from a linked worktree overwrites primary live store and drops external_articles."""
+    from lu_machinery.storage import generations
+
+    primary = tmp_path / "primary"
+    selector = primary / "data" / generations.SELECTOR_NAME
+    selector.parent.mkdir(parents=True)
+    _make_populated_db(selector)
+    bs.declare_wal(selector)
+    selector.chmod(0o444)
+    with generations.writer_lock(selector) as held:
+        previous = generations.publish_generation(selector, held, mode="bootstrap").generation
+
+    gitdir = primary / ".git" / "worktrees" / "worker"
+    gitdir.mkdir(parents=True)
+    worktree = primary / ".worktrees" / "dispatch" / "agy" / "worker"
+    worktree.mkdir(parents=True)
+    (worktree / ".git").write_text(f"gitdir: {gitdir}\n", encoding="utf-8")
+    empty = tmp_path / "empty"
+    empty.mkdir()
+
+    monkeypatch.delenv("LU_SOURCES_DB", raising=False)
+    monkeypatch.setattr(bs, "PROJECT_ROOT", worktree)
+    monkeypatch.setattr(bs, "EXTERNAL_DIR", worktree / "data" / "external_articles")
+    monkeypatch.setattr(bs, "DEFAULT_MANIFEST_DB", tmp_path / "embeddings" / "manifest.db")
+
+    with pytest.raises(RuntimeError, match="--db-path"):
+        bs.build(textbook_dir=empty, gdrive_dir=empty, force=True)
+
+    assert selector.resolve(strict=True) == previous
+    with sqlite3.connect(str(selector.resolve(strict=True))) as conn:
+        assert conn.execute("SELECT COUNT(*) FROM external_articles").fetchone()[0] == 25
+
+
+def test_build_with_env_selector_override_publishes_new_generation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: LU_SOURCES_DB selector override is dereferenced to a generation path and fails rebuild_requires_selector."""
+    from lu_machinery.storage import generations
+
+    store_dir = tmp_path / "store"
+    store_dir.mkdir()
+    selector = store_dir / generations.SELECTOR_NAME
+    _make_populated_db(selector)
+    bs.declare_wal(selector)
+    selector.chmod(0o444)
+    with generations.writer_lock(selector) as held:
+        previous = generations.publish_generation(selector, held, mode="bootstrap").generation
+
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    monkeypatch.setenv("LU_SOURCES_DB", str(selector))
+    monkeypatch.setattr(bs, "DEFAULT_MANIFEST_DB", tmp_path / "embeddings" / "manifest.db")
+
+    with patch.object(bs, "_ingest_jsonl", return_value=0):
+        bs.build(external_dir=empty, textbook_dir=empty, gdrive_dir=empty, force=True)
+
+    published = selector.resolve(strict=True)
+    assert published != previous
+    assert published.read_bytes()[18:20] == b"\x01\x01"
