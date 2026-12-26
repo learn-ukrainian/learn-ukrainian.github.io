@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/hryhorii-skovoroda",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "da7e257d4ccc132d0b89d376b1b1cb10dd28a2cbdba3da608912df7799304fba"
+  },
+  "kept": []
+}

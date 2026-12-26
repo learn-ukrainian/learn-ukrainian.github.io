@@ -577,6 +577,10 @@ jobs:
           git diff --exit-code HEAD -- package-lock.json
           echo "package-lock.json matches HEAD after npm ci."
           PATH="$PWD/.venv/bin:$PATH" bash scripts/ci/checks.sh
+      - name: Page version records
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: .venv/bin/python -m scripts.review.page_versions --base-ref "${BASE_SHA:-origin/main}"
       - name: Teacher read records
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}

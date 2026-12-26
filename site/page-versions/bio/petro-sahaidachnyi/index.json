@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/petro-sahaidachnyi",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "497b696606c2eb0f4150b8f8b1fb89972df22a083110c76ae2ec8bb4c85f40f4"
+  },
+  "kept": []
+}

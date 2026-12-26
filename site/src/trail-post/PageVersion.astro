@@ -1,0 +1,43 @@
+---
+import { readFileSync } from 'node:fs';
+import { z } from 'astro/zod';
+
+// Only the selected row goes into HTML. Kept files never enter the asset graph.
+interface Props { page: string }
+const { page } = Astro.props;
+const english = page.startsWith('a1/');
+const file = `page-versions/${page}/index.json`;
+const record = z.strictObject({
+  schema: z.literal('page-versions.v1'),
+  page: z.literal(page),
+  selected: z.strictObject({
+    version: z.literal('0.9'),
+    date: z.iso.date(),
+    change: z.string().trim().min(1),
+    sha256: z.string().regex(/^[a-f0-9]{64}$/),
+  }),
+  kept: z.array(z.never()).max(0),
+});
+function readEdition() {
+  try {
+    return record.parse(JSON.parse(readFileSync(file, 'utf8'))).selected;
+  } catch (cause) {
+    throw new Error(`${page}: missing or invalid version record at ${file}`, { cause });
+  }
+}
+const { version, date, change } = readEdition();
+---
+<small data-page-version lang={english ? 'en' : 'uk'}>
+  <span>{english ? 'Version' : 'Версія'} {version} · <time datetime={date}>{date}</time></span> · {change}
+</small>
+
+<style>
+  small {
+    flex-basis: 100%;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--lu-text-muted, var(--muted));
+    overflow-wrap: anywhere;
+  }
+  span { white-space: nowrap; }
+</style>

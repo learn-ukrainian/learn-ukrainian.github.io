@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/ivan-vyhovskyi",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "6da8b3524fde197bd1b74acdc76cf5afa0ba025486d894ff240ba4bfe9da6d10"
+  },
+  "kept": []
+}
