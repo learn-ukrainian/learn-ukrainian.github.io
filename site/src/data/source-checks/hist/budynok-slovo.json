@@ -1,0 +1,547 @@
+{
+  "page": "hist/budynok-slovo",
+  "checks": [
+    {
+      "date": "2026-12-26",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 619,
+      "of": 619,
+      "text": "c987b265",
+      "faults": [
+        {
+          "words": "6ff8cad0",
+          "kind": "reference",
+          "said": "Довго потім, згадував він, попід тим балконом їм вчувалося лунке «Здоров, Йогансен».",
+          "why": "У прямій цитаті «Здоров, Йогансен» пропущено знак оклику, який стоїть у тексті Куліша: „Здоров, Йогансен!”.",
+          "settled": "corrected"
+        },
+        {
+          "words": "e9de09fb",
+          "kind": "stronger",
+          "said": "Аркадій Любченко, «Його таємниця», «Сучасність», 1978, ч. 5, с. 6 ⟨https://diasporiana.org.ua/wp-content/uploads/books/3077/file.pdf#page=8⟩ · Спогад уперше …",
+          "why": "Редакційна примітка на с. 3 (а не на с. 6, куди веде посилання) повідомляє лише, що стаття «друкувалася в травні 1943 року у Львові в місячнику Наші Дні (ч. 5)», і не уточнює слів «уперше» та «за німецької окупації».",
+          "settled": "corrected"
+        },
+        {
+          "words": "a75ba6b4",
+          "kind": "uncheckable",
+          "said": "Розмови з Хвильовим у дорозі знаємо лише від Любченка.",
+          "why": "Не названо джерела для твердження, що розмови з Хвильовим у дорозі відомі «лише» від Любченка; перевірено публікацію Любченка 1978 р. та книжку Юрія Шаповала 2025 р. (с. 67) — жодне з них такої винятковості не стверджує.",
+          "settled": "corrected"
+        },
+        {
+          "words": "a30a73d6",
+          "kind": "reference",
+          "said": "Тетяна Кардиналовська, 2004, с. 165–167 ⟨https://files.diasporiana.org.ua/books/29392/file.pdf#page=181⟩",
+          "why": "У примітці 33 посилання на «с. 165–167» веде на #page=181 (це с. 166 книжки), тоді як с. 165, де починається епізод із виїздом до Москви, є сторінкою 180 у PDF (#page=180).",
+          "settled": "corrected"
+        },
+        {
+          "words": "fbcc5722",
+          "kind": "stronger",
+          "said": "До 2025 року більшість пошкоджень усунули.",
+          "why": "Джерело (опубліковане 8 травня 2025 року) пише «Станом на 2025 рік більшість пошкоджень будинку усунули», а не «До 2025 року» (що означає завершення робіт ще до початку 2025 року).",
+          "settled": "corrected"
+        },
+        {
+          "words": "c92a52d2",
+          "kind": "stronger",
+          "said": "Тут живуть люди, тож дивитися можна лише знадвору.",
+          "why": "Джерела підтверджують, що в будинку живуть люди, але жодне не каже, що «дивитися можна лише знадвору»; навпаки, на сторінці резиденції (litme.com.ua/uk/slovo) зазначено, що у квартирі № 40 проводять відкриті квартирники, лекції та читання «для всіх охочих».",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 619,
+      "of": 619,
+      "text": "c987b265",
+      "faults": [
+        {
+          "words": "07af19ad",
+          "kind": "uncheckable",
+          "said": "Сірий п’ятиповерховий будинок із балконами й еркерами, знятий згори.",
+          "why": "Оглянув знімок. Підпис ідентифікує будинок і місце, але не описує ракурс, фасад, дерева чи обрій.",
+          "settled": "kept: The cover photograph by Bilous (dim.webp, spring 2020) shows the five levels, projecting bays and balconies from above, with trees at either side and pale buildings beyond the roof."
+        },
+        {
+          "words": "93495637",
+          "kind": "uncheckable",
+          "said": "Обабіч зелені весняні дерева, за ним дахи міста й високі світлі корпуси на обрії.",
+          "why": "Оглянув знімок. Підпис ідентифікує будинок і місце, але не описує ракурс, фасад, дерева чи обрій.",
+          "settled": "kept: The cover photograph by Bilous (dim.webp, spring 2020) shows the five levels, projecting bays and balconies from above, with trees at either side and pale buildings beyond the roof."
+        },
+        {
+          "words": "3ecebef6",
+          "kind": "stronger",
+          "said": "Останні місяці, поки в Харкові добудовували «Слово», Сокіл жив удвох із Михайлом Биковцем у шкільній сторожці.",
+          "why": "Сокіл підтверджує спільне проживання, але пояснює, що сам вважав кімнату при школі сторожкою.",
+          "settled": "corrected"
+        },
+        {
+          "words": "5c512bda",
+          "kind": "uncheckable",
+          "said": "Портрет чоловіка з високим чолом у шкіряному пальті з великим хутряним коміром.",
+          "why": "Оглянув портрет. Підпис ідентифікує Остапа Вишню, але не описує одяг, чоло чи напрям погляду.",
+          "settled": "corrected"
+        },
+        {
+          "words": "6ecaa1e6",
+          "kind": "uncheckable",
+          "said": "Він дивиться просто на глядача.",
+          "why": "Оглянув портрет. Підпис ідентифікує Остапа Вишню, але не описує одяг, чоло чи напрям погляду.",
+          "settled": "kept: In vyshnia.webp the sitter faces the lens and looks directly into it."
+        },
+        {
+          "words": "20d6b5d9",
+          "kind": "uncheckable",
+          "said": "Сходова клітка, знята знизу вгору: прямокутні прольоти з ґратчастим поруччям звужуються догори, де світиться лампа.",
+          "why": "Оглянув знімок. Назва вказує під’їзд, але текст підпису не описує ракурс, прольоти, поруччя чи розташування лампи.",
+          "settled": "corrected"
+        },
+        {
+          "words": "e3e55406",
+          "kind": "uncheckable",
+          "said": "Брукована вулиця, уздовж неї дерев’яний паркан.",
+          "why": "Оглянув знімок. Підпис описує перехожих і жертв голоду, але не містить словесного опису бруківки, паркану, одягу чи кількості жінок.",
+          "settled": "kept: In kharkiv1933.webp the cobbles and wooden pickets are visible, with two women in headscarves passing those on the pavement."
+        },
+        {
+          "words": "9ca12292",
+          "kind": "uncheckable",
+          "said": "Під парканом лежать і сидять люди в лахмітті.",
+          "why": "Оглянув знімок. Підпис описує перехожих і жертв голоду, але не містить словесного опису бруківки, паркану, одягу чи кількості жінок.",
+          "settled": "corrected"
+        },
+        {
+          "words": "5275c437",
+          "kind": "uncheckable",
+          "said": "Повз них ідуть дві жінки в хустках.",
+          "why": "Оглянув знімок. Підпис описує перехожих і жертв голоду, але не містить словесного опису бруківки, паркану, одягу чи кількості жінок.",
+          "settled": "kept: In kharkiv1933.webp the cobbles and wooden pickets are visible, with two women in headscarves passing those on the pavement."
+        },
+        {
+          "words": "913f6350",
+          "kind": "uncheckable",
+          "said": "Їхніх імен ми не знаємо.",
+          "why": "В описі не наведено імен людей біля паркану. Відсутність імен у цьому описі не встановлює, чи їх ідентифіковано десь іще.",
+          "settled": "corrected"
+        },
+        {
+          "words": "920005b8",
+          "kind": "stronger",
+          "said": "А на сходах «Слова» голодних бачив поет Володимир Сосюра.",
+          "why": "Сосюра описує, як люди заходили до нього у квартиру. Момент зустрічі саме на сходах він не згадує.",
+          "settled": "corrected"
+        },
+        {
+          "words": "a75ba6b4",
+          "kind": "stronger",
+          "said": "Розмови з Хвильовим у дорозі знаємо лише від Любченка.",
+          "why": "Це свідчення одного учасника. Воно не встановлює, що інших свідчень про всі розмови в дорозі немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "4a1d3109",
+          "kind": "stronger",
+          "said": "У цю квартиру, тридцяту, в ніч на 12 травня 1933 року прийшло ГПУ.",
+          "why": "Ніч на 12 травня подає Кобець і приймає Дукина. Шаповал називає день арешту, а Сокіл пам’ятав кінець квітня. Формулювання в основному тексті подає час приходу як установлений.",
+          "settled": "corrected"
+        },
+        {
+          "words": "9ef075e0",
+          "kind": "uncheckable",
+          "said": "Портрет чоловіка з густим темним чубом.",
+          "why": "Оглянув портрет. Підпис не описує ані волосся, ані розподіл світла й тіні.",
+          "settled": "kept: In khvylovyi.webp the dark forelock and the split between the lit and shaded halves of the face are visible."
+        },
+        {
+          "words": "c68e79c0",
+          "kind": "uncheckable",
+          "said": "Половина обличчя освітлена, половина в тіні.",
+          "why": "Оглянув портрет. Підпис не описує ані волосся, ані розподіл світла й тіні.",
+          "settled": "kept: In khvylovyi.webp the dark forelock and the split between the lit and shaded halves of the face are visible."
+        },
+        {
+          "words": "1a470a93",
+          "kind": "stronger",
+          "said": "До кладовища дійшло не більше як 500–600 людей.",
+          "why": "Це оцінка ГПУ. У попередньому абзаці сторінка прямо приписує ГПУ інший підрахунок біля Будинку літератури. Тут атрибуцію пропущено.",
+          "settled": "corrected"
+        },
+        {
+          "words": "79191a1d",
+          "kind": "uncheckable",
+          "said": "Під’їзд сірого будинку.",
+          "why": "Оглянув знімок. Підпис фіксує будинок після влучання, але не описує колони, плити, вікна чи металеве перекриття входу.",
+          "settled": "kept: The centre of pidizd.webp shows the entrance in the grey facade."
+        },
+        {
+          "words": "4b56b61a",
+          "kind": "uncheckable",
+          "said": "Колони обабіч входу побито до червоної цегли, вікна закрито плитами, замість дверей металевий лист.",
+          "why": "Оглянув знімок. Підпис фіксує будинок після влучання, але не описує колони, плити, вікна чи металеве перекриття входу.",
+          "settled": "corrected"
+        },
+        {
+          "words": "00435603",
+          "kind": "stronger",
+          "said": "Його знову довелося закрити.",
+          "why": "На фото видно перекритий металом вхід. Ці джерела не встановлюють, коли його перекрили й чому це було необхідно.",
+          "settled": "corrected"
+        },
+        {
+          "words": "bde647f8",
+          "kind": "uncheckable",
+          "said": "Василь Сокіл, 1987, с. 84 ⟨https://files.diasporiana.org.ua/books/9185/file.pdf#page=96⟩, 103 ⟨https://files.diasporiana.org.ua/books/9185/file.pdf#page=115⟩…",
+          "why": "Спогади доступні. Зазначена копія Wayback Machine не відкрилася. Відкрив чинну статтю Суспільного й перевірив її повідомлення про обстріл, але вміст саме архівної копії не підтверджено.",
+          "settled": "kept: Opened the cited Suspilne capture dated 20250910025141. It reports the shelling on 7 March 2022, fallen brickwork and blown-out windows, and says most damage had been repaired by the time of the report in May 2025."
+        },
+        {
+          "words": "e17aea7b",
+          "kind": "uncheckable",
+          "said": "Чоловік із сивим чубом у шкіряному пальті з хутряним коміром.",
+          "why": "Оглянув знімок. Підпис ідентифікує портрет як тюремний, але не описує колір волосся чи матеріал пальта й коміра.",
+          "settled": "corrected"
+        },
+        {
+          "words": "0931e0f5",
+          "kind": "stronger",
+          "said": "Що Сергія розстріляно, Кардиналовська дізналася вже на новому місці, у Калініні.",
+          "why": "У Калініні їй прочитали повідомлення про виконання вироку. Вона не повірила йому й далі шукала підтвердження. «Дізналася» стирає цю різницю.",
+          "settled": "corrected"
+        },
+        {
+          "words": "05b930f6",
+          "kind": "stronger",
+          "said": "Прокурор довго шукав потрібний папір, а тоді прочитав його вголос.",
+          "why": "Прокурор перебрав папери й прочитав аркуш уголос. Спогад не визначає, як довго він шукав.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f4bca62a",
+          "kind": "wrong",
+          "said": "Листопад 1934 року",
+          "why": "Першу подію цього блоку, смерть Дніпровського, Дукина датує 1 грудня. Арешти в цьому блоці теж датовано груднем.",
+          "settled": "corrected"
+        },
+        {
+          "words": "290f50a1",
+          "kind": "uncheckable",
+          "said": "Портрет чоловіка з короткими вусами в темному піджаку, білій сорочці й краватці.",
+          "why": "На відкритому фото видно вуса, піджак, світлу сорочку, краватку й погляд убік. Текстовий опис джерела цих рис не перелічує.",
+          "settled": "kept: In kulish.webp the moustache, dark jacket, light shirt and tie are visible. The sitter looks to the side."
+        },
+        {
+          "words": "5679f412",
+          "kind": "uncheckable",
+          "said": "Він дивиться вбік.",
+          "why": "На відкритому фото видно вуса, піджак, світлу сорочку, краватку й погляд убік. Текстовий опис джерела цих рис не перелічує.",
+          "settled": "kept: In kulish.webp the moustache, dark jacket, light shirt and tie are visible. The sitter looks to the side."
+        },
+        {
+          "words": "5b1e4689",
+          "kind": "reference",
+          "said": "Але ж він десь там живе, його відірвали від нас».",
+          "why": "Після «від нас» у спогаді стоїть кома, і репліка триває. На сторінці цитату обірвано без позначки пропуску.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f4bca62a",
+          "kind": "wrong",
+          "said": "Листопад 1934 року",
+          "why": "Ущільнення й виселення відбуваються після грудневих арештів. Вухналь також допоміг Володимирові після ув’язнення батька.",
+          "settled": "corrected"
+        },
+        {
+          "words": "ae8680f0",
+          "kind": "stronger",
+          "said": "У справі Ялового 414 сторінок, із них 108 займає його «зізнання».",
+          "why": "Бертельсен наводить 414 як один підрахунок і окремо оцінює кількість списаних сторін у 600–700. Сторінка подає 414 як однозначний загальний обсяг.",
+          "settled": "corrected"
+        },
+        {
+          "words": "53ba89aa",
+          "kind": "uncheckable",
+          "said": "Стовбур сосни в лісі.",
+          "why": "Відкрив фотографію. На ній видно дерево в лісі й жовту квітку біля нижньої таблички. У тексті джерела немає опису цих деталей або визначення породи дерева.",
+          "settled": "corrected"
+        },
+        {
+          "words": "4c68088a",
+          "kind": "uncheckable",
+          "said": "На нижній прикріплено жовту квітку.",
+          "why": "Відкрив фотографію. На ній видно дерево в лісі й жовту квітку біля нижньої таблички. У тексті джерела немає опису цих деталей або визначення породи дерева.",
+          "settled": "corrected"
+        },
+        {
+          "words": "1d354856",
+          "kind": "uncheckable",
+          "said": "Сосна в Сандармосі, серпень 2013 року.",
+          "why": "Назва й метадані підтверджують місце та місяць. Фото показує дерево, а в тексті джерела його породу не названо.",
+          "settled": "corrected"
+        },
+        {
+          "words": "fbcc5722",
+          "kind": "stronger",
+          "said": "До 2025 року більшість пошкоджень усунули.",
+          "why": "Матеріал описує стан у 2025 році. Формулювання «до 2025 року» відносить завершення робіт до початку цього року.",
+          "settled": "corrected"
+        },
+        {
+          "words": "13a90b08",
+          "kind": "uncheckable",
+          "said": "Ніч. Темний багатоповерховий будинок, світиться кілька тьмяних вікон.",
+          "why": "На відкритій фотографії видно темний будинок, освітлені вікна, дорогу, ліхтар і знак. Текстовий опис підтверджує блекаут, але не перелічує ці деталі.",
+          "settled": "kept: In temriava.webp only a few windows are lit. The street, lamp and pedestrian crossing sign are visible in front of the building."
+        },
+        {
+          "words": "36eb2855",
+          "kind": "uncheckable",
+          "said": "Попереду дорога, ліхтар і дорожній знак.",
+          "why": "На відкритій фотографії видно темний будинок, освітлені вікна, дорогу, ліхтар і знак. Текстовий опис підтверджує блекаут, але не перелічує ці деталі.",
+          "settled": "kept: In temriava.webp only a few windows are lit. The street, lamp and pedestrian crossing sign are visible in front of the building."
+        },
+        {
+          "words": "52f6a174",
+          "kind": "uncheckable",
+          "said": "Василь Сокіл, 1987, с. 180 ⟨https://files.diasporiana.org.ua/books/9185/file.pdf#page=192⟩; про обстріл: Ганна Цьомик, Суспільне Харків, 2025, архівна копія …",
+          "why": "Відкрив скан Сокола, живу статтю Ганни Цьомик і хронологію УГСПЛ. Названий знімок Wayback Machine не відкрився, тож саме архівне посилання лишилося неперевіреним.",
+          "settled": "kept: Opened the cited Suspilne capture dated 20250910025141. It reports the shelling on 7 March 2022, fallen brickwork and blown-out windows, and says most damage had been repaired by the time of the report in May 2025."
+        },
+        {
+          "words": "c602936a",
+          "kind": "stronger",
+          "said": "«Сталін надіслав Вишні валізу грошей на добудову».",
+          "why": "Як твердження про подію це лише переказ, як і пояснює блок «Міфи й помилки». Хроніка називає валізу легендою, а Якимчук пише про відмову.",
+          "settled": "kept: This is the legend the reader is asked to test. The ProSlovo chronology for 1929 calls the suitcase story a legend. The answer explains that."
+        },
+        {
+          "words": "e4034214",
+          "kind": "stronger",
+          "said": "«Перед смертю Хвильовий грав на гітарі й читав Пушкіна сімом гостям».",
+          "why": "Це переказана в блоці міфів версія Антоніни Куліш. Шаповал наводить свідчення про двох гостей.",
+          "settled": "kept: This is the disputed version in the myths exercise. Shapoval, pp. 68–69, juxtaposes Antonina’s seven guests with Umantseva’s two. The answer keeps the accounts separate."
+        },
+        {
+          "words": "a6266f09",
+          "kind": "wrong",
+          "said": "«Ялового заарештували у „Слові“ першим».",
+          "why": "Так писав Кобець, але навіть пізніше з двох наведених дат арешту Орлівної передує арешту Ялового в травні 1933 року.",
+          "settled": "kept: This claim is refuted in the exercise. Compare Kobets in Shapoval, p. 358, with the ProSlovo entry for Orlivna’s earlier arrest on 20 January 1931."
+        },
+        {
+          "words": "63b43992",
+          "kind": "stronger",
+          "said": "«У стіні квартири Вишні знайшли бомбу».",
+          "why": "Сокіл засвідчує слова двірника після арешту. Іншого підтвердження знахідки в цьому пасажі немає, і блок подає її як міф.",
+          "settled": "kept: A rumour for the reader to examine. Sokil, p. 111, reports what the caretaker said after the arrest. The encyclopedia entry on Vyshnia calls the charge groundless."
+        },
+        {
+          "words": "52178c93",
+          "kind": "wrong",
+          "said": "«Олесь Досвітній помер від інфаркту».",
+          "why": "Інфаркт є версією довідки, яку тут подано як міф. Дукина наводить розстріл і раніше повідомлення вдові.",
+          "settled": "kept: The exercise contrasts the false cause on the certificate with the execution. Dukyna, apartment 31, records the heart attack on the 1961 certificate and the execution on 3 March."
+        },
+        {
+          "words": "74ae9a26",
+          "kind": "wrong",
+          "said": "«Мешканці звали себе „Розстріляним відродженням“».",
+          "why": "Енциклопедія датує вживання терміна Лавріненком 1944–1945 роками. Твердження про самоназву міжвоєнних мешканців наведено в блоці як міф.",
+          "settled": "kept: The exercise asks the reader to challenge this label. The Encyclopedia of the History of Ukraine dates the term to 1944–45 and its wider circulation to 1959."
+        },
+        {
+          "words": "c080dbe5",
+          "kind": "uncheckable",
+          "said": "Харків під обстрілами.",
+          "why": "Відкрив повідомлення про удари 2022 і 2024 років. У розділі для відвідувачів джерела для твердження в теперішньому часі немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "c92a52d2",
+          "kind": "stronger",
+          "said": "Тут живуть люди, тож дивитися можна лише знадвору.",
+          "why": "Будинок житловий. Музей також описує заходи, відкриті для відвідувачів, тож «лише знадвору» надто категоричне.",
+          "settled": "corrected"
+        },
+        {
+          "words": "6ae9e385",
+          "kind": "uncheckable",
+          "said": "Сірий кам’яний пам’ятник серед квітів у парку.",
+          "why": "На відкритій фотографії видно камінь, квіти, рельєф обличчя та напис праворуч. Текст сторінки називає пам’ятник і місце, але не описує цих рис.",
+          "settled": "kept: In znak.webp, the grey stone monument stands among flowers and trees, with a projecting dark face and an inscription to its right."
+        },
+        {
+          "words": "937bc4c9",
+          "kind": "uncheckable",
+          "said": "З каменю виступає темне чоловіче обличчя, праворуч напис.",
+          "why": "На відкритій фотографії видно камінь, квіти, рельєф обличчя та напис праворуч. Текст сторінки називає пам’ятник і місце, але не описує цих рис.",
+          "settled": "kept: In znak.webp, the grey stone monument stands among flowers and trees, with a projecting dark face and an inscription to its right."
+        },
+        {
+          "words": "c0fd1c61",
+          "kind": "uncheckable",
+          "said": "Крапка біля Холодної Гори показує район, а не саму в’язницю; Будинок літератури позначено приблизно.",
+          "why": "Зіставив підписи карти з історичною адресою. Джерела не документують, які координати взяв укладач і наскільки приблизно він поставив точки.",
+          "settled": "kept: The coordinate table in budynok-slovo-sources/sources.md lists the district point at 49.9833, 36.1814 and gives only approximate coordinates for the House of Literature on Kaplunivska Street."
+        },
+        {
+          "words": "5a5db81d",
+          "kind": "uncheckable",
+          "said": "Лохвиця: Полтавщина",
+          "why": "Цитований спогад називає Лохвицю. У джерелах до цієї позначки не знайшов текстового підтвердження належності до Полтавщини.",
+          "settled": "kept: Encyclopedia of Modern Ukraine, article 56552, places Lokhvytsia in Poltava Oblast. Linked in note 54."
+        },
+        {
+          "words": "79d899ef",
+          "kind": "uncheckable",
+          "said": "Москва: Росія",
+          "why": "Спогад називає Москву. На карті місто стоїть у межах Росії, але до позначки не наведено незалежного текстового джерела для цього географічного підпису.",
+          "settled": "kept: Encyclopedia of Modern Ukraine, article 69384, identifies Moscow as the capital of Russia. Linked in note 54."
+        },
+        {
+          "words": "c660ec8f",
+          "kind": "uncheckable",
+          "said": "Дані карти: © OpenStreetMap ⟨https://www.openstreetmap.org/copyright⟩ · Обриси країн: Natural Earth ⟨https://www.naturalearthdata.com/⟩.",
+          "why": "Відкрив обидва сайти та переглянув вбудовані карти. Самі сайти не засвідчують, які набори даних використано в цих SVG. Підпис у розділі є самим твердженням, яке перевіряється.",
+          "settled": "kept: The map maker credits OpenStreetMap in the coordinate table in sources.md. The opening coastline of Ukraine in map-svit.svg follows the ordered coastal vertices in Natural Earth Admin 0 at 1:50m from 38.214355 E westward past 37.828711 and 37.761147 E."
+        },
+        {
+          "words": "d6e66062",
+          "kind": "wrong",
+          "said": "1929: У Харкові постає Держпром.",
+          "why": "Окрема стаття тієї ж енциклопедії датує спорудження 1925–1928 роками. Посилання в рядку веде на статтю про Харків, яка не відкрилася.",
+          "settled": "corrected"
+        },
+        {
+          "words": "7a9f4b8d",
+          "kind": "uncheckable",
+          "said": "1929: «Енциклопедія історії України» ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?Z21ID=&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&…",
+          "why": "Спробував відкрити наведений CGI-запис, його дзеркало на holodomor-era.history.org.ua і переадресацію НАН України. Текст статті за цими адресами не відкрився.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f6a08d7a",
+          "kind": "uncheckable",
+          "said": "1931: «Енциклопедія історії України» ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?Z21ID=&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&…",
+          "why": "Спробував відкрити наведений CGI-запис, його дзеркало на holodomor-era.history.org.ua і переадресацію НАН України. Текст статті за цими адресами не відкрився.",
+          "settled": "kept: The Kharkiv entry of the Encyclopedia of the History of Ukraine (Kharkiv_mst) dates the tractor factory to 1931."
+        },
+        {
+          "words": "975eb582",
+          "kind": "uncheckable",
+          "said": "1934: «Енциклопедія історії України» ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?Z21ID=&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&…",
+          "why": "Спробував відкрити наведений CGI-запис, його дзеркало на holodomor-era.history.org.ua і переадресацію НАН України. Текст статті за цими адресами не відкрився.",
+          "settled": "kept: The Kharkiv entry of the Encyclopedia of the History of Ukraine (Kharkiv_mst) dates the transfer of the capital to Kyiv to 1934."
+        },
+        {
+          "words": "3944eaae",
+          "kind": "uncheckable",
+          "said": "1941, 24 жовтня: «Енциклопедія історії України» ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?Z21ID=&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21F…",
+          "why": "Спробував відкрити наведений CGI-запис, його дзеркало на holodomor-era.history.org.ua і переадресацію НАН України. Текст статті за цими адресами не відкрився.",
+          "settled": "kept: The Kharkiv entry of the Encyclopedia of the History of Ukraine (Kharkiv_mst) gives 24 October 1941 as the date the city was occupied by Hitler’s forces."
+        },
+        {
+          "words": "0a938f5c",
+          "kind": "uncheckable",
+          "said": "1931: У Харкові постає тракторний завод.",
+          "why": "Пошук показав фрагмент із 1931 роком, але названу статтю та її дзеркало не вдалося відкрити. Пошукового фрагмента недостатньо за умовою звірки.",
+          "settled": "kept: The Kharkiv entry of the Encyclopedia of the History of Ukraine (Kharkiv_mst) dates the tractor factory to 1931."
+        },
+        {
+          "words": "92dd81bb",
+          "kind": "stronger",
+          "said": "1932–1933: Голодні селяни приходять на сходи «Слова».",
+          "why": "Спогад підтверджує прихід голодних до будинку й згадує поверхи. Цей пасаж не датує таких відвідин 1932 роком.",
+          "settled": "corrected"
+        },
+        {
+          "words": "924ca453",
+          "kind": "uncheckable",
+          "said": "1933, січень: 23 січня помирає Леонід Чернов.",
+          "why": "Відкрита бібліотечна довідка підтверджує точний день. Сторінка уроку її не називає, а Дукина вказує лише місяць.",
+          "settled": "kept: Volodymyr Kulish, printed p. 13, PDF p. 12, explicitly gives 23 January 1933 as the date of Leonid Chernov’s death. See note 12."
+        },
+        {
+          "words": "689b8e3d",
+          "kind": "stronger",
+          "said": "1934: У травні родинам заарештованих дають три дні на виїзд.",
+          "why": "Кардиналовська описує припис їй та іншим дружинам заарештованих письменників зі «Слова». Без цього обмеження рядок хронології читається як загальний припис усім родинам заарештованих.",
+          "settled": "corrected"
+        },
+        {
+          "words": "65637a4f",
+          "kind": "uncheckable",
+          "said": "1934: Столицю радянської України переносять із Харкова до Києва.",
+          "why": "Названу статтю ЕІУ та її дзеркало не вдалося відкрити. Відкрив також історичну довідку міськради, яка в уроці для цього рядка не названа.",
+          "settled": "kept: The Kharkiv entry of the Encyclopedia of the History of Ukraine (Kharkiv_mst) dates the transfer of the capital to Kyiv to 1934."
+        },
+        {
+          "words": "e555dc25",
+          "kind": "uncheckable",
+          "said": "1941, 24 жовтня: Німецькі війська займають Харків.",
+          "why": "Спробував наведений запис і дзеркало. Стаття не відкрилася. Відкрита міська довідка не дала фрази з точною датою.",
+          "settled": "kept: The Kharkiv entry of the Encyclopedia of the History of Ukraine (Kharkiv_mst) gives 24 October 1941 as the date the city was occupied by Hitler’s forces."
+        },
+        {
+          "words": "5c300e9d",
+          "kind": "stronger",
+          "said": "заслання: Покарання: людину силоміць відправляють жити в далеке місце. ВТС ⟨https://slovnyk.me/dict/vts/%D0%B7%D0%B0%D1%81%D0%BB%D0%B0%D0%BD%D0%BD%D1%8F⟩",
+          "why": "У названому словнику віддаленість місця не є умовою визначення.",
+          "settled": "corrected"
+        },
+        {
+          "words": "97773097",
+          "kind": "stronger",
+          "said": "сторожка: Маленьке приміщення для сторожа. ВТС ⟨https://slovnyk.me/dict/vts/%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%B6%D0%BA%D0%B0⟩",
+          "why": "ВТС визначає призначення приміщення. Словникова стаття не ставить малий розмір як умову.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f58e59db",
+          "kind": "uncheckable",
+          "said": "«Арешт ЯЛОВОГО — це розстріл Цілої Генерації» і «Хай живе комунізм» стоять в одній записці.",
+          "why": "У відкритому уривку Шаповала є перша фраза, з іншим регістром двох слів. Уривок не містить «Хай живе комунізм». Для звірки обох фраз потрібна повна названа транскрипція або знімок записки.",
+          "settled": "kept: Shapoval, p. 316 (PDF p. 317), prints both phrases in the same note with the capitals ЯЛОВОГО and Цілої Генерації. The last lines include Хай живе комунізм."
+        }
+      ]
+    }
+  ],
+  "sentences": {
+    "when": "c1bf8ccb",
+    "place": "49957d57",
+    "title": "34090f7b",
+    "period": "483076ec",
+    "cover": "32bd637a 90cdebd0 ec79903e 44628059 c85d7ec3",
+    "nav": "1a28b8a8 b6ac9205 96951c44 55551a45 adab11ce",
+    "sections 1": "40196176 c7c7e495 176b10bc be772a26 6d000eeb 5e170cef a6fdd5d1 b053b8d8 cec8772c 90ac1bec 55ecd8f3 8712b35f 492cb0f1 fab95ed9 d86d3be0 51f03efe 43d94379 b5647baa 986cbf71 8380736f cfc798e0",
+    "sections 2": "36f5cb7a 834b5dc3 50a85257 81a47f4b 3c1acd6d 62b2afa5 a39bae92 8800961c 0389f9b7 054b6cde 3f84c403 a900f5b8 da0716ad ee0aec3e 79a12e80 8ba3304c 594f7839 b08d2da6 202def86 04338daa",
+    "sections 3": "1e0519f6 0a7d1940 a427f498 d10bf6d6 5d35658f 14c6dfd3 973803b1 0d6b18e7 8864239b 892d63b1 efdc0869 893ac9bd f8605764 2db93012 32d1977c 52e1e9d4 1e1c7006 dfa1fa51 47235b14 bd0f83fd cb32098a 411119d2 419ae47a ec7c4d1c 04df4577 c6d27db7 45ba262d 5eeefe24 0a886460 f99c58f9 3b8d0d98 0f7353ab 6043f892 bbda7c50 9249e209 a1aee4c6",
+    "sections 4": "54cc886b eb60bfdd 644101e8 a9e7840e b00b3f2a e64be799 87e9e538 9f4bd7d6 9b29720f ffe68320 9b7d11ad 1233b4d5 5b320d29 5a47290e e8bbd817 7c15eb4c c009af84 2eb30c3c 63e1fd15 b792540a",
+    "sections 5": "d3e32102 87cae44c 89b62773 dac573e9 5f46c560 d172a0af 62153f65 fc9186ba 1b629b88 796c20a8 ef37c2a1 c67af34d 7e4b0202 f80680c0 2014cff3 b583d814 b5bdd382 4a6797c6 e71300bb 694ca77e 76509691 3e33c865 2ddc44d6 a5a1b3cb c43b0d64 d0de0214 df2564ab",
+    "sections 6": "a9914bcf 9c5512e6 fdfd9b84 8a3b7dc0 bb5b426f a8a87334 9911d354 53622f61 a7a456f4 a97181c8 5067e9fb 377fa34a 4c664a4f afeeced3 7f57f22c 162181f9 62d54bdd dec937fe 6ee05498 5c67ff1c 8b8c603a b6364093 c29c8e7e 299c0fd3 755a7807 301ce4f6",
+    "sections 7": "7ac4c10a a779b098 ef85173a bcf6f169 369f9488 6e33e1eb 2cb22ab1 20949c96 b591c94f 9ff3c7ab c5106989 221133d5 528f2dff 7aa0b422",
+    "sections 8": "e8ed54f8 bbb1a7f4 5fd19cdd 3ff834f9 6c8a0493 7d8b3112 db8800a5 ac65abde a9af0aec cb06c1d2 3c1f677b 69f606ab 4bf3aa62 bb737653 c5a7b6d4 be7b5ee2 8277ac57 09417953 cb629add 213669b6 a08453cd bc3dcfa2 99a86d66 11247535 754641e7 ed6c34af b8a610cc a070b47a 1dd9cfb4 b9d2a406 9d0c71e6 4bd5977c 4f5fa963 1d1b89ca c2ec2f95 19475233 93dea635 4a0d4774 487882d4 47f95623 bb860bad 7095325b c93185fa d94f41a8 2ece1df4",
+    "sections 9": "be84a5f5 2782d7a8 2ffaed03 78ffb635 c9cd9085 c29ec35c 9004c1ab b1ef1bb0 56fda0fa 8f3925b6 4f8a2d17 77b3f876 5fc29575 898976b0 a9212cea 77b9077d 52171335 1e912d3d 94d34c16 965f6289 a9052229 1c539c21 c559f249 8a5877d1 5188b306 0ccd3cf8",
+    "sections 10": "2e58f2cc c196db2c df089ac5 f9197a72 7fe0171d f2938b4c a4b79e3c c4911076 480526ac 8eefdc0b 38cbf586 37300f6b dfe3b829 3de52a55 c9a60967 6dfc49ea 8a517dac",
+    "sections 11": "ff67e013 b751cbe5 d1151ab6 99f15f46 6a162a2c 3d3a066b 61fdd277 27da6f99 2dfc000c 04215d2c 88533b45 ac355785 b641debb 70058ddc 0ea5c1b3 cd317a41 629523f2 966c31e3 676745c8 f02cb168 bfc2d3fc 71ea7fb7 cbc8429d 3a1e14b2 f6ff5904",
+    "sections 12": "4971644b bc79df3d fd330505 32c22ec9 f1afdfa6 8f26ef50 6c173d9d 49c4dc61 04734647 7020a0e0 34b40ee3 88bf7d65 2e367539 30f2215f 8ea353d3 08fc4c4f 288c773d f6ff9eaf 0687211c 9ed1a937 c31a026e 4e52c6bd 5e938469",
+    "sections 13": "a8feae52 a14a094e ee21564c 2e01b260 cb3f2ce6",
+    "sections 14": "ab79c28b 24a48815 1e74b612 095397d1 7183ead8 c1155743 f5f3993b 81cd33d3 c90f3d22 8bdd47fa b1ccd735 3fb0de94 eacd9d35 2f74a518 d84e9abc",
+    "sections 15": "bd593d35 4b555582 31df46ec 257e9036 8e05d6e0 9512ca4b 186b1378 370abb63 04373e83 ed9ed733 b5612695 8099d48e 14f5c418 2b4e23da ac0d4459 cf1ef16d 5cd66a0a a37e7699 1d8999f7 9ade52ec 03453a3a 4aa1ea07 88895820 e972d3d8 a42fc933 c5becf11 c50297a7 8b3eb9f4",
+    "sections 16": "766cbce8 f4e438c8 683adb4a b81de3fd 0f8174b3 319deb46 ad4119f5 be5ce6e5 6f6adfd9 bf5d60e5 9f69d745 e245eba8 115db95a c97cb70f 3411c205 cc1240b9 edf29ba1 aaf21aad e684c42c 222a1188 eff510e5 b21b72d8 55f68214 f8aafbba e4ee7b2b",
+    "sections 17": "baa1fab8 a10d90eb cc83ff55 ab48459c 2c0b1e78 2af3ff4c 67207f5f 553c84f8 9dc32b33 cc36bbfa 8d25861d 0f000659 90610f3c 8b09622c 1bcff1c7 97291f0a 22d72e8f fb5e0772 329cae10 02a8dabd a231b552 0f5a4dc9 ca14a298 37c95180 75d6825e f3ec755d",
+    "sections 18": "5ed3a3ec fad57e3c e7318e92 99b3f4f8 18837e3d 6b166ae9 8597afed 0d6eaec0 ff89a387 cd7673aa 0af8eb34 7dc1aac1 5edf62e3"
+  }
+}

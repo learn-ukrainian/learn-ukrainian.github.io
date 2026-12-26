@@ -78,3 +78,39 @@ One file, in the look of the lesson about Kruty: three small maps with 11 stops 
 - Title in English: The House «Slovo», Kharkiv
 - Ukrainian: Володимир Куліш сховав у щілину паркету записку, що тут жив такий то. Родину виселили, а папірець, може, й досі лежить у квартирі 33.
 - English: Volodymyr Kulish hid a note in a crack in the parquet, saying that so-and-so had lived here. The family was evicted, and the slip of paper may still be lying in flat 33.
+
+## Corrections after the two full source comparisons and the first teacher reading
+
+This section supersedes the earlier account wherever they differ. The draft, reading copy,
+HTML and lesson data carry the same revisions. The comparison record holds the decisions on
+individual findings, including the photographs and the six disputed claims the lesson asks
+readers to test. The first teacher reading predates the structured answer format. Its eighteen
+points and the evidence for the dispositions follow in reading order.
+
+| Point | What changed and where to check it |
+| --- | --- |
+| 1. The question about Umantseva | The party meant to see Akhmatov. Bron took her testimony. The account now gives her request to investigate the persecution, so readers can compare it with Kyrylenko’s words. Shapoval, pp. 70–71. |
+| 2. Derzhprom | The timeline separates completion in 1928 from the report on people moving into Slovo in 1929. The encyclopedia’s entry on Derzhprom gives the period of construction and the year it entered service. |
+| 3. The nickname for the house | The expansion in the memoir is quoted as Sokil’s wording. Compare his p. 84 with the dictionary entry for БУПР in СУМ-20. |
+| 4. Bykovets | The question now concerns the place of burial. The Bykivnia memorial’s account based on the case records gives Kyiv, 24 October 1937, and treats the burial as probable. Note 53 links the memorial’s account. The Encyclopedia of Modern Ukraine (41803) gives Kharkiv, 23 October. |
+| 5. The Krushelnytskyi family | Ivan came in September 1932, his father with the family in May 1934. Note 35 distinguishes Dukyna’s dates from the separate entries for Antin, Ivan and Taras in the Encyclopedia of Modern Ukraine (221, 225, 229). |
+| 6. Sandarmokh | The story and timeline identify the group of 1,111 as prisoners from Solovky. Note 42 distinguishes the figures for people from Ukraine and for Ukrainians. |
+| 7. Apartments | The question sets Dukyna’s count of 62 alongside her own last entry, apartment 66. It leaves the discrepancy open. |
+| 8. Pylypenko | The sentence and execution are distinct. Note 32 gives Dukyna’s date and both alternatives for his death in the Encyclopedia of Modern Ukraine (883594). |
+| 9. Vyshynskyi | The office held at the time was deputy prosecutor. See the Great Ukrainian Encyclopedia in note 33 and Kardynalovska, p. 166, note 88. |
+| 10. The sale | The mother who sold the belongings was Kardynalovska’s own mother, after her return from Moscow. See pp. 168 and 170 of the memoir. |
+| 11. Agreement | The verb agrees with the masculine head of НКВС. See the ВЕСУМ entry for the abbreviation. |
+| 12. The note under the floor | The indefinite pronouns take a hyphen, including the inflected form. See Ukrainian Orthography, §44, and the ULIF paradigm for такий-то. |
+| 13. Orlivna’s name | The genitive is Орлівни. See Ukrainian Orthography, §142, and the Poltava regional administration’s account of the writer (news item 244853). |
+| 14. Ukhta | The map now says that Vyshnia served his sentence there, following the encyclopedia entry on him. |
+| 15. The grave | The date 1995 belongs to the symbolic grave. See Shapoval, p. 74, note 1. The location of the actual grave remains unknown. |
+| 16. The political police | The narration uses the Ukrainian abbreviation ДПУ consistently. Shapoval’s glossary gives both forms. Source titles and quotations keep their spelling. |
+| 17. Euphony | Reviewed the heading and transitions in the prose against Ukrainian Orthography, §§23–25. |
+| 18. The archive | The word card includes a person’s documents as well as an institution’s. See СУМ-20, entry 1665, sense 2. |
+
+The corrections also distinguish a witness’s estimate from a count, and a recollection from
+an established fact. For the funeral compare the police report with Sambros. For the file
+on Yalovyi compare Bertelsen’s count of 414 with her estimate of 600–700 pages when both
+sides of the sheets are taken into account. For the damage to the building, the archived
+Suspilne report says how much had been repaired as of May 2025. The museum’s own description
+of its residency mentions events open to visitors.
