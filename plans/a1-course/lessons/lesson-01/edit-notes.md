@@ -84,3 +84,19 @@
 Exercise 16 keeps its four lines. With Anna’s name in the question, “Nice to meet you!” could stand before the learner’s name as well, and the exercise accepts one order.
 
 A second teacher reading saw the repaired page. Not taken from it: “супермаркет is listed but never met” (exercise 10 shows it with sound and meaning, as its fifth word), and “from memory” in exercise 19 (hearing a question is no look back).
+
+## Before the announcement, 26 December 2026
+
+| Before | After | Why |
+| --- | --- | --- |
+| “The tracing and copying can wait for another day. Nothing later in this lesson needs them.” | – | Decided on 25 December: handwriting belongs to the course from the first lesson on. |
+| – | “These shapes aren’t only for writing by hand. In books, words in italics often use them too.” | It says why the shapes matter to somebody who will never write by hand. |
+| зоопа́рк, “zoo”, on the card of З | зе́бра, “zebra”, read by Anna Ohoiko | In the recording of зоопарк one of the two о is hard to hear. |
+| The vowel е read by Andriana | The vowel е read by Tohaomg | The first recording ends in a breath that sounds like another letter. |
+| “The same word is used to several people.” | “To several people you also say **вас**.” | “The same word” stood right after До́брий день! and could be taken for it. |
+| One line with three speakers and a technician for 26 words | Each speaker with the words they read, each with a link. Anna Ohoiko’s words stand with the page they come from | Nobody could tell who says which word. |
+| – | “Every voice in this lesson belongs to a real person. None is made by a computer. The recordings were trimmed for the lesson.” | The first two are asked for by learners. The last is a duty of the licences. |
+
+On a screen of 320 px words such as молоко́ and “restaurant” were broken in the middle, and the kind of exercise 12 lay over its number. Both are repaired in the design of the lesson page.
+
+Questions for the owner: none

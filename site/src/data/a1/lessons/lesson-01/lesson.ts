@@ -81,7 +81,7 @@ export const recordings = {
   gudzyk: halia('ґу́дзик', 'button', 'ґудзик.ogg'),
   yevro: ohoiko('є́вро', 'euro', 'ph-numbers/'),
   zhurnal: halia('журна́л', 'magazine', 'журнал.ogg'),
-  zoopark: halia('зоопа́рк', 'zoo', 'зоопарк.ogg'),
+  zebra: ohoiko('зе́бра', 'zebra', 'animals-in-ukrainian-with-audio/'),
   lymon: halia('лимо́н', 'lemon', 'лимон.ogg'),
   menyu: halia('меню́', 'menu', 'меню.ogg'),
   tsentr: halia('центр', 'centre', 'центр.ogg'),
@@ -100,7 +100,7 @@ export const recordings = {
   'vowel-u': halia('у', 'the vowel highlighted in Ukraine', 'у.ogg'),
   'vowel-i': halia('і', 'the vowel highlighted in Ivan', 'і.ogg'),
   'vowel-o': tohaomg('о', 'the vowel highlighted in Olha', 'О.wav'),
-  'vowel-e': andriana('е', 'the vowel highlighted in Olena', 'е.wav'),
+  'vowel-e': tohaomg('е', 'the vowel highlighted in Olena', 'Е.wav'),
   'vowel-y': andriana('и', 'the vowel highlighted in Iryna', 'и.wav'),
 } satisfies Record<string, Recording>;
 export type Key = keyof typeof recordings;
@@ -131,7 +131,7 @@ const alphabetRows: [upper: string, lower: string, word: Key, video: string][] =
   ['А', 'а', 'apteka', 'hvB3VpcR3ZE'], ['Б', 'б', 'bank', 'V1hxBE_JbGg'], ['В', 'в', 'voda', 'aFcvYfvQ2X4'],
   ['Г', 'г', 'hotel', 'gVnclpSI0DU'], ['Ґ', 'ґ', 'gudzyk', 'gNjHqjTW9WQ'], ['Д', 'д', 'de', 'g4Bh-lqzd48'],
   ['Е', 'е', 'ekzamen', 'KFlsroBW0dk'], ['Є', 'є', 'yevro', 'O0bwRyyBQSc'], ['Ж', 'ж', 'zhurnal', 'dIrGVcqPwqM'],
-  ['З', 'з', 'zoopark', 'BhASNxitC1A'], ['И', 'и', 'syn', 'W-1rCu0indE'], ['І', 'і', 'ivan', 'Z9TH0H4ShGo'],
+  ['З', 'з', 'zebra', 'BhASNxitC1A'], ['И', 'и', 'syn', 'W-1rCu0indE'], ['І', 'і', 'ivan', 'Z9TH0H4ShGo'],
   ['Ї', 'ї', 'kyiv', 'UcjdjQXhAY8'], ['Й', 'й', 'muzei', 'aq0cjB90s3w'], ['К', 'к', 'kava', 'J7sGEI4-xJo'],
   ['Л', 'л', 'lymon', 'v6-3Xg52Buk'], ['М', 'м', 'mama', 'Ez95H4ibuJo'], ['Н', 'н', 'ni', 'vNUfiKHPYaU'],
   ['О', 'о', 'olha', 'gJFxRIPRZbI'], ['П', 'п', 'pryvit', 'JksSjjxyW5Y'], ['Р', 'р', 'restoran', 'fMGsQ5KPQgg'],
@@ -277,9 +277,18 @@ export const words = {
   more: cards('abetka', 'apteka', 'brat', 'vona', 'den', 'kyt', 'kit', 'metro', 'my', 'moloko', 'muzei', 'restoran', 'syn', 'syr', 'sik', 'sim', 'sklad', 'sto', 'sup', 'supermarket', 'taksi', 'teatr', 'tema', 'try'),
 };
 
-/** The recordings of some voices, named in English and linked to their source. */
-const credits = (...voices: Voice[]) =>
-  (Object.keys(recordings) as Key[]).filter((key) => voices.includes(recordings[key].voice)).map((key) => `[${recordings[key].en}](${encodeURI(recordings[key].source)})`);
+const listed = new Intl.ListFormat('en-GB', { type: 'conjunction' });
+/** What one speaker reads: each recording by its English name, linked to its own page on Wikimedia Commons. */
+const reads = (voice: Voice) =>
+  listed.format((Object.keys(recordings) as Key[]).filter((key) => recordings[key].voice === voice).map((key) => `[${recordings[key].en}](${encodeURI(recordings[key].source)})`));
+/** Anna Ohoiko’s pages, by the last part of their address. */
+const annaPages: Record<string, string> = {
+  'ph-essential/': 'essential words and phrases', 'ph-places/': 'places', 'ph-numbers/': 'numbers', 'ph-needs/': 'basic needs',
+  'ph-food/': 'food', 'ph-education/': 'education', 'vocabulary-family/': 'family', 'animals-in-ukrainian-with-audio/': 'animals',
+  'ukrainian-national-symbols/': 'national symbols', 'support-ukrainian-military/': 'words of support', 'episode3/': 'introducing yourself',
+};
+const annaReads = listed.format(Object.entries(annaPages).map(([page, name]) =>
+  `[${name}](${anna}${page}) (${(Object.values(recordings) as Recording[]).filter(({ source }) => source === anna + page).map(({ en }) => en.replace(/^I$/, '“I”')).join(', ')})`));
 
 /* ---------- The lesson, in the order of the page ---------- */
 export const lesson: Lesson = {
@@ -327,6 +336,7 @@ export const lesson: Lesson = {
         { heading: 'Joined handwriting' },
         { p: 'Some letters change shape in joined handwriting. The first four may remind you of the English letters *m*, *u*, *n* and *g*, in that order, and the fifth is a short wave.' },
         { byHand: ['т', 'и', 'п', 'д', 'г'].map((letter) => ({ letter, image: handwritingImage(letter) })) },
+        { p: 'These shapes aren’t only for writing by hand. In books, words in italics often use them too.' },
         { heading: 'All 33 letters' },
         { p: 'Each card shows one letter in print and by hand, along with a word or name. Blue borders mark the ten vowel letters, and the green one marks **ь**, the soft sign. If you’re curious, Anna Ohoiko teaches each letter in a short video.' },
         { alphabet },
@@ -338,7 +348,6 @@ export const lesson: Lesson = {
         { heading: 'How six letters are written' },
         { p: 'Printed letters stand apart. In handwriting the pen stays on the paper as long as it can, so corners become curves and most letters end in a stroke that runs into the next one. The letters lean to the right.' },
         { p: 'In the drawings of two joined letters, the red ring only marks the place where they join. You don’t write it.' },
-        { p: 'The tracing and copying can wait for another day. Nothing later in this lesson needs them.' },
         { guide: exercises.writeGuide },
         { exercise: { kind: 'handwriting', guided: true, name: 'Handwriting practice', instruction: 'Trace the letters and words, then copy the last word.', lines: exercises.write.letters, copy: exercises.write.copy, sounds: exercises.write.sounds } },
       ],
@@ -382,7 +391,7 @@ export const lesson: Lesson = {
         { p: '{pryvit} is an informal “hi” for friends, family and children. {dobryi-den} is a polite daytime greeting. It works just as well with a stranger as with the pharmacist you see every week.' },
         { list: cards('pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'duzhe-pryiemno') },
         { p: 'Your name goes straight after {mene-zvaty}' },
-        { p: '{yak-vas-zvaty} is a polite way to ask someone’s name. Here **вас** is the polite “you” to one person, as polite as the greeting {dobryi-den} The same word is used to several people. To one friend or one child you usually say another “you”, which comes later in the course.' },
+        { p: '{yak-vas-zvaty} is a polite way to ask someone’s name. Here **вас** is the polite “you” to one person, as polite as the greeting {dobryi-den} To several people you also say **вас**. To one friend or one child you usually say another “you”, which comes later in the course.' },
         { p: 'Once you’ve exchanged names, either of you can say {duzhe-pryiemno}' },
         { heading: 'Exercises' },
         { exercise: { kind: 'match', name: 'Five phrases', instruction: 'Tap each phrase to hear it, then tap its meaning.', ...exercises.phrases } },
@@ -414,9 +423,11 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Anna Ohoiko’s recordings come from [Ukrainian Lessons](${anna}), as do her [letter videos](${anna}ukrainian-alphabet/).`,
-      `Halia Raptova, Zhenia Muzyka, Svitlana Churak and Nicolas Vion recorded these words and phrases for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)) — ${credits('halia', 'zhenia', 'svitlana').join(', ')}.`,
-      `Lingua Libre recordings include ${credits('tohaomg').join(', ')}, read by Tohaomg (adapted under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), and ${credits('andriana').join(' and ')}, read by Andriana ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). Learn Ukrainian provided the illustrations and handwriting.`,
+      'Every voice in this lesson belongs to a real person. None is made by a computer. The recordings were trimmed for the lesson.',
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads most of the words. They come from her pages about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
+      `Three people recorded words for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Nicolas Vion made these recordings with them. Svitlana Churak reads ${reads('svitlana')}.`,
+      `Two people recorded words for Lingua Libre. Tohaomg reads ${reads('tohaomg')} ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Andriana reads ${reads('andriana')} ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      'Learn Ukrainian provided the illustrations and handwriting.',
       `The birds follow [a toy whistle](${honchar}1121) by Yurii Iliuk from Kosiv, the ram [a vessel](${honchar}2977) from Pistyn, and the reader’s sleeve [a shirt](${honchar}3275) from Berezna. All three objects are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
     ],
   },

@@ -459,5 +459,13 @@
     .exercise { margin-inline: -0.4rem; }
     .exercise [data-activity='quiz-options']:has(img) button { padding: 0.35rem; }
   }
+  /* The smallest phones: a word stays in one piece, and the kind of exercise does not lie over its number. */
+  @media (max-width: 360px) {
+    .vowel { padding-inline: 0.45rem; }
+    .vowel li button { margin-right: 0; font-size: 1rem; white-space: nowrap; }
+    .dictionary li { grid-template-columns: 1fr; gap: 0.2rem; }
+    .two li { grid-template-columns: minmax(0, 1fr) 6.2rem; gap: 0.5rem; }
+    .exercise [class*='activityHeader'] > span:not([class*='activityIcon']) { display: none; }
+  }
   @media (forced-colors: active) { .exercise::before, .trim { visibility: hidden; } }
 }

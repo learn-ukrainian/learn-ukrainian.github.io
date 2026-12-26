@@ -2,7 +2,7 @@
 
 The title is the one in `plans/a1-course/lessons.tsv`. “The alphabet and the vowels” stands under it.
 
-Page: `/preview/a1-lesson-01/` (unlisted, not indexed). Content: `site/src/data/a1/lessons/lesson-01/lesson.ts`.
+Page: `/a1/lesson-01/`, public since 25 December 2026. Content: `site/src/data/a1/lessons/lesson-01/lesson.ts`.
 Design: Trail Post. The page is the template every A1 lesson uses, `site/src/trail-post/lesson/`; `site/src/trail-post/shell/design.md` says how to add a lesson.
 Text: `plans/a1-course/lessons/lesson-01-text/lesson.md` at 59c53cd132 (PR #14336), with the changes below.
 Afterwards the learner has met all 33 letters, hears the six vowels and the stress of a word, and can say hello and give a name.
@@ -96,7 +96,7 @@ text, 8 for cards and words, 7 for the new part, 7 for tracing and 24 for the ot
 - "Ukrainian has no articles", with one example.
 - те́ма stands beside ма́ма, та́то, кіт and так, because Е was in none of the four. Exercise 10 counts суперма́ркет, not Украї́на: Ї is a letter of a later lesson.
 - Added: "A word has as many syllables as it has vowels", because exercise 10 needs it.
-- Added words, one for each letter that had none: банк, готель, ґудзик, екзамен, євро, журнал, зоопарк, Київ, лимон, меню, футбол, центр, чай, школа, борщ. They stand on the cards only and are not in the word list.
+- Added words, one for each letter that had none: банк, готель, ґудзик, екзамен, євро, журнал, зебра, Київ, лимон, меню, футбол, центр, чай, школа, борщ. They stand on the cards only and are not in the word list.
 - Outside the exercises nothing tells the reader what to do. Credits are at the end.
 
 `site/tests/unit/a1-lesson-01.test.tsx` fails when a production note, a description of a sound or an order outside an exercise comes back.
@@ -112,18 +112,19 @@ All other forms and stress marks are those of the reviewed text.
 
 | Voice | Recordings | Licence or source |
 | --- | ---: | --- |
-| Anna Ohoiko | 41 | free pages of ukrainianlessons.com |
-| Halia Raptova, Shtooka | 17 | CC BY 3.0 US |
+| Anna Ohoiko | 42 | free pages of ukrainianlessons.com |
+| Halia Raptova, Shtooka | 16 | CC BY 3.0 US |
 | Zhenia Muzyka, Shtooka | 7 | CC BY 3.0 US |
 | Svitlana Churak, Shtooka | 2 | CC BY 3.0 US |
-| Tohaomg, Lingua Libre | 2 (the vowel О, Київ) | CC BY-SA 4.0 |
-| Andriana, Lingua Libre | 2 (the vowels Е, И) | CC0 |
+| Tohaomg, Lingua Libre | 3 (the vowels О and Е, Київ) | CC BY-SA 4.0 |
+| Andriana, Lingua Libre | 1 (the vowel И) | CC0 |
 
 Changes: silence cut, one loudness, saved as MP3. The address of every original is in `lesson.ts`.
 `metro` and `yevro` are the last word of Anna Ohoiko's «станція метро» (`74_stantsiia_metro.mp3` from 0.775 s, with 0.03 s of fade-in) and «одне євро» (`64_odne_yevro.mp3` from 0.64 s). The Shtooka files sounded like «метру» and «євру».
 кіт and кит are Anna Ohoiko’s `1.kit_.mp3` (0.080 to 0.630 s) and `63.kyt_.mp3` (0.150 to 0.710 s) from her page about animals. Halia Raptova’s і and и lie close together: her кит says кіт, and her дім was heard as дим. The vowels of nine pairs were measured on 25 December 2026, and Anna Ohoiko’s pair is the furthest apart (F1 293 and 392 Hz, F2 2475 and 2017 Hz). кит is not in `words.tsv`; here it stands with its meaning. сік and сир are Anna Ohoiko’s too, because Halia Raptova’s сир has the same narrow и.
 `anna-hello` has one speaker, Anna Ohoiko, and one join: «Добрий день! Мене звати Анна.» is one take, the opening of her podcast episode 1-03 (30.42 to 32.82 s), and after 0.35 s comes «Як вас звати?» from her phrase page. No free recording was found that has all three sentences together.
 Anna Ohoiko’s recordings come first, then Wikimedia Commons. No free recording of тема or Київ alone was found on her site. Київ is Tohaomg’s (0.28 to 0.86 s), because the end of the word was missing in Zhenia Muzyka’s.
+зебра is Anna Ohoiko’s `36.zebra_.mp3` (0.29 to 0.98 s), and the vowel е is Tohaomg’s `Е.wav` (0.205 to 0.72 s). `tut` was made again from Anna Ohoiko’s `33_tut.mp3`, whole and only louder, because the earlier file could not be matched with its original beyond doubt.
 `ya-tut` starts 0.48 s into Anna Ohoiko’s `Я-тут.wav`: before that a trace of «м» is heard.
 In the browser each file loads, belongs to the word on its button, starts within 0.2 seconds and is equally loud within about 3 dB.
 Consonants have no recording of their own: the free ones add a vowel, which would teach a wrong habit. A consonant is heard inside its word.
@@ -137,7 +138,6 @@ Consonants have no recording of their own: the free ones add a vowel, which woul
 
 ## Open
 
-- No person has listened to all 71 files in this page yet. On 24 December 2026 Gemini Neon wrote down 68 of the 69 files of that day without knowing the word, and every word was right, and so was the stress of every single word.
+- On 26 December 2026 the sound check heard all 71 files: 66 good, none wrong. Five wait for a person: таксі, Київ, the vowel и, `you-dobryi-den` and `you-duzhe-pryiemno`. For the last three the check has no і of the same speaker to compare with.
 - The videos load from YouTube's privacy address. That they play could not be proven on the build machine, because YouTube asks it to sign in.
-- The vowels alone come from three voices.
 - The handwriting is drawn for this lesson. A teacher should look at the letters named under “Handwriting”.
