@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/konotop-1659",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "1df8ebff99bc2829deeb8d7e40ec2fd47ba2c8a9b992f41a5cf9fdf3df27beab"
+  },
+  "kept": []
+}

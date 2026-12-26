@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/orsha-1514",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "20aea460e759e4fc01394df54e0cf55fb73e9d7f74085737e708883ae86a0111"
+  },
+  "kept": []
+}

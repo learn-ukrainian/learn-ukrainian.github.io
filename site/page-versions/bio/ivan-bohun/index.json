@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/ivan-bohun",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "acb931a6161e2522caee0cf8cfa54d220944276183935dc04dcec554d58a2ea4"
+  },
+  "kept": []
+}

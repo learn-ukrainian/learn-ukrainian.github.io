@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/orange-2004",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "8fc07497aae9943c66969f240090d71b82eb55c7b8d5b71977143445892a4571"
+  },
+  "kept": []
+}
