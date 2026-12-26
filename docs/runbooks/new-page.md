@@ -155,7 +155,7 @@ elsewhere: `sound` from the receipt and `owner_read` from its own record. Add `f
 run no longer count. The reviewer of record confirms the new head, and CI runs again.
 
 For A1 lessons add `--writer <model> --editor <model> --reviewer <model>` and the full GitHub comment links
-`--ukrainian-check-url <link> --final-read-url <link>`. Use two different comments on this PR or its page ticket. A line `Authored by: <model>` names the reviewer. Each includes the step name
+`--ukrainian-check-url <link> --final-read-url <link>`. Use two different comments on this PR or its page ticket. Each holds the reviewer's own answer word for word. The automatic "Cross-family review" comment does not count. A line `Authored by: <model>` or `Reviewer model: <model>` may name only the reviewer. Each includes the step name
 (`ukrainian_check` or `final_read`), page name and fingerprint in the verdict, with `VERDICT: APPROVED` on its own
 line when approved. If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint.
 The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.

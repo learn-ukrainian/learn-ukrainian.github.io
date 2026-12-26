@@ -2437,9 +2437,12 @@ def _check_verdicts(
         if not stamp or not isinstance(times, dict) or stamp != parse_utc_timestamp(times.get(step)):
             faults.append(f"{label} creation time does not match the recorded step")
         body = body.replace("\r\n", "\n")
-        authors = re.findall(r"(?im)^Authored by:?[ \t]+(\S+)", body)
+        authors = re.findall(r"(?im)^(?:Authored by|Reviewer model):?[ \t]+(\S+)", body)
         if any(not _actor_matches(author, str(record.get("reviewer") or "")) for author in authors):
-            faults.append(f"{label} was written by {', '.join(authors)}, not by the recorded reviewer")
+            faults.append(
+                f"{label} names {', '.join(authors)}, not only the recorded reviewer. Link the comment that holds "
+                "the reviewer's own answer word for word"
+            )
         run = record.get("sound_check_run")
         if step == "final_read" and isinstance(run, dict):
             expected = f"Sound run: {run.get('run_id')} {record.get('sound_sha256')}"
@@ -2867,7 +2870,7 @@ def _save_read_text(out_dir: Path, content: PageContent, rendered: str = "") -> 
 
 def _check_answers(
     page: str, record: dict[str, Any], root: Path, content: PageContent | None,
-    originals: dict[str, str] | None = None, *, dist: Path | None = None, allow_preview: bool = False,
+    originals: dict[str, tuple[str, str]] | None = None, *, dist: Path | None = None, allow_preview: bool = False,
 ) -> list[str]:
     """Bind every reading to its inputs and the last reading to the current page."""
     response = record.get("response")
@@ -2892,11 +2895,13 @@ def _check_answers(
     dispositions = record.get("must")
     if not isinstance(dispositions, list) or len(points) != len(dispositions) or record.get("must_count") != len(points):
         return [*faults, f"{page}: must_count differs from the {len(points)} points in the answer"]
-    current = _quote_text("\n".join(content.lines)) if content else None
+    text = _quote_text("\n".join(content.lines)) if content else None
+    rendered = None
     if content and dist and dispositions:
         html_path = built_html_path(page, dist, allow_preview=allow_preview)
         if html_path.is_file():
-            current = (current or "") + "\n" + _quote_text(_render_readable_page_txt(html_path, page=page, dist=dist))
+            rendered = _quote_text(_render_readable_page_txt(html_path, page=page, dist=dist))
+    current = None if text is None else f"{text}\n{rendered or ''}"
     for i, ((read_fp, point), item) in enumerate(zip(points, dispositions, strict=True), 1):
         if not isinstance(item, dict) or any(item.get(k) != point[k] for k in ("place", "issue")):
             faults.append(f"{page}: MUST #{i} does not match the reader's finding")
@@ -2910,19 +2915,23 @@ def _check_answers(
             if not quote or read_fp == fp:
                 faults.append(f"{page}: MUST #{i} has no change to the quoted text")
                 continue
-            # Keep only counts from the verified snapshot so CI can repeat the comparison
-            # without a copy of the old page. Quiz options can change their answer key.
+            # Keep only counts from the verified snapshot so CI can repeat the comparison without a
+            # copy of the old page. The page text and the built page repeat each other, so each has its
+            # own count. Quiz options can change their answer key.
             marked = f"- {quote} [correct]"
             if originals is not None:
-                original = originals.get(str(read_fp), "")
-                if quote not in original:
+                original = originals.get(str(read_fp), ("", ""))
+                if not any(quote in part for part in original):
                     raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
-                item["before_count"] = original.count(quote)
-                item["correct_before"] = original.count(marked)
+                item["before_count"] = [part.count(quote) for part in original]
+                item["correct_before"] = original[1].count(marked)
             if current is not None and quote in current:
                 count, correct = item.get("before_count"), item.get("correct_before")
-                fewer = type(count) is int and current.count(quote) < count
-                moved = dist and type(correct) is int and correct >= 0 and current.count(marked) != correct
+                fewer = (
+                    isinstance(count, list) and len(count) == 2 and all(type(n) is int for n in count)
+                    and any(p is not None and p.count(quote) < n for p, n in zip((text, rendered), count, strict=True))
+                )
+                moved = rendered is not None and type(correct) is int and rendered.count(marked) != correct
                 if not fewer and not moved:
                     faults.append(f"{page}: MUST #{i} has no change to the quoted text")
     return faults
@@ -3947,7 +3956,7 @@ def record_reading(
         rendered = snapshot.get("rendered")
         if not isinstance(rendered, str):
             raise ValueError("--before-text needs the original rendered text")
-        originals[_fingerprint_payload(page, lines)] = _quote_text("\n".join([*lines, rendered]))
+        originals[_fingerprint_payload(page, lines)] = (_quote_text("\n".join(lines)), _quote_text(rendered))
     faults.extend(_check_answers(page, record, root, content, originals,
                                   dist=dist or root / "site/dist", allow_preview=allow_preview))
     if must_count is not None and record.get("must_count") != must_count:

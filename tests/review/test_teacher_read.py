@@ -3884,14 +3884,35 @@ def test_repair_can_leave_another_occurrence_or_move_the_quiz_key(tmp_path: Path
     assert not tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0]
 
 
-def test_n05_writer_attribution_cannot_pass_as_independent_review(tmp_path: Path) -> None:
+def test_unrepaired_quote_is_refused_when_only_the_page_text_is_at_hand(tmp_path: Path) -> None:
+    """Defect class: a quote counted in the page text and again in the built page looks repaired without a build."""
+    page = "bio/test-person"
+    _write_bio(tmp_path, text="Wrong phrase. Other line.")
+    before = tr.extract_page_content(page, root=tmp_path)
+    snapshot = tr._save_read_text(tmp_path, before, "Wrong phrase. Other line.")
+    point = {"place": "Text", "issue": "wrong year"}
+    first = _answer(tmp_path, page, [{**point, "quote": "Wrong phrase."}])
+    _write_bio(tmp_path, text="Wrong phrase. New line.")
+    _, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+        must=[{**point, "status": "repaired", "proof": "Corrected the year in entry.json:5."}],
+        before_fingerprint=before.fingerprint, before_text=[snapshot], response=first + "\n" + _answer(tmp_path, page),
+        step_timestamps={"teacher_reread": "2026-12-25T10:00:00Z"}, recorded_at="2026-12-25T09:00:00Z", root=tmp_path,
+    )
+    expected = f"{page}: MUST #1 has no change to the quoted text"
+    assert expected in faults
+    assert expected in tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0]
+
+
+@pytest.mark.parametrize("name", ["Authored by", "Reviewer model"])
+def test_n05_writer_attribution_cannot_pass_as_independent_review(tmp_path: Path, name: str) -> None:
     _real_a1_lesson(tmp_path, 5)
     data = json.loads(_settle_lesson(tmp_path, 5, 11).read_text())
     workflow = json.loads(tr.workflow_path_for_page(data["page"], tmp_path).read_text())
     run = data["sound_check_run"]
     comments = {
         url: {"body": f"VERDICT: APPROVED\n{step} {data['page']} {data['fingerprint']}\n"
-                      f"Authored by: {data['reviewer']}\nSound run: {run['run_id']} {data['sound_sha256']}",
+                      f"{name}: {data['reviewer']}\nSound run: {run['run_id']} {data['sound_sha256']}",
               "created_at": data["step_timestamps"][step]}
         for step, url in data["verdicts"].items()
     }
