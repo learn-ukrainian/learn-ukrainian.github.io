@@ -12,7 +12,7 @@ The steps, their order, who does each and the file that proves it stand only in 
 [`life.json`](../../plans/workflow/life.json) and [`history.json`](../../plans/workflow/history.json). Print them:
 
 ```bash
-jq -r '.steps[] | "\(.id) (\(.redo.role)): \(.title) → \(.proof.path // .proof.kind)"' plans/workflow/life.json
+jq -r '.steps[] | "\(.id) (\(.redo.role)): \(.title) → \(.proof.path // .proof.kind)"' plans/workflow/life.json   # or history.json
 ```
 
 A page that was not public before 26 December 2026 needs every step marked `required_for_publish`. CI refuses the page when one is
