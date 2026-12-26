@@ -121,7 +121,8 @@ same reading packet before you can publish.
 3. **Settle every `MUST`,** a point that is wrong or misleads a learner. Repair it, or decline it with proof; if Neon does not
    accept the proof, ask the coordinator. `COULD` is a matter of taste, and you choose. After a repair, build and prepare
    again, and Neon reads what changed, until nothing wrong is left. Tell the coordinator about each doubt on the plan and
-   each question for the owner, and keep them for the record.
+   each question for the owner, and keep them for the record. In A1 `edit-notes.md`, include exactly one line
+   `Question for the owner: none` or replace `none` with the question.
 4. **Record** the reading, with the fingerprint of the text that was read last and the real times in UTC
    (`YYYY-MM-DDTHH:MM:SSZ`):
 
@@ -166,7 +167,12 @@ The coordinator does this, or you when your order says so.
 2. **Get the review of record** on the pushed head with the `review-loop` skill and `--review-profile ukrainian`. The reviewer
    comes from a model family that has no commit on the branch.
 3. **Owner reading of an A1 lesson.** It is needed for the lessons in `owner_read.applies_to` of `a1.json`, and when the
-   teacher record holds a question for the owner or a doubt about the plan. Only the owner approves. You record the link:
+   teacher record holds a question for the owner or a doubt about the plan. Only the owner approves. After the
+   final review, the owner can copy this sentence and fill in the page and its current fingerprint.
+
+   `Approved <page> <fingerprint>. OK to publish.`
+
+   Record the link to the new comment.
 
    ```bash
    .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <link or #number>
