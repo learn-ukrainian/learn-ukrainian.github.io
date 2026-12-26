@@ -3250,7 +3250,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b1/restaurant-and-food/activities.yaml",
-      "sha256": "9d917d66aed9a78bd8eb0e63031843768af4c1f1e62d146d7e2782a7489569b6"
+      "sha256": "13dd871d737b6d687a5bddbd847f8d09a91b741a01837ced6a10d1943263f760"
     },
     {
       "path": "curriculum/l2-uk-en/b1/restaurant-and-food/module.md",
@@ -3730,7 +3730,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-morphology/activities.yaml",
-      "sha256": "e79e58ad37c160aa3bd720e64094b97499ef0aa605015ab9c4dbf1ba948295e2"
+      "sha256": "08a4844ee5dc091e3833e741f32be1cbdc75883dba46bb04b0bbd1f53f299d35"
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-morphology/module.md",
@@ -4258,7 +4258,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/numeral-declension-time-dates/activities.yaml",
-      "sha256": "ba47275c298ff0e9b793df7132a1aeede1ecef5de635d8d307f8d2c1941fe366"
+      "sha256": "e88dfcfee80a099698b32967acc2ee9c4b5813fcc6545e77346c7de2bb149fc2"
     },
     {
       "path": "curriculum/l2-uk-en/b2/numeral-declension-time-dates/module.md",
@@ -4706,7 +4706,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/secondary-sentence-members/activities.yaml",
-      "sha256": "8e1b7d85de612cab0d42365d516d658e0d073c3ef69181ca12af8d4d25d781d1"
+      "sha256": "c959d20b90ab9d505130fc81095dfd9426611a388e383ebc1aac43ef6fa5a010"
     },
     {
       "path": "curriculum/l2-uk-en/b2/secondary-sentence-members/module.md",
@@ -13898,7 +13898,7 @@
     },
     {
       "path": "site/src/content/docs/b1/restaurant-and-food.mdx",
-      "sha256": "46094982ccd962059f660ba22594ebd2f3f626b017762d1e6124d6ee70f21fb8"
+      "sha256": "8aacdf06465b845f6d0b2473b96ce8108478b1f31a7697662a8645eb2881249e"
     },
     {
       "path": "site/src/content/docs/b1/shopping-and-services.mdx",
@@ -14018,7 +14018,7 @@
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-morphology.mdx",
-      "sha256": "214271b916a3cb1b1ccabf7c7be8bbde7eb54520f324ebb8f9ea6f00f6cfa0b5"
+      "sha256": "740dbff47f70296eb09bd8a3009fc355bba8be69ef8273b0b7d3215823ee934a"
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-passive-voice.mdx",
@@ -14154,7 +14154,7 @@
     },
     {
       "path": "site/src/content/docs/b2/numeral-declension-time-dates.mdx",
-      "sha256": "3236b1da29b81d29656791e1d4c2ceb34362c9fb24d14ff7bd94bd8deb8bcea2"
+      "sha256": "6aa664a0e0a6e5973c60fb4ae424cb4be5b6870a6af142597b4dbcba5aa2df55"
     },
     {
       "path": "site/src/content/docs/b2/parenthetical-expressions.mdx",
@@ -14266,7 +14266,7 @@
     },
     {
       "path": "site/src/content/docs/b2/secondary-sentence-members.mdx",
-      "sha256": "7914c10bd7c9e822e78821bbe9731657ead8c4628269992c10f5f01b29079b3d"
+      "sha256": "fd60b66d7577d1a903eea25c1d2aee402ee2140e994e2c4fb2590f83b2001917"
     },
     {
       "path": "site/src/content/docs/b2/set-expressions-combined.mdx",
