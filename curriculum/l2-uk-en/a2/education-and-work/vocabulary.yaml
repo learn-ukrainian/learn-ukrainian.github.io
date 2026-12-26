@@ -9,7 +9,7 @@
 - word: університет
   translation: university
   pos: noun
-  example: "Університет, де я навчався, знаходиться у центрі міста."
+  example: "Університет, де я навчався, розташований у центрі міста."
 - word: факультет
   translation: faculty, department
   pos: noun
@@ -57,7 +57,7 @@
 - word: офіс
   translation: office
   pos: noun
-  example: "Наш офіс знаходиться біля метро."
+  example: "Наш офіс розташований біля метро."
 - word: колега
   translation: colleague
   pos: noun
