@@ -106,7 +106,14 @@ def compatible(required: set[str], supplied: set[str]) -> bool:
     return all(left[key] & right[key] for key in left.keys() & right.keys())
 
 
-def readings(form: str, *, supplied: set[str], lemma: str | None, vesum: list[dict]) -> list[dict[str, Any]]:
+def readings(
+    form: str,
+    *,
+    supplied: set[str],
+    lemma: str | None,
+    vesum: list[dict],
+    homonym: int | None = None,
+) -> list[dict[str, Any]]:
     """Return each stress choice once, retaining every supporting form row."""
     from scripts.verification.stress import (
         _build_match,
@@ -116,11 +123,16 @@ def readings(form: str, *, supplied: set[str], lemma: str | None, vesum: list[di
         _verb_override_readings,
     )
 
-    # The Atlas builder and its validator read ULIF here, not through verify_stress.
-    corrected = _verb_override_readings(
-        form, select_analyses(vesum, supplied, lemma), override_data=_load_override_data()
-    )
-    vesum = [v for v in vesum if not any(v in match["vesum_analyses"] for match in corrected)]
+    if homonym is not None and (isinstance(homonym, bool) or not isinstance(homonym, int) or homonym < 1):
+        return []
+
+    corrected: list[dict[str, Any]] = []
+    if homonym is None:
+        # The Atlas builder and its validator read ULIF here, not through verify_stress.
+        corrected = _verb_override_readings(
+            form, select_analyses(vesum, supplied, lemma), override_data=_load_override_data()
+        )
+        vesum = [v for v in vesum if not any(v in match["vesum_analyses"] for match in corrected)]
 
     with one_generation():  # every spelling is read from the same generation
         rows = ulif_stress_rows(form)
@@ -131,6 +143,8 @@ def readings(form: str, *, supplied: set[str], lemma: str | None, vesum: list[di
     for row in rows:
         indices = json.loads(row["stress_vowel_indices"])
         if not indices or any(i < 0 or i >= len(form) for i in indices):
+            continue
+        if homonym is not None and (type(row.get("homonym_index")) is not int or row["homonym_index"] != homonym):
             continue
         if lemma:
             bare = normalize_ulif_dictua_query(_strip_stress(lemma))
@@ -148,6 +162,20 @@ def readings(form: str, *, supplied: set[str], lemma: str | None, vesum: list[di
         if not witnesses:
             continue
         selected.append((row, features, witnesses))
+
+    if homonym is not None and selected:
+        matched_vesum: list[dict] = []
+        for _, _, witnesses in selected:
+            for witness in witnesses:
+                if witness not in matched_vesum:
+                    matched_vesum.append(witness)
+        corrected = _verb_override_readings(form, matched_vesum, override_data=_load_override_data())
+        if corrected:
+            selected = [
+                (row, features, remaining)
+                for row, features, witnesses in selected
+                if (remaining := [v for v in witnesses if not any(v in match["vesum_analyses"] for match in corrected)])
+            ]
 
     # If a supplied case/number is represented, omit lemma-only rows, which
     # otherwise could reintroduce a stress rejected by the paradigm filter.

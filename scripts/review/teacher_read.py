@@ -1207,6 +1207,13 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
     if extra_plan is not None and not re.fullmatch(r"a1/lesson-\d+", page):
         return extra_plan.read_text(encoding="utf-8")
 
+    if page.startswith("a2/") and page != "a2/index" and page.count("/") == 1:
+        plan = root / "curriculum/l2-uk-en/plans" / f"{validate_page_name(page)}.yaml"
+        try:
+            return plan.read_text(encoding="utf-8")
+        except FileNotFoundError:
+            pass  # A page without a plan keeps the generic packet.
+
     sections: list[str] = [f"# Plan and standing decisions for `{page}`"]
     if page.startswith("a1/"):
         course_dir = root / A1_COURSE_DIR_REL
