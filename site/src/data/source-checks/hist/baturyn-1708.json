@@ -948,6 +948,20 @@
       "text": "8d8df907",
       "ids": "97fb5c3c 87ff6808 24a171a9 228e6665 79e86126 cfdffbe7 295ded8f 3d253e5e 84b78258 e699b750 94bb0187 2ac7e820 b8a537be d36b0c80 e3bac226 7d41ee20 ce43b967 6b2b01a7 da02f7a3 85ed9dd6 a82e7986 13b0564f b739db2a fdfa4019 db0fecfb 2a55670f 358d49ad 0e2fc854 c8cba328 e191dc7f 5953fd3b d676361a 5e95d839 a3ff8927 b045f6bd 45cf25c7 25edbc51 83dfc8c5 23f9320a 759ef475 234e46bb f14e08a2 2a0ccdb2 715de9b3 8eb5165f cee52f64 3472707e 5597c34f a1ad46bf 2f28494c be622762",
       "faults": []
+    },
+    {
+      "page": "hist/baturyn-1708",
+      "date": "2026-12-26",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 4,
+      "of": 610,
+      "text": "0fed9659",
+      "ids": "825105a4 03e5a53a 0bf5c4c9 7ef69d16",
+      "faults": []
     }
   ],
   "sentences": {
