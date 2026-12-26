@@ -8,6 +8,8 @@ review_in_days: 60
 blind_trial_verified: 2026-12-25
 verified_against:
   - plans/workflow/a1.json
+  - plans/workflow/life.json
+  - plans/workflow/history.json
   - plans/a1-course/README.md
   - scripts/a1_course/check.py
   - scripts/a1_course/sound.py
@@ -71,17 +73,18 @@ Then follow [Teacher reading](#teacher-reading) and [Publication](#publication).
 
 ## Steps: a life or a history lesson
 
-These kinds have no workflow file yet. [One Page, One Pull Request](one-page-one-pull-request.md) has the stages, who does
-each, the files and the state of the pull request. For your stage, open:
+[`life.json`](../../plans/workflow/life.json) and [`history.json`](../../plans/workflow/history.json) hold the steps, their
+order, who does each and its proof. [One Page, One Pull Request](one-page-one-pull-request.md) prints them and says who holds
+the branch. For your step, open:
 
-| Stage | Instructions |
+| Step | Instructions |
 | --- | --- |
-| 1. Sources | [How One Biography Is Made](../bio-epic/how-history-and-biographies-were-made.md#how-one-biography-is-made), step 1, and the [source rules](../best-practices/story-sources.md) |
-| 2. First text | [Order for the first writer](../bio-epic/orders-first-writer.md) |
-| 3. Second text and hidden page | [Order for the second writer](../bio-epic/orders-second-writer.md) and [Dictionary Check](language-checks.md). Write the announcement `whats_new` now: all later checks read it too |
-| 4. Every statement against its source | [Every Statement Against Its Source](../bio-epic/source-check.md) |
-| 5. Teacher reading | [Teacher reading](#teacher-reading) |
-| 6. Review and landing | [Publication](#publication) |
+| `sources` | [How One Biography Is Made](../bio-epic/how-history-and-biographies-were-made.md#how-one-biography-is-made), step 1, and the [source rules](../best-practices/story-sources.md) |
+| `scenes` to `fact_check` | [Order for the first writer](../bio-epic/orders-first-writer.md) |
+| `edit` to `language_check` | [Order for the second writer](../bio-epic/orders-second-writer.md) and [Dictionary Check](language-checks.md). Write the announcement `whats_new` now: all later checks read it too |
+| `source_check` | [Every Statement Against Its Source](../bio-epic/source-check.md) |
+| `teacher_read` to `teacher_reread` | [Teacher reading](#teacher-reading) |
+| `final_read` to `live_check` | [Publication](#publication) |
 
 A history lesson has other sources, another size and another way into the site:
 [How One History Lesson Is Made](../bio-epic/how-history-and-biographies-were-made.md#how-one-history-lesson-is-made) and
@@ -147,13 +150,14 @@ same reading packet before you can publish.
    them the check does not ask for the owner reading of the lesson. Each run writes the whole record again, so give every
    option again, these two included.
 
-**An A1 record also needs the time of every other required step,** one `--step-ts <step>=<time>` for each. Two come from
-elsewhere: `sound` from the receipt and `owner_read` from its own record. Add `final_read` (when the final review ended) and
-`publish` (when you freeze the page for landing) at the end. That commit moves the head, so the old approval and the old CI
-run no longer count. The reviewer of record confirms the new head, and CI runs again.
+**The record of a new page also needs the time of every other required step,** one `--step-ts <step>=<time>` for each. In A1
+two come from elsewhere: `sound` from the receipt and `owner_read` from its own record. If a repair repeated the dictionary or
+the source check, give the time of the repeated check. `teacher_read` keeps the time of the first reading.
+Add `final_read` (when the final review ended) and `publish` (when you freeze the page for landing) at the end. That
+commit moves the head, so the old approval and the old CI run no longer count. The reviewer of record confirms the new head, and CI runs again.
 
-For A1 lessons add `--writer <model> --editor <model> --reviewer <model>` and the full GitHub comment links
-`--ukrainian-check-url <link> --final-read-url <link>`. Ask each reviewer to include the step name
+Also add `--writer <model> --editor <model> --reviewer <model>` and the full GitHub comment link
+`--final-read-url <link>`, for A1 lessons `--ukrainian-check-url <link>` too. Ask each reviewer to include the step name
 (`ukrainian_check` or `final_read`), page name and fingerprint in the verdict, with `VERDICT: APPROVED` on its own
 line when approved. If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint.
 The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.
@@ -165,6 +169,10 @@ final verdict. Copy the values from the new receipt. A person who settles a doub
 records their name in `"listener"` on each recording. Renew the receipt after listening. A wrong recording
 must be replaced. The check compares all near pairs in an exercise, even across questions with different options.
 
+**A correction of a life or history lesson** owes only the steps that were in force when the page was published
+(`required_since`). For a page published before 26 December 2026 the reading alone is enough: no other times, models or links.
+The dictionary and source checks have their own records and stay necessary.
+
 Prepare another reading after changing either size of a picture or the announcement on a life or history lesson.
 The reader sees the scenes, course outline and unit sources when present. The packet includes the A1 plan
 up to `Changes to the text` and the SHA-256 digests of the whole plan and `fact-check.md`. This binds the
@@ -174,8 +182,9 @@ reading to those files without showing earlier findings. Give each lesson its ow
 
 The coordinator does this, or you when your order says so.
 
-1. **Switch the page on in its own pull request, before the review of record.** Set `"published": true` in
-   `entry.json` of a life or `lesson.json` of a history lesson, and put a life into `series.json`. If you change `whats_new` or
+1. **Switch the page on in the pull request of the page, before the review of record.** A page that already landed hidden gets
+   one small publication pull request. Set `"published": true` in `entry.json` of a life or `lesson.json` of a history lesson, and put a life into `series.json`.
+   `whats_new.published` is the time the page goes public. If you change `whats_new` or
    any other text now, repeat the checks of the text first. An A1 lesson has no switch.
 2. **Get the review of record** on the pushed head with the `review-loop` skill and `--review-profile ukrainian`. The reviewer
    comes from a model family that has no commit on the branch.
@@ -207,14 +216,14 @@ The coordinator does this, or you when your order says so.
    .venv/bin/python -m scripts.review.teacher_read record-live <page> --url https://learn-ukrainian.github.io/<page>/
    ```
 
-   The page's pull request is merged by then. Ask the coordinator which one carries this record.
+   The page's pull request is merged by then. The coordinator puts this record into a following one.
 
 ## Proof of each step
 
 | Step | Proof |
 | --- | --- |
 | A1 steps | The `proof` of each step in `plans/workflow/a1.json` |
-| Life or history, stages 1–4 | The files that [One Page, One Pull Request](one-page-one-pull-request.md) lists for the stage |
+| Life or history steps | The `proof` of each step in `plans/workflow/life.json` or `history.json` |
 | Teacher reading | `plans/teacher-reads/<page>.json` |
 | Owner reading | `plans/teacher-reads/owner-reads/<page>.json` |
 | Review and landing | The recorded approval and a green CI Gate on the head that was merged |
@@ -225,9 +234,8 @@ The coordinator does this, or you when your order says so.
 - **Too little reliable material for a life:** stop. The life stays out. Report what is missing.
 - **A recording is `Wrong`:** take another one. **`Doubtful`:** a person must listen. Send the coordinator the page
   `doubts.html`, and never set `"listened": true` yourself.
-- **The text changed after a check:** the later checks no longer count. For A1, repeat the steps in `redo.invalidates` of the
-  step you changed. For the others, repeat the dictionary check, the comparison of the changed sentences, the teacher
-  reading and the review.
+- **The text changed after a check:** the later checks no longer count. Repeat the steps in `redo.invalidates` of the
+  step that changed the text, once and in the order of the file. In a life or history lesson only the changed sentences are compared again.
 - **`teacher_read check` names another page or a shared file:** do not repair it. Tell the coordinator.
 
 ## Who decides

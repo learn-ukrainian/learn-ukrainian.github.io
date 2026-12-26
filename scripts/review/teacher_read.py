@@ -170,8 +170,8 @@ NON_CURRICULUM_PREFIXES = (
     "lexicon-v2/",
 )
 WORKFLOW_KIND_ALIASES = {"bio": "life", "hist": "history"}
-# Biographies (bio -> life.json) and history lessons (hist -> history.json) have no workflow file yet:
-# require only the teacher reading record for these two kinds until their workflow files exist.
+# Biographies (bio -> life.json) and history lessons (hist -> history.json) need only the teacher
+# reading record in a tree without their workflow files. check_workflows refuses their deletion.
 KINDS_WITHOUT_WORKFLOW_YET = frozenset({"bio", "hist"})
 SHARED_FRAME_SELECTORS = (
     "nav.lu-breadcrumbs, details.lu-sidebar, aside.lesson-companion, "
@@ -2042,6 +2042,81 @@ def _resolve_step_proof_path(
     return resolved, None
 
 
+def _repeated_after_repair(
+    steps: list[Any], step_id: str, dep: str, times: dict[str, dt.datetime]
+) -> bool:
+    """A text repair repeats earlier checks. The first reading keeps its time if another step needs both."""
+    return any(
+        repair != dep and repair in times and times[step_id] < times[repair] <= times[dep]
+        for later in steps
+        if isinstance(later, dict) and later.get("id") != step_id
+        and isinstance(later.get("needs"), list) and dep in later["needs"]
+        for repair in later["needs"]
+    )
+
+
+def _changed_after_reading(record: dict[str, Any]) -> bool:
+    """The reader's own answers prove a repair: an earlier one was given for another text than the last."""
+    try:
+        answers = _read_answers(str(record.get("response") or ""))
+    except ValueError:
+        return False
+    read = [normalize_fingerprint(answer.get("fingerprint")) for answer in answers]
+    return any(fingerprint not in (None, read[-1]) for fingerprint in read)
+
+
+def _announced_day(story: dict[str, Any] | None) -> str | None:
+    """The UTC day of the announcement, in every spelling the site accepts (offsets, fractions of a second)."""
+    news = story.get("whats_new") if story else None
+    raw = news.get("published") if isinstance(news, dict) else None
+    try:
+        since = dt.datetime.fromisoformat(raw) if isinstance(raw, str) else None
+        return since.astimezone(dt.UTC).date().isoformat() if since and since.tzinfo else None
+    except (ValueError, OverflowError):
+        return None
+
+
+def _due_workflow(
+    page: str, workflow: dict[str, Any], *, root: Path, base_ref: str | None, now: dt.datetime
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Keep the steps that were in force when this life or history lesson became public.
+
+    The base decides, so a change cannot date its own page back. A page that is not public there
+    owes every step in force today. Without a base or a publication time, every step counts.
+    The page may not carry an older date itself: the next change and the source test trust it.
+    """
+    steps = workflow.get("steps")
+    if base_ref is None or not isinstance(steps, list):
+        return workflow, None
+    src = story_source_path(page, root)
+    base, err = _git_json_at_ref(root, base_ref, src.relative_to(root).as_posix())
+    if err is not None:
+        return workflow, err
+    public = base is not None and base.get("published") is True
+    day = _announced_day(base) if public else now.date().isoformat()
+    if day is None:
+        return workflow, None
+
+    def in_force(step: dict[str, Any], on: str) -> bool:
+        start = step.get("required_since")
+        return not (isinstance(start, str) and DATE_RE.fullmatch(start) and start > on)
+
+    due = {sid: step for sid, step in _workflow_step_map(workflow).items() if in_force(step, day)}
+    story, _ = _load_json_dict(src, page)
+    announced = _announced_day(story)
+    if due and not (announced and all(in_force(step, announced) for step in due.values())):
+        err = (
+            f"{page}: 'whats_new.published' ({announced or 'missing or unreadable'}) is older than the steps "
+            "this page owes; give the time it goes public"
+        )
+    kept = [
+        {**step, "needs": [dep for dep in step["needs"] if isinstance(dep, str) and dep in due]}
+        if isinstance(step.get("needs"), list) else step
+        for step in due.values()
+    ]
+    return ({**workflow, "steps": kept} if kept else None), err
+
+
 def validate_step_order(
     workflow_data: dict[str, Any],
     step_timestamps: dict[str, str],
@@ -2049,6 +2124,7 @@ def validate_step_order(
     page: str,
     needs_owner: bool = True,
     root: Path | None = None,
+    text_repaired: bool = False,
 ) -> list[str]:
     """Require every applicable publish step (timestamp and file proof) and refuse out-of-order steps."""
     faults: list[str] = []
@@ -2148,7 +2224,9 @@ def validate_step_order(
                         f"earlier needed step {dep!r} has no recorded UTC timestamp"
                     )
                 continue
-            if parsed[step_id] < parsed[dep]:
+            if parsed[step_id] < parsed[dep] and not (
+                text_repaired and _repeated_after_repair(steps, step_id, dep, parsed)
+            ):
                 faults.append(
                     f"{page}: step {step_id!r} ({step_timestamps[step_id]}) was done before earlier "
                     f"needed step {dep!r} ({step_timestamps[dep]}) and does not count"
@@ -2770,6 +2848,10 @@ def check_workflows(
             ):
                 faults.append(
                     f"{rel}: step {sid!r} weakened 'required_for_publish' from true without an owner_decision link in removed_steps"
+                )
+            if str(cstep.get("required_since") or "") > str(bstep.get("required_since") or "") and not has_decision(sid):
+                faults.append(
+                    f"{rel}: step {sid!r} moved 'required_since' later without an owner_decision link in removed_steps"
                 )
             if bstep.get("proof") != cstep.get("proof") and not has_decision(sid):
                 faults.append(
@@ -4330,6 +4412,10 @@ def check_all(
                     loaded_wf, _ = _load_json_dict(wf_path, wf_path.relative_to(root).as_posix())
                     workflow_cache[wf_path] = loaded_wf
                 wf_data = workflow_cache[wf_path]
+                if wf_data is not None and uses_story_json:
+                    wf_data, due_err = _due_workflow(page, wf_data, root=root, base_ref=base_ref, now=ref_now)
+                    if due_err is not None:
+                        faults.append(due_err)
 
         if rec is not None:
             faults.extend(_check_answers(page, rec, root, page_content, dist=None if no_dist else resolved_dist))
@@ -4613,7 +4699,8 @@ def check_all(
                     )
             faults.extend(
                 validate_step_order(
-                    wf_data, step_ts, page=page, needs_owner=needs_owner, root=root
+                    wf_data, step_ts, page=page, needs_owner=needs_owner, root=root,
+                    text_repaired=isinstance(rec, dict) and _changed_after_reading(rec),
                 )
             )
 
