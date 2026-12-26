@@ -24,7 +24,13 @@ function install(labels: Labels, importModule: (url: string) => Promise<unknown>
   function show(target: Element, waiting = false) {
     if (!target.isConnected) return finish(target);
     failed.add(target);
-    if (notice) return;
+    if (notice) {
+      // A late rejection upgrades the existing loading message only once.
+      const status = notice.querySelector('[role=status]')!;
+      const message = labels[notice.lang === 'uk' ? 'uk' : 'en'].message;
+      if (!waiting && status.textContent !== message) status.textContent = message;
+      return;
+    }
     const root = document.documentElement;
     const lang = target.closest('[lang]')?.getAttribute('lang') ?? root.lang;
     let uk = lang === 'uk' || (root.dataset.chromeLocale === 'uk' && !root.hasAttribute('data-trail-post'));
@@ -54,7 +60,9 @@ function install(labels: Labels, importModule: (url: string) => Promise<unknown>
     document.body.append(notice);
     // Give assistive technology a chance to register the empty live region.
     setTimeout(() => {
-      if (status.isConnected) status.textContent = waiting ? labels[locale].loading : labels[locale].message;
+      if (status.isConnected && !status.textContent) {
+        status.textContent = waiting ? labels[locale].loading : labels[locale].message;
+      }
     }, 0);
   }
 

@@ -120,6 +120,24 @@ test('offline retries must preserve an attempt for the next reconnect', async ()
   expect(win.document.querySelector('[role=status]')).toBeNull();
 });
 
+test('a late rejection must replace the loading message without a second live region', async () => {
+  const add = await render();
+  const island = add();
+  const online = vi.spyOn(win.navigator, 'onLine', 'get').mockReturnValue(false);
+  const result = island.importWithRetry('/_astro/Quiz.js').catch(() => {
+    island.dispatchEvent(new win.Event('astro:hydration-error', { bubbles: true }));
+  });
+  await vi.runAllTimersAsync();
+  const status = win.document.querySelector('[role=status]')!;
+  expect(status.textContent).toBe(CHROME_STRINGS.en['practice.loading']);
+  online.mockReturnValue(true);
+  win.dispatchEvent(new win.Event('online'));
+  await vi.runAllTimersAsync();
+  await result;
+  expect(win.document.querySelectorAll('[role=status]')).toHaveLength(1);
+  expect(status.textContent).toBe('Couldn’t load.');
+});
+
 test('a removed exercise must not restart alongside a surviving failure or duplicate the practice fallback', async () => {
   const add = await render();
   const removed = add();
