@@ -1478,7 +1478,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/instrumental-adjectives-pronouns/module.md",
-      "sha256": "15a76bb1a79fd1e5182984d8250dfb957f9478d83787a63bbe7446986b12bd40"
+      "sha256": "4fc961ad603b113a7fde54461fe5d8efd039ec0782429e2d29372d084882a04f"
     },
     {
       "path": "curriculum/l2-uk-en/a2/instrumental-adjectives-pronouns/resources.yaml",
@@ -1618,7 +1618,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/metalanguage-syntax-cases/activities.yaml",
-      "sha256": "59b59dfba0a772486503ebffc513382270e313f19616adb3c0f7c9ee81f52ae2"
+      "sha256": "46ae5f76485253166cddb1745e40e7e06156f903f44ae4b6885ce54a92269cde"
     },
     {
       "path": "curriculum/l2-uk-en/a2/metalanguage-syntax-cases/module.md",
@@ -13450,7 +13450,7 @@
     },
     {
       "path": "site/src/content/docs/a2/instrumental-adjectives-pronouns.mdx",
-      "sha256": "bbe1e7decb38a60f7859a1088f94190e7bc2dbf2dd1091aeb705ba396d5e491f"
+      "sha256": "387a45874a40e06a8db2706ac0894012bbac6ac091b5cebbadb1ec88b1e7a64a"
     },
     {
       "path": "site/src/content/docs/a2/instrumental-means.mdx",
@@ -13486,7 +13486,7 @@
     },
     {
       "path": "site/src/content/docs/a2/metalanguage-syntax-cases.mdx",
-      "sha256": "8a1e0e310942e14140e7b9ca58dbe429e00ebe61e37bcd696348e21df8ee9095"
+      "sha256": "663903fe4dabcca1a513382c5fa06ce0ded35a669967f3de4ccc4444b0d607e8"
     },
     {
       "path": "site/src/content/docs/a2/metalanguage-verbs-and-time.mdx",

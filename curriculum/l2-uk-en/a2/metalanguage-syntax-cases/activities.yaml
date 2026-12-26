@@ -160,122 +160,43 @@ inline:
           - "Якщо буде час, ми повторимо правило."
           - "Вона сказала, що брат прийде завтра."
 workbook:
-  - type: select
+  - type: mark-the-words
     title: Знайдіть граматичні основи
     instruction: Позначте всі слова, які утворюють граматичну основу кожної частини речення.
-    items:
-      - question: "Марта читала книжку, а Андрій писав лист."
-        options:
-          - text: "Марта"
-            correct: true
-          - text: "читала"
-            correct: true
-          - text: "книжку"
-            correct: false
-          - text: "а"
-            correct: false
-          - text: "Андрій"
-            correct: true
-          - text: "писав"
-            correct: true
-          - text: "лист"
-            correct: false
-        explanation: "Дві основи — «Марта читала» й «Андрій писав»."
-      - question: "Учитель пояснював правило, і студенти слухали уважно."
-        options:
-          - text: "Учитель"
-            correct: true
-          - text: "пояснював"
-            correct: true
-          - text: "правило"
-            correct: false
-          - text: "і"
-            correct: false
-          - text: "студенти"
-            correct: true
-          - text: "слухали"
-            correct: true
-          - text: "уважно"
-            correct: false
-        explanation: "Хто пояснював? Учитель. Хто слухав? Студенти."
-      - question: "Брат допомагає сестрі."
-        options:
-          - text: "Брат"
-            correct: true
-          - text: "допомагає"
-            correct: true
-          - text: "сестрі"
-            correct: false
-        explanation: "Брат — підмет, допомагає — присудок. Сестрі — додаток."
-      - question: "На столі лежить зошит."
-        options:
-          - text: "На"
-            correct: false
-          - text: "столі"
-            correct: false
-          - text: "лежить"
-            correct: true
-          - text: "зошит"
-            correct: true
-        explanation: "Що лежить? Зошит. Підмет може стояти після присудка."
-      - question: "Нова сусідка привіталася зі мною."
-        options:
-          - text: "Нова"
-            correct: false
-          - text: "сусідка"
-            correct: true
-          - text: "привіталася"
-            correct: true
-          - text: "зі"
-            correct: false
-          - text: "мною"
-            correct: false
-        explanation: "Сусідка — підмет, привіталася — присудок. Нова — означення."
-      - question: "Діти співали й танцювали в саду."
-        options:
-          - text: "Діти"
-            correct: true
-          - text: "співали"
-            correct: true
-          - text: "й"
-            correct: false
-          - text: "танцювали"
-            correct: true
-          - text: "в"
-            correct: false
-          - text: "саду"
-            correct: false
-        explanation: "Підмет — «діти». Присудки — «співали», «танцювали». Сполучник «й» не є членом речення."
-      - question: "Олена відчинила вікно, бо вийшло сонце."
-        options:
-          - text: "Олена"
-            correct: true
-          - text: "відчинила"
-            correct: true
-          - text: "вікно"
-            correct: false
-          - text: "бо"
-            correct: false
-          - text: "вийшло"
-            correct: true
-          - text: "сонце"
-            correct: true
-        explanation: "Перша основа — «Олена відчинила», друга — «вийшло сонце»."
-      - question: "Коли надворі стемніло, Марія ввімкнула світло."
-        options:
-          - text: "Коли"
-            correct: false
-          - text: "надворі"
-            correct: false
-          - text: "стемніло"
-            correct: true
-          - text: "Марія"
-            correct: true
-          - text: "ввімкнула"
-            correct: true
-          - text: "світло"
-            correct: false
-        explanation: "Перша частина безособова. У ній один головний член — «стемніло». Друга основа — «Марія ввімкнула»."
+    text: >-
+      Марта читала книжку, а Андрій писав лист.
+      Учитель пояснював правило, і студенти слухали уважно.
+      Брат допомагає сестрі.
+      На столі лежить зошит.
+      Нова сусідка привіталася зі мною.
+      Діти співали й танцювали в саду.
+      Олена відчинила вікно, бо вийшло сонце.
+      Коли надворі стемніло, Марія ввімкнула світло.
+    targets:
+      - Марта
+      - читала
+      - Андрій
+      - писав
+      - Учитель
+      - пояснював
+      - студенти
+      - слухали
+      - Брат
+      - допомагає
+      - лежить
+      - зошит
+      - сусідка
+      - привіталася
+      - Діти
+      - співали
+      - танцювали
+      - Олена
+      - відчинила
+      - вийшло
+      - сонце
+      - стемніло
+      - Марія
+      - ввімкнула
   - type: error-correction
     title: Де потрібна кома?
     instruction: Знайдіть два сусідні слова, між якими бракує коми. Натисніть одне з них і виберіть виправлення.
