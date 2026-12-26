@@ -5186,7 +5186,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_own.add_argument(
         "--recorded-at",
         default=dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        help="ISO-8601 UTC timestamp YYYY-MM-DDTHH:MM:SSZ (default: now UTC)",
+        help="Time of the approval comment, YYYY-MM-DDTHH:MM:SSZ in UTC (default: now, which the check refuses for a comment)",
     )
     p_own.add_argument("--source", required=True, help="URL or #NNN link to the owner's explicit approval")
     p_own.add_argument("--note", default=None, help="Optional short note")

@@ -165,6 +165,9 @@ line when approved. If you repair a MUST after the Ukrainian check, that verdict
 The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.
 Use exact catalogue IDs. The reviewer must be active for Ukrainian review and from a different family than
 both writer and editor. Each required step must be later than its prerequisites, even within the same minute.
+Only the proofs of one text need no order among themselves: sound, readings, Ukrainian check, final review and owner
+reading. A check that you repeat on an unchanged text leaves the others valid. After a repair of the text, or when a recording is
+replaced, the order counts again.
 
 For A1 recordings, run `.venv/bin/python -m scripts.a1_course.check N --receipts` on the main server.
 The reviewer checks the run against the receipt and adds a line `Sound run: <run_id> <sound_sha256>` to the
@@ -200,14 +203,16 @@ The coordinator does this, or you when your order says so.
    comes from a model family that has no commit on the branch.
 3. **Owner reading of an A1 lesson.** It is needed for the lessons in `owner_read.applies_to` of `a1.json`, and when the
    teacher record holds a question for the owner or a doubt about the plan. Only the owner approves. After the
-   final review, the owner can copy this sentence and fill in the page and its current fingerprint.
+   final review, the owner can copy this sentence and fill in the page and its current fingerprint. An approval that names the
+   current fingerprint stays valid when a check of the same text is repeated.
 
    `Approved <page> <fingerprint>. OK to publish.`
 
    Keep any explanation in a separate comment. Record the link to the approval.
 
    ```bash
-   .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <link or #number>
+   .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner \
+     --recorded-at <time of the comment, UTC> --source <link to the comment>
    ```
 
 4. **Prove that nothing is open.** Give each ticket its own keyword in the PR body, such as `Refs #9` and
