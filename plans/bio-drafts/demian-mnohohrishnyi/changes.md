@@ -68,3 +68,14 @@ Forms and stress were checked in ULIF and VESUM, meanings in ULIF, SUM-20 and, f
 - Most scenes rest on one essay, Volodymyr Borysenko's of 1994, which gives no archive references. Where another source tells it differently, the page says so.
 - That Rakushka wrote the Eyewitness Chronicle is a hypothesis. The story says so twice.
 - Nobody knows where exactly near Korop the family lived. The first map stop there is marked as approximate.
+
+## Corrections after the second edition
+
+The tables in `additions.md` preserve the second edition at 1118acc138db. The current text is in `draft.md` and the page. The two independent comparisons and the reasons for retaining readings from the scans are in the page’s source record.
+
+- The July 1670 grant to Domontovych preceded the beating. The date of the council in Hadiach and the capture of Chernihiv no longer imply that dates drawn from different calendars can be compared without conversion.
+- The embassy asked to keep Kyiv. The warning about the other towns came from the hetman himself in a conversation with Ushakov. The conditions of the letter to Baranovych now include pardon.
+- The removal clause concerned an accusation of treason. The conspirators alleged both a payment and a military deployment. The exercise distinguishes what the witnesses alleged from the historians’ interpretations.
+- The two versions of the anathema are attributed separately. The passage with a misprint in the online translation now uses a shorter, continuous quotation. The passage on Sava gives both historians’ accounts without silently moving a date by a year.
+- The chronicler followed the hetman into exile. The early death belongs to the History of the Rus’ alone. The opening and ending now say what the surviving copy of the order can tell us about the musicians.
+- The first teacher’s prose report is preserved in `teacher-first.md`. Its nine findings also cover the glossary and the conjunctions and prepositions in the narrative. It predates the structured reading record.
