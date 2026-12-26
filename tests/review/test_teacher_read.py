@@ -680,6 +680,103 @@ def test_waiting_list_is_strictly_shrink_only_against_git_base(tmp_path: Path) -
     assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 2)
 
 
+FROZEN_MARK = """<MarkTheWords client:only='react' isUkrainian={false}>
+  <MarkTheWordsActivity instruction="Позначте дієслово." text="Я довго писав звіт." correctWords={JSON.parse(`["писав"]`)} />
+</MarkTheWords>"""
+REPAIRED_MARK = (
+    "<MarkTheWords client:only='react' isUkrainian={true} "
+    'instruction="Позначте дієслово." text="Я довго писав звіт." answers={JSON.parse(`["писав"]`)} />'
+)
+MARK_WORDS = {"instruction": "Позначте дієслово.", "text": "Я довго писав звіт.", "answers": ["писав"]}
+ORDER = """<Unjumble client:only='react' items={JSON.parse(`[{"jumbled": "вдома / Я", "answer": "Я вдома."}]`)} />"""
+ORDER_WORDS = {"items": [{"jumbled": "вдома / Я", "answer": "Я вдома."}]}
+
+
+def _astro_prop(value: object) -> list[object]:
+    if isinstance(value, list):
+        return [1, [_astro_prop(item) for item in value]]
+    return [0, {k: _astro_prop(v) for k, v in value.items()} if isinstance(value, dict) else value]
+
+
+def _write_exercise_page(root: Path, exercises: list[tuple[str, dict[str, object]]], source: str, prose: str = "Прочитайте текст.") -> str:
+    """Write the page source and the page Astro builds from it. Return its fingerprint."""
+    mdx = root / "site/src/content/docs/b1/verbs.mdx"
+    mdx.parent.mkdir(parents=True, exist_ok=True)
+    mdx.write_text(f"---\ntitle: Дієслова\n---\n{source}\n\n{prose}\n", encoding="utf-8")
+    islands = "".join(
+        f"<astro-island props='{json.dumps({k: _astro_prop(v) for k, v in props.items()}, ensure_ascii=False)}' "
+        f"opts='{json.dumps({'name': name, 'value': 'react'}, separators=(',', ':'))}'></astro-island>"
+        for name, props in exercises
+    )
+    html = root / "site/dist/b1/verbs/index.html"
+    html.parent.mkdir(parents=True, exist_ok=True)
+    html.write_text(f"<html><body><main><h1>Дієслова</h1><p>{prose}</p>{islands}</main></body></html>", encoding="utf-8")
+    return tr.extract_page_content("b1/verbs", root=root, dist=root / "site/dist").fingerprint
+
+
+def _exercise_repair_faults(root: Path, fault: str | None = None) -> tuple[list[str], list[str]]:
+    """Repair both exercises of a pre-check page, with one fault. Return the faults without and with the built page."""
+    _init_git_repo(root)
+    lesson = root / "curriculum/l2-uk-en/b1/verbs"
+    lesson.mkdir(parents=True)
+    (lesson / "module.md").write_text("Прочитайте текст.\n", encoding="utf-8")
+    if fault != "no-source-on-base":
+        (lesson / "activities.yaml").write_text("answers: [писав]\n", encoding="utf-8")
+    frozen_import = "import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';\n"
+    old = _write_exercise_page(
+        root, [("Unjumble", ORDER_WORDS), ("MarkTheWords", {"isUkrainian": False})], frozen_import + ORDER + "\n\n" + FROZEN_MARK
+    )
+    waiting = tr.waiting_path(root)
+    waiting.parent.mkdir(parents=True)
+    waiting.write_text(json.dumps({} if fault == "not-listed" else {"b1/verbs": old}), encoding="utf-8")
+    _git(root, "add", "curriculum", "plans", "site/src")
+    _git(root, "commit", "-m", "base")
+
+    if fault == "activities":
+        (lesson / "activities.yaml").write_text("answers: [довго]\n", encoding="utf-8")
+    if fault == "lesson-text":
+        (lesson / "module.md").write_text("Прочитайте цей текст.\n", encoding="utf-8")
+    mark, words = REPAIRED_MARK, dict(MARK_WORDS)
+    if fault == "answer":
+        mark, words["answers"] = mark.replace('`["писав"]`', '`["довго"]`'), ["довго"]
+    new = _write_exercise_page(
+        root,
+        [("Unjumble", ORDER_WORDS | {"isUkrainian": True}), ("MarkTheWords", {"isUkrainian": True} | words)],
+        ORDER.replace(" />", " isUkrainian={true} />") + "\n\n" + mark,
+        "Прочитайте довгий текст." if fault == "word-outside" else "Прочитайте текст.",
+    )
+    if fault == "built-page-only":
+        html = root / "site/dist/b1/verbs/index.html"
+        html.write_text(html.read_text(encoding="utf-8").replace("Прочитайте", "Перепишіть"), encoding="utf-8")
+        new = tr.extract_page_content("b1/verbs", root=root, dist=root / "site/dist").fingerprint
+    if fault == "typed-by-hand":
+        new = "sha256-v2-b64:" + "A" * 43
+    waiting.write_text(json.dumps({"b1/verbs": new}), encoding="utf-8")
+    return (
+        tr.check_all(root=root, no_dist=True, base_ref="main")[0],
+        tr.check_all(root=root, dist=root / "site/dist", base_ref="main")[0],
+    )
+
+
+def test_repaired_exercise_moves_its_fingerprint_without_a_new_reading(tmp_path: Path) -> None:
+    """Defect class: a dead exercise stays dead because its repair moves the fingerprint though no word changed."""
+    assert _exercise_repair_faults(tmp_path) == ([], [])
+
+
+@pytest.mark.parametrize("fault", ["answer", "word-outside", "activities", "lesson-text", "no-source-on-base", "not-listed"])
+def test_exercise_repair_that_changes_words_or_sources_needs_a_reading(tmp_path: Path, fault: str) -> None:
+    """Defect class: changed words, a changed source or an unlisted page pass as the repair of an exercise."""
+    without_page, with_page = _exercise_repair_faults(tmp_path, fault)
+    assert any("before-check.json" in f and "b1/verbs" in f for f in without_page)
+    assert any("before-check.json" in f and "b1/verbs" in f for f in with_page)
+
+
+@pytest.mark.parametrize("fault", ["built-page-only", "typed-by-hand"])
+def test_exercise_repair_must_match_the_built_page(tmp_path: Path, fault: str) -> None:
+    """Defect class: a template changes other words of the page, or the new fingerprint is not that of the page."""
+    assert any("b1/verbs" in f for f in _exercise_repair_faults(tmp_path, fault)[1])
+
+
 def test_sound_redo_cannot_drop_teacher_invalidation(tmp_path: Path) -> None:
     _real_a1_lesson(tmp_path)
     path = tr.workflow_path_for_page("a1/lesson-01", tmp_path)
