@@ -456,7 +456,7 @@ def test_a1_workflow_cannot_omit_an_agreed_step_or_its_prerequisite() -> None:
     steps = json.loads(tr.workflow_path_for_page("a1/lesson-01").read_text())["steps"]
     assert [s["id"] for s in steps] == [
         "sources", "plan", "write", "edit", "auto_checks", "sound", "teacher_read", "ukrainian_check",
-        "teacher_repairs", "teacher_reread", "final_read", "owner_read", "publish", "live_check",
+        "teacher_repairs", "teacher_reread", "final_read", "owner_read", "publish", "version", "live_check",
     ]
     for previous, step in pairwise(steps):
         assert previous["id"] in step["needs"]
