@@ -103,6 +103,7 @@ A second teacher reading saw the repaired page. Not taken from it: “супер
 | “it’s the middle vowel” | “it’s the second vowel” | It could be taken for a term of phonetics. |
 | “Once you’ve exchanged names, either of you can say” | “When someone has told you their name, you can say” | It now agrees with exercise 15. |
 | Exercise 3, п: Приві́т! | суп | The exercise is about the small letter. |
+| Exercise 15: “You greet a close friend at the door.” | “It’s evening. You greet a close friend at the door.” | By day До́брий день! is right for a friend too, so the question had two answers. Sol found it in the Ukrainian check. |
 | Exercise 19, Приві́т! as a reply to Як вас зва́ти? | The feedback now says that the question asks for a name | It did not say why the answer is wrong. |
 
 On a screen of 320 px words such as молоко́ and “restaurant” were broken in the middle, and the kind of exercise 12 lay over its number. Both are repaired in the design of the lesson page. Italics there now have a serif font, because the sans-serif of the text only leans the letters.
