@@ -96,12 +96,12 @@ export const recordings = {
   kyiv: tohaomg('Ки́їв', 'Kyiv', 'Київ.wav'),
   'you-dobryi-den': svitlana('До́брий день!', 'Hello! (your line)', 'добрий_день.ogg'),
   'you-duzhe-pryiemno': svitlana('Ду́же приє́мно!', 'Nice to meet you! (your line)', 'дуже_приємно.ogg'),
-  'vowel-a': halia('а', 'the vowel highlighted in Andrii', 'а.ogg'),
-  'vowel-u': halia('у', 'the vowel highlighted in Ukraine', 'у.ogg'),
-  'vowel-i': halia('і', 'the vowel highlighted in Ivan', 'і.ogg'),
-  'vowel-o': tohaomg('о', 'the vowel highlighted in Olha', 'О.wav'),
-  'vowel-e': tohaomg('е', 'the vowel highlighted in Olena', 'Е.wav'),
-  'vowel-y': andriana('и', 'the vowel highlighted in Iryna', 'и.wav'),
+  'vowel-a': halia('а', 'the vowel А', 'а.ogg'),
+  'vowel-u': halia('у', 'the vowel У', 'у.ogg'),
+  'vowel-i': halia('і', 'the vowel І', 'і.ogg'),
+  'vowel-o': tohaomg('о', 'the vowel О', 'О.wav'),
+  'vowel-e': tohaomg('е', 'the vowel Е', 'Е.wav'),
+  'vowel-y': andriana('и', 'the vowel И', 'и.wav'),
 } satisfies Record<string, Recording>;
 export type Key = keyof typeof recordings;
 

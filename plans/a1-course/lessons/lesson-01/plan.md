@@ -138,6 +138,6 @@ Consonants have no recording of their own: the free ones add a vowel, which woul
 
 ## Open
 
-- On 26 December 2026 the sound check heard all 71 files: 66 good, none wrong. Five wait for a person: таксі, Київ, the vowel и, `you-dobryi-den` and `you-duzhe-pryiemno`. For the last three the check has no і of the same speaker to compare with.
+- `receipt.json` holds the result of the sound check for each file, and the name of the person who listened where the check was in doubt.
 - The videos load from YouTube's privacy address. That they play could not be proven on the build machine, because YouTube asks it to sign in.
 - The handwriting is drawn for this lesson. A teacher should look at the letters named under “Handwriting”.
