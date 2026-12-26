@@ -237,3 +237,60 @@ def test_active_holding_or_profile_inclusion_of_learner_textbook_is_flagged(tmp_
     assert report["clean"] is False
     assert report["violations_count"] == 1
     assert report["violations"][0]["matches"][0]["match_kind"] == "active_holding_reference"
+
+
+def test_missing_data_dir_or_missing_named_dataset_fails_with_exit_2(tmp_path: Path) -> None:
+    """Defect class: missing data dir or manifest-named dataset missing on disk yields CLEAN exit 0 (F1)."""
+    repo = _scaffold_repo(tmp_path)
+    db = _make_sources_db(
+        tmp_path / "sources.db",
+        rows=[("owned-oho_c1", "owned-oho-a1-workbook", "", "owned_reference")],
+    )
+    manifest = repo / "registry" / "projects" / "open_model_data" / "dataset" / "manifest.json"
+    manifest.write_text(
+        json.dumps({"outputs": {"records": "data/projects/open_model_data/dataset/missing.jsonl"}}),
+        encoding="utf-8",
+    )
+    assert audit.main(["--sources-db", str(db), "--repo-root", str(repo)]) == 2
+
+    # Also fail closed when data/projects/open_model_data itself is absent.
+    (repo / "data" / "projects" / "open_model_data" / "dataset").rmdir()
+    (repo / "data" / "projects" / "open_model_data").rmdir()
+    assert audit.main(["--sources-db", str(db), "--repo-root", str(repo)]) == 2
+
+
+def test_malformed_manifest_jsonl_or_owned_rights_fails_with_exit_2(tmp_path: Path) -> None:
+    """Defect class: truncated manifest, malformed JSONL row, or malformed owned-rights.yaml yields CLEAN or traceback (F1/F3)."""
+    repo = _scaffold_repo(tmp_path)
+    db = _make_sources_db(
+        tmp_path / "sources.db",
+        rows=[("owned-oho_c1", "owned-oho-a1-workbook", "", "owned_reference")],
+    )
+    manifest = repo / "registry" / "projects" / "open_model_data" / "dataset" / "broken.json"
+    manifest.write_text('{"outputs": ', encoding="utf-8")
+    assert audit.main(["--sources-db", str(db), "--repo-root", str(repo)]) == 2
+    manifest.unlink()
+
+    bad_jsonl = repo / "data" / "projects" / "open_model_data" / "dataset" / "bad.jsonl"
+    bad_jsonl.write_text('{"source_file": "5-klas"\n', encoding="utf-8")
+    assert audit.main(["--sources-db", str(db), "--repo-root", str(repo)]) == 2
+    bad_jsonl.unlink()
+
+    (repo / "registry" / "sources" / "owned-rights.yaml").write_text("sources: [\n", encoding="utf-8")
+    assert audit.main(["--sources-db", str(db), "--repo-root", str(repo)]) == 2
+
+
+def test_export_subdir_leak_is_detected_with_exit_1(tmp_path: Path) -> None:
+    """Defect class: fixed subdir allowlist skips export/ or new dataset subdirs and reports CLEAN (F2)."""
+    repo = _scaffold_repo(tmp_path)
+    db = _make_sources_db(
+        tmp_path / "sources.db",
+        rows=[("owned-oho_c1", "owned-oho-a1-workbook", "", "owned_reference")],
+    )
+    export_dir = repo / "data" / "projects" / "open_model_data" / "export" / "uldr_v06"
+    export_dir.mkdir(parents=True)
+    (export_dir / "leaked.jsonl").write_text(
+        json.dumps({"source_file": "owned-oho-a1-workbook", "text": "x"}) + "\n",
+        encoding="utf-8",
+    )
+    assert audit.main(["--sources-db", str(db), "--repo-root", str(repo)]) == 1

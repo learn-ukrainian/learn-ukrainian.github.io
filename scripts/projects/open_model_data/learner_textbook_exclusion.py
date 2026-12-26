@@ -43,19 +43,21 @@ from lu_machinery.storage.topology import StoreRefusal, resolve_store
 REPO_ROOT = Path(__file__).resolve().parents[3]
 PRIVATE_PREFIXES = ("owned-", "private-", "ulp-", "anna-ohoiko-")
 
-# Subdirectories under data/projects/open_model_data containing exported dataset artifacts.
-DATASET_DATA_SUBDIRS: tuple[str, ...] = (
-    "dataset",
-    "release",
-    "components",
-    "archive",
-    "model_views",
-    "splits",
-    "canary",
-    "pilot",
-    "decolonization",
-    "language",
-    "extraction",
+# Subdirectories under data/projects/open_model_data holding non-dataset metadata/study artifacts.
+# All other subdirectories (including dataset/, release/, export/, archive/, etc.) are scanned.
+EXCLUDED_DATA_SUBDIRS: frozenset[str] = frozenset(
+    {
+        "custody",
+        "detector",
+        "evidence",
+        "inventory",
+        "profiles",
+        "provenance",
+        "reference",
+        "soviet_candidates",
+        "study",
+        "trajectories",
+    }
 )
 
 # Subdirectories under registry/projects/open_model_data containing dataset/release manifests.
@@ -148,16 +150,16 @@ def _classify_textbook(source_file: str, rights_entry: Mapping[str, Any] | None)
 
 
 def load_owned_rights(repo_root: Path) -> dict[str, dict[str, Any]]:
-    """Read ``registry/sources/owned-rights.yaml`` if present, else empty dict."""
+    """Read ``registry/sources/owned-rights.yaml`` and fail closed if missing or malformed."""
     path = repo_root / "registry" / "sources" / "owned-rights.yaml"
     if not path.is_file():
-        return {}
+        raise ValueError(f"Required owned-rights registry missing: {path}")
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
-        return {}
+        raise ValueError(f"Malformed owned-rights registry (expected mapping): {path}")
     sources = data.get("sources")
     if not isinstance(sources, dict):
-        return {}
+        raise ValueError(f"Malformed owned-rights registry (missing sources mapping): {path}")
     return {str(k): (v if isinstance(v, dict) else {}) for k, v in sources.items()}
 
 
@@ -271,10 +273,10 @@ def collect_learner_textbooks(
 
 
 def _has_tombstone(path: Path, stop_at: Path) -> bool:
-    """Return True if ``path`` or any ancestor up to ``stop_at`` has a TOMBSTONE.md."""
+    """Return True if ``path`` or any ancestor up to ``stop_at`` has a TOMBSTONE.md or QUARANTINE_NOTICE.md."""
     cur = path.parent
     while True:
-        if (cur / "TOMBSTONE.md").is_file():
+        if (cur / "TOMBSTONE.md").is_file() or (cur / "QUARANTINE_NOTICE.md").is_file():
             return True
         if cur == stop_at or cur.parent == cur:
             return False
@@ -319,8 +321,8 @@ def _scan_jsonl_for_targets(
                     hits.append({"line": lineno, "source_file": sf, "match_kind": "source_file"})
             try:
                 row = json.loads(line)
-            except json.JSONDecodeError:
-                continue
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"Malformed JSONL row at {path.name}:{lineno}: {exc}") from exc
             if isinstance(row, dict):
                 candidates = [
                     row.get("chunk_id"),
@@ -438,6 +440,23 @@ def _scan_manifest_for_targets(
     return inclusion_hits, observations
 
 
+def _is_marked_not_present_in_checkout(payload: Any, rel_path: str) -> bool:
+    """Return True if a manifest's payload_availability marks ``rel_path`` as not_present_in_checkout."""
+    if not isinstance(payload, dict):
+        return False
+    availability = payload.get("payload_availability")
+    if not isinstance(availability, dict):
+        return False
+    for entry in availability.values():
+        if (
+            isinstance(entry, dict)
+            and entry.get("logical_path") == rel_path
+            and entry.get("state") == "not_present_in_checkout"
+        ):
+            return True
+    return False
+
+
 def _resolve_repo_roots(repo_root: Path) -> tuple[Path, Path]:
     """Return ``(registry_base, data_base)`` handling sparse worktrees via git common dir."""
     reg = repo_root / "registry" / "projects" / "open_model_data"
@@ -477,15 +496,16 @@ def run_exclusion_audit(
 
     reg_dir = reg_root / "registry" / "projects" / "open_model_data"
     data_dir = data_root / "data" / "projects" / "open_model_data"
-    if not reg_dir.is_dir() and not data_dir.is_dir():
+    if not reg_dir.is_dir() or not data_dir.is_dir():
         raise ValueError(
-            "Neither registry/projects/open_model_data nor data/projects/open_model_data exists under repo root"
+            "Both registry/projects/open_model_data and data/projects/open_model_data must exist under repo root"
         )
 
     compared: list[FileComparisonRecord] = []
     excluded: list[ExcludedFileRecord] = []
     config_observations: list[dict[str, Any]] = []
-    named_data_paths: set[str] = set()
+    # Map logical data/ path -> list of (manifest_rel, tombstoned, marked_not_present_in_checkout)
+    named_data_refs: dict[str, list[tuple[str, bool, bool]]] = {}
     seen_all_rel: set[str] = set()
 
     # 1. Inspect registry/projects/open_model_data manifests
@@ -550,11 +570,14 @@ def run_exclusion_audit(
                     payload = json.loads(raw_text)
                 elif path.suffix.lower() in {".yaml", ".yml"}:
                     payload = yaml.safe_load(raw_text)
-            except (json.JSONDecodeError, yaml.YAMLError):
-                payload = None
+            except (json.JSONDecodeError, yaml.YAMLError) as exc:
+                raise ValueError(f"Unreadable or malformed manifest {rel}: {exc}") from exc
 
+            tombstoned = _has_tombstone(path, reg_dir)
             if payload is not None:
-                named_data_paths.update(_extract_named_dataset_paths(payload))
+                for named_rel in _extract_named_dataset_paths(payload):
+                    marked_absent = _is_marked_not_present_in_checkout(payload, named_rel)
+                    named_data_refs.setdefault(named_rel, []).append((rel, tombstoned, marked_absent))
 
             is_exclusion_config = top_sub in {"profiles", "sources"}
             hits, obs = _scan_manifest_for_targets(
@@ -565,7 +588,6 @@ def run_exclusion_audit(
                 is_exclusion_config=is_exclusion_config,
             )
             config_observations.extend(obs)
-            tombstoned = _has_tombstone(path, reg_dir)
             compared.append(
                 FileComparisonRecord(
                     path=rel,
@@ -587,7 +609,7 @@ def run_exclusion_audit(
             rel = path.relative_to(data_root).as_posix()
             seen_all_rel.add(rel)
             top_sub = path.relative_to(data_dir).parts[0] if path.relative_to(data_dir).parts else ""
-            if top_sub not in DATASET_DATA_SUBDIRS:
+            if top_sub in EXCLUDED_DATA_SUBDIRS:
                 excluded.append(
                     ExcludedFileRecord(
                         path=rel,
@@ -639,7 +661,8 @@ def run_exclusion_audit(
 
     # 3. Account for any manifest-named data files not already scanned (resolving
     #    logical ``data/projects/open_model_data/`` paths to ``registry/`` too).
-    for rel in sorted(named_data_paths):
+    missing_named_paths: list[str] = []
+    for rel in sorted(named_data_refs):
         mapped_reg = "registry/" + rel.removeprefix("data/")
         if rel in seen_all_rel or mapped_reg in seen_all_rel:
             continue
@@ -648,14 +671,34 @@ def run_exclusion_audit(
         if candidate_data.is_dir() or candidate_reg.is_dir():
             continue
         if not candidate_data.is_file() and not candidate_reg.is_file():
-            excluded.append(
-                ExcludedFileRecord(
-                    path=rel,
-                    reason="named_in_manifest_but_not_present_on_disk",
-                    bytes=0,
-                    sha256="",
+            refs = named_data_refs[rel]
+            if all(tomb for _, tomb, _ in refs):
+                excluded.append(
+                    ExcludedFileRecord(
+                        path=rel,
+                        reason="tombstoned_manifest_path_not_on_disk",
+                        bytes=0,
+                        sha256="",
+                    )
                 )
-            )
+            elif all(tomb or marked_absent for _, tomb, marked_absent in refs):
+                excluded.append(
+                    ExcludedFileRecord(
+                        path=rel,
+                        reason="marked_not_present_in_checkout",
+                        bytes=0,
+                        sha256="",
+                    )
+                )
+            else:
+                missing_named_paths.append(rel)
+
+    if missing_named_paths:
+        raise ValueError(
+            "Manifest-named dataset path(s) missing on disk: " + ", ".join(missing_named_paths)
+        )
+    if not compared:
+        raise ValueError("No manifest or dataset files found to compare")
 
     violations = [
         {"path": rec.path, "kind": rec.kind, "tombstoned": rec.tombstoned, "matches": list(rec.matches)}
@@ -760,7 +803,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     try:
         report = run_exclusion_audit(sources_db=sources_db, repo_root=args.repo_root.resolve())
-    except (OSError, ValueError, sqlite3.Error) as exc:
+    except (OSError, ValueError, sqlite3.Error, yaml.YAMLError) as exc:
         print(f"ERROR: audit failed: {exc}", file=sys.stderr)
         return 2
 
