@@ -4258,7 +4258,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/numeral-declension-time-dates/activities.yaml",
-      "sha256": "698d7fd0127306784c31e69f059110ecd0e81c5a277da4178ef3d7d0259e143b"
+      "sha256": "e88dfcfee80a099698b32967acc2ee9c4b5813fcc6545e77346c7de2bb149fc2"
     },
     {
       "path": "curriculum/l2-uk-en/b2/numeral-declension-time-dates/module.md",
@@ -14154,7 +14154,7 @@
     },
     {
       "path": "site/src/content/docs/b2/numeral-declension-time-dates.mdx",
-      "sha256": "49175f0fd237d501d1f935ec273058ea4df5504c5ef1bc858357a4bb3985df99"
+      "sha256": "5b25ff9e72556c21071240cbed82970b4848fd91c69a791dc3e2d9d743a07ec3"
     },
     {
       "path": "site/src/content/docs/b2/parenthetical-expressions.mdx",
