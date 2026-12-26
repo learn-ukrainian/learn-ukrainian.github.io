@@ -68,3 +68,18 @@ Forms and stress were checked in ULIF and VESUM, meanings in SUM-20 and, for the
 - The engraver Lerch's portrait has no exact date; the page says only «XVII століття».
 - Khlynov is certain as his seat only from 1682. The stop is marked as approximate.
 - Most of the story rests on one book, Smolii and Stepankov's portrait of 2011. Where the chronicles or another historian disagree with it, the page says so.
+
+## Teacher reading, 25 December 2026
+
+The numbers follow the reading. Pack numbers refer to the numbered evidence in [sources.md](../petro-doroshenko-sources/sources.md). Dictionary entries from СУМ-20 use the slovnyk.me mirror.
+
+| MUST | Verdict | Evidence | Page change |
+| --- | --- | --- | --- |
+| 1 | true | Smolii and Stepankov pp. 453, 566–567 contrast toil with a threat of captivity. СУМ-20 каторга 2–3 supplies both senses. | Gloss the galley and figurative hardship. |
+| 2 | true | Pack 99 and Smolii and Stepankov p. 409 identify the garrison surrendering on 27 August. | Name Kamianets in 51. |
+| 3 | true | Pack 84 and p. 246 give the academy’s three languages. СУМ-20 руський 2 supports the historical Ukrainian sense. | Explain the term in 45, outside the quotation in the note. |
+| 4 | taste | Антоненко-Давидович, «Як ми говоримо», p. 118 recommends за for a reign. This supports an idiom choice without establishing foreign origin. | Use за with the genitive in the register exercise. |
+| 5 | taste | ULIF закувати and заковувати distinguish a completed act from repeated use. ВТС кайдани 1 describes general use. | Use the habitual form in the definition. |
+| 6 | true | Pack 167–169. Smolii and Stepankov p. 614 place the second appointment in 1682 and cite the 1684 transfer. The Encyclopedia dates Viatka differently. | Attribute 85 and the map to the first account and keep the dispute visible. |
+| 7 | true | Pack 171 and the place list, Bushyn and Hurzhii p. 120, identify the two names of the village. | Connect the names in the caption and visit note. |
+| 8 | true | Pack 57, 78 and notes 44, 61, 64, 84 concern the tsar’s service and prisoners. The issue is consistency across the same offices. | Align period narration and Hultz’s label, retaining quotations and the modern location. |
