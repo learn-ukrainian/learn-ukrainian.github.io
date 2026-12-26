@@ -90,12 +90,20 @@ A second teacher reading saw the repaired page. Not taken from it: “супер
 | Before | After | Why |
 | --- | --- | --- |
 | “The tracing and copying can wait for another day. Nothing later in this lesson needs them.” | – | Decided on 25 December: handwriting belongs to the course from the first lesson on. |
-| – | “These shapes aren’t only for writing by hand. In books, words in italics use most of them too: *т*, *и*, *п*, *г*. The italic *д* usually has its tail at the top.” | It says why the shapes matter to somebody who will never write by hand. Astra asked to show the letters in italics (26 December 2026), as the course guide does. The italic д has another shape than the handwritten one above it, so the text says so. |
+| – | “These shapes aren’t only for writing by hand. In books, words in italics use most of them too: *т*, *и*, *п*, *г*. The italic *д* can have its tail at the bottom, as in handwriting, or at the top.” | It says why the shapes matter to somebody who will never write by hand. Astra asked to show the letters in italics (26 December 2026), as the course guide does. The shape of the italic д depends on the font, so the text names both. |
 | зоопа́рк, “zoo”, on the card of З | зе́бра, “zebra”, read by Anna Ohoiko | In the recording of зоопарк one of the two о is hard to hear. |
 | The vowel е read by Andriana | The vowel е read by Tohaomg | The first recording ends in a breath that sounds like another letter. |
-| “The same word is used to several people.” | “To several people you also say **вас**.” | “The same word” stood right after До́брий день! and could be taken for it. |
+| “Here **вас** is the polite “you” to one person … The same word is used to several people.” | “In this question **вас** means “you”, said politely to one person, or to several people. It isn’t the only Ukrainian word for “you” …” | “The same word” could be taken for До́брий день!. And **вас** is a form of **ви**: a learner must not say it in every sentence. |
 | One line with three speakers and a technician for 26 words | Each speaker with the words they read, each with a link. Anna Ohoiko’s words stand with the page they come from | Nobody could tell who says which word. |
 | – | “Every voice in this lesson belongs to a real person. None is made by a computer. The recordings were trimmed for the lesson.” | The first two are asked for by learners. The last is a duty of the licences. |
+| Exercise 12: вода́ and молоко́ to put together from letters | метро́ and теа́тр | Д and Л are taught later. The plan allows such letters only inside a whole word. Both new words also practise Е. |
+| Exercise 18: “Tap each word, then choose its group.” | “Tap each word to hear it, then choose its group.” | Each word sounds when it is tapped. The instruction did not say so. |
+| “the stroke goes above the stressed vowel” | “the stress mark goes above the stressed vowel … Words with one syllable don’t need it.” | A stroke is a movement of the pen in part 2. And nothing said why кіт has no mark. |
+| “In print, **і** has a dot” | “In upright print, **і** has a dot” | Italics are print too. |
+| “it’s the middle vowel” | “it’s the second vowel” | It could be taken for a term of phonetics. |
+| “Once you’ve exchanged names, either of you can say” | “When someone has told you their name, you can say” | It now agrees with exercise 15. |
+| Exercise 3, п: Приві́т! | суп | The exercise is about the small letter. |
+| Exercise 19, Приві́т! as a reply to Як вас зва́ти? | The feedback now says that the question asks for a name | It did not say why the answer is wrong. |
 
 On a screen of 320 px words such as молоко́ and “restaurant” were broken in the middle, and the kind of exercise 12 lay over its number. Both are repaired in the design of the lesson page. Italics there now have a serif font, because the sans-serif of the text only leans the letters.
 

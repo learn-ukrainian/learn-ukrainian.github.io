@@ -197,7 +197,7 @@ export const exercises = {
   handLetters: ([
     ['т', ['м', 'п'], 'tato', 'A letter with two rounded arches', 'The two arches belong to т.', ['Handwritten м has two sharp peaks.', 'Handwritten п has just one arch.']],
     ['и', ['у', 'н'], 'syn', 'A letter open at the top and rounded below', 'The curve of и rests on the line.', ['The loop of у dips below the line.', 'A bar joins the two sides of н.']],
-    ['п', ['л', 'н'], 'pryvit', 'A letter with one rounded arch', 'The single arch belongs to п.', ['Handwritten л has a pointed top.', 'A bar joins the two sides of н.']],
+    ['п', ['л', 'н'], 'sup', 'A letter with one rounded arch', 'The single arch belongs to п.', ['Handwritten л has a pointed top.', 'A bar joins the two sides of н.']],
     ['д', ['у', 'б'], 'de', 'An oval with a loop below the line', 'The oval and loop belong to д.', ['Handwritten у is open at the top.', 'The tail of б goes upwards.']],
     ['г', ['з', 'ч'], 'hotel', 'A small wave resting on the line', 'The short wave is г.', ['The loop of з goes below the line.', 'Handwritten ч has a straight back.']],
   ] as [string, string[], Key, string, string, string[]][]).map(([answer, distractors, key, alt, why, whyNot]) => ({
@@ -225,7 +225,7 @@ export const exercises = {
     word: recordings[key].uk, translation: recordings[key].en, correct, sound: sound(key),
   })),
   strong: said('mama', 'voda', 'apteka', 'tato', 'restoran', 'moloko'),
-  build: ([['т і к', 'kit'], ['р с и', 'syr'], ['в а к а', 'kava'], ['д о а в', 'voda'], ['о к м о л о', 'moloko']] as [string, Key][])
+  build: ([['т і к', 'kit'], ['р с и', 'syr'], ['в а к а', 'kava'], ['р о м е т', 'metro'], ['т р а е т', 'teatr']] as [string, Key][])
     .map(([scrambled, key]) => ({ scrambled, answer: recordings[key].uk, explanation: recordings[key].en, sound: sound(key) })),
   type: ([['ні', 'ni'], ['тато', 'tato'], ['син', 'syn'], ['кіт', 'kit'], ['кава', 'kava'], ['вона', 'vona']] as [string, Key][])
     .map(([answer, key], index): TypeWordsItem => ({ prompt: `Word ${index + 1}`, answers: [answer], sound: sound(key) })),
@@ -266,7 +266,7 @@ export const exercises = {
     ask('Which vowel is missing in **с_р**?', [['и', true, 'сир means “cheese”.'], ['і', false, 'The vowel і appears in сік, “juice”.'], ['у', false, 'The vowel у appears in суп, “soup”.']], said('syr'), hear('syr', 'question 2')),
     ask('Which vowel carries the stress in **вода**?', [['the first', false, 'The first vowel carries the stress in ма́ма. Here it’s the second.'], ['the second', true, 'In вода́ the stress falls on the second vowel.']], said('voda'), hear('voda', 'question 3')),
     ask('Which word is written here?', [['та́то', true, 'The word ends in о.'], ['ма́ма', false, 'The first letter has the two arches of т.'], ['так', false, 'так has only three letters.']], said('tato', 'mama', 'tak'), { image: { src: handwritingImage('тато'), alt: 'Four letters ending in a circle' } }),
-    ask('How would you reply?', [['Мене́ зва́ти …', true, NAME], ['Приві́т!', false, HI], ['Так.', false, 'так means “yes”. The question asks for your name.']], said('mene-zvaty', 'pryvit', 'tak'), hear('yak-vas-zvaty', 'question 5')),
+    ask('How would you reply?', [['Мене́ зва́ти …', true, NAME], ['Приві́т!', false, 'Приві́т! is a casual “hi”. The question asks for your name.'], ['Так.', false, 'так means “yes”. The question asks for your name.']], said('mene-zvaty', 'pryvit', 'tak'), hear('yak-vas-zvaty', 'question 5')),
   ],
 };
 /** The 13 letters of the typing exercise, in the order of a Ukrainian keyboard. */
@@ -336,7 +336,7 @@ export const lesson: Lesson = {
         { heading: 'Joined handwriting' },
         { p: 'Some letters change shape in joined handwriting. The first four may remind you of the English letters *m*, *u*, *n* and *g*, in that order, and the fifth is a short wave.' },
         { byHand: ['т', 'и', 'п', 'д', 'г'].map((letter) => ({ letter, image: handwritingImage(letter) })) },
-        { p: 'These shapes aren’t only for writing by hand. In books, words in italics use most of them too: *т*, *и*, *п*, *г*. The italic *д* usually has its tail at the top.' },
+        { p: 'These shapes aren’t only for writing by hand. In books, words in italics use most of them too: *т*, *и*, *п*, *г*. The italic *д* can have its tail at the bottom, as in handwriting, or at the top.' },
         { heading: 'All 33 letters' },
         { p: 'Each card shows one letter in print and by hand, along with a word or name. Blue borders mark the ten vowel letters, and the green one marks **ь**, the soft sign. If you’re curious, Anna Ohoiko teaches each letter in a short video.' },
         { alphabet },
@@ -358,19 +358,19 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'Ukrainian has ten vowel letters and six vowel sounds. These six names introduce all six.' },
         { words: [pair('andrii', 'А'), pair('olha', 'О́'), pair('ukraina', 'У'), pair('ivan', 'І'), pair('olena', 'е́'), pair('iryna', 'и́')] },
-        { p: 'The first four names begin with the vowel shown in blue. In the last two it’s the middle vowel — **е** in {olena} and **и** in {iryna}. Very few Ukrainian words begin with **И**.' },
+        { p: 'The first four names begin with the vowel shown in blue. In the last two it’s the second vowel — **е** in {olena} and **и** in {iryna}. Very few Ukrainian words begin with **И**.' },
         { heading: 'Six vowels on their own and in words' },
         { vowels },
         { p: 'The other four vowel letters, **Є**, **Ї**, **Ю** and **Я**, come later in the course.' },
         { heading: 'Different vowels, different words' },
-        { p: '**і** and **и** are two different vowels. One vowel changes the meaning: the word for “cat” has **і**, and the word for “whale” has **и**. In print, **і** has a dot and **и** looks like a backwards N.' },
+        { p: '**і** and **и** are two different vowels. One vowel changes the meaning: the word for “cat” has **і**, and the word for “whale” has **и**. In upright print, **і** has a dot and **и** looks like a backwards N.' },
         { words: [withPicture('kit', 'cat'), withPicture('kyt', 'whale')] },
         { p: 'The words for juice, cheese and soup show three of the six vowels: **і**, **и** and **у**.' },
         { words: [withPicture('sik', 'juice'), withPicture('syr', 'cheese'), withPicture('sup', 'soup')] },
         { heading: 'Stress' },
         { p: 'A syllable, {sklad} in Ukrainian, is a part of a word with one vowel in it. So {mama} has two syllables and {apteka} has three. One syllable stands out: it is stressed. Different words have it in different places, so you learn the stress together with the word.' },
         { words: [{ ...say('mama'), place: 'at the start' }, { ...say('apteka'), place: 'in the middle' }, { ...say('voda'), place: 'at the end' }] },
-        { p: 'As in the greeting, the stroke goes above the stressed vowel (**а́**). It’s common in dictionaries and textbooks, rare on signs and in messages.' },
+        { p: 'As in the greeting, the stress mark goes above the stressed vowel (**а́**). It’s common in dictionaries and textbooks, rare on signs and in messages. Words with one syllable don’t need it.' },
         { p: 'In {moloko} (“milk”), all three vowels are **О**. Only the last one is stressed.' },
         { heading: 'Exercises' },
         { exercise: { kind: 'watch', name: 'Six vowels with Anna', instruction: 'Repeat each vowel after Anna.', items: exercises.watchVowels } },
@@ -391,8 +391,8 @@ export const lesson: Lesson = {
         { p: '{pryvit} is an informal “hi” for friends, family and children. {dobryi-den} is a polite daytime greeting. It works just as well with a stranger as with the pharmacist you see every week.' },
         { list: cards('pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'duzhe-pryiemno') },
         { p: 'Your name goes straight after {mene-zvaty}' },
-        { p: '{yak-vas-zvaty} is a polite way to ask someone’s name. Here **вас** is the polite “you” to one person, as polite as the greeting {dobryi-den} To several people you also say **вас**. To one friend or one child you usually say another “you”, which comes later in the course.' },
-        { p: 'Once you’ve exchanged names, either of you can say {duzhe-pryiemno}' },
+        { p: '{yak-vas-zvaty} is a polite way to ask someone’s name, as polite as the greeting {dobryi-den} In this question **вас** means “you”, said politely to one person, or to several people. It isn’t the only Ukrainian word for “you”: other sentences need another form, and so does a friend or a child. You’ll meet those later in the course.' },
+        { p: 'When someone has told you their name, you can say {duzhe-pryiemno}' },
         { heading: 'Exercises' },
         { exercise: { kind: 'match', name: 'Five phrases', instruction: 'Tap each phrase to hear it, then tap its meaning.', ...exercises.phrases } },
         { exercise: { kind: 'quiz', name: 'What do you say?', instruction: 'Choose what you’d say in each situation.', questions: exercises.situations } },
@@ -409,7 +409,7 @@ export const lesson: Lesson = {
         { list: words.first, columns: 2 },
         { heading: 'More words you’ve met' },
         { list: words.more, columns: 2 },
-        { exercise: { kind: 'sort', name: 'Family, food and places', instruction: 'Tap each word, then choose its group.', ...exercises.sort } },
+        { exercise: { kind: 'sort', name: 'Family, food and places', instruction: 'Tap each word to hear it, then choose its group.', ...exercises.sort } },
       ],
     },
     {
