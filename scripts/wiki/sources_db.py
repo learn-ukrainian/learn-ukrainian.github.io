@@ -37,7 +37,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from copy import deepcopy
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PosixPath
 from typing import Any, cast
 
 import yaml
@@ -101,7 +101,18 @@ from .sum20_official import (
 from .textbook_subjects import normalize_subject_slug
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-SOURCES_DB_PATH = PROJECT_ROOT / "data" / "sources.db"
+class _CompatSourcesPath(PosixPath):
+    """Marker Path subclass for compat ``SOURCES_DB_PATH`` lookups."""
+
+
+def __getattr__(name: str) -> Path:
+    if name == "SOURCES_DB_PATH":
+        from lu_machinery.storage.topology import StoreRefusal, resolve_store, unavailable_store_path
+
+        resolved = resolve_store("sources", PROJECT_ROOT)
+        target = unavailable_store_path("sources") if isinstance(resolved, StoreRefusal) else resolved.path
+        return _CompatSourcesPath(target)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 TRACK_PRIORS_PATH = PROJECT_ROOT / "scripts" / "wiki" / "track_priors.yaml"
 RUSSIAN_LANGUAGE_WORKS_PATH = PROJECT_ROOT / "scripts" / "wiki" / "russian_language_works.yaml"
 RUSSIAN_LITERARY_NOTICE = (
@@ -419,7 +430,7 @@ def _ulif_dictua_conn(
     migrates. ``create=True`` creates missing tables for a write and still
     does not migrate an existing table.
     """
-    path = Path(db_path) if db_path is not None else _read_db_path()
+    path = Path(db_path) if db_path is not None else _read_db_path(allow_missing_override=create)
     if not path.exists():
         if not create:
             return None
@@ -737,12 +748,8 @@ def _derive_identity_from_raw(
         parse_ulif_entry,
     )
 
-    path = Path(db_path) if db_path is not None else _read_db_path()
-    cache = (
-        ulif_raw_cache.cache_path()
-        if path == PROJECT_ROOT / "data/sources.db"
-        else ulif_raw_cache.cache_path(path)
-    )
+    path = Path(db_path) if db_path is not None else _read_db_path(allow_missing_override=True)
+    cache = ulif_raw_cache.cache_path(path)
 
     if not cache.exists():
         lemma_form = next((f for f in entry_forms if f.get("is_lemma")), None)
@@ -1377,8 +1384,8 @@ def resolve_ulif_dictua_raw_response(
     db_path: str | Path | None = None,
 ) -> bytes | None:
     """Resolve a ``sha256:<digest>`` raw-response reference from the cache."""
-    path = Path(db_path) if db_path is not None else _read_db_path()
-    cache = ulif_raw_cache.cache_path(path) if path != PROJECT_ROOT / "data/sources.db" else ulif_raw_cache.cache_path()
+    path = Path(db_path) if db_path is not None else _read_db_path(allow_missing_override=True)
+    cache = ulif_raw_cache.cache_path(path)
     return ulif_raw_cache.resolve_ref(raw_response_ref, path=cache)
 
 
@@ -1432,11 +1439,7 @@ def store_ulif_dictua_entry(
         source_path = Path(db_path) if db_path is not None else Path(
             conn.execute("PRAGMA database_list").fetchone()[2]
         )
-        raw_cache_path = (
-            ulif_raw_cache.cache_path()
-            if source_path == PROJECT_ROOT / "data/sources.db"
-            else ulif_raw_cache.cache_path(source_path)
-        )
+        raw_cache_path = ulif_raw_cache.cache_path(source_path)
         for kind, response in sorted(raw_responses.items()):
             body = response.encode("utf-8") if isinstance(response, str) else response
             digest = hashlib.sha256(body).hexdigest()
@@ -1932,17 +1935,41 @@ def _load_track_priors() -> dict[str, dict[str, float]]:
 _TRACK_PRIORS = _load_track_priors()
 
 
-def _read_db_path() -> Path:
+def _read_db_path(*, allow_missing_override: bool = False) -> Path:
     """Resolve the database used by lookups, including sparse worktrees."""
-    if SOURCES_DB_PATH != PROJECT_ROOT / "data" / "sources.db":
-        return SOURCES_DB_PATH.resolve()
+    override = globals().get("SOURCES_DB_PATH")
+    if override is not None and not isinstance(override, _CompatSourcesPath):
+        return Path(override).resolve()
 
-    from lu_machinery.common.repo_root import main_checkout_root
-    from lu_machinery.storage.topology import require_local_active_sources_db
+    from lu_machinery.storage.topology import (
+        ENV_SOURCES_DB,
+        ActiveDatabaseNetworkError,
+        StoreRefusal,
+        is_network_filesystem_path,
+        resolve_store,
+        unavailable_store_path,
+    )
 
-    if os.environ.get("LU_SOURCES_DB"):
-        return require_local_active_sources_db(PROJECT_ROOT).resolve()
-    return require_local_active_sources_db(main_checkout_root(PROJECT_ROOT)).resolve()
+    resolved = resolve_store("sources", PROJECT_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        if resolved.reason.startswith("locality_"):
+            raise ActiveDatabaseNetworkError(
+                "Active sources.db must remain on local storage; "
+                f"refused network path ({resolved.reason}). Use repository store."
+            )
+        if resolved.reason == "store_missing":
+            env_override = os.environ.get(ENV_SOURCES_DB)
+            if env_override:
+                candidate = Path(env_override).expanduser()
+                if is_network_filesystem_path(candidate):
+                    raise ActiveDatabaseNetworkError(
+                        "Active sources.db must remain on local storage; "
+                        f"refused network path ({candidate}). Use repository store."
+                    )
+                return candidate.resolve() if allow_missing_override else candidate
+            return unavailable_store_path("sources")
+        raise FileNotFoundError(f"Sources database unavailable ({resolved.reason})")
+    return resolved.path
 
 
 # ``None`` keeps the default factory: a serialized reader or a plain writer.
@@ -5688,7 +5715,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if not args.migrate:
         parser.error("pass --migrate; this command does not change a database otherwise")
-    path = args.db if args.db is not None else SOURCES_DB_PATH
+    path = args.db if args.db is not None else _read_db_path()
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
     with store_writer(path) as target:
