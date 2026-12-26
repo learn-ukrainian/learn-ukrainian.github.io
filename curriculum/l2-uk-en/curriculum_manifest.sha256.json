@@ -1862,7 +1862,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/sviy-and-sebe/module.md",
-      "sha256": "3191669184517d9711412d11ff27a8d4b3007e8ea172b49b1552ed7c6b288b64"
+      "sha256": "c7e07ecddb4bc980b7c8fe4a9747c9299a3ab304862f5167744c995ad85aadf8"
     },
     {
       "path": "curriculum/l2-uk-en/a2/sviy-and-sebe/resources.yaml",
@@ -1874,11 +1874,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/synonyms-antonyms-style/activities.yaml",
-      "sha256": "0bfccc5113dbe30b431361cb22925285067c0a6034fe4572dff85bdae557b6f3"
+      "sha256": "9174c71bb60561823835eb545c0b6c2aa66e8b9cdbed2cb6150933d98eb38278"
     },
     {
       "path": "curriculum/l2-uk-en/a2/synonyms-antonyms-style/module.md",
-      "sha256": "aa838c82d3e53a2618c32934a5ce512e42040db830e9bf604311941a8ca7ac22"
+      "sha256": "60dfac9ecfa8dd9cd80056770775163e7c10de5f98caf46a78c462b6529b4f2d"
     },
     {
       "path": "curriculum/l2-uk-en/a2/synonyms-antonyms-style/resources.yaml",
@@ -1906,7 +1906,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/telling-stories-and-travel/activities.yaml",
-      "sha256": "fdc432b0515d562560b1b4ac7bdfc78ee6245338856d1c154eb73aef0eac6e01"
+      "sha256": "f35bacd3fca0e86f818f7128f48fdbb4c5d145fbe50481dc614f6317128d049e"
     },
     {
       "path": "curriculum/l2-uk-en/a2/telling-stories-and-travel/module.md",
@@ -13546,11 +13546,11 @@
     },
     {
       "path": "site/src/content/docs/a2/sviy-and-sebe.mdx",
-      "sha256": "8bbb69fc2db32d2e1c9939420f906013b3eb0f6b28eb255e052ccc8f6b0fcc53"
+      "sha256": "e2d5de518e8fe51563e1e4482e5784044568e88b242536bc716d1f9f0bcdf82a"
     },
     {
       "path": "site/src/content/docs/a2/synonyms-antonyms-style.mdx",
-      "sha256": "d69b291adc7286cb4feb723fc8694347683fcbbeef8ff7b571351e009ce23d10"
+      "sha256": "e8e8a3428646ced5840cee93a611703181cf74fe1c56db63f20f7fe3e5e038e7"
     },
     {
       "path": "site/src/content/docs/a2/synthetic-future.mdx",
@@ -13558,7 +13558,7 @@
     },
     {
       "path": "site/src/content/docs/a2/telling-stories-and-travel.mdx",
-      "sha256": "496ab3ab8217255c62033dd467662142f8ff197416104b4f3ba3d04e928cac01"
+      "sha256": "21bb4b43562d39f173230bd592d87becd583cb817d690478af3b91c6b182ad7e"
     },
     {
       "path": "site/src/content/docs/a2/vocative-expanded.mdx",
