@@ -849,6 +849,8 @@ const memoryStorage: StorageLike = {
 
 let activeState: LoadedSrsState | null = null;
 let activeStorage: StorageLike | null = null;
+let activeReviewsRecorded = false;
+let backupAttempted = new WeakSet<StorageLike>();
 /** True when `resolveStorage` fell back because browser localStorage is unusable. */
 let practiceStorageEphemeral = false;
 
@@ -900,6 +902,8 @@ export function isPracticeStorageEphemeral(): boolean {
 export function clearLoadedSrsState(): void {
   activeState = null;
   activeStorage = null;
+  activeReviewsRecorded = false;
+  backupAttempted = new WeakSet();
   practiceStorageEphemeral = false;
   memoryStore.clear();
 }
@@ -1232,14 +1236,18 @@ export function loadState(
     practiceStorageEphemeral = true;
     raw = memoryStorage.getItem(SRS_STORAGE_KEY);
   }
-  if (
-    activeState?.flags.storageWriteFailed &&
-    activeStorage === resolved &&
-    activeState.raw === raw
-  ) {
-    return activeState;
+  if (activeState && activeStorage === resolved && activeState.raw === raw) {
+    if (activeState.flags.storageWriteFailed) return activeState;
+    if (raw && activeReviewsRecorded) {
+      // Settings live under a separate key and can change independently.
+      const { settings, corrupt } = loadSettings(resolved);
+      activeState.settings = settings;
+      activeState.flags.settingsCorrupt = corrupt;
+      return activeState;
+    }
   }
 
+  activeReviewsRecorded = false;
   activeStorage = resolved;
   const { settings, corrupt: settingsCorrupt } = loadSettings(resolved);
   if (!raw) {
@@ -1324,7 +1332,10 @@ export function loadState(
 }
 
 function maybeBackfillReviewEvents(state: LoadedSrsState, storage: StorageLike): void {
-  if (state.reviews.length === 0) return;
+  if (state.reviews.length === 0) {
+    activeReviewsRecorded = true;
+    return;
+  }
   try {
     backfillReviewEventsFromSrsReviews(
       state.reviews,
@@ -1335,6 +1346,7 @@ function maybeBackfillReviewEvents(state: LoadedSrsState, storage: StorageLike):
       },
       state.reviewAggregates,
     );
+    activeReviewsRecorded = true;
   } catch {
     // Event-log backfill is progressive enhancement; derived SRS already loaded.
   }
@@ -1368,6 +1380,8 @@ export function saveState(
   state.raw = nextRaw;
   activeState = state;
   activeStorage = storage;
+  // Direct saves may introduce reviews without recording their events.
+  activeReviewsRecorded = false;
   state.flags.backupWritten = false;
 
   try {
@@ -1376,7 +1390,8 @@ export function saveState(
     // Scheduling state is already durable. Settings are unchanged during ratings and can retry later.
   }
 
-  if (previousRaw && previousRaw !== nextRaw) {
+  if (previousRaw && previousRaw !== nextRaw && !backupAttempted.has(storage)) {
+    backupAttempted.add(storage);
     try {
       storage.setItem(SRS_BACKUP_KEY, previousRaw);
       state.flags.backupWritten = true;
@@ -1548,7 +1563,8 @@ export function rateCard(
   }
   const rawDate = isPracticeRating(modeOrRating) ? ratingOrDate : maybeDate;
   const reviewDate = rawDate instanceof Date ? rawDate : new Date(rawDate ?? Date.now());
-  const state = currentState();
+  // Check for a newer snapshot from another tab before mutating or saving it.
+  const state = loadState(currentStorage());
   const scheduler = fsrs(state.settings.params);
   const parsed = lemmaId.includes('::') ? parseCardKey(lemmaId) : null;
   const effectiveLemmaId = parsed && !parsed.quarantined ? parsed.lemmaId : lemmaId;
@@ -1572,7 +1588,7 @@ export function rateCard(
   const storage = currentStorage();
   persistWithQuotaRecovery(state, storage, reviewDate.getTime());
   try {
-    recordCardReviewEvent(
+    const event = recordCardReviewEvent(
       {
         lemmaId: effectiveLemmaId,
         mode: effectiveMode,
@@ -1584,6 +1600,7 @@ export function rateCard(
       },
       storage,
     );
+    activeReviewsRecorded = event !== null;
   } catch {
     // Event log is progressive enhancement; derived SRS state already persisted.
   }
