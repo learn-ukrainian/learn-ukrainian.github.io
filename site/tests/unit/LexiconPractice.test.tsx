@@ -1,4 +1,5 @@
 import { setPracticeMeaningModesForTesting } from '@site/src/lib/lexicon/srs';
+import * as srs from '@site/src/lib/lexicon/srs';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { State } from 'ts-fsrs';
 import { renderToString } from 'react-dom/server';
@@ -4690,6 +4691,63 @@ describe('LexiconPractice', () => {
   });
 
   // --- Progressive shard loading tests for #4693 ---
+
+  async function startMixedWithPendingDrill() {
+    const { fn, requested } = mockShardFetch({ A1: 1, A2: 1, B1: 1, B2: 1, C1: 1 });
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => { release = resolve; });
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const response = await fn(input);
+      if (String(input).endsWith('practice-stress.B1.json')) {
+        await pending;
+        return okJson({ stress: stressDeck().stress });
+      }
+      return response;
+    });
+    const user = userEvent.setup();
+    const { container } = render(<LexiconPractice deckLevel="B1" />);
+    const mixed = container.querySelector<HTMLButtonElement>('[data-mode="mixed"]')!;
+    await user.click(mixed);
+    await waitFor(() => expect(requested).toContain('/lexicon/practice-stress.B1.json'));
+    return { requested, release, user, mixed };
+  }
+
+  test('Mixed prioritizes selected drills and keeps every background core selectable after settlement', async () => {
+    const select = vi.spyOn(srs, 'selectNextPracticeItem');
+    const { requested, release } = await startMixedWithPendingDrill();
+    expect(screen.queryByTestId('practice-session-progress')).not.toBeInTheDocument();
+    expect.soft(requested.filter(url => url.includes('practice-lexemes.'))).toEqual([
+      '/lexicon/practice-lexemes.B1.json',
+    ]);
+    await act(async () => release());
+    expect(await screen.findByTestId('practice-session-progress')).toBeInTheDocument();
+    await waitFor(() => expect(select.mock.lastCall?.[0].index).toHaveLength(5));
+    const settled = select.mock.lastCall![0];
+    for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) {
+      const item = selectNextPracticeItem(settled, { poolFilter: candidate => candidate.lemma.cefr === level });
+      expect.soft(item?.lemma.lemmaId).toBe(`${level}-0`);
+    }
+  });
+
+  test('late Mixed drills cannot start an abandoned level after an idle switch', async () => {
+    const { user, release } = await startMixedWithPendingDrill();
+    await user.click(screen.getByRole('button', { name: 'A2' }));
+    await act(async () => release());
+    expect(screen.queryByTestId('practice-session-progress')).not.toBeInTheDocument();
+    expect(screen.getByTestId('practice-start-session')).toBeEnabled();
+  });
+
+  test('late Mixed drills cannot overwrite the session started after a level switch', async () => {
+    const select = vi.spyOn(srs, 'selectNextPracticeItem');
+    const { user, mixed, release } = await startMixedWithPendingDrill();
+    await user.click(screen.getByRole('button', { name: 'A2' }));
+    await user.click(mixed);
+    expect(await screen.findByTestId('practice-session-progress')).toBeInTheDocument();
+    expect(readPracticeSessionSnapshot('mixed')?.level).toBe('A2');
+    await act(async () => release());
+    await waitFor(() => expect(select.mock.lastCall?.[0].stress).toHaveLength(1));
+    expect(readPracticeSessionSnapshot('mixed')?.level).toBe('A2');
+  });
 
   test('session starts after selected-level shards only (first item renders before lower-level fetches resolve)', async () => {
     localStorage.setItem(LEARNER_LEVEL_STORAGE_KEY, 'B1');
