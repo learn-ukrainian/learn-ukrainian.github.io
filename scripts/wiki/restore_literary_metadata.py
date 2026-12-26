@@ -16,9 +16,18 @@ except ModuleNotFoundError:  # run by path: put the repository root on sys.path
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     import scripts  # noqa: F401  (binds the product roots for the installed release)
 from lu_machinery.lib.readonly_sqlite import refuse_writable_corpus_database
+from lu_machinery.storage.topology import StoreRefusal, resolve_store
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DB_PATH = PROJECT_ROOT / "data" / "sources.db"
+
+
+def _resolve_db_path(db_path: Path | None = None) -> Path:
+    if db_path is not None:
+        return db_path
+    resolved = resolve_store("sources", PROJECT_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        raise FileNotFoundError(f"sources.db unavailable ({resolved.reason})")
+    return resolved.path
 
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -125,10 +134,11 @@ def _load_metadata_rows(literary_dir: Path) -> tuple[dict[tuple[str, str], tuple
 
 
 def restore_literary_metadata(
-    db_path: Path,
+    db_path: Path | None = None,
     *,
     literary_dir: Path | None = None,
 ) -> dict[str, object]:
+    db_path = _resolve_db_path(db_path)
     refuse_writable_corpus_database(str(db_path))
     conn = sqlite3.connect(str(db_path))
     try:
@@ -224,7 +234,7 @@ def restore_literary_metadata(
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Restore literary metadata on sources.db.")
-    parser.add_argument("--db-path", type=Path, default=DB_PATH)
+    parser.add_argument("--db-path", type=Path, default=None, help="Path to sources.db (default: resolved sources store)")
     parser.add_argument("--literary-dir", type=Path, default=None)
     return parser.parse_args(argv)
 
