@@ -2133,7 +2133,7 @@ class ActivityParser:
         if isinstance(activity, GroupSortActivity):
             return self._group_sort_to_mdx(activity, is_ukrainian_forced)
         if isinstance(activity, UnjumbleActivity):
-            return self._unjumble_to_mdx(activity)
+            return self._unjumble_to_mdx(activity, is_ukrainian_forced)
         if isinstance(activity, ErrorCorrectionActivity):
             return self._error_correction_to_mdx(activity, is_ukrainian_forced)
         if isinstance(activity, MarkTheWordsActivity):
@@ -2216,7 +2216,7 @@ class ActivityParser:
         if activity_type == "group-sort":
             return self._group_sort_to_mdx(activity, is_ukrainian_forced)
         if activity_type == "unjumble":
-            return self._unjumble_to_mdx(activity)
+            return self._unjumble_to_mdx(activity, is_ukrainian_forced)
         if activity_type == "error-correction":
             return self._error_correction_to_mdx(activity, is_ukrainian_forced)
         if activity_type == "mark-the-words":
@@ -2393,7 +2393,7 @@ class ActivityParser:
         value_prop = f" group_values={{JSON.parse(`{self._dump_safe_json(values)}`)}}" if values else ""
         return f"### {self._escape_jsx(heading)}\n\n<GroupSort client:only='react' groups={{JSON.parse(`{self._dump_safe_json(groups)}`)}}{grouping}{value_prop}{self._instruction_prop(activity.instruction)}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _unjumble_to_mdx(self, activity: UnjumbleActivity) -> str:
+    def _unjumble_to_mdx(self, activity: UnjumbleActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or "Unjumble"
         items = []
         for i in activity.items:
@@ -2403,7 +2403,7 @@ class ActivityParser:
             if i.explanation:
                 item["explanation"] = str(i.explanation)
             items.append(item)
-        return f"### {self._escape_jsx(heading)}\n\n<Unjumble client:only='react' items={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._instruction_prop(activity.instruction)} />"
+        return f"### {self._escape_jsx(heading)}\n\n<Unjumble client:only='react' items={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._instruction_prop(activity.instruction)}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
     def _error_correction_to_mdx(self, activity: ErrorCorrectionActivity, is_ukrainian_forced: bool | None = False) -> str:
         items = []

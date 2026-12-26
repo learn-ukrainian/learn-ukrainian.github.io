@@ -393,6 +393,17 @@ describe('Unjumble wrapper', () => {
     expect(screen.getByText('Складіть речення')).toBeInTheDocument();
   });
 
+  test('a Ukrainian lesson keeps check and retry in Ukrainian with English site controls', async () => {
+    document.documentElement.dataset.chromeLocale = 'en';
+    const user = userEvent.setup();
+    const { container } = render(<Unjumble items={[{ jumbled: 'a / b', answer: 'a b' }]} isUkrainian />);
+
+    expect(submitBtn(container)).toHaveTextContent('Перевірити');
+    for (const tile of tilesIn(container, 'word-bank')) await user.click(tile);
+    await user.click(submitBtn(container));
+    expect(resetBtn(container)).toHaveTextContent('Спробувати знову');
+  });
+
   test('letter-tile activities use Build the Word chrome', () => {
     document.documentElement.dataset.chromeLocale = 'en';
     render(<Unjumble items={[{ words: 'д / е / н / ь', answer: 'день' }]} />);

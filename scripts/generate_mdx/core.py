@@ -853,7 +853,6 @@ sidebar:
         "import Select from '@site/src/components/Select';",
         "import Translate from '@site/src/components/Translate';",
         "import MarkTheWords from '@site/src/components/MarkTheWords';",
-        "import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';",
         "import HighlightMorphemes from '@site/src/components/HighlightMorphemes';",
         "import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';",
     ]
