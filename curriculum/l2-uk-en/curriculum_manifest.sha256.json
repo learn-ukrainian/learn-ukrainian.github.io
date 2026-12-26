@@ -1810,11 +1810,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/relative-clauses/activities.yaml",
-      "sha256": "dc6e4d256bf1441edbd1de6c6771a71ed9328287ce281deb29ebd0d18c337e40"
+      "sha256": "a9807d97324a94503a0bd402a411cd29fba05c2e92be9e4fe815e0b464110762"
     },
     {
       "path": "curriculum/l2-uk-en/a2/relative-clauses/module.md",
-      "sha256": "25e4b1c8a65e468e80617bf7bc36e4299f49606d5ff446e8c3bf749dc245ecaa"
+      "sha256": "866895d5d125fceee9fb6dca829649246159d672bbf1a0dd3ecc76ebdd024b27"
     },
     {
       "path": "curriculum/l2-uk-en/a2/relative-clauses/resources.yaml",
@@ -1822,15 +1822,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/relative-clauses/vocabulary.yaml",
-      "sha256": "699170a89d26da09d3f955d02539d46043811ce4008190952d244e94f24bf6e0"
+      "sha256": "68b523c7d76eca1767356584c994529aad8dd2009f24936c3b20d7b2667e1c16"
     },
     {
       "path": "curriculum/l2-uk-en/a2/services-and-communication/activities.yaml",
-      "sha256": "edfc025eaf02b283e97fd593507e8a78f6378df5c6b25eb49b9b52091cd09628"
+      "sha256": "0e70dd26da917b7adced05cbfe6e0dfec86c6ce280bd4b20aef4d40bad669ae7"
     },
     {
       "path": "curriculum/l2-uk-en/a2/services-and-communication/module.md",
-      "sha256": "acc3f0a0b185e9bc63b5ea089dc26480df1b725f4002a3075f7d67bc23042c08"
+      "sha256": "db783bf3906349f89fcb6422dc8ac1eef2e95207487a1adb73849bd7687e29c5"
     },
     {
       "path": "curriculum/l2-uk-en/a2/services-and-communication/resources.yaml",
@@ -1838,15 +1838,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/services-and-communication/vocabulary.yaml",
-      "sha256": "19194917cf47f6e285a3a4f673a5360e3774919fa50ab2f026b585e593d5727b"
+      "sha256": "360bed3247fc0a3237101062be3c57a442b1a0d3430473fc5f065fa78866e4ef"
     },
     {
       "path": "curriculum/l2-uk-en/a2/shopping-and-health/activities.yaml",
-      "sha256": "fba11d6a8847b208b15c4decb64ba7911e78ad94a498a3fd4beb2b70b5aeac24"
+      "sha256": "4c21d64e87047196fdd48572547db0e64d5a50f7eda7b21195fc13e3d5087245"
     },
     {
       "path": "curriculum/l2-uk-en/a2/shopping-and-health/module.md",
-      "sha256": "0e789596d51ccb005653ae58594c61c882707dc7dd6132415833cd774cb371f8"
+      "sha256": "f5fc09a2b7064e555141c0e0e84bb21ace5b46890ab9bf9af74d4d8a95e251c8"
     },
     {
       "path": "curriculum/l2-uk-en/a2/shopping-and-health/resources.yaml",
@@ -1854,7 +1854,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/shopping-and-health/vocabulary.yaml",
-      "sha256": "aee47d622096c7bf2075e37ef01ce5fa0c6916a5f950f2172e3fc5800adce9aa"
+      "sha256": "1ef0e0cc9417b77fe62838971586e2b5aea30f269060a895ab7fd493566b1a62"
     },
     {
       "path": "curriculum/l2-uk-en/a2/sviy-and-sebe/activities.yaml",
@@ -13534,15 +13534,15 @@
     },
     {
       "path": "site/src/content/docs/a2/relative-clauses.mdx",
-      "sha256": "2009df2a35cbbedd1b1b0a3708cd213c5b74e98d541b5e95e034f47629973f81"
+      "sha256": "f14e0845feba4d914159db0e87afaff99558066e227584d661b9daf19623a8c5"
     },
     {
       "path": "site/src/content/docs/a2/services-and-communication.mdx",
-      "sha256": "7aca5cc5c5f7a02678ff1eda0280fed50f5028656adf9f88652c029d37b013ee"
+      "sha256": "0420d628d6e83e032d8f1e0f5a0efd40b96ccf11ffafd06a8e6c0b179b777aa4"
     },
     {
       "path": "site/src/content/docs/a2/shopping-and-health.mdx",
-      "sha256": "919cf10dfebc967f083fda140ae29f3e6ef2ed94704f5f67773e4a52ac3a39ce"
+      "sha256": "40a43217bb3b6ae5b6f817b427d5fa0c16c64a015ca9588a8fbac02dbe721a6d"
     },
     {
       "path": "site/src/content/docs/a2/sviy-and-sebe.mdx",
