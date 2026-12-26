@@ -13334,7 +13334,7 @@
     },
     {
       "path": "site/src/content/docs/a2/because-and-although.mdx",
-      "sha256": "1a822bbb8f1db537470b95c3f81d96126a84946f32f3d46d0ec6a05d884b5935"
+      "sha256": "4a5ac026fc4a8a3be1b428dbc16b437eb0a7ab2e4eb8e59bdaad5417d044c919"
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-cases.mdx",
@@ -13350,7 +13350,7 @@
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-genitive.mdx",
-      "sha256": "359086d408b4624f7e741400a51bbe5c1e13f956c4a0984733ee7ab392b831dd"
+      "sha256": "7f49f5f06d91c43b18a4316f5183dc4c9f06cd2d042c9f874f70fd32775ec7fb"
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-instrumental.mdx",
@@ -13374,7 +13374,7 @@
     },
     {
       "path": "site/src/content/docs/a2/dative-nouns.mdx",
-      "sha256": "6d4f682eaf16da04965a06bff7ce6fb37db648d0357eed24ef1c12275a826ebd"
+      "sha256": "f9e413e09a4d44344ec486304a3423b3044b8fbdab1fde028d9eec44ceef5e46"
     },
     {
       "path": "site/src/content/docs/a2/dative-pronouns.mdx",
@@ -13390,11 +13390,11 @@
     },
     {
       "path": "site/src/content/docs/a2/education-and-work.mdx",
-      "sha256": "05f1a5859938367abc7eada88d6d7e58338076d4395276af795eeca459f9c3f1"
+      "sha256": "92712fd49a9871520f6f3d0c7863f76a9f2ced50b5223817d07d8804ea27b01a"
     },
     {
       "path": "site/src/content/docs/a2/euphony-advanced.mdx",
-      "sha256": "350eb6e43a8194339dbda2ea258a60315fa9b4b0212ed8131343c8de2a40a909"
+      "sha256": "51ba846c275450a2142637422e2803e45ad09cfe9322802150bddb0bf8e390d6"
     },
     {
       "path": "site/src/content/docs/a2/foundations-practice.mdx",
@@ -13402,7 +13402,7 @@
     },
     {
       "path": "site/src/content/docs/a2/genitive-adjectives-pronouns.mdx",
-      "sha256": "bd39c7106536b50d540fe60f1ae02a1a83d06a2d1c4564a3e093b14e5ed71f7a"
+      "sha256": "c007240a42f16d2ae62597610a13b5b43f451a5775f65fd8252883e058477397"
     },
     {
       "path": "site/src/content/docs/a2/genitive-dates-numbers.mdx",
@@ -13410,19 +13410,19 @@
     },
     {
       "path": "site/src/content/docs/a2/genitive-intro.mdx",
-      "sha256": "63f804458a6301c0a28c64b071697b5abd0a7ad78559d463565a0ca212606be5"
+      "sha256": "a38db927efb811619562d8ade4712a34d0d79a550829ee0cbaa5d327a576cdcd"
     },
     {
       "path": "site/src/content/docs/a2/genitive-plural.mdx",
-      "sha256": "4cdf024f9283d81f97b8d90cdf0a6136e20dd95814426685c859ea6f43e4ed99"
+      "sha256": "a38c3912a9bbfd05fa987c91f8dc19e1ab9fa5d39250c019b32f30a4251068e7"
     },
     {
       "path": "site/src/content/docs/a2/genitive-prepositions-direction.mdx",
-      "sha256": "c13a25543c172f57a9cb5aeed6043930374b1b2c4feaae492ba3cfca9068b44a"
+      "sha256": "4728ffb34a39dbd3d784f4a7a3693678af5efa4497302d967bf89beb9adef07d"
     },
     {
       "path": "site/src/content/docs/a2/genitive-prepositions-purpose.mdx",
-      "sha256": "08be3a2642852ea2d88433d16fe2488e5de8ca55a54757dbf6da2a5acdc50d9b"
+      "sha256": "513ab68a35d36f1a5e3d26417245133ef8e8652c0c534c0b20b4dd70a62c9480"
     },
     {
       "path": "site/src/content/docs/a2/genitive-prepositions-source.mdx",
@@ -13434,7 +13434,7 @@
     },
     {
       "path": "site/src/content/docs/a2/imperative-complete.mdx",
-      "sha256": "114ec3b57456a8d9437fa31f358a6b48d9b52ac6909124430227d57e77ac1e79"
+      "sha256": "ee1a5c6eeea73a741cf1579e71329618e924c868cad86568c8f9d6e682fbfe85"
     },
     {
       "path": "site/src/content/docs/a2/indefinite-negative-pronouns.mdx",
@@ -13498,7 +13498,7 @@
     },
     {
       "path": "site/src/content/docs/a2/motion-verbs.mdx",
-      "sha256": "94c1e4158dc9120e881ba4c31935c36400e1d00c6f199bd8ca23eef7479d675d"
+      "sha256": "6eef91ad867726d308f52275623dfbae317fa690fd81f33dbb7a4b40654c0e3b"
     },
     {
       "path": "site/src/content/docs/a2/nature-and-traditions.mdx",
@@ -13526,7 +13526,7 @@
     },
     {
       "path": "site/src/content/docs/a2/purpose-clauses.mdx",
-      "sha256": "ddd8df0864df78309690a03654d7fc53ac7c4d675f91ee4f201c27f45250994d"
+      "sha256": "533765ebef5805fa6de531647b18d3e016ebc81a0fd8273e4ee38a923e407135"
     },
     {
       "path": "site/src/content/docs/a2/real-conditionals.mdx",
@@ -13554,7 +13554,7 @@
     },
     {
       "path": "site/src/content/docs/a2/synthetic-future.mdx",
-      "sha256": "69db92bbeaec135f41a0e9bb3c2ab2908c5549bc2b156d2e27aa171a906a6f2a"
+      "sha256": "ed7e66dff7030d8b7e667d9698cb228be84eadd5e1cacc82ac7a086260f6b4b2"
     },
     {
       "path": "site/src/content/docs/a2/telling-stories-and-travel.mdx",
@@ -14042,7 +14042,7 @@
     },
     {
       "path": "site/src/content/docs/b2/conditional-mood-particles.mdx",
-      "sha256": "4b2c23dd52a408dd6133993853ac1058cedafa2804dd52241e73351371402406"
+      "sha256": "1ba160059895f5342b9e42b21a13fa5d196d9182ad754e5b8d414da3180c0f9f"
     },
     {
       "path": "site/src/content/docs/b2/correlative-constructions.mdx",
@@ -14090,11 +14090,11 @@
     },
     {
       "path": "site/src/content/docs/b2/idioms-nature.mdx",
-      "sha256": "94995b8203d4ce8297e91ff2a40f84c6ce283da6eabcba346b3991946e4511bd"
+      "sha256": "4db0e2ea253a43839f51ea1f20582550cb386fd94a810961e1c93c5df9807a85"
     },
     {
       "path": "site/src/content/docs/b2/idioms-somatic.mdx",
-      "sha256": "5a7745774487fccc8cb3a220c5680d40c97b24560849d25607d3f651b2a5aea9"
+      "sha256": "815c13555ea1f174e16d9e5e571a0df08c560b826040d76930cd1f9119502ec7"
     },
     {
       "path": "site/src/content/docs/b2/index.mdx",
@@ -14134,7 +14134,7 @@
     },
     {
       "path": "site/src/content/docs/b2/mystetstvo-i-literatura.mdx",
-      "sha256": "2bfbe134ee5594c7b200d7265097ab38560866adc74347a3293398960f21b9b1"
+      "sha256": "e4162c54b3d0ba864685d3807a481dee39c6ec97ac2b088169f0491d7316861b"
     },
     {
       "path": "site/src/content/docs/b2/nauka-i-doslidzhennia.mdx",
@@ -14150,11 +14150,11 @@
     },
     {
       "path": "site/src/content/docs/b2/numeral-declension-compound-numbers.mdx",
-      "sha256": "f6ad9cd9e6c6e55bf4f664136aeb21fff02d272a3c8054ae99079caff49dc8d1"
+      "sha256": "aa82be41cacf70f00297250ef049695858a2156c75706e31bb721946ab836924"
     },
     {
       "path": "site/src/content/docs/b2/numeral-declension-time-dates.mdx",
-      "sha256": "f02af2337e81cdd1d575e3e4a024c56c3fe1f10d52bcbc512adafc053123730a"
+      "sha256": "3236b1da29b81d29656791e1d4c2ceb34362c9fb24d14ff7bd94bd8deb8bcea2"
     },
     {
       "path": "site/src/content/docs/b2/parenthetical-expressions.mdx",
@@ -14202,7 +14202,7 @@
     },
     {
       "path": "site/src/content/docs/b2/presentation-skills.mdx",
-      "sha256": "abfa5ded5ee2e42a6e9747fd42a966a6f7edc03ac26779df6f6257fb7f9b7994"
+      "sha256": "f5f8b507305c8719c44d673d222967f1e7162f6cef0ac32d13d1fae2c75cb325"
     },
     {
       "path": "site/src/content/docs/b2/professional-email-advanced.mdx",
@@ -14210,7 +14210,7 @@
     },
     {
       "path": "site/src/content/docs/b2/professional-email-basics.mdx",
-      "sha256": "4a715ec72f95f3cd01f35461e4c135289c556451f42c078349f732f8b1272dd8"
+      "sha256": "eef14267dbafbc224344593e0ee012dbc66459ae578b46fddeba27b972e922b4"
     },
     {
       "path": "site/src/content/docs/b2/professional-reports.mdx",
@@ -14298,11 +14298,11 @@
     },
     {
       "path": "site/src/content/docs/b2/tekhnolohii-ta-shi.mdx",
-      "sha256": "f2de75b93a6fa9c5f1eea7a23001f117ea72bb71ee750229477246e772c226d9"
+      "sha256": "1711d312a8b8bf78805dc85168c145fde641628f2d939ba2b6ef952765734243"
     },
     {
       "path": "site/src/content/docs/b2/text-analysis.mdx",
-      "sha256": "3bfa55a58170c9d27411a9f7cd06850076fb8131b78e177be579d8ca2432ba26"
+      "sha256": "963389e40b5937339074021466982028f350afd57526201a23cf4b870adf3ec8"
     },
     {
       "path": "site/src/content/docs/b2/third-person-plural-passive.mdx",
@@ -14326,7 +14326,7 @@
     },
     {
       "path": "site/src/content/docs/b2/word-formation-place-object-names.mdx",
-      "sha256": "542e58f7604c42a6cef5f953729329978ef1fc7841430037ae34f1cbeff345c8"
+      "sha256": "0222dcbdf9ef737a5dc634809a9934e7d0a429aca77cdcfc276229309f3c8f2e"
     },
     {
       "path": "site/src/content/docs/b2/zdorovya-i-medytsyna.mdx",
