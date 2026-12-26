@@ -714,8 +714,11 @@ def _write_exercise_page(root: Path, exercises: list[tuple[str, dict[str, object
     return tr.extract_page_content("b1/verbs", root=root, dist=root / "site/dist").fingerprint
 
 
-def _exercise_repair_faults(root: Path, fault: str | None = None) -> tuple[list[str], list[str]]:
-    """Repair both exercises of a pre-check page, with one fault. Return the faults without and with the built page."""
+def _exercise_repair_faults(root: Path, fault: str | None = None, *, main_moved: bool = False) -> tuple[list[str], list[str]]:
+    """Repair both exercises of a pre-check page, with one fault. Return the faults without and with the built page.
+
+    With ``main_moved``, other work landed on main after the base that CI names, and is part of the tree under test.
+    """
     _init_git_repo(root)
     lesson = root / "curriculum/l2-uk-en/b1/verbs"
     lesson.mkdir(parents=True)
@@ -740,6 +743,12 @@ def _exercise_repair_faults(root: Path, fault: str | None = None) -> tuple[list[
     waiting.write_text(json.dumps({} if fault == "not-listed" else {"b1/verbs": old}), encoding="utf-8")
     _git(root, "add", "curriculum", "plans", "scripts", "site/src")
     _git(root, "commit", "-m", "base")
+    if main_moved:
+        _git(root, "checkout", "-b", "newest-main")
+        (root / "scripts/other_work.py").write_text("DONE = True\n", encoding="utf-8")
+        _git(root, "add", "scripts")
+        _git(root, "commit", "-m", "other work")
+        _git(root, "update-ref", "refs/remotes/origin/main", "HEAD")
 
     if fault == "activities":
         (lesson / "activities.yaml").write_text("answers: [довго]\n", encoding="utf-8")
@@ -776,15 +785,18 @@ def _exercise_repair_faults(root: Path, fault: str | None = None) -> tuple[list[
     )
 
 
-def test_repaired_exercise_moves_its_fingerprint_without_a_new_reading(tmp_path: Path) -> None:
-    """Defect class: a dead exercise stays dead because its repair moves the fingerprint though no word changed."""
-    assert _exercise_repair_faults(tmp_path) == ([], [])
+@pytest.mark.parametrize("main_moved", [False, True])
+def test_repaired_exercise_moves_its_fingerprint_without_a_new_reading(tmp_path: Path, main_moved: bool) -> None:
+    """Defect class: a dead exercise stays dead because its repair moves the fingerprint though no word changed,
+    or because the files of other work that landed on main are counted as part of the repair."""
+    assert _exercise_repair_faults(tmp_path, main_moved=main_moved) == ([], [])
 
 
+@pytest.mark.parametrize("main_moved", [False, True])
 @pytest.mark.parametrize("fault", ["answer", "word-outside", "activities", "lesson-text", "component", "other-page", "frontend-scope", "not-listed"])
-def test_exercise_repair_that_changes_words_or_sources_needs_a_reading(tmp_path: Path, fault: str) -> None:
+def test_exercise_repair_that_changes_words_or_sources_needs_a_reading(tmp_path: Path, fault: str, main_moved: bool) -> None:
     """Defect class: changed words, any other changed file, or an unlisted page pass as the repair of an exercise."""
-    without_page, with_page = _exercise_repair_faults(tmp_path, fault)
+    without_page, with_page = _exercise_repair_faults(tmp_path, fault, main_moved=main_moved)
     assert any("before-check.json" in f and "b1/verbs" in f for f in without_page)
     assert any("before-check.json" in f and "b1/verbs" in f for f in with_page)
 
