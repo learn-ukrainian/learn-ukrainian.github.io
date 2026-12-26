@@ -45,7 +45,7 @@
           "kind": "stronger",
           "said": "Хойнів: на заході, біля Лігниці",
           "why": "Джерело підтверджує, що Хойнів лежить на заході Польщі (а Слабіг, с. 172, відносить його до Злоторийського повіту Нижньої Сілезії), але жодне з наведених джерел не вказує, що Хойнів розташований біля Лігниці.",
-          "settled": "kept: Вікіпедія (pl), «Chojnów»: «w powiecie legnickim»; за координатами статей до Лігниці 17,5 км."
+          "settled": "corrected"
         },
         {
           "words": "755e0b96",
@@ -261,7 +261,7 @@
           "kind": "uncheckable",
           "said": "Хойнів: на заході, біля Лігниці",
           "why": "Відкрив розповідь Кочанського й карту. Захід Польщі підтверджено. Відстані від Хойнова до Лігниці в розповіді немає, окремого географічного джерела не знайдено.",
-          "settled": "kept: Вікіпедія (pl), «Chojnów»: «w powiecie legnickim»; за координатами статей до Лігниці 17,5 км."
+          "settled": "corrected"
         },
         {
           "words": "d7116521",
@@ -393,7 +393,7 @@
           "kind": "stronger",
           "said": "Хойнів: на заході, біля Лігниці",
           "why": "Джерела підтверджують, що Хойнів на заході Польщі (Нижня Сілезія), але жодне джерело на сторінці не каже «біля Лігниці».",
-          "settled": "kept: Chojnów lists Legnica as 18 km away. https://promocja.chojnow.eu/o_naszym_miescie%2Cm1%2Cs100.html"
+          "settled": "corrected"
         },
         {
           "words": "c45ef1ed",
@@ -576,6 +576,18 @@
           "settled": "kept: The PDF at the exact cited URL opened in the web reader. Page 1 is headed «Wspólne oświadczenie Prezydenta RP i Prezydenta Ukrainy» and dated 27 April 2007 in Warsaw. The accompanying Radio Svoboda link also opens. The automated HTTP 403 does not indicate a wrong document."
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 14,
+      "of": 590,
+      "text": "ada8a00b",
+      "faults": []
     }
   ],
   "sentences": {
@@ -591,16 +603,16 @@
     "sections 4": "dd2af616 d9bee213 37bb2a61 78f84ba7 69638df1 849e59e3 e2bef257 5b8d1433 293f56e4 7563256b f238788e 8a4eb71b 01c2bd24 f4dc470b fb36a968 0e1b62e3 a24fe71c 884d542b 878ff4b6 e1476de2 dd4dfbb0 52816f87 612b824d 3badd7b8 751fc8e7 ca3f09c2 b24d9d19 c05f13d1 91a63dc1 4f987128",
     "sections 5": "62013728 559deec9 d4d6edd7 cfcf6161 4ad4462b eb68f558 6c28c66a 31d5fdaf 632c03dd 010c5e8e 4de97118 b2f18fcc 58fb302a ba609c7d 45c077fa 3ce3cfd7 51ce4cbb aea47da5 3b3095ad d0c39a9b 32f6216c 28d967ae 36ed80ef 343fdb47 5c0ecc47 9f1d26b7 9ffcfc51 e4686788 410991ed 1136ae7d 9a14bb30 73254e2f bf627dc6 a5c5fba0 a287c0e4 4d13c498 b8aee267 115d4c4e 61b2df21 f19212f0 13de0780 76d37c16 d97eb2a3 7cab5a70 7f64b794 837cd447 84d5ebdd 4736f123 89f74e23 3266d66c",
     "sections 6": "366007fc f520776d b20187c7 ccdb9762 0e9012c4 26122034 4001e888 b61fb9dd a2c65801 264318a0 e1bd622f 136ba9a5 a9aab463 bf77b22b ab720d5f 39acc27c 12a0d4c8 a4d556cd 51670efc cffdeb88 87566e9b fafe908b 7e395420 9cd429fc 09d11eea 0ca342a6 894bb611 29fc02aa 2dd1be42 567269be 5a5145f9 11cbc327 24581553 cebe6e24 8e9c8720 d5931fc2 c91a7377 31242480 dbd9698a dd5af9f7 d769fc92 190c7603 7227e318 8171ffd7 1186935a efe9b1c5 350f223f 7c07f4fa 9c2fe594 cd026583 de7f6a3b feaa4045",
-    "sections 7": "29ae880d 4b5edd7b 5ad55b80 b47f30c1 850b958e d1956332 a9cb1468 c4956338 fd578b29 f6059536 9ac1274c 4d740a56 fd153bbb 03b0c0ad 9f155288 9ff5b45a 938ac89e 4d78d399 a7c9af98 b994030b 65593f3c 336c9a9a 6b7aeb78 f901e9ee 22235a37 530bf28f 4740aa92 05c3a93f bbe28323 a0f99e19 cf438149 b89995fc 0e1447b8 86af9a34 8d0d7a79 0fab6325 79f31db1 19702660 4dc7d849 2b243a67 d809c01f 55ea9915 801db8fd",
+    "sections 7": "03e12310 4b5edd7b 5ad55b80 b47f30c1 850b958e d1956332 a9cb1468 c4956338 fd578b29 f6059536 9ac1274c 4d740a56 fd153bbb 03b0c0ad 9f155288 9ff5b45a 938ac89e 4d78d399 a7c9af98 b994030b 65593f3c 336c9a9a 6b7aeb78 f901e9ee 22235a37 530bf28f 4740aa92 05c3a93f bbe28323 a0f99e19 cf438149 b89995fc e3800bcc 3b87967a 8d0d7a79 0fab6325 b3ad2d13 19702660 4dc7d849 2b243a67 d809c01f 55ea9915 801db8fd",
     "sections 8": "d06cd6e7 2836bc5b 3195543e c6e35bb4 ff00e6b6 66476478 678d48f6 dea7b6fc 645af80b 4adb27f5 1c56b14d a0e00531 b098e535 59f4ffad 42ca6e22 a364675a 715076dc 5a659f66 4228e773 23a976ed 203bfb45 0379c05c 33da9119 3121dea1 2a071063 ea820923 f08d79e0 a88c2fbc 87a5d5e9 5c7a96b4 27554433 e89c1ce4 3f996066 3fc50213 9f846015 3725e9db 6e54bedd 826d7f5e 9ac73b01 297e45a0 8d7cd673",
-    "sections 9": "f8cc8258 c930859d 2098c533 db3fbe69 da92015b 7ef3e671 5897df3b a37b4f97 d3c6f8c0 c82b870d 889bc278 37368529 c99554d7 9c224a63 639c84e6 471c6cd8 dad80395 0a9cfc5d 84759c1e 749ac8e5 3dfb90ee 221422e3 a4d95d45 56db52f2 981b1ddc 496a0e2c c2da63dc a243314d b93aed34 7857ebaf",
+    "sections 9": "dfa589d8 9b799ed6 2098c533 db3fbe69 da92015b 7ef3e671 5897df3b 1261f738 d3c6f8c0 c82b870d 889bc278 37368529 c99554d7 9c224a63 639c84e6 471c6cd8 dad80395 cb3679ef ab60f597 ede78b3b 3dfb90ee 221422e3 a4d95d45 56db52f2 981b1ddc 496a0e2c c2da63dc a243314d b93aed34 7857ebaf",
     "sections 10": "2425a052 60d96d52 3be9550d 83a691c8 e98508ba cebf1bab 5061569c 39715a4f 9353eea1",
     "sections 11": "27b70a41 51fdd1d2 ec68d1c8 2e859116 ec881bec 29c6ec0b af78b70b 5df70687 d1ecf140 de42a370 e464017a 3efe4c2b 16f7a627 a47aec44 acc2e901 86be2d53 eb79aa3f f35be01e 28811ac3 0ce403ce 02173e24 3f1c81b2 489831df e7a3a97a d3c239cd b3861ce9 76d78b99 fd5c04c1 26d78176 bb7ad934 1d28fc86 46432be4",
     "sections 12": "aaf8a968 82547938 70fcbad0 06f7a96b 79cc7b7d 2c9ca43e 38c67143 f82d5016 9f79482f 635a206d c819967c 4c711273 2fea180b 064ae429 4d6cf126",
     "sections 13": "be9bba39 d5fe5685 e7e5bd2f e0c35342 979f02e4 7275938b aded8590 c5356124 8fac36dc 14ca45a1 a6cbafb7 d4c73395",
-    "sections 14": "120b7827 d009c317 1c9be4b3 9fdcfdc5 8a27e41b a58da6b4 7efdbdc5 dd8d7d31 3cdedc08 527a93be 963f4937 e25b5814 6f16b3e4 7c651e9a 81e4595a 667879e5 6f7a3e2a 771b53b6 fad6e28a eb6d7905 fe3f86da 92bf173d eb90a1ac 3b965929 7ff95cf5 5da34cdb 500d0c98 a05b76c0 c7927c72 2b6995a8 4744f9b0 cf14c4e1 d97de86a a28c0b54 db1a9e0c f2959d73 acfd5b75 2b2e970c 10099e05 0ccac206",
+    "sections 14": "9ff337c8 d009c317 1c9be4b3 9fdcfdc5 8a27e41b a58da6b4 7efdbdc5 dd8d7d31 3cdedc08 527a93be 963f4937 e25b5814 6f16b3e4 7c651e9a 81e4595a 667879e5 6f7a3e2a 771b53b6 fad6e28a eb6d7905 fe3f86da 92bf173d eb90a1ac 3b965929 7ff95cf5 5da34cdb 500d0c98 a05b76c0 c7927c72 2b6995a8 4744f9b0 cf14c4e1 d97de86a a28c0b54 db1a9e0c f2959d73 acfd5b75 99226af4 10099e05 0ccac206",
     "sections 15": "d24ac33b 766cbce8 e1c3e732 bc57f187 1a363ca5 1f6984ce 5e5e45f2 2074a8ef 5b2b15b2 2c0ada25 e9b2e8ca 63d31755 7b90c15e b2b04bab b904ee97 28f08766 6bb2dea7 3751dc8a 2d19df80 222e5ef8 d35df890 4dcead75 cd1b767c c322694a 3b4cd9d0 d59ec6ef a99a4cfb 8c77388e 27b9fbf6 1ee213e3 c42f4fda 8ba2162b 38322ff7 b6716dae 0553db6e 217ed200 45db7edd 51be7eaa 0e8f9ca0",
-    "sections 16": "9fa892e7 8388a6c0 25b21227 326d0fb8 fb97ba5a 60d45e40 900dfb97 d10cea22 f2a534cb cf214cd9 81300c29 9ce3ccee 334d10cd 1eed085c 81df201b 071fe441 f530ff0f 1588ed24 a3ce9764 631fc210 7a2f8486 51138204 89eb180f 59dade72 f95a4f33 1a3253ef 68ac1fd3 b59b789b f1588317 64ede608 44b72228",
+    "sections 16": "84a63013 8388a6c0 25b21227 326d0fb8 fb97ba5a 60d45e40 900dfb97 d10cea22 f2a534cb cf214cd9 81300c29 9ce3ccee 334d10cd 1eed085c 81df201b 071fe441 d51ba7fa 1588ed24 a3ce9764 631fc210 7a2f8486 51138204 89eb180f 59dade72 f95a4f33 1a3253ef 68ac1fd3 b59b789b f1588317 64ede608 44b72228",
     "sections 17": "705b8de4 8e354c96 d4d29767 11621e24 4e24be8e ddc6141c cffe2552 b85881c9 178ed0c3 f15507d2 8d9eb613 621779d1 10462ff7",
     "whats_new": "d70fd223 0429e0b0 834dd313 1293a4b5 ace7694b 5a72ff44 2070aba4"
   }
