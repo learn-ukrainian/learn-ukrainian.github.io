@@ -3474,22 +3474,23 @@ def _expand_literary_neighbors(match: dict, *, include_russian: bool = False) ->
 
     parent_key = str(match.get("parent_key", "")).strip()
     chunk_id = str(match.get("chunk_id", "")).strip()
-    rows = conn.execute(
-        """
-        SELECT id, chunk_id, work_id, text
-        FROM literary_texts
-        WHERE (work_id = ? OR source_file = ?)
-        ORDER BY id
-        """,
-        (parent_key, parent_key),
+    # A store may have no index on source_file, and then the OR below reads the whole
+    # table. Only a key that names a source file needs it, so list those names once
+    # per generation and answer every other key from the work_id index.
+    source_files = _reader_metadata(conn, "literary_source_files", lambda: frozenset(
+        str(row[0]) for row in conn.execute("SELECT DISTINCT source_file FROM literary_texts")
+    ))
+    where, params = "work_id = ?", [parent_key]
+    if parent_key in source_files:
+        where, params = "(work_id = ? OR source_file = ?)", [parent_key, parent_key]
+    # Find the neighbours first; only their texts are read.
+    keys = conn.execute(
+        f"SELECT id, chunk_id FROM literary_texts WHERE {where} ORDER BY id", params
     ).fetchall()
-    if not rows:
-        return match
-
     target_index = next(
         (
             index
-            for index, row in enumerate(rows)
+            for index, row in enumerate(keys)
             if str(row["chunk_id"] or "") == chunk_id
         ),
         None,
@@ -3497,15 +3498,24 @@ def _expand_literary_neighbors(match: dict, *, include_russian: bool = False) ->
     if target_index is None:
         return match
 
+    start = max(0, target_index - 1)
+    window_ids = [row["id"] for row in keys[start:target_index + 2]]
+    window = conn.execute(
+        f"""
+        SELECT id, chunk_id, work_id, text
+        FROM literary_texts
+        WHERE id IN ({",".join("?" * len(window_ids))})
+        ORDER BY id
+        """,
+        window_ids,
+    ).fetchall()
+    target = window[target_index - start]
     if not include_russian and is_russian_literary_row(
-        str(rows[target_index]["work_id"] or ""),
-        str(rows[target_index]["chunk_id"] or ""),
+        str(target["work_id"] or ""),
+        str(target["chunk_id"] or ""),
     ):
         return match
 
-    start = max(0, target_index - 1)
-    end = min(len(rows), target_index + 2)
-    window = rows[start:end]
     if include_russian:
         context_rows = window
     else:
