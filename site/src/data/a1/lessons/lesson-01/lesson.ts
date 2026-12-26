@@ -237,7 +237,7 @@ export const exercises = {
   },
   situations: [
     situation('It’s evening. You greet a close friend at the door.', [['pryvit', true, HI], ['dobryi-den', false, HELLO], ['mene-zvaty', false, NAME]]),
-    situation('It’s noon. You walk into a pharmacy.', [['dobryi-den', true, HELLO], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
+    situation('It’s noon. You walk into a pharmacy where you don’t know anybody.', [['dobryi-den', true, HELLO], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
     situation(`Someone asks you **${recordings['yak-vas-zvaty'].uk}**`, [['mene-zvaty', true, NAME], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
     situation('Someone has just told you their name.', [['duzhe-pryiemno', true, NICE], ['yak-vas-zvaty', false, QUESTION], ['pryvit', false, HI]]),
   ],
@@ -396,7 +396,7 @@ export const lesson: Lesson = {
         { heading: 'Exercises' },
         { exercise: { kind: 'match', name: 'Five phrases', instruction: 'Tap each phrase to hear it, then tap its meaning.', ...exercises.phrases } },
         { exercise: { kind: 'quiz', name: 'What do you say?', instruction: 'Choose what you’d say in each situation.', questions: exercises.situations } },
-        { exercise: { kind: 'order', name: 'A first conversation', instruction: 'Tap the lines in the right order. You hear each line as you tap it.', ...exercises.order } },
+        { exercise: { kind: 'order', name: 'A first conversation', instruction: 'You greet someone and ask their name, and they answer. Tap the lines in the right order. You hear each line as you tap it.', ...exercises.order } },
         { exercise: { kind: 'talk', name: 'You and Anna', instruction: 'Listen to Anna and say your own lines aloud.', title: 'A first meeting', exchanges: exercises.talk } },
       ],
     },

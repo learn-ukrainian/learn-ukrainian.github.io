@@ -104,6 +104,8 @@ A second teacher reading saw the repaired page. Not taken from it: “супер
 | “Once you’ve exchanged names, either of you can say” | “When someone has told you their name, you can say” | It now agrees with exercise 15. |
 | Exercise 3, п: Приві́т! | суп | The exercise is about the small letter. |
 | Exercise 15: “You greet a close friend at the door.” | “It’s evening. You greet a close friend at the door.” | By day До́брий день! is right for a friend too, so the question had two answers. Sol found it in the Ukrainian check. |
+| Exercise 15: “You walk into a pharmacy.” | “You walk into a pharmacy where you don’t know anybody.” | A friend may work there, and then Приві́т! is right too. Sol. |
+| Exercise 16: “Tap the lines in the right order.” | “You greet someone and ask their name, and they answer. Tap the lines in the right order.” | Anna gives her own name first in exercise 17, so there was a second good order. Sol. |
 | Exercise 19, Приві́т! as a reply to Як вас зва́ти? | The feedback now says that the question asks for a name | It did not say why the answer is wrong. |
 
 On a screen of 320 px words such as молоко́ and “restaurant” were broken in the middle, and the kind of exercise 12 lay over its number. Both are repaired in the design of the lesson page. Italics there now have a serif font, because the sans-serif of the text only leans the letters.
