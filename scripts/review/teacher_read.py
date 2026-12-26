@@ -4026,20 +4026,27 @@ def _proof_body(text: str) -> tuple[str, set[str]]:
 
 
 def _owner_question(notes: str) -> bool:
-    # Keep wrapped prose together. A heading or an owner label applies to the
-    # list underneath it, while an ordinary bullet applies only to itself.
-    prose = OWNER_QUESTION_RE.sub("", notes).casefold()
-    owner_section = False
+    # Explicit questions need no question mark. A heading also scopes the
+    # bullets and subheadings below it, until a peer heading ends the section.
+    prose = OWNER_QUESTION_RE.sub("", notes).casefold().replace("**", "").replace("__", "")
+    label = r"\bquestions? (?:for|to) (?:the )?owner\b"
+    prose = re.sub(rf"{label}[:\s]+(?:[-*+]\s+)?(?:none|all answered)[.!]?[ \t]*$", "owner:", prose, flags=re.M)
+    owner_level = 0
     for block in re.split(r"\n(?=[ \t]*(?:\n|[-*+|#]|\d+[.)]\s))", prose):
         text = _clean_space(block)
+        level = len(text) - len(text.lstrip("#"))
+        if level and level <= owner_level:
+            owner_level = 0
         names_owner = bool(re.search(r"\bowner\b", text))
-        if text.startswith("#") or text.rstrip("*_").endswith(":"):
-            owner_section = names_owner
-        if not (names_owner or owner_section):
+        if names_owner and (level or text.endswith(":")) and not owner_level:
+            owner_level = level or 7
+        if not (names_owner or owner_level):
             continue
         if re.fullmatch(r"no (?:question|decision|approval) (?:is )?(?:needed|required) (?:from|of) (?:the )?owner[.!]?", text):
             continue
-        if "?" in text or re.search(
+        if re.fullmatch(rf"no {label}(?: remains?)?[.!]?", text):
+            continue
+        if "?" in text or re.search(label, text) or re.search(
             r"\b(?:ask|awaiting|waiting|decide|decision|choose|approve|confirm|needs?|should|must)\b", text
         ):
             return True
