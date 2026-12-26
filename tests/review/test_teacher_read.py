@@ -723,9 +723,10 @@ def _exercise_repair_faults(root: Path, fault: str | None = None) -> tuple[list[
     if fault != "no-source-on-base":
         (lesson / "activities.yaml").write_text("answers: [писав]\n", encoding="utf-8")
     frozen_import = "import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';\n"
-    component = root / "site/src/components/MarkTheWords.tsx"
-    component.parent.mkdir(parents=True)
-    component.write_text("export default () => text;\n", encoding="utf-8")
+    code = {"component": root / "site/src/components/MarkTheWords.tsx", "package": root / "packages/activity-kit/src/utils.tsx"}
+    for file in code.values():
+        file.parent.mkdir(parents=True)
+        file.write_text("export default () => text;\n", encoding="utf-8")
     old = _write_exercise_page(
         root,
         [("Unjumble", ORDER_WORDS), ("MarkTheWords", {} if fault == "exercise-gone" else {"isUkrainian": False})],
@@ -734,15 +735,15 @@ def _exercise_repair_faults(root: Path, fault: str | None = None) -> tuple[list[
     waiting = tr.waiting_path(root)
     waiting.parent.mkdir(parents=True)
     waiting.write_text(json.dumps({} if fault == "not-listed" else {"b1/verbs": old}), encoding="utf-8")
-    _git(root, "add", "curriculum", "plans", "site/src")
+    _git(root, "add", "curriculum", "packages", "plans", "site/src")
     _git(root, "commit", "-m", "base")
 
     if fault == "activities":
         (lesson / "activities.yaml").write_text("answers: [довго]\n", encoding="utf-8")
     if fault == "lesson-text":
         (lesson / "module.md").write_text("Прочитайте цей текст.\n", encoding="utf-8")
-    if fault == "component":
-        component.write_text("export default () => 'Інший текст.';\n", encoding="utf-8")
+    if fault in code:
+        code[fault].write_text("export default () => 'Інший текст.';\n", encoding="utf-8")
     mark, words = REPAIRED_MARK, dict(MARK_WORDS)
     if fault == "answer":
         mark, words["answers"] = mark.replace('`["писав"]`', '`["довго"]`'), ["довго"]
@@ -777,7 +778,7 @@ def test_repaired_exercise_moves_its_fingerprint_without_a_new_reading(tmp_path:
     assert _exercise_repair_faults(tmp_path) == ([], [])
 
 
-@pytest.mark.parametrize("fault", ["answer", "word-outside", "activities", "lesson-text", "component", "no-source-on-base", "not-listed"])
+@pytest.mark.parametrize("fault", ["answer", "word-outside", "activities", "lesson-text", "component", "package", "no-source-on-base", "not-listed"])
 def test_exercise_repair_that_changes_words_or_sources_needs_a_reading(tmp_path: Path, fault: str) -> None:
     """Defect class: changed words, a changed source or component, or an unlisted page pass as the repair of an exercise."""
     without_page, with_page = _exercise_repair_faults(tmp_path, fault)
