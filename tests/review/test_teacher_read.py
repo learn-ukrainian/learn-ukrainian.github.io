@@ -1070,7 +1070,7 @@ def test_prepare_and_start_build_plan_packet_and_respect_limits(tmp_path: Path) 
         skip_screenshot=True,
     )
     assert manifest["tutor_sha256"] == tr.sha256_file(tutor)
-    lines = json.loads(next(out_dir.glob("read-*.json")).read_text())
+    lines = json.loads(next(out_dir.glob("read-*.json")).read_text())["lines"]
     assert tr._fingerprint_payload("a1/lesson-01", lines) == manifest["fingerprint"]
     assert manifest["recordings_checked"] is False
     assert tr.SHA256_RE.fullmatch(manifest["plan_sha256"])
@@ -3557,3 +3557,41 @@ def test_reader_json_keeps_unicode_line_separators_in_a_quoted_sentence() -> Non
     point = {"place": "p1", "issue": "wrong year", "quote": "Year\u20282001"}
     response = json.dumps({"must": [point]}, ensure_ascii=False)
     assert tr._read_answers(response + "\n" + response) == [{"must": [point]}] * 2
+
+
+@pytest.mark.parametrize(("old", "new"), [
+    ("The word is alltogether.", "The word is all together."),
+    ("1058. The king issued a charter.", "1059. The king issued a charter."),
+])
+def test_case_4_14_real_spacing_and_year_corrections_are_visible(old: str, new: str) -> None:
+    assert tr._quote_text(old) != tr._quote_text(new)
+
+
+@pytest.mark.parametrize("line", ["- a cave (feedback: Look at the sign.)", "**term** — Its meaning."])
+def test_case_4_14_accepts_a_repaired_line_as_the_reader_saw_it(tmp_path: Path, line: str) -> None:
+    page = "bio/test-person"
+    dist = tmp_path / "site/dist"
+    html = dist / page / "index.html"
+    html.parent.mkdir(parents=True)
+    html.write_text("<main>Story</main>")
+    markdown = dist / f"{page}.md"
+    markdown.write_text(line)
+    _write_bio(tmp_path, text="a cave", extra={"role": "term", "name": "Its meaning."})
+    out = tmp_path.parent / f"{tmp_path.name}-reading"
+    tutor = tmp_path / "tutor.txt"
+    tutor.write_text("test")
+    tr.prepare_reading(page, out_dir=out, tutor_path=tutor, root=tmp_path, skip_screenshot=True)
+    point = {"place": "p1", "issue": "typo"}
+    original = _answer(tmp_path, page, [{**point, "quote": (out / "page.txt").read_text().strip()}])
+    _write_bio(tmp_path, text="Other change.")
+    for fixed in (False, True):
+        if fixed:
+            markdown.write_text("Correct.")
+        _, faults = tr.record_reading(
+            page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+            must=[{**point, "status": "repaired", "proof": "Corrected the text in entry.json:5."}],
+            before_fingerprint=json.loads(original)["fingerprint"], before_text=list(out.glob("read-*.json")),
+            response=original + "\n" + _answer(tmp_path, page), root=tmp_path,
+            step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
+        )
+        assert bool(faults) != fixed, faults

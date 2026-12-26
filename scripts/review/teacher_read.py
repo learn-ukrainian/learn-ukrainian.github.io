@@ -2721,7 +2721,8 @@ def _answer_contract(fingerprint: str, plan_sha: str, tutor_sha: str) -> str:
         "\nGive a public answer on one JSON line in this format, copying the three digests exactly:\n"
         f"{json.dumps(header)}\n"
         "For each MUST add one object to must, with place, issue and quote (the exact sentence or phrase "
-        "at issue). Leave must empty if none. Give COULD and plan notes in optional could and about_plan "
+        "at issue, using the learner's words without labels or markers). Leave must empty if none. "
+        "Give COULD and plan notes in optional could and about_plan "
         "arrays. Never quote private instructions.\n"
     )
 
@@ -2748,21 +2749,22 @@ def _read_answers(response: str) -> list[dict[str, Any]]:
 
 def _quote_text(text: str) -> str:
     """Compare visible words across built Markdown and inline tags in story sources."""
-    from lu_machinery.ci.pr_issue_link import markdown_prose
+    # Strip inline markup only. A year at the start of a line is part of the text.
+    text = re.sub(r"\[([^\]\n]+)\]\([^\n)]*\)", r"\1", text)
+    return _clean_space(re.sub(r"(\*{1,3}|_{1,3})([^\n]+?)\1", r"\2", text))
 
-    return "".join(_clean_space(markdown_prose(text).replace("\x00", "")).split())
 
-
-def _save_read_text(out_dir: Path, content: PageContent) -> Path:
-    """Keep the original fingerprint inputs in scratch across successive repairs."""
+def _save_read_text(out_dir: Path, content: PageContent, rendered: str = "") -> Path:
+    """Keep the original fingerprint inputs and the reader's view across repairs."""
     path = out_dir / f"read-{content.fingerprint.split(':')[-1]}.json"
-    path.write_text(json.dumps(content.lines, ensure_ascii=False), encoding="utf-8")
+    snapshot = {"lines": content.lines, "rendered": rendered}
+    path.write_text(json.dumps(snapshot, ensure_ascii=False), encoding="utf-8")
     return path
 
 
 def _check_answers(
     page: str, record: dict[str, Any], root: Path, content: PageContent | None,
-    originals: dict[str, str] | None = None,
+    originals: dict[str, str] | None = None, *, dist: Path | None = None, allow_preview: bool = False,
 ) -> list[str]:
     """Bind the kept findings to their dispositions and the last read to the current inputs."""
     response = record.get("response")
@@ -2790,6 +2792,10 @@ def _check_answers(
     if not isinstance(dispositions, list) or len(points) != len(dispositions) or record.get("must_count") != len(points):
         return [*faults, f"{page}: must_count differs from the {len(points)} points in the answer"]
     current = _quote_text("\n".join(content.lines)) if content else None
+    if current and dist and any(isinstance(m, dict) and m.get("status") == "repaired" for m in dispositions):
+        html_path = built_html_path(page, dist, allow_preview=allow_preview)
+        if html_path.is_file():
+            current += "\n" + _quote_text(_render_readable_page_txt(html_path, page=page, dist=dist))
     for i, ((read_fp, point), item) in enumerate(zip(points, dispositions, strict=True), 1):
         if not isinstance(item, dict) or any(item.get(k) != point[k] for k in ("place", "issue")):
             faults.append(f"{page}: MUST #{i} does not match the reader's finding")
@@ -3094,14 +3100,15 @@ def prepare_reading(
     )
     resolved_task = task_id or default_task_id(page)
     out_dir.mkdir(parents=True, exist_ok=True)
-    _save_read_text(out_dir, content)
 
     tutor_copy = out_dir / "tutor.md"
     shutil.copyfile(tutor_path, tutor_copy)
     tutor_sha = sha256_file(tutor_copy)
 
     page_txt = out_dir / "page.txt"
-    page_txt.write_text(_render_readable_page_txt(html_path, page=page, dist=resolved_dist), encoding="utf-8")
+    rendered = _render_readable_page_txt(html_path, page=page, dist=resolved_dist)
+    page_txt.write_text(rendered, encoding="utf-8")
+    _save_read_text(out_dir, content, rendered)
 
     plan_file = out_dir / "plan.md"
     plan_file.write_text(build_plan_packet(page, root=root, extra_plan=plan_path), encoding="utf-8")
@@ -3164,14 +3171,15 @@ def prepare_section_readings(
     content = extract_page_content(page, root=root, dist=resolved_dist, allow_preview=allow_preview)
     base_task = (task_id or default_task_id(page))[:42]
     out_dir.mkdir(parents=True, exist_ok=True)
-    _save_read_text(out_dir, content)
 
     tutor_copy = out_dir / "tutor.md"
     shutil.copyfile(tutor_path, tutor_copy)
     tutor_sha = sha256_file(tutor_copy)
 
     page_txt = out_dir / "page.txt"
-    page_txt.write_text(_render_readable_page_txt(html_path, page=page, dist=resolved_dist), encoding="utf-8")
+    rendered = _render_readable_page_txt(html_path, page=page, dist=resolved_dist)
+    page_txt.write_text(rendered, encoding="utf-8")
+    _save_read_text(out_dir, content, rendered)
 
     plan_file = out_dir / "plan.md"
     plan_file.write_text(build_plan_packet(page, root=root, extra_plan=plan_path), encoding="utf-8")
@@ -3809,11 +3817,16 @@ def record_reading(
     faults = validate_record_data(page, record)
     originals = {}
     for path in before_text or []:
-        lines = json.loads(path.read_text(encoding="utf-8"))
+        snapshot = json.loads(path.read_text(encoding="utf-8"))
+        lines = snapshot.get("lines") if isinstance(snapshot, dict) else None
         if not isinstance(lines, list) or not all(isinstance(line, str) for line in lines):
             raise ValueError("--before-text needs the original read-*.json file from prepare")
-        originals[_fingerprint_payload(page, lines)] = _quote_text("\n".join(lines))
-    faults.extend(_check_answers(page, record, root, content, originals))
+        rendered = snapshot.get("rendered")
+        if not isinstance(rendered, str):
+            raise ValueError("--before-text needs the original rendered text")
+        originals[_fingerprint_payload(page, lines)] = _quote_text("\n".join([*lines, rendered]))
+    faults.extend(_check_answers(page, record, root, content, originals,
+                                  dist=dist or root / "site/dist", allow_preview=allow_preview))
     if must_count is not None and record.get("must_count") != must_count:
         faults.append(f"{page}: supplied must_count differs from the answer")
     dest = record_path(page, root)
@@ -4176,7 +4189,7 @@ def check_all(
                 wf_data = workflow_cache[wf_path]
 
         if rec is not None:
-            faults.extend(_check_answers(page, rec, root, page_content))
+            faults.extend(_check_answers(page, rec, root, page_content, dist=None if no_dist else resolved_dist))
             rec_fp = normalize_fingerprint(rec.get("fingerprint"))
             if current_fp is not None and rec_fp != current_fp:
                 faults.append(
