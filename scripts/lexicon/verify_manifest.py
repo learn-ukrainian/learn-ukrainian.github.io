@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -44,6 +45,20 @@ DEFAULT_CURRICULUM = ROOT / "curriculum" / "l2-uk-en" / "curriculum.yaml"
 # gate-ran provenance marker (e.g. a manually-edited manifest). Co-located with this
 # script so it is always present in worktrees (unlike gitignored data/).
 DEFAULT_SHRINK_ALLOWLIST = ROOT / "scripts" / "lexicon" / "shrink_allowlist.yaml"
+
+
+def _resolve_conformance_store(
+    store: StoreId, explicit: Path | None
+) -> tuple[Path, StoreRefusal | None]:
+    """Resolve a conformance store, distinguishing absent defaults from refused overrides."""
+    if explicit is not None:
+        return explicit, None
+    resolved = resolve_store(store, ROOT)
+    if isinstance(resolved, StoreRefusal):
+        if resolved.reason == "store_missing" and not os.environ.get(f"LU_{store.upper()}_DB"):
+            return unavailable_store_path(store), None
+        return unavailable_store_path(store), resolved
+    return resolved.path, None
 
 
 def _store_path(store: StoreId, explicit: Path | None) -> Path:
@@ -250,8 +265,12 @@ def conformance(
     )
     # Pass paths, not opened lookups: validate() opens read-only VESUM/heritage
     # lookups and closes them in its finally block.
-    vesum_db = _store_path("vesum", vesum_path)
-    sources_db = _store_path("sources", sources_path)
+    vesum_db, vesum_refusal = _resolve_conformance_store("vesum", vesum_path)
+    if vesum_refusal is not None:
+        raise RuntimeError(f"vesum store refused ({vesum_refusal.reason})")
+    sources_db, sources_refusal = _resolve_conformance_store("sources", sources_path)
+    if sources_refusal is not None:
+        raise RuntimeError(f"sources store refused ({sources_refusal.reason})")
     return validate(
         manifest,
         vesum=vesum_db if vesum_db.exists() else None,
@@ -324,8 +343,14 @@ def run(
 
     conf: list = []
     if run_conformance:
-        vesum_db = _store_path("vesum", vesum_path)
-        sources_db = _store_path("sources", sources_path)
+        vesum_db, vesum_refusal = _resolve_conformance_store("vesum", vesum_path)
+        sources_db, sources_refusal = _resolve_conformance_store("sources", sources_path)
+        for refusal in (vesum_refusal, sources_refusal):
+            if refusal is not None:
+                print(
+                    f"\n=== CONFORMANCE GATE: {refusal.store} store refused ({refusal.reason}) — do NOT commit ==="
+                )
+                return 2
         conf = conformance(
             manifest, curriculum_path=curriculum_path, vesum_path=vesum_db, sources_path=sources_db
         )

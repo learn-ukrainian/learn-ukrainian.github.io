@@ -195,10 +195,18 @@ def test_help_documents_scratch_lifetime_and_overrides(capsys):
         textbook.main(["--help"])
     assert exc.value.code == 0
     help_text = capsys.readouterr().out
-    for text in ("--candidates-out", "--plan-out", "TMPDIR", "caller owns cleanup", "--apply --write", "Exit codes:"):
+    for text in (
+        "--db DB",
+        "resolved sources store",
+        "./textbooks.db",
+        "--candidates-out",
+        "--plan-out",
+        "TMPDIR",
+        "caller owns cleanup",
+        "--apply --write",
+        "Exit codes:",
+    ):
         assert text in help_text
-    assert "Textbook database (default: resolved sources store;" in help_text
-    assert "example ./textbooks.db)" in help_text
 
 
 def test_db_argument_uses_resolved_store_without_store_path_findings():
