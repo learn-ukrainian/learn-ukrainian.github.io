@@ -305,6 +305,32 @@ def is_nav_only_mdx_change(file_path: Path, base: str | None = None, cached: boo
 
     return bool(changed_lines) and all(NAV_FRONTMATTER_RE.match(line) for line in changed_lines)
 
+def is_exercise_form_only(file_path: Path, base: str | None = None, cached: bool = False) -> bool:
+    """Return true if the page differs only in the form of a repaired exercise (#14692).
+
+    Its words and answers then equal the base, so there is no source change to ask for.
+    """
+    from scripts.review.teacher_read import _exercise_forms
+
+    after = _page_bytes(file_path, cached)
+    if after is None:
+        return False
+    try:
+        ref = "HEAD"
+        if base and not cached:
+            ref = subprocess.check_output(
+                ["git", "merge-base", base, "HEAD"], cwd=PROJECT_ROOT, text=True, timeout=DEFAULT_GIT_TIMEOUT_SECONDS
+            ).strip()
+        before = subprocess.check_output(
+            ["git", "show", f"{ref}:{file_path.relative_to(PROJECT_ROOT).as_posix()}"],
+            cwd=PROJECT_ROOT,
+            encoding="utf-8",
+            timeout=DEFAULT_GIT_TIMEOUT_SECONDS,
+        )
+        return _exercise_forms(before)[0] == _exercise_forms(after.decode("utf-8"))[0]
+    except (OSError, ValueError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        return False
+
 def has_same_level_source_change(level: str, changed_files: set[Path]) -> bool:
     """Generated prev/next links may change when an adjacent module is added."""
     level_source_dir = SOURCE_DIR / level
@@ -384,6 +410,9 @@ def check_parity(mdx_files: list[Path], changed_files: set[Path], base: str | No
             continue
 
         if is_nav_only_mdx_change(mdx_path, base, cached) and has_same_level_source_change(level, changed_files):
+            continue
+
+        if is_exercise_form_only(mdx_path, base, cached):
             continue
 
         # Did any file in expected_source_dir or module meta change?

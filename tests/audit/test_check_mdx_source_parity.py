@@ -513,3 +513,65 @@ def test_files_mode_refuses_staged_mdx_when_no_source_change_on_branch(tmp_path,
     captured = capsys.readouterr()
     assert "MDX file changed but no source files changed" in captured.out
     assert "curriculum/l2-uk-en/a2/02-control/" in captured.out
+
+
+FROZEN_PAGE = """---
+title: Control
+---
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+
+Lesson text.
+
+<MarkTheWords client:only='react' isUkrainian={false}>
+  <MarkTheWordsActivity instruction="Mark." text="one two" correctWords={JSON.parse(`["one"]`)} />
+</MarkTheWords>
+"""
+REPAIRED_PAGE = """---
+title: Control
+---
+import MarkTheWords from '@site/src/components/MarkTheWords';
+
+Lesson text.
+
+<MarkTheWords client:only='react' isUkrainian={true} instruction="Mark." text="one two" answers={JSON.parse(`["one"]`)} />
+"""
+
+
+@pytest.mark.parametrize("staged", [False, True], ids=["changed-vs-base", "staged"])
+@pytest.mark.parametrize(
+    ("page", "exit_code"),
+    [
+        pytest.param(REPAIRED_PAGE, 0, id="form-only"),
+        pytest.param(REPAIRED_PAGE.replace('["one"]', '["two"]'), 1, id="answer"),
+        pytest.param(REPAIRED_PAGE.replace('text="one two"', 'text="one three"'), 1, id="exercise-word"),
+        pytest.param(REPAIRED_PAGE.replace("Lesson text.", "Other text."), 1, id="lesson-word"),
+    ],
+)
+def test_page_only_repair_passes_when_no_word_changes(tmp_path, monkeypatch, page, exit_code, staged):
+    """A repaired exercise needs no source change; a changed word or answer hidden in one still does."""
+    from scripts.audit import check_mdx_source_parity as parity
+
+    def git(*args):
+        subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@test.com", *args],
+                       cwd=tmp_path, check=True, capture_output=True, timeout=30)
+
+    mdx_file = tmp_path / "site/src/content/docs/a2/02-control.mdx"
+    mdx_file.parent.mkdir(parents=True)
+    mdx_file.write_text(FROZEN_PAGE)
+    git("init", "-b", "main")
+    git("add", ".")
+    git("commit", "-m", "base")
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    mdx_file.write_text(page)
+    git("add", ".")
+    if not staged:
+        git("commit", "-m", "repair")
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(parity, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(parity, "MDX_DIR", tmp_path / "site/src/content/docs")
+    monkeypatch.setattr(parity, "SOURCE_DIR", tmp_path / "curriculum/l2-uk-en")
+
+    args = ["--files", str(mdx_file)] if staged else ["--changed-vs-base", "origin/main"]
+    assert parity.main(args) == exit_code
