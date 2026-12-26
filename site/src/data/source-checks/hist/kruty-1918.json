@@ -570,6 +570,42 @@
       "text": "32f09858",
       "ids": "ef40b389 e5e7f59c 8a4366b9 fa12759f 0fd2a0ca 546e3c1d f000bc51 d91c3c09 60e52536 8e1fffdb 7771e8bf 5db37d1a 39e943fe e1c1f003 2c1e4f78 f0b3f4ee dc069d60 aea85d91 186df2bf 69923836 611f8c11 781b293b dc8f1aed 6aea2d38 8aa30d8f 22c102cf 1db599d1 1426de03 e0193383 fa63f3ec bd268fd9 5fdc9e2d cd719c47 ef9c3548 1caae747 f9cb181b 5a42eb8b 651cf3c1 8bae00d1 a134af81 699f922d 8fafc6f8 8214bcd7 7a9bbb81 b5ebcf6c ed8e2d60 f0ccc846 b87b69aa d431f1f5 4535ac72 4ae6f496 a629a062 66470af7 0873a978 ae8af9cc 1724b307 ab29e8d0 c82f744e 0e65665f 0310b42b fb059626 108f516b d90f56b1 f2ad1610 d7bb474f 09ab0340 ccac4302 feb8f7fa dc4d8afb 942250fb 35c375b4 6bc752a0 2df228c4 bbe5152e de8084d1 9e6102a9 47436c44 1827c5c5 160123e5 60b807b9 a3d1d00a",
       "faults": []
+    },
+    {
+      "page": "hist/kruty-1918",
+      "date": "2026-12-26",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 81,
+      "of": 654,
+      "text": "32f09858",
+      "ids": "ef40b389 e5e7f59c 8a4366b9 fa12759f 0fd2a0ca 546e3c1d f000bc51 d91c3c09 60e52536 8e1fffdb 7771e8bf 5db37d1a 39e943fe e1c1f003 2c1e4f78 f0b3f4ee dc069d60 aea85d91 186df2bf 69923836 611f8c11 781b293b dc8f1aed 6aea2d38 8aa30d8f 22c102cf 1db599d1 1426de03 e0193383 fa63f3ec bd268fd9 5fdc9e2d cd719c47 ef9c3548 1caae747 f9cb181b 5a42eb8b 651cf3c1 8bae00d1 a134af81 699f922d 8fafc6f8 8214bcd7 7a9bbb81 b5ebcf6c ed8e2d60 f0ccc846 b87b69aa d431f1f5 4535ac72 4ae6f496 a629a062 66470af7 0873a978 ae8af9cc 1724b307 ab29e8d0 c82f744e 0e65665f 0310b42b fb059626 108f516b d90f56b1 f2ad1610 d7bb474f 09ab0340 ccac4302 feb8f7fa dc4d8afb 942250fb 35c375b4 6bc752a0 2df228c4 bbe5152e de8084d1 9e6102a9 47436c44 1827c5c5 160123e5 60b807b9 a3d1d00a",
+      "faults": [
+        {
+          "words": "c5ee8b00",
+          "kind": "uncheckable",
+          "said": "«Нова Рада», 19 березня 1918 року; Збірник 2013, с. 53 ⟨https://web.archive.org/web/20160203215327id_/http://www.memory.gov.ua/sites/default/files/userupload…",
+          "why": "Посилання на «Нову Раду» від 19 березня 1918 року (Збірник 2013, с. 53) підтверджує список, але для твердження «Олелько — народна форма імені Олександр» у тексті й списках джерел сторінки не названо жодного джерела; на с. 53 збірника форми «Олелько» немає.",
+          "settled": "kept: Збірник 2013, с. 36–37, подає «Попович Олександр (Олелько)»: одна людина, дві форми імені; див. також 1.11"
+        },
+        {
+          "words": "cea26591",
+          "kind": "uncheckable",
+          "said": "Дані карти: © OpenStreetMap ⟨https://www.openstreetmap.org/copyright⟩ · Казарму позначено на вулиці, не на певному будинку: 1918 року вулиця звалася Московсь…",
+          "why": "Сторінка https://www.openstreetmap.org/copyright відкрилася (HTTP 200), але посилання https://life.pravda.com.ua/society/2022/09/8/250372/ повернуло HTTP 403 (блокування Cloudflare «Sorry, you have been blocked»), тому перейменування 2022 року перевірити не вдалося; крім того, на сторінці не названо джерела про те, що 1918 року вулиця, де містилася казарма, звалася Московською (Лоський і Бойко вказують лише Печерськ).",
+          "settled": "kept: архівна копія статті УП від 8 вересня 2022 року каже: «перейменування вулиці Московської на вулицю Князів Острозьких»; Збірник 2013, с. 43, дає адресу казарми: «Печерськ, Московська вул., Костянтинівська військова школа»"
+        },
+        {
+          "words": "fd7f4112",
+          "kind": "uncheckable",
+          "said": "Фундукліївську, 61 показано за теперішньою нумерацією.",
+          "why": "На сторінці й у списках джерел не названо джерела, за яким можна перевірити теперішню нумерацію будинку Фундукліївська, 61 (у примітці 54 подано лише посилання на ліцензійну сторінку OpenStreetMap https://www.openstreetmap.org/copyright).",
+          "settled": "kept: це пояснення до карти, його склав автор карти; див. також 2.29"
+        }
+      ]
     }
   ],
   "sentences": {
