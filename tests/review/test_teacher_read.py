@@ -19,12 +19,23 @@ VALID_DATE = "2026-12-25"
 VALID_OWNER_COMMENT_URL = (
     "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14150#issuecomment-800000001"
 )
-VALID_RESPONSE = "MUST: none"
 VALID_VERDICTS = {
     "ukrainian_check": VALID_OWNER_COMMENT_URL.replace("800000001", "800000002"),
     "final_read": VALID_OWNER_COMMENT_URL.replace("800000001", "800000003"),
 }
 VALID_ROLES = {"writer": "claude-opus-5-6", "editor": "gpt-6.3-astra", "reviewer": "gpt-6.2-sol"}
+
+
+def _answer(root: Path, page: str, points: list[dict[str, str]] | None = None, *, fingerprint: str | None = None) -> str:
+    pin = root / "docs/workflow/tutor.sha256"
+    pin.parent.mkdir(exist_ok=True, parents=True)
+    pin.write_text(VALID_TUTOR_SHA + "\n")
+    return json.dumps({
+        "fingerprint": fingerprint or tr.extract_page_content(page, root=root).fingerprint,
+        "plan_sha256": tr.sha256_bytes(tr.build_plan_packet(page, root=root).encode()),
+        "tutor_sha256": VALID_TUTOR_SHA,
+        "must": points or [],
+    })
 
 
 def _write_workflow(root: Path, kind: str = "a1", *, steps: list[dict[str, object]] | None = None, removed: list[dict[str, str]] | None = None) -> Path:
@@ -302,7 +313,7 @@ def test_changed_learner_text_or_stress_invalidates_record_but_metadata_does_not
         date_str=VALID_DATE,
         could_count=2,
         must=[],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'bio/danylo'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
@@ -341,7 +352,7 @@ def test_changed_a1_recording_does_not_change_text_fingerprint(tmp_path: Path) -
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-01'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
@@ -371,7 +382,7 @@ def test_new_word_receipt_invalidates_every_approval_after_sound(tmp_path: Path,
     _write_a1_receipt(tmp_path, sound=sound, recorded_at=times["sound"])
     record, faults = tr.record_reading(
         page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str="2026-12-24",
-        could_count=0, must=[], response=VALID_RESPONSE, verdicts=VALID_VERDICTS, **VALID_ROLES,
+        could_count=0, must=[], response=_answer(tmp_path, page), verdicts=VALID_VERDICTS, **VALID_ROLES,
         recorded_at=times["teacher_read"], step_timestamps=times,
         root=tmp_path, dist=dist,
     )
@@ -428,7 +439,7 @@ def _settle_lesson(root: Path, number: int, hour: int, *, published: bool = True
         times["publish"] = f"2026-12-25T{hour + 6:02d}:00:00Z"
     path, faults = tr.record_reading(
         page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE,
-        could_count=0, must=[], response=VALID_RESPONSE, verdicts=VALID_VERDICTS, **VALID_ROLES,
+        could_count=0, must=[], response=_answer(root, page), verdicts=VALID_VERDICTS, **VALID_ROLES,
         step_timestamps=times, root=root,
     )
     assert not faults
@@ -538,7 +549,7 @@ def test_a1_index_ignores_open_count_growth_but_catches_prose_change(tmp_path: P
         date_str=VALID_DATE,
         could_count=1,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, 'a1/index'),
         root=tmp_path,
         dist=dist,
     )
@@ -589,7 +600,7 @@ def test_client_only_astro_island_prop_change_invalidates_fingerprint(tmp_path: 
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a2/bridge'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
@@ -658,7 +669,7 @@ def test_waiting_list_is_strictly_shrink_only_against_git_base(tmp_path: Path) -
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'bio/two'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
@@ -726,12 +737,15 @@ def test_open_must_and_unproved_decline_block_publication(tmp_path: Path) -> Non
     old_fp = "sha256-v2-b64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
 
     def write_rec(must: list[dict[str, object]], **overrides: object) -> list[str]:
+        points = [{"place": str(m["place"]), "issue": str(m["issue"]), "quote": "Original wording"} for m in must]
+        response = _answer(tmp_path, "bio/franko", points, fingerprint=old_fp) + "\n" + _answer(tmp_path, "bio/franko")
         rec = {
             "page": "bio/franko",
             "fingerprint": fp,
             "tutor_sha256": VALID_TUTOR_SHA,
-            "response": VALID_RESPONSE,
-            "response_sha256": tr.sha256_bytes(VALID_RESPONSE.encode()),
+            "response": response,
+            "response_sha256": tr.sha256_bytes(response.encode()),
+            "plan_sha256": tr.sha256_bytes(tr.build_plan_packet("bio/franko", root=tmp_path).encode()),
             "must_count": len(must),
             **VALID_ROLES,
             "model": VALID_MODEL,
@@ -781,7 +795,9 @@ def test_record_requires_matching_read_fingerprint_and_explicit_reread_for_repai
     """Defect class: record stamps unread edited text or credits a skipped second teacher reading after repairs."""
     _write_workflow(tmp_path, "life")
     _write_bio(tmp_path, "shevchenko", published=True, text="Перша версія.")
-    old_fp = tr.extract_page_content("bio/shevchenko", root=tmp_path).fingerprint
+    old = tr.extract_page_content("bio/shevchenko", root=tmp_path)
+    old_fp = old.fingerprint
+    snapshot = tr._save_read_text(tmp_path, old)
     # Edit text after the first reading; recording with old_fp MUST fail closed without writing.
     _write_bio(tmp_path, "shevchenko", published=True, text="Виправлена версія.")
     with pytest.raises(ValueError, match="text changed after teacher reading"):
@@ -804,12 +820,12 @@ def test_record_requires_matching_read_fingerprint_and_explicit_reread_for_repai
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
         read_fingerprint=new_fp,
-        before_fingerprint=old_fp,
+        before_fingerprint=old_fp, before_text=[snapshot],
         date_str=VALID_DATE,
         recorded_at="2026-12-25T11:00:00Z",
         could_count=0,
         must=[{"place": "p1", "issue": "typo", "status": "repaired", "proof": "Fixed typo in entry.json:4"}],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'bio/shevchenko', [{'place': 'p1', 'issue': 'typo', 'quote': 'Перша версія.'}], fingerprint=old_fp) + "\n" + _answer(tmp_path, 'bio/shevchenko'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         root=tmp_path,
     )
@@ -821,7 +837,7 @@ def test_record_requires_matching_read_fingerprint_and_explicit_reread_for_repai
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
         read_fingerprint=new_fp,
-        before_fingerprint=old_fp,
+        before_fingerprint=old_fp, before_text=[snapshot],
         date_str=VALID_DATE,
         step_timestamps={
             "plan": "2026-12-25T09:00:00Z",
@@ -831,7 +847,7 @@ def test_record_requires_matching_read_fingerprint_and_explicit_reread_for_repai
         },
         could_count=0,
         must=[{"place": "p1", "issue": "typo", "status": "repaired", "proof": "Fixed typo in entry.json:4"}],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'bio/shevchenko', [{'place': 'p1', 'issue': 'typo', 'quote': 'Перша версія.'}], fingerprint=old_fp) + "\n" + _answer(tmp_path, 'bio/shevchenko'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         root=tmp_path,
     )
@@ -1054,6 +1070,8 @@ def test_prepare_and_start_build_plan_packet_and_respect_limits(tmp_path: Path) 
         skip_screenshot=True,
     )
     assert manifest["tutor_sha256"] == tr.sha256_file(tutor)
+    lines = json.loads(next(out_dir.glob("read-*.json")).read_text())["lines"]
+    assert tr._fingerprint_payload("a1/lesson-01", lines) == manifest["fingerprint"]
     assert manifest["recordings_checked"] is False
     assert tr.SHA256_RE.fullmatch(manifest["plan_sha256"])
     assert not (out_dir / "audio.tar").exists()
@@ -1138,7 +1156,7 @@ def test_owner_read_record_required_and_rejects_agents(tmp_path: Path) -> None:
         recorded_at="2026-12-25T11:00:00Z",
         could_count=0,
         must=[],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-01'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         root=tmp_path,
         dist=dist,
@@ -1223,7 +1241,7 @@ def test_owner_read_applies_only_to_documented_a1_lessons_and_open_questions(tmp
         step_timestamps=times,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-05'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         root=tmp_path,
         dist=dist,
@@ -1242,7 +1260,7 @@ def test_owner_read_applies_only_to_documented_a1_lessons_and_open_questions(tmp
         owner_question=True,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-05'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         root=tmp_path,
         dist=dist,
@@ -1263,7 +1281,7 @@ def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) 
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, 'a1/lesson-01'),
         step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
         dist=dist,
@@ -1387,7 +1405,7 @@ def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) 
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-01'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
@@ -1419,7 +1437,7 @@ def test_step_ordering_refuses_step_done_before_earlier_needed_step(tmp_path: Pa
         recorded_at="2026-12-25T11:00:00Z",
         could_count=0,
         must=[],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-01'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         root=tmp_path,
         dist=dist,
@@ -1601,7 +1619,7 @@ def test_live_check_record_validates_url_timestamp_and_fingerprint(tmp_path: Pat
         step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "publish": "2026-12-25T12:00:00Z"},
         could_count=0,
         must=[],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-01'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         root=tmp_path,
         dist=dist,
@@ -1647,7 +1665,7 @@ def _write_a1_step_proof_files(root: Path, number: int, *, unit: int | None = No
     lesson_dir = root / f"plans/a1-course/lessons/lesson-{nn}"
     lesson_dir.mkdir(parents=True, exist_ok=True)
     (lesson_dir / "plan.md").write_text(f"# Lesson {number} plan\n", encoding="utf-8")
-    (lesson_dir / "edit-notes.md").write_text(f"# Lesson {number} edit notes\n", encoding="utf-8")
+    (lesson_dir / "edit-notes.md").write_text(f"# Lesson {number} edit notes\nQuestion for the owner: none\n", encoding="utf-8")
 
 
 def _full_a1_step_timestamps(hour: int = 1, *, include_owner: bool = False) -> dict[str, str]:
@@ -1675,7 +1693,7 @@ def test_case_3d_missing_plan_edit_notes_or_sources_file_and_time_refused(tmp_pa
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-05'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         recorded_at=times["teacher_read"],
         step_timestamps=times,
@@ -1718,7 +1736,7 @@ def test_case_3e_missing_ukrainian_check_reread_or_final_read_refused(tmp_path: 
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, 'a1/lesson-05'),
         recorded_at=times["teacher_read"],
         step_timestamps=early_only,
         root=tmp_path,
@@ -1761,7 +1779,7 @@ def test_case_8c_8d_opening_new_unit_and_reading_a1_entrance_passes(tmp_path: Pa
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-10'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         recorded_at=times["teacher_read"],
         step_timestamps=times,
@@ -1844,7 +1862,7 @@ def test_case_8c_8d_opening_new_unit_and_reading_a1_entrance_passes(tmp_path: Pa
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, 'a1/index'),
         root=tmp_path,
         dist=dist,
     )
@@ -1872,7 +1890,7 @@ def test_case_8f_8g_bio_and_hist_work_without_workflow_file_while_other_kinds_re
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, 'bio/corrected-bio'),
         root=tmp_path,
     )
     assert f1 == []
@@ -1887,7 +1905,7 @@ def test_case_8f_8g_bio_and_hist_work_without_workflow_file_while_other_kinds_re
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, 'bio/new-bio'),
         root=tmp_path,
     )
     _, f3 = tr.record_reading(
@@ -1897,7 +1915,7 @@ def test_case_8f_8g_bio_and_hist_work_without_workflow_file_while_other_kinds_re
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, 'hist/new-hist'),
         root=tmp_path,
     )
     assert f2 == [] and f3 == []
@@ -1914,7 +1932,7 @@ def test_case_8f_8g_bio_and_hist_work_without_workflow_file_while_other_kinds_re
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, 'folk/carols'),
         root=tmp_path,
         dist=dist,
     )
@@ -1957,7 +1975,7 @@ def test_case_8k_renaming_unopened_lesson_on_a1_entrance_needs_only_reading(tmp_
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, 'a1/index'),
         root=tmp_path,
         dist=dist,
     )
@@ -2097,7 +2115,7 @@ def test_case_2e_sound_hash_in_teacher_and_owner_records_blocks_new_lesson_swap(
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-04'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         recorded_at=times["teacher_read"],
         step_timestamps=times,
@@ -2142,7 +2160,7 @@ def test_case_2f_future_timestamps_and_dates_refused(tmp_path: Path) -> None:
         date_str="2099-01-01",
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, 'a1/lesson-05'),
         recorded_at=future_times["teacher_read"],
         step_timestamps=future_times,
         root=tmp_path,
@@ -2179,7 +2197,7 @@ def test_case_5e_unexpected_a1_slug_outside_lesson_nn_refused(tmp_path: Path) ->
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, 'a1/hello-again'),
         recorded_at=times["teacher_read"],
         step_timestamps=times,
         root=tmp_path,
@@ -2266,7 +2284,7 @@ def test_known_bad_recording_hash_refused_in_teacher_read_everywhere(tmp_path: P
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, 'a1/lesson-05'),
         recorded_at=times["teacher_read"],
         step_timestamps=times,
         root=tmp_path,
@@ -2614,7 +2632,7 @@ def test_case_3a_hand_typed_sound_receipt_without_verified_run_refused(tmp_path:
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, 'a1/lesson-05'),
         recorded_at=times["teacher_read"],
         step_timestamps=times,
         root=tmp_path,
@@ -2641,7 +2659,7 @@ def test_case_3c_3f_writer_editor_reviewer_separation_and_copied_notes_refused(t
         writer="claude-opus-5-6",
         editor="gpt-6.3-astra",
         reviewer="claude-opus-5-6",
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-05'), verdicts=VALID_VERDICTS,
         recorded_at=times["teacher_read"],
         step_timestamps=times,
         root=tmp_path,
@@ -2664,7 +2682,7 @@ def test_case_3c_3f_writer_editor_reviewer_separation_and_copied_notes_refused(t
         writer="claude-opus-5-6",
         editor="gpt-6.3-astra",
         reviewer="gpt-6.2-sol",
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-05'), verdicts=VALID_VERDICTS,
         recorded_at=times["teacher_read"],
         step_timestamps=times,
         root=tmp_path,
@@ -2702,7 +2720,7 @@ def test_case_4c_4d_4e_response_hash_must_count_and_concrete_proofs(tmp_path: Pa
         date_str=VALID_DATE,
         could_count=0,
         must=[{"place": "§2", "issue": "Stress error", "status": "declined", "proof": "not needed"}],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-05', [{'place': '§2', 'issue': 'Stress error', 'quote': 'Original sentence.'}]), verdicts=VALID_VERDICTS,
         writer="claude-opus-5-6",
         editor="gpt-6.3-astra",
         reviewer="gpt-6.2-sol",
@@ -2722,7 +2740,7 @@ def test_case_4c_4d_4e_response_hash_must_count_and_concrete_proofs(tmp_path: Pa
         could_count=0,
         must=[{"place": "§2", "issue": "Typo", "status": "repaired"}],
         before_fingerprint=current_fp,
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-05', [{'place': '§2', 'issue': 'Typo', 'quote': 'Original sentence.'}], fingerprint=current_fp) + "\n" + _answer(tmp_path, 'a1/lesson-05'), verdicts=VALID_VERDICTS,
         writer="claude-opus-5-6",
         editor="gpt-6.3-astra",
         reviewer="gpt-6.2-sol",
@@ -2744,7 +2762,7 @@ def test_case_4c_4d_4e_response_hash_must_count_and_concrete_proofs(tmp_path: Pa
         could_count=0,
         must=[],
         must_count=3,
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-05'), verdicts=VALID_VERDICTS,
         writer="claude-opus-5-6",
         editor="gpt-6.3-astra",
         reviewer="gpt-6.2-sol",
@@ -2773,7 +2791,7 @@ def test_case_6f_open_question_in_edit_notes_requires_owner_read_and_ci_runs_che
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-05'), verdicts=VALID_VERDICTS,
         writer="claude-opus-5-6",
         editor="gpt-6.3-astra",
         reviewer="gpt-6.2-sol",
@@ -3062,7 +3080,7 @@ def test_round1_f8_placeholder_proofs_and_header_edited_copies_refused(tmp_path:
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE, verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'a1/lesson-05'), verdicts=VALID_VERDICTS,
         writer="claude-opus-5-6",
         editor="gpt-6.3-astra",
         reviewer="gpt-6.2-sol",
@@ -3121,7 +3139,7 @@ def test_existing_public_a2_correction_passes_without_workflow_and_persists_afte
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, "a2/aspect-mastery"),
         root=tmp_path,
         dist=dist,
     )
@@ -3143,7 +3161,7 @@ def test_existing_public_a2_correction_passes_without_workflow_and_persists_afte
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, "a2/aspect-mastery"),
         root=tmp_path,
         dist=dist,
     )
@@ -3188,7 +3206,7 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, "a2/brand-new"),
         root=tmp_path,
         dist=dist,
     )
@@ -3213,7 +3231,7 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, "b1/existing-b1"),
         root=tmp_path,
         dist=dist,
     )
@@ -3247,7 +3265,7 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, "a2/existing-a2"),
         root=tmp_path,
         dist=dist,
     )
@@ -3267,7 +3285,7 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, "a2/record-first"),
         root=tmp_path,
         dist=dist,
     )
@@ -3289,7 +3307,7 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=VALID_RESPONSE,
+        response=_answer(tmp_path, "a2/draft-first"),
         root=tmp_path,
         dist=dist,
     )
@@ -3394,6 +3412,9 @@ def test_repaired_lesson_ukrainian_verdict_precedes_the_repair(tmp_path: Path) -
     data.update(before_fingerprint=old, must_count=1, must=[
         {"place": "title", "issue": "typo", "status": "repaired", "proof": "Changed the title in lesson.ts:4"},
     ])
+    point = {"place": "title", "issue": "typo", "quote": "Old sentence."}
+    data["response"] = _answer(tmp_path, data["page"], [point], fingerprint=old) + "\n" + _answer(tmp_path, data["page"])
+    data["response_sha256"] = tr.sha256_bytes(data["response"].encode())
     path.write_text(json.dumps(data))
     comments = {
         url: {"body": f"VERDICT: APPROVED\r\n{step} {data['page']} {old if step == 'ukrainian_check' else data['fingerprint']}",
@@ -3426,3 +3447,226 @@ def test_workflow_only_change_can_reference_unfinished_ticket_but_cannot_close_i
     monkeypatch.setattr(tr, "fetch_ticket", lambda n: {"body": "- [ ] Not finished", "comments": []})
     assert tr.check_linked_tickets({"body": "Refs #1"}, closing_only=True) == []
     assert tr.check_linked_tickets({"body": "Closes #1"}, closing_only=True)
+
+
+def test_case_4_12_record_counts_neons_points_even_when_the_list_is_short(tmp_path: Path) -> None:
+    _write_bio(tmp_path)
+    page = "bio/test-person"
+    points = [{"place": f"p{i}", "issue": f"point {i}", "quote": f"sentence {i}"} for i in range(3)]
+    disposition = {"place": "p0", "issue": "point 0", "status": "declined", "proof": "The original source confirms this detail."}
+    path, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+        must=[disposition], response=_answer(tmp_path, page, points), root=tmp_path,
+    )
+    assert json.loads(path.read_text())["must_count"] == 3
+    assert any("must_count" in fault for fault in faults)
+    data = json.loads(path.read_text())
+    data["must_count"] = 1
+    path.write_text(json.dumps(data))
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0]
+
+
+@pytest.mark.parametrize("quote", ["Sentence at issue.", "**Sentence** [at issue](https://example.org)."])
+def test_case_4_14_changing_another_sentence_does_not_repair_a_finding(tmp_path: Path, quote: str) -> None:
+    page = "bio/test-person"
+    _write_bio(tmp_path, text="Sentence at issue. Other sentence.")
+    before = tr.extract_page_content(page, root=tmp_path)
+    snapshot = tr._save_read_text(tmp_path, before)
+    point = {"place": "p1", "issue": "wrong year", "quote": quote}
+    original = _answer(tmp_path, page, [point])
+    for text, expected_fault in (("Sentence at issue. New detail.", True), ("Correct sentence. New detail.", False)):
+        _write_bio(tmp_path, text=text)
+        tr.record_reading(
+            page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+            must=[{"place": "p1", "issue": "wrong year", "status": "repaired", "proof": "Corrected the year in entry.json:5."}],
+            before_fingerprint=before.fingerprint, before_text=[snapshot], response=original + "\n" + _answer(tmp_path, page),
+            step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
+            root=tmp_path,
+        )
+        faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref=None)
+        assert bool(faults) == expected_fault, faults
+
+
+@pytest.mark.parametrize("case", ["4-15", "4-19", "4-20", "1g"])
+def test_case_4_15_4_19_4_20_1g_a1_changed_inputs_cannot_reuse_an_answer(tmp_path: Path, case: str) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    page = "a1/lesson-05"
+    path = _settle_lesson(tmp_path, 5, 11)
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+    data = json.loads(path.read_text())
+    if case == "1g":
+        _write_a1_lesson(tmp_path, dist, number=5, heading="Different", create_receipt=False)
+        data["fingerprint"] = tr.extract_page_content(page, root=tmp_path).fingerprint
+    elif case == "4-19":
+        data["tutor_sha256"] = tr.sha256_bytes(b"A different tutor")
+    else:
+        plan = tmp_path / "plans/a1-course/lessons/lesson-05/plan.md"
+        if case == "4-15":
+            other = tmp_path / "plans/a1-course/lessons/lesson-01/plan.md"
+            other.parent.mkdir(parents=True)
+            other.write_text("# A1 lesson 1: Hello!\nContent: `site/src/data/a1/lessons/lesson-01/lesson.ts`.\nTeach letters.")
+            plan.write_text(other.read_text().replace("lesson 1:", "lesson 5:").replace("letters", "words"))
+            data["plan_sha256"] = tr.sha256_bytes(tr.build_plan_packet(page, root=tmp_path).encode())
+            data["response"] = _answer(tmp_path, page)
+            data["response_sha256"] = tr.sha256_bytes(data["response"].encode())
+        else:
+            plan.write_text("# Lesson 5 plan\nThe new plan.")
+    path.write_text(json.dumps(data))
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0]
+
+
+@pytest.mark.parametrize("page", ["bio/test-person", "hist/test-event"])
+def test_case_L_h_retyped_fingerprint_cannot_reuse_an_answer(tmp_path: Path, page: str) -> None:
+    write = _write_bio if page.startswith("bio") else _write_hist
+    write(tmp_path)
+    path, faults = tr.record_reading(page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA,
+                                    date_str=VALID_DATE, could_count=0, must=[], root=tmp_path,
+                                    response=_answer(tmp_path, page))
+    assert not faults
+    write(tmp_path, text="Another sentence.")
+    data = json.loads(path.read_text())
+    data["fingerprint"] = tr.extract_page_content(page, root=tmp_path).fingerprint
+    path.write_text(json.dumps(data))
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0]
+
+
+def test_case_4_14_keeps_each_repair_round_even_when_the_plan_changes(tmp_path: Path) -> None:
+    page = "bio/test-person"
+    answers, fixes, originals = [], [], []
+    for i, sentence in enumerate(("First mistake.", "Second mistake.", "Correct.")):
+        _write_bio(tmp_path, text=sentence, extra={"role": sentence})
+        points = []
+        if i < 2:
+            originals.append(tr.extract_page_content(page, root=tmp_path))
+            point = {"place": "role", "issue": f"error {i}"}
+            points.append({**point, "quote": sentence})
+            fixes.append({**point, "status": "repaired", "proof": "Corrected the role in entry.json:5."})
+        answers.append(_answer(tmp_path, page, points))
+    _, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+        must=fixes, before_fingerprint=originals[0].fingerprint,
+        before_text=[tr._save_read_text(tmp_path, version) for version in originals],
+        response="\n".join(answers), root=tmp_path,
+        step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
+    )
+    assert not faults, faults
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref=None) == ([], 1)
+
+
+def test_reader_json_keeps_unicode_line_separators_in_a_quoted_sentence() -> None:
+    point = {"place": "p1", "issue": "wrong year", "quote": "Year\u20282001"}
+    response = json.dumps({"must": [point]}, ensure_ascii=False)
+    assert tr._read_answers(response + "\n" + response) == [{"must": [point]}] * 2
+
+
+@pytest.mark.parametrize(("old", "new"), [
+    ("The word is alltogether.", "The word is all together."),
+    ("1058. The king issued a charter.", "1059. The king issued a charter."),
+])
+def test_case_4_14_real_spacing_and_year_corrections_are_visible(old: str, new: str) -> None:
+    assert tr._quote_text(old) != tr._quote_text(new)
+
+
+@pytest.mark.parametrize("line", ["- a cave (feedback: Look at the sign.)", "**term** — Its meaning."])
+def test_case_4_14_accepts_a_repaired_line_as_the_reader_saw_it(tmp_path: Path, line: str) -> None:
+    page = "bio/test-person"
+    dist = tmp_path / "site/dist"
+    html = dist / page / "index.html"
+    html.parent.mkdir(parents=True)
+    html.write_text("<main>Story</main>")
+    markdown = dist / f"{page}.md"
+    markdown.write_text(line)
+    _write_bio(tmp_path, text="a cave", extra={"role": "term", "name": "Its meaning."})
+    out = tmp_path.parent / f"{tmp_path.name}-reading"
+    tutor = tmp_path / "tutor.txt"
+    tutor.write_text("test")
+    tr.prepare_reading(page, out_dir=out, tutor_path=tutor, root=tmp_path, skip_screenshot=True)
+    point = {"place": "p1", "issue": "typo"}
+    original = _answer(tmp_path, page, [{**point, "quote": (out / "page.txt").read_text().strip()}])
+    _write_bio(tmp_path, text="Other change.")
+    for fixed in (False, True):
+        if fixed:
+            markdown.write_text("Correct.")
+        _, faults = tr.record_reading(
+            page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+            must=[{**point, "status": "repaired", "proof": "Corrected the text in entry.json:5."}],
+            before_fingerprint=json.loads(original)["fingerprint"], before_text=list(out.glob("read-*.json")),
+            response=original + "\n" + _answer(tmp_path, page), root=tmp_path,
+            step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
+        )
+        assert bool(faults) != fixed, faults
+
+
+@pytest.mark.parametrize(("template", "accepted"), [
+    pytest.param("I won't approve {page} {fp}", False, id="4-01"),
+    pytest.param("I will approve {page} {fp} once the sound is repaired", False, id="4-02"),
+    pytest.param("Approved {page}\n{fp}", True, id="4-03"),
+    pytest.param("Approved {page} {fp}, no changes needed", True, id="4-04"),
+    pytest.param("Approved {page}\n{fp}\nOK to publish", True, id="4-05"),
+    pytest.param("The owner says approve {page} {fp}", False, id="4-06"),
+    pytest.param("Approved by the owner: {page} {fp}", False, id="4-06-relay"),
+    pytest.param("Approved {page} {fp}, but fix the sound first", False, id="4-02-first"),
+    pytest.param("Approved {page} {fp} after the sound is repaired", False, id="4-02-after"),
+    pytest.param("Approved {page} {fp}\nSubject to a correction", False, id="4-02-second-line"),
+])
+def test_case_4_01_to_4_06_only_explicit_owner_approval_counts(template: str, accepted: bool) -> None:
+    page = "a1/lesson-04"
+    fp = tr._fingerprint_payload(page, ["test"])
+    faults = tr._verify_github_comment_proof(
+        VALID_OWNER_COMMENT_URL, required_exact=[page, fp], required_ci=[],
+        allowed_logins=frozenset({"owner"}), label="owner_read",
+        comment_fetcher=lambda _: {"author": "owner", "body": template.format(page=page, fp=fp)},
+    )
+    assert (not faults) == accepted, faults
+
+
+def test_case_4_07_old_owner_comment_cannot_be_redated_in_the_record(tmp_path: Path) -> None:
+    dist = _real_a1_lesson(tmp_path)
+    path = _settle_lesson(tmp_path, 1, 11)
+    data = json.loads(path.read_text())
+    page_fp = f"{data['page']} {data['fingerprint']}"
+    comments = {
+        url: {"body": f"VERDICT: APPROVED\n{step} {page_fp}", "created_at": data["step_timestamps"][step]}
+        for step, url in data["verdicts"].items()
+    }
+    owner = {"author": "krisztiankoos", "body": f"Approved {page_fp}", "created_at": "2026-12-25T14:00:00Z"}
+    comments[VALID_OWNER_COMMENT_URL] = owner
+
+    def check() -> list[str]:
+        return tr.check_all(root=tmp_path, dist=dist, base_ref=None, verify_comments=True,
+                            comment_fetcher=comments.__getitem__)[0]
+
+    assert check()
+    owner["created_at"] = data["step_timestamps"]["final_read"]
+    assert check()
+    owner["created_at"] = "2026-12-25T16:00:00Z"
+    assert check() == []
+
+
+@pytest.mark.parametrize(("note", "accepted"), [
+    pytest.param("The owner should decide.", False, id="4-25"),
+    pytest.param("Open questions: all answered\nQuestion for the owner: none", True, id="4-26"),
+    pytest.param("Question for the owner: keep this example?", False, id="question"),
+    pytest.param("Question for the owner: none\nQuestion for the owner: keep it?", False, id="duplicate"),
+])
+def test_case_4_25_4_26_require_one_owner_question_field(tmp_path: Path, note: str, accepted: bool) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    _settle_lesson(tmp_path, 5, 11)
+    (tmp_path / "plans/a1-course/lessons/lesson-05/edit-notes.md").write_text(note)
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert (not faults) == accepted, faults
+
+
+def test_unreadable_edit_notes_cannot_hide_a_question(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    _settle_lesson(tmp_path, 5, 11)
+    read = Path.read_text
+
+    def unreadable(path: Path, *args, **kwargs) -> str:
+        if path.name == "edit-notes.md":
+            raise PermissionError
+        return read(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", unreadable)
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("edit-notes.md" in fault for fault in faults)
