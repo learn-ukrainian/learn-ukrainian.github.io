@@ -3474,22 +3474,23 @@ def _expand_literary_neighbors(match: dict, *, include_russian: bool = False) ->
 
     parent_key = str(match.get("parent_key", "")).strip()
     chunk_id = str(match.get("chunk_id", "")).strip()
-    rows = conn.execute(
-        """
-        SELECT id, chunk_id, work_id, text
-        FROM literary_texts
-        WHERE (work_id = ? OR source_file = ?)
-        ORDER BY id
-        """,
-        (parent_key, parent_key),
+    # A store may have no index on source_file, and then the OR below reads the whole
+    # table. Only a key that names a source file needs it, so list those names once
+    # per generation and answer every other key from the work_id index.
+    source_files = _reader_metadata(conn, "literary_source_files", lambda: frozenset(
+        str(row[0]) for row in conn.execute("SELECT DISTINCT source_file FROM literary_texts")
+    ))
+    where, params = "work_id = ?", [parent_key]
+    if parent_key in source_files:
+        where, params = "(work_id = ? OR source_file = ?)", [parent_key, parent_key]
+    # Find the neighbours first; only their texts are read.
+    keys = conn.execute(
+        f"SELECT id, chunk_id FROM literary_texts WHERE {where} ORDER BY id", params
     ).fetchall()
-    if not rows:
-        return match
-
     target_index = next(
         (
             index
-            for index, row in enumerate(rows)
+            for index, row in enumerate(keys)
             if str(row["chunk_id"] or "") == chunk_id
         ),
         None,
@@ -3497,15 +3498,24 @@ def _expand_literary_neighbors(match: dict, *, include_russian: bool = False) ->
     if target_index is None:
         return match
 
+    start = max(0, target_index - 1)
+    window_ids = [row["id"] for row in keys[start:target_index + 2]]
+    window = conn.execute(
+        f"""
+        SELECT id, chunk_id, work_id, text
+        FROM literary_texts
+        WHERE id IN ({",".join("?" * len(window_ids))})
+        ORDER BY id
+        """,
+        window_ids,
+    ).fetchall()
+    target = window[target_index - start]
     if not include_russian and is_russian_literary_row(
-        str(rows[target_index]["work_id"] or ""),
-        str(rows[target_index]["chunk_id"] or ""),
+        str(target["work_id"] or ""),
+        str(target["chunk_id"] or ""),
     ):
         return match
 
-    start = max(0, target_index - 1)
-    end = min(len(rows), target_index + 2)
-    window = rows[start:end]
     if include_russian:
         context_rows = window
     else:
@@ -4301,11 +4311,16 @@ def _dict_lookup(
 
         # Exact match first, then prefix match
         try:
-            placeholders = ",".join("?" for _ in query_variants)
+            # Use the NOCASE index to find candidates, but only the original
+            # input may match case-insensitively. Keep the binary variant test.
+            variants = [*query_variants, word]
+            placeholders = ",".join("?" for _ in variants)
+            binary = ",".join("?" for _ in query_variants)
             rows = conn.execute(
-                f"SELECT * FROM {table} WHERE word IN ({placeholders}) OR word = ? COLLATE NOCASE "
+                f"SELECT * FROM {table} WHERE word COLLATE NOCASE IN ({placeholders}) "
+                f"AND (word IN ({binary}) OR word = ? COLLATE NOCASE) "
                 "ORDER BY word COLLATE NOCASE, rowid LIMIT ?",
-                (*query_variants, word, limit),
+                (*variants, *variants, limit),
             ).fetchall()
             if not rows and cleaned_word:
                 rows = conn.execute(
@@ -4319,6 +4334,38 @@ def _dict_lookup(
         return [dict(r) for r in rows]
     finally:
         _close_if_temporary(conn, db_path)
+
+
+def _dictionary_prefix_batches(words: list[str]) -> Iterator[tuple[str, str, list[str]]]:
+    """Build the request CTE and optional index bounds for each kind of LIKE."""
+    ranges: list[str] = []
+    patterns: list[str] = []
+    for word in words:
+        # Preserve the original statement's all-or-nothing LIKE length error.
+        if not _dictionary_fuzzy_query_is_safe(word):
+            patterns = words
+            ranges = []
+            break
+        # LIKE stops at NUL and decodes U+FFFE and U+FFFF as U+FFFD.
+        # A successor must also be a valid Unicode scalar.
+        if re.search(r"[%_\x00\ufffd-\uffff]", word) or word[-1] in "\ud7ff\U0010ffff":
+            patterns.append(word)
+            continue
+        # SQLite NOCASE folds ASCII only. In particular, Z sorts as z.
+        last = word[-1].lower() if word[-1].isascii() else word[-1]
+        ranges.extend((word, word[:-1] + chr(ord(last) + 1)))
+
+    if ranges:
+        values = ", ".join(["(?, ?)"] * (len(ranges) // 2))
+        yield (
+            f"requested(word, stop) AS (VALUES {values})",
+            "candidate.word >= requested.word COLLATE NOCASE "
+            "AND candidate.word < requested.stop COLLATE NOCASE AND",
+            ranges,
+        )
+    if patterns:
+        values = ", ".join(["(?)"] * len(patterns))
+        yield f"requested(word) AS (VALUES {values})", "", patterns
 
 
 def _batch_dict_lookup(
@@ -4381,27 +4428,27 @@ def _batch_dict_lookup(
             if not missing:
                 continue
 
-            prefix_values = ", ".join("(?)" for _ in missing)
-            rows = conn.execute(
-                f"""
-                WITH requested(word) AS (VALUES {prefix_values})
-                SELECT requested.word AS requested_word, dictionary.*
-                FROM requested
-                JOIN {table} AS dictionary
-                  ON dictionary.id = (
-                    SELECT candidate.id
-                    FROM {table} AS candidate
-                    WHERE candidate.word LIKE requested.word || '%' COLLATE NOCASE
-                    ORDER BY candidate.word COLLATE NOCASE
-                    LIMIT 1
-                  )
-                """,
-                missing,
-            ).fetchall()
-            for row in rows:
-                item = dict(row)
-                requested_word = item.pop("requested_word")
-                results[requested_word].append(item)
+            for cte, bounds, params in _dictionary_prefix_batches(missing):
+                rows = conn.execute(
+                    f"""
+                    WITH {cte}
+                    SELECT requested.word AS requested_word, dictionary.*
+                    FROM requested
+                    JOIN {table} AS dictionary
+                      ON dictionary.id = (
+                        SELECT candidate.id
+                        FROM {table} AS candidate
+                        WHERE {bounds} candidate.word LIKE requested.word || '%' COLLATE NOCASE
+                        ORDER BY candidate.word COLLATE NOCASE
+                        LIMIT 1
+                      )
+                    """,
+                    params,
+                ).fetchall()
+                for row in rows:
+                    item = dict(row)
+                    requested_word = item.pop("requested_word")
+                    results[requested_word].append(item)
     except sqlite3.OperationalError:
         return results
     finally:

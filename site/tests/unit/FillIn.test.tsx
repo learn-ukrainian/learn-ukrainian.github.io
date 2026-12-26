@@ -257,7 +257,28 @@ describe('FillIn wrapper', () => {
     expect(checkButton(container)).toBeEnabled();
   });
 
-  test('Check Answers reveals correct-hint on wrong answers only', async () => {
+  test.each([
+    ['en', false, 'Correct!'],
+    ['uk', false, 'Правильно!'],
+    ['uk', true, 'Correct!'],
+  ] as const)('announces success in %s (englishOnly=%s) instead of only offering retry', async (locale, englishOnly, message) => {
+    document.documentElement.dataset.chromeLocale = locale;
+    const user = userEvent.setup();
+    const { container } = render(<FillIn items={items} englishOnly={englishOnly} />);
+    const status = screen.getByRole('status');
+    expect(status).toBeEmptyDOMElement();
+    const selects = screen.getAllByRole('combobox');
+    await user.selectOptions(selects[0], 'yellow');
+    await user.selectOptions(selects[1], 'wet');
+    await user.click(checkButton(container)!);
+
+    expect(status).toHaveTextContent(message);
+    expect(status).toBeVisible();
+    await user.click(tryAgainBtn(container)!);
+    expect(status).toBeEmptyDOMElement();
+  });
+
+  test('identifies only wrong blanks and keeps correct answers through the next attempt', async () => {
     const user = userEvent.setup();
     const { container } = render(<FillIn items={items} />);
 
@@ -266,10 +287,21 @@ describe('FillIn wrapper', () => {
     await user.selectOptions(selects[1], 'dry'); // wrong
     await user.click(checkButton(container)!);
 
-    const hints = container.querySelectorAll('[class*="correctHint"]');
-    // Only the incorrect row should render a hint
-    expect(hints.length).toBe(1);
-    expect(hints[0].textContent).toContain('wet');
+    expect(screen.getByRole('status')).toHaveTextContent(/Incorrect.*2/);
+    expect(selects[0]).not.toBeInvalid();
+    expect(selects[1]).toBeInvalid();
+    expect(screen.getByText(/The answer is: wet/)).toBeVisible();
+    expect(screen.queryByText(/The answer is: yellow/)).toBeNull();
+
+    await user.click(tryAgainBtn(container)!);
+    expect(selects[0]).toHaveValue('yellow');
+    expect(selects[1]).toHaveValue('');
+    expect(selects[1]).not.toBeInvalid();
+    expect(screen.queryByText(/The answer is: wet/)).toBeNull();
+    expect(checkButton(container)).toBeDisabled();
+    await user.selectOptions(selects[1], 'wet');
+    await user.click(checkButton(container)!);
+    expect(screen.getByRole('status')).toHaveTextContent('Correct!');
   });
 
   test('Try Again resets selections and hides feedback', async () => {
@@ -318,7 +350,7 @@ describe('empty-string fill-in choice', () => {
     );
     const chips = chipsIn(container);
     expect(chips).toHaveLength(2);
-    const blank = chips.find((c) => c.textContent?.replace(/ /g, '') === '');
+    const blank = chips.find((c) => c.textContent?.replace(/\u00a0/g, '') === '');
     expect(blank).toBeDefined();
     expect(blank!.textContent).not.toMatch(/[A-Za-zА-Яа-яІіЇїЄєҐґ—]/);
   });
@@ -328,11 +360,11 @@ describe('empty-string fill-in choice', () => {
     const { container } = render(
       <FillInQuestion sentence="ден___ь" answer="" options={['ь', '']} />,
     );
-    const blank = chipsIn(container).find((c) => c.textContent?.replace(/ /g, '') === '')!;
+    const blank = chipsIn(container).find((c) => c.textContent?.replace(/\u00a0/g, '') === '')!;
     await user.click(blank);
 
     expect(feedback(container)!.getAttribute('data-correct')).toBe('true');
-    expect(blankZone(container)!.textContent?.replace(/ /g, '')).toBe('');
+    expect(blankZone(container)!.textContent?.replace(/\u00a0/g, '')).toBe('');
   });
 
   test('chip: choosing a letter is wrong when answer is the empty string', async () => {
@@ -362,19 +394,31 @@ describe('empty-string fill-in choice', () => {
     expect(checkButton(container)).toBeDisabled();
   });
 
-  test('list: picking the blank option grades against the empty answer', async () => {
+  test('list: an empty answer is visible, named and retained separately from an unanswered blank', async () => {
     const user = userEvent.setup();
     const { container } = render(
-      <FillIn items={[{ sentence: 'ден___ь', answer: '', options: ['ь', ''] }]} />,
+      <FillIn items={[
+        { sentence: 'ден___ь', answer: '', options: ['ь', ''] },
+        { sentence: '___', answer: 'x', options: ['x', ''] },
+      ]} />,
     );
-    const select = container.querySelector<HTMLSelectElement>('select')!;
-    const blankOption = [...select.options].find(
-      (o) => o.value !== '' && o.textContent?.replace(/ /g, '') === '',
-    )!;
-    await user.selectOptions(select, blankOption);
+    expect(screen.getByText(/empty.*nothing goes here/i)).toBeVisible();
+    const [first, second] = screen.getAllByRole('combobox');
+    for (const select of [first, second]) {
+      const empty = within(select).getByRole('option', { name: /empty/i });
+      expect(empty).toHaveTextContent(/empty/i);
+      await user.selectOptions(select, empty);
+    }
     await user.click(checkButton(container)!);
-
-    expect(container.querySelectorAll('[class*="correctHint"]')).toHaveLength(0);
+    expect(first).not.toBeInvalid();
+    expect(second).toBeInvalid();
+    await user.click(tryAgainBtn(container)!);
+    expect(first).toHaveDisplayValue(/empty/i);
+    expect(second).toHaveValue('');
+    await user.selectOptions(second, 'x');
+    await user.click(checkButton(container)!);
+    expect(screen.getByRole('status')).toHaveTextContent('Correct!');
+    expect(screen.queryByText(/The answer is:/)).toBeNull();
   });
 });
 

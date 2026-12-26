@@ -1,7 +1,9 @@
 import { writeFile } from 'node:fs/promises';
+import type { Page } from '@playwright/test';
 import { expect, test } from './support/hardened-browser.mjs';
 
 const lookup = '/lexicon/landing-search.json';
+const letterFile = (letter: string) => `/lexicon/landing-search/${letter.codePointAt(0)!.toString(16)}.json`;
 const cases = [
   ['ВОДА!', 'вода', 'вода'],
   ['антигістамінні препарати, антигістаміни', 'антигістамінні препарати, антигістаміни', 'антигістамінні-препарати-антигістаміни'],
@@ -80,7 +82,7 @@ for (const width of [390, 1280]) {
       let release!: () => void;
       const gate = new Promise<void>(resolve => { release = resolve; });
       await page.route('**' + lookup, async route => {
-        if (requests.length === 1) return route.fulfill({ status: 503 });
+        if (requests.filter(path => path === lookup).length === 1) return route.fulfill({ status: 503 });
         await gate;
         await route.fallback();
       });
@@ -101,8 +103,77 @@ for (const width of [390, 1280]) {
       await expect(page.locator('#atlas-results li')).toHaveCount(0);
       await expect(page.locator('#atlas-empty')).toBeHidden();
       await writeFile(info.outputPath('retry.json'), JSON.stringify({ width, requests, errors }));
-      expect(requests).toEqual([lookup, lookup]);
+      expect(requests.filter(path => path === lookup)).toHaveLength(2);
+      const letters = requests.filter(path => path !== lookup);
+      expect(letters.slice(0, 1)).toEqual([letterFile('k')]);
+      expect(new Set(letters).size).toBe(letters.length);
       expect(errors).toEqual([]);
     });
   });
 }
+
+test.describe('Atlas landing on a slow connection', () => {
+  /** Holds the full word list until the returned function is called. */
+  async function holdFullList(page: Page, answer: 'send' | 'drop' = 'send') {
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**' + lookup, async route => {
+      await gate;
+      if (answer === 'drop') await route.abort('connectionreset');
+      else await route.fallback();
+    });
+    return release;
+  }
+
+  test('rows show before the full word list arrives and never move when it does', async ({ page }) => {
+    const release = await holdFullList(page);
+    await page.goto('/lexicon/');
+    await page.locator('#atlas-query').fill('вода');
+    const rows = page.locator('#atlas-results a');
+    await expect(rows.first()).toHaveText(/^вода/);
+    const early = await rows.count();
+    const first = await rows.first().elementHandle();
+    const top = (await rows.first().boundingBox())!.y;
+    await rows.first().focus();
+    release();
+    await expect(page.locator('#atlas-loading')).toBeHidden();
+    expect(await rows.count()).toBeGreaterThan(early);
+    expect(await first!.evaluate(link => link === document.activeElement)).toBe(true);
+    expect((await rows.first().boundingBox())!.y).toBe(top);
+  });
+
+  test('a word found only inside other words is not reported missing, and Enter waits for it', async ({ page }) => {
+    const release = await holdFullList(page);
+    await page.goto('/lexicon/');
+    const input = page.locator('#atlas-query');
+    // The full list is asked for only after the letter file is in.
+    const asked = page.waitForRequest(request => new URL(request.url()).pathname === lookup);
+    await input.fill('вовий');
+    await asked;
+    await input.press('Enter');
+    await expect(page.locator('#atlas-loading')).toBeVisible();
+    await expect(page.locator('#atlas-empty')).toBeHidden();
+    await expect(page).toHaveURL(url => url.pathname === '/lexicon/');
+    release();
+    await expect(page).toHaveURL(url => url.pathname !== '/lexicon/');
+  });
+
+  test('a missing letter file does not hide the answer of the full word list', async ({ page }) => {
+    await page.route('**' + letterFile('в'), route => route.fulfill({ status: 404 }));
+    await page.goto('/lexicon/');
+    await page.locator('#atlas-query').fill('вода');
+    await expect(page.locator('#atlas-results a').first()).toHaveText(/^вода/);
+    await expect(page.locator('#atlas-error')).toBeHidden();
+  });
+
+  test('early rows stay usable when the connection drops before the full word list', async ({ page }) => {
+    const release = await holdFullList(page, 'drop');
+    await page.goto('/lexicon/');
+    await page.locator('#atlas-query').fill('вода');
+    await expect(page.locator('#atlas-results a').first()).toHaveText(/^вода/);
+    release();
+    await expect(page.locator('#atlas-error')).toBeVisible();
+    await expect(page.locator('#atlas-results a').first()).toHaveText(/^вода/);
+    await expect(page.locator('#atlas-empty')).toBeHidden();
+  });
+});

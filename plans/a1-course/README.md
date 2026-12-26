@@ -150,7 +150,7 @@ Set `issue` and `pr` to their numbers and `out` to a private scratch directory o
 ```bash
 set -e
 gh issue view "$issue" --json title,body > "$out/issue.json"
-gh pr view "$pr" --json title,body,reviews,comments > "$out/pr-fields.json"
+gh pr view "$pr" --json number,title,body,headRefOid,reviews,comments,files > "$out/pr-fields.json"
 gh api graphql --paginate -F pr="$pr" -f query='
   query($pr: Int!, $endCursor: String) {
     repository(owner: "learn-ukrainian", name: "learn-ukrainian.github.io") {
