@@ -127,15 +127,16 @@ def test_reader_resolves_primary_database_from_sparse_worktree(tmp_path: Path, m
 
     monkeypatch.delenv("LU_SOURCES_DB", raising=False)
     monkeypatch.setattr(sources_db, "PROJECT_ROOT", worktree)
-    monkeypatch.setattr(sources_db, "SOURCES_DB_PATH", worktree / "data" / "sources.db")
 
+    with pytest.raises(FileNotFoundError, match="worktree_local_store"):
+        sources_db._read_db_path()
+
+    stale.unlink()
     assert sources_db._read_db_path() == db
     with sources_db._open_conn(sources_db._read_db_path(), read_only=True) as conn:
         assert conn.execute("SELECT value FROM proof").fetchone()[0] == "primary"
         with pytest.raises(sqlite3.OperationalError, match="readonly"):
             conn.execute("INSERT INTO proof VALUES ('mutation')")
-    with sqlite3.connect(stale) as conn:
-        assert conn.execute("SELECT value FROM proof").fetchone()[0] == "stale"
 
 
 def test_ulif_cache_uses_active_override_for_reads_writes_and_raw_response(tmp_path: Path, monkeypatch) -> None:
@@ -144,7 +145,6 @@ def test_ulif_cache_uses_active_override_for_reads_writes_and_raw_response(tmp_p
     worktree_db = worktree / "data" / "sources.db"
     active_db = tmp_path / "active" / "sources.db"
     monkeypatch.setattr(sources_db, "PROJECT_ROOT", worktree)
-    monkeypatch.setattr(sources_db, "SOURCES_DB_PATH", worktree_db)
     monkeypatch.setenv("LU_SOURCES_DB", str(active_db))
 
     stored = sources_db.store_ulif_dictua_entry(
@@ -170,7 +170,6 @@ def test_network_sources_override_refused_without_creating_database(tmp_path: Pa
 
     worktree_db = tmp_path / "data" / "sources.db"
     monkeypatch.setattr(sources_db, "PROJECT_ROOT", tmp_path)
-    monkeypatch.setattr(sources_db, "SOURCES_DB_PATH", worktree_db)
     monkeypatch.setenv("LU_SOURCES_DB", "//unreachable/UkrainianData/sources.db")
 
     with pytest.raises(ActiveDatabaseNetworkError):
@@ -1445,3 +1444,46 @@ class TestHeadwordFirstRanking:
             hits = search_grinchenko_1907(query, db_path=esum_heritage_rank_db)
             assert len(hits) == 1, f"Failed for query {query!r}"
             assert hits[0]["word"] == "книга"
+
+
+@pytest.mark.parametrize("via_env", [False, True], ids=["primary-checkout", "env-override"])
+def test_migrate_default_target_preserves_published_selector(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, via_env: bool
+) -> None:
+    """Defect class: sources_db --migrate passes a resolved generation path instead of the selector to store_writer."""
+    from lu_machinery.storage import generations
+
+    from wiki import sources_db
+
+    repo = tmp_path / "repo"
+    selector = repo / "data" / generations.SELECTOR_NAME
+    selector.parent.mkdir(parents=True)
+    conn = sqlite3.connect(str(selector))
+    try:
+        conn.execute("PRAGMA journal_mode=WAL")
+        sources_db.ensure_ulif_dictua_schema(conn)
+        conn.commit()
+    finally:
+        conn.close()
+    generations.hold_database(selector)
+    with generations.writer_lock(selector) as held:
+        generations.checkpoint_legacy_store(held)
+        generations.publish_generation(selector, held, mode="bootstrap")
+    with generations.writer_lock(selector) as held:
+        stage = held.data_dir / "stage-delete.db"
+        src = sqlite3.connect(str(held.generation))
+        dst = sqlite3.connect(str(stage))
+        try:
+            src.backup(dst)
+        finally:
+            dst.close()
+            src.close()
+        generations.publish_generation(stage, held)
+
+    monkeypatch.setattr(sources_db, "PROJECT_ROOT", repo)
+    if via_env:
+        monkeypatch.setenv("LU_SOURCES_DB", str(selector))
+    else:
+        monkeypatch.delenv("LU_SOURCES_DB", raising=False)
+
+    assert sources_db.main(["--migrate"]) == 0
