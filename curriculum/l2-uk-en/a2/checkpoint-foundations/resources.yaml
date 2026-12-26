@@ -2,19 +2,19 @@
   role: article
   source_ref: "docs/resources/ulp-articles-index.yaml: /verb-aspect-in-ukrainian-differences/"
   url: "https://www.ukrainianlessons.com/verb-aspect-in-ukrainian-differences/"
-  notes: "Catalog-backed review for checkpoint aspect recognition and choices."
+  notes: "Як розрізняти процес і результат."
 - title: "ULP: Perfective Verbs"
   role: article
   source_ref: "docs/resources/ulp-articles-index.yaml: /perfective-verbs/"
   url: "https://www.ukrainianlessons.com/perfective-verbs/"
-  notes: "Follow-up for common perfective forms and completed-result meanings."
+  notes: "Приклади дієслів доконаного виду."
 - title: "ULP: Genitive Case (Родовий відмінок)"
   role: article
   source_ref: "docs/resources/ulp-articles-index.yaml: /genitive-case/"
   url: "https://www.ukrainianlessons.com/genitive-case/"
-  notes: "Review reference for genitive absence, negation, and quantity."
+  notes: "Родовий відмінок після «немає» та в назвах місяців."
 - title: "ULP: Nouns After Numbers"
   role: article
   source_ref: "docs/resources/ulp-articles-index.yaml: /nouns-after-numbers/"
   url: "https://www.ukrainianlessons.com/nouns-after-numbers/"
-  notes: "Checkpoint support for 1, 2-4, 5+ and 11-14 number patterns."
+  notes: "Як змінюються іменники після числівників."
