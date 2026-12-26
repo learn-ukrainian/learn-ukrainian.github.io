@@ -4,6 +4,7 @@ replaced by answers written here, and the vowels are made from their resonances.
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -24,6 +25,7 @@ from scripts.a1_course.vowels import (
     stressed,
     told_apart,
 )
+from tests.a1_course.test_sound import says, tone
 
 BLANK = 0
 VOCABULARY = {"[PAD]": BLANK, "|": 1} | {letter: n for n, letter in enumerate("абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'-", 2)}
@@ -254,7 +256,7 @@ def test_a_plain_list_names_the_recording_to_use(
     long run that was stopped begins again."""
     says = {"a.mp3": "кіт", "b.mp3": "кит", "c.mp3": "кит", "d.mp3": "лист", "e.mp3": "лис"}
     for name in says:
-        (tmp_path / name).write_bytes(name.encode())
+        tone(tmp_path / name)
     commons, anna = "https://commons.wikimedia.org/wiki/File:x.ogg", "https://www.ukrainianlessons.com/x/"
     rows = [("a.mp3", "кит", "anna", anna), ("b.mp3", "кит", "halia", commons), ("c.mp3", "кит", "anna", anna), ("d.mp3", "лист")]
     rows.append(("e.mp3", "ліс"))  # its only recording is wrong, so there is none to use
@@ -280,10 +282,10 @@ def test_a_plain_list_names_the_recording_to_use(
     assert printed[0][4] == "says “кіт”, not “кит”"
     page = (tmp_path / "p.html").read_text(encoding="utf-8")
     assert page.count("<audio") == 1
-    assert base64.b64encode(b"d.mp3").decode() in page
+    assert base64.b64encode((tmp_path / "d.mp3").read_bytes()).decode() in page
     facts = (tmp_path / "f.jsonl").read_text(encoding="utf-8").splitlines()
     assert len([json.loads(line) for line in facts]) == 5
-    (tmp_path / "b.mp3").write_bytes(b"a new file")
+    tone(tmp_path / "b.mp3", wait=0.1)
     with (tmp_path / "f.jsonl").open("w", encoding="utf-8") as file:  # the first was heard before the stress was
         for line in facts:
             entry = json.loads(line)
@@ -293,6 +295,25 @@ def test_a_plain_list_names_the_recording_to_use(
     asked.clear()
     main(options)
     assert asked == ["a.mp3", "b.mp3"]
+
+
+def test_cached_recognition_cannot_select_a_damaged_replacement(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """The list used to prefer a damaged first take even when a whole one followed it."""
+    takes = {"cut": {"fade": 0.0}, "hard": {"end": 0.0}, "late": {"wait": 0.7}, "quiet": {"volume": 0.02}, "whole": {}}
+    table, cache = tmp_path / "list.tsv", tmp_path / "heard.jsonl"
+    with table.open("w", encoding="utf-8") as rows, cache.open("w", encoding="utf-8") as facts:
+        for name, options in takes.items():
+            path = tmp_path / f"{name}.wav"
+            tone(path, **options)
+            rows.write(f"{path.name}\tка́ва\n")
+            key = hashlib.sha256(path.read_bytes()).hexdigest() + " ка́ва"
+            facts.write(json.dumps({"key": key, **says("кава")}) + "\n")
+    result = main([str(table), "--facts", str(cache)])
+    output = [line.split("\t") for line in capsys.readouterr().out.splitlines()]
+    assert [(row[0], row[3]) for row in output] == [
+        ("doubtful", ""), ("wrong", ""), ("wrong", ""), ("wrong", ""), ("good", "use")
+    ]
+    assert result == 1
 
 
 def test_a_list_with_a_missing_file_is_refused(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
