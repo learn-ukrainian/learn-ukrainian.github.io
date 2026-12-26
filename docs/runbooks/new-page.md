@@ -156,6 +156,15 @@ For A1 lessons add `--writer <model> --editor <model> --reviewer <model>` and th
 (`ukrainian_check` or `final_read`), page name and fingerprint in the verdict, with `VERDICT: APPROVED` on its own
 line when approved. If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint.
 The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.
+Use exact model IDs from the model catalogue for the writer, editor and reviewer.
+
+For A1 recordings, run `.venv/bin/python -m scripts.a1_course.check N --receipts` on the main server.
+The reviewer checks the run against the receipt and adds a line `Sound run: <run_id> <sound_sha256>` to the
+final verdict. Copy the values from the new receipt. A person who settles a doubt sets `"listened": true` and
+records their name in `"listener"` on each recording. Renew the receipt after listening. A wrong recording
+must be replaced. The check compares all near pairs in an exercise, even across questions with different options.
+
+Changing either size of a life’s opening or interior pictures changes its fingerprint. Prepare another reading.
 
 ## Publication
 

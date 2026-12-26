@@ -924,7 +924,7 @@ def test_open_conditions_blocks_14189_and_14527_patterns(tmp_path: Path) -> None
     receipt_14527 = {
         "sound": {
             "/audio/a1/lesson-01/abetka.mp3": {"text": "абе́тка", "heard": "Об'єдка"},
-            "/audio/a1/lesson-01/mama.mp3": {"text": "ма́ма", "heard": "мама", "listened": True},
+            "/audio/a1/lesson-01/mama.mp3": {"text": "ма́ма", "heard": "мама", "listened": True, "listener": "listener-A"},
         }
     }
     issue_faults = tr.check_open_conditions(issue_data=issue_14189, label="#14189")
@@ -944,7 +944,7 @@ def test_open_conditions_blocks_14189_and_14527_patterns(tmp_path: Path) -> None
         tr.check_open_conditions(
             issue_data={"title": "Done", "body": "- [x] **AC-05** — Owner read and approved.\n"},
             pr_data={"title": "Clean", "body": "Done", "reviews": [{"state": "APPROVED"}], "comments": [], "reviewThreads": []},
-            a1_receipt={"sound": {"/audio/a1/lesson-01/abetka.mp3": {"text": "абе́тка", "heard": "Об'єдка", "listened": True}}},
+            a1_receipt={"sound": {"/audio/a1/lesson-01/abetka.mp3": {"text": "абе́тка", "heard": "Об'єдка", "listened": True, "listener": "listener-A"}}},
         )
         == []
     )
@@ -1294,7 +1294,7 @@ def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) 
     _write_a1_receipt(
         tmp_path,
         number=1,
-        sound={"/audio/a1/lesson-01/pryvit.mp3": {"text": "Приві́т!", "heard": "Привіт!", "listened": True}},
+        sound={"/audio/a1/lesson-01/pryvit.mp3": {"text": "Приві́т!", "heard": "Привіт!", "listened": True, "listener": "listener-A"}},
     )
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     assert any("old receipt does not count" in f for f in faults)
@@ -1313,7 +1313,7 @@ def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) 
                 "away": 0.0,
                 "vowels": [],
                 "stress": [],
-                "listened": True,
+                "listened": True, "listener": "listener-A",
             }
         },
     )
@@ -1373,7 +1373,7 @@ def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) 
                 "away": 0.1,
                 "vowels": [],
                 "stress": [],
-                "listened": True,
+                "listened": True, "listener": "listener-A",
                 "listener_mode": "transcript",
             }
         },
@@ -2062,9 +2062,12 @@ def test_case_1h_picture_address_change_invalidates_fingerprint(tmp_path: Path) 
     assert fp_isl1 != fp_isl2
 
     # 3. Picture filename change in bio entry.json.
-    _write_bio(tmp_path, "pic-bio", published=True, extra={"pictures": [{"file": "portrait-a.webp", "caption": "Портрет"}]})
+    src = _write_bio(tmp_path, "pic-bio", published=True, extra={"pictures": [{"file": "portrait-a", "caption": "Портрет"}]})
+    for stem in ("portrait-a", "portrait-b"):
+        for suffix in (".webp", "@2x.webp"):
+            src.with_name(stem + suffix).write_bytes(b"same picture")
     fp_bio1 = tr.extract_page_content("bio/pic-bio", root=tmp_path).fingerprint
-    _write_bio(tmp_path, "pic-bio", published=True, extra={"pictures": [{"file": "portrait-b.webp", "caption": "Портрет"}]})
+    _write_bio(tmp_path, "pic-bio", published=True, extra={"pictures": [{"file": "portrait-b", "caption": "Портрет"}]})
     fp_bio2 = tr.extract_page_content("bio/pic-bio", root=tmp_path).fingerprint
     assert fp_bio1 != fp_bio2
 
@@ -3388,6 +3391,9 @@ def test_case_4_22_live_verdict_must_approve_the_right_step_page_and_time(tmp_pa
         for step, url in data["verdicts"].items()
     }
 
+    run = data["sound_check_run"]
+    comments[data["verdicts"]["final_read"]]["body"] += f"\nSound run: {run['run_id']} {data['sound_sha256']}"
+
     def check() -> list[str]:
         return tr.check_all(root=tmp_path, dist=dist, base_ref=None, verify_comments=True,
                             comment_fetcher=comments.__getitem__)[0]
@@ -3421,6 +3427,9 @@ def test_repaired_lesson_ukrainian_verdict_precedes_the_repair(tmp_path: Path) -
               "created_at": data["step_timestamps"][step]}
         for step, url in data["verdicts"].items()
     }
+
+    run = data["sound_check_run"]
+    comments[data["verdicts"]["final_read"]]["body"] += f"\nSound run: {run['run_id']} {data['sound_sha256']}"
 
     def check() -> list[str]:
         return tr.check_all(root=tmp_path, dist=dist, base_ref=None, verify_comments=True,
@@ -3632,6 +3641,9 @@ def test_case_4_07_old_owner_comment_cannot_be_redated_in_the_record(tmp_path: P
     owner = {"author": "krisztiankoos", "body": f"Approved {page_fp}", "created_at": "2026-12-25T14:00:00Z"}
     comments[VALID_OWNER_COMMENT_URL] = owner
 
+    run = data["sound_check_run"]
+    comments[data["verdicts"]["final_read"]]["body"] += f"\nSound run: {run['run_id']} {data['sound_sha256']}"
+
     def check() -> list[str]:
         return tr.check_all(root=tmp_path, dist=dist, base_ref=None, verify_comments=True,
                             comment_fetcher=comments.__getitem__)[0]
@@ -3670,3 +3682,76 @@ def test_unreadable_edit_notes_cannot_hide_a_question(tmp_path: Path, monkeypatc
     monkeypatch.setattr(Path, "read_text", unreadable)
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     assert any("edit-notes.md" in fault for fault in faults)
+
+
+@pytest.mark.parametrize(("writer", "reviewer"), [
+    pytest.param("claude-opus-5-6", "Claude 5.6", id="4-16"),
+    pytest.param("gpt-6.2-sol", "GPT-6.2", id="4-17"),
+])
+def test_case_4_16_4_17_display_names_cannot_hide_self_review(tmp_path: Path, writer: str, reviewer: str) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    receipt = tmp_path / "plans/a1-course/lessons/lesson-05/receipt.json"
+    raw = json.loads(receipt.read_text())
+    raw["sound_check_run"]["runner"] = "sound-reader"
+    receipt.write_text(json.dumps(raw))
+    path = _settle_lesson(tmp_path, 5, 11)
+    data = json.loads(path.read_text())
+    data.update(writer=writer, reviewer=reviewer)
+    path.write_text(json.dumps(data))
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0]
+    data["reviewer"] = "gemini-4-neon"
+    path.write_text(json.dumps(data))
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+
+@pytest.mark.parametrize("suffix", [".webp", "@2x.webp"])
+def test_case_4_33_exchanging_life_pictures_invalidates_the_reading(tmp_path: Path, suffix: str) -> None:
+    page = "bio/test-person"
+    src = _write_bio(tmp_path, extra={"opening": {"file": "cover"}, "pictures": [{"file": "inside"}]})
+    for name in ("cover", "inside"):
+        for scale in (".webp", "@2x.webp"):
+            src.with_name(name + scale).write_bytes(name.encode())
+    before = tr.extract_page_content(page, root=tmp_path)
+    waiting = tr.waiting_path(tmp_path)
+    waiting.parent.mkdir(parents=True)
+    waiting.write_text(json.dumps({page: tr._fingerprint_payload(page, list(before.lines))}))
+    unused = src.with_name("unused.webp")
+    unused.write_bytes(b"not shown")
+    _init_git_repo(tmp_path)
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "published")
+    unused.write_bytes(b"still not shown")
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
+    src.with_name("cover" + suffix).write_bytes(b"inside")
+    src.with_name("inside" + suffix).write_bytes(b"cover")
+    assert tr.extract_page_content(page, root=tmp_path).fingerprint != before.fingerprint
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main")[0]
+
+
+def test_case_3a_run_stamp_needs_independent_confirmation_in_the_final_verdict(tmp_path: Path) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    path = _settle_lesson(tmp_path, 5, 11)
+    data = json.loads(path.read_text())
+    comments = {
+        url: {"body": f"VERDICT: APPROVED\n{step} {data['page']} {data['fingerprint']}",
+              "created_at": data["step_timestamps"][step]}
+        for step, url in data["verdicts"].items()
+    }
+
+    def check() -> list[str]:
+        return tr.check_all(root=tmp_path, dist=dist, base_ref=None, verify_comments=True,
+                            comment_fetcher=comments.__getitem__)[0]
+
+    assert check()
+    run = data["sound_check_run"]
+    comments[data["verdicts"]["final_read"]]["body"] += f"\nSound run: {run['run_id']} {data['sound_sha256']}"
+    assert check() == []
+
+
+def test_case_4_11_listened_needs_a_listener_on_the_recording(tmp_path: Path) -> None:
+    receipt = json.loads(_write_a1_receipt(tmp_path).read_text())
+    fact = next(iter(receipt["sound"].values()))
+    fact["listened"] = True
+    assert tr.validate_a1_sound_section(receipt)
+    fact["listener"] = "listener-A"
+    assert not tr.validate_a1_sound_section(receipt)
