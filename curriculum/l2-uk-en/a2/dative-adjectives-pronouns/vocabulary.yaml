@@ -6,73 +6,81 @@
 - word: присвійний
   translation: possessive
   pos: adj
-  example: "Мій - це присвійний займенник."
+  example: "«Мій» — це присвійний займенник."
 - word: вказівний
   translation: demonstrative
   pos: adj
-  example: "Цей - це вказівний займенник."
+  example: "«Цей» — це вказівний займенник."
 - word: узгодження
-  translation: agreement
+  translation: agreement (grammar)
   pos: noun
   gender: n
-  example: "Узгодження потрібне у повній фразі."
+  example: "У фразі «моїй сестрі» бачимо узгодження слів."
 - word: моєму
-  translation: to my
+  translation: my (dative, masculine or neuter)
   pos: pron
-  example: "Я пишу моєму братові."
+  example: "Вона пише моєму братові."
 - word: моїй
-  translation: to my
+  translation: my (dative, feminine)
   pos: pron
-  example: "Я дзвоню моїй сестрі."
+  example: "Він дзвонить моїй сестрі."
 - word: твоєму
-  translation: to your
+  translation: your (informal singular, dative, masculine or neuter)
   pos: pron
   example: "Дякую твоєму другові."
 - word: твоїй
-  translation: to your
+  translation: your (informal singular, dative, feminine)
   pos: pron
-  example: "Допоможи твоїй подрузі."
+  example: "Я допоможу твоїй подрузі."
 - word: нашому
-  translation: to our
+  translation: our (dative, masculine or neuter)
   pos: pron
   example: "Ми пишемо нашому вчителеві."
 - word: нашій
-  translation: to our
+  translation: our (dative, feminine)
   pos: pron
-  example: "Ми допомагаємо нашій вчительці."
+  example: "Батьки допомагають нашій учительці."
+- word: вашому
+  translation: your (formal or plural, dative, masculine or neuter)
+  pos: pron
+  example: "Дякую вашому другові."
+- word: вашій
+  translation: your (formal or plural, dative, feminine)
+  pos: pron
+  example: "Я допоможу вашій сестрі."
 - word: цьому
-  translation: to this
+  translation: this (dative, masculine or neuter)
   pos: pron
-  example: "Поясніть цьому студентові."
+  example: "Поясніть цьому студентові правило."
 - word: цій
-  translation: to this
+  translation: this (dative, feminine)
   pos: pron
   example: "Допоможіть цій студентці."
 - word: тому
-  translation: to that
+  translation: that (dative, masculine or neuter)
   pos: pron
   example: "Я напишу тому колезі завтра."
 - word: тій
-  translation: to that
+  translation: that (dative, feminine)
   pos: pron
   example: "Подякуйте тій лікарці."
 - word: новому
-  translation: to the new
+  translation: new (dative, masculine or neuter)
   pos: adj
   example: "Новому колезі потрібна допомога."
 - word: новій
-  translation: to the new
+  translation: new (dative, feminine)
   pos: adj
   example: "Новій студентці цікаво."
 - word: старшому
-  translation: to the older
+  translation: older (dative, masculine or neuter)
   pos: adj
   example: "Я пишу старшому братові."
 - word: іменникова група
   translation: noun phrase
   pos: phrase
-  example: "Моєму старшому братові - це іменникова група."
+  example: "«Моєму старшому братові» — це іменникова група."
 - word: їхньому
-  translation: to their
+  translation: their (dative, masculine or neuter)
   pos: pron
   example: "Ми допомагаємо їхньому братові."

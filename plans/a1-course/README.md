@@ -150,7 +150,7 @@ Set `issue` and `pr` to their numbers and `out` to a private scratch directory o
 ```bash
 set -e
 gh issue view "$issue" --json title,body > "$out/issue.json"
-gh pr view "$pr" --json title,body,reviews,comments > "$out/pr-fields.json"
+gh pr view "$pr" --json number,title,body,headRefOid,reviews,comments,files > "$out/pr-fields.json"
 gh api graphql --paginate -F pr="$pr" -f query='
   query($pr: Int!, $endCursor: String) {
     repository(owner: "learn-ukrainian", name: "learn-ukrainian.github.io") {
@@ -168,7 +168,7 @@ jq -e --slurpfile pages "$out/thread-pages.json" '
   else error("Missing review thread data") end
 ' "$out/pr-fields.json" > "$out/pr.json"
 .venv/bin/python -m scripts.review.teacher_read check-conditions \
-  --issue-json "$out/issue.json" --pr-json "$out/pr.json"
+  --pr-json "$out/pr.json" --linked-issues
 ```
 
 **Replacing even one word recording** makes step 6 and every later step outdated, even when the text

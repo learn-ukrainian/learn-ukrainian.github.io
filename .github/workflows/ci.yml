@@ -521,19 +521,27 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
           GH_TOKEN: ${{ github.token }}
         run: .venv/bin/python -m scripts.review.teacher_read check --no-dist --verify-github-comments --base-ref "${BASE_SHA:-origin/main}"
+      # A pull request still waits for its last review, so it only gets the report. The merge group blocks.
       - name: Teacher read open conditions
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVENT_NAME: ${{ github.event_name }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          QUEUE_REF: ${{ github.event.merge_group.head_ref }}
           REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           tmp_dir="$(mktemp -d "$RUNNER_TEMP/teacher-cond.XXXXXX")"
           trap 'rm -rf -- "$tmp_dir"' EXIT
-          git diff --no-renames --name-only "${BASE_SHA:-origin/main}...HEAD" -- \
-            plans/teacher-reads/ plans/workflow/ site/src/data/a1/lessons/ site/src/data/bio/entries/ site/src/data/history/lessons/ \
+          if [ -z "$PR_NUMBER" ]; then
+            [[ "$QUEUE_REF" =~ /pr-([0-9]+)-[0-9a-f]+$ ]] || { echo "::error::No pull request in $QUEUE_REF"; exit 1; }
+            PR_NUMBER="${BASH_REMATCH[1]}"
+          fi
+          # Both events check out one commit on top of its base, so this is the pull request's own change.
+          git diff --no-renames --name-only HEAD^1 HEAD -- \
+            plans/teacher-reads/ plans/workflow/ site/src/pages/a1/index.astro site/src/data/a1/lessons/ site/src/data/bio/entries/ site/src/data/history/lessons/ \
+            site/src/content/docs/a2/ site/public/audio/ 'plans/a1-course/lessons/*/receipt.json' \
             > "$tmp_dir/changed-raw.txt"
           set +e
           grep -v '^plans/teacher-reads/before-check\.json$' "$tmp_dir/changed-raw.txt" > "$tmp_dir/changed.txt"
@@ -546,7 +554,7 @@ jobs:
             echo "No curriculum page, workflow, or teacher-read record changed; skipping PR open-condition gate."
             exit 0
           fi
-          gh pr view "$PR_NUMBER" --repo "$REPO" --json title,body,headRefOid,reviews,comments > "$tmp_dir/pr-fields.json"
+          gh pr view "$PR_NUMBER" --repo "$REPO" --json number,title,body,headRefOid,reviews,comments > "$tmp_dir/pr-fields.json"
           owner="${REPO%%/*}"
           repo_name="${REPO#*/}"
           cat <<'EOF' > "$tmp_dir/threads.graphql"
@@ -564,18 +572,22 @@ jobs:
           gh api graphql --paginate -F owner="$owner" -F repo="$repo_name" -F pr="$PR_NUMBER" \
             -F query=@"$tmp_dir/threads.graphql" \
             --jq '.data.repository.pullRequest.reviewThreads.nodes' > "$tmp_dir/thread-pages.json"
-          jq -e --slurpfile pages "$tmp_dir/thread-pages.json" '
+          jq -e --rawfile paths "$tmp_dir/changed.txt" --slurpfile pages "$tmp_dir/thread-pages.json" '
             if ($pages | length) > 0 and all($pages[]; type == "array")
-            then . + {reviewThreads: ($pages | add)}
+            then . + {reviewThreads: ($pages | add), files: ($paths | split("\n") | map(select(length > 0) | {path: .}))}
             else error("Missing review thread data") end
           ' "$tmp_dir/pr-fields.json" > "$tmp_dir/pr.json"
-          issue_args=()
-          linked_issue="$(jq -r '.body // ""' "$tmp_dir/pr.json" | grep -Eio '\b(?:closes|fixes|resolves)[[:space:]]+#[0-9]+' | grep -Eo '[0-9]+' | head -n 1 || true)"
-          if [ -n "$linked_issue" ]; then
-            gh issue view "$linked_issue" --repo "$REPO" --json title,body > "$tmp_dir/issue.json"
-            issue_args=(--issue-json "$tmp_dir/issue.json")
-          fi
-          .venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$tmp_dir/pr.json" "${issue_args[@]}"
+          issue_mode=--closing-issues
+          while IFS= read -r path; do
+            if [[ "$path" != plans/workflow/* ]]; then
+              issue_mode=--linked-issues
+              break
+            fi
+          done < "$tmp_dir/changed.txt"
+          .venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$tmp_dir/pr.json" "$issue_mode" || {
+            [ "$EVENT_NAME" = pull_request ] || exit 1
+            echo "::warning title=Teacher read open conditions::Settle the points above. The merge group refuses them."
+          }
 
   mdx-compiler:
     # Runs beside Frontend, which spent three minutes on these tests before its build.

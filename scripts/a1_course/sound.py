@@ -76,29 +76,14 @@ def recordings(page: Page) -> dict[str, str]:
     return chosen
 
 
-def _choices(value: Any) -> Iterator[tuple[frozenset[str], dict[str, Any]]]:
-    """Each question of an exercise with its options."""
-    if isinstance(value, dict) and isinstance(value.get("options"), list):
-        yield frozenset(plain(str(o.get("text")) if isinstance(o, dict) else str(o)) for o in value["options"]), value
-    elif isinstance(value, dict | list):
-        for item in value.values() if isinstance(value, dict) else value:
-            yield from _choices(item)
-
-
 def compared(page: Page, word: dict[str, str]) -> list[tuple[str, str]]:
-    """Two recordings that the learner tells apart by ear: their words differ in one near sound, and they play in one
-    question, or in two questions of an exercise with the same options, such as the pictures of a house and smoke.
-    ``word`` is what each recording should say, by address; the page itself may hide it."""
+    """Compare every near pair in one exercise, even in questions with different options."""
     found: dict[tuple[str, str], None] = {}
     for exercise in page.exercises:
-        together: dict[frozenset[str], set[str]] = {}
-        for part in exercise.parts:
-            for options, question in _choices(part.props):
-                together.setdefault(options, set()).update(address for address, _ in _played(question))
-        for played in together.values():
-            for pair in combinations(sorted(played & word.keys()), 2):
-                if vowels.told_apart(*(word[address] for address in pair)) is not None:
-                    found[pair] = None
+        played = exercise.recordings | {address for part in exercise.parts for address, _ in _played(part.props)}
+        for pair in combinations(sorted(played & word.keys()), 2):
+            if vowels.told_apart(*(word[address] for address in pair)) is not None:
+                found[pair] = None
     return [*found]
 
 
@@ -182,7 +167,7 @@ def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[
         if address in new:
             # A person who listened to a word on the page need not do so again; for a new hidden word they must.
             settled = address in same and "word" not in known[address] and vowels.sayable(text)
-            kept = {"listened": known[address]["listened"]} if settled and "listened" in known[address] else {}
+            kept = {k: known[address][k] for k in ("listened", "listener") if settled and k in known[address]}
             digest = _sha256(dist / address[1:])
             facts[address] = {"text": text, "sha256": digest, **measured[address], **kept}
             if address in heard:
@@ -192,11 +177,21 @@ def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[
     return facts
 
 
+def named_listener(value: object) -> bool:
+    if not isinstance(value, str):
+        return False
+    words = re.findall(r"[^\W\d_]+", value.casefold())
+    placeholders = {"todo", "none", "na", "script", "checked", "tbd", "unknown", "name", "listener",
+                    "person", "nobody", "yes", "true"}
+    letters = "".join(words)
+    return len(letters) > 1 and letters not in placeholders and not placeholders.issuperset(words)
+
+
 def sound_verdicts(
     page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]]
 ) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
     """Recordings that say something else, and recordings a person must listen to: (address, reason). The person sets
-    "listened": true in the receipt; that settles a doubt, not a recording that is wrong."""
+    "listened": true and names the "listener" in the receipt; that settles a doubt, not a recording that is wrong."""
     said = {
         address: (about.get(Path(address).stem, {}).get("voice"), fact["word"], fact)
         for address, fact in facts.items()
@@ -212,7 +207,7 @@ def sound_verdicts(
     doubtful = [
         (address, reason)
         for addresses, (_, doubts) in results
-        if not all(facts[address].get("listened") for address in addresses)
+        if not all(facts[a].get("listened") is True and named_listener(facts[a].get("listener")) for a in addresses)
         for address in addresses
         for reason in doubts
     ]
@@ -226,7 +221,7 @@ def said_faults(page: Page, facts: dict[str, Any], about: dict[str, dict[str, st
     word = {address: _word(address, fact["text"], about) for address, fact in now.items()}
     old = [a for a, fact in now.items() if not _heard(fact, word[a]) and (fact["seconds"] or "word" in fact)]
     wrong, doubtful = sound_verdicts(page, {a: fact for a, fact in now.items() if a not in old}, about)
-    found = [*wrong, *((a, f'a person must listen, then set "listened" in the receipt: {why}') for a, why in doubtful)]
+    found = [*wrong, *((a, f'a person must listen, then set "listened" and name the "listener" in the receipt: {why}') for a, why in doubtful)]
     if old:
         some = f"{len(old)} of {len(now)}, such as {old[0]}"
         found.append(("recordings", f"nobody has heard which sounds they say ({some}); run the check with --receipts"))

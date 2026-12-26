@@ -1,11 +1,11 @@
 - word: видова пара
   translation: aspect pair
-  pos: noun
-  example: "Писати / написати - це видова пара."
+  pos: phrase
+  example: "Писати / написати — це видова пара."
 - word: префікс
   translation: prefix
   pos: noun
-  example: "Префікс на- утворює форму написати."
+  example: "У парі «казати / сказати» з’являється префікс с-."
 - word: суфікс
   translation: suffix
   pos: noun
@@ -13,7 +13,7 @@
 - word: основа
   translation: stem
   pos: noun
-  example: "У парі допомагати / допомогти змінюється основа."
+  example: "У парі «допомагати / допомогти» змінюється голосний в основі."
 - word: модель
   translation: pattern, model
   pos: noun
@@ -51,7 +51,7 @@
   pos: verb pair
   example: "Ми робили вправу і зробили її."
 - word: готувати / приготувати
-  translation: to cook, to prepare
+  translation: to cook, to prepare food
   pos: verb pair
   example: "Тато готував вечерю і приготував салат."
 - word: брати / взяти
@@ -93,15 +93,15 @@
 - word: починати / почати
   translation: to begin
   pos: verb pair
-  example: "Ми почали урок о дев'ятій."
+  example: "Ми почали урок о дев’ятій."
 - word: закінчувати / закінчити
   translation: to finish
   pos: verb pair
   example: "Я закінчив роботу о шостій."
-- word: їсти / з'їсти
+- word: їсти / з’їсти
   translation: to eat
   pos: verb pair
-  example: "Дитина їла суп і з'їла всю порцію."
+  example: "Дитина їла суп і з’їла всю порцію."
 - word: пити / випити
   translation: to drink
   pos: verb pair
@@ -147,13 +147,21 @@
   pos: verb pair
   example: "Поклади ключі на стіл."
 - word: відкривати / відкрити
-  translation: to open
+  translation: to open (e.g. a file, account or meeting)
   pos: verb pair
-  example: "Він відкрив вікно."
+  example: "Він відкрив файл із фотографіями."
 - word: закривати / закрити
-  translation: to close
+  translation: to close (e.g. a file, account or meeting)
   pos: verb pair
-  example: "Закрий двері, будь ласка."
+  example: "Закрий цей файл, будь ласка."
+- word: відчиняти / відчинити
+  translation: to open (a door or window)
+  pos: verb pair
+  example: "Ми відчинили двері й зайшли до кімнати."
+- word: зачиняти / зачинити
+  translation: to close (a door or window)
+  pos: verb pair
+  example: "Я зачинив вікно, бо стало холодно."
 - word: платити / заплатити
   translation: to pay
   pos: verb pair

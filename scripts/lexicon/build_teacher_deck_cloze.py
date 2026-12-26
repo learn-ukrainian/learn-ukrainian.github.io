@@ -19,13 +19,13 @@ if str(REPO_ROOT) not in sys.path:
 
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
 from lu_machinery.storage.paths import artifact_path
+from lu_machinery.storage.topology import StoreId, StoreRefusal, resolve_store
 
 from scripts.lexicon.relation_pairs import normalize_relation_word
 from scripts.practice.extract_textbook_error_corrections import is_intentional_error_context
 from scripts.verification.vesum import verify_lemma
 
 INTAKE_JSON: Path | None = None
-SOURCES_DB = REPO_ROOT / "data/sources.db"
 OUTPUT_SRC_JSON = REPO_ROOT / "site/src/data/lexicon-teacher-cloze.json"
 
 # These cards contain private-teacher content or reference it as a distractor.
@@ -89,6 +89,15 @@ def find_cloze_sentence(texts: list[str], forms: set[str]) -> tuple[str, str] | 
     return None
 
 
+def _resolve_store_path(store: StoreId, explicit: Path | None, parser: argparse.ArgumentParser) -> Path:
+    if explicit is not None:
+        return explicit
+    resolved = resolve_store(store, REPO_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        parser.error(f"{store} database unavailable ({resolved.reason})")
+    return resolved.path
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Build teacher cloze from textbook sentences and VESUM forms. "
@@ -102,19 +111,21 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
-        "--sources-db", type=Path, default=SOURCES_DB, help="Textbook SQLite source (default: data/sources.db)."
+        "--sources-db", type=Path, default=None, help="Textbook SQLite source (default: resolved sources store)."
     )
     parser.add_argument(
         "--vesum-db",
         type=Path,
-        default=REPO_ROOT / "data/vesum.db",
-        help="VESUM SQLite dictionary (default: data/vesum.db).",
+        default=None,
+        help="VESUM SQLite dictionary (default: resolved vesum store).",
     )
     args = parser.parse_args()
     intake_json = INTAKE_JSON or artifact_path(
         "lexicon_candidates", "lexicon/intake/private_teacher_lesson_intake_candidates.json"
     )
-    if not args.sources_db.exists() or not args.vesum_db.exists():
+    sources_db = _resolve_store_path("sources", args.sources_db, parser)
+    vesum_db = _resolve_store_path("vesum", args.vesum_db, parser)
+    if not sources_db.exists() or not vesum_db.exists():
         parser.error("Missing sources database or VESUM database")
 
     with open(intake_json, encoding="utf-8") as f:
@@ -123,7 +134,7 @@ def main():
     teacher_entries = teacher_cand.get("auto_merge", [])
     teacher_lemmas = public_teacher_lemmas(teacher_entries)
 
-    conn = _open_readonly(args.sources_db.resolve())
+    conn = _open_readonly(sources_db.resolve())
 
     extracted_cloze = []
     cloze_count = 0
@@ -151,7 +162,7 @@ def main():
         # Filtering must not renumber later candidates from the same intake.
         cloze_count += 1
         forms = {
-            normalize_relation_word(row["word_form"]) for row in verify_lemma(target_word, db_path=args.vesum_db)
+            normalize_relation_word(row["word_form"]) for row in verify_lemma(target_word, db_path=vesum_db)
         } - {None}
         if not forms:
             continue

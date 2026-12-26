@@ -6,19 +6,38 @@ finished page to merge. Do not open separate pull requests for the source pack, 
 This stops one page from leaving three open pull requests in the queue and keeps the source pack, scene list, drafts,
 checks, and page data in one reviewable history.
 
-## Stages, files, and ownership
+## Steps
+
+The steps, their order, who does each and the file that proves it stand only in the approved workflow files:
+[`life.json`](../../plans/workflow/life.json) and [`history.json`](../../plans/workflow/history.json). Print them:
+
+```bash
+jq -r '.steps[] | "\(.id) (\(.redo.role)): \(.title) → \(.proof.path // .proof.kind)"' plans/workflow/life.json   # or history.json
+```
+
+A page that was not public before 26 December 2026 needs every step marked `required_for_publish`. CI refuses the page when one is
+missing. When a step changes the text, repeat the steps in its `redo.invalidates` once, in the order of the file. For a
+repair after the teacher reading these are the dictionary check, the source check and the last reading. The first reading
+keeps its time.
+
+## Who holds the branch
 
 Exactly one actor owns the branch and pull request at each step (`lu_machinery.orchestration.pr_ownership`). Between
-worker runs, ownership returns to the coordinator (`claude-cto` or the assigned stream driver).
+worker runs, ownership returns to the coordinator (`claude-cto` or the assigned stream driver). The pull request stays a
+held draft until the final review has approved it.
 
-| Stage | Who runs | What they do on the branch | Files they add or update | PR state & owner after step |
-| --- | --- | --- | --- | --- |
-| 1. Sources | Collector | Branches from `main`, opens the one draft PR with `[hold]` and the `hold` label as soon as the **first ten claims** are written, and **pushes after each part** so a stopped run loses nothing. Keeps every excerpt to **at most 25 words** (longer passages trigger the provider's copyrighted-text filter and stop the run) | `plans/<bio\|history>-drafts/<slug>-sources/sources.md` | Draft, held; owner returns to coordinator |
-| 2. First text | First writer | Checks out the same branch (`--branch` or `pr_ownership accept`), reads `sources.md` directly from the checkout, adds scenes, first draft, and sentence check, pushes new commits, and updates the same PR body with credit | `plans/<bio\|history>-drafts/<slug>/{scenes.md,draft.md,fact-check.md}` | Draft, held; owner returns to coordinator |
-| 3. Second text & hidden page | Second writer | Checks out the same branch, reads the pack and first text from the checkout, edits `draft.md`, writes `changes.md` and `additions.md`, builds the hidden page (`"published": false`) and dictionary receipt, pushes new commits, and updates the same PR body with credit to every contributor | `plans/<bio\|history>-drafts/<slug>/{draft.md,changes.md,additions.md}`, `site/src/data/<bio/entries\|history/lessons>/<slug>/`, `site/src/data/language-checks/<bio\|hist>/<slug>.json` | Draft, held; CI green; owner returns to coordinator |
-| 4. Source check & repairs | Claim checkers (read-only), then repair editor | Two independent checkers compare every statement against its opened source at the pushed head; the repair editor accepts ownership on the same branch, commits fixes and the source-check record, and updates the dictionary receipt | Page files, `site/src/data/source-checks/<bio\|hist>/<slug>.json`, updated language-check receipt | Draft, held; owner returns to coordinator |
-| 5. Teacher reading & repairs | Gemini Neon (read-only), then repair editor | Gemini Neon reads the page with the tutor text, the finished page and its plan (`scripts/review/teacher_read.py`); the page worker repairs confirmed points or declines with proof and repeats the reading on what changed until nothing wrong is left | Page files, `plans/teacher-reads/<bio\|hist>/<slug>.json` | Draft, held; owner returns to coordinator |
-| 6. Review & landing | Reviewer of record (read-only), then coordinator or briefed worker | Independent Ukrainian review runs on the exact pushed head. Once review, source check, dictionary check, teacher reading, and CI Gate pass with zero open conditions, remove `[hold]` and `hold`, mark ready, land the PR, and run closeout | `published` flag, `series.json`, and `whats_new` (on this PR or in the final publication commit) | `MERGED`; worktree and branch cleaned up |
+| Steps | Who holds the branch | What they do with the pull request |
+| --- | --- | --- |
+| `sources` | Collector | Branches from `main` and opens the one draft PR with `[hold]` and the `hold` label as soon as the **first ten claims** are written. **Pushes after each part** so a stopped run loses nothing. Keeps every excerpt to **at most 25 words** (longer passages trigger the provider's copyrighted-text filter and stop the run) |
+| `scenes` to `fact_check` | First writer | Checks out the same branch (`--branch` or `pr_ownership accept`), reads the source pack from the checkout, pushes new commits and updates the same PR body with credit |
+| `edit` to `language_check` | Second writer | Checks out the same branch, pushes new commits and credits every contributor. Writes the announcement `whats_new` with the hidden page (`"published": false`), so that every later check reads it too. Names the desktop and the phone picture of the page in the PR |
+| `source_check` | Repair editor; the two checkers only read | Accepts ownership, commits the corrections, renews the dictionary record, has the corrected sentences compared and then commits the source-check record |
+| `teacher_read` to `teacher_reread` | Page worker; Gemini Neon only reads | Commits the repairs and the reading. A text repair repeats the dictionary and the source check before the last reading |
+| `final_read` and `publish` | Coordinator or briefed worker; the reviewer only reads | Sets `"published": true` and, for a life, adds the entry in `series.json` **before** the final review. After approval, green CI and zero open conditions removes `[hold]` and `hold`, marks the PR ready, lands it and runs closeout |
+| `live_check` | Coordinator | Looks at the public page after deployment and records it in a following pull request |
+
+**A page that already landed hidden** gets one small publication pull request with the switch, for a life the series entry, and a
+fresh final review.
 
 ## Rules for working on the shared branch
 
@@ -31,7 +50,7 @@ worker runs, ownership returns to the coordinator (`claude-cto` or the assigned 
 - **Never rewrite earlier commits.** Keep the collector's and first writer's commits intact so git history preserves the
   first version and every contributor's `X-Agent` and `Co-Authored-By` credit. When `main` advances, bring it in with a
   plain `git merge origin/main`, never a rebase or force push.
-- **Keep one PR body current.** Each stage adds its proof, counts, and credit to the same pull request description
+- **Keep one PR body current.** Each worker adds its proof, counts, and credit to the same pull request description
   rather than opening a new pull request.
 
 ## Reviewer independence across a multi-author branch
@@ -60,7 +79,7 @@ Example family plan for one page:
 | Repair editor (commits) | Family A or B | `claude-opus-5-6` or `gpt-6.2-sol` |
 | Ukrainian reviewer of record (read-only) | Family C | `gemini-4-neon-high` |
 
-The two independent source-claim checkers in stage 4 are read-only (they make no commits) and follow
+The two independent source-claim checkers of `source_check` are read-only (they make no commits) and follow
 [Every Statement Against Its Source](../bio-epic/source-check.md): neither wrote the page, and they come from two
 different companies.
 
