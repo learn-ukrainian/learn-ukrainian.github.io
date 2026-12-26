@@ -3651,6 +3651,55 @@ describe('LexiconPractice', () => {
     }
   });
 
+  test('late background lexemes cannot replace the linked word in the second focused Mixed exercise', async () => {
+    setPracticeMeaningModesForTesting(false);
+    // Seed a stress-first draw so the next exercise competes with another classify card.
+    vi.spyOn(Date, 'now').mockReturnValue(0);
+    vi.spyOn(Math, 'random').mockReturnValue(1 / 4294967296);
+    const target = stressDeck();
+    const classify = classifyDeck().classify![0];
+    const other = { lemmaId: 'other', lemma: 'other', cefr: 'A2' };
+    const lateLexemes = Promise.withResolvers<void>();
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const match = String(input).match(/practice-(\w+)\.(A1|A2)\.json$/);
+      if (!match) return notFoundResponse();
+      const [, kind, level] = match;
+      const linked = level === 'A1';
+      if (kind === 'index') {
+        const item = linked
+          ? { ...target.index[0], modes: ['stress', 'classify'] }
+          : { ...target.index[0], ...other, modes: ['classify'] };
+        return okJson({ level, deckVersion: 'focus', items: [item] });
+      }
+      if (kind === 'lexemes') {
+        if (!linked) await lateLexemes.promise;
+        return okJson({ level, deckVersion: 'focus', lexemes: linked ? target.lexemes : [other] });
+      }
+      if (kind === 'stress' && linked) return okJson({ stress: target.stress });
+      if (kind === 'classify') {
+        return okJson({ classify: [linked ? classify : { ...classify, ...other, classifyId: 'other-classify' }] });
+      }
+      return okJson({ [kind]: [] });
+    });
+
+    vi.stubGlobal('location', new URL('/practice/?lemmaId=kava', window.location.href));
+    try {
+      const user = userEvent.setup();
+      render(<LexiconPractice deckLevel="A1" />);
+      const stress = await screen.findByTestId('practice-stress');
+      await act(async () => lateLexemes.resolve());
+      await user.click(within(stress).getAllByRole('button').find(button => button.dataset.position === '1')!);
+      await user.click(screen.getByTestId('practice-advance-button'));
+      const second = await screen.findByTestId('practice-classify');
+      await user.click(within(second).getAllByRole('button')[0]);
+      expect(storedState().reviews.map(({ lemmaId, mode }) => [lemmaId, mode])).toEqual([
+        ['kava', 'stress'], ['kava', 'classify'],
+      ]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   test('focused deep link clears a transient deck-load error after its retry renders the exercise', async () => {
     const originalSearch = window.location.search;
     delete (window as any).location;

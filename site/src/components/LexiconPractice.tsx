@@ -3359,10 +3359,12 @@ function LexiconPracticeIsland({
   // loaded deck and active key-set, so FSRS revision ticks still refresh due state
   // without rebuilding the full all-level candidate universe for curated/custom decks.
   const selectionDeck = useMemo(() => {
-    if (!deck || !deckLemmaKeySet) return deck;
-    const index = filterIndexByDeckFilter(deck.index, deckLemmaKeySet);
+    if (!deck) return deck;
+    const scoped = filterIndexByDeckFilter(deck.index, deckLemmaKeySet);
+    // Background cores can extend the deck after the one-word session was planned.
+    const index = focusedLemmaId ? scoped.filter(item => item.lemmaId === focusedLemmaId) : scoped;
     return index.length === deck.index.length ? deck : { ...deck, index };
-  }, [deck, deckLemmaKeySet]);
+  }, [deck, deckLemmaKeySet, focusedLemmaId]);
 
   // Case shortcuts from earlier reviews would open cloze-only sessions.
   const weakChips = useMemo(() => dictionaryCounts?.cloze === 0 ? [] : weakCaseChips(reviewLog),
