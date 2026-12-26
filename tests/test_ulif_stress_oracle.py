@@ -615,7 +615,9 @@ def _insert_dyakuvaty_homonyms(conn, monkeypatch):
     conn.commit()
     orig_vesum = stress._vesum_lookup
     dyak_vesum = [{"lemma": "дякувати", "pos": "verb", "tags": "verb:imperf:pres:s:1"}]
-    monkeypatch.setattr(stress, "_vesum_lookup", lambda form: dyak_vesum if form.lower() == "дякую" else orig_vesum(form))
+    monkeypatch.setattr(
+        stress, "_vesum_lookup", lambda form: dyak_vesum if form.lower() == "дякую" else orig_vesum(form)
+    )
 
 
 def test_bound_homonym_disambiguates_dyakuvaty_and_zamok_while_unbound_stays_ambiguous(captured_db, monkeypatch):
@@ -772,7 +774,9 @@ def test_bound_homonym_bypasses_unscoped_exact_override_for_simya(captured_db, m
         {"lemma": "сім'я", "pos": "noun", "tags": "noun:inanim:n:v_naz"},
         {"lemma": "сім'я", "pos": "noun", "tags": "noun:inanim:f:v_naz"},
     ]
-    monkeypatch.setattr(stress, "_vesum_lookup", lambda form: simya_vesum if form.lower() == "сім'я" else orig_vesum(form))
+    monkeypatch.setattr(
+        stress, "_vesum_lookup", lambda form: simya_vesum if form.lower() == "сім'я" else orig_vesum(form)
+    )
 
     # Unbound caller retains exact override сім'я́.
     unbound = stress.verify_stress("сім'я")
@@ -787,3 +791,470 @@ def test_bound_homonym_bypasses_unscoped_exact_override_for_simya(captured_db, m
     family = stress.verify_stress("сім'я", lemma="сім'я", tags="noun:inanim:f:v_naz", homonym=2)
     assert family["status"] == "ok" and family["stress_source"] == "ulif"
     assert family["matches"][0]["stressed_form"] == "сім'я́"
+
+
+def _insert_ulif_entry_and_forms(conn, entry: dict, forms: list[dict]) -> None:
+    entry_cols = [r[1] for r in conn.execute("PRAGMA table_info(ulif_dictua_entries)")]
+    conn.execute(
+        f"INSERT INTO ulif_dictua_entries ({','.join(entry_cols)}) VALUES ({','.join('?' for _ in entry_cols)})",
+        [entry.get(c, "") for c in entry_cols],
+    )
+    form_cols = [r[1] for r in conn.execute("PRAGMA table_info(ulif_forms)")]
+    for form in forms:
+        conn.execute(
+            f"INSERT INTO ulif_forms ({','.join(form_cols)}) VALUES ({','.join('?' for _ in form_cols)})",
+            [form[c] for c in form_cols],
+        )
+    conn.commit()
+
+
+def _make_ulif_form_row(
+    *,
+    row_id: int,
+    entry_id: int,
+    entry_key: str,
+    form_unstressed: str,
+    form_stressed: str,
+    stress_vowel_indices: list[int],
+    grammatical_tags: list[str],
+    is_lemma: int = 0,
+    is_invariable: int = 0,
+) -> dict:
+    return {
+        "id": row_id,
+        "entry_id": entry_id,
+        "entry_key": entry_key,
+        "form_unstressed": form_unstressed,
+        "form_stressed": form_stressed,
+        "stress_vowel_indices": json.dumps(stress_vowel_indices),
+        "grammatical_tags": json.dumps(grammatical_tags),
+        "unmapped_labels": "[]",
+        "variant_order": 1,
+        "preposition": "",
+        "marked_asterisk": 0,
+        "is_lemma": is_lemma,
+        "is_invariable": is_invariable,
+        "dual_stress_flag": int(len(stress_vowel_indices) > 1),
+        "pedagogical_stressed_form": form_stressed,
+        "source_page_sha256": f"page-{entry_id}",
+        "parser_version": "ulif-forms-v4",
+        "source_entry_fingerprint": f"fp-{entry_id}",
+    }
+
+
+@pytest.mark.parametrize(
+    ("entry_id", "query", "headword", "label", "form_tags", "stress_idx", "vesum_rows", "expected_stressed"),
+    [
+        (
+            920001,
+            "абонувати",
+            "абонува́ти",
+            "дієслово недоконаного і доконаного виду",
+            ["inf"],
+            [6],
+            [
+                {"lemma": "абонувати", "pos": "verb", "tags": "verb:imperf:inf"},
+                {"lemma": "абонувати", "pos": "verb", "tags": "verb:perf:inf"},
+            ],
+            "абонува́ти",
+        ),
+        (
+            920002,
+            "агакало",
+            "ага́кало",
+            "іменник чоловічого або середнього роду, істота",
+            ["v_naz", "s"],
+            [2],
+            [
+                {"lemma": "агакало", "pos": "noun", "tags": "noun:anim:m:v_naz"},
+                {"lemma": "агакало", "pos": "noun", "tags": "noun:anim:n:v_naz"},
+            ],
+            "ага́кало",
+        ),
+        (
+            920003,
+            "дбаха",
+            "дба́ха",
+            "іменник жіночого або чоловічого роду, істота",
+            ["v_naz", "s"],
+            [2],
+            [
+                {"lemma": "дбаха", "pos": "noun", "tags": "noun:anim:m:v_naz"},
+                {"lemma": "дбаха", "pos": "noun", "tags": "noun:anim:f:v_naz"},
+            ],
+            "дба́ха",
+        ),
+        (
+            920004,
+            "єес",
+            "ЄЕ́С",
+            "абревіатура",
+            [],
+            [1],
+            [
+                {"lemma": "ЄЕС", "pos": "noun", "tags": "noun:inanim:f:v_naz:nv:abbr:prop"},
+                {"lemma": "ЄЕС", "pos": "noun", "tags": "noun:inanim:f:v_rod:nv:abbr:prop"},
+            ],
+            "ЄЕ́С",
+        ),
+        (
+            920005,
+            "бані",
+            "ба́ні",
+            "іменник жіночого або середнього роду",
+            ["v_naz", "s"],
+            [1],
+            [
+                {"lemma": "бані", "pos": "noun", "tags": "noun:inanim:f:v_naz:nv"},
+                {"lemma": "бані", "pos": "noun", "tags": "noun:inanim:n:v_naz:nv"},
+            ],
+            "ба́ні",
+        ),
+        (
+            920006,
+            "обидва",
+            "оби́два",
+            'числівник типу "два"',
+            ["v_naz", "m"],
+            [2],
+            [
+                {"lemma": "обидва", "pos": "numr", "tags": "numr:p:v_naz"},
+                {"lemma": "обидва", "pos": "numr", "tags": "numr:p:v_zna"},
+            ],
+            "оби́два",
+        ),
+    ],
+)
+def test_six_mapped_ulif_labels_join_matching_vesum_and_preserve_guards(
+    captured_db,
+    monkeypatch,
+    entry_id,
+    query,
+    headword,
+    label,
+    form_tags,
+    stress_idx,
+    vesum_rows,
+    expected_stressed,
+):
+    """Defect: the 6 unmapped ULIF labels produce no POS and drop valid ULIF forms to trie fallback (#13883 AC-03)."""
+    from scripts.verification.ulif_stress import _features, joined_analyses
+
+    surface = expected_stressed.replace("\u0301", "")
+    _insert_ulif_entry_and_forms(
+        captured_db,
+        {
+            "id": entry_id,
+            "normalized_query": query,
+            "homonym_index": 1,
+            "canonical_headword": headword,
+            "grammatical_label": label,
+            "sense_gloss": "",
+            "homonym_checked": 1,
+            "status": "ok",
+            "retrieved_at": "2026-12-26",
+        },
+        [
+            _make_ulif_form_row(
+                row_id=entry_id * 10,
+                entry_id=entry_id,
+                entry_key=f"{query}#1",
+                form_unstressed=surface,
+                form_stressed=expected_stressed,
+                stress_vowel_indices=stress_idx,
+                grammatical_tags=form_tags,
+                is_lemma=1 if not form_tags else 0,
+            )
+        ],
+    )
+    monkeypatch.setattr(stress, "_vesum_lookup", lambda form: vesum_rows if form.lower() == surface.lower() else [])
+    result = stress.verify_stress(surface)
+    assert result["status"] == "ok"
+    assert result["stress_source"] == "ulif"
+    assert [m["stressed_form"] for m in result["matches"]] == [expected_stressed]
+    assert result["matches"][0]["vesum_analyses"] == vesum_rows
+
+    # Heterogeneous / multi-word labels must remain unmapped and fail closed.
+    for unmapped_label in ("вставне слово", "незмінне слово", "сполука"):
+        raw_row = {
+            "entry_key": f"{query}#1",
+            "canonical_headword": headword,
+            "grammatical_label": unmapped_label,
+            "grammatical_tags": "[]",
+        }
+        assert not any(t.startswith("upos=") for t in _features(raw_row))
+        assert joined_analyses(raw_row, vesum_rows) == []
+
+
+def test_guarded_same_lemma_rule_recovers_missing_slots_without_duplicate_evidence(captured_db, monkeypatch):
+    """Defect: strict feature join leaves uncovered same-lemma slots (adjective v_kly, indeclinable plural) pending/trie even when ULIF agrees on one stress (#13883 AC-03)."""
+    _insert_ulif_entry_and_forms(
+        captured_db,
+        {
+            "id": 920101,
+            "normalized_query": "великий",
+            "homonym_index": 2,
+            "canonical_headword": "вели́кий",
+            "grammatical_label": "прикметник",
+            "sense_gloss": "",
+            "homonym_checked": 1,
+            "status": "ok",
+            "retrieved_at": "2026-12-26",
+        },
+        [
+            _make_ulif_form_row(
+                row_id=9201011,
+                entry_id=920101,
+                entry_key="великий#2",
+                form_unstressed="велика",
+                form_stressed="вели́ка",
+                stress_vowel_indices=[3],
+                grammatical_tags=["v_naz", "s", "f"],
+            )
+        ],
+    )
+    _insert_ulif_entry_and_forms(
+        captured_db,
+        {
+            "id": 920102,
+            "normalized_query": "акрі",
+            "homonym_index": 1,
+            "canonical_headword": "А́крі",
+            "grammatical_label": "іменник жіночого або середнього роду",
+            "sense_gloss": "",
+            "homonym_checked": 1,
+            "status": "ok",
+            "retrieved_at": "2026-12-26",
+        },
+        [
+            _make_ulif_form_row(
+                row_id=9201021,
+                entry_id=920102,
+                entry_key="акрі#1",
+                form_unstressed="Акрі",
+                form_stressed="А́крі",
+                stress_vowel_indices=[0],
+                grammatical_tags=["v_naz", "s"],
+            )
+        ],
+    )
+    vesum_map = {
+        "велика": [
+            {"lemma": "великий", "pos": "adj", "tags": "adj:f:v_naz:compb"},
+            {"lemma": "великий", "pos": "adj", "tags": "adj:f:v_kly:compb"},
+        ],
+        "Акрі": [
+            {"lemma": "Акрі", "pos": "noun", "tags": "noun:inanim:m:v_naz:nv:prop:geo"},
+            {"lemma": "Акрі", "pos": "noun", "tags": "noun:inanim:m:v_rod:nv:prop:geo"},
+            {"lemma": "Акрі", "pos": "noun", "tags": "noun:inanim:p:v_naz:nv:prop:geo"},
+        ],
+    }
+    monkeypatch.setattr(stress, "_vesum_lookup", lambda form: [dict(v) for v in vesum_map.get(form, [])])
+
+    adj = stress.verify_stress("велика")
+    assert adj["status"] == "ok"
+    assert adj["stress_source"] == "ulif"
+    assert [m["stressed_form"] for m in adj["matches"]] == ["вели́ка"]
+    assert len(adj["matches"][0]["vesum_analyses"]) == 2
+    assert len(adj["matches"][0]["evidence"]) == 1
+
+    # Explicit vocative caller context also resolves via the guarded same-lemma rule without claiming Case=Nom.
+    voc = stress.verify_stress("велика", tags="adj:f:v_kly:compb")
+    assert voc["status"] == "ok"
+    assert voc["stress_source"] == "ulif"
+    assert [m["stressed_form"] for m in voc["matches"]] == ["вели́ка"]
+    assert "Case=Nom" not in voc["matches"][0]["required_tags"]
+
+    # Indeclinable proper noun with singular-only ULIF rows covers all s/p VESUM analyses without duplicate evidence.
+    propn = stress.verify_stress("Акрі")
+    assert propn["status"] == "ok"
+    assert propn["stress_source"] == "ulif"
+    assert [m["stressed_form"] for m in propn["matches"]] == ["А́крі"]
+    assert len(propn["matches"][0]["vesum_analyses"]) == 3
+    assert len(propn["matches"][0]["evidence"]) == 1
+
+
+def test_guarded_same_lemma_rule_fails_closed_on_animacy_pos_propn_homograph_and_homonym(captured_db, monkeypatch):
+    """Defect: guarded same-lemma join leaks stress across animacy, POS, PROPN/NOUN, competing homograph stresses, or bound homonym (#13883 AC-03)."""
+    from scripts.verification.ulif_stress import readings
+
+    # 1. Animate/inanimate separation: animate коса#3 (ко́са) must never join inanimate коса (braid) even on uncovered v_kly.
+    _insert_ulif_entry_and_forms(
+        captured_db,
+        {
+            "id": 920201,
+            "normalized_query": "коса",
+            "homonym_index": 3,
+            "canonical_headword": "ко́са",
+            "grammatical_label": "іменник чоловічого або жіночого роду, істота",
+            "sense_gloss": "",
+            "homonym_checked": 1,
+            "status": "ok",
+            "retrieved_at": "2026-12-26",
+        },
+        [
+            _make_ulif_form_row(
+                row_id=9202011,
+                entry_id=920201,
+                entry_key="коса#3",
+                form_unstressed="коса",
+                form_stressed="ко́са",
+                stress_vowel_indices=[1],
+                grammatical_tags=["v_naz", "s"],
+            )
+        ],
+    )
+    inanim_kosa = [{"lemma": "коса", "pos": "noun", "tags": "noun:inanim:f:v_kly"}]
+    assert readings("коса", supplied=set(), lemma=None, vesum=inanim_kosa) == []
+
+    # 2. Proper-name protection: common noun земля#1 must never join proper noun Земля (v_kly:prop).
+    _insert_ulif_entry_and_forms(
+        captured_db,
+        {
+            "id": 920202,
+            "normalized_query": "земля",
+            "homonym_index": 1,
+            "canonical_headword": "земля́",
+            "grammatical_label": "іменник жіночого роду",
+            "sense_gloss": "",
+            "homonym_checked": 1,
+            "status": "ok",
+            "retrieved_at": "2026-12-26",
+        },
+        [
+            _make_ulif_form_row(
+                row_id=9202021,
+                entry_id=920202,
+                entry_key="земля#1",
+                form_unstressed="земля",
+                form_stressed="земля́",
+                stress_vowel_indices=[4],
+                grammatical_tags=["v_naz", "s"],
+            )
+        ],
+    )
+    propn_zemlya = [{"lemma": "Земля", "pos": "noun", "tags": "noun:inanim:f:v_kly:prop"}]
+    assert readings("Земля", supplied=set(), lemma=None, vesum=propn_zemlya) == []
+
+    # 3. Inflectional stress split within one entry (жінка#1: жі́нки v_rod:s vs жінки́ v_naz:p):
+    # uncovered v_zna:p:rare must fail closed instead of collapsing to one stress.
+    _insert_ulif_entry_and_forms(
+        captured_db,
+        {
+            "id": 920203,
+            "normalized_query": "жінка",
+            "homonym_index": 1,
+            "canonical_headword": "жі́нка",
+            "grammatical_label": "іменник жіночого роду, істота",
+            "sense_gloss": "",
+            "homonym_checked": 1,
+            "status": "ok",
+            "retrieved_at": "2026-12-26",
+        },
+        [
+            _make_ulif_form_row(
+                row_id=9202031,
+                entry_id=920203,
+                entry_key="жінка#1",
+                form_unstressed="жінки",
+                form_stressed="жі́нки",
+                stress_vowel_indices=[1],
+                grammatical_tags=["v_rod", "s"],
+            ),
+            _make_ulif_form_row(
+                row_id=9202032,
+                entry_id=920203,
+                entry_key="жінка#1",
+                form_unstressed="жінки",
+                form_stressed="жінки́",
+                stress_vowel_indices=[4],
+                grammatical_tags=["v_naz", "p"],
+            ),
+        ],
+    )
+    uncovered_zhinky = [{"lemma": "жінка", "pos": "noun", "tags": "noun:anim:p:v_zna:rare"}]
+    assert readings("жінки", supplied=set(), lemma=None, vesum=uncovered_zhinky) == []
+
+    # 4. Distinct lexical homographs:
+    # (a) замок#2 (за́мок) vs замок#3 (замо́к) with is_lemma rows: unbound stays ambiguous (both stresses),
+    #     homonym=2 selects ONLY за́мок, homonym=99 fails closed.
+    zamok_kly = [{"lemma": "замок", "pos": "noun", "tags": "noun:inanim:m:v_kly"}]
+    assert {m["stressed_form"] for m in readings("замок", supplied=set(), lemma=None, vesum=zamok_kly)} == {
+        "за́мок",
+        "замо́к",
+    }
+    bound_castle = readings("замок", supplied=set(), lemma="замок", vesum=zamok_kly, homonym=2)
+    assert len(bound_castle) == 1 and bound_castle[0]["stressed_form"] == "за́мок"
+    assert readings("замок", supplied=set(), lemma="замок", vesum=zamok_kly, homonym=99) == []
+
+    # (b) дякувати#1 (дя́кую) vs дякувати#2 (дяку́ю) with is_lemma=0 rows and uncovered slot:
+    #     unbound guarded fallback must refuse to collapse the two competing stresses,
+    #     while homonym=1 selects ONLY дя́кую and homonym=99 fails closed.
+    _insert_dyakuvaty_homonyms(captured_db, monkeypatch)
+    dyak_uncovered = [{"lemma": "дякувати", "pos": "verb", "tags": "verb:imperf:futr:s:1"}]
+    assert readings("дякую", supplied=set(), lemma=None, vesum=dyak_uncovered) == []
+    bound_thank = readings("дякую", supplied=set(), lemma="дякувати", vesum=dyak_uncovered, homonym=1)
+    assert len(bound_thank) == 1 and bound_thank[0]["stressed_form"] == "дя́кую"
+    assert readings("дякую", supplied=set(), lemma="дякувати", vesum=dyak_uncovered, homonym=99) == []
+
+    # 5. POS conflict on same lemma: noun row must not cover verb analysis even if it is the sole row for that lemma.
+    noun_vesum = [{"lemma": "село", "pos": "verb", "tags": "verb:imperf:past:n"}]
+    assert readings("село", supplied=set(), lemma=None, vesum=noun_vesum) == []
+
+    # 6. Aspect conflict on same lemma: imperfective висипа́тися must never cover missing perfective ви́сипатися.
+    _insert_ulif_entry_and_forms(
+        captured_db,
+        {
+            "id": 920204,
+            "normalized_query": "висипатися",
+            "homonym_index": 2,
+            "canonical_headword": "висипа́тися",
+            "grammatical_label": "дієслово недоконаного виду",
+            "sense_gloss": "",
+            "homonym_checked": 1,
+            "status": "ok",
+            "retrieved_at": "2026-12-26",
+        },
+        [
+            _make_ulif_form_row(
+                row_id=9202041,
+                entry_id=920204,
+                entry_key="висипатися#2",
+                form_unstressed="висипатися",
+                form_stressed="висипа́тися",
+                stress_vowel_indices=[5],
+                grammatical_tags=["inf"],
+            )
+        ],
+    )
+    perf_vysypatysia = [{"lemma": "висипатися", "pos": "verb", "tags": "verb:rev:perf:inf"}]
+    assert readings("висипатися", supplied=set(), lemma=None, vesum=perf_vysypatysia) == []
+
+    # 7. Gender conflict on same lemma: neuter сі́м'я must never cover missing feminine сім'я́.
+    _insert_ulif_entry_and_forms(
+        captured_db,
+        {
+            "id": 920205,
+            "normalized_query": "сім'я",
+            "homonym_index": 1,
+            "canonical_headword": "сі́м'я",
+            "grammatical_label": "іменник середнього роду",
+            "sense_gloss": "",
+            "homonym_checked": 1,
+            "status": "ok",
+            "retrieved_at": "2026-12-26",
+        },
+        [
+            _make_ulif_form_row(
+                row_id=9202051,
+                entry_id=920205,
+                entry_key="сім'я#1",
+                form_unstressed="сім'я",
+                form_stressed="сі́м'я",
+                stress_vowel_indices=[1],
+                grammatical_tags=["v_naz", "s"],
+            )
+        ],
+    )
+    fem_simya = [{"lemma": "сім'я", "pos": "noun", "tags": "noun:inanim:f:v_kly"}]
+    assert readings("сім'я", supplied=set(), lemma=None, vesum=fem_simya) == []
