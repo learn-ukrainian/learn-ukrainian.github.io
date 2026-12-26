@@ -14,6 +14,8 @@ import {
   FSRS_PARAMS_VERSION,
   REVIEW_EVENTS_SCHEMA,
   REVIEW_EVENTS_STORAGE_KEY,
+  createMemoryReviewEventIdbDriver,
+  ensureReviewEventLogReady,
   exportReviewEventLog,
   foldReviewEventsToCards,
   loadReviewEventLog,
@@ -115,6 +117,25 @@ beforeEach(() => {
 });
 
 describe('backfillReviewEventsFromSrsReviews', () => {
+  test('reloading SRS before IndexedDB is ready does not double recorded answers', async () => {
+    const driver = createMemoryReviewEventIdbDriver();
+    setReviewEventIdbDriverForTests(driver);
+    rateCard('alpha', 'flashcards', 'good', NOW);
+    rateCard('beta', 'flashcards', 'hard', LATER);
+    const original = await ensureReviewEventLogReady();
+    expect(original.events).toHaveLength(2);
+    const { cards, reviews } = loadState(localStorage, LATER);
+
+    for (let reload = 0; reload < 3; reload++) {
+      resetReviewEventDurableStateForTests();
+      const state = loadState(localStorage, LATER);
+      expect(state.cards).toEqual(cards);
+      expect(state.reviews).toEqual(reviews);
+      expect((await ensureReviewEventLogReady()).events).toEqual(original.events);
+      expect(await driver.getRaw()).toEqual(original);
+    }
+  });
+
   test('lifts the raw SRS window with deterministic ids and is idempotent', () => {
     const storage = new MemoryStorage();
     const reviews = [reviewEntry(0, 'книга', 'good'), reviewEntry(1, 'книга', 'hard')];
