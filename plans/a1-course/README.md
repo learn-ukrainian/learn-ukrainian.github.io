@@ -168,7 +168,7 @@ jq -e --slurpfile pages "$out/thread-pages.json" '
   else error("Missing review thread data") end
 ' "$out/pr-fields.json" > "$out/pr.json"
 .venv/bin/python -m scripts.review.teacher_read check-conditions \
-  --issue-json "$out/issue.json" --pr-json "$out/pr.json"
+  --pr-json "$out/pr.json" --linked-issues
 ```
 
 **Replacing even one word recording** makes step 6 and every later step outdated, even when the text

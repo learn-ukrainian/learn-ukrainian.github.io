@@ -141,7 +141,8 @@ run no longer count. The reviewer of record confirms the new head, and CI runs a
 For A1 lessons add `--writer <model> --editor <model> --reviewer <model>` and the full GitHub comment links
 `--ukrainian-check-url <link> --final-read-url <link>`. Ask each reviewer to include the step name
 (`ukrainian_check` or `final_read`), page name and fingerprint in the verdict, with `VERDICT: APPROVED` on its own
-line when approved. Use each comment's GitHub creation time for its step. CI opens both links.
+line when approved. If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint.
+The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.
 
 ## Publication
 
@@ -159,11 +160,12 @@ The coordinator does this, or you when your order says so.
    .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <link or #number>
    ```
 
-4. **Prove that nothing is open.** Link the page ticket in the PR body with `Refs #N`. Collect the PR and review
+4. **Prove that nothing is open.** Give each ticket its own keyword in the PR body, such as `Refs #9` and
+   `Refs #12` on separate lines. Collect the PR and review
    threads as in [the A1 course guide](../../plans/a1-course/README.md#how-a-lesson-is-made). Run
    `.venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$out/pr.json" --linked-issues`
-   to check every linked ticket and its comments. Resolve each open `MUST:` and mark it resolved in the original
-   comment. On a fresh `build:shell`, run `.venv/bin/python -m scripts.review.teacher_read check --verify-github-comments`.
+   to check every linked ticket and its comments. After resolving a point, replace its original heading or line
+   with `MUST: resolved`. On a fresh `build:shell`, run `.venv/bin/python -m scripts.review.teacher_read check --verify-github-comments`.
 5. **Land** with the `full-send` skill, when the approval and green CI are on the same head. Take off `[hold]` and the `hold`
    label first.
 6. **Look at the public page** when the site is deployed, and record it:

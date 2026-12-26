@@ -3152,3 +3152,45 @@ def test_case_4_22_live_verdict_must_approve_the_right_step_page_and_time(tmp_pa
         comments[url] = {**original, "created_at": "2026-12-24T00:00:00Z"}
         assert check()
         comments[url] = original
+
+
+def test_repaired_lesson_ukrainian_verdict_precedes_the_repair(tmp_path: Path) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    path = _settle_lesson(tmp_path, 5, 11)
+    data = json.loads(path.read_text())
+    old = tr._fingerprint_payload(data["page"], ["Old sentence."])
+    data.update(before_fingerprint=old, must_count=1, must=[
+        {"place": "title", "issue": "typo", "status": "repaired", "proof": "Changed the title in lesson.ts:4"},
+    ])
+    path.write_text(json.dumps(data))
+    comments = {
+        url: {"body": f"VERDICT: APPROVED\r\n{step} {data['page']} {old if step == 'ukrainian_check' else data['fingerprint']}",
+              "created_at": data["step_timestamps"][step]}
+        for step, url in data["verdicts"].items()
+    }
+
+    def check() -> list[str]:
+        return tr.check_all(root=tmp_path, dist=dist, base_ref=None, verify_comments=True,
+                            comment_fetcher=comments.__getitem__)[0]
+
+    assert check() == []
+    final = comments[data["verdicts"]["final_read"]]
+    final["body"] = final["body"].replace(data["fingerprint"], old)
+    assert any("final_read verdict" in fault for fault in check())
+
+
+@pytest.mark.parametrize("comment", [
+    "## MUST\n1. Wrong", "- [ ] MUST: wrong", "> MUST: wrong", "| MUST | p1 | wrong |",
+    "__MUST__: wrong", "MUST: none of these are right",
+])
+def test_case_4_29_markdown_cannot_hide_a_must(comment: str) -> None:
+    assert tr.check_open_conditions(issue_data={"comments": [{"body": comment}]})
+    assert not tr.check_open_conditions(issue_data={"comments": [{"body": "**MUST:** None"}]})
+
+
+def test_workflow_only_change_can_reference_unfinished_ticket_but_cannot_close_it(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(tr, "fetch_ticket", lambda n: {"body": "- [ ] Not finished", "comments": []})
+    assert tr.check_linked_tickets({"body": "Refs #1"}, closing_only=True) == []
+    assert tr.check_linked_tickets({"body": "Closes #1"}, closing_only=True)

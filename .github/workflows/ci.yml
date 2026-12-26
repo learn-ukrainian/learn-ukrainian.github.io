@@ -569,7 +569,14 @@ jobs:
             then . + {reviewThreads: ($pages | add)}
             else error("Missing review thread data") end
           ' "$tmp_dir/pr-fields.json" > "$tmp_dir/pr.json"
-          .venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$tmp_dir/pr.json" --linked-issues
+          issue_mode=--closing-issues
+          while IFS= read -r path; do
+            if [[ "$path" != plans/workflow/* ]]; then
+              issue_mode=--linked-issues
+              break
+            fi
+          done < "$tmp_dir/changed.txt"
+          .venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$tmp_dir/pr.json" "$issue_mode"
 
   mdx-compiler:
     # Runs beside Frontend, which spent three minutes on these tests before its build.

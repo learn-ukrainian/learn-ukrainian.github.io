@@ -1655,7 +1655,7 @@ def fetch_ticket(number: int) -> dict[str, Any]:
     return issue
 
 
-def check_linked_tickets(pr: dict[str, Any]) -> list[str]:
+def check_linked_tickets(pr: dict[str, Any], *, closing_only: bool = False) -> list[str]:
     """Use the publisher's Markdown and keyword rules. Only local tickets satisfy this gate."""
     from lu_machinery.ci.pr_issue_link import ISSUE_LINK_RE, markdown_prose
 
@@ -1664,8 +1664,9 @@ def check_linked_tickets(pr: dict[str, Any]) -> list[str]:
         int(match["url_num"] or match["num"])
         for match in ISSUE_LINK_RE.finditer(markdown_prose(pr.get("body") or ""))
         if (match["url_repo"] or match["slug"] or repo).lower() == repo
+        and (not closing_only or not match["kw"].lower().startswith("ref"))
     }
-    if not numbers:
+    if not numbers and not closing_only:
         return ["No linked ticket for this page. Add Refs #N to the pull request body."]
     faults = []
     for number in sorted(numbers):
@@ -1674,6 +1675,8 @@ def check_linked_tickets(pr: dict[str, Any]) -> list[str]:
 
 
 def _open_musts(data: dict[str, Any], label: str) -> list[str]:
+    from lu_machinery.ci.pr_issue_link import markdown_prose
+
     comments = data.get("comments", [])
     if not isinstance(comments, list):
         return [f"{label}: missing comment list"]
@@ -1682,8 +1685,9 @@ def _open_musts(data: dict[str, Any], label: str) -> list[str]:
         if not isinstance(comment, dict) or not isinstance(comment.get("body"), str):
             faults.append(f"{label}: unreadable comment")
             continue
-        for line in comment["body"].splitlines():
-            if re.match(r"^\s*(?:[-*+]\s+|\d+[.)]\s+)?(?:\*\*)?MUST\b(?!\s*:?\s*(?:none|0|resolved|closed)\b)", line):
+        for line in markdown_prose(comment["body"]).splitlines():
+            match = re.match(r"^\s*(?:\[\s*\]\s*|\|\s*)?MUST\b\s*:?\s*(.*)$", line)
+            if match and not re.fullmatch(r"(?:none|0|resolved|closed)[.!]?", match[1].strip(), re.I):
                 faults.append(f"{label}: open MUST in comment: {_clean_space(line)[:160]}")
     return faults
 
@@ -2298,10 +2302,20 @@ def _check_verdicts(
         stamp = parse_utc_timestamp(comment.get("created_at")) if isinstance(comment, dict) else None
         if not stamp or not isinstance(times, dict) or stamp != parse_utc_timestamp(times.get(step)):
             faults.append(f"{label} creation time does not match the recorded step")
-        tokens = (step, page, str(record.get("fingerprint")))
+        body = body.replace("\r\n", "\n")
+        fingerprints = [str(record.get("fingerprint"))]
+        must = record.get("must")
+        if step == "ukrainian_check" and isinstance(must, list) and any(
+            isinstance(item, dict) and item.get("status") == "repaired" for item in must
+        ) and normalize_fingerprint(record.get("before_fingerprint")):
+            fingerprints.append(record["before_fingerprint"])
+
+        def mentions(token: str, text: str = body) -> bool:
+            return bool(re.search(rf"(?<![\w/-]){re.escape(token)}(?![\w/-])", text))
+
         if re.findall(r"(?im)^VERDICT:[ \t]*(\S+)[ \t]*$", body) != ["APPROVED"] or not all(
-            re.search(rf"(?<![\w/-]){re.escape(token)}(?![\w/-])", body) for token in tokens
-        ):
+            mentions(token) for token in (step, page)
+        ) or not any(mentions(fp) for fp in fingerprints):
             faults.append(f"{label} must approve this step, page and fingerprint")
     return faults
 
@@ -4342,6 +4356,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_cond.add_argument("--issue-json", type=Path, default=None, help="JSON file from `gh issue view --json title,body,comments`")
     p_cond.add_argument("--pr-json", type=Path, default=None, help=pr_help)
     p_cond.add_argument("--linked-issues", action="store_true", help="Require a local ticket in --pr-json and fetch every linked ticket and comment via gh.")
+    p_cond.add_argument("--closing-issues", action="store_true", help="For workflow-only changes, check tickets closed by the PR.")
     p_cond.add_argument("--receipt", type=Path, default=None, help="Optional A1 lesson receipt.json to check for unlistened sound doubts.")
     p_cond.add_argument("--label", default="publication", help="Label printed in fault lines.")
 
@@ -4558,10 +4573,10 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
             faults = check_open_conditions(
                 issue_data=issue_data, pr_data=pr_data, a1_receipt=receipt, label=args.label
             )
-            if args.linked_issues:
+            if args.linked_issues or args.closing_issues:
                 if pr_data is None:
-                    raise ValueError("--linked-issues needs --pr-json")
-                faults.extend(check_linked_tickets(pr_data))
+                    raise ValueError("Ticket checks need --pr-json")
+                faults.extend(check_linked_tickets(pr_data, closing_only=not args.linked_issues))
             for fault in faults:
                 print(fault)
             print(f"{len(faults)} open condition(s)")
