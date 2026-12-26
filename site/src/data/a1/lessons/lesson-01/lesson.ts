@@ -336,7 +336,7 @@ export const lesson: Lesson = {
         { heading: 'Joined handwriting' },
         { p: 'Some letters change shape in joined handwriting. The first four may remind you of the English letters *m*, *u*, *n* and *g*, in that order, and the fifth is a short wave.' },
         { byHand: ['т', 'и', 'п', 'д', 'г'].map((letter) => ({ letter, image: handwritingImage(letter) })) },
-        { p: 'These shapes aren’t only for writing by hand. In books, words in italics often use them too.' },
+        { p: 'These shapes aren’t only for writing by hand. In books, words in italics use most of them too: *т*, *и*, *п*, *г*. The italic *д* usually has its tail at the top.' },
         { heading: 'All 33 letters' },
         { p: 'Each card shows one letter in print and by hand, along with a word or name. Blue borders mark the ten vowel letters, and the green one marks **ь**, the soft sign. If you’re curious, Anna Ohoiko teaches each letter in a short video.' },
         { alphabet },

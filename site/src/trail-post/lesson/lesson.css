@@ -45,6 +45,8 @@
     overflow-wrap: break-word;
   }
   p { max-width: 64ch; margin: 0 0 1.1rem; }
+  /* Only a serif italic gives т, и, п, д and г the shapes of handwriting; a sans-serif merely leans them. */
+  p i { font-family: Georgia, 'Times New Roman', 'Noto Serif', serif; font-size: 1.12em; }
   a { color: var(--lu-primary); text-underline-offset: 0.24em; }
   button { font-family: inherit; }
 
