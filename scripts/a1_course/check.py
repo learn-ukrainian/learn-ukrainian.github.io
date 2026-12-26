@@ -266,6 +266,8 @@ def check_lesson(
                     and prev.get("word") == fact.get("word")
                 ):
                     fact["listened"] = True
+                    if "listener" in prev:
+                        fact["listener"] = prev["listener"]
         if prior_valid and sound == prior_sound:
             # Reusing verified unchanged measurements must not rotate run_id or sound_recorded_at.
             receipt["sound"] = sound
