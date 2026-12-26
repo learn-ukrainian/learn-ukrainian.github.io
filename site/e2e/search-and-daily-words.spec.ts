@@ -98,3 +98,22 @@ for (const { name, viewport, phone } of VIEWPORTS) {
     });
   });
 }
+
+test('reading a letter to its end keeps the focused word and shows every word once (defect class: list_rebuilt_while_scrolling)', async ({ page }) => {
+  await page.goto('/lexicon/browse/?letter=А');
+  const links = page.locator('.atlas-index-link');
+  await expect(links).toHaveCount(150);
+  const published: { s: string }[] = await (await page.request.get(`/lexicon/browse/${encodeURIComponent('А')}.json`)).json();
+  const focused = links.nth(140);
+  await focused.evaluate((link: HTMLElement) => link.focus({ preventScroll: true }));
+
+  for (let shown = 150; shown < published.length; shown += 150) {
+    await page.locator('[data-index-sentinel]').evaluate((end) => end.scrollIntoView({ block: 'end', behavior: 'instant' }));
+    await expect(links).toHaveCount(Math.min(shown + 150, published.length));
+    // Two frames: the page must see the end of the list leave the screen before it comes back.
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  }
+
+  expect(await links.evaluateAll((all) => all.map((link) => link.id))).toEqual(published.map((row) => `word-${row.s}`));
+  await expect(focused).toBeFocused();
+});
