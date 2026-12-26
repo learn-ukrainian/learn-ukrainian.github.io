@@ -1364,6 +1364,8 @@ export function saveState(
   if (state.flags.corrupt || state.flags.migrationFailed) {
     return { ok: false, error: new Error('SRS storage is corrupt') };
   }
+  // A direct save may add reviews without events, and a refused one leaves changes nobody stored.
+  activeReviewsRecorded = false;
   const previousRaw = state.raw;
   let nextRaw: string;
   try {
@@ -1380,8 +1382,6 @@ export function saveState(
   state.raw = nextRaw;
   activeState = state;
   activeStorage = storage;
-  // Direct saves may introduce reviews without recording their events.
-  activeReviewsRecorded = false;
   state.flags.backupWritten = false;
 
   try {

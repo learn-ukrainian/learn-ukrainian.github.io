@@ -905,6 +905,26 @@ describe('lexicon SRS facade', () => {
     expect(stored.reviews.map((review: ReviewLogEntry) => review.lemmaId)).toEqual(['alpha', 'beta']);
   });
 
+  test('a restore that storage refuses is not kept as saved progress', () => {
+    const storage = new SizeLimitedStorage(Number.MAX_SAFE_INTEGER);
+    loadState(storage, NOW);
+    rateCard('alpha', 'good', NOW);
+    const exported = exportReviewEventLog(storage, NOW.getTime());
+    exported.events = exported.events.map((event) => ({
+      ...event,
+      eventId: `${event.eventId.slice(0, -1)}${event.eventId.endsWith('0') ? '1' : '0'}`,
+      lemmaId: 'beta',
+    }));
+    const write = storage.setItem.bind(storage);
+    vi.spyOn(storage, 'setItem').mockImplementation((key, value) => {
+      if (key === SRS_STORAGE_KEY) throw new Error('refused');
+      write(key, value);
+    });
+
+    expect(restoreSrsFromReviewEventExport(exported, storage, NOW)).toMatchObject({ ok: true, persisted: false });
+    expect([...loadState(storage, NOW).cards.keys()]).toEqual(['alpha::flashcards']);
+  });
+
   test('repeated ratings keep the first backup and still persist every primary update', () => {
     const storage = new SizeLimitedStorage(Number.MAX_SAFE_INTEGER);
     loadState(storage, NOW);
