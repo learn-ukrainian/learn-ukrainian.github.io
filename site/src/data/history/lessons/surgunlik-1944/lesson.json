@@ -2,7 +2,7 @@
   "published": false,
   "approved": {
     "page": "plans/history-drafts/surgunlik-1944/render/draft.html",
-    "sha256": "a8929000f6cb8d83f48586a1c31b3bb2a2f6aa73b7b6a8039a0b7cc694ea88a8"
+    "sha256": "f77b62f5dc08ffcc98d24c6731bcbabeaa5864f85eb11b09a6475b17124b9198"
   },
   "year": 1944,
   "era": "quiet",
@@ -478,7 +478,7 @@
           "id": "p19",
           "at": {
             "stop": "7",
-            "label": "Степи Казахстану · травень 1944"
+            "label": "Степи Казахстану · 1944"
           },
           "body": [
             {
@@ -1436,7 +1436,7 @@
               "mark": "1",
               "name": "Бахчисарай",
               "place": "1944",
-              "html": "Тут стоїть Ханський палац. У травні 1944 року Бахчисарай був однією з головних станцій, де людей саджали в ешелони. <a href=\"https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-pro-deportaciyu-krymskotatarskogo-narodu-1944-roku\">УІНП 2020</a>",
+              "html": "Тут стоїть Ханський палац. У травні 1944 року на станцію в Бахчисараї звозили кримських татар, а звідси ешелонами відправляли на схід. <a href=\"https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-pro-deportaciyu-krymskotatarskogo-narodu-1944-roku\">УІНП 2020</a>",
               "to": "p5"
             },
             {
