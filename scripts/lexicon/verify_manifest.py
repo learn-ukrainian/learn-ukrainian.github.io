@@ -30,21 +30,50 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 import yaml
+from lu_machinery.storage.topology import StoreId, StoreRefusal, resolve_store, unavailable_store_path
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_MANIFEST = ROOT / "site" / "src" / "data" / "lexicon-manifest.json"
-DEFAULT_VESUM = ROOT / "data" / "vesum.db"
-DEFAULT_SOURCES_DB = ROOT / "data" / "sources.db"
 DEFAULT_CURRICULUM = ROOT / "curriculum" / "l2-uk-en" / "curriculum.yaml"
 # Curated (lemma, section) retractions the shrink gate permits even without a
 # gate-ran provenance marker (e.g. a manually-edited manifest). Co-located with this
 # script so it is always present in worktrees (unlike gitignored data/).
 DEFAULT_SHRINK_ALLOWLIST = ROOT / "scripts" / "lexicon" / "shrink_allowlist.yaml"
+
+
+def _resolve_conformance_store(
+    store: StoreId, explicit: Path | None
+) -> tuple[Path, StoreRefusal | None]:
+    """Resolve a conformance store, distinguishing absent defaults from refused overrides."""
+    if explicit is not None:
+        return explicit, None
+    resolved = resolve_store(store, ROOT)
+    if isinstance(resolved, StoreRefusal):
+        if resolved.reason == "store_missing" and not os.environ.get(f"LU_{store.upper()}_DB"):
+            return unavailable_store_path(store), None
+        return unavailable_store_path(store), resolved
+    return resolved.path, None
+
+
+def _store_path(store: StoreId, explicit: Path | None) -> Path:
+    if explicit is not None:
+        return explicit
+    resolved = resolve_store(store, ROOT)
+    return unavailable_store_path(store) if isinstance(resolved, StoreRefusal) else resolved.path
+
+
+def __getattr__(name: str) -> Path:
+    if name == "DEFAULT_VESUM":
+        return _store_path("vesum", None)
+    if name == "DEFAULT_SOURCES_DB":
+        return _store_path("sources", None)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -207,8 +236,8 @@ def conformance(
     manifest: dict,
     *,
     curriculum_path: Path = DEFAULT_CURRICULUM,
-    vesum_path: Path = DEFAULT_VESUM,
-    sources_path: Path = DEFAULT_SOURCES_DB,
+    vesum_path: Path | None = None,
+    sources_path: Path | None = None,
 ) -> list:
     """Run the deterministic §8 Atlas conformance gates on the manifest.
 
@@ -236,11 +265,17 @@ def conformance(
     )
     # Pass paths, not opened lookups: validate() opens read-only VESUM/heritage
     # lookups and closes them in its finally block.
+    vesum_db, vesum_refusal = _resolve_conformance_store("vesum", vesum_path)
+    if vesum_refusal is not None:
+        raise RuntimeError(f"vesum store refused ({vesum_refusal.reason})")
+    sources_db, sources_refusal = _resolve_conformance_store("sources", sources_path)
+    if sources_refusal is not None:
+        raise RuntimeError(f"sources store refused ({sources_refusal.reason})")
     return validate(
         manifest,
-        vesum=vesum_path if vesum_path.exists() else None,
+        vesum=vesum_db if vesum_db.exists() else None,
         curriculum=curriculum,
-        heritage=sources_path if sources_path.exists() else None,
+        heritage=sources_db if sources_db.exists() else None,
     )
 
 
@@ -251,8 +286,8 @@ def run(
     *,
     run_conformance: bool = False,
     curriculum_path: Path = DEFAULT_CURRICULUM,
-    vesum_path: Path = DEFAULT_VESUM,
-    sources_path: Path = DEFAULT_SOURCES_DB,
+    vesum_path: Path | None = None,
+    sources_path: Path | None = None,
     shrink_allowlist_path: Path | None = None,
 ) -> int:
     manifest = load_manifest(manifest_path)
@@ -308,10 +343,18 @@ def run(
 
     conf: list = []
     if run_conformance:
+        vesum_db, vesum_refusal = _resolve_conformance_store("vesum", vesum_path)
+        sources_db, sources_refusal = _resolve_conformance_store("sources", sources_path)
+        for refusal in (vesum_refusal, sources_refusal):
+            if refusal is not None:
+                print(
+                    f"\n=== CONFORMANCE GATE: {refusal.store} store refused ({refusal.reason}) — do NOT commit ==="
+                )
+                return 2
         conf = conformance(
-            manifest, curriculum_path=curriculum_path, vesum_path=vesum_path, sources_path=sources_path
+            manifest, curriculum_path=curriculum_path, vesum_path=vesum_db, sources_path=sources_db
         )
-        vesum_note = "" if vesum_path.exists() else " (lemma_in_vesum skipped — no data/vesum.db)"
+        vesum_note = "" if vesum_db.exists() else " (lemma_in_vesum skipped — no data/vesum.db)"
         print(f"\n=== CONFORMANCE (§8 atlas gates){vesum_note} ===")
         if not conf:
             print("  CLEAN — 0 violations")
@@ -358,12 +401,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Skip the §8 conformance gates and run structural hazards only.",
     )
     p.add_argument("--curriculum", type=Path, default=DEFAULT_CURRICULUM, help="curriculum.yaml for cross-link gate.")
-    p.add_argument("--vesum", type=Path, default=DEFAULT_VESUM, help="VESUM db for the lemma_in_vesum gate.")
+    p.add_argument("--vesum", type=Path, default=None, help="VESUM db for the lemma_in_vesum gate (default: resolved vesum store).")
     p.add_argument(
         "--sources",
         type=Path,
-        default=DEFAULT_SOURCES_DB,
-        help="sources.db for the Грінченко/ЕСУМ heritage fallback on VESUM-gap lemmas (#3211).",
+        default=None,
+        help="sources.db for the Грінченко/ЕСУМ heritage fallback on VESUM-gap lemmas (#3211; default: resolved sources store).",
     )
     p.add_argument(
         "--shrink-allowlist",

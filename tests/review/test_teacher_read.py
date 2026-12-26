@@ -3093,6 +3093,238 @@ def test_round1_f8_placeholder_proofs_and_header_edited_copies_refused(tmp_path:
     assert any("plan.md" in f and "copy" in f for f in faults), faults
 
 
+def _write_a2_dist_page(dist: Path, slug: str, heading: str, body: str) -> Path:
+    page_file = dist / "a2" / slug / "index.html"
+    page_file.parent.mkdir(parents=True, exist_ok=True)
+    page_file.write_text(
+        f"<!doctype html><html><body><main><h1>{heading}</h1><p>{body}</p></main></body></html>\n",
+        encoding="utf-8",
+    )
+    return page_file
+
+
+def _write_a2_mdx(root: Path, slug: str, title: str, *, draft: bool | None = None) -> Path:
+    mdx_file = root / "site/src/content/docs/a2" / f"{slug}.mdx"
+    mdx_file.parent.mkdir(parents=True, exist_ok=True)
+    draft_line = f"draft: {'true' if draft else 'false'}\n" if draft is not None else ""
+    mdx_file.write_text(
+        f"---\ntitle: {title}\n{draft_line}---\n\nУрок {title}.\n",
+        encoding="utf-8",
+    )
+    return mdx_file
+
+
+def test_existing_public_a2_correction_passes_without_workflow_and_persists_after_graduation(
+    tmp_path: Path,
+) -> None:
+    """Defect class: correcting an already-public A2 page fails for missing plans/workflow/a2.json before or after graduation."""
+    _init_git_repo(tmp_path)
+    dist = tmp_path / "site/dist"
+    _write_a2_mdx(tmp_path, "aspect-mastery", "Вид дієслова")
+    _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Старий текст вправи.")
+    old_fp = tr.extract_page_content("a2/aspect-mastery", root=tmp_path, dist=dist).fingerprint
+
+    wpath = tr.waiting_path(tmp_path)
+    wpath.parent.mkdir(parents=True, exist_ok=True)
+    wpath.write_text(json.dumps({"a2/aspect-mastery": old_fp}, indent=2) + "\n", encoding="utf-8")
+    _git(tmp_path, "add", "plans/teacher-reads/before-check.json", "site/src/content/docs/a2/aspect-mastery.mdx")
+    _git(tmp_path, "commit", "-m", "base with pre-check a2 page")
+
+    # Correct the page and record a valid Gemini Neon teacher reading (removes it from before-check.json).
+    _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Виправлений текст вправи.")
+    _, rfaults = tr.record_reading(
+        "a2/aspect-mastery",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        response=VALID_RESPONSE,
+        root=tmp_path,
+        dist=dist,
+    )
+    assert rfaults == []
+    assert "a2/aspect-mastery" not in json.loads(wpath.read_text(encoding="utf-8"))
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
+
+    # After landing on main (no longer in before-check.json, now tracked in plans/teacher-reads/a2/
+    # alongside its published MDX source), unchanged checks and subsequent corrections stay accepted.
+    _git(tmp_path, "add", "plans/teacher-reads")
+    _git(tmp_path, "commit", "-m", "graduate a2 page to teacher-read record")
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
+
+    _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Друге виправлення вправи.")
+    _, rfaults2 = tr.record_reading(
+        "a2/aspect-mastery",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        response=VALID_RESPONSE,
+        root=tmp_path,
+        dist=dist,
+    )
+    assert rfaults2 == []
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
+
+    # Once plans/workflow/a2.json exists, it takes over normally for the page itself.
+    _write_workflow(tmp_path, "a2")
+    wf_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert any("a2/aspect-mastery:" in f and "missing 'writer'" in f for f in wf_faults), wf_faults
+
+
+def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Path) -> None:
+    """Defect class: a brand-new A2 page, an unread A2 correction, an unbaselined A2 page, or a non-A2 pre-check page bypasses missing workflow."""
+    _init_git_repo(tmp_path)
+    dist = tmp_path / "site/dist"
+    _write_a2_dist_page(dist, "existing-a2", "Існуючий урок", "Початковий текст.")
+    b1_file = dist / "b1/existing-b1/index.html"
+    b1_file.parent.mkdir(parents=True, exist_ok=True)
+    b1_file.write_text(
+        "<!doctype html><html><body><main><h1>B1</h1><p>Старий B1.</p></main></body></html>\n",
+        encoding="utf-8",
+    )
+    fp_a2 = tr.extract_page_content("a2/existing-a2", root=tmp_path, dist=dist).fingerprint
+    fp_b1 = tr.extract_page_content("b1/existing-b1", root=tmp_path, dist=dist).fingerprint
+
+    wpath = tr.waiting_path(tmp_path)
+    wpath.parent.mkdir(parents=True, exist_ok=True)
+    wpath.write_text(
+        json.dumps({"a2/existing-a2": fp_a2, "b1/existing-b1": fp_b1}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    _git(tmp_path, "add", "plans/teacher-reads/before-check.json")
+    _git(tmp_path, "commit", "-m", "base")
+
+    # 1. Brand-new A2 page MUST stay refused even with a valid Neon teacher reading.
+    _write_a2_dist_page(dist, "brand-new", "Новий урок", "Новий текст уроку.")
+    _, new_rfaults = tr.record_reading(
+        "a2/brand-new",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        response=VALID_RESPONSE,
+        root=tmp_path,
+        dist=dist,
+    )
+    assert new_rfaults == []
+    faults_new, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert any(
+        "a2/brand-new: kind has no workflow file at plans/workflow/a2.json" in f for f in faults_new
+    ), faults_new
+    tr.record_path("a2/brand-new", tmp_path).unlink()
+    (dist / "a2/brand-new/index.html").unlink()
+    (dist / "a2/brand-new").rmdir()
+
+    # 2. Existing B1 page corrected with a reading MUST still be refused (rule is A2-only).
+    b1_file.write_text(
+        "<!doctype html><html><body><main><h1>B1</h1><p>Новий B1.</p></main></body></html>\n",
+        encoding="utf-8",
+    )
+    tr.record_reading(
+        "b1/existing-b1",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        response=VALID_RESPONSE,
+        root=tmp_path,
+        dist=dist,
+    )
+    faults_b1, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert any(
+        "b1/existing-b1: kind has no workflow file at plans/workflow/b1.json" in f for f in faults_b1
+    ), faults_b1
+    tr.record_path("b1/existing-b1", tmp_path).unlink()
+    b1_file.write_text(
+        "<!doctype html><html><body><main><h1>B1</h1><p>Старий B1.</p></main></body></html>\n",
+        encoding="utf-8",
+    )
+    wpath.write_text(
+        json.dumps({"a2/existing-a2": fp_a2, "b1/existing-b1": fp_b1}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    # 3. Existing A2 page edited and dropped from before-check.json WITHOUT a reading stays refused.
+    _write_a2_dist_page(dist, "existing-a2", "Існуючий урок", "Оновлений текст.")
+    wpath.write_text(json.dumps({"b1/existing-b1": fp_b1}, indent=2) + "\n", encoding="utf-8")
+    faults_unread, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert any("a2/existing-a2: public page has no teacher-read record" in f for f in faults_unread), (
+        faults_unread
+    )
+
+    # 4. Without a git base_ref, an A2 page with no workflow file fails closed.
+    tr.record_reading(
+        "a2/existing-a2",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        response=VALID_RESPONSE,
+        root=tmp_path,
+        dist=dist,
+    )
+    faults_nobase, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any(
+        "a2/existing-a2: kind has no workflow file at plans/workflow/a2.json" in f
+        for f in faults_nobase
+    ), faults_nobase
+
+    # 5. Two-PR bypass: a reading record landed on main WITHOUT a published MDX source must NOT
+    # exempt a brand-new A2 page added in a later PR.
+    _write_a2_dist_page(dist, "record-first", "Спочатку запис", "Текст нового уроку.")
+    tr.record_reading(
+        "a2/record-first",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        response=VALID_RESPONSE,
+        root=tmp_path,
+        dist=dist,
+    )
+    _git(tmp_path, "add", "plans/teacher-reads/a2/record-first.json")
+    _git(tmp_path, "commit", "-m", "land orphan a2 record before page exists")
+    faults_orphan, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert any(
+        "a2/record-first: kind has no workflow file at plans/workflow/a2.json" in f
+        for f in faults_orphan
+    ), faults_orphan
+
+    # 6. Draft-MDX bypass: a reading record + draft: true MDX landed on main must NOT exempt a new page.
+    _write_a2_mdx(tmp_path, "draft-first", "Чернетка", draft=True)
+    _write_a2_dist_page(dist, "draft-first", "Чернетка", "Текст чернетки.")
+    tr.record_reading(
+        "a2/draft-first",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        response=VALID_RESPONSE,
+        root=tmp_path,
+        dist=dist,
+    )
+    _git(
+        tmp_path,
+        "add",
+        "plans/teacher-reads/a2/draft-first.json",
+        "site/src/content/docs/a2/draft-first.mdx",
+    )
+    _git(tmp_path, "commit", "-m", "land draft a2 page with record")
+    faults_draft, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert any(
+        "a2/draft-first: kind has no workflow file at plans/workflow/a2.json" in f
+        for f in faults_draft
+    ), faults_draft
+
+
 @pytest.mark.parametrize("word", ["Refs", "Closes", "Fixed:", "Resolve", "References"])
 def test_case_4_30_4_31_every_linked_ticket_is_checked(word: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """An unchecked box on the second ticket cannot disappear behind a clean first one."""
