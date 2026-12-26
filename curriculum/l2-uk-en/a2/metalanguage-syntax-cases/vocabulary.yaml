@@ -7,41 +7,41 @@
   pos: noun
   example: "Пунктуація пояснює правила розділових знаків."
 - word: словосполучення
-  translation: word combination
+  translation: word group with a head and a dependent (two or more content words)
   pos: noun
   example: "Словосполучення має головне і залежне слово."
 - word: головне слово
-  translation: main word
+  translation: head of a word group
   pos: phrase
-  example: "Головне слово ставить питання до залежного слова."
+  example: "Від головного слова ставимо питання до залежного."
 - word: залежне слово
-  translation: dependent word
+  translation: dependent word in a word group
   pos: phrase
   example: "Залежне слово відповідає на питання від головного слова."
 - word: граматична основа
-  translation: grammatical core
+  translation: clause core (subject and predicate or a single main member)
   pos: phrase
-  example: "Граматична основа - це підмет і присудок."
+  example: "У реченні «Марта читає книжку» граматична основа — «Марта читає»."
 - word: підмет
   translation: subject
   pos: noun
-  example: "Підмет називає того, про кого йдеться в реченні."
+  example: "У реченні «Діти граються» підмет — «діти»."
 - word: присудок
-  translation: predicate
+  translation: predicate (verb or predicative core only)
   pos: noun
   example: "Присудок називає дію, стан або ознаку підмета."
 - word: другорядний член
-  translation: secondary sentence member
+  translation: secondary sentence member (object or modifier)
   pos: phrase
-  example: "Додаток, означення й обставина - це другорядні члени."
+  example: "Додаток, означення і обставина — це другорядні члени."
 - word: додаток
   translation: object
   pos: noun
-  example: "У реченні 'Я читаю книжку' слово 'книжку' - додаток."
+  example: "У реченні «Я читаю книжку» слово «книжку» — додаток."
 - word: означення
-  translation: attribute
+  translation: attributive modifier
   pos: noun
-  example: "Означення пояснює ознаку предмета."
+  example: "Означення вказує на ознаку предмета."
 - word: обставина
   translation: adverbial modifier
   pos: noun
@@ -53,27 +53,27 @@
 - word: складне речення
   translation: compound or complex sentence
   pos: phrase
-  example: "Складне речення має дві або більше граматичні основи."
+  example: "Складне речення має дві або більше граматичних основ."
 - word: сполучник
   translation: conjunction
   pos: noun
-  example: "Сполучник 'і' поєднує частини речення."
+  example: "Сполучник «і» поєднує частини речення."
 - word: сполучне слово
-  translation: connective word
+  translation: relative pronoun or relative adverb that links clauses and has a role in its clause
   pos: phrase
-  example: "Сполучне слово теж поєднує частини складного речення."
-- word: сполучниковий зв'язок
-  translation: conjunctional connection
+  example: "У реченні «Ось книжка, яку я читаю» сполучне слово «яку» є додатком."
+- word: сполучниковий зв’язок
+  translation: link with a conjunction or relative word
   pos: phrase
-  example: "У реченні з 'бо' є сполучниковий зв'язок."
-- word: безсполучниковий зв'язок
-  translation: asyndetic connection
+  example: "У реченні з «бо» є сполучниковий зв’язок."
+- word: безсполучниковий зв’язок
+  translation: link without a conjunction or relative word
   pos: phrase
-  example: "Безсполучниковий зв'язок не має сполучника."
+  example: "У реченні «Настала осінь, листя пожовтіло» зв’язок безсполучниковий."
 - word: розділовий знак
   translation: punctuation mark
   pos: phrase
-  example: "Кома - це розділовий знак."
+  example: "Кома — це розділовий знак."
 - word: кома
   translation: comma
   pos: noun
@@ -110,22 +110,54 @@
   translation: vocative case
   pos: phrase
   example: "Кличний відмінок використовуємо для звертання: друже!"
-- word: керувати формою
-  translation: to govern a form
+- word: керувати відмінком
+  translation: to require a particular case
   pos: phrase
-  example: "Дієслово 'допомагати' керує давальним відмінком."
+  example: "Дієслово «допомагати» керує давальним відмінком."
 - word: прямий додаток
   translation: direct object
   pos: phrase
-  example: "У фразі 'читаю книжку' слово 'книжку' - прямий додаток."
+  example: "У фразі «читаю книжку» слово «книжку» — прямий додаток."
 - word: адресат
   translation: addressee or recipient
   pos: noun
   example: "Давальний відмінок часто називає адресата."
-- word: структура
+- word: будова
   translation: structure
   pos: noun
-  example: "Синтаксис показує структуру речення."
+  example: "Ми вивчаємо будову речення."
+- word: узгодження
+  translation: grammatical agreement
+  pos: noun
+  example: "У фразі «нова книжка» прикметник узгоджується з іменником."
+- word: керування
+  translation: grammatical government (the head requires a particular case)
+  pos: noun
+  example: "Допомагати кому? Другові. Це керування."
+- word: прилягання
+  translation: attachment of an invariable dependent word
+  pos: noun
+  example: "У фразі «читати вголос» залежне слово «вголос» не змінюється. Це прилягання."
+- word: двоскладне речення
+  translation: sentence with a subject and a predicate
+  pos: phrase
+  example: "«Марта читає» — двоскладне речення."
+- word: односкладне речення
+  translation: sentence with a single main member
+  pos: phrase
+  example: "«Читаю книжку» — односкладне речення. Головний член — «читаю»."
+- word: безособове речення
+  translation: impersonal sentence
+  pos: phrase
+  example: "«Світає» — безособове речення. У ньому не може бути підмета."
+- word: однорідні члени речення
+  translation: sentence members with the same role and a common link
+  pos: phrase
+  example: "У реченні «Діти співали й танцювали» два однорідні присудки."
+- word: непрямий додаток
+  translation: object other than a direct object (includes prepositional objects)
+  pos: phrase
+  example: "У реченні «Я допомагаю сестрі» слово «сестрі» — непрямий додаток."
 - word: поєднуватися
   translation: to combine
   pos: verb

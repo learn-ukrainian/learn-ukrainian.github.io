@@ -35,14 +35,33 @@ SOVIET_DICTIONARY_CITATION_RE = re.compile(
 )
 
 
+# "11" where the pattern can have it: after "СУМ" or "SUM", or before the space of "11 томах". In JSON
+# text that space can be an escape, so a backslash counts too.
+_ELEVEN_RE = re.compile(r"11(?:(?<=[мМmM]11)|(?<=[мМmM][-_‐‑‒–— ]11)|[\s\\])")
+
+
+def _may_cite(text: str) -> bool:
+    """False only where the slow citation pattern cannot match ``text`` or, if it is JSON, a string in it.
+
+    Each branch of the pattern needs "11", "1970" or one of the host literals below. ``casefold`` covers
+    the pattern's "ſ" for "s"; no literal has an "i" or "k", which have odd forms too.
+    """
+    if "11" in text and _ELEVEN_RE.search(text):
+        return True
+    text = text.casefold()
+    return "1970" in text or "/sum/" in text or "sum." in text
+
+
 def cites_soviet_dictionary(payload: object) -> bool:
     """True when ``payload`` (any JSON-serializable value) cites the Soviet-era dictionary."""
-    return bool(SOVIET_DICTIONARY_CITATION_RE.search(json.dumps(payload, ensure_ascii=False, default=str)))
+    text = json.dumps(payload, ensure_ascii=False, default=str)
+    return _may_cite(text) and bool(SOVIET_DICTIONARY_CITATION_RE.search(text))
 
 
 def cites_soviet_dictionary_outside_context(payload: object) -> bool:
     """Only the entry's direct contrast citation may cite the Soviet dictionary."""
-    return _cites_outside_context(payload, path=())
+    text = json.dumps(payload, ensure_ascii=False, default=str)
+    return _may_cite(text) and _cites_outside_context(payload, path=())
 
 
 _CONTEXT_PATHS = frozenset({
@@ -62,7 +81,7 @@ def _cites_outside_context(payload: object, *, path: tuple[str, ...]) -> bool:
         )
     if isinstance(payload, (list, tuple)):
         return any(_cites_outside_context(value, path=(*path, "[]")) for value in payload)
-    return isinstance(payload, str) and bool(SOVIET_DICTIONARY_CITATION_RE.search(payload))
+    return isinstance(payload, str) and _may_cite(payload) and bool(SOVIET_DICTIONARY_CITATION_RE.search(payload))
 
 
 def _contrast_contexts(payload: object) -> list[dict]:
@@ -208,6 +227,16 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
     clause supports it. Bare allowed labels support all items in that section.
     The published manifest is never changed by this build-time projection.
     """
+    # One scan settles most entries. Removing a gate note can join the two halves of a citation.
+    text = json.dumps(entry, ensure_ascii=False, default=str)
+    may_cite = _may_cite(text) or "[gate: " in text
+
+    def cites(value: object) -> bool:
+        return may_cite and cites_soviet_dictionary(value)
+
+    def violation(value: object) -> str | None:
+        return soviet_citation_learner_violation(value) if may_cite else None
+
     projected = dict(entry)
     by_section: dict[str, int] = {}
     clauses_withheld = items_withheld = items_kept = notes_removed = 0
@@ -225,7 +254,7 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
     def clean_cards(cards: list[Any]) -> list[Any]:
         kept = []
         for card in cards:
-            if cites_soviet_dictionary(card):
+            if cites(card):
                 withdraw("definition_cards", card)
             else:
                 kept.append(card)
@@ -239,7 +268,7 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
         for name, value in container.items():
             if name == _SOVIET_CONTEXT:
                 clean.pop(name)
-                if cites_soviet_dictionary(value):
+                if cites(value):
                     withdraw(name, value)
             elif name == "sources" and isinstance(value, list):
                 kept = []
@@ -249,18 +278,18 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
                         cleaned = [_GATE_NOTE_RE.subn("", part) for part in source_clauses]
                         notes_removed += sum(count for _, count in cleaned)
                         allowed = [part.strip() for part, _ in cleaned
-                                   if not cites_soviet_dictionary(part)]
+                                   if not cites(part)]
                         removed = len(source_clauses) - len(allowed)
                         if removed:
                             by_section[f"{container_name}.sources"] = (
                                 by_section.get(f"{container_name}.sources", 0)
                                 + sum(len(SOVIET_DICTIONARY_CITATION_RE.findall(part))
-                                      for part, _ in cleaned if cites_soviet_dictionary(part))
+                                      for part, _ in cleaned if cites(part))
                             )
                             clauses_withheld += removed
                         if allowed:
                             kept.append(" + ".join(allowed))
-                    elif cites_soviet_dictionary(source):
+                    elif cites(source):
                         withdraw(f"{container_name}.sources", source)
                     else:
                         kept.append(source)
@@ -269,7 +298,7 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
                 clean[name] = clean_cards(value)
             elif name in {"synonyms", "antonyms"} and isinstance(value, dict) and isinstance(value.get("source"), str):
                 source = value["source"]
-                if cites_soviet_dictionary(source) or "[gate: " in source:
+                if cites(source) or "[gate: " in source:
                     relation, citations, clauses, removed, kept, notes = _project_relation_section(value)
                     relation_sections_touched.add(name)
                     if citations:
@@ -284,7 +313,7 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
                         clean.pop(name, None)
                     else:
                         clean[name] = relation
-            elif soviet_citation_learner_violation({container_name: {name: value}}):
+            elif violation({container_name: {name: value}}):
                 withdraw(name, value)
                 clean.pop(name)
         projected[container_name] = clean
@@ -307,10 +336,10 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
             projected[name] = clean_cards(value)
         elif name == "heritage_status" and isinstance(value, dict) and _SOVIET_CONTEXT in value:
             context = value[_SOVIET_CONTEXT]
-            if cites_soviet_dictionary(context):
+            if cites(context):
                 withdraw(_SOVIET_CONTEXT, context)
             rest = {key: item for key, item in value.items() if key != _SOVIET_CONTEXT}
-            if cites_soviet_dictionary(rest):
+            if cites(rest):
                 withdraw(name, rest)
                 projected.pop(name, None)
             else:
@@ -318,12 +347,12 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
         elif name == "source_provenance" and isinstance(value, list):
             kept = []
             for source in value:
-                if soviet_citation_learner_violation({name: source}):
+                if violation({name: source}):
                     withdraw(name, source)
                 else:
                     kept.append(source)
             projected[name] = kept
-        elif soviet_citation_learner_violation({name: value}):
+        elif violation({name: value}):
             withdraw(name, value)
             projected.pop(name)
 
@@ -337,7 +366,7 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
     if meaning is None:
         meaning = enrichment.get("meaning")
     contrast = None
-    if not projected.get("form_of") and (
+    if may_cite and not projected.get("form_of") and (
         _modern_meaning(meaning) or (isinstance(cards, list) and any(map(_modern_meaning, cards)))
     ):
         raw_enrichment = entry.get("enrichment")
@@ -350,7 +379,7 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
             contrast = next(filter(None, map(_soviet_contrast, raw_cards)), None)
     if contrast:
         projected[_SOVIET_CONTEXT] = contrast
-    elif cites_soviet_dictionary(entry.get(_SOVIET_CONTEXT)):
+    elif cites(entry.get(_SOVIET_CONTEXT)):
         withdraw(_SOVIET_CONTEXT, entry[_SOVIET_CONTEXT])
 
     if by_section:
@@ -362,7 +391,7 @@ def withhold_legacy_soviet_citations(entry: dict[str, Any]) -> tuple[dict[str, A
                 provenance[name] = "source-withdrawn-unverified"
         if provenance:
             projected["gate_provenance"] = provenance
-    if soviet_citation_learner_violation(projected):
+    if violation(projected):
         raise ValueError("cannot compute a safe СУМ-11 citation withholding projection")
     return projected, {
         "entries_touched": int(bool(by_section)),

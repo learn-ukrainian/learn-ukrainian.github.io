@@ -98,3 +98,35 @@ for (const { name, viewport, phone } of VIEWPORTS) {
     });
   });
 }
+
+test('the longest words of the day stay on a 320-pixel screen, also with text twice as large (defect class: daily_card_wider_than_phone)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.route('**/lexicon/daily-pool.json', async (route) => {
+    const response = await route.fetch();
+    const pool = (await response.json()) as { lemma: string; cefr?: string }[];
+    pool.sort((a, b) => b.lemma.length - a.lemma.length);
+    await route.fulfill({
+      response,
+      json: pool.slice(0, 8).map((word) => ({ ...word, cefr: 'A1' })),
+    });
+  });
+  await page.goto('/words-of-the-day/');
+  const cards = page.locator('.lexicon-daily-card');
+  await expect(cards).toHaveCount(8);
+  for (const size of ['100%', '200%']) {
+    await page.evaluate((value) => (document.documentElement.style.fontSize = value), size);
+    const outside = await cards.evaluateAll((all) =>
+      all.flatMap((card) =>
+        [card, ...card.querySelectorAll('.lexicon-daily-face')]
+          .filter((el) => {
+            const { left, right } = el.getBoundingClientRect();
+            return left < 0 || right > innerWidth || el.scrollWidth > el.clientWidth;
+          })
+          .map(() => card.querySelector('.lexicon-daily-lemma')!.textContent),
+      ),
+    );
+    expect(outside, size).toEqual([]);
+  }
+});
