@@ -3714,6 +3714,26 @@ def test_case_4_25_4_26_require_one_owner_question_field(tmp_path: Path, note: s
     assert (not faults) == accepted, faults
 
 
+@pytest.mark.parametrize("note", [
+    "Question about the photo for the owner.",
+    "Operator: keep it?",
+    "## Operator\n\n- Keep it?",
+    "Owner feedback\nQuestion about the caption.",
+    "Owner question: settled:",
+    "Operator question: answered: keep it?",
+])
+def test_owner_or_operator_question_defaults_open_regardless_of_word_order(note: str) -> None:
+    assert tr._owner_question("Question for the owner: none\n" + note)
+
+
+@pytest.mark.parametrize("note", [
+    "Owner question: settled: keep the caption.",
+    "Questions for the owner: answered: photo approved.",
+])
+def test_owner_answer_with_a_decision_is_settled(note: str) -> None:
+    assert not tr._owner_question("Question for the owner: none\n" + note)
+
+
 def test_unreadable_edit_notes_cannot_hide_a_question(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     dist = _real_a1_lesson(tmp_path, 5)
     _settle_lesson(tmp_path, 5, 11)

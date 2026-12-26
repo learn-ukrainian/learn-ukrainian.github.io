@@ -4031,9 +4031,11 @@ def _owner_question(notes: str) -> bool:
     prose = OWNER_QUESTION_RE.sub("", notes).casefold()
     # Ignore emphasis and backticks, preserving asterisks used as bullet markers.
     prose = re.sub(r"(?<=\S)[*_`]+|[*_`]+(?=\S)", "", prose)
-    label = r"\b(?:questions? (?:for|to) (?:the )?owner|owner['’]?s? questions?)\b"
+    actor = r"\b(?:owner|operator)\b"
+    label = rf"(?:\bquestions? (?:for|to) (?:the )?{actor}|{actor}(?:['’]s)? questions?\b)"
     negative = rf"\bno (?:(?:open|outstanding|pending) )?{label}(?: remains?| left)?"
-    settled = r"(?:none|0|no (?:open )?questions?|(?:all )?(?:answered|resolved|closed))"
+    answer = r"(?:settled|answered):[ \t]+[^\s?][^?\n]*"
+    settled = rf"(?:none|0|no (?:open )?questions?|(?:all )?(?:answered|resolved|closed)|{answer})"
     # Remove only complete settled statements, never a following question.
     prose = re.sub(rf"(?:{negative}|{label}[:\s]+(?:[-*+]\s+)?{settled})[.!]?[ \t]*$", "", prose, flags=re.M)
     owner_level = 0
@@ -4042,16 +4044,16 @@ def _owner_question(notes: str) -> bool:
         level = len(text) - len(text.lstrip("#"))
         if level and level <= owner_level:
             owner_level = 0
-        names_owner = bool(re.search(r"\bowner\b", text))
-        title = re.fullmatch(r"(?:(?:for|to) )?(?:the )?owner", text.strip("-*+|: "))
+        names_owner = bool(re.search(actor, text))
+        title = re.fullmatch(rf"(?:(?:for|to) )?(?:the )?{actor}", text.strip("-*+|: "))
         if names_owner and (level or text.endswith(":") or title) and not owner_level:
             owner_level = level or 7
         if not (names_owner or owner_level):
             continue
-        if re.fullmatch(r"no (?:question|decision|approval) (?:is )?(?:needed|required) (?:from|of) (?:the )?owner[.!]?", text):
+        if re.fullmatch(rf"no (?:question|decision|approval) (?:is )?(?:needed|required) (?:from|of) (?:the )?{actor}[.!]?", text):
             continue
-        if "?" in text or re.search(label, text) or re.search(
-            r"\b(?:ask|awaiting|waiting|decide|decision|choose|approve|confirm|needs?|should|must)\b", text
+        if "?" in text or re.search(
+            r"\b(?:questions?|ask|awaiting|waiting|decide|decision|choose|approve|confirm|needs?|should|must)\b", text
         ):
             return True
     return False
