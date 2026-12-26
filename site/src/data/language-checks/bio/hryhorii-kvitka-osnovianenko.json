@@ -1,7 +1,6 @@
 {
- "sha256": "3344a9ce840502c0fff2dea49faeeb672e8eea317aae073779f06be6f38507fa",
+ "sha256": "27178c2f78e702dc3bfd0d5cef908be77cf740d178b622424bdf51dc62b7df59",
  "not in VESUM": {
-  "бл": { "ULIF": false, "marked wrong": false },
   "ред": { "ULIF": false, "marked wrong": false },
   "розд": { "ULIF": false, "marked wrong": false }
  },
