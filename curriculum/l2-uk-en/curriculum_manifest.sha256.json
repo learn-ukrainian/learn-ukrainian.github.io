@@ -4178,7 +4178,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/mystetstvo-i-literatura/activities.yaml",
-      "sha256": "9144c4fc608a3a7acb5f0477c0e135e06a127e01976324e4cf2bc43dc2b33a10"
+      "sha256": "1fa95f77b0f83d82264bdfa7a232812b45aca779dd6d087c23acb988a6da8a28"
     },
     {
       "path": "curriculum/l2-uk-en/b2/mystetstvo-i-literatura/module.md",
@@ -4450,7 +4450,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/presentation-skills/activities.yaml",
-      "sha256": "ad22dc54898d09d98ed0106381d15a15ca1d168dd22887dd5955945d13f3b4e9"
+      "sha256": "6b22b0b243ec7777f1c21d077eb1f2645524e1d729b6bf2813e7951b38ceedde"
     },
     {
       "path": "curriculum/l2-uk-en/b2/presentation-skills/module.md",
@@ -4834,7 +4834,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/tekhnolohii-ta-shi/activities.yaml",
-      "sha256": "a6b0a6afd9c47bffb6103a6ec7a181efa3d02474882dacd9f164b58ed5912053"
+      "sha256": "8050b6632364d12c3b3101676b4c12ed2d57ad353d4625998bd8dafc1bb5fcab"
     },
     {
       "path": "curriculum/l2-uk-en/b2/tekhnolohii-ta-shi/module.md",
@@ -4850,7 +4850,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/text-analysis/activities.yaml",
-      "sha256": "452fc3231cb981852e0418999ce0782dea1c49a19f70ca8be1955654b82b4492"
+      "sha256": "14da0c742f63554a9fdbab78d3d8e1c5378008938bd89bb9d05be79bda3537dc"
     },
     {
       "path": "curriculum/l2-uk-en/b2/text-analysis/module.md",
@@ -14134,7 +14134,7 @@
     },
     {
       "path": "site/src/content/docs/b2/mystetstvo-i-literatura.mdx",
-      "sha256": "e4162c54b3d0ba864685d3807a481dee39c6ec97ac2b088169f0491d7316861b"
+      "sha256": "05c017bb14470910a199dcd1b71223c88f2c9bbb7b35fb533085cafac13b167d"
     },
     {
       "path": "site/src/content/docs/b2/nauka-i-doslidzhennia.mdx",
@@ -14202,7 +14202,7 @@
     },
     {
       "path": "site/src/content/docs/b2/presentation-skills.mdx",
-      "sha256": "f5f8b507305c8719c44d673d222967f1e7162f6cef0ac32d13d1fae2c75cb325"
+      "sha256": "17889a3101e02319354131bdac4f8fe60e883b97e054f95761ac4ebff50ad00a"
     },
     {
       "path": "site/src/content/docs/b2/professional-email-advanced.mdx",
@@ -14298,11 +14298,11 @@
     },
     {
       "path": "site/src/content/docs/b2/tekhnolohii-ta-shi.mdx",
-      "sha256": "1711d312a8b8bf78805dc85168c145fde641628f2d939ba2b6ef952765734243"
+      "sha256": "ae377daec19e624d7d5cd4618ab830702f65a1919dff20228b9969f40bd40f00"
     },
     {
       "path": "site/src/content/docs/b2/text-analysis.mdx",
-      "sha256": "963389e40b5937339074021466982028f350afd57526201a23cf4b870adf3ec8"
+      "sha256": "40f03100943e6a7335836c489f81eaf97232ba037f0797ef415d2b4aa46c8af1"
     },
     {
       "path": "site/src/content/docs/b2/third-person-plural-passive.mdx",
