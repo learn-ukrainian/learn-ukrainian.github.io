@@ -729,6 +729,11 @@ async def list_tools() -> list[Tool]:
                         "type": "string",
                         "description": "Optional additional dictionary tags to help disambiguate, comma-separated (e.g. 'Case=Nom,Gender=Masc') — same vocabulary as each match's required_tags.",
                     },
+                    "homonym": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Optional bound ULIF homonym index (>= 1) to filter ULIF stress readings to that homonym; invalid or unmatched homonyms fail closed.",
+                    },
                 },
                 "required": ["word"],
             },
@@ -740,7 +745,7 @@ async def list_tools() -> list[Tool]:
                 "stressed_form, vowel_indices, required_tags, vesum when joined, override_applied) "
                 "and a single source envelope for the whole response. Hard cap: 500 words; a longer "
                 "list is truncated to the first 500 and the response includes a note saying so. "
-                "Optional lemma, pos and tags apply to every word. Each row and reading labels its source; "
+                "Optional lemma, pos, tags and homonym apply to every word. Each row and reading labels its source; "
                 "the source envelope names both dictionary digests."
             ),
             inputSchema={
@@ -759,6 +764,11 @@ async def list_tools() -> list[Tool]:
                     "pos": {
                         "type": "string",
                         "description": "Optional POS applied to every word (e.g. 'NOUN' or 'upos=NOUN').",
+                    },
+                    "homonym": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Optional bound ULIF homonym index (>= 1) applied to every form; invalid or unmatched homonyms fail closed.",
                     },
                 },
                 "required": ["words"],
@@ -3562,14 +3572,21 @@ async def handle_inspect_lemma(args: dict):
 async def handle_verify_stress(args: dict):
     from scripts.verification.stress import stress_call_summary
 
-    if args.get("lemma") is None:
+    lemma = args.get("lemma") if isinstance(args, dict) else None
+    homonym = args.get("homonym") if isinstance(args, dict) else None
+    if lemma is None and homonym is None:
         content_outcome = await v4_handlers.handle_verify_stress(args)
     else:
         from scripts.verification.stress import verify_stress
 
-        if not isinstance(args.get("word"), str) or not isinstance(args["lemma"], str):
+        if not isinstance(args.get("word"), str) or (lemma is not None and not isinstance(lemma, str)):
             return await v4_handlers.handle_verify_stress({"word": None})
-        payload = await asyncio.to_thread(verify_stress, args["word"], args.get("pos"), args.get("tags"), args["lemma"])
+        if homonym is not None:
+            payload = await asyncio.to_thread(
+                verify_stress, args["word"], args.get("pos"), args.get("tags"), lemma, homonym=homonym
+            )
+        else:
+            payload = await asyncio.to_thread(verify_stress, args["word"], args.get("pos"), args.get("tags"), lemma)
         success = payload["status"] == "ok"
         outcome = {
             "tool": "verify_stress",
@@ -3637,7 +3654,28 @@ async def handle_verify_stresses(args: dict) -> list[TextContent]:
                     ),
                 )
             ]
-    result = await asyncio.to_thread(verify_stresses, words, pos if pos else None, args.get("tags"), args.get("lemma"))
+    homonym = args.get("homonym")
+    if homonym is not None and (isinstance(homonym, bool) or not isinstance(homonym, int) or homonym < 1):
+        return [
+            TextContent(
+                type="text",
+                text=json.dumps(
+                    {
+                        "status": "error",
+                        "error_code": "invalid_input",
+                        "error": "invalid_input: homonym must be a positive integer (>= 1).",
+                    }
+                ),
+            )
+        ]
+    if homonym is not None:
+        result = await asyncio.to_thread(
+            verify_stresses, words, pos if pos else None, args.get("tags"), args.get("lemma"), homonym=homonym
+        )
+    else:
+        result = await asyncio.to_thread(
+            verify_stresses, words, pos if pos else None, args.get("tags"), args.get("lemma")
+        )
     return [TextContent(type="text", text=json.dumps(result, ensure_ascii=False))]
 
 
