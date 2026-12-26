@@ -1,9 +1,11 @@
 import { describe, expect, test, vi } from 'vitest';
 import { GET } from '@site/src/pages/lexicon/landing-search.json';
+import { GET as GET_LETTER, getStaticPaths } from '@site/src/pages/lexicon/landing-search/[letter].json';
 import { readSelectedArtifactJson } from '@site/src/lib/lexicon/atlas-artifact-selection.mjs';
 import { withholdUnsourcedDescription } from '@site/src/lib/lexicon/unsourced-description';
 import {
   highlight,
+  landingLetter,
   normalize,
   prepareLandingSearch,
   rankMatches,
@@ -11,6 +13,7 @@ import {
   searchShardForQuery,
   searchShardKeysForRow,
   searchShardPrefix,
+  type LandingEntry,
   type SearchRow,
   type SearchAlias,
   type SearchShardManifest,
@@ -176,6 +179,27 @@ describe('Atlas landing search', () => {
     const search = prepareLandingSearch(data);
     expect(search('абажур')[0]).toMatchObject({ s: 'абажур', g: null });
     expect(search('апаратне забезпечення')[0].s).toBe('апаратне-забезпечення');
+  });
+
+  test('a letter file that lost or reordered a row would make shown rows jump when the full answer arrives', async () => {
+    const data: LandingEntry[] = await (await GET({} as Parameters<typeof GET>[0])).json();
+    const files = new Map<string, ReturnType<typeof prepareLandingSearch>>();
+    for (const { params, props } of await getStaticPaths({} as Parameters<typeof getStaticPaths>[0])) {
+      const response = await GET_LETTER({ props } as Parameters<typeof GET_LETTER>[0]);
+      files.set(String(params.letter), prepareLandingSearch(await response.json()));
+    }
+    const full = prepareLandingSearch(data);
+    const samples = data.filter((_, i) => i % 900 === 0).flatMap(([lemma, latin, gloss]) =>
+      [lemma, latin, gloss ?? ''].flatMap(word => [word.slice(0, 1), word.slice(0, 2), word]));
+    // Exact glosses rank above longer words, so a row must also be in the file of its gloss.
+    const queries = ['П', 'вода́', "п'ять", 'office', 'water', '10', ...samples].filter(query => landingLetter(query));
+    for (const query of queries) {
+      const answer = full(query).map(row => row.s);
+      const early = files.get(landingLetter(query)!)?.(query, true).map(row => row.s) ?? [];
+      expect(early, query).toEqual(answer.slice(0, early.length));
+      const starts = full(query, true).map(row => row.s);
+      expect(early, query).toEqual(starts);
+    }
   });
 
   test('copied sentence punctuation cannot hide a headword or change a question’s canonical slug', () => {
