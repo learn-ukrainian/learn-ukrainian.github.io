@@ -233,6 +233,19 @@ def test_voda_accusative_override_replaces_wrong_ulif_form_without_mutating_db(s
     assert raw["form_stressed"] == "воду́"
 
 
+def test_scoped_override_respects_bound_homonym_and_fails_closed_when_unmatched(sentence_stress_db) -> None:
+    """Defect: scoped_overrides fire for a nonexistent bound ULIF homonym instead of failing closed (#13883 AC-02)."""
+    bound = stress.verify_stress("воду", lemma="вода", tags="noun:inanim:f:v_zna", homonym=1)
+    assert bound["status"] == "ok"
+    assert bound["stress_source"] == "override"
+    assert bound["matches"][0]["stressed_form"] == "во́ду"
+
+    unmatched = stress.verify_stress("воду", lemma="вода", tags="noun:inanim:f:v_zna", homonym=99)
+    assert unmatched["status"] == "pending"
+    assert unmatched["stress_source"] == "pending"
+    assert unmatched["matches"] == []
+
+
 @pytest.mark.parametrize(
     ("bare", "first", "second"),
     [

@@ -530,3 +530,260 @@ def test_animate_label_qualifier_never_joins_an_inanimate_analysis():
     }
     assert joined_analyses(inanimate, [braid]) == [braid]
     assert "Animacy=Inan" in analysis_features(braid)
+
+
+def _insert_dyakuvaty_homonyms(conn, monkeypatch):
+    """Populate captured ULIF homonyms #1 (дя́кувати) and #2 (дякува́ти) plus VESUM for дякую."""
+    cols = [r[1] for r in conn.execute("PRAGMA table_info(ulif_dictua_entries)")]
+    col_values = [
+        {
+            "id": 66678,
+            "normalized_query": "дякувати",
+            "homonym_index": 1,
+            "canonical_headword": "дя́кувати",
+            "grammatical_label": "дієслово недоконаного виду",
+            "sense_gloss": "(складати подяку)",
+            "homonym_checked": 1,
+            "status": "ok",
+            "retrieved_at": "2026-09-23T08:22:08.101974+00:00",
+        },
+        {
+            "id": 66679,
+            "normalized_query": "дякувати",
+            "homonym_index": 2,
+            "canonical_headword": "дякува́ти",
+            "grammatical_label": "дієслово недоконаного виду",
+            "sense_gloss": "(бути за дяка)",
+            "homonym_checked": 1,
+            "status": "ok",
+            "retrieved_at": "2026-09-23T08:22:08.101974+00:00",
+        },
+    ]
+    for row in col_values:
+        conn.execute(
+            f"INSERT INTO ulif_dictua_entries ({','.join(cols)}) VALUES ({','.join('?' for _ in cols)})",
+            [row.get(c, "") for c in cols],
+        )
+    form_cols = [r[1] for r in conn.execute("PRAGMA table_info(ulif_forms)")]
+    forms = [
+        {
+            "id": 900001,
+            "entry_id": 66678,
+            "entry_key": "дякувати#1",
+            "form_unstressed": "дякую",
+            "form_stressed": "дя́кую",
+            "stress_vowel_indices": "[1]",
+            "grammatical_tags": '["pres", "s", "1"]',
+            "unmapped_labels": "[]",
+            "variant_order": 1,
+            "preposition": "",
+            "marked_asterisk": 0,
+            "is_lemma": 0,
+            "is_invariable": 0,
+            "dual_stress_flag": 0,
+            "pedagogical_stressed_form": "дя́кую",
+            "source_page_sha256": "p1",
+            "parser_version": "ulif-forms-v4",
+            "source_entry_fingerprint": "f1",
+        },
+        {
+            "id": 900002,
+            "entry_id": 66679,
+            "entry_key": "дякувати#2",
+            "form_unstressed": "дякую",
+            "form_stressed": "дяку́ю",
+            "stress_vowel_indices": "[3]",
+            "grammatical_tags": '["pres", "s", "1"]',
+            "unmapped_labels": "[]",
+            "variant_order": 1,
+            "preposition": "",
+            "marked_asterisk": 0,
+            "is_lemma": 0,
+            "is_invariable": 0,
+            "dual_stress_flag": 0,
+            "pedagogical_stressed_form": "дяку́ю",
+            "source_page_sha256": "p2",
+            "parser_version": "ulif-forms-v4",
+            "source_entry_fingerprint": "f2",
+        },
+    ]
+    for row in forms:
+        conn.execute(
+            f"INSERT INTO ulif_forms ({','.join(form_cols)}) VALUES ({','.join('?' for _ in form_cols)})",
+            [row[c] for c in form_cols],
+        )
+    conn.commit()
+    orig_vesum = stress._vesum_lookup
+    dyak_vesum = [{"lemma": "дякувати", "pos": "verb", "tags": "verb:imperf:pres:s:1"}]
+    monkeypatch.setattr(stress, "_vesum_lookup", lambda form: dyak_vesum if form.lower() == "дякую" else orig_vesum(form))
+
+
+def test_bound_homonym_disambiguates_dyakuvaty_and_zamok_while_unbound_stays_ambiguous(captured_db, monkeypatch):
+    """Defect: verify_stress ignores a bound ULIF homonym and leaves homographs ambiguous across unrelated homonyms (#13883 AC-02)."""
+    _insert_dyakuvaty_homonyms(captured_db, monkeypatch)
+
+    unbound = stress.verify_stress("дякую", lemma="дякувати", tags="verb:imperf:pres:s:1")
+    assert unbound["status"] == "ambiguous"
+    assert {m["stressed_form"] for m in unbound["matches"]} == {"дя́кую", "дяку́ю"}
+
+    thank = stress.verify_stress("дякую", lemma="дякувати", tags="verb:imperf:pres:s:1", homonym=1)
+    assert thank["status"] == "ok"
+    assert thank["stress_source"] == "ulif"
+    assert [m["stressed_form"] for m in thank["matches"]] == ["дя́кую"]
+    assert {e["entry_key"] for e in thank["matches"][0]["evidence"]} == {"дякувати#1"}
+
+    cantor = stress.verify_stress("дякую", lemma="дякувати", tags="verb:imperf:pres:s:1", homonym=2)
+    assert cantor["status"] == "ok"
+    assert cantor["stress_source"] == "ulif"
+    assert [m["stressed_form"] for m in cantor["matches"]] == ["дяку́ю"]
+    assert {e["entry_key"] for e in cantor["matches"][0]["evidence"]} == {"дякувати#2"}
+
+    castle = stress.verify_stress("замок", lemma="замок", homonym=2)
+    lock_word = stress.verify_stress("замок", lemma="замок", homonym=3)
+    assert castle["status"] == "ok" and castle["matches"][0]["stressed_form"] == "за́мок"
+    assert lock_word["status"] == "ok" and lock_word["matches"][0]["stressed_form"] == "замо́к"
+
+    batch = stress.verify_stresses(["дякую"], lemma="дякувати", tags="verb:imperf:pres:s:1", homonym=1)
+    assert batch["words"][0]["status"] == "ok"
+    assert batch["words"][0]["readings"][0]["stressed_form"] == "дя́кую"
+
+
+@pytest.mark.parametrize("bad_homonym", [0, -1, True, False, "1", 1.5])
+def test_invalid_homonym_fails_closed_as_invalid_input(captured_db, bad_homonym):
+    """Defect: invalid homonym values (<=0, bool, non-int) silently widen to all homonyms or return a stress."""
+    res = stress.verify_stress("село", lemma="село", homonym=bad_homonym)
+    assert res["status"] == "invalid_input"
+    assert res["stress_source"] is None
+    assert res["matches"] == []
+
+    # Even a form with an exact override must reject an invalid homonym.
+    override_res = stress.verify_stress("любов", lemma="любов", homonym=bad_homonym)
+    assert override_res["status"] == "invalid_input"
+    assert override_res["matches"] == []
+
+
+def test_unmatched_or_unchecked_homonym_fails_closed_without_trie_or_override_fallback(captured_db, monkeypatch):
+    """Defect: an unmatched or unchecked bound homonym silently widens to trie fallback or unscoped overrides."""
+    _insert_dyakuvaty_homonyms(captured_db, monkeypatch)
+
+    missing = stress.verify_stress("дякую", lemma="дякувати", tags="verb:imperf:pres:s:1", homonym=99)
+    assert missing["status"] == "pending"
+    assert missing["stress_source"] == "pending"
+    assert missing["matches"] == []
+
+    # замок#1 is not a noun homonym of замок (only #2 and #3 exist for lemma замок).
+    wrong_num = stress.verify_stress("замок", lemma="замок", homonym=1)
+    assert wrong_num["status"] == "pending"
+    assert wrong_num["matches"] == []
+
+    # Unscoped exact override (любов) must not fire when a nonexistent homonym is requested.
+    no_override = stress.verify_stress("любов", lemma="любов", homonym=99)
+    assert no_override["status"] == "pending"
+    assert no_override["matches"] == []
+
+    # Unchecked ULIF entry (homonym_checked=0) must not fall back to the trie when homonym is bound.
+    captured_db.execute("UPDATE ulif_dictua_entries SET homonym_checked = 0 WHERE id = 66678")
+    unchecked = stress.verify_stress("дякую", lemma="дякувати", tags="verb:imperf:pres:s:1", homonym=1)
+    assert unchecked["status"] == "pending"
+    assert unchecked["matches"] == []
+
+
+def test_bound_homonym_bypasses_unscoped_exact_override_for_simya(captured_db, monkeypatch):
+    """Defect: unscoped exact override for сім'я returns feminine сім'я́ even when neuter homonym #1 (сі́м'я) is bound."""
+    cols = [r[1] for r in captured_db.execute("PRAGMA table_info(ulif_dictua_entries)")]
+    for row in (
+        {
+            "id": 910001,
+            "normalized_query": "сім'я",
+            "homonym_index": 1,
+            "canonical_headword": "сі́м'я",
+            "grammatical_label": "іменник середнього роду",
+            "sense_gloss": "(насіння)",
+            "homonym_checked": 1,
+            "status": "ok",
+            "retrieved_at": "2026-09-23",
+        },
+        {
+            "id": 910002,
+            "normalized_query": "сім'я",
+            "homonym_index": 2,
+            "canonical_headword": "сім'я́",
+            "grammatical_label": "іменник жіночого роду",
+            "sense_gloss": "(родина)",
+            "homonym_checked": 1,
+            "status": "ok",
+            "retrieved_at": "2026-09-23",
+        },
+    ):
+        captured_db.execute(
+            f"INSERT INTO ulif_dictua_entries ({','.join(cols)}) VALUES ({','.join('?' for _ in cols)})",
+            [row.get(c, "") for c in cols],
+        )
+    form_cols = [r[1] for r in captured_db.execute("PRAGMA table_info(ulif_forms)")]
+    for row in (
+        {
+            "id": 910011,
+            "entry_id": 910001,
+            "entry_key": "сім'я#1",
+            "form_unstressed": "сім'я",
+            "form_stressed": "сі́м'я",
+            "stress_vowel_indices": "[1]",
+            "grammatical_tags": '["v_naz", "s"]',
+            "unmapped_labels": "[]",
+            "variant_order": 1,
+            "preposition": "",
+            "marked_asterisk": 0,
+            "is_lemma": 0,
+            "is_invariable": 0,
+            "dual_stress_flag": 0,
+            "pedagogical_stressed_form": "сі́м'я",
+            "source_page_sha256": "ps1",
+            "parser_version": "ulif-forms-v4",
+            "source_entry_fingerprint": "fs1",
+        },
+        {
+            "id": 910012,
+            "entry_id": 910002,
+            "entry_key": "сім'я#2",
+            "form_unstressed": "сім'я",
+            "form_stressed": "сім'я́",
+            "stress_vowel_indices": "[4]",
+            "grammatical_tags": '["v_naz", "s"]',
+            "unmapped_labels": "[]",
+            "variant_order": 1,
+            "preposition": "",
+            "marked_asterisk": 0,
+            "is_lemma": 0,
+            "is_invariable": 0,
+            "dual_stress_flag": 0,
+            "pedagogical_stressed_form": "сім'я́",
+            "source_page_sha256": "ps2",
+            "parser_version": "ulif-forms-v4",
+            "source_entry_fingerprint": "fs2",
+        },
+    ):
+        captured_db.execute(
+            f"INSERT INTO ulif_forms ({','.join(form_cols)}) VALUES ({','.join('?' for _ in form_cols)})",
+            [row[c] for c in form_cols],
+        )
+    captured_db.commit()
+    orig_vesum = stress._vesum_lookup
+    simya_vesum = [
+        {"lemma": "сім'я", "pos": "noun", "tags": "noun:inanim:n:v_naz"},
+        {"lemma": "сім'я", "pos": "noun", "tags": "noun:inanim:f:v_naz"},
+    ]
+    monkeypatch.setattr(stress, "_vesum_lookup", lambda form: simya_vesum if form.lower() == "сім'я" else orig_vesum(form))
+
+    # Unbound caller retains exact override сім'я́.
+    unbound = stress.verify_stress("сім'я")
+    assert unbound["status"] == "ok" and unbound["stress_source"] == "override"
+    assert unbound["matches"][0]["stressed_form"] == "сім'я́"
+
+    # Bound homonym #1 selects neuter сі́м'я instead of the unscoped feminine override.
+    seed = stress.verify_stress("сім'я", lemma="сім'я", tags="noun:inanim:n:v_naz", homonym=1)
+    assert seed["status"] == "ok" and seed["stress_source"] == "ulif"
+    assert seed["matches"][0]["stressed_form"] == "сі́м'я"
+
+    family = stress.verify_stress("сім'я", lemma="сім'я", tags="noun:inanim:f:v_naz", homonym=2)
+    assert family["status"] == "ok" and family["stress_source"] == "ulif"
+    assert family["matches"][0]["stressed_form"] == "сім'я́"
