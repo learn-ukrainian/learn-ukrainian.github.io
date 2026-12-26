@@ -292,7 +292,9 @@ def test_ci_yml_frontend_job_runs_only_through_the_scope_step() -> None:
     assert "-m lu_machinery.ci.frontend_change_scope" in steps[scope_index]["run"]
     assert "github.event.merge_group.base_sha" in steps[scope_index]["env"]["BASE_SHA"]
     for step in steps[scope_index + 1 :]:
-        assert step.get("if") == "steps.scope.outputs.run == 'true'", step
+        # A step may add conditions with `&&`, never an alternative that runs without the decision.
+        condition = step.get("if", "")
+        assert "||" not in condition and "steps.scope.outputs.run == 'true'" in condition.split(" && "), step
     # The unit and browser tests of the build run by that same decision.
     assert frontend["outputs"] == {"run": "${{ steps.scope.outputs.run }}"}
     assert jobs["frontend-tests"]["needs"] == ["frontend"]
