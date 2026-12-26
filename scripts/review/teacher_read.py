@@ -4243,14 +4243,16 @@ def _beyond_repair(moved: list[str], *, root: Path, base_ref: str) -> str | None
     So lesson text, activity sources, site code and this check itself equal the base.
 
     CI tests a pull request together with the newest main but can name an older base. The files are then
-    compared with the main commit under test. In the merge queue the named base is the newer one and stays.
+    compared with the main commit under test. In the merge queue the named base is the newer one and stays,
+    also when the run is repeated after the candidate itself has landed on main.
     """
     def git(*args: str) -> str | None:
         done = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, timeout=30, check=False)
         return done.stdout if done.returncode == 0 else None
 
     main_under_test = (git("merge-base", "origin/main", "HEAD") or "").strip()
-    if main_under_test and git("merge-base", "--is-ancestor", base_ref, main_under_test) is not None:
+    landed = main_under_test == (git("rev-parse", "HEAD") or "").strip()
+    if main_under_test and not landed and git("merge-base", "--is-ancestor", base_ref, main_under_test) is not None:
         base_ref = main_under_test
     changed = git("diff", "--name-only", "--no-renames", "-z", base_ref, "--")
     if changed is None:

@@ -718,7 +718,8 @@ def _exercise_repair_faults(root: Path, fault: str | None = None, other_work: st
     """Repair both exercises of a pre-check page, with one fault. Return the faults without and with the built page.
 
     ``other_work`` changed the component before this repair: "landed" is on main, but CI still names the older base;
-    "queued" is an earlier entry of the merge queue, which CI names as the base, and main is still older.
+    "queued" is an earlier entry of the merge queue, which CI names as the base, and main is still older;
+    "replayed" is the same queue run repeated after both have landed on main.
     """
     _init_git_repo(root)
     lesson = root / "curriculum/l2-uk-en/b1/verbs"
@@ -751,7 +752,8 @@ def _exercise_repair_faults(root: Path, fault: str | None = None, other_work: st
         _git(root, "add", "site/src")
         _git(root, "commit", "-m", "other work")
         _git(root, "update-ref", "refs/remotes/origin/main", "other-work" if other_work == "landed" else "main")
-    base_ref = "other-work" if other_work == "queued" else "main"
+        _git(root, "checkout", "-b", "repair")
+    base_ref = "other-work" if other_work in ("queued", "replayed") else "main"
     if fault == "undoes-other-work":
         code["component"].write_text(original, encoding="utf-8")
 
@@ -784,13 +786,18 @@ def _exercise_repair_faults(root: Path, fault: str | None = None, other_work: st
     if fault == "typed-by-hand":
         new = "sha256-v2-b64:" + "A" * 43
     waiting.write_text(json.dumps({"b1/verbs": new}), encoding="utf-8")
+    if other_work:
+        _git(root, "add", "curriculum", "plans", "scripts", "site/src")
+        _git(root, "commit", "-m", "repair")
+    if other_work == "replayed":
+        _git(root, "update-ref", "refs/remotes/origin/main", "repair")
     return (
         tr.check_all(root=root, no_dist=True, base_ref=base_ref)[0],
         tr.check_all(root=root, dist=root / "site/dist", base_ref=base_ref)[0],
     )
 
 
-@pytest.mark.parametrize("other_work", [None, "landed", "queued"])
+@pytest.mark.parametrize("other_work", [None, "landed", "queued", "replayed"])
 def test_repaired_exercise_moves_its_fingerprint_without_a_new_reading(tmp_path: Path, other_work: str | None) -> None:
     """Defect class: a dead exercise stays dead because its repair moves the fingerprint though no word changed,
     or because the files of other work on main or in the merge queue are counted as part of the repair."""
@@ -800,7 +807,7 @@ def test_repaired_exercise_moves_its_fingerprint_without_a_new_reading(tmp_path:
 @pytest.mark.parametrize(
     ("fault", "other_work"),
     [(fault, None) for fault in ("answer", "word-outside", "activities", "lesson-text", "component", "other-page", "frontend-scope", "not-listed")]
-    + [("undoes-other-work", "landed"), ("undoes-other-work", "queued")],
+    + [("undoes-other-work", other_work) for other_work in ("landed", "queued", "replayed")],
 )
 def test_exercise_repair_that_changes_words_or_sources_needs_a_reading(tmp_path: Path, fault: str, other_work: str | None) -> None:
     """Defect class: changed words, any other changed file, or an unlisted page pass as the repair of an exercise."""
