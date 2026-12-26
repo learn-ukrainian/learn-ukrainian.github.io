@@ -10,7 +10,7 @@ inline:
             correct: true
           - text: "доконаний вид, результат"
             correct: false
-          - text: "родовий множини"
+          - text: "родовий відмінок множини"
             correct: false
         explanation: «Довго готував» — опис процесу.
       - prompt: "Я приготував салат."
@@ -26,9 +26,9 @@ inline:
         options:
           - text: "доконаний вид, результат"
             correct: true
-          - text: "родовий після немає"
+          - text: "родовий відмінок після «немає»"
             correct: false
-          - text: "називний множини"
+          - text: "називний відмінок множини"
             correct: false
         explanation: «Написав» означає, що список готовий.
       - prompt: "Не було молока."
@@ -80,7 +80,7 @@ inline:
         options:
           - text: "родовий відмінок множини"
             correct: true
-          - text: "2-4 + називний множини"
+          - text: "називний відмінок множини"
             correct: false
           - text: "називний відмінок однини"
             correct: false
@@ -195,7 +195,7 @@ inline:
             correct: false
           - text: "буду читати"
             correct: false
-        explanation: Статтю прочитано повністю. Йдеться про результат у минулому.
+        explanation: Я прочитав усю статтю. Ідеться про результат у минулому.
       - prompt: "Я саме ___ вечерю, коли мені подзвонили. Я ще тільки різав овочі."
         options:
           - text: "готував"
@@ -249,7 +249,7 @@ inline:
             correct: false
           - text: "знайдемо"
             correct: false
-        explanation: Увесь вечір показує процес пошуку.
+        explanation: «Увесь вечір» означає, що ми довго шукали адресу.
       - prompt: "Що ми зробили? Учора ми нарешті ___ ключі. Ось вони!"
         options:
           - text: "знайшли"
