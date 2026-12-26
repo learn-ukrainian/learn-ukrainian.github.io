@@ -93,15 +93,15 @@
 - word: починати / почати
   translation: to begin
   pos: verb pair
-  example: "Ми почали урок о дев'ятій."
+  example: "Ми почали урок о дев’ятій."
 - word: закінчувати / закінчити
   translation: to finish
   pos: verb pair
   example: "Я закінчив роботу о шостій."
-- word: їсти / з'їсти
+- word: їсти / з’їсти
   translation: to eat
   pos: verb pair
-  example: "Дитина їла суп і з'їла всю порцію."
+  example: "Дитина їла суп і з’їла всю порцію."
 - word: пити / випити
   translation: to drink
   pos: verb pair
