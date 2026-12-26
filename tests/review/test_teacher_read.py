@@ -3824,6 +3824,26 @@ def test_invalid_evidence_cannot_be_hidden_by_a_current_last_answer(tmp_path: Pa
     assert tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0]
 
 
+def test_decline_on_an_earlier_version_survives_the_repair_of_its_passage(tmp_path: Path) -> None:
+    """Defect class: an honest record is refused because a later repair changed the text a declined point quoted."""
+    page = "bio/test-person"
+    _write_bio(tmp_path, text="Old sentence.")
+    before = tr.extract_page_content(page, root=tmp_path)
+    snapshot = tr._save_read_text(tmp_path, before)
+    points = [{"place": "Text", "issue": issue, "quote": "Old sentence."} for issue in ("tone", "wrong year")]
+    first = _answer(tmp_path, page, points)
+    _write_bio(tmp_path, text="New sentence.")
+    settled = [("declined", "The tone follows the plan in scenes.md:5."), ("repaired", "Corrected the year in entry.json:5.")]
+    _, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+        must=[{"place": p["place"], "issue": p["issue"], "status": status, "proof": proof}
+              for p, (status, proof) in zip(points, settled, strict=True)],
+        before_fingerprint=before.fingerprint, before_text=[snapshot], response=first + "\n" + _answer(tmp_path, page),
+        step_timestamps={"teacher_reread": "2026-12-25T10:00:00Z"}, recorded_at="2026-12-25T09:00:00Z", root=tmp_path,
+    )
+    assert not faults, faults
+
+
 @pytest.mark.parametrize("reviewer", ["claude-sonnet-5-6", "gpt-6.2-sol", "kimi-code/k3", "gpt-6-luna", "claude-haiku-5-5"])
 def test_n03_n04_same_family_or_ineligible_reviewer_cannot_approve(tmp_path: Path, reviewer: str) -> None:
     _real_a1_lesson(tmp_path, 5)

@@ -2903,8 +2903,9 @@ def _check_answers(
             continue
         quote = _quote_text(point["quote"])
         if item.get("status") == "declined":
-            if current is not None and (not quote or quote not in current):
-                faults.append(f"{page}: declined MUST #{i} does not quote this page")
+            # A later repair may have changed the text that an earlier version was asked about.
+            if read_fp == fp and current is not None and (not quote or quote not in current):
+                faults.append(f"{page}: declined MUST #{i} quotes text that is not on this page")
         elif item.get("status") == "repaired":
             if not quote or read_fp == fp:
                 faults.append(f"{page}: MUST #{i} has no change to the quoted text")

@@ -140,7 +140,7 @@ same reading packet before you can publish.
    After a repair, supply `--before-fingerprint <original>`. Each line must use the current plan and tutor. If either changes, repeat the reading.
    For each version with a repair, add `--before-text <read-….json>` using the file that `prepare` saved in
    the reading directory. Keep these snapshots in scratch. The command checks each quote against the original.
-   The last answer must match the current page. For a decline, the quote must still be there.
+   The last answer must match the current page. The quote of a point that you decline on this version must be there.
    A repair can leave another occurrence of the phrase or move the correct option marker. The record keeps
    counts from the original so the check can compare it again.
    The answer goes into the public record. Never include the private tutor text, prompts or a private transcript.
