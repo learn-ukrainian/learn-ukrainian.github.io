@@ -1,6 +1,7 @@
 import { State } from 'ts-fsrs';
 import { beforeEach, describe, expect, test } from 'vitest';
 import {
+  MAX_RAW_REVIEW_LOG_ENTRIES,
   PRACTICE_MODE_DECK_VERSION,
   cardKey,
   loadState,
@@ -14,6 +15,8 @@ import {
   FSRS_PARAMS_VERSION,
   REVIEW_EVENTS_SCHEMA,
   REVIEW_EVENTS_STORAGE_KEY,
+  createMemoryReviewEventIdbDriver,
+  ensureReviewEventLogReady,
   exportReviewEventLog,
   foldReviewEventsToCards,
   loadReviewEventLog,
@@ -115,6 +118,92 @@ beforeEach(() => {
 });
 
 describe('backfillReviewEventsFromSrsReviews', () => {
+  test('reloading SRS before IndexedDB is ready does not double recorded answers', async () => {
+    const driver = createMemoryReviewEventIdbDriver();
+    setReviewEventIdbDriverForTests(driver);
+    rateCard('alpha', 'flashcards', 'good', NOW);
+    rateCard('beta', 'flashcards', 'hard', LATER);
+    const original = await ensureReviewEventLogReady();
+    expect(original.events).toHaveLength(2);
+    const { cards, reviews } = loadState(localStorage, LATER);
+
+    for (let reload = 0; reload < 3; reload++) {
+      resetReviewEventDurableStateForTests();
+      const state = loadState(localStorage, LATER);
+      expect(state.cards).toEqual(cards);
+      expect(state.reviews).toEqual(reviews);
+      expect((await ensureReviewEventLogReady()).events).toEqual(original.events);
+      expect(await driver.getRaw()).toEqual(original);
+    }
+  });
+
+  test('a rating during startup survives alongside a missing review without duplicating its neighbour', async () => {
+    const driver = createMemoryReviewEventIdbDriver();
+    setReviewEventIdbDriverForTests(driver);
+    rateCard('alpha', 'flashcards', 'good', NOW);
+    const original = await ensureReviewEventLogReady();
+    const state = loadState(localStorage, NOW);
+    state.reviews.push(reviewEntry(1, 'beta'));
+    saveState(state, localStorage, NOW.getTime());
+
+    resetReviewEventDurableStateForTests();
+    loadState(localStorage, LATER);
+    rateCard('gamma', 'flashcards', 'easy', LATER);
+    const log = await ensureReviewEventLogReady();
+    expect(log.events.map((item) => item.lemmaId).sort()).toEqual(['alpha', 'beta', 'gamma']);
+    expect(log.events).toContainEqual(original.events[0]);
+    expect(await driver.getRaw()).toEqual(log);
+  });
+
+  test('an early rating cannot compact unlogged reviews out of a queued backfill', async () => {
+    const state = loadState(localStorage, NOW);
+    for (let index = 0; index < MAX_RAW_REVIEW_LOG_ENTRIES; index++) {
+      state.reviews.push(reviewEntry(index));
+    }
+    expect(saveState(state, localStorage, NOW.getTime()).ok).toBe(true);
+
+    const driver = createMemoryReviewEventIdbDriver();
+    setReviewEventIdbDriverForTests(driver);
+    const loaded = loadState(localStorage, NOW);
+    rateCard('beta', 'flashcards', 'good', NOW.getTime() + MAX_RAW_REVIEW_LOG_ENTRIES * 60_000);
+    expect(loaded.reviews[0].review).toBe(state.reviews[1].review);
+
+    const log = await ensureReviewEventLogReady();
+    expect(log.events).toHaveLength(MAX_RAW_REVIEW_LOG_ENTRIES + 1);
+    expect(log.events.some((item) => item.reviewedAt === NOW.getTime())).toBe(true);
+    expect(await driver.getRaw()).toEqual(log);
+  });
+
+  test('an unavailable migrated database does not cause a second local copy on recovery', async () => {
+    const driver = createMemoryReviewEventIdbDriver();
+    setReviewEventIdbDriverForTests(driver);
+    rateCard('alpha', 'flashcards', 'good', NOW);
+    const original = await ensureReviewEventLogReady();
+
+    setReviewEventIdbDriverForTests(null);
+    loadState(localStorage, LATER);
+    rateCard('beta', 'flashcards', 'hard', LATER);
+    setReviewEventIdbDriverForTests(driver);
+    loadState(localStorage, LATER);
+    const recovered = await ensureReviewEventLogReady();
+    expect(recovered.events.map((item) => item.lemmaId)).toEqual(['alpha', 'beta']);
+    expect(recovered.events[0]).toEqual(original.events[0]);
+    expect(localStorage.getItem(REVIEW_EVENTS_STORAGE_KEY)).toBeNull();
+  });
+
+  test('a stale tab does not replace another tab’s recorded answer with a synthetic one', async () => {
+    const driver = createMemoryReviewEventIdbDriver();
+    setReviewEventIdbDriverForTests(driver);
+    const stale = await ensureReviewEventLogReady();
+    const other = event({ eventId: mintUlid(NOW.getTime()), reviewedAt: NOW.getTime() });
+    await driver.setRaw({ ...stale, events: [other] });
+    backfillReviewEventsFromSrsReviews([reviewEntry(0)], localStorage, {
+      deckVersion: PRACTICE_MODE_DECK_VERSION,
+    });
+    expect((await ensureReviewEventLogReady()).events).toEqual([other]);
+    expect(await driver.getRaw()).toEqual({ ...stale, events: [other] });
+  });
+
   test('lifts the raw SRS window with deterministic ids and is idempotent', () => {
     const storage = new MemoryStorage();
     const reviews = [reviewEntry(0, 'книга', 'good'), reviewEntry(1, 'книга', 'hard')];

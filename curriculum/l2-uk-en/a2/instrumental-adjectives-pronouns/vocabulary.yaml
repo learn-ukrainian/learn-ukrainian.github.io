@@ -2,39 +2,39 @@
   translation: adjective
   pos: noun
   gender: m
-  example: "Гарний - це прикметник."
+  example: "Гарний — це прикметник."
 - word: займенник
-  translation: pronoun
+  translation: pronoun (includes words like my and this)
   pos: noun
   gender: m
-  example: "Мій - це займенник."
+  example: "Мій — це займенник."
 - word: присвійний
   translation: possessive
   pos: adjective
-  example: "Мій - присвійний займенник."
+  example: "Мій — присвійний займенник."
 - word: вказівний
   translation: demonstrative
   pos: adjective
-  example: "Цей - вказівний займенник."
+  example: "Цей — вказівний займенник."
 - word: узгодження
-  translation: agreement
+  translation: grammatical agreement
   pos: noun
   gender: n
-  example: "Узгодження показує рід і відмінок."
+  example: "У фразі «новою сумкою» прикметник та іменник мають той самий рід, число й відмінок."
 - word: мій
   translation: my
   pos: pronoun
   example: "Я говорю з моїм братом."
 - word: твій
-  translation: your, informal
+  translation: your (informal singular)
   pos: pronoun
-  example: "Вона говорить з твоєю сестрою."
+  example: "Вона говорить із твоєю сестрою."
 - word: наш
   translation: our
   pos: pronoun
   example: "Ми їдемо нашим автобусом."
 - word: ваш
-  translation: your, formal or plural
+  translation: your (formal singular or plural)
   pos: pronoun
   example: "Це за вашим будинком?"
 - word: цей
@@ -56,7 +56,7 @@
 - word: великий
   translation: big, large
   pos: adjective
-  example: "Книга під великою лампою."
+  example: "Книжка під великою лампою."
 - word: гарний
   translation: nice, beautiful
   pos: adjective
@@ -66,9 +66,9 @@
   pos: adjective
   example: "Я говорю з моїм найкращим другом."
 - word: домашній
-  translation: home, domestic
+  translation: home (adjective), domestic
   pos: adjective
-  example: "Я займаюся домашнім завданням."
+  example: "Ти допоможеш мені з домашнім завданням?"
 - word: синій
   translation: blue
   pos: adjective
@@ -76,7 +76,7 @@
 - word: літній
   translation: summer, related to summer
   pos: adjective
-  example: "Ми зустрілися цим літнім вечором."
+  example: "Теплим літнім вечором ми гуляли в парку."
 - word: сусід
   translation: male neighbor
   pos: noun
@@ -86,9 +86,9 @@
   translation: female neighbor
   pos: noun
   gender: f
-  example: "Він говорить з новою сусідкою."
+  example: "Він говорить із новою сусідкою."
 - word: ялинка
-  translation: fir tree
+  translation: spruce or Christmas tree
   pos: noun
   gender: f
   example: "Подарунок під великою ялинкою."
@@ -96,7 +96,21 @@
   translation: meanwhile
   pos: phrase
   example: "Тим часом ми готуємо вечерю."
-- word: цим вечором
-  translation: this evening
-  pos: phrase
-  example: "Цим вечором я працюю вдома."
+- word: свій
+  translation: one's own
+  pos: pronoun
+  example: "Олена сидить за своїм столом."
+- word: їхній
+  translation: their
+  pos: pronoun
+  example: "Я говорю з їхньою мамою."
+- word: тека
+  translation: folder for papers
+  pos: noun
+  gender: f
+  example: "Олена прийшла із синьою текою."
+- word: липа
+  translation: linden tree
+  pos: noun
+  gender: f
+  example: "Ми сидимо під липою."
