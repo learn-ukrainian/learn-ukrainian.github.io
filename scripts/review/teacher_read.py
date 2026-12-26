@@ -2701,7 +2701,7 @@ def _answer_contract(fingerprint: str, plan_sha: str, tutor_sha: str) -> str:
 def _read_answers(response: str) -> list[dict[str, Any]]:
     """One public JSON object per reading or part. Never silently skip an unparsed finding."""
     answers = []
-    for line in response.splitlines():
+    for line in response.split("\n"):
         if not line.strip():
             continue
         answer = json.loads(line)
@@ -2718,8 +2718,23 @@ def _read_answers(response: str) -> list[dict[str, Any]]:
     return answers
 
 
+def _quote_text(text: str) -> str:
+    """Compare visible words across built Markdown and inline tags in story sources."""
+    from lu_machinery.ci.pr_issue_link import markdown_prose
+
+    return "".join(_clean_space(markdown_prose(text).replace("\x00", "")).split())
+
+
+def _save_read_text(out_dir: Path, content: PageContent) -> Path:
+    """Keep the original fingerprint inputs in scratch across successive repairs."""
+    path = out_dir / f"read-{content.fingerprint.split(':')[-1]}.json"
+    path.write_text(json.dumps(content.lines, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
 def _check_answers(
     page: str, record: dict[str, Any], root: Path, content: PageContent | None,
+    originals: dict[str, str] | None = None,
 ) -> list[str]:
     """Bind the kept findings to their dispositions and the last read to the current inputs."""
     response = record.get("response")
@@ -2733,26 +2748,29 @@ def _check_answers(
         return [f"{page}: cannot verify teacher reading ({exc})"]
     faults = []
     for key, expected in (("tutor_sha256", pin), ("plan_sha256", plan_sha)):
-        if record.get(key) != expected or any(a.get(key) != expected for a in answers):
+        if record.get(key) != expected or answers[-1].get(key) != expected or any(
+            not isinstance(a.get(key), str) or not SHA256_RE.fullmatch(a[key]) for a in answers
+        ):
             faults.append(f"{page}: {key} differs from the current input or reader's answer")
     fp = record.get("fingerprint")
-    before = record.get("before_fingerprint")
     if answers[-1].get("fingerprint") != fp or any(
-        not a.get("fingerprint") or a.get("fingerprint") not in (fp, before) for a in answers
+        not normalize_fingerprint(a.get("fingerprint")) for a in answers
     ):
         faults.append(f"{page}: reader's fingerprint does not match the page")
     points = [(a["fingerprint"], point) for a in answers if "fingerprint" in a for point in a["must"]]
     dispositions = record.get("must")
     if not isinstance(dispositions, list) or len(points) != len(dispositions) or record.get("must_count") != len(points):
         return [*faults, f"{page}: must_count differs from the {len(points)} points in the answer"]
-    current = _clean_space(" ".join(content.lines)) if content else None
+    current = _quote_text("\n".join(content.lines)) if content else None
     for i, ((read_fp, point), item) in enumerate(zip(points, dispositions, strict=True), 1):
         if not isinstance(item, dict) or any(item.get(k) != point[k] for k in ("place", "issue")):
             faults.append(f"{page}: MUST #{i} does not match the reader's finding")
-        elif item.get("status") == "repaired" and (
-            read_fp != before or (current is not None and _clean_space(point["quote"]) in current)
-        ):
-            faults.append(f"{page}: MUST #{i} has no change to the quoted text")
+        elif item.get("status") == "repaired":
+            quote = _quote_text(point["quote"])
+            if not quote or read_fp == fp or (current is not None and quote in current):
+                faults.append(f"{page}: MUST #{i} has no change to the quoted text")
+            elif originals is not None and quote not in originals.get(str(read_fp), ""):
+                raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
     return faults
 
 
@@ -3048,6 +3066,7 @@ def prepare_reading(
     )
     resolved_task = task_id or default_task_id(page)
     out_dir.mkdir(parents=True, exist_ok=True)
+    _save_read_text(out_dir, content)
 
     tutor_copy = out_dir / "tutor.md"
     shutil.copyfile(tutor_path, tutor_copy)
@@ -3117,6 +3136,7 @@ def prepare_section_readings(
     content = extract_page_content(page, root=root, dist=resolved_dist, allow_preview=allow_preview)
     base_task = (task_id or default_task_id(page))[:42]
     out_dir.mkdir(parents=True, exist_ok=True)
+    _save_read_text(out_dir, content)
 
     tutor_copy = out_dir / "tutor.md"
     shutil.copyfile(tutor_path, tutor_copy)
@@ -3680,6 +3700,7 @@ def record_reading(
     must: list[dict[str, Any]],
     read_fingerprint: str | None = None,
     before_fingerprint: str | None = None,
+    before_text: list[Path] | None = None,
     plan_sha256: str | None = None,
     sound_sha256: str | None = None,
     sound_check_run: dict[str, str] | None = None,
@@ -3758,7 +3779,13 @@ def record_reading(
     if step_timestamps:
         record["step_timestamps"] = dict(step_timestamps)
     faults = validate_record_data(page, record)
-    faults.extend(_check_answers(page, record, root, content))
+    originals = {}
+    for path in before_text or []:
+        lines = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(lines, list) or not all(isinstance(line, str) for line in lines):
+            raise ValueError("--before-text needs the original read-*.json file from prepare")
+        originals[_fingerprint_payload(page, lines)] = _quote_text("\n".join(lines))
+    faults.extend(_check_answers(page, record, root, content, originals))
     if must_count is not None and record.get("must_count") != must_count:
         faults.append(f"{page}: supplied must_count differs from the answer")
     dest = record_path(page, root)
@@ -4502,6 +4529,7 @@ def build_parser() -> argparse.ArgumentParser:
         p_rec.add_argument("--" + step.replace("_", "-") + "-url", help=f"Full GitHub verdict comment URL for {step} when required by the workflow.")
     p_rec.add_argument("--must-count", type=int, default=None, help="Optional cross-check of the count derived from the reader answers.")
     p_rec.add_argument("--before-fingerprint", default=None, help="Page fingerprint before repairs (required when any MUST is repaired).")
+    p_rec.add_argument("--before-text", action="append", type=Path, help="Original read-*.json from prepare, once per repaired version.")
     p_rec.add_argument("--writer", default=None, help="Model or seat that wrote the lesson.")
     p_rec.add_argument("--editor", default=None, help="Model or seat that edited the lesson.")
     p_rec.add_argument("--reviewer", default=None, help="Independent reviewer of record (cannot match writer or editor).")
@@ -4770,6 +4798,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 verdicts={k: v for k, v in verdicts.items() if v},
                 must_count=args.must_count,
                 before_fingerprint=args.before_fingerprint,
+                before_text=args.before_text,
                 writer=args.writer,
                 editor=args.editor,
                 reviewer=args.reviewer,

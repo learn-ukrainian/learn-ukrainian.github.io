@@ -795,7 +795,9 @@ def test_record_requires_matching_read_fingerprint_and_explicit_reread_for_repai
     """Defect class: record stamps unread edited text or credits a skipped second teacher reading after repairs."""
     _write_workflow(tmp_path, "life")
     _write_bio(tmp_path, "shevchenko", published=True, text="Перша версія.")
-    old_fp = tr.extract_page_content("bio/shevchenko", root=tmp_path).fingerprint
+    old = tr.extract_page_content("bio/shevchenko", root=tmp_path)
+    old_fp = old.fingerprint
+    snapshot = tr._save_read_text(tmp_path, old)
     # Edit text after the first reading; recording with old_fp MUST fail closed without writing.
     _write_bio(tmp_path, "shevchenko", published=True, text="Виправлена версія.")
     with pytest.raises(ValueError, match="text changed after teacher reading"):
@@ -818,12 +820,12 @@ def test_record_requires_matching_read_fingerprint_and_explicit_reread_for_repai
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
         read_fingerprint=new_fp,
-        before_fingerprint=old_fp,
+        before_fingerprint=old_fp, before_text=[snapshot],
         date_str=VALID_DATE,
         recorded_at="2026-12-25T11:00:00Z",
         could_count=0,
         must=[{"place": "p1", "issue": "typo", "status": "repaired", "proof": "Fixed typo in entry.json:4"}],
-        response=_answer(tmp_path, 'bio/shevchenko', [{'place': 'p1', 'issue': 'typo', 'quote': 'Original sentence.'}], fingerprint=old_fp) + "\n" + _answer(tmp_path, 'bio/shevchenko'), verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'bio/shevchenko', [{'place': 'p1', 'issue': 'typo', 'quote': 'Перша версія.'}], fingerprint=old_fp) + "\n" + _answer(tmp_path, 'bio/shevchenko'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         root=tmp_path,
     )
@@ -835,7 +837,7 @@ def test_record_requires_matching_read_fingerprint_and_explicit_reread_for_repai
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
         read_fingerprint=new_fp,
-        before_fingerprint=old_fp,
+        before_fingerprint=old_fp, before_text=[snapshot],
         date_str=VALID_DATE,
         step_timestamps={
             "plan": "2026-12-25T09:00:00Z",
@@ -845,7 +847,7 @@ def test_record_requires_matching_read_fingerprint_and_explicit_reread_for_repai
         },
         could_count=0,
         must=[{"place": "p1", "issue": "typo", "status": "repaired", "proof": "Fixed typo in entry.json:4"}],
-        response=_answer(tmp_path, 'bio/shevchenko', [{'place': 'p1', 'issue': 'typo', 'quote': 'Original sentence.'}], fingerprint=old_fp) + "\n" + _answer(tmp_path, 'bio/shevchenko'), verdicts=VALID_VERDICTS,
+        response=_answer(tmp_path, 'bio/shevchenko', [{'place': 'p1', 'issue': 'typo', 'quote': 'Перша версія.'}], fingerprint=old_fp) + "\n" + _answer(tmp_path, 'bio/shevchenko'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
         root=tmp_path,
     )
@@ -1068,6 +1070,8 @@ def test_prepare_and_start_build_plan_packet_and_respect_limits(tmp_path: Path) 
         skip_screenshot=True,
     )
     assert manifest["tutor_sha256"] == tr.sha256_file(tutor)
+    lines = json.loads(next(out_dir.glob("read-*.json")).read_text())
+    assert tr._fingerprint_payload("a1/lesson-01", lines) == manifest["fingerprint"]
     assert manifest["recordings_checked"] is False
     assert tr.SHA256_RE.fullmatch(manifest["plan_sha256"])
     assert not (out_dir / "audio.tar").exists()
@@ -3230,18 +3234,20 @@ def test_case_4_12_record_counts_neons_points_even_when_the_list_is_short(tmp_pa
     assert tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0]
 
 
-def test_case_4_14_changing_another_sentence_does_not_repair_a_finding(tmp_path: Path) -> None:
+@pytest.mark.parametrize("quote", ["Sentence at issue.", "**Sentence** [at issue](https://example.org)."])
+def test_case_4_14_changing_another_sentence_does_not_repair_a_finding(tmp_path: Path, quote: str) -> None:
     page = "bio/test-person"
     _write_bio(tmp_path, text="Sentence at issue. Other sentence.")
-    before = tr.extract_page_content(page, root=tmp_path).fingerprint
-    point = {"place": "p1", "issue": "wrong year", "quote": "Sentence at issue."}
+    before = tr.extract_page_content(page, root=tmp_path)
+    snapshot = tr._save_read_text(tmp_path, before)
+    point = {"place": "p1", "issue": "wrong year", "quote": quote}
     original = _answer(tmp_path, page, [point])
     for text, expected_fault in (("Sentence at issue. New detail.", True), ("Correct sentence. New detail.", False)):
         _write_bio(tmp_path, text=text)
         tr.record_reading(
             page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
             must=[{"place": "p1", "issue": "wrong year", "status": "repaired", "proof": "Corrected the year in entry.json:5."}],
-            before_fingerprint=before, response=original + "\n" + _answer(tmp_path, page),
+            before_fingerprint=before.fingerprint, before_text=[snapshot], response=original + "\n" + _answer(tmp_path, page),
             step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
             root=tmp_path,
         )
@@ -3290,3 +3296,32 @@ def test_case_L_h_retyped_fingerprint_cannot_reuse_an_answer(tmp_path: Path, pag
     data["fingerprint"] = tr.extract_page_content(page, root=tmp_path).fingerprint
     path.write_text(json.dumps(data))
     assert tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0]
+
+
+def test_case_4_14_keeps_each_repair_round_even_when_the_plan_changes(tmp_path: Path) -> None:
+    page = "bio/test-person"
+    answers, fixes, originals = [], [], []
+    for i, sentence in enumerate(("First mistake.", "Second mistake.", "Correct.")):
+        _write_bio(tmp_path, text=sentence, extra={"role": sentence})
+        points = []
+        if i < 2:
+            originals.append(tr.extract_page_content(page, root=tmp_path))
+            point = {"place": "role", "issue": f"error {i}"}
+            points.append({**point, "quote": sentence})
+            fixes.append({**point, "status": "repaired", "proof": "Corrected the role in entry.json:5."})
+        answers.append(_answer(tmp_path, page, points))
+    _, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+        must=fixes, before_fingerprint=originals[0].fingerprint,
+        before_text=[tr._save_read_text(tmp_path, version) for version in originals],
+        response="\n".join(answers), root=tmp_path,
+        step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
+    )
+    assert not faults, faults
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref=None) == ([], 1)
+
+
+def test_reader_json_keeps_unicode_line_separators_in_a_quoted_sentence() -> None:
+    point = {"place": "p1", "issue": "wrong year", "quote": "Year\u20282001"}
+    response = json.dumps({"must": [point]}, ensure_ascii=False)
+    assert tr._read_answers(response + "\n" + response) == [{"must": [point]}] * 2

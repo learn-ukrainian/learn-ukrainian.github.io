@@ -104,6 +104,8 @@ Gemini Neon reads the finished page as a teacher. `<page>` is `a1/lesson-NN`, `b
 and `record` need the private tutor text: set `LU_TEACHER_TUTOR_PATH` or add `--tutor <file>`. If you have neither, ask the
 coordinator. The text never goes into the repository. CI checks the digest in `docs/workflow/tutor.sha256`.
 When the tutor text changes, the CTO updates that digest and gives the reason in the same change.
+Refresh every reading whose tutor or plan packet changes, including changes to shared course tables.
+Pages still on the pre-check list keep their exemption while unchanged.
 Use the page's checked-in plan for publication. An experimental plan passed with `--plan` must produce the
 same reading packet before you can publish.
 
@@ -133,8 +135,10 @@ same reading packet before you can publish.
    Copy each part's JSON answer on its own line in reading order. Keep the original lines when adding a rereading.
    Each answer repeats the page fingerprint and the plan and tutor digests from its brief. Its `must` list contains
    one object per point with `place`, `issue` and `quote` (the exact passage to fix). An empty list means no points.
-   After a repair, supply `--before-fingerprint <original>`. The quoted passage must have changed and the last
-   answer must name the current page.
+   After a repair, supply `--before-fingerprint <original>`. Keep intermediate answers with their own digests.
+   For each version with a repair, add `--before-text <read-….json>` using the file that `prepare` saved in
+   the reading directory. Keep these snapshots in scratch. The command checks each quote against the original.
+   The quoted passage must have changed and the last answer must match the current page, plan and tutor.
    The answer goes into the public record. Never include the private tutor text, prompts or a private transcript.
    In the same order, put one object per point in `must.json` with `place`, `issue`, `status` (`repaired` or `declined`) and `proof`.
    Add `--about-plan "<doubt>"` for each doubt on the plan and `--owner-question` when a question for the owner is open. Without
