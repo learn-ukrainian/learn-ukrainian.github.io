@@ -2394,10 +2394,19 @@ def _verify_github_comment_proof(
         if created is None or created <= after:
             faults.append(f"{label}: owner approval must be posted after the final review")
     prose = _clean_space(body).replace("’", "'")
-    for token in required_exact:
-        prose = prose.replace(token, " ")
-    prose = re.sub(r"\bno changes needed\b", "", prose, flags=re.IGNORECASE)
-    if not OWNER_APPROVAL_CUE_RE.match(prose) or OWNER_APPROVAL_NEGATION_RE.search(prose):
+    approved = bool(OWNER_APPROVAL_CUE_RE.match(prose))
+    if required_exact:
+        # A page approval has a fixed form. Extra prose can relay or qualify the decision.
+        for token in required_exact:
+            prose = prose.replace(token, " ")
+        words = _clean_space(re.sub(r"[:.,!*`_–—-]+", " ", prose))
+        approved = approved and bool(
+            re.fullmatch(r"Approved(?: (?:no changes needed|OK to publish))*", words, re.IGNORECASE)
+        )
+    else:
+        # Workflow decisions also explain which rule changes.
+        approved = approved and not OWNER_APPROVAL_NEGATION_RE.search(prose)
+    if not approved:
         needed = ", ".join(t for t in [*required_exact, *required_ci] if t)
         faults.append(
             f"{label}: linked GitHub comment lacks an explicit non-negated owner approval"

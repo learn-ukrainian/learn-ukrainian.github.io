@@ -3604,6 +3604,10 @@ def test_case_4_14_accepts_a_repaired_line_as_the_reader_saw_it(tmp_path: Path, 
     pytest.param("Approved {page} {fp}, no changes needed", True, id="4-04"),
     pytest.param("Approved {page}\n{fp}\nOK to publish", True, id="4-05"),
     pytest.param("The owner says approve {page} {fp}", False, id="4-06"),
+    pytest.param("Approved by the owner: {page} {fp}", False, id="4-06-relay"),
+    pytest.param("Approved {page} {fp}, but fix the sound first", False, id="4-02-first"),
+    pytest.param("Approved {page} {fp} after the sound is repaired", False, id="4-02-after"),
+    pytest.param("Approved {page} {fp}\nSubject to a correction", False, id="4-02-second-line"),
 ])
 def test_case_4_01_to_4_06_only_explicit_owner_approval_counts(template: str, accepted: bool) -> None:
     page = "a1/lesson-04"

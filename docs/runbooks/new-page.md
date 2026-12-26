@@ -172,7 +172,7 @@ The coordinator does this, or you when your order says so.
 
    `Approved <page> <fingerprint>. OK to publish.`
 
-   Record the link to the new comment.
+   Keep any explanation in a separate comment. Record the link to the approval.
 
    ```bash
    .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <link or #number>
