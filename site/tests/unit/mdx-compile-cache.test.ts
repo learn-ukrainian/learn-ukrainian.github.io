@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -132,7 +132,7 @@ it('lists every file the compiler reads (defect: a changed plugin or data file g
   expect(() => compileReading([...packages, ...inputs.filter((path) => !path.includes('manifest'))])).toThrow(/ERR_ACCESS_DENIED/);
 });
 
-it('gives Astro the same page from the cache (defect: an Astro update stops using the hook or adds to its result)', () => {
+it('gives Astro the same page from the cache (defect: an Astro update stops using the hook or adds to its result; the report spoils the output of a caller)', () => {
   mkdirSync(join(root, 'src/pages'), { recursive: true });
   symlinkSync(join(site, 'node_modules'), join(root, 'node_modules'), 'dir');
   writeFileSync(join(root, 'src/Island.jsx'), 'export default function Island({ children }) { return <b>{children}</b>; }');
@@ -147,10 +147,12 @@ it('gives Astro the same page from the cache (defect: an Astro update stops usin
     export default { integrations: [mdx(), react()], markdown: { processor: siteMarkdown() } };
   `);
   const page = (dir: string) => {
-    const log = execFileSync(join(site, 'node_modules/.bin/astro'), ['build'], {
+    const { status, stderr } = spawnSync(join(site, 'node_modules/.bin/astro'), ['build'], {
       cwd: root, encoding: 'utf8', env: { ...process.env, LU_MDX_CACHE_DIR: dir, ASTRO_TELEMETRY_DISABLED: '1' },
     });
-    return { html: readFileSync(join(root, 'dist/index.html'), 'utf8'), report: log.match(/\[mdx-cache\] .*/)?.[0] };
+    expect(status, stderr).toBe(0);
+    // On stderr: mdx_render_gate.py reads JSON from stdout.
+    return { html: readFileSync(join(root, 'dist/index.html'), 'utf8'), report: stderr.match(/\[mdx-cache\] .*/)?.[0] };
   };
   const plain = page('');
   expect(plain.html).toContain('astro-island');

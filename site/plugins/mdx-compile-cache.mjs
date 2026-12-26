@@ -132,6 +132,6 @@ export function withMdxCache(processor, cacheDir, inputs = CACHE_INPUTS.map((pat
 export function siteMarkdown(cacheDir = process.env.LU_MDX_CACHE_DIR) {
   const processor = unified({ remarkPlugins });
   if (!cacheDir) return processor;
-  process.once('exit', () => console.log(`[mdx-cache] ${compiled} lessons compiled, ${reused} reused`));
+  process.once('exit', () => console.error(`[mdx-cache] ${compiled} lessons compiled, ${reused} reused`));
   return withMdxCache(processor, cacheDir);
 }
