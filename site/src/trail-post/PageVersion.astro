@@ -7,17 +7,26 @@ interface Props { page: string }
 const { page } = Astro.props;
 const english = page.startsWith('a1/');
 const file = `page-versions/${page}/index.json`;
+const edition = z.strictObject({
+  version: z.string().regex(/^(?:0\.9|[1-9][0-9]*\.(?:0|[1-9][0-9]*))$/),
+  date: z.iso.date().refine(day => day <= new Date().toISOString().slice(0, 10)),
+  change: z.string().trim().min(1).max(200),
+  sha256: z.string().regex(/^[a-f0-9]{64}$/),
+  proof: z.strictObject({
+    head: z.string().regex(/^[a-f0-9]{40}$/),
+    sha256: z.string().regex(/^[a-f0-9]{64}$/),
+    inputs_sha256: z.string().regex(/^[a-f0-9]{64}$/),
+  }).optional(),
+});
 const record = z.strictObject({
   schema: z.literal('page-versions.v1'),
   page: z.literal(page),
-  selected: z.strictObject({
-    version: z.literal('0.9'),
-    date: z.iso.date(),
-    change: z.string().trim().min(1),
-    sha256: z.string().regex(/^[a-f0-9]{64}$/),
-  }),
-  kept: z.array(z.never()).max(0),
-});
+  selected: edition,
+  kept: z.array(edition.extend({ state: z.enum(['former', 'waiting']) })),
+}).refine(({ selected, kept }) =>
+  new Set([selected, ...kept].map(row => row.sha256)).size === kept.length + 1 &&
+  [selected, ...kept].every(row => (row.version === '0.9') === !row.proof)
+);
 function readEdition() {
   try {
     return record.parse(JSON.parse(readFileSync(file, 'utf8'))).selected;

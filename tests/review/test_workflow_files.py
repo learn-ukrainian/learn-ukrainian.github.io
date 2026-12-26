@@ -56,12 +56,12 @@ def test_repaired_text_cannot_keep_stale_checks_or_bypass_review(route: str) -> 
     order = list(by_id)
     assert order[order.index("language_check"):] == [
         "language_check", "source_check", "teacher_read", "teacher_repairs", "teacher_reread",
-        "final_read", "publish", "live_check",
+        "final_read", "publish", "version", "live_check",
     ]
     assert by_id["source_check"]["proof"]["path"].format(slug="story") == f"site/src/data/source-checks/{page}.json"
     assert by_id["language_check"]["proof"]["path"].format(slug="story") == f"site/src/data/language-checks/{page}.json"
     assert by_id["source_check"]["proof"]["min_checkers"] == 2
-    assert {"language_check", "source_check", "teacher_reread", "final_read", "publish", "live_check"} <= set(
+    assert {"language_check", "source_check", "teacher_reread", "final_read", "publish", "version", "live_check"} <= set(
         by_id["teacher_repairs"]["redo"]["invalidates"]
     )
     assert "language_check" in by_id["source_check"]["redo"]["invalidates"]
@@ -75,7 +75,7 @@ def test_repaired_text_cannot_keep_stale_checks_or_bypass_review(route: str) -> 
             for fault in faults
         )
     assert by_id["live_check"]["required_for_publish"] is False
-    assert all(step["required_for_publish"] for step in steps if step["id"] != "live_check")
+    assert {s["id"] for s in steps if not s["required_for_publish"]} == {"version", "live_check"}
 
 
 def test_workflow_does_not_backdate_proofs_or_block_unchanged_public_text(

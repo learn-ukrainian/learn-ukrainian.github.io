@@ -1,35 +1,60 @@
 # Page versions
 
-Each public life, history lesson and new A1 lesson has one record at
-`site/page-versions/<track>/<slug>/index.json`. Use `bio`, `hist` or `a1`.
-The site shows the selected version, UTC date and one sentence below the lesson.
-The publication flag or A1 lesson route still controls visibility.
+Run from the root of a complete, up-to-date dispatch checkout. Each public
+`bio/SLUG`, `hist/SLUG` or `a1/lesson-NN` has one
+`site/page-versions/PAGE/index.json`. Its selected row supplies the footer.
+The publication flag or lesson route still controls visibility.
 
-## Add a page or correct a 0.9 page
+## Record the change
 
-Use a complete checkout. Finish the text, pictures and recordings first.
-Give the reader one sentence about the change, in Ukrainian for lives and
-history or English for A1. For example, from the repository root run
+Start with the current public edition committed at HEAD. Finish the page,
+pictures, recordings and review files. Use one sentence for readers, in
+English for A1 and Ukrainian for lives and history. For a **new** page, save
+the output of the first command as its index. For a **changed** 0.9 page,
+run the second command before committing the edits.
 
 ```sh
-.venv/bin/python -m scripts.review.page_versions --draft a1/lesson-01 "We corrected the map."
+.venv/bin/python -m scripts.review.page_versions --draft a1/lesson-02 "We added the lesson."
+.venv/bin/python -m scripts.review.page_versions --prepare a1/lesson-01 draft "We corrected the map."
 ```
 
-Review the output, then save it as the page's `index.json`. The command reads
-the previous file, so redirecting straight into that file would truncate it.
-Include the record in the same pull request as the change. The digest covers
-the page key, file names and bytes, including pictures and lesson audio.
-Leave the teacher records and the pre-check list to the existing review process.
+Preparation keeps the old edition from HEAD and writes the new index.
+Include the archive, index, sources and receipts in the same pull request.
+A digest covers the page key, paths and bytes. Git-ignored scratch is excluded.
+A manifest binds the pictures, recordings and proofs and records the hashes
+of shared layouts and catalogs. Shared files stay in place.
 
-## Check before publishing
+## Promote after the publisher has checked the page
+
+Run on the coordinator's checkout with the publisher's record available.
+Use `correction` for a fix or `rewrite` for a new text.
 
 ```sh
+.venv/bin/python -m scripts.review.page_versions --prepare a1/lesson-01 correction "We checked the complete lesson."
+```
+
+The first proved edition is 1.0. After 1.0 a correction gives 1.1 and a
+rewrite gives 2.0. The number follows the highest proved edition even after
+a rollback. The version step follows publication. Neither it nor the later
+live check counts toward its own result. Missing proof, a different input
+or an unknown result stops promotion. Complete the missing checks and run
+the command again. Never edit a number or copy another edition's approval.
+
+## Switch and verify
+
+Use a clean branch from main. Set `PAGE` to the page and copy the full
+`sha256` of a `former` entry in its index into `DIGEST`. A `waiting` entry
+cannot go public. The switch saves today's edition for the return trip.
+
+```sh
+.venv/bin/python -m scripts.review.page_versions --switch "$PAGE" "$DIGEST"
 .venv/bin/python -m scripts.review.page_versions --base-ref origin/main
 .venv/bin/python -m scripts.review.teacher_read check --no-dist --base-ref origin/main
 ```
 
-A missing or stale record names the page to fix. Regenerate it from the intended
-files and check the sentence and date. A correction at 0.9 stays at 0.9.
-The first release requires proof of every applicable publication step.
-Never type a release number into a record. The initial checker refuses release
-numbers and nonempty archives until proof-based switching is available.
+Stop on any error. Never restore withdrawn audio or add an entry to
+`before-check.json`. A changed shared input needs a fresh review. Ask the
+coordinator before adding more than 30 MB. Inspect the built page at 390
+and 1280 pixels and check that only the selected edition appears. Submit
+one page per pull request. CI checks the files and proof references. The
+publisher must confirm the trusted result again before release.

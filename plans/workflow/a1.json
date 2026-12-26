@@ -36,6 +36,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -73,6 +74,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -112,6 +114,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -147,6 +150,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -181,6 +185,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -216,6 +221,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -250,6 +256,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -285,6 +292,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -317,6 +325,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -346,6 +355,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -375,6 +385,7 @@
         "invalidates": [
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -407,6 +418,7 @@
         "role": "owner",
         "invalidates": [
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -434,6 +446,7 @@
       "redo": {
         "role": "publisher",
         "invalidates": [
+          "version",
           "live_check"
         ]
       },
@@ -453,11 +466,34 @@
       }
     },
     {
+      "id": "version",
+      "title": "Keep the previous edition and calculate the version from the publication proofs",
+      "required_for_publish": false,
+      "required_since": "2026-12-26",
+      "needs": ["publish"],
+      "redo": {
+        "role": "publisher",
+        "invalidates": ["live_check"]
+      },
+      "prompt": {
+        "path": "docs/runbooks/page-versions.md",
+        "name": "Page versions",
+        "private": false
+      },
+      "inputs": [
+        "plans/teacher-reads/a1/{slug}.json"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "site/page-versions/a1/{slug}/index.json"
+      }
+    },
+    {
       "id": "live_check",
       "title": "A look at the public page after publication",
       "required_for_publish": false,
       "required_since": "2026-12-25",
-      "needs": ["publish"],
+      "needs": ["publish", "version"],
       "redo": {
         "role": "teacher-reader",
         "invalidates": []
