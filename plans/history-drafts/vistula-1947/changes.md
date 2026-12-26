@@ -69,3 +69,11 @@ The page follows the source.
 
 - The photograph of 1947: its place is unknown and the ground of its licence is not proven.
 - A general judgement about guilt. The myths give the claims and the evidence.
+
+## Source and teacher readings on 26 December
+
+Both checkers read 572 statements of the same lesson. Check 3 keeps the exact quotation on p. 268, the reason people returned on p. 34 and six geographical labels. The article on Jaworzno now opens at the printed pages through BazHum. The definition of frost follows the synonym in СУМ-20 through to the entry in ВТС.
+
+Check 4 keeps four map labels. The commission distinguishes the order to overtake from the final stop. The project is quoted from section I. The confessions are plural. Iryna identifies her mother and fellow prisoners as her sources. The narrative separates language use from its possible causes, wagons from their contents, and issued food from food the family carried. The inspector cites the convoy commander. The rumour says nothing about the manner of death. Misylo explicitly distinguishes the choice of plan from the general’s death on pp. 21–22. The wording now makes that distinction clear. The report mentions the priest’s daughter without saying she travelled with him. The Chojnów stop ends with the assignment of houses. The timeline follows the presidents’ signed declaration. Both dictionary definitions now reflect their sources.
+
+The teacher’s readings prompted the date, modern Polish names in the narration, the museum’s searchable address, the scope of the colonel’s report, the plural years, the roof tiles, the transfer of buildings and the conjunctions. The certificate is distinguished from the register. Source spellings remain in quotations on pp. 20, 220 and 268. Report 132 on p. 254 identifies the claims about trains near Kraków. The earlier scene list records the first writer’s evidence and stays unchanged. The shared mobile map button is tracked separately in #14691.
