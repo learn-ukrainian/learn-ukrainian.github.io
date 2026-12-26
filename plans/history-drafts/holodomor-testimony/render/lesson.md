@@ -176,7 +176,7 @@
 
 > **21** · [Звіт комісії Конгресу США, 1988, с. 167](https://archive.org/download/investigationofu00unit_0/investigationofu00unit_0.pdf#page=195), [170](https://archive.org/download/investigationofu00unit_0/investigationofu00unit_0.pdf#page=198) і [171](https://archive.org/download/investigationofu00unit_0/investigationofu00unit_0.pdf#page=199)
 
-«Прочитав газету “Правда”. Їй би личила назва “Брехня”». Це 10 липня 1933 року занотував Олексій Наливайко, вчитель у селі Ферната на Одещині. «Дуже багато голосних слів та обіцянок і дуже мало хліба», — писав він далі. Його батько помер від голоду.
+«Прочитав газету „Правда“. Їй би личила назва „Брехня“». Це 10 липня 1933 року занотував Олексій Наливайко, вчитель у селі Ферната на Одещині. «Дуже багато голосних слів та обіцянок і дуже мало хліба», — писав він далі. Його батько помер від голоду.
 
 > **22** · [Щоденник Олексія Наливайка, с. 310](https://uinp.gov.ua/elektronni-vydannya/represovani-shchodennyky-golodomor-1932-1933-rokiv-v-ukrayini/represovani-shchodennyky-pdf/885#page=312)
 
