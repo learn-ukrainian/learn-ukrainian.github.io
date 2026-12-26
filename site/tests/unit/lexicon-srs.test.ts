@@ -938,6 +938,34 @@ describe('lexicon SRS facade', () => {
     expect(JSON.parse(storage.getItem(SRS_STORAGE_KEY)!).reviews).toHaveLength(3);
   });
 
+  test('progress saved by the previous version is read whole and saved back in the format that version reads', () => {
+    // Written by the code before answers reused the loaded state (72b6b73f0c), after full storage folded reviews into totals.
+    const previous =
+      '{"version":4,"cards":{"alpha::flashcards":{"due":1782065130000,"stability":5.31879273,"difficulty":4.75285849,"elapsed_days":0,"scheduled_days":0,"learning_steps":1,"reps":2,"lapses":0,"state":1,"last_review":1782064800000},"beta::choice":{"due":1782069000000,"stability":1.88678762,"difficulty":6.40211507,"elapsed_days":0,"scheduled_days":0,"learning_steps":1,"reps":2,"lapses":0,"state":1,"last_review":1782068400000},"робити::imperative::1pl":{"due":1782763200000,"stability":8.2956,"difficulty":1,"elapsed_days":0,"scheduled_days":8,"learning_steps":0,"reps":1,"lapses":0,"state":2,"last_review":1782072000000}},"reviews":[{"cardKey":"beta::choice","lemmaId":"beta","mode":"choice","rating":"good","state":1,"due":1781960400000,"stability":0.212,"difficulty":6.4133,"elapsed_days":0,"last_elapsed_days":0,"scheduled_days":0,"learning_steps":0,"review":1782068400000},{"cardKey":"робити::imperative::1pl","lemmaId":"робити","mode":"imperative","rating":"easy","state":0,"due":1782072000000,"stability":0,"difficulty":0,"elapsed_days":0,"last_elapsed_days":0,"scheduled_days":0,"learning_steps":0,"review":1782072000000}],"reviewAggregates":{"alpha::flashcards":{"ratings":{"again":0,"hard":1,"good":1,"easy":0},"firstReview":1781956800000,"lastReview":1782064800000},"beta::choice":{"ratings":{"again":1,"hard":0,"good":0,"easy":0},"firstReview":1781960400000,"lastReview":1781960400000}},"lastSavedAt":1782072000000}';
+    const saved = JSON.parse(previous);
+    const storage = new SizeLimitedStorage(Number.MAX_SAFE_INTEGER, { [SRS_STORAGE_KEY]: previous });
+
+    const state = loadState(storage, NOW);
+    expect(Object.fromEntries(state.cards)).toEqual(saved.cards);
+    expect(state.reviews).toEqual(saved.reviews);
+    expect(state.reviewAggregates).toEqual(saved.reviewAggregates);
+    expect(storage.getItem(SRS_STORAGE_KEY)).toBe(previous);
+
+    rateCard('gamma', 'good', NOW);
+    const next = JSON.parse(storage.getItem(SRS_STORAGE_KEY)!);
+    const { 'gamma::flashcards': added, ...others } = next.cards;
+    expect(next).toEqual({
+      version: saved.version,
+      cards: next.cards,
+      reviews: [...saved.reviews, next.reviews.at(-1)],
+      reviewAggregates: saved.reviewAggregates,
+      lastSavedAt: NOW.getTime(),
+    });
+    expect(others).toEqual(saved.cards);
+    expect(Object.keys(added).sort()).toEqual(Object.keys(saved.cards['alpha::flashcards']).sort());
+    expect(Object.keys(next.reviews.at(-1)).sort()).toEqual(Object.keys(saved.reviews[0]).sort());
+  });
+
   test('backs up existing raw state before save overwrites', () => {
     rateCard('alpha', 'good', NOW);
     const before = localStorage.getItem(SRS_STORAGE_KEY);
