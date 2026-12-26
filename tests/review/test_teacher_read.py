@@ -1665,7 +1665,7 @@ def _write_a1_step_proof_files(root: Path, number: int, *, unit: int | None = No
     lesson_dir = root / f"plans/a1-course/lessons/lesson-{nn}"
     lesson_dir.mkdir(parents=True, exist_ok=True)
     (lesson_dir / "plan.md").write_text(f"# Lesson {number} plan\n", encoding="utf-8")
-    (lesson_dir / "edit-notes.md").write_text(f"# Lesson {number} edit notes\n", encoding="utf-8")
+    (lesson_dir / "edit-notes.md").write_text(f"# Lesson {number} edit notes\nQuestion for the owner: none\n", encoding="utf-8")
 
 
 def _full_a1_step_timestamps(hour: int = 1, *, include_owner: bool = False) -> dict[str, str]:
@@ -3595,3 +3595,78 @@ def test_case_4_14_accepts_a_repaired_line_as_the_reader_saw_it(tmp_path: Path, 
             step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
         )
         assert bool(faults) != fixed, faults
+
+
+@pytest.mark.parametrize(("template", "accepted"), [
+    pytest.param("I won't approve {page} {fp}", False, id="4-01"),
+    pytest.param("I will approve {page} {fp} once the sound is repaired", False, id="4-02"),
+    pytest.param("Approved {page}\n{fp}", True, id="4-03"),
+    pytest.param("Approved {page} {fp}, no changes needed", True, id="4-04"),
+    pytest.param("Approved {page}\n{fp}\nOK to publish", True, id="4-05"),
+    pytest.param("The owner says approve {page} {fp}", False, id="4-06"),
+    pytest.param("Approved by the owner: {page} {fp}", False, id="4-06-relay"),
+    pytest.param("Approved {page} {fp}, but fix the sound first", False, id="4-02-first"),
+    pytest.param("Approved {page} {fp} after the sound is repaired", False, id="4-02-after"),
+    pytest.param("Approved {page} {fp}\nSubject to a correction", False, id="4-02-second-line"),
+])
+def test_case_4_01_to_4_06_only_explicit_owner_approval_counts(template: str, accepted: bool) -> None:
+    page = "a1/lesson-04"
+    fp = tr._fingerprint_payload(page, ["test"])
+    faults = tr._verify_github_comment_proof(
+        VALID_OWNER_COMMENT_URL, required_exact=[page, fp], required_ci=[],
+        allowed_logins=frozenset({"owner"}), label="owner_read",
+        comment_fetcher=lambda _: {"author": "owner", "body": template.format(page=page, fp=fp)},
+    )
+    assert (not faults) == accepted, faults
+
+
+def test_case_4_07_old_owner_comment_cannot_be_redated_in_the_record(tmp_path: Path) -> None:
+    dist = _real_a1_lesson(tmp_path)
+    path = _settle_lesson(tmp_path, 1, 11)
+    data = json.loads(path.read_text())
+    page_fp = f"{data['page']} {data['fingerprint']}"
+    comments = {
+        url: {"body": f"VERDICT: APPROVED\n{step} {page_fp}", "created_at": data["step_timestamps"][step]}
+        for step, url in data["verdicts"].items()
+    }
+    owner = {"author": "krisztiankoos", "body": f"Approved {page_fp}", "created_at": "2026-12-25T14:00:00Z"}
+    comments[VALID_OWNER_COMMENT_URL] = owner
+
+    def check() -> list[str]:
+        return tr.check_all(root=tmp_path, dist=dist, base_ref=None, verify_comments=True,
+                            comment_fetcher=comments.__getitem__)[0]
+
+    assert check()
+    owner["created_at"] = data["step_timestamps"]["final_read"]
+    assert check()
+    owner["created_at"] = "2026-12-25T16:00:00Z"
+    assert check() == []
+
+
+@pytest.mark.parametrize(("note", "accepted"), [
+    pytest.param("The owner should decide.", False, id="4-25"),
+    pytest.param("Open questions: all answered\nQuestion for the owner: none", True, id="4-26"),
+    pytest.param("Question for the owner: keep this example?", False, id="question"),
+    pytest.param("Question for the owner: none\nQuestion for the owner: keep it?", False, id="duplicate"),
+])
+def test_case_4_25_4_26_require_one_owner_question_field(tmp_path: Path, note: str, accepted: bool) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    _settle_lesson(tmp_path, 5, 11)
+    (tmp_path / "plans/a1-course/lessons/lesson-05/edit-notes.md").write_text(note)
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert (not faults) == accepted, faults
+
+
+def test_unreadable_edit_notes_cannot_hide_a_question(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    _settle_lesson(tmp_path, 5, 11)
+    read = Path.read_text
+
+    def unreadable(path: Path, *args, **kwargs) -> str:
+        if path.name == "edit-notes.md":
+            raise PermissionError
+        return read(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", unreadable)
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("edit-notes.md" in fault for fault in faults)

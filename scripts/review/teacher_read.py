@@ -72,10 +72,10 @@ AGENT_COMMENT_BODY_RE = re.compile(
     r"\bci\s+infrastructure\s+failure\b)",
     re.IGNORECASE,
 )
-OWNER_APPROVAL_CUE_RE = re.compile(r"\b(?:approved?|lgtm)\b", re.IGNORECASE)
+OWNER_APPROVAL_CUE_RE = re.compile(r"^Approved\b", re.IGNORECASE)
 OWNER_APPROVAL_NEGATION_RE = re.compile(
     r"\b(?:not|no|never|unapproved|disapproved|pending|cannot|can't|don't|do\s+not|"
-    r"yet\s+to\s+be|rejected|refused|changes\s+requested|blocked|withhold|without)\b",
+    r"if|once|unless|until|yet\s+to\s+be|rejected|refused|changes\s+requested|blocked|withhold|without)\b",
     re.IGNORECASE,
 )
 
@@ -323,15 +323,7 @@ VACUOUS_PROOF_PHRASE_RE = re.compile(
     re.IGNORECASE,
 )
 EDIT_NOTES_ROLE_RE = re.compile(r"^\s*(?:[-*]\s*)?(writer|editor)\s*[:=]\s*(.+?)\s*$", re.IGNORECASE | re.MULTILINE)
-EDIT_NOTES_OWNER_Q_RE = re.compile(
-    r"\b(?:open\s+questions?|questions?\s+for\s+(?:the\s+)?owner|ask\s+(?:the\s+)?owner|needs?\s+owner)\b",
-    re.IGNORECASE,
-)
-EDIT_NOTES_NO_Q_RE = re.compile(
-    r"\b(?:no|none|zero|0)\s+(?:open\s+)?questions?\b|"
-    r"(?:open\s+)?questions?(?:\s+for\s+(?:the\s+)?owner)?\s*[:=]\s*(?:none|no|n/a|0)\b",
-    re.IGNORECASE,
-)
+OWNER_QUESTION_RE = re.compile(r"^Question for the owner:[ \t]*(.*)$", re.MULTILINE)
 LESSON_HEADER_RE = re.compile(r"^\s*#\s+Lesson\s+(\d+)\b", re.IGNORECASE | re.MULTILINE)
 LESSON_HEADER_LINE_RE = re.compile(r"^\s*#\s+Lesson\s+\d+[^\n]*$", re.IGNORECASE | re.MULTILINE)
 OWNER_DECISION_LINK_RE = GITHUB_COMMENT_URL_RE
@@ -1192,6 +1184,13 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
     """Build a concise plan + prior/next context + standing owner decisions file for the reader."""
     if extra_plan is not None and not re.fullmatch(r"a1/lesson-\d+", page):
         return extra_plan.read_text(encoding="utf-8")
+
+    if page.startswith("a2/") and page != "a2/index" and page.count("/") == 1:
+        plan = root / "curriculum/l2-uk-en/plans" / f"{validate_page_name(page)}.yaml"
+        try:
+            return plan.read_text(encoding="utf-8")
+        except FileNotFoundError:
+            pass  # A page without a plan keeps the generic packet.
 
     sections: list[str] = [f"# Plan and standing decisions for `{page}`"]
     if page.startswith("a1/"):
@@ -2348,24 +2347,6 @@ def _check_verdicts(
     return faults
 
 
-def _line_is_explicit_owner_approval(
-    line: str, required_exact: list[str], required_ci: list[str]
-) -> bool:
-    """Return True iff one single line is a non-negated approval containing every required token."""
-    cleaned = _clean_space(line)
-    if not cleaned:
-        return False
-    normalized_quotes = cleaned.replace("\u2019", "'").replace("\u2018", "'").replace("\u02bc", "'")
-    if not OWNER_APPROVAL_CUE_RE.search(normalized_quotes) or OWNER_APPROVAL_NEGATION_RE.search(
-        normalized_quotes
-    ):
-        return False
-    if any(tok and tok not in cleaned for tok in required_exact):
-        return False
-    low = cleaned.lower()
-    return not any(tok and tok.lower() not in low for tok in required_ci)
-
-
 def _verify_github_comment_proof(
     url: str,
     *,
@@ -2374,12 +2355,13 @@ def _verify_github_comment_proof(
     allowed_logins: frozenset[str],
     label: str,
     comment_fetcher: Callable[[str], dict[str, Any]] | None = None,
+    after: dt.datetime | None = None,
 ) -> list[str]:
-    """Open a GitHub comment URL and confirm its owner author, non-agent body, and explicit approval line.
+    """Open the GitHub comment and check its owner, creation time and explicit approval.
 
     Limitation: while automated workers share the owner's GitHub login, this gate rejects
     GitHub App comments, agent-attributed comment bodies, and comments lacking an explicit
-    non-negated owner approval line containing all required tokens; cryptographic login
+    non-negated owner approval containing all required tokens; login
     separation requires workers to post from a separate non-owner account.
     """
     fetcher = comment_fetcher if comment_fetcher is not None else fetch_github_comment
@@ -2414,13 +2396,27 @@ def _verify_github_comment_proof(
             faults.append(
                 f"{label}: linked GitHub comment does not mention {token!r}"
             )
-    if not any(
-        _line_is_explicit_owner_approval(line, required_exact, required_ci)
-        for line in body.splitlines()
-    ):
+    if after is not None:
+        created = parse_utc_timestamp(comment.get("created_at"))
+        if created is None or created <= after:
+            faults.append(f"{label}: owner approval must be posted after the final review")
+    prose = _clean_space(body).replace("’", "'")
+    approved = bool(OWNER_APPROVAL_CUE_RE.match(prose))
+    if required_exact:
+        # A page approval has a fixed form. Extra prose can relay or qualify the decision.
+        for token in required_exact:
+            prose = prose.replace(token, " ")
+        words = _clean_space(re.sub(r"[:.,!*`_–—-]+", " ", prose))
+        approved = approved and bool(
+            re.fullmatch(r"Approved(?: (?:no changes needed|OK to publish))*", words, re.IGNORECASE)
+        )
+    else:
+        # Workflow decisions also explain which rule changes.
+        approved = approved and not OWNER_APPROVAL_NEGATION_RE.search(prose)
+    if not approved:
         needed = ", ".join(t for t in [*required_exact, *required_ci] if t)
         faults.append(
-            f"{label}: linked GitHub comment lacks an explicit non-negated owner approval line"
+            f"{label}: linked GitHub comment lacks an explicit non-negated owner approval"
             + (f" naming {needed}" if needed else "")
         )
     return faults
@@ -2471,15 +2467,6 @@ def _actor_matches(left: str, right: str) -> bool:
         return True
     na, nb = _normalize_actor(a), _normalize_actor(b)
     return bool(na and nb and na == nb)
-
-
-def _edit_notes_has_open_question(notes_text: str) -> bool:
-    if UNCHECKED_BOX_RE.search(notes_text):
-        return True
-    for line in notes_text.splitlines():
-        if EDIT_NOTES_OWNER_Q_RE.search(line) and not EDIT_NOTES_NO_Q_RE.search(line):
-            return True
-    return False
 
 
 def _extract_edit_notes_roles(notes_text: str) -> list[tuple[str, str]]:
@@ -4088,20 +4075,6 @@ def check_all(
                         now=ref_now,
                     )
                 )
-                if verify_comments:
-                    src_url = odata.get("source")
-                    owner_fp = normalize_fingerprint(odata.get("fingerprint"))
-                    if isinstance(src_url, str) and _parse_github_comment_url(src_url) is not None and owner_fp:
-                        faults.extend(
-                            _verify_github_comment_proof(
-                                src_url.strip(),
-                                required_exact=[rel_owner_page, owner_fp],
-                                required_ci=[],
-                                allowed_logins=allowed_github_logins_for_page(rel_owner_page),
-                                label=f"{rel_owner_page}: owner_read",
-                                comment_fetcher=comment_fetcher,
-                            )
-                        )
                 owner_reads[rel_owner_page] = odata
                 continue
             rel_page = path.relative_to(records_dir).with_suffix("").as_posix()
@@ -4118,6 +4091,24 @@ def check_all(
             if rel_page in waiting:
                 faults.append(
                     f"{rel_page}: has a teacher-read record and must be removed from before-check.json"
+                )
+
+    if verify_comments:
+        for rel_owner_page, odata in owner_reads.items():
+            times = records.get(rel_owner_page, {}).get("step_timestamps")
+            src_url = odata.get("source")
+            owner_fp = normalize_fingerprint(odata.get("fingerprint"))
+            if isinstance(src_url, str) and _parse_github_comment_url(src_url) is not None and owner_fp:
+                faults.extend(
+                    _verify_github_comment_proof(
+                        src_url.strip(),
+                        required_exact=[rel_owner_page, owner_fp],
+                        required_ci=[],
+                        allowed_logins=allowed_github_logins_for_page(rel_owner_page),
+                        label=f"{rel_owner_page}: owner_read",
+                        comment_fetcher=comment_fetcher,
+                        after=parse_utc_timestamp(times.get("final_read")) if isinstance(times, dict) else None,
+                    )
                 )
 
     workflow_cache: dict[Path, dict[str, Any] | None] = {}
@@ -4220,9 +4211,14 @@ def check_all(
                 try:
                     edit_notes_text = edit_notes_path.read_text(encoding="utf-8")
                 except OSError:
-                    edit_notes_text = ""
+                    faults.append(f"{page}: cannot read edit-notes.md for owner questions")
                 else:
-                    notes_open_question = _edit_notes_has_open_question(edit_notes_text)
+                    answers = OWNER_QUESTION_RE.findall(edit_notes_text)
+                    if len(answers) != 1 or not answers[0].strip():
+                        faults.append(f"{page}: edit-notes.md needs one 'Question for the owner: none' or a question")
+                        notes_open_question = True
+                    else:
+                        notes_open_question = answers[0].strip().lower() != "none" or bool(UNCHECKED_BOX_RE.search(edit_notes_text))
                     for note_role, note_actor in _extract_edit_notes_roles(edit_notes_text):
                         if isinstance(rec, dict):
                             rec_rev = str(rec.get("reviewer") or "")
