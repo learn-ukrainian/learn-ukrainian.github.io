@@ -91,7 +91,9 @@ def test_a_recording_that_says_something_else_is_wrong(said: str, text: str) -> 
     wrong, _ = judge(text, fact(said, text), None)
     assert len(wrong) == 1
     assert f"not “{letters(text)}”" in wrong[0]
-    assert judge(said, fact(said, said), None) == ([], [])
+    assert judge(said, fact(said, said), ANNA) == ([], [])
+    wrong, doubtful = judge(said, fact(said, said), None)
+    assert not wrong and bool(doubtful) == ("и" in letters(said))
 
 
 def test_another_word_is_wrong_even_when_it_is_also_near() -> None:
@@ -171,7 +173,8 @@ def test_the_letter_y_must_not_sound_like_i(text: str, place: int, distance: flo
     heard = fact(letters(text), text, vowels=[[place, HALIA[0], HALIA[1] - distance]])
     wrong, doubtful = judge(text, heard, HALIA)
     assert ("wrong" if wrong else "doubtful" if doubtful else "good") == result
-    assert judge(text, heard, None) == ([], [])  # nothing to compare with
+    wrong, doubtful = judge(text, heard, None)
+    assert not wrong and bool(doubtful) == (letters(text)[place] == "и")
 
 
 def test_each_speaker_is_judged_by_their_own_voice() -> None:
@@ -232,7 +235,10 @@ def test_a_vowel_that_cannot_be_measured_is_not_called_clear() -> None:
 def test_a_wrong_stress_goes_to_a_person(said: str, text: str, heard: list[str]) -> None:
     """Defect class: a recording stresses another syllable and nobody hears of it, or a good one is doubted."""
     stress = hear_stress(answers(said), text, STRESS_SIGNS, BLANK)
-    assert judge(text, fact(letters(text), text, stress=stress), None) == ([], heard)
+    recording = fact(letters(text), text, stress=stress)
+    assert judge(text, recording, ANNA) == ([], heard)
+    wrong, uncertain = judge(text, recording, None)
+    assert not wrong and (bool(uncertain) if "и" in letters(text) else uncertain == heard)
 
 
 def test_the_stress_model_has_its_own_apostrophe() -> None:
@@ -250,7 +256,7 @@ def test_a_plain_list_names_the_recording_to_use(
     for name in says:
         (tmp_path / name).write_bytes(name.encode())
     commons, anna = "https://commons.wikimedia.org/wiki/File:x.ogg", "https://www.ukrainianlessons.com/x/"
-    rows = [("a.mp3", "кит", "x", anna), ("b.mp3", "кит", "y", commons), ("c.mp3", "кит", "x", anna), ("d.mp3", "лист")]
+    rows = [("a.mp3", "кит", "anna", anna), ("b.mp3", "кит", "halia", commons), ("c.mp3", "кит", "anna", anna), ("d.mp3", "лист")]
     rows.append(("e.mp3", "ліс"))  # its only recording is wrong, so there is none to use
     (tmp_path / "list.tsv").write_text("".join("\t".join(row) + "\n" for row in rows), encoding="utf-8")
     asked: list[str] = []
@@ -297,3 +303,9 @@ def test_a_list_with_a_missing_file_is_refused(tmp_path: Path, capsys: pytest.Ca
     (tmp_path / "list.tsv").write_text("no.mp3\tб\n", encoding="utf-8")
     assert main([str(tmp_path / "list.tsv")]) == 2
     assert "no Ukrainian word" in capsys.readouterr().err
+
+
+def test_unmeasured_speaker_cannot_pass_when_the_vowel_itself_is_missing() -> None:
+    heard = fact("дим", "дим", vowels=[])
+    wrong, doubtful = judge("дим", heard, None)
+    assert not wrong and doubtful
