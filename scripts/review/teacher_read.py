@@ -39,6 +39,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import yaml
 from bs4 import BeautifulSoup
 from bs4.element import Tag
 
@@ -89,6 +90,7 @@ HIST_DIR_REL = Path("site/src/data/history/lessons")
 A1_COURSE_DIR_REL = Path("plans/a1-course")
 A1_LESSONS_DIR_REL = Path("site/src/data/a1/lessons")
 A1_ENTRANCE_PAGE_REL = Path("site/src/pages/a1/index.astro")
+DOCS_CONTENT_DIR_REL = Path("site/src/content/docs")
 HARDENED_LAUNCHER_REL = Path("site/e2e/support/hardened-browser.mjs")
 
 MAX_INPUTS = 8
@@ -2152,6 +2154,32 @@ def _git_json_at_ref(root: Path, base_ref: str, rel_posix: str) -> tuple[dict[st
     return parsed, None
 
 
+def _git_text_at_ref(root: Path, base_ref: str, rel_posix: str) -> tuple[str | None, str | None]:
+    listed = subprocess.run(
+        ["git", "ls-tree", "--name-only", base_ref, "--", rel_posix],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    if listed.returncode != 0:
+        return None, f"{rel_posix}: cannot inspect {base_ref} ({listed.stderr.strip() or 'git error'})"
+    if not listed.stdout.strip():
+        return None, None
+    shown = subprocess.run(
+        ["git", "show", f"{base_ref}:{rel_posix}"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    if shown.returncode != 0:
+        return None, f"{rel_posix}: cannot read {base_ref}:{rel_posix} ({shown.stderr.strip()})"
+    return shown.stdout, None
+
+
 def _git_list_dir_at_ref(root: Path, base_ref: str, dir_posix: str) -> tuple[list[str], str | None]:
     listed = subprocess.run(
         ["git", "ls-tree", "--name-only", base_ref, "--", f"{dir_posix.rstrip('/')}/"],
@@ -3765,6 +3793,58 @@ def _page_requires_owner_read(
     return False
 
 
+_FRONTMATTER_RE = re.compile(r"^\ufeff?---\r?\n(.*?)\r?\n---(?:\r?\n|$)", re.DOTALL)
+
+
+def _mdx_frontmatter_is_published(text: str) -> bool:
+    """Return True only when an MDX source has valid dict frontmatter not marked draft."""
+    match = _FRONTMATTER_RE.match(text)
+    if match is None:
+        return False
+    try:
+        frontmatter = yaml.safe_load(match.group(1))
+    except yaml.YAMLError:
+        return False
+    if not isinstance(frontmatter, dict):
+        return False
+    draft = frontmatter.get("draft")
+    return draft is None or draft is False
+
+
+def _is_existing_public_a2_correction(
+    page: str,
+    *,
+    root: Path,
+    base_ref: str | None,
+    base_waiting: dict[str, str],
+) -> tuple[bool, str | None]:
+    """Allow corrections to already-public A2 pages until ``plans/workflow/a2.json`` exists.
+
+    An ``a2/`` page that was already public on ``base_ref`` (present in ``before-check.json``,
+    or carrying both an existing teacher-read record and a published non-draft MDX source at
+    ``site/src/content/docs/<page>.mdx`` there) is checked like ``bio`` and ``hist``: it
+    requires a matching Gemini Neon teacher reading record, while any new ``a2/`` page stays
+    refused. Without ``base_ref`` this fails closed.
+    """
+    if not page.startswith("a2/") or base_ref is None or not PAGE_RE.fullmatch(page):
+        return False, None
+    if page in base_waiting:
+        return True, None
+    rec_rel = (RECORDS_DIR_REL / f"{page}.json").as_posix()
+    base_rec, base_err = _git_json_at_ref(root, base_ref, rec_rel)
+    if base_err is not None:
+        return False, base_err
+    if base_rec is None:
+        return False, None
+    mdx_rel = (DOCS_CONTENT_DIR_REL / f"{page}.mdx").as_posix()
+    base_mdx, mdx_err = _git_text_at_ref(root, base_ref, mdx_rel)
+    if mdx_err is not None:
+        return False, mdx_err
+    if base_mdx is None:
+        return False, None
+    return _mdx_frontmatter_is_published(base_mdx), None
+
+
 def check_all(
     *,
     root: Path = ROOT,
@@ -3803,27 +3883,25 @@ def check_all(
         elif raw_waiting is not None:
             waiting, wfaults = _parse_waiting(raw_waiting)
             faults.extend(wfaults)
-    elif base_ref is not None:
-        _, base_err = _git_json_at_ref(root, base_ref, waiting_rel)
-        if base_err:
-            faults.append(base_err)
 
-    if base_ref is not None and wpath.is_file():
+    base_waiting: dict[str, str] = {}
+    if base_ref is not None:
         base_raw, base_err = _git_json_at_ref(root, base_ref, waiting_rel)
         if base_err:
             faults.append(base_err)
         elif base_raw is not None:
             base_waiting = {str(k): normalize_fingerprint(v) or str(v) for k, v in base_raw.items()}
-            for page in sorted(set(waiting) - set(base_waiting)):
-                faults.append(
-                    f"before-check.json: cannot add {page} (list of pre-check public pages may only shrink)"
-                )
-            for page in sorted(set(waiting) & set(base_waiting)):
-                if waiting[page] != base_waiting[page]:
+            if wpath.is_file():
+                for page in sorted(set(waiting) - set(base_waiting)):
                     faults.append(
-                        f"before-check.json: cannot change baseline fingerprint of {page}; "
-                        "run teacher_read.py and record a new teacher reading instead"
+                        f"before-check.json: cannot add {page} (list of pre-check public pages may only shrink)"
                     )
+                for page in sorted(set(waiting) & set(base_waiting)):
+                    if waiting[page] != base_waiting[page]:
+                        faults.append(
+                            f"before-check.json: cannot change baseline fingerprint of {page}; "
+                            "run teacher_read.py and record a new teacher reading instead"
+                        )
 
     base_owner_identities: dict[Path, frozenset[str]] = {}
     base_owner_github_logins: dict[Path, frozenset[str]] = {}
@@ -3978,9 +4056,18 @@ def check_all(
             wf_path = workflow_path_for_page(page, root)
             if not wf_path.is_file():
                 if page_kind not in KINDS_WITHOUT_WORKFLOW_YET:
-                    faults.append(
-                        f"{page}: kind has no workflow file at {wf_path.relative_to(root).as_posix()}"
+                    a2_ok, a2_err = _is_existing_public_a2_correction(
+                        page,
+                        root=root,
+                        base_ref=base_ref,
+                        base_waiting=base_waiting,
                     )
+                    if a2_err:
+                        faults.append(a2_err)
+                    if not a2_ok:
+                        faults.append(
+                            f"{page}: kind has no workflow file at {wf_path.relative_to(root).as_posix()}"
+                        )
             else:
                 if wf_path not in workflow_cache:
                     loaded_wf, _ = _load_json_dict(wf_path, wf_path.relative_to(root).as_posix())
