@@ -4,7 +4,8 @@ Every public learner page with Ukrainian text across all curricula (current and
 future) must carry a settled teacher reading in ``plans/teacher-reads/<page>.json``
 and belong to a kind with a workflow file in ``plans/workflow/<kind>.json``.
 Pages already public before this check stand in ``plans/teacher-reads/before-check.json``,
-which may only shrink.
+which may only shrink. An entry moves to a new fingerprint only when ``_repair_refusal`` finds
+that a generated exercise was repaired and no word changed.
 
 The teacher reading hands Gemini Neon three things:
 1. the private Ukrainian tutor text (SHA-256 recorded, text never in this repo);
@@ -567,8 +568,13 @@ def _normalize_a1_index_dom(main: Tag) -> None:
         node.decompose()
 
 
-def _extract_html_main_fast(raw_html: str) -> tuple[list[str], set[str]]:
-    """Fast extraction of <main> text (excluding shared site frame) plus images, maps, sounds and <astro-island props>."""
+def _extract_html_main_fast(
+    raw_html: str, island_view: Callable[[Tag, dict[str, Any]], dict[str, Any]] | None = None
+) -> tuple[list[str], set[str]]:
+    """Fast extraction of <main> text (excluding shared site frame) plus images, maps, sounds and <astro-island props>.
+
+    ``island_view`` replaces the props of one island; ``_repair_refusal`` undoes a repair with it.
+    """
     main_match = re.search(r"<main\b[^>]*>([\s\S]*?)</main>", raw_html, re.IGNORECASE)
     region = main_match.group(1) if main_match else raw_html
     soup = BeautifulSoup(region, "lxml")
@@ -595,6 +601,8 @@ def _extract_html_main_fast(raw_html: str) -> tuple[list[str], set[str]]:
                 raw_props = None
             if isinstance(raw_props, dict):
                 decoded = {k: _decode_astro_prop(v) for k, v in raw_props.items()}
+                if island_view is not None:
+                    decoded = island_view(island, decoded)
                 _astro_strings_and_sounds(decoded, "", island_strings, island_sounds)
     cleaned_region = "".join(str(child) for child in container.contents)
     lines = _html_lines(cleaned_region)
@@ -4195,6 +4203,99 @@ def _unchanged_story(content: PageContent, baseline: str, root: Path, base_ref: 
     ).returncode == 0
 
 
+# What scripts/yaml_activities.py writes for the exercises it learned to repair. The frozen form held
+# the words in a child that Astro made static (#14692). The button language could be missing (#14702).
+_UI_LANGUAGE = r"(?: isUkrainian=\{(?P<%s>true|false)\})?"
+_EXERCISE_RE = re.compile(
+    r"^<MarkTheWords client:only='react'" + _UI_LANGUAGE % "frozen_ui" + r">\n"
+    r"  <MarkTheWordsActivity(?P<words> instruction=\"(?P<instruction>[^\"\n]*)\" text=\"(?P<text>[^\"\n]*)\")"
+    r" correctWords=\{JSON\.parse\(`(?P<answers>[^`\n]*)`\)\} />\n</MarkTheWords>$"
+    r"|^<MarkTheWords client:only='react'" + _UI_LANGUAGE % "mark_ui" + r"(?P<mark> instruction=.*) />$"
+    r"|^<Unjumble client:only='react'(?P<order> .*?)" + _UI_LANGUAGE % "order_ui" + r" />$",
+    re.MULTILINE,
+)
+_FROZEN_IMPORT = "import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';\n"
+
+
+def _exercise_forms(mdx: str) -> tuple[str, list[tuple[str, dict[str, Any], dict[str, Any] | None]]]:
+    """Return a page source with these exercises in one form, and what each one looked like before:
+    its component, its button language as a prop and, if they were frozen, its words as props."""
+    forms: list[tuple[str, dict[str, Any], dict[str, Any] | None]] = []
+
+    def one_form(match: re.Match[str]) -> str:
+        name = "Unjumble" if match["order"] is not None else "MarkTheWords"
+        language = match["frozen_ui"] or match["mark_ui"] or match["order_ui"]
+        props, frozen_words = match["mark"] or match["order"], None
+        if match["words"] is not None:
+            props = f"{match['words']} answers={{JSON.parse(`{match['answers']}`)}}"
+            frozen_words = {key: html.unescape(match[key]) for key in ("instruction", "text")}
+            frozen_words["answers"] = json.loads(match["answers"])
+        forms.append((name, {"isUkrainian": language == "true"} if language else {}, frozen_words))
+        return f"<{name} client:only='react'{props} />"
+
+    return _EXERCISE_RE.sub(one_form, mdx.replace(_FROZEN_IMPORT, "")), forms
+
+
+def _beyond_repair(moved: list[str], *, root: Path, base_ref: str) -> str | None:
+    """Return why entries may not move together with the other changed files, or None.
+
+    The list is closed: the page files of the moved entries, the waiting list and the manifest of hashes.
+    So lesson text, activity sources, site code and this check itself equal the base.
+    """
+    changed = subprocess.run(
+        ["git", "diff", "--name-only", "--no-renames", "-z", base_ref, "--"],
+        cwd=root, capture_output=True, text=True, timeout=30, check=False,
+    )
+    if changed.returncode != 0:
+        return f"cannot compare with {base_ref}"
+    allowed = {(DOCS_CONTENT_DIR_REL / f"{page}.mdx").as_posix() for page in moved} | {
+        (RECORDS_DIR_REL / WAITING_FILENAME).as_posix(),
+        "curriculum/l2-uk-en/curriculum_manifest.sha256.json",
+    }
+    others = sorted(set(changed.stdout.split("\0")) - allowed - {""})
+    return f"the same change also touches {', '.join(others[:3])}" if others else None
+
+
+def _repair_refusal(page: str, baseline: str, *, root: Path, base_ref: str, dist: Path | None) -> str | None:
+    """Return why the fingerprint of a pre-check page may not move, or None for a proven repair.
+
+    ``_beyond_repair`` has shown that everything else equals the base. Proven means here: the page source
+    equals the base except for the form of a repaired exercise, so its words and answers are the same; the
+    built exercise has those same words; and the built page with the repair undone still has the old
+    fingerprint. Without ``dist`` the built page is left to the Frontend job, which also
+    compares the new entry with it.
+    """
+    mdx_rel = (DOCS_CONTENT_DIR_REL / f"{page}.mdx").as_posix()
+    base_mdx, err = _git_text_at_ref(root, base_ref, mdx_rel)
+    if base_mdx is None:
+        return err or f"{mdx_rel} is not on the base"
+    try:
+        base_source, forms = _exercise_forms(base_mdx)
+        if _exercise_forms((root / mdx_rel).read_text(encoding="utf-8"))[0] != base_source:
+            return f"{mdx_rel} changes more than the form of an exercise"
+        if dist is None:
+            return None
+        raw_html = built_html_path(page, dist).read_text(encoding="utf-8")
+    except (OSError, ValueError) as exc:
+        return f"cannot read the page ({exc})"
+
+    def before(island: Tag, props: dict[str, Any]) -> dict[str, Any]:
+        if not forms or f'"name":"{forms[0][0]}"' not in str(island.get("opts") or ""):
+            return props
+        name, language, frozen_words = forms.pop(0)
+        words = {k: v for k, v in props.items() if k != "isUkrainian" or not isinstance(v, bool)}
+        if frozen_words is not None:
+            if words != frozen_words:
+                return props
+            words = {}
+        return language | words if name == "MarkTheWords" else words | language
+
+    lines, _ = _extract_html_main_fast(raw_html, before)
+    if forms or _fingerprint_payload(page, lines) != baseline:
+        return "the built page changes more than the form of an exercise"
+    return None
+
+
 def _proof_body(text: str) -> tuple[str, set[str]]:
     body = LESSON_HEADER_LINE_RE.sub("", text).strip() or text
     return _clean_space(body), {_clean_space(line) for line in body.splitlines() if line.strip()}
@@ -4263,10 +4364,19 @@ def check_all(
                     faults.append(
                         f"before-check.json: cannot add {page} (list of pre-check public pages may only shrink)"
                     )
-                for page in sorted(set(waiting) & set(base_waiting)):
-                    if waiting[page] != base_waiting[page]:
+                moved = [page for page in sorted(set(waiting) & set(base_waiting)) if waiting[page] != base_waiting[page]]
+                beyond_repair = _beyond_repair(moved, root=root, base_ref=base_ref) if moved else None
+                for page in moved:
+                    refusal = beyond_repair or _repair_refusal(
+                        page,
+                        base_waiting[page],
+                        root=root,
+                        base_ref=base_ref,
+                        dist=None if no_dist else dist or root / "site/dist",
+                    )
+                    if refusal is not None:
                         faults.append(
-                            f"before-check.json: cannot change baseline fingerprint of {page}; "
+                            f"before-check.json: cannot change baseline fingerprint of {page} ({refusal}); "
                             "run teacher_read.py and record a new teacher reading instead"
                         )
 
