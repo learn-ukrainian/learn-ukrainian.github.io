@@ -1858,27 +1858,27 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/sviy-and-sebe/activities.yaml",
-      "sha256": "606a93b36f95bb49040569a7a7889232b7ffea709e07dc0868e1311bc500baef"
+      "sha256": "12164905edee61c44c7c2b5a24f32d47981fdcba97d0fe531156acdfbf6b3161"
     },
     {
       "path": "curriculum/l2-uk-en/a2/sviy-and-sebe/module.md",
-      "sha256": "30032666282eb34d434ab7fdf60c5bc7adb94b4bd0fb3aa2cc60a95a324bdfe8"
+      "sha256": "c7e07ecddb4bc980b7c8fe4a9747c9299a3ab304862f5167744c995ad85aadf8"
     },
     {
       "path": "curriculum/l2-uk-en/a2/sviy-and-sebe/resources.yaml",
-      "sha256": "827c47548b87da2adc2ebe84fb2a689331b307e752144358ac6ce89ac301c38d"
+      "sha256": "3c7ee59b151543b5b8a5f0b8d225ca255c4c003e814de6370454c0fb00f2493c"
     },
     {
       "path": "curriculum/l2-uk-en/a2/sviy-and-sebe/vocabulary.yaml",
-      "sha256": "ac33f318bcf6bf0ff3b6fefcf8e83423f631ab48e298cae54920138481d39ec7"
+      "sha256": "5a72100ba7df9b3bccc51fc40217029334ac91eb42f93c74f66582bc24335abe"
     },
     {
       "path": "curriculum/l2-uk-en/a2/synonyms-antonyms-style/activities.yaml",
-      "sha256": "3bea8b26074c9f72f4c6679f6ceb9e3e2d7a245f18cfedc01e186ca816b5701a"
+      "sha256": "9174c71bb60561823835eb545c0b6c2aa66e8b9cdbed2cb6150933d98eb38278"
     },
     {
       "path": "curriculum/l2-uk-en/a2/synonyms-antonyms-style/module.md",
-      "sha256": "b29d5805b9f2faa1253ab7d0c129053cae9ca8fbd61df0188b43cb43d3640524"
+      "sha256": "60dfac9ecfa8dd9cd80056770775163e7c10de5f98caf46a78c462b6529b4f2d"
     },
     {
       "path": "curriculum/l2-uk-en/a2/synonyms-antonyms-style/resources.yaml",
@@ -1886,7 +1886,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/synonyms-antonyms-style/vocabulary.yaml",
-      "sha256": "1acfe003efd3d1f6512a8f4f6bbd2a9120db50095a183ffbe7a467e9761ae180"
+      "sha256": "7d297e5877efbfdc1ecdb3f3b7c4ce60bbd0f670159377711ce02fc35d2b6973"
     },
     {
       "path": "curriculum/l2-uk-en/a2/synthetic-future/activities.yaml",
@@ -1906,19 +1906,19 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/telling-stories-and-travel/activities.yaml",
-      "sha256": "2847723f1786cd66d9890de1b9734ffe0dc35b49f69a4d94b0bb8a4b8b6491bb"
+      "sha256": "f35bacd3fca0e86f818f7128f48fdbb4c5d145fbe50481dc614f6317128d049e"
     },
     {
       "path": "curriculum/l2-uk-en/a2/telling-stories-and-travel/module.md",
-      "sha256": "024cd007e8cc39a7ba93f46872a62dd0ace21b6bbd91d9b53844258e9ce9bdd4"
+      "sha256": "d1e63f9a624c101836cbfa288dfcd7f218ff95ff6f4968524bc9bb7295763d7b"
     },
     {
       "path": "curriculum/l2-uk-en/a2/telling-stories-and-travel/resources.yaml",
-      "sha256": "ae654686d1dacc3bdbfc4f4d274cd82dc08a56256f4804e063b3e11b41c2c864"
+      "sha256": "7ed2103c0c9e5105957163845de7d0b254436a4c3561aee5e3fb0b5db144c03b"
     },
     {
       "path": "curriculum/l2-uk-en/a2/telling-stories-and-travel/vocabulary.yaml",
-      "sha256": "52ccb76a68557489be5a7a615b35d60480e72b697d51e44c6d5de24105f579ff"
+      "sha256": "1b4897d39c15ee814ee464ce4b72dde198e4dd6cfeab4b6a203b3e482e64860a"
     },
     {
       "path": "curriculum/l2-uk-en/a2/vocative-expanded/activities.yaml",
@@ -13546,11 +13546,11 @@
     },
     {
       "path": "site/src/content/docs/a2/sviy-and-sebe.mdx",
-      "sha256": "65b451ffdc4712530f2dcf1d89a5a0d9c9ace1ec3bdc77e33d2894095cb7cfb6"
+      "sha256": "e2d5de518e8fe51563e1e4482e5784044568e88b242536bc716d1f9f0bcdf82a"
     },
     {
       "path": "site/src/content/docs/a2/synonyms-antonyms-style.mdx",
-      "sha256": "f1901dbd8a930520b7d83917a8a1e965b2262d5b0c350de16de4318e6397f99d"
+      "sha256": "e8e8a3428646ced5840cee93a611703181cf74fe1c56db63f20f7fe3e5e038e7"
     },
     {
       "path": "site/src/content/docs/a2/synthetic-future.mdx",
@@ -13558,7 +13558,7 @@
     },
     {
       "path": "site/src/content/docs/a2/telling-stories-and-travel.mdx",
-      "sha256": "7e67d157ba4808d28cfc3adf05be238151f550695f865ae67c8bc48ebebdf39d"
+      "sha256": "21bb4b43562d39f173230bd592d87becd583cb817d690478af3b91c6b182ad7e"
     },
     {
       "path": "site/src/content/docs/a2/vocative-expanded.mdx",

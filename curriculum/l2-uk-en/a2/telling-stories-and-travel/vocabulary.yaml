@@ -43,7 +43,7 @@
   pos: verb
   example: "Ми зупинимося в готелі."
 - word: доїхати
-  translation: to arrive by vehicle
+  translation: to reach a destination by vehicle
   pos: verb
   example: "Ми доїхали за десять годин."
 - word: вирушити
@@ -54,21 +54,34 @@
   translation: route, itinerary
   pos: noun
   example: "Маршрут проходить через Тернопіль."
-- word: поїхати / їздити
-  translation: to go once / to go and return regularly
-  pos: motion contrast
-  example: "Я поїхав до Києва, але часто їжджу до Львова."
+- word: поїхати
+  translation: to set off by vehicle
+  pos: verb
+  example: "Ми поїхали до Києва автобусом."
+- word: їздити
+  translation: to travel by vehicle (regularly or there and back)
+  pos: verb
+  example: "У суботу ми їздили до Львова."
+- word: летіти
+  translation: to fly in one direction
+  pos: verb
+  example: "Ми летимо до Рима."
+- word: літати
+  translation: to fly repeatedly or in different directions
+  pos: verb
+  example: "Ми часто літаємо до Рима."
+
 - word: ходити по місту
   translation: to walk around the city
   pos: phrase
   example: "Ми ходили по місту дві години."
 - word: потягом
   translation: by train
-  pos: instrument
+  pos: noun (instrumental)
   example: "Ми поїхали потягом."
 - word: автобусом
   translation: by bus
-  pos: instrument
+  pos: noun (instrumental)
   example: "Вони поїдуть автобусом."
 - word: готель
   translation: hotel
@@ -103,9 +116,9 @@
   pos: noun
   example: "Мої враження дуже добрі."
 - word: сподобатися
-  translation: to like, to enjoy
+  translation: to appeal to someone (person in the dative)
   pos: verb
-  example: "Мені дуже сподобалося."
+  example: "Мені сподобалася подорож."
 - word: спочатку
   translation: at first
   pos: adverb
@@ -127,6 +140,6 @@
   pos: phrase
   example: "Тим часом ми чекали на пероні."
 - word: нарешті
-  translation: finally
+  translation: at last, finally
   pos: adverb
   example: "Нарешті ми знайшли квиток."
