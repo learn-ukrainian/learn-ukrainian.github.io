@@ -1,6 +1,7 @@
 import { State } from 'ts-fsrs';
 import { beforeEach, describe, expect, test } from 'vitest';
 import {
+  MAX_RAW_REVIEW_LOG_ENTRIES,
   PRACTICE_MODE_DECK_VERSION,
   cardKey,
   loadState,
@@ -151,6 +152,25 @@ describe('backfillReviewEventsFromSrsReviews', () => {
     const log = await ensureReviewEventLogReady();
     expect(log.events.map((item) => item.lemmaId).sort()).toEqual(['alpha', 'beta', 'gamma']);
     expect(log.events).toContainEqual(original.events[0]);
+    expect(await driver.getRaw()).toEqual(log);
+  });
+
+  test('an early rating cannot compact unlogged reviews out of a queued backfill', async () => {
+    const state = loadState(localStorage, NOW);
+    for (let index = 0; index < MAX_RAW_REVIEW_LOG_ENTRIES; index++) {
+      state.reviews.push(reviewEntry(index));
+    }
+    expect(saveState(state, localStorage, NOW.getTime()).ok).toBe(true);
+
+    const driver = createMemoryReviewEventIdbDriver();
+    setReviewEventIdbDriverForTests(driver);
+    const loaded = loadState(localStorage, NOW);
+    rateCard('beta', 'flashcards', 'good', NOW.getTime() + MAX_RAW_REVIEW_LOG_ENTRIES * 60_000);
+    expect(loaded.reviews[0].review).toBe(state.reviews[1].review);
+
+    const log = await ensureReviewEventLogReady();
+    expect(log.events).toHaveLength(MAX_RAW_REVIEW_LOG_ENTRIES + 1);
+    expect(log.events.some((item) => item.reviewedAt === NOW.getTime())).toBe(true);
     expect(await driver.getRaw()).toEqual(log);
   });
 

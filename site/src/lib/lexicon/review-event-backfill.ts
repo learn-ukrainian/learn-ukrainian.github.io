@@ -123,8 +123,10 @@ export function backfillReviewEventsFromSrsReviews(
   options: BackfillFromSrsOptions,
   aggregates: Record<string, ReviewLogAggregate> = {},
 ): BackfillFromSrsResult {
+  // An early rating can compact the live SRS array before IndexedDB opens.
+  const snapshot = [...reviews];
   const result = backfillReviewEventLog(storage, (events) =>
-    missingReviewEvents(reviews, storage, options, events),
+    missingReviewEvents(snapshot, storage, options, events),
   );
   const skippedAggregateOnly = Object.values(aggregates).reduce(
     (total, aggregate) =>
