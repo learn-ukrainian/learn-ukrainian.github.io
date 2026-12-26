@@ -106,8 +106,8 @@ def test_mcp_server_identity_default_uses_state_identity_without_hashing_sources
 
         def read(self, size=-1):
             nonlocal header_bytes_read
-            assert size >= 0 and size <= 20 and header_bytes_read + size <= 40, (
-                "sources.db body read exceeded the resolver and identity headers"
+            assert size >= 0 and size <= 20 and header_bytes_read + size <= 20, (
+                "sources.db body read exceeded the identity header"
             )
             result = self._stream.read(size)
             header_bytes_read += len(result)
@@ -130,7 +130,7 @@ def test_mcp_server_identity_default_uses_state_identity_without_hashing_sources
     ):
         result = _run(server_module.handle_mcp_server_identity({}))
     assert sources_db not in [call.args[0] for call in cached_hash.call_args_list]
-    assert header_bytes_read == 40
+    assert header_bytes_read == 20
     payload = json.loads(result[0].text)
     assert "sources_db_sha256" not in payload
     assert payload["sources_db_meta_identity"]["scheme"] == "file-meta-v1"
