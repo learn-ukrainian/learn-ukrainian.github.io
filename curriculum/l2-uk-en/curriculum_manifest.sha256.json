@@ -1474,19 +1474,19 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/instrumental-adjectives-pronouns/activities.yaml",
-      "sha256": "82955932384304f941b2d75e65d555e99c050025bef156513acc1be78b614666"
+      "sha256": "b0728124cc7e3fb255bbe9b73c561233f7c66e91600ff579d83ba30e2674ef16"
     },
     {
       "path": "curriculum/l2-uk-en/a2/instrumental-adjectives-pronouns/module.md",
-      "sha256": "1ce2f8af69ca70e2fa7f626da708f32a14c40c2aa8bb7700618d5e9ef1d555fd"
+      "sha256": "4fc961ad603b113a7fde54461fe5d8efd039ec0782429e2d29372d084882a04f"
     },
     {
       "path": "curriculum/l2-uk-en/a2/instrumental-adjectives-pronouns/resources.yaml",
-      "sha256": "cc8e9b2dbcc6ed8ee576cc944489324957f31a1a66c3d43270d2db1cbf11407a"
+      "sha256": "3471c97cbe05b8b4107890a466a0eb568962a601f09ab94521b43474f507e1c3"
     },
     {
       "path": "curriculum/l2-uk-en/a2/instrumental-adjectives-pronouns/vocabulary.yaml",
-      "sha256": "b3bf504df6500d8e2a75289a130dc54d64527f8ebb283ad540ac6742e7270d8e"
+      "sha256": "134b46cbd855c40215b22dc97462e631e13200781e25123cab4c1ebcd274e322"
     },
     {
       "path": "curriculum/l2-uk-en/a2/instrumental-means/activities.yaml",
@@ -1618,19 +1618,19 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/metalanguage-syntax-cases/activities.yaml",
-      "sha256": "7347da5134ea2f494121429be7404c695f240773f1e793b3cd91628e8650c915"
+      "sha256": "46ae5f76485253166cddb1745e40e7e06156f903f44ae4b6885ce54a92269cde"
     },
     {
       "path": "curriculum/l2-uk-en/a2/metalanguage-syntax-cases/module.md",
-      "sha256": "07398b1f609c3775467a3959067732e5b883870e456c8f674cc5260afe58333f"
+      "sha256": "a80bd5571ba7e9dfa4531470525dda4a90987509f11f053eb2cb63e6e6f5f632"
     },
     {
       "path": "curriculum/l2-uk-en/a2/metalanguage-syntax-cases/resources.yaml",
-      "sha256": "b7b90ef6e74cda1ce0ae67a47b31218ae87d83b650701e65e6cb999a0bdabca0"
+      "sha256": "1b2881cd6e2d30c2880ebc8f155759ba8c371f7936272f90ea39470e7353642a"
     },
     {
       "path": "curriculum/l2-uk-en/a2/metalanguage-syntax-cases/vocabulary.yaml",
-      "sha256": "3ca600c2d78f1d0873ecbf71b31c4a6eb7872397d876aec754cc4054e53a65c1"
+      "sha256": "e69d62d892d340eea6580996211209c88b3f95e42b09d86ca07720062a024171"
     },
     {
       "path": "curriculum/l2-uk-en/a2/metalanguage-verbs-and-time/activities.yaml",
@@ -1650,19 +1650,19 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/metalanguage-words-and-cases/activities.yaml",
-      "sha256": "25d94f22fe118b918b5818f452848a15b90996c0e1a0bc6629af2ec6e558c92f"
+      "sha256": "0f29374c1babf5232cfeecd1d4324ab441f9f6c46373a0bdfb0a6331f270ab48"
     },
     {
       "path": "curriculum/l2-uk-en/a2/metalanguage-words-and-cases/module.md",
-      "sha256": "d3767646fe16f7410fb754d60955dc3ae4f5967cd772281136649a6c224ffa01"
+      "sha256": "e7b99644ed567246d6b3b7b5a72a46dac98938e1a6bc5c9952b6961e17cba261"
     },
     {
       "path": "curriculum/l2-uk-en/a2/metalanguage-words-and-cases/resources.yaml",
-      "sha256": "bcf4312bc46fd9b9000eddf853275dea50f6260e1fde97c6814a2ed96778901f"
+      "sha256": "3e16059ccc01772b8aa49911db48613743aea516a56a8e35a4dc56e80f007d21"
     },
     {
       "path": "curriculum/l2-uk-en/a2/metalanguage-words-and-cases/vocabulary.yaml",
-      "sha256": "b0e92f57f3fcc9ff1fb99db345639fd4f176896ee870861ab60709fab6b0559d"
+      "sha256": "412da3fe266baa856de3d5afba4ef3420d9287715dfcc243cb268431e519ca02"
     },
     {
       "path": "curriculum/l2-uk-en/a2/motion-verbs/activities.yaml",
@@ -13450,7 +13450,7 @@
     },
     {
       "path": "site/src/content/docs/a2/instrumental-adjectives-pronouns.mdx",
-      "sha256": "9f506c906a2ba715e76819ba8912131d9d8c5e4fe20ccc87c858018c78b4729f"
+      "sha256": "387a45874a40e06a8db2706ac0894012bbac6ac091b5cebbadb1ec88b1e7a64a"
     },
     {
       "path": "site/src/content/docs/a2/instrumental-means.mdx",
@@ -13486,7 +13486,7 @@
     },
     {
       "path": "site/src/content/docs/a2/metalanguage-syntax-cases.mdx",
-      "sha256": "873cf8eaeb5627c511090d0e5f658149c584c54f7dc8128569826ebc1e8858c7"
+      "sha256": "663903fe4dabcca1a513382c5fa06ce0ded35a669967f3de4ccc4444b0d607e8"
     },
     {
       "path": "site/src/content/docs/a2/metalanguage-verbs-and-time.mdx",
@@ -13494,7 +13494,7 @@
     },
     {
       "path": "site/src/content/docs/a2/metalanguage-words-and-cases.mdx",
-      "sha256": "4255d59b226e86d732537d101260271a96d319bdb836bcf646cb6dc9effcbc00"
+      "sha256": "c6c00950b04bd8be2b023701a8277de38f7b3735a99af9f196086588808218ef"
     },
     {
       "path": "site/src/content/docs/a2/motion-verbs.mdx",
