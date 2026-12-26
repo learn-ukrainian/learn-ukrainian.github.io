@@ -487,6 +487,115 @@ def test_publish_without_applicable_owner_must_follow_review(tmp_path: Path, num
     assert any("'publish'" in f and "'final_read'" in f for f in faults)
 
 
+PROOFS_OF_A_TEXT = (
+    "sound", "teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread", "final_read", "owner_read",
+)
+
+
+def _reversed_lesson(root: Path) -> tuple[Path, Path, Path]:
+    """Lesson 1 on ``main``, all proofs for its text, each step proved before the one that it needs."""
+    dist = _real_a1_lesson(root)
+    receipt = root / "plans/a1-course/lessons/lesson-01/receipt.json"
+    sound = json.loads(receipt.read_text())["sound"]
+    sound["/audio/a1/lesson-01/pryvit.mp3"]["sha256"] = tr.sha256_file(dist / "audio/a1/lesson-01/pryvit.mp3")
+    hours = {step: f"2026-12-25T{20 - i:02d}:00:00Z" for i, step in enumerate(PROOFS_OF_A_TEXT)}
+    _write_a1_receipt(root, sound=sound, recorded_at=hours["sound"])
+    path = _settle_lesson(root, 1, 11)
+    record = json.loads(path.read_text())
+    record["step_timestamps"] |= {step: hours[step] for step in PROOFS_OF_A_TEXT[1:-1]} | {"publish": "2026-12-25T21:00:00Z"}
+    record["recorded_at"] = hours["teacher_read"]
+    path.write_text(json.dumps(record))
+    tr.record_owner_read(
+        record["page"], approved_by="owner", recorded_at=hours["owner_read"], source=VALID_OWNER_COMMENT_URL, root=root,
+    )
+    _git(root, "add", ".")
+    _git(root, "commit", "-m", "proved")
+    return dist, path, receipt
+
+
+def test_proofs_of_the_same_text_count_in_any_order(tmp_path: Path) -> None:
+    """A repeated check of an unchanged text makes every other proof of that text void."""
+    dist, _, _ = _reversed_lesson(tmp_path)
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
+
+
+@pytest.mark.parametrize("step", PROOFS_OF_A_TEXT[1:-1])
+def test_page_cannot_be_published_before_a_proof_of_its_text(tmp_path: Path, step: str) -> None:
+    """Without an order among the proofs, a page is published first and one of its proofs follows."""
+    dist, path, _ = _reversed_lesson(tmp_path)
+    record = json.loads(path.read_text())
+    record["step_timestamps"][step] = "2026-12-25T22:00:00Z"
+    if step == "teacher_read":
+        record["recorded_at"] = "2026-12-25T22:00:00Z"
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert len(faults) == 1 and f"'publish' (2026-12-25T21:00:00Z) was done before earlier needed step '{step}'" in faults[0]
+
+
+@pytest.mark.parametrize("step", ["teacher_reread", "final_read", "owner_read"])
+def test_proof_from_before_the_repair_of_the_text_does_not_count(tmp_path: Path, step: str) -> None:
+    """A reading or approval from before a repair passes as one of the repaired text."""
+    dist, path, receipt = _reversed_lesson(tmp_path)
+    record = json.loads(path.read_text())
+    old = tr._fingerprint_payload(record["page"], ["Old sentence."])
+    point = {"place": "title", "issue": "typo", "quote": "Old sentence."}
+    record.update(before_fingerprint=old, must_count=1, must=[
+        {"place": "title", "issue": "typo", "status": "repaired", "proof": "Changed the title in lesson.ts:4"},
+    ], response=_answer(tmp_path, record["page"], [point], fingerprint=old) + "\n" + _answer(tmp_path, record["page"]))
+    record["response_sha256"] = tr.sha256_bytes(record["response"].encode())
+    hours = {"teacher_read": 10, "ukrainian_check": 11, "teacher_repairs": 12, "teacher_reread": 16, "final_read": 15}
+    times = {s: f"2026-12-25T{hour:02d}:00:00Z" for s, hour in hours.items()}
+    record["step_timestamps"] |= times
+    record["recorded_at"] = times["teacher_read"]
+    _write_a1_receipt(tmp_path, sound=json.loads(receipt.read_text())["sound"], recorded_at="2026-12-25T09:00:00Z")
+
+    def faults() -> list[str]:
+        path.write_text(json.dumps(record))
+        return tr.check_all(root=tmp_path, dist=dist, base_ref="main")[0]
+
+    def approve(at: str) -> None:
+        tr.record_owner_read(
+            record["page"], approved_by="owner", recorded_at=at, source=VALID_OWNER_COMMENT_URL, root=tmp_path,
+        )
+
+    approve("2026-12-25T14:00:00Z")
+    assert faults() == []  # the new text was approved, read again and reviewed in another order, all after the repair
+    early = "2026-12-25T11:30:00Z"
+    if step == "owner_read":
+        approve(early)
+    else:
+        record["step_timestamps"][step] = early
+    assert [f for f in faults() if f"step '{step}'" in f and "before earlier needed step 'teacher_repairs'" in f]
+
+
+def test_approval_of_an_older_text_does_not_count(tmp_path: Path) -> None:
+    """Without an order, the approval of an earlier text passes as that of the current one."""
+    dist, _, _ = _reversed_lesson(tmp_path)
+    owner = tr.owner_read_path("a1/lesson-01", tmp_path)
+    data = json.loads(owner.read_text())
+    data["fingerprint"] = tr._fingerprint_payload("a1/lesson-01", ["Old sentence."])
+    owner.write_text(json.dumps(data))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert any("learner text changed since owner_read" in f for f in faults)
+    assert any("step 'owner_read'" in f and "before earlier needed step 'final_read'" in f for f in faults)
+
+
+def test_replaced_recording_makes_earlier_proofs_of_the_text_void(tmp_path: Path) -> None:
+    """A swapped sound file keeps the text fingerprint, so old readings pass for a page that sounds different."""
+    dist, path, receipt = _reversed_lesson(tmp_path)
+    audio = dist / "audio/a1/lesson-01/pryvit.mp3"
+    audio.write_bytes(b"replacement word")
+    sound = json.loads(receipt.read_text())["sound"]
+    sound["/audio/a1/lesson-01/pryvit.mp3"]["sha256"] = tr.sha256_file(audio)
+    _write_a1_receipt(tmp_path, sound=sound, recorded_at="2026-12-25T20:30:00Z")
+    new_sound = tr.sound_section_sha256(json.loads(receipt.read_text()))
+    for file in (path, tr.owner_read_path("a1/lesson-01", tmp_path)):
+        file.write_text(json.dumps(json.loads(file.read_text()) | {"sound_sha256": new_sound}))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert {f.split("'")[1] for f in faults if "earlier needed step 'sound'" in f} == set(PROOFS_OF_A_TEXT[1:])
+
+
 @pytest.mark.parametrize("waiting", [False, True])
 def test_changed_sound_cannot_keep_old_time_or_baseline_exemption(tmp_path: Path, waiting: bool) -> None:
     dist = _real_a1_lesson(tmp_path)
@@ -1536,16 +1645,16 @@ def test_step_ordering_refuses_step_done_before_earlier_needed_step(tmp_path: Pa
         tmp_path,
         "a1",
         steps=[
-            {"id": "sound", "title": "Sound", "required_for_publish": True, "needs": [], "proof": {"kind": "a1_sound"}},
-            {"id": "teacher_read", "title": "Teacher", "required_for_publish": True, "needs": ["sound"], "proof": {"kind": "teacher_read"}},
+            {"id": "auto_checks", "title": "Checks", "required_for_publish": True, "needs": [], "proof": {"kind": "a1_receipt"}},
+            {"id": "teacher_read", "title": "Teacher", "required_for_publish": True, "needs": ["auto_checks"], "proof": {"kind": "teacher_read"}},
             {"id": "owner_read", "title": "Owner", "required_for_publish": True, "needs": ["teacher_read"], "proof": {"kind": "owner_read"}},
         ],
     )
     dist = tmp_path / "site/dist"
     _write_a1_lesson(tmp_path, dist, number=1)
-    # Sound happened at 12:00, but teacher_read claims 11:00 (before sound!) and owner_read claims 10:00 (before teacher_read!).
-    _write_a1_receipt(tmp_path, number=1, recorded_at="2026-12-25T12:00:00Z")
-    tr.record_reading(
+    # The checks passed at 12:00, but teacher_read claims 11:00. The order of two proofs of one text is free, see below.
+    _write_a1_receipt(tmp_path, number=1, recorded_at="2026-12-25T10:00:00Z")
+    path, _ = tr.record_reading(
         "a1/lesson-01",
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
@@ -1555,23 +1664,10 @@ def test_step_ordering_refuses_step_done_before_earlier_needed_step(tmp_path: Pa
         must=[],
         response=_answer(tmp_path, 'a1/lesson-01'), verdicts=VALID_VERDICTS,
         **VALID_ROLES,
+        step_timestamps={"auto_checks": "2026-12-25T12:00:00Z"},
         root=tmp_path,
         dist=dist,
     )
-    tr.record_owner_read(
-        "a1/lesson-01",
-        approved_by="site-owner",
-        recorded_at="2026-12-25T10:00:00Z",
-        source=VALID_OWNER_COMMENT_URL,
-        root=tmp_path,
-        dist=dist,
-    )
-    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
-    assert any("step 'teacher_read'" in f and "before earlier needed step 'sound'" in f for f in faults)
-    assert any("step 'owner_read'" in f and "before earlier needed step 'teacher_read'" in f for f in faults)
-
-    # In-order timestamps (10:00 -> 11:00 -> 12:00) pass cleanly.
-    _write_a1_receipt(tmp_path, number=1, recorded_at="2026-12-25T10:00:00Z")
     tr.record_owner_read(
         "a1/lesson-01",
         approved_by="site-owner",
@@ -1580,6 +1676,13 @@ def test_step_ordering_refuses_step_done_before_earlier_needed_step(tmp_path: Pa
         root=tmp_path,
         dist=dist,
     )
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("step 'teacher_read'" in f and "before earlier needed step 'auto_checks'" in f for f in faults)
+
+    # In-order timestamps (10:00 -> 11:00 -> 12:00) pass cleanly.
+    record = json.loads(path.read_text())
+    record["step_timestamps"]["auto_checks"] = "2026-12-25T10:00:00Z"
+    path.write_text(json.dumps(record))
     assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
 
 
@@ -3931,7 +4034,7 @@ def test_invalid_evidence_cannot_be_hidden_by_a_current_last_answer(tmp_path: Pa
     elif case == "N-06":
         data["verdicts"]["final_read"] = data["verdicts"]["ukrainian_check"]
     else:
-        data["step_timestamps"]["final_read"] = data["step_timestamps"]["teacher_reread"]
+        data["step_timestamps"]["final_read"] = data["step_timestamps"]["auto_checks"]
     if case.startswith("N-02") or case == "N-11":
         data["response"] = json.dumps(answer) + "\n" + data["response"]
         data["response_sha256"] = tr.sha256_bytes(data["response"].encode())
