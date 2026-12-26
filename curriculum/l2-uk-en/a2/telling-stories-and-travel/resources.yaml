@@ -2,19 +2,19 @@
   role: article
   source_ref: "docs/resources/external_resources.yaml: a2-telling-stories-and-travel"
   url: "https://opentext.ku.edu/dobraforma/chapter/24-1/"
-  notes: "Past-tense review for learners preparing travel stories."
+  notes: "Повторіть форми минулого часу."
 - title: "ULP 1-26: Talking about traveling"
   role: podcast
   source_ref: "docs/resources/podcasts/ulp_mapping.yaml: ULP 1-26"
   url: "https://www.ukrainianlessons.com/episode26/"
-  notes: "Catalogued A1/A2 listening review for travel in the past tense."
+  notes: "Послухайте розмову про минулу подорож."
 - title: "ULP 1-27: Traveling in Ukraine in winter"
   role: podcast
   source_ref: "docs/resources/podcasts/ulp_mapping.yaml: ULP 1-27"
   url: "https://www.ukrainianlessons.com/episode27/"
-  notes: "Travel narrative listening with more past-tense practice."
+  notes: "Послухайте розповідь про зимову подорож Україною."
 - title: "ULP 3-99: Travel plan"
   role: podcast
   source_ref: "docs/resources/podcasts/ulp_mapping.yaml: ULP 3-99"
   url: "https://www.ukrainianlessons.com/episode99/"
-  notes: "Catalogued listening context for planning a trip."
+  notes: "Послухайте, як планують поїздку."

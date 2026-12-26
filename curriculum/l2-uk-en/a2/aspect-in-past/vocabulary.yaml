@@ -1,19 +1,19 @@
 - word: минулий час
   translation: past tense
-  pos: noun
-  example: "У минулому часі дієслово узгоджується з родом і числом."
+  pos: phrase
+  example: "У минулому часі кажемо «він читав», «вона читала», «дитя читало», «вони читали»."
 - word: недоконаний вид
   translation: imperfective aspect
-  pos: noun
+  pos: phrase
   example: "Недоконаний вид показує процес або звичку."
 - word: доконаний вид
   translation: perfective aspect
-  pos: noun
+  pos: phrase
   example: "Доконаний вид показує завершений результат."
 - word: процес
   translation: process
   pos: noun
-  example: "Слово довго часто показує процес."
+  example: "У реченні «Я довго читав» дієслово показує процес."
 - word: результат
   translation: result
   pos: noun
@@ -21,11 +21,11 @@
 - word: фон
   translation: background
   pos: noun
-  example: "Фонова дія стоїть у недоконаному виді."
+  example: "У цій історії дощ створює фон для інших подій."
 - word: подія
   translation: event
   pos: noun
-  example: "Раптом сталася нова подія."
+  example: "Це була важлива подія для нашої родини."
 - word: звичка
   translation: habit
   pos: noun
@@ -33,7 +33,7 @@
 - word: повторення
   translation: repetition
   pos: noun
-  example: "Часто показує повторення."
+  example: "Слово «часто» показує повторення."
 - word: завершений
   translation: completed
   pos: adjective
@@ -67,7 +67,7 @@
   pos: verb pair
   example: "Вона писала лист і нарешті написала його."
 - word: готувати / приготувати
-  translation: to cook, to prepare
+  translation: to cook, to prepare food
   pos: verb pair
   example: "Ми готували борщ і приготували його до вечері."
 - word: робити / зробити
@@ -78,18 +78,18 @@
   translation: to call
   pos: verb pair
   example: "Коли я вечеряв, мені подзвонила мама."
-- word: шукати / знайти
-  translation: to look for, to find
+- word: вчити / вивчити
+  translation: to study, to learn
   pos: verb pair
-  example: "Ми довго шукали ключі і нарешті знайшли їх."
+  example: "Я вчив слова й нарешті вивчив їх усі."
 - word: купувати / купити
   translation: to buy
   pos: verb pair
-  example: "Вони купували квитки онлайн і купили два місця."
-- word: відкривати / відкрити
-  translation: to open
+  example: "Раніше вони купували квитки в касі, а сьогодні купили їх онлайн."
+- word: відчиняти / відчинити
+  translation: to open a door or window
   pos: verb pair
-  example: "Він відкривав двері обережно і нарешті відкрив їх."
+  example: "Він тихо відчинив двері."
 - word: закінчувати / закінчити
   translation: to finish
   pos: verb pair
@@ -98,3 +98,15 @@
   translation: to listen
   pos: verb pair
   example: "Ми слухали дощ, а потім послухали короткий подкаст."
+- word: шукати
+  translation: to look for
+  pos: verb
+  example: "Ми довго шукали ключі й нарешті знайшли їх."
+- word: знаходити / знайти
+  translation: to find
+  pos: verb pair
+  example: "Я часто знаходив ключі в кишені, а сьогодні знайшов їх на столі."
+- word: відкривати / відкрити
+  translation: to open (e.g. a file, laptop or account)
+  pos: verb pair
+  example: "Я відкрив файл із презентацією."

@@ -195,35 +195,45 @@ def test_help_documents_scratch_lifetime_and_overrides(capsys):
         textbook.main(["--help"])
     assert exc.value.code == 0
     help_text = capsys.readouterr().out
-    for text in ("--candidates-out", "--plan-out", "TMPDIR", "caller owns cleanup", "--apply --write", "Exit codes:"):
+    for text in (
+        "--db DB",
+        "resolved sources store",
+        "./textbooks.db",
+        "--candidates-out",
+        "--plan-out",
+        "TMPDIR",
+        "caller owns cleanup",
+        "--apply --write",
+        "Exit codes:",
+    ):
         assert text in help_text
-    assert "Textbook database (default data/sources.db; example" in help_text
-    assert "./textbooks.db)" in help_text
 
 
-def test_db_argument_preserves_frozen_store_path_fingerprint():
+def test_db_argument_uses_resolved_store_without_store_path_findings():
+    """Fail if curated_textbook_jsonl_repromote reintroduces a hardcoded store_path finding."""
     source = Path(textbook.__file__).read_text(encoding="utf-8")
     findings = classify_store_source(source, "scripts/lexicon/curated_textbook_jsonl_repromote.py")
-    # Independently frozen before #9702: adding CLI help must not change access.
-    assert [(finding.kind, finding.scope, finding.fingerprint, finding.occurrence) for finding in findings] == [
-        ("store_path", "main", "71aa39ff10ce219804b8bbb3342ca0dc431982c2c71b81faceb657ff4c8d17aa", 0)
-    ]
+    assert findings == []
 
 
 @pytest.mark.parametrize("explicit", [False, True], ids=["default-db", "explicit-db"])
 def test_db_argument_keeps_default_and_explicit_paths(tmp_path, monkeypatch, explicit):
+    """Fail if --db ignores explicit paths or fails to use resolve_store for default sources.db."""
     seen = []
     monkeypatch.setattr(textbook, "iter_db_texts", lambda path: seen.append(path) or [])
     monkeypatch.setattr(textbook, "mine_headwords", lambda texts, **kwargs: [])
+    resolved_db = tmp_path / "resolved_sources.db"
+    resolved_db.write_bytes(b"")
+    monkeypatch.setenv("LU_SOURCES_DB", str(resolved_db))
     db_path = tmp_path / "textbooks.db"
+    db_path.write_bytes(b"")
     argv = ["--from-db", "--db", str(db_path)] if explicit else ["--from-db"]
     assert textbook.main(argv) == 0
     assert len(seen) == 1
     if explicit:
         assert seen[0] == db_path
     else:
-        assert seen[0].parent == textbook.PROJECT_ROOT / "data"
-        assert seen[0].name == "sources.db"
+        assert seen[0] == resolved_db
 
 
 def test_write_without_apply_does_not_create_scratch_or_publish(tmp_path, monkeypatch, pipeline):

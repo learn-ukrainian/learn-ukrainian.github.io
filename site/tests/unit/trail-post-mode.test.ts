@@ -73,6 +73,13 @@ describe('LU_TRAIL_POST build-mode switch (TP-00)', () => {
     }
   });
 
+  test('rejects simultaneous previews before certified cards can conflict with noindex and the missing sitemap', () => {
+    expect(() => resolveTrailPostMode({ LU_TRAIL_POST: 'preview', ATLAS_WORD_CARD_PREVIEW: '1' }))
+      .toThrow(TrailPostModeError);
+    expect(resolveTrailPostMode({ LU_TRAIL_POST: 'preview', ATLAS_WORD_CARD_PREVIEW: '0' })).toBe('preview');
+    expect(resolveTrailPostMode({ ATLAS_WORD_CARD_PREVIEW: '1' })).toBe('off');
+  });
+
   test('astro.config.mjs in off mode loads zero Trail Post modules, keeps analytics and sitemap, and stays side-effect-free for the MDX compiler (defect class: trail_post_off_config_leaks_preview_modules_or_breaks_mdx_import)', () => {
     const configSource = readFileSync(join(SITE_ROOT, 'astro.config.mjs'), 'utf8');
     // No static top-level import from src/trail-post/ or plugins/trail-post-preview.mjs.
@@ -101,6 +108,7 @@ describe('LU_TRAIL_POST build-mode switch (TP-00)', () => {
       const stdout = execFileSync(process.execPath, ['--input-type=module', '-e', probe], {
         cwd: SITE_ROOT,
         env,
+        timeout: 9_000,
         encoding: 'utf8',
       });
       const summary = JSON.parse(stdout.trim());
@@ -127,7 +135,8 @@ describe('LU_TRAIL_POST build-mode switch (TP-00)', () => {
 
     const stdout = execFileSync(process.execPath, ['--input-type=module', '-e', probe], {
       cwd: SITE_ROOT,
-      env: { ...process.env, LU_TRAIL_POST: 'preview' },
+      env: { ...process.env, LU_TRAIL_POST: 'preview', ATLAS_WORD_CARD_PREVIEW: '0' },
+      timeout: 14_000,
       encoding: 'utf8',
     });
     const summary = JSON.parse(stdout.trim());
@@ -142,6 +151,7 @@ describe('LU_TRAIL_POST build-mode switch (TP-00)', () => {
       execFileSync(process.execPath, ['--input-type=module', '-e', probe], {
         cwd: SITE_ROOT,
         env: { ...process.env, LU_TRAIL_POST: 'release' },
+        timeout: 14_000,
         encoding: 'utf8',
         stdio: 'pipe',
       }),
@@ -390,6 +400,7 @@ export default defineConfig({
     execFileSync(ASTRO_BIN, ['build'], {
       cwd: fixture,
       env: { ...process.env, LU_TRAIL_POST: 'off' },
+      timeout: 29_000,
       stdio: 'pipe',
     });
 
@@ -411,7 +422,8 @@ export default defineConfig({
     // 2. Build in `preview` mode.
     execFileSync(ASTRO_BIN, ['build'], {
       cwd: fixture,
-      env: { ...process.env, LU_TRAIL_POST: 'preview' },
+      env: { ...process.env, LU_TRAIL_POST: 'preview', ATLAS_WORD_CARD_PREVIEW: '0' },
+      timeout: 29_000,
       stdio: 'pipe',
     });
 
@@ -569,7 +581,7 @@ export default defineConfig({
 
     // 3. Non-regular file (FIFO) in dist/ is refused without blocking, and handle is closed.
     const fifoPath = join(distDir, 'pipe.html');
-    execFileSync('mkfifo', [fifoPath]);
+    execFileSync('mkfifo', [fifoPath], { timeout: 2_000 });
     expect(() =>
       assertNoTrailPostPreviewArtifact({ siteRoot: siteDir, distDir: './dist', env: { LU_TRAIL_POST: 'off' } }),
     ).toThrow(/entry pipe\.html is not a regular file/);
@@ -598,7 +610,7 @@ export default defineConfig({
     ).toThrow(/is not a regular file/);
     rmSync(markerPath, { recursive: true, force: true });
 
-    execFileSync('mkfifo', [markerPath]);
+    execFileSync('mkfifo', [markerPath], { timeout: 2_000 });
     expect(() =>
       assertPreviewReadyToServe({ siteRoot: siteDir, outDir: `./${TRAIL_POST_PREVIEW_OUT_DIR}` }),
     ).toThrow(/is not a regular file/);
@@ -633,7 +645,7 @@ export default defineConfig({
     expect(updated).toContain('Урок');
 
     const badHtmlFifo = join(previewOut, 'fifo.html');
-    execFileSync('mkfifo', [badHtmlFifo]);
+    execFileSync('mkfifo', [badHtmlFifo], { timeout: 2_000 });
     expect(() =>
       finalizeTrailPostPreviewBuild({
         siteRoot: siteDir,

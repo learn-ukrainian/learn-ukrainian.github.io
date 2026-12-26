@@ -445,6 +445,7 @@ def verify_words_store(
             rows_drifted_total += int(word_rows_drifted)
             # A stress mismatch is SOURCE_CHANGED only when a source this word copies from moved.
             word_source_changed = source_version_changed or word_rows_drifted
+            bound_homonym = entry["key"][1] if isinstance(entry, dict) and entry.get("source") == "ulif" else None
 
             for idx, (sf, vf) in enumerate(zip(stored_forms, vesum_forms, strict=False)):
                 form_str = sf.get("form")
@@ -491,7 +492,9 @@ def verify_words_store(
                     expected_source = "none"
                     expected_stressed = form_str
                 else:
-                    stress_res = sources_instance.stress_for_form(form_str, tags_str, lemma=lemma)
+                    stress_res = sources_instance.stress_for_form(
+                        form_str, tags_str, lemma=lemma, homonym=bound_homonym
+                    )
                     raw_st = stress_res.raw
                     st_status = raw_st.get("status")
                     matches = raw_st.get("matches", [])

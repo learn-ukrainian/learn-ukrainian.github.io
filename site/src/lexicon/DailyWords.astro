@@ -463,6 +463,8 @@ const dailyCount = Math.max(1, Math.floor(count));
     display: flex;
     min-height: 7.25rem;
     height: 100%;
+    /* With enlarged text a long word is wider than a phone. */
+    overflow-wrap: anywhere;
     flex-direction: column;
     gap: 0.5rem;
     padding: 0.95rem 1rem;

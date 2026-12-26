@@ -31,6 +31,14 @@ from pathlib import Path
 
 import httpx
 
+try:
+    import scripts  # binds the product roots for the installed release
+except ModuleNotFoundError:  # run by path: put the repository root on sys.path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    import scripts  # noqa: F401  (binds the product roots for the installed release)
+
+from scripts.lib.request_identity import build_user_agent
+
 # ── Config ────────────────────────────────────────────────────────
 BASE_URL = "https://www.ukrainianlessons.com"
 OUTPUT_PATH = Path(__file__).parent.parent.parent / "docs" / "resources" / "ukrainianlessons" / "blog_db.json"
@@ -50,10 +58,7 @@ SEASONS: dict[int, dict] = {
 }
 
 REQUEST_TIMEOUT = 30
-USER_AGENT = (
-    "learn-ukrainian-resources/1.0 "
-    "(+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
-)
+USER_AGENT = build_user_agent("learn-ukrainian-resources")
 
 
 # ── Topic extraction ─────────────────────────────────────────────

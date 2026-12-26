@@ -217,6 +217,44 @@ describe('rateCard records the §10.1 log', () => {
 });
 
 describe('IndexedDB durable store', () => {
+  test('failed reads cannot overwrite unseen history with a pending answer', async () => {
+    const driver = createMemoryReviewEventIdbDriver();
+    setReviewEventIdbDriverForTests(driver);
+    rateCard('alpha', 'flashcards', 'good', NOW);
+    const original = await ensureReviewEventLogReady();
+    resetReviewEventDurableStateForTests();
+    const read = driver.getRaw;
+    driver.getRaw = async () => {
+      throw new Error('read unavailable');
+    };
+    loadState(localStorage, LATER);
+    rateCard('beta', 'flashcards', 'hard', LATER);
+    await ensureReviewEventLogReady();
+    expect(await read()).toEqual(original);
+
+    driver.getRaw = read;
+    const recovered = await ensureReviewEventLogReady();
+    expect(recovered.events.map((item) => item.lemmaId)).toEqual(['alpha', 'beta']);
+    expect(await read()).toEqual(recovered);
+  });
+
+  test('explicit migration keeps both stores intact when the durable read fails', async () => {
+    const driver = createMemoryReviewEventIdbDriver();
+    rateCard('alpha', 'flashcards', 'good', NOW);
+    const legacy = localStorage.getItem(REVIEW_EVENTS_STORAGE_KEY);
+    const untouched = { events: [event({ eventId: mintUlid(LATER.getTime()), reviewedAt: LATER.getTime() })] };
+    await driver.setRaw(untouched);
+    driver.getRaw = async () => {
+      throw new Error('read unavailable');
+    };
+    setReviewEventIdbDriverForTests(driver);
+
+    expect((await migrateReviewEventsLocalStorageToIdb()).migrated).toBe(0);
+    expect((await ensureReviewEventLogReady()).events.map((item) => item.lemmaId)).toEqual(['alpha']);
+    expect(localStorage.getItem(REVIEW_EVENTS_STORAGE_KEY)).toBe(legacy);
+    expect(driver.raw).toEqual(untouched);
+  });
+
   test('migrates localStorage log to IDB and stops growing localStorage', async () => {
     const driver = createMemoryReviewEventIdbDriver();
     setReviewEventIdbDriverForTests(driver);

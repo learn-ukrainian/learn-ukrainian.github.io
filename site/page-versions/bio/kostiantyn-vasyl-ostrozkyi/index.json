@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/kostiantyn-vasyl-ostrozkyi",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "4d9d4c61d4f67e846a9e8247a8b2c1656c053fa54514f026c455a33030682442"
+  },
+  "kept": []
+}

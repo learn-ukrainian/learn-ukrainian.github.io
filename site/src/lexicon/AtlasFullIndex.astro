@@ -360,13 +360,28 @@ type BrowseRow = {
       return true;
     };
 
+  // While letter, class, query and data stay the same, only the new rows are added:
+  // building a long letter again for each chunk blocked the page.
+  let shownView: unknown[] = [];
+  let shownCount = 0;
+  const showRows = (rows: BrowseRow[]): void => {
+    if (!list) return;
+    const view = [state.letter, state.cls, state.q, state.rows];
+    const sameView = view.every((part, index) => part === shownView[index]);
+    const kept = sameView && rows.length >= shownCount ? shownCount : 0;
+    if (kept === 0) list.innerHTML = "";
+    list.insertAdjacentHTML("beforeend", rows.slice(kept).map(rowHtml).join(""));
+    shownView = view;
+    shownCount = rows.length;
+  };
+
   function render(): void {
     updateControls();
     if (!section || !heading || !list || !empty || !moreButton || !overflow || !sentinel) return;
     const hasEntryPoint = Boolean(state.letter || state.cls);
     if (!hasEntryPoint) {
       section.hidden = true;
-      list.innerHTML = "";
+      showRows([]);
       empty.hidden = false;
       empty.innerHTML = '<p class="atlas-index-empty-code">Оберіть літеру алфавіту, щоб переглянути слова</p>';
       overflow.hidden = true;
@@ -377,7 +392,7 @@ type BrowseRow = {
     section.hidden = false;
     heading.textContent = state.letter ?? (state.cls ? CLS_LABELS[state.cls] ?? state.cls : "");
     if (state.loading) {
-      list.innerHTML = "";
+      showRows([]);
       empty.hidden = true;
       moreButton.hidden = true;
       overflow.hidden = true;
@@ -386,7 +401,7 @@ type BrowseRow = {
       return;
     }
     if (state.error) {
-      list.innerHTML = "";
+      showRows([]);
       empty.hidden = false;
       empty.innerHTML = '<p class="atlas-index-empty-code">Не вдалося завантажити дані</p>';
       moreButton.hidden = true;
@@ -398,7 +413,7 @@ type BrowseRow = {
 
       const rows = filteredRows();
       const visibleRows = rows.slice(0, state.visibleLimit);
-      list.innerHTML = visibleRows.map(rowHtml).join("");
+      showRows(visibleRows);
       empty.hidden = rows.length !== 0;
       if (rows.length === 0) {
         empty.innerHTML = '<p class="atlas-index-empty-code">Немає збігів</p><p>Спробуйте інший фільтр.</p>';
@@ -713,7 +728,7 @@ type BrowseRow = {
     scroll-margin-top: 4rem;
   }
 
-  /* Cards/rows are injected via list.innerHTML, so Astro's scoped styles don't reach
+  /* Cards/rows are injected as HTML strings, so Astro's scoped styles don't reach
      them — these selectors must be :global (the template container stays scoped). */
   .atlas-letter-heading:focus-visible,
   :global(.atlas-index-link:focus-visible) {

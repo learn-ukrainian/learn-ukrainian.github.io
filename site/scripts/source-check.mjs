@@ -18,6 +18,61 @@ const FAULTS = ['wrong', 'stronger', 'reference', 'uncheckable'];
 // Pages that were public by this time were read whole by one model, later ones by two.
 const ONE_CHECKER_UNTIL = '2026-12-24T16:00:00Z';
 const VERDICTS = ['ok', 'none', ...FAULTS];
+// The whole readings from before a check kept its sentences (26 December 2026): for each page, the
+// fingerprint of the text that was read. Later readings prove themselves, so nothing is added here.
+const READ_BEFORE = {
+  'bio/anna-yaroslavna': '1d790b17',
+  'bio/bohdan-khmelnytskyi': '1ba77c84',
+  'bio/demian-mnohohrishnyi': 'ad40569b',
+  'bio/dmytro-vyshnevetskyi': '0854660e',
+  'bio/hryhorii-kvitka-osnovianenko': '0c5ebc7b',
+  'bio/iov-boretskyi': 'baafee9e',
+  'bio/ivan-bohun': 'afd1359d',
+  'bio/ivan-kotliarevskyi': 'd6aa69fc',
+  'bio/ivan-mazepa': '39e19884',
+  'bio/ivan-samoilovych': '57def3e6',
+  'bio/ivan-skoropadskyi': '6fd05934',
+  'bio/ivan-vyhovskyi': '184917c5',
+  'bio/kostiantyn-ostrozkyi': 'f47fd8d4',
+  'bio/kostiantyn-vasyl-ostrozkyi': 'cda8fb08',
+  'bio/lev-danylovych': '9cec9973',
+  'bio/meletii-smotrytskyi': 'e03abd3f',
+  'bio/mykhailo-chernihivskyi': '59f9bfc3',
+  'bio/nestor': 'c20101df',
+  'bio/oleksa-dovbush': 'df66af41',
+  'bio/olena-stepaniv': '15c3e419',
+  'bio/olha-kyivska': 'e2374c9c',
+  'bio/ostafii-dashkevych': 'a07dda41',
+  'bio/petro-doroshenko': '906e2883',
+  'bio/petro-kalnyshevskyi': '82507e87',
+  'bio/petro-mohyla': 'f4ab2c0c',
+  'bio/petro-sahaidachnyi': '1152e442',
+  'bio/pylyp-orlyk': '7dde2aa3',
+  'bio/roman-mstyslavych': '7269fec5',
+  'bio/semen-palii': 'ec0d454d',
+  'bio/severyn-nalyvaiko': '73664c74',
+  'bio/sviatoslav': 'd96f7529',
+  'bio/volodymyr': '8fa7f531',
+  'bio/yaroslav': '385a36e7',
+  'bio/yurii-khmelnytskyi': '8a79224f',
+  'bio/yurii-lvovych': '2f70b34e',
+  'bio/yurii-nemyrych': 'b57ed109',
+  'hist/baturyn-1708': 'da3b899c',
+  'hist/budynok-slovo': 'c987b265',
+  'hist/chornobyl-1986': '04b6f46e',
+  'hist/granite-1990': '0edd1d18',
+  'hist/holodomor-testimony': '3584dee9',
+  'hist/khreshchennia-988': '030365f3',
+  'hist/konotop-1659': '2e5dccd6',
+  'hist/kruty-1918': '904faaa1',
+  'hist/orsha-1514': 'ba832bb7',
+  'hist/pereiaslav-1654': 'f132e3b8',
+  'hist/rusalka-dnistrova-1837': '2f23db89',
+  'hist/sich-1775': '48b4fb47',
+  'hist/surgunlik-1944': '1c94c124',
+  'hist/trypillia': 'dd3ab59a',
+  'hist/vistula-1947': 'f2bd73fe 164fd8dc',
+};
 
 // ---------------------------------------------------------------- what a reader reads
 
@@ -261,8 +316,20 @@ const kept = (fault) => /^kept: \S/.test(fault.settled ?? '');
 const idsOf = (lines) => lines.map(({ id }) => id);
 const partOf = ({ place }) => place.match(/^(?:chapters|sections) \d+|^\w+/)[0];
 const count = (ids) => ids.reduce((n, id) => n.set(id, (n.get(id) ?? 0) + 1), new Map());
-const compared = (record) =>
-  count(Object.values(record?.sentences ?? {}).flatMap((part) => part.split(' ')));
+const readBefore = (record, text) => READ_BEFORE[record?.page]?.split(' ').includes(text) ?? false;
+/** The sentences that these checks of the record's own page answered. */
+const held = (record, checks) =>
+  new Set(
+    checks.filter(({ page }) => page === record.page).flatMap(({ ids = '' }) => ids.split(' ')),
+  );
+/** The sentences of the record that one of its checks really holds. Old checks did not keep theirs. */
+function compared(record) {
+  const listed = Object.values(record?.sentences ?? {}).flatMap((part) => part.split(' '));
+  const checks = record?.checks ?? [];
+  if (checks.some(({ text }) => readBefore(record, text))) return count(listed);
+  const answered = held(record, checks);
+  return count(listed.filter((id) => answered.has(id)));
+}
 
 /** Divide sentences into those that `known` covers and the rest. A second copy needs a second count. */
 function divide(lines, known) {
@@ -279,11 +346,38 @@ function divide(lines, known) {
 /** The sentences that nobody has compared as they stand on the page now. */
 export const uncompared = (page, record) => divide(readerText(page), compared(record)).open;
 
+/**
+ * Whether a check read all of this page. It must name the page, its sentences must give the
+ * fingerprint of the text it names, and most of the page must still stand as it was read.
+ */
+function whole(page, record, check) {
+  const { read, of, text, ids = '' } = check;
+  if (!(of > 0) || read !== of) return false;
+  const now = [...new Set(idsOf(readerText(page)))];
+  const most = (stands) => now.filter(stands).length * 2 > now.length;
+  if (readBefore(record, text)) {
+    // Which sentences it read was not kept. Those that a later correction compared were not among them.
+    const corrected = held(
+      record,
+      record.checks.filter((one) => one.read < one.of),
+    );
+    return most((id) => !corrected.has(id));
+  }
+  const known = new Set(ids.split(' '));
+  return (
+    check.page === record.page &&
+    known.size === of &&
+    fingerprint(ids) === text &&
+    most((id) => known.has(id))
+  );
+}
+
 /** How many companies read the whole page. Two count together only when both read the same text. */
-function readings(record) {
+function readings(page, record) {
   const readers = new Map();
-  for (const { checker, read, of, text } of record?.checks ?? [])
-    if (read === of) readers.set(text, new Set(readers.get(text)).add(MODELS.get(checker)));
+  for (const check of record?.checks ?? [])
+    if (whole(page, record, check))
+      readers.set(check.text, new Set(readers.get(check.text)).add(MODELS.get(check.checker)));
   return Math.max(0, ...[...readers.values()].map(({ size }) => size));
 }
 const wanted = (page) =>
@@ -292,9 +386,12 @@ const wanted = (page) =>
  * A page from before the check whose record is still to come. The records follow in one change.
  * Three of them came to main in the form of an earlier script, with `;` between the passages.
  */
-export const waits = (page, record) =>
+export const waits = (name, page, record) =>
   wanted(page) === 1 &&
-  !(record && Object.values(record.sentences).every((ids) => !ids.includes(';')));
+  !(
+    record &&
+    (record.page !== name || Object.values(record.sentences).every((ids) => !ids.includes(';')))
+  );
 
 /** Why this page may not be public. Empty means it may. */
 export function problems(name, page, record) {
@@ -304,6 +401,7 @@ export function problems(name, page, record) {
         `Run: npm run --silent source:order -- ${name} > order.md (steps: ${RULES})`,
     ];
   const out = [];
+  if (record.page !== name) out.push(`${name}: this is the record of ${record.page}`);
   const open = uncompared(page, record);
   if (open.length)
     out.push(
@@ -332,11 +430,11 @@ export function problems(name, page, record) {
         );
     }
   });
-  if (readings(record) < wanted(page))
+  if (readings(page, record) < wanted(page))
     out.push(
       wanted(page) === 1
         ? `${name}: a model must read the whole page`
-        : `${name}: two models from different companies must read the whole of the same text`,
+        : `${name}: two models from different companies must read the whole of the same text of this page`,
     );
   return out;
 }
@@ -420,7 +518,7 @@ export function addCheck(
   if (answers.length && wrote.includes(checker))
     complaints.push(`${checker} wrote this text and cannot check it`);
   const left = [...text.keys()].filter((id) => !ids.has(id));
-  if (answers.length && left.length && readings(record) < wanted(page))
+  if (answers.length && left.length && readings(page, record) < wanted(page))
     complaints.push(
       `This page still needs a whole reading, and ${left.length} sentences have no answer: ` +
         `${left.slice(0, 5).join(', ')} … Let the same checker answer the rest, then record all ` +
@@ -437,12 +535,16 @@ export function addCheck(
   const next = { ...record, checks: [...(record?.checks ?? [])] };
   if (answers.length)
     next.checks.push({
+      page: record?.page,
       date,
       checker,
       wrote,
       read: ids.size,
       of: text.size,
       text: fingerprint(idsOf(read).join(' ')),
+      ids: idsOf(read)
+        .filter((id) => ids.has(id))
+        .join(' '),
       faults,
     });
 
@@ -539,7 +641,7 @@ function main([command, name, ...rest]) {
   } else if (command === 'status') {
     const open = publicPages().flatMap((name) => {
       const [page, record] = [loadPage(name), loadRecord(name)];
-      return waits(page, record)
+      return waits(name, page, record)
         ? [`${name}: public before this check existed, record still to come`]
         : problems(name, page, record);
     });

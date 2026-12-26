@@ -5,7 +5,7 @@
 - word: антонім
   translation: antonym
   pos: noun
-  example: "Тихий і гучний - це антоніми."
+  example: "«Тихий» і «гучний» — це антоніми."
 - word: відтінок
   translation: nuance, shade of meaning
   pos: noun
@@ -13,15 +13,15 @@
 - word: повтор
   translation: repetition
   pos: noun
-  example: "Повтор може бути стилістичним прийомом."
+  example: "Повтор може бути стилістичним засобом."
 - word: епітет
-  translation: epithet
+  translation: literary epithet (expressive modifier)
   pos: noun
-  example: "Золота осінь - це епітет."
+  example: "У вислові «золота осінь» є епітет."
 - word: метафора
   translation: metaphor
   pos: noun
-  example: "Море квітів - це метафора."
+  example: "Море квітів — це метафора."
 - word: образ
   translation: image, figurative picture
   pos: noun
@@ -31,9 +31,9 @@
   pos: adjective
   example: "Образний текст звучить живіше."
 - word: пестливий
-  translation: affectionate, diminutive
+  translation: affectionate (expressing tenderness)
   pos: adjective
-  example: "Котик - пестлива форма слова кіт."
+  example: "«Котик» — пестлива форма слова «кіт»."
 - word: зменшувальний
   translation: diminutive
   pos: adjective
@@ -41,15 +41,15 @@
 - word: суфікс
   translation: suffix
   pos: noun
-  example: "Суфікс -ик утворює слово столик."
+  example: "У слові «столик» є суфікс -ик."
 - word: ласкавий
   translation: tender, affectionate
   pos: adjective
   example: "Ласкаве слово звучить тепло."
 - word: еліпсис
-  translation: ellipsis
+  translation: ellipsis (omission of an understood word)
   pos: noun
-  example: "У фразі Я - каву є еліпсис."
+  example: "У реченні «Я — каву, а ти?» є еліпсис."
 - word: стиль
   translation: style
   pos: noun
@@ -73,7 +73,7 @@
 - word: буквальний
   translation: literal
   pos: adjective
-  example: "Теплий голос не має буквального значення."
+  example: "У вислові «теплий чай» слово «теплий» має буквальне значення."
 - word: стилістика
   translation: stylistics
   pos: noun
@@ -93,7 +93,7 @@
 - word: гучний
   translation: loud
   pos: adjective
-  example: "Увечері вулиця стає гучною."
+  example: "У кафе грає гучна музика."
 - word: точний
   translation: precise
   pos: adjective
@@ -101,7 +101,7 @@
 - word: порівняння
   translation: comparison, simile
   pos: noun
-  example: "Квіти як море - це порівняння."
+  example: "Квіти як море — це порівняння."
 - word: прислів'я
   translation: proverb
   pos: noun
@@ -117,7 +117,7 @@
 - word: прудко
   translation: quickly, briskly
   pos: adverb
-  example: "Він іде прудко, бо запізнюється."
+  example: "Діти прудко побігли до річки."
 - word: оповідати
   translation: to narrate, to tell
   pos: verb

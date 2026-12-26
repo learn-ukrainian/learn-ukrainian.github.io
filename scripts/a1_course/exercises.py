@@ -74,11 +74,26 @@ def _quiz(props: Props, meanings: dict[str, str]) -> Iterator[str]:
                 yield f"{name}: “{asked[1]}” is “{means[0]}” in the word list, but the key says “{right[0]}”"
 
 
+def _around_gap(item: Props) -> list[str]:
+    mode = item.get("mode")
+    return (CHOICE_GAP if isinstance(mode, str) and mode in CHOICE_MODES else GAP).split(item["sentence"])
+
+
+def completed(page: Page) -> list[tuple[str, str]]:
+    """Each sentence of a FillIn with its key in the gap, and its place: the learner reads it after the answer."""
+    return [
+        (item["answer"].join(_around_gap(item)), part.place)
+        for part in page.components if part.name == "FillIn"
+        for item in part.props.get("items") or []
+        if isinstance(item, dict) and isinstance(item.get("sentence"), str) and isinstance(item.get("answer"), str)
+    ]  # fmt: skip
+
+
 def _fill_in(props: Props, _: dict[str, str]) -> Iterator[str]:
     for item in props["items"]:
         name, options = f"“{item['sentence']}”", item.get("options") or []
         choice = item.get("mode") in CHOICE_MODES
-        parts = (CHOICE_GAP if choice else GAP).split(item["sentence"])
+        parts = _around_gap(item)
         if len(parts) != 2:
             yield f"{name}: needs one gap"
         if options.count(item["answer"]) != 1 or _twice(options):

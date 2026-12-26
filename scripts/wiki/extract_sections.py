@@ -20,10 +20,26 @@ except ModuleNotFoundError:  # run by path: put the repository root on sys.path
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     import scripts  # noqa: F401  (binds the product roots for the installed release)
 from lu_machinery.lib.readonly_sqlite import refuse_writable_corpus_database
+from lu_machinery.storage.topology import StoreRefusal, resolve_store, unavailable_store_path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "sources.db"
 DEFAULT_REPORT_PATH = PROJECT_ROOT / "data" / "corpus_audit" / "section_extraction_report.md"
+
+
+def _resolve_db_path(db_path: Path | None = None) -> Path:
+    if db_path is not None:
+        return db_path
+    resolved = resolve_store("sources", PROJECT_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        raise FileNotFoundError(f"sources.db unavailable ({resolved.reason})")
+    return resolved.path
+
+
+def __getattr__(name: str) -> Path:
+    if name == "DEFAULT_DB_PATH":
+        resolved = resolve_store("sources", PROJECT_ROOT)
+        return unavailable_store_path("sources") if isinstance(resolved, StoreRefusal) else resolved.path
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 UNASSIGNED_BLOCKER_RATE = 0.20
 
 SECTION_TABLE_SQL = """
@@ -928,12 +944,13 @@ def persist_sections(conn: sqlite3.Connection, sections: list[SectionGroup], ass
 
 
 def extract_sections(
-    db_path: Path = DEFAULT_DB_PATH,
+    db_path: Path | None = None,
     *,
     report_path: Path = DEFAULT_REPORT_PATH,
     rebuild: bool = False,
 ) -> ExtractionReport:
     """Compute, validate, and persist textbook parent sections."""
+    db_path = _resolve_db_path(db_path)
     refuse_writable_corpus_database(str(db_path))
     with closing(sqlite3.connect(str(db_path))) as conn:
         rows = load_textbook_rows(conn)
@@ -958,7 +975,7 @@ def extract_sections(
 def parse_args() -> argparse.Namespace:
     """Parse CLI flags for the extraction run."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="Path to data/sources.db")
+    parser.add_argument("--db", type=Path, default=None, help="Path to sources.db (default: resolved sources store)")
     parser.add_argument(
         "--report",
         type=Path,

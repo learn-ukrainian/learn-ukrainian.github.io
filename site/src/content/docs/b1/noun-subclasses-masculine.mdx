@@ -21,7 +21,6 @@ import Cloze from '@site/src/components/Cloze';
 import Select from '@site/src/components/Select';
 import Translate from '@site/src/components/Translate';
 import MarkTheWords from '@site/src/components/MarkTheWords';
-import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
 import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
 import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
 import EssayResponse from '@site/src/components/EssayResponse';
@@ -363,9 +362,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 ### Знайдіть форми з випаданням -ин
 
-<MarkTheWords client:only='react' isUkrainian={true}>
-  <MarkTheWordsActivity instruction="Позначте слова, у яких у множині або родовому множини вже немає повного суфікса -ин/-янин." text="Кияни зустріли львів'ян на вокзалі, а львів'яни привезли листи для киян. Громадяни підписали спільну заяву, і без громадян рішення не ухвалили. Селяни підтримали ярмарок, селян запросили до ради, а селянам подякували. Міщани відкрили школу, міщан запросили до ради, а міщанам надіслали листи. Окремо пояснили винятки: грузинів та осетинів." correctWords={JSON.parse(`["Кияни", "львів'ян", "львів'яни", "киян", "Громадяни", "громадян", "Селяни", "селян", "селянам", "Міщани", "міщан", "міщанам"]`)} />
-</MarkTheWords>
+<MarkTheWords client:only='react' isUkrainian={true} instruction="Позначте слова, у яких у множині або родовому множини вже немає повного суфікса -ин/-янин." text="Кияни зустріли львів'ян на вокзалі, а львів'яни привезли листи для киян. Громадяни підписали спільну заяву, і без громадян рішення не ухвалили. Селяни підтримали ярмарок, селян запросили до ради, а селянам подякували. Міщани відкрили школу, міщан запросили до ради, а міщанам надіслали листи. Окремо пояснили винятки: грузинів та осетинів." answers={JSON.parse(`["Кияни", "львів'ян", "львів'яни", "киян", "Громадяни", "громадян", "Селяни", "селян", "селянам", "Міщани", "міщан", "міщанам"]`)} />
 
 ### Мініпояснення для однокурсника
 

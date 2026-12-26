@@ -21,7 +21,6 @@ import Cloze from '@site/src/components/Cloze';
 import Select from '@site/src/components/Select';
 import Translate from '@site/src/components/Translate';
 import MarkTheWords from '@site/src/components/MarkTheWords';
-import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
 import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
 import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
 import EssayResponse from '@site/src/components/EssayResponse';
@@ -333,9 +332,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 ### Позначте контрольні форми
 
-<MarkTheWords client:only='react' isUkrainian={true}>
-  <MarkTheWordsActivity instruction="Позначте форми, які показують морфонеміку або особливий підклас." text="Уночі я сиджу біля дверей, читаю інструкцію до ліків і думаю про розмову зі сторожем. У тексті є грошей, радістю, ножем і на руці. Після канікул ми поїхали до Карпат, а слово кров'ю записали як приклад третьої відміни." correctWords={JSON.parse(`["Уночі", "сиджу", "дверей", "ліків", "сторожем", "грошей", "радістю", "ножем", "руці", "канікул", "Карпат", "кров'ю"]`)} />
-</MarkTheWords>
+<MarkTheWords client:only='react' isUkrainian={true} instruction="Позначте форми, які показують морфонеміку або особливий підклас." text="Уночі я сиджу біля дверей, читаю інструкцію до ліків і думаю про розмову зі сторожем. У тексті є грошей, радістю, ножем і на руці. Після канікул ми поїхали до Карпат, а слово кров'ю записали як приклад третьої відміни." answers={JSON.parse(`["Уночі", "сиджу", "дверей", "ліків", "сторожем", "грошей", "радістю", "ножем", "руці", "канікул", "Карпат", "кров'ю"]`)} />
 
 ### Переклад без кальки
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 
+from scripts.lexicon import source_attribution
 from scripts.lexicon.enrich_manifest import _merge_homonym_relations, _relation_source_label
 from scripts.lexicon.source_attribution import (
     BALLA_LABEL,
@@ -11,6 +12,7 @@ from scripts.lexicon.source_attribution import (
     KHRESHCHATYK_LABEL,
     LINGUISTIC_NORM_LABEL,
     MIYKLAS_LABEL,
+    SOVIET_DICTIONARY_CITATION_RE,
     SUM20_ACADEMIC_LABEL,
     academic_label_for_slug,
     apply_entry_attribution,
@@ -193,6 +195,48 @@ def test_soviet_label_variants_are_citations() -> None:
         "https://slovnyk.me/dict/sum/word",
     ):
         assert soviet_citation_learner_violation({"source": label}) == "outside soviet_colonization_context"
+
+
+def test_entry_that_cannot_cite_never_reaches_the_slow_pattern(monkeypatch) -> None:
+    """Fault: the slow pattern runs over every string of every section, then over the whole entry again."""
+    searched: list[str] = []
+
+    class CountingPattern:
+        def search(self, text: str):
+            searched.append(text)
+            return SOVIET_DICTIONARY_CITATION_RE.search(text)
+
+        def findall(self, text: str):
+            return SOVIET_DICTIONARY_CITATION_RE.findall(text)
+
+    monkeypatch.setattr(source_attribution, "SOVIET_DICTIONARY_CITATION_RE", CountingPattern())
+    clean = {"lemma": "слово", "sections": {"synonyms": {"source": "СУМ-20", "items": ["назва", "вислів"]}},
+             "enrichment": {"meaning": {"source": "СУМ-20", "definitions": ["Одиниця мови."]}}}
+    assert withhold_legacy_soviet_citations(clean)[0] == clean
+    assert searched == []
+    citing = {**clean, "sections": {"homonyms": {"source": "СУМ-11", "items": ["слово"]}}}
+    assert withhold_legacy_soviet_citations(citing)[1]["citations_withheld"] == 1
+    assert searched
+
+
+@pytest.mark.parametrize("citation", [
+    "СУМ-11", "сум‑11", "SUM 11", "https://sum.in.ua/s/slovo", "HTTPS://SUM.IN.UA", "ſum.ın.ua",
+    "https://slovnyk.me/dict/sum/слово", "\u017flovnyk.me/dict/\u017fum/слово",
+    "Словник української мови (1970–1980)", "Словник української мови»\n(1970-1980)",
+    "Словник української мови: в\t11\x0bтомах", "Словник української мови\x1cВ\u00a011\u2028томах (1970—80)",
+])
+def test_quick_check_lets_no_citation_past(citation: str) -> None:
+    """Fault: the quick check misses a branch, a letter form or whitespace that JSON writes as an escape."""
+    assert SOVIET_DICTIONARY_CITATION_RE.search(citation)
+    assert cites_soviet_dictionary_outside_context({"sections": {"meaning": {"definitions": [f"«{citation}»"]}}})
+
+
+def test_citation_joined_by_removing_a_gate_note_is_withheld() -> None:
+    """Fault: an entry counts as clean although removing its gate note joins two halves of a citation."""
+    entry = {"lemma": "слово", "enrichment": {"sources": ["СУМ [gate: x]-11", "СУМ-20"]}}
+    projected, report = withhold_legacy_soviet_citations(entry)
+    assert projected["enrichment"]["sources"] == ["СУМ-20"]
+    assert report["citations_withheld"] == 1
 
 
 def test_literary_quote_mentions_dictionary_without_citing_it() -> None:

@@ -24,8 +24,16 @@ check() {
 # Start a check now and report it at the end: the slow ratchets run beside the checks below.
 bg_names=()
 bg_pids=()
-bg_logs="${RUNNER_TEMP:?RUNNER_TEMP must name a scratch directory}/checks-beside"
-mkdir -p "$bg_logs"
+if [[ -n "${RUNNER_TEMP:-}" ]]; then
+  bg_logs="$RUNNER_TEMP/checks-beside"
+  mkdir -p "$bg_logs" || exit 1
+else
+  TMPDIR="${TMPDIR:-$PWD}"
+  bg_logs="$(mktemp -d "$TMPDIR/.checks-beside.XXXXXXXX")" || exit 1
+  trap 'rm -r -- "$bg_logs"' EXIT
+  # Keep child scratch (including ESLint's Node compile cache) under the same cleanup.
+  export TMPDIR="$bg_logs"
+fi
 check_beside() {
   local name="$1"
   shift
@@ -44,6 +52,16 @@ finish_beside() {
 check_beside "Bug-rule ratchet" .venv/bin/python scripts/audit/bug_rule_ratchet.py
 eslint_bug_rules() {
   local counts=scripts/ci/eslint-suppressions.json landed old
+  # ESLint checks unused suppressions only for files it still lints.
+  node -e '
+    const fs = require("node:fs");
+    for (const file of Object.keys(JSON.parse(fs.readFileSync(process.argv[1], "utf8")))) {
+      if (!fs.statSync(file, { throwIfNoEntry: false })?.isFile()) {
+        console.error(`${file}: stale ESLint suppressions for a missing file. Run ESLint with --prune-suppressions.`);
+        process.exitCode = 1;
+      }
+    }
+  ' "$counts" || return 1
   node_modules/.bin/eslint -c scripts/ci/eslint-bug-rules.mjs --suppressions-location "$counts" \
     site packages scripts pocketbase tests || return 1
   # The first landing has no older counts; after it no count may grow.

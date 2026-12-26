@@ -27,9 +27,18 @@ except ModuleNotFoundError:  # run by path: put the repository root on sys.path
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     import scripts  # noqa: F401  (binds the product roots for the installed release)
 from lu_machinery.lib.readonly_sqlite import refuse_writable_corpus_database
+from lu_machinery.storage.topology import StoreRefusal, resolve_store
 
-DB_PATH = PROJECT_ROOT / "data" / "sources.db"
 EXTERNAL_DIR = PROJECT_ROOT / "data" / "external_articles"
+
+
+def _resolve_db_path(db_path: Path | None = None) -> Path:
+    if db_path is not None:
+        return db_path
+    resolved = resolve_store("sources", PROJECT_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        raise FileNotFoundError(f"sources.db unavailable ({resolved.reason})")
+    return resolved.path
 CHANNELS_PATH = PROJECT_ROOT / "registry" / "external_articles" / "channels.yaml"
 
 TARGET_CHARS = 2000
@@ -439,7 +448,7 @@ def _verify_roundtrip(conn: sqlite3.Connection) -> dict[str, list[str]]:
 
 def migrate_external_chunks(
     *,
-    db_path: Path = DB_PATH,
+    db_path: Path | None = None,
     data_dir: Path = EXTERNAL_DIR,
     channels_path: Path = CHANNELS_PATH,
     dry_run: bool = False,
@@ -469,6 +478,7 @@ def migrate_external_chunks(
     if dry_run:
         return stats
 
+    db_path = _resolve_db_path(db_path)
     refuse_writable_corpus_database(str(db_path))
     conn = sqlite3.connect(str(db_path))
     # Bootstrap schema FIRST — on a fresh clone the table doesn't exist yet,

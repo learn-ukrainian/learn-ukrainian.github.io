@@ -3,17 +3,17 @@
   pos: conjunction
   example: "Якщо буде сонце, ми підемо гуляти."
 - word: то
-  translation: then
-  pos: particle
+  translation: then (if … then)
+  pos: conjunction
   example: "Якщо матиму час, то зателефоную."
 - word: умова
   translation: condition
   pos: noun
-  example: "Слово якщо вводить умову."
+  example: "Частина з «якщо» називає умову."
 - word: результат
   translation: result
   pos: noun
-  example: "Друга частина речення називає результат."
+  example: "Якщо піде дощ, ми залишимося вдома. Результат — ми залишимося вдома."
 - word: реальний
   translation: real
   pos: adjective
@@ -41,15 +41,15 @@
 - word: можливий
   translation: possible
   pos: adjective
-  example: "Можлива ситуація може статися."
+  example: "Увечері можливий дощ."
 - word: ймовірний
   translation: likely, probable
   pos: adjective
-  example: "Ймовірний результат залежить від умови."
+  example: "На заході країни ймовірний дощ."
 - word: планувати
   translation: to plan
   pos: verb
-  example: "Ми плануємо день за умовами."
+  example: "Ми плануємо поїздку на вихідні."
 - word: домовитися
   translation: to agree, arrange
   pos: verb
@@ -65,11 +65,11 @@
 - word: порада
   translation: advice
   pos: noun
-  example: "Якщо болить голова, це порада: відпочинь."
+  example: "Ось моя порада: якщо відчуваєш утому, зроби перерву."
 - word: насіння
   translation: seeds
   pos: noun
-  example: "Якщо купиш насіння, посадимо помідори."
+  example: "Якщо купиш насіння, ми посіємо моркву."
 - word: грядка
   translation: garden bed
   pos: noun
@@ -105,12 +105,12 @@
 - word: якби
   translation: if (hypothetical)
   pos: conjunction
-  example: "Слово якби тут тільки для розпізнавання на A2."
+  example: "Якби я мав час, я б допоміг тобі."
 - word: теперішній час
   translation: present tense
   pos: phrase
-  example: "Після якщо може стояти теперішній час."
+  example: "«Хочеш» — це теперішній час."
 - word: майбутній час
   translation: future tense
   pos: phrase
-  example: "У результаті часто стоїть майбутній час."
+  example: "«Допоможу» — це майбутній час."

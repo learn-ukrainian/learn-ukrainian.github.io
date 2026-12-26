@@ -730,3 +730,100 @@ describe("bindHeteronymHandlers interactive client wiring (#8022)", () => {
     expect(getHeteronymFragment(entries[2], 2, entries)).toBe("важни́ця");
   });
 });
+
+describe("source boundaries on stress tabs (#14025)", () => {
+  test("a raw parent's historical card, English and origin cannot pass into either reading (F5)", () => {
+    const record: EntryRecord = {
+      slug: "замок", kind: "article", aliases: [], relations: [], provenance: [],
+      renderContext: { practiceLevels: [], componentLinks: [] },
+      entry: {
+        lemma: "замок", url_slug: "замок", gloss: "lock, castle", pos: "noun",
+        definition_cards: [{
+          id: "sum11", source: "СУМ-11", definitions: ["PARENT_QUOTE"],
+          excerpt: "PARENT_QUOTE", distortion_note: "PARENT_NOTE", red_flag: true,
+        }],
+        enrichment: {
+          translation: { en: ["PARENT_ENGLISH"], source: "parent" },
+          etymology: { text: "PARENT_ORIGIN", source: "parent" },
+          morphology: { form_count: 81, forms: [{ form: "PARENT_FORM" }] },
+        },
+        heteronyms: [
+          { lemma: "замок", url_slug: "замок", headword: "за́мок", gloss: null,
+            enrichment: { meaning: { source: "СУМ-20", definitions: ["OWN"] } },
+            morphology: { pos: "noun", form_count: 0, paradigm: { kind: "noun",
+              cases: { називний: { singular: "за́мок", plural: "за́мки" } } } } },
+          { lemma: "замок", url_slug: "замок", headword: "замо́к", gloss: null,
+            morphology: { pos: "noun", form_count: 81, paradigm: { kind: "other" } } },
+        ],
+      },
+    };
+    const html = renderWordAtlasArticle({ record, generatedAt: "test", manifestVersion: "1" });
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    expect(doc.body.textContent).not.toMatch(/PARENT_|lock, castle/);
+    const [populated, held] = doc.querySelectorAll(".atlas-heteronym-panel");
+    expect(populated.textContent).toContain("OWN");
+    expect(populated.querySelectorAll(".paradigm-table td.form")).toHaveLength(14);
+    expect(populated.textContent).toContain("2 форми");
+    expect(held.textContent).not.toMatch(/OWN|81 форм/);
+    expect(held.querySelector(".def-card, .paradigm-table")).toBeNull();
+  });
+
+  test("a pointer-only ULIF fallback has no definition or tab hint, but keeps its stress", () => {
+    const record: EntryRecord = {
+      slug: "валковий", kind: "article", aliases: [], relations: [], provenance: [],
+      renderContext: { practiceLevels: [], componentLinks: [] },
+      entry: { lemma: "валковий", url_slug: "валковий", gloss: null },
+    };
+    const html = renderWordAtlasArticle({ record, generatedAt: "test", manifestVersion: "1" });
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    expect(doc.querySelectorAll(".atlas-heteronym-tab")).toHaveLength(2);
+    expect(doc.body.textContent).not.toContain("від:");
+    expect(doc.querySelector(".def-card")).toBeNull();
+  });
+});
+
+describe("an explicit article projection wins over the bundled stress pair", () => {
+  const route = { lemma: "замок", url_slug: "замок", gloss: null };
+  const side = {
+    ...route, headword: "за́мок",
+    definition_cards: [{ id: "ulif-short", source: "ULIF", definitions: ["BOUND_MEANING"] }],
+    morphology: {
+      pos: "noun", source: "ULIF", form_count: 1, forms: [],
+      printed: [[{ text: "BOUND_FORM", form: true, rows: 1, cols: 1 }]],
+    },
+  };
+  function render(entry: EntryRecord["entry"]) {
+    const record: EntryRecord = {
+      slug: route.url_slug, kind: "article", entry, aliases: [], relations: [], provenance: [],
+      renderContext: { practiceLevels: ["A1"], componentLinks: [] },
+    };
+    return new DOMParser().parseFromString(
+      renderWordAtlasArticle({ record, generatedAt: "test", manifestVersion: "1" }), "text/html",
+    );
+  }
+
+  test("a neutral route cannot fall back to bundled tabs, forms, badges or practice", () => {
+    const held = render({ ...route, heteronyms: [] });
+    expect(held.querySelector("h1")?.textContent).toContain(route.lemma);
+    expect(held.querySelector('[role="tab"], .def-card, .paradigm-table, .status-badge')).toBeNull();
+    expect(held.querySelector('[data-practice-available="true"]')).toBeNull();
+    expect(held.body.textContent).not.toMatch(/будівля|пристрій|VESUM/);
+    expect(render(route).querySelectorAll('[role="tab"]')).toHaveLength(2);
+    expect(render({ ...route, heteronyms: null } as unknown as EntryRecord["entry"])
+      .querySelectorAll('[role="tab"]')).toHaveLength(2);
+  });
+
+  test("a single attested reading replaces every parent layer without tabs", () => {
+    const doc = render({
+      ...route, gloss: "SIBLING_GLOSS", heteronyms: [side],
+      enrichment: { translation: { en: ["SIBLING_TRANSLATION"], source: "other" } },
+      wiki_reference: { wikipedia: { title: "SIBLING_WIKI", summary: "SIBLING_SUMMARY" } },
+      course_usage: [{ track: "a1", module_num: 1, slug: "SIBLING_COURSE", context: "vocabulary" }],
+    });
+    expect(doc.querySelector('[role="tab"]')).toBeNull();
+    expect(doc.querySelector("h1")?.textContent).toContain(side.headword);
+    expect(doc.querySelector(".def-card")?.textContent).toContain("BOUND_MEANING");
+    expect(doc.querySelector(".paradigm-table td")?.textContent).toBe("BOUND_FORM");
+    expect(doc.body.textContent).not.toMatch(/SIBLING_|будівля|пристрій/);
+  });
+});

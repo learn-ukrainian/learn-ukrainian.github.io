@@ -6,6 +6,7 @@
   ],
   "exclude": [
     "dist",
+    "dist-trail-post",
     "src/components/overrides"
   ],
   "compilerOptions": {

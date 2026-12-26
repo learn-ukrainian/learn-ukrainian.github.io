@@ -20,7 +20,7 @@ REAL = product_policy.default_policy_path()
 
 
 def _stub_document() -> dict:
-    # The v1 safety envelope (product_policy), not machinery's current seats: machinery 0.1.88 admits the
+    # The v1 safety envelope (product_policy), not machinery's current seats: machinery admits the
     # Opus seat, but a v1 product policy may not admit it (CTO decision B; schema v2 is a separate change).
     document = {
         "schema": product_policy.SCHEMA,
@@ -193,12 +193,11 @@ def test_review_receipt_decision(policy, case, authors, expected) -> None:
     if expected not in (LOOKALIKE, INVALID):
         contributing, remaining = ukrainian_seats.ukrainian_quorum(authors, ukrainian_seats.UKRAINIAN_SEAT_FAMILIES)
         if case == "mixed-authors":
-            # Designated approval C-9148 (machinery #1906) replaced the 0.1.88 ruling: with openai and google both
-            # authors, the one independent family left (anthropic) is the quorum from 0.1.92 (remaining 0); 0.1.91
-            # still reports 1. Pin only what holds in both: anthropic alone contributes, no author family does.
+            # With openai and google both authors, anthropic is the sole independent family left and
+            # satisfies the Ukrainian quorum on its own (remaining == 0; machinery #1906).
             assert contributing == ("anthropic",)
             assert not set(contributing) & authors
-            assert remaining in (0, 1)
+            assert remaining == 0
         else:
             assert remaining == 0 and frozenset(contributing) == frozenset(expected)
 

@@ -22,6 +22,10 @@ import scripts  # noqa: F401  (binds the product roots for the installed release
 
 from lu_machinery.common import github_client
 
+from scripts.lib.request_identity import build_user_agent
+
+USER_AGENT = build_user_agent("learn-ukrainian-open-dataset-hydrate")
+
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATASET_ROOT = ROOT / "data" / "lexicon-dataset"
 DEFAULT_POINTER = ROOT / "registry" / "lexicon-dataset.pointer.json"
@@ -104,7 +108,7 @@ def download_asset(pointer: dict[str, Any], *, repo: str) -> bytes:
     asset_url = pointer.get("asset_url")
     if not isinstance(asset_url, str) or not asset_url:
         raise OpenDatasetHydrationError("open dataset pointer lacks asset_url")
-    request = Request(asset_url, headers={"User-Agent": "learn-ukrainian-open-dataset-hydrate/1.0"})
+    request = Request(asset_url, headers={"User-Agent": USER_AGENT})
     with github_client.http_open(request, timeout=60) as response:
         return response.read()
 

@@ -32,9 +32,11 @@ import scripts  # noqa: F401  (binds the product roots for the installed release
 
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
 
+from scripts.lib.request_identity import build_user_agent
+
 DEFAULT_OUTPUT = ROOT / "data" / "lexicon" / "cache" / "wikipedia_relation_candidates.json"
 WIKIPEDIA_API = "https://uk.wikipedia.org/w/api.php"
-USER_AGENT = "learn-ukrainian-relation-miner/1.0 (https://learn-ukrainian.github.io)"
+USER_AGENT = build_user_agent("learn-ukrainian-relation-miner")
 ARTICLE_TITLES = ("Пароніми", "Синоніми", "Антоніми", "Омоніми")
 
 _WORD = (

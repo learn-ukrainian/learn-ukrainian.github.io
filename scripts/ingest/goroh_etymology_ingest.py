@@ -27,14 +27,18 @@ except ModuleNotFoundError:  # run by path: put the repository root on sys.path
     import scripts  # noqa: F401  (binds the product roots for the installed release)
 from lu_machinery.lib.readonly_sqlite import refuse_writable_corpus_database
 
+from scripts.lib.request_identity import build_user_agent
+
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_DB = None  # Selected by the connection owner at call time.
 DEFAULT_MANIFEST = REPO / "site" / "src" / "data" / "lexicon-manifest.json"
 GOROH_BASE = "https://goroh.pp.ua/Етимологія"
-DEFAULT_USER_AGENT = (
-    "learn-ukrainian-goroh-etymology/1.0 "
-    "(noncommercial educational lookup; issue 2882; "
-    "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+DEFAULT_USER_AGENT = build_user_agent(
+    "learn-ukrainian-goroh-etymology",
+    "1.0",
+    "noncommercial educational lookup",
+    "issue 2882",
+    plus_contact=False,
 )
 
 GOROH_SCHEMA_SQL = """

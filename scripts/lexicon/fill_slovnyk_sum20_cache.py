@@ -28,11 +28,9 @@ from scripts.lexicon.enrich_manifest import (
     _slovnyk_cache_path,
     _slovnyk_lookup_word,
 )
+from scripts.lib.request_identity import build_user_agent
 
-USER_AGENT = (
-    "learn-ukrainian-word-atlas/1.0 "
-    "(+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
-)
+USER_AGENT = build_user_agent("learn-ukrainian-word-atlas")
 
 
 def fetch_newsum_curl(

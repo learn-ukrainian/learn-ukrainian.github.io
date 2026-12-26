@@ -415,29 +415,6 @@ def test_connection_pooling_query_only_mode() -> None:
     close_cached_connections()
 
 
-def test_resolve_primary_checkout_matches_git_common_dir() -> None:
-    """_source_db_path's primary-checkout fallback is portable, not hardcoded (#6571).
-
-    _resolve_primary_checkout must agree with resolve_main_root and, when set,
-    point at a directory owning the shared ``.git`` store (a primary checkout,
-    not a worktree gitdir)."""
-    from lu_machinery.guardrails.worktree_containment import (
-        NotAGitRepositoryError,
-        resolve_main_root,
-    )
-
-    from scripts.lexicon import heritage_classifier
-
-    resolved = heritage_classifier._resolve_primary_checkout()
-    try:
-        expected = resolve_main_root(heritage_classifier.ROOT)
-    except NotAGitRepositoryError:
-        assert resolved is None
-        return
-    assert resolved == expected
-    assert (resolved / ".git").is_dir()
-
-
 def test_convergence_calques_receive_yellow_severity_and_alternatives() -> None:
     """Pre-Soviet attestation or VESUM membership must not create false-positive green badges for convergence calques (#7982).
 

@@ -18,7 +18,7 @@ def link_server(statuses, *, reject_old_agent=False, retry_after=None):
             agent = self.headers.get("User-Agent", "")
             seen.append(agent)
             status = statuses[min(len(seen) - 1, len(statuses) - 1)]
-            if reject_old_agent and not agent.startswith("Mozilla/5.0 (compatible; learn-ukrainian-linkcheck/"):
+            if reject_old_agent and not agent.startswith("learn-ukrainian-linkcheck/"):
                 status = 403
             self.send_response(status)
             self.send_header("Content-Type", "text/html")
@@ -62,7 +62,8 @@ def test_link_check_local_http_server(monkeypatch, statuses, reject_old, expecte
     assert result["http_status"] == expected
     assert len(seen) == calls
     assert all("learn-ukrainian-linkcheck/1.0" in agent for agent in seen)
-    assert all("+https://github.com/learn-ukrainian/learn-ukrainian.github.io" in agent for agent in seen)
+    assert all("+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues" in agent for agent in seen)
+    assert all("Mozilla" not in agent for agent in seen)
     assert len(delays) == (2 if expected == 503 else 1 if statuses[0] == 429 else 0)
     # The persisted checked shape is unchanged, including for failed checks.
     assert set(result) == {"http_status", "final_url", "content_type", "date"}

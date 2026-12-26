@@ -519,7 +519,7 @@ def generate_mdx(
     is_ukrainian_forced = False
     lvl = level.lower()
     is_a1 = lvl.startswith('a1')
-    is_a2_2_preview = lvl.startswith('a2') and module_num >= 9
+    is_a2_2_preview = lvl.startswith('a2') and module_num >= 8
     if (
         lvl in SEMINAR_LEVELS
         or any(lvl.startswith(p) for p in ['b2', 'c1', 'c2', 'lit'])
@@ -853,7 +853,6 @@ sidebar:
         "import Select from '@site/src/components/Select';",
         "import Translate from '@site/src/components/Translate';",
         "import MarkTheWords from '@site/src/components/MarkTheWords';",
-        "import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';",
         "import HighlightMorphemes from '@site/src/components/HighlightMorphemes';",
         "import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';",
     ]

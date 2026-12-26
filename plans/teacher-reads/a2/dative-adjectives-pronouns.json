@@ -1,0 +1,24 @@
+{
+  "page": "a2/dative-adjectives-pronouns",
+  "fingerprint": "sha256-v2-b64:r0xKkFRjrR2qYa1BB3uwdCB6MvoUZCed2CKksjlsplc",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "103de10a694a2cfe5c24dfdc76c71d728db9ba9ed5d4167a5642fee6b51b53e7",
+  "model": "gemini-4-neon",
+  "date": "2026-12-26",
+  "recordings_checked": false,
+  "could_count": 4,
+  "about_plan": [
+    "The plan title and examples need нашій учительці under §23.",
+    "The plural section lists only -им. It needs -ім and the spelling -їм as well.",
+    "Distinguish possessives from adjective endings and include plural possessives. Explain when speakers prefer свій.",
+    "Review the literal English glosses and the level of grammar terminology in the vocabulary hints.",
+    "The self-check supplies its own answers. The opening school grades and university setting also need a consistent context.",
+    "The subtitle omits demonstratives. Both sides of the example дати його брату → його братові are already dative.",
+    "The word target encourages repetition. Retain the three-case contrast in a format that fits a phone."
+  ],
+  "must": [],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:r0xKkFRjrR2qYa1BB3uwdCB6MvoUZCed2CKksjlsplc\", \"plan_sha256\": \"103de10a694a2cfe5c24dfdc76c71d728db9ba9ed5d4167a5642fee6b51b53e7\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Прикметники в давальному відмінку: безкраїй accurately models Pravopys 2019 § 103 and is glossed in context, though noting that -їй adjectives are rare at A2 would help learners focus first on everyday -ий and -ій adjectives.\", \"Мій, твій, наш, ваш: the section also teaches invariable його/її and inflected їхній, so a broader heading like Присвійні займенники would make those forms easier to find when scanning.\", \"Давальний і родовий відмінки: adding a compact side-by-side table across all genders and plural (including neuter and plural rows alongside the masculine/feminine examples) would make the -ого/-ої/-их vs -ому/-ій/-им contrast quicker to scan.\", \"Словник: adding plural dative pronoun entries (моїм, нашим, цим, їхнім) would round out the singular dative forms currently on the vocabulary cards.\"], \"about_plan\": [\"plan.md uses нашій вчительці / нашій новій вчительці in title, objectives, content_outline, grammar, and Підсумок, violating Pravopys 2019 § 23.1.1 euphony after consonant й (the finished page rightly fixes this to нашій учительці / нашій новій учительці).\", \"plan.md states Закінчення множини для всіх родів: -им (in objectives, content_outline, grammar, and Підсумок), omitting soft-group plural dative -ім (синім, середнім) and -їм (безкраїм) per Pravopys 2019 § 103 despite teaching soft-group синій and середній (the finished page rightly adds -ім and -їм).\", \"plan.md vocabulary_hints glosses dative forms with 'to ...' (e.g., to my, to the new), which can mislead beginners into equating dative with English 'to' rather than verbs like допомагати, дякувати, and радіти (the finished page rightly drops 'to').\", \"plan.md Підсумок self-check asks Як сказати українською «моєму старшому братові» та «нашій новій вчительці»?, putting the Ukrainian answer inside the prompt (the finished page rightly replaces it with nominative phrases to decline).\"]}",
+  "response_sha256": "cdc143271abad5c4536a9a3d9d2f2e2c6111ef90bfcede706b71c7e72b0033e8",
+  "must_count": 0,
+  "recorded_at": "2026-12-26T03:04:35Z"
+}

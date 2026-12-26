@@ -29,7 +29,10 @@ from lu_machinery.common.jsonl import jsonl_lines as split_jsonl_lines
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
 from lu_machinery.opsec.needles import home_dir_pattern, load_needles
 
+from scripts.lib.request_identity import build_user_agent
 from scripts.projects.open_model_data.paths import resolve_open_model_path
+
+USER_AGENT = build_user_agent("learn-ukrainian-uldr-miner")
 
 
 def resolve_data_path(rel_path: str) -> Path:
@@ -537,7 +540,7 @@ def query_r2u_safe(
 
     url = f"https://r2u.org.ua/s?w={urllib.request.quote(norm)}"
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "ULDR-Phase3-Miner/1.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(req, timeout=10) as response:
             if response.status != 200:
                 return R2ULookupStatus.SOURCE_UNAVAILABLE, []

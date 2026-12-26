@@ -1069,3 +1069,78 @@ def test_pack_video_title_must_be_nonblank():
     assert validator.is_valid({**record, "title": "How are you?"})
     for blank in ("", "   "):
         assert not validator.is_valid({**record, "title": blank})
+
+
+def test_verify_bound_ulif_homonym_roundtrip_matches_builder(synthetic_vesum, synthetic_sources, tmp_path, monkeypatch):
+    """Defect: verify_words_store omits bound ULIF homonym on stress_for_form and rejects дякувати#1 stores built by build_words (#13883 AC-02)."""
+    from scripts.verification import stress
+
+    with sqlite3.connect(synthetic_vesum) as conn:
+        conn.execute("DELETE FROM forms_all")
+        conn.execute("DELETE FROM form_markers")
+        conn.execute(
+            "INSERT INTO forms_all VALUES (1, 107353, 'дякую', 'дякувати', 'verb', 'verb:imperf:pres:s:1', '', 'src:1')"
+        )
+    with sqlite3.connect(synthetic_sources) as conn:
+        conn.execute("DELETE FROM ulif_dictua_entries")
+        conn.execute("DELETE FROM ulif_dictua_sections")
+        conn.execute(
+            "CREATE TABLE ulif_forms_build (id INTEGER, state TEXT, parser_version TEXT, "
+            "total_entries INTEGER, entries_done INTEGER, entries_failed INTEGER, total_forms INTEGER, "
+            "started_at TEXT, finished_at TEXT, source_fingerprint TEXT)"
+        )
+        conn.execute(
+            "INSERT INTO ulif_forms_build VALUES (1, 'complete', 'ulif-forms-v4', 2, 2, 0, 2, "
+            "'2026-09-30T00:00:00Z', '2026-09-30T00:01:00Z', 'fp-dyak')"
+        )
+        conn.execute(
+            "CREATE TABLE ulif_forms (id INTEGER, entry_id INTEGER, entry_key TEXT, form_unstressed TEXT, "
+            "form_stressed TEXT, stress_vowel_indices TEXT, grammatical_tags TEXT, unmapped_labels TEXT, "
+            "variant_order INTEGER, preposition TEXT, marked_asterisk INTEGER, is_lemma INTEGER, "
+            "is_invariable INTEGER, dual_stress_flag INTEGER, pedagogical_stressed_form TEXT, "
+            "source_page_sha256 TEXT, parser_version TEXT, source_entry_fingerprint TEXT)"
+        )
+        conn.executemany(
+            "INSERT INTO ulif_dictua_entries VALUES (?,?,?,?,?,?,?,?,?)",
+            [
+                (66678, "дякувати", 1, "дя́кувати", "дієслово недоконаного виду", "(складати подяку)", 1, "ok", "2026-09-23"),
+                (66679, "дякувати", 2, "дякува́ти", "дієслово недоконаного виду", "(бути за дяка)", 1, "ok", "2026-09-23"),
+            ],
+        )
+        conn.executemany(
+            "INSERT INTO ulif_forms VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            [
+                (900001, 66678, "дякувати#1", "дякую", "дя́кую", "[1]", '["pres", "s", "1"]', "[]", 1, "", 0, 0, 0, 0, "дя́кую", "p1", "ulif-forms-v4", "f1"),
+                (900002, 66679, "дякувати#2", "дякую", "дяку́ю", "[3]", '["pres", "s", "1"]', "[]", 1, "", 0, 0, 0, 0, "дяку́ю", "p2", "ulif-forms-v4", "f2"),
+            ],
+        )
+
+    vesum_rows = [{"lemma": "дякувати", "pos": "verb", "tags": "verb:imperf:pres:s:1"}]
+    monkeypatch.setattr(stress, "_vesum_lookup", lambda form: vesum_rows if form.lower() == "дякую" else [])
+
+    req_path = tmp_path / "req.yaml"
+    req_path.write_text(
+        yaml.safe_dump(
+            {
+                "request_schema": 1,
+                "level": "a1",
+                "words": [
+                    {
+                        "lemma": "дякувати",
+                        "pos": "verb",
+                        "want": "new",
+                        "entry": {"source": "ulif", "homonym_index": 1},
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    with sources.Sources(sources_db=synthetic_sources, vesum_db=synthetic_vesum) as api:
+        built = words.build_words("a1", req_path, evidence_dir=tmp_path, sources_instance=api, dry_run=False)
+    assert built["store"]["words"][0]["forms"][0]["stressed"] == "дя́кую"
+
+    checked = _verify(synthetic_sources, synthetic_vesum, tmp_path, strict=True)
+    assert checked["status"] == "ok", checked
+    assert checked["errors"] == []

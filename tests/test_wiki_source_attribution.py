@@ -14,8 +14,6 @@ sys.path.insert(0, os.path.join(_project_root, "scripts"))
 
 @pytest.fixture
 def attribution_db(tmp_path, monkeypatch):
-    from wiki import source_attribution
-
     db_path = tmp_path / "sources.db"
     conn = sqlite3.connect(str(db_path))
     conn.executescript(
@@ -139,7 +137,7 @@ def attribution_db(tmp_path, monkeypatch):
     conn.commit()
     conn.close()
 
-    monkeypatch.setattr(source_attribution, "DEFAULT_DB_PATH", db_path)
+    monkeypatch.setenv("LU_SOURCES_DB", str(db_path))
     return db_path
 
 
@@ -278,39 +276,44 @@ def test_effective_db_path_falls_back_to_main_checkout_from_worktree(tmp_path, m
 
     repo_root = tmp_path
     worktree_root = repo_root / ".worktrees" / "codex-demo"
-    local_db = worktree_root / "data" / "sources.db"
+    gitdir = repo_root / ".git" / "worktrees" / "codex-demo"
+    gitdir.mkdir(parents=True)
+    worktree_root.mkdir(parents=True)
+    (worktree_root / ".git").write_text(f"gitdir: {gitdir}\n", encoding="utf-8")
     shared_db = repo_root / "data" / "sources.db"
-    local_db.parent.mkdir(parents=True)
     shared_db.parent.mkdir(parents=True)
-    local_db.write_bytes(b"")
     shared_db.write_bytes(b"sqlite")
 
+    monkeypatch.delenv("LU_SOURCES_DB", raising=False)
     monkeypatch.setattr(source_attribution, "PROJECT_ROOT", worktree_root)
-    monkeypatch.setattr(source_attribution, "DEFAULT_DB_PATH", local_db)
 
     assert source_attribution._effective_db_path() == shared_db
 
 
 def test_effective_db_path_falls_back_from_deep_dispatch_worktree(tmp_path, monkeypatch) -> None:
-    """delegate.py nests worktrees as .worktrees/dispatch/<agent>/<name> — the
-    fallback must walk UP to the `.worktrees` ancestor, not only match a direct
-    parent (folk Session-20b: deep worktrees silently got an EMPTY DB → wiki
-    compiles produced 0-source registries → source_grounding always failed)."""
+    """Deep dispatch worktrees without a local store resolve the main-checkout DB."""
     from wiki import source_attribution
 
     repo_root = tmp_path
     worktree_root = repo_root / ".worktrees" / "dispatch" / "claude" / "folk-wiki-batch"
-    local_db = worktree_root / "data" / "sources.db"
+    gitdir = repo_root / ".git" / "worktrees" / "folk-wiki-batch"
+    gitdir.mkdir(parents=True)
+    worktree_root.mkdir(parents=True)
+    (worktree_root / ".git").write_text(f"gitdir: {gitdir}\n", encoding="utf-8")
     shared_db = repo_root / "data" / "sources.db"
-    local_db.parent.mkdir(parents=True)
     shared_db.parent.mkdir(parents=True)
-    local_db.write_bytes(b"")          # 0-byte placeholder sqlite auto-creates
-    shared_db.write_bytes(b"sqlite")   # populated main-checkout DB
+    shared_db.write_bytes(b"sqlite")
 
+    monkeypatch.delenv("LU_SOURCES_DB", raising=False)
     monkeypatch.setattr(source_attribution, "PROJECT_ROOT", worktree_root)
-    monkeypatch.setattr(source_attribution, "DEFAULT_DB_PATH", local_db)
 
     assert source_attribution._effective_db_path() == shared_db
+
+    local_db = worktree_root / "data" / "sources.db"
+    local_db.parent.mkdir(parents=True)
+    local_db.write_bytes(b"")
+    with pytest.raises(ValueError, match="worktree_local_store"):
+        source_attribution._effective_db_path()
 
 
 def test_effective_db_path_prefers_local_populated_db(tmp_path, monkeypatch) -> None:
@@ -321,8 +324,8 @@ def test_effective_db_path_prefers_local_populated_db(tmp_path, monkeypatch) -> 
     local_db.parent.mkdir(parents=True)
     local_db.write_bytes(b"sqlite")
 
+    monkeypatch.delenv("LU_SOURCES_DB", raising=False)
     monkeypatch.setattr(source_attribution, "PROJECT_ROOT", tmp_path)
-    monkeypatch.setattr(source_attribution, "DEFAULT_DB_PATH", local_db)
 
     assert source_attribution._effective_db_path() == local_db
 
@@ -339,7 +342,6 @@ def test_effective_db_path_honors_env_override(tmp_path, monkeypatch) -> None:
     override_db.write_bytes(b"scratch-sqlite")
 
     monkeypatch.setattr(source_attribution, "PROJECT_ROOT", tmp_path)
-    monkeypatch.setattr(source_attribution, "DEFAULT_DB_PATH", local_db)
     monkeypatch.setenv("LU_SOURCES_DB", str(override_db))
 
     assert source_attribution._effective_db_path() == override_db
@@ -349,12 +351,7 @@ def test_effective_db_path_env_override_refuses_network_path(tmp_path, monkeypat
     from wiki import source_attribution
 
     monkeypatch.setattr(source_attribution, "PROJECT_ROOT", tmp_path)
-    monkeypatch.setattr(
-        source_attribution,
-        "_import_is_network_filesystem_path",
-        lambda: (lambda _path: True),
-    )
-    monkeypatch.setenv("LU_SOURCES_DB", str(tmp_path / "network" / "sources.db"))
+    monkeypatch.setenv("LU_SOURCES_DB", "//unreachable/UkrainianData/sources.db")
 
     with pytest.raises(ValueError, match="network storage"):
         source_attribution._effective_db_path()

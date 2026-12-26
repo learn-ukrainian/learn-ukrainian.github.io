@@ -1,0 +1,531 @@
+{
+  "schema": "page-workflow.v1",
+  "kind": "history",
+  "title": "History lessons",
+  "url_template": "/hist/{slug}/",
+  "pages": {
+    "page_file": "site/src/data/history/lessons/{slug}/lesson.json",
+    "title_field": "title",
+    "published_field": "published",
+    "discovery": [
+      "plans/history-drafts/{slug}-sources/sources.md",
+      "plans/history-drafts/{slug}/dossier.md",
+      "plans/history-drafts/{slug}/draft.md",
+      "site/src/data/history/lessons/{slug}/lesson.json"
+    ],
+    "exclude_slugs": ["sofia-walls-team"]
+  },
+  "steps": [
+    {
+      "id": "sources",
+      "title": "Collect the dossier and sources independently of the writers",
+      "required_for_publish": true,
+      "required_since": "2026-12-26",
+      "needs": [],
+      "redo": {
+        "role": "collector",
+        "invalidates": [
+          "scenes",
+          "draft",
+          "fact_check",
+          "edit",
+          "additions",
+          "render",
+          "hidden_page",
+          "language_check",
+          "source_check",
+          "teacher_read",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "docs/bio-epic/how-history-and-biographies-were-made.md",
+        "name": "Collect the dossier and sources independently of the writers",
+        "private": false
+      },
+      "inputs": [],
+      "proof": {
+        "kind": "file",
+        "path": "plans/history-drafts/{slug}-sources/sources.md",
+        "paths": [
+          "plans/history-drafts/{slug}/sources.md"
+        ]
+      }
+    },
+    {
+      "id": "scenes",
+      "title": "List the scenes the sources support and choose which to tell",
+      "required_for_publish": true,
+      "required_since": "2026-12-26",
+      "needs": ["sources"],
+      "redo": {
+        "role": "first-writer",
+        "invalidates": [
+          "draft",
+          "fact_check",
+          "edit",
+          "additions",
+          "render",
+          "hidden_page",
+          "language_check",
+          "source_check",
+          "teacher_read",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "docs/bio-epic/how-history-and-biographies-were-made.md",
+        "name": "List the scenes the sources support and choose which to tell",
+        "private": false
+      },
+      "inputs": [
+        "plans/history-drafts/{slug}-sources/sources.md"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "plans/history-drafts/{slug}/scenes.md"
+      }
+    },
+    {
+      "id": "draft",
+      "title": "Write the first text from the chosen scenes",
+      "required_for_publish": true,
+      "required_since": "2026-12-26",
+      "needs": ["scenes"],
+      "redo": {
+        "role": "first-writer",
+        "invalidates": [
+          "fact_check",
+          "edit",
+          "additions",
+          "render",
+          "hidden_page",
+          "language_check",
+          "source_check",
+          "teacher_read",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "docs/runbooks/one-page-one-pull-request.md",
+        "name": "Write the first text from the chosen scenes",
+        "private": false
+      },
+      "inputs": [
+        "plans/history-drafts/{slug}-sources/sources.md",
+        "plans/history-drafts/{slug}/scenes.md"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "plans/history-drafts/{slug}/draft.md"
+      }
+    },
+    {
+      "id": "fact_check",
+      "title": "Check each sentence against the sources with a second model",
+      "required_for_publish": true,
+      "required_since": "2026-12-26",
+      "needs": ["draft"],
+      "redo": {
+        "role": "first writer and another model",
+        "invalidates": [
+          "edit",
+          "additions",
+          "render",
+          "hidden_page",
+          "language_check",
+          "source_check",
+          "teacher_read",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "docs/bio-epic/how-history-and-biographies-were-made.md",
+        "name": "Check each sentence against the sources with a second model",
+        "private": false
+      },
+      "inputs": [
+        "plans/history-drafts/{slug}-sources/sources.md",
+        "plans/history-drafts/{slug}/draft.md"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "plans/history-drafts/{slug}/fact-check.md"
+      }
+    },
+    {
+      "id": "edit",
+      "title": "Edit the draft in a different model family and explain the changes",
+      "required_for_publish": true,
+      "required_since": "2026-12-26",
+      "needs": ["fact_check"],
+      "redo": {
+        "role": "second-writer",
+        "invalidates": [
+          "additions",
+          "render",
+          "hidden_page",
+          "language_check",
+          "source_check",
+          "teacher_read",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "docs/runbooks/one-page-one-pull-request.md",
+        "name": "Edit the draft in a different model family and explain the changes",
+        "private": false
+      },
+      "inputs": [
+        "plans/history-drafts/{slug}-sources/sources.md",
+        "plans/history-drafts/{slug}/draft.md",
+        "plans/history-drafts/{slug}/fact-check.md"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "plans/history-drafts/{slug}/changes.md"
+      }
+    },
+    {
+      "id": "additions",
+      "title": "Record each added or changed fact with the exact source passage",
+      "required_for_publish": true,
+      "required_since": "2026-12-26",
+      "needs": ["edit"],
+      "redo": {
+        "role": "second-writer",
+        "invalidates": [
+          "render",
+          "hidden_page",
+          "language_check",
+          "source_check",
+          "teacher_read",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "docs/bio-epic/how-history-and-biographies-were-made.md",
+        "name": "Record each added or changed fact with the exact source passage",
+        "private": false
+      },
+      "inputs": [
+        "plans/history-drafts/{slug}-sources/sources.md",
+        "plans/history-drafts/{slug}/draft.md",
+        "plans/history-drafts/{slug}/changes.md"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "plans/history-drafts/{slug}/additions.md"
+      }
+    },
+    {
+      "id": "render",
+      "title": "Build the lesson for import, including myths and the evidence against them",
+      "required_for_publish": true,
+      "required_since": "2026-12-26",
+      "needs": ["additions"],
+      "redo": {
+        "role": "second-writer",
+        "invalidates": [
+          "hidden_page",
+          "language_check",
+          "source_check",
+          "teacher_read",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "docs/bio-epic/how-history-and-biographies-were-made.md",
+        "name": "Build the lesson for import, including myths and the evidence against them",
+        "private": false
+      },
+      "inputs": [
+        "plans/history-drafts/{slug}/draft.md",
+        "plans/history-drafts/{slug}/additions.md"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "plans/history-drafts/{slug}/render/draft.html"
+      }
+    },
+    {
+      "id": "hidden_page",
+      "title": "Import the approved lesson unchanged as a hidden page with its announcement and name its phone and desktop pictures in the pull request",
+      "required_for_publish": true,
+      "required_since": "2026-12-26",
+      "needs": ["render"],
+      "redo": {
+        "role": "second-writer",
+        "invalidates": [
+          "language_check",
+          "source_check",
+          "teacher_read",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "docs/runbooks/new-page.md",
+        "name": "Import the approved lesson unchanged as a hidden page with its announcement and name its phone and desktop pictures in the pull request",
+        "private": false
+      },
+      "inputs": [
+        "plans/history-drafts/{slug}/render/draft.html",
+        "plans/history-drafts/{slug}/render/SHA256SUMS"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "site/src/data/history/lessons/{slug}/lesson.json"
+      }
+    },
+    {
+      "id": "language_check",
+      "title": "Check the page and announcement against the dictionaries",
+      "required_for_publish": true,
+      "required_since": "2026-12-26",
+      "needs": ["hidden_page"],
+      "redo": {
+        "role": "second-writer",
+        "invalidates": [
+          "source_check",
+          "teacher_read",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "docs/runbooks/one-page-one-pull-request.md",
+        "name": "Check the page and announcement against the dictionaries",
+        "private": false
+      },
+      "inputs": [
+        "site/src/data/history/lessons/{slug}/lesson.json"
+      ],
+      "proof": {
+        "kind": "language_check",
+        "path": "site/src/data/language-checks/hist/{slug}.json"
+      }
+    },
+    {
+      "id": "source_check",
+      "title": "Compare each statement against the opened source, settle findings and recheck corrected sentences",
+      "required_for_publish": true,
+      "required_since": "2026-12-26",
+      "needs": ["language_check"],
+      "redo": {
+        "role": "two independent checkers from different companies, then the repair editor",
+        "invalidates": [
+          "language_check",
+          "teacher_read",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "docs/bio-epic/source-check.md",
+        "name": "Compare each statement against the opened source, settle findings and recheck corrected sentences",
+        "private": false
+      },
+      "inputs": [
+        "site/src/data/history/lessons/{slug}/lesson.json",
+        "plans/history-drafts/{slug}-sources/sources.md"
+      ],
+      "proof": {
+        "kind": "source_check",
+        "path": "site/src/data/source-checks/hist/{slug}.json",
+        "min_checkers": 2,
+        "one_checker_until": "2026-12-24T16:00:00Z"
+      }
+    },
+    {
+      "id": "teacher_read",
+      "title": "Gemini Neon reads the finished page with the private tutor text and the plan",
+      "required_for_publish": true,
+      "required_since": "2026-12-26",
+      "needs": ["source_check"],
+      "redo": {
+        "role": "teacher-reader",
+        "invalidates": ["teacher_repairs", "teacher_reread", "final_read", "publish", "live_check"]
+      },
+      "prompt": {
+        "name": "ukrainian-tutor/gemini-gem.md",
+        "sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+        "private": true
+      },
+      "inputs": [
+        "site/src/data/history/lessons/{slug}/lesson.json",
+        "site/src/data/language-checks/hist/{slug}.json",
+        "site/src/data/source-checks/hist/{slug}.json"
+      ],
+      "proof": {
+        "kind": "teacher_read",
+        "path": "plans/teacher-reads/hist/{slug}.json"
+      }
+    },
+    {
+      "id": "teacher_repairs",
+      "title": "Repair each confirmed point and repeat affected checks, or decline it with evidence",
+      "required_for_publish": true,
+      "required_since": "2026-12-26",
+      "needs": ["teacher_read"],
+      "redo": {
+        "role": "page-worker",
+        "invalidates": ["language_check", "source_check", "teacher_reread", "final_read", "publish", "live_check"]
+      },
+      "prompt": {
+        "path": "docs/runbooks/new-page.md",
+        "name": "Repair each confirmed point and repeat affected checks, or decline it with evidence",
+        "private": false
+      },
+      "inputs": [
+        "site/src/data/history/lessons/{slug}/lesson.json",
+        "plans/teacher-reads/hist/{slug}.json"
+      ],
+      "proof": {
+        "kind": "teacher_read",
+        "path": "plans/teacher-reads/hist/{slug}.json",
+        "require_settled": true
+      }
+    },
+    {
+      "id": "teacher_reread",
+      "title": "Gemini Neon rereads changed text until every point is settled",
+      "required_for_publish": true,
+      "required_since": "2026-12-26",
+      "needs": ["source_check", "teacher_repairs"],
+      "redo": {
+        "role": "teacher-reader",
+        "invalidates": ["final_read", "publish", "live_check"]
+      },
+      "prompt": {
+        "name": "ukrainian-tutor/gemini-gem.md",
+        "sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+        "private": true
+      },
+      "inputs": [
+        "site/src/data/history/lessons/{slug}/lesson.json",
+        "plans/teacher-reads/hist/{slug}.json"
+      ],
+      "proof": {
+        "kind": "teacher_read",
+        "path": "plans/teacher-reads/hist/{slug}.json",
+        "require_exact_fingerprint": true
+      }
+    },
+    {
+      "id": "final_read",
+      "title": "With the switch in the same pull request, an independent Ukrainian reviewer reads the finished page on the exact pushed commit",
+      "required_for_publish": true,
+      "required_since": "2026-12-26",
+      "needs": ["teacher_reread"],
+      "redo": {
+        "role": "reviewer",
+        "invalidates": ["publish", "live_check"]
+      },
+      "prompt": {
+        "path": "docs/runbooks/new-page.md",
+        "name": "With the switch in the same pull request, an independent Ukrainian reviewer reads the finished page on the exact pushed commit",
+        "private": false
+      },
+      "inputs": [
+        "site/src/data/history/lessons/{slug}/lesson.json",
+        "site/src/data/language-checks/hist/{slug}.json",
+        "site/src/data/source-checks/hist/{slug}.json",
+        "plans/teacher-reads/hist/{slug}.json"
+      ],
+      "proof": {
+        "kind": "github_verdict",
+        "profile": "ukrainian"
+      }
+    },
+    {
+      "id": "publish",
+      "title": "Land the reviewed pull request, switch included, with green CI and no open conditions",
+      "required_for_publish": true,
+      "required_since": "2026-12-26",
+      "needs": ["final_read"],
+      "redo": {
+        "role": "coordinator or assigned worker",
+        "invalidates": ["live_check"]
+      },
+      "prompt": {
+        "path": "docs/runbooks/new-page.md",
+        "name": "Land the reviewed pull request, switch included, with green CI and no open conditions",
+        "private": false
+      },
+      "inputs": [
+        "site/src/data/history/lessons/{slug}/lesson.json",
+        "plans/teacher-reads/hist/{slug}.json"
+      ],
+      "proof": {
+        "kind": "json_field",
+        "path": "site/src/data/history/lessons/{slug}/lesson.json",
+        "field": "published",
+        "equals": true
+      }
+    },
+    {
+      "id": "live_check",
+      "title": "Check the public page after deployment and record it in a following pull request",
+      "required_for_publish": false,
+      "required_since": "2026-12-26",
+      "needs": ["publish"],
+      "redo": {
+        "role": "coordinator",
+        "invalidates": []
+      },
+      "prompt": {
+        "path": "docs/runbooks/new-page.md",
+        "name": "Check the public page after deployment and record it in a following pull request",
+        "private": false
+      },
+      "inputs": [
+        "/hist/{slug}/"
+      ],
+      "proof": {
+        "kind": "live_check",
+        "path": "plans/teacher-reads/live-checks/hist/{slug}.json",
+        "required_fields": ["page", "url", "checked_at", "fingerprint"]
+      }
+    }
+  ],
+  "owner_decision": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14660#issuecomment-8088775530",
+  "removed_steps": []
+}

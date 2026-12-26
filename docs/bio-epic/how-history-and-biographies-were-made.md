@@ -26,7 +26,9 @@ How true are the published pages? After correction, a random sample of 573 sente
 
 From 2026-12-25 onward, every new life or history lesson runs on **one branch and one pull request** from the collector's
 first ten claims through the finished page: see [One Page, One Pull Request](../runbooks/one-page-one-pull-request.md)
-for stage ownership and keeping reviewers independent of every author family on the branch.
+for who holds the branch and how reviewers stay independent of every author family on it. Which steps a new page needs, in
+which order and with which proof, stands in [`life.json`](../../plans/workflow/life.json) and
+[`history.json`](../../plans/workflow/history.json). The text here explains how the work is done.
 
 1. **Sources.** A collector gathers letters, documents, chronicles and scholarly work into one file, the *source
    pack*. Each claim in it has a number, the exact words of its source (at most 25 words per excerpt), the page and a
@@ -44,7 +46,8 @@ for stage ownership and keeping reviewers independent of every author family on 
 4. **The page.** Only when that table is finished does the second writer build the page: map, timeline, word cards with
    stress, pictures with author and licence, questions, sources. Captions, dates and map cards get rows in the
    same table. The writer looks at the page at the width of a phone and of a computer (390 and 1440 pixels).
-5. **Into the site, hidden.** The page stands in the site data with `"published": false`. One shared test,
+5. **Into the site, hidden.** The page stands in the site data with `"published": false` and already has its announcement
+   in `whats_new`, so that every later check reads it too. One shared test,
    `trail-post-bio-series.test.ts`, holds hidden and public lives to the same rules, so a new life
    brings no test file of its own.
 6. **Every statement against its source.** Two models from different companies compare each statement of
@@ -57,15 +60,18 @@ for stage ownership and keeping reviewers independent of every author family on 
 7. **Corrections.** An editor opens the source for every finding before changing anything, because the checkers also
    err. A true finding is corrected in every place that repeats the fact. For a mistaken one the text stays, and
    the pull request says why. (Examples: [#14394](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14394), [#14414](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14414).)
-8. **Ukrainian review.** A model from another company than the writers reads the corrected text in full. It checks
-   language, stress and sources with the dictionaries. After corrections it reads again, until it approves. It
-   no longer checks whether each word exists and whether the cards have the stress of ULIF: the author runs one command
-   for that, and CI refuses a public page without its receipt
-   ([Dictionary Check](../runbooks/language-checks.md)).
-9. **Publication.** A small pull request sets `published`, adds a note in `whats_new` and puts the
-   person into `series.json`. The record of step 6 comes with it. No further approval is needed. The project's coordinating model publishes it and looks at
-   the live page. A correction of a public life goes through steps 6 to 8 for what changed, and keeps
-   its date and its place in the series. A real fault holds back its own page, not the others.
+8. **Teacher reading.** After the writers' checks and the dictionary check
+   ([Dictionary Check](../runbooks/language-checks.md)), Gemini Neon reads it with the tutor text, the
+   finished page and its plan (`scripts/review/teacher_read.py`); the page worker checks every point (repairs confirmed
+   ones or declines with proof) and repeats the teacher reading on what changed until nothing wrong is left, recording
+   the settled result in `plans/teacher-reads/`.
+9. **Ukrainian review of record.** A model from another company than the writers reads the corrected text in full. It
+   checks language, stress and sources with the dictionaries, and after corrections reads again until it approves.
+10. **Publication.** The pull request of the page itself sets `published` and puts the person into `series.json`, before the
+    review of step 9. A page that already landed hidden gets one small publication pull request with a fresh review. The
+    records of step 6 and step 8 come with it, and CI refuses a public page or a changed learner text without them. The
+    project's coordinating model publishes it and looks at the live page. A correction of a public life goes through steps 6 to 9 for what changed, and keeps its date and its place in the series. A real
+    fault holds back its own page, not the others.
 
 ### What both writers keep to
 
@@ -135,9 +141,6 @@ written for lives. The steps of the import and the shape of the data are in
   kind of reader, and marked where they got lost or bored. The last life with such a record is Olha ([#14241](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14241)).
   Early versions of five lessons had outside readers too: Saint Sophia, Trypillia, and the
   revolutions of 1990, 2004 and 2014. No later life or lesson has a record of it.
-- **An outside reader after publication.** On 21 December a model that knew nothing of the project read
-  several of the first public lives on the site ([#14176](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14176), [#14198](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14198)). For the pages published on 24 December we found no
-  such record; the live pages were only opened and looked at.
 
 ## How the Way of Work Changed
 

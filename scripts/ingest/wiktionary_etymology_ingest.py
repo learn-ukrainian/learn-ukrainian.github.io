@@ -28,6 +28,8 @@ except ModuleNotFoundError:  # run by path: put the repository root on sys.path
     import scripts  # noqa: F401  (binds the product roots for the installed release)
 from lu_machinery.lib.readonly_sqlite import refuse_writable_corpus_database
 
+from scripts.lib.request_identity import build_user_agent
+
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_DB = None  # Selected by the connection owner at call time.
 DEFAULT_MANIFEST = REPO / "site" / "src" / "data" / "lexicon-manifest.json"
@@ -39,10 +41,12 @@ WIKTIONARY_DUMP_URL = (
 )
 WIKTIONARY_DUMP_SHA256 = "a3544dc777eb152d0bdb57c394c0cf7074f0f0a3e70b0ec953449055dea5d604"
 DEFAULT_DUMP = REPO / "tmp" / "wiktionary" / WIKTIONARY_DUMP_FILENAME
-DEFAULT_USER_AGENT = (
-    "learn-ukrainian-wiktionary-etymology/1.0 "
-    "(noncommercial educational lookup; issue 2882; "
-    "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+DEFAULT_USER_AGENT = build_user_agent(
+    "learn-ukrainian-wiktionary-etymology",
+    "1.0",
+    "noncommercial educational lookup",
+    "issue 2882",
+    plus_contact=False,
 )
 
 WIKTIONARY_SCHEMA_SQL = """

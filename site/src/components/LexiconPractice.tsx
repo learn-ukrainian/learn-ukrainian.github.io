@@ -1837,15 +1837,6 @@ function levelsForPractice(): CefrLevel[] {
   return [...PUBLISHED_PRACTICE_LEVELS] as CefrLevel[];
 }
 
-/** Concatenate per-level decks into one cumulative deck (CEFR shards are disjoint). */
-function mergeDecks(decks: PracticeDeckData[], level: CefrLevel): PracticeDeckData {
-  if (decks.length === 0) throw new Error('mergeDecks called with no decks');
-  // Delegate to the shared extend for consistency (new deck identity for selector cache).
-  const [first, ...rest] = decks;
-  const base = { ...first, level };
-  return extendWithLowerDecks(base, rest);
-}
-
 /** Encode an Atlas lemma route from the verified lemmaId. */
 function atlasLemmaHref(lemmaId: string): string {
   return `/lexicon/${encodeURIComponent(lemmaId)}/`;
@@ -3368,10 +3359,12 @@ function LexiconPracticeIsland({
   // loaded deck and active key-set, so FSRS revision ticks still refresh due state
   // without rebuilding the full all-level candidate universe for curated/custom decks.
   const selectionDeck = useMemo(() => {
-    if (!deck || !deckLemmaKeySet) return deck;
-    const index = filterIndexByDeckFilter(deck.index, deckLemmaKeySet);
+    if (!deck) return deck;
+    const scoped = filterIndexByDeckFilter(deck.index, deckLemmaKeySet);
+    // Background cores can extend the deck after the one-word session was planned.
+    const index = focusedLemmaId ? scoped.filter(item => item.lemmaId === focusedLemmaId) : scoped;
     return index.length === deck.index.length ? deck : { ...deck, index };
-  }, [deck, deckLemmaKeySet]);
+  }, [deck, deckLemmaKeySet, focusedLemmaId]);
 
   // Case shortcuts from earlier reviews would open cloze-only sessions.
   const weakChips = useMemo(() => dictionaryCounts?.cloze === 0 ? [] : weakCaseChips(reviewLog),
@@ -3541,7 +3534,7 @@ function LexiconPracticeIsland({
   async function ensureDeck(
     includeCloze = shouldLoadCloze(mode),
     options: { level?: CefrLevel; force?: boolean; deckFilter?: string } = {},
-  ): Promise<PracticeDeckData | null> {
+  ): Promise<PracticeDeckData | null | undefined> {
     // `level`/`force`/`deckFilter` are passed explicitly on a level or deck change so we
     // don't read the stale `learnerLevel`/`deck`/`selectedDeckFilter` closures before
     // their state updates have flushed.
@@ -3567,9 +3560,7 @@ function LexiconPracticeIsland({
       let deckKeyResolutions: Map<string, DeckKeyResolution> | null = null;
 
       if (!nextDeck) {
-        // PROGRESSIVE: Load the SELECTED level's core shards (index + lexemes) FIRST.
-        // The session can start on this deck immediately; every other published level
-        // is backgrounded because the learner level is a preference, not a cap.
+        // Load the selected core first. The learner level is a preference, not a cap.
         const indexUrl = `${shardBaseUrl}/practice-index.${targetLevel}.json`;
         const lexUrl = `${shardBaseUrl}/practice-lexemes.${targetLevel}.json`;
         const [indexShard, lexemeShard] = await Promise.all([
@@ -3584,42 +3575,6 @@ function LexiconPracticeIsland({
             shardJsonCacheRef.current,
           );
           nextDeck = ensureDeckCustomSetCoverage(nextDeck, deckLemmaKeys, deckKeyResolutions);
-        }
-        // The first committed deck must already contain Atlas-enriched custom
-        // entries; background growth may safely extend it after this.
-        if (deckRequestId.current === requestId) setDeck(nextDeck);
-
-        // Fire-and-forget background load of the remaining *cores*. Merge into live pool
-        // as they arrive; selector cache per deck identity (#4656) receives the new deck
-        // object and recomputes candidates for the grown pool on next select (stabilized
-        // for in-flight item).
-        if (otherLevels.length > 0) {
-          void (async () => {
-            const bgId = deckRequestId.current;
-            const otherCores = (
-              await Promise.all(
-                otherLevels.map(async (lv) => {
-                  try {
-                    const iUrl = `${shardBaseUrl}/practice-index.${lv}.json`;
-                    const lUrl = `${shardBaseUrl}/practice-lexemes.${lv}.json`;
-                    const [i, l] = await Promise.all([
-                      getShardJson<PracticeIndexShard>(iUrl, shardJsonCacheRef.current),
-                      getShardJson<PracticeLexemeShard>(lUrl, shardJsonCacheRef.current),
-                    ]);
-                    return combinePracticeShards(i, l);
-                  } catch {
-                    // Failed background shard degrades gracefully; session continues.
-                    return null;
-                  }
-                }),
-              )
-            ).filter((d): d is PracticeDeckData => d !== null);
-            if (deckRequestId.current !== bgId || otherCores.length === 0) return;
-            setDeck((prev) => {
-              if (!prev) return mergeDecks(otherCores, level);
-              return extendWithLowerDecks(prev, otherCores);
-            });
-          })();
         }
       }
 
@@ -3671,28 +3626,6 @@ function LexiconPracticeIsland({
         }
 
         nextClozeLoaded = true;
-
-        // Background drills for the remaining published levels (merge live when they land).
-        if (otherLevels.length > 0) {
-          void (async () => {
-            const bgId = deckRequestId.current;
-            try {
-              const otherDrillBatches = await Promise.all(
-                otherLevels.map((lv) =>
-                  fetchPracticeDrillFields(shardBaseUrl, lv, shardJsonCacheRef.current),
-                ),
-              );
-              if (deckRequestId.current !== bgId) return;
-              setDeck((prev) => {
-                if (!prev) return prev;
-                return appendDrillFields(prev, concatDrillFields(otherDrillBatches));
-              });
-            } catch {
-              // Selected-level drills already committed; skip broken background
-              // enrichment rather than rewriting it as empty arrays (#6768).
-            }
-          })();
-        }
       }
 
       // A custom/teacher deck may contain a valid Atlas word outside the
@@ -3710,16 +3643,63 @@ function LexiconPracticeIsland({
         nextDeck = ensureDeckCustomSetCoverage(nextDeck!, deckLemmaKeys, deckKeyResolutions);
       }
 
-      // Ignore the result if a newer fetch (e.g. a later level switch) has superseded this one.
-      if (deckRequestId.current !== requestId) return nextDeck!;
+      // A superseded load must neither start a session nor trigger the focused retry.
+      if (deckRequestId.current !== requestId) return undefined;
       setDeck(nextDeck!);
       setClozeLoaded(nextClozeLoaded);
       setError(null);
+
+      // Queue other levels only after the selected drills. This keeps them off the
+      // first question's network path and prevents a fast merge being overwritten
+      // by the selected deck. Both background batches extend the live pool.
+      if (!current && otherLevels.length > 0) {
+        void (async () => {
+          const otherCores = (
+            await Promise.all(
+              otherLevels.map(async (lv) => {
+                try {
+                  const iUrl = `${shardBaseUrl}/practice-index.${lv}.json`;
+                  const lUrl = `${shardBaseUrl}/practice-lexemes.${lv}.json`;
+                  const [i, l] = await Promise.all([
+                    getShardJson<PracticeIndexShard>(iUrl, shardJsonCacheRef.current),
+                    getShardJson<PracticeLexemeShard>(lUrl, shardJsonCacheRef.current),
+                  ]);
+                  return combinePracticeShards(i, l);
+                } catch {
+                  // Failed background shard degrades gracefully; session continues.
+                  return null;
+                }
+              }),
+            )
+          ).filter((d): d is PracticeDeckData => d !== null);
+          if (deckRequestId.current !== requestId || otherCores.length === 0) return;
+          setDeck((prev) => prev && extendWithLowerDecks(prev, otherCores));
+        })();
+      }
+
+      if (needDrills && otherLevels.length > 0) {
+        void (async () => {
+          try {
+            const otherDrillBatches = await Promise.all(
+              otherLevels.map((lv) =>
+                fetchPracticeDrillFields(shardBaseUrl, lv, shardJsonCacheRef.current),
+              ),
+            );
+            if (deckRequestId.current !== requestId) return;
+            setDeck((prev) => {
+              if (!prev) return prev;
+              return appendDrillFields(prev, concatDrillFields(otherDrillBatches));
+            });
+          } catch {
+            // Selected-level drills already committed; skip broken background
+            // enrichment rather than rewriting it as empty arrays (#6768).
+          }
+        })();
+      }
       return nextDeck!;
     } catch {
-      if (deckRequestId.current === requestId) {
-        setError(CHROME_STRINGS.uk['practice.loadError']);
-      }
+      if (deckRequestId.current !== requestId) return undefined;
+      setError(CHROME_STRINGS.uk['practice.loadError']);
       return null;
     } finally {
       if (deckRequestId.current === requestId) setLoading(false);
@@ -3777,7 +3757,7 @@ function LexiconPracticeIsland({
       let loadedDeck = initialMatch
         ? initialDeck
         : await ensureDeck(shouldLoadCloze('mixed'), { level: matchedLevel, force: true });
-      if (!loadedDeck && !initialMatch) {
+      if (loadedDeck === null && !initialMatch) {
         // A failed shared shard promise is evicted by getShardJson. Retry the focused
         // deck once so a transient init failure cannot outlive the successful exercise.
         loadedDeck = await ensureDeck(shouldLoadCloze('mixed'), { level: matchedLevel, force: true });
@@ -4136,6 +4116,9 @@ function LexiconPracticeIsland({
     if (sessionPhase === 'active') {
       await ensureDeck(shouldLoadCloze(mode), { level: nextLevel, force: true });
     } else {
+      // The level tabs remain available while Mixed is waiting for its first drill.
+      ++deckRequestId.current;
+      setLoading(false);
       setDeck(null);
       setSessionPhase('idle');
     }
@@ -4158,6 +4141,10 @@ function LexiconPracticeIsland({
       setPendingDeckSwitch({ kind: 'deck', value: nextDeckFilter });
       setIsSettingsOpen(false);
       return;
+    }
+    if (loading) {
+      ++deckRequestId.current;
+      setLoading(false);
     }
     setSelectedDeckFilter(nextDeckFilter);
     setDeckPickerOpen(false);

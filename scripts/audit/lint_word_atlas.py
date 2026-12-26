@@ -101,6 +101,9 @@ from scripts.lexicon.enrich_manifest import (
     SENSE_SOURCE_AI_MINIMUM,
     SENSE_SOURCE_SOURCED,
 )
+from scripts.lib.request_identity import build_user_agent
+
+USER_AGENT = build_user_agent("learn-ukrainian-atlas-sense-lint")
 
 DEFAULT_FIXTURE = PROJECT_ROOT / "tests" / "fixtures" / "atlas" / "sense_lint_sample.json"
 DEFAULT_BASELINE = PROJECT_ROOT / "scripts" / "audit" / "word_atlas_lint_baseline.json"
@@ -950,7 +953,7 @@ def _download_release_json(pointer: dict[str, Any], *, content_hash_key: str, la
         headers={
             "Accept": "application/gzip, application/octet-stream;q=0.9, */*;q=0.1",
             "Cache-Control": "no-cache",
-            "User-Agent": "learn-ukrainian-atlas-sense-lint/1.0",
+            "User-Agent": USER_AGENT,
         },
     )
     try:

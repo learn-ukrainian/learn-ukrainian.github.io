@@ -57,6 +57,12 @@ else:
 
     from rag.config import CHUNK_MAX_TOKENS, CHUNK_MIN_TOKENS, LITERARY_DIR
 
+try:
+    from scripts.lib.request_identity import build_user_agent
+except ModuleNotFoundError:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from scripts.lib.request_identity import build_user_agent  # type: ignore[no-redef]
+
 BASE_URL = "https://www.ukrlib.com.ua"
 DELAY_BETWEEN_PAGES = 0.3  # seconds
 DELAY_BETWEEN_WORKS = 0.5
@@ -827,10 +833,7 @@ def verify_source_content(
 
 
 # Local command-line acquisition policy; intentionally no shared network layer.
-USER_AGENT = (
-    "LearnUkrainianBot/1.0 "
-    "(+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
-)
+USER_AGENT = build_user_agent("LearnUkrainianBot")
 _access_stopped = False
 _robots_delays: dict[str, float] = {}
 _robots_states: dict[str, dict | None] = {}
