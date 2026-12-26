@@ -1,0 +1,11 @@
+w001 | по́ле | field | area of activity | sure
+w002 | на́віть | even |  | sure
+w003 | крило́ | windmill sail |  | sure
+w004 | ку́хня | kitchen |  | sure
+w005 | черво́ний | red |  | sure
+w006 | сир | cheese |  | sure
+w007 | рух | stirring | emotion | not sure
+w008 | ву́лиця | street |  | sure
+w009 | адже́ |  |  | not sure
+w010 | сі́м'я | seed |  | sure
+changes: "none"
