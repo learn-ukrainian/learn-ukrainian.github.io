@@ -9,27 +9,34 @@ import { picture } from './pictures';
 import { chest, wall } from './scenes';
 
 /**
- * Lesson 2, “This is…”: the letters Н, І, Е, С, Ц and Л. The text is plans/a1-course/lessons/lesson-02/lesson.md.
- * Every Ukrainian string of the page is in this file, and a word reaches the page through `recordings`, so no word can
- * appear without its sound; site/tests/unit/a1-lesson-02.test.tsx checks that.
+ * Lesson 2, “This is…”: the letters Н, І, Е, С, Ц and Л. Every Ukrainian string of the page is in this file.
+ * A word or a line reaches the page through `recordings`, so nothing can appear without its sound;
+ * site/tests/unit/a1-lesson-02.test.tsx checks that.
  */
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
 const honchar = 'https://honchar.org.ua/collections/detail/';
-type Voice = 'anna' | 'halia' | 'zhenia' | 'podorozhi';
+type Computer = 'computer-story' | 'computer-olena' | 'computer-nina' | 'computer-dad';
+type Voice = 'anna' | 'halia' | 'zhenia' | 'podorozhi' | Computer;
 interface Recording { uk: string; en: string; voice: Voice; source: string }
 const by = (voice: Voice, base: string) => (uk: string, en: string, source: string): Recording =>
   ({ uk, en, voice, source: base + source });
 const ohoiko = by('anna', anna);
 const halia = by('halia', `${commons}Uk-`);
 const zhenia = by('zhenia', `${commons}Uk-`);
+/** Whole lines that no person has recorded freely: plans/a1-course/lessons/lesson-02/make_lines.py made them. */
+const holos = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
+const line = (voice: Computer) => (uk: string, en: string): Recording => ({ uk, en, voice, source: holos });
+const story = line('computer-story');
+const olena = line('computer-olena');
+const nina = line('computer-nina');
+const dad = line('computer-dad');
 
 /** The key is the file name in site/public/audio/a1/lesson-02. */
 export const own = {
   tse: ohoiko('це', 'this, this is', 'ph-language/'),
   tam: ohoiko('там', 'there', 'ph-places/'),
   selo: ohoiko('село́', 'village', 'ph-places/'),
-  sik: ohoiko('сік', 'juice', 'ph-food/'),
   lito: ohoiko('лі́то', 'summer', 'vocabulary-seasons/'),
   diakuiu: ohoiko('Дя́кую!', 'Thank you!', 'ph-essential/'),
   'bud-laska': ohoiko('Будь ла́ска!', 'Please! Here you are!', 'ph-essential/'),
@@ -40,10 +47,25 @@ export const own = {
   tsina: halia('ціна́', 'price', 'ціна.ogg'),
   nina: zhenia('Ні́на', 'Nina', 'Ніна.ogg'),
   // Five lines of a free course, whole and unchanged, as its licence asks. The page does not write them down.
-  podorozhi: by('podorozhi', 'https://podorozhiua.com/')('', 'five short lines', '1-0/1-3m/'),
+  podorozhi: by('podorozhi', 'https://podorozhiua.com/')('Оди́н. Це метро́. Два. Я Окса́на. До́брого дня! Три. Це банк. Чоти́ри. Приві́т! Я Лука. П’ять. Це о́пера.', 'five short lines', '1-0/1-3m/'),
+  cat: story('Це кіт.', 'This is a cat.'),
+  'olena-and-nina': story('Це Оле́на, а це Ні́на.', 'This is Olena, and this is Nina.'),
+  'mum-is-here-story': story('Ма́ма тут, а та́то там.', 'Mum is here, and Dad is over there.'),
+  'this-is-mum': olena('Це ма́ма, а це та́то.', 'This is Mum, and this is Dad.'),
+  'mum-is-here': olena('Ма́ма тут, а та́то там.', 'Mum is here, and Dad is over there.'),
+  'no-this-is-nina': olena('Ні, це не Окса́на. Це Ні́на.', 'No, this isn’t Oksana. This is Nina.'),
+  'yes-juice': olena('Так, це сік.', 'Yes, this is juice.'),
+  'a-village': olena('Це село́.', 'This is a village.'),
+  'a-poppy': olena('Це мак.', 'This is a poppy.'),
+  'not-juice-cat': olena('Це не сік. Це кіт!', 'This isn’t juice. This is the cat!'),
+  'is-this-juice': nina('Це сік?', 'Is this juice?'),
+  'and-this': nina('А це?', 'And this?'),
+  'juice-please': nina('Сік, будь ла́ска.', 'Juice, please.'),
+  'is-this-oksana': dad('Це Окса́на?', 'Is this Oksana?'),
+  'this-is-oksana': dad('Це Окса́на.', 'This is Oksana.'),
 } satisfies Record<string, Recording>;
 
-const reused = ['mama', 'tato', 'tak', 'ni', 'pryvit', 'tut', 'kit', 'olena', 'oksana', 'metro', 'bank'] as const;
+const reused = ['mama', 'tato', 'tak', 'ni', 'pryvit', 'tut', 'kit', 'sik', 'olena', 'oksana', 'metro', 'bank'] as const;
 type Reused = (typeof reused)[number];
 
 /** All recordings of the page: the new ones, and those of lesson 1 that come back. */
@@ -60,18 +82,8 @@ const said = (...keys: Key[]) => keys.map(sound);
 const say = (key: Key) => ({ ...sound(key), en: recordings[key].en });
 const cards = (...keys: Key[]) => keys.map(say);
 const byText = (...keys: Key[]) => Object.fromEntries(keys.map((key) => [recordings[key].uk, url(key)]));
-/**
- * Nobody has recorded the sentences, so each word of a sentence is its own button. The button shows the word as it
- * stands there, with its capital and its mark: a comma or a question mark never starts a line alone.
- */
-const inSentences: Record<string, ItemSound> = {};
-const bare = (text: string) => text.toLowerCase().replace(/[.,?!]/g, '');
-const spoken = (sentence: string) => sentence.split(' ').map((word) => {
-  const key = (Object.keys(recordings) as Key[]).find((name) => bare(recordings[name].uk) === bare(word));
-  if (!key) throw new Error(`“${word}” has no recording`);
-  inSentences[word] = { url: url(key), text: word };
-  return `{${word}}`;
-}).join(' ');
+/** A row of a conversation: who speaks, the line with its sound, and its English. */
+const turn = (speaker: string, key: Key) => [speaker, `{${key}}`, recordings[key].en];
 
 /* ---------- The six letters: print, hand, one word, Anna Ohoiko's video ---------- */
 export const alphabet = ([
@@ -142,7 +154,7 @@ export const exercises = {
   sort: (() => {
     const groups: Record<string, [Key, string][]> = {
       Hard: [['ne', 'Н before е is hard.'], ['tse', 'Ц before е is hard.'], ['selo', 'С before е is hard.'],
-        ['olena', 'Her name begins with a vowel. Л is the first consonant, and before е it’s hard.']],
+        ['olena', 'Оле́на begins with a vowel, so Л is its first consonant. Л before е is hard.']],
       Soft: [['nina', 'Н before і is soft.'], ['tsina', 'Ц before і is soft.'], ['sik', 'С before і is soft.'], ['lito', 'Л before і is soft.']],
     };
     return {
@@ -155,17 +167,17 @@ export const exercises = {
     gap('л___то', 'і', 'lito', 'soft'), gap('н___', 'е', 'ne', 'hard'), gap('с___ло', 'е', 'selo', 'hard'),
   ],
   pictures: [
-    fits(picture('cat'), 'An animal with whiskers, two pointed ears and a long tail', 'kit',
+    fits(picture('cat'), 'An animal with whiskers, two pointed ears and a long tail', 'cat',
       [['Це кіт.', true, 'кіт is a cat.'], ['Це сік.', false, 'сік is juice.'], ['Це мак.', false, 'мак is a poppy.']]),
     fits(picture('juice'), 'A full glass with a straw and a slice of orange', 'sik', [
       ['Це не сік.', false, 'With не, the sentence means “This isn’t juice.”'], ['Це сік.', true, 'сік means “juice”, which is what’s in the glass.'],
       ['Це село́.', false, 'село́ means “village”.'],
     ]),
-    fits(picture('poppy'), 'A red flower with four petals and a dark centre', 'mak', [
-      ['Це кіт.', false, 'This says it’s a cat. The picture shows a poppy.'], ['Це не кіт.', true, '“This isn’t a cat” fits because it’s a poppy.'],
-      ['Це не мак.', false, 'Here не makes the sentence mean “This isn’t a poppy.”'],
-    ]),
-    fits(picture('village'), 'Three white cottages with thatched roofs among green hills', 'selo',
+    ask('Nina asks **Це кіт?** Which answer is right?', [
+      ['Так, це кіт.', false, 'Так is “yes”, but the picture shows a poppy.'], ['Ні, це не кіт.', true, '“No, this isn’t a cat.” It’s a poppy.'],
+      ['Ні, це не мак.', false, 'This says “No, this isn’t a poppy.” But it is one.'],
+    ], said('a-poppy'), { image: { src: picture('poppy'), alt: 'A red flower with four petals and a dark centre' } }),
+    fits(picture('village'), 'Three white cottages with thatched roofs among green hills', 'a-village',
       [['Це кіно́.', false, 'кіно́ is a cinema.'], ['Це мак.', false, 'мак is a flower.'], ['Це село́.', true, 'село́ is a village.']]),
   ],
   niOrNe: [
@@ -235,12 +247,20 @@ export const words = {
   recognise: cards('selo', 'mak', 'kino', 'lito', 'tsina'),
 };
 
-/** The recordings of some voices, named in English and linked to their source. */
-const credits = (...voices: Voice[]) => {
-  const links = (Object.keys(recordings) as Key[]).map((key): Recording => recordings[key]).filter(({ voice }) => voices.includes(voice))
-    .map(({ en, source }) => `[${en}](${encodeURI(source)})`);
-  return `${links.slice(0, -1).join(', ')} and ${links.at(-1)}`;
+const listed = new Intl.ListFormat('en-GB', { type: 'conjunction' });
+const named = (en: string) => en.replace(/^(and|not|no)$/, '“$1”');
+/** What one speaker reads: each recording by its English name, linked to its own page on Wikimedia Commons. */
+const reads = (voice: Voice) =>
+  listed.format((Object.keys(recordings) as Key[]).filter((key) => recordings[key].voice === voice).map((key) => `[${named(recordings[key].en)}](${encodeURI(recordings[key].source)})`));
+/** Anna Ohoiko’s pages, by the last part of their address. */
+const annaPages: Record<string, string> = {
+  'ph-essential/': 'essential words and phrases', 'ph-places/': 'places', 'ph-food/': 'food', 'ph-language/': 'language', 'ph-numbers/': 'numbers',
+  'vocabulary-family/': 'family', 'vocabulary-seasons/': 'the seasons', 'animals-in-ukrainian-with-audio/': 'animals',
 };
+const annaReads = listed.format(Object.entries(annaPages).flatMap(([page, name]) => {
+  const words = (Object.values(recordings) as Recording[]).filter(({ source }) => source === anna + page).map(({ en }) => named(en));
+  return words.length ? [`[${name}](${anna}${page}) (${words.join(', ')})`] : [];
+}));
 
 /* ---------- The lesson, in the order of the page ---------- */
 export const lesson: Lesson = {
@@ -250,7 +270,7 @@ export const lesson: Lesson = {
   description: 'Six more Ukrainian letters, how to say what something is and isn’t, and how to take a glass of juice politely.',
   cover: {
     scene: chest,
-    lead: `${spoken('Це кіт.')} This is a cat.`,
+    lead: '{cat} This is a cat.',
     text: ['Nina’s visiting Olena for the first time. There’s juice on the table and a cat on the painted chest.'],
   },
   parts: [
@@ -259,15 +279,12 @@ export const lesson: Lesson = {
       title: 'At Olena’s',
       blocks: [
         { p: 'Olena’s parents are in the hall.' },
-        { table: [
-          ['Olena', spoken('Це ма́ма, а це та́то.'), 'This is Mum, and this is Dad.'],
-          ['Olena', spoken('Ма́ма тут, а та́то там.'), 'Mum is here, and Dad is over there.'],
-        ] },
-        { p: `${spoken('Це')} is “this”. Ukrainian needs no word for “is” here, so **Це ма́ма** (“This is Mum”) and **Ма́ма тут** (“Mum is here”) are whole sentences.` },
-        { p: `${spoken('А')} sets two people or things side by side, as Olena does with her parents. In English it’s usually “and”, sometimes “but”.` },
-        { p: `${spoken('Тут')} is “here” and {tam} is “there”.` },
+        { table: [turn('Olena', 'this-is-mum'), turn('Olena', 'mum-is-here')] },
+        { p: '{tse} is “this”. Ukrainian needs no word for “is” here, and none for “a” or “the”. So **Це кіт** (“This is a cat”) and **Ма́ма тут** (“Mum is here”) are whole sentences.' },
+        { p: '{vowel-a} sets two people or things side by side, as Olena does with her parents. In English it’s usually “and”, sometimes “but”. “Mum and Dad” as a pair takes another word, which comes in lesson 4.' },
+        { p: '{tut} is “here” and {tam} is “there”.' },
         { heading: 'Exercises' },
-        { exercise: { kind: 'match', name: 'Words you’ve met', instruction: 'Tap each word, then its meaning.', ...exercises.known } },
+        { exercise: { kind: 'match', name: 'Words you’ve met', instruction: 'Tap each word to hear it, then tap its meaning.', ...exercises.known } },
       ],
     },
     {
@@ -276,15 +293,16 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'Olena has two friends, Nina and Oksana.' },
         { words: cards('nina', 'olena', 'oksana') },
-        { p: 'Five of the six letters are in these three names. **Н** looks like an H, but it’s the N in Nina. **С** looks like a C, but it’s the S in Oksana. **Л** and **Е** are the L and E in Olena. **І** is the first vowel in Nina.' },
-        { p: `The sixth letter, **Ц**, begins the word ${spoken('це.')} It has a small tail at the bottom right.` },
+        { p: 'You met **Н**, **І**, **Е** and **С** in the words of lesson 1. **Н** and **С** have familiar shapes but other sounds: **Н** is the N in Nina, and **С** is the S in Oksana. **І** is the first vowel in **Ні́на**.' },
+        { p: '**Л** and **Ц** are new. **Л** is the L in Olena, and **Е** stands right after it in **Оле́на**. **Ц** begins the word {tse} and has a small tail at the bottom right.' },
         { alphabet },
-        { heading: 'Whole words' },
-        { p: 'The six new letters and the ones in **ма́ма**, **та́то**, **тут** and **так** are enough to read these five words.' },
+        { p: 'In italics, *н*, *і*, *е*, *с* and *л* lean but keep their printed shapes. *ц* becomes round, much like its handwritten form: *це*.' },
+        { heading: 'Five words to read' },
+        { p: 'These six letters and the ones in **ма́ма**, **та́то**, **тут** and **так** are enough to read five more words.' },
         { words: cards('sik', 'kit', 'mak', 'selo', 'kino') },
-        { p: 'In **Ні́на** the stress falls on the first syllable. In **село́** and **кіно́** it falls on the last. One-syllable words like **сік** and **кіт** don’t need a stress mark.' },
+        { p: 'In **Ні́на** the stress falls on the first syllable. In **село́** and **кіно́** it falls on the last. Words with one syllable, like **сік** and **кіт**, don’t need a stress mark.' },
         { heading: 'Exercises' },
-        { exercise: { kind: 'find', name: 'Capitals and small letters', instruction: 'Tap all three matches in each row, including the small letters.', rows: exercises.find } },
+        { exercise: { kind: 'find', name: 'Capitals and lowercase letters', instruction: 'Tap all three matches in each set, including lowercase.', rows: exercises.find } },
         { exercise: { kind: 'quiz', name: 'Which word is it?', instruction: 'Listen and choose the word you hear.', questions: exercises.read } },
         { exercise: { kind: 'anagram', name: 'Letter order', instruction: 'Listen and put the letters in order.', items: exercises.build } },
         { exercise: { kind: 'stress', name: 'Word stress', instruction: 'Listen and choose the stressed vowel.', sounds: exercises.strong } },
@@ -294,15 +312,15 @@ export const lesson: Lesson = {
       id: 'hard-and-soft',
       title: 'Hard and soft',
       blocks: [
-        { p: 'The words {ne} (“not”) and {ni} (“no”) start with the same letter. The **Н** in **не** is hard. The **Н** in **ні** is soft.' },
-        { p: '**Н**, **Л**, **С** and **Ц** can all be hard or soft. The next letter tells you which. Before **е** they’re hard. Before **і** they’re soft.' },
+        { p: 'Ukrainian says many consonants in two ways, called hard and soft. The words {ne} (“not”) and {ni} (“no”) start with the same letter, but the **Н** in **не** is hard and the **Н** in **ні** is soft.' },
+        { p: 'The next letter tells you which one it is. Before **і**, the letters **Н**, **Л**, **С** and **Ц** are soft. Before **е** they’re hard.' },
         { table: [
           ['**Н**', '{ne} not', '{ni} no'], ['**Л**', '{olena} Olena', '{lito} summer'],
           ['**С**', '{selo} village', '{sik} juice'], ['**Ц**', '{tse} this', '{tsina} price'],
         ], head: ['Letter', 'Hard, before е', 'Soft, before і'] },
-        { p: 'Before **а**, **о** and **у** they’re hard too, like the **Н** in **Окса́на**. It can take a while to hear the difference.' },
+        { p: 'It can take a while to hear the difference.' },
         { heading: 'Exercises' },
-        { exercise: { kind: 'sort', name: 'Hard or soft?', instruction: 'Tap each word to hear it, then sort it by its first consonant.', ...exercises.sort } },
+        { exercise: { kind: 'sort', name: 'Hard or soft?', instruction: 'Tap each word to hear it, then sort it by its first consonant. In Оле́на, that’s Л.', ...exercises.sort } },
         { exercise: { kind: 'fill-in', name: 'The missing vowel', instruction: 'Listen and choose е or і.', items: exercises.gaps } },
       ],
     },
@@ -311,37 +329,34 @@ export const lesson: Lesson = {
       title: 'Yes, no and not',
       blocks: [
         { p: 'Dad has heard about both friends, but he hasn’t met either of them.' },
-        { table: [
-          ['Dad', spoken('Це Окса́на?'), 'Is this Oksana?'],
-          ['Olena', spoken('Ні, це не Окса́на. Це Ні́на.'), 'No, this isn’t Oksana. This is Nina.'],
-        ] },
-        { p: `${spoken('Ні')} answers Dad’s question. ${spoken('Не')} means “not” and goes just before the word it applies to. Here **не Окса́на** means “not Oksana”.` },
-        { p: 'The words stay in the same order in **Це Окса́на.** and **Це Окса́на?** In writing, only the question mark tells them apart. In speech, it’s the tone of voice.' },
+        { table: [turn('Dad', 'is-this-oksana'), turn('Olena', 'no-this-is-nina')] },
+        { p: '{ni} answers Dad’s question. {ne} means “not” and goes just before the word it applies to. Here **не Окса́на** means “not Oksana”.' },
+        { p: 'A question can have the same words in the same order as a statement. In writing, the question mark tells them apart. In speech, the voice rises on the word you’re asking about.' },
+        { list: cards('is-this-oksana', 'this-is-oksana') },
         { p: 'At the table it’s Nina who asks.' },
-        { table: [
-          ['Nina', spoken('Це сік?'), 'Is this juice?'],
-          ['Olena', spoken('Так, це сік.'), 'Yes, this is juice.'],
-          ['Nina', spoken('А кіт? Кіт там?'), 'And the cat? Is the cat over there?'],
-          ['Olena', spoken('Ні, кіт тут.'), 'No, the cat is here.'],
-        ] },
+        { table: [turn('Nina', 'is-this-juice'), turn('Olena', 'yes-juice')] },
         { p: 'There’s a picture on Olena’s wall, with a windmill, a village and red flowers.' },
         { scene: wall },
-        { table: [
-          ['Olena', spoken('Це село́.'), 'This is a village.'],
-          ['Nina', spoken('А це?'), 'And this?'],
-          ['Olena', spoken('Це мак.'), 'This is a poppy.'],
-        ] },
-        { heading: 'The whole evening' },
-        { p: 'Now the cat is on the table too, right beside the glass.' },
-        { p: spoken('Це Оле́на, а це Ні́на. Ма́ма тут, а та́то там. Це сік? Так, це сік. А це? Це не сік. Це кіт!') },
+        { table: [turn('Olena', 'a-village'), turn('Nina', 'and-this'), turn('Olena', 'a-poppy')] },
+        { p: 'At the start of a question, **А** moves on to the next thing. So **А це?** is “And this?”' },
         { p: 'You might say **Це ма́ма** as you show someone a family photo, or **Це не сік** if they mistake your coffee for juice.' },
         { heading: 'Exercises' },
         { exercise: { kind: 'quiz', name: 'What’s in the picture?', instruction: 'Choose the sentence that fits.', questions: exercises.pictures } },
         { exercise: { kind: 'quiz', name: 'Ні or не?', instruction: 'Choose the missing word.', questions: exercises.niOrNe } },
+        { exercise: { kind: 'quiz', name: 'Places in a city', instruction: 'Listen to the five short lines and answer.', questions: exercises.city } },
+      ],
+    },
+    {
+      id: 'main-text',
+      title: 'The whole evening',
+      blocks: [
+        { p: 'Now the cat is on the table too, right beside the glass.' },
+        { p: '{olena-and-nina} {mum-is-here-story}' },
+        { table: (['is-this-juice', 'yes-juice', 'and-this', 'not-juice-cat'] as const).map((key, index) => turn(index % 2 ? 'Olena' : 'Nina', key).slice(0, 2)) },
         { exercise: { kind: 'quiz', name: 'The whole evening', instruction: 'Read the story again and answer.', questions: exercises.evening } },
         { heading: 'The story in English' },
-        { p: 'This is Olena, and this is Nina. Mum is here, and Dad is over there. Is this juice? Yes, this is juice. And this? This isn’t juice. This is the cat!' },
-        { exercise: { kind: 'quiz', name: 'Places in a city', instruction: 'Listen to the five short lines and answer.', questions: exercises.city } },
+        { p: `${recordings['olena-and-nina'].en} ${recordings['mum-is-here-story'].en}` },
+        { table: (['is-this-juice', 'yes-juice', 'and-this', 'not-juice-cat'] as const).map((key, index) => [index % 2 ? 'Olena' : 'Nina', recordings[key].en]) },
       ],
     },
     {
@@ -349,7 +364,7 @@ export const lesson: Lesson = {
       title: 'Thank you',
       blocks: [
         { p: 'Olena hands Nina a glass of juice and says {bud-laska} “Here you are.” Nina replies {diakuiu} “Thank you.” Olena says {you-are-welcome} again. This time it means “You’re welcome.”' },
-        { p: 'It can also mean “please”. At a café, **Сік, будь ла́ска** (“Juice, please”) is all you need to place an order.' },
+        { p: 'It can also mean “please”. At a café, {juice-please} (“Juice, please”) is all you need to place an order.' },
         { p: 'You can learn both phrases by ear before you know all the letters.' },
         { list: cards('diakuiu', 'bud-laska', 'you-are-welcome') },
         { heading: 'Exercises' },
@@ -361,7 +376,7 @@ export const lesson: Lesson = {
       id: 'by-hand',
       title: 'By hand',
       blocks: [
-        { p: 'As in lesson 1, the letters stand on the writing line and lean a little to the right. Small letters reach the middle line and capitals the top line. Most letters end in a stroke that runs into the next one.' },
+        { p: 'As in lesson 1, the letters stand on the writing line and lean a little to the right. Small letters reach the middle line and capitals the top line. Most letters end in a stroke that runs into the next one. The red ring only marks the place where two letters join. You don’t write it.' },
         { guide: exercises.writeGuide },
         { exercise: { kind: 'handwriting', guided: true, name: 'Letters and words by hand', instruction: 'Trace the letters and words, then copy the last word.', ...exercises.write } },
       ],
@@ -385,17 +400,14 @@ export const lesson: Lesson = {
       ],
     },
   ],
-  // After the parts, which name the words of each sentence.
-  sounds: {
-    ...Object.fromEntries((Object.keys(recordings) as Key[]).map((key) => [key, sound(key)])),
-    ...inSentences,
-  },
+  sounds: Object.fromEntries((Object.keys(recordings) as Key[]).map((key) => [key, sound(key)])),
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Anna Ohoiko’s recordings come from [Ukrainian Lessons](${anna}), as do her [letter videos](${anna}ukrainian-alphabet/).`,
-      `Halia Raptova, Zhenia Muzyka and Nicolas Vion recorded ${credits('halia', 'zhenia')} for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
-      `The five lines in exercise 11 are from [PodorozhiUA](${recordings.podorozhi.source}) by Alla Nedashkivska and Olena Sivachenko ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)).`,
+      `People read all the single words and the phrases of thanks. Anna Ohoiko of [Ukrainian Lessons](${anna}) reads most of them. They come from her pages about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
+      `Two people recorded words for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Nicolas Vion made these recordings with them. All these recordings were trimmed for the lesson.`,
+      `The whole lines of the story are in a computer-made voice, because no free recording of a person saying them was found. Olena, Nina, Dad and the storyteller have a voice each. They were made with [HolosTTS](https://huggingface.co/patriotyk/HolosTTS) from [free Ukrainian voices](${holos}) ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `The five lines in exercise 10 are the unchanged recording from [PodorozhiUA](${recordings.podorozhi.source}) by Alla Nedashkivska and Olena Sivachenko ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)).`,
       `The cat sits on [a painted chest](${honchar}2964) used in the Chernivtsi region. The windmill follows [a decorated egg](${honchar}1083) from Novyi Dorohyn. Both are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
     ],
   },

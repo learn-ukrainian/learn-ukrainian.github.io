@@ -218,6 +218,29 @@ def test_a_copy_cut_in_a_pause_is_caught(tmp_path: Path, folder: Path, monkeypat
     assert "kava.mp3: is not the publisher's whole" in faults(tmp_path, monkeypatch, COURSE_CREDIT, COURSE)
 
 
+COMPUTER_CREDIT = (
+    f'<p>A computer-made <b>voice</b> from <a href="{sound.COMPUTER}">free voices</a> '
+    '<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p>'
+)
+
+
+@pytest.mark.parametrize(
+    ("text", "more", "reason"),
+    [
+        ("Це ка́ва.", COMPUTER_CREDIT, ""),
+        ("ка́ва", COMPUTER_CREDIT, "is a single word in a computer-made voice"),
+        ("Це ка́ва.", COMPUTER_CREDIT.replace("computer-made", "clear"), "its source or licence is not named"),
+    ],
+)
+def test_a_computer_reads_only_whole_lines_and_is_named(
+    text: str, more: str, reason: str, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a computer reads a word that a person could read, or the page does not say that it is a computer."""
+    monkeypatch.setitem(globals(), "PAGE", PAGE.replace(">ка́ва<", f">{text}<"))
+    found = faults(tmp_path, monkeypatch, more, sound.COMPUTER)
+    assert reason in found if reason else found == ""
+
+
 def test_a_copied_recording_is_caught(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Defect class: the file of one word was saved under the name of another."""
     (folder / "sut.mp3").write_bytes((folder / "voda.mp3").read_bytes())

@@ -36,6 +36,8 @@ PODOROZHI = "https://podorozhiua.com/"
 PODOROZHI_WHOLE = {
     "dc9be1fce9da66ea6dd3624173109dee5388c33dc1b01dee28d6c9fbebc2b575",  # wp-content/uploads/2018/08/1.3-4-audio.mp3
 }
+# Our own computer voice, for whole lines that no person has recorded freely. The page must say that a computer speaks.
+COMPUTER = "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0"
 
 
 def _letters(text: str) -> str:
@@ -244,7 +246,12 @@ def _credited(page: Page, source: str) -> bool:
         for link in page.soup.select("main a[href]")
         if unquote(str(link["href"])) == unquote(source)
     ]
-    return any(credit and credit.find("a", href=LICENCE) for credit in credits)
+    return any(
+        credit
+        and credit.find("a", href=LICENCE)
+        and (source != COMPUTER or "computer-made voice" in " ".join(credit.get_text().split()))
+        for credit in credits
+    )
 
 
 def sound_faults(
@@ -292,7 +299,9 @@ def sound_faults(
             other = same.setdefault(fact["sha256"], address)
             if _said(on_page[other]) != _said(on_page[address]):
                 found.append((address, f"is the same recording as {other}, but stands for another word"))
-        if not source.startswith((ANNA, COMMONS, PODOROZHI)):
+        if source == COMPUTER and len(_said(on_page[address]).split()) < 2:
+            found.append((address, "is a single word in a computer-made voice; take a recording by a person"))
+        if not source.startswith((ANNA, COMMONS, PODOROZHI)) and source != COMPUTER:
             found.append((address, f"has no source we may use: “{source}”"))
         elif not _credited(page, source):
             found.append((address, "its source or licence is not named on the page"))

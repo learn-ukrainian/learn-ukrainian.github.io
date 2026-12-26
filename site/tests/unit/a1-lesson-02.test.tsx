@@ -51,15 +51,23 @@ describe('A1 lesson 2: words and voices', () => {
   });
 
   test('defect class: a button in a sentence plays another word than it shows', () => {
-    const speaks = Object.fromEntries((Object.keys(recordings) as data.Key[]).map((key) => [`${key}.mp3`, plain(recordings[key].uk).replace(/[.!]/g, '')]));
-    expect(buttons.length).toBeGreaterThan(60);
-    for (const { sound } of buttons) expect(speaks[file(sound.url)!], sound.text).toBe(plain(sound.text).replace(/[.,?!]/g, ''));
+    expect(buttons.length).toBeGreaterThan(20);
+    for (const { sound } of buttons) expect(recordings[file(sound.url)!.replace('.mp3', '') as data.Key].uk, sound.url).toBe(sound.text);
   });
 
-  test('defect class: a sentence of the evening is lost, or its mark stands apart from its word and can start a line', () => {
-    const sentences = [...cells, ...prose].filter((text) => text.startsWith('{')).map((text) => parseProse(text, lesson.sounds).map((token) => (token.type === 'sound' ? token.sound.text : token.type === 'text' ? token.text : '')).join(''));
-    for (const sentence of ['Це ма́ма, а це та́то.', 'Ні, це не Окса́на. Це Ні́на.', 'А кіт? Кіт там?', 'Це сік?', 'Це мак.']) expect(sentences).toContain(sentence);
-    for (const text of prose) expect(text).not.toMatch(/\}[.,?!]/);
+  test('defect class: a line of a conversation is said in the voice of another person, or has no English beside it', () => {
+    const rows = blocks.flatMap((block) => ('table' in block && !block.head ? block.table : [])).filter(([, said]) => said.startsWith('{'));
+    expect(rows.length).toBeGreaterThan(10);
+    for (const [speaker, said, english] of rows) {
+      const recording = recordings[said.slice(1, -1) as data.Key];
+      expect(recording.voice, said).toBe(`computer-${speaker.toLowerCase()}`);
+      if (english !== undefined) expect(english).toBe(recording.en);
+    }
+  });
+
+  test('defect class: the credits name another exercise than the one that plays the city recording', () => {
+    const [[, number]] = [...numberExercises(lesson)].filter(([block]) => 'exercise' in block && block.exercise.name === 'Places in a city');
+    expect(lesson.credits.text.join(' ')).toContain(`The five lines in exercise ${number} are`);
   });
 
   test('defect class: a recording is missing, never played, or without the credit its licence asks for', () => {
@@ -67,9 +75,10 @@ describe('A1 lesson 2: words and voices', () => {
     expect(Object.keys(own).map((key) => `${key}.mp3`).sort()).toEqual(files);
     const used = new Set([...strings(blocks), ...buttons.map(({ sound }) => sound.url)]);
     expect(files.filter((name) => !used.has(`/audio/a1/lesson-02/${name}`))).toEqual([]);
-    const names = { anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', podorozhi: 'Alla Nedashkivska and Olena Sivachenko' };
-    const licences = { halia: 'licenses/by/3.0/us/', zhenia: 'licenses/by/3.0/us/', podorozhi: 'licenses/by-nc-nd/4.0/' };
-    for (const { voice, source } of Object.values(recordings)) {
+    const names = { anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', podorozhi: 'Alla Nedashkivska and Olena Sivachenko', computer: 'computer-made voice' };
+    const licences = { halia: 'licenses/by/3.0/us/', zhenia: 'licenses/by/3.0/us/', podorozhi: 'licenses/by-nc-nd/4.0/', computer: 'publicdomain/zero/1.0/' };
+    for (const { voice: speaker, source } of Object.values(recordings)) {
+      const voice = speaker.split('-')[0] as keyof typeof names;
       const credit = lesson.credits.text.find((text) => text.includes(names[voice]));
       expect(credit, voice).toBeDefined();
       if (voice !== 'anna') {
