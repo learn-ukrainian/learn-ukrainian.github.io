@@ -1594,6 +1594,26 @@
           "settled": "kept: The page of the letter opened on 2026-12-26 at the named address and in its web.archive.org copy. It reads «вашої милості на того уряда не обирали, на якого ваша милість зведений залишився під московськими мушкетами всередині міста Глухова» and is dated 2 June 1710. The checker's own connection was refused."
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 3,
+      "of": 1158,
+      "text": "1a3f98ed",
+      "faults": [
+        {
+          "words": "fb37026c",
+          "kind": "stronger",
+          "said": "дяк: Тут — значний царський урядовець. В іншому значенні дяк — служитель церкви. УМІФ · ВТС",
+          "why": "ВТС підтверджує церковне значення, але називає дяка значним урядовцем лише для XV–XVII століть. У сцені 1708 року Гуржій називає Родостамова дяком і повідомляє, що той зачитав царську грамоту. Про його ранг Гуржій не пише.",
+          "settled": "kept: The card explains the word, and VTS gives «значний урядовець» for this sense. The office still existed in 1708. V. Horobets, Encyclopedia of the History of Ukraine, https://www.history.org.ua/?termin=Posolskyj_prykaz, writes that the departments of the Ambassadorial Office were «очолювані дяками й піддячими» and that the office was «остаточно ліквідований 1720». Hurzhii 1999, no. 1, p. 100, calls Rodostamov дяк and has him read the tsar's charter."
+        }
+      ]
     }
   ],
   "sentences": {
@@ -1614,7 +1634,7 @@
     "chapters 10": "0aeff75f 2e630100 92b2b6e7 5c497f50 790f1f9d eac7a367 c1bad964 2f8f1c69 59dfb85c 5cebe1b9 9bed9df5 1af8c301 2c02a976 e6821a3b e1e73e5c 39b7353c 81f9c83a d2cf0101 840cd77c 267c3738 8967f7ec 531e6bcc a4b9822a f84638d0 986b58b4 a0bb239e 7ec83354 bde16196 62f04b3f 675d8ed9 92306018 c892e0ae c5f59be8 8fbca472 b79c5a24 6092e0be cced7de9 e6e24a9a 543c6ae0 7bb057b3 b2799c6e c0a13aa4 a46485f0 3f4cd94d fc1f2dc1 8bfc62c5 e97fd803 d3963546 127e7d73 5e50f5b1 ebf77194 35a177b8 ff9bf7ae 3f927a93 27f3921b cd2f22b8 203257ea 3469b00d 0139923f 8a150ea7 ebb77b47 8f8de44f 4b82781b 51178bc9 02c6679b d4661a53 43b032ab 5fb91471 f9b71745 d19eb2ce 4938f50e 963d202a be635559 fee34f41 aa63f586 3256d99c 91b39be4 d6e046e9 6486d919 9178c239 10f6e74c",
     "maps": "2b7dede8 7d3401a6 dec00570",
     "stops": "94080876 0622a348 8f45fcf7 49a3160b 494588b2 60730eb2 e65c7f6d 1afb67c5 27f5bc2d a8ae5b42 21f149dd 64718f14 92ffa9e2 15dd49dd c41048db 103f8b41 765abb73 5f98b275 b6a42e36 2ddfc1f2 91fb11ef f0f5940d 39359871 c1ee1dad 76e00680 ccba47af bc7a7e93",
-    "glossary": "8b98cacf ed9b789a 4789b035 6f31d142 e7a9604d 5053a07d bf6c995c 6bfe7eb7 330a17a9 8a6fbcd2 35832944 18770abd 5425a1a8 264d737a 6e052bf4 26f39e8e fe2e3514 4c5ed27d 0281b78c 4d405a2d cad1ca5c a3b928f6 ee741491 38c05876 86af9129 55928ba3 84305698 a0ee5f97 f8948b12 8d3b147d 63cb7442 8a0426f6 6112578c b2884038 41e6367b c928e7ee aecfe2a7 2fd0a7ba 88f0fe26 4641c820 3a1bb70e a5597e4b 321ee9b3 d90f5a02 a0eefed9 83f5bb52 6b217491 ae32008d a60ba213 da623c67",
+    "glossary": "8b98cacf ed9b789a 4789b035 6f31d142 e7a9604d 5053a07d bf6c995c 6bfe7eb7 330a17a9 8a6fbcd2 35832944 18770abd 5425a1a8 264d737a 6e052bf4 26f39e8e fe2e3514 4c5ed27d 0281b78c 4d405a2d cad1ca5c a3b928f6 967e62e1 ee741491 38c05876 86af9129 55928ba3 84305698 a0ee5f97 f8948b12 8d3b147d 63cb7442 8a0426f6 6112578c b2884038 41e6367b c928e7ee aecfe2a7 2fd0a7ba 88f0fe26 4641c820 3a1bb70e a5597e4b 321ee9b3 d90f5a02 a0eefed9 83f5bb52 6b217491 ae32008d a60ba213 da623c67",
     "years": "cf0a7750 06463478 c2e9c666 c6945b6a 88d31423 a749dca8 c2fb40a5 6e46db71 7ae191d6 4adcb81b 50c9b44b a082dea7 a149f89e 71deb949 725c6651 1936ddfb 612b6c77 d69ab6f2 0e956d45 454393a9 399d186d 52948f41 4f644afa 16a2c751 f7c53157 0fe5deb4 063d4d6c aa1b7c4f 9d4ab1a8 98cc0a34 090bf29f 17482ab1 fc22475d 917cd476 ed62ed69 37a19e2d cd892bef 74f1e8d5 caeedbef",
     "family": "965810ca f21f7486 d54dd211 0eeed747 eec65891 494a9f1d 07bf96d9 7d0d2793 a4117af6 7fb4652d 9fc53596 89c204fc 307c4557 3e1e74e4 33f20213 a804056d ca6bd81e ebd8394e 70b1f25c c8607d0a c15364a6 7b177229 79a9aa4e",
     "afterword": "b6e8fdf6 ee6163e9 bf4681fc 014ae883 5f6098a7 812636ae a1800878 2b00db06 6e7f2c4b 50866825 b8a6b71a 7ce528b4 4b258383 40f77c26 f4c9058c bd35e2a0 e779c8bc 1530af8d ee65c8e5 fc93d5b6 a5fc66b4 895389b1",
