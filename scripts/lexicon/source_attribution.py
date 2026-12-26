@@ -35,14 +35,26 @@ SOVIET_DICTIONARY_CITATION_RE = re.compile(
 )
 
 
+def _may_cite(text: str) -> bool:
+    """False only where the citation pattern cannot match: it is slow, and each branch needs one of these.
+
+    ``casefold`` covers the pattern's "ſ" for "s"; no literal has an "i" or "k", which have odd forms too.
+    JSON escapes none of these characters, so the answer for a payload's JSON text covers all its strings.
+    """
+    text = text.casefold()
+    return "11" in text or "1970" in text or "/sum/" in text or "sum." in text
+
+
 def cites_soviet_dictionary(payload: object) -> bool:
     """True when ``payload`` (any JSON-serializable value) cites the Soviet-era dictionary."""
-    return bool(SOVIET_DICTIONARY_CITATION_RE.search(json.dumps(payload, ensure_ascii=False, default=str)))
+    text = json.dumps(payload, ensure_ascii=False, default=str)
+    return _may_cite(text) and bool(SOVIET_DICTIONARY_CITATION_RE.search(text))
 
 
 def cites_soviet_dictionary_outside_context(payload: object) -> bool:
     """Only the entry's direct contrast citation may cite the Soviet dictionary."""
-    return _cites_outside_context(payload, path=())
+    text = json.dumps(payload, ensure_ascii=False, default=str)
+    return _may_cite(text) and _cites_outside_context(payload, path=())
 
 
 _CONTEXT_PATHS = frozenset({
@@ -62,7 +74,7 @@ def _cites_outside_context(payload: object, *, path: tuple[str, ...]) -> bool:
         )
     if isinstance(payload, (list, tuple)):
         return any(_cites_outside_context(value, path=(*path, "[]")) for value in payload)
-    return isinstance(payload, str) and bool(SOVIET_DICTIONARY_CITATION_RE.search(payload))
+    return isinstance(payload, str) and _may_cite(payload) and bool(SOVIET_DICTIONARY_CITATION_RE.search(payload))
 
 
 def _contrast_contexts(payload: object) -> list[dict]:
