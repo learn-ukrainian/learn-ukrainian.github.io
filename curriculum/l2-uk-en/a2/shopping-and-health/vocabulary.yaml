@@ -113,7 +113,7 @@
   gender: pl
   example: "Мені потрібні краплі від нежитю."
 - word: холод
-  translation: cold
+  translation: low temperature (weather)
   pos: noun
   gender: m
   example: "Горло болить від холоду."
@@ -133,6 +133,6 @@
   gender: m
   example: "Пакета не треба."
 - word: приймати
-  translation: to take
+  translation: take (medicine)
   pos: verb
   example: "Приймайте після їжі."
