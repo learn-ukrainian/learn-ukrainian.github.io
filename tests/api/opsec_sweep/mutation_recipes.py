@@ -14,12 +14,13 @@ from __future__ import annotations
 
 import sqlite3
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from lu_machinery.api import project_state_router
+from lu_machinery.api import page_life, page_life_router, project_state_router, state_helpers
+from lu_machinery.fleet_comms.authority import AuthorityService
 from lu_machinery.session_streams.model import LeaseHolder
 
 LOOPBACK_CLIENT = ("127.0.0.1", 50000)
@@ -223,6 +224,63 @@ def _verify_project_report_refusal(env: MutationEnv, response: Any) -> None:
     assert env.ctx.stores.report_store == env.scratch["reports_before"]
 
 
+# ── Page history requests (machinery #3647) ───────────────────────
+
+PAGE_REQUESTS = "/api/state/page-requests/v1/{kind}/{slug}"
+PAGE_PARAMS = {"kind": "bio", "slug": "opsec-page"}
+_PAGE = "{kind}/{slug}".format(**PAGE_PARAMS)
+_REQUEST_ID = "a" * 32
+
+
+def prepare_page_store(env: MutationEnv, *, full: bool = False) -> None:
+    """Keep the filled hourly budget separate from the ordinary fixture inbox."""
+    root = env.root / "stores" / ("full-page-inbox" if full else "page-inbox")
+    env.monkeypatch.setenv("FLEET_COMMS_MESSAGE_PLANE", "authority")
+    env.monkeypatch.setattr(page_life, "default_plane_root", lambda **kwargs: root)
+    with AuthorityService(root=root):
+        pass
+
+
+def _setup_page_request(env: MutationEnv, *, full: bool = False, size: int = 1000) -> Prepared:
+    prepare_page_store(env, full=full)
+    page = {"workflow_sha256": "b" * 64, "steps": []}
+    snapshot = {"availability": "ok", "pages": {_PAGE: page}}
+    state_helpers.cache_set(page_life_router.snapshot_cache_key(env.ctx), snapshot)
+    detail = page_life.project_detail_response(snapshot, kind=PAGE_PARAMS["kind"], slug=PAGE_PARAMS["slug"])
+    assert detail is not None
+    revision = detail["page"]["request_revision"]
+    if full:
+        # Fill the real rolling budget with distinct accepted orders, without
+        # replacing the limiter or waiting on a clock.
+        for index in range(20):
+            command = _page_command(action="fault", request_id=f"{index:032x}", revision=revision, words="Check")
+            _send_page_request(env.ctx, _PAGE, command, lambda: page)
+    before = _page_orders(env.ctx, _PAGE)
+    assert len(before) == (20 if full else 0)
+    env.scratch["before"] = before
+    return Prepared(body={"action": "fault", "request_id": _REQUEST_ID, "revision": revision, "words": "x" * size})
+
+
+def _verify_page_request(env: MutationEnv, response: Any) -> None:
+    orders = _page_orders(env.ctx, _PAGE)
+    assert response.json() == {"schema_version": "page-requests.v1", "orders": orders}
+    (order,) = orders
+    assert order["request_id"] == _REQUEST_ID and order["action"] == "fault"
+    assert order["delivery"] == "queued" and "words" not in order
+
+
+def _verify_page_refusal(env: MutationEnv, response: Any) -> None:
+    assert _page_orders(env.ctx, _PAGE) == env.scratch["before"]
+    payload = response.json()
+    if response.status_code == 403:
+        assert payload["reason"] == "invalid_origin"
+    elif response.status_code == 422:
+        (error,) = payload["detail"]
+        assert error["loc"] == ["body", "words"] and error["type"] == "string_too_long"
+    else:
+        assert payload["detail"] == "hourly_limit"
+
+
 # ── Observer presence ────────────────────────────────────────────
 
 
@@ -364,3 +422,44 @@ REFUSAL_RECIPES: dict[str, tuple[MutationRecipe, ...]] = {
         ),
     ),
 }
+
+
+def _page_api(name: str) -> Callable[..., Any]:
+    """Require the page request API once machinery supplies the command model."""
+    member: object = getattr(page_life, name)
+    assert callable(member)
+    return member
+
+
+# The pinned 0.1.153 has no page commands. Register the whole contract with
+# the command model, independently of the live routes, so missing routes fail.
+if hasattr(page_life, "PageRequest"):
+    _page_command = page_life.PageRequest
+    _send_page_request = _page_api("send_page_request")
+    _page_orders = _page_api("page_orders")
+    _page_request = MutationRecipe(
+        store="fixture Fleet page inbox",
+        expected_statuses=(200,),
+        reason="queues one page fault with a note at the character limit",
+        path_values=PAGE_PARAMS,
+        setup=_setup_page_request,
+        verify=_verify_page_request,
+        loopback=True,
+    )
+    RECIPES[f"POST {PAGE_REQUESTS}"] = _page_request
+    _refusal = replace(_page_request, verify=_verify_page_refusal)
+    REFUSAL_RECIPES[f"POST {PAGE_REQUESTS}"] = (
+        replace(_refusal, expected_statuses=(403,), reason="foreign origin", headers={"Origin": "https://example.org"}),
+        replace(
+            _refusal,
+            expected_statuses=(422,),
+            reason="oversized note",
+            setup=lambda env: _setup_page_request(env, size=1001),
+        ),
+        replace(
+            _refusal,
+            expected_statuses=(429,),
+            reason="hourly budget exhausted",
+            setup=lambda env: _setup_page_request(env, full=True),
+        ),
+    )

@@ -6184,11 +6184,6 @@
     },
     {
       "path": "scripts/curriculum/evidence/sources.py",
-      "code": "arg-type",
-      "message": "Argument 2 to \"verify_stress\" has incompatible type \"**dict[str, list[str]]\"; expected \"None | str\""
-    },
-    {
-      "path": "scripts/curriculum/evidence/sources.py",
       "code": "assignment",
       "message": "Incompatible types in assignment (expression has type \"Any | None\", variable has type \"str\")"
     },
@@ -6196,11 +6191,6 @@
       "path": "scripts/curriculum/evidence/sources.py",
       "code": "assignment",
       "message": "Incompatible types in assignment (expression has type \"dict[str, Any]\", target has type \"str\")"
-    },
-    {
-      "path": "scripts/curriculum/evidence/sources.py",
-      "code": "assignment",
-      "message": "Incompatible types in assignment (expression has type \"str\", target has type \"list[str]\")"
     },
     {
       "path": "scripts/curriculum/evidence/sources.py",

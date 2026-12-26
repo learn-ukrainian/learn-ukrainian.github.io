@@ -102,7 +102,12 @@ the build, and do not commit it before publication.
 
 Gemini Neon reads the finished page as a teacher. `<page>` is `a1/lesson-NN`, `bio/<slug>` or `hist/<slug>`. `prepare`
 and `record` need the private tutor text: set `LU_TEACHER_TUTOR_PATH` or add `--tutor <file>`. If you have neither, ask the
-coordinator. The text never goes into the repository.
+coordinator. The text never goes into the repository. CI checks the digest in `docs/workflow/tutor.sha256`.
+When the tutor text changes, the CTO updates that digest and gives the reason in the same change.
+Refresh every reading whose tutor or plan packet changes, including changes to shared course tables.
+Pages still on the pre-check list keep their exemption while unchanged.
+Use the page's checked-in plan for publication. An experimental plan passed with `--plan` must produce the
+same reading packet before you can publish.
 
 1. **Prepare.** This prints the fingerprint of the page text and writes a brief for each part and one for the whole page. Add
    `--dist <dist>` for a hidden page:
@@ -116,7 +121,8 @@ coordinator. The text never goes into the repository.
 3. **Settle every `MUST`,** a point that is wrong or misleads a learner. Repair it, or decline it with proof; if Neon does not
    accept the proof, ask the coordinator. `COULD` is a matter of taste, and you choose. After a repair, build and prepare
    again, and Neon reads what changed, until nothing wrong is left. Tell the coordinator about each doubt on the plan and
-   each question for the owner, and keep them for the record.
+   each question for the owner, and keep them for the record. In A1 `edit-notes.md`, include exactly one line
+   `Question for the owner: none` or replace `none` with the question.
 4. **Record** the reading, with the fingerprint of the text that was read last and the real times in UTC
    (`YYYY-MM-DDTHH:MM:SSZ`):
 
@@ -126,9 +132,16 @@ coordinator. The text never goes into the repository.
      --recorded-at <first reading> --step-ts teacher_reread=<last reading>
    ```
 
-   Keep Neon's non-empty public answer in `answer.txt` for every page, including entrances, lives and history lessons.
+   Keep Neon's public answers in `answer.txt` for every page, including entrances, lives and history lessons.
+   Copy each part's JSON answer on its own line in reading order. Keep the original lines when adding a rereading.
+   Each answer repeats the page fingerprint and the plan and tutor digests from its brief. Its `must` list contains
+   one object per point with `place`, `issue` and `quote` (the exact passage to fix). An empty list means no points.
+   After a repair, supply `--before-fingerprint <original>`. Keep intermediate answers with their own digests.
+   For each version with a repair, add `--before-text <read-….json>` using the file that `prepare` saved in
+   the reading directory. Keep these snapshots in scratch. The command checks each quote against the original.
+   The quoted passage must have changed and the last answer must match the current page, plan and tutor.
    The answer goes into the public record. Never include the private tutor text, prompts or a private transcript.
-   `must.json` is a list of objects with `place`, `issue`, `status` (`repaired` or `declined`) and `proof`.
+   In the same order, put one object per point in `must.json` with `place`, `issue`, `status` (`repaired` or `declined`) and `proof`.
    Add `--about-plan "<doubt>"` for each doubt on the plan and `--owner-question` when a question for the owner is open. Without
    them the check does not ask for the owner reading of the lesson. Each run writes the whole record again, so give every
    option again, these two included.
@@ -143,6 +156,15 @@ For A1 lessons add `--writer <model> --editor <model> --reviewer <model>` and th
 (`ukrainian_check` or `final_read`), page name and fingerprint in the verdict, with `VERDICT: APPROVED` on its own
 line when approved. If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint.
 The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.
+Use exact model IDs from the model catalogue for the writer, editor and reviewer.
+
+For A1 recordings, run `.venv/bin/python -m scripts.a1_course.check N --receipts` on the main server.
+The reviewer checks the run against the receipt and adds a line `Sound run: <run_id> <sound_sha256>` to the
+final verdict. Copy the values from the new receipt. A person who settles a doubt sets `"listened": true` and
+records their name in `"listener"` on each recording. Renew the receipt after listening. A wrong recording
+must be replaced. The check compares all near pairs in an exercise, even across questions with different options.
+
+Changing either size of a life’s opening or interior pictures changes its fingerprint. Prepare another reading.
 
 ## Publication
 
@@ -154,7 +176,12 @@ The coordinator does this, or you when your order says so.
 2. **Get the review of record** on the pushed head with the `review-loop` skill and `--review-profile ukrainian`. The reviewer
    comes from a model family that has no commit on the branch.
 3. **Owner reading of an A1 lesson.** It is needed for the lessons in `owner_read.applies_to` of `a1.json`, and when the
-   teacher record holds a question for the owner or a doubt about the plan. Only the owner approves. You record the link:
+   teacher record holds a question for the owner or a doubt about the plan. Only the owner approves. After the
+   final review, the owner can copy this sentence and fill in the page and its current fingerprint.
+
+   `Approved <page> <fingerprint>. OK to publish.`
+
+   Keep any explanation in a separate comment. Record the link to the approval.
 
    ```bash
    .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <link or #number>
@@ -165,7 +192,7 @@ The coordinator does this, or you when your order says so.
    threads as in [the A1 course guide](../../plans/a1-course/README.md#how-a-lesson-is-made). Run
    `.venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$out/pr.json" --linked-issues`
    to check every linked ticket and its comments. After resolving a point, replace its original heading or line
-   with `MUST: resolved`. On a fresh `build:shell`, run `.venv/bin/python -m scripts.review.teacher_read check --verify-github-comments`.
+   with `MUST: resolved`. For a clean report write `MUST: none` on one line. On a fresh `build:shell`, run `.venv/bin/python -m scripts.review.teacher_read check --verify-github-comments`.
 5. **Land** with the `full-send` skill, when the approval and green CI are on the same head. Take off `[hold]` and the `hold`
    label first.
 6. **Look at the public page** when the site is deployed, and record it:
