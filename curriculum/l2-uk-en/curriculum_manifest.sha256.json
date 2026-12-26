@@ -13318,7 +13318,7 @@
     },
     {
       "path": "site/src/content/docs/a2/aspect-concept.mdx",
-      "sha256": "3b76d4f79bd2519e0ea7111e8cd6c231ef05aade7893903d6f0f074344603a34"
+      "sha256": "141564df9047474507b3c6d6ff7fe074e3e3531a3b29da4748b084057bded646"
     },
     {
       "path": "site/src/content/docs/a2/aspect-in-past.mdx",
@@ -13326,7 +13326,7 @@
     },
     {
       "path": "site/src/content/docs/a2/aspect-in-vocabulary.mdx",
-      "sha256": "7e77b732025feb71ac6b446e7d46484b110e9ba8f2e8c8829fd486d57d5c10fd"
+      "sha256": "53c7f9574b3080c42bb4e74b6a9d05a2e10ae1f3f507ad6964927bc38e19322d"
     },
     {
       "path": "site/src/content/docs/a2/aspect-mastery.mdx",
@@ -13474,15 +13474,15 @@
     },
     {
       "path": "site/src/content/docs/a2/metalanguage-morphology.mdx",
-      "sha256": "1fea0016d2ae59a2b824be8ce44fe351b45ec8f87ec4791d333ad3cfb23251c0"
+      "sha256": "4689352a270168d8b728a2313e265af957c5650d899c074b46b0e201081c5cd9"
     },
     {
       "path": "site/src/content/docs/a2/metalanguage-phonetics.mdx",
-      "sha256": "b28259c2e4fcf915d5559c46ef81cb5830db402d0ed7fe008c777f0e1db41baa"
+      "sha256": "6933794759c67b44a6091f95706bf21df7a9bbd9c50515528703d003ad5b8818"
     },
     {
       "path": "site/src/content/docs/a2/metalanguage-sentences-and-classroom.mdx",
-      "sha256": "01201c2b100746fe1991a1da6a8abc0b0d6a4eb16985f2b705963d8f8d8709b2"
+      "sha256": "acdb6897a47d08791c6d9208d9e31f617e2926bb11b5afc763a9ec91ca27fe94"
     },
     {
       "path": "site/src/content/docs/a2/metalanguage-syntax-cases.mdx",
@@ -13626,15 +13626,15 @@
     },
     {
       "path": "site/src/content/docs/b1/aspect-past-tense.mdx",
-      "sha256": "fb00703401c79422a5d3de6ad1f398698209625a557c3bbb4abab1d8c0a12cb8"
+      "sha256": "8ad4b5bac33b94b9fbf4cbc2de5b8fc66d951868b96a02b28ac2425529afaf03"
     },
     {
       "path": "site/src/content/docs/b1/b1-baseline-future-aspect.mdx",
-      "sha256": "9b60c0c2f19858cd9b3b7c96c24843f3964561d17339dea46d296333474c7591"
+      "sha256": "f1b69aa2787ef422f0f2a03503fde877a807820a7ab8b399ee6d5e8ab192bf8f"
     },
     {
       "path": "site/src/content/docs/b1/b1-baseline-past-present.mdx",
-      "sha256": "67ce45848f35f10edf5bd0206dbc1b0c6ca1f3fca35bace7300f2199b59aa1a0"
+      "sha256": "0440439cb216a2cceef35464ffebda3d4f928c84d7fb04ee2d24af1f4b094bd5"
     },
     {
       "path": "site/src/content/docs/b1/cases-with-ordinal-numerals.mdx",
@@ -13658,7 +13658,7 @@
     },
     {
       "path": "site/src/content/docs/b1/checkpoint-morphophonemics.mdx",
-      "sha256": "f39c85cbec9a5bef751680367be3f1367cb9839a11ccd3dc379f1c0dcf49f1a4"
+      "sha256": "432ac9f6d74602fbd2bae5f802430cd3b74b87d1ce8f8d6fe7d8a57f28a7813c"
     },
     {
       "path": "site/src/content/docs/b1/checkpoint-motion.mdx",
@@ -13686,7 +13686,7 @@
     },
     {
       "path": "site/src/content/docs/b1/complex-subordinate-concess.mdx",
-      "sha256": "375611b53ef5282462b092f50eb23e990acf5e0999ef438d1207994a9073ed7e"
+      "sha256": "ec84b25c84db08784b7ca9d6e432f8afc0403ccfdccce88994e064ef43243b9e"
     },
     {
       "path": "site/src/content/docs/b1/complex-subordinate-condition.mdx",
@@ -13726,7 +13726,7 @@
     },
     {
       "path": "site/src/content/docs/b1/daily-life-and-routines.mdx",
-      "sha256": "fee4c82b98bde0f226216bd00e62ac909af2ffbf25cb3285acf64e625ef956b0"
+      "sha256": "cc095bdc583a893db3a7827c1032cba2faa9f231700c47450e139aba585ebda6"
     },
     {
       "path": "site/src/content/docs/b1/dative-nuances.mdx",
@@ -13830,11 +13830,11 @@
     },
     {
       "path": "site/src/content/docs/b1/noun-subclasses-hissing.mdx",
-      "sha256": "b6bb26d715791244584165d766e3ae56a71d7eda3e671321b4c089c297bc93fb"
+      "sha256": "6fae1d12981f468520f14dd5e7a45123b35bfb78e23882c8204acd7b0df3cc15"
     },
     {
       "path": "site/src/content/docs/b1/noun-subclasses-masculine.mdx",
-      "sha256": "c2d3cf308e161c58797c04176c503e5f1ae90c4b195a6f2dbbefed50bdc0b1a8"
+      "sha256": "6b783291ed27e4d044c6ce3921420146b69f25c29d3024de26dc0b212c13db39"
     },
     {
       "path": "site/src/content/docs/b1/participle-phrases.mdx",
@@ -13854,7 +13854,7 @@
     },
     {
       "path": "site/src/content/docs/b1/people-and-relationships.mdx",
-      "sha256": "b879edb6ef6db4dbafaa38e58e39d51951d7d006665bbde2f5e929cbc5e3ceb9"
+      "sha256": "b4a6570286d2783878ba10195a4c423b61ce72868ae18b7350aa2be68b1bd735"
     },
     {
       "path": "site/src/content/docs/b1/places-and-locations.mdx",
@@ -13898,7 +13898,7 @@
     },
     {
       "path": "site/src/content/docs/b1/restaurant-and-food.mdx",
-      "sha256": "46094982ccd962059f660ba22594ebd2f3f626b017762d1e6124d6ee70f21fb8"
+      "sha256": "1e75092001e22bd46607221c8331c7146eed6ef382e97e65ebb8c85adecec237"
     },
     {
       "path": "site/src/content/docs/b1/shopping-and-services.mdx",
@@ -13910,7 +13910,7 @@
     },
     {
       "path": "site/src/content/docs/b1/simplification-consonants.mdx",
-      "sha256": "b13285041d55b8a74c3dcf787ca71ae0291c9afb08ab6336342956c12c828456"
+      "sha256": "3df23e5efc18695596fef4ee1fcad1266925cc4530179faf6b2a35df4cc46114"
     },
     {
       "path": "site/src/content/docs/b1/society-and-media.mdx",
@@ -14018,7 +14018,7 @@
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-morphology.mdx",
-      "sha256": "214271b916a3cb1b1ccabf7c7be8bbde7eb54520f324ebb8f9ea6f00f6cfa0b5"
+      "sha256": "c30e99e520a3b355b8857654fe56f7176acf7136a6f140a4e1e3dbb16abd9f3f"
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-passive-voice.mdx",
@@ -14266,7 +14266,7 @@
     },
     {
       "path": "site/src/content/docs/b2/secondary-sentence-members.mdx",
-      "sha256": "7914c10bd7c9e822e78821bbe9731657ead8c4628269992c10f5f01b29079b3d"
+      "sha256": "8fb36bb3a0bc0ba1019ac0a89722735615487419309f96e552da4b2680570ea0"
     },
     {
       "path": "site/src/content/docs/b2/set-expressions-combined.mdx",
