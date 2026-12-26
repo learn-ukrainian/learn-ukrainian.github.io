@@ -4117,6 +4117,9 @@ def test_h12_a_zero_finding_summary_leaves_no_open_work(summary: str) -> None:
     "site/src/content/docs/a2/reading.mdx", "site/public/audio/a1/lesson-05/sound.mp3",
     "plans/a1-course/lessons/lesson-05/receipt.json", "site/src/data/bio/entries/subject/entry.json",
     "site/src/data/history/lessons/battle/lesson.json", "plans/teacher-reads/a1/lesson-05.json",
+    "plans/a1-course/lessons/lesson-05/edit-notes.md", "plans/bio-drafts/subject/changes.md",
+    "plans/history-drafts/battle/additions.md", "site/src/data/language-checks/bio/subject.json",
+    "site/src/data/source-checks/hist/battle.json",
 ])
 def test_n16_unrelated_ticket_cannot_stand_in_for_page(file: str, monkeypatch: pytest.MonkeyPatch) -> None:
     ticket = {"title": "Work on lesson-050", "body": "Completed", "comments": []}
@@ -4147,6 +4150,12 @@ def test_h11_open_epic_cannot_block_a_clean_page_ticket(monkeypatch: pytest.Monk
     pytest.param("merge_group", "plans/a1-course/lessons/lesson-05/receipt.json", True, id="N-21-receipt"),
     pytest.param("pull_request", "site/src/data/a1/lessons/lesson-05/lesson.ts", True, id="pull-request"),
     pytest.param("merge_group", "README.md", False, id="only-the-base-moved"),
+    pytest.param("merge_group", "plans/a1-course/lessons/lesson-05/edit-notes.md", True, id="a1-edit-notes"),
+    pytest.param("merge_group", "plans/bio-drafts/subject/changes.md", True, id="life-edit-notes"),
+    pytest.param("merge_group", "plans/history-drafts/battle/additions.md", True, id="history-edit-notes"),
+    pytest.param("merge_group", "site/src/data/language-checks/bio/subject.json", True, id="dictionary-receipt"),
+    pytest.param("merge_group", "site/src/data/source-checks/hist/battle.json", True, id="source-receipt"),
+    pytest.param("merge_group", "site/src/data/language-checks/accepted.json", False, id="word-list-of-all-pages"),
 ])
 def test_n21_ci_step_blocks_the_merge_group_and_only_reports_on_a_pull_request(
     tmp_path: Path, event: str, changed: str, checked: bool,
@@ -4185,6 +4194,27 @@ def test_n21_ci_step_blocks_the_merge_group_and_only_reports_on_a_pull_request(
     assert ("CHECKED" in result.stdout) == checked, result.stderr
     assert result.returncode == int(checked and event == "merge_group"), result.stderr
     assert (f'"path": "{changed}"' in result.stdout) == checked and "other.json" not in result.stdout
+
+
+@pytest.mark.parametrize(("number", "ref", "given"), [
+    ("77", "", "--pull-request 77"),
+    ("", f"refs/heads/gh-readonly-queue/main/pr-78-{'a' * 40}", "--pull-request 78"),
+    ("", "", ""),
+], ids=["pull-request", "merge-group", "push"])
+def test_ci_tells_the_record_check_which_pull_request_publishes(
+    tmp_path: Path, number: str, ref: str, given: str
+) -> None:
+    """Defect class: the merge group checks a publication without its number and refuses every new page."""
+    workflow = yaml.safe_load((tr.ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
+    step = next(s for s in workflow["jobs"]["checks"]["steps"] if s.get("name") == "Teacher read records")
+    python = tmp_path / ".venv/bin/python"
+    python.parent.mkdir(parents=True)
+    python.write_text('#!/usr/bin/env bash\necho "$*"\n')
+    python.chmod(0o755)
+    env = {**os.environ, "PR_NUMBER": number, "QUEUE_REF": ref, "BASE_SHA": ""}
+    out = subprocess.run(["bash", "-e", "-c", step["run"]], cwd=tmp_path, env=env, capture_output=True, text=True,
+                         check=True, timeout=30).stdout.strip()
+    assert out.partition("--base-ref origin/main")[2].strip() == given
 
 
 def test_n07_unrelated_verdict_thread_cannot_approve_page(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
