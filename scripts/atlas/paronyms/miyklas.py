@@ -22,9 +22,11 @@ from typing import Any
 
 from bs4 import BeautifulSoup, Tag
 
+from scripts.lib.request_identity import build_user_agent
+
 from .extractor import SourceDocument
 
-USER_AGENT = "learn-ukrainian-corpus-bot/1.0 (+https://github.com/learn-ukrainian/learn-ukrainian.github.io)"
+USER_AGENT = build_user_agent("learn-ukrainian-corpus-bot")
 SCHEMA_VERSION = "miyklas-paronyms-raw.v1"
 
 # Publicly indexed MiyKlas Ukrainian language paronym theory and dictionary pages.

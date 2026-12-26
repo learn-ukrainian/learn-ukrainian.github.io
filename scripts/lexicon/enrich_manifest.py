@@ -129,6 +129,7 @@ from scripts.lexicon.source_attribution import (
     soviet_citation_learner_violation,
     withhold_legacy_soviet_citations,
 )
+from scripts.lib.request_identity import build_user_agent
 from scripts.mphdict import mphdict_etymology, mphdict_synonyms, mphdict_synonyms_available
 from scripts.verification.vesum import verify_lemma, verify_word
 from scripts.wiki.slovnyk_me import normalize_word, primary_synonym_sense_text
@@ -217,9 +218,11 @@ _SLOVNYK_DELAY_SECONDS = float(os.environ.get("LEXICON_SLOVNYK_DELAY", "0.34"))
 _SLOVNYK_MAX_RETRIES = int(os.environ.get("LEXICON_SLOVNYK_MAX_RETRIES", "5"))
 _SLOVNYK_BACKOFF_BASE_SECONDS = 1.5
 _SLOVNYK_BACKOFF_CAP_SECONDS = 90.0
-_SLOVNYK_USER_AGENT = (
-    "learn-ukrainian-word-atlas/1.0 (noncommercial educational per-lemma lookup; issue #2985; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+_SLOVNYK_USER_AGENT = build_user_agent(
+    "learn-ukrainian-word-atlas",
+    "1.0",
+    "noncommercial educational per-lemma lookup",
+    "issue #2985",
 )
 _STRESS_SOURCE = "ukrainian-word-stress"
 _CEFR_SOURCE = "PULS CEFR"
@@ -274,15 +277,18 @@ _SLOVNYK_UKRENG_SOURCE = BALLA_LABEL
 _GOROH_TRANSLATION_SOURCE = GOROH_LABEL
 _E2U_TRANSLATION_SOURCE = E2U_LABEL
 _E2U_DELAY_SECONDS = float(os.environ.get("LEXICON_E2U_DELAY", "0.34"))
-_E2U_USER_AGENT = (
-    "learn-ukrainian-word-atlas/1.0 (noncommercial educational per-lemma lookup; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+_E2U_USER_AGENT = build_user_agent(
+    "learn-ukrainian-word-atlas",
+    "1.0",
+    "noncommercial educational per-lemma lookup",
 )
 _WIKIDATA_TRANSLATION_SOURCE = WIKIDATA_LABEL
 _WIKIDATA_DELAY_SECONDS = float(os.environ.get("LEXICON_WIKIDATA_DELAY", "0.34"))
-_WIKIDATA_USER_AGENT = (
-    "learn-ukrainian-word-atlas/1.0 (noncommercial educational; Wikidata wbsearch/entity per lemma; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+_WIKIDATA_USER_AGENT = build_user_agent(
+    "learn-ukrainian-word-atlas",
+    "1.0",
+    "noncommercial educational",
+    "Wikidata wbsearch/entity per lemma",
 )
 _SLOVNYK_BASE = "https://slovnyk.me"
 # v3 (#6524 P1): bumped because every schema_version==2 cache file on disk was
