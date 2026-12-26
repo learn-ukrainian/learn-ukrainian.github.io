@@ -118,7 +118,7 @@ export default function HandwritingGuide({ letters, words }: HandwritingGuidePro
         const { mistake: [wrongWidth], mistakeInCapital } = drawing;
         const pairs = {
           width: Math.max(wide(guide.small + guide.next), wrongWidth + MISTAKE_GAP + wide(mistakeInCapital ? guide.capital : guide.small)),
-          bottom: below ? 94 : 72,
+          bottom: BELOW.test(guide.small + guide.next) ? 94 : 72,
           top: mistakeInCapital ? -12 - CAPITAL_RAISE : -12,
         };
         return (

@@ -97,7 +97,7 @@ def compared(page: Page, word: dict[str, str]) -> list[tuple[str, str]]:
 
 
 def measure(path: Path) -> dict[str, float]:
-    """Length, silence before the word, loudness of the speech, and how loud the first and last moments are."""
+    """Length, initial silence, speech loudness, level at the edges and duration of the final fade."""
     import numpy
     from av import FFmpegError
     from faster_whisper import decode_audio
@@ -107,16 +107,36 @@ def measure(path: Path) -> dict[str, float]:
     except FFmpegError:  # not a sound file
         samples = numpy.zeros(0)
     if len(samples) < RATE / 100:
-        return {"seconds": 0.0, "wait": 0.0, "loudness": -180.0, "edge": -180.0}
+        return {"seconds": 0.0, "wait": 0.0, "loudness": -180.0, "edge": -180.0, "fall_ms": 0}
     frames = samples[: len(samples) // 160 * 160].reshape(-1, 160)  # 10 ms each
     level = 20 * numpy.log10(numpy.sqrt((frames**2).mean(axis=1)) + 1e-9)
-    speech = numpy.flatnonzero(level > level.max() - 30)
+    peak = level.max()
+    speech = numpy.flatnonzero(level > peak - 30)
+    # Padding after a cut can make the last frame quiet. Time the fall itself, up to silence or EOF.
+    last = numpy.flatnonzero(level > peak - 20)[-1]
+    quiet = numpy.flatnonzero(level[last:] < peak - 45)
     return {
         "seconds": round(len(samples) / RATE, 2),
         "wait": round(float(speech[0]) / 100, 2),
         "loudness": round(float(10 * numpy.log10((10 ** (level[speech] / 10)).mean())), 1),
-        "edge": round(float(max(level[0], level[-1]) - level.max()), 1),
+        "edge": round(float(max(level[0], level[-1]) - peak), 1),
+        "fall_ms": 10 * int(quiet[0] if len(quiet) else len(level) - last),
     }
+
+
+def recording_faults(fact: dict[str, Any], middle: float, unchanged: bool = False) -> list[str]:
+    """Hard failures for a lesson or a list of replacement recordings. A file that nobody may change (``unchanged``)
+    keeps its loudness and its first pause."""
+    faults = []
+    if fact["loudness"] < -60 or fact["seconds"] < 0.15:
+        faults.append("is silent or empty")
+    elif abs(fact["loudness"] - middle) > LOUDER and not unchanged:
+        faults.append(f"is {fact['loudness'] - middle:+.0f} dB beside the other recordings")
+    if fact["wait"] > LONGEST_WAIT and not unchanged:
+        faults.append(f"starts with {fact['wait']} seconds of silence")
+    if fact["edge"] > CUT:
+        faults.append("is cut: it begins or ends in the middle of the sound")
+    return faults
 
 
 def sources(page: Page, lesson_data: Path, site: Path) -> dict[str, dict[str, str]]:
@@ -288,14 +308,7 @@ def sound_faults(
         else:
             if unchanged and fact["sha256"] not in PODOROZHI_WHOLE:
                 found.append((address, "is not the publisher's whole, unchanged file"))
-            if fact["loudness"] < -60 or fact["seconds"] < 0.15:
-                found.append((address, "is silent or empty"))
-            elif abs(fact["loudness"] - middle) > LOUDER and not unchanged:
-                found.append((address, f"is {fact['loudness'] - middle:+.0f} dB beside the other recordings"))
-            if fact["wait"] > LONGEST_WAIT and not unchanged:
-                found.append((address, f"starts with {fact['wait']} seconds of silence"))
-            if fact["edge"] > CUT:
-                found.append((address, "is cut: it begins or ends in the middle of the sound"))
+            found.extend((address, reason) for reason in recording_faults(fact, middle, unchanged))
             other = same.setdefault(fact["sha256"], address)
             if _said(on_page[other]) != _said(on_page[address]):
                 found.append((address, f"is the same recording as {other}, but stands for another word"))
