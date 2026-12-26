@@ -278,7 +278,7 @@
     },
     {
       "id": "hidden_page",
-      "title": "Import the approved lesson unchanged as a hidden page with its announcement",
+      "title": "Import the approved lesson unchanged as a hidden page with its announcement and name its phone and desktop pictures in the pull request",
       "required_for_publish": true,
       "required_since": "2026-12-26",
       "needs": ["render"],
@@ -297,7 +297,7 @@
       },
       "prompt": {
         "path": "docs/runbooks/new-page.md",
-        "name": "Import the approved lesson unchanged as a hidden page with its announcement",
+        "name": "Import the approved lesson unchanged as a hidden page with its announcement and name its phone and desktop pictures in the pull request",
         "private": false
       },
       "inputs": [
@@ -386,7 +386,7 @@
       },
       "prompt": {
         "name": "ukrainian-tutor/gemini-gem.md",
-        "sha256": "3c499867e59252fedb4bb6579aa58d7240edb952222c7530e39a0f5b94e2a9a7",
+        "sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
         "private": true
       },
       "inputs": [
@@ -429,14 +429,14 @@
       "title": "Gemini Neon rereads changed text until every point is settled",
       "required_for_publish": true,
       "required_since": "2026-12-26",
-      "needs": ["teacher_repairs"],
+      "needs": ["source_check", "teacher_repairs"],
       "redo": {
         "role": "teacher-reader",
         "invalidates": ["final_read", "publish", "live_check"]
       },
       "prompt": {
         "name": "ukrainian-tutor/gemini-gem.md",
-        "sha256": "3c499867e59252fedb4bb6579aa58d7240edb952222c7530e39a0f5b94e2a9a7",
+        "sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
         "private": true
       },
       "inputs": [
@@ -451,7 +451,7 @@
     },
     {
       "id": "final_read",
-      "title": "An independent Ukrainian reviewer reads the finished page on the exact pushed commit",
+      "title": "With the switch in the same pull request, an independent Ukrainian reviewer reads the finished page on the exact pushed commit",
       "required_for_publish": true,
       "required_since": "2026-12-26",
       "needs": ["teacher_reread"],
@@ -461,7 +461,7 @@
       },
       "prompt": {
         "path": "docs/runbooks/new-page.md",
-        "name": "An independent Ukrainian reviewer reads the finished page on the exact pushed commit",
+        "name": "With the switch in the same pull request, an independent Ukrainian reviewer reads the finished page on the exact pushed commit",
         "private": false
       },
       "inputs": [
@@ -477,7 +477,7 @@
     },
     {
       "id": "publish",
-      "title": "Land the reviewed page with green CI and no open conditions",
+      "title": "Land the reviewed pull request, switch included, with green CI and no open conditions",
       "required_for_publish": true,
       "required_since": "2026-12-26",
       "needs": ["final_read"],
@@ -487,7 +487,7 @@
       },
       "prompt": {
         "path": "docs/runbooks/new-page.md",
-        "name": "Land the reviewed page with green CI and no open conditions",
+        "name": "Land the reviewed pull request, switch included, with green CI and no open conditions",
         "private": false
       },
       "inputs": [
@@ -503,7 +503,7 @@
     },
     {
       "id": "live_check",
-      "title": "Check the public page after deployment",
+      "title": "Check the public page after deployment and record it in a following pull request",
       "required_for_publish": false,
       "required_since": "2026-12-26",
       "needs": ["publish"],
@@ -513,7 +513,7 @@
       },
       "prompt": {
         "path": "docs/runbooks/new-page.md",
-        "name": "Check the public page after deployment",
+        "name": "Check the public page after deployment and record it in a following pull request",
         "private": false
       },
       "inputs": [
@@ -526,5 +526,6 @@
       }
     }
   ],
+  "owner_decision": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14660#issuecomment-8088775530",
   "removed_steps": []
 }
