@@ -60,3 +60,19 @@ The pack numbers 151 claims. Some details have no number, but stand on pages tha
 - The claim that he was the first to define a nation by descent. That is a wide conclusion of one historian.
 - The guess that Moscow stood behind the consecration of 1620 is not in the story. It is listed among the beliefs, as a guess.
 - The novel «Діоптра».
+
+## Teacher reading, 25 December 2026
+
+The numbers follow the reading. Pack numbers refer to the numbered evidence in [sources.md](../meletii-smotrytskyi-sources/sources.md). Dictionary entries from СУМ-20 use the slovnyk.me mirror.
+
+| MUST | Verdict | Evidence | Page change |
+| --- | --- | --- | --- |
+| 1 | false | The second map’s SVG already labels pin 0 Царгород. The stop list has only Jerusalem for that map. Part VIII uses Константинополь. | Retain the real map key and connect the two names and Istanbul explicitly. |
+| 2 | true | Pack 53 and Nimchuk actually print Огинського. ULIF 143770, VESUM Огінського and Правопис §144 support the modern spelling. | Modernize the surname in the narration only. |
+| 3 | true | Kraliuk prints Саболь when discussing the 1628 letter. The [Encyclopedia of Modern Ukraine](https://esu.com.ua/pdf/file/17083.pdf) identifies Zoreslav as Степан Сабол. | Use Сабол in note 12 and the comparison. |
+| 4 | true | Kraliuk’s account in notes 27–28 leaves the harnessed horses with Karpovych after Maksym departs. | Distinguish whose horses were prepared from who went ahead. |
+| 5 | true | Pack 75 and Kraliuk on the two editions identify the work behind the dedication in 46. | Name the book in the previous paragraph. |
+| 6 | true | Pack 137 and note 84 reproduce Kraliuk’s summary of the 1630 letter. The card’s source list credits him. | Credit Kraliuk on the card and identify the letter as the subject. |
+| 7 | taste | Note 78 and the linked comparison give competing accounts of the tearing. Only the participant’s conduct is uncertain. | Keep the question about his conduct and label the link as a disagreement. |
+| 8 | true | Правопис §24.4 prescribes і or та after я, ю and ї in these conjunctions. | Change the seven conjunctions in parts III, IX, X and the source material. |
+| 9 | true | Правопис §23.1 covers the pause before яких and the consonants around the initial vowel of учитимуться. VESUM confirms учитися. | Adjust both passages in V and VIII. |
