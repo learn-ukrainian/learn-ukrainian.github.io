@@ -89,7 +89,7 @@ test('a permanently missing module stops retrying and announces one localized re
   expect(win.document.querySelectorAll('button')).toHaveLength(1);
 });
 
-test('a stalled import needs a reload action, while an unseen scroll exercise must stay idle', async () => {
+test('a stalled import must not announce a confirmed failure or start an unseen exercise', async () => {
   const add = await render();
   const visible = add();
   visible.setAttribute('client', 'visible');
@@ -98,9 +98,25 @@ test('a stalled import needs a reload action, while an unseen scroll exercise mu
   void stalled.importWithRetry('/_astro/Quiz.js');
   await vi.runAllTimersAsync();
   expect(win.document.querySelectorAll('[role=status]')).toHaveLength(1);
+  expect(win.document.querySelector('[role=status]')!.textContent).toBe(CHROME_STRINGS.en['practice.loading']);
   expect(load).toHaveBeenCalledTimes(1);
   stalled.removeAttribute('ssr');
   stalled.dispatchEvent(new win.Event('astro:hydrate'));
+  expect(win.document.querySelector('[role=status]')).toBeNull();
+});
+
+test('offline retries must preserve an attempt for the next reconnect', async () => {
+  const add = await render();
+  const island = add();
+  vi.spyOn(win.navigator, 'onLine', 'get').mockReturnValue(false);
+  const result = island.importWithRetry('/_astro/Quiz.js').catch(() => null);
+  await vi.runAllTimersAsync();
+  expect(load).toHaveBeenCalledTimes(1);
+  load.mockResolvedValue('loaded');
+  vi.spyOn(win.navigator, 'onLine', 'get').mockReturnValue(true);
+  win.dispatchEvent(new win.Event('online'));
+  await expect(result).resolves.toBe('loaded');
+  island.dispatchEvent(new win.Event('astro:hydrate'));
   expect(win.document.querySelector('[role=status]')).toBeNull();
 });
 

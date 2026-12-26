@@ -1,6 +1,6 @@
 import { CHROME_STRINGS } from './i18n/chrome';
 
-type Labels = Record<'uk' | 'en', { message: string; retry: string }>;
+type Labels = Record<'uk' | 'en', { message: string; loading: string; retry: string }>;
 
 // Inline in the head so a failed module cannot prevent its own recovery.
 // Keep this function self-contained. Only the site strings cross the build boundary.
@@ -21,7 +21,7 @@ function install(labels: Labels, importModule: (url: string) => Promise<unknown>
     }
   }
 
-  function show(target: Element) {
+  function show(target: Element, waiting = false) {
     if (!target.isConnected) return finish(target);
     failed.add(target);
     if (notice) return;
@@ -52,18 +52,24 @@ function install(labels: Labels, importModule: (url: string) => Promise<unknown>
     button.addEventListener('click', () => window.location.reload());
     notice.append(status, ' ', button);
     document.body.append(notice);
-    status.textContent = labels[locale].message;
+    // Give assistive technology a chance to register the empty live region.
+    setTimeout(() => {
+      if (status.isConnected) status.textContent = waiting ? labels[locale].loading : labels[locale].message;
+    }, 0);
   }
 
   function watch(target: Element) {
     // A request that never settles emits no error. Offer reload without
     // starting another import that could execute the same script twice.
-    if (!pending.has(target)) pending.set(target, setTimeout(() => show(target), 20000));
+    if (!pending.has(target)) pending.set(target, setTimeout(() => show(target, true), 20000));
   }
 
   function pause(delay: number) {
     return new Promise<void>(resolve => {
       const resume = () => {
+        // A known outage should not spend the remaining attempts. The
+        // watchdog still offers reload while waiting for the online event.
+        if (window.navigator.onLine === false) return;
         clearTimeout(timer);
         window.removeEventListener('online', resume);
         resolve();
@@ -140,8 +146,8 @@ function install(labels: Labels, importModule: (url: string) => Promise<unknown>
 }
 
 const labels: Labels = {
-  en: { message: 'Couldn’t load.', retry: CHROME_STRINGS.en['practice.retry'] },
-  uk: { message: 'Не вдалося завантажити', retry: CHROME_STRINGS.uk['practice.retry'] },
+  en: { message: 'Couldn’t load.', loading: CHROME_STRINGS.en['practice.loading'], retry: CHROME_STRINGS.en['practice.retry'] },
+  uk: { message: 'Не вдалося завантажити', loading: CHROME_STRINGS.uk['practice.loading'], retry: CHROME_STRINGS.uk['practice.retry'] },
 };
 
 export const activityRetryScript = '(' + install.toString() + ')(' + JSON.stringify(labels).replaceAll('<', '\\u003c') + ', url => import(url));';

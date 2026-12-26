@@ -24,6 +24,7 @@ export function buildFixture(lessons = 'src/data/history/lessons') {
     'data/bio',
     'data/history/eras.json',
     'lib/a1-entry.ts',
+    'lib/activity-retry.ts',
     'data/arc-a1.json',
     'lib/public-tracks.ts',
     'lib/public-tracks.mjs',

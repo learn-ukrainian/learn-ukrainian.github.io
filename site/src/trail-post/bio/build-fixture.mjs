@@ -29,6 +29,7 @@ export function buildFixture({ realTimeline = false } = {}) {
     'data/arc-a1.json',
     'trail-post',
     'lib/a1-entry.ts',
+    'lib/activity-retry.ts',
     'lib/public-tracks.ts',
     'lib/public-tracks.mjs',
     'lib/public-tracks-core.mjs',
