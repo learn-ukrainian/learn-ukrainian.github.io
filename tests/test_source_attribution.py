@@ -231,6 +231,14 @@ def test_quick_check_lets_no_citation_past(citation: str) -> None:
     assert cites_soviet_dictionary_outside_context({"sections": {"meaning": {"definitions": [f"«{citation}»"]}}})
 
 
+def test_citation_joined_by_removing_a_gate_note_is_withheld() -> None:
+    """Fault: an entry counts as clean although removing its gate note joins two halves of a citation."""
+    entry = {"lemma": "слово", "enrichment": {"sources": ["СУМ [gate: x]-11", "СУМ-20"]}}
+    projected, report = withhold_legacy_soviet_citations(entry)
+    assert projected["enrichment"]["sources"] == ["СУМ-20"]
+    assert report["citations_withheld"] == 1
+
+
 def test_literary_quote_mentions_dictionary_without_citing_it() -> None:
     quote = "«Словник української мови» в 11 томах (1970 — 80)"
     assert cites_soviet_dictionary_outside_context({"source": quote})
