@@ -4,6 +4,7 @@ import {
   MAX_RAW_REVIEW_LOG_ENTRIES,
   PRACTICE_MODE_DECK_VERSION,
   cardKey,
+  clearLoadedSrsState,
   loadState,
   rateCard,
   restoreSrsFromReviewEventExport,
@@ -129,6 +130,7 @@ describe('backfillReviewEventsFromSrsReviews', () => {
 
     for (let reload = 0; reload < 3; reload++) {
       resetReviewEventDurableStateForTests();
+      clearLoadedSrsState();
       const state = loadState(localStorage, LATER);
       expect(state.cards).toEqual(cards);
       expect(state.reviews).toEqual(reviews);
@@ -147,6 +149,7 @@ describe('backfillReviewEventsFromSrsReviews', () => {
     saveState(state, localStorage, NOW.getTime());
 
     resetReviewEventDurableStateForTests();
+    clearLoadedSrsState();
     loadState(localStorage, LATER);
     rateCard('gamma', 'flashcards', 'easy', LATER);
     const log = await ensureReviewEventLogReady();
@@ -164,6 +167,7 @@ describe('backfillReviewEventsFromSrsReviews', () => {
 
     const driver = createMemoryReviewEventIdbDriver();
     setReviewEventIdbDriverForTests(driver);
+    clearLoadedSrsState();
     const loaded = loadState(localStorage, NOW);
     rateCard('beta', 'flashcards', 'good', NOW.getTime() + MAX_RAW_REVIEW_LOG_ENTRIES * 60_000);
     expect(loaded.reviews[0].review).toBe(state.reviews[1].review);
@@ -189,6 +193,30 @@ describe('backfillReviewEventsFromSrsReviews', () => {
     expect(recovered.events.map((item) => item.lemmaId)).toEqual(['alpha', 'beta']);
     expect(recovered.events[0]).toEqual(original.events[0]);
     expect(localStorage.getItem(REVIEW_EVENTS_STORAGE_KEY)).toBeNull();
+  });
+
+  test('a review without an event is added in the same visit once an unreadable database recovers', async () => {
+    const state = loadState(localStorage, NOW);
+    state.reviews.push(reviewEntry(0));
+    saveState(state, localStorage, NOW.getTime());
+    const driver = createMemoryReviewEventIdbDriver();
+    let readable = false;
+    setReviewEventIdbDriverForTests({
+      getRaw: () => (readable ? driver.getRaw() : Promise.reject(new Error('unreadable'))),
+      setRaw: (value) => driver.setRaw(value),
+      clear: () => driver.clear(),
+    });
+    clearLoadedSrsState();
+    loadState(localStorage, NOW);
+    await ensureReviewEventLogReady();
+    readable = true;
+
+    rateCard('beta', 'flashcards', 'good', LATER);
+    loadState(localStorage, LATER);
+
+    const log = await ensureReviewEventLogReady();
+    expect(log.events.map((item) => item.lemmaId).sort()).toEqual(['alpha', 'beta']);
+    expect(await driver.getRaw()).toEqual(log);
   });
 
   test('a stale tab does not replace another tab’s recorded answer with a synthetic one', async () => {
