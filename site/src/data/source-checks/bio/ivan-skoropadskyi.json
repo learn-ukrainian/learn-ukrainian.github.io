@@ -1560,6 +1560,40 @@
           "settled": "kept: Hurzhii 1999, no. 2, p. 147, quotes that he arrived «немощным от болезни» and returned «весма ослаблый» and barely recovered in Hlukhiv. ULIF gives «ослабнути» as to lose strength, to become weaker, so the return is weaker than the arrival. The full readings by both checkers accepted the passage."
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 17,
+      "of": 1158,
+      "text": "36ae2079",
+      "faults": [
+        {
+          "words": "0faf6be5",
+          "kind": "stronger",
+          "said": "дяк: Тут — царський урядовець, який відав паперами. В іншому значенні дяк — служитель церкви. УМІФ · ВТС",
+          "why": "ВТС називає дяка в Російській державі значним урядовцем. Переписувача князівської канцелярії словник відносить до давньої Русі. Гуржій пише, що Родостамов зачитав грамоту. Жодне з цих місць не вказує, що він відав паперами.",
+          "settled": "corrected"
+        },
+        {
+          "words": "cd31de87",
+          "kind": "uncheckable",
+          "said": "Йосип Кириленко2 червня 1710 «під московськими мушкетами всередині міста Глухова» Кириленко писав, що запорожці гетьмана не обирали.",
+          "why": "За вказаною адресою отримав HTTP 403. HTTPS перенаправляв на HTTP. Спроби відкрити сторінку через вебперегляд і на izbornyk.org.ua також не дали тексту. У корпусі Sources не знайшов цього перекладу. Без нього не вдалося звірити цитату, дату й слова про участь запорожців у виборах.",
+          "settled": "kept: The page of the letter opened on 2026-12-26 at the named address and in its web.archive.org copy. It reads «вашої милості на того уряда не обирали, на якого ваша милість зведений залишився під московськими мушкетами всередині міста Глухова» and is dated 2 June 1710. The checker's own connection was refused."
+        },
+        {
+          "words": "d5ca1b63",
+          "kind": "uncheckable",
+          "said": "під московськими мушкетами всередині міста Глухова Лист Кириленка 1710 року без сторінок",
+          "why": "За вказаною адресою отримав HTTP 403. HTTPS перенаправляв на HTTP. Спроби відкрити сторінку через вебперегляд і на izbornyk.org.ua також не дали тексту. У корпусі Sources не знайшов цього перекладу. Без нього не вдалося звірити цитату, дату й слова про участь запорожців у виборах.",
+          "settled": "kept: The page of the letter opened on 2026-12-26 at the named address and in its web.archive.org copy. It reads «вашої милості на того уряда не обирали, на якого ваша милість зведений залишився під московськими мушкетами всередині міста Глухова» and is dated 2 June 1710. The checker's own connection was refused."
+        }
+      ]
     }
   ],
   "sentences": {
@@ -1575,12 +1609,12 @@
     "chapters 5": "c44ee264 93e5ddc0 d86c4d30 656dd9bf 76775c75 00f933fc 497e65a1 c2a637d1 2d7ac5e8 58632e5d 4e6fa029 fa2fe12c 6970d9bd 2b4d1c03 3ce75082 f6f87b31 4526c3f1 bb289031 03813674 95383838 47d067e3 642afed4 f11ad01e de9474c3 40dfc28e a240aff7 9a133b24 58df73fd 0e10f819 02a914d9 b5f18481 bf8c853b 9bf23f47 8991cc13 758e2121 61310df5 653d63f2 f9e83f71 5dcdc0d7 d4ff9b9d e9c5bca1 834817fc 4d57d53f 86297cd9 0fc82491 f7e7fedc 7201699e 88639e0f 81f3a8c1 e5a18c89 5859054c 9b98b7dc da02428c 67b32ff4 6013e499 0ed376b0 c8b6eebe c26ddb25 98853681 b92e07d0 9cbe30cc a8de1c5e 04d0a8a5 5b7f3916 b956692d b39fc652 776a9f7a ef014230 4cc9a1d3",
     "chapters 6": "c7e4ddc5 7f07d2f1 f53af081 3396d242 aabb83fb bcf78f96 73ba443a 5ec1cf1e 25b86aca 77652bb7 cbe8c293 3856bc66 17fd2a8c 01297626 6035a829 35a27272 84f8ea0d 6b23dd80 3e11fc93 f9efa3f2 159bfa72 cef0ba63 ca8598e7 06ef8265 c2f7771b 84de0be5 6cbbb594 a0fd46c5 d325e2ff 584060b9 74dd9679 46335da8 c5761949 5792be91 da182198 c9e2febf 61234389 487de2ee bab958fc ebc1a787 63994f97 6612674e 4f8ca992 a1deb092 0354b1b7 110d09fd bcfce672 45dbfe75 4306bd55 6d26b538 61a5c88c 1bee29ea 78b3a9f6 2543d5a5 f8df8d25 9bebc78c 63af03e9 ff244fab 077cf982 c1e186d5 debbf4cd cc7b6448 2efca7af d853ed94 73025b64 7dafc35e 6e93f8a5 203e9b8e 3fbeac35 65131324 aa354a57",
     "chapters 7": "1b257e9b bc42d185 4184dc76 212a5aff 75d144a3 d8669f4c 0ffa13ff ed5831b1 18713f3d 588c3f78 412ab865 31493629 7ac9bf39 b06027c9 46788b66 cb15c761 0523077d 2d178cd1 3e612f97 9a27ae2a 0b23b514 fa35a462 49faa44a 194eeb70 0970cce4 462eba3b d3a57dfd 12ac9bd9 29f1a799 de2d1f78 6d37a36c a56e08d4 cd71bcd0 e7d5ae6e 737de681 9a204880 36ea8852 f0cfe02e c9f9ea9d 77db2268 23e16611 c83d3859 b1820429 f8e06a39 c547df97 b0d756f4 08a2ac4d 71cbb714 d0f1afee 4400931f 921cbfe9 e10a0e35 f35998c2 4237d870 b0b7676f 28254f3f c4db436c 88c8c797 75fde73e b2136d3e 6db3ba32 0022e271 05bdc695 a065cc19 e8694d92 bd2ac36b b6ef61db",
-    "chapters 8": "e6296652 b999c8c1 624334a4 cb252463 a29b8fdb 28ef1574 64828f79 08f7b07a 874e496a f85f8252 9d8c4cc6 ffef9f4b 31b0f4ad e3741c6f 992041ad 07697370 42a5e82c ca53f6e4 96d11ff6 74644ef5 7ed5a20b a28765eb 64c9544a 84c0d864 b9e4c182 e3ae6e46 b22941ff c165be32 ed4ea49a 7da35b32 f502e0ab c7018f7e 97a21005 6b4cbfd7 9adfbec0 98f68217 7c5ac575 53a3b9c0 9ea645ff fd54043b 220df15e 3e9a85c5 b70e6077 45460d02 2893b568 68fedfe8 caf59521 941ca809 a10565ef a49b43d5 a2435f9c 19c67bd0 2fb0b728 e484922d 9fd2515c",
+    "chapters 8": "e6296652 4ba2b781 624334a4 cb252463 a29b8fdb 28ef1574 64828f79 08f7b07a 874e496a f85f8252 9d8c4cc6 ffef9f4b 31b0f4ad e3741c6f 992041ad 07697370 42a5e82c ca53f6e4 96d11ff6 74644ef5 7ed5a20b a28765eb 64c9544a 84c0d864 b9e4c182 e3ae6e46 b22941ff 1fcdb79c 1640a8ec 7da35b32 bec837cb b680fa98 97a21005 6b4cbfd7 9adfbec0 98f68217 7c5ac575 53a3b9c0 9ea645ff fd54043b 220df15e 3e9a85c5 b70e6077 45460d02 2893b568 68fedfe8 caf59521 941ca809 a10565ef a49b43d5 a2435f9c 19c67bd0 2fb0b728 e484922d 9fd2515c",
     "chapters 9": "13e30861 c4f84023 4ba6db79 adca49b1 2a46e742 f418fdb4 913d4f90 571ef1be b16cf1f5 518f0052 4d1f129a c777fe01 8e0f3593 d11a8ba1 37ed43d9 a8144641 8c43b9b3 e7f07a2d b23263f1 f1a6bb32 508dba04 b794aad8 f24ab5b5 783d85db b3d6a8ed 22e74740 f5996c52 99bea677 d188e808 30052df5 205d8552 05364a00 7908fd5a df882b59 b64306d5 b84aa70e 6a7b4f6f 3eea91ef 3830c89a a9636794 44894bb7",
     "chapters 10": "0aeff75f 2e630100 92b2b6e7 5c497f50 790f1f9d eac7a367 c1bad964 2f8f1c69 59dfb85c 5cebe1b9 9bed9df5 1af8c301 2c02a976 e6821a3b e1e73e5c 39b7353c 81f9c83a d2cf0101 840cd77c 267c3738 8967f7ec 531e6bcc a4b9822a f84638d0 986b58b4 a0bb239e 7ec83354 bde16196 62f04b3f 675d8ed9 92306018 c892e0ae c5f59be8 8fbca472 b79c5a24 6092e0be cced7de9 e6e24a9a 543c6ae0 7bb057b3 b2799c6e c0a13aa4 a46485f0 3f4cd94d fc1f2dc1 8bfc62c5 e97fd803 d3963546 127e7d73 5e50f5b1 ebf77194 35a177b8 ff9bf7ae 3f927a93 27f3921b cd2f22b8 203257ea 3469b00d 0139923f 8a150ea7 ebb77b47 8f8de44f 4b82781b 51178bc9 02c6679b d4661a53 43b032ab 5fb91471 f9b71745 d19eb2ce 4938f50e 963d202a be635559 fee34f41 aa63f586 3256d99c 91b39be4 d6e046e9 6486d919 9178c239 10f6e74c",
     "maps": "2b7dede8 7d3401a6 dec00570",
-    "stops": "94080876 0622a348 8f45fcf7 49a3160b 494588b2 60730eb2 e65c7f6d 1afb67c5 27f5bc2d a8ae5b42 21f149dd 64718f14 92ffa9e2 15dd49dd c41048db 103f8b41 765abb73 5f98b275 734c428f 2ddfc1f2 91fb11ef f0f5940d 39359871 c1ee1dad 76e00680 ccba47af bc7a7e93",
-    "glossary": "8b98cacf ed9b789a 4789b035 6f31d142 e7a9604d 5053a07d 7c62ca48 6bfe7eb7 330a17a9 8a6fbcd2 35832944 18770abd 5425a1a8 264d737a 6e052bf4 26f39e8e fe2e3514 4c5ed27d 0281b78c 4d405a2d cad1ca5c a3b928f6 32ea7d94 ee741491 38c05876 86af9129 55928ba3 84305698 a0ee5f97 f8948b12 8d3b147d 63cb7442 8a0426f6 6112578c b2884038 41e6367b c928e7ee aecfe2a7 2fd0a7ba 88f0fe26 4641c820 3a1bb70e a5597e4b 321ee9b3 d90f5a02 a0eefed9 83f5bb52 6b217491 ae32008d a60ba213 da623c67",
+    "stops": "94080876 0622a348 8f45fcf7 49a3160b 494588b2 60730eb2 e65c7f6d 1afb67c5 27f5bc2d a8ae5b42 21f149dd 64718f14 92ffa9e2 15dd49dd c41048db 103f8b41 765abb73 5f98b275 b6a42e36 2ddfc1f2 91fb11ef f0f5940d 39359871 c1ee1dad 76e00680 ccba47af bc7a7e93",
+    "glossary": "8b98cacf ed9b789a 4789b035 6f31d142 e7a9604d 5053a07d bf6c995c 6bfe7eb7 330a17a9 8a6fbcd2 35832944 18770abd 5425a1a8 264d737a 6e052bf4 26f39e8e fe2e3514 4c5ed27d 0281b78c 4d405a2d cad1ca5c a3b928f6 ee741491 38c05876 86af9129 55928ba3 84305698 a0ee5f97 f8948b12 8d3b147d 63cb7442 8a0426f6 6112578c b2884038 41e6367b c928e7ee aecfe2a7 2fd0a7ba 88f0fe26 4641c820 3a1bb70e a5597e4b 321ee9b3 d90f5a02 a0eefed9 83f5bb52 6b217491 ae32008d a60ba213 da623c67",
     "years": "cf0a7750 06463478 c2e9c666 c6945b6a 88d31423 a749dca8 c2fb40a5 6e46db71 7ae191d6 4adcb81b 50c9b44b a082dea7 a149f89e 71deb949 725c6651 1936ddfb 612b6c77 d69ab6f2 0e956d45 454393a9 399d186d 52948f41 4f644afa 16a2c751 f7c53157 0fe5deb4 063d4d6c aa1b7c4f 9d4ab1a8 98cc0a34 090bf29f 17482ab1 fc22475d 917cd476 ed62ed69 37a19e2d cd892bef 74f1e8d5 caeedbef",
     "family": "965810ca f21f7486 d54dd211 0eeed747 eec65891 494a9f1d 07bf96d9 7d0d2793 a4117af6 7fb4652d 9fc53596 89c204fc 307c4557 3e1e74e4 33f20213 a804056d ca6bd81e ebd8394e 70b1f25c c8607d0a c15364a6 7b177229 79a9aa4e",
     "afterword": "b6e8fdf6 ee6163e9 bf4681fc 014ae883 5f6098a7 812636ae a1800878 2b00db06 6e7f2c4b 50866825 b8a6b71a 7ce528b4 4b258383 40f77c26 f4c9058c bd35e2a0 e779c8bc 1530af8d ee65c8e5 fc93d5b6 a5fc66b4 895389b1",
@@ -1594,6 +1628,6 @@
     "reading": "379ce804 d04610f7 82bc1218 2495839d 785b6109 0b021d1c d0424132 deb72ac6 7ef5e243 3082bf3f 218ec594 d1dc6df7 076766f9 188083a1 bbddc542 4c4e4503",
     "sentence": "b8e57cdf",
     "attribution": "52cf4d91 0498bec5 665e636a f90d345c",
-    "exercises": "fb2b52de 77c58cba 07d0cd4c 2aa75da3 1c8d841f 87e1f53f 0725344c c3195146 26e79207 d2cd3aca 28b3de92 bc07344c 7b30c71d b7c106cc 45a3deb5 5cfa0afc 0906110e 2b2ce025 cd6aa944 a5a98fbd 39293424 c0dea3ac b318926b 43000bd2 0c88f939 c8fee539 9a5f8cd4 db64c2d3 be494e30 be58c3dd 841f318c e411d59f 08b0c29d d1fc8cf4 d84c6e01 f1b55abe 983150ba e5cdfe7a eac059f7 eb1f1d83 b9e0798a 4b8233f9 02de99ec c7afd6f6 20af0e97 71bc6c66 14b68218 42a1918a 5ef83683 6a839fb3 673fde97 67b1b1c5 ab8bf3ca a71b7e71 7ad158e9 dc5705da fff0361a 38528313 0165292a af48d1a3 46e846d9 1a8e16fb 06dbf4ac 94d14b58 4f516935 c28c2276 02bcee48"
+    "exercises": "fb2b52de 77c58cba 07d0cd4c 2aa75da3 1c8d841f 87e1f53f 0725344c c3195146 26e79207 d2cd3aca 28b3de92 bc07344c 7c48b377 91887a8a 5cfa0afc 0906110e 2b2ce025 cd6aa944 a7ff8bda c0dea3ac b318926b 43000bd2 0c88f939 c8fee539 9a5f8cd4 db64c2d3 be494e30 be58c3dd 841f318c e411d59f 08b0c29d d1fc8cf4 d84c6e01 f1b55abe 983150ba e5cdfe7a eac059f7 40d3cc6e 1fc20e53 5c2d1276 20af0e97 71bc6c66 14b68218 a3cc532f 34856f6a d14f132e ab8bf3ca a71b7e71 7ad158e9 dc5705da fff0361a 38528313 0165292a af48d1a3 46e846d9 1a8e16fb 06dbf4ac 94d14b58 4f516935 c28c2276 02bcee48"
   }
 }
