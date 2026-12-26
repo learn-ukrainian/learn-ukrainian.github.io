@@ -391,7 +391,7 @@
       },
       {
         "path": "scripts/lexicon/verify_synonym_pairs.py",
-        "sha256": "46762a06f2cd5aeff54d9fafff6fbc7c1ffcceceaaa7c4f3e00eaede0b602235"
+        "sha256": "fa8ba23f910fe92a110552e0355c9faa64598f9eafa0e56583fa0f20cf8185de"
       },
       {
         "path": "scripts/lexicon/vesum_form_key.py",

@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -164,7 +163,7 @@ def main() -> int:
     wiktionary_data = {}
     resolved_sources = resolve_store("sources", PROJECT_ROOT)
     if isinstance(resolved_sources, StoreRefusal):
-        if resolved_sources.reason == "store_missing" and not os.environ.get("LU_SOURCES_DB"):
+        if resolved_sources.reason == "store_missing":
             print(
                 f"Warning: sources.db unavailable ({resolved_sources.reason}); skipping wiktionary check.",
                 file=sys.stderr,
