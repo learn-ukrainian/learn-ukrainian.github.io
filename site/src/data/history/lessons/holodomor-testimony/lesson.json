@@ -2,7 +2,7 @@
   "published": false,
   "approved": {
     "page": "plans/history-drafts/holodomor-testimony/render/draft.html",
-    "sha256": "a42af86b5f2bc01778f4514efc129ba8b3eb385feebdde1a96182d4f6915eede"
+    "sha256": "17dc27b499b2cc5702f4e11c68fb2cf74118124336d3c3223b8bb4874de74425"
   },
   "year": 1932,
   "until": 1933,
@@ -990,14 +990,14 @@
           "body": [
             {
               "type": "text",
-              "html": "Під Лубнами, у Мгарі, 1990 року насипали курган. Землю на нього привезли з усієї України. А 15 червня 1992 року Маняк із дружиною були в селі Тимошівка на Черкащині, де відкривали пам’ятник жертвам голоду. Дорогою до Києва він загинув в аварії. Лідія Коваленко пережила його на сім місяців. Шевченківську премію за книжку їм присудили посмертно."
+              "html": "Під Лубнами, у Мгарі, 1990 року насипали курган. Землю на нього привезли з усієї України. 14 червня 1992 року в селі Тимошівка на Черкащині відкрили пам’ятник жертвам Голодомору. На відкритті були й Маняк із Коваленко. Наступного дня, 15 червня, вони поверталися автобусом до Києва. Дорогою Маняк загинув в аварії. Лідія Коваленко пережила його на сім місяців. Шевченківську премію за книжку їм присудили посмертно."
             }
           ],
           "notes": [
             {
               "id": "n31",
               "n": "31",
-              "html": "<a href=\"https://esu.com.ua/article-66162\">Про визнання голоду — «Мейс», «Енциклопедія Сучасної України»</a>; звіт комісії — <a href=\"https://archive.org/download/investigationofu00unit_0/investigationofu00unit_0.pdf#page=3\">титульна сторінка</a> і <a href=\"https://archive.org/download/investigationofu00unit_0/investigationofu00unit_0.pdf#page=9\">с. vii</a>; <a href=\"https://archive.org/download/faminGPUNKVD/faminGPUNKVD.pdf#page=91\">Валентина Борисенко, «Розсекречена пам’ять», с. 90</a>; про Тимошівку — <a href=\"https://zaxid.net/volodimir_manyak__shukach_pravdi_pro_golodomor_n1258782\">ZAXID.NET</a>; про подружжя — <a href=\"https://esu.com.ua/article-63548\">«Маняк»</a> і <a href=\"https://esu.com.ua/article-8345\">«Коваленко-Маняк»</a>; про курган — <a href=\"https://kolo.news/category/suspilstvo/6343\">«Коло», 2017</a>"
+              "html": "<a href=\"https://esu.com.ua/article-66162\">Про визнання голоду — «Мейс», «Енциклопедія Сучасної України»</a>; звіт комісії — <a href=\"https://archive.org/download/investigationofu00unit_0/investigationofu00unit_0.pdf#page=3\">титульна сторінка</a> і <a href=\"https://archive.org/download/investigationofu00unit_0/investigationofu00unit_0.pdf#page=9\">с. vii</a>; <a href=\"https://archive.org/download/faminGPUNKVD/faminGPUNKVD.pdf#page=91\">Валентина Борисенко, «Розсекречена пам’ять», с. 90</a>; про Тимошівку — <a href=\"https://history.org.ua/JournALL/journal/2004/2/4.pdf#page=12\">О. Веселова, с. 61</a>, <a href=\"https://holodomormuseum.org.ua/novyny/my-zatialysia-polyniv-ne-bude-do-85-kh-rokovyn-lidii-kovalenko-maniak/\">Музей Голодомору</a> і <a href=\"https://uinp.gov.ua/istorychnyy-kalendar/lystopad/6/1934-narodyvsya-volodymyr-manyak-pysmennyk-doslidnyk-golodomoru\">УІНП</a>; про подружжя — <a href=\"https://esu.com.ua/article-63548\">«Маняк»</a> і <a href=\"https://esu.com.ua/article-8345\">«Коваленко-Маняк»</a>; про курган — <a href=\"https://kolo.news/category/suspilstvo/6343\">«Коло», 2017</a>"
             }
           ]
         }
@@ -1319,7 +1319,7 @@
               "mark": "9",
               "name": "Харків",
               "place": "тодішня столиця",
-              "html": "Дівчинку з книжкою забрали просто із черги по хліб.",
+              "html": "Родина викладачів розповіла консулові, як забрали дівчинку, що читала книжку на хіднику й чекала на хліб.",
               "to": "p21"
             },
             {
@@ -1390,7 +1390,7 @@
             },
             {
               "date": "22 червня",
-              "here": "Консул Ґраденіґо пише про дівчинку, яку забрали із черги.",
+              "here": "Консул Ґраденіґо переказує розповідь родини викладачів про дівчинку з книжкою.",
               "world": "Гітлер уже канцлер Німеччини. <a href=\"https://archive.org/download/lysty-z-Xarkova-Holodomor/98195_text.pdf#page=178\">«Листи з Харкова», с. 177</a>"
             },
             {
