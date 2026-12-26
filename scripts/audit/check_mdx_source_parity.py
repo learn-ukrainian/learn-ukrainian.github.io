@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import functools
 import hashlib
+import importlib
 import os
 import re
 import subprocess
@@ -308,26 +309,24 @@ def is_nav_only_mdx_change(file_path: Path, base: str | None = None, cached: boo
 def is_exercise_form_only(file_path: Path, base: str | None = None, cached: bool = False) -> bool:
     """Return true if the page differs only in the form of a repaired exercise (#14692).
 
-    Its words and answers then equal the base, so there is no source change to ask for.
+    Its words and answers then equal the base, so there is no source change to ask for. Like the list of
+    changed files, this compares HEAD with the merge base, or the staged page with HEAD; never the file on disk.
     """
-    from scripts.review.teacher_read import _exercise_forms
-
-    after = _page_bytes(file_path, cached)
-    if after is None:
+    if not base and not cached:
         return False
-    try:
-        ref = "HEAD"
-        if base and not cached:
-            ref = subprocess.check_output(
-                ["git", "merge-base", base, "HEAD"], cwd=PROJECT_ROOT, text=True, timeout=DEFAULT_GIT_TIMEOUT_SECONDS
-            ).strip()
-        before = subprocess.check_output(
-            ["git", "show", f"{ref}:{file_path.relative_to(PROJECT_ROOT).as_posix()}"],
-            cwd=PROJECT_ROOT,
-            encoding="utf-8",
-            timeout=DEFAULT_GIT_TIMEOUT_SECONDS,
+    # Loaded by name: with a normal import mypy loses the type of the analyzer in scripts/verification/check_text.py.
+    exercise_forms = importlib.import_module("scripts.review.teacher_read")._exercise_forms
+
+    def git(*args: str) -> str:
+        return subprocess.check_output(
+            ["git", *args], cwd=PROJECT_ROOT, encoding="utf-8", timeout=DEFAULT_GIT_TIMEOUT_SECONDS
         )
-        return _exercise_forms(before)[0] == _exercise_forms(after.decode("utf-8"))[0]
+
+    try:
+        page = file_path.relative_to(PROJECT_ROOT).as_posix()
+        old, new = ("HEAD", "") if cached else (git("merge-base", str(base), "HEAD").strip(), "HEAD")
+        before, after = git("show", f"{old}:{page}"), git("show", f"{new}:{page}")
+        return before != after and bool(exercise_forms(before)[0] == exercise_forms(after)[0])
     except (OSError, ValueError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
         return False
 

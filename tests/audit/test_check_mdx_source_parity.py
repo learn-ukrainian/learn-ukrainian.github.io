@@ -567,6 +567,8 @@ def test_page_only_repair_passes_when_no_word_changes(tmp_path, monkeypatch, pag
     git("add", ".")
     if not staged:
         git("commit", "-m", "repair")
+    # The file on disk says the opposite of the version under check, and must not count.
+    mdx_file.write_text(REPAIRED_PAGE if exit_code else REPAIRED_PAGE.replace("Lesson text.", "Other text."))
 
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(parity, "PROJECT_ROOT", tmp_path)
