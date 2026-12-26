@@ -4178,7 +4178,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/mystetstvo-i-literatura/activities.yaml",
-      "sha256": "6b17ce37ebd7de5c77356084b588a4e1747a80de9d5d27866a7eb29846e5db11"
+      "sha256": "1fa95f77b0f83d82264bdfa7a232812b45aca779dd6d087c23acb988a6da8a28"
     },
     {
       "path": "curriculum/l2-uk-en/b2/mystetstvo-i-literatura/module.md",
@@ -4450,7 +4450,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/presentation-skills/activities.yaml",
-      "sha256": "0d3fd7da3f404204797d51c9559232ff8e5e0ef2f2363b27781f017b42c91b57"
+      "sha256": "6b22b0b243ec7777f1c21d077eb1f2645524e1d729b6bf2813e7951b38ceedde"
     },
     {
       "path": "curriculum/l2-uk-en/b2/presentation-skills/module.md",
@@ -14134,7 +14134,7 @@
     },
     {
       "path": "site/src/content/docs/b2/mystetstvo-i-literatura.mdx",
-      "sha256": "f0044d3be0d952937cdaed68789539f182940f50c3ffa24b538652acc1270ace"
+      "sha256": "6bbbedf909b27b37f318b603bb6972c7fe5e6a769727f2c746128dd1801e0ea3"
     },
     {
       "path": "site/src/content/docs/b2/nauka-i-doslidzhennia.mdx",
@@ -14202,7 +14202,7 @@
     },
     {
       "path": "site/src/content/docs/b2/presentation-skills.mdx",
-      "sha256": "6207077eaaee3e1cb48a16a986a169680cab1bc4c42b25bf75b9f994109494b1"
+      "sha256": "3f846752ba8755720dc26cd85ccdc9ce58edcc41dbdfd7d64c14a30780e50709"
     },
     {
       "path": "site/src/content/docs/b2/professional-email-advanced.mdx",
