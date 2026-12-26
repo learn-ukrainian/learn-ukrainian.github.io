@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 620" stroke-linecap="round" stroke-linejoin="round">
+<g id="flame"><path d="M100 20Q160 110 132 172Q118 200 100 200Q82 200 68 172Q40 110 100 20Z" fill="#f5cc7e"/><path d="M100 90Q130 140 116 176Q108 192 100 192Q92 192 84 176Q70 140 100 90Z" fill="#fff1cf"/></g><path d="M100 176V224" stroke="#472a23" stroke-width="7"/><path d="M66 226Q100 210 134 226V560H66Z" fill="#e9cf93"/><path d="M106 218Q124 216 134 226V560H106Z" fill="#c9a566"/><path d="M66 226Q58 300 76 330Q84 270 92 262" fill="#f3e2b6"/><path d="M30 560H170L150 606H50Z" fill="#8a5a2c"/>
+</svg>

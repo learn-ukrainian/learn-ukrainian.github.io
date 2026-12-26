@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1080" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#fff1cf" stroke-width="11">
+<g id="week-1">
+<path id="day-1" d="M66 64q-5 59 1 113"/>
+<path id="day-2" d="M166 58q-5 44 0 113"/>
+<path id="day-3" d="M260 63q1 59 7 121"/>
+<path id="day-4" d="M355 58q-3 51 2 113"/>
+<path id="day-5" d="M460 58q5 40 7 105"/>
+<path id="day-6" d="M554 61q-0 54 2 109"/>
+<path id="day-7" d="M650 57q-3 47 -5 112"/>
+</g>
+<g id="week-2">
+<path id="day-8" d="M76 233q7 47 3 110"/>
+<path id="day-9" d="M172 225q-5 57 5 114"/>
+<path id="day-10" d="M267 232q7 58 -2 111"/>
+<path id="day-11" d="M355 235q8 43 -6 120"/>
+<path id="day-12" d="M456 225q-4 47 7 115"/>
+<path id="day-13" d="M552 229q-5 45 -4 109"/>
+<path id="day-14" d="M643 226q-0 47 8 113"/>
+</g>
+<g id="week-3">
+<path id="day-15" d="M65 402q-8 56 -6 120"/>
+<path id="day-16" d="M172 405q-5 48 1 120"/>
+<path id="day-17" d="M262 400q5 43 1 107"/>
+<path id="day-18" d="M363 396q-1 47 8 112"/>
+<path id="day-19" d="M456 402q3 48 -3 105"/>
+<path id="day-20" d="M556 398q9 58 7 116"/>
+<path id="day-21" d="M642 398q1 56 -1 119"/>
+</g>
+<g id="week-4">
+<path id="day-22" d="M68 575q4 43 5 112"/>
+<path id="day-23" d="M166 566q2 48 -2 113"/>
+<path id="day-24" d="M266 569q2 46 -6 120"/>
+<path id="day-25" d="M359 569q-10 46 -4 119"/>
+<path id="day-26" d="M451 576q4 47 2 107"/>
+<path id="day-27" d="M548 566q0 58 2 111"/>
+<path id="day-28" d="M641 571q5 55 -4 112"/>
+</g>
+<g id="week-5">
+<path id="day-29" d="M65 737q6 53 8 105"/>
+<path id="day-30" d="M164 742q-1 56 -2 116"/>
+<path id="day-31" d="M260 744q0 43 -4 106"/>
+<path id="day-32" d="M352 737q-1 46 7 117"/>
+<path id="day-33" d="M455 740q9 43 -4 107"/>
+<path id="day-34" d="M547 741q-7 60 4 115"/>
+<path id="day-35" d="M640 746q-5 57 -3 118"/>
+</g>
+<g id="week-6">
+<path id="day-36" d="M68 913q-0 42 -7 111"/>
+<path id="day-37" d="M171 904q-4 50 -5 110"/>
+<path id="day-38" d="M263 913q9 43 4 112"/>
+<path id="day-39" d="M356 907q2 57 5 113"/>
+<path id="day-40" d="M458 916q6 51 -5 106"/>
+<path id="day-41" d="M553 915q3 53 -2 121"/>
+<path id="day-42" d="M652 911q7 50 0 112"/>
+</g>
+</g>
+</svg>
