@@ -39,6 +39,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import yaml
 from bs4 import BeautifulSoup
 from bs4.element import Tag
 
@@ -89,6 +90,7 @@ HIST_DIR_REL = Path("site/src/data/history/lessons")
 A1_COURSE_DIR_REL = Path("plans/a1-course")
 A1_LESSONS_DIR_REL = Path("site/src/data/a1/lessons")
 A1_ENTRANCE_PAGE_REL = Path("site/src/pages/a1/index.astro")
+DOCS_CONTENT_DIR_REL = Path("site/src/content/docs")
 HARDENED_LAUNCHER_REL = Path("site/e2e/support/hardened-browser.mjs")
 
 MAX_INPUTS = 8
@@ -2094,6 +2096,32 @@ def _git_json_at_ref(root: Path, base_ref: str, rel_posix: str) -> tuple[dict[st
     return parsed, None
 
 
+def _git_text_at_ref(root: Path, base_ref: str, rel_posix: str) -> tuple[str | None, str | None]:
+    listed = subprocess.run(
+        ["git", "ls-tree", "--name-only", base_ref, "--", rel_posix],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    if listed.returncode != 0:
+        return None, f"{rel_posix}: cannot inspect {base_ref} ({listed.stderr.strip() or 'git error'})"
+    if not listed.stdout.strip():
+        return None, None
+    shown = subprocess.run(
+        ["git", "show", f"{base_ref}:{rel_posix}"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    if shown.returncode != 0:
+        return None, f"{rel_posix}: cannot read {base_ref}:{rel_posix} ({shown.stderr.strip()})"
+    return shown.stdout, None
+
+
 def _git_list_dir_at_ref(root: Path, base_ref: str, dir_posix: str) -> tuple[list[str], str | None]:
     listed = subprocess.run(
         ["git", "ls-tree", "--name-only", base_ref, "--", f"{dir_posix.rstrip('/')}/"],
@@ -3650,6 +3678,24 @@ def _page_requires_owner_read(
     return False
 
 
+_FRONTMATTER_RE = re.compile(r"^\ufeff?---\r?\n(.*?)\r?\n---(?:\r?\n|$)", re.DOTALL)
+
+
+def _mdx_frontmatter_is_published(text: str) -> bool:
+    """Return True only when an MDX source has valid dict frontmatter not marked draft."""
+    match = _FRONTMATTER_RE.match(text)
+    if match is None:
+        return False
+    try:
+        frontmatter = yaml.safe_load(match.group(1))
+    except yaml.YAMLError:
+        return False
+    if not isinstance(frontmatter, dict):
+        return False
+    draft = frontmatter.get("draft")
+    return draft is None or draft is False
+
+
 def _is_existing_public_a2_correction(
     page: str,
     *,
@@ -3659,10 +3705,11 @@ def _is_existing_public_a2_correction(
 ) -> tuple[bool, str | None]:
     """Allow corrections to already-public A2 pages until ``plans/workflow/a2.json`` exists.
 
-    An ``a2/`` page that was already public on ``base_ref`` (present in ``before-check.json``
-    or carrying an existing teacher-read record there) is checked like ``bio`` and ``hist``:
-    it requires a matching Gemini Neon teacher reading record, while any new ``a2/`` page
-    stays refused. Without ``base_ref`` this fails closed.
+    An ``a2/`` page that was already public on ``base_ref`` (present in ``before-check.json``,
+    or carrying both an existing teacher-read record and a published non-draft MDX source at
+    ``site/src/content/docs/<page>.mdx`` there) is checked like ``bio`` and ``hist``: it
+    requires a matching Gemini Neon teacher reading record, while any new ``a2/`` page stays
+    refused. Without ``base_ref`` this fails closed.
     """
     if not page.startswith("a2/") or base_ref is None or not PAGE_RE.fullmatch(page):
         return False, None
@@ -3672,7 +3719,15 @@ def _is_existing_public_a2_correction(
     base_rec, base_err = _git_json_at_ref(root, base_ref, rec_rel)
     if base_err is not None:
         return False, base_err
-    return base_rec is not None, None
+    if base_rec is None:
+        return False, None
+    mdx_rel = (DOCS_CONTENT_DIR_REL / f"{page}.mdx").as_posix()
+    base_mdx, mdx_err = _git_text_at_ref(root, base_ref, mdx_rel)
+    if mdx_err is not None:
+        return False, mdx_err
+    if base_mdx is None:
+        return False, None
+    return _mdx_frontmatter_is_published(base_mdx), None
 
 
 def check_all(

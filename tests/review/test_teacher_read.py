@@ -3067,19 +3067,31 @@ def _write_a2_dist_page(dist: Path, slug: str, heading: str, body: str) -> Path:
     return page_file
 
 
+def _write_a2_mdx(root: Path, slug: str, title: str, *, draft: bool | None = None) -> Path:
+    mdx_file = root / "site/src/content/docs/a2" / f"{slug}.mdx"
+    mdx_file.parent.mkdir(parents=True, exist_ok=True)
+    draft_line = f"draft: {'true' if draft else 'false'}\n" if draft is not None else ""
+    mdx_file.write_text(
+        f"---\ntitle: {title}\n{draft_line}---\n\nУрок {title}.\n",
+        encoding="utf-8",
+    )
+    return mdx_file
+
+
 def test_existing_public_a2_correction_passes_without_workflow_and_persists_after_graduation(
     tmp_path: Path,
 ) -> None:
     """Defect class: correcting an already-public A2 page fails for missing plans/workflow/a2.json before or after graduation."""
     _init_git_repo(tmp_path)
     dist = tmp_path / "site/dist"
+    _write_a2_mdx(tmp_path, "aspect-mastery", "Вид дієслова")
     _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Старий текст вправи.")
     old_fp = tr.extract_page_content("a2/aspect-mastery", root=tmp_path, dist=dist).fingerprint
 
     wpath = tr.waiting_path(tmp_path)
     wpath.parent.mkdir(parents=True, exist_ok=True)
     wpath.write_text(json.dumps({"a2/aspect-mastery": old_fp}, indent=2) + "\n", encoding="utf-8")
-    _git(tmp_path, "add", "plans/teacher-reads/before-check.json")
+    _git(tmp_path, "add", "plans/teacher-reads/before-check.json", "site/src/content/docs/a2/aspect-mastery.mdx")
     _git(tmp_path, "commit", "-m", "base with pre-check a2 page")
 
     # Correct the page and record a valid Gemini Neon teacher reading (removes it from before-check.json).
@@ -3098,8 +3110,8 @@ def test_existing_public_a2_correction_passes_without_workflow_and_persists_afte
     assert "a2/aspect-mastery" not in json.loads(wpath.read_text(encoding="utf-8"))
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
 
-    # After landing on main (no longer in before-check.json, now tracked in plans/teacher-reads/a2/),
-    # both unchanged checks and subsequent corrections with refreshed readings stay accepted.
+    # After landing on main (no longer in before-check.json, now tracked in plans/teacher-reads/a2/
+    # alongside its published MDX source), unchanged checks and subsequent corrections stay accepted.
     _git(tmp_path, "add", "plans/teacher-reads")
     _git(tmp_path, "commit", "-m", "graduate a2 page to teacher-read record")
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
@@ -3118,10 +3130,10 @@ def test_existing_public_a2_correction_passes_without_workflow_and_persists_afte
     assert rfaults2 == []
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
 
-    # Once plans/workflow/a2.json exists, it takes over normally (requiring workflow steps/roles).
+    # Once plans/workflow/a2.json exists, it takes over normally for the page itself.
     _write_workflow(tmp_path, "a2")
     wf_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
-    assert wf_faults, "expected plans/workflow/a2.json to enforce workflow rules once created"
+    assert any("a2/aspect-mastery:" in f and "missing 'writer'" in f for f in wf_faults), wf_faults
 
 
 def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Path) -> None:
@@ -3221,3 +3233,50 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
         "a2/existing-a2: kind has no workflow file at plans/workflow/a2.json" in f
         for f in faults_nobase
     ), faults_nobase
+
+    # 5. Two-PR bypass: a reading record landed on main WITHOUT a published MDX source must NOT
+    # exempt a brand-new A2 page added in a later PR.
+    _write_a2_dist_page(dist, "record-first", "Спочатку запис", "Текст нового уроку.")
+    tr.record_reading(
+        "a2/record-first",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        root=tmp_path,
+        dist=dist,
+    )
+    _git(tmp_path, "add", "plans/teacher-reads/a2/record-first.json")
+    _git(tmp_path, "commit", "-m", "land orphan a2 record before page exists")
+    faults_orphan, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert any(
+        "a2/record-first: kind has no workflow file at plans/workflow/a2.json" in f
+        for f in faults_orphan
+    ), faults_orphan
+
+    # 6. Draft-MDX bypass: a reading record + draft: true MDX landed on main must NOT exempt a new page.
+    _write_a2_mdx(tmp_path, "draft-first", "Чернетка", draft=True)
+    _write_a2_dist_page(dist, "draft-first", "Чернетка", "Текст чернетки.")
+    tr.record_reading(
+        "a2/draft-first",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        root=tmp_path,
+        dist=dist,
+    )
+    _git(
+        tmp_path,
+        "add",
+        "plans/teacher-reads/a2/draft-first.json",
+        "site/src/content/docs/a2/draft-first.mdx",
+    )
+    _git(tmp_path, "commit", "-m", "land draft a2 page with record")
+    faults_draft, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert any(
+        "a2/draft-first: kind has no workflow file at plans/workflow/a2.json" in f
+        for f in faults_draft
+    ), faults_draft
