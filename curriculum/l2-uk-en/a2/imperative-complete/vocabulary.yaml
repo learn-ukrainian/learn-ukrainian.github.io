@@ -102,10 +102,10 @@
   translation: stir
   pos: imperative
   example: "Помішуйте соус повільно."
-- word: не відкривайте
+- word: не відчиняйте
   translation: do not open
   pos: negative imperative
-  example: "Не відкривайте вікно."
+  example: "Не відчиняйте вікно."
 - word: не забудь
   translation: do not forget
   pos: warning

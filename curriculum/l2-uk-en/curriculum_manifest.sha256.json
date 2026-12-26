@@ -1250,11 +1250,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/education-and-work/activities.yaml",
-      "sha256": "89f3ef7cc9bc0c8f7ecd84bba1dd74b6e2fa843c6f2428dd3ed823fefa47f780"
+      "sha256": "dfad0417d7701f6fdb4df66a3e19aeaac6da30d047e308d09f66e4e5ff8152af"
     },
     {
       "path": "curriculum/l2-uk-en/a2/education-and-work/module.md",
-      "sha256": "43820c6c93f612b8e2fd31175365256a8bf552b5e8e52e17c1fb319466aa3bea"
+      "sha256": "29030528b98c8a4169a1e4eacb2c61b3b42a06a19347b19ee17f13052986e05c"
     },
     {
       "path": "curriculum/l2-uk-en/a2/education-and-work/resources.yaml",
@@ -1262,7 +1262,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/education-and-work/vocabulary.yaml",
-      "sha256": "4b550f999abfae4c5040e2b377fa50cf003a93faa29f51dc05d835a4748f7280"
+      "sha256": "c7812cd03a7863e27aa9faf664d9934b51642273f6faa82d807391fa67779b7a"
     },
     {
       "path": "curriculum/l2-uk-en/a2/euphony-advanced/activities.yaml",
@@ -1426,11 +1426,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/imperative-complete/activities.yaml",
-      "sha256": "8bbf167d5f0df5203ec40b8806bbb66259983d9a49f87734103879b0779541f9"
+      "sha256": "32e69256c0d95e40d135694b01d10e601ecf804d4a76c64dade585b5e3c46123"
     },
     {
       "path": "curriculum/l2-uk-en/a2/imperative-complete/module.md",
-      "sha256": "7a5f25f05ec26e0794aff0fd3d07ce72ccbc56924a8e9b68a9f678dc3870b2ba"
+      "sha256": "dc768157a123e6b78b22e7350253891fa07f351060db2503311990c037151492"
     },
     {
       "path": "curriculum/l2-uk-en/a2/imperative-complete/resources.yaml",
@@ -1438,7 +1438,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/imperative-complete/vocabulary.yaml",
-      "sha256": "7fc59fa8024b46872834aac83dbbeeefcd4d45e2919f7abbf318a553a4c64748"
+      "sha256": "ad1426ef8e4824f436868d9b496615c35061f3d1e8f482566841ad5f54fa78c2"
     },
     {
       "path": "curriculum/l2-uk-en/a2/indefinite-negative-pronouns/activities.yaml",
@@ -4018,19 +4018,19 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/idioms-nature/activities.yaml",
-      "sha256": "3945f64307d194677205e8c754400a246d66bbe0a12dd0b5eae27683bee92cf6"
+      "sha256": "12e4a016bf64bbddb91be453aeb568959696f22d469192c3984ab967c426c254"
     },
     {
       "path": "curriculum/l2-uk-en/b2/idioms-nature/module.md",
-      "sha256": "106daea0a6911185f0b0c0bc5be5c13e14e747ac3ab19c4fa709daf226123631"
+      "sha256": "3b7421bf5b2b980ae33d52dc54037b66b88087ead15944c102e3874ce02700c7"
     },
     {
       "path": "curriculum/l2-uk-en/b2/idioms-nature/resources.yaml",
-      "sha256": "468814fddc76354e7f0a7f4bd0d6f453b85c729bb99a1d52c814d72243091a28"
+      "sha256": "7ad9d15ab921ad0b280c25ca3956254776b67eccf56214581ab06d02cc06bfcb"
     },
     {
       "path": "curriculum/l2-uk-en/b2/idioms-nature/vocabulary.yaml",
-      "sha256": "8aa0aac21f664161ea2b2a9715783d9306c133be68ec6c9a9891bb25ef23a14f"
+      "sha256": "cc85912312442f3315f977f098fae696697fba77f9c8c3a3946048c932f9f374"
     },
     {
       "path": "curriculum/l2-uk-en/b2/idioms-somatic/activities.yaml",
@@ -5402,7 +5402,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/plans/a2/education-and-work.yaml",
-      "sha256": "403c3817140476c1989e60e9b76df6eedb42ab39016cdbcb95b948cbcbf9cf6c"
+      "sha256": "47902ba6700e655e0a110f9671fee53ec98afa0d62cba0a0a7c9e03e61e381ab"
     },
     {
       "path": "curriculum/l2-uk-en/plans/a2/euphony-advanced.yaml",
@@ -5446,7 +5446,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/plans/a2/imperative-complete.yaml",
-      "sha256": "c557b9d9622492562a94be8a3dd13d592edbd74b261528e1f257a765f2b807b7"
+      "sha256": "5629ba64c396f1c958888891c0e8368672ca901a9a465ee296a1ae12f827fb0d"
     },
     {
       "path": "curriculum/l2-uk-en/plans/a2/indefinite-negative-pronouns.yaml",
@@ -6102,7 +6102,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/plans/b2/idioms-nature.yaml",
-      "sha256": "e32a11c303bfb44cc99d682c45eac3c90cd14a95eada68f4025c7cfe69c6adb9"
+      "sha256": "8b2198f7f254234c6a101dc593c1eadf0eb402646c4a7b6cf4c883f1786133a3"
     },
     {
       "path": "curriculum/l2-uk-en/plans/b2/idioms-somatic.yaml",
@@ -13390,7 +13390,7 @@
     },
     {
       "path": "site/src/content/docs/a2/education-and-work.mdx",
-      "sha256": "92712fd49a9871520f6f3d0c7863f76a9f2ced50b5223817d07d8804ea27b01a"
+      "sha256": "4bf14959d3c138fcff2632a770be539da847a7b0045b0af1ecf8cf0144b77644"
     },
     {
       "path": "site/src/content/docs/a2/euphony-advanced.mdx",
@@ -13434,7 +13434,7 @@
     },
     {
       "path": "site/src/content/docs/a2/imperative-complete.mdx",
-      "sha256": "ee1a5c6eeea73a741cf1579e71329618e924c868cad86568c8f9d6e682fbfe85"
+      "sha256": "511470d1f79db1f533106119b481898ee9ba5074f760e1e43e1ce3934ee7054b"
     },
     {
       "path": "site/src/content/docs/a2/indefinite-negative-pronouns.mdx",
@@ -14090,7 +14090,7 @@
     },
     {
       "path": "site/src/content/docs/b2/idioms-nature.mdx",
-      "sha256": "4db0e2ea253a43839f51ea1f20582550cb386fd94a810961e1c93c5df9807a85"
+      "sha256": "bd0fce4db78892472f00977ad159f665ed58736a1335f00f1e4a11ce1f787144"
     },
     {
       "path": "site/src/content/docs/b2/idioms-somatic.mdx",
@@ -14098,7 +14098,7 @@
     },
     {
       "path": "site/src/content/docs/b2/index.mdx",
-      "sha256": "daf471c3d462bc8fa1b3997806a6a0da25b71e135cc630a376eee75885c0ee8d"
+      "sha256": "2d93ac46f1179c64cae8ec00131e7990778c0061fb6823c0b465a3274942ab97"
     },
     {
       "path": "site/src/content/docs/b2/instrumental-advanced.mdx",
