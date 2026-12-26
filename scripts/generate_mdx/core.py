@@ -519,7 +519,7 @@ def generate_mdx(
     is_ukrainian_forced = False
     lvl = level.lower()
     is_a1 = lvl.startswith('a1')
-    is_a2_2_preview = lvl.startswith('a2') and module_num >= 9
+    is_a2_2_preview = lvl.startswith('a2') and module_num >= 8
     if (
         lvl in SEMINAR_LEVELS
         or any(lvl.startswith(p) for p in ['b2', 'c1', 'c2', 'lit'])

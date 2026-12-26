@@ -655,3 +655,282 @@ def test_ingest_esum_ingest_finds_vesum_store_without_data_dir(tmp_path: Path) -
     assert proc.returncode == 0, proc.stderr
     rows = [json.loads(line) for line in out_jsonl.read_text(encoding="utf-8").splitlines() if line.strip()]
     assert [row["lemma"] for row in rows] == ["біб"]
+
+
+def test_lexicon_generate_antonym_candidates_resolves_vesum_override_and_refusal(tmp_path: Path) -> None:
+    """Defect class: generate_antonym_candidates defaults --vesum-db to ROOT/data/vesum.db instead of resolve_store (#13021)."""
+    cwd = _empty_cwd(tmp_path)
+    vesum_db = tmp_path / "vesum.db"
+    with sqlite3.connect(vesum_db) as conn:
+        conn.execute("CREATE TABLE forms (word_form TEXT, lemma TEXT, pos TEXT, tags TEXT)")
+        conn.executemany(
+            "INSERT INTO forms VALUES (?, ?, ?, ?)",
+            [
+                ("великий", "великий", "adj", "adj:m:v_naz"),
+                ("невеликий", "невеликий", "adj", "adj:m:v_naz"),
+            ],
+        )
+        conn.commit()
+
+    out_resolved = tmp_path / "antonyms_resolved.json"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts/lexicon/generate_antonym_candidates.py"),
+            "--out",
+            str(out_resolved),
+        ],
+        cwd=cwd,
+        env=_subprocess_env(vesum_db=vesum_db),
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert proc.returncode == 0, proc.stderr
+    payload = json.loads(out_resolved.read_text(encoding="utf-8"))
+    assert [(r["word_a"], r["word_b"]) for r in payload["relations"]] == [("великий", "невеликий")]
+
+    # Explicit --vesum-db wins over LU_VESUM_DB and produces byte-identical output.
+    out_explicit = tmp_path / "antonyms_explicit.json"
+    proc_cli = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts/lexicon/generate_antonym_candidates.py"),
+            "--vesum-db",
+            str(vesum_db),
+            "--out",
+            str(out_explicit),
+        ],
+        cwd=cwd,
+        env=_subprocess_env(vesum_db="file:/refused/vesum.db"),
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert proc_cli.returncode == 0, proc_cli.stderr
+    assert out_resolved.read_bytes() == out_explicit.read_bytes()
+
+    # Refused store exits non-zero with a clear diagnostic message.
+    proc_refused = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts/lexicon/generate_antonym_candidates.py"),
+            "--out",
+            str(tmp_path / "antonyms_refused.json"),
+        ],
+        cwd=cwd,
+        env=_subprocess_env(vesum_db="file:/refused/vesum.db"),
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert proc_refused.returncode != 0
+    assert "uri_override" in (proc_refused.stderr + proc_refused.stdout)
+
+
+def test_lexicon_verify_manifest_rejects_refused_store_override(tmp_path: Path) -> None:
+    """Defect class: verify_manifest treats a refused LU_VESUM_DB override as absent and exits 0 (#13021)."""
+    manifest = tmp_path / "lexicon-manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "entries": [
+                    {
+                        "lemma": "вигаданеслово123",
+                        "pos": "noun",
+                        "primary_source": "built_vocabulary",
+                        "synonyms": [],
+                        "antonyms": [],
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    vesum_db = tmp_path / "vesum.db"
+    with sqlite3.connect(vesum_db) as conn:
+        conn.execute("CREATE TABLE forms (word_form TEXT, lemma TEXT, pos TEXT, tags TEXT)")
+        conn.commit()
+    sources_db = tmp_path / "sources.db"
+    with sqlite3.connect(sources_db) as conn:
+        conn.execute("CREATE TABLE grinchenko (word TEXT)")
+        conn.execute("CREATE TABLE esum_etymology (lemma TEXT)")
+        conn.commit()
+
+    proc_valid = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "scripts/lexicon/verify_manifest.py"), "--manifest", str(manifest)],
+        cwd=_empty_cwd(tmp_path),
+        env=_subprocess_env(sources_db=sources_db, vesum_db=vesum_db),
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert proc_valid.returncode == 2
+    assert "lemma_in_vesum" in proc_valid.stdout
+
+    proc_refused = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "scripts/lexicon/verify_manifest.py"), "--manifest", str(manifest)],
+        cwd=_empty_cwd(tmp_path),
+        env=_subprocess_env(sources_db=sources_db, vesum_db="file:/refused/vesum.db"),
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert proc_refused.returncode == 2
+    assert "uri_override" in (proc_refused.stdout + proc_refused.stderr)
+    assert "CLEAN — 0 violations" not in proc_refused.stdout
+
+
+def test_lexicon_verify_synonym_pairs_rejects_refused_sources_override(tmp_path: Path) -> None:
+    """Defect class: verify_synonym_pairs writes attested=false and exits 0 on refused LU_SOURCES_DB (#13021)."""
+    vesum_db = tmp_path / "vesum.db"
+    words = ["слово", "лексема", "книга", "місто", "річка"]
+    with sqlite3.connect(vesum_db) as conn:
+        conn.execute("CREATE TABLE forms (word_form TEXT, lemma TEXT, pos TEXT, tags TEXT)")
+        conn.executemany(
+            "INSERT INTO forms VALUES (?, ?, 'noun', 'noun:inanim:n:v_naz')",
+            [(w, w) for w in words],
+        )
+        conn.commit()
+    manifest = tmp_path / "lexicon-manifest.json"
+    def _entry(lemma: str, slug: str, gloss: str, syns: list[str] | None = None) -> dict[str, object]:
+        item: dict[str, object] = {
+            "lemma": lemma,
+            "url_slug": slug,
+            "gloss": gloss,
+            "pos": "noun",
+            "primary_source": "course_vocab",
+            "course_usage": [{"track": "b1", "slug": "some-slug"}],
+            "enrichment": {"cefr": {"level": "B1"}},
+        }
+        if syns:
+            item["sections"] = {"synonyms": {"items": syns}}
+        return item
+
+    entries = [
+        _entry("слово", "slovo", "word", ["лексема"]),
+        _entry("лексема", "leksema", "lexeme", ["слово"]),
+        _entry("книга", "knyha", "book"),
+        _entry("місто", "misto", "city"),
+        _entry("річка", "richka", "river"),
+    ]
+    manifest.write_text(json.dumps({"entries": entries}), encoding="utf-8")
+    verdicts = tmp_path / "verdicts.yaml"
+    verdicts.write_text("pairs: []\n", encoding="utf-8")
+    out_jsonl = tmp_path / "new_pairs.jsonl"
+
+    proc_refused = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts/lexicon/verify_synonym_pairs.py"),
+            "--manifest",
+            str(manifest),
+            "--verdicts",
+            str(verdicts),
+            "--out",
+            str(out_jsonl),
+        ],
+        cwd=_empty_cwd(tmp_path),
+        env=_subprocess_env(sources_db="file:/refused/sources.db", vesum_db=vesum_db),
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert proc_refused.returncode != 0
+    assert "uri_override" in (proc_refused.stderr + proc_refused.stdout)
+    assert not out_jsonl.exists()
+
+
+def _build_extract_sections_db(path: Path) -> Path:
+    with sqlite3.connect(path) as conn:
+        conn.execute(
+            """
+            CREATE TABLE textbooks (
+                id INTEGER PRIMARY KEY,
+                chunk_id TEXT,
+                title TEXT,
+                text TEXT,
+                source_file TEXT,
+                grade TEXT,
+                author TEXT,
+                page INTEGER
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO textbooks (id, chunk_id, title, text, source_file, grade, author, page)
+            VALUES (1, 'c1', 'Вступ', '§ 1. Мова і мовлення\nТекст параграфа.', '10-klas-avramenko-2018', '10', 'avramenko', 5)
+            """
+        )
+        conn.commit()
+    return path
+
+
+def test_wiki_extract_sections_resolves_store_override_and_refusal(tmp_path: Path) -> None:
+    """Defect class: extract_sections.py hard-codes DEFAULT_DB_PATH and ignores resolve_store (#13021)."""
+    cwd = _empty_cwd(tmp_path)
+    resolved_db = _build_extract_sections_db(tmp_path / "resolved_sources.db")
+    resolved_report = tmp_path / "resolved_report.md"
+
+    proc_resolved = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts/wiki/extract_sections.py"),
+            "--report",
+            str(resolved_report),
+        ],
+        cwd=cwd,
+        env=_subprocess_env(sources_db=resolved_db),
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert proc_resolved.returncode == 0, proc_resolved.stderr
+    assert resolved_report.is_file()
+
+    explicit_db = _build_extract_sections_db(tmp_path / "explicit_sources.db")
+    explicit_report = tmp_path / "explicit_report.md"
+    proc_cli = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts/wiki/extract_sections.py"),
+            "--db",
+            str(explicit_db),
+            "--report",
+            str(explicit_report),
+        ],
+        cwd=cwd,
+        env=_subprocess_env(sources_db="file:/refused/sources.db"),
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert proc_cli.returncode == 0, proc_cli.stderr
+    assert explicit_report.is_file()
+
+    proc_refused = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts/wiki/extract_sections.py"),
+            "--report",
+            str(tmp_path / "refused_report.md"),
+        ],
+        cwd=cwd,
+        env=_subprocess_env(sources_db="file:/refused/sources.db"),
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert proc_refused.returncode != 0
+    assert "uri_override" in (proc_refused.stderr + proc_refused.stdout)

@@ -37,7 +37,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from copy import deepcopy
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PosixPath
 from typing import Any, cast
 
 import yaml
@@ -101,7 +101,22 @@ from .sum20_official import (
 from .textbook_subjects import normalize_subject_slug
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-SOURCES_DB_PATH = PROJECT_ROOT / "data" / "sources.db"
+class _CompatSourcesPath(PosixPath):
+    """Marker Path subclass for compat ``SOURCES_DB_PATH`` lookups."""
+
+
+def __getattr__(name: str) -> Path:
+    if name == "SOURCES_DB_PATH":
+        from lu_machinery.storage.topology import STORE_FILES, StoreRefusal, resolve_store, unavailable_store_path
+
+        resolved = resolve_store("sources", PROJECT_ROOT)
+        target = (
+            unavailable_store_path("sources") / STORE_FILES["sources"][0]
+            if isinstance(resolved, StoreRefusal)
+            else resolved.path
+        )
+        return _CompatSourcesPath(target)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 TRACK_PRIORS_PATH = PROJECT_ROOT / "scripts" / "wiki" / "track_priors.yaml"
 RUSSIAN_LANGUAGE_WORKS_PATH = PROJECT_ROOT / "scripts" / "wiki" / "russian_language_works.yaml"
 RUSSIAN_LITERARY_NOTICE = (
@@ -419,7 +434,7 @@ def _ulif_dictua_conn(
     migrates. ``create=True`` creates missing tables for a write and still
     does not migrate an existing table.
     """
-    path = Path(db_path) if db_path is not None else _read_db_path()
+    path = Path(db_path) if db_path is not None else _read_db_path(allow_missing_override=create)
     if not path.exists():
         if not create:
             return None
@@ -737,12 +752,8 @@ def _derive_identity_from_raw(
         parse_ulif_entry,
     )
 
-    path = Path(db_path) if db_path is not None else _read_db_path()
-    cache = (
-        ulif_raw_cache.cache_path()
-        if path == PROJECT_ROOT / "data/sources.db"
-        else ulif_raw_cache.cache_path(path)
-    )
+    path = Path(db_path) if db_path is not None else _read_db_path(allow_missing_override=True)
+    cache = ulif_raw_cache.cache_path(path)
 
     if not cache.exists():
         lemma_form = next((f for f in entry_forms if f.get("is_lemma")), None)
@@ -1377,8 +1388,8 @@ def resolve_ulif_dictua_raw_response(
     db_path: str | Path | None = None,
 ) -> bytes | None:
     """Resolve a ``sha256:<digest>`` raw-response reference from the cache."""
-    path = Path(db_path) if db_path is not None else _read_db_path()
-    cache = ulif_raw_cache.cache_path(path) if path != PROJECT_ROOT / "data/sources.db" else ulif_raw_cache.cache_path()
+    path = Path(db_path) if db_path is not None else _read_db_path(allow_missing_override=True)
+    cache = ulif_raw_cache.cache_path(path)
     return ulif_raw_cache.resolve_ref(raw_response_ref, path=cache)
 
 
@@ -1432,11 +1443,7 @@ def store_ulif_dictua_entry(
         source_path = Path(db_path) if db_path is not None else Path(
             conn.execute("PRAGMA database_list").fetchone()[2]
         )
-        raw_cache_path = (
-            ulif_raw_cache.cache_path()
-            if source_path == PROJECT_ROOT / "data/sources.db"
-            else ulif_raw_cache.cache_path(source_path)
-        )
+        raw_cache_path = ulif_raw_cache.cache_path(source_path)
         for kind, response in sorted(raw_responses.items()):
             body = response.encode("utf-8") if isinstance(response, str) else response
             digest = hashlib.sha256(body).hexdigest()
@@ -1932,17 +1939,48 @@ def _load_track_priors() -> dict[str, dict[str, float]]:
 _TRACK_PRIORS = _load_track_priors()
 
 
-def _read_db_path() -> Path:
+def _read_db_path(*, allow_missing_override: bool = False) -> Path:
     """Resolve the database used by lookups, including sparse worktrees."""
-    if SOURCES_DB_PATH != PROJECT_ROOT / "data" / "sources.db":
-        return SOURCES_DB_PATH.resolve()
+    from lu_machinery.storage.topology import (
+        ENV_SOURCES_DB,
+        STORE_FILES,
+        ActiveDatabaseNetworkError,
+        StoreRefusal,
+        is_network_filesystem_path,
+        resolve_store,
+        unavailable_store_path,
+    )
 
-    from lu_machinery.common.repo_root import main_checkout_root
-    from lu_machinery.storage.topology import require_local_active_sources_db
+    override = globals().get("SOURCES_DB_PATH")
+    if override is not None and not isinstance(override, _CompatSourcesPath):
+        override_path = Path(override)
+        if not (
+            override_path.name == STORE_FILES["sources"][0]
+            and override_path.parent.name == "data"
+            and override_path.parent.parent == PROJECT_ROOT
+        ):
+            return override_path.resolve()
 
-    if os.environ.get("LU_SOURCES_DB"):
-        return require_local_active_sources_db(PROJECT_ROOT).resolve()
-    return require_local_active_sources_db(main_checkout_root(PROJECT_ROOT)).resolve()
+    resolved = resolve_store("sources", PROJECT_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        if resolved.reason.startswith("locality_"):
+            raise ActiveDatabaseNetworkError(
+                "Active sources.db must remain on local storage; "
+                f"refused network path ({resolved.reason}). Use repository store."
+            )
+        if resolved.reason == "store_missing":
+            env_override = os.environ.get(ENV_SOURCES_DB)
+            if env_override:
+                candidate = Path(env_override).expanduser()
+                if is_network_filesystem_path(candidate):
+                    raise ActiveDatabaseNetworkError(
+                        "Active sources.db must remain on local storage; "
+                        f"refused network path ({candidate}). Use repository store."
+                    )
+                return candidate.resolve() if allow_missing_override else candidate
+            return unavailable_store_path("sources")
+        raise FileNotFoundError(f"Sources database unavailable ({resolved.reason})")
+    return resolved.path
 
 
 # ``None`` keeps the default factory: a serialized reader or a plain writer.
@@ -4263,11 +4301,16 @@ def _dict_lookup(
 
         # Exact match first, then prefix match
         try:
-            placeholders = ",".join("?" for _ in query_variants)
+            # Use the NOCASE index to find candidates, but only the original
+            # input may match case-insensitively. Keep the binary variant test.
+            variants = [*query_variants, word]
+            placeholders = ",".join("?" for _ in variants)
+            binary = ",".join("?" for _ in query_variants)
             rows = conn.execute(
-                f"SELECT * FROM {table} WHERE word IN ({placeholders}) OR word = ? COLLATE NOCASE "
+                f"SELECT * FROM {table} WHERE word COLLATE NOCASE IN ({placeholders}) "
+                f"AND (word IN ({binary}) OR word = ? COLLATE NOCASE) "
                 "ORDER BY word COLLATE NOCASE, rowid LIMIT ?",
-                (*query_variants, word, limit),
+                (*variants, *variants, limit),
             ).fetchall()
             if not rows and cleaned_word:
                 rows = conn.execute(
@@ -4281,6 +4324,38 @@ def _dict_lookup(
         return [dict(r) for r in rows]
     finally:
         _close_if_temporary(conn, db_path)
+
+
+def _dictionary_prefix_batches(words: list[str]) -> Iterator[tuple[str, str, list[str]]]:
+    """Build the request CTE and optional index bounds for each kind of LIKE."""
+    ranges: list[str] = []
+    patterns: list[str] = []
+    for word in words:
+        # Preserve the original statement's all-or-nothing LIKE length error.
+        if not _dictionary_fuzzy_query_is_safe(word):
+            patterns = words
+            ranges = []
+            break
+        # LIKE stops at NUL and decodes U+FFFE and U+FFFF as U+FFFD.
+        # A successor must also be a valid Unicode scalar.
+        if re.search(r"[%_\x00\ufffd-\uffff]", word) or word[-1] in "\ud7ff\U0010ffff":
+            patterns.append(word)
+            continue
+        # SQLite NOCASE folds ASCII only. In particular, Z sorts as z.
+        last = word[-1].lower() if word[-1].isascii() else word[-1]
+        ranges.extend((word, word[:-1] + chr(ord(last) + 1)))
+
+    if ranges:
+        values = ", ".join(["(?, ?)"] * (len(ranges) // 2))
+        yield (
+            f"requested(word, stop) AS (VALUES {values})",
+            "candidate.word >= requested.word COLLATE NOCASE "
+            "AND candidate.word < requested.stop COLLATE NOCASE AND",
+            ranges,
+        )
+    if patterns:
+        values = ", ".join(["(?)"] * len(patterns))
+        yield f"requested(word) AS (VALUES {values})", "", patterns
 
 
 def _batch_dict_lookup(
@@ -4343,27 +4418,27 @@ def _batch_dict_lookup(
             if not missing:
                 continue
 
-            prefix_values = ", ".join("(?)" for _ in missing)
-            rows = conn.execute(
-                f"""
-                WITH requested(word) AS (VALUES {prefix_values})
-                SELECT requested.word AS requested_word, dictionary.*
-                FROM requested
-                JOIN {table} AS dictionary
-                  ON dictionary.id = (
-                    SELECT candidate.id
-                    FROM {table} AS candidate
-                    WHERE candidate.word LIKE requested.word || '%' COLLATE NOCASE
-                    ORDER BY candidate.word COLLATE NOCASE
-                    LIMIT 1
-                  )
-                """,
-                missing,
-            ).fetchall()
-            for row in rows:
-                item = dict(row)
-                requested_word = item.pop("requested_word")
-                results[requested_word].append(item)
+            for cte, bounds, params in _dictionary_prefix_batches(missing):
+                rows = conn.execute(
+                    f"""
+                    WITH {cte}
+                    SELECT requested.word AS requested_word, dictionary.*
+                    FROM requested
+                    JOIN {table} AS dictionary
+                      ON dictionary.id = (
+                        SELECT candidate.id
+                        FROM {table} AS candidate
+                        WHERE {bounds} candidate.word LIKE requested.word || '%' COLLATE NOCASE
+                        ORDER BY candidate.word COLLATE NOCASE
+                        LIMIT 1
+                      )
+                    """,
+                    params,
+                ).fetchall()
+                for row in rows:
+                    item = dict(row)
+                    requested_word = item.pop("requested_word")
+                    results[requested_word].append(item)
     except sqlite3.OperationalError:
         return results
     finally:
@@ -5674,6 +5749,55 @@ def list_tables() -> dict[str, int]:
     }
 
 
+def _write_db_path() -> Path:
+    """Resolve the writable store target, preserving a selector symlink for ``store_writer``."""
+    from lu_machinery.common.repo_root import main_checkout_root
+    from lu_machinery.storage.topology import (
+        ENV_SOURCES_DB,
+        STORE_FILES,
+        ActiveDatabaseNetworkError,
+        StoreRefusal,
+        is_network_filesystem_path,
+        resolve_store,
+    )
+
+    override = globals().get("SOURCES_DB_PATH")
+    if override is not None and not isinstance(override, _CompatSourcesPath):
+        override_path = Path(override)
+        if not (
+            override_path.name == STORE_FILES["sources"][0]
+            and override_path.parent.name == "data"
+            and override_path.parent.parent == PROJECT_ROOT
+        ):
+            return override_path
+
+    resolved = resolve_store("sources", PROJECT_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        if resolved.reason.startswith("locality_"):
+            raise ActiveDatabaseNetworkError(
+                "Active sources.db must remain on local storage; "
+                f"refused network path ({resolved.reason}). Use repository store."
+            )
+        if resolved.reason == "store_missing":
+            env_override = os.environ.get(ENV_SOURCES_DB)
+            if env_override:
+                candidate = Path(env_override).expanduser()
+                if is_network_filesystem_path(candidate):
+                    raise ActiveDatabaseNetworkError(
+                        "Active sources.db must remain on local storage; "
+                        f"refused network path ({candidate}). Use repository store."
+                    )
+                return candidate
+        raise FileNotFoundError(f"Sources database unavailable ({resolved.reason})")
+    if resolved.provenance == "primary_checkout":
+        return main_checkout_root(PROJECT_ROOT).resolve() / "data" / STORE_FILES["sources"][0]
+    if resolved.provenance == ENV_SOURCES_DB:
+        env_override = os.environ.get(ENV_SOURCES_DB)
+        if env_override:
+            return Path(env_override).expanduser()
+    return resolved.path
+
+
 def main(argv: list[str] | None = None) -> int:
     """Explicit DictUA migration. Reads never call this."""
     import argparse
@@ -5688,7 +5812,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if not args.migrate:
         parser.error("pass --migrate; this command does not change a database otherwise")
-    path = args.db if args.db is not None else SOURCES_DB_PATH
+    path = args.db if args.db is not None else _write_db_path()
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
     with store_writer(path) as target:

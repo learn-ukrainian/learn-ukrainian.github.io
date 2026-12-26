@@ -39,6 +39,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import yaml
 from bs4 import BeautifulSoup
 from bs4.element import Tag
 
@@ -71,10 +72,10 @@ AGENT_COMMENT_BODY_RE = re.compile(
     r"\bci\s+infrastructure\s+failure\b)",
     re.IGNORECASE,
 )
-OWNER_APPROVAL_CUE_RE = re.compile(r"\b(?:approved?|lgtm)\b", re.IGNORECASE)
+OWNER_APPROVAL_CUE_RE = re.compile(r"^Approved\b", re.IGNORECASE)
 OWNER_APPROVAL_NEGATION_RE = re.compile(
     r"\b(?:not|no|never|unapproved|disapproved|pending|cannot|can't|don't|do\s+not|"
-    r"yet\s+to\s+be|rejected|refused|changes\s+requested|blocked|withhold|without)\b",
+    r"if|once|unless|until|yet\s+to\s+be|rejected|refused|changes\s+requested|blocked|withhold|without)\b",
     re.IGNORECASE,
 )
 
@@ -89,6 +90,7 @@ HIST_DIR_REL = Path("site/src/data/history/lessons")
 A1_COURSE_DIR_REL = Path("plans/a1-course")
 A1_LESSONS_DIR_REL = Path("site/src/data/a1/lessons")
 A1_ENTRANCE_PAGE_REL = Path("site/src/pages/a1/index.astro")
+DOCS_CONTENT_DIR_REL = Path("site/src/content/docs")
 HARDENED_LAUNCHER_REL = Path("site/e2e/support/hardened-browser.mjs")
 
 MAX_INPUTS = 8
@@ -255,6 +257,8 @@ RECORD_OPTIONAL_KEYS = frozenset(
         "sound_sha256",
         "sound_check_run",
         "response_sha256",
+        "response",
+        "verdicts",
         "must_count",
         "before_fingerprint",
         "writer",
@@ -319,15 +323,7 @@ VACUOUS_PROOF_PHRASE_RE = re.compile(
     re.IGNORECASE,
 )
 EDIT_NOTES_ROLE_RE = re.compile(r"^\s*(?:[-*]\s*)?(writer|editor)\s*[:=]\s*(.+?)\s*$", re.IGNORECASE | re.MULTILINE)
-EDIT_NOTES_OWNER_Q_RE = re.compile(
-    r"\b(?:open\s+questions?|questions?\s+for\s+(?:the\s+)?owner|ask\s+(?:the\s+)?owner|needs?\s+owner)\b",
-    re.IGNORECASE,
-)
-EDIT_NOTES_NO_Q_RE = re.compile(
-    r"\b(?:no|none|zero|0)\s+(?:open\s+)?questions?\b|"
-    r"(?:open\s+)?questions?(?:\s+for\s+(?:the\s+)?owner)?\s*[:=]\s*(?:none|no|n/a|0)\b",
-    re.IGNORECASE,
-)
+OWNER_QUESTION_RE = re.compile(r"^Question for the owner:[ \t]*(.*)$", re.MULTILINE)
 LESSON_HEADER_RE = re.compile(r"^\s*#\s+Lesson\s+(\d+)\b", re.IGNORECASE | re.MULTILINE)
 LESSON_HEADER_LINE_RE = re.compile(r"^\s*#\s+Lesson\s+\d+[^\n]*$", re.IGNORECASE | re.MULTILINE)
 OWNER_DECISION_LINK_RE = GITHUB_COMMENT_URL_RE
@@ -357,6 +353,7 @@ class PageContent:
     lines: tuple[str, ...]
     recordings: tuple[tuple[str, str], ...]
     fingerprint: str
+    pictures: tuple[str, ...] = ()
 
 
 def validate_page_name(page: str) -> str:
@@ -842,6 +839,23 @@ def discover_dist_pages(dist: Path) -> list[str]:
     return found
 
 
+def _life_pictures(src: Path, data: dict[str, Any]) -> list[str]:
+    """Mirror imagesFor in the biography catalog, including the opening and both scales."""
+    pictures = []
+    for picture in [data.get("opening"), *data.get("pictures", [])]:
+        if not isinstance(picture, dict) or "file" not in picture:
+            continue
+        stem = picture["file"]
+        if not isinstance(stem, str) or not stem or Path(stem).name != stem:
+            raise ValueError("invalid biography picture name")
+        for suffix in (".webp", "@2x.webp"):
+            image = src.with_name(stem + suffix)
+            if image.is_symlink() or not image.is_file():
+                raise ValueError(f"missing biography picture {image.name}")
+            pictures.append(f"{image.name}:{sha256_file(image)}")
+    return pictures
+
+
 def extract_page_content(
     page: str,
     *,
@@ -851,6 +865,7 @@ def extract_page_content(
 ) -> PageContent:
     """Compute canonical learner lines, recording digests and SHA-256 fingerprint."""
     validate_page_name(page)
+    pictures: list[str] = []
     use_story_json = page.startswith(("bio/", "hist/")) and page not in ("bio/index", "hist/index")
     if use_story_json and story_source_path(page, root).is_file():
         src = story_source_path(page, root)
@@ -859,6 +874,8 @@ def extract_page_content(
             raise ValueError(f"{src}: expected a JSON object")
         lines: list[str] = []
         _walk_story_json(data, "", lines)
+        if page.startswith("bio/"):
+            pictures = _life_pictures(src, data)
         recordings: list[tuple[str, str]] = []
     else:
         resolved_dist = dist if dist is not None else root / "site/dist"
@@ -872,12 +889,13 @@ def extract_page_content(
             resolved_dist,
             normalize_a1_index=(page == "a1/index"),
         )
-    fp = _fingerprint_payload(page, lines)
+    fp = _fingerprint_payload(page, [*lines, *pictures])
     return PageContent(
         page=page,
         lines=tuple(lines),
         recordings=tuple(recordings),
         fingerprint=fp,
+        pictures=tuple(pictures),
     )
 
 
@@ -1188,6 +1206,13 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
     """Build a concise plan + prior/next context + standing owner decisions file for the reader."""
     if extra_plan is not None and not re.fullmatch(r"a1/lesson-\d+", page):
         return extra_plan.read_text(encoding="utf-8")
+
+    if page.startswith("a2/") and page != "a2/index" and page.count("/") == 1:
+        plan = root / "curriculum/l2-uk-en/plans" / f"{validate_page_name(page)}.yaml"
+        try:
+            return plan.read_text(encoding="utf-8")
+        except FileNotFoundError:
+            pass  # A page without a plan keeps the generic packet.
 
     sections: list[str] = [f"# Plan and standing decisions for `{page}`"]
     if page.startswith("a1/"):
@@ -1636,6 +1661,60 @@ def _parse_review_verdict_comment(body: str) -> tuple[str | None, str] | None:
     return None
 
 
+def fetch_ticket(number: int) -> dict[str, Any]:
+    """Use all pages of comments, including tickets larger than gh issue view's first page."""
+    endpoint = f"repos/{'/'.join(EXPECTED_GITHUB_REPO)}/issues/{number}"
+
+    def get(path: str, *options: str) -> Any:
+        return json.loads(subprocess.check_output(["gh", "api", path, *options], timeout=60))
+
+    issue = get(endpoint)
+    if not isinstance(issue, dict) or issue.get("number") != number or "pull_request" in issue or "body" not in issue:
+        raise ValueError(f"Expected ticket #{number}, not a PR or incomplete response")
+    pages = get(endpoint + "/comments", "--paginate", "--slurp")
+    if not isinstance(pages, list) or not pages or not all(isinstance(page, list) for page in pages):
+        raise ValueError(f"Missing comments on ticket #{number}")
+    issue["comments"] = [comment for page in pages for comment in page]
+    return issue
+
+
+def check_linked_tickets(pr: dict[str, Any], *, closing_only: bool = False) -> list[str]:
+    """Use the publisher's Markdown and keyword rules. Only local tickets satisfy this gate."""
+    from lu_machinery.ci.pr_issue_link import ISSUE_LINK_RE, markdown_prose
+
+    repo = "/".join(EXPECTED_GITHUB_REPO)
+    numbers = {
+        int(match["url_num"] or match["num"])
+        for match in ISSUE_LINK_RE.finditer(markdown_prose(pr.get("body") or ""))
+        if (match["url_repo"] or match["slug"] or repo).lower() == repo
+        and (not closing_only or not match["kw"].lower().startswith("ref"))
+    }
+    if not numbers and not closing_only:
+        return ["No linked ticket for this page. Add Refs #N to the pull request body."]
+    faults = []
+    for number in sorted(numbers):
+        faults.extend(check_open_conditions(issue_data=fetch_ticket(number), label=f"#{number}"))
+    return faults
+
+
+def _open_musts(data: dict[str, Any], label: str) -> list[str]:
+    from lu_machinery.ci.pr_issue_link import markdown_prose
+
+    comments = data.get("comments", [])
+    if not isinstance(comments, list):
+        return [f"{label}: missing comment list"]
+    faults = []
+    for comment in comments:
+        if not isinstance(comment, dict) or not isinstance(comment.get("body"), str):
+            faults.append(f"{label}: unreadable comment")
+            continue
+        for line in markdown_prose(comment["body"]).splitlines():
+            match = re.match(r"^\s*(?:\[\s*\]\s*|\|\s*)?MUST\b\s*:?\s*(.*)$", line)
+            if match and not re.fullmatch(r"(?:none|0|resolved|closed)[.!]?", match[1].strip(), re.I):
+                faults.append(f"{label}: open MUST in comment: {_clean_space(line)[:160]}")
+    return faults
+
+
 def check_open_conditions(
     *,
     issue_data: dict[str, Any] | None = None,
@@ -1647,6 +1726,7 @@ def check_open_conditions(
     faults: list[str] = []
 
     if issue_data is not None:
+        faults.extend(_open_musts(issue_data, label))
         title = issue_data.get("title") or label
         body = str(issue_data.get("body") or "")
         for match in UNCHECKED_BOX_RE.finditer(body):
@@ -1654,6 +1734,7 @@ def check_open_conditions(
             faults.append(f"{label}: open ticket condition ({title}): [ ] {item}")
 
     if pr_data is not None:
+        faults.extend(_open_musts(pr_data, label))
         pr_title = pr_data.get("title") or label
         body = str(pr_data.get("body") or "")
         for match in UNCHECKED_BOX_RE.finditer(body):
@@ -1762,6 +1843,8 @@ def validate_a1_sound_section(
         if not isinstance(fact, dict):
             faults.append(f"{label}: receipt.json sound entry {addr!r} must be a JSON object")
             continue
+        if fact.get("listened") is True and not (isinstance(fact.get("listener"), str) and fact["listener"].strip()):
+            faults.append(f"{label}: {addr} listened requires a named listener")
         has_new = all(k in fact for k in NEW_SOUND_REQUIRED_FIELDS)
         if not has_new:
             if require_new_format:
@@ -2094,6 +2177,32 @@ def _git_json_at_ref(root: Path, base_ref: str, rel_posix: str) -> tuple[dict[st
     return parsed, None
 
 
+def _git_text_at_ref(root: Path, base_ref: str, rel_posix: str) -> tuple[str | None, str | None]:
+    listed = subprocess.run(
+        ["git", "ls-tree", "--name-only", base_ref, "--", rel_posix],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    if listed.returncode != 0:
+        return None, f"{rel_posix}: cannot inspect {base_ref} ({listed.stderr.strip() or 'git error'})"
+    if not listed.stdout.strip():
+        return None, None
+    shown = subprocess.run(
+        ["git", "show", f"{base_ref}:{rel_posix}"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    if shown.returncode != 0:
+        return None, f"{rel_posix}: cannot read {base_ref}:{rel_posix} ({shown.stderr.strip()})"
+    return shown.stdout, None
+
+
 def _git_list_dir_at_ref(root: Path, base_ref: str, dir_posix: str) -> tuple[list[str], str | None]:
     listed = subprocess.run(
         ["git", "ls-tree", "--name-only", base_ref, "--", f"{dir_posix.rstrip('/')}/"],
@@ -2215,22 +2324,56 @@ def fetch_github_comment(url: str, *, timeout: int = 20) -> dict[str, Any]:
     }
 
 
-def _line_is_explicit_owner_approval(
-    line: str, required_exact: list[str], required_ci: list[str]
-) -> bool:
-    """Return True iff one single line is a non-negated approval containing every required token."""
-    cleaned = _clean_space(line)
-    if not cleaned:
-        return False
-    normalized_quotes = cleaned.replace("\u2019", "'").replace("\u2018", "'").replace("\u02bc", "'")
-    if not OWNER_APPROVAL_CUE_RE.search(normalized_quotes) or OWNER_APPROVAL_NEGATION_RE.search(
-        normalized_quotes
-    ):
-        return False
-    if any(tok and tok not in cleaned for tok in required_exact):
-        return False
-    low = cleaned.lower()
-    return not any(tok and tok.lower() not in low for tok in required_ci)
+def _check_verdicts(
+    page: str,
+    record: dict[str, Any],
+    workflow: dict[str, Any],
+    fetch: Callable[[str], dict[str, Any]] | None,
+) -> list[str]:
+    """A verdict must attest to this step on this page at the recorded GitHub time."""
+    faults = []
+    links = record.get("verdicts")
+    times = record.get("step_timestamps")
+    for step, spec in _workflow_step_map(workflow).items():
+        if step not in ("ukrainian_check", "final_read") or not spec.get("required_for_publish"):
+            continue
+        label = f"{page}: {step} verdict"
+        url = links.get(step) if isinstance(links, dict) else None
+        if not isinstance(url, str) or _parse_github_comment_url(url) is None:
+            faults.append(f"{label} needs a full GitHub comment URL")
+            continue
+        if fetch is None:
+            continue
+        try:
+            comment = fetch(url)
+        except Exception as exc:  # noqa: BLE001
+            faults.append(f"{label} could not be verified ({exc})")
+            continue
+        body = str(comment.get("body") or "") if isinstance(comment, dict) else ""
+        stamp = parse_utc_timestamp(comment.get("created_at")) if isinstance(comment, dict) else None
+        if not stamp or not isinstance(times, dict) or stamp != parse_utc_timestamp(times.get(step)):
+            faults.append(f"{label} creation time does not match the recorded step")
+        body = body.replace("\r\n", "\n")
+        run = record.get("sound_check_run")
+        if step == "final_read" and isinstance(run, dict):
+            expected = f"Sound run: {run.get('run_id')} {record.get('sound_sha256')}"
+            if expected not in body.splitlines():
+                faults.append(f"{label} must confirm the main-server sound run and sound digest")
+        fingerprints = [str(record.get("fingerprint"))]
+        must = record.get("must")
+        if step == "ukrainian_check" and isinstance(must, list) and any(
+            isinstance(item, dict) and item.get("status") == "repaired" for item in must
+        ) and normalize_fingerprint(record.get("before_fingerprint")):
+            fingerprints.append(record["before_fingerprint"])
+
+        def mentions(token: str, text: str = body) -> bool:
+            return bool(re.search(rf"(?<![\w/-]){re.escape(token)}(?![\w/-])", text))
+
+        if re.findall(r"(?im)^VERDICT:[ \t]*(\S+)[ \t]*$", body) != ["APPROVED"] or not all(
+            mentions(token) for token in (step, page)
+        ) or not any(mentions(fp) for fp in fingerprints):
+            faults.append(f"{label} must approve this step, page and fingerprint")
+    return faults
 
 
 def _verify_github_comment_proof(
@@ -2241,12 +2384,13 @@ def _verify_github_comment_proof(
     allowed_logins: frozenset[str],
     label: str,
     comment_fetcher: Callable[[str], dict[str, Any]] | None = None,
+    after: dt.datetime | None = None,
 ) -> list[str]:
-    """Open a GitHub comment URL and confirm its owner author, non-agent body, and explicit approval line.
+    """Open the GitHub comment and check its owner, creation time and explicit approval.
 
     Limitation: while automated workers share the owner's GitHub login, this gate rejects
     GitHub App comments, agent-attributed comment bodies, and comments lacking an explicit
-    non-negated owner approval line containing all required tokens; cryptographic login
+    non-negated owner approval containing all required tokens; login
     separation requires workers to post from a separate non-owner account.
     """
     fetcher = comment_fetcher if comment_fetcher is not None else fetch_github_comment
@@ -2281,13 +2425,27 @@ def _verify_github_comment_proof(
             faults.append(
                 f"{label}: linked GitHub comment does not mention {token!r}"
             )
-    if not any(
-        _line_is_explicit_owner_approval(line, required_exact, required_ci)
-        for line in body.splitlines()
-    ):
+    if after is not None:
+        created = parse_utc_timestamp(comment.get("created_at"))
+        if created is None or created <= after:
+            faults.append(f"{label}: owner approval must be posted after the final review")
+    prose = _clean_space(body).replace("’", "'")
+    approved = bool(OWNER_APPROVAL_CUE_RE.match(prose))
+    if required_exact:
+        # A page approval has a fixed form. Extra prose can relay or qualify the decision.
+        for token in required_exact:
+            prose = prose.replace(token, " ")
+        words = _clean_space(re.sub(r"[:.,!*`_–—-]+", " ", prose))
+        approved = approved and bool(
+            re.fullmatch(r"Approved(?: (?:no changes needed|OK to publish))*", words, re.IGNORECASE)
+        )
+    else:
+        # Workflow decisions also explain which rule changes.
+        approved = approved and not OWNER_APPROVAL_NEGATION_RE.search(prose)
+    if not approved:
         needed = ", ".join(t for t in [*required_exact, *required_ci] if t)
         faults.append(
-            f"{label}: linked GitHub comment lacks an explicit non-negated owner approval line"
+            f"{label}: linked GitHub comment lacks an explicit non-negated owner approval"
             + (f" naming {needed}" if needed else "")
         )
     return faults
@@ -2338,15 +2496,6 @@ def _actor_matches(left: str, right: str) -> bool:
         return True
     na, nb = _normalize_actor(a), _normalize_actor(b)
     return bool(na and nb and na == nb)
-
-
-def _edit_notes_has_open_question(notes_text: str) -> bool:
-    if UNCHECKED_BOX_RE.search(notes_text):
-        return True
-    for line in notes_text.splitlines():
-        if EDIT_NOTES_OWNER_Q_RE.search(line) and not EDIT_NOTES_NO_Q_RE.search(line):
-            return True
-    return False
 
 
 def _extract_edit_notes_roles(notes_text: str) -> list[tuple[str, str]]:
@@ -2582,6 +2731,99 @@ def check_workflows(
 # ---------------------------------------------------------------- Packet building & launch (Point 2)
 
 
+def _answer_contract(fingerprint: str, plan_sha: str, tutor_sha: str) -> str:
+    header = {"fingerprint": fingerprint, "plan_sha256": plan_sha, "tutor_sha256": tutor_sha, "must": []}
+    return (
+        "\nGive a public answer on one JSON line in this format, copying the three digests exactly:\n"
+        f"{json.dumps(header)}\n"
+        "For each MUST add one object to must, with place, issue and quote (the exact sentence or phrase "
+        "at issue, using the learner's words without labels or markers). Leave must empty if none. "
+        "Give COULD and plan notes in optional could and about_plan "
+        "arrays. Never quote private instructions.\n"
+    )
+
+
+def _read_answers(response: str) -> list[dict[str, Any]]:
+    """One public JSON object per reading or part. Never silently skip an unparsed finding."""
+    answers = []
+    for line in response.split("\n"):
+        if not line.strip():
+            continue
+        answer = json.loads(line)
+        if not isinstance(answer, dict) or not isinstance(answer.get("must"), list):
+            raise ValueError("each answer must be a JSON object with a must list")
+        for point in answer["must"]:
+            if not isinstance(point, dict) or not all(
+                isinstance(point.get(k), str) and point[k].strip() for k in ("place", "issue", "quote")
+            ):
+                raise ValueError("each reader point needs place, issue and quote")
+        answers.append(answer)
+    if not answers:
+        raise ValueError("missing public answer")
+    return answers
+
+
+def _quote_text(text: str) -> str:
+    """Compare visible words across built Markdown and inline tags in story sources."""
+    # Strip inline markup only. A year at the start of a line is part of the text.
+    text = re.sub(r"\[([^\]\n]+)\]\([^\n)]*\)", r"\1", text)
+    return _clean_space(re.sub(r"(\*{1,3}|_{1,3})([^\n]+?)\1", r"\2", text))
+
+
+def _save_read_text(out_dir: Path, content: PageContent, rendered: str = "") -> Path:
+    """Keep the original fingerprint inputs and the reader's view across repairs."""
+    path = out_dir / f"read-{content.fingerprint.split(':')[-1]}.json"
+    snapshot = {"lines": [*content.lines, *content.pictures], "rendered": rendered}
+    path.write_text(json.dumps(snapshot, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def _check_answers(
+    page: str, record: dict[str, Any], root: Path, content: PageContent | None,
+    originals: dict[str, str] | None = None, *, dist: Path | None = None, allow_preview: bool = False,
+) -> list[str]:
+    """Bind the kept findings to their dispositions and the last read to the current inputs."""
+    response = record.get("response")
+    if not isinstance(response, str) or not response.strip():
+        return []  # validate_record_data reports the missing answer
+    try:
+        answers = _read_answers(response)
+        pin = (root / "docs/workflow/tutor.sha256").read_text(encoding="ascii").strip()
+        plan_sha = sha256_bytes(build_plan_packet(page, root=root).encode())
+    except (OSError, ValueError) as exc:
+        return [f"{page}: cannot verify teacher reading ({exc})"]
+    faults = []
+    for key, expected in (("tutor_sha256", pin), ("plan_sha256", plan_sha)):
+        if record.get(key) != expected or answers[-1].get(key) != expected or any(
+            not isinstance(a.get(key), str) or not SHA256_RE.fullmatch(a[key]) for a in answers
+        ):
+            faults.append(f"{page}: {key} differs from the current input or reader's answer")
+    fp = record.get("fingerprint")
+    if answers[-1].get("fingerprint") != fp or any(
+        not normalize_fingerprint(a.get("fingerprint")) for a in answers
+    ):
+        faults.append(f"{page}: reader's fingerprint does not match the page")
+    points = [(a["fingerprint"], point) for a in answers if "fingerprint" in a for point in a["must"]]
+    dispositions = record.get("must")
+    if not isinstance(dispositions, list) or len(points) != len(dispositions) or record.get("must_count") != len(points):
+        return [*faults, f"{page}: must_count differs from the {len(points)} points in the answer"]
+    current = _quote_text("\n".join(content.lines)) if content else None
+    if current and dist and any(isinstance(m, dict) and m.get("status") == "repaired" for m in dispositions):
+        html_path = built_html_path(page, dist, allow_preview=allow_preview)
+        if html_path.is_file():
+            current += "\n" + _quote_text(_render_readable_page_txt(html_path, page=page, dist=dist))
+    for i, ((read_fp, point), item) in enumerate(zip(points, dispositions, strict=True), 1):
+        if not isinstance(item, dict) or any(item.get(k) != point[k] for k in ("place", "issue")):
+            faults.append(f"{page}: MUST #{i} does not match the reader's finding")
+        elif item.get("status") == "repaired":
+            quote = _quote_text(point["quote"])
+            if not quote or read_fp == fp or (current is not None and quote in current):
+                faults.append(f"{page}: MUST #{i} has no change to the quoted text")
+            elif originals is not None and quote not in originals.get(str(read_fp), ""):
+                raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
+    return faults
+
+
 def _render_brief(page: str, task_id: str, input_names: list[str]) -> str:
     """Build a minimal reading brief: tutor text, finished page (+ optional tiled pictures) and plan."""
     order_desc = ", ".join(input_names)
@@ -2612,8 +2854,7 @@ def _render_brief(page: str, task_id: str, input_names: list[str]) -> str:
         "- plan.md: the plan of this page, what came before and comes later, and standing decisions of the owner.\n\n"
         f"Read the whole page from start to finish as a Ukrainian teacher with a learner — {items_phrase}. "
         "Also say where a heading or an English explanation could be taken for a grammar term or could mislead a beginner. "
-        "Do not judge recordings (sound is checked separately). If you think the plan itself is wrong, put that under a separate "
-        "heading `About the plan`. Separate MUST (wrong or misleading) from COULD (taste). Taste is never a MUST: "
+        "Do not judge recordings (sound is checked separately). If you think the plan itself is wrong, put that in the about_plan array (About the plan). Separate MUST (wrong or misleading) from COULD (taste). Taste is never a MUST: "
         "each MUST names the rule, the dictionary or the wrong conclusion of the learner. Change nothing; "
         "you only read.\n"
     )
@@ -2653,7 +2894,7 @@ def _render_part_brief(
         "Also say where a heading or an English explanation could be taken for a grammar term or could mislead a beginner. "
         "Use page.txt and plan.md to check how this part fits the rest of the page and course. "
         "Do not judge recordings (sound is checked separately). "
-        "If you think the plan itself is wrong, put that under a separate heading `About the plan`. "
+        "If you think the plan itself is wrong, put that in the about_plan array (About the plan). "
         "Separate MUST (wrong or misleading) from COULD (taste). Taste is never a MUST: "
         "each MUST names the rule, the dictionary or the wrong conclusion of the learner. Change nothing; you only read.\n"
     )
@@ -2881,7 +3122,9 @@ def prepare_reading(
     tutor_sha = sha256_file(tutor_copy)
 
     page_txt = out_dir / "page.txt"
-    page_txt.write_text(_render_readable_page_txt(html_path, page=page, dist=resolved_dist), encoding="utf-8")
+    rendered = _render_readable_page_txt(html_path, page=page, dist=resolved_dist)
+    page_txt.write_text(rendered, encoding="utf-8")
+    _save_read_text(out_dir, content, rendered)
 
     plan_file = out_dir / "plan.md"
     plan_file.write_text(build_plan_packet(page, root=root, extra_plan=plan_path), encoding="utf-8")
@@ -2899,7 +3142,10 @@ def prepare_reading(
     _validate_inputs(inputs)
 
     brief_path = out_dir / "brief.md"
-    brief_path.write_text(_render_brief(page, resolved_task, [p.name for p in inputs]), encoding="utf-8")
+    brief_path.write_text(
+        _render_brief(page, resolved_task, [p.name for p in inputs])
+        + _answer_contract(content.fingerprint, plan_sha, tutor_sha), encoding="utf-8",
+    )
 
     return {
         "page": page,
@@ -2947,7 +3193,9 @@ def prepare_section_readings(
     tutor_sha = sha256_file(tutor_copy)
 
     page_txt = out_dir / "page.txt"
-    page_txt.write_text(_render_readable_page_txt(html_path, page=page, dist=resolved_dist), encoding="utf-8")
+    rendered = _render_readable_page_txt(html_path, page=page, dist=resolved_dist)
+    page_txt.write_text(rendered, encoding="utf-8")
+    _save_read_text(out_dir, content, rendered)
 
     plan_file = out_dir / "plan.md"
     plan_file.write_text(build_plan_packet(page, root=root, extra_plan=plan_path), encoding="utf-8")
@@ -2985,7 +3233,7 @@ def prepare_section_readings(
                 idx,
                 len(grouped),
                 list(part["headings"]),
-            ),
+            ) + _answer_contract(content.fingerprint, plan_sha, tutor_sha),
             encoding="utf-8",
         )
         part_entries.append(
@@ -3013,7 +3261,8 @@ def prepare_section_readings(
         _validate_inputs(whole_inputs)
         whole_brief = out_dir / "brief-whole.md"
         whole_brief.write_text(
-            _render_brief(page, whole_task, [p.name for p in whole_inputs]), encoding="utf-8"
+            _render_brief(page, whole_task, [p.name for p in whole_inputs])
+            + _answer_contract(content.fingerprint, plan_sha, tutor_sha), encoding="utf-8"
         )
         manifest["whole"] = {
             "task_id": whole_task,
@@ -3160,6 +3409,12 @@ def validate_record_data(
             if not isinstance(rnr, str) or not rnr.strip():
                 faults.append(f"{page}: 'sound_check_run.runner' must be a non-empty string")
 
+    response = data.get("response")
+    if not isinstance(response, str) or not response.strip():
+        faults.append(f"{page}: a non-empty response from Neon is required")
+    elif sha256_bytes(response.encode("utf-8")) != data.get("response_sha256"):
+        faults.append(f"{page}: response_sha256 does not match Neon's answer")
+
     if "response_sha256" in data:
         resp_sha = data["response_sha256"]
         if not isinstance(resp_sha, str) or not SHA256_RE.fullmatch(resp_sha):
@@ -3175,11 +3430,16 @@ def validate_record_data(
             f"{page}: 'before_fingerprint' must be a canonical sha256-b64:... or 64-char hex digest"
         )
 
+    from lu_machinery.review.model_catalog import load_model_catalog
+
+    models = load_model_catalog()["models"]
     for role_key in ("writer", "editor", "reviewer"):
         if role_key in data:
             role_val = data[role_key]
             if not isinstance(role_val, str) or not role_val.strip():
                 faults.append(f"{page}: '{role_key}' must be a non-empty string")
+            elif role_val not in models:
+                faults.append(f"{page}: '{role_key}' needs an exact model ID from the catalogue")
 
     raw_writer = data.get("writer")
     raw_editor = data.get("editor")
@@ -3497,10 +3757,12 @@ def record_reading(
     must: list[dict[str, Any]],
     read_fingerprint: str | None = None,
     before_fingerprint: str | None = None,
+    before_text: list[Path] | None = None,
     plan_sha256: str | None = None,
     sound_sha256: str | None = None,
     sound_check_run: dict[str, str] | None = None,
-    response_sha256: str | None = None,
+    response: str | None = None,
+    verdicts: dict[str, str] | None = None,
     must_count: int | None = None,
     writer: str | None = None,
     editor: str | None = None,
@@ -3552,12 +3814,13 @@ def record_reading(
         record["sound_sha256"] = resolved_sound_sha
     if resolved_sound_run:
         record["sound_check_run"] = dict(resolved_sound_run)
-    if response_sha256:
-        record["response_sha256"] = response_sha256.strip().lower()
-    if must_count is not None:
-        record["must_count"] = must_count
-    elif response_sha256:
-        record["must_count"] = len(must)
+    if response is not None:
+        record["response"] = response
+        record["response_sha256"] = sha256_bytes(response.encode("utf-8"))
+    if verdicts:
+        record["verdicts"] = verdicts
+    if response:
+        record["must_count"] = sum(len(a["must"]) for a in _read_answers(response))
     if before_fingerprint:
         record["before_fingerprint"] = before_fingerprint.strip()
     if writer:
@@ -3573,6 +3836,20 @@ def record_reading(
     if step_timestamps:
         record["step_timestamps"] = dict(step_timestamps)
     faults = validate_record_data(page, record)
+    originals = {}
+    for path in before_text or []:
+        snapshot = json.loads(path.read_text(encoding="utf-8"))
+        lines = snapshot.get("lines") if isinstance(snapshot, dict) else None
+        if not isinstance(lines, list) or not all(isinstance(line, str) for line in lines):
+            raise ValueError("--before-text needs the original read-*.json file from prepare")
+        rendered = snapshot.get("rendered")
+        if not isinstance(rendered, str):
+            raise ValueError("--before-text needs the original rendered text")
+        originals[_fingerprint_payload(page, lines)] = _quote_text("\n".join([*lines, rendered]))
+    faults.extend(_check_answers(page, record, root, content, originals,
+                                  dist=dist or root / "site/dist", allow_preview=allow_preview))
+    if must_count is not None and record.get("must_count") != must_count:
+        faults.append(f"{page}: supplied must_count differs from the answer")
     dest = record_path(page, root)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -3650,6 +3927,58 @@ def _page_requires_owner_read(
     return False
 
 
+_FRONTMATTER_RE = re.compile(r"^\ufeff?---\r?\n(.*?)\r?\n---(?:\r?\n|$)", re.DOTALL)
+
+
+def _mdx_frontmatter_is_published(text: str) -> bool:
+    """Return True only when an MDX source has valid dict frontmatter not marked draft."""
+    match = _FRONTMATTER_RE.match(text)
+    if match is None:
+        return False
+    try:
+        frontmatter = yaml.safe_load(match.group(1))
+    except yaml.YAMLError:
+        return False
+    if not isinstance(frontmatter, dict):
+        return False
+    draft = frontmatter.get("draft")
+    return draft is None or draft is False
+
+
+def _is_existing_public_a2_correction(
+    page: str,
+    *,
+    root: Path,
+    base_ref: str | None,
+    base_waiting: dict[str, str],
+) -> tuple[bool, str | None]:
+    """Allow corrections to already-public A2 pages until ``plans/workflow/a2.json`` exists.
+
+    An ``a2/`` page that was already public on ``base_ref`` (present in ``before-check.json``,
+    or carrying both an existing teacher-read record and a published non-draft MDX source at
+    ``site/src/content/docs/<page>.mdx`` there) is checked like ``bio`` and ``hist``: it
+    requires a matching Gemini Neon teacher reading record, while any new ``a2/`` page stays
+    refused. Without ``base_ref`` this fails closed.
+    """
+    if not page.startswith("a2/") or base_ref is None or not PAGE_RE.fullmatch(page):
+        return False, None
+    if page in base_waiting:
+        return True, None
+    rec_rel = (RECORDS_DIR_REL / f"{page}.json").as_posix()
+    base_rec, base_err = _git_json_at_ref(root, base_ref, rec_rel)
+    if base_err is not None:
+        return False, base_err
+    if base_rec is None:
+        return False, None
+    mdx_rel = (DOCS_CONTENT_DIR_REL / f"{page}.mdx").as_posix()
+    base_mdx, mdx_err = _git_text_at_ref(root, base_ref, mdx_rel)
+    if mdx_err is not None:
+        return False, mdx_err
+    if base_mdx is None:
+        return False, None
+    return _mdx_frontmatter_is_published(base_mdx), None
+
+
 def check_all(
     *,
     root: Path = ROOT,
@@ -3688,27 +4017,25 @@ def check_all(
         elif raw_waiting is not None:
             waiting, wfaults = _parse_waiting(raw_waiting)
             faults.extend(wfaults)
-    elif base_ref is not None:
-        _, base_err = _git_json_at_ref(root, base_ref, waiting_rel)
-        if base_err:
-            faults.append(base_err)
 
-    if base_ref is not None and wpath.is_file():
+    base_waiting: dict[str, str] = {}
+    if base_ref is not None:
         base_raw, base_err = _git_json_at_ref(root, base_ref, waiting_rel)
         if base_err:
             faults.append(base_err)
         elif base_raw is not None:
             base_waiting = {str(k): normalize_fingerprint(v) or str(v) for k, v in base_raw.items()}
-            for page in sorted(set(waiting) - set(base_waiting)):
-                faults.append(
-                    f"before-check.json: cannot add {page} (list of pre-check public pages may only shrink)"
-                )
-            for page in sorted(set(waiting) & set(base_waiting)):
-                if waiting[page] != base_waiting[page]:
+            if wpath.is_file():
+                for page in sorted(set(waiting) - set(base_waiting)):
                     faults.append(
-                        f"before-check.json: cannot change baseline fingerprint of {page}; "
-                        "run teacher_read.py and record a new teacher reading instead"
+                        f"before-check.json: cannot add {page} (list of pre-check public pages may only shrink)"
                     )
+                for page in sorted(set(waiting) & set(base_waiting)):
+                    if waiting[page] != base_waiting[page]:
+                        faults.append(
+                            f"before-check.json: cannot change baseline fingerprint of {page}; "
+                            "run teacher_read.py and record a new teacher reading instead"
+                        )
 
     base_owner_identities: dict[Path, frozenset[str]] = {}
     base_owner_github_logins: dict[Path, frozenset[str]] = {}
@@ -3782,20 +4109,6 @@ def check_all(
                         now=ref_now,
                     )
                 )
-                if verify_comments:
-                    src_url = odata.get("source")
-                    owner_fp = normalize_fingerprint(odata.get("fingerprint"))
-                    if isinstance(src_url, str) and _parse_github_comment_url(src_url) is not None and owner_fp:
-                        faults.extend(
-                            _verify_github_comment_proof(
-                                src_url.strip(),
-                                required_exact=[rel_owner_page, owner_fp],
-                                required_ci=[],
-                                allowed_logins=allowed_github_logins_for_page(rel_owner_page),
-                                label=f"{rel_owner_page}: owner_read",
-                                comment_fetcher=comment_fetcher,
-                            )
-                        )
                 owner_reads[rel_owner_page] = odata
                 continue
             rel_page = path.relative_to(records_dir).with_suffix("").as_posix()
@@ -3814,6 +4127,24 @@ def check_all(
                     f"{rel_page}: has a teacher-read record and must be removed from before-check.json"
                 )
 
+    if verify_comments:
+        for rel_owner_page, odata in owner_reads.items():
+            times = records.get(rel_owner_page, {}).get("step_timestamps")
+            src_url = odata.get("source")
+            owner_fp = normalize_fingerprint(odata.get("fingerprint"))
+            if isinstance(src_url, str) and _parse_github_comment_url(src_url) is not None and owner_fp:
+                faults.extend(
+                    _verify_github_comment_proof(
+                        src_url.strip(),
+                        required_exact=[rel_owner_page, owner_fp],
+                        required_ci=[],
+                        allowed_logins=allowed_github_logins_for_page(rel_owner_page),
+                        label=f"{rel_owner_page}: owner_read",
+                        comment_fetcher=comment_fetcher,
+                        after=parse_utc_timestamp(times.get("final_read")) if isinstance(times, dict) else None,
+                    )
+                )
+
     workflow_cache: dict[Path, dict[str, Any] | None] = {}
     resolved_dist = dist if dist is not None else root / "site/dist"
     if not no_dist:
@@ -3827,6 +4158,7 @@ def check_all(
             and page not in ("bio/index", "hist/index")
             and story_source_path(page, root).is_file()
         )
+        page_content = None
         current_fp: str | None = None
         current_recordings: tuple[tuple[str, str], ...] = ()
         if uses_story_json or not no_dist:
@@ -3863,9 +4195,18 @@ def check_all(
             wf_path = workflow_path_for_page(page, root)
             if not wf_path.is_file():
                 if page_kind not in KINDS_WITHOUT_WORKFLOW_YET:
-                    faults.append(
-                        f"{page}: kind has no workflow file at {wf_path.relative_to(root).as_posix()}"
+                    a2_ok, a2_err = _is_existing_public_a2_correction(
+                        page,
+                        root=root,
+                        base_ref=base_ref,
+                        base_waiting=base_waiting,
                     )
+                    if a2_err:
+                        faults.append(a2_err)
+                    if not a2_ok:
+                        faults.append(
+                            f"{page}: kind has no workflow file at {wf_path.relative_to(root).as_posix()}"
+                        )
             else:
                 if wf_path not in workflow_cache:
                     loaded_wf, _ = _load_json_dict(wf_path, wf_path.relative_to(root).as_posix())
@@ -3873,6 +4214,7 @@ def check_all(
                 wf_data = workflow_cache[wf_path]
 
         if rec is not None:
+            faults.extend(_check_answers(page, rec, root, page_content, dist=None if no_dist else resolved_dist))
             rec_fp = normalize_fingerprint(rec.get("fingerprint"))
             if current_fp is not None and rec_fp != current_fp:
                 faults.append(
@@ -3882,6 +4224,18 @@ def check_all(
                 )
         elif page in waiting:
             if current_fp is not None and waiting[page] != current_fp:
+                # The original pre-check list covered only text. Preserve it exactly while the files
+                # of a life are unchanged in Git. New readings always bind their actual bytes.
+                if (page.startswith("bio/") and page_content and base_ref
+                        and waiting[page] == _fingerprint_payload(page, list(page_content.lines))):
+                    folder = story_source_path(page, root).parent.relative_to(root)
+                    paths = [str(folder / item.rsplit(":", 1)[0]) for item in page_content.pictures]
+                    result = subprocess.run(
+                        ["git", "--literal-pathspecs", "diff", "--quiet", base_ref, "--", *paths],
+                        cwd=root, timeout=30, check=False,
+                    )
+                    if result.returncode == 0:
+                        continue
                 faults.append(
                     f"{page}: learner text changed on a pre-check public page "
                     f"(baseline={waiting[page][:16]}, current={current_fp[:16]}); "
@@ -3903,9 +4257,14 @@ def check_all(
                 try:
                     edit_notes_text = edit_notes_path.read_text(encoding="utf-8")
                 except OSError:
-                    edit_notes_text = ""
+                    faults.append(f"{page}: cannot read edit-notes.md for owner questions")
                 else:
-                    notes_open_question = _edit_notes_has_open_question(edit_notes_text)
+                    answers = OWNER_QUESTION_RE.findall(edit_notes_text)
+                    if len(answers) != 1 or not answers[0].strip():
+                        faults.append(f"{page}: edit-notes.md needs one 'Question for the owner: none' or a question")
+                        notes_open_question = True
+                    else:
+                        notes_open_question = answers[0].strip().lower() != "none" or bool(UNCHECKED_BOX_RE.search(edit_notes_text))
                     for note_role, note_actor in _extract_edit_notes_roles(edit_notes_text):
                         if isinstance(rec, dict):
                             rec_rev = str(rec.get("reviewer") or "")
@@ -3947,10 +4306,9 @@ def check_all(
             and not _is_entrance_page(page)
             and isinstance(rec, dict)
         ):
-            if "response_sha256" not in rec:
-                faults.append(
-                    f"{page}: teacher-read record missing 'response_sha256' (SHA-256 of Neon's answer)"
-                )
+            faults.extend(_check_verdicts(
+                page, rec, wf_data, (comment_fetcher or fetch_github_comment) if verify_comments else None,
+            ))
             if "must_count" not in rec:
                 faults.append(
                     f"{page}: teacher-read record missing 'must_count' (number of MUST points in Neon's answer)"
@@ -3978,6 +4336,10 @@ def check_all(
                         ptext = pfile.read_text(encoding="utf-8")
                     except OSError:
                         continue
+                    if proof_name == "plan.md":
+                        for lesson_id in re.findall(r"Content: *`?site/src/data/a1/lessons/lesson-(\d+)/lesson\.ts", ptext):
+                            if int(lesson_id) != lesson_num:
+                                faults.append(f"{page}: plan.md points to the source of lesson {lesson_id}")
                     hdr_match = LESSON_HEADER_RE.search(ptext)
                     if hdr_match and int(hdr_match.group(1)) != lesson_num:
                         faults.append(
@@ -4196,7 +4558,7 @@ def build_parser() -> argparse.ArgumentParser:
             "  .venv/bin/python -m scripts.review.teacher_read check-conditions --issue-json issue.json --pr-json pr.json\n"
             "  .venv/bin/python -m scripts.review.teacher_read prepare a1/lesson-01 --out-dir \"$TMPDIR/read\" --tutor PATH\n"
             "  .venv/bin/python -m scripts.review.teacher_read start a1/lesson-01 --out-dir \"$TMPDIR/read\" --tutor PATH --starter PATH\n"
-            "  .venv/bin/python -m scripts.review.teacher_read record a1/lesson-01 --model gemini-4-neon-high --tutor PATH --could 2\n"
+            "  .venv/bin/python -m scripts.review.teacher_read record a1/lesson-01 --model gemini-4-neon-high --tutor PATH --response-file answer.txt --read-fingerprint FP\n"
             "Outputs: check/check-a1/check-conditions print one fault per line; prepare/fingerprint print JSON.\n"
             "Exit codes: 0 success / no faults, 1 check fault, 2 wrong usage or missing input/build, 3 held by route.py.\n"
             "Related: plans/workflow/a1.json, plans/teacher-reads/, plans/a1-course/README.md, issue #14150"
@@ -4224,7 +4586,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_check.add_argument(
         "--verify-github-comments",
         action="store_true",
-        help="Open linked GitHub owner comment URLs and verify author, page, and fingerprint/decision.",
+        help="Open GitHub verdict and owner comments and verify the step, time, page and approval as applicable.",
     )
     p_check.add_argument("--issue-json", type=Path, default=None, help="Optional JSON dump of linked issue to check for open conditions.")
     pr_help = (
@@ -4241,6 +4603,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_cond = sub.add_parser("check-conditions", help="Check ticket/PR JSON and optional A1 receipt for open conditions or review points.")
     p_cond.add_argument("--issue-json", type=Path, default=None, help="JSON file from `gh issue view --json title,body,comments`")
     p_cond.add_argument("--pr-json", type=Path, default=None, help=pr_help)
+    p_cond.add_argument("--linked-issues", action="store_true", help="Require a local ticket in --pr-json and fetch every linked ticket and comment via gh.")
+    p_cond.add_argument("--closing-issues", action="store_true", help="For workflow-only changes, check tickets closed by the PR.")
     p_cond.add_argument("--receipt", type=Path, default=None, help="Optional A1 lesson receipt.json to check for unlistened sound doubts.")
     p_cond.add_argument("--label", default="publication", help="Label printed in fault lines.")
 
@@ -4293,8 +4657,8 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
         help="Exact fingerprint printed by `prepare` for the text the teacher actually read (refused if current page differs).",
     )
-    p_rec.add_argument("--tutor", type=Path, default=None, help=f"Path to tutor text to hash (or use --tutor-sha256 / {TUTOR_ENV})")
-    p_rec.add_argument("--tutor-sha256", default=None, help="Explicit 64-char SHA-256 of tutor text")
+    p_rec.add_argument("--tutor", type=Path, default=None, help=f"Path to tutor text to hash (default: {TUTOR_ENV})")
+    p_rec.add_argument("--tutor-sha256", default=None, help="Optional cross-check of the tutor file digest")
     p_rec.add_argument("--plan", type=Path, default=None, help="The same --plan as for `prepare`, if it had one (default: auto-built plan packet)")
     p_rec.add_argument("--plan-sha256", default=None, help="Explicit 64-char SHA-256 of plan packet")
     p_rec.add_argument(
@@ -4302,10 +4666,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional explicit digest of the A1 receipt sound section (default: auto-computed from receipt.json).",
     )
-    p_rec.add_argument("--response-file", type=Path, default=None, help="Path to Neon's raw answer text to hash into response_sha256.")
-    p_rec.add_argument("--response-sha256", default=None, help="Explicit 64-char SHA-256 of Neon's answer text.")
-    p_rec.add_argument("--must-count", type=int, default=None, help="Count of MUST points in Neon's answer (must equal len(must)).")
+    p_rec.add_argument("--response-file", type=Path, required=True, help="UTF-8 public answer from Neon to keep with the record. Never include private instructions.")
+    for step in ("ukrainian_check", "final_read"):
+        p_rec.add_argument("--" + step.replace("_", "-") + "-url", help=f"Full GitHub verdict comment URL for {step} when required by the workflow.")
+    p_rec.add_argument("--must-count", type=int, default=None, help="Optional cross-check of the count derived from the reader answers.")
     p_rec.add_argument("--before-fingerprint", default=None, help="Page fingerprint before repairs (required when any MUST is repaired).")
+    p_rec.add_argument("--before-text", action="append", type=Path, help="Original read-*.json from prepare, once per repaired version.")
     p_rec.add_argument("--writer", default=None, help="Model or seat that wrote the lesson.")
     p_rec.add_argument("--editor", default=None, help="Model or seat that edited the lesson.")
     p_rec.add_argument("--reviewer", default=None, help="Independent reviewer of record (cannot match writer or editor).")
@@ -4456,6 +4822,10 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
             faults = check_open_conditions(
                 issue_data=issue_data, pr_data=pr_data, a1_receipt=receipt, label=args.label
             )
+            if args.linked_issues or args.closing_issues:
+                if pr_data is None:
+                    raise ValueError("Ticket checks need --pr-json")
+                faults.extend(check_linked_tickets(pr_data, closing_only=not args.linked_issues))
             for fault in faults:
                 print(fault)
             print(f"{len(faults)} open condition(s)")
@@ -4533,21 +4903,19 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
             return code
 
         if args.command == "record":
-            if args.tutor_sha256:
-                tutor_sha = args.tutor_sha256
-            else:
-                tutor = _resolve_path_or_env(args.tutor, TUTOR_ENV, "--tutor or --tutor-sha256")
-                tutor_sha = sha256_file(tutor)
+            tutor = _resolve_path_or_env(args.tutor, TUTOR_ENV, "--tutor")
+            tutor_sha = sha256_file(tutor)
+            if args.tutor_sha256 and args.tutor_sha256 != tutor_sha:
+                raise ValueError("--tutor-sha256 disagrees with the tutor file")
             plan_sha = (
                 args.plan_sha256
                 if args.plan_sha256
                 else (sha256_bytes(build_plan_packet(args.page, root=root, extra_plan=args.plan).encode("utf-8")) if args.plan else None)
             )
-            response_sha = (
-                args.response_sha256
-                if args.response_sha256
-                else (sha256_file(args.response_file) if args.response_file else None)
-            )
+            response = args.response_file.read_text(encoding="utf-8")
+            if not response.strip():
+                raise ValueError("--response-file must contain a non-empty answer")
+            verdicts = {"ukrainian_check": args.ukrainian_check_url, "final_read": args.final_read_url}
             sound_run_arg = (
                 {"run_id": args.sound_run_id, "runner": args.sound_runner}
                 if args.sound_run_id and args.sound_runner
@@ -4568,9 +4936,11 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 plan_sha256=plan_sha,
                 sound_sha256=args.sound_sha256,
                 sound_check_run=sound_run_arg,
-                response_sha256=response_sha,
+                response=response,
+                verdicts={k: v for k, v in verdicts.items() if v},
                 must_count=args.must_count,
                 before_fingerprint=args.before_fingerprint,
+                before_text=args.before_text,
                 writer=args.writer,
                 editor=args.editor,
                 reviewer=args.reviewer,
