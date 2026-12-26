@@ -185,6 +185,58 @@ test.describe('test build with every lesson published', () => {
         expect(errors).toEqual([]);
       });
 
+  // A lesson and a life share one bar; the course pages have their own.
+  for (const width of [320, 360, 390])
+    test(`the top bar keeps its words whole and its buttons apart at ${width} (defect class: top_bar_breaks_word_or_shrinks_button)`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 700 });
+      for (const path of [`/hist/${lessons[0].slug}/`, '/bio/bohdan-khmelnytskyi/', '/a2/']) {
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        const { buttons, faults } = await page.getByRole('banner').evaluate((bar) => {
+          const faults: string[] = [];
+          const name = (el: Element) => el.id || el.localName;
+          const seen = (el: Element) =>
+            el.checkVisibility() && !el.closest('nav') && el.getBoundingClientRect().width > 1;
+          const texts = document.createTreeWalker(bar, NodeFilter.SHOW_TEXT);
+          while (texts.nextNode()) {
+            const text = texts.currentNode as Text;
+            if (!seen(text.parentElement!)) continue;
+            for (const word of text.data.matchAll(/\p{L}+/gu)) {
+              const range = document.createRange();
+              range.setStart(text, word.index);
+              range.setEnd(text, word.index + word[0].length);
+              if (range.getClientRects().length > 1) faults.push('broken: ' + word[0]);
+            }
+          }
+          for (const el of bar.querySelectorAll('*'))
+            if (
+              seen(el) &&
+              getComputedStyle(el).overflowX !== 'visible' &&
+              el.scrollWidth > el.clientWidth
+            )
+              faults.push('cut: ' + el.textContent!.trim());
+          const controls = [...bar.querySelectorAll('a, button, summary')].filter(seen);
+          const buttons = controls.filter((el) => !el.matches('a'));
+          for (const el of buttons)
+            if (el.getBoundingClientRect().height < 44) faults.push('low: ' + name(el));
+          controls.forEach((el, i) => {
+            const a = el.getBoundingClientRect();
+            if (a.left < 0 || a.right > innerWidth) faults.push('outside: ' + name(el));
+            for (const other of controls.slice(i + 1)) {
+              const b = other.getBoundingClientRect();
+              if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)
+                faults.push('overlap: ' + name(el) + ' and ' + name(other));
+            }
+          });
+          return { buttons: buttons.length, faults };
+        });
+        expect(buttons, path).toBe(3);
+        expect(faults, path).toEqual([]);
+      }
+    });
+
   test('a reader without a mouse opens a word, a stop, a picture and the contents', async ({
     page,
   }) => {
