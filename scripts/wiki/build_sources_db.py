@@ -59,13 +59,32 @@ except ModuleNotFoundError:
 
 from lu_machinery.common.repo_root import main_checkout_root
 from lu_machinery.lib.readonly_sqlite import SQLiteConnection, open_readonly
-from lu_machinery.storage.topology import StoreBinding, StoreRefusal, resolve_store
+from lu_machinery.storage.topology import StoreBinding, StoreRefusal, resolve_store, unavailable_store_path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 EXTERNAL_DIR = PROJECT_ROOT / "data" / "external_articles"
-DB_PATH = PROJECT_ROOT / "data" / "sources.db"
 DEFAULT_MANIFEST_DB = PROJECT_ROOT / "data" / "embeddings" / "manifest.db"
 LOG_DIR = PROJECT_ROOT / "logs"
+
+
+def _resolve_build_db_path(explicit: Path | None = None) -> Path:
+    if explicit is not None:
+        return explicit
+    resolved = resolve_store("sources", PROJECT_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        raise FileNotFoundError(f"sources.db unavailable ({resolved.reason})")
+    if resolved.provenance == "primary_checkout":
+        from lu_machinery.storage import generations
+
+        return generations.live_store_path()
+    return resolved.path
+
+
+def __getattr__(name: str) -> Path:
+    if name == "DB_PATH":
+        resolved = resolve_store("sources", PROJECT_ROOT)
+        return unavailable_store_path("sources") if isinstance(resolved, StoreRefusal) else resolved.path
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 # File-size primary guard for `_db_is_populated()` — see #1563.
 # A real populated sources.db is hundreds of MB to a few GB. A
@@ -916,9 +935,10 @@ def _publishes_live_store(build_fn):
 
     @functools.wraps(build_fn)
     def build_routed(db_path=None, *args, dry_run=False, **kwargs):
-        ref = generations.store_kind(db_path or DB_PATH)
+        resolved_target = _resolve_build_db_path(db_path)
+        ref = generations.store_kind(resolved_target)
         if ref.kind == "other" or dry_run:
-            return build_fn(db_path, *args, dry_run=dry_run, **kwargs)
+            return build_fn(resolved_target, *args, dry_run=dry_run, **kwargs)
         if ref.kind != "selector" or ref.selector is None:
             raise generations.GenerationError(
                 "rebuild_requires_selector",
@@ -926,7 +946,7 @@ def _publishes_live_store(build_fn):
             )
         with generations.writer_lock(ref.selector) as held:
             generations.require_free_space(held.data_dir, held.generation.stat().st_size)
-            return build_fn(db_path, *args, dry_run=dry_run, _held_writer=held, **kwargs)
+            return build_fn(resolved_target, *args, dry_run=dry_run, _held_writer=held, **kwargs)
 
     return build_routed
 
@@ -965,7 +985,7 @@ def build(db_path: Path | None = None,
     WAL/SHM sidecars, if any) exactly as it was; only the temp file and
     its own sidecars are discarded.
     """
-    db = db_path or DB_PATH
+    db = _resolve_build_db_path(db_path)
     ext_dir = external_dir or EXTERNAL_DIR
     tb_dir = textbook_dir or (gdrive_dir or GDRIVE_DATA) / "textbook_chunks"
     gd = gdrive_dir or GDRIVE_DATA
