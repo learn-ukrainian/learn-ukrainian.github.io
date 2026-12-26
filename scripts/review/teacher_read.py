@@ -2077,8 +2077,10 @@ def _changed_after_reading(record: dict[str, Any]) -> bool:
     return any(fingerprint not in (None, read[-1]) for fingerprint in read)
 
 
-def _nothing_repaired(record: dict[str, Any]) -> bool:
-    """The reader's own answers prove it: all are for the recorded text and none holds a MUST."""
+def _nothing_repaired(page: str, record: dict[str, Any]) -> bool:
+    """The reader's own answers for an A1 lesson prove it: all are for the recorded text and none holds a MUST."""
+    if re.fullmatch(r"a1/lesson-\d+", page) is None:
+        return False
     try:
         answers = _read_answers(str(record.get("response") or ""))
     except ValueError:
@@ -2093,16 +2095,21 @@ def _nothing_repaired(record: dict[str, Any]) -> bool:
 def _approval_still_counts(
     page: str, owner: dict[str, Any] | None, record: dict[str, Any] | None, *, root: Path, base_ref: str | None
 ) -> bool:
-    """The owner approved this text with these recordings, and the recordings are those of the base.
+    """The base already holds this approval, for this text and these recordings.
 
-    Then a repeated final reading does not void the approval. Without a receipt on the base nothing shows
-    which recordings the owner heard, so the usual order stays.
+    Then a repeated final reading does not void it. The approval comment names no recordings, and ``record-owner``
+    copies the current digest. So only the record that the base accepted shows which recordings were approved.
     """
     match = re.fullmatch(r"a1/lesson-(\d+)", page)
     if base_ref is None or match is None or not owner or not record:
         return False
     approved = normalize_fingerprint(owner.get("fingerprint"))
     if approved is None or approved != normalize_fingerprint(record.get("fingerprint")):
+        return False
+    accepted, _ = _git_json_at_ref(root, base_ref, owner_read_path(page, root).relative_to(root).as_posix())
+    if accepted is None or any(
+        accepted.get(key) != owner.get(key) for key in ("source", "recorded_at", "fingerprint", "sound_sha256")
+    ):
         return False
     rel = (A1_COURSE_DIR_REL / "lessons" / f"lesson-{match.group(1)}" / "receipt.json").as_posix()
     base, _ = _git_json_at_ref(root, base_ref, rel)
@@ -2226,7 +2233,7 @@ def validate_step_order(
     """Require every applicable publish step (timestamp and file proof) and refuse out-of-order steps.
 
     ``approval_counts``: the owner reading may be older than the final reading and the sound check.
-    ``nothing_repaired``: repairs and rereading need not wait for the Ukrainian check, as no text changed after it.
+    ``nothing_repaired``: the repairs need not wait for the Ukrainian check, nor the last reading for the repairs.
     """
     faults: list[str] = []
     parsed: dict[str, dt.datetime] = {}
@@ -2310,8 +2317,13 @@ def validate_step_order(
             needs = [*needs, "sound"]
         if approval_counts and step_id == "publish":
             needs = [*needs, "final_read"]
-        if nothing_repaired and step_id == "final_read":
-            needs = [*needs, *(dep for dep in ("ukrainian_check", "teacher_repairs") if dep in parsed)]
+        if nothing_repaired:
+            # The first reading still precedes both, and the final reading follows them and the Ukrainian check.
+            still = {
+                "teacher_repairs": ("teacher_read",), "teacher_reread": ("teacher_read",),
+                "final_read": ("ukrainian_check", "teacher_repairs"),
+            }.get(step_id, ())
+            needs = [*needs, *(dep for dep in still if dep in parsed and dep not in needs)]
         for dep in needs:
             if not isinstance(dep, str):
                 continue
@@ -4975,7 +4987,7 @@ def check_all(
                     wf_data, step_ts, page=page, needs_owner=needs_owner, root=root,
                     text_repaired=isinstance(rec, dict) and _changed_after_reading(rec),
                     approval_counts=_approval_still_counts(page, owner_rec, rec, root=root, base_ref=base_ref),
-                    nothing_repaired=isinstance(rec, dict) and _nothing_repaired(rec),
+                    nothing_repaired=isinstance(rec, dict) and _nothing_repaired(page, rec),
                 )
             )
 

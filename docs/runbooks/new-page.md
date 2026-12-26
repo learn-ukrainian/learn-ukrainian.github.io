@@ -165,8 +165,8 @@ line when approved. If you repair a MUST after the Ukrainian check, that verdict
 The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.
 Use exact catalogue IDs. The reviewer must be active for Ukrainian review and from a different family than
 both writer and editor. Each required step must be later than its prerequisites, even within the same minute.
-When no reading raised a `MUST` and all were for the current text, `teacher_repairs` and `teacher_reread` keep their real
-times and need not follow the Ukrainian check. Both still precede the final review.
+When no reading of an A1 lesson raised a `MUST` and all were for the current text, `teacher_repairs` and `teacher_reread` keep
+their real times and need not follow the Ukrainian check. Both still follow the first reading and precede the final review.
 
 For A1 recordings, run `.venv/bin/python -m scripts.a1_course.check N --receipts` on the main server.
 The reviewer checks the run against the receipt and adds a line `Sound run: <run_id> <sound_sha256>` to the
@@ -202,9 +202,9 @@ The coordinator does this, or you when your order says so.
    comes from a model family that has no commit on the branch.
 3. **Owner reading of an A1 lesson.** It is needed for the lessons in `owner_read.applies_to` of `a1.json`, and when the
    teacher record holds a question for the owner or a doubt about the plan. Only the owner approves. After the
-   final review, the owner can copy this sentence and fill in the page and its current fingerprint. An approval
-   that names the current fingerprint stays valid when a check of the same text is repeated, if the recordings are those
-   that were approved and that `main` already has.
+   final review, the owner can copy this sentence and fill in the page and its current fingerprint. When a
+   check of an unchanged lesson is repeated, the approval stays valid if `main` already holds its record for the same text and
+   the same recordings.
 
    `Approved <page> <fingerprint>. OK to publish.`
 
