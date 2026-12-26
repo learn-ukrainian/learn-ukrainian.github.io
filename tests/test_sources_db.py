@@ -725,6 +725,32 @@ class TestSourcesDb:
         assert sdb.source_count() == 0
 
 
+@pytest.mark.parametrize("batch", [False, True], ids=["exact", "prefix"])
+def test_dictionary_lookup_avoids_word_index_scan_without_broadening_matches(monkeypatch, batch):
+    with closing(sqlite3.connect(":memory:")) as conn:
+        conn.row_factory = sqlite3.Row
+        conn.executescript("""
+            CREATE TABLE balla_en_uk (id INTEGER PRIMARY KEY, word TEXT NOT NULL);
+            CREATE INDEX words ON balla_en_uk(word COLLATE NOCASE);
+            INSERT INTO balla_en_uk(word) VALUES ('aBCd'), ('abcd'), ('AZz'), ('Яx'), ('яx');
+        """)
+        monkeypatch.setattr(sources_db, "_get_conn", lambda: conn)
+        statements = []
+        conn.set_trace_callback(statements.append)
+        if batch:
+            hits = sources_db.search_balla_en_uk_batch(["aZ", "Я", "missing", "a%", "a_"])
+            assert {key: [row["id"] for row in rows] for key, rows in hits.items()} == {
+                "aZ": [3], "Я": [4], "missing": [], "a%": [1], "a_": [1],
+            }
+        else:
+            # Only the original input gets NOCASE equality, not the unquoted variants.
+            assert sources_db.translate_en_uk("'AbCd'") == [{"id": 2, "word": "abcd"}]
+        conn.set_trace_callback(None)
+        plan = [row[3] for sql in statements for row in conn.execute("EXPLAIN QUERY PLAN " + sql)]
+        bounds = "word>? AND word<?" if batch else "word=?"
+        assert any("SEARCH" in step and "words" in step and bounds in step for step in plan), plan
+
+
 def test_query_cefr_levels_returns_level_only_for_exact_folded_headword(tmp_path: Path) -> None:
     """A prefix PULS headword is not that word's CEFR level.
 
