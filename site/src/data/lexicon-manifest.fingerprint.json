@@ -107,7 +107,7 @@
       },
       {
         "path": "scripts/lexicon/curated_textbook_jsonl_repromote.py",
-        "sha256": "e8e800978e4b1cc884bea494b998024c908fc64702b4114d6782c26e21171194"
+        "sha256": "3cf967fa3a60914c8147438f30bcb5e74f2e45544fbbfd792c5ab16f262e89a6"
       },
       {
         "path": "scripts/lexicon/curriculum_atlas_intake.py",
@@ -191,7 +191,7 @@
       },
       {
         "path": "scripts/lexicon/heritage_classifier.py",
-        "sha256": "a4d028bda104c9c6bc760413d285fa6400c6468c7e70d450ebd1fe13675ff360"
+        "sha256": "71c73f9f098354a552c07fa4abc7acf0f9884649dc90a68570f525c81f736f9e"
       },
       {
         "path": "scripts/lexicon/import_ohoiko_vocab.py",

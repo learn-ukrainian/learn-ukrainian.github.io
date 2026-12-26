@@ -470,7 +470,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     p.add_argument("--chunks-root", type=Path, default=None, help="Grade JSONL root (default auto-discovery)")
     p.add_argument("--from-db", action="store_true", help="Mine sources.db textbooks instead of JSONL (default off)")
-    # Keep the frozen store-path call AST; Action.help supplies CLI documentation.
     db_argument = p.add_argument("--db", type=Path, default=None)
     db_argument.help = "Textbook database (default: resolved sources store; example ./textbooks.db)"
     p.add_argument("--min-freq", type=int, default=3, help="Minimum token frequency (default 3; example 5)")

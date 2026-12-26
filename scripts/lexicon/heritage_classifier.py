@@ -968,28 +968,6 @@ if hasattr(os, "register_at_fork"):
         os.register_at_fork(after_in_child=_clear_thread_local_cache_in_child)
 
 
-@lru_cache(maxsize=1)
-def _resolve_primary_checkout() -> Path | None:
-    """Primary checkout root via the shared ``.git`` common dir (#6571).
-
-    Returns None outside a git repo so callers fall back honestly.
-    """
-    try:
-        from lu_machinery.guardrails.worktree_containment import (
-            NotAGitRepositoryError,
-            resolve_main_root,
-        )
-    except ImportError:  # repo root on sys.path instead of scripts/
-        from lu_machinery.guardrails.worktree_containment import (  # type: ignore[no-redef]
-            NotAGitRepositoryError,
-            resolve_main_root,
-        )
-    try:
-        return resolve_main_root(ROOT)
-    except NotAGitRepositoryError:
-        return None
-
-
 def _source_db_path(db_path: str | Path | None = None) -> Path:
     if db_path is not None:
         return Path(db_path)
