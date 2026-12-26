@@ -5712,6 +5712,55 @@ def list_tables() -> dict[str, int]:
     }
 
 
+def _write_db_path() -> Path:
+    """Resolve the writable store target, preserving a selector symlink for ``store_writer``."""
+    from lu_machinery.common.repo_root import main_checkout_root
+    from lu_machinery.storage.topology import (
+        ENV_SOURCES_DB,
+        STORE_FILES,
+        ActiveDatabaseNetworkError,
+        StoreRefusal,
+        is_network_filesystem_path,
+        resolve_store,
+    )
+
+    override = globals().get("SOURCES_DB_PATH")
+    if override is not None and not isinstance(override, _CompatSourcesPath):
+        override_path = Path(override)
+        if not (
+            override_path.name == STORE_FILES["sources"][0]
+            and override_path.parent.name == "data"
+            and override_path.parent.parent == PROJECT_ROOT
+        ):
+            return override_path
+
+    resolved = resolve_store("sources", PROJECT_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        if resolved.reason.startswith("locality_"):
+            raise ActiveDatabaseNetworkError(
+                "Active sources.db must remain on local storage; "
+                f"refused network path ({resolved.reason}). Use repository store."
+            )
+        if resolved.reason == "store_missing":
+            env_override = os.environ.get(ENV_SOURCES_DB)
+            if env_override:
+                candidate = Path(env_override).expanduser()
+                if is_network_filesystem_path(candidate):
+                    raise ActiveDatabaseNetworkError(
+                        "Active sources.db must remain on local storage; "
+                        f"refused network path ({candidate}). Use repository store."
+                    )
+                return candidate
+        raise FileNotFoundError(f"Sources database unavailable ({resolved.reason})")
+    if resolved.provenance == "primary_checkout":
+        return main_checkout_root(PROJECT_ROOT).resolve() / "data" / STORE_FILES["sources"][0]
+    if resolved.provenance == ENV_SOURCES_DB:
+        env_override = os.environ.get(ENV_SOURCES_DB)
+        if env_override:
+            return Path(env_override).expanduser()
+    return resolved.path
+
+
 def main(argv: list[str] | None = None) -> int:
     """Explicit DictUA migration. Reads never call this."""
     import argparse
@@ -5726,7 +5775,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if not args.migrate:
         parser.error("pass --migrate; this command does not change a database otherwise")
-    path = args.db if args.db is not None else _read_db_path()
+    path = args.db if args.db is not None else _write_db_path()
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
     with store_writer(path) as target:

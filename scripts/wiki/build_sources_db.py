@@ -59,7 +59,14 @@ except ModuleNotFoundError:
 
 from lu_machinery.common.repo_root import main_checkout_root
 from lu_machinery.lib.readonly_sqlite import SQLiteConnection, open_readonly
-from lu_machinery.storage.topology import StoreBinding, StoreRefusal, resolve_store, unavailable_store_path
+from lu_machinery.storage.topology import (
+    ENV_SOURCES_DB,
+    STORE_FILES,
+    StoreBinding,
+    StoreRefusal,
+    resolve_store,
+    unavailable_store_path,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 EXTERNAL_DIR = PROJECT_ROOT / "data" / "external_articles"
@@ -70,13 +77,24 @@ LOG_DIR = PROJECT_ROOT / "logs"
 def _resolve_build_db_path(explicit: Path | None = None) -> Path:
     if explicit is not None:
         return explicit
+    root = PROJECT_ROOT.resolve()
+    primary = main_checkout_root(root).resolve()
+    env_override = os.environ.get(ENV_SOURCES_DB)
+    if not env_override and root != primary:
+        raise RuntimeError(
+            "Refusing implicit build_sources_db from a linked worktree because "
+            "worktree-local inputs (such as data/external_articles) may be absent "
+            "and must not overwrite the primary checkout store; pass --db-path explicitly."
+        )
     resolved = resolve_store("sources", PROJECT_ROOT)
     if isinstance(resolved, StoreRefusal):
+        if resolved.reason == "store_missing" and not env_override:
+            return root / "data" / STORE_FILES["sources"][0]
         raise FileNotFoundError(f"sources.db unavailable ({resolved.reason})")
     if resolved.provenance == "primary_checkout":
-        from lu_machinery.storage import generations
-
-        return generations.live_store_path()
+        return primary / "data" / STORE_FILES["sources"][0]
+    if resolved.provenance == ENV_SOURCES_DB and env_override:
+        return Path(env_override).expanduser()
     return resolved.path
 
 
