@@ -265,6 +265,8 @@
       width: 30px;
     }
     .tools {
+      /* The section name wraps at its space; «Зміст» must not be squeezed apart. */
+      flex: none;
       font-size: min(0.875rem, 4vw);
     }
     .tools > a {
