@@ -44,6 +44,7 @@ from bs4 import BeautifulSoup
 from bs4.element import Tag
 
 from scripts.a1_course.course import teacher_questions, teaching
+from scripts.a1_course.sound import named_listener
 
 # Recordings proven wrong by ear and by sound check: refused by SHA-256 hash everywhere,
 # kept in lockstep with scripts/a1_course/check.py (enforced by test_known_bad_recording_hash_*).
@@ -208,7 +209,6 @@ NOT_READ_JSON_KEYS = frozenset(
         "type",
         "until",
         "updated",
-        "whats_new",
         "width",
         "year",
     }
@@ -323,7 +323,15 @@ VACUOUS_PROOF_PHRASE_RE = re.compile(
     re.IGNORECASE,
 )
 EDIT_NOTES_ROLE_RE = re.compile(r"^\s*(?:[-*]\s*)?(writer|editor)\s*[:=]\s*(.+?)\s*$", re.IGNORECASE | re.MULTILINE)
-OWNER_QUESTION_RE = re.compile(r"^Question for the owner:[ \t]*(.*)$", re.MULTILINE)
+MARKDOWN_MARK_RE = re.compile(r"[*`~#>|\[\]]|\b_+|_+\b|^\s*(?:[-+]|\d+[.)])\s")
+OWNER_RE = re.compile(r"\b(?:owners?|operators?)\b")
+OWNER_ASKING_RE = re.compile(
+    r"\?|:$|\b(?:questions?|ask|decide|decision|choose|choice|approve|approval|confirm|needs?|should|must|waiting|whether)\b"
+)
+OWNER_SETTLED_RE = re.compile(
+    r"^(?:questions? for the owner: none|no questions? for the owner)\.?$"
+    r"|(?:^|[^\w\s] ?)(?:settled|answered): [^?]*\w[^?]*$"
+)
 LESSON_HEADER_RE = re.compile(r"^\s*#\s+Lesson\s+(\d+)\b", re.IGNORECASE | re.MULTILINE)
 LESSON_HEADER_LINE_RE = re.compile(r"^\s*#\s+Lesson\s+\d+[^\n]*$", re.IGNORECASE | re.MULTILINE)
 OWNER_DECISION_LINK_RE = GITHUB_COMMENT_URL_RE
@@ -839,19 +847,27 @@ def discover_dist_pages(dist: Path) -> list[str]:
     return found
 
 
-def _life_pictures(src: Path, data: dict[str, Any]) -> list[str]:
-    """Mirror imagesFor in the biography catalog, including the opening and both scales."""
+def _story_pictures(src: Path, data: dict[str, Any]) -> list[str]:
+    """History illustrations can occur inside nested sections and blocks."""
+    def files(value: Any):
+        if isinstance(value, list):
+            for item in value:
+                yield from files(item)
+        elif isinstance(value, dict):
+            for key, item in value.items():
+                if key == "file":
+                    yield item
+                else:
+                    yield from files(item)
+
     pictures = []
-    for picture in [data.get("opening"), *data.get("pictures", [])]:
-        if not isinstance(picture, dict) or "file" not in picture:
-            continue
-        stem = picture["file"]
+    for stem in files(data):
         if not isinstance(stem, str) or not stem or Path(stem).name != stem:
-            raise ValueError("invalid biography picture name")
+            raise ValueError("invalid story picture name")
         for suffix in (".webp", "@2x.webp"):
             image = src.with_name(stem + suffix)
             if image.is_symlink() or not image.is_file():
-                raise ValueError(f"missing biography picture {image.name}")
+                raise ValueError(f"missing story picture {image.name}")
             pictures.append(f"{image.name}:{sha256_file(image)}")
     return pictures
 
@@ -874,8 +890,7 @@ def extract_page_content(
             raise ValueError(f"{src}: expected a JSON object")
         lines: list[str] = []
         _walk_story_json(data, "", lines)
-        if page.startswith("bio/"):
-            pictures = _life_pictures(src, data)
+        pictures = _story_pictures(src, data)
         recordings: list[tuple[str, str]] = []
     else:
         resolved_dist = dist if dist is not None else root / "site/dist"
@@ -1202,6 +1217,18 @@ def _render_readable_page_txt(
     return "\n".join(out).strip() + "\n"
 
 
+def _story_plan(folder: Path) -> list[str]:
+    """Bind earlier findings without showing them to the independent reader."""
+    scenes = folder / "scenes.md"
+    facts = folder / "fact-check.md"
+    sections = []
+    if scenes.is_file():
+        sections.append("## scenes.md\n\n" + scenes.read_text(encoding="utf-8"))
+    if facts.is_file():
+        sections.append(f"fact-check.md SHA-256: {sha256_file(facts)}")
+    return sections
+
+
 def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None = None) -> str:
     """Build a concise plan + prior/next context + standing owner decisions file for the reader."""
     if extra_plan is not None and not re.fullmatch(r"a1/lesson-\d+", page):
@@ -1266,15 +1293,18 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                         for r in lesson_words
                     )
                 )
-            plan_file = course_dir / "lessons" / f"lesson-{nn}" / "plan.md"
-            if extra_plan is not None:  # in place of the plan of the lesson; the questions of its kind stay
-                sections.append("## Lesson plan\n\n" + extra_plan.read_text(encoding="utf-8").strip())
-            elif plan_file.is_file():
-                # Keep the pedagogical order section of plan.md, leaving out internal build/CI notes.
-                raw_plan = plan_file.read_text(encoding="utf-8")
-                cut = raw_plan.find("\n## Changes to the text")
-                excerpt = raw_plan[:cut].strip() if cut != -1 else raw_plan.strip()
-                sections.append("## Lesson plan\n\n" + excerpt)
+            plan_file = extra_plan or course_dir / "lessons" / f"lesson-{nn}" / "plan.md"
+            if extra_plan or plan_file.is_file():
+                raw = plan_file.read_bytes()
+                excerpt = raw.decode("utf-8").partition("## Changes to the text")[0].strip()
+                sections.append(f"## Lesson plan\n\n{excerpt}\n\nFull plan SHA-256: {sha256_bytes(raw)}")
+            inputs = [("Course outline", course_dir / "outline.md")]
+            unit = _a1_unit_for_lesson(num, root)
+            if unit:
+                inputs.append(("Unit sources", course_dir / f"sources/unit-{unit}.md"))
+            for title, path in inputs:
+                if path.is_file():
+                    sections.append(f"## {title}\n\n" + path.read_text(encoding="utf-8"))
         elif page == "a1/index":
             outline_file = course_dir / "outline.md"
             if outline_file.is_file():
@@ -1302,9 +1332,7 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                         meta_lines.append(f"- **{label}:** {val.strip()}")
                 if meta_lines:
                     sections.append("## Biography metadata\n\n" + "\n".join(meta_lines))
-        scenes_file = root / "plans/bio-drafts" / slug / "scenes.md"
-        if scenes_file.is_file():
-            sections.append("## Biography plan (scenes)\n\n" + scenes_file.read_text(encoding="utf-8").strip())
+        sections.extend(_story_plan(root / "plans/bio-drafts" / slug))
         sections.append(
             "## Standing decisions of the owner (Biographies)\n\n"
             "- Written in natural, plain Ukrainian for learners; every hard or archaic word has a stressed word card.\n"
@@ -1324,9 +1352,7 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                         meta_lines.append(f"- **{label}:** {str(val).strip()}")
                 if meta_lines:
                     sections.append("## History lesson metadata\n\n" + "\n".join(meta_lines))
-        scenes_file = root / "plans/history-drafts" / slug / "scenes.md"
-        if scenes_file.is_file():
-            sections.append("## History lesson plan (scenes)\n\n" + scenes_file.read_text(encoding="utf-8").strip())
+        sections.extend(_story_plan(root / "plans/history-drafts" / slug))
         sections.append(
             "## Standing decisions of the owner (History)\n\n"
             "- Written in natural, clear Ukrainian for learners; glossary terms carry stress marks.\n"
@@ -1678,40 +1704,102 @@ def fetch_ticket(number: int) -> dict[str, Any]:
     return issue
 
 
-def check_linked_tickets(pr: dict[str, Any], *, closing_only: bool = False) -> list[str]:
-    """Use the publisher's Markdown and keyword rules. Only local tickets satisfy this gate."""
+def _changed_page(path: str) -> str | None:
+    for pattern, kind in (
+        (r"site/src/data/bio/entries/([^/]+)/", "bio"),
+        (r"site/src/data/history/lessons/([^/]+)/", "hist"),
+        (r"(?:site/src/data/a1|plans/a1-course)/lessons/(lesson-\d+)/", "a1"),
+        (r"site/public/audio/a1/(lesson-\d+)/", "a1"),
+    ):
+        if match := re.match(pattern, path):
+            return f"{kind}/{match[1]}"
+    if path == "site/src/pages/a1/index.astro":
+        return "a1/index"
+    if match := re.fullmatch(r"site/src/content/docs/(.+)\.mdx?", path):
+        return match[1]
+    if match := re.fullmatch(r"plans/teacher-reads/(?:(?:owner-reads|live-checks)/)?(.+/.+)\.json", path):
+        return match[1]
+    return None
+
+
+def check_linked_tickets(pr: dict[str, Any], *, closing_only: bool = False, root: Path = ROOT) -> list[str]:
+    """Require a page ticket for each changed page, without inheriting an epic's backlog."""
     from lu_machinery.ci.pr_issue_link import ISSUE_LINK_RE, markdown_prose
 
     repo = "/".join(EXPECTED_GITHUB_REPO)
-    numbers = {
-        int(match["url_num"] or match["num"])
-        for match in ISSUE_LINK_RE.finditer(markdown_prose(pr.get("body") or ""))
-        if (match["url_repo"] or match["slug"] or repo).lower() == repo
-        and (not closing_only or not match["kw"].lower().startswith("ref"))
-    }
-    if not numbers and not closing_only:
+    links: dict[int, bool] = {}
+    for match in ISSUE_LINK_RE.finditer(markdown_prose(pr.get("body") or "")):
+        if (match["url_repo"] or match["slug"] or repo).lower() != repo:
+            continue
+        number = int(match["url_num"] or match["num"])
+        closes = not match["kw"].lower().startswith("ref")
+        if closes or not closing_only:
+            links[number] = closes or links.get(number, False)
+    if not links and not closing_only:
         return ["No linked ticket for this page. Add Refs #N to the pull request body."]
+    files = pr.get("files", [])
+    if not isinstance(files, list) or not all(isinstance(f, dict) and isinstance(f.get("path"), str) for f in files):
+        return ["Unreadable PR file list"]
+    paths = {f["path"] for f in files}
+    tickets: dict[str, set[int]] = {page: set() for path in paths if (page := _changed_page(path))}
     faults = []
-    for number in sorted(numbers):
-        faults.extend(check_open_conditions(issue_data=fetch_ticket(number), label=f"#{number}"))
+    for number, closes in links.items():
+        ticket = fetch_ticket(number)
+        body = ticket.get("body") or ""
+        text = f"{ticket.get('title', '')}\n{body}"
+        named = set()
+        for page in tickets:
+            slug = page if page.endswith("/index") else page.split("/")[-1]
+            if re.search(rf"(?<![\w-]){re.escape(slug)}(?![\w-])", text, re.I):
+                named.add(page)
+        # A reference to a parent epic must not import its backlog. Never skip
+        # a closing link or mistake a page's own acceptance list for an epic.
+        if not closes and not named and len(links) > 1 and (
+            any(isinstance(label, dict) and label.get("name") == "epic" for label in ticket.get("labels", []))
+            or (re.search(r"(?im)^## Acceptance\b", body) and re.search(r"\bAC-\d+", body))
+        ):
+            continue
+        for page in named:
+            tickets[page].add(number)
+        faults.extend(check_open_conditions(issue_data=ticket, label=f"#{number}"))
+    for page, numbers in tickets.items():
+        if not numbers:
+            faults.append(f"No linked ticket names {page}")
+        path = record_path(page, root)
+        if path.relative_to(root).as_posix() in paths and path.is_file():
+            record, error = _load_json_dict(path, page)
+            if error:
+                faults.append(error)
+            verdicts = (record or {}).get("verdicts")
+            if not isinstance(verdicts, dict):
+                continue  # The record check requires verdicts according to the page workflow.
+            for step, url in verdicts.items():
+                parsed = _parse_github_comment_url(url)
+                if not parsed or (int(parsed[3]) not in numbers and int(parsed[3]) != pr.get("number")):
+                    faults.append(f"{page}: {step} verdict must be on this PR or its page ticket")
     return faults
 
 
-def _open_musts(data: dict[str, Any], label: str) -> list[str]:
+def _open_items(data: dict[str, Any], label: str, kind: str) -> list[str]:
     from lu_machinery.ci.pr_issue_link import markdown_prose
 
     comments = data.get("comments", [])
     if not isinstance(comments, list):
         return [f"{label}: missing comment list"]
     faults = []
-    for comment in comments:
-        if not isinstance(comment, dict) or not isinstance(comment.get("body"), str):
+    for item in [{"body": data.get("body") or ""}, *comments]:
+        if not isinstance(item, dict) or not isinstance(item.get("body"), str):
             faults.append(f"{label}: unreadable comment")
             continue
-        for line in markdown_prose(comment["body"]).splitlines():
+        for box in UNCHECKED_BOX_RE.finditer(item["body"]):
+            faults.append(f"{label}: open {kind} condition: [ ] {_clean_space(box[1])}")
+        for line in markdown_prose(item["body"]).splitlines():
             match = re.match(r"^\s*(?:\[\s*\]\s*|\|\s*)?MUST\b\s*:?\s*(.*)$", line)
-            if match and not re.fullmatch(r"(?:none|0|resolved|closed)[.!]?", match[1].strip(), re.I):
-                faults.append(f"{label}: open MUST in comment: {_clean_space(line)[:160]}")
+            if match and not re.fullmatch(
+                r"(?:none|0|resolved|closed|all resolved)(?:\s*\((?:0 findings?|all resolved)\))?[.!]?",
+                match[1].strip(), re.I,
+            ):
+                faults.append(f"{label}: open MUST: {_clean_space(line)[:160]}")
     return faults
 
 
@@ -1726,20 +1814,9 @@ def check_open_conditions(
     faults: list[str] = []
 
     if issue_data is not None:
-        faults.extend(_open_musts(issue_data, label))
-        title = issue_data.get("title") or label
-        body = str(issue_data.get("body") or "")
-        for match in UNCHECKED_BOX_RE.finditer(body):
-            item = _clean_space(match.group(1))
-            faults.append(f"{label}: open ticket condition ({title}): [ ] {item}")
-
+        faults.extend(_open_items(issue_data, label, "ticket"))
     if pr_data is not None:
-        faults.extend(_open_musts(pr_data, label))
-        pr_title = pr_data.get("title") or label
-        body = str(pr_data.get("body") or "")
-        for match in UNCHECKED_BOX_RE.finditer(body):
-            item = _clean_space(match.group(1))
-            faults.append(f"{label}: open PR condition ({pr_title}): [ ] {item}")
+        faults.extend(_open_items(pr_data, label, "PR"))
         # gh pr view omits threads. Only an explicit empty list proves there were none.
         raw_threads = pr_data.get("reviewThreads", pr_data.get("review_threads"))
         if isinstance(raw_threads, list):
@@ -1843,7 +1920,7 @@ def validate_a1_sound_section(
         if not isinstance(fact, dict):
             faults.append(f"{label}: receipt.json sound entry {addr!r} must be a JSON object")
             continue
-        if fact.get("listened") is True and not (isinstance(fact.get("listener"), str) and fact["listener"].strip()):
+        if fact.get("listened") is True and not named_listener(fact.get("listener")):
             faults.append(f"{label}: {addr} listened requires a named listener")
         has_new = all(k in fact for k in NEW_SOUND_REQUIRED_FIELDS)
         if not has_new:
@@ -2430,18 +2507,19 @@ def _verify_github_comment_proof(
         if created is None or created <= after:
             faults.append(f"{label}: owner approval must be posted after the final review")
     prose = _clean_space(body).replace("’", "'")
-    approved = bool(OWNER_APPROVAL_CUE_RE.match(prose))
     if required_exact:
-        # A page approval has a fixed form. Extra prose can relay or qualify the decision.
+        # Match the entire decision so a relay or a condition cannot follow it.
         for token in required_exact:
             prose = prose.replace(token, " ")
         words = _clean_space(re.sub(r"[:.,!*`_–—-]+", " ", prose))
-        approved = approved and bool(
-            re.fullmatch(r"Approved(?: (?:no changes needed|OK to publish))*", words, re.IGNORECASE)
-        )
+        approved = bool(re.fullmatch(
+            r"(?:Approved|OK to publish)"
+            r"(?: (?:no changes needed|OK to publish|looks (?:good|great)|thanks|thank you|well done))*",
+            words, re.I,
+        ))
     else:
         # Workflow decisions also explain which rule changes.
-        approved = approved and not OWNER_APPROVAL_NEGATION_RE.search(prose)
+        approved = bool(OWNER_APPROVAL_CUE_RE.match(prose)) and not OWNER_APPROVAL_NEGATION_RE.search(prose)
     if not approved:
         needed = ", ".join(t for t in [*required_exact, *required_ci] if t)
         faults.append(
@@ -3979,6 +4057,46 @@ def _is_existing_public_a2_correction(
     return _mdx_frontmatter_is_published(base_mdx), None
 
 
+def _unchanged_story(content: PageContent, baseline: str, root: Path, base_ref: str) -> bool:
+    """The original waiting list excluded announcements and picture bytes. Compare those with Git."""
+    src = story_source_path(content.page, root).relative_to(root)
+    previous, error = _git_json_at_ref(root, base_ref, src.as_posix())
+    if error or previous is None:
+        return False
+    lines: list[str] = []
+    _walk_story_json(previous, "", lines)
+    if tuple(lines) != content.lines:
+        return False
+    if baseline != _fingerprint_payload(content.page, lines):
+        previous.pop("whats_new", None)
+        lines.clear()
+        _walk_story_json(previous, "", lines)
+        if baseline != _fingerprint_payload(content.page, lines):
+            return False
+    paths = [str(src.parent / item.rsplit(":", 1)[0]) for item in content.pictures]
+    return not paths or subprocess.run(
+        ["git", "--literal-pathspecs", "diff", "--quiet", base_ref, "--", *paths],
+        cwd=root, timeout=30, check=False,
+    ).returncode == 0
+
+
+def _proof_body(text: str) -> tuple[str, set[str]]:
+    body = LESSON_HEADER_LINE_RE.sub("", text).strip() or text
+    return _clean_space(body), {_clean_space(line) for line in body.splitlines() if line.strip()}
+
+
+def _open_owner_lines(notes: str) -> list[str]:
+    """Read each line alone. A line about the owner is open until it has a settled form."""
+    found = []
+    for number, raw in enumerate(notes.splitlines(), 1):
+        line = _clean_space(MARKDOWN_MARK_RE.sub(" ", raw)).casefold()
+        # A line under four words that names the owner is a title such as "For the owner".
+        asks = OWNER_RE.search(line) and (OWNER_ASKING_RE.search(line) or len(line.split()) < 4)
+        if UNCHECKED_BOX_RE.search(raw) or (asks and not OWNER_SETTLED_RE.search(line)):
+            found.append(f"line {number}: “{raw.strip()}”")
+    return found
+
+
 def check_all(
     *,
     root: Path = ROOT,
@@ -4224,18 +4342,10 @@ def check_all(
                 )
         elif page in waiting:
             if current_fp is not None and waiting[page] != current_fp:
-                # The original pre-check list covered only text. Preserve it exactly while the files
-                # of a life are unchanged in Git. New readings always bind their actual bytes.
-                if (page.startswith("bio/") and page_content and base_ref
-                        and waiting[page] == _fingerprint_payload(page, list(page_content.lines))):
-                    folder = story_source_path(page, root).parent.relative_to(root)
-                    paths = [str(folder / item.rsplit(":", 1)[0]) for item in page_content.pictures]
-                    result = subprocess.run(
-                        ["git", "--literal-pathspecs", "diff", "--quiet", base_ref, "--", *paths],
-                        cwd=root, timeout=30, check=False,
-                    )
-                    if result.returncode == 0:
-                        continue
+                if uses_story_json and base_ref and page_content and _unchanged_story(
+                    page_content, waiting[page], root, base_ref
+                ):
+                    continue
                 faults.append(
                     f"{page}: learner text changed on a pre-check public page "
                     f"(baseline={waiting[page][:16]}, current={current_fp[:16]}); "
@@ -4249,7 +4359,7 @@ def check_all(
         # Owner-read gate: any non-waiting lesson page to which owner_read applies needs its own
         # owner_read record bound to the exact current fingerprint (allowlisted owner only).
         a1_match = re.fullmatch(r"a1/lesson-(\d+)", page)
-        notes_open_question = False
+        open_owner_lines: list[str] = []
         if a1_match and page not in waiting:
             nn_pre = a1_match.group(1)
             edit_notes_path = root / A1_COURSE_DIR_REL / "lessons" / f"lesson-{nn_pre}" / "edit-notes.md"
@@ -4259,12 +4369,7 @@ def check_all(
                 except OSError:
                     faults.append(f"{page}: cannot read edit-notes.md for owner questions")
                 else:
-                    answers = OWNER_QUESTION_RE.findall(edit_notes_text)
-                    if len(answers) != 1 or not answers[0].strip():
-                        faults.append(f"{page}: edit-notes.md needs one 'Question for the owner: none' or a question")
-                        notes_open_question = True
-                    else:
-                        notes_open_question = answers[0].strip().lower() != "none" or bool(UNCHECKED_BOX_RE.search(edit_notes_text))
+                    open_owner_lines = _open_owner_lines(edit_notes_text)
                     for note_role, note_actor in _extract_edit_notes_roles(edit_notes_text):
                         if isinstance(rec, dict):
                             rec_rev = str(rec.get("reviewer") or "")
@@ -4284,11 +4389,14 @@ def check_all(
         needs_owner = (
             page not in waiting
             and not _is_entrance_page(page)
-            and (_page_requires_owner_read(page, wf_data, rec) or notes_open_question)
+            and (_page_requires_owner_read(page, wf_data, rec) or bool(open_owner_lines))
         )
         if needs_owner:
             if owner_rec is None:
-                extra_q = " (open question found in edit-notes.md)" if notes_open_question else ""
+                extra_q = (
+                    f" (open in edit-notes.md: {'; '.join(open_owner_lines)}. Once answered, end the line with "
+                    "“settled: <answer>” or tick its box. With no question write “Questions for the owner: none”)"
+                ) if open_owner_lines else ""
                 faults.append(
                     f"{page}: missing owner_read record at "
                     f"plans/teacher-reads/{OWNER_READS_SUBDIR}/{page}.json{extra_q}"
@@ -4345,23 +4453,18 @@ def check_all(
                         faults.append(
                             f"{page}: {proof_name} header names Lesson {hdr_match.group(1)}, not Lesson {lesson_num}"
                         )
-                    stripped_body = _clean_space(LESSON_HEADER_LINE_RE.sub("", ptext))
-                    pdigest = sha256_bytes((stripped_body or _clean_space(ptext)).encode("utf-8"))
-                    if all_lessons_dir.is_dir():
-                        for other in sorted(all_lessons_dir.glob(f"lesson-*/{proof_name}")):
-                            if other.parent == lesson_dir or not other.is_file():
-                                continue
-                            try:
-                                otext = other.read_text(encoding="utf-8")
-                            except OSError:
-                                continue
-                            ostripped = _clean_space(LESSON_HEADER_LINE_RE.sub("", otext))
-                            odigest = sha256_bytes((ostripped or _clean_space(otext)).encode("utf-8"))
-                            if odigest == pdigest:
-                                faults.append(
-                                    f"{page}: {proof_name} is an exact copy of {other.relative_to(root).as_posix()}"
-                                )
-                                break
+                    text, body = _proof_body(ptext)
+                    for other in sorted(all_lessons_dir.glob(f"lesson-*/{proof_name}")):
+                        if other.parent == lesson_dir or not other.is_file():
+                            continue
+                        try:
+                            other_text, other_body = _proof_body(other.read_text(encoding="utf-8"))
+                        except OSError:
+                            faults.append(f"{page}: cannot compare with {other.relative_to(root)}")
+                            continue
+                        if text == other_text or len(body & other_body) > 0.7 * len(body | other_body):
+                            faults.append(f"{page}: {proof_name} looks like a copy of {other.relative_to(root)}")
+                            break
             if page not in waiting and not no_dist:
                 html_path = built_html_path(page, resolved_dist)
                 if html_path.is_file():
@@ -4825,7 +4928,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
             if args.linked_issues or args.closing_issues:
                 if pr_data is None:
                     raise ValueError("Ticket checks need --pr-json")
-                faults.extend(check_linked_tickets(pr_data, closing_only=not args.linked_issues))
+                faults.extend(check_linked_tickets(pr_data, closing_only=not args.linked_issues, root=root))
             for fault in faults:
                 print(fault)
             print(f"{len(faults)} open condition(s)")
