@@ -48,7 +48,9 @@ the command again. Never edit a number or copy another edition's approval.
 
 Use a clean branch from main. Set `PAGE` to the page and copy the full
 `sha256` of a `former` entry in its index into `DIGEST`. A `waiting` entry
-cannot go public. The switch saves today's edition for the return trip.
+cannot go public. The switch saves the public edition for the return trip.
+To withdraw an unpromoted draft, switch to the last public digest. This
+discards the draft without listing it as a former public edition.
 
 ```sh
 .venv/bin/python -m scripts.review.page_versions --switch "$PAGE" "$DIGEST"

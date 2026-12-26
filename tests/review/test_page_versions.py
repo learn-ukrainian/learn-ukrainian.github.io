@@ -361,6 +361,11 @@ def _publisher(root: Path, page: str) -> dict[str, str]:
 
 def _released_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     source = _public_story(root)
+    _promote_story(root, monkeypatch)
+    return source
+
+
+def _promote_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     page = "bio/story"
     _write(versions.teacher.waiting_path(root), "{}")
     verdict = {"final_read": "https://github.com/unit/public/pull/42#issuecomment-1"}
@@ -370,7 +375,6 @@ def _released_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     versions.prepare(root, page, "correction", "First reading.")
     assert versions.check(root, "HEAD") == ([], 1)
     _commit(root, "First release")
-    return source
 
 
 def test_main_can_receive_changed_text_before_the_proof_for_a_correction_and_rewrite(
@@ -457,3 +461,41 @@ def test_alternate_history_sources_are_bound_and_restored(tmp_path: Path) -> Non
     _commit(tmp_path, "Update")
     versions.switch(tmp_path, page, original["sha256"])
     assert sources.read_text() == "Original evidence"
+
+
+def test_withdrawn_draft_unblocks_deployment_without_becoming_a_former_edition(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    page = "bio/story"
+    source = _released_story(tmp_path, monkeypatch)
+    original = versions._index(tmp_path, page)
+    _write(source, '{"published":true,"title":"Rejected"}')
+    versions.prepare(tmp_path, page, "draft", "Changed the title.")
+    _commit(tmp_path, "Pending correction")
+    assert versions.check(tmp_path, "HEAD", publication=True)[0]
+    versions.switch(tmp_path, page, original["selected"]["sha256"])
+    assert versions._index(tmp_path, page) == original
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+
+
+def test_rollback_to_pre_release_does_not_allow_a_new_unproved_public_revision(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    page = "bio/story"
+    source = _public_story(tmp_path)
+    old = versions.fingerprint(tmp_path, page)
+    _write(source, '{"published":true,"title":"New"}')
+    versions.prepare(tmp_path, page, "draft", "Added a title.")
+    _commit(tmp_path, "Second edition")
+    _promote_story(tmp_path, monkeypatch)
+    versions.switch(tmp_path, page, old)
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    _commit(tmp_path, "Back to original")
+    _write(source, '{"published":true,"title":"Unproved"}')
+    versions.prepare(tmp_path, page, "draft", "Added another title.")
+    record = versions._index(tmp_path, page)
+    assert record["selected"]["version"] == "draft of 1.1"
+    record["selected"]["version"] = "0.9"
+    _write(tmp_path / versions.INDEX / page / "index.json", json.dumps(record))
+    assert versions.check(tmp_path, "HEAD")[0]
+    assert versions.check(tmp_path, "HEAD", publication=True)[0]

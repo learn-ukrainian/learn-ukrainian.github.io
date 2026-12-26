@@ -394,16 +394,16 @@ def switch(root: Path, page: str, digest: str) -> None:
     if not target:
         raise ValueError("not a previously public edition")
     selected = index["selected"]
-    if selected["version"].startswith("draft of "):
-        raise ValueError("finish the draft before switching")
     meta, files = _load(root, page, digest, target.get("bundle_sha256"))
     _restorable(meta)
     current, _ = _snapshot(root, page)
     if meta["shared"] != current["shared"]:
         raise ValueError("shared inputs changed; review this edition again")
-    former, writes = _archive(root, page, selected)
+    writes: dict[Path, bytes] = {}
     index["kept"].remove(target)
-    index["kept"].append(former)
+    if not selected["version"].startswith("draft of "):
+        former, writes = _archive(root, page, selected)
+        index["kept"].append(former)
     index["selected"] = _selected(target)
     writes.update(files)
     writes[INDEX / page / "index.json"] = _encode(index)
@@ -522,7 +522,7 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
         if not row.get("proof") or row["proof"]["inputs_sha256"] != _binding(bundle) or bundle["baseline"] is not None:
             raise ValueError("missing proof or changed release inputs")
     if restore:
-        if was_pending or restore["state"] != "former" or _selected(restore) != row:
+        if restore["state"] != "former" or _selected(restore) != row:
             raise ValueError("cannot promote a waiting or modified edition")
         kept.remove(restore)
     if changed and not was_pending:
@@ -565,7 +565,7 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
             predecessor = "0.9" if row["version"] == "1.0" else f"draft of {row['version']}"
             if changed or row["version"] not in targets or before.get("version") != predecessor:
                 raise ValueError("missing draft or skipped release")
-        elif before and before["version"] != "0.9":
+        elif before and (before["version"] != "0.9" or "1.0" not in targets):
             raise ValueError("cannot demote a release")
     return False
 
