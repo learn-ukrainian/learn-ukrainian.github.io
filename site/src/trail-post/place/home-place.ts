@@ -10,8 +10,7 @@
  * - When the saved lesson no longer exists among published A1 lessons, keeps
  *   the learner on the A1 home with "Start", explains that the saved place is
  *   gone (`savedPlaceMissing`), and offers Clear.
- * - When cleared, removes only `lu-trail:v1:a1-v1` and returns the home page
- *   to "Start".
+ * - When cleared, keeps any opt-out and returns the home page to "Start".
  * - When storage is refused or the record is damaged, never breaks the page or
  *   claims data is saved, and keeps "Start" working.
  * - Updates live when another tab saves, disables, or clears the record.
@@ -142,7 +141,6 @@ export function initTrailPostHomePlace(
   const startAction = doc.querySelector<HTMLAnchorElement>('[data-tp-start-action]');
 
   let confirmClearOpen = false;
-  let clearedAnnouncement = false;
 
   const setStartProminence = (hasActiveContinue: boolean) => {
     if (!startAction) return;
@@ -150,15 +148,11 @@ export function initTrailPostHomePlace(
     startAction.classList.toggle('tp-button-secondary', hasActiveContinue);
   };
 
-  const render = (focusTarget?: 'cancel' | 'clear-trigger' | 'start' | 'resume-saving') => {
+  const render = (focusTarget?: 'cancel' | 'clear-trigger' | 'cleared' | 'resume-saving') => {
     const readResult = readPlaceRecord(getStorage());
     slot.replaceChildren();
 
-    if (readResult.status === 'empty') {
-      setStartProminence(false);
-      if (!clearedAnnouncement) {
-        return;
-      }
+    if (focusTarget === 'cleared') {
       const live = doc.createElement('div');
       live.className = 'tp-home-place-card tp-home-place-card--status';
       live.setAttribute('role', 'status');
@@ -166,9 +160,10 @@ export function initTrailPostHomePlace(
       live.dataset.tpHomePlaceState = 'cleared';
       live.appendChild(createTextBlock(doc, 'clearPlaceDone', 'tp-place-live-msg'));
       slot.appendChild(live);
-      if (focusTarget === 'start' && startAction) {
-        startAction.focus();
-      }
+      startAction?.focus();
+    }
+    if (readResult.status === 'empty') {
+      setStartProminence(false);
       return;
     }
 
@@ -195,7 +190,6 @@ export function initTrailPostHomePlace(
       btn.appendChild(createBilingualSpan(doc, 'clearPlace'));
       btn.addEventListener('click', () => {
         confirmClearOpen = true;
-        clearedAnnouncement = false;
         render('cancel');
       });
       container.appendChild(btn);
@@ -238,8 +232,7 @@ export function initTrailPostHomePlace(
         const cleared = clearPlaceRecord(getStorage());
         confirmClearOpen = false;
         if (cleared.ok) {
-          clearedAnnouncement = true;
-          render('start');
+          render('cleared');
         } else {
           render();
         }
@@ -435,14 +428,12 @@ export function initTrailPostHomePlace(
       btn.appendChild(createBilingualSpan(doc, 'resumeSavingPlace'));
       btn.addEventListener('click', () => {
         confirmClearOpen = false;
-        clearPlaceRecord(getStorage());
+        setPlaceSavingEnabled(getStorage(), true, { now });
         render();
       });
       controls.appendChild(btn);
       refs.resumeSaving = btn;
-      appendClearControl(controls);
       card.appendChild(controls);
-      appendConfirmBoxIfOpen();
       slot.appendChild(card);
       applyFocus();
     }
@@ -451,7 +442,6 @@ export function initTrailPostHomePlace(
   const onStorageEvent = (event: StorageEvent) => {
     if (event.key !== null && event.key !== TRAIL_POST_A1_STORAGE_KEY) return;
     confirmClearOpen = false;
-    clearedAnnouncement = false;
     render();
   };
 
