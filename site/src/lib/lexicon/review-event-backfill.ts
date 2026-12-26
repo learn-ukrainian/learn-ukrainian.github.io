@@ -22,11 +22,11 @@ import {
 import {
   FSRS_PARAMS_VERSION,
   REVIEW_EVENTS_SCHEMA,
+  backfillReviewEventLog,
   canonicalReplayOrder,
   exportReviewEventLog,
   foldReviewEventsToCards,
   getReviewEventClientId,
-  loadReviewEventLog,
   mintDeterministicUlid,
   normalizeReviewEvent,
   upsertReviewEvents,
@@ -111,7 +111,8 @@ function contentKeyWithoutOccurrence(
 /**
  * Lift raw SRS reviews into the §10.1 log. Idempotent: existing `rateCard`
  * events match by (lemmaId, mode, rating, reviewedAt, occurrence). Deterministic
- * eventIds make a second run a no-op even across storage reloads.
+ * eventIds make a second run a no-op even across storage reloads. Counts
+ * cover synchronous work only. Await ensureReviewEventLogReady for IDB.
  *
  * `reviewAggregates` are counted, never synthesized — compacted history is not
  * a faithful FSRS sequence.
@@ -122,11 +123,32 @@ export function backfillReviewEventsFromSrsReviews(
   options: BackfillFromSrsOptions,
   aggregates: Record<string, ReviewLogAggregate> = {},
 ): BackfillFromSrsResult {
-  const log = loadReviewEventLog(storage);
+  const result = backfillReviewEventLog(storage, (events) =>
+    missingReviewEvents(reviews, storage, options, events),
+  );
+  const skippedAggregateOnly = Object.values(aggregates).reduce(
+    (total, aggregate) =>
+      total +
+      aggregate.ratings.again +
+      aggregate.ratings.hard +
+      aggregate.ratings.good +
+      aggregate.ratings.easy,
+    0,
+  );
+
+  return { ...result, skippedAggregateOnly };
+}
+
+function missingReviewEvents(
+  reviews: readonly ReviewLogEntry[],
+  storage: ReviewEventStorageLike,
+  options: BackfillFromSrsOptions,
+  events: readonly ReviewEvent[],
+) {
   const clientId = options.clientId ?? getReviewEventClientId(storage);
   const fsrsParamsVersion = options.fsrsParamsVersion ?? FSRS_PARAMS_VERSION;
   const existingByBase = new Map<string, number>();
-  for (const event of log.events) {
+  for (const event of events) {
     const slot = event.mode === 'imperative' ? event.presentation?.slotId : undefined;
     const base = contentKeyWithoutOccurrence(event.lemmaId, event.mode, event.rating, event.reviewedAt, slot);
     existingByBase.set(base, (existingByBase.get(base) ?? 0) + 1);
@@ -174,21 +196,7 @@ export function backfillReviewEventsFromSrsReviews(
     });
   }
 
-  const skippedAggregateOnly = Object.values(aggregates).reduce(
-    (total, aggregate) =>
-      total +
-      aggregate.ratings.again +
-      aggregate.ratings.hard +
-      aggregate.ratings.good +
-      aggregate.ratings.easy,
-    0,
-  );
-
-  if (incoming.length === 0) {
-    return { added: 0, skippedExisting, skippedAggregateOnly };
-  }
-  const { added } = upsertReviewEvents(incoming, storage);
-  return { added, skippedExisting, skippedAggregateOnly };
+  return { incoming, skippedExisting };
 }
 
 export function parseReviewEventExport(raw: unknown): ReviewEventExport | null {
