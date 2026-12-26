@@ -2055,10 +2055,25 @@ def _repeated_after_repair(
     )
 
 
+def _changed_after_reading(record: dict[str, Any]) -> bool:
+    """The reader's own answers prove a repair: an earlier one was given for another text than the last."""
+    try:
+        answers = _read_answers(str(record.get("response") or ""))
+    except ValueError:
+        return False
+    read = [normalize_fingerprint(answer.get("fingerprint")) for answer in answers]
+    return any(fingerprint not in (None, read[-1]) for fingerprint in read)
+
+
 def _announced_day(story: dict[str, Any] | None) -> str | None:
+    """The UTC day of the announcement, in every spelling the site accepts (offsets, fractions of a second)."""
     news = story.get("whats_new") if story else None
-    since = parse_utc_timestamp(news.get("published")) if isinstance(news, dict) else None
-    return since.date().isoformat() if since else None
+    raw = news.get("published") if isinstance(news, dict) else None
+    try:
+        since = dt.datetime.fromisoformat(raw) if isinstance(raw, str) else None
+        return since.astimezone(dt.UTC).date().isoformat() if since and since.tzinfo else None
+    except (ValueError, OverflowError):
+        return None
 
 
 def _due_workflow(
@@ -2089,8 +2104,11 @@ def _due_workflow(
     due = {sid: step for sid, step in _workflow_step_map(workflow).items() if in_force(step, day)}
     story, _ = _load_json_dict(src, page)
     announced = _announced_day(story)
-    if announced and any(not in_force(step, announced) for step in due.values()):
-        err = f"{page}: 'whats_new.published' ({announced}) is older than the steps this page owes; give the day it goes public"
+    if due and not (announced and all(in_force(step, announced) for step in due.values())):
+        err = (
+            f"{page}: 'whats_new.published' ({announced or 'missing or unreadable'}) is older than the steps "
+            "this page owes; give the time it goes public"
+        )
     kept = [
         {**step, "needs": [dep for dep in step["needs"] if isinstance(dep, str) and dep in due]}
         if isinstance(step.get("needs"), list) else step
@@ -4682,8 +4700,7 @@ def check_all(
             faults.extend(
                 validate_step_order(
                     wf_data, step_ts, page=page, needs_owner=needs_owner, root=root,
-                    text_repaired=isinstance(rec, dict) and normalize_fingerprint(rec.get("before_fingerprint"))
-                    not in (None, normalize_fingerprint(rec.get("fingerprint"))),
+                    text_repaired=isinstance(rec, dict) and _changed_after_reading(rec),
                 )
             )
 

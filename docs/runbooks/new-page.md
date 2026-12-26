@@ -184,7 +184,7 @@ The coordinator does this, or you when your order says so.
 
 1. **Switch the page on in the pull request of the page, before the review of record.** A page that already landed hidden gets
    one small publication pull request. Set `"published": true` in `entry.json` of a life or `lesson.json` of a history lesson, and put a life into `series.json`.
-   `whats_new.published` is the day the page goes public. If you change `whats_new` or
+   `whats_new.published` is the time the page goes public. If you change `whats_new` or
    any other text now, repeat the checks of the text first. An A1 lesson has no switch.
 2. **Get the review of record** on the pushed head with the `review-loop` skill and `--review-profile ukrainian`. The reviewer
    comes from a model family that has no commit on the branch.

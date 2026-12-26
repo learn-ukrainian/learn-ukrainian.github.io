@@ -153,11 +153,14 @@ def _finish(root: Path, page: str, *, without: str | None = None) -> None:
     _record(root, page, step_timestamps=times, verdicts=VALID_VERDICTS, **VALID_ROLES)
 
 
-def test_correction_owes_only_the_steps_in_force_when_the_page_went_public(tmp_path: Path, route: str) -> None:
+@pytest.mark.parametrize("published", ["2026-12-25T04:00:00Z", "2026-12-26T01:00:00.000+02:00"])
+def test_correction_owes_only_the_steps_in_force_when_the_page_went_public(
+    tmp_path: Path, route: str, published: str
+) -> None:
     """Steps approved after publication can block every later correction of a public page."""
     page = f"{route}/story"
-    _base(tmp_path, page, published="2026-12-25T04:00:00Z")
-    _page(tmp_path, page, title="Corrected story", published="2026-12-25T04:00:00Z")
+    _base(tmp_path, page, published=published)
+    _page(tmp_path, page, title="Corrected story", published=published)
     faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
     assert faults == [f"{page}: public page has no teacher-read record in plans/teacher-reads/{page}.json"]
     _record(tmp_path, page)
@@ -180,9 +183,15 @@ def test_page_published_under_the_workflow_cannot_claim_the_exemption(
         step["id"] for step in _steps(page)
     }
     # With every step done, the old date alone would still free the page from its source record and its next correction.
+    # The site accepts offsets and fractions of a second too.
+    for old in ("2026-12-25T04:00:00Z", "2026-12-25T04:00:00.000Z", "2026-12-26T01:00:00+02:00", "soon"):
+        _page(tmp_path, page, title="Corrected story", published=old)
+        _finish(tmp_path, page)
+        faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
+        assert len(faults) == 1 and "'whats_new.published'" in faults[0], old
+    _page(tmp_path, page, title="Corrected story", published="2026-12-25T23:00:00.000-02:00")
     _finish(tmp_path, page)
-    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
-    assert len(faults) == 1 and "'whats_new.published' (2026-12-25) is older" in faults[0]
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
 
 
 def test_new_page_is_refused_without_any_one_approved_step(tmp_path: Path, route: str) -> None:
@@ -227,9 +236,15 @@ def test_reading_without_a_repair_cannot_come_before_the_source_check(tmp_path: 
     record = tr.record_path(page, tmp_path)
     data = json.loads(record.read_text())
     data["step_timestamps"]["source_check"] = data["step_timestamps"]["teacher_repairs"]
+    # The fingerprint of an older draft is no proof that a reading came before the change.
+    data["before_fingerprint"] = "0" * 64
     record.write_text(json.dumps(data))
     faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
     assert len(faults) == 1 and "step 'teacher_read'" in faults[0]
+    data["response"] = _answer(tmp_path, page, fingerprint="0" * 64) + "\n" + data["response"]
+    data["response_sha256"] = tr.sha256_bytes(data["response"].encode())
+    record.write_text(json.dumps(data))
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
 
 
 def test_malformed_need_is_reported_by_the_full_check(tmp_path: Path, route: str) -> None:
