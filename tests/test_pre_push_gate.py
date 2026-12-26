@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import errno
 import fcntl
+import hashlib
 import importlib.metadata
 import importlib.util
 import json
@@ -1291,6 +1292,210 @@ def test_deployed_outputs_the_installed_deployer_verifies_are_not_validation_ove
     # The receipt binds the deployer that proved the files, and the installed release.
     assert plan is not None and plan.tools["agent_deploy"] == _identity(repo)
     assert plan.tools["lu_machinery"] == importlib.metadata.version("lu-machinery")
+
+
+@pytest.fixture
+def release_pair(repo: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path, Path]:
+    """Two tiny virtualenvs provide isolated deployer CLIs with different complete plans."""
+    shelf = repo.parent / ".releases/product"
+    attempts = repo.parent / "release-checks"
+    base = Path(sys.executable).resolve()
+    former, current = (shelf / name for name in ("former", "current"))
+    for release in (former, current):
+        executable = release / "bin/python"
+        executable.parent.mkdir(parents=True)
+        executable.symlink_to(base)
+        _write(release, "pyvenv.cfg", f"home = {base.parent}\ninclude-system-site-packages = false\n")
+        package = f"lib/python{sys.version_info.major}.{sys.version_info.minor}/site-packages/lu_machinery/agent_deploy"
+        _write(
+            release,
+            f"{package}/__main__.py",
+            textwrap.dedent(f"""\
+            import hashlib
+            import json
+            import subprocess
+            import sys
+            from pathlib import Path
+
+            name = Path(sys.prefix).resolve().name
+            with Path({str(attempts)!r}).open("a") as log:
+                print(name, file=log)
+            root = Path.cwd()
+            head = subprocess.check_output([{GIT!r}, "rev-parse", "HEAD"], cwd=root, text=True, timeout=30).strip()
+            assert sys.flags.isolated
+            assert sys.argv[1:] == [
+                "--project-root", str(root), "--check", "--print-manifest", "--inputs-commit", head,
+            ]
+            files = [".agents/hooks/one.py", ".agents/hooks/two.py"]
+            if any((root / path).read_bytes() != name.encode() for path in files):
+                sys.exit("deployment drift: output drift: .agents/hooks/one.py")
+            print(json.dumps({{
+                "files": dict.fromkeys(files, {{}}),
+                "release": hashlib.sha256(name.encode()).hexdigest(),
+                "configuration": hashlib.sha256(head.encode()).hexdigest(),
+            }}))
+            """),
+        )
+    active = repo.parent / "bound-product-venv"
+    active.symlink_to(current, target_is_directory=True)
+    monkeypatch.setattr(sys, "executable", str(active / "bin/python"))
+    return former, current, attempts
+
+
+def _write_release_outputs(repo: Path, release: str) -> None:
+    for name in ("one", "two"):
+        _write(repo, f".agents/hooks/{name}.py", release)
+
+
+def test_push_plan_uses_whole_former_release_and_binds_its_manifest(
+    repo: Path, release_pair: tuple[Path, Path, Path]
+) -> None:
+    """A switched interpreter must accept the checkout proved by its former release."""
+    former, current, attempts = release_pair
+    _write_release_outputs(repo, former.name)
+    head = _git(repo, "rev-parse", "HEAD").stdout.strip()
+
+    plan = gate.build_plan(_update(repo, ZERO_SHA), repo, *_hook_inputs(repo))
+
+    assert plan is not None
+    assert plan.tools["agent_deploy"] == ":".join(
+        hashlib.sha256(value.encode()).hexdigest() for value in (former.name, head)
+    )
+    assert attempts.read_text().splitlines() == [current.name, former.name]
+
+
+def test_current_release_success_runs_only_one_deployment_check(
+    repo: Path, release_pair: tuple[Path, Path, Path]
+) -> None:
+    _, current, attempts = release_pair
+    _write_release_outputs(repo, current.name)
+
+    assert gate.reject_untracked_inputs(repo)
+    assert attempts.read_text().splitlines() == [current.name]
+
+
+def test_current_release_invalid_input_does_not_trigger_fallback(
+    repo: Path, release_pair: tuple[Path, Path, Path]
+) -> None:
+    former, current, attempts = release_pair
+    _write_release_outputs(repo, former.name)
+    entry = next(current.glob("lib/*/site-packages/lu_machinery/agent_deploy/__main__.py"))
+    entry.write_text(
+        entry.read_text().replace(
+            'sys.exit("deployment drift: output drift: .agents/hooks/one.py")',
+            'print("invalid deployment: unsafe input", file=sys.stderr)\n    sys.exit(2)',
+        )
+    )
+
+    with pytest.raises(gate.GateOutcome) as raised:
+        gate.reject_untracked_inputs(repo)
+
+    assert raised.value.reason == "untracked_inputs"
+    assert attempts.read_text().splitlines() == [current.name]
+
+
+def test_fallback_checks_at_most_the_three_newest_former_releases(
+    repo: Path, release_pair: tuple[Path, Path, Path]
+) -> None:
+    former, current, attempts = release_pair
+    _write_release_outputs(repo, former.name)
+    # The only matching release falls outside the search window.
+    for timestamp, name in enumerate((former.name, "middle", "newest", "newer"), start=1):
+        release = former.with_name(name)
+        if release != former:
+            shutil.copytree(former, release, symlinks=True)
+        os.utime(release, ns=(timestamp, timestamp))
+
+    with pytest.raises(gate.GateOutcome) as raised:
+        gate.reject_untracked_inputs(repo)
+
+    assert raised.value.reason == "untracked_inputs"
+    assert attempts.read_text().splitlines() == [current.name, "newer", "newest", "middle"]
+
+
+@pytest.mark.parametrize("defect", ["edited", "unknown", "mixed"])
+def test_former_release_cannot_prove_changed_unowned_or_mixed_outputs(
+    repo: Path, release_pair: tuple[Path, Path, Path], defect: str
+) -> None:
+    former, current, attempts = release_pair
+    _write_release_outputs(repo, former.name)
+    if defect == "unknown":
+        _write(repo, ".agents/unknown.py", former.name)
+    else:
+        _write(repo, ".agents/hooks/two.py", current.name if defect == "mixed" else "edited")
+
+    with pytest.raises(gate.GateOutcome) as raised:
+        gate.reject_untracked_inputs(repo)
+
+    assert raised.value.reason == "untracked_inputs"
+    assert attempts.read_text().splitlines() == [current.name, former.name]
+    if defect == "unknown":
+        assert ".agents/unknown.py" in raised.value.detail
+    else:
+        assert former.name in raised.value.detail
+
+
+@pytest.mark.parametrize("escape", ["release", "bin", "executable"])
+def test_former_deployment_check_cannot_launch_outside_bound_release_shelf(
+    repo: Path, release_pair: tuple[Path, Path, Path], monkeypatch: pytest.MonkeyPatch, escape: str
+) -> None:
+    former, current, attempts = release_pair
+    _write_release_outputs(repo, former.name)
+    outside = repo / former.name
+    former.rename(outside)
+    outside_python = outside / "bin/python"
+    outside_python.unlink()
+    _write(outside, "bin/python", f"#!/bin/sh\necho outside >> {shlex.quote(str(attempts))}\n")
+    outside_python.chmod(0o755)
+    monkeypatch.setenv("LU_PYTHON", str(outside_python))
+    if escape == "release":
+        former.symlink_to(outside, target_is_directory=True)
+    else:
+        former.mkdir()
+        shutil.copyfile(outside / "pyvenv.cfg", former / "pyvenv.cfg")
+        if escape == "bin":
+            (former / "bin").symlink_to(outside / "bin", target_is_directory=True)
+        else:
+            (former / "bin").mkdir()
+            (former / "bin/python").symlink_to(outside_python)
+
+    with pytest.raises(gate.GateOutcome) as raised:
+        gate.reject_untracked_inputs(repo)
+
+    assert raised.value.reason == "untracked_inputs"
+    assert attempts.read_text().splitlines() == [current.name]
+
+
+@pytest.mark.parametrize("failure", ["absent", "unreadable", "cannot_run"])
+def test_deployment_fallback_refusal_reports_attempted_releases(
+    repo: Path, release_pair: tuple[Path, Path, Path], monkeypatch: pytest.MonkeyPatch, failure: str
+) -> None:
+    former, current, attempts = release_pair
+    _write_release_outputs(repo, former.name)
+    if failure == "absent":
+        former.rename(repo.parent / "removed-release")
+    elif failure == "unreadable":
+        original_iterdir = Path.iterdir
+
+        def iterdir(path: Path):
+            if path == former.parent:
+                raise PermissionError
+            return original_iterdir(path)
+
+        monkeypatch.setattr(Path, "iterdir", iterdir)
+    else:
+        executable = former / "bin/python"
+        executable.unlink()
+        _write(former, "bin/python", "#!/nonexistent/release-python\n")
+        executable.chmod(0o755)
+
+    with pytest.raises(gate.GateOutcome) as raised:
+        gate.reject_untracked_inputs(repo)
+
+    assert raised.value.reason == "untracked_inputs"
+    assert attempts.read_text().splitlines() == [current.name]
+    checked = {"absent": "none", "unreadable": "none (unavailable)", "cannot_run": repr(former.name)}[failure]
+    assert f"former releases checked: {checked}" in raised.value.detail
 
 
 def test_an_edited_deployed_output_is_refused(repo: Path) -> None:

@@ -2923,10 +2923,7 @@ def test_component_prop_gate_rejects_authorial_intent_component_prop_names() -> 
 
 
 def test_component_prop_gate_skips_jsx_only_children_prop() -> None:
-    """`mark-the-words` and `highlight-morphemes` require `children` in the
-    React component, but authoring YAML doesn't have a top-level `children:`
-    field — the JSX is rendered from inner content. The gate must skip
-    `children` rather than reporting it as missing."""
+    """HighlightMorphemes receives JSX children without an authoring field."""
     activities = [
         {
             "id": "act-1",
@@ -2942,6 +2939,18 @@ def test_component_prop_gate_skips_jsx_only_children_prop() -> None:
     ]
     report = linear_pipeline._component_prop_gate(activities)
     assert report["passed"], f"Expected JSX-only `children` to be skipped: {report['errors']}"
+
+
+def test_component_prop_gate_rejects_missing_word_answers_but_accepts_parser_aliases() -> None:
+    """Stored lessons must not fail validation for using a supported answer key."""
+    exercise = {"id": "mark", "type": "mark-the-words", "text": "One two"}
+    for field in ("answers", "target_words", "targets", "correct_words"):
+        result = linear_pipeline._component_prop_gate([{**exercise, field: ["One"]}])
+        assert result["passed"], (field, result["errors"])
+
+    missing = linear_pipeline._component_prop_gate([exercise])
+    assert not missing["passed"]
+    assert any("answers" in error for error in missing["errors"])
 
 
 def test_component_prop_gate_still_reports_genuinely_missing_props() -> None:

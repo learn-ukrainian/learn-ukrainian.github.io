@@ -57,6 +57,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from lu_machinery.lib.readonly_sqlite import SQLiteConnection, open_readonly
+from lu_machinery.storage.topology import StoreRefusal, resolve_store, unavailable_store_path
 
 from scripts.atlas.atlas_db import ENRICHMENT_SECTIONS, unstressed
 from scripts.lexicon.enrich_manifest import (
@@ -67,8 +68,6 @@ from scripts.lexicon.enrich_manifest import (
 from scripts.wiki.sum20_official import live_article_predicate_for
 
 DEFAULT_ATLAS_DB = PROJECT_ROOT / "data" / "atlas.db"
-DEFAULT_SOURCES_DB = PROJECT_ROOT / "data" / "sources.db"
-DEFAULT_ULIF_DB = PROJECT_ROOT / "data" / "sources.db"
 DEFAULT_SLOVNYK_CACHE = PROJECT_ROOT / "data" / "lexicon" / "slovnyk_cache"
 
 # SQL-comparable payloads that mean "row exists but carries nothing".
@@ -596,17 +595,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--sources-db",
         type=Path,
-        default=DEFAULT_SOURCES_DB,
-        help=f"Path to sources.db (read-only; default: {DEFAULT_SOURCES_DB}).",
+        default=None,
+        help="Path to sources.db (read-only; default: resolved sources store).",
     )
     parser.add_argument(
         "--ulif-db",
         type=Path,
-        default=DEFAULT_ULIF_DB,
-        help=(
-            "Path to the ULIF dump DB left by the retired crawler (opened mode=ro; "
-            f"default: {DEFAULT_ULIF_DB})."
-        ),
+        default=None,
+        help="Path to the ULIF dump DB left by the retired crawler (opened mode=ro; default: resolved sources store).",
     )
     parser.add_argument(
         "--slovnyk-cache",
@@ -628,13 +624,22 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _resolve_sources_store(explicit: Path | None) -> Path:
+    if explicit is not None:
+        return explicit
+    resolved = resolve_store("sources", PROJECT_ROOT)
+    return unavailable_store_path("sources") if isinstance(resolved, StoreRefusal) else resolved.path
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    sources_db = _resolve_sources_store(args.sources_db)
+    ulif_db = _resolve_sources_store(args.ulif_db)
     try:
         report = build_report(
             atlas_db=args.atlas,
-            sources_db=args.sources_db,
-            ulif_db=args.ulif_db,
+            sources_db=sources_db,
+            ulif_db=ulif_db,
             slovnyk_cache=args.slovnyk_cache,
             include_entries=not args.no_entries,
         )

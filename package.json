@@ -32,7 +32,6 @@
     "sync:landing:dry": ".venv/bin/python scripts/sync_landing_pages.py --dry-run",
     "agents:deploy": "scripts/pre_commit/project_python.sh -I -m lu_machinery.agent_deploy --project-root \"$(pwd -P)\"",
     "claude:deploy": "scripts/pre_commit/project_python.sh -I -m lu_machinery.agent_deploy --project-root \"$(pwd -P)\"",
-    "lint:md": "markdownlint-cli2 \"curriculum/**/*.md\" \"docs/**/*.md\" \"*.md\"",
     "lint:md:fix": "markdownlint-cli2 --fix \"curriculum/**/*.md\" \"docs/**/*.md\" \"*.md\"",
     "lint:mdx": "markdownlint-cli2 \"site/src/content/docs/**/*.mdx\"",
     "lint:yaml": ".venv/bin/yamllint .",
@@ -113,9 +112,6 @@
     "katex": "0.18.2",
     "glob": "^14.0.6",
     "test-exclude": {
-      "minimatch": "^11.0.5"
-    },
-    "@typescript-eslint/typescript-estree": {
       "minimatch": "^11.0.5"
     },
     "eslint": {

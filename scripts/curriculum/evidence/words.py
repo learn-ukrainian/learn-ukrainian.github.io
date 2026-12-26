@@ -413,6 +413,7 @@ def build_words(
             else:
                 forms_source = forms_by_entry[selected_entry_id]
                 pronoun_entry = any("pron" in f["tags"].split(":") for f in forms_source)
+                bound_homonym = entry["key"][1] if isinstance(entry, dict) and entry.get("source") == "ulif" else None
                 forms_list: list[dict[str, Any]] = []
 
                 for f in forms_source:
@@ -448,7 +449,9 @@ def build_words(
                         }
                     else:
                         # One oracle for overrides, checked per-form ULIF and trie fallback.
-                        raw_stress = sources_instance.stress_for_form(form_str, tags_str, lemma=lemma).raw
+                        raw_stress = sources_instance.stress_for_form(
+                            form_str, tags_str, lemma=lemma, homonym=bound_homonym
+                        ).raw
                         status = raw_stress.get("status")
                         matches = raw_stress.get("matches", [])
 

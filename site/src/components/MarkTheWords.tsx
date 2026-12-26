@@ -5,37 +5,41 @@ import { stripStress } from './graphemes';
 import { AnswerSound, type ItemSound } from './SayWord';
 import { ukrainianLang } from './utils';
 
-export interface MarkTheWordsActivityProps {
-  /**
-   * @schemaDescription Recording heard after the answer.
-   * @ukrainianText false
-   */
-  sound?: ItemSound;
+interface MarkTheWordsProps {
   /**
    * @schemaDescription Text passage shown to the learner.
    * @ukrainianText true
    */
   text: string;
   /**
-   * @schemaDescription Correct Words value consumed by this component.
+   * @schemaDescription Words to select in the passage.
    * @ukrainianText true
    */
-  correctWords: string[];
+  answers: string[];
   /**
    * @schemaDescription Instruction shown to the learner above the activity.
    * @ukrainianText true
    */
   instruction?: string;
   /**
-   * @schemaDescription What the learner marks, named in the feedback (words by default).
-   * @ukrainianText false
-   */
-  unit?: 'words' | 'letters';
-  /**
    * @schemaDescription UI language flag for Ukrainian labels and feedback.
    * @ukrainianText false
    */
   isUkrainian?: boolean;
+}
+
+export interface MarkTheWordsActivityProps extends Omit<MarkTheWordsProps, 'answers'> {
+  correctWords: string[];
+  /**
+   * @schemaDescription Recording heard after the answer.
+   * @ukrainianText false
+   */
+  sound?: ItemSound;
+  /**
+   * @schemaDescription What the learner marks, named in the feedback (words by default).
+   * @ukrainianText false
+   */
+  unit?: 'words' | 'letters';
   /** Called once when the learner checks the marked words. */
   onComplete?: (correct: boolean) => void;
   /** Lets a host lock the activity after it has recorded the result. */
@@ -58,7 +62,7 @@ export function MarkTheWordsActivity({
 
   // Split text into words while preserving punctuation and spaces. Word characters include the
   // Ukrainian apostrophes and the stress mark, so `приві́т` and `мʼята` stay one word.
-  const tokens = text.match(/[\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]+|[^\s\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]+|\s+/gi) || [];
+  const tokens = text.match(/[\u0301\wа-яіїєґА-ЯІЇЄҐ'’ʼ-]+|[^\s\u0301\wа-яіїєґА-ЯІЇЄҐ'’ʼ-]+|\s+/gi) || [];
 
   // Normalize for comparison
   const normalizedCorrect = correctWords.map((w) => stripStress(w).toLowerCase().trim());
@@ -67,7 +71,7 @@ export function MarkTheWordsActivity({
     if (disabled || submitted) return;
 
     const token = tokens[idx];
-    const cleanWord = token.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]/gi, '');
+    const cleanWord = token.replace(/[^\u0301\wа-яіїєґА-ЯІЇЄҐ'’ʼ-]/gi, '');
     if (!cleanWord) return;
 
     const newMarked = new Set(markedIndices);
@@ -96,12 +100,12 @@ export function MarkTheWordsActivity({
   };
 
   const isWordCorrect = (word: string) => {
-    const cleanWord = word.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]/gi, '').toLowerCase();
+    const cleanWord = word.replace(/[^\u0301\wа-яіїєґА-ЯІЇЄҐ'’ʼ-]/gi, '').toLowerCase();
     return normalizedCorrect.includes(stripStress(cleanWord));
   };
 
   const getWordClass = (token: string, idx: number) => {
-    const cleanWord = token.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]/gi, '');
+    const cleanWord = token.replace(/[^\u0301\wа-яіїєґА-ЯІЇЄҐ'’ʼ-]/gi, '');
     if (!cleanWord) return '';
 
     const isMarked = markedIndices.has(idx);
@@ -125,7 +129,7 @@ export function MarkTheWordsActivity({
 
   // Total instances of correct words available in the text
   const totalCorrectInstances = tokens.filter((t) => {
-    const clean = t.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]/gi, '');
+    const clean = t.replace(/[^\u0301\wа-яіїєґА-ЯІЇЄҐ'’ʼ-]/gi, '');
     return clean && isWordCorrect(t);
   }).length;
 
@@ -153,7 +157,7 @@ export function MarkTheWordsActivity({
       )}
       <p className={styles.markWordsText} lang={ukrainianLang(text)}>
         {tokens.map((token, idx) => {
-          const cleanWord = token.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]/gi, '');
+          const cleanWord = token.replace(/[^\u0301\wа-яіїєґА-ЯІЇЄҐ'’ʼ-]/gi, '');
 
           // Non-word tokens (punctuation, spaces)
           if (!cleanWord) {
@@ -233,20 +237,11 @@ export function MarkTheWordsActivity({
   );
 }
 
-interface MarkTheWordsProps {
-  /**
-   * @schemaDescription Nested MDX content rendered inside the component.
-   * @ukrainianText false
-   */
-  children: React.ReactNode;
-  /**
-   * @schemaDescription UI language flag for Ukrainian labels and feedback.
-   * @ukrainianText false
-   */
-  isUkrainian?: boolean;
-}
+// Keep pre-regeneration MDX readable until its nested children have been replaced.
+type LegacyProps = { children: React.ReactNode; isUkrainian?: boolean };
 
-export default function MarkTheWords({ children, isUkrainian }: MarkTheWordsProps) {
+export default function MarkTheWords(props: MarkTheWordsProps | LegacyProps) {
+  const { isUkrainian } = props;
   const headerLabel = isUkrainian ? 'Відмітьте слова' : 'Mark the Words';
 
   return (
@@ -257,12 +252,14 @@ export default function MarkTheWords({ children, isUkrainian }: MarkTheWordsProp
         <ActivityHelp activityType="mark-the-words" isUkrainian={isUkrainian} />
       </div>
       <div className={styles.activityContent}>
-        {React.Children.map(children, (child) => {
-          if (React.isValidElement(child)) {
-            return React.cloneElement(child as React.ReactElement<any>, { isUkrainian });
-          }
-          return child;
-        })}
+        {'answers' in props ? (
+          <MarkTheWordsActivity
+            text={props.text}
+            instruction={props.instruction}
+            correctWords={props.answers}
+            isUkrainian={isUkrainian}
+          />
+        ) : props.children}
       </div>
     </div>
   );

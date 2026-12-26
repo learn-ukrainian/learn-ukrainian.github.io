@@ -45,6 +45,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
+from lu_machinery.storage.topology import StoreRefusal, resolve_store, unavailable_store_path
 
 from scripts.lexicon.vesum_form_key import (
     VESUM_FORM_SHARD_COUNT,
@@ -53,7 +54,6 @@ from scripts.lexicon.vesum_form_key import (
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "vesum.db"
 DEFAULT_OUT_DIR = PROJECT_ROOT / "site" / "public" / "lexicon" / "vesum-forms"
 DEFAULT_MANIFEST_OUT = DEFAULT_OUT_DIR / "_manifest.json"
 
@@ -105,14 +105,21 @@ def _percentile(values: list[int], pct: float) -> int:
     return ordered[index]
 
 
+def _resolve_vesum_db(explicit: Path | None) -> Path:
+    if explicit is not None:
+        return explicit
+    resolved = resolve_store("vesum", PROJECT_ROOT)
+    return unavailable_store_path("vesum") if isinstance(resolved, StoreRefusal) else resolved.path
+
+
 def generate(
-    db_path: Path = DEFAULT_DB_PATH,
+    db_path: Path | None = None,
     out_dir: Path = DEFAULT_OUT_DIR,
     manifest_out: Path = DEFAULT_MANIFEST_OUT,
     shard_count: int = VESUM_FORM_SHARD_COUNT,
     enforce_budget: bool = True,
 ) -> dict:
-    by_key = _read_forms(db_path)
+    by_key = _read_forms(_resolve_vesum_db(db_path))
     shards = _shard_payloads(by_key, shard_count)
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -161,7 +168,7 @@ def generate(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--db-path", type=Path, default=DEFAULT_DB_PATH)
+    parser.add_argument("--db-path", type=Path, default=None, help="VESUM SQLite path (default: resolved vesum store)")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     parser.add_argument("--manifest-out", type=Path, default=None)
     parser.add_argument("--shard-count", type=int, default=VESUM_FORM_SHARD_COUNT)
@@ -173,9 +180,19 @@ def main() -> None:
     args = parser.parse_args()
     manifest_out = args.manifest_out or (args.out_dir / "_manifest.json")
 
+    if args.db_path is not None:
+        db_path = args.db_path
+    else:
+        resolved = resolve_store("vesum", PROJECT_ROOT)
+        if isinstance(resolved, StoreRefusal):
+            parser.error(f"vesum database unavailable ({resolved.reason})")
+        db_path = resolved.path
+    if not db_path.exists():
+        parser.error(f"VESUM database not found at {db_path}")
+
     try:
         manifest = generate(
-            db_path=args.db_path,
+            db_path=db_path,
             out_dir=args.out_dir,
             manifest_out=manifest_out,
             shard_count=args.shard_count,

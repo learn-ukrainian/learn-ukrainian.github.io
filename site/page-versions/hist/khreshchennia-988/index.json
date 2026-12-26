@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/khreshchennia-988",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "47a774dc6c9d6cb7275caabbc138a7bb57ee77eff0a667605af67a67221da6d3"
+  },
+  "kept": []
+}

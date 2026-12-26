@@ -37,7 +37,12 @@ def test_ci_checks_job_enforces_admission_with_read_only_evidence_permissions():
     assert "github.event.merge_group.base_sha" in step["env"]["BASE_SHA"]
     assert step["env"]["GH_TOKEN"] == "${{ github.token }}"
     assert not step.get("continue-on-error") and not step.get("if")
-    assert checks["permissions"] == {"contents": "read", "actions": "read", "issues": "read"}
+    assert checks["permissions"] == {
+        "contents": "read",
+        "actions": "read",
+        "issues": "read",
+        "pull-requests": "read",
+    }
 
 
 def test_selection_listed_unlisted_schedule_and_expired(monkeypatch):

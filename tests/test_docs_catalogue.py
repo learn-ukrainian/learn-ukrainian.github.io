@@ -671,8 +671,11 @@ def test_only_the_gated_reader_reads_blob_bodies():
                and getattr(call.func, 'id', None) == '_index_blobs']
     # read_heads gates document bodies with body_readable; store_literals reads scripts/ only and
     # withholds control-character and inventory-excluded paths before requesting any blob;
-    # store_registry_errors applies that same gate to the registry's writer files and the backup allowlist.
-    assert sorted(callers) == ['read_heads', 'store_literals', 'store_registry_errors']
+    # store_registry_errors applies that same gate to the registry's writer files and the backup allowlist;
+    # workflow_table_errors reads one fixed settings file, then the fixed workflow files and the documents
+    # that file names, and refuses a control-character or inventory-excluded document.
+    assert sorted(callers) == ['read_heads', 'store_literals', 'store_registry_errors',
+                               'workflow_table_errors', 'workflow_table_errors']
     # Git commands that print blob contents appear only in the gated reader and in
     # owner_keys, which reads the two fixed owner registries, never a catalogued path.
     readers = [fn.name for fn in ast.walk(tree) if isinstance(fn, ast.FunctionDef)

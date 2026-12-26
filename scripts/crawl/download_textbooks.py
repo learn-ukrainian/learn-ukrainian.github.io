@@ -35,6 +35,7 @@ except ModuleNotFoundError:
 # isort: split
 from lu_machinery.storage.topology import resolve_bulk_root
 
+from scripts.lib.request_identity import build_user_agent
 from scripts.wiki.textbook_subjects import (
     AUTHOR_UK_BY_TRANSLIT,
     normalize_subject_slug,
@@ -50,10 +51,7 @@ DOWNLOAD_CHUNK_SIZE = 1024 * 1024
 CRAWL_DELAY = 2.0
 
 # Local command-line acquisition policy; intentionally no shared network layer.
-USER_AGENT = (
-    "LearnUkrainianBot/1.0 "
-    "(+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
-)
+USER_AGENT = build_user_agent("LearnUkrainianBot")
 _access_stopped = False
 _robots_delays: dict[str, float] = {}
 _robots_states: dict[str, dict | None] = {}

@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import directStyles from './Direct.module.css';
@@ -76,6 +76,11 @@ export default function Classify({
   const [placed, setPlaced] = useState<Record<string, string>>({});
   // Track feedback flash per item: item -> 'correct' | 'incorrect'
   const [feedback, setFeedback] = useState<Record<string, string>>({});
+  const feedbackTimers = useRef(new Set<ReturnType<typeof setTimeout>>());
+  useEffect(() => {
+    const timers = feedbackTimers.current;
+    return () => timers.forEach((timer) => clearTimeout(timer));
+  }, []);
   // Selected item (for tap-to-place on mobile)
   const [selected, setSelected] = useState<string | null>(null);
 
@@ -100,13 +105,15 @@ export default function Classify({
       } else {
         setFeedback((prev) => ({ ...prev, [item]: 'incorrect' }));
         // Clear incorrect feedback after animation
-        setTimeout(() => {
+        const timer = setTimeout(() => {
+          feedbackTimers.current.delete(timer);
           setFeedback((prev) => {
             const next = { ...prev };
             delete next[item];
             return next;
           });
         }, 600);
+        feedbackTimers.current.add(timer);
       }
       setSelected(null);
     },

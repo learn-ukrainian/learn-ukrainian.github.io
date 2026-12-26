@@ -62,22 +62,26 @@ export const recordings = {
   'yak-vas-zvaty': ohoiko('Як вас зва́ти?', 'What is your name?', 'ph-essential/'),
   'mene-zvaty': ohoiko('Мене́ зва́ти …', 'My name is …', 'ph-essential/'),
   'duzhe-pryiemno': ohoiko('Ду́же приє́мно!', 'Nice to meet you!', 'ph-essential/'),
-  kit: halia('кіт', 'cat', 'кіт.ogg'),
-  dim: halia('дім', 'house', 'дім.ogg'),
-  dym: halia('дим', 'smoke', 'дим.ogg'),
-  sik: halia('сік', 'juice', 'сік.ogg'),
-  syr: halia('сир', 'cheese', 'сир.ogg'),
+  // The greeting and her name are one take, the opening of her podcast episode 1-03; the question is the phrase above.
+  'anna-hello': ohoiko('До́брий день! Мене́ зва́ти А́нна. Як вас зва́ти?', 'Hello! My name is Anna. What is your name?', 'episode3/'),
+  // One speaker for the pair, with the clearest і and и found: plan.md, “Sound”.
+  kit: ohoiko('кіт', 'cat', 'animals-in-ukrainian-with-audio/'),
+  kyt: ohoiko('кит', 'whale', 'animals-in-ukrainian-with-audio/'),
+  sik: ohoiko('сік', 'juice', 'ph-food/'),
+  syr: ohoiko('сир', 'cheese', 'ph-food/'),
   sup: halia('суп', 'soup', 'суп.ogg'),
   kava: halia('ка́ва', 'coffee', 'кава.ogg'),
   moloko: halia('молоко́', 'milk', 'молоко.ogg'),
-  metro: ohoiko('метро́', 'the underground', 'ph-places/'),
+  metro: ohoiko('метро́', 'metro', 'ph-places/'),
+  supermarket: ohoiko('суперма́ркет', 'supermarket', 'ph-places/'),
+  tema: halia('те́ма', 'topic', 'тема.ogg'),
   teatr: halia('теа́тр', 'theatre', 'театр.ogg'),
   abetka: halia('абе́тка', 'alphabet', 'абетка.ogg'),
   sklad: halia('склад', 'syllable', 'склад.ogg'),
   gudzyk: halia('ґу́дзик', 'button', 'ґудзик.ogg'),
   yevro: ohoiko('є́вро', 'euro', 'ph-numbers/'),
   zhurnal: halia('журна́л', 'magazine', 'журнал.ogg'),
-  zoopark: halia('зоопа́рк', 'zoo', 'зоопарк.ogg'),
+  zebra: ohoiko('зе́бра', 'zebra', 'animals-in-ukrainian-with-audio/'),
   lymon: halia('лимо́н', 'lemon', 'лимон.ogg'),
   menyu: halia('меню́', 'menu', 'меню.ogg'),
   tsentr: halia('центр', 'centre', 'центр.ogg'),
@@ -89,15 +93,15 @@ export const recordings = {
   olena: zhenia('Оле́на', 'Olena', 'Олена.ogg'),
   iryna: zhenia('Іри́на', 'Iryna', 'Ірина.ogg'),
   oksana: zhenia('Окса́на', 'Oksana', 'Оксана.ogg'),
-  kyiv: zhenia('Ки́їв', 'Kyiv', 'Київ.ogg'),
+  kyiv: tohaomg('Ки́їв', 'Kyiv', 'Київ.wav'),
   'you-dobryi-den': svitlana('До́брий день!', 'Hello! (your line)', 'добрий_день.ogg'),
   'you-duzhe-pryiemno': svitlana('Ду́же приє́мно!', 'Nice to meet you! (your line)', 'дуже_приємно.ogg'),
-  'vowel-a': halia('а', 'the vowel highlighted in Andrii', 'а.ogg'),
-  'vowel-u': halia('у', 'the vowel highlighted in Ukraine', 'у.ogg'),
-  'vowel-i': halia('і', 'the vowel highlighted in Ivan', 'і.ogg'),
-  'vowel-o': tohaomg('о', 'the vowel highlighted in Olha', 'О.wav'),
-  'vowel-e': andriana('е', 'the vowel highlighted in Olena', 'е.wav'),
-  'vowel-y': andriana('и', 'the vowel highlighted in Iryna', 'и.wav'),
+  'vowel-a': halia('а', 'the vowel А', 'а.ogg'),
+  'vowel-u': halia('у', 'the vowel У', 'у.ogg'),
+  'vowel-i': halia('і', 'the vowel І', 'і.ogg'),
+  'vowel-o': tohaomg('о', 'the vowel О', 'О.wav'),
+  'vowel-e': tohaomg('е', 'the vowel Е', 'Е.wav'),
+  'vowel-y': andriana('и', 'the vowel И', 'и.wav'),
 } satisfies Record<string, Recording>;
 export type Key = keyof typeof recordings;
 
@@ -127,7 +131,7 @@ const alphabetRows: [upper: string, lower: string, word: Key, video: string][] =
   ['А', 'а', 'apteka', 'hvB3VpcR3ZE'], ['Б', 'б', 'bank', 'V1hxBE_JbGg'], ['В', 'в', 'voda', 'aFcvYfvQ2X4'],
   ['Г', 'г', 'hotel', 'gVnclpSI0DU'], ['Ґ', 'ґ', 'gudzyk', 'gNjHqjTW9WQ'], ['Д', 'д', 'de', 'g4Bh-lqzd48'],
   ['Е', 'е', 'ekzamen', 'KFlsroBW0dk'], ['Є', 'є', 'yevro', 'O0bwRyyBQSc'], ['Ж', 'ж', 'zhurnal', 'dIrGVcqPwqM'],
-  ['З', 'з', 'zoopark', 'BhASNxitC1A'], ['И', 'и', 'syn', 'W-1rCu0indE'], ['І', 'і', 'ivan', 'Z9TH0H4ShGo'],
+  ['З', 'з', 'zebra', 'BhASNxitC1A'], ['И', 'и', 'syn', 'W-1rCu0indE'], ['І', 'і', 'ivan', 'Z9TH0H4ShGo'],
   ['Ї', 'ї', 'kyiv', 'UcjdjQXhAY8'], ['Й', 'й', 'muzei', 'aq0cjB90s3w'], ['К', 'к', 'kava', 'J7sGEI4-xJo'],
   ['Л', 'л', 'lymon', 'v6-3Xg52Buk'], ['М', 'м', 'mama', 'Ez95H4ibuJo'], ['Н', 'н', 'ni', 'vNUfiKHPYaU'],
   ['О', 'о', 'olha', 'gJFxRIPRZbI'], ['П', 'п', 'pryvit', 'JksSjjxyW5Y'], ['Р', 'р', 'restoran', 'fMGsQ5KPQgg'],
@@ -137,7 +141,7 @@ const alphabetRows: [upper: string, lower: string, word: Key, video: string][] =
   ['Ь', 'ь', 'den', 'cJlal8XKBxo'], ['Ю', 'ю', 'menyu', '9JdIBYCTWGw'], ['Я', 'я', 'ya', 'yhSAf41LX8I'],
 ];
 export const alphabet = alphabetRows.map(([upper, lower, word, video]) => ({
-  upper, lower, video, handwriting: handwritingImage(`${upper} ${lower}`),
+  upper, lower, video, handwriting: handwritingImage(upper === 'Ь' ? lower : `${upper} ${lower}`), // no word begins with ь, so its handwritten form is only small
   key_word: recordings[word].uk, note: recordings[word].en, sound: url(word),
   sound_type: 'АЕЄИІЇОУЮЯ'.includes(upper) ? 'vowel' : upper === 'Ь' ? 'special' : 'consonant',
 }));
@@ -159,7 +163,7 @@ const firstVowel = (key: Key, answer: string, others: string[], n: number) =>
   ask('Which vowel starts this name?', [answer, ...others].map((vowel): Option =>
     [vowel, vowel === answer, vowel === answer ? `${recordings[key].uk} begins with ${answer}.` : `${vowel} isn’t the first vowel here.`]), said(key), hear(key, `name ${n}`));
 const pictured = (key: Key, answer: Parameters<typeof thing>[0], others: Parameters<typeof thing>[0][], n: number) => {
-  const names = { juice: 'sik', cheese: 'syr', soup: 'sup', house: 'dim', smoke: 'dym' } as const;
+  const names = { juice: 'sik', cheese: 'syr', soup: 'sup', cat: 'kit', whale: 'kyt' } as const;
   const all = [answer, ...others];
   return ask('Which picture matches the word?', all.map((name): Option => [name, name === answer, `“${name}” is ${recordings[names[name]].uk}.`]), said(key), {
     ...hear(key, `word ${n}`), option_media: all.map((name) => ({ kind: 'image', src: thing(name), alt: name })),
@@ -180,7 +184,7 @@ const QUESTION = 'Як вас зва́ти? asks the other person’s name.';
 export const exercises = {
   signs: [
     readSign('taxi', 'ТАКСІ', 'taksi', [['a taxi', true, 'ТАКСІ means “taxi”.'], ['a tax office', false, 'This sign is for a ride across town.'], ['a tattoo', false, 'The three letters after ТА complete the word for “taxi”.']]),
-    readSign('metro', 'МЕТРО', 'metro', [['an underground railway', true, 'МЕТРО is the city’s underground railway.'], ['a market', false, 'Here М starts the five-letter word for “metro”.'], ['a parking meter', false, 'The P shape before the final O is the clue to “metro”.']]),
+    readSign('metro', 'МЕТРО', 'metro', [['the metro', true, 'МЕТРО means “metro”.'], ['a market', false, 'Here М starts the five-letter word for “metro”.'], ['a parking meter', false, 'The P shape before the final O is the clue to “metro”.']]),
     readSign('theatre', 'ТЕАТР', 'teatr', [['a theatre', true, 'ТЕАТР means “theatre”.'], ['a tea room', false, 'The first three letters are only part of “theatre”.'], ['a tyre shop', false, 'This is the word for “theatre” you heard earlier.']]),
     readSign('restaurant', 'РЕСТОРАН', 'restoran', [['a restaurant', true, 'РЕСТОРАН means “restaurant”.'], ['a rest room', false, 'This is a place to eat.'], ['a post office', false, 'This is the restaurant sign with the P shape.']]),
     readSign('cafe', 'КАВА', 'kava', [['coffee', true, 'КАВА means “coffee”.'], ['a cave', false, 'This is the word on the café sign.'], ['cake', false, 'The sign names a drink.']]),
@@ -193,7 +197,7 @@ export const exercises = {
   handLetters: ([
     ['т', ['м', 'п'], 'tato', 'A letter with two rounded arches', 'The two arches belong to т.', ['Handwritten м has two sharp peaks.', 'Handwritten п has just one arch.']],
     ['и', ['у', 'н'], 'syn', 'A letter open at the top and rounded below', 'The curve of и rests on the line.', ['The loop of у dips below the line.', 'A bar joins the two sides of н.']],
-    ['п', ['л', 'н'], 'pryvit', 'A letter with one rounded arch', 'The single arch belongs to п.', ['Handwritten л has a pointed top.', 'A bar joins the two sides of н.']],
+    ['п', ['л', 'н'], 'sup', 'A letter with one rounded arch', 'The single arch belongs to п.', ['Handwritten л has a pointed top.', 'A bar joins the two sides of н.']],
     ['д', ['у', 'б'], 'de', 'An oval with a loop below the line', 'The oval and loop belong to д.', ['Handwritten у is open at the top.', 'The tail of б goes upwards.']],
     ['г', ['з', 'ч'], 'hotel', 'A small wave resting on the line', 'The short wave is г.', ['The loop of з goes below the line.', 'Handwritten ч has a straight back.']],
   ] as [string, string[], Key, string, string, string[]][]).map(([answer, distractors, key, alt, why, whyNot]) => ({
@@ -214,14 +218,14 @@ export const exercises = {
   ],
   gaps: [gap('н___', 'і', 'ni'), gap('с___н', 'и', 'syn'), gap('с___м', 'і', 'sim'), gap('тр___', 'и', 'try'), gap('м___', 'и', 'my'), gap('такс___', 'і', 'taksi')],
   pictures: [
-    pictured('syr', 'cheese', ['juice', 'soup'], 1), pictured('dym', 'smoke', ['house'], 2), pictured('sup', 'soup', ['cheese', 'juice'], 3),
-    pictured('dim', 'house', ['smoke'], 4), pictured('sik', 'juice', ['soup', 'cheese'], 5),
+    pictured('syr', 'cheese', ['juice', 'soup'], 1), pictured('kyt', 'whale', ['cat'], 2), pictured('sup', 'soup', ['cheese', 'juice'], 3),
+    pictured('kit', 'cat', ['whale'], 4), pictured('sik', 'juice', ['soup', 'cheese'], 5),
   ],
-  syllables: ([['sik', 1], ['kava', 2], ['moloko', 3], ['apteka', 3], ['ukraina', 4]] as [Key, number][]).map(([key, correct]) => ({
+  syllables: ([['sik', 1], ['kava', 2], ['moloko', 3], ['apteka', 3], ['supermarket', 4]] as [Key, number][]).map(([key, correct]) => ({
     word: recordings[key].uk, translation: recordings[key].en, correct, sound: sound(key),
   })),
   strong: said('mama', 'voda', 'apteka', 'tato', 'restoran', 'moloko'),
-  build: ([['т і к', 'kit'], ['р с и', 'syr'], ['в а к а', 'kava'], ['д о а в', 'voda'], ['о к м о л о', 'moloko']] as [string, Key][])
+  build: ([['т і к', 'kit'], ['р с и', 'syr'], ['в а к а', 'kava'], ['р о м е т', 'metro'], ['т р а е т', 'teatr']] as [string, Key][])
     .map(([scrambled, key]) => ({ scrambled, answer: recordings[key].uk, explanation: recordings[key].en, sound: sound(key) })),
   type: ([['ні', 'ni'], ['тато', 'tato'], ['син', 'syn'], ['кіт', 'kit'], ['кава', 'kava'], ['вона', 'vona']] as [string, Key][])
     .map(([answer, key], index): TypeWordsItem => ({ prompt: `Word ${index + 1}`, answers: [answer], sound: sound(key) })),
@@ -232,13 +236,13 @@ export const exercises = {
     sounds: byText('pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'duzhe-pryiemno'),
   },
   situations: [
-    situation('You greet a close friend at the door.', [['pryvit', true, HI], ['dobryi-den', false, HELLO], ['mene-zvaty', false, NAME]]),
-    situation('It’s noon. You walk into a pharmacy.', [['dobryi-den', true, HELLO], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
+    situation('It’s evening. You greet a close friend at the door.', [['pryvit', true, HI], ['dobryi-den', false, HELLO], ['mene-zvaty', false, NAME]]),
+    situation('It’s noon. You walk into a pharmacy where you don’t know anybody.', [['dobryi-den', true, HELLO], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
     situation(`Someone asks you **${recordings['yak-vas-zvaty'].uk}**`, [['mene-zvaty', true, NAME], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
     situation('Someone has just told you their name.', [['duzhe-pryiemno', true, NICE], ['yak-vas-zvaty', false, QUESTION], ['pryvit', false, HI]]),
   ],
   talk: ([
-    ['Anna', 'dobryi-den'], ['You', 'you-dobryi-den'], ['Anna', 'yak-vas-zvaty'], ['You', 'mene-zvaty'], ['Anna', 'duzhe-pryiemno'], ['You', 'you-duzhe-pryiemno'],
+    ['Anna', 'anna-hello'], ['You', 'you-dobryi-den'], ['You', 'mene-zvaty'], ['Anna', 'duzhe-pryiemno'], ['You', 'you-duzhe-pryiemno'],
   ] as [string, Key][]).map(([speaker, key]) => ({
     speaker, text: recordings[key].uk, translationEn: recordings[key].en.replace(' (your line)', ''), audioUrl: url(key),
   })),
@@ -258,11 +262,11 @@ export const exercises = {
     };
   })(),
   check: [
-    ask('Which word means “house”?', [['дім', true, 'дім has і in the middle.'], ['дим', false, 'дим means “smoke”.'], ['сік', false, 'сік means “juice”.']], said('dim', 'dym', 'sik')),
+    ask('Which word means “cat”?', [['кіт', true, 'кіт has і in the middle.'], ['кит', false, 'кит means “whale”.'], ['сік', false, 'сік means “juice”.']], said('kit', 'kyt', 'sik')),
     ask('Which vowel is missing in **с_р**?', [['и', true, 'сир means “cheese”.'], ['і', false, 'The vowel і appears in сік, “juice”.'], ['у', false, 'The vowel у appears in суп, “soup”.']], said('syr'), hear('syr', 'question 2')),
     ask('Which vowel carries the stress in **вода**?', [['the first', false, 'The first vowel carries the stress in ма́ма. Here it’s the second.'], ['the second', true, 'In вода́ the stress falls on the second vowel.']], said('voda'), hear('voda', 'question 3')),
     ask('Which word is written here?', [['та́то', true, 'The word ends in о.'], ['ма́ма', false, 'The first letter has the two arches of т.'], ['так', false, 'так has only three letters.']], said('tato', 'mama', 'tak'), { image: { src: handwritingImage('тато'), alt: 'Four letters ending in a circle' } }),
-    ask('How would you reply?', [['Мене́ зва́ти …', true, NAME], ['Приві́т!', false, HI], ['Так.', false, 'так means “yes”. The question asks for your name.']], said('mene-zvaty', 'pryvit', 'tak'), hear('yak-vas-zvaty', 'question 5')),
+    ask('How would you reply?', [['Мене́ зва́ти …', true, NAME], ['Приві́т!', false, 'Приві́т! is a casual “hi”. The question asks for your name.'], ['Так.', false, 'так means “yes”. The question asks for your name.']], said('mene-zvaty', 'pryvit', 'tak'), hear('yak-vas-zvaty', 'question 5')),
   ],
 };
 /** The 13 letters of the typing exercise, in the order of a Ukrainian keyboard. */
@@ -270,12 +274,21 @@ export const keyboard = [['у', 'к', 'е', 'н'], ['і', 'в', 'а', 'р', 'о'
 
 export const words = {
   first: cards('tak', 'ni', 'ya', 'tut', 'khto', 'de', 'mama', 'tato', 'voda', 'kava'),
-  more: cards('abetka', 'apteka', 'brat', 'vona', 'den', 'dym', 'dim', 'kit', 'metro', 'my', 'moloko', 'muzei', 'restoran', 'syn', 'syr', 'sik', 'sim', 'sklad', 'sto', 'sup', 'taksi', 'teatr', 'try'),
+  more: cards('abetka', 'apteka', 'brat', 'vona', 'den', 'kyt', 'kit', 'metro', 'my', 'moloko', 'muzei', 'restoran', 'syn', 'syr', 'sik', 'sim', 'sklad', 'sto', 'sup', 'supermarket', 'taksi', 'teatr', 'tema', 'try'),
 };
 
-/** The recordings of some voices, named in English and linked to their source. */
-const credits = (...voices: Voice[]) =>
-  (Object.keys(recordings) as Key[]).filter((key) => voices.includes(recordings[key].voice)).map((key) => `[${recordings[key].en}](${encodeURI(recordings[key].source)})`);
+const listed = new Intl.ListFormat('en-GB', { type: 'conjunction' });
+/** What one speaker reads: each recording by its English name, linked to its own page on Wikimedia Commons. */
+const reads = (voice: Voice) =>
+  listed.format((Object.keys(recordings) as Key[]).filter((key) => recordings[key].voice === voice).map((key) => `[${recordings[key].en}](${encodeURI(recordings[key].source)})`));
+/** Anna Ohoiko’s pages, by the last part of their address. */
+const annaPages: Record<string, string> = {
+  'ph-essential/': 'essential words and phrases', 'ph-places/': 'places', 'ph-numbers/': 'numbers', 'ph-needs/': 'basic needs',
+  'ph-food/': 'food', 'ph-education/': 'education', 'vocabulary-family/': 'family', 'animals-in-ukrainian-with-audio/': 'animals',
+  'ukrainian-national-symbols/': 'national symbols', 'support-ukrainian-military/': 'words of support', 'episode3/': 'introducing yourself',
+};
+const annaReads = listed.format(Object.entries(annaPages).map(([page, name]) =>
+  `[${name}](${anna}${page}) (${(Object.values(recordings) as Recording[]).filter(({ source }) => source === anna + page).map(({ en }) => en.replace(/^I$/, '“I”')).join(', ')})`));
 
 /* ---------- The lesson, in the order of the page ---------- */
 export const lesson: Lesson = {
@@ -309,11 +322,11 @@ export const lesson: Lesson = {
         { p: 'The Ukrainian alphabet, {abetka}, has 33 Cyrillic letters. In the next lessons we’ll get to know them a few at a time.' },
         { heading: 'Seven familiar shapes' },
         { letters: ['А', 'Е', 'І', 'К', 'М', 'О', 'Т'] },
-        { p: 'These seven capitals look familiar from English. The four words below use only those letters, in lowercase.' },
-        { words: cards('mama', 'tato', 'kit', 'tak') },
+        { p: 'These seven capitals look familiar from English. The five words below use only those letters, in lowercase.' },
+        { words: cards('mama', 'tato', 'kit', 'tak', 'tema') },
         { heading: 'A restaurant in Kyiv' },
         { letters: ['В', 'Н', 'Р', 'С', 'У', 'Х'] },
-        { p: 'These six shapes can be misleading. The sign **РЕСТОРАН** seems to start with an English P. It’s a word you’ve already heard — {restoran}, “restaurant”. In {metro} (“metro”, Kyiv’s underground railway), the same shape comes just before the final O. At the café next door, {kava} means “coffee”.' },
+        { p: 'These six shapes can be misleading. The sign **РЕСТОРАН** seems to start with an English P. It’s a word you’ve already heard — {restoran}, “restaurant”. In {metro} (“metro”, a city railway that is often underground), the same shape comes just before the final O. At the café next door, {kava} means “coffee”.' },
         { pictures: [
           { src: sign('restaurant', 'РЕСТОРАН'), alt: 'A restaurant sign reading РЕСТОРАН' },
           { src: metroSign, alt: 'A big green letter М on a post at the entrance of a metro station', caption: 'A metro sign in Kyiv. [Photo: Roland Geider, public domain](https://commons.wikimedia.org/wiki/File:Kiev_metro_-_metro_sign.jpg)' },
@@ -323,16 +336,18 @@ export const lesson: Lesson = {
         { heading: 'Joined handwriting' },
         { p: 'Some letters change shape in joined handwriting. The first four may remind you of the English letters *m*, *u*, *n* and *g*, in that order, and the fifth is a short wave.' },
         { byHand: ['т', 'и', 'п', 'д', 'г'].map((letter) => ({ letter, image: handwritingImage(letter) })) },
+        { p: 'These shapes aren’t only for writing by hand. In books, words in italics use most of them too: *т*, *и*, *п*, *г*. The italic *д* can have its tail at the bottom, as in handwriting, or at the top.' },
         { heading: 'All 33 letters' },
         { p: 'Each card shows one letter in print and by hand, along with a word or name. Blue borders mark the ten vowel letters, and the green one marks **ь**, the soft sign. If you’re curious, Anna Ohoiko teaches each letter in a short video.' },
         { alphabet },
         { heading: 'Exercises' },
         { exercise: { kind: 'quiz', name: 'Signs', instruction: 'Choose what each sign means.', questions: exercises.signs } },
-        { exercise: { kind: 'find', name: 'Capitals and lowercase letters', instruction: 'Tap all three matches in each row, including lowercase.', rows: exercises.find } },
+        { exercise: { kind: 'find', name: 'Capitals and lowercase letters', instruction: 'Tap all three matches in each set, including lowercase.', rows: exercises.find } },
         { exercise: { kind: 'picture-to-letter', name: 'Handwritten letters', title: 'Which letter is it?', instruction: 'Choose the matching letter in print.', items: exercises.handLetters } },
         { exercise: { kind: 'quiz', name: 'Handwritten words', instruction: 'Choose the matching word in print.', questions: exercises.handWords } },
         { heading: 'How six letters are written' },
         { p: 'Printed letters stand apart. In handwriting the pen stays on the paper as long as it can, so corners become curves and most letters end in a stroke that runs into the next one. The letters lean to the right.' },
+        { p: 'In the drawings of two joined letters, the red ring only marks the place where they join. You don’t write it.' },
         { guide: exercises.writeGuide },
         { exercise: { kind: 'handwriting', guided: true, name: 'Handwriting practice', instruction: 'Trace the letters and words, then copy the last word.', lines: exercises.write.letters, copy: exercises.write.copy, sounds: exercises.write.sounds } },
       ],
@@ -343,19 +358,19 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'Ukrainian has ten vowel letters and six vowel sounds. These six names introduce all six.' },
         { words: [pair('andrii', 'А'), pair('olha', 'О́'), pair('ukraina', 'У'), pair('ivan', 'І'), pair('olena', 'е́'), pair('iryna', 'и́')] },
-        { p: 'The first four names begin with the vowel shown in blue. In the last two it’s the middle vowel — **Е** in Olena and **И** in Iryna. Very few Ukrainian words begin with **И**.' },
+        { p: 'The first four names begin with the vowel shown in blue. In the last two it’s the second vowel — **е** in {olena} and **и** in {iryna}. Very few Ukrainian words begin with **И**.' },
         { heading: 'Six vowels on their own and in words' },
         { vowels },
         { p: 'The other four vowel letters, **Є**, **Ї**, **Ю** and **Я**, come later in the course.' },
-        { heading: 'A change of vowel' },
-        { p: 'The words for juice, cheese and soup all start with **С**. Each has a different vowel.' },
+        { heading: 'Different vowels, different words' },
+        { p: '**і** and **и** are two different vowels. One vowel changes the meaning: the word for “cat” has **і**, and the word for “whale” has **и**. In upright print, **і** has a dot and **и** looks like a backwards N.' },
+        { words: [withPicture('kit', 'cat'), withPicture('kyt', 'whale')] },
+        { p: 'The words for juice, cheese and soup show three of the six vowels: **і**, **и** and **у**.' },
         { words: [withPicture('sik', 'juice'), withPicture('syr', 'cheese'), withPicture('sup', 'soup')] },
-        { p: 'In the words for “house” and “smoke”, only the middle letter changes, from **і** to **и**. In print, **і** has a dot and **и** looks like a backwards N.' },
-        { words: [withPicture('dim', 'house'), withPicture('dym', 'smoke')] },
         { heading: 'Stress' },
-        { p: 'A syllable, {sklad} in Ukrainian, is a part of a word with one vowel in it. So {mama} has two syllables and {apteka} has three. One syllable stands out. In Ukrainian, the stress can fall on any syllable.' },
+        { p: 'A syllable, {sklad} in Ukrainian, is a part of a word with one vowel in it. So {mama} has two syllables and {apteka} has three. One syllable stands out: it is stressed. Different words have it in different places, so you learn the stress together with the word.' },
         { words: [{ ...say('mama'), place: 'at the start' }, { ...say('apteka'), place: 'in the middle' }, { ...say('voda'), place: 'at the end' }] },
-        { p: 'As in the greeting, the stroke goes above the stressed vowel (**а́**). It’s common in dictionaries and textbooks, rare on signs and in messages.' },
+        { p: 'As in the greeting, the stress mark goes above the stressed vowel (**а́**). It’s common in dictionaries and textbooks, rare on signs and in messages. Words with one syllable don’t need it.' },
         { p: 'In {moloko} (“milk”), all three vowels are **О**. Only the last one is stressed.' },
         { heading: 'Exercises' },
         { exercise: { kind: 'watch', name: 'Six vowels with Anna', instruction: 'Repeat each vowel after Anna.', items: exercises.watchVowels } },
@@ -376,12 +391,13 @@ export const lesson: Lesson = {
         { p: '{pryvit} is an informal “hi” for friends, family and children. {dobryi-den} is a polite daytime greeting. It works just as well with a stranger as with the pharmacist you see every week.' },
         { list: cards('pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'duzhe-pryiemno') },
         { p: 'Your name goes straight after {mene-zvaty}' },
-        { p: '{yak-vas-zvaty} is a polite way to ask someone’s name. Once you’ve exchanged names, either of you can say {duzhe-pryiemno}' },
+        { p: '{yak-vas-zvaty} is a polite way to ask someone’s name, as polite as the greeting {dobryi-den} In this question **вас** means “you”, said politely to one person, or to several people. It isn’t the only Ukrainian word for “you”: other sentences need another form, and with one friend or child you usually use another word. You’ll meet those later in the course.' },
+        { p: 'When someone has told you their name, you can say {duzhe-pryiemno}' },
         { heading: 'Exercises' },
-        { exercise: { kind: 'match', name: 'Five phrases', instruction: 'Tap each phrase, then its meaning.', ...exercises.phrases } },
+        { exercise: { kind: 'match', name: 'Five phrases', instruction: 'Tap each phrase to hear it, then tap its meaning.', ...exercises.phrases } },
         { exercise: { kind: 'quiz', name: 'What do you say?', instruction: 'Choose what you’d say in each situation.', questions: exercises.situations } },
-        { exercise: { kind: 'order', name: 'A first conversation', instruction: 'Put the conversation in order.', ...exercises.order } },
-        { exercise: { kind: 'talk', name: 'You and Anna', instruction: 'Listen to Anna and reply aloud after each line.', title: 'A first meeting', exchanges: exercises.talk } },
+        { exercise: { kind: 'order', name: 'A first conversation', instruction: 'You greet someone and ask their name, and they answer. Tap the lines in the right order. You hear each line as you tap it.', ...exercises.order } },
+        { exercise: { kind: 'talk', name: 'You and Anna', instruction: 'Listen to Anna and say your own lines aloud.', title: 'A first meeting', exchanges: exercises.talk } },
       ],
     },
     {
@@ -393,7 +409,7 @@ export const lesson: Lesson = {
         { list: words.first, columns: 2 },
         { heading: 'More words you’ve met' },
         { list: words.more, columns: 2 },
-        { exercise: { kind: 'sort', name: 'Family, food and places', instruction: 'Tap each word, then choose its group.', ...exercises.sort } },
+        { exercise: { kind: 'sort', name: 'Family, food and places', instruction: 'Tap each word to hear it, then choose its group.', ...exercises.sort } },
       ],
     },
     {
@@ -407,9 +423,11 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Anna Ohoiko’s recordings come from [Ukrainian Lessons](${anna}), as do her [letter videos](${anna}ukrainian-alphabet/).`,
-      `Halia Raptova, Zhenia Muzyka, Svitlana Churak and Nicolas Vion recorded these words and phrases for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)) — ${credits('halia', 'zhenia', 'svitlana').join(', ')}.`,
-      `Lingua Libre recordings include ${credits('tohaomg').join(', ')}, read by Tohaomg (adapted under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), and ${credits('andriana').join(' and ')}, read by Andriana ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). Learn Ukrainian provided the illustrations and handwriting.`,
+      'Every voice in this lesson belongs to a real person. None is made by a computer. The recordings were trimmed for the lesson.',
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads most of the words. They come from her pages about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
+      `Three people recorded words for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Nicolas Vion made these recordings with them. Svitlana Churak reads ${reads('svitlana')}.`,
+      `Two people recorded words for Lingua Libre. Tohaomg reads ${reads('tohaomg')} ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Andriana reads ${reads('andriana')} ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      'Learn Ukrainian provided the illustrations and handwriting.',
       `The birds follow [a toy whistle](${honchar}1121) by Yurii Iliuk from Kosiv, the ram [a vessel](${honchar}2977) from Pistyn, and the reader’s sleeve [a shirt](${honchar}3275) from Berezna. All three objects are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
     ],
   },

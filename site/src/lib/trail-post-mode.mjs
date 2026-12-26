@@ -43,6 +43,10 @@ export function resolveTrailPostMode(env = process.env) {
     return 'off';
   }
   if (raw === 'preview') {
+    // Certified cards require sitemap entries and indexable pages. This preview forbids both.
+    if (env.ATLAS_WORD_CARD_PREVIEW === '1') {
+      throw new TrailPostModeError('LU_TRAIL_POST=preview cannot be combined with ATLAS_WORD_CARD_PREVIEW=1.');
+    }
     return 'preview';
   }
   throw new TrailPostModeError(

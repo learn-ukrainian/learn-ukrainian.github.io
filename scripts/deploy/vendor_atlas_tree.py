@@ -61,6 +61,9 @@ from scripts.audit.generate_search_index import (
     classification_code,
     display_gloss,
 )
+from scripts.lib.request_identity import build_user_agent
+
+USER_AGENT = build_user_agent("learn-ukrainian-atlas-tree-vendor")
 
 # ---------------------------------------------------------------------------
 # Scale gates (R7) — fail before the 1 GiB GitHub Pages hard cap is at risk.
@@ -209,7 +212,7 @@ def download_release_asset(
     url = f"https://api.github.com/repos/{repo}/releases/assets/{asset_id}"
     headers = {
         "Accept": "application/octet-stream",
-        "User-Agent": "learn-ukrainian-atlas-tree-vendor/1.0",
+        "User-Agent": USER_AGENT,
     }
     tok = token or os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if tok:

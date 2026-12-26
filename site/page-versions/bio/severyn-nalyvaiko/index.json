@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/severyn-nalyvaiko",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "20ae2611329bad6b79b4c14e6185832dd150e44ef68b268f6c5356dc94e2a456"
+  },
+  "kept": []
+}

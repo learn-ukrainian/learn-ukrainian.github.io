@@ -37,15 +37,14 @@ except ModuleNotFoundError as exc:
         sys.path.insert(0, str(_scripts_dir))
     from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly  # type: ignore[no-redef]
 
+from scripts.lib.request_identity import ACCESS_REFUSED_STATUS_CODES, AccessRefusedError, build_user_agent
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DEFAULT_OUTPUT_PATH = PROJECT_ROOT / "registry" / "pidruchnyk_urls.yaml"
 BASE_URL = "https://pidruchnyk.com.ua"
 REQUEST_DELAY_S = 0.5
-USER_AGENT = (
-    "learn-ukrainian textbook mapper/1.0 "
-    "(https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
-)
+USER_AGENT = build_user_agent("learn-ukrainian-textbook-mapper")
 
 AUTHOR_NAMES = {
     "avramenko": "Авраменко",
@@ -221,9 +220,11 @@ def match_book(source_file: str, books: list[dict[str, str]]) -> dict[str, str] 
 
 
 def validate_url(session: requests.Session, url: str) -> bool:
-    """Require a clean HTTP 200 HEAD response."""
+    """Require a clean HTTP 200 HEAD response; stop immediately on access refusal."""
     response = session.head(url, allow_redirects=True, timeout=30)
     time.sleep(REQUEST_DELAY_S)
+    if response.status_code in ACCESS_REFUSED_STATUS_CODES or response.status_code == 429:
+        raise AccessRefusedError(url, response.status_code)
     return response.status_code == 200
 
 

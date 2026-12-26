@@ -55,6 +55,27 @@ const escapeHtml = (value: unknown) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+function readSearchItems(root: HTMLElement): SiteSearchItem[] | null {
+  const json = root.querySelector("[data-search-items]")?.textContent;
+  if (!json) return null;
+
+  let items: unknown;
+  try {
+    items = JSON.parse(json);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(items) || !items.length) return null;
+  const valid = items.every((item) =>
+    typeof item?.title === "string" && item.title.trim() &&
+    typeof item.href === "string" && item.href.trim() &&
+    typeof item.type === "string" &&
+    typeof item.track === "string" &&
+    typeof item.text === "string"
+  );
+  return valid ? items : null;
+}
+
 /** Bind the `/search/` page to filter inline course, lesson, and reading items without network fetches. */
 export function initSiteSearch(root: HTMLElement | null): void {
   if (!root) return;
@@ -66,10 +87,9 @@ export function initSiteSearch(root: HTMLElement | null): void {
   const empty = root.querySelector<HTMLElement>("[data-search-empty]");
   const error = root.querySelector<HTMLElement>("[data-search-error]");
   const loading = root.querySelector<HTMLElement>("[data-search-loading]");
-  const itemsJson = root.querySelector("[data-search-items]")?.textContent ?? "[]";
   if (!results || !count || !heading || !empty || !error || !loading) return;
 
-  const items = JSON.parse(itemsJson) as SiteSearchItem[];
+  const items = readSearchItems(root);
   const params = new URLSearchParams(window.location.search);
   const strings = () => SEARCH_I18N[document.documentElement.dataset.chromeLocale === "uk" ? "uk" : "en"];
 
@@ -93,11 +113,16 @@ export function initSiteSearch(root: HTMLElement | null): void {
   };
 
   const render = (query: string) => {
-    error.hidden = params.get("state") !== "error";
-    if (!error.hidden) {
+    if (!items || params.get("state") === "error") {
+      error.hidden = false;
       loading.hidden = true;
+      empty.hidden = true;
+      heading.textContent = "";
+      count.textContent = "";
+      results.replaceChildren();
       return;
     }
+    error.hidden = true;
     if (!query.trim()) {
       paint(query, items.slice(0, SUGGESTED_LIMIT));
       return;

@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react';
-import { type PracticeStressItem, stripStressMarks } from '../lib/lexicon/srs';
+import type { PracticeStressItem } from '../lib/lexicon/srs';
+import { stripStress } from './graphemes';
 
 export interface PracticeStressProps {
   item: Pick<PracticeStressItem, 'stressed' | 'unstressed' | 'stressIndex' | 'nuclei'>;
@@ -19,7 +20,7 @@ export default function PracticeStress({
   answerLocked,
   onSelect,
 }: PracticeStressProps) {
-  const cleanUnstressed = useMemo(() => stripStressMarks(item.unstressed), [item.unstressed]);
+  const cleanUnstressed = useMemo(() => stripStress(item.unstressed), [item.unstressed]);
 
   const nucleusByPosition = useMemo(() => {
     const map = new Map<number, NucleusInfo>();

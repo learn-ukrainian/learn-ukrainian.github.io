@@ -180,7 +180,15 @@ export function initLesson() {
     here.hidden = !place || place.map.getBoundingClientRect().top < innerHeight;
     if (!place || here.hidden) return;
     const name = place.map.querySelector(`li[data-stop="${step.dataset.at}"] strong`)!.textContent;
-    here.textContent = 'На карті: ' + (step.dataset.label ?? name);
+    const label = 'На карті: ' + (step.dataset.label ?? name);
+    here.textContent = label;
+    here.setAttribute('aria-label', label);
+    // The bar has room for two rows. A longer label shows only its place, and a screen reader
+    // still gets the whole label.
+    const text = document.createRange();
+    text.selectNodeContents(here);
+    const rows = new Set(Array.from(text.getClientRects(), ({ top }) => Math.round(top)));
+    if (rows.size > 2) here.textContent = label.split(' · ')[0];
     here.onclick = () => {
       place.pick(step.dataset.at!);
       goTo(place.map);

@@ -301,6 +301,7 @@ def test_cli_verify_vesum_missing_exit_1(
     fake_root = tmp_path / "fake_repo"
     fake_root.mkdir()
     monkeypatch.setattr("scripts.practice.interjection_mechanics_engine.PROJECT_ROOT", fake_root)
+    monkeypatch.delenv("LU_VESUM_DB", raising=False)
 
     monkeypatch.setattr(
         "sys.argv",

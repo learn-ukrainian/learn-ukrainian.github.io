@@ -1,15 +1,12 @@
 - word: порівняння
   translation: comparison
   pos: noun
+  gender: n
   example: "Порівняння допомагає вибрати кращий варіант."
 - word: більший
   translation: bigger
   pos: adjective
-  example: "Цей екран більший, ніж мій старий."
-- word: більша
-  translation: bigger, feminine
-  pos: adjective
-  example: "Наша кімната більша за кухню."
+  example: "У мене більший стіл, а в тебе більша кімната."
 - word: менший
   translation: smaller
   pos: adjective
@@ -89,4 +86,4 @@
 - word: навпаки
   translation: on the contrary
   pos: adverb
-  example: "Я думав, що буде дорожче; навпаки, це дешевше."
+  example: "Я думав, що в селі буде нудно. А виявилося навпаки!"

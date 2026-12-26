@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { isA1ActivityPage, useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import directStyles from './Direct.module.css';
@@ -116,6 +116,11 @@ export default function ImageToLetter({
   // still the active, unanswered one.
   const activeCard = useRef({ currentIndex, answered });
   activeCard.current = { currentIndex, answered };
+  const pendingReshuffles = useRef(new Set<ReturnType<typeof setTimeout>>());
+  useEffect(() => {
+    const timers = pendingReshuffles.current;
+    return () => timers.forEach((timer) => clearTimeout(timer));
+  }, []);
 
   const headerLabel =
     title || (isUkrainian ? 'Яка перша буква?' : 'Which first letter?');
@@ -159,10 +164,12 @@ export default function ImageToLetter({
       // Clear wrong selection after shake animation, then offer the next
       // attempt in a fresh order (the attempted option's feedback stays put).
       const cardAtClick = currentIndex;
-      setTimeout(() => {
+      const timer = setTimeout(() => {
+        pendingReshuffles.current.delete(timer);
         setSelectedAnswer(null);
         if (activeCard.current.currentIndex === cardAtClick && !activeCard.current.answered) reshuffle();
       }, 400);
+      pendingReshuffles.current.add(timer);
     }
   };
 

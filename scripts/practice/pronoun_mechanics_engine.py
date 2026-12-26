@@ -45,6 +45,7 @@ import scripts  # noqa: F401  (binds the product roots for the installed release
 
 try:
     from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
+    from lu_machinery.storage.topology import StoreRefusal, resolve_store
 except ModuleNotFoundError as exc:
     # Script execution puts the script directory on sys.path, so the
     # top-level package is absent (exc.name == "scripts"). Any other
@@ -58,6 +59,7 @@ except ModuleNotFoundError as exc:
     if str(_scripts_dir) not in sys.path:
         sys.path.insert(0, str(_scripts_dir))
     from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly  # type: ignore[no-redef]
+    from lu_machinery.storage.topology import StoreRefusal, resolve_store  # type: ignore[no-redef]
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
@@ -2743,9 +2745,25 @@ def export_pronoun_mechanics_deck(cards: list[PronounCard], output_path: Path | 
     return deck
 
 
+def _resolve_vesum_db(db_path: Path | None) -> Path | StoreRefusal:
+    """Return an explicit path, or resolve VESUM through the shared storage topology."""
+    if db_path is not None:
+        return Path(db_path)
+    resolved = resolve_store("vesum", PROJECT_ROOT)
+    return resolved if isinstance(resolved, StoreRefusal) else resolved.path
+
+
 def verify_deck_with_vesum(cards: list[PronounCard], db_path: Path | None = None) -> dict[str, Any]:
     """Verify that all target inflected pronoun tokens exist in the VESUM sqlite database."""
-    vesum_db = db_path or PROJECT_ROOT / "data" / "vesum.db"
+    vesum_db = _resolve_vesum_db(db_path)
+    if isinstance(vesum_db, StoreRefusal):
+        return {
+            "verified": None,
+            "status": "skipped",
+            "message": f"VESUM database unavailable ({vesum_db.reason})",
+            "missing_count": 0,
+            "missing_forms": [],
+        }
     if not vesum_db.exists():
         return {
             "verified": None,
@@ -2802,7 +2820,15 @@ def verify_deck_with_vesum(cards: list[PronounCard], db_path: Path | None = None
 
 def verify_distractors_with_vesum(cards: list[PronounCard], db_path: Path | None = None) -> dict[str, Any]:
     """Verify that single-word corrupted pronoun distractors do not falsely match standard literary pronouns in VESUM."""
-    vesum_db = db_path or PROJECT_ROOT / "data" / "vesum.db"
+    vesum_db = _resolve_vesum_db(db_path)
+    if isinstance(vesum_db, StoreRefusal):
+        return {
+            "verified": None,
+            "status": "skipped",
+            "message": f"VESUM database unavailable ({vesum_db.reason})",
+            "invalid_distractor_count": 0,
+            "invalid_distractors": [],
+        }
     if not vesum_db.exists():
         return {
             "verified": None,
@@ -2912,8 +2938,8 @@ def main() -> None:
         print(f"VESUM target verification: {report}")
         dist_report = verify_distractors_with_vesum(cards)
         print(f"VESUM distractor verification: {dist_report}")
-        if report.get("verified") is False or dist_report.get("verified") is False:
-            print("ERROR: VESUM verification failed!", file=sys.stderr)
+        if report.get("verified") is not True or dist_report.get("verified") is not True:
+            print("ERROR: VESUM verification failed or unavailable!", file=sys.stderr)
             sys.exit(1)
 
 

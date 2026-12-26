@@ -34,6 +34,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
+from lu_machinery.storage.topology import StoreRefusal, resolve_store
 
 from scripts.audit import apply_source_inventory_promotion as apply
 from scripts.audit import plan_source_inventory_promotion as planner
@@ -469,9 +470,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     p.add_argument("--chunks-root", type=Path, default=None, help="Grade JSONL root (default auto-discovery)")
     p.add_argument("--from-db", action="store_true", help="Mine sources.db textbooks instead of JSONL (default off)")
-    # Keep the frozen store-path call AST; Action.help supplies CLI documentation.
-    db_argument = p.add_argument("--db", type=Path, default=PROJECT_ROOT / "data" / "sources.db")
-    db_argument.help = "Textbook database (default data/sources.db; example ./textbooks.db)"
+    db_argument = p.add_argument("--db", type=Path, default=None)
+    db_argument.help = "Textbook database (default: resolved sources store; example ./textbooks.db)"
     p.add_argument("--min-freq", type=int, default=3, help="Minimum token frequency (default 3; example 5)")
     p.add_argument("--max-lemmas", type=int, default=None, help="Maximum mined lemmas (default unlimited; example 100)")
     p.add_argument(
@@ -519,15 +519,29 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--report", action="store_true", help="Print JSON summary with --apply (default off)")
     args = p.parse_args(argv)
 
+    def _resolve_db() -> Path:
+        if args.db is not None:
+            db_path = Path(args.db)
+        else:
+            resolved = resolve_store("sources", PROJECT_ROOT)
+            if isinstance(resolved, StoreRefusal):
+                p.error(f"sources database unavailable ({resolved.reason})")
+            db_path = resolved.path
+        if not db_path.is_file():
+            p.error(f"sources database not found: {db_path}")
+        return db_path
+
     if args.from_db:
-        texts = list(iter_db_texts(args.db))
-        source_note = f"db:{args.db}"
+        db_path = _resolve_db()
+        texts = list(iter_db_texts(db_path))
+        source_note = f"db:{db_path}"
     else:
         root = args.chunks_root or resolve_chunks_root()
         if root is None:
             print("JSONL root not found; falling back to sources.db", flush=True)
-            texts = list(iter_db_texts(args.db))
-            source_note = f"db-fallback:{args.db}"
+            db_path = _resolve_db()
+            texts = list(iter_db_texts(db_path))
+            source_note = f"db-fallback:{db_path}"
         else:
             print(f"mining JSONL under {root}", flush=True)
             texts = list(iter_jsonl_texts(root))

@@ -718,6 +718,25 @@ def test_publish_linguistic_gate_rejects_classify_and_imperative_quiz_markers(
                         cloze_sources_path=None, sentence_inventory_path=None)
 
 
+def test_publish_reads_the_resolved_stores_by_default(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: publish opens a fixed ``data/*.db`` path, which a worktree does not have (#13021)."""
+    from scripts.audit import generate_practice_deck as generator
+
+    for store in ("vesum", "sources"):
+        (tmp_path / f"{store}.db").touch()
+        monkeypatch.setenv(f"LU_{store.upper()}_DB", str(tmp_path / f"{store}.db"))
+    practice = tmp_path / "lexicon"
+    _write_json(practice / "practice-classify.A1.json", {"classify": [{"classifyId": "good", "lemma": "писати"}]})
+    run_linguistic_gate(practice, cloze_sources_path=None, sentence_inventory_path=None)
+
+    read: list[Path] = []
+    monkeypatch.setattr(generator, "read_ulif_synonym_groups", lambda path, _verdicts: read.append(path))
+    input_paths = _write_publish_inputs(tmp_path / "inputs")
+    input_paths.pop("ulif_db_path", None)
+    publish_module.expected_deck_version(**input_paths)
+    assert read == [tmp_path / "sources.db"]
+
+
 @pytest.fixture(autouse=True)
 def _synthetic_publishing_rules(synthetic_opsec, publisher_transport, monkeypatch):
     """Use synthetic private tooling and an explicit destination for send spies."""

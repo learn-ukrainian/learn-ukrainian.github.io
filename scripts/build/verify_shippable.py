@@ -47,11 +47,13 @@ import scripts  # noqa: F401  (binds the product roots for the installed release
 
 from lu_machinery.common.repo_root import project_interpreter
 
+from scripts.lib.request_identity import build_user_agent
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CURRICULUM = PROJECT_ROOT / "curriculum" / "l2-uk-en"
 SITE_DOCS = PROJECT_ROOT / "site" / "src" / "content" / "docs"
 
-_RESOURCE_LIVENESS_UA = "Mozilla/5.0 (learn-ukrainian resource-liveness verification)"
+_RESOURCE_LIVENESS_UA = build_user_agent("learn-ukrainian-resource-liveness")
 _RESOURCE_LIVENESS_TIMEOUT = 15
 _url_live_cache: dict[str, bool] = {}
 

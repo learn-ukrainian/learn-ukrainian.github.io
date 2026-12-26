@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/danylo-romanovych",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "eaceef0909de969a43b1eaa1f469e247fe1d185571553164a12adba6cf935e82"
+  },
+  "kept": []
+}

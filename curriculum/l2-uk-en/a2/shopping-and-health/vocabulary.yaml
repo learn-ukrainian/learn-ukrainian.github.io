@@ -23,11 +23,11 @@
   pos: noun
   gender: m
   example: "Візьму шматок хліба."
-- word: здоров'я
+- word: здоров’я
   translation: health
   pos: noun
   gender: n
-  example: "Для здоров'я важливо спати."
+  example: "Для здоров’я важливо спати."
 - word: температура
   translation: fever, temperature
   pos: noun
@@ -113,7 +113,7 @@
   gender: pl
   example: "Мені потрібні краплі від нежитю."
 - word: холод
-  translation: cold
+  translation: low temperature (weather)
   pos: noun
   gender: m
   example: "Горло болить від холоду."
@@ -133,6 +133,6 @@
   gender: m
   example: "Пакета не треба."
 - word: приймати
-  translation: to take
+  translation: take (medicine)
   pos: verb
   example: "Приймайте після їжі."

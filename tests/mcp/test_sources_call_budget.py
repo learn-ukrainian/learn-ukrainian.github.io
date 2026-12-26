@@ -79,6 +79,11 @@ def test_replaced_db_changes_source_version(server_module, tmp_path, monkeypatch
 def test_mcp_server_identity_default_uses_state_identity_without_hashing_sources_db(
     server_module, tmp_path, monkeypatch
 ):
+    """Defect class: default mcp_server_identity hashes or re-reads sources.db beyond its 20-byte identity header.
+
+    Path resolution via resolve_store opens no files (0 bytes), so only the
+    single 20-byte SQLite header read by sources_db_meta_identity is permitted.
+    """
     from scripts.curriculum.evidence.sources import Sources
 
     data = tmp_path / "data"
@@ -106,8 +111,8 @@ def test_mcp_server_identity_default_uses_state_identity_without_hashing_sources
 
         def read(self, size=-1):
             nonlocal header_bytes_read
-            assert size >= 0 and size <= 20 and header_bytes_read + size <= 40, (
-                "sources.db body read exceeded the resolver and identity headers"
+            assert size >= 0 and size <= 20 and header_bytes_read + size <= 20, (
+                "sources.db body read exceeded the identity header"
             )
             result = self._stream.read(size)
             header_bytes_read += len(result)
@@ -130,7 +135,7 @@ def test_mcp_server_identity_default_uses_state_identity_without_hashing_sources
     ):
         result = _run(server_module.handle_mcp_server_identity({}))
     assert sources_db not in [call.args[0] for call in cached_hash.call_args_list]
-    assert header_bytes_read == 40
+    assert header_bytes_read == 20
     payload = json.loads(result[0].text)
     assert "sources_db_sha256" not in payload
     assert payload["sources_db_meta_identity"]["scheme"] == "file-meta-v1"

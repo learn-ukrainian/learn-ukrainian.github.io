@@ -37,8 +37,12 @@ from urllib.parse import quote
 import requests
 
 try:
+    from lib.request_identity import DEFAULT_USER_AGENT as _DEFAULT_USER_AGENT
+    from lib.request_identity import build_user_agent
     from wiki import slovnyk_me as _slovnyk_me
 except ImportError:  # pragma: no cover - direct package import fallback
+    from scripts.lib.request_identity import DEFAULT_USER_AGENT as _DEFAULT_USER_AGENT
+    from scripts.lib.request_identity import build_user_agent
     from scripts.wiki import slovnyk_me as _slovnyk_me
 
 SLOVNYK_ME_DICTS = _slovnyk_me.SLOVNYK_ME_DICTS
@@ -48,10 +52,7 @@ resolve_slovnyk_me_dict_slug = _slovnyk_me.resolve_dict_slug
 
 REQUEST_TIMEOUT = 15
 # Identify the project honestly and provide a public contact for source operators.
-USER_AGENT = (
-    "learn-ukrainian-word-atlas/1.0 "
-    "(+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
-)
+USER_AGENT = build_user_agent("learn-ukrainian-word-atlas")
 _SESSION = requests.Session()
 _SESSION.headers.update({
     "User-Agent": USER_AGENT,
@@ -71,10 +72,11 @@ def _get(url: str, timeout: int = REQUEST_TIMEOUT, **kwargs) -> requests.Respons
 
 WIKI_REST = "https://uk.wikipedia.org/api/rest_v1"
 WIKI_API = "https://uk.wikipedia.org/w/api.php"
-WIKI_USER_AGENT = (
-    "learn-ukrainian-word-atlas/1.0 "
-    "(noncommercial educational; uk.wikipedia REST summary per lemma; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+WIKI_USER_AGENT = build_user_agent(
+    "learn-ukrainian-word-atlas",
+    "1.0",
+    "noncommercial educational",
+    "uk.wikipedia REST summary per lemma",
 )
 WIKI_REST_HEADERS = {
     "User-Agent": WIKI_USER_AGENT,
@@ -846,10 +848,7 @@ def wiktionary_translate(ukrainian_word: str) -> str:
         r = _get(WIKTIONARY_API, params={
             "action": "parse", "page": ukrainian_word.lower(),
             "format": "json", "prop": "wikitext",
-        }, timeout=15, headers={"User-Agent": (
-            "LearnUkrainian/1.0 "
-            "(+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
-        )})
+        }, timeout=15, headers={"User-Agent": _DEFAULT_USER_AGENT})
         if r.status_code != 200:
             return ""
 
@@ -884,10 +883,11 @@ def wiktionary_translate(ukrainian_word: str) -> str:
 # ══════════════════════════════════════════════════════════════════
 
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
-WIKIDATA_USER_AGENT = (
-    "learn-ukrainian-word-atlas/1.0 "
-    "(noncommercial educational; Wikidata wbsearch/entity per lemma; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+WIKIDATA_USER_AGENT = build_user_agent(
+    "learn-ukrainian-word-atlas",
+    "1.0",
+    "noncommercial educational",
+    "Wikidata wbsearch/entity per lemma",
 )
 
 

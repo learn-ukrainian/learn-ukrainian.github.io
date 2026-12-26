@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
+import { ukrainianLang } from './utils';
 
 interface FlashcardData {
   /**
@@ -53,8 +54,8 @@ function Flashcard({ card, flipLabel }: { card: FlashcardData; flipLabel: string
     >
       <div className="flashcard-inner">
         <div className="flashcard-front">
-          <span className="flashcard-word">{card.front}</span>
-          {card.subtitle && <span className="flashcard-subtitle">{card.subtitle}</span>}
+          <span className="flashcard-word" lang={ukrainianLang(card.front)}>{card.front}</span>
+          {card.subtitle && <span className="flashcard-subtitle" lang={ukrainianLang(card.subtitle)}>{card.subtitle}</span>}
           {card.tag && (
             <span
               className="flashcard-tag"
@@ -65,8 +66,8 @@ function Flashcard({ card, flipLabel }: { card: FlashcardData; flipLabel: string
           )}
         </div>
         <div className="flashcard-back">
-          <span className="flashcard-word">{card.back}</span>
-          {card.subtitle && <span className="flashcard-subtitle">{card.subtitle}</span>}
+          <span className="flashcard-word" lang={ukrainianLang(card.back)}>{card.back}</span>
+          {card.subtitle && <span className="flashcard-subtitle" lang={ukrainianLang(card.subtitle)}>{card.subtitle}</span>}
         </div>
       </div>
     </div>

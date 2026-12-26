@@ -25,6 +25,8 @@ except ModuleNotFoundError:  # run by path: put the repository root on sys.path
     import scripts  # noqa: F401  (binds the product roots for the installed release)
 from lu_machinery.lib.readonly_sqlite import refuse_writable_corpus_database
 
+from scripts.lib.request_identity import build_user_agent
+
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -53,9 +55,11 @@ except ImportError:  # pragma: no cover - direct script execution
         vesum_word_predicate,
     )
 
-USER_AGENT = (
-    "learn-ukrainian-pravopys-ingest/1.0 (noncommercial educational corpus; issue 9610; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+USER_AGENT = build_user_agent(
+    "learn-ukrainian-pravopys-ingest",
+    "1.0",
+    "noncommercial educational corpus",
+    "issue 9610",
 )
 
 
