@@ -165,6 +165,8 @@ line when approved. If you repair a MUST after the Ukrainian check, that verdict
 The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.
 Use exact catalogue IDs. The reviewer must be active for Ukrainian review and from a different family than
 both writer and editor. Each required step must be later than its prerequisites, even within the same minute.
+When no reading raised a `MUST` and all were for the current text, `teacher_repairs` and `teacher_reread` keep their real
+times and need not follow the Ukrainian check. Both still precede the final review.
 
 For A1 recordings, run `.venv/bin/python -m scripts.a1_course.check N --receipts` on the main server.
 The reviewer checks the run against the receipt and adds a line `Sound run: <run_id> <sound_sha256>` to the

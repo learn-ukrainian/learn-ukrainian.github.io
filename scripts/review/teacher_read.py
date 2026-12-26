@@ -2077,6 +2077,19 @@ def _changed_after_reading(record: dict[str, Any]) -> bool:
     return any(fingerprint not in (None, read[-1]) for fingerprint in read)
 
 
+def _nothing_repaired(record: dict[str, Any]) -> bool:
+    """The reader's own answers prove it: all are for the recorded text and none holds a MUST."""
+    try:
+        answers = _read_answers(str(record.get("response") or ""))
+    except ValueError:
+        return False
+    current = normalize_fingerprint(record.get("fingerprint"))
+    return (
+        current is not None and bool(answers) and not record.get("must") and "before_fingerprint" not in record
+        and all(normalize_fingerprint(a.get("fingerprint")) == current and a.get("must") == [] for a in answers)
+    )
+
+
 def _approval_still_counts(
     page: str, owner: dict[str, Any] | None, record: dict[str, Any] | None, *, root: Path, base_ref: str | None
 ) -> bool:
@@ -2208,10 +2221,12 @@ def validate_step_order(
     root: Path | None = None,
     text_repaired: bool = False,
     approval_counts: bool = False,
+    nothing_repaired: bool = False,
 ) -> list[str]:
     """Require every applicable publish step (timestamp and file proof) and refuse out-of-order steps.
 
     ``approval_counts``: the owner reading may be older than the final reading and the sound check.
+    ``nothing_repaired``: repairs and rereading need not wait for the Ukrainian check, as no text changed after it.
     """
     faults: list[str] = []
     parsed: dict[str, dt.datetime] = {}
@@ -2295,10 +2310,16 @@ def validate_step_order(
             needs = [*needs, "sound"]
         if approval_counts and step_id == "publish":
             needs = [*needs, "final_read"]
+        if nothing_repaired and step_id == "final_read":
+            needs = [*needs, *(dep for dep in ("ukrainian_check", "teacher_repairs") if dep in parsed)]
         for dep in needs:
             if not isinstance(dep, str):
                 continue
             if approval_counts and step_id == "owner_read" and dep in ("final_read", "sound") and dep in parsed:
+                continue
+            if nothing_repaired and dep in parsed and (step_id, dep) in (
+                ("teacher_repairs", "ukrainian_check"), ("teacher_reread", "teacher_repairs"),
+            ):
                 continue
             if dep not in parsed:
                 dep_step = by_id.get(dep, {})
@@ -4954,6 +4975,7 @@ def check_all(
                     wf_data, step_ts, page=page, needs_owner=needs_owner, root=root,
                     text_repaired=isinstance(rec, dict) and _changed_after_reading(rec),
                     approval_counts=_approval_still_counts(page, owner_rec, rec, root=root, base_ref=base_ref),
+                    nothing_repaired=isinstance(rec, dict) and _nothing_repaired(rec),
                 )
             )
 

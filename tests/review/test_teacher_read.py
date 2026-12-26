@@ -560,6 +560,46 @@ def test_older_approval_counts_only_for_the_same_text_and_the_recordings_on_main
     assert any("step 'owner_read'" in f and "before earlier needed step 'final_read'" in f for f in faults)
 
 
+@pytest.mark.parametrize("case", ["nothing to repair", "a point declined", "an earlier text read"])
+def test_rereading_waits_for_the_ukrainian_check_only_when_there_was_a_point(tmp_path: Path, case: str) -> None:
+    """Readings in parts without a point need an invented later time, or a repair passes without a rereading."""
+    dist = _real_a1_lesson(tmp_path)
+    path = _settle_lesson(tmp_path, 1, 11)
+    record = json.loads(path.read_text())
+    record["step_timestamps"] |= {
+        "teacher_reread": "2026-12-25T11:10:00Z", "teacher_repairs": "2026-12-25T11:20:00Z",
+        "ukrainian_check": "2026-12-25T11:30:00Z",
+    }
+    if case != "nothing to repair":
+        point = {"place": "title", "issue": "typo", "quote": "Old sentence."}
+        old = tr._fingerprint_payload(record["page"], ["Old sentence."]) if case == "an earlier text read" else None
+        record.update(must_count=1, must=[{
+            "place": "title", "issue": "typo", "status": "repaired" if old else "declined",
+            "proof": "Changed the title in lesson.ts:4",
+        }])
+        first = _answer(tmp_path, record["page"], [point], **({"fingerprint": old} if old else {}))
+        record["response"] = first + "\n" + _answer(tmp_path, record["page"])
+        record["response_sha256"] = tr.sha256_bytes(record["response"].encode())
+        if old:
+            record["before_fingerprint"] = old
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    late = [f for f in faults if "step 'teacher_repairs'" in f and "earlier needed step 'ukrainian_check'" in f]
+    assert (faults == []) if case == "nothing to repair" else late
+
+
+@pytest.mark.parametrize("step", ["ukrainian_check", "teacher_repairs", "teacher_reread"])
+def test_final_reading_follows_every_earlier_step_when_nothing_was_repaired(tmp_path: Path, step: str) -> None:
+    """Without the order between the middle steps, the final reading passes before one of them."""
+    dist = _real_a1_lesson(tmp_path)
+    path = _settle_lesson(tmp_path, 1, 11)
+    record = json.loads(path.read_text())
+    record["step_timestamps"][step] = "2026-12-25T15:30:00Z"
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("step 'final_read'" in f and f"earlier needed step '{step}'" in f for f in faults)
+
+
 @pytest.mark.parametrize("waiting", [False, True])
 def test_changed_sound_cannot_keep_old_time_or_baseline_exemption(tmp_path: Path, waiting: bool) -> None:
     dist = _real_a1_lesson(tmp_path)
