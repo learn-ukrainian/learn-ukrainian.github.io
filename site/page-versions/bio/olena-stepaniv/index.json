@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/olena-stepaniv",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "f4b1700beb89bbeb44eec44d9abbceab715ded70f90f155a6ad5efc49675c86d"
+  },
+  "kept": []
+}

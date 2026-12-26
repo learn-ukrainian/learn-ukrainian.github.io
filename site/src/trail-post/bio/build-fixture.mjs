@@ -45,18 +45,36 @@ export function buildFixture({ realTimeline = false } = {}) {
   const original = JSON.parse(readFileSync(join(first, 'entry.json'), 'utf8'));
   save(join(first, 'entry.json'), { ...original, published: true });
   if (realTimeline) {
+    const seriesPath = join(data, 'series.json');
+    const series = JSON.parse(readFileSync(seriesPath, 'utf8'));
     for (const slug of readdirSync(entriesDir).sort()) {
       const file = join(entriesDir, slug, 'entry.json');
       const entry = JSON.parse(readFileSync(file, 'utf8'));
+      if (!entry.published && !series.order.includes(entry.person)) series.order.push(entry.person);
       save(file, { whats_new: original.whats_new, ...entry, published: true });
     }
+    save(seriesPath, series);
     cpSync('src/data/bio/people.json', join(data, 'people.json'));
     cpSync('src/data/bio/timeline.json', join(data, 'timeline.json'));
   } else {
     addTestReaders(data, first, original, save);
   }
+  for (const slug of readdirSync(entriesDir)) writeFixtureVersion(root, 'bio/' + slug);
   execFileSync(resolve('node_modules/.bin/astro'), ['build'], { cwd: root, stdio: 'pipe' });
   return root;
+}
+
+// The isolated builds publish drafts and invented readers. Only they get test editions.
+export function writeFixtureVersion(root, page) {
+  const directory = join(root, 'page-versions', page);
+  mkdirSync(directory, { recursive: true });
+  const record = {
+    schema: 'page-versions.v1',
+    page,
+    selected: { version: '0.9', date: '2026-12-26', change: 'Test edition.', sha256: '0'.repeat(64) },
+    kept: [],
+  };
+  writeFileSync(join(directory, 'index.json'), JSON.stringify(record));
 }
 
 function addTestReaders(data, first, original, save) {

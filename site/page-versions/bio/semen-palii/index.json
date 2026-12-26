@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/semen-palii",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "107914a7e0e7d55820674a3d28b11e757c84528d69afc847f2ea6e5dfac8ad2d"
+  },
+  "kept": []
+}

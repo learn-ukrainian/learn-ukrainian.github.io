@@ -1,5 +1,6 @@
 ---
 import { activityRetryScript } from '../../lib/activity-retry';
+import PageVersion from '../PageVersion.astro';
 import '@fontsource/noto-sans/400.css';
 import '@fontsource/noto-sans/400-italic.css';
 import '@fontsource/noto-sans/600.css';
@@ -25,6 +26,7 @@ const { title, section, marks = [], lang = 'uk', origins = { connect: [], images
 const allow = (extra: string[]) => ["'self'", 'https://learn-ukrainian.goatcounter.com', ...extra].join(' ');
 const policy = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src ${allow(origins.images)}; font-src 'self'; connect-src ${allow(origins.connect)}; object-src 'none'; base-uri 'self';`;
 const path = Astro.url.pathname;
+const page = path.match(/^\/((?:bio|hist)\/[a-z0-9-]+)\/?$/)?.[1];
 const menu = buildTrailPostMenuDestinations(path);
 const paired = section.href === newsPath;
 const chrome = CHROME_STRINGS[lang];
@@ -127,6 +129,7 @@ const links = buildTrailPostFooterLinks(path).filter(item => item.href !== secti
       </a>)}
       {section.href !== '/privacy/' && <a href="/privacy/">{lang === 'en' ? 'What we count' : 'Що ми рахуємо'} {paired && <span lang="en">What we count</span>}</a>}
       <slot name="footer" />
+      {page && <PageVersion page={page} />}
     </footer>
     <script>import { initLearnSignal } from '../learn-signal'; initLearnSignal();</script>
   </body>
