@@ -4018,7 +4018,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/idioms-nature/activities.yaml",
-      "sha256": "feeff2a0142224b47267ecc38fa6e37f3bb9b5a37f3349efc10cc2f577ab1ae5"
+      "sha256": "1095313d4d44f491759482bc8f228ff458b56a47b340fe00179bf14cb0019fb6"
     },
     {
       "path": "curriculum/l2-uk-en/b2/idioms-nature/module.md",
@@ -14090,7 +14090,7 @@
     },
     {
       "path": "site/src/content/docs/b2/idioms-nature.mdx",
-      "sha256": "4332085ee4cc0613a3a8b922406c2a836e305a252834121683cded137994a393"
+      "sha256": "4043e3b25350d5d3fcf717486fe115fd75b55590e6737cd0b0b5a7e1ff105833"
     },
     {
       "path": "site/src/content/docs/b2/idioms-somatic.mdx",
