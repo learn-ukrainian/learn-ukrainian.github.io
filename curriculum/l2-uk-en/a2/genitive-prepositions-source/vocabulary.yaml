@@ -2,27 +2,27 @@
   translation: preposition
   pos: noun
   gender: m
-  example: "З - це прийменник."
+  example: "«З» — це прийменник."
 - word: джерело
   translation: source
   pos: noun
   gender: n
-  example: "Від мами - це джерело повідомлення."
+  example: "У реченні «Це лист від мами» слова «від мами» показують джерело повідомлення."
 - word: походження
   translation: origin
   pos: noun
   gender: n
-  example: "З України показує походження."
+  example: "Фраза «з України» показує походження."
 - word: матеріал
   translation: material
   pos: noun
   gender: m
-  example: "Сукня з шовку: шовк - це матеріал."
+  example: "Сукня із шовку: шовк — це матеріал."
 - word: шовк
   translation: silk
   pos: noun
   gender: m
-  example: "Це хустка з шовку."
+  example: "Це сукня із шовку."
 - word: золото
   translation: gold
   pos: noun
@@ -49,7 +49,7 @@
   gender: f
   example: "Після вечері ми гуляємо."
 - word: канікули
-  translation: vacation, holidays
+  translation: school or university holidays (plural only)
   pos: noun
   example: "Після канікул починається курс."
 - word: дитинство
@@ -74,12 +74,12 @@
   translation: rain
   pos: noun
   gender: m
-  example: "Я маю куртку від дощу."
+  example: "Після дощу світить сонце."
 - word: подорож
   translation: trip, journey
   pos: noun
   gender: f
-  example: "Після подорожі ми втомилися."
+  example: "Після подорожі ми переглянули фотографії."
 - word: порада
   translation: advice, recommendation
   pos: noun
@@ -101,17 +101,17 @@
   gender: m
   example: "Це повідомлення від університету."
 - word: колега
-  translation: colleague
+  translation: colleague (male or female)
   pos: noun
-  gender: common
+  gender: masculine or feminine
   example: "Це подарунок від колеги."
 - word: рядок
   translation: line, row
   pos: noun
   gender: m
-  example: "Прочитайте один рядок уголос."
+  example: "Прочитайте рядок із книжки."
 - word: диктант
   translation: dictation
   pos: noun
   gender: m
-  example: "Малий диктант допомагає повторити форми."
+  example: "Після уроку ми писали диктант."

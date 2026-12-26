@@ -1,0 +1,23 @@
+{
+  "page": "a2/genitive-prepositions-source",
+  "fingerprint": "sha256-v2-b64:Gz0SkgQ_J33r6n4f3e7wh2juUXX2AH260-wM6MwxFG4",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "59bf92b28612657e03513781981483730ba51bfce63c2d9cabca0017d0a1e3ba",
+  "model": "gemini-4-neon",
+  "date": "2026-12-26",
+  "recordings_checked": false,
+  "could_count": 3,
+  "about_plan": [
+    "Review Із чого, із шовку, сир із Франції and the stated cluster rule for зі Львова under §25. The dictionary sweep also flags «одиночними».",
+    "The material example склянка з молока suggests the glass itself is made of milk.",
+    "Distinguish зранку from з ранку до вечора and restrict the genitive rule to the meanings taught.",
+    "The dinner dialogue uses «складчину», unrecognised by the dictionary sweep, and an unclear description of wine after a trip.",
+    "Review the hard and soft stem contrast after після and the sorting prompt that can be solved from the first word alone.",
+    "Check the medicine example against Антоненко-Давидович and the English matching hint against the immersion policy."
+  ],
+  "must": [],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:Gz0SkgQ_J33r6n4f3e7wh2juUXX2AH260-wM6MwxFG4\", \"plan_sha256\": \"59bf92b28612657e03513781981483730ba51bfce63c2d9cabca0017d0a1e3ba\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Розмова: мій день\", \"issue\": \"The prompt asks the learner to find phrases with «з, із, зі, від та після», but Dialogue 2 does not contain «із» (only «після», «від», «з», «зі»). Omitting «із» from the prompt (as done for «зі» in Dialogue 1) or adding one «із» phrase avoids making a beginner hunt for a missing form.\", \"quote\": \"Прочитайте діалог і знайдіть усі фрази з прийменниками з, із, зі, від та після.\"}, {\"place\": \"Зошит — Знайдіть помилку\", \"issue\": \"Four of the six items contain two nouns («подарунок від мама», «сік із яблуках», «лист від університет», «діти виходять зі школу»). Specifying «Знайдіть помилковий іменник після прийменника» (and using initial capitals and final periods for consistency with the other exercises) would make the task even clearer.\", \"quote\": \"Знайдіть іменник і виберіть форму родового відмінка.\"}, {\"place\": \"Діалог 2 — після заняття; Складіть розмову\", \"issue\": \"Minor typography inconsistency: straight ASCII apostrophe in «кав'ярні» and «п'ю» next to typographic «’» elsewhere in the lesson («п’ять», «п’ю», «дев’ятої»).\", \"quote\": \"Після заняття я йду до кав'ярні.\"}], \"about_plan\": [\"Section «Звідки? З/із/зі + родовий відмінок» lists «склянка з молока» under material/composition, which literally means 'a glass made of milk' (should be «склянка зі скла» for material, or «склянка молока» without a preposition); in the same bullet «сукня з шовку» violates Правопис 2019 § 25 п. 2 (requires «із» before single «ш» + vowel: «сукня із шовку») and «сік з яблук» puts «з» between consonants [к] and [й] («сік із яблук»). The finished page fixed all three.\", \"Section «Від кого? Від + родовий відмінок» gives «ліки від головного болю», which Антоненко-Давидович («Як ми говоримо», «Від – проти, на – проти») flags as non-normative in Ukrainian, prescribing «ліки проти ...». The finished page rightly replaced it with «Захист від вітру».\", \"Both «Звідки?» and «Підсумок» list «зі Львова» as an example of «зі перед збігом приголосних, що починається на з-, с-, ш-», though «Львів» begins with «льв-»; Правопис 2019 § 25 п. 2 specifies «переважно початкові з, с, ш, а також деякі інші букви» (the page rightly separated «зі Львова» as an extra item to remember).\", \"The plan title «Звідки ти? З чого це зроблено?» uses «З чого» instead of «Із чого» before single «ч» + vowel (Правопис 2019 § 25 п. 2); the finished page fixed the title to «Із чого це зроблено?».\", \"Plan phrasing contains Russianisms/calques and an overbroad gloss that the page avoided: «вечеря в складчину» (r2u: «у складку» / «складкою»), «що слідує за чимось» (calque of «следует за чем-то»; better «яка відбувається після чогось»), and «канікули (vacation, holidays)» without noting that «канікули» refers specifically to school/university holidays rather than work vacation («відпустка»).\"]}",
+  "response_sha256": "ef4d4b9bbf0525565d5c02ce18d648cf0d6463d70ea26db06d1deaf3cd348a10",
+  "must_count": 0,
+  "recorded_at": "2026-12-26T03:04:35Z"
+}

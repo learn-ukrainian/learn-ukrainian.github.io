@@ -1154,27 +1154,27 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/comparison/activities.yaml",
-      "sha256": "00998ecd1ee228e34794e98f1fbefd84fa8e8c6f15937f82c4c32d2e71b6312e"
+      "sha256": "b4affbdf13e617dd4b0c5b94e18b30339a288a7cb67c320ae8510177eec981aa"
     },
     {
       "path": "curriculum/l2-uk-en/a2/comparison/module.md",
-      "sha256": "82e26d3cfa8f8e14930849a4fe8a5442782627e0ed5f700160b0ae8c92bacc6e"
+      "sha256": "dba73bf83849e19f1073a38d35ebff38fa1f1247ab7394dd718950482b2782d9"
     },
     {
       "path": "curriculum/l2-uk-en/a2/comparison/resources.yaml",
-      "sha256": "4aabe7c3663c2908817c93d8e09df9a31959710d78c31f9eb67d734a33916b3f"
+      "sha256": "4443b3234f82e64bc8d2ce3adce95e58d03ef07abdbd401b39f7979ee400446a"
     },
     {
       "path": "curriculum/l2-uk-en/a2/comparison/vocabulary.yaml",
-      "sha256": "e0d6dd2d53f92065438488362fdb3efac21de7705901eefbc38dadfe5ee1e15d"
+      "sha256": "9feee2d77342d1aeb604a49517beb9e553e6cafa7cf1db9e0466363e858cd38d"
     },
     {
       "path": "curriculum/l2-uk-en/a2/dative-adjectives-pronouns/activities.yaml",
-      "sha256": "c5f2d380a468a9efa9d87ed4ef31e1e1cb01932cf8bd2485d377b9c2d92ed6ab"
+      "sha256": "2944190507ea8b272036a00c9766d7688f29474c418a53681e4a3a12617477e9"
     },
     {
       "path": "curriculum/l2-uk-en/a2/dative-adjectives-pronouns/module.md",
-      "sha256": "95bf56a7161de4f94c6c3cc4a83e5a1a433783a188d665510844264815700b3a"
+      "sha256": "14ddd326a11ae926f357035639219966f86f348acd1f0f37a6afcade69d6d996"
     },
     {
       "path": "curriculum/l2-uk-en/a2/dative-adjectives-pronouns/resources.yaml",
@@ -1182,7 +1182,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/dative-adjectives-pronouns/vocabulary.yaml",
-      "sha256": "694556f5dc357510703549325f591ba9e61d7499481fc688e90a16b610e18f2d"
+      "sha256": "90d26ce34b5926a70ab052dbee5725dd082a65eaff48251950c1eb5fa93cbb1b"
     },
     {
       "path": "curriculum/l2-uk-en/a2/dative-nouns/activities.yaml",
@@ -1394,11 +1394,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-prepositions-source/activities.yaml",
-      "sha256": "60a09970e160aa5901b68dcaa74a739e383bb8ed7e4a31012fcb0106a5198264"
+      "sha256": "91db9f6bd848e45e2c1a677abdad3b941ba6d23213373d2dadbc56a49e785ebf"
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-prepositions-source/module.md",
-      "sha256": "6dcf9b8170371d7b96f7aa5c1c6ea66f8d4d690b84cd5404d28451625a2306de"
+      "sha256": "21b0070c8d76917dd96e5910b44c24d773563eacd92c0e052f5fbefc05d6ff16"
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-prepositions-source/resources.yaml",
@@ -1406,7 +1406,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-prepositions-source/vocabulary.yaml",
-      "sha256": "e2f6171773d67409ca857f9606151a54d42dbcadc3145c640393218f8e740d51"
+      "sha256": "cdcdf01d78c57b7a75486f13dbdce1784843178bd42e43d631c27a0c4ba38116"
     },
     {
       "path": "curriculum/l2-uk-en/a2/home-and-daily-life/activities.yaml",
@@ -13366,11 +13366,11 @@
     },
     {
       "path": "site/src/content/docs/a2/comparison.mdx",
-      "sha256": "c334f87ed2a6bde7023571fc8c56a222151edb74d8a97e3ccc0f22b4a0b55232"
+      "sha256": "a92b315aecd489a14448d301aacb76845c2d7a046570d49fe0cb4a226f09bb2c"
     },
     {
       "path": "site/src/content/docs/a2/dative-adjectives-pronouns.mdx",
-      "sha256": "228346c1ca5a97605b4a8cd67f1ef3389bac968641e80d6ad1c9c9564c9c4c46"
+      "sha256": "a8230448126b9fef5b4a56aa7823b660d7fb3bc78bf619fd8c984aec6613f8f8"
     },
     {
       "path": "site/src/content/docs/a2/dative-nouns.mdx",
@@ -13426,7 +13426,7 @@
     },
     {
       "path": "site/src/content/docs/a2/genitive-prepositions-source.mdx",
-      "sha256": "cd14ab0e12d3249495a92aebf367946d7b30f259d59ae34442b0ccc15d115455"
+      "sha256": "8826f4e9bfb409bf089e92a870b323b919c67ad7435d055c50c2500bb32f873b"
     },
     {
       "path": "site/src/content/docs/a2/home-and-daily-life.mdx",
