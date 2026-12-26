@@ -1,0 +1,84 @@
+.pads { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.wide { grid-column: 1 / -1; }
+.pad svg {
+  display: block; width: 100%; max-height: 11rem; cursor: crosshair; touch-action: none;
+  background: #fff; border: 2px dashed var(--lu-blue); border-radius: 10px;
+}
+.rule { stroke: #9bc3e6; stroke-width: 0.7; }
+.model { stroke: #8494a8; stroke-width: 3; }
+.ink { stroke: #bf360c; stroke-width: 3; }
+.number { fill: #0b5cad; font: 700 8px sans-serif; }
+.copy { margin-top: 1rem; }
+.copy p { margin: 0 0 0.5rem; }
+.copy b { font-size: 1.5rem; }
+.model, .ink { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.watching path { stroke: #12305c; stroke-dasharray: 1 2; animation: write var(--time) linear var(--delay) both; }
+@keyframes write { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
+
+/* The teaching part before the practice. The paper stays white at night, as in the practice. */
+.guide, .practice { scroll-margin-top: 5.5rem; }
+.key { display: grid; gap: 0.3rem; margin: 0 0 1.2rem; padding: 0; list-style: none; }
+.key li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: center; gap: 0.6rem; margin: 0; }
+.key svg { width: 100%; height: 1.1rem; background: #fff; border-radius: 4px; }
+.keyNumber { justify-self: stretch; text-align: center; color: #a3330b; background: #fff; border-radius: 4px; line-height: 1.4; }
+.card { margin: 0 0 1.2rem; padding: 0.9rem 1rem 1rem; background: var(--lu-surface); border: 1px solid var(--lu-border); border-radius: 10px; }
+.print { margin: 0 0 0.6rem; color: var(--lu-text-muted); }
+.print b { margin-right: 0.3rem; font-size: 1.8rem; line-height: 1.2; color: var(--lu-text); }
+.figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.8rem; }
+.figures p { margin: 0.5rem 0 0; font-size: 1rem; line-height: 1.45; }
+.words { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem 0.8rem; }
+.figures svg, .words svg { display: block; box-sizing: border-box; width: 100%; background: #fff; border: 1px solid #9bc3e6; border-radius: 8px; }
+.words svg { height: 9rem; }
+.guide button {
+  min-height: 44px; margin-top: 0.5rem; padding: 0.4rem 0.9rem; font: inherit; font-weight: 600; cursor: pointer;
+  color: var(--lu-text); background: var(--lu-surface); border: 2px solid var(--lu-border); border-radius: 8px;
+}
+.guide button:hover { border-color: var(--lu-blue); }
+.base { stroke: #3d86bd; stroke-width: 1.2; }
+.letter path, .mistake path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.letter .stroke { stroke: #12305c; }
+.letter .ghost { stroke: transparent; }
+.mistake path { stroke: #a3330b; }
+.start { fill: #a3330b; }
+.letter .start { stroke: #fff; stroke-width: 1.2; }
+.join { fill: none; stroke: #a3330b; stroke-width: 1.4; }
+.arrows path { fill: none; stroke: #a3330b; stroke-width: 1.3; stroke-linecap: round; }
+.guide marker path { fill: #a3330b; }
+.order { fill: #a3330b; font: 700 9px sans-serif; text-anchor: middle; }
+.no, .yes { font: 700 13px sans-serif; text-anchor: middle; }
+.no { fill: #a3330b; }
+.yes { fill: #1d6b3a; }
+.writing .ghost { stroke: #c9d2de; }
+.writing .stroke { stroke-dasharray: 1 2; animation: write var(--time) linear var(--delay) both; }
+.pen { fill: #a3330b; opacity: 0; animation: pen var(--time) linear var(--delay); }
+@keyframes pen { 0% { offset-distance: 0%; opacity: 1; } 100% { offset-distance: 100%; opacity: 1; } }
+@media (min-width: 640px) { .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); } .figures svg { height: 9rem; } }
+/* Without motion the letter still shows its order: it grows in six still steps. The page switches off every animation there, hence !important. */
+@media (prefers-reduced-motion: reduce) {
+  .watching path, .writing .stroke { animation: write var(--time) steps(6) var(--delay) both !important; }
+  .pen { display: none; }
+}
+
+.tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.tools button, .keys button {
+  min-height: 44px; padding: 0.4rem 0.9rem; font: inherit; font-weight: 600; cursor: pointer;
+  color: var(--lu-text); background: var(--lu-surface); border: 2px solid var(--lu-border); border-radius: 8px;
+}
+.tools button:hover, .keys button:hover { border-color: var(--lu-blue); }
+.tools button:disabled { cursor: default; opacity: 0.55; }
+.tools .main { color: var(--lu-on-primary-fill); background: var(--lu-blue); border-color: var(--lu-blue); }
+
+.count { margin: 0; color: var(--lu-text-muted); }
+.prompt { display: flex; align-items: center; gap: 1rem; margin: 0.5rem 0; font-size: 1.25rem; font-weight: 600; }
+.prompt img { height: 5rem; }
+.field {
+  width: 100%; max-width: 22rem; box-sizing: border-box; padding: 0.5rem 0.75rem; font: inherit; font-size: 1.6rem;
+  color: var(--lu-text); background: var(--lu-surface); border: 2px solid var(--lu-blue); border-radius: 8px;
+}
+.keys { display: grid; gap: 0.4rem; max-width: 22rem; margin: 0.75rem 0; }
+.keys > div { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.4rem; }
+.keys button { min-height: 52px; font-size: 1.5rem; }
+.keys > div:last-child button { font-size: 1rem; }
+.reply { min-height: 1.6em; margin: 0.5rem 0; font-weight: 600; }
+.right { color: var(--lu-state-correct-fg); }
+.wrong { color: var(--lu-state-wrong-fg); }

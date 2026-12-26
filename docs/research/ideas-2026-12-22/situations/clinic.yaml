@@ -1,0 +1,64 @@
+---
+id: clinic
+revision: 1
+level: A1
+edition: a1-v1
+requires: [how-many, what-time, days-and-months]
+title: Лікар
+replay: Повторіть, будь ласка.
+exit: До побачення!
+variants:
+  - id: wed
+    picture: clinic-work-mon-thu
+    alt: У понеділок я працюю. У середу є час. У четвер я працюю.
+    turns:
+      - id: day
+        prompt: Добрий день! У понеділок о дев’ятій можна?
+        choices:
+          - id: wed
+            say: Добрий день! Я працюю. У середу можна?
+            feedback: Добре.
+            next: time
+          - id: thu
+            say: Добрий день! Я працюю. У четвер можна?
+            feedback: У четвер я працюю.
+            next: retry
+      - id: time
+        prompt: У середу о другій є час.
+        choices:
+          - id: one
+            say: У середу о першій. Дякую!
+            feedback: О другій.
+            next: retry
+          - id: two
+            say: У середу о другій. Дякую!
+            feedback: Так, о другій.
+            next: finish
+    finish: Записано. До побачення!
+  - id: thu
+    picture: clinic-work-mon-wed
+    alt: У понеділок я працюю. У середу я працюю. У четвер є час.
+    turns:
+      - id: day
+        prompt: Добрий день! У понеділок о дев’ятій можна?
+        choices:
+          - id: wed
+            say: Добрий день! Я працюю. У середу можна?
+            feedback: У середу я працюю.
+            next: retry
+          - id: thu
+            say: Добрий день! Я працюю. У четвер можна?
+            feedback: Добре.
+            next: time
+      - id: time
+        prompt: У четвер о першій є час.
+        choices:
+          - id: one
+            say: У четвер о першій. Дякую!
+            feedback: Так, о першій.
+            next: finish
+          - id: two
+            say: У четвер о другій. Дякую!
+            feedback: О першій.
+            next: retry
+    finish: Записано. До побачення!

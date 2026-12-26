@@ -1,5 +1,6 @@
 """Sound of an A1 lesson: every Ukrainian word has a recording with a source, and the recording is whole and as loud
-as its neighbours. A speech recogniser listens once to each recording; what it doubts goes to a person.
+as its neighbours. A model listens once to each recording: one that says something else stops the lesson, and what is
+doubtful goes to a person. The rules for that are in ``vowels``.
 """
 
 from __future__ import annotations
@@ -9,11 +10,14 @@ import json
 import re
 import statistics
 import subprocess
+from collections.abc import Iterator
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
-from scripts.a1_course.page import CYRILLIC, Fault, Page, plain
+from scripts.a1_course import vowels
+from scripts.a1_course.page import ACUTE, CYRILLIC, Fault, Page, plain
 from scripts.a1_course.ukrainian import APOSTROPHE, page_words, words
 
 RATE = 16_000
@@ -22,7 +26,6 @@ LOUDER = 5.0  # dB from the middle of the lesson
 CUT = -25.0  # dB: a whole recording begins and ends much quieter than its loudest moment
 SOUND_FILE = re.compile(r"\.(?:mp3|m4a|og[ag]|opus|wav)$")
 TWO = " | "
-RECOGNISER = "small"  # faster-whisper; free, runs on this machine
 ANNA = "https://www.ukrainianlessons.com/"  # Anna Ohoiko's recordings, credited by her name
 LICENCE = re.compile(r"creativecommons\.org/(?:licenses/[a-z-]+/\d|publicdomain/(?:zero|mark)/\d)")
 COMMONS = "https://commons.wikimedia.org/wiki/File:"  # credited by a link to the file beside a link to its licence
@@ -37,20 +40,24 @@ def _said(text: str) -> str:
     return " ".join(word for word in _letters(text).split() if CYRILLIC.search(word))
 
 
+def _played(value: Any) -> Iterator[tuple[str, str]]:
+    """Each recording in the data of a component: its address and the text it is given for."""
+    for key, item in value.items() if isinstance(value, dict) else enumerate(value):
+        if isinstance(item, str) and SOUND_FILE.search(item):
+            said = value.get("text") or value.get("key_word") if isinstance(value, dict) else None
+            yield item, said or str(key)  # a list of sounds is written as {text: address}
+        elif isinstance(item, dict | list):
+            yield from _played(item)
+
+
 def recordings(page: Page) -> dict[str, str]:
     """Address of each recording on the page, with the Ukrainian text it is given for; two texts are joined by TWO."""
     found: dict[str, dict[str, str]] = {}
 
     def add(address: str, text: str) -> None:
-        found.setdefault(address, {}).setdefault(_said(text), text)
-
-    def walk(value: Any) -> None:
-        for key, item in value.items() if isinstance(value, dict) else enumerate(value):
-            if isinstance(item, str) and SOUND_FILE.search(item):
-                said = value.get("text") or value.get("key_word") if isinstance(value, dict) else None
-                add(item, said or str(key))  # a list of sounds is written as {text: address}
-            elif isinstance(item, dict | list):
-                walk(item)
+        texts, key = found.setdefault(address, {}), _said(text)
+        if key not in texts or (ACUTE in text and ACUTE not in texts[key]):  # the first one that shows the stress
+            texts[key] = text
 
     for button in page.soup.select("main button[data-say]"):
         label = " ".join(button.get_text().split())
@@ -60,12 +67,39 @@ def recordings(page: Page) -> dict[str, str]:
             next((text for text in (label, name) if words(text)), label if _said(label) else name),
         )
     for part in page.components:
-        walk(part.props)
+        for address, text in _played(part.props):
+            add(address, text)
     chosen = {}
     for address, texts in found.items():  # a word before the letter it shows, a letter before “Play”
         said = [text for text in texts.values() if words(text)] or [text for key, text in texts.items() if key]
         chosen[address] = TWO.join(said or [*texts.values()][:1])
     return chosen
+
+
+def _choices(value: Any) -> Iterator[tuple[frozenset[str], dict[str, Any]]]:
+    """Each question of an exercise with its options."""
+    if isinstance(value, dict) and isinstance(value.get("options"), list):
+        yield frozenset(plain(str(o.get("text")) if isinstance(o, dict) else str(o)) for o in value["options"]), value
+    elif isinstance(value, dict | list):
+        for item in value.values() if isinstance(value, dict) else value:
+            yield from _choices(item)
+
+
+def compared(page: Page, word: dict[str, str]) -> list[tuple[str, str]]:
+    """Two recordings that the learner tells apart by ear: their words differ in one near sound, and they play in one
+    question, or in two questions of an exercise with the same options, such as the pictures of a house and smoke.
+    ``word`` is what each recording should say, by address; the page itself may hide it."""
+    found: dict[tuple[str, str], None] = {}
+    for exercise in page.exercises:
+        together: dict[frozenset[str], set[str]] = {}
+        for part in exercise.parts:
+            for options, question in _choices(part.props):
+                together.setdefault(options, set()).update(address for address, _ in _played(question))
+        for played in together.values():
+            for pair in combinations(sorted(played & word.keys()), 2):
+                if vowels.told_apart(*(word[address] for address in pair)) is not None:
+                    found[pair] = None
+    return [*found]
 
 
 def measure(path: Path) -> dict[str, float]:
@@ -91,81 +125,112 @@ def measure(path: Path) -> dict[str, float]:
     }
 
 
-def _hear(paths: list[Path]) -> list[str]:
-    """What the recogniser hears. It may write only Cyrillic letters: “сто”, not “100”."""
-    from faster_whisper import WhisperModel
-
-    model = WhisperModel(RECOGNISER, device="cpu", compute_type="int8", cpu_threads=8)
-    vocabulary = model.hf_tokenizer.get_vocab().items()
-    latin = [number for token, number in vocabulary if number < 50257 and re.search("[A-Za-z0-9]", token)]
-    settings: dict[str, Any] = {"language": "uk", "beam_size": 5, "temperature": 0, "chunk_length": 10}
-    heard = []
-    for path in paths:
-        parts, _ = model.transcribe(
-            str(path),
-            suppress_tokens=[-1, *latin],
-            condition_on_previous_text=False,
-            without_timestamps=True,
-            **settings,
-        )
-        heard.append(" ".join(part.text.strip() for part in parts))
-    return heard
-
-
-def sources(page: Page, lesson_data: Path, site: Path) -> dict[str, str]:
-    """Where each recording comes from: the export ``recordings`` of the lesson's data, file name -> address. It is
-    read at every run, in CI too, so a changed source needs no receipt."""
+def sources(page: Page, lesson_data: Path, site: Path) -> dict[str, dict[str, str]]:
+    """What the lesson's data says of each recording, by file name: its ``source``, who speaks (``voice``) and what
+    (``uk``). It is the export ``recordings``, read at every run, in CI too, so a changed source needs no receipt."""
     if not recordings(page) or not lesson_data.is_file():
         return {}
     ask = f"""import * as lesson from {json.dumps(str(lesson_data.resolve()))};
         const known = Object.entries(lesson.recordings ?? {{}}).filter(([, item]) => typeof item?.source === "string");
-        console.log(JSON.stringify(known.map(([name, item]) => [name, item.source])));"""
+        console.log(JSON.stringify(known.map(([name, item]) => [name, item.source, item.voice ?? "", item.uk ?? ""])));"""
     bundle = [
         str(site / "node_modules/.bin/esbuild"),
         "--bundle",
         "--format=esm",
         "--log-level=error",
+        # Only Vite knows `import.meta.glob`, which the art register uses; here every drawing gets a stand-in address.
+        '--banner:js=import.meta.glob = () => new Proxy({}, { get: () => "drawing" });',
         *(f"--loader:.{kind}=empty" for kind in ("webp", "png", "jpg", "svg")),
     ]
     code = subprocess.run(bundle, input=ask, capture_output=True, check=True, timeout=60, text=True).stdout
     node = ["node", "--input-type=module", "-"]
     answer = subprocess.run(node, input=code, capture_output=True, check=True, timeout=60, text=True).stdout
-    return dict(json.loads(answer))
+    return {name: {"source": source, "voice": voice, "uk": uk} for name, source, voice, uk in json.loads(answer)}
+
+
+def _word(address: str, text: str, about: dict[str, dict[str, str]]) -> str:
+    """What a recording should say. The page hides the word where the learner must find it; the lesson's data has it."""
+    return text if vowels.sayable(text) else about.get(Path(address).stem, {}).get("uk", "")
+
+
+def _heard(fact: dict[str, Any], word: str) -> bool:
+    """Whether the receipt has the sounds and the stress of this recording for this word, or rightly has none."""
+    return fact.get("word") == word and "stress" in fact if vowels.sayable(word) else "word" not in fact
 
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def listen(page: Page, dist: Path, known: dict[str, Any]) -> dict[str, Any]:
-    """Facts about each recording. ``known`` is the receipt so far; a recording already heard is not heard again."""
+def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[str, str]]) -> dict[str, Any]:
+    """Facts about each recording. ``known`` is the receipt so far; a recording already heard is not heard again.
+    ``about`` comes from ``sources``."""
     found = {address: text for address, text in recordings(page).items() if (dist / address[1:]).is_file()}
-    new = [a for a in found if known.get(a, {}).get("sha256") != _sha256(dist / a[1:]) or known[a]["text"] != found[a]]
+    same = {
+        address
+        for address, text in found.items()
+        if known.get(address, {}).get("sha256") == _sha256(dist / address[1:]) and known[address]["text"] == text
+    }
+    word = {address: _word(address, text, about) for address, text in found.items()}
+    new = [a for a in found if a not in same or not _heard(known[a], word[a])]
     measured = {address: measure(dist / address[1:]) for address in new}
-    spoken = [address for address in new if words(found[address]) and measured[address]["seconds"]]
-    heard = dict(zip(spoken, _hear([dist / address[1:] for address in spoken]) if spoken else [], strict=True))
+    spoken = [address for address in new if vowels.sayable(word[address]) and measured[address]["seconds"]]
+    listened = vowels.hear_all((dist / address[1:], word[address]) for address in spoken) if spoken else []
+    heard = dict(zip(spoken, listened, strict=True))
     facts = {}
     for address, text in sorted(found.items()):
         if address in new:
-            path = dist / address[1:]
-            facts[address] = {
-                "text": text,
-                "sha256": _sha256(path),
-                **measured[address],
-                "heard": heard.get(address, ""),
-            }
+            # A person who listened to a word on the page need not do so again; for a new hidden word they must.
+            settled = address in same and "word" not in known[address] and vowels.sayable(text)
+            kept = {"listened": known[address]["listened"]} if settled and "listened" in known[address] else {}
+            digest = _sha256(dist / address[1:])
+            facts[address] = {"text": text, "sha256": digest, **measured[address], **kept}
+            if address in heard:
+                facts[address] |= {"word": word[address], **heard[address]}
         else:
             facts[address] = dict(known[address])
     return facts
 
 
-def sound_doubts(facts: dict[str, Any]) -> list[str]:
-    """Recordings in which the recogniser hears something else. A person listens and sets "listened": true."""
-    return [
-        f"{address} should say “{fact['text']}”, the recogniser hears “{fact['heard']}”"
+def sound_verdicts(
+    page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]]
+) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
+    """Recordings that say something else, and recordings a person must listen to: (address, reason). The person sets
+    "listened": true in the receipt; that settles a doubt, not a recording that is wrong."""
+    said = {
+        address: (about.get(Path(address).stem, {}).get("voice"), fact["word"], fact)
         for address, fact in facts.items()
-        if words(fact["text"]) and _letters(fact["heard"]) != _letters(fact["text"]) and not fact.get("listened")
+        if "word" in fact
+    }
+    middle = vowels.centres(said.values())
+    results: list[tuple[tuple[str, ...], tuple[list[str], list[str]]]]
+    results = [((a,), vowels.judge(word, fact, middle.get(voice))) for a, (voice, word, fact) in said.items()]
+    pairs = compared(page, {address: word for address, (_, word, _) in said.items()})
+    results += [((a, b), vowels.judge_pair(said[a], said[b])) for a, b in pairs]
+    results += [((a,), ([], ["nothing says which words it has"])) for a in facts if a not in said]
+    wrong = [(addresses[0], reason) for addresses, (stops, _) in results for reason in stops]
+    doubtful = [
+        (address, reason)
+        for addresses, (_, doubts) in results
+        if not all(facts[address].get("listened") for address in addresses)
+        for address in addresses
+        for reason in doubts
     ]
+    return wrong, doubtful
+
+
+def said_faults(page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]]) -> list[Fault]:
+    """Recordings that say something else, that a person must listen to, or that nobody has heard: a receipt from
+    before this check holds no sounds, and does not count as passed. ``about`` comes from ``sources``."""
+    now = {address: facts[address] for address in recordings(page) if address in facts}
+    word = {address: _word(address, fact["text"], about) for address, fact in now.items()}
+    old = [a for a, fact in now.items() if not _heard(fact, word[a]) and (fact["seconds"] or "word" in fact)]
+    wrong, doubtful = sound_verdicts(page, {a: fact for a, fact in now.items() if a not in old}, about)
+    found = [*wrong, *((a, f'a person must listen, then set "listened" in the receipt: {why}') for a, why in doubtful)]
+    if old:
+        some = f"{len(old)} of {len(now)}, such as {old[0]}"
+        found.append(("recordings", f"nobody has heard which sounds they say ({some}); run the check with --receipts"))
+    return [Fault(page.lesson, place, reason) for place, reason in found]
 
 
 def _credited(page: Page, source: str) -> bool:
@@ -181,9 +246,14 @@ def _credited(page: Page, source: str) -> bool:
 
 
 def sound_faults(
-    page: Page, dist: Path, facts: dict[str, Any], source_of: dict[str, str], table: list[dict]
+    page: Page,
+    dist: Path,
+    facts: dict[str, Any],
+    about: dict[str, dict[str, str]],
+    table: list[dict],
 ) -> list[Fault]:
-    """``source_of`` comes from ``sources``, ``table`` is words.tsv."""
+    """``about`` comes from ``sources``, ``table`` is words.tsv."""
+    source_of = {name: item["source"] for name, item in about.items()}
     found: list[tuple[str, str]] = []
     on_page = recordings(page)
     heard = {letters for text in on_page.values() for letters in _letters(text).split()}

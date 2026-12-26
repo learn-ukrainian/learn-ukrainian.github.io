@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The two Zakhars · Archive rescue</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f5f0e5; color: #172f32; font: 1rem/1.5 system-ui, sans-serif }
+  main { width: min(100% - 2rem, 960px); margin: 2rem auto }
+  header, footer, .row, .controls { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap }
+  header { border-block: 4px double; padding: .65rem 0; justify-content: space-between }
+  .label, header, legend { font: bold .82rem/1.5 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase }
+  .label { color: #854022 }
+  .intro { display: grid; grid-template-columns: 1fr 105px; align-items: center; column-gap: 1rem; margin: 1.4rem 0 }
+  .intro img { grid-area: 1 / 2 / 3 / 3 }
+  h1, blockquote { font-family: Georgia, serif; font-weight: normal; text-wrap: pretty }
+  h1 { font-size: clamp(2.4rem, 7vw, 4.8rem); margin: .25rem 0 .65rem; line-height: 1; letter-spacing: -.05em }
+  p, blockquote { margin: 0 }
+  .intro p { max-width: 72ch }
+  img { width: 100%; height: auto; border: 5px solid white; box-shadow: 0 2px 6px #172f3233; transform: rotate(3deg) }
+  fieldset { border: 0; padding: 0; margin: 0 }
+  legend { padding: .5rem 0 }
+  .controls { gap: .45rem }
+  label, button { font: inherit; color: inherit; cursor: pointer; border: 1px solid #6e766e; padding: .65rem .85rem; border-radius: .25rem }
+  label { background: #fffdf6; flex: auto }
+  label:has(:checked) { background: #d7e7e1; box-shadow: inset 0 0 0 2px #185658 }
+  input { accent-color: #185658 }
+  :focus-visible, label:focus-within { outline: 3px solid #91411e; outline-offset: 3px }
+  .row { border-top: 1px solid #aeb0a4; padding: 1.1rem 0 }
+  #routes { margin: 1.2rem 0 0 }
+  .passage, .note { flex: 1 1 0 }
+  blockquote { font-size: 1.35rem; line-height: 1.25; margin-top: .3rem }
+  .note { background: #fffdf7; padding: .8rem 1rem; border-left: 4px solid #a34925 }
+  .note p { margin-top: .35rem }
+  .arrow { font: 2rem Georgia, serif }
+  a { color: #115b60; text-underline-offset: .18em }
+  button { background: #173c3f; color: white; font-weight: 600 }
+  button.secondary { background: transparent; color: #173c3f }
+  #report { margin: .9rem 0; background: #f7dece; padding: 1rem }
+  #report.pass { background: #d7e7e1 }
+  details { margin-top: 1.4rem }
+  summary { cursor: pointer; font-weight: 600 }
+  footer { margin-top: 1.25rem; padding: .8rem 0; border-top: 1px solid; font-size: .88rem }
+  @media (max-width: 640px) {
+    main { margin: 1rem auto }
+    .intro { grid-template-columns: 1fr 64px }
+    .intro img { grid-row: 1 }
+    .intro p { grid-column: 1 / -1; margin-top: .75rem }
+    .row { display: block }
+    .arrow { display: none }
+    .note { margin-top: .7rem }
+    label { flex-basis: 100% }
+  }
+</style>
+<main>
+  <header><span>Archive rescue &nbsp; / &nbsp; Lviv</span><span>Simulated restore · 2 of 2 records present</span></header>
+  <section class="intro">
+    <div><span class="label" id="case"></span><h1></h1></div>
+    <img src="young.webp" width="260" height="412" alt="Ivan Franko in 1875">
+    <p>Every link opens. Does it tell the truth? Read the two passages and the notes they lead to.
+      Choose how to rebuild the index, then put your repair through a second restore.</p>
+  </section>
+  <fieldset>
+    <legend>Match each passage to a source by</legend>
+    <div class="controls">
+      <label><input type="radio" name="key" value="name" checked> First name</label>
+      <label><input type="radio" name="key" value="order"> Position in the backup</label>
+      <label><input type="radio" name="key" value="refs"> Saved note numbers</label>
+    </div>
+  </fieldset>
+  <div id="routes" aria-live="polite"></div>
+  <p id="order" class="label" aria-live="polite" style="margin-bottom:.55rem"></p>
+  <div class="controls">
+    <button id="test">Test both file orders</button>
+    <button id="shuffle" class="secondary">Reverse files</button>
+    <button id="next" class="secondary">Try the other case</button>
+  </div>
+  <div id="report" role="status" hidden></div>
+  <details>
+    <summary>Inspect the backup</summary>
+    <p id="manifest"></p>
+    <p>The fault is invented. These English summaries follow the numbered paragraphs and evidence notes of
+      <a href="https://learn-ukrainian.github.io/bio/ivan-franko/">Ivan Franko’s biography</a>.
+      The two records in each case bundle the notes for two different people. Links to the originals require internet access.</p>
+  </details>
+  <footer>Portrait of Ivan Franko, Drohobych, 1875 · <a href="https://commons.wikimedia.org/wiki/File:Ivan_Franko.jpg">Frey, public domain</a></footer>
+</main>
+<script>
+  // Each pair preserves the biography's paragraph n and complete evidenceRefs for this snapshot.
+  const cases = [
+    {
+      title: 'The two Zakhars', name: 'Zakhar',
+      passages: [
+        [60, [40], 'In Tukhlya, Zakhar is offered his son’s freedom if he lets the army leave the valley.'],
+        [147, [87], 'Zakhar walks from Nahuievychi to attend his brother Ivan’s funeral.']
+      ],
+      files: [
+        [[40], 'Zakhar Berkut', 'A character in Franko’s fiction. Chapter seven describes the proposed exchange.'],
+        [[87], 'Zakhar Franko', 'Ivan’s brother. The account of the funeral records his journey on foot.']
+      ]
+    },
+    {
+      title: 'The two Olhas', name: 'Olha',
+      passages: [
+        [70, [42, 43], 'In May, Olha and Ivan marry in Kyiv.'],
+        [71, [12, 44], 'A book of wedding songs collected by Olha and edited by Ivan appears in Kraków.']
+      ],
+      files: [
+        [[42, 43], 'Olha Khoruzhynska', 'Biographical evidence and correspondence document the couple’s wedding.'],
+        [[12, 44], 'Olha Roshkevych', 'The preface and the museum’s copy identify the woman who collected the songs.']
+      ]
+    }
+  ];
+  const el = selector => document.querySelector(selector);
+  let current = 0, reversed = false;
+  const key = () => el('input:checked').value;
+  const data = () => cases[current];
+  const files = reverse => reverse ? [...data().files].reverse() : data().files;
+  function resolve(refs, index, list) {
+    if (key() === 'order') return [list[index]];
+    if (key() === 'name') return [list.find(([, person]) => person.split(' ')[0] === data().name)];
+    return list.filter(([ids]) => ids.some(id => refs.includes(id)));
+  }
+  function render() {
+    el('#report').hidden = true;
+    el('h1').textContent = document.title = data().title;
+    el('#case').textContent = 'Ivan Franko  /  Case 0' + (current + 1);
+    el('#order').textContent = reversed ? 'Viewing reversed order' : 'Viewing original order';
+    el('#manifest').textContent = data().passages.map(([n, refs]) => '¶' + n + ' → ' + refs.join(' + ')).join('  ·  ')
+      + '. File order — ' + files(reversed).map(([ids]) => '[' + ids.join(', ') + ']').join(' then ') + '.';
+    const rows = data().passages.map(([n, refs, text], i) => {
+      const row = document.createElement('section');
+      row.className = 'row';
+      row.innerHTML = '<div class="passage"><span class="label">Passage ' + n + '</span><blockquote>' + text
+        + '</blockquote></div><span class="arrow" aria-hidden="true">→</span>';
+      for (const [ids, person, description] of resolve(refs, i, files(reversed))) {
+        const note = document.createElement('div');
+        note.className = 'note';
+        note.innerHTML = '<strong>' + person + '</strong><p>' + description + '</p>';
+        for (const id of ids) {
+          const link = document.createElement('a');
+          link.href = 'https://learn-ukrainian.github.io/bio/ivan-franko/#e' + id;
+          link.textContent = 'Note ' + id;
+          note.append(link, ' ');
+        }
+        row.append(note);
+      }
+      return row;
+    });
+    el('#routes').replaceChildren(...rows);
+  }
+  el('fieldset').onchange = render;
+  el('#shuffle').onclick = () => { reversed = !reversed; render(); };
+  el('#next').onclick = () => {
+    current = 1 - current;
+    reversed = current === 1;
+    el('input[value="name"]').checked = true;
+    render();
+  };
+  el('#test').onclick = () => {
+    const scores = [false, true].map(reverse => data().passages.filter(([, refs], i) => {
+      const ids = resolve(refs, i, files(reverse)).flatMap(([numbers]) => numbers);
+      return ids.length === refs.length && refs.every(id => ids.includes(id));
+    }).length);
+    const pass = scores.every(score => score === 2);
+    const report = el('#report');
+    report.className = pass ? 'pass' : '';
+    report.textContent = 'Original order ' + scores[0] + '/2 · Reversed ' + scores[1] + '/2. '
+      + (pass ? 'Recovered. Every passage keeps all its evidence in both orders. Try the other case.'
+        : key() === 'order' ? 'A lucky ordering hides the error. Reverse the files to see who trades places.'
+        : 'A name search stops at the first match. One person disappears from the story. Try another key.');
+    report.hidden = false;
+  };
+  render();
+</script>
+</html>

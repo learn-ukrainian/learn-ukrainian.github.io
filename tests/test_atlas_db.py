@@ -327,3 +327,88 @@ def test_curated_aliases_loaded(tmp_path):
     aliases = dict(conn.execute("SELECT alias, target_slug FROM aliases WHERE source = 'curated'").fetchall())
     assert aliases == {"проєк": "проєкт", "proiek": "проєкт"}
     conn.close()
+
+
+@pytest.mark.parametrize("nested", [False, True])
+def test_unnamed_meaning_is_rejected_before_replacing_the_database(tmp_path, nested):
+    manifest = _manifest(tmp_path)
+    data = json.loads(manifest.read_text())
+    target = data["entries"][0]
+    if nested:
+        target["heteronyms"] = [{"headword": "пра́пор", "definition_cards": [{"definitions": ["probe"]}]}]
+    else:
+        target["enrichment"]["meaning"]["source"] = " "
+    manifest.write_text(json.dumps(data))
+    db = tmp_path / "atlas.db"
+    db.write_bytes(b"untouched")
+    with pytest.raises(ValueError, match="unnamed Atlas definition"):
+        atlas_db.migrate_manifest(manifest, db)
+    assert db.read_bytes() == b"untouched"
+
+
+def test_legacy_search_evidence_cannot_become_an_unnamed_article_or_stage_a_card(tmp_path):
+    manifest = _manifest(tmp_path)
+    data = json.loads(manifest.read_text())
+    target = data["entries"][0]
+    cards = [{"id": "sum20", "definitions": ["index only"]}, {"source": "named", "definitions": ["visible"]}]
+    target["enrichment"]["definition_cards"] = cards
+    manifest.write_text(json.dumps(data))
+    db = tmp_path / "atlas.db"
+    atlas_db.migrate_manifest(manifest, db)
+    with sqlite3.connect(db) as conn:
+        payload = conn.execute("SELECT payload_json FROM article_payloads WHERE slug=?", (target["url_slug"],)).fetchone()
+        assert json.loads(payload[0])["enrichment"]["definition_cards"] == cards[1:]
+        assert json.loads(conn.execute("SELECT payload_json FROM enrichment WHERE section='definition_cards'").fetchone()[0]) == cards
+
+    data["stage_a_descriptions"] = {}
+    target.pop("gloss")
+    manifest.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="unnamed Atlas definition"):
+        atlas_db.migrate_manifest(manifest, db)
+
+
+def test_stage_a_rejects_restored_anonymous_gloss_even_beside_a_sourced_meaning(tmp_path, monkeypatch):
+    from scripts.lexicon import source_heteronyms
+    from scripts.lexicon.source_heteronyms import description_digest
+
+    manifest = _manifest(tmp_path)
+    data = json.loads(manifest.read_text())
+    target = data["entries"][0]
+    target.update(heteronyms=[], entry_type="lemma")
+    data["stage_a_projection"] = {target["url_slug"]: source_heteronyms.projection_digest(target)}
+    monkeypatch.setattr(source_heteronyms, "STAGE_A_ROUTES_SHA256",
+                        source_heteronyms.projection_digest([target["url_slug"]]))
+    data["stage_a_descriptions"] = {
+        e["url_slug"]: description_digest(e["gloss"]) for e in data["entries"] if e.get("gloss")
+    }
+    manifest.write_text(json.dumps(data))
+    db = tmp_path / "atlas.db"
+    assert atlas_db.migrate_manifest(manifest, db)["articles"] == 3
+    data["entries"][0]["gloss"] = "стяг"
+    manifest.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="unapproved Atlas description"):
+        atlas_db.migrate_manifest(manifest, db)
+
+
+@pytest.mark.parametrize("change", ["drop_array", "drop_route", "drop_seal", "sibling_field"])
+def test_enrolled_route_cannot_reactivate_bundled_or_unbound_content(tmp_path, monkeypatch, change):
+    from scripts.lexicon import source_heteronyms as sources
+
+    path = _manifest(tmp_path)
+    entry = {"url_slug": "held", "lemma": "held", "heteronyms": [], "gloss": None, "entry_type": "lemma"}
+    data = {"entries": [entry], "stage_a_descriptions": {},
+            "stage_a_projection": {"held": sources.projection_digest(entry)}}
+    monkeypatch.setattr(sources, "STAGE_A_ROUTES_SHA256", sources.projection_digest(["held"]))
+    if change == "drop_array":
+        del entry["heteronyms"]
+    elif change == "drop_route":
+        data["entries"] = []
+    elif change == "drop_seal":
+        data["stage_a_projection"] = {}
+    else:
+        entry["wiki_reference"] = {"wikipedia": {"summary": "other reading"}}
+    path.write_text(json.dumps(data))
+    db = tmp_path / "atlas.db"
+    with pytest.raises(ValueError, match="Stage A"):
+        atlas_db.migrate_manifest(path, db)
+    assert not db.exists()

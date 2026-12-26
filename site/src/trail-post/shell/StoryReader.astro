@@ -44,7 +44,7 @@ const imageProps = ({ file, width, height, alt }: Story['opening']) => ({
       <div class="wrap title">
         <div class="intro">
           <div class="era">{story.role} <i></i> {story.period}</div>
-          <h1 class:list={{ long: /\p{L}{11}/u.test(story.title) }}>{story.title}</h1>
+          <h1 class:list={{ long: /\p{L}{11}/u.test(story.title), longest: /\p{L}{13}/u.test(story.title) }}>{story.title}</h1>
           <div class="start"><a href="#ch1">Читати →</a><span>{story.duration}</span></div>
           <div class="bookmark only-js">
             <a hidden id="resume">{labels.resume.uk}</a>

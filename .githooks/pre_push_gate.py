@@ -105,10 +105,12 @@ OVERLAY_PATHSPECS = (
 # The output roots of the installed agent deployer (``lu_machinery.agent_deploy``, which
 # ``npm run agents:deploy`` runs). An ignored file below one of them is accepted only when the deployer's
 # isolated ``--check --print-manifest --inputs-commit <outgoing commit>`` succeeds and lists it: the
-# installed release and the commit's descriptor and sources then fix its bytes and mode (#12387, #13032).
+# proving release and the commit's descriptor and sources then fix its bytes and mode (#12387, #13032).
 DEPLOY_ROOTS = (".claude/", ".codex/", ".agent/", ".agents/")
 DEPLOY_CHECK_TIMEOUT_S = 120.0
+FORMER_DEPLOY_RELEASE_LIMIT = 3
 DEPLOY_IDENTITY_RE = re.compile(r"[0-9a-f]{64}")
+DEPLOY_OUTPUT_DRIFT_RE = re.compile(r"(?:^deployment drift: |; )(?:output drift: |ownership manifest drift(?:;|$))")
 
 
 class GateOutcome(Exception):
@@ -280,18 +282,17 @@ def is_regenerable_dependency_input(path: str, *, root: Path, tracked: set[str])
     return False
 
 
-def deployed_outputs(root: Path, head: str) -> tuple[set[str], str]:
-    """The outputs the installed deployer verifies in ``root`` for commit ``head``, and its identity.
+def check_deployed_outputs(interpreter: Path, root: Path, head: str) -> tuple[set[str], str]:
+    """The outputs one installed deployer verifies for commit ``head``, and its manifest identity.
 
-    Runs ``lu_machinery.agent_deploy --check --print-manifest --inputs-commit <head>`` under this
+    Runs ``lu_machinery.agent_deploy --check --print-manifest --inputs-commit <head>`` under the given
     interpreter with ``-I`` and a Git-free environment: the descriptor and product sources come from the
     commit's objects, the release from the installed wheel, and every planned output is verified by bytes
-    and mode. The identity is ``<release>:<configuration>`` from that manifest. Anything else (a failed or
-    timed-out check, malformed output) raises ``GateOutcome`` with the check's reason, so no file below a
-    deploy root is accepted.
+    and mode. The identity is ``<release>:<configuration>`` from that manifest. A failed, timed-out or
+    malformed check supplies no outputs.
     """
     command = [
-        sys.executable,
+        str(interpreter),
         "-I",
         "-m",
         "lu_machinery.agent_deploy",
@@ -312,10 +313,15 @@ def deployed_outputs(root: Path, head: str) -> tuple[set[str], str]:
             timeout=DEPLOY_CHECK_TIMEOUT_S,
         )
     except (OSError, subprocess.SubprocessError) as exc:
-        raise GateOutcome("deploy_unverified", f"the agent deployment check did not run: {exc}") from exc
+        raise GateOutcome(
+            "deploy_unverified", f"the agent deployment check did not finish ({type(exc).__name__})"
+        ) from exc
     if result.returncode != 0:
-        reason = result.stderr.decode("utf-8", errors="replace").strip().splitlines()
-        raise GateOutcome("deploy_unverified", reason[-1] if reason else f"exit {result.returncode}")
+        lines = result.stderr.decode("utf-8", errors="replace").strip().splitlines()
+        detail = lines[-1] if lines else f"exit {result.returncode}"
+        if result.returncode == 1 and detail.startswith("deployment drift: ") and DEPLOY_OUTPUT_DRIFT_RE.search(detail):
+            raise GateOutcome("deploy_output_drift", detail)
+        raise GateOutcome("deploy_unverified", detail)
     try:
         manifest = json.loads(result.stdout)
         files, release, configuration = manifest["files"], manifest["release"], manifest["configuration"]
@@ -330,11 +336,68 @@ def deployed_outputs(root: Path, head: str) -> tuple[set[str], str]:
     return set(files), f"{release}:{configuration}"
 
 
+def former_deploy_releases(current_python: Path) -> list[Path]:
+    """Find physical sibling product virtualenvs, newest first, from the bound interpreter."""
+    # Resolve the virtualenv alias, preserving bin/python's link to the shared base Python.
+    current = current_python.parent.parent.resolve(strict=True)
+    shelf = current.parent
+    if current_python.parent.name != "bin" or shelf.name != "product" or shelf.parent.name != ".releases":
+        return []
+    releases = []
+    for sibling in shelf.iterdir():
+        if sibling == current:
+            continue
+        try:
+            status = sibling.lstat()
+            if not stat.S_ISDIR(status.st_mode):
+                continue
+            config = (sibling / "pyvenv.cfg").lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISREG(config.st_mode):
+            releases.append((status.st_mtime_ns, sibling))
+    return [release for _, release in sorted(releases, reverse=True)[:FORMER_DEPLOY_RELEASE_LIMIT]]
+
+
+def deployed_outputs(root: Path, head: str) -> tuple[set[str], str]:
+    """Return one whole deployment proof, trying former releases only after output drift."""
+    current_python = Path(sys.executable)
+    try:
+        return check_deployed_outputs(current_python, root, head)
+    except GateOutcome as error:
+        current_failure = f"current release: {error.detail}"
+        if error.reason != "deploy_output_drift":
+            raise GateOutcome("deploy_unverified", f"{current_failure}; former releases checked: none") from error
+
+    try:
+        releases = former_deploy_releases(current_python)
+        base_python = current_python.resolve(strict=True)
+    except OSError as exc:
+        raise GateOutcome(
+            "deploy_unverified", f"{current_failure}; former releases checked: none (unavailable)"
+        ) from exc
+
+    checked = []
+    for release in releases:
+        checked.append(repr(release.name))
+        interpreter = release / "bin" / current_python.name
+        try:
+            target = interpreter.resolve(strict=True)
+            if interpreter.parent.resolve(strict=True) != interpreter.parent:
+                continue
+            if target != base_python and not target.is_relative_to(release):
+                continue
+            return check_deployed_outputs(interpreter, root, head)
+        except (OSError, GateOutcome):
+            continue
+    raise GateOutcome("deploy_unverified", f"{current_failure}; former releases checked: {', '.join(checked) or 'none'}")
+
+
 def reject_untracked_inputs(root: Path, head: str | None = None) -> str | None:
     """Refuse when untracked or ignored Python/config files could change the run but not the receipt.
 
     Two derived sets are not overlays: dependency directories proven by their lockfile, and the agent
-    files the installed deployer verifies for the outgoing commit ``head`` (default: ``HEAD``; #12387,
+    files an installed deployer verifies for the outgoing commit ``head`` (default: ``HEAD``; #12387,
     #13032). Returns the deployer identity that proved files (``deployed_outputs``), else ``None``.
     """
     # Names stay byte for byte (``git_records``): a text-mode read turns CR and CRLF into LF, so a
@@ -367,7 +430,7 @@ def reject_untracked_inputs(root: Path, head: str | None = None) -> str | None:
     if overlays:
         shown = ", ".join(overlays[:10]) + (f" (+{len(overlays) - 10} more)" if len(overlays) > 10 else "")
         stale = (
-            "Deployed agent files must be the installed deployer's verified outputs for the outgoing commit"
+            "Deployed agent files must be an installed deployer's verified outputs for the outgoing commit"
             f"{unverified}: rerun `npm run agents:deploy` after committing. "
             if any(path.startswith(DEPLOY_ROOTS) for path in overlays)
             else ""

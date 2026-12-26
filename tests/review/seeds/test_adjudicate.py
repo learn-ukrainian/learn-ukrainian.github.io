@@ -601,7 +601,7 @@ def _worktree_copy_of(repo_root: Path, tmp_path: Path) -> Path:
     # These trees are product-owned. Machinery dependencies come from the
     # installed release, rather than a second copy of the scripts tree.
     for relative in (
-        "audit", "build", "curriculum", "level_config.py", "lexicon", "practice", "rag",
+        "audit", "build", "curriculum", "level_config.py", "lexicon", "lib", "practice", "rag",
         "review/digest", "review/receipts", "review/validate", "verification", "wiki",
     ):
         (dest / "scripts" / relative).symlink_to(repo_root / "scripts" / relative)

@@ -13,6 +13,7 @@ import {
   resolveFallbackEpisodeHref,
 } from './ClipPlayer';
 import directStyles from './Direct.module.css';
+import { ukrainianLang } from './utils';
 
 interface DialogueExchange {
   /**
@@ -368,7 +369,7 @@ export default function DialogueBox({
                       {ex.emoji && <span>{ex.emoji} </span>}
                       {ex.speaker}
                     </div>
-                    <div className={directStyles.dialogueText}>{ex.text}</div>
+                    <div className={directStyles.dialogueText} lang={ukrainianLang(ex.text)}>{ex.text}</div>
                     {translation}
                     {!sharedCredit && hasCredit && (
                       <ClipCredit
@@ -386,7 +387,7 @@ export default function DialogueBox({
                     {ex.emoji && <span>{ex.emoji} </span>}
                     {ex.speaker}
                   </div>
-                  <div className={directStyles.dialogueText}>{ex.text}</div>
+                  <div className={directStyles.dialogueText} lang={ukrainianLang(ex.text)}>{ex.text}</div>
                   {translation}
                 </>
               )}

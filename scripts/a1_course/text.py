@@ -1,5 +1,5 @@
 """What the text of an A1 lesson must not hold: production notes, descriptions of sounds, orders outside an exercise,
-and directions in Ukrainian before the learner can read them."""
+directions in Ukrainian before the learner can read them, and a syllable called a beat."""
 
 from __future__ import annotations
 
@@ -8,9 +8,11 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-from scripts.a1_course.page import CYRILLIC, Fault, Line, Page
+from scripts.a1_course.page import CYRILLIC, Fault, Line, Page, plain
 from scripts.audit.check_lesson_text import scan_text
+from scripts.audit.cleaners import calculate_immersion
 from scripts.audit.content_surface_gates import scan_surface_text
+from scripts.curriculum.pedagogy_config import get_immersion_range
 
 PRODUCTION_NOTE = re.compile(
     r"\b\d+ min(?:ute)?s?\b|marks a recording|not counted|\bthis page\b|\bdraft\b|\bpreview\b|\bTODO\b|\bVERIFY\b"
@@ -31,6 +33,14 @@ ORDER = re.compile(
     r"|[Rr]emember|[Cc]ompare|[Ff]ind|[Ww]rite|[Tt]race|[Ll]earn(?! Ukrainian\b)|[Tt]ake|[Oo]pen|[Gg]o|[Pp]oint|[Cc]opy|[Tt]ype|[Ii]magine"
     r"|[Tt]hink|[Cc]over|[Cc]ount|[Mm]atch|[Pp]ick|[Uu]se|[Pp]ut|[Mm]ake|[Dd]o|[Dd]on[’']t|[Ll]et[’']s)\b(?! you\b)[^.!?]*)"
 )
+# A syllable is a syllable, also for a beginner. The beat of a song or a heart is another matter, so only a beat that is
+# counted, compared or placed in a word is meant.
+BEAT = re.compile(
+    r"\b(?:a|one|two|three|four|five|six|\d+|how many|each|every|first|second|third|last|next|strong(?:er|est)?"
+    r"|stressed|weak(?:er)?|long|short|extra)\s+beats?\b(?! of (?:the |a )?(?:heart|music|song|drum))"
+    r"|\bbeats? (?:in|of) (?:a|the|each|every|this|that) (?:word|name|greeting|phrase)\b",
+    re.I,
+)
 APOLOGY = "AI apology text"  # as the shared scan calls it
 TAUGHT_APOLOGY = re.compile(r"\bsorry,? (?:but )?I\b", re.I)
 # Units 1-6 explain in English and give directions in English; from unit 7 on, familiar directions are Ukrainian.
@@ -47,6 +57,8 @@ def _line_faults(line: Line, unit: int, title: str) -> Iterator[str]:
         yield f"a note about the making of the lesson, “{found[0]}”: {_described(line)}"
     if found := SOUND_DESCRIPTION.search(line.text):
         yield f"describes how something sounds, “{found[0]}”: {_described(line)}"
+    if found := BEAT.search(line.text):
+        yield f"calls a syllable a beat, “{found[0]}”: {_described(line)}"
     may_order = line.in_exercise or line.text == title  # the outline has titles such as “Don't wait!”
     if line.kind in ("text", "heading") and not may_order and (found := ORDER.search(line.text)):
         yield f"gives an order outside an exercise: “{found[1][:90]}”"
@@ -78,3 +90,25 @@ def text_faults(page: Page, unit: int) -> list[Fault]:
         faults += [Fault(page.lesson, line.place, f"{f['message']}: “{f['text']}”") for f in surface]
         faults += [Fault(page.lesson, line.place, f.problem) for f in scan_text(line.text, Path("lesson.md")) if f.level == "error"]  # fmt: skip
     return list(dict.fromkeys(faults))
+
+
+def unit_faults(page: Page, unit: int) -> list[Fault]:
+    """Apply the language roles and inclusive passage lengths in the course outline."""
+    faults = []
+    prose = " ".join(line.text for line in page.lines if line.kind in ("text", "heading") and not line.in_exercise)
+    minimum, maximum = get_immersion_range("a1", page.lesson)
+    print(f"lesson {page.lesson}: {calculate_immersion(prose):.1f}% Ukrainian in prose (advice: {minimum}–{maximum}%)")
+    low, high = ((15, 40), (40, 70), (70, 100), (100, 150), (150, 200))[(unit - 1) // 3]
+    if page.passage is None:
+        faults.append(Fault(page.lesson, "main text", "mark one passage with id=main-text"))
+    else:
+        count = len(re.findall(r"[а-яіїєґ]+(?:['’ʼ-][а-яіїєґ]+)*", plain(" ".join(page.passage))))
+        if not low <= count <= high:
+            faults.append(Fault(page.lesson, "main text", f"{count} Ukrainian words, unit {unit} needs {low}–{high}"))
+    for line in page.lines:
+        uk, en = CYRILLIC.search(line.text), re.search("[A-Za-z]", line.text)
+        if 4 <= unit <= 6 and line.key == "lesson-heading" and not (uk and en):
+            faults.append(Fault(page.lesson, line.place, "the heading needs Ukrainian and English"))
+        if unit >= 7 and line.key == "instruction" and en and not uk:
+            faults.append(Fault(page.lesson, line.place, "give familiar instructions in Ukrainian"))
+    return faults

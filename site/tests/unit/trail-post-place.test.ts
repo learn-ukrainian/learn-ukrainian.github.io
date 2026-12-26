@@ -17,6 +17,7 @@ import {
 } from '../../src/trail-post/place/store';
 import { initTrailPostLessonPlace } from '../../src/trail-post/place/lesson-place';
 import { initTrailPostHomePlace } from '../../src/trail-post/place/home-place';
+import { initTrailPostReader } from '../../src/trail-post/reader/controller';
 import { TRAIL_POST_STRINGS } from '../../src/trail-post/strings';
 
 class MemoryStorage implements StorageLike {
@@ -230,6 +231,19 @@ describe('Trail Post A1 local place store', () => {
     }
   });
 
+  test('Clear cannot discard an opt-out when reading or replacing the record fails', () => {
+    const storage = new MemoryStorage();
+    savePlacePosition(storage, { lesson: 'sounds-letters-and-hello', tab: 'activities', anchor: null });
+    setPlaceSavingEnabled(storage, false);
+    const original = storage.getItem(TRAIL_POST_A1_STORAGE_KEY);
+    storage.readThrows = new Error('read denied');
+    expect(clearPlaceRecord(storage)).toMatchObject({ ok: false, reason: 'unavailable' });
+    storage.readThrows = null;
+    storage.writeThrows = new Error('write denied');
+    expect(clearPlaceRecord(storage)).toMatchObject({ ok: false, reason: 'unavailable' });
+    expect(storage.getItem(TRAIL_POST_A1_STORAGE_KEY)).toBe(original);
+  });
+
   test('re-reading before save prevents resurrecting cleared or disabled records and handles blocked storage (defect class: concurrent_clear_or_disable_resurrected)', () => {
     const storage = new MemoryStorage();
     savePlacePosition(storage, {
@@ -358,15 +372,50 @@ describe('Trail Post A1 lesson place controller', () => {
     cancelBtn.click();
     expect(storage.data.has(TRAIL_POST_A1_STORAGE_KEY)).toBe(true);
 
-    // Confirm Clear removes only lu-trail:v1:a1-v1, keeps lu-theme, and halts further writes.
+    // Clear forgets the position, but the explicit opt-out must survive a new visit.
     slot.querySelector<HTMLButtonElement>('[data-tp-place-action="clear-open"]')!.click();
     slot.querySelector<HTMLButtonElement>('[data-tp-place-action="clear-confirm"]')!.click();
-    expect(storage.data.has(TRAIL_POST_A1_STORAGE_KEY)).toBe(false);
+    const cleared = storage.getItem(TRAIL_POST_A1_STORAGE_KEY);
+    expect(readPlaceRecord(storage)).toMatchObject({
+      status: 'ok', record: { enabled: false, lesson: null, tab: null, anchor: null },
+    });
     expect(storage.data.get('lu-theme')).toBe('dark');
     expect(slot.textContent).toContain(TRAIL_POST_STRINGS.clearPlaceDone.uk);
 
     document.getElementById('ex-check')!.click();
-    expect(storage.data.has(TRAIL_POST_A1_STORAGE_KEY)).toBe(false);
+    expect(storage.getItem(TRAIL_POST_A1_STORAGE_KEY)).toBe(cleared);
+    slot.querySelector<HTMLButtonElement>('[data-tp-place-action="resume-saving"]')!.click();
+    document.getElementById('tab-panel-3-tab')!.click();
+    expect(readPlaceRecord(storage)).toMatchObject({ record: { enabled: true, tab: 'resources' } });
+  });
+
+  test('Continue with a stale fragment must not return the keyboard tab stop to the old panel', () => {
+    const storage = new MemoryStorage();
+    savePlacePosition(storage, { lesson: 'sounds-letters-and-hello', tab: 'activities', anchor: null });
+    const slot = buildLessonFixtureDom();
+    window.history.replaceState(null, '', '/a1-v1/sounds-letters-and-hello/?tp-resume=1#lesson');
+    const reader = document.querySelector<HTMLElement>('.tp-reader')!;
+    cleanups.push(initTrailPostReader(reader), initTrailPostLessonPlace(slot, { storage }));
+
+    const selected = document.getElementById('tab-panel-2-tab')!;
+    expect(selected.getAttribute('aria-selected')).toBe('true');
+    selected.focus();
+    selected.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(document.activeElement).toBe(document.getElementById('tab-panel-3-tab'));
+    document.getElementById('ex-check')!.focus();
+    expect([...reader.querySelectorAll('[role="tab"][tabindex="0"]')]).toEqual([selected]);
+  });
+
+  test('a refused Stop write keeps keyboard focus on the no-save status without a live message', () => {
+    const storage = new MemoryStorage();
+    storage.writeThrows = new Error('storage denied');
+    const slot = buildLessonFixtureDom();
+    cleanups.push(initTrailPostLessonPlace(slot, { storage }));
+    const stop = slot.querySelector<HTMLButtonElement>('[data-tp-place-action="stop"]')!;
+    stop.focus();
+    stop.click();
+    expect(document.activeElement?.matches('[data-tp-place-status="no-save"]')).toBe(true);
+    expect(slot.contains(document.activeElement)).toBe(true);
   });
 
   test('cross-tab storage clear halts writes in an already open tab without resurrecting cleared data (defect class: second_tab_resurrects_cleared_place)', () => {
@@ -551,6 +600,23 @@ describe('Trail Post A1 home place controller', () => {
     cleanups.push(initTrailPostHomePlace(missingSlot, { storage }));
     expect(missingSlot.querySelector('[data-tp-continue-action]')).toBeNull();
     expect(missingSlot.textContent).toContain(TRAIL_POST_STRINGS.savedPlaceMissing.uk);
+  });
+
+  test('clearing on home must not silently resume saving or leave Continue pointing at deleted data', () => {
+    const storage = new MemoryStorage();
+    const position = { lesson: 'sounds-letters-and-hello', tab: 'activities', anchor: 'exercise:activities:1' };
+    savePlacePosition(storage, position);
+    const slot = buildHomeFixtureDom();
+    cleanups.push(initTrailPostHomePlace(slot, { storage }));
+    const click = (action: string) => slot.querySelector<HTMLButtonElement>(`[data-tp-place-action="${action}"]`)!.click();
+    click('stop');
+    click('clear-open');
+    click('clear-confirm');
+    expect(slot.querySelector('[data-tp-continue-action]')).toBeNull();
+    expect(document.activeElement).toBe(document.querySelector('[data-tp-start-action]'));
+    expect(savePlacePosition(storage, position)).toEqual({ ok: false, reason: 'disabled' });
+    click('resume-saving');
+    expect(savePlacePosition(storage, position).ok).toBe(true);
   });
 
   test('home stays functional on refused storage and damaged records and syncs on cross-tab storage clear (defect class: home_broken_on_storage_error_or_stale_tab)', () => {

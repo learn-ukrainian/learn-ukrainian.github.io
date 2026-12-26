@@ -1,5 +1,15 @@
 [
   {
+    "id": "course-a1-open",
+    "kind": "section",
+    "href": "/a1/",
+    "uk_title": "Новий курс A1 відкрито: урок 1",
+    "published": "2026-12-25T02:45:00Z",
+    "en_title": "New A1 course opens: Lesson 1",
+    "uk": "Відкриваємо новий курс української мови A1 з новим входом і першим уроком «Привіт!» — шість голосних, наголос, абетка й перші привітання. Попередній курс A1 із 55 модулів залишається доступним за окремим посиланням.",
+    "en": "The new A1 Ukrainian course opens with its new entrance and Lesson 1, “Hello!” — the alphabet, six vowels and stress, handwriting, and first greetings. The previous 55-module A1 course stays available through its own link."
+  },
+  {
     "id": "page-sophia-names",
     "kind": "section",
     "href": "/sophia-names/",
@@ -8,6 +18,16 @@
     "en_title": "Your Name on the Wall of Saint Sophia",
     "uk": "Століттями люди видряпували на стінах Софійського собору в Києві свої імена. Напишіть своє ім’я українською і подивіться, чи є там таке саме.",
     "en": "For centuries people scratched their names into the walls of Saint Sophia Cathedral in Kyiv. Type your name in Ukrainian and see whether the same one is there."
+  },
+  {
+    "id": "hist-rusalka-sich",
+    "kind": "collection",
+    "href": "/hist/",
+    "uk_title": "Дві нові розповіді з історії України",
+    "published": "2026-12-24T23:08:00Z",
+    "en_title": "Two new stories from the history of Ukraine",
+    "uk": "Чому 1837 року більшість примірників «Русалки Дністрової» не дійшла до читачів? І куди подалися запорожці, коли 1775 року російське військо зруйнувало їхню останню Січ на Дніпрі?",
+    "en": "Why did most copies of “Rusalka Dnistrova” not reach readers in 1837? And where did the Zaporozhian Cossacks go when Russian troops destroyed their last Sich on the Dnipro in 1775?"
   },
   {
     "id": "hist-pereiaslav-baturyn-kruty",

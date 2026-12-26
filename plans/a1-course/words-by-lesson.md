@@ -15,16 +15,9 @@ This page is written by `check_words.py --page` from `words.tsv`. Change the tab
 - **ма́ма** — mum · noun f · 2 9 18 37
 - **та́то** — dad · noun m · 2 9 22 24 25
 - **тут** — here · adverb · 2 9 25 37 92
-- **там** — there · adverb · 2 9 25
 - **так** — yes · particle · 2 9 12 20 30
 - **приві́т** 👂 — hi; hello · interjection · 3 9 10 25 92
 - **як** 👂 — how · adverb · 2 9 10 14 95
-- **до́бре** 👂 — well; fine; OK · adverb · 2 9 12 31
-
-**To understand**
-
-- **спра́ва** 👂 — matter; Як справи? = How are you? · noun f · 2
-- **мак** — poppy · noun m · 9
 
 ### 2. This is…
 
@@ -40,11 +33,13 @@ This page is written by `check_words.py --page` from `words.tsv`. Change the tab
 - **кіт** — cat; male cat · noun m · 3 9 20 40
 - **дя́кувати** 👂 — to thank; Дякую! = Thank you! · verb impf · 5 9 10 35
 - **будь ла́ска** 👂 — please; you're welcome · phrase · 3 9 16 27
+- **там** — there · adverb · 3 9 25
 
 **To understand**
 
 - **село́** — village · noun n · 5
 - **кіно́** — cinema; films · noun n · 9
+- **мак** — poppy · noun m · 9
 
 ### 3. Who is this?
 
@@ -80,11 +75,13 @@ This page is written by `check_words.py --page` from `words.tsv`. Change the tab
 - **хліб** — bread · noun m · 5 9 30 41
 - **магази́н** — shop · noun m · 7 9 31
 - **до поба́чення** 👂 — goodbye · phrase · 5 9 13 27
+- **до́бре** — well; fine; OK · adverb · 9 12 31
 
 **To understand**
 
 - **звук** — sound · noun m · 6
 - **лі́тера** — letter (of the alphabet) · noun f · 6
+- **спра́ва** — matter; Як справи? = How are you? · noun f · 9
 
 ### 5. Thank you!
 
@@ -412,9 +409,6 @@ No new words.
 - **п'ятдеся́т** — fifty · numeral · 24 26 31 43
 - **рік** — year · noun m · 24 26 34 47
 
-**To understand**
-
-
 ### 22. What does he look like?
 
 *Його волосся чорне. Він високий.*
@@ -634,9 +628,6 @@ No new words.
 - **дев'ятсо́т** — nine hundred · numeral · 35 36 84 87
 - **сімсо́т** — seven hundred · numeral · 32 36 87 97
 - **вісімсо́т** — eight hundred · numeral · 33 36 87 96
-
-**To understand**
-
 
 ### 32. At the market
 
@@ -1103,9 +1094,6 @@ No new words.
 - **одина́дцятий** — eleventh · ordinal · 52 55 57 84
 - **двана́дцятий** — twelfth · ordinal · 52 55 68 96
 
-**To understand**
-
-
 ### 52. A working day
 
 *Обідня перерва о дванадцятій.*
@@ -1564,9 +1552,6 @@ No new words.
 - **листопа́д** — November · noun m · 71 74 77 91
 - **гру́день** — December · noun m · 71 74 77 89
 - **народи́тися** — to be born · verb pf · 71 74 98
-
-**To understand**
-
 
 ### 71. When were you born?
 

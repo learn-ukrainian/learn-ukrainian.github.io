@@ -1,0 +1,51 @@
+---
+import Anagram from '../../components/Anagram';
+import CountSyllables from '../../components/CountSyllables';
+import DialogueBox from '../../components/DialogueBox';
+import FillIn from '../../components/FillIn';
+import GroupSort from '../../components/GroupSort';
+import Handwriting from '../../components/Handwriting';
+import ImageToLetter from '../../components/ImageToLetter';
+import { MarkTheWordsActivity } from '../../components/MarkTheWords';
+import MatchUpAloud from '../../components/MatchUpAloud';
+import Order from '../../components/Order';
+import Quiz from '../../components/Quiz';
+import SayWord from '../../components/SayWord';
+import StressWords from '../../components/StressWords';
+import TypeWords from '../../components/TypeWords';
+import WatchAndRepeat from '../../components/WatchAndRepeat';
+import type { LessonExercise } from './lesson';
+
+interface Props { exercise: LessonExercise; number: number }
+const { exercise: task, number } = Astro.props;
+/** Everything but the page's own fields goes to the exercise. */
+const own = <T extends LessonExercise>({ kind: _kind, name: _name, ...props }: T) => props;
+---
+<div class="exercise" data-exercise={number}>
+  <h3 class="name"><span>Exercise {number}.</span> {task.name}</h3>
+  {task.kind === 'quiz' && <Quiz client:visible englishOnly {...own(task)} />}
+  {task.kind === 'find' && <>
+    <p class="task">{task.instruction}</p>
+    {task.rows.map(({ instruction, ...row }) => (
+      <div class="find"><p class="big" lang="uk">{instruction}</p><MarkTheWordsActivity client:visible unit="letters" {...row} /></div>
+    ))}
+  </>}
+  {task.kind === 'picture-to-letter' && <ImageToLetter client:visible isUkrainian={false} {...own(task)} />}
+  {task.kind === 'handwriting' && <>
+    <Handwriting client:visible lines={task.lines} copy={task.copy} print={task.print} guided={task.guided} instruction={task.instruction} />
+    <p class="row">{task.sounds.map((word) => <SayWord url={word.url} text={word.text} />)}</p>
+  </>}
+  {task.kind === 'watch' && <WatchAndRepeat client:visible onClickOnly isUkrainian={false} {...own(task)} />}
+  {task.kind === 'fill-in' && <FillIn client:visible englishOnly {...own(task)} />}
+  {task.kind === 'syllables' && <CountSyllables client:visible isUkrainian={false} {...own(task)} />}
+  {task.kind === 'stress' && <StressWords client:visible {...own(task)} />}
+  {task.kind === 'anagram' && <Anagram client:visible isUkrainian={false} {...own(task)} />}
+  {task.kind === 'type' && <TypeWords client:visible {...own(task)} />}
+  {task.kind === 'match' && <MatchUpAloud client:visible {...own(task)} />}
+  {task.kind === 'order' && <Order client:visible isUkrainian={false} {...own(task)} />}
+  {task.kind === 'talk' && <>
+    <p class="task">{task.instruction}</p>
+    <DialogueBox client:visible isUkrainian={false} exchanges={task.exchanges} title={task.title} />
+  </>}
+  {task.kind === 'sort' && <GroupSort client:visible englishOnly {...own(task)} />}
+</div>

@@ -289,16 +289,21 @@ _EVENTS = {
 
 
 def _simulate(
-    github: dict[str, Any], *, failures: set[str] | None = None, full_suite: str = "false"
+    github: dict[str, Any],
+    *,
+    failures: set[str] | None = None,
+    full_suite: str = "false",
+    site_built: str = "true",
 ) -> tuple[dict[str, str], dict[str, str]]:
     """Return (job id -> success|skipped, job id -> evaluated check name) for ci.yml.
 
     Follows GitHub's rule: a job whose `if` has no status function carries an
     implicit success() and is skipped when any `needs` job did not succeed.
     Every job that runs is assumed to succeed unless a failure is injected.
-    A pr-scope job that succeeds reports ``full-suite=<full_suite>``; a skipped
-    one has no outputs.
+    A pr-scope job that succeeds reports ``full-suite=<full_suite>`` and a frontend
+    job ``run=<site_built>``; a skipped one has no outputs.
     """
+    outputs = {"pr-scope": {"full-suite": full_suite}, "frontend": {"run": site_built}}
     results: dict[str, str] = {}
     names: dict[str, str] = {}
     for job_id, job in _load("ci.yml")["jobs"].items():
@@ -310,8 +315,7 @@ def _simulate(
             "needs": {
                 need: {
                     "result": results[need],
-                    "outputs": {"full-suite": full_suite}
-                    if need == "pr-scope" and results[need] == "success" else {},
+                    "outputs": outputs.get(need, {}) if results[need] == "success" else {},
                 }
                 for need in needs
             },
@@ -395,6 +399,9 @@ def test_every_event_runs_every_job(event: str, full_suite: str) -> None:
         expected |= {"pr-invariants", "pr-scope"}
     assert skipped == expected
     assert names["ci-gate"] == "CI Gate"
+    # Only the site's own tests go when the diff cannot reach the site.
+    unbuilt, _ = _simulate(_EVENTS[event], full_suite=full_suite, site_built="false")
+    assert unbuilt == {**results, "frontend-tests": "skipped"}
 
 
 def test_merge_queue_always_executes_full_suite() -> None:
@@ -455,6 +462,7 @@ _GREEN = {
     "PR_AFFECTED": "success",
     "REPO_INVARIANTS": "success",
     "FRONTEND": "success",
+    "FRONTEND_TESTS": "success",
     "MDX_COMPILER": "success",
     "FLEET_SECURITY": "success",
     "DEPENDENCY_AUDIT": "success",
@@ -464,7 +472,7 @@ _GREEN = {
 
 
 def _run_gate(
-    event: str, *, action: str = "opened", full_suite: str = "false", **results: str
+    event: str, *, action: str = "opened", full_suite: str = "false", site_built: str | None = "true", **results: str
 ) -> subprocess.CompletedProcess[str]:
     # Candidate identity and ancestry belong to this fixture, not the source
     # checkout, which may contain only HEAD in a real queue shard.
@@ -512,6 +520,7 @@ def _run_gate(
             "HYDRATE": "hydrate-release-assets",
             "CHECKS": "checks",
             "FRONTEND": "frontend",
+            "FRONTEND_TESTS": "frontend-tests",
             "MDX_COMPILER": "mdx-compiler",
             "FLEET_SECURITY": "fleet-security",
             "DEPENDENCY_AUDIT": "dependency-audit",
@@ -524,6 +533,7 @@ def _run_gate(
         needs = {mapping.get(name, name): {"result": value} for name, value in jobs.items()}
         if needs["pr-scope"]["result"] == "success":
             needs["pr-scope"]["outputs"] = {"full-suite": full_suite}
+        needs["frontend"]["outputs"] = {} if site_built is None else {"run": site_built}
         event_path = Path(directory) / "event.json"
         event_path.write_text(raw_payload)
         result = subprocess.run(
@@ -596,6 +606,45 @@ def test_gate_requires_the_mdx_compiler_job(event: str) -> None:
     assert len(steps) == 1
     assert "if" not in steps[0]
     assert not steps[0].get("continue-on-error") and not job.get("continue-on-error")
+
+
+@pytest.mark.parametrize("event", ["pull_request", "merge_group", "schedule", "workflow_dispatch"])
+def test_gate_requires_the_site_tests_of_every_built_site(event: str) -> None:
+    """Defect class: a red or missing site test lands because the gate ignores its job.
+
+    The site's tests may be absent only when Frontend itself reports that it built
+    nothing; a missing or unknown report counts as built.
+    """
+    assert _run_gate(event).returncode == 0
+    assert _run_gate(event, site_built="false", FRONTEND_TESTS="skipped").returncode == 0
+    for built in ("true", None, "", "unknown"):
+        for status in ("failure", "cancelled", "skipped", ""):
+            result = _run_gate(event, site_built=built, FRONTEND_TESTS=status)
+            assert result.returncode != 0, (event, built, status, result.stdout)
+            assert f"frontend-tests: {status}, expected success" in result.stderr
+    # A result nobody expected is a wiring fault, not a pass.
+    assert _run_gate(event, site_built="false", FRONTEND_TESTS="success").returncode != 0
+
+
+def test_site_test_parts_cover_the_whole_browser_suite() -> None:
+    """Defect class: a browser test runs in no part because parts and total disagree."""
+    job = _load("ci.yml")["jobs"]["frontend-tests"]
+    parts = job["strategy"]["matrix"]["part"]
+    assert parts == [f"{part}/{len(parts)}" for part in range(1, len(parts) + 1)]
+    suite = [step for step in job["steps"] if "playwright test" in str(step.get("run", ""))]
+    assert len(suite) == 1
+    assert "if" not in suite[0]
+    assert suite[0]["env"]["PART"] == "${{ matrix.part }}"
+    assert suite[0]["run"].split()[2:] == ["--workers=2", "--forbid-only", '--shard="$PART"']
+    assert len(suite[0]["env"]["PWTEST_SHARD_WEIGHTS"].split(":")) == len(parts)
+    # The unit tests run in exactly one part that exists.
+    unit = [step for step in job["steps"] if "test:unit:ci" in str(step.get("run", ""))]
+    assert len(unit) == 1
+    assert [part for part in parts if unit[0]["if"] == f"matrix.part == '{part}'"] == ["1/4"]
+    # They read origin/main, which only a full-history checkout has.
+    checkout = job["steps"][0]["with"]
+    assert _interpolate(checkout["fetch-depth"], {"matrix": {"part": "1/4"}}) == "0"
+    assert not job.get("continue-on-error") and not any(step.get("continue-on-error") for step in job["steps"])
 
 
 def test_gate_requires_real_event_and_candidate_identity() -> None:
@@ -761,6 +810,34 @@ def test_ci_gate_guard_steps_lack_continue_on_error() -> None:
         assert "continue-on-error" not in step or not step["continue-on-error"], (
             f"Step {step.get('name')!r} must not have continue-on-error"
         )
+
+@pytest.mark.parametrize("mypy,boundary", [(0, 0), (1, 0), (0, 1), (2, 3)])
+def test_a_red_ratchet_beside_the_other_checks_fails_the_job(tmp_path: Path, mypy: int, boundary: int) -> None:
+    """Defect class: a check started in the background fails and nobody reads its result."""
+    steps = {step.get("name"): step for step in _load("ci.yml")["jobs"]["checks"]["steps"]}
+    start = steps["Start the mypy and package boundary ratchets"]
+    finish = steps["Mypy and package boundary ratchets"]
+    python = tmp_path / ".venv" / "bin" / "python"
+    python.parent.mkdir(parents=True)
+    python.write_text(
+        "#!/usr/bin/env bash\necho \"ran $2\"\n"
+        f"case $2 in lu_machinery.lint.mypy_ratchet) sleep 1; exit {mypy};; "
+        f"lu_machinery.lint.boundary_ratchet) exit {boundary};; esac\nexit 9\n"
+    )
+    python.chmod(0o755)
+    env = {**os.environ, "RUNNER_TEMP": str(tmp_path)}
+    for step in (start, finish):
+        assert "if" not in step and not step.get("continue-on-error")
+        result = subprocess.run(["bash", "-e", "-c", step["run"]], cwd=tmp_path, env=env, check=False,
+                                capture_output=True, text=True, timeout=30)
+        if step is start:
+            assert result.returncode == 0, result.stderr
+    assert result.returncode == (1 if mypy or boundary else 0), result.stdout
+    assert "ran lu_machinery.lint.mypy_ratchet" in result.stdout
+    assert "ran lu_machinery.lint.boundary_ratchet" in result.stdout
+    assert ("The mypy ratchet failed" in result.stdout) == bool(mypy)
+    assert ("The boundary ratchet failed" in result.stdout) == bool(boundary)
+
 
 def test_pr_affected_checks_are_required_and_defer_truthfully() -> None:
     """Missing or non-success changed-test proof must never admit a PR."""

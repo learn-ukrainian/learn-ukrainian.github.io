@@ -1,0 +1,64 @@
+---
+id: route
+revision: 1
+level: A1
+edition: a1-v1
+requires: [how-many, my-city, transport, around-the-city]
+title: Де зупинка?
+replay: Повторіть, будь ласка.
+exit: До побачення!
+variants:
+  - id: hotel
+    picture: fork-right-hotel-stop-left
+    alt: До готелю — прямо, потім направо. До вокзалу — прямо, потім наліво. Зупинка біля вокзалу.
+    turns:
+      - id: turn
+        prompt: Добрий день! Як дістатися до готелю?
+        choices:
+          - id: left
+            say: Добрий день! Ідіть прямо, потім наліво.
+            feedback: Наліво — до вокзалу.
+            next: retry
+          - id: right
+            say: Добрий день! Ідіть прямо, потім направо.
+            feedback: Так, направо.
+            next: stop
+      - id: stop
+        prompt: А де зупинка автобуса?
+        choices:
+          - id: hotel
+            say: Біля готелю.
+            feedback: Зупинка біля вокзалу.
+            next: retry
+          - id: station
+            say: Біля вокзалу.
+            feedback: Так, біля вокзалу.
+            next: finish
+    finish: Дякую! До побачення!
+  - id: station
+    picture: fork-right-hotel-stop-right
+    alt: До готелю — прямо, потім направо. До вокзалу — прямо, потім наліво. Зупинка біля готелю.
+    turns:
+      - id: turn
+        prompt: Добрий день! Як дістатися до вокзалу?
+        choices:
+          - id: left
+            say: Добрий день! Ідіть прямо, потім наліво.
+            feedback: Так, наліво.
+            next: stop
+          - id: right
+            say: Добрий день! Ідіть прямо, потім направо.
+            feedback: Направо — до готелю.
+            next: retry
+      - id: stop
+        prompt: А де зупинка автобуса?
+        choices:
+          - id: hotel
+            say: Біля готелю.
+            feedback: Так, біля готелю.
+            next: finish
+          - id: station
+            say: Біля вокзалу.
+            feedback: Зупинка біля готелю.
+            next: retry
+    finish: Дякую! До побачення!

@@ -1,0 +1,13 @@
+---
+import SayWord from '../../components/SayWord';
+import { parseProse, type Lesson, type Prose } from './lesson';
+
+interface Props { text: Prose; sounds?: Lesson['sounds'] }
+const tokens = parseProse(Astro.props.text, Astro.props.sounds);
+---
+{tokens.map((token) =>
+  token.type === 'sound' ? <SayWord url={token.sound.url} text={token.sound.text} />
+  : token.type === 'uk' ? <b lang="uk">{token.text}</b>
+  : token.type === 'em' ? <i>{token.text}</i>
+  : token.type === 'link' ? <a href={token.href}>{token.text}</a>
+  : token.text)}

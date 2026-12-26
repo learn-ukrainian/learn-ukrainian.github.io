@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import html
 import json
 from collections.abc import Callable
+from datetime import UTC, datetime
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -51,8 +53,12 @@ PARTS: dict[str, dict] = {
     "TypeWords": {"rows": [["н", "і"]], "items": [{"answers": ["ні"], "sound": said("ні")}]},
     "DialogueBox": {"isUkrainian": False, "exchanges": [{"text": "До́брий день!", "translationEn": "Hello!", "audioUrl": SOUND}]},
     "WatchAndRepeat": {"isUkrainian": False, "items": [{"video": "https://www.youtube.com/watch?v=hvB3VpcR3ZE", "letter": "А"}]},
-    "Handwriting": {"lines": ["мама", "так"], "copy": "так"},
+    "Handwriting": {"guided": True, "lines": ["К к", "мама", "так"], "copy": "так"},
 }  # fmt: skip
+TAUGHT_LETTERS = {
+    "letters": [{"capital": "К", "small": "к", "next": "а", "joinText": "It runs up to а."}],
+    "words": ["мама", "так"],
+}
 
 
 def encoded(value: object) -> list:
@@ -67,13 +73,15 @@ def island(name: str, props: dict, shown: str = "") -> str:
 
 
 def lesson(parts: dict[str, dict], *, title: str = "Hello!", number: str = "Lesson 1", text: str = "", letters: str = "",
-           after: str = "", shown: str = "") -> str:  # fmt: skip
+           after: str = "", shown: str = "", guide: str | None = None) -> str:  # fmt: skip
+    guide = f"<h3>How к is written</h3>{island('HandwritingGuide', TAUGHT_LETTERS) if guide is None else guide}"
     exercises = "".join(
-        f"<h3>Exercise {n}. {name}</h3>{island(name, {'instruction': 'Choose one.', **props}, shown)}"
+        f"{guide if name == 'Handwriting' else ''}<h3>Exercise {n}. {name}</h3>{island(name, {'instruction': 'Choose one.', **props}, shown)}"
         for n, (name, props) in enumerate(parts.items(), 1)
     )
     return (
-        f"<html><body><main><p>{number}</p><h1>{title}</h1><p>Ukrainian has no articles.</p>{text}{letters}{exercises}{after}"
+        f"<html><body><main><p>{number}</p><h1>{title}</h1><p>Ukrainian has no articles.</p>"
+        f"<p id='main-text'>{'кіт ' * 15}</p>{text}{letters}{exercises}{after}"
         "<section id='words'><h2>Words from this lesson</h2><ul><li><button>кіт</button><span>cat</span></li></ul></section>"
         "</main></body></html>"
     )
@@ -84,7 +92,7 @@ ALL_LETTERS = island("LetterGrid", {"letters": [
 ]})  # fmt: skip
 
 
-ROW = {"lesson": 1, "unit": 1, "title": "Hello!", "kind": "lesson"}
+ROW = {"lesson": 1, "unit": 1, "title": "Hello!", "kind": "lesson", "teaches": "letters", "closed_set": ""}
 TAUGHT = "кіт кит сир вона́ та́то ка́ва вода́ я зва́ти до́брий день так ні ма́ма"
 TABLE = [
     {"lesson": 1, "word": plain(word), "lemma": plain(word), "stressed": word, "also": "", "first_met": "read"}
@@ -145,7 +153,9 @@ def run(
 def test_a_good_lesson_passes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Defect class: a check that fails on good text, or an exercise type with a rule that no test covers."""
     assert PARTS.keys() == RULES.keys()
-    assert run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS)) == (0, "0 fault(s) in 1 lesson(s)\n")
+    code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS))
+    advice, result = out.splitlines()
+    assert "% Ukrainian" in advice and (code, result) == (0, "0 fault(s) in 1 lesson(s)")
 
 
 SORRY = "Sorry, I don't understand"
@@ -177,6 +187,14 @@ PAGE_FAULTS = [
     ({"after": f"<h3>Exercise 15. Mute</h3>{island('StressWords', PARTS['StressWords'])}"}, "is not told what to do"),
     ({"after": f"<h3>Exercise 15. New</h3>{island('Crossword', {})}"}, "the exercise type Crossword has no rule yet"),
     ({"after": f"<h2>More</h2>{island('Quiz', PARTS['Quiz'])}"}, "stands outside an exercise"),
+    ({"text": "<p>That greeting has two beats.</p>"}, "calls a syllable a beat, “two beats”"),
+    ({"text": "<p>Each beat in a word has a vowel.</p>"}, "calls a syllable a beat"),
+    ({"text": island("Quiz", {"questions": [{"optionWhy": ["The stronger beat is the last."]}]})}, "calls a syllable a beat"),
+    ({"guide": ""}, "no teaching part (HandwritingGuide) stands directly before the practice"),
+    ({"guide": island("HandwritingGuide", TAUGHT_LETTERS) + island("DialogueBox", PARTS["DialogueBox"])}, "no teaching part"),
+    ({"guide": island("HandwritingGuide", {**TAUGHT_LETTERS, "letters": []})}, "letters that nothing teaches: к"),
+    ({"guide": island("HandwritingGuide", {**TAUGHT_LETTERS, "words": []})}, "needs two or three joined words"),
+    ({"parts": {**PARTS, "Handwriting": {"lines": ["мама"]}}}, "does not link back to its teaching part"),
     ({"shown": "кіт has і in the middle."}, "the answer stands on the page before the learner answers"),
 ]  # fmt: skip
 
@@ -186,7 +204,7 @@ def test_a_fault_on_the_page_is_caught(
     change: dict, reason: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Defect class: a text, course or numbering fault reaches the reader."""
-    code, out = run(tmp_path, capsys, lesson(PARTS, **{"letters": ALL_LETTERS, **change}))
+    code, out = run(tmp_path, capsys, lesson(**{"parts": PARTS, "letters": ALL_LETTERS, **change}))
     assert (code, reason in out) == (1, True), out
 
 
@@ -279,6 +297,8 @@ def test_a_lesson_is_found_by_itself(
     [
         ("MarkTheWordsActivity", {"text": "Я ба́чу дім.", "correctWords": ["дім"]}),
         ("Handwriting", {"copy": None}),
+        ("Handwriting", {"print": True, "guided": None, "lines": ["Т т"], "copy": None}),  # printed letters need no teaching part
+        ("DialogueBox", {"exchanges": [{**PARTS["DialogueBox"]["exchanges"][0], "translationEn": "Two beats of music. My heart beats."}]}),
         ("FillIn", {"items": [{**PARTS["FillIn"]["items"][0], "mode": "orthography", "sentence": "с[blank]р",
                                "explanation": "", "optionWhy": ["No: сір.", "Yes: сир."]}]}),
         ("MatchUpAloud", {"pairs": [{**pair, "right": "a short word"} for pair in PARTS["MatchUpAloud"]["pairs"]]}),
@@ -306,8 +326,9 @@ def test_the_whole_outline_can_pass() -> None:
         faults += text.text_faults(page, 20)
     assert faults == []
 
-    page.lines = [Line(line, "talk", "text", False) for line in ("Lesson 2", "Дя́кую! Будь ла́ска!", "Як спра́ви?")]
-    assert course.course_faults(page, {"title": page.title}, words, tables.LETTERS) == []
+    page.lines = [Line(line, "talk", "text", False) for line in ("Lesson 2", "Дя́кую! Будь ла́ска!")]
+    page.passage = ["кіт"] * 15
+    assert course.course_faults(page, {**ROW, "lesson": 2, "title": page.title}, words, tables.LETTERS) == []
 
 
 def test_the_word_list_gives_the_meaning(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -417,8 +438,32 @@ def test_the_words_follow_the_word_table(
 ) -> None:
     """Defect class: a lesson uses words the learner has not met, or leaves out its own."""
     page = lesson(PARTS, letters=ALL_LETTERS, text=text)
-    code, out = run(tmp_path, capsys, page, table=table, row={**ROW, "kind": kind})
+    row = {**ROW, "kind": kind, "teaches": "review" if kind == "review" else "letters"}
+    code, out = run(tmp_path, capsys, page, table=table, row=row)
     assert (code, reason in out) == (1 if reason else 0, True), out
+
+
+def test_receipts_renew_sound_time_only_when_recording_changes(tmp_path: Path) -> None:
+    """Reusing a sound time after replacement would leave old teacher approvals in force."""
+    folder = tmp_path / "lesson-01"
+    folder.mkdir()
+    page = tmp_path / "dist/a1/lesson-01/index.html"
+    page.parent.mkdir(parents=True)
+    page.write_text(lesson({}), encoding="utf-8")
+    receipt = folder / "receipt.json"
+    old = "2001-01-01T00:00:00Z"
+    sound = {SOUND: {"sha256": "a" * 64, "loudness": -18}}
+    receipt.write_text(json.dumps({"ukrainian": {**facts(page), "phrases": []}, "sound": sound, "sound_recorded_at": old}))
+    course_data = SimpleNamespace(table={"lessons.tsv": [ROW], "words.tsv": TABLE}.__getitem__, LETTERS=[])
+    with patch.object(check, "listen", return_value=sound):
+        check.check_lesson(1, [page], course_data, tmp_path / "dist", tmp_path, tmp_path, write=True)
+        assert json.loads(receipt.read_text())["sound_recorded_at"] == old
+        sound[SOUND]["sha256"] = "b" * 64
+        check.check_lesson(1, [page], course_data, tmp_path / "dist", tmp_path, tmp_path, write=True)
+    renewed = json.loads(receipt.read_text())
+    assert renewed["sound"] == sound
+    timestamp = datetime.fromisoformat(renewed["sound_recorded_at"])
+    assert timestamp.tzinfo == UTC and timestamp > datetime.fromisoformat(old)
 
 
 def test_a_receipt_holds_what_the_dictionaries_say(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -446,12 +491,16 @@ def test_a_receipt_holds_what_the_dictionaries_say(tmp_path: Path, capsys: pytes
     places = ["--dist", str(tmp_path / "dist"), "--data", str(tmp_path), "--receipt-dir", str(tmp_path)]
     course = SimpleNamespace(table={"lessons.tsv": [ROW], "words.tsv": []}.__getitem__, LETTERS=["маотук"])
     problem = {"problems": [{"form": "кушать", "locations": [[1, 0, 6]]}]}
+    moved = {"word": "брати́", "phrase": "два брати́", "expected": ["бра́ти"]}
     with (
         patch.object(check, "tables", lambda: course),
         patch("scripts.verification.vesum.verify_words", lambda _: vesum),
         patch("scripts.verification.stress.verify_stresses", stresses),
         patch("scripts.verification.check_text.check_text", lambda **_: problem),
+        patch("scripts.verification.stress.check_sentence_stress", lambda text: [moved] if "брати" in text else []),
     ):
+        old = json.dumps({"ukrainian": {**facts(folder / "index.html")}})  # written before phrases were checked
+        (tmp_path / "lesson-01/receipt.json").write_text(old, encoding="utf-8")
         check.main([*places, "--receipts"])
         out = capsys.readouterr().out
         check.main([*places, "--receipts"])
@@ -462,6 +511,361 @@ def test_a_receipt_holds_what_the_dictionaries_say(tmp_path: Path, capsys: pytes
     assert receipt["words"]["олена"] == {"lemmas": ["Олена"], "stress": ["оле́на"], "name": "always"}
     assert receipt["words"]["роман"] == {"lemmas": ["Роман", "роман"], "stress": ["ро́ман", "рома́н"], "name": "always"}
     assert receipt["words"]["зима"]["name"] == "perhaps"
+    assert receipt["phrases"] == []
     assert receipt["russianisms"] == [{"form": "кушать", "place": "Hello!"}]
     assert "for a person: no dictionary has the stress of “кушать”" in out
     assert "for a person: “за́мок” can also be “замо́к”" in out
+
+
+def test_find_lessons_reads_public_a1_lesson_and_skips_preview_redirect(tmp_path: Path) -> None:
+    """Defect class: preview_redirect_collides_with_public_lesson_check."""
+    data = tmp_path / "data"
+    (data / "lesson-01").mkdir(parents=True)
+    dist = tmp_path / "dist"
+    public_page = dist / "a1/lesson-01/index.html"
+    public_page.parent.mkdir(parents=True)
+    public_page.write_text("<html><body><main><h1>Hello!</h1></main></body></html>", encoding="utf-8")
+    redirect_stub = dist / "preview/a1-lesson-01/index.html"
+    redirect_stub.parent.mkdir(parents=True)
+    redirect_stub.write_text(
+        '<!doctype html><meta http-equiv="refresh" content="0;url=/a1/lesson-01/">', encoding="utf-8"
+    )
+    assert check.find_lessons(dist, data) == {1: [public_page]}
+
+
+def test_known_bad_recording_hash_refused_in_other_lessons(tmp_path: Path) -> None:
+    """Defect class: a recording known to be wrong (dym.mp3 or kyiv.mp3) is copied under another name into lesson 4."""
+    bad_sha = next(iter(check.BAD_RECORDING_HASHES))
+    folder = tmp_path / "lesson-04"
+    folder.mkdir()
+    page = tmp_path / "dist/a1/lesson-04/index.html"
+    page.parent.mkdir(parents=True)
+    page.write_text(lesson(PARTS, letters=ALL_LETTERS, number="Lesson 4"), encoding="utf-8")
+    audio = tmp_path / "dist/audio/a1/lesson-04/renamed.mp3"
+    audio.parent.mkdir(parents=True)
+    audio.write_bytes(b"fake-audio")
+    receipt = folder / "receipt.json"
+    sound = {
+        "/audio/a1/lesson-04/renamed.mp3": {
+            "text": "кіт",
+            "sha256": bad_sha,
+            "seconds": 0.6,
+            "wait": 0.05,
+            "loudness": -18.0,
+            "edge": -50.0,
+            "word": "кіт",
+            "said": "кіт",
+            "instead": "",
+            "by": -3.0,
+            "away": 0.1,
+            "vowels": [],
+            "stress": [],
+        }
+    }
+    receipt.write_text(json.dumps({"ukrainian": facts(page), "sound": sound}), encoding="utf-8")
+    row4 = {**ROW, "lesson": 4}
+    course_data = SimpleNamespace(table={"lessons.tsv": [row4], "words.tsv": TABLE}.__getitem__, LETTERS=[])
+    faults = check.check_lesson(4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path)
+    assert any("known bad recording" in f.reason for f in faults), faults
+
+
+def test_case_3a_receipts_writes_sound_check_run_and_hand_typed_receipt_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class (case 3a): a hand-typed receipt.json without --receipts sound_check_run provenance passes a1_course.check."""
+    monkeypatch.setenv("LEARN_UKRAINIAN_SERVER_ROLE", "main-server")
+    folder = tmp_path / "lesson-04"
+    folder.mkdir()
+    page = tmp_path / "dist/a1/lesson-04/index.html"
+    page.parent.mkdir(parents=True)
+    page.write_text(lesson(PARTS, letters=ALL_LETTERS, number="Lesson 4"), encoding="utf-8")
+    audio = tmp_path / "dist/audio/a1/lesson-04/ok.mp3"
+    audio.parent.mkdir(parents=True)
+    audio.write_bytes(b"ok-audio")
+    receipt = folder / "receipt.json"
+    sound = {
+        "/audio/a1/lesson-04/ok.mp3": {
+            "text": "кіт",
+            "sha256": "b" * 64,
+            "seconds": 0.6,
+            "wait": 0.05,
+            "loudness": -18.0,
+            "edge": -50.0,
+            "word": "кіт",
+            "said": "кіт",
+            "instead": "",
+            "by": -3.0,
+            "away": 0.1,
+            "vowels": [],
+            "stress": [],
+        }
+    }
+    row4 = {**ROW, "lesson": 4}
+    course_data = SimpleNamespace(table={"lessons.tsv": [row4], "words.tsv": TABLE}.__getitem__, LETTERS=[])
+
+    # 1. Hand-typed receipt lacking sound_check_run is refused.
+    receipt.write_text(json.dumps({"ukrainian": {**facts(page), "phrases": []}, "sound": sound}), encoding="utf-8")
+    faults_hand = check.check_lesson(4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path)
+    assert any("sound_check_run" in f.reason for f in faults_hand), faults_hand
+
+    # 2. Running check_lesson(..., write=True) writes valid sound_check_run provenance matching sound_sha256.
+    with (
+        patch.object(check, "listen", return_value=sound),
+        patch.object(check, "ask_links", return_value={}),
+        patch.object(check, "link_faults", return_value=[]),
+        patch.object(check, "sound_verdicts", return_value=([], [])),
+        patch.object(check, "doubts", return_value=[]),
+        patch.object(check, "sound_faults", return_value=[]),
+        patch.object(check, "said_faults", return_value=[]),
+    ):
+        faults_written = check.check_lesson(
+            4,
+            [page],
+            course_data,
+            tmp_path / "dist",
+            tmp_path,
+            tmp_path,
+            write=True,
+            runner="final-reviewer-sol",
+            run_id="run-12345678",
+        )
+    assert faults_written == [], faults_written
+    written = json.loads(receipt.read_text(encoding="utf-8"))
+    run_meta = written["sound_check_run"]
+    assert run_meta["runner"] == "final-reviewer-sol"
+    assert run_meta["run_id"] == "run-12345678"
+    assert run_meta["host"] == "main-server"
+    assert run_meta["sound_sha256"].startswith("sha256-b64:")
+    assert "Yehor/w2v-xls-r-uk" in run_meta["models"]
+
+
+def test_round1_f3_f7_receipts_rehears_hand_typed_refuses_non_main_and_preserves_valid_unchanged(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class (PR C F3 & F7): --receipts stamps hand-typed sound without calling hear_all, stamps on non-main host, or churns run_id on unchanged valid receipts."""
+    from scripts.a1_course import sound as sound_mod
+    from scripts.a1_course import vowels as vowels_mod
+
+    folder = tmp_path / "lesson-04"
+    folder.mkdir()
+    (folder / "lesson.ts").write_text(
+        'export const recordings = { ok: { source: "https://ukrainianlessons.com/a", voice: "anna", uk: "кіт" } };',
+        encoding="utf-8",
+    )
+    page = tmp_path / "dist/a1/lesson-04/index.html"
+    page.parent.mkdir(parents=True)
+    page.write_text(
+        lesson(PARTS, letters=ALL_LETTERS, number="Lesson 4").replace(
+            "</main>",
+            '<p>Anna Ohoiko</p><button data-say="/audio/a1/lesson-04/ok.mp3">кіт</button></main>',
+        ),
+        encoding="utf-8",
+    )
+    audio = tmp_path / "dist/audio/a1/lesson-04/ok.mp3"
+    audio.parent.mkdir(parents=True)
+    audio.write_bytes(b"ok-audio-bytes")
+    audio_sha = hashlib.sha256(audio.read_bytes()).hexdigest()
+    receipt = folder / "receipt.json"
+    hand_sound = {
+        "/audio/a1/lesson-04/ok.mp3": {
+            "text": "кіт",
+            "sha256": audio_sha,
+            "seconds": 0.6,
+            "wait": 0.05,
+            "loudness": -18.0,
+            "edge": -50.0,
+            "word": "кіт",
+            "said": "кіт",
+            "instead": "",
+            "by": -3.0,
+            "away": 0.1,
+            "vowels": [],
+            "stress": [],
+        }
+    }
+    row4 = {**ROW, "lesson": 4}
+    course_data = SimpleNamespace(table={"lessons.tsv": [row4], "words.tsv": TABLE}.__getitem__, LETTERS=[])
+
+    # F3 part 1: hand-typed receipt (no sound_check_run) MUST trigger measure + hear_all rather than reusing invented entries.
+    receipt.write_text(
+        json.dumps({"ukrainian": {**facts(page), "phrases": []}, "sound": hand_sound}), encoding="utf-8"
+    )
+    hear_calls: list[list[tuple[Path, str]]] = []
+
+    def _fake_hear_all(items):
+        batch = list(items)
+        hear_calls.append(batch)
+        return [
+            {"said": "кіт", "instead": "", "by": -3.0, "away": 0.1, "vowels": [], "stress": []}
+            for _ in batch
+        ]
+
+    monkeypatch.setenv("LEARN_UKRAINIAN_SERVER_ROLE", "main-server")
+    with (
+        patch.object(sound_mod, "measure", return_value={"seconds": 0.6, "wait": 0.05, "loudness": -18.0, "edge": -50.0}),
+        patch.object(vowels_mod, "hear_all", side_effect=_fake_hear_all),
+        patch.object(check, "sources", return_value={"ok": {"source": "https://ukrainianlessons.com/a", "voice": "anna", "uk": "кіт"}}),
+        patch.object(check, "ask_links", return_value={}),
+        patch.object(check, "link_faults", return_value=[]),
+        patch.object(check, "sound_verdicts", return_value=([], [])),
+        patch.object(check, "doubts", return_value=[]),
+        patch.object(check, "sound_faults", return_value=[]),
+        patch.object(check, "said_faults", return_value=[]),
+    ):
+        faults_reheard = check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="final-reviewer-sol", run_id="run-reheard-1234",
+        )
+    assert hear_calls and len(hear_calls[0]) == 1, "expected vowels.hear_all to run on hand-typed receipt"
+    assert faults_reheard == [], faults_reheard
+    first_written = json.loads(receipt.read_text(encoding="utf-8"))
+    assert first_written["sound_check_run"]["run_id"] == "run-reheard-1234"
+
+    # F7: rerunning --receipts when sound is unchanged and already has valid sound_check_run preserves run_id & skips hear_all.
+    hear_calls.clear()
+    with (
+        patch.object(sound_mod, "measure", side_effect=AssertionError("should not re-measure unchanged valid receipt")),
+        patch.object(vowels_mod, "hear_all", side_effect=AssertionError("should not re-hear unchanged valid receipt")),
+        patch.object(check, "sources", return_value={"ok": {"source": "https://ukrainianlessons.com/a", "voice": "anna", "uk": "кіт"}}),
+        patch.object(check, "ask_links", return_value={}),
+        patch.object(check, "link_faults", return_value=[]),
+        patch.object(check, "sound_verdicts", return_value=([], [])),
+        patch.object(check, "doubts", return_value=[]),
+        patch.object(check, "sound_faults", return_value=[]),
+        patch.object(check, "said_faults", return_value=[]),
+    ):
+        faults_rerun = check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="another-reviewer", run_id="run-different-9999",
+        )
+    assert faults_rerun == [], faults_rerun
+    second_written = json.loads(receipt.read_text(encoding="utf-8"))
+    assert second_written["sound_check_run"] == first_written["sound_check_run"]
+
+    # F3 part 2: running --receipts on an unconfigured/non-main host must refuse to stamp main-server provenance.
+    receipt.write_text(
+        json.dumps({"ukrainian": {**facts(page), "phrases": []}, "sound": hand_sound}), encoding="utf-8"
+    )
+    monkeypatch.delenv("LEARN_UKRAINIAN_SERVER_ROLE", raising=False)
+    monkeypatch.delenv("LEARN_UKRAINIAN_MAIN_SERVER_HOST", raising=False)
+    with (
+        patch.object(sound_mod, "measure", return_value={"seconds": 0.6, "wait": 0.05, "loudness": -18.0, "edge": -50.0}),
+        patch.object(vowels_mod, "hear_all", side_effect=_fake_hear_all),
+        patch.object(check, "sources", return_value={"ok": {"source": "https://ukrainianlessons.com/a", "voice": "anna", "uk": "кіт"}}),
+        patch.object(check, "ask_links", return_value={}),
+        patch.object(check, "link_faults", return_value=[]),
+        patch.object(check, "sound_verdicts", return_value=([], [])),
+        patch.object(check, "doubts", return_value=[]),
+        patch.object(check, "sound_faults", return_value=[]),
+        patch.object(check, "said_faults", return_value=[]),
+    ):
+        faults_non_main = check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="laptop-user", run_id="run-laptop-1234",
+        )
+    assert any("main-server" in f.reason or "sound_check_run" in f.reason for f in faults_non_main), faults_non_main
+    non_main_written = json.loads(receipt.read_text(encoding="utf-8"))
+    assert "sound_check_run" not in non_main_written or non_main_written["sound_check_run"].get("host") != "main-server"
+
+    # F3 part 3: non-audio file (seconds=0.0, no model output) must NOT be stamped with sound_check_run.
+    receipt.write_text(
+        json.dumps({"ukrainian": {**facts(page), "phrases": []}, "sound": hand_sound}), encoding="utf-8"
+    )
+    monkeypatch.setenv("LEARN_UKRAINIAN_SERVER_ROLE", "main-server")
+    with (
+        patch.object(sound_mod, "measure", return_value={"seconds": 0.0, "wait": 0.0, "loudness": -180.0, "edge": -180.0}),
+        patch.object(vowels_mod, "hear_all", side_effect=AssertionError("empty audio has no spoken items")),
+        patch.object(check, "sources", return_value={"ok": {"source": "https://ukrainianlessons.com/a", "voice": "anna", "uk": "кіт"}}),
+        patch.object(check, "ask_links", return_value={}),
+        patch.object(check, "link_faults", return_value=[]),
+        patch.object(check, "sound_verdicts", return_value=([], [])),
+        patch.object(check, "doubts", return_value=[]),
+        patch.object(check, "sound_faults", return_value=[]),
+        patch.object(check, "said_faults", return_value=[]),
+    ):
+        faults_nonaudio = check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="final-reviewer-sol", run_id="run-nonaudio-1234",
+        )
+    assert any("sound_check_run" in f.reason for f in faults_nonaudio), faults_nonaudio
+    nonaudio_written = json.loads(receipt.read_text(encoding="utf-8"))
+    assert "sound_check_run" not in nonaudio_written
+
+
+def test_round2_r2_1_receipts_preserves_listened_mark_on_doubtful_recording(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class (PR C R2-1): re-running --receipts after setting listened=true on a doubtful recording deletes listened."""
+    from scripts.a1_course import sound as sound_mod
+    from scripts.a1_course import vowels as vowels_mod
+
+    folder = tmp_path / "lesson-04"
+    folder.mkdir()
+    page = tmp_path / "dist/a1/lesson-04/index.html"
+    page.parent.mkdir(parents=True)
+    page.write_text(
+        lesson(PARTS, letters=ALL_LETTERS, number="Lesson 4").replace(
+            "</main>",
+            '<p>Anna Ohoiko</p><button data-say="/audio/a1/lesson-04/ok.mp3">кіт</button></main>',
+        ),
+        encoding="utf-8",
+    )
+    audio = tmp_path / "dist/audio/a1/lesson-04/ok.mp3"
+    audio.parent.mkdir(parents=True)
+    audio.write_bytes(b"doubtful-audio-bytes")
+    receipt = folder / "receipt.json"
+    receipt.write_text(json.dumps({"ukrainian": {**facts(page), "phrases": []}}), encoding="utf-8")
+    row4 = {**ROW, "lesson": 4}
+    course_data = SimpleNamespace(table={"lessons.tsv": [row4], "words.tsv": TABLE}.__getitem__, LETTERS=[])
+
+    # Model reports a doubtful recording (away=0.9 triggers a doubt until listened=True).
+    def _fake_hear_all(items):
+        return [
+            {"said": "кіт", "instead": "", "by": -2.0, "away": 0.9, "vowels": [], "stress": []}
+            for _ in items
+        ]
+
+    monkeypatch.setenv("LEARN_UKRAINIAN_SERVER_ROLE", "main-server")
+    with (
+        patch.object(sound_mod, "measure", return_value={"seconds": 0.6, "wait": 0.05, "loudness": -18.0, "edge": -50.0}),
+        patch.object(vowels_mod, "hear_all", side_effect=_fake_hear_all),
+        patch.object(check, "sources", return_value={"ok": {"source": "https://ukrainianlessons.com/a", "voice": "anna", "uk": "кіт"}}),
+        patch.object(check, "ask_links", return_value={}),
+        patch.object(check, "link_faults", return_value=[]),
+        patch.object(check, "doubts", return_value=[]),
+        patch.object(check, "sound_faults", return_value=[]),
+    ):
+        # 1. First --receipts flags the recording as doubtful.
+        faults1 = check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="final-reviewer-sol", run_id="run-doubt-0001",
+        )
+        assert any('set "listened"' in f.reason for f in faults1), faults1
+
+        # 2. Person listens and adds "listened": true to receipt.json (invalidating sound_sha256).
+        rdata = json.loads(receipt.read_text(encoding="utf-8"))
+        rdata["sound"]["/audio/a1/lesson-04/ok.mp3"]["listened"] = True
+        receipt.write_text(json.dumps(rdata, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        # 3. Re-running --receipts re-hears the recording, preserves listened=True, and renews sound_check_run.
+        faults2 = check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="final-reviewer-sol", run_id="run-doubt-0002",
+        )
+        assert faults2 == [], faults2
+        updated = json.loads(receipt.read_text(encoding="utf-8"))
+        assert updated["sound"]["/audio/a1/lesson-04/ok.mp3"].get("listened") is True
+
+        # 4. Plain check passes with zero doubts and valid sound_check_run.
+        faults3 = check.check_lesson(4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path)
+        assert faults3 == [], faults3
+
+        # 5. Replacing the audio file drops "listened" so the new recording must be listened to again.
+        audio.write_bytes(b"replaced-audio-bytes")
+        faults4 = check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="final-reviewer-sol", run_id="run-doubt-0003",
+        )
+        assert any('set "listened"' in f.reason for f in faults4), faults4
+        replaced = json.loads(receipt.read_text(encoding="utf-8"))
+        assert "listened" not in replaced["sound"]["/audio/a1/lesson-04/ok.mp3"]
