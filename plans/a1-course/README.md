@@ -7,7 +7,7 @@ It is a draft until the independent Ukrainian review approves it. The findings o
 | --- | --- |
 | [`words-by-lesson.md`](words-by-lesson.md) | The readable page. Written from the tables; do not edit it. |
 | `words.tsv` | One row a word: where it is new, where it returns, meaning, stress, level, sources, doubts. |
-| `lessons.tsv` | The outline: number, unit, title, example sentence, lesson or review. |
+| `lessons.tsv` | The outline: number, unit, title, example sentence, lesson or review, and what it teaches. |
 | `standard-exceptions.tsv` | Words of the State Standard's lists that are not in the course, each with the reason. |
 | `check_words.py` | Checks the list. `--self-test` plants errors that must be caught. `--page` writes the page. |
 
@@ -32,7 +32,7 @@ one A1 textbook has 1,656.
 - **Load.** A lesson brings back at most 44 words, a review at most 77 (Unit 4, because of the hundreds).
   Most need only one line of practice.
 - **By ear.** In lessons 1-6 a word with a letter not yet taught is marked `ear`. The learner hears it first.
-- **Closed sets.** Lessons 13, 21, 31, 50, 51, 70 and 71 teach numbers, days, months or hours. A set is
+- **Closed sets.** The table marks the lessons that teach numbers, days, months or hours. A set is
   taught whole, so these lessons may have more words to use than the others.
 - **Forms.** `lemma` is the VESUM headword when the course teaches another form (`відчинено`, `навушники`).
   `also` has the feminine, a second form, or a plural the learner needs at once (`діти`, `люди`, `очі`).
@@ -69,26 +69,114 @@ them as bad, but the law and PULS use `поліцейський`, so the learner
 
 - **The reader is a grown-up.** The text uses the normal term and explains it once in a plain sentence: a syllable is a
   *syllable*, with `склад` beside it, never a "beat". No nursery words, no pet names for letters, no cheering.
-- **Handwriting is taught before it is practised.** The block `guide` stands directly before a handwriting practice, after
-  one short paragraph. For each letter it shows where the pen starts, the order and direction of the strokes, the height
-  against the lines, the join with the next letter and one usual mistake beside the right form. Two or three joined words
-  follow. The practice and the teaching part link to each other (`guided: true`).
+- **Handwriting and italics are taught from Lesson 1, never optional.** Every A1 lesson that brings new letters teaches
+  their handwriting and shows them in italics, because printed italics have the shapes of handwriting (`т`, `и`, `п`, `д`,
+  `г`) and learners who never wrote by hand struggle to read them (Anna Ohoiko teaches handwriting from the start too).
+  The block `guide` stands directly before a handwriting practice, after one short paragraph. For each letter it shows
+  where the pen starts, the order and direction of the strokes, the height against the lines, the join with the next
+  letter and one usual mistake beside the right form. Two or three joined words follow. The practice and the teaching
+  part link to each other (`guided: true`).
 - **A letter is taught in the form of the Ukrainian school.** Compare it with a Ukrainian copybook, name the copybook in the
   plan of the lesson, and draw the letter yourself. Then `letterStrokes.ts` gets the form and `letterGuides.ts` the arrows and
   the texts; the lesson only names its letters: `letterGuides('П', 'Р')`.
 
+## What is checked in each lesson
+
+The `teaches` column in [lessons.tsv](lessons.tsv) selects the checks and the teacher's questions.
+It follows the [outline](outline.md). A lesson can have several entries separated by semicolons.
+For example, lesson 29 has `conversation; grammar: accusative of things`. Lesson 26 has `review`.
+The lesson plan gives the details. Of 114 lessons, 93 are ordinary lessons, 14 are reviews and
+seven teach letters or handwriting.
+
+| The lesson teaches | What to check |
+| --- | --- |
+| All lessons | Can a beginner solve each exercise with the words and forms taught so far? Check the key, feedback, spelling, stress, dictionary forms and possible Russianisms. Check the language and length against the unit. The word table schedules later practice. |
+| Grammar | Show one new point in a situation before explaining it. Have learners use it in sentences. Look for forms taught too early. |
+| Conversation | Would people say this? Keep the right form of address. Give the learner a turn. |
+| A closed set | Include every member and practise each by ear and in writing, including those met earlier. |
+| Letters or handwriting | Check example words, handwriting, italics and the letters needed for each exercise. |
+| Review | Introduce no words or grammar. Bring back the unit's words and grammar. Finish with the task the unit promised. |
+
+Give the main passage the section ID `main-text`. The check counts Ukrainian words in its prose and
+dialogue lines, including one-letter words. Lesson 1 uses its original `hello` section. The five
+length bands come from the outline. The share of Ukrainian letters in the lesson prose is printed
+for guidance. Units 1–6 keep English directions, units 4–6 have bilingual teaching headings and familiar
+instructions switch to Ukrainian from unit 7. The teacher judges the explanations against the unit.
+
+A `closed set` entry names the members by their `word` in `words.tsv`. A `TypeWords` dictation
+can cover both listening and writing. The check uses the dictionary readings of inflected answers.
+Run the course checker and the teacher’s automatic checks before the reading. The teacher receives the questions for the selected kinds,
+the unit sequence, and the grammar and words taught earlier.
+
 ## How a lesson is made
+
+The exact ordered workflow and its proof records live in [`plans/workflow/a1.json`](../workflow/a1.json). A step without
+its record stops the next one, and a step can only be removed with a link to the owner's decision.
+
+Owner readings and workflow decisions link one full GitHub comment URL (`#issuecomment-<ID>` or `#discussion_r<ID>`)
+with an explicit non-negated owner approval line naming the page and fingerprint (or workflow file and step). Because
+automated workers currently post under the same GitHub login as the owner, `scripts/review/teacher_read.py` rejects
+GitHub App posts and agent-attributed comment bodies, but full login-level separation would require a separate bot
+account. To stamp `sound_check_run` provenance in `receipt.json`, the reviewer runs `--receipts` on the configured
+main server (`LEARN_UKRAINIAN_SERVER_ROLE=main-server`).
 
 | Step | Who |
 | --- | --- |
-| 1. Write the text and build the page, hidden, with the exercise types the site already has | Claude Opus 5.6 |
-| 2. Run the check below and repair what it finds | the writer |
-| 3. Edit the English | Astra |
-| 4. Read the page as a teacher and check the Ukrainian | Gemini Neon, then Sol |
-| 5. Review the finished page once more, as described below | Gemini Neon, or another who did not make it |
-| 6. Read the page: lessons 1 to 4, the first lesson after each change in the share of Ukrainian (27, 56, 84 and 108, where units 4, 7, 10 and 13 start), and each lesson with a question for the operator | the operator |
-| 7. Freeze the lesson and publish it | after the operator's yes; the lessons not named in step 6 after the final review |
-| 8. Look at the public page once | Gemini Neon |
+| 1. Gather the sources for the unit in `sources/unit-NN.md`, using its two-digit number | course planner |
+| 2. Plan what the lesson teaches, what learners already know and what comes next | course planner |
+| 3. Write the text and exercises and build the hidden page using the site's exercise types | Claude Opus |
+| 4. Edit the English and tone, propose any Ukrainian changes and record the edits in the lesson's `edit-notes.md` | Astra |
+| 5. Run every check that fits what this lesson teaches with `scripts/a1_course/check.py` and `scripts/review/teacher_read.py check-a1`, then repair what the checks find | the writer |
+| 6. Try Anna Ohoiko's free recordings first, then Wikimedia Commons, then our own computer voice. Check the sound. A model given only a transcript cannot count as a listener. | sound worker |
+| 7. Read the finished page as a teacher, section by section, using the private tutor instructions, lesson plan and phone images | Gemini Neon |
+| 8. Check the Ukrainian against the dictionaries | Sol |
+| 9. Repair each confirmed problem from both readings or record evidence for declining it in `plans/teacher-reads/` | page worker |
+| 10. Check each repair again until the problem is resolved | the reader who raised the point |
+| 11. Review the finished page as a learner on a phone and computer, try every exercise right and wrong, play every recording and give the independent review of record | a different Gemini Neon reviewer |
+| 12. Read lessons 1–4, 10, 27, 56, 84 and 108 and any lesson with an open question for the owner | the owner |
+| 13. Freeze and publish the lesson after the review of record and any required owner approval | publisher |
+| 14. Check the public page and record the result with `record-live` | Gemini Neon |
+
+For step 7, `scripts/review/teacher_read.py prepare --parts` writes one order for each group of
+sections. Each order includes every exercise item, tiled phone pictures, the plan, prior and next lessons and standing decisions. Ask whether a heading or English explanation could
+be mistaken for a grammar term or mislead a beginner. Report doubts about the plan separately. Sound is checked
+in step 6. Only the fingerprint of the private tutor instructions goes in the repository.
+
+Before step 13, CI checks the teacher record, any required owner record and the sound receipt.
+The publisher checks open conditions with a fresh copy of the issue, PR and all pages of review threads.
+`gh pr view` omits threads. A missing list stops publication, and an empty list means there are no threads.
+Set `issue` and `pr` to their numbers and `out` to a private scratch directory outside the checkout.
+
+```bash
+set -e
+gh issue view "$issue" --json title,body > "$out/issue.json"
+gh pr view "$pr" --json title,body,reviews,comments > "$out/pr-fields.json"
+gh api graphql --paginate -F pr="$pr" -f query='
+  query($pr: Int!, $endCursor: String) {
+    repository(owner: "learn-ukrainian", name: "learn-ukrainian.github.io") {
+      pullRequest(number: $pr) {
+        reviewThreads(first: 100, after: $endCursor) {
+          nodes { isResolved path }
+          pageInfo { hasNextPage endCursor }
+        }
+      }
+    }
+  }' --jq '.data.repository.pullRequest.reviewThreads.nodes' > "$out/thread-pages.json"
+jq -e --slurpfile pages "$out/thread-pages.json" '
+  if ($pages | length) > 0 and all($pages[]; type == "array")
+  then . + {reviewThreads: ($pages | add)}
+  else error("Missing review thread data") end
+' "$out/pr-fields.json" > "$out/pr.json"
+.venv/bin/python -m scripts.review.teacher_read check-conditions \
+  --pr-json "$out/pr.json" --linked-issues
+```
+
+**Replacing even one word recording** makes step 6 and every later step outdated, even when the text
+fingerprint stays the same. Run `.venv/bin/python -m scripts.a1_course.check N --receipts` for lesson N.
+The new receipt records `sound_recorded_at` and renews only step 6. Repeat steps 7–14 in order, including
+step 12 when it applies. Record the new teacher reading time with `--recorded-at`. A lesson on the
+pre-check list must leave that list when its sound changes. The live check for a previous publication
+stays on file until the new page is public. Check the new page then and record the result with `record-live`.
 
 **The final review** comes after all repairs. The reviewer goes through the built page like a learner, at 390 and 1440 px:
 reads all of it, does every exercise once right and once wrong, plays every sound and looks at every picture. A reviewer
@@ -121,15 +209,50 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Handwriting | a teaching part directly before each practice of joined letters, with every letter that is practised alone and two or three words |
 | Links | each link and video opens (outside addresses are asked once, with `--receipts`); a letter card has the video of its own letter |
 | Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; none is lost, silent, cut, late or much louder than the others |
+| Sounds | each recording clearly says its word: no і for и, no и for і or е, no а for a weak о, no hard ґ for г, no soft consonant before е or и, no missing end; two words that an exercise asks to tell apart by ear differ clearly and are said by one speaker |
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
+| Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
 
 CI has no dictionaries. So the writer runs the check with `--receipts`: it asks VESUM and the stress sources and
 writes their answers to `lessons/lesson-NN/receipt.json`, which is committed with the lesson. When the Ukrainian on
 the page changes, the receipt is old and the check fails until it is renewed.
 
-With `--receipts` a free speech recogniser also listens once to each new recording. It hears short words badly, so it
-never fails a lesson: what it doubts is printed for a person. After listening, the person adds `"listened": true` to
-that recording in the receipt. A link that refuses the machine but opens for a person gets `"opened": true`,
+With `--receipts` two free models also listen once to each new recording, on this machine; lesson 1 takes about a
+minute and a half. The first knows letters and no words. It compares the recording with the word and with every spelling
+that is one sound away. For и and і the vowel is also measured, and compared with the і of the same speaker. There are
+two results:
+
+- **Wrong** stops the lesson: the fault names the file, the word and what was heard. Take another recording.
+- **Doubtful** stops it until a person has listened; `--page doubts.html` writes a page that plays each one. After
+  listening, the person adds `"listened": true` to that recording in the receipt. This does not settle a wrong one.
+
+Lesson 1 was public before this check. It stands on the list `WAITING` in `scripts/a1_course/check.py`: its result is
+printed as “not passed” and fails nothing while its text, recordings and receipt stay as they are. After
+any change the whole check counts, and the entry can go. The list only gets shorter; a new entry is for the owner of the
+course to decide.
+
+How far to trust it (25 December 2026, `scripts/a1_course/vowels.py`):
+
+| 74 recordings the check had not met, by three speakers | Stopped |
+| --- | --- |
+| With another word | 74 of 74 |
+| With a word wrong by one sound: і for и, и for і, а for о, є for е, or an end that is missing | 186 of 189; the other 3 doubtful |
+| With и asked for and е said, mostly in weak syllables, where the two are close by nature | 13 of 45; 20 doubtful |
+| With their own word | 6: five say more than their label, and in «родина» the и is measured as і |
+
+Before that, with 589 recordings it was set on, it stopped 21: «Київ» without its end, and 20 of Halia Raptova, whose
+stressed и is mostly nearly her і. It stopped none of the 350 of Anna Ohoiko. So take a word with и from Anna.
+It does not hear an unnatural tune or a strange voice.
+
+The second model hears the stress. A stress on another syllable is only ever doubtful, because the model also knows many
+words: of 322 single words by Anna Ohoiko and on Commons with the right stress, it doubts 16, such as «таксі́» and
+«дя́кувати». Of 26 wrong stresses that were put on recordings it had not met, it found 25. That it listens and does not
+only guess was tried with 60 pairs of syllables that make no word: the same letters, once with the first and once with
+the second stressed. Its answer moved the right way in 58 pairs. It hears a stress only where the page marks one.
+
+For any other list of recordings: `.venv/bin/python -m scripts.a1_course.vowels list.tsv --page doubts.html`.
+
+A link that refuses the machine but opens for a person gets `"opened": true`,
 and the video of a letter also its `"title"`.
 
 What the check needs: the lesson stands in `<main>` with its title as the `h1`; exercises have the heading

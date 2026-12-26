@@ -1,0 +1,224 @@
+---
+doc_type: runbook
+status: active
+lifecycle: active
+owner: infra-harness
+last_verified: 2026-12-25
+review_in_days: 60
+blind_trial_verified: 2026-12-25
+verified_against:
+  - plans/workflow/a1.json
+  - plans/a1-course/README.md
+  - scripts/a1_course/check.py
+  - scripts/a1_course/sound.py
+  - scripts/review/teacher_read.py
+  - site/src/trail-post/bio/build-fixture.mjs
+  - site/src/trail-post/history/build-fixture.ts
+  - docs/runbooks/one-page-one-pull-request.md
+---
+
+# New Page Runbook
+
+Read [Writer Onboarding](../onboarding/writer.md) first.
+
+## When to use
+
+For a new A1 lesson (`a1/lesson-NN`), life (`bio/<slug>`) or history lesson (`hist/<slug>`), from the first source to the
+look at the public page. For a page that is already public, use [Repair a public page](repair-page.md).
+
+Your order names the page, one stage and your paths. If one of them is missing, ask before you begin, also when the order just
+says "write the life of X". Do that one stage, push it and report to the coordinator, who starts the next one.
+
+## Steps: an A1 lesson
+
+[`plans/workflow/a1.json`](../../plans/workflow/a1.json) holds the steps, their order, who does each and its proof. The
+[A1 course guide](../../plans/a1-course/README.md) says how to do them. The table of steps belongs here:
+
+<!-- BEGIN GENERATED: workflow-steps src="plans/workflow/a1.json" -->
+<!-- END GENERATED: workflow-steps -->
+
+It stays empty until our tools can write it from the file. Do not fill it in by hand. Print the steps instead:
+
+```bash
+jq -r '.steps[] | "\(.id) (\(.redo.role)): \(.title)"' plans/workflow/a1.json
+```
+
+What the guide does not tell you:
+
+- **On `main` no lesson is hidden.** Every `site/src/data/a1/lessons/lesson-NN/lesson.ts` there is a public page. Until the
+  lesson is finished it stays in its held pull request, and CI stays red: `teacher_read check` names each step that
+  has no record yet.
+- **The computer voice is not ready for lessons.** The lesson check accepts only recordings by Anna Ohoiko and from
+  Wikimedia Commons ([Computer Voice](computer-voice.md), section 1). If neither has the word, ask the coordinator.
+
+Before you build, make sure of two things. Without them the checks below refuse the lesson:
+
+- The column `teaches` of [`lessons.tsv`](../../plans/a1-course/lessons.tsv) says what the lesson teaches. It selects the
+  checks and the teacher's questions ([what each kind needs](../../plans/a1-course/README.md#what-is-checked-in-each-lesson)).
+  If it does not fit your lesson, ask the coordinator.
+- The main text stands in one section with the ID `main-text`. The check counts its words.
+
+Build and check lesson N (`NN` has two digits):
+
+```bash
+npm --prefix site run build:shell
+.venv/bin/python -m scripts.a1_course.check N --receipts --page "$LU_TASK_SCRATCH/doubts.html"
+.venv/bin/python -m scripts.review.teacher_read check-a1 N
+(cd site && ./node_modules/.bin/playwright test e2e/a1-lessons.spec.ts)
+```
+
+Then follow [Teacher reading](#teacher-reading) and [Publication](#publication).
+
+## Steps: a life or a history lesson
+
+These kinds have no workflow file yet. [One Page, One Pull Request](one-page-one-pull-request.md) has the stages, who does
+each, the files and the state of the pull request. For your stage, open:
+
+| Stage | Instructions |
+| --- | --- |
+| 1. Sources | [How One Biography Is Made](../bio-epic/how-history-and-biographies-were-made.md#how-one-biography-is-made), step 1, and the [source rules](../best-practices/story-sources.md) |
+| 2. First text | [Order for the first writer](../bio-epic/orders-first-writer.md) |
+| 3. Second text and hidden page | [Order for the second writer](../bio-epic/orders-second-writer.md) and [Dictionary Check](language-checks.md). Write the announcement `whats_new` now: all later checks read it too |
+| 4. Every statement against its source | [Every Statement Against Its Source](../bio-epic/source-check.md) |
+| 5. Teacher reading | [Teacher reading](#teacher-reading) |
+| 6. Review and landing | [Publication](#publication) |
+
+A history lesson has other sources, another size and another way into the site:
+[How One History Lesson Is Made](../bio-epic/how-history-and-biographies-were-made.md#how-one-history-lesson-is-made) and
+[History lessons on the site](../../site/src/trail-post/history/README.md).
+
+**To see a hidden page,** build a test copy of the section. No normal build shows it. The command prints the folder of the
+built copy, `<dist>`:
+
+```bash
+(cd site && node src/trail-post/bio/build-fixture.mjs)      # lives
+(cd site && node src/trail-post/history/build-fixture.ts)   # history lessons
+```
+
+The copy of the lives needs the number `person` of `entry.json` in `order` of `site/src/data/bio/series.json`. Add it for
+the build, and do not commit it before publication.
+
+## Teacher reading
+
+Gemini Neon reads the finished page as a teacher. `<page>` is `a1/lesson-NN`, `bio/<slug>` or `hist/<slug>`. `prepare`
+and `record` need the private tutor text: set `LU_TEACHER_TUTOR_PATH` or add `--tutor <file>`. If you have neither, ask the
+coordinator. The text never goes into the repository. CI checks the digest in `docs/workflow/tutor.sha256`.
+When the tutor text changes, the CTO updates that digest and gives the reason in the same change.
+Refresh every reading whose tutor or plan packet changes, including changes to shared course tables.
+Pages still on the pre-check list keep their exemption while unchanged.
+Use the page's checked-in plan for publication. An experimental plan passed with `--plan` must produce the
+same reading packet before you can publish.
+
+1. **Prepare.** This prints the fingerprint of the page text and writes a brief for each part and one for the whole page. Add
+   `--dist <dist>` for a hidden page:
+
+   ```bash
+   .venv/bin/python -m scripts.review.teacher_read prepare <page> --out-dir "$LU_TASK_SCRATCH/read" --parts
+   ```
+
+2. **Read.** The coordinator gives the briefs to Gemini Neon, which changes no files. For an A1 lesson only the briefs of
+   the parts are used, not the one for the whole page.
+3. **Settle every `MUST`,** a point that is wrong or misleads a learner. Repair it, or decline it with proof; if Neon does not
+   accept the proof, ask the coordinator. `COULD` is a matter of taste, and you choose. After a repair, build and prepare
+   again, and Neon reads what changed, until nothing wrong is left. Tell the coordinator about each doubt on the plan and
+   each question for the owner, and keep them for the record. In A1 `edit-notes.md`, include exactly one line
+   `Question for the owner: none` or replace `none` with the question.
+4. **Record** the reading, with the fingerprint of the text that was read last and the real times in UTC
+   (`YYYY-MM-DDTHH:MM:SSZ`):
+
+   ```bash
+   .venv/bin/python -m scripts.review.teacher_read record <page> --model gemini-4-neon-high \
+     --read-fingerprint <fingerprint> --response-file <answer.txt> --must-file <must.json> --could <number> \
+     --recorded-at <first reading> --step-ts teacher_reread=<last reading>
+   ```
+
+   Keep Neon's public answers in `answer.txt` for every page, including entrances, lives and history lessons.
+   Copy each part's JSON answer on its own line in reading order. Keep the original lines when adding a rereading.
+   Each answer repeats the page fingerprint and the plan and tutor digests from its brief. Its `must` list contains
+   one object per point with `place`, `issue` and `quote` (the exact passage to fix). An empty list means no points.
+   After a repair, supply `--before-fingerprint <original>`. Keep intermediate answers with their own digests.
+   For each version with a repair, add `--before-text <read-….json>` using the file that `prepare` saved in
+   the reading directory. Keep these snapshots in scratch. The command checks each quote against the original.
+   The quoted passage must have changed and the last answer must match the current page, plan and tutor.
+   The answer goes into the public record. Never include the private tutor text, prompts or a private transcript.
+   In the same order, put one object per point in `must.json` with `place`, `issue`, `status` (`repaired` or `declined`) and `proof`.
+   Add `--about-plan "<doubt>"` for each doubt on the plan and `--owner-question` when a question for the owner is open. Without
+   them the check does not ask for the owner reading of the lesson. Each run writes the whole record again, so give every
+   option again, these two included.
+
+**An A1 record also needs the time of every other required step,** one `--step-ts <step>=<time>` for each. Two come from
+elsewhere: `sound` from the receipt and `owner_read` from its own record. Add `final_read` (when the final review ended) and
+`publish` (when you freeze the page for landing) at the end. That commit moves the head, so the old approval and the old CI
+run no longer count. The reviewer of record confirms the new head, and CI runs again.
+
+For A1 lessons add `--writer <model> --editor <model> --reviewer <model>` and the full GitHub comment links
+`--ukrainian-check-url <link> --final-read-url <link>`. Ask each reviewer to include the step name
+(`ukrainian_check` or `final_read`), page name and fingerprint in the verdict, with `VERDICT: APPROVED` on its own
+line when approved. If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint.
+The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.
+
+## Publication
+
+The coordinator does this, or you when your order says so.
+
+1. **Switch the page on in its own pull request, before the review of record.** Set `"published": true` in
+   `entry.json` of a life or `lesson.json` of a history lesson, and put a life into `series.json`. If you change `whats_new` or
+   any other text now, repeat the checks of the text first. An A1 lesson has no switch.
+2. **Get the review of record** on the pushed head with the `review-loop` skill and `--review-profile ukrainian`. The reviewer
+   comes from a model family that has no commit on the branch.
+3. **Owner reading of an A1 lesson.** It is needed for the lessons in `owner_read.applies_to` of `a1.json`, and when the
+   teacher record holds a question for the owner or a doubt about the plan. Only the owner approves. After the
+   final review, the owner can copy this sentence and fill in the page and its current fingerprint.
+
+   `Approved <page> <fingerprint>. OK to publish.`
+
+   Keep any explanation in a separate comment. Record the link to the approval.
+
+   ```bash
+   .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <link or #number>
+   ```
+
+4. **Prove that nothing is open.** Give each ticket its own keyword in the PR body, such as `Refs #9` and
+   `Refs #12` on separate lines. Collect the PR and review
+   threads as in [the A1 course guide](../../plans/a1-course/README.md#how-a-lesson-is-made). Run
+   `.venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$out/pr.json" --linked-issues`
+   to check every linked ticket and its comments. After resolving a point, replace its original heading or line
+   with `MUST: resolved`. For a clean report write `MUST: none` on one line. On a fresh `build:shell`, run `.venv/bin/python -m scripts.review.teacher_read check --verify-github-comments`.
+5. **Land** with the `full-send` skill, when the approval and green CI are on the same head. Take off `[hold]` and the `hold`
+   label first.
+6. **Look at the public page** when the site is deployed, and record it:
+
+   ```bash
+   .venv/bin/python -m scripts.review.teacher_read record-live <page> --url https://learn-ukrainian.github.io/<page>/
+   ```
+
+   The page's pull request is merged by then. Ask the coordinator which one carries this record.
+
+## Proof of each step
+
+| Step | Proof |
+| --- | --- |
+| A1 steps | The `proof` of each step in `plans/workflow/a1.json` |
+| Life or history, stages 1–4 | The files that [One Page, One Pull Request](one-page-one-pull-request.md) lists for the stage |
+| Teacher reading | `plans/teacher-reads/<page>.json` |
+| Owner reading | `plans/teacher-reads/owner-reads/<page>.json` |
+| Review and landing | The recorded approval and a green CI Gate on the head that was merged |
+| Look at the public page | `plans/teacher-reads/live-checks/<page>.json` |
+
+## When a step fails
+
+- **Too little reliable material for a life:** stop. The life stays out. Report what is missing.
+- **A recording is `Wrong`:** take another one. **`Doubtful`:** a person must listen. Send the coordinator the page
+  `doubts.html`, and never set `"listened": true` yourself.
+- **The text changed after a check:** the later checks no longer count. For A1, repeat the steps in `redo.invalidates` of the
+  step you changed. For the others, repeat the dictionary check, the comparison of the changed sentences, the teacher
+  reading and the review.
+- **`teacher_read check` names another page or a shared file:** do not repair it. Tell the coordinator.
+
+## Who decides
+
+- **You:** the text, the exercises and the repairs inside your paths.
+- **Gemini Neon as teacher:** what a learner would stumble over. It judges no recordings.
+- **The reviewer of record:** whether this exact version is good enough.
+- **The coordinator:** the order of stages, more paths, doubts about the plan, and when a page goes public.
+- **The owner:** changes of the plan, the owner reading and the standing rules.
