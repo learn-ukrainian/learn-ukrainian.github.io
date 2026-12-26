@@ -1394,7 +1394,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-prepositions-source/activities.yaml",
-      "sha256": "91db9f6bd848e45e2c1a677abdad3b941ba6d23213373d2dadbc56a49e785ebf"
+      "sha256": "0b494ccb79f5339482e0ad5878857679a59e6895cb8d37f5fa54bd76ffc5448d"
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-prepositions-source/module.md",
@@ -13426,7 +13426,7 @@
     },
     {
       "path": "site/src/content/docs/a2/genitive-prepositions-source.mdx",
-      "sha256": "534cc9598feb898324021e65b882b7897bb0560524df8c05e704d28e06b58265"
+      "sha256": "6a45b0a199bbc1efa7e4b8d07b95334c75a2459c36b66a9f7354bb0dc233700d"
     },
     {
       "path": "site/src/content/docs/a2/home-and-daily-life.mdx",
