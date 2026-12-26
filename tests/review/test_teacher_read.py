@@ -3657,6 +3657,10 @@ def test_case_4_07_old_owner_comment_cannot_be_redated_in_the_record(tmp_path: P
 
 @pytest.mark.parametrize(("note", "accepted"), [
     pytest.param("Question for the owner: none\nThe owner should decide whether to keep this.", False, id="N-13"),
+    pytest.param("Question for the owner: none\nShould the owner keep the photo?", False, id="owner-asks"),
+    pytest.param("Question for the owner: none\nOwner: keep the photo?", False, id="owner-direct"),
+    pytest.param("Question for the owner: none\nThis needs the owner's\ndecision.", False, id="owner-wrapped"),
+    pytest.param("Question for the owner: none\nAsk the owner about the photo.", False, id="owner-request"),
     pytest.param("The owner should decide.", False, id="4-25"),
     pytest.param("Open questions: all answered\nQuestion for the owner: none", True, id="4-26"),
     pytest.param("Question for the owner: keep this example?", False, id="question"),
@@ -3761,7 +3765,7 @@ def test_case_4_11_listened_needs_a_listener_on_the_recording(tmp_path: Path) ->
     fact = next(iter(receipt["sound"].values()))
     fact["listened"] = True
     assert tr.validate_a1_sound_section(receipt)
-    for placeholder in ("todo", "None", "n/a", "script", "checked", "x", "z"):
+    for placeholder in ("todo", "None", "n/a", "script", "checked", "TBD", "unknown", "script checked", "n.a.", "--", "x", "z"):
         fact["listener"] = placeholder
         assert tr.validate_a1_sound_section(receipt)
     fact["listener"] = "listener-A"
@@ -3811,13 +3815,16 @@ def test_n08_late_plan_edits_require_another_reading(tmp_path: Path, source: str
     assert any("plan_sha256" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0])
 
 
-@pytest.mark.parametrize("file", ["plan.md", "edit-notes.md"], ids=["4-15", "N-14"])
+@pytest.mark.parametrize("file", ["plan.md", "edit-notes.md", "rewrapped"], ids=["4-15", "N-14", "wrap"])
 def test_renumbering_and_changing_one_word_cannot_disguise_a_copy(tmp_path: Path, file: str) -> None:
     dist = _real_a1_lesson(tmp_path, 5)
     lessons = tmp_path / "plans/a1-course/lessons"
+    wrap = file == "rewrapped"
+    file = "plan.md" if wrap else file
     original = lessons / "lesson-01" / file
     original.parent.mkdir()
     original.write_text("# Lesson 1 plan\nQuestion for the owner: none\n" + "\n".join(f"Sentence {i}" for i in range(10)))
-    (lessons / "lesson-05" / file).write_text(original.read_text().replace("Lesson 1", "Lesson 5").replace("Sentence 0", "Other"))
+    copy = original.read_text().replace("Lesson 1", "Lesson 5")
+    (lessons / "lesson-05" / file).write_text(copy.replace("\nSentence", " Sentence") if wrap else copy.replace("Sentence 0", "Other"))
     _settle_lesson(tmp_path, 5, 11)
     assert any(file in f and "copy" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0])

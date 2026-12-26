@@ -4010,9 +4010,19 @@ def _unchanged_story(content: PageContent, baseline: str, root: Path, base_ref: 
     ).returncode == 0
 
 
-def _proof_lines(text: str) -> set[str]:
+def _proof_body(text: str) -> tuple[str, set[str]]:
     body = LESSON_HEADER_LINE_RE.sub("", text).strip() or text
-    return {_clean_space(line) for line in body.splitlines() if line.strip()}
+    return _clean_space(body), {_clean_space(line) for line in body.splitlines() if line.strip()}
+
+
+def _owner_question(notes: str) -> bool:
+    prose = _clean_space(OWNER_QUESTION_RE.sub("", notes)).casefold()
+    return any(
+        re.search(r"\bowner\b", sentence) and re.search(
+            r"\?|\b(?:ask|awaiting|waiting|decide|decision|choose|approve|confirm|needs?|should|must)\b", sentence
+        )
+        for sentence in re.split(r"(?<=[.!?])\s+", prose)
+    )
 
 
 def check_all(
@@ -4295,11 +4305,7 @@ def check_all(
                         notes_open_question = (
                             answers[0].strip().lower() != "none"
                             or bool(UNCHECKED_BOX_RE.search(edit_notes_text))
-                            or bool(re.search(
-                                r"\b(?:owner (?:should|must|needs to) (?:decide|choose|approve|confirm)"
-                                r"|ask (?:the )?owner (?:if|whether|to)|awaiting (?:the )?owner)\b",
-                                edit_notes_text, re.I,
-                            ))
+                            or _owner_question(edit_notes_text)
                         )
                     for note_role, note_actor in _extract_edit_notes_roles(edit_notes_text):
                         if isinstance(rec, dict):
@@ -4381,16 +4387,16 @@ def check_all(
                         faults.append(
                             f"{page}: {proof_name} header names Lesson {hdr_match.group(1)}, not Lesson {lesson_num}"
                         )
-                    body = _proof_lines(ptext)
+                    text, body = _proof_body(ptext)
                     for other in sorted(all_lessons_dir.glob(f"lesson-*/{proof_name}")):
                         if other.parent == lesson_dir or not other.is_file():
                             continue
                         try:
-                            other_body = _proof_lines(other.read_text(encoding="utf-8"))
+                            other_text, other_body = _proof_body(other.read_text(encoding="utf-8"))
                         except OSError:
                             faults.append(f"{page}: cannot compare with {other.relative_to(root)}")
                             continue
-                        if len(body & other_body) > 0.7 * len(body | other_body):
+                        if text == other_text or len(body & other_body) > 0.7 * len(body | other_body):
                             faults.append(f"{page}: {proof_name} looks like a copy of {other.relative_to(root)}")
                             break
             if page not in waiting and not no_dist:

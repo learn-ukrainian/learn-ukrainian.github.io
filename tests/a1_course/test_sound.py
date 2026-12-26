@@ -422,7 +422,7 @@ def test_case_S_e_different_options_do_not_hide_two_speakers(tmp_path: Path) -> 
 def test_case_4_11_no_listener_means_the_doubt_is_still_open(tmp_path: Path) -> None:
     page = '<button data-say="/dim.mp3">дім</button>'
     fact = {"by": 1.0, "instead": "дем", "listened": True}
-    for placeholder in (" ToDo ", "none", "n/a", "script", "checked", "x", "a"):
+    for placeholder in (" ToDo ", "none", "n/a", "script", "checked", "TBD", "unknown", "script checked", "n.a.", "--", "x", "a"):
         assert verdicts(tmp_path, page, {}, dim={**fact, "listener": placeholder})[1]
     assert verdicts(tmp_path, page, {}, dim=fact)[1]
     assert not verdicts(tmp_path, page, {}, dim={**fact, "listener": "listener-A"})[1]

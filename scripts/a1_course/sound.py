@@ -180,8 +180,11 @@ def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[
 def named_listener(value: object) -> bool:
     if not isinstance(value, str):
         return False
-    name = value.strip().casefold()
-    return len(name) > 1 and name not in {"todo", "none", "n/a", "script", "checked"}
+    words = re.findall(r"[^\W\d_]+", value.casefold())
+    placeholders = {"todo", "none", "na", "script", "checked", "tbd", "unknown", "name", "listener",
+                    "person", "nobody", "yes", "true"}
+    letters = "".join(words)
+    return len(letters) > 1 and letters not in placeholders and not placeholders.issuperset(words)
 
 
 def sound_verdicts(
