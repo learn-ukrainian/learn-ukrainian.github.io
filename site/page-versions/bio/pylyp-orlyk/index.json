@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/pylyp-orlyk",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "e405276f10c8b748edd9fe6e46782a1d47616081adaa0bde0ee2e7501f1b38eb"
+  },
+  "kept": []
+}

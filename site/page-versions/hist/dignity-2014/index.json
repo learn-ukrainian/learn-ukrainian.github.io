@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/dignity-2014",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "61029cc08cefde2a509d25041191704055c101b7d5ae37088e0438bf6eae6e64"
+  },
+  "kept": []
+}

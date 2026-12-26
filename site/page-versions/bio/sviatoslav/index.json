@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/sviatoslav",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "6453e0d92b8fc8f15ef5243dd51eefadc950a3054e247e15927de143b02b6841"
+  },
+  "kept": []
+}

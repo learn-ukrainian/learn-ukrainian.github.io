@@ -1,6 +1,7 @@
 // Test-only build of the history section. The real pages have no environment
 // variable, URL or build mode that shows a lesson before its publication.
 //   node src/trail-post/history/build-fixture.ts [lessons folder]
+import { writeFixtureVersion } from '../bio/build-fixture.mjs';
 import { execFileSync } from 'node:child_process';
 import {
   cpSync,
@@ -24,6 +25,7 @@ export function buildFixture(lessons = 'src/data/history/lessons') {
     'data/bio',
     'data/history/eras.json',
     'lib/a1-entry.ts',
+    'lib/activity-retry.ts',
     'data/arc-a1.json',
     'lib/public-tracks.ts',
     'lib/public-tracks.mjs',
@@ -36,6 +38,7 @@ export function buildFixture(lessons = 'src/data/history/lessons') {
   mkdirSync(target, { recursive: true });
   cpSync(lessons, target, { recursive: true });
   for (const slug of readdirSync(target)) {
+    writeFixtureVersion(root, 'hist/' + slug);
     const file = join(target, slug, 'lesson.json');
     const lesson = JSON.parse(readFileSync(file, 'utf8'));
     const whats_new = {

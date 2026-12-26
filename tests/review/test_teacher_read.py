@@ -487,6 +487,201 @@ def test_publish_without_applicable_owner_must_follow_review(tmp_path: Path, num
     assert any("'publish'" in f and "'final_read'" in f for f in faults)
 
 
+def _approved_lesson_read_again(root: Path) -> tuple[Path, Path, Path]:
+    """Lesson 1 on ``main``. Its sound check, readings and reviews were repeated after the owner's approval."""
+    dist = _real_a1_lesson(root)
+    receipt = root / "plans/a1-course/lessons/lesson-01/receipt.json"
+    sound = json.loads(receipt.read_text())["sound"]
+    path = _settle_lesson(root, 1, 11)
+    _git(root, "add", ".")
+    _git(root, "commit", "-m", "published")
+    _write_a1_receipt(root, sound=sound, recorded_at="2026-12-25T16:30:00Z")
+    record = json.loads(path.read_text())
+    repeated = ("teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread", "final_read", "publish")
+    record["step_timestamps"] |= {step: f"2026-12-25T{17 + i}:00:00Z" for i, step in enumerate(repeated)}
+    record["recorded_at"] = record["step_timestamps"]["teacher_read"]
+    record["sound_check_run"] = {
+        k: json.loads(receipt.read_text())["sound_check_run"][k] for k in ("run_id", "runner")
+    }
+    path.write_text(json.dumps(record))
+    return dist, path, receipt
+
+
+def test_approval_of_the_same_text_and_recordings_survives_a_repeated_final_reading(tmp_path: Path) -> None:
+    """A repeated check of an unchanged lesson voids the owner's approval of exactly this lesson."""
+    dist, path, _ = _approved_lesson_read_again(tmp_path)
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
+
+    data = json.loads(path.read_text())
+    page_fp = f"{data['page']} {data['fingerprint']}"
+    comments = {
+        url: {"body": f"VERDICT: APPROVED\n{step} {page_fp}", "created_at": data["step_timestamps"][step]}
+        for step, url in data["verdicts"].items()
+    }
+    comments[data["verdicts"]["final_read"]]["body"] += (
+        f"\nSound run: {data['sound_check_run']['run_id']} {data['sound_sha256']}"
+    )
+    comments[VALID_OWNER_COMMENT_URL] = {
+        "author": "krisztiankoos", "body": f"Approved {page_fp}", "created_at": "2026-12-25T16:00:00Z",
+    }
+    assert tr.check_all(
+        root=tmp_path, dist=dist, base_ref="main", verify_comments=True, comment_fetcher=comments.__getitem__,
+    ) == ([], 1)
+
+    data["step_timestamps"]["publish"] = "2026-12-25T20:30:00Z"
+    path.write_text(json.dumps(data))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert len(faults) == 1 and "'publish'" in faults[0] and "'final_read'" in faults[0]
+
+
+@pytest.mark.parametrize("case", [
+    "other text", "no receipt on main", "other recording on main", "other recording approved",
+    "other comment", "no approval on main",
+])
+def test_older_approval_counts_only_for_the_same_text_and_the_recordings_on_main(tmp_path: Path, case: str) -> None:
+    """An old approval passes for a repaired text or for a recording that the owner never heard."""
+    dist, _, receipt = _approved_lesson_read_again(tmp_path)
+    owner = tr.owner_read_path("a1/lesson-01", tmp_path)
+    if case == "other text":
+        data = json.loads(owner.read_text()) | {"fingerprint": tr._fingerprint_payload("a1/lesson-01", ["Old sentence."])}
+        owner.write_text(json.dumps(data))
+    elif case == "other recording approved":
+        data = json.loads(owner.read_text()) | {"sound_sha256": tr.sound_section_sha256({"sound": {"other": "word"}})}
+        owner.write_text(json.dumps(data))
+    elif case == "other comment":
+        owner.write_text(json.dumps(json.loads(owner.read_text()) | {"source": VALID_OWNER_COMMENT_URL + "1"}))
+    elif case == "no approval on main":
+        approval = owner.read_text()
+        owner.unlink()
+        _git(tmp_path, "add", "plans/teacher-reads/owner-reads")
+        _git(tmp_path, "commit", "-m", case)
+        owner.write_text(approval)
+    else:
+        current = receipt.read_text()
+        if case == "no receipt on main":
+            receipt.unlink()
+        else:
+            data = json.loads(current)
+            data["sound"]["/audio/a1/lesson-01/pryvit.mp3"]["said"] = "інше"
+            receipt.write_text(json.dumps(data))
+        _git(tmp_path, "add", "plans/a1-course")
+        _git(tmp_path, "commit", "-m", case)
+        receipt.write_text(current)
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert any("step 'owner_read'" in f and "before earlier needed step 'final_read'" in f for f in faults)
+
+
+def test_old_approval_comment_cannot_take_over_a_replaced_recording(tmp_path: Path) -> None:
+    """``record-owner`` copies the digest of a new recording beside a comment that was written before it."""
+    dist, path, receipt = _approved_lesson_read_again(tmp_path)
+    data = json.loads(path.read_text())
+    old = json.loads(receipt.read_text())["sound"]
+    new = json.loads(json.dumps(old))
+    new["/audio/a1/lesson-01/pryvit.mp3"]["said"] = "приві́т!"
+    _write_a1_receipt(tmp_path, sound=new, recorded_at="2026-12-25T16:30:00Z")
+    data["sound_sha256"] = tr.sound_section_sha256({"sound": new})
+    path.write_text(json.dumps(data))
+    first, second = VALID_OWNER_COMMENT_URL, VALID_OWNER_COMMENT_URL + "2"
+    page_fp = f"{data['page']} {data['fingerprint']}"
+    comments = {
+        first: {"author": "krisztiankoos", "body": f"Approved {page_fp}", "created_at": "2026-12-25T06:00:00Z"},
+        second: {"author": "krisztiankoos", "body": f"Approved {page_fp}", "created_at": "2026-12-25T21:30:00Z"},
+    } | {
+        url: {"body": f"VERDICT: APPROVED\n{step} {page_fp}\nSound run: {data['sound_check_run']['run_id']} {data['sound_sha256']}",
+              "created_at": data["step_timestamps"][step]}
+        for step, url in data["verdicts"].items()
+    }
+
+    def approve(source: str, at: str) -> list[str]:
+        tr.record_owner_read(data["page"], approved_by="owner", recorded_at=at, source=source, root=tmp_path)
+        return tr.check_all(
+            root=tmp_path, dist=dist, base_ref="main", verify_comments=True, comment_fetcher=comments.__getitem__,
+        )[0]
+
+    data["step_timestamps"]["publish"] = "2026-12-25T22:00:00Z"
+    path.write_text(json.dumps(data))
+    assert approve(second, "2026-12-25T21:30:00Z") == []
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "replaced recording, approved")
+    for claimed in ("2026-12-25T06:00:00Z", "2026-12-25T21:30:00Z"):
+        assert any("approval must be posted after the final review" in f for f in approve(first, claimed))
+
+
+@pytest.mark.parametrize("case", ["nothing to repair", "a point declined", "an earlier text read"])
+def test_rereading_waits_for_the_ukrainian_check_only_when_there_was_a_point(tmp_path: Path, case: str) -> None:
+    """Readings in parts without a point need an invented later time, or a repair passes without a rereading."""
+    dist = _real_a1_lesson(tmp_path)
+    path = _settle_lesson(tmp_path, 1, 11)
+    record = json.loads(path.read_text())
+    record["step_timestamps"] |= {
+        "teacher_reread": "2026-12-25T11:10:00Z", "teacher_repairs": "2026-12-25T11:20:00Z",
+        "ukrainian_check": "2026-12-25T11:30:00Z",
+    }
+    if case != "nothing to repair":
+        point = {"place": "title", "issue": "typo", "quote": "Old sentence."}
+        old = tr._fingerprint_payload(record["page"], ["Old sentence."]) if case == "an earlier text read" else None
+        record.update(must_count=1, must=[{
+            "place": "title", "issue": "typo", "status": "repaired" if old else "declined",
+            "proof": "Changed the title in lesson.ts:4",
+        }])
+        first = _answer(tmp_path, record["page"], [point], **({"fingerprint": old} if old else {}))
+        record["response"] = first + "\n" + _answer(tmp_path, record["page"])
+        record["response_sha256"] = tr.sha256_bytes(record["response"].encode())
+        if old:
+            record["before_fingerprint"] = old
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    late = [f for f in faults if "step 'teacher_repairs'" in f and "earlier needed step 'ukrainian_check'" in f]
+    assert (faults == []) if case == "nothing to repair" else late
+
+
+@pytest.mark.parametrize("step", ["teacher_repairs", "teacher_reread"])
+def test_first_reading_stays_first_when_nothing_was_repaired(tmp_path: Path, step: str) -> None:
+    """Without the way over the repairs, the last reading or its disposition passes before the first reading."""
+    dist = _real_a1_lesson(tmp_path)
+    path = _settle_lesson(tmp_path, 1, 11)
+    record = json.loads(path.read_text())
+    record["step_timestamps"][step] = "2026-12-25T10:30:00Z"
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any(f"step '{step}'" in f and "before earlier needed step 'teacher_read'" in f for f in faults)
+
+
+def test_life_keeps_the_order_of_repairs_and_rereading(tmp_path: Path) -> None:
+    """The exception for A1 parts lets the last reading of a life pass before the repairs."""
+    chain = ["plan", "teacher_read", "teacher_repairs", "teacher_reread"]
+    _write_workflow(tmp_path, "life", steps=[
+        {"id": step, "title": step, "required_for_publish": True, "needs": chain[max(i - 1, 0):i],
+         "proof": {"kind": "teacher_read" if i else "file"}}
+        for i, step in enumerate(chain)
+    ])
+    _write_bio(tmp_path, "shevchenko")
+    page, times = "bio/shevchenko", {step: f"2026-12-25T{11 + i}:00:00Z" for i, step in enumerate(chain)}
+
+    def faults() -> list[str]:
+        tr.record_reading(
+            page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0, must=[],
+            response=_answer(tmp_path, page), verdicts=VALID_VERDICTS, **VALID_ROLES, step_timestamps=times, root=tmp_path,
+        )
+        return tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0]
+
+    assert faults() == []
+    times["teacher_reread"] = "2026-12-25T12:30:00Z"
+    assert any("step 'teacher_reread'" in f and "before earlier needed step 'teacher_repairs'" in f for f in faults())
+
+
+@pytest.mark.parametrize("step", ["ukrainian_check", "teacher_repairs", "teacher_reread"])
+def test_final_reading_follows_every_earlier_step_when_nothing_was_repaired(tmp_path: Path, step: str) -> None:
+    """Without the order between the middle steps, the final reading passes before one of them."""
+    dist = _real_a1_lesson(tmp_path)
+    path = _settle_lesson(tmp_path, 1, 11)
+    record = json.loads(path.read_text())
+    record["step_timestamps"][step] = "2026-12-25T15:30:00Z"
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("step 'final_read'" in f and f"earlier needed step '{step}'" in f for f in faults)
+
+
 @pytest.mark.parametrize("waiting", [False, True])
 def test_changed_sound_cannot_keep_old_time_or_baseline_exemption(tmp_path: Path, waiting: bool) -> None:
     dist = _real_a1_lesson(tmp_path)

@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/kruty-1918",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "16712e6a2584805d8c21c74eaa42b926a4728ade6bfd9e2787a8fc33d8faa8e0"
+  },
+  "kept": []
+}
