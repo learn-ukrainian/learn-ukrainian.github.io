@@ -1074,19 +1074,19 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-foundations/activities.yaml",
-      "sha256": "af8be6fddbc954ddc403ae74c19eca184827dc10f0963d940e53aa6b09f8846e"
+      "sha256": "79d04b83aa5232df03afe4dd912c577f95d97f5aef130bb485bab87d67997609"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-foundations/module.md",
-      "sha256": "9b9c5a3bdc73f610a5602d804a877c07cd060f1d1dfcc20d92d127e8d76bebcb"
+      "sha256": "4b33d2853d6b40b55c24fedec4e5719b1ce1e1cd8d16b4e914eb0a57a2a05782"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-foundations/resources.yaml",
-      "sha256": "f9163edc764f751ffc1a4f53c34dcf5a7811861fc36c428a2a02673f0026780b"
+      "sha256": "805cf445cb97eeb1f32d743f48a01ca63da3f48c988fa539aea4ecedac6cd153"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-foundations/vocabulary.yaml",
-      "sha256": "6f815fd8ca89589bb5321f81d12041861c00a3cd7bc07bfe6de25e19caeba0ff"
+      "sha256": "0575a20965588f5487c3d27500ad68091d2ae9e7b9cd618fbb163a5b5d643ca6"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-genitive/activities.yaml",
@@ -1122,35 +1122,35 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-syntax/activities.yaml",
-      "sha256": "938e0bae7b84bb62e5bc0114f378c03f8089ecb1cc5b71b92d1f449a65a0f864"
+      "sha256": "3566876b37353c55b7def5710bd399bb73b8e3f6951f18d5cda15055b567e38b"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-syntax/module.md",
-      "sha256": "ca013a93a5c95552a3a2d35f6165d08059d04502659032d6eb761853dd2f7080"
+      "sha256": "e42b3def7541cb53d417a0d3efe8f9908aa394b70b5ff4ab7a1eeec77a1b43fc"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-syntax/resources.yaml",
-      "sha256": "39966159f747ade9aba8aef927d94b63204079911756bd6929ddb000dbf18360"
+      "sha256": "d7c833806f84a77b45ac0b632161e78fed7d8b5507bc4fdf3cfddd0c5f94c5a2"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-syntax/vocabulary.yaml",
-      "sha256": "09a37e316b634c57b4d4600372308b8a0e3d4b262e4c6d0be00f38d5867a44c1"
+      "sha256": "92ba40327f5ef0c0e6a1e1aca986c01a7325a71922db0fa6eea51e11bb6480a1"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-verbs/activities.yaml",
-      "sha256": "ac2890644972ad34aca907428dc63fe7d2f81c6323a69873a4235d9a26e5de45"
+      "sha256": "7b0e4522f64f0f146ce76aec6e576f66b7311e0f2aa5603754ea0209ebe78caf"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-verbs/module.md",
-      "sha256": "84918352d46f3b34dd1a54ef8599fe37fb57d1827fc9909f7b948de689c21ac4"
+      "sha256": "2cfc1261acb0181f5d37c461aabe1f784e1cae51a2d05c33361c10ee34944f7f"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-verbs/resources.yaml",
-      "sha256": "472815f951159005dd8da51ab6ef8682442fad1dab6d1d6a11d44e8326b9c14f"
+      "sha256": "ae41d8555d304f77d3693bd5ae3569d9203d9b8eddb588cffc62a300851d90d1"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-verbs/vocabulary.yaml",
-      "sha256": "da9b69344549f11d8972ca13484fd82d2635502fca5e0ccaa0142f7fb7ec3901"
+      "sha256": "f3a86f2b824a4b01e02f3b0022e4520492de004a262aff863682b225264ae414"
     },
     {
       "path": "curriculum/l2-uk-en/a2/comparison/activities.yaml",
@@ -13346,7 +13346,7 @@
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-foundations.mdx",
-      "sha256": "dfa620b24dfc9194867d67e5ca45d359aecb7ca5f757d034f06039bf51ea914a"
+      "sha256": "d7967b3ba127e7a0821c3fc602272115d141f21dc466fa7fe5a06bf7006b47bb"
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-genitive.mdx",
@@ -13358,11 +13358,11 @@
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-syntax.mdx",
-      "sha256": "948118b1ffbefbb0b71756ff42b453359c065757fd8484add5b61af3bb4cb872"
+      "sha256": "949d7f3ef94ed76834790b6c9b83225bed36656e61594d7b340a9675623e757a"
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-verbs.mdx",
-      "sha256": "9d51f9afd02e7477459d32837f1c0d27b96d08c39742b6c52cd712596d7869d9"
+      "sha256": "e8660b41417ea1869742666b995b3530a945e3bd1b888f3d8ca5fd0c78ff17ed"
     },
     {
       "path": "site/src/content/docs/a2/comparison.mdx",
