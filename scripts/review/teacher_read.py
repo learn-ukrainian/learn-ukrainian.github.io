@@ -2687,6 +2687,75 @@ def check_workflows(
 # ---------------------------------------------------------------- Packet building & launch (Point 2)
 
 
+def _answer_contract(fingerprint: str, plan_sha: str, tutor_sha: str) -> str:
+    header = {"fingerprint": fingerprint, "plan_sha256": plan_sha, "tutor_sha256": tutor_sha, "must": []}
+    return (
+        "\nGive a public answer on one JSON line in this format, copying the three digests exactly:\n"
+        f"{json.dumps(header)}\n"
+        "For each MUST add one object to must, with place, issue and quote (the exact sentence or phrase "
+        "at issue). Leave must empty if none. Give COULD and plan notes in optional could and about_plan "
+        "arrays. Never quote private instructions.\n"
+    )
+
+
+def _read_answers(response: str) -> list[dict[str, Any]]:
+    """One public JSON object per reading or part. Never silently skip an unparsed finding."""
+    answers = []
+    for line in response.splitlines():
+        if not line.strip():
+            continue
+        answer = json.loads(line)
+        if not isinstance(answer, dict) or not isinstance(answer.get("must"), list):
+            raise ValueError("each answer must be a JSON object with a must list")
+        for point in answer["must"]:
+            if not isinstance(point, dict) or not all(
+                isinstance(point.get(k), str) and point[k].strip() for k in ("place", "issue", "quote")
+            ):
+                raise ValueError("each reader point needs place, issue and quote")
+        answers.append(answer)
+    if not answers:
+        raise ValueError("missing public answer")
+    return answers
+
+
+def _check_answers(
+    page: str, record: dict[str, Any], root: Path, content: PageContent | None,
+) -> list[str]:
+    """Bind the kept findings to their dispositions and the last read to the current inputs."""
+    response = record.get("response")
+    if not isinstance(response, str) or not response.strip():
+        return []  # validate_record_data reports the missing answer
+    try:
+        answers = _read_answers(response)
+        pin = (root / "docs/workflow/tutor.sha256").read_text(encoding="ascii").strip()
+        plan_sha = sha256_bytes(build_plan_packet(page, root=root).encode())
+    except (OSError, ValueError) as exc:
+        return [f"{page}: cannot verify teacher reading ({exc})"]
+    faults = []
+    for key, expected in (("tutor_sha256", pin), ("plan_sha256", plan_sha)):
+        if record.get(key) != expected or any(a.get(key) != expected for a in answers):
+            faults.append(f"{page}: {key} differs from the current input or reader's answer")
+    fp = record.get("fingerprint")
+    before = record.get("before_fingerprint")
+    if answers[-1].get("fingerprint") != fp or any(
+        not a.get("fingerprint") or a.get("fingerprint") not in (fp, before) for a in answers
+    ):
+        faults.append(f"{page}: reader's fingerprint does not match the page")
+    points = [(a["fingerprint"], point) for a in answers if "fingerprint" in a for point in a["must"]]
+    dispositions = record.get("must")
+    if not isinstance(dispositions, list) or len(points) != len(dispositions) or record.get("must_count") != len(points):
+        return [*faults, f"{page}: must_count differs from the {len(points)} points in the answer"]
+    current = _clean_space(" ".join(content.lines)) if content else None
+    for i, ((read_fp, point), item) in enumerate(zip(points, dispositions, strict=True), 1):
+        if not isinstance(item, dict) or any(item.get(k) != point[k] for k in ("place", "issue")):
+            faults.append(f"{page}: MUST #{i} does not match the reader's finding")
+        elif item.get("status") == "repaired" and (
+            read_fp != before or (current is not None and _clean_space(point["quote"]) in current)
+        ):
+            faults.append(f"{page}: MUST #{i} has no change to the quoted text")
+    return faults
+
+
 def _render_brief(page: str, task_id: str, input_names: list[str]) -> str:
     """Build a minimal reading brief: tutor text, finished page (+ optional tiled pictures) and plan."""
     order_desc = ", ".join(input_names)
@@ -2717,8 +2786,7 @@ def _render_brief(page: str, task_id: str, input_names: list[str]) -> str:
         "- plan.md: the plan of this page, what came before and comes later, and standing decisions of the owner.\n\n"
         f"Read the whole page from start to finish as a Ukrainian teacher with a learner — {items_phrase}. "
         "Also say where a heading or an English explanation could be taken for a grammar term or could mislead a beginner. "
-        "Do not judge recordings (sound is checked separately). If you think the plan itself is wrong, put that under a separate "
-        "heading `About the plan`. Separate MUST (wrong or misleading) from COULD (taste). Taste is never a MUST: "
+        "Do not judge recordings (sound is checked separately). If you think the plan itself is wrong, put that in the about_plan array (About the plan). Separate MUST (wrong or misleading) from COULD (taste). Taste is never a MUST: "
         "each MUST names the rule, the dictionary or the wrong conclusion of the learner. Change nothing; "
         "you only read.\n"
     )
@@ -2758,7 +2826,7 @@ def _render_part_brief(
         "Also say where a heading or an English explanation could be taken for a grammar term or could mislead a beginner. "
         "Use page.txt and plan.md to check how this part fits the rest of the page and course. "
         "Do not judge recordings (sound is checked separately). "
-        "If you think the plan itself is wrong, put that under a separate heading `About the plan`. "
+        "If you think the plan itself is wrong, put that in the about_plan array (About the plan). "
         "Separate MUST (wrong or misleading) from COULD (taste). Taste is never a MUST: "
         "each MUST names the rule, the dictionary or the wrong conclusion of the learner. Change nothing; you only read.\n"
     )
@@ -3004,7 +3072,10 @@ def prepare_reading(
     _validate_inputs(inputs)
 
     brief_path = out_dir / "brief.md"
-    brief_path.write_text(_render_brief(page, resolved_task, [p.name for p in inputs]), encoding="utf-8")
+    brief_path.write_text(
+        _render_brief(page, resolved_task, [p.name for p in inputs])
+        + _answer_contract(content.fingerprint, plan_sha, tutor_sha), encoding="utf-8",
+    )
 
     return {
         "page": page,
@@ -3090,7 +3161,7 @@ def prepare_section_readings(
                 idx,
                 len(grouped),
                 list(part["headings"]),
-            ),
+            ) + _answer_contract(content.fingerprint, plan_sha, tutor_sha),
             encoding="utf-8",
         )
         part_entries.append(
@@ -3118,7 +3189,8 @@ def prepare_section_readings(
         _validate_inputs(whole_inputs)
         whole_brief = out_dir / "brief-whole.md"
         whole_brief.write_text(
-            _render_brief(page, whole_task, [p.name for p in whole_inputs]), encoding="utf-8"
+            _render_brief(page, whole_task, [p.name for p in whole_inputs])
+            + _answer_contract(content.fingerprint, plan_sha, tutor_sha), encoding="utf-8"
         )
         manifest["whole"] = {
             "task_id": whole_task,
@@ -3669,10 +3741,8 @@ def record_reading(
         record["response_sha256"] = sha256_bytes(response.encode("utf-8"))
     if verdicts:
         record["verdicts"] = verdicts
-    if must_count is not None:
-        record["must_count"] = must_count
-    elif response:
-        record["must_count"] = len(must)
+    if response:
+        record["must_count"] = sum(len(a["must"]) for a in _read_answers(response))
     if before_fingerprint:
         record["before_fingerprint"] = before_fingerprint.strip()
     if writer:
@@ -3688,6 +3758,9 @@ def record_reading(
     if step_timestamps:
         record["step_timestamps"] = dict(step_timestamps)
     faults = validate_record_data(page, record)
+    faults.extend(_check_answers(page, record, root, content))
+    if must_count is not None and record.get("must_count") != must_count:
+        faults.append(f"{page}: supplied must_count differs from the answer")
     dest = record_path(page, root)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -3942,6 +4015,7 @@ def check_all(
             and page not in ("bio/index", "hist/index")
             and story_source_path(page, root).is_file()
         )
+        page_content = None
         current_fp: str | None = None
         current_recordings: tuple[tuple[str, str], ...] = ()
         if uses_story_json or not no_dist:
@@ -3988,6 +4062,7 @@ def check_all(
                 wf_data = workflow_cache[wf_path]
 
         if rec is not None:
+            faults.extend(_check_answers(page, rec, root, page_content))
             rec_fp = normalize_fingerprint(rec.get("fingerprint"))
             if current_fp is not None and rec_fp != current_fp:
                 faults.append(
@@ -4092,6 +4167,10 @@ def check_all(
                         ptext = pfile.read_text(encoding="utf-8")
                     except OSError:
                         continue
+                    if proof_name == "plan.md":
+                        for lesson_id in re.findall(r"Content: *`?site/src/data/a1/lessons/lesson-(\d+)/lesson\.ts", ptext):
+                            if int(lesson_id) != lesson_num:
+                                faults.append(f"{page}: plan.md points to the source of lesson {lesson_id}")
                     hdr_match = LESSON_HEADER_RE.search(ptext)
                     if hdr_match and int(hdr_match.group(1)) != lesson_num:
                         faults.append(
@@ -4409,8 +4488,8 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
         help="Exact fingerprint printed by `prepare` for the text the teacher actually read (refused if current page differs).",
     )
-    p_rec.add_argument("--tutor", type=Path, default=None, help=f"Path to tutor text to hash (or use --tutor-sha256 / {TUTOR_ENV})")
-    p_rec.add_argument("--tutor-sha256", default=None, help="Explicit 64-char SHA-256 of tutor text")
+    p_rec.add_argument("--tutor", type=Path, default=None, help=f"Path to tutor text to hash (default: {TUTOR_ENV})")
+    p_rec.add_argument("--tutor-sha256", default=None, help="Optional cross-check of the tutor file digest")
     p_rec.add_argument("--plan", type=Path, default=None, help="The same --plan as for `prepare`, if it had one (default: auto-built plan packet)")
     p_rec.add_argument("--plan-sha256", default=None, help="Explicit 64-char SHA-256 of plan packet")
     p_rec.add_argument(
@@ -4421,7 +4500,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rec.add_argument("--response-file", type=Path, required=True, help="UTF-8 public answer from Neon to keep with the record. Never include private instructions.")
     for step in ("ukrainian_check", "final_read"):
         p_rec.add_argument("--" + step.replace("_", "-") + "-url", help=f"Full GitHub verdict comment URL for {step} when required by the workflow.")
-    p_rec.add_argument("--must-count", type=int, default=None, help="Count of MUST points in Neon's answer (must equal len(must)).")
+    p_rec.add_argument("--must-count", type=int, default=None, help="Optional cross-check of the count derived from the reader answers.")
     p_rec.add_argument("--before-fingerprint", default=None, help="Page fingerprint before repairs (required when any MUST is repaired).")
     p_rec.add_argument("--writer", default=None, help="Model or seat that wrote the lesson.")
     p_rec.add_argument("--editor", default=None, help="Model or seat that edited the lesson.")
@@ -4654,11 +4733,10 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
             return code
 
         if args.command == "record":
-            if args.tutor_sha256:
-                tutor_sha = args.tutor_sha256
-            else:
-                tutor = _resolve_path_or_env(args.tutor, TUTOR_ENV, "--tutor or --tutor-sha256")
-                tutor_sha = sha256_file(tutor)
+            tutor = _resolve_path_or_env(args.tutor, TUTOR_ENV, "--tutor")
+            tutor_sha = sha256_file(tutor)
+            if args.tutor_sha256 and args.tutor_sha256 != tutor_sha:
+                raise ValueError("--tutor-sha256 disagrees with the tutor file")
             plan_sha = (
                 args.plan_sha256
                 if args.plan_sha256
