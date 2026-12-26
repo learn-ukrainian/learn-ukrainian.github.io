@@ -122,11 +122,13 @@ coordinator. The text never goes into the repository.
 
    ```bash
    .venv/bin/python -m scripts.review.teacher_read record <page> --model gemini-4-neon-high \
-     --read-fingerprint <fingerprint> --must-file <must.json> --could <number of COULD points> \
+     --read-fingerprint <fingerprint> --response-file <answer.txt> --must-file <must.json> --could <number> \
      --recorded-at <first reading> --step-ts teacher_reread=<last reading>
    ```
 
-   `must.json` is a list of objects with `place`, `issue`, `status` (`repaired` or `declined`) and, for `declined`, `proof`.
+   Keep Neon's non-empty public answer in `answer.txt` for every page, including entrances, lives and history lessons.
+   The answer goes into the public record. Never include the private tutor text, prompts or a private transcript.
+   `must.json` is a list of objects with `place`, `issue`, `status` (`repaired` or `declined`) and `proof`.
    Add `--about-plan "<doubt>"` for each doubt on the plan and `--owner-question` when a question for the owner is open. Without
    them the check does not ask for the owner reading of the lesson. Each run writes the whole record again, so give every
    option again, these two included.
@@ -135,6 +137,12 @@ coordinator. The text never goes into the repository.
 elsewhere: `sound` from the receipt and `owner_read` from its own record. Add `final_read` (when the final review ended) and
 `publish` (when you freeze the page for landing) at the end. That commit moves the head, so the old approval and the old CI
 run no longer count. The reviewer of record confirms the new head, and CI runs again.
+
+For A1 lessons add `--writer <model> --editor <model> --reviewer <model>` and the full GitHub comment links
+`--ukrainian-check-url <link> --final-read-url <link>`. Ask each reviewer to include the step name
+(`ukrainian_check` or `final_read`), page name and fingerprint in the verdict, with `VERDICT: APPROVED` on its own
+line when approved. If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint.
+The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.
 
 ## Publication
 
@@ -152,10 +160,12 @@ The coordinator does this, or you when your order says so.
    .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <link or #number>
    ```
 
-4. **Prove that nothing is open.** For every kind of page, run the block after "Before step 13" in the
-   [A1 course guide](../../plans/a1-course/README.md#how-a-lesson-is-made). It collects the issue, the pull request and its
-   review threads for `check-conditions`, which checks nothing without them. Then, on a fresh `build:shell`:
-   `.venv/bin/python -m scripts.review.teacher_read check`.
+4. **Prove that nothing is open.** Give each ticket its own keyword in the PR body, such as `Refs #9` and
+   `Refs #12` on separate lines. Collect the PR and review
+   threads as in [the A1 course guide](../../plans/a1-course/README.md#how-a-lesson-is-made). Run
+   `.venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$out/pr.json" --linked-issues`
+   to check every linked ticket and its comments. After resolving a point, replace its original heading or line
+   with `MUST: resolved`. On a fresh `build:shell`, run `.venv/bin/python -m scripts.review.teacher_read check --verify-github-comments`.
 5. **Land** with the `full-send` skill, when the approval and green CI are on the same head. Take off `[hold]` and the `hold`
    label first.
 6. **Look at the public page** when the site is deployed, and record it:
