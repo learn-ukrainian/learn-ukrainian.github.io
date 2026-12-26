@@ -125,10 +125,11 @@ it('lists every file the compiler reads (defect: a changed plugin or data file g
     { cwd: site, stdio: 'pipe' },
   );
   const inputs = CACHE_INPUTS.map((path) => join(site, path));
-  const packages = realpathSync(join(site, 'node_modules'));
-  compileReading([packages, ...inputs]);
+  // A worktree may link node_modules from another place.
+  const packages = [join(site, 'node_modules'), realpathSync(join(site, 'node_modules'))];
+  compileReading([...packages, ...inputs]);
   // The limit really holds: without the dictionary data the same lesson cannot compile.
-  expect(() => compileReading([packages, ...inputs.filter((path) => !path.includes('manifest'))])).toThrow(/ERR_ACCESS_DENIED/);
+  expect(() => compileReading([...packages, ...inputs.filter((path) => !path.includes('manifest'))])).toThrow(/ERR_ACCESS_DENIED/);
 });
 
 it('gives Astro the same page from the cache (defect: an Astro update stops using the hook or adds to its result)', () => {
