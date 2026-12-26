@@ -44,6 +44,7 @@ from bs4 import BeautifulSoup
 from bs4.element import Tag
 
 from scripts.a1_course.course import teacher_questions, teaching
+from scripts.a1_course.sound import named_listener
 
 # Recordings proven wrong by ear and by sound check: refused by SHA-256 hash everywhere,
 # kept in lockstep with scripts/a1_course/check.py (enforced by test_known_bad_recording_hash_*).
@@ -208,7 +209,6 @@ NOT_READ_JSON_KEYS = frozenset(
         "type",
         "until",
         "updated",
-        "whats_new",
         "width",
         "year",
     }
@@ -839,19 +839,27 @@ def discover_dist_pages(dist: Path) -> list[str]:
     return found
 
 
-def _life_pictures(src: Path, data: dict[str, Any]) -> list[str]:
-    """Mirror imagesFor in the biography catalog, including the opening and both scales."""
+def _story_pictures(src: Path, data: dict[str, Any]) -> list[str]:
+    """History illustrations can occur inside nested sections and blocks."""
+    def files(value: Any):
+        if isinstance(value, list):
+            for item in value:
+                yield from files(item)
+        elif isinstance(value, dict):
+            for key, item in value.items():
+                if key == "file":
+                    yield item
+                else:
+                    yield from files(item)
+
     pictures = []
-    for picture in [data.get("opening"), *data.get("pictures", [])]:
-        if not isinstance(picture, dict) or "file" not in picture:
-            continue
-        stem = picture["file"]
+    for stem in files(data):
         if not isinstance(stem, str) or not stem or Path(stem).name != stem:
-            raise ValueError("invalid biography picture name")
+            raise ValueError("invalid story picture name")
         for suffix in (".webp", "@2x.webp"):
             image = src.with_name(stem + suffix)
             if image.is_symlink() or not image.is_file():
-                raise ValueError(f"missing biography picture {image.name}")
+                raise ValueError(f"missing story picture {image.name}")
             pictures.append(f"{image.name}:{sha256_file(image)}")
     return pictures
 
@@ -874,8 +882,7 @@ def extract_page_content(
             raise ValueError(f"{src}: expected a JSON object")
         lines: list[str] = []
         _walk_story_json(data, "", lines)
-        if page.startswith("bio/"):
-            pictures = _life_pictures(src, data)
+        pictures = _story_pictures(src, data)
         recordings: list[tuple[str, str]] = []
     else:
         resolved_dist = dist if dist is not None else root / "site/dist"
@@ -1267,14 +1274,13 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                     )
                 )
             plan_file = course_dir / "lessons" / f"lesson-{nn}" / "plan.md"
-            if extra_plan is not None:  # in place of the plan of the lesson; the questions of its kind stay
-                sections.append("## Lesson plan\n\n" + extra_plan.read_text(encoding="utf-8").strip())
-            elif plan_file.is_file():
-                # Keep the pedagogical order section of plan.md, leaving out internal build/CI notes.
-                raw_plan = plan_file.read_text(encoding="utf-8")
-                cut = raw_plan.find("\n## Changes to the text")
-                excerpt = raw_plan[:cut].strip() if cut != -1 else raw_plan.strip()
-                sections.append("## Lesson plan\n\n" + excerpt)
+            inputs = [("Lesson plan", extra_plan or plan_file), ("Course outline", course_dir / "outline.md")]
+            unit = _a1_unit_for_lesson(num, root)
+            if unit:
+                inputs.append(("Unit sources", course_dir / f"sources/unit-{unit}.md"))
+            for title, path in inputs:
+                if path == extra_plan or path.is_file():
+                    sections.append(f"## {title}\n\n" + path.read_text(encoding="utf-8"))
         elif page == "a1/index":
             outline_file = course_dir / "outline.md"
             if outline_file.is_file():
@@ -1303,8 +1309,9 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                 if meta_lines:
                     sections.append("## Biography metadata\n\n" + "\n".join(meta_lines))
         scenes_file = root / "plans/bio-drafts" / slug / "scenes.md"
-        if scenes_file.is_file():
-            sections.append("## Biography plan (scenes)\n\n" + scenes_file.read_text(encoding="utf-8").strip())
+        for source in (scenes_file, scenes_file.with_name("fact-check.md")):
+            if source.is_file():
+                sections.append(f"## {source.name}\n\n" + source.read_text(encoding="utf-8"))
         sections.append(
             "## Standing decisions of the owner (Biographies)\n\n"
             "- Written in natural, plain Ukrainian for learners; every hard or archaic word has a stressed word card.\n"
@@ -1325,8 +1332,9 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                 if meta_lines:
                     sections.append("## History lesson metadata\n\n" + "\n".join(meta_lines))
         scenes_file = root / "plans/history-drafts" / slug / "scenes.md"
-        if scenes_file.is_file():
-            sections.append("## History lesson plan (scenes)\n\n" + scenes_file.read_text(encoding="utf-8").strip())
+        for source in (scenes_file, scenes_file.with_name("fact-check.md")):
+            if source.is_file():
+                sections.append(f"## {source.name}\n\n" + source.read_text(encoding="utf-8"))
         sections.append(
             "## Standing decisions of the owner (History)\n\n"
             "- Written in natural, clear Ukrainian for learners; glossary terms carry stress marks.\n"
@@ -1843,7 +1851,7 @@ def validate_a1_sound_section(
         if not isinstance(fact, dict):
             faults.append(f"{label}: receipt.json sound entry {addr!r} must be a JSON object")
             continue
-        if fact.get("listened") is True and not (isinstance(fact.get("listener"), str) and fact["listener"].strip()):
+        if fact.get("listened") is True and not named_listener(fact.get("listener")):
             faults.append(f"{label}: {addr} listened requires a named listener")
         has_new = all(k in fact for k in NEW_SOUND_REQUIRED_FIELDS)
         if not has_new:
@@ -3979,6 +3987,34 @@ def _is_existing_public_a2_correction(
     return _mdx_frontmatter_is_published(base_mdx), None
 
 
+def _unchanged_story(content: PageContent, baseline: str, root: Path, base_ref: str) -> bool:
+    """The original waiting list excluded announcements and picture bytes. Compare those with Git."""
+    src = story_source_path(content.page, root).relative_to(root)
+    previous, error = _git_json_at_ref(root, base_ref, src.as_posix())
+    if error or previous is None:
+        return False
+    lines: list[str] = []
+    _walk_story_json(previous, "", lines)
+    if tuple(lines) != content.lines:
+        return False
+    if baseline != _fingerprint_payload(content.page, lines):
+        previous.pop("whats_new", None)
+        lines.clear()
+        _walk_story_json(previous, "", lines)
+        if baseline != _fingerprint_payload(content.page, lines):
+            return False
+    paths = [str(src.parent / item.rsplit(":", 1)[0]) for item in content.pictures]
+    return not paths or subprocess.run(
+        ["git", "--literal-pathspecs", "diff", "--quiet", base_ref, "--", *paths],
+        cwd=root, timeout=30, check=False,
+    ).returncode == 0
+
+
+def _proof_lines(text: str) -> set[str]:
+    body = LESSON_HEADER_LINE_RE.sub("", text).strip() or text
+    return {_clean_space(line) for line in body.splitlines() if line.strip()}
+
+
 def check_all(
     *,
     root: Path = ROOT,
@@ -4224,18 +4260,10 @@ def check_all(
                 )
         elif page in waiting:
             if current_fp is not None and waiting[page] != current_fp:
-                # The original pre-check list covered only text. Preserve it exactly while the files
-                # of a life are unchanged in Git. New readings always bind their actual bytes.
-                if (page.startswith("bio/") and page_content and base_ref
-                        and waiting[page] == _fingerprint_payload(page, list(page_content.lines))):
-                    folder = story_source_path(page, root).parent.relative_to(root)
-                    paths = [str(folder / item.rsplit(":", 1)[0]) for item in page_content.pictures]
-                    result = subprocess.run(
-                        ["git", "--literal-pathspecs", "diff", "--quiet", base_ref, "--", *paths],
-                        cwd=root, timeout=30, check=False,
-                    )
-                    if result.returncode == 0:
-                        continue
+                if uses_story_json and base_ref and page_content and _unchanged_story(
+                    page_content, waiting[page], root, base_ref
+                ):
+                    continue
                 faults.append(
                     f"{page}: learner text changed on a pre-check public page "
                     f"(baseline={waiting[page][:16]}, current={current_fp[:16]}); "
@@ -4264,7 +4292,15 @@ def check_all(
                         faults.append(f"{page}: edit-notes.md needs one 'Question for the owner: none' or a question")
                         notes_open_question = True
                     else:
-                        notes_open_question = answers[0].strip().lower() != "none" or bool(UNCHECKED_BOX_RE.search(edit_notes_text))
+                        notes_open_question = (
+                            answers[0].strip().lower() != "none"
+                            or bool(UNCHECKED_BOX_RE.search(edit_notes_text))
+                            or bool(re.search(
+                                r"\b(?:owner (?:should|must|needs to) (?:decide|choose|approve|confirm)"
+                                r"|ask (?:the )?owner (?:if|whether|to)|awaiting (?:the )?owner)\b",
+                                edit_notes_text, re.I,
+                            ))
+                        )
                     for note_role, note_actor in _extract_edit_notes_roles(edit_notes_text):
                         if isinstance(rec, dict):
                             rec_rev = str(rec.get("reviewer") or "")
@@ -4345,23 +4381,18 @@ def check_all(
                         faults.append(
                             f"{page}: {proof_name} header names Lesson {hdr_match.group(1)}, not Lesson {lesson_num}"
                         )
-                    stripped_body = _clean_space(LESSON_HEADER_LINE_RE.sub("", ptext))
-                    pdigest = sha256_bytes((stripped_body or _clean_space(ptext)).encode("utf-8"))
-                    if all_lessons_dir.is_dir():
-                        for other in sorted(all_lessons_dir.glob(f"lesson-*/{proof_name}")):
-                            if other.parent == lesson_dir or not other.is_file():
-                                continue
-                            try:
-                                otext = other.read_text(encoding="utf-8")
-                            except OSError:
-                                continue
-                            ostripped = _clean_space(LESSON_HEADER_LINE_RE.sub("", otext))
-                            odigest = sha256_bytes((ostripped or _clean_space(otext)).encode("utf-8"))
-                            if odigest == pdigest:
-                                faults.append(
-                                    f"{page}: {proof_name} is an exact copy of {other.relative_to(root).as_posix()}"
-                                )
-                                break
+                    body = _proof_lines(ptext)
+                    for other in sorted(all_lessons_dir.glob(f"lesson-*/{proof_name}")):
+                        if other.parent == lesson_dir or not other.is_file():
+                            continue
+                        try:
+                            other_body = _proof_lines(other.read_text(encoding="utf-8"))
+                        except OSError:
+                            faults.append(f"{page}: cannot compare with {other.relative_to(root)}")
+                            continue
+                        if len(body & other_body) > 0.7 * len(body | other_body):
+                            faults.append(f"{page}: {proof_name} looks like a copy of {other.relative_to(root)}")
+                            break
             if page not in waiting and not no_dist:
                 html_path = built_html_path(page, resolved_dist)
                 if html_path.is_file():

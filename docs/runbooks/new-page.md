@@ -164,7 +164,10 @@ final verdict. Copy the values from the new receipt. A person who settles a doub
 records their name in `"listener"` on each recording. Renew the receipt after listening. A wrong recording
 must be replaced. The check compares all near pairs in an exercise, even across questions with different options.
 
-Changing either size of a life’s opening or interior pictures changes its fingerprint. Prepare another reading.
+Prepare another reading after changing either size of a picture or the announcement on a life or history lesson.
+The plan includes both `scenes.md` and `fact-check.md` when present. For A1 the reader gets the full lesson plan,
+course outline and unit sources. Give each lesson its own plan and editing notes. A question in the notes still
+needs the owner’s decision even if the template says `none`.
 
 ## Publication
 

@@ -327,7 +327,7 @@ def test_changed_learner_text_or_stress_invalidates_record_but_metadata_does_not
         text="Князь їхав до міста.",
         card="коза́к",
         extra={
-            "whats_new": {"published": "2026-12-26T12:00:00Z", "uk": "Інший анонс."},
+            "whats_new": {"published": "2026-12-26T12:00:00Z", "uk": "Коротко."},
             "maps": ['<svg viewBox="0 0 9 9"><path d="M9,9"/><text>Київ</text></svg>'],
         },
     )
@@ -3656,6 +3656,7 @@ def test_case_4_07_old_owner_comment_cannot_be_redated_in_the_record(tmp_path: P
 
 
 @pytest.mark.parametrize(("note", "accepted"), [
+    pytest.param("Question for the owner: none\nThe owner should decide whether to keep this.", False, id="N-13"),
     pytest.param("The owner should decide.", False, id="4-25"),
     pytest.param("Open questions: all answered\nQuestion for the owner: none", True, id="4-26"),
     pytest.param("Question for the owner: keep this example?", False, id="question"),
@@ -3705,9 +3706,16 @@ def test_case_4_16_4_17_display_names_cannot_hide_self_review(tmp_path: Path, wr
 
 
 @pytest.mark.parametrize("suffix", [".webp", "@2x.webp"])
-def test_case_4_33_exchanging_life_pictures_invalidates_the_reading(tmp_path: Path, suffix: str) -> None:
-    page = "bio/test-person"
-    src = _write_bio(tmp_path, extra={"opening": {"file": "cover"}, "pictures": [{"file": "inside"}]})
+@pytest.mark.parametrize("page", ["bio/test-person", "hist/test-event"], ids=["4-33", "N-18"])
+def test_swapping_story_pictures_invalidates_the_reading(tmp_path: Path, suffix: str, page: str) -> None:
+    if page.startswith("bio"):
+        src = _write_bio(tmp_path, extra={"opening": {"file": "cover"}, "pictures": [{"file": "inside"}]})
+    else:
+        src = _write_hist(tmp_path)
+        data = json.loads(src.read_text())
+        data["cover"] = {"file": "cover"}
+        data["sections"][0]["blocks"].append({"picture": {"file": "inside"}})
+        src.write_text(json.dumps(data))
     for name in ("cover", "inside"):
         for scale in (".webp", "@2x.webp"):
             src.with_name(name + scale).write_bytes(name.encode())
@@ -3753,5 +3761,63 @@ def test_case_4_11_listened_needs_a_listener_on_the_recording(tmp_path: Path) ->
     fact = next(iter(receipt["sound"].values()))
     fact["listened"] = True
     assert tr.validate_a1_sound_section(receipt)
+    for placeholder in ("todo", "None", "n/a", "script", "checked", "x", "z"):
+        fact["listener"] = placeholder
+        assert tr.validate_a1_sound_section(receipt)
     fact["listener"] = "listener-A"
     assert not tr.validate_a1_sound_section(receipt)
+
+
+@pytest.mark.parametrize("page", ["bio/test-person", "hist/test-event"], ids=["N-19a", "N-19b"])
+def test_changed_announcement_invalidates_new_and_legacy_readings(tmp_path: Path, page: str) -> None:
+    src = (_write_bio if page.startswith("bio") else _write_hist)(tmp_path)
+    data = json.loads(src.read_text())
+    data.pop("whats_new", None)
+    src.write_text(json.dumps(data))
+    legacy = tr.extract_page_content(page, root=tmp_path).fingerprint
+    waiting = tr.waiting_path(tmp_path)
+    waiting.parent.mkdir(parents=True)
+    waiting.write_text(json.dumps({page: legacy}))
+    data["whats_new"] = {"en": "Original"}
+    src.write_text(json.dumps(data))
+    _init_git_repo(tmp_path)
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "published")
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
+    first = tr.extract_page_content(page, root=tmp_path)
+    data["whats_new"]["en"] = "Revised"
+    src.write_text(json.dumps(data))
+    assert tr.extract_page_content(page, root=tmp_path).fingerprint != first.fingerprint
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main")[0]
+
+
+@pytest.mark.parametrize(("page", "folder"), [("bio/test-person", "bio"), ("hist/test-event", "history")])
+def test_n22b_fact_check_binds_plan_without_scenes(tmp_path: Path, page: str, folder: str) -> None:
+    proof = tmp_path / f"plans/{folder}-drafts" / page.split("/")[1] / "fact-check.md"
+    proof.parent.mkdir(parents=True)
+    proof.write_text("Old source")
+    first = tr.build_plan_packet(page, root=tmp_path)
+    proof.write_text("Other source")
+    assert tr.build_plan_packet(page, root=tmp_path) != first
+
+
+@pytest.mark.parametrize("source", ["lessons/lesson-05/plan.md", "outline.md", "sources/unit-01.md"])
+def test_n08_late_plan_edits_require_another_reading(tmp_path: Path, source: str) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    path = tmp_path / "plans/a1-course" / source
+    path.write_text("# Lesson 5 plan\n## Changes to the text\nOld")
+    _settle_lesson(tmp_path, 5, 11)
+    path.write_text(path.read_text().replace("Old", "New"))
+    assert any("plan_sha256" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0])
+
+
+@pytest.mark.parametrize("file", ["plan.md", "edit-notes.md"], ids=["4-15", "N-14"])
+def test_renumbering_and_changing_one_word_cannot_disguise_a_copy(tmp_path: Path, file: str) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    lessons = tmp_path / "plans/a1-course/lessons"
+    original = lessons / "lesson-01" / file
+    original.parent.mkdir()
+    original.write_text("# Lesson 1 plan\nQuestion for the owner: none\n" + "\n".join(f"Sentence {i}" for i in range(10)))
+    (lessons / "lesson-05" / file).write_text(original.read_text().replace("Lesson 1", "Lesson 5").replace("Sentence 0", "Other"))
+    _settle_lesson(tmp_path, 5, 11)
+    assert any(file in f and "copy" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0])
