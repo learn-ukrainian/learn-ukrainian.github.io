@@ -179,6 +179,10 @@ def test_page_published_under_the_workflow_cannot_claim_the_exemption(
     assert {step["id"] for step in _steps(page) if any(f"required step '{step['id']}'" in fault for fault in faults)} == {
         step["id"] for step in _steps(page)
     }
+    # With every step done, the old date alone would still free the page from its source record and its next correction.
+    _finish(tmp_path, page)
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
+    assert len(faults) == 1 and "'whats_new.published' (2026-12-25) is older" in faults[0]
 
 
 def test_new_page_is_refused_without_any_one_approved_step(tmp_path: Path, route: str) -> None:
@@ -195,17 +199,50 @@ def test_new_page_is_refused_without_any_one_approved_step(tmp_path: Path, route
 
 
 def test_checks_repeated_after_a_repair_keep_the_first_reading_but_need_a_reread(route: str) -> None:
-    """True times of repeated checks can refuse a repaired page, or an old reread can pass for the new text."""
+    """True times of repeated checks can refuse a repaired page, or a reading before the only check can pass."""
     page = f"{route}/story"
     workflow = json.loads(tr.workflow_path_for_page(page).read_text())
     times = {step["id"]: f"2026-12-26T{hour:02d}:00:00Z" for hour, step in enumerate(workflow["steps"])}
     repaired = times["teacher_repairs"]
     times |= {"language_check": repaired.replace("00:00Z", "10:00Z"), "source_check": repaired.replace("00:00Z", "20:00Z")}
-    assert tr.validate_step_order(workflow, times, page=page) == []
-    late = {**times, "source_check": times["teacher_reread"].replace("00:00Z", "30:00Z")}
-    assert any("step 'teacher_reread'" in fault for fault in tr.validate_step_order(workflow, late, page=page))
-    unrepaired = {**times, "teacher_repairs": times["teacher_reread"]}
-    assert any("step 'teacher_read'" in fault for fault in tr.validate_step_order(workflow, unrepaired, page=page))
+
+    def early(times: dict[str, str], *, text_repaired: bool = True) -> set[str]:
+        faults = tr.validate_step_order(workflow, times, page=page, text_repaired=text_repaired)
+        return {fault.split("'")[1] for fault in faults}
+
+    assert early(times) == set()
+    assert early(times, text_repaired=False) == {"teacher_read"}
+    late = times["teacher_reread"].replace("00:00Z", "30:00Z")
+    assert early({**times, "source_check": late}) == {"teacher_reread"}
+    assert early({**times, "source_check": late, "teacher_repairs": late}) == {"teacher_reread"}
+    assert "teacher_read" in early({**times, "teacher_repairs": times["teacher_reread"]})
+
+
+def test_reading_without_a_repair_cannot_come_before_the_source_check(tmp_path: Path, route: str) -> None:
+    """A clean reading made before the only source check can pass as if a repair had repeated that check."""
+    page = f"{route}/story"
+    _base(tmp_path, page, published="2026-12-26T04:00:00Z", public=False)
+    _page(tmp_path, page, title="Story", published="2026-12-26T04:00:00Z")
+    _finish(tmp_path, page)
+    record = tr.record_path(page, tmp_path)
+    data = json.loads(record.read_text())
+    data["step_timestamps"]["source_check"] = data["step_timestamps"]["teacher_repairs"]
+    record.write_text(json.dumps(data))
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
+    assert len(faults) == 1 and "step 'teacher_read'" in faults[0]
+
+
+def test_malformed_need_is_reported_by_the_full_check(tmp_path: Path, route: str) -> None:
+    """A need that is not a step name can end the check with a traceback instead of its fault."""
+    page = f"{route}/story"
+    _base(tmp_path, page, published="2026-12-25T04:00:00Z", public=False)
+    _page(tmp_path, page, title="Story", published="2026-12-26T04:00:00Z")
+    target = tr.workflow_path_for_page(page, tmp_path)
+    workflow = json.loads(target.read_text())
+    workflow["steps"][1]["needs"] = [{"id": "sources"}]
+    target.write_text(json.dumps(workflow))
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
+    assert any("'scenes'" in fault and "needs" in fault for fault in faults)
 
 
 def test_a_later_start_of_a_step_needs_the_owner(tmp_path: Path, route: str) -> None:

@@ -16,7 +16,9 @@ jq -r '.steps[] | "\(.id) (\(.redo.role)): \(.title) → \(.proof.path // .proof
 ```
 
 A page that was not public before 26 December 2026 needs every step marked `required_for_publish`. CI refuses the page when one is
-missing. After a repeated step, also repeat the steps in its `redo.invalidates`.
+missing. When a step changes the text, repeat the steps in its `redo.invalidates` once, in the order of the file. For a
+repair after the teacher reading these are the dictionary check, the source check and the last reading. The first reading
+keeps its time.
 
 ## Who holds the branch
 
@@ -29,7 +31,7 @@ held draft until the final review has approved it.
 | `sources` | Collector | Branches from `main` and opens the one draft PR with `[hold]` and the `hold` label as soon as the **first ten claims** are written. **Pushes after each part** so a stopped run loses nothing. Keeps every excerpt to **at most 25 words** (longer passages trigger the provider's copyrighted-text filter and stop the run) |
 | `scenes` to `fact_check` | First writer | Checks out the same branch (`--branch` or `pr_ownership accept`), reads the source pack from the checkout, pushes new commits and updates the same PR body with credit |
 | `edit` to `language_check` | Second writer | Checks out the same branch, pushes new commits and credits every contributor. Writes the announcement `whats_new` with the hidden page (`"published": false`), so that every later check reads it too. Names the desktop and the phone picture of the page in the PR |
-| `source_check` | Repair editor; the two checkers only read | Accepts ownership, commits the corrections, the source-check record and the renewed dictionary record |
+| `source_check` | Repair editor; the two checkers only read | Accepts ownership, commits the corrections, renews the dictionary record, has the corrected sentences compared and then commits the source-check record |
 | `teacher_read` to `teacher_reread` | Page worker; Gemini Neon only reads | Commits the repairs and the reading. A text repair repeats the dictionary and the source check before the last reading |
 | `final_read` and `publish` | Coordinator or briefed worker; the reviewer only reads | Sets `"published": true` and, for a life, adds the entry in `series.json` **before** the final review. After approval, green CI and zero open conditions removes `[hold]` and `hold`, marks the PR ready, lands it and runs closeout |
 | `live_check` | Coordinator | Looks at the public page after deployment and records it in a following pull request |

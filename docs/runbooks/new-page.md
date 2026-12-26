@@ -179,7 +179,8 @@ Changing either size of a life’s opening or interior pictures changes its fing
 The coordinator does this, or you when your order says so.
 
 1. **Switch the page on in the pull request of the page, before the review of record.** A page that already landed hidden gets
-   one small publication pull request. Set `"published": true` in `entry.json` of a life or `lesson.json` of a history lesson, and put a life into `series.json`. If you change `whats_new` or
+   one small publication pull request. Set `"published": true` in `entry.json` of a life or `lesson.json` of a history lesson, and put a life into `series.json`.
+   `whats_new.published` is the day the page goes public. If you change `whats_new` or
    any other text now, repeat the checks of the text first. An A1 lesson has no switch.
 2. **Get the review of record** on the pushed head with the `review-loop` skill and `--review-profile ukrainian`. The reviewer
    comes from a model family that has no commit on the branch.
@@ -228,7 +229,7 @@ The coordinator does this, or you when your order says so.
 - **A recording is `Wrong`:** take another one. **`Doubtful`:** a person must listen. Send the coordinator the page
   `doubts.html`, and never set `"listened": true` yourself.
 - **The text changed after a check:** the later checks no longer count. Repeat the steps in `redo.invalidates` of the
-  step you changed. In a life or history lesson only the changed sentences are compared again.
+  step that changed the text, once and in the order of the file. In a life or history lesson only the changed sentences are compared again.
 - **`teacher_read check` names another page or a shared file:** do not repair it. Tell the coordinator.
 
 ## Who decides

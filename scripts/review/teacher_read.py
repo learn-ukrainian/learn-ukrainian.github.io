@@ -1968,13 +1968,20 @@ def _resolve_step_proof_path(
 def _repeated_after_repair(
     steps: list[Any], step_id: str, dep: str, times: dict[str, dt.datetime]
 ) -> bool:
-    """A text repair repeats earlier checks. The first reading keeps its time if a later one needs both."""
+    """A text repair repeats earlier checks. The first reading keeps its time if another step needs both."""
     return any(
         repair != dep and repair in times and times[step_id] < times[repair] <= times[dep]
         for later in steps
-        if isinstance(later, dict) and isinstance(later.get("needs"), list) and dep in later["needs"]
+        if isinstance(later, dict) and later.get("id") != step_id
+        and isinstance(later.get("needs"), list) and dep in later["needs"]
         for repair in later["needs"]
     )
+
+
+def _announced_day(story: dict[str, Any] | None) -> str | None:
+    news = story.get("whats_new") if story else None
+    since = parse_utc_timestamp(news.get("published")) if isinstance(news, dict) else None
+    return since.date().isoformat() if since else None
 
 
 def _due_workflow(
@@ -1984,28 +1991,35 @@ def _due_workflow(
 
     The base decides, so a change cannot date its own page back. A page that is not public there
     owes every step in force today. Without a base or a publication time, every step counts.
+    The page may not carry an older date itself: the next change and the source test trust it.
     """
     steps = workflow.get("steps")
     if base_ref is None or not isinstance(steps, list):
         return workflow, None
-    rel = story_source_path(page, root).relative_to(root).as_posix()
-    base, err = _git_json_at_ref(root, base_ref, rel)
+    src = story_source_path(page, root)
+    base, err = _git_json_at_ref(root, base_ref, src.relative_to(root).as_posix())
     if err is not None:
         return workflow, err
-    day = now.date().isoformat()
-    if base is not None and base.get("published") is True:
-        news = base.get("whats_new")
-        public_since = parse_utc_timestamp(news.get("published")) if isinstance(news, dict) else None
-        if public_since is None:
-            return workflow, None
-        day = public_since.date().isoformat()
-    due = {
-        sid: step for sid, step in _workflow_step_map(workflow).items()
-        if not (isinstance(step.get("required_since"), str) and DATE_RE.fullmatch(step["required_since"])
-                and step["required_since"] > day)
-    }
-    kept = [{**step, "needs": [dep for dep in step.get("needs") or [] if dep in due]} for step in due.values()]
-    return ({**workflow, "steps": kept} if kept else None), None
+    public = base is not None and base.get("published") is True
+    day = _announced_day(base) if public else now.date().isoformat()
+    if day is None:
+        return workflow, None
+
+    def in_force(step: dict[str, Any], on: str) -> bool:
+        start = step.get("required_since")
+        return not (isinstance(start, str) and DATE_RE.fullmatch(start) and start > on)
+
+    due = {sid: step for sid, step in _workflow_step_map(workflow).items() if in_force(step, day)}
+    story, _ = _load_json_dict(src, page)
+    announced = _announced_day(story)
+    if announced and any(not in_force(step, announced) for step in due.values()):
+        err = f"{page}: 'whats_new.published' ({announced}) is older than the steps this page owes; give the day it goes public"
+    kept = [
+        {**step, "needs": [dep for dep in step["needs"] if isinstance(dep, str) and dep in due]}
+        if isinstance(step.get("needs"), list) else step
+        for step in due.values()
+    ]
+    return ({**workflow, "steps": kept} if kept else None), err
 
 
 def validate_step_order(
@@ -2015,6 +2029,7 @@ def validate_step_order(
     page: str,
     needs_owner: bool = True,
     root: Path | None = None,
+    text_repaired: bool = False,
 ) -> list[str]:
     """Require every applicable publish step (timestamp and file proof) and refuse out-of-order steps."""
     faults: list[str] = []
@@ -2114,7 +2129,9 @@ def validate_step_order(
                         f"earlier needed step {dep!r} has no recorded UTC timestamp"
                     )
                 continue
-            if parsed[step_id] < parsed[dep] and not _repeated_after_repair(steps, step_id, dep, parsed):
+            if parsed[step_id] < parsed[dep] and not (
+                text_repaired and _repeated_after_repair(steps, step_id, dep, parsed)
+            ):
                 faults.append(
                     f"{page}: step {step_id!r} ({step_timestamps[step_id]}) was done before earlier "
                     f"needed step {dep!r} ({step_timestamps[dep]}) and does not count"
@@ -4561,7 +4578,9 @@ def check_all(
                     )
             faults.extend(
                 validate_step_order(
-                    wf_data, step_ts, page=page, needs_owner=needs_owner, root=root
+                    wf_data, step_ts, page=page, needs_owner=needs_owner, root=root,
+                    text_repaired=isinstance(rec, dict) and normalize_fingerprint(rec.get("before_fingerprint"))
+                    not in (None, normalize_fingerprint(rec.get("fingerprint"))),
                 )
             )
 
