@@ -4028,9 +4028,14 @@ def _proof_body(text: str) -> tuple[str, set[str]]:
 def _owner_question(notes: str) -> bool:
     # Explicit questions need no question mark. A heading also scopes the
     # bullets and subheadings below it, until a peer heading ends the section.
-    prose = OWNER_QUESTION_RE.sub("", notes).casefold().replace("**", "").replace("__", "")
-    label = r"\bquestions? (?:for|to) (?:the )?owner\b"
-    prose = re.sub(rf"{label}[:\s]+(?:[-*+]\s+)?(?:none|all answered)[.!]?[ \t]*$", "owner:", prose, flags=re.M)
+    prose = OWNER_QUESTION_RE.sub("", notes).casefold()
+    # Ignore emphasis and backticks, preserving asterisks used as bullet markers.
+    prose = re.sub(r"(?<=\S)[*_`]+|[*_`]+(?=\S)", "", prose)
+    label = r"\b(?:questions? (?:for|to) (?:the )?owner|owner['’]?s? questions?)\b"
+    negative = rf"\bno (?:(?:open|outstanding|pending) )?{label}(?: remains?| left)?"
+    settled = r"(?:none|0|no (?:open )?questions?|(?:all )?(?:answered|resolved|closed))"
+    # Remove only complete settled statements, never a following question.
+    prose = re.sub(rf"(?:{negative}|{label}[:\s]+(?:[-*+]\s+)?{settled})[.!]?[ \t]*$", "", prose, flags=re.M)
     owner_level = 0
     for block in re.split(r"\n(?=[ \t]*(?:\n|[-*+|#]|\d+[.)]\s))", prose):
         text = _clean_space(block)
@@ -4038,13 +4043,12 @@ def _owner_question(notes: str) -> bool:
         if level and level <= owner_level:
             owner_level = 0
         names_owner = bool(re.search(r"\bowner\b", text))
-        if names_owner and (level or text.endswith(":")) and not owner_level:
+        title = re.fullmatch(r"(?:(?:for|to) )?(?:the )?owner", text.strip("-*+|: "))
+        if names_owner and (level or text.endswith(":") or title) and not owner_level:
             owner_level = level or 7
         if not (names_owner or owner_level):
             continue
         if re.fullmatch(r"no (?:question|decision|approval) (?:is )?(?:needed|required) (?:from|of) (?:the )?owner[.!]?", text):
-            continue
-        if re.fullmatch(rf"no {label}(?: remains?)?[.!]?", text):
             continue
         if "?" in text or re.search(label, text) or re.search(
             r"\b(?:ask|awaiting|waiting|decide|decision|choose|approve|confirm|needs?|should|must)\b", text
