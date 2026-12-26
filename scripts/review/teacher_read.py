@@ -5210,7 +5210,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         help="ISO-8601 UTC timestamp YYYY-MM-DDTHH:MM:SSZ (default: now UTC)",
     )
-    p_own.add_argument("--source", required=True, help="URL or #NNN link to the owner's explicit approval")
+    p_own.add_argument("--source", required=True, help="Full GitHub comment URL of the owner's explicit approval")
     p_own.add_argument("--note", default=None, help="Optional short note")
     p_own.add_argument(
         "--sound-sha256",

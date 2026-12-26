@@ -211,7 +211,7 @@ The coordinator does this, or you when your order says so.
    Keep any explanation in a separate comment. Record the link to the approval.
 
    ```bash
-   .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <link or #number>
+   .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <full GitHub comment URL>
    ```
 
 4. **Prove that nothing is open.** Give each ticket its own keyword in the PR body, such as `Refs #9` and
