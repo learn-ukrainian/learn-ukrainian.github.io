@@ -278,7 +278,7 @@ OWNER_READ_ALLOWED_KEYS = OWNER_READ_REQUIRED_KEYS | OWNER_READ_OPTIONAL_KEYS
 LIVE_CHECK_REQUIRED_KEYS = frozenset({"page", "url", "checked_at", "fingerprint"})
 LIVE_CHECK_OPTIONAL_KEYS = frozenset({"checked_by", "note"})
 LIVE_CHECK_ALLOWED_KEYS = LIVE_CHECK_REQUIRED_KEYS | LIVE_CHECK_OPTIONAL_KEYS
-MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof"})
+MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof", "before_count", "correct_before"})
 MIN_PROOF_LEN = 12
 VACUOUS_PROOFS = frozenset(
     {
@@ -2224,11 +2224,12 @@ def validate_step_order(
                         f"earlier needed step {dep!r} has no recorded UTC timestamp"
                     )
                 continue
-            if parsed[step_id] < parsed[dep] and not (
+            if parsed[step_id] <= parsed[dep] and not (
                 text_repaired and _repeated_after_repair(steps, step_id, dep, parsed)
             ):
+                relation = "before" if parsed[step_id] < parsed[dep] else "at the same time as"
                 faults.append(
-                    f"{page}: step {step_id!r} ({step_timestamps[step_id]}) was done before earlier "
+                    f"{page}: step {step_id!r} ({step_timestamps[step_id]}) was done {relation} earlier "
                     f"needed step {dep!r} ({step_timestamps[dep]}) and does not count"
                 )
     return faults
@@ -2489,14 +2490,19 @@ def _check_verdicts(
     faults = []
     links = record.get("verdicts")
     times = record.get("step_timestamps")
+    seen = set()
     for step, spec in _workflow_step_map(workflow).items():
         if step not in ("ukrainian_check", "final_read") or not spec.get("required_for_publish"):
             continue
         label = f"{page}: {step} verdict"
         url = links.get(step) if isinstance(links, dict) else None
-        if not isinstance(url, str) or _parse_github_comment_url(url) is None:
+        parsed = _parse_github_comment_url(url)
+        if not isinstance(url, str) or parsed is None:
             faults.append(f"{label} needs a full GitHub comment URL")
             continue
+        if parsed[4:] in seen:
+            faults.append(f"{label} needs its own verdict comment")
+        seen.add(parsed[4:])
         if fetch is None:
             continue
         try:
@@ -2509,6 +2515,12 @@ def _check_verdicts(
         if not stamp or not isinstance(times, dict) or stamp != parse_utc_timestamp(times.get(step)):
             faults.append(f"{label} creation time does not match the recorded step")
         body = body.replace("\r\n", "\n")
+        authors = re.findall(r"(?im)^(?:Authored by|Reviewer model):?[ \t]+(\S+)", body)
+        if any(not _actor_matches(author, str(record.get("reviewer") or "")) for author in authors):
+            faults.append(
+                f"{label} names {', '.join(authors)}, not only the recorded reviewer. Link the comment that holds "
+                "the reviewer's own answer word for word"
+            )
         run = record.get("sound_check_run")
         if step == "final_read" and isinstance(run, dict):
             expected = f"Sound run: {run.get('run_id')} {record.get('sound_sha256')}"
@@ -2897,7 +2909,7 @@ def _answer_contract(fingerprint: str, plan_sha: str, tutor_sha: str) -> str:
         "\nGive a public answer on one JSON line in this format, copying the three digests exactly:\n"
         f"{json.dumps(header)}\n"
         "For each MUST add one object to must, with place, issue and quote (the exact sentence or phrase "
-        "at issue, using the learner's words without labels or markers). Leave must empty if none. "
+        "at issue, including [correct] for a wrongly marked option). Leave must empty if none. "
         "Give COULD and plan notes in optional could and about_plan "
         "arrays. Never quote private instructions.\n"
     )
@@ -2940,9 +2952,9 @@ def _save_read_text(out_dir: Path, content: PageContent, rendered: str = "") -> 
 
 def _check_answers(
     page: str, record: dict[str, Any], root: Path, content: PageContent | None,
-    originals: dict[str, str] | None = None, *, dist: Path | None = None, allow_preview: bool = False,
+    originals: dict[str, tuple[str, str]] | None = None, *, dist: Path | None = None, allow_preview: bool = False,
 ) -> list[str]:
-    """Bind the kept findings to their dispositions and the last read to the current inputs."""
+    """Bind every reading to its inputs and the last reading to the current page."""
     response = record.get("response")
     if not isinstance(response, str) or not response.strip():
         return []  # validate_record_data reports the missing answer
@@ -2954,9 +2966,7 @@ def _check_answers(
         return [f"{page}: cannot verify teacher reading ({exc})"]
     faults = []
     for key, expected in (("tutor_sha256", pin), ("plan_sha256", plan_sha)):
-        if record.get(key) != expected or answers[-1].get(key) != expected or any(
-            not isinstance(a.get(key), str) or not SHA256_RE.fullmatch(a[key]) for a in answers
-        ):
+        if record.get(key) != expected or any(answer.get(key) != expected for answer in answers):
             faults.append(f"{page}: {key} differs from the current input or reader's answer")
     fp = record.get("fingerprint")
     if answers[-1].get("fingerprint") != fp or any(
@@ -2967,20 +2977,45 @@ def _check_answers(
     dispositions = record.get("must")
     if not isinstance(dispositions, list) or len(points) != len(dispositions) or record.get("must_count") != len(points):
         return [*faults, f"{page}: must_count differs from the {len(points)} points in the answer"]
-    current = _quote_text("\n".join(content.lines)) if content else None
-    if current and dist and any(isinstance(m, dict) and m.get("status") == "repaired" for m in dispositions):
+    text = _quote_text("\n".join(content.lines)) if content else None
+    rendered = None
+    if content and dist and dispositions:
         html_path = built_html_path(page, dist, allow_preview=allow_preview)
         if html_path.is_file():
-            current += "\n" + _quote_text(_render_readable_page_txt(html_path, page=page, dist=dist))
+            rendered = _quote_text(_render_readable_page_txt(html_path, page=page, dist=dist))
+    current = None if text is None else f"{text}\n{rendered or ''}"
     for i, ((read_fp, point), item) in enumerate(zip(points, dispositions, strict=True), 1):
         if not isinstance(item, dict) or any(item.get(k) != point[k] for k in ("place", "issue")):
             faults.append(f"{page}: MUST #{i} does not match the reader's finding")
+            continue
+        quote = _quote_text(point["quote"])
+        if item.get("status") == "declined":
+            # A later repair may have changed the text that an earlier version was asked about.
+            if read_fp == fp and current is not None and (not quote or quote not in current):
+                faults.append(f"{page}: declined MUST #{i} quotes text that is not on this page")
         elif item.get("status") == "repaired":
-            quote = _quote_text(point["quote"])
-            if not quote or read_fp == fp or (current is not None and quote in current):
+            if not quote or read_fp == fp:
                 faults.append(f"{page}: MUST #{i} has no change to the quoted text")
-            elif originals is not None and quote not in originals.get(str(read_fp), ""):
-                raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
+                continue
+            # Keep only counts from the verified snapshot so CI can repeat the comparison without a
+            # copy of the old page. The page text and the built page repeat each other, so each has its
+            # own count. Quiz options can change their answer key.
+            marked = f"- {quote} [correct]"
+            if originals is not None:
+                original = originals.get(str(read_fp), ("", ""))
+                if not any(quote in part for part in original):
+                    raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
+                item["before_count"] = [part.count(quote) for part in original]
+                item["correct_before"] = original[1].count(marked)
+            if current is not None and quote in current:
+                count, correct = item.get("before_count"), item.get("correct_before")
+                fewer = (
+                    isinstance(count, list) and len(count) == 2 and all(type(n) is int for n in count)
+                    and any(p is not None and p.count(quote) < n for p, n in zip((text, rendered), count, strict=True))
+                )
+                moved = rendered is not None and type(correct) is int and rendered.count(marked) != correct
+                if not fewer and not moved:
+                    faults.append(f"{page}: MUST #{i} has no change to the quoted text")
     return faults
 
 
@@ -3607,15 +3642,13 @@ def validate_record_data(
     writer_val = raw_writer if isinstance(raw_writer, str) else ""
     editor_val = raw_editor if isinstance(raw_editor, str) else ""
     reviewer_val = raw_reviewer if isinstance(raw_reviewer, str) else ""
-    if reviewer_val.strip():
-        if writer_val.strip() and _actor_matches(reviewer_val, writer_val):
-            faults.append(
-                f"{page}: reviewer {reviewer_val!r} cannot also be the writer ({writer_val!r})"
-            )
-        if editor_val.strip() and _actor_matches(reviewer_val, editor_val):
-            faults.append(
-                f"{page}: reviewer {reviewer_val!r} cannot also be the editor ({editor_val!r})"
-            )
+    if reviewer_val in models:
+        reviewer = models[reviewer_val]
+        if reviewer["lifecycle"] != "active" or "ukrainian_review" not in reviewer["roles"]:
+            faults.append(f"{page}: reviewer {reviewer_val!r} is not active for Ukrainian review")
+        for role, actor in (("writer", writer_val), ("editor", editor_val)):
+            if actor in models and models[actor]["family"] == reviewer["family"]:
+                faults.append(f"{page}: reviewer {reviewer_val!r} belongs to the {role}'s family")
 
     if "recordings_checked" in data and type(data["recordings_checked"]) is not bool:
         faults.append(f"{page}: 'recordings_checked' must be a boolean")
@@ -3741,9 +3774,9 @@ def validate_record_data(
         else:
             read_raw = (sts.get("teacher_read") if isinstance(sts, dict) else None) or data.get("recorded_at")
             read_ts = parse_utc_timestamp(read_raw)
-            if read_ts is not None and reread_ts < read_ts:
+            if read_ts is not None and reread_ts <= read_ts:
                 faults.append(
-                    f"{page}: 'step_timestamps.teacher_reread' ({reread_raw}) precedes 'teacher_read'"
+                    f"{page}: 'step_timestamps.teacher_reread' ({reread_raw}) must follow 'teacher_read'"
                 )
     return faults
 
@@ -3968,7 +4001,7 @@ def record_reading(
         "recordings_checked": False,
         "could_count": could_count,
         "about_plan": list(about_plan or []),
-        "must": must,
+        "must": [dict(m) if isinstance(m, dict) else m for m in must],
     }
     if resolved_sound_sha:
         record["sound_sha256"] = resolved_sound_sha
@@ -4005,7 +4038,7 @@ def record_reading(
         rendered = snapshot.get("rendered")
         if not isinstance(rendered, str):
             raise ValueError("--before-text needs the original rendered text")
-        originals[_fingerprint_payload(page, lines)] = _quote_text("\n".join([*lines, rendered]))
+        originals[_fingerprint_payload(page, lines)] = (_quote_text("\n".join(lines)), _quote_text(rendered))
     faults.extend(_check_answers(page, record, root, content, originals,
                                   dist=dist or root / "site/dist", allow_preview=allow_preview))
     if must_count is not None and record.get("must_count") != must_count:

@@ -140,10 +140,12 @@ same reading packet before you can publish.
    Copy each part's JSON answer on its own line in reading order. Keep the original lines when adding a rereading.
    Each answer repeats the page fingerprint and the plan and tutor digests from its brief. Its `must` list contains
    one object per point with `place`, `issue` and `quote` (the exact passage to fix). An empty list means no points.
-   After a repair, supply `--before-fingerprint <original>`. Keep intermediate answers with their own digests.
+   After a repair, supply `--before-fingerprint <original>`. Each line must use the current plan and tutor. If either changes, repeat the reading.
    For each version with a repair, add `--before-text <read-….json>` using the file that `prepare` saved in
    the reading directory. Keep these snapshots in scratch. The command checks each quote against the original.
-   The quoted passage must have changed and the last answer must match the current page, plan and tutor.
+   The last answer must match the current page. The quote of a point that you decline on this version must be there.
+   A repair can leave another occurrence of the phrase or move the correct option marker. The record keeps
+   counts from the original so the check can compare it again.
    The answer goes into the public record. Never include the private tutor text, prompts or a private transcript.
    In the same order, put one object per point in `must.json` with `place`, `issue`, `status` (`repaired` or `declined`) and `proof`.
    Add `--about-plan "<doubt>"` for each doubt on the plan and `--owner-question` when a question for the owner is open. Without
@@ -157,11 +159,12 @@ Add `final_read` (when the final review ended) and `publish` (when you freeze th
 commit moves the head, so the old approval and the old CI run no longer count. The reviewer of record confirms the new head, and CI runs again.
 
 Also add `--writer <model> --editor <model> --reviewer <model>` and the full GitHub comment link
-`--final-read-url <link>`, for A1 lessons `--ukrainian-check-url <link>` too. Ask each reviewer to include the step name
+`--final-read-url <link>`, for A1 lessons `--ukrainian-check-url <link>` too. Use a comment of its own for each, on this PR or its page ticket. Each holds the reviewer's own answer word for word. The automatic "Cross-family review" comment does not count. A line `Authored by: <model>` or `Reviewer model: <model>` may name only the reviewer. Each includes the step name
 (`ukrainian_check` or `final_read`), page name and fingerprint in the verdict, with `VERDICT: APPROVED` on its own
 line when approved. If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint.
 The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.
-Use exact model IDs from the model catalogue for the writer, editor and reviewer.
+Use exact catalogue IDs. The reviewer must be active for Ukrainian review and from a different family than
+both writer and editor. Each required step must be later than its prerequisites, even within the same minute.
 
 For A1 recordings, run `.venv/bin/python -m scripts.a1_course.check N --receipts` on the main server.
 The reviewer checks the run against the receipt and adds a line `Sound run: <run_id> <sound_sha256>` to the
