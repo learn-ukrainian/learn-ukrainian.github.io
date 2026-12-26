@@ -80,24 +80,53 @@ def test_interrogative_relative_real_analyses_resolve(real_rows, form, lemma, ex
     assert {m["stressed_form"] for m in result["matches"]} == {expected}
 
 
+def test_uncovered_analysis_never_drops_proven_readings(real_rows, monkeypatch):
+    """Defect: an uncovered VESUM analysis drops proven ULIF readings or falsely promotes them to status='ok'."""
+    # жінки has competing stresses within жінка#1 (жі́нки v_rod:s vs жінки́ v_naz:p), so uncovered
+    # v_zna:rare must stay uncovered while retaining the proven ULIF readings.
+    zhinky = stress.verify_stress("жінки")
+    assert zhinky["status"] == "ambiguous"
+    assert "жі́нки" in {m["stressed_form"] for m in zhinky["matches"]}
+    assert zhinky["uncovered_vesum_analyses"]
+
+    # An uncovered foreign lemma without ULIF or trie coverage must also keep a single proven reading ambiguous.
+    extra = CAPTURE["vesum"]["велика"] + [{"lemma": "невідомий", "pos": "noun", "tags": "noun:inanim:f:v_naz"}]
+    monkeypatch.setattr(
+        stress, "_vesum_lookup", lambda form: extra if form == "велика" else CAPTURE["vesum"].get(form, [])
+    )
+    monkeypatch.setattr(stress, "_trie_value", lambda *args: None)
+    partial = stress.verify_stress("велика")
+    assert partial["status"] == "ambiguous"
+    assert [m["stressed_form"] for m in partial["matches"]] == ["вели́ка"]
+    assert partial["uncovered_vesum_analyses"] == [{"lemma": "невідомий", "pos": "noun", "tags": "noun:inanim:f:v_naz"}]
+
+
+@pytest.mark.parametrize(("form", "expected"), [("велика", "вели́ка"), ("зелена", "зеле́на")])
+def test_guarded_same_lemma_resolves_adjective_vocative_to_ok(real_rows, form, expected):
+    """Defect: missing adjective v_kly in ULIF leaves single-stress adjectives ambiguous (#13883 AC-03)."""
+    result = stress.verify_stress(form)
+    assert result["status"] == "ok"
+    assert result["stress_source"] == "ulif"
+    assert [m["stressed_form"] for m in result["matches"]] == [expected]
+    assert "uncovered_vesum_analyses" not in result
+
+
 @pytest.mark.parametrize(
-    "form,expected",
+    ("form", "expected"),
     [
-        ("була", "була́"),
-        ("велика", "вели́ка"),
-        ("добра", "до́бра"),
-        ("зелена", "зеле́на"),
-        ("беру", "беру́"),
-        ("брати", "бра́ти"),
-        ("дорога", "доро́га"),
-        ("жінки", "жі́нки"),
+        ("була", {"бу́ла", "була́"}),
+        ("добра", {"до́бра", "добра́"}),
+        ("беру", {"бе́ру", "беру́"}),
+        ("брати", {"бра́ти", "брати́"}),
+        ("дорога", {"доро́га", "дорога́"}),
     ],
 )
-def test_uncovered_analysis_never_drops_proven_readings(real_rows, form, expected):
+def test_guarded_same_lemma_preserves_distinct_lemma_ambiguity(real_rows, form, expected):
+    """Defect: guarded same-lemma join collapses distinct-lemma homographs instead of keeping both stresses (#13883 AC-03)."""
     result = stress.verify_stress(form)
     assert result["status"] == "ambiguous"
-    assert expected in {m["stressed_form"] for m in result["matches"]}
-    assert result["uncovered_vesum_analyses"]
+    assert {m["stressed_form"] for m in result["matches"]} == expected
+    assert "uncovered_vesum_analyses" not in result
 
 
 def test_context_resolves_partial_coverage(real_rows):
@@ -175,7 +204,13 @@ def test_apostrophes_in_oracle_mcp_gate_annotator(real_rows, apostrophe, monkeyp
     assert annotator._oracle_choice(bare) == expected
 
 
-def test_comparison_records_returned_ambiguity_with_single_proven_choice(real_rows):
+def test_comparison_records_returned_ambiguity_with_single_proven_choice(real_rows, monkeypatch):
+    """Defect: stress_comparison fails to record returned ambiguity when a single proven ULIF choice has an uncovered VESUM analysis."""
+    extra = CAPTURE["vesum"]["велика"] + [{"lemma": "невідомий", "pos": "noun", "tags": "noun:inanim:f:v_naz"}]
+    monkeypatch.setattr(
+        stress, "_vesum_lookup", lambda form: extra if form == "велика" else CAPTURE["vesum"].get(form, [])
+    )
+    monkeypatch.setattr(stress, "_trie_value", lambda *args: None)
     record = stress_comparison.compare_form("велика")
     assert record["status"] == record["oracle"]["status"] == "ambiguous"
     assert record["ambiguous"] is True
