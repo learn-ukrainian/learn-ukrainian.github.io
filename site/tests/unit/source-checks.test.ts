@@ -25,7 +25,7 @@ describe('public pages', () => {
   });
   it.each(pages)('%s was compared, or waits for its record from before the check', (name) => {
     const [page, record] = [loadPage(name), loadRecord(name)];
-    if (!waits(page, record)) expect(problems(name, page, record).join('\n')).toBe('');
+    if (!waits(name, page, record)) expect(problems(name, page, record).join('\n')).toBe('');
   });
 });
 
@@ -119,14 +119,15 @@ describe('the record', () => {
   it('opens a page that two companies compared, and no other', () => {
     expect(problems('bio/x', page, undefined)).toHaveLength(1);
     // Only a page from before the check may be public without a record.
-    expect(waits(page, undefined)).toBe(false);
+    expect(waits('bio/x', page, undefined)).toBe(false);
     const old = { ...page, whats_new: { published: '2026-12-24T06:00:00Z' } };
-    expect([waits(old, undefined), waits(old, compared)]).toEqual([true, false]);
+    expect([waits('bio/x', old, undefined), waits('bio/x', old, compared)]).toEqual([true, false]);
     const early = { ...compared, sentences: { chapters: '8e5e5bd1; 0eb8224a 64d9e99f' } };
-    expect([waits(old, early), waits(page, early)]).toEqual([true, false]);
-    expect(waits({ ...page, whats_new: { published: '2026-12-24T16:00:01Z' } }, undefined)).toBe(
-      false,
-    );
+    expect([waits('bio/x', old, early), waits('bio/x', page, early)]).toEqual([true, false]);
+    // The early record of another page is no reason to wait: it has to be refused.
+    expect(waits('bio/y', old, early)).toBe(false);
+    const late = { ...page, whats_new: { published: '2026-12-24T16:00:01Z' } };
+    expect(waits('bio/x', late, undefined)).toBe(false);
     expect(problems('bio/x', page, check(undefined, sol)).join()).toContain('two models');
     expect(problems('bio/x', page, compared)).toEqual([]);
   });
@@ -387,14 +388,15 @@ describe('the record', () => {
   });
 
   // Two readers of nothing, or of another page, opened a page that nobody had compared.
-  const other = JSON.parse(JSON.stringify(page).replaceAll(/[а-яіїєґ]{4,}/g, (word) => word + 'х'));
+  // The other page differs in one title, so most of its sentences stand on this page too.
+  const other = changed('Поводи', 'Приводи');
   const foreign = [sol, neon].reduce<object | undefined>(
     (record, checker) =>
       check(record, checker, {
         page: other,
         answers: readerText(other).map(({ id }) => ({ ...ok, id })),
       }),
-    undefined,
+    { page: 'bio/y' },
   ) as any;
   it.each([
     ['0 of 0 sentences', compared.checks.map((one: object) => ({ ...one, read: 0, of: 0 }))],
@@ -412,6 +414,28 @@ describe('the record', () => {
   ])('does not count readings of %s', (_, checks) => {
     expect(problems('bio/x', page, compared)).toEqual([]);
     expect(problems('bio/x', page, { ...compared, checks }).join()).toContain('two models');
+  });
+
+  it('asks two models again when a correction rewrote most of the page', () => {
+    const rewrite = (old: object) =>
+      JSON.parse(JSON.stringify(old).replaceAll(/[а-яіїєґ]{4,}/g, (word) => word + 'х'));
+    const kruty = 'hist/kruty-1918';
+    for (const [name, old, record] of [
+      ['bio/x', page, compared],
+      [kruty, loadPage(kruty), loadRecord(kruty)],
+    ] as const) {
+      const now = rewrite(old);
+      const open = [...order(name, now, record, 'RULES').matchAll(/^- \[(\w+)\]/gm)];
+      const answers = open.map(([, id]) => ({ ...ok, id }));
+      let after;
+      try {
+        after = check(record, sol, { page: now, answers });
+      } catch (error) {
+        expect(String(error)).toContain('needs a whole reading');
+        continue;
+      }
+      expect(problems(name, now, after).join()).toContain('two models');
+    }
   });
 
   it('refuses the whole record of another page', () => {

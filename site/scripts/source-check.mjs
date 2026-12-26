@@ -317,13 +317,18 @@ const idsOf = (lines) => lines.map(({ id }) => id);
 const partOf = ({ place }) => place.match(/^(?:chapters|sections) \d+|^\w+/)[0];
 const count = (ids) => ids.reduce((n, id) => n.set(id, (n.get(id) ?? 0) + 1), new Map());
 const readBefore = (record, text) => READ_BEFORE[record?.page]?.split(' ').includes(text) ?? false;
+/** The sentences that these checks of the record's own page answered. */
+const held = (record, checks) =>
+  new Set(
+    checks.filter(({ page }) => page === record.page).flatMap(({ ids = '' }) => ids.split(' ')),
+  );
 /** The sentences of the record that one of its checks really holds. Old checks did not keep theirs. */
 function compared(record) {
   const listed = Object.values(record?.sentences ?? {}).flatMap((part) => part.split(' '));
   const checks = record?.checks ?? [];
   if (checks.some(({ text }) => readBefore(record, text))) return count(listed);
-  const held = new Set(checks.flatMap(({ ids = '' }) => ids.split(' ')));
-  return count(listed.filter((id) => held.has(id)));
+  const answered = held(record, checks);
+  return count(listed.filter((id) => answered.has(id)));
 }
 
 /** Divide sentences into those that `known` covers and the rest. A second copy needs a second count. */
@@ -342,18 +347,28 @@ function divide(lines, known) {
 export const uncompared = (page, record) => divide(readerText(page), compared(record)).open;
 
 /**
- * Whether a check read all of this page. Its sentences must give the fingerprint of the text it names,
- * and most of the page must still stand as it was read: another page, or a new text, is read anew.
+ * Whether a check read all of this page. It must name the page, its sentences must give the
+ * fingerprint of the text it names, and most of the page must still stand as it was read.
  */
-function whole(page, record, { read, of, text, ids = '' }) {
+function whole(page, record, check) {
+  const { read, of, text, ids = '' } = check;
   if (!(of > 0) || read !== of) return false;
-  if (readBefore(record, text)) return true;
-  const known = new Set(ids.split(' '));
   const now = [...new Set(idsOf(readerText(page)))];
+  const most = (stands) => now.filter(stands).length * 2 > now.length;
+  if (readBefore(record, text)) {
+    // Which sentences it read was not kept. Those that a later correction compared were not among them.
+    const corrected = held(
+      record,
+      record.checks.filter((one) => one.read < one.of),
+    );
+    return most((id) => !corrected.has(id));
+  }
+  const known = new Set(ids.split(' '));
   return (
+    check.page === record.page &&
     known.size === of &&
     fingerprint(ids) === text &&
-    now.filter((id) => known.has(id)).length * 2 > now.length
+    most((id) => known.has(id))
   );
 }
 
@@ -371,9 +386,12 @@ const wanted = (page) =>
  * A page from before the check whose record is still to come. The records follow in one change.
  * Three of them came to main in the form of an earlier script, with `;` between the passages.
  */
-export const waits = (page, record) =>
+export const waits = (name, page, record) =>
   wanted(page) === 1 &&
-  !(record && Object.values(record.sentences).every((ids) => !ids.includes(';')));
+  !(
+    record &&
+    (record.page !== name || Object.values(record.sentences).every((ids) => !ids.includes(';')))
+  );
 
 /** Why this page may not be public. Empty means it may. */
 export function problems(name, page, record) {
@@ -517,6 +535,7 @@ export function addCheck(
   const next = { ...record, checks: [...(record?.checks ?? [])] };
   if (answers.length)
     next.checks.push({
+      page: record?.page,
       date,
       checker,
       wrote,
@@ -622,7 +641,7 @@ function main([command, name, ...rest]) {
   } else if (command === 'status') {
     const open = publicPages().flatMap((name) => {
       const [page, record] = [loadPage(name), loadRecord(name)];
-      return waits(page, record)
+      return waits(name, page, record)
         ? [`${name}: public before this check existed, record still to come`]
         : problems(name, page, record);
     });

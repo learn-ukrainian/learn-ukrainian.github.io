@@ -172,8 +172,8 @@ final verdict. Copy the values from the new receipt. A person who settles a doub
 records their name in `"listener"` on each recording. Renew the receipt after listening. A wrong recording
 must be replaced. The check compares all near pairs in an exercise, even across questions with different options.
 
-**The source check keeps the numbers of the sentences that each checker answered** (`ids`). A whole reading counts only when
-these numbers give the text it names and more than half of the page still stands as it was read. After a larger rewrite,
+**The source check keeps the page and the numbers of the sentences that each checker answered** (`ids`). A whole reading counts only when
+it names this page, its numbers give the text it names and more than half of the page still stands as it was read. After a larger rewrite,
 let two models read the whole page again: `source:order -- <page> --all`. Whole readings from before 26 December 2026
 are listed in `site/scripts/source-check.mjs` and stay valid.
 

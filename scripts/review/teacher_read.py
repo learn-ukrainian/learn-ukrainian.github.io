@@ -2097,7 +2097,7 @@ def _text_changed_at(src: Path, root: Path, base_ref: str) -> dt.datetime:
     )
     changed: dt.datetime | None = None
     current: list[str] = []
-    for commit, stamp in (line.split() for line in log.stdout.splitlines()):
+    for commit, stamp in (line.split() for line in log.stdout.split("\n") if line):
         story, err = _git_json_at_ref(root, commit, rel)
         if err is not None:
             raise ValueError(err)
