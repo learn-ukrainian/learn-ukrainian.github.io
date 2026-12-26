@@ -82,5 +82,28 @@
     "Кінь на вулиці Братів Лузанів, тоді Братів Радченків, у Конотопі, знімок 2011 року",
     "Кінь на вулиці Братів Радченків у Конотопі, знімок 2011 року"
   ],
-  ["поруч широка вода й болотисті береги.", "поруч широка вода.", 2]
+  ["поруч широка вода й болотисті береги.", "поруч широка вода.", 2],
+  ["від облоги можна", "від фортеці можна"],
+  [
+    "переказують плювок. Із трьох розповідей він наймолодший.",
+    "переказують історію про плювок. Із трьох розповідей вона наймолодша."
+  ],
+  [
+    "Старшини й козаки, яким не подобалася Гадяцька угода, повстали.",
+    "Частина старшини й козаків, яким не подобалася Гадяцька угода, повстала."
+  ],
+  ["Посполитої й розстріляли", "Посполитої і розстріляли"],
+  ["Сатурн оточує кільце.", "Сатурн оточений кільцем."],
+  [
+    "дворянство Речі Посполитої. <a href=\"https://slovnyk.me/dict/vts/%D1%88%D0%BB%D1%8F%D1%85%D1%82%D0%B0\" target=\"_blank\" rel=\"noopener\">ВТС</a>",
+    "привілейований стан у Речі Посполитій. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Shliakhta&amp;Z21ID=\" target=\"_blank\" rel=\"noopener\">Енциклопедія історії України</a>"
+  ],
+  [
+    "<div class=\"wd\"><b class=\"who\">А десь у світі</b><strong>9 вересня.</strong> Чжен Ченгун зазнає поразки під Нанкіном. <a href=\"https://web.archive.org/web/2015/http://www.dartmouth.edu/~qing/WEB/CHENG_CH%27ENG-KUNG.html\" target=\"_blank\" rel=\"noopener\">Біографія Чжен Ченгуна</a></div>",
+    "<div class=\"wd none\"></div>"
+  ],
+  [
+    "<div class=\"tlr\"><div class=\"yr\"><strong>Вересень</strong>",
+    "<div class=\"tlr\"><div class=\"yr\"><strong>30 серпня за старим стилем</strong></div><div class=\"hr none\"></div><div class=\"wd\"><b class=\"who\">А десь у світі</b><strong>9 вересня.</strong> Чжен Ченгун зазнає поразки під Нанкіном. <a href=\"https://web.archive.org/web/2015/http://www.dartmouth.edu/~qing/WEB/CHENG_CH%27ENG-KUNG.html\" target=\"_blank\" rel=\"noopener\">Біографія Чжен Ченгуна</a></div></div><div class=\"tlr\"><div class=\"yr\"><strong>Вересень</strong>"
+  ]
 ]
