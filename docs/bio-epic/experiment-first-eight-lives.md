@@ -14,8 +14,8 @@ at `92c21dcca19504919468840b0dcee22066e031e4` for all eight pairs.
 
 ## Make a second page independently
 
-Use fresh sessions and separate hidden entries. Until all eight candidates are
-frozen, nobody collecting, writing, repairing or checking may open any original
+Use fresh sessions and separate hidden entries. Until collection ends and every
+completed candidate is frozen, nobody collecting, writing, repairing or checking may open any original
 page, its JSON, history, reviews, teacher readings, cached or public copies.
 Use **ivan-skoropadskyi** alone for form, even where an order points elsewhere.
 Record any exposure and discard the affected work. Only the comparison team
@@ -26,7 +26,10 @@ collection. Neon edits and builds the hidden page. Sol and Opus independently
 check every statement against its source. Repeat affected checks after repairs,
 including the teacher reading. Require review of the final commit by a family
 with no writing credit. Freeze each approved head and page fingerprint. Keep
-both versions. Stop after the first two for the coordinator’s cost decision.
+both versions (current 0.9 and fully proven 1.0). Wait for version support
+before writing. After the first two, the coordinator decides whether to
+continue on costs alone. If stopped, compare the frozen pairs and report
+each unbuilt pair as withheld.
 
 ## Give both pages the same test
 
@@ -38,7 +41,8 @@ GPT Sol, Claude Opus and Gemini Neon only A then B in matching layouts.
 Hide paths, dates of production, credits for writing, prior findings and costs.
 Preserve historical dates, attribution and sources. Readers work alone and
 lock their choice and reasons before seeing scores, other votes or the key.
-Record recognition and withhold the affected pair from a blind verdict.
+Ask which story they would teach and why, allowing a tie. Record recognition
+before voting. Exclude a reader who recognizes a version from that pair’s vote.
 
 For each side, independent assessors use the same instructions and evidence
 standard. Keep a row with a location and proof for every count.
@@ -49,7 +53,7 @@ standard. Keep a row with a location and proof for every count.
   Report each category, the total and **100 × unsupported / all claims**.
 - **Language.** Give both pages fresh readings with the same teacher instructions.
   Count confirmed language faults by location and kind, merging duplicate
-  reports. List preferences separately. Keep the December readings out of scoring.
+  reports. Use raw counts. List preferences separately. Keep the December readings out of scoring.
 - **Story.** Count distinct sourced scenes with a person acting in a specific
   setting. Count separately those with attested words from that time.
 - **Learning.** Try to trace the journey, order events, explain a word in
@@ -62,11 +66,12 @@ standard. Keep a row with a location and proof for every count.
 ## Decide before replacing anything
 
 Reconcile disputed counts against evidence while blind. Withhold a decision
-for missing readings, unresolved counts or an empty claim set. Open the key
-after locking the records. Recommend a switch only with a strictly lower
-unsupported rate or more possible learner tasks, no regression on either,
-no increase in language faults and at least three of four votes for the
-candidate. Report all eight outcomes, including ties and withheld pairs.
+for missing readings, fewer than three blind readers, unresolved counts or an
+empty claim set. Open the key after locking the records. Recommend a switch
+when at least three blind readers prefer the candidate (all three if one
+reader recognized a version), its unsupported rate and language fault count
+are no higher and it supports at least as many learner tasks. Otherwise
+recommend keeping the current page. Report all eight outcomes, including ties and withheld pairs.
 The owner decides and records reasons. On a tie keep the current page.
 
 Only after an explicit release decision may the coordinator switch versions,
