@@ -21,7 +21,6 @@ import Cloze from '@site/src/components/Cloze';
 import Select from '@site/src/components/Select';
 import Translate from '@site/src/components/Translate';
 import MarkTheWords from '@site/src/components/MarkTheWords';
-import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
 import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
 import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
 import EssayResponse from '@site/src/components/EssayResponse';
@@ -353,9 +352,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 ### Позначте мішану групу
 
-<MarkTheWords client:only='react' isUkrainian={true}>
-  <MarkTheWordsActivity instruction="Позначте слова або форми, які належать до мішаної групи." text="У музеї сторож говорив із товаришем і молодим слухачем. На столі лежали ніж, ключ і старий плащ. У документі було прізвище, але в слові серце треба бачити м'яку групу, а не мішану. Пізніше діти грали м'ячем, художник милувався пейзажем, у спортсмена боліло плече, а ввечері почалося видовище біля вогнища." correctWords={JSON.parse(`["сторож", "товаришем", "слухачем", "ніж", "ключ", "плащ", "прізвище", "м'ячем", "пейзажем", "плече", "видовище", "вогнища"]`)} />
-</MarkTheWords>
+<MarkTheWords client:only='react' isUkrainian={true} instruction="Позначте слова або форми, які належать до мішаної групи." text="У музеї сторож говорив із товаришем і молодим слухачем. На столі лежали ніж, ключ і старий плащ. У документі було прізвище, але в слові серце треба бачити м'яку групу, а не мішану. Пізніше діти грали м'ячем, художник милувався пейзажем, у спортсмена боліло плече, а ввечері почалося видовище біля вогнища." answers={JSON.parse(`["сторож", "товаришем", "слухачем", "ніж", "ключ", "плащ", "прізвище", "м'ячем", "пейзажем", "плече", "видовище", "вогнища"]`)} />
 
 ### Алгоритм перевірки
 
