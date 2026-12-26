@@ -24,7 +24,7 @@ VALID_VERDICTS = {
     "ukrainian_check": VALID_OWNER_COMMENT_URL.replace("800000001", "800000002"),
     "final_read": VALID_OWNER_COMMENT_URL.replace("800000001", "800000003"),
 }
-VALID_ROLES = {"writer": "claude-opus-5-6", "editor": "gpt-6.3-astra", "reviewer": "gpt-6.2-sol"}
+VALID_ROLES = {"writer": "claude-opus-5-6", "editor": "gpt-6.3-astra", "reviewer": "gemini-4-neon"}
 
 
 def _answer(root: Path, page: str, points: list[dict[str, str]] | None = None, *, fingerprint: str | None = None) -> str:
@@ -738,7 +738,7 @@ def test_open_must_and_unproved_decline_block_publication(tmp_path: Path) -> Non
     old_fp = "sha256-v2-b64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
 
     def write_rec(must: list[dict[str, object]], **overrides: object) -> list[str]:
-        points = [{"place": str(m["place"]), "issue": str(m["issue"]), "quote": "Original wording"} for m in must]
+        points = [{"place": str(m["place"]), "issue": str(m["issue"]), "quote": "Original wording" if m["status"] == "repaired" else "Коротко."} for m in must]
         response = _answer(tmp_path, "bio/franko", points, fingerprint=old_fp) + "\n" + _answer(tmp_path, "bio/franko")
         rec = {
             "page": "bio/franko",
@@ -1891,7 +1891,7 @@ def test_case_8f_8g_bio_and_hist_work_without_workflow_file_while_other_kinds_re
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=_answer(tmp_path, 'bio/corrected-bio'),
+        response=_answer(tmp_path, 'bio/corrected-bio'), verdicts=VALID_VERDICTS, **VALID_ROLES,
         root=tmp_path,
     )
     assert f1 == []
@@ -1906,7 +1906,7 @@ def test_case_8f_8g_bio_and_hist_work_without_workflow_file_while_other_kinds_re
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=_answer(tmp_path, 'bio/new-bio'),
+        response=_answer(tmp_path, 'bio/new-bio'), verdicts=VALID_VERDICTS, **VALID_ROLES,
         root=tmp_path,
     )
     _, f3 = tr.record_reading(
@@ -1916,7 +1916,7 @@ def test_case_8f_8g_bio_and_hist_work_without_workflow_file_while_other_kinds_re
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=_answer(tmp_path, 'hist/new-hist'),
+        response=_answer(tmp_path, 'hist/new-hist'), verdicts=VALID_VERDICTS, **VALID_ROLES,
         root=tmp_path,
     )
     assert f2 == [] and f3 == []
@@ -3489,6 +3489,7 @@ def test_case_4_14_changing_another_sentence_does_not_repair_a_finding(tmp_path:
         tr.record_reading(
             page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
             must=[{"place": "p1", "issue": "wrong year", "status": "repaired", "proof": "Corrected the year in entry.json:5."}],
+            verdicts=VALID_VERDICTS, **VALID_ROLES,
             before_fingerprint=before.fingerprint, before_text=[snapshot], response=original + "\n" + _answer(tmp_path, page),
             step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
             root=tmp_path,
@@ -3540,11 +3541,11 @@ def test_case_L_h_retyped_fingerprint_cannot_reuse_an_answer(tmp_path: Path, pag
     assert tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0]
 
 
-def test_case_4_14_keeps_each_repair_round_even_when_the_plan_changes(tmp_path: Path) -> None:
+def test_case_4_14_keeps_each_repair_round_with_the_current_plan(tmp_path: Path) -> None:
     page = "bio/test-person"
     answers, fixes, originals = [], [], []
     for i, sentence in enumerate(("First mistake.", "Second mistake.", "Correct.")):
-        _write_bio(tmp_path, text=sentence, extra={"role": sentence})
+        _write_bio(tmp_path, text=sentence)
         points = []
         if i < 2:
             originals.append(tr.extract_page_content(page, root=tmp_path))
@@ -3554,6 +3555,7 @@ def test_case_4_14_keeps_each_repair_round_even_when_the_plan_changes(tmp_path: 
         answers.append(_answer(tmp_path, page, points))
     _, faults = tr.record_reading(
         page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+        verdicts=VALID_VERDICTS, **VALID_ROLES,
         must=fixes, before_fingerprint=originals[0].fingerprint,
         before_text=[tr._save_read_text(tmp_path, version) for version in originals],
         response="\n".join(answers), root=tmp_path,
@@ -3593,7 +3595,7 @@ def test_case_4_14_accepts_a_repaired_line_as_the_reader_saw_it(tmp_path: Path, 
     tr.prepare_reading(page, out_dir=out, tutor_path=tutor, root=tmp_path, skip_screenshot=True)
     point = {"place": "p1", "issue": "typo"}
     original = _answer(tmp_path, page, [{**point, "quote": (out / "page.txt").read_text().strip()}])
-    _write_bio(tmp_path, text="Other change.")
+    _write_bio(tmp_path, text="Other change.", extra={"role": "term", "name": "Its meaning."})
     for fixed in (False, True):
         if fixed:
             markdown.write_text("Correct.")
@@ -3796,6 +3798,87 @@ def test_case_4_11_listened_needs_a_listener_on_the_recording(tmp_path: Path) ->
         assert tr.validate_a1_sound_section(receipt)
     fact["listener"] = "listener-A"
     assert not tr.validate_a1_sound_section(receipt)
+
+
+@pytest.mark.parametrize("case", ["N-02-plan", "N-02-tutor", "N-11", "N-06", "4-21"])
+def test_invalid_evidence_cannot_be_hidden_by_a_current_last_answer(tmp_path: Path, case: str) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    path = _settle_lesson(tmp_path, 5, 11)
+    data = json.loads(path.read_text())
+    answer = json.loads(data["response"])
+    if case.startswith("N-02"):
+        answer[case.split("-")[-1] + "_sha256"] = "b" * 64
+    elif case == "N-11":
+        point = {"place": "Text", "issue": "wrong year"}
+        answer["must"] = [{**point, "quote": "Absent sentence."}]
+        data["must"] = [{**point, "status": "declined", "proof": "The date is confirmed in plan.md:3."}]
+        data["must_count"] = 1
+    elif case == "N-06":
+        data["verdicts"]["final_read"] = data["verdicts"]["ukrainian_check"]
+    else:
+        data["step_timestamps"]["final_read"] = data["step_timestamps"]["teacher_reread"]
+    if case.startswith("N-02") or case == "N-11":
+        data["response"] = json.dumps(answer) + "\n" + data["response"]
+        data["response_sha256"] = tr.sha256_bytes(data["response"].encode())
+    path.write_text(json.dumps(data))
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0]
+
+
+@pytest.mark.parametrize("reviewer", ["claude-sonnet-5-6", "gpt-6.2-sol", "kimi-code/k3", "gpt-6-luna", "claude-haiku-5-5"])
+def test_n03_n04_same_family_or_ineligible_reviewer_cannot_approve(tmp_path: Path, reviewer: str) -> None:
+    _real_a1_lesson(tmp_path, 5)
+    data = json.loads(_settle_lesson(tmp_path, 5, 11).read_text())
+    data["reviewer"] = reviewer
+    assert tr.validate_record_data(data["page"], data)
+
+
+@pytest.mark.parametrize("quiz", [False, True], ids=["H-10", "H-14"])
+def test_repair_can_leave_another_occurrence_or_move_the_quiz_key(tmp_path: Path, quiz: bool) -> None:
+    page = "a1/lesson-05"
+    dist = _real_a1_lesson(tmp_path, 5)
+    settled = json.loads(_settle_lesson(tmp_path, 5, 11).read_text())
+
+    def render(corrected: bool) -> str:
+        options = [[0, {"text": [0, word], "correct": [0, (word == "pear") == corrected]}]
+                   for word in ("apple", "pear")]
+        props = {"questions": [1, [[0, {"question": [0, "Which?"], "options": [1, options]}]]]}
+        extra = (f"<astro-island opts='{json.dumps({'name': 'Quiz'})}' props='{json.dumps(props)}'></astro-island>"
+                 if quiz else f"<p>{'Different.' if corrected else 'Same.'}</p><p>Same.</p>")
+        html = _write_a1_lesson(tmp_path, dist, number=5, extra_main=extra, create_receipt=False)
+        return tr._render_readable_page_txt(html)
+
+    rendered = render(False)
+    before = tr.extract_page_content(page, root=tmp_path)
+    snapshot = tr._save_read_text(tmp_path, before, rendered)
+    point = {"place": "Quiz" if quiz else "Main text", "issue": "wrong answer"}
+    answer = _answer(tmp_path, page, [{**point, "quote": "apple" if quiz else "Same."}])
+    render(True)
+    _, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+        must=[{**point, "status": "repaired", "proof": "Corrected the answer in entry.json:5."}],
+        before_fingerprint=before.fingerprint, before_text=[snapshot], response=answer + "\n" + _answer(tmp_path, page),
+        step_timestamps=settled["step_timestamps"],
+        verdicts=VALID_VERDICTS, **VALID_ROLES, root=tmp_path,
+    )
+    assert not faults, faults
+    assert not tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0]
+
+
+def test_n05_writer_attribution_cannot_pass_as_independent_review(tmp_path: Path) -> None:
+    _real_a1_lesson(tmp_path, 5)
+    data = json.loads(_settle_lesson(tmp_path, 5, 11).read_text())
+    workflow = json.loads(tr.workflow_path_for_page(data["page"], tmp_path).read_text())
+    run = data["sound_check_run"]
+    comments = {
+        url: {"body": f"VERDICT: APPROVED\n{step} {data['page']} {data['fingerprint']}\n"
+                      f"Authored by: {data['reviewer']}\nSound run: {run['run_id']} {data['sound_sha256']}",
+              "created_at": data["step_timestamps"][step]}
+        for step, url in data["verdicts"].items()
+    }
+    assert not tr._check_verdicts(data["page"], data, workflow, comments.__getitem__)
+    final = comments[data["verdicts"]["final_read"]]
+    final["body"] = final["body"].replace(data["reviewer"], data["writer"])
+    assert tr._check_verdicts(data["page"], data, workflow, comments.__getitem__)
 
 
 @pytest.mark.parametrize("page", ["bio/test-person", "hist/test-event"], ids=["N-19a", "N-19b"])
