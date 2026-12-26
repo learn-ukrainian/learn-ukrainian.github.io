@@ -165,8 +165,9 @@ records their name in `"listener"` on each recording. Renew the receipt after li
 must be replaced. The check compares all near pairs in an exercise, even across questions with different options.
 
 Prepare another reading after changing either size of a picture or the announcement on a life or history lesson.
-The plan includes both `scenes.md` and `fact-check.md` when present. For A1 the reader gets the full lesson plan,
-course outline and unit sources. Give each lesson its own plan and editing notes. A question in the notes still
+The reader sees the scenes, course outline and unit sources when present. The packet includes the A1 plan
+up to `Changes to the text` and the SHA-256 digests of the whole plan and `fact-check.md`. This binds the
+reading to those files without showing earlier findings. Give each lesson its own plan and editing notes. A question in the notes still
 needs the owner’s decision even if the template says `none`.
 
 ## Publication

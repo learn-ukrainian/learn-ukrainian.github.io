@@ -3801,6 +3801,7 @@ def test_n22b_fact_check_binds_plan_without_scenes(tmp_path: Path, page: str, fo
     proof.parent.mkdir(parents=True)
     proof.write_text("Old source")
     first = tr.build_plan_packet(page, root=tmp_path)
+    assert "Old source" not in first and tr.sha256_file(proof) in first
     proof.write_text("Other source")
     assert tr.build_plan_packet(page, root=tmp_path) != first
 
@@ -3809,9 +3810,14 @@ def test_n22b_fact_check_binds_plan_without_scenes(tmp_path: Path, page: str, fo
 def test_n08_late_plan_edits_require_another_reading(tmp_path: Path, source: str) -> None:
     dist = _real_a1_lesson(tmp_path, 5)
     path = tmp_path / "plans/a1-course" / source
-    path.write_text("# Lesson 5 plan\n## Changes to the text\nOld")
+    path.write_text("# Lesson 5 plan\n## Changes to the text\nEarlier finding")
+    packet = tr.build_plan_packet("a1/lesson-05", root=tmp_path)
+    if source.endswith("plan.md"):
+        assert "Earlier finding" not in packet and tr.sha256_file(path) in packet
+    else:
+        assert path.read_text() in packet
     _settle_lesson(tmp_path, 5, 11)
-    path.write_text(path.read_text().replace("Old", "New"))
+    path.write_text(path.read_text().replace("Earlier finding", "New finding"))
     assert any("plan_sha256" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0])
 
 

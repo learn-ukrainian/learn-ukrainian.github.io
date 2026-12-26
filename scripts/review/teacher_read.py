@@ -1209,6 +1209,18 @@ def _render_readable_page_txt(
     return "\n".join(out).strip() + "\n"
 
 
+def _story_plan(folder: Path) -> list[str]:
+    """Bind earlier findings without showing them to the independent reader."""
+    scenes = folder / "scenes.md"
+    facts = folder / "fact-check.md"
+    sections = []
+    if scenes.is_file():
+        sections.append("## scenes.md\n\n" + scenes.read_text(encoding="utf-8"))
+    if facts.is_file():
+        sections.append(f"fact-check.md SHA-256: {sha256_file(facts)}")
+    return sections
+
+
 def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None = None) -> str:
     """Build a concise plan + prior/next context + standing owner decisions file for the reader."""
     if extra_plan is not None and not re.fullmatch(r"a1/lesson-\d+", page):
@@ -1273,13 +1285,17 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                         for r in lesson_words
                     )
                 )
-            plan_file = course_dir / "lessons" / f"lesson-{nn}" / "plan.md"
-            inputs = [("Lesson plan", extra_plan or plan_file), ("Course outline", course_dir / "outline.md")]
+            plan_file = extra_plan or course_dir / "lessons" / f"lesson-{nn}" / "plan.md"
+            if extra_plan or plan_file.is_file():
+                raw = plan_file.read_bytes()
+                excerpt = raw.decode("utf-8").partition("## Changes to the text")[0].strip()
+                sections.append(f"## Lesson plan\n\n{excerpt}\n\nFull plan SHA-256: {sha256_bytes(raw)}")
+            inputs = [("Course outline", course_dir / "outline.md")]
             unit = _a1_unit_for_lesson(num, root)
             if unit:
                 inputs.append(("Unit sources", course_dir / f"sources/unit-{unit}.md"))
             for title, path in inputs:
-                if path == extra_plan or path.is_file():
+                if path.is_file():
                     sections.append(f"## {title}\n\n" + path.read_text(encoding="utf-8"))
         elif page == "a1/index":
             outline_file = course_dir / "outline.md"
@@ -1308,10 +1324,7 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                         meta_lines.append(f"- **{label}:** {val.strip()}")
                 if meta_lines:
                     sections.append("## Biography metadata\n\n" + "\n".join(meta_lines))
-        scenes_file = root / "plans/bio-drafts" / slug / "scenes.md"
-        for source in (scenes_file, scenes_file.with_name("fact-check.md")):
-            if source.is_file():
-                sections.append(f"## {source.name}\n\n" + source.read_text(encoding="utf-8"))
+        sections.extend(_story_plan(root / "plans/bio-drafts" / slug))
         sections.append(
             "## Standing decisions of the owner (Biographies)\n\n"
             "- Written in natural, plain Ukrainian for learners; every hard or archaic word has a stressed word card.\n"
@@ -1331,10 +1344,7 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                         meta_lines.append(f"- **{label}:** {str(val).strip()}")
                 if meta_lines:
                     sections.append("## History lesson metadata\n\n" + "\n".join(meta_lines))
-        scenes_file = root / "plans/history-drafts" / slug / "scenes.md"
-        for source in (scenes_file, scenes_file.with_name("fact-check.md")):
-            if source.is_file():
-                sections.append(f"## {source.name}\n\n" + source.read_text(encoding="utf-8"))
+        sections.extend(_story_plan(root / "plans/history-drafts" / slug))
         sections.append(
             "## Standing decisions of the owner (History)\n\n"
             "- Written in natural, clear Ukrainian for learners; glossary terms carry stress marks.\n"
