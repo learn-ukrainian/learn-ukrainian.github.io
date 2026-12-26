@@ -55,3 +55,18 @@ All word forms went through VESUM. It lacks only names, abbreviations and words 
 The cover is the face from the stamp of 2011, cropped so that no lettering shows. The caption says that the artist imagined it. Two pictures show the sources themselves: Lassota's lines about the sabre, and the end of the letter to Zamoiskyi with the word «Hetman». Every picture has a page on Wikimedia Commons, is in the public domain or under CC BY / CC BY-SA, and has its credit under it and in the sources.
 
 The questions after the story translate old Ukrainian and Polish quotations on the cards; the list below each keeps the printed words. The shared test already had this rule for Kosynskyi, and this life joins it.
+
+## Teacher reading, 25 December 2026
+
+The numbers follow the reading. Pack numbers refer to the numbered evidence in [sources.md](../severyn-nalyvaiko-sources/sources.md). Dictionary entries from СУМ-20 use the slovnyk.me mirror.
+
+| MUST | Verdict | Evidence | Page change |
+| --- | --- | --- | --- |
+| 1 | true | Pack 90, Zholkevsky’s letters p. 71 and Hrushevsky VII.IV.6–7 establish the intermediary’s office and name. Only note 63 had identified him before 91. | Name Strus in 63. |
+| 2 | true | Pack 33–34 and chronology. ЕІУ gives August, Hrushevsky VII p. 203 tentatively gives September. | Match the map to the alternative dates in the timeline. |
+| 3 | true | Pack 101 and Hrushevsky VII p. 222 distinguish entering the town from the attack on the camp outside. | Locate the night battle outside Bila Tserkva in the timeline. |
+| 4 | true | Pack 76 and Hrushevsky VII.IV.4 list church goods. СУМ-20 шати 3 refers to риза 1. | Explain vestments in the glossary. |
+| 5 | true | Pack 61 and the Barkulab chronicle, fol. 153v, give an approximate house count. Compare 43 and СУМ-20 яко. | Translate the approximation on the card and retain the original in the source list. |
+| 6 | true | The king’s letter in Radyshevskyi’s translation, note 20, has грунт мій as the antecedent of весь. | Restore the noun in both extracts with the translator’s spelling. |
+| 7 | true | Hrushevsky VII p. 238 uses the older spacing. Правопис §41 and ULIF 128544 give напоказ. | Modernize 107 outside the quotation. |
+| 8 | true | Note 54 and the glossary describe the same union. Правопис §53.5 capitalizes the first word of church names. | Name both churches consistently in both places. |
