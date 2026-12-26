@@ -1133,9 +1133,22 @@
           "words": "d401975c",
           "kind": "stronger",
           "said": "Серед джерел цього життєпису немає жодного листа, написаного її рукою.",
-          "why": "Окремого листа Анни Григорівни серед джерел справді не названо: усі 27 листів, на які сторінка посилається на «Мисленому древі», написав сам Квітка. Але книжка Ушкалова, на яку сторінка посилається в примітці 59, дослівно (в українському перекладі) цитує її листи до Плетньова 1839 року. Тож «жодного листа» сказано надто сильно: читач подумає, що її листів у джерелах немає зовсім. Точно було б: сторінка не цитує її листів, хоча уривки з них наводить Ушкалов."
+          "why": "Окремого листа Анни Григорівни серед джерел справді не названо: усі 27 листів, на які сторінка посилається на «Мисленому древі», написав сам Квітка. Але книжка Ушкалова, на яку сторінка посилається в примітці 59, дослівно (в українському перекладі) цитує її листи до Плетньова 1839 року. Тож «жодного листа» сказано надто сильно: читач подумає, що її листів у джерелах немає зовсім. Точно було б: сторінка не цитує її листів, хоча уривки з них наводить Ушкалов.",
+          "settled": "corrected"
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "checker": "claude-opus-5-6",
+      "wrote": [
+        "gpt-6-3-astra",
+        "gemini-4-neon"
+      ],
+      "read": 4,
+      "of": 1012,
+      "text": "4a3832bb",
+      "faults": []
     }
   ],
   "sentences": {
@@ -1158,7 +1171,7 @@
     "years": "9f10c0c8 fdb3f176 2ba5fb22 c1422581 e31cbad5 476231d5 c5a3d630 98708a5c f0bfbfa1 db1e55a9 6facee9c 8a57fd27 14a99315 6e93992d 79dd7b1e 4d813e66 d514f008 557a8055 f7dafd23 c92dae82 93e516b0 62bc6783 1d2a43dd cde5d9bb e6117fcc 55257779 55167711 63dc5671 9d665771 1de77b4d 9883db52 4c3f05cf 05320b15 0e63d478 717e9971 e501e7d7 c431e23c ef074314 316c7553 7a1a62ca 442498db",
     "family": "86e25557 ce2ff030 f9f4096b da8679a4 971506e9 d2870e88 5d0f8435 2de7ba9b dcea1f36 8402dc85 1a60dbcd 303bf3d5 afa4f111 ead1076e",
     "world": "f111605a 8e42725a e2dedd33 d99be98b f0302012 f8fbf31e 76a8e403",
-    "witness": "2c43d7a8 6c714919 4eb04f06 a4996573 c683d4d6 3f278f4d 27ad5113 5e8e026e",
+    "witness": "2c43d7a8 6c714919 4eb04f06 a4996573 e73892a4 3f278f4d 27ad5113 5e8e026e",
     "unknown": "12600b61 4cbf6e64 ae411787 c5e4c03e faf2917a f8613d63 d86786b9 1640b8eb a209b07e bc28114a b431c220 70426f34 d6c6c6cc f03eedde ab0930da 4612e2c4 f04ac172 9a8bf24f",
     "sourceIntro": "25e1b8fa 7a7a4300 343ac9a7",
     "sources": "02985e3d d70f4920 f7be8b6b a79c8eb1 6c56687d 33ef69aa 67ab9289 e4215296 de487be0 c28b7860 992c9126 a67bbf99 480e8484 3ae0a67a 9b3efcbf c746c78e b8d0175a a2c2c8a3 be2c3842 3be24a40 d6ef427c e2c39e79 0cee6b19 7e60cf3c 09581143 824feb46 62821752 13048779 07bc2071 97782a8c ba60decf 8b735a19 b5749322 16f42373 4959c983 9dc4565d 4362e81b c65b2ca6 baff6930 888f17f9 c0300db5 22befafc 1d0bca34 c0222ef5 da93f215 44e91a12 2a578444 2b12e439 a0e5a6f9 e18ea428 a04e0d36 add324b2 47c54875 f1fc26d0 b4ba96f8 7b8b36d5 bd66a88b 81257c6a 45f5b55f 8b6622d7 43f40179 79e4f6cf c6e1e96f dde6d57d be4a5493 00c4d2ba 05828539 7b515c70",
@@ -1167,6 +1180,6 @@
     "reading": "11a6e958 a7fc47b5 31a9c885 0539388c",
     "sentence": "0845c567",
     "attribution": "4f153088",
-    "exercises": "fb2b52de ca38ee90 eaea5097 5170de24 13bba712 4e1be6dd 9f4b30a4 e4b3c975 34518130 b3a4c8df 18056bf4 cec84a71 56982208 07531954 b706976d ebef6102 63fda01e 0cfabf43 357cbfa5 d465cf00 4623a391 44328fb7 67b35ed5 f020e070 0811bca6 2e99f516 91110b9c 51f3b8dc bb7d6952 8a26edfb 36349419 c560bebd 79c6c470 efcedc38 19bf177a 0a0ab903 a5a6fb42 a56572d4 3ee48671 387b173e d87db7eb 5520d70a 5bd8c34b 6bff8564 5893a050 0350fa08 79162be0 d7b36a19 8656c3ac bea2b5d6 0c2f8b3d 58abb183 9d9178ad 23438bcc 9bfc1dbd f23efd8b f40005ec e6d4cdf2 5c471721 2e2455e4 ab85d692 60693a65 4449e908 bf379b93 ba8d62b9 e5126c47 dff35a0c 855edc1f 12af5a8c 8863dfa6 b435e371 e9054494 68ab58f1 5ef17ae3 56c70691 cc4b2ab0 81da525b 2e8d7371 fcd4f07c c611dae6 37c7af49 59212c3c 4f6f90f4 991a2c41 b9f9e36f add932f3 d07d73ef 5c5ee0d1 6e87d15f be3c760c 35a34b3c da5380c4 7488dc0a df9d7419 79cdc6d3"
+    "exercises": "fb2b52de ca38ee90 eaea5097 5170de24 13bba712 4e1be6dd 9f4b30a4 e4b3c975 34518130 b3a4c8df 18056bf4 cec84a71 56982208 07531954 b706976d ebef6102 63fda01e 0cfabf43 357cbfa5 d465cf00 4623a391 44328fb7 67b35ed5 f020e070 0811bca6 2e99f516 91110b9c 51f3b8dc bb7d6952 8a26edfb 36349419 c560bebd 79c6c470 efcedc38 19bf177a 0a0ab903 a5a6fb42 a56572d4 3ee48671 387b173e d87db7eb 5520d70a 5bd8c34b 6bff8564 5893a050 0350fa08 79162be0 d7b36a19 8656c3ac bea2b5d6 0c2f8b3d 58abb183 9d9178ad 23438bcc 9bfc1dbd f23efd8b f40005ec e6d4cdf2 5c471721 2e2455e4 ab85d692 60693a65 4449e908 bf379b93 ba8d62b9 e5126c47 e0eb242e bfefbc2d cd9fd4f7 8863dfa6 b435e371 e9054494 68ab58f1 5ef17ae3 56c70691 cc4b2ab0 81da525b 2e8d7371 fcd4f07c c611dae6 37c7af49 59212c3c 4f6f90f4 991a2c41 b9f9e36f add932f3 d07d73ef 5c5ee0d1 6e87d15f be3c760c 35a34b3c da5380c4 7488dc0a df9d7419 79cdc6d3"
   }
 }
