@@ -1,5 +1,5 @@
 import { setPracticeMeaningModesForTesting } from '@site/src/lib/lexicon/srs';
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { State } from 'ts-fsrs';
 import {
   DAILY_PRACTICE_DECK_KEY,
@@ -14,6 +14,7 @@ import {
   SRS_STORAGE_KEY,
   buildDailyPracticeDeckSnapshot,
   cardKey,
+  clearLoadedSrsState,
   countDailyPracticeDone,
   deriveDailyPracticeRows,
   extendWithLowerDecks,
@@ -57,7 +58,7 @@ import {
   type SelectionHistoryItem,
 } from '@site/src/lib/lexicon/srs';
 import { PRACTICE_LEVELS } from '@site/src/lib/lexicon/runtime-contract';
-import { exportReviewEventLog } from '@site/src/lib/lexicon/review-events';
+import { exportReviewEventLog, REVIEW_EVENTS_STORAGE_KEY } from '@site/src/lib/lexicon/review-events';
 
 const NOW = new Date('2026-06-23T12:00:00.000Z');
 const HOUR_MS = 60 * 60 * 1000;
@@ -469,6 +470,7 @@ function review(
 
 beforeEach(() => {
   setPracticeMeaningModesForTesting(true);
+  clearLoadedSrsState();
   localStorage.clear();
   loadState(localStorage, NOW);
 });
@@ -867,6 +869,53 @@ describe('lexicon SRS facade', () => {
     expect(state.cards.get(cardKey('alpha', 'flashcards'))?.due).toBe(
       new Date('2026-06-24T12:00:00.000Z').getTime(),
     );
+  });
+
+  test('refreshing a saved answer neither parses the schedule again nor scans events for backfill', () => {
+    const storage = new SizeLimitedStorage(Number.MAX_SAFE_INTEGER);
+    loadState(storage, NOW);
+    rateCard('alpha', 'good', NOW);
+    const saved = storage.getItem(SRS_STORAGE_KEY);
+    const reads = vi.spyOn(storage, 'getItem');
+    const parse = vi.spyOn(JSON, 'parse');
+    try {
+      const state = loadState(storage, NOW);
+      expect(state.reviews.map((review) => review.lemmaId)).toEqual(['alpha']);
+      expect(reads).toHaveBeenCalledWith(SRS_STORAGE_KEY);
+      expect(parse).not.toHaveBeenCalledWith(saved);
+      expect(reads).not.toHaveBeenCalledWith(REVIEW_EVENTS_STORAGE_KEY);
+    } finally {
+      parse.mockRestore();
+      reads.mockRestore();
+    }
+  });
+
+  test('a rating from a stale tab preserves the other tab’s newer cards and reviews', () => {
+    const other = new SizeLimitedStorage(Number.MAX_SAFE_INTEGER);
+    loadState(other, NOW);
+    rateCard('alpha', 'good', NOW);
+    const newer = other.getItem(SRS_STORAGE_KEY)!;
+    loadState(localStorage, NOW);
+    localStorage.setItem(SRS_STORAGE_KEY, newer);
+
+    rateCard('beta', 'hard', NOW.getTime() + HOUR_MS);
+
+    const stored = JSON.parse(localStorage.getItem(SRS_STORAGE_KEY)!);
+    expect(Object.keys(stored.cards)).toEqual(['alpha::flashcards', 'beta::flashcards']);
+    expect(stored.reviews.map((review: ReviewLogEntry) => review.lemmaId)).toEqual(['alpha', 'beta']);
+  });
+
+  test('repeated ratings keep the first backup and still persist every primary update', () => {
+    const storage = new SizeLimitedStorage(Number.MAX_SAFE_INTEGER);
+    loadState(storage, NOW);
+    rateCard('alpha', 'good', NOW);
+    const first = storage.getItem(SRS_STORAGE_KEY);
+    rateCard('beta', 'hard', NOW.getTime() + HOUR_MS);
+    rateCard('gamma', 'good', NOW.getTime() + 2 * HOUR_MS);
+
+    expect(storage.writes.filter((key) => key === SRS_BACKUP_KEY)).toHaveLength(1);
+    expect(storage.getItem(SRS_BACKUP_KEY)).toBe(first);
+    expect(JSON.parse(storage.getItem(SRS_STORAGE_KEY)!).reviews).toHaveLength(3);
   });
 
   test('backs up existing raw state before save overwrites', () => {
