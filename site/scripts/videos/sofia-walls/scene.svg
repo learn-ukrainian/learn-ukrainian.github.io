@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<!-- One wall, one camera. Drawings: GPT-6.3 Astra (art/). Order and movement: Claude Opus 5.6 (film.json). -->
+<defs>
+  <radialGradient id="s-pool"><stop stop-color="#ffd98a" stop-opacity=".5"/><stop offset=".35" stop-color="#f8a343" stop-opacity=".22"/><stop offset="1" stop-color="#ff7740" stop-opacity="0"/></radialGradient>
+  <radialGradient id="s-spark"><stop stop-color="#fffbe6"/><stop offset=".3" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="s-left"><stop stop-color="#0a1828"/><stop offset=".985" stop-color="#0a1828"/><stop offset="1" stop-color="#0a1828" stop-opacity="0"/></linearGradient>
+  <linearGradient id="s-right"><stop stop-color="#0a1828" stop-opacity="0"/><stop offset=".015" stop-color="#0a1828"/><stop offset="1" stop-color="#0a1828"/></linearGradient>
+  <linearGradient id="s-beam" x2="0" y2="1"><stop stop-color="#ffe9b0" stop-opacity="0"/><stop offset=".45" stop-color="#ffe0a0" stop-opacity=".34"/><stop offset="1" stop-color="#ffc061" stop-opacity="0"/></linearGradient>
+  <linearGradient id="s-feather-x"><stop stop-color="#000"/><stop offset=".16" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+  <linearGradient id="s-feather-y" x2="0" y2="1"><stop stop-color="#000"/><stop offset=".14" stop-color="#fff"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+  <filter id="s-silhouette" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .039  0 0 0 0 .094  0 0 0 0 .157  0 0 0 1 0"/><feGaussianBlur stdDeviation="2.2"/></filter>
+  <mask id="s-page" maskUnits="userSpaceOnUse" x="-420" y="-930" width="2890" height="2780">
+    <g id="feather-wide" opacity="0"><rect x="785" y="-930" width="1140" height="2780" fill="url(#s-feather-x)"/></g>
+    <g id="feather-tall" opacity="0"><rect x="-420" y="-280" width="2890" height="850" fill="url(#s-feather-y)"/></g>
+    <rect id="feather-off" x="-420" y="-930" width="2890" height="2780" fill="#fff"/>
+  </mask>
+</defs>
+<g id="wall" data-still="2 -160 -680 2240 2200">
+  <g data-include="art/wall.svg#plaster"/>
+  <g data-include="art/wall.svg#losses"/>
+</g>
+<g data-include="art/wall.svg#rake"/>
+<g data-include="art/wall.svg#shade"/>
+<g mask="url(#s-page)">
+  <g id="page">
+    <!-- Inside "place" one unit is one pixel of the lesson's drawing of inscription 88. -->
+    <g id="place">
+      <circle id="pool" r="430" fill="url(#s-pool)"/>
+      <g transform="translate(494 536) scale(.38 .40)">
+        <g opacity=".14"><g data-include="art/etching.svg" data-as="dim"/></g>
+        <!-- The dove is older than the deed: it stands on the wall before the first letter is written over it. -->
+        <g id="dove-before" style="--w:12"><g data-include="art/etching.svg" data-as="old"/></g>
+        <g id="gold" style="--w:7"><g data-include="art/etching.svg" data-as="gold"/></g>
+      </g>
+      <g id="deed-faint" data-still="2.4 0 0 1500 1176">
+        <g stroke="#07131f" stroke-width="5" opacity=".5" transform="translate(2 3)"><use href="#dim-inscription"/></g>
+        <g stroke="#fff2d6" stroke-width="4" opacity=".12"><g data-include="art/inscription-88.svg" data-as="dim"/></g>
+      </g>
+      <g id="lit" stroke="#fff2d6" stroke-width="4.4"><g data-include="art/inscription-88.svg" data-as="lit"/></g>
+      <g id="row-end" stroke="#ffb45a" stroke-width="7" opacity="0"><use href="#lit-line-11-end"/></g>
+      <g id="row-next" stroke="#ffb45a" stroke-width="7" opacity="0"><use href="#lit-line-12-start"/></g>
+      <g id="beam" opacity="0"><path fill="url(#s-beam)" d="M-60-700H190L420 1500H-420Z"/></g>
+      <g id="eye-light" opacity="0"><circle r="26" fill="url(#s-spark)"/><path fill="#fffbe6" d="M0-30Q2-3 19 0Q2 3 0 30Q-2 3-19 0Q-2-3 0-30"/></g>
+      <circle id="ember" r="13" fill="url(#s-spark)"/>
+    </g>
+  </g>
+</g>
+<g id="shadow-one" opacity="0" filter="url(#s-silhouette)"><use href="#bird-body"/></g>
+<g id="shadow-two" opacity="0" filter="url(#s-silhouette)"><use href="#bird-body"/></g>
+<g id="tree"><g data-include="art/wall.svg#trunk"/></g>
+<g id="reader" opacity="0"><g data-include="art/reader.svg"/></g>
+<g id="bird" opacity="0"><g id="bird-body"><g data-include="art/dove.svg"/></g></g>
+<g id="cover" opacity="0"><g data-include="art/feather.svg"/></g>
+<rect id="night-left" x="-2200" y="-930" width="3520" height="2780" fill="url(#s-left)" opacity=".69"/>
+<rect id="night-right" x="1284" y="-930" width="3520" height="2780" fill="url(#s-right)" opacity=".69"/>
+<g id="candle"><g data-include="art/candle.svg"/></g>
+<g id="motes"><g data-include="art/wall.svg#drift"/></g>
+<g data-include="art/wall.svg#portrait-ink"/>
+<path id="iris" fill="#050d14" fill-rule="evenodd" opacity="0" d="M-90000-90000H92000V90000H-90000ZM960 384C866 366 870 271 915 199Q961 125 942 56C1056 172 1070 359 960 384Z"/>
+</svg>

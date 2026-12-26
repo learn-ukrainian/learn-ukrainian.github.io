@@ -137,7 +137,7 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 | `architecture-specs` | doc_family | current | `docs/architecture/*` | Architecture specs, plans, RFCs and audits - V7 pipeline, system topology, data-foundry architecture, ADR-style notes outside adr/, UI template specs and Astro evaluations. |
 | `decisions-journal` | registry | current | `docs/decisions/*` | Dated, expiring decision records plus INDEX.md and decisions.yaml as the structured ledger; not an ADR substitute. |
 | `decisions-pending-and-drafts` | doc_family | current | `docs/decisions/pending/**`, `docs/decisions/drafts/**` | The AFK decision-card queue (README only, no open cards) and draft design notes awaiting a decision. |
-| `design-docs` | doc_family | current | `docs/design/*` | Subsystem design docs - agent runtime, Monitor API app factory and router inventory, epics graph, control-plane storage seam, cloud-agent pytest advisory, dimensional review. |
+| `design-docs` | doc_family | current | `docs/design/*` | Subsystem design docs - agent runtime, Monitor API app factory and router inventory, epics graph, control-plane storage seam, cloud-agent pytest advisory, dimensional review, our own videos. |
 | `proposals` | doc_family | historical | `docs/proposals/*` | Early proposals and RFCs - literature expansion syllabi, Gemini review prompts, RFC-001 nine-phase workflow, RFC 4801 module size policy, dialogue-situation fixes. |
 | `strategy` | doc_family | current | `docs/strategy/*` | Strategic direction for the Ukrainian open-model data infrastructure. |
 | `gemma-finetuning-guides` | doc_family | historical | `docs/guides/**` | July 2026 Gemma fine-tuning, Hugging Face plan and trial budget guides tied to the retired fine-tuning plan. |

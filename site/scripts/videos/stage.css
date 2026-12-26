@@ -1,0 +1,15 @@
+/* Type and frame of every film. text.css of a film says where its text stands. */
+* { margin: 0; box-sizing: border-box; }
+body { background: #0b161b; }
+#stage { position: relative; overflow: hidden; width: 1920px; height: 1080px; }
+.tall #stage { width: 1080px; height: 1920px; }
+section, section > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+section > p {
+  position: absolute;
+  width: max-content;
+  color: #fff2d6;
+  font: 500 64px/1.25 film-cyrillic, film-latin, serif;
+  text-align: center;
+  text-wrap: balance;
+  white-space: pre-line;
+}

@@ -331,7 +331,7 @@ entries:
   - id: design-docs
     kind: doc_family
     paths: [docs/design/*]
-    purpose: Subsystem design docs - agent runtime, Monitor API app factory and router inventory, epics graph, control-plane storage seam, cloud-agent pytest advisory, dimensional review.
+    purpose: Subsystem design docs - agent runtime, Monitor API app factory and router inventory, epics graph, control-plane storage seam, cloud-agent pytest advisory, dimensional review, our own videos.
     keywords: [design doc, agent runtime design, Monitor API app factory, router inventory, control plane storage]
     lifecycle: active
     owner: infra-harness
@@ -341,6 +341,7 @@ entries:
     overrides:
       - {path: docs/design/build-module-v5.md, lifecycle: superseded, superseded_by: docs/architecture/v7-pipeline.md, evidence: "V5 build design (Draft v2, 2026-03-06); V5 retired, V7 is the current pipeline."}
       - {path: docs/design/dimensional-review.md, lifecycle: draft, evidence: "Draft design (2026-04-18)."}
+      - {path: docs/design/own-videos.md, lifecycle: draft, evidence: "Proposal of 2026-12-24 for issue #14429; waits for a decision."}
 
   - id: proposals
     kind: doc_family
