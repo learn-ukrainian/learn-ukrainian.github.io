@@ -263,6 +263,29 @@ test.describe('test build with every lesson published', () => {
       }
     });
 
+  test('a map label too long for two rows shows only its place, and a screen reader still gets all of it (defect class: map_label_takes_third_row_or_loses_text)', async ({
+    page,
+  }) => {
+    const place = 'Марійська АРСР, Костромська область, Урал';
+    const whole = place + ' · 1944–1949';
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/hist/trypillia/');
+    const here = page.locator('#here');
+    await page
+      .locator('[data-at]')
+      .first()
+      .evaluate((step, label) => {
+        step.dataset.label = label;
+        step.scrollIntoView();
+      }, whole);
+    await expect(here).toHaveText('На карті: ' + place);
+    await expect(here).toHaveAccessibleName('На карті: ' + whole);
+    // On a wider window the same label fits, so the rest of it comes back.
+    await page.setViewportSize({ width: 1440, height: 700 });
+    await expect(here).toHaveText('На карті: ' + whole);
+    await expect(here).toHaveAccessibleName('На карті: ' + whole);
+  });
+
   test('the bar of the map buttons hides neither a focused link nor the end of the page (defect class: map_bar_hides_focus_or_footer)', async ({
     page,
   }) => {
