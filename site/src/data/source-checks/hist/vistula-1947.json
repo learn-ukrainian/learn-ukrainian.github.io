@@ -549,6 +549,33 @@
           "settled": "corrected"
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 152,
+      "of": 590,
+      "text": "ac4da622",
+      "faults": [
+        {
+          "words": "aeeccb41",
+          "kind": "uncheckable",
+          "said": "27 квітня 2007: У спільній заяві президенти Лех Качинський і Віктор Ющенко називають акцію «Вісла» прикладом несправедливості.",
+          "why": "Відкрито Радіо Свобода (HTTP 200): стаття від 27 квітня 2007 року підтверджує підписання спільної декларації, але не містить формулювання «прикладом несправедливості». Спроба відкрити PDF спільної заяви на prezydent.pl повернула HTTP 403 (захист Cloudflare «Just a moment...»), тому текст самої заяви перевірити не вдалося.",
+          "settled": "kept: The signed statement opens as a one-page PDF. The paragraph beginning W 2007 calls the action «przykładem niesprawiedliwości». The closing line reads «Podpisano w Warszawie w dniu 27 kwietnia 2007 roku». Radio Svoboda names both signatories."
+        },
+        {
+          "words": "24421538",
+          "kind": "uncheckable",
+          "said": "27 квітня 2007: (Спільна заява ⟨https://www.prezydent.pl/storage/file/core_files/2021/8/9/fa518d064a2c82c2df12042a81f4a8e1/oswiadczenie-z-okazji-60-tek-roczn…",
+          "why": "Посилання на Радіо Свобода відкрилося (HTTP 200) і відповідає матеріалу від 27 квітня 2007 року, але посилання на PDF на prezydent.pl повернуло HTTP 403 (захист Cloudflare «Just a moment...») і не відкрилося.",
+          "settled": "kept: The PDF at the exact cited URL opened in the web reader. Page 1 is headed «Wspólne oświadczenie Prezydenta RP i Prezydenta Ukrainy» and dated 27 April 2007 in Warsaw. The accompanying Radio Svoboda link also opens. The automated HTTP 403 does not indicate a wrong document."
+        }
+      ]
     }
   ],
   "sentences": {
@@ -556,24 +583,25 @@
     "place": "8792136a edd78c01 d1d1a3dc 9a1e736c 8a7bce40 933297fb",
     "title": "b61831b2",
     "period": "9a2830ff",
-    "cover": "0e0a9a9c 6367134d 037b995e 84e03b44 85357d24",
+    "cover": "3b48cfa6 4e279065 0e0a9a9c 6367134d 037b995e 84e03b44 85357d24",
     "nav": "1a28b8a8 b6ac9205 96951c44 55551a45 adab11ce",
-    "sections 1": "28a365b4 71d3ec51 141dc7cd e80c03e6 4bad5843 74e1f7cc ded0d17c ac4d853c 02d5d64c d1c34f58 3467a2d9 2068649c 0ff95e24 13b1cb67 b09a00ef a197db2f 7a9da41f b1033143 320be3f5",
-    "sections 2": "13933f6f a9412185 07cea020 ae7ff5cc 0513be8c 1bfe4faa a307ef29 ab99f24d d09019ac 252c3585 288d50c0 af417d29 c7a75ea9 ecd7b041 bf720eb1 d8fb37af 8539b67b accc9166 e54eb7fd a3705ecc 59458a14 63f92cc1 1d1bf687 54c8eeb3 bf0ad5cf 29e3679f 9ecbbc67 a44d8365 caf339d6 cfe3baf8 97cfb4e2 4a5f789c 15cba409 70b76b73 69bbd8dd 4d2bd53c 03b405a3 8e6f84a4 2a7a723d f5496730 09b93e72 025a2f20",
-    "sections 3": "be48e06d c4958118 3311cf0d 50db8dc8 c7212d2d 348b8e4a 8b303b9d 6671cf56 6f400a50 cab9b219 f1424bfe d5f2b689 85316dda 8f659b06 32b43294 c62638d5 c2f3d2e9 9d346a2a 3401b21e 48149021 597f94dc f2aebc98 6e29beb7 41f89d0a a23fe809 138f1e28 e389cc3d 7f0ab99b 74e70420 2242b7cc 93db4dcb 2ff6efdb 2d3bf7a6",
-    "sections 4": "d9bee213 37bb2a61 78f84ba7 69638df1 849e59e3 e2bef257 8a4eb71b 01c2bd24 f4dc470b fb36a968 0e1b62e3 a24fe71c 884d542b 878ff4b6 e1476de2 dd4dfbb0 52816f87 612b824d 3badd7b8 751fc8e7 91a63dc1",
-    "sections 5": "559deec9 d4d6edd7 cfcf6161 4ad4462b eb68f558 6c28c66a 31d5fdaf 632c03dd 010c5e8e 4de97118 b2f18fcc ba609c7d 45c077fa 3ce3cfd7 51ce4cbb aea47da5 3b3095ad 32f6216c 28d967ae 36ed80ef 343fdb47 5c0ecc47 9f1d26b7 9ffcfc51 e4686788 410991ed 1136ae7d 9a14bb30 73254e2f bf627dc6 a5c5fba0 a287c0e4 115d4c4e 61b2df21 837cd447 84d5ebdd 4736f123 89f74e23 3266d66c",
-    "sections 6": "f520776d b20187c7 ccdb9762 0e9012c4 26122034 4001e888 b61fb9dd a2c65801 264318a0 e1bd622f a9aab463 bf77b22b a4d556cd 51670efc 7e395420 9cd429fc 09d11eea 0ca342a6 11cbc327 24581553 cebe6e24 8e9c8720 31242480 dd5af9f7 d769fc92 190c7603 7227e318 8171ffd7 1186935a efe9b1c5 350f223f 7c07f4fa 9c2fe594 cd026583 de7f6a3b feaa4045",
-    "sections 7": "4b5edd7b 5ad55b80 b47f30c1 a9cb1468 c4956338 fd578b29 f6059536 9ac1274c 4d740a56 fd153bbb 03b0c0ad 9f155288 9ff5b45a 938ac89e a7c9af98 336c9a9a 6b7aeb78 f901e9ee 22235a37 4740aa92 05c3a93f bbe28323 a0f99e19 cf438149 b89995fc 0e1447b8 19702660 4dc7d849 2b243a67 d809c01f 55ea9915 801db8fd",
-    "sections 8": "2836bc5b 3195543e c6e35bb4 ff00e6b6 678d48f6 dea7b6fc 645af80b a0e00531 b098e535 a364675a 715076dc 23a976ed 203bfb45 0379c05c 33da9119 3121dea1 2a071063 ea820923 f08d79e0 a88c2fbc 87a5d5e9 5c7a96b4 27554433 e89c1ce4 3f996066 3fc50213 9f846015 3725e9db 6e54bedd 826d7f5e 9ac73b01 297e45a0 8d7cd673",
-    "sections 9": "c930859d 2098c533 db3fbe69 da92015b 7ef3e671 5897df3b d3c6f8c0 c82b870d 889bc278 37368529 9c224a63 639c84e6 471c6cd8 dad80395 0a9cfc5d 84759c1e 221422e3 a4d95d45 496a0e2c c2da63dc",
-    "sections 10": "60d96d52 3be9550d 83a691c8 e98508ba",
-    "sections 11": "51fdd1d2 16f7a627 acc2e901 86be2d53 28811ac3 0ce403ce 02173e24 3f1c81b2 489831df e7a3a97a d3c239cd fd5c04c1 26d78176 bb7ad934 1d28fc86 46432be4",
-    "sections 12": "06f7a96b 79cc7b7d 2c9ca43e 38c67143 f82d5016 9f79482f 635a206d c819967c 4c711273 2fea180b 064ae429 4d6cf126",
-    "sections 13": "e0c35342 979f02e4 7275938b aded8590 c5356124 8fac36dc 14ca45a1 a6cbafb7 d4c73395",
-    "sections 14": "d009c317 1c9be4b3 9fdcfdc5 8a27e41b a58da6b4 7efdbdc5 dd8d7d31 3cdedc08 527a93be 963f4937 7c651e9a 667879e5 6f7a3e2a 771b53b6 fad6e28a eb6d7905 fe3f86da 92bf173d eb90a1ac 3b965929 5da34cdb 500d0c98 a05b76c0 c7927c72 2b6995a8 4744f9b0 cf14c4e1 d97de86a a28c0b54 db1a9e0c f2959d73 acfd5b75 2b2e970c 10099e05",
-    "sections 15": "766cbce8 e1c3e732 bc57f187 5e5e45f2 2074a8ef 2c0ada25 e9b2e8ca 63d31755 7b90c15e b2b04bab b904ee97 28f08766 6bb2dea7 3751dc8a 2d19df80 222e5ef8 d35df890 4dcead75 cd1b767c c322694a 3b4cd9d0 d59ec6ef a99a4cfb 8c77388e 27b9fbf6 1ee213e3 38322ff7 b6716dae 0553db6e 217ed200 45db7edd",
-    "sections 16": "8388a6c0 25b21227 326d0fb8 fb97ba5a 60d45e40 900dfb97 d10cea22 f2a534cb cf214cd9 81300c29 9ce3ccee 334d10cd 1eed085c 81df201b 071fe441 f530ff0f 1588ed24 a3ce9764 631fc210 7a2f8486 51138204 89eb180f 59dade72 f95a4f33 68ac1fd3 b59b789b f1588317 64ede608",
-    "sections 17": "8e354c96 d4d29767 11621e24 cffe2552 b85881c9 178ed0c3 f15507d2 8d9eb613 621779d1 10462ff7"
+    "sections 1": "28a365b4 71d3ec51 141dc7cd e80c03e6 4bad5843 74e1f7cc ded0d17c ac4d853c 02d5d64c d1c34f58 3467a2d9 2068649c 0ff95e24 13b1cb67 b09a00ef a197db2f 7a9da41f 166b9230 b1033143 320be3f5 008d69b7 33f4e196 8db83279 53f59e7c",
+    "sections 2": "679c7694 13933f6f a9412185 07cea020 ae7ff5cc 0513be8c 1bfe4faa a307ef29 ab99f24d d09019ac 252c3585 288d50c0 af417d29 c7a75ea9 ecd7b041 bf720eb1 d8fb37af 8539b67b accc9166 e54eb7fd a3705ecc 59458a14 63f92cc1 1d1bf687 54c8eeb3 bf0ad5cf 29e3679f 9ecbbc67 a44d8365 b659859b e19c1eb6 caf339d6 cfe3baf8 6ee0b420 97cfb4e2 8deaed92 d7be355a 4a5f789c 15cba409 8d8f6b3c ea2bb010 79a448d4 43968406 ce6796a3 6f862dcf f6b4272c 70b76b73 69bbd8dd 4d2bd53c 03b405a3 8e6f84a4 2a7a723d b7537460 2a01366f f5496730 09b93e72 025a2f20 c4124fbe",
+    "sections 3": "417cb0fe c0568e39 be48e06d c4958118 7380302e 9c70cebe 3311cf0d 50db8dc8 c7212d2d fc968099 348b8e4a 8b303b9d 6671cf56 6f400a50 cab9b219 f1424bfe d5f2b689 27738483 8a335e39 43fae8a1 a6e289ac 38512475 85316dda 8f659b06 32b43294 c62638d5 c2f3d2e9 9d346a2a 3401b21e 48149021 597f94dc f2aebc98 6e29beb7 41f89d0a a23fe809 138f1e28 e389cc3d 7f0ab99b 74e70420 2242b7cc 93db4dcb 2ff6efdb 2d3bf7a6",
+    "sections 4": "dd2af616 d9bee213 37bb2a61 78f84ba7 69638df1 849e59e3 e2bef257 5b8d1433 293f56e4 7563256b f238788e 8a4eb71b 01c2bd24 f4dc470b fb36a968 0e1b62e3 a24fe71c 884d542b 878ff4b6 e1476de2 dd4dfbb0 52816f87 612b824d 3badd7b8 751fc8e7 ca3f09c2 b24d9d19 c05f13d1 91a63dc1 4f987128",
+    "sections 5": "62013728 559deec9 d4d6edd7 cfcf6161 4ad4462b eb68f558 6c28c66a 31d5fdaf 632c03dd 010c5e8e 4de97118 b2f18fcc 58fb302a ba609c7d 45c077fa 3ce3cfd7 51ce4cbb aea47da5 3b3095ad d0c39a9b 32f6216c 28d967ae 36ed80ef 343fdb47 5c0ecc47 9f1d26b7 9ffcfc51 e4686788 410991ed 1136ae7d 9a14bb30 73254e2f bf627dc6 a5c5fba0 a287c0e4 4d13c498 b8aee267 115d4c4e 61b2df21 f19212f0 13de0780 76d37c16 d97eb2a3 7cab5a70 7f64b794 837cd447 84d5ebdd 4736f123 89f74e23 3266d66c",
+    "sections 6": "366007fc f520776d b20187c7 ccdb9762 0e9012c4 26122034 4001e888 b61fb9dd a2c65801 264318a0 e1bd622f 136ba9a5 a9aab463 bf77b22b ab720d5f 39acc27c 12a0d4c8 a4d556cd 51670efc cffdeb88 87566e9b fafe908b 7e395420 9cd429fc 09d11eea 0ca342a6 894bb611 29fc02aa 2dd1be42 567269be 5a5145f9 11cbc327 24581553 cebe6e24 8e9c8720 d5931fc2 c91a7377 31242480 dbd9698a dd5af9f7 d769fc92 190c7603 7227e318 8171ffd7 1186935a efe9b1c5 350f223f 7c07f4fa 9c2fe594 cd026583 de7f6a3b feaa4045",
+    "sections 7": "29ae880d 4b5edd7b 5ad55b80 b47f30c1 850b958e d1956332 a9cb1468 c4956338 fd578b29 f6059536 9ac1274c 4d740a56 fd153bbb 03b0c0ad 9f155288 9ff5b45a 938ac89e 4d78d399 a7c9af98 b994030b 65593f3c 336c9a9a 6b7aeb78 f901e9ee 22235a37 530bf28f 4740aa92 05c3a93f bbe28323 a0f99e19 cf438149 b89995fc 0e1447b8 86af9a34 8d0d7a79 0fab6325 79f31db1 19702660 4dc7d849 2b243a67 d809c01f 55ea9915 801db8fd",
+    "sections 8": "d06cd6e7 2836bc5b 3195543e c6e35bb4 ff00e6b6 66476478 678d48f6 dea7b6fc 645af80b 4adb27f5 1c56b14d a0e00531 b098e535 59f4ffad 42ca6e22 a364675a 715076dc 5a659f66 4228e773 23a976ed 203bfb45 0379c05c 33da9119 3121dea1 2a071063 ea820923 f08d79e0 a88c2fbc 87a5d5e9 5c7a96b4 27554433 e89c1ce4 3f996066 3fc50213 9f846015 3725e9db 6e54bedd 826d7f5e 9ac73b01 297e45a0 8d7cd673",
+    "sections 9": "f8cc8258 c930859d 2098c533 db3fbe69 da92015b 7ef3e671 5897df3b a37b4f97 d3c6f8c0 c82b870d 889bc278 37368529 c99554d7 9c224a63 639c84e6 471c6cd8 dad80395 0a9cfc5d 84759c1e 749ac8e5 3dfb90ee 221422e3 a4d95d45 56db52f2 981b1ddc 496a0e2c c2da63dc a243314d b93aed34 7857ebaf",
+    "sections 10": "2425a052 60d96d52 3be9550d 83a691c8 e98508ba cebf1bab 5061569c 39715a4f 9353eea1",
+    "sections 11": "27b70a41 51fdd1d2 ec68d1c8 2e859116 ec881bec 29c6ec0b af78b70b 5df70687 d1ecf140 de42a370 e464017a 3efe4c2b 16f7a627 a47aec44 acc2e901 86be2d53 eb79aa3f f35be01e 28811ac3 0ce403ce 02173e24 3f1c81b2 489831df e7a3a97a d3c239cd b3861ce9 76d78b99 fd5c04c1 26d78176 bb7ad934 1d28fc86 46432be4",
+    "sections 12": "aaf8a968 82547938 70fcbad0 06f7a96b 79cc7b7d 2c9ca43e 38c67143 f82d5016 9f79482f 635a206d c819967c 4c711273 2fea180b 064ae429 4d6cf126",
+    "sections 13": "be9bba39 d5fe5685 e7e5bd2f e0c35342 979f02e4 7275938b aded8590 c5356124 8fac36dc 14ca45a1 a6cbafb7 d4c73395",
+    "sections 14": "120b7827 d009c317 1c9be4b3 9fdcfdc5 8a27e41b a58da6b4 7efdbdc5 dd8d7d31 3cdedc08 527a93be 963f4937 e25b5814 6f16b3e4 7c651e9a 81e4595a 667879e5 6f7a3e2a 771b53b6 fad6e28a eb6d7905 fe3f86da 92bf173d eb90a1ac 3b965929 7ff95cf5 5da34cdb 500d0c98 a05b76c0 c7927c72 2b6995a8 4744f9b0 cf14c4e1 d97de86a a28c0b54 db1a9e0c f2959d73 acfd5b75 2b2e970c 10099e05 0ccac206",
+    "sections 15": "d24ac33b 766cbce8 e1c3e732 bc57f187 1a363ca5 1f6984ce 5e5e45f2 2074a8ef 5b2b15b2 2c0ada25 e9b2e8ca 63d31755 7b90c15e b2b04bab b904ee97 28f08766 6bb2dea7 3751dc8a 2d19df80 222e5ef8 d35df890 4dcead75 cd1b767c c322694a 3b4cd9d0 d59ec6ef a99a4cfb 8c77388e 27b9fbf6 1ee213e3 c42f4fda 8ba2162b 38322ff7 b6716dae 0553db6e 217ed200 45db7edd 51be7eaa 0e8f9ca0",
+    "sections 16": "9fa892e7 8388a6c0 25b21227 326d0fb8 fb97ba5a 60d45e40 900dfb97 d10cea22 f2a534cb cf214cd9 81300c29 9ce3ccee 334d10cd 1eed085c 81df201b 071fe441 f530ff0f 1588ed24 a3ce9764 631fc210 7a2f8486 51138204 89eb180f 59dade72 f95a4f33 1a3253ef 68ac1fd3 b59b789b f1588317 64ede608 44b72228",
+    "sections 17": "705b8de4 8e354c96 d4d29767 11621e24 4e24be8e ddc6141c cffe2552 b85881c9 178ed0c3 f15507d2 8d9eb613 621779d1 10462ff7",
+    "whats_new": "d70fd223 0429e0b0 834dd313 1293a4b5 ace7694b 5a72ff44 2070aba4"
   }
 }
