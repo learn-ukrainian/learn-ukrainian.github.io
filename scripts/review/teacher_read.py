@@ -2077,36 +2077,24 @@ def _changed_after_reading(record: dict[str, Any]) -> bool:
     return any(fingerprint not in (None, read[-1]) for fingerprint in read)
 
 
-def _proofs_of_current_text(
-    record: dict[str, Any], owner: dict[str, Any] | None, fingerprint: str | None, *, same_sound: bool
-) -> frozenset[str]:
-    """The steps whose proof belongs to the current text. Among themselves they need no order.
+def _approval_still_counts(
+    page: str, owner: dict[str, Any] | None, record: dict[str, Any] | None, *, root: Path, base_ref: str | None
+) -> bool:
+    """The owner approved this text with these recordings, and the recordings are those of the base.
 
-    The reader's own answers show whether an earlier text was read. The Ukrainian check may then belong to that text too.
-    The fingerprint covers no recordings, so sound counts only while they are the same.
+    Then a repeated final reading does not void the approval. Without a receipt on the base nothing shows
+    which recordings the owner heard, so the usual order stays.
     """
-    current = fingerprint or normalize_fingerprint(record.get("fingerprint"))
-    try:
-        read = [normalize_fingerprint(answer.get("fingerprint")) for answer in _read_answers(str(record.get("response") or ""))]
-    except ValueError:
-        return frozenset()
-    if current is None or not read or {read[-1], normalize_fingerprint(record.get("fingerprint"))} != {current}:
-        return frozenset()
-    proofs = {"teacher_reread", "final_read"}
-    if {*read, normalize_fingerprint(record.get("before_fingerprint") or current)} == {current}:
-        proofs |= {"teacher_read", "ukrainian_check", "teacher_repairs"}
-    if owner and normalize_fingerprint(owner.get("fingerprint")) == current:
-        proofs.add("owner_read")
-    if same_sound:
-        proofs.add("sound")
-    return frozenset(proofs)
-
-
-def _recordings(receipt: dict[str, Any]) -> dict[str, Any]:
-    sound = receipt.get("sound")
-    return {
-        place: fact.get("sha256") for place, fact in sound.items() if isinstance(fact, dict)
-    } if isinstance(sound, dict) else {}
+    match = re.fullmatch(r"a1/lesson-(\d+)", page)
+    if base_ref is None or match is None or not owner or not record:
+        return False
+    approved = normalize_fingerprint(owner.get("fingerprint"))
+    if approved is None or approved != normalize_fingerprint(record.get("fingerprint")):
+        return False
+    rel = (A1_COURSE_DIR_REL / "lessons" / f"lesson-{match.group(1)}" / "receipt.json").as_posix()
+    base, _ = _git_json_at_ref(root, base_ref, rel)
+    sound = sound_section_sha256(base or {})
+    return sound is not None and sound == _a1_sound_sha_for_page(page, root) == normalize_fingerprint(owner.get("sound_sha256"))
 
 
 def _announced_day(story: dict[str, Any] | None) -> str | None:
@@ -2219,12 +2207,11 @@ def validate_step_order(
     needs_owner: bool = True,
     root: Path | None = None,
     text_repaired: bool = False,
-    current_text: frozenset[str] = frozenset(),
+    approval_counts: bool = False,
 ) -> list[str]:
     """Require every applicable publish step (timestamp and file proof) and refuse out-of-order steps.
 
-    ``current_text`` names the steps whose proof belongs to the current text. They need no order among themselves,
-    but all of them come after the steps that lead to this text, a repair included, and before the publication.
+    ``approval_counts``: the owner reading may be older than the final reading and the sound check.
     """
     faults: list[str] = []
     parsed: dict[str, dt.datetime] = {}
@@ -2246,9 +2233,6 @@ def validate_step_order(
     by_id = _workflow_step_map(workflow_data)
     redo = by_id.get("sound", {}).get("redo")
     invalidated = redo.get("invalidates") if isinstance(redo, dict) else None
-    before_proofs = {
-        dep for step_id in current_text & by_id.keys() for dep in by_id[step_id].get("needs") or [] if isinstance(dep, str)
-    } - current_text
     for step in steps:
         if not isinstance(step, dict):
             continue
@@ -2309,10 +2293,12 @@ def validate_step_order(
                 needs = [dep for dep in needs if dep != "owner_read"] + prior_steps
         if isinstance(invalidated, list) and step_id in invalidated and "sound" not in needs:
             needs = [*needs, "sound"]
-        extra = current_text if step_id == "publish" else before_proofs if step_id in current_text - {"sound"} else frozenset()
-        needs = [*needs, *sorted(extra & parsed.keys() - set(needs))]
+        if approval_counts and step_id == "publish":
+            needs = [*needs, "final_read"]
         for dep in needs:
             if not isinstance(dep, str):
+                continue
+            if approval_counts and step_id == "owner_read" and dep in ("final_read", "sound") and dep in parsed:
                 continue
             if dep not in parsed:
                 dep_step = by_id.get(dep, {})
@@ -2328,7 +2314,7 @@ def validate_step_order(
                         f"earlier needed step {dep!r} has no recorded UTC timestamp"
                     )
                 continue
-            if parsed[step_id] <= parsed[dep] and not {step_id, dep} <= current_text and not (
+            if parsed[step_id] <= parsed[dep] and not (
                 text_repaired and _repeated_after_repair(steps, step_id, dep, parsed)
             ):
                 relation = "before" if parsed[step_id] < parsed[dep] else "at the same time as"
@@ -2661,7 +2647,7 @@ def _verify_github_comment_proof(
     allowed_logins: frozenset[str],
     label: str,
     comment_fetcher: Callable[[str], dict[str, Any]] | None = None,
-    posted_at: dt.datetime | None = None,
+    after: dt.datetime | None = None,
 ) -> list[str]:
     """Open the GitHub comment and check its owner, creation time and explicit approval.
 
@@ -2702,8 +2688,10 @@ def _verify_github_comment_proof(
             faults.append(
                 f"{label}: linked GitHub comment does not mention {token!r}"
             )
-    if posted_at is not None and parse_utc_timestamp(comment.get("created_at")) != posted_at:
-        faults.append(f"{label}: 'recorded_at' must be the time of the approval comment ({comment.get('created_at')})")
+    if after is not None:
+        created = parse_utc_timestamp(comment.get("created_at"))
+        if created is None or created <= after:
+            faults.append(f"{label}: owner approval must be posted after the final review")
     prose = _clean_space(body).replace("’", "'")
     if required_exact:
         # Match the entire decision so a relay or a condition cannot follow it.
@@ -4573,6 +4561,10 @@ def check_all(
 
     if verify_comments:
         for rel_owner_page, odata in owner_reads.items():
+            owner_page_record = records.get(rel_owner_page)
+            times = (owner_page_record or {}).get("step_timestamps")
+            if _approval_still_counts(rel_owner_page, odata, owner_page_record, root=root, base_ref=base_ref):
+                times = None
             src_url = odata.get("source")
             owner_fp = normalize_fingerprint(odata.get("fingerprint"))
             if isinstance(src_url, str) and _parse_github_comment_url(src_url) is not None and owner_fp:
@@ -4584,7 +4576,7 @@ def check_all(
                         allowed_logins=allowed_github_logins_for_page(rel_owner_page),
                         label=f"{rel_owner_page}: owner_read",
                         comment_fetcher=comment_fetcher,
-                        posted_at=parse_utc_timestamp(odata.get("recorded_at")),
+                        after=parse_utc_timestamp(times.get("final_read")) if isinstance(times, dict) else None,
                     )
                 )
 
@@ -4776,7 +4768,6 @@ def check_all(
         # New or edited A1 lessons (not waiting unchanged in before-check.json) must pass the
         # deterministic A1 automatic checks and have a receipt.json with the new sound section.
         a1_receipt_data: dict[str, Any] | None = None
-        same_sound = False
         if a1_match:
             lesson_num = int(a1_match.group(1))
             nn = a1_match.group(1)
@@ -4878,7 +4869,6 @@ def check_all(
                         if current_sound_sha is not None:
                             if isinstance(rec, dict):
                                 rec_sound_sha = normalize_fingerprint(rec.get("sound_sha256"))
-                                same_sound = rec_sound_sha == current_sound_sha
                                 if rec_sound_sha is None:
                                     faults.append(
                                         f"{page}: teacher-read record missing 'sound_sha256' for the A1 sound section"
@@ -4907,7 +4897,6 @@ def check_all(
                 base_receipt, err = _git_json_at_ref(root, base_ref, receipt_rel)
                 before = base_receipt or {}
                 current = a1_receipt_data or {}
-                same_sound = same_sound and _recordings(before) in ({}, _recordings(current))
                 if err:
                     faults.append(err)
                 elif before.get("sound") != current.get("sound"):
@@ -4964,8 +4953,7 @@ def check_all(
                 validate_step_order(
                     wf_data, step_ts, page=page, needs_owner=needs_owner, root=root,
                     text_repaired=isinstance(rec, dict) and _changed_after_reading(rec),
-                    current_text=_proofs_of_current_text(rec, owner_rec, current_fp, same_sound=same_sound)
-                    if isinstance(rec, dict) else frozenset(),
+                    approval_counts=_approval_still_counts(page, owner_rec, rec, root=root, base_ref=base_ref),
                 )
             )
 
@@ -5186,7 +5174,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_own.add_argument(
         "--recorded-at",
         default=dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        help="Time of the approval comment, YYYY-MM-DDTHH:MM:SSZ in UTC (default: now, which the check refuses for a comment)",
+        help="ISO-8601 UTC timestamp YYYY-MM-DDTHH:MM:SSZ (default: now UTC)",
     )
     p_own.add_argument("--source", required=True, help="URL or #NNN link to the owner's explicit approval")
     p_own.add_argument("--note", default=None, help="Optional short note")
