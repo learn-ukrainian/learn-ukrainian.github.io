@@ -79,6 +79,11 @@ def test_replaced_db_changes_source_version(server_module, tmp_path, monkeypatch
 def test_mcp_server_identity_default_uses_state_identity_without_hashing_sources_db(
     server_module, tmp_path, monkeypatch
 ):
+    """Defect class: default mcp_server_identity hashes or re-reads sources.db beyond its 20-byte identity header.
+
+    Path resolution via resolve_store opens no files (0 bytes), so only the
+    single 20-byte SQLite header read by sources_db_meta_identity is permitted.
+    """
     from scripts.curriculum.evidence.sources import Sources
 
     data = tmp_path / "data"
