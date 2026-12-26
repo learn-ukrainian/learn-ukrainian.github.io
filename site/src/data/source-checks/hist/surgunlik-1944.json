@@ -460,6 +460,61 @@
           "settled": "corrected"
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "checker": "claude-opus-5-6",
+      "wrote": [
+        "gpt-6-3-astra",
+        "gemini-4-neon"
+      ],
+      "read": 122,
+      "of": 552,
+      "text": "f0454c2a",
+      "faults": [
+        {
+          "words": "19141e35",
+          "kind": "stronger",
+          "said": "Андижанська область · жовтень 1944",
+          "why": "Місце й час підтверджено лише для похорону Есми. Під тим самим підписом стоїть лист Л. Аблаєвої, а на с. 361 немає ні дати листа, ні області чи села, звідки його написано. Через підпис читач віднесе лист до Андижанської області й жовтня 1944 року.",
+          "settled": "corrected"
+        },
+        {
+          "words": "691c1a3f",
+          "kind": "wrong",
+          "said": "Нижньогірський: Сюди, на вокзал, привезли з Бешкуртки Тамару Іслямову з батьком і сестрою.",
+          "why": "На вокзал привезли всю родину із семи осіб: Тамару, обох батьків і чотирьох сестер. Сторінка називає тільки батька й одну сестру; мати й ще три сестри зникли.",
+          "settled": "corrected"
+        },
+        {
+          "words": "3de0319d",
+          "kind": "wrong",
+          "said": "Берегова лінія й річки: Natural Earth ⟨https://www.naturalearthdata.com/about/terms-of-use/⟩, суспільне надбання · Для зниклих або малих сіл і станцій (Бешку…",
+          "why": "Частина про Natural Earth правильна. Але для Сараймена (Приморський, згодом Ленінський район) і Аджи-Елі (Маяк-Салинський район) на карті не позначено жодного районного чи обласного центру: наведено всі підписи виду «Крим», Керченського півострова серед них немає. Твердження справджується лише для Бешкуртки, Зірабулака й Аїма.",
+          "settled": "corrected"
+        },
+        {
+          "words": "30869732",
+          "kind": "wrong",
+          "said": "У 2018 році історикиня Гульнара Бекірова казала, що не має жодного автентичного зображення депортації.",
+          "why": "Бекірова каже «у нас немає жодного», тобто таких зображень узагалі не відомо. На сторінці «не має», ніби бракує лише їй самій. Потрібно «немає».",
+          "settled": "corrected"
+        },
+        {
+          "words": "fac8bb68",
+          "kind": "reference",
+          "said": "ешелон: поїзд спеціального призначення. У цій розповіді ешелонами вивозили людей із Криму. ВТС.",
+          "why": "У ВТС стоїть «певного призначення», а не «спеціального». Слова «поїзд спеціального призначення» узято зі Словника синонімів української мови, показаного на тій самій сторінці slovnyk.me: «ЕШЕЛО́Н (поїзд спеціального призначення з людьми й вантажем)». Саме значення підходить, помилкове лише посилання.",
+          "settled": "corrected"
+        },
+        {
+          "words": "14893398",
+          "kind": "uncheckable",
+          "said": "тамга: родовий знак, герб або печатка. На кримськотатарському прапорі зображено жовту тамгу — національний герб кримських татар. СУМ-20 · Про кримськотатарсь…",
+          "why": "Перше речення СУМ-20 підтверджує. Названу сторінку про прапор відкрити не вдалося: тричі відповідь 403 (curl двічі, WebFetch), у web.archive.org її копії немає (404). Інша стаття того самого сайту, https://ppu.gov.ua/press-center/26-chervnia-den-krymskotatarskoho-prapora-3/ (архівна копія), каже: «Блакитне полотнище з золотою тарак-тамгою, що є національним гербом і родовим знаком династії Ґіреїв». Тож твердження, імовірно, правильне, але не за названою сторінкою.",
+          "settled": "kept: На сторінці Представництва Президента України в АР Крим «26 червня — День кримськотатарського прапора» за вказаним у картці посиланням перший абзац називає жовту тарак-тамгу національним гербом, а далі прямо сказано «блакитний прапор із жовтою тамгою». Сторінку відкрито й звірено."
+        }
+      ]
     }
   ],
   "sentences": {
@@ -468,27 +523,28 @@
     "title": "127500c4",
     "label": "7f826eef",
     "period": "12e53a55",
-    "cover": "481ee01b",
+    "cover": "481ee01b dee35420 7a567284",
     "nav": "1a28b8a8 96951c44 b6ac9205 e3db4d50 adab11ce 55551a45",
-    "sections 1": "b0e94a2b de395da8 9621f1cb e4c1146d 540c15ca 188874f9 9b928562 bd1ccd76 c0e64406 351ab512 cb875ed2 71210440 a16051f2 edb6951b 8fd05e0e 7455aab9 a327e98b fa302e30 f5c9bd44",
+    "sections 1": "b0e94a2b de395da8 9621f1cb e4c1146d 540c15ca 188874f9 9b928562 bd1ccd76 c0e64406 351ab512 cb875ed2 b5c01606 71210440 a16051f2 edb6951b 8fd05e0e 7455aab9 a327e98b fa302e30 f5c9bd44 64cea1e6 87815a8a 703ca1a0 c54f8f2a",
     "sections 2": "42019374 65308246 c7711e92 ffd77791 29d65f3f c624e6a8 d681e1e2 2dd90b50 682f9fc6 f5a3d35e 847d13ee b57b2344 abf6876c 9b68d0ad b705b445 b4fa3cf4 e1098f82 ff2e3f37 5937525a",
-    "sections 3": "83381bfd cf3567be 4fae52cd 2f767ecc 318b330d e8750ba8 e8fd7b41 f1dc56ed 2d41dee4 300431a1 5128fa24 0cb31dee 910e0a76 4f409886 1b01e8ae 523820d6 0b2b44bb 7348c563 f9a3c1e7 d16ce508 3feda6af 7fa720b8 fcd4fe6e",
+    "sections 3": "ceb4b82e 83381bfd cf3567be 4fae52cd 2f767ecc 318b330d e8750ba8 e8fd7b41 f1dc56ed 2d41dee4 300431a1 5128fa24 0cb31dee 910e0a76 4f409886 1b01e8ae 523820d6 0b2b44bb 04ba8a35 8d49bc36 a7fae01e 7348c563 f9a3c1e7 d16ce508 3feda6af 7fa720b8 95fee307 0c8984ea fcd4fe6e 92d8a936",
     "sections 4": "ec1eff06 2de05b4f 5e35112b a4147dd7 93f637b1 185f6fb0 87a43c12 2240ec7e 3d019689 525be23f b7a19437 962e9d20 01abb9ee 530ceddb bc046697 8c26a687",
-    "sections 5": "654a115c f64a9d0f 436a0594 27a2a12d 425a8e5b ebe46859 c535bcbf d881b0b8 747dd9bf b063292f fe3c6471 f8f95b5e 6ea47430 368792e6 1557053c 64fd855a c276fd08 37eb62d0 a02ade9a 8124e31d b1932578 3c9eb203 9711bb46 626436fb 1a7bc03f 0c836f09 cfb5e209 77752956",
-    "sections 6": "8ce4e2d9 2ca92862 0029c9c4 81e6ce22 f12b6e42 a368792d 29997bec f2036850 3b7ceef7 7b0a32c3 14e881f1 eb1e4c0b 14d7bb65",
-    "sections 7": "884bd89c 7130ed34 e62fc309 2a8d893f 5be78d5a 3bdcaaa3 8abc6509 2f2559f7 67e7da01 32380bd3 3c292e3a 3602a04e 6b549f4e 5642ee96 f233d127 a28b8135 247cf6f5 8b2d86e5 13599ab5 74763776 5fc7e97a 189ab3aa caec4624 d3a4b23f 64e6d686 8c447a10 bb9c6d19",
-    "sections 8": "e09a2bee c1d8bb21 f21b8ef8 483b75d1 e37701af 565cc70b 11689a4f 4b383b12 cab9dd69 310cd79a 3ab42fa5 9e546a44 b2a7d1e3 fe0bd6b5 c6e36279 7b5ddd49 26aa1f24 e7100ada 8b34d500 e5830cd0 22e4509e 2ece045e",
-    "sections 9": "a14ca2ef 5589f326 afeddbad fd0fefb4 56aa4e76 f24014d9 7c18daf4 fe98913d",
+    "sections 5": "26d70dc2 654a115c f64a9d0f 436a0594 27a2a12d 425a8e5b ebe46859 c535bcbf d881b0b8 747dd9bf b063292f fe3c6471 f8f95b5e 6ea47430 368792e6 1557053c 64fd855a a7e98867 c276fd08 37eb62d0 d1c9fee4 9a966cff 14adb12d a02ade9a 8124e31d b1932578 3c9eb203 9711bb46 626436fb 1a7bc03f 0c836f09 cfb5e209 77752956",
+    "sections 6": "4a3a7942 7f3c684a 8ce4e2d9 5d54f74c 305694ad 080bb24c ac89781f 1481a4a8 58d21c15 4d2ae8cc fd901f68 2ca92862 0029c9c4 81e6ce22 f12b6e42 a368792d 29997bec f2036850 3b7ceef7 7b0a32c3 14e881f1 eb1e4c0b 14d7bb65 ee99f38c",
+    "sections 7": "7149a92b 884bd89c 7130ed34 e62fc309 2a8d893f 5be78d5a 3bdcaaa3 345536fa 8abc6509 2f2559f7 67e7da01 32380bd3 3c292e3a 3602a04e 73cacb80 6b549f4e 5642ee96 e7502d04 67ed1d48 f233d127 cb99a992 bd6c0047 a28b8135 247cf6f5 8b2d86e5 13599ab5 74763776 5fc7e97a 189ab3aa caec4624 2d78c544 5527ef9d 27dea682 a1516938 e3c323fd 14af26e9 17f990b1 cb40047f dea99a66 ff85d24b d3a4b23f 64e6d686 8c447a10 bb9c6d19",
+    "sections 8": "6dbfecf8 3736a603 e09a2bee c1d8bb21 5dd4eabb ce723bb3 f21b8ef8 483b75d1 e37701af 565cc70b 11689a4f 4b383b12 cab9dd69 310cd79a 3ab42fa5 9e546a44 b2a7d1e3 fe0bd6b5 34b6b87e a6a0aeb9 c6e36279 6ff17793 7b5ddd49 26aa1f24 e7100ada 8b34d500 e5830cd0 22e4509e 2ece045e",
+    "sections 9": "3504a2d0 a675f02f a14ca2ef 5589f326 0d58fe63 b839fbfb afeddbad fd0fefb4 56aa4e76 f24014d9 7c18daf4 fe98913d",
     "sections 10": "722a7734 6f56b5d4 a718648d a6fa656c e350d4ba c6a7a542 7ef1640e f2c2e065 4a7328a6 a7b0ddba 7d14db26 f28be8a2 473f1f0c 0020f86f d65e3ddf e94bab8e 6bd35ac9 171c5b3a 7d1a7827 3e65a29c 3fc828d2 66d4f347 26290dde",
     "sections 11": "de2bbb39 20fcc168 0d122c5a 48e2a3c0 4643a005 9c465c37 9b1dad92 58d80a44 67747907 68154332 63445759 c573e8ef 6471b7ab ed1aec16",
     "sections 12": "64738f53 aa68e4af 471a5dd9 37ff8e8d 3208b3ce ead1754d b419fe2f 3df007d7 5c551414 86b216a7 7dfc4431 518a7229 f8c56e34 44f54dfb e2c677d2 fe1235c4 e61df974 ed524e74 44c962b7 20b466e4",
-    "sections 13": "1b2babba df7870bc 0a30443c 35a443bb 4939a596 634da06d ed41d3df f4f5d1d5 74272213 a8d8945c 903c3661 1d0db405 1ffdf13d 226a1cc0 c2b5008f acd7015a 8466dd1f 296d9b74 5b4e0d03 48a10da3",
-    "sections 14": "05d313cb 45144120 bdf1ab20 466e88ec 789f37e9 a7000192 81dc53f4 049a8fa5 0c7bbe49 4dc8cec5 c556b550 b8650c01 5c19635b 149026b4 83bc3c46 fed0f4c0 8ccf2f4e 3b125b42 555088b5 638f423a dbadac7c 390f27ee b2d6c0d3 1ff63e79 f2d0ba1f 896226c1 99679c9c ad3f7a1e 9db638c5 7986ce59 7b1de796 c97e2dc6 04607169 408e0344 04eb067c 0b8a554f",
-    "sections 15": "fd6eb3d0 6d4b163c c4d0c9fd c658268a 91d37c29 55ca0012 a6e30edd 7222d46b 6d4b163c ede8662a b53d0f18 91d37c29 c25a10f5 8b3ea1a4 3f95af1a 6d4b163c 0613f228 70885d6b 91d37c29 96396536 6d4b163c cc2d715c 2030c94a 91d37c29 0aef9e39 303c929c a1453d80 1d03498a 6d4b163c 14444490 efa2cd85 91d37c29 c8269b67 32550fc8 a56497c0 432a24f5",
-    "sections 16": "766cbce8 37731781 7a0bcc59 daab4379 aa08de64 46c16366 a1659a8c 7ad13096 158a06e0 851e7e35 842d05e5 62f2e632 10890dd9 bd085280 151e8635 ffa5e0b0 b9338c10 892702c0 5255e998 80c4fdfc b43054e2 9a39b9ac 9faec1a9 bef4de2b 3067e3e2 5a0dacc6 5ba2fad0 055c6465 47ce0576 327cca51 83388197 eb20de9a",
-    "sections 17": "f676455a 7d9e9d05 e66e4f2e 304ffce2 8296cf28 fc63c289 394e98c6 6ae8f3e0 a2a798b2 1be4afbb 48e5e47e b3833b33 b5577d8a 0d4e8438 47151ab9 52da1de7 7f82b8c4 955f5dda",
-    "sections 18": "0e1e957c 1efe7dd5 84ee6933 987a368b 502aa571 6786ec3d 238427ee e68e49f7",
-    "sections 19": "79bfe8d9 cfa49bad c6b45f36 91f36d71 c8fee6e8 df11fa72 f7ca55d9 a5372b0a ed4e9d83 4bc77ac8 b4a1d313 6527f3f9 6ace5395 8dfb45eb e7000007 5c96b038 860c8f3e 1dcb6b2b d9e65ee0 a50318ec ab035d80 e1bbdf73 5eb77e13 2b9e6a63",
-    "sections 20": "0aa61527 2d1f219a 5920f274 305f7e9f e1468a94 f94f9147 e412d4d9 6a99b8cc d449a032 6f2f27d9 960cd78f b84f7d5f 6479b463 a6be8d9b e87febe9"
+    "sections 13": "56b9f280 1b2babba df7870bc 0a30443c 35a443bb f46efb13 4939a596 f47cdd30 9081961c 311ac25c 634da06d ed41d3df f4f5d1d5 74272213 a8d8945c 903c3661 1d0db405 1ffdf13d 226a1cc0 c2b5008f acd7015a 8466dd1f 329d931e 296d9b74 5b4e0d03 48a10da3",
+    "sections 14": "05d313cb 45144120 bdf1ab20 466e88ec 789f37e9 a7000192 81dc53f4 049a8fa5 0c7bbe49 4dc8cec5 c556b550 b8650c01 5c19635b 149026b4 83bc3c46 fed0f4c0 8ccf2f4e 3b125b42 555088b5 638f423a dbadac7c e9581ba1 40894a02 9cdc8a3a a253d455 390f27ee b2d6c0d3 1ff63e79 25546d67 976180cf f2d0ba1f 896226c1 99679c9c ad3f7a1e 9db638c5 7986ce59 7b1de796 c97e2dc6 04607169 408e0344 04eb067c 0b8a554f",
+    "sections 15": "988979a3 fd6eb3d0 6d4b163c c4d0c9fd c658268a 91d37c29 55ca0012 a6e30edd 7222d46b 6d4b163c ede8662a b53d0f18 91d37c29 c25a10f5 8b3ea1a4 3f95af1a f16629b0 6d4b163c 0613f228 70885d6b 91d37c29 4e6330c8 e5e3eca8 ed4fa0e8 7242c5aa 50610968 96396536 6d4b163c cc2d715c 2030c94a 91d37c29 0aef9e39 303c929c a1453d80 1d03498a 6d4b163c 14444490 efa2cd85 91d37c29 c8269b67 32550fc8 a56497c0 432a24f5",
+    "sections 16": "34030bd9 766cbce8 37731781 7a0bcc59 daab4379 aa08de64 46c16366 a1659a8c 7ad13096 158a06e0 851e7e35 842d05e5 62f2e632 10890dd9 bd085280 151e8635 a7e5a891 ffa5e0b0 b9338c10 892702c0 5255e998 80c4fdfc b43054e2 9a39b9ac 9faec1a9 bef4de2b 3067e3e2 5a0dacc6 5ba2fad0 055c6465 0d3cf562 7811cd91 6e36abc2 47ce0576 327cca51 83388197 eb20de9a",
+    "sections 17": "f676455a 7d9e9d05 e66e4f2e 304ffce2 8296cf28 fc63c289 394e98c6 6ae8f3e0 a2a798b2 1be4afbb 48e5e47e b3833b33 b5577d8a 0d4e8438 47151ab9 52da1de7 df5f7ca5 fefc59cf 850c7d0f 7f82b8c4 e1a0759d b43b00b9 961285c8 955f5dda 66f63e78",
+    "sections 18": "bd1f80c1 51c9193d 9f5cd396 fc9fbff6 44609ac6 7aa4fe75 0e1e957c 1efe7dd5 a1fcf021 a71047a5 89b7f677 84ee6933 987a368b 502aa571 226e719c 24abff68 6981369f 6786ec3d 238427ee e68e49f7",
+    "sections 19": "79bfe8d9 cfa49bad c4ddabb8 c6b45f36 91f36d71 c8fee6e8 df11fa72 f7ca55d9 a5372b0a ed4e9d83 4bc77ac8 b4a1d313 6527f3f9 6ace5395 3e14d4d9 8dfb45eb e7000007 5c96b038 860c8f3e 1dcb6b2b d9e65ee0 a50318ec 46921938 ab035d80 e1bbdf73 5eb77e13 b3756507 4238aa50 2b9e6a63",
+    "sections 20": "0aa61527 2d1f219a 5920f274 305f7e9f e1468a94 f94f9147 e412d4d9 6a99b8cc d449a032 6f2f27d9 960cd78f b84f7d5f 6479b463 a6be8d9b e87febe9",
+    "whats_new": "9ae823ff 36c196dd f1bd9a7f 38a9b08c 3c8078d4"
   }
 }
