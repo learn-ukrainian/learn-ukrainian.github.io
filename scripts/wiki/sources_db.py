@@ -107,10 +107,14 @@ class _CompatSourcesPath(PosixPath):
 
 def __getattr__(name: str) -> Path:
     if name == "SOURCES_DB_PATH":
-        from lu_machinery.storage.topology import StoreRefusal, resolve_store, unavailable_store_path
+        from lu_machinery.storage.topology import STORE_FILES, StoreRefusal, resolve_store, unavailable_store_path
 
         resolved = resolve_store("sources", PROJECT_ROOT)
-        target = unavailable_store_path("sources") if isinstance(resolved, StoreRefusal) else resolved.path
+        target = (
+            unavailable_store_path("sources") / STORE_FILES["sources"][0]
+            if isinstance(resolved, StoreRefusal)
+            else resolved.path
+        )
         return _CompatSourcesPath(target)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 TRACK_PRIORS_PATH = PROJECT_ROOT / "scripts" / "wiki" / "track_priors.yaml"
@@ -1937,18 +1941,25 @@ _TRACK_PRIORS = _load_track_priors()
 
 def _read_db_path(*, allow_missing_override: bool = False) -> Path:
     """Resolve the database used by lookups, including sparse worktrees."""
-    override = globals().get("SOURCES_DB_PATH")
-    if override is not None and not isinstance(override, _CompatSourcesPath):
-        return Path(override).resolve()
-
     from lu_machinery.storage.topology import (
         ENV_SOURCES_DB,
+        STORE_FILES,
         ActiveDatabaseNetworkError,
         StoreRefusal,
         is_network_filesystem_path,
         resolve_store,
         unavailable_store_path,
     )
+
+    override = globals().get("SOURCES_DB_PATH")
+    if override is not None and not isinstance(override, _CompatSourcesPath):
+        override_path = Path(override)
+        if not (
+            override_path.name == STORE_FILES["sources"][0]
+            and override_path.parent.name == "data"
+            and override_path.parent.parent == PROJECT_ROOT
+        ):
+            return override_path.resolve()
 
     resolved = resolve_store("sources", PROJECT_ROOT)
     if isinstance(resolved, StoreRefusal):

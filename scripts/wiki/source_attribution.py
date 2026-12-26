@@ -32,11 +32,14 @@ except ModuleNotFoundError as exc:
 
 from lu_machinery.storage.topology import (
     ENV_SOURCES_DB,
+    STORE_FILES,
     StoreRefusal,
     is_network_filesystem_path,
     resolve_store,
     unavailable_store_path,
 )
+
+DEFAULT_DB_PATH: Path | None = None
 
 _CHUNK_SUFFIX_RE = re.compile(r"(_[cs]\d+)$", re.IGNORECASE)
 _TRAILING_DIGITS_RE = re.compile(r"(\d+)$")
@@ -388,6 +391,16 @@ def _maybe_text(value: object) -> str | None:
 
 
 def _effective_db_path() -> Path:
+    if DEFAULT_DB_PATH is not None:
+        candidate = Path(DEFAULT_DB_PATH)
+        if not (
+            candidate.name == STORE_FILES["sources"][0]
+            and candidate.parent.name == "data"
+            and candidate.parent.parent == PROJECT_ROOT
+        ):
+            if is_network_filesystem_path(candidate):
+                raise ValueError(f"sources store must not point at network storage ({candidate})")
+            return candidate
     resolved = resolve_store("sources", PROJECT_ROOT)
     if isinstance(resolved, StoreRefusal):
         if resolved.reason.startswith("locality_"):
