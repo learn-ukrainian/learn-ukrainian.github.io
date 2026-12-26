@@ -1250,7 +1250,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/education-and-work/activities.yaml",
-      "sha256": "89f3ef7cc9bc0c8f7ecd84bba1dd74b6e2fa843c6f2428dd3ed823fefa47f780"
+      "sha256": "f5bd87beadef1019c30910c544549938468af3d5b4cb0fc153aa412af8159884"
     },
     {
       "path": "curriculum/l2-uk-en/a2/education-and-work/module.md",
@@ -4018,7 +4018,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/idioms-nature/activities.yaml",
-      "sha256": "3945f64307d194677205e8c754400a246d66bbe0a12dd0b5eae27683bee92cf6"
+      "sha256": "feeff2a0142224b47267ecc38fa6e37f3bb9b5a37f3349efc10cc2f577ab1ae5"
     },
     {
       "path": "curriculum/l2-uk-en/b2/idioms-nature/module.md",
@@ -13390,7 +13390,7 @@
     },
     {
       "path": "site/src/content/docs/a2/education-and-work.mdx",
-      "sha256": "92712fd49a9871520f6f3d0c7863f76a9f2ced50b5223817d07d8804ea27b01a"
+      "sha256": "e0914c6e0596ce28b49cfe3ca89c2f800e70902fb3438c9be85112e0610ce12c"
     },
     {
       "path": "site/src/content/docs/a2/euphony-advanced.mdx",
@@ -14090,7 +14090,7 @@
     },
     {
       "path": "site/src/content/docs/b2/idioms-nature.mdx",
-      "sha256": "4db0e2ea253a43839f51ea1f20582550cb386fd94a810961e1c93c5df9807a85"
+      "sha256": "4332085ee4cc0613a3a8b922406c2a836e305a252834121683cded137994a393"
     },
     {
       "path": "site/src/content/docs/b2/idioms-somatic.mdx",
