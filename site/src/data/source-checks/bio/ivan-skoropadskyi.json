@@ -1321,6 +1321,165 @@
           "settled": "corrected"
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 183,
+      "of": 1099,
+      "text": "6fd05934",
+      "faults": [
+        {
+          "words": "1098c2de",
+          "kind": "stronger",
+          "said": "«Имели щастіе быть приняты… в службу» — так про це сказано в родинних паперах.",
+          "why": "На с. 80 Гуржій наводить цю цитату без примітки й не зазначає, що вона походить із «родинних паперів» (попередня подібна цитата на с. 79, прим. 18, узята з матеріалів дворянських зборів 1785 р. — клопотання нащадків Василя Скоропадського, ЦДІА України, ф. 1219, оп. 2, спр. 976, арк. 84).",
+          "settled": "corrected"
+        },
+        {
+          "words": "3b705c4c",
+          "kind": "stronger",
+          "said": "Він заступився навіть за козацьких коней.",
+          "why": "Гуржій не пише, що Скоропадський «заступився за козацьких коней»; ідеться про те, що він пояснював царському міністрові обмеження боєздатності козацької кінноти тим, що коні постійно використовуються як тяглова сила й уповільнюють дії полків.",
+          "settled": "corrected"
+        },
+        {
+          "words": "9f8bf6ce",
+          "kind": "stronger",
+          "said": "Запорожці не визнали виборів, на які їх не покликали.",
+          "why": "Гуржій пише, що грамоту із запрошенням на вибори підготували 30 жовтня і чи отримали її запорожці — «не встановлено»; те, що їх не запросили, — це їхній пізніший докір і припущення історика («вважаємо», «Можливо»), а не беззастережний факт.",
+          "settled": "corrected"
+        },
+        {
+          "words": "2b825dba",
+          "kind": "reference",
+          "said": "Гуржій 1998 ⟨https://history.org.ua/JournALL/journal/1998/6/8.pdf#page=3⟩, с. 79–80 і ЕІУ, «Згін населення з Правобережної України» ⟨https://history.org.ua/?…",
+          "why": "У лапках скорочено назву статті ЕІУ: повна назва — «Згін населення з Правобережної України в Лівобережну 1711–1712», а не «Згін населення з Правобережної України».",
+          "settled": "corrected"
+        },
+        {
+          "words": "aaf9a028",
+          "kind": "reference",
+          "said": "ЕІУ, «Гамаліївський монастир» ⟨https://history.org.ua/?termin=Gamaliivskij_pust_harl_monastyr⟩ і Гуржій 1999, № 2 ⟨https://history.org.ua/JournALL/journal/19…",
+          "why": "Цитата з Гуржія точна, але в лапках скорочено назву статті ЕІУ: справжня назва — «Гамаліївський Пустинно-Харлампіївський монастир», а не «Гамаліївський монастир».",
+          "settled": "corrected"
+        },
+        {
+          "words": "cdb90cd1",
+          "kind": "stronger",
+          "said": "Імені матері документи не називають.",
+          "why": "Ні Гуржій (с. 78–80), ні стаття ЕІУ «Скоропадські» не твердять, що «імені матері документи не називають»; Гуржій просто не подає її імені, а ЕІУ її взагалі не згадує.",
+          "settled": "corrected"
+        },
+        {
+          "words": "22962df4",
+          "kind": "stronger",
+          "said": "Є здогад про князівський рід Чарторийських, але Гуржій не знайшов йому підтвердження.",
+          "why": "Гуржій не каже загалом, що «не знайшов йому підтвердження»: він називає це «за деякими даними» й навіть «цим фактом», лише зауважуючи, що згадки про це немає в працях В. Антоновича і Н. Яковенко.",
+          "settled": "corrected"
+        },
+        {
+          "words": "342043bd",
+          "kind": "reference",
+          "said": "Козацький літопис першої половини XVIII століття ⟨http://litopys.org.ua/samovyd/sam10.htm⟩, надрукований разом із «Літописом Самовидця», Київ, 1878, с. 299–309.",
+          "why": "У київському виданні 1878 року цей літопис («Краткое описание Малороссии» / «Короткий опис Малоросії») займає с. 211–319, а не с. 299–309 (це лише частина тексту за 1705–1723 роки), і його власної назви не подано.",
+          "settled": "corrected"
+        },
+        {
+          "words": "bdb0dfdb",
+          "kind": "reference",
+          "said": "Енциклопедія пише про чоловічий монастир, який відкрили 1708 року (ЕІУ, «Гамаліївський монастир» ⟨https://history.org.ua/?termin=Gamaliivskij_pust_harl_monas…",
+          "why": "Зміст передано правильно, але в лапках скорочено назву статті ЕІУ: справжня назва — «Гамаліївський Пустинно-Харлампіївський монастир», а не «Гамаліївський монастир».",
+          "settled": "corrected"
+        },
+        {
+          "words": "28f9ef55",
+          "kind": "reference",
+          "said": "Олександр Гуржій, «Гетьман Іван Скоропадський.",
+          "why": "У лапках скорочено заголовок третьої частини статті: у джерелі він має назву «Гетьман Іван Скоропадський. 3. Родинні справи. Гетьманські спадкоємці» (пропущено «3.» і «Гетьманські спадкоємці»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "1bbcbbc9",
+          "kind": "reference",
+          "said": "Родинні справи» ⟨https://history.org.ua/JournALL/journal/1999/2/13.pdf⟩.",
+          "why": "У лапках скорочено заголовок третьої частини статті: у джерелі він має назву «Гетьман Іван Скоропадський. 3. Родинні справи. Гетьманські спадкоємці» (пропущено «3.» і «Гетьманські спадкоємці»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "b44ffebb",
+          "kind": "stronger",
+          "said": "Олександр Оглоблин1960 «Ледве чи він був повністю втаємничений» Щось знав, але не все.",
+          "why": "Оглоблин лише висловлює сумнів («ледве чи він був повністю втаємничений»), а не стверджує позитивно, що Скоропадський напевно «щось знав, але не все».",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 404,
+      "of": 1142,
+      "text": "7b9f13a2",
+      "faults": [
+        {
+          "words": "5a6d4043",
+          "kind": "reference",
+          "said": "Гуржій 1998 ⟨https://history.org.ua/JournALL/journal/1998/6/8.pdf#page=10⟩, с. 86–87.",
+          "why": "Увесь епізод про делегацію 24 лютого 1708 р. і вирок донощикам міститься виключно на с. 86 (PDF #page=10); на с. 87 (PDF #page=11) ідеться вже про справу Кочубея й Іскри, а не про цей епізод.",
+          "settled": "kept: У примітці 25 про лютневе посольство виправлено посилання на с. 86. Той самий діапазон лишився в примітці 24 про Кочубея й Іскру. Гуржій починає розповідь про їхній конфлікт із Мазепою внизу с. 86, а на с. 87 застерігає від упереджених свідчень."
+        },
+        {
+          "words": "43f1976b",
+          "kind": "reference",
+          "said": "Гуржій 1999, № 1 ⟨https://history.org.ua/JournALL/journal/1999/1/9.pdf#page=2⟩, с. 98–99, Гуржій 1999, № 1 ⟨https://history.org.ua/JournALL/journal/1999/1/9.…",
+          "why": "У посиланні на «с. 98–99» указано фрагмент #page=2 (що відкриває с. 99), тоді як початок процитованого діапазону (с. 98) — це PDF #page=1.",
+          "settled": "corrected"
+        },
+        {
+          "words": "450ab36c",
+          "kind": "reference",
+          "said": "Про Гродно — Гуржій 1998 ⟨https://history.org.ua/JournALL/journal/1998/6/8.pdf#page=10⟩, с. 86.",
+          "why": "Про поїздку до Гродна йдеться на с. 85 (PDF #page=9), а не на с. 86 (PDF #page=10), де слово «Гродно» взагалі не трапляється (там лише закінчення цитати з листа Мазепи).",
+          "settled": "corrected"
+        },
+        {
+          "words": "75853c94",
+          "kind": "stronger",
+          "said": "Енциклопедія наводить різні підрахунки — від ста до двохсот тисяч.",
+          "why": "Стаття ЕІУ подає лише один оцінний діапазон («від 100 до 200 тис. осіб») і не говорить про «різні підрахунки».",
+          "settled": "corrected"
+        },
+        {
+          "words": "230d9938",
+          "kind": "stronger",
+          "said": "Обидва місця на Сумщині.",
+          "why": "Названі джерела прямо вказують Сумську область лише для Глухова; у статті ЕІУ про Гамаліївський монастир не сказано, що Гамаліївка належить до Сумщини (подано лише відстань 45 км від Глухова й річку Шостка).",
+          "settled": "corrected"
+        },
+        {
+          "words": "31fba4f5",
+          "kind": "stronger",
+          "said": "Гамаліївка коло Шостки.",
+          "why": "Указана в примітці стаття ЕІУ називає річку Шостку («на березі р. Шостка») і відстань від Глухова, але не вказує розташування біля міста Шостки.",
+          "settled": "corrected"
+        },
+        {
+          "words": "0a786d4e",
+          "kind": "stronger",
+          "said": "Зберігся собор Різдва Богородиці.",
+          "why": "Указана стаття ЕІУ не повідомляє, що собор Різдва Богородиці зберігся дотепер, а світлина собору на Вікісховищі датована 2018 роком і не підтверджує його збереженість у 2026 році.",
+          "settled": "corrected"
+        }
+      ]
     }
   ],
   "sentences": {
@@ -1329,30 +1488,32 @@
     "role": "fc3790aa",
     "period": "8f5e9dcb",
     "opening": "7ddb981d 38cb89a2 ce57b364 9b776067 142fbe05",
-    "chapters 1": "9216705c 97995882 b82761d1 c2740faf 190663b4 08653eec 76758e51 8d50720b c9216289 415ea714",
-    "chapters 2": "a4e10ba1 4662dd16 2da92d22 40a66dde 05bc053d 68dc141b d6b0beef b15c1156 4cd1c035 8dced7e3 797b151f 86417732 a53dbf57 f8c0079a 66452f49 caf9cdc5 2d8d6263 d3a04c40 e5f39fe1 1e39b365 f3dd88a9 37a27795 8b39078c 3fae9877 a20fc52f b79a4ca2 7840b634 79fe0c60 6295316a dedce444 55c4d1c5 26d16031 0e08fde9 1a9de383 b397bdc6 4eec2c30 b3be20fa b6ceb561 6799581b d7563a2f e8214f96 b01d0034 c1ad285d 179ad1d7 e3bdea95 18613238 7e3f0bcc 12a503be f00663d3 9bbcab92 32c3fd55 a7bda06c 24a0fa0a da51a7a0 e660898c 6a87ae7f",
-    "chapters 3": "d7283dd4 611b4b6b c8022931 616d82e1 e706043c fda4756c 2b61222a 70c3f557 43017d32 2ce298e8 459a03d9 58ef9208 52e55fd6 da17237f cc58467b 89b078ff ec8be0d8 afd4158d afc365df f415aa03 24ad6b8f 9b4a45ce 483cb951 cd626423 498d9280 92c21e86 0ebe5a1d 1a2fa140 20ed30c2 9e35aded ee4e2707 75d5ce2b 5dc8af3c 2546de87 42584549 5ece1e0a a4260d5d",
-    "chapters 4": "ef4d869f c5858ac8 f3f0fce0 0be37299 8cce39a8 41822226 5873a41f 781f4a73 85522866 e4abea6c 252df157 59b43db5 db40e28b 64b1621b cc18236a 903ece8a 6a2a2678 0c0d8df5 7f836862 551d2842 5db28545 99d5e8e6 001c61ad 35490f2e 6b12e6a6 924b0936 8051d98c 2c6a4803 3f6ebcdd ef2db6ee fd071455 d1b077af",
-    "chapters 5": "c44ee264 d86c4d30 4e6fa029 fa2fe12c 6970d9bd f6f87b31 4526c3f1 bb289031 40dfc28e a240aff7 bf8c853b 9bf23f47 8991cc13 758e2121 a17c1b51 ca1f3066 bb09870e 9409d840 0fc82491 b2a0b932 ec37cdef a27ae57e 8e71ddab e5a18c89 5859054c 9b98b7dc da02428c 67b32ff4 6013e499 0ed376b0 c8b6eebe c26ddb25 98853681 cf3def88 8c03b94a 5c684df3 acc77ffd b956692d b39fc652 776a9f7a 306be8ab",
-    "chapters 6": "c7e4ddc5 f53af081 3396d242 aabb83fb bcf78f96 73ba443a 5ec1cf1e 25b86aca 77652bb7 cbe8c293 3856bc66 17fd2a8c 01297626 bd23e475 834bb3bb f9efa3f2 159bfa72 84de0be5 6cbbb594 a0fd46c5 d325e2ff 584060b9 74dd9679 46335da8 c5761949 5792be91 da182198 c9e2febf 61234389 487de2ee 4f8ca992 61a5c88c 2543d5a5 63af03e9 ff244fab 077cf982 c1e186d5 debbf4cd cc7b6448 2efca7af d853ed94 73025b64 203e9b8e 3fbeac35",
-    "chapters 7": "1b257e9b 4184dc76 212a5aff 75d144a3 d8669f4c 0ffa13ff ed5831b1 18713f3d 588c3f78 0dcc58a4 fa4fefb9 7ac9bf39 3e612f97 9a27ae2a 0b23b514 fa35a462 51b3f066 09d38b8d 0970cce4 de2d1f78 737de681 9a204880 6f9da99a c9f9ea9d 77db2268 23e16611 c83d3859 ddc9d199 c547df97 b0d756f4 08a2ac4d 71cbb714 d0f1afee 4400931f 921cbfe9 e10a0e35 f35998c2 0c90c4da b0b7676f 46a66bef 0022e271 05bdc695",
-    "chapters 8": "e6296652 624334a4 cb252463 a29b8fdb 28ef1574 f85f8252 9d8c4cc6 42a5e82c ca53f6e4 96d11ff6 74644ef5 7ed5a20b 55b61e31 bba7032e b9e4c182 3f4514c3 dc27f6fa c165be32 ed4ea49a 7da35b32 f502e0ab c7018f7e 53a3b9c0 9ea645ff fd54043b 220df15e 3e9a85c5 b70e6077 45460d02 2893b568 68fedfe8 caf59521 941ca809 a10565ef 19c67bd0",
-    "chapters 9": "13e30861 c777fe01 4036e40e 63966fa6 832c0a7b b794aad8 f24ab5b5 783d85db b3d6a8ed 22e74740 4c060a47 b84aa70e 6a7b4f6f 3eea91ef 3830c89a a9636794 44894bb7",
-    "chapters 10": "0aeff75f 790f1f9d 59dfb85c 39b7353c 81f9c83a d2cf0101 840cd77c 3d5ae02a 2b8acc79 531e6bcc a4b9822a f84638d0 986b58b4 a0bb239e 7ec83354 bde16196 62f04b3f 675d8ed9 e3e1ff6f 8bfc62c5 e97fd803 d3963546 127e7d73 ff9bf7ae 3f927a93 27f3921b cd2f22b8 203257ea 3469b00d 0139923f 8f8de44f d4661a53 43b032ab 5fb91471 4938f50e 963d202a be635559 fee34f41 aa63f586 d6e046e9",
+    "chapters 1": "9216705c 97995882 b82761d1 c2740faf 190663b4 08653eec 3aa3de6b 76758e51 8d50720b 6968a26c 1019e635 e34b0e1a e12ed254 83a3bb60 c9216289 63622f14 9601600d 415ea714 66eeca3b 013483e9 ad87aa2e 8bcec9ae ae157505",
+    "chapters 2": "a4e10ba1 4662dd16 2da92d22 a832d54c c6bf28c5 f7bf3e14 8cdfc707 40a66dde 05bc053d 68dc141b 954c4e81 aae3c3be d6b0beef b15c1156 4cd1c035 8dced7e3 797b151f 86417732 a53dbf57 f8c0079a 66452f49 caf9cdc5 d3a04c40 e5f39fe1 1e39b365 f3dd88a9 37a27795 8b39078c 3fae9877 a20fc52f b79a4ca2 7840b634 79fe0c60 6295316a dedce444 55c4d1c5 26d16031 0e08fde9 1a9de383 b397bdc6 4eec2c30 b3be20fa b6ceb561 6799581b d7563a2f e8214f96 b01d0034 c1ad285d 179ad1d7 e3bdea95 18613238 7e3f0bcc 12a503be f00663d3 9bbcab92 32c3fd55 a7bda06c 24a0fa0a da51a7a0 e660898c 6a87ae7f",
+    "chapters 3": "d7283dd4 611b4b6b c8022931 616d82e1 e706043c fda4756c 2b61222a 70c3f557 43017d32 2ce298e8 459a03d9 58ef9208 52e55fd6 da17237f cc58467b 89b078ff 24ad6b8f c624f540 466dea4f 1ebf84d2 10f0e0be f9ec9e98 f596bcbe 9b4a45ce 483cb951 cd626423 498d9280 92c21e86 0ebe5a1d 1a2fa140 20ed30c2 9e35aded ee4e2707 cf7bd18a 0f682a60 83b104b8 66ad8f19 9376e248 24ed1344 75d5ce2b 5dc8af3c 2546de87 42584549 5ece1e0a a4260d5d 77fe66e9 ae0c2833 743ca743 85f5cb8f",
+    "chapters 4": "ef4d869f eb11fd7f c5858ac8 f3f0fce0 0be37299 8cce39a8 c70f45f4 41822226 5873a41f 781f4a73 ecafa1ee 1bf5467c ac968ab1 9d42bcd4 85522866 e4abea6c 252df157 59b43db5 db40e28b 64b1621b cc18236a 903ece8a 6a2a2678 0c0d8df5 7f836862 551d2842 5db28545 99d5e8e6 001c61ad 35490f2e 6b12e6a6 924b0936 e55f3afa 6d5f234a 0d820e0d a87e4941 d9d9f3f6 8051d98c 2c6a4803 3f6ebcdd 50bb529d 80bf3dd6 513cf4d8 567ed043 ef2db6ee d604213e 5a13f63b fd071455 d1b077af 04edaee0 f4867d59 6ebde943",
+    "chapters 5": "c44ee264 d86c4d30 656dd9bf 76775c75 00f933fc 497e65a1 a8eb270d 98c19a5b 58632e5d 4e6fa029 fa2fe12c 6970d9bd 2b4d1c03 3ce75082 f6f87b31 4526c3f1 bb289031 9a425791 94050b20 2a4e0634 fd17742a 555ab9aa 40dfc28e a240aff7 9a133b24 58df73fd 0e10f819 02a914d9 b5f18481 bf8c853b 9bf23f47 8991cc13 758e2121 a17c1b51 ca1f3066 bb09870e 9409d840 8613bf55 9a48c157 0fc82491 b2a0b932 ec37cdef a27ae57e 8e71ddab e5a18c89 5859054c 9b98b7dc da02428c 67b32ff4 6013e499 0ed376b0 c8b6eebe c26ddb25 98853681 0bfe8a9f cf3def88 b956692d b39fc652 776a9f7a 306be8ab 805c0fe8",
+    "chapters 6": "c7e4ddc5 7f07d2f1 f53af081 3396d242 aabb83fb bcf78f96 73ba443a 5ec1cf1e 25b86aca 77652bb7 cbe8c293 3856bc66 17fd2a8c 01297626 bd23e475 834bb3bb 84f8ea0d 6b23dd80 3e11fc93 f9efa3f2 159bfa72 06ef8265 c2f7771b 84de0be5 6cbbb594 a0fd46c5 d325e2ff 584060b9 74dd9679 46335da8 c5761949 5792be91 da182198 c9e2febf 61234389 487de2ee bab958fc ebc1a787 63994f97 6612674e 4f8ca992 a1deb092 0354b1b7 110d09fd bcfce672 45dbfe75 4306bd55 6d26b538 61a5c88c 1bee29ea 78b3a9f6 2543d5a5 f8df8d25 9bebc78c 63af03e9 ff244fab 077cf982 c1e186d5 debbf4cd cc7b6448 2efca7af d853ed94 73025b64 7dafc35e 6e93f8a5 203e9b8e 3fbeac35 65131324 aa354a57",
+    "chapters 7": "1b257e9b 2fe7f81e 4184dc76 212a5aff 75d144a3 d8669f4c 0ffa13ff ed5831b1 18713f3d 588c3f78 0dcc58a4 fa4fefb9 7ac9bf39 b06027c9 46788b66 cb15c761 0523077d 2d178cd1 3e612f97 9a27ae2a 0b23b514 fa35a462 0970cce4 462eba3b d3a57dfd 12ac9bd9 29f1a799 de2d1f78 cd71bcd0 737de681 9a204880 c9f9ea9d 77db2268 23e16611 c83d3859 ddc9d199 89418c67 c547df97 b0d756f4 08a2ac4d 71cbb714 d0f1afee 4400931f 921cbfe9 e10a0e35 f35998c2 0c90c4da b0b7676f 28254f3f 8583a835 46a66bef c713b286 0022e271 05bdc695 a065cc19 e8694d92 bd2ac36b b6ef61db",
+    "chapters 8": "e6296652 9059ed9d 624334a4 cb252463 a29b8fdb 28ef1574 3b43e000 f39f3d88 f85f8252 9d8c4cc6 ffef9f4b 31b0f4ad e3741c6f 992041ad 07697370 42a5e82c ca53f6e4 96d11ff6 74644ef5 7ed5a20b 55b61e31 bba7032e b9e4c182 3f4514c3 dc27f6fa c165be32 ed4ea49a 7da35b32 f502e0ab c7018f7e 97a21005 f3454962 04b05ed2 fffb6d44 f9a743c0 53a3b9c0 9ea645ff fd54043b 220df15e 3e9a85c5 b70e6077 45460d02 2893b568 68fedfe8 caf59521 941ca809 a10565ef a49b43d5 a2435f9c 19c67bd0 2fb0b728 e484922d 9fd2515c",
+    "chapters 9": "13e30861 4ba6db79 adca49b1 2a46e742 f418fdb4 913d4f90 97676e23 d3e8f24d 518f0052 4d1f129a c777fe01 8e0f3593 d11a8ba1 4036e40e 63966fa6 832c0a7b 424abd6a 82b64c27 b794aad8 f24ab5b5 783d85db b3d6a8ed 22e74740 f3f2e997 e3f574df 05364a00 b84aa70e 6a7b4f6f 3eea91ef 3830c89a a9636794 44894bb7",
+    "chapters 10": "0aeff75f 92b2b6e7 5c497f50 790f1f9d eac7a367 c1bad964 2f8f1c69 59dfb85c 5cebe1b9 9bed9df5 1af8c301 2c02a976 e6821a3b e1e73e5c 39b7353c 81f9c83a d2cf0101 840cd77c 3d5ae02a 2b8acc79 531e6bcc a4b9822a f84638d0 986b58b4 a0bb239e 7ec83354 bde16196 62f04b3f 675d8ed9 92306018 c892e0ae c5f59be8 8fbca472 f1b03e23 e3e1ff6f e90cf5e1 e6e24a9a 99a11575 ed53bab9 65dd77c9 d853f1d3 e0c65794 4055880c 25f4419c 8bfc62c5 e97fd803 d3963546 127e7d73 0bda9d26 77ae54d6 ff9bf7ae 3f927a93 27f3921b cd2f22b8 203257ea 3469b00d 0139923f 8a150ea7 ebb77b47 8f8de44f 4b82781b 51178bc9 02c6679b d4661a53 43b032ab 5fb91471 f9b71745 d19eb2ce 4938f50e 963d202a be635559 fee34f41 aa63f586 d6e046e9",
     "maps": "2b7dede8 7d3401a6 dec00570",
-    "stops": "94080876 8f45fcf7 8ca92711 60730eb2 e65c7f6d a8ae5b42 64718f14 92ffa9e2 103f8b41 5f98b275 734c428f 2ddfc1f2 682c9761 ccba47af bc7a7e93",
-    "glossary": "8b98cacf ed9b789a 6f31d142 e7a9604d 5053a07d 6bfe7eb7 330a17a9 18770abd 5425a1a8 264d737a 6e052bf4 26f39e8e 4c5ed27d 0281b78c 4d405a2d 32ea7d94 38c05876 86af9129 55928ba3 84305698 f8948b12 8d3b147d 63cb7442 8a0426f6 6112578c b2884038 c928e7ee aecfe2a7 2fd0a7ba 88f0fe26 4641c820 3a1bb70e a5597e4b 321ee9b3 d90f5a02 83f5bb52 6b217491 ae32008d a60ba213 44651b32",
-    "years": "cf0a7750 06463478 c2e9c666 c6945b6a 88d31423 a749dca8 c2fb40a5 6e46db71 7ae191d6 a082dea7 a149f89e 1936ddfb 612b6c77 d69ab6f2 0e956d45 454393a9 399d186d 52948f41 4f644afa 16a2c751 f7c53157 0fe5deb4 063d4d6c 98cc0a34 090bf29f 17482ab1 fc22475d 917cd476 ed62ed69 37a19e2d cd892bef 74f1e8d5 caeedbef",
-    "family": "965810ca f21f7486 0eeed747 eec65891 494a9f1d 07bf96d9 7d0d2793 7fb4652d 9fc53596 89c204fc 307c4557 3e1e74e4 33f20213 a804056d ca6bd81e ebd8394e 70b1f25c c8607d0a c15364a6 7b177229 79a9aa4e",
-    "afterword": "812636ae a1800878 2b00db06 6e7f2c4b 50866825 b8a6b71a 7ce528b4 4b258383 a5fc66b4 895389b1",
-    "world": "f81b362d 9685fa09 2054a52e 87853fe7 b50d7907 b3467620 79a1215a f1d10e83 80cb3d7e",
-    "witness": "b10cfca1 9dd74a3a e87b758d 8fe65757 48c22581 29345c5e",
-    "unknown": "395588b7 7295b055 508d1e64 fbfafbb4 605322bc",
-    "sourceIntro": "25e1b8fa 7a7a4300 50e4be70 fee67758 2ff32217 e0b12935",
-    "sources": "7e95fcd9 b4dd9844 89f0502e c3ebc5e0 54e9e15e 67c06f10 bfd04050 bb1627f4 a5df5d64 5b6683e8 437fea3d 48d90560 9e04f722 02081dbe b8f03477 3ad8e936 00c3e801 702cf1cd d561b905 8efbb7c8 aa38127e ef3751d9 fef3ac1f b39a5a5b 093a232b 33a9f7ba fbc928f5 578c5c81 01c2ce09 dadf7bbf c0476439 f7e91076 8929350c 924d7218 115d6f23 754f69a2 41a2a580 54734c0f 425b105b b8bfbe99 48efe3d9 43f7a8c8 56fdfff2 736e98fc 284a8c40 75e2555f eda89887 989fa009 b5749322 31281c35 921a39ef b845f059 f0c5cdbb 3650cde9 15d74ff3 c1099b99 5d581f4e 420c6f8b 63fc5e82 245894b0 3ffd1696 2b76e9f1 2604953c c782648a 84d7370a de7a4ed8 0ea526b6 b1ec95a3 9178b046 475e8e46 f5886e40 590bc81e 0ef0a150 8a70b934 0e54bb76 feff0068 87cad78a b1cabd14 c9063863 9b0b9caf 05ec8c5d 73daee7f 64b4665a 6e7225ba b6624ead e75e8b5e ec67286a da9973c5 808caaa1 e72003dc 08c27bb6 bc99ce33 603db17c 48e718df d78b31a8 11225d14 f3a0bc1c acdbcf00 73a4b795 fe82e82f 604f84a1 06337c6d b7115490 1198a656 4a8ec798 e5cf22c2 19a87bab 6f45f913 d3579696 e5e16fcc dfe7506e 57c0d4d7 7a4e69f3 37cfbef8 324fbbdd 360076b4 5e5edf52 ed3a14a5 32297226 fd62a1eb 01ccd33d c95052ec 55ee0f9b 1c10efd0 bc4d9a5f 4eee2eef f9a40ced 6ce84a99 0e7181f8 725bc266 1190c7ef dcb0d95c f53cfe2f bf6b1b78 2e028292",
-    "pictures": "51236d2d cba29e77 74036732 d8e553a1 00503ce7 aa6389fd e26433bc a868adec aa25ca0b 91c4689a 74f3fb8b 71fe4201 a9f67de3 8371d6b3 9484528e cf452b0a fb00428b 8d27f86a 3441648c 95c1bfc2 f314ca41 ca1451ab d567fb2f 7659ee43 afff4747 5baed79b 58c2fc71 b1fd3a2b 3398ed4a d6458568 2570ac3a 1056dea2 298b6acb",
-    "visit": "00928414 31b04ecd 0acbe465 54d28848 a773ecbf",
-    "reading": "379ce804 d04610f7 82bc1218 2495839d 785b6109 0b021d1c d0424132 deb72ac6 7ef5e243 3082bf3f 218ec594",
-    "exercises": "fb2b52de 77c58cba 07d0cd4c 2aa75da3 1c8d841f 87e1f53f 0725344c c3195146 26e79207 d2cd3aca 0906110e 2b2ce025 cd6aa944 210e706c c0dea3ac b318926b 43000bd2 be494e30 be58c3dd 841f318c d84c6e01 f1b55abe 983150ba 71bc6c66 14b68218 ab8bf3ca a71b7e71 7ad158e9 dc5705da af48d1a3 46e846d9 1a8e16fb 06dbf4ac 94d14b58 4f516935 c28c2276 02bcee48"
+    "stops": "94080876 0622a348 8f45fcf7 60730eb2 e65c7f6d 1afb67c5 27f5bc2d a8ae5b42 21f149dd 64718f14 92ffa9e2 15dd49dd c41048db 103f8b41 765abb73 5f98b275 734c428f 2ddfc1f2 91fb11ef 682c9761 c1ee1dad 76e00680 ccba47af bc7a7e93",
+    "glossary": "8b98cacf ed9b789a 4789b035 6f31d142 e7a9604d 5053a07d 7c62ca48 6bfe7eb7 330a17a9 8a6fbcd2 35832944 18770abd 5425a1a8 264d737a 6e052bf4 26f39e8e fe2e3514 4c5ed27d 0281b78c 4d405a2d cad1ca5c a3b928f6 32ea7d94 ee741491 38c05876 86af9129 55928ba3 84305698 a0ee5f97 f8948b12 8d3b147d 63cb7442 8a0426f6 6112578c b2884038 41e6367b c928e7ee aecfe2a7 2fd0a7ba 88f0fe26 4641c820 3a1bb70e a5597e4b 321ee9b3 d90f5a02 a0eefed9 83f5bb52 6b217491 ae32008d a60ba213 44651b32",
+    "years": "cf0a7750 06463478 c2e9c666 c6945b6a 88d31423 a749dca8 c2fb40a5 6e46db71 7ae191d6 4adcb81b 50c9b44b a082dea7 a149f89e 71deb949 725c6651 1936ddfb 612b6c77 d69ab6f2 0e956d45 454393a9 399d186d 52948f41 4f644afa 16a2c751 f7c53157 0fe5deb4 063d4d6c aa1b7c4f 9d4ab1a8 98cc0a34 090bf29f 17482ab1 fc22475d 917cd476 ed62ed69 37a19e2d cd892bef 74f1e8d5 caeedbef",
+    "family": "965810ca f21f7486 d54dd211 0eeed747 eec65891 494a9f1d 07bf96d9 7d0d2793 a4117af6 7fb4652d 9fc53596 89c204fc 307c4557 3e1e74e4 33f20213 a804056d ca6bd81e ebd8394e 70b1f25c c8607d0a c15364a6 7b177229 79a9aa4e",
+    "afterword": "b6e8fdf6 ee6163e9 bf4681fc 014ae883 5f6098a7 812636ae a1800878 2b00db06 6e7f2c4b 50866825 b8a6b71a 7ce528b4 4b258383 40f77c26 f4c9058c bd35e2a0 e779c8bc 1530af8d ee65c8e5 fc93d5b6 a5fc66b4 895389b1",
+    "world": "f81b362d 9685fa09 2054a52e 87853fe7 b50d7907 b3467620 79a1215a b59b43e6 12534422 f1d10e83 80cb3d7e",
+    "witness": "338dab72 5ab35526 99443f77 b10cfca1 9dd74a3a e87b758d 8fe65757 48c22581 29345c5e",
+    "unknown": "395588b7 77ea1efd 473ffb97 5dc8d6cf 3d1b4df3 7295b055 508d1e64 fbfafbb4 605322bc 9f2a5cf9 3d9f759a 5bd91f21 e2b9ca74 26663232 2b95f627 d2bcd9f6 7ee1de32 ee0bd336",
+    "sourceIntro": "25e1b8fa 7a7a4300 50e4be70 fee67758 2ff32217 e0b12935 c9d0fd43 267a564e",
+    "sources": "08917caa 7e95fcd9 b4dd9844 89f0502e c3ebc5e0 54e9e15e dd23326b 2b0cbf59 67c06f10 bfd04050 bb1627f4 9e3cda5e b10f02fd bda96dfa 11472bdd 836f722d a5df5d64 efea7dca c81ba306 5b6683e8 437fea3d 48d90560 9e04f722 02081dbe b8f03477 3ad8e936 00c3e801 702cf1cd d561b905 8efbb7c8 aa38127e ef3751d9 fef3ac1f b39a5a5b 093a232b 33a9f7ba fbc928f5 578c5c81 01c2ce09 dadf7bbf c0476439 f7e91076 8929350c 924d7218 115d6f23 754f69a2 41a2a580 54734c0f 425b105b b8bfbe99 48efe3d9 8e9baa85 add6aaf0 18ab9d10 b2674395 43f7a8c8 cb7df90b a074bc25 56fdfff2 736e98fc 284a8c40 75e2555f eda89887 989fa009 b5749322 921a39ef b845f059 f0c5cdbb 3650cde9 15d74ff3 c1099b99 5d581f4e 420c6f8b 63fc5e82 245894b0 3ffd1696 2b76e9f1 2604953c c782648a 84d7370a de7a4ed8 0ea526b6 b1ec95a3 9178b046 475e8e46 f5886e40 590bc81e 0ef0a150 8a70b934 0e54bb76 feff0068 87cad78a 9b0b9caf 05ec8c5d 73daee7f 64b4665a 6e7225ba b6624ead e75e8b5e ec67286a da9973c5 808caaa1 e72003dc a8d7965e 08c27bb6 bc99ce33 603db17c 48e718df b18710ce 7d09c846 e42aecce d78b31a8 11225d14 56048700 3d10fa74 30e532e0 f3a0bc1c acdbcf00 f53781f4 73a4b795 fe82e82f 604f84a1 32710202 52ba88e7 128be7b2 518d251a 06337c6d 477f75c2 026b72b0 b7115490 1198a656 4a8ec798 7cb2bf30 9d713b52 4fb214ca 5b44cf77 b9e81744 1aee2e5b 8499322c e5cf22c2 19a87bab 6f45f913 88ad8df3 d3579696 e5e16fcc dfe7506e 57c0d4d7 7a4e69f3 37cfbef8 9db7c739 62b202f0 2e23ca58 3c167b62 8123099b 324fbbdd 360076b4 5e5edf52 ed3a14a5 32297226 fd62a1eb 01ccd33d c95052ec 55ee0f9b 1c10efd0 bc4d9a5f d06afd8a 4eee2eef f9a40ced 6ce84a99 0e7181f8 725bc266 1190c7ef dcb0d95c 72551d77 646fbd5a f53cfe2f b0652c18 bf6b1b78 93418f47 590f5eb8 7e9a4d1a 7dddfc5d 50e484ce ac23a5d0 75a751e4 2e028292 d7513454 3ca071a6 a041f370 e34e1e26",
+    "pictures": "5f9b51b1 51236d2d cba29e77 74036732 d8e553a1 00503ce7 aa6389fd e26433bc a868adec aa25ca0b 91c4689a 74f3fb8b 9a9f6197 71fe4201 d672e905 a9f67de3 8371d6b3 9484528e cf452b0a fb00428b 7af64c1d 8d27f86a 3441648c 09ee0927 95c1bfc2 f314ca41 ca1451ab d567fb2f 7659ee43 afff4747 5baed79b 58c2fc71 b1fd3a2b 3398ed4a d6458568 2570ac3a 1056dea2 298b6acb",
+    "visit": "00928414 31b04ecd 0acbe465 54d28848 a773ecbf 1021a410 d24466a5",
+    "reading": "379ce804 d04610f7 82bc1218 2495839d 785b6109 0b021d1c d0424132 deb72ac6 7ef5e243 3082bf3f 218ec594 d1dc6df7 076766f9 188083a1 bbddc542 4c4e4503",
+    "sentence": "b8e57cdf",
+    "attribution": "52cf4d91 0498bec5 665e636a f90d345c",
+    "exercises": "fb2b52de 77c58cba 07d0cd4c 2aa75da3 1c8d841f 87e1f53f 0725344c c3195146 26e79207 d2cd3aca ad0b7694 bea7822b f11d58cb 5cfa0afc 0906110e 2b2ce025 cd6aa944 210e706c c0dea3ac b318926b 43000bd2 0c88f939 c8fee539 9a5f8cd4 db64c2d3 be494e30 be58c3dd 841f318c e411d59f 08b0c29d d1fc8cf4 d84c6e01 f1b55abe 983150ba e5cdfe7a eac059f7 eb1f1d83 b9e0798a 4b8233f9 02de99ec c7afd6f6 20af0e97 71bc6c66 14b68218 42a1918a 5ef83683 6a839fb3 673fde97 67b1b1c5 ab8bf3ca a71b7e71 7ad158e9 dc5705da fff0361a 38528313 0165292a af48d1a3 46e846d9 1a8e16fb 06dbf4ac 94d14b58 4f516935 c28c2276 02bcee48"
   }
 }
