@@ -29,6 +29,7 @@ if __package__ in (None, ""):  # run as a file: put the repository root on sys.p
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
+from lu_machinery.storage.topology import StoreRefusal, resolve_store
 
 from scripts.audit.source_inventory_intake import (
     SourceInventoryRecord,
@@ -64,7 +65,13 @@ _STRESS_RE = re.compile("[\u0300\u0301]")
 
 @lru_cache(maxsize=1)
 def load_english_translation_dict(sources_db_path: Path | None = None) -> dict[str, str]:
-    target_db = sources_db_path or PROJECT_ROOT / "data" / "sources.db"
+    if sources_db_path is not None:
+        target_db = sources_db_path
+    else:
+        resolved = resolve_store("sources", PROJECT_ROOT)
+        if isinstance(resolved, StoreRefusal):
+            return {}
+        target_db = resolved.path
     if not target_db.exists():
         return {}
     translations: dict[str, str] = {}
@@ -88,10 +95,10 @@ def load_english_translation_dict(sources_db_path: Path | None = None) -> dict[s
 
 
 def default_english_lookup(lemma: str, *, project_root: Path = PROJECT_ROOT) -> str | None:
-    db_path = project_root / "data" / "sources.db"
-    if not db_path.exists():
+    resolved = resolve_store("sources", project_root)
+    if isinstance(resolved, StoreRefusal) or not resolved.path.exists():
         return None
-    trans_map = load_english_translation_dict(db_path)
+    trans_map = load_english_translation_dict(resolved.path)
     return trans_map.get(_lemma_key(lemma))
 
 

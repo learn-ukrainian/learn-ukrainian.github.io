@@ -20,6 +20,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
+from lu_machinery.storage.topology import StoreRefusal, resolve_store
 
 from scripts.audit.generate_practice_deck import (
     CEFR_RANK,
@@ -159,12 +160,24 @@ def main() -> int:
 
     # 3. Compute deterministic attestation
     # Load wiktionary from sources.db in memory for fast lookup
-    print("Loading wiktionary table from data/sources.db...")
     wiktionary_data = {}
-    sources_db_path = PROJECT_ROOT / "data" / "sources.db"
-    if sources_db_path.exists():
+    resolved_sources = resolve_store("sources", PROJECT_ROOT)
+    if isinstance(resolved_sources, StoreRefusal):
+        if resolved_sources.reason == "store_missing":
+            print(
+                f"Warning: sources.db unavailable ({resolved_sources.reason}); skipping wiktionary check.",
+                file=sys.stderr,
+            )
+        else:
+            print(
+                f"Error: sources.db unavailable ({resolved_sources.reason}).",
+                file=sys.stderr,
+            )
+            return 1
+    elif resolved_sources.path.exists():
+        print(f"Loading wiktionary table from {resolved_sources.path}...")
         try:
-            conn = _open_readonly(Path(sources_db_path).resolve())
+            conn = _open_readonly(resolved_sources.path.resolve())
             cursor = conn.cursor()
             cursor.execute("SELECT word, synonyms, antonyms FROM wiktionary")
             for word, syns, ants in cursor.fetchall():
