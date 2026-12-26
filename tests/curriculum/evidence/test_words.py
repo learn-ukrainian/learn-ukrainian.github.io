@@ -1121,3 +1121,86 @@ def test_kaikki_agreement_and_ambiguous_fallback(synthetic_vesum, synthetic_sour
         fourth = words.build_words("a1", request, evidence_dir=tmp_path / "fourth", sources_instance=api)
     assert fourth["store"]["words"][0]["gloss_en"] == "first copied sense"
     assert fourth["store"]["words"][0]["gloss_source"] == "kaikki_wiktionary"
+
+
+def test_bound_ulif_homonym_disambiguates_dyakuvaty_in_word_store(
+    synthetic_vesum, synthetic_sources, tmp_path, monkeypatch
+):
+    """Defect: words.py omits the bound ULIF homonym on stress_for_form, leaving дякувати#1 дякую pending/ambiguous (#13883 AC-02)."""
+    with sqlite3.connect(synthetic_vesum) as conn:
+        conn.execute("DELETE FROM forms_all")
+        conn.execute("DELETE FROM form_markers")
+        conn.execute(
+            "INSERT INTO forms_all VALUES (1, 107353, 'дякую', 'дякувати', 'verb', 'verb:imperf:pres:s:1', '', 'src:1')"
+        )
+
+    with sqlite3.connect(synthetic_sources) as conn:
+        conn.execute("DELETE FROM ulif_dictua_entries")
+        conn.execute("DELETE FROM ulif_dictua_sections")
+        conn.execute(
+            "CREATE TABLE ulif_forms_build (id INTEGER, state TEXT, parser_version TEXT, "
+            "total_entries INTEGER, entries_done INTEGER, entries_failed INTEGER, total_forms INTEGER, "
+            "started_at TEXT, finished_at TEXT, source_fingerprint TEXT)"
+        )
+        conn.execute(
+            "INSERT INTO ulif_forms_build VALUES (1, 'complete', 'ulif-forms-v4', 2, 2, 0, 2, "
+            "'2026-09-30T00:00:00Z', '2026-09-30T00:01:00Z', 'fp-dyak')"
+        )
+        conn.execute(
+            "CREATE TABLE ulif_forms (id INTEGER, entry_id INTEGER, entry_key TEXT, form_unstressed TEXT, "
+            "form_stressed TEXT, stress_vowel_indices TEXT, grammatical_tags TEXT, unmapped_labels TEXT, "
+            "variant_order INTEGER, preposition TEXT, marked_asterisk INTEGER, is_lemma INTEGER, "
+            "is_invariable INTEGER, dual_stress_flag INTEGER, pedagogical_stressed_form TEXT, "
+            "source_page_sha256 TEXT, parser_version TEXT, source_entry_fingerprint TEXT)"
+        )
+        conn.executemany(
+            "INSERT INTO ulif_dictua_entries VALUES (?,?,?,?,?,?,?,?,?)",
+            [
+                (66678, "дякувати", 1, "дя́кувати", "дієслово недоконаного виду", "(складати подяку)", 1, "ok", "2026-09-23"),
+                (66679, "дякувати", 2, "дякува́ти", "дієслово недоконаного виду", "(бути за дяка)", 1, "ok", "2026-09-23"),
+            ],
+        )
+        conn.executemany(
+            "INSERT INTO ulif_forms VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            [
+                (900001, 66678, "дякувати#1", "дякую", "дя́кую", "[1]", '["pres", "s", "1"]', "[]", 1, "", 0, 0, 0, 0, "дя́кую", "p1", "ulif-forms-v4", "f1"),
+                (900002, 66679, "дякувати#2", "дякую", "дяку́ю", "[3]", '["pres", "s", "1"]', "[]", 1, "", 0, 0, 0, 0, "дяку́ю", "p2", "ulif-forms-v4", "f2"),
+            ],
+        )
+
+    vesum_rows = [{"lemma": "дякувати", "pos": "verb", "tags": "verb:imperf:pres:s:1"}]
+    monkeypatch.setattr(stress, "_vesum_lookup", lambda form: vesum_rows if form.lower() == "дякую" else [])
+
+    req_h1 = _request(
+        tmp_path,
+        [{"lemma": "дякувати", "pos": "verb", "want": "new", "entry": {"source": "ulif", "homonym_index": 1}}],
+        name="req_h1.yaml",
+    )
+    req_h2 = _request(
+        tmp_path,
+        [{"lemma": "дякувати", "pos": "verb", "want": "new", "entry": {"source": "ulif", "homonym_index": 2}}],
+        name="req_h2.yaml",
+    )
+    req_unbound = _request(
+        tmp_path,
+        [{"lemma": "дякувати", "pos": "verb", "want": "new", "entry": {"source": "vesum", "entry_id": 107353}}],
+        name="req_unbound.yaml",
+    )
+
+    with sources.Sources(sources_db=synthetic_sources, vesum_db=synthetic_vesum) as api:
+        res_h1 = words.build_words("a1", req_h1, evidence_dir=tmp_path / "h1", sources_instance=api, dry_run=True)
+        res_h2 = words.build_words("a1", req_h2, evidence_dir=tmp_path / "h2", sources_instance=api, dry_run=True)
+        res_unbound = words.build_words("a1", req_unbound, evidence_dir=tmp_path / "unbound", sources_instance=api, dry_run=True)
+
+    f_h1 = res_h1["store"]["words"][0]["forms"][0]
+    assert f_h1["stress_source"] == "ulif"
+    assert f_h1["stressed"] == "дя́кую"
+
+    f_h2 = res_h2["store"]["words"][0]["forms"][0]
+    assert f_h2["stress_source"] == "ulif"
+    assert f_h2["stressed"] == "дяку́ю"
+
+    f_unbound = res_unbound["store"]["words"][0]["forms"][0]
+    assert f_unbound["stress_source"] == "pending"
+    assert "stressed" not in f_unbound
+    assert {c["stressed_form"] for c in f_unbound["stress_candidates"]} == {"дя́кую", "дяку́ю"}

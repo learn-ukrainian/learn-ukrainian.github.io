@@ -233,6 +233,19 @@ def test_voda_accusative_override_replaces_wrong_ulif_form_without_mutating_db(s
     assert raw["form_stressed"] == "воду́"
 
 
+def test_scoped_override_respects_bound_homonym_and_fails_closed_when_unmatched(sentence_stress_db) -> None:
+    """Defect: scoped_overrides fire for a nonexistent bound ULIF homonym instead of failing closed (#13883 AC-02)."""
+    bound = stress.verify_stress("воду", lemma="вода", tags="noun:inanim:f:v_zna", homonym=1)
+    assert bound["status"] == "ok"
+    assert bound["stress_source"] == "override"
+    assert bound["matches"][0]["stressed_form"] == "во́ду"
+
+    unmatched = stress.verify_stress("воду", lemma="вода", tags="noun:inanim:f:v_zna", homonym=99)
+    assert unmatched["status"] == "pending"
+    assert unmatched["stress_source"] == "pending"
+    assert unmatched["matches"] == []
+
+
 @pytest.mark.parametrize(
     ("bare", "first", "second"),
     [
@@ -368,3 +381,146 @@ def test_sentence_stress_without_sources_db_still_checks_pronouns_and_does_not_c
     assert len(findings) == 1
     assert findings[0]["rule"] == "pronoun_after_preposition"
     assert findings[0]["expected"] == ["те́бе"]
+
+
+def test_verify_stress_batch_uses_mapped_ulif_labels_and_guarded_same_lemma_join(
+    sentence_stress_db, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect: verify_stress and verify_stresses fall back to trie on biaspectual verbs, 'два'-type numerals, and adjective vocatives (#13883 AC-03)."""
+    # Build a writable copy with the newly mapped labels and an adjective missing v_kly.
+    db_path = Path(sentence_stress_db.execute("PRAGMA database_list").fetchone()[2])
+    with sqlite3.connect(db_path) as rw:
+        entry_cols = [r[1] for r in rw.execute("PRAGMA table_info(ulif_dictua_entries)")]
+        form_cols = [r[1] for r in rw.execute("PRAGMA table_info(ulif_forms)")]
+        new_entries = [
+            {
+                "id": 930001,
+                "normalized_query": "абонувати",
+                "homonym_index": 1,
+                "canonical_headword": "абонува́ти",
+                "grammatical_label": "дієслово недоконаного і доконаного виду",
+                "sense_gloss": "",
+                "homonym_checked": 1,
+                "status": "ok",
+                "retrieved_at": "2026-12-26",
+            },
+            {
+                "id": 930002,
+                "normalized_query": "обидва",
+                "homonym_index": 1,
+                "canonical_headword": "оби́два",
+                "grammatical_label": 'числівник типу "два"',
+                "sense_gloss": "",
+                "homonym_checked": 1,
+                "status": "ok",
+                "retrieved_at": "2026-12-26",
+            },
+            {
+                "id": 930003,
+                "normalized_query": "новий",
+                "homonym_index": 1,
+                "canonical_headword": "нови́й",
+                "grammatical_label": "прикметник",
+                "sense_gloss": "",
+                "homonym_checked": 1,
+                "status": "ok",
+                "retrieved_at": "2026-12-26",
+            },
+        ]
+        for entry in new_entries:
+            rw.execute(
+                f"INSERT INTO ulif_dictua_entries ({','.join(entry_cols)}) VALUES ({','.join('?' for _ in entry_cols)})",
+                [entry.get(c, "") for c in entry_cols],
+            )
+        new_forms = [
+            {
+                "id": 930011,
+                "entry_id": 930001,
+                "entry_key": "абонувати#1",
+                "form_unstressed": "абонувати",
+                "form_stressed": "абонува́ти",
+                "stress_vowel_indices": "[6]",
+                "grammatical_tags": '["inf"]',
+                "unmapped_labels": "[]",
+                "variant_order": 1,
+                "preposition": "",
+                "marked_asterisk": 0,
+                "is_lemma": 0,
+                "is_invariable": 0,
+                "dual_stress_flag": 0,
+                "pedagogical_stressed_form": "абонува́ти",
+                "source_page_sha256": "p1",
+                "parser_version": "ulif-forms-v4",
+                "source_entry_fingerprint": "f1",
+            },
+            {
+                "id": 930012,
+                "entry_id": 930002,
+                "entry_key": "обидва#1",
+                "form_unstressed": "обидва",
+                "form_stressed": "оби́два",
+                "stress_vowel_indices": "[2]",
+                "grammatical_tags": '["v_naz", "m"]',
+                "unmapped_labels": "[]",
+                "variant_order": 1,
+                "preposition": "",
+                "marked_asterisk": 0,
+                "is_lemma": 0,
+                "is_invariable": 0,
+                "dual_stress_flag": 0,
+                "pedagogical_stressed_form": "оби́два",
+                "source_page_sha256": "p2",
+                "parser_version": "ulif-forms-v4",
+                "source_entry_fingerprint": "f2",
+            },
+            {
+                "id": 930013,
+                "entry_id": 930003,
+                "entry_key": "новий#1",
+                "form_unstressed": "нова",
+                "form_stressed": "нова́",
+                "stress_vowel_indices": "[3]",
+                "grammatical_tags": '["v_naz", "s", "f"]',
+                "unmapped_labels": "[]",
+                "variant_order": 1,
+                "preposition": "",
+                "marked_asterisk": 0,
+                "is_lemma": 0,
+                "is_invariable": 0,
+                "dual_stress_flag": 0,
+                "pedagogical_stressed_form": "нова́",
+                "source_page_sha256": "p3",
+                "parser_version": "ulif-forms-v4",
+                "source_entry_fingerprint": "f3",
+            },
+        ]
+        for form in new_forms:
+            rw.execute(
+                f"INSERT INTO ulif_forms ({','.join(form_cols)}) VALUES ({','.join('?' for _ in form_cols)})",
+                [form[c] for c in form_cols],
+            )
+    vesum_map = {
+        "абонувати": [
+            {"lemma": "абонувати", "pos": "verb", "tags": "verb:imperf:inf"},
+            {"lemma": "абонувати", "pos": "verb", "tags": "verb:perf:inf"},
+        ],
+        "обидва": [
+            {"lemma": "обидва", "pos": "numr", "tags": "numr:p:v_naz"},
+            {"lemma": "обидва", "pos": "numr", "tags": "numr:p:v_zna"},
+        ],
+        "нова": [
+            {"lemma": "новий", "pos": "adj", "tags": "adj:f:v_naz:compb"},
+            {"lemma": "новий", "pos": "adj", "tags": "adj:f:v_kly:compb"},
+        ],
+    }
+    monkeypatch.setattr(stress, "_vesum_lookup", lambda form: [dict(v) for v in vesum_map.get(form.lower(), [])])
+
+    batch = stress.verify_stresses(["абонувати", "обидва", "нова"])
+    assert [(w["status"], w["source"], w["readings"][0]["stressed_form"]) for w in batch["words"]] == [
+        ("ok", "ulif", "абонува́ти"),
+        ("ok", "ulif", "оби́два"),
+        ("ok", "ulif", "нова́"),
+    ]
+    # Caller passing explicit plural numeral tags must also resolve via ULIF.
+    obydva_ctx = stress.verify_stress("обидва", lemma="обидва", tags="numr:p:v_naz")
+    assert obydva_ctx["status"] == "ok" and obydva_ctx["stress_source"] == "ulif"

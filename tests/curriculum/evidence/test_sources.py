@@ -82,6 +82,24 @@ def test_stress_pins_instance_connection_and_passes_lemma(monkeypatch, synthetic
         ]
 
 
+def test_stress_for_form_forwards_bound_homonym_only_when_supplied(monkeypatch, synthetic_sources):
+    """Defect: Sources.stress_for_form drops the bound ULIF homonym or injects homonym=None into unbound callers."""
+    calls = []
+
+    def oracle(word, **kwargs):
+        calls.append((word, kwargs))
+        return {"status": "pending", "matches": [], "source": {"digest": "a" * 64}}
+
+    monkeypatch.setattr(sources.stress, "verify_stress", oracle)
+    with sources.Sources(sources_db=synthetic_sources) as api:
+        api.stress_for_form("дякую", "verb:imperf:pres:s:1", lemma="дякувати", homonym=1)
+        api.stress_for_form("дякую", "verb:imperf:pres:s:1", lemma="дякувати")
+    assert calls[0][0] == "дякую"
+    assert calls[0][1]["lemma"] == "дякувати"
+    assert calls[0][1]["homonym"] == 1
+    assert "homonym" not in calls[1][1]
+
+
 def test_readonly_uri_and_ulif_group_gate(monkeypatch, synthetic_sources):
     actual_connect = sqlite3.connect
     calls = []
