@@ -222,6 +222,74 @@ test.describe('test build with every lesson published', () => {
     await expect(page.locator(target)).toBeFocused();
   });
 
+  for (const width of [320, 1440])
+    test(`the buttons that lead to the map cut no line of the story and no label at ${width} (defect class: map_button_covers_text_or_cuts_label)`, async ({
+      page,
+    }) => {
+      const stories = lessons.filter(({ steps }) => steps);
+      test.setTimeout(30_000 + stories.length * 10_000);
+      await page.setViewportSize({ width, height: 700 });
+      for (const { slug } of stories) {
+        await page.goto('/hist/' + slug + '/');
+        const { places, faults } = await page.evaluate(async () => {
+          // A phone without Arial shows Noto Sans, which is wider.
+          document.documentElement.style.setProperty('--tp-sans', "'Noto Sans'");
+          await document.fonts.load("700 16px 'Noto Sans'", 'На карті');
+          const here = document.getElementById('here')!;
+          const faults = new Set<string>();
+          const seen = new Set<string>();
+          for (const step of document.querySelectorAll<HTMLElement>('[data-at]')) {
+            const place = step.dataset.at + ' ' + step.dataset.label;
+            if (seen.has(place)) continue;
+            step.scrollIntoView();
+            await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+            if (here.hidden) continue;
+            seen.add(place);
+            const text = document.createRange();
+            text.selectNodeContents(here);
+            const rows = new Set(Array.from(text.getClientRects(), ({ top }) => Math.round(top)));
+            if (here.scrollWidth > here.clientWidth || rows.size > 2)
+              faults.add('label: ' + here.textContent);
+            // Text beside the button means that the button hides the rest of that line.
+            const { top, height } = here.getBoundingClientRect();
+            for (let x = 1; x < innerWidth; x += 4)
+              if (document.elementFromPoint(x, top + height / 2)?.closest('.lesson'))
+                faults.add('line beside: ' + here.textContent);
+          }
+          return { places: seen.size, faults: [...faults] };
+        });
+        expect(places, slug).toBeGreaterThan(0);
+        expect(faults, slug).toEqual([]);
+      }
+    });
+
+  test('the bar of the map buttons hides neither a focused link nor the end of the page (defect class: map_bar_hides_focus_or_footer)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/hist/trypillia/');
+    await page.locator('.l-stops a[href^="#"]').last().press('Enter');
+    await expect(page.locator('#back')).toBeVisible();
+    await expect(page.locator('#here')).toBeVisible();
+    const hidden = (selector: string) =>
+      page.locator(selector).evaluateAll((links) =>
+        links
+          .filter((link) => {
+            const { left, top, height } = link.getClientRects()[0];
+            const above = document.elementFromPoint(left + 2, top + height / 2);
+            return !link.contains(above);
+          })
+          .map((link) => link.textContent),
+      );
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.press('Tab');
+      expect(await hidden('.lesson a:focus')).toEqual([]);
+    }
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await expect(page.locator('#back')).toBeVisible();
+    expect(await hidden('.site-footer a')).toEqual([]);
+  });
+
   for (const { slug } of lessons.filter(({ steps }) => steps))
     test(`the story of ${slug} leads to its place on the map by keyboard`, async ({ page }) => {
       await page.goto('/hist/' + slug + '/');
