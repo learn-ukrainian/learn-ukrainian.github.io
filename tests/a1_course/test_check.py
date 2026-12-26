@@ -844,7 +844,7 @@ def test_round2_r2_1_receipts_preserves_listened_mark_on_doubtful_recording(
 
         # 2. Person listens and adds "listened": true to receipt.json (invalidating sound_sha256).
         rdata = json.loads(receipt.read_text(encoding="utf-8"))
-        rdata["sound"]["/audio/a1/lesson-04/ok.mp3"]["listened"] = True
+        rdata["sound"]["/audio/a1/lesson-04/ok.mp3"].update(listened=True, listener="listener-A")
         receipt.write_text(json.dumps(rdata, ensure_ascii=False, indent=2), encoding="utf-8")
 
         # 3. Re-running --receipts re-hears the recording, preserves listened=True, and renews sound_check_run.
@@ -860,6 +860,7 @@ def test_round2_r2_1_receipts_preserves_listened_mark_on_doubtful_recording(
         faults3 = check.check_lesson(4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path)
         assert faults3 == [], faults3
 
+        assert updated["sound"]["/audio/a1/lesson-04/ok.mp3"]["listener"] == "listener-A"
         # 5. Replacing the audio file drops "listened" so the new recording must be listened to again.
         audio.write_bytes(b"replaced-audio-bytes")
         faults4 = check.check_lesson(

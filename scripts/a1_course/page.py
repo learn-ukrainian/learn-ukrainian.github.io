@@ -58,6 +58,7 @@ class Exercise:
     number: int
     title: str
     parts: list[Component] = field(default_factory=list)
+    recordings: set[str] = field(default_factory=set)
     text: list[str] = field(default_factory=list)
 
 
@@ -146,6 +147,8 @@ def read_page(path: Path, lesson: int) -> Page:
                 exercise = None
         elif tag.name == "footer" or (exercise and tag.name == "section"):
             exercise = None
+        if exercise and tag.name == "button" and tag.get("data-say"):
+            exercise.recordings.add(str(tag["data-say"]))
         inside = exercise is not None
         in_passage = passage is not None and (tag is passage or any(parent is passage for parent in tag.parents))
         for name in LABELS:

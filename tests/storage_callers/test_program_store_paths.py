@@ -846,3 +846,91 @@ def test_lexicon_verify_synonym_pairs_rejects_refused_sources_override(tmp_path:
     assert proc_refused.returncode != 0
     assert "uri_override" in (proc_refused.stderr + proc_refused.stdout)
     assert not out_jsonl.exists()
+
+
+def _build_extract_sections_db(path: Path) -> Path:
+    with sqlite3.connect(path) as conn:
+        conn.execute(
+            """
+            CREATE TABLE textbooks (
+                id INTEGER PRIMARY KEY,
+                chunk_id TEXT,
+                title TEXT,
+                text TEXT,
+                source_file TEXT,
+                grade TEXT,
+                author TEXT,
+                page INTEGER
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO textbooks (id, chunk_id, title, text, source_file, grade, author, page)
+            VALUES (1, 'c1', 'Вступ', '§ 1. Мова і мовлення\nТекст параграфа.', '10-klas-avramenko-2018', '10', 'avramenko', 5)
+            """
+        )
+        conn.commit()
+    return path
+
+
+def test_wiki_extract_sections_resolves_store_override_and_refusal(tmp_path: Path) -> None:
+    """Defect class: extract_sections.py hard-codes DEFAULT_DB_PATH and ignores resolve_store (#13021)."""
+    cwd = _empty_cwd(tmp_path)
+    resolved_db = _build_extract_sections_db(tmp_path / "resolved_sources.db")
+    resolved_report = tmp_path / "resolved_report.md"
+
+    proc_resolved = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts/wiki/extract_sections.py"),
+            "--report",
+            str(resolved_report),
+        ],
+        cwd=cwd,
+        env=_subprocess_env(sources_db=resolved_db),
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert proc_resolved.returncode == 0, proc_resolved.stderr
+    assert resolved_report.is_file()
+
+    explicit_db = _build_extract_sections_db(tmp_path / "explicit_sources.db")
+    explicit_report = tmp_path / "explicit_report.md"
+    proc_cli = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts/wiki/extract_sections.py"),
+            "--db",
+            str(explicit_db),
+            "--report",
+            str(explicit_report),
+        ],
+        cwd=cwd,
+        env=_subprocess_env(sources_db="file:/refused/sources.db"),
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert proc_cli.returncode == 0, proc_cli.stderr
+    assert explicit_report.is_file()
+
+    proc_refused = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts/wiki/extract_sections.py"),
+            "--report",
+            str(tmp_path / "refused_report.md"),
+        ],
+        cwd=cwd,
+        env=_subprocess_env(sources_db="file:/refused/sources.db"),
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert proc_refused.returncode != 0
+    assert "uri_override" in (proc_refused.stderr + proc_refused.stdout)
