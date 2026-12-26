@@ -1,7 +1,7 @@
 - word: складне речення
-  translation: complex sentence
-  pos: noun
-  example: "Складне речення має дві або більше частини."
+  translation: multi-clause sentence (compound or complex)
+  pos: phrase
+  example: "Складне речення має щонайменше дві граматичні основи."
 - word: сполучник
   translation: conjunction
   pos: noun
@@ -17,45 +17,45 @@
 - word: кома
   translation: comma
   pos: noun
-  example: "Кома стоїть перед якщо, коли умова друга."
+  example: "У реченні «Я прийду, якщо встигну» перед «якщо» стоїть кома."
 - word: причина
   translation: reason, cause
   pos: noun
-  example: "Бо вводить причину."
-- word: допуст
-  translation: concession
-  pos: noun
-  example: "Хоча вводить допуст."
+  example: "Я не пішла на роботу, бо захворіла."
+- word: підрядна допустова частина
+  translation: concessive clause
+  pos: phrase
+  example: "У реченні «Хоча вже пізно, ми ще працюємо» є підрядна допустова частина «хоча вже пізно»."
 - word: мета
   translation: purpose, goal
   pos: noun
-  example: "Щоб називає мету."
-- word: означення
-  translation: description, attribute
-  pos: noun
-  example: "Який вводить означення."
+  example: "Я вчуся, щоб змінити роботу."
+- word: підрядна означальна частина
+  translation: relative clause
+  pos: phrase
+  example: "У реченні «Це офіс, де я працюю» підрядна означальна частина описує офіс."
 - word: умова
   translation: condition
   pos: noun
-  example: "Якщо вводить умову."
+  example: "Якщо знайду роботу, переїду до Києва."
 - word: непряма мова
   translation: reported speech
   pos: phrase
   example: "Непряма мова передає чужі слова."
-- word: прямий порядок
-  translation: direct word order
+- word: прямий порядок слів
+  translation: direct word order (subject–verb–object)
   pos: phrase
-  example: "Прямий порядок звучить нейтрально."
+  example: "У реченні «Марта купила квитки» прямий порядок слів."
 - word: інверсія
-  translation: inversion
+  translation: inversion (e.g. object before verb)
   pos: noun
-  example: "Інверсія створює наголос."
+  example: "Інверсія змінює звичний порядок слів."
 - word: тема
-  translation: topic, theme
+  translation: theme (given information in a sentence)
   pos: noun
   example: "Тема — відома інформація."
 - word: рема
-  translation: new information
+  translation: rheme (new information in a sentence)
   pos: noun
   example: "Рема часто стоїть у кінці."
 - word: тому що
@@ -65,7 +65,7 @@
 - word: бо
   translation: because
   pos: conjunction
-  example: "Я залишився удома, бо захворів."
+  example: "Я залишився вдома, бо захворів."
 - word: хоча
   translation: although
   pos: conjunction
@@ -75,18 +75,26 @@
   pos: conjunction
   example: "Я прийшов, щоб допомогти."
 - word: який
-  translation: which, that
+  translation: who, which, that (relative pronoun)
   pos: pronoun
-  example: "Це колега, який працює поруч."
+  example: "Це студент, який працює поруч."
 - word: де
   translation: where
   pos: relative adverb
   example: "Це офіс, де ми працюємо."
 - word: якщо
-  translation: if
+  translation: if (condition)
   pos: conjunction
   example: "Якщо буде час, я напишу."
-- word: редагувати
-  translation: to edit
-  pos: verb
-  example: "Перед здачею треба редагувати речення."
+- word: що
+  translation: that (reported statement)
+  pos: conjunction
+  example: "Вона сказала, що завтра буде тест."
+- word: чи
+  translation: whether, if (reported question)
+  pos: conjunction
+  example: "Він запитав, чи я буду на занятті."
+- word: логічний наголос
+  translation: sentence stress for emphasis
+  pos: phrase
+  example: Логічний наголос допомагає виділити важливе слово голосом.
