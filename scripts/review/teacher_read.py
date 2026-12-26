@@ -4026,17 +4026,21 @@ def _proof_body(text: str) -> tuple[str, set[str]]:
 
 
 def _owner_question(notes: str) -> bool:
-    # Keep headings and list items separate, joining plain wrapped lines.
+    # Keep wrapped prose together. A heading or an owner label applies to the
+    # list underneath it, while an ordinary bullet applies only to itself.
     prose = OWNER_QUESTION_RE.sub("", notes).casefold()
+    owner_section = False
     for block in re.split(r"\n(?=[ \t]*(?:\n|[-*+|#]|\d+[.)]\s))", prose):
         text = _clean_space(block)
-        if not re.search(r"\bowner\b", text):
+        names_owner = bool(re.search(r"\bowner\b", text))
+        if text.startswith("#") or text.rstrip("*_").endswith(":"):
+            owner_section = names_owner
+        if not (names_owner or owner_section):
             continue
         if re.fullmatch(r"no (?:question|decision|approval) (?:is )?(?:needed|required) (?:from|of) (?:the )?owner[.!]?", text):
             continue
         if "?" in text or re.search(
-            r"\b(?:questions? for (?:the )?owner|ask|awaiting|waiting|decide|decision|choose|approve|confirm|needs?|should|must)\b",
-            text,
+            r"\b(?:ask|awaiting|waiting|decide|decision|choose|approve|confirm|needs?|should|must)\b", text
         ):
             return True
     return False
