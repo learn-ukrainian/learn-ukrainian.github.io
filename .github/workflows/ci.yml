@@ -791,6 +791,17 @@ jobs:
           LU_PRODUCT_ROOT: ${{ github.workspace }}
           LEARN_UKRAINIAN_PRIMARY_REPO_ROOT: ${{ github.workspace }}
         run: .venv/bin/python -m lu_machinery.ci.frontend_change_scope --event "$EVENT_NAME" --base "$BASE_SHA" --head "$HEAD_SHA"
+      # Compiled lessons, so the build compiles only those that changed. The plugin
+      # (site/plugins/mdx-compile-cache.mjs) checks every entry against its own exact key;
+      # this key only decides when main saves again. deploy-pages.yml never uses the cache.
+      - if: steps.scope.outputs.run == 'true'
+        name: Restore the compiled lessons
+        id: mdx-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/mdx-compile-cache
+          key: mdx-compile-v1-${{ hashFiles('.nvmrc', 'site/package-lock.json', 'site/plugins/mdx-compile-cache.mjs', 'site/plugins/remark-admonitions.mjs', 'site/plugins/vocab-etymology-link.mjs', 'site/src/data/etymology-lemma-index.mjs', 'site/src/data/etymology-manifest.json', 'site/src/data/vesum-vocab-lemmas.json') }}-${{ hashFiles('site/src/**/*.mdx') }}
+          restore-keys: mdx-compile-v1-${{ hashFiles('.nvmrc', 'site/package-lock.json', 'site/plugins/mdx-compile-cache.mjs', 'site/plugins/remark-admonitions.mjs', 'site/plugins/vocab-etymology-link.mjs', 'site/src/data/etymology-lemma-index.mjs', 'site/src/data/etymology-manifest.json', 'site/src/data/vesum-vocab-lemmas.json') }}-
       # Hydrate and build once (#9718). The record binds the build's log, exit code and
       # dist/ to the hydrated inputs; test:unit:ci and build-renders in frontend-tests
       # fail closed unless that exact build and those inputs are still current.
@@ -807,6 +818,7 @@ jobs:
           FRONTEND_BUILD_RECORD: ${{ runner.temp }}/frontend-build/record.json
           PYTHON: ${{ github.workspace }}/.venv/bin/python
           ATLAS_RUNTIME: ${{ runner.temp }}/atlas-runtime
+          LU_MDX_CACHE_DIR: ${{ runner.temp }}/mdx-compile-cache
         run: |
           set -euo pipefail
           # Isolate all hydrate subprocesses from the network and run as the runner user.
@@ -835,6 +847,14 @@ jobs:
           cat "$ATLAS_RUNTIME.log"
           mkdir -p dist/atlas
           cp -a "$ATLAS_RUNTIME/atlas/." dist/atlas/
+
+      # Only main writes entries shared across refs: the nightly run.
+      - if: github.ref == 'refs/heads/main' && steps.scope.outputs.run == 'true' && steps.mdx-cache.outputs.cache-hit != 'true'
+        name: Save the compiled lessons
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/mdx-compile-cache
+          key: ${{ steps.mdx-cache.outputs.cache-primary-key }}
 
       # Every lesson of the A1 course on the pages just built (#14360).
       - if: steps.scope.outputs.run == 'true'
