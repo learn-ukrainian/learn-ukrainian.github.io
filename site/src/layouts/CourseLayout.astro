@@ -1,4 +1,5 @@
 ---
+import { activityRetryScript } from '../lib/activity-retry';
 import '../styles/course.css';
 import ChromeText from '../components/chrome/ChromeText.astro';
 import type { ChromeKey, ChromeLocale } from '../lib/i18n/chrome';
@@ -153,6 +154,7 @@ const isActive = (href: string) => {
     {description && <meta name="description" content={description} />}
     <link rel="icon" href="/favicon.svg" />
     <slot name="head" />
+    <script is:inline data-activity-retry set:html={activityRetryScript} />
     <script is:inline>
       (() => {
         const query = window.matchMedia('(prefers-color-scheme: dark)');
@@ -279,6 +281,14 @@ const isActive = (href: string) => {
       }
       @media (max-width: 820px) {
         .lu-search-link { display: none; }
+        .lu-header :is(.lu-theme-toggle, .lu-locale-toggle, .lu-mobile-menu summary) { min-height: 44px; }
+        /* Beside the buttons the name takes two lines instead of losing its second word. */
+        .lu-header .lu-logo {
+          gap: 8px;
+          font-size: min(1rem, 4.5vw);
+          line-height: 1.15;
+          white-space: normal;
+        }
       }
       .lu-search-link-label {
         position: absolute;
@@ -460,6 +470,17 @@ const isActive = (href: string) => {
                   <ChromeText k="sidebar.lessons" />
                 )} · <span class="lu-i18n"><span data-loc="en">{sidebar.positionLabelEn ?? sidebar.positionLabel}</span><span data-loc="uk">{sidebar.positionLabel}</span></span>
               </summary>
+              <script is:inline>
+                {/* Desktop keeps the lesson list open (sticky column); narrow screens
+                    start with it closed. This stands before the list and the lesson,
+                    so that the browser never paints the open list first. */}
+                (() => {
+                  const details = document.querySelector('.lu-sidebar');
+                  if (details && window.matchMedia('(max-width: 899px)').matches) {
+                    details.open = false;
+                  }
+                })();
+              </script>
               <div class="lu-sidebar-body">
                 <a class="lu-sidebar-back" href={sidebar.backHref}>← {sidebar.backLabelKey ? <ChromeText k={sidebar.backLabelKey} /> : sidebar.backLabel}</a>
                 <div class="lu-sidebar-progress">
@@ -488,18 +509,6 @@ const isActive = (href: string) => {
           </div>
         </article>
       </main>
-      {sidebar && (
-        <script is:inline>
-          {/* Desktop keeps the lesson sidebar open (sticky column); collapse it
-              by default on narrow screens so it doesn't push content down. */}
-          (() => {
-            const details = document.querySelector('.lu-sidebar');
-            if (details && window.matchMedia('(max-width: 899px)').matches) {
-              details.open = false;
-            }
-          })();
-        </script>
-      )}
 
       <script>
         import { keepScrollableTablesFocusable } from '../lib/scroll-region-focus';

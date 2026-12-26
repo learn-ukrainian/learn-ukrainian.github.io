@@ -185,6 +185,58 @@ test.describe('test build with every lesson published', () => {
         expect(errors).toEqual([]);
       });
 
+  // A lesson and a life share one bar; the course pages have their own.
+  for (const width of [320, 360, 390])
+    test(`the top bar keeps its words whole and its buttons apart at ${width} (defect class: top_bar_breaks_word_or_shrinks_button)`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 700 });
+      for (const path of [`/hist/${lessons[0].slug}/`, '/bio/bohdan-khmelnytskyi/', '/a2/']) {
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        const { buttons, faults } = await page.getByRole('banner').evaluate((bar) => {
+          const faults: string[] = [];
+          const name = (el: Element) => el.id || el.localName;
+          const seen = (el: Element) =>
+            el.checkVisibility() && !el.closest('nav') && el.getBoundingClientRect().width > 1;
+          const texts = document.createTreeWalker(bar, NodeFilter.SHOW_TEXT);
+          while (texts.nextNode()) {
+            const text = texts.currentNode as Text;
+            if (!seen(text.parentElement!)) continue;
+            for (const word of text.data.matchAll(/\p{L}+/gu)) {
+              const range = document.createRange();
+              range.setStart(text, word.index);
+              range.setEnd(text, word.index + word[0].length);
+              if (range.getClientRects().length > 1) faults.push('broken: ' + word[0]);
+            }
+          }
+          for (const el of bar.querySelectorAll('*'))
+            if (
+              seen(el) &&
+              getComputedStyle(el).overflowX !== 'visible' &&
+              el.scrollWidth > el.clientWidth
+            )
+              faults.push('cut: ' + el.textContent!.trim());
+          const controls = [...bar.querySelectorAll('a, button, summary')].filter(seen);
+          const buttons = controls.filter((el) => !el.matches('a'));
+          for (const el of buttons)
+            if (el.getBoundingClientRect().height < 44) faults.push('low: ' + name(el));
+          controls.forEach((el, i) => {
+            const a = el.getBoundingClientRect();
+            if (a.left < 0 || a.right > innerWidth) faults.push('outside: ' + name(el));
+            for (const other of controls.slice(i + 1)) {
+              const b = other.getBoundingClientRect();
+              if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)
+                faults.push('overlap: ' + name(el) + ' and ' + name(other));
+            }
+          });
+          return { buttons: buttons.length, faults };
+        });
+        expect(buttons, path).toBe(3);
+        expect(faults, path).toEqual([]);
+      }
+    });
+
   test('a reader without a mouse opens a word, a stop, a picture and the contents', async ({
     page,
   }) => {
@@ -220,6 +272,97 @@ test.describe('test build with every lesson published', () => {
     const target = (await link.getAttribute('href'))!;
     await link.press('Enter');
     await expect(page.locator(target)).toBeFocused();
+  });
+
+  for (const width of [320, 1440])
+    test(`the buttons that lead to the map cut no line of the story and no label at ${width} (defect class: map_button_covers_text_or_cuts_label)`, async ({
+      page,
+    }) => {
+      const stories = lessons.filter(({ steps }) => steps);
+      test.setTimeout(30_000 + stories.length * 10_000);
+      await page.setViewportSize({ width, height: 700 });
+      for (const { slug } of stories) {
+        await page.goto('/hist/' + slug + '/');
+        const { places, faults } = await page.evaluate(async () => {
+          // A phone without Arial shows Noto Sans, which is wider.
+          document.documentElement.style.setProperty('--tp-sans', "'Noto Sans'");
+          await document.fonts.load("700 16px 'Noto Sans'", 'На карті');
+          const here = document.getElementById('here')!;
+          const faults = new Set<string>();
+          const seen = new Set<string>();
+          for (const step of document.querySelectorAll<HTMLElement>('[data-at]')) {
+            const place = step.dataset.at + ' ' + step.dataset.label;
+            if (seen.has(place)) continue;
+            step.scrollIntoView();
+            await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+            if (here.hidden) continue;
+            seen.add(place);
+            const text = document.createRange();
+            text.selectNodeContents(here);
+            const rows = new Set(Array.from(text.getClientRects(), ({ top }) => Math.round(top)));
+            if (here.scrollWidth > here.clientWidth || rows.size > 2)
+              faults.add('label: ' + here.textContent);
+            // Text beside the button means that the button hides the rest of that line.
+            const { top, height } = here.getBoundingClientRect();
+            for (let x = 1; x < innerWidth; x += 4)
+              if (document.elementFromPoint(x, top + height / 2)?.closest('.lesson'))
+                faults.add('line beside: ' + here.textContent);
+          }
+          return { places: seen.size, faults: [...faults] };
+        });
+        expect(places, slug).toBeGreaterThan(0);
+        expect(faults, slug).toEqual([]);
+      }
+    });
+
+  test('a map label too long for two rows shows only its place, and a screen reader still gets all of it (defect class: map_label_takes_third_row_or_loses_text)', async ({
+    page,
+  }) => {
+    const place = 'Марійська АРСР, Костромська область, Урал';
+    const whole = place + ' · 1944–1949';
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/hist/trypillia/');
+    const here = page.locator('#here');
+    await page
+      .locator('[data-at]')
+      .first()
+      .evaluate((step, label) => {
+        step.dataset.label = label;
+        step.scrollIntoView();
+      }, whole);
+    await expect(here).toHaveText('На карті: ' + place);
+    await expect(here).toHaveAccessibleName('На карті: ' + whole);
+    // On a wider window the same label fits, so the rest of it comes back.
+    await page.setViewportSize({ width: 1440, height: 700 });
+    await expect(here).toHaveText('На карті: ' + whole);
+    await expect(here).toHaveAccessibleName('На карті: ' + whole);
+  });
+
+  test('the bar of the map buttons hides neither a focused link nor the end of the page (defect class: map_bar_hides_focus_or_footer)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/hist/trypillia/');
+    await page.locator('.l-stops a[href^="#"]').last().press('Enter');
+    await expect(page.locator('#back')).toBeVisible();
+    await expect(page.locator('#here')).toBeVisible();
+    const hidden = (selector: string) =>
+      page.locator(selector).evaluateAll((links) =>
+        links
+          .filter((link) => {
+            const { left, top, height } = link.getClientRects()[0];
+            const above = document.elementFromPoint(left + 2, top + height / 2);
+            return !link.contains(above);
+          })
+          .map((link) => link.textContent),
+      );
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.press('Tab');
+      expect(await hidden('.lesson a:focus')).toEqual([]);
+    }
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await expect(page.locator('#back')).toBeVisible();
+    expect(await hidden('.site-footer a')).toEqual([]);
   });
 
   for (const { slug } of lessons.filter(({ steps }) => steps))

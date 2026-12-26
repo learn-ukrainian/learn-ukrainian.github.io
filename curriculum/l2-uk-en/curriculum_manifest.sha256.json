@@ -1682,19 +1682,19 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/nature-and-traditions/activities.yaml",
-      "sha256": "d4c04ae4cf6354fa63b8c14163b0b692f737c1f9a5160129f0416240e15b7a2e"
+      "sha256": "47d771ade91432bb48908d5d7e76946760b2e816e978d73521f6f0eb38d2d3c6"
     },
     {
       "path": "curriculum/l2-uk-en/a2/nature-and-traditions/module.md",
-      "sha256": "3d6c5da51a4c459f0dcdc2414daa90e4f05eab4bd1e3805c61d6a4d98bb073cb"
+      "sha256": "a5d634432ffc6f64439998bcc1dacaee06d1a034e0f005d4df5cc84f941517f8"
     },
     {
       "path": "curriculum/l2-uk-en/a2/nature-and-traditions/resources.yaml",
-      "sha256": "9df7512e5b27f75593f918d868f3f5b0de9d6a1cfef27ed0652d87226a15134e"
+      "sha256": "75a797406fd659421bc22394a2ec1547b09f943f6f9d82a31430496c7cf3b14b"
     },
     {
       "path": "curriculum/l2-uk-en/a2/nature-and-traditions/vocabulary.yaml",
-      "sha256": "1d9de8e482d532b5e9642b73e4c20a071ff2c20b7066414d4732f9c71fee4a2d"
+      "sha256": "c27992f17466f1b9a1f2f7f3635ecf752375668d39b62c190e27dae50c496f89"
     },
     {
       "path": "curriculum/l2-uk-en/a2/numerals-and-cases/activities.yaml",
@@ -1762,19 +1762,19 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/preferences-and-choices/activities.yaml",
-      "sha256": "262e798b4009a3194c3fd80068e9d121e367da7b0191f805dc54ac1e1edab636"
+      "sha256": "255671f1a81495329bd3b47b4e66342433d710119fbf0aa4c6b752cd4b31ce03"
     },
     {
       "path": "curriculum/l2-uk-en/a2/preferences-and-choices/module.md",
-      "sha256": "8b4ac81d303724833187bb144ad29cc771ab31b5b045de5a4213e3f94e55f0b5"
+      "sha256": "3caf661e19988ae9414e537a5bf6402ddb20aa3de8a216f8ea485ed428a395cc"
     },
     {
       "path": "curriculum/l2-uk-en/a2/preferences-and-choices/resources.yaml",
-      "sha256": "4feaecb2972def8d81d4a0859652782a65c6a043532a54f8b20854b43f878688"
+      "sha256": "dc8b3247c61de7f15f701619dbc104ba60820c4b733acc28f557595981458c61"
     },
     {
       "path": "curriculum/l2-uk-en/a2/preferences-and-choices/vocabulary.yaml",
-      "sha256": "4673251997f54ad2ca7a2d85502cc026dc6acf2a36925acb8928188a22e197a4"
+      "sha256": "62d696e6172c6d2863de25ee5e0920574643a26e0b1463f6c381988a19b1d847"
     },
     {
       "path": "curriculum/l2-uk-en/a2/purpose-clauses/activities.yaml",
@@ -1794,27 +1794,27 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/real-conditionals/activities.yaml",
-      "sha256": "869ac9624381e7fb4e716703fede62bbffa52acac13f822235b1bea63f3d90ad"
+      "sha256": "767da11f48ede0fabc851f74f17678e48310a91a44a2d01e07be3031528896e5"
     },
     {
       "path": "curriculum/l2-uk-en/a2/real-conditionals/module.md",
-      "sha256": "19d374fabc7dbbdddca17dc219f141ac90b1b4884b6405b0e00f07b0125ab621"
+      "sha256": "dbb6b5f29d49b1d771fab9d6670f494f29718538b074d99878282ad5bb923f0d"
     },
     {
       "path": "curriculum/l2-uk-en/a2/real-conditionals/resources.yaml",
-      "sha256": "e15466f40fd223f150817fbc259bc5f66d0cb4da5ea67b13c2bb328714e56193"
+      "sha256": "53be8834f5a8199e4eaa3691cf3c29d9192391be6af57444513a63ea4a6b8a22"
     },
     {
       "path": "curriculum/l2-uk-en/a2/real-conditionals/vocabulary.yaml",
-      "sha256": "3652fddf4fa6ffad59941e3b4b70414e9551965c894b0ff4a254cb137e98caf4"
+      "sha256": "53474dfdc74ba7b3de56f61cee37b67da0a9c192f31b312827ac8236a9731007"
     },
     {
       "path": "curriculum/l2-uk-en/a2/relative-clauses/activities.yaml",
-      "sha256": "dc6e4d256bf1441edbd1de6c6771a71ed9328287ce281deb29ebd0d18c337e40"
+      "sha256": "a9807d97324a94503a0bd402a411cd29fba05c2e92be9e4fe815e0b464110762"
     },
     {
       "path": "curriculum/l2-uk-en/a2/relative-clauses/module.md",
-      "sha256": "25e4b1c8a65e468e80617bf7bc36e4299f49606d5ff446e8c3bf749dc245ecaa"
+      "sha256": "866895d5d125fceee9fb6dca829649246159d672bbf1a0dd3ecc76ebdd024b27"
     },
     {
       "path": "curriculum/l2-uk-en/a2/relative-clauses/resources.yaml",
@@ -1822,15 +1822,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/relative-clauses/vocabulary.yaml",
-      "sha256": "699170a89d26da09d3f955d02539d46043811ce4008190952d244e94f24bf6e0"
+      "sha256": "68b523c7d76eca1767356584c994529aad8dd2009f24936c3b20d7b2667e1c16"
     },
     {
       "path": "curriculum/l2-uk-en/a2/services-and-communication/activities.yaml",
-      "sha256": "edfc025eaf02b283e97fd593507e8a78f6378df5c6b25eb49b9b52091cd09628"
+      "sha256": "0e70dd26da917b7adced05cbfe6e0dfec86c6ce280bd4b20aef4d40bad669ae7"
     },
     {
       "path": "curriculum/l2-uk-en/a2/services-and-communication/module.md",
-      "sha256": "acc3f0a0b185e9bc63b5ea089dc26480df1b725f4002a3075f7d67bc23042c08"
+      "sha256": "db783bf3906349f89fcb6422dc8ac1eef2e95207487a1adb73849bd7687e29c5"
     },
     {
       "path": "curriculum/l2-uk-en/a2/services-and-communication/resources.yaml",
@@ -1838,15 +1838,15 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/services-and-communication/vocabulary.yaml",
-      "sha256": "19194917cf47f6e285a3a4f673a5360e3774919fa50ab2f026b585e593d5727b"
+      "sha256": "360bed3247fc0a3237101062be3c57a442b1a0d3430473fc5f065fa78866e4ef"
     },
     {
       "path": "curriculum/l2-uk-en/a2/shopping-and-health/activities.yaml",
-      "sha256": "fba11d6a8847b208b15c4decb64ba7911e78ad94a498a3fd4beb2b70b5aeac24"
+      "sha256": "4c21d64e87047196fdd48572547db0e64d5a50f7eda7b21195fc13e3d5087245"
     },
     {
       "path": "curriculum/l2-uk-en/a2/shopping-and-health/module.md",
-      "sha256": "0e789596d51ccb005653ae58594c61c882707dc7dd6132415833cd774cb371f8"
+      "sha256": "f5fc09a2b7064e555141c0e0e84bb21ace5b46890ab9bf9af74d4d8a95e251c8"
     },
     {
       "path": "curriculum/l2-uk-en/a2/shopping-and-health/resources.yaml",
@@ -1854,31 +1854,31 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/shopping-and-health/vocabulary.yaml",
-      "sha256": "aee47d622096c7bf2075e37ef01ce5fa0c6916a5f950f2172e3fc5800adce9aa"
+      "sha256": "1ef0e0cc9417b77fe62838971586e2b5aea30f269060a895ab7fd493566b1a62"
     },
     {
       "path": "curriculum/l2-uk-en/a2/sviy-and-sebe/activities.yaml",
-      "sha256": "606a93b36f95bb49040569a7a7889232b7ffea709e07dc0868e1311bc500baef"
+      "sha256": "12164905edee61c44c7c2b5a24f32d47981fdcba97d0fe531156acdfbf6b3161"
     },
     {
       "path": "curriculum/l2-uk-en/a2/sviy-and-sebe/module.md",
-      "sha256": "30032666282eb34d434ab7fdf60c5bc7adb94b4bd0fb3aa2cc60a95a324bdfe8"
+      "sha256": "c7e07ecddb4bc980b7c8fe4a9747c9299a3ab304862f5167744c995ad85aadf8"
     },
     {
       "path": "curriculum/l2-uk-en/a2/sviy-and-sebe/resources.yaml",
-      "sha256": "827c47548b87da2adc2ebe84fb2a689331b307e752144358ac6ce89ac301c38d"
+      "sha256": "3c7ee59b151543b5b8a5f0b8d225ca255c4c003e814de6370454c0fb00f2493c"
     },
     {
       "path": "curriculum/l2-uk-en/a2/sviy-and-sebe/vocabulary.yaml",
-      "sha256": "ac33f318bcf6bf0ff3b6fefcf8e83423f631ab48e298cae54920138481d39ec7"
+      "sha256": "5a72100ba7df9b3bccc51fc40217029334ac91eb42f93c74f66582bc24335abe"
     },
     {
       "path": "curriculum/l2-uk-en/a2/synonyms-antonyms-style/activities.yaml",
-      "sha256": "3bea8b26074c9f72f4c6679f6ceb9e3e2d7a245f18cfedc01e186ca816b5701a"
+      "sha256": "9174c71bb60561823835eb545c0b6c2aa66e8b9cdbed2cb6150933d98eb38278"
     },
     {
       "path": "curriculum/l2-uk-en/a2/synonyms-antonyms-style/module.md",
-      "sha256": "b29d5805b9f2faa1253ab7d0c129053cae9ca8fbd61df0188b43cb43d3640524"
+      "sha256": "60dfac9ecfa8dd9cd80056770775163e7c10de5f98caf46a78c462b6529b4f2d"
     },
     {
       "path": "curriculum/l2-uk-en/a2/synonyms-antonyms-style/resources.yaml",
@@ -1886,7 +1886,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/synonyms-antonyms-style/vocabulary.yaml",
-      "sha256": "1acfe003efd3d1f6512a8f4f6bbd2a9120db50095a183ffbe7a467e9761ae180"
+      "sha256": "7d297e5877efbfdc1ecdb3f3b7c4ce60bbd0f670159377711ce02fc35d2b6973"
     },
     {
       "path": "curriculum/l2-uk-en/a2/synthetic-future/activities.yaml",
@@ -1906,19 +1906,19 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/telling-stories-and-travel/activities.yaml",
-      "sha256": "2847723f1786cd66d9890de1b9734ffe0dc35b49f69a4d94b0bb8a4b8b6491bb"
+      "sha256": "f35bacd3fca0e86f818f7128f48fdbb4c5d145fbe50481dc614f6317128d049e"
     },
     {
       "path": "curriculum/l2-uk-en/a2/telling-stories-and-travel/module.md",
-      "sha256": "024cd007e8cc39a7ba93f46872a62dd0ace21b6bbd91d9b53844258e9ce9bdd4"
+      "sha256": "d1e63f9a624c101836cbfa288dfcd7f218ff95ff6f4968524bc9bb7295763d7b"
     },
     {
       "path": "curriculum/l2-uk-en/a2/telling-stories-and-travel/resources.yaml",
-      "sha256": "ae654686d1dacc3bdbfc4f4d274cd82dc08a56256f4804e063b3e11b41c2c864"
+      "sha256": "7ed2103c0c9e5105957163845de7d0b254436a4c3561aee5e3fb0b5db144c03b"
     },
     {
       "path": "curriculum/l2-uk-en/a2/telling-stories-and-travel/vocabulary.yaml",
-      "sha256": "52ccb76a68557489be5a7a615b35d60480e72b697d51e44c6d5de24105f579ff"
+      "sha256": "1b4897d39c15ee814ee464ce4b72dde198e4dd6cfeab4b6a203b3e482e64860a"
     },
     {
       "path": "curriculum/l2-uk-en/a2/vocative-expanded/activities.yaml",
@@ -13318,7 +13318,7 @@
     },
     {
       "path": "site/src/content/docs/a2/aspect-concept.mdx",
-      "sha256": "3b76d4f79bd2519e0ea7111e8cd6c231ef05aade7893903d6f0f074344603a34"
+      "sha256": "141564df9047474507b3c6d6ff7fe074e3e3531a3b29da4748b084057bded646"
     },
     {
       "path": "site/src/content/docs/a2/aspect-in-past.mdx",
@@ -13326,7 +13326,7 @@
     },
     {
       "path": "site/src/content/docs/a2/aspect-in-vocabulary.mdx",
-      "sha256": "7e77b732025feb71ac6b446e7d46484b110e9ba8f2e8c8829fd486d57d5c10fd"
+      "sha256": "53c7f9574b3080c42bb4e74b6a9d05a2e10ae1f3f507ad6964927bc38e19322d"
     },
     {
       "path": "site/src/content/docs/a2/aspect-mastery.mdx",
@@ -13334,7 +13334,7 @@
     },
     {
       "path": "site/src/content/docs/a2/because-and-although.mdx",
-      "sha256": "1a822bbb8f1db537470b95c3f81d96126a84946f32f3d46d0ec6a05d884b5935"
+      "sha256": "4a5ac026fc4a8a3be1b428dbc16b437eb0a7ab2e4eb8e59bdaad5417d044c919"
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-cases.mdx",
@@ -13350,7 +13350,7 @@
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-genitive.mdx",
-      "sha256": "359086d408b4624f7e741400a51bbe5c1e13f956c4a0984733ee7ab392b831dd"
+      "sha256": "7f49f5f06d91c43b18a4316f5183dc4c9f06cd2d042c9f874f70fd32775ec7fb"
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-instrumental.mdx",
@@ -13374,7 +13374,7 @@
     },
     {
       "path": "site/src/content/docs/a2/dative-nouns.mdx",
-      "sha256": "6d4f682eaf16da04965a06bff7ce6fb37db648d0357eed24ef1c12275a826ebd"
+      "sha256": "f9e413e09a4d44344ec486304a3423b3044b8fbdab1fde028d9eec44ceef5e46"
     },
     {
       "path": "site/src/content/docs/a2/dative-pronouns.mdx",
@@ -13390,11 +13390,11 @@
     },
     {
       "path": "site/src/content/docs/a2/education-and-work.mdx",
-      "sha256": "05f1a5859938367abc7eada88d6d7e58338076d4395276af795eeca459f9c3f1"
+      "sha256": "92712fd49a9871520f6f3d0c7863f76a9f2ced50b5223817d07d8804ea27b01a"
     },
     {
       "path": "site/src/content/docs/a2/euphony-advanced.mdx",
-      "sha256": "350eb6e43a8194339dbda2ea258a60315fa9b4b0212ed8131343c8de2a40a909"
+      "sha256": "51ba846c275450a2142637422e2803e45ad09cfe9322802150bddb0bf8e390d6"
     },
     {
       "path": "site/src/content/docs/a2/foundations-practice.mdx",
@@ -13402,7 +13402,7 @@
     },
     {
       "path": "site/src/content/docs/a2/genitive-adjectives-pronouns.mdx",
-      "sha256": "bd39c7106536b50d540fe60f1ae02a1a83d06a2d1c4564a3e093b14e5ed71f7a"
+      "sha256": "c007240a42f16d2ae62597610a13b5b43f451a5775f65fd8252883e058477397"
     },
     {
       "path": "site/src/content/docs/a2/genitive-dates-numbers.mdx",
@@ -13410,19 +13410,19 @@
     },
     {
       "path": "site/src/content/docs/a2/genitive-intro.mdx",
-      "sha256": "63f804458a6301c0a28c64b071697b5abd0a7ad78559d463565a0ca212606be5"
+      "sha256": "a38db927efb811619562d8ade4712a34d0d79a550829ee0cbaa5d327a576cdcd"
     },
     {
       "path": "site/src/content/docs/a2/genitive-plural.mdx",
-      "sha256": "4cdf024f9283d81f97b8d90cdf0a6136e20dd95814426685c859ea6f43e4ed99"
+      "sha256": "a38c3912a9bbfd05fa987c91f8dc19e1ab9fa5d39250c019b32f30a4251068e7"
     },
     {
       "path": "site/src/content/docs/a2/genitive-prepositions-direction.mdx",
-      "sha256": "c13a25543c172f57a9cb5aeed6043930374b1b2c4feaae492ba3cfca9068b44a"
+      "sha256": "4728ffb34a39dbd3d784f4a7a3693678af5efa4497302d967bf89beb9adef07d"
     },
     {
       "path": "site/src/content/docs/a2/genitive-prepositions-purpose.mdx",
-      "sha256": "08be3a2642852ea2d88433d16fe2488e5de8ca55a54757dbf6da2a5acdc50d9b"
+      "sha256": "513ab68a35d36f1a5e3d26417245133ef8e8652c0c534c0b20b4dd70a62c9480"
     },
     {
       "path": "site/src/content/docs/a2/genitive-prepositions-source.mdx",
@@ -13434,7 +13434,7 @@
     },
     {
       "path": "site/src/content/docs/a2/imperative-complete.mdx",
-      "sha256": "114ec3b57456a8d9437fa31f358a6b48d9b52ac6909124430227d57e77ac1e79"
+      "sha256": "ee1a5c6eeea73a741cf1579e71329618e924c868cad86568c8f9d6e682fbfe85"
     },
     {
       "path": "site/src/content/docs/a2/indefinite-negative-pronouns.mdx",
@@ -13474,15 +13474,15 @@
     },
     {
       "path": "site/src/content/docs/a2/metalanguage-morphology.mdx",
-      "sha256": "1fea0016d2ae59a2b824be8ce44fe351b45ec8f87ec4791d333ad3cfb23251c0"
+      "sha256": "4689352a270168d8b728a2313e265af957c5650d899c074b46b0e201081c5cd9"
     },
     {
       "path": "site/src/content/docs/a2/metalanguage-phonetics.mdx",
-      "sha256": "b28259c2e4fcf915d5559c46ef81cb5830db402d0ed7fe008c777f0e1db41baa"
+      "sha256": "6933794759c67b44a6091f95706bf21df7a9bbd9c50515528703d003ad5b8818"
     },
     {
       "path": "site/src/content/docs/a2/metalanguage-sentences-and-classroom.mdx",
-      "sha256": "01201c2b100746fe1991a1da6a8abc0b0d6a4eb16985f2b705963d8f8d8709b2"
+      "sha256": "acdb6897a47d08791c6d9208d9e31f617e2926bb11b5afc763a9ec91ca27fe94"
     },
     {
       "path": "site/src/content/docs/a2/metalanguage-syntax-cases.mdx",
@@ -13498,11 +13498,11 @@
     },
     {
       "path": "site/src/content/docs/a2/motion-verbs.mdx",
-      "sha256": "94c1e4158dc9120e881ba4c31935c36400e1d00c6f199bd8ca23eef7479d675d"
+      "sha256": "6eef91ad867726d308f52275623dfbae317fa690fd81f33dbb7a4b40654c0e3b"
     },
     {
       "path": "site/src/content/docs/a2/nature-and-traditions.mdx",
-      "sha256": "ff2e08eb6dfbe0dc2ff8ce054c60c8118b9237d97f65934db68a8dba751dee79"
+      "sha256": "c8bde0806828831d6cba4958ba88f6ce94f5db39ada1443d94b67cc8b4181111"
     },
     {
       "path": "site/src/content/docs/a2/numerals-and-cases.mdx",
@@ -13522,43 +13522,43 @@
     },
     {
       "path": "site/src/content/docs/a2/preferences-and-choices.mdx",
-      "sha256": "e0d0205dbbfc5b6d61c7ef31997705312f04939f677365e8d757240bb7e17a14"
+      "sha256": "5ef893eabd416bea4acd302f7d8a8b165002642bd210b926656ea8aab88b6681"
     },
     {
       "path": "site/src/content/docs/a2/purpose-clauses.mdx",
-      "sha256": "ddd8df0864df78309690a03654d7fc53ac7c4d675f91ee4f201c27f45250994d"
+      "sha256": "533765ebef5805fa6de531647b18d3e016ebc81a0fd8273e4ee38a923e407135"
     },
     {
       "path": "site/src/content/docs/a2/real-conditionals.mdx",
-      "sha256": "1fb4427c561d96554109a5d579e925261dae132d98ce7e756cbe11865e791d98"
+      "sha256": "55f1c68d64db8e2113501c1ffeec520bc55f34fedc30b8db02a056bbc2096dc2"
     },
     {
       "path": "site/src/content/docs/a2/relative-clauses.mdx",
-      "sha256": "2009df2a35cbbedd1b1b0a3708cd213c5b74e98d541b5e95e034f47629973f81"
+      "sha256": "f14e0845feba4d914159db0e87afaff99558066e227584d661b9daf19623a8c5"
     },
     {
       "path": "site/src/content/docs/a2/services-and-communication.mdx",
-      "sha256": "7aca5cc5c5f7a02678ff1eda0280fed50f5028656adf9f88652c029d37b013ee"
+      "sha256": "0420d628d6e83e032d8f1e0f5a0efd40b96ccf11ffafd06a8e6c0b179b777aa4"
     },
     {
       "path": "site/src/content/docs/a2/shopping-and-health.mdx",
-      "sha256": "919cf10dfebc967f083fda140ae29f3e6ef2ed94704f5f67773e4a52ac3a39ce"
+      "sha256": "40a43217bb3b6ae5b6f817b427d5fa0c16c64a015ca9588a8fbac02dbe721a6d"
     },
     {
       "path": "site/src/content/docs/a2/sviy-and-sebe.mdx",
-      "sha256": "65b451ffdc4712530f2dcf1d89a5a0d9c9ace1ec3bdc77e33d2894095cb7cfb6"
+      "sha256": "e2d5de518e8fe51563e1e4482e5784044568e88b242536bc716d1f9f0bcdf82a"
     },
     {
       "path": "site/src/content/docs/a2/synonyms-antonyms-style.mdx",
-      "sha256": "f1901dbd8a930520b7d83917a8a1e965b2262d5b0c350de16de4318e6397f99d"
+      "sha256": "e8e8a3428646ced5840cee93a611703181cf74fe1c56db63f20f7fe3e5e038e7"
     },
     {
       "path": "site/src/content/docs/a2/synthetic-future.mdx",
-      "sha256": "69db92bbeaec135f41a0e9bb3c2ab2908c5549bc2b156d2e27aa171a906a6f2a"
+      "sha256": "ed7e66dff7030d8b7e667d9698cb228be84eadd5e1cacc82ac7a086260f6b4b2"
     },
     {
       "path": "site/src/content/docs/a2/telling-stories-and-travel.mdx",
-      "sha256": "7e67d157ba4808d28cfc3adf05be238151f550695f865ae67c8bc48ebebdf39d"
+      "sha256": "21bb4b43562d39f173230bd592d87becd583cb817d690478af3b91c6b182ad7e"
     },
     {
       "path": "site/src/content/docs/a2/vocative-expanded.mdx",
@@ -13626,15 +13626,15 @@
     },
     {
       "path": "site/src/content/docs/b1/aspect-past-tense.mdx",
-      "sha256": "fb00703401c79422a5d3de6ad1f398698209625a557c3bbb4abab1d8c0a12cb8"
+      "sha256": "8ad4b5bac33b94b9fbf4cbc2de5b8fc66d951868b96a02b28ac2425529afaf03"
     },
     {
       "path": "site/src/content/docs/b1/b1-baseline-future-aspect.mdx",
-      "sha256": "9b60c0c2f19858cd9b3b7c96c24843f3964561d17339dea46d296333474c7591"
+      "sha256": "f1b69aa2787ef422f0f2a03503fde877a807820a7ab8b399ee6d5e8ab192bf8f"
     },
     {
       "path": "site/src/content/docs/b1/b1-baseline-past-present.mdx",
-      "sha256": "67ce45848f35f10edf5bd0206dbc1b0c6ca1f3fca35bace7300f2199b59aa1a0"
+      "sha256": "0440439cb216a2cceef35464ffebda3d4f928c84d7fb04ee2d24af1f4b094bd5"
     },
     {
       "path": "site/src/content/docs/b1/cases-with-ordinal-numerals.mdx",
@@ -13658,7 +13658,7 @@
     },
     {
       "path": "site/src/content/docs/b1/checkpoint-morphophonemics.mdx",
-      "sha256": "f39c85cbec9a5bef751680367be3f1367cb9839a11ccd3dc379f1c0dcf49f1a4"
+      "sha256": "432ac9f6d74602fbd2bae5f802430cd3b74b87d1ce8f8d6fe7d8a57f28a7813c"
     },
     {
       "path": "site/src/content/docs/b1/checkpoint-motion.mdx",
@@ -13686,7 +13686,7 @@
     },
     {
       "path": "site/src/content/docs/b1/complex-subordinate-concess.mdx",
-      "sha256": "375611b53ef5282462b092f50eb23e990acf5e0999ef438d1207994a9073ed7e"
+      "sha256": "ec84b25c84db08784b7ca9d6e432f8afc0403ccfdccce88994e064ef43243b9e"
     },
     {
       "path": "site/src/content/docs/b1/complex-subordinate-condition.mdx",
@@ -13726,7 +13726,7 @@
     },
     {
       "path": "site/src/content/docs/b1/daily-life-and-routines.mdx",
-      "sha256": "fee4c82b98bde0f226216bd00e62ac909af2ffbf25cb3285acf64e625ef956b0"
+      "sha256": "cc095bdc583a893db3a7827c1032cba2faa9f231700c47450e139aba585ebda6"
     },
     {
       "path": "site/src/content/docs/b1/dative-nuances.mdx",
@@ -13830,11 +13830,11 @@
     },
     {
       "path": "site/src/content/docs/b1/noun-subclasses-hissing.mdx",
-      "sha256": "b6bb26d715791244584165d766e3ae56a71d7eda3e671321b4c089c297bc93fb"
+      "sha256": "6fae1d12981f468520f14dd5e7a45123b35bfb78e23882c8204acd7b0df3cc15"
     },
     {
       "path": "site/src/content/docs/b1/noun-subclasses-masculine.mdx",
-      "sha256": "c2d3cf308e161c58797c04176c503e5f1ae90c4b195a6f2dbbefed50bdc0b1a8"
+      "sha256": "6b783291ed27e4d044c6ce3921420146b69f25c29d3024de26dc0b212c13db39"
     },
     {
       "path": "site/src/content/docs/b1/participle-phrases.mdx",
@@ -13854,7 +13854,7 @@
     },
     {
       "path": "site/src/content/docs/b1/people-and-relationships.mdx",
-      "sha256": "b879edb6ef6db4dbafaa38e58e39d51951d7d006665bbde2f5e929cbc5e3ceb9"
+      "sha256": "b4a6570286d2783878ba10195a4c423b61ce72868ae18b7350aa2be68b1bd735"
     },
     {
       "path": "site/src/content/docs/b1/places-and-locations.mdx",
@@ -13910,7 +13910,7 @@
     },
     {
       "path": "site/src/content/docs/b1/simplification-consonants.mdx",
-      "sha256": "b13285041d55b8a74c3dcf787ca71ae0291c9afb08ab6336342956c12c828456"
+      "sha256": "3df23e5efc18695596fef4ee1fcad1266925cc4530179faf6b2a35df4cc46114"
     },
     {
       "path": "site/src/content/docs/b1/society-and-media.mdx",
@@ -14042,7 +14042,7 @@
     },
     {
       "path": "site/src/content/docs/b2/conditional-mood-particles.mdx",
-      "sha256": "4b2c23dd52a408dd6133993853ac1058cedafa2804dd52241e73351371402406"
+      "sha256": "1ba160059895f5342b9e42b21a13fa5d196d9182ad754e5b8d414da3180c0f9f"
     },
     {
       "path": "site/src/content/docs/b2/correlative-constructions.mdx",
@@ -14090,11 +14090,11 @@
     },
     {
       "path": "site/src/content/docs/b2/idioms-nature.mdx",
-      "sha256": "94995b8203d4ce8297e91ff2a40f84c6ce283da6eabcba346b3991946e4511bd"
+      "sha256": "4db0e2ea253a43839f51ea1f20582550cb386fd94a810961e1c93c5df9807a85"
     },
     {
       "path": "site/src/content/docs/b2/idioms-somatic.mdx",
-      "sha256": "5a7745774487fccc8cb3a220c5680d40c97b24560849d25607d3f651b2a5aea9"
+      "sha256": "815c13555ea1f174e16d9e5e571a0df08c560b826040d76930cd1f9119502ec7"
     },
     {
       "path": "site/src/content/docs/b2/index.mdx",
@@ -14134,7 +14134,7 @@
     },
     {
       "path": "site/src/content/docs/b2/mystetstvo-i-literatura.mdx",
-      "sha256": "2bfbe134ee5594c7b200d7265097ab38560866adc74347a3293398960f21b9b1"
+      "sha256": "e4162c54b3d0ba864685d3807a481dee39c6ec97ac2b088169f0491d7316861b"
     },
     {
       "path": "site/src/content/docs/b2/nauka-i-doslidzhennia.mdx",
@@ -14150,11 +14150,11 @@
     },
     {
       "path": "site/src/content/docs/b2/numeral-declension-compound-numbers.mdx",
-      "sha256": "f6ad9cd9e6c6e55bf4f664136aeb21fff02d272a3c8054ae99079caff49dc8d1"
+      "sha256": "aa82be41cacf70f00297250ef049695858a2156c75706e31bb721946ab836924"
     },
     {
       "path": "site/src/content/docs/b2/numeral-declension-time-dates.mdx",
-      "sha256": "f02af2337e81cdd1d575e3e4a024c56c3fe1f10d52bcbc512adafc053123730a"
+      "sha256": "3236b1da29b81d29656791e1d4c2ceb34362c9fb24d14ff7bd94bd8deb8bcea2"
     },
     {
       "path": "site/src/content/docs/b2/parenthetical-expressions.mdx",
@@ -14202,7 +14202,7 @@
     },
     {
       "path": "site/src/content/docs/b2/presentation-skills.mdx",
-      "sha256": "abfa5ded5ee2e42a6e9747fd42a966a6f7edc03ac26779df6f6257fb7f9b7994"
+      "sha256": "f5f8b507305c8719c44d673d222967f1e7162f6cef0ac32d13d1fae2c75cb325"
     },
     {
       "path": "site/src/content/docs/b2/professional-email-advanced.mdx",
@@ -14210,7 +14210,7 @@
     },
     {
       "path": "site/src/content/docs/b2/professional-email-basics.mdx",
-      "sha256": "4a715ec72f95f3cd01f35461e4c135289c556451f42c078349f732f8b1272dd8"
+      "sha256": "eef14267dbafbc224344593e0ee012dbc66459ae578b46fddeba27b972e922b4"
     },
     {
       "path": "site/src/content/docs/b2/professional-reports.mdx",
@@ -14298,11 +14298,11 @@
     },
     {
       "path": "site/src/content/docs/b2/tekhnolohii-ta-shi.mdx",
-      "sha256": "f2de75b93a6fa9c5f1eea7a23001f117ea72bb71ee750229477246e772c226d9"
+      "sha256": "1711d312a8b8bf78805dc85168c145fde641628f2d939ba2b6ef952765734243"
     },
     {
       "path": "site/src/content/docs/b2/text-analysis.mdx",
-      "sha256": "3bfa55a58170c9d27411a9f7cd06850076fb8131b78e177be579d8ca2432ba26"
+      "sha256": "963389e40b5937339074021466982028f350afd57526201a23cf4b870adf3ec8"
     },
     {
       "path": "site/src/content/docs/b2/third-person-plural-passive.mdx",
@@ -14326,7 +14326,7 @@
     },
     {
       "path": "site/src/content/docs/b2/word-formation-place-object-names.mdx",
-      "sha256": "542e58f7604c42a6cef5f953729329978ef1fc7841430037ae34f1cbeff345c8"
+      "sha256": "0222dcbdf9ef737a5dc634809a9934e7d0a429aca77cdcfc276229309f3c8f2e"
     },
     {
       "path": "site/src/content/docs/b2/zdorovya-i-medytsyna.mdx",

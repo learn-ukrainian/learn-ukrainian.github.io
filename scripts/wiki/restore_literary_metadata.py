@@ -98,6 +98,8 @@ def _ensure_columns_and_indexes(conn: sqlite3.Connection) -> list[str]:
 
     conn.execute("CREATE INDEX IF NOT EXISTS idx_literary_period ON literary_texts(language_period)")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_literary_work_id ON literary_texts(work_id)")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_literary_source_file ON literary_texts(source_file)")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_literary_chunk_id ON literary_texts(chunk_id)")
     conn.execute(
         "CREATE INDEX IF NOT EXISTS idx_literary_period_genre "
         "ON literary_texts(language_period, genre)"

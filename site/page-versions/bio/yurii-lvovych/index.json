@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/yurii-lvovych",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "8e6fa22748a612d8fc8b9b476b69e11e52f22f80ce84cd3d80ae10f41e7a762a"
+  },
+  "kept": []
+}

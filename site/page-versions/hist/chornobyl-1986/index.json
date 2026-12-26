@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/chornobyl-1986",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "f0545505c4bc0ee04b70994c076ceb020612eea2ae8db488f8181bb9ce64295d"
+  },
+  "kept": []
+}

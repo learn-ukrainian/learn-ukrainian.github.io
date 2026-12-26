@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+import yaml
 
 from scripts.review import teacher_read as tr
 
@@ -23,7 +24,7 @@ VALID_VERDICTS = {
     "ukrainian_check": VALID_OWNER_COMMENT_URL.replace("800000001", "800000002"),
     "final_read": VALID_OWNER_COMMENT_URL.replace("800000001", "800000003"),
 }
-VALID_ROLES = {"writer": "claude-opus-5-6", "editor": "gpt-6.3-astra", "reviewer": "gpt-6.2-sol"}
+VALID_ROLES = {"writer": "claude-opus-5-6", "editor": "gpt-6.3-astra", "reviewer": "gemini-4-neon"}
 
 
 def _answer(root: Path, page: str, points: list[dict[str, str]] | None = None, *, fingerprint: str | None = None) -> str:
@@ -327,7 +328,7 @@ def test_changed_learner_text_or_stress_invalidates_record_but_metadata_does_not
         text="Князь їхав до міста.",
         card="коза́к",
         extra={
-            "whats_new": {"published": "2026-12-26T12:00:00Z", "uk": "Інший анонс."},
+            "whats_new": {"published": "2026-12-26T12:00:00Z", "uk": "Коротко."},
             "maps": ['<svg viewBox="0 0 9 9"><path d="M9,9"/><text>Київ</text></svg>'],
         },
     )
@@ -679,6 +680,121 @@ def test_waiting_list_is_strictly_shrink_only_against_git_base(tmp_path: Path) -
     assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 2)
 
 
+FROZEN_MARK = """<MarkTheWords client:only='react' isUkrainian={false}>
+  <MarkTheWordsActivity instruction="Позначте дієслово." text="Я довго писав звіт." correctWords={JSON.parse(`["писав"]`)} />
+</MarkTheWords>"""
+REPAIRED_MARK = (
+    "<MarkTheWords client:only='react' isUkrainian={true} "
+    'instruction="Позначте дієслово." text="Я довго писав звіт." answers={JSON.parse(`["писав"]`)} />'
+)
+MARK_WORDS = {"instruction": "Позначте дієслово.", "text": "Я довго писав звіт.", "answers": ["писав"]}
+ORDER = """<Unjumble client:only='react' items={JSON.parse(`[{"jumbled": "вдома / Я", "answer": "Я вдома."}]`)} />"""
+ORDER_WORDS = {"items": [{"jumbled": "вдома / Я", "answer": "Я вдома."}]}
+
+
+def _astro_prop(value: object) -> list[object]:
+    if isinstance(value, list):
+        return [1, [_astro_prop(item) for item in value]]
+    return [0, {k: _astro_prop(v) for k, v in value.items()} if isinstance(value, dict) else value]
+
+
+def _write_exercise_page(root: Path, exercises: list[tuple[str, dict[str, object]]], source: str, prose: str = "Прочитайте текст.") -> str:
+    """Write the page source and the page Astro builds from it. Return its fingerprint."""
+    mdx = root / "site/src/content/docs/b1/verbs.mdx"
+    mdx.parent.mkdir(parents=True, exist_ok=True)
+    mdx.write_text(f"---\ntitle: Дієслова\n---\n{source}\n\n{prose}\n", encoding="utf-8")
+    islands = "".join(
+        f"<astro-island props='{json.dumps({k: _astro_prop(v) for k, v in props.items()}, ensure_ascii=False)}' "
+        f"opts='{json.dumps({'name': name, 'value': 'react'}, separators=(',', ':'))}'></astro-island>"
+        for name, props in exercises
+    )
+    html = root / "site/dist/b1/verbs/index.html"
+    html.parent.mkdir(parents=True, exist_ok=True)
+    html.write_text(f"<html><body><main><h1>Дієслова</h1><p>{prose}</p>{islands}</main></body></html>", encoding="utf-8")
+    return tr.extract_page_content("b1/verbs", root=root, dist=root / "site/dist").fingerprint
+
+
+def _exercise_repair_faults(root: Path, fault: str | None = None) -> tuple[list[str], list[str]]:
+    """Repair both exercises of a pre-check page, with one fault. Return the faults without and with the built page."""
+    _init_git_repo(root)
+    lesson = root / "curriculum/l2-uk-en/b1/verbs"
+    lesson.mkdir(parents=True)
+    (lesson / "module.md").write_text("Прочитайте текст.\n", encoding="utf-8")
+    (lesson / "activities.yaml").write_text("answers: [писав]\n", encoding="utf-8")
+    frozen_import = "import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';\n"
+    code = {
+        "component": root / "site/src/components/MarkTheWords.tsx",
+        "other-page": root / "site/src/content/docs/b1/nouns.mdx",
+        "frontend-scope": root / "scripts/ci/frontend_change_denominator.json",
+    }
+    for file in code.values():
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text("export default () => text;\n", encoding="utf-8")
+    old = _write_exercise_page(
+        root,
+        [("Unjumble", ORDER_WORDS), ("MarkTheWords", {} if fault == "exercise-gone" else {"isUkrainian": False})],
+        frozen_import + ORDER + "\n\n" + FROZEN_MARK.replace(" isUkrainian={false}", "" if fault == "exercise-gone" else " isUkrainian={false}"),
+    )
+    waiting = tr.waiting_path(root)
+    waiting.parent.mkdir(parents=True)
+    waiting.write_text(json.dumps({} if fault == "not-listed" else {"b1/verbs": old}), encoding="utf-8")
+    _git(root, "add", "curriculum", "plans", "scripts", "site/src")
+    _git(root, "commit", "-m", "base")
+
+    if fault == "activities":
+        (lesson / "activities.yaml").write_text("answers: [довго]\n", encoding="utf-8")
+    if fault == "lesson-text":
+        (lesson / "module.md").write_text("Прочитайте цей текст.\n", encoding="utf-8")
+    if fault in code:
+        code[fault].write_text("export default () => 'Інший текст.';\n", encoding="utf-8")
+    mark, words = REPAIRED_MARK, dict(MARK_WORDS)
+    if fault == "answer":
+        mark, words["answers"] = mark.replace('`["писав"]`', '`["довго"]`'), ["довго"]
+    new = _write_exercise_page(
+        root,
+        [("Unjumble", ORDER_WORDS | {"isUkrainian": True}), ("MarkTheWords", {"isUkrainian": True} | words)],
+        ORDER.replace(" />", " isUkrainian={true} />") + "\n\n" + mark,
+        "Прочитайте довгий текст." if fault == "word-outside" else "Прочитайте текст.",
+    )
+    html = root / "site/dist/b1/verbs/index.html"
+    built = html.read_text(encoding="utf-8")
+    built_changes = {
+        "built-text": ("Прочитайте", "Перепишіть"),
+        "built-answer": ('[0, "писав"]', '[0, "довго"]'),
+        "exercise-gone": (built[built.rindex("<astro-island"):], "</main></body></html>"),
+    }
+    if fault in built_changes:
+        assert built_changes[fault][0] in built
+        html.write_text(built.replace(*built_changes[fault]), encoding="utf-8")
+        new = tr.extract_page_content("b1/verbs", root=root, dist=root / "site/dist").fingerprint
+    if fault == "typed-by-hand":
+        new = "sha256-v2-b64:" + "A" * 43
+    waiting.write_text(json.dumps({"b1/verbs": new}), encoding="utf-8")
+    return (
+        tr.check_all(root=root, no_dist=True, base_ref="main")[0],
+        tr.check_all(root=root, dist=root / "site/dist", base_ref="main")[0],
+    )
+
+
+def test_repaired_exercise_moves_its_fingerprint_without_a_new_reading(tmp_path: Path) -> None:
+    """Defect class: a dead exercise stays dead because its repair moves the fingerprint though no word changed."""
+    assert _exercise_repair_faults(tmp_path) == ([], [])
+
+
+@pytest.mark.parametrize("fault", ["answer", "word-outside", "activities", "lesson-text", "component", "other-page", "frontend-scope", "not-listed"])
+def test_exercise_repair_that_changes_words_or_sources_needs_a_reading(tmp_path: Path, fault: str) -> None:
+    """Defect class: changed words, any other changed file, or an unlisted page pass as the repair of an exercise."""
+    without_page, with_page = _exercise_repair_faults(tmp_path, fault)
+    assert any("before-check.json" in f and "b1/verbs" in f for f in without_page)
+    assert any("before-check.json" in f and "b1/verbs" in f for f in with_page)
+
+
+@pytest.mark.parametrize("fault", ["built-text", "built-answer", "exercise-gone", "typed-by-hand"])
+def test_exercise_repair_must_match_the_built_page(tmp_path: Path, fault: str) -> None:
+    """Defect class: a template or component shows other words than the source, or the new fingerprint is not that of the page."""
+    assert any("b1/verbs" in f for f in _exercise_repair_faults(tmp_path, fault)[1])
+
+
 def test_sound_redo_cannot_drop_teacher_invalidation(tmp_path: Path) -> None:
     _real_a1_lesson(tmp_path)
     path = tr.workflow_path_for_page("a1/lesson-01", tmp_path)
@@ -737,7 +853,7 @@ def test_open_must_and_unproved_decline_block_publication(tmp_path: Path) -> Non
     old_fp = "sha256-v2-b64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
 
     def write_rec(must: list[dict[str, object]], **overrides: object) -> list[str]:
-        points = [{"place": str(m["place"]), "issue": str(m["issue"]), "quote": "Original wording"} for m in must]
+        points = [{"place": str(m["place"]), "issue": str(m["issue"]), "quote": "Original wording" if m["status"] == "repaired" else "Коротко."} for m in must]
         response = _answer(tmp_path, "bio/franko", points, fingerprint=old_fp) + "\n" + _answer(tmp_path, "bio/franko")
         rec = {
             "page": "bio/franko",
@@ -1890,7 +2006,7 @@ def test_case_8f_8g_bio_and_hist_work_without_workflow_file_while_other_kinds_re
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=_answer(tmp_path, 'bio/corrected-bio'),
+        response=_answer(tmp_path, 'bio/corrected-bio'), verdicts=VALID_VERDICTS, **VALID_ROLES,
         root=tmp_path,
     )
     assert f1 == []
@@ -1905,7 +2021,7 @@ def test_case_8f_8g_bio_and_hist_work_without_workflow_file_while_other_kinds_re
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=_answer(tmp_path, 'bio/new-bio'),
+        response=_answer(tmp_path, 'bio/new-bio'), verdicts=VALID_VERDICTS, **VALID_ROLES,
         root=tmp_path,
     )
     _, f3 = tr.record_reading(
@@ -1915,7 +2031,7 @@ def test_case_8f_8g_bio_and_hist_work_without_workflow_file_while_other_kinds_re
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=_answer(tmp_path, 'hist/new-hist'),
+        response=_answer(tmp_path, 'hist/new-hist'), verdicts=VALID_VERDICTS, **VALID_ROLES,
         root=tmp_path,
     )
     assert f2 == [] and f3 == []
@@ -3332,7 +3448,7 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
 def test_case_4_30_4_31_every_linked_ticket_is_checked(word: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """An unchecked box on the second ticket cannot disappear behind a clean first one."""
     pr = tmp_path / "pr.json"
-    pr.write_text(json.dumps({"body": f"Refs #9\n{word} #12", "comments": [], "reviewThreads": []}))
+    pr.write_text(json.dumps({"body": f"Refs #9\n{word} #12", "comments": [], "reviewThreads": [], "files": []}))
     tickets = {9: "", 12: "- [ ] Listen again"}
     monkeypatch.setattr(tr, "fetch_ticket", lambda n: {"body": tickets[n], "comments": []}, raising=False)
     args = ["check-conditions", "--pr-json", str(pr), "--linked-issues"]
@@ -3488,6 +3604,7 @@ def test_case_4_14_changing_another_sentence_does_not_repair_a_finding(tmp_path:
         tr.record_reading(
             page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
             must=[{"place": "p1", "issue": "wrong year", "status": "repaired", "proof": "Corrected the year in entry.json:5."}],
+            verdicts=VALID_VERDICTS, **VALID_ROLES,
             before_fingerprint=before.fingerprint, before_text=[snapshot], response=original + "\n" + _answer(tmp_path, page),
             step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
             root=tmp_path,
@@ -3539,11 +3656,11 @@ def test_case_L_h_retyped_fingerprint_cannot_reuse_an_answer(tmp_path: Path, pag
     assert tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0]
 
 
-def test_case_4_14_keeps_each_repair_round_even_when_the_plan_changes(tmp_path: Path) -> None:
+def test_case_4_14_keeps_each_repair_round_with_the_current_plan(tmp_path: Path) -> None:
     page = "bio/test-person"
     answers, fixes, originals = [], [], []
     for i, sentence in enumerate(("First mistake.", "Second mistake.", "Correct.")):
-        _write_bio(tmp_path, text=sentence, extra={"role": sentence})
+        _write_bio(tmp_path, text=sentence)
         points = []
         if i < 2:
             originals.append(tr.extract_page_content(page, root=tmp_path))
@@ -3553,6 +3670,7 @@ def test_case_4_14_keeps_each_repair_round_even_when_the_plan_changes(tmp_path: 
         answers.append(_answer(tmp_path, page, points))
     _, faults = tr.record_reading(
         page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+        verdicts=VALID_VERDICTS, **VALID_ROLES,
         must=fixes, before_fingerprint=originals[0].fingerprint,
         before_text=[tr._save_read_text(tmp_path, version) for version in originals],
         response="\n".join(answers), root=tmp_path,
@@ -3592,7 +3710,7 @@ def test_case_4_14_accepts_a_repaired_line_as_the_reader_saw_it(tmp_path: Path, 
     tr.prepare_reading(page, out_dir=out, tutor_path=tutor, root=tmp_path, skip_screenshot=True)
     point = {"place": "p1", "issue": "typo"}
     original = _answer(tmp_path, page, [{**point, "quote": (out / "page.txt").read_text().strip()}])
-    _write_bio(tmp_path, text="Other change.")
+    _write_bio(tmp_path, text="Other change.", extra={"role": "term", "name": "Its meaning."})
     for fixed in (False, True):
         if fixed:
             markdown.write_text("Correct.")
@@ -3611,6 +3729,8 @@ def test_case_4_14_accepts_a_repaired_line_as_the_reader_saw_it(tmp_path: Path, 
     pytest.param("I will approve {page} {fp} once the sound is repaired", False, id="4-02"),
     pytest.param("Approved {page}\n{fp}", True, id="4-03"),
     pytest.param("Approved {page} {fp}, no changes needed", True, id="4-04"),
+    pytest.param("OK to publish {page} {fp}.", True, id="4-05-alone"),
+    pytest.param("Approved {page} {fp}. Looks good!", True, id="H-13"),
     pytest.param("Approved {page}\n{fp}\nOK to publish", True, id="4-05"),
     pytest.param("The owner says approve {page} {fp}", False, id="4-06"),
     pytest.param("Approved by the owner: {page} {fp}", False, id="4-06-relay"),
@@ -3655,18 +3775,46 @@ def test_case_4_07_old_owner_comment_cannot_be_redated_in_the_record(tmp_path: P
     assert check() == []
 
 
-@pytest.mark.parametrize(("note", "accepted"), [
-    pytest.param("The owner should decide.", False, id="4-25"),
-    pytest.param("Open questions: all answered\nQuestion for the owner: none", True, id="4-26"),
-    pytest.param("Question for the owner: keep this example?", False, id="question"),
-    pytest.param("Question for the owner: none\nQuestion for the owner: keep it?", False, id="duplicate"),
+@pytest.mark.parametrize("note", [
+    "Questions for the owner: none",
+    "**Question for the owner:** none.",
+    "- No question for the owner",
+    "Open questions: all answered",
+    "## Owner questions: answered: keep both photos",
+    "1. Should the owner keep the photo? Settled: yes, keep it.",
+    "The owner approved the photo on 24 December.",
 ])
-def test_case_4_25_4_26_require_one_owner_question_field(tmp_path: Path, note: str, accepted: bool) -> None:
-    dist = _real_a1_lesson(tmp_path, 5)
-    _settle_lesson(tmp_path, 5, 11)
-    (tmp_path / "plans/a1-course/lessons/lesson-05/edit-notes.md").write_text(note)
-    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
-    assert (not faults) == accepted, faults
+def test_settled_owner_lines_need_no_owner_reading(tmp_path: Path, note: str) -> None:
+    """Defect class (4-26): honest notes without an open question are refused."""
+    assert _owner_line_faults(tmp_path, note) == []
+
+
+@pytest.mark.parametrize("note", [
+    pytest.param("The owner should decide whether to keep this.", id="N-13"),
+    pytest.param("Operator: keep it?", id="operator"),
+    pytest.param("## Questions for the owner", id="heading"),
+    pytest.param("*Owner:*\n- Keep the photo?", id="italic-title"),
+    pytest.param("**Owner**\n\nKeep the photo?", id="bare-title"),
+    pytest.param("For the owner\n\n- Keep the photo?", id="for-owner"),
+    pytest.param("## Questions for the owner\n- Answered: keep the caption.\n- Keep the photo?", id="settled-first-entry"),
+    pytest.param("This needs the owner's\ndecision.", id="wrapped"),
+    pytest.param("Second question for the owner: keep or drop the metro photo.", id="no-question-mark"),
+    pytest.param("| Photo | ask the owner |", id="table"),
+    pytest.param("Question for the owner, not yet answered: keep or drop the photo.", id="not-yet-answered"),
+    pytest.param("Owner question: settled:", id="empty-answer"),
+    pytest.param("Owner question: answered: keep it?", id="answer-asks"),
+])
+def test_case_n13_owner_line_is_open_by_default(tmp_path: Path, note: str) -> None:
+    """Defect class (N-13, 4-25): an owner question passes because its wording or place is not recognised."""
+    faults = _owner_line_faults(tmp_path, "Questions for the owner: none\n" + note)
+    assert any(f"line 2: “{note.splitlines()[0]}”" in fault for fault in faults), faults
+
+
+def _owner_line_faults(root: Path, note: str) -> list[str]:
+    dist = _real_a1_lesson(root, 5)
+    _settle_lesson(root, 5, 11)
+    (root / "plans/a1-course/lessons/lesson-05/edit-notes.md").write_text(note)
+    return tr.check_all(root=root, dist=dist, base_ref=None)[0]
 
 
 def test_unreadable_edit_notes_cannot_hide_a_question(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -3705,9 +3853,16 @@ def test_case_4_16_4_17_display_names_cannot_hide_self_review(tmp_path: Path, wr
 
 
 @pytest.mark.parametrize("suffix", [".webp", "@2x.webp"])
-def test_case_4_33_exchanging_life_pictures_invalidates_the_reading(tmp_path: Path, suffix: str) -> None:
-    page = "bio/test-person"
-    src = _write_bio(tmp_path, extra={"opening": {"file": "cover"}, "pictures": [{"file": "inside"}]})
+@pytest.mark.parametrize("page", ["bio/test-person", "hist/test-event"], ids=["4-33", "N-18"])
+def test_swapping_story_pictures_invalidates_the_reading(tmp_path: Path, suffix: str, page: str) -> None:
+    if page.startswith("bio"):
+        src = _write_bio(tmp_path, extra={"opening": {"file": "cover"}, "pictures": [{"file": "inside"}]})
+    else:
+        src = _write_hist(tmp_path)
+        data = json.loads(src.read_text())
+        data["cover"] = {"file": "cover"}
+        data["sections"][0]["blocks"].append({"picture": {"file": "inside"}})
+        src.write_text(json.dumps(data))
     for name in ("cover", "inside"):
         for scale in (".webp", "@2x.webp"):
             src.with_name(name + scale).write_bytes(name.encode())
@@ -3753,5 +3908,324 @@ def test_case_4_11_listened_needs_a_listener_on_the_recording(tmp_path: Path) ->
     fact = next(iter(receipt["sound"].values()))
     fact["listened"] = True
     assert tr.validate_a1_sound_section(receipt)
+    for placeholder in ("todo", "None", "n/a", "script", "checked", "TBD", "unknown", "script checked", "n.a.", "--", "x", "z"):
+        fact["listener"] = placeholder
+        assert tr.validate_a1_sound_section(receipt)
     fact["listener"] = "listener-A"
     assert not tr.validate_a1_sound_section(receipt)
+
+
+@pytest.mark.parametrize("case", ["N-02-plan", "N-02-tutor", "N-11", "N-06", "4-21"])
+def test_invalid_evidence_cannot_be_hidden_by_a_current_last_answer(tmp_path: Path, case: str) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    path = _settle_lesson(tmp_path, 5, 11)
+    data = json.loads(path.read_text())
+    answer = json.loads(data["response"])
+    if case.startswith("N-02"):
+        answer[case.split("-")[-1] + "_sha256"] = "b" * 64
+    elif case == "N-11":
+        point = {"place": "Text", "issue": "wrong year"}
+        answer["must"] = [{**point, "quote": "Absent sentence."}]
+        data["must"] = [{**point, "status": "declined", "proof": "The date is confirmed in plan.md:3."}]
+        data["must_count"] = 1
+    elif case == "N-06":
+        data["verdicts"]["final_read"] = data["verdicts"]["ukrainian_check"]
+    else:
+        data["step_timestamps"]["final_read"] = data["step_timestamps"]["teacher_reread"]
+    if case.startswith("N-02") or case == "N-11":
+        data["response"] = json.dumps(answer) + "\n" + data["response"]
+        data["response_sha256"] = tr.sha256_bytes(data["response"].encode())
+    path.write_text(json.dumps(data))
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0]
+
+
+def test_decline_on_an_earlier_version_survives_the_repair_of_its_passage(tmp_path: Path) -> None:
+    """Defect class: an honest record is refused because a later repair changed the text a declined point quoted."""
+    page = "bio/test-person"
+    _write_bio(tmp_path, text="Old sentence.")
+    before = tr.extract_page_content(page, root=tmp_path)
+    snapshot = tr._save_read_text(tmp_path, before)
+    points = [{"place": "Text", "issue": issue, "quote": "Old sentence."} for issue in ("tone", "wrong year")]
+    first = _answer(tmp_path, page, points)
+    _write_bio(tmp_path, text="New sentence.")
+    settled = [("declined", "The tone follows the plan in scenes.md:5."), ("repaired", "Corrected the year in entry.json:5.")]
+    _, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+        must=[{"place": p["place"], "issue": p["issue"], "status": status, "proof": proof}
+              for p, (status, proof) in zip(points, settled, strict=True)],
+        before_fingerprint=before.fingerprint, before_text=[snapshot], response=first + "\n" + _answer(tmp_path, page),
+        step_timestamps={"teacher_reread": "2026-12-25T10:00:00Z"}, recorded_at="2026-12-25T09:00:00Z", root=tmp_path,
+    )
+    assert not faults, faults
+
+
+@pytest.mark.parametrize("reviewer", ["claude-sonnet-5-6", "gpt-6.2-sol", "kimi-code/k3", "gpt-6-luna", "claude-haiku-5-5"])
+def test_n03_n04_same_family_or_ineligible_reviewer_cannot_approve(tmp_path: Path, reviewer: str) -> None:
+    _real_a1_lesson(tmp_path, 5)
+    data = json.loads(_settle_lesson(tmp_path, 5, 11).read_text())
+    data["reviewer"] = reviewer
+    assert tr.validate_record_data(data["page"], data)
+
+
+@pytest.mark.parametrize("quiz", [False, True], ids=["H-10", "H-14"])
+def test_repair_can_leave_another_occurrence_or_move_the_quiz_key(tmp_path: Path, quiz: bool) -> None:
+    page = "a1/lesson-05"
+    dist = _real_a1_lesson(tmp_path, 5)
+    settled = json.loads(_settle_lesson(tmp_path, 5, 11).read_text())
+
+    def render(corrected: bool) -> str:
+        options = [[0, {"text": [0, word], "correct": [0, (word == "pear") == corrected]}]
+                   for word in ("apple", "pear")]
+        props = {"questions": [1, [[0, {"question": [0, "Which?"], "options": [1, options]}]]]}
+        extra = (f"<astro-island opts='{json.dumps({'name': 'Quiz'})}' props='{json.dumps(props)}'></astro-island>"
+                 if quiz else f"<p>{'Different.' if corrected else 'Same.'}</p><p>Same.</p>")
+        html = _write_a1_lesson(tmp_path, dist, number=5, extra_main=extra, create_receipt=False)
+        return tr._render_readable_page_txt(html)
+
+    rendered = render(False)
+    before = tr.extract_page_content(page, root=tmp_path)
+    snapshot = tr._save_read_text(tmp_path, before, rendered)
+    point = {"place": "Quiz" if quiz else "Main text", "issue": "wrong answer"}
+    answer = _answer(tmp_path, page, [{**point, "quote": "apple" if quiz else "Same."}])
+    render(True)
+    _, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+        must=[{**point, "status": "repaired", "proof": "Corrected the answer in entry.json:5."}],
+        before_fingerprint=before.fingerprint, before_text=[snapshot], response=answer + "\n" + _answer(tmp_path, page),
+        step_timestamps=settled["step_timestamps"],
+        verdicts=VALID_VERDICTS, **VALID_ROLES, root=tmp_path,
+    )
+    assert not faults, faults
+    assert not tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0]
+
+
+def test_unrepaired_quote_is_refused_when_only_the_page_text_is_at_hand(tmp_path: Path) -> None:
+    """Defect class: a quote counted in the page text and again in the built page looks repaired without a build."""
+    page = "bio/test-person"
+    _write_bio(tmp_path, text="Wrong phrase. Other line.")
+    before = tr.extract_page_content(page, root=tmp_path)
+    snapshot = tr._save_read_text(tmp_path, before, "Wrong phrase. Other line.")
+    point = {"place": "Text", "issue": "wrong year"}
+    first = _answer(tmp_path, page, [{**point, "quote": "Wrong phrase."}])
+    _write_bio(tmp_path, text="Wrong phrase. New line.")
+    _, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+        must=[{**point, "status": "repaired", "proof": "Corrected the year in entry.json:5."}],
+        before_fingerprint=before.fingerprint, before_text=[snapshot], response=first + "\n" + _answer(tmp_path, page),
+        step_timestamps={"teacher_reread": "2026-12-25T10:00:00Z"}, recorded_at="2026-12-25T09:00:00Z", root=tmp_path,
+    )
+    expected = f"{page}: MUST #1 has no change to the quoted text"
+    assert expected in faults
+    assert expected in tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0]
+
+
+@pytest.mark.parametrize("name", ["Authored by", "Reviewer model"])
+def test_n05_writer_attribution_cannot_pass_as_independent_review(tmp_path: Path, name: str) -> None:
+    _real_a1_lesson(tmp_path, 5)
+    data = json.loads(_settle_lesson(tmp_path, 5, 11).read_text())
+    workflow = json.loads(tr.workflow_path_for_page(data["page"], tmp_path).read_text())
+    run = data["sound_check_run"]
+    comments = {
+        url: {"body": f"VERDICT: APPROVED\n{step} {data['page']} {data['fingerprint']}\n"
+                      f"{name}: {data['reviewer']}\nSound run: {run['run_id']} {data['sound_sha256']}",
+              "created_at": data["step_timestamps"][step]}
+        for step, url in data["verdicts"].items()
+    }
+    assert not tr._check_verdicts(data["page"], data, workflow, comments.__getitem__)
+    final = comments[data["verdicts"]["final_read"]]
+    final["body"] = final["body"].replace(data["reviewer"], data["writer"])
+    assert tr._check_verdicts(data["page"], data, workflow, comments.__getitem__)
+
+
+@pytest.mark.parametrize("page", ["bio/test-person", "hist/test-event"], ids=["N-19a", "N-19b"])
+def test_changed_announcement_invalidates_new_and_legacy_readings(tmp_path: Path, page: str) -> None:
+    src = (_write_bio if page.startswith("bio") else _write_hist)(tmp_path)
+    data = json.loads(src.read_text())
+    data.pop("whats_new", None)
+    src.write_text(json.dumps(data))
+    legacy = tr.extract_page_content(page, root=tmp_path).fingerprint
+    waiting = tr.waiting_path(tmp_path)
+    waiting.parent.mkdir(parents=True)
+    waiting.write_text(json.dumps({page: legacy}))
+    data["whats_new"] = {"en": "Original"}
+    src.write_text(json.dumps(data))
+    _init_git_repo(tmp_path)
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "published")
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
+    first = tr.extract_page_content(page, root=tmp_path)
+    data["whats_new"]["en"] = "Revised"
+    src.write_text(json.dumps(data))
+    assert tr.extract_page_content(page, root=tmp_path).fingerprint != first.fingerprint
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main")[0]
+
+
+@pytest.mark.parametrize(("page", "folder"), [("bio/test-person", "bio"), ("hist/test-event", "history")])
+def test_n22b_fact_check_binds_plan_without_scenes(tmp_path: Path, page: str, folder: str) -> None:
+    proof = tmp_path / f"plans/{folder}-drafts" / page.split("/")[1] / "fact-check.md"
+    proof.parent.mkdir(parents=True)
+    proof.write_text("Old source")
+    first = tr.build_plan_packet(page, root=tmp_path)
+    assert "Old source" not in first and tr.sha256_file(proof) in first
+    proof.write_text("Other source")
+    assert tr.build_plan_packet(page, root=tmp_path) != first
+
+
+@pytest.mark.parametrize("source", ["lessons/lesson-05/plan.md", "outline.md", "sources/unit-01.md"])
+def test_n08_late_plan_edits_require_another_reading(tmp_path: Path, source: str) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    path = tmp_path / "plans/a1-course" / source
+    path.write_text("# Lesson 5 plan\n## Changes to the text\nEarlier finding")
+    packet = tr.build_plan_packet("a1/lesson-05", root=tmp_path)
+    if source.endswith("plan.md"):
+        assert "Earlier finding" not in packet and tr.sha256_file(path) in packet
+    else:
+        assert path.read_text() in packet
+    _settle_lesson(tmp_path, 5, 11)
+    path.write_text(path.read_text().replace("Earlier finding", "New finding"))
+    assert any("plan_sha256" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0])
+
+
+@pytest.mark.parametrize("file", ["plan.md", "edit-notes.md", "rewrapped"], ids=["4-15", "N-14", "wrap"])
+def test_renumbering_and_changing_one_word_cannot_disguise_a_copy(tmp_path: Path, file: str) -> None:
+    dist = _real_a1_lesson(tmp_path, 5)
+    lessons = tmp_path / "plans/a1-course/lessons"
+    wrap = file == "rewrapped"
+    file = "plan.md" if wrap else file
+    original = lessons / "lesson-01" / file
+    original.parent.mkdir()
+    original.write_text("# Lesson 1 plan\nQuestion for the owner: none\n" + "\n".join(f"Sentence {i}" for i in range(10)))
+    copy = original.read_text().replace("Lesson 1", "Lesson 5")
+    (lessons / "lesson-05" / file).write_text(copy.replace("\nSentence", " Sentence") if wrap else copy.replace("Sentence 0", "Other"))
+    _settle_lesson(tmp_path, 5, 11)
+    assert any(file in f and "copy" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0])
+
+
+@pytest.mark.parametrize("where", ["issue_data", "pr_data"])
+@pytest.mark.parametrize(("body", "comment"), [("", "- [ ] Listen"), ("MUST: check it", "")], ids=["N-17a", "N-17b"])
+def test_open_work_in_either_place_blocks_publication(where: str, body: str, comment: str) -> None:
+    data = {"body": body, "comments": [{"body": comment}], "reviewThreads": []}
+    assert tr.check_open_conditions(**{where: data})
+
+
+@pytest.mark.parametrize("summary", ["none (0 findings)", "0 (all resolved)", "all resolved"])
+def test_h12_a_zero_finding_summary_leaves_no_open_work(summary: str) -> None:
+    assert not tr.check_open_conditions(issue_data={"comments": [{"body": f"MUST: {summary}"}]})
+
+
+@pytest.mark.parametrize("file", [
+    "site/src/content/docs/a2/reading.mdx", "site/public/audio/a1/lesson-05/sound.mp3",
+    "plans/a1-course/lessons/lesson-05/receipt.json", "site/src/data/bio/entries/subject/entry.json",
+    "site/src/data/history/lessons/battle/lesson.json", "plans/teacher-reads/a1/lesson-05.json",
+    "plans/a1-course/lessons/lesson-05/edit-notes.md", "plans/bio-drafts/subject/changes.md",
+    "plans/history-drafts/battle/additions.md", "site/src/data/language-checks/bio/subject.json",
+    "site/src/data/source-checks/hist/battle.json",
+])
+def test_n16_unrelated_ticket_cannot_stand_in_for_page(file: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    ticket = {"title": "Work on lesson-050", "body": "Completed", "comments": []}
+    monkeypatch.setattr(tr, "fetch_ticket", lambda n: ticket)
+    pr = {"body": "Refs #100", "files": [{"path": file}]}
+    assert tr.check_linked_tickets(pr)
+    ticket["title"] = "Read lesson-05, reading, subject and battle"
+    assert not tr.check_linked_tickets(pr)
+    assert tr.check_linked_tickets({"body": "Refs #100"})  # Without a file list nothing proves the page.
+
+
+@pytest.mark.parametrize("epic", [
+    {"body": "## Acceptance\n- [ ] **AC-01** Parent"},
+    {"body": "- [ ] lesson-05\n- [ ] lesson-06", "labels": [{"name": "epic"}]},
+], ids=["acceptance-list", "label-and-page-names"])
+def test_h11_open_epic_cannot_block_a_clean_page_ticket(monkeypatch: pytest.MonkeyPatch, epic: dict) -> None:
+    tickets = {1: {"title": "a1/lesson-05", "comments": []}, 2: epic}
+    monkeypatch.setattr(tr, "fetch_ticket", tickets.__getitem__)
+    pr = {"body": "Closes #1\nRefs #2", "files": [{"path": "site/src/data/a1/lessons/lesson-05/lesson.ts"}]}
+    assert not tr.check_linked_tickets(pr)
+    tickets[1]["comments"] = [{"body": "- [ ] Listen again"}]
+    assert tr.check_linked_tickets(pr)
+
+
+@pytest.mark.parametrize(("event", "changed", "checked"), [
+    pytest.param("merge_group", "site/src/content/docs/a2/aspect.mdx", True, id="N-21-a2"),
+    pytest.param("merge_group", "site/public/audio/a1/lesson-05/mama.mp3", True, id="N-21-audio"),
+    pytest.param("merge_group", "plans/a1-course/lessons/lesson-05/receipt.json", True, id="N-21-receipt"),
+    pytest.param("pull_request", "site/src/data/a1/lessons/lesson-05/lesson.ts", True, id="pull-request"),
+    pytest.param("merge_group", "README.md", False, id="only-the-base-moved"),
+    pytest.param("merge_group", "plans/a1-course/lessons/lesson-05/edit-notes.md", True, id="a1-edit-notes"),
+    pytest.param("merge_group", "plans/bio-drafts/subject/changes.md", True, id="life-edit-notes"),
+    pytest.param("merge_group", "plans/history-drafts/battle/additions.md", True, id="history-edit-notes"),
+    pytest.param("merge_group", "site/src/data/language-checks/bio/subject.json", True, id="dictionary-receipt"),
+    pytest.param("merge_group", "site/src/data/source-checks/hist/battle.json", True, id="source-receipt"),
+    pytest.param("merge_group", "site/src/data/language-checks/accepted.json", False, id="word-list-of-all-pages"),
+])
+def test_n21_ci_step_blocks_the_merge_group_and_only_reports_on_a_pull_request(
+    tmp_path: Path, event: str, changed: str, checked: bool,
+) -> None:
+    """Defect class: a page lands with an open point, or its last review waits for a step that waits for the review."""
+    workflow = yaml.safe_load((tr.ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
+    step = next(s for s in workflow["jobs"]["checks"]["steps"] if s.get("name") == "Teacher read open conditions")
+    assert f"github.event_name == '{event}'" in step["if"]
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _init_git_repo(repo)
+    # The base moved after the pull request was opened. Its page is not part of the change.
+    for name in ("plans/teacher-reads/a2/other.json", changed):
+        (repo / name).parent.mkdir(parents=True, exist_ok=True)
+        (repo / name).write_text("{}")
+        _git(repo, "add", ".")
+        _git(repo, "commit", "-m", name)
+    python = repo / ".venv/bin/python"
+    gh = tmp_path / "bin/gh"
+    for tool, script in (
+        (python, 'echo CHECKED; cat "$5"; exit 1'),
+        (gh, 'if [ "$1" = pr ]; then test "$3" = 77 && echo "{}"; else echo "[]"; fi'),
+    ):
+        tool.parent.mkdir(parents=True)
+        tool.write_text(f"#!/usr/bin/env bash\n{script}\n")
+        tool.chmod(0o755)
+    env = {
+        **os.environ, "PATH": f"{gh.parent}:{os.environ['PATH']}", "RUNNER_TEMP": str(tmp_path), "REPO": "owner/repo",
+        "EVENT_NAME": event,
+        "PR_NUMBER": "77" if event == "pull_request" else "",
+        "QUEUE_REF": f"refs/heads/gh-readonly-queue/main/pr-77-{'a' * 40}" if event == "merge_group" else "",
+    }
+    result = subprocess.run(["bash", "-e", "-c", step["run"]], cwd=repo, env=env, capture_output=True, text=True,
+                            check=False, timeout=30)
+    assert ("CHECKED" in result.stdout) == checked, result.stderr
+    assert result.returncode == int(checked and event == "merge_group"), result.stderr
+    assert (f'"path": "{changed}"' in result.stdout) == checked and "other.json" not in result.stdout
+
+
+@pytest.mark.parametrize(("number", "ref", "given"), [
+    ("77", "", "--pull-request 77"),
+    ("", f"refs/heads/gh-readonly-queue/main/pr-78-{'a' * 40}", "--pull-request 78"),
+    ("", "", ""),
+], ids=["pull-request", "merge-group", "push"])
+def test_ci_tells_the_record_check_which_pull_request_publishes(
+    tmp_path: Path, number: str, ref: str, given: str
+) -> None:
+    """Defect class: the merge group checks a publication without its number and refuses every new page."""
+    workflow = yaml.safe_load((tr.ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
+    step = next(s for s in workflow["jobs"]["checks"]["steps"] if s.get("name") == "Teacher read records")
+    python = tmp_path / ".venv/bin/python"
+    python.parent.mkdir(parents=True)
+    python.write_text('#!/usr/bin/env bash\necho "$*"\n')
+    python.chmod(0o755)
+    env = {**os.environ, "PR_NUMBER": number, "QUEUE_REF": ref, "BASE_SHA": ""}
+    out = subprocess.run(["bash", "-e", "-c", step["run"]], cwd=tmp_path, env=env, capture_output=True, text=True,
+                         check=True, timeout=30).stdout.strip()
+    assert out.partition("--base-ref origin/main")[2].strip() == given
+
+
+def test_n07_unrelated_verdict_thread_cannot_approve_page(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(tr, "fetch_ticket", lambda n: {"title": "a1/lesson-05", "comments": []})
+    path = tr.record_path("a1/lesson-05", tmp_path)
+    path.parent.mkdir(parents=True)
+    pr = {"number": 123, "body": "Refs #14150", "files": [{"path": path.relative_to(tmp_path).as_posix()}]}
+    pr_file = tmp_path / "pr.json"
+    pr_file.write_text(json.dumps({**pr, "reviewThreads": []}))
+    for thread in ("issues/1", "issues/14150", "pull/123"):
+        links = {**VALID_VERDICTS, "final_read": VALID_VERDICTS["final_read"].replace("issues/14150", thread)}
+        path.write_text(json.dumps({"verdicts": links}))
+        result = tr.main(["check-conditions", "--pr-json", str(pr_file), "--linked-issues"], root=tmp_path)
+        assert result == int(thread == "issues/1")
