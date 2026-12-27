@@ -35,3 +35,11 @@ Gemini 4 Neon read the page in three parts. The separate Ukrainian check approve
 7. The final pencil has no letter. The feedback uses “invite” instead of an idiom about the floor. The two action pictures have equal space, and the reports follow a new question.
 
 No spoken words, answer keys or recordings changed in this pass.
+
+## The check of the changes
+
+The teacher confirmed the six repairs in the changed passages and the phone views, with no new required changes. For the report of reading, the teacher supplied the original exercise instruction as the exact quotation. The first quotation had joined a line of dialogue to the instruction in parentheses. Both public readings now point to the passages the learner saw.
+
+The English editor confirmed all ten changes and the teacher confirmed the picture order. The teacher and editor both suggested addressing the learner directly in the explanation of repetition. I kept Nina there because she makes the same request in the opening conversation. The speaker labelled “You” gets to try her line. I also kept the repeated name by the pencil and the short transition to Mariia’s reading. Neither changes who does what in the pictures.
+
+The [Ukrainian check](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14834#issuecomment-8117362524) approved the revised page. The [closing reader](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14834#issuecomment-8118177714) tried every exercise both ways at 430 and 1280 pixels and checked the recordings against the sound run. The browser check establishes playback. The sound run supplies the pronunciation measurements.
