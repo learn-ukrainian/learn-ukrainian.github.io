@@ -365,15 +365,10 @@ NEGATED_OPEN_CAVEAT_RE = re.compile(
 )
 REVIEW_VERDICT_HEAD_RE = re.compile(r"^\s*head\s*:\s*([0-9a-f]{7,40})\b", re.IGNORECASE | re.MULTILINE)
 REVIEW_VERDICT_LINE_RE = re.compile(r"^\s*VERDICT\s*:\s*([A-Z_]+)\b", re.MULTILINE)
-# "MUST 3 and 4 (repaired) and 5 (declined)": each point has its own mark, and no further point follows directly.
-_POINTS = r"\d{1,3}(?:(?:, ?|,? and )\d{1,3}){0,30} ?\((?:repaired|declined)\)"
-SETTLED_POINTS_RE = re.compile(
-    r"\bMUST " + _POINTS + r"(?:(?:, ?|,? and )(?:MUST )?" + _POINTS + r"){0,30}(?!(?:[ ,;]|and |but )*(?:MUST\b|\d))"
-)
+# "MUST 1 (repaired): …", "MUST 3 and 4 (repaired): …", "MUST 5, 6, and 7 (declined): …"; nothing else is settled.
+SETTLED_POINTS_RE = re.compile(r"MUST \d{1,3}(?:(?:, |,? and )\d{1,3}){0,30} \((?:repaired|declined)\):")
 # One more point in the explanation: "MUST 2", "MUST:", "(open)", "; 2: …" or ", 2 (partly)".
-OTHER_POINT_RE = re.compile(
-    r"\bMUST ?[:\d]|\(open\)|(?:[.;,]|\band|\bbut) \d{1,3} ?(?::(?!\d)|\((?!repaired\)|declined\)))"
-)
+OTHER_POINT_RE = re.compile(r"\bMUST ?[:\d]|\(open\)|(?:[.;,]|\band|\bbut) \d{1,3} ?(?::(?!\d)|\()")
 
 
 @dataclass(frozen=True)
@@ -1832,14 +1827,15 @@ def check_linked_tickets(pr: dict[str, Any], *, closing_only: bool = False, root
 
 
 def _approves(body: str) -> bool:
-    """The comment starts as an approval in the fixed form, and no line below gives another verdict."""
+    """The comment starts as an approval in the fixed form and has no other verdict line."""
     head = VERDICT_HEAD_RE.match(body.replace("\r\n", "\n"))
-    return head is not None and head["verdict"] == "APPROVED" and set(REVIEW_VERDICT_LINE_RE.findall(body)) == {"APPROVED"}
+    return head is not None and head["verdict"] == "APPROVED" and len(REVIEW_VERDICT_LINE_RE.findall(body)) == 1
 
 
 def _settled(line: str) -> bool:
     line = _clean_space(line)
-    return SETTLED_POINTS_RE.match(line) is not None and OTHER_POINT_RE.search(SETTLED_POINTS_RE.sub("", line)) is None
+    points = SETTLED_POINTS_RE.match(line)
+    return points is not None and OTHER_POINT_RE.search(line, points.end()) is None
 
 
 def _open_items(data: dict[str, Any], label: str, kind: str) -> list[str]:
