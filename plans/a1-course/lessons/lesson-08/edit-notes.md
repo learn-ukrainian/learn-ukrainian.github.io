@@ -23,7 +23,7 @@ The first reading covered the lesson at `09247597350775e53edc9fea08b046f079f19de
 ## After the recording checks
 
 - The caption about Kyiv stays in print. The correct answer plays the approved place name. An early version replayed a sentence in which the first vowel of the city name was unreliable.
-- The two sides of the sign, the exit and the farewell are reading tasks. At closing time each of the six people or places has one clue. The six recordings play the words on the tiles. The farewell stays in print because the stress check did not confirm the recording. The learner reads the five sign headings and the message to place them.
+- Learners can play both sides of the shop sign and the exit sign in the paragraph about the doors. At closing time each of the six people or places has one clue. The six recordings play the words on the tiles. The farewell stays in print because the stress check did not confirm the recording. The learner reads the five sign headings and the message to place them.
 - The four family and card lines work as reading models. The only computer-made audio is the complete question and answer about the alphabet, shared with Lesson 6. The credits name the recording and its source.
 - In the spelling exercise the learner sees a gap marked with a line. The instructions now say “gap”.
 - The description of the handwritten word already identifies д as the first letter. The oval and loop remain in the example beside the other letters. The screenshot of exercise 9 caught the sticky bar over part of the exercise number. The question and choices are readable. The shared navigation and its scroll position stay the same across lessons.
