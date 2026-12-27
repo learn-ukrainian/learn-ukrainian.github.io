@@ -2,6 +2,7 @@
 
 import html
 import json
+from itertools import permutations
 from pathlib import Path
 from typing import Any
 
@@ -38,6 +39,22 @@ def test_distinct_lesson_lines_cannot_share_a_url_or_renamed_bytes(tmp_path: Pat
     assert check(tmp_path) == []
     _page(tmp_path, "lesson", first + _activity(sounds={"blue": second}))
     assert any("red" in fault and "blue" in fault and second in fault for fault in check(tmp_path))
+
+
+def _shared_recording(root: Path, *words: str) -> list[str]:
+    (root / "word.mp3").write_bytes(b"word")
+    _page(root, "lesson", "".join(f'<button data-say="/word.mp3">{word}</button>' for word in words))
+    return check(root)
+
+
+@pytest.mark.parametrize("words", [("кафе́", "кафе"), ("кафе", "кафе́")])
+def test_a_word_printed_without_its_stress_mark_is_not_a_second_word(tmp_path: Path, words: tuple[str, ...]) -> None:
+    assert _shared_recording(tmp_path, *words) == []
+
+
+@pytest.mark.parametrize("words", [*permutations(("за́мок", "замок", "замо́к")), ("кафе́", "метро"), ("кафе", "метро́")])
+def test_an_unmarked_form_cannot_hide_two_words_on_one_recording(tmp_path: Path, words: tuple[str, ...]) -> None:
+    assert len(_shared_recording(tmp_path, *words)) == 1
 
 
 def test_practice_audio_options_collide_only_within_one_question_and_clip(tmp_path: Path) -> None:

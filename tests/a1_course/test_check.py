@@ -748,6 +748,12 @@ def test_the_words_follow_the_word_table(
     assert (code, reason in out) == (1 if reason else 0, True), out
 
 
+def test_middle_dots_join_syllables_without_fusing_paired_job_titles(tmp_path: Path) -> None:
+    path = tmp_path / "index.html"
+    path.write_text("<main><p>мо · ло · ко́, журналі́ст · журналі́стка, сім’я́ · кіт</p></main>", encoding="utf-8")
+    assert set(ukrainian.page_words(read_page(path, 14))) == {"молоко́", "журналі́ст", "журналі́стка", "сім'я́", "кіт"}
+
+
 def test_the_receipt_lists_printed_sentences_and_drops_stale_ones(tmp_path: Path) -> None:
     folder = tmp_path / "lesson-01"
     folder.mkdir()
