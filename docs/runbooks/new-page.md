@@ -107,7 +107,8 @@ Gemini Neon reads the finished page as a teacher. `<page>` is `a1/lesson-NN`, `b
 and `record` need the private tutor text: set `LU_TEACHER_TUTOR_PATH` or add `--tutor <file>`. If you have neither, ask the
 coordinator. The text never goes into the repository. CI checks the digest in `docs/workflow/tutor.sha256`.
 When the tutor text changes, the CTO updates that digest and gives the reason in the same change.
-Refresh every reading whose tutor or plan packet changes, including changes to shared course tables.
+Repeat the reading if the tutor changes. A changed plan, including a change to shared course tables,
+requires a reading with the current packet. Step 4 explains how to keep the first reading after repairs.
 Pages still on the pre-check list keep their exemption while unchanged.
 Use the page's checked-in plan for publication. An experimental plan passed with `--plan` must produce the
 same reading packet before you can publish.
@@ -140,9 +141,16 @@ same reading packet before you can publish.
    Copy each part's JSON answer on its own line in reading order. Keep the original lines when adding a rereading.
    Each answer repeats the page fingerprint and the plan and tutor digests from its brief. Its `must` list contains
    one object per point with `place`, `issue` and `quote` (the exact passage to fix). An empty list means no points.
-   After a repair, supply `--before-fingerprint <original>`. Each line must use the current plan and tutor. If either changes, repeat the reading.
+   After a repair, supply `--before-fingerprint <original>`. Every answer must use the current tutor.
+   If the first reading used a different plan, add `--before-plan <first-reading-dir>/plan.md` and keep
+   the original answer as the first line. The command saves this **public** packet beside the answer in
+   the record and checks its exact digest. Include the first snapshot with `--before-text`. Every later
+   answer must use the current plan, and the last must cover the repaired page. If the original packet
+   is missing or changed, repeat the reading. Never supply the tutor file as a plan.
    For each version with a repair, add `--before-text <read-….json>` using the file that `prepare` saved in
    the reading directory. Keep these snapshots in scratch. The command checks each quote against the original.
+   A quote is checked as a whole first. When a reader joins excerpts with ` / `, `...` or `…`, every excerpt
+   must occur in the original snapshot and at least one must disappear or occur less often after repair.
    The last answer must match the current page. The quote of a point that you decline on this version must be there.
    A repair can leave another occurrence of the phrase or move the correct option marker. The record keeps
    counts from the original so the check can compare it again.
