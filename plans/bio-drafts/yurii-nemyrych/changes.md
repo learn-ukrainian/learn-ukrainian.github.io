@@ -82,3 +82,28 @@ Looking at the page at 390 and 1440 px led to three repairs. The family tree dra
 a spouse, so brothers and sisters now stand to the left, grouped, and the grandfather is named in the father's note. The
 picture of the three signatures lost Nemyrych's own on a phone, so it now shows his signature and seal alone. The
 painting of the trial is cut to a shape that a phone shows whole.
+
+## Teacher reading, 25 December 2026
+
+The numbers follow the reading. Pack numbers refer to the numbered evidence in [sources.md](../yurii-nemyrych-sources/sources.md). Dictionary entries from СУМ-20 use the slovnyk.me mirror.
+
+| MUST | Verdict | Evidence | Page change |
+| --- | --- | --- | --- |
+| 1 | true | Pack 52 and the Zwicker image credit identify the 1650 Polissia map. The preceding image is Makowski’s 1613 map. | Identify the 1650 map in the caption and credit. |
+| 2 | true | Tazbir’s PSB entry names Moskali and the Swedish king separately in the oath cited at 109. | Name the two parties explicitly. |
+| 3 | true | Bryk’s translation in 35 concerns peoples. ULIF 217379 denotes a person, 217286 a hermitage. | Modernize the ethnonym in the story. |
+| 4 | true | Pack 125 attributes the idea to several candidates, but Hrushevsky X.III.4 calls Benevskyi the chief author of the treaty. That passage does not assign him the concept of the duchy. | Ask the narrower question without supplying a second name. |
+| 5 | true | The PSB article credited in note 75 is by historian Janusz Tazbir. His surname alone first appears among historical actors. | Identify him on first mention. |
+| 6 | true | Pack 74 gives the place name. Tazbir describes the inhabitants. ULIF 54589 gives genitive plural Горошків. | Use the Ukrainian genitive in 51. |
+| 7 | true | Hrushevsky X.III.6 preserves the verb in 89. ЕСУМ IV p. 341 records the figurative sense. ULIF has no headword, ВТС supplies the stress. | Keep the quotation and link the verb to an appended gloss without shifting other references. |
+| 8 | true | Hrushevsky IX gives the older forms in note 65. ULIF 134542 gives Немиричем and Правопис §41 gives додому. | Modernize the story only. |
+| 9 | true | Bryk p. 43, Правопис §42 and ULIF 10070 for Вісла. | Correct the preposition and river in 38 while preserving the original in the note. |
+| 10 | true | Bryk p. 29 preserves the older spelling. ULIF 87217 and Правопис §41 give знову. | Modernize 24 only. |
+| 11 | true | Bryk p. 44 has амнестію. ULIF 16962 gives амністія. | Modernize 41 only. |
+| 12 | true | The translated dedication cited in 17 concedes the writer’s youth. Правопис §44.2.7 and ULIF 133692 support the single word. | Correct the story and preserve the source transcription. |
+| 13 | true | Tazbir names Krzysztof Arciszewski. Правопис §144.6 gives и after ц in Polish surnames. | Correct 12. |
+| 14 | true | The witness quoted in the page uses the older form. ULIF 211224 and VESUM give Санжари. | Correct both modern captions and preserve the witness. |
+| 15 | true | Pack 40 and paragraphs 13 and 23 refer to the same academy. Правопис §54.3 applies. | Capitalize the name in 23. |
+| 16 | true | The pack’s January 1655 row identifies the battlefield. Правопис §154.2.3 joins imperative compounds and GRAC attests Дрижиполем. | Join the name in the world chronology. |
+| 17 | true | Правопис §24.4 covers the conjunction after друкарню and Берестя. | Use і in 23 and 60. |
+| 18 | true | Note 94 and the historians list identify the same author of the Encyclopedia of Ukraine article. | Follow the list’s Олександр in the editorial attribution. |
