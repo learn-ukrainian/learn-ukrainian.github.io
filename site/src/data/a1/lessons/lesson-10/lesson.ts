@@ -68,6 +68,7 @@ const sounds = {
   ...Object.fromEntries((Object.keys(recordings) as Key[]).map(key => [key, sound(key)])),
   'tak-comma': { ...sound('tak'), text: 'Так,' },
   'normalno-comma': { ...sound('normalno'), text: 'Норма́льно,' },
+  'diakuiu-after': { ...sound('diakuiu'), text: 'дя́кую!' }, // after a comma
 };
 
 /* ---------- Exercises, in the order of the page ---------- */
@@ -207,7 +208,7 @@ export const lesson: Lesson = {
           ['Andrii', '{a-prizvyshche}', recordings['a-prizvyshche'].en],
           ['Nina', '{moie-prizvyshche}', recordings['moie-prizvyshche'].en],
           ['Andrii', '{nina-kovalenko}', recordings['nina-kovalenko'].en],
-          ['Nina', '{tak-comma} {diakuiu}', 'Yes, thank you!'],
+          ['Nina', '{tak-comma} {diakuiu-after}', 'Yes, thank you!'],
           ['Nina', '{a-khto-tse}', recordings['a-khto-tse'].en],
           ['Olena', '{yoho-andrii}', recordings['yoho-andrii'].en],
         ] },
@@ -256,7 +257,7 @@ export const lesson: Lesson = {
         { p: 'Olena meets a friend outside. They have a minute before the course starts.' },
         { table: [
           ['Friend', '{pryvit} {yak-spravy}', 'Hi! How are you?'],
-          ['Olena', '{normalno-comma} {diakuiu}', 'Fine, thank you!'],
+          ['Olena', '{normalno-comma} {diakuiu-after}', 'Fine, thank you!'],
           ['Friend', '{buvai}', 'Bye!'],
         ] },
         { p: 'You can say {buvai} to one friend. At the desk {do-pobachennia} is the better choice. Late at night, when everyone is off to bed, it’s **Добра́ніч!** (“Good night!”).' },
