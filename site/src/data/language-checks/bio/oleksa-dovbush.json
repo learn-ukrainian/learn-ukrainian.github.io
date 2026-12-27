@@ -1,7 +1,8 @@
 {
- "sha256": "e90158dcd14e28158922951bc9f8dfa47b4d2c4c94401e529ecc1bf84ca148af",
+ "sha256": "26562ece6570bb9cc7d2ad36c8590d644b96eda63baa236d5239f1399ceccfcf",
  "not in VESUM": {
   "будзів": { "ULIF": true, "marked wrong": false },
+  "терх": { "ULIF": true, "marked wrong": false },
   "холошні": { "ULIF": true, "marked wrong": false }
  },
  "stress": {
