@@ -39,7 +39,7 @@ export const recordings = {
   telefon: ohoiko('телефо́н', 'phone', 'ph-needs'),
   ne: ohoiko('не', 'not', 'ph-places'),
   nina: shtooka('Ні́на', 'Nina', 'zhenia'),
-  nomer: shtooka('но́мер', 'number'),
+  nomer: shtooka('но́мер', 'number (as in a phone number)'),
   mobilnyi: shtooka('мобі́льний', 'mobile'),
   normalno: shtooka('норма́льно', 'fine'),
   trokhy: shtooka('тро́хи', 'a little'),
@@ -48,7 +48,7 @@ export const recordings = {
   'phone-question': line('А но́мер телефо́ну?', 'And the phone number?'),
   give: line('Сім, нуль, два, ві́сім.', 'Seven, zero, two, eight.'),
   back: line('Сім, нуль, шість, ві́сім?', 'Seven, zero, six, eight?'),
-  correct: line('Ні, не шість, а два.', 'No, two, not six.'),
+  correct: line('Ні, не шість, а два.', 'No, not six but two.'),
 };
 type Key = keyof typeof recordings;
 const sound = (key: Key): ItemSound => ({
@@ -100,7 +100,7 @@ function compare(screen: string, read: string) {
   const options = [...places, 'They match'];
   const why = mismatch < 0
     ? `Both end in ${screen}. All four digits agree.`
-    : `The first change is at digit ${mismatch + 1}. The screen shows ${word(+screen[mismatch])} (${screen[mismatch]}), but the caller said ${word(+read[mismatch])} (${read[mismatch]}).`;
+    : `The ${places[mismatch].toLowerCase()} digit is the first one that differs. The screen shows ${word(+screen[mismatch])} (${screen[mismatch]}), but the caller said ${word(+read[mismatch])} (${read[mismatch]}).`;
   return {
     question: `Screen **${screen}** · Caller **${read}**`,
     ...choices(options, places[mismatch] ?? 'They match', options.map((_, i) => {
@@ -140,15 +140,15 @@ export const lesson: Lesson = {
     {
       id: 'evening', title: 'The woman in blue',
       blocks: [
-        { p: 'Olena remembers meeting {nina} (Nina) on the first evening. She was wearing blue then too.' },
+        { p: 'The woman in blue is Olena’s friend {nina} (Nina). They met before the course began.' },
         { table: [
           ['Nina', '**Мене́ зва́ти Ні́на.**', 'My name is Nina.'],
           ['Olena', '{duzhe-pryiemno}', 'Nice to meet you!'],
         ] },
         { p: 'After {mene-zvaty} (“My name is …”), Nina adds her name. A shorter introduction starts with {ya} (“I”) — **Я Ні́на.** “I’m Nina.”' },
-        { p: 'This evening they already know each other.' },
+        { p: 'Back in class this evening, Olena asks how Nina is.' },
         { table: [['Olena', '{yak-spravy}', 'How are you?'], ['Nina', '{fine}', 'Fine.']] },
-        { p: 'Olena wonders how much Ukrainian Nina speaks.' },
+        { p: 'Later they talk about languages. Nina speaks English. How much Ukrainian does she speak?' },
         { table: [['Olena', '{and-ukrainian}', 'And Ukrainian?'], ['Nina', '{little}', 'A little.']] },
         { p: 'Nina holds up her phone. “My phone” is **мій телефо́н**. On Olena’s screen the {foto} (“photo”) helps her pick the right Nina. Below the name, {mobilnyi} means “mobile”.' },
         { pictures: [contact('••••')] },
@@ -159,7 +159,7 @@ export const lesson: Lesson = {
           instruction: 'Count the three animals aloud. Tap each word to hear it, then match it to the dots.',
           pairs: dots.map((key, i) => ({
             left: recordings[key].uk, right: '●'.repeat(i + 1),
-            why: `${recordings[key].uk} means ${recordings[key].en}. You need ${i + 1} ${i ? 'dots' : 'dot'}.`,
+            why: `${recordings[key].uk} means ${recordings[key].en} (${i + 1} ${i ? 'dots' : 'dot'}).`,
           })),
           sounds: byText(dots),
         } },
@@ -168,7 +168,7 @@ export const lesson: Lesson = {
     {
       id: 'main-text', title: 'Before Olena sends the photo',
       blocks: [
-        { p: 'The digits are still covered. Nina gives the number, and Olena reads it back. Where does Olena’s version first differ? It helps to follow each line with a finger and pause at the first difference. What would you say in Nina’s place?' },
+        { p: 'The last four digits on Olena’s phone are still covered. Nina gives the number, and Olena reads it back. Where does Olena’s version first differ? You can follow each line with a finger. What would you say in Nina’s place?' },
         { table: [
           ['Olena', '**Яки́й но́мер телефо́ну?**'],
           ['Nina', '**Сім, нуль, два, оди́н.**'],
@@ -181,20 +181,23 @@ export const lesson: Lesson = {
           ['Nina', '**Так, дя́кую!**'],
         ] },
         { p: 'Olena asked “What’s the phone number?” Nina said seven, zero, two, one. Olena read back seven, zero, three, one. One wrong digit could send the photo to someone else.' },
-        { p: 'Nina’s {ni} means “no”. Then she puts {ne} (“not”) before the wrong digit and **а** before the right one. “No, two, not three.” Olena changes the third digit and tries again. This time Nina says “Yes, thank you!”' },
+        { p: 'Nina’s {ni} means “no”. Then she puts {ne} (“not”) before the wrong digit and **а** (“but”) before the right one. “No, not three but two.” Olena changes the third digit and tries again. This time Nina says “Yes, thank you!”' },
       ],
     },
     {
       id: 'contacts', title: 'How many contacts?',
       blocks: [
-        { pictures: [tray(0), tray(10)] },
-        { p: 'Olena’s phone has room for ten favourite contacts. Each green square with a person in it is one contact. {skilky} means “How many?” The empty screen gives you {nul} (“zero”). When both rows are full, the answer is {desiat} (“ten”).' },
-        { p: 'As Olena fills the spaces, she counts. You can play each group twice, once to hear it and once to count along.' },
+        { p: 'Olena’s phone has room for ten favourite contacts. Each green square with a person in it is one contact. {skilky} means “How many?”' },
+        { pictures: [tray(0)] },
+        { p: 'The empty screen gives you {nul} (“zero”).' },
+        { pictures: [tray(10)] },
+        { p: 'When both rows are full, the answer is {desiat} (“ten”).' },
+        { p: 'Olena counts as she fills the spaces. You can tap through each group twice, once to listen and once to count along.' },
         { words: cards(...numbers.slice(0, 4)) },
         { words: cards(...numbers.slice(4, 7)) },
         { words: cards(...numbers.slice(7)) },
         { exercise: {
-          kind: 'quiz', name: 'Numbers by ear', instruction: 'Listen to Anna and choose the number she says.',
+          kind: 'quiz', name: 'Numbers by ear', instruction: 'Listen and choose the number you hear.',
           questions: [[6, 7, 8], [0, 1, 10], [3, 4, 2], [9, 10, 5], [1, 0, 2], [7, 8, 6],
             [4, 3, 5], [10, 9, 0], [2, 1, 3], [5, 9, 4], [8, 6, 7]].map(hear),
         } },
@@ -215,13 +218,13 @@ export const lesson: Lesson = {
       blocks: [
         { pictures: [contact('7021')] },
         { p: 'Olena has the right number now. In her question, **но́мер телефо́ну** means “phone number”. It’s useful to remember the two words together. On its own, “phone” is {telefon}. That’s the form in **мій телефо́н** (“my phone”).' },
-        { p: 'Of the four forms you met in the last lesson, the first goes with {nomer} (“number”).' },
+        { p: 'The first of these four forms from lesson 12 goes with {nomer}.' },
         { list: cards('which') },
         { table: [
           ['How many?', '**Скі́льки? — Де́сять.**', 'Ten.'],
           ['My number', '**Мій но́мер — сім, нуль, два, оди́н.**', '7021'],
         ] },
-        { p: 'Ten can tell you how many contacts there are. In a phone number each place holds a single digit from zero to nine. Even if you see 1 followed by 0, that’s **оди́н, нуль**. Leaving out a zero changes the number.' },
+        { p: 'Ten can tell you how many contacts there are. In a phone number each place holds a single digit from zero to nine. When you read one digit at a time, say 1 followed by 0 as **оди́н, нуль**. Leaving out a zero changes the number.' },
         { heading: 'Two words with an apostrophe' },
         { words: cards('piat', 'deviat') },
         { p: "The apostrophe keeps **я** separate from the consonant before it. It goes just before **я** in both words. In **п'ять** it follows **п**. In **де́в'ять** it follows **в**. The little stroke above **е** marks stress and disappears in everyday writing. The apostrophe stays." },
@@ -231,7 +234,7 @@ export const lesson: Lesson = {
             gap(5, 1, 'ь', "In п'ять the apostrophe separates п and я.", "The soft sign comes at the end of this word."),
             gap(9, 3, 'і', "In де́в'ять the apostrophe goes between в and я.", "There’s no і in the word for nine."),
             gap(4, 3, 'і', 'Both vowels after т in чоти́ри are и.', 'Here the missing vowel is the same as the last letter.'),
-            gap(8, 1, 'и', 'Both vowels in ві́сім are і.', 'The letter и has no dot. Here you need a dot.'),
+            gap(8, 1, 'и', 'Both vowels in ві́сім are і.', 'The letter и has no dot. Here you need і, which has a dot.'),
           ],
         } },
       ],
@@ -239,7 +242,7 @@ export const lesson: Lesson = {
     {
       id: 'by-ear', title: 'From ear to paper',
       blocks: [
-        { p: 'This time the numbers come in a different order. A good way to check your listening is to jot down each figure before you spell the word. At the end you should have every number from 0 to 10 once.' },
+        { p: 'This time the numbers come in a different order. You can jot down each figure before spelling the word. At the end you should have every number from 0 to 10 once.' },
         { exercise: {
           kind: 'type', name: 'Eleven words', instruction: 'Listen and type the Ukrainian word. Leave off stress marks. Use the apostrophe key for five and nine.',
           items: dictation, rows: [["'", 'у', 'е', 'н', 'ш'], ['і', 'в', 'а', 'п', 'р'], ['о', 'л', 'д', 'я', 'ч'], ['с', 'м', 'и', 'т', 'ь']],
@@ -249,15 +252,15 @@ export const lesson: Lesson = {
     {
       id: 'read-back', title: 'Two calls',
       blocks: [
-        { p: 'You’re looking at the number on a screen while a caller gives you the last four digits. If two digits have traded places, the first difference from the left is the one to catch.' },
+        { p: 'A caller gives you the last four digits. If two digits have traded places on screen, which one differs first from the left?' },
         { exercise: {
-          kind: 'quiz', name: 'Is the screen right?', instruction: 'Read both endings aloud. Choose the first place that differs, or “They match”. The caller has the right number.',
+          kind: 'quiz', name: 'Is the screen right?', instruction: 'Read both numbers aloud in Ukrainian, one digit at a time. Choose the first place that differs, or “They match”. The caller has the right number.',
           questions: [compare('7031', '7021'), compare('7021', '7021'), compare('5804', '5804'), compare('5084', '5804')],
         } },
         { heading: 'A note beside the phone' },
-        { p: 'Here are the two corrected endings in figures and in italics. In the second one the eight comes before the zero.' },
+        { p: 'Here are the two correct numbers in figures and words. In the second one the eight comes before the zero.' },
         { table: [['7021', '*сім, нуль, два, один*'], ['5804', "*п'ять, вісім, нуль, чотири*"]] },
-        { p: 'Can you copy both endings on paper in figures and in joined handwriting, as in lesson 8? Then, with the model covered, can you read the words back and check your figures one by one?' },
+        { p: 'Can you copy both numbers on paper in figures and in joined handwriting, as in lesson 8? Then, with the model covered, can you read the words back and check your figures one by one?' },
       ],
     },
     {
@@ -266,6 +269,7 @@ export const lesson: Lesson = {
         { heading: 'Zero to ten' }, { list: cards(...numbers), columns: 2 },
         { heading: 'On the phone' },
         { list: cards('nomer', 'skilky', 'mobilnyi', 'foto', 'mii', 'telefon', 'nina'), columns: 2 },
+        { list: cards('which', 'phone-question') },
         { heading: 'In conversation' },
         { list: cards('dobryi-vechir', 'mene-zvaty', 'duzhe-pryiemno', 'yak-spravy', 'normalno', 'and-ukrainian', 'trokhy', 'ya', 'ni', 'ne', 'tak', 'diakuiu', 'do-pobachennia') },
         { exercise: {
@@ -281,7 +285,7 @@ export const lesson: Lesson = {
     {
       id: 'caller', title: 'Your turn on the phone',
       blocks: [
-        { p: 'Someone has already taken your name and asks {phone-question} (“And the phone number?”). This call has a new ending. The other person gets one digit wrong.' },
+        { p: 'Someone has already taken your name and asks {phone-question} (“And the phone number?”). This time the last four digits are different. The other person gets one digit wrong.' },
         { exercise: {
           kind: 'order', name: 'One wrong digit', instruction: 'Put the question, your answer, the mistaken read-back and your correction in order.',
           items: turns.map(key => recordings[key].uk), sounds: byText(turns), correct_order: [1, 3, 0, 2],
@@ -300,7 +304,7 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the [numbers](${anna}ph-numbers/), [everyday words and phrases](${anna}ph-essential/), [phone](${anna}ph-needs/), [not](${anna}ph-places/) and [How are you?](${anna}episode1/).`,
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the [numbers](${anna}ph-numbers/), [everyday words and phrases](${anna}ph-essential/), “[phone](${anna}ph-needs/)”, “[not](${anna}ph-places/)” and “[How are you?](${anna}episode1/)”`,
       `For the Shtooka Project, Halia Raptova reads [number](${recordings.nomer.source}), [mobile](${recordings.mobilnyi.source}), [fine](${recordings.normalno.source}) and [a little](${recordings.trokhy.source}). Zhenia Muzyka reads [Nina](${recordings.nina.source}). Nicolas Vion recorded them ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
       `Po ukraińsku (Andriana) reads [photo](${recordings.foto.source}) for Lingua Libre ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The recordings were trimmed for the lesson.`,
       `A [computer-made voice](${holos}) reads “And Ukrainian?” and the four lines of the last exercise ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,

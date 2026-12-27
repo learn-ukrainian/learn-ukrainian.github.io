@@ -15,3 +15,16 @@ Give the two calls and the handwritten note 7 minutes, the dictionary and spelli
 - The opening dialogue stays in print. The question and several replies have a stressed и. The recording of the four question words is for recall together. It cannot stand in for the phone question.
 - The ordering exercise uses a new call. A shorter question follows the caller’s name, and the ending is 7028, misheard as 7068. This gives all four turns a whole recording without a stressed и. The learner has to work out who corrects whom. The original conversation returns for the spoken ending.
 - One speaker reads all eleven numbers, including the zero on an empty screen and the ten on a full one. In the read-back exercise the replay gives the caller’s digit at the first difference.
+
+## English edit and teacher reading
+
+Writer: gpt-6.3-astra
+Editor: claude-opus-5-6
+
+- Give the rejected digit first in both English corrections. In the first call, “No, not three but two” follows the speaker’s order and makes the role of “but” clear.
+- The friends met before the course. English is Nina’s first language in lesson 12. Mentioning it before the second recall pair gives her short answer a context.
+- Point back to the phone, keep dot feedback neutral and pair each tray with its own explanation. Have learners tap the individual words and name the dotted letter in the spelling feedback.
+- Read one digit at a time for these calls. Give positions as ordinals and ask for both numbers aloud in Ukrainian. The answer buttons still move because the shared quiz shuffles them. Cover the caller’s figures and read them aloud to practise listening with a partner.
+- Repeat the four question forms and the complete recorded phone question in the dictionary. Distinguish a phone number from a count, name the new last four digits in the instructions and quote the spoken examples in the credits.
+
+Questions for the owner: none
