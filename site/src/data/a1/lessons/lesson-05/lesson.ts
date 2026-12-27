@@ -22,6 +22,7 @@ export const recordings = {
   thanks: essential('Ду́же дя́кую!', 'Thank you very much!'),
   welcome: essential('Будь ла́ска.', 'Please. You’re welcome.'),
   goodbye: essential('До поба́чення!', 'Goodbye!'),
+  zhyvu: ohoiko('живу́', 'I live', 'episode4/'),
   povtoryty: ohoiko('повтори́ти', 'to repeat', 'ph-language/'),
   ukraina: ohoiko('Украї́на', 'Ukraine', 'express-support-to-ukrainians/'),
   duzhe: essential('ду́же', 'very'),
@@ -120,7 +121,7 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'Mariia catches the greeting, {dobryi-den} The rest gets lost in the noise.' },
         { p: 'The editor waits, pencil in hand. How can Mariia ask to hear the question again?' },
-        { exercise: { kind: 'quiz', name: 'Three lines at the table', instruction: 'Read Mariia’s request. Listen to the editor’s two lines. Choose what each line means.', questions: [
+        { exercise: { kind: 'quiz', name: 'Three lines at the table', instruction: 'Read Mariia’s request. Choose what each of the three lines means.', questions: [
           interpret('repeat', 'What does Mariia ask for after the tram goes by?',
             ['The question again', '“Повторі́ть, будь ла́ска.” means “Could you say that again, please?”'],
             ['The editor’s name', 'A question about a name would begin with Як.'],
@@ -129,7 +130,7 @@ export const lesson: Lesson = {
             ['Mariia’s name', 'Як вас зва́ти? asks for a name.'],
             ['Where the school is', 'The editor is asking who to put on the list.'],
             ['Who came in with her', 'The editor is speaking to Mariia about her own name.']),
-          interpret('diakuiu', 'The editor has the details. What do you hear?',
+          interpret('diakuiu', 'What does the editor say after getting Mariia’s details?',
             ['Thank you!', 'Дя́кую! is the editor’s way of thanking Mariia.'],
             ['Hello!', 'The greeting was До́брий день!'],
             ['Goodbye!', 'До поба́чення! comes when they part.']),
@@ -261,7 +262,7 @@ export const lesson: Lesson = {
         { table: [['**Повторі́ть, будь ла́ска.**', 'Could you say that again, please?'], ['**Я живу́ в Ки́єві.**', 'I live in Kyiv.']] },
         { list: list('diakuiu', 'thanks', 'welcome', 'goodbye') },
         { heading: 'In a dictionary' },
-        { p: 'Mariia says **живу́**, “I live”. In a dictionary you’ll find it under **жи́ти**, “to live”.' },
+        { p: 'Mariia says {zhyvu}, “I live”. In a dictionary you’ll find it under **жи́ти**, “to live”.' },
         { table: [['**жи́ти**', 'to live'], ['{povtoryty}', 'to repeat'], ['**дя́кувати**', 'to thank']] },
         { heading: 'Short words' },
         { list: list('duzhe') },
@@ -285,7 +286,7 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the [greetings, the name exchange, “man” and thanks](${anna}ph-essential/), [to repeat](${anna}ph-language/), [school and friends](${anna}ph-education/), [food](${anna}ph-needs/), [bread](${anna}ph-food/), [village](${anna}ph-places/) and [Ukraine](${anna}express-support-to-ukrainians/). The [alphabet videos](${anna}ukrainian-alphabet/) are hers too.`,
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the [greetings, the name exchange, “man” and thanks](${anna}ph-essential/), [to repeat](${anna}ph-language/), [school and friends](${anna}ph-education/), [food](${anna}ph-needs/), [bread](${anna}ph-food/), [village](${anna}ph-places/), [“I live”](${anna}episode4/) and [Ukraine](${anna}express-support-to-ukrainians/). The [alphabet videos](${anna}ukrainian-alphabet/) are hers too.`,
       `For the Shtooka Project, Halia Raptova reads [у](${recordings['vowel-u'].source}), [woman](${recordings.zhinka.source}) and [magazine](${recordings.zhurnal.source}). Zhenia Muzyka reads [Andrii](${recordings.andrii.source}) and [Mariia](${recordings.mariia.source}). Nicolas Vion recorded them. [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/).`,
       `For Lingua Libre, Tohaomg reads [the map label](${recordings.kyiv.source}) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The recording was trimmed and its volume adjusted.`,
       'Learn Ukrainian drew the illustrations and handwriting. The [ram from Pistyn](https://honchar.org.ua/collections/detail/2977) and the [jug from Malyi Rozhyn](https://honchar.org.ua/collections/detail/1128) are in the Ivan Honchar Museum in Kyiv. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
