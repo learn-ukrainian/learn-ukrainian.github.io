@@ -282,11 +282,14 @@ the reason at each run. It refuses a listen button that plays such a word, more 
 several words, two rows for one form and a row without a reason. Each form of a word on the page needs its own row. «В» and
 «у» do too: a recording or a row of one says nothing about the other.
 
-An exercise item and a letter card may then stand in print without a recording, if the line that would play has such a word:
-«Кафе́ відчи́нено?» has no recording when «відчи́нено» has none. A letter follows the word of its card. The item must be
-solvable from print. So neither its text nor the instruction of its exercise may tell the learner to listen, also when other
-items of the exercise play; “play a recording where there’s a button” is right then. A question needs the word in the question, the right option or the picture, not only in the
-feedback. A word to type needs a prompt with its meaning, not “Word 3”. An exercise about stress always needs its recordings. For every other line a missing recording stays a fault.
+An exercise item and a letter card may then stand in print without a recording, if the line that would play has such a
+word: «Кафе́ відчи́нено?» has no recording when «відчи́нено» has none. A letter follows the word of its card. The item
+must be solvable from print. So nothing that the learner reads at the item (question, prompt, hint, note, label,
+picture) and nothing above it (instruction, title, text) may tell the learner to listen, also when other items of the
+exercise play or a line stands in a dialogue; “play a recording where there’s a button” is right then. A question needs
+the word in the question, the right option or the picture, not only in the feedback. A word to type needs a prompt with
+its meaning, not “Word 3”. An exercise about stress always needs its recordings. For every other line a missing
+recording stays a fault.
 
 For any other list of recordings: `.venv/bin/python -m scripts.a1_course.vowels list.tsv --page doubts.html`.
 

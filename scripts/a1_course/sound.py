@@ -42,7 +42,10 @@ PODOROZHI_WHOLE = {
 COMPUTER = "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0"
 NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
 MOST_SILENT = 5  # such words in one lesson
-BEFORE_A_WORD = re.compile(r"(?<![\w'])([а-щьюяєіїґ]) (?=[а-щьюяєіїґ][а-щьюяєіїґ'-])")  # “в” in “в Києві”, not in “в, у”
+# “в” in “в Києві”, “в «Школі»”, “в (новій) школі” and “в — школі”, not in “в, у” or “а б в”. A mark may open before the word.
+BEFORE_A_WORD = re.compile(
+    r"""(?<![\w'])([а-щьюяєіїґ])[*_]*\s[\s«„“”‟"‘‚'‹(\[{<*_–—-]*(?=[а-щьюяєіїґ][а-щьюяєіїґ'-]|(?<=[а-щьюяєіїґ]{2} . )[яє]\b)"""
+)
 
 
 def _letters(text: str) -> str:

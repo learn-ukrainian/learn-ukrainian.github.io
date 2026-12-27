@@ -2027,25 +2027,26 @@ def test_prepare_page_txt_includes_all_paginated_exercise_items(tmp_path: Path) 
     assert "суперма́ркет" in page_txt
 
 
-@pytest.mark.parametrize(("bad", "place", "named"), [("", "", ""), ("/b.webp", "", "/b.webp"), ("/b.webp", "dialog#zoom", "")])
-def test_the_phone_pictures_wait_for_every_image(tmp_path: Path, bad: str, place: str, named: str) -> None:
-    """Defect class: a late or missing picture is an empty frame in the reader's packet, and nobody is told."""
+@pytest.mark.parametrize(("bad", "shown", "named"), [("", True, ""), ("/b.webp", True, "/b.webp"), ("/b.webp", False, "")])
+def test_the_phone_pictures_wait_for_every_image(tmp_path: Path, bad: str, shown: bool, named: str) -> None:
+    """Defect class: a late or missing picture is an empty frame in the reader's packet, and nobody is told; or a page with a
+    picture that waits hidden for its source gets no packet."""
     launcher = tmp_path / tr.HARDENED_LAUNCHER_REL
     launcher.parent.mkdir(parents=True)
     # A browser that knows only what the script asks of it; a picture is there once somebody waited for `decode`.
     launcher.write_text(
         """import { writeFileSync } from 'node:fs';
-const image = (src, place) => ({ src, currentSrc: src, alt: '', loading: 'lazy', ready: false,
-  closest(where) { return where === place ? this : null; },
+const image = (src, shown) => ({ src, currentSrc: src, alt: '', loading: 'lazy', ready: false,
+  checkVisibility: () => shown,
   async decode() { await new Promise(setImmediate); if (this.loading !== 'eager' || src === BAD) throw new Error('no'); this.ready = true; } });
-const images = [image('/a.webp', ''), image('/b.webp', PLACE)];
+const images = [image('/a.webp', true), image('/b.webp', SHOWN)];
 const tall = { scrollHeight: 100 };
 globalThis.document = { documentElement: tall, body: tall, querySelectorAll: (what) => (what === 'img' ? images : []) };
 globalThis.window = { scrollY: 0, scrollTo() {} };
 const page = { goto() {}, setViewportSize() {}, evaluate: async (ask, value) => ask(value),
   screenshot({ path }) { writeFileSync(path, images.map((i) => `${i.src} ${i.ready}`).join()); } };
 export const launchHardenedChromium = async () => ({ newPage: async () => page, close() {} });
-""".replace("BAD", json.dumps(bad)).replace("PLACE", json.dumps(place)),
+""".replace("BAD", json.dumps(bad)).replace("SHOWN", json.dumps(shown)),
         encoding="utf-8",
     )
     if named:
@@ -2054,7 +2055,7 @@ export const launchHardenedChromium = async () => ({ newPage: async () => page, 
         return
     layout = tr._capture_phone_layout(tmp_path, "a1/lesson-01/", tmp_path, root=tmp_path)
     waited = Path(layout["tiles"][0]["file"]).read_text()
-    assert waited == ("/a.webp true,/b.webp false" if place else "/a.webp true,/b.webp true")
+    assert waited == ("/a.webp true,/b.webp false" if not shown else "/a.webp true,/b.webp true")
 
 
 def test_section_readings_groups_h2s_maps_tiles_and_keeps_full_context(tmp_path: Path) -> None:
@@ -4599,6 +4600,8 @@ def test_unrepaired_quote_is_refused_when_only_the_page_text_is_at_hand(tmp_path
         ("a hidden load", "no learner sees on this page"),
         ("an unseen load", "no learner sees on this page"),
         ("a silent load", "no learner sees on this page"),
+        ("nobody can press this", "no learner sees on this page"),
+        ("nobody sees this button", "no learner sees on this page"),
         ("—", "needs the exact words of the repair"),
     ],
 )
@@ -4611,9 +4614,10 @@ def test_a_gloss_repairs_a_quotation_that_must_stay(tmp_path: Path, added: str |
     snapshot = tr._save_read_text(tmp_path, before, "«Він віз терх». Other line.")
     built = tmp_path / "dist/bio/test-person/index.html"
     built.parent.mkdir(parents=True)
-    words = json.dumps([{"word": "терх", "meaning": "a load on a horse"}])
+    words = json.dumps([{"word": w, "meaning": m} for w, m in (
+        ("терх", "a load on a horse"), ("він", "nobody can press this"), ("віз", "nobody sees this button"))])
     built.write_text(
-        f"<main><svg><text>Карпати</text></svg><p>«Він віз терх». Other line.</p><dialog data-words='{words}'></dialog><p hidden>a hidden load</p>"
+        f"<main><svg><text>Карпати</text></svg><div hidden><button class='word' data-word='2'>віз</button></div><p>«Він віз <button class='word' data-word='0'>терх</button>». Other line.</p><dialog data-words='{words}'></dialog><p hidden>a hidden load</p>"
         "<p style='display: none'>an unseen load</p><span class='sr-only'>a silent load</span></main>"
     )
     built.parent.with_suffix(".md").write_text("«Він віз терх». Other line. a hidden load")

@@ -338,6 +338,8 @@ def test_a_word_in_the_voices_table_may_stand_without_a_recording(
         ("Ки́їв", ["у"], ["в"]),  # the word is not on the page at all
         ("Я живу́ в Ки́єві, <button data-say='/audio/a1/lesson-01/sut.mp3'>у шко́лі</button>", [], ["в"]),
         ("Я живу́ в Ки́єві, <button data-say='/audio/a1/lesson-01/sut.mp3'>у шко́лі</button>", ["в"], []),
+        *((f"Я {text} <button data-say='/audio/a1/lesson-01/sut.mp3'>у шко́лі</button>", [], ["в"])
+          for text in ("в «Шко́лі»", "в “Шко́лі”", "в (нові́й) шко́лі", "в — шко́лі", "<b>в</b> <i>Ки́єві</i>")),
         ("The letters в, г. <button data-say='/audio/a1/lesson-01/sut.mp3'>у шко́лі</button>", [], []),  # “в” is a letter here
     ],
 )

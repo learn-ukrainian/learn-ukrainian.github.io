@@ -183,7 +183,7 @@ SHARED_FRAME_SELECTORS = (
 )
 
 # What stands in a built page and no learner sees.
-UNSEEN_SELECTORS = "[hidden], .hidden, .sr-only, .visually-hidden"
+UNSEEN_SELECTORS = "[hidden], .hidden, .sr-only, .visually-hidden, noscript"
 UNSEEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
 
 # Metadata and layout fields in bio/hist JSONs that are not learner-visible text.
@@ -1011,13 +1011,13 @@ def _render_readable_page_txt(
         return ""
     for hidden in main.select(f"script, style, template, {SHARED_FRAME_SELECTORS}"):
         hidden.decompose()
-    meanings: list[str] = []
+    glossary: list[dict[str, str]] = []
     if visible_only:
         unseen = [*main.select(UNSEEN_SELECTORS), *(t for t in main.select("[style]") if UNSEEN_STYLE.search(str(t["style"])))]
         for hidden in unseen:
             hidden.decompose()
         for words in main.select("dialog[data-words]"):
-            meanings += [f"{entry['word']} — {entry['meaning']}" for entry in json.loads(str(words["data-words"]))]
+            glossary += json.loads(str(words["data-words"]))
 
     svg_labels = _extract_svg_map_labels(main)
 
@@ -1054,7 +1054,12 @@ def _render_readable_page_txt(
     for hidden in main.select("[aria-hidden=true], dialog, .bookmark, .only-js"):
         hidden.decompose()
 
-    out: list[str] = [_clean_space(main.get_text(" ")), *meanings] if visible_only else []
+    out: list[str] = []
+    if visible_only:
+        # A meaning opens only from a word that the learner can press; as in reader.ts, the word names its place in the list.
+        pressed = {str(word["data-word"]) for word in main.select(".word[data-word]")}
+        opened = [entry for n, entry in enumerate(glossary) if str(n) in pressed]
+        out = [_clean_space(main.get_text(" ")), *(f"{entry['word']} — {entry['meaning']}" for entry in opened)]
     for tag in main.find_all(True):
         if tag.find_parent("astro-island"):
             continue
@@ -3429,9 +3434,9 @@ def _capture_phone_layout(
             f"  const page = await browser.newPage({{ viewport: {{ width: {PHONE_WIDTH}, height: 932 }} }});\n"
             f"  await page.goto({json.dumps(url)}, {{ waitUntil: 'networkidle', timeout: 30000 }});\n"
             "  await page.evaluate(() => document.fonts?.ready);\n"
-            # The large picture of `dialog#zoom` has no source until the learner opens it.
+            # A picture that is not shown, such as one in a closed dialog or a hidden list of results, may still have no source.
             "  const broken = await page.evaluate(async () => {\n"
-            "    const images = Array.from(document.querySelectorAll('img')).filter((img) => !img.closest('dialog#zoom'));\n"
+            "    const images = Array.from(document.querySelectorAll('img')).filter((img) => img.checkVisibility({ visibilityProperty: true }));\n"
             "    for (const img of images) img.loading = 'eager';\n"
             "    const shown = await Promise.allSettled(images.map((img) => img.decode()));\n"
             "    return images.filter((_, i) => shown[i].status === 'rejected').map((img) => img.currentSrc || img.src || img.alt || 'no source');\n"

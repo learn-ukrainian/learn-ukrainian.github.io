@@ -17,6 +17,8 @@ VOWEL = re.compile("[аеєиіїоуюя]", re.I)
 CHOICE_MODES, GAP, CHOICE_GAP = {"form-choice", "orthography"}, re.compile("_{3,}"), re.compile(r"_{3,}|\[blank\]")
 WORD = re.compile(r"[\w'’ʼ\u0301-]+")  # as in MarkTheWords.tsx
 FEEDBACK = {"optionWhy", "why", "explanation"}
+# What an item offers, its meaning and its credits: “listen” there is a word to learn or a source, not an order.
+NOT_ASKED = FEEDBACK | {"text", "options", "distractors", "answer", "answers", "translation", "credit", "mode"}
 # Without this property the buttons and the feedback follow the language of the site.
 IN_ENGLISH = {
     **dict.fromkeys(("Quiz", "FillIn", "GroupSort"), ("englishOnly", True)),
@@ -29,7 +31,7 @@ WITHOUT_KEY = {"DialogueBox", "WatchAndRepeat", "Handwriting"}  # may also stand
 # What sends the learner to a recording. “How do you ask to hear the question again?” does not.
 LISTENS = re.compile(r"\b(?:listen|recordings?|audio|play button|press play|you(?:[’']ll)?(?: \w+)? hear)\b", re.I)
 # “Play a recording where there’s a button” sends nobody to a recording that is not there.
-WHERE_IT_PLAYS = re.compile(r"[^.,;!?]*\bwhere there(?:[’']s| is) a (?:play )?button\b", re.I)
+WHERE_IT_PLAYS = re.compile(r"[^.,;!?\n]*\bwhere there(?:[’']s| is) a (?:play )?button\b", re.I)
 NUMBERED = re.compile(r"\W*(?:word|line|sentence|phrase|number|item)?\W*\d*\W*", re.I)  # “Word 3” names no meaning
 Props = dict[str, Any]
 Quiet = Callable[[str], bool]  # whether a text has a word without a recording; see ``sound.printed_only``
@@ -45,6 +47,12 @@ def _heard(item: Props) -> str:
 
 def _mute(item: Props) -> bool:
     return not (item.get("sound") or {}).get("url")
+
+
+def _asked(item: Props) -> str:
+    """Every other text that the learner sees at an item: question, sentence, prompt, hint, label, note, picture. It goes
+    by the data, so a new property of an exercise is looked at too."""
+    return "\n".join(text for key, text in strings(item) if key not in NOT_ASKED)
 
 
 def _twice(texts: list[str]) -> list[str]:
@@ -87,7 +95,7 @@ def _quiz(props: Props, meanings: dict[str, str], quiet: Quiet) -> Iterator[str]
         if not _explained(item.get("optionWhy"), options):
             yield f"{name}: an answer has no feedback"
         sounds = item.get("sounds") or []
-        yield from _silent(name, sounds[0] if sounds else None, _answered(item), quiet, item["question"])
+        yield from _silent(name, sounds[0] if sounds else None, _answered(item), quiet, _asked(item))
         played = _bare(sounds[0]["text"]) if sounds else ""
         spoken = [option["text"] for option in options if _bare(option["text"]) == played]
         if spoken and spoken != right:
@@ -129,7 +137,7 @@ def _fill_in(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
         own = choice and item.get("optionWhy") is not None
         if not (_explained(item["optionWhy"], options) if own else str(item.get("explanation") or "").strip()):
             yield f"{name}: an answer has no feedback"
-        yield from _silent(name, item.get("sound"), whole, quiet, item["sentence"])
+        yield from _silent(name, item.get("sound"), whole, quiet, _asked(item))
 
 
 def _mark(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
@@ -151,7 +159,7 @@ def _image_to_letter(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[
             yield f"{name}: an answer has no feedback"
         shows = " ".join([item["answer"], str(item.get("alt") or ""), *map(str, (item.get("optionWhy") or [])[:1])])
         text = item["answer"] if _mute(item) and quiet(item["answer"]) else shows
-        yield from _silent(name, item.get("sound"), text, quiet, str(item.get("alt") or ""))
+        yield from _silent(name, item.get("sound"), text, quiet, _asked(item))
 
 
 def _syllables(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
@@ -160,7 +168,7 @@ def _syllables(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
             yield f"“{item['word']}”: {count} syllables, but the key says {item['correct']}"
         if item["correct"] > props.get("maxCount", 6):
             yield f"“{item['word']}”: there is no button {item['correct']}"
-        yield from _silent(f"“{item['word']}”", item.get("sound"), item["word"], quiet)
+        yield from _silent(f"“{item['word']}”", item.get("sound"), item["word"], quiet, _asked(item))
         if _heard(item) != _bare(item["word"]) and not (_mute(item) and quiet(item["word"])):
             yield f"“{item['word']}”: the recording says “{_heard(item)}”"
 
@@ -180,7 +188,7 @@ def _anagram(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
             yield f"“{answer}”: the tiles {' '.join(tiles)} do not make the word"
         if "".join(tiles) == answer:
             yield f"“{answer}”: the tiles already stand in the right order"
-        yield from _silent(f"“{answer}”", item.get("sound"), answer, quiet)
+        yield from _silent(f"“{answer}”", item.get("sound"), answer, quiet, _asked(item))
         if _heard(item) != _bare(answer) and not (_mute(item) and quiet(answer)):
             yield f"“{answer}”: the recording says “{_heard(item)}”"
 
@@ -220,7 +228,7 @@ def _type_words(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
     keys = {key for row in props["rows"] for key in row} | {" "}
     for item in props["items"]:
         answer, asked = item["answers"][0], str(item.get("prompt") or "")
-        yield from _silent(f"“{answer}”", item.get("sound"), answer, quiet, asked)
+        yield from _silent(f"“{answer}”", item.get("sound"), answer, quiet, _asked(item))
         if _mute(item) and quiet(answer):
             if NUMBERED.fullmatch(asked):
                 yield f"“{answer}”: it has no recording, and “{asked}” does not tell the learner what to write"
@@ -292,10 +300,10 @@ def _part_faults(part: Component, unit: int, meanings: dict[str, str], quiet: Qu
     if unit <= ENGLISH_UNTIL_UNIT and setting and part.props.get(setting) is not value:
         yield f"{part.name}: without {setting}={value} its buttons and feedback can turn Ukrainian"
     some = _plays(part.props)
-    if part.name not in WITHOUT_KEY and (listens := LISTENS.search(WHERE_IT_PLAYS.sub("", told) if some else told)):
+    if listens := LISTENS.search(WHERE_IT_PLAYS.sub("", told) if some else told):
         for text in dict.fromkeys(printed):  # the instruction stands for each item, also for one beside others that play
             yield f"“{text}” has no recording, but the exercise tells the learner to listen: “{listens[0]}”"
-        if not printed and not some:
+        if not printed and not some and part.name not in WITHOUT_KEY:
             yield f"nothing here has a recording, but the learner is told to listen: “{listens[0]}”"
     shown = " ".join(part.html.get_text(" ").split())
     for key, text in strings(part.props):
@@ -346,7 +354,8 @@ def exercise_faults(
         if not exercise.text and not any(part.props.get("instruction") for part in exercise.parts):
             yield "the learner is not told what to do"
         for part in exercise.parts:
-            told = str(part.props.get("instruction") or next(iter(exercise.text), ""))
+            above = [text for key, text in strings(part.props) if key in ("instruction", "title", "group")]
+            told = "\n".join([*exercise.text, *above])
             yield from _part_faults(part, unit, meanings, quiet_here, told)
 
     faults = [Fault(page.lesson, exercise.title, reason) for exercise in page.exercises for reason in of(exercise)]
