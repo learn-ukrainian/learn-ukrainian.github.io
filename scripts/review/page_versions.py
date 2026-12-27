@@ -547,15 +547,22 @@ def publication_proof(
     rec: dict[str, Any],
     bundle: dict[str, Any],
     site: set[str],
+    *,
+    published: str | None = None,
 ) -> dict[str, str]:
     """Bind the publisher's result to the exact inputs. Each step needs the publisher or, for a file, the site."""
-    from lu_machinery.api import page_history
+    from lu_machinery.api import page_history, page_life
 
-    required = {s["id"] for s in workflow["steps"] if s.get("required_for_publish") is True}
+    steps = {s["id"]: s for s in workflow["steps"] if s.get("required_for_publish") is True}
+    required = set(steps)
     if not {"teacher_read", "final_read", "publish"} <= required or "version" in required:
         raise ValueError("incomplete or circular publication workflow")
     if not teacher._page_requires_owner_read(page, workflow, rec):
         required.discard("owner_read")
+    if page.startswith(("bio/", "hist/")) and page_life.predates_requirement(
+        published, steps.get("teacher_reread", {}).get("required_since")
+    ):
+        required.discard("teacher_reread")
     if not isinstance(publication, dict) or not isinstance(publication.get("steps"), dict):
         raise ValueError("missing publisher proof")
     head = publication.get("head")
@@ -587,8 +594,19 @@ def _release(root: Path, page: str) -> dict[str, str]:
         publication = page_history.read(batch_state_dir(), page).get("publication", {})
     except page_history.HistoryError as exc:
         raise ValueError("publication proof unavailable") from exc
-    actual, _ = _snapshot(root, page)
-    proof = publication_proof(publication, workflow, page, rec, actual, site_steps(root, page, workflow, rec))
+    actual, blobs = _snapshot(root, page)
+    published = None
+    if page.startswith(("bio/", "hist/")):
+        story = story_source_path(page, root).relative_to(root).as_posix()
+        digest = actual["files"].get(story)
+        if not digest or not blobs[digest].strip():
+            raise ValueError("no proof for publish")
+        news = _json(blobs[digest]).get("whats_new")
+        if isinstance(news, dict):
+            published = news.get("published")
+    proof = publication_proof(
+        publication, workflow, page, rec, actual, site_steps(root, page, workflow, rec), published=published
+    )
     proved, _ = _snapshot(root, page, proof["head"])
     # A later optional step changes the bytes of the workflow, not what this page had to prove.
     name = str(source.relative_to(root))

@@ -355,6 +355,51 @@ def _published(workflow: dict, head: str = "b" * 40) -> tuple[dict, set[str]]:
     return {"head": head, "steps": steps, "verdict": "proved"}, filed
 
 
+@pytest.mark.parametrize("published", ["original", "2026-12-25T23:00:00-01:00", "2026-12-27T00:00:00Z", None, "invalid"])
+def test_orsha_needs_a_reread_only_from_the_workflow_cutoff(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, published: str | None
+) -> None:
+    """Only the original announcement predates the requirement, even though the teacher record does not."""
+    from lu_machinery.api import page_history
+
+    page = "hist/orsha-1514"
+    for path in (
+        versions.story_source_path(page),
+        versions.teacher.record_path(page),
+        versions.teacher.workflow_path_for_page(page),
+    ):
+        _write(tmp_path / path.relative_to(versions.ROOT), path.read_text())
+    if published != "original":
+        source = versions.story_source_path(page, tmp_path)
+        story = json.loads(source.read_bytes())
+        story["whats_new"]["published"] = published
+        _write(source, json.dumps(story))
+    index = _record(tmp_path, page)
+    # Original publisher steps at 59080fc4581c, bound to the fixture commit.
+    result = {
+        "head": _commit(tmp_path, "Orsha"),
+        "steps": dict.fromkeys(
+            (
+                "teacher_read", "teacher_repairs", "final_read", "source_check", "sources", "scenes", "draft",
+                "fact_check", "edit", "additions", "render", "hidden_page", "language_check", "publish",
+                "ukrainian_review", "version",
+            ),
+            "proved",
+        ),
+        "verdict": "proved",
+    }
+    monkeypatch.setattr(page_history, "read", lambda *_: {"publication": result})
+    monkeypatch.setattr(versions.teacher, "check_all", lambda **_: ([], 1))
+    if published != "original":
+        with pytest.raises(ValueError, match="no proof for teacher_reread"):
+            versions.prepare(tmp_path, page, "correction", "First release.")
+        return
+    versions.prepare(tmp_path, page, "correction", "First release.")
+    selected = json.loads(index.read_bytes())["selected"]
+    assert selected["version"] == "1.0"
+    assert selected["proof"]["head"] == result["head"]
+
+
 # The publisher's stored result for the first lesson, as it was on 27 December 2026.
 LESSON_1 = {
     "head": "93c5505f06a88a1115bff6eaaed298303765d35a",
