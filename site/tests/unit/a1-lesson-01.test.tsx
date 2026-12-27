@@ -361,30 +361,42 @@ describe('A1 lesson 1: handwriting', () => {
     expect(() => layoutHandwriting('ы')).toThrow('No handwriting');
   });
 
-  test('defect class: a taught letter does not reach the next one, whichever two a later lesson writes together', () => {
-    const numbers = (d: string) => d.match(/-?[\d.]+/g)!.map(Number);
-    const small = Object.keys(LETTER_DRAWINGS).map((capital) => capital.toLowerCase());
-    expect(small).toEqual(expect.arrayContaining([...'амтоукілцнсепривхдбзгйяь']));
-    for (const one of small) {
-      for (const two of small.filter((letter) => letter !== 'х')) { // х begins with a stroke of its own
-        const [first, both] = [one, one + two].map((text) => layoutHandwriting(text).strokes);
-        const [x, y] = numbers(both[first.length].d);
-        // The oval of ь closes on its stem, so the next letter leaves from the side of the oval and not from the end.
-        const ends = first.flatMap(({ d, x: left }) => (one === 'ь' ? d.match(/C[^MLCVHh]+/g)! : [d]).map((part) => [numbers(part).at(-2)! + left, numbers(part).at(-1)!]));
-        const gaps = ends.map(([endX, endY]) => Math.hypot(endX - x - both[first.length].x, endY - y));
+  test('defect class: a taught letter, small or capital, does not reach the next one, whichever two a later lesson writes together', () => {
+    /** Where the parts of a stroke meet: its start, its end and each point between two curves. */
+    const points = (d: string, left: number) => {
+      let [x, y] = [0, 0];
+      return [...d.matchAll(/([MLCVHh])([^MLCVHh]+)/g)].map(([, command, rest]) => {
+        const values = rest.match(/-?[\d.]+/g)!.map(Number);
+        if (command === 'V') y = values[0];
+        else if (command === 'H') x = values[0];
+        else if (command === 'h') x += values[0];
+        else [x, y] = values.slice(-2);
+        return [x + left, y];
+      });
+    };
+    const taught = Object.keys(LETTER_DRAWINGS);
+    expect(taught).toEqual(expect.arrayContaining([...'АМТОУКІЛЦНСЕПРИВХДГЗБЙЯЬ']));
+    const small = taught.map((capital) => capital.toLowerCase());
+    for (const one of [...taught.filter((letter) => letter !== 'Ь'), ...small]) { // no word begins with ь
+      const count = layoutHandwriting(one).strokes.length;
+      for (const two of small) {
+        const { strokes } = layoutHandwriting(one + two);
+        const [x, y] = points(strokes[count].d, strokes[count].x)[0];
+        const gaps = strokes.slice(0, count).flatMap(({ d, x: left }) => points(d, left)).map(([px, py]) => Math.hypot(px - x, py - y));
         expect(Math.min(...gaps), one + two).toBeLessThan(1);
+        // о, в and ь are joined to л, м and я from the writing line; from the side, о would look like а.
+        if (/[овь]/.test(one)) expect(y, one + two).toBe(/[лмя]/.test(two) ? 60 : 42);
+        if (one === 'о' && /[лмя]/.test(two)) {
+          const oval = Math.max(...strokes.slice(0, count).flatMap(({ d, x: left }) => points(d, left)).map(([px]) => px));
+          expect(strokes[count].x, `the hook of ${two} touches о`).toBeGreaterThan(oval + 3);
+        }
       }
     }
   });
 
-  test('defect class: a word that ends in б has a loose stroke to a letter that isn’t there, or б loses it before a letter', () => {
-    const strokes = (text: string) => layoutHandwriting(text).strokes.length;
-    expect([strokes('хліб') - strokes('хлі'), strokes('добрий') - strokes('дорий'), strokes('б')]).toEqual([1, 2, 2]);
-  });
-
-  test('defect class: о before л, м or я is closed by the next letter and reads as а', () => {
-    const room = (one: string, two: string) => layoutHandwriting(one + two).width - layoutHandwriting(one).width - layoutHandwriting(two).width;
-    for (const letter of 'лмя') expect(room('о', letter) - room('а', letter), `о${letter}`).toBeGreaterThan(6);
+  test('defect class: ь at the end of a word or before л, м or я keeps its oval open, or ь before another letter closes it', () => {
+    const softSign = (text: string) => layoutHandwriting(text).strokes.map(({ d }) => d).find((d) => /V53 C10 58 12 60 16 60 C21 60/.test(d))!;
+    for (const text of ['день', 'льм', 'ься']) expect(softSign(text), text).toMatch(text === 'ься' ? /26 42$/ : /10 50$/);
   });
 
   test.each([
@@ -415,6 +427,11 @@ describe('A1 lesson 1: handwriting', () => {
   test('defect class: a letter redrawn for a later lesson changes the approved pictures of lesson 1, or that lesson shows the former drawing', () => {
     const digest = createHash('sha256').update(alphabet.map(({ handwriting }) => handwriting).join('\n')).digest('hex');
     expect(digest, 'keep the former drawing in FORMER_GLYPHS').toBe('caff43e949b684eb86600085706dbc20039f3fab2f7cd693f14a4d4dc9589a3f');
+    // The guide and the practice of lesson 1 draw with the shared letters and joins.
+    const { letters, words } = exercises.writeGuide;
+    const drawn = [...letters.flatMap(({ capital, small, next }) => [capital, small, small + next]), ...words, ...exercises.write.letters, exercises.write.copy];
+    const shown = [drawn.map((text) => layoutHandwriting(text)), letters.map(({ capital }) => LETTER_DRAWINGS[capital]), exercises.handLetters.map(({ emoji }) => emoji), exercises.handWords.map(({ image }) => image)];
+    expect(createHash('sha256').update(JSON.stringify(shown)).digest('hex'), 'lesson 1 is finished: its guide and practice stay as they are').toBe('5225261b6fef8c96f5b02505932f210a5fd850c8119ccc0f81fece45b3bcb1ad');
     expect(letterImage('Н н')).not.toBe(handwritingImage('Н н'));
     const lessons = resolve(__dirname, '../../src/data/a1/lessons');
     const former = readdirSync(lessons, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.ts') && readFileSync(resolve(lessons, file), 'utf8').includes('handwritingImage'));

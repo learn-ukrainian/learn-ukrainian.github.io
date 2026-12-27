@@ -19,7 +19,7 @@ const GLYPHS: Record<string, readonly [number, ...string[]]> = {
   О: [36, 'M29 20 C28 12 24 8 19 8 C10 8 5 22 5 39 C5 53 10 60 16 60 C25 60 30 46 30 29 C30 25 29.6 22 29 20'],
   У: [46, 'M4 18 C7 11 10 8 14 8 C18 8 20 11 20 16 C20 24 18 29 18 34 C18 39 20 41 24 41 C30 41 34 24 37 8 V46 C37 55 35 60 30 60 C25 60 21 58 21 53'],
   К: [52, 'M3 17 C9 17 15 13 20 8 V44 C20 55 17 60 11 60 C6 60 3 58 3 53', 'M47 16 C47 11 45 8 41 8 C33 8 31 29 20 30 C30 28 34 32 34 38 C34 44 33 48 33 53 C33 58 35 60 40 60 C45 60 49 57 52 53'],
-  б: [30, 'M22 42 C21 38 19 36 16 36 C10 36 7 42 7 49 C7 56 10 60 14 60 C20 60 23 55 23 48 C23 40 17 34 17 24 C17 14 22 8 31 10', 'M14 60 C21 60 26 58 30 53'],
+  б: [30, 'M22 42 C21 38 19 36 16 36 C10 36 7 42 7 49 C7 56 10 60 14 60 C20 60 23 55 23 48 C23 40 17 34 17 24 C17 14 22 8 31 10'],
   в: [30, 'M10 42 C16 34 23 22 23 14 C23 10 21 8 18 8 C12 8 10 16 10 24 V50 C10 57 12 60 16 60 C22 60 25 54 25 47 C25 40 22 36 18 36 C14 36 11 38 10 42 C14 46 21 45 26 42'],
   г: [28, 'M8 41 C9 38 12 36 15 36 C19 36 21 38 21 41 C21 47 9 49 9 55 C9 58 11 60 15 60 C20 60 24 57 28 53'],
   ґ: [26, 'M0 53 C3 49 4 42 6 39 C9 34 15 35 15 40 C15 45 7 48 7 54 C7 62 18 62 26 53', 'M13 36 C17 38 20 36 21 29'],
@@ -50,11 +50,11 @@ const GLYPHS: Record<string, readonly [number, ...string[]]> = {
   В: [47, 'M19 8 V44 C19 55 16 60 11 60 C6 60 3 58 3 53', 'M7 22 C7 13 14 8 25 8 C35 8 40 12 40 19 C40 27 33 31 25 32 C36 32 43 37 43 46 C43 55 36 60 29 60 C25 60 23 58 22 55'],
   Г: [42, 'M19 8 V44 C19 55 16 60 11 60 C6 60 3 58 3 53', 'M7 21 C3 14 5 8 14 8 H42'],
   Ґ: [40, 'M20 17 C19 33 19 46 14 55 C10 62 3 60 3 53', 'M7 22 C12 11 24 19 35 14 V5'],
-  Д: [52, 'M21 8 V42 C21 52 17 60 10 60 C5 60 5 54 10 54 C17 54 22 60 34 60', 'M5 20 C8 12 16 8 25 8 C40 8 48 18 48 34 C48 50 43 60 34 60'],
+  Д: [52, 'M21 8 V42 C21 52 17 60 10 60 C5 60 5 54 10 54 C17 54 22 60 34 60 C43 60 48 50 48 34 C48 18 40 8 25 8 C16 8 8 12 5 20'],
   Е: [36, 'M31 18 C31 11 27 8 22 8 C15 8 11 14 11 21 C11 28 16 32 23 32 C12 32 5 40 5 48 C5 56 10 60 18 60 C26 60 32 57 36 53'],
   Є: [40, 'M35 17 C31 5 6 7 5 35 C5 62 29 66 38 50', 'M6 34 C12 30 18 38 26 33'],
   Ж: [70, 'M5 17 C9 6 24 9 24 33 C24 54 11 65 4 54', 'M34 9 V60', 'M24 34 H44', 'M62 17 C58 6 44 9 44 34 C44 61 60 65 68 52'],
-  З: [42, 'M7 17 C9 11 14 8 20 8 C28 8 32 13 32 19 C32 27 25 32 16 33 C27 33 34 38 34 46 C34 55 27 60 18 60 C11 60 7 57 6 52', 'M18 60 C29 60 37 58 42 53'],
+  З: [42, 'M7 17 C9 11 14 8 20 8 C28 8 32 13 32 19 C32 27 25 32 16 33 C27 33 34 38 34 46 C34 55 27 60 18 60 C11 60 7 57 6 52'],
   И: [57, 'M4 17 C7 11 9 8 13 8 C16 8 17 11 17 15 V48 C17 56 20 60 25 60 C33 60 40 40 43 8 V53 C43 58 45 60 49 60 C53 60 55 57 57 53'],
   І: [26, 'M3 17 C9 17 15 13 20 8 V44 C20 55 17 60 11 60 C6 60 3 58 3 53'],
   Ї: [32, 'M5 25 C5 15 15 13 27 13 C22 28 23 44 17 54 C12 62 3 60 4 52', 'M14 4 h.1', 'M25 4 h.1'],
@@ -127,33 +127,46 @@ const LEADS: Record<string, string> = {
   о: UP_TO_CURVE, с: UP_TO_CURVE,
   е: 'M0 53 C3 53 5 52 8 51',
   в: 'M0 53 C4 51 8 46 10 42',
+  х: 'M0 53 C3 50 1 45 4 41',
   т: UP_TO_STEM, у: UP_TO_STEM, к: UP_TO_STEM, і: UP_TO_STEM, н: UP_TO_STEM, ц: UP_TO_STEM, п: UP_TO_STEM, р: UP_TO_STEM, и: UP_TO_STEM,
   й: UP_TO_STEM, ь: UP_TO_STEM,
   б: UP_TO_CURVE,
   г: UP_TO_WAVE, з: UP_TO_WAVE,
 };
-/** о and в end at the side of their oval, near the middle line, so the next letter is reached from there. */
-const HIGH_END = /[ов]/;
+/** о, в and the open ь end at the side of their oval, near the middle line, so the next letter is reached from there. */
+const HIGH_END = /[овь]/;
 const ACROSS_TO_STEM = 'M-4 42 C-1 46 5 43 10 36';
 const ACROSS_TO_OVAL = 'M-4 42 C1 45 7 42 10 39 C12 37 14 36 17 36 C20 36 23 37 24 41';
 const ACROSS_TO_CURVE = 'M-4 42 C1 45 6 42 9 39 C11 37 13 36 16 36 C19 36 21 38 22 42';
-/** л, м and я begin with a hook, so they stand a little further off: without that room, the о before them reads as а. */
-const HOOKED = /[лмя]/;
-const HOOK_ROOM = 9;
-const DOWN_TO_HOOK = 'M-13 42 C-8 46 -2 44 -1 48 C-1 50 0 51 0 53';
 const ACROSS_TO_WAVE = 'M-4 42 C0 46 5 45 8 41';
 const LEADS_AFTER_HIGH: Record<string, string> = {
   а: ACROSS_TO_OVAL, д: ACROSS_TO_OVAL,
   о: ACROSS_TO_CURVE, с: ACROSS_TO_CURVE,
   е: 'M-4 42 C-2 47 3 51 8 51',
   в: 'M-4 42 C0 46 6 46 10 42',
-  л: DOWN_TO_HOOK, м: DOWN_TO_HOOK,
+  х: 'M-4 42 C-1 45 1 44 4 41',
   т: ACROSS_TO_STEM, у: ACROSS_TO_STEM, к: ACROSS_TO_STEM, і: ACROSS_TO_STEM, н: ACROSS_TO_STEM, ц: ACROSS_TO_STEM, п: ACROSS_TO_STEM, р: ACROSS_TO_STEM, и: ACROSS_TO_STEM,
   й: ACROSS_TO_STEM, ь: ACROSS_TO_STEM,
   б: ACROSS_TO_CURVE,
   г: ACROSS_TO_WAVE, з: ACROSS_TO_WAVE,
-  я: DOWN_TO_HOOK,
 };
+/**
+ * Letters that end with no stroke to the right. The pen is lifted, and a stroke from their foot on the writing line leads
+ * to the next letter: how far from the left the foot is, and how wide the capital is before a small letter.
+ * After: N. O. Yanko, handbook of handwriting methods (2021), pp. 66–67, and the copybook of I. Husielnikova, part 1, p. 62.
+ */
+const FEET: Record<string, readonly [foot: number, width: number]> = {
+  Б: [29, 47], В: [29, 47], Г: [11, 32], Д: [34, 52], З: [18, 38], І: [11, 26], О: [16, 36], Р: [11, 34], У: [30, 46],
+  б: [14, 30],
+};
+/**
+ * л, м and я start low, so о, в and ь are joined to them from the foot too, and в and ь stay closed. Between the oval and
+ * the hook of the next letter is a little room; when they touch, о looks like а.
+ */
+const LOW_START = /[лмя]/;
+const LOW_FEET: typeof FEET = { о: [14, 31], в: [16, 33], ь: [16, 29] };
+/** ь before any other letter: its oval stays open and leads on to the right (the same handbook, pp. 47 and 66–67). */
+const OPEN_SOFT_SIGN: (typeof GLYPHS)[string] = [30, 'M10 36 V53 C10 58 12 60 16 60 C21 60 23 57 23 53 C23 49 20 47 17 47 C14 47 14 50 17 50 C21 50 24 46 26 42'];
 
 /** Printed letters: width, then for each stroke its path and the place of its number. */
 const PRINT: Record<string, readonly [number, ...(readonly [string, number, number])[]]> = {
@@ -204,9 +217,18 @@ export function strokeTimes(strokes: Stroke[]) {
   });
 }
 
+/** The stroke that leads from one letter to the next one, and the width of the first. */
+function join(before: string, char: string, width: number): [lead: string, width: number] {
+  const foot = FEET[before] ?? (LOW_START.test(char) ? LOW_FEET[before] : undefined);
+  if (!foot) return [(HIGH_END.test(before) ? LEADS_AFTER_HIGH : LEADS)[char] ?? '', width];
+  const start = foot[0] - foot[1];
+  return [`M${start} 60 C${start / 2} 60 -4 57 0 53${(LEADS[char] ?? '').replace('M0 53', '')}`, foot[1]];
+}
+
 export function layoutHandwriting(text: string, print = false, glyphs = GLYPHS) {
   let x = print ? 10 : 30;
   let before = ' ';
+  let last = 0;
   const strokes: Stroke[] = [];
   for (const [index, char] of [...text].entries()) {
     if (char === ' ') x += 22;
@@ -221,16 +243,16 @@ export function layoutHandwriting(text: string, print = false, glyphs = GLYPHS) 
       strokes.push(...parts.map(([d, nx, ny], index) => ({ d, x: left, number: { text: `${index + 1}`, x: left + nx, y: ny } })));
       x += width;
     } else {
-      const glyph = glyphs[char];
+      const next = text[index + 1] ?? '';
+      const glyph = char === 'ь' && /[а-яґєії]/.test(next) && !LOW_START.test(next) ? OPEN_SOFT_SIGN : glyphs[char];
       if (!glyph) throw new Error(`No handwriting for "${char}".`);
-      const [width, first, ...others] = glyph;
-      // Small б has a stroke of its own to the next letter, so it goes without that stroke at the end of a word.
-      const ends = char === 'б' && !/[ .]/.test(before) && /^[ .]?$/.test(text[index + 1] ?? '');
-      const rest = ends ? others.slice(0, -1) : others;
-      if (HOOKED.test(char) && HIGH_END.test(before)) x += HOOK_ROOM;
-      const lead = /[ .]/.test(before) ? undefined : (HIGH_END.test(before) ? LEADS_AFTER_HIGH : LEADS)[char];
-      strokes.push(...[lead ? lead + first.replace(/^M[-\d.]+ [-\d.]+/, '') : first, ...rest].map((d) => ({ d, x })));
+      const [width, first, ...rest] = glyph;
+      const [lead, taken] = /[ .]/.test(before) ? ['', last] : join(before, char, last);
+      x += taken - last;
+      const own = char === 'в' && LOW_START.test(next) ? first.replace(/ C[^C]*$/, '') : first;
+      strokes.push(...[lead ? lead + own.replace(/^M[-\d.]+ [-\d.]+/, '') : own, ...rest].map((d) => ({ d, x })));
       x += width;
+      last = width;
     }
     before = char;
   }
