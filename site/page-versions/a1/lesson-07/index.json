@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-07",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-27",
     "change": "You can hear Mariia and the café staff in distinct voices and listen to three ways to say the café is open.",
-    "sha256": "3797a1b4d4be89669acdf32e481ecb6b6363e4eef65be1677060afdddf6180b9"
+    "sha256": "3797a1b4d4be89669acdf32e481ecb6b6363e4eef65be1677060afdddf6180b9",
+    "proof": {
+      "head": "9e6622ea1965f065e9b7bfb5891f89de556a6b4c",
+      "sha256": "179b4a412e3051cd88c3761deaafb298ac713798de2539465af7d1cc526ce9c2",
+      "inputs_sha256": "19ecd3baa69823c2885bdee4a193a3039b2f2cfd2761c8ebfec3b1d4a1af3b6e"
+    }
   },
   "kept": [
     {
