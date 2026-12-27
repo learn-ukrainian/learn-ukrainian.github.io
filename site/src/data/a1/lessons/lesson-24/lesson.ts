@@ -310,8 +310,8 @@ export const lesson: Lesson = {
       { list: cards('dytyna', 'dity', 'veselyi', 'rozumnyi', 'spokiinyi', 'serioznyi', 'tsikavyi', 'molodyi', 'rik', 'dvadtsiat', 'piatdesiat') },
       printed(['люди́на', 'person'], ['сумни́й', 'sad']),
       { exercise: {
-        kind: 'anagram', name: 'Four words in pieces', instruction: 'Cover the word lists. The English clue gives you the meaning. Put the letters in order.',
-        items: [anagram('vony', 'н и в о'), anagram('muzyka', 'з у а м к и'), { scrambled: 'о р м а з', answer: 'разом', hint: 'together', explanation: 'ра́зом means “together”.' }, anagram('zaraz', 'р з а з а')],
+        kind: 'anagram', name: 'Four words in pieces', instruction: 'Cover the word lists. Play the word or use the English clue, and put the letters in order.',
+        items: [anagram('vony', 'н и в о'), anagram('muzyka', 'з у а м к и'), anagram('dumaty', 'т у и д а м'), anagram('zaraz', 'р з а з а')],
       } },
     ] },
     { id: 'chair', title: 'The empty chair', blocks: [
