@@ -160,7 +160,7 @@ Every option gets a reason in English. After the answer the learner hears the wh
 >
 > **You** — Дя́кую! До поба́чення!
 
-Then put the text away and draw a card: coffee, milk, no sugar · water · tea, no sugar. For a card the barista says only **До́брий день!** The learner gives the whole order at once, and she closes with **Ось, будь ла́ска.** So nobody who orders water gets hot tea. The three model orders stand behind a button: **Ка́ву з молоко́м, без цу́кру, будь ла́ска.** · **Во́ду, будь ла́ска.** · **Чай без цу́кру, будь ла́ска.**
+Then put the text away and draw a card: coffee, milk, no sugar · water · tea, no sugar. For a card the barista’s greeting **До́брий день!** is the only line that plays. The learner gives the whole order at once, and the picture on the card appears on the counter. So nobody who orders water gets hot tea. The three model orders stand behind a button: **Ка́ву з молоко́м, без цу́кру, будь ла́ска.** · **Во́ду, будь ла́ска.** · **Чай без цу́кру, будь ла́ска.**
 
 ## By hand
 
@@ -195,7 +195,7 @@ Without a recording of a single word: none. The forms *каву*, *воду*, *�
 
 ### Sentences to record
 
-51 whole takes, each by one voice in one go.
+50 whole takes, each by one voice in one go.
 
 | Voice | Who | Whole take |
 | --- | --- | --- |
@@ -226,7 +226,6 @@ Without a recording of a single word: none. The forms *каву*, *воду*, *�
 | Puck | A man at the counter | Да́йте, будь ла́ска, чай без цу́кру. |
 | Puck | Taras | Ма́ю борщ! А ось газе́та. |
 | Puck | Taras | Шви́дко! |
-| Leda | Barista | Ось, будь ла́ска. |
 | Leda | Barista | Ні. Є ті́льки чай і ка́ва. |
 | Leda | Barista | Як вас зва́ти? |
 | Leda | Barista | До поба́чення! |

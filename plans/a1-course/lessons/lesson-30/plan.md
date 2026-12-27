@@ -72,7 +72,7 @@ Say it in three short steps. They cover the everyday words of this lesson.
 2. After a hissing sound (*ж*, *ч*, *ш*, *щ*) it’s *-і*, and “she” words like *вишня* change *-я* to *-і*: **гру́ші**, **о́вочі**, **ви́шні**.
 3. Regular “it” words in *-о* get *-а*: **я́блуко — я́блука**. *Какао*, *кіно* and *метро* never change. *Батько* is a “he” word and has **батьки́**, as in lesson 18.
 
-Two old friends go their own way. *Око* and *очі* from lesson 22 are a pair to know by heart. *Сім’я* from lesson 18 has an apostrophe before *-я*, and its form for several ends in *-ї*. Neither is in an exercise here.
+Two old friends go their own way. *Око* and *очі* from lesson 22 are a pair to know by heart. *Сім’я* from lesson 18 has an apostrophe before *-я*, and its form for several ends in *-ї*: *сі́м’ї* (ULIF). Neither is in an exercise here.
 
 *Огірок* loses its *о*: **оди́н огіро́к**, but **огірки́**. Learn that pair by heart. The stress may move, as in **гриб — гриби́**, so listen to both words.
 

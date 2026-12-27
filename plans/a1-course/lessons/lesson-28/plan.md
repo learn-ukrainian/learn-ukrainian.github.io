@@ -65,6 +65,7 @@ To say no, put *не* right before the verb: **Я не люблю́ ка́ву.*
 | і | adds a second whole thought | Я люблю́ чай, і Оле́на теж лю́бить чай. |
 | а | puts two people or things side by side | Ні́на лю́бить ка́ву, а Марі́я лю́бить чай. |
 | але́ | turns against what you’d expect | Торт соло́дкий, але́ чудо́вий. |
+| але́ | sets a second whole thought against the first | Ні́на лю́бить торт, але́ Богда́н не лю́бить соло́дке. |
 
 *А* and *і* are old friends. *Але* is new. Write a comma before *а* and *але*, and before *і* when a second whole thought follows. Between two single things joined by *і* or *й* there’s none. Bohdan’s *але* is the joke of the lesson. For him “sweet” was the reason to say no.
 
@@ -189,7 +190,7 @@ Without a recording of a single word: none. Anna’s [Мені́ подо́ба�
 
 ### Sentences to record
 
-54 whole takes, each by one voice in one go.
+55 whole takes, each by one voice in one go.
 
 | Voice | Who | Whole take |
 | --- | --- | --- |
@@ -212,6 +213,7 @@ Without a recording of a single word: none. Anna’s [Мені́ подо́ба�
 | Leda | Mariia | Мені́ подо́бається му́зика. |
 | Puck | Bohdan | Звича́йно! |
 | Leda | Olena | Мій улю́блений напі́й — компо́т. |
+| Leda | Storyteller | Ні́на лю́бить торт, але́ Богда́н не лю́бить соло́дке. |
 | Leda | Storyteller | Я люблю́ чай, і Оле́на теж лю́бить чай. |
 | Leda | Storyteller | Ні́на лю́бить ка́ву. Марі́я лю́бить чай. Ді́ти лю́блять цуке́рки. Марко́ малю́є торт. |
 | Leda | Storyteller | Це його́ улю́блене кафе́. |
