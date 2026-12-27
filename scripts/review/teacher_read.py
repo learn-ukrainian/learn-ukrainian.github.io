@@ -367,11 +367,11 @@ REVIEW_VERDICT_HEAD_RE = re.compile(r"^\s*head\s*:\s*([0-9a-f]{7,40})\b", re.IGN
 REVIEW_VERDICT_LINE_RE = re.compile(r"^\s*VERDICT\s*:\s*([A-Z_]+)\b", re.MULTILINE)
 # "MUST 1 (repaired): …", "MUST 3 and 4 (repaired): …", "MUST 5, 6, and 7 (declined): …"; nothing else is settled.
 SETTLED_POINTS_RE = re.compile(r"MUST \d{1,3}(?:(?:, |,? and )\d{1,3}){0,30} \((?:repaired|declined)\):")
-# One more point in the explanation: "MUST 2", "MUST #2", "MUST:", "(open)", "; 2: …" or ", 2 (partly)".
+# One more point in the explanation: "MUST 2", "MUST #2", "MUST:", "(open)", "; 2: …" or ", 2 (any status): …".
 # A plain number is no point: "Exercises 1 and 2 (both on the first screen)", "p. 40: …".
 OTHER_POINT_RE = re.compile(
     r"\bMUST[ *#(№]{0,4}[:\d]|\(open\)|; \d{1,3}:(?!\d)"
-    r"|[;,] (?:and |but )?\d{1,3} \((?:open|partly|not|still|repaired|declined)\b"
+    r"|[;,] (?:and |but )?\d{1,3} \((?:[^()]{1,80}\):|(?:open|part|not |still|repair|declin))"
 )
 
 

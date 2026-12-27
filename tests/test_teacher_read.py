@@ -77,6 +77,8 @@ def test_settled_must_in_an_approval_is_not_open(line: str) -> None:
         "MUST 1 (repaired): fixed. MUST: a gloss", "MUST 1 (repaired): the caption is fixed, the gloss is not (open)",
         "MUST 1 (repaired), 2 still needs a gloss.", "MUST 1 (repaired): fixed; 2: add a gloss.", "MUST 1 (repaired): fixed, 2 (partly): a gloss",
         "MUST 1 (repaired): caption fixed. MUST #2: add a gloss.", "MUST 1 (repaired): fixed. MUST #2 needs a gloss.",
+        "MUST 1 (repaired): caption fixed, 2 (partially repaired): the gloss still needs a source.",
+        "MUST 1 (repaired): fixed; 2 (to do): a gloss", "MUST 1 (repaired): fixed, but 2 (partly) needs a gloss.",
     )),
 ])
 def test_must_without_a_settled_mark_in_an_approval_stays_open(body: str) -> None:
