@@ -862,8 +862,10 @@ def test_changed_sound_cannot_keep_old_time_or_baseline_exemption(tmp_path: Path
     assert any(("before-check" if waiting else "sound_recorded_at") in f for f in faults)
 
 
-@pytest.mark.parametrize("repair", ["sound", "text", "reread"])
+@pytest.mark.parametrize("repair", ["sound", "recording", "text", "reread"])
 def test_old_live_proof_does_not_block_repaired_page_before_publication(tmp_path: Path, repair: str) -> None:
+    """Defect class: the live check of the previous publication refuses a repair that is not live yet, also when only a
+    recording changed and the readings of the text stay."""
     dist = _real_a1_lesson(tmp_path)
     _write_a1_receipt(tmp_path, recorded_at="2026-12-25T01:00:00Z")
     _settle_lesson(tmp_path, 1, 2)
@@ -873,11 +875,16 @@ def test_old_live_proof_does_not_block_repaired_page_before_publication(tmp_path
     _git(tmp_path, "add", ".")
     _git(tmp_path, "commit", "-m", "live")
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
-    if repair == "sound":
+    if repair in ("sound", "recording"):
         _write_a1_receipt(tmp_path, recorded_at="2026-12-25T10:00:00Z")
     else:
         _write_a1_lesson(tmp_path, dist, heading="New title", create_receipt=False)
     path = _settle_lesson(tmp_path, 1, 11, published=True)
+    if repair == "recording":
+        data = json.loads(path.read_text())
+        for hour, step in enumerate(("teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread"), start=2):
+            data["step_timestamps"][step] = f"2026-12-25T{hour:02d}:00:00Z"
+        path.write_text(json.dumps(data))
     if repair == "reread":
         data = json.loads(path.read_text())
         data["step_timestamps"]["teacher_read"] = "2026-12-25T02:00:00Z"

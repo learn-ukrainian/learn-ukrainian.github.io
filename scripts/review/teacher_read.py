@@ -5093,8 +5093,9 @@ def check_all(
             # A live check belongs to the published version. Its unchanged
             # record cannot attest to a repair that has yet to go live.
             checked = parse_utc_timestamp(live_rec.get("checked_at")) if live_rec else None
-            readings = (parse_utc_timestamp(step_ts.get(step)) for step in ("teacher_read", "teacher_reread"))
-            if checked and base_ref is not None and any(read and checked < read for read in readings):
+            # The sound run counts too: a new recording may keep the readings of the text.
+            later = (parse_utc_timestamp(step_ts.get(step)) for step in ("sound", "teacher_read", "teacher_reread"))
+            if checked and base_ref is not None and any(done and checked < done for done in later):
                 live_rel = live_check_path(page, root).relative_to(root).as_posix()
                 prior_live, err = _git_json_at_ref(root, base_ref, live_rel)
                 if err:
