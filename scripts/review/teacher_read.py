@@ -38,7 +38,7 @@ import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeGuard
 
 import yaml
 from bs4 import BeautifulSoup
@@ -255,6 +255,7 @@ RECORD_REQUIRED_KEYS = frozenset(
 RECORD_OPTIONAL_KEYS = frozenset(
     {
         "plan_sha256",
+        "before_plan",
         "sound_sha256",
         "sound_check_run",
         "response_sha256",
@@ -279,7 +280,7 @@ OWNER_READ_ALLOWED_KEYS = OWNER_READ_REQUIRED_KEYS | OWNER_READ_OPTIONAL_KEYS
 LIVE_CHECK_REQUIRED_KEYS = frozenset({"page", "url", "checked_at", "fingerprint"})
 LIVE_CHECK_OPTIONAL_KEYS = frozenset({"checked_by", "note"})
 LIVE_CHECK_ALLOWED_KEYS = LIVE_CHECK_REQUIRED_KEYS | LIVE_CHECK_OPTIONAL_KEYS
-MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof", "before_count", "correct_before"})
+MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof", "before_count", "correct_before", "excerpt_counts"})
 MIN_PROOF_LEN = 12
 VACUOUS_PROOFS = frozenset(
     {
@@ -2077,6 +2078,46 @@ def _changed_after_reading(record: dict[str, Any]) -> bool:
     return any(fingerprint not in (None, read[-1]) for fingerprint in read)
 
 
+def _nothing_repaired(page: str, record: dict[str, Any]) -> bool:
+    """The reader's own answers for an A1 lesson prove it: all are for the recorded text and none holds a MUST."""
+    if re.fullmatch(r"a1/lesson-\d+", page) is None:
+        return False
+    try:
+        answers = _read_answers(str(record.get("response") or ""))
+    except ValueError:
+        return False
+    current = normalize_fingerprint(record.get("fingerprint"))
+    return (
+        current is not None and bool(answers) and not record.get("must") and "before_fingerprint" not in record
+        and all(normalize_fingerprint(a.get("fingerprint")) == current and a.get("must") == [] for a in answers)
+    )
+
+
+def _approval_still_counts(
+    page: str, owner: dict[str, Any] | None, record: dict[str, Any] | None, *, root: Path, base_ref: str | None
+) -> bool:
+    """The base already holds this approval, for this text and these recordings.
+
+    Then a repeated final reading does not void it. The approval comment names no recordings, and ``record-owner``
+    copies the current digest. So only the record that the base accepted shows which recordings were approved.
+    """
+    match = re.fullmatch(r"a1/lesson-(\d+)", page)
+    if base_ref is None or match is None or not owner or not record:
+        return False
+    approved = normalize_fingerprint(owner.get("fingerprint"))
+    if approved is None or approved != normalize_fingerprint(record.get("fingerprint")):
+        return False
+    accepted, _ = _git_json_at_ref(root, base_ref, owner_read_path(page, root).relative_to(root).as_posix())
+    if accepted is None or any(
+        accepted.get(key) != owner.get(key) for key in ("source", "recorded_at", "fingerprint", "sound_sha256")
+    ):
+        return False
+    rel = (A1_COURSE_DIR_REL / "lessons" / f"lesson-{match.group(1)}" / "receipt.json").as_posix()
+    base, _ = _git_json_at_ref(root, base_ref, rel)
+    sound = sound_section_sha256(base or {})
+    return sound is not None and sound == _a1_sound_sha_for_page(page, root) == normalize_fingerprint(owner.get("sound_sha256"))
+
+
 def _announced_day(story: dict[str, Any] | None) -> str | None:
     """The UTC day of the announcement, in every spelling the site accepts (offsets, fractions of a second)."""
     news = story.get("whats_new") if story else None
@@ -2187,8 +2228,14 @@ def validate_step_order(
     needs_owner: bool = True,
     root: Path | None = None,
     text_repaired: bool = False,
+    approval_counts: bool = False,
+    nothing_repaired: bool = False,
 ) -> list[str]:
-    """Require every applicable publish step (timestamp and file proof) and refuse out-of-order steps."""
+    """Require every applicable publish step (timestamp and file proof) and refuse out-of-order steps.
+
+    ``approval_counts``: the owner reading may be older than the final reading and the sound check.
+    ``nothing_repaired``: the repairs need not wait for the Ukrainian check, nor the last reading for the repairs.
+    """
     faults: list[str] = []
     parsed: dict[str, dt.datetime] = {}
     for sid, raw_ts in sorted(step_timestamps.items()):
@@ -2269,8 +2316,23 @@ def validate_step_order(
                 needs = [dep for dep in needs if dep != "owner_read"] + prior_steps
         if isinstance(invalidated, list) and step_id in invalidated and "sound" not in needs:
             needs = [*needs, "sound"]
+        if approval_counts and step_id == "publish":
+            needs = [*needs, "final_read"]
+        if nothing_repaired:
+            # The first reading still precedes both, and the final reading follows them and the Ukrainian check.
+            still = {
+                "teacher_repairs": ("teacher_read",), "teacher_reread": ("teacher_read",),
+                "final_read": ("ukrainian_check", "teacher_repairs"),
+            }.get(step_id, ())
+            needs = [*needs, *(dep for dep in still if dep in parsed and dep not in needs)]
         for dep in needs:
             if not isinstance(dep, str):
+                continue
+            if approval_counts and step_id == "owner_read" and dep in ("final_read", "sound") and dep in parsed:
+                continue
+            if nothing_repaired and dep in parsed and (step_id, dep) in (
+                ("teacher_repairs", "ukrainian_check"), ("teacher_reread", "teacher_repairs"),
+            ):
                 continue
             if dep not in parsed:
                 dep_step = by_id.get(dep, {})
@@ -3018,6 +3080,24 @@ def _save_read_text(out_dir: Path, content: PageContent, rendered: str = "") -> 
     return path
 
 
+def _excerpts(quote: str) -> list[str]:
+    return [piece.strip() for piece in re.split(r" / |\.{3}|…", quote)]
+
+
+def _valid_counts(pair: object) -> TypeGuard[list[int]]:
+    return (
+        isinstance(pair, list) and len(pair) == 2 and any(pair)
+        and all(type(n) is int and n >= 0 for n in pair)
+    )
+
+
+def _fewer(phrase: str, counts: list[int], text: str | None, rendered: str | None) -> bool:
+    return any(
+        view is not None and view.count(phrase) < n
+        for view, n in zip((text, rendered), counts, strict=True)
+    )
+
+
 def _check_answers(
     page: str, record: dict[str, Any], root: Path, content: PageContent | None,
     originals: dict[str, tuple[str, str]] | None = None, *, dist: Path | None = None, allow_preview: bool = False,
@@ -3030,13 +3110,38 @@ def _check_answers(
         answers = _read_answers(response)
         pin = (root / "docs/workflow/tutor.sha256").read_text(encoding="ascii").strip()
         plan_sha = sha256_bytes(build_plan_packet(page, root=root).encode())
+        first_plan = plan_sha
+        if "before_plan" in record:
+            packet = record["before_plan"]
+            if not isinstance(packet, str) or not packet.strip():
+                raise ValueError("before_plan must contain the original public plan packet")
+            first_plan = sha256_bytes(packet.encode())
     except (OSError, ValueError) as exc:
         return [f"{page}: cannot verify teacher reading ({exc})"]
     faults = []
-    for key, expected in (("tutor_sha256", pin), ("plan_sha256", plan_sha)):
-        if record.get(key) != expected or any(answer.get(key) != expected for answer in answers):
-            faults.append(f"{page}: {key} differs from the current input or reader's answer")
     fp = record.get("fingerprint")
+    if record.get("tutor_sha256") != pin or any(a.get("tutor_sha256") != pin for a in answers):
+        faults.append(f"{page}: tutor_sha256 differs from the current input or reader's answer")
+    # A reading in parts has one answer per part. Only the leading group with the
+    # original snapshot's fingerprint can use the saved packet.
+    first_end = 0
+    if "before_plan" in record:
+        old_fp = answers[0].get("fingerprint")
+        if originals is not None and str(old_fp) not in originals:
+            raise ValueError(f"{page}: --before-plan needs --before-text for the first answer")
+        while first_end < len(answers) and answers[first_end].get("fingerprint") == old_fp:
+            first_end += 1
+        if (
+            first_end == len(answers) or old_fp != record.get("before_fingerprint")
+            or normalize_fingerprint(old_fp) == normalize_fingerprint(fp)
+        ):
+            faults.append(f"{page}: before_plan needs the original fingerprint and a current rereading")
+    if (
+        record.get("plan_sha256") != plan_sha
+        or any(a.get("plan_sha256") != first_plan for a in answers[:first_end])
+        or any(a.get("plan_sha256") != plan_sha for a in answers[first_end:])
+    ):
+        faults.append(f"{page}: plan_sha256 differs from the current input or reader's answer")
     if answers[-1].get("fingerprint") != fp or any(
         not normalize_fingerprint(a.get("fingerprint")) for a in answers
     ):
@@ -3059,7 +3164,12 @@ def _check_answers(
         quote = _quote_text(point["quote"])
         if item.get("status") == "declined":
             # A later repair may have changed the text that an earlier version was asked about.
-            if read_fp == fp and current is not None and (not quote or quote not in current):
+            source = current if read_fp == fp else None
+            if read_fp != fp and originals is not None and str(read_fp) in originals:
+                source = "\n".join(originals[str(read_fp)])
+            if source is not None and not (
+                quote and (quote in source or all(piece and piece in source for piece in _excerpts(quote)))
+            ):
                 faults.append(f"{page}: declined MUST #{i} quotes text that is not on this page")
         elif item.get("status") == "repaired":
             if not quote or read_fp == fp:
@@ -3071,16 +3181,31 @@ def _check_answers(
             marked = f"- {quote} [correct]"
             if originals is not None:
                 original = originals.get(str(read_fp), ("", ""))
-                if not any(quote in part for part in original):
-                    raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
-                item["before_count"] = [part.count(quote) for part in original]
-                item["correct_before"] = original[1].count(marked)
+                item.pop("excerpt_counts", None)
+                if any(quote in part for part in original):
+                    item["before_count"] = [part.count(quote) for part in original]
+                    item["correct_before"] = original[1].count(marked)
+                else:
+                    pieces = _excerpts(quote)
+                    if not all(piece and any(piece in part for part in original) for piece in pieces):
+                        raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
+                    item["excerpt_counts"] = [[part.count(piece) for part in original] for piece in pieces]
+            if "excerpt_counts" in item:
+                pieces = _excerpts(quote)
+                counts = item["excerpt_counts"]
+                if not (
+                    len(pieces) > 1 and all(pieces) and isinstance(counts, list)
+                    and len(counts) == len(pieces) and all(_valid_counts(pair) for pair in counts)
+                ):
+                    faults.append(f"{page}: MUST #{i} needs original counts for every excerpt")
+                elif current is not None and not any(
+                    _fewer(piece, pair, text, rendered) for piece, pair in zip(pieces, counts, strict=True)
+                ):
+                    faults.append(f"{page}: MUST #{i} has no change to the quoted text")
+                continue
             if current is not None and quote in current:
                 count, correct = item.get("before_count"), item.get("correct_before")
-                fewer = (
-                    isinstance(count, list) and len(count) == 2 and all(type(n) is int for n in count)
-                    and any(p is not None and p.count(quote) < n for p, n in zip((text, rendered), count, strict=True))
-                )
+                fewer = _valid_counts(count) and _fewer(quote, count, text, rendered)
                 moved = rendered is not None and type(correct) is int and rendered.count(marked) != correct
                 if not fewer and not moved:
                     faults.append(f"{page}: MUST #{i} has no change to the quoted text")
@@ -4019,6 +4144,7 @@ def record_reading(
     read_fingerprint: str | None = None,
     before_fingerprint: str | None = None,
     before_text: list[Path] | None = None,
+    before_plan: Path | None = None,
     plan_sha256: str | None = None,
     sound_sha256: str | None = None,
     sound_check_run: dict[str, str] | None = None,
@@ -4081,7 +4207,13 @@ def record_reading(
     if verdicts:
         record["verdicts"] = verdicts
     if response:
-        record["must_count"] = sum(len(a["must"]) for a in _read_answers(response))
+        answers = _read_answers(response)
+        record["must_count"] = sum(len(a["must"]) for a in answers)
+        if before_plan is not None:
+            packet = before_plan.read_bytes()
+            if not packet.strip() or sha256_bytes(packet) != answers[0].get("plan_sha256"):
+                raise ValueError("--before-plan must match the first answer's plan_sha256")
+            record["before_plan"] = packet.decode("utf-8")
     if before_fingerprint:
         record["before_fingerprint"] = before_fingerprint.strip()
     if writer:
@@ -4240,12 +4372,7 @@ def _is_existing_public_a2_correction(
     return _mdx_frontmatter_is_published(base_mdx), None
 
 
-def _unchanged_story(content: PageContent, baseline: str, root: Path, base_ref: str) -> bool:
-    """The original waiting list excluded announcements and picture bytes. Compare those with Git."""
-    src = story_source_path(content.page, root).relative_to(root)
-    previous, error = _git_json_at_ref(root, base_ref, src.as_posix())
-    if error or previous is None:
-        return False
+def _matches_story_baseline(content: PageContent, baseline: str, previous: dict[str, Any]) -> bool:
     lines: list[str] = []
     _walk_story_json(previous, "", lines)
     if tuple(lines) != content.lines:
@@ -4256,6 +4383,15 @@ def _unchanged_story(content: PageContent, baseline: str, root: Path, base_ref: 
         _walk_story_json(previous, "", lines)
         if baseline != _fingerprint_payload(content.page, lines):
             return False
+    return True
+
+
+def _unchanged_story(content: PageContent, baseline: str, root: Path, base_ref: str) -> bool:
+    """The original waiting list excluded announcements and picture bytes. Compare those with Git."""
+    src = story_source_path(content.page, root).relative_to(root)
+    previous, error = _git_json_at_ref(root, base_ref, src.as_posix())
+    if error or previous is None or not _matches_story_baseline(content, baseline, previous):
+        return False
     paths = [str(src.parent / item.rsplit(":", 1)[0]) for item in content.pictures]
     return not paths or subprocess.run(
         ["git", "--literal-pathspecs", "diff", "--quiet", base_ref, "--", *paths],
@@ -4533,7 +4669,10 @@ def check_all(
 
     if verify_comments:
         for rel_owner_page, odata in owner_reads.items():
-            times = records.get(rel_owner_page, {}).get("step_timestamps")
+            owner_page_record = records.get(rel_owner_page)
+            times = (owner_page_record or {}).get("step_timestamps")
+            if _approval_still_counts(rel_owner_page, odata, owner_page_record, root=root, base_ref=base_ref):
+                times = None
             src_url = odata.get("source")
             owner_fp = normalize_fingerprint(odata.get("fingerprint"))
             if isinstance(src_url, str) and _parse_github_comment_url(src_url) is not None and owner_fp:
@@ -4607,6 +4746,16 @@ def check_all(
                 )
 
         rec = records.get(page)
+        if uses_story_json and base_ref and not goes_public and rec is None and page not in waiting and page_content:
+            from scripts.review.page_versions import restored_story_baseline
+
+            baseline = restored_story_baseline(root, page, base_ref)
+            if baseline:
+                story = json.loads(story_source_path(page, root).read_bytes())
+                if story.get("published") is True and (
+                    baseline == current_fp or _matches_story_baseline(page_content, baseline, story)
+                ):
+                    continue
         wf_data: dict[str, Any] | None = None
         page_kind = page.split("/", 1)[0]
         if page not in waiting:
@@ -4922,6 +5071,8 @@ def check_all(
                 validate_step_order(
                     wf_data, step_ts, page=page, needs_owner=needs_owner, root=root,
                     text_repaired=isinstance(rec, dict) and _changed_after_reading(rec),
+                    approval_counts=_approval_still_counts(page, owner_rec, rec, root=root, base_ref=base_ref),
+                    nothing_repaired=isinstance(rec, dict) and _nothing_repaired(page, rec),
                 )
             )
 
@@ -5089,6 +5240,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rec.add_argument("--must-count", type=int, default=None, help="Optional cross-check of the count derived from the reader answers.")
     p_rec.add_argument("--before-fingerprint", default=None, help="Page fingerprint before repairs (required when any MUST is repaired).")
     p_rec.add_argument("--before-text", action="append", type=Path, help="Original read-*.json from prepare, once per repaired version.")
+    p_rec.add_argument("--before-plan", type=Path, help="Save the first public plan.md in the record if the plan changed before rereading (default: all answers use the current plan).")
     p_rec.add_argument("--writer", default=None, help="Model or seat that wrote the lesson.")
     p_rec.add_argument("--editor", default=None, help="Model or seat that edited the lesson.")
     p_rec.add_argument("--reviewer", default=None, help="Independent reviewer of record (cannot match writer or editor).")
@@ -5144,7 +5296,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         help="ISO-8601 UTC timestamp YYYY-MM-DDTHH:MM:SSZ (default: now UTC)",
     )
-    p_own.add_argument("--source", required=True, help="URL or #NNN link to the owner's explicit approval")
+    p_own.add_argument("--source", required=True, help="Full GitHub comment URL of the owner's explicit approval")
     p_own.add_argument("--note", default=None, help="Optional short note")
     p_own.add_argument(
         "--sound-sha256",
@@ -5359,6 +5511,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 must_count=args.must_count,
                 before_fingerprint=args.before_fingerprint,
                 before_text=args.before_text,
+                before_plan=args.before_plan,
                 writer=args.writer,
                 editor=args.editor,
                 reviewer=args.reviewer,

@@ -107,7 +107,8 @@ Gemini Neon reads the finished page as a teacher. `<page>` is `a1/lesson-NN`, `b
 and `record` need the private tutor text: set `LU_TEACHER_TUTOR_PATH` or add `--tutor <file>`. If you have neither, ask the
 coordinator. The text never goes into the repository. CI checks the digest in `docs/workflow/tutor.sha256`.
 When the tutor text changes, the CTO updates that digest and gives the reason in the same change.
-Refresh every reading whose tutor or plan packet changes, including changes to shared course tables.
+Repeat the reading if the tutor changes. A changed plan, including a change to shared course tables,
+requires a reading with the current packet. Step 4 explains how to keep the first reading after repairs.
 Pages still on the pre-check list keep their exemption while unchanged.
 Use the page's checked-in plan for publication. An experimental plan passed with `--plan` must produce the
 same reading packet before you can publish.
@@ -140,9 +141,16 @@ same reading packet before you can publish.
    Copy each part's JSON answer on its own line in reading order. Keep the original lines when adding a rereading.
    Each answer repeats the page fingerprint and the plan and tutor digests from its brief. Its `must` list contains
    one object per point with `place`, `issue` and `quote` (the exact passage to fix). An empty list means no points.
-   After a repair, supply `--before-fingerprint <original>`. Each line must use the current plan and tutor. If either changes, repeat the reading.
+   After a repair, supply `--before-fingerprint <original>`. Every answer must use the current tutor.
+   If the first reading used a different plan, add `--before-plan <first-reading-dir>/plan.md` and keep
+   all lines of the first reading together at the start. Each must have the original fingerprint and
+   match the exact digest of this **public** packet, which the command saves in the record. Include the
+   first snapshot with `--before-text`. Every rereading must use the current plan. If the original packet
+   is missing or changed, repeat the reading. Never supply the tutor file as a plan.
    For each version with a repair, add `--before-text <read-….json>` using the file that `prepare` saved in
    the reading directory. Keep these snapshots in scratch. The command checks each quote against the original.
+   A quote is checked as a whole first. When a reader joins excerpts with ` / `, `...` or `…`, every excerpt
+   must occur in the original snapshot and at least one must disappear or occur less often after repair.
    The last answer must match the current page. The quote of a point that you decline on this version must be there.
    A repair can leave another occurrence of the phrase or move the correct option marker. The record keeps
    counts from the original so the check can compare it again.
@@ -165,6 +173,8 @@ line when approved. If you repair a MUST after the Ukrainian check, that verdict
 The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.
 Use exact catalogue IDs. The reviewer must be active for Ukrainian review and from a different family than
 both writer and editor. Each required step must be later than its prerequisites, even within the same minute.
+When no reading of an A1 lesson raised a `MUST` and all were for the current text, `teacher_repairs` and `teacher_reread` keep
+their real times and need not follow the Ukrainian check. Both still follow the first reading and precede the final review.
 
 For A1 recordings, run `.venv/bin/python -m scripts.a1_course.check N --receipts` on the main server.
 The reviewer checks the run against the receipt and adds a line `Sound run: <run_id> <sound_sha256>` to the
@@ -200,14 +210,16 @@ The coordinator does this, or you when your order says so.
    comes from a model family that has no commit on the branch.
 3. **Owner reading of an A1 lesson.** It is needed for the lessons in `owner_read.applies_to` of `a1.json`, and when the
    teacher record holds a question for the owner or a doubt about the plan. Only the owner approves. After the
-   final review, the owner can copy this sentence and fill in the page and its current fingerprint.
+   final review, the owner can copy this sentence and fill in the page and its current fingerprint. When a
+   check of an unchanged lesson is repeated, the approval stays valid if `main` already holds its record for the same text and
+   the same recordings.
 
    `Approved <page> <fingerprint>. OK to publish.`
 
    Keep any explanation in a separate comment. Record the link to the approval.
 
    ```bash
-   .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <link or #number>
+   .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <full GitHub comment URL>
    ```
 
 4. **Prove that nothing is open.** Give each ticket its own keyword in the PR body, such as `Refs #9` and

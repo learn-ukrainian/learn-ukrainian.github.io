@@ -40,11 +40,13 @@ def says(text: str, **change: object) -> dict[str, object]:
     return {"said": text, "instead": "", "by": -9.0, "away": 0.0, "vowels": [], "stress": [], **change}
 
 
-def tone(path: Path, wait: float = 0.05, volume: float = 0.2, end: float = 0.1) -> None:
+def tone(path: Path, wait: float = 0.05, volume: float = 0.2, end: float = 0.1, fade: float = 0.1) -> None:
     """A tone of 0.6 seconds that rises and falls, with silence around it. Each file has its own pitch."""
     pitch = 300 + 10 * (sum(path.stem.encode()) % 20)
     t = numpy.arange(int(0.6 * sound.RATE)) / sound.RATE
-    shape = numpy.minimum(1, t / 0.05) * (numpy.minimum(1, (0.6 - t) / 0.1) if end else 1)
+    shape = numpy.minimum(1, t / 0.05)
+    if end and fade:  # decay by 50 dB over the last part of the tone
+        shape *= 10 ** (-2.5 * numpy.maximum(0, t - (0.6 - fade)) / fade)
     silence = [numpy.zeros(int(seconds * sound.RATE)) for seconds in (wait, end)]
     samples = numpy.concatenate([silence[0], volume * shape * numpy.sin(2 * numpy.pi * pitch * t), silence[1]])
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -81,6 +83,27 @@ def folder(tmp_path: Path) -> Path:
     for name in ("kava", "voda"):
         tone(tmp_path / f"audio/a1/lesson-01/{name}.mp3")
     return tmp_path / "audio/a1/lesson-01"
+
+
+@pytest.mark.parametrize(("fade", "milliseconds", "doubt"), [(0.06, 40, True), (0.08, 50, False), (0.3, 160, False)])
+def test_a_padded_cut_needs_a_listener_but_natural_and_long_fades_pass(
+    fade: float, milliseconds: int, doubt: bool, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Trailing silence can conceal an abrupt end from the first/last frame check."""
+    path = folder / "kava.mp3"
+    tone(path, fade=fade)
+    measured = sound.measure(path)
+    assert measured["edge"] < sound.CUT
+    assert measured["fall_ms"] == milliseconds
+    assert ("a person must listen" in faults(tmp_path, monkeypatch)) is doubt
+    assert faults(tmp_path, monkeypatch, listened=True, listener="listener-A") == ""
+
+
+def test_a_short_fall_only_matters_for_voiced_endings() -> None:
+    """A clipped sonorant before a soft sign escapes, or a stop gets a false alarm."""
+    for text, doubtful in [("Київ", True), ("день", True), ("кіт", False)]:
+        fact = says(text, fall_ms=20)
+        assert bool(sound.vowels.judge(text, fact, (3.0, 15.0))[1]) is doubtful
 
 
 def test_good_recordings_pass(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -158,6 +181,87 @@ def test_an_unknown_recording_is_caught(
 ) -> None:
     """Defect class: a recording without a source, or one that was replaced after the check."""
     assert reason in faults(tmp_path, monkeypatch, **known)
+
+
+COURSE = "https://podorozhiua.com/1-0/1-3m/"
+COURSE_CREDIT = (
+    f'<p><a href="{COURSE}">PodorozhiUA</a> <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC</a></p>'
+)
+
+
+def publish(monkeypatch: pytest.MonkeyPatch, path: Path) -> None:
+    """From now on this file is the one the publisher gives."""
+    monkeypatch.setattr(sound, "PODOROZHI_WHOLE", {sound._sha256(path)})
+
+
+@pytest.mark.parametrize("change", [{"volume": 0.03}, {"wait": 0.7}])
+def test_a_recording_that_may_not_be_changed_is_taken_as_it_is(
+    change: dict[str, float], tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: the check asks for a louder or shorter copy of a file whose licence forbids any change."""
+    tone(folder / "sut.mp3")
+    tone(folder / "kava.mp3", **change)
+    publish(monkeypatch, folder / "kava.mp3")
+    more = '<button data-say="/audio/a1/lesson-01/sut.mp3">вода́</button>' + COURSE_CREDIT
+    assert faults(tmp_path, monkeypatch, more, COURSE) == ""
+    assert "kava.mp3: " in faults(tmp_path, monkeypatch, more)  # any other source must be repaired
+
+
+@pytest.mark.parametrize(
+    ("change", "more", "reason"),
+    [
+        ({"volume": 0.0}, COURSE_CREDIT, "is silent or empty"),
+        ({"end": 0.0}, COURSE_CREDIT, "is cut"),
+        ({}, "", "its source or licence is not named on the page"),
+        ({}, f'<p><a href="{COURSE}">PodorozhiUA</a></p>', "its source or licence is not named on the page"),
+    ],
+)
+def test_a_recording_that_may_not_be_changed_must_still_be_whole_and_credited(
+    change: dict[str, float], more: str, reason: str, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a silent, cut or uncredited file passes because its licence forbids changes."""
+    tone(folder / "kava.mp3", **change)
+    publish(monkeypatch, folder / "kava.mp3")
+    assert f"kava.mp3: {reason}" in faults(tmp_path, monkeypatch, more, COURSE)
+
+
+def test_a_copy_cut_in_a_pause_is_caught(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: a copy that ends in a pause, with lines missing after it, passes once the receipts are renewed."""
+    path = folder / "kava.mp3"
+    tone(path, end=0.4)
+    with wave.open(str(path), "rb") as line:
+        shape, samples = line.getparams(), line.readframes(line.getnframes())
+    for lines in (2, 1):  # the publisher's file has two lines with a pause between them, the copy only the first
+        with wave.open(str(path), "wb") as out:
+            out.setparams(shape)
+            out.writeframes(samples * lines)
+        if lines == 2:
+            publish(monkeypatch, path)
+            assert faults(tmp_path, monkeypatch, COURSE_CREDIT, COURSE) == ""
+    assert "kava.mp3: is not the publisher's whole" in faults(tmp_path, monkeypatch, COURSE_CREDIT, COURSE)
+
+
+COMPUTER_CREDIT = (
+    f'<p>A computer-made <b>voice</b> from <a href="{sound.COMPUTER}">free voices</a> '
+    '<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p>'
+)
+
+
+@pytest.mark.parametrize(
+    ("text", "more", "reason"),
+    [
+        ("Це ка́ва.", COMPUTER_CREDIT, ""),
+        ("ка́ва", COMPUTER_CREDIT, "is a single word in a computer-made voice"),
+        ("Це ка́ва.", COMPUTER_CREDIT.replace("computer-made", "clear"), "its source or licence is not named"),
+    ],
+)
+def test_a_computer_reads_only_whole_lines_and_is_named(
+    text: str, more: str, reason: str, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a computer reads a word that a person could read, or the page does not say that it is a computer."""
+    monkeypatch.setitem(globals(), "PAGE", PAGE.replace(">ка́ва<", f">{text}<"))
+    found = faults(tmp_path, monkeypatch, more, sound.COMPUTER)
+    assert reason in found if reason else found == ""
 
 
 def test_a_copied_recording_is_caught(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
