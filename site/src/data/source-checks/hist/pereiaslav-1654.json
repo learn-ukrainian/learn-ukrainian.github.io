@@ -542,28 +542,6 @@
         "gpt-6-3-astra",
         "claude-opus-5-6"
       ],
-      "read": 38,
-      "of": 707,
-      "text": "aef56a0a",
-      "ids": "fe060a0e 191fdcf2 c76e8c03 344b3a7e 90a0a648 952cb465 589ed5b0 6377589e 14d438df 3ecd5ed6 686947ab 625058be 359ab9ae 272e800e 49ac8cd3 327f5f1e 3f900299 4ca3b3ea 041bb5e9 460a5f11 6999af7f f0c593af d5ef9887 1b8c6660 00586e6f b94c47d6 a31c0adc e36256f2 de701592 7b8d7a60 ff6b9afc 5faa4ccc e1009221 5afaf182 4e3a1a85 1d1001ee eb656aad d88100b7",
-      "faults": [
-        {
-          "words": "09499edc",
-          "kind": "stronger",
-          "said": "До них прийшли двоє полковників, Тетеря і миргородський Григорій Лісницький.",
-          "why": "Грушевський на с. 740 (iur90702.htm) називає лише «миргородський Лісницький» без імені «Григорій», і в примітці чи на сторінці не вказано іншого джерела для цього імені",
-          "settled": "corrected"
-        }
-      ]
-    },
-    {
-      "page": "hist/pereiaslav-1654",
-      "date": "2026-12-26",
-      "checker": "gemini-4-neon",
-      "wrote": [
-        "gpt-6-3-astra",
-        "claude-opus-5-6"
-      ],
       "read": 5,
       "of": 707,
       "text": "6c4fde59",

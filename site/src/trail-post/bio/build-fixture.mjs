@@ -14,6 +14,15 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+// Both reader fixtures build without astro.config.mjs, so mount the same static route here.
+export function mountReaderCovers(root) {
+  mkdirSync(join(root, 'src/pages/covers'));
+  writeFileSync(
+    join(root, 'src/pages/covers/[...story].webp.ts'),
+    "export { getStaticPaths, GET } from '../../trail-post/entrance/cover';\n",
+  );
+}
+
 export function buildFixture({ realTimeline = false } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'trail-post-stories-'));
   symlinkSync(resolve('node_modules'), join(root, 'node_modules'), 'dir');
@@ -38,6 +47,7 @@ export function buildFixture({ realTimeline = false } = {}) {
   ]) {
     cpSync(join('src', path), join(root, 'src', path), { recursive: true });
   }
+  mountReaderCovers(root);
   const data = join(root, 'src/data/bio');
   const entriesDir = join(data, 'entries');
   const first = join(entriesDir, 'danylo-romanovych');

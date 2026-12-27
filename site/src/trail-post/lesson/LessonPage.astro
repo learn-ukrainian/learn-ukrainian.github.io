@@ -4,6 +4,10 @@ import './art.css';
 import './lesson.css';
 import { A1_ORNAMENT_IDS, getOrnamentSymbolId } from '../art/motifs';
 import TrailPostA1Frame from '../frame/TrailPostA1Frame.astro';
+import { units } from '../a1/course';
+import NextPage from '../NextPage.astro';
+import { lessonNeighbours } from '../next-page';
+import { TRAIL_POST_STRINGS as labels } from '../strings';
 import LessonBlock from './LessonBlock.astro';
 import Prose from './Prose.astro';
 import Scene from './Scene.astro';
@@ -11,6 +15,10 @@ import { numberExercises, type Lesson } from './lesson';
 
 interface Props { lesson: Lesson; path: string }
 const { lesson, path } = Astro.props;
+const entrance = { href: '/a1/', name: labels.map.uk };
+const pages = lessonNeighbours(units, path);
+const lessons = import.meta.glob<{ lesson: Lesson }>('../../data/a1/lessons/*/lesson.ts', { eager: true });
+const following = Object.values(lessons).find(({ lesson }) => lesson.number === pages.next?.number);
 const { cover, sounds, credits } = lesson;
 const numbers = numberExercises(lesson);
 const parts = lesson.parts.map((part, index) => ({ ...part, mark: part.mark ?? A1_ORNAMENT_IDS[index % A1_ORNAMENT_IDS.length] }));
@@ -18,6 +26,7 @@ const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId
 ---
 <TrailPostA1Frame title={lesson.title} description={lesson.description} currentPath={path} isCourse spriteOrnaments={parts.map(({ mark }) => mark)}>
   <div class="tp-lesson" data-a1-lesson={lesson.number}>
+    <div class="tp-wrap"><NextPage pages={pages} entrance={entrance} compact /></div>
     <header class="cover">
       <div class="tp-wrap cover-in">
         <div class="intro">
@@ -41,7 +50,23 @@ const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId
           <li><a href={`#${id}`}><svg aria-hidden="true" viewBox="0 0 64 64"><use href={symbol(mark)} /></svg><span>{title}</span></a></li>
         ))}</ol>
       </nav>
-      <article>
+      <article><script is:inline>
+          // Avoid laying out a growing list of exercises behind the cover.
+          // Release it even if the lesson module fails or the download stops.
+          if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate' && 'IntersectionObserver' in window) {
+            const article = document.currentScript.parentElement;
+            const reveal = () => {
+              observer.disconnect();
+              article.removeAttribute('data-below-cover');
+            };
+            const observer = new IntersectionObserver(([entry]) => {
+              if (entry.isIntersecting) reveal();
+            });
+            observer.observe(article);
+            document.addEventListener('DOMContentLoaded', reveal, { once: true });
+            article.setAttribute('data-below-cover', '');
+          }
+        </script>
         {parts.map(({ id, title, blocks, mark }, index) => (
           <section id={id}>
             <div class="part" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 64 64"><use href={symbol(mark)} /></svg></span></div>
@@ -49,6 +74,11 @@ const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId
             {blocks.map((block) => <LessonBlock block={block} sounds={sounds} number={numbers.get(block)} />)}
           </section>
         ))}
+        <NextPage pages={pages} entrance={entrance}>
+          <div slot="picture" class="next-picture" aria-hidden="true">
+            {following && <Scene scene={following.lesson.cover.scene} />}
+          </div>
+        </NextPage>
         <footer class="credits">
           <h2>{credits.title}</h2>
           {credits.text.map((text) => <p><Prose text={text} /></p>)}
