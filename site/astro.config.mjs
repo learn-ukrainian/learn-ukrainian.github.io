@@ -196,6 +196,17 @@ export default defineConfig({
 
   integrations: [
     {
+      name: 'reader-covers',
+      hooks: {
+        'astro:config:setup': ({ config, injectRoute }) => {
+          injectRoute({
+            pattern: '/covers/[...story].webp',
+            entrypoint: new URL('trail-post/entrance/cover.ts', config.srcDir),
+          });
+        },
+      },
+    },
+    {
       // public/ carries the committed browse shards into dist/; a pinned build ships its own (#12527).
       name: 'atlas-pinned-browse-shards',
       hooks: {
