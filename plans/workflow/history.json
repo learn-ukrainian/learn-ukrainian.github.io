@@ -39,6 +39,7 @@
           "teacher_reread",
           "final_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -78,6 +79,7 @@
           "teacher_reread",
           "final_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -115,6 +117,7 @@
           "teacher_reread",
           "final_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -152,6 +155,7 @@
           "teacher_reread",
           "final_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -188,6 +192,7 @@
           "teacher_reread",
           "final_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -224,6 +229,7 @@
           "teacher_reread",
           "final_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -259,6 +265,7 @@
           "teacher_reread",
           "final_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -292,6 +299,7 @@
           "teacher_reread",
           "final_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -324,6 +332,7 @@
           "teacher_reread",
           "final_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -355,6 +364,7 @@
           "teacher_reread",
           "final_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -382,7 +392,7 @@
       "needs": ["source_check"],
       "redo": {
         "role": "teacher-reader",
-        "invalidates": ["teacher_repairs", "teacher_reread", "final_read", "publish", "live_check"]
+        "invalidates": ["teacher_repairs", "teacher_reread", "final_read", "publish", "version", "live_check"]
       },
       "prompt": {
         "name": "ukrainian-tutor/gemini-gem.md",
@@ -407,7 +417,7 @@
       "needs": ["teacher_read"],
       "redo": {
         "role": "page-worker",
-        "invalidates": ["language_check", "source_check", "teacher_reread", "final_read", "publish", "live_check"]
+        "invalidates": ["language_check", "source_check", "teacher_reread", "final_read", "publish", "version", "live_check"]
       },
       "prompt": {
         "path": "docs/runbooks/new-page.md",
@@ -432,7 +442,7 @@
       "needs": ["source_check", "teacher_repairs"],
       "redo": {
         "role": "teacher-reader",
-        "invalidates": ["final_read", "publish", "live_check"]
+        "invalidates": ["final_read", "publish", "version", "live_check"]
       },
       "prompt": {
         "name": "ukrainian-tutor/gemini-gem.md",
@@ -457,7 +467,7 @@
       "needs": ["teacher_reread"],
       "redo": {
         "role": "reviewer",
-        "invalidates": ["publish", "live_check"]
+        "invalidates": ["publish", "version", "live_check"]
       },
       "prompt": {
         "path": "docs/runbooks/new-page.md",
@@ -483,7 +493,7 @@
       "needs": ["final_read"],
       "redo": {
         "role": "coordinator or assigned worker",
-        "invalidates": ["live_check"]
+        "invalidates": ["version", "live_check"]
       },
       "prompt": {
         "path": "docs/runbooks/new-page.md",
@@ -502,11 +512,34 @@
       }
     },
     {
+      "id": "version",
+      "title": "Keep the previous edition and calculate the version from the publication proofs",
+      "required_for_publish": false,
+      "required_since": "2026-12-26",
+      "needs": ["publish"],
+      "redo": {
+        "role": "publisher",
+        "invalidates": ["live_check"]
+      },
+      "prompt": {
+        "path": "docs/runbooks/page-versions.md",
+        "name": "Page versions",
+        "private": false
+      },
+      "inputs": [
+        "plans/teacher-reads/hist/{slug}.json"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "site/page-versions/hist/{slug}/index.json"
+      }
+    },
+    {
       "id": "live_check",
       "title": "Check the public page after deployment and record it in a following pull request",
       "required_for_publish": false,
       "required_since": "2026-12-26",
-      "needs": ["publish"],
+      "needs": ["publish", "version"],
       "redo": {
         "role": "coordinator",
         "invalidates": []
