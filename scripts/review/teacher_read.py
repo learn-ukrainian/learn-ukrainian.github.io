@@ -182,6 +182,10 @@ SHARED_FRAME_SELECTORS = (
     "nav.lesson-next-prev, nav.tp-lesson-crumb, span.lu-badge, [data-i18n]"
 )
 
+# What stands in a built page and no learner sees.
+UNSEEN_SELECTORS = "[hidden], .hidden, .sr-only, .visually-hidden, noscript"
+UNSEEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
+
 # Metadata and layout fields in bio/hist JSONs that are not learner-visible text.
 NOT_READ_JSON_KEYS = frozenset(
     {
@@ -281,13 +285,14 @@ RECORD_ALLOWED_KEYS = RECORD_REQUIRED_KEYS | RECORD_OPTIONAL_KEYS
 # to the SHA-256 and the text of each recording on the finished page; a run of another file or text does not count. The final
 # reading plays the recordings and names the run, so it still follows.
 BESIDE_SOUND = frozenset({"teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread"})
+BESIDE_EDIT = frozenset({"sound", "teacher_read", "ukrainian_check"})
 OWNER_READ_REQUIRED_KEYS = frozenset({"page", "fingerprint", "approved_by", "recorded_at", "source"})
 OWNER_READ_OPTIONAL_KEYS = frozenset({"note", "sound_sha256"})
 OWNER_READ_ALLOWED_KEYS = OWNER_READ_REQUIRED_KEYS | OWNER_READ_OPTIONAL_KEYS
 LIVE_CHECK_REQUIRED_KEYS = frozenset({"page", "url", "checked_at", "fingerprint"})
 LIVE_CHECK_OPTIONAL_KEYS = frozenset({"checked_by", "note"})
 LIVE_CHECK_ALLOWED_KEYS = LIVE_CHECK_REQUIRED_KEYS | LIVE_CHECK_OPTIONAL_KEYS
-MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof", "before_count", "correct_before", "excerpt_counts"})
+MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof", "before_count", "correct_before", "excerpt_counts", "added", "added_before"})
 MIN_PROOF_LEN = 12
 VACUOUS_PROOFS = frozenset(
     {
@@ -992,8 +997,13 @@ def _render_readable_page_txt(
     *,
     page: str | None = None,
     dist: Path | None = None,
+    visible_only: bool = False,
 ) -> str:
-    """Render built HTML <main> (or built bio .md + map labels) as clean Markdown for the teacher reader."""
+    """Render built HTML <main> (or built bio .md + map labels) as clean Markdown for the teacher reader.
+
+    With ``visible_only``, only what a learner can see on the built page counts: nothing hidden, but each meaning that opens
+    when the learner presses a word of a life.
+    """
     raw_html = html_path.read_text(encoding="utf-8")
     soup = BeautifulSoup(raw_html, "lxml")
     main = soup.find("main")
@@ -1001,10 +1011,17 @@ def _render_readable_page_txt(
         return ""
     for hidden in main.select(f"script, style, template, {SHARED_FRAME_SELECTORS}"):
         hidden.decompose()
+    glossary: list[dict[str, str]] = []
+    if visible_only:
+        unseen = [*main.select(UNSEEN_SELECTORS), *(t for t in main.select("[style]") if UNSEEN_STYLE.search(str(t["style"])))]
+        for hidden in unseen:
+            hidden.decompose()
+        for words in main.select("dialog[data-words]"):
+            glossary += json.loads(str(words["data-words"]))
 
     svg_labels = _extract_svg_map_labels(main)
 
-    if page and page.startswith("bio/") and page != "bio/index" and dist is not None:
+    if not visible_only and page and page.startswith("bio/") and page != "bio/index" and dist is not None:
         bio_md = dist / f"{page}.md"
         if bio_md.is_file():
             md_text = bio_md.read_text(encoding="utf-8").strip()
@@ -1038,6 +1055,11 @@ def _render_readable_page_txt(
         hidden.decompose()
 
     out: list[str] = []
+    if visible_only:
+        # A meaning opens only from a shown word that is not disabled; as in reader.ts, the word names its place in the list.
+        pressed = {str(word["data-word"]) for word in main.select(".word[data-word]:not(:disabled, [inert] *)")}
+        opened = [entry for n, entry in enumerate(glossary) if str(n) in pressed]
+        out = [_clean_space(main.get_text(" ")), *(f"{entry['word']} — {entry['meaning']}" for entry in opened)]
     for tag in main.find_all(True):
         if tag.find_parent("astro-island"):
             continue
@@ -2339,10 +2361,19 @@ def validate_step_order(
             earlier = {"teacher_repairs": "teacher_read", "final_read": "ukrainian_check"}.get(step_id)
             if earlier in parsed and earlier not in needs:
                 needs = [*needs, earlier]
-        if step_id in BESIDE_SOUND and "sound" in needs and "sound" in parsed and re.fullmatch(r"a1/lesson-\d+", page):
-            # What the sound run itself waits for, the automatic checks of the final text, still comes first.
-            earlier_still = by_id.get("sound", {}).get("needs")
-            needs = [dep for dep in needs if dep != "sound"] + (earlier_still if isinstance(earlier_still, list) else [])
+        if re.fullmatch(r"a1/lesson-\d+", page):
+            # The English edit may stand beside the sound run and the first readings, and the automatic checks run again
+            # with each build, also after the final reading. ``check_all`` binds the last reading, both verdicts and the
+            # sound run to the finished text and files, and CI runs the checks on them. The repairs, the last reading
+            # and the last automatic checks still follow the edit.
+            after = by_id.get("edit" if step_id in BESIDE_EDIT else "auto_checks", {}).get("needs")
+            after = after if isinstance(after, list) else []
+            if step_id in BESIDE_SOUND and "sound" in needs and "sound" in parsed:
+                needs = [dep for dep in needs if dep != "sound"] + after
+            elif step_id == "sound":
+                needs = [dep for dep in needs if dep != "auto_checks"] + after
+            elif step_id == "publish":
+                needs = [*needs, "auto_checks"]
         for dep in needs:
             if not isinstance(dep, str):
                 continue
@@ -3226,11 +3257,13 @@ def _check_answers(
     if not isinstance(dispositions, list) or len(points) != len(dispositions) or record.get("must_count") != len(points):
         return [*faults, f"{page}: must_count differs from the {len(points)} points in the answer"]
     text = _quote_text("\n".join(content.lines)) if content else None
-    rendered = None
+    rendered = seen = None
     if content and dist and dispositions:
         html_path = built_html_path(page, dist, allow_preview=allow_preview)
         if html_path.is_file():
             rendered = _quote_text(_render_readable_page_txt(html_path, page=page, dist=dist))
+            if any(isinstance(item, dict) and "added" in item for item in dispositions):
+                seen = _quote_text(_render_readable_page_txt(html_path, visible_only=True))
     current = None if text is None else f"{text}\n{rendered or ''}"
     for i, ((read_fp, point), item) in enumerate(zip(points, dispositions, strict=True), 1):
         if not isinstance(item, dict) or any(item.get(k) != point[k] for k in ("place", "issue")):
@@ -3265,6 +3298,18 @@ def _check_answers(
                     if not all(piece and any(piece in part for part in original) for piece in pieces):
                         raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
                     item["excerpt_counts"] = [[part.count(piece) for part in original] for piece in pieces]
+            if "added" in item:
+                # The quoted text must stay, such as a line of an old source; the repair is a new card or gloss for it.
+                added = _quote_text(item["added"]) if isinstance(item["added"], str) else ""
+                if originals is not None:
+                    item["added_before"] = [part.count(added) for part in original]
+                if not re.search(r"\w", added):
+                    faults.append(f"{page}: MUST #{i} needs the exact words of the repair in 'added'")
+                elif item.get("added_before") != [0, 0]:
+                    faults.append(f"{page}: MUST #{i} names added words that already stood on the page that was read")
+                elif seen is not None and added not in seen:  # without a built page nobody can say what a learner sees
+                    faults.append(f"{page}: MUST #{i} names added words that no learner sees on this page")
+                continue
             if "excerpt_counts" in item:
                 pieces = _excerpts(quote)
                 counts = item["excerpt_counts"]
@@ -3389,6 +3434,14 @@ def _capture_phone_layout(
             f"  const page = await browser.newPage({{ viewport: {{ width: {PHONE_WIDTH}, height: 932 }} }});\n"
             f"  await page.goto({json.dumps(url)}, {{ waitUntil: 'networkidle', timeout: 30000 }});\n"
             "  await page.evaluate(() => document.fonts?.ready);\n"
+            # A picture that is not shown, such as one in a closed dialog or a hidden list of results, may still have no source.
+            "  const broken = await page.evaluate(async () => {\n"
+            "    const images = Array.from(document.querySelectorAll('img')).filter((img) => img.checkVisibility({ visibilityProperty: true }));\n"
+            "    for (const img of images) img.loading = 'eager';\n"
+            "    const shown = await Promise.allSettled(images.map((img) => img.decode()));\n"
+            "    return images.filter((_, i) => shown[i].status === 'rejected').map((img) => img.currentSrc || img.src || img.alt || 'no source');\n"
+            "  });\n"
+            "  if (broken.length) throw new Error(`the page has a picture that does not load: ${broken.join(', ')}`);\n"
             "  const total = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));\n"
             "  const h2s = await page.evaluate(() => Array.from(document.querySelectorAll('main h2')).map((el) => ({\n"
             "    text: (el.textContent || '').replace(/\\s+/g, ' ').trim(),\n"
