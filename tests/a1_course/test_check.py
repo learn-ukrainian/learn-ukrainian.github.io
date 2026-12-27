@@ -157,6 +157,23 @@ def run(
     return code, capsys.readouterr().out
 
 
+def test_neighbour_labels_cannot_change_lesson_receipts_or_hide_broken_links(tmp_path: Path) -> None:
+    path = tmp_path / "index.html"
+    content = "<p>Lesson 1</p><nav>Parts</nav><h3>Exercise 1. Read</h3><p>урок</p>"
+    path.write_text(f"<main>{content}</main>", encoding="utf-8")
+    original = read_page(path, 1)
+    top = '<nav class="lesson-next-prev" aria-label="урок">Lesson 2</nav>'
+    end = '<nav class="lesson-next-prev"><a href="/missing/"><span>Далі</span></a></nav>'
+    path.write_text(f"<main>{top}{content}{end}</main>", encoding="utf-8")
+    page = read_page(path, 1)
+
+    assert page.lines == original.lines
+    assert ukrainian.digest(page) == ukrainian.digest(original)
+    assert page.exercises[0].text == ["урок"]
+    assert any(line.text == "Parts" for line in page.lines)
+    assert any("/missing/" in fault.reason for fault in check.link_faults(page, tmp_path, {}))
+
+
 def test_a_good_lesson_passes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Defect class: a check that fails on good text, or an exercise type with a rule that no test covers."""
     assert PARTS.keys() == RULES.keys()
@@ -746,6 +763,12 @@ def test_the_words_follow_the_word_table(
     row = {**ROW, "kind": kind, "teaches": "review" if kind == "review" else "letters"}
     code, out = run(tmp_path, capsys, page, table=table, row=row)
     assert (code, reason in out) == (1 if reason else 0, True), out
+
+
+def test_middle_dots_join_syllables_without_fusing_paired_job_titles(tmp_path: Path) -> None:
+    path = tmp_path / "index.html"
+    path.write_text("<main><p>мо · ло · ко́, журналі́ст · журналі́стка, сім’я́ · кіт</p></main>", encoding="utf-8")
+    assert set(ukrainian.page_words(read_page(path, 14))) == {"молоко́", "журналі́ст", "журналі́стка", "сім'я́", "кіт"}
 
 
 def test_the_receipt_lists_printed_sentences_and_drops_stale_ones(tmp_path: Path) -> None:

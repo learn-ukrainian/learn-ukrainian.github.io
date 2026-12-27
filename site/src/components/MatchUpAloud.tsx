@@ -9,13 +9,19 @@ export interface MatchUpAloudProps extends Pick<MatchUpProps, 'pairs' | 'instruc
    * @ukrainianText false
    */
   sounds: Record<string, string>;
+  /**
+   * @schemaDescription Recordings of whole answers by right item; one plays when its pair is right.
+   * @ukrainianText false
+   */
+  whole?: Record<string, string>;
 }
 
 /**
- * The site's matching exercise for a beginner: a left tile plays its recording, and labels stay English.
+ * The site's matching exercise for a beginner: a left tile plays its recording, a right pair the recording of its
+ * whole answer where the lesson has one, and labels stay English.
  * `MatchUp` itself has to keep the same settings as its original in the activity kit.
  */
-export default function MatchUpAloud({ sounds, pairs, instruction }: MatchUpAloudProps) {
+export default function MatchUpAloud({ sounds, whole, pairs, instruction }: MatchUpAloudProps) {
   return (
     <div
       onClickCapture={(event) => {
@@ -23,7 +29,7 @@ export default function MatchUpAloud({ sounds, pairs, instruction }: MatchUpAlou
         if (tile) playSound(sounds[pairs[Number(tile.dataset.originalIndex)].left]);
       }}
     >
-      <KitMatchUp pairs={pairs} instruction={instruction} isUkrainian={false} localizedChrome={{ help: <ActivityHelp activityType="match-up" isUkrainian={false} /> }} />
+      <KitMatchUp pairs={pairs} instruction={instruction} onMatch={(pair) => playSound(whole?.[pairs[pair].right])} isUkrainian={false} localizedChrome={{ help: <ActivityHelp activityType="match-up" isUkrainian={false} /> }} />
     </div>
   );
 }

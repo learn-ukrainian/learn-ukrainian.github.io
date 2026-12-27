@@ -63,6 +63,7 @@ def faults(
     source: str = FILE,
     table: list[dict] | None = None,
     silent: dict[str, str] | None = None,
+    voice: str = "anna",
     **kava: object,
 ) -> str:
     """The faults of a lesson with two good recordings, after ``kava`` changed what is known about one of them."""
@@ -70,7 +71,7 @@ def faults(
     page = read_page(tmp_path / "index.html", 1)
     monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (says(text) for _, text in rows))
     about = {
-        name: {"source": source if name == "kava" else ANNA, "voice": "anna", "uk": ""}
+        name: {"source": source if name == "kava" else ANNA, "voice": voice if name == "kava" else "anna", "uk": ""}
         for name in ("kava", "voda", "sut", "ya")
     }
     facts = sound.listen(page, tmp_path, {}, about)
@@ -281,6 +282,70 @@ def test_a_computer_reads_only_whole_lines_and_is_named(
     assert reason in found if reason else found == ""
 
 
+KAVA = '<button data-say="/audio/a1/lesson-01/kava.mp3">{}</button>'
+GEMINI = "https://ai.google.dev/gemini-api/docs/speech-generation"
+GEMINI_CREDIT = f'<p>Leda, a computer-made <b>voice</b> from <a href="{GEMINI}">Google Gemini</a></p>'
+
+
+@pytest.mark.parametrize(
+    ("text", "more", "reason"),
+    [
+        ("Це ка́ва.", GEMINI_CREDIT, ""),
+        ("Це ка́ва.", GEMINI_CREDIT.replace("Leda", "Orus"), "its source or licence is not named"),
+        ("ка́ва", GEMINI_CREDIT, "is a single word in a computer-made voice"),
+        ("Це ка́ва.", GEMINI_CREDIT.replace("computer-made", "clear"), "its source or licence is not named"),
+        ("Добра́ніч!", GEMINI_CREDIT, ""),
+        ("«Добра́ніч»!", GEMINI_CREDIT, ""),
+        ("До́бре.", GEMINI_CREDIT, ""),
+        ("Добра́ніч", GEMINI_CREDIT, "is a single word in a computer-made voice"),
+        ("вай-фа́й", GEMINI_CREDIT, "is a single word in a computer-made voice"),
+        ("Добра́ніч!", f"{GEMINI_CREDIT}{KAVA.format('добра́ніч')}", "is a single word in a computer-made voice"),
+    ],
+)
+def test_gemini_requires_the_named_computer_voice_and_a_whole_line(
+    text: str, more: str, reason: str, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a computer reads a word that a person could read, or the page does not say that it is a computer."""
+    monkeypatch.setitem(globals(), "PAGE", PAGE.replace(">ка́ва<", f">{text}<"))
+    found = faults(tmp_path, monkeypatch, more, GEMINI, voice="computer-Leda")
+    assert reason in found if reason else found == ""
+
+
+KAVA_URL = "/audio/a1/lesson-01/kava.mp3"
+TALK = f"""<astro-island opts='{{"name":"DialogueBox"}}'
+  props='{{"exchanges":[1,[[0,{{"text":[0,"Так"],"audioUrl":[0,"{KAVA_URL}"]}}]]]}}'></astro-island>"""
+QUOTED = f"""<astro-island opts='{{"name":"Quiz"}}' props='{{"sound":[0,{{"text":[0,"Так"],"url":[0,"{KAVA_URL}"]}}]}}'></astro-island>"""
+TYPED = QUOTED.replace("Quiz", "TypeWords")
+ORDERED = f"""<astro-island opts='{{"name":"Order"}}' props='{{"sounds":[0,{{"Так":[0,"{KAVA_URL}"]}}]}}'></astro-island>"""
+IN_TABLE = f"<table><tr><td>Host</td><td>{KAVA.format('Так')}</td><td>Yes</td></tr></table>"
+
+
+@pytest.mark.parametrize(
+    ("more", "reason"),
+    [
+        (TALK, ""),
+        (IN_TABLE, ""),
+        (IN_TABLE + QUOTED, ""),
+        (IN_TABLE + TYPED, ""),
+        (IN_TABLE + ORDERED, ""),
+        (IN_TABLE + QUOTED.replace("Quiz", "StressWords"), "is a single word"),  # an exercise about a word
+        *((quote, "is a single word") for quote in (QUOTED, TYPED, ORDERED)),  # they quote nobody
+        (TALK + KAVA.format("Так"), "is a single word"),  # a word card beside the conversation
+        (IN_TABLE + IN_TABLE.replace("</button>", "</button> <b>ка́ва</b>"), "is a single word"),  # a part of another turn
+        (IN_TABLE.replace("Host", ""), "is a single word"),  # nobody speaks
+        (IN_TABLE.replace("Yes", ""), "is a single word"),
+        (IN_TABLE.replace("<table>", "<table><tr><th>Word</th></tr>"), "is a single word"),  # a table of words
+    ],
+)
+def test_a_computer_reads_one_word_only_as_a_turn_of_a_conversation(
+    more: str, reason: str, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a whole turn without a closing mark is refused, or a single word elsewhere shares its exception."""
+    monkeypatch.setitem(globals(), "PAGE", PAGE.replace(">ка́ва<", ">Так!<"))
+    found = faults(tmp_path, monkeypatch, GEMINI_CREDIT + more, GEMINI, voice="computer-Leda")
+    assert reason in found if reason else found == ""
+
+
 def test_a_copied_recording_is_caught(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Defect class: the file of one word was saved under the name of another."""
     (folder / "sut.mp3").write_bytes((folder / "voda.mp3").read_bytes())
@@ -406,7 +471,7 @@ def test_a_row_for_one_form_does_not_excuse_the_other(
     ]
 
 
-@pytest.mark.parametrize("button", [("", "ви́хід"), ("", "Тут ви́хід!"), (' aria-label="Play ви́хід"', "")])
+@pytest.mark.parametrize("button", [("", "ви́хід"), ("", "Ви́хід!"), (' aria-label="Play ви́хід"', "")])
 def test_no_button_plays_a_word_without_a_recording(
     button: tuple[str, str], tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -416,6 +481,14 @@ def test_no_button_plays_a_word_without_a_recording(
     assert "sut.mp3: plays “ви́хід”, but voices.tsv says" in faults(
         tmp_path, monkeypatch, BUTTON.format(*button), silent=EXIT
     )
+
+
+@pytest.mark.parametrize(("label", "uk"), [("Тут ви́хід!", ""), ("Play", "Тут ви́хід!")])
+def test_a_whole_line_may_hold_a_word_without_a_recording(label: str, uk: str, tmp_path: Path) -> None:
+    """Defect class: a lesson that prints a word nobody says well alone may not play any line with that word."""
+    (tmp_path / "index.html").write_text(PAGE.format(more=BUTTON.format("", label)), encoding="utf-8")
+    about = {"sut": {"source": ANNA, "voice": "anna", "uk": uk}}
+    assert sound._silent_faults(read_page(tmp_path / "index.html", 1), EXIT, about) == []
 
 
 def test_a_hidden_word_without_a_recording_is_not_played(tmp_path: Path) -> None:
