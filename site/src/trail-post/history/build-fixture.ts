@@ -1,7 +1,7 @@
 // Test-only build of the history section. The real pages have no environment
 // variable, URL or build mode that shows a lesson before its publication.
 //   node src/trail-post/history/build-fixture.ts [lessons folder]
-import { writeFixtureVersion } from '../bio/build-fixture.mjs';
+import { mountReaderCovers, writeFixtureVersion } from '../bio/build-fixture.mjs';
 import { execFileSync } from 'node:child_process';
 import {
   cpSync,
@@ -34,6 +34,7 @@ export function buildFixture(lessons = 'src/data/history/lessons') {
     'lib/i18n',
   ])
     cpSync(join('src', path), join(root, 'src', path), { recursive: true });
+  mountReaderCovers(root);
   const target = join(root, 'src/data/history/lessons');
   mkdirSync(target, { recursive: true });
   cpSync(lessons, target, { recursive: true });

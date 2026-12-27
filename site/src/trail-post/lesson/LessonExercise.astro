@@ -75,7 +75,7 @@ const own = <T extends LessonExercise>({ kind: _kind, name: _name, ...props }: T
   </>}
 </div>
 {(task.kind === 'true-false' || task.kind === 'unjumble') && <script>
-  import { playSound } from '../../components/SayWord';
+  import { playSound } from '../../components/playSound';
   for (const box of document.querySelectorAll<HTMLElement>('[data-aloud]')) {
     const place = box.querySelector('.aloud')!;
     const word = box.querySelector('template')!.content.querySelector('button');
