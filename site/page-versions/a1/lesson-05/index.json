@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-05",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-27",
-    "change": "The first edition follows Mariia to a magazine’s sign-up table.",
-    "sha256": "d3b40e8dfb5ef290e7a59faf522b0c06b34a41b0908792e7a552abf4608f9789"
+    "change": "Every step of this lesson is checked.",
+    "sha256": "d3b40e8dfb5ef290e7a59faf522b0c06b34a41b0908792e7a552abf4608f9789",
+    "proof": {
+      "head": "d61010d923f756da39819ab3e2d521bb687d4ae3",
+      "sha256": "c150607e94a4dd449c368b5b2d526ee709af93f191c8386186edd05b6e48aa92",
+      "inputs_sha256": "2116b44c851f06bbd1ff28e16ca9ec45ff4ae0ea7a0c58033bba912dd0b64d0c"
+    }
   },
   "kept": []
 }

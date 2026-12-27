@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-06",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-27",
-    "change": "First edition of the lesson on the whole alphabet.",
-    "sha256": "dc00b5ca677c84c01952b39419d396f9fd2badc733fcd4e6b1c2e4748c7138fc"
+    "change": "Every step of this lesson is checked.",
+    "sha256": "dc00b5ca677c84c01952b39419d396f9fd2badc733fcd4e6b1c2e4748c7138fc",
+    "proof": {
+      "head": "36fbad3f426f6cfefce2b2580f15a3b5d4400e3e",
+      "sha256": "fe445bcdd61d04db8037de964e814717c0bb8c0b484d6e4fcc510be85fc402c3",
+      "inputs_sha256": "0f6439ca83976d11ee67820f0c7bcb92d28b623b517a648e23c4adaa880bfd68"
+    }
   },
   "kept": []
 }

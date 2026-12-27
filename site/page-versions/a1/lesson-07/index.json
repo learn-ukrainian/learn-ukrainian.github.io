@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-07",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-27",
-    "change": "We added a lesson on reading signs in town.",
-    "sha256": "3634aa98ee5cd992bb30e25a41d403d9e7be1924bacce58f13f1268c2f019018"
+    "change": "Every step of this lesson is checked.",
+    "sha256": "3634aa98ee5cd992bb30e25a41d403d9e7be1924bacce58f13f1268c2f019018",
+    "proof": {
+      "head": "cf4b36a9cc46c99e3018bbf31328e2d83f1a48da",
+      "sha256": "16d36635793db0c6a6c8fb3f454008c6315522302ad4f0ef6147e871d1cf2ee2",
+      "inputs_sha256": "cacdb7c41787d73bcf90b1bfe2c9dd9df855cc79e0c652c1cd7359af022de2ee"
+    }
   },
   "kept": []
 }
