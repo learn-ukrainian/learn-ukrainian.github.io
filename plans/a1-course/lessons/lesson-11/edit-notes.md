@@ -1,0 +1,32 @@
+# Lesson 11, notes for the editor
+
+## What differs from the plan, and why
+
+- **The last line of the conversation.** The plan ends with “Я теж! Я живу в Києві.” After “Я з України. Я живу в Києві.” the
+  words “Я теж!” could also mean that Nina is from Ukraine. The lesson says “Я теж живу́ в Ки́єві!”, which can mean only the city.
+- **Why Olena asks.** In the plan Olena puts the city on the map under Canada. In the lesson she holds a flag over Ukraine,
+  because Nina’s surname is Ukrainian. So the question has a reason, and the learner sees that a surname does not say where
+  somebody is from. The census figure in the same part comes from Statistics Canada.
+- **із and зі come after the desk.** Olena says “Андрі́й зі Льво́ва” first, and the explanation follows. The gap exercise
+  stands behind it, because it uses both words.
+- **Two exercises more than the plan has.** “Take Nina’s part” is step 3 of the plan, and the writing exercise is in step 5.
+  “What do you ask?” checks the choice between ти, ви and the question about a place.
+- **Tests of the learner’s own country.** Only five countries have an answer to say. The lesson tells learners from elsewhere to
+  borrow Nina’s, as the plan asks.
+- **“А ти зві́дки?”** stands in print. Each of its words has a recording. The voice for whole lines may not read a stressed и.
+
+## Sound
+
+- The four lines of the conversation are by one reader, Anna Ohoiko. Nina’s first line joins two takes from two episodes.
+- The computer voice did not say “Кана́ди” clearly at any of five speeds, so no line with that word uses it.
+- “ви́хід”, “відчи́нено” and “зачи́нено” now have takes by Anna Ohoiko from two podcast episodes. Lessons 7 and 8 have these words
+  only in print.
+- “столи́ця” and “Ки́єва” have no recording that passes the vowel check. `voices.tsv` says why.
+
+## Pictures
+
+- The maps come from Natural Earth, 1:10 million, in the edition with Ukraine’s point of view, so Crimea belongs to Ukraine. England
+  has its own outline, because А́нглія is England only.
+- The two pins differ in shape, and no exercise depends on a colour.
+
+Questions for the owner: none

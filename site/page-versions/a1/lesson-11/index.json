@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-11",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "We added a lesson on asking where somebody is from.",
+    "sha256": "aeeab0caf3ead80bc2a79e53607599d0623118c4f60f46bf6ccb5316585759be"
+  },
+  "kept": []
+}
