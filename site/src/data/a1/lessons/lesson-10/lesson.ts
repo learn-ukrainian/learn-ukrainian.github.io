@@ -42,7 +42,7 @@ const own = {
   'shcho-tse': ohoiko('Що це?', 'What’s this?'),
   'ya-tezh-nina': line('Я теж Ні́на!', 'I’m Nina too!'),
   'nina-melnyk': line('Ні́на Ме́льник.', 'Nina Melnyk.'),
-  tezh: halia('теж', 'too, also', 'теж'),
+  tezh: halia('теж', 'too', 'теж'),
   nina: zhenia('Ні́на', 'Nina', 'Ніна'),
   zhinka: halia('жі́нка', 'woman', 'жінка'),
   cholovik: ohoiko('чолові́к', 'man'),
