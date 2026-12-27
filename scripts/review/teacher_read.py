@@ -38,7 +38,7 @@ import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeGuard
 
 import yaml
 from bs4 import BeautifulSoup
@@ -255,6 +255,7 @@ RECORD_REQUIRED_KEYS = frozenset(
 RECORD_OPTIONAL_KEYS = frozenset(
     {
         "plan_sha256",
+        "before_plan",
         "sound_sha256",
         "sound_check_run",
         "response_sha256",
@@ -279,7 +280,7 @@ OWNER_READ_ALLOWED_KEYS = OWNER_READ_REQUIRED_KEYS | OWNER_READ_OPTIONAL_KEYS
 LIVE_CHECK_REQUIRED_KEYS = frozenset({"page", "url", "checked_at", "fingerprint"})
 LIVE_CHECK_OPTIONAL_KEYS = frozenset({"checked_by", "note"})
 LIVE_CHECK_ALLOWED_KEYS = LIVE_CHECK_REQUIRED_KEYS | LIVE_CHECK_OPTIONAL_KEYS
-MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof", "before_count", "correct_before"})
+MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof", "before_count", "correct_before", "excerpt_counts"})
 MIN_PROOF_LEN = 12
 VACUOUS_PROOFS = frozenset(
     {
@@ -3079,6 +3080,24 @@ def _save_read_text(out_dir: Path, content: PageContent, rendered: str = "") -> 
     return path
 
 
+def _excerpts(quote: str) -> list[str]:
+    return [piece.strip() for piece in re.split(r" / |\.{3}|…", quote)]
+
+
+def _valid_counts(pair: object) -> TypeGuard[list[int]]:
+    return (
+        isinstance(pair, list) and len(pair) == 2 and any(pair)
+        and all(type(n) is int and n >= 0 for n in pair)
+    )
+
+
+def _fewer(phrase: str, counts: list[int], text: str | None, rendered: str | None) -> bool:
+    return any(
+        view is not None and view.count(phrase) < n
+        for view, n in zip((text, rendered), counts, strict=True)
+    )
+
+
 def _check_answers(
     page: str, record: dict[str, Any], root: Path, content: PageContent | None,
     originals: dict[str, tuple[str, str]] | None = None, *, dist: Path | None = None, allow_preview: bool = False,
@@ -3091,13 +3110,34 @@ def _check_answers(
         answers = _read_answers(response)
         pin = (root / "docs/workflow/tutor.sha256").read_text(encoding="ascii").strip()
         plan_sha = sha256_bytes(build_plan_packet(page, root=root).encode())
+        first_plan = plan_sha
+        if "before_plan" in record:
+            packet = record["before_plan"]
+            if not isinstance(packet, str) or not packet.strip():
+                raise ValueError("before_plan must contain the original public plan packet")
+            first_plan = sha256_bytes(packet.encode())
     except (OSError, ValueError) as exc:
         return [f"{page}: cannot verify teacher reading ({exc})"]
     faults = []
-    for key, expected in (("tutor_sha256", pin), ("plan_sha256", plan_sha)):
-        if record.get(key) != expected or any(answer.get(key) != expected for answer in answers):
-            faults.append(f"{page}: {key} differs from the current input or reader's answer")
     fp = record.get("fingerprint")
+    if record.get("tutor_sha256") != pin or any(a.get("tutor_sha256") != pin for a in answers):
+        faults.append(f"{page}: tutor_sha256 differs from the current input or reader's answer")
+    # Only the first answer can use a saved packet. Bind its original snapshot to this
+    # page at record time and require every rereading to use today's plan.
+    if "before_plan" in record:
+        old_fp = answers[0].get("fingerprint")
+        if originals is not None and str(old_fp) not in originals:
+            raise ValueError(f"{page}: --before-plan needs --before-text for the first answer")
+        if (
+            len(answers) < 2 or old_fp != record.get("before_fingerprint")
+            or normalize_fingerprint(old_fp) == normalize_fingerprint(fp)
+        ):
+            faults.append(f"{page}: before_plan needs the original fingerprint and a current rereading")
+    if (
+        record.get("plan_sha256") != plan_sha or answers[0].get("plan_sha256") != first_plan
+        or any(a.get("plan_sha256") != plan_sha for a in answers[1:])
+    ):
+        faults.append(f"{page}: plan_sha256 differs from the current input or reader's answer")
     if answers[-1].get("fingerprint") != fp or any(
         not normalize_fingerprint(a.get("fingerprint")) for a in answers
     ):
@@ -3120,7 +3160,12 @@ def _check_answers(
         quote = _quote_text(point["quote"])
         if item.get("status") == "declined":
             # A later repair may have changed the text that an earlier version was asked about.
-            if read_fp == fp and current is not None and (not quote or quote not in current):
+            source = current if read_fp == fp else None
+            if read_fp != fp and originals is not None and str(read_fp) in originals:
+                source = "\n".join(originals[str(read_fp)])
+            if source is not None and not (
+                quote and (quote in source or all(piece and piece in source for piece in _excerpts(quote)))
+            ):
                 faults.append(f"{page}: declined MUST #{i} quotes text that is not on this page")
         elif item.get("status") == "repaired":
             if not quote or read_fp == fp:
@@ -3132,16 +3177,31 @@ def _check_answers(
             marked = f"- {quote} [correct]"
             if originals is not None:
                 original = originals.get(str(read_fp), ("", ""))
-                if not any(quote in part for part in original):
-                    raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
-                item["before_count"] = [part.count(quote) for part in original]
-                item["correct_before"] = original[1].count(marked)
+                item.pop("excerpt_counts", None)
+                if any(quote in part for part in original):
+                    item["before_count"] = [part.count(quote) for part in original]
+                    item["correct_before"] = original[1].count(marked)
+                else:
+                    pieces = _excerpts(quote)
+                    if not all(piece and any(piece in part for part in original) for piece in pieces):
+                        raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
+                    item["excerpt_counts"] = [[part.count(piece) for part in original] for piece in pieces]
+            if "excerpt_counts" in item:
+                pieces = _excerpts(quote)
+                counts = item["excerpt_counts"]
+                if not (
+                    len(pieces) > 1 and all(pieces) and isinstance(counts, list)
+                    and len(counts) == len(pieces) and all(_valid_counts(pair) for pair in counts)
+                ):
+                    faults.append(f"{page}: MUST #{i} needs original counts for every excerpt")
+                elif current is not None and not any(
+                    _fewer(piece, pair, text, rendered) for piece, pair in zip(pieces, counts, strict=True)
+                ):
+                    faults.append(f"{page}: MUST #{i} has no change to the quoted text")
+                continue
             if current is not None and quote in current:
                 count, correct = item.get("before_count"), item.get("correct_before")
-                fewer = (
-                    isinstance(count, list) and len(count) == 2 and all(type(n) is int for n in count)
-                    and any(p is not None and p.count(quote) < n for p, n in zip((text, rendered), count, strict=True))
-                )
+                fewer = _valid_counts(count) and _fewer(quote, count, text, rendered)
                 moved = rendered is not None and type(correct) is int and rendered.count(marked) != correct
                 if not fewer and not moved:
                     faults.append(f"{page}: MUST #{i} has no change to the quoted text")
@@ -4080,6 +4140,7 @@ def record_reading(
     read_fingerprint: str | None = None,
     before_fingerprint: str | None = None,
     before_text: list[Path] | None = None,
+    before_plan: Path | None = None,
     plan_sha256: str | None = None,
     sound_sha256: str | None = None,
     sound_check_run: dict[str, str] | None = None,
@@ -4142,7 +4203,13 @@ def record_reading(
     if verdicts:
         record["verdicts"] = verdicts
     if response:
-        record["must_count"] = sum(len(a["must"]) for a in _read_answers(response))
+        answers = _read_answers(response)
+        record["must_count"] = sum(len(a["must"]) for a in answers)
+        if before_plan is not None:
+            packet = before_plan.read_bytes()
+            if not packet.strip() or sha256_bytes(packet) != answers[0].get("plan_sha256"):
+                raise ValueError("--before-plan must match the first answer's plan_sha256")
+            record["before_plan"] = packet.decode("utf-8")
     if before_fingerprint:
         record["before_fingerprint"] = before_fingerprint.strip()
     if writer:
@@ -5155,6 +5222,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rec.add_argument("--must-count", type=int, default=None, help="Optional cross-check of the count derived from the reader answers.")
     p_rec.add_argument("--before-fingerprint", default=None, help="Page fingerprint before repairs (required when any MUST is repaired).")
     p_rec.add_argument("--before-text", action="append", type=Path, help="Original read-*.json from prepare, once per repaired version.")
+    p_rec.add_argument("--before-plan", type=Path, help="Save the first public plan.md in the record if the plan changed before rereading (default: all answers use the current plan).")
     p_rec.add_argument("--writer", default=None, help="Model or seat that wrote the lesson.")
     p_rec.add_argument("--editor", default=None, help="Model or seat that edited the lesson.")
     p_rec.add_argument("--reviewer", default=None, help="Independent reviewer of record (cannot match writer or editor).")
@@ -5425,6 +5493,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 must_count=args.must_count,
                 before_fingerprint=args.before_fingerprint,
                 before_text=args.before_text,
+                before_plan=args.before_plan,
                 writer=args.writer,
                 editor=args.editor,
                 reviewer=args.reviewer,
