@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-20",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "We added a lesson on asking a friend about brothers and sisters.",
+    "sha256": "faf5fb041e49d93ef636b4c350583d5177336ff000f213cd39f6367edc64237a"
+  },
+  "kept": []
+}
