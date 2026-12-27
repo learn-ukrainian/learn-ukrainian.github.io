@@ -33,16 +33,28 @@ def _practice(value: Any, place: str) -> Iterator[Line]:
         if media and media.get("kind") == "audio":
             yield place, f"option {index + 1}", media["src"], (media.get("audioStart"), media.get("audioEnd"))
     # One dialogue can answer several different questions. For a repeated
-    # prompt ("Which picture?"), different correct choices need different audio.
+    # prompt, use the spoken line when known: the same number can describe
+    # several pictures. Without a transcript, compare the correct choices.
     for question in value.get("questions") or []:
         if not isinstance(question, dict):
             continue
         host = question.get("host")
         if isinstance(host, dict) and host.get("kind") in ("audio", "video") and host.get("url"):
+            group = f"{place}: {question['question']}"
+            bounds = (host.get("audioStart"), host.get("audioEnd"))
+            sounds = question.get("sounds") or []
+            if (
+                isinstance(sounds, list)
+                and len(sounds) == 1
+                and isinstance(sounds[0], dict)
+                and sounds[0].get("url") == host["url"]
+                and sounds[0].get("text")
+            ):
+                yield group, sounds[0]["text"], host["url"], bounds
+                continue
             for option in question.get("options") or []:
                 if isinstance(option, dict) and option.get("correct"):
-                    group = f"{place}: {question['question']}"
-                    yield group, option["text"], host["url"], (host.get("audioStart"), host.get("audioEnd"))
+                    yield group, option["text"], host["url"], bounds
     for key, item in value.items():
         if isinstance(item, dict | list):
             yield from _practice(item, f"{place}.{key}")

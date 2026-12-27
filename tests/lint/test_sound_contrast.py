@@ -76,6 +76,21 @@ def test_picture_quiz_cannot_replay_one_prompt_for_different_hidden_words(tmp_pa
     assert check(tmp_path) == []
 
 
+def test_one_spoken_number_can_describe_different_pictures(tmp_path: Path) -> None:
+    (tmp_path / "one.mp3").write_bytes(b"one")
+    questions = [
+        {
+            "question": "Which picture matches the number?",
+            "host": {"kind": "audio", "url": "/one.mp3"},
+            "options": [{"text": f"one {animal}", "correct": True}, {"text": "two cats", "correct": False}],
+            "sounds": [{"text": "one", "url": "/one.mp3"}],
+        }
+        for animal in ("cat", "whale")
+    ]
+    _page(tmp_path, "practice", _activity(questions=questions))
+    assert check(tmp_path) == []
+
+
 def test_one_dialogue_can_answer_several_different_questions(tmp_path: Path) -> None:
     (tmp_path / "talk.mp3").write_bytes(b"whole conversation")
     questions = []
