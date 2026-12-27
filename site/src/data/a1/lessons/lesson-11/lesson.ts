@@ -46,7 +46,7 @@ const own = {
   malenkyi: halia('мале́нький', 'small'),
   prizvyshche: halia('прі́звище', 'surname'),
   kraina: halia('краї́на', 'country'),
-  nazyvatysia: halia('назива́тися', 'to be called (a place or a thing)'),
+  nazyvatysia: halia('назива́тися', 'to be called'),
   kanada: tohaomg('Кана́да', 'Canada'),
   polshcha: tohaomg('По́льща', 'Poland'),
   ameryka: tohaomg('Аме́рика', 'America, the USA'),
@@ -140,7 +140,7 @@ const heard = [
   ask('A visitor is waiting for the third card. Which one is it?', ['kanada', 'Кана́да has three syllables, all with а.'], [
     ['anhliia', 'А́нглія starts with a vowel.'], ['polshcha', 'По́льща starts with П.'],
   ], { heard: true }),
-  ask('One card is left. Which country does Olena say?', ['frantsiia', 'Фра́нція is France. You can hear ф and р at the start.'], [
+  ask('Somebody else would like a card. Which label does Olena read this time?', ['frantsiia', 'Фра́нція is France. You can hear ф and р at the start.'], [
     ['anhliia', 'А́нглія has the same ending, but nothing comes before its А.'], ['kanada', 'Кана́да begins with К.'],
   ], { heard: true }),
 ];
@@ -216,17 +216,11 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'The question begins with {zvidky}, a single word for “where from”. In the answer {ya} is “I” and **з** is “from”. Ukrainian doesn’t need a word for “am” here.' },
         { p: 'On the map each country, {kraina}, has its label. The label for Canada is {kanada}. When you say you’re from there, the end of the name changes and you get **з Кана́ди**. Here are five countries with their answers.' },
-        { table: [
-          ['{kanada}', '{z-kanady}', 'I’m from Canada.'],
-          ['{polshcha}', '{z-polshchi}', 'I’m from Poland.'],
-          ['{nimechchyna}', '{z-nimechchyny}', 'I’m from Germany.'],
-          ['{ameryka}', '{z-ameryky}', 'I’m from America.'],
-          ['{ukraina}', '{z-ukrainy}', 'I’m from Ukraine.'],
-        ] },
+        { list: cards('kanada', 'z-kanady', 'polshcha', 'z-polshchi', 'nimechchyna', 'z-nimechchyny', 'ameryka', 'z-ameryky', 'ukraina', 'z-ukrainy') },
         { p: 'In everyday talk **Аме́рика** usually means the United States, much as “America” does in English.' },
         { p: 'Two more labels are good to recognise. {anhliia} is England only, since Scotland and Wales have names of their own. {frantsiia} is France. An English visitor might say {z-anhlii} After **з**, the name of France becomes {z-frantsii}.' },
         { p: 'Cities change too. The label is {kyiv}, but somebody who grew up there can say **Я з Ки́єва.**' },
-        { exercise: { kind: 'talk', name: 'Take Nina’s part', instruction: 'Play Olena’s lines and say Nina’s answers yourself. Then do it again as another visitor, with a different country from the table. If your own country isn’t there, borrow Nina’s.', exchanges: talk.map((key, index) => ({
+        { exercise: { kind: 'talk', name: 'Take Nina’s part', instruction: 'Play Olena’s lines and say Nina’s answers yourself. Then do it again as another visitor, with a different country from the list. If your own country isn’t there, borrow Nina’s.', exchanges: talk.map((key, index) => ({
           speaker: index % 2 ? 'Nina' : 'Olena', text: recordings[key].uk, translationEn: recordings[key].en, audioUrl: url(key),
         })) } },
         { exercise: { kind: 'match', name: 'From the map to the answer', instruction: 'Tap a label to hear it, then find the words for “from” that country.', pairs: places, sounds: urls('kanada', 'polshcha', 'nimechchyna', 'ameryka', 'ukraina', 'anhliia', 'frantsiia') } },
