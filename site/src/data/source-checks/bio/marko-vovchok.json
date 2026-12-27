@@ -650,7 +650,7 @@
           "kind": "stronger",
           "said": "А в журналі перекладів, який редагувала в Петербурзі у 1870–1872 роках, головною метою видання, за припущенням Михайла Лобача-Жученка, була виключна участь ж…",
           "why": "У листі йдеться про «трудящихся женщинъ», а в біографії про переклади «виключно жіночого пера». Умови, що ці жінки заробляли власною працею, джерело окремо не встановлює. Припущення про головну мету передано правильно.",
-          "settled": "kept: український відповідник «жінок, які заробляють власною працею» передає 19-столітнє «трудящихся женщинъ» із листа Лобача (с. 176–177) без радянського калькованого «трудящих»; припущення «повидимому» збережено, а в примітці 65 подано «жінок, які працюють»"
+          "settled": "corrected"
         },
         {
           "words": "2ba9529f",
@@ -706,7 +706,7 @@
           "kind": "stronger",
           "said": "У давній цитаті «не посилив» (від розмовного «посиліти» за СУМ-20) означає «не подужав», а «з репяшок» у цьому контексті вжито образно — на позначення ранньо…",
           "why": "Контекст підтримує образ малого віку, а словникова стаття підтверджує «подужати». У перевірених записах УМІФ, СУМ-20 і пошуку історичних словників прямого тлумачення «з репяшок» не знайдено. Це не встановлює, що такого тлумачення взагалі немає.",
-          "settled": "kept: перевірено всі визначені словникові авторитети (УМІФ, СУМ-20, ВТС, словник Грінченка, фразеологічний словник) — у жодному з них немає окремого тлумачення вислову «з репяшок», що чесно зазначено для читача"
+          "settled": "corrected"
         },
         {
           "words": "4ce6a19e",
@@ -730,6 +730,50 @@
           "settled": "kept: речення прямо посилається на абзаци 43–45 цієї сторінки, де у виданні Богдана Лепкого (с. 114–115) вибір Марії відомий лише з двох листів Куліша"
         }
       ]
+    },
+    {
+      "page": "bio/marko-vovchok",
+      "date": "2026-12-27",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gemini-4-neon"
+      ],
+      "read": 53,
+      "of": 853,
+      "text": "f956079c",
+      "ids": "abebbad4 032f47b7 70d95ebd 241093f7 47475c24 c6c6a87a 9cf7a588 b172b7a5 6efc6d7c 6d3c29ab accdb795 f1329da4 05a9fb8f c86cce70 09ddffc1 65e3c80f 4b25e719 bce90d10 c054160b 149948aa a1d9c51b 6df85cb3 6587eacb 0babadec 4003bcaa 7a576f16 348b3fe7 a078bcdd f8d942ad 19ddfa1c fbb1ceba c12401a8 ad06c425 ae791f96 032e0a2f 7b735217 95ff0080 8ba9203e 29e87870 a690f587 795afbff 466831fb 3a63096f a21ff218 0208c090 3439aa9b af572be5 58a39e27 528322eb dbd7dacc 5213d860 0dc5a9d1 d3f8cb1e",
+      "faults": [
+        {
+          "words": "42417caa",
+          "kind": "reference",
+          "said": "«Я його просила … не друкувати сих „Чумаків“, бо почула читаючи йому, що з них ще буде щось добре, а тепереньки — ні».",
+          "why": "У друці назву взято в лапки »Чумаків», на сторінці стоїть „Чумаків“. Після «ні» в оригіналі є ще слова «ще тільки догад на добре». Кінцевий пропуск у цитаті не позначено."
+        },
+        {
+          "words": "2d3f1243",
+          "kind": "stronger",
+          "said": "Катерина розповідала, що, коли хто із челяді щось розбивав, мала казала, що то вона розбила.",
+          "why": "Катерина каже «як хто що розібє». Вона не уточнює, що посуд розбивала саме челядь."
+        },
+        {
+          "words": "47bc8202",
+          "kind": "stronger",
+          "said": "стратити: Тут у значенні «загубити, змарнувати» («стратити вік» — загубити молодість); основне сучасне значення — «позбавити життя». УМІФ · СУМ-20 (копія slo…",
+          "why": "Перше значення передбачає покарання. Для вислову про вік СУМ-20 відсилає до «загублювати». Відповідну статтю СУМ-20 відкрити не вдалося. У доступній статті ВТС немає обмеження саме молодістю."
+        },
+        {
+          "words": "8fa4cba3",
+          "kind": "stronger",
+          "said": "кроткий: Застаріле, книжне: добрий, сердечний, лагідний. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "СУМ-20 дає тільки ремарку «заст.». У записі УМІФ також не знайшов ремарки «книжне» для цього слова."
+        },
+        {
+          "words": "aac056a7",
+          "kind": "stronger",
+          "said": "У давній цитаті «не посилив» ужито в значенні «не подужав» (пор. розмовне «посиліти» за СУМ-20 з нормативним минулим часом «посилів», на відміну від сучасног…",
+          "why": "Словники підтверджують значення дієслів і форму «посилів». Лепкий говорить про вроджену самостійність, але не пояснює вислову «з репяшок». У перевірених записах УМІФ, СУМ-20 та пошуку історичних словників тлумачення не знайшов. Це не встановлює ані точного віку, ані відсутності тлумачення в усіх словниках."
+        }
+      ]
     }
   ],
   "sentences": {
@@ -738,25 +782,25 @@
     "role": "ceaae77b",
     "period": "6d0de0e1",
     "opening": "c12b7666 621ad498 f0f9cd23",
-    "chapters 1": "9216705c 65a3c163 374fb6b5 5b6c9855 73120555 b455315e d9b74aa9 3e600d07 ab2f85d0 30cb748e ab58c2e9 d649db87 0de7e809 06a095bd d2875b87 68f9c998 a99f5b7a 7372656d a46e2ac6 1ecbda65 555e239e 5c3b119d 62e34fa4 d5f77dc9 2911729f d564fb3c d17143ea 5bf76e3c 35c83fdc caf4c940 af73a2c6 fc09d175 b05238c1 8d423ea2 0cce3907 c5bb5e9d 3f3870f0 10a58d59 cbc32236 29c859b0 27ae67d2 224908db c4d92b91",
-    "chapters 2": "a4e10ba1 473c4b81 da6afd2e 8b105704 254897e5 4fd32c3e 9c1e8c7b 26f72e3b bb1125db 610ca346 6bafbf36 10250459 b5e7cd51 2d1c74d0 fd749304 92d4672c 56a590a3 6969f94d 534d7b64 3f6cd64b 7bb29d3c d61e633f f5f87442 225165ab fd2ce5ab 8ae43dca 7c9739f6 184aef8d 3d43c50d ea204b67 e4e17da3 ee05e4af e929904e 17aee68b 9aa28c78 b91666e1",
+    "chapters 1": "9216705c abebbad4 374fb6b5 5b6c9855 73120555 b455315e d9b74aa9 3e600d07 ab2f85d0 30cb748e ab58c2e9 d649db87 0de7e809 06a095bd d2875b87 68f9c998 a99f5b7a 7372656d a46e2ac6 1ecbda65 555e239e 5c3b119d 62e34fa4 d5f77dc9 2911729f d564fb3c d17143ea 5bf76e3c 35c83fdc caf4c940 af73a2c6 fc09d175 b05238c1 8d423ea2 032f47b7 70d95ebd 241093f7 10a58d59 cbc32236 29c859b0 27ae67d2 224908db c4d92b91",
+    "chapters 2": "a4e10ba1 47475c24 da6afd2e 8b105704 c6c6a87a 9cf7a588 b172b7a5 26f72e3b bb1125db 610ca346 6bafbf36 10250459 b5e7cd51 2d1c74d0 fd749304 6efc6d7c 6d3c29ab 6969f94d 534d7b64 3f6cd64b 7bb29d3c d61e633f accdb795 f1329da4 fd2ce5ab 05a9fb8f c86cce70 184aef8d 3d43c50d ea204b67 e4e17da3 ee05e4af 09ddffc1 65e3c80f 9aa28c78 4b25e719",
     "chapters 3": "d7283dd4 cedbec13 3ba9c773 d0ed0fd9 1e02aa72 4bd4d3b3 320160d2 e2a9f04f be304071 352ac3e3 efdc08aa 062b0645 da010260 b97b1fdf 98eed7f8 09b6acf8 0fb9a37f 0ed55555 93e33fd2 072e82e2 caa81d02 91344f85 9cb66db4 01230103 cb88d236 b5ea0e77 1c22632e a77d2515 b82f4223 d106da2c d73540de af4f0399 5b20cac2 1bb5291f c7eeeb00",
     "chapters 4": "ef4d869f b5ade0b4 a2df8bb7 e713615e c234764b 323b4ef0 46e957fc fbb33cca 1ca991da 6b29ebab 1246d5ef a2a226af e59805e1 5ed51419 05a015e6 5401fde0 e604dd60 085dd484 836cabca d01e0235 b8510986 bfb0280f b7af95c0 94e6ce33 2fb45700 820b8e03 4207e4fd bdcee842 9d9dae8b b5c9d8f8 7716451b 3a161c1b d6eaeb7a cdc9048d b64763ed d3bc2c33 4ec5f03b 827b6504 7fd72d04 e254bbdf 4543a46f",
-    "chapters 5": "c44ee264 16c40b94 3475dca6 646bc7ee 7eae5b4f b96aa325 f8973146 bf19e8ef cce330de 8d88964c bc1f9dd1 7757b89a f84679e5 1089e111 8d67ddbc e6ac3d3f 2ed80f68 59400059 919d7b07 5a1c1c78 8f68f793 1ed70dbd 6f69bc6f fc782659 d869c932 ec1efd6e 6b284750 5b380b0f 42a85684 f285cf07 f471dafc 72bc5cb8 e6f62fc6 63d38209 0454896f 1cf61662 a4507a3b 8b150807 cf0b364a 62ce873d d70f70ed 40b29f9a 83a63c0f 997b6e1b 7d56f935 586255d7 937fc491 4c124904 b1f980ae 9d7bd492 b89f990d dab8031b 7f59db8f",
+    "chapters 5": "c44ee264 bce90d10 3475dca6 646bc7ee 7eae5b4f b96aa325 f8973146 bf19e8ef cce330de 8d88964c bc1f9dd1 7757b89a f84679e5 1089e111 8d67ddbc e6ac3d3f 2ed80f68 59400059 919d7b07 5a1c1c78 c054160b 149948aa a1d9c51b fc782659 d869c932 ec1efd6e 6b284750 5b380b0f 42a85684 f285cf07 f471dafc 72bc5cb8 e6f62fc6 63d38209 0454896f 1cf61662 a4507a3b 8b150807 cf0b364a 62ce873d d70f70ed 40b29f9a 83a63c0f 997b6e1b 7d56f935 586255d7 937fc491 4c124904 b1f980ae 9d7bd492 b89f990d dab8031b 7f59db8f",
     "chapters 6": "c7e4ddc5 e68fa666 3c597933 fdffd9b1 bb49def1 b76f8b4f e5abb06d fa771b02 27259990 704a9ade afe015ae 6d40141f 2846f0b6 c1f3db24 5ca1b496 3b8c2c07 3dfa57c5 7aad8cd5 168939b2 7f4c194b 56338522 83c3fc5c ad5a5cdb 720cb46c 8a3d5dc7 1be76029 f963d040 65e06ecd 9396f454 4489a86e 713b2061 c01221bf e4611231 aab794a1 ec9185cf 7602b778 0285ac7d 904b63ed 954edaba c92000a5 cbffbedd fc84c054 95e18cf8 5f5fed52 2df4404a 1b82c330 2bc50f59 07f608f7 ce114214 4a4ec77d 4adb5997",
-    "chapters 7": "1b257e9b 7a5159d1 afc3ce01 2c68e15f 5009257a 58cd5fcd 1e29f43e f092b6b4 6c1e2118 4af7e86f 7265b9b7 2d24cfd4 f8975a6c 9c3e0136 bbe7b6dc 5a981b2f 0108f7d8 4ba62ce1 3847b0d9 40cbb8e6 03a148bd 94702711 f9913fab bc65b086 49616050 bc1c9684 8c91234d 6110f620 79e52fb1 6ccc550e ef701a9e a3aee890 c4457e23",
-    "chapters 8": "e6296652 131dd575 01ea0268 e228ea1c 5ffc040a d84979d7 2a5292d1 80ab7d2c cbf7a31c 941fc907 35c863c0 5a923904 c2c80f66 2bf69c2a 53deef1a 2b44c124 06a937b3 7c829318 29d9edcc 97895b69 0bfffbce a1911360 4353ed91 25cce2fa 8ecd1a31 f95f1b52 23852955 b427cc8a 3383ef9f 1454d2d6 4790d195 f4d4a17f 0870e344",
-    "chapters 9": "13e30861 1323ec42 1fbef638 a1a1df68 77b8732a b1297395 2bbe4dc1 e4dd4eba 1d664ba6 1b9df927 ccac8d89 1a4df24e e4802bd4 fc4817fc fbca5acb 93544068 ed3e52b0 c17cbb32 53751035 1a2c355c d8da3f10 11bbb82c cee17927 8ef364a3 d34a330a f404373c b061eaa1 7c0ad0f8 e2c88ad9 2a6fc7f5 17ae7969 4b84a819 a8ac6906 5b6c620f 9051d2a0 2d3def8b 53b3d904 cbd76fad a10d3aa1 022cedf3 8705bbcd 479ea230 1ae04561 d377f0de 19febb75 4bebd221 d057b844 d85a0129 81cdf62e b550a36b 530e5e8e a22d4223",
-    "chapters 10": "0aeff75f 05c59336 b64d467c 7864bf87 3ff3e2e7 af88827a ce2544a5 b00e043b 8d63367c 46e8b2b3 dd0ea7bd 45c9f7a1 a2a1e780 06a355c4 693cede9 45d8069b 83873d05 0a40e434 7cac3a88 651ff78b 54f4fa6a dbeb9e8e f7ca066c 089da55c d565e17b 3bfdee91 66a5547e bff044e7 447e1939 231d8795 3992438b a9d07e8e 26087226 3354232c b97a8c64 24301552 4d3093db fffd8f5c 8fef1ba0 5f740891 4397431a c04276dc 3a040592 3e83042e 6386585b",
-    "stops": "a491f802 6ead24d6 9f4e24a6 6e786ed1 b2ab392f 24275d1b 8b5d166c 4f7b2408 d90745d9 09d99951 0e4cc8ce 446370f0 7c5fb083 3f5fc64c 725cd691 f03e9044 30619824 3b691cec ead33e16 cd61ed44",
+    "chapters 7": "1b257e9b 6df85cb3 afc3ce01 2c68e15f 5009257a 58cd5fcd 1e29f43e f092b6b4 6c1e2118 4af7e86f 7265b9b7 2d24cfd4 f8975a6c 9c3e0136 bbe7b6dc 5a981b2f 0108f7d8 4ba62ce1 3847b0d9 40cbb8e6 03a148bd 94702711 f9913fab bc65b086 49616050 bc1c9684 8c91234d 6110f620 79e52fb1 6ccc550e 6587eacb 0babadec 4003bcaa",
+    "chapters 8": "e6296652 7a576f16 01ea0268 e228ea1c 5ffc040a d84979d7 2a5292d1 80ab7d2c cbf7a31c 941fc907 35c863c0 5a923904 c2c80f66 2bf69c2a 348b3fe7 a078bcdd 06a937b3 7c829318 29d9edcc 97895b69 0bfffbce a1911360 4353ed91 25cce2fa 8ecd1a31 f95f1b52 23852955 b427cc8a 3383ef9f 1454d2d6 4790d195 f4d4a17f 0870e344",
+    "chapters 9": "13e30861 f8d942ad 1fbef638 a1a1df68 77b8732a b1297395 2bbe4dc1 e4dd4eba 1d664ba6 1b9df927 ccac8d89 1a4df24e e4802bd4 fc4817fc fbca5acb 93544068 ed3e52b0 c17cbb32 53751035 1a2c355c d8da3f10 11bbb82c cee17927 8ef364a3 d34a330a f404373c b061eaa1 7c0ad0f8 e2c88ad9 2a6fc7f5 17ae7969 4b84a819 a8ac6906 5b6c620f 9051d2a0 2d3def8b 53b3d904 cbd76fad 19ddfa1c fbb1ceba c12401a8 1ae04561 d377f0de 19febb75 4bebd221 d057b844 d85a0129 81cdf62e b550a36b 530e5e8e a22d4223",
+    "chapters 10": "0aeff75f ad06c425 b64d467c 7864bf87 3ff3e2e7 af88827a ce2544a5 b00e043b 8d63367c ae791f96 032e0a2f 7b735217 a2a1e780 06a355c4 693cede9 45d8069b 83873d05 0a40e434 7cac3a88 651ff78b 54f4fa6a dbeb9e8e f7ca066c 089da55c d565e17b 3bfdee91 66a5547e bff044e7 447e1939 231d8795 3992438b a9d07e8e 26087226 3354232c b97a8c64 24301552 4d3093db fffd8f5c 8fef1ba0 5f740891 4397431a c04276dc 3a040592 3e83042e 6386585b",
+    "stops": "a491f802 95ff0080 8ba9203e 6e786ed1 b2ab392f 24275d1b 8b5d166c 4f7b2408 d90745d9 09d99951 0e4cc8ce 29e87870 7c5fb083 3f5fc64c 725cd691 f03e9044 30619824 3b691cec ead33e16 cd61ed44",
     "maps": "5a2a2e3b c6b7d4b1",
-    "glossary": "cdfd5dd0 599a5293 51797768 cd975d3f 095c074e 1918ee25 39438c33 f22ea0ef 3916e3d2 c883f434 43b6ae53 83b545fa b6632dd0 fc23a041 55ac80d9 22604946 21e7fbb6 f575f0fd 2bcdd9e1 836fd645 50e40414 0204076c 28adc5a9 d848e091 2f8ec0f7 b3605436 2ba1fb96 4230b6ae ca99799b 57cc4b98 c675d9d4 2593e509 e63b6c1d 8e1b8ccd 4f7e0ff9 a7031f2c 33c7257e de2e5f60 1496c926 90ca62fc e872d561 d12e495b a04084a5 436faf89 c177ed02 e4d6aa96 1ac2ab3c e5a39f4a b35347ca 0fdf8cdc c1a03ee2 c25a6cb5 4752dafb 854ac609 c70e553c",
+    "glossary": "cdfd5dd0 599a5293 51797768 cd975d3f 095c074e 1918ee25 39438c33 f22ea0ef 3916e3d2 a690f587 43b6ae53 83b545fa b6632dd0 fc23a041 55ac80d9 22604946 21e7fbb6 f575f0fd 2bcdd9e1 836fd645 50e40414 0204076c 28adc5a9 d848e091 2f8ec0f7 b3605436 2ba1fb96 4230b6ae ca99799b 57cc4b98 c675d9d4 2593e509 e63b6c1d 8e1b8ccd 4f7e0ff9 a7031f2c 33c7257e de2e5f60 1496c926 90ca62fc e872d561 d12e495b a04084a5 436faf89 c177ed02 e4d6aa96 1ac2ab3c e5a39f4a b35347ca 0fdf8cdc c25a6cb5 4752dafb 854ac609 c70e553c 795afbff 466831fb 3a63096f a21ff218 0208c090 3439aa9b af572be5",
     "years": "232df176 e91c6c83 2f81f5ca 2c3631d0 49bef50b 877ec147 23bd6497 10661625 c9270222 24dafd2d 26b8a467 ada18dea 5cc7904b 5978316e 052648d0 081c76bf 330291da 5c6ae268 5bba1f77 bcb2eb99 c0f7ec7f 312fbec5 21b803d0 dd6ae10f efded90a f801ab2c e0e6201e 488f992b 1cd5dc09 b87e3a8d c98fcc7e 22173d3d 9245a0f4 2462119d d022ff2e a3b5bead",
     "family": "dcdc05fb 51942a7e edf4a6d0 cc08f98a 718fd9da 604a7a06 2508f34e ff303585 7a07acfc a21e905e e5abf1e9 e84664ab",
     "afterword": "4bcc2c45 3db6fa77 ca7ce0a2 e2aa5f18 fe0b8c43 78189ecc 6e8b8a81 cb5f4ec6 96417106 a170ddfd 3f13f3c5 2220f159 ecbeba6c b6e73310",
     "world": "37c3409d 38e8e0ac 0d1baf93 253ba3dd 9d70ed7e b04386f2 ed9c1028 3a8bf731 42c1dd02",
-    "witness": "59744d2f ec3cf881 2bf8f848 b17b5113 22951ad3 97ecdf17 c383376e c77bda8f",
-    "unknown": "cca0875f ae332e4f bc898c4f 42109355 a2f65520 9db60acd a64de61d 7f826aa8 1b46ff31 64f5a150 35cb390f dd887c4b",
+    "witness": "59744d2f ec3cf881 2bf8f848 b17b5113 22951ad3 97ecdf17 c383376e 58a39e27",
+    "unknown": "cca0875f ae332e4f bc898c4f 42109355 528322eb dbd7dacc a64de61d 7f826aa8 1b46ff31 64f5a150 35cb390f dd887c4b",
     "sourceIntro": "25e1b8fa 7a7a4300 50e4be70 2b9d65f8 c444dd09 83f718ed",
     "sources": "c2714903 4e0b4be6 d7fb35eb f8c0f519 89533d57 f4bb7eb5 4333a29c 13c82bca 503c1fda fca5e9ca fe9f2d41 caaba476 49a199b4 67cbade9 13b195a6 d4dbf12c 55c1e067 07d514e3 d37728cb 7c31fcaf 5a0c882d c7380ebb a86745e7 96baca48 91da0867 5299fa9b ff8f8894 ce878980 1cb9d3e2 1786e17d db8a31ed 5f196bc4 b343c6a2 a8563cd5 f73b5e9f d0cc29ab 40e7816d 755869cc 626fddbe 20189902 cc644122 e78f6397 fefe1e3f c15f9038 b6844ee5 b5749322 808371a7 fbc18b9a ed050b0d b4e613b0 a7b7c8b5 6c8e2edf 95c2cc1b a24aca18 34319675 95b0d1cd 0b43bc09 0d156e18 d8fb2a8a 3bba8135 530f5c88 01716cdc 00227b04 d5b5e0cd a9d1f20a 2904f7e1 f103303f a3cc11a9 047d111b a7152c4b 004e4d64 69b64a35 7eeebf43 a475d653 584ec0d6 9511420d 40a598f5 9b539e51 37775809 338619b6 82e7aac4 d16d8a86 06337c6d 3e783807 e5cf22c2 93c5c64b 1b200bd7 52b1dc1d 756bab6b b4edef14 2f06c795 d3579696 39215e16 2e3aa7e2 d7449e25 57ec4e5c e82424f0 177ffc83 049954a3 e247e4ef 9336b15f 99d34732 db2def83 603234b0 56608c76 90011c26 918d0c42 5b92cece 1bcb3a2f 8993a33b 5502c346 a3ce16d5 4a75eaf9 0b339f50 b8802c4b",
     "pictures": "ba7c4ab4 e231ca61 95486a88 80e742e5 7e0aa8a1 07055e81 d028e0ba b054c6de b787e2f2 015b0d1a f127ea04 649df27d 584cce58 8a08a3e5 617f5c33 bcbb3979 0bc9e1e0 73a9d3ae 67285f0a 9c73816f d6ce2571 47fdb76d 18c76d38 485a917c 4ec661b2",
@@ -764,7 +808,7 @@
     "reading": "c0974bd3 9fabd00b 6d9a4bd5 65ebe744 ce950994 6b1fa255 37cb7e3d ec190663 ca5567bf 03dfe373 a128d219 7bafffab",
     "sentence": "717332b6",
     "attribution": "26c75cce",
-    "sentenceNote": "d1693b48",
-    "exercises": "05ce9b92 1373dbf6 0d7d2803 b4c2ee90 955d8953 49a0e4b0 5f53014a f12427d3 d8581b8c d3044c21 4e4ac2fe 94abeec7 55d8903a db7f6e78 e91e43fd ad67a80d 9d0ee856 c207d1bf d1e78991 ae914bff 26d38acf 7a0aa2f9 be52fc5b f4bb71c7 f4594363 fc748440 618a9f2d 63cc7ae2 43e4fef9 5dc6d7fc dc9537e8 2574fa21 9793085c 9aea2395 0e940e95 e72650c7 29bf2331 fdbc3693 6bfc9b3e a92bdf60 1fe132e8 94461657 b47600df 7fb04fb7 baf9c327 e735ca7f 921acd75 90d41168 8addc38c aac5f5b0 23293aba 60acec8d a1fd9548 b991952d f633ba30 0bbde25d a56b2b63 04b47f21 5ab42771 f10db2a9 13239f43 aa78127d b2eb7260 c2db8cb1 9b5acffa e959c8c5 768c0e02 526352c7 3f89c15d bcd2b271 28a7a51c 4103f559 a98984e8 973d6c3c"
+    "sentenceNote": "5213d860",
+    "exercises": "05ce9b92 1373dbf6 0d7d2803 b4c2ee90 955d8953 49a0e4b0 5f53014a f12427d3 d8581b8c d3044c21 4e4ac2fe 94abeec7 55d8903a db7f6e78 e91e43fd ad67a80d 9d0ee856 c207d1bf d1e78991 ae914bff 26d38acf 7a0aa2f9 be52fc5b f4bb71c7 f4594363 fc748440 618a9f2d 63cc7ae2 43e4fef9 5dc6d7fc dc9537e8 2574fa21 9793085c 9aea2395 0e940e95 e72650c7 29bf2331 fdbc3693 6bfc9b3e a92bdf60 1fe132e8 94461657 b47600df 7fb04fb7 baf9c327 e735ca7f 921acd75 90d41168 8addc38c aac5f5b0 23293aba 60acec8d a1fd9548 b991952d 0dc5a9d1 d3f8cb1e a56b2b63 04b47f21 5ab42771 f10db2a9 13239f43 aa78127d b2eb7260 c2db8cb1 9b5acffa e959c8c5 768c0e02 526352c7 3f89c15d bcd2b271 28a7a51c 4103f559 a98984e8 973d6c3c"
   }
 }
