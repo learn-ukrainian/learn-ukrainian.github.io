@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import copy
+import gzip
 import json
 import os
+import secrets
 import subprocess
 import sys
 from pathlib import Path
@@ -20,6 +22,7 @@ from tests.word_card_certification_fixtures import (
     SEATS,
     CertificationFixture,
     SelectionFixture,
+    agy_review_task,
     approve_synthetic_range,
     certification_fixture,  # noqa: F401
     native_inspection,
@@ -214,6 +217,41 @@ def test_native_original50_untrusted_identity_freezer_and_per_card_sources_refus
         unadmitted["prerequisites"][key] = None
         with pytest.raises(ValueError, match="original50_not_steward_admitted"):
             cert._verify_native50(inspection, population, spec, tmp_path, unadmitted)
+
+
+@pytest.mark.parametrize("separate", [False, True])
+def test_producer_log_retention_preserves_replay_and_refuses_damaged_evidence(tmp_path, separate):
+    root = tmp_path / "tasks"
+    (root / "logs").mkdir(parents=True)
+    producer = {"task_id": "engine-producer", "run_nonce": "b" * 32,
+                "model": "gemini-4-neon-high", "family": "google"}
+    transcript, result = agy_review_task(root, producer, {"ok": True}, [(1, "ENGINE")])
+    log = Path(transcript["path"])
+    raw = log.read_bytes()
+    if separate:
+        (tmp_path / "copy").write_bytes(raw)
+        transcript["path"] = "copy"
+
+    def replay():
+        return cert._producer_evidence(producer, transcript, result, tmp_path, root, [], "engine")
+
+    expected = replay()
+    log.unlink()
+    archived = root / "archive" / "logs" / log.name
+    archived.parent.mkdir(parents=True)
+    for path in (log, archived):
+        for compressed in (True, False):
+            stored = path.with_suffix(".log.gz") if compressed else path
+            data = gzip.compress(raw) if compressed else raw
+            stored.write_bytes(data)
+            assert replay() == expected
+            for damaged in (data[:-1], gzip.compress(raw + b" ") if compressed else raw + b" "):
+                stored.write_bytes(damaged)
+                with pytest.raises((ValueError, OSError)):
+                    replay()
+            stored.unlink()
+            with pytest.raises(FileNotFoundError):
+                replay()
 
 
 def test_exact_receipt_and_export(packet):
@@ -701,6 +739,21 @@ def test_certification_cli_refuses_repository_output_and_stale_or_missing_inputs
     err = run(stale, steward / "receipt.json")
     assert "frozen.implementation_sha256 does not match" in err and "frozen.rules_sha256 does not match" in err
     assert all(line in err for line in missing)
+
+
+def test_receipt_collision_never_overwrites_or_unlinks_another_runs_staging_file(tmp_path, monkeypatch):
+    spec = _cli_spec({key: "a" * 64 for key in ("implementation_sha256", "rules_sha256", "inputs_sha256")})
+    pin = write(tmp_path / "spec.json", spec)["sha256"]
+    output = tmp_path / "receipt.json"
+    occupied = tmp_path / ".receipt.json.collision.pending"
+    occupied.write_bytes(b"other run")
+    monkeypatch.setattr(secrets, "token_hex", lambda size: "collision")
+    monkeypatch.setattr(cert, "_code_first_preflight", lambda spec, base: [])
+    monkeypatch.setattr(cert, "evaluate_certification", lambda *args: {"status": "HELD"})
+    monkeypatch.setattr(cert, "certification_summary", lambda ref, base: {"status": "HELD"})
+    code = cert.main(["--spec", str(tmp_path / "spec.json"), "--spec-sha256", pin, "--output", str(output)])
+    assert occupied.read_bytes() == b"other run"
+    assert code == 2 and not output.exists()
 
 
 # Runs the real command in its own process, so Python's exit-time flush of a failed stdout counts. Only the
