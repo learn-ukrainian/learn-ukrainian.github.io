@@ -21,7 +21,7 @@ The evening comes back whole in “The whole evening”, 22 words without a new 
 | 3 Hard and soft | what a soft consonant is; Н, Л, С, Ц before е and before і, four pairs by ear | 6, 7 | 7 |
 | 4 Yes, no and not | ні and не, a question by voice, the picture on the wall | 8 to 10 | 8 |
 | 5 The whole evening | the main text, 22 words, with a voice for each person | 11 | 3 |
-| 6 Thank you | Дякую and the two uses of будь ласка | 12, 13 | 5 |
+| 6 Thank you | Дякую and the three uses of будь ласка | 12, 13 | 5 |
 | 7 By hand | the six letters explained one by one, three joined words, then practice | 14 | 12 |
 | 8 Words from this lesson | to use, to recognise | 15 | 4 |
 | 9 A short check | five questions | 16 | 2 |
@@ -70,7 +70,7 @@ Anna Ohoiko comes first, then Wikimedia Commons. Addresses of her files continue
 | там, село | Anna Ohoiko | `2022/05/34_tam.mp3`, `23_selo.mp3` |
 | це | Anna Ohoiko | `2022/04/39_tse.mp3` |
 | Дякую! | Anna Ohoiko | `2022/04/9_diakuiu.mp3` |
-| Будь ласка! (please) | Anna Ohoiko | `2022/04/8_bud_laska.mp3` |
+| Будь ласка! (please, here you are) | Anna Ohoiko | `2022/04/8_bud_laska.mp3` |
 | Будь ласка! (you’re welcome) | Anna Ohoiko | `2022/04/11_bud_laska.mp3` |
 | літо | Anna Ohoiko | `2016/07/2-lito.mp3` |
 | не, ні, мак, кіно, ціна | Halia Raptova, Shtooka | Commons: `Uk-не.ogg`, `Uk-ні.ogg`, `Uk-мак.ogg`, `Uk-кіно.ogg`, `Uk-ціна.ogg` |
@@ -120,7 +120,7 @@ The alphabet of lesson 1 was approved with the former drawings of these letters 
 - Forms: VESUM, every Ukrainian word found. The Sources text check on all sentences found no Russian shadow and no known learner error.
 - Stress: ULIF. For Дякую it also knows a second verb with another stress; here it is дя́кувати.
 - Hard and soft Н, Л, С, Ц: Большакова, grade 2, 2019, page 42; Заболотний, grade 5, 2023, page 75. The place of the tongue: Авраменко, grade 5, 2022, page 75; Купчинська and Пілецький, 2024, page 169 (“підняття середньої частини спинки язика до твердого піднебіння”).
-- “Please” for Будь ласка: Ukrainian Lessons Podcast, lesson 12, «Яблучний сік, будь ласка». ULIF has the phrase without a meaning. “You’re welcome”: Ukrainian Lessons Podcast, lesson 54; Захарійчук, grade 4, 2021, page 9.
+- “Here you are” for Будь ласка: Anna Ohoiko’s «Ось, будь ласка», “Here you go”. ULIF has the phrase without a meaning. “You’re welcome”: Ukrainian Lessons Podcast, lesson 54.
 - The text, exercise and link rules of `scripts/a1_course` find nothing.
 
 ## Open

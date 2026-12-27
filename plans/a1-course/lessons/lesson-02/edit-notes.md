@@ -156,3 +156,9 @@ Four teacher readings (one for each quarter of the page), one check with the dic
 ## Edition 1.1: two meanings of будь ла́ска
 
 The scene of part 6 and exercise 13 now shows only “please” after an offer and “you’re welcome” after a thank you, because each has a visible reason there. “Here you are” is right Ukrainian, but it comes too early here and moves to the first shop lesson.
+
+Lines of `plan.md` that this makes out of date, as under “Corrections to the plan” above:
+
+- Order, part 6: two uses of будь ласка, not three.
+- Sound: the first recording of Будь ласка! stands for “please” only.
+- Language checks: the note about “Here you are” no longer applies. “Please”: Ukrainian Lessons Podcast, lesson 12, «Яблучний сік, будь ласка». “You’re welcome”: Ukrainian Lessons Podcast, lesson 54, and Захарійчук, grade 4, 2021, page 9.
