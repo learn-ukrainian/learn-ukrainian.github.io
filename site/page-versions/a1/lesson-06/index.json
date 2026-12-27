@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-06",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "First edition of the lesson on the whole alphabet.",
+    "sha256": "dc00b5ca677c84c01952b39419d396f9fd2badc733fcd4e6b1c2e4748c7138fc"
+  },
+  "kept": []
+}
