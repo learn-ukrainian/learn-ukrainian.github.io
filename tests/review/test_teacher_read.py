@@ -588,6 +588,19 @@ def test_a1_workflow_cannot_omit_an_agreed_step_or_its_prerequisite() -> None:
         assert any(f"step '{step['id']}'" in f and f"before earlier needed step '{previous['id']}'" in f for f in faults)
 
 
+def test_open_owner_question_stops_a_finished_lesson_but_plan_notes_do_not(tmp_path: Path) -> None:
+    dist = _real_a1_lesson(tmp_path, 3)
+    path = _settle_lesson(tmp_path, 3, 11)
+    record = json.loads(path.read_text())
+    record["about_plan"] = ["Consider a different order next edition."]
+    path.write_text(json.dumps(record))
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+    record["owner_question"] = True
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("owner_question" in fault for fault in faults), faults
+
+
 def test_lesson_two_can_publish_without_owner_read_but_requires_final_read(tmp_path: Path) -> None:
     """The owner reading must not hold a finished lesson or substitute for the final reading."""
     dist = _real_a1_lesson(tmp_path, 2)

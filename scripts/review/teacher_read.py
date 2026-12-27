@@ -4948,10 +4948,13 @@ def check_all(
                                 )
 
         owner_rec = owner_reads.get(page)
+        requires_reading = _page_requires_owner_read(page, wf_data, rec)
+        if page not in waiting and not requires_reading and isinstance(rec, dict) and rec.get("owner_question") is True:
+            faults.append(f"{page}: answer the open question for the owner and clear 'owner_question' before publication")
         needs_owner = (
             page not in waiting
             and not _is_entrance_page(page)
-            and (_page_requires_owner_read(page, wf_data, rec) or bool(open_owner_lines))
+            and (requires_reading or bool(open_owner_lines))
         )
         if needs_owner:
             if owner_rec is None:
@@ -5368,7 +5371,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rec.add_argument(
         "--owner-question",
         action="store_true",
-        help="Mark this page as having an open question for the owner (triggers owner_read requirement).",
+        help="Hold publication until the owner answers the question and the mark is cleared.",
     )
     p_rec.add_argument("--must-file", type=Path, default=None, help="JSON file holding the list of MUST objects")
     p_rec.add_argument(

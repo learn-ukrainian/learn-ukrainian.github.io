@@ -144,7 +144,9 @@ in step 6. Only the fingerprint of the private tutor instructions goes in the re
 
 Before step 12, CI checks the teacher record and the sound receipt.
 If the owner needs to decide a question about lesson content, add an unchecked item to the lesson ticket to hold
-publication, route it through `claude-cto` and close it once the owner answers.
+publication, route it through `claude-cto` and close it once the owner answers. Clear `owner_question` in the
+teacher record once the answer is in. Notes in `about_plan` go on the list for the next edition of the plan
+and do not hold publication.
 The publisher checks open conditions with a fresh copy of the issue, PR and all pages of review threads.
 `gh pr view` omits threads. A missing list stops publication, and an empty list means there are no threads.
 Set `issue` and `pr` to their numbers and `out` to a private scratch directory outside the checkout.
@@ -175,8 +177,8 @@ jq -e --slurpfile pages "$out/thread-pages.json" '
 
 **Replacing even one word recording** makes step 6 and every later step outdated, even when the text
 fingerprint stays the same. Run `.venv/bin/python -m scripts.a1_course.check N --receipts` for lesson N.
-The new receipt records `sound_recorded_at` and renews only step 6. Repeat steps 7–14 in order, including
-step 12 when it applies. Record the new teacher reading time with `--recorded-at`. A lesson on the
+The new receipt records `sound_recorded_at` and renews only step 6. Repeat steps 7–13 in order.
+Record the new teacher reading time with `--recorded-at`. A lesson on the
 pre-check list must leave that list when its sound changes. The live check for a previous publication
 stays on file until the new page is public. Check the new page then and record the result with `record-live`.
 

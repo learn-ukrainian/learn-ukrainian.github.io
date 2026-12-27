@@ -248,7 +248,8 @@ The coordinator does this, or you when your order says so.
 
 6. **Owner reading of an A1 lesson.** The owner reads the lesson after it goes public. Only the owner can
    attest to that reading, using a comment with `Approved <page> <fingerprint>.` for the published text.
-   Record the link to that comment.
+   Record the link to that comment. The owner has already read lesson 1. Keep its receipt unchanged
+   until a new edition of that lesson goes public.
 
    ```bash
    .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <full GitHub comment URL>
