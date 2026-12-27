@@ -1,5 +1,6 @@
-word	status	reason
-столи́ця	no recording	The recording of the capital caption failed the vowel and stress checks. Exercise 8 plays the city name.
-ви́хід	no recording	The stressed vowel in the exit sign was too close to і. Exercise 11 plays the name of the person leaving.
-відчи́нено	no recording	No standalone human recording was available. The shop sentence has stressed и. Exercise 11 plays the word for shop.
-зачи́нено	no recording	No standalone human recording was available. The café sentence has stressed и. Exercise 11 plays the word for café.
+file	text	speaker	original	same	another word
+stolytsia	столи́ця	no recording	The recording of the capital caption failed the vowel and stress checks. Exercise 8 plays the city name.	n/a	n/a
+vykhid	ви́хід	no recording	The stressed vowel in the exit sign was too close to і. Exercise 11 plays the name of the person leaving.	n/a	n/a
+vidchyneno	відчи́нено	no recording	No standalone human recording was available. The shop sentence has stressed и. Exercise 11 plays the word for shop.	n/a	n/a
+zachyneno	зачи́нено	no recording	No standalone human recording was available. The café sentence has stressed и. Exercise 11 plays the word for café.	n/a	n/a
+dobranich	добра́ніч	no recording	The stress check did not confirm the farewell. Exercise 11 plays the word for friends.	n/a	n/a
