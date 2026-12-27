@@ -69,6 +69,8 @@ export type LessonBlock =
   | { words: LessonWord[] }
   | { list: LessonWord[]; columns?: 2 }
   | { letters: string[] }
+  /** Rows of short texts: a conversation with its English, or a word beside its syllables. */
+  | { table: Prose[][]; head?: string[] }
   | { byHand: { letter: string; image: string }[] }
   | { guide: ComponentProps<typeof HandwritingGuide> }
   | { alphabet: ComponentProps<typeof LetterGrid>['letters'] }
