@@ -980,6 +980,10 @@ components:
         default: false
     nested_types:
       FillInItem:
+      - name: maskLetter
+        type: number
+        description: One-based letter to cover in the completed spelling, counting the gap but ignoring accents.
+        ukrainian_text: 'false'
       - name: sound
         type: ItemSound
         description: Recording to listen to before answering; it plays again after the answer.
@@ -1685,7 +1689,11 @@ components:
         type: Record<string, string>
         description: Recordings by left item; a left tile plays when it is tapped.
         ukrainian_text: 'false'
-      optional: []
+      optional:
+      - name: whole
+        type: Record<string, string>
+        description: Recordings of whole answers by right item; one plays when its pair is right.
+        ukrainian_text: 'false'
     nested_types: {}
     example:
       sounds: <Record<string, string>>
