@@ -12,7 +12,8 @@ from scripts.review import teacher_read as tr
 # that join several places of the page.
 OLD_PAGE = (
     "From the other chair: For the pen, Nina says there. Ask a friend to choose a pen or a pencil. "
-    "Is this a pen? Top line — next line. Another Top line. Goodbye [correct]"
+    "Is this a pen? Top line — next line. Another Top line. Goodbye [correct] "
+    "Q: Which one? - Here [correct] Q: Which other? - There [correct]"
 )
 SENTENCE = (
     'Section 5. A wrong guess: "Is this a pen?" needs a later form. '
@@ -104,12 +105,37 @@ def test_quotations_marked_as_the_quote_come_before_the_others(tmp_path: Path) -
     ("“Top line “pen” ends.”", "pen", False),
     ("«Top line «pen» ends.»", "Top line «pen» ends.", True),
     ('"Top line "pen" ends."', "Top line ", False),
+    ('"Top line "pen" ends."', "pen", False),
+    ('"Top line "pen" ends."', 'Top line "pen" ends.', True),
+    ('""Pen" is "new"" / "Goodbye?" ("Top line")', "Pen", False),
+    ('""Pen" is "new"" / "Goodbye?" ("Top line")', '"Pen" is "new"', True),
+    ('""Pen" is "new"" / "Goodbye?" ("Top line")', "Goodbye?", True),
+    ('""Pen" is "new"" / "Goodbye?" ("Top line")', "Top line", True),
     ("“Goodbye” / “Quote: Top line”", "Goodbye", True),
     ("“Goodbye” / “Quote: Top line”", "Quote: Top line", True),
 ])
 def test_only_a_whole_quotation_of_the_sentence_counts(quoted: str, piece: str, accepted: bool) -> None:
     """Defect class: a mark or a label inside a quotation cuts it, so a part passes and the whole is refused."""
     assert bool(tr._named_pieces(f"The word “new” is new. Quote: {quoted}", [piece])) is accepted
+
+
+@pytest.mark.parametrize(("option", "status", "new_page", "accepted"), [
+    ("Here", "repaired", OLD_PAGE.replace("Here [correct]", "Here"), True),
+    ("Here", "declined", OLD_PAGE, True),
+    ("Here", "declined", OLD_PAGE + " A new line.", True),
+    ("There", "repaired", OLD_PAGE.replace("Here [correct]", "Here"), False),
+    ("There", "declined", OLD_PAGE, False),
+    ("There", "declined", OLD_PAGE + " A new line.", False),
+], ids=["repaired", "declined", "declined-later", "other-repaired", "other-declined", "other-declined-later"])
+def test_marked_quiz_answer_in_a_sentence_is_proved_with_its_question(
+    tmp_path: Path, option: str, status: str, new_page: str, accepted: bool
+) -> None:
+    """Defect class: a sentence that joins a question to its marked answer is refused, or passes with another answer."""
+    piece = f"Which one? — {option} [correct]"
+    sentence = f'Wrong answer. Quote: "{piece}"'
+    item = {**REPAIRED, "issue": sentence, "status": status, "quote": [piece]}
+    _, faults = _record_and_recheck(tmp_path, sentence, [item], new_page)
+    assert (faults == []) is accepted, faults
 
 
 @pytest.mark.parametrize("point", ["", "  ", 5, [SENTENCE], None])

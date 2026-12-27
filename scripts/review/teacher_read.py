@@ -296,7 +296,8 @@ LIVE_CHECK_ALLOWED_KEYS = LIVE_CHECK_REQUIRED_KEYS | LIVE_CHECK_OPTIONAL_KEYS
 MUST_ALLOWED_KEYS = frozenset({"place", "issue", "quote", "status", "proof", "before_count", "correct_before", "excerpt_counts", "added", "added_before"})
 # One quotation of a reader, with the quotations inside it, or the word that marks the ones that count.
 QUOTATION_RE = re.compile(
-    r'(?<!\w)"(?!\s)([^"]+)(?<!\s)"(?!\w)|“((?:[^“”]|“[^“”]*”)+)”|«((?:[^«»]|«[^«»]*»)+)»|Quote:'
+    r'(?<!\w)"(?!\s)((?:[^"]|(?<=[\s("])"(?!\s)[^"]+(?<!\s)"(?!\w))+)(?<!\s)"(?!\w)|'
+    r'“((?:[^“”]|“[^“”]*”)+)”|«((?:[^«»]|«[^«»]*»)+)»|Quote:'
 )
 # What a reader puts between two places of the page: a mark, or a label such as "feedback:" after a bracket.
 JOINING = r'(?:[/|—…()\[\]"“”«»]|\.{3}|(?<=\()\w+:)'
@@ -3252,10 +3253,13 @@ def _original_counts(point: str, quote: str, named: list[str], original: tuple[s
     """Count each piece on the page that was read, and refuse one that never stood there."""
     if named and quote and any(_quote_count(quote, part) for part in original):
         raise ValueError(f"{point} names pieces, but the whole quotation stood on the page")
-    pieces = named or _excerpts(quote)
-    if not all(piece and any(piece in part for part in original) for piece in pieces):
+    # A named piece may join a question to its marked option, as a whole quotation may.
+    counts = [[_quote_count(piece, part) for part in original] for piece in named] or [
+        [part.count(piece) for part in original] if piece else [0, 0] for piece in _excerpts(quote)
+    ]
+    if not all(any(pair) for pair in counts):
         raise ValueError(f"{point} needs --before-text with the original quote")
-    return [[part.count(piece) for part in original] for piece in pieces]
+    return counts
 
 
 def _fewer(phrase: str, counts: list[int], text: str | None, rendered: str | None) -> bool:
@@ -3354,7 +3358,7 @@ def _check_answers(
             if source is not None and named:
                 if quote and _quote_count(quote, source):
                     faults.append(f"{page}: MUST #{i} names pieces, but the whole quotation stands on the page")
-                elif not all(piece in source for piece in named):
+                elif not all(_quote_count(piece, source) for piece in named):
                     faults.append(f"{page}: declined MUST #{i} names a piece that is not on this page")
             elif source is not None and not (
                 quote and (_quote_count(quote, source) or all(piece and piece in source for piece in _excerpts(quote)))
