@@ -164,6 +164,9 @@ def test_correction_owes_only_the_steps_in_force_when_the_page_went_public(
     faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
     assert faults == [f"{page}: public page has no teacher-read record in plans/teacher-reads/{page}.json"]
     _record(tmp_path, page)
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
+    assert any("writer" in fault for fault in faults)
+    _record(tmp_path, page, writer=VALID_ROLES["writer"])
     assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
 
 
