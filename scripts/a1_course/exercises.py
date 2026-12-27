@@ -28,6 +28,8 @@ GUIDE = "HandwritingGuide"  # teaches how the letters of a handwriting practice 
 WITHOUT_KEY = {"DialogueBox", "WatchAndRepeat", "Handwriting"}  # may also stand in the text of the lesson
 # What sends the learner to a recording. “How do you ask to hear the question again?” does not.
 LISTENS = re.compile(r"\b(?:listen|recordings?|audio|play button|press play|you(?:[’']ll)?(?: \w+)? hear)\b", re.I)
+# “Play a recording where there’s a button” sends nobody to a recording that is not there.
+WHERE_IT_PLAYS = re.compile(r"[^.,;!?]*\bwhere there(?:[’']s| is) a (?:play )?button\b", re.I)
 NUMBERED = re.compile(r"\W*(?:word|line|sentence|phrase|number|item)?\W*\d*\W*", re.I)  # “Word 3” names no meaning
 Props = dict[str, Any]
 Quiet = Callable[[str], bool]  # whether a text has a word without a recording; see ``sound.printed_only``
@@ -66,10 +68,10 @@ def _silent(name: str, sound: Any, text: str, quiet: Quiet, asked: str = "") -> 
 
 
 def _answered(item: Props) -> str:
-    """The Ukrainian that a question is about: its right answer, else the question, its picture or the feedback."""
-    n = next((n for n, option in enumerate(item["options"]) if option["correct"]), 0)
-    why = item.get("optionWhy") or []
-    texts = [item["options"][n]["text"], item["question"], (item.get("image") or {}).get("alt"), *why[n : n + 1]]
+    """The Ukrainian that a question is about: its right answer, else the question or its picture. What stands only in
+    the feedback comes too late: without a recording the learner could only guess."""
+    right = next((option["text"] for option in item["options"] if option["correct"]), "")
+    texts = [right, item["question"], (item.get("image") or {}).get("alt")]
     return next((text for text in texts if text and CYRILLIC.search(text)), "")
 
 
@@ -148,7 +150,7 @@ def _image_to_letter(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[
         if not _explained(item.get("optionWhy"), options):
             yield f"{name}: an answer has no feedback"
         shows = " ".join([item["answer"], str(item.get("alt") or ""), *map(str, (item.get("optionWhy") or [])[:1])])
-        text = item["answer"] if quiet(item["answer"]) else shows
+        text = item["answer"] if _mute(item) and quiet(item["answer"]) else shows
         yield from _silent(name, item.get("sound"), text, quiet, str(item.get("alt") or ""))
 
 
@@ -275,15 +277,26 @@ def _part_faults(part: Component, unit: int, meanings: dict[str, str], quiet: Qu
     if part.name not in RULES:
         yield f"the exercise type {part.name} has no rule yet; add it to RULES in scripts/a1_course/exercises.py"
         return
+    printed: list[str] = []  # each line that stays in print because it has no recording
+
+    def noted(text: str) -> bool:
+        if silent := quiet(text):
+            printed.append(text)
+        return silent
+
     try:
-        yield from RULES[part.name](part.props, meanings, quiet)
+        yield from RULES[part.name](part.props, meanings, noted)
     except (AttributeError, IndexError, KeyError, TypeError) as error:
         yield f"{part.name}: its data has another shape than the rule expects ({error!r})"
     setting, value = IN_ENGLISH.get(part.name, ("", None))
     if unit <= ENGLISH_UNTIL_UNIT and setting and part.props.get(setting) is not value:
         yield f"{part.name}: without {setting}={value} its buttons and feedback can turn Ukrainian"
-    if part.name not in WITHOUT_KEY and not _plays(part.props) and (listens := LISTENS.search(told)):
-        yield f"nothing here has a recording, but the learner is told to listen: “{listens[0]}”"
+    some = _plays(part.props)
+    if part.name not in WITHOUT_KEY and (listens := LISTENS.search(WHERE_IT_PLAYS.sub("", told) if some else told)):
+        for text in dict.fromkeys(printed):  # the instruction stands for each item, also for one beside others that play
+            yield f"“{text}” has no recording, but the exercise tells the learner to listen: “{listens[0]}”"
+        if not printed and not some:
+            yield f"nothing here has a recording, but the learner is told to listen: “{listens[0]}”"
     shown = " ".join(part.html.get_text(" ").split())
     for key, text in strings(part.props):
         if key in FEEDBACK and len(text) > 5 and " ".join(text.split()) in shown:

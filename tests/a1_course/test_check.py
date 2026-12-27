@@ -397,8 +397,8 @@ def test_the_command_prints_each_word_without_a_recording(tmp_path: Path, capsys
 SILENT = [  # an item of each type, with a line that has a word without a recording
     ("Quiz", {"questions": [{"question": "**ВИХІД**", "options": [option("Exit", True), option("Entrance")],
                              "optionWhy": ["Ви́хід is the way out.", "That is вхід."], "sounds": None}]}, "questions.0.question", "What do you hear? ВИХІД"),
-    ("Quiz", {"questions": [{"question": "Which door?", "options": [option("Door B", True), option("Door A")],
-                             "optionWhy": ["Ви́хід is the way out.", "That is the way in."]}]}, "questions.0.question", "Listen. Which door?"),
+    ("Quiz", {"questions": [{"question": "Which door has ВИХІД?", "options": [option("Door B", True), option("Door A")],
+                             "optionWhy": ["Ви́хід is the way out.", "That is the way in."]}]}, "questions.0.question", "Listen. Which door has ВИХІД?"),
     ("Quiz", {"questions": [{"question": "Ask if it is the exit.", "options": [option("Це ви́хід?", True), option("Це ви́хід.")],
                              "optionWhy": ["You ask.", "You tell."], "sounds": []}]}, "questions.0.question", "Press play."),
     ("FillIn", {"items": [{"sentence": "Це ___.", "answer": "ви́хід", "options": ["вхід", "ви́хід"], "explanation": "Out."}]},
@@ -423,7 +423,7 @@ def _item_faults(tmp_path: Path, name: str, props: dict, *silent: str) -> list[s
     cards = island("LetterGrid", {"letters": [{**CARD, "key_word": "ви́хід"}]})
     path = tmp_path / "index.html"
     path.write_text(lesson({name: {**copy.deepcopy(PARTS[name]), **props}}, letters=cards), encoding="utf-8")
-    quiet = sound.printed_only(dict.fromkeys(silent, "no good take"))
+    quiet = sound.printed_only([(word, "no good take") for word in silent])
     return [fault.reason for fault in exercise_faults(read_page(path, 1), 1, {}, quiet)]
 
 
@@ -437,10 +437,10 @@ def test_an_item_without_a_recording_must_be_solvable_from_print(
     assert _item_faults(tmp_path, name, props)  # without the row it is a fault, as before
     assert _item_faults(tmp_path, name, props, "вхід", "ви́ходу")
     told = _item_faults(tmp_path, name, {**props, "instruction": "Listen and choose."}, "ви́хід")
-    if name not in ("DialogueBox", "Order"):  # a dialogue is only read; one line of the other exercise does play
-        assert len(told) == 1 and "nothing here has a recording, but the learner is told to listen" in told[0]
-    else:
+    if name == "DialogueBox":  # it is only read
         assert told == []
+    else:  # also in Order, where the other line does play
+        assert len(told) == 1 and "has no recording, but the exercise tells the learner to listen: “Listen”" in told[0]
     if place:
         changed = copy.deepcopy(props)
         *path, last = [int(step) if step.isdigit() else step for step in place.split(".")]
@@ -450,6 +450,28 @@ def test_an_item_without_a_recording_must_be_solvable_from_print(
         target[last] = asks  # type: ignore[index]
         found = _item_faults(tmp_path, name, changed, "ви́хід")
         assert len(found) == 1 and re.search("told to listen|does not tell the learner what to write", found[0]), found
+
+
+def test_a_silent_question_has_its_word_before_the_answer(tmp_path: Path) -> None:
+    """Defect class: the word that nobody can hear stands only in the feedback, so the learner has to guess."""
+    question = {"question": "Which door?", "options": [option("Door B", True), option("Door A")], "optionWhy": ["Ви́хід.", "Вхід."]}
+    found = _item_faults(tmp_path, "Quiz", {"questions": [question]}, "ви́хід")
+    assert found == ["question 1: no recording plays after the answer"]
+    seen = {**question, "image": {"url": "/door.webp", "alt": "A door with the sign ВИХІД"}}
+    assert _item_faults(tmp_path, "Quiz", {"questions": [seen]}, "ви́хід") == []
+
+
+def test_a_silent_question_beside_others_that_play_is_not_for_listening(tmp_path: Path) -> None:
+    """Defect class: “Listen” above the exercise is true for one question and sends the learner to nothing in another."""
+    silent = {"question": "**ВИХІД**", "options": [option("Exit", True), option("Entrance")], "optionWhy": ["Yes.", "No."]}
+    questions = [*copy.deepcopy(PARTS["Quiz"]["questions"]), silent]
+    assert _item_faults(tmp_path, "Quiz", {"questions": questions, "instruction": "Read and choose."}, "ви́хід") == []
+    some = "Use the prompts or play a recording where there’s a button."
+    assert _item_faults(tmp_path, "Quiz", {"questions": questions, "instruction": some}, "ви́хід") == []
+    assert len(_item_faults(tmp_path, "Quiz", {"questions": questions, "instruction": f"{some} Listen."}, "ви́хід")) == 1
+    assert len(_item_faults(tmp_path, "Quiz", {"questions": [silent], "instruction": some}, "ви́хід")) == 1  # no button at all
+    found = _item_faults(tmp_path, "Quiz", {"questions": questions, "instruction": "Listen and choose."}, "ви́хід")
+    assert found == ["“**ВИХІД**” has no recording, but the exercise tells the learner to listen: “Listen”"]
 
 
 def test_an_exercise_about_stress_needs_its_recordings(tmp_path: Path) -> None:
@@ -470,7 +492,7 @@ def test_a_letter_card_with_a_silent_word_needs_no_sound(tmp_path: Path) -> None
     path = tmp_path / "index.html"
     path.write_text(lesson(PARTS, letters=island("LetterGrid", {"letters": [{**CARD, "sound": None}]})), encoding="utf-8")
     page = read_page(path, 1)
-    for silent, count in (({"ка́ва": "no good take"}, 0), ({"ка́ву": "no good take"}, 1), ({}, 1)):
+    for silent, count in (([("ка́ва", "no good take")], 0), ([("ка́ву", "no good take")], 1), ([], 1)):
         found = course.course_faults(page, ROW, TABLE, [], sound.printed_only(silent))
         assert sum("has no sound" in fault.reason for fault in found) == count
 

@@ -264,21 +264,29 @@ Recordings the stress model mishears:
 | Lesson 5, `thanks.mp3`, Anna Ohoiko, «Ду́же дя́кую!» | `976c5e41883c` | дя́кую | дяку́ю | 22.6 | −17 and −22 dB, 198 and 162 Hz |
 | Lesson 6, `thanks.mp3`, Anna Ohoiko | `f59b168a8ac5` | дя́кую | дяку́ю | 25.3 | −14 and −20 dB, 258 and 167 Hz |
 | Lesson 6, `warm.mp3`, Anna Ohoiko, «Ду́же дя́кую!» | `98687dea7b15` | дя́кую | дяку́ю | 28.1 | −16 and −22 dB, 198 and 163 Hz |
+| Lesson 12, `yaka-mova.mp3`, computer voice, «Яка́ це мо́ва?» | `35bac9190e2f` | яка́ | я́ка | 31.6 | −15 and −14 dB, 219 and 291 Hz; the second is almost twice as long |
+| Lesson 12, `which.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-essential/), «Яки́й? Яка́? Яке́? Які́?» | `64804dc0b0b0` | яка́ | я́ка | 14.1 | −13 and −16 dB, 205 and 186 Hz; the second is more than twice as long |
 
-The first vowel is louder and higher, so the stress is on it. The model makes the same mistake in one more right
+In «дя́кую» the first vowel is louder and higher, so the stress is on it. In «яка́» the second is much longer, in the first
+file also higher and louder, and ULIF gives яка́ as the only stress. The model makes the same mistake in one more right
 recording: `Uk-дякую.ogg` by Halia Raptova on Commons (−14 and −21 dB, 193 and 174 Hz). In ULIF дя́кую is “thank you”; дяку́ю belongs to another verb, дякува́ти “to be a church
 cantor”. A new row needs the same proof: the measured loudness and pitch of the file, and ULIF. For a recording by Anna
 Ohoiko the link to her page and the only stress that ULIF gives are enough, because the course trusts her stress.
 
+In the same `which.mp3` the и of «який» measures 0.4 Bark from her і. The й after it pulls it there, and the word is right.
+`NEAR_Y` in `scripts/a1_course/vowels.py` names this file by its SHA-256, so the check prints a note and no person has to listen.
+
 A word that nobody has recorded well gets a row in the lesson's `voices.tsv`: the word in the column `text`, `no recording`
 in the column `speaker`, the reason in the column `original`. The check then doesn't ask for its sound and prints the word and
 the reason at each run. It refuses a listen button that plays such a word, more than five such words in a lesson, a row of
-several words and a row without a reason. Each form of a word on the page needs its own row; so do «в» and «у».
+several words, two rows for one form and a row without a reason. Each form of a word on the page needs its own row. «В» and
+«у» do too: a recording or a row of one says nothing about the other.
 
 An exercise item and a letter card may then stand in print without a recording, if the line that would play has such a word:
 «Кафе́ відчи́нено?» has no recording when «відчи́нено» has none. A letter follows the word of its card. The item must be
-solvable from print. So its text may not tell the learner to listen, and a word to type needs a prompt with its meaning, not
-“Word 3”. An exercise about stress always needs its recordings. For every other line a missing recording stays a fault.
+solvable from print. So neither its text nor the instruction of its exercise may tell the learner to listen, also when other
+items of the exercise play; “play a recording where there’s a button” is right then. A question needs the word in the question, the right option or the picture, not only in the
+feedback. A word to type needs a prompt with its meaning, not “Word 3”. An exercise about stress always needs its recordings. For every other line a missing recording stays a fault.
 
 For any other list of recordings: `.venv/bin/python -m scripts.a1_course.vowels list.tsv --page doubts.html`.
 

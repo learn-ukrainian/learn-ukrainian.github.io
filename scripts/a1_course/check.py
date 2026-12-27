@@ -251,7 +251,7 @@ def check_lesson(
     receipt = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     about = sources(page, data / f"lesson-{number:02d}/lesson.ts", SITE)
     silent = without_recording(path.with_name("voices.tsv"))
-    for word, reason in silent.items():
+    for word, reason in silent:
         print(f"lesson {number}: note, “{word}” has no recording: {reason}")
     stamp_faults: list[Fault] = []
     if write:

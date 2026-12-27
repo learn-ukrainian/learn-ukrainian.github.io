@@ -2027,6 +2027,36 @@ def test_prepare_page_txt_includes_all_paginated_exercise_items(tmp_path: Path) 
     assert "суперма́ркет" in page_txt
 
 
+@pytest.mark.parametrize(("bad", "place", "named"), [("", "", ""), ("/b.webp", "", "/b.webp"), ("/b.webp", "dialog#zoom", "")])
+def test_the_phone_pictures_wait_for_every_image(tmp_path: Path, bad: str, place: str, named: str) -> None:
+    """Defect class: a late or missing picture is an empty frame in the reader's packet, and nobody is told."""
+    launcher = tmp_path / tr.HARDENED_LAUNCHER_REL
+    launcher.parent.mkdir(parents=True)
+    # A browser that knows only what the script asks of it; a picture is there once somebody waited for `decode`.
+    launcher.write_text(
+        """import { writeFileSync } from 'node:fs';
+const image = (src, place) => ({ src, currentSrc: src, alt: '', loading: 'lazy', ready: false,
+  closest(where) { return where === place ? this : null; },
+  async decode() { await new Promise(setImmediate); if (this.loading !== 'eager' || src === BAD) throw new Error('no'); this.ready = true; } });
+const images = [image('/a.webp', ''), image('/b.webp', PLACE)];
+const tall = { scrollHeight: 100 };
+globalThis.document = { documentElement: tall, body: tall, querySelectorAll: (what) => (what === 'img' ? images : []) };
+globalThis.window = { scrollY: 0, scrollTo() {} };
+const page = { goto() {}, setViewportSize() {}, evaluate: async (ask, value) => ask(value),
+  screenshot({ path }) { writeFileSync(path, images.map((i) => `${i.src} ${i.ready}`).join()); } };
+export const launchHardenedChromium = async () => ({ newPage: async () => page, close() {} });
+""".replace("BAD", json.dumps(bad)).replace("PLACE", json.dumps(place)),
+        encoding="utf-8",
+    )
+    if named:
+        with pytest.raises(RuntimeError, match=f"does not load: {named}"):
+            tr._capture_phone_layout(tmp_path, "a1/lesson-01/", tmp_path, root=tmp_path)
+        return
+    layout = tr._capture_phone_layout(tmp_path, "a1/lesson-01/", tmp_path, root=tmp_path)
+    waited = Path(layout["tiles"][0]["file"]).read_text()
+    assert waited == ("/a.webp true,/b.webp false" if place else "/a.webp true,/b.webp true")
+
+
 def test_section_readings_groups_h2s_maps_tiles_and_keeps_full_context(tmp_path: Path) -> None:
     """Defect class: section-by-section mode drops sections, assigns wrong phone tiles, or omits full page/plan context."""
     h2s = [
@@ -4564,17 +4594,29 @@ def test_unrepaired_quote_is_refused_when_only_the_page_text_is_at_hand(tmp_path
         (None, "has no change to the quoted text"),  # without the words the old rule stays
         ("Він віз терх", "already stood on the page that was read"),  # the quotation itself
         ("Other line.", "already stood on the page that was read"),
-        ("терх — a tax", "are not on this page"),
+        ("a load on a horse", ""),  # the meaning that opens when the learner presses the word
+        ("терх — a tax", "no learner sees on this page"),
+        ("a hidden load", "no learner sees on this page"),
+        ("an unseen load", "no learner sees on this page"),
+        ("a silent load", "no learner sees on this page"),
         ("—", "needs the exact words of the repair"),
     ],
 )
 def test_a_gloss_repairs_a_quotation_that_must_stay(tmp_path: Path, added: str | None, fault: str) -> None:
     """Defect class: a new gloss for a word in an old source is no repair, so an agent edits the quotation; or words that
-    stood there before, or stand nowhere, count as the repair."""
+    stood there before, stand nowhere or are hidden on the page count as the repair."""
     page = "bio/test-person"
     _write_bio(tmp_path, text="«Він віз терх». Other line.")
     before = tr.extract_page_content(page, root=tmp_path)
     snapshot = tr._save_read_text(tmp_path, before, "«Він віз терх». Other line.")
+    built = tmp_path / "dist/bio/test-person/index.html"
+    built.parent.mkdir(parents=True)
+    words = json.dumps([{"word": "терх", "meaning": "a load on a horse"}])
+    built.write_text(
+        f"<main><svg><text>Карпати</text></svg><p>«Він віз терх». Other line.</p><dialog data-words='{words}'></dialog><p hidden>a hidden load</p>"
+        "<p style='display: none'>an unseen load</p><span class='sr-only'>a silent load</span></main>"
+    )
+    built.parent.with_suffix(".md").write_text("«Він віз терх». Other line. a hidden load")
     point = {"place": "Text", "issue": "the old word is not explained"}
     first = _answer(tmp_path, page, [{**point, "quote": "Він віз терх"}])
     _write_bio(tmp_path, text="«Він віз терх». Other line. терх — a load on a horse")
@@ -4584,10 +4626,14 @@ def test_a_gloss_repairs_a_quotation_that_must_stay(tmp_path: Path, added: str |
         before_fingerprint=before.fingerprint, before_text=[snapshot], response=first + "\n" + _answer(tmp_path, page),
         step_timestamps={"teacher_reread": "2026-12-25T10:00:00Z"}, recorded_at="2026-12-25T09:00:00Z", root=tmp_path,
     )
-    again = tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0] if path.is_file() else faults
-    for found in (faults, again):
-        assert [f for f in found if "MUST #1" in f] == ([f for f in found if fault in f] if fault else [])
-        assert bool([f for f in found if "MUST #1" in f]) == bool(fault), found
+    data = json.loads(path.read_text()) if path.is_file() else None
+    if data is None:
+        assert fault and any(fault in f for f in faults), faults
+        return
+    content = tr.extract_page_content(page, root=tmp_path)
+    for dist in (tmp_path / "dist", None):  # without a built page nobody can say what a learner sees
+        found = [f for f in tr._check_answers(page, data, tmp_path, content, dist=dist) if "MUST #1" in f]
+        assert [f for f in found if fault in f] == found and bool(found) == bool(fault and (dist or "no learner" not in fault)), found
 
 
 @pytest.mark.parametrize("name", ["Authored by", "Reviewer model"])

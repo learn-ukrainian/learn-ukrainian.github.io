@@ -160,7 +160,8 @@ same reading packet before you can publish.
    A repair can leave another occurrence of the phrase or move the correct option marker. The record keeps
    counts from the original so the check can compare it again.
    When the quoted text must stay, such as a line of an old source that needs a gloss, give the exact words you added as
-   `added` in the object of the point. They must stand on the page now and may not have stood on the page that was read.
+   `added` in the object of the point. A learner must see them on the built page now, or open them with a press on the word,
+   and they may not have stood on the page that was read.
    The answer goes into the public record. Never include the private tutor text, prompts or a private transcript.
    In the same order, put one object per point in `must.json` with `place`, `issue`, `status` (`repaired` or `declined`) and `proof`.
    Add `--about-plan "<doubt>"` for each doubt on the plan and `--owner-question` when a question for the owner is open. Without

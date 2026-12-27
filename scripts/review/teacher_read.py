@@ -182,6 +182,10 @@ SHARED_FRAME_SELECTORS = (
     "nav.lesson-next-prev, nav.tp-lesson-crumb, span.lu-badge, [data-i18n]"
 )
 
+# What stands in a built page and no learner sees.
+UNSEEN_SELECTORS = "[hidden], .hidden, .sr-only, .visually-hidden"
+UNSEEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
+
 # Metadata and layout fields in bio/hist JSONs that are not learner-visible text.
 NOT_READ_JSON_KEYS = frozenset(
     {
@@ -993,8 +997,13 @@ def _render_readable_page_txt(
     *,
     page: str | None = None,
     dist: Path | None = None,
+    visible_only: bool = False,
 ) -> str:
-    """Render built HTML <main> (or built bio .md + map labels) as clean Markdown for the teacher reader."""
+    """Render built HTML <main> (or built bio .md + map labels) as clean Markdown for the teacher reader.
+
+    With ``visible_only``, only what a learner can see on the built page counts: nothing hidden, but each meaning that opens
+    when the learner presses a word of a life.
+    """
     raw_html = html_path.read_text(encoding="utf-8")
     soup = BeautifulSoup(raw_html, "lxml")
     main = soup.find("main")
@@ -1002,10 +1011,17 @@ def _render_readable_page_txt(
         return ""
     for hidden in main.select(f"script, style, template, {SHARED_FRAME_SELECTORS}"):
         hidden.decompose()
+    meanings: list[str] = []
+    if visible_only:
+        unseen = [*main.select(UNSEEN_SELECTORS), *(t for t in main.select("[style]") if UNSEEN_STYLE.search(str(t["style"])))]
+        for hidden in unseen:
+            hidden.decompose()
+        for words in main.select("dialog[data-words]"):
+            meanings += [f"{entry['word']} — {entry['meaning']}" for entry in json.loads(str(words["data-words"]))]
 
     svg_labels = _extract_svg_map_labels(main)
 
-    if page and page.startswith("bio/") and page != "bio/index" and dist is not None:
+    if not visible_only and page and page.startswith("bio/") and page != "bio/index" and dist is not None:
         bio_md = dist / f"{page}.md"
         if bio_md.is_file():
             md_text = bio_md.read_text(encoding="utf-8").strip()
@@ -1038,7 +1054,7 @@ def _render_readable_page_txt(
     for hidden in main.select("[aria-hidden=true], dialog, .bookmark, .only-js"):
         hidden.decompose()
 
-    out: list[str] = []
+    out: list[str] = [_clean_space(main.get_text(" ")), *meanings] if visible_only else []
     for tag in main.find_all(True):
         if tag.find_parent("astro-island"):
             continue
@@ -3236,11 +3252,13 @@ def _check_answers(
     if not isinstance(dispositions, list) or len(points) != len(dispositions) or record.get("must_count") != len(points):
         return [*faults, f"{page}: must_count differs from the {len(points)} points in the answer"]
     text = _quote_text("\n".join(content.lines)) if content else None
-    rendered = None
+    rendered = seen = None
     if content and dist and dispositions:
         html_path = built_html_path(page, dist, allow_preview=allow_preview)
         if html_path.is_file():
             rendered = _quote_text(_render_readable_page_txt(html_path, page=page, dist=dist))
+            if any(isinstance(item, dict) and "added" in item for item in dispositions):
+                seen = _quote_text(_render_readable_page_txt(html_path, visible_only=True))
     current = None if text is None else f"{text}\n{rendered or ''}"
     for i, ((read_fp, point), item) in enumerate(zip(points, dispositions, strict=True), 1):
         if not isinstance(item, dict) or any(item.get(k) != point[k] for k in ("place", "issue")):
@@ -3284,8 +3302,8 @@ def _check_answers(
                     faults.append(f"{page}: MUST #{i} needs the exact words of the repair in 'added'")
                 elif item.get("added_before") != [0, 0]:
                     faults.append(f"{page}: MUST #{i} names added words that already stood on the page that was read")
-                elif current is not None and added not in current:
-                    faults.append(f"{page}: MUST #{i} names added words that are not on this page")
+                elif seen is not None and added not in seen:  # without a built page nobody can say what a learner sees
+                    faults.append(f"{page}: MUST #{i} names added words that no learner sees on this page")
                 continue
             if "excerpt_counts" in item:
                 pieces = _excerpts(quote)
@@ -3411,6 +3429,14 @@ def _capture_phone_layout(
             f"  const page = await browser.newPage({{ viewport: {{ width: {PHONE_WIDTH}, height: 932 }} }});\n"
             f"  await page.goto({json.dumps(url)}, {{ waitUntil: 'networkidle', timeout: 30000 }});\n"
             "  await page.evaluate(() => document.fonts?.ready);\n"
+            # The large picture of `dialog#zoom` has no source until the learner opens it.
+            "  const broken = await page.evaluate(async () => {\n"
+            "    const images = Array.from(document.querySelectorAll('img')).filter((img) => !img.closest('dialog#zoom'));\n"
+            "    for (const img of images) img.loading = 'eager';\n"
+            "    const shown = await Promise.allSettled(images.map((img) => img.decode()));\n"
+            "    return images.filter((_, i) => shown[i].status === 'rejected').map((img) => img.currentSrc || img.src || img.alt || 'no source');\n"
+            "  });\n"
+            "  if (broken.length) throw new Error(`the page has a picture that does not load: ${broken.join(', ')}`);\n"
             "  const total = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));\n"
             "  const h2s = await page.evaluate(() => Array.from(document.querySelectorAll('main h2')).map((el) => ({\n"
             "    text: (el.textContent || '').replace(/\\s+/g, ' ').trim(),\n"
