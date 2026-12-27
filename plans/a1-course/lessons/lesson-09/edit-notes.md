@@ -82,6 +82,27 @@ The colours of the seven doors no longer follow open and closed. The two prints 
 | Two and three only after the plural | Lesson 3 and the approved plan teach the numbers. The page now warns about the endings. |
 | A goodbye from Nina | The approved conversation ends with Mariia. In the last task the learner says goodbye. |
 
+### Doubts about the plan, settled by the coordinator on 27 December 2026
+
+The approved plan stays. All three points go on the list for its next edition.
+
+| Doubt of the teacher | Decision |
+| --- | --- |
+| Два and дві come before the plural is taught | Wanted, as a chunk with the counted words of this lesson only |
+| Мак and ґу́дзик are words for reading letters | Both stay |
+| The question about the place beside a family photo | Stays. The page says that the photo was taken in Kyiv. |
+
+### The second reading
+
+It covered the changed parts. It ran twice on the same text, because the first answer named the digest of a placeholder and could not be recorded. Neither run found anything that had to change. The closing dictionary check approved the same text.
+
+| Suggestion of taste | Decision |
+| --- | --- |
+| Say in exercise 10 that the piles show cats, schools and cities | For the next edition. The paragraph before the exercise names all three. |
+| “The visitor” in place of Nina in the third question of exercise 11 | Declined. The next question still asks for the name in Ukrainian letters. |
+| A longer wording of the self-check in exercise 14 | Declined. The table above it says the same. |
+| Дру́зі looks slanted in one phone picture | Not so on the page. The button has the same upright letters as the others. |
+
 ## Questions for the owner
 
 None.
