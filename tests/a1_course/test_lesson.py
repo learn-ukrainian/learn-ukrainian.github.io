@@ -143,7 +143,9 @@ def test_each_whole_sentence_has_a_sound(body: str, silent: list[str], tmp_path:
     [
         ("You might say <b lang='uk'>Це ма́ма</b> as you show a photo, or <b lang='uk'>Це ма́ма</b> again.", ["Це ма́ма"]),
         (f"Say <b lang='uk'>Це ма́ма</b> to him.{button('a', 'Це ма́ма, а це та́то.')}", []),
-        ("<b lang='uk'>Там, де банк</b> is “there”. He says: Він там, де банк.", ["Він там, де банк."]),
+        ("<b lang='uk'>Там, де банк</b> is “there”. He says: Він там, де банк.", ["Він там, де банк.", "Там, де банк"]),
+        ("He begins <b lang='uk'>Я живу́</b>. The whole: Я живу́ в Ки́єві. Not <b lang='uk'>Я живу́ в Ки́єві</b>.",
+         ["Я живу́ в Ки́єві.", "Я живу́"]),
         (f"<b lang='uk'>А де</b> {button('a', 'магази́н?')} he asks.", ["А де магази́н?"]),
         ("On her badge stands <b lang='uk'>Ні́на Ковале́нко</b>. It is <b lang='uk'>мій друг</b>.", []),
         ("On the photo stands <b lang='uk'>Це Іва́н</b>. It is a badge.", ["Це Іва́н"]),

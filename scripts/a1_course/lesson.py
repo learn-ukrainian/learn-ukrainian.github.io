@@ -25,7 +25,7 @@ KNOWN_GAPS: dict[int, dict[str, int]] = {
     2: {"silent": 9, "part": 7},
     3: {"silent": 23, "part": 12, "joined": 5, "voice": 2},
     4: {"silent": 13, "part": 3, "joined": 4, "voice": 7},
-    5: {"silent": 4, "part": 3, "voice": 2},
+    5: {"silent": 6, "part": 3, "voice": 2},
     6: {"silent": 6, "part": 4, "voice": 3},
     7: {"silent": 12, "part": 7},
 }
@@ -232,12 +232,14 @@ def _silent(page: Page, sounds: _Sounds) -> Iterator[tuple[str, str]]:
     ]
     for place, sentence in silent:
         yield place, f"“{sentence}” is a whole sentence, and no recording says it"
-    # Without a last mark nothing tells a sentence from a part of one, so it is enough that some recording, or a sentence
-    # that is already named, has these words in this order.
-    named = [*sounds.texts, *(sentence for _, sentence in silent)]
+    # Without a last mark nothing tells a sentence from a part of one, so it is enough that some recording has these
+    # words in this order. The same words are named once.
+    named = {letters(sentence) for _, sentence in silent}
     for place, text in read:
-        if text[-1] not in ENDS and _line(text) not in sounds.printed and all(_partly(text, [one]) for one in named):
-            named.append(text)
+        if text[-1] in ENDS or _line(text) in sounds.printed or letters(text) in named:
+            continue
+        if all(_partly(text, [one]) for one in sounds.texts):
+            named.add(letters(text))
             yield place, f"“{text}” stands there like a sentence, and no recording says it"
 
 
