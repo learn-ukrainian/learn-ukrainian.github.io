@@ -168,7 +168,7 @@ commit moves the head, so the old approval and the old CI run no longer count. T
 
 Also add `--writer <model> --editor <model> --reviewer <model>` and the full GitHub comment link
 `--final-read-url <link>`, for A1 lessons `--ukrainian-check-url <link>` too. Use a comment of its own for each, on this PR or its page ticket. Each holds the reviewer's own answer word for word. The automatic "Cross-family review" comment does not count. A line `Authored by: <model>` or `Reviewer model: <model>` may name only the reviewer. Each starts with
-these lines and nothing before or between them; what stands below is never read as a verdict:
+these lines in this form and nothing before or between them; what stands below is never read as a verdict:
 
 ```text
 <model> in <harness>, <Ukrainian check | final reading>

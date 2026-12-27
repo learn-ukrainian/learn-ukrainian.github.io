@@ -2610,10 +2610,11 @@ def fetch_github_comment(url: str, *, timeout: int = 20) -> dict[str, Any]:
     }
 
 
-# The verdict is the start of the comment: a title, then these lines with nothing between them. Nothing below is read as a
-# verdict, so a text that the reviewer quotes there cannot count. One comment may name several pages, each with its text.
+# The verdict is the start of the comment: a title of one fixed form, then these lines with nothing between them. Nothing
+# else is read as a verdict, so a quoted text cannot count. One comment may name several pages, each with its text.
+VERDICT_TITLES = {"ukrainian_check": "Ukrainian check", "final_read": "final reading"}
 VERDICT_HEAD_RE = re.compile(
-    r"\A[^\s>`~<][^\n<`]*\n"
+    r"\A(?:gpt|gemini|claude)-[A-Za-z0-9.-]+(?: in [A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)?)?, (?P<title>Ukrainian check|final reading)\n"
     r"Step: (?P<step>\S+)[ \t]*\n"
     r"(?P<texts>(?:Page: \S+[ \t]*\nFingerprint: \S+[ \t]*\n)+)"
     r"(?:Sound run: (?P<sound>[^\n]*\S)[ \t]*\n)?"
@@ -2669,7 +2670,7 @@ def _check_verdicts(
         head = VERDICT_HEAD_RE.match(body)
         if head is None:
             faults.append(
-                f"{label} must start with a title and, line by line, “Step: …”, “Page: …”, “Fingerprint: …”, for a final "
+                f"{label} must start with “<model> in <harness>, <Ukrainian check or final reading>” and, line by line, “Step: …”, “Page: …”, “Fingerprint: …”, for a final "
                 "reading of an A1 lesson “Sound run: …”, and “VERDICT: …”, with nothing before or between them"
             )
         run = record.get("sound_check_run")
@@ -2686,7 +2687,7 @@ def _check_verdicts(
         if head:
             texts = re.findall(r"Page: (\S+)[ \t]*\nFingerprint: (\S+)", head["texts"])
             approved = [text for named, text in texts if named == page]
-            if head["step"] != step or head["verdict"] != "APPROVED" or len(approved) != 1 or approved[0] not in fingerprints:
+            if head["step"] != step or head["title"] != VERDICT_TITLES[step] or head["verdict"] != "APPROVED" or len(approved) != 1 or approved[0] not in fingerprints:
                 faults.append(f"{label} must approve this step, page and fingerprint")
         if step == "final_read" and publication is not None and isinstance(comment, dict):
             faults.extend(publication(comment, url))

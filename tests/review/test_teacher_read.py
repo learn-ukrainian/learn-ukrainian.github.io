@@ -32,7 +32,8 @@ def _verdict(step: str, data: dict, fingerprint: str | None = None) -> str:
     """A reviewer's comment, in the form that the orders ask for."""
     run = data.get("sound_check_run")
     sound = f"Sound run: {run['run_id']} {data['sound_sha256']}\n" if step == "final_read" and run else ""
-    return (f"{data['reviewer']} in Antigravity\nStep: {step}\nPage: {data['page']}\n"
+    title = {"ukrainian_check": "Ukrainian check", "final_read": "final reading"}[step]
+    return (f"{data['reviewer']} in Antigravity, {title}\nStep: {step}\nPage: {data['page']}\n"
             f"Fingerprint: {fingerprint or data['fingerprint']}\n{sound}VERDICT: APPROVED\n\n## What was checked\n")
 
 
@@ -663,6 +664,13 @@ def test_a_later_ukrainian_check_needs_the_repaired_text(tmp_path: Path, case: s
     line = f"Fingerprint: {new}"
     for quoted in (line, f"> Not read:\n{line}", f"```text\n    ```\n{line}\n```", current):
         assert verdict(f"{earlier}{quoted}") == ["must approve this "]
+    # The title has one form, so a head that is quoted in a list, or stands under any other line, is no verdict.
+    title, rest = current.split("\n", 1)
+    for other in ("gpt-6.2-sol in Codex, Ukrainian check", "claude-opus-5-6 in Claude Code, Ukrainian check", "gemini-4-neon, Ukrainian check"):
+        assert verdict(f"{other}\n{rest}") == [], other
+    for other in ("- > Draft, not read:", "- Draft", f"- > {title}", f"1. {title}", f"{title}, a draft", f"Not mine: {title}", "Ukrainian check"):
+        assert verdict(f"{other}\n{rest}\n\n{earlier}") == ["must start with “<"], other
+    assert verdict(current.replace("Ukrainian check", "final reading")) == ["must approve this "]
     # Nothing before the head or between its lines, and no head inside a quotation, a fence, code or a hidden comment.
     for broken in (
         f"\n{current}", f"I read it.\n{current}", f"> {current}", f"```text\n{current}```", f"<!--\n{current}-->",
@@ -670,7 +678,7 @@ def test_a_later_ukrainian_check_needs_the_repaired_text(tmp_path: Path, case: s
         current.replace("Page: ", "> Page: "), current.replace(line, f"{line} was not read"),
         "\n".join(row for row in current.splitlines() if not row.startswith("Fingerprint")),
     ):
-        assert verdict(broken) == ["must start with a "], broken
+        assert verdict(broken) == ["must start with “<"], broken
     # One comment on several pages: each page has its own text, once.
     pair, other = f"Page: {record['page']}\n{line}\n", f"Page: a1/lesson-02\nFingerprint: {old}\n"
     assert verdict(current.replace(pair, other + pair)) == []
