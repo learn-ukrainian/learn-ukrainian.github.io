@@ -62,7 +62,7 @@ export const recordings = {
   driver: ohoiko('воді́й, воді́йка', 'driver', 'ph-work'),
   'treba-ask': nina('Тре́ба запита́ти.', 'I need to ask.'),
   'ends-4759': ohoiko("чоти́ри, сім, п'ять, де́в'ять", '4, 7, 5, 9', 'ph-numbers'),
-  'ends-4795': ohoiko("чоти́ри, сім, де́в'ять, п'ять", '4, 7, 9, 5', 'ph-numbers'),
+  'ends-7459': ohoiko("сім, чоти́ри, п'ять, де́в'ять", '7, 4, 5, 9', 'ph-numbers'),
   tvii: ohoiko('твій', 'your (one friend)'),
   nash: ohoiko('наш', 'our'),
   vash: ohoiko('ваш', 'your (polite or plural)'),
@@ -77,7 +77,7 @@ export const recordings = {
   'our-kids': line('Це на́ші ді́ти.', 'These are our children.'),
   'polite-daughter': line('Це ва́ша до́нька?', 'Is this your daughter? (polite or plural)'),
   'polite-photo': line('Це ва́ше фо́то?', 'Is this your photo? (polite or plural)'),
-  'polite-kids': line('Це ва́ші ді́ти?', 'Are these your children? (polite or plural)'),
+  'polite-kids': nina('Це ва́ші ді́ти?', 'Are these your children? (polite or plural)'),
   'their-daughter': line('Це ї́хня до́нька.', 'This is their daughter.'),
   'their-photo': line('Це ї́хнє фо́то.', 'This is their photo.'),
   'their-kids': line('Це ї́хні ді́ти.', 'These are their children.'),
@@ -114,11 +114,12 @@ function fromCard(question: string, has: boolean, what: string) {
 }
 
 const pronouns = ['ме́не', 'те́бе'];
+/** One gap. A quiz keeps the whole line silent until the learner has chosen; a fill-in would play it first. */
 function pronoun(key: 'ask-brother' | 'have-brother' | 'ask-sister' | 'have-sister', who: string) {
   const asks = key.startsWith('ask');
   const answer = pronouns[asks ? 1 : 0];
   return {
-    mode: 'form-choice' as const, sentence: uk(key).replace(answer, '___'), options: pronouns, answer, sound: sound(key),
+    question: uk(key).replace(answer, '___'), options: pronouns.map(text => ({ text, correct: text === answer })), sounds: [sound(key)],
     optionWhy: asks
       ? [`This would ask whether you have a ${who} yourself.`, `You’re asking your friend, so it’s у те́бе.`]
       : [`You’re talking about yourself, so it’s у ме́не.`, `This would tell your friend about your friend’s own ${who}.`],
@@ -148,14 +149,14 @@ function howMany(count: 1 | 9) {
   };
 }
 
-function ending(key: 'ends-4759' | 'ends-4795', card: string) {
+function ending(key: 'ends-4759' | 'ends-7459', card: string) {
   const same = key === 'ends-4759';
   return {
     question: `Nina reads out the ending on the ${card} card. Is it the same as 4759?`,
     host: { kind: 'audio', url: sound(key).url, label: `The ${card} card` },
     options: [{ text: 'Yes, it’s the same', correct: same }, { text: 'No, it’s different', correct: !same }],
     optionWhy: same ? ['All four digits are in the same order, 4, 7, 5, 9.', 'Nina read 4, 7, 5, 9. That is the ending in the notebook.']
-      : ['Nina read 4, 7, 9, 5. The notebook has the 5 before the 9.', 'The last two digits have changed places. Nina read 4, 7, 9, 5.'],
+      : ['Nina read 7, 4, 5, 9. The notebook has the 4 before the 7.', 'The first two digits have changed places. Nina read 7, 4, 5, 9.'],
     sounds: [sound(key)],
   };
 }
@@ -181,9 +182,9 @@ export const exercises = [
     ],
   },
   {
-    kind: 'fill-in', name: 'Me or you?',
+    kind: 'quiz', name: 'Me or you?',
     instruction: 'You ask a friend, then you answer for yourself. A question mark shows that you’re asking. Complete each line.',
-    items: [pronoun('ask-brother', 'brother'), pronoun('have-brother', 'brother'), pronoun('ask-sister', 'sister'), pronoun('have-sister', 'sister')],
+    questions: [pronoun('ask-brother', 'brother'), pronoun('have-brother', 'brother'), pronoun('ask-sister', 'sister'), pronoun('have-sister', 'sister')],
   },
   {
     kind: 'quiz', name: 'Andrii or Marko?',
@@ -208,7 +209,7 @@ export const exercises = [
   {
     kind: 'quiz', name: 'Two last checks',
     instruction: 'The page has four empty places, and the number in Olena’s notebook ends in 4759. Compare each pile and each card with them.',
-    questions: [howMany(1), howMany(9), ending('ends-4795', 'first'), ending('ends-4759', 'second')],
+    questions: [howMany(1), howMany(9), ending('ends-7459', 'first'), ending('ends-4759', 'second')],
   },
   {
     kind: 'talk', name: 'Both sides of the table',

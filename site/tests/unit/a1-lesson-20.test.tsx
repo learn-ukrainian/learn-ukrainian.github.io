@@ -1,6 +1,5 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import FillIn from '@site/src/components/FillIn';
 import { QuizQuestion } from '@site/src/components/Quiz';
 import { exercises, lesson } from '@site/src/data/a1/lessons/lesson-20/lesson';
 
@@ -37,23 +36,11 @@ test('a key that contradicts the mark on the card beside the questions is caught
   expect(asked.sort()).toEqual(Object.keys(marks).sort());
 });
 
-test('swapping me and you in a question or a reply is marked wrong, and the whole line plays only after a choice', () => {
-  const task = exercises.find(exercise => exercise.kind === 'fill-in');
-  if (task?.kind !== 'fill-in') throw new Error('Missing gaps');
-  for (const item of task.items) {
-    const fits = item.sentence.endsWith('?') ? 'те́бе' : 'ме́не';
-    for (const choice of item.options) {
-      play.mockClear();
-      const { container, unmount } = render(<FillIn englishOnly items={[item]} />);
-      expect(play).not.toHaveBeenCalled();
-      fireEvent.click(screen.getByRole('button', { name: choice }));
-      const feedback = container.querySelector('[data-activity="fillin-feedback"]');
-      expect(feedback).toHaveAttribute('data-correct', String(choice === fits));
-      expect(feedback).toHaveTextContent(item.optionWhy[item.options.indexOf(choice)]);
-      expect(play.mock.calls.map(([clip]) => clip.url)).toEqual([item.sound.url]);
-      expect(item.sound.text).toBe(item.sentence.replace('___', fits));
-      unmount();
-    }
+test('swapping me and you in a question or a reply is marked wrong', () => {
+  for (const question of quiz('Me or you?')) {
+    const fits = question.question.endsWith('?') ? 'те́бе' : 'ме́не';
+    expect(right(question)).toEqual([fits]);
+    expect(question.sounds[0].text).toBe(question.question.replace('___', fits));
   }
 });
 
@@ -98,11 +85,13 @@ test('a play button cannot give the answer away before the learner has chosen', 
       expect(play).not.toHaveBeenCalled();
       const shown = container.textContent!;
       if ('host' in question) expect(shown).not.toContain(question.sounds[0].text);
+      else expect(container.querySelector('[data-say]')).toBeNull();
       const bank = within(container.querySelector<HTMLElement>('[data-activity="quiz-options"]')!);
       fireEvent.click(bank.getByRole('button', { name: option.text }));
       const feedback = container.querySelector('[data-activity="quiz-feedback"]');
       expect(feedback).toHaveAttribute('data-correct', String(option.correct));
       expect(feedback).toHaveTextContent(question.optionWhy[question.options.indexOf(option)]);
+      expect(play.mock.calls.map(([clip]) => clip.url)).toEqual([question.sounds[0].url]);
       unmount();
     }
   }
