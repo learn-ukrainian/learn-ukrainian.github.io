@@ -23,7 +23,6 @@ const own = {
   diakuiu: ohoiko('Дя́кую!', 'Thank you!'),
   'a-khto-tse': line('Zephyr', 'А хто це?', 'And who’s that?'),
   'yoho-andrii': line('Leda', 'Його́ зва́ти Андрі́й.', 'His name is Andrii.'),
-  'yii-olena': line('Zephyr', 'Її́ зва́ти Оле́на.', 'Her name is Olena.'),
   'mene-andrii': line('Puck', 'Мене́ зва́ти Андрі́й.', 'My name is Andrii.'),
   'yak-tebe-zvaty': zhenia('Як тебе́ зва́ти?', 'What’s your name?', 'Як_тебе_звати?'),
   ty: ohoiko('ти', 'you (one friend)'),
@@ -144,11 +143,13 @@ const lines = [
   field('Back to the first badge. What’s on its top line?', 'imia', 'Ніна is a first name, and two people here share it.', 'Look one line down for the surname.', fields.nameFirst(0)),
 ];
 const captions = ([
-  ['yii-olena', 'the woman’s name', 'Її́ goes with a woman.'],
   ['yoho-andrii-zephyr', 'the man’s name', 'Його́ goes with a man.'],
   ['tse-mii-znaiomyi', 'that Olena knows the man', 'Знайо́мий is a man you know.'],
   ['ya-radyi', 'how a man feels', 'He’s glad. A man says ра́дий about himself.'],
 ] as [Key, string, string][]);
+const photograph = matched(captions);
+// This line has no sound until a good recording is there; voices.tsv gives the reason.
+photograph.pairs.unshift({ left: 'Її́ зва́ти Оле́на.', right: 'the woman’s name', why: 'Її́ goes with a woman.' });
 const turns = ['a-prizvyshche', 'evening-yak-vas', 'moie-prizvyshche', 'evening-nina'] as const;
 const desk = {
   items: turns.map(key => recordings[key].uk),
@@ -168,7 +169,7 @@ const goodbye = [
     [recordings['dobryi-vechir'].uk, 'That’s a greeting. You’re on your way out.'], [recordings.buvai.uk, 'That’s for one friend, and you’ve only just met Andrii.'],
   ]),
 ];
-export const exercises = { known, who, moments, door, lines, captions, desk, typed, goodbye };
+export const exercises = { known, who, moments, door, lines, captions: photograph, desk, typed, goodbye };
 
 const listed = new Intl.ListFormat('en-GB');
 const reads = (voice: string) => listed.format(Object.values(recordings).filter(r => r.voice === voice).map(r => `[${r.uk.replace(/[.!?]$/, '')}](${encodeURI(r.source).replace('?', '%3F')})`));
@@ -297,7 +298,7 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'A photograph from last year’s course hangs behind the desk. It shows a woman, {zhinka}, and a man, {cholovik}. A new visitor asks who they are, and Nina already knows both names.' },
         { pictures: [couple] },
-        { table: [['{yii-olena}', recordings['yii-olena'].en], ['{yoho-andrii-zephyr}', recordings['yoho-andrii-zephyr'].en]] },
+        { table: [['**Її́ зва́ти Оле́на.**', 'Her name is Olena.'], ['{yoho-andrii-zephyr}', recordings['yoho-andrii-zephyr'].en]] },
         { p: 'Is Andrii a friend of Olena’s? She could give one of two answers.' },
         { table: [
           ['{tse-mii-druh}', recordings['tse-mii-druh'].en],
@@ -305,7 +306,7 @@ export const lesson: Lesson = {
         ] },
         { p: 'Olena chooses the second, because she only knows Andrii from the course. Then he points to her in the picture. {tse-moia-znaioma} (“This is a woman I know.”). Two words change when he talks about a woman. **Мій** becomes **моя́**, and **знайо́мий** becomes **знайо́ма**.' },
         { p: 'There was no time to chat at the desk, so Olena now introduces Nina to Andrii. {duzhe-pryiemno-zephyr} (“Nice to meet you!”) says Nina. {ya-radyi} (“I’m very glad!”) answers Andrii. **Ра́дий** means “glad” when a man says it about himself.' },
-        { exercise: { kind: 'match', name: 'People in the photograph', instruction: 'Tap each line to hear it, then tap what it tells you.', ...matched(captions) } },
+        { exercise: { kind: 'match', name: 'People in the photograph', instruction: 'Tap a line, then tap what it tells you.', ...photograph } },
       ],
     },
     {

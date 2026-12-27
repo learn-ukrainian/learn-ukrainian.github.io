@@ -117,3 +117,11 @@ test('in a conversation nobody changes the voice and two people never share one'
   }
   expect(conversations).toBeGreaterThan(0);
 });
+
+test('a matching exercise cannot promise a sound for a line that stands in print', () => {
+  const matches = tasks.flatMap(task => task.kind === 'match' ? [task] : []);
+  expect(matches).toHaveLength(2);
+  const silent = matches.map(task => task.pairs.filter(pair => !task.sounds[pair.left]).map(pair => pair.left));
+  expect(silent).toEqual([[], ['Її́ зва́ти Оле́на.']]);
+  for (const [i, task] of matches.entries()) if (silent[i].length) expect(task.instruction).not.toMatch(/hear|listen/i);
+});

@@ -26,6 +26,7 @@ The approved plan stays as it is. These are the decisions made while writing the
 ## Sound
 
 One word stays without a recording, столи́ця. The reason is in `voices.tsv`. A better recording by a person would be welcome, and the lesson works without it.
+One line stands in print until a new take is there, Її́ зва́ти Оле́на. The computer voice puts the stress of Оле́на on the first syllable. The line is in the table under the photograph and in exercise 6. The instruction of that exercise no longer promises a sound for each line, so it is true with the recording and without it.
 Whole lines that no person has recorded are read by three voices of Google Gemini. Leda is Olena, Mariia and the storyteller, Zephyr is Nina and a second woman, and Puck is Andrii and the other men. No recording is joined from two.
 
 ## Decisions after the readings
