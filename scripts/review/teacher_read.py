@@ -365,6 +365,11 @@ NEGATED_OPEN_CAVEAT_RE = re.compile(
 )
 REVIEW_VERDICT_HEAD_RE = re.compile(r"^\s*head\s*:\s*([0-9a-f]{7,40})\b", re.IGNORECASE | re.MULTILINE)
 REVIEW_VERDICT_LINE_RE = re.compile(r"^\s*VERDICT\s*:\s*([A-Z_]+)\b", re.MULTILINE)
+# "MUST 3 and 4 (repaired): …". Another number right after the bracket may be a point that is still open.
+SETTLED_MUST_RE = re.compile(
+    r"^\s*MUST\s+\d+(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+)\d+)*\s*\((?:repaired|declined)\)"
+    r"(?![\s,;]*(?:and\s+)?(?:MUST\s+)?\d)"
+)
 
 
 @dataclass(frozen=True)
@@ -1822,6 +1827,11 @@ def check_linked_tickets(pr: dict[str, Any], *, closing_only: bool = False, root
     return faults
 
 
+def _approves(body: str, prose: str) -> bool:
+    """Every verdict line says APPROVED. A quoted verdict is missing from the raw lines, one in a code block from the prose."""
+    return all(set(re.findall(r"(?m)^\s*VERDICT\s*:\s*(.*?)\s*$", text)) == {"APPROVED"} for text in (body, prose))
+
+
 def _open_items(data: dict[str, Any], label: str, kind: str) -> list[str]:
     from lu_machinery.ci.pr_issue_link import markdown_prose
 
@@ -1829,13 +1839,18 @@ def _open_items(data: dict[str, Any], label: str, kind: str) -> list[str]:
     if not isinstance(comments, list):
         return [f"{label}: missing comment list"]
     faults = []
-    for item in [{"body": data.get("body") or ""}, *comments]:
+    for number, item in enumerate([{"body": data.get("body") or ""}, *comments]):
         if not isinstance(item, dict) or not isinstance(item.get("body"), str):
             faults.append(f"{label}: unreadable comment")
             continue
         for box in UNCHECKED_BOX_RE.finditer(item["body"]):
             faults.append(f"{label}: open {kind} condition: [ ] {_clean_space(box[1])}")
-        for line in markdown_prose(item["body"]).splitlines():
+        prose = markdown_prose(item["body"])
+        # An approval lists the points that it found settled. The description, item 0, is the author's own.
+        approval = number > 0 and _approves(item["body"], prose)
+        for line in prose.splitlines():
+            if approval and SETTLED_MUST_RE.match(line):
+                continue
             match = re.match(r"^\s*(?:\[\s*\]\s*|\|\s*)?MUST\b\s*:?\s*(.*)$", line)
             if match and not re.fullmatch(
                 r"(?:none|0|resolved|closed|all resolved)(?:\s*\((?:0 findings?|all resolved)\))?[.!]?",

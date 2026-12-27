@@ -1,7 +1,9 @@
-"""A2 teacher readings must bind to the plan the reader saw."""
+"""Teacher readings must bind to what the reader saw, and settled points must read as settled."""
 
 import json
 from pathlib import Path
+
+import pytest
 
 from scripts.review import teacher_read as tr
 
@@ -28,3 +30,44 @@ def test_a2_check_accepts_explicit_plan_until_yaml_changes(tmp_path: Path) -> No
 
     plan.write_text("module: 9\n", encoding="utf-8")
     assert any("plan_sha256" in fault for fault in tr._check_answers(page, record, tmp_path, None))
+
+
+SETTLED = "MUST 1 (repaired): the caption now sits below the text."
+
+
+def _open_musts(body: str) -> list[str]:
+    return tr.check_open_conditions(issue_data={"body": "", "comments": [{"body": body}]})
+
+
+@pytest.mark.parametrize("line", [
+    SETTLED,
+    "MUST 2 (declined): the prefix is not on the page.",
+    "MUST 3 and 4 (repaired): 3 prints are named by subject.",
+    "MUST 5, 6, and 7 (repaired): Exercise 7 hides the vowel.",
+])
+def test_settled_must_in_an_approval_is_not_open(line: str) -> None:
+    """Defect class: an approval that lists the settled points blocks the page it approves."""
+    assert _open_musts(f"VERDICT: APPROVED\n\nAll replies are present.\n{line}\n") == []
+
+
+@pytest.mark.parametrize("body", [
+    pytest.param(f"VERDICT: CHANGES_REQUESTED\n\n{SETTLED}", id="changes-requested"),
+    pytest.param(f"VERDICT: APPROVED\nVERDICT: CHANGES_REQUESTED\n\n{SETTLED}", id="two-verdicts"),
+    pytest.param(f"VERDICT: APPROVED after one repair\n\n{SETTLED}", id="condition"),
+    pytest.param(SETTLED, id="no-verdict"),
+    pytest.param(f"> VERDICT: APPROVED\n\n{SETTLED}", id="quoted-verdict"),
+    pytest.param(f"```\nVERDICT: APPROVED\n```\n\n{SETTLED}", id="verdict-in-code"),
+    *(pytest.param(f"VERDICT: APPROVED\n\n{line}", id=line) for line in (
+        "MUST 1 (open): the caption", "MUST 1: the caption", "MUST (repaired): the caption",
+        "MUST 1 is not (repaired)", "MUST 1 (repaired), 2 (open): the caption",
+        "MUST 1 (repaired) and MUST 2 (open)", "MUST 1 (not repaired): the caption",
+    )),
+])
+def test_must_without_a_settled_mark_in_an_approval_stays_open(body: str) -> None:
+    """Defect class: an open point passes because its line or its comment looks almost like a settled one."""
+    assert any("open MUST" in fault for fault in _open_musts(body))
+
+
+def test_author_cannot_settle_a_must_in_the_description() -> None:
+    """Defect class: the author's own description counts as the approval of a reviewer."""
+    assert tr.check_open_conditions(issue_data={"body": f"VERDICT: APPROVED\n\n{SETTLED}", "comments": []})
