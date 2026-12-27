@@ -4194,6 +4194,54 @@ def test_joined_quote_requires_every_excerpt_and_a_real_repair(tmp_path: Path, j
         record("First. Middle. Last.", joiner.join(["First", "Invented", "Last"]))
 
 
+@pytest.mark.parametrize(("rendered", "quote", "absent"), [
+    (
+        "Fill in: в___ли́кий\nFill in: вели́к___й",
+        "в___ли́кий / вели́к___й",
+        ["в___ли́кий / вели́к___і", "в___лики́й / вели́к___й", "вли́кий / вели́к___й"],
+    ),
+    (
+        "- Q: ___ це? You want to know who the woman is.\n  - хто [correct]\n"
+        "- Q: Another question?\n  - another [correct]",
+        "___ це? You want to know who the woman is. — хто [correct]",
+        ["___ це? You want to know who the woman is. — another [correct]",
+         "це? You want to know who the woman is. — хто [correct]"],
+    ),
+], ids=["gaps", "quiz-option"])
+def test_exercise_repair_requires_exact_gaps_and_an_option_from_the_same_question(
+    tmp_path: Path, rendered: str, quote: str, absent: list[str],
+) -> None:
+    page = "bio/test-person"
+    _write_bio(tmp_path, text="Exercise.")
+    before = tr.extract_page_content(page, root=tmp_path)
+    snapshot = tr._save_read_text(tmp_path, before, rendered)
+    _write_bio(tmp_path, text="Corrected exercise.")
+    dist = tmp_path / "site/dist"
+    (dist / page).mkdir(parents=True)
+    (dist / page / "index.html").write_text("<main>Exercise</main>")
+    markdown = dist / f"{page}.md"
+    point = {"place": "Exercise", "issue": "wrong answer"}
+
+    def record(excerpt: str) -> list[str]:
+        first = _answer(tmp_path, page, [{**point, "quote": excerpt}], fingerprint=before.fingerprint)
+        _, faults = tr.record_reading(
+            page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+            must=[{**point, "status": "repaired", "proof": "Corrected the exercise in entry.json:5."}],
+            before_fingerprint=before.fingerprint, before_text=[snapshot], root=tmp_path,
+            response=first + "\n" + _answer(tmp_path, page),
+            step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
+        )
+        return faults
+
+    markdown.write_text(rendered)
+    assert record(quote)
+    markdown.write_text("Corrected exercise.")
+    assert not record(quote)
+    for wrong in absent:
+        with pytest.raises(ValueError, match="before-text"):
+            record(wrong)
+
+
 def test_literal_separator_is_part_of_the_original_phrase(tmp_path: Path) -> None:
     """Splitting a literal phrase would miss a repair that changes just the separator."""
     page = "bio/test-person"
