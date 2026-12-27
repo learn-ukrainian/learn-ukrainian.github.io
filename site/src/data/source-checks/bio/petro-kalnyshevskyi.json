@@ -1301,6 +1301,28 @@
       "text": "4058f7b0",
       "ids": "b889e180 f23248d4 bd53f037 c4e84335 9a7c6d76 d6054c66",
       "faults": []
+    },
+    {
+      "page": "bio/petro-kalnyshevskyi",
+      "date": "2026-12-27",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 6,
+      "of": 1088,
+      "text": "b1708ff7",
+      "ids": "94b2f2fc c37acd9d 77e7121a 26b208a0 4c2fc6fc 4180863f",
+      "faults": [
+        {
+          "words": "9c1d4dd6",
+          "kind": "stronger",
+          "said": "Що саме тут кошовий просидів останні дев’ять років, пише Сегеда; Грибовський ⟨https://localhistory.org.ua/texts/statti/bili-nochi-ta-chorni-dni-ostannogo-kos…",
+          "why": "Перша частина відповідає Сегеді (с. 72–73), але Грибовський у цій статті не називає одне інше місце від свого імені: він наводить два різні місця з посиланням на інших істориків — Дмитра Яворницького (камера Прядиленної вежі) і Георгія Фруменкова (за його висновком, наступні 9 років — у комфортнішій камері біля кухні).",
+          "settled": "corrected"
+        }
+      ]
     }
   ],
   "sentences": {
@@ -1316,7 +1338,7 @@
     "chapters 5": "c44ee264 c36b843c 1e051abe 56a542e5 4b3a919a f8432400 2d63af93 1bfa04be f6e35cf5 4add7e8c 96d8179b 5bdc7fb5 8a2e7c28 0b44b501 0d5c1c06 8d5233ad ca1e205c 6c598d4a d81a3639 788ab55e 5658edea 2aa56372 5aadb1e1 752e95a5 f1fbcae5 c4f63547 565f930f 9ca30454 18bfed3c 25edf7e9 db6db9ea 8441c34f 76dc22b8 fec2e4b3 0d2d1996 0b1d00b9 452c54ca 126f1f98 f1851b75 ca0296a7 1adef6f9 e5f63d10 947b4cee 2ca0d40d 48eb6fb8 b1df3716 7f5fcc90 a68e1c8a b7e07263 d3f6ae2e 67dd7d4d ea8b9634 bf2c1b40 44dc0463 8d2e7fe1 53b162a5 92a10b6f dcd3e2ce 280581d3 8caa1a1c 7b30666c",
     "chapters 6": "c7e4ddc5 5804bcc4 2caecb5e 4d3223de 517e204d 283d0b2c a25fc231 fc815a5d d7c6ade1 ba9af85d b6ac9348 011d02f6 9d9e8ef1 8a9075ad 571087c1 80b58210 604465cf 96b5108c 5d0e8e12 f204c26e 59d803ec db159086 34bc9eee 4270f890 72d38a8c 8534fb92 a9cf5ce4 d62276ab 12ec4beb bc97d645 2696c447 2b19eb4a 86cd5313 4dd5705e 07758435 7fee19da b78722fd 77ebb6a8 d2d370c7 7652cb25 af0fc18d a0114667 feadc6f0 ff0d2221 3109cddb 573a66a4 8ebc1e5d 965feda7 85b633b5 ef17c867 aa0ff53d 706fae54 af899d77 4ee11fb4 d5fda8b3 c9141926 0301b007 f4fe6515 0f72a89f fad7dfc7 3e400ff5 c017386d a54475f1 e381def4 849309e4 1bd87ccf 47995388 48cfd24e a797bacd 75fde2b9 55a150fe d5cba9b2 347a5c05 5912350d 4d809e4e 878ad9e9",
     "chapters 7": "1b257e9b 78be4ba2 9d9d9adf b26b08e9 b5824d55 a94423dd 4062ab4f 63bb5aba 0444acba 2f8200a7 f72eb0b7 6c498be7 43c58222 947a6eed a5fcba16 64c59273 b68b60ee f75d8243 34f269cd 21758a7c 4d1056a6 f4d3407e 0e20de17 9cb3fd91 49a328e9 1ef1abc4 61562015 7f96ccb2 d4af7d4a bf8bf93d ae951fd7 7b94e4a9 70a7508e 04de62f0 df194542 903a2af5 dadb15dc ccec910d 0e2f60ed 179d001d",
-    "chapters 8": "e6296652 09504ddd cf9f1983 aa83bd93 f44358d8 2c0671de bee6641b 884b5161 14bd7bf7 6b50328f 6a638dc7 f9716c60 e416c155 5df58150 b2fc6dd8 977c3ea6 7ee0e4dd 8cba2447 99f763d2 e2c9b183 7f1e03d7 970e0af8 2ad1c73c 75ebb0ad afbe968f 1c22754c 9683b5f0 02f9675d 5600fbdc 2d3f8c20 1e80d168 14c35c04 a94a4bba 6911b033 a6df7ad5 d89cd48d 06f76b9c e315dcc5",
+    "chapters 8": "e6296652 94b2f2fc 09504ddd cf9f1983 aa83bd93 f44358d8 2c0671de bee6641b 884b5161 14bd7bf7 6b50328f 6a638dc7 f9716c60 e416c155 5df58150 b2fc6dd8 977c3ea6 7ee0e4dd 8cba2447 99f763d2 e2c9b183 7f1e03d7 970e0af8 2ad1c73c 75ebb0ad afbe968f 1c22754c 9683b5f0 02f9675d c37acd9d 77e7121a 5600fbdc 2d3f8c20 26b208a0 4c2fc6fc 1e80d168 14c35c04 a94a4bba 6911b033 a6df7ad5 d89cd48d 06f76b9c e315dcc5",
     "chapters 9": "13e30861 8366cf86 50b7183a 636362a1 c8371251 f6b52d08 2f6a0a89 15057ba9 9e0a9a25 750fd1a7 6f88be14 7f0dd055 dda916c8 ea4e0d2a bc415819 30c0a783 86dde9cf 3618e4a5 b96a57a8 06be6033 73cd2303 8be78465 d65a2795 b906df1b 409ed81d 8211d902 2e792bb2 54fef975 3134cb05 66189d7c c9aa0c8f bc7f93c8 747d55f6 758f5591 60a0d387 970f9fc4 fe481117 563ddd34 d17f68fa fa616792 41e2ec9f 44b493e2 71440f67 39fe18af 49743662 cd6290b4 a3299264 b02d6501 529eea9b 6219f5a9 d91f424d 4f8ec582 85103152 f99e2571",
     "chapters 10": "0aeff75f 229541cc 1f9f590e 05ddaf02 f1b7dab2 1de36749 def37c4c 5d47285a f0355579 0e689005 323357af c632fe76 0d5eff0a fa8cc00c 4f275b07 514e5be7 068c3774 1e450cbe 68db544e aec5d1d6 efcffa30 8740b5fa a8752e46 cc5161c3 c30ed164 2217be22 e9c0b708 d7619d0e 3b8486ea a46aa7b4 1170c57c da87de42 8cf9ca25 d2d273d3 f84cfc07 d5459ab0 6c436be7 8cc352d8",
     "maps": "3efaccd2 52e3abd6 7e4c0b32",
