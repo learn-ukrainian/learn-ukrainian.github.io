@@ -40,7 +40,7 @@
 Writer: claude-opus-5-6
 Editor: gpt-6.2-sol
 
-- **Teacher.** Seven points that could mislead a learner, all repaired. The record of the reading names each with its repair.
+- **Teacher.** Eight points that could mislead a learner, all repaired. The record of the reading names each with its repair.
 - **English edit.** Twenty-five proposals. The thirteen that were needed and the twelve others are all in the text,
   many of them in other or shorter words.
 - **Dictionaries.** No wrong form and no wrong stress. “Бува́й!” now has its capital letter.
