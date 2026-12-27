@@ -4301,12 +4301,7 @@ def _is_existing_public_a2_correction(
     return _mdx_frontmatter_is_published(base_mdx), None
 
 
-def _unchanged_story(content: PageContent, baseline: str, root: Path, base_ref: str) -> bool:
-    """The original waiting list excluded announcements and picture bytes. Compare those with Git."""
-    src = story_source_path(content.page, root).relative_to(root)
-    previous, error = _git_json_at_ref(root, base_ref, src.as_posix())
-    if error or previous is None:
-        return False
+def _matches_story_baseline(content: PageContent, baseline: str, previous: dict[str, Any]) -> bool:
     lines: list[str] = []
     _walk_story_json(previous, "", lines)
     if tuple(lines) != content.lines:
@@ -4317,6 +4312,15 @@ def _unchanged_story(content: PageContent, baseline: str, root: Path, base_ref: 
         _walk_story_json(previous, "", lines)
         if baseline != _fingerprint_payload(content.page, lines):
             return False
+    return True
+
+
+def _unchanged_story(content: PageContent, baseline: str, root: Path, base_ref: str) -> bool:
+    """The original waiting list excluded announcements and picture bytes. Compare those with Git."""
+    src = story_source_path(content.page, root).relative_to(root)
+    previous, error = _git_json_at_ref(root, base_ref, src.as_posix())
+    if error or previous is None or not _matches_story_baseline(content, baseline, previous):
+        return False
     paths = [str(src.parent / item.rsplit(":", 1)[0]) for item in content.pictures]
     return not paths or subprocess.run(
         ["git", "--literal-pathspecs", "diff", "--quiet", base_ref, "--", *paths],
@@ -4671,6 +4675,16 @@ def check_all(
                 )
 
         rec = records.get(page)
+        if uses_story_json and base_ref and not goes_public and rec is None and page not in waiting and page_content:
+            from scripts.review.page_versions import restored_story_baseline
+
+            baseline = restored_story_baseline(root, page, base_ref)
+            if baseline:
+                story = json.loads(story_source_path(page, root).read_bytes())
+                if story.get("published") is True and (
+                    baseline == current_fp or _matches_story_baseline(page_content, baseline, story)
+                ):
+                    continue
         wf_data: dict[str, Any] | None = None
         page_kind = page.split("/", 1)[0]
         if page not in waiting:
