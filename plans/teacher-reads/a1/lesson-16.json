@@ -1,0 +1,110 @@
+{
+  "page": "a1/lesson-16",
+  "fingerprint": "sha256-v2-b64:E4pPGLta0YJl7uI3yy4x1uG5bTo12IsBrJ7nwVwiCIs",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "ffe44a444abad32e925e3ed36e6fdd6a265077fe32160c32995b760ed0afc0e4",
+  "model": "gemini-4-neon",
+  "date": "2026-12-27",
+  "recordings_checked": false,
+  "could_count": 14,
+  "about_plan": [
+    "The plan's Situation says the student opens the wrong exercise while the teacher is already reading, but its proposed main-text begins with 'Слухайте, будь ласка.' and resolves only whether to listen or read without ever referencing an exercise number."
+  ],
+  "must": [
+    {
+      "place": "1. Back at the university / Exercise 1",
+      "issue": "Direct factual contradiction with the picture and feedback: the text says the pencil needs sharpening, but Picture A right below shows a sharpened pencil and Exercise 1 feedback for оліве́ць = A says 'The sharpened pencil has an eraser at the other end.' A beginner using the visual clues in this paragraph to match Picture A is given the opposite description.",
+      "status": "repaired",
+      "proof": "The pencil has an eraser in the description, picture and feedback.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "3. A moment to ask — Who will say it again?",
+      "issue": "Misleading grammatical explanation: the previous sentence establishes Мо́жна повтори́ти? as мо́жна (first word) + повтори́ти (the action word after мо́жна), so saying 'the first word changes to Повторі́ть' wrongly implies that мо́жна changes into Повторі́ть (or is replaced by it to give *Повторі́ть повтори́ти). In fact, мо́жна is dropped and the second word, повтори́ти, changes to the request form Повторі́ть (with будь ла́ска).",
+      "status": "repaired",
+      "proof": "The explanation now drops the word for permission and changes the verb for repeating.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "3. A moment to ask — Who will say it again? (phone view)",
+      "issue": "Layout clipping obscures the speaker label in a section specifically contrasting who speaks: on the phone view, the audio button overlaps the right side of 'Classmate', cutting it off to 'Classma'.",
+      "status": "repaired",
+      "proof": "The short speaker label “You” clears the button in the 390-pixel browser check.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "5. Under the green card — Exercise 5 cue pictures",
+      "issue": "Exercise 5 tells the learner to fill the four gaps in order (1. exercise, 2. slower reading, 3. under the card, 4. pencil), and the page text lists the cues in that order, but on the rendered phone page 'Under the card' (cue 3) sits second beside 'Exercise 1 in Mariia’s textbook' while 'Reading slowly, with a pause' (cue 2) drops third below it. A beginner following the four pictures left-to-right, top-to-bottom gets cues 2 and 3 swapped against the 'In order' instruction.",
+      "status": "repaired",
+      "proof": "The four numbered cues form two rows in reading order at 390 and 1280 pixels.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "5. Under the green card — When you know the thing but need the word & Exercise 5 cue pictures",
+      "issue": "Both appearances of the pencil picture reuse the Exercise 1 matching card with a bold 'A' printed underneath the pencil and no English caption (unlike the pen picture, which has no letter and carries a caption). This omits the English description required by the plan ('Pair each cue with an English description') and can mislead an A1 beginner into thinking 'A' is a Ukrainian letter or an unexplained label for оліве́ць.",
+      "status": "repaired",
+      "proof": "The pencil now has an English caption and no matching letter outside the first exercise.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "4. Whose turn is it to read? — second dialogue and Exercise 4",
+      "issue": "Staging Я чита́ю. ('I’m reading.') as Nina’s direct spoken reply to Чита́йте, будь ла́ска! ('Please read!') and telling the learner to 'take Nina’s part' teaches an unnatural spoken reply. Unlike Я слу́хаю. after Слу́хайте, будь ла́ска., a Ukrainian speaker asked Чита́йте, будь ла́ска! says Добре or simply begins reading; answering Я чита́ю. sounds like 'I am already reading!', leading a beginner to misuse it as 'Okay, I’ll read'.",
+      "status": "repaired",
+      "proof": "Nina begins to read, then describes her action to a newcomer. The exercise asks the learner to act on a request.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    }
+  ],
+  "sound_sha256": "sha256-b64:wtegMaK-sCp1474BhSIK0D9G2tU-oUqkEl9TN7DqItU",
+  "sound_check_run": {
+    "run_id": "9eaad64ad3ff4d51bc4c190860425ae0",
+    "runner": "cto-snd16a"
+  },
+  "response": "{\"fingerprint\": \"sha256-v2-b64:iSsS1DtpeqRsN4gyy6ujRMUCAepibmMTGh0cn7Yk-Jw\", \"plan_sha256\": \"ffe44a444abad32e925e3ed36e6fdd6a265077fe32160c32995b760ed0afc0e4\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"1. Back at the university / Exercise 1\", \"issue\": \"Direct factual contradiction with the picture and feedback: the text says the pencil needs sharpening, but Picture A right below shows a sharpened pencil and Exercise 1 feedback for оліве́ць = A says 'The sharpened pencil has an eraser at the other end.' A beginner using the visual clues in this paragraph to match Picture A is given the opposite description.\", \"quote\": \"The pencil, оліве́ць, needs sharpening.\"}, {\"place\": \"3. A moment to ask — Who will say it again?\", \"issue\": \"Misleading grammatical explanation: the previous sentence establishes Мо́жна повтори́ти? as мо́жна (first word) + повтори́ти (the action word after мо́жна), so saying 'the first word changes to Повторі́ть' wrongly implies that мо́жна changes into Повторі́ть (or is replaced by it to give *Повторі́ть повтори́ти). In fact, мо́жна is dropped and the second word, повтори́ти, changes to the request form Повторі́ть (with будь ла́ска).\", \"quote\": \"When you want the other person to repeat something, the first word changes to Повторі́ть.\"}, {\"place\": \"3. A moment to ask — Who will say it again? (phone view)\", \"issue\": \"Layout clipping obscures the speaker label in a section specifically contrasting who speaks: on the phone view, the audio button overlaps the right side of 'Classmate', cutting it off to 'Classma'.\", \"quote\": \"Classmate | Повторі́ть, будь ла́ска!\"}], \"could\": [{\"place\": \"1. Back at the university (phone view)\", \"issue\": \"In the six-picture grid before Exercise 1, Picture B spans the full width (twice as large as the others), disrupts alphabetical order (A, C, B, D, E, F), and leaves F orphaned on the final row.\", \"quote\": \"Six things are still on the table.\"}, {\"place\": \"1. Back at the university\", \"issue\": \"Having the teacher answer a request for a notebook or dictionary with 'Чи це зо́шит?' ('Is this a notebook?') is slightly unnatural unless framed as a quick quiz, and the student's confirming reply is omitted.\", \"quote\": \"Зо́шит або́ словни́к, будь ла́ска. / Чи це зо́шит?\"}, {\"place\": \"2. Nina raises her hand\", \"issue\": \"The preceding subsection says the student opened exercise 3 instead of exercise 1 and the lead-in says the teacher has already started reading, yet the dialogue begins with 'Слу́хайте, будь ла́ска.' and never mentions exercise numbers before concluding that the student turns to exercise 1.\", \"quote\": \"Mariia has already started reading. Where does Nina stop her?\"}, {\"place\": \"3. A moment to ask\", \"issue\": \"Picking up a pen by mistake is a slip rather than an 'interruption', and Проба́чте мені́! is a slightly weightier apology than most speakers would use for accidentally grabbing a pen (though acceptable as a ready phrase).\", \"quote\": \"A different interruption calls for an apology. Nina has picked up Mariia’s pen by mistake. As she hands it back she can say Проба́чте мені́!\"}, {\"place\": \"3. A moment to ask — Exercise 3. Your turn or theirs?\", \"issue\": \"Feedback describes Мо́жна запита́ти? as 'asking for a turn to speak', which is broader than its actual meaning ('May I ask a question?'); naming 'ask a question' directly avoids over-generalisation.\", \"quote\": \"You’re asking for a turn to speak.\"}], \"about_plan\": [{\"place\": \"Situation vs. Conversation\", \"issue\": \"The plan's Situation says the student opens the wrong exercise while the teacher is already reading, but its proposed main-text begins with 'Слухайте, будь ласка.' and resolves only whether to listen or read without ever referencing an exercise number.\"}]}\n{\"fingerprint\": \"sha256-v2-b64:iSsS1DtpeqRsN4gyy6ujRMUCAepibmMTGh0cn7Yk-Jw\", \"plan_sha256\": \"ffe44a444abad32e925e3ed36e6fdd6a265077fe32160c32995b760ed0afc0e4\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"5. Under the green card — Exercise 5 cue pictures\", \"issue\": \"Exercise 5 tells the learner to fill the four gaps in order (1. exercise, 2. slower reading, 3. under the card, 4. pencil), and the page text lists the cues in that order, but on the rendered phone page 'Under the card' (cue 3) sits second beside 'Exercise 1 in Mariia’s textbook' while 'Reading slowly, with a pause' (cue 2) drops third below it. A beginner following the four pictures left-to-right, top-to-bottom gets cues 2 and 3 swapped against the 'In order' instruction.\", \"quote\": \"Fill each gap. In order, ask permission to ask about the exercise, ask for a slower reading, ask what’s under the card and ask how to say the word for the pencil.\"}, {\"place\": \"5. Under the green card — When you know the thing but need the word & Exercise 5 cue pictures\", \"issue\": \"Both appearances of the pencil picture reuse the Exercise 1 matching card with a bold 'A' printed underneath the pencil and no English caption (unlike the pen picture, which has no letter and carries a caption). This omits the English description required by the plan ('Pair each cue with an English description') and can mislead an A1 beginner into thinking 'A' is a Ukrainian letter or an unexplained label for оліве́ць.\", \"quote\": \"This time the pencil is in plain sight.\"}, {\"place\": \"4. Whose turn is it to read? — second dialogue and Exercise 4\", \"issue\": \"Staging Я чита́ю. ('I’m reading.') as Nina’s direct spoken reply to Чита́йте, будь ла́ска! ('Please read!') and telling the learner to 'take Nina’s part' teaches an unnatural spoken reply. Unlike Я слу́хаю. after Слу́хайте, будь ла́ска., a Ukrainian speaker asked Чита́йте, будь ла́ска! says Добре or simply begins reading; answering Я чита́ю. sounds like 'I am already reading!', leading a beginner to misuse it as 'Okay, I’ll read'.\", \"quote\": \"Then take Nina’s part with the English covered.\"}], \"could\": [{\"place\": \"4. Whose turn is it to read? — A little more time\", \"issue\": \"Having an A1 beginner read the two-word line 'Це ручка.' so fast that Mariia loses her place inverts the realistic classroom need (usually the learner asks the speaker to read slowly). Visually, 'Reading slowly, with a pause' also renders about twice as wide as 'Reading a line aloud' above it, weakening their before/after pairing.\", \"quote\": \"Nina reads so fast that Mariia loses her place. Mariia makes a request of her own.\"}, {\"place\": \"5. Under the green card\", \"issue\": \"The text says Mariia lifts the card just far enough to show a metal clip, but the 'With the card lifted' picture shows the entire pen uncovered with no green card visible.\", \"quote\": \"Mariia lifts the card just far enough for Nina to see a metal clip.\"}, {\"place\": \"5. Under the green card — When you know the thing but need the word\", \"issue\": \"'All three of these lines' reaches back to Скажі́ть, будь ла́ска, що це? from the previous dialogue while skipping Мо́жна запита́ти? from the dialogue immediately above; also Mariia’s reply 'оліве́ць' is lowercase with no closing punctuation unlike the other dialogue lines.\", \"quote\": \"All three of these lines work as they stand.\"}, {\"place\": \"5. Under the green card — handwriting note\", \"issue\": \"Noting only that the pen stays on the paper between the letters of the two-letter first word (Як) misses a helpful reminder about the italic/handwritten shapes of т and и in Як це сказати українською?.\", \"quote\": \"In joined handwriting, the pen stays on the paper between the letters of the first word.\"}], \"about_plan\": []}\n{\"fingerprint\": \"sha256-v2-b64:iSsS1DtpeqRsN4gyy6ujRMUCAepibmMTGh0cn7Yk-Jw\", \"plan_sha256\": \"ffe44a444abad32e925e3ed36e6fdd6a265077fe32160c32995b760ed0afc0e4\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"6. Words from the classroom > A request or a statement?\", \"issue\": \"The remark about similar line length sits right above a three-word request ('Слу́хайте, будь ла́ска.') and a two-word statement ('Я слу́хаю.'), which is less than half as long; comparing bare 'Слу́хайте!' or focusing on the verb ending would fit the example better.\", \"quote\": \"The two lines can be almost the same length.\"}, {\"place\": \"6. Words from the classroom > The words behind the lines\", \"issue\": \"Unlike 'сказа́ти', 'каза́ти', and 'проба́чити', the entry for 'ви́бачити' does not link back to 'Ви́бачте!', the only form the learner met on the page.\", \"quote\": \"ви́бачити to excuse\"}, {\"place\": \"6. Words from the classroom > Exercise 6\", \"issue\": \"All four request tiles contain 'будь ла́ска' and all four statement tiles begin with 'Я', so a learner can sort every item without reading the verb endings; including a bare command from section 4 would test the contrast more directly.\", \"quote\": \"Put each line with the requests or with the statements about the speaker.\"}, {\"place\": \"7. Back to the missed instruction > Exercise 8 and pictures below\", \"issue\": \"On the phone view, Q2's pencil still shows the leftover label 'A' from Exercise 1, the 'Reading a line aloud' picture is half-width above a full-width ear and keeps an extra gap in 'Це ручка.', and the sentence below slightly conflates the two pictured actions with the two speaker roles clarified next.\", \"quote\": \"The finger and the ear give you two roles to play.\"}]}\n{\"fingerprint\": \"sha256-v2-b64:E4pPGLta0YJl7uI3yy4x1uG5bTo12IsBrJ7nwVwiCIs\", \"plan_sha256\": \"ffe44a444abad32e925e3ed36e6fdd6a265077fe32160c32995b760ed0afc0e4\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"3. A moment to ask — Who will say it again?\", \"issue\": \"The dialogue speaker for Повторі́ть, будь ла́ска! is now 'You', while the explanation two lines below still names Nina ('Nina leaves out мо́жна. She uses Повторі́ть...'); switching to 'you' would match the speaker label directly above.\", \"quote\": \"To ask the other person to say it again, Nina leaves out мо́жна. She uses Повторі́ть in place of повтори́ти and adds будь ла́ска.\"}], \"about_plan\": []}",
+  "response_sha256": "9c11bf88b0038980e4e9aaae00f04179029fb13e00880318cbe6f602518ec17b",
+  "verdicts": {
+    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14834#issuecomment-8117362524",
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14834#issuecomment-8118177714"
+  },
+  "must_count": 6,
+  "before_fingerprint": "sha256-v2-b64:iSsS1DtpeqRsN4gyy6ujRMUCAepibmMTGh0cn7Yk-Jw",
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "reviewer": "gemini-4-neon",
+  "recorded_at": "2026-12-27T08:42:38Z",
+  "step_timestamps": {
+    "sources": "2026-12-24T23:38:03Z",
+    "plan": "2026-12-27T00:40:19Z",
+    "write": "2026-12-27T07:55:26Z",
+    "edit": "2026-12-27T08:40:44Z",
+    "auto_checks": "2026-12-27T10:36:40Z",
+    "teacher_repairs": "2026-12-27T08:53:00Z",
+    "teacher_reread": "2026-12-27T09:15:51Z",
+    "ukrainian_check": "2026-12-27T09:51:53Z",
+    "final_read": "2026-12-27T10:33:49Z",
+    "publish": "2026-12-27T10:37:01Z"
+  }
+}

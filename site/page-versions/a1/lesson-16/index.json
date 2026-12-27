@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-16",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "We added a lesson on asking for help in class.",
+    "sha256": "c909a04634c80954d7a3d0603d71181bcaf26447baf6c0887ff02b3d3ff1c266"
+  },
+  "kept": []
+}
