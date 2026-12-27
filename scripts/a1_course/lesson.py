@@ -12,7 +12,7 @@ from itertools import combinations
 from pathlib import Path
 from typing import Any
 
-from scripts.a1_course.page import ACUTE, CYRILLIC, Component, Fault, Page
+from scripts.a1_course.page import ACUTE, CYRILLIC, HEADINGS, Component, Fault, Page
 from scripts.a1_course.sound import GEMINI, conversations, labels
 from scripts.a1_course.vowels import letters
 
@@ -21,11 +21,11 @@ TICKET = "#14882"
 # lesson leaves the list. The list only gets shorter: a new lesson has no gaps.
 KNOWN_GAPS: dict[int, dict[str, int]] = {
     1: {"voice": 2},
-    2: {"silent": 6, "part": 3, "voice": 1},
+    2: {"silent": 9, "part": 7, "voice": 1},
     3: {"silent": 21, "part": 12, "joined": 5, "voice": 3},
-    4: {"silent": 12, "part": 3, "joined": 4, "voice": 7},
-    5: {"silent": 4, "part": 3, "voice": 1},
-    6: {"silent": 6, "part": 4, "voice": 6},
+    4: {"silent": 13, "part": 3, "joined": 4, "voice": 7},
+    5: {"silent": 4, "part": 3, "voice": 2},
+    6: {"silent": 6, "part": 4, "voice": 3},
     7: {"silent": 15, "part": 10},
 }
 
@@ -33,7 +33,8 @@ LETTER = f"А-Яа-яЄєІіЇїҐґ{ACUTE}"
 # Ukrainian words with the marks between them, up to and with the mark that ends the sentence.
 RUN = re.compile(rf"[{LETTER}][{LETTER}'’ʼ,:;–—«»\- ]*(?:\.\.\.|[.!?…]+)?")
 GAP = re.compile(r"_{3,}|\[blank\]")
-# “How does Mariia finish Я живу́ в …?” leaves a gap too.
+# “Це … сік.” and “…, кіт там.” leave a gap too, and so does “How does Mariia finish Я живу́ в …?”
+INNER = re.compile(rf"(?:…|\.\.\.)(?=,? [{LETTER}])")
 OPEN = re.compile(rf"(?<=[{LETTER}] )(?:…|\.\.\.)(?:\?|(?=[.!”]|$))")
 # No sentence for the learner: tiles and choices of an exercise, whose right answer is looked at by itself.
 NOT_READ = {"options", "words", "scrambled", "distractors", "video", "src", "url"}
@@ -91,8 +92,8 @@ class _Sounds:
     def __init__(self, page: Page, about: dict[str, dict[str, str]]) -> None:
         self.about = about
         self.used = [*labels(page)]
-        texts = [text for address, label in self.used for text in self.says(address, label)[:1]]
-        self.heard = {_same(part) for text in texts for part in (text, *sentences(text))}
+        self.texts = [text for address, label in self.used for text in self.says(address, label)[:1]]
+        self.heard = {_same(part) for text in self.texts for part in (text, *sentences(text))}
 
     def says(self, address: str, label: str) -> list[str]:
         """The text of the recording behind the address, then the label. Each that is there must be right."""
@@ -113,7 +114,7 @@ def _answers(part: Component) -> Iterator[tuple[str, str, dict[str, str]]]:
     if part.name == "Quiz":
         for n, item in enumerate(props["questions"], 1):
             right = next((option["text"] for option in item["options"] if option["correct"]), "").replace("**", "")
-            question = OPEN.sub("___.", item["question"].replace("**", ""))
+            question = OPEN.sub("___.", INNER.sub("___", item["question"].replace("**", "")))
             if CYRILLIC.search(right) and not re.search("[A-Za-z]", right):  # else the answer is in English
                 yield f"question {n}", _filled(question, right) if GAP.search(question) else right, _first(item)
     elif part.name == "FillIn":
@@ -136,9 +137,16 @@ def _first(item: dict[str, Any]) -> dict[str, str]:
 
 
 def _partly(whole: str, said: list[str]) -> str:
-    """The first text that says less than the whole."""
+    """The first text that says less than the whole, or asks what the whole states."""
     want, asks = _same(whole)
-    return next((text for text in said if f" {want} " not in f" {letters(text)} " or (asks and "?" not in text)), "")
+    states = bool(re.search(r"[.!]\W*$", whole))
+
+    def right(text: str) -> bool:
+        found, question = _same(text)
+        # “Хто це? Це Іва́н.” asks too, but not with the words of the answer alone.
+        return f" {want} " in f" {found} " and (question if asks else not (question and states and found == want))
+
+    return next((text for text in said if not right(text)), "")
 
 
 def _answered(part: Component) -> list[tuple[str, str, dict[str, str]]]:
@@ -155,8 +163,18 @@ def _silent(page: Page, sounds: _Sounds) -> Iterator[tuple[str, str]]:
         answers = [one for _, answer, _ in _answered(part) for one in sentences(answer)]
         read += [(part.place, one) for one in [*_read(part.props), *answers]]
     first = {_same(sentence): (place, sentence) for place, sentence in reversed(read)}
-    for place, sentence in reversed([row for said, row in first.items() if said not in sounds.heard]):
+    silent = [row for said, row in reversed(first.items()) if said not in sounds.heard]
+    for place, sentence in silent:
         yield place, f"“{sentence}” is a whole sentence, and no recording says it"
+    # “You might say Це ма́ма as you show a photo”: without its last mark nothing tells a sentence from a part of one, so
+    # it is enough that some recording, or a sentence that is already named, has these words in this order.
+    named = [*sounds.texts, *(sentence for _, sentence in silent)]
+    for tag in page.soup.select("main b[lang=uk]"):
+        text = " ".join(tag.get_text().split())
+        if text[:1].isupper() and _long(text) and text[-1] not in ".!?…" and all(_partly(text, [one]) for one in named):
+            named.append(text)
+            heading = tag.find_previous(HEADINGS)
+            yield heading.get_text() if heading else "", f"“{text}” stands there like a sentence, and no recording says it"
 
 
 def _part(page: Page, sounds: _Sounds) -> Iterator[tuple[str, str]]:

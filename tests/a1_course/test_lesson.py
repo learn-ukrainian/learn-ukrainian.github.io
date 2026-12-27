@@ -62,6 +62,8 @@ def test_the_whole_right_answer_is_heard(name: str, tmp_path: Path) -> None:
         (IVAN, "Іва́н", False),
         (IVAN, "Іва́н це.", False),
         ("Це Іва́н?", IVAN, False),
+        (IVAN, "Це Іва́н?", False),
+        (IVAN, "Хто це? Це Іва́н.", True),
         ("мій кіт", "кіт", False),
         ("мій кіт", "Це мій кіт!", True),
         ("Іва́н", "Іва́н", True),
@@ -73,6 +75,24 @@ def test_a_phrase_is_compared_whole_and_in_its_order(whole: str, said: str, fits
     """Defect class: a part, another order or a statement for a question passes; or a word, letters or English fail."""
     found = gaps(tmp_path, answer("Quiz", whole, play("x", said)) + button("whole", whole))
     assert (found == []) == fits, found
+
+
+@pytest.mark.parametrize(
+    ("question", "word", "whole"),
+    [
+        ("This isn’t juice. **Це … сік.**", "не", "Це не сік."),
+        ("No, this is Nina. **…, це Ні́на.**", "Ні", "Ні, це Ні́на."),
+        ("**Це ... сік.**", "не", "Це не сік."),
+        ("How does Mariia finish **Я живу́ в …**?", "Ки́єві", "Я живу́ в Ки́єві."),
+    ],
+)
+def test_a_gap_may_stand_anywhere_in_a_question(question: str, word: str, whole: str, tmp_path: Path) -> None:
+    """Defect class: the sentence of a gap at its start or in its middle is lost, and the word alone is enough."""
+    props = {"questions": [{"question": question, "options": [option(word, True)], "sounds": [play("a", word)]}]}
+    found = gaps(tmp_path, island("Quiz", props))
+    assert f"question 1: the right answer is “{whole}”, but the sound after it says “{word}”" in found
+    props["questions"][0]["sounds"] = [play("a", whole)]
+    assert gaps(tmp_path, island("Quiz", props)) == []
 
 
 @pytest.mark.parametrize("question", ["Він ___.", "How does he finish “Він …?”"])
@@ -116,6 +136,22 @@ def test_each_whole_sentence_has_a_sound(body: str, silent: list[str], tmp_path:
     assert found == [f"“{text}” is a whole sentence, and no recording says it" for text in silent]
 
 
+@pytest.mark.parametrize(
+    ("body", "named"),
+    [
+        ("You might say <b lang='uk'>Це ма́ма</b> as you show a photo, or <b lang='uk'>Це ма́ма</b> again.", ["Це ма́ма"]),
+        (f"Say <b lang='uk'>Це ма́ма</b> to him.{button('a', 'Це ма́ма, а це та́то.')}", []),
+        ("<b lang='uk'>Там, де банк</b> is “there”. He says: Він там, де банк.", ["Він там, де банк."]),
+        ("The words <b lang='uk'>будь ла́ска</b>, <b lang='uk'>Іва́н</b> and <b lang='uk'>Мене́ зва́ти …</b>", []),
+    ],
+)
+def test_a_sentence_in_prose_needs_a_sound_without_its_last_mark(body: str, named: list[str], tmp_path: Path) -> None:
+    """Defect class: a sentence inside an English one has no full stop, and nobody misses its sound; or one gap is
+    named twice, or a phrase from the word list counts as a sentence."""
+    found = gaps(tmp_path, f"<p>{body}</p>")
+    assert [why.split("”")[0][1:] for why in found] == named
+
+
 def row(speaker: str, name: str, text: str, english: str = "<td>English</td>") -> str:
     return f"<tr><td>{speaker}</td><td>{button(name, text)}</td>{english}</tr>"
 
@@ -146,6 +182,16 @@ def test_each_person_of_a_conversation_has_one_fitting_voice(
     about = {name: {"uk": text, "voice": voice} for (_, name, text), voice in zip(lines, voices, strict=True)}
     found = gaps(tmp_path, body, **about)
     assert found == [] if not reason else reason in found, found
+
+
+def test_one_scene_in_several_tables_is_one_conversation(tmp_path: Path) -> None:
+    """Defect class: a smaller heading inside a scene lets a person change the voice; or two exercises count as one."""
+    first, second = (f"<table>{row('Mariia', name, text)}</table>" for name, text in (("a", "Хто там?"), ("b", "Ти де?")))
+    about = {"a": {"uk": "Хто там?", "voice": "computer-Leda"}, "b": {"uk": "Ти де?", "voice": "computer-Zephyr"}}
+    scene = f"<h2>To the table</h2><h3>At the exit</h3>{first}<h3>Inside</h3>{second}"
+    assert gaps(tmp_path, scene, **about) == ["Mariia speaks with 2 voices: computer-Leda, computer-Zephyr"]
+    for heads in (("<h2>Outside</h2>", "<h2>Inside</h2>"), ("<h3>Exercise 1. A</h3>", "<h3>Exercise 2. B</h3>")):
+        assert gaps(tmp_path, f"<h2>All</h2>{heads[0]}{first}{heads[1]}{second}", **about) == []
 
 
 def test_a_table_of_words_is_no_conversation(tmp_path: Path) -> None:

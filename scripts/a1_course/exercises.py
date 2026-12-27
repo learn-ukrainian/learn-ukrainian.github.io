@@ -61,6 +61,10 @@ def _bare(text: str) -> str:
     return re.sub(r"[^\w’' -]", "", plain(text)).strip()
 
 
+def _last_mark(text: str) -> str:
+    return "".join(re.findall(r"[.!?…]", text))[-1:]
+
+
 def _heard(item: Props) -> str:
     return _bare((item.get("sound") or {}).get("text", ""))
 
@@ -116,9 +120,11 @@ def _quiz(props: Props, meanings: dict[str, str], quiet: Quiet) -> Iterator[str]
             yield f"{name}: an answer has no feedback"
         sounds = item.get("sounds") or []
         yield from _silent(name, sounds[0] if sounds else None, _answered(item), quiet)
-        played = _bare(sounds[0]["text"]) if sounds else ""
-        spoken = [option["text"] for option in options if _bare(option["text"]) == played]
-        if spoken and right[0] not in spoken:  # two options may differ in a capital letter alone
+        played = sounds[0]["text"] if sounds else ""
+        spoken = [option["text"] for option in options if _bare(option["text"]) == _bare(played)]
+        # Nobody hears a capital letter, so one recording may fit two options. A question sounds unlike a statement.
+        spoken = [text for text in spoken if _last_mark(text) == _last_mark(played)] or spoken
+        if spoken and right[0] not in spoken:
             yield f"{name}: the key says “{right[0]}”, but the recording says “{spoken[0]}”"
         if asked := re.search(r"\bmeans “([^”]+)”", item["question"]):
             means = [o["text"] for o in options if meanings.get(_bare(o["text"]), "").lower() == asked[1].lower()]

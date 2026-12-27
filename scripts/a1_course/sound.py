@@ -23,7 +23,7 @@ from bs4.element import Tag
 
 from scripts.a1_course import vowels
 from scripts.a1_course.exercises import PrintedOnly, completed, picture_text
-from scripts.a1_course.page import ACUTE, CYRILLIC, HEADINGS, Fault, Page, plain
+from scripts.a1_course.page import ACUTE, CYRILLIC, EXERCISE, HEADINGS, Fault, Page, plain
 from scripts.a1_course.ukrainian import APOSTROPHE, WHOLE_WORD, page_words, words
 
 RATE = 16_000
@@ -106,8 +106,9 @@ class Turn:
 
 
 def conversations(page: Page) -> Iterator[tuple[str, list[Turn]]]:
-    """Each conversation and its place: a DialogueBox, or a table with rows of speaker, Ukrainian and English. A row may
-    lack the English when its speaker has it elsewhere on the page. A table with a head compares words."""
+    """Each conversation and its place: a DialogueBox, or rows of speaker, Ukrainian and English in the tables of an
+    exercise or of a whole part of the lesson, whose smaller headings only divide the scene. A row may lack the English
+    when its speaker has it elsewhere on the page. A table with a head compares words."""
 
     def english(cell: Tag) -> bool:
         return bool(re.search("[A-Za-z]", cell.get_text())) and not CYRILLIC.search(cell.get_text())
@@ -130,15 +131,19 @@ def conversations(page: Page) -> Iterator[tuple[str, list[Turn]]]:
     speakers = {
         c[0].get_text().strip() for _, rows in tables for c in rows if len(c) == 3 and c[2].get_text().strip()
     }
+    scenes: dict[str, list[Turn]] = {}
     for table, rows in tables:
         turns = [
             Turn(name, c[1].get_text(), tuple(str(b["data-say"]) for b in c[1].select("button[data-say]")), c[1])
             for c in rows
             if (name := c[0].get_text().strip()) in speakers and (len(c) == 2 or c[2].get_text().strip())
         ]
-        if turns:
-            heading = table.find_previous(HEADINGS)
-            yield " ".join(heading.get_text().split()) if heading else "top of the page", turns
+        heading = table.find_previous(HEADINGS)
+        if heading and not EXERCISE.match(" ".join(heading.get_text().split())):
+            heading = table.find_previous("h2") or heading
+        place = " ".join(heading.get_text().split()) if heading else "top of the page"
+        scenes.setdefault(place, []).extend(turns)
+    yield from ((place, turns) for place, turns in scenes.items() if turns)
 
 
 def _lone_words(page: Page) -> set[str]:

@@ -544,14 +544,28 @@ def _item_faults(tmp_path: Path, name: str, props: dict, *silent: str) -> list[s
     return [fault.reason for fault in exercise_faults(read_page(path, 1), 1, {}, quiet)]
 
 
-@pytest.mark.parametrize(("plays", "wrong"), [("Це украї́нська мо́ва.", False), ("Це англі́йська мо́ва.", True)])
-def test_a_recording_may_fit_two_options_that_differ_in_a_capital_letter(plays: str, wrong: bool, tmp_path: Path) -> None:
-    """Defect class: nobody can hear a capital letter, but the check calls the right key wrong; or it then misses a
-    recording of a wrong option."""
-    options = [option("Це Украї́нська мо́ва."), option("Це украї́нська мо́ва.", True), option("Це англі́йська мо́ва.")]
+CAPITALS = ("Це украї́нська мо́ва.", "Це Украї́нська мо́ва.", "Це англі́йська мо́ва.")
+MARKS = ("Кафе́ відчи́нено.", "Кафе́ відчи́нено?", "Кафе́ відчи́нено!")
+
+
+@pytest.mark.parametrize(
+    ("texts", "plays", "fits"),
+    [
+        (CAPITALS, "Це украї́нська мо́ва.", True),
+        (CAPITALS, "Це украї́нська мо́ва", True),
+        (CAPITALS, "Це англі́йська мо́ва.", False),
+        (MARKS, "Кафе́ відчи́нено.", True),
+        (MARKS, "Кафе́ відчи́нено?", False),
+        (MARKS[::-1], "Кафе́ відчи́нено.", False),
+    ],
+)
+def test_a_recording_fits_options_that_sound_like_it(texts: tuple[str, ...], plays: str, fits: bool, tmp_path: Path) -> None:
+    """Defect class: nobody can hear a capital letter, but the check calls the right key wrong; or it misses that the
+    recording says a wrong option, such as the question for the statement. The first option is right."""
+    options = [option(text, n == 0) for n, text in enumerate(texts)]
     question = {"question": "Which is right?", "options": options, "optionWhy": ["a", "b", "c"], "sounds": [said(plays)]}
     found = _item_faults(tmp_path, "Quiz", {"questions": [question]})
-    assert any("but the recording says" in reason for reason in found) == wrong, found
+    assert any("but the recording says" in reason for reason in found) != fits, found
 
 
 @pytest.mark.parametrize(("name", "props", "place", "asks"), SILENT)
