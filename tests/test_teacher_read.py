@@ -118,6 +118,8 @@ def test_quotations_marked_as_the_quote_come_before_the_others(tmp_path: Path) -
     ('"Top line—"pen" ends."', "pen", False),
     ('"Top line—"pen" ends."', 'Top line—"pen" ends.', True),
     ('"Top line:"pen" ends."', 'Top line:"pen" ends.', True),
+    ('"Top line "..." ends."', 'Top line "..." ends.', True),
+    ('"Top line:"[pen]"."', "Top line:", False),
     ('"Top line!"/"[Goodbye]","вона́"/"pen"', "Top line!", True),
     ('"Top line!"/"[Goodbye]","вона́"/"pen"', "[Goodbye]", True),
     ('"Top line!"/"[Goodbye]","вона́"/"pen"', "вона́", True),

@@ -294,13 +294,6 @@ LIVE_CHECK_REQUIRED_KEYS = frozenset({"page", "url", "checked_at", "fingerprint"
 LIVE_CHECK_OPTIONAL_KEYS = frozenset({"checked_by", "note"})
 LIVE_CHECK_ALLOWED_KEYS = LIVE_CHECK_REQUIRED_KEYS | LIVE_CHECK_OPTIONAL_KEYS
 MUST_ALLOWED_KEYS = frozenset({"place", "issue", "quote", "status", "proof", "before_count", "correct_before", "excerpt_counts", "added", "added_before"})
-# One quotation of a reader, with the quotations inside it, or the word that marks the ones that count. A straight mark
-# opens an inner quotation before a word, or unless the text before it can end one or a joining mark follows.
-QUOTATION_RE = re.compile(
-    r'(?<!\w)"(?!\s)((?:[^"]|(?<![\w\u0301])(?:"(?=\w)|(?<![.,;:!?…)\]»”])"(?![\w\s/|,;.]))[^"]+(?<!\s)"(?!\w))+)'
-    r'(?<!\s)"(?!\w)|'
-    r'“((?:[^“”]|“[^“”]*”)+)”|«((?:[^«»]|«[^«»]*»)+)»|Quote:'
-)
 # What a reader puts between two places of the page: a mark, or a label such as "feedback:" after a bracket.
 JOINING = r'(?:[/|—…()\[\]"“”«»]|\.{3}|(?<=[(\[])\w+:)'
 MIN_PROOF_LEN = 12
@@ -3217,6 +3210,46 @@ def _excerpts(quote: str) -> list[str]:
     return [piece.strip() for piece in re.split(r" / |\.{3}|…", quote)]
 
 
+def _straight_mark_opens(before: str, after: str) -> bool | None:
+    """Tell from the characters around a straight mark whether it opens a quotation, or None if it can do both."""
+    blank = [not sign or sign.isspace() for sign in (before, after)]
+    if any(blank):
+        return None if all(blank) else blank[0]
+    word = [bool(re.match(r"[\w\u0301]", sign)) for sign in (before, after)]
+    if any(word):
+        return None if all(word) else word[1]
+    opens, closes = before in "([«“/|—", after in ")]»”/|—,;:.!?…"
+    return None if opens == closes else opens
+
+
+def _quotations(sentence: str) -> set[str]:
+    """The whole quotations of a sentence, after "Quote:" if it stands there, or none if a mark can be read in two ways."""
+    found: set[str] = set()
+    ends: list[str] = []  # the mark that closes each open quotation
+    start = 0
+    for match in re.finditer(r'Quote:\s*|"+|[“”«»]', sentence):
+        mark, at = match[0], match.start()
+        if mark.startswith("Quote:"):
+            if not ends:
+                found, start = set(), match.end()
+            continue
+        opens: bool | None = mark in "“«"
+        if mark[0] == '"':
+            opens = _straight_mark_opens(sentence[max(at - 1, start):at], sentence[match.end():match.end() + 1])
+        if opens is None:
+            return set()
+        for n, sign in enumerate(mark, at):
+            if opens:
+                start = start if ends else n + 1
+                ends.append({"“": "”", "«": "»"}.get(sign, sign))
+            elif not ends or ends.pop() != sign:
+                return set()
+            elif not ends:
+                found.add(sentence[start:n])
+                start = 0
+    return set() if ends else found
+
+
 def _named_pieces(point: dict[str, Any] | str, pieces: object) -> list[str]:
     """The exact pieces of the page that a record names for a MUST, or none if they are not the reader's own words.
 
@@ -3227,16 +3260,7 @@ def _named_pieces(point: dict[str, Any] | str, pieces: object) -> list[str]:
         return []
     named = [_quote_text(piece) for piece in pieces]
     if isinstance(point, str):
-        quotations: set[str] = set()
-        start = 0
-        for match in QUOTATION_RE.finditer(point):
-            if match.lastindex:
-                quotations.add(match[match.lastindex])
-            else:
-                quotations, start = set(), match.end()
-        # A mark that belongs to no quotation means that one was read only in part.
-        unpaired = re.search('["“”«»]', QUOTATION_RE.sub("", point[start:]))
-        return named if not unpaired and quotations.issuperset(pieces) else []
+        return named if _quotations(point).issuperset(pieces) else []
     around = rf"(?:\s|{JOINING})*"
     joined = around + rf"\s*{JOINING}{around}".join(re.escape(piece) for piece in pieces) + around
     return named if pieces and re.fullmatch(joined, point["quote"]) else []
