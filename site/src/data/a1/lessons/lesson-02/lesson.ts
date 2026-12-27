@@ -1,6 +1,6 @@
 import type { FillInQuestionProps } from '../../../../components/FillIn';
 import { letterGuides } from '../../../../components/letterGuides';
-import { handwritingImage } from '../../../../components/letterStrokes';
+import { letterImage } from '../../../../components/letterStrokes';
 import type { ItemSound } from '../../../../components/SayWord';
 import type { TypeWordsItem } from '../../../../components/TypeWords';
 import type { Lesson } from '../../../../trail-post/lesson/lesson';
@@ -41,7 +41,9 @@ export const own = {
   diakuiu: ohoiko('Дя́кую!', 'Thank you!', 'ph-essential/'),
   'bud-laska': ohoiko('Будь ла́ска!', 'Please! Here you are!', 'ph-essential/'),
   'you-are-welcome': ohoiko('Будь ла́ска!', 'You’re welcome!', 'ph-essential/'),
+  // Exercises 7 and 16 tell these two apart by ear, so one speaker says both.
   ne: halia('не', 'not', 'не.ogg'),
+  ni: halia('ні', 'no', 'ні.ogg'),
   mak: halia('мак', 'poppy', 'мак.ogg'),
   kino: halia('кіно́', 'cinema', 'кіно.ogg'),
   tsina: halia('ціна́', 'price', 'ціна.ogg'),
@@ -65,7 +67,7 @@ export const own = {
   'this-is-oksana': dad('Це Окса́на.', 'This is Oksana.'),
 } satisfies Record<string, Recording>;
 
-const reused = ['mama', 'tato', 'tak', 'ni', 'pryvit', 'tut', 'kit', 'sik', 'olena', 'oksana', 'metro', 'bank'] as const;
+const reused = ['mama', 'tato', 'tak', 'pryvit', 'tut', 'kit', 'sik', 'olena', 'oksana', 'metro', 'bank'] as const;
 type Reused = (typeof reused)[number];
 
 /** All recordings of the page: the new ones, and those of lesson 1 that come back. */
@@ -90,7 +92,7 @@ export const alphabet = ([
   ['Н', 'nina', 'vNUfiKHPYaU'], ['І', 'kit', 'Z9TH0H4ShGo'], ['Е', 'olena', 'KFlsroBW0dk'],
   ['С', 'sik', '7UsFBgSL91E'], ['Ц', 'tse', 'u44eCjR2Oz8'], ['Л', 'selo', 'v6-3Xg52Buk'],
 ] as [string, Key, string][]).map(([upper, word, video]) => ({
-  upper, lower: upper.toLowerCase(), video, handwriting: handwritingImage(`${upper} ${upper.toLowerCase()}`),
+  upper, lower: upper.toLowerCase(), video, handwriting: letterImage(`${upper} ${upper.toLowerCase()}`),
   key_word: recordings[word].uk, note: word === 'tse' ? 'this' : recordings[word].en, sound: url(word),
   sound_type: 'ІЕ'.includes(upper) ? 'vowel' : 'consonant',
 }));
@@ -248,7 +250,7 @@ export const words = {
 };
 
 const listed = new Intl.ListFormat('en-GB', { type: 'conjunction' });
-const named = (en: string) => en.replace(/^(and|not|no)$/, '“$1”');
+const named = (en: string) => en.replace(/^(and|not|no|yes|here|there|this.*|.*!)$/, '“$1”');
 /** What one speaker reads: each recording by its English name, linked to its own page on Wikimedia Commons. */
 const reads = (voice: Voice) =>
   listed.format((Object.keys(recordings) as Key[]).filter((key) => recordings[key].voice === voice).map((key) => `[${named(recordings[key].en)}](${encodeURI(recordings[key].source)})`));
@@ -312,7 +314,7 @@ export const lesson: Lesson = {
       id: 'hard-and-soft',
       title: 'Hard and soft',
       blocks: [
-        { p: 'Ukrainian says many consonants in two ways, called hard and soft. The words {ne} (“not”) and {ni} (“no”) start with the same letter, but the **Н** in **не** is hard and the **Н** in **ні** is soft.' },
+        { p: 'Many Ukrainian consonants come in two kinds, hard and soft. The words {ne} (“not”) and {ni} (“no”) start with the same letter, but the **Н** in **не** is hard and the **Н** in **ні** is soft. For a soft consonant, the middle of your tongue rises towards the roof of your mouth, as it does at the start of “yes”.' },
         { p: 'The next letter tells you which one it is. Before **і**, the letters **Н**, **Л**, **С** and **Ц** are soft. Before **е** they’re hard.' },
         { table: [
           ['**Н**', '{ne} not', '{ni} no'], ['**Л**', '{olena} Olena', '{lito} summer'],
@@ -353,7 +355,7 @@ export const lesson: Lesson = {
         { p: 'Now the cat is on the table too, right beside the glass.' },
         { p: '{olena-and-nina} {mum-is-here-story}' },
         { table: (['is-this-juice', 'yes-juice', 'and-this', 'not-juice-cat'] as const).map((key, index) => turn(index % 2 ? 'Olena' : 'Nina', key).slice(0, 2)) },
-        { exercise: { kind: 'quiz', name: 'The whole evening', instruction: 'Read the story again and answer.', questions: exercises.evening } },
+        { exercise: { kind: 'quiz', name: 'About the evening', instruction: 'Read the story again and answer.', questions: exercises.evening } },
         { heading: 'The story in English' },
         { p: `${recordings['olena-and-nina'].en} ${recordings['mum-is-here-story'].en}` },
         { table: (['is-this-juice', 'yes-juice', 'and-this', 'not-juice-cat'] as const).map((key, index) => [index % 2 ? 'Olena' : 'Nina', recordings[key].en]) },

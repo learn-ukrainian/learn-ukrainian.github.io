@@ -59,7 +59,7 @@ The plan follows lesson 1 as it is now (PR #14527), which leaves там and ма
 
 ## The page
 
-The page has every sentence, question, answer and reason of [`lesson.md`](lesson.md). A script compared the two line by line. These things look different on the page:
+The page has every sentence, question, answer and reason of `lesson.md`. A script compared the two line by line. These things look different on the page:
 
 | In the text | On the page | Why |
 | --- | --- | --- |
@@ -71,3 +71,24 @@ The page has every sentence, question, answer and reason of [`lesson.md`](lesson
 | A windmill | Its day print stays at night. | The text speaks of red flowers, and only the day print has them. |
 
 In exercise 11 the metro and the bank are only heard. Lesson 1 has already shown and played both words, метро on a sign and банк on the card of Б. Their letters Р and Б are taught in lessons 3 and 4, so this page does not print the two names.
+
+## Before the final readings
+
+The page was compared with lesson 1, with the course plan and with the points of a teacher’s reading of 25 December 2026.
+
+| Before | After | Why |
+| --- | --- | --- |
+| Every word of a sentence was its own button. | The whole line is one recording, with a voice for each person. | A learner needs to hear a sentence as a sentence. The credits say that a computer speaks these lines. |
+| “Ukrainian needs no word for ‘is’ here” | “Ukrainian needs no word for ‘is’ here, and none for ‘a’ or ‘the’.” | The reader saw “a cat” and no word for “a”. |
+| а “sets two people or things side by side” | The same, and “‘Mum and Dad’ as a pair takes another word, which comes in lesson 4.” | Otherwise the reader joins two nouns with а. |
+| “А це?” had no explanation. | “At the start of a question, **А** moves on to the next thing.” | This а is not “and” between two people. |
+| “Five of the six letters are in these three names.” | Н, І, Е and С were met in words of lesson 1; Л and Ц are new. | True to lesson 1. |
+| “The **Н** in **не** is hard. The **Н** in **ні** is soft.” | The same, and “For a soft consonant, the middle of your tongue rises towards the roof of your mouth, as it does at the start of ‘yes’.” | The reader learns how to make the sound. |
+| “Before **а**, **о** and **у** they’re hard too, like the **Н** in **Окса́на**.” | – | The lesson has no exercise and no recorded pair for it. |
+| не by one speaker, ні by another | Both by Halia Raptova | Two exercises tell them apart by ear. |
+| “А кіт? Кіт там?” “Ні, кіт тут.” | – | No clear recording of these lines could be made. |
+| The reading stood inside part 4. | Its own part, “The whole evening”, as turns of a conversation | It is the main text of the lesson. |
+| Exercise 8, item 3, asked which sentence fits the poppy. | “Nina asks **Це кіт?** Which answer is right?” | Two of the three answers were true statements. |
+| “Tap each word, then its meaning.”, “Whole words” and similar | “Tap each word to hear it, then tap its meaning.”, “Five words to read” and similar | The wording of lesson 1, and headings that say what follows. |
+| – | “The red ring only marks the place where two letters join. You don’t write it.” | The ring could be taken for a stroke. |
+| – | “In italics, *н*, *і*, *е*, *с* and *л* lean but keep their printed shapes. *ц* becomes round …” | Letters are shown in italics, too, as in lesson 1. |

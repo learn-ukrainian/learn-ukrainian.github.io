@@ -74,6 +74,25 @@ const GLYPHS: Record<string, readonly [number, ...string[]]> = {
   Я: [50, 'M36 36 C20 40 10 34 11 22 C12 8 26 6 36 10 V52 C36 61 44 61 50 53', 'M23 37 C19 47 12 63 3 55'],
 };
 
+/**
+ * The former drawings of letters that a later lesson has redrawn. The pictures of lesson 1 were approved with them and
+ * stay as they are until that lesson has a new edition; then this table and handwritingImage go.
+ */
+const FORMER_GLYPHS: typeof GLYPHS = {
+  е: [24, 'M0 53 C8 52 18 47 17 41 C16 34 4 35 4 49 C4 62 17 62 24 53'],
+  і: [21, 'M0 53 C3 49 6 42 7 36 V54 C7 61 14 61 21 53', 'M7 26 h.1'],
+  л: [33, 'M0 53 C1 61 7 62 10 53 L19 36 V54 C19 61 26 61 33 53'],
+  н: [36, 'M0 53 C3 49 6 42 7 36 V60 V50 C11 46 17 47 22 49 V36 V54 C22 61 29 61 36 53'],
+  с: [25, 'M0 53 C2 52 4 50 4 48 C4 35 16 34 19 40 C15 34 4 35 4 48 C4 62 18 62 25 53'],
+  ц: [36, 'M0 53 C3 49 6 42 7 36 V51 C7 62 20 62 22 48 V36 V57 C24 61 28 60 28 66 C28 74 21 74 22 67 C23 61 31 58 36 53'],
+  Е: [36, 'M31 15 C28 5 11 6 11 19 C11 28 19 31 24 31 C13 31 5 38 5 47 C6 63 26 64 34 51'],
+  І: [32, 'M5 21 C5 10 15 8 27 8 C22 24 23 44 17 54 C12 62 3 60 4 52'],
+  Л: [46, 'M2 55 C5 63 11 61 15 50 L32 8 V52 C32 61 40 61 46 53'],
+  Н: [54, 'M6 17 C9 7 15 7 15 17 C15 32 14 46 11 60', 'M40 8 V52 C40 61 48 61 54 53', 'M14 37 C22 29 31 41 40 34'],
+  С: [40, 'M35 17 C31 5 6 7 5 35 C5 62 29 66 38 50'],
+  Ц: [54, 'M4 18 C7 7 15 7 15 18 V44 C15 63 34 62 39 42 V8 V56 C41 61 46 60 46 66 C46 75 38 75 39 67 C40 61 48 58 54 53'],
+};
+
 /** How a letter that has no stroke of its own at the front is reached from the letter before it, up to its first point. */
 const UP_TO_STEM = 'M0 53 C4 49 7 43 10 36';
 const UP_TO_CURVE = 'M0 53 C4 50 7 45 9 41 C11 37 13 36 16 36 C19 36 21 38 22 42';
@@ -135,7 +154,7 @@ export function strokeTimes(strokes: Stroke[]) {
   });
 }
 
-export function layoutHandwriting(text: string, print = false) {
+export function layoutHandwriting(text: string, print = false, glyphs = GLYPHS) {
   let x = print ? 10 : 30;
   let before = ' ';
   const strokes: Stroke[] = [];
@@ -152,7 +171,7 @@ export function layoutHandwriting(text: string, print = false) {
       strokes.push(...parts.map(([d, nx, ny], index) => ({ d, x: left, number: { text: `${index + 1}`, x: left + nx, y: ny } })));
       x += width;
     } else {
-      const glyph = GLYPHS[char];
+      const glyph = glyphs[char];
       if (!glyph) throw new Error(`No handwriting for "${char}".`);
       const [width, first, ...rest] = glyph;
       const lead = /[ .]/.test(before) || !LEADS[char] ? '' : before === 'о' && LEADS[char] === UP_TO_STEM ? LEAD_AFTER_O : LEADS[char];
@@ -165,10 +184,13 @@ export function layoutHandwriting(text: string, print = false) {
 }
 
 /** The same writing as a still picture, for exercises that show an image. */
-export function handwritingImage(text: string): string {
-  const { strokes, width } = layoutHandwriting(text);
+export function letterImage(text: string, glyphs = GLYPHS): string {
+  const { strokes, width } = layoutHandwriting(text, false, glyphs);
   const paths = strokes.map(({ d, x }) => `<path transform="translate(${x} 0)" d="${d}"/>`).join('');
   return `data:image/svg+xml,${encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${HANDWRITING_HEIGHT}" width="${width * 2}" height="${HANDWRITING_HEIGHT * 2}"><rect width="100%" height="100%" rx="6" fill="#fff"/><path d="M0 60H${width}" stroke="#9bc3e6"/><g transform="${HANDWRITING_SLANT}" fill="none" stroke="#12305c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${paths}</g></svg>`,
   )}`;
 }
+
+/** The pictures of lesson 1, which keep the former drawings. Every other lesson uses letterImage. */
+export const handwritingImage = (text: string) => letterImage(text, { ...GLYPHS, ...FORMER_GLYPHS });

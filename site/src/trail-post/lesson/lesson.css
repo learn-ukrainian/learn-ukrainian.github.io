@@ -265,10 +265,6 @@
   th { font-size: 0.9rem; color: var(--lu-text-muted); }
   th:last-child, td:last-child { padding-right: 0; }
   td b { font-size: 1.2rem; }
-  /* A conversation without a recording: each word of a sentence is a small button of its own. */
-  table:has(td:nth-child(2) > button + button) button[data-say] { min-height: 36px; margin: 2px 0; padding: 0 0.6em 0 0.25em; }
-  table:has(td:nth-child(2) > button + button) button[data-say] > [aria-hidden] { width: 1.5rem; height: 1.5rem; }
-  p:has(> button:nth-of-type(8)) { line-height: 2.3; }
 
   /* A word inside a sentence must not push the lines apart. */
   p:not(.row, .lead, .alone) > button[data-say] { min-height: 32px; margin: -3px 0; padding: 0 0.6em 0 0.25em; }
