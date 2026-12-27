@@ -1,6 +1,7 @@
 import { HANDWRITING_HEIGHT, HANDWRITING_SLANT, layoutHandwriting } from '../../../../components/letterStrokes';
 import { scene } from '../../../../trail-post/art/scenes';
 import type { Lesson, LessonBlock, LessonExercise } from '../../../../trail-post/lesson/lesson';
+import { cover, print, spread, view } from './pictures';
 
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
@@ -195,7 +196,7 @@ export const exercises = [
   {
     kind: 'type', name: 'Four words from the album',
     instruction: 'Put the labels out of sight. Play each word and write it without a stress mark.',
-    rows: ['йцукенгшщзхї', 'фівапролджє', 'ячсмитьбюґ'].map(row => [...row]),
+    rows: ['йеншхї', 'іваоти'].map(row => [...row]),
     items: (['nash', 'vash', 'tvii', 'yikhnii'] as const).map((key, i) => ({
       prompt: `Word ${i + 1}`, sound: sound(key), answers: [recordings[key].uk.replaceAll('́', '')],
     })),
@@ -223,7 +224,7 @@ const rows = [
 // Two columns leave space for the complete words even with the recording controls on a phone.
 function labels(index: number, clips: Partial<Record<number, Key>>): LessonBlock {
   const [title, ...row] = rows[index];
-  return { head: ['In the photo', title], table: row.map((form, i) => [
+  return { head: ['Noun', title], table: row.map((form, i) => [
     ['Son', 'Daughter', 'Photo', 'Children'][i],
     clips[i] ? `{${clips[i]}}` : `**${form} ${['син', 'до́нька', 'фо́то', 'ді́ти'][i]}**`,
   ]) };
@@ -247,7 +248,7 @@ export const lesson: Lesson = {
   subtitle: 'Two photos and two loose captions',
   description: 'Help Nina put the captions back in Olena’s family album. Say whose children these are and ask a friend or a couple about a photo.',
   cover: {
-    scene: scene("family-photo"),
+    scene: cover,
     lead: 'A little girl in one photo. Two teenagers in the other. Which caption goes where?',
     text: [
       'Nina has picked up the smaller print from Olena’s desk. She knows the man in it. The woman beside him is new to her.',
@@ -259,14 +260,18 @@ export const lesson: Lesson = {
     { id: 'album', title: 'Who’s in the album?', blocks: [
       { scene: scene('family-photo') },
       { p: 'The framed picture stays on the shelf. It’s the loose prints that Nina needs. How much of Olena’s family do you remember from lesson 18?' },
+      { scene: print() },
       { p: 'The album is marked **сім’я́** (family). Olena points to two people. {parents} “These are my parents.”' },
-      { p: 'Where are her {babusia} (grandmother), {didus} (grandfather) and {batko} (father)? Andrii is her {brat} (brother). To him, Olena is a {sestra} (sister).' },
-      { p: 'Here’s Andrii again. The woman is Iryna, his {druzhyna} (wife). The little girl is their {dytyna} (child). What would you call her if you were writing the caption for her parents?' },
+      { p: 'In the back row, the woman in a scarf is Olena’s {babusia} (grandmother). Beside her is her {didus} (grandfather). Her parents are on the right. Her {batko} (father) wears a tie.' },
+      { p: 'In front, Olena sits between her brothers. Andrii, on the left, is her {brat} (brother). To him, Olena is a {sestra} (sister). How many of those labels can you still give with the text covered?' },
+      { scene: print(true) },
+      { p: 'Here’s Andrii again. On the right is Iryna, his {druzhyna} (wife). The little girl is their {dytyna} (child). What would you call her if you were writing the caption for her parents?' },
       { p: '{donka} means “daughter”. You may also hear {dochka} for the same girl, Sofiia. Both words fit. The stress falls at the beginning of the first and the end of the second.' },
+      { scene: view('both', 'both') },
       { p: 'On the facing page are Petro, Olena’s {diadko} (uncle), and Olha, her {titka} (aunt). Below them are their {syn} (son) and daughter. Together the two are {dity} (children).' },
       { p: 'To Olena, the boy is a {cousin} (male cousin). The whole phrase matters. Just **брат** would make him her brother.' },
       { p: 'Andrii’s grandparents call him their {onuk} (grandson). Now move down a generation. Andrii’s parents are grandparents too. To them, little Sofiia is their {onuchka} (granddaughter).' },
-      { p: 'One word covers any of these people. In {relatives}, the first means a male relative and the second a female relative.' },
+      { p: 'A family list might simply say {relatives}. The first word means a male relative and the second a female relative.' },
       { exercise: exercises[0] },
     ] },
     { id: 'main-text', title: 'Who gets the photo back?', blocks: [
@@ -277,17 +282,20 @@ export const lesson: Lesson = {
     { id: 'parents', title: 'His, her or their?', blocks: [
       { p: 'There are two things to decide. First, whose family are we talking about? Then, which noun comes next?' },
       { p: 'Back at the small print, Nina knows {name} That line gives a name. In **його́ дружи́на** (his wife), the same word points back to Andrii. In **її́ фо́то** (her photo) we’re talking about Iryna.' },
-      { p: 'Now you can move two fingers across the other print. One goes under a parent, the other beside a child. The arrow and the outline show where to start.' },
+      { p: 'Now you can move two fingers across the other print. One goes under a parent, the other beside a child. The arrow and the circle show where to start.' },
+      { scene: view('petro', 'son') },
       { p: 'From Petro to the boy you get {hisSon}. What happens if your second finger moves to the girl? She’s still Petro’s daughter.' },
       labels(0, { 0: 'hisSon' }),
+      { scene: view('olha', 'daughter') },
       { p: 'From Olha to the girl you get {herDaughter}. With your first finger still on Olha, how would you introduce the boy?' },
       labels(1, { 0: 'herSon', 1: 'herDaughter' }),
       { p: 'Across the two pictures you can say **Це його́ син, а це її́ до́нька.** “This is his son, and this is her daughter.” Here **а** takes us from one child to the other. They have the same parents.' },
       { p: 'Whether you name one child or both, {yoho} means “his” and {yii} means “her”. For both parents together you’ve already heard **ї́хня до́нька**. The word for “their” changes with the noun.' },
-      { p: 'With **син** (masculine) it’s {yikhnii}. With **до́нька** (feminine) the ending is **-я**, with one **фо́то** (neuter) it’s **-є**, and with **ді́ти** (plural) it’s **-і**.' },
+      { p: 'With a masculine noun like **син**, the word is {yikhnii}. Can you hear the ending in the last three labels? It’s **-я** for feminine **до́нька**, **-є** for neuter **фо́то** and **-і** for plural **ді́ти**.' },
       labels(2, { 0: 'theirSon', 1: 'theirDaughter', 2: 'theirPhoto', 3: 'theirKids' }),
       { exercise: exercises[1] },
-      { p: 'Now the mark reaches both parents. **Це ї́хні ді́ти.** “These are their children.” Can you keep both adults in mind as the noun changes?' },
+      { scene: view('both', 'both') },
+      { p: 'Now both parents have arrows. **Це ї́хні ді́ти.** “These are their children.” Can you keep both adults in mind as the noun changes?' },
       { exercise: exercises[2] },
     ] },
     { id: 'listeners', title: 'Who are you talking to?', blocks: [
@@ -321,7 +329,8 @@ export const lesson: Lesson = {
       { p: 'Nina has the print back. Which question will tell her who owns it? At the table she can ask {read} “May I read?” or {listen} “May I listen?” before taking a part.' },
       { exercise: exercises[5] },
       { p: 'The captions are face up now. One reads **Ї́хній син і ї́хня до́нька**. The other reads **Ї́хня до́нька Софі́я**. Which one goes on the left?' },
-      { p: 'Two slips of paper can stand in for the missing strips. With the lines above covered, write the captions, lay one under each print and introduce both families aloud. Who owns the smaller print?' },
+      { scene: spread },
+      { p: 'Each strip has a flower for each child on the back. Two slips of paper can stand in for the missing strips. With the lines above covered, write the captions, lay one under each print and introduce both families aloud. Who owns the smaller print?' },
       { p: 'As Olena speaking for yourself and your brothers, how would you introduce Petro and Olha? Now you’re Nina. Can you ask the couple about their children and give their reply?' },
       { heading: 'On the backs' },
       { p: 'On the left, **Ї́хня до́нька Софі́я** means “Their daughter Sofiia”. The photo goes back to Iryna. On the right, **Ї́хній син і ї́хня до́нька** means “Their son and their daughter”. Did the ending change when you moved from the boy to the girl?' },
@@ -334,13 +343,13 @@ export const lesson: Lesson = {
       { p: 'For each line the order is son, daughter, photo, children. Only **його́** and **її́** stay the same all the way across.' },
       ...rows.slice(2).map(([title, ...forms]) => ({ p: `${title} — **${forms.join(', ')}**.` })),
       { heading: 'Words to recognise' },
-      { p: 'A question about the owner begins with “whose?” You’ll see **чий** with **син**, then {whose} for daughter, photo and children. In {whoseKids} “Whose children are these?” it’s the plural that matters. You only need to recognise the question.' },
+      { p: 'The four forms of “whose?” follow the same pattern. In **Чий син?** it means “Whose son?” The other forms are {whose} for daughter, photo and children. In {whoseKids} “Whose children are these?” it’s the plural that matters. You only need to recognise the question.' },
       { list: cards('relatives', 'onuk', 'onuchka', 'cousin') },
       { exercise: exercises[6] },
     ] },
     { id: 'work', title: 'Back at work', blocks: [
       { p: 'The back of the album has a pocket for work and study cards. On Andrii’s card Olena has written {programmerCard} “He’s a programmer.” On hers Andrii has written {studentCard} “She’s a student.”' },
-      { p: 'The next cards are from the visitors’ desk in lesson 14. These are different people. Under {robota} (work) and {profesiia} (profession), which person could a teacher introduce as a {koleha} (colleague) from the same school?' },
+      { p: 'The cards headed {robota} (work) and {profesiia} (profession) show the visitors from lesson 14. The two teachers work at the same school. Each can introduce the other as a {koleha} (colleague).' },
       { pictures: [
         staff('teachers', 'vchytel-pair', 'an open book'), staff('students', 'student-pair', 'a notebook and pencil'),
         staff('engineers', 'inzhener-pair', 'a bridge'), staff('programmers', 'prohramist-pair', 'a computer'),
@@ -355,7 +364,7 @@ export const lesson: Lesson = {
     text: [
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and phrases about [everyday life](${anna}ph-essential/), [places](${anna}ph-places/), [education](${anna}ph-education/) and [work](${anna}ph-work/). We trimmed the clips, adjusted the volume and joined her words for the reply about Andrii’s wife and the phrases about a son.`,
       `Halia Raptova reads ${linked('halia')} for the Shtooka Project, recorded by Nicolas Vion ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Andriana (Po ukraińsku) recorded ${linked('andriana')} for Lingua Libre ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
-      `A computer-made voice reads lines for which we found no human recording. HolosTTS (MIT) uses a voice from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `A computer-made voice reads these lines for which we found no human recording — ${Object.values(recordings).filter(r => r.source === holos).map(r => '«' + r.uk + '»').join(', ')}. HolosTTS (MIT) uses a voice from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
       'Learn Ukrainian drew the album, work cards and handwriting. Two prints are based on objects in the Ivan Honchar Museum in Kyiv. The framed picture follows [The Family of Pavlo Petrenko](https://honchar.org.ua/collections/detail/1180) by Panas Yarmolenko, 1941, and the ram follows [a vessel from Pistyn](https://honchar.org.ua/collections/detail/2977). Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],
   },
