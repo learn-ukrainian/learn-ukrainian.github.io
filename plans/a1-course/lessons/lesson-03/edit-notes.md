@@ -131,8 +131,8 @@ Every conversation is heard in whole lines: Olena is Leda, Nina is Zephyr, Vira 
 
 | Before | After | Why |
 | --- | --- | --- |
-| Exercise 14: Vira asks your name and says nothing to the answer, and you speak twice in a row | Vira answers **Ду́же приє́мно!**, then a direction: “You show Vira the group photo.” | Each line answers what was just said or shown. The phrase is known from lesson 1. The instruction says so, and the list “By ear” has it, because ж and є come in lesson 5. |
-| At the door Nina says her name and the scene stops | “Vira smiles and comes in. Now she and Nina know each other’s names.” | Vira hears the answer. |
+| Exercise 14: Vira asks your name and says nothing to the answer, and you speak twice in a row | Vira answers **Ду́же приє́мно!**, then a direction: “You show Vira the group photo.” | Each line answers what was just said or shown. The phrase is known from lesson 1. The list “By ear” has it, because ж and є come in lesson 5. |
+| At the door Nina says her name and the scene stops | Vira answers **Ду́же приє́мно!** here too, and the text says that the reply is from lesson 1 | Nobody asks a name and ignores the answer. |
 | Three computer-made voices in the credits | Four, with Sulafat | Vira has her own voice. |
 
 Questions for the owner: none
