@@ -109,6 +109,7 @@ MISHEARD = {
     "f6a129da3c3ca273a9863ab8a2c9b68f8a40a00cd7bcff61eec4b1863f65f1b0": ("зо́шит", "зоши́т"),
     "460280e78a73198f4deba64d618868561cf883cb7fbadadc166d5214dc6a20a0": ("дя́кую", "дяку́ю"),
     "41bcfe9d6aa61a707455566e64e32048102d720ff78b6b9b6de3ff62d7daf439": ("дя́кую", "дяку́ю"),
+    # Lesson 7, thanks-open.mp3: first vowel −14.3 dB, 308 Hz, 240 ms; second −18.4 dB, 174 Hz, 160 ms.
     "11bf68d069acebceed49297f6f4fb808017ae453a972fcc036e8ab565f202bb4": ("дя́кую", "дяку́ю"),
     "ec7831af34fe10d80fa2d76884d9c8711e1b48f16ce49c117fb51df4e3b44dc3": ("дя́кую", "дяку́ю"),
     "67e85e89596c728ec7cedfe471165e17e5cf789521efeeb7750799911dda14e9": ("дя́кую", "дяку́ю"),
