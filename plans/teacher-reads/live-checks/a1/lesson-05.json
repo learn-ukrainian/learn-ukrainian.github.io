@@ -4,5 +4,5 @@
   "checked_at": "2026-12-27T15:41:41Z",
   "fingerprint": "sha256-v2-b64:bUUBmk4BR7lCW5Hbog0iDf-lgLVNh8oRulBB5FndiHQ",
   "checked_by": "claude-opus-5-6",
-  "note": "Seen as public version 1.0 at 1280 and 390 px in Chrome. No console error; the visit counter was blocked. The 25 sound files that the page names are the same as on main by checksum. At 1280 px the visible word buttons outside the exercises played. The browser test gave right answers at 1280 px and wrong ones at 390 px. Not tested: play buttons inside exercises, the letter grid, watch and repeat, handwriting, Safari, night colors, listening by ear"
+  "note": "The footer says Version 1.0 at 1280 and 390 px in Chrome. These functions of site/e2e/support/a1-lesson.ts found no fault: openLesson, lookAt and accessibility at both widths, listen and solve with right answers at 1280 px, solve with wrong answers at 390 px. The 25 sound files that the page names are the same as on main by checksum. Not tested: whatever these functions skip, Safari, night colors, listening by ear"
 }
