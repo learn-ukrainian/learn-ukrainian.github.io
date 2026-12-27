@@ -61,7 +61,6 @@ const own = {
   'moie-misto-kyiv': leda('Моє́ мі́сто — Ки́їв.', 'My city is Kyiv.'),
   dobranich: leda('Добра́ніч!', 'Good night!'),
   // Leda also reads the captions.
-  'kyiv-stolytsia': leda('Ки́їв — столи́ця.', 'Kyiv is the capital.'),
   'a-tse-andrii': leda('А це Андрі́й.', 'And this is Andrii.'),
   'tse-ukraina': leda('Це Украї́на.', 'This is Ukraine.'),
   'mii-kit': leda('мій кіт', 'my cat'),
@@ -82,10 +81,10 @@ const cards = (...keys: Key[]) => keys.map(key => ({ ...sound(key), en: recordin
 const sounds = Object.fromEntries((Object.keys(recordings) as Key[]).map(key => [key, sound(key)]));
 
 type Choice = [text: string, why: string];
-function ask(question: string, key: Key, right: Choice, others: Choice[], image?: LessonPicture) {
+function ask(question: string, key: Key | null, right: Choice, others: Choice[], image?: LessonPicture) {
   const choices = [right, ...others];
   return {
-    question, image, sounds: [sound(key)],
+    question, image, sounds: key ? [sound(key)] : undefined,
     options: choices.map(([text], index) => ({ text, correct: index === 0 })),
     optionWhy: choices.map(([, why]) => why),
   };
@@ -170,7 +169,7 @@ const wall = [
   ask('What stretches all the way to the horizon?', 'more', ['мо́ре', 'The boat is out at sea.'], [
     ['мі́сто', 'There are no buildings in view.'], ['магази́н', 'A shop would have a door.'],
   ], prints.sea),
-  ask('Which line says that Kyiv is the capital?', 'kyiv-stolytsia', ['Ки́їв — столи́ця.', 'The word after the dash means “capital city”.'], [
+  ask('Which line says that Kyiv is the capital?', null, ['Ки́їв — столи́ця.', 'The word after the dash means “capital city”.'], [
     ['Моє́ мі́сто — Ки́їв.', 'That names Mariia’s city. It says nothing about a capital.'], ['Це Украї́на.', 'That names the country.'],
   ], prints.city),
 ];
@@ -285,7 +284,7 @@ export const lesson: Lesson = {
     {
       id: 'names', title: 'A name and a place',
       blocks: [
-        { pictures: [{ ...prints.city, caption: '{kyiv-stolytsia} Kyiv is the capital.' }] },
+        { pictures: [{ ...prints.city, caption: '**Ки́їв — столи́ця.** Kyiv is the capital.' }] },
         { p: 'The city is {kyiv} and the country is {ukraina} (Ukraine). The word **столи́ця** means “capital city”. In this caption the dash stands where English has “is”.' },
         { p: 'Mariia signs the first line of her card. On the second she names the city in her photograph.' },
         { table: [['{mene-zvaty-mariia}', 'My name is Mariia.'], ['{moie-misto-kyiv}', 'My city is Kyiv.']] },
@@ -356,7 +355,7 @@ export const lesson: Lesson = {
           { ...sound('moi'), en: 'my · мої́ дру́зі (my friends)' },
         ], columns: 2 },
         { list: cards('misto', 'velykyi', 'malenkyi', 'harnyi', 'more', 'pysaty'), columns: 2 },
-        { table: [['**столи́ця**', 'capital city'], ['{kyiv-stolytsia}', 'Kyiv is the capital.']] },
+        { table: [['**столи́ця**', 'capital city'], ['**Ки́їв — столи́ця.**', 'Kyiv is the capital.']] },
         { heading: 'More words from this lesson' },
         { list: cards('rechennia', 'tekst', 'imia', 'mene-zvaty', 'slovo', 'zhurnal', 'shkola'), columns: 2 },
         { table: [['{litera}', 'letter'], ['**алфа́віт**', 'alphabet']] },

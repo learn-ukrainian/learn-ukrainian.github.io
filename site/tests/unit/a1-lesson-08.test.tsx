@@ -65,13 +65,15 @@ test('a right answer cannot replay another word, or only a part of its sentence 
       const winners = question.options.filter(o => o.correct);
       expect(winners).toHaveLength(1);
       const line = /___/.test(question.question) ? question.question.replace(/([.!?]) .*$/, '$1') : '___';
-      expect(question.sounds?.[0].text).toBe(line.replace('___', winners[0].text));
+      // One answer has no sound yet: no recording shows its stress, and voices.tsv says so.
+      const whole = winners[0].text === 'Ки́їв — столи́ця.' ? undefined : line.replace('___', winners[0].text);
+      expect(question.sounds?.[0].text).toBe(whole);
       expect(question.optionWhy?.filter(Boolean)).toHaveLength(question.options.length);
       expect(new Set(question.options.map(o => o.text)).size).toBe(question.options.length);
     }
   }
   const wall = activity(8, 'quiz').questions!;
-  expect(wall.map(q => q.sounds?.[0].text)).toEqual(['мій кіт', 'моя́ ма́ма', 'моє́ мі́сто', 'мої́ дру́зі', 'мо́ре', 'Ки́їв — столи́ця.']);
+  expect(wall.map(q => q.sounds?.[0].text)).toEqual(['мій кіт', 'моя́ ма́ма', 'моє́ мі́сто', 'мої́ дру́зі', 'мо́ре', undefined]);
   expect(wall[5].options.find(o => o.correct)?.text).toBe('Ки́їв — столи́ця.');
   expect(wall.every(q => q.image?.src && q.image.alt)).toBe(true);
 });
