@@ -25,6 +25,6 @@ Give each partner just one identity. Keep both sets of model replies covered. As
 
 ## After the recording checks
 
-The two Ninas still say the same words. The host’s opening turn and the visitor’s full surname reply stay in print in both the conversation and the ordering exercise. The learner can play the visitor’s greeting and the request to repeat. The dictionary now has Anna Ohoiko’s “My name is …” as a separate model.
+The two Ninas still say the same words, each in her own voice. Every turn of the conversation and every tile of the ordering exercise plays. The dictionary now has Anna Ohoiko’s “My name is …” as a separate model.
 
-The question asking permission and the reply about reading also stay in print. The choices and feedback work without sound. The classroom quiz has no listening instruction. The question about the pencil uses the take from lesson 16. The other recording of the teacher title comes from lesson 14. The visitor’s greeting and the answer about America have new takes.
+Whole lines that no person has recorded are read by Google voices, one voice for each person in the scene. No recording is joined from two. Every right answer of the classroom quiz plays as a whole line. The other recording of the teacher title comes from lesson 14.

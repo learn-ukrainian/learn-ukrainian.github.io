@@ -7,7 +7,7 @@ import { desk, picture, type ObjectName } from './pictures';
 
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
-const holos = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
+const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 const bare = (text: string) => text.replaceAll('́', '');
 const fromPage = (page: string) => (uk: string, en: string) => ({ uk, en, voice: 'anna', source: anna + page });
 const essential = fromPage('ph-essential/');
@@ -15,7 +15,9 @@ const work = fromPage('ph-work/');
 const education = fromPage('ph-education/');
 const places = fromPage('ph-places/');
 const halia = (uk: string, en: string) => ({ uk, en, voice: 'halia', source: commons + 'Uk-' + bare(uk) + '.ogg' });
-const line = (uk: string, en: string) => ({ uk, en, voice: 'female-mezzo-senior-warm', source: holos });
+const google = (name: string) => (uk: string, en: string) => ({ uk, en, voice: `computer-${name}`, source: gemini });
+const leda = google('Leda');
+const zephyr = google('Zephyr');
 const again = { vona: { ...first.vona, en: 'she, it' }, ni: first.ni, tut: first.tut, de: first.de, khto: first.khto };
 
 export const recordings = {
@@ -57,24 +59,50 @@ export const recordings = {
   tekst: halia('текст', 'text'),
   rechennia: halia('ре́чення', 'sentence'),
   pysaty: halia('писа́ти', 'to write'),
-  ask: line('Чи це мій зо́шит?', 'Is this my notebook?'),
-  deny: line('Ні, це не зо́шит.', 'No, it isn’t a notebook.'),
-  where: line('А де зо́шит?', 'Then where’s the notebook?'),
-  here: line('Він тут.', 'It’s here.'),
-  pen: line('А ру́чка?', 'What about the pen?'),
-  there: line('Вона́ там.', 'It’s there.'),
-  photo: line('А моє́ фо́то?', 'And my photo?'),
-  found: line('Воно́ тут!', 'It’s here!'),
-  wherebook: line('Де зо́шит?', 'Where’s the notebook?'),
-  wherepen: line('Де ру́чка?', 'Where’s the pen?'),
-  wherephoto: line('Де фо́то?', 'Where’s the photo?'),
-  with: line('Чи це зо́шит?', 'Is this a notebook?'),
-  correction: line('Ні, це не зо́шит, це ру́чка.', 'No, it isn’t a notebook, it’s a pen.'),
-  choice: line('Це ру́чка чи оліве́ць?', 'Is this a pen or a pencil?'),
-  negative: line('Ні, це оліве́ць.', 'No, it’s a pencil.'),
-  no: line('Ні, це фо́то.', 'No, it’s a photo.'),
-  notpen: line('Це не ру́чка, це оліве́ць.', 'It isn’t a pen, it’s a pencil.'),
-  notphoto: line('Це не фо́то, це ру́чка.', 'It isn’t a photo, it’s a pen.'),
+  ask: leda('Чи це мій зо́шит?', 'Is this my notebook?'),
+  deny: zephyr('Ні, це не зо́шит.', 'No, it isn’t a notebook.'),
+  where: leda('А де зо́шит?', 'Then where’s the notebook?'),
+  here: zephyr('Він тут.', 'It’s here.'),
+  pen: leda('А ру́чка?', 'What about the pen?'),
+  there: zephyr('Вона́ там.', 'It’s there.'),
+  photo: leda('А моє́ фо́то?', 'And my photo?'),
+  found: zephyr('Воно́ тут!', 'It’s here!'),
+  wherebook: leda('Де зо́шит?', 'Where’s the notebook?'),
+  wherepen: leda('Де ру́чка?', 'Where’s the pen?'),
+  wherephoto: leda('Де фо́то?', 'Where’s the photo?'),
+  with: leda('Чи це зо́шит?', 'Is this a notebook?'),
+  correction: zephyr('Ні, це не зо́шит, це ру́чка.', 'No, it isn’t a notebook, it’s a pen.'),
+  choice: leda('Це ру́чка чи оліве́ць?', 'Is this a pen or a pencil?'),
+  negative: leda('Ні, це оліве́ць.', 'No, it’s a pencil.'),
+  no: leda('Ні, це фо́то.', 'No, it’s a photo.'),
+  notpen: leda('Це не ру́чка, це оліве́ць.', 'It isn’t a pen, it’s a pencil.'),
+  notphoto: leda('Це не фо́то, це ру́чка.', 'It isn’t a photo, it’s a pen.'),
+  whothis: zephyr('Хто це?', 'Who’s this?'),
+  mycolleague: leda('Це мій коле́га.', 'This is my colleague.'),
+  whatthis: leda('Що це?', 'What’s this?'),
+  mywork: zephyr('Це моя́ робо́та.', 'This is my work.'),
+  bluebook: zephyr('Ні, це кни́жка.', 'No, it’s a book.'),
+  without: leda('Це зо́шит?', 'Is this a notebook?'),
+  either: leda('Зо́шит або́ словни́к, будь ла́ска.', 'A notebook or a dictionary, please.'),
+  mynotebook: zephyr('Це мій зо́шит.', 'This is my notebook.'),
+  mypen: zephyr('Це моя́ ру́чка.', 'This is my pen.'),
+  penhere: zephyr('Вона́ тут.', 'It’s here.'),
+  bookthere: zephyr('Він там.', 'It’s there.'),
+  photothere: zephyr('Воно́ там.', 'It’s there.'),
+  youhere: zephyr('Ти тут?', 'Are you here?'),
+  noandyou: leda('Ні. А ти?', 'No. And you?'),
+  andyou: leda('А ти?', 'And you?'),
+  myzoshyt: leda('мій зо́шит', 'my notebook'),
+  myolivets: leda('мій оліве́ць', 'my pencil'),
+  myslovnyk: leda('мій словни́к', 'my dictionary'),
+  myruchka: leda('моя́ ру́чка', 'my pen'),
+  myknyzhka: leda('моя́ кни́жка', 'my book'),
+  myknyha: leda('моя́ кни́га', 'my book'),
+  myfoto: leda('моє́ фо́то', 'my photo'),
+  mymisto: leda('моє́ мі́сто', 'my city'),
+  myimia: leda('моє́ ім’я́', 'my first name'),
+  ukrmova: leda('украї́нська мо́ва', 'Ukrainian language'),
+  ukrtext: leda('украї́нський текст', 'Ukrainian text'),
 };
 const words = {
   ...recordings,
@@ -220,8 +248,8 @@ export const lesson: Lesson = {
     {
       id: 'cards', title: 'The cards left on the table',
       blocks: [
-        { p: 'The class has been talking about work. Nina holds up a picture of a man. **Хто це?** (“Who’s this?”) Olena knows him. **Це мій коле́га.** (“This is my colleague.”)' },
-        { p: 'Next comes a page in Nina’s handwriting. **Що це?** (“What’s this?”) **Це моя́ робо́та.** (“This is my work.”)' },
+        { p: 'The class has been talking about work. Nina holds up a picture of a man. {whothis} (“Who’s this?”) Olena knows him. {mycolleague} (“This is my colleague.”)' },
+        { p: 'Next comes a page in Nina’s handwriting. {whatthis} (“What’s this?”) {mywork} (“This is my work.”)' },
         { heading: 'Who’s this?' },
         { p: 'Each picture has a job title on the back. Five cards give two forms, one for a man and one for a woman. The driver’s card shows just the one used for the man in the picture.' },
         { list: cards(...roles) },
@@ -238,7 +266,7 @@ export const lesson: Lesson = {
         { p: 'The bag blocks Olena’s view of the notebook. All she can see is a blue corner sticking out from under the handout. Nina is beside the table.' },
         { table: talk.map((key, index) => [index % 2 ? 'Nina' : 'Olena', `{${key}}`, words[key].en]) },
         { scene: desk(true) },
-        { p: 'The blue corner belongs to a book. Nina could also have answered **Ні, це кни́жка.** (“No, it’s a book.”) The photo was under the same sheet. The pen had slipped off the table onto the chair.' },
+        { p: 'The blue corner belongs to a book. Nina could also have answered {bluebook} (“No, it’s a book.”) The photo was under the same sheet. The pen had slipped off the table onto the chair.' },
       ],
     },
     {
@@ -266,13 +294,13 @@ export const lesson: Lesson = {
         { p: 'The form goes with the noun, whoever is speaking. A woman says **мій зо́шит** for her notebook. A man says **моя́ ру́чка** for his pen.' },
         { heading: 'Masculine nouns and “my”' },
         { p: 'If you say **мій зо́шит**, use {vin} for “it”.' },
-        { p: '**мій зо́шит** · **мій оліве́ць** · **мій словни́к**' },
+        { p: '{myzoshyt} · {myolivets} · {myslovnyk}' },
         { heading: 'Feminine nouns and “my”' },
         { p: 'If you say **моя́ ру́чка**, use {vona} for “it”.' },
-        { p: '**моя́ ру́чка** · **моя́ кни́жка** · **моя́ кни́га**' },
+        { p: '{myruchka} · {myknyzhka} · {myknyha}' },
         { heading: 'Neuter nouns and “my”' },
         { p: 'If you say **моє́ фо́то**, use {vono} for “it”.' },
-        { p: "**моє́ фо́то** · **моє́ мі́сто** · **моє́ ім’я́**" },
+        { p: "{myfoto} · {mymisto} · {myimia}" },
         { scene: scene('ram-and-schoolbooks') },
         { p: 'The two notebooks by the window are different shades of blue. For either one, Olena could ask {ask}' },
         { exercise: exercises[3] },
@@ -282,7 +310,7 @@ export const lesson: Lesson = {
       id: 'guesses', title: 'A loose label',
       blocks: [
         { p: 'One label has come loose again. Mariia can barely read it and thinks it says “notebook”. There are two ways she can ask.' },
-        { table: [...show(['with']), ['Це зо́шит?', recordings.with.en]] },
+        { table: show(['with', 'without']) },
         { p: 'At the start, {chy} tells you straight away to expect a yes-or-no question. Without it, the speaker’s voice makes the question clear. In writing, both have a question mark.' },
         { p: 'Nina turns the label round. It belongs on the pen.' },
         { row: [sound('correction')] },
@@ -290,16 +318,16 @@ export const lesson: Lesson = {
         { p: '{ni} answers the question. It can stand alone. The word {ne} means “not” and comes just before the noun Nina rules out. Then she says what the object is.' },
         { heading: 'A pen or a pencil?' },
         { p: 'Something else is poking out of a side pocket. This time Mariia offers a choice.' },
-        { table: show(['choice']) },
+        { list: cards('choice') },
         { p: 'In a question like this, {chy} is the usual word for “or”. Nina’s answer could be just {olivets}.' },
-        { p: 'Later, Mariia needs something flat to slip under the photo so it won’t bend. **Зо́шит або́ словни́к, будь ла́ска.** (“A notebook or a dictionary, please.”) Here {abo} means “or”. Either one will do.' },
+        { p: 'Later, Mariia needs something flat to slip under the photo so it won’t bend. {either} (“A notebook or a dictionary, please.”) Here {abo} means “or”. Either one will do.' },
         { exercise: exercises[4] },
       ],
     },
     {
       id: 'writing', title: 'Inside the textbook',
       blocks: [
-        { p: 'Nina opens the book at a tab marked **украї́нська мо́ва** (“Ukrainian language”). The heading over the passage is **украї́нський текст** (“Ukrainian text”).' },
+        { p: 'Nina opens the book at a tab marked {ukrmova} (“Ukrainian language”). The heading over the passage is {ukrtext} (“Ukrainian text”).' },
         { p: 'The passage is the {tekst}. It has three sentences. Nina has underlined the first {rechennia}, “sentence”, in blue.' },
         { scene: {
           width: 520, height: 224,
@@ -315,7 +343,7 @@ export const lesson: Lesson = {
             <path d="M90 73 Q205 78 327 72" fill="none" stroke="#2265a2" stroke-width="4"/>`,
         } },
         { p: 'Below it is **Впра́ва 3** (“Exercise 3”). It’s a chance to practise how to write, {pysaty}. Nina has to replace the notebook with something else in the second sentence. With a pen instead of a notebook, even the next sentence changes.' },
-        { table: [['**Це мій зо́шит.**', '**Він тут.**'], ['**Це моя́ ру́чка.**', '**Вона́ тут.**']] },
+        { table: [['{mynotebook}', '{here}'], ['{mypen}', '{penhere}']] },
         { heading: 'Three labels in joined writing' },
         { p: 'On the left are the printed labels in italics. On the right Nina joins the letters as she did on her name card. She leaves off the stress marks. In the first word, the last two letters, **и** and **т**, have much the same shapes on both sides.' },
         { scene: {
@@ -361,14 +389,14 @@ export const lesson: Lesson = {
         { heading: 'Beside the chair' },
         { p: 'Now it’s your partner’s turn to answer, or you can play both parts. From beside the chair, how would you answer all three questions? Can you say the replies before you look at the right column?' },
         { table: [
-          ['Де зо́шит?', 'Він там.'],
-          ['Де ру́чка?', 'Вона́ тут.'],
-          ['Де фо́то?', 'Воно́ там.'],
+          ['{wherebook}', '{bookthere}'],
+          ['{wherepen}', '{penhere}'],
+          ['{wherephoto}', '{photothere}'],
         ] },
         { p: 'The pen is now here beside you. The notebook and photo are over there. In each reply the last word changes, but the first stays the same.' },
         { p: 'What if Olena asks about the blue book instead? How would you point it out from beside the chair?' },
         { heading: 'And you?' },
-        { p: 'Before class Nina sent Olena a message. **Ти тут?** (“Are you here?”) Olena was still on the bus. **Ні. А ти?** (“No. And you?”) With **А ти?** Olena asks Nina the same question back.' },
+        { p: 'Before class Nina sent Olena a message. {youhere} (“Are you here?”) Olena was still on the bus. {noandyou} (“No. And you?”) With {andyou} Olena asks Nina the same question back.' },
       ],
     },
   ],
@@ -378,7 +406,7 @@ export const lesson: Lesson = {
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the job titles in pairs and many of the other words. Her recordings come from [work](${anna}ph-work/), [education](${anna}ph-education/), [places](${anna}ph-places/) and [essential words](${anna}ph-essential/).`,
       `Halia Raptova recorded ${reads('halia')} with Nicolas Vion. Svitlana Churak recorded ${reads('svitlana')}. Both recorded for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
       `For Lingua Libre, Tohaomg recorded ${reads('tohaomg')} ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) and Andriana recorded ${reads('andriana')} ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The recordings were trimmed and their volume adjusted.`,
-      `The conversation and the other complete sentences use a computer-made voice. HolosTTS (MIT), voice from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `All the spoken sentences are read by two computer-made voices from [Google Gemini](${gemini}), called Leda and Zephyr.`,
       'Learn Ukrainian drew the table, the six objects and the handwriting. The ram beside the books is based on [a vessel from Pistyn](https://honchar.org.ua/collections/detail/2977) in the Ivan Honchar Museum in Kyiv. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],
   },

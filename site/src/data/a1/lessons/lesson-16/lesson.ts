@@ -5,47 +5,43 @@ import type { Lesson, LessonPicture } from '../../../../trail-post/lesson/lesson
 import { cover, desk, ear, follow, hidden, page, pencilCue, prompts, readingSpeeds, reveal, roles } from './pictures';
 
 const anna = 'https://www.ukrainianlessons.com/';
-const pack = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
+const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 const bare = (text: string) => text.replaceAll('́', '');
 const ohoiko = (uk: string, en: string, page = 'ph-essential') => ({ uk, en, voice: 'anna', source: anna + page + '/' });
 const commons = (uk: string, en: string, voice = 'halia') =>
   ({ uk, en, voice, source: 'https://commons.wikimedia.org/wiki/File:Uk-' + bare(uk) + '.ogg' });
-const line = (uk: string, en: string) => ({ uk, en, voice: 'female-mezzo-senior-warm', source: pack });
+const google = (name: string) => (uk: string, en: string) => ({ uk, en, voice: `computer-${name}`, source: gemini });
+const leda = google('Leda');
+const zephyr = google('Zephyr');
 
 export const recordings = {
   university: ohoiko('університе́т', 'university', 'ph-education'),
-  native: ohoiko('Моя́ рі́дна мо́ва — англі́йська.', 'My native language is English.', 'episode21'),
-  check: line('Чи це зо́шит?', 'Is this a notebook?'),
-  here: line('Він тут.', 'It’s here.'),
-  either: commons('або́', 'or'),
+  check: leda('Чи це зо́шит?', 'Is this a notebook?'),
+  here: leda('Він тут.', 'It’s here.'),
   please: ohoiko('будь ла́ска', 'please'),
   ruchka: ohoiko('ру́чка', 'pen', 'ph-education'),
   olivets: ohoiko('оліве́ць', 'pencil', 'ph-education'),
   slovnyk: ohoiko('словни́к', 'dictionary', 'ph-education'),
   pidruchnyk: ohoiko('підру́чник', 'textbook', 'ph-education'),
   number: commons('но́мер', 'number'),
-  page: line('Це впра́ва.', 'This is an exercise.'),
-  start: line('Слу́хайте, будь ла́ска.', 'Please listen.'),
+  page: leda('Це впра́ва.', 'This is an exercise.'),
+  start: leda('Слу́хайте, будь ла́ска.', 'Please listen.'),
   vybachte: ohoiko('Ви́бачте!', 'Excuse me! Sorry!'),
-  lost: ohoiko('Я не розумі́ю.', 'I don’t understand.', 'ph-language'),
-  askFirst: line('Мо́жна запита́ти?', 'May I ask a question?'),
-  goAhead: line('Так, будь ла́ска.', 'Yes, go ahead.'),
-  readQuestion: line('Тре́ба чита́ти?', 'Do I need to read?'),
-  correct: line('Ні, тре́ба слу́хати.', 'No, you need to listen.'),
-  repeat: ohoiko('Повторі́ть, будь ла́ска!', 'Please say that again!', 'episode11'),
-  listenAgain: line('Тре́ба слу́хати.', 'You need to listen.'),
+  askFirst: zephyr('Мо́жна запита́ти?', 'May I ask a question?'),
+  goAhead: leda('Так, будь ла́ска.', 'Yes, go ahead.'),
+  readQuestion: zephyr('Тре́ба чита́ти?', 'Do I need to read?'),
+  correct: leda('Ні, тре́ба слу́хати.', 'No, you need to listen.'),
+  listenAgain: leda('Тре́ба слу́хати.', 'You need to listen.'),
   diakuiu: ohoiko('Дя́кую!', 'Thank you!'),
-  apology: line('Проба́чте мені́!', 'I’m sorry!'),
-  readNow: line('Чита́йте, будь ла́ска!', 'Please read!'),
-  reading: line('Я чита́ю.', 'I’m reading.'),
-  listening: line('Я слу́хаю.', 'I’m listening.'),
-  slowly: line('Чита́йте пові́льно, будь ла́ска!', 'Please read slowly!'),
-  what: line('Скажі́ть, будь ла́ска, що це?', 'Please tell me, what’s this?'),
-  ready: line('Кажі́ть, я слу́хаю.', 'Go ahead, I’m listening.'),
-  how: line('Як це сказа́ти украї́нською?', 'How do you say this in Ukrainian?'),
-  know: ohoiko('Я зна́ю!', 'I know!'),
-  pen: line('Це ру́чка.', 'It’s a pen.'),
-  unknown: ohoiko('Я не зна́ю.', 'I don’t know.'),
+  apology: zephyr('Проба́чте мені́!', 'I’m sorry!'),
+  readNow: leda('Чита́йте, будь ла́ска!', 'Please read!'),
+  reading: zephyr('Я чита́ю.', 'I’m reading.'),
+  listening: zephyr('Я слу́хаю.', 'I’m listening.'),
+  slowly: zephyr('Чита́йте пові́льно, будь ла́ска!', 'Please read slowly!'),
+  what: zephyr('Скажі́ть, будь ла́ска, що це?', 'Please tell me, what’s this?'),
+  ready: leda('Кажі́ть, я слу́хаю.', 'Go ahead, I’m listening.'),
+  how: zephyr('Як це сказа́ти украї́нською?', 'How do you say this in Ukrainian?'),
+  pen: zephyr('Це ру́чка.', 'It’s a pen.'),
   excuse: commons('ви́бачити', 'to excuse'),
   rozumity: ohoiko('розумі́ти', 'to understand'),
   permission: commons('мо́жна', 'may I, is it allowed'),
@@ -59,6 +55,17 @@ export const recordings = {
   forgive: commons('проба́чити', 'to forgive'),
   slow: commons('пові́льно', 'slowly'),
   povtoryty: ohoiko('повтори́ти', 'to repeat', 'ph-language'),
+  native: zephyr('Моя́ рі́дна мо́ва — англі́йська.', 'My native language is English.'),
+  sorryNina: zephyr('Ви́бачте!', 'Excuse me! Sorry!'),
+  lost: zephyr('Я не розумі́ю.', 'I don’t understand.'),
+  repeat: zephyr('Повторі́ть, будь ла́ска!', 'Please say that again!'),
+  thanksNina: zephyr('Дя́кую!', 'Thank you!'),
+  unknown: zephyr('Я не зна́ю.', 'I don’t know.'),
+  know: zephyr('Я зна́ю!', 'I know!'),
+  eitherOne: zephyr('Зо́шит або́ словни́к, будь ла́ска.', 'A notebook or a dictionary, please.'),
+  mayRepeat: zephyr('Мо́жна повтори́ти?', 'May I repeat it?'),
+  listenShort: leda('Слу́хайте!', 'Listen!'),
+  readShort: leda('Чита́йте!', 'Read!'),
 };
 type Key = keyof typeof recordings;
 const keys = Object.keys(recordings) as Key[];
@@ -174,7 +181,7 @@ export const lesson: Lesson = {
         { p: 'Six things are still on the table. The book of stories, **кни́жка**, has a star on the cover. The textbook, {pidruchnyk}, has an exercise on it. The dictionary, {slovnyk}, has alphabet tabs.' },
         { p: 'Nina needs something to slip under the loose sheet she’s writing on. Either of two things will do. Mariia holds one up and gives Nina a quick quiz before handing it over.' },
         { table: [
-          ['Nina', '**Зо́шит** {either} {slovnyk}, {please}.', '“A notebook or a dictionary, please.”'],
+          ['Nina', '{eitherOne}', '“A notebook or a dictionary, please.”'],
           mariia('check'),
         ] },
         { p: 'Nina nods. It is a notebook. She wants to know where the dictionary is, too. Mariia points. In her answer **Він** stands for **словни́к**.' },
@@ -193,13 +200,13 @@ export const lesson: Lesson = {
         { p: 'Here’s how the reading began. Where does Nina stop her? And whose voice should Nina hear next?' },
         { table: [
           mariia('start'),
-          ['Nina', '{vybachte} {lost} {askFirst}', '“Sorry! I don’t understand. May I ask a question?”'],
+          ['Nina', '{sorryNina} {lost} {askFirst}', '“Sorry! I don’t understand. May I ask a question?”'],
           mariia('goAhead'),
           nina('readQuestion'),
           mariia('correct'),
           nina('repeat'),
           mariia('listenAgain'),
-          nina('diakuiu'),
+          nina('thanksNina'),
         ] },
         { p: 'Nina looks across at Mariia’s page and turns to exercise 1. Now she can listen.' },
       ],
@@ -219,10 +226,10 @@ export const lesson: Lesson = {
         { heading: 'Who will say it again?' },
         { p: 'A classmate has just said a new word. Nina wants a turn to repeat it herself. Now imagine you missed the word. You want to hear it again.' },
         { table: [
-          ['Nina', '**Мо́жна повтори́ти?**', '“May I repeat it?”'],
+          ['Nina', '{mayRepeat}', '“May I repeat it?”'],
           turn('You', 'repeat'),
         ] },
-        { p: 'In both **Мо́жна запита́ти?** and **Мо́жна повтори́ти?**, the word after {permission} names what you’d like to do. The action is {ask}, “to ask a question”, or {povtoryty}, “to repeat”.' },
+        { p: 'In both {askFirst} and {mayRepeat}, the word after {permission} names what you’d like to do. The action is {ask}, “to ask a question”, or {povtoryty}, “to repeat”.' },
         { p: 'To ask the other person to say it again, Nina leaves out **мо́жна**. She uses **Повторі́ть** in place of **повтори́ти** and adds **будь ла́ска**.' },
         { exercise: { kind: 'quiz', name: 'Your turn or theirs?', instruction: 'Say what you’d like to happen next. Choose the Ukrainian line that will make it clear.', questions: requests } },
       ],
@@ -237,7 +244,7 @@ export const lesson: Lesson = {
         { table: [mariia('readNow')] },
         { p: 'Nina begins to read aloud. Halfway down the page, a classmate comes in and asks what Nina is doing. Now she can say this.' },
         { table: [nina('reading')] },
-        { p: 'In class you may hear just **Слу́хайте!** (“Listen!”) or **Чита́йте!** (“Read!”). Mariia adds “please” to both. Nina starts with **Я**, “I”, when she describes what she’s doing.' },
+        { p: 'In class you may hear just {listenShort} (“Listen!”) or {readShort} (“Read!”). Mariia adds “please” to both. Nina starts with **Я**, “I”, when she describes what she’s doing.' },
         { p: 'There’s another way Mariia can explain the task. In {listenAgain} the word {need} tells you what’s necessary. The action follows it. That’s why Nina could check her guess with {readQuestion}' },
         { exercise: { kind: 'match', name: 'Who says what?', instruction: 'Match each line to the speaker and the action. Then cover the English. When you hear a request, show what you would do.', ...actionPairs } },
         { heading: 'A little more time' },
@@ -311,9 +318,9 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the words for the desk and the university from [Education](${anna}ph-education/), the two words you typed and other [essential phrases](${anna}ph-essential/). The line about understanding and the word for repeating come from [Language](${anna}ph-language/). Her request to repeat comes from [episode 11](${anna}episode11/) and Nina’s language card from [episode 21](${anna}episode21/).`,
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the words for the desk and the university from [Education](${anna}ph-education/), the two words you typed and other [essential phrases](${anna}ph-essential/). The word for repeating comes from [Language](${anna}ph-language/).`,
       `Halia Raptova reads ${new Intl.ListFormat('en').format(halia)}. Nicolas Vion recorded her for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). The human recordings were trimmed and their volume adjusted.`,
-      `A computer-made voice reads the other classroom lines. HolosTTS uses a [donated voice](${pack}) from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `Some of the sentences are read by two computer-made voices from [Google Gemini](${gemini}), called Leda and Zephyr.`,
       'Learn Ukrainian drew the classroom and desk pictures. The two birds follow [a toy whistle](https://honchar.org.ua/collections/detail/1121) by Yurii Iliuk from Kosiv in the Ivan Honchar Museum in Kyiv ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).',
     ],
   },
