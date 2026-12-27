@@ -127,6 +127,7 @@ export function FillInQuestion({ sentence, answer, options = [] }: FillInQuestio
               }}
               draggable
               onDragStart={(e) => handleDragStart(e, option.text)}
+              onDragEnd={() => setDraggedOption(null)}
               onClick={() => handleSelect(option.text)}
               aria-label={option.text === '' ? 'empty' : undefined}
             >

@@ -17,7 +17,7 @@ import pytest
 
 from scripts.a1_course import check, course, sound, text, ukrainian
 from scripts.a1_course.exercises import RULES, exercise_faults
-from scripts.a1_course.page import ACUTE, Line, Page, plain, read_page
+from scripts.a1_course.page import ACUTE, Fault, Line, Page, plain, read_page
 
 SOUND = "/audio/a1/lesson-01/x.mp3"
 CARD = {"upper": "К", "lower": "к", "key_word": "ка́ва", "note": "coffee", "sound": SOUND, "video": "J7sGEI4-xJo",
@@ -418,6 +418,83 @@ SILENT = [  # an item of each type, with a line that has a word without a record
 ]  # fmt: skip
 
 
+def _print_faults(tmp_path: Path, parts: dict[str, dict], *lines: str) -> list[Fault]:
+    path = tmp_path / "index.html"
+    path.write_text(lesson(parts), encoding="utf-8")
+    page = read_page(path, 1)
+    silent = [(line, "no whole take") for line in lines]
+    return [
+        *exercise_faults(page, 1, {}, sound.printed_only(silent)),
+        *(Fault(1, place, reason) for place, reason in sound._silent_faults(page, silent, {})),
+    ]
+
+
+def test_each_final_mark_needs_its_own_row_but_the_quiz_counts_once(tmp_path: Path) -> None:
+    lines = ["Кафе́ відчи́нено?", "Кафе́ відчи́нено!", "Кафе́ відчи́нено."]
+    questions = [
+        {
+            "question": prompt,
+            "options": [option(line, line == answer) for line in lines],
+            "optionWhy": ["Ask.", "Call out.", "Tell."],
+        }
+        for answer, prompt in zip(lines, ["Ask.", "Call out.", "Tell."], strict=True)
+    ]
+    quiz = {"englishOnly": True, "questions": questions}
+    parts = {"Quiz": quiz, "StressWords": PARTS["StressWords"], "Anagram": PARTS["Anagram"]}
+    assert _print_faults(tmp_path, parts, *lines) == []
+    for missing in lines:
+        faults = _print_faults(tmp_path, parts, *(line for line in lines if line != missing))
+        assert [fault.place for fault in faults] == ["Exercise 1. Quiz"]
+    quiz["instruction"] = "Listen and choose."
+    assert _print_faults(tmp_path, parts, *lines)
+
+
+def test_door_labels_in_the_other_order_need_another_row(tmp_path: Path) -> None:
+    lines = ["ВХІД ВИХІД", "ВИХІД ВХІД"]
+    questions = [
+        {
+            "question": "Which door?",
+            "options": [option("A", True), option("B")],
+            "optionWhy": ["Yes.", "No."],
+            "image": {"alt": f"Door A on the left reads {left}. Door B on the right reads {right}."},
+        }
+        for left, right in (line.split() for line in lines)
+    ]
+    parts = {
+        "Quiz": {"englishOnly": True, "questions": questions},
+        "Anagram": PARTS["Anagram"],
+        "StressWords": PARTS["StressWords"],
+    }
+    assert _print_faults(tmp_path, parts, *lines) == []
+    assert [f.place for f in _print_faults(tmp_path, parts, lines[0])] == ["Exercise 1. Quiz"]
+
+
+def test_a_printed_answer_needs_its_exact_completed_sentence(tmp_path: Path) -> None:
+    line = "Це ви́хід."
+    fill = {
+        "englishOnly": True,
+        "items": [{"sentence": "Це ___.", "answer": "ви́хід", "options": ["ви́хід", "вхід"], "explanation": "Out."}],
+    }
+    typed = {"rows": [[*"вихідце"]], "items": [{"prompt": "This is the exit.", "answers": [line]}]}
+    for name, props in (("FillIn", fill), ("TypeWords", typed)):
+        parts = {name: props, "StressWords": PARTS["StressWords"], "Anagram": PARTS["Anagram"]}
+        assert _print_faults(tmp_path, parts, line) == []
+        for rows in ([], ["Це ви́хід?"], ["це вихід."]):
+            assert any(f.place == f"Exercise 1. {name}" for f in _print_faults(tmp_path, parts, *rows))
+
+
+def test_video_and_handwriting_cannot_raise_the_third_allowed_in_print(tmp_path: Path) -> None:
+    line = "Це ви́хід."
+    parts = {
+        "TypeWords": {"rows": [[*"вихідце"]], "items": [{"prompt": "This is the exit.", "answers": [line]}]},
+        "Anagram": PARTS["Anagram"],
+        "WatchAndRepeat": PARTS["WatchAndRepeat"],
+        "Handwriting": PARTS["Handwriting"],
+    }
+    assert [f.place for f in _print_faults(tmp_path, parts, line)] == ["exercises"]
+    assert _print_faults(tmp_path, {**parts, "StressWords": PARTS["StressWords"]}, line) == []
+
+
 def _item_faults(tmp_path: Path, name: str, props: dict, *silent: str) -> list[str]:
     """The faults of one exercise when these words have no recording."""
     cards = island("LetterGrid", {"letters": [{**CARD, "key_word": "ви́хід"}]})
@@ -628,6 +705,22 @@ def test_the_words_follow_the_word_table(
     row = {**ROW, "kind": kind, "teaches": "review" if kind == "review" else "letters"}
     code, out = run(tmp_path, capsys, page, table=table, row=row)
     assert (code, reason in out) == (1 if reason else 0, True), out
+
+
+def test_the_receipt_lists_printed_sentences_and_drops_stale_ones(tmp_path: Path) -> None:
+    folder = tmp_path / "lesson-01"
+    folder.mkdir()
+    path = tmp_path / "index.html"
+    line = "Це ви́хід."
+    path.write_text(lesson({}, text=f"<p>{line}</p>"), encoding="utf-8")
+    receipt = folder / "receipt.json"
+    receipt.write_text(json.dumps({"ukrainian": {**facts(path), "phrases": []}}), encoding="utf-8")
+    course_data = SimpleNamespace(table={"lessons.tsv": [ROW], "words.tsv": TABLE}.__getitem__, LETTERS=[])
+    header = "file\ttext\tspeaker\toriginal\n"
+    for rows, expected in [(f"\t{line}\tno recording\tjoined\n", {line: "joined"}), ("", {})]:
+        (folder / "voices.tsv").write_text(header + rows, encoding="utf-8")
+        check.check_lesson(1, [path], course_data, tmp_path, tmp_path, tmp_path, write=True)
+        assert json.loads(receipt.read_text()).get("in_print", {}) == expected
 
 
 def test_receipts_renew_sound_time_only_when_recording_changes(tmp_path: Path) -> None:
