@@ -52,7 +52,7 @@ Proposed `main-text` (42 Ukrainian words).
 >
 > **Ostap** — На обі́д борщ і варе́ники. А вече́рю готу́ю я!
 
-The last picture shows Nina with four empty plates and a brave smile.
+The first picture has one plate on the table, the eggs. In the second Hanna brings two more, the bread with cheese and the *сирники*. In the last picture Nina sits behind four empty plates with a brave smile.
 
 ## From the scene to the pattern
 
@@ -101,7 +101,7 @@ The last picture shows Nina with four empty plates and a brave smile.
 | --- | --- | --- | ---: |
 | 1 | MatchUpAloud | Recall мед, яйце́, м’я́со, сир, ма́сло, смета́на, ковбаса́ and пля́шка | 8 |
 | 2 | Quiz | Say what’s on the table and who’s cooking | 4 |
-| 3 | FillIn | Choose the meal for the time on the clock | 4 |
+| 3 | FillIn | Choose the meal from Hanna’s timetable | 4 |
 | 4 | FillIn | Complete lines with сні́дати, обі́дати, вече́ряти and готува́ти | 5 |
 | 5 | Quiz | Choose смачни́й, смачна́, сма́чно or Смачно́го! | 4 |
 | 6 | MatchUpAloud | Match бутербро́д, сіль, стра́ва, пе́рець, йо́гурт, си́рник and яє́чня | 7 |
@@ -117,7 +117,13 @@ Every option gets a reason. After the answer the learner hears the whole line. B
 3. What’s for lunch? **Борщ і варе́ники.** ✓ · Я́йця, сир і хліб. · Ри́ба й сала́т.
 4. Who’s cooking dinner? **Оста́п** ✓ · Га́нна · Ні́на. The learner then hears his line again: **А вече́рю готу́ю я!**
 
-**Exercise 3.** The clock shows the time in digits. The food in the line stays neutral, so only the time decides.
+**Exercise 3.** Print Hanna’s timetable and keep it open. Each line has a clock with the time in digits. The learner looks the time up in the timetable, because other families eat at other hours.
+
+| Hanna’s day | |
+| --- | --- |
+| 8:00–9:00 | сніда́нок |
+| 13:00–14:00 | обі́д |
+| 19:00–20:00 | вече́ря |
 
 1. 8:00. На ___ я їм хліб і сир. → **На сніда́нок я їм хліб і сир.** (обі́д, вече́рю)
 2. 13:00. На ___ ми їмо́ суп. → **На обі́д ми їмо́ суп.** (сніда́нок, вече́рю)
@@ -161,7 +167,7 @@ Then the learner tells a true day in three lines, one for each meal. Cards help:
 
 ## By hand
 
-Tomorrow’s menu for the fridge door: *На сніданок сирники. На обід борщ. На вечерю риба.* Print it in italics, then model it joined. The capital *Н* starts each line, and its middle stroke is a small loop between two uprights. In *сніданок* the *д* has its loop below the line. Copy once, then write your own menu for tomorrow. No new letters.
+Tomorrow’s menu for the fridge door: *На сніданок яйця. На обід борщ. На вечерю риба.* Print it in italics, then model it joined. The capital *Н* starts each line, and its middle stroke is a small loop between two uprights. In *сніданок* the *д* has its loop below the line. Copy once, then write your own menu for tomorrow. No new letters.
 
 ## Pictures
 
@@ -169,7 +175,7 @@ Reuse `kitchen`, `morning-clock` and `borshch` from `site/src/trail-post/art/reg
 
 New cover in light and dark: Nina at Hanna’s table, one plate in front of her and Hanna coming with the next two. Ostap is tying on an apron, his beard tucked into it.
 
-Also draw three clocks with three plates, the fridge door with the menu, Ostap’s basket, a caption picture for each verb and the seven words of exercise 6. The table has the same number of plates in every picture of the breakfast, plus one.
+Also draw three clocks with three plates, the fridge door with the menu, Ostap’s basket, a caption picture for each verb and the seven words of exercise 6. The plates at breakfast are one, then three, then four.
 
 ## Sound
 
@@ -258,5 +264,5 @@ Without a recording of a single word: none. Anna’s [Смачно́го!](https
 ## Open
 
 - Hanna’s *сирники* can be eaten with sour cream, honey or jam. That’s one English sentence beside the dictionary.
-- Writer — count the plates: eggs, cheese and bread, sirnyky, and one more for the last picture.
+- Writer — count the plates: one with eggs, then two more with bread and cheese and with sirnyky, then a fourth for the last picture.
 - Outline unchanged.

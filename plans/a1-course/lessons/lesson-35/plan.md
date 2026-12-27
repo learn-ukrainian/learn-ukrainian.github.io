@@ -4,7 +4,7 @@ Afterwards the learner can order a meal at a table, ask for a spoon or a glass t
 
 ## Situation
 
-Nina wants to thank Olena’s parents and has invited them out to dinner. The table is by the window and the menu is long. Nina orders two dishes at once, because she’s had nothing since breakfast. Her borshch arrives without a spoon. After the meal she and Bohdan both reach for the bill, and neither gives way. The waitress has been waiting for a gap in the conversation. Mariia paid while they were still eating.
+Nina wants to thank Olena’s parents and has invited them out to dinner. The table is by the window and the menu is long. Nina orders two dishes at once, because she’s had nothing since breakfast. Her borshch arrives without a spoon. After the meal she and Bohdan both reach for the bill, and neither gives way. The waitress has been waiting for a gap in the conversation. Mariia has slipped away to the till and is paying at this very moment.
 
 The waitress is a stranger, so everyone at the table says “ви” to her and she says it to them. Mariia doesn’t speak in this lesson.
 
@@ -58,7 +58,7 @@ Proposed `main-text` (47 Ukrainian words). A line in the text marks the end of t
 >
 > **Waitress** — Перепро́шую! Пла́тить па́ні Марі́я.
 
-Mariia is at the till with her purse open. She waves.
+Mariia stands at the till with a thousand-hryvnia note in her hand. She waves, and Nina puts her card away.
 
 ## From the scene to the pattern
 
@@ -83,7 +83,7 @@ Mariia is at the till with her purse open. She waves.
 
 **Paying.** Take the forms from the scene: **я плачу́, ти пла́тиш, він пла́тить, ми пла́тимо, ви пла́тите, вони́ пла́тять**. The *т* turns into *ч* only with *я*. The stress makes two words of one spelling. **Я плачу́!** with the stress at the end is “I’m paying”. With the stress at the start it’s “I’m crying”. Show the two pictures side by side, one with a card and one with an onion. The learner only says the first.
 
-**The bill.** In a café the word is *рахунок*. *Чек* is the slip from the till in lesson 33. **Ка́ртка чи готі́вка?** can be answered with one word.
+**The bill.** In a café the word is *рахунок*. *Чек* is the slip from the till in lesson 33. **Ка́ртка чи готі́вка?** is a question to understand. The learner answers by pointing.
 
 ## Words
 
@@ -100,7 +100,7 @@ Mariia is at the till with her purse open. She waves.
 - **Ви́бачте, пе́рець є? — Ні, нема́є. Є ті́льки сіль.** Nina asks the waitress.
 - The menu has three parts, *Сніданок*, *Обід* and *Вечеря*, with *яєчня*, *сирники*, *йогурт*, *бутерброд* and *молоко*. *Страва* and *перець* stand in exercise 1 and on the table.
 - **Як моро́зиво? — Норма́льно, але́ воно́ дороге́.** Two guests at the next table.
-- The bill is *дев’ятсот гривень*. Mariia pays with a thousand, and the change (*решта*) lies on the till. *Літр* stands on the jug of compote.
+- The bill is *дев’ятсот гривень*. Nina only offers her card. Mariia pays in cash, with a thousand, and the change (*решта*) lies on the till. *Літр* stands on the jug of compote.
 - **Дя́кую, це все.** ends the order. **Бува́й!** is Nina’s line to the café’s cat at the door.
 
 ## Exercises
@@ -126,7 +126,7 @@ Every option gets a reason. After the answer the learner hears the whole line. B
 3. Why does she order so much? **Я ду́же голо́дна!** ✓ · Я ду́же весе́ла! · Я не голо́дна.
 4. Who pays in the end? **Пла́тить па́ні Марі́я.** ✓ · Пла́тить Богда́н. · Пла́тить Ні́на.
 
-**Exercise 4.** The picture shows what’s missing, with its name in items 1–4 and without it in item 5. Two forms each, except in item 5, which offers two different things.
+**Exercise 4.** The picture shows what’s missing, with its name in items 1–4 and without it in item 5. Two forms each, except in item 5, which offers two different things. There the salt stands on the table, and a dotted outline of a knife marks the empty place.
 
 1. ло́жка. Мо́жна ___, будь ла́ска? → **Мо́жна ло́жку, будь ла́ска?** (ло́жка)
 2. виде́лка. Мо́жна ___, будь ла́ска? → **Мо́жна виде́лку, будь ла́ска?** (виде́лка)
@@ -173,7 +173,7 @@ Every option gets a reason. After the answer the learner hears the whole line. B
 >
 > **You** — Так, це все. Дя́кую!
 
-After the meal the learner says **Раху́нок, будь ла́ска.** and answers **Ка́ртка.** or **Готі́вка.** Then the roles change. The learner serves and Nina is the guest. At work even friends would hear “ви” here, so the scene says that Nina plays a stranger.
+After the meal the learner says **Раху́нок, будь ла́ска.** The waitress asks **Ка́ртка чи готі́вка?**, the learner taps the card or the notes in the picture, and she says **Ка́ртка? До́бре!** or **Готі́вка? До́бре!** Then the roles change. The learner serves and Nina is the guest. At work even friends would hear “ви” here, so the scene says that Nina plays a stranger.
 
 > **You** — До́брий день! Ось меню́. Що замовля́єте?
 >
@@ -201,7 +201,7 @@ Reuse `cafe`, `borshch` and `reader-and-cat` from `site/src/trail-post/art/regis
 
 New cover in light and dark: Nina and Bohdan each hold one end of the bill. Behind them, small and clear, Mariia at the till with her purse, looking back and smiling.
 
-Also draw the table without the spoon, seven labelled things, the menu, the drawer, the kitchen, the two pictures for the two stresses and three place settings for exercise 4. The person with the onion has only watery eyes, so nobody looks unhappy.
+Also draw the table without the spoon, seven labelled things, the menu, the drawer, the kitchen, the two pictures for the two stresses, a card beside some notes for exercise 8, and the table for each item of exercise 4. A dotted outline in its own shape marks each missing thing, so the knife in item 5 can be recognised without its name. The person with the onion has only watery eyes, so nobody looks unhappy.
 
 ## Sound
 
@@ -251,6 +251,8 @@ Without a recording of a single word: столо́ві при́лади. The sou
 | Leda | Waitress | Дя́кую! Ось ваш сто́лик. |
 | Leda | Waitress | Ва́ша пі́ца гото́ва! |
 | Leda | Waitress | Ні, нема́є. Є ті́льки сіль. |
+| Leda | Waitress | Ка́ртка? До́бре! |
+| Leda | Waitress | Готі́вка? До́бре! |
 | Zephyr | Nina | Тут є сто́лик? |
 | Zephyr | Nina | Тут ду́же приє́мно! |
 | Zephyr | Nina | Ковале́нко. |
@@ -290,8 +292,6 @@ Without a recording of a single word: столо́ві при́лади. The sou
 | Leda | Exercises | Ми пла́тимо ра́зом. |
 | Puck | You | Я ду́же голо́дний! |
 | Puck | You | Раху́нок, будь ла́ска. |
-| Puck | You | Ка́ртка. |
-| Puck | You | Готі́вка. |
 
 ## Language checks
 

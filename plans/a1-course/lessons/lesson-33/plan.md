@@ -143,7 +143,7 @@ Every option gets a reason. After the answer the learner hears the whole line. B
 
 1. How much is the water? **Три́дцять гри́вень.** ✓ · Сімдеся́т гри́вень. · Вісімдеся́т гри́вень.
 2. What costs the most? **Сир** ✓ · Я́йця · Шокола́д
-3. What wasn’t on Bohdan’s list? **Шокола́д** ✓ · Вода́ · Сир
+3. What costs eighty hryvnias? **Я́йця** ✓ · Вода́ · Шокола́д
 4. How much is it all together? **Три́ста гри́вень.** ✓ · Дві́сті гри́вень. · П’ятсо́т гри́вень.
 
 **Exercise 7.** The learner and the assistant are strangers.
@@ -252,11 +252,11 @@ Without a recording of a single word: none. The forms *води*, *молока*
 | Leda | Exercises | Три́дцять гри́вень. |
 | Leda | Exercises | Три́ста гри́вень. |
 | Leda | Exercises | Сир — сто два́дцять гри́вень. |
-| Leda | Exercises | Шокола́д — сімдеся́т гри́вень. |
+| Leda | Exercises | Я́йця — вісімдеся́т гри́вень. |
 | Puck | You, model requests | Пля́шка води́ й де́сять яє́ць, будь ла́ска. |
 | Puck | You, model requests | Кілогра́м м’я́са й п’ятсо́т гра́мів ковбаси́, будь ла́ска. |
 
-In exercise 6 items 2 and 3 play the line with its price, because *сир* and *шоколад* alone are words by people.
+In exercise 6 items 2 and 3 play the line with its price, because *сир* and *яйця* alone are words by people.
 
 ## Language checks
 

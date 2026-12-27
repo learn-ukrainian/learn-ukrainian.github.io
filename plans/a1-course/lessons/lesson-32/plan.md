@@ -68,9 +68,9 @@ He holds up one apple, one tomato and one onion. That keeps all the describing w
 
 **One costs, many cost.** **Скі́льки ко́штує кілогра́м?** asks about one kilo. **Скі́льки ко́штують помідо́ри?** asks about several tomatoes. *Картопля* stands in the singular, so it’s **Скі́льки ко́штує карто́пля?** That’s the only trap, and lesson 30 has prepared it.
 
-**The new point: how much of it.** After an amount the thing changes. Let the learner say **кілогра́м я́блук** first, then show the row.
+**The new point: a kilo of what?** After a weight the name of the food changes. Let the learner say **кілогра́м я́блук** first, then show the row.
 
-| On the list | After an amount |
+| On the list | After a weight |
 | --- | --- |
 | я́блука | кілогра́м я́блук |
 | гру́ші | кілогра́м груш |
@@ -80,9 +80,9 @@ He holds up one apple, one tomato and one onion. That keeps all the describing w
 | цибу́ля | кілогра́м цибу́лі |
 | мо́рква | кілогра́м мо́ркви |
 
-The form after an amount is called the **genitive**. Say the name once. English uses “of”, and Ukrainian uses the ending. The learner has met this form before in **без цу́кру** and in **п’ять гри́вень**. Learn each food with its kilo. Give no table of all endings.
+The form after a weight is called the **genitive**. Say the name once. English uses “of”, and Ukrainian uses the ending. The learner has met this form before in **без цу́кру** and in **п’ять гри́вень**. Learn each food with its kilo. Give no table of all endings.
 
-**Counting kilos.** The pattern is the one from *гривня, гривні, гривень*: **оди́н кілогра́м, два кілогра́ми, п’ять кілогра́мів**. For less there’s **сто гра́мів** and **дві́сті гра́мів**.
+**Counting kilos.** Now the weights themselves are counted, and the number decides their ending. The food after them stays in the genitive: **два кілогра́ми карто́плі**. The pattern is the one from *гривня, гривні, гривень*: **оди́н кілогра́м, два кілогра́ми, п’ять кілогра́мів**. For less there’s **сто гра́мів** and **дві́сті гра́мів**.
 
 **Buying.** In *купувати* the *-ува-* turns into *-у-*, as in **Марко́ малю́є.** from lesson 24. Give all six forms, because lesson 24 showed only that one: **я купу́ю, ти купу́єш, він купу́є, ми купу́ємо, ви купу́єте, вони́ купу́ють**. The thing you buy is in the accusative of lesson 29: **Я купу́ю ри́бу.** Several things stay as on the list: **Ні́на купу́є фру́кти.**
 
@@ -113,7 +113,7 @@ The form after an amount is called the **genitive**. Say the name once. English 
 | 2 | Quiz | Say what happened at the stall | 4 |
 | 3 | MatchUpAloud | Match ри́нок, паке́т, продаве́ць, дороги́й, деше́вий and сві́жий | 6 |
 | 4 | FillIn | Choose ко́штує or ко́штують | 5 |
-| 5 | FillIn | Complete an amount | 6 |
+| 5 | FillIn | Name the food after its weight | 6 |
 | 6 | FillIn | Complete four lines with *купувати* | 4 |
 | 7 | DialogueBox | Buy potatoes and tomatoes from the market woman | 8 |
 | 8 | TypeWords | Write ри́нок, паке́т, грам, кілогра́м and сві́жий by ear | 5 |
@@ -205,7 +205,7 @@ Wikimedia Commons, exact file titles. The licence stands on the page of each fil
 
 - Halia Raptova and Nicolas Vion, Shtooka, CC BY 3.0 US — `Uk-кілограм.ogg`, `Uk-грам.ogg`, `Uk-ринок.ogg`, `Uk-показати.ogg`, `Uk-купувати.ogg`, `Uk-продавець.ogg`, `Uk-пакет.ogg`, `Uk-весь.ogg`, `Uk-все.ogg`, `Uk-ціна.ogg`, `Uk-копійка.ogg`, `Uk-покупець.ogg`, `Uk-базар.ogg`, `Uk-половина.ogg`, `Uk-продавати.ogg`.
 
-Without a recording of a single word: продавчиня, покупни́ця. The forms after an amount are heard only in a whole phrase.
+Without a recording of a single word: продавчиня, покупни́ця. The forms after a weight are heard only in a whole phrase.
 
 **Voices.** Market man — Puck, a voice that carries, each *солодкий* with full conviction. Nina — Zephyr, friendly, then mischievous at the onion. Market woman — Leda, quick and kind. You — Puck.
 

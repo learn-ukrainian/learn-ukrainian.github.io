@@ -25,14 +25,14 @@ The friends say “ти” to each other. They and the waiter say “ви”. Th
 
 1. Sort the shopping, then name what’s on the table (1–2) (8 min)
 2. Look at one bowl and at three bowls, **борщ** and **три борщі́**. Read the scene and explain where Vira is (3) (7 min)
-3. Order five dishes with the right ending, then say who’s eating, drinking and cooking (4–5) (11 min)
+3. Choose the right ending in six lines about food, drink and a spoon, then say who’s eating, drinking and cooking (4–5) (11 min)
 4. Read about Vira’s morning, then complete her list (6–7) (11 min)
 5. Match the tens and the hundreds, then check a bill (8–9) (8 min)
 6. Write a line in the guest book in joined letters (4 min)
 7. Order for the table, eat and pay (10) (8 min)
 8. Look at what you can do now and choose what to repeat (3 min)
 
-Estimated total **60 minutes**. Explanations and directions in English. Only the teacher section folds. A learner who has little time does 3, 4, 9 and 10.
+Estimated total **60 minutes**. Explanations and directions in English. Only the teacher section folds. A learner who has little time looks at the picture of the bowls, reads the scene and then does exercises 3, 4, 9 and 10.
 
 ## Conversation
 
@@ -78,7 +78,7 @@ Nothing new. Each point gets one line from the scene and a way back to its lesso
 | Meals | На обі́д ми їмо́ борщ. | 34 |
 | At the table | Раху́нок, будь ла́ска. | 35 |
 
-*Борщ* has *щ* at the end, so several bowls are **борщі́**. After *два*, *три* and *чотири* the learner uses the plural ending, as in *три груші*. The stress may move, so take each pair from its recording.
+*Борщ* has *щ* at the end, so several bowls are **борщі́**. After *два*, *три* and *чотири* these dishes take the plural ending, as in **два борщі́**. That’s all the learner needs here. Weights work as in lesson 32. The stress may move, so take each pair from its recording.
 
 ## Words
 
