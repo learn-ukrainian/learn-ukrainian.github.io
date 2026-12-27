@@ -261,7 +261,7 @@ export const lesson: Lesson = {
     ] },
     { id: 'words', title: 'The same cat twice', blocks: [
       { scene: scene('reader-and-cat') },
-      { p: 'This print hangs over Hanna’s bookshelf. Whoever lives with a cat has an opinion about it, and she has two. She took these photos of her own grey cat on the same afternoon and wrote a comment under each.' },
+      { p: 'This print hangs over Hanna’s bookshelf. Whoever lives with a cat has an opinion about it, and Hanna has two opinions. She took these photos of her own grey cat on the same afternoon and wrote a comment under each.' },
       { pictures: [{ ...cat(true), caption: '{lazy-cat} “a lazy cat”' }, { ...cat(false), caption: '{active-cat} “an active cat”' }] },
       { p: 'Can both be right? A nap is one moment and so is a game. What somebody is like on most days is {kharakter} (“character”). Marko was sad until the kite came down, and that was a mood. Bohdan’s patience at the bus stop showed {calm-character} (“a calm character”).' },
       { heading: 'To use' },
@@ -275,11 +275,11 @@ export const lesson: Lesson = {
         pairs: [
           { left: uk('active-cat'), right: 'an active cat', why: 'This is the cat with the ball of wool.' },
           { left: uk('calm-character'), right: 'a calm character', why: 'This is Bohdan at the bus stop.' },
-          { left: uk('kind-person'), right: 'a kind person', why: 'This is Ostap, who won’t take any money.' },
+          { left: uk('good-person'), right: 'He’s a kind person.', why: 'This is Ostap, who won’t take any money.' },
           { left: uk('interesting'), right: 'She’s an interesting person.', why: 'This is Hanna, who has a story about every house.' },
           { left: uk('lazy-cat'), right: 'a lazy cat', why: 'This is the cat on the cushion.' },
         ],
-        sounds: urls('active-cat', 'calm-character', 'kind-person', 'interesting', 'lazy-cat'),
+        sounds: urls('active-cat', 'calm-character', 'good-person', 'interesting', 'lazy-cat'),
       } },
       { exercise: {
         kind: 'anagram', name: 'Four words in pieces', instruction: 'Cover the word lists. Listen to each word and put its letters in order. The clue is its meaning.',
@@ -290,7 +290,7 @@ export const lesson: Lesson = {
       { p: 'Three people will be at the table on Sunday. Cousin Denys is coming too. Nina has the family’s comments, but nobody wrote down who each one is about.' },
       { scene: three },
       { exercise: {
-        kind: 'quiz', name: 'Who will Nina meet?', instruction: 'Read what the family says and choose the person. Go by their words.',
+        kind: 'quiz', name: 'Who will Nina meet?', instruction: 'Read what the family says and choose the person. Go by the family’s words.',
         questions: [
           ask(uk('dad-like'), 'dad-like', [
             ['Bohdan', 'Olena said that her father is very calm.'], ['Denys', 'The family’s word for Denys is “serious”.'], ['Mariia', 'The line is about “he”, so it can’t be Mariia.'],

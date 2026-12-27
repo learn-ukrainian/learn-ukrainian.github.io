@@ -15,7 +15,7 @@ The two photos are the situation. The learner sees one unsmiling face, guesses w
 - Exercise 3 sorts whole captions, such as **Він сумни́й**, and not single words. The learner has just read them under the photos of Marko and Ostap.
 - Exercise 4 has the planned gaps in a Quiz. The FillIn button would play the whole line while the gap is still empty.
 - Exercise 5 has **вона весела**, **вона серйозна** and **добра людина** by hand. The first is the line that the learner has just written.
-- Exercise 6 has five short notes where the plan has single words: **лінивий кіт**, **активний кіт**, **добра людина**, **спокійний характер** and **Вона цікава людина**. No recording of **лінивий**, **активний** or **людина** alone has a clear stressed vowel, and as notes the words belong to people and a cat that the learner knows.
+- Exercise 6 has five short notes where the plan has single words: **лінивий кіт**, **активний кіт**, **спокійний характер**, **Він добра людина** and **Вона цікава людина**. No recording of **лінивий**, **активний** or **людина** alone has a clear stressed vowel, and as notes the words belong to people and a cat that the learner knows.
 - Exercise 7 has **розумний** and not **сумний**, because no recording of **сумний** alone is good enough. The learner hears each word and spells it, as in lessons 1 to 5.
 - Exercise 9 is added. The learner says the lines that the title promises, as Olena, and then takes Nina’s part.
 - **Й** gets one sentence, because it stands in the conversation. **До́брий** gets two, because the learner knows it as “good” from **До́брий день**.

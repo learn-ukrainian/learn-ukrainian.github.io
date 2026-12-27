@@ -14,7 +14,7 @@ const said = (url: string) => bare(recordings[url.split('/').pop()!.replace('.mp
 // Written out by hand, so a slip in the lesson's own table shows here.
 const means: Record<string, string> = {
   довгий: 'long', чорний: 'black', високий: 'high', світлий: 'light', короткий: 'short', низький: 'low', темний: 'dark',
-  'активний кіт': 'an active cat', 'лінивий кіт': 'a lazy cat', 'добра людина': 'a kind person', 'спокійний характер': 'a calm character', 'Вона цікава людина.': 'She’s an interesting person.',
+  'активний кіт': 'an active cat', 'лінивий кіт': 'a lazy cat', 'Він добра людина.': 'He’s a kind person.', 'спокійний характер': 'a calm character', 'Вона цікава людина.': 'She’s an interesting person.',
   люди: 'people', веселий: 'cheerful', розумний: 'clever', спокійний: 'calm', серйозна: 'serious', весела: 'cheerful', добра: 'kind',
 };
 afterEach(cleanup);
