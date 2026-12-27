@@ -12,13 +12,13 @@ They’re strangers, so both say “ви”. The market man has no name in the l
 
 | Step | English | Ukrainian |
 | --- | --- | --- |
-| 1 | What’s on the tags? | Со́рок гри́вень, сімдеся́т гри́вень |
+| 1 | What’s on the tags? | Скі́льки це ко́штує? |
 | 2 | Everything is sweet | Я́блуко, помідо́р, цибу́ля |
 | 3 | One costs, many cost | Ко́штує, ко́штують |
 | 4 | A kilo of apples | Бага́то чи ма́ло? |
 | 5 | Who’s buying what? | Що купу́єте? |
 | 6 | A list with amounts | О́вочі й фру́кти |
-| 7 | Your turn at the stall | Це все? — Так, це все |
+| 7 | Your turn at the stall | До́брий день! |
 
 ## Order
 

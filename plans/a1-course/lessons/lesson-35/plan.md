@@ -14,7 +14,7 @@ The waitress is a stranger, so everyone at the table says “ви” to her and 
 | --- | --- | --- |
 | 1 | What was for lunch? | Сніда́нок, обі́д, вече́ря |
 | 2 | Dinner for three | До́брий ве́чір! Ось меню́ |
-| 3 | Something’s missing | Де ло́жка? |
+| 3 | Something’s missing | Мо́жна…, будь ла́ска? |
 | 4 | Reading the menu | Скі́льки ко́штує борщ? |
 | 5 | Who pays? | Ка́ртка чи готі́вка? |
 | 6 | Three words on the bill | Ду́же сма́чно! Дя́кую! |

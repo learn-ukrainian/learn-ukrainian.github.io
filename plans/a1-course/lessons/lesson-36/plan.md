@@ -24,7 +24,7 @@ The friends say “ти” to each other. They and the waiter say “ви”. Th
 ## Order
 
 1. Sort the shopping, then name what’s on the table (1–2) (8 min)
-2. Look at one bowl and at three bowls, **борщ** and **три борщі́**. Read the scene and explain where Vira is (3) (7 min)
+2. Look at a picture of one bowl and of two bowls, **борщ** and **два борщі́**. Read the scene and explain where Vira is (3) (7 min)
 3. Choose the right ending in six lines about food, drink and a spoon, then say who’s eating, drinking and cooking (4–5) (11 min)
 4. Read about Vira’s morning, then complete her list (6–7) (11 min)
 5. Match the tens and the hundreds, then check a bill (8–9) (8 min)
@@ -248,7 +248,7 @@ No word is new, so take the recordings of single words from lessons 27–35.
 | Zephyr | Nina | Ми пла́тимо ра́зом! |
 | Puck | You | Так! Ось ти́сяча гри́вень. |
 | Leda | Waitress | Дя́кую! Ва́ша ре́шта — три́ста гри́вень. |
-| Leda | Storyteller | Борщ, три борщі́. |
+| Leda | Storyteller | Борщ, два борщі́. |
 | Leda | Storyteller | Мені́ ка́ву, будь ла́ска. |
 | Leda | Storyteller | Я люблю́ чай, але́ не люблю́ ка́ву. |
 | Leda | Storyteller | Я їм ри́бу. Вона́ п’є сік. |

@@ -28,7 +28,7 @@ Nina and Vira are friends and say “ти”. Vira says “ви” to Bohdan.
 4. Build the hundreds to a thousand the same way (4, 6) (13 min)
 5. Put the right form of *гривня* beside each number, then *два* or *дві* beside each thing (7–8) (11 min)
 6. Write one price in words in joined letters (4 min)
-7. Ask three prices at the stall and pay (9) (9 min)
+7. Ask two prices at the stall and pay (9) (9 min)
 
 Estimated total **60 minutes**. Explanations and directions in English. Only the teacher section folds. The numbers may be split over two sittings after step 3.
 
@@ -112,7 +112,7 @@ All fourteen numbers belong to one closed set. The learner hears and writes ever
 | 6 | TypeWords | Write дві́сті, три́ста, чоти́риста, п’ятсо́т, шістсо́т, сімсо́т, вісімсо́т, дев’ятсо́т and ти́сяча by ear | 9 |
 | 7 | GroupSort | Sort ten numbers under гри́вня, гри́вні and гри́вень | 10 |
 | 8 | FillIn | Choose два or дві | 5 |
-| 9 | DialogueBox | Ask three prices, buy a book and pay | 10 |
+| 9 | DialogueBox | Ask two prices, buy a book and pay | 8 |
 
 Before each exercise, hide the tables, the text and the finished exercises above it. The learner can open them again after answering. Exercise 2 is the exception. The learner may look at the text there.
 
@@ -165,11 +165,7 @@ Before each exercise, hide the tables, the text and the finished exercises above
 >
 > **Vira** — Вісімдеся́т гри́вень.
 >
-> **You** — До́бре! А словни́к?
->
-> **Vira** — Дві́сті гри́вень.
->
-> **You** — Кни́жку, будь ла́ска. Ось сто гри́вень.
+> **You** — До́бре! Кни́жку, будь ла́ска. Ось сто гри́вень.
 >
 > **Vira** — Дя́кую! Ось два́дцять гри́вень.
 >
@@ -207,7 +203,7 @@ Without a recording of a single word: none. Anna’s [Скі́льки це ко
 
 ### Sentences to record
 
-47 whole takes, each by one voice in one go.
+46 whole takes, each by one voice in one go.
 
 | Voice | Who | Whole take |
 | --- | --- | --- |
@@ -225,13 +221,12 @@ Without a recording of a single word: none. Anna’s [Скі́льки це ко
 | Leda | Vira | П’ятсо́т гри́вень. |
 | Puck | You | П’ятсо́т? А кни́жка? |
 | Leda | Vira | Вісімдеся́т гри́вень. |
-| Puck | You | До́бре! А словни́к? |
-| Leda | Vira | Дві́сті гри́вень. |
-| Puck | You | Кни́жку, будь ла́ска. Ось сто гри́вень. |
+| Puck | You | До́бре! Кни́жку, будь ла́ска. Ось сто гри́вень. |
 | Leda | Vira | Дя́кую! Ось два́дцять гри́вень. |
 | Puck | You | Дя́кую! Бува́й! |
 | Leda | Storyteller | Скі́льки це ко́штує? |
 | Leda | Storyteller | Скі́льки ко́штує кни́жка? |
+| Leda | Storyteller | Дві́сті гри́вень. |
 | Leda | Storyteller | Сто, дві́сті, три́ста, чоти́риста, п’ятсо́т, шістсо́т, сімсо́т, вісімсо́т, дев’ятсо́т, ти́сяча. |
 | Leda | Storyteller | дві гри́вні, три гри́вні, чоти́ри гри́вні |
 | Leda | Storyteller | п’ять гри́вень, сто гри́вень, ти́сяча гри́вень |
