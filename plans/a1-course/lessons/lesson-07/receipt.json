@@ -88,7 +88,7 @@
   "/audio/a1/lesson-07/yes-open.mp3": { "text": "Так, відчи́нено.", "sha256": "4122329fc77a35c99abed944bb7a4d1666c6fa8e03ecc759438e53d21b518ff1", "seconds": 1.73, "wait": 0.14, "loudness": -18.7, "edge": -168.3, "fall_ms": 90, "rest_ms": 120, "word": "Так, відчи́нено.", "said": "так відчинено", "instead": "так відчинена", "by": -2.7, "away": 0.0, "vowels": [ [ 5, 3.37, 14.53 ] ], "stress": [ [ 8, 10, -32.1 ] ] },
   "/audio/a1/lesson-07/zachyneno.mp3": { "text": "зачи́нено", "sha256": "a627593c3c7ad3f7d86696cadb9445e1234c2e4746c32e493081fe33b34d4dd5", "seconds": 1.1, "wait": 0.05, "loudness": -18.9, "edge": -72.5, "fall_ms": 80, "rest_ms": 50, "word": "зачи́нено", "said": "зачинено", "instead": "зачинена", "by": -5.5, "away": 0.0, "vowels": [], "stress": [ [ 3, 5, -34.4 ] ] }
  },
- "sound_recorded_at": "2026-12-27T21:46:45+00:00",
+ "sound_recorded_at": "2026-12-27T22:21:35+00:00",
  "links": {
   "https://ai.google.dev/gemini-api/docs/speech-generation": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%BA%D0%B0%D1%84%D0%B5.ogg": { "status": 200 },
@@ -108,5 +108,5 @@
   "https://www.ukrainianlessons.com/ukrainian-national-symbols/": { "status": 200 }
  },
  "in_print": { "Ще зачи́нено.": "The available whole-line take drops the opening sound of Ще. The line can be read beside the sign." },
- "sound_check_run": { "run_id": "8bbfbd0d8e3a4986a8543493653e2e6f", "runner": "lead2-ed07", "host": "main-server", "recorded_at": "2026-12-27T21:46:45+00:00", "sound_sha256": "sha256-b64:Vi8-5Ppx7jENuUNEJwGAdidCJtxHDKqTIU4DO-Llohg", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
+ "sound_check_run": { "run_id": "442eff3bef794fd0b66325e64f20595f", "runner": "lead2-fin07", "host": "main-server", "recorded_at": "2026-12-27T22:21:35+00:00", "sound_sha256": "sha256-b64:Vi8-5Ppx7jENuUNEJwGAdidCJtxHDKqTIU4DO-Llohg", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
