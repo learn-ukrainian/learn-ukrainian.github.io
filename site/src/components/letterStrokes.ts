@@ -133,11 +133,19 @@ const LEADS: Record<string, string> = {
   б: UP_TO_CURVE,
   г: UP_TO_WAVE, з: UP_TO_WAVE,
 };
-/** о, в and the open ь end at the side of their oval, near the middle line, so the next letter is reached from there. */
+/**
+ * в and ь close their oval at the end of a word and before л, м, я and ґ. Before other letters the oval stays open, and
+ * the pen turns to the right before it reaches the stem (Yanko, pp. 46, 47 and 67).
+ */
+const OPEN: typeof GLYPHS = {
+  в: [30, 'M10 42 C16 34 23 22 23 14 C23 10 21 8 18 8 C12 8 10 16 10 24 V50 C10 57 12 60 15 60 C20 60 23 55 23 50 C23 46 20 43 16 43 C19 45 23 43 26 42'],
+  ь: [30, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 55 23 50 C23 46 20 43 16 43 C19 45 23 43 26 42'],
+};
+/** о and an open в or ь end near the middle line, so the next letter is reached from there. */
 const HIGH_END = /[овь]/;
 const ACROSS_TO_STEM = 'M-4 42 C-1 46 5 43 10 36';
-const ACROSS_TO_OVAL = 'M-4 42 C-1 46 6 44 10.2 39.9';
-const ACROSS_TO_CURVE = 'M-4 42 C-1 46 5 44 9.2 39.9';
+const ACROSS_TO_OVAL = 'M-4 42 C1 45 7 42 10 39 C12 37 14 36 17 36 C20 36 23 37 24 41';
+const ACROSS_TO_CURVE = 'M-4 42 C1 45 6 42 9 39 C11 37 13 36 16 36 C19 36 21 38 22 42';
 const ACROSS_TO_WAVE = 'M-4 42 C0 46 5 45 8 41';
 const LEADS_AFTER_HIGH: Record<string, string> = {
   а: ACROSS_TO_OVAL, д: ACROSS_TO_OVAL,
@@ -149,14 +157,10 @@ const LEADS_AFTER_HIGH: Record<string, string> = {
   й: ACROSS_TO_STEM, ь: ACROSS_TO_STEM,
   б: ACROSS_TO_CURVE,
   г: ACROSS_TO_WAVE, з: ACROSS_TO_WAVE,
+  // These are not redrawn yet. This lead takes the place of their own one, which starts at the writing line, and is 3 wider.
+  ї: 'M-7 42 C-4 46 2 43 7 36', ч: 'M-7 42 C-4 46 2 43 7 36', ш: 'M-7 42 C-4 46 2 43 7 36', щ: 'M-7 42 C-4 46 2 43 7 36', ю: 'M-7 42 C-4 46 2 43 7 36',
+  є: 'M-7 42 C-4 45 4 44 4 48', ф: 'M-7 42 C-4 45 4 44 4 48',
 };
-/** These letters start with an oval, from right to left: after о, в and ь the pen is lifted before them (Yanko, p. 67). */
-const OVAL_START = /[аодсб]/;
-/** The letters that are not redrawn yet bring their own lead from the writing line. After о, в and ь this one takes its place, 3 wider. */
-const OWN_LEADS: readonly (readonly [string, string])[] = [
-  ['M0 53 C3 49 6 42 7 36', 'M-7 42 C-4 46 2 43 7 36'],
-  ['M0 53 C2 52 4 50 4 48', 'M-7 42 C-4 45 4 44 4 48'],
-];
 /**
  * Letters that end with no stroke to the right. The pen is lifted, and a stroke from their foot on the writing line leads
  * to the next letter: how far from the left the foot is and how wide the letter is before a small one.
@@ -172,11 +176,9 @@ const FEET: Record<string, readonly [foot: number, width: number]> = {
  */
 const LOW_START = /[лмяґ]/;
 const LOW_FEET: typeof FEET = { о: [14, 31], в: [16, 33], ь: [16, 29] };
-/** в and ь before any other letter: the oval stays open and leads on to the right (the same handbook, pp. 46, 47 and 67). */
-const OPEN: typeof GLYPHS = {
-  в: [27, 'M10 42 C16 34 23 22 23 14 C23 10 21 8 18 8 C12 8 10 16 10 24 V50 C10 57 12 60 16 60 C22 60 26 55 26 50 C26 46 25 44 23 42'],
-  ь: [27, 'M10 36 V53 C10 58 12 60 16 60 C22 60 26 55 26 50 C26 46 25 44 23 42'],
-};
+
+/** These begin on the right of an oval. After о, в, ь, б and a capital the pen stops at the oval and is lifted. */
+const OVAL = /[адосб]/;
 
 /** Printed letters: width, then for each stroke its path and the place of its number. */
 const PRINT: Record<string, readonly [number, ...(readonly [string, number, number])[]]> = {
@@ -230,7 +232,11 @@ export function strokeTimes(strokes: Stroke[]) {
 /** The stroke that leads from one letter to the next one, whose own first stroke is known, and the width of the first. */
 function join(before: string, char: string, own: string, width: number): [lead: string, width: number] {
   const foot = FEET[before] ?? (LOW_START.test(char) ? LOW_FEET[before] : undefined);
-  if (!foot) return [(HIGH_END.test(before) ? LEADS_AFTER_HIGH : LEADS)[char] ?? '', width];
+  if (!foot) {
+    const lead = (HIGH_END.test(before) ? LEADS_AFTER_HIGH : LEADS)[char] ?? '';
+    // The curve of an open в or ь already rises there; the lead to е still goes down to its middle.
+    return [/[вь]/.test(before) ? lead.replace(/C\S+ \S+ (\S+) 4\d/, 'C0 41 $1 41').replace('C-2 47', 'C0 41') : lead, width];
+  }
   if (!LEADS[char] && !own.startsWith('M0 53')) return ['', width]; // a capital, which nothing leads to
   const start = foot[0] - foot[1];
   return [`M${start} 60 C${start / 2} 60 -4 57 0 53${(LEADS[char] ?? '').replace('M0 53', '')}`, foot[1]];
@@ -257,14 +263,14 @@ export function layoutHandwriting(text: string, print = false, glyphs = GLYPHS) 
       const next = text[index + 1] ?? '';
       const glyph = (glyphs === GLYPHS && /[а-яґєії]/.test(next) && !LOW_START.test(next) && OPEN[char]) || glyphs[char];
       if (!glyph) throw new Error(`No handwriting for "${char}".`);
-      const [width, own, ...rest] = glyph;
-      const [lead, taken] = /[ .]/.test(before) ? ['', last] : join(before, char, own, last);
-      x += taken - last;
-      const [exchanged, across] = (HIGH_END.test(before) && !lead && OWN_LEADS.find(([from]) => own.startsWith(from))) || ['', ''];
-      if (exchanged) x += 3;
-      const start = lead && HIGH_END.test(before) && OVAL_START.test(char) ? [lead, own]
-        : [lead ? lead + own.replace(/^M[-\d.]+ [-\d.]+/, '') : across + own.slice(exchanged.length)];
-      strokes.push(...[...start, ...rest].map((d) => ({ d, x })));
+      const [width, first, ...rest] = glyph;
+      const [lead, taken] = /[ .]/.test(before) ? ['', last] : join(before, char, first, last);
+      const own = lead.startsWith('M-7') ? first.replace(/ C[^C]*/, '') : first;
+      x += taken - last + (own === first ? 0 : 3);
+      const lifted = OVAL.test(char) && (HIGH_END.test(before) || before in FEET);
+      // The last two curves of a lead to an oval go over its top and back; a lifted pen does not write them.
+      const front = lifted ? [lead.split(' C').slice(0, -2).join(' C'), own] : [lead ? lead + own.replace(/^M[-\d.]+ [-\d.]+/, '') : own];
+      strokes.push(...[...front, ...rest].map((d) => ({ d, x })));
       x += width;
       last = width;
     }

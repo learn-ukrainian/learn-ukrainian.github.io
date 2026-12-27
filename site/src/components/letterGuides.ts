@@ -294,8 +294,8 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     capitalText: 'The first stroke is the same as in Р. The second starts on the left, between the middle line and the top line. It rises to the top line and makes two curves on the right, one below the other. The lower curve turns back to the left on the writing line and ends in a small hook.',
     smallText: 'The pen starts near the middle line, goes up to the top line and loops over to the left. A long stroke comes down to the writing line. It turns right, goes back up to the middle line and curves to the left to close a small oval.',
     next: 'і',
-    joinText: 'Before most letters, the oval stays a little open and a short line leads on, as in він.',
-    mistakeText: 'If the stroke on the writing line doesn’t turn back to the left, в looks like a tall English e.',
+    joinText: 'Before most letters, the oval of в stays a little open. A small curve leads from it to the next letter, as in він.',
+    mistakeText: 'Without the turn back to the left, в looks like a tall English e.',
   },
   Х: {
     capitalText: 'Two curves meet in the middle, back to back. The pen starts at the upper left, curves right and ends in a hook to the left on the writing line. The second stroke starts at the upper right, curves left and ends in a hook to the right.',
