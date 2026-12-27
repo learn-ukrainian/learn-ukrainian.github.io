@@ -208,7 +208,7 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Exercises | one right answer, a key that agrees with the recording, feedback for each answer, no answer shown before |
 | Handwriting | a teaching part directly before each practice of joined letters, with every letter that is practised alone and two or three words |
 | Links | each link and video opens (outside addresses are asked once, with `--receipts`); a letter card has the video of its own letter |
-| Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; none is lost, silent, cut, late or much louder than the others |
+| Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; only a whole line that no person has recorded may be in our computer-made voice, and the page says so; none is lost, silent, cut, late or much louder than the others |
 | Sounds | each recording clearly says its word: no і for и, no и for і or е, no а for a weak о, no hard ґ for г, no soft consonant before е or и, no missing end; two words that an exercise asks to tell apart by ear differ clearly and are said by one speaker |
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
 | Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |

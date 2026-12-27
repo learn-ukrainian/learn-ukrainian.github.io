@@ -2,8 +2,9 @@
  * Joined Ukrainian handwriting, drawn for this site: width, then one path per pen stroke, in the order of writing.
  * Lines: capitals reach 8, small letters 36, the writing line is 60. Every letter ends
  * where the next one starts, so a word is one joined line.
- * А, М, Т, О, У and К (lesson 1), Б, З, Г, Й, Я and small ь (lesson 4) and the small е, л, н, і, д, и, р and х that lesson 4
- * joins them to are the forms of the Ukrainian school; the plan of each lesson in plans/a1-course/lessons names the source.
+ * А, М, Т, О, У and К (lesson 1), Н, І, Е, С, Ц and Л (lesson 2), Б, З, Г, Й, Я and small ь (lesson 4) and the small д, и,
+ * р and х that lesson 4 joins them to are the forms of the Ukrainian school; the plan of each lesson in
+ * plans/a1-course/lessons names the source.
  */
 const GLYPHS: Record<string, readonly [number, ...string[]]> = {
   а: [38, 'M24 41 C23 37 20 36 17 36 C11 36 8 42 8 49 C8 56 11 60 15 60 C20 60 24 51 26 36 V53 C26 58 28 60 31 60 C34 60 36 57 38 53'],
@@ -35,10 +36,10 @@ const GLYPHS: Record<string, readonly [number, ...string[]]> = {
   н: [37, 'M10 36 V60', 'M10 48 H25', 'M25 36 V53 C25 58 27 60 30 60 C33 60 35 57 37 53'],
   п: [36, 'M0 53 C3 49 6 42 7 36 V60 V47 C8 39 12 36 16 36 C21 36 22 40 22 45 V54 C22 61 29 61 36 53'],
   р: [40, 'M10 36 V84 V50 C12 42 16 36 21 36 C25 36 26 39 26 43 V53 C26 58 28 60 31 60 C35 60 37 57 40 53'],
-  с: [25, 'M0 53 C2 52 4 50 4 48 C4 35 16 34 19 40 C15 34 4 35 4 48 C4 62 18 62 25 53'],
+  с: [25, 'M22 42 C21 38 19 36 16 36 C10 36 7 42 7 49 C7 56 10 60 14 60 C19 60 22 57 25 53'],
   ф: [44, 'M0 53 C2 52 4 50 4 48 C4 34 18 33 20 44 C20 36 5 33 4 48 C4 62 18 63 20 51', 'M20 22 V82', 'M20 45 C22 33 37 33 37 47 C37 63 22 62 20 51 C24 62 38 61 44 53'],
   х: [35, 'M4 41 C6 37 8 36 10 36 C14 36 16 42 16 48 C16 56 14 60 10 60 C7 60 5 58 4 55', 'M29 41 C28 37 26 36 23 36 C18 36 16 42 16 48 C16 56 19 60 23 60 C28 60 32 57 35 53'],
-  ц: [36, 'M0 53 C3 49 6 42 7 36 V51 C7 62 20 62 22 48 V36 V57 C24 61 28 60 28 66 C28 74 21 74 22 67 C23 61 31 58 36 53'],
+  ц: [43, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 49 25 36 V53 C25 58 27 60 29 60 C32 60 33.5 57 34 53 V71 C34 76 32 79 29.5 79 C27 79 26 76 27 73 C29 67 37 61 43 53'],
   ч: [33, 'M0 53 C3 49 6 42 7 36 C5 45 7 50 12 50 C17 50 19 45 20 36 V54 C20 61 27 61 33 53'],
   ш: [51, 'M0 53 C3 49 6 42 7 36 V51 C7 62 20 62 22 48 V36 V51 C22 62 35 62 37 48 V36 V54 C37 61 44 61 51 53'],
   щ: [51, 'M0 53 C3 49 6 42 7 36 V51 C7 62 20 62 22 48 V36 V51 C22 62 35 62 37 48 V36 V57 C39 61 43 60 43 66 C43 74 36 74 37 67 C38 61 46 58 51 53'],
@@ -50,22 +51,22 @@ const GLYPHS: Record<string, readonly [number, ...string[]]> = {
   Г: [42, 'M19 8 V44 C19 55 16 60 11 60 C6 60 3 58 3 53', 'M7 21 C3 14 5 8 14 8 H42'],
   Ґ: [40, 'M20 17 C19 33 19 46 14 55 C10 62 3 60 3 53', 'M7 22 C12 11 24 19 35 14 V5'],
   Д: [50, 'M20 11 C20 28 19 46 11 57', 'M11 57 C4 62 1 54 8 54 C18 55 42 68 44 35 C45 12 24 4 11 12 C7 15 5 18 5 22'],
-  Е: [36, 'M31 15 C28 5 11 6 11 19 C11 28 19 31 24 31 C13 31 5 38 5 47 C6 63 26 64 34 51'],
+  Е: [36, 'M31 18 C31 11 27 8 22 8 C15 8 11 14 11 21 C11 28 16 32 23 32 C12 32 5 40 5 48 C5 56 10 60 18 60 C26 60 32 57 36 53'],
   Є: [40, 'M35 17 C31 5 6 7 5 35 C5 62 29 66 38 50', 'M6 34 C12 30 18 38 26 33'],
   Ж: [70, 'M5 17 C9 6 24 9 24 33 C24 54 11 65 4 54', 'M34 9 V60', 'M24 34 H44', 'M62 17 C58 6 44 9 44 34 C44 61 60 65 68 52'],
   З: [42, 'M7 17 C9 11 14 8 20 8 C28 8 32 13 32 19 C32 27 25 32 16 33 C27 33 34 38 34 46 C34 55 27 60 18 60 C11 60 7 57 6 52', 'M18 60 C29 60 37 58 42 53'],
   И: [54, 'M4 18 C7 7 15 7 15 18 V44 C15 63 34 62 39 42 V8 V52 C39 61 47 61 54 53'],
-  І: [32, 'M5 21 C5 10 15 8 27 8 C22 24 23 44 17 54 C12 62 3 60 4 52'],
+  І: [26, 'M3 17 C9 17 15 13 20 8 V44 C20 55 17 60 11 60 C6 60 3 58 3 53'],
   Ї: [32, 'M5 25 C5 15 15 13 27 13 C22 28 23 44 17 54 C12 62 3 60 4 52', 'M14 4 h.1', 'M25 4 h.1'],
-  Й: [57, 'M4 17 C7 11 9 8 13 8 C16 8 17 11 17 15 V48 C17 56 20 60 25 60 C33 60 40 40 43 8 V53 C43 58 45 60 49 60 C53 60 55 57 57 53', 'M25 1.5 C26 6.5 35 6.5 36 1.5'],
-  Л: [46, 'M2 55 C5 63 11 61 15 50 L32 8 V52 C32 61 40 61 46 53'],
-  Н: [54, 'M6 17 C9 7 15 7 15 17 C15 32 14 46 11 60', 'M40 8 V52 C40 61 48 61 54 53', 'M14 37 C22 29 31 41 40 34'],
+  Й: [57, 'M4 17 C7 11 9 8 13 8 C16 8 17 11 17 15 V48 C17 56 20 60 25 60 C33 60 40 40 43 8 V53 C43 58 45 60 49 60 C53 60 55 57 57 53', 'M25 4 C26 9 35 9 36 4'],
+  Л: [48, 'M2 53 C2 58 5 60 10 60 C20 60 29 34 34 8 V53 C34 58 36 60 40 60 C43 60 46 57 48 53'],
+  Н: [52, 'M3 17 C9 17 15 13 20 8 V44 C20 55 17 60 11 60 C6 60 3 58 3 53', 'M20 34 C32 33 43 22 45 13 C46 10 44 8 42 8 C39 8 37 12 37 18 V53 C37 58 39 60 43 60 C47 60 50 57 52 53'],
   П: [56, 'M15 14 C14 28 13 42 12 51 C11 60 4 61 3 55', 'M42 13 V52 C42 61 50 61 56 53', 'M6 19 C10 7 20 10 28 13 C36 16 45 14 50 7'],
   Р: [40, 'M15 14 C15 32 15 46 11 55 C8 62 1 60 2 54', 'M4 20 C8 6 37 2 36 20 C35 35 22 38 14 34'],
-  С: [40, 'M35 17 C31 5 6 7 5 35 C5 62 29 66 38 50'],
+  С: [36, 'M31 18 C31 11 28 8 23 8 C12 8 5 24 5 40 C5 53 10 60 18 60 C26 60 32 57 36 53'],
   Ф: [56, 'M27 8 V60', 'M27 19 C18 9 5 15 5 29 C5 44 20 47 27 38', 'M27 19 C36 9 49 15 49 29 C49 44 34 47 27 38', 'M18 60 H36'],
   Х: [50, 'M4 17 C8 6 23 9 23 33 C23 55 11 65 4 54', 'M43 16 C38 5 25 10 25 34 C25 61 41 65 48 51'],
-  Ц: [54, 'M4 18 C7 7 15 7 15 18 V44 C15 63 34 62 39 42 V8 V56 C41 61 46 60 46 66 C46 75 38 75 39 67 C40 61 48 58 54 53'],
+  Ц: [63, 'M4 17 C7 11 9 8 13 8 C16 8 17 11 17 15 V48 C17 56 20 60 25 60 C33 60 40 40 43 8 V53 C43 58 45 60 48 60 C51 60 52.5 57 53 53 V71 C53 76 51 79 48.5 79 C46 79 45 76 46 73 C48 67 57 61 63 53'],
   Ч: [48, 'M4 17 C7 7 15 7 14 18 C12 36 27 41 35 26 V8 V52 C35 61 42 61 48 53'],
   Ш: [76, 'M4 18 C7 7 15 7 15 18 V44 C15 63 34 62 37 42 V8 V44 C37 63 56 62 60 42 V8 V52 C60 61 69 61 76 53'],
   Щ: [76, 'M4 18 C7 7 15 7 15 18 V44 C15 63 34 62 37 42 V8 V44 C37 63 56 62 60 42 V8 V56 C62 61 67 60 67 66 C67 75 59 75 60 67 C61 61 70 58 76 53'],
@@ -74,17 +75,52 @@ const GLYPHS: Record<string, readonly [number, ...string[]]> = {
   Я: [52, 'M2 53 C2 58 5 60 9 60 C19 60 34 34 38 10 C34 8 31 8 28 8 C18 8 13 14 13 21 C13 29 18 33 24 33 C32 33 37 22 38 10 V53 C38 58 40 60 44 60 C47 60 50 57 52 53'],
 };
 
+/**
+ * The former drawings of letters that a later lesson has redrawn. The pictures of lesson 1 were approved with them and
+ * stay as they are until that lesson has a new edition; then this table and handwritingImage go.
+ */
+const FORMER_GLYPHS: typeof GLYPHS = {
+  е: [24, 'M0 53 C8 52 18 47 17 41 C16 34 4 35 4 49 C4 62 17 62 24 53'],
+  і: [21, 'M0 53 C3 49 6 42 7 36 V54 C7 61 14 61 21 53', 'M7 26 h.1'],
+  л: [33, 'M0 53 C1 61 7 62 10 53 L19 36 V54 C19 61 26 61 33 53'],
+  н: [36, 'M0 53 C3 49 6 42 7 36 V60 V50 C11 46 17 47 22 49 V36 V54 C22 61 29 61 36 53'],
+  с: [25, 'M0 53 C2 52 4 50 4 48 C4 35 16 34 19 40 C15 34 4 35 4 48 C4 62 18 62 25 53'],
+  ц: [36, 'M0 53 C3 49 6 42 7 36 V51 C7 62 20 62 22 48 V36 V57 C24 61 28 60 28 66 C28 74 21 74 22 67 C23 61 31 58 36 53'],
+  Е: [36, 'M31 15 C28 5 11 6 11 19 C11 28 19 31 24 31 C13 31 5 38 5 47 C6 63 26 64 34 51'],
+  І: [32, 'M5 21 C5 10 15 8 27 8 C22 24 23 44 17 54 C12 62 3 60 4 52'],
+  Л: [46, 'M2 55 C5 63 11 61 15 50 L32 8 V52 C32 61 40 61 46 53'],
+  Н: [54, 'M6 17 C9 7 15 7 15 17 C15 32 14 46 11 60', 'M40 8 V52 C40 61 48 61 54 53', 'M14 37 C22 29 31 41 40 34'],
+  С: [40, 'M35 17 C31 5 6 7 5 35 C5 62 29 66 38 50'],
+  Ц: [54, 'M4 18 C7 7 15 7 15 18 V44 C15 63 34 62 39 42 V8 V56 C41 61 46 60 46 66 C46 75 38 75 39 67 C40 61 48 58 54 53'],
+  б: [30, 'M0 53 C2 52 3 51 3 48 C4 40 9 37 14 37 C21 37 24 43 23 49 C22 57 17 60 12 60 C5 60 3 54 3 47 C3 34 5 23 13 18 C18 15 23 16 27 12'],
+  г: [26, 'M0 53 C3 49 4 42 6 39 C9 34 15 35 15 40 C15 45 7 48 7 54 C7 62 18 62 26 53'],
+  д: [31, 'M0 53 C2 52 3 51 3 48 C4 35 16 35 20 40 C16 35 3 35 3 49 C3 62 17 63 20 48 V37 V69 C20 83 6 83 6 75 C6 68 18 64 31 53'],
+  з: [28, 'M3 41 C6 34 18 34 18 41 C18 46 12 48 8 48 C15 47 19 51 18 60 C17 77 4 83 4 75 C4 67 16 64 28 53'],
+  и: [36, 'M0 53 C3 49 6 42 7 36 V51 C7 62 20 62 22 48 V36 V54 C22 61 29 61 36 53'],
+  й: [36, 'M0 53 C3 49 6 42 7 36 V51 C7 62 20 62 22 48 V36 V54 C22 61 29 61 36 53', 'M9 23 C10 30 19 30 20 23'],
+  р: [36, 'M0 53 C3 49 6 42 7 36 V82 V47 C8 39 12 36 16 36 C21 36 22 40 22 45 V54 C22 61 29 61 36 53'],
+  х: [36, 'M3 40 C7 34 15 35 15 47 C15 60 8 63 3 57', 'M28 40 C24 34 17 35 17 47 C17 62 28 62 36 53'],
+  ь: [27, 'M0 53 C3 49 6 42 7 36 V51 C7 62 21 62 21 52 C21 44 12 44 7 50'],
+  я: [34, 'M0 56 C3 62 8 60 14 48 C7 49 3 46 4 41 C5 35 14 35 21 36 V54 C21 61 28 61 34 53', 'M13 48 C16 48 19 48 21 47'],
+  Б: [42, 'M17 14 C17 30 17 44 13 54 C10 62 2 60 3 53', 'M17 38 C23 29 38 32 37 45 C36 59 21 63 13 55', 'M7 17 C13 7 25 17 38 9'],
+  Г: [40, 'M20 14 C19 32 19 46 14 55 C10 62 3 60 3 53', 'M7 19 C12 7 24 17 37 9'],
+  З: [38, 'M6 17 C10 5 31 5 30 19 C29 29 20 32 14 32 C26 32 35 37 33 48 C31 63 8 64 4 51'],
+  Й: [54, 'M4 22 C7 12 15 12 15 22 V44 C15 63 34 62 39 42 V13 V52 C39 61 47 61 54 53', 'M20 3 C21 10 31 10 32 3'],
+  Я: [50, 'M36 36 C20 40 10 34 11 22 C12 8 26 6 36 10 V52 C36 61 44 61 50 53', 'M23 37 C19 47 12 63 3 55'],
+};
+
 /** How a letter that has no stroke of its own at the front is reached from the letter before it, up to its first point. */
 const UP_TO_STEM = 'M0 53 C4 49 7 43 10 36';
-const UP_TO_OVAL = 'M0 53 C5 50 8 45 10 41 C12 37 14 36 17 36 C20 36 23 37 24 41';
 const UP_TO_CURVE = 'M0 53 C4 50 7 45 9 41 C11 37 13 36 16 36 C19 36 21 38 22 42';
+const UP_TO_OVAL = 'M0 53 C5 50 8 45 10 41 C12 37 14 36 17 36 C20 36 23 37 24 41';
 const UP_TO_WAVE = 'M0 53 C3 50 6 45 8 41';
 const LEADS: Record<string, string> = {
   а: UP_TO_OVAL, д: UP_TO_OVAL,
-  о: UP_TO_CURVE, б: UP_TO_CURVE,
+  о: UP_TO_CURVE, с: UP_TO_CURVE, б: UP_TO_CURVE,
   г: UP_TO_WAVE, з: UP_TO_WAVE,
   е: 'M0 53 C3 53 5 52 8 51',
-  т: UP_TO_STEM, у: UP_TO_STEM, к: UP_TO_STEM, і: UP_TO_STEM, н: UP_TO_STEM, р: UP_TO_STEM, и: UP_TO_STEM, й: UP_TO_STEM, ь: UP_TO_STEM,
+  т: UP_TO_STEM, у: UP_TO_STEM, к: UP_TO_STEM, і: UP_TO_STEM, н: UP_TO_STEM, ц: UP_TO_STEM,
+  р: UP_TO_STEM, и: UP_TO_STEM, й: UP_TO_STEM, ь: UP_TO_STEM,
 };
 /** о is a closed oval, so its join leaves from its side, near the middle line. */
 const LEADS_AFTER_O: Record<string, string> = {
@@ -141,7 +177,7 @@ export function strokeTimes(strokes: Stroke[]) {
   });
 }
 
-export function layoutHandwriting(text: string, print = false) {
+export function layoutHandwriting(text: string, print = false, glyphs = GLYPHS) {
   let x = print ? 10 : 30;
   let before = ' ';
   const strokes: Stroke[] = [];
@@ -158,7 +194,7 @@ export function layoutHandwriting(text: string, print = false) {
       strokes.push(...parts.map(([d, nx, ny], index) => ({ d, x: left, number: { text: `${index + 1}`, x: left + nx, y: ny } })));
       x += width;
     } else {
-      const glyph = GLYPHS[char];
+      const glyph = glyphs[char];
       if (!glyph) throw new Error(`No handwriting for "${char}".`);
       const [width, first, ...rest] = glyph;
       const lead = /[ .]/.test(before) || !LEADS[char] ? '' : (before === 'о' && LEADS_AFTER_O[LEADS[char]]) || LEADS[char];
@@ -171,10 +207,13 @@ export function layoutHandwriting(text: string, print = false) {
 }
 
 /** The same writing as a still picture, for exercises that show an image. */
-export function handwritingImage(text: string): string {
-  const { strokes, width } = layoutHandwriting(text);
+export function letterImage(text: string, glyphs = GLYPHS): string {
+  const { strokes, width } = layoutHandwriting(text, false, glyphs);
   const paths = strokes.map(({ d, x }) => `<path transform="translate(${x} 0)" d="${d}"/>`).join('');
   return `data:image/svg+xml,${encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${HANDWRITING_HEIGHT}" width="${width * 2}" height="${HANDWRITING_HEIGHT * 2}"><rect width="100%" height="100%" rx="6" fill="#fff"/><path d="M0 60H${width}" stroke="#9bc3e6"/><g transform="${HANDWRITING_SLANT}" fill="none" stroke="#12305c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${paths}</g></svg>`,
   )}`;
 }
+
+/** The pictures of lesson 1, which keep the former drawings. Every other lesson uses letterImage. */
+export const handwritingImage = (text: string) => letterImage(text, { ...GLYPHS, ...FORMER_GLYPHS });
