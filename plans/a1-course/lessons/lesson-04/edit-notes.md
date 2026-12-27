@@ -152,7 +152,8 @@ Gemini 4 Neon read the page in four parts as a teacher, and GPT-6.3 Astra read t
 | Exercise 1: син has no **ь** | хліб has no **ь** | A word that this lesson teaches. |
 | Exercise 5: син, рис | магази́н, ліс | The same. |
 | “English pairs *g* with *k*, but Ukrainian pairs **г** with **х**.” | “Ukrainian **г** isn’t the sound of English *g*. You’ll meet the letter for that sound in lesson 6. The voiceless partner of **г** is **х**.” | The comparison sounded as if **г** were *g*. |
-| Small **б**: two arrows explained, three drawn | The third arrow is the stroke to the next letter. At the end of a word **б** goes without it | хліб was drawn with a loose stroke. |
+| Small **б**: two arrows explained, three drawn | Two arrows. The stroke to the next letter stands in “Join” only | хліб was drawn with a loose stroke. |
+| Capital **З**: “The stroke to the next letter starts at the bottom of that curve …” | “When a letter follows, the pen lifts and joins it from the bottom of that curve.” | The letter stands alone in the drawing now. |
 | **Й**: “the short stroke up” | “The turn to the right at the writing line runs up to the top of **о**.” | Names what the drawing shows. |
 | The tile “магази́н” without its comma | “магази́н,” | The finished sentence was missing the comma. |
 | “(friendly)” | “(informal)”, also at **А ти як?** and **Бува́й!** | One term for one idea. |
