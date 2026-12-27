@@ -88,9 +88,16 @@ export function visitor(from: 'canada' | 'ukraine', home: 'canada' | 'ukraine', 
     + pin('flag', spots.flag[0], spots.flag[1]) + pin('round', spots.round[0], spots.round[1]) + arrow, alt);
 }
 
-/** A map card with one country on it. */
-export const mapCard = (country: Country, alt: string) =>
-  picture(sea(300, 180) + alone(country, 20, 14, 260, 152).body, alt);
+/** The four map cards on the desk, each with its name. */
+const card = (country: Country, x: number, y: number, text: string) =>
+  window(`l11-${country}`, x, y, 286, 188, at(x, y, sea(286, 188)) + alone(country, x + 20, y + 12, 246, 128).body)
+  + name(x + 143, y + 174, text, 30);
+export const mapCards: DrawnScene = {
+  width: 600, height: 400,
+  alt: 'Four cards, each with the outline of one country. They are Canada, Poland, England and France with Corsica.',
+  svg: `<rect width="600" height="400" rx="6" fill="${c('stone')}"/>` + card('canada', 8, 8, 'Канада') + card('poland', 306, 8, 'Польща')
+    + card('england', 8, 204, 'Англія') + card('france', 306, 204, 'Франція'),
+};
 
 const ukraineBig = alone('ukraine', 14, 24, 572, 300);
 const [bx, by] = ukraineBig.go(...kyiv);
@@ -132,18 +139,21 @@ export const badge = picture(
   + path('M52 112H248', 'none', 2) + label(150, 148, 'Ніна', 28),
   'A badge with the printed word for surname. Under it stands Nina’s surname, Kovalenko, with her first name below.');
 
-// A shop with a paper bag of pins in its window. Size and flowers make the three pictures differ.
-const shop = path('M-70 0V-74H70V0Z', c('wall')) + path('M-78 -74H78V-98H-78Z', c('red')) + box(-58, -58, 66, 40, c('window'))
-  + box(22, -62, 34, 62, c('green')) + pin('flag', -40, -22, .5) + pin('round', -12, -22, .6);
+// Three shops in one street. Size and flowers make them differ, and only the shop with the flowers shows pins in its window.
+const shop = path('M-70 0V-74H70V0Z', c('wall')) + path('M-78 -74H78V-98H-78Z', c('red')) + box(-58, -58, 66, 40, c('window')) + box(22, -62, 34, 62, c('green'));
 const flower = (x: number, y: number, colour: Colour) => [0, 72, 144, 216, 288].map((turn) => at(x, y, dot(0, -6, 5, c(colour)), 1, turn)).join('') + dot(x, y, 4, c('plaster'));
-const ground = `<rect width="300" height="180" fill="${c('sky')}"/><path d="M0 146H300V180H0Z" fill="${c('leaf')}"/>`;
 const passer = dot(0, -40, 8, c('plaster'), 3) + path('M-10 0V-22Q0 -34 10 -22V0Z', c('indigo'), 3);
-export const shops = {
-  big: picture(ground + at(168, 156, box(-116, -100, 232, 100, c('wall')) + box(-122, -128, 244, 34, c('red')) + [-98, -38, 22]
-    .map((x) => box(x, -80, 46, 48, c('window'))).join('') + box(78, -74, 30, 74, c('green'))) + at(26, 160, passer), 'A person looks small beside a very wide shop.'),
-  small: picture(ground + at(150, 156, shop, .52) + at(212, 160, passer), 'A person is nearly as tall as the whole shop.'),
-  beautiful: picture(ground + at(150, 156, shop, 1.24) + [66, 92, 118, 144, 170, 196, 222].map((x, i) => flower(x, 46 + (i % 2) * 7, i % 2 ? 'gold' : 'milk')).join('')
-    + [58, 72, 232, 246].map((x, i) => path(`M${x} 156V134`, 'none', 3) + flower(x, 130, i % 2 ? 'red' : 'gold')).join(''), 'A shop with flowers over the door and on both sides.'),
+export const shops: DrawnScene = {
+  width: 600, height: 270,
+  alt: 'Three shops in a street. The first is very wide. The second is hardly taller than the person beside it. The third has flowers over the door and on both sides, and two pins in its window.',
+  svg: `<rect width="600" height="270" rx="6" fill="${c('sky')}"/><path d="M0 196H600V270H0Z" fill="${c('leaf')}"/>`
+    + at(136, 204, box(-116, -100, 232, 100, c('wall')) + box(-122, -128, 244, 34, c('red')) + [-98, -38, 22]
+      .map((x) => box(x, -80, 46, 48, c('window'))).join('') + box(78, -74, 30, 74, c('green')))
+    + at(318, 204, shop, .52) + at(378, 208, passer)
+    + at(492, 204, shop + pin('flag', -40, -22, .5) + pin('round', -12, -22, .6), 1.08)
+    + [420, 444, 468, 492, 516, 540, 564].map((x, i) => flower(x, 108 + (i % 2) * 7, i % 2 ? 'gold' : 'milk')).join('')
+    + [404, 580].map((x, i) => path(`M${x} 206V184`, 'none', 3) + flower(x, 180, i % 2 ? 'red' : 'gold')).join('')
+    + name(136, 246, 'великий', 28) + name(318, 246, 'маленький', 28) + name(492, 246, 'гарний', 28),
 };
 
 // The city in joined handwriting, with the school's own strokes.

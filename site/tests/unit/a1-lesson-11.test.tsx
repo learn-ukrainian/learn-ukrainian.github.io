@@ -71,7 +71,7 @@ test('a country that must be heard is played before the choice, by one speaker, 
 });
 
 test('a friend is asked with ти, a stranger with ви and a place with its own question', () => {
-  expect(exercises.desk.map((question) => right(question)[0])).toEqual(['Звідки ти?', 'А звідки ви?', 'Як називається це місто?']);
+  expect(exercises.desk.map((question) => right(question)[0])).toEqual(['Звідки ти?', 'Звідки ви?', 'Як називається це місто?']);
 });
 
 test('the restored conversation is the one in the main text, and the learner’s part is Nina’s', () => {

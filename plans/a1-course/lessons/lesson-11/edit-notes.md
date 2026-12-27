@@ -11,8 +11,11 @@
   stands behind it, because it uses both words.
 - **Two exercises more than the plan has.** “Take Nina’s part” is step 3 of the plan, and the writing exercise is in step 5.
   “What do you ask?” checks the choice between ти, ви and the question about a place.
-- **Tests of the learner’s own country.** Only five countries have an answer to say. The lesson tells learners from elsewhere to
-  borrow Nina’s, as the plan asks.
+- **The learner’s own country.** Only five countries have an answer to say. Everybody first speaks as Nina, with Canada. Then a
+  learner whose country is on the list takes it, and the others take any other country.
+- **The label is copied, the answer is traced.** The plan has both copied by hand. The learner traces the label and the answer, and
+  then writes the label alone without the outline.
+- **Shops in one drawing.** The plan has photos of shops. One drawn street shows all three, so their sizes can be compared.
 - **“А ти зві́дки?”** stands in print. Each of its words has a recording. The voice for whole lines may not read a stressed и.
 
 ## Sound
@@ -21,6 +24,9 @@
 - The computer voice did not say “Кана́ди” clearly at any of five speeds, so no line with that word uses it.
 - “ви́хід”, “відчи́нено” and “зачи́нено” now have takes by Anna Ohoiko from two podcast episodes. Lessons 7 and 8 have these words
   only in print.
+- “Ки́їв”, “Аме́рика”, “Німе́ччина” and “Львів” are by Anna Ohoiko too, from her episodes on numbers, on the Second World War and on weekend
+  events. The Commons takes named in the plan left a doubt in the sound check. The four words of “Listen for the country” stay with
+  one speaker, Tohaomg.
 - “столи́ця” and “Ки́єва” have no recording that passes the vowel check. `voices.tsv` says why.
 
 ## Pictures
