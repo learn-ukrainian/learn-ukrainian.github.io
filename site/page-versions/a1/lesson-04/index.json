@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-04",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-27",
     "change": "You can now hear complete sentences in conversations and after exercises.",
-    "sha256": "870c639923d3aed1b84d6d5094bc88f7de67dff2d4d037dc6c138e0befb0ff54"
+    "sha256": "870c639923d3aed1b84d6d5094bc88f7de67dff2d4d037dc6c138e0befb0ff54",
+    "proof": {
+      "head": "99b54c1f6c7e563b7e59d15f35158af434154545",
+      "sha256": "69b94ed5ec11cf5f84b33c518ae682ba6c97586f1e11e3b379924cfc84859691",
+      "inputs_sha256": "ddf98b2e9619861fa70ebca4c5e28c43528056e96da36a4a7270c2854b22f261"
+    }
   },
   "kept": [
     {
