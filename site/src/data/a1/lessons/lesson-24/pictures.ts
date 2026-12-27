@@ -70,7 +70,6 @@ export function parts(who: Person, coat: string, hair: string, cut: string): Rec
 
 const picture = (body: string, w: number, h: number) => ({ src: image(body, w, h) });
 const only = (who: Person) => parts(who, ...looks[who]);
-export const head = (who: Person) => image(dot(60, 60, 59, '#acd6c6') + at(60, 56, portrait(who), .94), 120, 120);
 
 /** A whole person. `tall` is the height above the ground at y = 0. */
 function standing(body: string, coat: string, tall: number, size = .62) {
@@ -88,8 +87,6 @@ const smile = path('M-10 21Q0 29 10 21', 'none', 2.6);
 const denys = (draw('Andrii', '#913640', '#562c22', 'part') + path('M-48 69H48V78H-48Z', gold, 1)).replace(smile, straight);
 const jacket = '#8a6b3c';
 const maksym = (mouth = smile) => draw('Andrii', jacket, '#b5652f', 'part').replace(smile, mouth);
-const round = (body: string) => image(dot(60, 60, 59, '#acd6c6') + at(60, 56, body, .94), 120, 120);
-export const maksymHead = round(maksym());
 
 // ---------- The evening with the book ----------
 
@@ -141,7 +138,7 @@ export const sharing: DrawnScene = {
 };
 /** The same table. Nina has sat down in the empty chair. */
 export const joinedIn: DrawnScene = {
-  width: 600, height: 376, svg: print(readers(chair(494, 196) + at(484, 202, reads('Nina'), 1.06)) .replace('</svg>', '</svg>')),
+  width: 600, height: 376, svg: print(readers(chair(494, 196) + at(484, 202, reads('Nina'), 1.06))),
   alt: 'The last photo. Olena, Marko and Sofiia are still reading the blue book. Nina is sitting in the chair on the right and reading with them.',
 };
 export const cover: DrawnScene = {

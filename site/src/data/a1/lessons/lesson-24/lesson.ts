@@ -2,7 +2,7 @@ import { HANDWRITING_HEIGHT, HANDWRITING_SLANT, layoutHandwriting } from '../../
 import type { ItemSound } from '../../../../components/SayWord';
 import { scene } from '../../../../trail-post/art/scenes';
 import type { Lesson, LessonPicture } from '../../../../trail-post/lesson/lesson';
-import { album, cover, endings, folderStory, head, icon, joinedIn, maksymHead, reading, sharing, speaks } from './pictures';
+import { album, cover, endings, folderStory, icon, joinedIn, reading, sharing, speaks } from './pictures';
 
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
@@ -29,6 +29,8 @@ export const recordings = {
   'he-reads': nina('Він чита́є.', 'He’s reading.'),
   'we-read': olena('Ми чита́ємо.', 'We’re reading.'),
   'you-all-read': nina('Ви чита́єте?', 'Are you reading?'),
+  'you-read-fact': nina('Ти чита́єш.', 'You’re reading.'),
+  'you-all-read-fact': nina('Ви чита́єте.', 'You’re reading.'),
   'they-read': nina('Вони́ чита́ють.', 'They’re reading.'),
   // Other whole lines
   'she-reads': nina('Вона́ чита́є.', 'She’s reading.'),
@@ -43,6 +45,7 @@ export const recordings = {
   'we-walk': olena('Ми гуля́ємо.', 'We’re out for a walk.'),
   'asks-answers': olena('Ні́на пита́є, а Оле́на відповіда́є.', 'Nina asks, and Olena answers.'),
   'nina-together': nina('Ми чита́ємо ра́зом.', 'We’re reading together.'),
+  'dad-asks': bohdan('Що ви ро́бите?', 'What are you doing?'),
   'dad-together': bohdan('Вони́ чита́ють ра́зом.', 'They’re reading together.'),
   native: ohoiko('Моя́ рі́дна мо́ва — англі́йська.', 'My native language is English.', 'episode21'),
   // The family’s words
@@ -74,7 +77,7 @@ export const recordings = {
   slukhaty: shtooka('слу́хати', 'to listen'),
   povtoryty: ohoiko('повтори́ти', 'to repeat', 'ph-language'),
   zapytaty: shtooka('запита́ти', 'to ask a question'),
-  skazaty: shtooka('сказа́ти', 'to say, to tell'),
+  skazaty: shtooka('сказа́ти', 'to say or tell one thing'),
   kazaty: ohoiko('каза́ти', 'to say, to tell'),
   rozumity: ohoiko('розумі́ти', 'to understand'),
   vyvchaty: shtooka('вивча́ти', 'to learn'),
@@ -99,8 +102,8 @@ const keys = Object.keys(recordings) as Key[];
 const uk = (key: Key) => recordings[key].uk;
 const sound = (key: Key): ItemSound => ({ text: uk(key), url: `/audio/a1/lesson-24/${key}.mp3` });
 const cards = (...items: Key[]) => items.map(key => ({ ...sound(key), en: recordings[key].en }));
-/** Words that people have recorded, but not well enough: the reasons are in edit-notes.md. The whole lines say them. */
-const printed = (...rows: [text: string, en: string][]) => ({ table: rows.map(([text, en]) => [`**${text}**`, en]) });
+/** Words that people have recorded, but not well enough: the reasons are in edit-notes.md. A whole line says each one. */
+const heardIn = (...rows: [text: string, en: string, line: Key][]) => ({ table: rows.map(([text, en, key]) => [`**${text}**`, en, `{${key}}`]) });
 const urls = (...items: Key[]) => Object.fromEntries(items.map(key => [uk(key), sound(key).url]));
 const quoted = (key: Key) => `{${key}} “${recordings[key].en}”`;
 const turn = (speaker: string, key: Key) => [speaker, `{${key}}`, recordings[key].en];
@@ -112,9 +115,9 @@ function ask(question: string, reply: Key, options: [text: string, why: string][
     sounds: [sound(reply)], ...(image && { image: { src: image.src, alt: image.alt } }),
   };
 }
-/** An age is heard, not printed. */
-function age(name: string, key: Key, options: [text: string, why: string][]) {
-  return { ...ask(`How old is ${name}?`, key, options), host: { kind: 'audio', label: `${name}’s age`, url: sound(key).url } };
+/** An age is heard, not printed. The whole line follows after the choice. */
+function age(name: string, key: Key, reply: Key, options: [text: string, why: string][]) {
+  return { ...ask(`How old is ${name}?`, reply, options), host: { kind: 'audio', label: `${name}’s age`, url: sound(key).url } };
 }
 function match(...items: [Key, right: string, why: string][]) {
   return { pairs: items.map(([key, right, why]) => ({ left: uk(key), right, why })), sounds: urls(...items.map(([key]) => key)) };
@@ -177,19 +180,17 @@ export const lesson: Lesson = {
           ask('Hanna could listen to Maksym all evening. What does she call him?', 'interesting', [
             [uk('interesting'), 'This means “An interesting person.”'], [uk('he-sad'), 'This means “He’s sad.” He was, until the driver came back.'], [uk('he-calm'), 'This means “He’s calm.”'],
           ]),
-          age('Bohdan', 'piatdesiat', [['50', 'Olena’s father is fifty.'], ['15', 'Fifteen is cousin Denys’s age.'], ['40', 'Forty is ten years too few.']]),
-          age('Maksym', 'dvadtsiat', [['20', 'Maksym is twenty.'], ['12', 'Twelve is cousin Anna’s age.'], ['30', 'Thirty is ten years too many.']]),
+          age('Bohdan', 'piatdesiat', 'he-fifty', [['50', 'Olena’s father is fifty.'], ['15', 'Fifteen is cousin Denys’s age.'], ['40', 'Forty is ten years too few.']]),
+          age('Maksym', 'dvadtsiat', 'he-twenty', [['20', 'Maksym is twenty.'], ['12', 'Twelve is cousin Anna’s age.'], ['30', 'Thirty is ten years too many.']]),
         ],
       } },
-      { p: 'In whole lines the two ages go like this.' },
-      { words: [{ ...cards('he-fifty')[0], image: head('Bohdan') }, { ...cards('he-twenty')[0], image: maksymHead }] },
     ] },
     { id: 'main-text', title: 'Who has the book?', blocks: [
       { scene: reading },
-      { p: 'After tea Olena put her camera on the shelf, set the timer and ran back to her chair. In this first photo Nina sees Bohdan’s blue book. She also sees a newspaper in front of Marko and Sofiia, so she thinks the children are reading too.' },
+      { p: 'After tea Olena put her camera on the shelf, set the timer and ran back to her chair. In this first photo Nina sees Bohdan’s blue book. She also sees a newspaper in front of Marko and Sofiia, so she thinks the children are reading too. In this house Bohdan is simply “Dad”, and that’s what she calls him.' },
       { table: [turn('Nina', 'q-dad'), turn('Olena', 'dad-reads-they-listen'), turn('Nina', 'and-you'), turn('Olena', 'no-listen')] },
       { p: 'So the newspaper is just lying there. One person has the book, and three people are listening to him.' },
-      { p: 'A few minutes later Bohdan went to make more tea. The camera was still on the shelf.' },
+      { p: 'A few minutes later Bohdan went to make more tea. Olena turned the camera a little and set the timer again.' },
       { scene: sharing },
       { table: [turn('Nina', 'here-you'), turn('Olena', 'together')] },
       { p: 'Who has the book now? All three of them do. That’s why Olena needs a new form of the verb.' },
@@ -201,33 +202,33 @@ export const lesson: Lesson = {
       } },
     ] },
     { id: 'speaker', title: 'The book stays, the speaker changes', blocks: [
-      { p: 'Now you’re Olena. Nina points at the first photo and asks whether you’re reading. You know the answer from the conversation: you’re listening. But late that evening Olena did have the book to herself.' },
+      { p: 'In the first photo Olena was only listening. But late that evening she had the book to herself, and there’s a photo of that too.' },
       { pictures: [captioned(speaks('Olena', 'Nina', true), 'you-read'), captioned(speaks('Olena', 'Olena'), 'i-read')] },
       { p: 'The yellow bubble belongs to the person who’s speaking. Both times it’s Olena who has the book. Nina says “you” to her, and Olena says “I” about herself. The verb has a different ending each time.' },
       { p: 'And when three people share the book? Olena is one of them, so she says {my} (“we”). Nina wasn’t there. For her they are {vony} (“they”).' },
       { pictures: [captioned(speaks('three', 'Olena'), 'we-read'), captioned(speaks('three', 'Nina'), 'they-read')] },
       { p: 'The photo is the same. Only the bubble has moved from the inside to the outside.' },
-      { p: 'Two forms are still missing. Nina uses one of them for Bohdan. The other is for a question to all three readers at once.' },
+      { p: 'Two forms are still missing. Nina uses one of them for Bohdan. The other is for talking to all three readers at once.' },
       { pictures: [captioned(speaks('Dad', 'Nina'), 'he-reads'), captioned(speaks('three', 'Nina', true), 'you-all-read')] },
       { p: `That last question has a second use. If Nina wanted to ask Bohdan himself, politely, she’d say exactly the same: ${quoted('you-all-read')}` },
-      { heading: 'Six forms of one verb' },
-      { head: ['One', 'More than one'], table: [['{i-read}', '{we-read}'], ['{you-read}', '{you-all-read}'], ['{he-reads}', '{they-read}']] },
+      { heading: 'Six present forms of one verb' },
+      { head: ['One', 'More than one'], table: [['{i-read}', '{we-read}'], ['{you-read-fact}', '{you-all-read-fact}'], ['{he-reads}', '{they-read}']] },
       { scene: endings },
-      { p: `The dictionary has {chytaty} (“to read”). The ending shows who’s reading. After “she” it’s the same as after “he”: ${quoted('she-reads')}` },
+      { p: `The dictionary has {chytaty} (“to read”). The ending shows who’s reading. A question needs no other form: {you-read} After “she” it’s the same as after “he”: ${quoted('she-reads')}` },
       { p: `English has “is reading” and “reads”. Ukrainian has one form for both, so {dad-reads} can be about this minute or about every Sunday. When you want to make it clear that you mean this minute, you can add {zaraz} (“now”). ${quoted('dad-now')}` },
       { exercise: {
         kind: 'quiz', name: 'The missing form', instruction: 'Cover the six forms above. The bubble shows who’s speaking. Choose the form that completes the line and say the whole line aloud.',
         questions: [
           ask('Olena has the book and talks about herself. Я\u00a0___.', 'i-read', [['чита́ю', 'Olena says “I” about herself.'], ['чита́є', 'This form is for “he” or “she”.'], ['чита́ємо', 'This form is for “we”. Olena is alone with the book.']], speaks('Olena', 'Olena')),
-          ask('Nina asks about all three, and she talks to them. Ви\u00a0___?', 'you-all-read', [['чита́єте', 'Nina is asking more than one person.'], ['чита́єш', 'This form is for a question to one friend.'], ['чита́ють', 'This form talks about people. Nina is talking to them.']], speaks('three', 'Nina', true)),
+          ask('Nina asks all three of them. Ви\u00a0___?', 'you-all-read', [['чита́єте', 'Nina is asking more than one person.'], ['чита́єш', 'This form is for talking to one friend.'], ['чита́ють', 'This form talks about people. Nina is talking to them.']], speaks('three', 'Nina', true)),
           ask('Nina says what Bohdan is doing. Він\u00a0___.', 'he-reads', [['чита́є', 'Nina is talking about one man.'], ['чита́ю', 'Only Bohdan could say this about himself.'], ['чита́ють', 'This form is for “they”.']], speaks('Dad', 'Nina')),
-          ask('Olena talks about herself, Marko and Sofiia. Ми\u00a0___.', 'we-read', [['чита́ємо', 'Olena is one of the three readers.'], ['чита́ють', 'This form leaves the speaker out.'], ['чита́єте', 'This form is for a question to the three of them.']], speaks('three', 'Olena')),
+          ask('Olena talks about herself, Marko and Sofiia. Ми\u00a0___.', 'we-read', [['чита́ємо', 'Olena is one of the three readers.'], ['чита́ють', 'This form leaves the speaker out.'], ['чита́єте', 'This form is for talking to the three of them.']], speaks('three', 'Olena')),
           ask('Nina asks Olena, her friend. Ти\u00a0___?', 'you-read', [['чита́єш', 'Nina is asking one friend.'], ['чита́є', 'This form would be about somebody else.'], ['чита́єте', 'This form is for several people, or for one person you’re polite to.']], speaks('Olena', 'Nina', true)),
           ask('Nina says what the three of them are doing. Вони́\u00a0___.', 'they-read', [['чита́ють', 'Nina is talking about three people, and she isn’t one of them.'], ['чита́ємо', 'With this form Nina would be reading too.'], ['чита́є', 'This form is for one person.']], speaks('three', 'Nina')),
         ],
       } },
       { heading: 'In the photo or outside it?' },
-      { p: 'Here every line is good Ukrainian. The speaker’s place decides which one fits.' },
+      { p: 'Here every line is good Ukrainian. In the first two pictures it matters whether the speaker is one of the readers. In the last two it matters how many people she’s talking to.' },
       { exercise: {
         kind: 'quiz', name: 'Whose line is it?', instruction: 'Find the bubble and choose the line that belongs in it. Then say it aloud.',
         questions: [
@@ -238,8 +239,8 @@ export const lesson: Lesson = {
         ],
       } },
       { heading: 'Two questions to keep whole' },
-      { p: 'The questions themselves use another verb, {robyty} (“to do”). You’ve known one form of it since the start of the conversation: {q-dad}' },
-      { p: 'The endings of this verb are a little different, so it’s easiest to learn two more questions as they stand. Nina asks the first one when she talks to people, and the second when she talks about them.' },
+      { p: 'The questions themselves use another verb, {robyty} (“to do”). You’ve heard it twice in the conversation already: {q-dad} {here-you}' },
+      { p: 'The endings of this verb are a little different, so it’s easiest to learn two more questions as they stand. Nina asks the first one when she talks to people, or politely to one person. The second is for talking about people.' },
       { table: [turn('To people', 'q-you'), turn('About people', 'q-they')] },
       { p: 'In the first photo she could point at Marko and Sofiia. Olena’s answer has an ending you know.' },
       { table: [turn('Nina', 'q-they'), turn('Olena', 'they-listen')] },
@@ -252,18 +253,18 @@ export const lesson: Lesson = {
       { scene: joined('вони читають') },
       { p: 'Bohdan was in the kitchen when the camera clicked. He isn’t in the photo, so he has written “they”. Olena has written the note for the photo of herself.' },
       { scene: joined('я читаю') },
-      { p: 'In italics the two notes are *вони читають* and *я читаю*. The letter **т** looks like *m* there and in handwriting. It comes once in the short verb and twice in the long one. Each **ю** begins with a small upright and is joined to its circle by a short bar.' },
-      { p: 'After you’ve copied both notes, can you write two answers without a model? First you’re Olena, alone with the book, and Nina asks {you-read} Then you’re one of the three readers, and she asks {you-all-read}' },
+      { p: 'In italics the two notes are *вони читають* and *я читаю*. The letter **т** looks like *m* there and in handwriting. It comes once in *читаю* and twice in *читають*. Each **ю** begins with a small upright and is joined to its circle by a short bar.' },
+      { p: 'After you’ve copied both notes, can you cover them and write two answers? First you’re Olena, alone with the book, and Nina asks {you-read} Then you’re one of the three readers, and she asks {you-all-read}' },
       { p: 'Your two notes should say {i-read} and {we-read}' },
     ] },
     { id: 'album', title: 'Four more photos', blocks: [
-      { p: 'The camera stayed on the shelf for the rest of the evening. These four photos already have their captions, so you can take each one as it is.' },
+      { p: 'Olena kept the camera close by for the rest of the evening. These four photos already have their captions, so you can take each one as it is.' },
       { pictures: [captioned(album.question, 'q-you'), captioned(album.thinking, 'he-thinks'), captioned(album.drawing, 'marko-draws'), captioned(album.walking, 'we-walk')] },
       { p: 'Why has nobody in the living room answered Mariia? Denys has been looking at the same chess piece for ten minutes. Marko is drawing a cat from memory. By the time she got a reply, half the family wanted some fresh air. Olena is on that walk herself, and you can hear it in the ending.' },
       { scene: scene('flower-painter') },
       { p: 'The verb {maliuvaty} is for a pencil and for a brush, so it means both “to draw” and “to paint”. It gets shorter in the caption. The dictionary form has four syllables, and **малю́є** has three.' },
       { exercise: {
-        kind: 'match', name: 'Four photos, four verbs', instruction: 'Match each dictionary form to what happened that evening.',
+        kind: 'match', name: 'Four photos, four verbs', instruction: 'Say each verb aloud and match it to what happened that evening.',
         ...match(
           ['robyty', 'Mariia wonders what everybody is up to', 'Mariia’s question has the verb “to do” in it.'],
           ['dumaty', 'Denys can’t decide on his next move', 'Denys is thinking.'],
@@ -287,7 +288,7 @@ export const lesson: Lesson = {
       { words: [{ ...cards('pytaty')[0], image: icon.asks }, { ...cards('vidpovidaty')[0], image: icon.answers }] },
       { p: 'You know {zapytaty} (“to ask a question”) from lesson 16. It’s a close relative of {pytaty} (“to ask”). For now it’s enough to recognise the new one.' },
       { exercise: {
-        kind: 'match', name: 'Six moments in class', instruction: 'Match each verb to the line from lesson 16 that goes with it.',
+        kind: 'match', name: 'Six moments in class', instruction: 'Say each verb aloud and match it to the line from lesson 16 that goes with it.',
         ...match(
           ['povtoryty', 'You missed a line. “Please say that again!”', 'You want somebody to repeat the line.'],
           ['zapytaty', 'You put your hand up. “May I ask a question?”', 'You want to ask one question.'],
@@ -301,14 +302,14 @@ export const lesson: Lesson = {
     { id: 'words', title: 'Words for a busy evening', blocks: [
       { heading: 'To use' },
       { list: cards('robyty', 'dumaty', 'maliuvaty', 'huliaty', 'my', 'vony', 'muzyka', 'zaraz') },
-      printed(['ра́зом', 'together']),
+      heardIn(['ра́зом', 'together', 'together']),
       { heading: 'To recognise' },
       { list: cards('hazeta', 'pytaty', 'vidpovidaty') },
       { heading: 'From the classroom' },
       { list: cards('chytaty', 'slukhaty', 'povtoryty', 'zapytaty', 'skazaty', 'kazaty', 'vyvchaty', 'rozumity', 'povilno', 'slovnyk', 'mova', 'ridnyi', 'ukrainskyi', 'anhliiskyi') },
       { heading: 'About people' },
       { list: cards('dytyna', 'dity', 'veselyi', 'rozumnyi', 'spokiinyi', 'serioznyi', 'tsikavyi', 'molodyi', 'rik', 'dvadtsiat', 'piatdesiat') },
-      printed(['люди́на', 'person'], ['сумни́й', 'sad']),
+      heardIn(['люди́на', 'person', 'interesting'], ['сумни́й', 'sad', 'he-sad']),
       { exercise: {
         kind: 'anagram', name: 'Four words in pieces', instruction: 'Cover the word lists. Play the word or use the English clue, and put the letters in order.',
         items: [anagram('vony', 'н и в о'), anagram('muzyka', 'з у а м к и'), anagram('dumaty', 'т у и д а м'), anagram('zaraz', 'р з а з а')],
@@ -320,22 +321,23 @@ export const lesson: Lesson = {
         kind: 'quiz', name: 'Back to the photos', instruction: 'Look for the bubble first. Who’s speaking, and who has the book? Choose the caption and say it aloud.',
         questions: [
           ask('Nina says what Bohdan is doing.', 'he-reads', [[uk('he-reads'), 'Bohdan is alone with the book, and Nina is talking about him.'], [uk('they-read'), 'Only one person has the book.'], [uk('they-listen'), 'He’s the one who is reading.']], speaks('Dad', 'Nina')),
-          ask('Olena says what the two in the ring are doing.', 'they-listen', [[uk('they-listen'), 'Marko and Sofiia don’t have the book. They’re listening to it.'], [uk('they-read'), 'The book is in Bohdan’s hands.'], [uk('no-listen'), 'With this line Olena would be talking about herself.']], speaks('children', 'Olena')),
+          ask('Olena says what the two in the ring are doing.', 'they-listen', [[uk('they-listen'), 'Marko and Sofiia don’t have the book. They’re listening to Bohdan.'], [uk('they-read'), 'The book is in Bohdan’s hands.'], [uk('no-listen'), 'With this line Olena would be talking about herself.']], speaks('children', 'Olena')),
           ask('Olena says what she’s doing.', 'i-read', [[uk('i-read'), 'Olena has the book and is talking about herself.'], [uk('no-listen'), 'Nobody is reading to her in this photo.'], [uk('she-reads'), 'Somebody else could say this about Olena.']], speaks('Olena', 'Olena')),
           ask('Olena says what the three of them are doing.', 'together', [[uk('together'), 'Olena is one of the three readers.'], [uk('they-read'), 'Olena is in the photo herself, so she needs “we”.'], [uk('they-listen'), 'All three of them have the book.']], speaks('three', 'Olena')),
         ],
       } },
-      { heading: 'Your own questions' },
-      { p: 'And now without a caption to choose from. The two friends are back at the first photo, where Bohdan has the book.' },
+      { heading: 'Without the captions' },
+      { p: 'The two friends are back at the first photo. Bohdan has the book, and Marko and Sofiia are beside him.' },
+      { scene: reading },
       { exercise: {
-        kind: 'talk', name: 'What’s everybody doing?', instruction: 'Take Olena’s part. Play each of Nina’s questions and answer aloud before you play Olena’s reply. Then swap, so that you ask and Olena answers.',
+        kind: 'talk', name: 'What’s everybody doing?', instruction: 'Take Olena’s part and cover the words. Play each of Nina’s questions and answer aloud before you play Olena’s reply. Then swap, so that you ask and Olena answers.',
         exchanges: talk.map(([speaker, key]) => ({ speaker, text: uk(key), translationEn: recordings[key].en, audioUrl: sound(key).url })),
       } },
       { heading: 'The last photo' },
       { p: 'One print has been lying face down the whole time. Olena turns it over.' },
       { scene: joinedIn },
-      { p: `Nina had come in from the kitchen, and the chair was free. In all the other photos she was outside, so three readers were “they”. This time she’s one of the readers. ${quoted('nina-together')}` },
-      { p: 'With a partner, one of you is Nina, who’s in the photo. The other is Bohdan, who’s still busy with the tea. Each of you says what the readers are doing. Which part of the verb changes when the speaker does? On your own you can play both parts and then check them here.' },
+      { p: `Nina had come in from the kitchen, and the chair was free. In all the other photos somebody else had the book. This time she’s one of the readers. Bohdan calls from the kitchen: ${quoted('dad-asks')} What does Nina answer for all four?` },
+      { p: 'With a partner, one of you is Nina and answers him. The other is Bohdan, who then tells Mariia in the kitchen what the four of them are doing. Which part of the verb changes when the speaker does? On your own, say both lines before you play them here.' },
       { table: [turn('Nina', 'nina-together'), turn('Bohdan', 'dad-together')] },
       { p: 'Somebody around you is doing something right now too. Is that person reading, thinking or drawing? You have a line for each of them.' },
       { p: 'Next time Nina will be at the front door, and Olena will be somewhere inside. What happens to a name when you call it out? That’s lesson 25.' },
