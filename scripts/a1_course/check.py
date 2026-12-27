@@ -24,15 +24,7 @@ from scripts.a1_course.course import COURSE, course_faults, tables
 from scripts.a1_course.exercises import exercise_faults
 from scripts.a1_course.links import ask_links, link_faults
 from scripts.a1_course.page import Fault, read_page
-from scripts.a1_course.sound import (
-    listen,
-    said_faults,
-    sound_faults,
-    sound_verdicts,
-    sources,
-    stress_notes,
-    without_listening,
-)
+from scripts.a1_course.sound import listen, said_faults, sound_faults, sound_verdicts, sources, stress_notes
 from scripts.a1_course.text import text_faults
 from scripts.a1_course.ukrainian import ask_dictionaries, digest, doubts, ukrainian_faults
 from scripts.a1_course.vowels import MODEL as SOUND_MODEL
@@ -226,30 +218,6 @@ def _has_valid_sound_check_run(number: int, receipt: dict[str, Any]) -> bool:
     return not (isinstance(sound_ts, str) and sound_ts.strip() and recorded_at.strip() != sound_ts.strip())
 
 
-def _measured_sha256(sound: Any) -> str | None:
-    """The digest of a sound section without what a person adds."""
-    return sound_section_sha256(without_listening(sound))
-
-
-def _only_listening_added(receipt: dict[str, Any]) -> bool:
-    """Whether a person's "listened" and "listener" are all that differs from the sound section that the run stamped.
-    A run stamped before it kept ``measured_sha256`` had no listening yet when its own digest is that of the measurements."""
-    sound, run = receipt.get("sound"), receipt.get("sound_check_run")
-    if not isinstance(run, dict) or run.get("sound_sha256") == sound_section_sha256(sound):
-        return False
-    measured = _measured_sha256(sound)
-    return measured is not None and run.get("measured_sha256", run.get("sound_sha256")) == measured
-
-
-def keep_run_after_listening(receipt: dict[str, Any]) -> None:
-    """A listening changes no recording, so the run keeps its id and time, and the readings after it still count."""
-    if _only_listening_added(receipt):
-        receipt["sound_check_run"] |= {
-            "sound_sha256": sound_section_sha256(receipt["sound"]),
-            "measured_sha256": _measured_sha256(receipt["sound"]),
-        }
-
-
 def check_lesson(
     number: int,
     pages: list[Path],
@@ -279,11 +247,7 @@ def check_lesson(
         if known.get("sha256") != digest(page) or "phrases" not in known:
             receipt["ukrainian"] = ask_dictionaries(page)
         prior_sound = receipt.get("sound", {})
-        if _resolve_sound_check_host(host) == "main-server":
-            keep_run_after_listening(receipt)
         prior_valid = _has_valid_sound_check_run(number, receipt)
-        if prior_valid:  # a run stamped before this digest was kept gets it now, for the next listening
-            receipt["sound_check_run"].setdefault("measured_sha256", _measured_sha256(prior_sound))
         # Only reuse cached sound measurements when the prior receipt already carries valid
         # main-server sound_check_run provenance; hand-typed sound facts must be re-measured and re-heard.
         known_sound = prior_sound if prior_valid else {}
@@ -361,7 +325,6 @@ def check_lesson(
                         "host": resolved_host,
                         "recorded_at": receipt["sound_recorded_at"],
                         "sound_sha256": sound_section_sha256(sound),
-                        "measured_sha256": _measured_sha256(sound),
                         "models": models_ran,
                     }
             elif sound_changed:

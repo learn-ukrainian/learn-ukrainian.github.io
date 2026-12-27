@@ -13,7 +13,6 @@ from unittest.mock import patch
 import pytest
 import yaml
 
-from scripts.a1_course import check as a1_check
 from scripts.review import teacher_read as tr
 
 VALID_TUTOR_SHA = "a" * 64
@@ -276,6 +275,8 @@ def _write_a1_index(
         ("final_read", "gemini-4-neon in Antigravity", ""),
         ("final_read", "gemini-4-neon-high in Antigravity", ""),
         ("final_read", "claude-opus-5-6 in Claude Code", "not by the recorded reviewer"),
+        ("final_read", "gemini-4-hydrogen-medium in Antigravity", "not by the recorded reviewer"),
+        ("final_read", "gemini-3-neon in Antigravity", "not in the catalogue"),
         ("final_read", "gpt-6.2-sol in Codex", "not by the recorded reviewer"),
     ],
 )
@@ -316,49 +317,42 @@ def test_repairs_follow_the_first_teacher_reading(tmp_path: Path, repaired_at: s
     assert counts or all("step 'teacher_repairs'" in f and "earlier needed step 'teacher_read'" in f for f in faults)
 
 
-def test_a_listening_after_the_readings_needs_no_new_reading(tmp_path: Path) -> None:
-    """Defect class: a person listens to a recording, the writer of the receipt keeps the sound run, and the check of
-    the publication asks for a newer run and new readings; or a new recording passes as a listening."""
+@pytest.mark.parametrize(
+    ("sound_at", "fault"),
+    [
+        ("10:59:00", ""), ("11:30:00", ""), ("12:30:00", ""), ("13:30:00", ""), ("14:30:00", ""),  # around the four readings
+        ("15:00:00", "step 'final_read'"), ("15:30:00", "step 'final_read'"),
+    ],
+)
+def test_the_sound_run_stands_beside_the_readings_of_the_text(tmp_path: Path, sound_at: str, fault: str) -> None:
+    """Defect class: a sound run after a reading of the same text and files is refused; or the final reading, which plays
+    the recordings, counts although the run came later; or the readings outlive a replaced recording."""
     dist = _real_a1_lesson(tmp_path)
-    receipt = tmp_path / "plans/a1-course/lessons/lesson-01/receipt.json"
-    address = "/audio/a1/lesson-01/pryvit.mp3"
+    _write_a1_receipt(tmp_path, recorded_at=f"2026-12-25T{sound_at}Z")
+    path = _settle_lesson(tmp_path, 1, 11)
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert [f for f in faults if not (fault and fault in f and "'sound'" in f)] == [] and bool(faults) == bool(fault), faults
+    receipt = json.loads((tmp_path / "plans/a1-course/lessons/lesson-01/receipt.json").read_text())
+    receipt["sound"]["/audio/a1/lesson-01/pryvit.mp3"]["sha256"] = "c" * 64
+    _write_a1_receipt(tmp_path, sound=receipt["sound"], recorded_at=f"2026-12-25T{sound_at}Z")
+    assert json.loads(path.read_text())["sound_sha256"] != tr.sound_section_sha256(receipt)
+    assert any("sound section changed since teacher read" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0])
 
-    def refresh(**change: object) -> None:
-        """What `check --receipts` does with a changed sound section on the main server."""
-        data = json.loads(receipt.read_text())
-        data["sound"][address].update(change)
-        a1_check.keep_run_after_listening(data)
-        receipt.write_text(json.dumps(data))
 
-    def check() -> list[str]:
-        return tr.check_all(root=tmp_path, dist=dist, base_ref="main")[0]
-
-    data = json.loads(receipt.read_text())
-    data["sound"][address]["sha256"] = tr.sha256_file(dist / address[1:])
-    data["sound_check_run"]["sound_sha256"] = tr.sound_section_sha256(data)
-    receipt.write_text(json.dumps(data))
-    refresh(listened=True, listener="listener-A")  # one listening is older than the readings
-    record = _settle_lesson(tmp_path, 1, 11)
-    _git(tmp_path, "add", ".")
-    _git(tmp_path, "commit", "-m", "published")
-    assert check() == []
-    refresh(listened=True, listener="listener-B")
-    assert check() == []
-    _git(tmp_path, "commit", "-am", "listened again")
-    assert check() == []  # on the base too, where no older receipt can prove it
-    listened = receipt.read_text()
-    refresh(listened=True, listener="yes")
-    assert any("requires a named listener" in f for f in check())
-    receipt.write_text(listened)
-    refresh(by=-2.0)  # the measurements belong to another recording
-    faults = "\n".join(check())
-    assert "newer sound_recorded_at" in faults and "changed since teacher read" in faults and "changed since owner_read" in faults
-    # A record from before `measured_sha256` proves only a first listening.
-    receipt.write_text(listened)
-    data = json.loads(record.read_text())
-    del data["sound_check_run"]["measured_sha256"]
-    record.write_text(json.dumps(data))
-    assert any("changed since teacher read" in f for f in check())
+@pytest.mark.parametrize(
+    ("title", "fault"), [("claude-opus-5-6", ""), ("claude-opus-5-6-high", ""), ("claude-opus-5-5", "not by the recorded reviewer")]
+)
+def test_another_version_of_the_recorded_reviewer_gives_no_verdict(tmp_path: Path, title: str, fault: str) -> None:
+    """Defect class: two versions of a model count as one, and a verdict passes that the recorded reviewer never gave."""
+    _real_a1_lesson(tmp_path)
+    record = json.loads(_settle_lesson(tmp_path, 1, 11).read_text()) | {"writer": "gpt-6.3-astra", "reviewer": "claude-opus-5-6"}
+    workflow = json.loads((tmp_path / "plans/workflow/a1.json").read_text())
+    bodies = {
+        url: {"body": f"{title} in Claude Code{_verdict(step, record).split(' in Antigravity', 1)[1]}", "created_at": record["step_timestamps"][step]}
+        for step, url in record["verdicts"].items()
+    }
+    found = tr._check_verdicts(record["page"], record, workflow, bodies.__getitem__)
+    assert len(found) == bool(fault) and all(fault in f for f in found), found
 
 
 def _git(cwd: Path, *args: str) -> str:
@@ -512,7 +506,8 @@ def test_new_word_receipt_invalidates_every_approval_after_sound(tmp_path: Path,
         del reading["recorded_at"], reading["step_timestamps"]["teacher_read"]
         record.write_text(json.dumps(reading))
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
-    stale = steps[steps.index("sound") + 1:]
+    # The readings of the text may precede a sound run; the changed recording voids their record below all the same.
+    stale = [step for step in steps[steps.index("sound") + 1:] if step not in tr.BESIDE_SOUND]
     for step in stale:
         assert any(f"step '{step}'" in fault and "'sound'" in fault for fault in faults), faults
     assert any("sound section changed since teacher read" in fault for fault in faults), faults
@@ -567,9 +562,12 @@ def test_a1_workflow_cannot_omit_an_agreed_step_or_its_prerequisite() -> None:
     ]
     for previous, step in pairwise(steps):
         assert previous["id"] in step["needs"]
+        if previous["id"] == "sound":  # the first reading may precede the sound run, but not what that run waits for
+            previous = steps[steps.index(previous) - 1]
         faults = tr.validate_step_order(
-            {"steps": [previous, step]},
-            {previous["id"]: "2026-12-25T12:00:00Z", step["id"]: "2026-12-25T11:00:00Z"},
+            {"steps": [previous, *(s for s in steps if s["id"] == "sound"), step]} if step["id"] == "teacher_read" else {"steps": [previous, step]},
+            {previous["id"]: "2026-12-25T12:00:00Z", "sound": "2026-12-25T13:00:00Z", step["id"]: "2026-12-25T11:00:00Z"}
+            if step["id"] == "teacher_read" else {previous["id"]: "2026-12-25T12:00:00Z", step["id"]: "2026-12-25T11:00:00Z"},
             page="a1/lesson-01",
         )
         assert any(f"step '{step['id']}'" in f and f"before earlier needed step '{previous['id']}'" in f for f in faults)
@@ -1893,12 +1891,12 @@ def test_step_ordering_refuses_step_done_before_earlier_needed_step(tmp_path: Pa
         steps=[
             {"id": "sound", "title": "Sound", "required_for_publish": True, "needs": [], "proof": {"kind": "a1_sound"}},
             {"id": "teacher_read", "title": "Teacher", "required_for_publish": True, "needs": ["sound"], "proof": {"kind": "teacher_read"}},
-            {"id": "owner_read", "title": "Owner", "required_for_publish": True, "needs": ["teacher_read"], "proof": {"kind": "owner_read"}},
+            {"id": "owner_read", "title": "Owner", "required_for_publish": True, "needs": ["sound", "teacher_read"], "proof": {"kind": "owner_read"}},
         ],
     )
     dist = tmp_path / "site/dist"
     _write_a1_lesson(tmp_path, dist, number=1)
-    # Sound happened at 12:00, but teacher_read claims 11:00 (before sound!) and owner_read claims 10:00 (before teacher_read!).
+    # Sound happened at 12:00 and teacher_read at 11:00, which may be; but owner_read claims 10:00, before both.
     _write_a1_receipt(tmp_path, number=1, recorded_at="2026-12-25T12:00:00Z")
     tr.record_reading(
         "a1/lesson-01",
@@ -1922,8 +1920,9 @@ def test_step_ordering_refuses_step_done_before_earlier_needed_step(tmp_path: Pa
         dist=dist,
     )
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
-    assert any("step 'teacher_read'" in f and "before earlier needed step 'sound'" in f for f in faults)
-    assert any("step 'owner_read'" in f and "before earlier needed step 'teacher_read'" in f for f in faults)
+    assert not any(": step 'teacher_read'" in f for f in faults)
+    for step in ("sound", "teacher_read"):
+        assert any("step 'owner_read'" in f and f"before earlier needed step '{step}'" in f for f in faults)
 
     # In-order timestamps (10:00 -> 11:00 -> 12:00) pass cleanly.
     _write_a1_receipt(tmp_path, number=1, recorded_at="2026-12-25T10:00:00Z")

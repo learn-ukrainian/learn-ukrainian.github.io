@@ -216,13 +216,6 @@ def named_listener(value: object) -> bool:
     return len(letters) > 1 and letters not in placeholders and not placeholders.issuperset(words)
 
 
-def without_listening(facts: Any) -> dict[str, Any] | None:
-    """The sound section of a receipt without what a person adds: "listened" and "listener". None if it has no facts."""
-    if not isinstance(facts, dict) or not all(isinstance(fact, dict) for fact in facts.values()):
-        return None
-    return {a: {k: v for k, v in fact.items() if k not in ("listened", "listener")} for a, fact in facts.items()}
-
-
 def stress_notes(facts: dict[str, Any]) -> list[tuple[str, str]]:
     """Known mistakes of the stress model, said once so that nobody loses them: (address, reason)."""
     return [

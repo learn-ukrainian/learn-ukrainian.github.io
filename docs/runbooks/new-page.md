@@ -182,15 +182,16 @@ VERDICT: APPROVED
 `Sound run` stands only in the final reading of an A1 lesson. A comment on several pages repeats `Page` and `Fingerprint`.
 If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint. The check may also follow the
 repairs: then it must approve the repaired text, and it still precedes the final reading.
-The final review must name the current one. The model in its title is the recorded reviewer; the Ukrainian check is by any
-model of the catalogue but the writer. The repairs always follow the first reading. A person's listening that is added to the
-receipt later voids no reading; a changed recording does. Use each comment's GitHub creation time for its step. CI opens both links.
+The final review must name the current one. The model in its title is exactly the recorded reviewer, with or without the
+effort; the Ukrainian check is by any model of the catalogue but the writer. The repairs always follow the first reading. Use each comment's GitHub creation time for its step. CI opens both links.
 Use exact catalogue IDs. The reviewer must be active for Ukrainian review and from a different family than
 both writer and editor. Each required step must be later than its prerequisites, even within the same minute.
 When no reading of an A1 lesson raised a `MUST` and all were for the current text, `teacher_repairs` and `teacher_reread` keep
 their real times and need not follow the Ukrainian check. Both still follow the first reading and precede the final review.
 
 For A1 recordings, run `.venv/bin/python -m scripts.a1_course.check N --receipts` on the main server.
+The run may come before, between or after the readings of the text, once the final text and the final files exist. It counts
+while each recording on the page has the file and the text of the run. The final reading plays the recordings, so it follows the run.
 The reviewer checks the run against the receipt and adds a line `Sound run: <run_id> <sound_sha256>` to the
 final verdict. Copy the values from the new receipt. A person who settles a doubt sets `"listened": true` and
 records their name in `"listener"` on each recording. Renew the receipt after listening. A wrong recording
