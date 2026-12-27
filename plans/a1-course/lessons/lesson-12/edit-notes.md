@@ -62,6 +62,6 @@ It read the fingerprint `sha256-v2-b64:RuXTGzKGVWVL3RDLkW_S5yrrvF2GG5AFa06r1Dtr1
 - A reader misses the question **Яка твоя рідна мова?**, which the source pack of unit 2 keeps as a ready phrase. The conversation of the plan asks only about the notes.
 - A reader would leave **які** to a later lesson. The plan teaches the four forms as one heard row.
 
-Both doubts wait for the next edition of the plan. The page stays as planned.
+The coordinator has settled both: they wait for the next edition of the plan, and the page stays as planned.
 
 Questions for the owner: none
