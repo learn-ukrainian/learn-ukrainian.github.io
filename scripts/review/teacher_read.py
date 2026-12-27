@@ -1829,7 +1829,11 @@ def check_linked_tickets(pr: dict[str, Any], *, closing_only: bool = False, root
 
 def _approves(body: str, prose: str) -> bool:
     """Every verdict line says APPROVED. A quoted verdict is missing from the raw lines, one in a code block from the prose."""
-    return all(set(re.findall(r"(?m)^\s*VERDICT\s*:\s*(.*?)\s*$", text)) == {"APPROVED"} for text in (body, prose))
+    def verdicts(text: str) -> set[str]:
+        lines = (line.partition(":") for line in text.splitlines())
+        return {verdict.strip() for name, _, verdict in lines if name.strip() == "VERDICT"}
+
+    return verdicts(body) == verdicts(prose) == {"APPROVED"}
 
 
 def _open_items(data: dict[str, Any], label: str, kind: str) -> list[str]:
