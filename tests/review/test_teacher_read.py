@@ -4194,27 +4194,33 @@ def test_joined_quote_requires_every_excerpt_and_a_real_repair(tmp_path: Path, j
         record("First. Middle. Last.", joiner.join(["First", "Invented", "Last"]))
 
 
-@pytest.mark.parametrize(("rendered", "quote", "absent"), [
+@pytest.mark.parametrize(("rendered", "quote", "absent", "corrected"), [
     (
         "Fill in: в___ли́кий\nFill in: вели́к___й",
         "в___ли́кий / вели́к___й",
         ["в___ли́кий / вели́к___і", "в___лики́й / вели́к___й", "вли́кий / вели́к___й"],
+        "Corrected exercise.",
     ),
+    ("«___», «___»", "«___» / «___»", ["«», «»"], "Corrected exercise."),
     (
         "- Q: ___ це? You want to know who the woman is.\n  - хто [correct]\n"
         "- Q: Another question?\n  - another [correct]",
         "___ це? You want to know who the woman is. — хто [correct]",
         ["___ це? You want to know who the woman is. — another [correct]",
          "це? You want to know who the woman is. — хто [correct]"],
+        "- Q: ___ це? You want to know who the woman is.\n  - another [correct]\n"
+        "- Q: Another question?\n  - хто [correct]",
     ),
-], ids=["gaps", "quiz-option"])
+], ids=["gaps", "punctuated-gaps", "quiz-option"])
 def test_exercise_repair_requires_exact_gaps_and_an_option_from_the_same_question(
-    tmp_path: Path, rendered: str, quote: str, absent: list[str],
+    tmp_path: Path, rendered: str, quote: str, absent: list[str], corrected: str,
 ) -> None:
+    """Removing a different question with the same answer cannot prove a repair. Swapping the keys can."""
     page = "bio/test-person"
     _write_bio(tmp_path, text="Exercise.")
     before = tr.extract_page_content(page, root=tmp_path)
-    snapshot = tr._save_read_text(tmp_path, before, rendered)
+    other = "\n- Q: Extra question?\n  - хто [correct]" if "[correct]" in quote else ""
+    snapshot = tr._save_read_text(tmp_path, before, rendered + other)
     _write_bio(tmp_path, text="Corrected exercise.")
     dist = tmp_path / "site/dist"
     (dist / page).mkdir(parents=True)
@@ -4235,7 +4241,7 @@ def test_exercise_repair_requires_exact_gaps_and_an_option_from_the_same_questio
 
     markdown.write_text(rendered)
     assert record(quote)
-    markdown.write_text("Corrected exercise.")
+    markdown.write_text(corrected + other)
     assert not record(quote)
     for wrong in absent:
         with pytest.raises(ValueError, match="before-text"):
