@@ -58,6 +58,7 @@ VOICES = {
     "computer-Zephyr": (3.51, 15.83),
     "computer-Puck": (2.92, 15.08),
 }
+FAST, REST = 40, 150  # ms: the last sound ends as fast as a cut one; the quiet room after it that shows it is whole
 ENOUGH = 3  # words with a stressed “і” that tell how another speaker says it
 # Recordings that are right although the stress model hears another stress: SHA-256 of the file, the word as printed, the
 # word as heard. A new cut of the same recording is another file and needs its own line. The proof of each stands in the
@@ -81,10 +82,27 @@ MISHEARD = {
     "a90a9f88311b942bc0a9530b0e7bb2c881c03758ee7f492fbd2b923b93c5f908": ("ме́не", "мене́"),
     "2390f5747e619d6ca9fb36f286d392386f9b45a3251ab65f2603c447f35afa4a": ("ме́не", "мене́"),
     "109c05259a39a692c4f920c1dd972f914fc84ed74419f7d9406e0afb02fcc613": ("йому́", "йо́му"),
+    "b252d6cb76b1a1995f245f6bb4d06ff43ed51244e31f4008d70b1223502c48b4": ("дя́кую", "дяку́ю"),
+    "778a38e312f4b921ae8e20cf66e30570081c8a04fdbf5e3e827823ea6501f165": ("дя́кую", "дяку́ю"),
+    "7796c4721ca2cc0abda691d0a9465a7ee401de1252f0061abec0a550f21d049f": ("дя́кую", "дяку́ю"),
+    "3005f18d0feb62aa908a764d7ce6bca25bd62c94dbf55b2d703df073ad36115f": ("дя́кую", "дяку́ю"),
+    "bbf80fc543061e9c4c1c96a4134b64a12ac0a9d70bf537b7ee6f9502421106a6": ("дя́кую", "дяку́ю"),
+    "bc5bc87372246aec3456fa3c31c6f846b948c3b34ca881cbe87efda210833096": ("ки́їв", "киї́в"),
+    "eca8b149c7ab88026a5462034b62dd6673536d58c13acbca411fd72461b3966f": ("добра́ніч", "до́браніч"),
+    "06b71be9723a7b09d0ebcf9f0bc3a401c041cc77ce981adc0744f972493eb983": ("добра́ніч", "до́браніч"),
+    "33c2b84ab27ffd33284c330b6452dfc937254e0be46547ef91acb6d4dfd75e89": ("добра́ніч", "до́браніч"),
+    "fb04b592ca31620318ec1bdbf7ef4205b4ec4e324de3930f424f5209561d725a": ("дя́кую", "дяку́ю"),
+    "bba3b6b068a33c77f3560a7b3249ffccc5b6965ce358422d4a5448d481fc1e88": ("дя́кую", "дяку́ю"),
+    "02fa9d192ebefb642805fe6d851d032a26d7d8dcde430af1228b8170f79d9ec7": ("ки́їв", "киї́в"),
+    "f3054dffed7cc7ef7ceacafa3d47dab3cb5bcb19bccd7c2bc20024df532a64fc": ("дя́кую", "дяку́ю"),
 }
 # Recordings that are right although an “и” beside “й” measures near “і”: SHA-256 of the file and all its words. The
 # proof stands below the same table.
-NEAR_Y = {"64804dc0b0b07944e9df2130711a57d599a6da36c74d5fcb5f76334191fc66c5": "який яка яке які"}
+NEAR_Y = {
+    "64804dc0b0b07944e9df2130711a57d599a6da36c74d5fcb5f76334191fc66c5": "який яка яке які",
+    "bbf80fc543061e9c4c1c96a4134b64a12ac0a9d70bf537b7ee6f9502421106a6": "добре дякую а ти як",
+    "4a1968d1d305bb908a257cde78094eef5815ba7eb242f67025cf3035e3ef26ec": "я живу в києві",
+}
 
 
 def letters(text: str) -> str:
@@ -351,15 +369,18 @@ def known_near_y(word: str, fact: dict[str, Any]) -> bool:
     return NEAR_Y.get(fact.get("sha256", "")) == word
 
 
-def judge(text: str, fact: dict[str, Any], centre: tuple[float, float] | None) -> tuple[list[str], list[str]]:
+def judge(
+    text: str, fact: dict[str, Any], centre: tuple[float, float] | None, computer: bool = False
+) -> tuple[list[str], list[str]]:
     """What is wrong with a recording, and what a person must listen to. ``MISHEARD`` settles a doubt about the stress,
-    ``NEAR_Y`` one about an “и” beside “й”."""
+    ``NEAR_Y`` one about an “и” beside “й”. A ``computer`` voice often ends fast, and is whole when a quiet room follows."""
     word, strong = letters(text), stressed(text)
     wrong: list[str] = []
     doubtful: list[str] = []
     # Finished lessons keep their signed sound facts from before the fade was measured.
     ending = word.rstrip("ь")[-1:]
-    if "fall_ms" in fact and fact["fall_ms"] <= 40 and ending and ending in VOWELS + "вйлмнр":
+    whole = computer and fact.get("rest_ms", 0) >= REST
+    if "fall_ms" in fact and fact["fall_ms"] <= FAST and not whole and ending and ending in VOWELS + "вйлмнр":
         doubtful.append(f"the end of “{word}” may be cut off (fades in {fact['fall_ms']} ms)")
     if not fact["said"]:
         wrong.append(f"says nothing, not “{word}”")
@@ -451,7 +472,7 @@ def _rank(source: str) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    from scripts.a1_course.sound import measure, recording_faults
+    from scripts.a1_course.sound import COMPUTER_SOURCES, measure, recording_faults
 
     parser = argparse.ArgumentParser(
         description="Listen to a plain list of recordings and say which do not clearly say their word.",
@@ -500,7 +521,7 @@ def main(argv: list[str] | None = None) -> int:
     middle = centres((speaker, text, fact) for (_, text, speaker, _), fact in zip(rows, facts, strict=True))
     results = []
     for (path, text, speaker, source), fact in zip(rows, facts, strict=True):
-        wrong, doubtful = judge(text, fact, middle.get(speaker))
+        wrong, doubtful = judge(text, fact, middle.get(speaker), source in COMPUTER_SOURCES)
         wrong.extend(recording_faults(fact, loudness))
         results.append((2 if wrong else 1 if doubtful else 0, _rank(source), path, text, "; ".join(wrong + doubtful)))
     best: dict[str, tuple[int, int, Path, str, str]] = {}
