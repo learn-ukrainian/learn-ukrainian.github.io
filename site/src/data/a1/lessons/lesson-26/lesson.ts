@@ -241,12 +241,12 @@ export const lesson: Lesson = {
   parts: [
     { id: 'timer', title: 'One more turn of the timer', blocks: [
       { p: 'The neighbours have gone home. Andrii and Iryna have come to fetch Sofiia, so this time the photo is just for the family.' },
-      { p: 'Do you remember the calls from lesson 25? {dadCall} “Dad, where are you?” {neighbourCall} “Mr Taras!” The word {pan} means “Mr”. In a call, both that word and the name change.' },
+      { p: 'Do you remember how Olena called Dad and the neighbour in lesson 25? {dadCall} “Dad, where are you?” {neighbourCall} “Mr Taras!” The word {pan} means “Mr”. When you speak to him, both that word and the name go into the vocative.' },
       { exercise: {
-        kind: 'match', name: 'The last few seconds', instruction: 'Match each word or call to the person or the moment it fits.',
+        kind: 'match', name: 'The last few seconds', instruction: 'Match each word to the person or the moment it fits.',
         ...match(
           ['pan', 'Before the name Taras', '“Mr” goes before a man’s name.'],
-          ['pani', 'Before the name Oksana', '“Ms” goes before a woman’s name.'],
+          ['pani', 'Before the name Oksana', '“Ms” goes before a woman’s name. This word stays the same in the vocative.'],
           ['susid', 'The man next door', 'He’s a neighbour.'],
           ['os', 'Showing a print', 'This word means “here is”. You’re showing somebody the print.'],
           ['here', 'Waving Dad over', 'Over here! You want him to come to you.'],
@@ -298,23 +298,23 @@ export const lesson: Lesson = {
       } },
       { heading: 'Two brothers, one question left' },
       { p: 'Marko is Olena’s younger brother. She has another one. {older} “I have an older brother.” Nina asks {sisterQ} “And a sister?” Olena shakes her head. {no} “No, I don’t.”' },
-      { p: 'Hanna and Ostap missed the whole afternoon, but Olena can tell them {have} “I have a photo.” This line starts with the word for “I”.' },
+      { p: 'Olena’s grandparents Hanna and Ostap missed the whole afternoon, but Olena can tell them {have} “I have a photo.” This line starts with the word for “I”.' },
       { exercise: {
         kind: 'quiz', name: 'Olena’s three replies', instruction: 'Hide the examples. Fill each gap with the word that makes the reply true.',
         questions: [
           ask('Yes, Andrii is older. **У ме́не ___ ста́рший брат.**', 'older', [
-            ['є', 'Word for word, the line says “with me there is an older brother”.'], ['нема́є', 'This would mean that she hasn’t got one, and the word for “brother” would need a different ending.'], ['ма́ю', 'This verb doesn’t go with this opening.'],
+            ['є', 'Word for word, the line says “with me there is an older brother”.'], ['нема́є', 'This would mean that she hasn’t got one, and the two words after it would need different endings.'], ['ма́ю', 'This verb doesn’t go with this opening.'],
           ]),
           ask('A sister? Olena shakes her head. **Ні, ___.**', 'no', [
             ['нема́є', 'The short answer is complete without the word for “sister”.'], ['є', 'This would mean that she has one.'], ['ма́ю', 'This would mean that she has one too.'],
           ]),
           ask('Yes, she has a photo to show. **Я ___ фо́то.**', 'have', [
-            ['ма́ю', 'The line starts with the word for “I”, so the verb ends in ю.'], ['є', 'This word goes with the longer opening from the first line.'], ['нема́є', 'This would mean that there isn’t a photo.'],
+            ['ма́ю', 'The line starts with the word for “I”, so the verb ends in ю.'], ['є', 'This word goes with the longer opening from the first line.'], ['нема́є', 'This word doesn’t go with “I”. It also needs the longer opening.'],
           ]),
         ],
       } },
     ] },
-    { id: 'numbers', title: 'Print numbers and ages', blocks: [
+    { id: 'numbers', title: 'Numbers and ages on the prints', blocks: [
       { p: 'The photo shop stamps a number on every print. There’s an 18 on a picture of Nina as a baby. That’s why Olena would rather write the ages in words.' },
       { exercise: {
         kind: 'quiz', name: 'Nine prints at the counter', instruction: 'The shop is calling out nine prints. Listen to each number and choose the print.',
@@ -336,7 +336,7 @@ export const lesson: Lesson = {
     { id: 'portraits', title: 'What a print can’t show', blocks: [
       { p: 'Olena wants to add a line about her father. She could write {tall} “He’s tall.” Or {black} “His hair is black.” But will Sofiia need to be told that?' },
       { pictures: [{ src: head('Bohdan'), alt: 'The man with the moustache.' }, { src: head('Mariia'), alt: 'The woman with glasses.' }] },
-      { p: 'Here’s Andrii again beside the two entrances in Lutsk. One word fits both him and the first entrance. The word for the second entrance is only for things. About a person it sounds unkind.' },
+      { p: 'Here’s Andrii again beside the two entrances in Lutsk. One word fits both him and the first entrance. The word for the second entrance is best kept for things. About a person it can sound insulting, because it also means “dishonest”.' },
       { pictures: [doorway(false), doorway(true)] },
       { exercise: {
         kind: 'sort', name: 'A measuring tape or a colour chart?', instruction: 'Sort the seven words. Is each one about height, shade or length?',
@@ -387,7 +387,7 @@ export const lesson: Lesson = {
       { heading: '20. Who and how many' },
       { list: cards('buty', 'ye', 'nemaie', 'maty', 'maiu', 'starshyi', 'molodshyi', 'divchyna', 'khlopets', 'mashyna', 'tilky', 'malo', 'bahato') },
       { scene: envelopes },
-      { p: 'From left to right, you could label these envelopes {onlyOne} (“only one”), {malo} and {bahato}. Only the first label gives an exact number.' },
+      { p: 'From left to right, you could label these envelopes of photos {onlyOne} (“only one”), {malo} and {bahato}. Only the first label gives an exact number.' },
       { heading: '21. Numbers for the back' },
       { list: cards(...teens, 'dvadtsiat', 'trydtsiat', 'sorok', 'piatdesiat', 'rik') },
       { heading: '22 and 23. A portrait and a memory' },
@@ -395,7 +395,7 @@ export const lesson: Lesson = {
       { list: cards('volossia', 'vysokyi', 'chornyi', 'temnyi', 'svitlyi', 'dovhyi', 'korotkyi'), columns: 2 },
       { p: 'Two more words belong here. The second entrance is **низьки́й** (“low”), and the opposite of “cheerful” is **сумни́й** (“sad”).' },
       { list: cards('veselyi', 'rozumnyi', 'spokiinyi', 'serioznyi', 'tsikavyi', 'molodyi', 'staryi', 'person') },
-      { p: 'The word **люди́на** means “person”. You could use {person} for either of these men.' },
+      { p: 'The word **люди́на** means “person”. You could use {person} for either of these men. It’s a feminine noun, so “good” has a feminine ending even here.' },
       { pictures: [
         { src: head('Andrii'), alt: 'Andrii with short dark hair.', caption: '{young}' },
         { src: head('Ostap'), alt: 'Ostap with a grey beard.', caption: '{old}' },
@@ -442,11 +442,11 @@ export const lesson: Lesson = {
       } },
     ] },
     { id: 'show', title: 'A story for Sofiia', blocks: [
-      { p: 'Here are prints A and B again. Without your notes or the conversation, can you introduce the people in Nina’s print so clearly that your listener knows which of the two it is?' },
+      { p: 'Here’s print A again, with print B below it. Without your notes or the conversation, can you introduce the people in Nina’s print so clearly that your listener knows which of the two it is?' },
       { scene: shot(false) },
       { scene: shot(true) },
       { heading: 'Two people and one clue' },
-      { p: 'You’re Olena now, so you start with a call to Nina. Who are the two people she asked about? Can you mention one more member of the family?' },
+      { p: 'You’re Olena now, so you start with Nina’s name in the vocative. Who are the two people she asked about? Can you mention one more member of the family?' },
       { p: 'The first person needs an age and something you can see. What is the second one like? At the end you say what people are doing, because that’s the clue to the right print. Your listener points to each person and then to print A or B.' },
       { heading: 'Your listener wants to know more' },
       { p: 'Your partner points to one of the two people and asks who it is, or asks how old Marko is. On your own, you can toss a coin. Heads is the first question below, tails is the second, and both are about Marko. What’s your answer?' },
@@ -465,7 +465,7 @@ export const lesson: Lesson = {
       { p: 'You could begin like this. {address} “Nina, here is my family.” The extra person could be Andrii. {older} “I have an older brother.” For the rest, Olena’s answers to Nina are your model.' },
       { table: readingTurns.map((key, i) => [speakers[i % 2], `{${key}}`, recordings[key].en]) },
       { p: 'If your listener asked who Marko is, Olena’s first answer works without the word for “yes”. If the question was about his age, you can stop after **одина́дцять**.' },
-      { p: 'Two answers are still missing. It’s her mother that Olena calls kind, and **ду́же** makes that stronger. The ending that puts the speaker among the readers is in {weRead}' },
+      { p: 'Two answers are still missing. It’s her mother that Olena calls kind, and **ду́же** makes that stronger. The ending that puts the speaker among the readers is the last three letters of {weRead}' },
       { p: 'Olena slides the print into the album with the names at the back. One day Sofiia can guess who’s who before she turns it over.' },
     ] },
   ],
