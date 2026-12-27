@@ -111,7 +111,7 @@ describe('A1 lesson 3: handwriting', () => {
   test('defect class: a joined word has a gap between two letters', () => {
     const joins = exercises.writeGuide.letters.map(({ small, next }) => small + next);
     expect(joins).toEqual(['пр', 'ри', 'ив', 'ві', 'хт', 'де']);
-    for (const text of ['ти', 'він', 'вода', 'привіт', ...joins]) {
+    for (const text of ['хто', 'він', 'вода', 'привіт', ...joins]) {
       let ends: number[][] = [];
       [...text].forEach((_, index) => {
         const before = layoutHandwriting(text.slice(0, index)).strokes.length;

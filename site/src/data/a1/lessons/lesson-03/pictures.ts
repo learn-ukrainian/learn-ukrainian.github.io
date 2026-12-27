@@ -1,4 +1,4 @@
-/** The pictures of exercise 11: one, two or three cats, glasses of juice or cups of coffee, in the line and colours of lesson 1. */
+/** The pictures of exercise 11: one, two or three cats or whales, in the line and colours of lesson 1. кіт and кит are both counted with оди́н and два. */
 const line = (width = 2.6) => `stroke="#472a23" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"`;
 
 /** Each one fills a square of 100. */
@@ -8,11 +8,7 @@ const things = {
     + `<path d="M24 40L25 11L41 21Q50 18 59 21L75 11L76 40Q74 61 50 61T24 40Z" fill="#dc842c" ${line()}/><path d="M30 26V18L36 23ZM70 26V18L64 23Z" fill="#fff1cf"/>`
     + `<path d="M45 22V30M50 21V31M55 22V30" ${line(2)}/><circle cx="39" cy="39" r="3.600" fill="#472a23"/><circle cx="61" cy="39" r="3.600" fill="#472a23"/>`
     + `<path d="M46 46H54L50 50Z" fill="#c02341" ${line(1.4)}/><path d="M50 50V53M50 53Q46 57 42 54M50 53Q54 57 58 54M32 47L17 44M32 51L18 53M68 47L83 44M68 51L82 53" fill="none" ${line(1.6)}/>`,
-  juice: `<path d="M29 24H71L65 90H35Z" fill="#fff1cf" ${line()}/><path d="M32 40H68L64 87H36Z" fill="#dc842c"/><path d="M32 40H68L67 48H33Z" fill="#efab32"/><path d="M53 66L64 12L77 8" fill="none" ${line(6.4)}/>`
-    + `<path d="M53 66L64 12L77 8" fill="none" stroke="#c02341" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/>`,
-  coffee: `<path d="M72 48Q92 46 89 60T68 73" fill="none" ${line(9)}/><path d="M72 48Q92 46 89 60T68 73" fill="none" stroke="#2265a2" stroke-width="4.600" stroke-linecap="round"/>`
-    + `<ellipse cx="47" cy="86" rx="38" ry="6.500" fill="#fff1cf" ${line()}/><path d="M18 42H76V60Q74 84 47 84T18 60Z" fill="#2265a2" ${line()}/><ellipse cx="47" cy="42" rx="29" ry="7.500" fill="#63342b" ${line()}/>`
-    + `<path d="M25 62Q47 72 69 62" fill="none" stroke="#efab32" stroke-width="3" stroke-linecap="round"/><path d="M38 27Q31 20 38 11M54 27Q47 20 54 11" fill="none" ${line(2.4)}/>`,
+  whale: `<path d="M36 32Q36 19 27 19Q20 20 21 27M36 32Q36 19 45 19Q52 20 51 27" fill="none" stroke="#2265a2" stroke-width="4" stroke-linecap="round"/><path d="M7 60Q7 36 36 36Q62 37 72 56Q79 58 80 45Q67 42 66 28Q78 27 84 36Q87 26 97 26Q99 41 89 46Q93 82 54 83H28Q7 82 7 60Z" fill="#6ca4b9" ${line()}/><path d="M7 63Q24 71 50 66Q58 74 52 83H28Q8 82 7 63Z" fill="#fff1cf" ${line(2)}/><path d="M17 69V79M27 70V82M37 70V82" ${line(1.6)}/><path d="M50 62Q64 62 68 74Q56 77 48 68Z" fill="#2265a2" ${line(2)}/><circle cx="23" cy="56" r="3" fill="#472a23"/><path d="M4 90Q12 84 20 90T36 90T52 90T68 90T84 90T97 89" fill="none" stroke="#2265a2" stroke-width="3.600" stroke-linecap="round"/>`,
 };
 export type Thing = keyof typeof things;
 

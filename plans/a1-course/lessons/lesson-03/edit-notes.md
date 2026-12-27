@@ -73,8 +73,38 @@ The page was brought to the rules that lesson 1 follows since it is public. Thes
 | Nothing about italics | One paragraph with *п*, *и*, *д*, *р*, *в*, *х* and three words | New letters are shown in italics as well. |
 | “Most women’s names end in -а … Many men’s names end in a consonant … Others end in -о” | “Many women’s names end in -а … Many men’s names end in a consonant, or in -о” | The clue is a tendency, and both sentences now say so in the same way. |
 | ні and не only inside a sentence | “In Ні, це не Дмитро́, ні means “no” and не means “not”.” | A learner who starts here has not seen the two side by side. |
-| одна́, одне́, дві: “one”, “two” | “one (for a coffee)”, “one (for a word)”, “two (for coffees)” | The word list shows when each form is used. |
 | Exercises 1 and 9: no word about the sound | “Tap each word to hear it, then …” | The words can be heard there. |
 | Exercise 2, question 4 had не, де and це, which end in the same vowel. | It has ні, де and це. | не alone is very short and is now explained with ні in part 4. |
 | Мене́ зва́ти Ні́на: one button with two voices | Two buttons | One recording, one speaker. |
 | Credits by voice only | Each word with its speaker and a link to its page | As in lesson 1. |
+
+## The readings of the page, 27 December 2026
+
+Gemini 4 Neon read the page as a teacher in four parts, GPT-6.2 Sol checked the Ukrainian against the dictionaries, and GPT-6.3 Astra edited the English. Sol found no error: 42 of 42 forms in VESUM, 23 of 23 stresses right, no Russianism, one right answer in every exercise.
+
+**What the teacher called wrong or misleading, all repaired**
+
+| Finding | Repair |
+| --- | --- |
+| Capital П was named among the letters that change in italics. | “Small п, и and д change the most.” |
+| Italic д was shown with its tail up, and the text spoke of a loop below the line. | The text names both forms. |
+| кіт stood under він only because “Olena’s cat is male”. | “Кіт is a male cat, so he’s він”; the feedback names the consonant too (СУМ-20: самець кішки). |
+| “One glass of juice” with оди́н: скля́нка would need одна́. | Exercise 11 counts cats and whales, кіт and кит. |
+| дві with coffees and три with everything, but nothing about the noun that changes as well. | одна́, одне́ and дві are gone. The page counts one, two, three and says that some words change in “two cats”, later in the course. |
+| одна́, одне́ and дві in the word list looked like forms for coffee and words only. | Gone with the forms. |
+| ти was “you” without a limit in the word list. | “you (informal, one person)” |
+
+**Smaller points taken:** п, р, и, в in small letters in the first paragraph; хто among the traced words, because х had none; “you use хто for animals too”; “Listen to the question” in exercises 13 and 16; a word about the letters of both lines at the door; “Build the word” for “Letter order”.
+
+**Smaller points declined**
+
+| Point | Why |
+| --- | --- |
+| вона́, оди́н, Дмитро́ and other words in exercises before their own part | All their letters are taught, and those exercises are about sound and spelling. The feedback gives the meaning in exercise 2. |
+| A warning that Р, В and Х sound different from the English letters | The course describes no sounds. The recordings on the cards show it. |
+| Exercise 4 after the handwriting guide | It only asks for recognition, and the cards above show the six letters by hand. Lesson 1 has the same order. |
+| The dots between all letters in exercise 7 | They are the places to tap, in every lesson that uses this exercise. |
+| Як вас зва́ти? repeated at the door | вас is a word of lesson 10. |
+| A note on Де ти? beside Ти де? | Nothing on the page says that only one order is right. |
+
+**From the English edit:** eleven changes proposed. Taken as proposed or joined with a repair above: the sentence about the dot, italics that “look handwritten”, “hardly change”, both “Tap a word” instructions, the more formal question of lesson 1, and the sentence about trimmed and joined recordings. “All the voices are human” was not taken: lesson 1 says it in two sentences, and the lessons say it alike. The three glosses with coffee and words went with their forms.

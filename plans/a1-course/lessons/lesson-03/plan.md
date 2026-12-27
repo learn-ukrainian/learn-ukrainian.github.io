@@ -31,12 +31,13 @@ The minutes are an estimate, and they stay out of the text. The six videos are e
 
 | Group | Words |
 | --- | --- |
-| New, to use | хто, де, він, вона́, ти, оди́н (одна́, одне́), два (дві), три; by ear зва́ти, in “Як тебе́ зва́ти?” and “Мене́ зва́ти …” |
+| New, to use | хто, де, він, вона́, ти, оди́н, два, три; by ear зва́ти, in “Як тебе́ зва́ти?” and “Мене́ зва́ти …” |
 | New, to understand | сло́во |
 | Back from lesson 1 | приві́т, now also to read; вода́, ка́ва, молоко́, сир, суп, теа́тр, метро́, рестора́н, кіт, кит; тут, так |
 | Back from lesson 2 | це, не, ні, а, там |
 
-`words.tsv` also sends сік and будь ла́ска back into this lesson. Сік is the glass in exercise 11, as a picture. Будь ла́ска is left out: nobody in this situation asks for anything, and lesson 4 has it in a shop.
+`words.tsv` names одна, одне and дві as forms of the numbers. They are left to later lessons: the three genders come in lesson 15 and the plural after that, and without them a learner can only guess why the form changes. Here the numbers are for counting.
+`words.tsv` also sends сік and будь ла́ска back into this lesson. Both are left out. Будь ла́ска: nobody in this situation asks for anything, and lesson 4 has it in a shop.
 Some words of lesson 1 are taught in later lessons by the table (вода́ in 27, рестора́н in 7 and so on). Here they stand in the word list with their meaning, as words the learner can now read.
 Letters of later lessons appear only in the two phrases for the ear.
 
@@ -52,7 +53,7 @@ All five prints come from the art register, `scene('…')`, unchanged. The objec
 | 5 One, two, three | `three-sheep`, a ram, a sheep and a lamb | Three to count |
 | 6 Who’s there? | `bird-with-letter`, a bird with a letter | Olena’s message |
 
-Part 2 has the syllable table, part 4 the picture of the cat, part 7 the word list, part 8 one exercise. кіт and кит have the pictures of lesson 1. Exercise 11 needs small pictures of cats, glasses and cups, one to three of each, drawn from the cat, the juice and the coffee of lesson 1. If the cover should show a phone, that is a new drawing.
+Part 2 has the syllable table, part 4 the picture of the cat, part 7 the word list, part 8 one exercise. кіт and кит have the pictures of lesson 1. Exercise 11 has small pictures of one to three cats or whales, drawn from lesson 1. кіт and кит both go with оди́н and два, so no picture asks for a form the learner hasn’t met. If the cover should show a phone, that is a new drawing.
 
 ## Exercises
 
@@ -62,14 +63,14 @@ Part 2 has the syllable table, part 4 the picture of the cat, part 7 the word li
 | 2 Listen and read | Quiz | telling short words apart | 5 |
 | 3 И or і | FillIn | и and і by ear and in writing | 6 |
 | 4 Handwritten letters | ImageToLetter | п, д, в, р, и by hand and in print | 5 |
-| 5 Handwriting practice | Handwriting | tracing six letters and four words, one copy without help | 10 |
+| 5 Handwriting practice | Handwriting | tracing six letters and four words (хто, він, вода́, приві́т), one copy without help | 10 |
 | 6 How many syllables? | CountSyllables | one vowel, one syllable | 6 |
 | 7 Syllable by syllable | DivideWords | where a syllable ends | 5 |
 | 8 Word stress | PracticeStress | hearing the stress | 6 |
-| 9 He or she? | GroupSort | він and вона́ from the end of a name; the cat has his picture | 8 |
+| 9 He or she? | GroupSort | він and вона́ from the end of a name; the cat has his picture just above | 8 |
 | 10 What comes next? | Quiz | the reply that fits | 5 |
-| 11 How many? | Quiz with pictures | оди́н and одна́, два and дві, три by ear | 5 |
-| 12 Letter order | Anagram | spelling the new words | 6 |
+| 11 How many? | Quiz with pictures | оди́н, два, три by ear | 5 |
+| 12 Build the word | Anagram | spelling the new words | 6 |
 | 13 What do you say? | Quiz | the right sentence for a situation | 5 |
 | 14 You and Vira | DialogueBox | saying one’s own lines | 4 |
 | 15 Spelling | TypeWords | spelling by ear on Ukrainian keys | 6 |
@@ -97,11 +98,11 @@ The four short texts of each letter use the words and the order agreed with the 
 
 ## Sound
 
-Anna Ohoiko’s free pages first, then Wikimedia Commons. Nothing from a paid page, no computer voice. The page plays 44 recordings: 22 of its own and 22 of lesson 1. `voices.tsv` has the address of each original of this lesson and how well the file agrees with it: 0.90 or more, and always better than with any other original.
+Anna Ohoiko’s free pages first, then Wikimedia Commons. Nothing from a paid page, no computer voice. The page plays 41 recordings: 19 of its own and 22 of lesson 1. `voices.tsv` has the address of each original of this lesson and how well the file agrees with it: 0.90 or more, and always better than with any other original.
 
 | Voice | Words of this lesson | Licence or source |
 | --- | --- | --- |
-| Anna Ohoiko | ти, він, там, це, оди́н, одна́, одне́, два, дві, не, Як тебе́ зва́ти? and the joined Хто це?, Він там, Це кіт, Ні, це не він, Три, два, оди́н! | free pages of ukrainianlessons.com and her podcast, episode 1-03 |
+| Anna Ohoiko | ти, він, там, це, оди́н, два, не, Як тебе́ зва́ти? and the joined Хто це?, Він там, Це кіт, Ні, це не він, Три, два, оди́н! | free pages of ukrainianlessons.com and her podcast, episode 1-03 |
 | Halia Raptova, Shtooka | сло́во | CC BY 3.0 US |
 | Zhenia Muzyka, Shtooka | Дмитро́, Павло́, Ні́на, Катери́на | CC BY 3.0 US |
 | Tohaomg, Lingua Libre | Ві́ра | CC BY-SA 4.0 |
@@ -110,9 +111,6 @@ Cut from a longer phrase of hers, with an even fade at the end:
 
 | Word | Original | Stretch |
 | --- | --- | --- |
-| одна́ | «одна хвилина», `199_odna_khvylyna.mp3` | 0.09 to 0.665 s |
-| одне́ | «одне євро», `64_odne_yevro.mp3` | 0.06 to 0.655 s |
-| дві | «дві, три, чотири хвилини», `200_dvi_try_chotyry_khvylyny.mp3` | 0.10 to 0.64 s |
 | не | «не далеко», `38_ne_daleko.mp3` | 0.03 to 0.255 s |
 | Як тебе́ зва́ти? | podcast episode 1-03 | 302.74 to 304.04 s |
 
