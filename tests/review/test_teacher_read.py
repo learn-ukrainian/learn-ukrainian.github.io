@@ -3851,6 +3851,93 @@ def test_case_L_h_retyped_fingerprint_cannot_reuse_an_answer(tmp_path: Path, pag
     assert tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0]
 
 
+@pytest.mark.parametrize("joiner", [" / ", " ... ", "…"])
+def test_joined_quote_requires_every_excerpt_and_a_real_repair(tmp_path: Path, joiner: str) -> None:
+    page = "bio/test-person"
+    _write_bio(tmp_path, text="First. Middle. Last. Last.")
+    before = tr.extract_page_content(page, root=tmp_path)
+    snapshot = tr._save_read_text(tmp_path, before)
+    point = {"place": "Text", "issue": "wrong year"}
+
+    def record(text: str, quote: str) -> list[str]:
+        first = _answer(tmp_path, page, [{**point, "quote": quote}], fingerprint=before.fingerprint)
+        _write_bio(tmp_path, text=text)
+        response = first + "\n" + _answer(tmp_path, page)
+        path, faults = tr.record_reading(
+            page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+            must=[{**point, "status": "repaired", "proof": "Corrected the year in entry.json:5."}],
+            before_fingerprint=before.fingerprint, before_text=[snapshot], response=response, root=tmp_path,
+            step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
+            verdicts=VALID_VERDICTS, **VALID_ROLES,
+        )
+        assert json.loads(path.read_text())["response"] == response
+        assert tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0] == faults
+        return faults
+
+    quote = joiner.join(["First", "Last"])
+    assert not record("First. Middle. Last.", quote)
+    assert not record("Middle. Last. Last.", quote)
+    assert record("First. Other. Last. Last.", quote)
+    with pytest.raises(ValueError, match="before-text"):
+        record("First. Middle. Last.", joiner.join(["First", "Invented", "Last"]))
+
+
+def test_literal_separator_is_part_of_the_original_phrase(tmp_path: Path) -> None:
+    """Splitting a literal phrase would miss a repair that changes just the separator."""
+    page = "bio/test-person"
+    _write_bio(tmp_path, text="First / Last")
+    before = tr.extract_page_content(page, root=tmp_path)
+    point = {"place": "Title", "issue": "wrong punctuation"}
+    first = _answer(tmp_path, page, [{**point, "quote": "First / Last"}])
+    _write_bio(tmp_path, text="First and Last")
+    _, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+        must=[{**point, "status": "repaired", "proof": "Corrected the title in entry.json:5."}],
+        before_fingerprint=before.fingerprint, before_text=[tr._save_read_text(tmp_path, before)],
+        response=first + "\n" + _answer(tmp_path, page), root=tmp_path,
+        step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
+    )
+    assert not faults, faults
+
+
+@pytest.mark.parametrize("parts", [1, 2])
+def test_old_plan_needs_the_intact_packet_and_a_current_reread(tmp_path: Path, parts: int) -> None:
+    page = "hist/test-event"
+    _write_hist(tmp_path, text="Old year.")
+    before = tr.extract_page_content(page, root=tmp_path)
+    plan = tmp_path / "plan.md"
+    plan.write_text(tr.build_plan_packet(page, root=tmp_path))
+    point = {"place": "Date", "issue": "wrong year"}
+    first = _answer(tmp_path, page, [{**point, "quote": "Old year."}])
+    original = first if parts == 1 else first + "\n" + _answer(tmp_path, page)
+    lesson = _write_hist(tmp_path, text="Correct year.")
+    lesson.write_text(json.dumps({**json.loads(lesson.read_text()), "year": 1986}))
+    last = _answer(tmp_path, page)
+    path, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+        must=[{**point, "status": "repaired", "proof": "Corrected the year in lesson.json:5."}],
+        before_fingerprint=before.fingerprint, before_text=[tr._save_read_text(tmp_path, before)],
+        before_plan=plan, response=original + "\n" + last, root=tmp_path,
+        step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
+        verdicts=VALID_VERDICTS, **VALID_ROLES,
+    )
+    assert not faults, faults
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref=None) == ([], 1)
+    record = json.loads(path.read_text())
+    assert record["response"] == original + "\n" + last
+    stale = {**json.loads(last), "plan_sha256": json.loads(first)["plan_sha256"]}
+    response = original + "\n" + json.dumps(stale) + "\n" + last
+    path.write_text(json.dumps({**record, "response": response, "response_sha256": tr.sha256_bytes(response.encode())}))
+    assert any("plan_sha256" in f for f in tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0])
+    packet = record.pop("before_plan")
+    for bad in (record, {**record, "before_plan": packet + " "}, {**record, "before_plan": packet + "\n"}):
+        path.write_text(json.dumps(bad))
+        assert any("plan_sha256" in f for f in tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0])
+    path.write_text(json.dumps({**record, "before_plan": packet}))
+    lesson.write_text(json.dumps({**json.loads(lesson.read_text()), "year": 1987}))
+    assert any("plan_sha256" in f for f in tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0])
+
+
 def test_case_4_14_keeps_each_repair_round_with_the_current_plan(tmp_path: Path) -> None:
     page = "bio/test-person"
     answers, fixes, originals = [], [], []

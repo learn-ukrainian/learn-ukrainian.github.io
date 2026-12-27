@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
@@ -9,7 +10,7 @@ import GroupSort from '@site/src/components/GroupSort';
 import Handwriting from '@site/src/components/Handwriting';
 import HandwritingGuide from '@site/src/components/HandwritingGuide';
 import { letterGuides } from '@site/src/components/letterGuides';
-import { handwritingImage, layoutHandwriting, strokeTimes } from '@site/src/components/letterStrokes';
+import { handwritingImage, layoutHandwriting, letterImage, strokeTimes } from '@site/src/components/letterStrokes';
 import ImageToLetter from '@site/src/components/ImageToLetter';
 import LetterGrid from '@site/src/components/LetterGrid';
 import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
@@ -360,6 +361,15 @@ describe('A1 lesson 1: handwriting', () => {
     expect(() => layoutHandwriting('ы')).toThrow('No handwriting');
   });
 
+  test('defect class: a letter redrawn for a later lesson changes the approved pictures of lesson 1, or that lesson shows the former drawing', () => {
+    const digest = createHash('sha256').update(alphabet.map(({ handwriting }) => handwriting).join('\n')).digest('hex');
+    expect(digest, 'keep the former drawing in FORMER_GLYPHS').toBe('caff43e949b684eb86600085706dbc20039f3fab2f7cd693f14a4d4dc9589a3f');
+    expect(letterImage('Н н')).not.toBe(handwritingImage('Н н'));
+    const lessons = resolve(__dirname, '../../src/data/a1/lessons');
+    const former = readdirSync(lessons, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.ts') && readFileSync(resolve(lessons, file), 'utf8').includes('handwritingImage'));
+    expect(former, 'a new lesson uses letterImage').toEqual(['lesson-01/lesson.ts']);
+  });
+
   test('defect class: a letter is practised that nobody taught, or the teaching part and the practice do not lead to each other', () => {
     const { container } = render(<><HandwritingGuide {...exercises.writeGuide} /><Handwriting guided lines={exercises.write.letters} copy={exercises.write.copy} /></>);
     const practised = exercises.write.letters.filter((line) => line.includes(' ')).flatMap((line) => line.split(' '));
@@ -429,7 +439,7 @@ describe('A1 lesson page: one template for every lesson', () => {
     expect(kinds).toHaveLength(14);
     for (const kind of kinds) expect(source('trail-post/lesson/LessonExercise.astro')).toContain(`task.kind === '${kind}' && <`);
     const fields = [...types.slice(types.indexOf('export type LessonBlock'), types.indexOf('export interface LessonPart')).matchAll(/^ {2}\| \{ (\w+)/gm)].map((match) => match[1]);
-    expect(fields).toHaveLength(13);
+    expect(fields).toHaveLength(14);
     for (const field of fields) expect(source('trail-post/lesson/LessonBlock.astro')).toContain(`{'${field}' in block && <`);
   });
 
