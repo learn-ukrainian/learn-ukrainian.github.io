@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-26",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "We added a review about telling the story of a family photo.",
+    "sha256": "b95a5dd65dd9462b23f6e1e5a372d1bf48b00cba857a2304a6a759e6cbea6a5f"
+  },
+  "kept": []
+}
