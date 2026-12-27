@@ -68,9 +68,12 @@ def _said(text: str) -> str:
 
 
 def _played(value: Any) -> Iterator[tuple[str, str]]:
-    """Each recording in the data of a component: its address and the text it is given for."""
+    """Each recording in the data of a component: its address and the text it is given for. ``whole`` of a MatchUpAloud
+    names only the right side of a pair, not what the recording says, so its recordings have no text here."""
     for key, item in value.items() if isinstance(value, dict) else enumerate(value):
-        if isinstance(item, str) and SOUND_FILE.search(item):
+        if key == "whole" and isinstance(item, dict):
+            yield from ((address, "") for address in item.values())
+        elif isinstance(item, str) and SOUND_FILE.search(item):
             said = value.get("text") or value.get("key_word") if isinstance(value, dict) else None
             yield item, said or str(key)  # a list of sounds is written as {text: address}
         elif isinstance(item, dict | list):
@@ -470,7 +473,9 @@ def sound_faults(
             other = same.setdefault(fact["sha256"], address)
             if _said(on_page[other]) != _said(on_page[address]):
                 found.append((address, f"is the same recording as {other}, but stands for another word"))
-        if source in COMPUTER_SOURCES and (address in lone or not _said(on_page[address])):
+        hidden = "" if _said(on_page[address]) else recording.get("uk", "")  # the page does not show what it says
+        whole = _said(on_page[address]) or _sentence(hidden) or ONE_WORD_LINE.search(hidden)
+        if source in COMPUTER_SOURCES and (address in lone or not whole):
             found.append((address, "is a single word in a computer-made voice; take a recording by a person"))
         if not source.startswith((ANNA, COMMONS, PODOROZHI)) and source not in COMPUTER_SOURCES:
             found.append((address, f"has no source we may use: “{source}”"))
