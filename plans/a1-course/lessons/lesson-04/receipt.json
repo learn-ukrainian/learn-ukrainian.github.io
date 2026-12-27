@@ -187,7 +187,7 @@
   "https://www.youtube.com/watch?v=gVnclpSI0DU": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Г in Ukrainian" },
   "https://www.youtube.com/watch?v=yhSAf41LX8I": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Я in Ukrainian" }
  },
- "sound_recorded_at": "2026-12-27T22:04:41+00:00",
+ "sound_recorded_at": "2026-12-27T22:22:09+00:00",
  "in_print": { "Приві́т! Як спра́ви?": "The first vowel in Mariia’s greeting came too close to і. The greeting stays in print until the next take.", "Де Андрі́й?": "The sound check heard т instead of д at the start of the question. It stays in print until the next take." },
- "sound_check_run": { "run_id": "9289742cc1c04d22b3c60286974cbe6e", "runner": "lead2-ed04", "host": "main-server", "recorded_at": "2026-12-27T22:04:41+00:00", "sound_sha256": "sha256-b64:pzBXUaqafa386KLJVqcEv1XkqElZqax6LoZE8t-Bz4I", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
+ "sound_check_run": { "run_id": "6b32f24ec2da42c4888757a9b89400fd", "runner": "lead2-fin04", "host": "main-server", "recorded_at": "2026-12-27T22:22:09+00:00", "sound_sha256": "sha256-b64:pzBXUaqafa386KLJVqcEv1XkqElZqax6LoZE8t-Bz4I", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
