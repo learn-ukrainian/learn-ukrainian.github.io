@@ -296,7 +296,8 @@ GEMINI_CREDIT = f'<p>Leda, a computer-made <b>voice</b> from <a href="{GEMINI}">
         ("Це ка́ва.", GEMINI_CREDIT.replace("computer-made", "clear"), "its source or licence is not named"),
         ("Добра́ніч!", GEMINI_CREDIT, ""),
         ("«Добра́ніч»!", GEMINI_CREDIT, ""),
-        ("Добра́ніч.", GEMINI_CREDIT, "is a single word in a computer-made voice"),
+        ("До́бре.", GEMINI_CREDIT, ""),
+        ("Добра́ніч", GEMINI_CREDIT, "is a single word in a computer-made voice"),
         ("Добра́ніч!", f"{GEMINI_CREDIT}{KAVA.format('добра́ніч')}", "is a single word in a computer-made voice"),
     ],
 )
@@ -306,6 +307,18 @@ def test_gemini_requires_the_named_computer_voice_and_a_whole_line(
     """Defect class: a computer reads a word that a person could read, or the page does not say that it is a computer."""
     monkeypatch.setitem(globals(), "PAGE", PAGE.replace(">ка́ва<", f">{text}<"))
     found = faults(tmp_path, monkeypatch, more, GEMINI, voice="computer-Leda")
+    assert reason in found if reason else found == ""
+
+
+@pytest.mark.parametrize(("name", "reason"), [("DialogueBox", ""), ("Quiz", "is a single word in a computer-made voice")])
+def test_a_computer_reads_a_one_word_line_of_a_conversation(
+    name: str, reason: str, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a line of a conversation without a closing mark is refused, or its exception reaches other parts."""
+    data = '{"exchanges":[1,[[0,{"text":[0,"Так…"],"audioUrl":[0,"/audio/a1/lesson-01/kava.mp3"]}]]]}'
+    line = f"""<astro-island opts='{{"name":"{name}"}}' props='{data}'></astro-island>"""
+    monkeypatch.setitem(globals(), "PAGE", PAGE.replace(">ка́ва<", ">Так!<"))
+    found = faults(tmp_path, monkeypatch, GEMINI_CREDIT + line, GEMINI, voice="computer-Leda")
     assert reason in found if reason else found == ""
 
 

@@ -45,7 +45,7 @@ GEMINI = "https://ai.google.dev/gemini-api/docs/speech-generation"
 COMPUTER_SOURCES = (COMPUTER, GEMINI)
 NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
 MOST_SILENT = 5  # such words in one lesson
-ONE_WORD_LINE = re.compile(rf"[\u0400-\u04ff{ACUTE}][»”\"’']*[!?]")  # “Добра́ніч!” is a whole line, “ка́ва” is a word
+ONE_WORD_LINE = re.compile(rf"[\u0400-\u04ff{ACUTE}][»”\"’']*[.!?]")  # “Добра́ніч!” is a whole line, “ка́ва” is a word
 # “в” in “в Києві”, “в «Школі»” and “в (новій) школі”, not in “в, у”, “а б в” or the label “в — літера”. A space
 # may follow the opening mark, because the page is read with one before each play button.
 BEFORE_A_WORD = re.compile(
@@ -410,7 +410,8 @@ def sound_faults(
     missing = {plain(word): place for word, place in reversed(page_words(page).items()) if plain(word) not in said}
     found += [(place, f"“{word}” has no recording") for word, place in missing.items() if word not in excused]
     middle = statistics.median([fact["loudness"] for fact in facts.values()] or [0])
-    single = {address for address, text in _labels(page) if _said(text) and not ONE_WORD_LINE.search(text)}
+    talk = {use for part in page.components if part.name == "DialogueBox" for use in _played(part.props)}
+    single = {use[0] for use in _labels(page) if _said(use[1]) and not ONE_WORD_LINE.search(use[1]) and use not in talk}
     for address in on_page:
         path, fact = dist / address[1:], facts.get(address)
         recording = about.get(Path(address).stem, {})
