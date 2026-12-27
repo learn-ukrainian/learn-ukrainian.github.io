@@ -42,14 +42,24 @@ describe('The magazine picture index', () => {
     }
   });
 
-  test('a counter quiz choice heard only in the later phone call leaves a beginner guessing', () => {
+  test('a counter quiz choice introduced only in the later phone call leaves a beginner guessing', () => {
     const quiz = task(11, 'quiz');
     const scene = lesson.parts.find(part => part.id === 'main-text')!.blocks;
     const before = scene.slice(0, scene.findIndex(block => 'exercise' in block && block.exercise === quiz));
     const lines = before.flatMap(block => 'p' in block ? [block.p] : 'table' in block ? block.table.flat() : []);
     const heard = lines.flatMap(line => parseProse(line, lesson.sounds))
       .flatMap(token => token.type === 'sound' ? [plain(token.sound.text).replace(/[.,!?]/g, '')] : []);
-    const choices = quiz.questions!.flatMap(question => question.options.map(option => plain(option.text)));
+    const [caption, ...spoken] = quiz.questions!;
+    const printed = lines.flatMap(line => parseProse(line, lesson.sounds))
+      .flatMap(token => token.type === 'uk' ? [plain(token.text).replace(/[.,!?]/g, '')] : []);
+    // The map name is spoken. Learners can compare the different form in the written caption.
+    const mapName = caption.options.find(option => option.correct)!.text;
+    expect(caption.sounds?.map(sound => sound.text)).toEqual([mapName]);
+    expect(heard).toContain(plain(mapName));
+    const captionForms = caption.options.filter(option => !heard.includes(plain(option.text)));
+    expect(captionForms).toHaveLength(1);
+    expect(printed).toContain('я живу в ' + plain(captionForms[0].text));
+    const choices = spoken.flatMap(question => question.options.map(option => plain(option.text)));
     expect(choices.filter(choice => !heard.some(line => (' ' + line + ' ').includes(' ' + choice + ' ')))).toEqual([]);
   });
 
