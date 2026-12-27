@@ -2077,6 +2077,46 @@ def _changed_after_reading(record: dict[str, Any]) -> bool:
     return any(fingerprint not in (None, read[-1]) for fingerprint in read)
 
 
+def _nothing_repaired(page: str, record: dict[str, Any]) -> bool:
+    """The reader's own answers for an A1 lesson prove it: all are for the recorded text and none holds a MUST."""
+    if re.fullmatch(r"a1/lesson-\d+", page) is None:
+        return False
+    try:
+        answers = _read_answers(str(record.get("response") or ""))
+    except ValueError:
+        return False
+    current = normalize_fingerprint(record.get("fingerprint"))
+    return (
+        current is not None and bool(answers) and not record.get("must") and "before_fingerprint" not in record
+        and all(normalize_fingerprint(a.get("fingerprint")) == current and a.get("must") == [] for a in answers)
+    )
+
+
+def _approval_still_counts(
+    page: str, owner: dict[str, Any] | None, record: dict[str, Any] | None, *, root: Path, base_ref: str | None
+) -> bool:
+    """The base already holds this approval, for this text and these recordings.
+
+    Then a repeated final reading does not void it. The approval comment names no recordings, and ``record-owner``
+    copies the current digest. So only the record that the base accepted shows which recordings were approved.
+    """
+    match = re.fullmatch(r"a1/lesson-(\d+)", page)
+    if base_ref is None or match is None or not owner or not record:
+        return False
+    approved = normalize_fingerprint(owner.get("fingerprint"))
+    if approved is None or approved != normalize_fingerprint(record.get("fingerprint")):
+        return False
+    accepted, _ = _git_json_at_ref(root, base_ref, owner_read_path(page, root).relative_to(root).as_posix())
+    if accepted is None or any(
+        accepted.get(key) != owner.get(key) for key in ("source", "recorded_at", "fingerprint", "sound_sha256")
+    ):
+        return False
+    rel = (A1_COURSE_DIR_REL / "lessons" / f"lesson-{match.group(1)}" / "receipt.json").as_posix()
+    base, _ = _git_json_at_ref(root, base_ref, rel)
+    sound = sound_section_sha256(base or {})
+    return sound is not None and sound == _a1_sound_sha_for_page(page, root) == normalize_fingerprint(owner.get("sound_sha256"))
+
+
 def _announced_day(story: dict[str, Any] | None) -> str | None:
     """The UTC day of the announcement, in every spelling the site accepts (offsets, fractions of a second)."""
     news = story.get("whats_new") if story else None
@@ -2187,8 +2227,14 @@ def validate_step_order(
     needs_owner: bool = True,
     root: Path | None = None,
     text_repaired: bool = False,
+    approval_counts: bool = False,
+    nothing_repaired: bool = False,
 ) -> list[str]:
-    """Require every applicable publish step (timestamp and file proof) and refuse out-of-order steps."""
+    """Require every applicable publish step (timestamp and file proof) and refuse out-of-order steps.
+
+    ``approval_counts``: the owner reading may be older than the final reading and the sound check.
+    ``nothing_repaired``: the repairs need not wait for the Ukrainian check, nor the last reading for the repairs.
+    """
     faults: list[str] = []
     parsed: dict[str, dt.datetime] = {}
     for sid, raw_ts in sorted(step_timestamps.items()):
@@ -2269,8 +2315,23 @@ def validate_step_order(
                 needs = [dep for dep in needs if dep != "owner_read"] + prior_steps
         if isinstance(invalidated, list) and step_id in invalidated and "sound" not in needs:
             needs = [*needs, "sound"]
+        if approval_counts and step_id == "publish":
+            needs = [*needs, "final_read"]
+        if nothing_repaired:
+            # The first reading still precedes both, and the final reading follows them and the Ukrainian check.
+            still = {
+                "teacher_repairs": ("teacher_read",), "teacher_reread": ("teacher_read",),
+                "final_read": ("ukrainian_check", "teacher_repairs"),
+            }.get(step_id, ())
+            needs = [*needs, *(dep for dep in still if dep in parsed and dep not in needs)]
         for dep in needs:
             if not isinstance(dep, str):
+                continue
+            if approval_counts and step_id == "owner_read" and dep in ("final_read", "sound") and dep in parsed:
+                continue
+            if nothing_repaired and dep in parsed and (step_id, dep) in (
+                ("teacher_repairs", "ukrainian_check"), ("teacher_reread", "teacher_repairs"),
+            ):
                 continue
             if dep not in parsed:
                 dep_step = by_id.get(dep, {})
@@ -4533,7 +4594,10 @@ def check_all(
 
     if verify_comments:
         for rel_owner_page, odata in owner_reads.items():
-            times = records.get(rel_owner_page, {}).get("step_timestamps")
+            owner_page_record = records.get(rel_owner_page)
+            times = (owner_page_record or {}).get("step_timestamps")
+            if _approval_still_counts(rel_owner_page, odata, owner_page_record, root=root, base_ref=base_ref):
+                times = None
             src_url = odata.get("source")
             owner_fp = normalize_fingerprint(odata.get("fingerprint"))
             if isinstance(src_url, str) and _parse_github_comment_url(src_url) is not None and owner_fp:
@@ -4922,6 +4986,8 @@ def check_all(
                 validate_step_order(
                     wf_data, step_ts, page=page, needs_owner=needs_owner, root=root,
                     text_repaired=isinstance(rec, dict) and _changed_after_reading(rec),
+                    approval_counts=_approval_still_counts(page, owner_rec, rec, root=root, base_ref=base_ref),
+                    nothing_repaired=isinstance(rec, dict) and _nothing_repaired(page, rec),
                 )
             )
 
@@ -5144,7 +5210,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         help="ISO-8601 UTC timestamp YYYY-MM-DDTHH:MM:SSZ (default: now UTC)",
     )
-    p_own.add_argument("--source", required=True, help="URL or #NNN link to the owner's explicit approval")
+    p_own.add_argument("--source", required=True, help="Full GitHub comment URL of the owner's explicit approval")
     p_own.add_argument("--note", default=None, help="Optional short note")
     p_own.add_argument(
         "--sound-sha256",
