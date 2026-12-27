@@ -2759,6 +2759,7 @@ def _verify_github_comment_proof(
     label: str,
     comment_fetcher: Callable[[str], dict[str, Any]] | None = None,
     after: dt.datetime | None = None,
+    after_step: str = "the final review",
 ) -> list[str]:
     """Open the GitHub comment and check its owner, creation time and explicit approval.
 
@@ -2802,7 +2803,7 @@ def _verify_github_comment_proof(
     if after is not None:
         created = parse_utc_timestamp(comment.get("created_at"))
         if created is None or created <= after:
-            faults.append(f"{label}: owner approval must be posted after the final review")
+            faults.append(f"{label}: owner approval must be posted after {after_step}")
     prose = _clean_space(body).replace("’", "'")
     if required_exact:
         # Match the entire decision so a relay or a condition cannot follow it.
@@ -4804,28 +4805,52 @@ def check_all(
                     f"{rel_page}: has a teacher-read record and must be removed from before-check.json"
                 )
 
-    if verify_comments:
-        for rel_owner_page, odata in owner_reads.items():
-            owner_page_record = records.get(rel_owner_page)
-            times = (owner_page_record or {}).get("step_timestamps")
-            if _approval_still_counts(rel_owner_page, odata, owner_page_record, root=root, base_ref=base_ref):
-                times = None
-            src_url = odata.get("source")
-            owner_fp = normalize_fingerprint(odata.get("fingerprint"))
-            if isinstance(src_url, str) and _parse_github_comment_url(src_url) is not None and owner_fp:
-                faults.extend(
-                    _verify_github_comment_proof(
-                        src_url.strip(),
-                        required_exact=[rel_owner_page, owner_fp],
-                        required_ci=[],
-                        allowed_logins=allowed_github_logins_for_page(rel_owner_page),
-                        label=f"{rel_owner_page}: owner_read",
-                        comment_fetcher=comment_fetcher,
-                        after=parse_utc_timestamp(times.get("final_read")) if isinstance(times, dict) else None,
-                    )
-                )
-
     workflow_cache: dict[Path, dict[str, Any] | None] = {}
+    historical_owner_reads: set[str] = set()
+    for rel_owner_page, odata in owner_reads.items():
+        wf_path = workflow_path_for_page(rel_owner_page, root)
+        if wf_path not in workflow_cache and wf_path.is_file():
+            workflow_cache[wf_path], _ = _load_json_dict(wf_path, wf_path.relative_to(root).as_posix())
+        owner_step = _workflow_step_map(workflow_cache.get(wf_path) or {}).get("owner_read", {})
+        prerequisites = owner_step.get("needs")
+        post_publish = (
+            owner_step.get("required_for_publish") is False
+            and isinstance(prerequisites, list) and "publish" in prerequisites
+        )
+        if post_publish:
+            # Keep an accepted receipt for its own edition. The release checker runs against
+            # committed HEAD with base comparison disabled, so use HEAD for this lookup only.
+            owner_rel = owner_read_path(rel_owner_page, root).relative_to(root).as_posix()
+            prior_owner, err = _git_json_at_ref(root, base_ref or "HEAD", owner_rel)
+            if err and base_ref is not None:
+                faults.append(err)
+            if prior_owner == odata:
+                historical_owner_reads.add(rel_owner_page)
+        if not verify_comments:
+            continue
+        owner_page_record = records.get(rel_owner_page)
+        times = (owner_page_record or {}).get("step_timestamps")
+        if rel_owner_page in historical_owner_reads or _approval_still_counts(
+            rel_owner_page, odata, owner_page_record, root=root, base_ref=base_ref,
+        ):
+            times = None
+        src_url = odata.get("source")
+        owner_fp = normalize_fingerprint(odata.get("fingerprint"))
+        prereq = "publish" if post_publish else "final_read"
+        if isinstance(src_url, str) and _parse_github_comment_url(src_url) is not None and owner_fp:
+            faults.extend(
+                _verify_github_comment_proof(
+                    src_url.strip(),
+                    required_exact=[rel_owner_page, owner_fp],
+                    required_ci=[],
+                    allowed_logins=allowed_github_logins_for_page(rel_owner_page),
+                    label=f"{rel_owner_page}: owner_read",
+                    comment_fetcher=comment_fetcher,
+                    after=parse_utc_timestamp(times.get(prereq)) if isinstance(times, dict) else None,
+                    after_step="publication" if post_publish else "the final review",
+                )
+            )
+
     resolved_dist = dist if dist is not None else root / "site/dist"
     if not no_dist:
         _, dist_route_faults = _discover_dist_pages_and_faults(resolved_dist)
@@ -4976,10 +5001,13 @@ def check_all(
                                 )
 
         owner_rec = owner_reads.get(page)
+        requires_reading = _page_requires_owner_read(page, wf_data, rec)
+        if page not in waiting and not requires_reading and isinstance(rec, dict) and rec.get("owner_question") is True:
+            faults.append(f"{page}: answer the open question for the owner and clear 'owner_question' before publication")
         needs_owner = (
             page not in waiting
             and not _is_entrance_page(page)
-            and (_page_requires_owner_read(page, wf_data, rec) or bool(open_owner_lines))
+            and (requires_reading or bool(open_owner_lines))
         )
         if needs_owner:
             if owner_rec is None:
@@ -5179,7 +5207,9 @@ def check_all(
                 rec_ts = rec.get("recorded_at")
                 if isinstance(rec_ts, str):
                     step_ts.setdefault("teacher_read", rec_ts)
-            if isinstance(owner_rec, dict):
+            if page in historical_owner_reads:
+                step_ts.pop("owner_read", None)
+            elif isinstance(owner_rec, dict):
                 owner_ts = owner_rec.get("recorded_at")
                 if isinstance(owner_ts, str):
                     step_ts["owner_read"] = owner_ts
@@ -5394,7 +5424,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rec.add_argument(
         "--owner-question",
         action="store_true",
-        help="Mark this page as having an open question for the owner (triggers owner_read requirement).",
+        help="Hold publication until the owner answers the question and the mark is cleared.",
     )
     p_rec.add_argument("--must-file", type=Path, default=None, help="JSON file holding the list of MUST objects")
     p_rec.add_argument(
