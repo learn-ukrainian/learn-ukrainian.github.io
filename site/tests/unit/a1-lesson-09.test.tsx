@@ -72,6 +72,6 @@ test('a wrong greeting explains itself and gives the right line to hear', () => 
   fireEvent.click(screen.getByRole('button', { name: 'Приві́т!' }));
   const feedback = within(container.querySelector<HTMLElement>('[data-activity="quiz-feedback"]')!);
   expect(feedback.getByText(/for Andrii and her other friends/)).toBeTruthy();
-  expect(feedback.getByText(/suits a stranger/)).toBeTruthy();
+  expect(feedback.getByText(/suits someone she’s never met/)).toBeTruthy();
   expect(container.querySelector('[data-say]')?.textContent).toContain('До́брий день!');
 });

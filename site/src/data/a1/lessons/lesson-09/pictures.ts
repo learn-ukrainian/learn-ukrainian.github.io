@@ -34,11 +34,12 @@ function sitter(coat: string, hair: string, style: 'bun' | 'beard' | 'fringe') {
 const mother = sitter(red, '#6d3423', 'bun');
 const father = sitter(teal, ink, 'beard');
 const child = sitter(gold, '#9d4c27', 'fringe');
-const cat = line('M18 18 Q43 24 36 -6', 'none', '#bd5d25', 9)
-  + line('M-20 27 Q-22 -8 0 -8 Q22 -8 22 27Z', '#df7628')
-  + line('M-22 -10 L-22 -35 L-9 -24 Q0 -27 10 -24 L22 -35 V-7 Q21 10 0 10 Q-22 8 -22 -10Z', gold)
+const feline = (tail: string, body: string, head: string) => line('M18 18 Q43 24 36 -6', 'none', tail, 9)
+  + line('M-20 27 Q-22 -8 0 -8 Q22 -8 22 27Z', body)
+  + line('M-22 -10 L-22 -35 L-9 -24 Q0 -27 10 -24 L22 -35 V-7 Q21 10 0 10 Q-22 8 -22 -10Z', head)
   + dot(-10, -12, 3) + dot(10, -12, 3) + dot(0, -6, 2)
   + line('M-5 -3 L-27 -6 M5 -3 L27 -6 M-5 0 L-26 4 M5 0 L26 4', 'none', ink, 1.5);
+const cat = feline('#bd5d25', '#df7628', gold);
 const sky = box(0, 0, 300, 180, '#95d5cb') + dot(240, 40, 26, gold)
   + line('M0 113 Q75 35 147 106 Q235 50 300 94 V180 H0Z', '#789747', 'none');
 const water = box(0, 118, 300, 62, '#236c94') + repeat(8, i =>
@@ -77,8 +78,9 @@ const juice = table + line('M112 42 H188 L177 140 H123Z', paper) + line('M116 64
   + line('M156 96 L178 22 L200 16', 'none', red, 7);
 const phone = table + line('M112 20 H188 Q198 20 198 30 V148 Q198 158 188 158 H112 Q102 158 102 148 V30 Q102 20 112 20Z', ink)
   + box(110, 32, 80, 108, '#95d5cb', 4) + dot(150, 149, 5, paper) + line('M116 126 L142 88 L160 110 L172 96 L184 126Z', '#789747');
-const button = box(0, 0, 300, 180, teal) + dot(150, 90, 66, ink) + dot(150, 90, 62, gold) + dot(150, 90, 48, '#dc842c')
-  + [[-15, -15], [15, -15], [-15, 15], [15, 15]].map(([x, y]) => dot(150 + x, 90 + y, 8, ink)).join('');
+const soup = table + line('M70 80 H230 Q226 150 150 150 Q74 150 70 80Z', paper) + line('M70 80 Q70 58 150 58 Q230 58 230 80 Q230 102 150 102 Q70 102 70 80Z', '#a3203a')
+  + dot(146, 78, 13, paper) + repeat(6, i => line(`M${98 + i * 19} ${72 + (i % 3) * 8} l8 -4`, 'none', '#789747', 4));
+const grey = box(0, 0, 300, 180, '#f5cb91') + line('M52 176 Q48 130 92 134 H206 Q250 130 246 176Z', teal) + at(145, 104, feline('#6f7a80', '#8d989d', '#c3cbce'), 1.7);
 const school = sky + box(40, 56, 220, 112, paper) + line('M30 58 L150 16 L270 58Z', red) + dot(150, 42, 10, gold)
   + repeat(2, row => repeat(4, i => i === 1 || i === 2 ? '' : box(58 + 54 * i, 72 + 44 * row, 28, 30, '#236c94')))
   + box(126, 92, 48, 76, teal, 3) + dot(166, 132, 3, gold) + repeat(3, i => at(116 + i * 34, 82, line('M-9 0 H9 L0 -9Z', gold)))
@@ -102,7 +104,8 @@ const bodies = {
   city: [city, 'Golden domes and a bridge over a wide river'], friends: [friends, 'Two people side by side, one in blue and one in green'],
   pals: [pals, 'A man in green with a beard beside someone in blue'], family: [first, 'From left to right, a woman in red, a man in green, a ginger cat and a child in yellow'],
   shop: [shop, 'Tall shelves behind a striped awning'], small: [small, 'A kitten beside a much taller mug'],
-  phone: [phone, 'A flat screen in a dark case'], button: [button, 'A round yellow disc with four holes'],
+  phone: [phone, 'A flat screen in a dark case'], soup: [soup, 'A bowl of something dark red with a white spoonful in the middle'],
+  grey: [grey, 'A grey animal with whiskers on a green cushion'],
   school: [school, 'A building with a wide door and coloured flags'], cafe: [cafe, 'A cup on a sign beside a door with a striped awning'],
   streets: [tower, 'Tall buildings packed close together'], train: [train, 'A blue train at an underground platform'],
 } as const;
@@ -123,12 +126,13 @@ function numbered(names: Print[], alt: string): DrawnScene {
 }
 export const wall = numbered(['poppy', 'man', 'juice', 'sea', 'cat', 'woman', 'cinema', 'bread'],
   'Eight prints with numbers. 1 is a red flower, 2 a man, 3 an orange drink, 4 a sailing boat, 5 a ginger animal with whiskers, 6 a woman, 7 a dark hall with a screen, 8 a loaf.');
-export const pointing = numbered(['button', 'woman', 'phone', 'man'], 'Four prints with numbers. 1 is a round yellow disc with four holes, 2 a woman, 3 a flat screen in a case, 4 a man.');
+export const pointing = numbered(['soup', 'woman', 'phone', 'man'], 'Four prints with numbers. 1 is a bowl of something dark red, 2 a woman, 3 a flat screen in a case, 4 a man.');
 export const loose = numbered(['pals', 'train', 'bread', 'streets'], 'Four prints with numbers. 1 is a man with a beard beside a friend, 2 a train underground, 3 a loaf, 4 tall buildings.');
 
-const sign = (x: number, y: number, name: string, state: string, open: boolean) => at(x, y,
-  `<rect width="138" height="112" rx="5" fill="var(--art-${open ? 'glow' : 'far'})" stroke="var(--art-ink)" stroke-width="3"/>`
-  + `<rect width="138" height="36" rx="5" fill="${open ? teal : '#63342b'}" stroke="var(--art-ink)" stroke-width="3"/>`
+// The colours follow the place in the row, so only the words say what is open.
+const sign = (x: number, y: number, name: string, state: string, i: number) => at(x, y,
+  `<rect width="138" height="112" rx="5" fill="var(--art-${i % 3 ? 'glow' : 'far'})" stroke="var(--art-ink)" stroke-width="3"/>`
+  + `<rect width="138" height="36" rx="5" fill="${i % 2 ? teal : '#63342b'}" stroke="var(--art-ink)" stroke-width="3"/>`
   + `<text x="69" y="26" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="${name.length > 7 ? 19 : 22}" fill="${paper}">${name}</text>`
   + line('M36 72 L69 48 L102 72', 'none', 'var(--art-ink)', 2.500)
   + `<rect x="7" y="70" width="124" height="30" rx="4" fill="${paper}" stroke="${ink}" stroke-width="2.500"/><text x="69" y="91" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="${ink}">${state}</text>`);
@@ -141,7 +145,7 @@ export const street: DrawnScene = {
   alt: 'Seven doors along a street, each with a hanging sign. '
     + shops.map(([name, open]) => `${name}, ${open ? 'ВІДЧИНЕНО' : 'ЗАЧИНЕНО'}`).join('. ') + '.',
   svg: `<rect width="600" height="262" fill="var(--art-sky)"/><rect y="236" width="600" height="26" fill="var(--art-ground)"/>`
-    + shops.map(([name, open], i) => sign(i < 4 ? 12 + i * 146 : 85 + (i - 4) * 146, i < 4 ? 10 : 132, name, open ? 'ВІДЧИНЕНО' : 'ЗАЧИНЕНО', open)).join(''),
+    + shops.map(([name, open], i) => sign(i < 4 ? 12 + i * 146 : 85 + (i - 4) * 146, i < 4 ? 10 : 132, name, open ? 'ВІДЧИНЕНО' : 'ЗАЧИНЕНО', i)).join(''),
 };
 
 /** Two doors with a letter each. The letters stay with the doors when the answer buttons change places. */
@@ -156,6 +160,12 @@ export function doors(left: string, right: string): LessonPicture {
 /** Keeps a print inside its own frame. */
 const cut = (body: string) => `<svg width="300" height="180" viewBox="0 0 300 180">${body}</svg>`;
 const print = (body: string) => box(-9, -9, 318, 198, paper) + body;
+/** The two prints that the card could belong to. They stay side by side on a phone. */
+export const pair: DrawnScene = {
+  width: 600, height: 216, alt: 'Two prints side by side on a wall. On the left are golden domes and a bridge over a wide river, on the right a sailing boat on open water.',
+  svg: '<rect width="600" height="216" fill="var(--art-wall)"/>' + at(24, 28, print(cut(city)), .87, 0) + at(315, 28, print(cut(sea)), .87, 0),
+};
+
 /** Nina stands at the desk with one hand out. Two prints hang behind it, and the card lies between them. */
 const visitor = line('M-46 172 Q-50 78 0 72 Q50 78 46 172Z', '#236c94') + at(0, 34, sitter('#236c94', '#5b2f1f', 'fringe'), 1.02)
   + line('M34 92 Q70 98 92 84', 'none', '#236c94', 20) + dot(98, 81, 9, '#f7be84') + line('M-40 96 Q-58 120 -44 150', 'none', gold, 8);

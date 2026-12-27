@@ -8,9 +8,11 @@
 | --- | --- | --- | --- |
 | Exercise 1 | Eight tiles. Places, two directions and two opening states | Seven places sorted by the sign on their door, open or closed | A tile plays its word, and ви́хід, відчи́нено and зачи́нено have no recording that can be used. The signs are read in the picture, which is what a visitor does in the street. |
 | Exercise 2 | Choose the door by ear | Read two signs and choose the door | The same missing recording of ви́хід. The four doors bring back вхід, ви́хід, туале́т and ува́га, and each question gives a reason to choose. |
-| Exercise 4 | File four captions | The same | The feedback names the two sounds of щ, the one sound of дз and the apostrophe. |
+| Exercise 4 | File four captions | The same | The feedback names the two sounds of щ, the one sound of д and з in ґу́дзик and the apostrophe. |
+| Exercise 5 | Four numbered pictures | A bowl of борщ in place of a button | The learner names each print aloud. Борщ has just come back in exercise 4, and ґу́дзик is a word for reading letters only. |
 | Exercise 6 | Two names, the city and the caption | A guest book, a map and the two lines of the loose card | The learner reads the card before the conversation explains it. The name in the guest book is Андрі́й, so it does not give away Ні́на. |
-| Exercise 10 | Familiar cards | Six piles of postcards with neutral labels | A label with the thing counted would give the answer. The pairs with кіт, шко́ла and мі́сто stand in the text before the exercise. |
+| Exercise 10 | Familiar cards | Six piles of postcards with neutral labels | A label with the thing counted would give the answer. The pairs with кіт, шко́ла and мі́сто stand in the text before the exercise. The text also says that the words change after two and three, so nobody builds a pair with the wrong form. |
+| The first meeting | One conversation | The same ten turns, with a sentence and a picture in the middle when Mariia turns the print over | The learner sees the people before Nina asks who they are. |
 | Exercise 14 | Cues in the instruction | A table with six turns before the exercise | Six cues in one instruction are hard to follow on a phone. |
 | Counting | одна́ and одне́ return from lesson 3 | They are shown again in pairs before they are tested | A form that is tested by ear needs a fresh example. |
 | Words | жи́ти, зва́ти and дя́кувати as headwords | живу́, Мене́ зва́ти … and Дя́кую! | These are the forms the learner says. The free recording of жи́ти is unclear in the stressed vowel. |
@@ -40,6 +42,45 @@ Five words stay in print without a button: ви́хід, відчи́нено, �
 | A card on the desk of the cover | The card on the floor | The text says that it has fallen. |
 
 Every option of every question was clicked at 390 and 1280 px, right and wrong, and all 132 listen buttons and six number clips played.
+
+## After the first readings
+
+The teacher read the page in four parts, a second reader checked the Ukrainian against the dictionaries, and an English editor read the whole page.
+
+### Points that had to change
+
+| From | Before | After | Why |
+| --- | --- | --- | --- |
+| Teacher | Хто asks about a person. | Хто asks about a person or an animal. | Хто asks about both. The cat hangs on the same wall. |
+| Teacher | With кіт and мі́сто the word for “two” is два. With шко́ла it’s дві. | “Two” is два for cats and cities and дві for schools. The words get other endings, which come much later. | The old text led to two and a singular word side by side. |
+| Teacher | “Дві ends in і. It goes with шко́ла.” and the same for два | “That’s ‘two’ for schools.” and “for cats and cities” | The same trap in the feedback of exercise 10. |
+| Teacher | Добра́ніч! is wrong because it’s still light outside. | People say it at bedtime. | It wishes someone a good night’s sleep and is no evening goodbye. |
+| Teacher, dictionary | and · й after a vowel | and · sometimes й | The rule has more parts (Правопис 2019, § 24). Lesson 44 teaches it. |
+| Teacher, English | Did you give both names and point to the right person? | Did you give your name, ask for the visitor’s again and say who is in the photo? | The question now fits the six turns of a learner who works alone. |
+| English | Three in the afternoon | – | The visit happens in the morning. |
+| English | The red-bow cat with its caption just above the typing exercise | A grey cat with the caption га́рний кіт | The caption gave the answer. |
+| English | A map of a city. Which name is on it? | A map. Which word is written on it? | Only one of the three words is a city. |
+| English | “That’s the visitor’s own name.” | “The woman says a different name.” | It gave the next answer. |
+| English | – | Mariia turns the print over before Nina asks. | Nobody could see whom Nina meant. |
+
+The English editor marked further sentences as needed. Where the sentence was unclear, it changed: the painted door, the open door, the buttons of exercise 5, three situations without a question in exercise 9, “Which word” in exercise 10, the reason why Nina brings the print, the check after her part, the photo from Kyiv, the missed name and the answers about the family photo.
+
+### Suggestions that were taken
+
+The colours of the seven doors no longer follow open and closed. The two prints above the card stand side by side on a phone. Як спра́ви? is explained by its meaning. Повтори́ти stands beside Повторі́ть, будь ла́ска. The first name is written in Ukrainian letters. The stress of метро́ is on the last vowel.
+
+### Suggestions that were declined
+
+| Suggestion | Why not |
+| --- | --- |
+| Keep the buttons Door A and Door B in a fixed order | The shared exercise mixes all options, so the key never has a fixed place. The letters are painted on the doors. |
+| A number and це in each row of exercise 5 | The recording must say the whole line, and the plan asks for the word alone. The direction now says to work from print 1 to print 4. |
+| Take мак out of exercise 3 | The approved plan names it there. The picture and the recording carry it. |
+| Move the paper task out of exercise 8 | Directions stand only inside exercises. |
+| Ask in exercise 11 why Nina wants to hear it again | The first question of the exercise already asks what she missed. |
+| Cut “You know all the words she needs”, the sleeping street and the boy’s other questions | They carry the story and take one line each. |
+| Two and three only after the plural | Lesson 3 and the approved plan teach the numbers. The page now warns about the endings. |
+| A goodbye from Nina | The approved conversation ends with Mariia. In the last task the learner says goodbye. |
 
 ## Questions for the owner
 
