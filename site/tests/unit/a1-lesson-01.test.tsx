@@ -498,7 +498,7 @@ describe('A1 lesson 1: handwriting', () => {
       const goal = container.querySelector(screen.getByRole('link', { name }).getAttribute('href')!);
       expect(goal, name).toHaveAttribute('data-activity', place);
     }
-    expect(() => letterGuides('А', 'Ж')).toThrow('“Ж”');
+    expect(() => letterGuides('А', '?')).toThrow('“?”');
   });
 
   test('defect class: the drawing does not write itself, its strokes overlap in time, or the pen is too fast to follow', () => {
