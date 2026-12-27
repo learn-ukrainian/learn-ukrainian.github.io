@@ -13,7 +13,11 @@ The first photo is the situation. The learner sees both men from behind, hears t
 - Both men wear the same grey raincoat and stand with their backs to the camera. In the plan only the strip is missing, but in the portraits of lesson 18 the father has a moustache and other clothes, so one look at the faces would settle it without any Ukrainian. The next photo shows the faces.
 - Olena took the photos on a wet walk round Lutsk Castle. That explains why she, Marko and the cousins aren’t in them, and why nobody could tell the coats apart. The wall and the two entrances are invented, and the credits say so.
 - A high and a low entrance replace the two cabinets for **висо́кий** and **низьки́й**. The same man stands beside both as the measure. **Вхід** is glossed and isn’t practised.
-- **Невисо́кий** stays out. The learner gets **Він не висо́кий**, which uses words they already have.
+- **Невисо́кий** stays out. The learner gets **Він не висо́кий**, which uses words they already have. The word list repeats it, and **коро́ткий** has the gloss “short (not long)”, because neither **низьки́й** nor **коро́ткий** is the everyday word for a person who isn’t tall.
+- Both men have short hair, from the front and from behind. So **Його́ воло́сся коро́тке** fits both, and only the shade tells them apart in the first photo.
+- The table of endings and the answers of exercise 4 write **__ий**, **__а**, **__е**. A third underscore makes the table too wide for a screen of 320 px.
+- In exercise 5 the three heads always differ. Questions 1 and 2 share their heads, and so do 3 and 4, so only the caption decides.
+- The main spoken task is “Two clues are enough”. The learner describes a person in the photo by height and hair, alone or with a partner.
 - Exercise 4 has the planned gaps and options in a Quiz. The FillIn button would play the whole line while the gap is still empty.
 - The sorting task stands last, after the word list, as exercise 8. The numbers are exercise 6 and the three descriptions exercise 7.
 - In exercise 2 the two men are seen from the front, so that every wrong line can be checked in the picture. Its wrong lines use only words from the conversation and the paragraphs before it.
@@ -31,7 +35,7 @@ The first photo is the situation. The learner sees both men from behind, hears t
 | --- | --- |
 | Mariia | red-brown curly hair, glasses, wine-red dress |
 | Ostap | short grey hair, long pale beard, blue shirt. The older photo has the same face with a black beard |
-| Bohdan | black hair to the collar, moustache, dark eyes |
+| Bohdan | short black hair, from behind down to the top of the neck, moustache, dark eyes |
 | Andrii | dark brown cropped hair, light eyes. The older photo shows him as a little boy in green |
 | Iryna | long fair hair over the shoulders, purple dress, nearly as tall as the men |
 | Marko, Olena, Sofiia | the portraits of lesson 18 |
@@ -41,8 +45,8 @@ The first photo is the situation. The learner sees both men from behind, hears t
 
 ## Voices and language
 
-Anna Ohoiko reads the numbers, **воло́сся**, **о́чі**, **обли́ччя**, **чо́рний** and the returning words she has recorded. Halia Raptova reads ten other words. No word on its own uses synthesis. The conversation and the other whole lines use the donated HolosTTS voices, Olena and Nina as in the earlier lessons of the unit. None of them has a stressed **и**.
+Anna Ohoiko reads the numbers, **воло́сся**, **о́чі**, **обли́ччя**, **чо́рний** and the returning words she has recorded. Halia Raptova reads ten other words. No word on its own uses synthesis. Every whole sentence can be heard. Two Google voices read them, Leda for Olena and the explanations and Zephyr for Nina.
 
-**Низьки́й** and **краси́вий** stay in print. In the only recordings we found, the stressed vowel is too close to the speaker’s **і**. The reasons are in `voices.tsv`.
+**Низьки́й** and **краси́вий** have no recording on their own and are heard only in **Вхід низьки́й** and **Він краси́вий**. In the only recordings we found, the stressed vowel is too close to the speaker’s **і**. The reasons are in `voices.tsv`.
 
 VESUM supplies the forms. ULIF supplies the stress, including **о́чі** under **о́ко**. For **його́** the course keeps its own reading, because ULIF has the stress only for another word with the same letters.

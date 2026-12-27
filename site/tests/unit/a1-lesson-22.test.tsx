@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { QuizQuestion } from '@site/src/components/Quiz';
 import { lesson, recordings } from '@site/src/data/a1/lessons/lesson-22/lesson';
+import { backs, close, five } from '@site/src/data/a1/lessons/lesson-22/pictures';
 
 const blocks = lesson.parts.flatMap(part => part.blocks);
 const tasks = blocks.flatMap(block => 'exercise' in block ? [block.exercise] : []);
@@ -34,7 +35,7 @@ test('an age matched to another person than the card marks a right answer wrong'
 
 test('an adjective that disagrees with its noun teaches the wrong ending', () => {
   const last: Record<string, string> = { він: 'й', вона: 'а', борода: 'а', волосся: 'е', воно: 'е', вхід: 'й', очі: 'і' };
-  const adjective = /^(?:не )?(?:також )?((?:висок|чорн|коротк|довг|темн|світл|маленьк)(?:ий|а|е|і))$/;
+  const adjective = /^(?:не )?(?:також )?((?:висок|низьк|красив|чорн|коротк|довг|темн|світл|маленьк)(?:ий|а|е|і))$/;
   let found = 0;
   for (const { uk } of Object.values(recordings)) for (const sentence of bare(uk).toLowerCase().split(/[.?!]\s*/)) {
     const [, noun, rest] = sentence.match(/^(?:його |її )?(він|вона|борода|волосся|воно|вхід|очі) (.+)$/) ?? [];
@@ -72,7 +73,10 @@ test('a caption that fits two heads, or none, leaves the reader without one answ
   expect(byHand.questions!.map(q => right(q.options)[0])).toEqual(['C', 'B', 'A', 'C']);
   for (const q of byHand.questions!) {
     const word = q.image!.alt.match(/волосся ([а-яі]+)\./)![1];
-    const heads = [...q.image!.alt.matchAll(/([ABC]) has ([^.]+)\./g)].filter(([, , look]) => fits[word].test(look));
+    const all = [...q.image!.alt.matchAll(/([ABC]) has ([^.]+)\./g)];
+    // Two equal heads cannot both be right, so they would give the third away without any reading.
+    expect(new Set(all.map(([, , look]) => look)).size).toBe(3);
+    const heads = all.filter(([, , look]) => fits[word].test(look));
     expect(heads.map(([, letter]) => letter)).toEqual(right(q.options));
     // The page says the caption aloud only after the choice, and it says the same words.
     expect(said(q.sounds![0].url).toLowerCase()).toBe(`волосся ${word}.`);
@@ -88,7 +92,7 @@ test('a ring round the wrong person makes the only right line false', () => {
   // Andrii stands on the left and Bohdan on the right in both pictures.
   expect(x(brother)).toBeLessThan(x(father));
   expect(brother.image!.alt).toMatch(/on the left has cropped dark hair and light eyes.*ring marks the man on the left/);
-  expect(father.image!.alt).toMatch(/on the right has black hair.*ring marks the man on the right/);
+  expect(father.image!.alt).toMatch(/on the right has short black hair.*ring marks the man on the right/);
 });
 
 test('a line spoken before the choice, or a reply other than the right line, gives a wrong answer sound', () => {
@@ -108,7 +112,7 @@ test('a line spoken before the choice, or a reply other than the right line, giv
 test('a description that fits two of the three men has no single answer', () => {
   // Facts of the drawings: Bohdan, Andrii, Ostap.
   const men: Record<string, string[]> = {
-    'Olena’s father': ['Він високий.', 'Його волосся чорне.'],
+    'Olena’s father': ['Він високий.', 'Його волосся чорне.', 'Його волосся коротке.'],
     'Olena’s brother': ['Він високий.', 'Його волосся коротке.', 'Очі світлі.'],
     'Olena’s grandfather': ['Його борода довга.'],
   };
@@ -123,4 +127,45 @@ test('an adjective in the wrong pile teaches a wrong meaning', () => {
   expect(Object.fromEntries(Object.entries(groups).map(([name, entries]) => [name, (entries as { text: string }[]).map(e => bare(e.text)).sort()]))).toEqual({
     Height: ['високий', 'низький'], Length: ['довгий', 'короткий'], Shade: ['світлий', 'темний', 'чорний'],
   });
+});
+
+test('hair that grows when a man turns his back makes him another man', () => {
+  // From the front the hair of both men ends beside the ears. The collar of a head from behind starts at y = 42.
+  for (const [man, svg] of Object.entries(backs)) {
+    const hair = [...svg.matchAll(/<path d="([^"]+)" fill="(#17151d|#5a3526)"/g)];
+    expect(hair, man).toHaveLength(1);
+    const ys = hair[0][1].match(/-?\d+(?:\.\d+)?/g)!.map(Number).filter((_, i) => i % 2);
+    expect(Math.max(...ys), man).toBeLessThan(35);
+  }
+});
+
+test('a picture of the exercise that repeats a labelled card can be matched without the word', () => {
+  const inside = (svg: string) => [...svg.matchAll(/fill="#e8f1ec"\/>(.*?)<\/svg><rect x="1\.5"/gs)].map(([, body]) => body);
+  const cards = (['hair', 'face', 'eye', 'eyes', 'beard'] as const).flatMap(feature => inside(drawing(close(feature))));
+  const asked = inside(five.svg);
+  expect(cards).toHaveLength(5);
+  expect(asked).toHaveLength(5);
+  for (const picture of asked) expect(cards).not.toContain(picture);
+});
+
+test('a person with two voices, or two people with one voice, blurs who is speaking', () => {
+  const voices: Record<string, Set<string>> = {};
+  for (const block of lesson.parts.find(part => part.id === 'main-text')!.blocks) if ('table' in block) {
+    for (const [person, line] of block.table) (voices[person] ??= new Set()).add(recordings[line.slice(1, -1) as keyof typeof recordings].voice);
+  }
+  expect(Object.keys(voices).sort()).toEqual(['Nina', 'Olena']);
+  for (const own of Object.values(voices)) expect(own.size).toBe(1);
+  expect([...voices.Nina]).not.toEqual([...voices.Olena]);
+});
+
+test('a table that gives only the last letter teaches forms such as «високиа»', () => {
+  const rows = blocks.flatMap(block => 'table' in block && block.head?.includes('Ending') ? block.table : []);
+  expect(rows).toHaveLength(3);
+  for (const [, ending, example] of rows) {
+    const letters = ending.replace(/[*_]/g, '');
+    const form = bare(recordings[example.slice(1, -1) as keyof typeof recordings].uk).split(/[ .]/).filter(Boolean).at(-1)!;
+    // The part before the ending is the same in every gender, as in висок-, чорн-.
+    expect(form.endsWith(letters)).toBe(true);
+    expect(form.slice(0, -letters.length)).toMatch(/^(висок|чорн)$/);
+  }
 });

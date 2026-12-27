@@ -80,9 +80,9 @@ const girl = draw('Olena', '#39778a', '#b76a2a', 'long') + path('M-33 -23Q0 -53 
 // ---------- The contact sheet: a wet walk round Lutsk Castle ----------
 
 const raincoat = '#9aa7ad';
-/** A head from behind. Black hair reaches the collar, dark brown hair is cropped above the neck. */
+/** A head from behind. The hair is as long as it is from the front, so both men have short hair. */
 const heads = {
-  collar: 'M-37 4Q-46 -49 0 -48Q46 -49 37 4Q40 32 30 45Q22 38 15 47Q6 40 -2 48Q-10 40 -17 47Q-24 39 -31 45Q-40 30 -37 4Z',
+  part: 'M-36 4Q-47 -50 0 -48Q47 -50 36 4Q34 17 25 23Q13 29 0 26Q-13 29 -25 23Q-34 17 -36 4Z',
   crop: 'M-36 4Q-46 -46 -8 -48Q46 -52 36 4Q31 17 17 15Q0 21 -17 15Q-31 17 -36 4Z',
   long: 'M-39 4Q-48 -50 0 -48Q48 -50 39 4L47 84Q24 95 0 86Q-24 95 -47 84Z',
 };
@@ -94,7 +94,7 @@ function behind(cut: keyof typeof heads, hair: string, coat: string, shine = '')
 }
 const black = '#17151d';
 const brown = '#5a3526';
-export const backs = { Andrii: behind('crop', brown, raincoat, '#a06a48'), Bohdan: behind('collar', black, raincoat, '#56607e') };
+export const backs = { Andrii: behind('crop', brown, raincoat, '#a06a48'), Bohdan: behind('part', black, raincoat, '#56607e') };
 
 /** A person from the front in the clothes of the walk. Both men wear the same raincoat, done up to the neck. */
 function dressed(who: Person) {
@@ -135,14 +135,14 @@ const ring = (x: number, y: number, r: number) => [ink, '#fff84d'].map((stroke, 
 const frame = (body: string) => card(1, 1, 598, 374, '#24211f') + `<g transform="translate(4 4)"><svg width="592" height="368" viewBox="0 0 592 368">${body}</svg></g>`;
 export const photo = (turned: boolean, ringed = false): DrawnScene => ({
   width: 600, height: 376, svg: frame(wall(turned) + (ringed ? ring(510, 128, 47) : '')),
-  alt: (turned ? 'The same place a moment later. The two tall men have turned round to the camera. The one on the left has cropped dark hair and light eyes. The one on the right has black hair and dark eyes.'
-    : 'Five people by a brick wall in the rain. Two equally tall men in the same grey raincoat look over the wall, away from the camera. The hair of the man on the left is cropped short. The hair of the man on the right is black and touches his collar.')
+  alt: (turned ? 'The same place a moment later. The two tall men have turned round to the camera. The one on the left has cropped dark hair and light eyes. The one on the right has short black hair and dark eyes.'
+    : 'Five people by a brick wall in the rain. Two equally tall men in the same grey raincoat look over the wall, away from the camera. Both have short hair. The man on the left has dark brown hair and the man on the right has black hair.')
     + (ringed ? ' A ring marks the woman beside the men.' : ' In front of them are a smiling woman in glasses, a man with a long beard and a tall woman with long fair hair.'),
 });
 
 /** The heads of the two men, close enough for a phone. */
 export const pair = (side: 'left' | 'right'): LessonPicture => ({
-  alt: 'Two men in grey raincoats face the camera. The one on the left has cropped dark hair and light eyes. The one on the right has black hair, a moustache and dark eyes.' + ` The ring marks the man on the ${side}.`,
+  alt: 'Two men in grey raincoats face the camera. The one on the left has cropped dark hair and light eyes. The one on the right has short black hair, a moustache and dark eyes.' + ` The ring marks the man on the ${side}.`,
   ...picture(`<rect width="480" height="250" fill="#bcd3d8"/><path d="M0 130Q150 70 270 118Q390 80 480 122V250H0Z" fill="#7fa07a"/>`
     + (['Andrii', 'Bohdan'] as const).map((who, i) => at(130 + 220 * i, 112, dressed(who), 1.5)).join('')
     + ring(side === 'left' ? 130 : 350, 108, 92), 480, 250),
@@ -162,26 +162,26 @@ export const doorway = (low: boolean): LessonPicture => {
 // ---------- Details ----------
 
 /** One feature in full colour on a pale face. */
-function detail(who: Person, feature: 'eye' | 'eyes' | 'hair' | 'face' | 'beard') {
-  const layers = only(who);
+function detail(who: Person, feature: 'eye' | 'eyes' | 'hair' | 'face' | 'beard', young = false) {
+  const layers = young ? parts(who, looks[who][0], black, looks[who][2]) : only(who);
   const pale = (body: string) => `<g opacity=".25">${body}</g>`;
   const zoom = (box: string, body: string) => `<svg x="-70" y="-70" width="140" height="140" viewBox="${box}"><rect x="-70" y="-70" width="140" height="140" fill="#ffcb97"/>${body}</svg>`;
   if (feature === 'eye') return zoom('-1 -15 30 30', layers.eyes);
   if (feature === 'eyes') return zoom('-30 -29 60 60', pale(layers.nose) + layers.eyes);
-  if (feature === 'hair') return layers.back + pale(layers.coat + layers.trim) + `<g>${layers.skin}</g>` + `<path d="M-32 -6C-51 -17 -46 15 -32 14C-24 55 25 55 32 14C46 15 51 -17 32 -6Q34 -42 0 -42Q-35 -42 -32 -6Z" fill="#fff" opacity=".75"/>` + pale(layers.eyes + layers.nose + layers.mouth) + layers.fringe;
-  if (feature === 'face') return pale(layers.back + layers.coat + layers.trim) + layers.skin + layers.eyes + layers.nose + layers.mouth + pale(layers.fringe);
+  if (feature === 'hair') return layers.back + pale(layers.coat + layers.trim) + `<g>${layers.skin}</g>` + `<path d="M-32 -6C-51 -17 -46 15 -32 14C-24 55 25 55 32 14C46 15 51 -17 32 -6Q34 -42 0 -42Q-35 -42 -32 -6Z" fill="#fff" opacity=".75"/>` + pale(layers.eyes + layers.nose + layers.mouth + layers.beard) + layers.fringe;
+  if (feature === 'face') return pale(layers.back + layers.coat + layers.trim) + layers.skin + layers.eyes + layers.nose + layers.mouth + layers.extras + pale(layers.fringe + layers.beard);
   return pale(layers.coat + layers.trim + layers.skin + layers.fringe + layers.eyes + layers.nose) + layers.beard;
 }
 const tile = (body: string, n = 0) => `<svg width="140" height="140" viewBox="-70 -70 140 140"><rect x="-70" y="-70" width="140" height="140" fill="#e8f1ec"/>${body}</svg>`
   + `<rect x="1.5" y="1.5" width="137" height="137" fill="none" stroke="${ink}" stroke-width="3"/>`
   + (n ? dot(20, 20, 15, ink) + `<text x="20" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fff">${n}</text>` : '');
 export const close = (feature: Parameters<typeof detail>[1]) => image(tile(detail('Ostap', feature)), 140, 140);
-/** Fresh faces for the exercise, in another order than the word cards. */
+/** Five people for the exercise, in another order than the word cards. The beard is Ostap’s from the older photo. */
 export const five: DrawnScene = {
   width: 480, height: 312,
-  svg: ([['Mariia', 'eyes'], ['Iryna', 'hair'], ['Ostap', 'beard'], ['Marko', 'eye'], ['Olena', 'face']] as const).map(([who, feature], i) =>
-    at(6 + i % 3 * 162 + (i > 2 ? 81 : 0), 6 + Math.floor(i / 3) * 158, tile(detail(who, feature), i + 1))).join(''),
-  alt: 'Five numbered details. 1 is both eyes, 2 is long fair hair, 3 is a long pale beard, 4 is one light eye and 5 is a whole face.',
+  svg: ([['Andrii', 'eyes'], ['Iryna', 'hair'], ['Ostap', 'beard'], ['Marko', 'eye'], ['Mariia', 'face']] as const).map(([who, feature], i) =>
+    at(6 + i % 3 * 162 + (i > 2 ? 81 : 0), 6 + Math.floor(i / 3) * 158, tile(detail(who, feature, who === 'Ostap'), i + 1))).join(''),
+  alt: 'Five numbered details. 1 is both eyes, 2 is long fair hair, 3 is a long black beard, 4 is one light eye and 5 is a whole face with glasses.',
 };
 
 const shades = { black, dark: '#6b3e2a', fair: looks.Iryna[1] };
@@ -196,7 +196,7 @@ export const lock = (shade: keyof typeof shades, long = true) => {
 export function handCaption(text: string, looksOf: [keyof typeof heads, string][]): LessonPicture {
   const { width, strokes } = layoutHandwriting(text);
   const scale = Math.min(1, 440 / width);
-  const names = { collar: 'hair down to the collar', crop: 'cropped hair', long: 'hair below the shoulders' };
+  const names = { part: 'short hair', crop: 'cropped hair', long: 'hair below the shoulders' };
   const colours: Record<string, string> = { [brown]: 'dark', [shades.dark]: 'dark', [shades.fair]: 'fair' };
   return {
     alt: `The caption says ${text}. Three heads from behind. ` + looksOf.map(([cut, hair], i) => `${'ABC'[i]} has ${names[cut].replace('hair', `${colours[hair]} hair`)}.`).join(' '),
