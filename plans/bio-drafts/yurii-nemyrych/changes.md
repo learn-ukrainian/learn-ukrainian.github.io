@@ -120,3 +120,7 @@ The numbers follow the reading. Pack numbers refer to the numbered evidence in [
 | Reread 3. Map caption | false | The rendered page has a numbered link from paragraph 113 to note 113 and a return link. Paragraph 113 places the detachments near Nizhyn. The source pack has separate numbering. | Keep the reference to paragraph 113. |
 | Reread 4. Dialogue in 83 | true | Hrushevsky X.III.6 preserves the chancery formula. R2U gives the equivalent used here. Two separated passages supplied the speech. | Adapt the dialogue, mark both omissions and keep the source wording in note 83. |
 | Closing reading. Dictionary credits | true | Card 49 cites ESUM IV, p. 341 for the sense and VTS for the stress. ULIF has no headword for this verb. Cards 4 and 6 cite Tazbir and the Encyclopedia of the History of Ukraine. | State the stress exception, name the source of the sense and point to the works on individual cards. |
+
+## Dictionary sources, 27 December 2026
+
+At `0af5ab2b10b9` the teacher raised no required change. The suggestion to expand the abbreviations concerns the surrounding text. The source comparison found one overstatement in `a0f854d8`. All 31 cards citing SUM-20 name the copy on slovnyk.me. Another 16 give VTS for the meaning. Two cite historical works and one cites ESUM for the meaning and VTS for the stress. The revised sentence gives the first two counts and leaves the credits for forms, stress and the three exceptions intact. The earlier reading covers only the earlier text.
