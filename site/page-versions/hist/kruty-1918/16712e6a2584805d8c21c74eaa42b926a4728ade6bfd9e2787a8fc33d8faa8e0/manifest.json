@@ -1,0 +1,42 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "hist/kruty-1918",
+  "sha256": "16712e6a2584805d8c21c74eaa42b926a4728ade6bfd9e2787a8fc33d8faa8e0",
+  "files": {
+    "plans/history-drafts/kruty-1918/additions.md": "f96fa8e311616576ea0c005ecda62a9edaa97fdaab284920d484a2a6391b2b07",
+    "plans/history-drafts/kruty-1918/changes.md": "5899b4d48521ef4fc5e3fe300ab2b58dd8b12dee9628edafee650fe4b31b79ed",
+    "plans/history-drafts/kruty-1918/draft.md": "573248518e9348db1951ecd19dc94a0d337b7f7a79deca2d3e85c2e13031d03d",
+    "plans/history-drafts/kruty-1918/fact-check.md": "fa677cf6e445e10dd386a15ae355d1d89509fa14089c90a04aa8197f3997138e",
+    "plans/history-drafts/kruty-1918/render/draft.html": "98200af2be8dc7bd895da4f98be3ff23cbaeb6ed82d9e93f0751ddd3213f45ee",
+    "plans/history-drafts/kruty-1918/scenes.md": "c3d6a794d8a8c417a9bccede0536e64ea1ced6c727b60394a49e36beb708b625",
+    "plans/history-drafts/kruty-1918-sources/sources.md": "ad0eca5f48295ecf6637f42dc5777e669e96d8647e06638155938672e679536d",
+    "site/src/data/history/lessons/kruty-1918/funeral1.webp": "be6db1e860b371c0f4243bb1918c363c12b10d5dd7c3b41334793b3fec80a599",
+    "site/src/data/history/lessons/kruty-1918/funeral1@2x.webp": "95b68167584317e85f5dbedeaf3a414cdd7cd1de5bf617dda1ce0008d28c011f",
+    "site/src/data/history/lessons/kruty-1918/funeral2.webp": "1ee3d483cc94ce485356624f8bea2fbfa195ad4271b4685a5286f7d2d4afd372",
+    "site/src/data/history/lessons/kruty-1918/funeral2@2x.webp": "9d95b22b2c9ac205c6996dd742e3bf8972fda17b09a286c599fd9602c25fa90a",
+    "site/src/data/history/lessons/kruty-1918/funeral3.webp": "01678f6285cf612545f09b8f3a030daf90b7af1da8000671f8951454638cea85",
+    "site/src/data/history/lessons/kruty-1918/funeral3@2x.webp": "60545895c8720b28ef8798fc370c77278c79d60b6ebb52416bdd8b9329a415fb",
+    "site/src/data/history/lessons/kruty-1918/lesson.json": "ec59efa35f381f31f69cc87a59e80eebb45249b333a125c0ee72789ac1807db9",
+    "site/src/data/history/lessons/kruty-1918/park.webp": "d6f4852a2f985608beb81d4264139039ee66bc60ddc3a00c8d0bb60c106f3ae3",
+    "site/src/data/history/lessons/kruty-1918/park@2x.webp": "bf49e9cc0529b382832253b7b27847985ba319325dc0927609d7599b1e2c1c9f",
+    "site/src/data/history/lessons/kruty-1918/rada.webp": "5d6128987619b4b0da6a862bd26cdfae76acae17b03bb60f3b1a789fb27a81c2",
+    "site/src/data/history/lessons/kruty-1918/rada@2x.webp": "b29b28b18d3a7aa7a4ee7c838283e17089fdbe534fe2d2398f2f41ca0143f520",
+    "site/src/data/history/lessons/kruty-1918/sign.webp": "e43212071e6c4fe55b7502ba445839ff2d2346eb105f0192090a0a6764a36c66",
+    "site/src/data/history/lessons/kruty-1918/sign@2x.webp": "2dee3b24d039488d5865b2d894976ff4b0de8ba74102111fca1ce8d078edc5d1",
+    "site/src/data/history/lessons/kruty-1918/station.webp": "a2635f17a1edd22c1d2afc26dd67efc1fa182fd0054bbc7ef6100b03ccf61673",
+    "site/src/data/history/lessons/kruty-1918/station@2x.webp": "73bf40595192941299a522f468eaf38bcb31f466934f195e04b5b109b92305c8",
+    "site/src/data/history/lessons/kruty-1918/universal.webp": "32040045a057f3c46e51511549e7aca94d0a2386a89335e992dbb1ae1c68a9ae",
+    "site/src/data/history/lessons/kruty-1918/universal@2x.webp": "a8287565e503e0f7ef387eb9d0f7a2689b4b77a4bb70a52cf28e4bad824fb354",
+    "site/src/data/history/lessons/kruty-1918/wagons.webp": "de8d7d3dac717e8930eebd913e38de01e0e12c53e39fb0f1a06a67104e04b61a",
+    "site/src/data/history/lessons/kruty-1918/wagons@2x.webp": "370b464c108b56a222ef9a3bcbc8b6ad671bddff81eb7ab1947b03589e275763",
+    "site/src/data/language-checks/hist/kruty-1918.json": "3390b8206b78700c6a8374fda947b89bcdcd9134755d4f515454423dbf79c049",
+    "site/src/data/source-checks/hist/kruty-1918.json": "0dd46288ddcf6e4dcc3b953269f626077422d2ab52cdb977de39ec9d870d83d8"
+  },
+  "shared": {
+    "plans/workflow/history.json": "52bb69a68b030d6aac29af63f633c091c0e4aa00c51eeee19b0648a7ccb935bf",
+    "site/src/data/history/eras.json": "22ddf7eed4f2f77a55c4cde9c0cb30723b10986d48fd4132bd3794e4e7ba6903",
+    "site/src/trail-post/shell/StoryReader.astro": "4991d262d8f64eaf009ef0e65f064f9c5ba4e9a74816999434c584c08914f4bf",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": "sha256-v2-b64:qQRFyXVa8vkD3_HeCtBBxTsn0Pnlelff_ZC1_6lCSl4"
+}

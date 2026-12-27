@@ -3,9 +3,17 @@
   "page": "hist/sich-1775",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "d2cbd900bcb20f22bdbc032f67b738c097b619bde6e3e6abf3ac064f7d18f049"
+    "date": "2026-12-27",
+    "change": "Звірили розповідь із джерелами, виправили неточності й помилки в мові.",
+    "sha256": "8c158ee90e3c03fedcea76a3e35b4613fc7c02a84b353232907da4950ece815e"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "d2cbd900bcb20f22bdbc032f67b738c097b619bde6e3e6abf3ac064f7d18f049",
+      "state": "former"
+    }
+  ]
 }
