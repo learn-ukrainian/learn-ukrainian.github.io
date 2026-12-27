@@ -35,4 +35,18 @@
   has its own outline, because А́нглія is England only.
 - The two pins differ in shape, and no exercise depends on a colour.
 
+## The first readings, 27 December 2026
+
+Writer: claude-opus-5-6
+Editor: gpt-6.2-sol
+
+- **Teacher.** Seven points that could mislead a learner, all repaired. The record of the reading names each with its repair.
+- **English edit.** Twenty-five proposals. The thirteen that were needed and the twelve others are all in the text,
+  many of them in other or shorter words.
+- **Dictionaries.** No wrong form and no wrong stress. “Бува́й!” now has its capital letter.
+- **Not changed, with the reason.** The cover shows the two pins beside the badge before anybody has placed them, so they stand for no
+  country. “Click lines” and “Whole words” are fixed labels of exercises that lesson 1 uses as well.
+- **A doubt about the sources of unit 2.** They say that звідки “stands first”. The plan of the lesson says that the order is free, and
+  the page follows the plan.
+
 Questions for the owner: none

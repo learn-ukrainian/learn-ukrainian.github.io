@@ -163,7 +163,7 @@ export const exercises = { signs, pins, places, gaps, heard, desk };
 
 const listed = new Intl.ListFormat('en-GB');
 const reads = (voice: string) => listed.format(Object.values(recordings).filter((r) => r.voice === voice)
-  .map((r) => `[${r.uk}](${encodeURI(r.source)})`));
+  .map((r) => `[${r.uk.replace('!', '')}](${encodeURI(r.source)})`));
 const episodes = [
   ['episode4/', 'where you live and where you’re from'], ['episode5/', 'numbers'], ['episode22/', 'going to a party'], ['episode77/', 'the Second World War'], ['episode106/', 'weekend events'], ['episode47/', 'food festivals'],
   ['fmu18/', 'opening hours'], ['fmu43/', 'a flat'],
@@ -248,7 +248,7 @@ export const lesson: Lesson = {
           ['Nina', '{tse-misto}', 'What’s this city called?'],
           ['Olena', '{tse-lviv}', 'It’s Lviv. Andrii is from Lviv.'],
         ] },
-        { p: 'The full answer would be **Мі́сто назива́ється Львів.** The word for “city” is {misto}. {nazyvatysia} means “to be called”, and here it asks for the name of a city. For a person’s name you already know {yak-vas-zvaty}' },
+        { p: 'The full answer would be **Мі́сто назива́ється Львів.** The word for “city” is {misto}, and {nazyvatysia} means “to be called”. Here it asks for the name of a city. For a person’s name you already know {yak-vas-zvaty}' },
         { p: 'The city with two round pins is Kyiv. It’s also the capital of Ukraine, its **столи́ця**.' },
         { heading: 'Easier to say' },
         { p: 'The city is {lviv}, but Olena said **зі Льво́ва**. The name changes after “from”, and here the word for “from” is **зі**. Without the extra vowel too many consonants would come together.' },
