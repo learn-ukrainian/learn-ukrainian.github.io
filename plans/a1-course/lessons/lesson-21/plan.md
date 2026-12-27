@@ -9,7 +9,7 @@ At the next session Olena brings the album back with ages pencilled on removable
 ## Order
 
 1. Reopen the last print, retrieve the two brother captions and hear the missing age in the exchange (5 min)
-2. Compare 11–19 with ten plus a second row. Listen, choose and write all nine (1–2) (10 min)
+2. Compare 11–19 with ten plus a second row. Preview 20 beside 12 and 30 beside 13, then listen, choose and write all nine (1–2) (10 min)
 3. Hear the four tens. Build the first two-word number and write the tens by ear (3) (6 min)
 4. Complete the three strips between the tens by ear and hand, then check selected spellings (4) (10 min)
 5. Play the public age exchange. Try both sides with new cards before comparing the three year forms (5–6) (9 min)
@@ -75,13 +75,13 @@ Use the morning and evening prints to recall ранок and вечір. Revisit 
 | 1 | Quiz | Discriminate 11/12, 12/20 and 13/30, with both members heard in separate trials. Choose digits | 6 |
 | 2 | TypeWords | Dictate 15, 11, 18, 12, 17, 14, 19, 16, 13 in words | 9 |
 | 3 | TypeWords | Write the tens by ear in the order 40, 20, 50, 30 | 4 |
-| 4 | Quiz | Pick the complete written number for 21, 29, 32, 36, 44 and 48 from the printed numeral and the unit prompt | 6 |
+| 4 | Quiz | Pick the complete written number for 21, 29, 32, 36, 44 and 48 from the printed numeral and a recording of the complete number | 6 |
 | 5 | GroupSort | Group 11, 12, 14, 21, 31, 41, 22, 33 and 44 by year form using the printed numerals | 9 |
 | 6 | FillIn | Restore the year word in Мені двадцять один рік, Мені двадцять два роки and Мені двадцять п'ять років | 3 |
 | 7 | DialogueBox | Ask and answer about a friend and two portraits. Three questions and three full replies | 6 |
 | 8 | Anagram | Rebuild дванадцять, двадцять and сорок | 3 |
 
-In 2 and 3 include the apostrophe key. Before exercise 1 preview 20 and 30 beside 12 and 13. Use fresh slips after dictation. For 4 give the same unit in all three options and vary the tens. In 5 play only the number on each tile. Give the year word in feedback after sorting. For the six compounds wait for complete number recordings before enabling the task. For 7 use **Скі́льки тобі́ ро́ків? — Мені́ вісімна́дцять ро́ків. Скі́льки йому́ ро́ків? — Йому́ одина́дцять ро́ків. Скі́льки їй ро́ків? — Їй со́рок ві́сім ро́ків.** Explain every answer after the choice. Show *двадцять один* and *сорок вісім* in italics before the joined writing. No new letters. Keep all thirteen number words together with stress, meaning and sound in `words`.
+In 2 and 3 include the apostrophe key. Put away the written models before dictation. Cover the completed strips for 4. For 4 give the same unit in all three options and vary the tens. In 5 play only the number on each tile. Give the year word in feedback after sorting. Request complete two-word recordings of the six compounds in 5 from the sound team so all nine tiles have matching audio. Put away the sorted tiles before 6. For 7 use **Скі́льки тобі́ ро́ків? — Мені́ вісімна́дцять ро́ків. Скі́льки йому́ ро́ків? — Йому́ одина́дцять ро́ків. Скі́льки їй ро́ків? — Їй со́рок ві́сім ро́ків.** Explain every answer after the choice. Show *двадцять один* and *сорок вісім* in italics before the joined writing. No new letters. Keep all thirteen number words together with stress, meaning and sound in `words`.
 
 ## Pictures
 
@@ -148,7 +148,7 @@ Anna Ohoiko, © Ukrainian Lessons. Open the linked public page for credit. Each 
 
 **Missing as isolated words** — йому, років, тобі, мені, вам, роки, їй, маю, тебе, знаю.
 
-**Missing as whole recordings** — all seven turns, the 27 two-word numbers in the three rows as isolated takes, the three completed replies in 6 and the friend, Marko and mother exchanges in 7. The public 36 is embedded in a full answer. Also missing are the correction, the short possession and recognition exchanges and all practice phrases without an exact match. Use Anna alone for 1–4. Use Anna’s three models for the year forms after the first attempt. For a missing whole line only, the sound stage can supply a labelled computer voice. Leave unavailable single words flagged. Check every recording by ear before building, including final stress in Марко́.
+**Missing as whole recordings** — all seven turns, the 27 two-word numbers in the three rows as isolated takes, the three completed replies in 6 and the friend, Marko and mother exchanges in 7. The public 36 is embedded in a full answer. Also missing are the correction, the short possession and recognition exchanges and all practice phrases without an exact match. Use Anna alone for 1–3. Request full number takes for 4 (21, 29, 32, 36, 44, 48) and 5 (21, 31, 41, 22, 33, 44). Reuse 21 and 44 across the two exercises. A unit clip alone cannot distinguish the choices in 4. Use Anna’s three models for the year forms after the first attempt. For a missing whole line only, the sound stage can supply a labelled computer voice. Leave unavailable single words flagged. Check every recording by ear before building, including final stress in Марко́.
 
 ## Language checks
 

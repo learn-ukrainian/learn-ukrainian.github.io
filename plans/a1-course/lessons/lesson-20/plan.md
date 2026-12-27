@@ -4,7 +4,7 @@ Afterwards the learner can ask a friend about siblings, answer in full or briefl
 
 ## Situation
 
-Nina has put the cousins’ photo back in the album. She knows about Andrii. There is another boy beside Olena in the larger print. Before they leave the evening course, the friends compare families and work out who that boy is. Nina’s role card gives her one sister and no brother. Her sister Olha is a different person from Olena’s aunt.
+Nina has put the cousins’ photo back in the album. She knows about Andrii. There is another boy beside Olena in the larger print. Before they leave the evening course, the friends compare families and work out who that boy is. Nina’s role card gives her one sister, Lesia, and no brother.
 
 ## Order
 
@@ -12,7 +12,7 @@ Nina has put the cousins’ photo back in the album. She knows about Andrii. The
 2. Follow Nina’s finger across the larger print. Read both parts of the conversation (6 min)
 3. Answer from a hidden card, ask back and compare the short replies (2–3) (9 min)
 4. Introduce the brothers. Listen for older and younger, then write their captions by hand (4) (7 min)
-5. Look for an extra photo, retrieve the contact ending and decide how to get home (5–6) (9 min)
+5. Compare the childhood and young-adult prints with their labels. Look for an extra photo, check the contact number and decide how to get home (5–6) (9 min)
 6. Exchange sibling cards without seeing the other side. Check an unexpected answer (7) (9 min)
 7. Dictionary and extra dictation (8) (6 min)
 
@@ -30,7 +30,7 @@ Proposed `main-text` (29 Ukrainian words). The first question points to the boy 
 >
 > **Olena** — Як її́ зва́ти?
 >
-> **Nina** — О́льга. А в те́бе є сестра́?
+> **Nina** — Ле́ся. А в те́бе є сестра́?
 >
 > **Olena** — Ні, нема́є.
 
@@ -52,22 +52,22 @@ For the two portrait labels give **Андрі́й — мій ста́рший б
 
 **Scheduled returns** — так, кіт, ти, метро́, чоти́ри, п'ять, сім, де́в'ять, но́мер, воді́й (водійка), тре́ба, брат, роди́на, твій (твоя́, твоє́, твої́), наш (на́ша, на́ше, на́ші), ваш (ва́ша, ва́ше, ва́ші), ї́хній (ї́хня, ї́хнє, ї́хні), її́, до́нька (дочка́), дя́дько, ті́тка.
 
-Repeat the four picture columns from lesson 19 with its changing possessives, using the same sounds and gap list for син, донька, фото and діти. On the album page marked родина, retrieve **наш дя́дько**, **на́ша ті́тка** and **її́ до́нька**. Keep ти between the friends. A cat appears on the edge of a print for **У те́бе є кіт?** Compare a full stack with one print left for **Бага́то** and **Ма́ло**. Recall **Тре́ба запита́ти.** At the exit ask **У те́бе є маши́на? — Ні, нема́є.** Show the metro sign and a driver’s card marked **Но́мер** with the fictitious ending 4759.
+Repeat the four picture columns from lesson 19 with its changing possessives, using the same sounds and gap list for син, донька, фото and діти. On the album page marked родина, retrieve **наш дя́дько**, **на́ша ті́тка** and **її́ до́нька**. Keep ти between the friends. A cat appears on the edge of a print for **У те́бе є кіт?** Compare a full stack with one print left for **Бага́то** and **Ма́ло**. Recall **Тре́ба запита́ти.** At the exit ask **У те́бе є маши́на? — Ні, нема́є.** Show the metro sign and a driver’s card marked **Но́мер** with the fictitious ending covered until exercise 6.
 
 ## Exercises
 
 | No. | Type | Aim | Items |
 | --- | --- | --- | ---: |
 | 1 | MatchUpAloud | Match брат, донька, дядько and тітка to family roles | 4 |
-| 2 | Quiz | For brother, sister, cat and car choose Так, є or Ні, немає from the marked role card | 4 |
+| 2 | Quiz | For brother, sister, cat and photo choose Так, є or Ні, немає from the marked role card | 4 |
 | 3 | FillIn | Supply мене or тебе in a question and a full reply each for брат and сестра | 4 |
 | 4 | Quiz | Hear старший and молодший twice each from Halia Raptova, choose the intended English relationship to Olena | 4 |
 | 5 | GroupSort | Separate хлопчик and дівчинка from хлопець and дівчина using “little child” and “young adult” for these photos | 4 |
 | 6 | Quiz | Compare two stacks with the needed quantity and check the printed endings 4759 and 4795 against the four spoken digits | 4 |
 | 7 | DialogueBox | Take all three turns of one speaker, then swap. Show each line’s English on request | 6 |
-| 8 | TypeWords | Dictate машина, тільки, мало and багато from the Commons set | 4 |
+| 8 | TypeWords | Dictate хлопець, тільки, мало and багато from the Commons set | 4 |
 
-For 2 mark absence explicitly. A face outside a crop proves nothing. For 3 start every line with У and label who asks and who replies. For 6 establish the required stack size in the picture and give one match and one mismatch for the contact. Explain every answer after the choice. Show italic *старший брат* and *молодший брат* before the joined copies, then hide the models. No new letters. The `words` section includes meanings, stress and sound.
+For 2 mark absence explicitly. A face outside a crop proves nothing. For 3 start every line with У and label who asks and who replies. For 6 keep the contact key hidden until both comparisons are complete. Establish the required stack size in the picture and give one match and one mismatch for the contact. Explain every answer after the choice. Show italic *старший брат* and *молодший брат* before the joined copies, then hide the models. No new letters. The `words` section includes meanings, stress and sound.
 
 ## Pictures
 
@@ -113,12 +113,12 @@ Anna Ohoiko, © Ukrainian Lessons. Open the linked public page for credit. Each 
 
 - Halia Raptova, Nicolas Vion · Shtooka · CC BY 3.0 US — `Uk-теж.ogg`, `Uk-а.ogg`, `Uk-в.ogg`, `Uk-є.ogg`, `Uk-немає.ogg`, `Uk-у.ogg`, `Uk-звати.ogg`, `Uk-старший.ogg`, `Uk-молодший.ogg`, `Uk-тільки.ogg`, `Uk-багато.ogg`, `Uk-дівчина.ogg`, `Uk-хлопець.ogg`, `Uk-машина.ogg`, `Uk-мало.ogg`, `Uk-хлопчик.ogg`, `Uk-дівчинка.ogg`, `Uk-також.ogg`, `Uk-кіт.ogg`, `Uk-метро.ogg`, `Uk-номер.ogg`, `Uk-водій.ogg`, `Uk-треба.ogg`, `Uk-родина.ogg`, `Uk-твоя.ogg`, `Uk-твоє.ogg`, `Uk-твої.ogg`, `Uk-донька.ogg`, `Uk-запитати.ogg`.
 - Tohaomg · Lingua Libre · CC BY-SA 4.0 — `LL-Q8798_(ukr)-Tohaomg-Марко.wav`.
-- Zhenia Muzyka, Nicolas Vion · Shtooka · CC BY 3.0 US — `Uk-Ольга.ogg`, `Uk-Андрій.ogg`.
+- Zhenia Muzyka, Nicolas Vion · Shtooka · CC BY 3.0 US — `Uk-Леся.ogg`, `Uk-Андрій.ogg`.
 - Po ukraińsku (Andriana) · Lingua Libre · CC0 — `LL-Q8798_(ukr)-Po_ukraińsku_(Andriana)-фото-.wav`.
 
 **Missing as isolated words** — тебе, мене, маю, водійка, наша, наше, наші, ваша, ваше, ваші, їхня, їхнє, їхні.
 
-**Missing as continuous speech** — the six turns above, all four completed questions and replies in 3, the short replies, the name and possession examples including У те́бе є брат? and У ме́не є брат, both brother captions, the cat and car exchanges and the remaining practice phrases without an exact match. For 6 give the four digits separately, all from Anna. Keep the choices in 2 in print. Use the full lines for 3 and 7. Check the name Марко́ for final stress. Use Halia alone in 4, 5 and 8. Check the age sense of ста́рший by ear before using the pair. If it has final stress, hold 4 for a different matched pair.
+**Missing as continuous speech** — the six turns above, all four completed questions and replies in 3, the short replies, the name and possession examples including У те́бе є брат? and У ме́не є брат, both brother captions, the cat, photo and car exchanges and the remaining practice phrases without an exact match. For 6 give the four digits separately, all from Anna. Keep the choices in 2 in print. Use the full lines for 3 and 7. Check Ле́ся for first-syllable stress and Марко́ for final stress. Check the stressed и in маши́на by ear at the sound step. Use Halia alone in 4, 5 and 8. Check the age sense of ста́рший by ear before using the pair. If it has final stress, hold 4 for a different matched pair.
 
 ## Language checks
 

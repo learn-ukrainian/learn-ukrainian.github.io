@@ -8,10 +8,10 @@ After the introductions at the desk in lesson 17, Nina Kovalenko sits down with 
 
 ## Order
 
-1. Recognise the friends, turn over the print and hear the family words (1) (5 min)
+1. Recognise the friends, turn over the print and hear the six family words with their pictures and English meanings before matching them (1) (5 min)
 2. Read the exchange and take Olena’s reply with one face uncovered (6 min)
-3. Try the words on the back in the writer’s voice. Compare the four captions (2–3) (9 min)
-4. Meet the other people in the photo through four short captions. Listen for family terms (4) (7 min)
+3. Try the words on the back in the writer’s voice. Compare the four captions (2) (9 min)
+4. Meet the other people in the photo through four short captions. Then sort the nouns and write family words by ear (3–4) (7 min)
 5. Read the italic captions and write two of them in joined handwriting (5) (6 min)
 6. Introduce the family from either side of the print. Check who is speaking (6) (9 min)
 7. Lesson dictionary and extra spelling practice (7) (6 min)
@@ -54,7 +54,7 @@ Four caption strips give four viewpoints. Olena points further along the row for
 
 **Scheduled returns** — ма́ма, а, мій (моя́, моє́, мої́), теж, знайо́мий (знайо́ма), тро́хи, чи, воно́, або́, ви́бачити, розумі́ти, мо́жна, запита́ти, сказа́ти, тре́ба, зна́ти.
 
-Recognise знайо́мий and знайо́ма on the two acquaintance cards from lesson 10. On the two sides of the print use **Де фо́то? — Воно́ тут.** and **Чи це ма́ма? — Так.** The contact sheet offers **Ма́ма або́ та́то** as a choice of one portrait. Bring back **Тро́хи** and **Я теж** in the language exchange from lesson 12. For an unreadable signature retrieve **Ви́бачте, я не розумі́ю. Мо́жна запита́ти?** and **Я не зна́ю.** Match “need to ask” and “need to say” to **тре́ба запита́ти** and **тре́ба сказа́ти**.
+Recognise знайо́мий and знайо́ма on the two acquaintance cards from lesson 10. On the two sides of the print use **Де фо́то? — Воно́ тут.** and **Чи це ма́ма? — Так.** The contact sheet offers **Ма́ма або́ та́то** as a choice of one portrait. Bring back **Тро́хи** and **Я теж** in the language exchange from lesson 12. On the classroom help card from lesson 16, Nina asks Mariia **Ви́бачте, я не розумі́ю. Мо́жна запита́ти?** When she cannot read the signature, she tells her friend Olena **Я не розумі́ю. Я не зна́ю.** Match “need to ask” and “need to say” to **тре́ба запита́ти** and **тре́ба сказа́ти**.
 
 ## Exercises
 
@@ -68,7 +68,7 @@ Recognise знайо́мий and знайо́ма on the two acquaintance cards 
 | 6 | Quiz | Choose between brother and sister from each sibling’s viewpoint, then between child and children for two marked groups | 4 |
 | 7 | Anagram | Rebuild сестра, батько and бабуся | 3 |
 
-Give a reason after each attempt. In 6 show both the speaker and the target. For handwriting, compare *мій брат* and *мої батьки* with the joined models from lesson 8, then write each once from memory. No new letters. The `words` section gives stress, meaning, playback and a separate recognition row.
+Give a reason after each attempt. Put the sorted words away before dictation and use a fresh copy without answers for 5. In 6 show both the speaker and the target. For handwriting, compare *мій брат* and *мої батьки* with the joined models from lesson 8, then write each once from memory. No new letters. The `words` section gives stress, meaning, playback and a separate recognition row.
 
 ## Pictures
 
@@ -113,7 +113,7 @@ Anna Ohoiko, © Ukrainian Lessons. Open the linked public page for credit. Each 
 
 **Missing as isolated words** — знайома, розумію, знаю.
 
-**Missing as whole lines** — all seven turns above. Also request the four completed lines in exercise 5, the four viewpoint strips and the recall phrases without a full match. Play the signature separately after the reveal. A word button cannot play a whole turn. Check every clip by ear before use, especially the vowels in the Commons files. Use Anna alone for 4. In 2 and 6 the choices are printed.
+**Missing as whole lines** — all seven turns above. Also request the four completed lines in exercise 5, the four viewpoint strips, Nina’s two separate lines to Mariia and Olena and the other recall phrases without a full match. Play the signature separately after the reveal. A word button cannot play a whole turn. Check every clip by ear before use, especially the vowels in the Commons files. Use Anna alone for 4. In 2 and 6 the choices are printed.
 
 ## Language checks
 

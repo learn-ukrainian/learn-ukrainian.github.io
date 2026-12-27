@@ -8,7 +8,7 @@ Nina has the smaller print from lesson 18. She recognises Andrii but cannot plac
 
 ## Order
 
-1. Reopen the two prints, recall the captions and hear the new relatives (1) (6 min)
+1. Reopen the two prints, recall the captions and meet the six new relationships through labelled portraits before matching them (1) (6 min)
 2. Read the exchange. Take Olena’s last two turns with the captions covered (6 min)
 3. Point from one parent to a child, then from both. Compare what changes (2–3) (9 min)
 4. Use the same four nouns with a friend, a group and the speaker’s own family (4) (8 min)
@@ -20,7 +20,7 @@ Estimated total **53 minutes**. All directions, headings and explanations in Eng
 
 ## Conversation
 
-Proposed `main-text` (23 Ukrainian words). Nina points first to Andrii, then to the child.
+Proposed `main-text` (25 Ukrainian words). Nina points first to Andrii, then to the child. For the last question she holds up the print. Olena points to Iryna, who owns this copy.
 
 > **Nina** — Це твій брат Андрі́й?
 >
@@ -28,15 +28,15 @@ Proposed `main-text` (23 Ukrainian words). Nina points first to Andrii, then to 
 >
 > **Nina** — А хто це?
 >
-> **Olena** — Це її́ до́нька Софі́я.
+> **Olena** — Це ї́хня до́нька Софі́я.
 >
-> **Nina** — Ї́хня до́нька?
+> **Nina** — А це твоє́ фо́то?
 >
-> **Olena** — Так, це ї́хня до́нька.
+> **Olena** — Ні, це її́ фо́то.
 
 ## From the scene to the pattern
 
-Let the learner try **його́ до́нька** with a finger on Andrii, **її́ до́нька** with a finger on Iryna and **ї́хня до́нька** with the couple together. Move to Petro and Olha. With both parents still in view, follow a line from Petro to the boy and from Olha to the girl. **Це його́ син, а це її́ до́нька.** Both children belong to the same couple. Now let the learner point to both adults for **Це ї́хні ді́ти.**
+Point to both parents for **ї́хня до́нька** and to Iryna alone for **її́ фо́то**. Move to Petro and Olha. With both parents still in view, follow a line from Petro to the boy and from Olha to the girl. **Це його́ син, а це її́ до́нька.** Both children belong to the same couple. Now let the learner point to both adults for **Це ї́хні ді́ти.**
 
 The first clue is whose family we mean. The second is the noun that follows. Read across one row at a time with the same four pictures.
 
@@ -76,7 +76,7 @@ Retrieve the lesson 18 family words from the album first. Place **Де фо́т�
 | 7 | TypeWords | Write наш, ваш, твій and їхній from Anna’s dictation | 4 |
 | 8 | MatchUpAloud | Match four staff labels to English descriptions of a teacher, student, engineer and journalist | 4 |
 
-For 4 make the established form of address explicit. For 8 use вчитель, студент, інженер and журналіст. Give feedback on each choice. Compare *наш дядько* and *наша тітка* with lesson 8’s joined model, then cover and write both. No new letters. The `words` section keeps the recognition words apart, each with a meaning, stress and sound.
+Cover the model row before 3 and clear the sorted labels before dictation. For 4 make the established form of address explicit. For 8 use вчитель, студент, інженер and журналіст. Give feedback on each choice. Compare *наш дядько* and *наша тітка* with lesson 8’s joined model, then cover and write both. No new letters. The `words` section keeps the recognition words apart, each with a meaning, stress and sound.
 
 ## Pictures
 
@@ -91,6 +91,7 @@ Anna Ohoiko, © Ukrainian Lessons. Open the linked public page for credit. Each 
 | Recording | Page | File |
 | --- | --- | --- |
 | так | [ph-essential](https://www.ukrainianlessons.com/ph-essential/) | `2022/04/5_tak.mp3` |
+| ні | [ph-essential](https://www.ukrainianlessons.com/ph-essential/) | `2022/04/6_ni.mp3` |
 | хто | [ph-essential](https://www.ukrainianlessons.com/ph-essential/) | `2022/04/24_khto.mp3` |
 | де | [ph-essential](https://www.ukrainianlessons.com/ph-essential/) | `2022/04/32_de.mp3` |
 | ти | [ph-essential](https://www.ukrainianlessons.com/ph-essential/) | `2022/04/49_ty.mp3` |
