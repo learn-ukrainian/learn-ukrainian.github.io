@@ -32,8 +32,8 @@ function hand(text: string): { body: string; width: number } {
   let x = 0;
   const parts = text.split(' — ').map((part, index) => {
     const { strokes, width } = layoutHandwriting(part);
-    const dash = index ? line(`M${x - 4} 45h20`, 'none', '#12305c', 2.8) : '';
-    if (index) x += 6;
+    const dash = index ? line(`M${x + 12} 45h22`, 'none', '#12305c', 2.8) : '';
+    if (index) x += 52;
     const body = dash + at(x, 0, `<g transform="${HANDWRITING_SLANT}" fill="none" stroke="#12305c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">`
       + strokes.map(({ d, x: left }) => `<path transform="translate(${left} 0)" d="${d}"/>`).join('') + '</g>');
     x += width;
@@ -83,7 +83,7 @@ export const cover: DrawnScene = {
   alt: 'Two women sit at a table under a wall map, writing on blank strips of paper. Pins of two different shapes and three photos stand on the map.',
   svg: box(0, 0, 600, 400, art('wall')) + at(55, 24, wallMap)
     + line('M150 72 Q270 8 392 82', 'none', red, 2.5) + pin(150, 62, red) + homePin(392, 78)
-    + small(portrait(nina, '#f3d9a0'), 62, 112, -5) + small(kyiv, 414, 116, 4) + small(portrait(olena, '#cfe3d2'), 296, 116, -2)
+    + small(portrait(nina, '#f3d9a0'), 62, 108, -5) + small(kyiv, 462, 92, 4) + small(portrait(olena, '#cfe3d2'), 278, 98, -2)
     + at(176, 236, nina, 1.36) + at(424, 236, olena, 1.36)
     + box(0, 318, 600, 82, art('bark')) + box(0, 312, 600, 12, art('gold'))
     + strip(92, 350, 128, -5) + strip(108, 377, 104, -3) + strip(356, 346, 128, 4) + strip(372, 373, 104, 3)
@@ -95,13 +95,17 @@ const note = (body: string, color: string) => box(0, 0, 250, 118, paper, 3, ink)
 const latin = (x: number, y: number, size: number, text: string) =>
   `<text x="${x}" y="${y}" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="${size}" fill="#12305c">${text}</text>`;
 const blank = (x: number, y: number) => box(x, y, 210, 26, paper, 2, ink) + box(x, y + 36, 210, 26, paper, 2, ink);
-const hello = hand('Привіт!'.slice(0, 6));
+/** Olena’s greeting, drawn `width` wide. */
+const hello = (width: number) => {
+  const { body, width: own } = hand('Привіт');
+  return `<g transform="scale(${width / own})">${body}</g>` + at(width - 5, 0, line(`M3 ${22 * width / own}L0 ${46 * width / own}M-1.500 ${56 * width / own}v.1`, 'none', '#12305c', 2.6));
+};
 export const notes: DrawnScene = {
   width: 600, height: 250,
   alt: 'Two handwritten notes on the wall, each beside a small portrait. Nina’s says “Hello!” in English. Olena’s says “Hi!” in Ukrainian. Under each note are two blank strips.',
   svg: box(0, 0, 600, 250, art('wall'))
     + at(34, 24, note(latin(112, 74, 40, 'Hello!') + at(58, 62, nina, 0.62), red), 1, -2)
-    + at(318, 22, note(at(98, 34, hello.body, 0.86) + line('M233 51V75M233 85v.1', 'none', '#12305c', 2.8) + at(54, 62, olena, 0.62), blue), 1, 2)
+    + at(318, 22, note(at(100, 34, hello(124)) + at(54, 62, olena, 0.62), blue), 1, 2)
     + blank(54, 170) + blank(338, 170),
 };
 
@@ -128,10 +132,10 @@ const book = line('M69 146 Q52 138 34 144 V178 Q52 172 69 180 Q86 172 104 178 V1
   + `<text x="51" y="167" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="${ink}">Ї</text><text x="87" y="167" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="${ink}">Є</text>`;
 export const cards: DrawnScene = {
   width: 604, height: 218,
-  alt: 'Four numbered cards. Card 1 shows Nina with her English note. Card 2 shows Olena with her Ukrainian note. Card 3 shows Olena waving. Card 4 shows Nina with an open book of Ukrainian letters.',
+  alt: 'Four numbered cards. Card 1 shows Nina with her English note. Card 2 shows Olena with her Ukrainian note. Card 3 shows Olena with a blank strip of paper. Card 4 shows Nina with an open book of Ukrainian letters.',
   svg: box(0, 0, 604, 218, art('wall'))
     + card(12, 1, nina, latin(28, 172, 28, 'Hello!'))
-    + card(159, 2, olena, at(14, 132, hello.body, 0.6) + line('M110 146V162M110 169v.1', 'none', '#12305c', 2.2))
-    + card(306, 3, olena, at(69, 160, line('M-7 20V2M-7 2Q-16 -4 -14 -12M-3 1V-17M4 1V-18M10 3V-13M10 8Q18 2 20 -4', 'none', skin, 7)))
+    + card(159, 2, olena, at(18, 138, hello(96)))
+    + card(306, 3, olena, strip(24, 151, 90))
     + card(453, 4, nina, book),
 };

@@ -106,5 +106,5 @@ test('no computer voice says a single word or a line with a stressed и', () => 
 test('Andrii’s lines stay in print: no woman’s voice speaks for him', () => {
   const his = ['Я украї́нець.', 'Моя́ рі́дна мо́ва — украї́нська.'];
   const rows = lesson.parts.find(({ id }) => id === 'caption')!.blocks.flatMap((block) => ('table' in block ? block.table : []));
-  for (const text of his) expect(rows.map(([first]) => first)).toContain(`**${text}**`);
+  for (const text of his) expect(rows.map((row) => row[1])).toContain(`**${text}**`);
 });
