@@ -1,9 +1,9 @@
-file	text	speaker	original
-entry	Це вхід.	female-mezzo-senior-warm	https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0
-entry-ask	Тут вхід?	female-mezzo-senior-warm	https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0
-photo	Що це? Це фо́то.	female-mezzo-senior-warm	https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0
-no recording	ви́хід		Stressed и is too close to і in the available takes.
-no recording	відчи́нено		Stressed и is too close to і in the available takes.
-no recording	зачи́нено		Stressed и is too close to і in the available takes.
-no recording	пали́ти		Stressed и is too close to і in the available takes.
-no recording	кури́ти		Stressed и is too close to і in the available takes.
+file	text	speaker	original	same	another word
+entry	Це вхід.	female-mezzo-senior-warm	https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0	—	—
+entry-ask	Тут вхід?	female-mezzo-senior-warm	https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0	—	—
+photo	Що це? Це фо́то.	female-mezzo-senior-warm	https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0	—	—
+	ви́хід	no recording	Stressed и is too close to і in the available takes.	—	—
+	відчи́нено	no recording	Stressed и is too close to і in the available takes.	—	—
+	зачи́нено	no recording	Stressed и is too close to і in the available takes.	—	—
+	пали́ти	no recording	Stressed и is too close to і in the available takes.	—	—
+	кури́ти	no recording	Stressed и is too close to і in the available takes.	—	—
