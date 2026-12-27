@@ -315,6 +315,8 @@ KAVA_URL = "/audio/a1/lesson-01/kava.mp3"
 TALK = f"""<astro-island opts='{{"name":"DialogueBox"}}'
   props='{{"exchanges":[1,[[0,{{"text":[0,"Так"],"audioUrl":[0,"{KAVA_URL}"]}}]]]}}'></astro-island>"""
 QUOTED = f"""<astro-island opts='{{"name":"Quiz"}}' props='{{"sound":[0,{{"text":[0,"Так"],"url":[0,"{KAVA_URL}"]}}]}}'></astro-island>"""
+TYPED = QUOTED.replace("Quiz", "TypeWords")
+ORDERED = f"""<astro-island opts='{{"name":"Order"}}' props='{{"sounds":[0,{{"Так":[0,"{KAVA_URL}"]}}]}}'></astro-island>"""
 IN_TABLE = f"<table><tr><td>Host</td><td>{KAVA.format('Так')}</td><td>Yes</td></tr></table>"
 
 
@@ -324,9 +326,14 @@ IN_TABLE = f"<table><tr><td>Host</td><td>{KAVA.format('Так')}</td><td>Yes</td
         (TALK, ""),
         (IN_TABLE, ""),
         (IN_TABLE + QUOTED, ""),
-        (QUOTED, "is a single word"),  # it quotes nobody
+        (IN_TABLE + TYPED, ""),
+        (IN_TABLE + ORDERED, ""),
+        (IN_TABLE + QUOTED.replace("Quiz", "StressWords"), "is a single word"),  # an exercise about a word
+        *((quote, "is a single word") for quote in (QUOTED, TYPED, ORDERED)),  # they quote nobody
         (TALK + KAVA.format("Так"), "is a single word"),  # a word card beside the conversation
-        (IN_TABLE.replace("</button>", "</button> <b>ка́ва</b>"), "is a single word"),  # one word of a longer turn
+        (IN_TABLE + IN_TABLE.replace("</button>", "</button> <b>ка́ва</b>"), "is a single word"),  # a part of another turn
+        (IN_TABLE.replace("Host", ""), "is a single word"),  # nobody speaks
+        (IN_TABLE.replace("Yes", ""), "is a single word"),
         (IN_TABLE.replace("<table>", "<table><tr><th>Word</th></tr>"), "is a single word"),  # a table of words
     ],
 )

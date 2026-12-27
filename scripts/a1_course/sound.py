@@ -48,8 +48,9 @@ COMPUTER_SOURCES = (COMPUTER, GEMINI)
 NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
 MOST_SILENT = 5  # such words in one lesson
 ONE_WORD_LINE = re.compile(rf"[\u0400-\u04ff{ACUTE}][»”\"’']*[.!?]")  # “Добра́ніч!” is a whole line, “ка́ва” is a word
-# What plays a line of a conversation, or the answer to a question about it.
-ANSWERS = {"DialogueBox", "Quiz", "FillIn", "TrueFalseQuestion", "UnjumbleQuestion"}
+# What plays a line of a conversation, or an answer that may be one. Exercises about letters and single words, and tiles
+# that play when they are tapped, are not among them: people read their words.
+ANSWERS = {"DialogueBox", "Quiz", "FillIn", "TrueFalseQuestion", "UnjumbleQuestion", "TypeWords", "Order"}
 # “в” in “в Києві”, “в «Школі»” and “в (новій) школі”, not in “в, у”, “а б в” or the label “в — літера”. A space
 # may follow the opening mark, because the page is read with one before each play button.
 BEFORE_A_WORD = re.compile(
@@ -93,30 +94,35 @@ def _labels(page: Page) -> Iterator[tuple[str, str]]:
 def _turns(page: Page) -> Iterator[tuple[str, Tag | None]]:
     """What each person says in a conversation: a line of a DialogueBox, or the second cell of a table row of speaker,
     Ukrainian and English. A table with a head compares words, and its rows are no turns."""
+
+    def english(cell: Tag) -> bool:
+        return bool(re.search("[A-Za-z]", cell.get_text())) and not CYRILLIC.search(cell.get_text())
+
     for part in page.components:
         if part.name == "DialogueBox":
             yield from ((line.get("text") or "", None) for line in part.props.get("exchanges") or [])
     rows = [table.find_all("tr") for table in page.soup.select("main table") if not table.find("th")]
     for cells in (row.find_all("td") for table in rows for row in table):
-        if len(cells) == 3 and not CYRILLIC.search(cells[0].get_text()) and CYRILLIC.search(cells[1].get_text()):
+        if len(cells) == 3 and english(cells[0]) and CYRILLIC.search(cells[1].get_text()) and cells[2].get_text().strip():
             yield cells[1].get_text(), cells[1]
 
 
 def _lone_words(page: Page) -> set[str]:
     """Recordings that play a single word somewhere on the page. A sentence of one word is none, and neither is a whole
     turn of a conversation, in its own place or as an answer that quotes it. A word card beside it still is one."""
-    turns = [*_turns(page)]
-    said, cells = {vowels.letters(text) for text, _ in turns}, {id(cell) for _, cell in turns if cell}
+    turns = [(vowels.letters(text), cell) for text, cell in _turns(page)]
+    said, by_cell = {text for text, _ in turns}, {id(cell): {text} for text, cell in turns if cell}
+    # Each use with the turns that it may repeat: a button in a table only the turn of its own cell.
     uses = [
-        (str(button["data-say"]), _label(button), id(button.find_parent("td")) in cells)
+        (str(button["data-say"]), _label(button), by_cell.get(id(button.find_parent("td")), set()))
         for button in page.soup.select("main button[data-say]")
     ]
-    uses += [(*use, part.name in ANSWERS) for part in page.components for use in _played(part.props)]
+    uses += [(*use, said if part.name in ANSWERS else set()) for part in page.components for use in _played(part.props)]
     return {
         address
-        for address, text, may_quote in uses
+        for address, text, may_repeat in uses
         if _said(text) and not _sentence(text) and not ONE_WORD_LINE.search(text)
-        and not (may_quote and vowels.letters(text) in said)
+        and vowels.letters(text) not in may_repeat
     }  # fmt: skip
 
 
