@@ -38,7 +38,7 @@ Required paths abort the run when they are missing. Optional paths log
 
 | Class | Paths |
 | --- | --- |
-| Required | `.claude/*-epic` (also when the glob matches nothing), `.agent`, `batch_state/fleet-comms`, `batch_state/review-receipts`, `data/sources.db` |
+| Required | `.claude/*-epic` (also when the glob matches nothing), `.agent`, `batch_state/review-receipts`, `data/sources.db` |
 | Optional | every other KEEP row |
 
 A non-ignored untracked file inside an allowlisted tree that the selection
@@ -87,7 +87,7 @@ records the scope.
 | `data/ubertext-freq` | no | UberText frequencies are costly to rebuild. |
 | `data/processed` | no | Processed inputs are costly to rebuild. |
 | `data/datasets` | no | Datasets are costly to rebuild. |
-| `batch_state/fleet-comms` | yes | Fleet Comms is the durable message and job store. |
+| `batch_state/fleet-comms` | no | Legacy lesson checkout copy. Fleet Comms state is in the machinery state directory, which the scheduled off-site backup covers. |
 | `batch_state/review-receipts` | yes | Review receipts are the record of independent review. |
 | `batch_state/branch-archive` | no | Branch archive is the local copy of superseded branch state. |
 | `batch_state/tasks` | no | Task records and archive only; lock files and snapshot directories are excluded. |

@@ -21,6 +21,7 @@ export interface Story {
   /** One sentence from the announcement of the story. */
   line: string;
   picture?: string;
+  pictureWidth?: number;
 }
 
 export function placesByFrequency(names: string[]): string[] {
@@ -61,6 +62,7 @@ export function loadStories(): Story[] {
     ],
     line: entry.whats_new.uk,
     picture: entry.opening.file,
+    pictureWidth: entry.opening.width,
   }));
   const events = loadLessons().map((lesson) => ({
     kind: 'event' as const,
@@ -88,6 +90,7 @@ export function loadStories(): Story[] {
     // lesson.ts refuses a published lesson without its announcement.
     line: lesson.whats_new!.uk,
     picture: lesson.cover?.file,
+    pictureWidth: lesson.cover?.width,
   }));
   return [...lives, ...events];
 }

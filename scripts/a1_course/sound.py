@@ -68,9 +68,12 @@ def _said(text: str) -> str:
 
 
 def _played(value: Any) -> Iterator[tuple[str, str]]:
-    """Each recording in the data of a component: its address and the text it is given for."""
+    """Each recording in the data of a component: its address and the text it is given for. ``whole`` of a MatchUpAloud
+    names only the right side of a pair, not what the recording says, so its recordings have no text here."""
     for key, item in value.items() if isinstance(value, dict) else enumerate(value):
-        if isinstance(item, str) and SOUND_FILE.search(item):
+        if key == "whole" and isinstance(item, dict):
+            yield from ((address, "") for address in item.values())
+        elif isinstance(item, str) and SOUND_FILE.search(item):
             said = value.get("text") or value.get("key_word") if isinstance(value, dict) else None
             yield item, said or str(key)  # a list of sounds is written as {text: address}
         elif isinstance(item, dict | list):
@@ -152,7 +155,8 @@ def compared(page: Page, word: dict[str, str]) -> list[tuple[str, str]]:
 
 
 def measure(path: Path) -> dict[str, float]:
-    """Length, initial silence, speech loudness, level at the edges and duration of the final fade."""
+    """Length, initial silence, speech loudness, level at the edges, duration of the final fade and of the quiet room
+    after it."""
     import numpy
     from av import FFmpegError
     from faster_whisper import decode_audio
@@ -162,7 +166,7 @@ def measure(path: Path) -> dict[str, float]:
     except FFmpegError:  # not a sound file
         samples = numpy.zeros(0)
     if len(samples) < RATE / 100:
-        return {"seconds": 0.0, "wait": 0.0, "loudness": -180.0, "edge": -180.0, "fall_ms": 0}
+        return {"seconds": 0.0, "wait": 0.0, "loudness": -180.0, "edge": -180.0, "fall_ms": 0, "rest_ms": 0}
     frames = samples[: len(samples) // 160 * 160].reshape(-1, 160)  # 10 ms each
     level = 20 * numpy.log10(numpy.sqrt((frames**2).mean(axis=1)) + 1e-9)
     peak = level.max()
@@ -170,12 +174,16 @@ def measure(path: Path) -> dict[str, float]:
     # Padding after a cut can make the last frame quiet. Time the fall itself, up to silence or EOF.
     last = numpy.flatnonzero(level > peak - 20)[-1]
     quiet = numpy.flatnonzero(level[last:] < peak - 45)
+    fall = int(quiet[0] if len(quiet) else len(level) - last)
     return {
         "seconds": round(len(samples) / RATE, 2),
         "wait": round(float(speech[0]) / 100, 2),
         "loudness": round(float(10 * numpy.log10((10 ** (level[speech] / 10)).mean())), 1),
         "edge": round(float(max(level[0], level[-1]) - peak), 1),
-        "fall_ms": 10 * int(quiet[0] if len(quiet) else len(level) - last),
+        "fall_ms": 10 * fall,
+        # After the very last sound, also a weak one after a pause. Silence that somebody added is digital zero, and a
+        # room never is.
+        "rest_ms": 10 * int((level[numpy.flatnonzero(level >= peak - 45)[-1] + 1 :] > peak - 120).sum()),
     }
 
 
@@ -297,7 +305,10 @@ def sound_verdicts(
     }
     middle = vowels.centres(said.values())
     results: list[tuple[tuple[str, ...], tuple[list[str], list[str]]]]
-    results = [((a,), vowels.judge(word, fact, middle.get(voice))) for a, (voice, word, fact) in said.items()]
+    computer = {a for a in said if about.get(Path(a).stem, {}).get("source") in COMPUTER_SOURCES}
+    results = [
+        ((a,), vowels.judge(word, fact, middle.get(voice), a in computer)) for a, (voice, word, fact) in said.items()
+    ]
     pairs = compared(page, {address: word for address, (_, word, _) in said.items()})
     results += [((a, b), vowels.judge_pair(said[a], said[b])) for a, b in pairs]
     results += [((a,), ([], ["nothing says which words it has"])) for a in facts if a not in said]
@@ -470,7 +481,9 @@ def sound_faults(
             other = same.setdefault(fact["sha256"], address)
             if _said(on_page[other]) != _said(on_page[address]):
                 found.append((address, f"is the same recording as {other}, but stands for another word"))
-        if source in COMPUTER_SOURCES and (address in lone or not _said(on_page[address])):
+        hidden = "" if _said(on_page[address]) else recording.get("uk", "")  # the page does not show what it says
+        whole = _said(on_page[address]) or _sentence(hidden) or ONE_WORD_LINE.search(hidden)
+        if source in COMPUTER_SOURCES and (address in lone or not whole):
             found.append((address, "is a single word in a computer-made voice; take a recording by a person"))
         if not source.startswith((ANNA, COMMONS, PODOROZHI)) and source not in COMPUTER_SOURCES:
             found.append((address, f"has no source we may use: “{source}”"))
