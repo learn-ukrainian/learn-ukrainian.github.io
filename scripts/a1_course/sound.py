@@ -29,6 +29,15 @@ TWO = " | "
 ANNA = "https://www.ukrainianlessons.com/"  # Anna Ohoiko's recordings, credited by her name
 LICENCE = re.compile(r"creativecommons\.org/(?:licenses/[a-z-]+/\d|publicdomain/(?:zero|mark)/\d)")
 COMMONS = "https://commons.wikimedia.org/wiki/File:"  # credited by a link to the file beside a link to its licence
+# Dialogues of the free course PodorozhiUA, credited like a file on Commons. Their licence (CC BY-NC-ND) allows only the
+# whole, unchanged file, so nobody may make one louder or cut the silence before it.
+PODOROZHI = "https://podorozhiua.com/"
+# SHA-256 of their files as the publisher gives them. Nobody can hear from a copy that a line is missing.
+PODOROZHI_WHOLE = {
+    "dc9be1fce9da66ea6dd3624173109dee5388c33dc1b01dee28d6c9fbebc2b575",  # wp-content/uploads/2018/08/1.3-4-audio.mp3
+}
+# Our own computer voice, for whole lines that no person has recorded freely. The page must say that a computer speaks.
+COMPUTER = "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0"
 
 
 def _letters(text: str) -> str:
@@ -115,14 +124,15 @@ def measure(path: Path) -> dict[str, float]:
     }
 
 
-def recording_faults(fact: dict[str, Any], middle: float) -> list[str]:
-    """Hard failures for a lesson or a list of replacement recordings."""
+def recording_faults(fact: dict[str, Any], middle: float, unchanged: bool = False) -> list[str]:
+    """Hard failures for a lesson or a list of replacement recordings. A file that nobody may change (``unchanged``)
+    keeps its loudness and its first pause."""
     faults = []
     if fact["loudness"] < -60 or fact["seconds"] < 0.15:
         faults.append("is silent or empty")
-    elif abs(fact["loudness"] - middle) > LOUDER:
+    elif abs(fact["loudness"] - middle) > LOUDER and not unchanged:
         faults.append(f"is {fact['loudness'] - middle:+.0f} dB beside the other recordings")
-    if fact["wait"] > LONGEST_WAIT:
+    if fact["wait"] > LONGEST_WAIT and not unchanged:
         faults.append(f"starts with {fact['wait']} seconds of silence")
     if fact["edge"] > CUT:
         faults.append("is cut: it begins or ends in the middle of the sound")
@@ -256,7 +266,12 @@ def _credited(page: Page, source: str) -> bool:
         for link in page.soup.select("main a[href]")
         if unquote(str(link["href"])) == unquote(source)
     ]
-    return any(credit and credit.find("a", href=LICENCE) for credit in credits)
+    return any(
+        credit
+        and credit.find("a", href=LICENCE)
+        and (source != COMPUTER or "computer-made voice" in " ".join(credit.get_text().split()))
+        for credit in credits
+    )
 
 
 def sound_faults(
@@ -282,6 +297,8 @@ def sound_faults(
     middle = statistics.median([fact["loudness"] for fact in facts.values()] or [0])
     for address in on_page:
         path, fact = dist / address[1:], facts.get(address)
+        source = source_of.get(Path(address).stem, "")
+        unchanged = source.startswith(PODOROZHI)
         if TWO in on_page[address]:
             found.append((address, f"one recording for different words: “{on_page[address]}”"))
         if not path.is_file():
@@ -289,12 +306,15 @@ def sound_faults(
         elif not fact or fact["sha256"] != _sha256(path) or fact["text"] != on_page[address]:
             found.append((address, "nobody has checked this recording; run the check with --receipts"))
         else:
-            found.extend((address, reason) for reason in recording_faults(fact, middle))
+            if unchanged and fact["sha256"] not in PODOROZHI_WHOLE:
+                found.append((address, "is not the publisher's whole, unchanged file"))
+            found.extend((address, reason) for reason in recording_faults(fact, middle, unchanged))
             other = same.setdefault(fact["sha256"], address)
             if _said(on_page[other]) != _said(on_page[address]):
                 found.append((address, f"is the same recording as {other}, but stands for another word"))
-        source = source_of.get(Path(address).stem, "")
-        if not source.startswith((ANNA, COMMONS)):
+        if source == COMPUTER and len(_said(on_page[address]).split()) < 2:
+            found.append((address, "is a single word in a computer-made voice; take a recording by a person"))
+        if not source.startswith((ANNA, COMMONS, PODOROZHI)) and source != COMPUTER:
             found.append((address, f"has no source we may use: “{source}”"))
         elif not _credited(page, source):
             found.append((address, "its source or licence is not named on the page"))
