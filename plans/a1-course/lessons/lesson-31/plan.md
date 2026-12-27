@@ -85,7 +85,7 @@ No soft sign stands in the middle of these words: *п’ять*, but *п’ят�
 
 *Гривень* is by far the most common on price tags. Its name comes in the next lesson. With a number such as 21 or 62 the last word decides. That’s a note for curious learners, and no exercise asks for it.
 
-**Два or дві.** *Гривня* is a “she” word, so it’s **дві гри́вні**. The others take *два*: **два бана́ни**, **два я́блука**. *Три* and *чотири* never change.
+**Два or дві.** *Гривня* is a “she” word, so it’s **дві гри́вні**, like **дві гру́ші**. Words for “he” and “it” take *два*: **два бана́ни**, **два я́блука**. *Три* and *чотири* never change.
 
 ## Words
 
