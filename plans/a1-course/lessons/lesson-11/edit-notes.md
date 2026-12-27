@@ -46,7 +46,14 @@ Editor: gpt-6.2-sol
 - **Dictionaries.** No wrong form and no wrong stress. “Бува́й!” now has its capital letter.
 - **Not changed, with the reason.** The cover shows the two pins beside the badge before anybody has placed them, so they stand for no
   country. “Click lines” and “Whole words” are fixed labels of exercises that lesson 1 uses as well.
-- **A doubt about the sources of unit 2.** They say that звідки “stands first”. The plan of the lesson says that the order is free, and
-  the page follows the plan.
+- **Three remarks of the teacher on the plan, settled by the coordinator on 27 December 2026.** In each the teacher finds the page
+  right, and none asks for a change of it.
+  1. In the plan, step 3 comes before the countries, and the numbers of the exercises do not match its table. The page brings the
+     countries first.
+  2. In the plan, Olena puts the city under Canada before she asks. The page gives her question a better reason.
+  3. The sources of unit 2 say that звідки “stands first”. The plan says that the order is free, and the page follows the plan. The
+     source note is on the list for the next edition of the plans.
+- **Three last remarks of taste, left as they are.** “Them” in “has them in its window” means the pins. “That form is ‘from America’”
+  stands beside the sentence with з. “Here it asks for the name of a city” speaks of the question on the map.
 
 Questions for the owner: none
