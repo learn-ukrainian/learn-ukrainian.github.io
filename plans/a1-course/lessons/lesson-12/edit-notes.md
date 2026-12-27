@@ -57,6 +57,16 @@ It read the fingerprint `sha256-v2-b64:RuXTGzKGVWVL3RDLkW_S5yrrvF2GG5AFa06r1Dtr1
 | --- | --- |
 | The page cut off the directions of exercise 5 at the dash, so the task to write by hand was missing. | Repaired. The exercise shows only what follows a dash after Ukrainian words. The directions now have no dash. They point to Andrii’s caption just above, which shows the line. A test covers the directions of every exercise. Checked in the built page at 390 and 1280 px. |
 
+## Final reading
+
+It approved the finished page with the fingerprint `sha256-v2-b64:t6wkgnkJMLOV1XBMs28TEQpoYElWCVVZiiTFi5AmOac` and named no point that stops it. Three small remarks stay as they are:
+
+| Remark | Decision |
+| --- | --- |
+| Andrii’s first line is **Я українець.**, while the directions of exercise 5 give **Я з …**. | Kept. The learner has the frame in the directions, and the comparison with Andrii belongs to the language line. |
+| On a phone the numbered cards leave the screen while the learner fills in the last lines of exercise 5. | Kept. Each line has its own sound button beside it. |
+| The credits name a recording of **я** that the reader did not find in the lesson. | Declined. The recording comes from lesson 1 and stands in the list of recordings that this page uses. |
+
 ## Doubts about the plan
 
 - A reader misses the question **Яка твоя рідна мова?**, which the source pack of unit 2 keeps as a ready phrase. The conversation of the plan asks only about the notes.
