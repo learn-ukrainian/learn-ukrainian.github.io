@@ -6,7 +6,7 @@ The approved plan stays as it is. These are the decisions made while writing the
 | --- | --- | --- |
 | Nina answers the question about her surname with one word, Коваленко. | Моє́ прі́звище — Ковале́нко. | The ordering exercise plays every line. No person has recorded the surname freely, and a computer voice may not say a single word. The learner knows моє́ from lesson 8. |
 | Exercise 1 matches столи́ця. | Exercise 1 matches Украї́на. The word столи́ця stands under a picture of Kyiv. | The only free recording of столи́ця failed the vowel check. |
-| Exercise 4 sorts Добра́ніч! | Exercise 4 sorts До́брий ве́чір! The farewell stands in the text and in the dictionary. | The only free recording of добра́ніч failed the check of the first sound and the stress. |
+| Exercise 4 sorts Добра́ніч! | Exercise 4 sorts До́брий ве́чір! The farewell stands in the text and in the dictionary. | The only free recording of добра́ніч failed the check of the first sound and the stress. A Google voice says it now. |
 | Exercise 3 asks for мене́ twice. | The last line asks for його́. | Olena’s words about Andrii test who is speaking. The same answer twice would only repeat the line above. |
 | Exercise 3 plays the line after the choice. | The play button stands beside each line from the start. The direction asks the learner to choose first and then check by ear. | This is how the shared exercise works in every lesson. |
 | Exercise 6 has two recognition captions. | Це мій знайо́мий and Я ду́же ра́дий! The caption with знайо́ма is in the text and the dictionary. | Four captions with four different uses leave one right answer for each. |
@@ -14,7 +14,6 @@ The approved plan stays as it is. These are the decisions made while writing the
 | Olena explains the photograph of herself and Andrii. | Nina tells a new visitor both names. Olena then says how she knows Andrii. | Nobody says Її́ зва́ти Оле́на about herself. |
 | Exercise 8 follows the dictionary. | Exercise 8 stands before the dictionary. | The dictionary showed all three answers directly above it. |
 | The group adds home towns tomorrow. | It adds them at the next class. | The page gives no day for the next class. |
-| Так, дя́кую! and Норма́льно, дя́кую! are single lines. | Each is two buttons side by side. | People recorded all three words. The computer line did not pass the stress check. |
 
 ## Decisions about the story
 
@@ -26,8 +25,8 @@ The approved plan stays as it is. These are the decisions made while writing the
 
 ## Sound
 
-Two words stay without a recording, столи́ця and добра́ніч. The reasons are in `voices.tsv`. Better recordings by a person would be welcome, and the lesson works without them.
-Computer-made lines that begin with a short word were spoken after a lead-in word, which was cut off again. Without it the voice lost the first sound.
+One word stays without a recording, столи́ця. The reason is in `voices.tsv`. A better recording by a person would be welcome, and the lesson works without it.
+Whole lines that no person has recorded are read by three voices of Google Gemini. Leda is Olena, Mariia and the storyteller, Zephyr is Nina and a second woman, and Puck is Andrii and the other men. No recording is joined from two.
 
 ## Decisions after the readings
 

@@ -90,8 +90,30 @@ test('a goodbye that fits everyone cannot be marked wrong for a friend', () => {
   expect(toFriend.filter(option => goodbyes.includes(option.text)).map(option => option.correct)).toEqual([true]);
 });
 
-test('a computer-made voice cannot stand for a single word', () => {
-  const lines = Object.values(recordings).filter(({ source }) => source.startsWith('https://huggingface.co/'));
+test('a computer-made voice reads whole sentences, never a loose word', () => {
+  const lines = Object.values(recordings).filter(({ voice }) => voice.startsWith('computer-'));
   expect(lines.length).toBeGreaterThan(0);
-  for (const { uk } of lines) expect(uk).toMatch(/\p{L}.* .*\p{L}.*[.?!]$/u);
+  for (const { uk } of lines) expect(uk).toMatch(/^\p{Lu}.*[.?!]$/u);
+});
+
+test('in a conversation nobody changes the voice and two people never share one', () => {
+  let conversations = 0;
+  for (const block of lesson.parts.flatMap(part => part.blocks)) {
+    if (!('table' in block)) continue;
+    const voices = new Map<string, Set<string>>();
+    let speaker = '';
+    for (const [name, line] of block.table) {
+      speaker = name || speaker;
+      if (!/^(Nina|Olena|Andrii|Mariia|Woman|Friend|Visitor)$/.test(speaker)) continue;
+      for (const [, key] of line.matchAll(/\{([\w-]+)\}/g)) {
+        voices.set(speaker, (voices.get(speaker) ?? new Set()).add(recordings[key as keyof typeof recordings].voice));
+      }
+    }
+    if (voices.size > 1) conversations += 1;
+    const all = [...voices.values()].flatMap(set => [...set]);
+    expect(all).toHaveLength(voices.size);
+    expect(new Set(all).size).toBe(voices.size);
+    for (const name of ['Andrii', 'Friend']) if (voices.has(name)) expect([...voices.get(name)!]).toEqual(['computer-Puck']);
+  }
+  expect(conversations).toBeGreaterThan(0);
 });
