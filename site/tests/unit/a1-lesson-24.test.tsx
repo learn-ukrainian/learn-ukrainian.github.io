@@ -114,11 +114,11 @@ test('a verb matched to another moment teaches a wrong meaning', () => {
 
 test('a letter missing from a scrambled word makes it impossible to spell', () => {
   const { items } = tasks.find(task => task.kind === 'anagram')!;
-  for (const item of items as { scrambled: string; answer: string; hint: string; sound: { url: string } }[]) {
+  for (const item of items as { scrambled: string; answer: string; hint: string; sound?: { url: string } }[]) {
     const letters = item.scrambled.split(' ');
     expect([...letters].sort()).toEqual([...item.answer].sort());
     expect(letters.join('')).not.toBe(item.answer);
-    expect(said(item.sound.url)).toBe(item.answer);
+    if (item.sound) expect(said(item.sound.url)).toBe(item.answer);
   }
 });
 

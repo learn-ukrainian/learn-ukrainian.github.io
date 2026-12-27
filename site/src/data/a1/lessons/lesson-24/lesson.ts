@@ -63,7 +63,6 @@ export const recordings = {
   dumaty: ohoiko('ду́мати', 'to think'),
   huliaty: ohoiko('гуля́ти', 'to go for a walk', 'ph-children'),
   muzyka: ohoiko('му́зика', 'music', 'ph-education'),
-  razom: shtooka('ра́зом', 'together'),
   zaraz: shtooka('за́раз', 'now'),
   hazeta: shtooka('газе́та', 'newspaper'),
   pytaty: shtooka('пита́ти', 'to ask'),
@@ -89,12 +88,10 @@ export const recordings = {
   dvadtsiat: ohoiko('два́дцять', 'twenty', 'ph-numbers'),
   piatdesiat: ohoiko("п'ятдеся́т", 'fifty', 'ph-numbers'),
   veselyi: shtooka('весе́лий', 'cheerful'),
-  sumnyi: shtooka('сумни́й', 'sad'),
   rozumnyi: shtooka('розу́мний', 'clever'),
   spokiinyi: ohoiko('спокі́йний', 'calm', 'ph-feelings'),
   serioznyi: shtooka('серйо́зний', 'serious'),
   tsikavyi: shtooka('ціка́вий', 'interesting'),
-  liudyna: shtooka('люди́на', 'person'),
   molodyi: ohoiko('молоди́й', 'young'),
 };
 type Key = keyof typeof recordings;
@@ -102,6 +99,8 @@ const keys = Object.keys(recordings) as Key[];
 const uk = (key: Key) => recordings[key].uk;
 const sound = (key: Key): ItemSound => ({ text: uk(key), url: `/audio/a1/lesson-24/${key}.mp3` });
 const cards = (...items: Key[]) => items.map(key => ({ ...sound(key), en: recordings[key].en }));
+/** Words that people have recorded, but not well enough: the reasons are in edit-notes.md. The whole lines say them. */
+const printed = (...rows: [text: string, en: string][]) => ({ table: rows.map(([text, en]) => [`**${text}**`, en]) });
 const urls = (...items: Key[]) => Object.fromEntries(items.map(key => [uk(key), sound(key).url]));
 const quoted = (key: Key) => `{${key}} “${recordings[key].en}”`;
 const turn = (speaker: string, key: Key) => [speaker, `{${key}}`, recordings[key].en];
@@ -202,7 +201,7 @@ export const lesson: Lesson = {
       } },
     ] },
     { id: 'speaker', title: 'The book stays, the speaker changes', blocks: [
-      { p: 'Now you’re Olena. Nina points at the first photo and asks whether you’re reading. Your answer is the one you’ve just put in its place. But late that evening Olena did have the book to herself.' },
+      { p: 'Now you’re Olena. Nina points at the first photo and asks whether you’re reading. You know the answer from the conversation: you’re listening. But late that evening Olena did have the book to herself.' },
       { pictures: [captioned(speaks('Olena', 'Nina', true), 'you-read'), captioned(speaks('Olena', 'Olena'), 'i-read')] },
       { p: 'The yellow bubble belongs to the person who’s speaking. Both times it’s Olena who has the book. Nina says “you” to her, and Olena says “I” about herself. The verb has a different ending each time.' },
       { p: 'And when three people share the book? Olena is one of them, so she says {my} (“we”). Nina wasn’t there. For her they are {vony} (“they”).' },
@@ -239,7 +238,8 @@ export const lesson: Lesson = {
         ],
       } },
       { heading: 'Two questions to keep whole' },
-      { p: 'The questions themselves use another verb, {robyty} (“to do”). Its endings are a little different, so it’s easiest to learn these two as they stand. Nina asks the first one when she talks to people and the second when she talks about them.' },
+      { p: 'The questions themselves use another verb, {robyty} (“to do”). You’ve known one form of it since the start of the conversation: {q-dad}' },
+      { p: 'The endings of this verb are a little different, so it’s easiest to learn two more questions as they stand. Nina asks the first one when she talks to people, and the second when she talks about them.' },
       { table: [turn('To people', 'q-you'), turn('About people', 'q-they')] },
       { p: 'In the first photo she could point at Marko and Sofiia. Olena’s answer has an ending you know.' },
       { table: [turn('Nina', 'q-they'), turn('Olena', 'they-listen')] },
@@ -300,16 +300,18 @@ export const lesson: Lesson = {
     ] },
     { id: 'words', title: 'Words for a busy evening', blocks: [
       { heading: 'To use' },
-      { list: cards('robyty', 'dumaty', 'maliuvaty', 'huliaty', 'my', 'vony', 'muzyka', 'razom', 'zaraz') },
+      { list: cards('robyty', 'dumaty', 'maliuvaty', 'huliaty', 'my', 'vony', 'muzyka', 'zaraz') },
+      printed(['ра́зом', 'together']),
       { heading: 'To recognise' },
       { list: cards('hazeta', 'pytaty', 'vidpovidaty') },
       { heading: 'From the classroom' },
       { list: cards('chytaty', 'slukhaty', 'povtoryty', 'zapytaty', 'skazaty', 'kazaty', 'vyvchaty', 'rozumity', 'povilno', 'slovnyk', 'mova', 'ridnyi', 'ukrainskyi', 'anhliiskyi') },
       { heading: 'About people' },
-      { list: cards('dytyna', 'dity', 'liudyna', 'veselyi', 'sumnyi', 'rozumnyi', 'spokiinyi', 'serioznyi', 'tsikavyi', 'molodyi', 'rik', 'dvadtsiat', 'piatdesiat') },
+      { list: cards('dytyna', 'dity', 'veselyi', 'rozumnyi', 'spokiinyi', 'serioznyi', 'tsikavyi', 'molodyi', 'rik', 'dvadtsiat', 'piatdesiat') },
+      printed(['люди́на', 'person'], ['сумни́й', 'sad']),
       { exercise: {
-        kind: 'anagram', name: 'Four words in pieces', instruction: 'Cover the word lists. Play the word or use the English clue, and put the letters in order.',
-        items: [anagram('vony', 'н и в о'), anagram('muzyka', 'з у а м к и'), anagram('razom', 'о р м а з'), anagram('zaraz', 'р з а з а')],
+        kind: 'anagram', name: 'Four words in pieces', instruction: 'Cover the word lists. The English clue gives you the meaning. Put the letters in order.',
+        items: [anagram('vony', 'н и в о'), anagram('muzyka', 'з у а м к и'), { scrambled: 'о р м а з', answer: 'разом', hint: 'together', explanation: 'ра́зом means “together”.' }, anagram('zaraz', 'р з а з а')],
       } },
     ] },
     { id: 'chair', title: 'The empty chair', blocks: [

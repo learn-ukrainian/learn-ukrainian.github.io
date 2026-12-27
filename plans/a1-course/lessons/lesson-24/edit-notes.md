@@ -31,6 +31,8 @@ The people come unchanged from the contact sheet of lesson 22 and the portraits 
 
 ## Voices and language
 
-Anna Ohoiko reads the words she has recorded, the question **Що ви ро́бите?** and the card **Моя́ рі́дна мо́ва — англі́йська**. Halia Raptova reads the other single words. The other whole lines use the course voices: Leda is Olena, Zephyr is Nina and Puck is Bohdan. In every conversation one person keeps one voice.
+Anna Ohoiko reads the words she has recorded, the question **Що ви ро́бите?** and the card **Моя́ рі́дна мо́ва — англі́йська**. Halia Raptova reads other single words. The other whole lines use the course voices: Leda is Olena, Zephyr is Nina and Puck is Bohdan. In every conversation one person keeps one voice.
+
+Three words have no button of their own, and a whole line of the lesson says each of them. In the Commons recordings of **люди́на** and **сумни́й** the **и** is too close to the speaker’s **і**. In that of **ра́зом** the unstressed **о** sounds like **у**. So exercise 7 works from the English clue, and its text doesn’t mention listening.
 
 VESUM has the forms. ULIF has the stress, including **му́зика** for the art and **за́раз** for “now”. For **вони́** the stress check uses its fallback, because the ULIF row for the pronoun is incomplete.
