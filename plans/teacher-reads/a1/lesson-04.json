@@ -125,7 +125,7 @@
   "response_sha256": "672bf61009cf8deb52e1adbee194a14bc6071c7c6e2e37b95b458bee36fca413",
   "verdicts": {
     "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14526#issuecomment-8110479329",
-    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14526#issuecomment-8110834275"
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14526#issuecomment-8114649026"
   },
   "must_count": 10,
   "before_fingerprint": "sha256-v2-b64:pnrSbJb07EknXJ8nawfLsdDvEFb6suC-js-gXrQgEqI",
@@ -143,7 +143,7 @@
     "teacher_repairs": "2026-12-27T02:08:18Z",
     "teacher_reread": "2026-12-27T02:47:58Z",
     "ukrainian_check": "2026-12-27T03:07:09Z",
-    "final_read": "2026-12-27T03:28:04Z",
-    "publish": "2026-12-27T05:48:32Z"
+    "final_read": "2026-12-27T07:16:13Z",
+    "publish": "2026-12-27T07:16:37Z"
   }
 }
