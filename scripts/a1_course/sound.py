@@ -13,6 +13,7 @@ import statistics
 import subprocess
 from collections import Counter
 from collections.abc import Iterator
+from dataclasses import dataclass
 from itertools import combinations
 from pathlib import Path
 from typing import Any
@@ -22,7 +23,7 @@ from bs4.element import Tag
 
 from scripts.a1_course import vowels
 from scripts.a1_course.exercises import PrintedOnly, completed, picture_text
-from scripts.a1_course.page import ACUTE, CYRILLIC, Fault, Page, plain
+from scripts.a1_course.page import ACUTE, CYRILLIC, EXERCISE, HEADINGS, Fault, Page, plain
 from scripts.a1_course.ukrainian import APOSTROPHE, WHOLE_WORD, page_words, words
 
 RATE = 16_000
@@ -94,26 +95,61 @@ def _labels(page: Page) -> Iterator[tuple[str, str]]:
         yield from _played(part.props)
 
 
-def _turns(page: Page) -> Iterator[tuple[str, Tag | None]]:
-    """What each person says in a conversation: a line of a DialogueBox, or the second cell of a table row of speaker,
-    Ukrainian and English. A table with a head compares words, and its rows are no turns."""
+@dataclass(frozen=True)
+class Turn:
+    """What one person says in a conversation, and the recordings that play it."""
+
+    speaker: str
+    text: str
+    addresses: tuple[str, ...]
+    cell: Tag | None = None
+
+
+def conversations(page: Page) -> Iterator[tuple[str, list[Turn]]]:
+    """Each conversation and its place: a DialogueBox, or rows of speaker, Ukrainian and English in the tables of an
+    exercise or of a whole part of the lesson, whose smaller headings only divide the scene. A row may lack the English
+    when its speaker has it elsewhere on the page. A table with a head compares words."""
 
     def english(cell: Tag) -> bool:
         return bool(re.search("[A-Za-z]", cell.get_text())) and not CYRILLIC.search(cell.get_text())
 
     for part in page.components:
         if part.name == "DialogueBox":
-            yield from ((line.get("text") or "", None) for line in part.props.get("exchanges") or [])
-    rows = [table.find_all("tr") for table in page.soup.select("main table") if not table.find("th")]
-    for cells in (row.find_all("td") for table in rows for row in table):
-        if len(cells) == 3 and english(cells[0]) and CYRILLIC.search(cells[1].get_text()) and cells[2].get_text().strip():
-            yield cells[1].get_text(), cells[1]
+            lines = part.props.get("exchanges") or []
+            yield (
+                part.place,
+                [Turn(x.get("speaker") or "", x.get("text") or "", (x.get("audioUrl") or "",)) for x in lines],
+            )
+    tables = [
+        (table, [cells for row in table.find_all("tr") if len(cells := row.find_all("td")) in (2, 3)])
+        for table in page.soup.select("main table")
+        if not table.find("th")
+    ]
+    tables = [
+        (table, [c for c in rows if english(c[0]) and CYRILLIC.search(c[1].get_text())]) for table, rows in tables
+    ]
+    speakers = {
+        c[0].get_text().strip() for _, rows in tables for c in rows if len(c) == 3 and c[2].get_text().strip()
+    }
+    scenes: dict[str, list[Turn]] = {}
+    for table, rows in tables:
+        turns = [
+            Turn(name, c[1].get_text(), tuple(str(b["data-say"]) for b in c[1].select("button[data-say]")), c[1])
+            for c in rows
+            if (name := c[0].get_text().strip()) in speakers and (len(c) == 2 or c[2].get_text().strip())
+        ]
+        heading = table.find_previous(HEADINGS)
+        if heading and not EXERCISE.match(" ".join(heading.get_text().split())):
+            heading = table.find_previous("h2") or heading
+        place = " ".join(heading.get_text().split()) if heading else "top of the page"
+        scenes.setdefault(place, []).extend(turns)
+    yield from ((place, turns) for place, turns in scenes.items() if turns)
 
 
 def _lone_words(page: Page) -> set[str]:
     """Recordings that play a single word somewhere on the page. A sentence of one word is none, and neither is a whole
     turn of a conversation, in its own place or as an answer that quotes it. A word card beside it still is one."""
-    turns = [(vowels.letters(text), cell) for text, cell in _turns(page)]
+    turns = [(vowels.letters(turn.text), turn.cell) for _, talk in conversations(page) for turn in talk]
     said, by_cell = {text for text, _ in turns}, {id(cell): {text} for text, cell in turns if cell}
     # Each use with the turns that it may repeat: a button in a table only the turn of its own cell.
     uses = [
@@ -204,12 +240,15 @@ def recording_faults(fact: dict[str, Any], middle: float, unchanged: bool = Fals
 
 def sources(page: Page, lesson_data: Path, site: Path) -> dict[str, dict[str, str]]:
     """What the lesson's data says of each recording, by file name: its ``source``, who speaks (``voice``) and what
-    (``uk``). It is the export ``recordings``, read at every run, in CI too, so a changed source needs no receipt."""
+    (``uk``), and whether it is ``joined`` from parts. It is the export ``recordings``, read at every run, in CI too, so
+    a changed source needs no receipt."""
     if not recordings(page) or not lesson_data.is_file():
         return {}
     ask = f"""import * as lesson from {json.dumps(str(lesson_data.resolve()))};
-        const known = Object.entries(lesson.recordings ?? {{}}).filter(([, item]) => typeof item?.source === "string");
-        console.log(JSON.stringify(known.map(([name, item]) => [name, item.source, item.voice ?? "", item.uk ?? ""])));"""
+        const all = Object.entries(lesson.recordings ?? {{}}).map(([name, item]) => [name, Object(item)]);
+        const known = all.filter(([, item]) => typeof item.source === "string" || Object.hasOwn(item, "parts"));
+        console.log(JSON.stringify(known.map(([name, item]) => [name, {{source: item.source ?? "",
+          voice: item.voice ?? "", uk: item.uk ?? "", ...(Object.hasOwn(item, "parts") && {{joined: "yes"}})}}])));"""
     bundle = [
         str(site / "node_modules/.bin/esbuild"),
         "--bundle",
@@ -222,7 +261,7 @@ def sources(page: Page, lesson_data: Path, site: Path) -> dict[str, dict[str, st
     code = subprocess.run(bundle, input=ask, capture_output=True, check=True, timeout=60, text=True).stdout
     node = ["node", "--input-type=module", "-"]
     answer = subprocess.run(node, input=code, capture_output=True, check=True, timeout=60, text=True).stdout
-    return {name: {"source": source, "voice": voice, "uk": uk} for name, source, voice, uk in json.loads(answer)}
+    return dict(json.loads(answer))
 
 
 def _word(address: str, text: str, about: dict[str, dict[str, str]]) -> str:
