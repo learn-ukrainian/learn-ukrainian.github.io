@@ -218,6 +218,15 @@ def _has_valid_sound_check_run(number: int, receipt: dict[str, Any]) -> bool:
     return not (isinstance(sound_ts, str) and sound_ts.strip() and recorded_at.strip() != sound_ts.strip())
 
 
+def _only_listening_added(receipt: dict[str, Any]) -> bool:
+    """Whether a person's "listened" and "listener" are all that differs from the sound section that the run stamped."""
+    sound, run = receipt.get("sound"), receipt.get("sound_check_run")
+    if not isinstance(run, dict) or not isinstance(sound, dict) or not all(isinstance(f, dict) for f in sound.values()):
+        return False
+    measured = {a: {k: v for k, v in f.items() if k not in ("listened", "listener")} for a, f in sound.items()}
+    return measured != sound and run.get("sound_sha256") == sound_section_sha256(measured)
+
+
 def check_lesson(
     number: int,
     pages: list[Path],
@@ -247,6 +256,9 @@ def check_lesson(
         if known.get("sha256") != digest(page) or "phrases" not in known:
             receipt["ukrainian"] = ask_dictionaries(page)
         prior_sound = receipt.get("sound", {})
+        if _only_listening_added(receipt) and _resolve_sound_check_host(host) == "main-server":
+            # The recordings are the same, so the run keeps its id and time, and the readings after it still count.
+            receipt["sound_check_run"]["sound_sha256"] = sound_section_sha256(prior_sound)
         prior_valid = _has_valid_sound_check_run(number, receipt)
         # Only reuse cached sound measurements when the prior receipt already carries valid
         # main-server sound_check_run provenance; hand-typed sound facts must be re-measured and re-heard.

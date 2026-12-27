@@ -845,9 +845,11 @@ def test_round2_r2_1_receipts_preserves_listened_mark_on_doubtful_recording(
         # 2. Person listens and adds "listened": true to receipt.json (invalidating sound_sha256).
         rdata = json.loads(receipt.read_text(encoding="utf-8"))
         rdata["sound"]["/audio/a1/lesson-04/ok.mp3"].update(listened=True, listener="listener-A")
+        rdata["sound_recorded_at"] = rdata["sound_check_run"]["recorded_at"] = "2026-12-01T00:00:00+00:00"
+        stamped = dict(rdata["sound_check_run"])
         receipt.write_text(json.dumps(rdata, ensure_ascii=False, indent=2), encoding="utf-8")
 
-        # 3. Re-running --receipts re-hears the recording, preserves listened=True, and renews sound_check_run.
+        # 3. Re-running --receipts preserves listened=True. The recordings are the same: the run keeps its id and time.
         faults2 = check.check_lesson(
             4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
             write=True, runner="final-reviewer-sol", run_id="run-doubt-0002",
@@ -855,6 +857,11 @@ def test_round2_r2_1_receipts_preserves_listened_mark_on_doubtful_recording(
         assert faults2 == [], faults2
         updated = json.loads(receipt.read_text(encoding="utf-8"))
         assert updated["sound"]["/audio/a1/lesson-04/ok.mp3"].get("listened") is True
+        # Defect class: a listening makes the run newer than the readings that followed it, and they stop counting.
+        renewed = check.sound_section_sha256(updated["sound"])
+        assert renewed != stamped["sound_sha256"]
+        assert updated["sound_check_run"] == {**stamped, "sound_sha256": renewed}
+        assert updated["sound_recorded_at"] == stamped["recorded_at"]
 
         # 4. Plain check passes with zero doubts and valid sound_check_run.
         faults3 = check.check_lesson(4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path)
@@ -870,3 +877,11 @@ def test_round2_r2_1_receipts_preserves_listened_mark_on_doubtful_recording(
         assert any('set "listened"' in f.reason for f in faults4), faults4
         replaced = json.loads(receipt.read_text(encoding="utf-8"))
         assert "listened" not in replaced["sound"]["/audio/a1/lesson-04/ok.mp3"]
+        # 6. A measurement changed by hand together with the listening is another sound: the run is stamped anew.
+        replaced["sound"]["/audio/a1/lesson-04/ok.mp3"].update(listened=True, listener="listener-A", loudness=-17.0)
+        receipt.write_text(json.dumps(replaced, ensure_ascii=False, indent=2), encoding="utf-8")
+        check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="final-reviewer-sol", run_id="run-doubt-0004",
+        )
+        assert json.loads(receipt.read_text(encoding="utf-8"))["sound_check_run"]["run_id"] == "run-doubt-0004"
