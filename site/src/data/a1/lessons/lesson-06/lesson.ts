@@ -26,6 +26,7 @@ const own = {
   kafe: halia('кафе́', 'café'),
   telefon: ohoiko('телефо́н', 'phone', 'ph-language/'),
   shche: halia('ще', 'still'),
+  dobranich: { uk: 'Добра́ніч!', en: 'Good night!', voice: 'ukrainian-lessons-goodnight', source: anna + 'goodnight/' },
   alfavit: line('Це лі́тера? Ні, це алфа́віт.', 'Is this a letter? No, it’s the alphabet.'),
   dzhem: halia('джем', 'jam'),
   dva: ohoiko('два', 'two', 'ph-numbers/'),
@@ -183,13 +184,13 @@ const call = [
     ['тут', 'Тут means “here”. In English we’d ask “Are you still there?” on the phone.'],
     ['ще', 'Ще means “still” here.'], ['ти', 'Ти is “you” to a friend.'],
   ]),
-  ask('The line goes quiet for a moment. Which word in his question means “still”?', 'shche', [
-    ['ще', 'Ще means “still” in Ти ще тут?'], ['тут', 'Тут tells us where.'], ['ти', 'Ти means “you”.'],
+  ask('Mariia is still on the line. Which word confirms it?', 'tak', [
+    ['Так.', 'Так means “yes”. Andrii now knows she can hear him.'], ['Де?', 'Де asks “where?”'], ['Хто?', 'Хто asks “who?”'],
   ]),
-  ask('Mariia confirms she’s there and says good night. How does her reply begin? ___. Добра́ніч!', 'tak', [
-    ['Так', 'Так means “yes”. Andrii replies with just the farewell, Добра́ніч!'],
-    ['Де', 'Де asks “where?” Mariia is answering a question.'],
-    ['Хто', 'Хто asks “who?” Mariia already knows who’s calling.'],
+  ask('After Mariia says “yes”, what farewell do both friends use?', 'dobranich', [
+    ['Добра́ніч!', 'Добра́ніч! means “Good night!” The reply is the same word.'],
+    ['Де телефо́н?', 'He’s already using the phone. This asks where it is.'],
+    ['А хто це?', 'That asks who someone is. He knows he’s talking to Mariia.'],
   ]),
 ];
 const extra = [
@@ -336,8 +337,8 @@ export const lesson: Lesson = {
         { p: 'That night the friends send off the photos. Then they talk on the phone, both ready for bed. After a long silence Andrii wonders if Mariia is still on the line.' },
         { table: [
           ['Andrii', '{You} {shche} {tut}?', 'Are you still there?'],
-          ['Mariia', '{Yes}. **Добра́ніч!**', 'Yes. Good night!'],
-          ['Andrii', '**Добра́ніч!**', 'Good night!'],
+          ['Mariia', '{Yes}. {dobranich}', 'Yes. Good night!'],
+          ['Andrii', '{dobranich}', 'Good night!'],
         ] },
         { p: 'Here {shche} means “still”. The friends both say **Добра́ніч!**, “Good night!”, before bed.' },
         { exercise: { kind: 'quiz', name: 'The last call', instruction: 'Read the call with a partner or take both parts yourself. Then answer from memory.', questions: call } },
@@ -347,7 +348,7 @@ export const lesson: Lesson = {
       id: 'words', title: 'Words and one more picture',
       blocks: [
         { heading: 'For your own captions and conversations' },
-        { list: cards('shcho', 'borshch', 'imia', 'kafe', 'telefon', 'photo', 'shche'), columns: 2 },
+        { list: cards('shcho', 'borshch', 'imia', 'kafe', 'telefon', 'photo', 'shche', 'dobranich'), columns: 2 },
         { p: 'The word **фо́то** means “photo”. The farewell before bed is **Добра́ніч!**, “Good night!”' },
         { heading: 'For reading' },
         { list: cards('gudzyk', 'alfavit', 'abetka', 'dzhem'), columns: 2 },
@@ -363,6 +364,7 @@ export const lesson: Lesson = {
     title: 'Voices and pictures',
     text: [
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and phrases from her pages on ${annaCredits}. Her [alphabet videos](${anna}ukrainian-alphabet/) show the three letters.`,
+      `The recording of “Good night!” is the first example in [Ivanna Voitsekhovych’s article on saying good night](${anna}goodnight/) for Ukrainian Lessons.`,
       `For the Shtooka Project, Nicolas Vion recorded Halia Raptova reading ${credits('halia')} and recorded Zhenia Muzyka reading ${credits('zhenia')} ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
       `Svitlana Churak reads ${credits('svitlana')} for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Tohaomg recorded ${credits('tohaomg')} for Lingua Libre ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
       `A computer-made voice reads the two exchanges about the photo and the alphabet and the request to say the price again. It uses HolosTTS (MIT) with a voice from [holos-voices-uk-cc0](${holos}), based on Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
