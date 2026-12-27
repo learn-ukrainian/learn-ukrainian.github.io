@@ -36,6 +36,6 @@ The first reading covered the two magazine photos, all thirteen exercises and th
 
 ## Edition 1.1 audio
 
-- Andrii’s recorded turns use Puck and Mariia’s use Leda. Exercise 1 plays the complete replies and Exercise 11 plays Mariia’s complete lines at the counter. Exercise 12 plays the words tested in the quiz while the call is in print.
-- The alphabet exchange, the late call and the last reply in the short photo exchange appear in print. The separate recording of the word for “alphabet” uses a different stress from the one taught here. See `voices.tsv` for the reasons and sources.
-- Mariia’s standalone farewell uses the Leda take from lesson 8.
+- Andrii’s recorded turns use Puck and Mariia’s use Leda. Exercise 1 plays the complete replies and Exercise 11 plays Mariia’s complete lines at the counter. Exercise 12 plays the words tested in the quiz.
+- Every line of every conversation has its own button, the alphabet exchange and the late call too. The word for “alphabet” stands in print in the word list, because its separate recording uses a different stress from the one taught here. See `voices.tsv` for the reasons and sources.
+- Mariia’s standalone farewell in the word list uses the Leda take from lesson 8. In the late call each friend says the farewell in their own voice.

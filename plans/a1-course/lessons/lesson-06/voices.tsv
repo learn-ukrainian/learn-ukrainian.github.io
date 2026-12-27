@@ -2,14 +2,8 @@ file	text	speaker	original	same	another word
 	жи́ти	no recording	The human take blurred и and і.	""	""
 	живу́	no recording	The word is heard in Mariia’s caption, without a separate recording.	""	""
 	Ки́єві	no recording	The word is heard in Mariia’s caption. The separate human take was unclear.	""	""
-	Це лі́тера?	no recording	The old computer voice was retired. Andrii’s take is due on 28 December.	—	—
-	Ні, це алфа́віт.	no recording	The old computer voice was retired. Mariia’s take is due on 28 December.	—	—
-	алфа́віт	no recording	The word stands in print in the word list. Its only recording, on Commons, has another stress than the one taught here. A new one is due on 28 December.	—	—
-	Це фо́то.	no recording	The two-turn recording used Andrii’s voice for both speakers. Mariia’s separate take is pending.	—	—
-	фо́то	no recording	The standalone word has no recording. Mariia’s reply stays in print until her take arrives.	—	—
-	Ти ще тут?	no recording	The whole call stays in print until both voices have complete takes.	—	—
-	Так. Добра́ніч!	no recording	The available takes did not pass the stress check. A new take is due on 28 December.	—	—
-	Добра́ніч!	Andrii (print only)	Andrii’s take is due on 28 December. Mariia’s standalone recording is in the vocabulary.	—	—
+	алфа́віт	no recording	The word stands in print in the word list. Its only recording, on Commons, has another stress than the one taught here. Mariia says it in her line.	—	—
+	фо́то	no recording	The standalone word has no recording. Mariia says it in her line.	—	—
 what-this	Що це?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 this-borshch	Це борщ.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 who-this	А хто це?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
@@ -17,6 +11,12 @@ this-me	Це я!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-gene
 where-phone	Де телефо́н?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 goodnight	Добра́ніч!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 here	Тут.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+this-photo	Це фо́то.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+is-letter	Це лі́тера?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+no-alphabet	Ні, це алфа́віт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+still-there	Ти ще тут?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+yes-goodnight	Так. Добра́ніч!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+goodnight-andrii	Добра́ніч!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 mariia-city	Я живу́ в Ки́єві.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 mariia-repeat	Повторі́ть, будь ла́ска.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 mariia-thanks	Ду́же дя́кую!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—

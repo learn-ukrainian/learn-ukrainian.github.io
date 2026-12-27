@@ -57,10 +57,11 @@ describe('The magazine picture index', () => {
     }
   });
 
-  test('a photo conversation is broken into single words or shares the same voice', () => {
-    const rows = lesson.parts.find(part => part.id === 'main-text')!.blocks.flatMap(b => 'table' in b ? b.table : []);
-    expect(rows.slice(0, 6).map(([speaker]) => speaker)).toEqual(['Andrii', 'Mariia', 'Andrii', 'Mariia', 'Andrii', 'Mariia']);
-    for (const [speaker, line] of rows.slice(0, 6)) {
+  test('a line of a conversation is silent, broken into single words or spoken in the other person’s voice', () => {
+    const rows = blocks.flatMap(b => 'table' in b ? b.table : []).filter(([speaker]) => speaker === 'Andrii' || speaker === 'Mariia');
+    // The photo exchange, the alphabet exchange, the two photos and the late call.
+    expect(rows).toHaveLength(2 + 2 + 6 + 3);
+    for (const [speaker, line] of rows) {
       const tokens = parseProse(line, lesson.sounds);
       expect(tokens).toHaveLength(1);
       const [token] = tokens;
