@@ -138,8 +138,8 @@ function pronoun(key: 'you-ask-brother' | 'you-have-brother' | 'you-ask-sister' 
   return {
     question: uk(key).replace(answer, '___'), options: pronouns.map(text => ({ text, correct: text === answer })), sounds: [sound(key)],
     optionWhy: asks
-      ? [`This would ask whether you have a ${who} yourself.`, `You’re asking your friend, so it’s у те́бе.`]
-      : [`You’re talking about yourself, so it’s у ме́не.`, `This would tell your friend about your friend’s own ${who}.`],
+      ? [`This would mean “Do I have a ${who}?”`, `You’re asking your friend, so it’s у те́бе.`]
+      : [`You’re talking about yourself, so it’s у ме́не.`, `This would mean “You have a ${who}.”`],
   };
 }
 
@@ -158,7 +158,7 @@ function whichBrother(key: 'starshyi' | 'molodshyi', number: number) {
 function howMany(count: 1 | 9) {
   const enough = count === 9;
   return {
-    question: enough ? 'Nina finds a second pile. How does it look for four places?' : 'How does this pile look for four places?', image: pile(count),
+    question: enough ? 'Nina finds a second pile. Which word fits this one?' : 'Which word fits this pile?', image: pile(count),
     options: [{ text: uk('bahato'), correct: enough }, { text: uk('malo'), correct: !enough }],
     optionWhy: enough ? ['Nine prints for four places is a lot.', 'There are nine prints here. Four would do.']
       : ['There’s only one print here.', 'One print for four places is not enough.'],
@@ -169,7 +169,7 @@ function howMany(count: 1 | 9) {
 function ending(key: 'ends-4759' | 'ends-7459', card: string) {
   const same = key === 'ends-4759';
   return {
-    question: `Nina reads out the ending on the ${card} card. Is it the same as 4759?`,
+    question: `Nina reads out the last four digits on the ${card} card. Do they match 4759?`,
     host: { kind: 'audio', url: sound(key).url, label: `The ${card} card` },
     options: [{ text: 'Yes, it’s the same', correct: same }, { text: 'No, it’s different', correct: !same }],
     optionWhy: same ? ['All four digits are in the same order, 4, 7, 5, 9.', 'Nina read 4, 7, 5, 9. That is the ending in the notebook.']
@@ -180,8 +180,8 @@ function ending(key: 'ends-4759' | 'ends-7459', card: string) {
 
 export const exercises = [
   {
-    kind: 'match', name: 'Who is who to whom?',
-    instruction: 'Match each word to the pair it describes. “Andrii to Olena” means who Andrii is for Olena.',
+    kind: 'match', name: 'How are they related?',
+    instruction: 'Match each family word to a pair of names. For “Andrii to Olena”, ask yourself “How is Andrii related to Olena?”',
     pairs: [
       { left: uk('diadko'), right: 'Petro to Olena', why: 'Petro is Olena’s uncle.' },
       { left: uk('brat'), right: 'Andrii to Olena', why: 'Andrii is Olena’s brother.' },
@@ -192,7 +192,7 @@ export const exercises = [
   },
   {
     kind: 'quiz', name: 'Answer from the card',
-    instruction: 'The card is yours for four questions. Choose the short reply that fits its mark.',
+    instruction: 'Use the card above to answer all four questions. Choose the short reply that matches the tick or cross beside each word.',
     questions: [
       fromCard('ask-sister', false, 'sister'), fromCard('ask-brother', true, 'brother'),
       fromCard('ask-cat', true, 'cat'), fromCard('ask-photo', false, 'photo'),
@@ -200,7 +200,7 @@ export const exercises = [
   },
   {
     kind: 'quiz', name: 'Me or you?',
-    instruction: 'You ask a friend, then you answer for yourself. A question mark shows that you’re asking. Complete each line.',
+    instruction: 'Complete each line. In each question, ask about your friend’s family. In each answer, speak about your own.',
     questions: [pronoun('you-ask-brother', 'brother'), pronoun('you-have-brother', 'brother'), pronoun('you-ask-sister', 'sister'), pronoun('you-have-sister', 'sister')],
   },
   {
@@ -225,12 +225,12 @@ export const exercises = [
   },
   {
     kind: 'quiz', name: 'Two last checks',
-    instruction: 'The page has four empty places, and the number in Olena’s notebook ends in 4759. Compare each pile and each card with them.',
+    instruction: 'For each pile, decide whether there are a lot of prints or too few to fill the four empty spaces in the album. Then listen to the last four digits on each card and check whether they match 4759 in Olena’s notebook.',
     questions: [howMany(1), howMany(9), ending('ends-7459', 'first'), ending('ends-4759', 'second')],
   },
   {
     kind: 'talk', name: 'Both sides of the table',
-    instruction: 'Cover Nina’s lines and speak for her. Then change places and speak for Olena. The English is there when you need it.',
+    instruction: 'Cover Nina’s Ukrainian lines. Use the English to help you say her part in Ukrainian. Then do the same for Olena.',
     exchanges: turns.map(({ cell: _, ...exchange }) => exchange),
   },
   {
@@ -272,9 +272,9 @@ export const lesson: Lesson = {
   },
   parts: [
     { id: 'album', title: 'Back in the album', blocks: [
-      { p: 'Nina has just put the photo of Olena’s cousins back in its place. The parents are Petro and Olha. Do you still remember what they are to Olena?' },
+      { p: 'Nina has just put the photo of Olena’s cousins back in its place. Their parents are Petro and Olha. Do you remember how they’re related to Olena?' },
       { scene: facing },
-      { p: 'Petro is her {diadko} (uncle) and Olha is her {titka} (aunt). Olena can introduce them for herself and her brothers. {our-uncle} “This is our uncle.” {our-aunt} “This is our aunt.”' },
+      { p: 'Petro is her {diadko} (uncle) and Olha is her {titka} (aunt). When Olena speaks for herself and her brothers, she says “our”. {our-uncle} “This is our uncle.” {our-aunt} “This is our aunt.”' },
       { p: 'The girl stands below Olha. {her-daughter} “This is her daughter.”' },
       { scene: print() },
       { p: 'Beside the cousins’ photo is the big family print from lesson 18. In green, on the left, is Olena’s {brat} (brother) Andrii. His wife Iryna and their {donka} (daughter) Sofiia are in the small print, tucked in behind this one.' },
@@ -293,50 +293,50 @@ export const lesson: Lesson = {
         { ...roleCard('Olena', { brother: true, sister: false }), caption: 'Olena’s answers' },
         { ...roleCard('Nina', { brother: false, sister: true }), caption: 'Nina’s answers' },
       ] },
-      { p: 'Suppose the first card is yours. A friend asks {ask-brother} “Do you have a brother?” You answer {yes} “Yes, I do.” The little word {ye} means “there is”. It belongs to the verb {buty} (to be), and a short “yes” brings it along.' },
+      { p: 'Suppose the first card is yours. A friend asks {ask-brother} “Do you have a brother?” You answer {yes} “Yes, I do.” The word {ye} means “there is”. It’s a form of {buty} (to be). In this short reply it comes straight after “yes”.' },
       { p: 'With Nina’s card the question is the same and the answer is {you-no} “No, I don’t.” The word {nemaie} means “there isn’t”.' },
-      { p: 'That reply is complete with **нема́є**. A noun after it would have to change its form, so for now the full stop is your friend.' },
+      { p: 'You can stop at **нема́є**. The answer is complete. If you added the word for “brother” or “sister”, you’d have to change its form.' },
       { heading: 'The full answer' },
-      { p: 'You may want to say who you do have. The question and the answer have the same three parts.' },
+      { p: 'Your friend can also give a full answer. It has the same three parts as the question.' },
       { head: ['You ask', 'Your friend answers'], table: [['{you-ask-brother}', '{have-brother}'], ['{you-ask-sister}', '{have-sister}']] },
-      { p: 'The beginning tells you who has someone, **у те́бе** for a friend and **у ме́не** for yourself. Then comes **є**. The brother or sister comes last.' },
-      { p: 'English starts with “I”. Ukrainian says something closer to “with me there is a sister”. It’s easiest to keep **у ме́не є** (I have) and **у те́бе є** (you have) as whole phrases and change only the last word. When the answer is no, the phrase is {have-none} “I don’t have one.” It stops there too.' },
+      { p: 'Your question starts with **у те́бе** because you’re asking about your friend. Your friend’s answer starts with **у ме́не**. In both, **є** comes next and the word for “brother” or “sister” comes last.' },
+      { p: 'In Ukrainian, “I have a sister” follows the pattern “with me – there is – a sister”. Once you know **у ме́не є** (I have) and **у те́бе є** (you have) as whole phrases, you can switch from a sister to a brother just by changing the last word. For a longer negative answer, you can say {have-none} “I don’t have one.”' },
       { p: 'You already know both words from introductions. {mene-zvaty} begins “My name is”, and {yak-tebe-zvaty} asks a friend “What’s your name?” There the stress is on the second syllable, **мене́** and **тебе́**. After **у** and **в** it moves to the first, **ме́не** and **те́бе**.' },
       { heading: 'A card for you' },
       { scene: scene('reader-and-cat') },
-      { p: 'This reader has company, a {kit} (cat). The next card has a cat on it too.' },
+      { p: 'The reader has a {kit} (cat). There’s a cat on your card too.' },
       { pictures: [roleCard('Your card', { brother: true, sister: false, cat: true, photo: false })] },
       { exercise: exercises[1] },
       { exercise: exercises[2] },
       { heading: 'And you?' },
       { p: 'Nina doesn’t stop after her sister’s name. She asks {and-sister} “And do you have a sister?” When the topic is clear, {and-you} (And you?) is enough.' },
-      { p: 'After the vowel **а**, the little word **у** becomes **в**. The meaning stays the same, and the two vowels don’t run together.' },
+      { p: 'In this question, after **а**, **у** changes to **в**. That keeps the two vowels apart without changing the meaning.' },
     ] },
     { id: 'brothers', title: 'Older and younger', blocks: [
       { scene: print('Andrii', 'Marko') },
-      { p: 'Nina wants to keep the two apart. Olena starts on the left. {older} “Andrii is my older brother.” Then she points to Marko. {younger} “This is my younger brother.”' },
+      { p: 'Nina wants to tell the two brothers apart. Olena starts on the left. {older} “Andrii is my older brother.” Then she points to Marko. {younger} “This is my younger brother.”' },
       { p: 'The new words are {starshyi} (older) and {molodshyi} (younger). They stand between **мій** and **брат**, as “older” does in “my older brother”.' },
-      { p: 'Nina has just one name to give, and one word says so, {tilky} (only). {only-sister} “I only have a sister.”' },
+      { p: 'Nina has a sister, Lesia, and no brothers. She uses {tilky} (only). {only-sister} “I only have a sister.”' },
       { exercise: exercises[3] },
       { heading: 'Two captions by hand' },
-      { p: 'In the album the captions are in italics, *старший брат* and *молодший брат*. In joined writing both words have **ш**, **и** and **й** in a row at the end. **Ш** goes down three times, **и** and **й** twice each, and **й** has its short curve on top.' },
+      { p: 'The album captions are in italics, *старший брат* and *молодший брат*. The first word in each ends in **ш**, **и** and **й**. In joined writing, **Ш** has three downstrokes and **и** and **й** have two each. A short curve goes above **й**.' },
       { scene: joined('старший брат') },
       { scene: joined('молодший брат') },
-      { p: 'Copied once each on paper, the captions are ready for the album. With the models covered, can you write them again and count seven strokes down from **ш** to **й**?' },
+      { p: 'Once you’ve copied each caption on paper, can you cover the examples and write both again from memory? In each caption there should be seven downstrokes from **ш** to **й**.' },
     ] },
     { id: 'prints', title: 'The same door', blocks: [
       { p: 'Two loose prints have slipped out from behind the page. They show the same door and the same two people, many years apart. The colours of their clothes give them away.' },
       { pictures: [{ ...children, caption: 'The first print' }, { ...grown, caption: 'The second print' }] },
       { p: 'It’s Andrii and Olena. In the first print he’s a {khlopchyk} (little boy) and she’s a {divchynka} (little girl). In the second he’s a {khlopets} (young man) and she’s a {divchyna} (young woman). Both words fit teenagers too.' },
-      { p: 'A caption can point out that someone is in both prints. There you may see {takozh} (also). It means the same as **теж** (too). A caption under the second print could be {also-andrii} “This is also Andrii.”' },
+      { p: 'The caption under the second print could use {takozh} (also). It means the same as **теж** (too). {also-andrii} “This is also Andrii.”' },
       { exercise: exercises[4] },
       { p: 'Olena puts the first print away. Nina is still holding the second. The word {foto} is “photo”, and she says {nina-photo} “I have a photo.” She could also say {nina-maiu-photo} That means the same.' },
-      { p: '**Ма́ю** comes from {maty} (to have). It looks just like **ма́ти** (mother) under Mariia’s portrait, but it’s another word. You can say {maiu} about people too, but the word for a brother or sister then changes its form. Lesson 29 shows you how. Until then, **у ме́не є** is the easier choice for them.' },
+      { p: '**Ма́ю** comes from the verb {maty} (to have). The verb looks just like **ма́ти** (mother) under Mariia’s portrait. The word for “photo” stays the same in both sentences. After {maiu} the words for “brother” and “sister” change form. Lesson 29 shows you how. Until then, **у ме́не є** is easier when you’re talking about your family.' },
       { heading: 'Before they go' },
       { p: 'The last page of the album has four empty places, so Olena needs four prints. The word {malo} means “little, few, not enough”. Its opposite is {bahato}, “a lot”.' },
       { p: 'It’s dark outside. Nina asks {car-q} “Do you have a car?” A {mashyna} (car) would be nice, but Olena’s answer is {no}' },
       { pictures: [{ ...driverCard, caption: 'One of two cards on the board by the door' }] },
-      { p: 'Two drivers have left their cards on the board. The words {driver} (driver) are for a man and for a woman, and {nomer} is “number”. Olena once wrote down a good driver’s number. In her notebook it ends in 4759. Which card is it?' },
+      { p: 'Two drivers have left their cards on the board. The two words for “driver” are {driver}. The first is for a man and the second for a woman. The word {nomer} means “number”. Olena wrote down a good driver’s number in her notebook. It ends in 4759. Which card has that number?' },
       { exercise: exercises[5] },
       { p: 'Now they know which driver to call. But Nina has looked through the door and seen another word she can read, {metro} (metro).' },
       { pictures: [{ ...sign, caption: 'Across the street' }] },
@@ -349,13 +349,13 @@ export const lesson: Lesson = {
       { pictures: [
         { ...roleCard('Card A', { brother: true, sister: false }) }, { ...roleCard('Card B', { brother: true, sister: true }) },
       ] },
-      { p: 'With a partner, one of you picks up a card and keeps it hidden. The other asks two questions, first about a brother and then about a sister. Which card is it? The person with the card gives one full answer and one short one, then asks {and-you}' },
-      { p: 'On your own, you can ask each question aloud before you uncover the reply beside it.' },
+      { p: 'If you’re working with a partner, ask them to pick a card without showing you. To find out which card they have, ask about a brother first, then a sister. Your partner gives one full answer and one short one, then asks {and-you}' },
+      { p: 'On your own, hide both replies with a slip of paper. Ask each question aloud in Ukrainian, then uncover just that reply. Which card fits the answers?' },
       { table: [
         ['A brother?', '{have-brother}'], ['A sister?', '{no}'],
       ] },
       { p: 'Was the first answer enough to choose a card? No, because both people have a brother. Only the second question tells you that this is Card A.' },
-      { p: 'Sometimes a reply isn’t the one you were waiting for. Then you can put the question once more and look at the back of the card together.' },
+      { p: 'If an answer surprises you, ask again. You can check it against the portraits on the back of the card.' },
       { pictures: [backOf('Card A', ['brother']), backOf('Card B', ['brother', 'sister'])] },
       { p: 'Now it’s your turn to answer. You can be the person with Card B, or you can speak about your own family. Nobody needs to know which.' },
       { heading: 'A family from a legend' },
@@ -364,7 +364,7 @@ export const lesson: Lesson = {
     ] },
     { id: 'words', title: 'Words to take home', blocks: [
       { heading: 'Words to use' },
-      { p: 'With a brother or a sister, **у ме́не є** is the phrase to use for now. After {maiu} those words change.' },
+      { p: 'For now, **у ме́не є** lets you use the words for “brother” and “sister” just as you learnt them. After {maiu} both words change form.' },
       { list: cards('buty', 'ye', 'nemaie', 'have-brother', 'have-sister', 'maty', 'maiu', 'starshyi', 'molodshyi', 'tilky', 'bahato', 'malo', 'khlopets', 'divchyna', 'mashyna') },
       { heading: 'Words to recognise' },
       { list: cards('khlopchyk', 'divchynka', 'takozh') },

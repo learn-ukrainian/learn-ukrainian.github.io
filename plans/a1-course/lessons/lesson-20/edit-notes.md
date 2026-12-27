@@ -44,3 +44,33 @@ The plan has **Так, це Марко́.** for Olena’s first answer. In each 
 ## Language
 
 VESUM has every form. ULIF gives the stress, and its entries for **я** and **ти** give **ме́не** and **те́бе** after a preposition (Pravopys 2019 §108). **Ста́рший** is the first entry in ULIF, the one about age. The third entry, **старши́й**, is about rank. **Ді́вчина** and **та́кож** have two accepted stresses each, and the course list takes the first syllable. ULIF has no entry for **водійка**, so the word stands without a stress mark, as in lesson 14. VESUM has it, and Anna Ohoiko’s recording lets the learner hear it. **У** becomes **в** after a vowel (Pravopys 2019 §23).
+
+## English edit
+
+Editor: gpt-6.3-astra
+
+- Back in the album — “their parents” links the names to the cousins, and Olena’s brothers explain “our”.
+- Exercise 1 — the heading and sample question show which way to read a pair of names.
+- Short answers — the explanation now says where “there is” goes in the reply.
+- Short negative answer — “brother” and “sister” replace a rule that sounded as if every noun had to change.
+- The full answer — the introduction and the explanation follow the two speakers in the table.
+- Word order — the three parts of “I have a sister” show which word to swap.
+- A card for you — the cat links the picture to the card in two short sentences.
+- Exercise 2 — the instruction identifies the tick or cross to use for each reply.
+- Exercise 3 — the questions are about a friend and the answers about the learner.
+- Exercise 3 feedback — an English translation shows what each wrong choice would mean.
+- And you? — the explanation of the two prepositions now applies to Nina’s question.
+- Older and younger — “Tell the brothers apart” makes clear that Nina wants to recognise each one.
+- Nina’s sister — the absence of a brother explains “only”.
+- Two captions by hand — only the first word in each caption has the three letters at the end.
+- Handwriting practice — copying, writing from memory and checking the seven downstrokes are separate steps.
+- The same door — the second caption illustrates “also” directly.
+- Two ways to say “I have” — naming the verb avoids a vague “it”, and “photo” shows what stays the same.
+- Before they go — the explanation identifies the two words for a driver in the order heard.
+- Exercise 6 — each comparison has its own instruction, with four spaces for the prints and 4759 for the cards.
+- Exercise 6 questions — the questions now ask which word fits each pile and whether the digits match.
+- Exercise 7 — the English can prompt both parts when the learner practises alone.
+- Whose card is it? — the partner holds the hidden card so the learner knows who asks first.
+- Playing alone — a slip of paper hides both replies until the learner asks each question.
+- Checking a reply — “ask again” replaces a formal phrase and the portraits show how to check.
+- Words to use — naming “brother” and “sister” makes clear which words change form.
