@@ -1,414 +1,99 @@
 {
-  "links": {
-    "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Київ.wav": {
-      "status": 200
-    },
-    "https://commons.wikimedia.org/wiki/File:Uk-Андрій.ogg": {
-      "status": 200
-    },
-    "https://commons.wikimedia.org/wiki/File:Uk-Марія.ogg": {
-      "status": 200
-    },
-    "https://commons.wikimedia.org/wiki/File:Uk-журнал.ogg": {
-      "status": 200
-    },
-    "https://commons.wikimedia.org/wiki/File:Uk-жінка.ogg": {
-      "status": 200
-    },
-    "https://commons.wikimedia.org/wiki/File:Uk-у.ogg": {
-      "status": 200
-    },
-    "https://creativecommons.org/licenses/by-sa/4.0/": {
-      "status": 200
-    },
-    "https://creativecommons.org/licenses/by/3.0/us/": {
-      "status": 200
-    },
-    "https://honchar.org.ua/collections/detail/1128": {
-      "status": 200
-    },
-    "https://honchar.org.ua/collections/detail/2977": {
-      "status": 200
-    },
-    "https://www.ukrainianlessons.com/": {
-      "status": 200
-    },
-    "https://www.ukrainianlessons.com/express-support-to-ukrainians/": {
-      "status": 200
-    },
-    "https://www.ukrainianlessons.com/ph-education/": {
-      "status": 200
-    },
-    "https://www.ukrainianlessons.com/ph-essential/": {
-      "status": 200
-    },
-    "https://www.ukrainianlessons.com/ph-food/": {
-      "status": 200
-    },
-    "https://www.ukrainianlessons.com/ph-language/": {
-      "status": 200
-    },
-    "https://www.ukrainianlessons.com/ph-needs/": {
-      "status": 200
-    },
-    "https://www.ukrainianlessons.com/ph-places/": {
-      "status": 200
-    },
-    "https://www.ukrainianlessons.com/ukrainian-alphabet/": {
-      "status": 200
-    },
-    "https://www.youtube.com/watch?v=1D-6MIw3OXY": {
-      "status": 200,
-      "title": "Ukrainian Alphabet: How to pronounce Ш in Ukrainian"
-    },
-    "https://www.youtube.com/watch?v=9JdIBYCTWGw": {
-      "status": 200,
-      "title": "Ukrainian Alphabet: How to pronounce Ю in Ukrainian"
-    },
-    "https://www.youtube.com/watch?v=O0bwRyyBQSc": {
-      "status": 200,
-      "title": "Ukrainian Alphabet: How to pronounce Є in Ukrainian"
-    },
-    "https://www.youtube.com/watch?v=UcjdjQXhAY8": {
-      "status": 200,
-      "title": "Ukrainian Alphabet: How to pronounce Ї in Ukrainian"
-    },
-    "https://www.youtube.com/watch?v=UsJkbdsY2RA": {
-      "status": 200,
-      "title": "Ukrainian Alphabet: How to pronounce Ч in Ukrainian"
-    },
-    "https://www.youtube.com/watch?v=dIrGVcqPwqM": {
-      "status": 200,
-      "title": "Ukrainian Alphabet: How to pronounce Ж in Ukrainian"
-    }
+ "links": {
+  "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Київ.wav": { "status": 200 },
+  "https://commons.wikimedia.org/wiki/File:Uk-Андрій.ogg": { "status": 200 },
+  "https://commons.wikimedia.org/wiki/File:Uk-Марія.ogg": { "status": 200 },
+  "https://commons.wikimedia.org/wiki/File:Uk-журнал.ogg": { "status": 200 },
+  "https://commons.wikimedia.org/wiki/File:Uk-жінка.ogg": { "status": 200 },
+  "https://commons.wikimedia.org/wiki/File:Uk-у.ogg": { "status": 200 },
+  "https://creativecommons.org/licenses/by-sa/4.0/": { "status": 200 },
+  "https://creativecommons.org/licenses/by/3.0/us/": { "status": 200 },
+  "https://honchar.org.ua/collections/detail/1128": { "status": 200 },
+  "https://honchar.org.ua/collections/detail/2977": { "status": 200 },
+  "https://www.ukrainianlessons.com/": { "status": 200 },
+  "https://www.ukrainianlessons.com/episode4/": { "status": 200 },
+  "https://www.ukrainianlessons.com/express-support-to-ukrainians/": { "status": 200 },
+  "https://www.ukrainianlessons.com/ph-education/": { "status": 200 },
+  "https://www.ukrainianlessons.com/ph-essential/": { "status": 200 },
+  "https://www.ukrainianlessons.com/ph-food/": { "status": 200 },
+  "https://www.ukrainianlessons.com/ph-language/": { "status": 200 },
+  "https://www.ukrainianlessons.com/ph-needs/": { "status": 200 },
+  "https://www.ukrainianlessons.com/ph-places/": { "status": 200 },
+  "https://www.ukrainianlessons.com/ukrainian-alphabet/": { "status": 200 },
+  "https://www.youtube.com/watch?v=1D-6MIw3OXY": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Ш in Ukrainian" },
+  "https://www.youtube.com/watch?v=9JdIBYCTWGw": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Ю in Ukrainian" },
+  "https://www.youtube.com/watch?v=O0bwRyyBQSc": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Є in Ukrainian" },
+  "https://www.youtube.com/watch?v=UcjdjQXhAY8": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Ї in Ukrainian" },
+  "https://www.youtube.com/watch?v=UsJkbdsY2RA": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Ч in Ukrainian" },
+  "https://www.youtube.com/watch?v=dIrGVcqPwqM": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Ж in Ukrainian" }
+ },
+ "ukrainian": {
+  "sha256": "89a12a5c1984872e445d1d593eccdfcc2dd7459b0c2a82bd31485f9c6590b91a",
+  "words": {
+   "андрій": { "lemmas": [ "Андрій" ], "stress": [ "андрі́й" ], "name": "always" },
+   "будь": { "lemmas": [ "бути" ], "stress": [] },
+   "вас": { "lemmas": [ "ви" ], "stress": [] },
+   "день": { "lemmas": [ "день" ], "stress": [] },
+   "до": { "lemmas": [ "до" ], "stress": [] },
+   "добрий": { "lemmas": [ "добрий", "добрити" ], "stress": [ "до́брий", "добри́й" ] },
+   "друг": { "lemmas": [ "друг" ], "stress": [] },
+   "друзі": { "lemmas": [ "Друзь", "друг", "друза" ], "stress": [ "дру́зі" ], "name": "perhaps" },
+   "дуже": { "lemmas": [ "дуже", "дужий" ], "stress": [ "ду́же" ] },
+   "дякувати": { "lemmas": [ "дякувати" ], "stress": [ "дя́кувати", "дякува́ти" ] },
+   "дякую": { "lemmas": [ "дякувати" ], "stress": [ "дя́кую", "дяку́ю" ] },
+   "живу": { "lemmas": [ "живий", "жити" ], "stress": [ "живу́" ] },
+   "жити": { "lemmas": [ "жити" ], "stress": [ "жи́ти" ] },
+   "журнал": { "lemmas": [ "журнал" ], "stress": [ "журна́л" ] },
+   "жінка": { "lemmas": [ "жінка" ], "stress": [ "жі́нка" ] },
+   "звати": { "lemmas": [ "звати" ], "stress": [ "зва́ти" ] },
+   "києві": { "lemmas": [ "Кий", "Київ", "кий" ], "stress": [ "ки́єві" ], "name": "always" },
+   "київ": { "lemmas": [ "Київ", "кий" ], "stress": [ "ки́їв", "киї́в" ], "name": "perhaps" },
+   "ласка": { "lemmas": [ "ласка" ], "stress": [ "ла́ска" ] },
+   "марія": { "lemmas": [ "Марія" ], "stress": [ "марі́я" ], "name": "always" },
+   "мене": { "lemmas": [ "Мен", "я" ], "stress": [ "ме́не", "мене́" ], "name": "perhaps" },
+   "побачення": { "lemmas": [ "побачення" ], "stress": [ "поба́чення" ] },
+   "повторити": { "lemmas": [ "повторити" ], "stress": [ "повтори́ти" ] },
+   "повторіть": { "lemmas": [ "повторити" ], "stress": [ "повторі́ть" ] },
+   "подруга": { "lemmas": [ "подруга" ], "stress": [ "по́друга" ] },
+   "село": { "lemmas": [ "село" ], "stress": [ "село́" ] },
+   "україна": { "lemmas": [ "Україна", "україна" ], "stress": [ "украї́на" ], "name": "perhaps" },
+   "хліб": { "lemmas": [ "хліб" ], "stress": [] },
+   "чоловік": { "lemmas": [ "чоловік" ], "stress": [ "чолові́к" ] },
+   "школа": { "lemmas": [ "Школа", "школа" ], "stress": [ "шко́ла" ], "name": "perhaps" },
+   "як": { "lemmas": [ "як" ], "stress": [] },
+   "їжа": { "lemmas": [ "їжа" ], "stress": [ "ї́жа" ] }
   },
-  "ukrainian": {
-    "sha256": "89a12a5c1984872e445d1d593eccdfcc2dd7459b0c2a82bd31485f9c6590b91a",
-    "words": {
-      "андрій": {
-        "lemmas": [
-          "Андрій"
-        ],
-        "stress": [
-          "андрі́й"
-        ],
-        "name": "always"
-      },
-      "будь": {
-        "lemmas": [
-          "бути"
-        ],
-        "stress": []
-      },
-      "вас": {
-        "lemmas": [
-          "ви"
-        ],
-        "stress": []
-      },
-      "день": {
-        "lemmas": [
-          "день"
-        ],
-        "stress": []
-      },
-      "до": {
-        "lemmas": [
-          "до"
-        ],
-        "stress": []
-      },
-      "добрий": {
-        "lemmas": [
-          "добрий",
-          "добрити"
-        ],
-        "stress": [
-          "до́брий",
-          "добри́й"
-        ]
-      },
-      "друг": {
-        "lemmas": [
-          "друг"
-        ],
-        "stress": []
-      },
-      "друзі": {
-        "lemmas": [
-          "Друзь",
-          "друг",
-          "друза"
-        ],
-        "stress": [
-          "дру́зі"
-        ],
-        "name": "perhaps"
-      },
-      "дуже": {
-        "lemmas": [
-          "дуже",
-          "дужий"
-        ],
-        "stress": [
-          "ду́же"
-        ]
-      },
-      "дякувати": {
-        "lemmas": [
-          "дякувати"
-        ],
-        "stress": [
-          "дя́кувати",
-          "дякува́ти"
-        ]
-      },
-      "дякую": {
-        "lemmas": [
-          "дякувати"
-        ],
-        "stress": [
-          "дя́кую",
-          "дяку́ю"
-        ]
-      },
-      "живу": {
-        "lemmas": [
-          "живий",
-          "жити"
-        ],
-        "stress": [
-          "живу́"
-        ]
-      },
-      "жити": {
-        "lemmas": [
-          "жити"
-        ],
-        "stress": [
-          "жи́ти"
-        ]
-      },
-      "журнал": {
-        "lemmas": [
-          "журнал"
-        ],
-        "stress": [
-          "журна́л"
-        ]
-      },
-      "жінка": {
-        "lemmas": [
-          "жінка"
-        ],
-        "stress": [
-          "жі́нка"
-        ]
-      },
-      "звати": {
-        "lemmas": [
-          "звати"
-        ],
-        "stress": [
-          "зва́ти"
-        ]
-      },
-      "києві": {
-        "lemmas": [
-          "Кий",
-          "Київ",
-          "кий"
-        ],
-        "stress": [
-          "ки́єві"
-        ],
-        "name": "always"
-      },
-      "київ": {
-        "lemmas": [
-          "Київ",
-          "кий"
-        ],
-        "stress": [
-          "ки́їв",
-          "киї́в"
-        ],
-        "name": "perhaps"
-      },
-      "ласка": {
-        "lemmas": [
-          "ласка"
-        ],
-        "stress": [
-          "ла́ска"
-        ]
-      },
-      "марія": {
-        "lemmas": [
-          "Марія"
-        ],
-        "stress": [
-          "марі́я"
-        ],
-        "name": "always"
-      },
-      "мене": {
-        "lemmas": [
-          "Мен",
-          "я"
-        ],
-        "stress": [
-          "ме́не",
-          "мене́"
-        ],
-        "name": "perhaps"
-      },
-      "побачення": {
-        "lemmas": [
-          "побачення"
-        ],
-        "stress": [
-          "поба́чення"
-        ]
-      },
-      "повторити": {
-        "lemmas": [
-          "повторити"
-        ],
-        "stress": [
-          "повтори́ти"
-        ]
-      },
-      "повторіть": {
-        "lemmas": [
-          "повторити"
-        ],
-        "stress": [
-          "повторі́ть"
-        ]
-      },
-      "подруга": {
-        "lemmas": [
-          "подруга"
-        ],
-        "stress": [
-          "по́друга"
-        ]
-      },
-      "село": {
-        "lemmas": [
-          "село"
-        ],
-        "stress": [
-          "село́"
-        ]
-      },
-      "україна": {
-        "lemmas": [
-          "Україна",
-          "україна"
-        ],
-        "stress": [
-          "украї́на"
-        ],
-        "name": "perhaps"
-      },
-      "хліб": {
-        "lemmas": [
-          "хліб"
-        ],
-        "stress": []
-      },
-      "чоловік": {
-        "lemmas": [
-          "чоловік"
-        ],
-        "stress": [
-          "чолові́к"
-        ]
-      },
-      "школа": {
-        "lemmas": [
-          "Школа",
-          "школа"
-        ],
-        "stress": [
-          "шко́ла"
-        ],
-        "name": "perhaps"
-      },
-      "як": {
-        "lemmas": [
-          "як"
-        ],
-        "stress": []
-      },
-      "їжа": {
-        "lemmas": [
-          "їжа"
-        ],
-        "stress": [
-          "ї́жа"
-        ]
-      }
-    },
-    "russianisms": [],
-    "phrases": [],
-    "right": []
-  },
-  "sound": {
-    "/audio/a1/lesson-01/kyiv.mp3": {
-      "text": "Ки́їв",
-      "sha256": "6273cc8f452c33811b1bfcb62ee9826d76062232139d15ed8f391b896f17c8f7",
-      "seconds": 0.58,
-      "wait": 0.05,
-      "loudness": -19.2,
-      "edge": -57.1,
-      "word": "Ки́їв",
-      "said": "київ",
-      "instead": "киї",
-      "by": -8.7,
-      "away": 0.0,
-      "vowels": [
-        [
-          1,
-          3.51,
-          13.29
-        ]
-      ],
-      "stress": [
-        [
-          1,
-          2,
-          13.8
-        ]
-      ],
-      "listened": true,
-      "listener": "project owner"
-    },
-    "/audio/a1/lesson-05/diakuiu.mp3": {
-      "text": "Дя́кую!",
-      "sha256": "e4aff973c3c9b695f5e205d26fc39c6c655629a6d9404c4ca8e7f6e00ab1ae3b",
-      "seconds": 0.75,
-      "wait": 0.07,
-      "loudness": -18.4,
-      "edge": -74.5,
-      "fall_ms": 80,
-      "word": "Дя́кую!",
-      "said": "дякую",
-      "instead": "якую",
-      "by": -8.1,
-      "away": 0.0,
-      "vowels": [],
-      "stress": [
-        [
-          1,
-          3,
-          24.5
-        ]
-      ],
-      "listened": true,
-      "listener": "project owner"
-    }
-  }
+  "russianisms": [],
+  "phrases": [],
+  "right": []
+ },
+ "sound": {
+  "/audio/a1/lesson-01/andrii.mp3": { "text": "Андрі́й", "sha256": "750efaad6068d651b972bbc66ba8f48861f42e18c048db4be7e22b53009cfd20", "seconds": 0.77, "wait": 0.05, "loudness": -18.0, "edge": -34.9, "fall_ms": 140, "word": "Андрі́й", "said": "андрії", "instead": "андрі", "by": -7.9, "away": 0.22, "vowels": [ [ 4, 2.2, 13.15 ] ], "stress": [ [ 4, 0, -22.6 ] ] },
+  "/audio/a1/lesson-01/dobryi-den.mp3": { "text": "До́брий день!", "sha256": "c00b70d51a29c44ff72b3aaba14ca3c8611eb002045e1992f2e71f86c3d9fb1c", "seconds": 0.99, "wait": 0.06, "loudness": -17.8, "edge": -72.3, "fall_ms": 130, "word": "До́брий день!", "said": "добрий день", "instead": "добрій день", "by": -7.9, "away": 0.0, "vowels": [ [ 4, 3.85, 13.99 ] ], "stress": [ [ 1, 4, -24.0 ] ] },
+  "/audio/a1/lesson-01/kyiv.mp3": { "text": "Ки́їв", "sha256": "6273cc8f452c33811b1bfcb62ee9826d76062232139d15ed8f391b896f17c8f7", "seconds": 0.58, "wait": 0.05, "loudness": -19.2, "edge": -57.1, "fall_ms": 110, "word": "Ки́їв", "said": "київ", "instead": "киї", "by": -8.7, "away": 0.0, "vowels": [ [ 1, 3.51, 13.29 ] ], "stress": [ [ 1, 2, 13.8 ] ], "listened": true, "listener": "project owner" },
+  "/audio/a1/lesson-01/mene-zvaty.mp3": { "text": "Мене́ зва́ти …", "sha256": "8f8dc22b91c33c24dd2654dfe382f504af8c0759cad6b29c42bc6298243a6702", "seconds": 1.28, "wait": 0.07, "loudness": -17.8, "edge": -72.7, "fall_ms": 90, "word": "Мене́ зва́ти …", "said": "мене звати", "instead": "мене зват", "by": -7.1, "away": 0.0, "vowels": [ [ 9, 4.85, 12.67 ] ], "stress": [ [ 3, 1, -22.3 ], [ 7, 9, -29.5 ] ] },
+  "/audio/a1/lesson-01/vowel-u.mp3": { "text": "у", "sha256": "42bed9a4c8c7b98b8f57994914c4af642cbda9de9a714ab5678d5437b2dcc12c", "seconds": 0.72, "wait": 0.07, "loudness": -18.1, "edge": -55.5, "fall_ms": 230, "word": "у", "said": "у", "instead": "у", "by": 0.0, "away": 0.0, "vowels": [], "stress": [] },
+  "/audio/a1/lesson-01/yak-vas-zvaty.mp3": { "text": "Як вас зва́ти?", "sha256": "a63fa7e6f389fa0e67635495821f09ca9243dc1059c98327be5fdccc74a921f4", "seconds": 1.33, "wait": 0.07, "loudness": -18.3, "edge": -81.5, "fall_ms": 80, "word": "Як вас зва́ти?", "said": "як вас звати", "instead": "як вась звати", "by": -6.0, "away": 0.0, "vowels": [ [ 11, 4.94, 12.52 ] ], "stress": [ [ 9, 11, -33.0 ] ] },
+  "/audio/a1/lesson-01/zhurnal.mp3": { "text": "журна́л", "sha256": "edbdc08aa8cacf76be5d4a13a2f310de2c9b110cdd7f5a6a9cfa6c4143e2eea9", "seconds": 1.08, "wait": 0.07, "loudness": -17.6, "edge": -46.3, "fall_ms": 230, "word": "журна́л", "said": "журнал", "instead": "журналь", "by": -8.2, "away": 0.0, "vowels": [], "stress": [ [ 4, 1, -37.5 ] ] },
+  "/audio/a1/lesson-05/cholovik.mp3": { "text": "чолові́к", "sha256": "98dc9cfb40b961858beab373aa1d69a5dbbd6f33d76f54814f17abc3215a870f", "seconds": 0.87, "wait": 0.09, "loudness": -19.5, "edge": -165.4, "fall_ms": 240, "word": "чолові́к", "said": "чоловік", "instead": "чолавік", "by": -8.5, "away": 0.0, "vowels": [ [ 5, 3.35, 14.48 ] ], "stress": [ [ 5, 1, -24.6 ] ] },
+  "/audio/a1/lesson-05/diakuiu.mp3": { "text": "Дя́кую!", "sha256": "e4aff973c3c9b695f5e205d26fc39c6c655629a6d9404c4ca8e7f6e00ab1ae3b", "seconds": 0.75, "wait": 0.07, "loudness": -18.4, "edge": -74.5, "fall_ms": 80, "word": "Дя́кую!", "said": "дякую", "instead": "якую", "by": -8.1, "away": 0.0, "vowels": [], "stress": [ [ 1, 3, 24.5 ] ], "listened": true, "listener": "project owner" },
+  "/audio/a1/lesson-05/druh.mp3": { "text": "друг", "sha256": "15be3045c136fb7142a574c2c78d6bc0b165963f1eb66c1c7d896422055aa7f5", "seconds": 0.93, "wait": 0.09, "loudness": -19.4, "edge": -166.6, "fall_ms": 60, "word": "друг", "said": "друг", "instead": "друх", "by": -5.1, "away": 0.0, "vowels": [], "stress": [] },
+  "/audio/a1/lesson-05/druzi.mp3": { "text": "дру́зі", "sha256": "ce1f7e1c74a008275b7b3242f76970a8add10b418405f27677dd82eaa29b1023", "seconds": 0.83, "wait": 0.09, "loudness": -19.5, "edge": -168.1, "fall_ms": 60, "word": "дру́зі", "said": "друзі", "instead": "друсі", "by": -9.2, "away": 0.0, "vowels": [], "stress": [ [ 2, 4, -31.6 ] ] },
+  "/audio/a1/lesson-05/duzhe.mp3": { "text": "ду́же", "sha256": "d1e6007934fb816bccf6cea591e7e1cd9c9cd362cad45cf481134e02cb5c77e0", "seconds": 0.49, "wait": 0.09, "loudness": -19.2, "edge": -165.7, "fall_ms": 50, "word": "ду́же", "said": "дуже", "instead": "душе", "by": -6.3, "away": 0.0, "vowels": [], "stress": [ [ 1, 3, -23.5 ] ] },
+  "/audio/a1/lesson-05/goodbye.mp3": { "text": "До поба́чення!", "sha256": "a602c6c7badb67458763fa1f1ef0577e7b8336219a5bd3eec0b47bebf2d25a26", "seconds": 1.1, "wait": 0.09, "loudness": -19.5, "edge": -167.7, "fall_ms": 50, "word": "До поба́чення!", "said": "до побачення", "instead": "до попачення", "by": -8.0, "away": 0.0, "vowels": [], "stress": [ [ 6, 11, -31.8 ] ] },
+  "/audio/a1/lesson-05/khlib.mp3": { "text": "хліб", "sha256": "92b2ae3a9ebcf4d6e2211f647de36789cf8af92de475814f5d5ce0780e15483f", "seconds": 0.71, "wait": 0.08, "loudness": -19.4, "edge": -166.6, "fall_ms": 40, "word": "хліб", "said": "хліб", "instead": "хліп", "by": -4.3, "away": 0.0, "vowels": [ [ 2, 3.27, 14.8 ] ], "stress": [] },
+  "/audio/a1/lesson-05/mariia.mp3": { "text": "Марі́я", "sha256": "9550f5b66a2d49ddeefd4d525b5929b7311c5033c811225fbac607a3798fcd14", "seconds": 1.41, "wait": 0.07, "loudness": -19.4, "edge": -166.2, "fall_ms": 270, "word": "Марі́я", "said": "марія", "instead": "морія", "by": -1.1, "away": 0.0, "vowels": [ [ 3, 1.97, 13.37 ] ], "stress": [ [ 3, 4, -21.3 ] ] },
+  "/audio/a1/lesson-05/podruha.mp3": { "text": "по́друга", "sha256": "ffc3fbe6e6cdb802afd04ec647bc4f72e12f6c29e83c5e63b5071f6f8831ae86", "seconds": 0.87, "wait": 0.09, "loudness": -19.4, "edge": -170.6, "fall_ms": 70, "word": "по́друга", "said": "подруга", "instead": "бодруга", "by": -6.3, "away": 0.0, "vowels": [], "stress": [ [ 1, 6, -27.7 ] ] },
+  "/audio/a1/lesson-05/povtoryty.mp3": { "text": "повтори́ти", "sha256": "c9eda9e15a05e35d70f32fc43cbb06a7c6439e1c7622db5f59453c8908c68358", "seconds": 1.09, "wait": 0.09, "loudness": -19.5, "edge": -167.1, "fall_ms": 50, "word": "повтори́ти", "said": "повторити", "instead": "бовторити", "by": -8.2, "away": 0.0, "vowels": [ [ 6, 3.94, 12.98 ], [ 8, 4.85, 13.0 ] ], "stress": [ [ 6, 4, -15.5 ] ] },
+  "/audio/a1/lesson-05/selo.mp3": { "text": "село́", "sha256": "4fc664bf777c7b62f4322f052d35d698a6fe5415989d2ac1dbfea53a79ad8fab", "seconds": 0.68, "wait": 0.09, "loudness": -19.6, "edge": -166.2, "fall_ms": 100, "word": "село́", "said": "село", "instead": "сел", "by": -8.1, "away": 0.0, "vowels": [], "stress": [ [ 3, 1, -32.7 ] ] },
+  "/audio/a1/lesson-05/shkola.mp3": { "text": "шко́ла", "sha256": "5610e29bd3d7eb50fd6e28aaa6020448bcffe204946f3c6c935bf4f957850828", "seconds": 0.87, "wait": 0.08, "loudness": -19.5, "edge": -166.5, "fall_ms": 170, "word": "шко́ла", "said": "школа", "instead": "школо", "by": -6.2, "away": 0.0, "vowels": [], "stress": [ [ 2, 4, -25.0 ] ] },
+  "/audio/a1/lesson-05/thanks.mp3": { "text": "Ду́же дя́кую!", "sha256": "976c5e41883ccbdc7a26651d1cd3092a9a844ae7dad4b1242a4fa66c0bef6808", "seconds": 1.25, "wait": 0.09, "loudness": -19.4, "edge": -167.6, "fall_ms": 70, "word": "Ду́же дя́кую!", "said": "дуже дякую", "instead": "душе дякую", "by": -7.8, "away": 0.0, "vowels": [], "stress": [ [ 1, 3, -34.1 ], [ 6, 8, 22.6 ] ] },
+  "/audio/a1/lesson-05/ukraina.mp3": { "text": "Украї́на", "sha256": "e7f6021ca465d5d4d9fa58c734462edf484573d1d756cb05a084744ca8d07dc4", "seconds": 0.91, "wait": 0.09, "loudness": -19.4, "edge": -166.9, "fall_ms": 70, "word": "Украї́на", "said": "україна", "instead": "україн", "by": -7.8, "away": 0.0, "vowels": [], "stress": [ [ 4, 3, -24.3 ] ] },
+  "/audio/a1/lesson-05/welcome.mp3": { "text": "Будь ла́ска.", "sha256": "19d2d64d849e12d7d9f835e407fc51cdabb19f1374cb653a6d2dc629966f2aff", "seconds": 0.96, "wait": 0.09, "loudness": -19.7, "edge": -166.3, "fall_ms": 90, "word": "Будь ла́ска.", "said": "будь ласка", "instead": "пудь ласка", "by": -5.9, "away": 0.0, "vowels": [], "stress": [ [ 6, 9, -31.8 ] ] },
+  "/audio/a1/lesson-05/yizha.mp3": { "text": "ї́жа", "sha256": "68065de3bce3dc09ab372d537ca2489fa48a695224833a673e4115954698efbd", "seconds": 0.84, "wait": 0.09, "loudness": -19.5, "edge": -166.4, "fall_ms": 130, "word": "ї́жа", "said": "їжа", "instead": "їша", "by": -7.8, "away": 0.0, "vowels": [], "stress": [ [ 0, 2, -29.1 ] ] },
+  "/audio/a1/lesson-05/zhinka.mp3": { "text": "жі́нка", "sha256": "389ee85a00691362f9c9e7b53efede19207f152dc2a6d7842bcd95b8e47c8e2d", "seconds": 1.1, "wait": 0.09, "loudness": -19.4, "edge": -166.2, "fall_ms": 150, "word": "жі́нка", "said": "жінка", "instead": "жінк", "by": -6.6, "away": 0.0, "vowels": [ [ 1, 3.12, 14.95 ] ], "stress": [ [ 1, 4, -34.0 ] ] },
+  "/audio/a1/lesson-05/zhyvu.mp3": { "text": "живу́", "sha256": "181bc677704a5b28ba7dbf5beb1d50e9ba24e7fac3b7c38c1546529f4ee60e0b", "seconds": 0.76, "wait": 0.05, "loudness": -19.1, "edge": -165.0, "fall_ms": 50, "word": "живу́", "said": "живу", "instead": "жіву", "by": -9.0, "away": 0.0, "vowels": [], "stress": [ [ 3, 1, -31.0 ] ] }
+ },
+ "sound_recorded_at": "2026-12-27T08:57:04+00:00",
+ "sound_check_run": { "run_id": "a4f4ae370f254eb7a6aad73088a3e42c", "runner": "cto-snd05b", "host": "main-server", "recorded_at": "2026-12-27T08:57:04+00:00", "sound_sha256": "sha256-b64:-LAf1OY934gGY04GWoPnivbDeEcYQui3c4rrBm4H8mk", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
