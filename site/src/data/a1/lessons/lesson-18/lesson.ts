@@ -5,12 +5,14 @@ import { back, cover, cue, head, print } from './pictures';
 
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
-const holos = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
+const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 const bare = (text: string) => text.replaceAll('́', '');
 const ohoiko = (uk: string, en: string, page = 'ph-essential') => ({ uk, en, voice: 'anna', source: anna + page + '/' });
 const shtooka = (uk: string, en: string, voice = 'halia') => ({ uk, en, voice, source: commons + 'Uk-' + bare(uk) + '.ogg' });
-const line = (uk: string, en: string, voice = 'female-mezzo-senior-warm') => ({ uk, en, voice, source: holos });
-const nina = (uk: string, en: string) => line(uk, en, 'female-contralto-adult-bright');
+const google = (name: string) => (uk: string, en: string) => ({ uk, en, voice: `computer-${name}`, source: gemini });
+const leda = google('Leda');
+const zephyr = google('Zephyr');
+const puck = google('Puck');
 
 export const recordings = {
   brat: ohoiko('брат', 'brother'),
@@ -34,33 +36,33 @@ export const recordings = {
   moia: shtooka('моя́', 'my'),
   moie: shtooka('моє́', 'my'),
   moi: shtooka('мої́', 'my'),
-  photo: line('Це моє́ фо́то.', 'This is my photo.'),
-  who: nina('А хто це?', 'And who’s this?'),
-  brotherName: line('Це мій брат Андрі́й.', 'This is my brother Andrii.'),
-  'and-this': nina('А це?', 'And this?'),
-  note: nina('Це моя́ сестра́ Оле́на.', 'This is my sister Olena.'),
-  me: line('Так, це я!', 'Yes, that’s me!'),
-  brother: line('Це мій брат.', 'This is my brother.'),
-  her: line('Це моя́ сестра́.', 'This is my sister.', 'male-baritone-young-even'),
-  grands: line('Це моя́ бабу́ся, а це мій діду́сь.', 'This is my grandmother and this is my grandfather.'),
-  kids: line('Це мої́ ді́ти.', 'These are my children.'),
-  myMum: line('Це моя́ ма́ма.', 'This is my mum.'),
-  where: nina('Де фо́то?', 'Where’s the photo?'),
-  here: line('Воно́ тут.', 'It’s here.'),
-  isMum: line('Чи це ма́ма?', 'Is this Mum?'),
+  photo: leda('Це моє́ фо́то.', 'This is my photo.'),
+  who: zephyr('А хто це?', 'And who’s this?'),
+  brotherName: leda('Це мій брат Андрі́й.', 'This is my brother Andrii.'),
+  'and-this': zephyr('А це?', 'And this?'),
+  note: zephyr('Це моя́ сестра́ Оле́на.', 'This is my sister Olena.'),
+  me: leda('Так, це я!', 'Yes, that’s me!'),
+  brother: leda('Це мій брат.', 'This is my brother.'),
+  her: puck('Це моя́ сестра́.', 'This is my sister.'),
+  grands: leda('Це моя́ бабу́ся, а це мій діду́сь.', 'This is my grandmother and this is my grandfather.'),
+  kids: leda('Це мої́ ді́ти.', 'These are my children.'),
+  myMum: leda('Це моя́ ма́ма.', 'This is my mum.'),
+  where: zephyr('Де фо́то?', 'Where’s the photo?'),
+  here: leda('Воно́ тут.', 'It’s here.'),
+  isMum: zephyr('Чи це ма́ма?', 'Is this Mum?'),
   tak: ohoiko('так', 'yes'),
-  choice: line('Ма́ма або́ та́то.', 'Mum or Dad.'),
-  'tse-mii-znaiomyi': line('Це мій знайо́мий.', 'This is a man I know.'),
-  'tse-moia-znaioma': line('Це моя́ знайо́ма.', 'This is a woman I know.'),
-  'and-ukrainian': line('А украї́нська?', 'And Ukrainian?'),
+  choice: zephyr('Ма́ма або́ та́то.', 'Mum or Dad.'),
+  'tse-mii-znaiomyi': leda('Це мій знайо́мий.', 'This is a man I know.'),
+  'tse-moia-znaioma': leda('Це моя́ знайо́ма.', 'This is a woman I know.'),
+  'and-ukrainian': zephyr('А украї́нська?', 'And Ukrainian?'),
   trokhy: shtooka('тро́хи', 'a little'),
-  too: nina('Я теж.', 'Me too.'),
+  too: puck('Я теж.', 'Me too.'),
   vybachte: ohoiko('Ви́бачте!', 'Excuse me!'),
   lost: ohoiko('Я не розумі́ю.', 'I don’t understand.', 'ph-language'),
-  askFirst: line('Мо́жна запита́ти?', 'May I ask a question?'),
+  askFirst: zephyr('Мо́жна запита́ти?', 'May I ask a question?'),
   unknown: ohoiko('Я не зна́ю.', 'I don’t know.'),
-  toAsk: line('Тре́ба запита́ти.', 'I need to ask.'),
-  toSay: line('Тре́ба сказа́ти.', 'I need to say it.'),
+  toAsk: zephyr('Тре́ба запита́ти.', 'I need to ask.'),
+  toSay: zephyr('Тре́ба сказа́ти.', 'I need to say it.'),
   excuse: shtooka('ви́бачити', 'to excuse'),
   rozumity: ohoiko('розумі́ти', 'to understand'),
   permission: shtooka('мо́жна', 'it’s allowed'),
@@ -68,6 +70,10 @@ export const recordings = {
   say: shtooka('сказа́ти', 'to say'),
   need: shtooka('тре́ба', 'it’s necessary'),
   znaty: ohoiko('зна́ти', 'to know'),
+  myParents: leda('Це мої́ батьки́.', 'These are my parents.'),
+  mySon: puck('Це мій син.', 'This is my son.'),
+  myWifeChild: puck('Це моя́ дружи́на. Це моя́ дити́на.', 'This is my wife. This is my child.'),
+  mySisterOlena: puck('Це моя́ сестра́ Оле́на.', 'This is my sister Olena.'),
 };
 type Key = keyof typeof recordings;
 const keys = Object.keys(recordings) as Key[];
@@ -90,24 +96,24 @@ const relations: [Key, Parameters<typeof head>[0], string][] = [
 const forms = ['mii', 'moia', 'moie', 'moi'] as const;
 type Form = typeof forms[number];
 const fits = { mii: 'a masculine noun', moia: 'a feminine noun', moie: 'a neuter noun', moi: 'a plural noun' };
-function possessive(noun: Key, form: Form, reason: string, gap = false, reply?: Key) {
+function possessive(noun: Key, form: Form, reason: string, gap: boolean, reply: Key) {
   const phrase = `${uk(form)} ${uk(noun)}`;
   return {
     question: gap ? `${noun === 'foto' ? 'One photo. ' : ''}Це ___ ${uk(noun)}.` : `Which form of “my” goes with ${uk(noun)}${noun === 'foto' ? ' (one photo)' : ''}?`,
     options: forms.map(key => ({ text: uk(key), correct: key === form })),
     optionWhy: forms.map(key => key === form ? `${reason} Це ${phrase}.` :
       noun === 'foto' && key === 'moi' ? 'That would mean several photos. This caption is for one.' : `${uk(key)} goes with ${fits[key]}.`),
-    sounds: reply ? [sound(reply)] : [sound(form), sound(noun)],
+    sounds: [sound(reply)],
   };
 }
 const captions = [
   possessive('foto', 'moie', 'The word for photo is neuter.', false, 'photo'),
   possessive('sister', 'moia', 'The word for sister is feminine.', false, 'her'),
-  possessive('parents', 'moi', 'The word for parents is plural.'),
+  possessive('parents', 'moi', 'The word for parents is plural.', false, 'myParents'),
   possessive('brat', 'mii', 'The word for brother is masculine.', false, 'brother'),
 ];
 const gaps = [
-  possessive('syn', 'mii', 'The word for son is masculine.', true),
+  possessive('syn', 'mii', 'The word for son is masculine.', true, 'mySon'),
   possessive('mama', 'moia', 'The word for mum is feminine.', true, 'myMum'),
   possessive('foto', 'moie', 'The word for photo is neuter.', true, 'photo'),
   possessive('children', 'moi', 'The word for children is plural, even with everyone in one photo.', true, 'kids'),
@@ -194,7 +200,7 @@ export const lesson: Lesson = {
         ['Nina', '{who}', 'And who’s this?'],
         ['Olena', '{brotherName}', 'This is my brother Andrii.'],
         ['Nina', '{and-this}', 'And this?'],
-        ['Olena', '**Це мої́ батьки́.**', 'These are my parents.'],
+        ['Olena', '{myParents}', 'These are my parents.'],
         ['Nina reads', '{note}', 'This is my sister Olena.'],
         ['Olena', '{me}', 'Yes, that’s me!'],
       ] },
@@ -215,8 +221,8 @@ export const lesson: Lesson = {
       { p: 'As Olena you say {brother} “This is my brother.” As Andrii you say {her} “This is my sister.”' },
       { p: 'What if Olena points to the print itself? What if she points to both parents? A slip of paper over the second column gives you a chance to supply each caption first.' },
       { head: ['Noun', 'Caption'], table: [
-        ['{brat}', '**Це мій брат.**'], ['{sister}', '**Це моя́ сестра́.**'],
-        ['{foto}', '**Це моє́ фо́то.**'], ['{parents}', '**Це мої́ батьки́.**'],
+        ['{brat}', '{brother}'], ['{sister}', '{her}'],
+        ['{foto}', '{photo}'], ['{parents}', '{myParents}'],
       ] },
       { heading: 'Four forms of “my”' },
       { p: 'The noun after “my” decides the form. It makes no difference who speaks. Both Olena and Andrii can point to Marko and say **мій брат**.' },
@@ -233,11 +239,11 @@ export const lesson: Lesson = {
       { pictures: [{ ...cue('Olena', ['Hanna', 'Ostap']), caption: 'Olena points to Hanna and Ostap.' }] },
       { p: '{grands} “This is my grandmother and this is my grandfather.” Here **а** takes us from one person to the next.' },
       { pictures: [{ ...cue('Bohdan', ['Andrii']), caption: 'Bohdan points to Andrii.' }] },
-      { p: '**Це мій син.** “This is my son.” The word you heard on Marko’s card fits Andrii too.' },
+      { p: '{mySon} “This is my son.” The word you heard on Marko’s card fits Andrii too.' },
       { scene: print(true) },
       { p: 'A smaller print slips out. Andrii is in green again. He’s with his wife Iryna and their little girl, Sofiia.' },
       { pictures: [{ ...cue('Andrii', ['Iryna', 'Sofiia'], true), caption: 'Andrii introduces Iryna first, then Sofiia.' }] },
-      { p: '**Це моя́ дружи́на. Це моя́ дити́на.** “This is my wife. This is my child.”' },
+      { p: '{myWifeChild} “This is my wife. This is my child.”' },
       { words: [{ ...cards('wife')[0], image: head('Iryna') }, { ...cards('child')[0], image: head('Sofiia') }] },
       { pictures: [{ ...cue('Mariia', ['Andrii', 'Olena', 'Marko']), caption: 'Back at the first print, Mariia points to all three in front.' }] },
       { p: '{kids} “These are my children.” Even when they’re grown up, they’re still her children.' },
@@ -278,8 +284,8 @@ export const lesson: Lesson = {
       { p: 'On your own, you can slide a sheet of paper down the screen to uncover one reply at a time. With a partner, one of you can point and the other can speak. After the third line, swap roles.' },
       { p: 'Olena, the print itself. {photo}' },
       { p: 'Olena, the man in green. {brotherName}' },
-      { p: 'Olena, the couple on the right. **Це мої́ батьки́.**' },
-      { p: 'Andrii, the woman in red. **Це моя́ сестра́ Оле́на.**' },
+      { p: 'Olena, the couple on the right. {myParents}' },
+      { p: 'Andrii, the woman in red. {mySisterOlena}' },
       { p: 'Two checks for each line. Did your word for “my” fit the noun? Could the person you were playing really say it? If you have a photo of your own you’d like to use, which of those lines would you keep?' },
       { heading: 'Back at the evening class' },
       { p: 'Two cards from lesson 10 have fallen out of the album. They’re for people you know. With the English covered, which card would fit a man at the desk? Which would fit a woman?' },
@@ -311,7 +317,7 @@ export const lesson: Lesson = {
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the [family words](${anna}vocabulary-family/), [parents](${anna}ph-children/), the line about [understanding](${anna}ph-language/) and the [essential words and phrases](${anna}ph-essential/), including the words for spelling.`,
       `Halia Raptova reads ${new Intl.ListFormat('en').format(halia)}. Zhenia Muzyka reads ${link('andrii')} and ${link('olena')}. Nicolas Vion recorded them for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
       `Po ukraińsku (Andriana) reads ${link('foto')} for Lingua Libre ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The recordings from Wikimedia Commons and Ukrainian Lessons were trimmed and their volume adjusted.`,
-      `The conversations also use a computer-made voice. HolosTTS uses [voices donated to Mozilla Common Voice Ukrainian](${holos}) ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `Some of the sentences are read by three computer-made voices from [Google Gemini](${gemini}), called Leda, Zephyr and Puck.`,
       'Learn Ukrainian drew the album and the portraits. Two of our drawings are based on objects in the Ivan Honchar Museum in Kyiv. The framed picture draws on [The Family of Pavlo Petrenko](https://honchar.org.ua/collections/detail/1180) by Panas Yarmolenko, 1941. The birds follow a [toy whistle](https://honchar.org.ua/collections/detail/1121) by Yurii Iliuk, Kosiv, 1995. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],
   },
