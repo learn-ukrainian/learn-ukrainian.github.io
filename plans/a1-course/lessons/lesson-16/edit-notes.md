@@ -43,3 +43,11 @@ The teacher confirmed the six repairs in the changed passages and the phone view
 The English editor confirmed all ten changes and the teacher confirmed the picture order. The teacher and editor both suggested addressing the learner directly in the explanation of repetition. I kept Nina there because she makes the same request in the opening conversation. The speaker labelled “You” gets to try her line. I also kept the repeated name by the pencil and the short transition to Mariia’s reading. Neither changes who does what in the pictures.
 
 The [Ukrainian check](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14834#issuecomment-8117362524) approved the revised page. The [closing reader](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14834#issuecomment-8118177714) tried every exercise both ways at 430 and 1280 pixels and checked the recordings against the sound run. The browser check establishes playback. The sound run supplies the pronunciation measurements.
+
+## The Google voices and the readings after them
+
+The whole lines moved from our own computer voice to the Google voices Leda and Zephyr. The credits changed with them, so the teacher read the page again and the Ukrainian check looked at it again. Neither asked for a change. The teacher would name in the credits which lines the two voices read. The text stays as it was approved.
+
+The first cut of these recordings left 20 to 40 ms of the quiet behind the last sound, and the sound check could not tell nine of them from a line that breaks off. In the uncut recordings at least 280 ms of quiet follow every line, so no line is cut. 27 files were cut again from the same recordings with 200 ms of that quiet, at the same level. `eitherOne.mp3` and `thanksNina.mp3` stay as they were, because the sound check knows these two files by their digests. No person has listened to the computer-made lines.
+
+The quotation of the finding about Я чита́ю joins two places of the page. The record now keeps it as the reader wrote it, in the first answer, and no longer the repeat described above.
