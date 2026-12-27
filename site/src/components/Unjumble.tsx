@@ -227,6 +227,7 @@ export function UnjumbleQuestion({
               }}
               draggable={!showResult && !disabled}
               onDragStart={(e) => handleDragStart(e, word.id)}
+              onDragEnd={() => setDraggedWord(null)}
               onDragOver={handleDragOver}
               onDrop={(e) => handleDropOnWord(e, index)}
               onClick={() => handleWordClick(word, true)}
@@ -258,6 +259,7 @@ export function UnjumbleQuestion({
             }}
             draggable={!showResult && !disabled}
             onDragStart={(e) => handleDragStart(e, word.id)}
+            onDragEnd={() => setDraggedWord(null)}
             onClick={() => handleWordClick(word, false)}
             disabled={showResult || disabled}
           >
