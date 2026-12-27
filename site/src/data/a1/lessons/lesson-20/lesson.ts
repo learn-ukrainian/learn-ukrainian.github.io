@@ -5,37 +5,57 @@ import { backOf, children, cover, driverCard, facing, grown, pile, print, roleCa
 
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
-const holos = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
+const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 const bare = (text: string) => text.replaceAll('́', '');
 const ohoiko = (uk: string, en: string, page = 'ph-essential') => ({ uk, en, voice: 'anna', source: anna + page + '/' });
 const shtooka = (uk: string, en: string) => ({ uk, en, voice: 'halia', source: commons + 'Uk-' + bare(uk) + '.ogg' });
-const line = (uk: string, en: string, voice: 'nina' | 'olena' = 'olena') => ({ uk, en, voice, source: holos });
-const nina = (uk: string, en: string) => line(uk, en, 'nina');
+const line = (voice: string) => (uk: string, en: string) => ({ uk, en, voice: `computer-${voice}`, source: gemini });
+const olena = line('Leda'); // also the storyteller, the exercises and a friend who talks with “you”
+const nina = line('Zephyr');
+const you = line('Puck');
 
 export const recordings = {
   // The conversation at the album
-  'my-brother': line('Так, це мій брат.', 'Yes, that’s my brother.'),
   'marko-q': nina('Це теж твій брат?', 'Is this your brother too?'),
-  'and-brother': line('А в те́бе є брат?', 'And do you have a brother?'),
-  'her-name': line('Як її́ зва́ти?', 'What’s her name?'),
+  'my-brother': olena('Так, це мій брат.', 'Yes, that’s my brother.'),
+  'and-brother': olena('А в те́бе є брат?', 'And do you have a brother?'),
+  'nina-no': nina('Ні, нема́є.', 'No, I don’t.'),
+  'nina-sister': nina('У ме́не є сестра́.', 'I have a sister.'),
+  'her-name': olena('Як її́ зва́ти?', 'What’s her name?'),
   'lesia-q': nina('Ле́ся. А в те́бе є сестра́?', 'Lesia. And do you have a sister?'),
-  no: { uk: 'Ні, нема́є.', en: 'No, I don’t.', voice: 'halia', source: commons + 'Uk-немає.ogg' },
-  // Asking and answering
-  'ask-brother': line('У те́бе є брат?', 'Do you have a brother?'),
-  'ask-sister': line('У те́бе є сестра́?', 'Do you have a sister?'),
-  yes: ohoiko('Так, є.', 'Yes, I do.'),
-  'have-brother': ohoiko('У ме́не є брат.', 'I have a brother.'),
-  'have-sister': ohoiko('У ме́не є сестра́.', 'I have a sister.'),
+  no: olena('Ні, нема́є.', 'No, I don’t.'),
+  'and-sister': nina('А в те́бе є сестра́?', 'And do you have a sister?'),
+  'and-you': olena('А в те́бе?', 'And you?'),
+  // A friend asks, you answer
+  'ask-brother': olena('У те́бе є брат?', 'Do you have a brother?'),
+  'ask-sister': olena('У те́бе є сестра́?', 'Do you have a sister?'),
+  'ask-cat': olena('У те́бе є кіт?', 'Do you have a cat?'),
+  'ask-photo': olena('У те́бе є фо́то?', 'Do you have a photo?'),
+  yes: you('Так, є.', 'Yes, I do.'),
+  'you-no': you('Ні, нема́є.', 'No, I don’t.'),
+  // You ask, a friend answers
+  'you-ask-brother': you('У те́бе є брат?', 'Do you have a brother?'),
+  'you-ask-sister': you('У те́бе є сестра́?', 'Do you have a sister?'),
+  'have-brother': olena('У ме́не є брат.', 'I have a brother.'),
+  'have-sister': olena('У ме́не є сестра́.', 'I have a sister.'),
+  'you-have-brother': you('У ме́не є брат.', 'I have a brother.'),
+  'you-have-sister': you('У ме́не є сестра́.', 'I have a sister.'),
+  'have-none': olena('У ме́не нема́є.', 'I don’t have one.'),
   'mene-zvaty': ohoiko('Мене́ зва́ти', 'My name is'),
-  'yak-tebe-zvaty': ohoiko('Як тебе́ зва́ти?', 'What’s your name?'),
+  'yak-tebe-zvaty': ohoiko('Як тебе́ зва́ти?', 'What’s your name?', 'episode3'),
   buty: ohoiko('бу́ти', 'to be'),
   ye: shtooka('є', 'there is'),
   nemaie: shtooka('нема́є', 'there isn’t'),
   maty: ohoiko('ма́ти', 'to have'),
   maiu: ohoiko('Я ма́ю', 'I have'),
   // Brothers, people and things
-  older: line('Андрі́й — мій ста́рший брат.', 'Andrii is my older brother.'),
-  younger: line('Це мій моло́дший брат.', 'This is my younger brother.'),
+  older: olena('Андрі́й — мій ста́рший брат.', 'Andrii is my older brother.'),
+  younger: olena('Це мій моло́дший брат.', 'This is my younger brother.'),
+  'only-sister': nina('У ме́не є ті́льки сестра́.', 'I only have a sister.'),
+  'also-andrii': olena('Це та́кож Андрі́й.', 'This is also Andrii.'),
+  'nina-photo': nina('У ме́не є фо́то.', 'I have a photo.'),
+  'nina-maiu-photo': nina('Я ма́ю фо́то.', 'I have a photo.'),
+  'car-q': nina('У те́бе є маши́на?', 'Do you have a car?'),
   starshyi: shtooka('ста́рший', 'older'),
   molodshyi: shtooka('моло́дший', 'younger'),
   tilky: shtooka('ті́льки', 'only'),
@@ -61,26 +81,26 @@ export const recordings = {
   nomer: shtooka('но́мер', 'number'),
   driver: ohoiko('воді́й, водійка', 'driver', 'ph-work'),
   'treba-ask': nina('Тре́ба запита́ти.', 'I need to ask.'),
-  'ends-4759': ohoiko("чоти́ри, сім, п'ять, де́в'ять", '4, 7, 5, 9', 'ph-numbers'),
-  'ends-7459': ohoiko("сім, чоти́ри, п'ять, де́в'ять", '7, 4, 5, 9', 'ph-numbers'),
+  'ends-4759': nina("чоти́ри, сім, п'ять, де́в'ять", '4, 7, 5, 9'),
+  'ends-7459': nina("сім, чоти́ри, п'ять, де́в'ять", '7, 4, 5, 9'),
   tvii: ohoiko('твій', 'your (one friend)'),
   nash: ohoiko('наш', 'our'),
   vash: ohoiko('ваш', 'your (polite or plural)'),
   yikhnii: ohoiko('ї́хній', 'their'),
-  'our-uncle': line('Це наш дя́дько.', 'This is our uncle.'),
-  'our-aunt': line('Це на́ша ті́тка.', 'This is our aunt.'),
-  'her-daughter': line('Це її́ до́нька.', 'This is her daughter.'),
-  'your-daughter': line('Це твоя́ до́нька?', 'Is this your daughter? (to one friend)'),
-  'your-photo': line('Це твоє́ фо́то?', 'Is this your photo? (to one friend)'),
-  'your-kids': nina('Це твої́ ді́ти?', 'Are these your children? (to one friend)'),
-  'our-photo': line('Це на́ше фо́то.', 'This is our photo.'),
-  'our-kids': line('Це на́ші ді́ти.', 'These are our children.'),
-  'polite-daughter': line('Це ва́ша до́нька?', 'Is this your daughter? (polite or plural)'),
-  'polite-photo': line('Це ва́ше фо́то?', 'Is this your photo? (polite or plural)'),
-  'polite-kids': nina('Це ва́ші ді́ти?', 'Are these your children? (polite or plural)'),
-  'their-daughter': line('Це ї́хня до́нька.', 'This is their daughter.'),
-  'their-photo': line('Це ї́хнє фо́то.', 'This is their photo.'),
-  'their-kids': line('Це ї́хні ді́ти.', 'These are their children.'),
+  'our-uncle': olena('Це наш дя́дько.', 'This is our uncle.'),
+  'our-aunt': olena('Це на́ша ті́тка.', 'This is our aunt.'),
+  'her-daughter': olena('Це її́ до́нька.', 'This is her daughter.'),
+  'your-daughter': olena('Це твоя́ до́нька?', 'Is this your daughter? (to one friend)'),
+  'your-photo': olena('Це твоє́ фо́то?', 'Is this your photo? (to one friend)'),
+  'your-kids': olena('Це твої́ ді́ти?', 'Are these your children? (to one friend)'),
+  'our-photo': olena('Це на́ше фо́то.', 'This is our photo.'),
+  'our-kids': olena('Це на́ші ді́ти.', 'These are our children.'),
+  'polite-daughter': olena('Це ва́ша до́нька?', 'Is this your daughter? (polite or plural)'),
+  'polite-photo': olena('Це ва́ше фо́то?', 'Is this your photo? (polite or plural)'),
+  'polite-kids': olena('Це ва́ші ді́ти?', 'Are these your children? (polite or plural)'),
+  'their-daughter': olena('Це ї́хня до́нька.', 'This is their daughter.'),
+  'their-photo': olena('Це ї́хнє фо́то.', 'This is their photo.'),
+  'their-kids': olena('Це ї́хні ді́ти.', 'These are their children.'),
 };
 
 type Key = keyof typeof recordings;
@@ -94,26 +114,26 @@ const spoken = (speaker: string, key: Key) => ({
   speaker, text: uk(key), translationEn: recordings[key].en, audioUrl: sound(key).url, cell: `{${key}}`,
 });
 const turns = [
-  spoken('Nina', 'marko-q'), spoken('Olena', 'my-brother'), spoken('Olena', 'and-brother'), spoken('Nina', 'no'), spoken('Nina', 'have-sister'),
+  spoken('Nina', 'marko-q'), spoken('Olena', 'my-brother'), spoken('Olena', 'and-brother'), spoken('Nina', 'nina-no'), spoken('Nina', 'nina-sister'),
   spoken('Olena', 'her-name'), spoken('Nina', 'lesia-q'), spoken('Olena', 'no'),
 ];
 
 /** One question about the marked card. The card alone decides between the two short replies. */
-function fromCard(question: string, has: boolean, what: string) {
-  const replies = ['yes', 'no'] as const;
+function fromCard(key: 'ask-sister' | 'ask-brother' | 'ask-cat' | 'ask-photo', has: boolean, what: string) {
+  const replies = ['yes', 'you-no'] as const;
   return {
-    question,
+    question: uk(key),
     options: replies.map(key => ({ text: uk(key), correct: (key === 'yes') === has })),
     optionWhy: replies.map(key => (key === 'yes') === has
       ? `The card says ${has ? 'yes' : 'no'} beside “${what}”.` : `Beside “${what}” the card says ${has ? 'yes' : 'no'}.`),
-    sounds: [sound(has ? 'yes' : 'no')],
+    sounds: [sound(has ? 'yes' : 'you-no'), sound(key)],
   };
 }
 
 const pronouns = ['ме́не', 'те́бе'];
 /** One gap. A quiz keeps the whole line silent until the learner has chosen; a fill-in would play it first. */
-function pronoun(key: 'ask-brother' | 'have-brother' | 'ask-sister' | 'have-sister', who: string) {
-  const asks = key.startsWith('ask');
+function pronoun(key: 'you-ask-brother' | 'you-have-brother' | 'you-ask-sister' | 'you-have-sister', who: string) {
+  const asks = key.startsWith('you-ask');
   const answer = pronouns[asks ? 1 : 0];
   return {
     question: uk(key).replace(answer, '___'), options: pronouns.map(text => ({ text, correct: text === answer })), sounds: [sound(key)],
@@ -174,14 +194,14 @@ export const exercises = [
     kind: 'quiz', name: 'Answer from the card',
     instruction: 'The card is yours for four questions. Choose the short reply that fits its mark.',
     questions: [
-      fromCard('У те́бе є сестра́?', false, 'sister'), fromCard('У те́бе є брат?', true, 'brother'),
-      fromCard('У те́бе є кіт?', true, 'cat'), fromCard('У те́бе є фо́то?', false, 'photo'),
+      fromCard('ask-sister', false, 'sister'), fromCard('ask-brother', true, 'brother'),
+      fromCard('ask-cat', true, 'cat'), fromCard('ask-photo', false, 'photo'),
     ],
   },
   {
     kind: 'quiz', name: 'Me or you?',
     instruction: 'You ask a friend, then you answer for yourself. A question mark shows that you’re asking. Complete each line.',
-    questions: [pronoun('ask-brother', 'brother'), pronoun('have-brother', 'brother'), pronoun('ask-sister', 'sister'), pronoun('have-sister', 'sister')],
+    questions: [pronoun('you-ask-brother', 'brother'), pronoun('you-have-brother', 'brother'), pronoun('you-ask-sister', 'sister'), pronoun('you-have-sister', 'sister')],
   },
   {
     kind: 'quiz', name: 'Andrii or Marko?',
@@ -274,13 +294,13 @@ export const lesson: Lesson = {
         { ...roleCard('Nina', { brother: false, sister: true }), caption: 'Nina’s answers' },
       ] },
       { p: 'Suppose the first card is yours. A friend asks {ask-brother} “Do you have a brother?” You answer {yes} “Yes, I do.” The little word {ye} means “there is”. It belongs to the verb {buty} (to be), and a short “yes” brings it along.' },
-      { p: 'With Nina’s card the question is the same and the answer is {no} “No, I don’t.” The word {nemaie} means “there isn’t”.' },
+      { p: 'With Nina’s card the question is the same and the answer is {you-no} “No, I don’t.” The word {nemaie} means “there isn’t”.' },
       { p: 'That reply is complete with **нема́є**. A noun after it would have to change its form, so for now the full stop is your friend.' },
       { heading: 'The full answer' },
       { p: 'You may want to say who you do have. The question and the answer have the same three parts.' },
-      { head: ['You ask', 'Your friend answers'], table: [['{ask-brother}', '{have-brother}'], ['{ask-sister}', '{have-sister}']] },
+      { head: ['You ask', 'Your friend answers'], table: [['{you-ask-brother}', '{have-brother}'], ['{you-ask-sister}', '{have-sister}']] },
       { p: 'The beginning tells you who has someone, **у те́бе** for a friend and **у ме́не** for yourself. Then comes **є**. The brother or sister comes last.' },
-      { p: 'English starts with “I”. Ukrainian says something closer to “with me there is a sister”. It’s easiest to keep **у ме́не є** (I have) and **у те́бе є** (you have) as whole phrases and change only the last word. When the answer is no, the phrase is **У ме́не нема́є.** “I don’t have one.” It stops there too.' },
+      { p: 'English starts with “I”. Ukrainian says something closer to “with me there is a sister”. It’s easiest to keep **у ме́не є** (I have) and **у те́бе є** (you have) as whole phrases and change only the last word. When the answer is no, the phrase is {have-none} “I don’t have one.” It stops there too.' },
       { p: 'You already know both words from introductions. {mene-zvaty} begins “My name is”, and {yak-tebe-zvaty} asks a friend “What’s your name?” There the stress is on the second syllable, **мене́** and **тебе́**. After **у** and **в** it moves to the first, **ме́не** and **те́бе**.' },
       { heading: 'A card for you' },
       { scene: scene('reader-and-cat') },
@@ -289,14 +309,14 @@ export const lesson: Lesson = {
       { exercise: exercises[1] },
       { exercise: exercises[2] },
       { heading: 'And you?' },
-      { p: 'Nina doesn’t stop after her sister’s name. She asks **А в те́бе є сестра́?** “And do you have a sister?” When the topic is clear, **А в те́бе?** (And you?) is enough.' },
+      { p: 'Nina doesn’t stop after her sister’s name. She asks {and-sister} “And do you have a sister?” When the topic is clear, {and-you} (And you?) is enough.' },
       { p: 'After the vowel **а**, the little word **у** becomes **в**. The meaning stays the same, and the two vowels don’t run together.' },
     ] },
     { id: 'brothers', title: 'Older and younger', blocks: [
       { scene: print('Andrii', 'Marko') },
       { p: 'Nina wants to keep the two apart. Olena starts on the left. {older} “Andrii is my older brother.” Then she points to Marko. {younger} “This is my younger brother.”' },
       { p: 'The new words are {starshyi} (older) and {molodshyi} (younger). They stand between **мій** and **брат**, as “older” does in “my older brother”.' },
-      { p: 'Nina has just one name to give, and one word says so, {tilky} (only). **У ме́не є ті́льки сестра́.** “I only have a sister.”' },
+      { p: 'Nina has just one name to give, and one word says so, {tilky} (only). {only-sister} “I only have a sister.”' },
       { exercise: exercises[3] },
       { heading: 'Two captions by hand' },
       { p: 'In the album the captions are in italics, *старший брат* and *молодший брат*. In joined writing both words have **ш**, **и** and **й** in a row at the end. **Ш** goes down three times, **и** and **й** twice each, and **й** has its short curve on top.' },
@@ -308,13 +328,13 @@ export const lesson: Lesson = {
       { p: 'Two loose prints have slipped out from behind the page. They show the same door and the same two people, many years apart. The colours of their clothes give them away.' },
       { pictures: [{ ...children, caption: 'The first print' }, { ...grown, caption: 'The second print' }] },
       { p: 'It’s Andrii and Olena. In the first print he’s a {khlopchyk} (little boy) and she’s a {divchynka} (little girl). In the second he’s a {khlopets} (young man) and she’s a {divchyna} (young woman). Both words fit teenagers too.' },
-      { p: 'A caption can point out that someone is in both prints. There you may see {takozh} (also). It means the same as **теж** (too). A caption under the second print could be **Це та́кож Андрі́й.** “This is also Andrii.”' },
+      { p: 'A caption can point out that someone is in both prints. There you may see {takozh} (also). It means the same as **теж** (too). A caption under the second print could be {also-andrii} “This is also Andrii.”' },
       { exercise: exercises[4] },
-      { p: 'Olena puts the first print away. Nina is still holding the second. The word {foto} is “photo”, and she says **У ме́не є фо́то.** “I have a photo.” She could also say {maiu} **фо́то**. That means the same.' },
+      { p: 'Olena puts the first print away. Nina is still holding the second. The word {foto} is “photo”, and she says {nina-photo} “I have a photo.” She could also say {nina-maiu-photo} That means the same.' },
       { p: '**Ма́ю** comes from {maty} (to have). It looks just like **ма́ти** (mother) under Mariia’s portrait, but it’s another word. You can say {maiu} about people too, but the word for a brother or sister then changes its form. Lesson 29 shows you how. Until then, **у ме́не є** is the easier choice for them.' },
       { heading: 'Before they go' },
       { p: 'The last page of the album has four empty places, so Olena needs four prints. The word {malo} means “little, few, not enough”. Its opposite is {bahato}, “a lot”.' },
-      { p: 'It’s dark outside. Nina asks **У те́бе є маши́на?** “Do you have a car?” A {mashyna} (car) would be nice, but Olena’s answer is {no}' },
+      { p: 'It’s dark outside. Nina asks {car-q} “Do you have a car?” A {mashyna} (car) would be nice, but Olena’s answer is {no}' },
       { pictures: [{ ...driverCard, caption: 'One of two cards on the board by the door' }] },
       { p: 'Two drivers have left their cards on the board. The words {driver} (driver) are for a man and for a woman, and {nomer} is “number”. Olena once wrote down a good driver’s number. In her notebook it ends in 4759. Which card is it?' },
       { exercise: exercises[5] },
@@ -329,7 +349,7 @@ export const lesson: Lesson = {
       { pictures: [
         { ...roleCard('Card A', { brother: true, sister: false }) }, { ...roleCard('Card B', { brother: true, sister: true }) },
       ] },
-      { p: 'With a partner, one of you picks up a card and keeps it hidden. The other asks two questions, first about a brother and then about a sister. Which card is it? The person with the card gives one full answer and one short one, then asks **А в те́бе?**' },
+      { p: 'With a partner, one of you picks up a card and keeps it hidden. The other asks two questions, first about a brother and then about a sister. Which card is it? The person with the card gives one full answer and one short one, then asks {and-you}' },
       { p: 'On your own, you can ask each question aloud before you uncover the reply beside it.' },
       { table: [
         ['A brother?', '{have-brother}'], ['A sister?', '{no}'],
@@ -339,7 +359,7 @@ export const lesson: Lesson = {
       { pictures: [backOf('Card A', ['brother']), backOf('Card B', ['brother', 'sister'])] },
       { p: 'Now it’s your turn to answer. You can be the person with Card B, or you can speak about your own family. Nobody needs to know which.' },
       { heading: 'A family from a legend' },
-      { p: 'Kyiv has a famous family of its own. In an old legend three brothers, Kyi, Shchek and Khoryv, and their sister Lybid build a town. They name it after Kyi, the eldest. What would Lybid say to **У те́бе є брат?** And Kyi to **У те́бе є сестра́?**' },
+      { p: 'Kyiv has a famous family of its own. In an old legend three brothers, Kyi, Shchek and Khoryv, and their sister Lybid build a town. They name it after Kyi, the eldest. What would Lybid say to {ask-brother} And Kyi to {ask-sister}' },
       { p: 'Both can say {yes}' },
     ] },
     { id: 'words', title: 'Words to take home', blocks: [
@@ -360,9 +380,9 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads [essential words and phrases](${anna}ph-essential/), [numbers](${anna}ph-numbers/), [places](${anna}ph-places/), [work](${anna}ph-work/) and [words about children](${anna}ph-children/). We trimmed the clips and adjusted their volume. We joined her words for «${uk('yes')}», «${uk('have-brother')}», «${uk('have-sister')}» and the two number endings.`,
-      `Halia Raptova reads ${linked('halia')}, recorded by Nicolas Vion for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Her «${uk('no')}» joins [ні](${commons}Uk-ні.ogg) and [нема́є](${commons}Uk-немає.ogg). Andriana (Po ukraińsku) reads ${linked('andriana')} for Lingua Libre ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). These clips were trimmed and their volume adjusted.`,
-      `A computer-made voice reads the lines that nobody has recorded for free use — ${Object.values(recordings).filter(r => r.source === holos).map(r => '«' + r.uk + '»').join(', ')}. HolosTTS (MIT) uses voices from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads [essential words and phrases](${anna}ph-essential/), [places](${anna}ph-places/), [work](${anna}ph-work/) and [words about children](${anna}ph-children/). Her question «${uk('yak-tebe-zvaty')}» is from her podcast episode on [introducing yourself](${anna}episode3/). We trimmed the clips and adjusted their volume.`,
+      `Halia Raptova reads ${linked('halia')}, recorded by Nicolas Vion for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Andriana (Po ukraińsku) reads ${linked('andriana')} for Lingua Libre ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). These clips were trimmed and their volume adjusted.`,
+      `Some of the sentences are read by three computer-made voices from [Google Gemini](${gemini}), called Leda, Zephyr and Puck.`,
       'Learn Ukrainian drew the album, the cards and the handwriting. Two prints are based on objects in the Ivan Honchar Museum in Kyiv. The reader wears [an embroidered shirt from Berezna](https://honchar.org.ua/collections/detail/3275). The framed picture follows [The Family of Pavlo Petrenko](https://honchar.org.ua/collections/detail/1180) by Panas Yarmolenko, 1941. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The legend of the brothers and their sister comes from the Primary Chronicle.',
     ],
   },

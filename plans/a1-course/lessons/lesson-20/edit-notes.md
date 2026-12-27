@@ -11,11 +11,12 @@ Allow about 51 minutes. The seven parts take about 5, 6, 12, 7, 9, 7 and 5 minut
 - The explanation compares the question and the answer side by side. It keeps **у ме́не є** and **у те́бе є** whole and mentions the move of the stress beside two phrases the learner already says.
 - The noun after **нема́є** waits, as planned. One sentence says why the reply stops there.
 - The first print shows Andrii and Olena as children and the second as young adults. The same door stands behind them and shows how much they have grown.
+- In the second exercise the short reply plays first, after the choice. The friend’s question can then be played beside it, so all four questions can be heard and no sound gives an answer away.
 - The third exercise is a Quiz with a gap in each line and not a FillIn. A FillIn plays the completed line before the learner has chosen. The Quiz plays it with the feedback.
 - The fourth exercise names the two brothers in English. The words **ста́рший** and **моло́дший** then have to be understood, not matched by sight.
 - The sixth exercise puts the piles and the number endings in one place because both compare something with a fixed measure. The four empty places and the ending 4759 stand in its instruction.
-- The first card in the sixth exercise ends in 7459, not 4795 as planned. With the nine before the five, the stress model could not follow Anna Ohoiko’s **де́в'ять** in the joined line. At the end it can. The exchanged digits are now the first two. The second is right, so the driver could be called. The metro sign makes that unnecessary.
-- **У ме́не є ті́льки сестра́.**, **У ме́не є фо́то.**, **Я ма́ю фо́то.**, **У те́бе є кіт?** and **У те́бе є маши́на?** stand in print. Their words can be played one by one. The last has a stressed **и**, which the computer voice may not say.
+- The first card in the sixth exercise ends in 7459, not 4795 as planned. The exchanged digits are the first two, so the difference is heard at once. The second card is right, so the driver could be called. The metro sign makes that unnecessary.
+- The learner says what the title promises in the seventh exercise. Nina’s lines have **У ме́не є сестра́.** and Olena’s have **А в те́бе є брат?**, and the learner takes both parts.
 - The four forms from lesson 19 come back as short lines in the word list and not as a second grammar table.
 - **Тре́ба запита́ти.** closes the lesson and does not answer an unexpected reply, as the plan has it. The phrase means that somebody needs to find something out. Nina says it when she notices that she doesn’t know how old the brothers are, and lesson 21 begins there.
 - **Ма́ло** has all three meanings of the course list. **Хло́пець** and **ді́вчина** keep one wording, “young man” and “young woman”, because “boy” and “girl” would make both prints right in the fifth exercise. One sentence adds that they fit teenagers too.
@@ -28,13 +29,17 @@ The big print and the portraits are those of lesson 18 and the cousins those of 
 
 ## Recordings
 
-Anna Ohoiko’s pages have **хло́пчик**, **ді́вчинка** and **маши́на**, so these three replace the Commons recordings of the plan. **У ме́не є брат.** and **У ме́не є сестра́.** join her **у ме́не** from a line about work with her **є**, **брат** and **сестра́**. Episode 6 of her podcast has the same questions. Its server refused the download, so nothing here comes from it. **Ні, нема́є.** joins two words by Halia Raptova.
+Anna Ohoiko’s pages have **хло́пчик**, **ді́вчинка** and **маши́на**, so these three replace the Commons recordings of the plan. People read the single words and the phrases outside a conversation. No recording is joined from two others.
 
-The other lines use the computer voice with the method and the transcription package that lesson 2 pins. The release of the package that is installed by default writes a stressed **а** with another sign, and the voice then half drops it. Olena has the voice she has in lesson 18. Nina says **Це ва́ші ді́ти?** and **Це твої́ ді́ти?** as well as her own lines, so the vowel check has enough of her **і** to compare.
+Three computer-made voices from Google read every whole sentence that no person has recorded, and every line of a conversation. One person keeps one voice, and two people who talk with each other have different ones.
 
-The stress model hears “мене́” and “тебе́” in every clean take of **у ме́не** and **у те́бе**, also in both lines where Anna Ohoiko says **у ме́не** herself. It stopped only for takes with a stretched vowel, and those sounded like another word to the letter model. They were not used. Six files have their own rows in the course README, with the length of both vowels as proof. The two takes of Nina’s answer had no longer first vowel and were refused. Her answer now joins no new line. It plays **Ні, нема́є.** by Halia Raptova and **У ме́не є сестра́.** by Anna Ohoiko.
+- Leda is Olena, the storyteller and the friend who asks or answers “you”.
+- Zephyr is Nina, also when she asks about the car and reads out the two number endings.
+- Puck is “you”, in the second and the third exercise and where you ask your friend in the table of questions and answers.
 
-The plan has **Так, це Марко́.** for Olena’s first answer. In every computer take, and in the one recording by a person, the last vowel of the name is weaker than the first, so no button could teach its stress. Olena says **Так, це мій брат.** instead, and the name stands in print below the conversation. The reason is in `voices.tsv`.
+So **У те́бе є брат?** and some other short lines are there once for each person who says them.
+
+The plan has **Так, це Марко́.** for Olena’s first answer. In each of the three takes, one from an older computer voice and two by Leda, the last vowel of the name is weaker and lower than the first, so no button could teach its stress. Olena says **Так, це мій брат.** instead, and the name stands in print below the conversation. The reason is in `voices.tsv`.
 
 ## Language
 

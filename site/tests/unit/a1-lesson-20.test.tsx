@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { QuizQuestion } from '@site/src/components/Quiz';
-import { exercises, lesson } from '@site/src/data/a1/lessons/lesson-20/lesson';
+import { exercises, lesson, recordings } from '@site/src/data/a1/lessons/lesson-20/lesson';
 
 const play = vi.hoisted(() => vi.fn((_clip: { url: string }) => ({ ok: true, token: 1 })));
 vi.mock('@site/src/lib/audio/clip-playback', async original => ({
@@ -95,6 +95,16 @@ test('a play button cannot give the answer away before the learner has chosen', 
       unmount();
     }
   }
+});
+
+test('nobody in the conversation changes the voice, and the two friends never share one', () => {
+  const talk = exercises.find(exercise => exercise.kind === 'talk');
+  if (talk?.kind !== 'talk') throw new Error('Missing rehearsal');
+  const voiceOf = (url: string) => recordings[/([^/]+)\.mp3$/.exec(url)![1] as keyof typeof recordings].voice;
+  const voices = new Map<string, Set<string>>();
+  for (const { speaker, audioUrl } of talk.exchanges) voices.set(speaker, (voices.get(speaker) ?? new Set()).add(voiceOf(audioUrl)));
+  expect([...voices.values()].map(own => own.size)).toEqual([1, 1]);
+  expect(new Set([...voices.values()].flatMap(own => [...own])).size).toBe(2);
 });
 
 test('the rehearsal cannot lose a turn or give it to the other speaker', () => {
