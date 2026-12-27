@@ -1,0 +1,376 @@
+import { HANDWRITING_HEIGHT, HANDWRITING_SLANT, layoutHandwriting } from '../../../../components/letterStrokes';
+import type { ItemSound } from '../../../../components/SayWord';
+import { scene } from '../../../../trail-post/art/scenes';
+import type { Lesson } from '../../../../trail-post/lesson/lesson';
+import { recordings as first } from '../lesson-01/lesson';
+import { cover, head, mystery, placed, print, trays, visitor } from './pictures';
+
+const anna = 'https://www.ukrainianlessons.com/';
+const commons = 'https://commons.wikimedia.org/wiki/File:';
+const holos = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
+const bare = (text: string) => text.replaceAll('\u0301', '');
+const ohoiko = (uk: string, en: string, page = 'ph-essential') => ({ uk, en, voice: 'anna', source: anna + page + '/' });
+const count = (uk: string, en: string) => ohoiko(uk, en, 'ph-numbers');
+const shtooka = (uk: string, en: string, file = bare(uk)) => ({ uk, en, voice: 'halia', source: `${commons}Uk-${file}.ogg` });
+const lingua = (uk: string, en: string, voice: string) =>
+  ({ uk, en, voice, source: `${commons}LL-Q8798_(ukr)-${voice}-${bare(uk).replaceAll(' ', '_')}.wav` });
+const cape = (uk: string, en: string) => lingua(uk, en, 'UnconcernedCape');
+const line = (uk: string, en: string, voice = 'female-mezzo-senior-warm') => ({ uk, en, voice, source: holos });
+const nina = (uk: string, en: string) => line(uk, en, 'female-contralto-adult-bright');
+const andrii = (uk: string, en: string) => line(uk, en, 'male-baritone-young-even');
+
+const shared = { try: first.try, sim: first.sim, ni: first.ni };
+export const recordings = {
+  ...shared,
+  nul: count('нуль', 'zero'),
+  odyn: count('оди́н', 'one'),
+  dva: count('два', 'two'),
+  chotyry: count('чоти́ри', 'four'),
+  piat: count("п'ять", 'five'),
+  shist: count('шість', 'six'),
+  visim: count('ві́сім', 'eight'),
+  deviat: count("де́в'ять", 'nine'),
+  desiat: count('де́сять', 'ten'),
+  odynadtsiat: count('одина́дцять', 'eleven'),
+  dvanadtsiat: count('двана́дцять', 'twelve'),
+  trynadtsiat: count('трина́дцять', 'thirteen'),
+  chotyrnadtsiat: count('чотирна́дцять', 'fourteen'),
+  piatnadtsiat: count("п'ятна́дцять", 'fifteen'),
+  shistnadtsiat: count('шістна́дцять', 'sixteen'),
+  simnadtsiat: count('сімна́дцять', 'seventeen'),
+  visimnadtsiat: count('вісімна́дцять', 'eighteen'),
+  deviatnadtsiat: count("дев'ятна́дцять", 'nineteen'),
+  dvadtsiat: count('два́дцять', 'twenty'),
+  trydtsiat: count('три́дцять', 'thirty'),
+  sorok: count('со́рок', 'forty'),
+  piatdesiat: count("п'ятдеся́т", 'fifty'),
+  k21: lingua('два́дцять оди́н', 'twenty-one', 'Bicolino34'),
+  k22: lingua('два́дцять два', 'twenty-two', 'Bicolino34'),
+  k23: cape('два́дцять три', 'twenty-three'),
+  k24: cape('два́дцять чоти́ри', 'twenty-four'),
+  k25: lingua("два́дцять п'ять", 'twenty-five', 'Bicolino34'),
+  k26: cape('два́дцять шість', 'twenty-six'),
+  k27: cape('два́дцять сім', 'twenty-seven'),
+  k28: cape('два́дцять ві́сім', 'twenty-eight'),
+  k29: cape("два́дцять де́в'ять", 'twenty-nine'),
+  k31: cape('три́дцять оди́н', 'thirty-one'),
+  k42: cape('со́рок два', 'forty-two'),
+  k46: cape('со́рок шість', 'forty-six'),
+
+  rik: ohoiko('рік', 'year'),
+  year1: count('оди́н рік', 'one year'),
+  years234: count('два, три, чоти́ри ро́ки', 'two, three, four years'),
+  years56: count("п'ять, шість ро́ків", 'five, six years'),
+  'ask-you': shtooka('Скі́льки тобі́ ро́ків?', 'How old are you?', 'скільки_тобі_років'),
+  'ask-polite': count('Скі́льки вам ро́ків?', 'How old are you?'),
+  me20: shtooka('Мені́ два́дцять ро́ків.', 'I’m twenty.', 'мені_двадцять_років'),
+  'ask-younger': nina('Це твій моло́дший брат?', 'Is this your younger brother?'),
+  'my-brother': line('Так, це мій брат.', 'Yes, this is my brother.'),
+  'ask-him': nina('Скі́льки йому́ ро́ків?', 'How old is he?'),
+  him11short: line('Йому́ одина́дцять.', 'He’s eleven.'),
+  'and-you': nina('А тобі́?', 'And you?'),
+  me18: line('Мені́ вісімна́дцять ро́ків.', 'I’m eighteen.'),
+  me25: andrii("Мені́ два́дцять п'ять ро́ків.", 'I’m twenty-five.'),
+  'ask-her': nina('Скі́льки їй ро́ків?', 'How old is she?'),
+  her48: line('Їй со́рок ві́сім ро́ків.', 'She’s forty-eight.'),
+  wrong12: nina('Йому́ двана́дцять ро́ків?', 'Is he twelve?'),
+
+  meni: lingua('мені́', 'to me', 'Bicolino34'),
+  yomu: cape('йому́', 'to him'),
+  vy: ohoiko('ви', 'you (polite or plural)'),
+  mii: ohoiko('мій', 'my'),
+  starshyi: shtooka('ста́рший', 'older'),
+  molodshyi: shtooka('моло́дший', 'younger'),
+  onuk: shtooka('ону́к', 'grandson'),
+  onuchka: shtooka('ону́чка', 'granddaughter'),
+  'ya-maiu': ohoiko('Я ма́ю', 'I have'),
+  foto: { uk: 'фо́то', en: 'photo', voice: 'andriana', source: commons + 'LL-Q8798_(ukr)-Po_ukraińsku_(Andriana)-фото-.wav' },
+  skilky: ohoiko('Скі́льки?', 'How many?'),
+  tilky: shtooka('ті́льки', 'only'),
+  bahato: shtooka('бага́то', 'many'),
+  malo: shtooka('ма́ло', 'few'),
+  'whose-photo': nina('Чиє́ це фо́то?', 'Whose photo is this?'),
+  whose: ohoiko('Чия́? Чиє́? Чиї́?', 'Whose?'),
+  unknown: ohoiko('Я не зна́ю.', 'I don’t know.'),
+  divchyna: shtooka('ді́вчина', 'young woman'),
+  khlopets: shtooka('хло́пець', 'young man'),
+  nemaie: shtooka('нема́є', 'there isn’t one'),
+  mashyna: shtooka('маши́на', 'car'),
+  'and-with-you': andrii('А в те́бе?', 'And do you?'),
+  ranok: ohoiko('ра́нок', 'morning'),
+  vechir: ohoiko('ве́чір', 'evening'),
+  znaty: ohoiko('зна́ти', 'to know'),
+  buty: ohoiko('бу́ти', 'to be'),
+  maty: ohoiko('ма́ти', 'to have'),
+};
+type Key = keyof typeof recordings;
+const keys = Object.keys(recordings) as Key[];
+const uk = (key: Key) => recordings[key].uk;
+const sound = (key: Key): ItemSound => ({ text: uk(key), url: `/audio/a1/${key in shared ? 'lesson-01' : 'lesson-21'}/${key}.mp3` });
+const cards = (...items: Key[]) => items.map(key => ({ ...sound(key), en: recordings[key].en }));
+
+const units: Key[] = ['nul', 'odyn', 'dva', 'try', 'chotyry', 'piat', 'shist', 'sim', 'visim', 'deviat'];
+const teens: Key[] = ['odynadtsiat', 'dvanadtsiat', 'trynadtsiat', 'chotyrnadtsiat', 'piatnadtsiat', 'shistnadtsiat',
+  'simnadtsiat', 'visimnadtsiat', 'deviatnadtsiat'];
+const tens: Partial<Record<number, Key>> = { 10: 'desiat', 20: 'dvadtsiat', 30: 'trydtsiat', 40: 'sorok', 50: 'piatdesiat' };
+/** A number from 0 to 50 in words, with its stress marks. */
+export function inWords(n: number): string {
+  if (n < 10) return uk(units[n]);
+  if (n > 10 && n < 20) return uk(teens[n - 11]);
+  const ten = uk(tens[n - n % 10]!);
+  return n % 10 ? `${ten} ${uk(units[n % 10])}` : ten;
+}
+const keyOf = (n: number): Key => (n > 10 && n < 20 ? teens[n - 11] : n < 10 ? units[n] : tens[n]) ?? `k${n}` as Key;
+/** The form of “year” follows the last word of the number. One word ends 11 to 14, so they go with the rest. */
+export function yearForm(n: number): 'рік' | 'ро́ки' | 'ро́ків' {
+  const last = n > 10 && n < 20 ? 0 : n % 10;
+  return last === 1 ? 'рік' : last >= 2 && last <= 4 ? 'ро́ки' : 'ро́ків';
+}
+
+function hear(right: number, ...others: number[]) {
+  const options = [right, ...others].sort((a, b) => a - b);
+  return {
+    options: options.map(n => ({ text: String(n), correct: n === right })),
+    optionWhy: options.map(n => `${n} is ${inWords(n)}.`),
+    sounds: [sound(keyOf(right))],
+  };
+}
+const byEar = [hear(20, 12, 2), hear(11, 12, 1), hear(13, 30, 3), hear(12, 20, 2), hear(30, 13, 3), hear(12, 11, 1)]
+  .map((item, i) => ({
+    question: 'Which number do you hear?',
+    host: { kind: 'audio' as const, label: `recording ${i + 1}`, url: item.sounds[0].url }, ...item,
+  }));
+
+function sameUnit(right: number) {
+  const options = [20, 30, 40].map(ten => ten + right % 10);
+  return {
+    question: 'Which number is on the back of the print?',
+    host: { kind: 'audio' as const, label: 'the number', url: sound(keyOf(right)).url },
+    options: options.map(n => ({ text: inWords(n), correct: n === right })),
+    optionWhy: options.map(n => n === right ? `Yes, that’s ${n}.` : `That’s ${n}. The unit is the same, but the ten is different.`),
+    sounds: [sound(keyOf(right))],
+  };
+}
+
+const slips = [21, 11, 24, 14, 31, 42, 13, 22, 12];
+function why(n: number) {
+  if (n < 20) return `${n} is the single word ${inWords(n)}. Every number from 11 to 19 takes ${yearForm(n)}.`;
+  return `The last word of ${inWords(n)} is ${uk(units[n % 10])}, so it takes ${yearForm(n)}.`;
+}
+const forms = ['рік', 'ро́ки', 'ро́ків'] as const;
+const piles = Object.fromEntries(forms.map(form => [form,
+  slips.filter(n => yearForm(n) === form).map(n => ({ text: String(n), why: why(n) }))]));
+
+function note(n: number, ...replies: Key[]) {
+  const form = yearForm(n);
+  return {
+    question: `Мені́ ${inWords(n)} ___.`,
+    options: forms.map(text => ({ text, correct: text === form })),
+    optionWhy: forms.map(text => text === form ? why(n)
+      : text === 'рік' ? 'You need рік only when the last word is one.'
+        : text === 'ро́ки' ? 'You need ро́ки when the last word is two, three or four.'
+          : 'You need ро́ків for five and up, for the exact tens and for 11 to 19.'),
+    sounds: replies.map(sound),
+  };
+}
+
+const dictate = (items: Key[]) => items.map((key, i) => ({ prompt: `Word ${i + 1}`, answers: [bare(uk(key))], sound: sound(key) }));
+const turns: Key[] = ['ask-you', 'me18', 'ask-him', 'him11short', 'ask-her', 'her48'];
+
+function joined(text: string) {
+  const { width, strokes } = layoutHandwriting(text);
+  return {
+    width, height: HANDWRITING_HEIGHT, alt: `Joined handwriting for ${text}`,
+    svg: `<rect width="${width}" height="${HANDWRITING_HEIGHT}" fill="#fffae8"/>
+      <path d="M0 36H${width}M0 60H${width}" stroke="#99bbd2"/>
+      <g transform="${HANDWRITING_SLANT}" stroke="#193757" stroke-width="2.6" stroke-linecap="round" fill="none">
+      ${strokes.map(({ d, x }) => `<path transform="translate(${x} 0)" d="${d}"/>`).join('')}</g>`,
+  };
+}
+const link = (key: Key) => `[${uk(key)}](${recordings[key].source})`;
+const by = (voice: string) => new Intl.ListFormat('en').format(keys.filter(key => recordings[key].voice === voice).map(link));
+
+export const lesson: Lesson = {
+  number: 21,
+  title: 'How old are you?',
+  subtitle: 'Five ages and the numbers up to fifty',
+  description: 'Put five ages back under the right portraits. Hear and write the numbers from 11 to 50, then ask how old somebody is and answer.',
+  sounds: Object.fromEntries(keys.map(key => [key, sound(key)])),
+  cover: {
+    scene: cover,
+    lead: 'Olena has pencilled an age on a small paper slip for each person in the family photo. Two slips have come off, and Nina has picked them up.',
+    text: [
+      'One says 11 and the other says 12. Only one of them belongs to Olena’s younger brother. The other is from a different page.',
+      'You’ll need a pencil and a sheet of paper. Every age here belongs to somebody in the pictures, so you never have to give your own.',
+    ],
+  },
+  parts: [
+    { id: 'slips', title: 'Two brothers, two captions', blocks: [
+      { scene: print() },
+      { p: 'Olena sits in red between her brothers. In lesson 20 each brother got a caption. Which one is **мій ста́рший брат** (“my older brother”), and which is **мій моло́дший брат** (“my younger brother”)?' },
+      { words: [{ ...cards('starshyi')[0], image: head('Andrii') }, { ...cards('molodshyi')[0], image: head('Marko') }] },
+      { p: 'Their grandparents Hanna and Ostap need other words for the same faces. Marko is their {onuk} (“grandson”) and Olena is their {onuchka} (“granddaughter”).' },
+      { p: 'An age is out of date within a year, so Olena doesn’t write it on the photo. She writes it on a slip and changes the slip on the person’s birthday.' },
+      { p: 'Now for the two loose slips. The Ukrainian words for 11 and 12 are new, but each one starts with a number you know, {odyn} (“one”) or {dva} (“two”). Which beginning will you hear in Olena’s answer?' },
+    ] },
+    { id: 'main-text', title: 'Which slip is his?', blocks: [
+      { p: 'Nina points to the boy in the striped top. Andrii has come to the table too.' },
+      { table: [
+        ['Nina', '{ask-younger}'], ['Olena', '{my-brother}'], ['Nina', '{ask-him}'], ['Olena', '{him11short}'],
+        ['Nina', '{and-you}'], ['Olena', '{me18}'], ['Andrii', '{me25}'],
+      ] },
+      { p: 'Which slip would you put under Marko’s portrait?' },
+    ] },
+    { id: 'frame', title: 'Years to me, years to you', blocks: [
+      { p: 'Olena’s answer begins like the word for “one”. Marko is {odynadtsiat} (“eleven”). Slip 12 goes back in the box.' },
+      { p: 'Did you notice that nobody said “I am”? In Ukrainian you ask how many years there are *to* a person. {meni} means “to me”, **тобі́** “to you” and {yomu} “to him”.' },
+      { list: [{ ...sound('ask-him'), en: 'How old is he? (Word for word, “How many to him years?”)' }, ...cards('him11short', 'me18', 'me25')] },
+      { p: 'Marko’s answer stops at the number. People do that in conversation all the time. The full answer adds **ро́ків** (“years”).' },
+      { p: 'Olena is old enough to vote. In Ukraine that right starts at eighteen, as article 70 of [the Constitution](https://uk.wikisource.org/wiki/Конституція_України) says.' },
+      { heading: 'Your turn' },
+      { p: 'You’re Olena. Nina asks {ask-you} (“How old are you?”) Answer aloud before you look back at the conversation. Then answer once more as Andrii.' },
+      { words: [{ ...cards('ask-you')[0], image: head('Olena') }] },
+    ] },
+    { id: 'teens', title: 'Ten and a few more', blocks: [
+      { p: 'Can you still count aloud from {nul} to {desiat}, as you did with the phone numbers? If you get stuck, these four may help.' },
+      { row: [sound('piat'), sound('shist'), sound('visim'), sound('deviat')] },
+      { p: 'In lesson 13 ten squares filled Olena’s screen. After that you start a second tray.' },
+      { pictures: [trays(11, 'Eleven is {odynadtsiat}'), trays(12, 'Twelve is {dvanadtsiat}')] },
+      { p: 'Each number from 11 to 19 is one long word. The first part tells you how many squares are in the second tray. The blue part never changes, and the stress is always on its first vowel.' },
+      { words: teens.map((key, i) => ({ ...cards(key)[0], en: `${i + 11}, ${recordings[key].en}`, mark: 'на́дцять' })) },
+      { p: 'Four of these words need a second look before you write them. In {chotyrnadtsiat} the last letter of **чоти́ри** is gone. In {piatnadtsiat}, {shistnadtsiat} and {deviatnadtsiat} there’s no soft sign in the middle. All nine keep it at the end.' },
+      { heading: 'Is it 12 or 20?' },
+      { p: 'These two pairs are easy to mix up. The trays show how far apart they really are.' },
+      { pictures: [trays(12, 'Three syllables {dvanadtsiat}'), trays(20, 'Two syllables {dvadtsiat}'),
+        trays(13, 'Three syllables {trynadtsiat}'), trays(30, 'Two syllables {trydtsiat}')] },
+      { p: 'The bigger number has the shorter word. Its stress falls on the first syllable.' },
+      { exercise: { kind: 'quiz', name: 'Eleven, twelve or twenty', instruction: 'Listen and choose the number you hear. Then say it back.', questions: byEar } },
+      { heading: 'Nine words by ear' },
+      { p: 'Scroll until the nine words are out of sight. You’ll hear them in a different order.' },
+      { exercise: {
+        kind: 'type', name: 'From 11 to 19', instruction: 'Listen and type each number as a word. Leave off the stress marks.',
+        items: dictate(['piatnadtsiat', 'odynadtsiat', 'visimnadtsiat', 'dvanadtsiat', 'simnadtsiat', 'chotyrnadtsiat', 'deviatnadtsiat', 'shistnadtsiat', 'trynadtsiat']),
+        rows: [["'", 'а', 'в', 'д', 'е'], ['и', 'і', 'м', 'н', 'о'], ['п', 'р', 'с', 'т', 'ц'], ['ч', 'ш', 'ь', 'я']],
+      } },
+    ] },
+    { id: 'tens', title: 'Twenty, thirty, forty, fifty', blocks: [
+      { p: 'Four more words take you all the way to fifty.' },
+      { words: [20, 30, 40, 50].map(n => ({ ...cards(tens[n]!)[0], en: `${n}, ${recordings[tens[n]!].en}` })) },
+      { p: 'You’ve met the first two. {sorok} looks nothing like **чоти́ри**, so it’s one to learn by heart. {piatdesiat} joins **п\'ять** and **де́сять**. Both soft signs have gone, and the stress has moved to the end.' },
+      { exercise: {
+        kind: 'type', name: 'Four tens', instruction: 'Listen and type the word. Leave off the stress marks.',
+        items: dictate(['sorok', 'dvadtsiat', 'piatdesiat', 'trydtsiat']),
+        rows: [["'", 'а', 'в', 'д', 'е'], ['и', 'к', 'о', 'п', 'р'], ['с', 'т', 'ц', 'ь', 'я']],
+      } },
+    ] },
+    { id: 'prints', title: 'Fifty prints in a box', blocks: [
+      { p: 'Olena’s box holds fifty loose prints. She’s numbering them in words on the back, so nobody can turn a 1 into a 7. From 21 on she needs two words, first the ten and then the unit, a number from 1 to 9. There’s a space between them and no hyphen.' },
+      { heading: 'The first envelope, 21 to 29' },
+      { p: 'You can say each number along with the speaker. Only the second word changes.' },
+      { list: [21, 22, 23, 24, 25, 26, 27, 28, 29].map(n => ({ ...sound(keyOf(n)), en: String(n) })) },
+      { heading: 'The second envelope, 31 to 39' },
+      { p: 'This envelope is yours to number. Start with the ten.' },
+      { row: [sound('trydtsiat')] },
+      { p: 'The prints are out of order, and so are the units. As you play each one, can you put **три́дцять** in front of it and say the whole number?' },
+      { row: [7, 2, 9, 4, 1, 6, 3, 8, 5].map(n => sound(units[n])) },
+      { p: 'Now for the paper. **Три́дцять** goes at the top of a column, just once, with the nine units under it. Beside the column you can write three of the numbers out in full. Here’s the first print in the envelope, so you can hear a whole number.' },
+      { row: [sound('k31')] },
+      { heading: 'The third envelope, 41 to 49' },
+      { p: 'Here are the backs of the last nine prints. How would you read each figure aloud in Ukrainian? **Со́рок** gets a column of its own on your sheet, with three more numbers written out in full.' },
+      { table: [['47', '42', '49'], ['41', '44', '48'], ['46', '43', '45']] },
+      { p: 'Two of them are recorded. Did you say them the same way?' },
+      { row: (['k42', 'k46'] as Key[]).map(sound) },
+      { p: 'Print 50 is on its own at the bottom of the box. It needs only one word, {piatdesiat}.' },
+      { exercise: { kind: 'quiz', name: 'Which envelope?', instruction: 'Turn your columns over. Listen and choose the whole number.', questions: [31, 28, 42, 27, 46, 29].map(sameUnit) } },
+      { heading: 'Two numbers by hand' },
+      { p: 'Can you read these two numbers in italics? They are *двадцять один* and *сорок вісім*. In italics **т** looks like an English *m*, and **д** has a tail like *g*. Here they are in joined writing, with the same space between the words.' },
+      { scene: joined('двадцять один') },
+      { scene: joined('сорок вісім') },
+      { p: 'Once you’ve copied each number, can you write both from memory with the models covered? Every soft sign should still be there.' },
+    ] },
+    { id: 'years', title: 'One year, two years, five years', blocks: [
+      { p: 'Three prints in the box show Andrii in three different summers. On the back of each he wrote his age that day. The number changes, and so does the word for “year”.' },
+      { list: [
+        { ...sound('year1'), en: 'one year' }, { ...sound('years234'), en: 'two, three, four years' }, { ...sound('years56'), en: 'five, six years' },
+      ] },
+      { p: 'It’s the last word of the number that decides.' },
+      { head: ['Last word', 'Year', 'Also with'], table: [
+        ['**оди́н**', '**рік**', '21, 31, 41'],
+        ['**два, три, чоти́ри**', '**ро́ки**', '22 to 24, 32 to 34, 42 to 44'],
+        ['anything else', '**ро́ків**', '5 to 20, 25 to 30, 35 to 40, 45 to 50'],
+      ] },
+      { p: 'How are 11 and 21 different? In **два́дцять оди́н** the last word is **оди́н**, so you say **рік**. But **одина́дцять** is one word, and so are 12, 13 and 14. All the numbers from 11 to 19 go with **ро́ків**.' },
+      { exercise: {
+        kind: 'sort', name: 'Nine slips, three piles', instruction: 'Say each number aloud, listen for its last word and put the slip in the right pile.',
+        groups: piles, sounds: Object.fromEntries(slips.map(n => [String(n), sound(keyOf(n)).url])),
+      } },
+      { p: 'Now for the backs of the three summer prints. A drop of coffee has landed on each last word.' },
+      { exercise: {
+        kind: 'quiz', name: 'Three summers', instruction: 'Choose the missing word. Then read the whole line aloud as Andrii.',
+        questions: [note(21, 'k21', 'year1'), note(22, 'k22', 'years234'), note(25, 'me25')],
+      } },
+      { p: 'A baby’s slip has the shortest age of all, **ті́льки оди́н рік** (“only one year”). The word {tilky} means “only”. Little Sofiia from the smaller print is three. Which word for “year” does her slip need?' },
+      { p: 'Her slip says **Їй три ро́ки.** The last word is **три**.' },
+    ] },
+    { id: 'ages', title: 'Every slip in its place', blocks: [
+      { heading: 'Someone you’ve just met' },
+      { p: 'At the evening class Mariia is filling in a form for a new student. The form has a box for the age. She says {vy} to the visitor, so **тобі́** becomes **вам**.' },
+      { words: [{ ...cards('ask-polite')[0], image: head('Mariia') }, { ...cards('me20')[0], image: visitor }] },
+      { p: 'The visitor is twenty. What will she say next year, at 21? And the year after that? And at 25? Change the number, then listen for its last word before you say “years”.' },
+      { heading: 'He and she' },
+      { p: 'Your friend’s mother isn’t in the room, but her portrait is. For a woman you need **їй** (“to her”). For a man it’s **йому́**, which you know from Marko.' },
+      { exercise: {
+        kind: 'talk', name: 'Three questions about ages',
+        instruction: 'Take Olena’s part first. Play each question, answer aloud and only then play the reply. After that, swap and ask Nina’s questions.',
+        exchanges: turns.map((key, i) => ({ speaker: i % 2 ? 'Olena' : 'Nina', text: uk(key), translationEn: recordings[key].en, audioUrl: sound(key).url })),
+      } },
+      { heading: 'Five slips, one mistake' },
+      { p: 'For this you’ll need five slips of your own, 11, 18, 25, 48 and 50. Can you put each slip under the right portrait from memory?' },
+      { words: (['Marko', 'Olena', 'Andrii', 'Mariia', 'Bohdan'] as const).map((who, i) => ({
+        ...sound((['ask-him', 'ask-you', 'ask-you', 'ask-her', 'ask-him'] as Key[])[i]), en: who, image: head(who) })) },
+      { p: 'With a partner, one of you asks and the other answers from a slip. Speak as Olena or Andrii, then tell your partner how old one of the others is. On your own, play each question and answer it in a full sentence.' },
+      { p: 'Then Nina finds slip 12 in the box and puts it under Marko. {wrong12} “Is he twelve?” What do you tell her?' },
+      { p: 'You could say **Ні, йому́ одина́дцять ро́ків.** “No, he’s eleven.”' },
+      { pictures: [placed] },
+      { p: 'Did your slips land in the same places? For the father you say **Йому́ п\'ятдеся́т ро́ків.** “He’s fifty.”' },
+    ] },
+    { id: 'stranger', title: 'A print nobody knows', blocks: [
+      { p: 'One print in the box has no number and no name. Nina holds it up.' },
+      { scene: mystery },
+      { p: '{whose-photo} “Whose photo is this?” Olena shakes her head. {unknown} “I don’t know.”' },
+      { p: 'There’s a {divchyna} (“young woman”) and a {khlopets} (“young man”). How old is she? And how old is he? Give each of them an age between 11 and 50 and say it in a full sentence. Nobody can check the number, but you can check the word after it.' },
+      { p: 'Andrii would like the yellow {mashyna} (“car”). Nina asks him **У те́бе є маши́на?** “Do you have a car?” He says {ni} (“no”), then {nemaie}, “there isn’t one”. {and-with-you} he asks back, “And do you?”' },
+      { p: 'This clock has no name on it either. If the sun is behind it, write {ranok} (“morning”) on the back. If you can see the moon, write {vechir} (“evening”).' },
+      { scene: scene('morning-clock') },
+      { p: 'Olena looks at the two piles on the table. The numbered pile is tall, so there are {bahato} (“many”) prints in it. The pile without numbers has two, and that’s {malo} (“few”). Nina is happy with just one. {ya-maiu} {foto}, she says, “I have a photo”.' },
+    ] },
+    { id: 'words', title: 'Words from this lesson', blocks: [
+      { heading: 'From 11 to 19' }, { list: cards(...teens) },
+      { heading: 'The tens' }, { list: cards('dvadtsiat', 'trydtsiat', 'sorok', 'piatdesiat') },
+      { heading: 'Age' },
+      { list: cards('rik', 'year1', 'years234', 'years56', 'ask-you', 'ask-polite') },
+      { heading: 'From earlier lessons' },
+      { list: cards('starshyi', 'molodshyi', 'mii', 'vy', 'mashyna', 'onuk', 'onuchka', 'divchyna', 'khlopets', 'skilky', 'tilky', 'bahato', 'malo', 'nemaie', 'whose', 'znaty', 'buty', 'maty', 'ranok', 'vechir') },
+      { exercise: {
+        kind: 'anagram', name: 'Mixed letters', instruction: 'Put the letters in order to spell the number.',
+        items: [
+          { scrambled: 'ц а д ь н в я д а т', answer: uk('dvanadtsiat'), hint: 'twelve', explanation: 'Twelve has the extra syllable, with н after the first а.', sound: sound('dvanadtsiat') },
+          { scrambled: 'я д ь а в ц т д', answer: uk('dvadtsiat'), hint: 'twenty', explanation: 'Twenty has no н. Its last five letters are the same as in twelve.', sound: sound('dvadtsiat') },
+          { scrambled: 'к о р с о', answer: uk('sorok'), hint: 'forty', explanation: 'Both vowels are о, and the word ends in к.', sound: sound('sorok') },
+        ],
+      } },
+      { p: 'Four slips go back in the box. Nina leaves the fifth one, 50, under the man in the tie. Who is he, and how could you describe him to somebody who can’t see the photo?' },
+      { pictures: [{ src: head('Bohdan'), alt: 'Bohdan with dark hair, a moustache, a white collar and a red tie.', caption: 'Bohdan, Olena’s father' }] },
+    ] },
+  ],
+  credits: {
+    title: 'Voices and pictures',
+    text: [
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the [numbers and years](${anna}ph-numbers/) and the [everyday words and phrases](${anna}ph-essential/).`,
+      `For Lingua Libre, UnconcernedCape reads ${by('UnconcernedCape')} ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). Bicolino34 reads ${by('Bicolino34')} ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Po ukraińsku (Andriana) reads ${link('foto')} ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `Halia Raptova reads ${by('halia')}. Nicolas Vion recorded her for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). The recordings from Wikimedia Commons and Ukrainian Lessons were trimmed and their volume adjusted.`,
+      `The other lines of the conversations use a computer-made voice. HolosTTS uses [voices donated to Mozilla Common Voice Ukrainian](${holos}) ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      'Learn Ukrainian drew the album, the portraits and the other pictures. The rooster beside the clock is based on [Rooster among Flowers](https://honchar.org.ua/collections/detail/2952) by Nadiia Bilokin from Petrykivka, 1980s, in the Ivan Honchar Museum in Kyiv. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
+    ],
+  },
+};

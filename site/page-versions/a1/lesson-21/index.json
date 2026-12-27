@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-21",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "First edition of the lesson on ages and the numbers from 11 to 50.",
+    "sha256": "26f8fb0f601be4c1dc21f97c29a1767ecf964442c758bbd798e111e8f12f3b97"
+  },
+  "kept": []
+}
