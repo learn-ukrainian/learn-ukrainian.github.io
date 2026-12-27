@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react';
 import type Anagram from '../../components/Anagram';
 import type CountSyllables from '../../components/CountSyllables';
 import type DialogueBox from '../../components/DialogueBox';
+import type DivideWords from '../../components/DivideWords';
 import type FillIn from '../../components/FillIn';
 import type GroupSort from '../../components/GroupSort';
 import type Handwriting from '../../components/Handwriting';
@@ -14,7 +15,9 @@ import type Order from '../../components/Order';
 import type Quiz from '../../components/Quiz';
 import type { ItemSound } from '../../components/SayWord';
 import type StressWords from '../../components/StressWords';
+import type { TrueFalseQuestionProps } from '../../components/TrueFalse';
 import type TypeWords from '../../components/TypeWords';
+import type { UnjumbleQuestionProps } from '../../components/Unjumble';
 import type WatchAndRepeat from '../../components/WatchAndRepeat';
 import type { A1OrnamentId } from '../art/motifs';
 
@@ -52,13 +55,16 @@ export type LessonExercise =
   | Task<'watch', ComponentProps<typeof WatchAndRepeat>>
   | Task<'fill-in', ComponentProps<typeof FillIn>>
   | Task<'syllables', ComponentProps<typeof CountSyllables>>
+  | Task<'divide', ComponentProps<typeof DivideWords>>
   | Task<'stress', ComponentProps<typeof StressWords>>
   | Task<'anagram', ComponentProps<typeof Anagram>>
   | Task<'type', ComponentProps<typeof TypeWords>>
   | Task<'match', ComponentProps<typeof MatchUpAloud>>
   | Task<'order', ComponentProps<typeof Order>>
   | Task<'talk', ComponentProps<typeof DialogueBox> & { instruction: string }>
-  | Task<'sort', ComponentProps<typeof GroupSort>>;
+  | Task<'sort', ComponentProps<typeof GroupSort>>
+  | Task<'true-false', { instruction: string; items: (TrueFalseQuestionProps & { image: { src: string; alt: string }; sound: ItemSound })[] }>
+  | Task<'unjumble', { instruction: string; items: (UnjumbleQuestionProps & { sound: ItemSound })[] }>;
 
 export type LessonBlock =
   | { p: Prose }
