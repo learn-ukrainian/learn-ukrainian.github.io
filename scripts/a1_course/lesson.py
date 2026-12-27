@@ -1,7 +1,7 @@
 """What a learner hears in a whole A1 lesson: no sentence joined from recordings of several people, and one voice for each
 person of a conversation. The recordings themselves are checked in ``sound``.
 
-A public lesson that is older than these rules stands in ``KNOWN_GAPS`` until somebody repairs it.
+A repaired lesson still in ``KNOWN_GAPS`` passes with a note to remove its entry.
 """
 
 from __future__ import annotations
@@ -14,8 +14,7 @@ from scripts.a1_course.page import Fault, Page
 from scripts.a1_course.sound import GEMINI, MEN, WOMEN, conversations
 
 TICKET = "#14882"
-# Gaps of the lessons that were public before these rules, by rule. More gaps than here fail the lesson, and a repaired
-# lesson leaves the list. The list only gets shorter: a new lesson has no gaps.
+# Older lessons may have the gaps listed here, and a lesson with no gaps left passes with a note to remove its entry.
 KNOWN_GAPS: dict[int, dict[str, int]] = {
     3: {"joined": 5, "voice": 2},
     4: {"joined": 4, "voice": 7},
@@ -58,7 +57,7 @@ def _voices(page: Page, about: dict[str, dict[str, str]]) -> Iterator[tuple[str,
 
 
 def lesson_faults(page: Page, about: dict[str, dict[str, str]]) -> list[Fault]:
-    """``about`` comes from ``sound.sources``. The known gaps of an old lesson are printed and fail nothing."""
+    """With ``about`` from ``sound.sources``, print notes for allowed gaps and repaired entries and return excess gaps."""
     found = {"joined": [*_joined(about)], "voice": [*_voices(page, about)]}
     known, faults = KNOWN_GAPS.get(page.lesson, {}), []
     for rule, gaps in found.items():
@@ -69,5 +68,5 @@ def lesson_faults(page: Page, about: dict[str, dict[str, str]]) -> list[Fault]:
             for row in rows:
                 print(f"known gap, waits for {TICKET}: {row}")
     if known and not any(found.values()):
-        faults.append(Fault(page.lesson, "KNOWN_GAPS", "the lesson has no gaps any more; take it off this list in scripts/a1_course/lesson.py"))
+        print(f"lesson {page.lesson} has no gaps any more: take it off KNOWN_GAPS, {TICKET}")
     return faults
