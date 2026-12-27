@@ -19,15 +19,22 @@ In the closing round one person is Olena and the other Bohdan. Then they change.
 - Exercise 3 has the planned gaps in a Quiz. The FillIn button would play the whole line while the gap is still empty. Its options are three calls. The plain form is heard in real calls too, and the text says so, so it is never offered as a mistake.
 - Exercise 4 offers only good Ukrainian. The wrong options belong to another moment or another person, or they are too familiar.
 - The model shows *Олено, привіт!* and *Добрий день, пане Тарасе!*, with the comma after the call and before it. The learner writes the call to Mum or Dad from memory. *Тату* in handwriting follows in exercise 5.
-- **Ви вдо́ма? — Звича́йно!** is a call to Oksana, who has gone home for her glasses. In the plan it comes before the guests arrive.
+- **Ви вдо́ма? — Звича́йно!** is a call to Oksana, who has gone home for her glasses. In the plan it comes before the guests arrive. **Сюди́, будь ла́ска!** follows across the garden and not on the phone.
 - **Перепро́шую!** interrupts Taras, and **Ви́бачте!** stops a stranger in the street. **Слу́хаю!** is new here as a line on the phone; the verb is known from lesson 24.
-- The carol **До́брий ве́чір тобі́, па́не госпо́дарю!** shows the vocative with a title. It is in the grade 6 textbooks by Litvinova (p. 140) and Avramenko (p. 14).
 - **Това́риш** and **това́ришка** are captions under school photos. The text says that nobody is addressed with them today, and why.
 - The last exercise is a short conversation. It adds the practice in calling that the title promises.
 
 ## English edit
 
 GPT edited the English on 27 December 2026. All 45 proposals are in the text. None of them touches the Ukrainian. The most useful ones make clear that “call” means calling out and not phoning, and that the first word of a line shows its ending. **Ви́бачте!** is now “Excuse me!”, because Nina stops a stranger.
+
+## First reading by a teacher
+
+- Nina’s **Та́то вдо́ма?** is the plan’s line and stays. The English now says “your dad”, and a note explains why Ukrainian needs no word for “your” here.
+- The carol from the unit’s sources is out, because **госпо́дар** is not a word of this lesson.
+- In the last task the learner calls only people whose form the lesson teaches.
+- Sofiia holds the cat print in the last two pictures.
+- Not taken: a plain form as a wrong option in exercise 3. People use it in real calls.
 
 ## Kept apart from other lessons
 
@@ -44,4 +51,4 @@ Anna Ohoiko, Halia Raptova, Zhenia Muzyka and Svitlana Churak read single words.
 
 The Commons recordings of **сюди́**, **шви́дко**, **ти́хо**, **добри́день** and **учени́ця** have an **и** too close to the speaker’s **і**. Leda reads these words as calls or short lines. For **яки́й** the learner hears **Яки́й кіт?** **Ім'я́** and **жи́ти** stay in print, and `voices.tsv` gives the reasons.
 
-VESUM has all forms. ULIF has the calls **Оле́но**, **та́ту**, **ма́мо**, **па́не**, **Тара́се**, **Окса́но** and **Ні́но**, and **госпо́дарю** as the call. **Па́ні** does not change. Pravopys 2019, § 74 and § 87, has the endings. For **вони́** and **добри́день** the stress check uses its fallback.
+VESUM has all forms. ULIF has the calls **Оле́но**, **та́ту**, **ма́мо**, **па́не**, **Тара́се**, **Окса́но** and **Ні́но**. **Па́ні** does not change. Pravopys 2019, § 74 and § 87, has the endings, and § 23 has **вдо́ма** and **удо́ма**. For **вони́** and **добри́день** the stress check uses its fallback.

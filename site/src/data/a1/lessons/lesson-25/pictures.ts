@@ -248,12 +248,13 @@ export const oldBack: DrawnScene = {
 // ---------- Ten seconds ----------
 
 const row = (last: string) => figure('Taras', 92, 368, 244, .66) + figure('Oksana', 164, 372, 222, .64) + figure('Mariia', 236, 372, 220, .64) + figure('Bohdan', 312, 368, 244, .66) + last + figure('Nina', 468, 372, 218, .64)
-  + figure('Marko', 200, 392, 148, .5) + figure('Sofiia', 276, 394, 112, .44);
+  + figure('Marko', 200, 392, 148, .5) + figure('Sofiia', 276, 394, 112, .44)
+  + at(276, 352, card(-17, -15, 34, 30, '#cfe0dc', ink, 2) + at(0, 6, cat('#9b9ba1', true), .36));
 const passing = figure('Pavlo', 552, 360, 226, .6);
 /** Everybody is in place except the person behind the camera. */
 export const almost: DrawnScene = {
   width: 600, height: 400, svg: frame(front() + row(gap(392, 370, 218)) + passing),
-  alt: 'Everybody stands in front of the door: Taras, Oksana, Mariia, Bohdan and Nina, with Marko and Sofiia in front. Pavlo with a ginger beard is at the right edge. Between Bohdan and Nina there is one dashed outline where nobody is standing.',
+  alt: 'Everybody stands in front of the door: Taras, Oksana, Mariia, Bohdan and Nina, with Marko and Sofiia in front. Sofiia is holding a photo of the grey cat. Pavlo with a ginger beard is at the right edge. Between Bohdan and Nina there is one dashed outline where nobody is standing.',
 };
 export const complete: DrawnScene = {
   width: 600, height: 400, svg: frame(front() + row(figure('Olena', 392, 372, 222, .64)) + passing),
