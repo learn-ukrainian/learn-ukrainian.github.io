@@ -13,23 +13,23 @@
   "must": [],
   "sound_sha256": "sha256-b64:WwH7tTcmuQN-jOprW00Np6XnlaSi6pZtKkaFrwd0ck4",
   "sound_check_run": {
-    "run_id": "7afc1bf59f54429d8f46d9c2d1a0a01e",
-    "runner": "lead2-ed02"
+    "run_id": "a1370473497f402fa82b80e0b46dd9fa",
+    "runner": "lead2-fin02c"
   },
   "response": "{\"fingerprint\": \"sha256-v2-b64:dEkor89tm3KxAc8TV3IiVH4kgV20IHVT5CgVSNCEXeE\", \"plan_sha256\": \"8fbfd97f936dcf324d7443e710f4a63076638b18ce7f84b85920769bc9f97d8b\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"2. Six letters\", \"issue\": \"For consistency with every other printed appearance of село́ outside handwriting and typing (including the stress mark added to с___ло́ in Exercise 7), the italic example село could also carry the stress mark (село́).\", \"quote\": \"ц becomes round and л often gets a pointed top, much like their handwritten forms: це, село.\"}]}\n{\"fingerprint\": \"sha256-v2-b64:2gyyVBpiTw_IbD6FdycULZ6VVHCC4F6C4NLMtRrZYhs\", \"plan_sha256\": \"8fbfd97f936dcf324d7443e710f4a63076638b18ce7f84b85920769bc9f97d8b\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Exercise 13, item 5 (and Section 6): Olena's \\\"Будь ла́ска! (You’re welcome!)\\\" reuses olena-offer from item 3 (\\\"Here you are!\\\"), whereas v1.0 used separate bud-laska and you-are-welcome recordings. Recordings were compared with their words by a sound run and cannot be heard here, but giving item 5 its own Leda recording would preserve the distinction between offering a drink and answering thanks and avoid playing the same clip twice in the dialogue.\", \"4. Yes, no and not: \\\"Це ма́ма\\\" now has its own recording (this-mum), while \\\"Це не сік\\\" in the same sentence has no play button even though not-juice (\\\"Це не сік.\\\") now exists for Exercise 9.\", \"Voices and pictures: \\\"People read the single words and the phrases in the word list\\\" could be slightly clearer, since Anna Ohoiko and Zhenia Muzyka also read single words outside Section 8's word list (such as ма́ма, та́то, тут, так, Приві́т!, Ні́на, Оле́на, Окса́на), while Leda and Zephyr read Приві́т!, Будь ла́ска!, and Дя́кую! in the Olena/Nina exchanges.\"], \"about_plan\": [\"plan.md (Sound) still describes 15 HolosTTS lines across four voices (storyteller, Olena, Nina, Dad) and Anna Ohoiko's single-speaker files for Exercise 13; update it to reflect edition 1.1's three Google Gemini voices (Leda, Zephyr, Puck), the expanded whole-sentence recordings, and Leda/Zephyr reading Olena's and the guest's lines in Section 6 and Exercise 13.\"]}\n",
   "response_sha256": "336fcbc9a7512895f0419ccfcef2357f216aa7e415f78fff6161cf36e54504eb",
   "verdicts": {
     "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14772#issuecomment-8130949215",
-    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14772#issuecomment-8131073262"
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14772#issuecomment-8131976214"
   },
   "must_count": 0,
   "before_fingerprint": "sha256-v2-b64:dEkor89tm3KxAc8TV3IiVH4kgV20IHVT5CgVSNCEXeE",
   "writer": "claude-opus-5-6",
   "editor": "gpt-6.3-astra",
   "reviewer": "gemini-4-neon",
-  "recorded_at": "2026-12-27T21:41:13Z",
+  "recorded_at": "2026-12-27T22:24:36Z",
   "step_timestamps": {
-    "publish": "2026-12-27T21:41:13Z",
+    "publish": "2026-12-27T22:24:36Z",
     "sources": "2026-12-24T23:38:03Z",
     "plan": "2026-12-25T07:16:20Z",
     "write": "2026-12-26T23:53:54Z",
@@ -39,6 +39,6 @@
     "teacher_reread": "2026-12-27T18:25:41Z",
     "auto_checks": "2026-12-27T21:26:48Z",
     "ukrainian_check": "2026-12-27T21:31:02Z",
-    "final_read": "2026-12-27T21:37:24Z"
+    "final_read": "2026-12-27T22:24:26Z"
   }
 }
