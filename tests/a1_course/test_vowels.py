@@ -13,6 +13,7 @@ import numpy
 import pytest
 
 from scripts.a1_course import vowels
+from scripts.a1_course.sound import GEMINI
 from scripts.a1_course.vowels import (
     centres,
     hear,
@@ -335,6 +336,17 @@ def test_cached_recognition_cannot_select_a_damaged_replacement(tmp_path: Path, 
         ("doubtful", ""), ("wrong", ""), ("wrong", ""), ("wrong", ""), ("good", "use")
     ]
     assert result == 1
+
+
+def test_the_plain_list_knows_a_computer_voice(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: a line of a computer voice that is whole for a lesson is doubtful in the list, or a person's cut is good."""
+    tone(tmp_path / "a.wav", end=0.2, fade=0.055, room=0.0002)
+    key = hashlib.sha256((tmp_path / "a.wav").read_bytes()).hexdigest() + " ка́ва"
+    (tmp_path / "heard.jsonl").write_text(json.dumps({"key": key, **says("кава")}) + "\n", encoding="utf-8")
+    for source, state in ((GEMINI, "good"), ("https://commons.wikimedia.org/wiki/File:x.ogg", "doubtful")):
+        (tmp_path / "list.tsv").write_text(f"a.wav\tка́ва\tsomebody\t{source}\n", encoding="utf-8")
+        main([str(tmp_path / "list.tsv"), "--facts", str(tmp_path / "heard.jsonl")])
+        assert capsys.readouterr().out.split("\t")[0] == state
 
 
 def test_a_list_with_a_missing_file_is_refused(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
