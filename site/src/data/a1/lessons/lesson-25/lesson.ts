@@ -236,7 +236,7 @@ export const lesson: Lesson = {
         kind: 'quiz', name: 'Three calls', instruction: 'Cover the table above. Choose the missing word. Then say the whole line aloud, as if the person were in the next room.',
         questions: [
           ask('The door opens, and Nina sees her friend. **___, приві́т!**', 'hi-olena', [
-            ['Оле́но', 'Nina is greeting Olena.'], ['Ма́мо', 'Only Olena and her brothers would call Mariia this.'], ['Та́ту', 'This is for Dad. He’s still at his boxes.'],
+            ['Оле́но', 'Nina is greeting Olena.'], ['Ма́мо', 'Only her own children would call Mariia this.'], ['Та́ту', 'This is for Dad. He’s still at his boxes.'],
           ]),
           ask('Olena can’t see her father anywhere. **___, ти де?**', 'dad-where', [
             ['Та́ту', 'Olena is calling her father.'], ['Ма́мо', 'This is for her mother.'], ['Оле́но', 'With this one she’d be calling herself.'],
@@ -275,7 +275,7 @@ export const lesson: Lesson = {
       { heading: 'Five seconds or five minutes' },
       { p: 'An old friend of Olena’s cycles past the gate. She’s late for work and doesn’t get off her bike.' },
       { table: [turn('The friend', 'bike-hi'), turn('Olena', 'fine-you'), turn('The friend', 'bike-bye')] },
-      { p: 'Friends say {ty} to each other, and so do Olena and her dad. With the neighbours Nina uses {vy}. Oksana has time for a proper chat, and she’d like to know who Nina is and where she lives.' },
+      { p: 'Friends say {ty} to each other, and so do Olena and her dad. With the neighbours they both use {vy}. Oksana has time for a proper chat, and she’d like to know who Nina is and where she lives.' },
       { table: [turn('Nina', 'nina-kyiv'), turn('Oksana', 'nice-nina')] },
       { p: 'Oksana has just used the vocative too. In the dictionary you’ll find Nina’s verb as **жи́ти** (“to live”).' },
       { p: `Meanwhile Taras is telling Olena about his roses, right in front of the camera. How can Nina interrupt him politely? ${quoted('excuse-taras')} The dictionary form of that first word is {pereproshuvaty} (“to apologise”).` },
@@ -338,7 +338,7 @@ export const lesson: Lesson = {
       { heading: 'From earlier lessons' },
       { list: cards('tato', 'mama', 'tut', 'tam', 'de', 'shcho', 'which-cat', 'ty', 'vy', 'my', 'vony', 'mii', 'pryvit', 'buvai', 'zhinka', 'cholovik', 'prizvyshche', 'staryi', 'robyty', 'slukhaty', 'dumaty', 'huliaty', 'vybachyty', 'zaraz') },
       { exercise: {
-        kind: 'anagram', name: 'Letters in the wrong order', instruction: 'Cover the word lists. Play the word or use the English clue, and put the letters in order.',
+        kind: 'anagram', name: 'Shaken letters', instruction: 'Cover the word lists. Say each word aloud from its English meaning, or play it first. Then spell it.',
         items: [anagram('susid', 'д у с і с'), anagram('susidka', 'к і с а у д с'), anagram('vdoma', 'м а о в д'), anagram('zvychaino', 'й з о и а в н ч')],
       } },
     ] },
