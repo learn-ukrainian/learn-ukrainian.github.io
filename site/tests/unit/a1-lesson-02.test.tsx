@@ -272,12 +272,20 @@ describe('A1 lesson 2: every exercise can be solved, explains a mistake and play
     }
   });
 
-  test('Olena and her guest share a voice or switch roles at the table', () => {
-    for (const turn of exercises.talk) {
-      const key = file(turn.audioUrl)!.replace('.mp3', '') as data.Key;
-      expect(recordings[key].voice).toBe(turn.speaker === 'Olena' ? 'computer-Leda' : 'computer-Zephyr');
-      expect(recordings[key].uk).toBe(turn.text);
+  test('defect class: the exercise has the learner say another scene than the one just read, or a person changes voice in it', () => {
+    const story = lesson.parts.find(({ id }) => id === 'thank-you')!.blocks.flatMap((block) => ('p' in block ? [block.p] : []))[0];
+    const read = [...story.matchAll(/\{([\w-]+)\}|\*\*(.+?)\*\*/g)].map(([, key, print]) => key ?? print);
+    expect(exercises.talk.map(({ audioUrl }) => file(audioUrl)!.replace('.mp3', ''))).toEqual(read);
+    for (const { speaker, text, audioUrl } of exercises.talk) {
+      const { voice, uk } = recordings[file(audioUrl)!.replace('.mp3', '') as data.Key];
+      expect(voice, text).toBe(speaker === 'Olena' ? 'computer-Leda' : 'computer-Zephyr');
+      expect(uk).toBe(text);
     }
+    expect(exercises.talk.filter(({ speaker }) => speaker === 'You')).toHaveLength(3); // “your three lines”
+  });
+
+  test('defect class: a beginner meets a third meaning of будь ласка', () => {
+    expect(strings({ lesson, exercises, words, own }).filter((text) => /\bhere you (are|go)\b/i.test(text))).toEqual([]);
   });
 
   test('defect class: a key says another word than the recording, or a hard consonant is sorted as soft', () => {

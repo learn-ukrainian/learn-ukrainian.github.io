@@ -1,6 +1,6 @@
 {
  "ukrainian": {
-  "sha256": "e50c04cabcda5cee50abd89b2998161fbd3020e9a0a68bead77a2ec4f04495fc",
+  "sha256": "dbedb7b7537a900920da5f067d75e822b9552d27281d2470fda28a8de0971017",
   "words": {
    "будь": { "lemmas": [ "бути" ], "stress": [] },
    "дякую": { "lemmas": [ "дякувати" ], "stress": [ "дя́кую", "дяку́ю" ] },

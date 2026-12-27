@@ -3,6 +3,8 @@ olena-hi	Приві́т!	computer-Leda	https://ai.google.dev/gemini-api/docs/spe
 guest-hi	Приві́т!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 guest-thanks	Дя́кую!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 olena-offer	Будь ла́ска!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+olena-juice	Сік?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+you-yes-please	Так, будь ла́ска!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 juice	Це сік.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 is-this-cat	Це кіт?	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 no-not-cat	Ні, це не кіт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—

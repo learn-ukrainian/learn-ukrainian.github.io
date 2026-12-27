@@ -39,7 +39,7 @@ export const own = {
   selo: ohoiko('село́', 'village', 'ph-places/'),
   lito: ohoiko('лі́то', 'summer', 'vocabulary-seasons/'),
   diakuiu: ohoiko('Дя́кую!', 'Thank you!', 'ph-essential/'),
-  'bud-laska': ohoiko('Будь ла́ска!', 'Please / Here you are', 'ph-essential/'),
+  'bud-laska': ohoiko('Будь ла́ска!', 'Please', 'ph-essential/'),
   'you-are-welcome': ohoiko('Будь ла́ска!', 'You’re welcome!', 'ph-essential/'),
   // Exercises 7 and 16 tell these two apart by ear, so one speaker says both.
   ne: halia('не', 'not', 'не.ogg'),
@@ -53,7 +53,9 @@ export const own = {
   'olena-hi': olena('Приві́т!', 'Hi!'),
   'guest-hi': guest('Приві́т!', 'Hi!'),
   'guest-thanks': guest('Дя́кую!', 'Thank you!'),
-  'olena-offer': olena('Будь ла́ска!', 'Here you are!'),
+  'olena-offer': olena('Будь ла́ска!', 'You’re welcome!'),
+  'olena-juice': olena('Сік?', 'Juice?'),
+  'you-yes-please': guest('Так, будь ла́ска!', 'Yes, please!'),
   'juice': story('Це сік.', 'This is juice.'),
   'is-this-cat': nina('Це кіт?', 'Is this a cat?'),
   'no-not-cat': story('Ні, це не кіт.', 'No, this isn’t a cat.'),
@@ -222,17 +224,17 @@ export const exercises = {
     ], true),
   ],
   situations: [
-    reply('You accept a glass of juice.', [['diakuiu', 'Дя́кую!', true, NOTE.thanks], ['pryvit', 'Приві́т!', false, 'Приві́т! is a greeting.'], ['ni', 'Ні.', false, 'Ні is “no”.']]),
+    reply('Someone has just given you a glass of juice.', [['diakuiu', 'Дя́кую!', true, NOTE.thanks], ['pryvit', 'Приві́т!', false, 'Приві́т! is a greeting.'], ['ni', 'Ні.', false, 'Ні is “no”.']]),
     reply('Someone has just thanked you.', [
       ['tak', 'Так.', false, 'Так is “yes”.'], ['you-are-welcome', 'Будь ла́ска!', true, 'Будь ла́ска! is “You’re welcome!”'], ['diakuiu', 'Дя́кую!', false, 'Дя́кую! is what the other person said.'],
     ]),
     reply('How do you greet a friend at your door?', [
-      ['diakuiu', 'Дя́кую!', false, NOTE.thanks], ['bud-laska', 'Будь ла́ска!', false, 'Будь ла́ска! is “please”, “here you are” or “you’re welcome”, not a greeting.'], ['pryvit', 'Приві́т!', true, NOTE.hi],
+      ['diakuiu', 'Дя́кую!', false, NOTE.thanks], ['bud-laska', 'Будь ла́ска!', false, 'Будь ла́ска! is “please” or “you’re welcome”, not a greeting.'], ['pryvit', 'Приві́т!', true, NOTE.hi],
     ]),
   ],
-  talk: ([['Olena', 'olena-hi', 'Hi!'], ['You', 'guest-hi', 'Hi!'], ['Olena', 'olena-offer', 'Here you are!'],
-    ['You', 'guest-thanks', 'Thank you!'], ['Olena', 'olena-offer', 'You’re welcome!']] as [string, Key, string][])
-    .map(([speaker, key, translationEn]) => ({ speaker, text: recordings[key].uk, translationEn, audioUrl: url(key) })),
+  talk: ([['Olena', 'olena-hi'], ['You', 'guest-hi'], ['Olena', 'olena-juice'], ['You', 'you-yes-please'],
+    ['You', 'guest-thanks', '(taking the glass) '], ['Olena', 'olena-offer']] as [string, Key, string?][])
+    .map(([speaker, key, action = '']) => ({ speaker, text: recordings[key].uk, translationEn: action + recordings[key].en, audioUrl: url(key) })),
   writeGuide: { letters: letterGuides('І', 'Л', 'Ц', 'Н', 'С', 'Е'), words: ['кіт', 'це', 'село'] },
   write: {
     lines: ['І і', 'Л л', 'Ц ц', 'Н н', 'С с', 'Е е', 'сік', 'кіт', 'це', 'село', 'Ніна'], copy: 'Ніна',
@@ -260,13 +262,13 @@ export const keyboard = [['ц', 'у', 'к', 'е', 'н'], ['і', 'а', 'о', 'л'
 
 export const words = {
   use: cards('tse', 'sik', 'ni', 'kit', 'ne', 'tam', 'vowel-a', 'diakuiu', 'bud-laska').map((word) => ({ ...word, en: ({
-    [recordings['vowel-a'].uk]: 'and, but', [recordings['bud-laska'].uk]: 'Please / Here you are / You’re welcome',
+    [recordings['vowel-a'].uk]: 'and, but', [recordings['bud-laska'].uk]: 'Please / You’re welcome',
   } as Record<string, string>)[word.text] ?? word.en })),
   recognise: cards('selo', 'mak', 'kino', 'lito', 'tsina'),
 };
 
 const listed = new Intl.ListFormat('en-GB', { type: 'conjunction' });
-const named = (en: string) => en.replace(/^(and|not|no|yes|here|there|this.*|.*[!/].*)$/, '“$1”');
+const named = (en: string) => en.replace(/^(and|not|no|yes|here|there|Please|this.*|.*[!/].*)$/, '“$1”');
 /** What one speaker reads: each recording by its English name, linked to its own page on Wikimedia Commons. */
 const reads = (voice: Voice) =>
   listed.format((Object.keys(recordings) as Key[]).filter((key) => recordings[key].voice === voice).map((key) => `[${named(recordings[key].en)}](${encodeURI(recordings[key].source)})`));
@@ -381,13 +383,13 @@ export const lesson: Lesson = {
       id: 'thank-you',
       title: 'Thank you',
       blocks: [
-        { p: 'Olena hands Nina a glass of juice and says {olena-offer} “Here you are.” Nina replies {guest-thanks} “Thank you.” Olena says {olena-offer} again. This time it means “You’re welcome.”' },
-        { p: 'It can also mean “please”. At a café, {juice-please} (“Juice, please”) is all you need to place an order.' },
+        { p: 'Nina’s back at Olena’s another evening. Olena says {olena-hi} and Nina answers {guest-hi} Olena points at a jug of juice and asks {olena-juice} (“Juice?”). Nina says {you-yes-please} (“Yes, please!”). She takes the glass and says {guest-thanks} (“Thank you!”). Olena replies {olena-offer} (“You’re welcome!”).' },
+        { p: 'So **будь ла́ска** is “please” after an offer. It’s “please” in an order too. At a café, {juice-please} (“Juice, please”) is all you need. After a thank you, **будь ла́ска** is “you’re welcome”.' },
         { p: 'You can learn both phrases by ear before you know all the letters.' },
         { list: cards('diakuiu', 'bud-laska', 'you-are-welcome') },
         { heading: 'Exercises' },
         { exercise: { kind: 'quiz', name: 'What do you say?', instruction: 'Listen and choose what you’d say in each situation.', questions: exercises.situations } },
-        { exercise: { kind: 'talk', name: 'A glass of juice', instruction: 'Listen to Olena and say your two lines aloud.', title: 'At Olena’s table', exchanges: exercises.talk } },
+        { exercise: { kind: 'talk', name: 'A glass of juice', instruction: 'Olena greets you, then points at a jug of juice. Listen to her and say your three lines aloud.', title: 'At Olena’s table', exchanges: exercises.talk } },
       ],
     },
     {

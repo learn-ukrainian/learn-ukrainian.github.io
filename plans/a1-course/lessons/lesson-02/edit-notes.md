@@ -152,3 +152,7 @@ Four teacher readings (one for each quarter of the page), one check with the dic
 - Handwriting: the length of the loop in Ц and ц is measured in Г. А. Іваниця, «Українська мова. Буквар», part 2, Ранок, 2018, page 38, where both stand on ruled lines.
 - Open: the drawing of Ц is settled by that page.
 - `outline.md` names hard and soft Л, Н and Ц. The lesson teaches С as well.
+
+## Edition 1.1: two meanings of будь ла́ска
+
+The scene of part 6 and exercise 13 now shows only “please” after an offer and “you’re welcome” after a thank you, because each has a visible reason there. “Here you are” is right Ukrainian, but it comes too early here and moves to the first shop lesson.
