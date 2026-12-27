@@ -152,7 +152,7 @@ async def _overlapping_burst(
     if path.startswith("/api/delegate/"):
         burst_client = _loopback_client(app)
     else:
-        burst_client = httpx.AsyncClient(transport=ASGITransport(app=app), base_url="http://test")
+        burst_client = httpx.AsyncClient(transport=ASGITransport(app=app), base_url="http://127.0.0.1:8765")
     try:
         async with burst_client as client:
             requests = [asyncio.create_task(client.get(path)) for _ in range(_BURST)]
@@ -333,7 +333,7 @@ def test_warm_routing_budget_does_not_wait_on_the_worker_pool(tmp_path: Path, mo
         entered = {"n": 0}
         entered_lock = threading.Lock()
         pool_full = threading.Event()
-        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:8765") as client:
             first = await client.get("/api/state/routing-budget")
             assert first.status_code == 200
             loop = asyncio.get_running_loop()
@@ -396,7 +396,7 @@ def test_token_matched_warm_hit_finishes_before_saturated_default_executor_is_re
             entered.set()
             release.wait()
 
-        async with httpx.AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        async with httpx.AsyncClient(transport=ASGITransport(app=app), base_url="http://127.0.0.1:8765") as client:
             first = await client.get("/api/state/routing-budget")
             assert first.json()["diagnostics"]["stale"] is False
             blocked = loop.run_in_executor(None, blocker)
@@ -444,7 +444,7 @@ def test_stale_routing_budget_returns_while_refresh_runs(tmp_path: Path, monkeyp
 
     async def scenario() -> None:
         transport = ASGITransport(app=app)
-        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:8765") as client:
             first = await client.get("/api/state/routing-budget")
             assert first.status_code == 200
             assert calls["n"] == 1
@@ -498,7 +498,7 @@ def test_expired_routing_budget_reports_age_and_withdraws_authorization(
 
     async def scenario() -> tuple[dict, dict]:
         transport = ASGITransport(app=app)
-        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:8765") as client:
             first = await client.get("/api/state/routing-budget")
             assert first.status_code == 200
             assert first.json()["diagnostics"]["stale"] is False
@@ -558,7 +558,7 @@ def test_cumulative_source_age_withdraws_routing_authorization(tmp_path: Path, m
 
     async def scenario() -> dict:
         transport = ASGITransport(app=app)
-        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:8765") as client:
             first = await client.get("/api/state/routing-budget")
             assert first.status_code == 200
             assert first.json()["recommendation"]["primary_agent_for_code"] == "codex"
@@ -590,7 +590,7 @@ def test_cumulative_source_age_under_threshold_keeps_authorization(
 
     async def scenario() -> dict:
         transport = ASGITransport(app=app)
-        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:8765") as client:
             first = await client.get("/api/state/routing-budget")
             assert first.status_code == 200
             clock["t"] += 20
@@ -674,7 +674,7 @@ def test_stale_artifacts_html_returns_stored_while_refresh_runs(
             pool_release.wait()
 
         transport = ASGITransport(app=app)
-        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:8765") as client:
             first = await client.get("/api/artifacts/html")
             assert first.status_code == 200
             assert first.json()["generated_at"] == "2026-01-01T00:00:00Z"
