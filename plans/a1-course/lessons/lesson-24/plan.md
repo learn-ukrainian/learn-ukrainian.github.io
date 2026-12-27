@@ -13,8 +13,8 @@ In the next photo Bohdan has opened a book. Nina thinks the children are reading
 3. Answer in Olena’s place, then describe her group from outside it (2) (7 min)
 4. Compare the six endings and complete the changing captions (3–4) (10 min)
 5. Read the handwritten note and write two answers from different seats (5 min)
-6. Dictionary, then extra practice with classroom words and new actions (5–6) (9 min)
-7. Change seats again. Describe the last frame without the model (7–8) (8 min)
+6. Dictionary, then extra practice with classroom words and new actions (5–7) (9 min)
+7. Change seats again. Describe the last frame without the model (8) (8 min)
 
 Estimated total **50 minutes**. English explanations and directions. Keep all sections open except the teacher notes.
 
@@ -46,7 +46,7 @@ Only now lay out the present tense. The ending shows who reads. Keep one book in
 | ти чита́єш | ви чита́єте |
 | він чита́є | вони́ чита́ють |
 
-Recall polite **ви** for one adult. **Та́то чита́є** can describe a habit or this moment. **За́раз** makes the moment explicit. Keep **Що ви ро́бите?**, **Марко́ малю́є**, **Він ду́має** and **Ми гуля́ємо** as complete captions or questions. Only reading gets a table.
+Recall polite **ви** for one adult. **Та́то чита́є** can describe a habit or this moment. **За́раз** makes the moment explicit. Ask the group **Що ви ро́бите?** Then step outside the picture and ask Olena about the children, **Що вони́ ро́блять?** Point to the listeners for **Вони́ слу́хають.** Teach both questions as whole lines. Keep **Марко́ малю́є**, **Він ду́має** and **Ми гуля́ємо** as complete captions. Only reading gets a table.
 
 ## Words
 
@@ -69,11 +69,11 @@ The classroom card pairs **рі́дна мо́ва** with **англі́йськ
 | 3 | FillIn | Supply each of the six reading forms once in the table’s six full statements, with the speaker printed | 6 |
 | 4 | Quiz | Choose between ми and вони when the speaker is included or outside, then ти and ви for one friend or the group | 4 |
 | 5 | MatchUpAloud | Match повторити, запитати, сказати, казати, читати and слухати to the exact old classroom cues | 6 |
-| 6 | Anagram | Rebuild газета, музика, разом and зараз from English cues and shuffled letters | 4 |
+| 6 | Anagram | Rebuild вони, музика, разом and зараз from English cues and shuffled letters | 4 |
 | 7 | MatchUpAloud | Match робити, думати, малювати and гуляти to four English captions for the extra snapshots | 4 |
 | 8 | Quiz | Select the right caption for Dad alone, the listeners, Olena reading alone and the group reading together | 4 |
 
-For 5 use the prior lesson’s request to say one thing and its invitation to keep talking as distinct cues. Include **дити́на** beside one listener and **ді́ти** beside both. Use the speaker’s position in feedback. No new letters. Model the joins in italic *читаю* and *читають* just before the learner writes. Give meanings, stress and sound in `words`.
+Cover the script for 2 and the table for 3. For 5 use lesson 16’s request to say one thing and its invitation to keep talking as distinct cues. Include **дити́на** beside one listener and **ді́ти** beside both. Use the speaker’s position in feedback. No new letters. Model the joins in italic *читаю* and *читають* just before the learner writes. Give meanings, stress and sound in `words`.
 
 ## Pictures
 
@@ -87,7 +87,7 @@ Anna Ohoiko, Ukrainian Lessons, © publisher. Each chapter links to the public s
 
 - [ph-children](https://www.ukrainianlessons.com/ph-children/) — [гуляти](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/41_huliaty.mp3).
 - [ph-education](https://www.ukrainianlessons.com/ph-education/) — [музика](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/36_muzyka.mp3), [словник](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/46_slovnyk.mp3), [англійська](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/30_anhliiska.mp3).
-- [ph-essential](https://www.ukrainianlessons.com/ph-essential/) — [Що?](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/26_shcho.mp3), [діти](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/69_dity.mp3), [ти](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/49_ty.mp3), [Ні](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_ni.mp3), [я](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/48_ya.mp3), [ви](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/54_vy.mp3), [ми](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/53_my.mp3), [він](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/50_vin.mp3), [вони](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/55_vony.mp3), [робити](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/extra_14_robyty.mp3), [думати](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/extra_103_dumaty.mp3), [розуміти](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/extra_110_rozumity.mp3), [казати](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/extra_75_kazaty.mp3), [дитина](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/68_dytyna.mp3), [рік](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/97_rik.mp3), [молодий](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/145_molodyi.mp3), [Що ви робите?](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/27_shcho_vy_robyte.mp3), [ви робите](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/extra_19_vy_robyte.mp3).
+- [ph-essential](https://www.ukrainianlessons.com/ph-essential/) — [Що?](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/26_shcho.mp3), [діти](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/69_dity.mp3), [ти](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/49_ty.mp3), [Ні](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_ni.mp3), [я](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/48_ya.mp3), [ви](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/54_vy.mp3), [ми](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/53_my.mp3), [він](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/50_vin.mp3), [вони](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/55_vony.mp3), [робити](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/extra_14_robyty.mp3), [думати](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/extra_103_dumaty.mp3), [розуміти](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/extra_110_rozumity.mp3), [казати](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/extra_75_kazaty.mp3), [дитина](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/68_dytyna.mp3), [рік](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/97_rik.mp3), [молодий](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/145_molodyi.mp3), [Що ви робите?](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/27_shcho_vy_robyte.mp3), [ви робите](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/extra_19_vy_robyte.mp3), [вони роблять](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/extra_20_vony_robliat.mp3).
 - [ph-feelings](https://www.ukrainianlessons.com/ph-feelings/) — [спокійний](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/46_spokiinyi.mp3).
 - [ph-language](https://www.ukrainianlessons.com/ph-language/) — [повторити](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_povtoryty.mp3).
 - [ph-numbers](https://www.ukrainianlessons.com/ph-numbers/) — [двадцять](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/21_dvadtsiat.mp3), [п’ятдесят](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_piatdesiat.mp3).
@@ -98,9 +98,11 @@ Wikimedia Commons. The links identify the exact files. Commons file records open
 - Lingua Libre, Tohaomg, CC BY-SA 4.0 — [Марко](https://commons.wikimedia.org/wiki/File:LL-Q8798_%28ukr%29-Tohaomg-Марко.wav).
 - Shtooka, Halia Raptova and Nicolas Vion, CC BY 3.0 US — [читати](https://commons.wikimedia.org/wiki/File:Uk-читати.ogg), [тато](https://commons.wikimedia.org/wiki/File:Uk-тато.ogg), [а](https://commons.wikimedia.org/wiki/File:Uk-а.ogg), [разом](https://commons.wikimedia.org/wiki/File:Uk-разом.ogg), [зараз](https://commons.wikimedia.org/wiki/File:Uk-зараз.ogg), [малювати](https://commons.wikimedia.org/wiki/File:Uk-малювати.ogg), [газета](https://commons.wikimedia.org/wiki/File:Uk-газета.ogg), [питати](https://commons.wikimedia.org/wiki/File:Uk-питати.ogg), [відповідати](https://commons.wikimedia.org/wiki/File:Uk-відповідати.ogg), [мова](https://commons.wikimedia.org/wiki/File:Uk-мова.ogg), [рідний](https://commons.wikimedia.org/wiki/File:Uk-рідний.ogg), [український](https://commons.wikimedia.org/wiki/File:Uk-український.ogg), [англійський](https://commons.wikimedia.org/wiki/File:Uk-англійський.ogg), [вивчати](https://commons.wikimedia.org/wiki/File:Uk-вивчати.ogg), [запитати](https://commons.wikimedia.org/wiki/File:Uk-запитати.ogg), [сказати](https://commons.wikimedia.org/wiki/File:Uk-сказати.ogg), [слухати](https://commons.wikimedia.org/wiki/File:Uk-слухати.ogg), [повільно](https://commons.wikimedia.org/wiki/File:Uk-повільно.ogg), [веселий](https://commons.wikimedia.org/wiki/File:Uk-веселий.ogg), [сумний](https://commons.wikimedia.org/wiki/File:Uk-сумний.ogg), [розумний](https://commons.wikimedia.org/wiki/File:Uk-розумний.ogg), [серйозний](https://commons.wikimedia.org/wiki/File:Uk-серйозний.ogg), [цікавий](https://commons.wikimedia.org/wiki/File:Uk-цікавий.ogg), [людина](https://commons.wikimedia.org/wiki/File:Uk-людина.ogg).
 
-**Missing separately** — робить, читає, слухають, читаєш, слухаю, робите, читаємо, читають, читаєте, читаю, малює, думає, гуляємо, років, цікава, рідна.
+**Missing separately** — робить, роблять, читає, слухають, читаєш, слухаю, робите, читаємо, читають, читаєте, читаю, малює, думає, гуляємо, років, цікава, рідна.
 
-**Missing as continuous speech** — Що ро́бить та́то? · Та́то чита́є, а ді́ти слу́хають. · А ти? Ти чита́єш? · Ні, я слу́хаю. · А тут що ви ро́бите? · Ми чита́ємо ра́зом.
+**Missing as continuous speech** — Що ро́бить та́то? · Та́то чита́є, а ді́ти слу́хають. · А ти? Ти чита́єш? · Ні, я слу́хаю. · А тут що ви ро́бите? · Ми чита́ємо ра́зом. · Що вони́ ро́блять? · Вони́ слу́хають.
+
+Anna’s **вони́ ро́блять** models the verb with its subject. Request the whole question and reply for this scene and reuse them in lessons 25 and 26 where the lines match.
 
 The same gap applies to every other example or completed answer without a link above. Keep it in print for drafting. Check speech, stress and ends by ear before use. No silent controls or spliced lines. Only a whole line without a human take may use the labelled course voice.
 

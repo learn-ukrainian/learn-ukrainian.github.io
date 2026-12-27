@@ -11,7 +11,7 @@ Nina has the ages from lesson 21 but the name strip has slipped off Olena’s ph
 1. Recover the age captions and the people they belong to (1) (5 min)
 2. Read the exchange to the first guess. Look for both possible men (5 min)
 3. Try the hair clue, hear the correction and compare three endings (2) (7 min)
-4. Identify details in the enlargements, then match the descriptions (3–4) (9 min)
+4. Name the five details on labelled enlargements, then use fresh crops for matching (3–4) (9 min)
 5. Read the italic captions and write two from memory by hand (5) (6 min)
 6. Dictionary and extra practice with the older photo numbers (6–7) (8 min)
 7. Cover the names. Describe one person, switch parts and restore the strip (8) (8 min)
@@ -38,7 +38,7 @@ Proposed `main-text` (25 Ukrainian words). Speaker names stay in the margin.
 
 Nina points first to Andrii. Pause before Olena answers. Let the learner try **Він висо́кий** for each man and **Його́ воло́сся чо́рне** for just one. Then turn to Iryna. **Вона́ висо́ка.** Her hair reaches her shoulders. **Воло́сся до́вге.** Give the learner the grandfather’s caption **Борода́ до́вга** to try alongside it.
 
-Now compare **Він висо́кий. Вона́ висо́ка. Воло́сся чо́рне.** An adjective takes its ending from the word it describes, masculine, feminine or neuter. A change of owner leaves **воло́сся** neuter. Show **о́ко** on one enlargement and **о́чі** on both. Keep **о́чі сві́тлі** as a pair to recall. Use **низьки́й** for stature and **коро́тке** for hair cut short.
+Now compare **Він висо́кий. Вона́ висо́ка. Воло́сся чо́рне.** An adjective takes its ending from the word it describes, masculine, feminine or neuter. A change of owner leaves **воло́сся** neuter. Show **о́ко** on one enlargement and **о́чі** on both. Keep **о́чі сві́тлі** as a pair to recall. Compare **висо́кий** and **низьки́й** on a tall cabinet and a low one. For the writer only, prefer **невисо́кий** for a person. Bare **низьки́й** about a person can sound derogatory. Use **коро́тке** for hair cut short. Before matching shades, show the light and dark hair samples with their labels.
 
 ## Words
 
@@ -54,14 +54,14 @@ On the second print, review **Це мій ро́дич. Це мій двою́р
 
 | No. | Type | Aim | Items |
 | --- | --- | --- | ---: |
-| 1 | MatchUpAloud | Match Anna’s 11, 12, 15 and 18 to Marko, Anna, Denys and Olena on the old age cards | 4 |
+| 1 | MatchUpAloud | Match Anna’s 11, 12, 15 and 18 to Marko, Anna, Denys and Olena on age cards with the digits printed beside each name throughout | 4 |
 | 2 | Quiz | Choose the caption for the father, brother and Iryna from paired crops with one distinguishing feature | 3 |
 | 3 | MatchUpAloud | Locate око, очі, волосся, обличчя and борода on five numbered details | 5 |
 | 4 | FillIn | Choose the adjective form in Він високий, Вона висока, Волосся чорне and Борода довга with the same stem in each set of options | 4 |
 | 5 | Quiz | Read two handwritten captions for hair length and two for shade, select the matching crop | 4 |
-| 6 | GroupSort | Sort високий, низький, довгий, короткий, темний, світлий and чорний under stature, length or shade in this photo | 7 |
+| 6 | GroupSort | Sort високий, низький, довгий, короткий, темний, світлий and чорний under height, length or shade, using the cabinets for height | 7 |
 | 7 | Quiz | Find the print number from Anna’s 13, 14, 16, 17, 19 and 30 among printed digits | 6 |
-| 8 | Quiz | Identify father, brother and grandfather from fresh two-clue descriptions, then give one back aloud | 3 |
+| 8 | Quiz | Identify father, brother and grandfather from short descriptions, then give one back aloud | 3 |
 
 The last three keys are black hair, short dark hair with light eyes, and the long beard. Give a reason for every option after the answer. In `words` give meaning, stress and sound. No new letters. Before the short copy show italic *волосся* and *борода*, then model the join in each caption as in lesson 8.
 
@@ -69,7 +69,7 @@ The last three keys are black hair, short dark hair with light eyes, and the lon
 
 Reuse `family-photo` as the album cover and `magnifying-glass` beside the details. Preserve both palettes and the credits in `site/src/trail-post/art/register.json`. The framed family is decorative.
 
-Draw one modern contact sheet with removable name and age strips. Put Bohdan and Andrii on the same baseline. Give Bohdan black hair and Andrii dark brown cropped hair and light eyes. Add tall Iryna with long fair hair, Ostap with a long beard and Mariia smiling at the edge for lesson 23. Supply the five details, a childhood inset and a second strip for the children and cousins including fair-haired Marko. Make the height and length contrasts legible on a phone. Describe each position and feature in English without naming the answer.
+Draw one modern contact sheet with removable name and age strips. Put Bohdan and Andrii on the same baseline. Give Bohdan black hair and Andrii dark brown cropped hair and light eyes. Add tall Iryna with long fair hair, Ostap with a long beard and Mariia smiling at the edge for lesson 23. Supply the two cabinets, the five details, a childhood inset and a second strip for the children and cousins including fair-haired Marko. Make the height and length contrasts legible on a phone. Describe each position and feature in English without naming the answer.
 
 ## Sound
 

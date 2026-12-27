@@ -13,7 +13,7 @@ Nina has come to Olena’s home to help make a new group photo. Dad has gone to 
 3. Call Dad and Mum before comparing the captions with the calls (2–3) (8 min)
 4. Meet two neighbours. Change from a friend’s greeting to a polite one (4) (7 min)
 5. Read the greetings in italics. Write two greetings by hand (5) (6 min)
-6. Dictionary and extra practice with the names, movements and old introductions (6–7) (9 min)
+6. Use the dictionary to model the pointing, movement, speed and quiet cues and the reply **Звича́йно!** before practising the words (6–7) (9 min)
 7. Switch parts at the door. Call everyone into the picture (8) (8 min)
 
 Estimated total **48 minutes**. English explanations and directions. Keep the teacher section as the only folded part.
@@ -57,7 +57,7 @@ Both words change in the first greeting. **Па́ні** stays the same in the se
 
 **Returns** — та́то, тут, приві́т, там, де, ти, жи́ти, в, жі́нка, чолові́к, що, ім'я́, мій, ви, прі́звище, бува́й, приє́мно, норма́льно, яки́й, ви́бачити, стари́й, роби́ти, вони́, ми, ду́мати, гуля́ти, ра́зом, за́раз.
 
-On the back of the old photo Nina recognises **жінка** and **чоловік**. Reopen the two name fields **ім'я́** and **прі́звище**. A new guest gets **Як вас зва́ти?** and **Ду́же приє́мно!** Retrieve **жи́ти** from **Я живу́ в Ки́єві**. An old friend gets **Як ти? — Норма́льно.** and **Бува́й!** Recall **ви́бачити** through **Ви́бачте!** The caption **Яки́й кіт? — Стари́й.** belongs with the previous cat print. In a school photo recognise **у́чень**, **учени́ця**, **това́риш** and **това́ришка** as labels for pupils and companions.
+On the back of the old photo Nina recognises **жінка** and **чоловік**. Reopen the two name fields **ім'я́** and **прі́звище**. A new guest gets **Як вас зва́ти?** and **Ду́же приє́мно!** Retrieve **жи́ти** from **Я живу́ в Ки́єві**. An old friend gets **Як ти? — Норма́льно.** and **Бува́й!** Nina recalls **ви́бачити** when she says **Ви́бачте!** to a new adult guest. The caption **Яки́й кіт? — Стари́й.** belongs with the previous cat print. In a school photo recognise **у́чень**, **учени́ця**, **това́риш** and **това́ришка** as labels for pupils and companions. Keep **това́риш** and **това́ришка** for recognition only. Never use either to address someone.
 
 ## Exercises
 
@@ -72,7 +72,7 @@ On the back of the old photo Nina recognises **жінка** and **чоловік
 | 7 | Anagram | Rebuild сусід, сусідка, вдома and звичайно from shuffled letters | 4 |
 | 8 | Order | Restore Nina’s arrival, Olena’s call to Dad, his reply and the introduction of Taras | 4 |
 
-For 1 use **Вони́ слу́хають**, **Ми гуля́ємо ра́зом** and **Він за́раз ду́має** under separate prompts. Recover the infinitives **слухати**, **гуляти** and **думати** afterwards. In the last role-play leave time for **Ви вдо́ма? — Звича́йно!**, **Сюди́, шви́дко!** as the timer starts and **Ти́хо, ді́ти!** as Dad finishes the story. Give reasons after answers. Include both spellings for “at home” in `words` with stress, meaning and sound. No new letters. Show the joined calls *Олено* and *Тату* before copying and adding the comma.
+For 1 use **Вони́ слу́хають**, **Ми гуля́ємо ра́зом** and **Він за́раз ду́має** under separate prompts. Recover the infinitives **слухати**, **гуляти** and **думати** afterwards. Cover the sorted calls before 3. Before the guests arrive, Nina calls a neighbour on the phone. **Ви вдо́ма? — Звича́йно!** Leave time for **Сюди́, шви́дко!** as the timer starts and **Ти́хо, ді́ти!** as Dad finishes the story. Give reasons after answers. Include both spellings for “at home” in `words` with stress, meaning and sound. No new letters. Show the joined calls *Олено* and *Тату* before copying and adding the comma.
 
 ## Pictures
 
@@ -102,7 +102,7 @@ Wikimedia Commons. The links identify the exact files. Commons file records open
 
 The same gap applies to every other example or completed answer without a link above. Keep it in print for drafting. Check speech, stress and ends by ear before use. No silent controls or spliced lines. Only a whole line without a human take may use the labelled course voice.
 
-Compare printed forms in 2–5. Voices must never reveal the answer. Secure each tile, completed call and ordered turn before activating those controls. Keep the separate greeting in Anna’s voice distinct from the full greeting with a name.
+In 1 reuse the complete question about the listeners from lesson 24. Anna’s subject and verb alone omit the question word. Compare printed forms in 2–5. Voices must never reveal the answer. Secure each tile, completed call and ordered turn before activating those controls. Keep the separate greeting in Anna’s voice distinct from the full greeting with a name.
 
 ## Language checks
 
