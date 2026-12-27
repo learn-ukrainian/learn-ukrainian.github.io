@@ -25,6 +25,13 @@
   "before_fingerprint": "sha256-v2-b64:XK_UU0wGLUtGu7kJKMEHrwN9hhXGg0UDMF-nZQEs5fA",
   "recorded_at": "2026-12-26T23:49:31Z",
   "step_timestamps": {
-    "teacher_reread": "2026-12-27T01:24:00Z"
+    "teacher_reread": "2026-12-27T01:24:00Z",
+    "final_read": "2026-12-27T03:19:53Z"
+  },
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "reviewer": "gemini-4-neon",
+  "verdicts": {
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14756#issuecomment-8110696139"
   }
 }
