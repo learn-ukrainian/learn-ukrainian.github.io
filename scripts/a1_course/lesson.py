@@ -95,10 +95,11 @@ def _place(tag: Tag) -> str:
 
 
 def _prose(page: Page) -> Iterator[tuple[str, str]]:
-    """The place and the text of each block outside the exercises' data and the credits. Bold Ukrainian stands in ** as
-    in the data, and a play button with a whole line stands alone: the next button is another line."""
+    """The place and the text of each block outside the exercises' data, the credits and the links to the next
+    lesson. Bold Ukrainian stands in ** as in the data, and a play button with a whole line stands alone: the next button
+    is another line."""
     for block in page.soup.select(",".join(f"main {name}" for name in BLOCKS)):
-        if block.name == "footer" or block.find_parent(["footer", "astro-island"]):
+        if block.name in ("footer", "nav") or block.find_parent(["footer", "nav", "astro-island"]):
             continue
         text = ""
         for node in block.find_all(string=True):

@@ -149,6 +149,7 @@ def test_each_whole_sentence_has_a_sound(body: str, silent: list[str], tmp_path:
         ("On the photo stands <b lang='uk'>Це Іва́н</b>. It is a badge.", ["Це Іва́н"]),
         (f"{button('a', 'Кана́да')} {button('b', 'Я з Кана́ди.')}", []),
         ("Nobody talks.</p><footer><h2>Voices</h2><p>Anna reads: Я тут, Зві́дки ти?</p></footer><p>", []),
+        ('No text.</p><nav><span><span lang="uk">Пишемо наступний урок.</span></span><p>Я тут.</p></nav><p>', []),
         ("The words <b lang='uk'>будь ла́ска</b>, <b lang='uk'>Іва́н</b> and <b lang='uk'>Мене́ зва́ти …</b>", []),
     ],
 )
