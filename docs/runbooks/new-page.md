@@ -167,9 +167,21 @@ Add `final_read` (when the final review ended) and `publish` (when you freeze th
 commit moves the head, so the old approval and the old CI run no longer count. The reviewer of record confirms the new head, and CI runs again.
 
 Also add `--writer <model> --editor <model> --reviewer <model>` and the full GitHub comment link
-`--final-read-url <link>`, for A1 lessons `--ukrainian-check-url <link>` too. Use a comment of its own for each, on this PR or its page ticket. Each holds the reviewer's own answer word for word. The automatic "Cross-family review" comment does not count. A line `Authored by: <model>` or `Reviewer model: <model>` may name only the reviewer. Each includes the step name
-(`ukrainian_check` or `final_read`), page name and fingerprint in the verdict, with `VERDICT: APPROVED` on its own
-line when approved. If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint.
+`--final-read-url <link>`, for A1 lessons `--ukrainian-check-url <link>` too. Use a comment of its own for each, on this PR or its page ticket. Each holds the reviewer's own answer word for word. The automatic "Cross-family review" comment does not count. A line `Authored by: <model>` or `Reviewer model: <model>` may name only the reviewer. Each starts with
+these lines in this form and nothing before or between them; what stands below is never read as a verdict:
+
+```text
+<model> in <harness>, <Ukrainian check | final reading>
+Step: <ukrainian_check | final_read>
+Page: <page>
+Fingerprint: <fingerprint>
+Sound run: <run_id> <sound_sha256>
+VERDICT: APPROVED
+```
+
+`Sound run` stands only in the final reading of an A1 lesson. A comment on several pages repeats `Page` and `Fingerprint`.
+If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint. The check may also follow the
+repairs: then it must approve the repaired text, and it still precedes the final reading.
 The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.
 Use exact catalogue IDs. The reviewer must be active for Ukrainian review and from a different family than
 both writer and editor. Each required step must be later than its prerequisites, even within the same minute.

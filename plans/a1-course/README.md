@@ -208,7 +208,7 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Exercises | one right answer, a key that agrees with the recording, feedback for each answer, no answer shown before |
 | Handwriting | a teaching part directly before each practice of joined letters, with every letter that is practised alone and two or three words |
 | Links | each link and video opens (outside addresses are asked once, with `--receipts`); a letter card has the video of its own letter |
-| Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; only a whole line that no person has recorded may be in our computer-made voice, and the page says so; none is lost, silent, cut, late or much louder than the others |
+| Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; only a whole line that no person has recorded may be in our computer-made voice, and the page says so; none is lost, silent, cut, late or much louder than the others; up to five words may stand without a recording, each with its reason in `voices.tsv` |
 | Sounds | each recording clearly says its word: no і for и, no и for і or е, no а for a weak о, no hard ґ for г, no soft consonant before е or и, no missing end; two words that an exercise asks to tell apart by ear differ clearly and are said by one speaker |
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
 | Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
@@ -249,6 +249,31 @@ words: of 322 single words by Anna Ohoiko and on Commons with the right stress, 
 «дя́кувати». Of 26 wrong stresses that were put on recordings it had not met, it found 25. That it listens and does not
 only guess was tried with 60 pairs of syllables that make no word: the same letters, once with the first and once with
 the second stressed. Its answer moved the right way in 58 pairs. It hears a stress only where the page marks one.
+
+Its doubt is only a note, which `--receipts` prints, and nobody has to listen when the file is in this table and, by its
+SHA-256, in `MISHEARD` in `scripts/a1_course/vowels.py`, and the model hears exactly the stress that the table names. A new
+cut of the same recording is another file and needs its own row.
+
+Recordings the stress model mishears:
+
+| File | SHA-256 begins | Printed | It hears | By | First vowel, second vowel |
+| --- | --- | --- | --- | ---: | --- |
+| Lesson 2, `diakuiu.mp3`, Anna Ohoiko; the owner of the course listened | `e4aff973c3c9` | дя́кую | дяку́ю | 24.5 | the recording of the next row, cut a little shorter |
+| Lesson 4, `diakuiu.mp3`, Anna Ohoiko | `937cf731e43d` | дя́кую | дяку́ю | 24.4 | −17 and −23 dB, 258 and 165 Hz |
+| Lesson 4, `diakuiu-do-pobachennia.mp3`, Anna Ohoiko, the same recording | `6ade1bd0acae` | дя́кую | дяку́ю | 21.7 | −17 and −23 dB, 258 and 165 Hz |
+| Lesson 5, `thanks.mp3`, Anna Ohoiko, «Ду́же дя́кую!» | `976c5e41883c` | дя́кую | дяку́ю | 22.6 | −17 and −22 dB, 198 and 162 Hz |
+| Lesson 6, `thanks.mp3`, Anna Ohoiko | `f59b168a8ac5` | дя́кую | дяку́ю | 25.3 | −14 and −20 dB, 258 and 167 Hz |
+| Lesson 6, `warm.mp3`, Anna Ohoiko, «Ду́же дя́кую!» | `98687dea7b15` | дя́кую | дяку́ю | 28.1 | −16 and −22 dB, 198 and 163 Hz |
+
+The first vowel is louder and higher, so the stress is on it. The model makes the same mistake in one more right
+recording: `Uk-дякую.ogg` by Halia Raptova on Commons (−14 and −21 dB, 193 and 174 Hz). In ULIF дя́кую is “thank you”; дяку́ю belongs to another verb, дякува́ти “to be a church
+cantor”. A new row needs the same proof: the measured loudness and pitch of the file, and ULIF. For a recording by Anna
+Ohoiko the link to her page and the only stress that ULIF gives are enough, because the course trusts her stress.
+
+A word that nobody has recorded well gets a row in the lesson's `voices.tsv`: the word in the column `text`, `no recording`
+in the column `speaker`, the reason in the column `original`. The check then doesn't ask for its sound and prints the word and
+the reason at each run. It refuses a listen button that plays such a word, more than five such words in a lesson, a row of
+several words and a row without a reason. Each form of a word on the page needs its own row.
 
 For any other list of recordings: `.venv/bin/python -m scripts.a1_course.vowels list.tsv --page doubts.html`.
 

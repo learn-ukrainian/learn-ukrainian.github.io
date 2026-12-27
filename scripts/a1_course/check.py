@@ -24,7 +24,15 @@ from scripts.a1_course.course import COURSE, course_faults, tables
 from scripts.a1_course.exercises import exercise_faults
 from scripts.a1_course.links import ask_links, link_faults
 from scripts.a1_course.page import Fault, read_page
-from scripts.a1_course.sound import listen, said_faults, sound_faults, sound_verdicts, sources
+from scripts.a1_course.sound import (
+    listen,
+    said_faults,
+    sound_faults,
+    sound_verdicts,
+    sources,
+    stress_notes,
+    without_recording,
+)
 from scripts.a1_course.text import text_faults
 from scripts.a1_course.ukrainian import ask_dictionaries, digest, doubts, ukrainian_faults
 from scripts.a1_course.vowels import MODEL as SOUND_MODEL
@@ -218,6 +226,25 @@ def _has_valid_sound_check_run(number: int, receipt: dict[str, Any]) -> bool:
     return not (isinstance(sound_ts, str) and sound_ts.strip() and recorded_at.strip() != sound_ts.strip())
 
 
+def _measured_sha256(sound: Any) -> str | None:
+    """The digest of a sound section without what a person adds: "listened" and "listener"."""
+    if not isinstance(sound, dict) or not all(isinstance(fact, dict) for fact in sound.values()):
+        return None
+    return sound_section_sha256(
+        {a: {k: v for k, v in fact.items() if k not in ("listened", "listener")} for a, fact in sound.items()}
+    )
+
+
+def _only_listening_added(receipt: dict[str, Any]) -> bool:
+    """Whether a person's "listened" and "listener" are all that differs from the sound section that the run stamped.
+    A run stamped before it kept ``measured_sha256`` had no listening yet when its own digest is that of the measurements."""
+    sound, run = receipt.get("sound"), receipt.get("sound_check_run")
+    if not isinstance(run, dict) or run.get("sound_sha256") == sound_section_sha256(sound):
+        return False
+    measured = _measured_sha256(sound)
+    return measured is not None and run.get("measured_sha256", run.get("sound_sha256")) == measured
+
+
 def check_lesson(
     number: int,
     pages: list[Path],
@@ -241,13 +268,24 @@ def check_lesson(
     page, table, path = read_page(pages[0], number), course.table("words.tsv"), receipts / RECEIPT.format(number)
     receipt = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     about = sources(page, data / f"lesson-{number:02d}/lesson.ts", SITE)
+    silent = without_recording(path.with_name("voices.tsv"))
+    for word, reason in silent.items():
+        print(f"lesson {number}: note, “{word}” has no recording: {reason}")
     stamp_faults: list[Fault] = []
     if write:
         known = receipt.get("ukrainian", {})
         if known.get("sha256") != digest(page) or "phrases" not in known:
             receipt["ukrainian"] = ask_dictionaries(page)
         prior_sound = receipt.get("sound", {})
+        if _only_listening_added(receipt) and _resolve_sound_check_host(host) == "main-server":
+            # The recordings are the same, so the run keeps its id and time, and the readings after it still count.
+            receipt["sound_check_run"] |= {
+                "sound_sha256": sound_section_sha256(prior_sound),
+                "measured_sha256": _measured_sha256(prior_sound),
+            }
         prior_valid = _has_valid_sound_check_run(number, receipt)
+        if prior_valid:  # a run stamped before this digest was kept gets it now, for the next listening
+            receipt["sound_check_run"].setdefault("measured_sha256", _measured_sha256(prior_sound))
         # Only reuse cached sound measurements when the prior receipt already carries valid
         # main-server sound_check_run provenance; hand-typed sound facts must be re-measured and re-heard.
         known_sound = prior_sound if prior_valid else {}
@@ -325,6 +363,7 @@ def check_lesson(
                         "host": resolved_host,
                         "recorded_at": receipt["sound_recorded_at"],
                         "sound_sha256": sound_section_sha256(sound),
+                        "measured_sha256": _measured_sha256(sound),
                         "models": models_ran,
                     }
             elif sound_changed:
@@ -335,6 +374,8 @@ def check_lesson(
         text = re.sub(r"\{[^{}]*\}", lambda row: re.sub(r"\s*\n\s*", " ", row[0]), text)  # one line for each word
         path.write_text(text + "\n", encoding="utf-8")
         unclear = sound_verdicts(page, receipt["sound"], about)[1]
+        for place, reason in stress_notes(receipt["sound"]):
+            print(f"lesson {number}: note, nobody needs to listen: {place}: {reason}")
         for doubt in doubts(page, receipt["ukrainian"], table):
             print(f"lesson {number}: for a person: {doubt}")
         if to_hear is not None:
@@ -347,7 +388,7 @@ def check_lesson(
         *text_faults(page, row["unit"]),
         *exercise_faults(page, row["unit"], page.meanings),
         *ukrainian_faults(page, receipt.get("ukrainian"), row, table),
-        *sound_faults(page, dist, receipt.get("sound", {}), about, table),
+        *sound_faults(page, dist, receipt.get("sound", {}), about, table, silent),
         *_bad_recording_faults(number, dist, receipt.get("sound", {}), lesson_fp),
         *stamp_faults,
         *_sound_check_run_faults(number, receipt, lesson_fp),

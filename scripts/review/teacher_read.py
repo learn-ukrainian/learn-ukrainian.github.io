@@ -1398,9 +1398,9 @@ def _a1_homographs(root: Path) -> set[str]:
 def _extract_prose_glosses(text: str) -> list[tuple[str, str]]:
     """Find explicit (ukrainian_word, english_gloss) pairs stated in lesson prose."""
     found: list[tuple[str, str]] = []
-    # Pattern 1: `word (“gloss”, ...)` or `word (“gloss”)`
+    # Pattern 1: `word (“gloss”, ...)` or `word (“gloss”)`, with the whole phrase: the meaning of "Це кіт" is not one of "кіт"
     for m in re.finditer(
-        r"([А-Яа-яЄєІіЇїҐґ\u0301'-]{2,})\s*\(([^)]{1,90})\)",
+        r"([А-Яа-яЄєІіЇїҐґ\u0301'-]+(?:\s+[А-Яа-яЄєІіЇїҐґ\u0301'-]+)*)\s*\(([^)]{1,90})\)",
         text,
     ):
         uk = _plain_uk(m.group(1))
@@ -2235,6 +2235,8 @@ def validate_step_order(
 
     ``approval_counts``: the owner reading may be older than the final reading and the sound check.
     ``nothing_repaired``: the repairs need not wait for the Ukrainian check, nor the last reading for the repairs.
+    ``text_repaired``: the Ukrainian check may follow the repairs; ``_check_verdicts`` then wants its approval of the
+    repaired text. The final reading still follows it.
     """
     faults: list[str] = []
     parsed: dict[str, dt.datetime] = {}
@@ -2325,8 +2327,12 @@ def validate_step_order(
                 "final_read": ("ukrainian_check", "teacher_repairs"),
             }.get(step_id, ())
             needs = [*needs, *(dep for dep in still if dep in parsed and dep not in needs)]
+        elif text_repaired and step_id == "final_read" and "ukrainian_check" in parsed:
+            needs = [*needs, "ukrainian_check"]
         for dep in needs:
             if not isinstance(dep, str):
+                continue
+            if text_repaired and dep in parsed and (step_id, dep) == ("teacher_repairs", "ukrainian_check"):
                 continue
             if approval_counts and step_id == "owner_read" and dep in ("final_read", "sound") and dep in parsed:
                 continue
@@ -2604,6 +2610,18 @@ def fetch_github_comment(url: str, *, timeout: int = 20) -> dict[str, Any]:
     }
 
 
+# The verdict is the start of the comment: a title of one fixed form, then these lines with nothing between them. Nothing
+# else is read as a verdict, so a quoted text cannot count. One comment may name several pages, each with its text.
+VERDICT_TITLES = {"ukrainian_check": "Ukrainian check", "final_read": "final reading"}
+VERDICT_HEAD_RE = re.compile(
+    r"\A(?:gpt|gemini|claude)-[A-Za-z0-9.-]+ in [A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)?, (?P<title>Ukrainian check|final reading)\n"
+    r"Step: (?P<step>\S+)[ \t]*\n"
+    r"(?P<texts>(?:Page: \S+[ \t]*\nFingerprint: \S+[ \t]*\n)+)"
+    r"(?:Sound run: (?P<sound>[^\n]*\S)[ \t]*\n)?"
+    r"VERDICT: (?P<verdict>\S+)[ \t]*(?:\n|\Z)"
+)
+
+
 def _check_verdicts(
     page: str,
     record: dict[str, Any],
@@ -2649,25 +2667,28 @@ def _check_verdicts(
                 f"{label} names {', '.join(authors)}, not only the recorded reviewer. Link the comment that holds "
                 "the reviewer's own answer word for word"
             )
+        head = VERDICT_HEAD_RE.match(body)
+        if head is None:
+            faults.append(
+                f"{label} must start with “<model> in <harness>, <Ukrainian check or final reading>” and, line by line, “Step: …”, “Page: …”, “Fingerprint: …”, for a final "
+                "reading of an A1 lesson “Sound run: …”, and “VERDICT: …”, with nothing before or between them"
+            )
         run = record.get("sound_check_run")
-        if step == "final_read" and isinstance(run, dict):
-            expected = f"Sound run: {run.get('run_id')} {record.get('sound_sha256')}"
-            if expected not in body.splitlines():
-                faults.append(f"{label} must confirm the main-server sound run and sound digest")
+        if head and step == "final_read" and isinstance(run, dict) and head["sound"] != f"{run.get('run_id')} {record.get('sound_sha256')}":
+            faults.append(f"{label} must confirm the main-server sound run and sound digest")
         fingerprints = [str(record.get("fingerprint"))]
         must = record.get("must")
+        repaired_at = parse_utc_timestamp(times.get("teacher_repairs")) if isinstance(times, dict) else None
+        # Only a check that surely came before the repairs may approve the old text, see validate_step_order.
         if step == "ukrainian_check" and isinstance(must, list) and any(
             isinstance(item, dict) and item.get("status") == "repaired" for item in must
-        ) and normalize_fingerprint(record.get("before_fingerprint")):
+        ) and normalize_fingerprint(record.get("before_fingerprint")) and stamp and repaired_at and stamp < repaired_at:
             fingerprints.append(record["before_fingerprint"])
-
-        def mentions(token: str, text: str = body) -> bool:
-            return bool(re.search(rf"(?<![\w/-]){re.escape(token)}(?![\w/-])", text))
-
-        if re.findall(r"(?im)^VERDICT:[ \t]*(\S+)[ \t]*$", body) != ["APPROVED"] or not all(
-            mentions(token) for token in (step, page)
-        ) or not any(mentions(fp) for fp in fingerprints):
-            faults.append(f"{label} must approve this step, page and fingerprint")
+        if head:
+            texts = re.findall(r"Page: (\S+)[ \t]*\nFingerprint: (\S+)", head["texts"])
+            approved = [text for named, text in texts if named == page]
+            if head["step"] != step or head["title"] != VERDICT_TITLES[step] or head["verdict"] != "APPROVED" or len(approved) != 1 or approved[0] not in fingerprints:
+                faults.append(f"{label} must approve this step, page and fingerprint")
         if step == "final_read" and publication is not None and isinstance(comment, dict):
             faults.extend(publication(comment, url))
     return faults

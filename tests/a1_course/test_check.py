@@ -139,8 +139,8 @@ def run(
         path = tmp_path / "dist/preview" / folder / "index.html"
         path.write_text(page, encoding="utf-8")
         receipt = {"ukrainian": facts(path)}
-        change(receipt)
         (tmp_path / "lesson-01").mkdir()
+        change(receipt)
         (tmp_path / "lesson-01/receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
     course = SimpleNamespace(table={"lessons.tsv": [row], "words.tsv": table}.__getitem__, LETTERS=["маотук"])
     places = ["--dist", str(tmp_path / "dist"), "--data", str(tmp_path / "data"), "--receipt-dir", str(tmp_path)]
@@ -371,6 +371,19 @@ def test_the_command_checks_sound_and_links(tmp_path: Path, capsys: pytest.Captu
     assert code == 1
     assert f"{SOUND}: the file is not on the site" in out
     assert "nobody has opened https://www.youtube.com/watch?v=hvB3VpcR3ZE" in out
+
+
+def test_the_command_prints_each_word_without_a_recording(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: a word stays without its sound, and the command asks for it all the same or says nothing."""
+
+    def voices(_: dict) -> None:
+        rows = "file\ttext\tspeaker\toriginal\n\tви́хід\tno recording\tthe и sounds like і\n"
+        (tmp_path / "lesson-01/voices.tsv").write_text(rows, encoding="utf-8")
+
+    page = lesson(PARTS, letters=ALL_LETTERS, text="<p>Ви́хід, вхід</p>")
+    _, out = run(tmp_path, capsys, page, change=voices, whole=True)
+    assert "lesson 1: note, “ви́хід” has no recording: the и sounds like і" in out
+    assert "“вхід” has no recording" in out and "“вихід” has no recording" not in out
 
 
 def fact(word: str, **values: object) -> Callable[[dict], object]:
@@ -845,9 +858,11 @@ def test_round2_r2_1_receipts_preserves_listened_mark_on_doubtful_recording(
         # 2. Person listens and adds "listened": true to receipt.json (invalidating sound_sha256).
         rdata = json.loads(receipt.read_text(encoding="utf-8"))
         rdata["sound"]["/audio/a1/lesson-04/ok.mp3"].update(listened=True, listener="listener-A")
+        rdata["sound_recorded_at"] = rdata["sound_check_run"]["recorded_at"] = "2026-12-01T00:00:00+00:00"
+        stamped = dict(rdata["sound_check_run"])
         receipt.write_text(json.dumps(rdata, ensure_ascii=False, indent=2), encoding="utf-8")
 
-        # 3. Re-running --receipts re-hears the recording, preserves listened=True, and renews sound_check_run.
+        # 3. Re-running --receipts preserves listened=True. The recordings are the same: the run keeps its id and time.
         faults2 = check.check_lesson(
             4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
             write=True, runner="final-reviewer-sol", run_id="run-doubt-0002",
@@ -855,6 +870,28 @@ def test_round2_r2_1_receipts_preserves_listened_mark_on_doubtful_recording(
         assert faults2 == [], faults2
         updated = json.loads(receipt.read_text(encoding="utf-8"))
         assert updated["sound"]["/audio/a1/lesson-04/ok.mp3"].get("listened") is True
+        # Defect class: a listening makes the run newer than the readings that followed it, and they stop counting.
+        renewed = check.sound_section_sha256(updated["sound"])
+        assert renewed != stamped["sound_sha256"]
+        assert updated["sound_check_run"] == {**stamped, "sound_sha256": renewed}
+        assert updated["sound_recorded_at"] == stamped["recorded_at"]
+        # The same for a second listening after the first one was stamped, also by a run that kept no digest of the measurements.
+        updated["sound_check_run"].pop("measured_sha256")
+        receipt.write_text(json.dumps(updated, ensure_ascii=False, indent=2), encoding="utf-8")
+        check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="final-reviewer-sol", run_id="run-doubt-0002a",
+        )
+        updated = json.loads(receipt.read_text(encoding="utf-8"))
+        updated["sound"]["/audio/a1/lesson-04/ok.mp3"]["listener"] = "listener-B"
+        receipt.write_text(json.dumps(updated, ensure_ascii=False, indent=2), encoding="utf-8")
+        check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="final-reviewer-sol", run_id="run-doubt-0002b",
+        )
+        assert json.loads(receipt.read_text(encoding="utf-8"))["sound_check_run"]["run_id"] == stamped["run_id"]
+        updated["sound"]["/audio/a1/lesson-04/ok.mp3"]["listener"] = "listener-A"
+        receipt.write_text(json.dumps(updated, ensure_ascii=False, indent=2), encoding="utf-8")
 
         # 4. Plain check passes with zero doubts and valid sound_check_run.
         faults3 = check.check_lesson(4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path)
@@ -870,3 +907,11 @@ def test_round2_r2_1_receipts_preserves_listened_mark_on_doubtful_recording(
         assert any('set "listened"' in f.reason for f in faults4), faults4
         replaced = json.loads(receipt.read_text(encoding="utf-8"))
         assert "listened" not in replaced["sound"]["/audio/a1/lesson-04/ok.mp3"]
+        # 6. A measurement changed by hand together with the listening is another sound: the run is stamped anew.
+        replaced["sound"]["/audio/a1/lesson-04/ok.mp3"].update(listened=True, listener="listener-A", loudness=-17.0)
+        receipt.write_text(json.dumps(replaced, ensure_ascii=False, indent=2), encoding="utf-8")
+        check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="final-reviewer-sol", run_id="run-doubt-0004",
+        )
+        assert json.loads(receipt.read_text(encoding="utf-8"))["sound_check_run"]["run_id"] == "run-doubt-0004"
