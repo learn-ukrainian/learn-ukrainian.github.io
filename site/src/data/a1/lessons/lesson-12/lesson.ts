@@ -311,7 +311,11 @@ export const lesson: Lesson = {
           ['Olena', '{yes-ukrainian}', 'Yes, I’m Ukrainian.'],
         ] },
         { p: 'Two people from the same country can have different native languages. So nobody fills in that line for anyone else.' },
-        { heading: 'Learning Ukrainian' },
+      ],
+    },
+    {
+      id: 'learning', title: 'Learning Ukrainian',
+      blocks: [
         { p: 'Nina wants one more line in her caption. The word {vyvchaty} means “to learn, to study”, and {vyvchaiu} is “I’m learning Ukrainian.”' },
         { p: 'Both **украї́нську** and **мо́ву** end in **у** in this sentence. For now it’s easiest to know it as one whole line.' },
         { p: 'A visitor has heard Nina speaking English and is curious.' },
