@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { lesson } from '@site/src/data/a1/lessons/lesson-14/lesson';
+import { lesson, recordings } from '@site/src/data/a1/lessons/lesson-14/lesson';
 import { parseProse } from '@site/src/trail-post/lesson/lesson';
 
 const exercises = lesson.parts.flatMap(part => part.blocks.flatMap(block => 'exercise' in block ? [block.exercise] : []));
@@ -42,4 +42,43 @@ test('the recognition-only driver form cannot become a spoken or spelling target
   const driver = exercises.flatMap(exercise => exercise.kind === 'match' ? exercise.pairs : [])
     .filter(pair => bare(pair.left).includes('водій'));
   expect(driver.map(pair => pair.left)).toEqual(['воді́й · водійка']);
+});
+
+test('a right answer that is or completes a Ukrainian sentence plays that whole sentence', () => {
+  const plain = (text: string) => text.replaceAll('\u0301', '').replace(/[.]$/, '');
+  let checked = 0;
+  for (const block of lesson.parts.flatMap(part => part.blocks)) {
+    if (!('exercise' in block) || block.exercise.kind !== 'quiz') continue;
+    for (const { question, options, sounds } of block.exercise.questions!) {
+      const right = options.find(option => option.correct)!.text;
+      const [gap] = /(?:[\p{Script=Cyrillic}\u0301,]+ )*___(?: [\p{Script=Cyrillic}\u0301]+)*[?]?/u.exec(question) ?? [];
+      const whole = gap ? gap.replace('___', right) : right;
+      if (!/^\p{Script=Cyrillic}.* /u.test(whole)) continue;
+      expect(plain(sounds![0].text)).toBe(plain(whole));
+      checked += 1;
+    }
+  }
+  expect(checked).toBeGreaterThan(0);
+});
+
+test('in a conversation nobody changes the voice and two people never share one', () => {
+  let conversations = 0;
+  for (const block of lesson.parts.flatMap(part => part.blocks)) {
+    if (!('table' in block)) continue;
+    const voices = new Map<string, Set<string>>();
+    let speaker = '';
+    for (const [name, line] of block.table) {
+      speaker = name || speaker;
+      if (!/^(Nina|Olena|Andrii|Mariia|Woman|Friend|Visitor)$/.test(speaker)) continue;
+      for (const [, key] of line.matchAll(/\{([\w-]+)\}/g)) {
+        voices.set(speaker, (voices.get(speaker) ?? new Set()).add(recordings[key as keyof typeof recordings].voice));
+      }
+    }
+    if (voices.size > 1) conversations += 1;
+    const all = [...voices.values()].flatMap(set => [...set]);
+    expect(all).toHaveLength(voices.size);
+    expect(new Set(all).size).toBe(voices.size);
+    for (const name of ['Andrii', 'Friend']) if (voices.has(name)) expect([...voices.get(name)!]).toEqual(['computer-Puck']);
+  }
+  expect(conversations).toBeGreaterThan(0);
 });

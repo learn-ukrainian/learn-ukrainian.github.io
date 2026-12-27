@@ -13,7 +13,8 @@ In class, give one learner the visitor’s question and another the badge. Have 
 - The badges show what the visitors call themselves. The trays sort the words. A woman can keep the title she gave, including the masculine form. The last two letters shown on the doctor’s badge apply to these pairs only.
 - The two versions of the teacher title now sit in a list. A narrow table left the play buttons too close together on a phone. The joined caption is large enough to follow the descender.
 - The driver pair stays together for recognition. Only the first title is a spelling target. The last question about the teaching badge gives the beginning of the reply so the learner can complete it aloud and hear the recorded title. Feedback gives the full reply.
-- The two signs are for reading. The takes for **кури́ти** and **пали́ти** failed the earlier vowel check. The available recording of **учи́тель** also placed the stressed vowel too close to **і**. These three words stay in print. The sorting task asks only about the letters.
+- Whole lines that no person has recorded are read by three voices of Google Gemini. Leda is Olena, Mariia and the storyteller, Zephyr is Nina and a second woman, and Puck is Andrii and the other men. No recording is joined from two.
+- Each of the two signs plays as a whole line. The available recording of **учи́тель** placed the stressed vowel too close to **і**, so this word stays in print. The sorting task asks only about the letters.
 
 ## Checks before the independent edit
 
