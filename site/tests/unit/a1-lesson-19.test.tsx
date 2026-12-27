@@ -28,7 +28,7 @@ test('a change of listener cannot give away the notebook answer or mark the wron
       const feedback = container.querySelector('[data-activity="quiz-feedback"]');
       expect(feedback).toHaveAttribute('data-correct', String(option.text === expected[i]));
       expect(feedback).toHaveTextContent(optionWhy[options.indexOf(option)]);
-      expect(sounds[0].text).toBe(expected[i]);
+      expect(sounds[0].text).toBe(expected[i] === 'твій' ? 'Твій зо́шит?' : 'Ваш зо́шит?');
       expect(play.mock.calls[0][0].url).toBe(sounds[0].url);
       unmount();
     }
