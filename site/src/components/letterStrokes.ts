@@ -20,7 +20,7 @@ const GLYPHS: Record<string, readonly [number, ...string[]]> = {
   У: [46, 'M4 18 C7 11 10 8 14 8 C18 8 20 11 20 16 C20 24 18 29 18 34 C18 39 20 41 24 41 C30 41 34 24 37 8 V46 C37 55 35 60 30 60 C25 60 21 58 21 53'],
   К: [52, 'M3 17 C9 17 15 13 20 8 V44 C20 55 17 60 11 60 C6 60 3 58 3 53', 'M47 16 C47 11 45 8 41 8 C33 8 31 29 20 30 C30 28 34 32 34 38 C34 44 33 48 33 53 C33 58 35 60 40 60 C45 60 49 57 52 53'],
   б: [30, 'M22 42 C21 38 19 36 16 36 C10 36 7 42 7 49 C7 56 10 60 14 60 C20 60 23 55 23 48 C23 40 17 34 17 24 C17 14 22 8 31 10'],
-  в: [30, 'M10 42 C16 34 23 22 23 14 C23 10 21 8 18 8 C12 8 10 16 10 24 V50 C10 57 12 60 16 60 C22 60 25 54 25 47 C25 40 22 36 18 36 C14 36 11 38 10 42 C14 46 21 45 26 42'],
+  в: [30, 'M10 42 C16 34 23 22 23 14 C23 10 21 8 18 8 C12 8 10 16 10 24 V50 C10 57 12 60 16 60 C22 60 25 54 25 47 C25 40 22 36 18 36 C14 36 11 38 10 42'],
   г: [28, 'M8 41 C9 38 12 36 15 36 C19 36 21 38 21 41 C21 47 9 49 9 55 C9 58 11 60 15 60 C20 60 24 57 28 53'],
   ґ: [26, 'M0 53 C3 49 4 42 6 39 C9 34 15 35 15 40 C15 45 7 48 7 54 C7 62 18 62 26 53', 'M13 36 C17 38 20 36 21 29'],
   д: [34, 'M24 41 C23 37 20 36 17 36 C11 36 8 42 8 49 C8 56 11 60 15 60 C20 60 24 51 26 36 V72 C26 83 24 88 19 88 C15 88 13 85 13 81 C13 73 23 64 34 53'],
@@ -46,7 +46,7 @@ const GLYPHS: Record<string, readonly [number, ...string[]]> = {
   ь: [23, 'M10 36 V53 C10 58 12 60 16 60 C21 60 23 57 23 53 C23 49 20 47 17 47 C14 47 12 48 10 50'],
   ю: [44, 'M0 53 C3 49 6 42 7 36 V60 V48 H18', 'M28 36 C21 36 18 42 18 48 C18 55 22 60 28 60 C34 60 38 54 38 48 C38 41 34 36 28 36'],
   я: [36, 'M0 53 C0 58 2 60 5 60 C11 60 19 47 24 36 C21 36 19 36 17 36 C11 36 8 39 8 42 C8 46 11 48 15 48 C19 48 22 44 24 36 V53 C24 58 26 60 29 60 C32 60 34 57 36 53'],
-  Б: [47, 'M19 8 V44 C19 55 16 60 11 60 C6 60 3 58 3 53', 'M19 36 C22 32 26 31 30 31 C39 31 43 37 43 44 C43 54 36 60 29 60 C25 60 23 58 22 55', 'M7 21 C3 14 5 8 14 8 H42'],
+  Б: [47, 'M19 8 V44 C19 55 16 60 11 60 C6 60 3 58 3 53', 'M7 21 C3 14 5 8 14 8 H42', 'M19 36 C22 32 26 31 30 31 C39 31 43 37 43 44 C43 54 36 60 29 60 C25 60 23 58 22 55'],
   В: [47, 'M19 8 V44 C19 55 16 60 11 60 C6 60 3 58 3 53', 'M7 22 C7 13 14 8 25 8 C35 8 40 12 40 19 C40 27 33 31 25 32 C36 32 43 37 43 46 C43 55 36 60 29 60 C25 60 23 58 22 55'],
   Г: [42, 'M19 8 V44 C19 55 16 60 11 60 C6 60 3 58 3 53', 'M7 21 C3 14 5 8 14 8 H42'],
   Ґ: [40, 'M20 17 C19 33 19 46 14 55 C10 62 3 60 3 53', 'M7 22 C12 11 24 19 35 14 V5'],
@@ -127,13 +127,21 @@ const LEADS: Record<string, string> = {
   о: UP_TO_CURVE, с: UP_TO_CURVE,
   е: 'M0 53 C3 53 5 52 8 51',
   в: 'M0 53 C4 51 8 46 10 42',
-  х: 'M0 53 C3 50 1 45 4 41',
+  х: 'M0 53 C3 50 1 45 4 41', ж: 'M0 53 C2 50 1 45 3 41',
   т: UP_TO_STEM, у: UP_TO_STEM, к: UP_TO_STEM, і: UP_TO_STEM, н: UP_TO_STEM, ц: UP_TO_STEM, п: UP_TO_STEM, р: UP_TO_STEM, и: UP_TO_STEM,
   й: UP_TO_STEM, ь: UP_TO_STEM,
   б: UP_TO_CURVE,
   г: UP_TO_WAVE, з: UP_TO_WAVE,
 };
-/** о, в and the open ь end at the side of their oval, near the middle line, so the next letter is reached from there. */
+/**
+ * в and ь close their oval at the end of a word and before л, м, я and ґ. Before other letters the oval stays open, and
+ * the pen turns to the right before it reaches the stem (Yanko, pp. 46, 47 and 67).
+ */
+const OPEN: typeof GLYPHS = {
+  в: [30, 'M10 42 C16 34 23 22 23 14 C23 10 21 8 18 8 C12 8 10 16 10 24 V50 C10 57 12 60 15 60 C20 60 23 55 23 50 C23 46 20 43 16 43 C19 45 23 43 26 42'],
+  ь: [30, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 55 23 50 C23 46 20 43 16 43 C19 45 23 43 26 42'],
+};
+/** о and an open в or ь end near the middle line, so the next letter is reached from there. */
 const HIGH_END = /[овь]/;
 const ACROSS_TO_STEM = 'M-4 42 C-1 46 5 43 10 36';
 const ACROSS_TO_OVAL = 'M-4 42 C1 45 7 42 10 39 C12 37 14 36 17 36 C20 36 23 37 24 41';
@@ -144,29 +152,33 @@ const LEADS_AFTER_HIGH: Record<string, string> = {
   о: ACROSS_TO_CURVE, с: ACROSS_TO_CURVE,
   е: 'M-4 42 C-2 47 3 51 8 51',
   в: 'M-4 42 C0 46 6 46 10 42',
-  х: 'M-4 42 C-1 45 1 44 4 41',
+  х: 'M-4 42 C-1 45 1 44 4 41', ж: 'M-4 42 C-1 45 1 44 3 41',
   т: ACROSS_TO_STEM, у: ACROSS_TO_STEM, к: ACROSS_TO_STEM, і: ACROSS_TO_STEM, н: ACROSS_TO_STEM, ц: ACROSS_TO_STEM, п: ACROSS_TO_STEM, р: ACROSS_TO_STEM, и: ACROSS_TO_STEM,
   й: ACROSS_TO_STEM, ь: ACROSS_TO_STEM,
   б: ACROSS_TO_CURVE,
   г: ACROSS_TO_WAVE, з: ACROSS_TO_WAVE,
+  // These are not redrawn yet. This lead takes the place of their own one, which starts at the writing line, and is 3 wider.
+  ї: 'M-7 42 C-4 46 2 43 7 36', ч: 'M-7 42 C-4 46 2 43 7 36', ш: 'M-7 42 C-4 46 2 43 7 36', щ: 'M-7 42 C-4 46 2 43 7 36', ю: 'M-7 42 C-4 46 2 43 7 36',
+  є: 'M-7 42 C-4 45 4 44 4 48', ф: 'M-7 42 C-4 45 4 44 4 48',
 };
 /**
  * Letters that end with no stroke to the right. The pen is lifted, and a stroke from their foot on the writing line leads
- * to the next letter: how far from the left the foot is, and how wide the capital is before a small letter.
+ * to the next letter: how far from the left the foot is and how wide the letter is before a small one.
  * After: N. O. Yanko, handbook of handwriting methods (2021), pp. 66–67, and the copybook of I. Husielnikova, part 1, p. 62.
  */
 const FEET: Record<string, readonly [foot: number, width: number]> = {
-  Б: [29, 47], В: [29, 47], Г: [11, 32], Д: [34, 52], З: [18, 38], І: [11, 26], О: [16, 36], Р: [11, 34], У: [30, 46],
+  Б: [29, 47], В: [29, 47], Г: [11, 37], Д: [34, 52], З: [18, 38], І: [11, 26], О: [16, 36], Р: [11, 38], У: [30, 46],
   б: [14, 30],
 };
 /**
- * л, м and я start low, so о, в and ь are joined to them from the foot too, and в and ь stay closed. Between the oval and
+ * л, м, я and ґ start low, so о, в and ь are joined to them from the foot too, and в and ь stay closed. Between the oval and
  * the hook of the next letter is a little room; when they touch, о looks like а.
  */
-const LOW_START = /[лмя]/;
+const LOW_START = /[лмяґ]/;
 const LOW_FEET: typeof FEET = { о: [14, 31], в: [16, 33], ь: [16, 29] };
-/** ь before any other letter: its oval stays open and leads on to the right (the same handbook, pp. 47 and 66–67). */
-const OPEN_SOFT_SIGN: (typeof GLYPHS)[string] = [30, 'M10 36 V53 C10 58 12 60 16 60 C21 60 23 57 23 53 C23 49 20 47 17 47 C14 47 14 50 17 50 C21 50 24 46 26 42'];
+
+/** These begin on the right of an oval. After о, в, ь, б and a capital the pen stops at the oval and is lifted. */
+const OVAL = /[адосб]/;
 
 /** Printed letters: width, then for each stroke its path and the place of its number. */
 const PRINT: Record<string, readonly [number, ...(readonly [string, number, number])[]]> = {
@@ -217,10 +229,15 @@ export function strokeTimes(strokes: Stroke[]) {
   });
 }
 
-/** The stroke that leads from one letter to the next one, and the width of the first. */
-function join(before: string, char: string, width: number): [lead: string, width: number] {
+/** The stroke that leads from one letter to the next one, whose own first stroke is known, and the width of the first. */
+function join(before: string, char: string, own: string, width: number): [lead: string, width: number] {
   const foot = FEET[before] ?? (LOW_START.test(char) ? LOW_FEET[before] : undefined);
-  if (!foot) return [(HIGH_END.test(before) ? LEADS_AFTER_HIGH : LEADS)[char] ?? '', width];
+  if (!foot) {
+    const lead = (HIGH_END.test(before) ? LEADS_AFTER_HIGH : LEADS)[char] ?? '';
+    // The curve of an open в or ь already rises there; the lead to е still goes down to its middle.
+    return [/[вь]/.test(before) ? lead.replace(/C\S+ \S+ (\S+) 4\d/, 'C0 41 $1 41').replace('C-2 47', 'C0 41') : lead, width];
+  }
+  if (!LEADS[char] && !own.startsWith('M0 53')) return ['', width]; // a capital, which nothing leads to
   const start = foot[0] - foot[1];
   return [`M${start} 60 C${start / 2} 60 -4 57 0 53${(LEADS[char] ?? '').replace('M0 53', '')}`, foot[1]];
 }
@@ -244,13 +261,16 @@ export function layoutHandwriting(text: string, print = false, glyphs = GLYPHS) 
       x += width;
     } else {
       const next = text[index + 1] ?? '';
-      const glyph = char === 'ь' && /[а-яґєії]/.test(next) && !LOW_START.test(next) ? OPEN_SOFT_SIGN : glyphs[char];
+      const glyph = (glyphs === GLYPHS && /[а-яґєії]/.test(next) && !LOW_START.test(next) && OPEN[char]) || glyphs[char];
       if (!glyph) throw new Error(`No handwriting for "${char}".`);
       const [width, first, ...rest] = glyph;
-      const [lead, taken] = /[ .]/.test(before) ? ['', last] : join(before, char, last);
-      x += taken - last;
-      const own = char === 'в' && LOW_START.test(next) ? first.replace(/ C[^C]*$/, '') : first;
-      strokes.push(...[lead ? lead + own.replace(/^M[-\d.]+ [-\d.]+/, '') : own, ...rest].map((d) => ({ d, x })));
+      const [lead, taken] = /[ .]/.test(before) ? ['', last] : join(before, char, first, last);
+      const own = lead.startsWith('M-7') ? first.replace(/ C[^C]*/, '') : first;
+      x += taken - last + (own === first ? 0 : 3);
+      const lifted = OVAL.test(char) && (HIGH_END.test(before) || before in FEET);
+      // The last two curves of a lead to an oval go over its top and back; a lifted pen does not write them.
+      const front = lifted ? [lead.split(' C').slice(0, -2).join(' C'), own] : [lead ? lead + own.replace(/^M[-\d.]+ [-\d.]+/, '') : own];
+      strokes.push(...[...front, ...rest].map((d) => ({ d, x })));
       x += width;
       last = width;
     }
