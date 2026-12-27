@@ -24,6 +24,12 @@ CARD = {"upper": "К", "lower": "к", "key_word": "ка́ва", "note": "coffee"
         "handwriting": "data:image/svg+xml,x"}  # fmt: skip
 
 
+@pytest.fixture(autouse=True)
+def _made_up_pages_have_no_known_gaps(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The pages here carry the number of a real lesson, but not its gaps."""
+    monkeypatch.setattr("scripts.a1_course.lesson.KNOWN_GAPS", {})
+
+
 def said(text: str) -> dict:
     return {"url": SOUND, "text": text}
 
@@ -151,7 +157,8 @@ def run(
         (tmp_path / "lesson-01/receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
     course = SimpleNamespace(table={"lessons.tsv": [row], "words.tsv": table}.__getitem__, LETTERS=["маотук"])
     places = ["--dist", str(tmp_path / "dist"), "--data", str(tmp_path / "data"), "--receipt-dir", str(tmp_path)]
-    elsewhere = {} if whole else {"sound_faults": lambda *_: [], "link_faults": lambda *_: []}  # they have own tests
+    names = [] if whole else ["sound_faults", "lesson_faults", "link_faults"]  # they have own tests
+    elsewhere = {name: lambda *_: [] for name in names}
     with patch.multiple(check, tables=lambda: course, **elsewhere):
         code = check.main(places)
     return code, capsys.readouterr().out

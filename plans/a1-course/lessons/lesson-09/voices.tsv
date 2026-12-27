@@ -1,0 +1,40 @@
+file	text	speaker	original	same	another word
+zhyvu	живу́	Anna Ohoiko	https://www.buzzsprout.com/1370836/episodes/5566330 (near 8:20, https://www.ukrainianlessons.com/episode4/)	n/a	n/a
+repeat	Повторі́ть, будь ла́ска.	Anna Ohoiko	https://www.buzzsprout.com/1370836/episodes/5566309 (near 6:10, https://www.ukrainianlessons.com/episode11/)	n/a	n/a
+odna	одна́	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/199_odna_khvylyna.mp3 (first word)	n/a	n/a
+odne	одне́	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/64_odne_yevro.mp3 (first word)	n/a	n/a
+vykhid	ви́хід	no recording	In the only free recording the stressed и is too close to the speaker’s own і. The door questions work from the signs.	n/a	n/a
+vidchyneno	відчи́нено	no recording	Nobody has recorded the word on its own under a free licence. The street picture and the sorting exercise use the printed sign.	n/a	n/a
+zachyneno	зачи́нено	no recording	Nobody has recorded the word on its own under a free licence. The street picture and the sorting exercise use the printed sign.	n/a	n/a
+photo	Що це? Це фо́то.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+shcho-tse	Що це?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+khto-tse	Хто це?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+tse-kit	Це кіт!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+ni-tse-ne-kit	Ні, це не кіт. Це сік.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+a-de-kit	А де кіт?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+kit-tam	Кіт там.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+de-tato	Де та́то?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+vin-tam	Він там.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+a-mama	А ма́ма?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+vona-tut	Вона́ тут.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+	Приві́т! Як спра́ви?	no recording	The last sound of Приві́т is not clear in the recording. A new take is ordered.	n/a	n/a
+dobre-a-ty-yak	До́бре, дя́кую! А ти як?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+nina-dobryi-den	До́брий день!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+mariia-dobryi-den	До́брий день!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+mene-zvaty-mariia	Мене́ зва́ти Марі́я.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+nina-repeat	Повторі́ть, будь ла́ска.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+mene-zvaty-nina	Мене́ зва́ти Ні́на.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+	Мене́ зва́ти Ні́на. Це Ки́їв?	no recording	The two recordings of «Це Ки́їв?» do not show the stress of Ки́їв clearly, so the button plays only the first sentence. A new take is ordered.	n/a	n/a
+tak-city	Так. Я живу́ в Ки́єві.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+a-khto-tse	А хто це?	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+tse-moi-druzi	Це мої́ дру́зі.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+nina-thanks	Ду́же дя́кую!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+mariia-thanks	Ду́же дя́кую!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+mariia-welcome	Будь ла́ска.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+mariia-goodbye	До поба́чення!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+visitor-goodbye	До поба́чення!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+tse-moia-mama	Це моя́ ма́ма.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+moi-druzi	мої́ дру́зі	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+	Ки́їв — столи́ця.	no recording	The recording does not show the stress of Ки́їв clearly. A new take is ordered.	n/a	n/a
+dobranich	Добра́ніч!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+	столи́ця	no recording	The only free recording (Halia Raptova, Commons) says a vowel too close to і in place of the stressed и.	n/a	n/a

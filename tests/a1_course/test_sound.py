@@ -870,7 +870,8 @@ def test_a_waiting_lesson_fails_as_soon_as_it_changes(
     monkeypatch.setattr(check, "tables", lambda: SimpleNamespace(table=rows.__getitem__, LETTERS=[]))
     monkeypatch.setattr(check, "sources", lambda *_: {})
     monkeypatch.setattr(check, "said_faults", lambda *_: [fault])
-    for other in ("course_faults", "text_faults", "exercise_faults", "ukrainian_faults", "sound_faults", "link_faults"):
+    for other in ("course_faults", "text_faults", "exercise_faults", "ukrainian_faults", "sound_faults", "lesson_faults",
+                  "link_faults"):  # fmt: skip
         monkeypatch.setattr(check, other, lambda *_: [])
     now = check.fingerprint(1, tmp_path, tmp_path / "data", tmp_path)
     monkeypatch.setattr(check, "WAITING", {1: ("#1", now, {"voda.mp3": "says “вада”"})})
