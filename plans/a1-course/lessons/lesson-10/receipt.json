@@ -108,7 +108,7 @@
   "/audio/a1/lesson-10/yoho-andrii.mp3": { "text": "Його́ зва́ти Андрі́й.", "sha256": "7717f01fe216c5a6f9d8a5c000ae25f0b2cb6cf31d25e0146d70d1523aa8a8ca", "seconds": 2.3, "wait": 0.24, "loudness": -18.5, "edge": -167.3, "fall_ms": 110, "word": "Його́ зва́ти Андрі́й.", "said": "його звати андрій", "instead": "його звати андрі", "by": -1.0, "away": 0.0, "vowels": [ [ 9, 5.38, 13.11 ], [ 15, 3.09, 15.21 ] ], "stress": [ [ 3, 1, -21.1 ], [ 7, 9, -23.7 ], [ 15, 11, -22.6 ] ] },
   "/audio/a1/lesson-10/zhinka.mp3": { "text": "жі́нка", "sha256": "58068395fd9be9f3cc74c90bf0ee9b14d3585e84e605092ce19a5a75833490fb", "seconds": 1.1, "wait": 0.1, "loudness": -19.2, "edge": -166.5, "fall_ms": 160, "word": "жі́нка", "said": "жінка", "instead": "жінк", "by": -5.3, "away": 0.0, "vowels": [ [ 1, 3.13, 14.95 ] ], "stress": [ [ 1, 4, -30.9 ] ] }
  },
- "sound_recorded_at": "2026-12-27T05:12:21+00:00",
+ "sound_recorded_at": "2026-12-27T08:55:15+00:00",
  "links": {
   "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D0%96%D0%BE%D0%B2%D1%82%D0%B5_%D0%BC%D0%BE%D1%80%D0%B5.wav": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%90%D0%BD%D0%B4%D1%80%D1%96%D0%B9.ogg": { "status": 200 },
@@ -132,5 +132,6 @@
   "https://www.ukrainianlessons.com/express-support-to-ukrainians/": { "status": 200 },
   "https://www.ukrainianlessons.com/ph-essential/": { "status": 200 },
   "https://www.ukrainianlessons.com/ph-places/": { "status": 200 }
- }
+ },
+ "sound_check_run": { "run_id": "4937129b67684f66b6d0cc5ad6d95ca8", "runner": "cto-snd10a", "host": "main-server", "recorded_at": "2026-12-27T08:55:15+00:00", "sound_sha256": "sha256-b64:HHQBZ1x77HKt0abGs3J2VNNfhWYbhcVqGzdhHNidTgY", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
