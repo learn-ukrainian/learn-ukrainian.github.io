@@ -860,6 +860,10 @@ jobs:
           path: ${{ runner.temp }}/mdx-compile-cache
           key: ${{ steps.mdx-cache.outputs.cache-primary-key }}
 
+      - if: steps.scope.outputs.run == 'true'
+        name: Sound contrasts in lessons and practice
+        run: .venv/bin/python -m scripts.lint.sound_contrast
+
       # Every lesson of the A1 course on the pages just built (#14360).
       - if: steps.scope.outputs.run == 'true'
         name: A1 lessons

@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-05",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "The first edition follows Mariia to a magazine’s sign-up table.",
+    "sha256": "d3b40e8dfb5ef290e7a59faf522b0c06b34a41b0908792e7a552abf4608f9789"
+  },
+  "kept": []
+}

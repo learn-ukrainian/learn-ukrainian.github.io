@@ -63,6 +63,7 @@ test('Atom discovery and each bilingual announcement agree with the served XML a
         entries: entries.map((entry) => ({
           id: entry.querySelector('id')?.textContent,
           href: entry.querySelector('link[rel=alternate]')?.getAttribute('href'),
+          hreflang: entry.querySelector('link[rel=alternate]')?.getAttribute('hreflang'),
           title: entry.querySelector('title')?.textContent,
           published: entry.querySelector('published')?.textContent,
           updated: entry.querySelector('updated')?.textContent,
@@ -81,31 +82,41 @@ test('Atom discovery and each bilingual announcement agree with the served XML a
   expect(Date.parse(result.updated!)).toBe(
     Math.max(...result.entries.map((e) => Date.parse(e.updated!))),
   );
-  const rows = page.locator('ol > li > article');
-  await expect(rows).toHaveCount(result.entries.length);
+  // Read the whole bilingual list in one browser round trip as the archive grows.
+  const rows = await page.locator('ol > li > article').evaluateAll((articles) =>
+    articles.map((article) => ({
+      id: article.id,
+      parts: ['uk', 'en'].map((lang) => {
+        const part = article.querySelector('div[lang=' + lang + ']')!;
+        const title = part.querySelector<HTMLAnchorElement>('h2 a')!;
+        return {
+          lang,
+          href: title.getAttribute('href'),
+          hreflang: title.hreflang,
+          title: title.innerText.replace(/\s*→$/, ''),
+          date: part.querySelector('time')!.dateTime,
+          anchor: part.querySelector('a:has(time)')!.getAttribute('href'),
+          note: part.querySelector('p')!.textContent,
+        };
+      }),
+    })),
+  );
+  expect(rows).toHaveLength(result.entries.length);
   for (const [index, item] of result.entries.entries()) {
-    const row = rows.nth(index);
-    const id = await row.getAttribute('id');
+    const { id, parts } = rows[index];
     expect(item.id).toBe(origin + path + '#' + id);
-    const titles = [];
-    for (const [i, lang] of ['uk', 'en'].entries()) {
-      const intro = row.locator('div[lang=' + lang + ']');
-      const title = intro.locator('h2 a');
-      await expect(title).toHaveAttribute('hreflang', 'uk');
-      expect(origin + (await title.getAttribute('href'))).toBe(item.href);
-      titles.push((await title.innerText()).replace(/\s*→$/, ''));
-      await expect(intro.locator('time')).toHaveAttribute('datetime', item.published!);
-      await expect(intro.locator('a:has(time)')).toHaveAttribute('href', '#' + id);
-      expect(item.notes[i]).toEqual([
-        'http://www.w3.org/1999/xhtml',
-        lang,
-        await intro.locator('p').textContent(),
-      ]);
+    const target = new URL(item.href!).pathname;
+    const language = target.startsWith('/a1/lesson-') ? 'en' : 'uk';
+    expect(item.hreflang).toBe(language);
+    for (const [i, part] of parts.entries()) {
+      expect(part.hreflang).toBe(language);
+      expect(origin + part.href).toBe(item.href);
+      expect(part.date).toBe(item.published);
+      expect(part.anchor).toBe('#' + id);
+      expect(item.notes[i]).toEqual(['http://www.w3.org/1999/xhtml', part.lang, part.note]);
     }
-    expect(item.title).toBe(titles.join(' / '));
-    expect((await request.get(new URL(item.href!).pathname, { maxRedirects: 0 })).status()).toBe(
-      200,
-    );
+    expect(item.title).toBe(parts.map((part) => part.title).join(' / '));
+    expect((await request.get(target, { maxRedirects: 0 })).status()).toBe(200);
   }
 });
 
@@ -188,4 +199,24 @@ test('the existing course locale changes navigation only and the phone menu reta
   await expect(summary).toBeFocused();
   await expect(page.locator('footer a[href="/whats-new/"]')).toHaveCount(1);
   await expect(page.locator('footer a[href="/whats-new/atom.xml"]')).toBeVisible();
+});
+
+test('the December A1 batch shares a day on the page without losing individual bilingual links', async ({
+  page,
+}) => {
+  await page.goto(path);
+  const batch = page.locator('ol > li').filter({ has: page.locator('a[href="/a1/lesson-02/"]') });
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const number of [2, 3, 4, 5, 6, 7]) {
+      const href = '/a1/lesson-0' + number + '/';
+      const row = batch.locator('article').filter({ has: page.locator('a[href="' + href + '"]') });
+      for (const lang of ['uk', 'en']) {
+        const part = row.locator('div[lang=' + lang + ']');
+        await expect(part.locator('h2 a')).toHaveAttribute('href', href);
+        await expect(part.locator('p')).toBeVisible();
+        await expect(part.locator('time')).toHaveAttribute('datetime', /^2026-12-27T/);
+      }
+    }
+  }
 });
