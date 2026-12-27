@@ -93,3 +93,17 @@ For `whats_new`, when the editor in charge publishes the lesson. Its row is at t
 - `en_title`: Rusalka Dnistrova, 1837
 - `uk`: 1838 року цензор питав, на якій сторінці і які слова завинили в «Русалці Дністровій». Погортаймо її разом із ним.
 - `en`: In 1838 a censor asked which page, and which words, had got a Ukrainian book banned. Come and leaf through it with him.
+
+## Source comparison of 26 December 2026
+
+The original record counted check 7 (text `61eb3302`) separately without a matching finished comparison. Original check 10 (text `58e0529a`) matches all 61 sentence IDs and the full set of findings. The record now counts that run once.
+
+The earlier draft had a separate correction (`ce53886b`, reference). The original finding was
+
+> Жодна зі сторінок у примітці (Возняк 1911 с. 10 і 12; «Будитель» с. 26; Студинський 1909 с. XXXVI) не називає Венедикта Левицького керівником (ректором) львівської духовної семінарії і не подає самого засудження «Русалки»; ці відомості містяться у Студинського 1909 на с. XXXIX (#page=49)
+
+The note now includes Studynskyi (1909), p. XXXIX, for the rector and the condemnation of the almanac.
+
+| Sentence | Finished comparison | Recorded outcome |
+| --- | --- | --- |
+| All 61 sentences | No faults reported. | No faults recorded for this comparison. |

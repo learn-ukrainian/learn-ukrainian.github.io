@@ -69,3 +69,19 @@ Two scenes were written and taken out again, because the pack does not carry the
 ## The page
 
 A map with 12 stops and two views that follows the story, a timeline beside the world, 30 word cards with stress, 9 pictures, seven disputes, five myths, four places to visit and five open questions. The map is drawn from Natural Earth. The draft and the page are written from one text by one script, so they say the same.
+
+## Source comparison of 26 December 2026
+
+The original record counted check 7 (text `c09cb4da`) separately without a matching finished comparison. Original check 9 (text `aecec8d6`) matches all 76 sentence IDs and the full set of findings. The record now counts that run once.
+
+The earlier draft had a separate correction (`925227d9`, stronger). The original finding was
+
+> У наведеній статті СУМ-20 визначення обмежується словами «Отаман козаків на Запорізькій Січі» і не містить означення «виборний»
+
+The glossary now follows the cited definition of the office without adding that the holder was elected.
+
+| Sentence | Finished comparison | Recorded outcome |
+| --- | --- | --- |
+| 7506a045 | The attached sources do not document the election. | Note 4 now cites Seheda, p. 70. |
+| 8f649c10 | The date and interval appear on the preceding page. | Note 36 now cites pp. 137–138. |
+| 9de996c9 | The cited passages do not give Moscow as the point of departure. | The editors retained the heading and cited Polonska (1927), p. 167, for the sequence of transfer and exile. |

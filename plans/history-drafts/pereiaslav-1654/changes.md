@@ -69,3 +69,21 @@
 - У джерельній книзі «автора не названо», а гравюра підписана.
 - У джерельній книзі був тільки опис файлу, не сам напис.
 - У словнику немає сенсу, що пасує до цього списку, тому картка спирається на с. 746.
+
+## Source comparison of 26 December 2026
+
+The original record counted check 6 (text `aef56a0a`) separately without a matching finished comparison. Original check 9 (text `3b513609`) matches all 38 sentence IDs and the full set of findings. The record now counts that run once.
+
+The earlier draft had a separate correction (`09499edc`, stronger). The original finding was
+
+> Грушевський на с. 740 (iur90702.htm) називає лише «миргородський Лісницький» без імені «Григорій», і в примітці чи на сторінці не вказано іншого джерела для цього імені
+
+The passage now gives Lisnytskyi’s surname without the unsupported first name.
+
+| Sentence | Finished comparison | Recorded outcome |
+| --- | --- | --- |
+| d5ef9887 | The encyclopedia title omitted the patronymic. | The citation now gives the full title. |
+| b94c47d6 | The cited passages do not describe Yurii’s age. | The sentence no longer describes his age. |
+| 5afaf182 | The dictionary does not give the political sense of protection. | The editors retained the second sentence as an explanation of this lesson’s context. |
+| 4e3a1a85 | The dictionary describes a mace where the lesson describes a shaft. | The editors retained the distinction and cited ULIF entry 29783 in the record. |
+| 1d1001ee | The cited dictionary did not cover both historical offices. | The word card now cites SUM-20. |

@@ -70,3 +70,18 @@ For `whats_new`, when the editor in charge publishes the lesson. Its row is at t
 - `en_title`: Baturyn, 1708
 - `uk`: У грудні 1708 року новий гетьман дозволив уцілілим батуринцям зимувати у власних хатах на передмістях. Навіщо людині такий дозвіл?
 - `en`: In December 1708 a new hetman allowed the people left in Baturyn’s suburbs to spend the winter in their own homes. Why would anyone need permission for that?
+
+## Source comparison of 26 December 2026
+
+The original record counted check 10 (text `79d28cea`) separately without a matching finished comparison. Original check 12 (text `9dee82ab`) matches all 71 sentence IDs and the full set of findings. The record now counts that run once.
+
+The earlier draft had a separate correction (`8c8005a3`, reference). The original finding was
+
+> У примітці вказано «с. 18–20», але посилання #page=20 веде на друковану с. 19, минаючи с. 18 (#page=19), з якої починається епізод про київського воєводу Д. Голіцина і царський наказ
+
+The link to Pavlenko (2008), pp. 18–20, now opens at PDF page 19, where printed page 18 begins.
+
+| Sentence | Finished comparison | Recorded outcome |
+| --- | --- | --- |
+| 3df7b340 | The report on p. 158 is anonymous. | The note now calls it an anonymous contemporary report. |
+| dfd7431a | The sources do not specify the calendar for two dates. | The editors kept the timeline convention for Vienna and France and explained it in the record. |
