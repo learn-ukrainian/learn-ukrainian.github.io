@@ -27,4 +27,4 @@ The first reading covered the walk from the metro to the café, the conversation
 
 ## Sound and reading
 
-A blurred stressed vowel would teach the wrong distinction. The exit, the two opening signs and the two smoking verbs therefore stay in print. The door questions work from the pictures, the three café sentences from the final marks and the spelling task from English prompts. The learner can check the entrance and the two place names by ear. No question depends on a missing recording.
+The exit and opening signs each have one word card in Anna Ohoiko’s voice. The two smoking verbs stay in print. The door questions use the pictures because the entrance and exit lack a matched pair in one voice. The three café sentences use punctuation alone because isolated words cannot model sentence intonation. The greeting button plays only the greeting. The typing task gives English prompts and leaves the exit sentence in print because there is no continuous take of it.

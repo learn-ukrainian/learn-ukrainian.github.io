@@ -16,9 +16,8 @@ const line = (uk: string, en: string) =>
 
 export const recordings = {
   vykhid: ohoiko('ви́хід', 'exit', 'fmu43'),
-  vidchyneno: ohoiko('відчи́нено', 'open', 'fmu18'),
-  zachyneno: ohoiko('зачи́нено', 'closed', 'fmu18'),
-  exit: ohoiko('Це ви́хід.', 'This is the exit.', 'fmu43'),
+  vidchyneno: ohoiko('відчи́нено', 'it’s open', 'fmu18'),
+  zachyneno: ohoiko('зачи́нено', 'it’s closed', 'fmu18'),
   entry: line('Це вхід.', 'This is the entrance.'),
   'entry-ask': line('Тут вхід?', 'Is the entrance here?'),
   photo: line('Що це? Це фо́то.', 'What’s this? It’s a photo.'),
@@ -76,7 +75,7 @@ function doorQuestion(left: 'ВХІД' | 'ВИХІД', key: 'entry' | 'exit') {
   ];
   return {
     ...ask(key === 'entry' ? 'You want to go in. Which door do you use?' : 'You want to leave. Which door do you use?',
-      side(need), [side(need === left ? right : left)], key === 'entry' ? key : 'vykhid'),
+      side(need), [side(need === left ? right : left)]),
     image: doors(left, right),
   };
 }
@@ -114,7 +113,7 @@ const voice = [
   ask('You can’t see the sign. Ask a friend whether the café is open.', question, [report, news]),
   ask('Your friends have waited in the rain for an hour. Call out the good news.', news, [report, question]),
   ask('You work at the café. Calmly tell a colleague that it’s open.', report, [question, news]),
-].map(item => ({ ...item, sounds: [sound('kafe'), sound('vidchyneno')] }));
+];
 
 const attention: Choice = ['Pay attention', '⚠ Ува́га! draws your attention to what follows.'];
 const noSmoking: Choice = ['No smoking', '🚭 Не кури́ти! and Не пали́ти! both mean “No smoking”.'];
@@ -150,7 +149,7 @@ const exchange = [
 ];
 const speak = [
   ask('At door 1, greet the man and ask if this is the entrance. Which word ends your question?',
-    ['вхід', 'До́брий день! Це вхід? means “Hello! Is this the entrance?” Try saying the whole line.'], [exit], 'dobryi-den'),
+    ['вхід', 'До́брий день! Це вхід? means “Hello! Is this the entrance?” The button plays just the greeting. Try saying the whole line.'], [exit], 'dobryi-den'),
   ask('At door 2, ask if the café is open. Which word comes after кафе́?',
     ['відчи́нено', 'Кафе́ відчи́нено? asks if it’s open.'], [['зачи́нено', 'That would ask if it’s closed.']], 'vidchyneno'),
   ask('Inside, ask where the toilet is. Which word ends the question?',
@@ -160,7 +159,7 @@ const speak = [
 ];
 const spelling = [
   { prompt: 'This is the entrance.', answers: ['Це вхід.'], sound: sound('entry') },
-  { prompt: 'This is the exit.', answers: ['Це ви́хід.'], sound: sound('exit') },
+  { prompt: 'This is the exit.', answers: ['Це ви́хід.'] },
   { prompt: 'The metro', answers: ['метро'], sound: sound('metro') },
   { prompt: 'A restaurant', answers: ['ресторан'], sound: sound('restoran') },
 ];
@@ -253,7 +252,7 @@ export const lesson: Lesson = {
     ] },
     { id: 'words', title: 'Words for the next street', blocks: [
       { heading: 'Signs to use' },
-      { table: [['**вхід**', 'entrance'], ['**ви́хід**', 'exit'], ['**відчи́нено**', 'it’s open'], ['**зачи́нено**', 'it’s closed']] },
+      { table: [['**вхід**', 'entrance']] },
       { list: cards('entry', 'vykhid', 'vidchyneno', 'zachyneno') },
       { list: cards('metro', 'restoran', 'tualet') },
       { heading: 'On the notice board' },
@@ -271,7 +270,7 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      'Anna Ohoiko of [Ukrainian Lessons](https://www.ukrainianlessons.com/) reads the words for [places](https://www.ukrainianlessons.com/ph-places/) (metro, restaurant, shop, here, there and “not”), [basic needs](https://www.ukrainianlessons.com/ph-needs/) (phone and toilet), [language](https://www.ukrainianlessons.com/ph-language/) (this), [national symbols](https://www.ukrainianlessons.com/ukrainian-national-symbols/) (borshch) and [essential phrases](https://www.ukrainianlessons.com/ph-essential/) (hello, yes, no, I, what, where, very much and thank you). She also reads [open and closed](https://www.ukrainianlessons.com/fmu18/) and [exit](https://www.ukrainianlessons.com/fmu43/). We joined two of her recordings for “This is the exit.”',
+      'Anna Ohoiko of [Ukrainian Lessons](https://www.ukrainianlessons.com/) reads the words for [places](https://www.ukrainianlessons.com/ph-places/) (metro, restaurant, shop, here, there and “not”), [basic needs](https://www.ukrainianlessons.com/ph-needs/) (phone and toilet), [language](https://www.ukrainianlessons.com/ph-language/) (this), [national symbols](https://www.ukrainianlessons.com/ukrainian-national-symbols/) (borshch) and [essential phrases](https://www.ukrainianlessons.com/ph-essential/) (hello, yes, no, I, what, where, very much and thank you). She also reads [open and closed](https://www.ukrainianlessons.com/fmu18/) and [exit](https://www.ukrainianlessons.com/fmu43/).',
       `Halia Raptova reads [café](${encodeURI(recordings.kafe.source)}), [still](${encodeURI(recordings.shche.source)}) and [attention](${encodeURI(recordings.uvaha.source)}). Nicolas Vion recorded her for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). The recordings were trimmed and their volume adjusted.`,
       `A computer-made voice reads the short lines about the entrance and the photo. It uses HolosTTS (MIT) with a voice from [holos-voices-uk-cc0](${holos}), based on Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
       'The fish sign follows [a decorated egg from the Ivano-Frankivsk region](https://honchar.org.ua/collections/detail/1357) and the bowl [a glazed bowl from Opishnia](https://honchar.org.ua/collections/detail/2264), both in the Ivan Honchar Museum. Learn Ukrainian made the drawings ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).',
