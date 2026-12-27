@@ -40,11 +40,13 @@ def says(text: str, **change: object) -> dict[str, object]:
     return {"said": text, "instead": "", "by": -9.0, "away": 0.0, "vowels": [], "stress": [], **change}
 
 
-def tone(path: Path, wait: float = 0.05, volume: float = 0.2, end: float = 0.1) -> None:
+def tone(path: Path, wait: float = 0.05, volume: float = 0.2, end: float = 0.1, fade: float = 0.1) -> None:
     """A tone of 0.6 seconds that rises and falls, with silence around it. Each file has its own pitch."""
     pitch = 300 + 10 * (sum(path.stem.encode()) % 20)
     t = numpy.arange(int(0.6 * sound.RATE)) / sound.RATE
-    shape = numpy.minimum(1, t / 0.05) * (numpy.minimum(1, (0.6 - t) / 0.1) if end else 1)
+    shape = numpy.minimum(1, t / 0.05)
+    if end and fade:  # decay by 50 dB over the last part of the tone
+        shape *= 10 ** (-2.5 * numpy.maximum(0, t - (0.6 - fade)) / fade)
     silence = [numpy.zeros(int(seconds * sound.RATE)) for seconds in (wait, end)]
     samples = numpy.concatenate([silence[0], volume * shape * numpy.sin(2 * numpy.pi * pitch * t), silence[1]])
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -81,6 +83,27 @@ def folder(tmp_path: Path) -> Path:
     for name in ("kava", "voda"):
         tone(tmp_path / f"audio/a1/lesson-01/{name}.mp3")
     return tmp_path / "audio/a1/lesson-01"
+
+
+@pytest.mark.parametrize(("fade", "milliseconds", "doubt"), [(0.06, 40, True), (0.08, 50, False), (0.3, 160, False)])
+def test_a_padded_cut_needs_a_listener_but_natural_and_long_fades_pass(
+    fade: float, milliseconds: int, doubt: bool, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Trailing silence can conceal an abrupt end from the first/last frame check."""
+    path = folder / "kava.mp3"
+    tone(path, fade=fade)
+    measured = sound.measure(path)
+    assert measured["edge"] < sound.CUT
+    assert measured["fall_ms"] == milliseconds
+    assert ("a person must listen" in faults(tmp_path, monkeypatch)) is doubt
+    assert faults(tmp_path, monkeypatch, listened=True, listener="listener-A") == ""
+
+
+def test_a_short_fall_only_matters_for_voiced_endings() -> None:
+    """A clipped sonorant before a soft sign escapes, or a stop gets a false alarm."""
+    for text, doubtful in [("Київ", True), ("день", True), ("кіт", False)]:
+        fact = says(text, fall_ms=20)
+        assert bool(sound.vowels.judge(text, fact, (3.0, 15.0))[1]) is doubtful
 
 
 def test_good_recordings_pass(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
