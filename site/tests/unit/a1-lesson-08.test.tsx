@@ -73,15 +73,22 @@ test('a picture or card answer cannot replay a different word or credit two answ
     }
   }
   const wall = activity(8, 'quiz').questions!;
-  expect(wall.map(q => q.sounds?.[0].text)).toEqual(['кіт', 'ма́ма', 'мі́сто', 'дру́зі', 'мо́ре', 'Ки́їв — столи́ця.']);
+  expect(wall.map(q => q.sounds?.[0].text)).toEqual(['кіт', 'ма́ма', 'мі́сто', 'дру́зі', 'мо́ре', 'Ки́їв']);
+  expect(wall[5].options.find(o => o.correct)?.text).toBe('Ки́їв — столи́ця.');
   expect(wall.every(q => q.image?.src && q.image.alt)).toBe(true);
 });
 
-test('every tile plays what is printed, including the open and closed signs, with no synthetic single words', () => {
+test('all six spoken clues match the correct printed sign or message, with no synthetic single words', () => {
   const task = activity(11, 'sort');
   const tiles = Object.values(task.groups).flat().map(entry => typeof entry === 'string' ? entry : entry.text);
   expect(tiles).toHaveLength(6);
-  for (const word of ['відчи́нено', 'зачи́нено']) expect(tiles.some(tile => tile.includes(word))).toBe(true);
+  const expected = {
+    'вхід': 'Марі́я', 'ви́хід': 'Андрі́й', 'туале́т': 'та́то',
+    'відчи́нено': 'магази́н', 'зачи́нено': 'кафе́', 'Добра́ніч!': 'дру́зі',
+  };
+  for (const [sign, clue] of Object.entries(expected)) {
+    expect(task.groups[sign]).toMatchObject([{ text: clue }]);
+  }
   for (const tile of tiles) {
     const clip = Object.values(lesson.sounds).find(s => s.text === tile);
     expect(clip).toBeDefined();

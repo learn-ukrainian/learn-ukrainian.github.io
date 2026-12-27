@@ -19,3 +19,10 @@ The first reading covered the lesson at `09247597350775e53edc9fea08b046f079f19de
 - Each form of “my” has its own example in the dictionary. No agreement rule is required here.
 - The teacher packet describes all SVG lettering as map labels. That prefix comes from `scripts/review/teacher_read.py` during extraction. The built spelling image has an English description and only the two examples in its drawing. A new Ukrainian caption would introduce untaught words.
 - The small к arrows and the type size of the caption labels come from the shared handwriting and word selection components. Their shapes and sizes remain common across lessons. The text identifies the joins, and the exercise tells the learner which word to select.
+
+## After the recording checks
+
+- The caption about Kyiv stays in print. The correct answer plays the approved place name. An early version replayed a sentence in which the first vowel of the city name was unreliable.
+- The two sides of the sign, the exit and the farewell are reading tasks. At closing time each of the six people or places has one clue. The six recordings play the words on the tiles. The bedtime message also has its own Ukrainian Lessons recording. The learner reads the five sign headings and the message to place them.
+- The four family and card lines work as reading models. The only computer-made audio is the complete question and answer about the alphabet, shared with Lesson 6. The credits name the recording and its source.
+- In the spelling exercise the learner sees a gap marked with a line. The instructions now say “gap”.
