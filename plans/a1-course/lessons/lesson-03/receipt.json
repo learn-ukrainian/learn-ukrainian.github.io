@@ -1,6 +1,6 @@
 {
  "ukrainian": {
-  "sha256": "c7f773710f8d550b41e24453ed721924ac778af969dadc4786bc4bba338af59c",
+  "sha256": "18d258a087dd3eebb41396a1b4ee9e67ba6b852ac5fd416ca35356149fdaee10",
   "words": {
    "вода": { "lemmas": [ "вода" ], "stress": [ "вода́" ] },
    "вона": { "lemmas": [ "Вон", "вона" ], "stress": [ "вона́" ], "name": "perhaps" },
@@ -9,6 +9,7 @@
    "два": { "lemmas": [ "два" ], "stress": [] },
    "де": { "lemmas": [ "де" ], "stress": [] },
    "дмитро": { "lemmas": [ "Дмитро" ], "stress": [ "дмитро́" ], "name": "always" },
+   "дуже": { "lemmas": [ "дуже", "дужий" ], "stress": [ "ду́же" ] },
    "звати": { "lemmas": [ "звати" ], "stress": [ "зва́ти" ] },
    "кава": { "lemmas": [ "кава" ], "stress": [ "ка́ва" ] },
    "катерина": { "lemmas": [ "Катерина" ], "stress": [ "катери́на" ], "name": "always" },
@@ -25,6 +26,7 @@
    "олена": { "lemmas": [ "Олена" ], "stress": [ "оле́на" ], "name": "always" },
    "павло": { "lemmas": [ "Павла", "Павло" ], "stress": [ "па́вло", "павло́" ], "name": "always" },
    "привіт": { "lemmas": [ "привіт" ], "stress": [ "приві́т" ] },
+   "приємно": { "lemmas": [ "приємно" ], "stress": [ "приє́мно" ] },
    "ресторан": { "lemmas": [ "ресторан" ], "stress": [ "рестора́н" ] },
    "сир": { "lemmas": [ "сир" ], "stress": [] },
    "слово": { "lemmas": [ "слово" ], "stress": [ "сло́во" ] },
@@ -89,6 +91,7 @@
   "/audio/a1/lesson-03/yak-tebe-zvaty.mp3": { "text": "Як тебе́ зва́ти?", "sha256": "677a6b1406c9933174bb27109a3ca4d7821d9732531ed7c30030799ac7a96074", "seconds": 1.45, "wait": 0.11, "loudness": -18.7, "edge": -168.2, "fall_ms": 70, "word": "Як тебе́ зва́ти?", "said": "як тебе звати", "instead": "як тепе звати", "by": -8.9, "away": 0.0, "vowels": [ [ 12, 4.68, 13.01 ] ], "stress": [ [ 6, 4, -29.2 ], [ 10, 12, -32.7 ] ] }
  },
  "links": {
+  "https://ai.google.dev/gemini-api/docs/speech-generation": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D0%92%D1%96%D1%80%D0%B0.wav": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%86%D0%B2%D0%B0%D0%BD.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%BE.ogg": { "status": 200 },

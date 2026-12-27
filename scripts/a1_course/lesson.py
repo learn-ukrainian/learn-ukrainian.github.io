@@ -16,16 +16,15 @@ from scripts.a1_course.sound import GEMINI, MEN, WOMEN, conversations
 TICKET = "#14882"
 # Older lessons may have the gaps listed here, and a lesson with no gaps left passes with a note to remove its entry.
 KNOWN_GAPS: dict[int, dict[str, int]] = {
-    3: {"joined": 5, "voice": 2},
     4: {"joined": 4, "voice": 7},
     6: {"voice": 3},
 }
 
 # Who speaks in our recordings. A person or a voice without an entry is not judged.
 MEN_VOICES = {"computer-Puck", "computer-dad"}
-WOMEN_VOICES = {"computer-Leda", "computer-Zephyr", "computer-olena", "computer-nina", "anna", "halia", "svitlana",
-                "andriana", "female-mezzo-senior-warm"}  # fmt: skip
-GOOGLE_VOICES = ("computer-Leda", "computer-Puck", "computer-Zephyr")
+WOMEN_VOICES = {"computer-Leda", "computer-Sulafat", "computer-Zephyr", "computer-olena", "computer-nina", "anna", "halia",
+                "svitlana", "andriana", "female-mezzo-senior-warm"}  # fmt: skip
+GOOGLE_VOICES = ("computer-Leda", "computer-Puck", "computer-Sulafat", "computer-Zephyr")
 
 
 def _joined(about: dict[str, dict[str, str]]) -> Iterator[tuple[str, str]]:

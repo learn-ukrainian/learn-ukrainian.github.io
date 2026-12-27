@@ -125,4 +125,14 @@ Gemini 4 Neon read the page as a teacher in four parts, GPT-6.2 Sol checked the 
 
 Four matters of taste from the teacher: вона́ in exercise 2 and “Click” in exercise 7 were noted before. Two are for the next edition: compare the wrong в with a handwritten l, and look again at молоко́ among “Words you can now read”, because it has none of the six new letters.
 
+## Edition 1.1: whole lines and one voice for each person
+
+Every conversation is heard in whole lines: Olena is Leda, Nina is Zephyr, Vira is Sulafat, and the learner’s lines are Puck’s. `plan.md` keeps the plan of the first edition, so its part about sound describes 1.0.
+
+| Before | After | Why |
+| --- | --- | --- |
+| Exercise 14: Vira asks your name and says nothing to the answer, and you speak twice in a row | Vira answers **Ду́же приє́мно!**, then a direction: “You show Vira the group photo.” | Each line answers what was just said or shown. The phrase is known from lesson 1. The instruction says so, and the list “By ear” has it, because ж and є come in lesson 5. |
+| At the door Nina says her name and the scene stops | “Vira smiles and comes in. Now she and Nina know each other’s names.” | Vira hears the answer. |
+| Three computer-made voices in the credits | Four, with Sulafat | Vira has her own voice. |
+
 Questions for the owner: none

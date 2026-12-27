@@ -110,11 +110,12 @@ def test_a_table_of_words_is_no_conversation(tmp_path: Path) -> None:
     assert gaps(tmp_path, body, a={"voice": "anna"}, b={"voice": "anna"}) == []
 
 
-def test_only_the_three_google_voices_of_the_course_speak(tmp_path: Path) -> None:
-    """Defect class: a lesson brings a fourth Google voice that no other lesson has."""
+def test_only_the_four_google_voices_of_the_course_speak(tmp_path: Path) -> None:
+    """Defect class: a lesson brings a Google voice that the course does not have, or a voice of the course is refused."""
     found = gaps(tmp_path, "", a={"source": sound.GEMINI, "voice": "computer-Kore"})
-    assert found == ["“computer-Kore” is no voice of the course (computer-Leda, computer-Puck, computer-Zephyr)"]
-    assert gaps(tmp_path, "", a={"source": sound.GEMINI, "voice": "computer-Leda"}) == []
+    assert found == ["“computer-Kore” is no voice of the course (computer-Leda, computer-Puck, computer-Sulafat, computer-Zephyr)"]
+    for voice in ("Leda", "Puck", "Sulafat", "Zephyr"):
+        assert gaps(tmp_path, "", a={"source": sound.GEMINI, "voice": f"computer-{voice}"}) == []
 
 
 @pytest.mark.site_toolchain

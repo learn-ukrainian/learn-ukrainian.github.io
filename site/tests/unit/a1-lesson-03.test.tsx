@@ -53,7 +53,7 @@ const questions = (['read', 'replies', 'howMany', 'situations', 'check'] as cons
   .flatMap((name) => exercises[name].map((item, index) => [`${name} ${index + 1}`, item] as const));
 
 describe('A1 lesson 3: every exercise can be solved', () => {
-  test('defect class: the learner never asks who or where in the photo, or a speaker changes voice', () => {
+  test('defect class: the learner never asks who or where in the photo, or a speaker changes voice or speaks twice in a row', () => {
     const voices = new Map<string, string>();
     for (const { speaker, text, audioUrl } of exercises.talk) {
       const key = audioUrl.split('/').pop()!.replace(/\.mp3$/, '') as keyof typeof recordings;
@@ -63,6 +63,7 @@ describe('A1 lesson 3: every exercise can be solved', () => {
       voices.set(speaker, take.voice);
     }
     expect(new Set(voices.values()).size).toBe(2);
+    exercises.talk.slice(1).forEach(({ speaker }, index) => expect(speaker, `line ${index + 2}`).not.toBe(exercises.talk[index].speaker));
     expect(voices.get('Vira')).toBe('computer-Sulafat');
     const mine = exercises.talk.filter(({ speaker }) => speaker === 'You').map(({ text }) => text);
     expect(mine).toContain(recordings['khto-tse'].uk);

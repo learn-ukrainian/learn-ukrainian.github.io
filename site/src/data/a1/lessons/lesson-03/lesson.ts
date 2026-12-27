@@ -66,6 +66,7 @@ export const own = {
   'pryvit-puck': line('Puck', 'Приві́т!', 'Hi!'),
   'vira-pryvit': line('Sulafat', 'Приві́т!', 'Hi!'),
   'vira-asks': line('Sulafat', 'Як тебе́ зва́ти?', 'What’s your name?'),
+  'vira-nice': line('Sulafat', 'Ду́же приє́мно!', 'Nice to meet you!'),
   'vira-tse-pavlo': line('Sulafat', 'Це Павло́.', 'This is Pavlo.'),
   'vira-vin-tam': line('Sulafat', 'Він там.', 'He’s over there.'),
   'you-reply': line('Puck', 'Мене́ зва́ти …', 'My name is …'),
@@ -234,12 +235,16 @@ export const exercises = {
     ask('Only a tail shows in the photo. You want to know which animal it belongs to.', [['Ти де?', false, 'This asks a friend “Where are you?”'], ['Хто це?', true, 'In Ukrainian, you use хто for animals too.'], ['Він тут.', false, 'This means “He’s here.”']], said('khto-tse')),
     reply('You meet a friend of a friend. Listen to the question. How do you reply?', 'the question', [['mene-zvaty', true, 'Your name goes straight after these words.'], ['vin-tam', false, '“He’s over there” tells someone where to look.'], ['tse-kit', false, 'This means “It’s a cat.”']]),
   ],
+  /** A direction follows the English of a line, so it is read before the next line. */
   talk: ([
     ['Vira', 'vira-pryvit'], ['You', 'pryvit-puck'],
     ['Vira', 'vira-asks'], ['You', 'you-reply'],
+    ['Vira', 'vira-nice', 'You show Vira the group photo.'],
     ['You', 'you-khto-tse'], ['Vira', 'vira-tse-pavlo'],
     ['You', 'you-a-de-dmytro'], ['Vira', 'vira-vin-tam'],
-  ] as [string, Key][]).map(([speaker, key]) => ({ speaker, text: recordings[key].uk, translationEn: recordings[key].en, audioUrl: url(key) })),
+  ] as [string, Key, string?][]).map(([speaker, key, direction]) => ({
+    speaker, text: recordings[key].uk, translationEn: recordings[key].en + (direction ? ` (${direction})` : ''), audioUrl: url(key),
+  })),
   type: ([['де', 'de'], ['ти', 'ty'], ['два', 'dva'], ['хто', 'khto'], ['він', 'vin'], ['привіт', 'pryvit']] as [string, Key][])
     .map(([answer, key], index): TypeWordsItem => ({ prompt: `Word ${index + 1}`, answers: [answer], sound: sound(key) })),
   check: [
@@ -256,7 +261,7 @@ export const keyboard = [['ц', 'у', 'к', 'е', 'н', 'х'], ['і', 'в', 'а'
 /** The dictionary of the lesson: every new word, the phrases for the ear, and the words that can be read now. */
 export const words = {
   new: cards('khto', 'de', 'vin', 'vona', 'ty', 'odyn', 'dva', 'try', 'slovo').map((word) => ({ ...word, en: word.text === recordings.ty.uk ? 'you (informal, one person)' : word.en })),
-  ear: [{ ...say('yak-tebe-zvaty'), en: 'What’s your name? (informal)' }, say('mene-zvaty')],
+  ear: [{ ...say('yak-tebe-zvaty'), en: 'What’s your name? (informal)' }, say('mene-zvaty'), say('vira-nice')],
   readable: cards('pryvit', 'voda', 'kava', 'syr', 'sup', 'moloko', 'teatr', 'metro', 'restoran', 'kyt'),
 };
 
@@ -409,10 +414,11 @@ export const lesson: Lesson = {
         { p: '{khto-tam} is what you might ask when someone knocks. {Ty} is the informal “you” for one person, often a friend or someone in the family.' },
         { p: 'Olena opens the door. Nina recognises Vira, but Vira doesn’t know Nina’s name. A few letters in the next two lines come later in the course. For now, it’s enough to recognise the lines by ear.' },
         { table: [['Vira', '{vira-asks}', 'What’s your name?'], ['Nina', '{mene-zvaty-nina}', 'My name is Nina.']] },
+        { p: 'Vira smiles and comes in. Now she and Nina know each other’s names.' },
         { p: 'Vira’s question is informal, the kind friends of friends ask each other. Lesson 1 has a more formal question, the kind you might ask a stranger. Either way, your name goes straight after {mene-zvaty}' },
         { heading: 'Exercises' },
         { exercise: { kind: 'quiz', name: 'What do you say?', instruction: 'Choose what you’d say in each situation.', questions: exercises.situations } },
-        { exercise: { kind: 'talk', name: 'You and Vira', instruction: 'Say your lines aloud. Give your own name, then ask Vira about the group photo.', title: 'Meeting Vira at Olena’s', exchanges: exercises.talk } },
+        { exercise: { kind: 'talk', name: 'You and Vira', instruction: 'Say your lines aloud. Give your own name, then ask Vira about the group photo. You heard her reply to your name in lesson 1.', title: 'Meeting Vira at Olena’s', exchanges: exercises.talk } },
         { exercise: { kind: 'type', name: 'Spelling', instruction: 'Type the word you hear without the stress mark.', items: exercises.type, rows: keyboard } },
       ],
     },
@@ -439,7 +445,7 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Some of the sentences are read by three computer-made voices from [Google Gemini](${google}), called Leda, Zephyr and Puck.`,
+      `Some of the sentences are read by four computer-made voices from [Google Gemini](${google}), called Leda, Zephyr, Puck and Sulafat.`,
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads most of the words. They come from her pages about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
       `Two people recorded words for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Nicolas Vion made these recordings with them.`,
       `Tohaomg recorded ${reads('tohaomg')} for Lingua Libre ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
