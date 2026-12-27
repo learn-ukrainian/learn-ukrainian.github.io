@@ -178,7 +178,7 @@ const captions = [
 
 const letters = [
   { scrambled: 'в а м о', answer: recordings.mova.uk, hint: 'Ukrainian is one, and so is English.', explanation: '**Мо́ва** has two syllables. The first one is stressed.', sound: sound('mova') },
-  { scrambled: 'о л ш а к', answer: recordings.shkola.uk, hint: 'The map hangs here.', explanation: 'Three consonants of **шко́ла** stand around one stressed о.', sound: sound('shkola') },
+  { scrambled: 'о л ш а к', answer: recordings.shkola.uk, hint: 'The map hangs here.', explanation: '**Шко́ла** has two syllables, with the stress on о.', sound: sound('shkola') },
   { scrambled: 'х и т о р', answer: recordings.trokhy.uk, hint: 'Nina’s modest answer about her Ukrainian', explanation: '**Тро́хи** ends in и.', sound: sound('trokhy') },
 ];
 
@@ -243,7 +243,7 @@ export const lesson: Lesson = {
           ['Nina', '{vyvchaiu}', 'I’m learning Ukrainian.'],
           ['Olena', '{very-good}', 'Very good!'],
         ] },
-        { p: 'The word {mova} means “language”. {native-language} is “native language”, the one you grew up with.' },
+        { p: 'The word {mova} means “language”, and {native-language} is “native language”, the one you grew up with.' },
       ],
     },
     {
@@ -257,7 +257,7 @@ export const lesson: Lesson = {
           ['{ukrainska}', 'Ukrainian, the language'],
         ] },
         { p: 'Olena says {i-am-ukrainian} about herself. There’s nothing between the two words, because Ukrainian doesn’t need *am* or *a* here.' },
-        { p: 'The full name of the language is **украї́нська мо́ва**. When it’s clear that you’re talking about languages, **украї́нська** is enough. {anhliiska}, “English”, works the same way.' },
+        { p: 'The full name of the language is **украї́нська мо́ва**. When it’s clear that you’re talking about languages, **украї́нська** is enough. The same goes for {anhliiska}, “English”.' },
         { exercise: { kind: 'sort', name: 'Where does it go?', instruction: 'Tap a word to hear it, then put it under the right heading.', groups, sounds: byText('ukraina', 'kanada', 'ukrainets', 'ukrainka', 'ukrainska', 'anhliiska') } },
         { heading: 'Small letters for people and languages' },
         { p: 'In Ukrainian the country has a capital letter, but people and languages don’t. Inside a sentence it’s **Украї́на**, but **украї́нець**, **украї́нка** and **украї́нська**.' },
@@ -304,9 +304,9 @@ export const lesson: Lesson = {
         { heading: 'Two lines by hand' },
         { p: 'The map hangs in a school, {shkola}, so everyone has agreed to write by hand. The word for “to write” is {pysaty}. This is Andrii’s caption in his own writing.' },
         { scene: andriiByHand },
-        { p: 'In italics the same lines are *Я українець. Моя рідна мова — українська.* The tails of **р**, **д** and **у** go below the line. The letter **ї** keeps both its dots.' },
+        { p: 'In italics the same lines are *Я українець. Моя рідна мова — українська.* In Andrii’s handwriting the tails of **р**, **д** and **у** go below the line, and **ї** keeps both its dots.' },
         { scene: people },
-        { exercise: { kind: 'fill-in', name: 'What’s on the card?', instruction: 'On paper, write two lines by hand: where you’re from and what your native language is. If your country or language isn’t in this lesson, be Nina or Andrii for a moment and write their lines. Then look at the four cards. Sentence 1 goes with card 1, and so on. Choose the word that each person needs.', items: captions } },
+        { exercise: { kind: 'fill-in', name: 'What’s on the card?', instruction: 'On paper, write two lines by hand: where you’re from and what your native language is. If your country or language isn’t in this lesson, be Olena or Andrii for a moment and write their two lines. Then look at the four cards. Sentence 1 goes with card 1, and so on. Choose the word that each person needs.', items: captions } },
       ],
     },
     {
