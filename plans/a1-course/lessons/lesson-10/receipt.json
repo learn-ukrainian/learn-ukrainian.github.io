@@ -1,6 +1,6 @@
 {
  "ukrainian": {
-  "sha256": "f10e940638fdf283a1260636c671f757ad82e4f2bf777e88e1828e50110263ff",
+  "sha256": "ee644863d8c85719310b0530d7c93134c8ed684199262a7ed392eafddb6558e3",
   "words": {
    "андрій": { "lemmas": [ "Андрій" ], "stress": [ "андрі́й" ], "name": "always" },
    "бувай": { "lemmas": [ "бувати" ], "stress": [ "бува́й" ] },

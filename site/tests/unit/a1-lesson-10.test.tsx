@@ -34,7 +34,7 @@ test('the two identical questions cannot swap places and give the friend the pol
   if (!('table' in scenes)) throw new Error('No scenes before exercise 3');
   const { items } = activity(3, 'fill-in');
   expect(scenes.table).toHaveLength(items.length);
-  const wanted = [[/friendly/, 'тебе́'], [/never seen/, 'вас'], [/Nina says who she is/, 'Мене́'], [/who the man/, 'Його́']] as const;
+  const wanted = [[/agreed to be informal/, 'тебе́'], [/never seen/, 'вас'], [/Nina says who she is/, 'Мене́'], [/who the man/, 'Його́']] as const;
   wanted.forEach(([scene, answer], i) => {
     expect(scenes.table[i][1]).toMatch(scene);
     expect(items[i].answer).toBe(answer);
@@ -46,7 +46,7 @@ test('a wrong pronoun gets its own reason first and then the reason for the righ
   const item = activity(3, 'fill-in').items[3];
   const { container } = render(<FillIn items={[item]} englishOnly />);
   fireEvent.click(screen.getByRole('button', { name: 'Мене́' }));
-  expect(container.textContent).toMatch(/The answer is: Його́.*Only Andrii himself can say that\..*Olena is talking about a man\./);
+  expect(container.textContent).toMatch(/The answer is: Його́.*Only he can say it\..*Olena is telling Nina his name\./);
 });
 
 test('the arrow on a badge points to the line the key names, on both layouts', () => {
@@ -80,6 +80,14 @@ test('each word by ear can be typed on the keyboard shown', () => {
     expect(container.querySelector('input')?.value ?? container.textContent).toContain(item.answers[0]);
     unmount();
   }
+});
+
+test('a goodbye that fits everyone cannot be marked wrong for a friend', () => {
+  const task = activity(4, 'sort');
+  const goodbyes = task.groups.Leaving.map(item => typeof item === 'string' ? item : item.text);
+  const toFriend = activity(9, 'quiz').questions![0].options;
+  expect(goodbyes).toContain('До поба́чення!');
+  expect(toFriend.filter(option => goodbyes.includes(option.text)).map(option => option.correct)).toEqual([true]);
 });
 
 test('a computer-made voice cannot stand for a single word', () => {
