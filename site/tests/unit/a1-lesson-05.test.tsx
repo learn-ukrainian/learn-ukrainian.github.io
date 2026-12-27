@@ -13,7 +13,8 @@ const choices = (n: number) => {
     expect(new Set(optionWhy).size).toBe(options.length);
     const correct = options.filter(option => option.correct);
     expect(correct).toHaveLength(1);
-    expect(sounds?.[0].text).toBe(correct[0].text);
+    if (['Повторі́ть, будь ла́ска.', 'Ки́єві'].includes(correct[0].text)) expect(sounds).toBeUndefined();
+    else expect(sounds?.[0].text).toBe(correct[0].text);
     return correct[0].text;
   });
 };
@@ -22,9 +23,13 @@ describe('At the magazine table', () => {
   it('keeps the request, question and thanks distinct when the learner changes roles', () => {
     const opening = exercises[0];
     if (opening.kind !== 'quiz') throw new Error('Missing opening scene');
-    expect(opening.questions!.map(q => q.sounds![0].text)).toEqual(['Повторі́ть, будь ла́ска.', 'Як вас зва́ти?', 'Дя́кую!']);
+    const [request, ...editor] = opening.questions!;
+    expect(request.question).toContain('Повторі́ть, будь ла́ска.');
+    expect(request.host).toBeUndefined();
+    expect(request.sounds).toBeUndefined();
+    expect(editor.map(q => q.sounds![0].text)).toEqual(['Як вас зва́ти?', 'Дя́кую!']);
+    for (const q of editor) expect(q.host?.url).toBe(q.sounds![0].url);
     for (const q of opening.questions!) {
-      expect(q.host?.url).toBe(q.sounds![0].url);
       expect(q.options.map(o => o.text).join(' ')).not.toMatch(/[а-яіїєґ]/i);
     }
     expect(choices(11)).toEqual(['Повторі́ть, будь ла́ска.', 'Марі́я', 'Ки́єві', 'Ду́же дя́кую!']);
@@ -36,14 +41,18 @@ describe('At the magazine table', () => {
     if (map.kind !== 'fill-in') throw new Error('Missing map practice');
     expect(map.items!.map(item => item.answer)).toEqual(['Ки́їв', 'Ки́єві']);
     for (const item of map.items!) {
-      expect(item.sentence.replace('___', item.answer)).toBe(item.sound?.text);
+      const completed = item.sentence.replace('___', item.answer);
+      if (item.answer === 'Ки́єві') {
+        expect(completed).toBe('Ки́єві');
+        expect(item.sound).toBeUndefined();
+      } else expect(completed).toBe(item.sound?.text);
       expect(item.options).toContain('Ки́їв');
       expect(item.options).toContain('Ки́єві');
       expect(item.optionWhy?.length).toBe(item.options?.length);
     }
   });
 
-  it('keeps capitals in the recorded spelling and matches the selected letter to its handwriting', () => {
+  it('keeps capitals on every letter card and never plays the map label for the city ending', () => {
     const find = exercises[2], pen = exercises[4];
     if (find.kind !== 'find' || pen.kind !== 'picture-to-letter') throw new Error('Missing letter practice');
     for (const letter of 'юєїчшж') {
@@ -51,7 +60,10 @@ describe('At the magazine table', () => {
       expect(row, letter).toBeDefined();
       const letters = row.text.split(' ');
       expect(letters.filter(ch => ch === letter)).toHaveLength(1);
-      expect(letters.join('')).toBe(row.sound!.text.replaceAll('́', '').replace('!', ''));
+      if (letter === 'є') {
+        expect(letters.join('')).toBe('Києві');
+        expect(row.sound).toBeUndefined();
+      } else expect(letters.join('')).toBe(row.sound!.text.replaceAll('́', '').replace('!', ''));
       const hand = pen.items!.find(item => item.answer === letter)!;
       expect(hand.emoji).toBe(letterImage(letter));
       expect(hand.sound).toEqual(row.sound);
@@ -76,6 +88,29 @@ describe('At the magazine table', () => {
     const lines = task.correct_order.map(index => task.items[index]);
     expect(lines).toEqual(['До́брий день!', 'Як вас зва́ти?', 'Мене́ зва́ти …', 'До поба́чення!']);
     for (const line of lines) expect(task.sounds?.[line]).toBe(Object.values(lesson.sounds).find(s => s.text === line)!.url);
+  });
+
+  it('keeps printed replies in the conversation without offering unusable recordings', () => {
+    const lines = lesson.parts.find(part => part.id === 'main-text')!.blocks
+      .flatMap(block => 'table' in block ? block.table : [])
+      .filter(([speaker]) => speaker === 'Mariia')
+      .flatMap(([, line]) => parseProse(line, lesson.sounds))
+      .flatMap(token => token.type === 'uk' ? [token.text] : []);
+    expect(lines).toContain('Повторі́ть, будь ла́ска.');
+    expect(lines).toContain('Я живу́ в Ки́єві.');
+    for (const sound of Object.values(lesson.sounds)) {
+      expect(sound.url).not.toMatch(/\/(repeat|city|kyievi|diakuvaty|zhyty)\.mp3$/);
+    }
+  });
+
+  it('plays the short form у beside its own spelling, never beside в', () => {
+    const rows = lesson.parts.find(part => part.id === 'words')!.blocks.flatMap(block => 'table' in block ? block.table : []);
+    const [entry] = rows.find(([, meaning]) => meaning === 'in')!;
+    const parts = parseProse(entry, lesson.sounds);
+    expect(parts.flatMap(part => part.type === 'uk' ? [part.text] : [])).toEqual(['в']);
+    expect(parts.flatMap(part => part.type === 'sound' ? [part.sound] : [])).toEqual([
+      { text: 'у', url: '/audio/a1/lesson-01/vowel-u.mp3' },
+    ]);
   });
 
   it('gives both speakers their own reason for saying thanks before the farewell', () => {

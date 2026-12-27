@@ -2,8 +2,8 @@
 
 The English reader proposed 33 changes. I used the suggestions throughout, with the following adjustments to keep the directions accurate.
 
-- In the opening I ask how Mariia can hear the question again. The first exercise now covers all three lines at the table.
-- The letter explanation covers both word beginnings and positions after vowels. The next sentence connects ю and є to я. The italics heading describes the table beneath it. The shorter gloss for Ки́єві is shared by the two cards.
+- In the opening I ask how Mariia can hear the question again. Learners read the request and listen to the editor’s question and thanks. The request and city line stay in print wherever they appear.
+- The letter explanation covers both word beginnings and positions after vowels. The next sentence connects ю and є to я. The italics heading describes the table beneath it. The table and letter card use the same short gloss for Ки́єві. The letter search asks learners to read the words aloud.
 - The picture numbers link the four anagrams to the pictures. The handwriting directions distinguish tracing from writing on a blank line. The learner can see the word to copy. The red ring marks a join.
 - The map exercise refers to the two numbered lines. Feedback distinguishes the label from the ending in the answer. Only the first two letters of Ки́їв and Ки́єві stay the same. The text points out the change from ї to є and the final і. The matching exercise uses six labels from the story. The stress exercise uses the familiar directions.
 - In the conversation the two uses of будь ласка are explicit. The ordering directions describe the taps without giving away the sequence. Each distractor in the last conversation exercise explains why the reply fails in that situation. The editor points to the map.

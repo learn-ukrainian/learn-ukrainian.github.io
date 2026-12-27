@@ -1,8 +1,5 @@
 {
   "links": {
-    "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Bicolino34-Києві.wav": {
-      "status": 200
-    },
     "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Київ.wav": {
       "status": 200
     },
@@ -12,16 +9,13 @@
     "https://commons.wikimedia.org/wiki/File:Uk-Марія.ogg": {
       "status": 200
     },
-    "https://commons.wikimedia.org/wiki/File:Uk-дякувати.ogg": {
-      "status": 200
-    },
-    "https://commons.wikimedia.org/wiki/File:Uk-жити.ogg": {
-      "status": 200
-    },
     "https://commons.wikimedia.org/wiki/File:Uk-журнал.ogg": {
       "status": 200
     },
     "https://commons.wikimedia.org/wiki/File:Uk-жінка.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-у.ogg": {
       "status": 200
     },
     "https://creativecommons.org/licenses/by-sa/4.0/": {
@@ -30,16 +24,10 @@
     "https://creativecommons.org/licenses/by/3.0/us/": {
       "status": 200
     },
-    "https://creativecommons.org/publicdomain/zero/1.0/": {
-      "status": 200
-    },
     "https://honchar.org.ua/collections/detail/1128": {
       "status": 200
     },
     "https://honchar.org.ua/collections/detail/2977": {
-      "status": 200
-    },
-    "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0": {
       "status": 200
     },
     "https://www.ukrainianlessons.com/": {
@@ -367,5 +355,36 @@
     "russianisms": [],
     "phrases": [],
     "right": []
+  },
+  "sound": {
+    "/audio/a1/lesson-01/kyiv.mp3": {
+      "text": "Ки́їв",
+      "sha256": "6273cc8f452c33811b1bfcb62ee9826d76062232139d15ed8f391b896f17c8f7",
+      "seconds": 0.58,
+      "wait": 0.05,
+      "loudness": -19.2,
+      "edge": -57.1,
+      "word": "Ки́їв",
+      "said": "київ",
+      "instead": "киї",
+      "by": -8.7,
+      "away": 0.0,
+      "vowels": [
+        [
+          1,
+          3.51,
+          13.29
+        ]
+      ],
+      "stress": [
+        [
+          1,
+          2,
+          13.8
+        ]
+      ],
+      "listened": true,
+      "listener": "project owner"
+    }
   }
 }
