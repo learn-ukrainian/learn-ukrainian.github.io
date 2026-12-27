@@ -136,7 +136,7 @@ export const lesson: Lesson = {
   sounds: Object.fromEntries(keys.map(key => [key, sound(key)])),
   cover: {
     scene: cover,
-    lead: 'A woman waits in the rain and doesn’t smile. In the very next photo she has given most of her umbrella away. So what is she like?',
+    lead: 'A woman waits in the rain and doesn’t smile. In the next photo she’s holding her umbrella over a stranger. So what is she like?',
     text: [
       'On Sunday Nina is going to tea with Olena’s parents. From the album she knows what they look like. Now she wants to know what they’re like.',
       'By the end you’ll be able to ask that question about anybody, answer it with a word or two and say what stands out most. You’ll need a pen and a sheet of paper.',
@@ -147,7 +147,7 @@ export const lesson: Lesson = {
       { p: 'The names are back under Olena’s family photos. Nina has written small captions too, for everything she could see. Four of them are about a person’s head and face.' },
       { words: (['volossia', 'oko', 'oblychchia', 'boroda'] as const).map((key, i) => ({
         ...cards(key)[0], image: close((['hair', 'eye', 'face', 'beard'] as const)[i]) })) },
-      { p: 'Seven more have slipped back into the envelope. Two of those belong to the entrances, the gateway and the side door.' },
+      { p: 'Seven more captions have slipped back into the envelope. One describes the gateway and another the side door.' },
       { pictures: [{ ...doorway(false), caption: 'The gateway' }, { ...doorway(true), caption: 'The side door' }] },
       { exercise: {
         kind: 'match', name: 'Seven captions', instruction: 'Match each word from lesson 22 to what Nina saw.',
@@ -158,31 +158,31 @@ export const lesson: Lesson = {
     ] },
     { id: 'main-text', title: 'Two photos, one umbrella', blocks: [
       { scene: waiting },
-      { p: 'Here’s another photo from that wet walk in Lutsk. In the album Olena’s mother is always smiling. This woman isn’t, so Nina wants to be sure.' },
+      { p: 'Here’s another photo from that wet walk in Lutsk. Olena’s mother is smiling in all the other photos Nina has seen. This woman isn’t, so Nina wants to be sure.' },
       { table: [
         ['Nina', '{ask-mum}', 'Is this your mum?'], ['Olena', '{is-mariia}', 'Yes, this is Mariia.'], ['Nina', '{ask-serious}', 'What is she like? Serious?'],
       ] },
-      { p: 'What would you guess from this one face? Olena doesn’t say yes or no. She just shows Nina the next photo.' },
+      { p: 'Does she look serious to you? Olena doesn’t say yes or no. She just shows Nina the next photo.' },
       { scene: sharing },
       { p: 'The young man was a complete stranger. He had only a folder to keep the rain off, so Mariia walked over and held her umbrella above him. Now her own hair is getting wet, and she’s laughing about it.' },
       { table: [
         ['Olena', '{mum-like}', 'She’s cheerful and very kind.'], ['Nina', '{ask-dad}', 'And your dad?'], ['Olena', '{dad-like}', 'He’s very calm.'],
       ] },
-      { p: 'Nina guessed “serious”, and for one second in the rain it was true. Olena knows her mother on all the other days. She chose two words, and she gave one of them more weight. Which one was it?' },
+      { p: 'Mariia looked serious in the first photo. Olena knows what her mother is like most days. Which of her two words did she emphasise?' },
       { scene: scene('birds-under-umbrella') },
       { p: 'It was “kind”. Olena keeps this print of two birds next to the photo, and now Nina knows why.' },
     ] },
     { id: 'pattern', title: 'Kind or very kind?', blocks: [
       { p: `After the second photo you could answer Nina’s question yourself. ${quoted('she-kind')} And if she asks what stands out most, Olena’s answer is ${quoted('very-kind')}` },
-      { p: 'The adjective is {dobryi}. In **До́брий день** it means “good”. About a person it means “kind”.' },
-      { p: 'The word {duzhe} means “very”. It stands directly before the adjective it strengthens, and its own form never changes. In {mum-like} it belongs to “kind” and not to “cheerful”.' },
-      { p: 'Bohdan is Olena’s father. Once the last bus left without the whole family. He looked at the empty road, unpacked the sandwiches and asked who was hungry. Olena’s brother Andrii is the one they all ring when a computer stops working.' },
-      { p: 'Here are the three of them, first with a plain word and then with “very”. In which line does the quality carry more weight?' },
+      { p: 'You already know the adjective {dobryi} from the greeting **До́брий день**. Here it describes Mariia and means “kind”.' },
+      { p: 'The word {duzhe} means “very”. It never changes and comes just before the adjective it strengthens. In Olena’s reply, “very” goes with “kind” alone. {mum-like}' },
+      { p: 'Bohdan is Olena’s father. Once, the whole family missed the last bus. He looked at the empty road, unpacked the sandwiches and asked who was hungry. Olena’s brother Andrii is the one they all ring when a computer stops working.' },
+      { p: 'Here are two ways to describe each of them. Which sentence in each pair is stronger?' },
       { list: cards('she-kind', 'she-very-kind', 'he-calm', 'dad-like', 'he-clever', 'he-very-clever') },
       { p: `It’s always the second one, and “very” looks the same each time. The adjective has the ending you know from lesson 22. ${quoted('he-cheerful')} ${quoted('she-cheerful')}` },
       { p: 'In **весе́ла й ду́же до́бра** the short word **й** means “and”. It’s another form of **і**, and you’ll often meet it after a vowel.' },
       { exercise: {
-        kind: 'quiz', name: 'Just the right strength', instruction: 'Cover the six lines above. Choose the line that says exactly what Olena means, no more and no less. Then say it aloud.',
+        kind: 'quiz', name: 'Just the right strength', instruction: 'Cover the three pairs of sentences. Choose the sentence that matches the English exactly and say it aloud.',
         questions: [
           ask('Olena’s mother is very kind.', 'she-very-kind', [
             [uk('she-very-kind'), 'This line has “very” before “kind”.'], [uk('she-kind'), 'This says that she’s kind. The word for “very” is missing.'], ['Вона́ ду́же весе́ла.', 'This says that she’s very cheerful.'],
@@ -196,15 +196,15 @@ export const lesson: Lesson = {
         ],
       } },
       { heading: 'A kind person' },
-      { p: `Olena’s grandfather Ostap mends bicycles for half the street and won’t take any money. ${quoted('good-person')} Why does the adjective end in **а** here, although Ostap is a man? It describes the noun **люди́на** (“person”), and that noun is feminine for everybody. The noun {boroda} (“beard”) is feminine too.` },
-      { p: `For more than one person the word is {liudy} (“people”). ${quoted('parents')} In the plural the adjective ends in **і**. The dash stands between two nouns, where English has “are”.` },
+      { p: `Olena’s grandfather Ostap mends bicycles for half the street and won’t take any money. ${quoted('good-person')} Why does the adjective end in **а** when Ostap is a man? It agrees with **люди́на** (“person”). This noun is feminine even when you’re talking about a man. The noun {boroda} (“beard”) is feminine too.` },
+      { p: `For more than one person, you say {liudy} (“people”). ${quoted('parents')} Here the adjective ends in **і** because it describes more than one person. The dash comes where we say “are” in English.` },
     ] },
     { id: 'moods', title: 'One person, two photos', blocks: [
       { p: 'Olena’s younger brother Marko took his new kite to the park. These two photos are ten minutes apart.' },
       { pictures: [{ ...marko('sad'), caption: quoted('he-sad') }, { ...marko('glad'), caption: quoted('he-cheerful') }] },
-      { p: 'Here “cheerful” is about a mood. About Mariia, Olena meant what her mother is like on most days. Ukrainian uses the same word for both, as English does.' },
+      { p: '“Cheerful” describes how Marko feels now and what Mariia is like most days. Ukrainian uses the same word for both, just as English does.' },
       { scene: young },
-      { p: `More than fifty years can lie between two photos as well. Here’s Ostap with his first bicycle. ${quoted('he-young')} Olena can say that about her grandfather in this photo. These days his beard is grey. ${quoted('he-old')} In a family album that’s fine. Said to a person’s face, it’s as blunt as it is in English.` },
+      { p: `This photo of Ostap with his first bicycle is more than fifty years old. ${quoted('he-young')} Today his beard is grey. ${quoted('he-old')} That’s fine as a caption in a family album. Calling someone old to their face sounds just as blunt as it does in English.` },
       { words: [{ ...cards('he-old')[0], image: head('Ostap') }] },
       { exercise: {
         kind: 'sort', name: 'Mood or age?', instruction: 'Put the four captions into two pairs of opposites. The photos of Marko and Ostap can help you.',
@@ -215,12 +215,12 @@ export const lesson: Lesson = {
         sounds: urls('he-cheerful', 'he-sad', 'he-young', 'he-old'),
       } },
       { heading: 'Two more people' },
-      { p: `Cousin Denys is fifteen. He has a straight face in every photo, and he can think for ten minutes before he moves a single chess piece. ${quoted('he-serious')} With Denys, that isn’t only a moment.` },
+      { p: `Cousin Denys is fifteen. He has a straight face in every photo, and he can think for ten minutes before he moves a single chess piece. ${quoted('he-serious')} That’s what Denys is usually like.` },
       { p: `Olena’s grandmother Hanna knows a story about every house in her street. ${quoted('interesting')} Where would you put “very” to give that more weight?` },
       { words: [{ ...cards('he-serious')[0], image: denysHead }, { ...cards('very-interesting')[0], image: head('Hanna') }] },
       { p: 'It goes before **ціка́ва**, because that’s the word it strengthens.' },
       { exercise: {
-        kind: 'quiz', name: 'The missing quality', instruction: 'Cover the text above. The English word tells you what Olena means. Choose the form that completes her line and say the whole line aloud.',
+        kind: 'quiz', name: 'The missing quality', instruction: 'Cover the text above. Use the English clue to choose the missing word. Then say the whole sentence aloud.',
         questions: [
           ask('Andrii, clever. **Він ду́же ___.**', 'he-very-clever', [
             ['розу́мний', 'This means “clever” and has the masculine ending.'], ['спокі́йний', 'This means “calm”.'], ['весе́лий', 'This means “cheerful”.'],
@@ -238,8 +238,8 @@ export const lesson: Lesson = {
       { p: 'The umbrella photo is going into a frame, and Olena has written two lines on the back. In italics they are *вона весела* and *вона дуже добра*. Here they are in joined writing.' },
       { scene: joined('вона весела') },
       { scene: joined('вона дуже добра') },
-      { p: 'After one copy of each line, can you cover the models and write both from memory? The endings are worth a second look. Three different words here end in **а**, and only **ду́же** ends in **е**.' },
-      { p: 'If you have a printed photo of a woman you like, its back is a good place for your two lines. An imagined person will do just as well.' },
+      { p: 'For practice, copy each line once, then cover the examples and your copy. Can you write both lines from memory? The endings can help you check your work. Three different words here end in **а**, and only **ду́же** ends in **е**.' },
+      { p: 'You could write the two lines on the back of a photo of a woman you like. If you haven’t got a photo, you can write about an imaginary person on a sheet of paper.' },
       { exercise: {
         kind: 'quiz', name: 'Three comments by hand', instruction: 'Read the handwritten comment and choose its meaning.',
         questions: [
@@ -261,9 +261,9 @@ export const lesson: Lesson = {
     ] },
     { id: 'words', title: 'The same cat twice', blocks: [
       { scene: scene('reader-and-cat') },
-      { p: 'This print hangs over Hanna’s bookshelf. Whoever lives with a cat has an opinion about it, and Hanna has two opinions. She took these photos of her own grey cat on the same afternoon and wrote a comment under each.' },
+      { p: 'This print hangs over Hanna’s bookshelf. Hanna took both photos of her grey cat on the same afternoon. She wrote a different comment under each one.' },
       { pictures: [{ ...cat(true), caption: '{lazy-cat} “a lazy cat”' }, { ...cat(false), caption: '{active-cat} “an active cat”' }] },
-      { p: 'Can both be right? A nap is one moment and so is a game. What somebody is like on most days is {kharakter} (“character”). Marko was sad until the kite came down, and that was a mood. Bohdan’s patience at the bus stop showed {calm-character} (“a calm character”).' },
+      { p: 'Can both captions be right? Each photo shows just one moment. A person’s {kharakter} (“character”) is what they’re like most of the time. Marko’s sadness was a mood. It passed when his kite came down. Bohdan’s patience at the bus stop was typical of him. He has {calm-character} (“a calm character”).' },
       { heading: 'To use' },
       { list: cards('veselyi', 'he-sad', 'rozumnyi', 'spokiinyi', 'serioznyi', 'tsikavyi', 'molodyi', 'staryi', 'good-person', 'liudy') },
       { heading: 'To recognise' },
@@ -287,25 +287,25 @@ export const lesson: Lesson = {
       } },
     ] },
     { id: 'return', title: 'Before Sunday', blocks: [
-      { p: 'Three people will be at the table on Sunday. Cousin Denys is coming too. Nina has the family’s comments, but nobody wrote down who each one is about.' },
+      { p: 'Cousin Denys is joining Olena’s parents for tea on Sunday. Nina has three descriptions from the family, but no names to go with them.' },
       { scene: three },
       { exercise: {
-        kind: 'quiz', name: 'Who will Nina meet?', instruction: 'Read what the family says and choose the person. Go by the family’s words.',
+        kind: 'quiz', name: 'Who will Nina meet?', instruction: 'Read each description and choose the person it fits.',
         questions: [
           ask(uk('dad-like'), 'dad-like', [
-            ['Bohdan', 'Olena said that her father is very calm.'], ['Denys', 'The family’s word for Denys is “serious”.'], ['Mariia', 'The line is about “he”, so it can’t be Mariia.'],
+            ['Bohdan', 'Olena said that her father is very calm.'], ['Denys', 'The family’s word for Denys is “serious”.'], ['Mariia', 'The first word means “he”, so it can’t be Mariia.'],
           ]),
           ask(uk('mum-like'), 'mum-like', [
-            ['Mariia', 'She gave a stranger her umbrella and laughed about her wet hair.'], ['Bohdan', 'The line is about “she”, so it can’t be Bohdan.'], ['Denys', 'The line is about “she”, so it can’t be Denys.'],
+            ['Mariia', 'She shared her umbrella with a stranger and laughed about her wet hair.'], ['Bohdan', 'The first word means “she”, so it can’t be Bohdan.'], ['Denys', 'The first word means “she”, so it can’t be Denys.'],
           ]),
           ask(uk('he-serious'), 'he-serious', [
-            ['Denys', 'He’s the chess player with the straight face.'], ['Bohdan', 'Olena’s word for her father was “calm”.'], ['Mariia', 'The line is about “he”. Nina’s guess about Mariia was wrong anyway.'],
+            ['Denys', 'He’s the chess player with the straight face.'], ['Bohdan', 'Olena’s word for her father was “calm”.'], ['Mariia', 'The first word means “he”, so it can’t be Mariia.'],
           ]),
         ],
       } },
       { p: 'Now it’s your turn to introduce them. Nina asks about one person after another, and you’re Olena.' },
       { exercise: {
-        kind: 'talk', name: 'What are they like?', instruction: 'Cover Olena’s lines. Play each of Nina’s questions and answer aloud before you play Olena’s reply. Then cover Nina’s lines, ask her questions yourself and play Olena’s answers.',
+        kind: 'talk', name: 'What are they like?', instruction: 'Cover Olena’s lines. Play one question at a time, answer aloud and play Olena’s reply to check. Then swap roles. Cover Nina’s lines and ask each question aloud before you play Olena’s answer.',
         exchanges: talk.map(([speaker, key]) => ({ speaker, text: uk(key), translationEn: recordings[key].en, audioUrl: sound(key).url })),
       } },
       { heading: 'Somebody you find interesting' },

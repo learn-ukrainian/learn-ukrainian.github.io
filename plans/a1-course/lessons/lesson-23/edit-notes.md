@@ -41,3 +41,34 @@ The whole lines and phrases are computer-made, because we found no recording of 
 **Низьки́й** stays in print. The reason is in `voices.tsv`. **Сумни́й**, **люди́на**, **ліни́вий**, **акти́вний** and **краси́вий** are heard only inside a line or a phrase, for the same reason.
 
 VESUM supplies the forms and ULIF the stress. In **до́бра люди́на** the adjective agrees with the feminine noun, also for a man.
+
+## English edit
+
+Editor: gpt-6.3-astra
+
+- Cover — Show how Mariia shares the umbrella without giving it away.
+- The envelope — Name the loose captions and the two things they describe.
+- The first photo — Make clear which photos show Olena’s mother smiling.
+- Nina’s guess — Ask what the learner can infer from the photo.
+- Olena’s answer — Separate a passing expression from what Olena knows about her mother.
+- The familiar greeting — Recall the greeting as a whole and keep “kind” as the adjective’s gloss.
+- Where “very” goes — Let the recorded sentence end the paragraph so its full stop falls in the right place.
+- The last bus — Make it clear that everyone missed the bus.
+- The three pairs — Tell the learner how to compare the six examples.
+- Exercise 2 — Identify the pairs to cover and cut the repeated instruction.
+- A kind person — Explain why the noun determines the ending even when the person is a man.
+- Kind people — Tie the plural ending and the dash to the example, where an adjective follows the dash.
+- Marko’s mood — Compare Marko now with Mariia on most days.
+- Ostap’s photos — Anchor the first photo in time and keep the warning about calling someone old.
+- Denys at chess — Say what the repeated expression tells us about Denys.
+- Exercise 4 — Tell the learner how to use the clue and when to speak.
+- Handwriting practice — Make the sequence clear and keep the endings as a way to check the work.
+- A photo of your own — Give the learner a place to write even without a photo.
+- Hanna’s cat — Let the two captions convey Hanna’s opinions.
+- Mood and character — Use the kite and the missed bus to explain how long a mood lasts and what character means.
+- Sunday tea — Include Denys among the three relatives without implying that only three people will be at tea.
+- Exercise 8 — Ask for one choice based on each description.
+- Exercise 8, first description — Point to the opening word as the clue.
+- Exercise 8, second description — Keep the umbrella story consistent and use the same clue for both other choices.
+- Exercise 8, third description — Explain why the pronoun rules out Mariia without dismissing Nina’s guess.
+- Exercise 9 — Separate the two roles and let a solo learner check each reply.
