@@ -1,0 +1,49 @@
+import { expect, test } from 'vitest';
+import { typingReply } from '@site/src/components/TypeWords';
+import { lesson } from '@site/src/data/a1/lessons/lesson-17/lesson';
+import { parseProse } from '@site/src/trail-post/lesson/lesson';
+
+const exercises = lesson.parts.flatMap(p => p.blocks.flatMap(b => 'exercise' in b ? [b.exercise] : []));
+const bare = (text: string) => text.replaceAll('\u0301', '').toLowerCase();
+
+test('the order exercise does not reverse the request and its answer or play the wrong turn', () => {
+  const order = exercises.find(e => e.kind === 'order')!;
+  const talk = lesson.parts.find(p => p.id === 'main-text')!.blocks.find(b => 'table' in b)!;
+  const turns = talk.table.slice(0, 4).map(([, line]) => {
+    const [token] = parseProse(line, lesson.sounds);
+    if (token.type !== 'sound') throw new Error('The turn needs a full recording');
+    return token.sound;
+  });
+  expect(order.correct_order.map(i => ({ text: order.items[i], url: order.sounds?.[order.items[i]] }))).toEqual(turns);
+});
+
+test('dictation never asks for an unavailable key or rejects the number on its recording', () => {
+  const dictation = exercises.find(e => e.kind === 'type')!;
+  const keys = new Set(dictation.rows.flat());
+  const words = dictation.items.map(item => bare(item.sound!.text));
+  expect(new Set(words).size).toBe(11);
+  dictation.items.forEach(({ answers }, i) => {
+    for (const letter of words[i]) expect(keys.has(letter), letter).toBe(true);
+    expect(typingReply(words[i], answers)).toBe('');
+    expect(typingReply(words[(i + 1) % words.length], answers)).not.toBe('');
+  });
+});
+
+test('an incorrect slip accepts the replacement digit, never the misprint or a false confirmation', () => {
+  const digits = ['нуль', 'один', 'два', 'три', 'чотири', "п'ять", 'шість', 'сім', 'вісім', "дев'ять"];
+  const dictation = exercises.find(e => e.kind === 'type')!;
+  const target = dictation.items.slice(0, 4).map(item => digits.indexOf(bare(item.sound!.text))).join('');
+  const slips = exercises.filter(e => e.kind === 'quiz')[1];
+  expect(target).toBe('7021');
+  const differences = slips.questions!.map(({ question, options, sounds }) => {
+    const number = question.match(/\d{4}/)![0];
+    const changed = [...number].flatMap((d, i) => d === target[i] ? [] : [i]);
+    expect(changed.length).toBeLessThanOrEqual(1);
+    const expected = changed.length ? digits[Number(target[changed[0]])] : 'так';
+    expect(options.filter(o => o.correct).map(o => bare(o.text))).toEqual([expected]);
+    expect(bare(sounds![0].text)).toBe(expected);
+    return changed[0];
+  });
+  expect(differences.filter(i => i === undefined)).toHaveLength(2);
+  expect(new Set(differences).size).toBe(3);
+});
