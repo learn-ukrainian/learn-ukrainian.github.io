@@ -278,6 +278,7 @@ RECORD_OPTIONAL_KEYS = frozenset(
         "recorded_at",
         "step_timestamps",
         "owner_question",
+        "task",
     }
 )
 RECORD_ALLOWED_KEYS = RECORD_REQUIRED_KEYS | RECORD_OPTIONAL_KEYS
@@ -292,7 +293,10 @@ OWNER_READ_ALLOWED_KEYS = OWNER_READ_REQUIRED_KEYS | OWNER_READ_OPTIONAL_KEYS
 LIVE_CHECK_REQUIRED_KEYS = frozenset({"page", "url", "checked_at", "fingerprint"})
 LIVE_CHECK_OPTIONAL_KEYS = frozenset({"checked_by", "note"})
 LIVE_CHECK_ALLOWED_KEYS = LIVE_CHECK_REQUIRED_KEYS | LIVE_CHECK_OPTIONAL_KEYS
-MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof", "before_count", "correct_before", "excerpt_counts", "added", "added_before"})
+MUST_ALLOWED_KEYS = frozenset({"place", "issue", "quote", "status", "proof", "before_count", "correct_before", "excerpt_counts", "added", "added_before"})
+QUOTATION_RE = re.compile(r'"([^"]+)"|“([^”]+)”|«([^»]+)»')
+# What a reader puts between two places of the page: marks, and a label such as "feedback:" after a bracket.
+JOINING_RE = re.compile(r'(?:[\s/|—…()\[\]"“”«»]|\.{3}|(?<=\()\w+:)*')
 MIN_PROOF_LEN = 12
 VACUOUS_PROOFS = frozenset(
     {
@@ -3162,6 +3166,8 @@ def _read_answers(response: str) -> list[dict[str, Any]]:
         if not isinstance(answer, dict) or not isinstance(answer.get("must"), list):
             raise ValueError("each answer must be a JSON object with a must list")
         for point in answer["must"]:
+            if isinstance(point, str) and point.strip():
+                continue  # the whole MUST in one sentence, see _named_pieces
             if not isinstance(point, dict) or not all(
                 isinstance(point.get(k), str) and point[k].strip() for k in ("place", "issue", "quote")
             ):
@@ -3203,6 +3209,25 @@ def _quote_count(quote: str, source: str) -> int:
 
 def _excerpts(quote: str) -> list[str]:
     return [piece.strip() for piece in re.split(r" / |\.{3}|…", quote)]
+
+
+def _named_pieces(point: dict[str, Any] | str, pieces: object) -> list[str]:
+    """The exact pieces of the page that a record names for a MUST, or none if they are not the reader's own words.
+
+    In a MUST given as one sentence each piece is one whole quotation; "Quote:" marks those that count. Otherwise the
+    pieces make up the whole quotation in its order, cut only where the reader joined two places of the page.
+    """
+    if not isinstance(pieces, list) or not all(isinstance(piece, str) and _quote_text(piece) for piece in pieces):
+        return []
+    if isinstance(point, str):
+        quotations = {"".join(groups) for groups in QUOTATION_RE.findall(point.rpartition("Quote:")[2])}
+        return [_quote_text(piece) for piece in pieces] if quotations.issuperset(pieces) else []
+    rest = point["quote"]
+    for number, piece in enumerate(pieces):
+        gap, found, rest = rest.partition(piece)
+        if not found or not JOINING_RE.fullmatch(gap) or (number and not gap.strip()):
+            return []
+    return [_quote_text(piece) for piece in pieces] if JOINING_RE.fullmatch(rest) else []
 
 
 def _valid_counts(pair: object) -> TypeGuard[list[int]]:
@@ -3281,21 +3306,34 @@ def _check_answers(
                 seen = _quote_text(_render_readable_page_txt(html_path, visible_only=True))
     current = None if text is None else f"{text}\n{rendered or ''}"
     for i, ((read_fp, point), item) in enumerate(zip(points, dispositions, strict=True), 1):
-        if not isinstance(item, dict) or any(item.get(k) != point[k] for k in ("place", "issue")):
+        said = {"issue": point} if isinstance(point, str) else {k: point[k] for k in ("place", "issue")}
+        if not isinstance(item, dict) or any(item.get(k) != words for k, words in said.items()):
             faults.append(f"{page}: MUST #{i} does not match the reader's finding")
             continue
-        quote = _quote_text(point["quote"])
+        quote = "" if isinstance(point, str) else _quote_text(point["quote"])
+        named = _named_pieces(point, item.get("quote"))
+        if not named and (isinstance(point, str) or "quote" in item):
+            faults.append(
+                f"{page}: MUST #{i} needs in 'quote' a list of the reader's own words: whole quotations from the sentence, "
+                "or all pieces of a joined quotation, cut only at its joining marks"
+            )
+            continue
         if item.get("status") == "declined":
             # A later repair may have changed the text that an earlier version was asked about.
             source = current if read_fp == fp else None
             if read_fp != fp and originals is not None and str(read_fp) in originals:
                 source = "\n".join(originals[str(read_fp)])
-            if source is not None and not (
+            if source is not None and named:
+                if quote and _quote_count(quote, source):
+                    faults.append(f"{page}: MUST #{i} names pieces, but the whole quotation stands on the page")
+                elif not all(piece in source for piece in named):
+                    faults.append(f"{page}: declined MUST #{i} names a piece that is not on this page")
+            elif source is not None and not (
                 quote and (_quote_count(quote, source) or all(piece and piece in source for piece in _excerpts(quote)))
             ):
                 faults.append(f"{page}: declined MUST #{i} quotes text that is not on this page")
         elif item.get("status") == "repaired":
-            if not quote or read_fp == fp:
+            if not (quote or named) or read_fp == fp:
                 faults.append(f"{page}: MUST #{i} has no change to the quoted text")
                 continue
             # Keep only counts from the verified snapshot so CI can repeat the comparison without a
@@ -3305,12 +3343,14 @@ def _check_answers(
             if originals is not None:
                 original = originals.get(str(read_fp), ("", ""))
                 item.pop("excerpt_counts", None)
-                before = [_quote_count(quote, part) for part in original]
+                before = [_quote_count(quote, part) if quote else 0 for part in original]
+                if any(before) and named:
+                    raise ValueError(f"{page}: MUST #{i} names pieces, but the whole quotation stood on the page")
                 if any(before):
                     item["before_count"] = before
                     item["correct_before"] = original[1].count(marked)
                 else:
-                    pieces = _excerpts(quote)
+                    pieces = named or _excerpts(quote)
                     if not all(piece and any(piece in part for part in original) for piece in pieces):
                         raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
                     item["excerpt_counts"] = [[part.count(piece) for part in original] for piece in pieces]
@@ -3326,11 +3366,11 @@ def _check_answers(
                 elif seen is not None and added not in seen:  # without a built page nobody can say what a learner sees
                     faults.append(f"{page}: MUST #{i} names added words that no learner sees on this page")
                 continue
-            if "excerpt_counts" in item:
-                pieces = _excerpts(quote)
-                counts = item["excerpt_counts"]
+            if named or "excerpt_counts" in item:
+                pieces = named or _excerpts(quote)
+                counts = item.get("excerpt_counts")
                 if not (
-                    len(pieces) > 1 and all(pieces) and isinstance(counts, list)
+                    (named or len(pieces) > 1) and all(pieces) and isinstance(counts, list)
                     and len(counts) == len(pieces) and all(_valid_counts(pair) for pair in counts)
                 ):
                     faults.append(f"{page}: MUST #{i} needs original counts for every excerpt")
@@ -3947,6 +3987,14 @@ def validate_record_data(
     elif sha256_bytes(response.encode("utf-8")) != data.get("response_sha256"):
         faults.append(f"{page}: response_sha256 does not match Neon's answer")
 
+    if "task" in data:
+        names = data["task"]
+        answers = sum(bool(line.strip()) for line in response.split("\n")) if isinstance(response, str) else 0
+        if not isinstance(names, list) or not 1 <= len(names) <= answers or not all(
+            isinstance(name, str) and name.strip() for name in names
+        ):
+            faults.append(f"{page}: 'task' must list the runs that gave the answers, from one name to one per answer")
+
     if "response_sha256" in data:
         resp_sha = data["response_sha256"]
         if not isinstance(resp_sha, str) or not SHA256_RE.fullmatch(resp_sha):
@@ -4309,6 +4357,7 @@ def record_reading(
     owner_question: bool = False,
     recorded_at: str | None = None,
     step_timestamps: dict[str, str] | None = None,
+    task: list[str] | None = None,
     root: Path = ROOT,
     dist: Path | None = None,
     allow_preview: bool = False,
@@ -4379,6 +4428,8 @@ def record_reading(
         record["recorded_at"] = recorded_at.strip()
     if step_timestamps:
         record["step_timestamps"] = dict(step_timestamps)
+    if task:
+        record["task"] = list(task)
     faults = validate_record_data(page, record)
     originals = {}
     for path in before_text or []:
@@ -5448,6 +5499,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rec.add_argument("--response-file", type=Path, required=True, help="UTF-8 public answer from Neon to keep with the record. Never include private instructions.")
     for step in ("ukrainian_check", "final_read"):
         p_rec.add_argument("--" + step.replace("_", "-") + "-url", help=f"Full GitHub verdict comment URL for {step} when required by the workflow.")
+    p_rec.add_argument("--task", action="append", help="Name of the run that gave the answers, in their order: one for each answer, or each run once (default: none).")
     p_rec.add_argument("--must-count", type=int, default=None, help="Optional cross-check of the count derived from the reader answers.")
     p_rec.add_argument("--before-fingerprint", default=None, help="Page fingerprint before repairs (required when any MUST is repaired).")
     p_rec.add_argument("--before-text", action="append", type=Path, help="Original read-*.json from prepare, once per repaired version.")
@@ -5469,7 +5521,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Hold publication until the owner answers the question and the mark is cleared.",
     )
-    p_rec.add_argument("--must-file", type=Path, default=None, help="JSON file holding the list of MUST objects")
+    p_rec.add_argument("--must-file", type=Path, default=None, help="JSON file holding the list of MUST objects. If the reader gave a MUST as one sentence, 'issue' repeats it and 'quote' lists the quotations from it that stood on the page. If a quotation joins several places of the page, 'quote' lists all of them.")
     p_rec.add_argument(
         "--must",
         action="append",
@@ -5734,6 +5786,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 must=must_items,
                 recorded_at=args.recorded_at,
                 step_timestamps=step_ts,
+                task=args.task,
                 root=root,
                 dist=args.dist,
                 allow_preview=args.allow_preview,

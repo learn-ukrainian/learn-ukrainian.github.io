@@ -1,9 +1,194 @@
-"""A2 teacher readings must bind to the plan the reader saw."""
+"""Teacher readings must bind to what the reader saw, and settled points must read as settled."""
 
 import json
 from pathlib import Path
 
+import pytest
+
 from scripts.review import teacher_read as tr
+
+# The shapes of real answers for lessons 10 to 16: a MUST as one sentence with its quotations at the end, and quotations
+# that join several places of the page.
+OLD_PAGE = (
+    "From the other chair: For the pen, Nina says there. Ask a friend to choose a pen or a pencil. "
+    "Is this a pen? Top line — next line. Another Top line. Goodbye [correct]"
+)
+SENTENCE = (
+    'Section 5. A wrong guess: "Is this a pen?" needs a later form. '
+    'Quote: "Ask a friend to choose a pen or a pencil." / "Is this a pen?" / "Is this a tax?"'
+)
+CHOICE = "Ask a friend to choose a pen or a pencil."
+CHAIR = ["From the other chair", "For the pen, Nina says there."]
+REPAIRED = {"place": "Section 5", "status": "repaired", "proof": "Changed the instruction in entry.json:5."}
+
+
+def _record_and_recheck(
+    root: Path, point: object, dispositions: list[dict[str, object]], new_page: str
+) -> tuple[dict[str, object], list[str]]:
+    """Record a reading of OLD_PAGE and a rereading, then check the record again as CI does, without the old page."""
+    from tests.review.test_teacher_read import _answer, _write_bio
+
+    page = "bio/test-person"
+    _write_bio(root, text=OLD_PAGE)
+    before = tr.extract_page_content(page, root=root)
+    snapshot = tr._save_read_text(root, before, OLD_PAGE)
+    first = _answer(root, page, [point])  # type: ignore[list-item]
+    _write_bio(root, text=new_page)
+    try:
+        path, faults = tr.record_reading(
+            page, model="gemini-4-neon", tutor_sha256="a" * 64, date_str="2026-12-25", could_count=0, must=dispositions,
+            before_fingerprint=before.fingerprint, before_text=[snapshot], response=first + "\n" + _answer(root, page),
+            step_timestamps={"teacher_reread": "2026-12-25T10:00:00Z"}, recorded_at="2026-12-25T09:00:00Z", root=root,
+        )
+    except ValueError as exc:
+        return {}, [str(exc)]
+    record = json.loads(path.read_text(encoding="utf-8"))
+    assert record["response"].startswith(first)
+    return record, faults + tr._check_answers(page, record, root, tr.extract_page_content(page, root=root))
+
+
+@pytest.mark.parametrize("item", [
+    {**REPAIRED, "quote": [CHOICE]},
+    {**REPAIRED, "quote": ["Is this a pen?"], "status": "declined", "proof": "plan.md:12 asks for this question."},
+], ids=["repaired", "declined"])
+def test_must_in_one_sentence_is_recorded_unchanged(tmp_path: Path, item: dict[str, object]) -> None:
+    """Defect class: an answer that gives a MUST as a sentence is refused, so somebody rewrites the reader's words."""
+    record, faults = _record_and_recheck(
+        tmp_path, SENTENCE, [{**item, "issue": SENTENCE}], OLD_PAGE.replace(CHOICE, "Ask for a pencil.")
+    )
+    assert faults == []
+    assert record["must_count"] == 1
+
+
+@pytest.mark.parametrize(("item", "fault"), [
+    pytest.param(None, "must_count differs", id="no-disposition"),
+    pytest.param({"status": "open"}, "is open", id="open"),
+    pytest.param({"quote": []}, "needs in 'quote'", id="empty-list"),
+    pytest.param({"quote": CHOICE}, "needs in 'quote'", id="no-list"),
+    pytest.param({"quote": [CHOICE, "For the pen"]}, "needs in 'quote'", id="only-on-the-page"),
+    pytest.param({"quote": ["a friend"]}, "needs in 'quote'", id="part-of-a-quotation"),
+    pytest.param({"quote": ["Section 5"]}, "needs in 'quote'", id="not-quoted"),
+    pytest.param({"quote": [CHOICE, "Is this a tax?"]}, "with the original quote", id="never-on-the-page"),
+    pytest.param({"quote": ["Is this a pen?"]}, "no change to the quoted text", id="unchanged"),
+    pytest.param({"issue": "Section 5 is wrong."}, "does not match the reader's finding", id="other-words"),
+    pytest.param({"quote": ["Is this a tax?"], "status": "declined"}, "a piece that is not on this page", id="declined"),
+])
+def test_must_in_one_sentence_needs_its_own_proof(tmp_path: Path, item: dict[str, object] | None, fault: str) -> None:
+    """Defect class: a MUST given as a sentence passes without a disposition or with a quotation that proves nothing."""
+    dispositions = [] if item is None else [{**REPAIRED, "issue": SENTENCE, "quote": [CHOICE], **item}]
+    _, faults = _record_and_recheck(tmp_path, SENTENCE, dispositions, OLD_PAGE.replace(CHOICE, "Ask for a pencil."))
+    assert any(fault in found for found in faults), faults
+
+
+def test_must_in_one_sentence_cannot_go_without_pieces(tmp_path: Path) -> None:
+    """Defect class: nobody can tell which quotation of a sentence is proved."""
+    _, faults = _record_and_recheck(tmp_path, SENTENCE, [{**REPAIRED, "issue": SENTENCE}], OLD_PAGE.replace(CHOICE, ""))
+    assert any("needs in 'quote'" in fault for fault in faults), faults
+
+
+def test_quotations_marked_as_the_quote_come_before_the_others(tmp_path: Path) -> None:
+    """Defect class: a word that the reader quotes in passing replaces the text that the reader named as the quote."""
+    sentence = f'The word "Goodbye" is new. Quote: "{CHOICE}"'
+    _, faults = _record_and_recheck(
+        tmp_path, sentence, [{**REPAIRED, "issue": sentence, "quote": ["Goodbye"]}], OLD_PAGE.replace("Goodbye", "Bye")
+    )
+    assert any("needs in 'quote'" in fault for fault in faults), faults
+
+
+@pytest.mark.parametrize("point", ["", "  ", 5, [SENTENCE], None])
+def test_must_without_words_is_refused(point: object) -> None:
+    """Defect class: an unreadable MUST is skipped instead of refused."""
+    with pytest.raises(ValueError, match="each reader point"):
+        tr._read_answers(json.dumps({"must": [point]}))
+
+
+@pytest.mark.parametrize("status", ["repaired", "declined"])
+@pytest.mark.parametrize(("quote", "pieces"), [
+    (" — ".join(CHAIR), CHAIR),
+    ("Is this a pen? — Goodbye [correct] / Top line (feedback: Nina says there.)",
+     ["Is this a pen?", "Goodbye [correct]", "Top line", "Nina says there."]),
+    ("Is this a pen? | From the other chair | Goodbye |", ["Is this a pen?", "From the other chair", "Goodbye"]),
+], ids=["dash", "options-and-feedback", "table"])
+def test_places_that_the_reader_joined_are_proved_piece_by_piece(
+    tmp_path: Path, quote: str, pieces: list[str], status: str
+) -> None:
+    """Defect class: a quotation that joins several places of the page cannot be recorded."""
+    item = {**REPAIRED, "issue": "one chair", "status": status, "quote": pieces}
+    new_page = OLD_PAGE.replace("From the other chair", "Beside the table").replace("Goodbye", "Bye")
+    _, faults = _record_and_recheck(tmp_path, {"place": "Section 5", "issue": "one chair", "quote": quote}, [item], new_page)
+    assert faults == []
+
+
+@pytest.mark.parametrize(("quote", "pieces", "fault"), [
+    pytest.param(" — ".join(CHAIR), None, "with the original quote", id="no-pieces"),
+    pytest.param(" — ".join(CHAIR), [], "needs in 'quote'", id="empty-list"),
+    pytest.param(" — ".join(CHAIR), CHAIR[:1], "needs in 'quote'", id="last-piece-left-out"),
+    pytest.param(" — ".join(CHAIR), CHAIR[1:], "needs in 'quote'", id="first-piece-left-out"),
+    pytest.param(" — ".join(CHAIR), CHAIR[::-1], "needs in 'quote'", id="other-order"),
+    pytest.param(" — ".join(CHAIR), ["From the", "other chair", CHAIR[1]], "needs in 'quote'", id="cut-between-words"),
+    pytest.param("Nina says there, Top line", ["Nina says there", "Top line"], "needs in 'quote'", id="cut-at-a-comma"),
+    pytest.param("Is this a pen? — Top line [correct]", ["Is this a pen?", "Top line"], "needs in 'quote'", id="mark-left-out"),
+    pytest.param(f"{CHAIR[0]} — For the tax", [CHAIR[0], "For the tax"], "with the original quote", id="one-never-there"),
+    pytest.param("Top line — next line.", ["Top line", "next line."], "the whole quotation stood", id="whole-stood"),
+    pytest.param("Is this a pen? — next line.", ["Is this a pen?", "next line."], "no change to the quoted text", id="unchanged"),
+])
+def test_named_pieces_do_not_loosen_the_proof(tmp_path: Path, quote: str, pieces: list[str] | None, fault: str) -> None:
+    """Defect class: a record cuts a quotation so that a text which never stood on the page or did not change passes."""
+    item = {**REPAIRED, "issue": "wrong"} | ({} if pieces is None else {"quote": pieces})
+    new_page = OLD_PAGE.replace("Another Top line. ", "").replace("From the other chair", "Beside the table")
+    _, faults = _record_and_recheck(tmp_path, {"place": "Section 5", "issue": "wrong", "quote": quote}, [item], new_page)
+    assert any(fault in found for found in faults), faults
+
+
+@pytest.mark.parametrize(("quote", "pieces", "fault"), [
+    (f"{CHAIR[0]} — For the tax", [CHAIR[0], "For the tax"], "a piece that is not on this page"),
+    ("Top line — next line.", ["Top line", "next line."], "the whole quotation stands"),
+], ids=["one-never-there", "whole-stands"])
+def test_declined_point_needs_every_piece_on_the_page(tmp_path: Path, quote: str, pieces: list[str], fault: str) -> None:
+    """Defect class: a point is declined with a quotation of which one piece never stood on the page."""
+    item = {**REPAIRED, "issue": "wrong", "status": "declined", "quote": pieces}
+    _, faults = _record_and_recheck(tmp_path, {"place": "Section 5", "issue": "wrong", "quote": quote}, [item], OLD_PAGE)
+    assert any(fault in found for found in faults), faults
+
+
+def test_ci_needs_the_old_counts_of_named_pieces(tmp_path: Path) -> None:
+    """Defect class: a record that lost its counts passes in CI, where nobody has the old page."""
+    record, faults = _record_and_recheck(
+        tmp_path, SENTENCE, [{**REPAIRED, "issue": SENTENCE, "quote": [CHOICE]}], OLD_PAGE.replace(CHOICE, "Ask.")
+    )
+    assert faults == []
+    del record["must"][0]["excerpt_counts"]
+    content = tr.extract_page_content("bio/test-person", root=tmp_path)
+    found = tr._check_answers("bio/test-person", record, tmp_path, content)
+    assert any("original counts for every excerpt" in fault for fault in found), found
+
+
+@pytest.mark.parametrize(("task", "accepted"), [
+    (["read-1"], True), (["read-1", "read-2"], True), ([], False), (["read-1", "read-2", "read-3"], False),
+    ("read-1", False), ([""], False), ([5], False),
+])
+def test_record_names_the_runs_of_its_answers(task: object, accepted: bool) -> None:
+    """Defect class: the record of a reading cannot name its runs, or names more runs than it has answers."""
+    faults = tr.validate_record_data("a1/lesson-17", {"response": '{"must": []}\n{"must": []}\n', "task": task})
+    assert not any("unknown field" in fault for fault in faults), faults
+    assert any("'task' must list" in fault for fault in faults) is not accepted, faults
+
+
+def test_record_command_keeps_the_names_of_the_runs(tmp_path: Path) -> None:
+    """Defect class: the command drops the run names, so somebody writes them into the record by hand."""
+    from tests.review.test_teacher_read import _answer, _write_bio
+
+    page = "bio/test-person"
+    _write_bio(tmp_path)
+    tutor = tmp_path / "tutor.md"
+    tutor.write_text("Tutor")
+    answer = tmp_path / "answer.jsonl"
+    answer.write_text(_answer(tmp_path, page) + "\n" + _answer(tmp_path, page))
+    tr.main([
+        "record", page, "--model", "gemini-4-neon", "--read-fingerprint", tr.extract_page_content(page, root=tmp_path).fingerprint,
+        "--tutor", str(tutor), "--response-file", str(answer), "--task", "read-1", "--task", "read-2",
+    ], root=tmp_path)
+    assert json.loads(tr.record_path(page, tmp_path).read_text(encoding="utf-8"))["task"] == ["read-1", "read-2"]
 
 
 def test_a2_check_accepts_explicit_plan_until_yaml_changes(tmp_path: Path) -> None:
