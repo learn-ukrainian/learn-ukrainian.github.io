@@ -113,3 +113,11 @@ test('Andrii’s lines stay in print: no woman’s voice speaks for him', () => 
   const rows = lesson.parts.find(({ id }) => id === 'caption')!.blocks.flatMap((block) => ('table' in block ? block.table : []));
   for (const text of his) expect(rows.map((row) => row[1])).toContain(`**${text}**`);
 });
+
+test('the credits name what the page plays: no unused recording and no joined line under a single source', () => {
+  const page = JSON.stringify([lesson.cover, lesson.parts]);
+  const played = Object.entries(lesson.sounds).filter(([key, { url }]) => page.includes(`{${key}}`) || page.includes(url)).map(([, { url }]) => url);
+  expect(Object.keys(recordings).filter((key) => !played.includes(lesson.sounds[key]!.url))).toEqual([]);
+  for (const key of ['olena-reply', 'nina-caption'] as const)
+    expect(lesson.credits.text.join(' ')).not.toContain(recordings[key].uk.replace(/\.$/, ''));
+});

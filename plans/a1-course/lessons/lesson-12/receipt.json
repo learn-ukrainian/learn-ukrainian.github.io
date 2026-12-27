@@ -1,6 +1,6 @@
 {
  "ukrainian": {
-  "sha256": "cb4c9594abf1f40002a7b82579243a318edf75b87a2eb05534d8c8dfd71f5484",
+  "sha256": "6c314fc0af9cdc8f31aaf58ab36728141197a6bb27be48035b51f2bf0032c189",
   "words": {
    "америка": { "lemmas": [ "Америка" ], "stress": [ "аме́рика" ], "name": "always" },
    "америки": { "lemmas": [ "Америка" ], "stress": [ "аме́рики" ], "name": "always" },

@@ -43,7 +43,7 @@ Four teacher parts, one dictionary check and one English edit read the page with
 | In exercise 4 the first question gave away the second answer. | Repaired. The first question shows the gap in Ukrainian and no translation. |
 | The directions of exercise 5 did not match Andrii’s model. | Repaired. They name both lines to write, and Andrii’s caption is there to copy. |
 | “Написи на карті” in the text of the drawing. | Declined. The reading tool puts these two words before the lettering of every drawing (`scripts/review/teacher_read.py`). They are not on the page. The English description of the drawing names both greetings. |
-| The four forms of “my” and **мої друзі** come too early. | Declined. Lesson 8 teaches **мій кіт, моя мама, моє місто, мої друзі** as four ready pairs, and **друзі** is a word of lesson 4 in the word table. The sentence no longer speaks of a pattern. No ending is explained. |
+| The four forms of “my” and **мої друзі** come too early. | Repaired in the wording. The sentence no longer speaks of a pattern, and no ending is explained. The four pairs stay: lesson 8 teaches **мій кіт, моя мама, моє місто, мої друзі** as four ready pairs, and **друзі** is a word of lesson 4 in the word table. |
 | The right answer always stands first in exercise 3. | Declined. The page mixes the answers for each visitor. |
 | **Як називається місто?** would be closer to the photo with **це**. | Declined. The plan gives the question in this form, lesson 11 teaches it, and the dictionary check found it natural. |
 | Box text “Drag letters here” in exercise 6. | Declined. It belongs to the shared exercise. |
@@ -59,13 +59,13 @@ It read the fingerprint `sha256-v2-b64:RuXTGzKGVWVL3RDLkW_S5yrrvF2GG5AFa06r1Dtr1
 
 ## Final reading
 
-It approved the finished page with the fingerprint `sha256-v2-b64:t6wkgnkJMLOV1XBMs28TEQpoYElWCVVZiiTFi5AmOac` and named no point that stops it. Three small remarks stay as they are:
+It approved the finished page with the fingerprint `sha256-v2-b64:t6wkgnkJMLOV1XBMs28TEQpoYElWCVVZiiTFi5AmOac` and named no point that stops it. It made three small remarks:
 
 | Remark | Decision |
 | --- | --- |
 | Andrii’s first line is **Я українець.**, while the directions of exercise 5 give **Я з …**. | Kept. The learner has the frame in the directions, and the comparison with Andrii belongs to the language line. |
 | On a phone the numbered cards leave the screen while the learner fills in the last lines of exercise 5. | Kept. Each line has its own sound button beside it. |
-| The credits name a recording of **я** that the reader did not find in the lesson. | Declined. The recording comes from lesson 1 and stands in the list of recordings that this page uses. |
+| The credits name a recording of **я** that the reader did not find in the lesson. | Repaired after the review of record. The page does not play it, so it is gone from the list. Nina’s joined caption no longer stands under one source either. A test compares the credits with what the page plays. |
 
 ## Doubts about the plan
 

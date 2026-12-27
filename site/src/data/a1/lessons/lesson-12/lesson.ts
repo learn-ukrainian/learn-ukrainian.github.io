@@ -78,7 +78,7 @@ const own = {
 };
 const again = {
   olena: first.olena, andrii: first.andrii, ukraina: first.ukraina, kyiv: first.kyiv, shkola: first.shkola,
-  ya: first.ya, tak: first.tak, vona: first.vona,
+  tak: first.tak, vona: first.vona,
 };
 export const recordings = { ...again, ...own };
 type Key = keyof typeof recordings;
@@ -198,8 +198,8 @@ const talk = (['olena-reply', 'yaka-mova', 'vyvchaiu', 'nina-reply'] as const).m
 export const exercises = { answers, groups, capitals, question, captions, letters, labels, talk };
 
 const listed = new Intl.ListFormat('en-GB');
-// Olena’s reply joins two lines that stand in the list by themselves.
-const all = Object.values(recordings).filter((r) => r !== recordings['olena-reply']);
+// Two lines are joined from recordings that stand in the list by themselves.
+const all = Object.values(recordings).filter((r) => r !== recordings['olena-reply'] && r !== recordings['nina-caption']);
 const reads = (voice: string) => listed.format(all.filter((r) => r.voice === voice).map((r) => `[${r.uk}](${encodeURI(r.source)})`));
 const pages = [
   ['ph-essential/', 'essential words'], ['ph-places/', 'places'], ['ph-education/', 'education'], ['ph-language/', 'language'],
