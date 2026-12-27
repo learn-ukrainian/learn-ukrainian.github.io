@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from scripts.review import teacher_read as teacher
 from scripts.review.teacher_read import A1_LESSONS_DIR_REL, ROOT, public_pages, story_source_path
 
 INDEX = Path("site/page-versions")
@@ -22,7 +23,7 @@ def pages(root: Path) -> list[str]:
     return [p for p in public_pages(root) if p != "a1/index"]
 
 
-def inputs(root: Path, page: str) -> list[Path]:
+def directories(root: Path, page: str) -> list[Path]:
     """The page's own files, including both picture sizes and the actual recordings."""
     if not PAGE.fullmatch(page):
         raise ValueError(f"invalid page name {page!r}")
@@ -31,8 +32,13 @@ def inputs(root: Path, page: str) -> list[Path]:
         directories = [root / A1_LESSONS_DIR_REL / slug, root / "site/public/audio" / page]
     else:
         directories = [story_source_path(page, root).parent]
+    return [p.relative_to(root) for p in directories]
+
+
+def inputs(root: Path, page: str) -> list[Path]:
     files = []
-    for directory in directories:
+    for rel in directories(root, page):
+        directory = root / rel
         if directory.is_symlink() or not directory.resolve().is_relative_to(root.resolve()):
             raise ValueError("linked page directory")
         for path in directory.rglob("*"):
@@ -40,6 +46,19 @@ def inputs(root: Path, page: str) -> list[Path]:
                 raise ValueError(f"linked page input {path.name}")
             if path.is_file():
                 files.append(path.relative_to(root))
+    if files and (root / ".git").exists():
+        ignored = subprocess.run(
+            ["git", "check-ignore", "-z", "--stdin"],
+            check=False,
+            cwd=root,
+            input=b"".join(bytes(path) + b"\0" for path in files),
+            capture_output=True,
+            timeout=30,
+        )
+        if ignored.returncode not in (0, 1):
+            raise ValueError("cannot determine ignored inputs")
+        excluded = set(ignored.stdout.split(b"\0"))
+        files = [path for path in files if bytes(path) not in excluded]
     return sorted(files)
 
 
@@ -51,6 +70,8 @@ def fingerprint(root: Path, page: str) -> str:
             hashes[path.as_posix()] = hashlib.file_digest(stream, "sha256").hexdigest()
     if not hashes:
         raise ValueError("no page inputs")
+    if teacher.BAD_RECORDING_HASHES.keys() & set(hashes.values()):
+        raise ValueError("withdrawn recording")
     return hashlib.sha256(json.dumps([page, hashes], separators=(",", ":")).encode()).hexdigest()
 
 
@@ -61,38 +82,495 @@ def unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return obj
 
 
-def selected(raw: bytes, page: str) -> dict[str, str]:
+def read_index(raw: bytes, page: str) -> dict[str, Any]:
     record = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields)
     if not isinstance(record, dict) or set(record) != {"schema", "page", "selected", "kept"}:
         raise ValueError("invalid version record fields")
     if record["schema"] != "page-versions.v1" or record["page"] != page:
         raise ValueError("wrong schema or page")
-    if record["kept"] != []:
-        raise ValueError("unverified kept edition")
-    row = record["selected"]
+    if not isinstance(record["kept"], list):
+        raise ValueError("invalid kept editions")
+    seen = set()
+    for i, row in enumerate([record["selected"], *record["kept"]]):
+        _edition(row, kept=bool(i))
+        if row["sha256"] in seen:
+            raise ValueError("duplicate or still waiting edition")
+        seen.add(row["sha256"])
+    return record
+
+
+def _edition(row: dict[str, Any], *, kept: bool) -> None:
+    fields = {"version", "date", "change", "sha256"}
+    if kept and isinstance(row, dict) and row.get("state") == "former" and "bundle_sha256" in row:
+        if not isinstance(row["bundle_sha256"], str) or not re.fullmatch("[a-f0-9]{64}", row["bundle_sha256"]):
+            raise ValueError("invalid archived bundle")
+        fields.add("bundle_sha256")
+    if isinstance(row, dict) and "proof" in row:
+        proof = row["proof"]
+        if (
+            str(row.get("version")).startswith(("0.9", "draft of "))
+            or not isinstance(proof, dict)
+            or set(proof) != {"head", "sha256", "inputs_sha256"}
+            or any(
+                not isinstance(value, str)
+                or not re.fullmatch(r"[a-f0-9]{40}" if name == "head" else r"[a-f0-9]{64}", value)
+                for name, value in proof.items()
+            )
+        ):
+            raise ValueError("invalid publication proof")
+        row = {k: v for k, v in row.items() if k != "proof"}
     if (
         not isinstance(row, dict)
-        or set(row) != {"version", "date", "change", "sha256"}
+        or set(row) != (fields | {"state"} if kept else fields)
         or not all(isinstance(value, str) for value in row.values())
+        or (kept and row["state"] not in ("waiting", "former"))
     ):
-        raise ValueError("invalid selected edition fields")
-    if row["version"] != "0.9":
-        raise ValueError("a release needs all publication proofs")
+        raise ValueError("invalid edition fields or state")
+    if not re.fullmatch(r"0\.9|(?:draft of )?[1-9][0-9]*\.(?:0|[1-9][0-9]*)", row["version"]) or (
+        row["version"].startswith("draft of ") and kept
+    ):
+        raise ValueError("invalid version")
     date = dt.date.fromisoformat(row["date"])
     if date.isoformat() != row["date"] or date > dt.datetime.now(dt.UTC).date():
         raise ValueError("expected an ISO date no later than today")
+    note = row["change"].replace("\u00a0", " ").replace("\u202f", " ")
     if (
-        not row["change"].isprintable()
-        or not re.fullmatch(r"[^.!?<>\r\n]{1,199}[.!?]", row["change"])
-        or row["change"] != row["change"].strip()
+        not note.isprintable()
+        or not re.fullmatch(r"[^!?<>]{1,199}[.!?]", note)
+        or note != note.strip()
+        or not any(c.isalnum() for c in note)
+        or re.search(r"(?<!\b[A-Z])(?<!\bDr)(?<!\bMr)(?<!\bMs)(?<!\bMrs)(?<!\bProf)\. +[A-ZА-ЯІЇЄҐ]", note)
     ):
         raise ValueError("describe the change in one plain sentence")
     if not re.fullmatch(r"[a-f0-9]{64}", row["sha256"]):
         raise ValueError("invalid sha256")
-    return row
 
 
-def check(root: Path, base_ref: str | None = None) -> tuple[list[str], int]:
+def next_version(previous: list[str], kind: str) -> str:
+    if kind not in ("rewrite", "correction"):
+        raise ValueError("choose correction or rewrite")
+    major, minor = max((tuple(map(int, v.split("."))) for v in previous), default=(0, 9))
+    return f"{major + 1}.0" if not major or kind == "rewrite" else f"{major}.{minor + 1}"
+
+
+def _sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _json(data: bytes) -> dict[str, Any]:
+    value = json.loads(data.decode(), object_pairs_hook=unique_fields)
+    if not isinstance(value, dict):
+        raise ValueError("expected an object")
+    return value
+
+
+def _encode(data: dict[str, Any]) -> bytes:
+    return (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()
+
+
+def _path(root: Path, rel: Path) -> Path:
+    if rel.is_absolute() or ".." in rel.parts or (root / rel).resolve() != root.resolve() / rel:
+        raise ValueError(f"unsafe edition path: {rel}")
+    return root / rel
+
+
+def _git(root: Path, *args: str) -> bytes:
+    return subprocess.check_output(["git", *args], cwd=root, timeout=30)
+
+
+def _proofs(root: Path, page: str) -> tuple[set[Path], set[Path]]:
+    """Only proof files specific to this page may move. Shared inputs are comparison-only."""
+    workflow = teacher.workflow_path_for_page(page, root).relative_to(root)
+    track, slug = page.split("/")
+    shared = {
+        workflow,
+        Path("site/src/trail-post/shell/TrailPostShell.astro"),
+        Path(
+            "site/src/trail-post/frame/TrailPostA1Frame.astro"
+            if track == "a1"
+            else "site/src/trail-post/shell/StoryReader.astro"
+        ),
+    }
+    if track == "bio":
+        shared.update(Path("site/src/data/bio") / name for name in ("series.json", "people.json", "timeline.json"))
+    elif track == "hist":
+        shared.add(Path("site/src/data/history/eras.json"))
+    proofs = set()
+    templates = []
+    for step in _json(_path(root, workflow).read_bytes())["steps"]:
+        if step["id"] != "version":
+            proof = step["proof"]
+            templates.extend([proof.get("path"), *proof.get("paths", [])])
+    for template in templates:
+        if not template:
+            continue
+        name, err = teacher._resolve_step_proof_path(template, page, root)
+        if not name or err:
+            raise ValueError(err or "missing proof path")
+        path = Path(name)
+        if "{slug}" not in template:
+            shared.add(path)
+        elif name.startswith(("plans/", "site/src/data/language-checks/", "site/src/data/source-checks/")):
+            if slug not in path.parts and path.stem != slug and f"{slug}-sources" not in path.parts:
+                raise ValueError("foreign proof")
+            proofs.add(path)
+    return proofs, shared
+
+
+def _snapshot(root: Path, page: str, ref: str | None = None) -> tuple[dict[str, Any], dict[str, bytes]]:
+    """Read the whole page and its workflow proofs together, including files since removed."""
+    proofs, shared = _proofs(root, page)
+    roots = directories(root, page)
+    names = proofs | shared | {teacher.waiting_path(root).relative_to(root)}
+    if ref:
+        listed = _git(root, "ls-tree", "-rz", "--end-of-options", ref, "--", *map(str, names | set(roots)))
+        data = {}
+        for item in listed.split(b"\0"):
+            if not item:
+                continue
+            meta, name = item.split(b"\t", 1)
+            if not meta.startswith(b"100644 blob "):
+                raise ValueError("unsupported edition file")
+            data[Path(name.decode())] = _git(root, "cat-file", "blob", meta.split()[-1].decode())
+    else:
+        data = {p: _path(root, p).read_bytes() for p in names | set(inputs(root, page)) if _path(root, p).is_file()}
+    waiting = data.pop(teacher.waiting_path(root).relative_to(root), b"{}")
+    hashes = {str(p): _sha(b) for p, b in sorted(data.items())}
+    own = {p: h for p, h in hashes.items() if any(folder in Path(p).parents for folder in roots)}
+    if not own:
+        raise ValueError("empty edition")
+    digest = _sha(json.dumps([page, own], separators=(",", ":")).encode())
+    manifest = {
+        "schema": "page-bundle.v1",
+        "page": page,
+        "sha256": digest,
+        "files": {p: h for p, h in hashes.items() if Path(p) not in shared},
+        "shared": {p: h for p, h in hashes.items() if Path(p) in shared},
+        "baseline": _json(waiting).get(page),
+    }
+    return manifest, {hashes[str(p)]: b for p, b in data.items() if p not in shared}
+
+
+def _manifest(page: str, digest: str, bundle: str | None = None) -> Path:
+    if not PAGE.fullmatch(page) or not re.fullmatch("[a-f0-9]{64}", digest):
+        raise ValueError("invalid edition identity")
+    if bundle is not None and not re.fullmatch("[a-f0-9]{64}", bundle):
+        raise ValueError("invalid bundle digest")
+    return INDEX / page / digest / (f"{bundle}.json" if bundle else "manifest.json")
+
+
+def _previous(root: Path, page: str, row: dict[str, Any], ref: str) -> tuple[dict[str, Any], dict[str, bytes]]:
+    manifest, blobs = _snapshot(root, page, ref)
+    digest = row["sha256"]
+    if manifest["sha256"] != digest:
+        raise ValueError("base does not contain this edition")
+    saved = _manifest(page, digest)
+    if (
+        manifest["baseline"] is None
+        and f"plans/teacher-reads/{page}.json" not in manifest["files"]
+        and _git(root, "ls-tree", "--end-of-options", ref, "--", str(saved))
+    ):
+        manifest["baseline"] = _json(_git(root, "show", f"{ref}:{saved}"))["baseline"]
+    return manifest, blobs
+
+
+def _archive(root: Path, page: str, row: dict[str, Any]) -> tuple[dict[str, Any], dict[Path, bytes]]:
+    manifest, blobs = _previous(root, page, row, "HEAD")
+    former = _former(row)
+    saved = _manifest(page, row["sha256"])
+    raw = _encode(manifest)
+    # A new live check or reading can follow a restore. Keep both sets of receipts.
+    if _path(root, saved).exists() and _path(root, saved).read_bytes() != raw:
+        former["bundle_sha256"] = _sha(raw)
+        saved = _manifest(page, row["sha256"], former["bundle_sha256"])
+    writes = {INDEX / "blobs" / key: data for key, data in blobs.items()}
+    writes[saved] = raw
+    return former, writes
+
+
+def _load(root: Path, page: str, digest: str, bundle: str | None = None) -> tuple[dict[str, Any], dict[Path, bytes]]:
+    raw = _path(root, _manifest(page, digest, bundle)).read_bytes()
+    if bundle and _sha(raw) != bundle:
+        raise ValueError("damaged receipt manifest")
+    meta = _json(raw)
+    if (
+        set(meta) != {"schema", "page", "sha256", "files", "shared", "baseline"}
+        or meta["schema"] != "page-bundle.v1"
+        or meta["page"] != page
+        or meta["sha256"] != digest
+        or not isinstance(meta["files"], dict)
+        or not isinstance(meta["shared"], dict)
+    ):
+        raise ValueError("invalid archive manifest")
+    proofs, _ = _proofs(root, page)
+    roots = directories(root, page)
+    content = {}
+    own = {}
+    for name, key in sorted(meta["files"].items()):
+        path = Path(name)
+        _path(root, path)
+        if not isinstance(key, str) or not re.fullmatch("[a-f0-9]{64}", key) or str(path) != name:
+            raise ValueError("invalid blob reference")
+        if any(folder in path.parents for folder in roots):
+            own[name] = key
+        elif path not in proofs:
+            raise ValueError("foreign file in archive")
+        data = _path(root, INDEX / "blobs" / key).read_bytes()
+        if _sha(data) != key:
+            raise ValueError("damaged archive blob")
+        content[path] = data
+    if not own or _sha(json.dumps([page, own], separators=(",", ":")).encode()) != digest:
+        raise ValueError("archive does not match edition")
+    for key in meta["shared"].values():
+        if not isinstance(key, str) or not re.fullmatch("[a-f0-9]{64}", key):
+            raise ValueError("invalid shared input digest")
+        if (
+            "plans/teacher-reads/before-check.json" in meta["shared"]
+            and _sha(_path(root, INDEX / "blobs" / key).read_bytes()) != key
+        ):
+            raise ValueError("damaged pre-check evidence")
+    return meta, content
+
+
+def _apply(root: Path, writes: dict[Path, bytes], remove: set[Path]) -> None:
+    """Preflight every destination, then replace files. Roll back a partial write on I/O failure."""
+    previous = {}
+    growth = 0
+    for path in writes.keys() | remove:
+        target = _path(root, path)
+        previous[path] = target.read_bytes() if target.exists() else None
+        if INDEX in path.parents and path.name != "index.json":
+            if previous[path] is not None and previous[path] != writes[path]:
+                raise ValueError("cannot replace an archived edition")
+            if previous[path] is None:
+                growth += len(writes[path])
+    if growth > 30_000_000:
+        raise ValueError("archive growth exceeds 30 MB; ask the coordinator")
+    try:
+        for path, data in writes.items():
+            dest = root / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+        for path in remove:
+            (root / path).unlink()
+    except OSError:
+        for path, old in previous.items():
+            if old is not None:
+                (root / path).write_bytes(old)
+            else:
+                (root / path).unlink(missing_ok=True)
+        raise
+
+
+def _index(root: Path, page: str, ref: str | None = None) -> dict[str, Any]:
+    path = INDEX / page / "index.json"
+    if not PAGE.fullmatch(page):
+        raise ValueError("invalid page")
+    raw = _git(root, "show", f"{ref}:{path}") if ref else _path(root, path).read_bytes()
+    return read_index(raw, page)
+
+
+def _former(row: dict[str, Any]) -> dict[str, Any]:
+    return {**row, "state": "former"}
+
+
+def _selected(row: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in row.items() if k not in ("state", "bundle_sha256")}
+
+
+def _restorable(meta: dict[str, Any]) -> None:
+    if teacher.BAD_RECORDING_HASHES.keys() & set(meta["files"].values()):
+        raise ValueError("withdrawn recording")
+    if not meta["baseline"] and f"plans/teacher-reads/{meta['page']}.json" not in meta["files"]:
+        raise ValueError("no prior reading or public baseline")
+
+
+def switch(root: Path, page: str, digest: str) -> None:
+    """Exchange the current edition with a former one from a clean, trusted checkout."""
+    if page not in pages(root) or _git(root, "status", "--porcelain", "--untracked-files=all"):
+        raise ValueError("switch requires a clean checkout and a public page")
+    index = _index(root, page, "HEAD")
+    target = next((r for r in index["kept"] if r["sha256"] == digest and r["state"] == "former"), None)
+    if not target:
+        raise ValueError("not a previously public edition")
+    selected = index["selected"]
+    meta, files = _load(root, page, digest, target.get("bundle_sha256"))
+    _restorable(meta)
+    current, _ = _snapshot(root, page)
+    if meta["shared"] != current["shared"]:
+        raise ValueError("shared inputs changed; review this edition again")
+    writes: dict[Path, bytes] = {}
+    index["kept"].remove(target)
+    if not selected["version"].startswith("draft of "):
+        former, writes = _archive(root, page, selected)
+        index["kept"].append(former)
+    index["selected"] = _selected(target)
+    writes.update(files)
+    writes[INDEX / page / "index.json"] = _encode(index)
+    _apply(root, writes, set(map(Path, current["files"])) - files.keys())
+
+
+def prepare(root: Path, page: str, kind: str, change: str) -> None:
+    """Capture the committed edition before recording an edited page."""
+    if page not in pages(root):
+        raise ValueError("not a public page")
+    index = _index(root, page, "HEAD")
+    old = index["selected"]
+    if index != _index(root, page):
+        raise ValueError("uncommitted index changes")
+    digest = fingerprint(root, page)
+    writes: dict[Path, bytes] = {}
+    pending = old["version"].startswith("draft of ")
+    changed = digest != old["sha256"]
+    if changed and not pending:
+        former, writes = _archive(root, page, old)
+        index["kept"].append(former)
+    previous = [r["version"] for r in index["kept"] if r["state"] == "former"]
+    if kind in ("draft", "draft-rewrite"):
+        if not changed:
+            raise ValueError("expected changed page content")
+        target = next_version(previous, "rewrite" if kind == "draft-rewrite" else "correction")
+        version = "0.9" if target == "1.0" else f"draft of {target}"
+    else:
+        version = next_version(previous, kind)
+        predecessor = "0.9" if version == "1.0" else f"draft of {version}"
+        if changed or old["version"] != predecessor:
+            raise ValueError("first commit the matching draft")
+    index["selected"] = {
+        "version": version,
+        "date": dt.datetime.now(dt.UTC).date().isoformat(),
+        "change": change,
+        "sha256": digest,
+    }
+    if kind not in ("draft", "draft-rewrite"):
+        index["selected"]["proof"] = _release(root, page)
+    raw = _encode(index)
+    read_index(raw, page)
+    writes[INDEX / page / "index.json"] = raw
+    _apply(root, writes, set())
+
+
+def _canonical_sha(data: dict[str, Any]) -> str:
+    return _sha(json.dumps(data, sort_keys=True, separators=(",", ":")).encode())
+
+
+def _binding(bundle: dict[str, Any]) -> str:
+    """Bind the page and its pre-publication receipts. Shared files are checked at promotion."""
+    live = f"plans/teacher-reads/live-checks/{bundle['page']}.json"
+    files = {path: digest for path, digest in bundle.get("files", {}).items() if path != live}
+    return _canonical_sha({**bundle, "files": files, "shared": {}})
+
+
+def publication_proof(
+    publication: dict[str, Any], workflow: dict[str, Any], page: str, rec: dict[str, Any], bundle: dict[str, Any]
+) -> dict[str, str]:
+    """The publisher owns this result. The product binds it to all applicable steps and exact inputs."""
+    from lu_machinery.api import page_history
+
+    required = {s["id"] for s in workflow["steps"] if s["required_for_publish"]}
+    if not {"teacher_read", "final_read", "publish"} <= required or "version" in required:
+        raise ValueError("incomplete or circular publication workflow")
+    if not teacher._page_requires_owner_read(page, workflow, rec):
+        required.discard("owner_read")
+    if not isinstance(publication, dict) or not isinstance(publication.get("steps"), dict):
+        raise ValueError("missing publisher proof")
+    head = publication.get("head")
+    if not isinstance(head, str) or not re.fullmatch("[0-9a-f]{40}", head):
+        raise ValueError("missing publication head")
+    result = page_history.publication_result(head, publication["steps"].items())
+    if result != publication or result["verdict"] != "proved" or required - result["steps"].keys():
+        raise ValueError("not all publication steps proved")
+    return {"head": head, "sha256": _canonical_sha(result), "inputs_sha256": _binding(bundle)}
+
+
+def _release(root: Path, page: str) -> dict[str, str]:
+    """Read the publisher's evidence outside the checkout. The index cannot supply a verdict."""
+    from lu_machinery.api import page_history
+    from lu_machinery.state_paths import batch_state_dir
+
+    workflow = _json(teacher.workflow_path_for_page(page, root).read_bytes())
+    rec = _json(teacher.record_path(page, root).read_bytes())
+    faults = teacher.validate_record_data(page, rec)
+    if faults:
+        raise ValueError(faults[0])
+    try:
+        publication = page_history.read(batch_state_dir(), page).get("publication", {})
+    except page_history.HistoryError as exc:
+        raise ValueError("publication proof unavailable") from exc
+    actual, _ = _snapshot(root, page)
+    proof = publication_proof(publication, workflow, page, rec, actual)
+    proved, _ = _snapshot(root, page, proof["head"])
+    if _binding(actual) != _binding(proved) or actual["shared"] != proved["shared"] or actual["baseline"] is not None:
+        raise ValueError("publisher proved a different page or proof set")
+    errors, _ = teacher.check_all(root=root, base_ref=None, no_dist=True)
+    if errors:
+        raise ValueError(errors[0])
+    return proof
+
+
+def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, Any] | None, ref: str) -> bool:
+    """Check history against the trusted tree and return whether this is an exact restoration."""
+    row = record["selected"]
+    before: dict[str, Any] = old["selected"] if old else {}
+    kept = old["kept"].copy() if old else []
+    changed = before and before["sha256"] != row["sha256"]
+    restore = next((r for r in kept if r["sha256"] == row["sha256"]), None)
+    pending = row["version"].startswith("draft of ")
+    was_pending = before.get("version", "").startswith("draft of ")
+    if not pending and row["version"] != "0.9":
+        bundle, _ = _snapshot(root, page)
+        if not row.get("proof") or row["proof"]["inputs_sha256"] != _binding(bundle) or bundle["baseline"] is not None:
+            raise ValueError("missing proof or changed release inputs")
+    if restore:
+        if restore["state"] != "former" or _selected(restore) != row:
+            raise ValueError("cannot promote a waiting or modified edition")
+        kept.remove(restore)
+    if changed and not was_pending:
+        if len(record["kept"]) <= len(kept):
+            raise ValueError("previous edition missing")
+        former = record["kept"][len(kept)]
+        if former["state"] != "former" or _selected(former) != before:
+            raise ValueError("previous edition changed")
+        expected, _ = _previous(root, page, before, ref)
+        saved, _ = _load(root, page, before["sha256"], former.get("bundle_sha256"))
+        # A concurrent change to another page can advance a shared catalog on the base.
+        if saved != {**expected, "shared": saved["shared"]}:
+            raise ValueError("previous edition was not kept intact")
+        kept.append(former)
+    if record["kept"][: len(kept)] != kept or any(r["state"] != "waiting" for r in record["kept"][len(kept) :]):
+        raise ValueError("history changed without an exact exchange")
+    for item in record["kept"]:
+        meta, _ = _load(root, page, item["sha256"], item.get("bundle_sha256"))
+        if item["version"] != "0.9" and (not item.get("proof") or item["proof"]["inputs_sha256"] != _binding(meta)):
+            raise ValueError("unbound proof on kept release")
+    if restore:
+        manifest = _manifest(page, row["sha256"], restore.get("bundle_sha256"))
+        if _git(root, "show", f"{ref}:{manifest}") != _path(root, manifest).read_bytes():
+            raise ValueError("restore requires a trusted base manifest")
+        meta, _ = _load(root, page, row["sha256"], restore.get("bundle_sha256"))
+        _restorable(meta)
+        actual, _ = _snapshot(root, page)
+        if actual["baseline"] is None:
+            actual["baseline"] = meta["baseline"]
+        if actual != meta:
+            raise ValueError("switch changed archived inputs or proofs")
+        return True
+    if before != row:
+        previous = [r["version"] for r in kept if r["state"] == "former"]
+        targets = {next_version(previous, kind) for kind in ("correction", "rewrite")}
+        if pending:
+            if not changed or "1.0" in targets or row["version"].removeprefix("draft of ") not in targets:
+                raise ValueError("invalid draft target")
+        elif row["version"] != "0.9":
+            predecessor = "0.9" if row["version"] == "1.0" else f"draft of {row['version']}"
+            if changed or row["version"] not in targets or before.get("version") != predecessor:
+                raise ValueError("missing draft or skipped release")
+        elif before and (before["version"] != "0.9" or "1.0" not in targets):
+            raise ValueError("cannot demote a release")
+    return False
+
+
+def check(root: Path, base_ref: str | None = None, *, publication: bool = False) -> tuple[list[str], int]:
     """Collect per-page errors so a missing index cannot hide another page."""
     public = pages(root)
     if not public:
@@ -106,7 +584,28 @@ def check(root: Path, base_ref: str | None = None) -> tuple[list[str], int]:
             text=True,
         )
         previous = set(tree.splitlines())
-    faults = []
+        changed = (
+            _git(
+                root,
+                "diff",
+                "--name-only",
+                "--no-renames",
+                "--diff-filter=MDT",
+                "--end-of-options",
+                base_ref,
+                "--",
+                str(INDEX),
+            )
+            .decode()
+            .splitlines()
+        )
+        if any(not p.endswith("/index.json") for p in changed):
+            return ["archived files cannot be changed or removed"], len(public)
+    faults = [
+        f"{file.parent.relative_to(root / INDEX)}: orphan version record"
+        for file in sorted((root / INDEX).rglob("index.json"))
+        if file.parent.relative_to(root / INDEX).as_posix() not in public
+    ]
     for page in public:
         path = INDEX / page / "index.json"
         try:
@@ -117,17 +616,38 @@ def check(root: Path, base_ref: str | None = None) -> tuple[list[str], int]:
                 raise ValueError("linked version record")
             if not file.is_file():
                 raise ValueError(f"missing version record {path}")
-            edition = selected(file.read_bytes(), page)
+            record = read_index(file.read_bytes(), page)
+            edition = record["selected"]
             if edition["sha256"] != fingerprint(root, page):
                 raise ValueError("stale version record: page inputs changed")
-            if path.as_posix() in previous:
-                raw = subprocess.check_output(["git", "show", f"{base_ref}:{path}"], cwd=root, timeout=30)
-                old = selected(raw, page)
+            if edition["version"].startswith("draft of "):
+                if publication:
+                    raise ValueError("unpromoted draft, keep the live edition")
+            elif edition["version"] != "0.9":
+                receipt = json.loads(teacher.record_path(page, root).read_bytes(), object_pairs_hook=unique_fields)
+                if (
+                    not isinstance(receipt, dict)
+                    or receipt.get("page") != page
+                    or not isinstance(receipt.get("verdicts"), dict)
+                    or not receipt["verdicts"].get("final_read")
+                ):
+                    raise ValueError("missing final reading for this page")
+            if base_ref:
+                prior = _index(root, page, base_ref) if path.as_posix() in previous else None
+                if (
+                    teacher.workflow_path_for_page(page, root).exists() or record["kept"] or edition["version"] != "0.9"
+                ) and _transition(root, page, record, prior, base_ref):
+                    continue
+                if not prior:
+                    continue
+                old = prior["selected"]
                 if old["sha256"] != edition["sha256"] and (
                     old["date"] > edition["date"]
                     or old["change"] == edition["change"]
                     or (
-                        old["date"] == edition["date"] and edition["date"] != dt.datetime.now(dt.UTC).date().isoformat()
+                        old["date"] == edition["date"]
+                        and old["date"] != dt.datetime.now(dt.UTC).date().isoformat()
+                        and old["date"] != _commit_day(root, "HEAD", path)
                     )
                 ):
                     raise ValueError("update the date and change sentence for this correction")
@@ -136,13 +656,23 @@ def check(root: Path, base_ref: str | None = None) -> tuple[list[str], int]:
     return faults, len(public)
 
 
+def _commit_day(root: Path, ref: str, path: Path) -> str:
+    """Same-day revisions stay valid when CI runs later."""
+    stamp = subprocess.check_output(
+        ["git", "log", "-1", "--format=%ct", "--end-of-options", ref, "--", str(path)],
+        cwd=root,
+        timeout=30,
+    )
+    return dt.datetime.fromtimestamp(int(stamp), dt.UTC).date().isoformat()
+
+
 def draft(root: Path, page: str, change: str) -> str:
-    """Prepare an initial record or a correction, never a release."""
+    """Prepare the initial record for a new page."""
     if page not in pages(root):
         raise ValueError(f"{page}: not a public life or lesson")
     path = root / INDEX / page / "index.json"
     if path.exists():
-        selected(path.read_bytes(), page)
+        raise ValueError("use --prepare for an existing page so its history is preserved")
     edition = {
         "version": "0.9",
         "date": dt.datetime.now(dt.UTC).date().isoformat(),
@@ -151,21 +681,22 @@ def draft(root: Path, page: str, change: str) -> str:
     }
     record = {"schema": "page-versions.v1", "page": page, "selected": edition, "kept": []}
     text = json.dumps(record, ensure_ascii=False, indent=2)
-    selected(text.encode(), page)
+    read_index(text.encode(), page)
     return text
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Check the version of every public life, history lesson and new A1 lesson.\n"
-        "Run before publishing from a complete checkout. This does not grant release status.",
+        "Use a complete checkout before publishing. Switch only from a clean, trusted base.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""Example:
   .venv/bin/python -m scripts.review.page_versions --base-ref origin/main
-  .venv/bin/python -m scripts.review.page_versions --draft a1/lesson-01 "We corrected the map."
-Outputs: counts and per-page errors, or one draft JSON record on stdout. No writes.
+  .venv/bin/python -m scripts.review.page_versions --prepare a1/lesson-01 correction "We corrected the map."
+  .venv/bin/python -m scripts.review.page_versions --switch bio/ivan-franko SHA256
+Outputs: check counts or draft JSON. Prepare and switch write the edition, archive and affected page files.
 Exit codes: 0 all valid, 1 invalid records, 2 unreadable source or base.
-Related: scripts.review.teacher_read, #14750""",
+Related: docs/runbooks/page-versions.md, scripts.review.teacher_read, #14750""",
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
@@ -175,14 +706,31 @@ Related: scripts.review.teacher_read, #14750""",
         help="Print a 0.9 record for a public page and change sentence (e.g. a1/lesson-01, default: check all).",
     )
     mode.add_argument(
-        "--base-ref", help="Compare corrections against this Git revision (e.g. origin/main, default: no comparison)."
+        "--base-ref", help="Verify history and proofs against this Git revision (e.g. origin/main, default: HEAD)."
     )
+    mode.add_argument(
+        "--prepare",
+        nargs=3,
+        metavar=("PAGE", "KIND", "SENTENCE"),
+        help="Keep HEAD and record the edit (draft, draft-rewrite, correction or rewrite). Default: check only.",
+    )
+    mode.add_argument(
+        "--switch",
+        nargs=2,
+        metavar=("PAGE", "SHA256"),
+        help="Restore an exact former edition by its 64-character digest. Default: check only.",
+    )
+    mode.add_argument("--publication", action="store_true", help="Refuse unpromoted drafts before deploying HEAD.")
     args = parser.parse_args()
     try:
         if args.draft:
             print(draft(ROOT, *args.draft))
             return 0
-        faults, count = check(ROOT, args.base_ref)
+        if args.prepare:
+            prepare(ROOT, *args.prepare)
+        if args.switch:
+            switch(ROOT, *args.switch)
+        faults, count = check(ROOT, args.base_ref or "HEAD", publication=args.publication)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         print(f"page versions: cannot read sources or base ({exc})", file=sys.stderr)
         return 2

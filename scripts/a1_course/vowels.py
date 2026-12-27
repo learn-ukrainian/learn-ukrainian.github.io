@@ -299,6 +299,10 @@ def judge(text: str, fact: dict[str, Any], centre: tuple[float, float] | None) -
     word, strong = letters(text), stressed(text)
     wrong: list[str] = []
     doubtful: list[str] = []
+    # Finished lessons keep their signed sound facts from before the fade was measured.
+    ending = word.rstrip("ь")[-1:]
+    if "fall_ms" in fact and fact["fall_ms"] <= 40 and ending and ending in VOWELS + "вйлмнр":
+        doubtful.append(f"the end of “{word}” may be cut off (fades in {fact['fall_ms']} ms)")
     if not fact["said"]:
         wrong.append(f"says nothing, not “{word}”")
     elif fact["by"] > UNSURE or fact["away"] > ODD:
@@ -388,6 +392,8 @@ def _rank(source: str) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from scripts.a1_course.sound import measure, recording_faults
+
     parser = argparse.ArgumentParser(
         description="Listen to a plain list of recordings and say which do not clearly say their word.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -429,11 +435,14 @@ def main(argv: list[str] | None = None) -> int:
         if args.facts:
             with args.facts.open("a", encoding="utf-8") as out:
                 out.write(json.dumps({"key": key, **fact}, ensure_ascii=False) + "\n")
-    facts = [known[key] for key in keys]
+    # The cache holds model answers. Measure even cached takes so older lists get today's checks.
+    facts = [known[key] | measure(path) for key, (path, *_) in zip(keys, rows, strict=True)]
+    loudness = statistics.median([fact["loudness"] for fact in facts] or [0])
     middle = centres((speaker, text, fact) for (_, text, speaker, _), fact in zip(rows, facts, strict=True))
     results = []
     for (path, text, speaker, source), fact in zip(rows, facts, strict=True):
         wrong, doubtful = judge(text, fact, middle.get(speaker))
+        wrong.extend(recording_faults(fact, loudness))
         results.append((2 if wrong else 1 if doubtful else 0, _rank(source), path, text, "; ".join(wrong + doubtful)))
     best: dict[str, tuple[int, int, Path, str, str]] = {}
     for result in results:
