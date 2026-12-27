@@ -391,16 +391,13 @@ def test_a_person_settles_a_doubt_and_not_a_wrong_recording(tmp_path: Path) -> N
 
 THANKS = '<button data-say="/thanks.mp3">Дя́кую! До поба́чення!</button>'
 KNOWN_FILE = next(iter(sound.vowels.MISHEARD))
-SHOP = '<button data-say="/shop.mp3">магази́н</button>'
-ONE_STRESS = {"words": {"магазин": {"stress": ["магази́н"]}}}
-TWO_STRESSES = {"words": {"магазин": {"stress": ["мага́зин", "магази́н"]}}}
 
 
 @pytest.mark.parametrize(
     ("file", "stress", "heard"),
     [
         (KNOWN_FILE, [[1, 3, 24.0]], []),  # дяку́ю, the known mistake
-        ("0" * 64, [[1, 3, 24.0]], ["дяку́ю до"]),  # another recording may really say it so
+        ("0" * 64, [[1, 3, 24.0]], ["дяку́ю до"]),  # a file put in its place, under the same name and speaker
         (KNOWN_FILE, [[1, 4, 24.0]], ["дякую́ до"]),  # another mistake in the same word
         (KNOWN_FILE, [[1, 3, 24.0], [12, 10, 5.0]], ["до по́бачення"]),  # another word of the same recording
     ],
@@ -410,53 +407,11 @@ def test_only_the_known_mistake_in_a_known_recording_needs_no_person(
 ) -> None:
     """Defect class: a lesson waits for a person to hear a proven recording, or the exception hides a wrong stress."""
     change = {"sha256": file, "stress": stress}
-    wrong, doubtful = verdicts(tmp_path, THANKS, {"thanks": "halia"}, thanks=change)
+    wrong, doubtful = verdicts(tmp_path, THANKS, {"thanks": "anna"}, thanks=change)
     assert not wrong
     assert len(doubtful) == len(heard) and all(part in reason for part, (_, reason) in zip(heard, doubtful, strict=True))
-
-
-@pytest.mark.parametrize(
-    ("source", "voice", "ukrainian", "doubted"),
-    [
-        (ANNA, "anna", ONE_STRESS, False),
-        (ANNA, "anna", TWO_STRESSES, True),  # the word has another right stress, so hers may be the wrong one here
-        (ANNA, "anna", None, True),
-        (ANNA, "olia", ONE_STRESS, True),  # her page, but another speaker
-        (FILE, "anna", ONE_STRESS, True),
-    ],
-)
-def test_the_stress_of_anna_ohoiko_is_trusted_where_the_dictionary_agrees(
-    source: str, voice: str, ukrainian: dict | None, doubted: bool, tmp_path: Path
-) -> None:
-    """Defect class: a person must hear a stress that is settled, or another speaker's wrong stress passes unheard."""
-    (tmp_path / "index.html").write_text(f"<main><h1>Hello!</h1>{SHOP}</main>", encoding="utf-8")
-    page, about = read_page(tmp_path / "index.html", 1), {"shop": {"source": source, "voice": voice, "uk": ""}}
-    fact = {"text": "магази́н", "word": "магази́н"} | says("магазин", stress=[[5, 3, 9.0]])
-    wrong, doubtful = sound.sound_verdicts(page, {"/shop.mp3": fact}, about, ukrainian)
-    assert (wrong, bool(doubtful)) == ([], doubted)
-    assert bool(sound.stress_notes({"/shop.mp3": fact}, about, ukrainian)) is not doubted  # said once, never lost
-    for bad in ({"by": 6.0, "instead": "мазин"}, {"by": 1.0, "instead": "мазин"}, {"fall_ms": 10}):
-        assert any(sound.sound_verdicts(page, {"/shop.mp3": fact | bad}, about, ONE_STRESS))
-
-
-def test_the_check_of_a_lesson_uses_the_dictionaries_of_its_receipt(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """Defect class: the rule for Anna Ohoiko exists, but the check of a lesson never hands it the dictionaries."""
-    built = tmp_path / "a1/lesson-01/index.html"
-    built.parent.mkdir(parents=True)
-    built.write_text(f"<main><h1>Hello!</h1>{SHOP}</main>", encoding="utf-8")
-    fact = {"text": "магази́н", "word": "магази́н", "seconds": 1.0} | says("магазин", stress=[[5, 3, 9.0]])
-    course = SimpleNamespace(table={"lessons.tsv": [{"lesson": 1, "unit": 1}], "words.tsv": []}.__getitem__, LETTERS=[])
-    monkeypatch.setattr(check, "sources", lambda *_: {"shop": {"source": ANNA, "voice": "anna", "uk": ""}})
-    for other in ("course_faults", "text_faults", "exercise_faults", "ukrainian_faults", "sound_faults", "link_faults",
-                  "_sound_check_run_faults"):  # fmt: skip
-        monkeypatch.setattr(check, other, lambda *_: [])
-    receipt = tmp_path / "lesson-01/receipt.json"
-    receipt.parent.mkdir()
-    for ukrainian, passed in ((ONE_STRESS, True), (TWO_STRESSES, False)):
-        receipt.write_text(json.dumps({"ukrainian": ukrainian, "sound": {"/shop.mp3": fact}}), encoding="utf-8")
-        assert (check.check_lesson(1, [built], course, tmp_path, tmp_path, tmp_path) == []) is passed
+    fact = {"text": "Дя́кую! До поба́чення!", "word": "Дя́кую! До поба́чення!"} | says("дякую до побачення", **change)
+    assert len(sound.stress_notes({"/thanks.mp3": fact})) == len(stress) - len(heard)  # said once, never lost
 
 
 def test_each_recording_the_stress_model_mishears_has_its_proof() -> None:

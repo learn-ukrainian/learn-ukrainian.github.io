@@ -18,7 +18,7 @@ import math
 import re
 import statistics
 import sys
-from collections.abc import Collection, Iterable, Iterator
+from collections.abc import Iterable, Iterator
 from html import escape
 from pathlib import Path
 from typing import Any
@@ -315,11 +315,8 @@ def stress_doubts(text: str, fact: dict[str, Any]) -> list[tuple[str, str, str]]
     return found
 
 
-def judge(
-    text: str, fact: dict[str, Any], centre: tuple[float, float] | None, settled: Collection[str] = ()
-) -> tuple[list[str], list[str]]:
-    """What is wrong with a recording, and what a person must listen to. For the words in ``settled``, written with
-    their stress, a doubt about the stress needs nobody; nor does it for a recording in ``MISHEARD``."""
+def judge(text: str, fact: dict[str, Any], centre: tuple[float, float] | None) -> tuple[list[str], list[str]]:
+    """What is wrong with a recording, and what a person must listen to. ``MISHEARD`` settles a doubt about the stress."""
     word, strong = letters(text), stressed(text)
     wrong: list[str] = []
     doubtful: list[str] = []
@@ -347,7 +344,7 @@ def judge(
     doubtful += [
         reason
         for printed, heard, reason in stress_doubts(text, fact)
-        if printed not in settled and MISHEARD.get(fact.get("sha256", "")) != (printed, heard)
+        if MISHEARD.get(fact.get("sha256", "")) != (printed, heard)
     ]
     return wrong, doubtful
 

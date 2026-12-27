@@ -169,7 +169,8 @@ commit moves the head, so the old approval and the old CI run no longer count. T
 Also add `--writer <model> --editor <model> --reviewer <model>` and the full GitHub comment link
 `--final-read-url <link>`, for A1 lessons `--ukrainian-check-url <link>` too. Use a comment of its own for each, on this PR or its page ticket. Each holds the reviewer's own answer word for word. The automatic "Cross-family review" comment does not count. A line `Authored by: <model>` or `Reviewer model: <model>` may name only the reviewer. Each includes the step name
 (`ukrainian_check` or `final_read`), page name and fingerprint in the verdict, with `VERDICT: APPROVED` on its own
-line when approved. If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint.
+line when approved. The line `Fingerprint: <fingerprint>` says which text is approved; without it the comment may name one
+fingerprint only. If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint.
 The check may also follow the repairs: then it must approve the repaired text, and it still precedes the final reading.
 The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.
 Use exact catalogue IDs. The reviewer must be active for Ukrainian review and from a different family than

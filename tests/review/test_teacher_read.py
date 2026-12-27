@@ -610,7 +610,7 @@ def test_old_approval_comment_cannot_take_over_a_replaced_recording(tmp_path: Pa
 @pytest.mark.parametrize("case", ["nothing to repair", "a point declined", "an earlier text read"])
 def test_a_later_ukrainian_check_needs_the_repaired_text(tmp_path: Path, case: str) -> None:
     """Readings without a point, or a check of the repaired text, need an invented earlier time; or a check that
-    followed the repairs passes although it approved only the text before them."""
+    followed the repairs, or may have, passes although it approved only the text before them."""
     dist = _real_a1_lesson(tmp_path)
     path = _settle_lesson(tmp_path, 1, 11)
     record = json.loads(path.read_text())
@@ -640,13 +640,21 @@ def test_a_later_ukrainian_check_needs_the_repaired_text(tmp_path: Path, case: s
     workflow = json.loads((tmp_path / "plans/workflow/a1.json").read_text())
     check = record["verdicts"]["ukrainian_check"]
 
-    def verdict(fingerprint: str) -> list[str]:
-        comment = {"body": f"VERDICT: APPROVED\nukrainian_check {record['page']} {fingerprint}", "created_at": "2026-12-25T11:30:00Z"}
+    def verdict(fingerprint: str, more: str = "", at: str = "2026-12-25T11:30:00Z") -> list[str]:
+        comment = {"body": f"VERDICT: APPROVED\nukrainian_check {record['page']} {fingerprint}\n{more}", "created_at": at}
+        record["step_timestamps"]["ukrainian_check"] = at
         found = tr._check_verdicts(record["page"], record, workflow, lambda url: comment if url == check else {})
         return [f for f in found if "ukrainian_check verdict" in f]
 
     assert verdict(record["fingerprint"]) == []
-    assert any("must approve this step, page and fingerprint" in f for f in verdict(old))
+    refused = "must approve this step, page and fingerprint"
+    assert any(refused in f for f in verdict(old))
+    assert any(refused in f for f in verdict(old, at="2026-12-25T11:05:00Z"))  # the second of the repair: the order is unknown
+    assert verdict(old, at="2026-12-25T11:04:59Z") == []
+    new = record["fingerprint"]
+    assert any(refused in f for f in verdict(old, f"{new} was not reviewed."))
+    assert any(refused in f for f in verdict(f"Fingerprint: {old}", f"Fingerprint: {old}\n{new} was not reviewed."))
+    assert verdict("", f"Fingerprint: `{new}`\nThe text before, {old}, had one fault.") == []
     record["step_timestamps"]["ukrainian_check"] = "2026-12-25T15:30:00Z"
     path.write_text(json.dumps(record))
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)

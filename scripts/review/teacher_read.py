@@ -2663,19 +2663,22 @@ def _check_verdicts(
         fingerprints = [str(record.get("fingerprint"))]
         must = record.get("must")
         repaired_at = parse_utc_timestamp(times.get("teacher_repairs")) if isinstance(times, dict) else None
-        # A check that followed the repairs must approve the repaired text, see validate_step_order.
+        # Only a check that surely came before the repairs may approve the old text, see validate_step_order.
         if step == "ukrainian_check" and isinstance(must, list) and any(
             isinstance(item, dict) and item.get("status") == "repaired" for item in must
-        ) and normalize_fingerprint(record.get("before_fingerprint")) and not (stamp and repaired_at and stamp > repaired_at):
+        ) and normalize_fingerprint(record.get("before_fingerprint")) and stamp and repaired_at and stamp < repaired_at:
             fingerprints.append(record["before_fingerprint"])
 
         def mentions(token: str, text: str = body) -> bool:
             return bool(re.search(rf"(?<![\w/-]){re.escape(token)}(?![\w/-])", text))
 
+        # The text that is approved: the one on the line "Fingerprint: …", or else the only one that the comment names.
+        approved = re.findall(r"(?im)^Fingerprint:[ \t]*`?([^\s`]+)`?[ \t]*$", body) or re.findall(r"sha256-v\d+-b64:[\w-]+", body)
+
         if re.findall(r"(?im)^VERDICT:[ \t]*(\S+)[ \t]*$", body) != ["APPROVED"] or not all(
             mentions(token) for token in (step, page)
-        ) or not any(mentions(fp) for fp in fingerprints):
-            faults.append(f"{label} must approve this step, page and fingerprint")
+        ) or not any(mentions(fp) for fp in fingerprints) or (approved and (len(set(approved)) != 1 or approved[0] not in fingerprints)):
+            faults.append(f"{label} must approve this step, page and fingerprint, with one line “Fingerprint: …”")
         if step == "final_read" and publication is not None and isinstance(comment, dict):
             faults.extend(publication(comment, url))
     return faults

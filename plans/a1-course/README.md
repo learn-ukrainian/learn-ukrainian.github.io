@@ -250,13 +250,9 @@ words: of 322 single words by Anna Ohoiko and on Commons with the right stress, 
 only guess was tried with 60 pairs of syllables that make no word: the same letters, once with the first and once with
 the second stressed. Its answer moved the right way in 58 pairs. It hears a stress only where the page marks one.
 
-In two cases its doubt is only a note, which `--receipts` prints, and nobody has to listen:
-
-- The recording is by Anna Ohoiko: the lesson names her as the speaker and one of her pages as the source. The
-  dictionaries of the receipt, ULIF first, give the word no other stress than the printed one. The course trusts her
-  stress. A wrong word, a cut end or bad sound stays a fault in her files too.
-- The file is in this table and, by its SHA-256, in `MISHEARD` in `scripts/a1_course/vowels.py`, and the model hears
-  exactly the stress that the table names. A new cut of the same recording is another file and needs its own row.
+Its doubt is only a note, which `--receipts` prints, and nobody has to listen when the file is in this table and, by its
+SHA-256, in `MISHEARD` in `scripts/a1_course/vowels.py`, and the model hears exactly the stress that the table names. A new
+cut of the same recording is another file and needs its own row.
 
 Recordings the stress model mishears:
 
@@ -269,7 +265,8 @@ Recordings the stress model mishears:
 The first vowel is louder and higher, so the stress is on it. The model makes the same mistake in two more right
 recordings: «Дуже дякую» by Anna Ohoiko (−25 and −31 dB, 198 and 162 Hz) and `Uk-дякую.ogg` by Halia Raptova on Commons
 (−14 and −21 dB, 193 and 174 Hz). In ULIF дя́кую is “thank you”; дяку́ю belongs to another verb, дякува́ти “to be a church
-cantor”. A new row needs the same proof: the measured loudness and pitch of the file, and ULIF.
+cantor”. A new row needs the same proof: the measured loudness and pitch of the file, and ULIF. For a recording by Anna
+Ohoiko the link to her page and the only stress that ULIF gives are enough, because the course trusts her stress.
 
 For any other list of recordings: `.venv/bin/python -m scripts.a1_course.vowels list.tsv --page doubts.html`.
 
