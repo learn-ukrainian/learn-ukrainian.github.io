@@ -13,7 +13,11 @@ const halia = (uk: string, en: string) => ({
   uk, en, voice: 'halia', source: commons + 'Uk-' + uk.replaceAll('́', '').replace('’', "'") + '.ogg',
 });
 
+// The same two complete lines as in lesson 5. All individual words have human voices.
+const holos = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
 const own = {
+  city: { uk: 'Я живу́ в Ки́єві.', en: 'I live in Kyiv.', voice: 'computer-mariia', source: holos },
+  repeat: { uk: 'Повторі́ть, будь ла́ска.', en: 'Please say that again.', voice: 'computer-mariia', source: holos },
   shcho: ohoiko('що', 'what', 'ph-essential/'),
   tse: ohoiko('це', 'this, this is', 'ph-language/'),
   imia: halia('ім’я́', 'first name'),
@@ -42,7 +46,7 @@ const own = {
 
 export const recordings = {
   ...own, borshch: { ...first.borshch, en: 'borshch (beetroot soup)' }, gudzyk: first.gudzyk,
-  hotel: first.hotel, andrii: first.andrii, kyiv: first.kyiv, den: first.den, khto: first.khto,
+  shkola: first.shkola, hotel: first.hotel, andrii: first.andrii, kyiv: first.kyiv, den: first.den, khto: first.khto,
   ya: first.ya, de: first.de, tut: first.tut, tak: first.tak, metro: first.metro,
   'vowel-a': { ...first['vowel-a'], en: 'and' }, 'vowel-u': { ...first['vowel-u'], en: 'in' },
 };
@@ -224,13 +228,13 @@ export const lesson: Lesson = {
   description: 'Ask about a person and a thing, write the last three Ukrainian letters and put picture captions in alphabetical order.',
   sounds: {
     ...Object.fromEntries((Object.keys(recordings) as Key[]).map(key => [key, sound(key)])),
-    What: sound('shcho', 'Що'), This: sound('tse', 'Це'), And: sound('vowel-a', 'А'),
+    What: sound('shcho', 'Що'), thisQuestion: sound('tse', 'це?'), This: sound('tse', 'Це'), And: sound('vowel-a', 'А'),
     Where: sound('de', 'Де'), Here: sound('tut', 'Тут'), You: sound('ty', 'Ти'),
     Yes: sound('tak', 'Так'), I: sound('ya', 'Я'),
   },
   cover: {
     scene: closeUp,
-    lead: '{What} {tse}? What’s this?',
+    lead: '{What} {thisQuestion} What’s this?',
     text: [
       'After signing up at the school, Mariia meets Andrii at the café. He has two photos for the school magazine. On his phone the first is just a patch of red.',
       'A finger on the screen brings a little more of the picture into view.',
@@ -241,13 +245,13 @@ export const lesson: Lesson = {
       id: 'close-up', title: 'The red patch',
       blocks: [
         { p: 'The window says {kafe}, “café”. There’s {dzhem}, jam, on the table and {borshch}, beetroot soup, on the menu. Either could account for all that red.' },
-        { p: '“{What} {tse}?” Andrii asks, pointing at the red patch. Then a woman’s face comes into view. “{And} {khto} {tse}?” And who’s this? Mariia laughs. She knows that face.' },
+        { p: '“{What} {thisQuestion}” Andrii asks, pointing at the red patch. Then a woman’s face comes into view. “{And} {khto} {thisQuestion}” And who’s this? Mariia laughs. She knows that face.' },
         { exercise: { kind: 'quiz', name: 'Two views', instruction: 'Say each question aloud. Choose Mariia’s reply, first about the dish and then about the woman.', questions: views } },
         { scene: counter },
         { p: 'It’s a lunch at the school last year. Mariia is the one serving the soup.' },
         { table: [
-          ['{What} {tse}?', 'What’s this?'], ['{This} {borshch}.', 'It’s borshch.'],
-          ['{And} {khto} {tse}?', 'And who’s this?'], ['{This} {ya}!', 'It’s me!'],
+          ['{What} {thisQuestion}', 'What’s this?'], ['{This} {borshch}.', 'It’s borshch.'],
+          ['{And} {khto} {thisQuestion}', 'And who’s this?'], ['{This} {ya}!', 'It’s me!'],
         ] },
         { p: 'Here {shcho} asks about the thing and {khto} about the person. The reply can start with {tse} either way.' },
       ],
@@ -299,7 +303,9 @@ export const lesson: Lesson = {
         { p: 'The [alphabet recording from PodorozhiUA](https://podorozhiua.com/1-0/1-3m/) is track S1-11. It gives the name of each letter in order, with time to repeat it.' },
         { letters: Array.from('АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ') },
         { p: 'There’s a place for the soft sign, **ь**, between **щ** and **ю**. The apostrophe is a mark, so it has no place of its own in the alphabet.' },
-        { exercise: { kind: 'quiz', name: 'Missing neighbours', instruction: 'Listen to track S1-11 above. Say each group of three and choose the missing middle letter. After each answer you’ll hear a word with that letter.', questions: gaps } },
+        { p: 'The editor has a puzzle for Mariia. Can she fit the whole alphabet into fifteen cards? Every letter turns up at least once in her set below. Sometimes it’s at the very end, like the soft sign in {hotel}.' },
+        { list: cards('andrii', 'borshch', 'please', 'hotel', 'gudzyk', 'thanks', 'imia', 'yizha', 'kyievi', 'povtoryty', 'telefon', 'khto', 'tse', 'cholovik', 'shkola'), columns: 2 },
+        { exercise: { kind: 'quiz', name: 'Missing neighbours', instruction: 'Listen to track S1-11 above. Find an example of each letter in the fifteen cards. Then choose the missing letter in each group of three. After each answer you’ll hear a word with that letter.', questions: gaps } },
         { heading: 'The picture index' },
         { scene: indexCards },
         { p: 'One picture shows a particular dish, {borshch}. The basket has a more general label, {yizha}, “food”. The two labels start with different letters, so the pictures go in different places.' },
@@ -312,9 +318,9 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'The friends have the first photo in front of them. Andrii needs his phone for the second one.' },
         { table: [
-          ['Andrii', '{What} {tse}?', 'What’s this?'],
+          ['Andrii', '{What} {thisQuestion}', 'What’s this?'],
           ['Mariia', '{This} {borshch}.', 'It’s borshch.'],
-          ['Andrii', '{And} {khto} {tse}?', 'And who’s this?'],
+          ['Andrii', '{And} {khto} {thisQuestion}', 'And who’s this?'],
           ['Mariia', '{This} {ya}!', 'It’s me!'],
           ['Andrii', '{Where} {telefon}?', 'Where’s the phone?'],
           ['Mariia', '{Here}.', 'Here.'],
@@ -323,8 +329,8 @@ export const lesson: Lesson = {
         { scene: portraits },
         { exercise: { kind: 'fill-in', name: 'At the table', instruction: 'For pictures 1 to 4, choose the one-word question “Who?” or “What?” Say the full question with це, then give your own answer.', items: questions } },
         { heading: 'At the counter' },
-        { p: 'Mariia adds a line about herself under her picture. **Я живу́ в Ки́єві.** “I live in Kyiv.” The city on the map is {kyiv}. Her sentence ends with {kyievi}.' },
-        { p: 'The grinder starts just as the cashier says the price. Mariia asks, “**Повторі́ть,** {please}.” That’s “Please say it again.” This time she hears the price. “{warm}” Thank you very much!' },
+        { p: 'Mariia adds a line about herself under her picture. {city} “I live in Kyiv.” The city on the map is {kyiv}. Her sentence ends with {kyievi}.' },
+        { p: 'The grinder starts just as the cashier says the price. Mariia asks, “{repeat}” That’s “Please say it again.” This time she hears the price. “{warm}” Thank you very much!' },
         { exercise: { kind: 'quiz', name: 'The caption and the coffee', instruction: 'Finish each line. Then say it in full.', questions: polite } },
         { heading: 'A late call' },
         { scene: scene('sleeping-lions') },
@@ -359,6 +365,7 @@ export const lesson: Lesson = {
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and phrases from her pages on ${annaCredits}. Her [alphabet videos](${anna}ukrainian-alphabet/) show the three letters.`,
       `For the Shtooka Project, Nicolas Vion recorded Halia Raptova reading ${credits('halia')} and Zhenia Muzyka reading ${credits('zhenia')} ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
       `For Lingua Libre, Tohaomg recorded ${credits('tohaomg')} ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) and Bicolino34 recorded ${credits('bicolino')} ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `A computer-made voice reads Mariia’s two lines “I live in Kyiv” and “Please say that again”. It uses HolosTTS (MIT) with a voice from [holos-voices-uk-cc0](${holos}), based on Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
       'The short recordings were trimmed and their volume adjusted. The [complete alphabet](https://podorozhiua.com/1-0/1-3m/) is by Alla Nedashkivska and Olena Sivachenko, PodorozhiUA ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)).',
       'The illustrations and handwriting are by Learn Ukrainian ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The bowl and the sleeping lions follow [a bowl from Pistyn](https://honchar.org.ua/collections/detail/2276) and [a clay lion from Ichnia](https://honchar.org.ua/collections/detail/1065) in the Ivan Honchar Museum. The tailor’s shirt follows [an embroidered shirt](https://museum.kh.ua/kolektsiia/tk-5267/) in the Sumtsov Kharkiv Historical Museum.',
     ],
