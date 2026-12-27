@@ -328,6 +328,41 @@ def test_the_words_without_a_recording_are_read_from_the_voices_table(
     assert sound.without_recording(tmp_path / "voices.tsv") == words
 
 
+def test_only_a_reasoned_fileless_sentence_can_stay_in_print(tmp_path: Path) -> None:
+    voices = tmp_path / "voices.tsv"
+    line = "Ка́ва, вода́!"
+    for file, reason, allowed in [("", "joined", True), ("joined.mp3", "joined", False), ("", " ", False)]:
+        voices.write_text(VOICES + f"{file}\t{line}\tno recording\t{reason}\n", encoding="utf-8")
+        quiet = sound.printed_only(sound.without_recording(voices))
+        assert quiet(line) is allowed
+        assert not any(map(quiet, ("Ка́ва", "вода́", "Ка́ва, вода́?", "Ка́ва, вода́! Ка́ва!")))
+    assert not sound.printed_only([("Ка́ва!", "joined")])("Ка́ва!")
+
+
+def test_sentence_row_allows_recorded_words_but_neither_missing_words_nor_a_stale_row(
+    tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    line = "Ка́ва, вода́!"
+    silent = [(line, "joined")]
+    assert faults(tmp_path, monkeypatch, f"<p>{line}</p>", silent=silent) == ""
+    assert faults(tmp_path, monkeypatch, "<p>Ка́ва, вода́?</p>", silent=silent)
+    assert faults(tmp_path, monkeypatch, f"<p>{line}</p>", silent=silent * 2)
+    assert faults(tmp_path, monkeypatch, f"<p>{line}</p>", silent=[(line, "")])
+    assert "plays" in faults(tmp_path, monkeypatch, f"<p>{line}</p>" + BUTTON.format("", line), silent=silent)
+    assert "“сир” has no recording" in faults(
+        tmp_path, monkeypatch, "<p>Ка́ва, сир!</p>", silent=[("Ка́ва, сир!", "joined")]
+    )
+
+
+def test_a_shared_button_cannot_hide_playback_of_the_printed_variant(tmp_path: Path) -> None:
+    """The first label for a recording can mask a different final mark on a later button."""
+    path = tmp_path / "index.html"
+    buttons = BUTTON.format("", "Ка́ва, вода́?") + BUTTON.format("", "Ка́ва, вода́!")
+    path.write_text(f"<main><p>Ка́ва, вода́!</p>{buttons}</main>", encoding="utf-8")
+    faults = sound._silent_faults(read_page(path, 1), [("Ка́ва, вода́!", "joined")], {})
+    assert [place for place, _ in faults] == ["/audio/a1/lesson-01/sut.mp3"]
+
+
 def test_a_word_in_the_voices_table_may_stand_without_a_recording(
     tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
