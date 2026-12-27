@@ -63,6 +63,12 @@ MISHEARD = {
     "233c983cfd6bf0868f720c9bd65ee643ca81a6403d78b775930ade1636e485a0": ("зо́шит", "зоши́т"),
     "59130733e7f655f98fb1c76aebf22e9e51e20e0d5ac28af757f795a4d1fa44c0": ("зо́шит", "зоши́т"),
     "fd971241a8c9caa6324cb28d1282520c511e682cde85a845c4c0d2bdb32feada": ("сім'я́", "сі́м'я"),
+    "0626525899aaab5d30a0e6cc1270a4c59a745b45aef38f26e1297214131f9548": ("те́бе", "тебе́"),
+    "a3715b68167a9c3acc4c9dc6e971424bde2564b366a0741ac36aa95531934951": ("те́бе", "тебе́"),
+    "9bcf83896ec7e4241cf980dd040124bf841dd299fd7658bc7d8afbf3a2f5ef11": ("те́бе", "тебе́"),
+    "616844cb1948f7c5a0f07793ce1c111ae8c2737a02e0cbf1af813826ae5ca892": ("те́бе", "тебе́"),
+    "a90a9f88311b942bc0a9530b0e7bb2c881c03758ee7f492fbd2b923b93c5f908": ("ме́не", "мене́"),
+    "2390f5747e619d6ca9fb36f286d392386f9b45a3251ab65f2603c447f35afa4a": ("ме́не", "мене́"),
 }
 # Recordings that are right although an “и” beside “й” measures near “і”: SHA-256 of the file and all its words. The
 # proof stands below the same table.
