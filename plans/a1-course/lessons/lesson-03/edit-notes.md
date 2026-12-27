@@ -61,3 +61,20 @@ Its notes brought more:
 ## After the second look at 38c87c91bf
 
 The same reader says the text is ready for the page. All five repairs hold, every exercise item has exactly one right answer, and every line of feedback is true. One matter of taste was left: in exercise 13, question 4, the feedback still said “You can ask хто about an animal too.” It now says “In Ukrainian, хто is the word for animals too”, as part 3 does.
+
+## The page, 27 December 2026
+
+The page was brought to the rules that lesson 1 follows since it is public. These are the changes against `lesson.md`.
+
+| Before | After | Why |
+| --- | --- | --- |
+| И or і with дім and дим | кіт and кит, with pictures | The recordings of дім and дим sound alike and are gone from lesson 1. Anna Ohoiko’s pair can be told apart. |
+| “Who’s in the photo?” held the story, the explanations and two exercises. | The story stands alone. “Who and where” has the explanations and exercises 9 and 10. | A teacher can read the conversation first and explain afterwards. |
+| Nothing about italics | One paragraph with *п*, *и*, *д*, *р*, *в*, *х* and three words | New letters are shown in italics as well. |
+| “Most women’s names end in -а … Many men’s names end in a consonant … Others end in -о” | “Many women’s names end in -а … Many men’s names end in a consonant, or in -о” | The clue is a tendency, and both sentences now say so in the same way. |
+| ні and не only inside a sentence | “In Ні, це не Дмитро́, ні means “no” and не means “not”.” | A learner who starts here has not seen the two side by side. |
+| одна́, одне́, дві: “one”, “two” | “one (for a coffee)”, “one (for a word)”, “two (for coffees)” | The word list shows when each form is used. |
+| Exercises 1 and 9: no word about the sound | “Tap each word to hear it, then …” | The words can be heard there. |
+| Exercise 2, question 4 had не, де and це, which end in the same vowel. | It has ні, де and це. | не alone is very short and is now explained with ні in part 4. |
+| Мене́ зва́ти Ні́на: one button with two voices | Two buttons | One recording, one speaker. |
+| Credits by voice only | Each word with its speaker and a link to its page | As in lesson 1. |

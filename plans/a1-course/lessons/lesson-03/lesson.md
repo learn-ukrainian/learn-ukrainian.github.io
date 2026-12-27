@@ -1,3 +1,5 @@
+<!-- The draft from which the page was built. The text of the page is site/src/data/a1/lessons/lesson-03/lesson.ts; edit-notes.md lists what changed since. -->
+
 # Lesson 3. Who is this?
 
 Nina’s still at Olena’s. They’re looking through photos on Olena’s phone.
