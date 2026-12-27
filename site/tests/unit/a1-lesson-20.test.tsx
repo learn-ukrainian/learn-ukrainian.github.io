@@ -105,6 +105,6 @@ test('the rehearsal cannot lose a turn or give it to the other speaker', () => {
   expect(talk.exchanges.map(({ speaker, text, translationEn, audioUrl }) => [speaker, text, translationEn, audioUrl]))
     .toEqual(table.table.map(([speaker, key, english]) => {
       const said = lesson.sounds[key.slice(1, -1)];
-      return [speaker, said?.text ?? key.replaceAll('**', ''), english, said?.url];
+      return [speaker, said.text, english, said.url];
     }));
 });

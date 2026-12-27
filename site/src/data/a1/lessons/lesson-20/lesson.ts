@@ -14,9 +14,9 @@ const nina = (uk: string, en: string) => line(uk, en, 'nina');
 
 export const recordings = {
   // The conversation at the album
+  'my-brother': line('Так, це мій брат.', 'Yes, that’s my brother.'),
   'marko-q': nina('Це теж твій брат?', 'Is this your brother too?'),
   'and-brother': line('А в те́бе є брат?', 'And do you have a brother?'),
-  'nina-sister': nina('Ні, нема́є. У ме́не є сестра́.', 'No, I don’t. I have a sister.'),
   'her-name': line('Як її́ зва́ти?', 'What’s her name?'),
   'lesia-q': nina('Ле́ся. А в те́бе є сестра́?', 'Lesia. And do you have a sister?'),
   no: { uk: 'Ні, нема́є.', en: 'No, I don’t.', voice: 'halia', source: commons + 'Uk-немає.ogg' },
@@ -72,7 +72,7 @@ export const recordings = {
   'her-daughter': line('Це її́ до́нька.', 'This is her daughter.'),
   'your-daughter': line('Це твоя́ до́нька?', 'Is this your daughter? (to one friend)'),
   'your-photo': line('Це твоє́ фо́то?', 'Is this your photo? (to one friend)'),
-  'your-kids': line('Це твої́ ді́ти?', 'Are these your children? (to one friend)'),
+  'your-kids': nina('Це твої́ ді́ти?', 'Are these your children? (to one friend)'),
   'our-photo': line('Це на́ше фо́то.', 'This is our photo.'),
   'our-kids': line('Це на́ші ді́ти.', 'These are our children.'),
   'polite-daughter': line('Це ва́ша до́нька?', 'Is this your daughter? (polite or plural)'),
@@ -90,14 +90,11 @@ const sound = (key: Key) => ({ url: `/audio/a1/lesson-20/${key}.mp3`, text: uk(k
 const cards = (...items: Key[]) => items.map(key => ({ ...sound(key), en: recordings[key].en }));
 const urls = (...items: Key[]) => Object.fromEntries(items.map(key => [uk(key), sound(key).url]));
 
-interface Turn { speaker: string; text: string; translationEn: string; audioUrl?: string; cell: string }
-const spoken = (speaker: string, key: Key): Turn => ({
+const spoken = (speaker: string, key: Key) => ({
   speaker, text: uk(key), translationEn: recordings[key].en, audioUrl: sound(key).url, cell: `{${key}}`,
 });
-/** No voice says the name clearly, so this line has no button. The reason is in voices.tsv. */
-const itsMarko: Turn = { speaker: 'Olena', text: 'Так, це Марко́.', translationEn: 'Yes, that’s Marko.', cell: '**Так, це Марко́.**' };
 const turns = [
-  spoken('Nina', 'marko-q'), itsMarko, spoken('Olena', 'and-brother'), spoken('Nina', 'nina-sister'),
+  spoken('Nina', 'marko-q'), spoken('Olena', 'my-brother'), spoken('Olena', 'and-brother'), spoken('Nina', 'no'), spoken('Nina', 'have-sister'),
   spoken('Olena', 'her-name'), spoken('Nina', 'lesia-q'), spoken('Olena', 'no'),
 ];
 
@@ -267,7 +264,7 @@ export const lesson: Lesson = {
       { scene: print('Marko') },
       { p: 'Nina’s finger moves across the print. It passes Olena and stops at the boy with fair hair. Her question has a word you know, {tezh} (too).' },
       { table: turns.map(({ speaker, cell, translationEn }) => [speaker, cell, translationEn]) },
-      { p: 'Each of them asks a question and each of them hears a “no”. Who has a sister, and who has two brothers?' },
+      { p: 'The boy is Olena’s brother **Марко́** (Marko). Each friend asks about the other’s family, and each of them hears a “no”. Who has a sister, and who has two brothers?' },
       { p: 'Nina has a sister, Lesia. Olena has Andrii and Marko, and no sister. If you cover the Ukrainian, which of Olena’s four lines can you still say?' },
     ] },
     { id: 'answers', title: 'Yes, I do. No, I don’t.', blocks: [
@@ -277,14 +274,14 @@ export const lesson: Lesson = {
         { ...roleCard('Nina', { brother: false, sister: true }), caption: 'Nina’s answers' },
       ] },
       { p: 'Suppose the first card is yours. A friend asks {ask-brother} “Do you have a brother?” You answer {yes} “Yes, I do.” The little word {ye} means “there is”. It belongs to the verb {buty} (to be), and a short “yes” brings it along.' },
-      { p: 'With Nina’s card the question is the same and the answer is {no} “No, I don’t.” In {nemaie} you can see **є** again at the end. It means “there isn’t”.' },
+      { p: 'With Nina’s card the question is the same and the answer is {no} “No, I don’t.” The word {nemaie} means “there isn’t”.' },
       { p: 'That reply is complete with **нема́є**. A noun after it would have to change its form, so for now the full stop is your friend.' },
       { heading: 'The full answer' },
       { p: 'You may want to say who you do have. The question and the answer have the same three parts.' },
       { head: ['You ask', 'Your friend answers'], table: [['{ask-brother}', '{have-brother}'], ['{ask-sister}', '{have-sister}']] },
-      { p: 'The beginning tells you whose family it is, **у те́бе** for a friend and **у ме́не** for yourself. Then comes **є**. The person you’re asking about comes last.' },
+      { p: 'The beginning tells you who has someone, **у те́бе** for a friend and **у ме́не** for yourself. Then comes **є**. The brother or sister comes last.' },
       { p: 'English starts with “I”. Ukrainian says something closer to “with me there is a sister”. It’s easiest to keep **у ме́не є** (I have) and **у те́бе є** (you have) as whole phrases and change only the last word. When the answer is no, the phrase is **У ме́не нема́є.** “I don’t have one.” It stops there too.' },
-      { p: 'You already know both words from introductions. {mene-zvaty} begins “My name is”, and {yak-tebe-zvaty} asks a friend “What’s your name?” There the stress is on the second syllable, **мене́** and **тебе́**. After **у** it moves to the first, **ме́не** and **те́бе**.' },
+      { p: 'You already know both words from introductions. {mene-zvaty} begins “My name is”, and {yak-tebe-zvaty} asks a friend “What’s your name?” There the stress is on the second syllable, **мене́** and **тебе́**. After **у** and **в** it moves to the first, **ме́не** and **те́бе**.' },
       { heading: 'A card for you' },
       { scene: scene('reader-and-cat') },
       { p: 'This reader has company, a {kit} (cat). The next card has a cat on it too.' },

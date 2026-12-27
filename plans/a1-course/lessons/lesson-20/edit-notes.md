@@ -6,7 +6,7 @@ Allow about 51 minutes. The seven parts take about 5, 6, 12, 7, 9, 7 and 5 minut
 
 ## Decisions while writing
 
-- Nina knows Andrii from lesson 18. The boy in the striped top gives her a reason to ask, and Olena’s answer brings her own question back. The conversation keeps the words of the plan. Olena’s second turn stands in two lines, so the learner can play her question alone.
+- Nina knows Andrii from lesson 18. The boy in the striped top gives her a reason to ask, and Olena’s answer brings her own question back. The conversation keeps the words of the plan. Olena’s second turn and Nina’s answer stand in two lines each, so the learner can play every sentence alone.
 - “Yes, I do” and “No, I don’t” come from two marked cards. Each mark has a word beside it, so nobody has to read an absence out of a picture.
 - The explanation compares the question and the answer side by side. It keeps **у ме́не є** and **у те́бе є** whole and mentions the move of the stress beside two phrases the learner already says.
 - The noun after **нема́є** waits, as planned. One sentence says why the reply stops there.
@@ -27,11 +27,11 @@ The big print and the portraits are those of lesson 18 and the cousins those of 
 
 Anna Ohoiko’s pages have **хло́пчик**, **ді́вчинка** and **маши́на**, so these three replace the Commons recordings of the plan. **У ме́не є брат.** and **У ме́не є сестра́.** join her **у ме́не** from a line about work with her **є**, **брат** and **сестра́**. Episode 6 of her podcast has the same questions. Its server refused the download, so nothing here comes from it. **Ні, нема́є.** joins two words by Halia Raptova.
 
-The other lines use the computer voice with the method and the transcription package that lesson 2 pins. The release of the package that is installed by default writes a stressed **а** with another sign, and the voice then half drops it. Olena has the voice she has in lesson 18. Nina says **Це ва́ші ді́ти?** as well as her own lines, so the vowel check has enough of her **і** to compare.
+The other lines use the computer voice with the method and the transcription package that lesson 2 pins. The release of the package that is installed by default writes a stressed **а** with another sign, and the voice then half drops it. Olena has the voice she has in lesson 18. Nina says **Це ва́ші ді́ти?** and **Це твої́ ді́ти?** as well as her own lines, so the vowel check has enough of her **і** to compare.
 
-The stress model hears “мене́” and “тебе́” in every clean take of **у ме́не** and **у те́бе**, also in both lines where Anna Ohoiko says **у ме́не** herself. It stopped only for takes with a stretched vowel, and those sounded like another word to the letter model. They were not used. In Nina’s first take of **У ме́не є сестра́.** the voice did climb on the second syllable, so the line was made again. Its first **е** is now more than twice as long as the second. The seven files need their own rows in the course README.
+The stress model hears “мене́” and “тебе́” in every clean take of **у ме́не** and **у те́бе**, also in both lines where Anna Ohoiko says **у ме́не** herself. It stopped only for takes with a stretched vowel, and those sounded like another word to the letter model. They were not used. Six files have their own rows in the course README, with the length of both vowels as proof. The two takes of Nina’s answer had no longer first vowel and were refused. Her answer now joins no new line. It plays **Ні, нема́є.** by Halia Raptova and **У ме́не є сестра́.** by Anna Ohoiko.
 
-**Так, це Марко́.** has no button. In the computer take the last vowel is weaker than the first, so the doubt of the model is fair. The reason is in `voices.tsv`.
+The plan has **Так, це Марко́.** for Olena’s first answer. In every computer take, and in the one recording by a person, the last vowel of the name is weaker than the first, so no button could teach its stress. Olena says **Так, це мій брат.** instead, and the name stands in print below the conversation. The reason is in `voices.tsv`.
 
 ## Language
 
