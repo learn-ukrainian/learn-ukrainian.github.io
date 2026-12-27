@@ -141,7 +141,9 @@ function joined(text: string) {
       ${strokes.map(({ d, x }) => `<path transform="translate(${x} 0)" d="${d}"/>`).join('')}</g>`,
   };
 }
-const links = (voice: string) => new Intl.ListFormat('en-GB').format(keys.filter(key => recordings[key].voice === voice).map(key => `[${uk(key)}](${recordings[key].source})`));
+const listed = new Intl.ListFormat('en-GB');
+const links = (voice: string) => listed.format(keys.filter(key => recordings[key].voice === voice).map(key => `[${uk(key)}](${recordings[key].source})`));
+const computerWords = listed.format(keys.filter(key => recordings[key].voice === 'computer-Leda' && !uk(key).includes(' ')).map(key => `**${uk(key)}**`));
 
 export const lesson: Lesson = {
   number: 24,
@@ -243,7 +245,7 @@ export const lesson: Lesson = {
       { p: 'When Nina asks what people are doing, she uses a different verb, {robyty} (“to do”). Listen again to the two questions she asks about the photos. {q-dad} {here-you}' },
       { p: 'This verb has different endings. Learn the next two questions as whole sentences. Use the first to ask a group what they’re doing, or to ask one person politely. Use the second to ask about other people.' },
       { table: [turn('To people', 'q-you'), turn('About people', 'q-they')] },
-      { p: 'In the first photo she could point at Marko and Sofiia. Olena’s answer has an ending you know.' },
+      { p: 'In the first photo Nina could point at Marko and Sofiia. Olena’s answer has an ending you know.' },
       { table: [turn('Nina', 'q-they'), turn('Olena', 'they-listen')] },
       { words: [{ ...cards('dytyna')[0], image: icon.child }, { ...cards('dity')[0], image: icon.children }] },
       { p: 'Sofiia alone is a {dytyna}. Sofiia and Marko together are {dity}.' },
@@ -339,7 +341,7 @@ export const lesson: Lesson = {
       { p: `Nina came in from the kitchen and took the empty chair. This time she’s reading too. Listen to Bohdan calling from the kitchen. ${quoted('dad-asks')}` },
       { p: 'Cover the two lines below. First, answer aloud as Nina for all four readers. Then, as Bohdan, tell Mariia in the kitchen what the four of them are doing. If you have a partner, take one part each. Play both lines to check. Which part of the verb changes when the speaker changes?' },
       { table: [turn('Nina', 'nina-together'), turn('Bohdan', 'dad-together')] },
-      { p: 'Think of someone you know. Imagine them reading, thinking or drawing. Say in Ukrainian what they’re doing.' },
+      { p: 'Think of someone you know. Imagine that person reading, thinking or drawing. Say in Ukrainian what he or she is doing.' },
       { p: 'Next time Nina will be at the front door, and Olena will be somewhere inside. What happens to a name when you call it out? That’s lesson 25.' },
     ] },
   ],
@@ -348,7 +350,7 @@ export const lesson: Lesson = {
     text: [
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads ${links('anna')}.`,
       `Halia Raptova reads ${links('halia')}. Nicolas Vion recorded her for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). The recordings from Wikimedia Commons and Ukrainian Lessons were trimmed and their volume adjusted.`,
-      `Some of the sentences are read by three computer-made voices from [Google Gemini](${gemini}), called Leda, Zephyr and Puck.`,
+      `Some of the sentences are read by three computer-made voices from [Google Gemini](${gemini}), called Leda, Zephyr and Puck. Leda also reads the single words ${computerWords}.`,
       'The reader and the cat are based on [an embroidered shirt from Berezna](https://honchar.org.ua/collections/detail/3275). The flower comes from [a watercolour](https://honchar.org.ua/collections/detail/2380) by Nadiia Bilokin. We drew the bandura from [an instrument from 1922](https://honchar.org.ua/collections/detail/2135). All three are in the Ivan Honchar Museum in Kyiv.',
       'Learn Ukrainian drew the pictures and the handwriting. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],

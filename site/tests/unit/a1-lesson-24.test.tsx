@@ -130,3 +130,15 @@ test('a reply about another person breaks the closing conversation', () => {
   });
   expect(lines).toEqual(['Nina: Що робить тато?', 'Olena: Тато читає.', 'Nina: Що вони роблять?', 'Olena: Вони слухають.', 'Nina: Ти читаєш?', 'Olena: Ні, я слухаю.']);
 });
+
+test('a word without its reader, or with the wrong one, gives a false credit', () => {
+  const readers: Record<string, string> = { anna: 'Anna Ohoiko', halia: 'Halia Raptova', 'computer-Leda': 'Leda' };
+  const words = Object.values(recordings).filter(({ uk }) => !uk.includes(' '));
+  const credits = lesson.credits!.text.map(text => ({ text, named: [...text.matchAll(/\[([а-яіїєґ'\u0301]+)\]|\*\*([а-яіїєґ'\u0301]+)\*\*/gi)].map(m => m[1] ?? m[2]) }));
+  for (const { uk, voice } of words) {
+    const naming = credits.filter(({ named }) => named.includes(uk));
+    expect(naming, uk).toHaveLength(1);
+    expect(naming[0].text, uk).toContain(readers[voice]);
+  }
+  expect(credits.flatMap(({ named }) => named).sort()).toEqual(words.map(({ uk }) => uk).sort());
+});

@@ -67,3 +67,9 @@ Editor: gpt-6.3-astra
 - Last photo (339–340) — Put Nina in the empty chair and give the solo instructions before the partner option.
 - Closing practice (342) — Make the task possible when nobody else is nearby.
 - Picture credits (352) — Give each drawing and its source a separate sentence.
+
+## After the reading of the changed lines
+
+- Closing practice — “That person” and “he or she”, because the lesson teaches **ду́має** and **малю́є** for one person only.
+- Two questions — Name Nina after the table.
+- Voices and pictures — Name Leda for the three single words she reads. The unit test compares every single word that has a recording with the names, in both directions.
