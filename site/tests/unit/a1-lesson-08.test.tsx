@@ -1,0 +1,146 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, expect, test } from 'vitest';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import FillIn from '@site/src/components/FillIn';
+import { layoutHandwriting } from '@site/src/components/letterStrokes';
+import { lesson, recordings } from '@site/src/data/a1/lessons/lesson-08/lesson';
+import type { LessonExercise } from '@site/src/trail-post/lesson/lesson';
+
+afterEach(cleanup);
+
+const blocks = lesson.parts.flatMap(part => part.blocks);
+const tasks = blocks.flatMap(block => 'exercise' in block ? [block.exercise] : []);
+function activity<K extends LessonExercise['kind']>(number: number, kind: K) {
+  const task = tasks[number - 1];
+  if (task?.kind !== kind) throw new Error(`Exercise ${number} must be ${kind}`);
+  return task as Extract<LessonExercise, { kind: K }>;
+}
+
+test('caption marking rejects a sentence initial and accepts the name, with word feedback and the right replay', () => {
+  const rows = activity(5, 'find').rows;
+  const answers = ['Марі́я', 'Ки́їв', 'Андрі́й', 'Украї́на'];
+  expect(rows).toHaveLength(answers.length);
+  rows.forEach((row, i) => {
+    const { container, unmount } = render(<MarkTheWordsActivity {...row} />);
+    fireEvent.click(screen.getByRole('button', { name: row.text.split(' ')[0] }));
+    fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
+    expect(container.textContent).toContain('incorrect');
+    fireEvent.click(screen.getByRole('button', { name: 'Try Again' }));
+    fireEvent.click(screen.getByRole('button', { name: answers[i] }));
+    fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
+    expect(container.textContent).toContain('all the correct words');
+    expect(container.querySelector('[data-say]')?.textContent).toContain(row.text);
+    unmount();
+  });
+});
+
+test('one spelling gap per recording, with both unstressed positions tested independently and the full name phrase preserved', () => {
+  const items = activity(7, 'fill-in').items!;
+  expect(items.map(item => item.sentence.indexOf('___'))).toEqual([1, 1, 6]);
+  expect(items.map(item => item.sentence.replace('___', item.answer))).toEqual(['Мене́ зва́ти …', 'вели́кий', 'вели́кий']);
+  for (const item of items) {
+    expect(item.sound?.text).toBe(item.sentence.replace('___', item.answer));
+    expect(item.options?.filter(option => option === item.answer)).toHaveLength(1);
+  }
+  expect(items[1].sound?.url).toBe(items[2].sound?.url);
+});
+
+test('the card cannot ask for an untaught trace or put the free copy before the model', () => {
+  const trace = activity(4, 'handwriting');
+  const previous = blocks[blocks.findIndex(block => 'exercise' in block && block.exercise === trace) - 1];
+  if (!('guide' in previous)) throw new Error('No guide next to the writing exercise');
+  const { letters, words } = previous.guide;
+  expect(trace.guided).toBe(true);
+  expect(trace.lines).toEqual([...letters.map(l => l.capital + ' ' + l.small), ...words]);
+  expect(trace.copy).toBe('Марія');
+  expect(words).toContain(trace.copy);
+  expect(trace.sounds.map(s => s.text.replaceAll('́', ''))).toEqual(words);
+  for (const word of words) expect(layoutHandwriting(word).strokes.length).toBeGreaterThanOrEqual([...word].length);
+});
+
+test('a right answer cannot replay another word, or only a part of its sentence or phrase, or credit two answers', () => {
+  for (const number of [1, 3, 8, 9, 10]) {
+    const questions = activity(number, 'quiz').questions!;
+    for (const question of questions) {
+      const winners = question.options.filter(o => o.correct);
+      expect(winners).toHaveLength(1);
+      const line = /___/.test(question.question) ? question.question.replace(/([.!?]) .*$/, '$1') : '___';
+      // One answer has no sound yet: no recording shows its stress, and voices.tsv says so.
+      const whole = winners[0].text === 'Ки́їв — столи́ця.' ? undefined : line.replace('___', winners[0].text);
+      expect(question.sounds?.[0].text).toBe(whole);
+      expect(question.optionWhy?.filter(Boolean)).toHaveLength(question.options.length);
+      expect(new Set(question.options.map(o => o.text)).size).toBe(question.options.length);
+    }
+  }
+  const wall = activity(8, 'quiz').questions!;
+  expect(wall.map(q => q.sounds?.[0].text)).toEqual(['мій кіт', 'моя́ ма́ма', 'моє́ мі́сто', 'мої́ дру́зі', 'мо́ре', undefined]);
+  expect(wall[5].options.find(o => o.correct)?.text).toBe('Ки́їв — столи́ця.');
+  expect(wall.every(q => q.image?.src && q.image.alt)).toBe(true);
+});
+
+test('all six spoken clues match the correct printed sign or message, with no synthetic single words', () => {
+  const task = activity(11, 'sort');
+  const tiles = Object.values(task.groups).flat().map(entry => typeof entry === 'string' ? entry : entry.text);
+  expect(tiles).toHaveLength(6);
+  const expected = {
+    'вхід': 'Марі́я', 'ви́хід': 'Андрі́й', 'туале́т': 'та́то',
+    'відчи́нено': 'магази́н', 'зачи́нено': 'кафе́', 'Добра́ніч!': 'дру́зі',
+  };
+  for (const [sign, clue] of Object.entries(expected)) {
+    expect(task.groups[sign]).toMatchObject([{ text: clue }]);
+  }
+  for (const tile of tiles) {
+    const clip = Object.values(lesson.sounds).find(s => s.text === tile);
+    expect(clip).toBeDefined();
+    expect(task.sounds?.[tile]).toBe(clip!.url);
+  }
+  for (const tile of tiles) {
+    expect(Object.values(recordings).find(({ uk }) => uk === tile)?.voice).not.toMatch(/^computer-/);
+  }
+});
+
+test('the first word of the question cannot teach a lower-case sentence opening, even on a wrong choice', () => {
+  const opening = activity(9, 'quiz').questions![0];
+  expect(opening.question).toMatch(/^___/);
+  for (const option of opening.options) expect(option.text).toMatch(/^\p{Lu}/u);
+  expect(opening.sounds?.[0].text).toBe('Хто це?');
+});
+
+test('the dictionary keeps each form of my with its own model noun', () => {
+  const entries = lesson.parts.at(-1)!.blocks.flatMap(block => 'list' in block ? block.list : []);
+  for (const pair of ['мій кіт', 'моя́ ма́ма', 'моє́ мі́сто', 'мої́ дру́зі']) {
+    const entry = entries.find(item => item.text === pair.split(' ')[0]);
+    expect(entry?.en).toContain(pair);
+  }
+});
+
+test('neighbouring spelling questions cannot disclose the other vowel in the prompt or the replay', () => {
+  const { container } = render(<FillIn items={activity(7, 'fill-in').items} englishOnly />);
+  const rows = container.querySelectorAll<HTMLElement>('[data-activity="fillin-question"]');
+  for (const [i, visible, answer, replay] of [[1, 'ли́к•й', 'е', 'вели́к•й'], [2, 'в•ли́к', 'и', 'в•ли́кий']] as const) {
+    const row = rows[i];
+    expect(row.textContent).toContain(visible);
+    const buttons = row.querySelectorAll<HTMLButtonElement>('[data-activity="fillin-chips"] button');
+    fireEvent.click([...buttons].find(button => button.textContent === answer)!);
+    expect(row.querySelector('[data-activity="answer-sound"]')?.textContent).toContain(replay);
+    expect(row.textContent).not.toContain('вели́кий');
+    expect(row.querySelector('[data-correct="true"]')).toBeTruthy();
+  }
+});
+
+test('ordinary spelling items leave the entire prompt and replay visible without a mask', () => {
+  const item = activity(7, 'fill-in').items[0];
+  const { container } = render(<FillIn items={[item]} englishOnly />);
+  expect(container.textContent).toContain('не́ зва́ти');
+  fireEvent.click(screen.getByRole('button', { name: item.answer }));
+  expect(container.querySelector('[data-activity="answer-sound"]')?.textContent).toContain('Мене́ зва́ти …');
+});
+
+test('Andrii or Mariia cannot change voice in the conversation, or speak a line that nobody hears', () => {
+  const rows = blocks.flatMap(block => 'table' in block ? block.table : []).filter(([who]) => who === 'Andrii' || who === 'Mariia');
+  expect(rows).toHaveLength(8);
+  for (const [who, line] of rows) {
+    const key = /^\{([^}]+)\}$/.exec(line)?.[1] as keyof typeof recordings;
+    expect(recordings[key]?.voice).toBe(who === 'Andrii' ? 'computer-Puck' : 'computer-Leda');
+  }
+});

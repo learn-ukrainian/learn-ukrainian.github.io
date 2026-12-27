@@ -1,0 +1,43 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "hist/konotop-1659",
+  "sha256": "1df8ebff99bc2829deeb8d7e40ec2fd47ba2c8a9b992f41a5cf9fdf3df27beab",
+  "files": {
+    "plans/history-drafts/konotop-1659/changes.md": "0744026432d0fb9bc576909424d875cdb56d9e051091d3b500430d99995f12a0",
+    "plans/history-drafts/konotop-1659/draft.md": "ded9cf4f2b55feb5e671517575144e1aa0b645010b6eab716cd51bedec48961e",
+    "plans/history-drafts/konotop-1659/fact-check.md": "5e8dfd2e8b3c9cf7144f1ef8b836228dd48dc882509dec3f5b21e79687e5e96b",
+    "plans/history-drafts/konotop-1659/render/draft.html": "0e5cf563302f344cfe32def185f3c8e4d2dda5ac564fa4332e73f7d39c30c6f8",
+    "plans/history-drafts/konotop-1659/scenes.md": "1ae771d093470ece7fc02d337f7c02c0cdbacb69a1b238012700b2f1fa134bba",
+    "plans/history-drafts/konotop-1659/sources.md": "07a736e7426cedc8eaac9406459cea958a96b2dcfcfe2de2f7d953c842c84ed1",
+    "site/src/data/history/lessons/konotop-1659/beauplan.webp": "8dc7deb5ffb997ae55ba74f9570b16d3b14f8f13fe00b41fd5b6fc1b7ec45b40",
+    "site/src/data/history/lessons/konotop-1659/beauplan@2x.webp": "8dc7deb5ffb997ae55ba74f9570b16d3b14f8f13fe00b41fd5b6fc1b7ec45b40",
+    "site/src/data/history/lessons/konotop-1659/coin.webp": "af8fa4b5098b35f86de8b49325fae5ad5d36ddfc36e2198e270100c01f6e8afd",
+    "site/src/data/history/lessons/konotop-1659/coin@2x.webp": "af8fa4b5098b35f86de8b49325fae5ad5d36ddfc36e2198e270100c01f6e8afd",
+    "site/src/data/history/lessons/konotop-1659/horse.webp": "cb5f0205f0d209e7407e17c4fdbff1f070e6668d85962291e96cc0727636a1de",
+    "site/src/data/history/lessons/konotop-1659/horse@2x.webp": "deb3953e664d20ed7c17f8ef12031c1528ebb7be8f45bec8bc588b70988c8110",
+    "site/src/data/history/lessons/konotop-1659/karach.webp": "69590e060a7fc6575706ac7d317873a8c88771a2c16ecc7d60b266824d5700ff",
+    "site/src/data/history/lessons/konotop-1659/karach@2x.webp": "69590e060a7fc6575706ac7d317873a8c88771a2c16ecc7d60b266824d5700ff",
+    "site/src/data/history/lessons/konotop-1659/lesson.json": "73bce9125fe315c05af4a653db815451d700604b4305a729da51b64a60e3348b",
+    "site/src/data/history/lessons/konotop-1659/plan.webp": "7acf64ddd1c4addcd4a4c60b49abfe447378bebfffcb395210ffda1ac357fd55",
+    "site/src/data/history/lessons/konotop-1659/plan@2x.webp": "f3e05ded9b2e6c905cc4bb0270326f35f6c97011a3876fd790a97da7fe4ed95f",
+    "site/src/data/history/lessons/konotop-1659/sabres.webp": "f59a278091dc9fba979617fbe42a738545f576a4a8fb89d5a8f084e08251c3d4",
+    "site/src/data/history/lessons/konotop-1659/sabres@2x.webp": "9e499429675fdef2785792f34253fbbf7f3163af99eabc0f2fa9deae79492a92",
+    "site/src/data/history/lessons/konotop-1659/stone.webp": "e3892eb7c5534b2e3f75385a5886d3c939b9dcc33086e88889927141c88d21fa",
+    "site/src/data/history/lessons/konotop-1659/stone@2x.webp": "b0e0f944c5cbd9a23c74567d2eaaa8434c9f0f29bcc43b20dfb3e3eb53bd643c",
+    "site/src/data/history/lessons/konotop-1659/vyhovskyi.webp": "1e51090433173f865e1bd4d6c32a02eaf442d33b33f14c89936dfba8c1ab0fb5",
+    "site/src/data/history/lessons/konotop-1659/vyhovskyi@2x.webp": "004bc5fcb127a40c9ea55e6dde2e19599ee45998a23d4054702aed7859356fec",
+    "site/src/data/history/lessons/konotop-1659/yezuch.webp": "47699751fafce2dd9353927fd06edc9dab1da551d6a2239398ffd555ed2dc32f",
+    "site/src/data/history/lessons/konotop-1659/yezuch@2x.webp": "4fdcc8c02d3467508ec37261489056e23e67d2aebc82e1992243f7f543f9896c",
+    "site/src/data/history/lessons/konotop-1659/yurii.webp": "2bad3a86754e1e07548bead1bc9d43c02e26bf201fc472f9ad258f11cd0a3f0e",
+    "site/src/data/history/lessons/konotop-1659/yurii@2x.webp": "2bad3a86754e1e07548bead1bc9d43c02e26bf201fc472f9ad258f11cd0a3f0e",
+    "site/src/data/language-checks/hist/konotop-1659.json": "508b615ea9ede8f146bdbd970e17e29079190d51fe4947e210c1f5d84d925b7c",
+    "site/src/data/source-checks/hist/konotop-1659.json": "93a0e884dc07502a50ba79c908d7387af7e250b3627688028c533a315a7120f2"
+  },
+  "shared": {
+    "plans/workflow/history.json": "52bb69a68b030d6aac29af63f633c091c0e4aa00c51eeee19b0648a7ccb935bf",
+    "site/src/data/history/eras.json": "22ddf7eed4f2f77a55c4cde9c0cb30723b10986d48fd4132bd3794e4e7ba6903",
+    "site/src/trail-post/shell/StoryReader.astro": "4991d262d8f64eaf009ef0e65f064f9c5ba4e9a74816999434c584c08914f4bf",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": "sha256-v2-b64:SQ78XavC31QaQr_RI87rwYS8ztgYLwBnFJ8B3YUgfgM"
+}

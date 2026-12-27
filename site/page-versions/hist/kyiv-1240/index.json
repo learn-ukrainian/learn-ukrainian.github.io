@@ -3,9 +3,17 @@
   "page": "hist/kyiv-1240",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "fef959c5b670cd49d121f4e9e39895bf986c9b1acad39181dfab13ddece8fcd0"
+    "date": "2026-12-27",
+    "change": "Уточнили, що розповідає літопис про облогу Києва і що знайшли під Десятинною церквою.",
+    "sha256": "39df62f3a9e5bcaf99dcc4d591d4db36f7ba89fb2602c6c040f76e9c21ccdc0b"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "fef959c5b670cd49d121f4e9e39895bf986c9b1acad39181dfab13ddece8fcd0",
+      "state": "former"
+    }
+  ]
 }

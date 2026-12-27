@@ -1,0 +1,134 @@
+{
+  "page": "hist/konotop-1659",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 588,
+      "of": 588,
+      "text": "2e5dccd6",
+      "faults": [],
+      "statements": 233,
+      "named": {
+        "wrong": 3,
+        "stronger": 8,
+        "reference": 5,
+        "uncheckable": 2
+      },
+      "settled_in": "#14398"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 25,
+      "of": 593,
+      "text": "0d5eef3a",
+      "faults": [
+        {
+          "words": "b957415e",
+          "kind": "stronger",
+          "said": "Козак Силка боронив від Виговського Зіньків, а в червні потрапив у полон.",
+          "why": "Neither Vyhovskyi's letter nor the Вістовий лист calls this prisoner a Cossack (the Вістовий лист calls him 'дейнецького гетьмана', leader of Barabash's deineky; only the separately and tentatively matched May colonel in Bulvinsky p. 452 is linked with Cossacks), and Vyhovskyi's letter calls him 'керівник оборони Зінькова' without explicitly stating he defended Zinkiv against Vyhovskyi.",
+          "settled": "corrected"
+        },
+        {
+          "words": "5bd03471",
+          "kind": "stronger",
+          "said": "Кінь на вулиці Братів Лузанів, тоді Братів Радченків, у Конотопі, знімок 2011 року ⟨https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BA%D1%83%D0%BB%D1%8C%D0…",
+          "why": "The cited Wikimedia Commons page names only 'вул Бр. Радченків' and says nothing about the street being renamed to 'Братів Лузанів', nor does any other source on the page.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 3,
+      "of": 593,
+      "text": "e1f912b0",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 593,
+      "text": "e1f912b0",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 75,
+      "of": 593,
+      "text": "e1f912b0",
+      "faults": [
+        {
+          "words": "8e2e46d2",
+          "kind": "wrong",
+          "said": "План міста: фортеця з бастіонами, поруч широка вода й болотисті береги.",
+          "why": "На плані показано фортецю з бастіонами та широку річку, але штрихи вздовж берегів — це гашури рельєфу (схили/укоси в шарі relief), а не умовні позначення боліт; «болотисті береги» на плані й у його легенді не зображені й не названі.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 7,
+      "of": 593,
+      "text": "10ac0b8e",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "when": "fd10739c",
+    "place": "0d02d973",
+    "title": "8ca9fb3f",
+    "label": "2fdfe988",
+    "period": "06b58c38",
+    "cover": "42b3d9fe 2097197b 748cae4c",
+    "nav": "1a28b8a8 b6ac9205 e3db4d50 adab11ce 55551a45",
+    "sections 1": "16094b84 5d8c682b db4a3506 a6381b53 e3e5e689 6328a564 68595e0a f27a7f8a 07d4a6a5 a37438c5 2f2d0e90 11686384 c76dae7e 96235670 44873047 d05ca55f 65342924 90edabed a432ff33 f6436961 50a175d9 eae9a08c 6b202e20 061ed42a 518f992a 6ec4b150 72d6049b 66d8a775 3943d018",
+    "sections 2": "d3068581 3ae9d723 385e4cb4 9f02f5dc 03d542b6 7974dee5 e51ffc2c 804c0376 dc37b9fa 2b56ddde 76199956 ec3ccc45 ff9f0e06 c191171d 0f656701 42bfafc4 d84a6c84 2a74c7b9 add498d0 b0719e4e 2b479d15 b95a798b 4a10fa74 a7efc70a c38c32a8 5ab0d879 4956e83f 91043043 4da8a5a2 06825ae5 ccf6a529 64b15a64 ad6061d7 a0499d8e 66fb138b 01a57d0a 41ed14f2 25d30ae5 75e6dfb8 0136a87c c99a1f12 0a2501af d588cc22",
+    "sections 3": "75cf647c 9aa193e9 76da73de 3a1be2d2 682666b8 97cf1a86 993c5421 eb0b4a6c 0095b712 aec07751 0f5519ce 540499b8 bdd21f0c",
+    "sections 4": "cb5d4c92 1f1edcfc 3c812260 0b8f241b 79869f05 1d7d3452 61db3b1d aa60da16 5a534792 8e647d21 2186515d 23df90d8 5b507f17 1fa093c7 c167053f 741c6307 a9b4af23 15ca8536 dbb431b1 d28fd602 eeb19484 d5f7fd02 2c06be3f 0c5830f0 1ba0d714 ee43dbc9",
+    "sections 5": "58bb5012 62f34505 ea986ee7 29aee368 db9bb922 d3a70506 4b712816 222138f2 18f2b9f5 6450f363 72d729ba 8b1ddee0 2bd3fec1 2235be5e 39d558f0 60016960 85d54fcc d3b186f4 cc5e5bd7 0d9245eb 55adb047 b6401d99",
+    "sections 6": "1673a9e0 1405c82d 7b198b00 aa033c17 0a4cdbe0 3dc425b7 2309a38e 6459c545 bb0f7fd8 421e7e93 b6e4abe6 bf423256 ecd626bf 5178629e be02f7e1 84a7b465 b47d92e5 b23c3e39 6e8b0ebc 1590c406 46567457 7769f9fd 3a0a13b1 2af5f28a e25382dc f937321d 2c2d7193 3becb0db 9d58bf7f afab9817 11e97997 64f8882b 10573902 0775ffb1 aac6bcbd c5587142 ea24f3d9 a88f0766 fab57ba8 ed5ea42a 8995b122 5de6114e 19f1bc73 bcd30992 01ef4b1f 9158bdb6 a3dfce04 af20d53e 24a3dc4a 6509eef4 a37f3ad7 49c5cd0f f0eb2072",
+    "sections 7": "69a547a1 0c2aa140 77cf4657 808de7ea 01eeeee0 49e1fb02 95918544 3a2d7ec6 8c9c281e f0d0658f 23e807e6 9304c487 ae591876 1a82459b 5d0c83aa 550bf7c4 efdc7610 5c47b0bf b8709867 a7a16000 20ea8c84 d07eadc9 9b5e74ac eb243021 eb94d585 58d7bf2c 341cbe45 9cd041c4 d50edcf5 4ed1b04f 729914cf 5f65f74d 942018a1 2024fa97 9522d62e 13c1f330 5806998c 7fe603e6 3b8aa865 80048ae5 ab02f377",
+    "sections 8": "1a06cc56 eb6652fb 0e442888 8df508fe acf589a4 055d6be0 9478e8a1 baf83cb5 5219088b 19196aca 8434503e f6ded7ec e73481da 1cb8c4d9 d9c0d73c 8cee47b0 9e9a9332 99822b93 e8685a7f c3586260 7fe49023 3cf5f76b ff2baa14 1fd39756 955afd80 5b56dfc4 34cd050b 195b0b75 7547ab71 5b1a2ac4 39d893ec 94430f53 0ba68fa6 5545e09d 1525dec0",
+    "sections 9": "7d1f44fd 38f20bdc 084f6784 72f4e771 cb4e43ab 2a3486e7 b65c087a b3c98728 e7481dec adce2f40 07f38436 42582c8f fe5b19b5 25d18b54 7aea2926 7285d79d 5a4ef590 f3d03225 13584045 2e494b81 7a8fcc62 e0dc9b68",
+    "sections 10": "79c2987a fb5f6481 de8bc39f 117fdd59 67c65a55 c741c974 e09197e7 1bebfd4a 7daba8d0 d7d1c877 5d51e463 5b77a083 a827f17d 03ad0677 539562d0 c76d1058 c505d2ac 3adac25c 7f4061ad a9ec3e9c 43ae522a dec240e7 3a593641 2b9f4603 921a209e 2b1ad8bb ea9a99a6 ef12c8bb 7dcd4adb b8b2db82 e0b76762 6558871c",
+    "sections 11": "3bc147d7 db72b6e7 2e62bbef 5652f88e 6a48384e dc3b8ca2 9876a4a8 78c21888 670ee5e5 0d37b2da 23739247 3a5c97b6 7e2169c9 9426510e e63480d9 f2012e51 18e72ac9",
+    "sections 12": "89d8777c d7ee2ef9 b5237bb5 929df107 6923df67 5b4ea5be 0bb9335a 5399bae8 326aaf1e f12191e8 742244e5 e1289d8b 5e00a8cc 7fc1c6b5 71b27f79 88138238 549f81cd 2152c13a 2841abe9 0c33f0fa a44457e6 99a1a279 0a08433a 6a96936c 5e90dc26 5b6a77e5 61f6ef04 1b6dc0f9",
+    "sections 13": "dc80643c df3f25e6 bfd01cd9 78cdd08e 62b4047b 36846832 1481b03a ab7635b0 f2e78a25 9149d35c a18546e3 a8b1cd52 508f3e64 b9788b86",
+    "sections 14": "ddf0c3d4 90e06bc9 84587b17 91337450 bdf1ab20 f27e07d6 c7d26053 c1d6df8e 602a1024 68b09da6 fa2c37fd 2870fb21 c2b52dc1 a237025b b519c715 f36d9489 ce6525e6 4f092bdf 80236fe2 3f70d966 77cc8da6 4e31b15c 6e3836c6 8eb5e89a ae490f94 41cfff61 b329f7da f99485c5 49094009 ae1b9ef2 44ab361f 6e763f27 2e8eb491 ab0bb6d0 8ad94343 10de22c7 3601cb20 ec9fd6a1 165693f6 08337c2c ffecd304 8b1fc6eb 4631cef2 4ea37443 ae6d33c6 f3c11263 f886df7c ec05507b 47ce9c93 e71b9974 db53e8ca",
+    "sections 15": "798dffbc 766cbce8 0a2d5042 a27cf5bc d7f7d9c3 8a8236a7 55e16c1b bf8a424a f83de5dc f97a30ae fb5c249d ce139e28 4ad35e50 250a5dbe 0ae820d0 6deff628 de212654 4633c5b8 d49069ec c9d92493 56c8bff7 5b8e6e91 20032a8e e0aa5774 f8d7b639 2db58007 c1778bbd cb84f7dd 368cc476 232acb84 febb71a9 fbe3500d 9674758e 04548306 3909ff62 23326df8 fee8be08 74dcd100 a13951cf a3bdcf56 f2f19761 219c2f4c 0bacd91b 3d3113b3 1d061524 93cd3e33",
+    "sections 16": "40318ce3 5d3ef5bb 6d4b163c 3e2e14ac bf54909f a2da3bc8 7a6dc4f8 f865ea62 91d37c29 42ad91b0 559bc5a2 f8dc5850 abbe86c5 b83e55e5 106b575e",
+    "sections 17": "6d5b4019 34a69932 44ea63cd 93b9d817 8b977dca d6ddb9e2 ab365645 c8ff9aed b16b5d77 1b667a04",
+    "sections 18": "1352c5fc 0e204f01 efa1ca88 f828e50a 49a50fef 2b36e5fc 6fe4c576 5714e5de 1b7e2c37 c63769ec 89685e2c 0f10a37a f1d9f462 e55985d5",
+    "sections 19": "bef7dce7 bc26438e 8a911c44 4d5859fc e940d1e9 ebe04705 4b898c65 36a3c802 c71859e2 61e44614 aba4ea72 d047daf4 0684d676 ad281c28 cbc3985c 80bff4a7 578fe82b 6ff22503 149ae78f f673fc6c 021fc03e 00e6fb4c ad369c2a 7b4037ef d66aa310 9ab76152",
+    "sections 20": "8baec4d2 34457398 7020a5c4 acf638ab b60f8e12 7578f3b7 d92ddede 425b1e9d 2e0d448f e9d9c14f 6d30c40f 02b29b82 5abdf434 eb3a41d4 d23f36ff d73d252a 9a203737 798cb853 8d5c81c3 78bf4652 e7f55c14 2f8441df d28237b7 73fd0d9c 973a2970",
+    "sections 21": "3e938393 b7cc3664 0a6f3da4 ae5ec062 53642b7f 1bc9a35e 728e7063 fa031cbe 8403c4e6 57eebb85 effb5489 e7dfb2f3 9e8879b0",
+    "whats_new": "93fc28c8 fa00ff85 6411ab4b 196f5eef 2319d097"
+  }
+}
