@@ -1522,9 +1522,9 @@
             {
               "type": "list",
               "items": [
-                "<strong>Виміряно:</strong> плями на плані, розміри вогнища, склад кісток, вік горошини. Це можна перевірити ще раз. <a href=\"https://doi.org/10.1371/journal.pone.0222243\">Поле</a> · <a href=\"https://elibrary.kubg.edu.ua/id/eprint/53483/2/Trypillia_vol1_2025.pdf#page=179\">Зерно</a>",
-                "<strong>Відтворено:</strong> малюнок з димом, макет, хату в Небелівці. Кожна така річ показує, як могло бути. <a href=\"https://be-ja.org/index.php/journal/article/view/be-ja-9-1-2019-61-90\">Дослід</a>",
-                "<strong>Припущено:</strong> учту біля ями, ляльковий театр, домовленості пастухів. Знахідки цьому не суперечать, та й цього не доводять. <a href=\"https://elibrary.kubg.edu.ua/id/eprint/53483/2/Trypillia_vol1_2025.pdf#page=94\">Учта біля ями</a> · <a href=\"https://nmiu.org/posts/716\">Театр</a>"
+                "<strong>Виміри:</strong> плями на плані, розміри вогнища, склад кісток, вік горошини. <a href=\"https://doi.org/10.1371/journal.pone.0222243\">Поле</a> · <a href=\"https://elibrary.kubg.edu.ua/id/eprint/53483/2/Trypillia_vol1_2025.pdf#page=181\">Зерно</a>",
+                "<strong>Відтворення:</strong> малюнок з димом, макет, хата в Небелівці. <a href=\"https://be-ja.org/index.php/journal/article/view/be-ja-9-1-2019-61-90\">Дослід</a>",
+                "<strong>Припущення:</strong> ляльковий театр, домовленості про пасовища. <a href=\"https://doi.org/10.15184/aqy.2022.32\">Пасовища</a> · <a href=\"https://nmiu.org/posts/716\">Театр</a>"
               ]
             }
           ],
@@ -1658,7 +1658,7 @@
             {
               "id": "w-kultura",
               "word": "трипі́льська культу́ра",
-              "meaning": "археологічна культура мідно-кам’яного віку й початку бронзового віку. Трипілля й Кукутень належать до однієї археологічної спільності. Її пам’ятки знаходять в Україні, Молдові й Румунії. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIu&amp;P21DBN=&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Trypilska_kra&amp;Z21ID=\">Енциклопедія історії України</a>"
+              "meaning": "археологічна культура мідно-кам’яного віку й початку бронзового віку. Трипілля та Кукутень належать до однієї археологічної спільності. Її пам’ятки знаходять в Україні, Молдові й Румунії. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIu&amp;P21DBN=&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Trypilska_kra&amp;Z21ID=\">Енциклопедія історії України</a>"
             },
             {
               "id": "w-radiovuhlets",

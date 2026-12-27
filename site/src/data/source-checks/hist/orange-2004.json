@@ -317,6 +317,20 @@
           "settled": "corrected"
         }
       ]
+    },
+    {
+      "page": "hist/orange-2004",
+      "date": "2026-12-27",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 4,
+      "of": 522,
+      "text": "65eb52d7",
+      "ids": "90b313cb 4ba7f1e0 2cb36881 6d656b6a",
+      "faults": []
     }
   ],
   "sentences": {
@@ -335,12 +349,12 @@
     "sections 7": "c4cd831b 0c3fcee3 29c16919 51664149 08cd5b1d 45c9241c 822d70df 50be1b5d dc8c1849 4c906293 33df9cd9 eebb73f8 84ce8faa 1699b3fd a605542d ff16309a 30a2f968 243c4a6f 62a7adae fcc270b1 6a36f6d0 3dcbe31c a9e1df91 96acb3f2 d6301825 32ae0214",
     "sections 8": "5d9675b1 86b95284 1ac2b6de 3271835a f7555c23 7d1d7581 b248b264 7a6627e1 568eb41b b3fce100 4e27e2e0 9a701ff1 aa34fdb4 957c2276 064b48ba e4d9e754 f29ea635 bd465b71 ac2cfcb9 62a6dc3a 7f56f084 4a355021 46042f7f 6b78d88b 03fe3a63 19ee1cac 280b027e c6e57054 93e1407b 6ed57baa 8887b0cf 62535e30 71ef3ed6 78d45131 5920612b 65f7602b f32ba13c",
     "sections 9": "3b452b71 eb3fc449 d4473104 82898c2e 7a0b1194 93a27e42 e17c8ba4 54257a36 f5d01bf7 fdfe69a4 4811278c 3d6de80d d0f7c312 b0a0a392 da3f70d9 f4ba6910 0d2331ef b4495f0d 15eb53b7 ec5eebfa 726d8087 1bb69760 ce71e9af c37d6552 8f3a7892 26bc937b a9b4f71e e387ed52",
-    "sections 10": "17a1cbf1 e332a282 84ffc032 c3f6788e aad967df 9d807c6b fcc0dd29 4de2608e 5226fcde 82ba1e11 2e3b7ec3 a6b046a2 5d72ed74 2a72c383 e18f2812 13f1e87c 25ba9628 a1a86048 523fb8d6 f76b6c19 fcddde5a aeb1bef6 03ea3f93 f2efdbd7",
+    "sections 10": "90b313cb e332a282 84ffc032 4ba7f1e0 aad967df 9d807c6b fcc0dd29 4de2608e 5226fcde 82ba1e11 2e3b7ec3 a6b046a2 5d72ed74 2a72c383 e18f2812 13f1e87c 25ba9628 a1a86048 523fb8d6 f76b6c19 fcddde5a aeb1bef6 03ea3f93 f2efdbd7",
     "sections 11": "592a7521 e0d9f489 b66d4bfb 5d09a0ae c1cd51d7 87e84d80 b89289d7 cc8a925b 3864b61b bb95c970 99f7f308 3d7a7deb 22cba056 fbca047c b784c97c 9dea8789 eeefe175 ea106381 97eed585 f14c8140 30c85a50 dbc14568 e09f27fd",
     "sections 12": "19d738c1 2e5738c2 c459af60 24a60f71 62bf1813 3206054c 0c320308",
     "sections 13": "2eb6106f 55df1e97 f7f76708 1cc5348e b4a68fdf 2da3c1ab 4ecfe3ed a241e38a b55a5a60 1846edca e0c6042c",
     "sections 14": "cc1058c4 4de2d400 87b310ea fca1467e e60fe103 cca6a367 af144837 ae1e150c 214ab7b9 674bd9d2 d4fba338 23aebb15 a9c27d4c c68de70f 9198df5c 3478dff6 dc1734c1 d553ee5f a0ac160f 8125dcf3 4925046c 2a9b130b 42a78099 1d258e43 d9cd3519 b7359272 1abf0c1b ee7b7dc8 63b7523b",
-    "sections 15": "61ec2775 8492682e 4c2bb33d d1cccda4 4083026f a061a58d 08b90c59 aa824eb8 c66ff268 2ea1b91d b095c6a2 9bbceb75",
+    "sections 15": "2cb36881 61ec2775 8492682e 4c2bb33d 6d656b6a d1cccda4 4083026f a061a58d 08b90c59 aa824eb8 c66ff268 2ea1b91d b095c6a2 9bbceb75",
     "sections 16": "3adccd47 0d4c0c25 c699ce10 5e9b89c1 a9e0e050 582e74a4 9bce1899 8560abad 2a1f9081 fb68bc9c 7334a4ce 5a8219f9 6fcfe945",
     "whats_new": "a567a4d1 314b2feb e6fae5ae 37600e3b 10dd78ed ca48a164"
   }

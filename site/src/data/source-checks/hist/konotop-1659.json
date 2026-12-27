@@ -134,6 +134,35 @@
       "text": "5d0de197",
       "ids": "33bfeeee 7be0aea2 5ac63c5a 88039589",
       "faults": []
+    },
+    {
+      "page": "hist/konotop-1659",
+      "date": "2026-12-27",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 14,
+      "of": 592,
+      "text": "8d0d00cb",
+      "ids": "5a69b461 990d118e 35f51a7d 083d47b5 11faa849 53971d91 94ef5f5f 14f6b202 03931e3a 4dc44827 85845081 0ff27e18 3c5dec0c 617e53d0",
+      "faults": [
+        {
+          "words": "127dfc6a",
+          "kind": "stronger",
+          "said": "1659, 11 лютого за старим стилем: 21 лютого.",
+          "why": "The named Lex article gives the date only as the night between 10 and 11 February 1659 (commemorated on 11 February) and does not state that this is Old Style or give the New Style date 21 February; no other source is named for Denmark's calendar.",
+          "settled": "kept: Lex, Stormen på København, dates the attack “Natten mellem den 10. og 11. februar 1659”. Lex, https://lex.dk/den_gregorianske_kalender, describes the 1582 change from 4 October to 15 October. The ten-day offset remained through 1659. Thus 11 February Julian was 21 February Gregorian."
+        },
+        {
+          "words": "cf8f0780",
+          "kind": "stronger",
+          "said": "1659, 11 лютого за старим стилем: Данці живуть за старим стилем, тож у них це 11 лютого.",
+          "why": "The named Lex article confirms the date 10–11 February 1659 (11 February), but never says that Denmark lived by the Old Style (Julian) calendar; no other source is named in the page or its source list for that claim.",
+          "settled": "kept: Lex, https://lex.dk/den_gregorianske_kalender, states “I Danmark har man siden 1700 brugt den gregorianske kalender.” The Danish calendar in 1659 was still Julian. Lex dates the storm to the night of 10–11 February."
+        }
+      ]
     }
   ],
   "sentences": {
@@ -158,11 +187,11 @@
     "sections 12": "7c14e03c d7ee2ef9 b5237bb5 929df107 6923df67 6cdae6ef 0bb9335a 5399bae8 326aaf1e 0a91f2c6 3a756f6e e1289d8b 5e00a8cc 7fc1c6b5 a40e08fc 88138238 549f81cd 2152c13a 2841abe9 0c33f0fa a44457e6 a742afe2 0a08433a 6a96936c 7a3dda05 45a28e0a 61f6ef04 6dabe5b6",
     "sections 13": "dc80643c df3f25e6 bfd01cd9 78cdd08e 62b4047b 36846832 1481b03a ab7635b0 f2e78a25 9149d35c a18546e3 a8b1cd52 508f3e64 b9788b86",
     "sections 14": "ddf0c3d4 90e06bc9 84587b17 91337450 bdf1ab20 f27e07d6 c7d26053 c1d6df8e 602a1024 68b09da6 fa2c37fd 2870fb21 c2b52dc1 a237025b b519c715 f36d9489 ce6525e6 4f092bdf 80236fe2 3f70d966 77cc8da6 4e31b15c 6e3836c6 8eb5e89a ae490f94 41cfff61 b329f7da f99485c5 49094009 ae1b9ef2 44ab361f 6e763f27 2e8eb491 ab0bb6d0 8ad94343 10de22c7 3601cb20 ec9fd6a1 165693f6 08337c2c ffecd304 8b1fc6eb 4631cef2 4ea37443 ae6d33c6 f3c11263 f886df7c ec05507b 47ce9c93 e71b9974 db53e8ca",
-    "sections 15": "53726bf8 766cbce8 0a2d5042 a27cf5bc d7f7d9c3 8a8236a7 55e16c1b bf8a424a f83de5dc f97a30ae fb5c249d ce139e28 4ad35e50 250a5dbe 0ae820d0 6deff628 de212654 4633c5b8 d49069ec c9d92493 56c8bff7 5b8e6e91 20032a8e e0aa5774 f8d7b639 2db58007 c1778bbd cb84f7dd d2b00348 1f931213 febb71a9 fbe3500d edc81de9 4c30bd77 6fe9ad3e 9674758e 04548306 74dcd100 a13951cf a3bdcf56 f2f19761 219c2f4c 0bacd91b 3d3113b3 1d061524 93cd3e33",
+    "sections 15": "5a69b461 766cbce8 0a2d5042 a27cf5bc 990d118e 35f51a7d 083d47b5 11faa849 53971d91 f97a30ae fb5c249d ce139e28 4ad35e50 250a5dbe 0ae820d0 6deff628 de212654 4633c5b8 d49069ec c9d92493 56c8bff7 5b8e6e91 20032a8e e0aa5774 f8d7b639 2db58007 c1778bbd 94ef5f5f 14f6b202 03931e3a febb71a9 fbe3500d edc81de9 4c30bd77 6fe9ad3e 9674758e 04548306 74dcd100 a13951cf a3bdcf56 f2f19761 219c2f4c 0bacd91b 3d3113b3 1d061524 93cd3e33",
     "sections 16": "40318ce3 5d3ef5bb 6d4b163c 3e2e14ac bf54909f a2da3bc8 7a6dc4f8 f865ea62 91d37c29 42ad91b0 559bc5a2 f8dc5850 abbe86c5 b83e55e5 106b575e",
     "sections 17": "6d5b4019 34a69932 44ea63cd 93b9d817 8b977dca d6ddb9e2 ab365645 c8ff9aed b16b5d77 1b667a04",
     "sections 18": "1352c5fc 0e204f01 efa1ca88 f828e50a 49a50fef 2b36e5fc 6fe4c576 5714e5de 1b7e2c37 c63769ec 89685e2c 0f10a37a f1d9f462 e55985d5",
-    "sections 19": "bef7dce7 bc26438e 8a911c44 4d5859fc e940d1e9 ebe04705 4b898c65 36a3c802 c71859e2 61e44614 aba4ea72 d047daf4 0684d676 ad281c28 cbc3985c 80bff4a7 578fe82b 6ff22503 149ae78f f673fc6c 021fc03e 00e6fb4c ad369c2a 7b4037ef d66aa310 9ab76152",
+    "sections 19": "4dc44827 bc26438e 8a911c44 4d5859fc e940d1e9 85845081 36a3c802 c71859e2 61e44614 aba4ea72 d047daf4 0684d676 ad281c28 cbc3985c 80bff4a7 578fe82b 6ff22503 149ae78f f673fc6c 021fc03e 00e6fb4c ad369c2a 4b898c65 0ff27e18 3c5dec0c 617e53d0",
     "sections 20": "5017cecc 34457398 7020a5c4 acf638ab b60f8e12 e12a4d26 d92ddede 425b1e9d 2e0d448f e9d9c14f 6d30c40f 02b29b82 5abdf434 eb3a41d4 d23f36ff d73d252a 9a203737 798cb853 8d5c81c3 78bf4652 e7f55c14 2f8441df d28237b7 73fd0d9c 973a2970",
     "sections 21": "3e938393 b7cc3664 0a6f3da4 ae5ec062 53642b7f 1bc9a35e 728e7063 fa031cbe 8403c4e6 57eebb85 effb5489 e7dfb2f3 9e8879b0",
     "whats_new": "93fc28c8 fa00ff85 6411ab4b 196f5eef 2319d097"
