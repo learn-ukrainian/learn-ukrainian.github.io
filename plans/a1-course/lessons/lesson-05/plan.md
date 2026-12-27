@@ -31,22 +31,25 @@ Proposed `main-text`. The editor opens. The request belongs to a conversation wi
 >
 > — Дя́кую!
 >
-> — До поба́чення!
+> — Ду́же дя́кую!
+>
+> — Будь ла́ска. До поба́чення!
 
-Give the learner a reason for the extra sentence. The editor points to the map after writing the name. On the way out, the editor hands back the magazine. Mariia’s longer thanks here is Ду́же дя́кую!
+Give the learner a reason for the extra sentence. The editor points to the map after writing the name. The editor thanks Mariia for the details and hands her a copy of the magazine. Mariia thanks the editor for the gift.
 
 ## Words
 
 - New for use from `words.tsv` — жи́ти (живу́), в (у), Украї́на, ду́же, шко́ла, жі́нка, чолові́к, повтори́ти (Повторі́ть!). Use the two verbs in the lines above. Keep infinitives in the dictionary.
 - Recognise ї́жа and журна́л. Use the food page of a magazine. A journal is also possible in a different picture.
 - Scheduled returns — дя́кувати (Дя́кую!), село́, до́брий, день, я, друг (по́друга, дру́зі), і (й), хліб, до поба́чення. Show the friends together and the loaf beside the village picture.
-- Also familiar — це, де, тут, так, будь ла́ска, the name exchange and the names Андрі́й and Марі́я. Ки́їв was on a card in lesson 1. The name question remains one formula until lesson 10.
+- Also familiar — це, де, тут, так, будь ла́ска, the name exchange and the names Андрі́й and Марі́я. Ки́їв was on a card in lesson 1. Lesson 3 introduced a friend’s name question by ear. Here the learner recognises the editor’s question as a whole and answers it. Leave the choice of address to lesson 10.
+- Word button “Як вас зва́ти?” — “What is your name?” Put this in the glossed word list outside the exercises. Keep the early form inside the question.
 
 ## One point
 
 The pin says Ки́їв. Give the learner the pin and Mariia’s half-finished line to complete from the model. Then show Ки́їв beside Я живу́ в Ки́єві. A label gives the place its name. Saying where someone lives changes the end here. Keep the whole answer together. No case table, free city substitution or conjugation. Keep у in the dictionary alongside в (Pravopys 2019 §23).
 
-Start the cards with ю in дя́кую, є in Ки́єві and ї in Украї́на. After a vowel each has a й sound before its vowel here. Connect ю and є to lesson 4’s я. After a soft consonant the first two give just the vowel, while ї always gives two sounds. Let the videos supply the other positions. Then ч in чолові́к, ш in шко́ла and ж in жі́нка. The old farewells and thanks can finally be read. Leave щ, ф, ґ and the apostrophe for lesson 6.
+Start the cards with ю in дя́кую, є in Ки́єві and ї in Украї́на. After a vowel each has a й sound before its vowel here. Connect ю and є to lesson 4’s я. After a soft consonant the first two give just the vowel, while ї always gives two sounds. Let the videos supply the other positions. Then ч in чолові́к, ш in шко́ла and ж in жі́нка. The old farewells and thanks can finally be read. Leave the last three letters and the apostrophe for lesson 6.
 
 ## Exercises
 
@@ -54,22 +57,22 @@ Start the cards with ю in дя́кую, є in Ки́єві and ї in Украї
 | --- | --- | --- | ---: |
 | 1 Missed words | Quiz | Pick the request, the repeated question and the thanks from situations | 3 |
 | 2 Six cards | WatchAndRepeat | Hear the six letters in Anna’s examples | 6 |
-| 3 Find the letter | MarkTheWordsActivity | Locate each new letter in the six card words | 6 |
+| 3 Find the letter | MarkTheWordsActivity | Space the letters of each card word so each is selectable. Play the whole word after the answer | 6 |
 | 4 Picture labels | Anagram | Rebuild їжа, школа, журнал, жінка from familiar pictures | 4 |
 | 5 Print and pen | ImageToLetter | Match each handwritten form to print | 6 |
 | 6 Joined writing | Handwriting | Trace six pairs, three words, then copy one unaided | 10 |
-| 7 Map or sentence | FillIn | Choose the place form for a heading and a spoken answer | 2 |
+| 7 Map or sentence | FillIn | Choose Київ or Києві for the map label and the city line. Use a single whole-word gap in each item | 2 |
 | 8 At the exhibition | MatchUpAloud | Match school, village, bread, food, man and woman to meanings | 6 |
 | 9 Stress | StressWords | Hear чоловік, школа, їжа and село with the accent hidden | 4 |
-| 10 At the desk | Order | Restore greeting with question, request, repeated question, answer | 4 |
-| 11 Your turn | DialogueBox | Ask again, supply a name, give the model city, say goodbye | 4 |
+| 10 At the desk | Order | Order four recorded cues from the scene — До́брий день!, Як вас зва́ти?, Мене́ зва́ти…, До поба́чення! | 4 |
+| 11 Your turn | Quiz | Take Mariia’s part aloud, then check the request, name, city and thanks against the picture | 4 |
 | 12 Another page | Quiz | Extra practice reading the friends, the magazine and two places | 4 |
 
-For 10 keep the greeting attached to the first question. For 11 allow a real name and the model address as role play. After a miss show the relevant letter or point to the pin and replay the line where available.
+For 3 use one spaced row per word, with the target letter as the key. For 5 play the corresponding card word. In 7 put the map and sentence above the two numbered gaps. Use `form-choice` with only the place word in each completed item. Play that word. In 10 give the editor’s greeting and the name exchange once each, skipping the interruption. In 11 let the learner supply a chosen name. Use the picture to check Mariia’s version. Replay the request from 1, Марі́я, Ки́єві and Ду́же дя́кую! separately. Give feedback for each choice.
 
 ## Handwriting
 
-Use Huselnikova’s *Zoshyt-shablon z pysma*, grade 1, Ranok, 2018, ISBN 978-617-09-0135-4, the second model in lesson 4. Compare both cases against the copybook before drawing. One short paragraph, then `HandwritingGuide` immediately before 6 and linked both ways (`guided: true`). For every pair show print and italics, the start dot, numbered arrows in stroke order, line heights, exit into the next letter and one faulty form beside the repair.
+Use Huselnikova’s *Zoshyt-shablon z pysma*, grade 1, Ranok, 2018, ISBN 978-617-09-0135-4, the second model in lesson 4. The page author compares both cases with the copybook, then adds the six missing drawings, arrows and teaching texts in `letterGuides.ts` against the joined shapes in `letterStrokes.ts`. One short paragraph, then `HandwritingGuide` immediately before 6 and linked both ways (`guided: true`). For every pair show print and italics, the start dot, numbered arrows in stroke order, line heights, exit into the next letter and one faulty form beside the repair.
 
 | Pair | What the drawing needs to make visible |
 | --- | --- |
@@ -108,11 +111,9 @@ These are source checks, not listening results. Anna Ohoiko’s [free Ukrainian 
 | подруга | [2022/05/70_druh_podruha_druzi.mp3](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/70_druh_podruha_druzi.mp3) · second word | Anna · © Ukrainian Lessons |
 | друзі | [2022/05/70_druh_podruha_druzi.mp3](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/70_druh_podruha_druzi.mp3) · third word | Anna · © Ukrainian Lessons |
 | і | [Uk-і.ogg](https://commons.wikimedia.org/wiki/File:Uk-%D1%96.ogg) | Halia Raptova · Shtooka · CC BY 3.0 US |
-| й | [Uk-й.ogg](https://commons.wikimedia.org/wiki/File:Uk-%D0%B9.ogg) | Halia Raptova · Shtooka · CC BY 3.0 US |
 | хліб | [2022/05/22_khlib.mp3](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/22_khlib.mp3) | Anna · © Ukrainian Lessons |
 | до побачення | [2022/04/23_do_pobachennia.mp3](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3) | Anna · © Ukrainian Lessons |
 | жити | [Uk-жити.ogg](https://commons.wikimedia.org/wiki/File:Uk-%D0%B6%D0%B8%D1%82%D0%B8.ogg) | Halia Raptova · Shtooka · CC BY 3.0 US |
-| в | [Uk-в.ogg](https://commons.wikimedia.org/wiki/File:Uk-%D0%B2.ogg) | Halia Raptova · Shtooka · CC BY 3.0 US |
 | у | [Uk-у.ogg](https://commons.wikimedia.org/wiki/File:Uk-%D1%83.ogg) | Halia Raptova · Shtooka · CC BY 3.0 US |
 | Україна | [2022/03/4_Ukraina-v-moiemy-sertsi.wav](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/03/4_Ukraina-v-moiemy-sertsi.wav) · first word | Anna · © Ukrainian Lessons |
 | дуже | [2022/04/10_duzhe_diakuiu.mp3](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/10_duzhe_diakuiu.mp3) · first word | Anna · © Ukrainian Lessons |
@@ -143,7 +144,8 @@ Letter videos (Ukrainian Lessons on YouTube, public, link or embed, whole video)
 
 - Повторі́ть, будь ла́ска. — [ULP 1-11](https://www.buzzsprout.com/1370836/episodes/5566309-ulp-1-11-ordering-drinks-in-ukrainian), 368.79–370.03 s.
 - Я живу́ в Ки́єві. — [ULP 1-37](https://www.buzzsprout.com/1370836/episodes/5566231-ulp-1-37-interview-2), 142.75–145.87 s. Both episode pages opened. Link only. These are unlistened search cues from the pack, with the speaker to confirm.
-- Мене́ зва́ти Марі́я. and the complete exchange have no matched continuous take. Read them. The question can replay exactly. Do not mix voices for an ear contrast. Use the full sentence for в.
+- Мене́ зва́ти Марі́я. and the complete exchange have no matched continuous take. Read them. The question can replay exactly. Play the thanks and the two parts of the farewell separately. Keep consonant letter names off word buttons. Use в in the city line.
+- Step 6 needs a complete, credited Anna Ohoiko or Commons take of the request for 1 and 11 and a clear city line for the map. The links alone cannot supply exercise audio. If a cue is unsuitable, source another permitted take before the sound check. Do not score a missing recording.
 
 ## Language checks
 

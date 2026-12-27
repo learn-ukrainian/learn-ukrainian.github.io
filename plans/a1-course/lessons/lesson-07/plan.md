@@ -55,16 +55,18 @@ At the door Mariia asks Кафе́ відчи́нено? The sign turns. Let the
 | 1 On the street | MatchUpAloud | Match café, shop, metro and restaurant to their labels | 4 |
 | 2 Where is the stress? | StressWords | Hear the stressed vowel in телефон, ресторан, метро, туалет | 4 |
 | 3 Through the right door | Quiz | Hear вхід and вихід once each in both door positions, one voice | 4 |
-| 4 Directions | FillIn | Supply тут or там from the speaker’s marked position in two maps | 4 |
+| 4 Directions | FillIn | Choose тут or там for near and far points on two maps | 4 |
 | 5 Before and after | Quiz | Choose the open or closed sign at the café and shop across two times | 4 |
-| 6 The voice | Quiz | Distinguish a statement, question and emphatic thanks without text first | 3 |
-| 7 Notices | GroupSort | Separate two restrictions, one warning and two opening states | 5 |
+| 6 The voice | Quiz | Hear Відчи́нено three ways in one voice. Choose report, question or exclamation without seeing the words | 3 |
+| 7 Notices | Quiz | Read the two restrictions, warning and opening states and identify their purposes | 5 |
 | 8 What now? | Quiz | Choose the action at the exit, closed shop and no-smoking sign | 3 |
-| 9 Two doors | Order | Restore greeting and question, correction, thanks and new question, confirmation | 4 |
-| 10 Ask inside | DialogueBox | Ask about the entrance, opening and toilet, then thank the speaker | 4 |
+| 9 Two doors | Quiz | Fill four pauses in the printed scene with вхід, ви́хід, там and так | 4 |
+| 10 Ask inside | Quiz | Ask aloud from the map, then check the key words вхід, відчи́нено, туале́т and дя́кую | 4 |
 | 11 A second street | TypeWords | Extra dictation of вхід, вихід, метро and ресторан | 4 |
 
-For 3 show identical doors with switchable live labels, no arrows. After the answer highlight the extra vowel in ви́хід and replay it. In 5 show the sign and ask what the reader can do, then reverse the task. In 7 never set the two equivalent prohibitions against one another. End with three handwritten signs on paper for the learner’s own café using the models. No new letter forms.
+For 3 put the word in the audio host with a neutral label. Use two maps with the entrance and exit labels reversed. Ask for the left or right door on each map. Keep arrows out of the picture. After the answer highlight the extra vowel in ви́хід and replay it. In 4 number the positions on the maps above four `form-choice` gaps. Play the complete one-word answers. In 5 show the sign and ask what the reader can do, then reverse the task.
+
+For 6 use an audio host per question with a neutral number and replay the same take after the answer. Give the three intentions in English. Reveal the final mark only in feedback. In 7 never set the two equivalent prohibitions against one another. In 7–8 play the key word of the sign after each answer, such as кури́ти in the first prohibition. In 9–10 play each answer word on its own. The spoken turns are for self-check. End with three handwritten signs on paper for the learner’s own café using the models. No new letter forms.
 
 ## Pictures
 
@@ -89,7 +91,7 @@ These are source checks, not listening results. Anna Ohoiko’s [free Ukrainian 
 | борщ | [2024/08/Борщ.wav](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2024/08/Борщ.wav) | Anna · © Ukrainian Lessons |
 | кафе | [Uk-кафе.ogg](https://commons.wikimedia.org/wiki/File:Uk-%D0%BA%D0%B0%D1%84%D0%B5.ogg) | Halia Raptova · Shtooka · CC BY 3.0 US |
 | телефон | [2022/04/50_telefon.mp3](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/50_telefon.mp3) | Anna · © Ukrainian Lessons |
-| фото | [LL-Q8798 (ukr)-Po ukraińsku (Andriana)-фото-.wav](https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Po_ukrai%C5%84sku_(Andriana)-%D1%84%D0%BE%D1%82%D0%BE-.wav) | Andriana · Lingua Libre · CC0 · prefix label, standalone take missing |
+| фото | [LL-Q8798 (ukr)-Po ukraińsku (Andriana)-фото-.wav](https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Po_ukrai%C5%84sku_(Andriana)-%D1%84%D0%BE%D1%82%D0%BE-.wav) | Andriana · Lingua Libre · CC0 · prefix only, excluded. Reuse the complete lesson 6 word |
 | ще | [Uk-ще.ogg](https://commons.wikimedia.org/wiki/File:Uk-%D1%89%D0%B5.ogg) | Halia Raptova · Shtooka · CC BY 3.0 US |
 | відчинено | Standalone take missing | See below |
 | зачинено | Standalone take missing | See below |
@@ -114,8 +116,8 @@ These are source checks, not listening results. Anna Ohoiko’s [free Ukrainian 
 | я | [2022/04/48_ya.mp3](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/48_ya.mp3) | Anna · © Ukrainian Lessons |
 | дуже дякую | [2022/04/10_duzhe_diakuiu.mp3](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/10_duzhe_diakuiu.mp3) | Anna · © Ukrainian Lessons |
 
-- For 3 use only Halia Raptova for both signs. A conversation containing the pair is missing.
-- For 6 use only Anna Ohoiko. Start with [Я тут.](https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2025/09/Я-тут.wav) (lesson 1 starts at 0.48 s), Де? and Ду́же дя́кую! from the table. Check the actual delivery before keying the emphasis. These have different words. The matched three readings of Кафе́ відчи́нено are missing. Use those for speaking from the scene, never fake a pitch contrast by joining words.
+- For 3 and 11, first test Halia Raptova’s Uk-вихід.ogg and Uk-вхід.ogg together with `.venv/bin/python -m scripts.a1_course.vowels list.tsv --page doubts.html`. Use the speaker key `halia` and mark ви́хід. Listen for a distinct stressed и. If either fails or the vowel blurs, step 6 must replace both with a clear pair in one permitted voice. Reuse the checked pair in lessons 8 and 9.
+- Exercise 6 needs three distinct takes of one word from one speaker — Відчи́нено. / Відчи́нено? / Відчи́нено! These takes are missing. Step 6 must source all three, confirm the intentions by ear without text and use separate files. The longer café lines are speaking models. A different question word, spliced audio or three labels on one recording would invalidate the task.
 - [FMU 1-18](https://www.youtube.com/watch?v=ULSJnVyCVu0) is the source pack’s lead for both opening signs. The title opened, the exact positions still need a listener. [FMU 1-20](https://www.buzzsprout.com/1370695/episodes/6508990-fmu-1-20-7-easy-ukrainian-phrases-you-can-use-from-day-one-5-minute-ukrainian) opened for Що це? at the pack’s unlistened 121.35–122.62 s cue. Link to the public originals.
 - Missing whole takes for Ува́га! as a warning, both smoking notices, Ще зачи́нено., Це вхід?, Ні, це ви́хід., Вхід там., Так, відчи́нено., А де тут туале́т?, Там. as a reply and the conversation. Use reading turns. Keep scored audio off the page until the recordings pass.
 
@@ -128,4 +130,4 @@ References — [unit 1, lesson 7](../../sources/unit-01.md#lesson-7-read-the-sig
 ## Open
 
 - Writer to choose the near and far positions on the second plan. The outline’s three intentions stay together.
-- Sound worker to check the emphasis, opening-sign cues and standalone photo audio. Same-sentence triple and conversation missing.
+- Step 6 needs the three deliveries, both opening signs and the standalone photo word from lesson 6. Exclude the prefix recording. Only credited Anna Ohoiko or Commons files pass the current page check. An episode link or an unapproved recording cannot fill a gap. Leave the sound step open until the required files pass.

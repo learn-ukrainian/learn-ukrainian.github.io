@@ -63,22 +63,22 @@ For spelling, listen to мене́ in the name phrase and to вели́кий. U
 | 2 By hand | ImageToLetter | Recognise handwritten т, и, д and г from earlier guides | 4 |
 | 3 Two versions | Quiz | Match handwriting to print for ім’я, місто, писати and журнал | 4 |
 | 4 Name and place | Handwriting | Trace М м, К к, Марія, Київ, місто, then copy Марія unaided | 6 |
-| 5 Initials | MarkTheWordsActivity | Find personal and place names inside four caption lines | 4 |
+| 5 Initials | MarkTheWordsActivity | Find personal and place names in four captions. Set `unit: "words"` on every row | 4 |
 | 6 Hear and see | StressWords | Locate stress in великий, маленький, писати and море | 4 |
-| 7 Hidden vowels | FillIn | Restore the first е of мене and the unstressed vowels of великий after study | 3 |
-| 8 On the wall | MatchUpAloud | Match four possessive chunks and the sea and capital captions to meanings | 6 |
-| 9 Another table | DialogueBox | Ask who, identify a parent, ask where and point oneself out | 4 |
-| 10 Make the card | Handwriting | Trace Марія and Київ, copy Київ, then use blank paper for the personal card | 3 |
+| 7 Hidden vowels | FillIn | Restore the first е in Мене́ зва́ти… and each unstressed vowel in вели́кий separately | 3 |
+| 8 On the wall | Quiz | Match four intact possessive chunks and two captions to pictures. Replay the pictured noun in each | 6 |
+| 9 Another table | Quiz | Speak both parts, then check хто, ма́ма, де and я against a second photo | 4 |
+| 10 Make the card | Quiz | Write the personal card on paper, then check a sample for name, city and capitals | 3 |
 | 11 After hours | GroupSort | Extra reading of five door signs and a bedtime message by context | 6 |
 
-Give a precise visual correction after a miss, such as the two dots over ї. Accept the personal card by self-check, outside the scored traces. Can someone read the chosen name, spot the capitals and distinguish the city from the word for city?
+In 1 use the four picture cues with the individual words ма́ма, та́то, я and кіт. In 2 play words containing each letter, such as та́то, писа́ти, дру́зі and га́рний. In 5 put one name inside each line and play that name. Use the whole Мене́ зва́ти… recording for the first gap in 7. The next two items each have one gap and the same complete вели́кий recording. In 8 use the nouns кіт, ма́ма, мі́сто, дру́зі, мо́ре and столи́ця. In 9 and 10 play the answer words separately. Give a precise visual correction after a miss, such as the two dots over ї. Accept the personal card by self-check, outside the scored traces. Can someone read the chosen name, spot the capitals and distinguish the city from the word for city?
 
 ## Handwriting
 
 Use Huselnikova’s *Mii pershyi zoshyt*, grade 1, part 1, Ranok, 2019, and the joins on pp. 62–63 used in lesson 4. Compare the capital starts with Vashulenko and Pryshchepa, part 1, pp. 30 and 38–39. For the later shapes use Huselnikova’s *Zoshyt-shablon z pysma* (2018). Draw anew after comparison. No handwriting video.
 
-- Immediately before 4, a short paragraph and `HandwritingGuide` for М м and К к. Show the start point and numbered arrows down and up each stem, capital and small heights, the exit into а or и, and a cramped join beside the repair. Show Марія, Київ and місто joined. Highlight the descending р, the dot of і, both dots of ї and the arches of т beside the italic form.
-- Immediately before 10, repeat the guide with the two names only as joined models. Show how to lift the pen between words. Link each guide to its practice and back (`guided: true`). The finished card uses normal handwriting without teaching accents. Offer the model name when the learner does not yet know a Ukrainian spelling for their own.
+- Immediately before 4 give one short paragraph, then the page’s only `HandwritingGuide` and `Handwriting` pair, linked both ways (`guided: true`). Use `letterGuides('М', 'К')` for М м and К к. Follow the start dots, numbered arrows, heights, joins and corrected mistakes. Show Марія, Київ and місто joined. Highlight the descending р, the dot of і, both dots of ї and the arches of т beside the italic form.
+- At 10 use the quiz instruction for the paper task. Leave a space between words, lifting the pen. Check the sample with Марія, Київ and місто as the three recorded words. The finished card uses normal handwriting without teaching accents. Offer the model name when the learner does not yet know a Ukrainian spelling for their own.
 
 ## Pictures
 
@@ -87,7 +87,7 @@ Use Huselnikova’s *Mii pershyi zoshyt*, grade 1, part 1, Ranok, 2019, and the 
 | Cover | New. A café table with loose prints, a card and a pen, seen from above | Keep the card blank until the writing model |
 | Conversation | `family-photo` as introduction, then a new snapshot of two parents, a child at the edge and a cat | Allow each speaker’s pointing turn |
 | Captions | `letter-and-paper-boat` plus new crops of the sea, Kyiv, a large shop and a small cat | Let a reader choose a picture by the words |
-| Self-check | New. Ruled card with removable guides and a plain card beside it | Separate tracing from free writing |
+| Self-check | New. Ruled sample and a plain card beside it | Separate tracing from free writing |
 
 Give both palettes the same readable contrast. Letter shapes and answers belong in the guide layer.
 
@@ -154,4 +154,4 @@ References — [unit 1, lesson 8](../../sources/unit-01.md#lesson-8-my-name-by-h
 
 - Writer to choose the card ruling and test whether the guide and blank both fit a phone.
 - The outline’s city sentence becomes a caption because it works better in writing than as a conversational reply.
-- Sound worker to check the four-form cue and the two opening signs. The original conversation remains a reading.
+- Sound worker to check the four-form cue and reuse the checked entrance, exit and opening signs from lesson 7. The two missing opening words need credited Anna Ohoiko or Commons audio before the sound step passes. The original conversation remains a reading.
