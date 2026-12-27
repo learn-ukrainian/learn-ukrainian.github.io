@@ -14,7 +14,9 @@ const linen = `<rect width="600" height="340" fill="@deep" stroke="none"/>
   ${repeat(2, n => place(0, n ? 314 : 26, repeat(13, i => place(48*i, 0, flower, .85))))}
   <path d="M0 52H600M0 288H600" stroke="@gold"/>`;
 const soup = `<ellipse rx="104" ry="35" fill="@red"/>
-  <path d="M-78 -8l25 -6m-15 24l16 5m29 -32l27 2m25 31l20 -8m18 -17l12 5" stroke="@roof" stroke-width="8"/>
+  <path d="M-93 -9Q-86 -3 -72 -5T-46 -7L-46 -1Q-61 -4 -68 0T-91 2Z" fill="@roof" stroke="none" opacity=".58"/>
+  <path d="M-83 -13q6 4 15 0t23 -3m-12 11 5 1" fill="none" stroke="@gold" stroke-width="1.5" opacity=".6"/>
+  <path d="M-68 10l16 5m29 -32l27 2m25 31l20 -8m18 -17l12 5" stroke="@roof" stroke-width="8"/>
   <path d="M-42 2Q-22 -18 13 -9T42 0Q35 12 3 12T-21 1Q-19 -5 -4 -4" fill="none" stroke="@milk" stroke-width="7"/>
   <path d="M-3 -13L35 11M19 1L25 -10M24 4L38 -4M16 -1L0 3M9 -5L8 -14" stroke="@green" stroke-width="4"/>`;
 const bowl = `<path fill="@green" d="M-110 0Q-94 75 -33 81H33Q94 75 110 0Z"/>
@@ -51,12 +53,12 @@ function portrait(woman: boolean) {
       '<path d="M-47 10Q-28 41 0 31Q32 37 47 7Q41 58 0 58Q-41 56 -47 10" fill="@line"/>'}`;
 }
 
-export const closeUp = draw('On a phone screen a white swirl crosses a patch of beetroot red beside a few green strokes.',
+export const closeUp = draw('A phone screen filled with a patch of bright red and a few darker red streaks.',
   linen + `<rect x="64" y="65" width="472" height="210" rx="28" fill="@line"/>
-  <svg x="98" y="78" width="418" height="184" viewBox="-51 -22 102 44" overflow="hidden">${soup}</svg>
+  <svg x="98" y="78" width="418" height="184" viewBox="-90 -16 42 18" overflow="hidden">${soup}</svg>
   <circle cx="81" cy="170" r="5" fill="@sky"/>`);
 
-export const counter = draw('Mariia, in a white blouse and red necklace, serves the red soup at the café. The swirl of cream and dill is in the middle of the bowl.',
+export const counter = draw('Mariia, in a white blouse and red necklace, serves the red soup at the school. The swirl of cream and dill is in the middle of the bowl.',
   `<rect width="600" height="340" fill="@wall"/><path d="M25 16H575V228H25Z" fill="@sky"/>
   <circle cx="114" cy="95" r="42" fill="@glow"/>
   <path d="M25 180L108 131L187 180L305 108L415 163L489 128L575 179V228H25" fill="@hill"/>

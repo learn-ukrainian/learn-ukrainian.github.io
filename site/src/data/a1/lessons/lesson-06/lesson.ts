@@ -28,9 +28,9 @@ const own = {
   alfavit: halia('алфа́віт', 'alphabet'),
   dzhem: halia('джем', 'jam'),
   dva: ohoiko('два', 'two', 'ph-numbers/'),
-  dvi: ohoiko('дві', 'two (feminine)', 'ph-numbers/'),
+  dvi: ohoiko('дві', 'two (as in two letters)', 'ph-numbers/'),
   zvuk: halia('звук', 'sound'),
-  litera: halia('лі́тера', 'letter'),
+  litera: halia('лі́тера', 'letter of the alphabet'),
   zhyty: halia('жи́ти', 'to live'),
   zhinka: halia('жі́нка', 'woman'),
   cholovik: ohoiko('чолові́к', 'man', 'ph-essential/'),
@@ -41,13 +41,13 @@ const own = {
   warm: ohoiko('Ду́же дя́кую!', 'Thank you very much!', 'ph-essential/'),
   ty: ohoiko('ти', 'you (to a friend)', 'ph-essential/'),
   mariia: { uk: 'Марі́я', en: 'Mariia', voice: 'zhenia', source: commons + 'Uk-Марія.ogg' },
-  kyievi: { uk: 'Ки́єві', en: 'Kyiv (in Kyiv)', voice: 'bicolino', source: commons + 'LL-Q8798_(ukr)-Bicolino34-Києві.wav' },
+  kyievi: { uk: 'Ки́єві', en: 'Kyiv (as in в Ки́єві)', voice: 'bicolino', source: commons + 'LL-Q8798_(ukr)-Bicolino34-Києві.wav' },
 };
 
 export const recordings = {
   ...own, borshch: { ...first.borshch, en: 'borshch (beetroot soup)' }, gudzyk: first.gudzyk,
   shkola: first.shkola, hotel: first.hotel, andrii: first.andrii, kyiv: first.kyiv, den: first.den, khto: first.khto,
-  ya: first.ya, de: first.de, tut: first.tut, tak: first.tak, metro: first.metro,
+  ya: first.ya, de: first.de, tut: first.tut, tak: first.tak, abetka: first.abetka,
   'vowel-a': { ...first['vowel-a'], en: 'and' }, 'vowel-u': { ...first['vowel-u'], en: 'in' },
 };
 type Key = keyof typeof recordings;
@@ -79,7 +79,7 @@ const views = [
   ask('Що це? A spoon appears at the edge of the red patch. There’s a swirl of cream and a sprig of dill.', 'borshch', [
     ['Це борщ.', 'The spoon is in a bowl of borshch, a beetroot soup.'],
     ['Це джем.', 'Jam could be just as red. The dill is the clue to a savoury dish.'],
-    ['Це кафе́.', 'The café is where the picture was taken. The question is about the dish.'],
+    ['Це кафе́.', 'The café is where Mariia and Andrii are sitting now. The question is about the dish.'],
   ]),
   ask('А хто це? And who’s this? The woman serving lunch recognises herself. What does she say?', 'ya', [
     ['Це я!', 'She recognises herself. Це я! means “It’s me!”'],
@@ -95,7 +95,7 @@ const models = [
 const sort = {
   groups: {
     'One sound': [
-      { text: recordings.gudzyk.uk, why: 'The third and fourth letters in ґу́дзик go together.' },
+      { text: recordings.gudzyk.uk, why: 'The third and fourth letters in ґу́дзик give one sound.' },
       { text: recordings.dzhem.uk, why: 'The first two letters of джем give a single sound.' },
     ],
     'Two sounds': [
@@ -123,8 +123,8 @@ const handwriting = [
     ['ш', 'The three strokes of ш end without a loop.'], ['ц', 'Only two downstrokes come before the loop in ц.']),
   hand('telefon', 'ф', 'Two ovals with a long stroke between them', 'The long stroke of ф goes between two ovals.',
     ['о', 'There’s only one oval in о.'], ['р', 'The long stroke of р has no oval on the left.']),
-  hand('gudzyk', 'ґ', 'A short wave with a raised tip above it', 'The raised tip identifies ґ.',
-    ['г', 'The wave of г has nothing above it.'], ['й', 'The short mark of й sits over the shape of и.']),
+  hand('gudzyk', 'ґ', 'A slanting downstroke with a hook at the bottom and a short top stroke that turns up on the right', 'The tip of the top stroke turns up in ґ.',
+    ['г', 'Handwritten г is a wave with no stroke across the top.'], ['й', 'The short mark of й sits over the shape of и.']),
 ];
 
 const runs: [string, Key, string, string][] = [
@@ -134,7 +134,7 @@ const runs: [string, Key, string, string][] = [
 const gaps = runs.map(([run, key, a, b]) => {
   const [left, middle, right] = run.split(' ');
   return ask(`${left}  ___  ${right}`, key, [middle, a, b].map(letter => [
-    letter, letter === middle ? `${run}. The middle letter occurs in ${recordings[key].uk}.` : `${letter} falls outside this group. The order is ${run}.`,
+    letter, letter === middle ? `${run}. The middle letter is in ${recordings[key].uk}.` : `${letter} doesn’t go here. The order is ${run}.`,
   ]));
 });
 const files: Key[] = ['telefon', 'yizha', 'borshch', 'kafe', 'gudzyk'];
@@ -148,9 +148,9 @@ function ending(key: Key, last: string, a: Choice, b: Choice) {
   return ask(`Which letter ends **${word}**?`, key, [[last, `The last letter in ${word} is ${last}.`], a, b]);
 }
 const endings = [
-  ending('borshch', 'щ', ['ш', 'The last letter has a tail.'], ['ч', 'The final two sounds share one letter.']),
-  ending('telefon', 'н', ['ф', 'The ф is in the middle.'], ['о', 'One consonant follows the stressed о.']),
-  ending('kafe', 'е', ['є', 'The final letter has a straight back.'], ['ф', 'There’s a vowel after ф.']),
+  ending('borshch', 'щ', ['ш', 'The last letter has a tail, and ш doesn’t.'], ['ч', 'You hear ш and ч at the end, but one letter, щ, stands for both.']),
+  ending('telefon', 'н', ['ф', 'The ф is in the middle.'], ['о', 'There’s one more letter after о.']),
+  ending('kafe', 'е', ['є', 'The top loop of е is closed. In є it’s open on the right.'], ['ф', 'There’s a vowel after ф.']),
   ending('imia', 'я', ['’', 'The apostrophe sits before the final vowel.'], ['а', 'After the apostrophe, one letter gives й and а.']),
 ];
 
@@ -164,31 +164,31 @@ const questions = (['zhinka', 'cholovik', 'yizha', 'telefon'] as const).map((key
 });
 const polite = [
   ask('Mariia gives her city in the caption. Я живу́ в ___.', 'kyievi', [
-    ['Ки́єві', 'В Ки́єві means “in Kyiv”. The city name ends in і here.'],
-    ['Ки́їв', 'Ки́їв is the name on the map. In this line the ending changes.'],
+    ['Ки́єві', 'The words в Ки́єві mean “in Kyiv”. The city name ends in і here.'],
+    ['Ки́їв', 'Ки́їв is the name on the map. In this line the form changes.'],
     ['тут', 'Тут means “here”. It doesn’t name the city.'],
   ]),
   ask('The grinder drowns out the price. You ask politely to hear it again. Повторі́ть, ___.', 'please', [
     ['будь ла́ска', 'Повторі́ть, будь ла́ска means “Please say that again.”'],
-    ['дя́кую', 'That would thank the person. The missing words mean “please”.'],
-    ['добра́ніч', 'This farewell is for bedtime.'],
+    ['дя́кую', 'Дя́кую means “thank you”. The missing words mean “please”.'],
+    ['де', 'Де asks “where?” Here you need the words for “please”.'],
   ]),
   ask('You’ve heard the price this time. How do you thank the person warmly? Ду́же ___!', 'thanks', [
     ['дя́кую', 'Ду́же дя́кую! means “Thank you very much!”'],
-    ['будь ла́ска', 'These two words made the request polite.'],
-    ['ще', 'Ще means “still” in the phone call.'],
+    ['будь ла́ска', 'Here будь ла́ска means “please”. The missing word means “thank you”.'],
+    ['тут', 'Тут means “here”. Which word thanks the cashier?'],
   ]),
 ];
 const call = [
   ask('The line goes quiet. Which word in **Ти ще тут?** means “here”?', 'tut', [
-    ['тут', 'Тут is “here”. On the phone, “Are you still there?” is the natural English question.'],
+    ['тут', 'Тут means “here”. In English we’d ask “Are you still there?” on the phone.'],
     ['ще', 'Ще means “still” here.'], ['ти', 'Ти is “you” to a friend.'],
   ]),
   ask('Mariia is still on the line. Which word confirms it?', 'tak', [
     ['Так.', 'Так means “yes”. Andrii now knows she can hear him.'], ['Де?', 'Де asks “where?”'], ['Хто?', 'Хто asks “who?”'],
   ]),
   ask('They’re both off to bed. What does Andrii say back?', 'dobranich', [
-    ['Добра́ніч!', 'Both friends can wish each other a good night.'],
+    ['Добра́ніч!', 'Добра́ніч! means “Good night!” The reply is the same word.'],
     ['Де телефо́н?', 'He’s already using the phone. This asks where it is.'],
     ['А хто це?', 'That asks who someone is. He knows he’s talking to Mariia.'],
   ]),
@@ -202,7 +202,7 @@ const extra = [
   ask('Which letter will you file the phone under?', 'telefon', [
     ['Т', 'Телефо́н starts with т.'], ['Ф', 'The ф comes after the second е.'], ['Н', 'The н is at the other end.'],
   ]),
-  ask('Which letter comes immediately before that initial?', 'telefon', [
+  ask('Which letter comes just before that one in the alphabet?', 'telefon', [
     ['С', 'The three neighbours are С Т У.'], ['У', 'У comes immediately after Т.'], ['Р', 'There’s one letter between Р and Т.'],
   ]),
 ];
@@ -210,7 +210,7 @@ const extra = [
 const listed = new Intl.ListFormat('en-GB');
 function credits(voice: string) {
   return listed.format(Object.values(recordings).filter(r => r.voice === voice)
-    .map(r => `[${r.en}](${encodeURI(r.source)})`));
+    .map(r => `[“${r.en}”](${encodeURI(r.source)})`));
 }
 const pages: Record<string, string> = {
   'ph-essential/': 'essential phrases', 'ph-language/': 'language', 'ph-food/': 'food',
@@ -244,11 +244,11 @@ export const lesson: Lesson = {
     {
       id: 'close-up', title: 'The red patch',
       blocks: [
-        { p: 'The window says {kafe}, “café”. There’s {dzhem}, jam, on the table and {borshch}, beetroot soup, on the menu. Either could account for all that red.' },
+        { p: 'The window says {kafe}, “café”. There’s {dzhem}, jam, on the table and {borshch}, beetroot soup, on the menu. Which one is the red patch in the photo?' },
         { p: '“{What} {thisQuestion}” Andrii asks, pointing at the red patch. Then a woman’s face comes into view. “{And} {khto} {thisQuestion}” And who’s this? Mariia laughs. She knows that face.' },
         { exercise: { kind: 'quiz', name: 'Two views', instruction: 'Say each question aloud. Choose Mariia’s reply, first about the dish and then about the woman.', questions: views } },
         { scene: counter },
-        { p: 'It’s a lunch at the school last year. Mariia is the one serving the soup.' },
+        { p: 'The photo shows lunch at the school last year. Mariia is the one serving the soup.' },
         { table: [
           ['{What} {thisQuestion}', 'What’s this?'], ['{This} {borshch}.', 'It’s borshch.'],
           ['{And} {khto} {thisQuestion}', 'And who’s this?'], ['{This} {ya}!', 'It’s me!'],
@@ -264,53 +264,53 @@ export const lesson: Lesson = {
         { p: 'Andrii puts his {telefon}, his phone, on the table. The word for a photo is **фо́то**. Both words have **ф**, and so does the sign in the window, **КАФЕ**.' },
         { scene: scene('tailor') },
         { p: 'Something rolls out from under the phone. A {gudzyk}, a button, has come off Andrii’s coat. The tailor next door can sew it back on.' },
-        { p: 'In print, **Г** and **Ґ** have separate places in the alphabet. The top of **Г** in {hotel} (“hotel”) is flat. The tip of **Ґ** in {gudzyk} turns up. Each has its own sound.' },
+        { p: '**Г** and **Ґ** are two different letters, each with its own sound. In print, the top of **Г** in {hotel} (“hotel”) is flat. The tip of **Ґ** in {gudzyk} turns up.' },
         { alphabet },
         { p: 'In italics the three pairs are *Щ щ*, *Ф ф* and *Ґ ґ*. The little tail of *щ* drops below the line. In *ф* the long stroke goes between two ovals. The raised tip is still there in *ґ*.' },
-        { exercise: { kind: 'watch', name: 'The last three cards', instruction: 'Watch Anna Ohoiko’s three videos and repeat her examples aloud.', items: alphabet.map(({ upper, lower, video }) => ({
+        { exercise: { kind: 'watch', name: 'The last three cards', instruction: 'Watch the three videos and repeat each example after Anna Ohoiko.', items: alphabet.map(({ upper, lower, video }) => ({
           letter: upper + ' ' + lower, video: 'https://www.youtube.com/watch?v=' + video,
         })) } },
         { heading: 'The soup, the button and the jam' },
         { p: 'A letter, {litera}, is something you write. A sound, {zvuk}, is something you hear. One letter can give two sounds. In the first two words below, **щ** gives **ш** followed straight away by **ч**.' },
-        { p: 'The reverse happens in the next two words. In the word for “button”, the third and fourth letters give one sound together. In the word for “jam”, it’s the first two. The blue letters show exactly which part to listen for.' },
+        { p: 'In the next two words it’s the other way round, and two letters give one sound. They’re the third and fourth letters in the word for “button” and the first two in the word for “jam”. The blue letters show which part to listen for.' },
         { words: models },
-        { exercise: { kind: 'sort', name: 'One sound or two?', instruction: 'Say each word. Sort it by the number of sounds in the blue part of the example above. Leave the rest of the word out of your count.', ...sort } },
+        { exercise: { kind: 'sort', name: 'One sound or two?', instruction: 'Say each word, then sort it by its blue letters in the list above. Do they give one sound or two?', ...sort } },
         { heading: 'A name under the picture' },
-        { p: 'The magazine needs the server’s first name. Next to {imia}, “first name”, Andrii writes {mariia}. On the line for the photographer he writes {andrii}.' },
-        { p: 'The small mark between **м** and **я** in {imia} is an apostrophe. It keeps **м** hard. The **я** after it gives two sounds, **й** and **а**. The apostrophe has no sound of its own. The little stroke above **я** marks the stress.' },
-        { exercise: { kind: 'fill-in', name: 'Three copies of the label', instruction: 'Restore one mark or letter in each copy of “first name”. The label has no stress mark.', items: label } },
+        { p: 'The magazine needs the first name of the woman serving the soup. Next to {imia}, “first name”, Andrii writes {mariia}. On the line for the photographer he writes {andrii}.' },
+        { p: 'The small mark between **м** and **я** in {imia} is an apostrophe. It keeps **м** hard. The **я** after it gives two sounds, **й** and **а**. The apostrophe has no sound of its own, and no letter is missing. The little stroke above **я** marks the stress.' },
+        { exercise: { kind: 'fill-in', name: 'Three copies of the label', instruction: 'Choose the missing mark or letter in each copy of “first name”. The label has no stress mark.', items: label } },
       ],
     },
     {
       id: 'label', title: 'A caption by hand',
       blocks: [
-        { p: 'Andrii has written the captions on the backs of the prints. In joined writing, **щ** and **ш** start alike. The loop under **щ** is easy to miss. In **ґ** the detail that matters is above the line.' },
+        { p: 'Andrii has written the captions on the backs of the prints. In joined writing, **щ** and **ш** start alike. The loop under **щ** is easy to miss. The handwritten **г** is a short wave. In **ґ** a stroke runs across the top and turns up at the right.' },
         { byHand: ['ш', 'щ', 'ф', 'г', 'ґ'].map(letter => ({ letter, image: letterImage(letter) })) },
-        { exercise: { kind: 'picture-to-letter', name: 'From handwriting to print', title: 'Which letter is it?', instruction: 'Choose the printed letter that matches each handwritten one.', items: handwriting } },
+        { exercise: { kind: 'picture-to-letter', name: 'From handwriting to print', title: 'Which letter is it?', instruction: 'Choose the matching letter in print.', items: handwriting } },
         { heading: 'Where the pen leaves the paper' },
         { scene: nameLabel },
-        { p: 'In **ім’я** the pen comes off the paper after **м**. The apostrophe is a short mark above the line. The **я** starts afresh. On an ordinary label there’s no stress mark.' },
-        { p: 'In **що**, **фото** and **ґудзик** the first letter leads into a rounded vowel. A red ring shows the join. The ring itself stays off the label.' },
+        { p: 'In **ім’я** the pen comes off the paper after **м**. The apostrophe is a short mark above the middle line. The **я** starts afresh. On an ordinary label there’s no stress mark.' },
+        { p: 'Here are the same three pairs in print (**Щ щ**, **Ф ф**, **Ґ ґ**) and italics (*Щ щ*, *Ф ф*, *Ґ ґ*) beside the handwritten forms below. In **що**, **фото** and **ґудзик** the red ring shows where the first letter joins the next one. The ring stays off the label.' },
         { guide: { letters: letterGuides('Щ', 'Ф', 'Ґ'), words: ['що', 'фото', 'ґудзик'] } },
-        { exercise: { kind: 'handwriting', name: 'On the back of a print', guided: true, instruction: 'Trace each pair and the three words. Then copy the word for “photo” on a fresh line.',
+        { exercise: { kind: 'handwriting', name: 'On the back of a print', guided: true, instruction: 'Trace the letters and words, then copy the last word on a fresh line.',
           lines: ['Щ щ', 'Ф ф', 'Ґ ґ', 'що', 'ґудзик', 'фото'], copy: 'фото', sounds: [sound('shcho'), sound('gudzyk')] } },
       ],
     },
     {
       id: 'alphabet', title: 'All 33 in order',
       blocks: [
-        { p: 'The magazine files each picture under the first letter of its caption. To find the button, Mariia needs the place of **Ґ** in the {alfavit}, the alphabet. It comes just after **Г**.' },
+        { p: 'The magazine files each picture under the first letter of its caption. To find the button, Mariia needs the place of **Ґ** in the {alfavit}, the alphabet. It comes just after **Г**. In lesson 1 you heard another word for “alphabet”, {abetka}.' },
         { p: 'The [alphabet recording from PodorozhiUA](https://podorozhiua.com/1-0/1-3m/) is track S1-11. It gives the name of each letter in order, with time to repeat it.' },
         { letters: Array.from('АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ') },
         { p: 'There’s a place for the soft sign, **ь**, between **щ** and **ю**. The apostrophe is a mark, so it has no place of its own in the alphabet.' },
-        { p: 'The editor has a puzzle for Mariia. Can she fit the whole alphabet into fifteen cards? Every letter turns up at least once in her set below. Sometimes it’s at the very end, like the soft sign in {hotel}.' },
+        { p: 'The editor has a puzzle for Mariia. Can she fit the whole alphabet into fifteen cards? Every letter turns up at least once in her set below. Sometimes a letter comes at the very end, like the soft sign in {hotel}.' },
         { list: cards('andrii', 'borshch', 'please', 'hotel', 'gudzyk', 'thanks', 'imia', 'yizha', 'kyievi', 'povtoryty', 'telefon', 'khto', 'tse', 'cholovik', 'shkola'), columns: 2 },
-        { exercise: { kind: 'quiz', name: 'Missing neighbours', instruction: 'Listen to track S1-11 above. Find an example of each letter in the fifteen cards. Then choose the missing letter in each group of three. After each answer you’ll hear a word with that letter.', questions: gaps } },
+        { exercise: { kind: 'quiz', name: 'Missing neighbours', instruction: 'Listen to track S1-11 above. Choose the missing letter in each group of three. Each answer comes with a word to listen to. Some are new examples.', questions: gaps } },
         { heading: 'The picture index' },
         { scene: indexCards },
-        { p: 'One picture shows a particular dish, {borshch}. The basket has a more general label, {yizha}, “food”. The two labels start with different letters, so the pictures go in different places.' },
+        { p: 'The bowl of soup is labelled {borshch}. The basket is labelled {yizha}, “food”. The labels start with different letters, so the two pictures go in different places in the index.' },
         { exercise: { kind: 'order', name: 'Five loose pictures', instruction: 'Tap the captions in alphabetical order. Each starts with a different letter.', ...index } },
-        { exercise: { kind: 'quiz', name: 'The other end of the word', instruction: 'Check the last letter of each caption before it goes to print.', questions: endings } },
+        { exercise: { kind: 'quiz', name: 'The other end of the word', instruction: 'Choose the last letter of each caption.', questions: endings } },
       ],
     },
     {
@@ -325,16 +325,16 @@ export const lesson: Lesson = {
           ['Andrii', '{Where} {telefon}?', 'Where’s the phone?'],
           ['Mariia', '{Here}.', 'Here.'],
         ] },
-        { p: 'The phone is under the print. The second photo shows the café table. How many photos do they have now? {dva}, “two”. The portraits below show a {zhinka}, a woman, and a {cholovik}, a man.' },
+        { p: 'The phone is under the print. The second photo shows the café table. How many photos do they have now? {dva}, “two”. Pictures 1 and 2 below show a {zhinka}, a woman, and a {cholovik}, a man.' },
         { scene: portraits },
-        { exercise: { kind: 'fill-in', name: 'At the table', instruction: 'For pictures 1 to 4, choose the one-word question “Who?” or “What?” Say the full question with це, then give your own answer.', items: questions } },
+        { exercise: { kind: 'fill-in', name: 'At the table', instruction: 'Start with picture 1 and work through to picture 4, one question per picture. Choose “Who?” or “What?” Then say the full question with це aloud and answer it.', items: questions } },
         { heading: 'At the counter' },
         { p: 'Mariia adds a line about herself under her picture. {city} “I live in Kyiv.” The city on the map is {kyiv}. Her sentence ends with {kyievi}.' },
-        { p: 'The grinder starts just as the cashier says the price. Mariia asks, “{repeat}” That’s “Please say it again.” This time she hears the price. “{warm}” Thank you very much!' },
+        { p: 'The coffee grinder starts just as the cashier says the price. Mariia asks, “{repeat}” That’s “Please say that again.” This time she hears the price. “{warm}” Thank you very much!' },
         { exercise: { kind: 'quiz', name: 'The caption and the coffee', instruction: 'Finish each line. Then say it in full.', questions: polite } },
         { heading: 'A late call' },
         { scene: scene('sleeping-lions') },
-        { p: 'That night the friends send the photos. They’re both ready for bed. After a long silence Andrii wonders if Mariia is still on the line.' },
+        { p: 'That night the friends send off the photos. Then they talk on the phone, both ready for bed. After a long silence Andrii wonders if Mariia is still on the line.' },
         { table: [
           ['Andrii', '{You} {shche} {tut}?', 'Are you still there?'],
           ['Mariia', '{Yes}. {dobranich}', 'Yes. Good night!'],
@@ -349,12 +349,13 @@ export const lesson: Lesson = {
       blocks: [
         { heading: 'For your own captions and conversations' },
         { list: cards('shcho', 'borshch', 'imia', 'kafe', 'telefon', 'shche', 'dobranich'), columns: 2 },
-        { p: '**фо́то** — photo. On the back of the second print Mariia has written **кафе́**. Tomorrow they’ll need to find it again from the {metro}, the metro.' },
+        { p: '**фо́то** — photo. On the back of the second print Mariia has written **кафе́**.' },
         { heading: 'For reading' },
-        { list: cards('gudzyk', 'alfavit', 'dzhem', 'litera', 'zvuk'), columns: 2 },
+        { list: cards('gudzyk', 'alfavit', 'dzhem'), columns: 2 },
         { heading: 'Words you’ve met before' },
-        { list: cards('khto', 'tse', 'zhinka', 'cholovik', 'yizha', 'dva', 'dvi', 'zhyty', 'povtoryty', 'please', 'thanks', 'warm'), columns: 2 },
-        { p: 'For two photos the number is {dva}. For two letters it’s {dvi}, because {litera} is feminine. In the city line, **в** means “in”. Another form of the same word is {vowel-u}.' },
+        { list: cards('khto', 'tse', 'zhinka', 'cholovik', 'yizha', 'litera', 'zvuk', 'dva', 'dvi', 'zhyty', 'povtoryty', 'please', 'thanks', 'warm'), columns: 2 },
+        { p: 'How many photos? {dva}. How many letters in {shcho}? {dvi}. Both answers mean “two”.' },
+        { p: 'Mariia’s caption reads “{city}” You can hear **живу́**, “I live”, from {zhyty}. The little word **в** means “in”. Another form is {vowel-u}. At the counter she says “{repeat}” You hear **Повторі́ть**, “say that again”, from {povtoryty}.' },
         { exercise: { kind: 'quiz', name: 'Extra practice with another close-up', instruction: 'Choose a caption for this detail, then find its place in the index.', questions: extra } },
       ],
     },
@@ -363,7 +364,7 @@ export const lesson: Lesson = {
     title: 'Voices and pictures',
     text: [
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and phrases from her pages on ${annaCredits}. Her [alphabet videos](${anna}ukrainian-alphabet/) show the three letters.`,
-      `For the Shtooka Project, Nicolas Vion recorded Halia Raptova reading ${credits('halia')} and Zhenia Muzyka reading ${credits('zhenia')} ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
+      `For the Shtooka Project, Nicolas Vion recorded Halia Raptova reading ${credits('halia')} and recorded Zhenia Muzyka reading ${credits('zhenia')} ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
       `For Lingua Libre, Tohaomg recorded ${credits('tohaomg')} ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) and Bicolino34 recorded ${credits('bicolino')} ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
       `A computer-made voice reads Mariia’s two lines “I live in Kyiv” and “Please say that again”. It uses HolosTTS (MIT) with a voice from [holos-voices-uk-cc0](${holos}), based on Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
       'The short recordings were trimmed and their volume adjusted. The [complete alphabet](https://podorozhiua.com/1-0/1-3m/) is by Alla Nedashkivska and Olena Sivachenko, PodorozhiUA ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)).',

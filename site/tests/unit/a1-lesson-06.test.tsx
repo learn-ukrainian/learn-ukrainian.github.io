@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { lesson } from '@site/src/data/a1/lessons/lesson-06/lesson';
-import type { LessonExercise } from '@site/src/trail-post/lesson/lesson';
+import { parseProse, type LessonExercise } from '@site/src/trail-post/lesson/lesson';
 
 const blocks = lesson.parts.flatMap(part => part.blocks);
 const tasks = blocks.flatMap(block => 'exercise' in block ? [block.exercise] : []);
@@ -40,6 +40,17 @@ describe('The magazine picture index', () => {
       expect(item.sound?.text).toBe(item.answer.toLowerCase());
       expect(item.options?.filter(option => option !== item.answer)).toEqual([item.answer === 'Хто' ? 'Що' : 'Хто']);
     }
+  });
+
+  test('a counter quiz choice heard only in the later phone call leaves a beginner guessing', () => {
+    const quiz = task(11, 'quiz');
+    const scene = lesson.parts.find(part => part.id === 'main-text')!.blocks;
+    const before = scene.slice(0, scene.findIndex(block => 'exercise' in block && block.exercise === quiz));
+    const lines = before.flatMap(block => 'p' in block ? [block.p] : 'table' in block ? block.table.flat() : []);
+    const heard = lines.flatMap(line => parseProse(line, lesson.sounds))
+      .flatMap(token => token.type === 'sound' ? [plain(token.sound.text).replace(/[.,!?]/g, '')] : []);
+    const choices = quiz.questions!.flatMap(question => question.options.map(option => plain(option.text)));
+    expect(choices.filter(choice => !heard.some(line => (' ' + line + ' ').includes(' ' + choice + ' ')))).toEqual([]);
   });
 
   test('a lost apostrophe or a second valid choice would teach the wrong spelling of a name label', () => {
