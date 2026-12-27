@@ -121,6 +121,7 @@ export function inWords(n: number): string {
   return n % 10 ? `${ten} ${uk(units[n % 10])}` : ten;
 }
 const keyOf = (n: number): Key => (n > 10 && n < 20 ? teens[n - 11] : n < 10 ? units[n] : tens[n]) ?? `k${n}` as Key;
+const numbered = (n: number) => ({ ...sound(keyOf(n)), en: `${n}, ${recordings[keyOf(n)].en}` });
 /** The form of “year” follows the last word of the number. One word ends 11 to 14, so they go with the rest. */
 export function yearForm(n: number): 'рік' | 'ро́ки' | 'ро́ків' {
   const last = n > 10 && n < 20 ? 0 : n % 10;
@@ -222,7 +223,7 @@ export const lesson: Lesson = {
       { p: 'Which slip would you put under Marko’s portrait?' },
     ] },
     { id: 'frame', title: 'Years to me, years to you', blocks: [
-      { p: 'Olena’s answer begins like the word for “one”. Marko is {odynadtsiat} (“eleven”). Slip 12 goes back in the box.' },
+      { p: 'Olena’s answer begins like the word for “one”. Marko is eleven, {odynadtsiat}. Slip 12 goes back in the box.' },
       { p: 'Did you notice that nobody said “I am”? In Ukrainian you ask how many years there are *to* a person. {meni} means “to me”, **тобі́** “to you” and {yomu} “to him”.' },
       { list: [{ ...sound('ask-him'), en: 'How old is he? (Word for word, “How many to him years?”)' }, ...cards('him11short', 'me18', 'me25')] },
       { p: 'Marko’s answer stops at the number. People do that in conversation all the time. The full answer adds **ро́ків** (“years”).' },
@@ -237,7 +238,7 @@ export const lesson: Lesson = {
       { p: 'In lesson 13 ten squares filled Olena’s screen. After that you start a second tray.' },
       { pictures: [trays(11, 'Eleven is {odynadtsiat}'), trays(12, 'Twelve is {dvanadtsiat}')] },
       { p: 'Each number from 11 to 19 is one long word. The first part tells you how many squares are in the second tray. The blue part never changes, and the stress is always on its first vowel.' },
-      { words: teens.map((key, i) => ({ ...cards(key)[0], en: `${i + 11}, ${recordings[key].en}`, mark: 'на́дцять' })) },
+      { words: [11, 12, 13, 14, 15, 16, 17, 18, 19].map(n => ({ ...numbered(n), mark: 'на́дцять' })) },
       { p: 'Four of these words need a second look before you write them. In {chotyrnadtsiat} the last letter of **чоти́ри** is gone. In {piatnadtsiat}, {shistnadtsiat} and {deviatnadtsiat} there’s no soft sign in the middle. All nine keep it at the end.' },
       { heading: 'Is it 12 or 20?' },
       { p: 'These two pairs are easy to mix up. The trays show how far apart they really are.' },
@@ -255,7 +256,7 @@ export const lesson: Lesson = {
     ] },
     { id: 'tens', title: 'Twenty, thirty, forty, fifty', blocks: [
       { p: 'Four more words take you all the way to fifty.' },
-      { words: [20, 30, 40, 50].map(n => ({ ...cards(tens[n]!)[0], en: `${n}, ${recordings[tens[n]!].en}` })) },
+      { words: [20, 30, 40, 50].map(numbered) },
       { p: 'You’ve met the first two. {sorok} looks nothing like **чоти́ри**, so it’s one to learn by heart. {piatdesiat} joins **п\'ять** and **де́сять**. Both soft signs have gone, and the stress has moved to the end.' },
       { exercise: {
         kind: 'type', name: 'Four tens', instruction: 'Listen and type the word. Leave off the stress marks.',
@@ -345,8 +346,8 @@ export const lesson: Lesson = {
       { p: 'Olena looks at the two piles on the table. The numbered pile is tall, so there are {bahato} (“many”) prints in it. The pile without numbers has two, and that’s {malo} (“few”). Nina is happy with just one. {ya-maiu} {foto}, she says, “I have a photo”.' },
     ] },
     { id: 'words', title: 'Words from this lesson', blocks: [
-      { heading: 'From 11 to 19' }, { list: cards(...teens) },
-      { heading: 'The tens' }, { list: cards('dvadtsiat', 'trydtsiat', 'sorok', 'piatdesiat') },
+      { heading: 'From 11 to 19' }, { list: [11, 12, 13, 14, 15, 16, 17, 18, 19].map(numbered) },
+      { heading: 'The tens' }, { list: [20, 30, 40, 50].map(numbered) },
       { heading: 'Age' },
       { list: cards('rik', 'year1', 'years234', 'years56', 'ask-you', 'ask-polite') },
       { heading: 'From earlier lessons' },
