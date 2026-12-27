@@ -216,11 +216,35 @@ def named_listener(value: object) -> bool:
     return len(letters) > 1 and letters not in placeholders and not placeholders.issuperset(words)
 
 
+def _settled(address: str, about: dict[str, dict[str, str]], ukrainian: dict[str, Any] | None) -> set[str]:
+    """Words whose stress nobody needs to listen for in this recording. The owner of the course trusts Anna Ohoiko where
+    the dictionaries of the receipt (``ukrainian``, ULIF first) know one stress only. A word with two is not settled."""
+    if not about.get(Path(address).stem, {}).get("source", "").startswith(ANNA):
+        return set()
+    return {fact["stress"][0] for fact in (ukrainian or {}).get("words", {}).values() if len(fact["stress"]) == 1}
+
+
+def stress_notes(
+    facts: dict[str, Any], about: dict[str, dict[str, str]], ukrainian: dict[str, Any] | None
+) -> list[tuple[str, str]]:
+    """Doubts of the stress model that need no person, so that nobody loses them: (address, reason)."""
+    return [
+        (address, reason)
+        for address, fact in facts.items()
+        for printed, heard, reason in (vowels.stress_doubts(fact["word"], fact) if "word" in fact else [])
+        if printed in _settled(address, about, ukrainian) or vowels.MISHEARD.get(printed) == heard
+    ]
+
+
 def sound_verdicts(
-    page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]]
+    page: Page,
+    facts: dict[str, Any],
+    about: dict[str, dict[str, str]],
+    ukrainian: dict[str, Any] | None = None,
 ) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
     """Recordings that say something else, and recordings a person must listen to: (address, reason). The person sets
-    "listened": true and names the "listener" in the receipt; that settles a doubt, not a recording that is wrong."""
+    "listened": true and names the "listener" in the receipt; that settles a doubt, not a recording that is wrong.
+    ``ukrainian`` holds the dictionaries' answers of the receipt."""
     said = {
         address: (about.get(Path(address).stem, {}).get("voice"), fact["word"], fact)
         for address, fact in facts.items()
@@ -228,7 +252,10 @@ def sound_verdicts(
     }
     middle = vowels.centres(said.values())
     results: list[tuple[tuple[str, ...], tuple[list[str], list[str]]]]
-    results = [((a,), vowels.judge(word, fact, middle.get(voice))) for a, (voice, word, fact) in said.items()]
+    results = [
+        ((a,), vowels.judge(word, fact, middle.get(voice), _settled(a, about, ukrainian)))
+        for a, (voice, word, fact) in said.items()
+    ]
     pairs = compared(page, {address: word for address, (_, word, _) in said.items()})
     results += [((a, b), vowels.judge_pair(said[a], said[b])) for a, b in pairs]
     results += [((a,), ([], ["nothing says which words it has"])) for a in facts if a not in said]
@@ -243,13 +270,19 @@ def sound_verdicts(
     return wrong, doubtful
 
 
-def said_faults(page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]]) -> list[Fault]:
+def said_faults(
+    page: Page,
+    facts: dict[str, Any],
+    about: dict[str, dict[str, str]],
+    ukrainian: dict[str, Any] | None = None,
+) -> list[Fault]:
     """Recordings that say something else, that a person must listen to, or that nobody has heard: a receipt from
-    before this check holds no sounds, and does not count as passed. ``about`` comes from ``sources``."""
+    before this check holds no sounds, and does not count as passed. ``about`` comes from ``sources``, ``ukrainian``
+    from the receipt."""
     now = {address: facts[address] for address in recordings(page) if address in facts}
     word = {address: _word(address, fact["text"], about) for address, fact in now.items()}
     old = [a for a, fact in now.items() if not _heard(fact, word[a]) and (fact["seconds"] or "word" in fact)]
-    wrong, doubtful = sound_verdicts(page, {a: fact for a, fact in now.items() if a not in old}, about)
+    wrong, doubtful = sound_verdicts(page, {a: fact for a, fact in now.items() if a not in old}, about, ukrainian)
     found = [*wrong, *((a, f'a person must listen, then set "listened" and name the "listener" in the receipt: {why}') for a, why in doubtful)]
     if old:
         some = f"{len(old)} of {len(now)}, such as {old[0]}"

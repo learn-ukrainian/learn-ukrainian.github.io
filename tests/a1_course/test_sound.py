@@ -389,6 +389,80 @@ def test_a_person_settles_a_doubt_and_not_a_wrong_recording(tmp_path: Path) -> N
     assert verdicts(tmp_path, page, {}, **listened) == (wrong, [])
 
 
+THANKS = '<button data-say="/thanks.mp3">Дя́кую! До поба́чення!</button>'
+SHOP = '<button data-say="/shop.mp3">магази́н</button>'
+ONE_STRESS = {"words": {"магазин": {"stress": ["магази́н"]}}}
+TWO_STRESSES = {"words": {"магазин": {"stress": ["мага́зин", "магази́н"]}}}
+
+
+@pytest.mark.parametrize(
+    ("stress", "heard"),
+    [
+        ([[1, 3, 24.0]], []),  # дяку́ю, the known mistake
+        ([[1, 4, 24.0]], ["дякую́ до"]),  # another mistake in the same word
+        ([[1, 3, 24.0], [12, 10, 5.0]], ["до по́бачення"]),  # another word of the same recording
+    ],
+)
+def test_only_the_known_mistake_of_the_stress_model_needs_no_person(
+    stress: list, heard: list[str], tmp_path: Path
+) -> None:
+    """Defect class: every lesson waits for a person to hear «дя́кую», or the exception hides another wrong stress."""
+    wrong, doubtful = verdicts(tmp_path, THANKS, {"thanks": "halia"}, thanks={"stress": stress})
+    assert not wrong
+    assert len(doubtful) == len(heard) and all(part in reason for part, (_, reason) in zip(heard, doubtful, strict=True))
+
+
+@pytest.mark.parametrize(
+    ("source", "ukrainian", "doubted"),
+    [
+        (ANNA, ONE_STRESS, False),
+        (ANNA, TWO_STRESSES, True),  # the word has another right stress, so hers may be the wrong one here
+        (ANNA, None, True),
+        (FILE, ONE_STRESS, True),
+    ],
+)
+def test_the_stress_of_anna_ohoiko_is_trusted_where_the_dictionary_agrees(
+    source: str, ukrainian: dict | None, doubted: bool, tmp_path: Path
+) -> None:
+    """Defect class: a person must hear a stress that is settled, or another speaker's wrong stress passes unheard."""
+    (tmp_path / "index.html").write_text(f"<main><h1>Hello!</h1>{SHOP}</main>", encoding="utf-8")
+    page, about = read_page(tmp_path / "index.html", 1), {"shop": {"source": source, "voice": "anna", "uk": ""}}
+    fact = {"text": "магази́н", "word": "магази́н"} | says("магазин", stress=[[5, 3, 9.0]])
+    wrong, doubtful = sound.sound_verdicts(page, {"/shop.mp3": fact}, about, ukrainian)
+    assert (wrong, bool(doubtful)) == ([], doubted)
+    assert bool(sound.stress_notes({"/shop.mp3": fact}, about, ukrainian)) is not doubted  # said once, never lost
+    for bad in ({"by": 6.0, "instead": "мазин"}, {"by": 1.0, "instead": "мазин"}, {"fall_ms": 10}):
+        assert any(sound.sound_verdicts(page, {"/shop.mp3": fact | bad}, about, ONE_STRESS))
+
+
+def test_the_check_of_a_lesson_uses_the_dictionaries_of_its_receipt(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: the rule for Anna Ohoiko exists, but the check of a lesson never hands it the dictionaries."""
+    built = tmp_path / "a1/lesson-01/index.html"
+    built.parent.mkdir(parents=True)
+    built.write_text(f"<main><h1>Hello!</h1>{SHOP}</main>", encoding="utf-8")
+    fact = {"text": "магази́н", "word": "магази́н", "seconds": 1.0} | says("магазин", stress=[[5, 3, 9.0]])
+    course = SimpleNamespace(table={"lessons.tsv": [{"lesson": 1, "unit": 1}], "words.tsv": []}.__getitem__, LETTERS=[])
+    monkeypatch.setattr(check, "sources", lambda *_: {"shop": {"source": ANNA, "voice": "anna", "uk": ""}})
+    for other in ("course_faults", "text_faults", "exercise_faults", "ukrainian_faults", "sound_faults", "link_faults",
+                  "_sound_check_run_faults"):  # fmt: skip
+        monkeypatch.setattr(check, other, lambda *_: [])
+    receipt = tmp_path / "lesson-01/receipt.json"
+    receipt.parent.mkdir()
+    for ukrainian, passed in ((ONE_STRESS, True), (TWO_STRESSES, False)):
+        receipt.write_text(json.dumps({"ukrainian": ukrainian, "sound": {"/shop.mp3": fact}}), encoding="utf-8")
+        assert (check.check_lesson(1, [built], course, tmp_path, tmp_path, tmp_path) == []) is passed
+
+
+def test_each_word_the_stress_model_mishears_has_its_proof() -> None:
+    """Defect class: a word is excused from the check of stress, and nobody can see why."""
+    table = (check.COURSE / "README.md").read_text(encoding="utf-8").partition("Words the stress model mishears:")[2]
+    rows = [[cell.strip() for cell in line.split("|")[1:-1]] for line in table.strip().split("\n\n")[0].splitlines()]
+    assert {row[0]: row[1] for row in rows[2:]} == sound.vowels.MISHEARD
+    assert all(len(row) == 5 and all(row) for row in rows)
+
+
 def test_a_wrong_recording_stops_the_lesson(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Defect class: the check knows that a recording says something else, or may do so, and the lesson passes."""
     assert "kava.mp3: says “каза”, not “кава”" in faults(tmp_path, monkeypatch, by=8.0, instead="каза")

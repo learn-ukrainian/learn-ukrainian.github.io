@@ -18,7 +18,7 @@ import math
 import re
 import statistics
 import sys
-from collections.abc import Iterable, Iterator
+from collections.abc import Collection, Iterable, Iterator
 from html import escape
 from pathlib import Path
 from typing import Any
@@ -47,6 +47,9 @@ SAME, CLOSE = 0.6, 1.0  # Bark: “и” within the speaker's own “і”, and 
 # The middle of the stressed “і” of the people whose recordings the course uses: 28, 44 and 8 words.
 VOICES = {"halia": (3.02, 15.02), "anna": (3.36, 14.64), "zhenia": (2.64, 13.26)}
 ENOUGH = 3  # words with a stressed “і” that tell how another speaker says it
+# Words that the stress model mishears although the recording is right: the stress as printed, and the one it hears.
+# Each needs its proof in the table “Words the stress model mishears” of `plans/a1-course/README.md`.
+MISHEARD = {"дя́кую": "дяку́ю"}
 
 
 def letters(text: str) -> str:
@@ -294,8 +297,24 @@ def centres(heard: Iterable[tuple[str | None, str, dict[str, Any]]]) -> dict[str
     return own | VOICES
 
 
-def judge(text: str, fact: dict[str, Any], centre: tuple[float, float] | None) -> tuple[list[str], list[str]]:
-    """What is wrong with a recording, and what a person must listen to."""
+def stress_doubts(text: str, fact: dict[str, Any]) -> list[tuple[str, str, str]]:
+    """Each word whose stress the model hears on another vowel: the word as printed, the word as heard, the reason."""
+    word, found = letters(text), []
+    for own, other, by in fact["stress"]:
+        if by <= OTHER_STRESS:
+            continue
+        heard, right = (f"{word[: i + 1]}{ACUTE}{word[i + 1 :]}" for i in (int(other), int(own)))
+        start, end = word.rfind(" ", 0, int(own)) + 1, word.find(" ", int(own))
+        printed, said = (whole[start : end + 1 if end > 0 else None].strip() for whole in (right, heard))
+        found.append((printed, said, f"the stress sounds like “{heard}”, not “{right}”"))
+    return found
+
+
+def judge(
+    text: str, fact: dict[str, Any], centre: tuple[float, float] | None, settled: Collection[str] = ()
+) -> tuple[list[str], list[str]]:
+    """What is wrong with a recording, and what a person must listen to. For the words in ``settled``, written with
+    their stress, a doubt about the stress needs nobody; nor does it for a word in ``MISHEARD``."""
     word, strong = letters(text), stressed(text)
     wrong: list[str] = []
     doubtful: list[str] = []
@@ -320,10 +339,11 @@ def judge(text: str, fact: dict[str, Any], centre: tuple[float, float] | None) -
             wrong.append(reason)
         elif i in strong or (distance < SAME and not beside_y):
             doubtful.append(reason)
-    for own, other, by in fact["stress"]:
-        if by > OTHER_STRESS:
-            heard, right = (f"{word[: i + 1]}{ACUTE}{word[i + 1 :]}" for i in (int(other), int(own)))
-            doubtful.append(f"the stress sounds like “{heard}”, not “{right}”")
+    doubtful += [
+        reason
+        for printed, heard, reason in stress_doubts(text, fact)
+        if printed not in settled and MISHEARD.get(printed) != heard
+    ]
     return wrong, doubtful
 
 

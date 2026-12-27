@@ -250,6 +250,21 @@ words: of 322 single words by Anna Ohoiko and on Commons with the right stress, 
 only guess was tried with 60 pairs of syllables that make no word: the same letters, once with the first and once with
 the second stressed. Its answer moved the right way in 58 pairs. It hears a stress only where the page marks one.
 
+In two cases its doubt is only a note, which `--receipts` prints, and nobody has to listen:
+
+- The recording is by Anna Ohoiko, and the dictionaries of the receipt, ULIF first, give the word no other stress than
+  the printed one. The course trusts her stress. A wrong word, a cut end or bad sound stays a fault in her files too.
+- The word is in this table and in `MISHEARD` in `scripts/a1_course/vowels.py`, and the model hears exactly the stress
+  that the table names. Any other word still needs a person.
+
+Words the stress model mishears:
+
+| Word | It hears | Recordings with the right stress that it doubted | First vowel, second vowel | ULIF |
+| --- | --- | --- | --- | --- |
+| дя́кую | дяку́ю | «Дякую» and «Дуже дякую» by Anna Ohoiko, `Uk-дякую.ogg` by Halia Raptova on Commons; it prefers the wrong stress by 22 to 30 | −20 and −27 dB, 258 and 165 Hz; −25 and −31 dB, 198 and 162 Hz; −14 and −21 dB, 193 and 174 Hz: the first is louder and higher each time | дя́кую is “thank you”; дяку́ю belongs to another verb, дякува́ти “to be a church cantor” |
+
+A new row needs the same proof: at least three recordings by two speakers, the measured loudness and pitch, and ULIF.
+
 For any other list of recordings: `.venv/bin/python -m scripts.a1_course.vowels list.tsv --page doubts.html`.
 
 A link that refuses the machine but opens for a person gets `"opened": true`,
