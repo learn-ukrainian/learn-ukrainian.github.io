@@ -89,3 +89,4 @@ The numbers follow the reading. Pack numbers refer to the numbered evidence in [
 | MUST | Verdict | Evidence | Page change |
 | --- | --- | --- | --- |
 | 1. Open question and its source label | true | Pack 6 identifies the reminiscence in paragraph 6. Pack 145 and [Velychko II, ch. 17](http://litopys.org.ua/velichko/vel34.htm), note 709, attach the uncertainty to the farewell letter signed on 21 March 1676. | Name the chronicle and date in both labels so the question cannot point to the earlier letter. |
+| Reread 1. Who doubts the letter | true | [Velychko II.17](http://litopys.org.ua/velichko/vel34.htm) sets the sentence in an editorial note numbered 709, outside the chronicle. | Credit the editors in both the short reference and the longer comparison. |
