@@ -31,8 +31,18 @@ test('Astro shares a failed renderer across visible exercises and the quiz accep
   const exercises = page.locator('astro-island[component-url*="/Quiz."]');
   await exercises.evaluateAll(async (islands) => {
     for (const island of islands) {
-      island.firstElementChild!.scrollIntoView({ block: 'center' });
-      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      // A frame callback runs before paint. Scrolling again there can skip the
+      // intersection which triggers Astro's client:visible hydration.
+      const exercise = island.firstElementChild!;
+      await new Promise<void>((resolve) => {
+        const observer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          resolve();
+        });
+        observer.observe(exercise);
+        exercise.scrollIntoView({ block: 'center', behavior: 'instant' });
+      });
     }
   });
   await expect(page.locator('astro-island[component-url*="/Quiz."][ssr]')).toHaveCount(0);
