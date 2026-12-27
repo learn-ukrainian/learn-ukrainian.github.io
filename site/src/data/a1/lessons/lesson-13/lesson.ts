@@ -268,7 +268,7 @@ export const lesson: Lesson = {
       blocks: [
         { heading: 'Zero to ten' }, { list: cards(...numbers), columns: 2 },
         { heading: 'On the phone' },
-        { list: cards('nomer', 'skilky', 'mobilnyi', 'foto', 'mii', 'telefon', 'nina'), columns: 2 },
+        { list: cards('nomer', 'skilky', 'mobilnyi', 'foto', 'mii', 'telefon', 'nina') },
         { list: cards('which', 'phone-question') },
         { heading: 'In conversation' },
         { list: cards('dobryi-vechir', 'mene-zvaty', 'duzhe-pryiemno', 'yak-spravy', 'normalno', 'and-ukrainian', 'trokhy', 'ya', 'ni', 'ne', 'tak', 'diakuiu', 'do-pobachennia') },
