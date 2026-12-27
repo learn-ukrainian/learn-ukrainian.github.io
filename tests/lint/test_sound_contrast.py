@@ -144,6 +144,9 @@ FIGURES = [
     ("11", "одина́дцять"),
     ("21", "два́дцять оди́н"),
     ("«21».", "два́дцять оди́н"),
+    ("40", "со́рок"),
+    ("40", "сорок"),
+    ("41", "со́рок оди́н"),
     ("50", "п’ятдеся́т"),
     ("90", "дев'яно́сто"),
 ]
@@ -170,13 +173,14 @@ WRONG_FIGURES = [
     ("-10", "де́сять"),
     ("+10", "де́сять"),
     ("5%", "п'ять"),
+    ("40", "соро́к"),
     ("№ 5", "п'ять"),
 ]
 
 
 @pytest.mark.parametrize(("figure", "word"), WRONG_FIGURES)
 def test_a_figure_that_plays_another_number_is_a_fault(tmp_path: Path, figure: str, word: str) -> None:
-    """Defect class: a slip plays another number, or its sign is not spoken, and the figure hides it."""
+    """Defect class: a slip plays another number, lacks its sign or has a wrong stress, and the figure hides it."""
     (tmp_path / "number.mp3").write_bytes(b"number")
     button = f'<button data-say="/number.mp3">{word}</button>'
     _page(tmp_path, "lesson", button + _activity(sounds={figure: "/number.mp3"}))
