@@ -15,7 +15,9 @@ import type Order from '../../components/Order';
 import type Quiz from '../../components/Quiz';
 import type { ItemSound } from '../../components/SayWord';
 import type StressWords from '../../components/StressWords';
+import type { TrueFalseQuestionProps } from '../../components/TrueFalse';
 import type TypeWords from '../../components/TypeWords';
+import type { UnjumbleQuestionProps } from '../../components/Unjumble';
 import type WatchAndRepeat from '../../components/WatchAndRepeat';
 import type { A1OrnamentId } from '../art/motifs';
 
@@ -60,7 +62,9 @@ export type LessonExercise =
   | Task<'match', ComponentProps<typeof MatchUpAloud>>
   | Task<'order', ComponentProps<typeof Order>>
   | Task<'talk', ComponentProps<typeof DialogueBox> & { instruction: string }>
-  | Task<'sort', ComponentProps<typeof GroupSort>>;
+  | Task<'sort', ComponentProps<typeof GroupSort>>
+  | Task<'true-false', { instruction: string; items: (TrueFalseQuestionProps & { image: { src: string; alt: string }; sound: ItemSound })[] }>
+  | Task<'unjumble', { instruction: string; items: (UnjumbleQuestionProps & { sound: ItemSound })[] }>;
 
 export type LessonBlock =
   | { p: Prose }
