@@ -111,7 +111,7 @@ the unit sequence, and the grammar and words taught earlier.
 ## How a lesson is made
 
 The exact ordered workflow and its proof records live in [`plans/workflow/a1.json`](../workflow/a1.json). A step without
-its record stops the next one, and a step can only be removed with a link to the owner's decision.
+its record stops any step that depends on it. Removing a step or making it optional requires a link to the owner's decision.
 
 Owner readings and workflow decisions link one full GitHub comment URL (`#issuecomment-<ID>` or `#discussion_r<ID>`)
 with an explicit non-negated owner approval line naming the page and fingerprint (or workflow file and step). Because
@@ -133,16 +133,18 @@ main server (`LEARN_UKRAINIAN_SERVER_ROLE=main-server`).
 | 9. Repair each confirmed problem from both readings or record evidence for declining it in `plans/teacher-reads/` | page worker |
 | 10. Check each repair again until the problem is resolved | the reader who raised the point |
 | 11. Review the finished page as a learner on a phone and computer, try every exercise right and wrong, play every recording and give the independent review of record | a different Gemini Neon reviewer |
-| 12. Read lessons 1–4, 10, 27, 56, 84 and 108 and any lesson with an open question for the owner | the owner |
-| 13. Freeze and publish the lesson after the review of record and any required owner approval | publisher |
-| 14. Check the public page and record the result with `record-live` | Gemini Neon |
+| 12. Freeze and publish the lesson after the final reading, once all publication checks pass | publisher |
+| 13. Check the public page and record the result with `record-live` | Gemini Neon |
+| 14. Read the lesson after it goes public | the owner |
 
 For step 7, `scripts/review/teacher_read.py prepare --parts` writes one order for each group of
 sections. Each order includes every exercise item, tiled phone pictures, the plan, prior and next lessons and standing decisions. Ask whether a heading or English explanation could
 be mistaken for a grammar term or mislead a beginner. Report doubts about the plan separately. Sound is checked
 in step 6. Only the fingerprint of the private tutor instructions goes in the repository.
 
-Before step 13, CI checks the teacher record, any required owner record and the sound receipt.
+Before step 12, CI checks the teacher record and the sound receipt.
+If the owner needs to decide a question about lesson content, add an unchecked item to the lesson ticket to hold
+publication, route it through `claude-cto` and close it once the owner answers.
 The publisher checks open conditions with a fresh copy of the issue, PR and all pages of review threads.
 `gh pr view` omits threads. A missing list stops publication, and an empty list means there are no threads.
 Set `issue` and `pr` to their numbers and `out` to a private scratch directory outside the checkout.
