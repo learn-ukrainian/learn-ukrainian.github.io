@@ -18,7 +18,17 @@
       "place": "Частина IV. Кому не було часу, абз. 30 (page.txt L73)",
       "issue": "Діалектне слово «терх» (немає у ВЕСУМ; УМІФ: «в’юк»; СУМ-20, копія slovnyk.me: діал. «1. В’юк. 2. Стара міра рідини») не пояснено в тексті й не додано до «Словника», хоча сусіднє діалектне «чепелика» має і картку в словнику, і пояснення в наступному реченні. Це суперечить правилу плану (кожному складному чи архаїчному слову потрібна картка з наголосом) і залишає учня без розуміння фрази «терх сира».",
       "status": "repaired",
-      "proof": "УМІФ gives в’юк for терх, and СУМ-20 mirror sense 1 gives the same meaning. The new card is linked to the exact word in paragraph 30. The glossary boundary in the evidence identifies the insertion without altering the testimony."
+      "proof": "Paragraph 30 opens card 55 on терх. ULIF 234017 gives в’юк. The СУМ-20 mirror on slovnyk.me marks терх as dialectal and gives в’юк in sense 1. The original quotation occurs once in each view at 694de8140c. Neither view contains the added words.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0,
+      "added": "терх — В’юк, вантаж на спині тварини. Діалектне слово.",
+      "added_before": [
+        0,
+        0
+      ]
     },
     {
       "place": "Частина V. За хліб, абз. 37 (page.txt L89)",

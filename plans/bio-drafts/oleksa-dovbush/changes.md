@@ -68,3 +68,16 @@ Twelve stops on two maps, 21 dates, 54 word cards, eight pictures, 17 disputes a
   A plaque in Bohorodchany took its place. It honours his «stay» in the town in August 1744.
 - The first list of stops had Markivka, Runhury, Liuchky and Nadvirna. In their place are Borshchiv, Chornohora,
   Pechenizhyn a second time and Kolomyia. The map now moves only where a scene takes place.
+
+## Opening illustration, 27 December 2026
+
+The drawing in scene 87, the picture list in the fact check and the cover notes in
+`additions.md` refer to the earlier edition. The drawing remains linked in the discussion of
+the accounts of Dovbush’s appearance. [Shamenkov, p. 44, fig. 1a](https://html.striy.org.ua/archive/4_2022/Striy04_opryshky.pdf#page=7)
+identifies that drawing as “Aleksy Dobosz grafika”. His comment about a likeness applies to it alone.
+
+The new [Commons file](https://commons.wikimedia.org/wiki/File:%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0_%D0%94%D0%BE%D0%B2%D0%B1%D1%83%D1%88_%28%D0%BE%D0%BA%D0%BE%D0%BB%D1%8C%D0%BE%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B5_%D1%84%D0%BE%D1%82%D0%BE%29.gif)
+shows a man holding an axe inside an oval. Its [description and licensing notice](https://commons.wikimedia.org/w/index.php?oldid=1176258752)
+give a private collection, no author or date, a Public Domain Mark and a request for a separate US tag.
+The file name by itself cannot establish a photographic likeness. The two WebPs use the full frame
+of the 326 × 400 GIF (SHA-256 `6b1c536a08869949bed00d0a61e0d64c05b28c0addc7b715a8deaba2d8591f03`).

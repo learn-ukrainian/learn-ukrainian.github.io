@@ -16,12 +16,17 @@
       "place": "Частина 7. Хто має право порядкувати (абзац 54)",
       "issue": "Unglossed archaic derogatory word «хлопської» (СУМ-20: хло́пський, заст., зневажл. — селянський, від «хлоп») has neither a word card nor an inline gloss, even though adjacent «смолоскип» has a word card. A learner of modern Ukrainian knows «хлопець» (boy) and will misread «хлопської війни» as «boys’ war» instead of «peasant/serf war».",
       "status": "repaired",
-      "proof": "ВТС, хлопський and хлоп I.1, marks this historical use as derogatory. Paragraph 54 now explains the reference to peasants while preserving the quotation.",
+      "proof": "Paragraph 54 explains хлопської війни immediately after the quotation. The СУМ-20 mirror on slovnyk.me marks хлопський as archaic and derogatory and points to хлоп I.1, a peasant or serf. The original quotation occurs once in each view at 679f6a8432. Neither view contains the added words.",
       "before_count": [
-        0,
+        1,
         1
       ],
-      "correct_before": 0
+      "correct_before": 0,
+      "added": "Так він зневажливо назвав селянську війну.",
+      "added_before": [
+        0,
+        0
+      ]
     },
     {
       "place": "Звідки ми це знаємо (абзац 4)",
