@@ -272,15 +272,22 @@ Recordings the stress model mishears:
 | Lesson 12, `which.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-essential/), «Яки́й? Яка́? Яке́? Які́?» | `64804dc0b0b0` | яка́ | я́ка | 14.1 | −13 and −16 dB, 205 and 186 Hz; the second is more than twice as long |
 | Lesson 15, `zoshyt.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-education/) | `233c983cfd6b` | зо́шит | зоши́т | 4.6 | −13.6 and −22.7 dB, 188 and 186 Hz |
 | Lesson 17, `zoshyt.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-education/) | `59130733e7f6` | зо́шит | зоши́т | 8.5 | −13.3 and −22.4 dB, 188 and 186 Hz |
+| Lesson 18, `simia.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-essential/), “family” | `fd971241a8c9` | сім'я́ | сі́м'я | 32.3 | −16.8 and −21.0 dB, 254 and 158 Hz |
 
 ULIF entry 87918 gives only зо́шит. For this word the measurements use 50 ms windows starting at 220 and 470 ms in
 lesson 15 and at 190 and 440 ms in lesson 17.
+
+For `simia.mp3` the 50 ms windows start at 260 and 500 ms. The first vowel is louder and higher in pitch.
+Anna gives “family” and “simiá” beside `65_simia.mp3`. ULIF entry 216277 gives сім'я́ (родина, “family”)
+and entry 13609 gives сі́м'я (насіння, “seed”).
 
 In «дя́кую» the first vowel is louder and higher, so the stress is on it. In «яка́» the second is much longer, in the first
 file also higher and louder, and ULIF gives яка́ as the only stress. The model makes the same mistake in one more right
 recording: `Uk-дякую.ogg` by Halia Raptova on Commons (−14 and −21 dB, 193 and 174 Hz). In ULIF дя́кую is “thank you”; дяку́ю belongs to another verb, дякува́ти “to be a church
 cantor”. A new row needs the same proof: the measured loudness and pitch of the file, and ULIF. For a recording by Anna
 Ohoiko the link to her page and the only stress that ULIF gives are enough, because the course trusts her stress.
+If ULIF gives two entries with different stresses, the English meaning beside the recording on Anna Ohoiko’s own page
+must match exactly one of them for that entry’s stress to count as “the only stress” here.
 
 In the same `which.mp3` the и of «який» measures 0.4 Bark from her і. The й after it pulls it there, and the word is right.
 `NEAR_Y` in `scripts/a1_course/vowels.py` names this file by its SHA-256, so the check prints a note and no person has to listen.
