@@ -77,7 +77,7 @@ Mariia is at the till with her purse open. She waves.
 | ніж | Мо́жна ніж, будь ла́ска? |
 | меню́ | Мо́жна меню́, будь ла́ска? |
 
-*Ніж* stays the same because it’s a thing and ends in a consonant. *Меню* never changes at all.
+*Ніж* stays the same, like every “he” word for a thing. *Меню* never changes at all.
 
 **Hungry.** A woman says **Я голо́дна.** and a man says **Я голо́дний.** The endings are those of lesson 22.
 
@@ -117,12 +117,12 @@ Mariia is at the till with her purse open. She waves.
 | 8 | DialogueBox | Be the guest, then the one who serves | 14 |
 | 9 | TypeWords | Write меню́, раху́нок, ло́жка, виде́лка and ніж by ear | 5 |
 
-Every option gets a reason. After the answer the learner hears the whole line.
+Every option gets a reason. After the answer the learner hears the whole line. Before each exercise, hide the tables, the text and the finished exercises above it. The learner can open them again after answering.
 
 **Exercise 2.**
 
 1. What does Nina order? **Борщ і варе́ники.** ✓ · Ри́бу й сала́т. · Борщ і ри́бу.
-2. What’s missing on her side of the table? **Ло́жка** ✓ · Виде́лка · Тарі́лка
+2. What’s missing on her side of the table? **Ло́жка** ✓ · Сіль · Пля́шка
 3. Why does she order so much? **Я ду́же голо́дна!** ✓ · Я ду́же холо́дна! · Я не голо́дна.
 4. Who pays in the end? **Раху́нок пла́тить па́ні Марі́я.** ✓ · Раху́нок пла́тить Богда́н. · Раху́нок пла́тить Ні́на.
 

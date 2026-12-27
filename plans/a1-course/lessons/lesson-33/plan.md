@@ -111,14 +111,14 @@ The product is in the genitive, as in *кілограм яблук*. Learn each 
 | 8 | TypeWords | Write мед, сир, яйце́, м’я́со and літр by ear | 5 |
 | 9 | Anagram | Rebuild пля́шка, смета́на and ковбаса́ | 3 |
 
-Every option gets a reason. After the answer the learner hears the whole line.
+Every option gets a reason. After the answer the learner hears the whole line. Before each exercise, hide the tables, the text and the finished exercises above it. The learner can open them again after answering.
 
 **Exercise 2.**
 
-1. How much cheese does Bohdan ask for? **Дві́сті гра́мів си́ру.** ✓ · Кілогра́м си́ру. · П’ятсо́т гра́мів си́ру.
-2. What else is on his list? **Пля́шка води́ й де́сять яє́ць.** ✓ · Літр молока́. · Кілогра́м м’я́са.
+1. How much cheese does Bohdan ask for? **Дві́сті гра́мів си́ру.** ✓ · Сто гра́мів си́ру. · П’ятсо́т гра́мів си́ру.
+2. What else is on his list? **Пля́шка води́ й де́сять яє́ць.** ✓ · Кілогра́м я́блук. · Кілогра́м карто́плі.
 3. How much change does he get? **Дві́сті гри́вень.** ✓ · Три́ста гри́вень. · П’ятсо́т гри́вень.
-4. What does he buy at the very end? **Ще оди́н шокола́д.** ✓ · Паке́т. · Ковбаса́.
+4. What does he buy at the very end? **Ще оди́н шокола́д.** ✓ · Паке́т. · Кілогра́м я́блук.
 
 **Exercise 4.** *Dairy*: сир, ма́сло, смета́на, молоко́. *Not dairy*: мед, яйце́, м’я́со, ковбаса́. The boxes carry a cow and a crossed-out cow, because eggs often stand beside the milk. Give the reason for *яйце* first.
 

@@ -27,7 +27,7 @@ Nina says “ви” to both. They say “ти” to her.
 3. Put each meal beside its time and say what’s for it (3) (9 min)
 4. Say who’s cooking and who’s eating (4) (8 min)
 5. Choose between *смачний* and *смачно*. Learn what to say before and after (5) (7 min)
-6. Match five words from Hanna’s cookbook (6) (4 min)
+6. Match seven words from Hanna’s table (6) (4 min)
 7. Write tomorrow’s menu in joined letters (5 min)
 8. Tell Hanna about your day (7) (8 min)
 9. Dictionary and spelling (8) (5 min)
@@ -104,11 +104,11 @@ The last picture shows Nina with four empty plates and a brave smile.
 | 3 | FillIn | Choose the meal for the time on the clock | 4 |
 | 4 | FillIn | Complete lines with сні́дати, обі́дати, вече́ряти and готува́ти | 5 |
 | 5 | Quiz | Choose смачни́й, смачна́, сма́чно or Смачно́го! | 4 |
-| 6 | MatchUpAloud | Match стра́ва, пе́рець, йо́гурт, си́рник and яє́чня | 5 |
+| 6 | MatchUpAloud | Match бутербро́д, сіль, стра́ва, пе́рець, йо́гурт, си́рник and яє́чня | 7 |
 | 7 | DialogueBox | Tell Hanna what you eat in a day | 8 |
 | 8 | TypeWords | Write сніда́нок, обі́д, вече́ря, сіль and сма́чно by ear | 5 |
 
-Every option gets a reason. After the answer the learner hears the whole line.
+Every option gets a reason. After the answer the learner hears the whole line. Before each exercise, hide the tables, the text and the finished exercises above it. The learner can open them again after answering.
 
 **Exercise 2.**
 
@@ -119,7 +119,7 @@ Every option gets a reason. After the answer the learner hears the whole line.
 
 **Exercise 3.** The clock shows the time in digits. The food in the line stays neutral, so only the time decides.
 
-1. 8:00. На ___ я їм бутербро́д. → **На сніда́нок я їм бутербро́д.** (обі́д, вече́рю)
+1. 8:00. На ___ я їм хліб і сир. → **На сніда́нок я їм хліб і сир.** (обі́д, вече́рю)
 2. 13:00. На ___ ми їмо́ суп. → **На обі́д ми їмо́ суп.** (сніда́нок, вече́рю)
 3. 19:00. На ___ вони́ їдя́ть ри́бу. → **На вече́рю вони́ їдя́ть ри́бу.** (сніда́нок, обі́д)
 4. 13:30. Що на ___? → **Що на обі́д?** (сніда́нок, вече́рю)
@@ -134,8 +134,8 @@ Every option gets a reason. After the answer the learner hears the whole line.
 
 **Exercise 5.** Two options each.
 
-1. A bowl of borshch with a label. Борщ ___. → **Борщ смачни́й.** ✓ · сма́чно
-2. A plate of porridge with a label. Ка́ша ___. → **Ка́ша смачна́.** ✓ · смачни́й
+1. A bowl of borshch with a label. Борщ ду́же ___. → **Борщ ду́же смачни́й.** ✓ · сма́чно
+2. A plate of fish with a label. Ри́ба ___. → **Ри́ба смачна́.** ✓ · смачни́й
 3. Nina has her mouth full. Hanna asks how it is. → **Ду́же сма́чно!** ✓ · Смачно́го!
 4. Ostap and Hanna are sitting down to eat, and you walk past. → **Смачно́го!** ✓ · Ду́же сма́чно!
 
@@ -169,7 +169,7 @@ Reuse `kitchen`, `morning-clock` and `borshch` from `site/src/trail-post/art/reg
 
 New cover in light and dark: Nina at Hanna’s table, one plate in front of her and Hanna coming with the next two. Ostap is tying on an apron, his beard tucked into it.
 
-Also draw three clocks with three plates, the fridge door with the menu, Ostap’s basket, a caption picture for each verb and the five words of exercise 6. The table has the same number of plates in every picture of the breakfast, plus one.
+Also draw three clocks with three plates, the fridge door with the menu, Ostap’s basket, a caption picture for each verb and the seven words of exercise 6. The table has the same number of plates in every picture of the breakfast, plus one.
 
 ## Sound
 
@@ -233,15 +233,15 @@ Without a recording of a single word: none. Anna’s [Смачно́го!](https
 | Leda | Storyteller | Десе́рт — ви́шні й мед. |
 | Leda | Exercises | На сніда́нок я їм я́йця. |
 | Leda | Exercises | Борщ і варе́ники. |
-| Leda | Exercises | На сніда́нок я їм бутербро́д. |
+| Leda | Exercises | На сніда́нок я їм хліб і сир. |
 | Leda | Exercises | На обі́д ми їмо́ суп. |
 | Leda | Exercises | На вече́рю вони́ їдя́ть ри́бу. |
 | Leda | Exercises | Я сні́даю вдо́ма. |
 | Leda | Exercises | Ми обі́даємо ра́зом. |
 | Leda | Exercises | Вони́ вече́ряють. |
 | Leda | Exercises | Ти готу́єш обі́д? |
-| Leda | Exercises | Борщ смачни́й. |
-| Leda | Exercises | Ка́ша смачна́. |
+| Leda | Exercises | Борщ ду́же смачни́й. |
+| Leda | Exercises | Ри́ба смачна́. |
 | Leda | Exercises | Ду́же сма́чно! |
 | Puck | You, models | На сніда́нок я їм я́йця. На обі́д я їм суп і хліб. На вече́рю я їм ри́бу. |
 | Puck | You, models | На сніда́нок я їм йо́гурт. На обі́д я їм борщ. На вече́рю я їм ку́рку. |

@@ -105,7 +105,7 @@ No new words. Most of these stand in the exercises, in Vira’s morning or on th
 | 9 | Quiz | Check the bill and the change | 4 |
 | 10 | DialogueBox | Order for the table and pay | 12 |
 
-Every option gets a reason and the number of the lesson to go back to. After the answer the learner hears the whole line.
+Every option gets a reason and the number of the lesson to go back to. After the answer the learner hears the whole line. Before each exercise, hide the tables, the text and the finished exercises above it. The learner can open them again after answering. In exercise 6 the reading stays open.
 
 **Exercise 1.** *Fruit*: я́блуко, гру́ша, апельси́н, бана́н. *Vegetables*: огіро́к, помідо́р, цибу́ля, мо́рква. *Dairy*: сир, ма́сло, смета́на.
 

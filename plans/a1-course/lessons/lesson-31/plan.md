@@ -23,7 +23,7 @@ Nina and Vira are friends and say “ти”. Vira says “ви” to Bohdan.
 ## Order
 
 1. Recall six numbers from lessons 13 and 21 (1) (4 min)
-2. Look at the tag, then read what Nina and Vira say about it (2) (7 min)
+2. Look at the tag, then read what Nina and Vira say about it. Digits stand over the new numbers in the text (2) (7 min)
 3. Build the tens from sixty to a hundred, by ear first and then in letters (3, 5) (12 min)
 4. Build the hundreds to a thousand the same way (4, 6) (13 min)
 5. Put the right form of *гривня* beside each number, then *два* or *дві* beside each thing (7–8) (11 min)
@@ -96,7 +96,7 @@ All fourteen numbers belong to one closed set. The learner hears and writes ever
 **Returns** — це, магази́н, до́бре, скі́льки, одина́дцять, п’ятна́дцять, дев’ятна́дцять, п’ятдеся́т, холо́дний, смак, карто́пля, варе́ник, са́ло, гру́ша, огіро́к, помідо́р, апельси́н, бана́н, цибу́ля, мо́рква, фрукт (фру́кти), о́воч (о́вочі), капу́ста, буря́к, виногра́д.
 
 - A sign over the stall: **Це не магази́н!**
-- The food table next door has a price board. **Холо́дний компо́т — п’ятна́дцять гри́вень. Варе́ники — п’ятдеся́т гри́вень. Карто́пля й са́ло — со́рок гри́вень.** Under the compote stands **Чудо́вий смак!**
+- The food table next door has a price board. **Холо́дний компо́т — п’ятна́дцять гри́вень. Варе́ники — п’ятдеся́т гри́вень. Карто́пля і са́ло — со́рок гри́вень.** Under the compote stands **Чудо́вий смак!**
 - Marko’s class sells its own paintings. Two still lifes: **Фру́кти** with *груша*, *апельсин*, *банан* and *виноград*, and **О́вочі** with *огірок*, *помідор*, *цибуля*, *морква*, *капуста* and *буряк*. Each painting has labels.
 - *Одинадцять* and *дев’ятнадцять* are in exercise 1.
 
@@ -114,11 +114,13 @@ All fourteen numbers belong to one closed set. The learner hears and writes ever
 | 8 | FillIn | Choose два or дві | 5 |
 | 9 | DialogueBox | Ask three prices, buy a book and pay | 8 |
 
-**Exercise 2.** The learner may look at the text.
+Before each exercise, hide the tables, the text and the finished exercises above it. The learner can open them again after answering. Exercise 2 is the exception. The learner may look at the text there.
 
-1. How much is the dictionary? **Дві́сті гри́вень.** ✓ · Двана́дцять гри́вень. · Сто гри́вень.
-2. How much is Nina’s book? **Шістдеся́т шість гри́вень.** ✓ · Дев’яно́сто де́в’ять гри́вень. · Шістсо́т гри́вень.
-3. How much does Nina give Vira? **Сто гри́вень.** ✓ · Дві́сті гри́вень. · Шістдеся́т гри́вень.
+**Exercise 2.**
+
+1. How much is the dictionary? **Дві́сті гри́вень.** ✓ · Два́дцять гри́вень. · Со́рок гри́вень.
+2. How much is Nina’s book? **Шістдеся́т шість гри́вень.** ✓ · Дев’яно́сто де́в’ять гри́вень. · Два́дцять шість гри́вень.
+3. How much does Nina give Vira? **Сто гри́вень.** ✓ · Дві́сті гри́вень. · Де́сять гри́вень.
 4. What does Vira give Bohdan at the end? **Ось гро́ші.** ✓ · Ось кни́жка. · Ось словни́к.
 
 **Exercise 3.** The sound is one number by a person. The tags show digits only.
@@ -145,7 +147,7 @@ All fourteen numbers belong to one closed set. The learner hears and writes ever
 
 **Exercise 8.** A picture shows two of each thing.
 
-1. ___ гри́вні → **дві гри́вні**
+1. ___ помідо́ри → **два помідо́ри**
 2. ___ бана́ни → **два бана́ни**
 3. ___ гру́ші → **дві гру́ші**
 4. ___ я́блука → **два я́блука**
@@ -201,7 +203,7 @@ Without a recording of a single word: none. Anna’s [Скі́льки це ко
 
 ### Sentences to record
 
-45 whole takes, each by one voice in one go.
+46 whole takes, each by one voice in one go.
 
 | Voice | Who | Whole take |
 | --- | --- | --- |
@@ -229,7 +231,7 @@ Without a recording of a single word: none. Anna’s [Скі́льки це ко
 | Leda | Storyteller | дві гри́вні, три гри́вні, чоти́ри гри́вні |
 | Leda | Storyteller | п’ять гри́вень, сто гри́вень, ти́сяча гри́вень |
 | Leda | Storyteller | Це не магази́н! |
-| Leda | Storyteller | Холо́дний компо́т — п’ятна́дцять гри́вень. Варе́ники — п’ятдеся́т гри́вень. Карто́пля й са́ло — со́рок гри́вень. |
+| Leda | Storyteller | Холо́дний компо́т — п’ятна́дцять гри́вень. Варе́ники — п’ятдеся́т гри́вень. Карто́пля і са́ло — со́рок гри́вень. |
 | Leda | Storyteller | Чудо́вий смак! |
 | Leda | Storyteller | Ось гро́ші. |
 | Leda | Exercises | Сто гри́вень. |
@@ -243,6 +245,7 @@ Without a recording of a single word: none. Anna’s [Скі́льки це ко
 | Leda | Exercises | шістдеся́т гри́вень |
 | Leda | Exercises | сто гри́вень |
 | Leda | Exercises | п’ятсо́т гри́вень |
+| Leda | Exercises | два помідо́ри |
 | Leda | Exercises | два бана́ни |
 | Leda | Exercises | дві гру́ші |
 | Leda | Exercises | два я́блука |

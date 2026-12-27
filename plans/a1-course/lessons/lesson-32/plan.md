@@ -118,7 +118,7 @@ The form after an amount is called the **genitive**. Say the name once. English 
 | 7 | DialogueBox | Buy potatoes and tomatoes from the market woman | 8 |
 | 8 | TypeWords | Write ри́нок, паке́т, грам, кілогра́м and сві́жий by ear | 5 |
 
-Every option gets a reason. After the answer the learner hears the whole line.
+Every option gets a reason. After the answer the learner hears the whole line. Before each exercise, hide the tables, the text and the finished exercises above it. The learner can open them again after answering.
 
 **Exercise 1.** The sound is a whole price.
 
@@ -132,16 +132,16 @@ Every option gets a reason. After the answer the learner hears the whole line.
 **Exercise 2.**
 
 1. How much is a kilo of apples? **Со́рок гри́вень.** ✓ · Чотирна́дцять гри́вень. · Чоти́риста гри́вень.
-2. What does the man say about the onion? **Цибу́ля соло́дка!** ✓ · Цибу́ля деше́ва! · Цибу́ля дорога́!
-3. What does Nina buy? **Кілогра́м я́блук.** ✓ · Кілогра́м груш. · Кілогра́м цибу́лі.
+2. What does the man say about the onion? **Цибу́ля соло́дка!** ✓ · Цибу́ля холо́дна! · Цибу́ля соло́на!
+3. What does Nina buy? **Це я́блука.** ✓ · Це гру́ші. · Це помідо́ри.
 4. How does she say that she needs nothing else? **Це все.** ✓ · Це ма́ло. · Це гру́ша.
 
 **Exercise 4.**
 
-1. Скі́льки ___ помідо́ри? → **Скі́льки ко́штують помідо́ри?**
-2. Скі́льки ___ карто́пля? → **Скі́льки ко́штує карто́пля?**
+1. Скі́льки ___ бана́ни? → **Скі́льки ко́штують бана́ни?**
+2. Скі́льки ___ мо́рква? → **Скі́льки ко́штує мо́рква?**
 3. Скі́льки ___ гру́ші? → **Скі́льки ко́штують гру́ші?**
-4. Скі́льки ___ кілогра́м я́блук? → **Скі́льки ко́штує кілогра́м я́блук?**
+4. Скі́льки ___ виногра́д? → **Скі́льки ко́штує виногра́д?**
 5. Скі́льки ___ огірки́? → **Скі́льки ко́штують огірки́?**
 
 **Exercise 5.** Two forms each, both seen in the table above.
@@ -155,9 +155,9 @@ Every option gets a reason. After the answer the learner hears the whole line.
 
 **Exercise 6.** The person stands in the line. Two forms each.
 
-1. Я ___ я́блука. → **Я купу́ю я́блука.** (купу́є)
+1. Я ___ гру́ші. → **Я купу́ю гру́ші.** (купу́є)
 2. Ти ___ ри́бу? → **Ти купу́єш ри́бу?** (купу́ємо)
-3. Ні́на ___ фру́кти. → **Ні́на купу́є фру́кти.** (купу́ю)
+3. Ні́на ___ я́блука. → **Ні́на купу́є я́блука.** (купу́ю)
 4. Ми ___ о́вочі. → **Ми купу́ємо о́вочі.** (купу́єш)
 
 **Exercise 7.** A market woman this time. Nobody knows anybody, so *ви*.
@@ -211,7 +211,7 @@ Without a recording of a single word: продавчиня, покупни́ця
 
 ### Sentences to record
 
-72 whole takes, each by one voice in one go.
+75 whole takes, each by one voice in one go.
 
 | Voice | Who | Whole take |
 | --- | --- | --- |
@@ -266,7 +266,7 @@ Without a recording of a single word: продавчиня, покупни́ця
 | Leda | Storyteller | Вона́ покупни́ця. |
 | Leda | Storyteller | Ні́на пита́є: «Скі́льки ко́штує полуни́ця?» |
 | Leda | Storyteller | Він дає́ пе́чиво. |
-| Leda | Exercises | Кілогра́м я́блук. |
+| Leda | Exercises | Це я́блука. |
 | Leda | Exercises | Двана́дцять гри́вень. |
 | Leda | Exercises | Шістна́дцять гри́вень. |
 | Leda | Exercises | Два́дцять гри́вень. |
@@ -276,12 +276,15 @@ Without a recording of a single word: продавчиня, покупни́ця
 | Leda | Exercises | Со́рок гри́вень. |
 | Leda | Exercises | Цибу́ля соло́дка! |
 | Leda | Exercises | Скі́льки ко́штують гру́ші? |
-| Leda | Exercises | Скі́льки ко́штує кілогра́м я́блук? |
+| Leda | Exercises | Скі́льки ко́штують бана́ни? |
+| Leda | Exercises | Скі́льки ко́штує мо́рква? |
+| Leda | Exercises | Скі́льки ко́штує виногра́д? |
 | Leda | Exercises | Скі́льки ко́штують огірки́? |
 | Leda | Exercises | два кілогра́ми карто́плі |
 | Leda | Exercises | п’ять кілогра́мів я́блук |
 | Leda | Exercises | два кілогра́ми груш |
-| Leda | Exercises | Я купу́ю я́блука. |
+| Leda | Exercises | Я купу́ю гру́ші. |
+| Leda | Exercises | Ні́на купу́є я́блука. |
 | Leda | Exercises | Ти купу́єш ри́бу? |
 | Leda | Exercises | Ми купу́ємо о́вочі. |
 | Puck | You, model requests | Два кілогра́ми я́блук, будь ла́ска. |
