@@ -1,7 +1,10 @@
 ---
+// The kit's own question keeps the language it is given; components/TrueFalse follows the language of the site.
+import { TrueFalseQuestion } from '../../../../packages/activity-kit/src/components/TrueFalse';
 import Anagram from '../../components/Anagram';
 import CountSyllables from '../../components/CountSyllables';
 import DialogueBox from '../../components/DialogueBox';
+import DivideWords from '../../components/DivideWords';
 import FillIn from '../../components/FillIn';
 import GroupSort from '../../components/GroupSort';
 import Handwriting from '../../components/Handwriting';
@@ -13,6 +16,7 @@ import Quiz from '../../components/Quiz';
 import SayWord from '../../components/SayWord';
 import StressWords from '../../components/StressWords';
 import TypeWords from '../../components/TypeWords';
+import { UnjumbleQuestion } from '../../components/Unjumble';
 import WatchAndRepeat from '../../components/WatchAndRepeat';
 import type { LessonExercise } from './lesson';
 
@@ -38,6 +42,7 @@ const own = <T extends LessonExercise>({ kind: _kind, name: _name, ...props }: T
   {task.kind === 'watch' && <WatchAndRepeat client:visible onClickOnly isUkrainian={false} {...own(task)} />}
   {task.kind === 'fill-in' && <FillIn client:visible englishOnly {...own(task)} />}
   {task.kind === 'syllables' && <CountSyllables client:visible isUkrainian={false} {...own(task)} />}
+  {task.kind === 'divide' && <DivideWords client:visible isUkrainian={false} {...own(task)} />}
   {task.kind === 'stress' && <StressWords client:visible {...own(task)} />}
   {task.kind === 'anagram' && <Anagram client:visible isUkrainian={false} {...own(task)} />}
   {task.kind === 'type' && <TypeWords client:visible {...own(task)} />}
@@ -48,4 +53,38 @@ const own = <T extends LessonExercise>({ kind: _kind, name: _name, ...props }: T
     <DialogueBox client:visible isUkrainian={false} exchanges={task.exchanges} title={task.title} />
   </>}
   {task.kind === 'sort' && <GroupSort client:visible englishOnly {...own(task)} />}
+  {/* These two do not play a recording themselves: the script below shows and plays the word from the template. */}
+  {task.kind === 'true-false' && <>
+    <p class="task">{task.instruction}</p>
+    {task.items.map((item) => (
+      <div class="find" data-aloud>
+        <img src={item.image.src} alt={item.image.alt} width="400" height="240" />
+        <TrueFalseQuestion client:visible {...item} isUkrainian={false} />
+        <p class="aloud"></p><template><SayWord url={item.sound.url} text={item.sound.text} /></template>
+      </div>
+    ))}
+  </>}
+  {task.kind === 'unjumble' && <>
+    <p class="task">{task.instruction}</p>
+    {task.items.map((item) => (
+      <div class="find" data-aloud>
+        <UnjumbleQuestion client:visible {...item} isUkrainian={false} />
+        <p class="aloud"></p><template><SayWord url={item.sound.url} text={item.sound.text} /></template>
+      </div>
+    ))}
+  </>}
 </div>
+{(task.kind === 'true-false' || task.kind === 'unjumble') && <script>
+  import { playSound } from '../../components/SayWord';
+  for (const box of document.querySelectorAll<HTMLElement>('[data-aloud]')) {
+    const place = box.querySelector('.aloud')!;
+    const word = box.querySelector('template')!.content.querySelector('button');
+    // The mark of a right or wrong answer comes with the answer and goes when the learner tries again.
+    new MutationObserver(() => {
+      const answered = Boolean(box.querySelector('[data-correct]'));
+      if (answered === place.hasChildNodes()) return;
+      place.replaceChildren(...(answered && word ? [word.cloneNode(true)] : []));
+      if (answered) playSound(word?.dataset.say);
+    }).observe(box.querySelector('astro-island')!, { childList: true, subtree: true });
+  }
+</script>}
