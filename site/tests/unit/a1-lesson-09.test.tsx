@@ -44,7 +44,7 @@ test('no button can say Хто or Що before the learner has chosen', () => {
   const buttons = () => screen.getAllByRole('button').map(button => button.textContent!.trim()).filter(text => text !== '?');
   expect(buttons().sort()).toEqual([...Array(4).fill('Хто'), ...Array(4).fill('Що')]);
   for (const button of screen.getAllByRole('button', { name: 'Хто' })) fireEvent.click(button);
-  expect(buttons().filter(text => /^[▶\s]*(хто|що)$/.test(text))).toHaveLength(4);
+  expect(buttons().filter(text => /^[▶\s]*(Хто|Що) це\?$/.test(text))).toHaveLength(4);
 });
 
 test('the listening questions cannot print the number that the learner has to hear', () => {
@@ -57,8 +57,8 @@ test('the listening questions cannot print the number that the learner has to he
   }
 });
 
-test('a word without a recording cannot get a button, and at most five words have none', () => {
-  const silent = ['ви́хід', 'відчи́нено', 'зачи́нено', 'столи́ця', 'добра́ніч'];
+test('a word without a recording cannot get a button, and only the three door signs have none', () => {
+  const silent = ['ви́хід', 'відчи́нено', 'зачи́нено'];
   const played = Object.values(recordings).map(({ uk }) => uk.toLowerCase());
   for (const word of silent) expect(played.filter(text => text.includes(word))).toEqual([]);
   const said = new Set(played.flatMap(text => text.match(/[а-яіїєґ][а-яіїєґ’́]*/g) ?? []));
@@ -82,4 +82,29 @@ test('a wrong greeting explains itself and gives the right line to hear', () => 
   expect(feedback.getByText(/for Andrii and her other friends/)).toBeTruthy();
   expect(feedback.getByText(/suits someone she’s never met/)).toBeTruthy();
   expect(container.querySelector('[data-say]')?.textContent).toContain('До́брий день!');
+});
+
+test('a person in a conversation cannot change voice, or speak with the voice of the partner', () => {
+  const voices: Record<string, string> = {
+    Boy: 'computer-Puck', Girl: 'computer-Leda', Nina: 'computer-Zephyr', Andrii: 'computer-Puck', Mariia: 'computer-Leda',
+  };
+  const rows = lesson.parts.flatMap(part => part.blocks).flatMap(block => 'table' in block ? block.table : []).filter(([who]) => who in voices);
+  expect(rows).toHaveLength(20);
+  for (const [who, line] of rows) {
+    const keys = [...line.matchAll(/\{([^}]+)\}/g)].map(match => match[1] as keyof typeof recordings);
+    expect(line.replace(/\{[^}]+\}/g, '').trim()).toBe('');
+    for (const key of keys) expect(recordings[key].voice).toBe(voices[who]);
+  }
+});
+
+test('an answer that is a line of a scene cannot play only a part, or play it in the voice of another person', () => {
+  const heard = (questions: { sounds: { url: string; text: string }[] }[]) => questions.map(({ sounds: [{ url, text }] }) =>
+    [text, recordings[url.split('/').at(-1)!.replace('.mp3', '') as keyof typeof recordings].voice.replace('computer-', '')]);
+  expect(heard(exercises.part)).toEqual([
+    ['До́брий день!', 'Zephyr'], ['Повторі́ть, будь ла́ска.', 'Zephyr'], ['Мене́ зва́ти Ні́на.', 'Zephyr'], ['А хто це?', 'Zephyr'], ['Ду́же дя́кую!', 'Zephyr'],
+  ]);
+  expect(heard(exercises.visit)).toEqual([
+    ['До́брий день!', 'Leda'], ['Мене́ зва́ти Марі́я.', 'Leda'], ['Ду́же дя́кую!', 'Leda'], ['Будь ла́ска.', 'Leda'], ['До поба́чення!', 'Leda'],
+  ]);
+  expect(exercises.slips[3].sounds[0].text).toBe('мої́ дру́зі');
 });
