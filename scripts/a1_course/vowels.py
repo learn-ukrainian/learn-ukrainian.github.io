@@ -35,6 +35,7 @@ STEP = 0.02  # seconds from one answer of the model to the next
 
 # What a learner must not hear for a letter. “і” for “и” is also what a soft consonant before “и” sounds like.
 NEAR = {"и": "іе", "і": "и", "е": "иє", "о": "а", "а": "о", "г": "ґх", "ґ": "г"}
+VOICELESS = "кпстфхцчшщ"
 VOICED = {a: b for pair in ("бп", "дт", "зс", "жш") for a, b in (tuple(pair), tuple(pair[::-1]))}  # “гриб”, “грип”
 WEAK = {"и": "е", "е": "и"}  # these two come close to each other in every unstressed syllable; that is correct
 SOFT = "дтзсцлн"  # a “ь” makes another sound of these: “рис”, “рись”
@@ -44,8 +45,8 @@ WRONG, UNSURE = 4.0, 0.0  # another spelling explains the recording exp(4) times
 OTHER_WORD, ODD = 3.0, 0.7  # the same for quite another word, for each letter
 OTHER_STRESS = 2.0  # the same for the word with its stress on another vowel; never sure enough to stop a lesson
 SAME, CLOSE = 0.6, 1.0  # Bark: “и” within the speaker's own “і”, and so near that a learner may take it for “і”
-# The middle of the stressed “і” of the people whose recordings the course uses: 28, 44 and 8 words.
-VOICES = {"halia": (3.02, 15.02), "anna": (3.36, 14.64), "zhenia": (2.64, 13.26)}
+# The middle of the stressed “і” of the people whose recordings the course uses: 28, 44, 8 and 4 words.
+VOICES = {"halia": (3.02, 15.02), "anna": (3.36, 14.64), "zhenia": (2.64, 13.26), "tohaomg": (2.78, 13.50)}
 ENOUGH = 3  # words with a stressed “і” that tell how another speaker says it
 # Recordings that are right although the stress model hears another stress: SHA-256 of the file, the word as printed, the
 # word as heard. A new cut of the same recording is another file and needs its own line. The proof of each stands in the
@@ -57,7 +58,12 @@ MISHEARD = {
     "976c5e41883ccbdc7a26651d1cd3092a9a844ae7dad4b1242a4fa66c0bef6808": ("дя́кую", "дяку́ю"),
     "f59b168a8ac55707cfb3441431ed21797796cf3e5dc5f80259ca1e00d6902636": ("дя́кую", "дяку́ю"),
     "98687dea7b15dca4a0988d239e1850f043f472f092d0d1659792ef32919ee671": ("дя́кую", "дяку́ю"),
+    "35bac9190e2ff6545ea93cb3c10fa470a0dfeafe8130c0829dd35be831fffbfe": ("яка́", "я́ка"),
+    "64804dc0b0b07944e9df2130711a57d599a6da36c74d5fcb5f76334191fc66c5": ("яка́", "я́ка"),
 }
+# Recordings that are right although an “и” beside “й” measures near “і”: SHA-256 of the file and all its words. The
+# proof stands below the same table.
+NEAR_Y = {"64804dc0b0b07944e9df2130711a57d599a6da36c74d5fcb5f76334191fc66c5": "який яка яке які"}
 
 
 def letters(text: str) -> str:
@@ -142,8 +148,10 @@ def one_sound_away(word: str, strong: set[int]) -> list[str]:
             if i not in strong and WEAK.get(letter) == other:
                 continue
             found.append(word[:i] + other + word[i + 1 :])
-        if letter in VOICED and not {*word[max(i - 1, 0) : i], *word[i + 1 : i + 2]} - {*VOWELS, " "}:
-            found.append(word[:i] + VOICED[letter] + word[i + 1 :])  # beside a consonant it may change by rule
+        # Beside a consonant the voice may change by rule. The preposition “з” leans on the next word: “з Канади” with “с”.
+        leans = f" {word}"[i : i + 3] == " з " and word[i + 2 : i + 3] in VOICELESS
+        if letter in VOICED and not leans and not {*word[max(i - 1, 0) : i], *word[i + 1 : i + 2]} - {*VOWELS, " "}:
+            found.append(word[:i] + VOICED[letter] + word[i + 1 :])
         if letter == "ь":
             found.append(word[:i] + word[i + 1 :])
         elif letter in SOFT and word[i + 1 : i + 2] in ("", " "):
@@ -318,8 +326,13 @@ def stress_doubts(text: str, fact: dict[str, Any]) -> list[tuple[str, str, str]]
     return found
 
 
+def known_near_y(word: str, fact: dict[str, Any]) -> bool:
+    return NEAR_Y.get(fact.get("sha256", "")) == word
+
+
 def judge(text: str, fact: dict[str, Any], centre: tuple[float, float] | None) -> tuple[list[str], list[str]]:
-    """What is wrong with a recording, and what a person must listen to. ``MISHEARD`` settles a doubt about the stress."""
+    """What is wrong with a recording, and what a person must listen to. ``MISHEARD`` settles a doubt about the stress,
+    ``NEAR_Y`` one about an “и” beside “й”."""
     word, strong = letters(text), stressed(text)
     wrong: list[str] = []
     doubtful: list[str] = []
@@ -342,7 +355,7 @@ def judge(text: str, fact: dict[str, Any], centre: tuple[float, float] | None) -
         beside_y = {*word[:i].rstrip()[-1:], *word[i + 1 :].lstrip()[:1]} & {*"йєїюя"}  # “и” comes near “і” by itself
         if i in strong and distance < SAME and not beside_y and " " not in word:  # a phrase blurs its vowels
             wrong.append(reason)
-        elif i in strong or (distance < SAME and not beside_y):
+        elif (i in strong and not (beside_y and known_near_y(word, fact))) or (distance < SAME and not beside_y):
             doubtful.append(reason)
     doubtful += [
         reason
