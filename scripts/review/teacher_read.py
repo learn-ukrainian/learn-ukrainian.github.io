@@ -365,11 +365,11 @@ NEGATED_OPEN_CAVEAT_RE = re.compile(
 )
 REVIEW_VERDICT_HEAD_RE = re.compile(r"^\s*head\s*:\s*([0-9a-f]{7,40})\b", re.IGNORECASE | re.MULTILINE)
 REVIEW_VERDICT_LINE_RE = re.compile(r"^\s*VERDICT\s*:\s*([A-Z_]+)\b", re.MULTILINE)
-# "MUST 3 and 4 (repaired): …". Another number right after the bracket may be a point that is still open.
-SETTLED_MUST_RE = re.compile(
-    r"^\s*MUST\s+\d+(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+)\d+)*\s*\((?:repaired|declined)\)"
-    r"(?![\s,;]*(?:and\s+)?(?:MUST\s+)?\d)"
+# "MUST 3 and 4 (repaired)". What is left of the line without these may not name one more point.
+SETTLED_POINTS_RE = re.compile(
+    r"(?:\bMUST )?\b\d{1,3}(?:(?:, ?|,? and )\d{1,3}){0,30} ?\((?:repaired|declined)\)"
 )
+OTHER_POINT_RE = re.compile(r"\bMUST\b|\(open\)|^[ ,;]*(?:(?:and|but) )?\d")
 
 
 @dataclass(frozen=True)
@@ -1827,13 +1827,20 @@ def check_linked_tickets(pr: dict[str, Any], *, closing_only: bool = False, root
     return faults
 
 
-def _approves(body: str, prose: str) -> bool:
-    """Every verdict line says APPROVED. A quoted verdict is missing from the raw lines, one in a code block from the prose."""
-    def verdicts(text: str) -> set[str]:
-        lines = (line.partition(":") for line in text.splitlines())
-        return {verdict.strip() for name, _, verdict in lines if name.strip() == "VERDICT"}
+def _approves(body: str) -> bool:
+    """Every verdict line of the commenter says APPROVED. Quotations and code blocks hold the words of somebody else."""
+    from lu_machinery.ci.pr_issue_link import markdown_prose
 
-    return verdicts(body) == verdicts(prose) == {"APPROVED"}
+    own = re.sub(r"(?m)^[ \t\d.)>*+-]*>.*$", "", body)
+    lines = (line.partition(":") for line in markdown_prose(own).splitlines())
+    return {verdict.strip() for name, _, verdict in lines if name.strip() == "VERDICT"} == {"APPROVED"}
+
+
+def _settled(line: str) -> bool:
+    line = _clean_space(line)
+    if not line.startswith("MUST ") or not SETTLED_POINTS_RE.match(line):
+        return False
+    return OTHER_POINT_RE.search(SETTLED_POINTS_RE.sub("", line)) is None
 
 
 def _open_items(data: dict[str, Any], label: str, kind: str) -> list[str]:
@@ -1849,11 +1856,10 @@ def _open_items(data: dict[str, Any], label: str, kind: str) -> list[str]:
             continue
         for box in UNCHECKED_BOX_RE.finditer(item["body"]):
             faults.append(f"{label}: open {kind} condition: [ ] {_clean_space(box[1])}")
-        prose = markdown_prose(item["body"])
         # An approval lists the points that it found settled. The description, item 0, is the author's own.
-        approval = number > 0 and _approves(item["body"], prose)
-        for line in prose.splitlines():
-            if approval and SETTLED_MUST_RE.match(line):
+        approval = number > 0 and _approves(item["body"])
+        for line in markdown_prose(item["body"]).splitlines():
+            if approval and _settled(line):
                 continue
             match = re.match(r"^\s*(?:\[\s*\]\s*|\|\s*)?MUST\b\s*:?\s*(.*)$", line)
             if match and not re.fullmatch(

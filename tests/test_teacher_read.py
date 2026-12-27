@@ -44,6 +44,7 @@ def _open_musts(body: str) -> list[str]:
     "MUST 2 (declined): the prefix is not on the page.",
     "MUST 3 and 4 (repaired): 3 prints are named by subject.",
     "MUST 5, 6, and 7 (repaired): Exercise 7 hides the vowel.",
+    "MUST 1 (repaired) and 2 (declined): see the notes.",
 ])
 def test_settled_must_in_an_approval_is_not_open(line: str) -> None:
     """Defect class: an approval that lists the settled points blocks the page it approves."""
@@ -57,10 +58,15 @@ def test_settled_must_in_an_approval_is_not_open(line: str) -> None:
     pytest.param(SETTLED, id="no-verdict"),
     pytest.param(f"> VERDICT: APPROVED\n\n{SETTLED}", id="quoted-verdict"),
     pytest.param(f"```\nVERDICT: APPROVED\n```\n\n{SETTLED}", id="verdict-in-code"),
+    pytest.param(f"> VERDICT: APPROVED\n\n```\nVERDICT: APPROVED\n```\n\n{SETTLED}", id="quotation-and-code"),
+    pytest.param(f"- > VERDICT: APPROVED\n\n{SETTLED}", id="quotation-in-a-list"),
     *(pytest.param(f"VERDICT: APPROVED\n\n{line}", id=line) for line in (
         "MUST 1 (open): the caption", "MUST 1: the caption", "MUST (repaired): the caption",
         "MUST 1 is not (repaired)", "MUST 1 (repaired), 2 (open): the caption",
-        "MUST 1 (repaired) and MUST 2 (open)", "MUST 1 (not repaired): the caption",
+        "MUST 1 (repaired) and MUST 2 (open)", "MUST 1 (repaired), but MUST 2 (open): add a gloss.",
+        "MUST 1 (repaired): caption fixed. MUST 2 (open): add a gloss.", "MUST 1 (repaired): fixed, 2 (open): a gloss",
+        "MUST 1 (repaired), 2 (partly): a gloss", "MUST 1 (repaired): fixed. MUST 2: a gloss",
+        "MUST 1 (not repaired): the caption",
     )),
 ])
 def test_must_without_a_settled_mark_in_an_approval_stays_open(body: str) -> None:
