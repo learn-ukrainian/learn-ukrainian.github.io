@@ -1398,9 +1398,9 @@ def _a1_homographs(root: Path) -> set[str]:
 def _extract_prose_glosses(text: str) -> list[tuple[str, str]]:
     """Find explicit (ukrainian_word, english_gloss) pairs stated in lesson prose."""
     found: list[tuple[str, str]] = []
-    # Pattern 1: `word (“gloss”, ...)` or `word (“gloss”)`
+    # Pattern 1: `word (“gloss”, ...)` or `word (“gloss”)`, with the whole phrase: the meaning of "Це кіт" is not one of "кіт"
     for m in re.finditer(
-        r"([А-Яа-яЄєІіЇїҐґ\u0301'-]{2,})\s*\(([^)]{1,90})\)",
+        r"([А-Яа-яЄєІіЇїҐґ\u0301'-]+(?:\s+[А-Яа-яЄєІіЇїҐґ\u0301'-]+)*)\s*\(([^)]{1,90})\)",
         text,
     ):
         uk = _plain_uk(m.group(1))
@@ -2235,6 +2235,8 @@ def validate_step_order(
 
     ``approval_counts``: the owner reading may be older than the final reading and the sound check.
     ``nothing_repaired``: the repairs need not wait for the Ukrainian check, nor the last reading for the repairs.
+    ``text_repaired``: the Ukrainian check may follow the repairs; ``_check_verdicts`` then wants its approval of the
+    repaired text. The final reading still follows it.
     """
     faults: list[str] = []
     parsed: dict[str, dt.datetime] = {}
@@ -2325,8 +2327,12 @@ def validate_step_order(
                 "final_read": ("ukrainian_check", "teacher_repairs"),
             }.get(step_id, ())
             needs = [*needs, *(dep for dep in still if dep in parsed and dep not in needs)]
+        elif text_repaired and step_id == "final_read" and "ukrainian_check" in parsed:
+            needs = [*needs, "ukrainian_check"]
         for dep in needs:
             if not isinstance(dep, str):
+                continue
+            if text_repaired and dep in parsed and (step_id, dep) == ("teacher_repairs", "ukrainian_check"):
                 continue
             if approval_counts and step_id == "owner_read" and dep in ("final_read", "sound") and dep in parsed:
                 continue
@@ -2656,9 +2662,11 @@ def _check_verdicts(
                 faults.append(f"{label} must confirm the main-server sound run and sound digest")
         fingerprints = [str(record.get("fingerprint"))]
         must = record.get("must")
+        repaired_at = parse_utc_timestamp(times.get("teacher_repairs")) if isinstance(times, dict) else None
+        # A check that followed the repairs must approve the repaired text, see validate_step_order.
         if step == "ukrainian_check" and isinstance(must, list) and any(
             isinstance(item, dict) and item.get("status") == "repaired" for item in must
-        ) and normalize_fingerprint(record.get("before_fingerprint")):
+        ) and normalize_fingerprint(record.get("before_fingerprint")) and not (stamp and repaired_at and stamp > repaired_at):
             fingerprints.append(record["before_fingerprint"])
 
         def mentions(token: str, text: str = body) -> bool:

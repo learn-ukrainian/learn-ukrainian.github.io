@@ -608,8 +608,9 @@ def test_old_approval_comment_cannot_take_over_a_replaced_recording(tmp_path: Pa
 
 
 @pytest.mark.parametrize("case", ["nothing to repair", "a point declined", "an earlier text read"])
-def test_rereading_waits_for_the_ukrainian_check_only_when_there_was_a_point(tmp_path: Path, case: str) -> None:
-    """Readings in parts without a point need an invented later time, or a repair passes without a rereading."""
+def test_a_later_ukrainian_check_needs_the_repaired_text(tmp_path: Path, case: str) -> None:
+    """Readings without a point, or a check of the repaired text, need an invented earlier time; or a check that
+    followed the repairs passes although it approved only the text before them."""
     dist = _real_a1_lesson(tmp_path)
     path = _settle_lesson(tmp_path, 1, 11)
     record = json.loads(path.read_text())
@@ -629,10 +630,27 @@ def test_rereading_waits_for_the_ukrainian_check_only_when_there_was_a_point(tmp
         record["response_sha256"] = tr.sha256_bytes(record["response"].encode())
         if old:
             record["before_fingerprint"] = old
+            record["step_timestamps"]["teacher_repairs"] = "2026-12-25T11:05:00Z"
     path.write_text(json.dumps(record))
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     late = [f for f in faults if "step 'teacher_repairs'" in f and "earlier needed step 'ukrainian_check'" in f]
-    assert (faults == []) if case == "nothing to repair" else late
+    assert late if case == "a point declined" else faults == []
+    if case != "an earlier text read":
+        return
+    workflow = json.loads((tmp_path / "plans/workflow/a1.json").read_text())
+    check = record["verdicts"]["ukrainian_check"]
+
+    def verdict(fingerprint: str) -> list[str]:
+        comment = {"body": f"VERDICT: APPROVED\nukrainian_check {record['page']} {fingerprint}", "created_at": "2026-12-25T11:30:00Z"}
+        found = tr._check_verdicts(record["page"], record, workflow, lambda url: comment if url == check else {})
+        return [f for f in found if "ukrainian_check verdict" in f]
+
+    assert verdict(record["fingerprint"]) == []
+    assert any("must approve this step, page and fingerprint" in f for f in verdict(old))
+    record["step_timestamps"]["ukrainian_check"] = "2026-12-25T15:30:00Z"
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("step 'final_read'" in f and "earlier needed step 'ukrainian_check'" in f for f in faults)
 
 
 @pytest.mark.parametrize("step", ["teacher_repairs", "teacher_reread"])
@@ -1164,6 +1182,12 @@ def test_record_requires_matching_read_fingerprint_and_explicit_reread_for_repai
     )
     assert ok == []
     assert tr.check_all(root=tmp_path, no_dist=True, base_ref=None) == ([], 1)
+
+
+def test_the_meaning_of_a_sentence_is_not_a_second_meaning_of_its_last_word() -> None:
+    """Defect class: "This is a cat" after "Це кіт" counted as a second meaning of "кіт", which refused a correct lesson."""
+    assert tr._extract_prose_glosses("So Це кіт (“This is a cat”) is whole.") == [("це кіт", "this is a cat")]
+    assert tr._extract_prose_glosses("Here кіт (“cat”) is one word.") == [("кіт", "cat")]
 
 
 def test_deterministic_a1_checks_catch_all_four_defect_classes(tmp_path: Path) -> None:
