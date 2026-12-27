@@ -14,16 +14,16 @@ Olena and Nina are friends and say “ти”. Olena calls her neighbour “па
 | --- | --- | --- |
 | 1 | What was for dinner? | Ри́ба, ка́ша, суп |
 | 2 | A bag for the borshch | О́вочі є? |
-| 3 | One tomato, many tomatoes | Помідо́р, помідо́ри |
+| 3 | One tomato, many tomatoes | Оди́н чи бага́то? |
 | 4 | One potato, a whole sack | Карто́пля і цибу́ля |
-| 5 | The list on the fridge | Я́блука, гру́ші, огірки́ |
+| 5 | The list on the fridge | Фру́кти є? |
 | 6 | Unpack the bag | Що там? |
 
 ## Order
 
 1. Recall eight foods from lesson 29 (1) (5 min)
-2. Look into Nina’s bag and guess the problem. Then read the conversation (2) (7 min)
-3. Set one thing beside several and find the three endings (3–4) (12 min)
+2. Look into Nina’s bag and guess the problem. Then read the conversation (5 min)
+3. Set one thing beside several in labelled pairs and find the three endings. Then answer four questions about the scene and use the endings (2–4) (14 min)
 4. Find the words that stay in one form, however much there is, and say what you like (5) (6 min)
 5. Write three lines of a shopping list in joined letters (5 min)
 6. Unpack the shopping for Olena (6) (8 min)
@@ -69,8 +69,10 @@ Nobody blames Nina. She read the list as it was written, and the joke is on the 
 Say it in three short steps. They cover the everyday words of this lesson.
 
 1. Most words end in *-и*: **помідо́ри**, **бана́ни**. Most “she” words in *-а* do too: **ри́ба — ри́би**, **цуке́рка — цуке́рки**.
-2. After a hissing sound (*ж*, *ч*, *ш*, *щ*) it’s *-і*, and “she” words in *-я* change it to *-і*: **гру́ші**, **о́вочі**, **ви́шні**.
-3. “It” words in *-о* get *-а*: **я́блуко — я́блука**. *Какао*, *кіно* and *метро* never change. *Батько* is a “he” word and has **батьки́**, as in lesson 18.
+2. After a hissing sound (*ж*, *ч*, *ш*, *щ*) it’s *-і*, and “she” words like *вишня* change *-я* to *-і*: **гру́ші**, **о́вочі**, **ви́шні**.
+3. Regular “it” words in *-о* get *-а*: **я́блуко — я́блука**. *Какао*, *кіно* and *метро* never change. *Батько* is a “he” word and has **батьки́**, as in lesson 18.
+
+Two old friends go their own way. *Око* and *очі* from lesson 22 are a pair to know by heart. *Сім’я* from lesson 18 has an apostrophe before *-я*, and its form for several ends in *-ї*. Neither is in an exercise here.
 
 *Огірок* loses its *о*: **оди́н огіро́к**, but **огірки́**. Learn that pair by heart. The stress may move, as in **гриб — гриби́**, so listen to both words.
 
@@ -103,7 +105,7 @@ A new adjective ending waits until lesson 39. So keep to **Я́блука тут
 | 1 | MatchUpAloud | Recall ри́ба, ка́ша, суп, рис, сала́т, ку́рка, гриб and гре́чка | 8 |
 | 2 | Quiz | Say what Nina and Taras brought | 4 |
 | 3 | GroupSort | Sort eight words by the ending for several: -и / -і / -а | 8 |
-| 4 | FillIn | Write the word for several beside the picture | 5 |
+| 4 | FillIn | Choose the word for several beside the picture | 5 |
 | 5 | Quiz | Choose the label for a basket | 5 |
 | 6 | DialogueBox | Unpack the shopping for Olena | 8 |
 | 7 | TypeWords | Write я́блуко, гру́ша, бана́н, мо́рква and огіро́к by ear | 5 |
@@ -120,13 +122,13 @@ Every option gets a reason. After the answer the learner hears the whole line. B
 
 **Exercise 3.** The tiles show and say one thing. *-и*: помідо́р, бана́н, апельси́н, фрукт. *-і*: гру́ша, ви́шня, о́воч. *-а*: я́блуко. After sorting, the tile opens to both words, for example **оди́н бана́н — бана́ни**. The learner sorts by the ending for several, not by the last letter on the tile. Say so in the heading.
 
-**Exercise 4.** The picture shows several. The word for one is printed under it. The learner types.
+**Exercise 4.** The picture shows several. Two forms each.
 
-1. бана́н → Це ___. **Це бана́ни.**
-2. гру́ша → Ось ___. **Ось гру́ші.**
-3. я́блуко → Там ___. **Там я́блука.**
-4. огіро́к → Тут ___. **Тут огірки́.**
-5. апельси́н → Це ___. **Це апельси́ни.**
+1. Це ___. (бана́н, бана́ни) → **Це бана́ни.**
+2. Ось ___. (гру́ша, гру́ші) → **Ось гру́ші.**
+3. Там ___. (я́блуко, я́блука) → **Там я́блука.**
+4. Тут ___. (огіро́к, огірки́) → **Тут огірки́.**
+5. Це ___. (апельси́н, апельси́ни) → **Це апельси́ни.**
 
 **Exercise 5.** A basket or a single thing, two labels.
 
@@ -136,7 +138,7 @@ Every option gets a reason. After the answer the learner hears the whole line. B
 4. A crate of apples. **Це я́блука.** ✓ · Це я́блуко.
 5. One cucumber. **Це огіро́к.** ✓ · Це огірки́.
 
-Item 3 has another vegetable as the wrong option, because *моркви* also exists and nobody should lose a point over it.
+Item 3 has another food as the wrong option, because *моркви* also exists and nobody should lose a point over it.
 
 **Exercise 6.** The learner has done better than Nina. Olena stands at the table.
 

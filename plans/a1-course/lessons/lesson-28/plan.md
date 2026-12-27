@@ -14,17 +14,17 @@ Nina says “ви” to Olena’s parents. They say “ти” to her.
 | --- | --- | --- |
 | 1 | What’s in the glasses? | Вода́, компо́т, кака́о |
 | 2 | A cake for Olena’s parents | Чудо́вий торт! |
-| 3 | Who likes what? | Ді́ти лю́блять цуке́рки |
-| 4 | Two thoughts in one line | Я люблю́ чай, але́ не люблю́ ка́ву |
+| 3 | Who likes what? | Шокола́д, цуке́рки, моро́зиво |
+| 4 | Two thoughts in one line | І чи але́? |
 | 5 | A line about you | Я люблю́… |
 | 6 | You and Nina compare | А ти? |
 
 ## Order
 
 1. Recall the drinks of lesson 27 from six glasses (1) (5 min)
-2. Read the conversation up to Bohdan’s “no”. Guess what comes next, then read the end (2) (8 min)
-3. Meet the other sweet things. Then sort out who likes what (3–4) (9 min)
-4. Compare *і*, *а* and *але* and join four lines. Put “I like the cake” and “the cake is to my liking” side by side (5–6) (13 min)
+2. Read the conversation up to Bohdan’s “no”. Guess what comes next, then read the end (6 min)
+3. Meet the other sweet things. Read the four captions, then sort out who likes what (2–4) (11 min)
+4. Compare *і*, *а* and *але* and join five lines. Put “I like the cake” and “the cake is to my liking” side by side (5–6) (13 min)
 5. Write one line about yourself in joined letters (5 min)
 6. Compare favourites with Nina (7) (8 min)
 7. Dictionary and spelling (8) (5 min)
@@ -62,10 +62,11 @@ To say no, put *не* right before the verb: **Я не люблю́ ка́ву.*
 | Word | Job | Line |
 | --- | --- | --- |
 | і, й | adds one more thing | Я люблю́ ка́ву й чай. |
+| і | adds a second whole thought | Я люблю́ чай, і Оле́на теж лю́бить чай. |
 | а | puts two people or things side by side | Ні́на лю́бить ка́ву, а Марі́я лю́бить чай. |
 | але́ | turns against what you’d expect | Торт соло́дкий, але́ чудо́вий. |
 
-*А* and *і* are old friends. *Але* is new. Write a comma before *а* and *але*. Between two single things joined by *і* or *й* there’s none. Bohdan’s *але* is the joke of the lesson. For him “sweet” was the reason to say no.
+*А* and *і* are old friends. *Але* is new. Write a comma before *а* and *але*, and before *і* when a second whole thought follows. Between two single things joined by *і* or *й* there’s none. Bohdan’s *але* is the joke of the lesson. For him “sweet” was the reason to say no.
 
 **Two ways to like.** Nina asks **Вам подо́бається торт?** and Bohdan answers **Мені́ ду́же подо́бається!** Put the two patterns next to each other.
 
@@ -96,29 +97,29 @@ Keep one thing in each line with *подобається*. The form for several 
 - **Мені́ подо́бається му́зика.** while something plays in the kitchen.
 - The cat wants the cream. **Кіт ду́же акти́вний.**
 - *Без цукру*, *гарячий* and *холодний* belong to the six glasses of exercise 1.
-- *Вона* and *твій* come back in exercises 2 and 7.
+- *Вона* and *твій* come back in exercises 3 and 7.
 
 ## Exercises
 
 | No. | Type | Aim | Items |
 | --- | --- | --- | ---: |
 | 1 | MatchUpAloud | Name six drinks: вода́, молоко́, кака́о, компо́т, пи́во, вино́ | 6 |
-| 2 | Quiz | Say who likes what and what Bohdan does | 4 |
-| 3 | MatchUpAloud | Match шокола́д, моро́зиво, цуке́рка, пе́чиво, десе́рт and смак | 6 |
+| 2 | MatchUpAloud | Match шокола́д, моро́зиво, цуке́рка, пе́чиво, десе́рт and смак | 6 |
+| 3 | Quiz | Say who likes what and what Bohdan does | 4 |
 | 4 | FillIn | Choose люблю́, лю́биш, лю́бить or лю́блять | 4 |
-| 5 | FillIn | Join two parts with і or але́ | 4 |
+| 5 | FillIn | Join two words or two thoughts with і or але́ | 5 |
 | 6 | Quiz | Choose ка́ва or ка́ву, and the person word that fits each pattern | 4 |
 | 7 | DialogueBox | Compare favourites with Nina | 6 |
 | 8 | TypeWords | Write торт, шокола́д, цуке́рка, моро́зиво and але́ by ear | 5 |
 
 Give a reason for every option. After the answer the learner hears the whole line. Before each exercise, hide the tables, the text and the finished exercises above it. The learner can open them again after answering.
 
-**Exercise 2.**
+**Exercise 3.**
 
 1. Who likes coffee? **Ні́на лю́бить ка́ву.** ✓ · Марі́я лю́бить ка́ву. · Богда́н лю́бить ка́ву.
-2. What does Mariia drink? **Вона́ лю́бить чай.** ✓ · Вона́ лю́бить ка́ву. · Вона́ лю́бить молоко́.
+2. What does Mariia like? **Вона́ лю́бить чай.** ✓ · Вона́ лю́бить ка́ву. · Вона́ лю́бить молоко́.
 3. Why does Bohdan say no at first? **Я не люблю́ соло́дке.** ✓ · Я не люблю́ чай. · Я не люблю́ ка́ву.
-4. What does he say with an empty plate? **Мені́ ду́же подо́бається!** ✓ · Мені́ не подо́бається. · Дя́кую, ні.
+4. What does he say with an empty plate? **Мені́ ду́же подо́бається!** ✓ · Я не люблю́ торт. · Дя́кую, ні.
 
 **Exercise 4.** The person is printed, so only one form fits.
 
@@ -127,12 +128,13 @@ Give a reason for every option. After the answer the learner hears the whole lin
 3. Оле́на ___ шокола́д. → **Оле́на лю́бить шокола́д.** (люблю́, лю́блять)
 4. Ді́ти ___ моро́зиво. → **Ді́ти лю́блять моро́зиво.** (лю́бить, люблю́)
 
-**Exercise 5.** Only *і* and *але* are offered. Items 1 and 3 have no comma, because two things simply go together. Items 2 and 4 have a comma and a turn. Point to the comma after the answer. *А* isn’t an option here, because it could also fit.
+**Exercise 5.** Only *і* and *але* are offered. The comma doesn’t decide, so each item has an English cue for the meaning. *А* isn’t an option here, because it could also fit.
 
-1. Я люблю́ чай ___ компо́т. → **Я люблю́ чай і компо́т.**
-2. Я люблю́ торт, ___ не люблю́ шокола́д. → **Я люблю́ торт, але́ не люблю́ шокола́д.**
-3. Торт соло́дкий ___ смачни́й. → **Торт соло́дкий і смачни́й.**
-4. Чай смачни́й, ___ ду́же гаря́чий. → **Чай смачни́й, але́ ду́же гаря́чий.**
+1. (two favourites) Я люблю́ чай ___ компо́т. → **Я люблю́ чай і компо́т.**
+2. (yes to one, no to the other) Я люблю́ торт, ___ не люблю́ шокола́д. → **Я люблю́ торт, але́ не люблю́ шокола́д.**
+3. (two good things about it) Торт соло́дкий ___ смачни́й. → **Торт соло́дкий і смачни́й.**
+4. (one more person who likes it) Ні́на лю́бить торт, ___ Марко́ теж лю́бить торт. → **Ні́на лю́бить торт, і Марко́ теж лю́бить торт.**
+5. (good, and yet you can’t drink it now) Чай смачни́й, ___ ду́же гаря́чий. → **Чай смачни́й, але́ ду́же гаря́чий.**
 
 **Exercise 6.** Two options each.
 
@@ -187,7 +189,7 @@ Without a recording of a single word: none. Anna’s [Мені́ подо́ба�
 
 ### Sentences to record
 
-52 whole takes, each by one voice in one go.
+54 whole takes, each by one voice in one go.
 
 | Voice | Who | Whole take |
 | --- | --- | --- |
@@ -210,6 +212,7 @@ Without a recording of a single word: none. Anna’s [Мені́ подо́ба�
 | Leda | Mariia | Мені́ подо́бається му́зика. |
 | Puck | Bohdan | Звича́йно! |
 | Leda | Olena | Мій улю́блений напі́й — компо́т. |
+| Leda | Storyteller | Я люблю́ чай, і Оле́на теж лю́бить чай. |
 | Leda | Storyteller | Ні́на лю́бить ка́ву. Марі́я лю́бить чай. Ді́ти лю́блять цуке́рки. Марко́ малю́є торт. |
 | Leda | Storyteller | Це його́ улю́блене кафе́. |
 | Leda | Storyteller | Кіт ду́же акти́вний. |
@@ -229,6 +232,7 @@ Without a recording of a single word: none. Anna’s [Мені́ подо́ба�
 | Leda | Storyteller | Мій улю́блений десе́рт — торт. |
 | Leda | Storyteller | моя́ улю́блена цуке́рка |
 | Leda | Storyteller | моє́ улю́блене моро́зиво |
+| Leda | Exercises | Ні́на лю́бить торт, і Марко́ теж лю́бить торт. |
 | Leda | Exercises | Ні́на лю́бить ка́ву. |
 | Leda | Exercises | Вона́ лю́бить чай. |
 | Leda | Exercises | Я не люблю́ соло́дке. |

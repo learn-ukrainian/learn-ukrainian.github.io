@@ -15,17 +15,17 @@ Unit 4 has headings in two languages. Use these pairs.
 | Step | English | Ukrainian |
 | --- | --- | --- |
 | 1 | Two neighbours at the window | Ні́но, сюди́! |
-| 2 | The question she hadn’t practised | З молоко́м чи без молока́? |
-| 3 | Milk, sugar, neither | Без цу́кру, будь ла́ска |
-| 4 | Too hot to drink | Ка́ва ду́же гаря́ча! |
+| 2 | The question she hadn’t practised | А цу́кор? |
+| 3 | Milk, sugar, neither | Молоко́ й цу́кор |
+| 4 | Too hot to drink | Гаря́чий чи холо́дний? |
 | 5 | An order by hand | Чай, ка́ва, вода́ |
 | 6 | Your turn at the counter | До́брий день! Чай, будь ла́ска |
 
 ## Order
 
 1. Meet Taras and Oksana at the window table and recall the small words of unit 3 (1) (6 min)
-2. Read Nina’s order. Stop after the barista’s question and let the learner answer it first (2) (7 min)
-3. Put *з* and *без* side by side, then complete five orders (3) (9 min)
+2. Read Nina’s order. Stop after the barista’s question and let the learner answer it first (5 min)
+3. Put *з* and *без* side by side. Then answer four questions about the scene and complete five orders (2–3) (11 min)
 4. Compare hot and cold, tasty and very hot. Choose the ending for each drink (4–5) (9 min)
 5. Write an order slip in joined letters (5 min)
 6. Order at the counter, then again with two other cards (6) (9 min)
@@ -100,7 +100,7 @@ Print пи́во, вино́ and кака́о on the board behind the counter un
 - **Проба́чте!** when Nina’s elbow meets the door. Taras holds it open and says **Шви́дко!** because the cup is hot.
 - On the board, **Кака́о є? — Ні. Є ті́льки чай і ка́ва.**
 - At a corner table a pupil (*учень*) has a book and a glass of milk. Nina thinks he’s Olena’s neighbour (*сусід*). A cat asleep on the newspaper is *лінивий кіт*.
-- Nina shows her two drinks to Taras. **У ме́не ка́ва й компо́т!** He points at his own table: **Ма́ю борщ, ма́ю газе́ту!**
+- Nina shows her two drinks to Taras. **У ме́не ка́ва й компо́т!** He points at his own table: **Ма́ю борщ! А ось газе́та.**
 - *Добраніч* is on the card that hangs on the door after closing time.
 
 ## Exercises
@@ -123,7 +123,7 @@ Every option gets a reason in English. After the answer the learner hears the wh
 1. Which cup is Nina’s? **Ка́ва з молоко́м.** ✓ · Ка́ва без молока́. · Чай з молоко́м.
 2. What does she say about sugar? **Без цу́кру.** ✓ · З цу́кром. · Без молока́.
 3. What’s in the jug? **Це компо́т.** ✓ · Це чай. · Це сік.
-4. Why should she wait before she drinks the coffee? **Ка́ва ду́же гаря́ча!** ✓ · Ка́ва ду́же холо́дна! · Ка́ва ду́же смачна́!
+4. Why should she wait before she drinks the coffee? **Ка́ва ду́же гаря́ча!** ✓ · Ка́ва з молоко́м. · Ка́ва без цу́кру.
 
 **Exercise 3.** Two options each, the ready form and the dictionary form. A small picture stands beside each line: a cup with or without milk (1, 3), a glass of tea with or without sugar (2, 4), a glass of water (5).
 
@@ -140,7 +140,7 @@ Every option gets a reason in English. After the answer the learner hears the wh
 1. Steam over a tea glass. **Чай гаря́чий.** ✓ · Чай холо́дний.
 2. Ice in a jug of water. **Вода́ холо́дна.** ✓ · Вода́ гаря́ча.
 3. Steam over a mug of milk. **Молоко́ гаря́че.** ✓ · Молоко́ холо́дне.
-4. Two bowls of borshch and two happy people. **Борщ ду́же смачни́й!** ✓ · Борщ ду́же холо́дний!
+4. Steam over a full bowl of borshch. Oksana has just tasted it, and her thumb is up. **Борщ ду́же смачни́й!** ✓ · Борщ ду́же холо́дний!
 
 **Exercise 6.** The learner is “You”. The partner is the barista.
 
@@ -160,7 +160,7 @@ Every option gets a reason in English. After the answer the learner hears the wh
 >
 > **You** — Дя́кую! До поба́чення!
 
-Then put the text away and draw a card: coffee, milk, no sugar · water · tea, no sugar. Working alone, the learner plays the barista’s lines and answers aloud. The three model orders stand behind a button: **Ка́ву з молоко́м, без цу́кру, будь ла́ска.** · **Во́ду, будь ла́ска.** · **Чай без цу́кру, будь ла́ска.**
+Then put the text away and draw a card: coffee, milk, no sugar · water · tea, no sugar. For a card the barista says only **До́брий день!** The learner gives the whole order at once, and she closes with **Ось, будь ла́ска.** So nobody who orders water gets hot tea. The three model orders stand behind a button: **Ка́ву з молоко́м, без цу́кру, будь ла́ска.** · **Во́ду, будь ла́ска.** · **Чай без цу́кру, будь ла́ска.**
 
 ## By hand
 
@@ -195,7 +195,7 @@ Without a recording of a single word: none. The forms *каву*, *воду*, *�
 
 ### Sentences to record
 
-50 whole takes, each by one voice in one go.
+51 whole takes, each by one voice in one go.
 
 | Voice | Who | Whole take |
 | --- | --- | --- |
@@ -224,8 +224,9 @@ Without a recording of a single word: none. The forms *каву*, *воду*, *�
 | Zephyr | Nina | Кака́о є? |
 | Zephyr | Nina | Ні́на. |
 | Puck | A man at the counter | Да́йте, будь ла́ска, чай без цу́кру. |
-| Puck | Taras | Ма́ю борщ, ма́ю газе́ту! |
+| Puck | Taras | Ма́ю борщ! А ось газе́та. |
 | Puck | Taras | Шви́дко! |
+| Leda | Barista | Ось, будь ла́ска. |
 | Leda | Barista | Ні. Є ті́льки чай і ка́ва. |
 | Leda | Barista | Як вас зва́ти? |
 | Leda | Barista | До поба́чення! |
@@ -255,7 +256,7 @@ Without a recording of a single word: none. The forms *каву*, *воду*, *�
 [Unit 4, lesson 27](../../sources/unit-04.md) gives the patterns: [ULP 1-11](https://www.ukrainianlessons.com/episode11/) for the order of the steps and [FMU 1-11](https://www.ukrainianlessons.com/fmu11/) for the barista’s questions. The [word table](../../words.tsv) gives the scope.
 
 - The pack prints *воду* with the stress on the last syllable. СУМ-20 and the phrases in ULIF have it on the first, **во́ду**, and the project’s stress list follows them. Use that in the whole unit.
-- *Смачний* is stressed at the end in all forms. The adverb *смачно* of lesson 34 is stressed at the start.
+- *Смачний*, *смачна* and *смачне* are stressed at the end. The adverb *смачно* of lesson 34 is stressed at the start.
 
 ## Open
 

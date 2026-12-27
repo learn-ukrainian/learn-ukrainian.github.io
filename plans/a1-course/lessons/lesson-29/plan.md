@@ -14,16 +14,16 @@ Hanna is Olena’s grandmother. She and Bohdan say “ти” to each other. *В
 | --- | --- | --- |
 | 1 | Who’s at the table? | Ба́тько, до́нька, діду́сь |
 | 2 | Hanna rings at dinner time | Що ви їсте́? |
-| 3 | I eat, you eat | Я їм, ти їси́ |
-| 4 | Fish on the plate | Ри́ба, але́: я їм ри́бу |
-| 5 | Supper at Uncle Petro’s | Вони́ їдя́ть варе́ники |
+| 3 | I eat, you eat | Ї́сти й пи́ти |
+| 4 | Fish on the plate | Ри́ба чи ри́бу? |
+| 5 | Supper at Uncle Petro’s | Чай без цу́кру? |
 | 6 | Your plate by hand | Я їм… |
 | 7 | Hanna rings you | А що ти п’єш? |
 
 ## Order
 
 1. Recall the family words from six portraits (1) (5 min)
-2. Listen to the call without the text and point at each plate. Then read it (2) (8 min)
+2. Meet the plates of the call, each with its spoken line: **Я їм ри́бу. Я їм ка́шу. Я їм сала́т. Я п’ю во́ду.** Then listen without the text, point at each plate and read (2) (8 min)
 3. Collect the forms of *їсти* and *пити* from the call and complete two short sets (3–4) (11 min)
 4. Meet the other foods in labelled pictures. Compare the word on the shopping bag with the word in the line and name the accusative (5–6) (12 min)
 5. Read about supper at Uncle Petro’s (3 min)
@@ -122,7 +122,7 @@ The table is for things. How people and animals change comes later, so ask nothi
 | 2 | Quiz | Say who’s eating what, before and after the cat | 4 |
 | 3 | FillIn | Complete six lines with *їсти* | 6 |
 | 4 | FillIn | Complete six lines with *пити* | 6 |
-| 5 | GroupSort | Sort ten words: the ending changes / nothing changes | 10 |
+| 5 | GroupSort | Sort ten words by the accusative: it changes / it stays the same | 10 |
 | 6 | FillIn | Choose the dictionary form or the accusative | 6 |
 | 7 | DialogueBox | Tell Hanna what you’re eating and drinking | 8 |
 | 8 | Anagram | Rebuild карто́пля, варе́ник and ку́рка | 3 |
@@ -156,7 +156,7 @@ The foods are the ones from the call, in the forms the learner has just heard.
 5. Ви ___ кака́о? → **Ви п’єте́ кака́о?** (п’єш, п’ють)
 6. Ді́ти ___ сік. → **Ді́ти п’ють сік.** (п’є, п’ємо́)
 
-**Exercise 5.** The tiles carry the dictionary forms and their recordings. *The ending changes*: ри́ба, ка́ша, карто́пля, ку́рка, вода́. *Nothing changes*: сала́т, суп, рис, молоко́, моро́зиво. After sorting, each tile shows its line, for example **Я їм ку́рку.** or **Я їм рис.** The heading says “after *я їм* or *я п’ю*”.
+**Exercise 5.** The tiles carry the dictionary forms and their recordings. The question on the screen is “Does this word change in the accusative?” Each tile shows one particular plate or glass and its verb, *їм* or *п’ю*, so it means this soup and this water, not “some”. *It changes*: ри́ба, ка́ша, карто́пля, ку́рка, вода́. *It stays the same*: сала́т, суп, рис, молоко́, моро́зиво. After sorting, each tile shows its line, for example **Я їм ку́рку.** or **Я їм рис.**
 
 **Exercise 6.** Only words in *-а* and *-я*, two forms each. Nominative and accusative are mixed, so the learner has to look at the line.
 
@@ -217,7 +217,7 @@ Without a recording of a single word: none. Anna’s forms of *їсти* on [ph-
 
 ### Sentences to record
 
-72 whole takes, each by one voice in one go.
+73 whole takes, each by one voice in one go.
 
 | Voice | Who | Whole take |
 | --- | --- | --- |
@@ -240,6 +240,7 @@ Without a recording of a single word: none. Anna’s forms of *їсти* on [ph-
 | Puck | You | Я п’ю ка́ву з молоко́м. |
 | Leda | Hanna | До́бре! А кіт? |
 | Puck | You | Кіт їсть ри́бу! |
+| Leda | Storyteller | Я їм ри́бу. Я їм ка́шу. Я їм сала́т. Я п’ю во́ду. |
 | Leda | Storyteller | Це пі́ца, а це гриб. |
 | Leda | Storyteller | Я їм ри́бу. Ти їси́ ка́шу. Вона́ їсть сала́т. Ми їмо́ борщ. Ви їсте́ ри́бу. Вони́ їдя́ть ка́шу. |
 | Leda | Storyteller | Я п’ю чай. Ти п’єш ка́ву. Він п’є молоко́. Ми п’ємо́ компо́т. Ви п’єте́ кака́о. Вони́ п’ють сік. |
@@ -299,7 +300,7 @@ Without a recording of a single word: none. Anna’s forms of *їсти* on [ph-
 [Unit 4, lesson 29](../../sources/unit-04.md) gives the patterns: [ULP 2-48](https://www.ukrainianlessons.com/episode48/) for the persons of *їсти* and *пити*, and [FMU 1-15](https://www.ukrainianlessons.com/fmu15/) for *воду* beside *борщ*. The [word table](../../words.tsv) gives the scope.
 
 - *Не їсть рибу* keeps the accusative. *Не їсть риби* is good Ukrainian too. Don’t show it, and don’t mark it wrong if a learner writes it.
-- *Їм суп* means the soup on the plate. *Супу* (“some soup”) is also possible, so exercise 6 asks only about words in *-а* and *-я*, and no option there is a second right answer.
+- *Їм суп* means the soup on the plate. *Супу* (“some soup”) is also possible, so exercise 5 names the accusative and shows one particular bowl, and exercise 6 asks only about words in *-а* and *-я*, and no option there is a second right answer.
 - *П’ємо* and *п’єте* have the stress at the end, and so do *їмо* and *їсте*.
 
 ## Open
