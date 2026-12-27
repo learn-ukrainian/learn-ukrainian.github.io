@@ -16,7 +16,7 @@ const { block, sounds, number } = Astro.props;
 {'pictures' in block && <div class="pictures">{block.pictures.map(({ src, alt, caption }) => (
   <figure>
     <img loading="lazy" src={src} alt={alt} width="400" height="240" />
-    {caption && <figcaption><Prose text={caption} /></figcaption>}
+    {caption && <figcaption><Prose text={caption} sounds={sounds} /></figcaption>}
   </figure>
 ))}</div>}
 {'row' in block && <p class="row">{block.row.map(({ url, text }) => <SayWord url={url} text={text} />)}</p>}
