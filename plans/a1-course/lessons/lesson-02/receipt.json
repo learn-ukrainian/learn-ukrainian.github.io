@@ -1,6 +1,6 @@
 {
  "ukrainian": {
-  "sha256": "3db48e66495d5941bcfb8178a8de5378d3fbced0a1d8c4b42a0fa975ceb9f9ae",
+  "sha256": "dec66e6af495a663ad334134a8d5bc0d3c369fc869f83b8ce6649dc465df008f",
   "words": {
    "будь": { "lemmas": [ "бути" ], "stress": [] },
    "дякую": { "lemmas": [ "дякувати" ], "stress": [ "дя́кую", "дяку́ю" ] },
@@ -107,6 +107,6 @@
   "https://www.youtube.com/watch?v=v6-3Xg52Buk": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Л in Ukrainian" },
   "https://www.youtube.com/watch?v=vNUfiKHPYaU": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Н in Ukrainian" }
  },
- "sound_recorded_at": "2026-12-27T00:29:26+00:00",
- "sound_check_run": { "run_id": "cf2dc527df5349d2b6c138b6e2d6ef48", "runner": "cto-seat", "host": "main-server", "recorded_at": "2026-12-27T00:29:26+00:00", "sound_sha256": "sha256-b64:RNe-hNjAC0Eo8f9gVS01XTLtn8989BB9gBfwtzGbahw", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
+ "sound_recorded_at": "2026-12-27T06:21:59+00:00",
+ "sound_check_run": { "run_id": "cf2dc527df5349d2b6c138b6e2d6ef48", "runner": "cto-seat", "host": "main-server", "recorded_at": "2026-12-27T06:21:59+00:00", "sound_sha256": "sha256-b64:t5Be4HWyOAWv5CXyJkigCObrLldN8FyafzVJX8tgazA", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
