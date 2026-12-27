@@ -2,15 +2,10 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-02",
   "selected": {
-    "version": "1.0",
+    "version": "0.9",
     "date": "2026-12-27",
-    "change": "Every step of this lesson is checked.",
-    "sha256": "37befd2af88b748c5ca58dc9b4775131dc6ab69b5ad658a4a1bf5e065c9363ec",
-    "proof": {
-      "head": "9ba404acd6529d8789c8de895426f402b22be133",
-      "sha256": "1eb2fb9f6bcce560bfe4fef62c2025a9d19e7fbb27f1b9252cc490383f7e15af",
-      "inputs_sha256": "9f73021a704b2448ce522c1816aa3fa9841dfa7dc4d80b8ae970f240b9448901"
-    }
+    "change": "First edition of this lesson.",
+    "sha256": "37befd2af88b748c5ca58dc9b4775131dc6ab69b5ad658a4a1bf5e065c9363ec"
   },
   "kept": []
 }
