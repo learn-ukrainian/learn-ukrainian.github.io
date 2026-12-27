@@ -1048,16 +1048,30 @@
     },
     {
       "page": "hist/rusalka-dnistrova-1837",
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "checker": "gemini-4-neon",
       "wrote": [
         "gpt-6-3-astra",
         "claude-opus-5-6"
       ],
-      "read": 34,
+      "read": 17,
       "of": 618,
       "text": "c5c4834d",
-      "ids": "adbed9d7 4e69b10a d9bec562 b99ad696 e9da8b0e fa6cf84d ac3625f1 f52f02f8 d5cc6dd7 2bb0b24e f0b2d3fd 7531a90a 0fb9033d a5ac356f 499fa608 baebfa90 09eb7eb7 e757f3d7 de1650af f357db3b ee9c36d7 e490724b 97034713 22afe52e f2f72d6f 901d7a60 bb3fe6c7 56dcecc2 1bcb9e20 e09edc48 f25c0c0f a9bbe443 82f8dcda 18fa0d17",
+      "ids": "adbed9d7 4e69b10a d9bec562 b99ad696 e9da8b0e fa6cf84d ac3625f1 f52f02f8 d5cc6dd7 2bb0b24e f0b2d3fd 7531a90a 0fb9033d a5ac356f 499fa608 baebfa90 09eb7eb7",
+      "faults": []
+    },
+    {
+      "page": "hist/rusalka-dnistrova-1837",
+      "date": "2026-12-27",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 17,
+      "of": 618,
+      "text": "c5c4834d",
+      "ids": "e757f3d7 de1650af f357db3b ee9c36d7 e490724b 97034713 22afe52e f2f72d6f 901d7a60 bb3fe6c7 56dcecc2 1bcb9e20 e09edc48 f25c0c0f a9bbe443 82f8dcda 18fa0d17",
       "faults": [
         {
           "words": "41d446ec",
@@ -1070,16 +1084,30 @@
     },
     {
       "page": "hist/rusalka-dnistrova-1837",
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "checker": "gemini-4-neon",
       "wrote": [
         "gpt-6-3-astra",
         "claude-opus-5-6"
       ],
-      "read": 20,
+      "read": 7,
       "of": 618,
       "text": "527d609c",
-      "ids": "62955177 b16ca54d a531a959 83c5064d 4a9b64c4 7112dfd3 e62393d6 d380168d d3fe2fe3 28fc3e91 e5e3fa87 5bb24910 8791f7a8 798113b9 ea642837 2284cbd5 1ac39927 670e3044 977f94c7 483bd3c3",
+      "ids": "62955177 b16ca54d a531a959 83c5064d 4a9b64c4 7112dfd3 e62393d6",
+      "faults": []
+    },
+    {
+      "page": "hist/rusalka-dnistrova-1837",
+      "date": "2026-12-27",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 10,
+      "of": 618,
+      "text": "527d609c",
+      "ids": "d380168d d3fe2fe3 28fc3e91 e5e3fa87 5bb24910 8791f7a8 798113b9 ea642837 2284cbd5 1ac39927",
       "faults": [
         {
           "words": "c3578cf5",
@@ -1092,7 +1120,21 @@
     },
     {
       "page": "hist/rusalka-dnistrova-1837",
-      "date": "2026-12-26",
+      "date": "2026-12-27",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 3,
+      "of": 618,
+      "text": "527d609c",
+      "ids": "670e3044 977f94c7 483bd3c3",
+      "faults": []
+    },
+    {
+      "page": "hist/rusalka-dnistrova-1837",
+      "date": "2026-12-27",
       "checker": "gemini-4-neon",
       "wrote": [
         "gpt-6-3-astra",

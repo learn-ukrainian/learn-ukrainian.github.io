@@ -695,16 +695,16 @@
     },
     {
       "page": "hist/pereiaslav-1654",
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "checker": "gemini-4-neon",
       "wrote": [
         "gpt-6-3-astra",
         "claude-opus-5-6"
       ],
-      "read": 34,
+      "read": 21,
       "of": 710,
       "text": "197892d7",
-      "ids": "7002c649 ef14e8f1 be0c1b11 07370ce9 4e20e4e2 675a454e 9550ba15 6e66dfe9 79b3c2c5 bd40bb20 9d63680d 8f1661cd e7023154 7ef8d857 217e3384 08fc8d12 adaca73f 3cc15276 09b82058 58718510 215a44d7 14b64b70 127df696 a8bca97e 663bee15 80a78c19 eb4350ef c7b10801 e5c51aca a75e4531 04f441de 5c3cd573 96ab1d9a 951194b0",
+      "ids": "7002c649 ef14e8f1 be0c1b11 07370ce9 4e20e4e2 675a454e 9550ba15 6e66dfe9 79b3c2c5 bd40bb20 9d63680d 8f1661cd e7023154 7ef8d857 217e3384 08fc8d12 adaca73f 3cc15276 09b82058 58718510 215a44d7",
       "faults": [
         {
           "words": "ae58f5f7",
@@ -721,6 +721,20 @@
           "settled": "kept: Назву статті скорочено до прізвища та імені; посилання веде саме до неї."
         }
       ]
+    },
+    {
+      "page": "hist/pereiaslav-1654",
+      "date": "2026-12-27",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 13,
+      "of": 710,
+      "text": "197892d7",
+      "ids": "14b64b70 127df696 a8bca97e 663bee15 80a78c19 eb4350ef c7b10801 e5c51aca a75e4531 04f441de 5c3cd573 96ab1d9a 951194b0",
+      "faults": []
     }
   ],
   "sentences": {
