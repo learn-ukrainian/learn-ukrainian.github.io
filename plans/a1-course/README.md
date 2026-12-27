@@ -270,6 +270,11 @@ Recordings the stress model mishears:
 | Lesson 6, `warm.mp3`, Anna Ohoiko, «Ду́же дя́кую!» | `98687dea7b15` | дя́кую | дяку́ю | 28.1 | −16 and −22 dB, 198 and 163 Hz |
 | Lesson 12, `yaka-mova.mp3`, computer voice, «Яка́ це мо́ва?» | `35bac9190e2f` | яка́ | я́ка | 31.6 | −15 and −14 dB, 219 and 291 Hz; the second is almost twice as long |
 | Lesson 12, `which.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-essential/), «Яки́й? Яка́? Яке́? Які́?» | `64804dc0b0b0` | яка́ | я́ка | 14.1 | −13 and −16 dB, 205 and 186 Hz; the second is more than twice as long |
+| Lesson 15, `zoshyt.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-education/) | `233c983cfd6b` | зо́шит | зоши́т | 4.6 | −13.6 and −22.7 dB, 188 and 186 Hz |
+| Lesson 17, `zoshyt.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-education/) | `59130733e7f6` | зо́шит | зоши́т | 8.5 | −13.3 and −22.4 dB, 188 and 186 Hz |
+
+ULIF entry 87918 gives only зо́шит. For this word the measurements use 50 ms windows starting at 220 and 470 ms in
+lesson 15 and at 190 and 440 ms in lesson 17.
 
 In «дя́кую» the first vowel is louder and higher, so the stress is on it. In «яка́» the second is much longer, in the first
 file also higher and louder, and ULIF gives яка́ as the only stress. The model makes the same mistake in one more right
