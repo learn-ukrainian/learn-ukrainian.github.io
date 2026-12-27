@@ -1685,7 +1685,11 @@ components:
         type: Record<string, string>
         description: Recordings by left item; a left tile plays when it is tapped.
         ukrainian_text: 'false'
-      optional: []
+      optional:
+      - name: whole
+        type: Record<string, string>
+        description: Recordings of whole answers by right item; one plays when its pair is right.
+        ukrainian_text: 'false'
     nested_types: {}
     example:
       sounds: <Record<string, string>>
