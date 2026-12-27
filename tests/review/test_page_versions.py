@@ -193,6 +193,78 @@ def _public_story(root: Path) -> Path:
     return source
 
 
+def test_teacher_accepts_only_the_exact_public_archive_after_retiring_its_baseline(tmp_path: Path) -> None:
+    page = "bio/story"
+    source = _public_story(tmp_path)
+    waiting = versions.teacher.waiting_path(tmp_path)
+    # Like Franko, the original baseline predates the announcement.
+    _write(source, '{"published":true,"title":"First","whats_new":{"en":"News"}}')
+    _record(tmp_path, page)
+    original = _commit(tmp_path, "Public with announcement")
+    digest = versions.fingerprint(tmp_path, page)
+    _write(source, '{"published":true,"title":"Rewrite"}')
+    _write(waiting, "{}")
+    _write(versions.teacher.record_path(page, tmp_path), '{"page":"bio/story"}')
+    versions.prepare(tmp_path, page, "draft-rewrite", "Revised the page.")
+    rewritten = _commit(tmp_path, "Rewrite retires baseline")
+    versions.switch(tmp_path, page, digest)
+
+    def check(ref: str | None = rewritten) -> list[str]:
+        return versions.teacher.check_all(root=tmp_path, no_dist=True, base_ref=ref)[0]
+
+    assert not check()
+    assert json.loads(waiting.read_bytes()) == {}
+    assert check(None)
+    assert check(original)  # Only the PR has an archive.
+    manifest = tmp_path / versions._manifest(page, digest)
+    blob = tmp_path / versions.INDEX / "blobs" / versions._sha(source.read_bytes())
+    for file in (manifest, blob, source, source.with_name("map.webp")):
+        saved = file.read_bytes()
+        file.write_bytes(saved + b" ")  # Same text fingerprint, different bytes.
+        assert check(), file
+        file.write_bytes(saved)
+    restored = _commit(tmp_path, "Restore")
+    assert not check(restored)  # The next PR sees it selected, no longer in kept.
+    _write(source, '{"published":true,"title":"Unread"}')
+    assert check(restored)
+
+
+@pytest.mark.parametrize("case", ["hidden", "foreign", "waiting", "no baseline", "PR manifest", "PR blob"])
+def test_teacher_refuses_untrusted_restoration_even_with_matching_page_bytes(tmp_path: Path, case: str) -> None:
+    page = "bio/story"
+    source = _public_story(tmp_path)
+    digest = versions.fingerprint(tmp_path, page)
+    _write(source, '{"published":true,"title":"Rewrite"}')
+    _write(versions.teacher.waiting_path(tmp_path), "{}")
+    versions.prepare(tmp_path, page, "draft", "Revised the page.")
+    _commit(tmp_path, "Rewrite")
+    versions.switch(tmp_path, page, digest)
+    good = _commit(tmp_path, "Restore")
+    assert versions.teacher.check_all(root=tmp_path, no_dist=True, base_ref="HEAD^") == ([], 1)
+    subprocess.run(["git", "checkout", "-q", "HEAD^"], cwd=tmp_path, check=True, timeout=30)
+    manifest = tmp_path / versions._manifest(page, digest)
+    if case == "hidden":
+        _write(source, '{"published":false}')
+    elif case == "waiting":
+        index = tmp_path / versions.INDEX / page / "index.json"
+        data = json.loads(index.read_bytes())
+        data["kept"][0]["state"] = "waiting"
+        _write(index, json.dumps(data))
+    elif case == "PR manifest":
+        manifest.unlink()
+    elif case == "PR blob":
+        (tmp_path / versions.INDEX / "blobs" / versions._sha(b"Map")).unlink()
+    else:
+        data = json.loads(manifest.read_bytes())
+        data.update({"page": "bio/other"} if case == "foreign" else {"baseline": None})
+        _write(manifest, json.dumps(data))
+    base = _commit(tmp_path, "Untrusted history")
+    subprocess.run(["git", "checkout", "-q", good], cwd=tmp_path, check=True, timeout=30)
+    if case in ("foreign", "no baseline"):
+        _write(manifest, json.dumps(data))
+    assert versions.teacher.check_all(root=tmp_path, no_dist=True, base_ref=base)[0]
+
+
 def test_switch_restores_exact_sources_and_receipts_both_ways_without_reusing_a_changed_proof(tmp_path: Path) -> None:
     source = _public_story(tmp_path)
     page = "bio/story"

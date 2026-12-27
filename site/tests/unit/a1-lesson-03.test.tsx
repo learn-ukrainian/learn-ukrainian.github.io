@@ -4,15 +4,14 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import DivideWords from '@site/src/components/DivideWords';
 import HandwritingGuide from '@site/src/components/HandwritingGuide';
-import { layoutHandwriting } from '@site/src/components/letterStrokes';
 import { QuizQuestion } from '@site/src/components/Quiz';
 import TypeWords from '@site/src/components/TypeWords';
 import { exercises, keyboard, lesson, own, recordings } from '@site/src/data/a1/lessons/lesson-03/lesson';
 import { parseProse } from '@site/src/trail-post/lesson/lesson';
 
 /**
- * What scripts/a1_course/check.py cannot see in the built page of lesson 3: what happens after a click, the shape of the
- * handwriting, and what a picture shows. That check covers the words, the stress, the credits and the answer keys.
+ * What scripts/a1_course/check.py cannot see in the built page of lesson 3: what happens after a click, the lesson of
+ * each letter by hand, and what a picture shows. That check covers the words, the stress, the credits and the answer keys.
  */
 const play = vi.hoisted(() => vi.fn((_clip: { url: string }) => ({ ok: true, token: 1 })));
 vi.mock('@site/src/lib/audio/clip-playback', async (original) => ({
@@ -25,7 +24,6 @@ const strings = (value: unknown): string[] =>
   typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : [];
 const blocks = lesson.parts.flatMap((part) => part.blocks);
 const prose = [lesson.cover.lead, ...lesson.cover.text, ...blocks.flatMap((block) => ('p' in block ? [block.p] : 'table' in block ? block.table.flat() : []))];
-const numbers = (d: string) => d.match(/-?[\d.]+/g)!.map(Number);
 
 beforeEach(() => { document.documentElement.dataset.chromeLocale = 'en'; play.mockClear(); });
 afterEach(cleanup);
@@ -108,55 +106,13 @@ describe('A1 lesson 3: every exercise can be solved', () => {
 });
 
 describe('A1 lesson 3: handwriting', () => {
-  test('defect class: a joined word has a gap between two letters', () => {
-    const joins = exercises.writeGuide.letters.map(({ small, next }) => small + next);
-    expect(joins).toEqual(['пр', 'ри', 'ив', 'ві', 'хт', 'де']);
-    for (const text of ['хто', 'він', 'вода', 'привіт', ...joins]) {
-      let ends: number[][] = [];
-      [...text].forEach((_, index) => {
-        const before = layoutHandwriting(text.slice(0, index)).strokes.length;
-        const letter = layoutHandwriting(text.slice(0, index + 1)).strokes.slice(before);
-        const [x, y] = numbers(letter[0].d);
-        if (index) expect(Math.min(...ends.map(([endX, endY]) => Math.hypot(endX - x - letter[0].x, endY - y))), `${text}, letter ${index + 1}`).toBeLessThan(1);
-        ends = letter.map((stroke) => [numbers(stroke.d).at(-2)! + stroke.x, numbers(stroke.d).at(-1)!]);
-      });
-    }
-  });
-
-  test('defect class: the round stroke of capital Р closes on its stem or falls below the middle line', () => {
-    const [stem, round] = layoutHandwriting('Р').strokes.map(({ d }) => numbers(d));
-    const [x, y] = round.slice(-2);
-    expect(x - stem[0]).toBeGreaterThan(5);
-    expect(y).toBeLessThan(36);
-  });
-
-  test('defect class: a letter has no lesson before its practice, or a number of an arrow is cut by the edge of its drawing', () => {
-    const { container } = render(<HandwritingGuide {...exercises.writeGuide} />);
-    for (const letter of exercises.write.lines.slice(0, 6).flatMap((line) => line.split(' '))) {
+  // a1-lesson-01.test.tsx holds the shapes of these letters: every join, and the edges of every drawing.
+  test('defect class: a letter has no lesson before its practice', () => {
+    render(<HandwritingGuide {...exercises.writeGuide} />);
+    const letters = exercises.write.lines.slice(0, 6).flatMap((line) => line.split(' '));
+    expect(letters).toHaveLength(12);
+    for (const letter of letters) {
       expect(screen.getByRole('img', { name: `${letter === letter.toLowerCase() ? 'small' : 'capital'} ${letter} in handwriting` })).toBeInTheDocument();
-    }
-    const arrows = [...container.querySelectorAll('svg text')].filter(({ textContent }) => /^\d$/.test(textContent!));
-    expect(arrows.length).toBeGreaterThan(30);
-    for (const number of arrows) {
-      const [left, top, width, height] = number.closest('svg')!.getAttribute('viewBox')!.split(' ').map(Number);
-      const [x, y] = ['x', 'y'].map((name) => Number(number.getAttribute(name)));
-      expect(Math.min(x - 3 - left, left + width - x - 3, y - 7 - top, top + height - y), `${number.closest('svg')!.getAttribute('aria-label')}, ${number.textContent}`).toBeGreaterThanOrEqual(3);
-    }
-  });
-
-  test('defect class: a stroke is cut by the bottom of its drawing, as the tail of р was in the join of п and р', () => {
-    const { container } = render(<HandwritingGuide {...exercises.writeGuide} />);
-    const drawings = [...container.querySelectorAll('svg[role="img"]')];
-    expect(drawings).toHaveLength(6 * 4 + exercises.writeGuide.words.length);
-    for (const drawing of drawings) {
-      const [, top, , height] = drawing.getAttribute('viewBox')!.split(' ').map(Number);
-      // V has one height, H and h have none, and in the others every second number is one; a curve stays within its points.
-      const heights = [...drawing.querySelectorAll('g > path[class*="stroke"]')].flatMap((path) => {
-        const d = path.getAttribute('d')!;
-        expect(d).toMatch(/^M[MLCVHh\d\s.,-]+$/);
-        return d.match(/[MLCV][^MLCVHh]+/g)!.flatMap((command) => numbers(command).filter((_, index) => command[0] === 'V' || index % 2));
-      });
-      expect(Math.max(...heights), drawing.getAttribute('aria-label')!).toBeLessThan(top + height);
     }
   });
 });

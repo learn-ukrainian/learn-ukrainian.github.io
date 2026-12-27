@@ -121,7 +121,7 @@ Cut from a longer phrase of hers, with an even fade at the end:
 
 ## The page
 
-- The strokes and guides of П, Р, И, В, Х and Д are in `letterStrokes.ts` and `letterGuides.ts`. The capital Р is drawn again: its round stroke stays open. The alphabet cards of lesson 1 use the same shapes.
+- The strokes and guides of П, Р, И, В, Х and Д are in `letterStrokes.ts` and `letterGuides.ts`. The page takes them from there with `letterImage`; other lessons use the same drawings. Lesson 1 is finished and keeps its former ones.
 - DivideWords is a kind of the lesson template, with a rule in `scripts/a1_course/exercises.py`.
 - The row of зва́ти in `words.tsv` names “Як тебе звати?” as well as “Мене звати…”.
 - The table of part 7 is the dictionary of the lesson: every word with its stress, meaning and recording.

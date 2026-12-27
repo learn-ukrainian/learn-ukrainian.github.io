@@ -1,6 +1,6 @@
 import type { FillInQuestionProps } from '../../../../components/FillIn';
 import { letterGuides } from '../../../../components/letterGuides';
-import { handwritingImage } from '../../../../components/letterStrokes';
+import { letterImage } from '../../../../components/letterStrokes';
 import type { ItemSound } from '../../../../components/SayWord';
 import type { TypeWordsItem } from '../../../../components/TypeWords';
 import type { Lesson } from '../../../../trail-post/lesson/lesson';
@@ -79,7 +79,7 @@ export const alphabet = ([
   ['П', 'pryvit', 'JksSjjxyW5Y'], ['Р', 'restoran', 'fMGsQ5KPQgg'], ['И', 'try', 'W-1rCu0indE'],
   ['В', 'voda', 'aFcvYfvQ2X4'], ['Х', 'khto', 'vpr58zJSJKc'], ['Д', 'de', 'g4Bh-lqzd48'],
 ] as [string, Key, string][]).map(([upper, word, video]) => ({
-  upper, lower: upper.toLowerCase(), video, handwriting: handwritingImage(`${upper} ${upper.toLowerCase()}`),
+  upper, lower: upper.toLowerCase(), video, handwriting: letterImage(`${upper} ${upper.toLowerCase()}`),
   key_word: recordings[word].uk, note: recordings[word].en, sound: url(word), sound_type: upper === 'И' ? 'vowel' : 'consonant',
 }));
 
@@ -99,7 +99,7 @@ const gap = (sentence: string, answer: 'и' | 'і', key: Key, y: string, i: stri
   sentence, answer, options: ['и', 'і'], optionWhy: [y, i], mode: 'orthography', sound: sound(key),
 });
 const byHand = (answer: string, key: Key, alt: string, why: string, others: [string, string][]) => ({
-  emoji: handwritingImage(answer), alt, answer, distractors: others.map(([letter]) => letter), optionWhy: [why, ...others.map(([, reason]) => reason)], sound: sound(key),
+  emoji: letterImage(answer), alt, answer, distractors: others.map(([letter]) => letter), optionWhy: [why, ...others.map(([, reason]) => reason)], sound: sound(key),
 });
 const unit: Record<Thing, [one: string, more: string]> = { cat: ['cat', 'cats'], whale: ['whale', 'whales'] };
 const howMany = (n: number, key: Key, options: [Thing, 1 | 2 | 3, boolean, string][]) => {

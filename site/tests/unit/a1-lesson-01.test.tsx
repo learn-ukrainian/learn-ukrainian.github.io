@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
@@ -8,8 +9,8 @@ import FillIn from '@site/src/components/FillIn';
 import GroupSort from '@site/src/components/GroupSort';
 import Handwriting from '@site/src/components/Handwriting';
 import HandwritingGuide from '@site/src/components/HandwritingGuide';
-import { letterGuides } from '@site/src/components/letterGuides';
-import { handwritingImage, layoutHandwriting, strokeTimes } from '@site/src/components/letterStrokes';
+import { LETTER_DRAWINGS, letterGuides } from '@site/src/components/letterGuides';
+import { handwritingImage, layoutHandwriting, letterImage, strokeTimes } from '@site/src/components/letterStrokes';
 import ImageToLetter from '@site/src/components/ImageToLetter';
 import LetterGrid from '@site/src/components/LetterGrid';
 import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
@@ -358,6 +359,51 @@ describe('A1 lesson 1: handwriting', () => {
       });
     }
     expect(() => layoutHandwriting('ы')).toThrow('No handwriting');
+  });
+
+  test('defect class: a taught letter does not reach the next one, whichever two a later lesson writes together', () => {
+    const numbers = (d: string) => d.match(/-?[\d.]+/g)!.map(Number);
+    const small = Object.keys(LETTER_DRAWINGS).map((capital) => capital.toLowerCase());
+    expect(small).toEqual(expect.arrayContaining([...'амтоукілцнсепривхд']));
+    for (const one of small) {
+      for (const two of small.filter((letter) => letter !== 'х')) { // х begins with a stroke of its own
+        const [first, both] = [one, one + two].map((text) => layoutHandwriting(text).strokes);
+        const [x, y] = numbers(both[first.length].d);
+        const gaps = first.map(({ d, x: left }) => Math.hypot(numbers(d).at(-2)! + left - x - both[first.length].x, numbers(d).at(-1)! - y));
+        expect(Math.min(...gaps), one + two).toBeLessThan(1);
+      }
+    }
+  });
+
+  test('defect class: the guide of a letter is cut by the edge of its drawing, or capital Р closes on its stem', () => {
+    const numbers = (d: string) => d.match(/-?[\d.]+/g)!.map(Number);
+    const { container } = render(<HandwritingGuide letters={letterGuides('П', 'Р', 'И', 'В', 'Х', 'Д')} words={['хто', 'він', 'вода', 'привіт']} />);
+    const drawings = [...container.querySelectorAll('svg[role="img"]')];
+    expect(drawings).toHaveLength(6 * 4 + 4);
+    for (const drawing of drawings) {
+      const label = drawing.getAttribute('aria-label')!;
+      const [left, top, width, height] = drawing.getAttribute('viewBox')!.split(' ').map(Number);
+      for (const number of [...drawing.querySelectorAll('text')].filter(({ textContent }) => /^\d$/.test(textContent!))) {
+        const [x, y] = ['x', 'y'].map((name) => Number(number.getAttribute(name)));
+        expect(Math.min(x - 3 - left, left + width - x - 3, y - 7 - top, top + height - y), `${label}, ${number.textContent}`).toBeGreaterThanOrEqual(3);
+      }
+      // V has one height, H and h have none, and in the others every second number is one; a curve stays within its points.
+      const heights = [...drawing.querySelectorAll('g > path[class*="stroke"]')].flatMap((path) =>
+        path.getAttribute('d')!.match(/[MLCV][^MLCVHh]+/g)!.flatMap((command) => numbers(command).filter((_, index) => command[0] === 'V' || index % 2)));
+      expect(Math.max(...heights), label).toBeLessThan(top + height);
+    }
+    const [stem, round] = layoutHandwriting('Р').strokes.map(({ d }) => numbers(d));
+    expect(round.at(-2)! - stem[0]).toBeGreaterThan(5);
+    expect(round.at(-1)).toBeLessThan(36);
+  });
+
+  test('defect class: a letter redrawn for a later lesson changes the approved pictures of lesson 1, or that lesson shows the former drawing', () => {
+    const digest = createHash('sha256').update(alphabet.map(({ handwriting }) => handwriting).join('\n')).digest('hex');
+    expect(digest, 'keep the former drawing in FORMER_GLYPHS').toBe('caff43e949b684eb86600085706dbc20039f3fab2f7cd693f14a4d4dc9589a3f');
+    expect(letterImage('Н н')).not.toBe(handwritingImage('Н н'));
+    const lessons = resolve(__dirname, '../../src/data/a1/lessons');
+    const former = readdirSync(lessons, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.ts') && readFileSync(resolve(lessons, file), 'utf8').includes('handwritingImage'));
+    expect(former, 'a new lesson uses letterImage').toEqual(['lesson-01/lesson.ts']);
   });
 
   test('defect class: a letter is practised that nobody taught, or the teaching part and the practice do not lead to each other', () => {
