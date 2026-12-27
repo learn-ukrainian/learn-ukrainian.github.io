@@ -3,9 +3,17 @@
   "page": "hist/khreshchennia-988",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "47a774dc6c9d6cb7275caabbc138a7bb57ee77eff0a667605af67a67221da6d3"
+    "date": "2026-12-27",
+    "change": "Уточнили назви церков і пояснили, де був Корсунь.",
+    "sha256": "dd427429d3ce37fa44137c75fe9bcd9305f8a24b41c2ef1aa01b14856198e342"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "47a774dc6c9d6cb7275caabbc138a7bb57ee77eff0a667605af67a67221da6d3",
+      "state": "former"
+    }
+  ]
 }

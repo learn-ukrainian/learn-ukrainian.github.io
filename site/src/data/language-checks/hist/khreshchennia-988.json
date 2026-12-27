@@ -1,5 +1,5 @@
 {
- "sha256": "33b47c74bed0172c37a9b5822383dca868e911bc1a0d21c75e15e477b8ece855",
+ "sha256": "96e9a44b3b38258d28d31dece3855c8bf66a6195e46647878302d10fa7af7596",
  "not in VESUM": {
   "зв": { "ULIF": false, "marked wrong": false },
   "преставитися": { "ULIF": true, "marked wrong": true }
