@@ -173,7 +173,7 @@ export const exercises = { signs, pins, places, gaps, heard, desk };
 
 const listed = new Intl.ListFormat('en-GB');
 const reads = (voice: string) => listed.format(Object.values(recordings).filter((r) => r.voice === voice)
-  .map((r) => `[${r.uk.replace('!', '')}](${encodeURI(r.source)})`));
+  .map((r) => `[${r.uk.replaceAll('!', '')}](${encodeURI(r.source)})`));
 const episodes = [
   ['episode4/', 'where you live and where you’re from'], ['episode5/', 'numbers'], ['episode77/', 'the Second World War'], ['episode106/', 'weekend events'], ['episode47/', 'food festivals'],
   ['fmu18/', 'opening hours'], ['fmu43/', 'a flat'],
