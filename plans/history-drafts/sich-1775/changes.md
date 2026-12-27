@@ -72,7 +72,7 @@ A map with 12 stops and two views that follows the story, a timeline beside the 
 
 ## Source comparison of 26 December 2026
 
-The original record counted check 7 (text `c09cb4da`) separately without a matching finished comparison. Original check 9 (text `aecec8d6`) matches all 76 sentence IDs and the full set of findings. The record now counts that run once.
+Original check 7 (text `c09cb4da`) covered the earlier draft. The record counts the finished comparison once, as check 8 (originally 9, text `aecec8d6`). It contains all 76 finished sentence IDs and all three findings. The two drafts share 74 of 76 IDs. After the correction, `45bbd7c1` replaced `ea75bd6c` and `abe93b55` replaced `fde2a241`.
 
 The earlier draft had a separate correction (`925227d9`, stronger). The original finding was
 

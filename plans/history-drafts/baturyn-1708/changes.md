@@ -73,7 +73,7 @@ For `whats_new`, when the editor in charge publishes the lesson. Its row is at t
 
 ## Source comparison of 26 December 2026
 
-The original record counted check 10 (text `79d28cea`) separately without a matching finished comparison. Original check 12 (text `9dee82ab`) matches all 71 sentence IDs and the full set of findings. The record now counts that run once.
+Original check 10 (text `79d28cea`) covered the earlier draft. The record counts the finished comparison once, as check 11 (originally 12, text `9dee82ab`). It contains all 71 finished sentence IDs and both findings. The two drafts share 70 of 71 IDs. After the correction, `f4095cbf` replaced `bb776afb`.
 
 The earlier draft had a separate correction (`8c8005a3`, reference). The original finding was
 

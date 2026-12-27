@@ -96,13 +96,13 @@ For `whats_new`, when the editor in charge publishes the lesson. Its row is at t
 
 ## Source comparison of 26 December 2026
 
-The original record counted check 7 (text `61eb3302`) separately without a matching finished comparison. Original check 10 (text `58e0529a`) matches all 61 sentence IDs and the full set of findings. The record now counts that run once.
+Original check 7 (text `61eb3302`) covered the earlier draft. The record counts the finished comparison once, as check 9 (originally 10, text `58e0529a`). It contains all 61 finished sentence IDs and reports no faults. The two drafts share 60 of 61 IDs. After the correction, `fbfa2f07` replaced `b0c2ad77`.
 
 The earlier draft had a separate correction (`ce53886b`, reference). The original finding was
 
 > Жодна зі сторінок у примітці (Возняк 1911 с. 10 і 12; «Будитель» с. 26; Студинський 1909 с. XXXVI) не називає Венедикта Левицького керівником (ректором) львівської духовної семінарії і не подає самого засудження «Русалки»; ці відомості містяться у Студинського 1909 на с. XXXIX (#page=49)
 
-The note now includes Studynskyi (1909), p. XXXIX, for the rector and the condemnation of the almanac.
+Current check 7 (finding `315e447a`) caught the citation error above. Note 4 now cites both relevant pages of Studynskyi (1909). Page XXXIX (PDF p. 49) identifies Venedykt Levytskyi as the seminary rector and reports the ban on the almanac. On page XXXVII (PDF p. 47), Studynskyi draws on Kopitar’s account to give Levytskyi’s verdict as censor, *damnatur*.
 
 | Sentence | Finished comparison | Recorded outcome |
 | --- | --- | --- |
