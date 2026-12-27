@@ -291,6 +291,7 @@ export function FillInQuestion({
               }}
               draggable
               onDragStart={(e) => handleDragStart(e, option.text)}
+              onDragEnd={() => setDraggedOption(null)}
               onClick={() => handleSelect(option.text)}
               aria-label={option.text === '' ? emptyChoiceLabel : undefined}
               disabled={disabled}
