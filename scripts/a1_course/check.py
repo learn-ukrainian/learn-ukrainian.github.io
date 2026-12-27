@@ -24,7 +24,15 @@ from scripts.a1_course.course import COURSE, course_faults, tables
 from scripts.a1_course.exercises import exercise_faults
 from scripts.a1_course.links import ask_links, link_faults
 from scripts.a1_course.page import Fault, read_page
-from scripts.a1_course.sound import listen, said_faults, sound_faults, sound_verdicts, sources, stress_notes
+from scripts.a1_course.sound import (
+    listen,
+    said_faults,
+    sound_faults,
+    sound_verdicts,
+    sources,
+    stress_notes,
+    without_recording,
+)
 from scripts.a1_course.text import text_faults
 from scripts.a1_course.ukrainian import ask_dictionaries, digest, doubts, ukrainian_faults
 from scripts.a1_course.vowels import MODEL as SOUND_MODEL
@@ -260,6 +268,9 @@ def check_lesson(
     page, table, path = read_page(pages[0], number), course.table("words.tsv"), receipts / RECEIPT.format(number)
     receipt = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     about = sources(page, data / f"lesson-{number:02d}/lesson.ts", SITE)
+    silent = without_recording(path.with_name("voices.tsv"))
+    for word, reason in silent.items():
+        print(f"lesson {number}: note, “{word}” has no recording: {reason}")
     stamp_faults: list[Fault] = []
     if write:
         known = receipt.get("ukrainian", {})
@@ -377,7 +388,7 @@ def check_lesson(
         *text_faults(page, row["unit"]),
         *exercise_faults(page, row["unit"], page.meanings),
         *ukrainian_faults(page, receipt.get("ukrainian"), row, table),
-        *sound_faults(page, dist, receipt.get("sound", {}), about, table),
+        *sound_faults(page, dist, receipt.get("sound", {}), about, table, silent),
         *_bad_recording_faults(number, dist, receipt.get("sound", {}), lesson_fp),
         *stamp_faults,
         *_sound_check_run_faults(number, receipt, lesson_fp),

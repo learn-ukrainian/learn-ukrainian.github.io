@@ -139,8 +139,8 @@ def run(
         path = tmp_path / "dist/preview" / folder / "index.html"
         path.write_text(page, encoding="utf-8")
         receipt = {"ukrainian": facts(path)}
-        change(receipt)
         (tmp_path / "lesson-01").mkdir()
+        change(receipt)
         (tmp_path / "lesson-01/receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
     course = SimpleNamespace(table={"lessons.tsv": [row], "words.tsv": table}.__getitem__, LETTERS=["маотук"])
     places = ["--dist", str(tmp_path / "dist"), "--data", str(tmp_path / "data"), "--receipt-dir", str(tmp_path)]
@@ -371,6 +371,19 @@ def test_the_command_checks_sound_and_links(tmp_path: Path, capsys: pytest.Captu
     assert code == 1
     assert f"{SOUND}: the file is not on the site" in out
     assert "nobody has opened https://www.youtube.com/watch?v=hvB3VpcR3ZE" in out
+
+
+def test_the_command_prints_each_word_without_a_recording(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: a word stays without its sound, and the command asks for it all the same or says nothing."""
+
+    def voices(_: dict) -> None:
+        rows = "file\ttext\tspeaker\toriginal\n\tви́хід\tno recording\tthe и sounds like і\n"
+        (tmp_path / "lesson-01/voices.tsv").write_text(rows, encoding="utf-8")
+
+    page = lesson(PARTS, letters=ALL_LETTERS, text="<p>Ви́хід, вхід</p>")
+    _, out = run(tmp_path, capsys, page, change=voices, whole=True)
+    assert "lesson 1: note, “ви́хід” has no recording: the и sounds like і" in out
+    assert "“вхід” has no recording" in out and "“вихід” has no recording" not in out
 
 
 def fact(word: str, **values: object) -> Callable[[dict], object]:
