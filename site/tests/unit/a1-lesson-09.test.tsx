@@ -92,7 +92,8 @@ test('a person in a conversation cannot change voice, or speak with the voice of
   expect(rows).toHaveLength(20);
   for (const [who, line] of rows) {
     const keys = [...line.matchAll(/\{([^}]+)\}/g)].map(match => match[1] as keyof typeof recordings);
-    expect(line.replace(/\{[^}]+\}/g, '').trim()).toBe('');
+    // Two lines stand in print until there is a good recording; voices.tsv gives the reasons.
+    expect(['', '**Приві́т! Як спра́ви?**', '**Це Ки́їв?**']).toContain(line.replace(/\{[^}]+\}/g, '').trim());
     for (const key of keys) expect(recordings[key].voice).toBe(voices[who]);
   }
 });
