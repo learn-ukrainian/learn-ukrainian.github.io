@@ -22,6 +22,29 @@ type Bounds = tuple[float | None, float | None]
 type Line = tuple[str, str, str, Bounds]
 WHOLE = (None, None)
 
+# Each number word as it is said, with its stress in ULIF: «со́рок» is 40, «соро́к» are magpies.
+_ONES = ("нуль", "оди́н", "два", "три", "чоти́ри", "п ять", "шість", "сім", "ві́сім", "де́в ять")
+_TEENS = (
+    "де́сять", "одина́дцять", "двана́дцять", "трина́дцять", "чотирна́дцять",
+    "п ятна́дцять", "шістна́дцять", "сімна́дцять", "вісімна́дцять", "дев ятна́дцять",
+)
+_TENS = ("два́дцять", "три́дцять", "со́рок", "п ятдеся́т", "шістдеся́т", "сімдеся́т", "вісімдеся́т", "дев яно́сто")
+
+# Punctuation around a figure is silent. A sign is spoken: “−10” and “5%” aren't «десять» and «п'ять».
+_FIGURE = re.compile(r"[\s«“„(]*([0-9]|[1-9][0-9])[\s»”).,:;!?…]*")
+
+
+def _label(text: str) -> str:
+    """The spoken words without punctuation or apostrophes. A figure up to 99 counts as the words it is read as."""
+    figure = _FIGURE.fullmatch(text)
+    if not figure:
+        # \w includes the apostrophe ʼ (U+02BC), but not ' and ’.
+        return re.sub(r"(?:[^\w\u0301]|ʼ)+", " ", unicodedata.normalize("NFC", text).casefold()).strip()
+    ten, one = divmod(int(figure[1]), 10)
+    if ten < 2:
+        return (_ONES, _TEENS)[ten][one]
+    return f"{_TENS[ten - 2]} {_ONES[one] if one else ''}".strip()
+
 
 def _practice(value: Any, place: str) -> Iterator[Line]:
     if isinstance(value, list):
@@ -128,13 +151,19 @@ def check(dist: Path) -> list[str]:
                 hashes[file] = sha256_file(file)
             if reason := BAD_RECORDING_HASHES.get(hashes[file]):
                 faults.append(f"{page.relative_to(dist)}: replace {path}: {reason}")
-            label = re.sub(r"[^\w\u0301]+", " ", unicodedata.normalize("NFC", text).casefold()).strip()
-            previous, address = seen.setdefault((group, hashes[file], bounds), (label, path))
-            if previous != label:
-                faults.append(
-                    f"{page.relative_to(dist)}: {group}: {previous!r} ({address}) and {label!r} ({path}) "
-                    "play identical audio. Supply distinct recordings."
-                )
+            label = _label(text)
+            key = (group, hashes[file], bounds)
+            previous, address = seen.setdefault(key, (label, path))
+            if label in (previous, previous.replace("\u0301", "")):
+                continue
+            if previous == label.replace("\u0301", ""):
+                # A form without stress marks is the same word. Keep the marked one to compare later forms with.
+                seen[key] = (label, path)
+                continue
+            faults.append(
+                f"{page.relative_to(dist)}: {group}: {previous!r} ({address}) and {label!r} ({path}) "
+                "play identical audio. Supply distinct recordings."
+            )
     return list(dict.fromkeys(faults))
 
 

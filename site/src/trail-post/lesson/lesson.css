@@ -110,6 +110,8 @@
   .scene > * { display: block; width: 100%; height: auto; }
   .cover .scene { transform: rotate(1.2deg); }
   article .scene { max-width: 40rem; margin: 0 0 1.8rem; }
+  .next-picture { flex: none; width: min(24vw, 9rem); }
+  .next-picture .scene { margin: 0; padding: 4px; transform: rotate(-2deg); }
   .pictures {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
