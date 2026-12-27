@@ -49,7 +49,7 @@ It read the fingerprint `sha256-v2-b64:RuXTGzKGVWVL3RDLkW_S5yrrvF2GG5AFa06r1Dtr1
 
 | Point | Decision |
 | --- | --- |
-| The page cut off the directions of exercise 5 at the dash, so the task to write by hand was missing. | Repaired. The exercise shows only what follows a dash after Ukrainian words. The task now stands in the text above the cards, and a test covers the directions of every exercise. |
+| The page cut off the directions of exercise 5 at the dash, so the task to write by hand was missing. | Repaired. The exercise shows only what follows a dash after Ukrainian words. The directions now have no dash. They point to Andrii’s caption just above, which shows the line. A test covers the directions of every exercise. |
 
 ## Doubts about the plan
 
