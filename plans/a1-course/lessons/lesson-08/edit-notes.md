@@ -22,8 +22,14 @@ The first reading covered the lesson at `09247597350775e53edc9fea08b046f079f19de
 
 ## After the recording checks
 
-- The caption about Kyiv stays in print. The correct answer plays the approved place name. An early version replayed a sentence in which the first vowel of the city name was unreliable.
-- Learners can play both sides of the shop sign and the exit sign in the paragraph about the doors. At closing time each of the six people or places has one clue. The six recordings play the words on the tiles. The farewell stays in print because the stress check did not confirm the recording. The learner reads the five sign headings and the message to place them.
-- The four family and card lines work as reading models. The only computer-made audio is the complete question and answer about the alphabet, shared with Lesson 6. The credits name the recording and its source.
+- Learners can play both sides of the shop sign and the exit sign in the paragraph about the doors. At closing time each of the six people or places has one clue. The six recordings play the words on the tiles. The learner reads the five sign headings and the message to place them.
 - In the spelling exercise the learner sees a gap marked with a line. The instructions now say “gap”.
 - The description of the handwritten word already identifies д as the first letter. The oval and loop remain in the example beside the other letters. The screenshot of exercise 9 caught the sticky bar over part of the exercise number. The question and choices are readable. The shared navigation and its scroll position stay the same across lessons.
+
+## Whole lines (#14882)
+
+- Every whole Ukrainian sentence of the page has a sound. After a right answer the learner hears the whole sentence or phrase (exercises 5, 8 and 9).
+- Andrii is Puck and Mariia is Leda in the whole lesson. Leda also reads the captions. The words are unchanged.
+- Exercise 7 stays as it was. Its first gap already plays all that is printed, and the other two are single words.
+- The teacher who read this text (27 December) had no point that must change. The optional idea, play buttons for the four captions in the table above exercise 8, is not taken: the learner reads the captions there and hears each one after the right answer.
+- The line «Це лі́тера? Ні, це алфа́віт.» is out. It repeated lesson 6, and no take had the printed stress. Andrii now runs his finger along the letters to м. Both words stay in the word list: лі́тера with the recording of lesson 6, алфа́віт in print only.

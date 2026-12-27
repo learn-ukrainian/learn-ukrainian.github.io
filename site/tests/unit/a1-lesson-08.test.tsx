@@ -29,7 +29,7 @@ test('caption marking rejects a sentence initial and accepts the name, with word
     fireEvent.click(screen.getByRole('button', { name: answers[i] }));
     fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
     expect(container.textContent).toContain('all the correct words');
-    expect(container.querySelector('[data-say]')?.textContent).toContain(answers[i]);
+    expect(container.querySelector('[data-say]')?.textContent).toContain(row.text);
     unmount();
   });
 });
@@ -58,22 +58,20 @@ test('the card cannot ask for an untaught trace or put the free copy before the 
   for (const word of words) expect(layoutHandwriting(word).strokes.length).toBeGreaterThanOrEqual([...word].length);
 });
 
-test('a picture or card answer cannot replay a different word or credit two answers', () => {
+test('a right answer cannot replay another word, or only a part of its sentence or phrase, or credit two answers', () => {
   for (const number of [1, 3, 8, 9, 10]) {
     const questions = activity(number, 'quiz').questions!;
     for (const question of questions) {
       const winners = question.options.filter(o => o.correct);
       expect(winners).toHaveLength(1);
-      const tokens = winners[0].text.replace(/[.!?]/g, '').split(' ');
-      const replay = question.sounds?.[0].text;
-      if (replay?.includes(' ')) expect(replay).toBe(winners[0].text);
-      else expect(tokens).toContain(replay);
+      const line = /___/.test(question.question) ? question.question.replace(/([.!?]) .*$/, '$1') : '___';
+      expect(question.sounds?.[0].text).toBe(line.replace('___', winners[0].text));
       expect(question.optionWhy?.filter(Boolean)).toHaveLength(question.options.length);
       expect(new Set(question.options.map(o => o.text)).size).toBe(question.options.length);
     }
   }
   const wall = activity(8, 'quiz').questions!;
-  expect(wall.map(q => q.sounds?.[0].text)).toEqual(['кіт', 'ма́ма', 'мі́сто', 'дру́зі', 'мо́ре', 'Ки́їв']);
+  expect(wall.map(q => q.sounds?.[0].text)).toEqual(['мій кіт', 'моя́ ма́ма', 'моє́ мі́сто', 'мої́ дру́зі', 'мо́ре', 'Ки́їв — столи́ця.']);
   expect(wall[5].options.find(o => o.correct)?.text).toBe('Ки́їв — столи́ця.');
   expect(wall.every(q => q.image?.src && q.image.alt)).toBe(true);
 });
@@ -94,8 +92,8 @@ test('all six spoken clues match the correct printed sign or message, with no sy
     expect(clip).toBeDefined();
     expect(task.sounds?.[tile]).toBe(clip!.url);
   }
-  for (const { uk, source } of Object.values(recordings)) {
-    if (source.startsWith('https://huggingface.co/')) expect(uk).toMatch(/\p{L}.* .*\p{L}.*[.?!]$/u);
+  for (const tile of tiles) {
+    expect(Object.values(recordings).find(({ uk }) => uk === tile)?.voice).not.toMatch(/^computer-/);
   }
 });
 
@@ -103,7 +101,7 @@ test('the first word of the question cannot teach a lower-case sentence opening,
   const opening = activity(9, 'quiz').questions![0];
   expect(opening.question).toMatch(/^___/);
   for (const option of opening.options) expect(option.text).toMatch(/^\p{Lu}/u);
-  expect(opening.sounds?.[0].text).toBe('Хто');
+  expect(opening.sounds?.[0].text).toBe('Хто це?');
 });
 
 test('the dictionary keeps each form of my with its own model noun', () => {
@@ -134,4 +132,13 @@ test('ordinary spelling items leave the entire prompt and replay visible without
   expect(container.textContent).toContain('не́ зва́ти');
   fireEvent.click(screen.getByRole('button', { name: item.answer }));
   expect(container.querySelector('[data-activity="answer-sound"]')?.textContent).toContain('Мене́ зва́ти …');
+});
+
+test('Andrii or Mariia cannot change voice in the conversation, or speak a line that nobody hears', () => {
+  const rows = blocks.flatMap(block => 'table' in block ? block.table : []).filter(([who]) => who === 'Andrii' || who === 'Mariia');
+  expect(rows).toHaveLength(8);
+  for (const [who, line] of rows) {
+    const key = /^\{([^}]+)\}$/.exec(line)?.[1] as keyof typeof recordings;
+    expect(recordings[key]?.voice).toBe(who === 'Andrii' ? 'computer-Puck' : 'computer-Leda');
+  }
 });
