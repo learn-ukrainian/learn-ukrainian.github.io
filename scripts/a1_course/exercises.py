@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Iterator
+from dataclasses import dataclass
 from typing import Any
 
 from scripts.a1_course.page import ACUTE, CYRILLIC, Component, Exercise, Fault, Page, letter_cards, plain, strings
@@ -31,7 +32,18 @@ LISTENS = re.compile(r"\b(?:listen|recordings?|audio|play button|press play|you(
 HOLDS = ("questions", "items", "pairs", "groups", "exchanges", "lines", "sounds")  # what an exercise is made of
 NUMBERED = re.compile(r"\W*(?:word|line|sentence|phrase|number|item)?\W*\d*\W*", re.I)  # “Word 3” names no meaning
 Props = dict[str, Any]
-Quiet = Callable[[str], bool]  # whether a text has a word without a recording; see ``sound.printed_only``
+Quiet = Callable[[str], bool]
+
+
+@dataclass(frozen=True)
+class PrintedOnly:
+    """A missing word affects every line containing it. A missing sentence affects only that exact line."""
+
+    missing_word: Quiet
+    sentences: frozenset[str]
+
+    def __call__(self, text: str) -> bool:
+        return text in self.sentences or self.missing_word(text)
 
 
 def _bare(text: str) -> str:
@@ -56,19 +68,27 @@ def _explained(reasons: list[Any] | None, options: list[Any]) -> bool:
 
 
 def _silent(name: str, sound: Any, text: str, quiet: Quiet) -> Iterator[str]:
-    """An answer has its recording. Only a ``text`` with a word that voices.tsv leaves without one may stay in
-    print."""
+    """An answer needs a recording unless voices.tsv covers its text."""
     if sound.get("url") if isinstance(sound, dict) else sound:
         return
     if not quiet(text):
         yield f"{name}: no recording plays after the answer"
 
 
+def picture_text(alt: str) -> str:
+    """Read the signs in order when English describes their positions in a picture."""
+    if re.search("[A-Za-z]", alt) and not re.search("[!?]", alt):
+        labels = re.findall(r"[\u0400-\u04ff\u0301’ʼ'-]+", alt)
+        if len(labels) >= 2 and all(label.isupper() for label in labels):
+            return " ".join(labels)
+    return alt
+
+
 def _answered(item: Props) -> str:
     """The Ukrainian that a question is about: its right answer, else the question or its picture. What stands only in
     the feedback comes too late: without a recording the learner could only guess."""
     right = next((option["text"] for option in item["options"] if option["correct"]), "")
-    texts = [right, item["question"], (item.get("image") or {}).get("alt")]
+    texts = [right, item["question"], picture_text((item.get("image") or {}).get("alt") or "")]
     return next((text for text in texts if text and CYRILLIC.search(text)), "")
 
 
@@ -119,14 +139,15 @@ def _fill_in(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
             yield f"{name}: needs one gap"
         if options.count(item["answer"]) != 1 or _twice(options):
             yield f"{name}: the options must hold “{item['answer']}” once and nothing twice"
-        whole = _bare(item["answer"].join(parts))
-        if _heard(item) != whole and not (_mute(item) and quiet(whole)):
+        sentence = item["answer"].join(parts)
+        whole = _bare(sentence)
+        if _heard(item) != whole and not (_mute(item) and quiet(sentence)):
             yield f"{name}: with the answer it reads “{whole}”, but the recording says “{_heard(item)}”"
         # In a choice mode FillIn shows `optionWhy` as soon as it is there, even an empty one, and then no `explanation`.
         own = choice and item.get("optionWhy") is not None
         if not (_explained(item["optionWhy"], options) if own else str(item.get("explanation") or "").strip()):
             yield f"{name}: an answer has no feedback"
-        yield from _silent(name, item.get("sound"), whole, quiet)
+        yield from _silent(name, item.get("sound"), sentence, quiet)
 
 
 def _mark(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
@@ -319,16 +340,18 @@ def _guide_faults(page: Page) -> Iterator[Fault]:
 def exercise_faults(
     page: Page, unit: int, meanings: dict[str, str], quiet: Quiet = lambda _: False
 ) -> list[Fault]:
-    """``meanings`` gives the English of each word in the lesson's own word list, ``quiet`` tells which text has a word
-    without a recording."""
+    """Check each exercise and count each one using a sentence row once, however many lines it has."""
 
     words_of = {card["lower"]: card.get("key_word") or "" for card in letter_cards(page)}
+    sentences = quiet.sentences if isinstance(quiet, PrintedOnly) else frozenset()
+    in_print = 0
 
     def quiet_here(text: str) -> bool:
         """A letter is heard in the word of its card, so without that recording the letter has none either."""
         return quiet(text) or quiet(words_of.get(plain(text), ""))
 
     def of(exercise: Exercise) -> Iterator[str]:
+        nonlocal in_print
         printed: list[str] = []  # each line that stays in print because it has no recording
 
         def noted(text: str) -> bool:
@@ -342,10 +365,17 @@ def exercise_faults(
             yield "the learner is not told what to do"
         for part in exercise.parts:
             yield from _part_faults(part, unit, meanings, noted)
+        if not sentences.isdisjoint(printed):
+            in_print += 1
         if printed and (listens := LISTENS.search(_wrapped(exercise))):
             yield f"“{printed[0]}” has no recording, but the exercise says “{listens[0]}”; no text in it may tell the learner to listen"
 
     faults = [Fault(page.lesson, exercise.title, reason) for exercise in page.exercises for reason in of(exercise)]
+    aloud = RULES.keys() - {"WatchAndRepeat", "Handwriting"}
+    total = sum(any(part.name in aloud for part in exercise.parts) for exercise in page.exercises)
+    if 3 * in_print > total:
+        reason = f"{in_print} of {total} exercises leave sentences in print; at most a third may"
+        faults.append(Fault(page.lesson, "exercises", reason))
     if (numbers := [exercise.number for exercise in page.exercises]) != list(range(1, len(numbers) + 1)):
         faults.append(Fault(page.lesson, "exercises", f"must be numbered 1 to {len(numbers)} in order, not {numbers}"))
     if not numbers:
