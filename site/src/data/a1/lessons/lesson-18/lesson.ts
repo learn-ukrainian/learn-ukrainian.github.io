@@ -159,7 +159,7 @@ export const lesson: Lesson = {
   sounds: Object.fromEntries(keys.map(key => [key, sound(key)])),
   cover: {
     scene: cover,
-    lead: 'Nina Kovalenko has put the last badge away. Her friend Olena slides an old photo across the desk. On the back someone has written “my sister Olena”.',
+    lead: 'Nina Kovalenko sets two name badges on the desk. Her friend Olena slides an old photo across the desk. On the back someone has written “my sister Olena”.',
     text: [
       'Nina knows Olena has two brothers. Which one wrote the note?',
       'By the end you’ll be able to introduce the people in the photo, first as Olena and then as the person who wrote those words. You’ll need a pen and a sheet of paper.',
@@ -249,8 +249,8 @@ export const lesson: Lesson = {
         }))])),
         sounds: byText(sorted),
       } },
-      { heading: 'The spelling on the back' },
-      { p: 'Nina nearly misses a tiny mark in **сім\'я́**. The apostrophe stands between **м** and **я**. There’s a key for it below.' },
+      { heading: 'One small mark' },
+      { p: 'As Nina copies the label for the whole family, she nearly misses a mark in **сім\'я́**. The apostrophe stands between **м** and **я**. There’s a key for it below.' },
       { exercise: {
         kind: 'type', name: 'Four words for the album',
         instruction: 'Move the piles out of view. Play each word and type what Anna says, without stress marks. Use the apostrophe key for “family”.',
