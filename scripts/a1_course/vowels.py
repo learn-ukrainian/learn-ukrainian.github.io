@@ -62,6 +62,7 @@ MISHEARD = {
     "64804dc0b0b07944e9df2130711a57d599a6da36c74d5fcb5f76334191fc66c5": ("яка́", "я́ка"),
     "233c983cfd6bf0868f720c9bd65ee643ca81a6403d78b775930ade1636e485a0": ("зо́шит", "зоши́т"),
     "59130733e7f655f98fb1c76aebf22e9e51e20e0d5ac28af757f795a4d1fa44c0": ("зо́шит", "зоши́т"),
+    "fd971241a8c9caa6324cb28d1282520c511e682cde85a845c4c0d2bdb32feada": ("сім'я́", "сі́м'я"),
 }
 # Recordings that are right although an “и” beside “й” measures near “і”: SHA-256 of the file and all its words. The
 # proof stands below the same table.
