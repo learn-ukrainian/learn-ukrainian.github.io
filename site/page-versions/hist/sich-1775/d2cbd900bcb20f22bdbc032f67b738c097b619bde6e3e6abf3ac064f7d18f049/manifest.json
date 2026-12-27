@@ -1,0 +1,42 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "hist/sich-1775",
+  "sha256": "d2cbd900bcb20f22bdbc032f67b738c097b619bde6e3e6abf3ac064f7d18f049",
+  "files": {
+    "plans/history-drafts/sich-1775/additions.md": "bb1394a666cdbdf63f0db4d73b95a200642e0d30371e6b0fad0328a847936303",
+    "plans/history-drafts/sich-1775/changes.md": "2dcc2c871f580c599efd41593138916d0541645a448b4807b369cd32ac839a6e",
+    "plans/history-drafts/sich-1775/draft.md": "608d2b0454f4a279fdf7a96fb2d3401eed8684a5a41762859dca0f97dc50cf0f",
+    "plans/history-drafts/sich-1775/fact-check.md": "33dee56bf584609a04f1f3bd0724c7d81acb4e84ef8874a1a6c48a4049249880",
+    "plans/history-drafts/sich-1775/render/draft.html": "661bd835ebe0f92f9e133ae709e91c27298c055aebf06ca3c239c5cbc8b61032",
+    "plans/history-drafts/sich-1775/scenes.md": "0d075392ad7913f23100bae6fd300a3980d3b5804944d28090ebfa3722aeb552",
+    "plans/history-drafts/sich-1775-sources/sources.md": "b26fa0a15820764ab1d79eebd1d5a477be3318a8dcda528ffaca2d055d303a99",
+    "site/src/data/history/lessons/sich-1775/lesson.json": "394b4ca9b2cd0c1248c684dd0dc342887f4a1a360249543b8528d6e66fd30f94",
+    "site/src/data/history/lessons/sich-1775/monastyr.webp": "01aabf29193668dd879c41766c37e1923a6e1c8f6c2a185dd896942f04f7e928",
+    "site/src/data/history/lessons/sich-1775/monastyr@2x.webp": "1a5f5d9e1d4252847e4fe172dec0abe5ce780625cf8aef13c6ae4810cbdf5be1",
+    "site/src/data/history/lessons/sich-1775/plyta.webp": "fcd199f2945c03c9577119986f310bddc291ac6be448871db69c1474d7d0f077",
+    "site/src/data/history/lessons/sich-1775/plyta@2x.webp": "5be7af9e009bc2f59082397b35ed80392014082aa47975b42fce6cbf7cdce065",
+    "site/src/data/history/lessons/sich-1775/potomkin.webp": "81f104ecff8004e1d2c49056dd90307c0a81e9f1ccaf0209ec72b5c926100849",
+    "site/src/data/history/lessons/sich-1775/potomkin@2x.webp": "81f104ecff8004e1d2c49056dd90307c0a81e9f1ccaf0209ec72b5c926100849",
+    "site/src/data/history/lessons/sich-1775/rada.webp": "9bd9ef596d76562b79de7756177edc27bf62d983ea5ad78858ed286a84156948",
+    "site/src/data/history/lessons/sich-1775/rada@2x.webp": "4ddc203a9205b3a75e19015fc1d6009eac84376bc2b7cda617450434cfd67c2a",
+    "site/src/data/history/lessons/sich-1775/rozumovskyi.webp": "d67c2d9b1671f5ad40bed2794ee560dc4464f186473ec7ff341afe80c64662e5",
+    "site/src/data/history/lessons/sich-1775/rozumovskyi@2x.webp": "b3599705db2a8c3ea5416334accbe81b6e6401386c9aa50717297cf31d111927",
+    "site/src/data/history/lessons/sich-1775/step.webp": "7f6e0ea6874133bfe78d2f61e27c7665c4b85830f4e9d5871c4589349da2aede",
+    "site/src/data/history/lessons/sich-1775/step@2x.webp": "94a6717836ffad5dcd20d2222e2f79e4a8bb101d9510e8cb0cb4bfb1faee5038",
+    "site/src/data/history/lessons/sich-1775/tekelii.webp": "425fb58873d1966e90a1510679d37a9fd9abbba8d1a783defd71d343b208aee3",
+    "site/src/data/history/lessons/sich-1775/tekelii@2x.webp": "425fb58873d1966e90a1510679d37a9fd9abbba8d1a783defd71d343b208aee3",
+    "site/src/data/history/lessons/sich-1775/vikno.webp": "2f64ed8d83df84439a3a6313128153331dbe566a5e00f28e5e9ca9b78c17b708",
+    "site/src/data/history/lessons/sich-1775/vikno@2x.webp": "9df3acd6acf8f86031a29ccffddf97b88ef69ed44de5dd5e70667eae288482ac",
+    "site/src/data/history/lessons/sich-1775/zadunaiets.webp": "197388eef970f736bc451c027a3114bf1649627951c06dc4b633cbb323fe1832",
+    "site/src/data/history/lessons/sich-1775/zadunaiets@2x.webp": "637ff57f7eddd741005b8a7616d8c8ddf8ef318b1425f0acc15f143e6bd0b3f9",
+    "site/src/data/language-checks/hist/sich-1775.json": "605eacdd4917b19ee0c9b53fcd8179e19440a2cce5caa6244c609f341e6a7905",
+    "site/src/data/source-checks/hist/sich-1775.json": "504bdb132b2f6b50e7f04b5cc963e08edb4f112684fab47e072fe57a8fff502f"
+  },
+  "shared": {
+    "plans/workflow/history.json": "52bb69a68b030d6aac29af63f633c091c0e4aa00c51eeee19b0648a7ccb935bf",
+    "site/src/data/history/eras.json": "22ddf7eed4f2f77a55c4cde9c0cb30723b10986d48fd4132bd3794e4e7ba6903",
+    "site/src/trail-post/shell/StoryReader.astro": "4991d262d8f64eaf009ef0e65f064f9c5ba4e9a74816999434c584c08914f4bf",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": "sha256-v2-b64:mZBWHFoljCrMh76oKYZPUuXbNJ703m0i5wlXoCO6mrM"
+}
