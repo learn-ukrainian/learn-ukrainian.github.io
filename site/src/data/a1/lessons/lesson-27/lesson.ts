@@ -311,7 +311,7 @@ export const lesson: Lesson = {
     { id: 'slip', title: 'An order by hand: Чай, ка́ва, вода́', blocks: [
       { p: 'At lunchtime the barista writes each order on a slip of paper. One of them says *кава без цукру*. The slip names the drink and doesn’t ask for it, so *кава* keeps its dictionary form.' },
       { scene: ruled('кава без цукру') },
-      { p: 'Two letters in the last word go below the line. The tail of *ц* is short and stays under its letter. The tail of *у* is long and comes back up in a loop. In the word before it, *б* has a flag at the top.' },
+      { p: 'Three letters in the last word go below the line. The tail of *ц* is short and stays under its letter. The tail of *у* is long and comes back up in a loop, while *р* goes straight down. In the word before it, *б* has a flag at the top.' },
       { p: 'Does your copy look like the slip? And can you write it again with the model covered?' },
       { p: 'What would the barista write for you? The four phrases with milk and sugar work after *чай* as well.' },
     ] },
