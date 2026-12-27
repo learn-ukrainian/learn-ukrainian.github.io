@@ -23,8 +23,8 @@ Nina says “ви” to both. They say “ти” to her.
 ## Order
 
 1. Recall eight foods from the shop (1) (5 min)
-2. Read the conversation. Count the plates (2) (8 min)
-3. Put each meal beside its time and say what’s for it (3) (9 min)
+2. Read the conversation. Count the plates (6 min)
+3. Put each meal beside its time and say what’s for it. Then answer four questions about the breakfast (2–3) (11 min)
 4. Say who’s cooking and who’s eating (4) (8 min)
 5. Choose between *смачний* and *смачно*. Learn what to say before and after (5) (7 min)
 6. Match seven words from Hanna’s table (6) (4 min)
@@ -115,7 +115,7 @@ Every option gets a reason. After the answer the learner hears the whole line. B
 1. What does Nina eat for breakfast? **На сніда́нок я їм я́йця.** ✓ · На сніда́нок я їм ри́бу. · На сніда́нок я їм ка́шу.
 2. What comes when she says how good it is? **Ось ще си́рники!** ✓ · Ось ще борщ! · Ось ще варе́ники!
 3. What’s for lunch? **Борщ і варе́ники.** ✓ · Я́йця, сир і хліб. · Ри́ба й сала́т.
-4. Who’s cooking dinner? **Оста́п готу́є вече́рю.** ✓ · Га́нна готу́є вече́рю. · Ні́на готу́є вече́рю.
+4. Who’s cooking dinner? **Оста́п** ✓ · Га́нна · Ні́на. The learner then hears his line again: **А вече́рю готу́ю я!**
 
 **Exercise 3.** The clock shows the time in digits. The food in the line stays neutral, so only the time decides.
 
@@ -191,7 +191,7 @@ Without a recording of a single word: none. Anna’s [Смачно́го!](https
 
 ### Sentences to record
 
-50 whole takes, each by one voice in one go.
+51 whole takes, each by one voice in one go.
 
 | Voice | Who | Whole take |
 | --- | --- | --- |
@@ -213,6 +213,7 @@ Without a recording of a single word: none. Anna’s [Смачно́го!](https
 | Leda | Hanna | Ще? |
 | Leda | Hanna | Чай чи сік? |
 | Zephyr | Nina | Тро́хи, будь ла́ска. |
+| Puck | Ostap | А вече́рю готу́ю я! |
 | Leda | Storyteller | на сніда́нок, на обі́д, на вече́рю |
 | Leda | Storyteller | Що на обі́д? |
 | Leda | Storyteller | Борщ. |

@@ -23,7 +23,7 @@ Nina and Vira are friends and say “ти”. Vira says “ви” to Bohdan.
 ## Order
 
 1. Recall six numbers from lessons 13 and 21 (1) (4 min)
-2. Look at the tag, then read what Nina and Vira say about it. Digits stand over the new numbers in the text (2) (7 min)
+2. Look at three tags, each with its digits and its words: **дві́сті гри́вень**, **сто гри́вень**, **шістдеся́т шість гри́вень**. Then read what Nina and Vira say about the crooked one (2) (7 min)
 3. Build the tens from sixty to a hundred, by ear first and then in letters (3, 5) (12 min)
 4. Build the hundreds to a thousand the same way (4, 6) (13 min)
 5. Put the right form of *гривня* beside each number, then *два* or *дві* beside each thing (7–8) (11 min)

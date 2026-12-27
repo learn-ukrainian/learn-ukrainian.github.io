@@ -23,7 +23,7 @@ The shop is small, and the same assistant works at the counter and the till. She
 ## Order
 
 1. Recall six words from the market (1) (4 min)
-2. Look at the list, then read the scene. Find the line that wasn’t on the list (2) (8 min)
+2. Look at Bohdan’s list, three pictures with their phrases: **дві́сті гра́мів си́ру**, **пля́шка води́**, **де́сять яє́ць**. Then read the scene and find what wasn’t on the list (2) (8 min)
 3. Name the products and sort the shelves (3–4) (9 min)
 4. Join a pack or an amount to a product (5) (9 min)
 5. Read the receipt (6) (5 min)
@@ -120,7 +120,7 @@ Every option gets a reason. After the answer the learner hears the whole line. B
 3. How much change does he get? **Дві́сті гри́вень.** ✓ · Три́ста гри́вень. · П’ятсо́т гри́вень.
 4. What does he ask for at the very end? **І мені́ шокола́д.** ✓ · Паке́т, будь ла́ска. · Кілогра́м я́блук, будь ла́ска.
 
-**Exercise 4.** *Dairy*: сир, ма́сло, смета́на, молоко́. *Not dairy*: мед, яйце́, м’я́со, ковбаса́. The boxes carry a cow and a crossed-out cow, because eggs often stand beside the milk. Give the reason for *яйце* first.
+**Exercise 4.** *Dairy*: сир, ма́сло, смета́на, молоко́. *Not dairy*: мед, яйце́, м’я́со, ковбаса́. The question on the screen is “Is it milk, or made from milk?” Eggs often stand beside the milk, so give the reason for *яйце* first.
 
 **Exercise 5.** Two forms each. The first is the one from the dictionary or the shelf.
 

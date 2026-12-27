@@ -23,7 +23,7 @@ The waitress is a stranger, so everyone at the table says “ви” to her and 
 ## Order
 
 1. Recall six words for meals and food (1) (4 min)
-2. Read the evening up to the spoon. Then guess who’ll pay, and read on (2) (9 min)
+2. Look at the table with a label on the borshch, the varenyky and the empty place for the spoon. Read the evening up to that point. Then guess who’ll pay, and read on (2) (9 min)
 3. Name the things on the table and ask for what’s missing (3–4) (10 min)
 4. Read the menu and order for two people (5) (6 min)
 5. Sort the lines of guest and waitress (6) (5 min)
@@ -77,7 +77,7 @@ Mariia is at the till with her purse open. She waves.
 | ніж | Мо́жна ніж, будь ла́ска? |
 | меню́ | Мо́жна меню́, будь ла́ска? |
 
-*Ніж* stays the same, like every “he” word for a thing. *Меню* never changes at all.
+*Ніж* stays the same, like *борщ* and *салат* in lesson 29. *Меню* never changes at all.
 
 **Hungry.** A woman says **Я голо́дна.** and a man says **Я голо́дний.** The endings are those of lesson 22.
 
