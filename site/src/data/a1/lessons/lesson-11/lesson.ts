@@ -249,8 +249,8 @@ export const lesson: Lesson = {
         { p: '{andrii} is on the phone. He has put his flag on a city with no name beside it. Nina hardly knows him, so she says {vy} and not {ty}. He smiles, points to his flag and goes on talking. Nina turns to {olena}.' },
         { scene: cities },
         { table: [
-          ['Nina, to Andrii', '{zvidky-vy}', 'And where are you from?'],
-          ['Nina, to Olena', '{tse-misto}', 'What’s this city called?'],
+          ['Nina', '{zvidky-vy}', 'And where are you from?'],
+          ['Nina', '{tse-misto}', 'What’s this city called?'],
           ['Olena', '{tse-lviv}', 'It’s Lviv. Andrii is from Lviv.'],
         ] },
         { p: 'The full answer would be **Мі́сто назива́ється Львів.** The word for “city” is {misto}. Places and things take {nazyvatysia}, “to be called”. For a person’s name you already know {yak-vas-zvaty}' },
