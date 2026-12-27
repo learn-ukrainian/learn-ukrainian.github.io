@@ -1,0 +1,282 @@
+import { letterGuides } from '../../../../components/letterGuides';
+import { letterImage } from '../../../../components/letterStrokes';
+import { scene } from '../../../../trail-post/art/scenes';
+import type { Lesson, LessonPicture } from '../../../../trail-post/lesson/lesson';
+import { cover, map, pictures, spread } from './pictures';
+
+const anna = 'https://www.ukrainianlessons.com/';
+const commons = 'https://commons.wikimedia.org/wiki/File:';
+const holos = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
+const by = (voice: string, base: string) => (uk: string, en: string, page = '') =>
+  ({ uk, en, voice, source: base + page });
+const ohoiko = by('anna', anna);
+const essential = (uk: string, en: string) => ohoiko(uk, en, 'ph-essential/');
+const halia = by('halia', commons + 'Uk-');
+const zhenia = by('zhenia', commons + 'Uk-');
+const computer = by('computer-mariia', holos);
+
+// Each key names a file. Recordings already on the alphabet page keep their original URL.
+export const recordings = {
+  'dobryi-den': essential('До́брий день!', 'Hello!'),
+  'yak-vas-zvaty': essential('Як вас зва́ти?', 'What is your name?'),
+  'mene-zvaty': essential('Мене́ зва́ти …', 'My name is …'),
+  repeat: computer('Повторі́ть, будь ла́ска.', 'Could you say that again, please?'),
+  city: computer('Я живу́ в Ки́єві.', 'I live in Kyiv.'),
+  diakuiu: essential('Дя́кую!', 'Thank you!'),
+  thanks: essential('Ду́же дя́кую!', 'Thank you very much!'),
+  welcome: essential('Будь ла́ска.', 'You’re welcome.'),
+  goodbye: essential('До поба́чення!', 'Goodbye!'),
+  povtoryty: ohoiko('повтори́ти', 'to repeat', 'ph-language/'),
+  zhyty: halia('жи́ти', 'to live', 'жити.ogg'),
+  ukraina: ohoiko('Украї́на', 'Ukraine', 'express-support-to-ukrainians/'),
+  duzhe: essential('ду́же', 'very'),
+  shkola: ohoiko('шко́ла', 'school', 'ph-education/'),
+  zhinka: halia('жі́нка', 'woman', 'жінка.ogg'),
+  cholovik: essential('чолові́к', 'man'),
+  yizha: ohoiko('ї́жа', 'food', 'ph-needs/'),
+  zhurnal: halia('журна́л', 'magazine', 'журнал.ogg'),
+  diakuvaty: halia('дя́кувати', 'to thank', 'дякувати.ogg'),
+  selo: ohoiko('село́', 'village', 'ph-places/'),
+  khlib: ohoiko('хліб', 'bread', 'ph-food/'),
+  druh: ohoiko('друг', 'friend (a man)', 'ph-education/'),
+  podruha: ohoiko('по́друга', 'friend (a woman)', 'ph-education/'),
+  druzi: ohoiko('дру́зі', 'friends', 'ph-education/'),
+  andrii: zhenia('Андрі́й', 'Andrii', 'Андрій.ogg'),
+  mariia: zhenia('Марі́я', 'Mariia', 'Марія.ogg'),
+  kyiv: by('tohaomg', commons)('Ки́їв', 'Kyiv', 'LL-Q8798_(ukr)-Tohaomg-Київ.wav'),
+  kyievi: by('bicolino34', commons)('Ки́єві', 'Kyiv in the phrase “in Kyiv”', 'LL-Q8798_(ukr)-Bicolino34-Києві.wav'),
+};
+type Key = keyof typeof recordings;
+const first = new Set<Key>(['dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'zhurnal', 'andrii', 'kyiv']);
+const url = (key: Key) => `/audio/a1/lesson-${first.has(key) ? '01' : '05'}/${key}.mp3`;
+const sound = (key: Key) => ({ url: url(key), text: recordings[key].uk });
+const card = (key: Key) => ({ ...sound(key), en: recordings[key].en });
+const list = (...keys: Key[]) => keys.map(card);
+const byText = (keys: Key[]) => Object.fromEntries(keys.map(key => [recordings[key].uk, url(key)]));
+
+const letters = [
+  ['Ю', 'diakuiu', '9JdIBYCTWGw'], ['Є', 'kyievi', 'O0bwRyyBQSc'], ['Ї', 'ukraina', 'UcjdjQXhAY8'],
+  ['Ч', 'cholovik', 'UsJkbdsY2RA'], ['Ш', 'shkola', '1D-6MIw3OXY'], ['Ж', 'zhinka', 'dIrGVcqPwqM'],
+] as const;
+const alphabet = letters.map(([upper, key, video], index) => ({
+  upper, lower: upper.toLowerCase(), video, handwriting: letterImage(upper + ' ' + upper.toLowerCase()),
+  key_word: recordings[key].uk, note: recordings[key].en, sound: url(key),
+  sound_type: index < 3 ? 'vowel' : 'consonant',
+}));
+const hand = (answer: string, key: Key, alt: string, why: string, ...others: [string, string][]) => ({
+  emoji: letterImage(answer), alt, answer, sound: sound(key),
+  distractors: others.map(([letter]) => letter), optionWhy: [why, ...others.map(([, reason]) => reason)],
+});
+const labels = ['yizha', 'shkola', 'zhurnal', 'zhinka'] as const;
+const exhibits: Key[] = ['shkola', 'selo', 'khlib', 'yizha', 'cholovik', 'zhinka'];
+const cues: Key[] = ['mene-zvaty', 'goodbye', 'dobryi-den', 'yak-vas-zvaty'];
+const handwriting = ['дякую', 'їжа', 'школа'];
+
+type Option = [Key, string];
+function choose(question: string, [answer, reason]: Option, other: Option, last: Option, image?: LessonPicture) {
+  const options: Option[] = [[answer, reason], other, last];
+  return {
+    question, image, sounds: [sound(answer)],
+    options: options.map(([key]) => ({ text: recordings[key].uk, correct: key === answer })),
+    optionWhy: options.map(([, why]) => why),
+  };
+}
+// The first encounter is by ear. The Ukrainian line appears with the feedback.
+function heard(key: Key, label: string, right: [string, string], ...others: [string, string][]) {
+  const options = [right, ...others];
+  return {
+    question: label, host: { kind: 'audio', url: url(key), label }, sounds: [sound(key)],
+    options: options.map(([text], index) => ({ text, correct: index === 0 })),
+    optionWhy: options.map(([, why]) => why),
+  };
+}
+const request: Option = ['repeat', 'Повторі́ть asks the speaker to say it again. Будь ла́ска adds “please”.'];
+const question: Option = ['yak-vas-zvaty', 'The editor asks for a name.'];
+const welcome: Option = ['welcome', 'This is the reply to someone else’s thanks.'];
+
+const gap = (key: 'kyiv' | 'kyievi', label: string, sentence: string) => ({
+  sentence: '___', answer: recordings[key].uk, mode: 'form-choice' as const,
+  options: [recordings.kyiv.uk, recordings.kyievi.uk], optionWhy: [label, sentence], sound: sound(key),
+});
+
+export const lesson: Lesson = {
+  number: 5, title: 'Thank you!', subtitle: 'A name and a place',
+  description: 'Ask someone to repeat a question, give your name and say you live in Kyiv. Read and write six more Ukrainian letters.',
+  sounds: Object.fromEntries((Object.keys(recordings) as Key[]).map(key => [key, sound(key)])),
+  cover: {
+    scene: cover, lead: 'The tram goes by just as the editor asks Mariia a question.',
+    text: [
+      'Andrii still has the loaf he bought at the shop. Across the street, his friend Mariia spots a notice at the school. A local magazine wants pictures of the neighbourhood.',
+      'They go in to put their names down. At the table by the open window, Mariia misses the last few words.',
+    ],
+  },
+  parts: [
+    {
+      id: 'table', title: 'At the sign-up table',
+      blocks: [
+        { p: 'Mariia catches the greeting, {dobryi-den} The rest gets lost in the noise.' },
+        { p: 'The editor waits, pencil in hand. What can Mariia say to hear the question again?' },
+        { exercise: { kind: 'quiz', name: 'The words Mariia missed', instruction: 'Listen to each line. Choose what the speaker means.', questions: [
+          heard('repeat', 'What does Mariia ask for after the tram goes by?',
+            ['The question again', '“Повторі́ть, будь ла́ска.” means “Could you say that again, please?”'],
+            ['The editor’s name', 'A question about a name would begin with Як.'],
+            ['A loaf of bread', 'There’s no хліб in her request.']),
+          heard('yak-vas-zvaty', 'What does the editor want to know?',
+            ['Mariia’s name', 'Як вас зва́ти? asks for a name.'],
+            ['Where the school is', 'The editor is asking who to put on the list.'],
+            ['Who came in with her', 'The editor is speaking to Mariia about her own name.']),
+          heard('diakuiu', 'The editor has the details. What do you hear?',
+            ['Thank you!', 'Дя́кую! is the editor’s way of thanking Mariia.'],
+            ['Hello!', 'The greeting was До́брий день!'],
+            ['Goodbye!', 'До поба́чення! comes when they part.']),
+        ] } },
+        { heading: 'When you miss a few words' },
+        { list: list('repeat', 'yak-vas-zvaty') },
+        { p: 'In Mariia’s reply, **Повторі́ть** means “say that again”. With **будь ла́ска**, “please”, it’s a polite request you can make to a stranger.' },
+        { p: 'Once she hears the question, Mariia starts with {mene-zvaty} and gives her name, {mariia}.' },
+      ],
+    },
+    {
+      id: 'letters', title: 'Six letters in the pictures',
+      blocks: [
+        { scene: scene('ram-and-schoolbooks') },
+        { p: 'The editor wants to know where each contributor lives. On the wall is a map of {ukraina}, Ukraine. Mariia finds {kyiv}, Kyiv.' },
+        { p: 'She points to the pin by the river. {city} “I live in Kyiv.” The name of the city sounds a little different in her answer.' },
+        { letters: ['Ю', 'Є', 'Ї'] },
+        { p: 'The editor’s {diakuiu} ends in **ю**. The city in Mariia’s answer has **є**, and the name of the country has **ї**.' },
+        { words: [{ ...card('diakuiu'), mark: 'ю' }, { ...card('kyievi'), mark: 'є' }, { ...card('ukraina'), mark: 'ї́' }] },
+        { p: 'All three follow a vowel here. Like **я** at the end of {mariia}, each gives two sounds. First comes **й**, then the vowel. For **ю** the vowel is **у**, for **є** it’s **е**, and for **ї** it’s **і**.' },
+        { p: 'After a soft consonant, **ю** and **є** give just the vowel and show that the consonant is soft. **Ї** always gives two sounds, even at the start of a word.' },
+        { scene: scene('apples-and-jug') },
+        { p: 'The editor opens a copy of the magazine, {zhurnal}, at the food page. Its heading is {yizha}, “food”.' },
+        { letters: ['Ч', 'Ш', 'Ж'] },
+        { p: 'The next three pictures show a man, the school and a woman. Each label begins with a different consonant.' },
+        { words: (['cholovik', 'shkola', 'zhinka'] as const).map(key => ({ ...card(key), mark: recordings[key].uk[0], image: pictures[key].src })) },
+        { p: 'The **ж** in {zhinka} also starts {zhurnal}. It comes in the middle of {yizha}. And the **ч** of {cholovik} is in a farewell you already know by ear, {goodbye}' },
+        { heading: 'In print and by hand' },
+        { p: 'Here are the same letters in italics. The three strokes of *ш* stand side by side, and the two dots of *ї* stay above the letter even when it leans.' },
+        { table: [['**Ю ю**', '*Ю ю*'], ['**Є є**', '*Є є*'], ['**Ї ї**', '*Ї ї*'], ['**Ч ч**', '*Ч ч*'], ['**Ш ш**', '*Ш ш*'], ['**Ж ж**', '*Ж ж*']], head: ['Print', 'Italics'] },
+        { alphabet },
+        { exercise: { kind: 'watch', name: 'Six letters with Anna', instruction: 'Repeat each example after Anna.', items: alphabet.map(({ video, upper, lower }) => ({
+          video: 'https://www.youtube.com/watch?v=' + video, letter: upper + ' ' + lower,
+        })) } },
+        { exercise: { kind: 'find', name: 'One letter in each word', instruction: 'Tap the small letter that matches the capital. Then listen to the whole word.', rows: alphabet.map(({ upper, lower, key_word, sound: url }) => ({
+          instruction: upper, text: [...key_word.toLowerCase().replaceAll('́', '').replace('!', '')].join(' '),
+          correctWords: [lower], sound: { text: key_word, url },
+        })) } },
+        { pictures: labels.map((key, index) => ({ ...pictures[key], caption: 'Picture ' + (index + 1) })) },
+        { exercise: { kind: 'anagram', name: 'Picture labels', instruction: 'Follow the picture numbers. Listen and put the letters of each label in order.', items: labels.map((key, index) => ({
+          scrambled: ['ж а ї', 'л о ш а к', 'р л у ж а н', 'к ж а і н'][index],
+          answer: recordings[key].uk, explanation: recordings[key].en, sound: sound(key),
+        })) } },
+      ],
+    },
+    {
+      id: 'pen', title: 'A label by hand',
+      blocks: [
+        { p: 'The editor has very little room under each picture. In joined writing, a short stroke can carry the pen straight into the next letter.' },
+        { exercise: { kind: 'picture-to-letter', name: 'Print and pen', title: 'Which letter is this?', instruction: 'Choose the printed letter that matches the handwriting.', items: [
+          hand('ю', 'diakuiu', 'A stroke joined to an oval', 'A short bridge joins the stroke and the oval.', ['о', 'о has only the oval.'], ['і', 'і has a dot above a single stroke.']),
+          hand('є', 'kyievi', 'An open curve with a short line inside', 'The little bar sits inside the curve of є.', ['с', 'с has no bar.'], ['о', 'о closes on the right.']),
+          hand('ї', 'ukraina', 'One short stroke with two dots above it', 'The two dots belong to ї.', ['і', 'і has one dot.'], ['й', 'й has a curved mark above two strokes.']),
+          hand('ч', 'cholovik', 'A shallow cup with a longer stroke on the right', 'The cup of ч stays above the writing line.', ['и', 'Both turns of и touch the line.'], ['ш', 'ш has three long strokes.']),
+          hand('ш', 'shkola', 'Three downstrokes with turns along the line', 'All three strokes of ш reach the writing line.', ['и', 'и has two downstrokes.'], ['ч', 'Only the last stroke of ч reaches the writing line.']),
+          hand('ж', 'zhinka', 'Curves on either side of a straight stroke', 'The curves of ж meet the middle stroke.', ['х', 'х has no middle stroke.'], ['є', 'є has just one open curve.']),
+        ] } },
+        { heading: 'Where the letters join' },
+        { p: 'Capitals reach the top line. The small letters here reach the middle line, with room above it for both dots of **ї**. The red ring shows a join and leaves no mark on the paper.' },
+        { guide: { letters: letterGuides(...letters.map(([upper]) => upper)), words: handwriting } },
+        { exercise: { kind: 'handwriting', name: 'Three labels', instruction: 'Trace each pair and the three words. Write їжа from memory on the empty line. Use Compare to check both dots.', guided: true,
+          lines: [...alphabet.map(({ upper, lower }) => upper + ' ' + lower), ...handwriting], copy: 'їжа', sounds: [sound('diakuiu'), sound('yizha'), sound('shkola')] } },
+      ],
+    },
+    {
+      id: 'map', title: 'A pin on the map',
+      blocks: [
+        { scene: map },
+        { p: 'The editor has a picture of a village, {selo}. Andrii rests his loaf of bread, {khlib}, beside it. There’s a pin on the map for Mariia’s picture. Its label is {kyiv}.' },
+        { p: 'The editor points to the pin. Mariia gives her whole answer again. {city}' },
+        { table: [['1. On the pin', '___'], ['2. Mariia’s answer', '**Я живу́ в** ___.']] },
+        { exercise: { kind: 'fill-in', name: 'Two spaces for one city', instruction: 'Choose the word for each space above, first the label, then the end of Mariia’s sentence.', items: [
+          gap('kyiv', 'Ки́їв is the name on the map.', 'Ки́єві is the form in Mariia’s sentence.'),
+          gap('kyievi', 'Ки́їв fits the label. The answer needs the form that follows в here.', 'The whole answer is Я живу́ в Ки́єві.'),
+        ] } },
+        { heading: 'Where Mariia lives' },
+        { table: [['{kyiv}', 'Kyiv'], ['{city}', 'I live in Kyiv.']] },
+        { p: 'The label names the city. In the answer, **Я живу́** means “I live” and **в Ки́єві** means “in Kyiv”. **Ки́їв** becomes **Ки́єві**. The first three letters stay the same, and the stress stays on **и**.' },
+        { p: 'Another place can have a different ending. For Kyiv you already have the whole phrase, **в Ки́єві**.' },
+        { exercise: { kind: 'match', name: 'At the exhibition', instruction: 'Match each label to its meaning. Tap a label to hear it.', pairs: exhibits.map(key => ({
+          left: recordings[key].uk, right: recordings[key].en, why: recordings[key].uk + ' means “' + recordings[key].en + '”.',
+        })), sounds: byText(exhibits) } },
+        { exercise: { kind: 'stress', name: 'The stressed vowel', instruction: 'Listen to each label and tap the vowel that carries the stress.', sounds: [sound('cholovik'), sound('shkola'), sound('yizha'), sound('selo')] } },
+      ],
+    },
+    {
+      id: 'main-text', title: 'A copy to take home',
+      blocks: [
+        { p: 'The editor wants a caption for a picture of the two friends. The little word **і** joins their names.' },
+        { p: '{andrii} **і** {mariia} — {druzi}. Andrii and Mariia are friends.' },
+        { p: 'Here’s how the conversation went, from the moment the friends stepped up to the table.' },
+        { table: [
+          ['Editor', '{dobryi-den} {yak-vas-zvaty}', 'Hello! What’s your name?'],
+          ['Mariia', '{repeat}', 'Could you say that again, please?'],
+          ['Editor', '{yak-vas-zvaty}', 'What’s your name?'],
+          ['Mariia', '**Мене́ зва́ти** {mariia}.', 'My name is Mariia.'],
+        ] },
+        { p: 'The editor writes down her name and points to the map.' },
+        { table: [
+          ['Mariia', '{city}', 'I live in Kyiv.'],
+          ['Editor', '{diakuiu}', 'Thank you!'],
+        ] },
+        { p: 'The editor takes a fresh copy of the magazine from the pile and hands it to Mariia.' },
+        { table: [
+          ['Mariia', '{thanks}', 'Thank you very much!'],
+          ['Editor', '{welcome} {goodbye}', 'You’re welcome. Goodbye!'],
+        ] },
+        { p: 'The editor thanks Mariia for the details. Mariia adds {duzhe}, “very”, to thank the editor for the gift. And **будь ла́ска** has changed jobs. In the request it meant “please”. After a thank you it means “you’re welcome”.' },
+        { exercise: { kind: 'order', name: 'A quieter moment', instruction: 'This time the tram has gone. Start with the editor’s greeting and question. Follow with the start of the reply and the farewell.', items: cues.map(key => recordings[key].uk), correct_order: [2, 3, 0, 1],
+          explanation: 'After the greeting, the editor asks for a name. The visitor gives it before saying goodbye.', sounds: byText(cues) } },
+        { exercise: { kind: 'quiz', name: 'Your turn at the table', instruction: 'Say each reply aloud, using your own name. Then choose the words Mariia used in the same situation.', questions: [
+          choose('The tram goes by. How do you ask to hear the question again?', request, welcome, question, pictures.tram),
+          choose('The editor asks your name. Whose name follows **Мене́ зва́ти** in Mariia’s reply?', ['mariia', 'Mariia gives her own name.'], ['andrii', 'Andrii is the friend with the loaf.'], ['kyiv', 'Kyiv is the city on the map.'], pictures.zhinka),
+          choose('The pencil points to the map. How does Mariia finish **Я живу́ в …**?', ['kyievi', 'The phrase is в Ки́єві.'], ['kyiv', 'Ки́їв is the label on the map.'], ['ukraina', 'Украї́на names the country. The pin marks a city.'], pictures.pin),
+          choose('The magazine is yours to keep. How do you thank the editor warmly?', ['thanks', 'Ду́же adds “very much” to your thanks.'], welcome, request, pictures.zhurnal),
+        ] } },
+      ],
+    },
+    {
+      id: 'words', title: 'Words from the magazine',
+      blocks: [
+        { heading: 'At the table' },
+        { list: list('dobryi-den', 'yak-vas-zvaty', 'repeat', 'mene-zvaty', 'city', 'diakuiu', 'thanks', 'welcome', 'goodbye') },
+        { heading: 'In a dictionary' },
+        { p: 'Mariia says **живу́**, “I live”. To look it up, you need **жи́ти**, “to live”. This dictionary form of a verb is called the infinitive.' },
+        { list: list('zhyty', 'povtoryty', 'diakuvaty', 'duzhe'), columns: 2 },
+        { table: [['**в**, **у**', 'in'], ['**і**, **й**', 'and']] },
+        { p: 'Both **в** and **у** can mean “in”. In **живу́ в Ки́єві**, **в** fits between the vowel at the end of the first word and the consonant at the start of the next.' },
+        { heading: 'People and places' },
+        { list: list('druh', 'podruha', 'druzi', 'zhinka', 'cholovik', 'ukraina', 'kyiv', 'shkola', 'selo', 'khlib'), columns: 2 },
+        { heading: 'On the page' },
+        { list: list('yizha', 'zhurnal'), columns: 2 },
+        { scene: spread },
+        { p: 'There’s a surprise on the food page. The loaf in the picture looks just like Andrii’s. Over lunch the friends will choose a picture of their own.' },
+        { exercise: { kind: 'quiz', name: 'Another page', instruction: 'Choose a caption for each picture.', questions: [
+          choose('Which label describes both people together?', ['druzi', 'Дру́зі names the two friends together.'], ['druh', 'Друг names one friend, Andrii.'], ['podruha', 'По́друга names one friend, Mariia.'], pictures.friends),
+          choose('Which word names the whole publication?', ['zhurnal', 'Журна́л is the magazine.'], ['yizha', 'Ї́жа is the subject of one page.'], ['khlib', 'Хліб names the loaf in the picture.'], pictures.zhurnal),
+          choose('Which label names this building?', ['shkola', 'Шко́ла is the school where the friends signed up.'], ['selo', 'Село́ names a whole village.'], ['ukraina', 'Украї́на is a country.'], pictures.shkola),
+          choose('Which label describes this group of houses in the countryside?', ['selo', 'Село́ means “village”.'], ['kyiv', 'Ки́їв is the city on the map.'], ['shkola', 'Шко́ла is one building.'], pictures.selo),
+        ] } },
+      ],
+    },
+  ],
+  credits: {
+    title: 'Voices and pictures',
+    text: [
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the [greetings, the name exchange, “man” and thanks](${anna}ph-essential/), [to repeat](${anna}ph-language/), [school and friends](${anna}ph-education/), [food](${anna}ph-needs/), [bread](${anna}ph-food/), [village](${anna}ph-places/) and [Ukraine](${anna}express-support-to-ukrainians/). The [alphabet videos](${anna}ukrainian-alphabet/) are hers too.`,
+      `For the Shtooka Project, Halia Raptova reads [to live](${recordings.zhyty.source}), [woman](${recordings.zhinka.source}), [magazine](${recordings.zhurnal.source}) and [to thank](${recordings.diakuvaty.source}). Zhenia Muzyka reads [Andrii](${recordings.andrii.source}) and [Mariia](${recordings.mariia.source}). Nicolas Vion recorded them. [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/).`,
+      `For Lingua Libre, Tohaomg reads [the map label](${recordings.kyiv.source}) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Bicolino34 reads [the city name in the answer](${recordings.kyievi.source}) ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The recordings were trimmed and their volume adjusted.`,
+      `A computer-made voice reads Mariia’s request and “I live in Kyiv.” It uses HolosTTS (MIT) with a voice from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      'Learn Ukrainian drew the illustrations and handwriting. The [ram from Pistyn](https://honchar.org.ua/collections/detail/2977) and the [jug from Malyi Rozhyn](https://honchar.org.ua/collections/detail/1128) are in the Ivan Honchar Museum in Kyiv. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
+    ],
+  },
+};
