@@ -25,6 +25,10 @@ In the closing round one person is Olena and the other Bohdan. Then they change.
 - **Това́риш** and **това́ришка** are captions under school photos. The text says that nobody is addressed with them today, and why.
 - The last exercise is a short conversation. It adds the practice in calling that the title promises.
 
+## English edit
+
+GPT edited the English on 27 December 2026. All 45 proposals are in the text. None of them touches the Ukrainian. The most useful ones make clear that “call” means calling out and not phoning, and that the first word of a line shows its ending. **Ви́бачте!** is now “Excuse me!”, because Nina stops a stranger.
+
 ## Kept apart from other lessons
 
 - Nobody’s name is covered by noise, no paper falls and no door bangs. People are missing because they are busy.
