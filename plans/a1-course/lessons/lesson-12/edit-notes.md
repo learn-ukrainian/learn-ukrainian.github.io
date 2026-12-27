@@ -19,3 +19,31 @@
 
 - Olena’s reply joins two lines that Anna Ohoiko says in episodes 21 and 4 of her podcast. **українська** and **українка** are cut from the same lines.
 - Whole lines that no person has recorded use the computer voice female-mezzo-senior-warm at 0.82. Five of them were made again with a short lead-in word, because the first take swallowed the first vowel. The lead-in is cut off.
+
+## First readings, settled in one pass
+
+Four teacher parts, one dictionary check and one English edit read the page with the fingerprint `sha256-v2-b64:N_SVJo54uWePTR3vD5w8knAmXn2irjvtWiPY_4TshNo`.
+
+| Point | Decision |
+| --- | --- |
+| Feedback “One capital is enough” teaches a false rule. | Repaired. Both answers now say that a word for a nationality has a small letter inside a sentence. The guess about English is gone too. |
+| “People and languages don’t” could cover names of people. | Repaired in the heading and in the rule. The rule names the words for a Ukrainian man or woman and for the language. |
+| “The dash stands where English has ‘is’” is too wide. | Repaired. The dash is explained in part 3, before exercise 3 uses it, together with the words after which there is usually none (Правопис 2019, § 161). |
+| Nina’s reply **трохи** had no capital and no full stop. | Repaired there, in the answer **Київ** and in Nina’s last answer. |
+| **який** was missing from the words to use. | Repaired. Its button plays all four forms. |
+| “Of a thing” is wrong for **український** and **англійський**. | Repaired. The list says “adjective”. |
+| A greeting does not prove a native language, and some people have more than one. | Repaired in part 2 and in the feedback of exercise 5, which now points back to what Nina and Olena said. |
+| Nina’s origin does not prove that she is a foreigner. | Repaired. The page gives the meaning from ВТС, a citizen of another country. |
+| In exercise 4 the first question gave away the second answer. | Repaired. The first question shows the gap in Ukrainian and no translation. |
+| The directions of exercise 5 did not match Andrii’s model. | Repaired. They name both lines to write, and Andrii’s caption is there to copy. |
+| “Написи на карті” in the text of the drawing. | Declined. The reading tool puts these two words before the lettering of every drawing (`scripts/review/teacher_read.py`). They are not on the page. The English description of the drawing names both greetings. |
+| The four forms of “my” and **мої друзі** come too early. | Declined. Lesson 8 teaches **мій кіт, моя мама, моє місто, мої друзі** as four ready pairs, and **друзі** is a word of lesson 4 in the word table. The sentence no longer speaks of a pattern. No ending is explained. |
+| The right answer always stands first in exercise 3. | Declined. The page mixes the answers for each visitor. |
+| **Як називається місто?** would be closer to the photo with **це**. | Declined. The plan gives the question in this form, lesson 11 teaches it, and the dictionary check found it natural. |
+| Box text “Drag letters here” in exercise 6. | Declined. It belongs to the shared exercise. |
+| The remaining suggestions for shorter English | Taken where the new line says the same with less. The scenes with the fallen cards, Andrii’s absence and the wrong strip stay, because they carry the story. |
+
+## Doubts about the plan
+
+- A reader misses the question **Яка твоя рідна мова?**, which the source pack of unit 2 keeps as a ready phrase. The conversation of the plan asks only about the notes.
+- A reader would leave **які** to a later lesson. The plan teaches the four forms as one heard row.

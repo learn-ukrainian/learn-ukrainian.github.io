@@ -35,7 +35,7 @@ function hand(text: string): { body: string; width: number } {
     const dash = index ? line(`M${x + 12} 45h22`, 'none', '#12305c', 2.8) : '';
     if (index) x += 52;
     const body = dash + at(x, 0, `<g transform="${HANDWRITING_SLANT}" fill="none" stroke="#12305c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">`
-      + strokes.map(({ d, x: left }) => `<path transform="translate(${left} 0)" d="${d}"/>`).join('') + '</g>');
+      + strokes.map(({ d, x: left }) => `<path transform="translate(${left} 0)" d="${d}"${d.endsWith('h.1') ? ' stroke-width="5.5"' : ''}/>`).join('') + '</g>');
     x += width;
     return body;
   });
