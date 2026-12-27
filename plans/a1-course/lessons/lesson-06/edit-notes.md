@@ -25,3 +25,10 @@ The first reading covered the two magazine photos, all thirteen exercises and th
 - The three copies of the name label and the neighbouring alphabet gaps are guided practice. The approved plan specifies their exact gaps and feedback words. Learners can compare the rows and check them against the models.
 - The example готе́ль is glossed on its first appearance and on its card. It is also the Г example in the first lesson’s alphabet. The soft sign is visible at the end.
 - Exercise 10 keeps the question mark beside a single gap, as planned. The four numbers are part of the picture. The extra Ukrainian label for a map in the reading packet comes from the SVG text extractor in `scripts/review/teacher_read.py`. The built page contains the numbers and the English picture description only.
+
+## After the sound check
+
+- The opening question and reply use one voice for а and я. Anna Ohoiko’s я stays in the conversation about the second picture.
+- The complete line Це фо́то. supplies the missing example. Its full text appears on the button and in the word list.
+- The short forms for Kyiv, the alphabet and the farewell now come with complete spoken lines. In the last call, Mariia’s reply contains both the confirmation and the farewell. Andrii repeats only the farewell.
+- The heading Де жи́ти в Ки́єві? connects the magazine with the word for “to live”. The caption gives the form for “I live”. The credits identify the computer voice and the people behind the individual words.
