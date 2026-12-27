@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-08",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "We added a lesson on writing a name and a city by hand.",
+    "sha256": "a03d7e86fc2bd0a1cf9591970719354ccab24d99eda39b03c413513473a8cba2"
+  },
+  "kept": []
+}

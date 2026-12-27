@@ -1,0 +1,75 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, expect, test } from 'vitest';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import { layoutHandwriting } from '@site/src/components/letterStrokes';
+import { lesson } from '@site/src/data/a1/lessons/lesson-08/lesson';
+import type { LessonExercise } from '@site/src/trail-post/lesson/lesson';
+
+afterEach(cleanup);
+
+const blocks = lesson.parts.flatMap(part => part.blocks);
+const tasks = blocks.flatMap(block => 'exercise' in block ? [block.exercise] : []);
+function activity<K extends LessonExercise['kind']>(number: number, kind: K) {
+  const task = tasks[number - 1];
+  if (task?.kind !== kind) throw new Error(`Exercise ${number} must be ${kind}`);
+  return task as Extract<LessonExercise, { kind: K }>;
+}
+
+test('caption marking rejects a sentence initial and accepts the name, with word feedback and the right replay', () => {
+  const rows = activity(5, 'find').rows;
+  const answers = ['Марі́я', 'Ки́їв', 'Андрі́й', 'Украї́на'];
+  expect(rows).toHaveLength(answers.length);
+  rows.forEach((row, i) => {
+    const { container, unmount } = render(<MarkTheWordsActivity {...row} />);
+    fireEvent.click(screen.getByRole('button', { name: row.text.split(' ')[0] }));
+    fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
+    expect(container.textContent).toContain('incorrect');
+    fireEvent.click(screen.getByRole('button', { name: 'Try Again' }));
+    fireEvent.click(screen.getByRole('button', { name: answers[i] }));
+    fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
+    expect(container.textContent).toContain('all the correct words');
+    expect(container.querySelector('[data-say]')?.textContent).toContain(answers[i]);
+    unmount();
+  });
+});
+
+test('one spelling gap per recording, with both unstressed positions tested independently and the full name phrase preserved', () => {
+  const items = activity(7, 'fill-in').items!;
+  expect(items.map(item => item.sentence.indexOf('___'))).toEqual([1, 1, 6]);
+  expect(items.map(item => item.sentence.replace('___', item.answer))).toEqual(['Мене́ зва́ти …', 'вели́кий', 'вели́кий']);
+  for (const item of items) {
+    expect(item.sound?.text).toBe(item.sentence.replace('___', item.answer));
+    expect(item.options?.filter(option => option === item.answer)).toHaveLength(1);
+  }
+  expect(items[1].sound?.url).toBe(items[2].sound?.url);
+});
+
+test('the card cannot ask for an untaught trace or put the free copy before the model', () => {
+  const trace = activity(4, 'handwriting');
+  const previous = blocks[blocks.findIndex(block => 'exercise' in block && block.exercise === trace) - 1];
+  if (!('guide' in previous)) throw new Error('No guide next to the writing exercise');
+  const { letters, words } = previous.guide;
+  expect(trace.guided).toBe(true);
+  expect(trace.lines).toEqual([...letters.map(l => l.capital + ' ' + l.small), ...words]);
+  expect(trace.copy).toBe('Марія');
+  expect(words).toContain(trace.copy);
+  expect(trace.sounds.map(s => s.text.replaceAll('́', ''))).toEqual(words);
+  for (const word of words) expect(layoutHandwriting(word).strokes.length).toBeGreaterThanOrEqual([...word].length);
+});
+
+test('a picture or card answer cannot replay a different word or credit two answers', () => {
+  for (const number of [1, 3, 8, 9, 10]) {
+    const questions = activity(number, 'quiz').questions!;
+    for (const question of questions) {
+      const winners = question.options.filter(o => o.correct);
+      expect(winners).toHaveLength(1);
+      const tokens = winners[0].text.replace(/[.!?]/g, '').split(' ');
+      expect(tokens).toContain(question.sounds?.[0].text);
+      expect(question.optionWhy?.filter(Boolean)).toHaveLength(question.options.length);
+      expect(new Set(question.options.map(o => o.text)).size).toBe(question.options.length);
+    }
+  }
+  const wall = activity(8, 'quiz').questions!;
+  expect(wall.map(q => q.sounds?.[0].text)).toEqual(['кіт', 'ма́ма', 'мі́сто', 'дру́зі', 'мо́ре', 'столи́ця']);
+  expect(wall.every(q => q.image?.src && q.image.alt)).toBe(true);
+});
