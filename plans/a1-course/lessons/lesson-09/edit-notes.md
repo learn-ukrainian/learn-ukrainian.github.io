@@ -115,5 +115,8 @@ The first closing reading tried the whole page and found one fault.
 | --- | --- |
 | The feedback for the way in says the same thing twice | Declined. The learner sees the sentence with the word at its start and at its end. |
 | Exercise 13 does not mention its play buttons | Declined. The buttons explain themselves, and the task can be solved without them. |
+| On a wide screen the last letter of мале́нький in the word list stands on a second line | For the shared lesson page. The word can be read, and the text stays as it is. |
+
+The teacher, the dictionary check and the second closing reading found nothing more to change in the final text.
 
 Questions for the owner: none
