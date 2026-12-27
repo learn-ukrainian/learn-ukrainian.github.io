@@ -25,6 +25,7 @@ Five words stay in print without a button: ви́хід, відчи́нено, �
 ## Recordings
 
 - Four cuts are new and all by Anna Ohoiko: Я живу́ в Ки́єві. and живу́ from her podcast lesson 4, Повторі́ть, будь ла́ска. from lesson 11, and the first words of two phrases with numbers, одна́ and одне́.
+- Ки́їв is the file `kyiv.mp3` of lesson 1 with the same SHA-256. The owner heard it for lesson 1, recorded there on 26 December 2026, and that listening is carried over.
 - The six number words come from one speaker, so the learner compares endings and not voices.
 - The conversation has buttons only where a person has said the whole line. The other lines are for reading aloud.
 - One computer-made line, Що це? Це фо́то., comes from lesson 6. It has no stressed и.
