@@ -171,7 +171,7 @@ function ending(key: 'ends-4759' | 'ends-7459', card: string) {
   return {
     question: `Nina reads out the last four digits on the ${card} card. Do they match 4759?`,
     host: { kind: 'audio', url: sound(key).url, label: `The ${card} card` },
-    options: [{ text: 'Yes, it’s the same', correct: same }, { text: 'No, it’s different', correct: !same }],
+    options: [{ text: 'Yes, they match', correct: same }, { text: 'No, they don’t', correct: !same }],
     optionWhy: same ? ['All four digits are in the same order, 4, 7, 5, 9.', 'Nina read 4, 7, 5, 9. That is the ending in the notebook.']
       : ['Nina read 7, 4, 5, 9. The notebook has the 4 before the 7.', 'The first two digits have changed places. Nina read 7, 4, 5, 9.'],
     sounds: [sound(key)],
@@ -310,7 +310,7 @@ export const lesson: Lesson = {
       { exercise: exercises[2] },
       { heading: 'And you?' },
       { p: 'Nina doesn’t stop after her sister’s name. She asks {and-sister} “And do you have a sister?” When the topic is clear, {and-you} (And you?) is enough.' },
-      { p: 'In this question, after **а**, **у** changes to **в**. That keeps the two vowels apart without changing the meaning.' },
+      { p: 'In this question, after **а**, **у** changes to **в**. That way two vowels don’t meet, and the meaning stays the same.' },
     ] },
     { id: 'brothers', title: 'Older and younger', blocks: [
       { scene: print('Andrii', 'Marko') },
@@ -319,7 +319,7 @@ export const lesson: Lesson = {
       { p: 'Nina has a sister, Lesia, and no brothers. She uses {tilky} (only). {only-sister} “I only have a sister.”' },
       { exercise: exercises[3] },
       { heading: 'Two captions by hand' },
-      { p: 'The album captions are in italics, *старший брат* and *молодший брат*. The first word in each ends in **ш**, **и** and **й**. In joined writing, **Ш** has three downstrokes and **и** and **й** have two each. A short curve goes above **й**.' },
+      { p: 'The album captions are in italics, *старший брат* and *молодший брат*. The first word in each ends in **ш**, **и** and **й**. In joined writing, **ш** has three downstrokes and **и** and **й** have two each. A short curve goes above **й**.' },
       { scene: joined('старший брат') },
       { scene: joined('молодший брат') },
       { p: 'Once you’ve copied each caption on paper, can you cover the examples and write both again from memory? In each caption there should be seven downstrokes from **ш** to **й**.' },
