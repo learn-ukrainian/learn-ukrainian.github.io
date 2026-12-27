@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-17",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "You can now welcome a visitor, check a phone number and introduce two people.",
+    "sha256": "18e2ab3529ce95cf56866d841e7ea7abef6d84ca55cf284f952d3a8f604b51c4"
+  },
+  "kept": []
+}
