@@ -315,7 +315,7 @@ export const lesson: Lesson = {
       title: 'Hard and soft',
       blocks: [
         { p: 'Many Ukrainian consonants come in two kinds, hard and soft. The words {ne} (“not”) and {ni} (“no”) start with the same letter, but the **Н** in **не** is hard and the **Н** in **ні** is soft. For a soft consonant, the middle of your tongue rises towards the roof of your mouth, as it does at the start of “yes”.' },
-        { p: 'The next letter tells you which one it is. Before **і**, the letters **Н**, **Л**, **С** and **Ц** are soft. Before **е** they’re hard.' },
+        { p: 'The next letter tells you whether a consonant is hard or soft. Before **і**, the letters **Н**, **Л**, **С** and **Ц** are soft. Before **е** they’re hard.' },
         { table: [
           ['**Н**', '{ne} not', '{ni} no'], ['**Л**', '{olena} Olena', '{lito} summer'],
           ['**С**', '{selo} village', '{sik} juice'], ['**Ц**', '{tse} this', '{tsina} price'],
