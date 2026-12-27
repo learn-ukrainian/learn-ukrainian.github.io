@@ -87,3 +87,11 @@ The numbers follow the reading. Pack numbers refer to the numbered evidence in [
 | Reread 2. Note 32, subjects taught | true | Nimchuk leaves the list of subjects open. The former sentence lacked a clear object for its predicate. | Use an impersonal construction and attribute the uncertainty to Nimchuk. |
 | Reread 3. Note 32, dates of the rectorship | true | The sources cited above give different date ranges. | Put the two attributions in parallel and retain both estimates. Note 7 also clarifies which margins the catalogue describes. |
 | Reread 4. Note 32, Latin | true | [Nimchuk](http://litopys.org.ua/smotrgram/sm01.htm), notes 16 and 21–22, reports what Kosov wrote in 1635 about the rectors and teaching in Latin. | Name Meletii as the person who taught in Latin so that the language cannot be mistaken for the language of Kosov’s publication. |
+| Closing reading. Calendars | true | [Kralyuk](https://eprints.oa.edu.ua/id/eprint/99/1/Smotrytcky.pdf), pp. 132, 156, 192, 197–198, and Hrushevsky VIII.II.3 (note 79). Sunday fixes 12 November 1623 to the Gregorian calendar. The Julian date with the same numbers fell on Wednesday. The Kyiv synod used the Orthodox feast day of the Dormition. | State the convention, label the dates at the point of use and preserve the original wording of the proclamation. |
+
+### Dates checked against the notes
+
+- The defeat on 7 October 1620 uses New Style. The competing account counts from 9 October in the Hustyn chronicle. Retain the title date of the sermon (2 November), the letter of 9 February 1621 and the events of 19–21 March as printed (notes 40–45).
+- Mark 12 November 1623 as New Style in the story, map, chronology and references. Keep the letter of 22 February 1627 separate from the reply the next day. Preserve 6 July as printed (notes 50, 61–62).
+- Mark 13–15 August 1628 and the bishops’ 24 August document as Old Style. The letter of 28 September retains the source date. The two dates in 1630, 16 February and 16 November, are conflicting reports, not a calendar conversion (notes 76–80, 84).
+- The account of 27 December 1633 explicitly uses Old Style. Preserve Nimchuk’s alternatives including 17 December and the memorial entry of 13 December 1630. No calendar conversion for years, ranges, months, or approximate dates.
