@@ -171,7 +171,7 @@
   "/audio/a1/lesson-09/zhinka.mp3": { "text": "жі́нка", "sha256": "389ee85a00691362f9c9e7b53efede19207f152dc2a6d7842bcd95b8e47c8e2d", "seconds": 1.1, "wait": 0.09, "loudness": -19.4, "edge": -166.2, "fall_ms": 150, "word": "жі́нка", "said": "жінка", "instead": "жінк", "by": -6.6, "away": 0.0, "vowels": [ [ 1, 3.12, 14.95 ] ], "stress": [ [ 1, 4, -34.0 ] ] },
   "/audio/a1/lesson-09/zhyvu.mp3": { "text": "живу́", "sha256": "181bc677704a5b28ba7dbf5beb1d50e9ba24e7fac3b7c38c1546529f4ee60e0b", "seconds": 0.76, "wait": 0.05, "loudness": -19.1, "edge": -165.0, "fall_ms": 50, "word": "живу́", "said": "живу", "instead": "жіву", "by": -9.0, "away": 0.0, "vowels": [], "stress": [ [ 3, 1, -31.0 ] ] }
  },
- "sound_recorded_at": "2026-12-27T05:15:23+00:00",
+ "sound_recorded_at": "2026-12-27T08:34:22+00:00",
  "links": {
   "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D0%96%D0%BE%D0%B2%D1%82%D0%B5_%D0%BC%D0%BE%D1%80%D0%B5.wav": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D0%9A%D0%B8%D1%97%D0%B2.wav": { "status": 200 },
@@ -217,5 +217,6 @@
   "https://www.ukrainianlessons.com/ph-places/": { "status": 200 },
   "https://www.ukrainianlessons.com/ukrainian-national-symbols/": { "status": 200 },
   "https://www.ukrainianlessons.com/vocabulary-family/": { "status": 200 }
- }
+ },
+ "sound_check_run": { "run_id": "24205cd96b744e9ba25b9d7c66c5da9a", "runner": "cto-snd09a", "host": "main-server", "recorded_at": "2026-12-27T08:34:22+00:00", "sound_sha256": "sha256-b64:8jaa2jnBKNer8UJ4PplqRovHIeKIkPCtygSzgvY-VFI", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
