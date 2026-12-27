@@ -172,6 +172,9 @@ def test_a_line_that_waits_for_its_recording_may_stay_in_print(tmp_path: Path) -
     assert found([(IVAN, "no good take")]) == 0
     assert found([(IVAN, "")]) == found([("Іва́н", "no good take")]) == 2
     assert found([(IVAN, "no good take")], answer("Quiz", IVAN, play("ivan", "Іва́н"))) == 1
+    cell = f"<table><tr><td>Nina</td><td>{button('a', 'Хто там?')} {IVAN}</td><td>English</td></tr></table>"
+    assert found([], cell) == found([(f"Хто там? {IVAN}", "")], cell) == 1
+    assert found([(f"Хто там? {IVAN}", "a new take is ordered")], cell) == 0
 
 
 def row(speaker: str, name: str, text: str, english: str = "<td>English</td>") -> str:
@@ -214,6 +217,22 @@ def test_one_scene_in_several_tables_is_one_conversation(tmp_path: Path) -> None
     assert gaps(tmp_path, scene, **about) == ["Mariia speaks with 2 voices: computer-Leda, computer-Zephyr"]
     for heads in (("<h2>Outside</h2>", "<h2>Inside</h2>"), ("<h3>Exercise 1. A</h3>", "<h3>Exercise 2. B</h3>")):
         assert gaps(tmp_path, f"<h2>All</h2>{heads[0]}{first}{heads[1]}{second}", **about) == []
+
+
+def test_a_person_who_reads_is_the_same_person(tmp_path: Path) -> None:
+    """Defect class: “Nina reads” counts as a second person with the voice of Nina, or may have another voice."""
+    body = f"<table>{row('Nina', 'a', 'Хто там?')}{row('Nina reads', 'b', 'Ти де?')}</table>"
+    zephyr, leda = {"voice": "computer-Zephyr"}, {"voice": "computer-Leda"}
+    assert gaps(tmp_path, body, a=zephyr, b=zephyr) == []
+    assert gaps(tmp_path, body, a=zephyr, b=leda) == ["Nina speaks with 2 voices: computer-Zephyr, computer-Leda"]
+
+
+def test_the_learners_own_line_may_have_any_voice(tmp_path: Path) -> None:
+    """Defect class: the learner repeats the line of a person, and the check asks for a voice of their own."""
+    body = f"<table>{row('Nina', 'a', 'Хто там?')}{row('You', 'a', 'Хто там?')}{row('Olena', 'b', 'Це я!')}</table>"
+    zephyr = {"voice": "computer-Zephyr"}
+    assert gaps(tmp_path, body, a=zephyr, b={"voice": "computer-Leda"}) == []
+    assert gaps(tmp_path, body, a=zephyr, b=zephyr) == ["Nina and Olena speak with the same voice: computer-Zephyr"]
 
 
 def test_a_table_of_words_is_no_conversation(tmp_path: Path) -> None:
@@ -259,4 +278,4 @@ def test_known_gaps_are_printed_until_there_are_more_or_none(
 
 def test_the_list_of_known_gaps_gets_no_new_lesson() -> None:
     """Defect class: a new lesson without its sounds is waved through by a new entry instead of being repaired."""
-    assert set(lesson.KNOWN_GAPS) <= set(range(1, 8)), "only lessons from before these rules may stand here"
+    assert set(lesson.KNOWN_GAPS) <= set(range(2, 8)), "only lessons from before these rules may stand here"

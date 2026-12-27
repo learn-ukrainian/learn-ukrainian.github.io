@@ -22,9 +22,8 @@ TICKET = "#14882"
 # Gaps of the lessons that were public before these rules, by rule. More gaps than here fail the lesson, and a repaired
 # lesson leaves the list. The list only gets shorter: a new lesson has no gaps.
 KNOWN_GAPS: dict[int, dict[str, int]] = {
-    1: {"voice": 2},
-    2: {"silent": 9, "part": 7, "voice": 1},
-    3: {"silent": 21, "part": 12, "joined": 5, "voice": 3},
+    2: {"silent": 9, "part": 7},
+    3: {"silent": 21, "part": 12, "joined": 5, "voice": 2},
     4: {"silent": 13, "part": 3, "joined": 4, "voice": 7},
     5: {"silent": 4, "part": 3, "voice": 2},
     6: {"silent": 6, "part": 4, "voice": 3},
@@ -48,6 +47,7 @@ NOT_READ = {"options", "words", "scrambled", "distractors", "video", "src", "url
 # Who the people of the course are, and who speaks in our recordings. A person or a voice without an entry is not judged.
 MEN = {"Andrii", "Dad", "Ivan", "Pavlo", "Dmytro", "Marko", "Denys", "Boy", "Man"}
 WOMEN = {"Olena", "Mariia", "Nina", "Mum", "Vira", "Oksana", "Anna", "Girl", "Woman"}
+READS = re.compile(r" (?:reads|says|asks|answers|writes)$")  # “Nina reads” in the place of a name is Nina
 MEN_VOICES = {"computer-Puck", "computer-dad"}
 WOMEN_VOICES = {"computer-Leda", "computer-Zephyr", "computer-olena", "computer-nina", "anna", "halia", "svitlana",
                 "andriana", "female-mezzo-senior-warm"}  # fmt: skip
@@ -132,11 +132,12 @@ def _read(value: Any) -> Iterator[str]:
 
 class _Sounds:
     """What each recording of a lesson says: by the lesson's data, else by its label on the page. A line that waits for
-    its recording, with a reason in voices.tsv (``silent``), is ``printed`` and may have none."""
+    its recording, with a reason in voices.tsv (``silent``), is ``printed`` and may have none. The row may also give
+    the text of a whole table cell with more sentences."""
 
     def __init__(self, page: Page, about: dict[str, dict[str, str]], silent: list[tuple[str, str]]) -> None:
         self.about = about
-        self.printed = {_same(text) for text, reason in silent if reason}
+        self.printed = {_same(part) for text, reason in silent if reason for part in (text, *sentences(text))}
         self.used = [*labels(page)]
         self.texts = [text for address, label in self.used for text in self.says(address, label)[:1]]
         self.heard = {_same(part) for text in self.texts for part in (text, *sentences(text))}
@@ -243,8 +244,10 @@ def _voices(page: Page, about: dict[str, dict[str, str]]) -> Iterator[tuple[str,
     for place, talk in conversations(page):
         voices: dict[str, dict[str, None]] = {}
         for turn in talk:
+            if turn.speaker == "You":  # the learner's own line has no voice of its own
+                continue
             known = (about.get(Path(address).stem, {}).get("voice", "") for address in turn.addresses)
-            voices.setdefault(turn.speaker, {}).update((voice, None) for voice in known if voice)
+            voices.setdefault(READS.sub("", turn.speaker), {}).update((voice, None) for voice in known if voice)
         for person, own in voices.items():
             if len(own) > 1:
                 yield place, f"{person} speaks with {len(own)} voices: {', '.join(own)}"
