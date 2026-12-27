@@ -29,3 +29,25 @@ the available take. The parallel question with **чи** has a complete recording
 Allow five minutes for the cards, six for the conversation and seven to practise the replies.
 Spend eight on the labels and the three forms of “my”, seven on questions and corrections, seven
 on handwriting and dictation and seven on switching roles. That gives 47 minutes in all.
+
+## Reading and revision
+
+Writer: gpt-6.3-astra
+Editor: claude-opus-5-6
+Questions for the owner: none
+
+The three parts of the teacher reading raised eleven points. The opening now introduces
+the labels before the pictures and explains what Olena can see. All the photo answers
+carry the same punctuation. A wrong pronoun gets a different explanation from a wrong
+place. The handwriting model keeps each italic word beside its joined form at every width.
+
+The English edit caught the loose label, the comma clue and the difference between
+underlining printed text and writing a new answer. The rewrite changes the noun, the
+form of “my” and the pronoun. The two words for a book share the table with the other
+objects and are marked for reading only. A text message gives “And you?” a personal
+question to return. Separate headings distinguish the table and chair answers.
+
+The paired job titles remain on single cards as the plan requires. Saying the question
+for each card gives practice even when the shape of the card is a clue. Exercise 5 adds
+a spoken choice and request. The final change of viewpoint also invites a new reply
+about the book.

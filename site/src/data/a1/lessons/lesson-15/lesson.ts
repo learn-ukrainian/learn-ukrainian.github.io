@@ -44,14 +44,14 @@ export const recordings = {
   shcho: essential('що', 'what'),
   ty: essential('ти', 'you (one friend)'),
   please: essential('будь ла́ска', 'please'),
-  mii: essential('мій', 'my'),
-  moia: halia('моя́', 'my'),
-  moie: halia('моє́', 'my'),
+  mii: essential('мій', 'my (masculine)'),
+  moia: halia('моя́', 'my (feminine)'),
+  moie: halia('моє́', 'my (neuter)'),
   tam: places('там', 'there'),
   misto: places('мі́сто', 'city'),
   imia: { uk: 'ім’я́', en: 'first name', voice: 'svitlana', source: commons + 'Uk-ім’я.ogg' },
   foto: { uk: 'фо́то', en: 'photo', voice: 'andriana', source: commons + 'LL-Q8798_(ukr)-Po_ukraińsku_(Andriana)-фото-.wav' },
-  ukrainskyi: halia('украї́нський', 'Ukrainian (adjective)'),
+  ukrainskyi: halia('украї́нський', 'Ukrainian (masculine)'),
   ukrainska: { uk: 'украї́нська', en: 'Ukrainian (feminine)', voice: 'tohaomg', source: commons + 'LL-Q8798_(ukr)-Tohaomg-українська.wav' },
   mova: halia('мо́ва', 'language'),
   tekst: halia('текст', 'text'),
@@ -93,7 +93,7 @@ const tile = (key: Key, why: string) => ({ text: uk(key), why });
 const roles: Spoken[] = ['teacher', 'doctor', 'student', 'engineer', 'programmer', 'vodii'];
 const things: Key[] = ['zoshyt', 'ruchka', 'olivets', 'knyzhka', 'slovnyk', 'pidruchnyk'];
 const talk: Spoken[] = ['ask', 'deny', 'where', 'here', 'pen', 'there', 'photo', 'found'];
-const show = (keys: Spoken[]) => keys.map(key => [`{${key}}`, words[key].en]);
+const show = (keys: Key[]) => keys.map(key => [spoken(key) ? `{${key}}` : `**${uk(key)}**`, words[key].en]);
 
 const drawings: [ObjectName, Key, string][] = [
   ['pen', 'ruchka', 'A red barrel with a clip and a ballpoint'],
@@ -123,13 +123,13 @@ const gap = (key: Spoken, answer: 'Ні' | 'не'): FillInQuestionProps => ({
   options: answer === 'Ні' ? ['Ні', 'Не'] : ['ні', 'не'],
   optionWhy: answer === 'Ні'
     ? ['Ні answers the question. The comma marks the pause before the correction.', 'Не belongs with the word you’re ruling out. It can’t answer on its own here.']
-    : ['Ні would answer the question on its own, before the comma.', 'Не goes just before the thing you’re ruling out.'],
+    : ['Ні means “no” and can stand alone. The gap here needs “not”.', 'Не goes just before the thing you’re ruling out.'],
 });
 const shuffled: Spoken[] = ['here', 'ask', 'where', 'deny'];
 const exercises: LessonExercise[] = [
   {
     kind: 'sort', name: 'Two piles of cards',
-    instruction: 'Tap a card, then choose its pile. Keep both names for the same job together. Ask “Who’s this?” or “What’s this?” in Ukrainian as you sort.',
+    instruction: 'Tap a card, then choose its pile. Some cards already show two forms of the same job title. Ask “Who’s this?” or “What’s this?” in Ukrainian as you sort.',
     groups: {
       People: roles.map(key => tile(key, `Хто це? The card names a person (${words[key].en}).`)),
       Things: things.map(key => tile(key, `Що це? The card names an object (${words[key].en}).`)),
@@ -137,15 +137,15 @@ const exercises: LessonExercise[] = [
     sounds: sounds([...roles, ...things]),
   },
   {
-    kind: 'quiz', name: 'Under the sheet',
-    instruction: 'Hide the picture above. For each question, say Nina’s reply first, then choose it. She’s beside the table, a few steps from the chair.',
+    kind: 'quiz', name: 'Here or there?',
+    instruction: 'Without looking back at the picture or the replies above, say Nina’s answer to each question. Then choose it. She’s beside the table, a few steps from the chair.',
     questions: [
       quiz('Де зо́шит?', 'here', 'Він stands for the notebook. It’s here beside Nina.',
-        ['Він там.', 'That puts the notebook over by the chair.'], ['Вона́ тут.', 'That puts the pen on the table.']),
+        ['Він там.', 'That puts the notebook over by the chair.'], ['Вона́ тут.', 'Вона́ fits ру́чка. For зо́шит you need він.']),
       quiz('Де ру́чка?', 'there', 'Вона́ stands for the pen. It’s over on the chair.',
-        ['Воно́ там.', 'That puts the photo on the chair.'], ['Вона́ тут.', 'The pen is over on the chair.']),
+        ['Воно́ там.', 'Воно́ fits фо́то. For ру́чка you need вона́.'], ['Вона́ тут.', 'The pen is over on the chair.']),
       quiz('Де фо́то?', 'found', 'Воно́ stands for the photo. Nina has just uncovered it.',
-        ['Він там.', 'That sends someone to the chair for the notebook.'], ['Воно́ там.', 'The photo is right beside Nina.']),
+        ['Він тут!', 'Він fits зо́шит. For фо́то you need воно́.'], ['Воно́ там!', 'The photo is right beside Nina.']),
     ],
   },
   {
@@ -165,7 +165,7 @@ const exercises: LessonExercise[] = [
   },
   {
     kind: 'fill-in', name: 'A wrong guess',
-    instruction: 'Choose the missing word. Say the whole reply, then play it to check where the speaker pauses.',
+    instruction: 'Choose the missing word. Say the whole reply, then play it to check where the speaker pauses. Afterwards, ask a friend to choose between a pen and a pencil. How would you ask for either one?',
     items: [gap('negative', 'Ні'), gap('notphoto', 'не'), gap('notpen', 'не'), gap('no', 'Ні')],
   },
   {
@@ -173,12 +173,12 @@ const exercises: LessonExercise[] = [
     instruction: 'First copy the three labels above by hand, joining the letters. Then choose the Ukrainian label for each part of the writing task.',
     questions: [
       quiz('What does the bracket beside all three lines mark?', 'tekst',
-        'The bracket takes in the entire passage.', [uk('pysaty'), 'This is what you do with a pen. The bracket marks what Nina wrote.']),
-      quiz('Which label goes on the yellow volume, with a title on the spine and a list of lessons inside?', 'pidruchnyk',
+        'The bracket takes in the entire passage.', [uk('pysaty'), 'This is what you do with a pen. The bracket marks the whole printed passage.']),
+      quiz('Which label goes on the yellow book with a sum on its cover?', 'pidruchnyk',
         'This is the book the class learns from.', [uk('slovnyk'), 'The volume with alphabet tabs is for looking up words.']),
       quiz('What does the blue line under the first few words mark?', 'rechennia',
         'The blue line picks out one complete sentence.', [uk('mova'), 'That word means “language”.']),
-      quiz('Number 3 asks you to copy a line and change one word. What is the task called?', 'vprava',
+      quiz('Number 3 asks you to rewrite two sentences about a notebook so they’re about a pen. What is this kind of task called?', 'vprava',
         'The number marks one exercise inside the book.', [uk('zoshyt'), 'You can write the answer in this.']),
     ],
   },
@@ -192,7 +192,7 @@ const exercises: LessonExercise[] = [
   },
   {
     kind: 'order', name: 'Your side of the table',
-    instruction: 'Without looking back, put the first four turns in order. Olena starts with a guess. Then take Nina’s part. Answer the two questions below aloud and point to each place. Swap roles with “А ти?” or say both parts yourself. Finally, imagine you’re beside the chair. Give all three replies from there before checking below.',
+    instruction: 'Put the first four turns in order without looking back. Olena starts with a guess. Then answer her next two questions aloud as Nina, pointing to each place.',
     items: shuffled.map(uk), correct_order: [1, 3, 2, 0], sounds: sounds(shuffled),
     explanation: 'The guess gets a no. Olena then asks where the notebook is, and Nina points it out. The pen is on the chair and the photo is on the table.',
   },
@@ -227,16 +227,15 @@ export const lesson: Lesson = {
         { list: cards(...roles) },
         { heading: 'What’s this?' },
         { p: 'Six loose labels go with the things the friends brought to class. The dictionary and the textbook are both books. One helps you look up a word. The other has a lesson to work through.' },
-        { words: cards(...things.filter(spoken)) },
-        { p: 'The sixth label reads **кни́жка** (“book”).' },
-        { p: 'On the yellow cover, {pidruchnyk} means “textbook”. Inside, {vprava} marks an exercise.' },
+        { table: show(things) },
+        { p: 'The label {pidruchnyk} goes on the book the class learns from. Inside, {vprava} marks an exercise.' },
         { exercise: exercises[0] },
       ],
     },
     {
       id: 'main-text', title: 'A corner of blue',
       blocks: [
-        { p: 'Olena can see a corner sticking out from under the handout. Nina is standing beside the table.' },
+        { p: 'The bag blocks Olena’s view of the notebook. All she can see is a blue corner sticking out from under the handout. Nina is beside the table.' },
         { table: talk.map((key, index) => [index % 2 ? 'Nina' : 'Olena', `{${key}}`, words[key].en]) },
         { scene: desk(true) },
         { p: 'The blue corner belongs to a book. Nina could also have answered **Ні, це кни́жка.** (“No, it’s a book.”) The photo was under the same sheet. The pen had slipped off the table onto the chair.' },
@@ -246,7 +245,7 @@ export const lesson: Lesson = {
       id: 'point', title: 'Two things here, one over there',
       blocks: [
         { p: 'Nina taps the green cover. The notebook is {tut}, “here”. For the pen she points across to the chair. It’s {tam}, “there”.' },
-        { p: 'Once she’s asked where the notebook is, Olena can leave out “where”. The little word {a} brings in the next thing she’s looking for. Her short question {pen} means “What about the pen?”' },
+        { p: 'Once she’s asked where the notebook is, Olena can leave out “where”. The word {a} brings in the next thing she’s looking for. Her short question {pen} means “What about the pen?”' },
         { p: '{wherebook} {here}' },
         { p: '{wherepen} {there}' },
         { p: '{wherephoto} {found}' },
@@ -273,27 +272,27 @@ export const lesson: Lesson = {
         { heading: 'Neuter nouns and “my”' },
         { p: 'If you say **моє́ фо́то**, use {vono} for “it”.' },
         { p: "**моє́ фо́то** · **моє́ мі́сто** · **моє́ ім’я́**" },
-        { p: 'It’s the noun that matters here. Both Nina and Olena say **мій зо́шит** for their own notebook.' },
+        { p: 'The form goes with the noun, whoever is speaking. A woman says **мій зо́шит** for her notebook. A man says **моя́ ру́чка** for his pen.' },
         { scene: scene('ram-and-schoolbooks') },
         { p: 'The two notebooks by the window are different shades of blue. For either one, Olena could ask {ask}' },
         { exercise: exercises[3] },
       ],
     },
     {
-      id: 'guesses', title: 'One label left',
+      id: 'guesses', title: 'A loose label',
       blocks: [
-        { p: 'Mariia can barely read the last label. She thinks it says “notebook”. There are two ways she can ask.' },
+        { p: 'One label has come loose again. Mariia can barely read it and thinks it says “notebook”. There are two ways she can ask.' },
         { table: [...show(['with']), ['Це зо́шит?', recordings.with.en]] },
         { p: 'At the start, {chy} tells you straight away to expect a yes-or-no question. Without it, the speaker’s voice makes the question clear. In writing, both have a question mark.' },
         { p: 'Nina turns the label round. It belongs on the pen.' },
         { row: [sound('correction')] },
         { p: recordings.correction.en },
-        { p: '{ni} answers the question. It can stand alone. The word {ne} means “not” and comes just before the name Nina rules out. Then she gives the right name.' },
+        { p: '{ni} answers the question. It can stand alone. The word {ne} means “not” and comes just before the noun Nina rules out. Then she says what the object is.' },
         { heading: 'A pen or a pencil?' },
-        { p: 'Something else is poking out of a side pocket. This time Mariia wants a name, so she offers a choice.' },
+        { p: 'Something else is poking out of a side pocket. This time Mariia offers a choice.' },
         { table: show(['choice']) },
-        { p: 'The “or” between these two names is {chy}. Nina’s answer could be just {olivets}.' },
-        { p: 'Later, Mariia needs something flat to slip under the photo so it won’t bend. Either of two things will do. **Зо́шит або́ словни́к, будь ла́ска.** (“A notebook or a dictionary, please.”) Here {abo} means “or”.' },
+        { p: 'In a question like this, {chy} is the usual word for “or”. Nina’s answer could be just {olivets}.' },
+        { p: 'Later, Mariia needs something flat to slip under the photo so it won’t bend. **Зо́шит або́ словни́к, будь ла́ска.** (“A notebook or a dictionary, please.”) Here {abo} means “or”. Either one will do.' },
         { exercise: exercises[4] },
       ],
     },
@@ -318,8 +317,19 @@ export const lesson: Lesson = {
         { p: 'Below it is **Впра́ва 3** (“Exercise 3”). It’s a chance to practise how to write, {pysaty}. Nina has to replace the notebook with something else in the second sentence. With a pen instead of a notebook, even the next sentence changes.' },
         { table: [['**Це мій зо́шит.**', '**Він тут.**'], ['**Це моя́ ру́чка.**', '**Вона́ тут.**']] },
         { heading: 'Three labels in joined writing' },
-        { p: 'In italics the labels read *зошит*, *олівець* and *ручка*. Nina joins the letters as she did on her name card. She leaves off the stress marks.' },
-        { pictures: labels.map(key => ({ alt: uk(key) + " in joined writing", src: letterImage(bare(uk(key))) })) },
+        { p: 'On the left are the printed labels in italics. On the right Nina joins the letters as she did on her name card. She leaves off the stress marks. In the first word, the last two letters, **и** and **т**, have much the same shapes on both sides.' },
+        { scene: {
+          width: 520, height: 300,
+          alt: 'Each label in italics beside the same word in joined writing: ' + labels.map(key => bare(uk(key))).join(', ') + '.',
+          svg: `<rect width="520" height="300" fill="#fff"/>
+            ${labels.map((key, index) => {
+              const word = bare(uk(key));
+              return `<g transform="translate(0 ${100 * index})">
+                <text x="20" y="62" font-family="Georgia, Times New Roman, Liberation Serif, serif" font-style="italic" font-size="46" fill="#422d21">${word}</text>
+                <image x="224" width="280" height="100" href="${letterImage(word)}"/>
+              </g>`;
+            }).join('')}`,
+        } },
         { exercise: exercises[5] },
       ],
     },
@@ -327,12 +337,14 @@ export const lesson: Lesson = {
       id: 'words', title: 'Words from this lesson',
       blocks: [
         { heading: 'For the table and the bag' },
-        { list: cards('zoshyt', 'ruchka', 'olivets', 'slovnyk'), columns: 2 },
-        { table: [words.knyzhka, words.knyha].map(({ uk, en }) => [uk, en]) },
+        { p: 'The two words for “book” are here for reading only. Both go with the same blue book.' },
+        { table: show(['zoshyt', 'ruchka', 'olivets', 'slovnyk', 'knyzhka', 'knyha']) },
         { heading: 'For a question or a reply' },
         { list: cards('chy', 'abo', 'vono', 'vin', 'vona', 'ni', 'ne', 'a', 'please') },
         { heading: 'Inside the book' },
         { list: cards('pidruchnyk', 'vprava', 'tekst', 'rechennia', 'pysaty', 'ukrainskyi', 'ukrainska', 'mova') },
+        { heading: 'Job cards' },
+        { list: cards(...roles) },
         { heading: 'From earlier conversations' },
         { list: cards('khto', 'shcho', 'tse', 'ty', 'koleha', 'robota', 'de', 'tut', 'tam', 'mii', 'moia', 'moie', 'foto', 'misto', 'imia'), columns: 2 },
         { exercise: exercises[6] },
@@ -341,18 +353,22 @@ export const lesson: Lesson = {
     {
       id: 'again', title: 'Before the friends go home',
       blocks: [
-        { p: 'This time you’re beside the table. The other person can’t see past the bag. When it’s their turn to answer, **А ти?** means “And you?”' },
+        { p: 'You’re beside the table. Olena can’t see past the bag. Can you help her find her things?' },
         { exercise: exercises[7] },
         { row: [sound('pen'), sound('photo')] },
-        { heading: 'From the other chair' },
-        { p: 'For the pen on the chair, Nina says {there} The photo is on the table beside her, so she says {found}' },
-        { p: 'What changes when you’re beside the chair?' },
+        { heading: 'Beside the table' },
+        { p: 'The pen is on the chair, so Nina says {there} The photo is on the table beside her, so she says {found}' },
+        { heading: 'Beside the chair' },
+        { p: 'Now it’s your partner’s turn to answer, or you can play both parts. From beside the chair, how would you answer all three questions? Can you say the replies before you look at the right column?' },
         { table: [
           ['Де зо́шит?', 'Він там.'],
           ['Де ру́чка?', 'Вона́ тут.'],
           ['Де фо́то?', 'Воно́ там.'],
         ] },
         { p: 'The pen is now here beside you. The notebook and photo are over there. In each reply the last word changes, but the first stays the same.' },
+        { p: 'What if Olena asks about the blue book instead? How would you point it out from beside the chair?' },
+        { heading: 'And you?' },
+        { p: 'Before class Nina sent Olena a message. **Ти тут?** (“Are you here?”) Olena was still on the bus. **Ні. А ти?** (“No. And you?”) With **А ти?** Olena asks Nina the same question back.' },
       ],
     },
   ],
