@@ -366,6 +366,25 @@ def test_the_automatic_checks_may_follow_the_final_reading(tmp_path: Path, check
 
 
 @pytest.mark.parametrize(
+    ("edited_at", "fault"),
+    [
+        ("10:30:00", ""), ("11:30:00", ""), ("12:30:00", ""),  # after the sound run, the first reading, the Ukrainian check
+        ("13:30:00", "step 'teacher_repairs'"), ("14:30:00", "step 'teacher_reread'"), ("00:12:00", "step 'edit'"),
+    ],
+)
+def test_the_edit_may_stand_beside_the_first_readings(tmp_path: Path, edited_at: str, fault: str) -> None:
+    """Defect class: a true record is refused because the edit ended after a first reading; or the last reading counts
+    although the edit came later; or the edit came before there was a text."""
+    dist = _real_a1_lesson(tmp_path)
+    path = _settle_lesson(tmp_path, 1, 11)
+    record = json.loads(path.read_text())
+    record["step_timestamps"] |= {"edit": f"2026-12-25T{edited_at}Z", "auto_checks": "2026-12-25T14:45:00Z"}
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert bool(faults) == bool(fault) and (not fault or any(fault in f for f in faults)), faults
+
+
+@pytest.mark.parametrize(
     ("title", "fault"), [("claude-opus-5-6", ""), ("claude-opus-5-6-high", ""), ("claude-opus-5-5", "not by the recorded reviewer")]
 )
 def test_another_version_of_the_recorded_reviewer_gives_no_verdict(tmp_path: Path, title: str, fault: str) -> None:
@@ -588,8 +607,8 @@ def test_a1_workflow_cannot_omit_an_agreed_step_or_its_prerequisite() -> None:
     ]
     for previous, step in pairwise(steps):
         assert previous["id"] in step["needs"]
-        if step["id"] in ("sound", "teacher_read"):  # may precede the automatic checks, the reading also the sound run
-            previous = next(s for s in steps if s["id"] == "edit")
+        if step["id"] in ("sound", "teacher_read"):  # both may stand beside the edit and the automatic checks
+            previous = next(s for s in steps if s["id"] == "write")
         faults = tr.validate_step_order(
             {"steps": steps[steps.index(previous) : steps.index(step) + 1]},
             {previous["id"]: "2026-12-25T12:00:00Z", "sound": "2026-12-25T13:00:00Z", step["id"]: "2026-12-25T11:00:00Z"}
@@ -4536,6 +4555,39 @@ def test_unrepaired_quote_is_refused_when_only_the_page_text_is_at_hand(tmp_path
     expected = f"{page}: MUST #1 has no change to the quoted text"
     assert expected in faults
     assert expected in tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0]
+
+
+@pytest.mark.parametrize(
+    ("added", "fault"),
+    [
+        ("терх — a load on a horse", ""),
+        (None, "has no change to the quoted text"),  # without the words the old rule stays
+        ("Він віз терх", "already stood on the page that was read"),  # the quotation itself
+        ("Other line.", "already stood on the page that was read"),
+        ("терх — a tax", "are not on this page"),
+        ("—", "needs the exact words of the repair"),
+    ],
+)
+def test_a_gloss_repairs_a_quotation_that_must_stay(tmp_path: Path, added: str | None, fault: str) -> None:
+    """Defect class: a new gloss for a word in an old source is no repair, so an agent edits the quotation; or words that
+    stood there before, or stand nowhere, count as the repair."""
+    page = "bio/test-person"
+    _write_bio(tmp_path, text="«Він віз терх». Other line.")
+    before = tr.extract_page_content(page, root=tmp_path)
+    snapshot = tr._save_read_text(tmp_path, before, "«Він віз терх». Other line.")
+    point = {"place": "Text", "issue": "the old word is not explained"}
+    first = _answer(tmp_path, page, [{**point, "quote": "Він віз терх"}])
+    _write_bio(tmp_path, text="«Він віз терх». Other line. терх — a load on a horse")
+    item = {**point, "status": "repaired", "proof": "Added the gloss in entry.json:5."} | ({"added": added} if added else {})
+    path, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0, must=[item],
+        before_fingerprint=before.fingerprint, before_text=[snapshot], response=first + "\n" + _answer(tmp_path, page),
+        step_timestamps={"teacher_reread": "2026-12-25T10:00:00Z"}, recorded_at="2026-12-25T09:00:00Z", root=tmp_path,
+    )
+    again = tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0] if path.is_file() else faults
+    for found in (faults, again):
+        assert [f for f in found if "MUST #1" in f] == ([f for f in found if fault in f] if fault else [])
+        assert bool([f for f in found if "MUST #1" in f]) == bool(fault), found
 
 
 @pytest.mark.parametrize("name", ["Authored by", "Reviewer model"])

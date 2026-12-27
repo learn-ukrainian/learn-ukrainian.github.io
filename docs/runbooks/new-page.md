@@ -159,6 +159,8 @@ same reading packet before you can publish.
    The last answer must match the current page. The quote of a point that you decline on this version must be there.
    A repair can leave another occurrence of the phrase or move the correct option marker. The record keeps
    counts from the original so the check can compare it again.
+   When the quoted text must stay, such as a line of an old source that needs a gloss, give the exact words you added as
+   `added` in the object of the point. They must stand on the page now and may not have stood on the page that was read.
    The answer goes into the public record. Never include the private tutor text, prompts or a private transcript.
    In the same order, put one object per point in `must.json` with `place`, `issue`, `status` (`repaired` or `declined`) and `proof`.
    Add `--about-plan "<doubt>"` for each doubt on the plan and `--owner-question` when a question for the owner is open. Without
@@ -197,8 +199,10 @@ their real times and need not follow the Ukrainian check. Both still follow the 
 For A1 recordings, run `.venv/bin/python -m scripts.a1_course.check N --receipts` on the main server.
 The run may come before, between or after the readings of the text, once the final text and the final files exist. It counts
 while each recording on the page has the file and the text of the run. The final reading plays the recordings, so it follows the run.
-The automatic checks run again with each build. `auto_checks` is the time of their last run, after the edit and before `publish`;
-it may be later than the sound run and the final reading, because both name the text and the files they are for.
+The English edit may end beside the sound run, the first teacher reading and the Ukrainian check; the repairs and the last
+reading follow it. The automatic checks run again with each build. `auto_checks` is the time of their last run, after the edit
+and before `publish`; it may be later than the final reading. Give only times that happened. The last reading, the final verdict
+and the sound run must be for the finished text and files, and among the readings the final one comes last.
 The reviewer checks the run against the receipt and adds a line `Sound run: <run_id> <sound_sha256>` to the
 final verdict. Copy the values from the new receipt. A person who settles a doubt sets `"listened": true` and
 records their name in `"listener"` on each recording. Renew the receipt after listening. A wrong recording

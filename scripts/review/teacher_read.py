@@ -281,13 +281,14 @@ RECORD_ALLOWED_KEYS = RECORD_REQUIRED_KEYS | RECORD_OPTIONAL_KEYS
 # to the SHA-256 and the text of each recording on the finished page; a run of another file or text does not count. The final
 # reading plays the recordings and names the run, so it still follows.
 BESIDE_SOUND = frozenset({"teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread"})
+BESIDE_EDIT = frozenset({"sound", "teacher_read", "ukrainian_check"})
 OWNER_READ_REQUIRED_KEYS = frozenset({"page", "fingerprint", "approved_by", "recorded_at", "source"})
 OWNER_READ_OPTIONAL_KEYS = frozenset({"note", "sound_sha256"})
 OWNER_READ_ALLOWED_KEYS = OWNER_READ_REQUIRED_KEYS | OWNER_READ_OPTIONAL_KEYS
 LIVE_CHECK_REQUIRED_KEYS = frozenset({"page", "url", "checked_at", "fingerprint"})
 LIVE_CHECK_OPTIONAL_KEYS = frozenset({"checked_by", "note"})
 LIVE_CHECK_ALLOWED_KEYS = LIVE_CHECK_REQUIRED_KEYS | LIVE_CHECK_OPTIONAL_KEYS
-MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof", "before_count", "correct_before", "excerpt_counts"})
+MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof", "before_count", "correct_before", "excerpt_counts", "added", "added_before"})
 MIN_PROOF_LEN = 12
 VACUOUS_PROOFS = frozenset(
     {
@@ -2340,15 +2341,16 @@ def validate_step_order(
             if earlier in parsed and earlier not in needs:
                 needs = [*needs, earlier]
         if re.fullmatch(r"a1/lesson-\d+", page):
-            # The automatic checks run again with each build, also after the final reading. So they have no order against
-            # the sound run and the readings; what they wait for, the edited text, still comes first. ``check_all``
-            # binds the readings and the sound run to the finished text and files, and CI runs the checks on them.
-            earlier_still = by_id.get("auto_checks", {}).get("needs")
-            earlier_still = earlier_still if isinstance(earlier_still, list) else []
+            # The English edit may stand beside the sound run and the first readings, and the automatic checks run again
+            # with each build, also after the final reading. ``check_all`` binds the last reading, both verdicts and the
+            # sound run to the finished text and files, and CI runs the checks on them. The repairs, the last reading
+            # and the last automatic checks still follow the edit.
+            after = by_id.get("edit" if step_id in BESIDE_EDIT else "auto_checks", {}).get("needs")
+            after = after if isinstance(after, list) else []
             if step_id in BESIDE_SOUND and "sound" in needs and "sound" in parsed:
-                needs = [dep for dep in needs if dep != "sound"] + earlier_still
+                needs = [dep for dep in needs if dep != "sound"] + after
             elif step_id == "sound":
-                needs = [dep for dep in needs if dep != "auto_checks"] + earlier_still
+                needs = [dep for dep in needs if dep != "auto_checks"] + after
             elif step_id == "publish":
                 needs = [*needs, "auto_checks"]
         for dep in needs:
@@ -3273,6 +3275,18 @@ def _check_answers(
                     if not all(piece and any(piece in part for part in original) for piece in pieces):
                         raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
                     item["excerpt_counts"] = [[part.count(piece) for part in original] for piece in pieces]
+            if "added" in item:
+                # The quoted text must stay, such as a line of an old source; the repair is a new card or gloss for it.
+                added = _quote_text(item["added"]) if isinstance(item["added"], str) else ""
+                if originals is not None:
+                    item["added_before"] = [part.count(added) for part in original]
+                if not re.search(r"\w", added):
+                    faults.append(f"{page}: MUST #{i} needs the exact words of the repair in 'added'")
+                elif item.get("added_before") != [0, 0]:
+                    faults.append(f"{page}: MUST #{i} names added words that already stood on the page that was read")
+                elif current is not None and added not in current:
+                    faults.append(f"{page}: MUST #{i} names added words that are not on this page")
+                continue
             if "excerpt_counts" in item:
                 pieces = _excerpts(quote)
                 counts = item["excerpt_counts"]
