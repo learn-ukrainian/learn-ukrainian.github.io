@@ -768,8 +768,10 @@ def test_rollback_to_pre_release_does_not_allow_a_new_unproved_public_revision(
     assert versions.check(tmp_path, "HEAD", publication=True)[0]
 
 
-def _first_lesson(root: Path) -> Path:
+def _first_lesson(root: Path, *, public: bool = True) -> Path:
     page = "a1/lesson-98"
+    if public:
+        _write(root / versions._live(page), json.dumps({"page": page}))
     source = _write(root / "site/src/data/a1/lessons/lesson-98/lesson.ts", "First")
     _write(root / "site/public/audio/a1/lesson-98/hello.mp3", "Audio")
     for name in ("plans/workflow/a1.json", "plans/a1-course/lessons.tsv"):
@@ -851,6 +853,45 @@ def test_a_lesson_number_that_nobody_proved_is_refused(tmp_path: Path, fault: st
     if fault != "former 0.9":
         record["selected"]["version"] = fault.split()[1]
     _write(index, json.dumps(record))
+    assert versions.check(tmp_path, "HEAD")[0]
+
+
+def test_a_lesson_corrected_before_its_first_publication_stays_the_first_edition(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Otherwise its first public text is 1.1 and the list names a 1.0 that no reader saw."""
+    page = "a1/lesson-98"
+    source = _first_lesson(tmp_path, public=False)
+    index = tmp_path / versions.INDEX / page / "index.json"
+    before = index.read_bytes()
+    with pytest.raises(ValueError, match="never public"):
+        versions.prepare(tmp_path, page, "first", "Nothing changed.")
+    _write(source, "Second")
+    with pytest.raises(ValueError, match="live check"):
+        versions.prepare(tmp_path, page, "draft", "We corrected the lesson.")
+    assert index.read_bytes() == before
+    versions.prepare(tmp_path, page, "first", "We corrected the lesson.")
+    assert _numbers(tmp_path) == ("1.0", "0.9", [])
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+
+    index.write_bytes(before)
+    with monkeypatch.context() as patch:
+        patch.setattr(versions, "_was_public", lambda *_: True)
+        versions.prepare(tmp_path, page, "draft", "We corrected the lesson.")
+    assert _numbers(tmp_path)[2] == ["1.0"]
+    assert versions.check(tmp_path, "HEAD")[0]
+
+
+def test_a_public_lesson_cannot_be_replaced_as_if_nobody_had_seen_it(tmp_path: Path) -> None:
+    """Two different public texts would both be 1.0, and the first one would be lost."""
+    page = "a1/lesson-98"
+    source = _first_lesson(tmp_path)
+    _write(source, "Second")
+    with pytest.raises(ValueError, match="never public"):
+        versions.prepare(tmp_path, page, "first", "We corrected the lesson.")
+    record = versions._index(tmp_path, page)
+    record["selected"].update(change="We corrected the lesson.", sha256=versions.fingerprint(tmp_path, page))
+    _write(tmp_path / versions.INDEX / page / "index.json", json.dumps(record))
     assert versions.check(tmp_path, "HEAD")[0]
 
 

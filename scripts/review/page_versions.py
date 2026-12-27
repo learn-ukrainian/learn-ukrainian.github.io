@@ -396,6 +396,15 @@ def _first_lesson(page: str, row: dict[str, Any]) -> bool:
     return page.startswith("a1/") and row["state"] == "former" and row["version"] == "1.0" and "proof" not in row
 
 
+def _live(page: str) -> str:
+    """The recorded look at the public page. It is the only file here that shows that a lesson was public."""
+    return f"plans/teacher-reads/live-checks/{page}.json"
+
+
+def _was_public(root: Path, page: str, ref: str) -> bool:
+    return bool(_git(root, "ls-tree", "--end-of-options", ref, "--", _live(page)))
+
+
 def _restorable(meta: dict[str, Any]) -> None:
     if teacher.BAD_RECORDING_HASHES.keys() & set(meta["files"].values()):
         raise ValueError("withdrawn recording")
@@ -442,11 +451,19 @@ def prepare(root: Path, page: str, kind: str, change: str) -> None:
     writes: dict[Path, bytes] = {}
     pending = old["version"].startswith("draft of ")
     changed = digest != old["sha256"]
-    if changed and not pending:
+    shown = public_edition(page, index)["version"]
+    unseen = shown != old["version"] and not _was_public(root, page, "HEAD")
+    if kind == "first" and not (changed and unseen):
+        raise ValueError("first is only for a changed new lesson that was never public")
+    if changed and not pending and kind != "first":
+        if unseen:
+            raise ValueError("record the live check of this lesson first, or use first if it was never public")
         former, writes = _archive(root, page, old)
-        index["kept"].append({**former, "version": public_edition(page, index)["version"]})
+        index["kept"].append({**former, "version": shown})
     previous = [r["version"] for r in index["kept"] if r["state"] == "former"]
-    if kind in ("draft", "draft-rewrite"):
+    if kind == "first":
+        version = "0.9"
+    elif kind in ("draft", "draft-rewrite"):
         if not changed:
             raise ValueError("expected changed page content")
         target = next_version(previous, "rewrite" if kind == "draft-rewrite" else "correction")
@@ -462,7 +479,7 @@ def prepare(root: Path, page: str, kind: str, change: str) -> None:
         "change": change,
         "sha256": digest,
     }
-    if kind not in ("draft", "draft-rewrite"):
+    if kind not in ("first", "draft", "draft-rewrite"):
         index["selected"]["proof"] = _release(root, page)
     raw = _encode(index)
     read_index(raw, page)
@@ -476,8 +493,7 @@ def _canonical_sha(data: dict[str, Any]) -> str:
 
 def _binding(bundle: dict[str, Any], workflow: dict[str, Any] | None = None) -> str:
     """Bind the page and its pre-publication receipts. Shared files are checked at promotion."""
-    live = f"plans/teacher-reads/live-checks/{bundle['page']}.json"
-    files = {path: digest for path, digest in bundle.get("files", {}).items() if path != live}
+    files = {path: digest for path, digest in bundle.get("files", {}).items() if path != _live(bundle["page"])}
     if workflow and any(
         step["id"] == "owner_read" and step["required_for_publish"] is False for step in workflow["steps"]
     ):
@@ -669,7 +685,14 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
         ):
             raise ValueError("cannot promote a waiting or modified edition")
         kept.remove(restore)
-    if changed and not was_pending:
+    # A lesson that was corrected before its first publication has no former edition.
+    replaced = (
+        old is not None
+        and row["version"] == "0.9"
+        and public_edition(page, old)["version"] != before["version"]
+        and not _was_public(root, page, ref)
+    )
+    if changed and not was_pending and not replaced:
         if len(record["kept"]) <= len(kept):
             raise ValueError("previous edition missing")
         former = record["kept"][len(kept)]
@@ -685,7 +708,8 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
         raise ValueError("history changed without an exact exchange")
     for item in record["kept"]:
         meta, _ = _load(root, page, item["sha256"], item.get("bundle_sha256"))
-        if item["version"] != "0.9" and not _first_lesson(page, item) and not _bound(root, item, meta):
+        proved = _live(page) in meta["files"] if _first_lesson(page, item) else _bound(root, item, meta)
+        if item["version"] != "0.9" and not proved:
             raise ValueError("unbound proof on kept release")
     if restore:
         _check_restored_inputs(root, page, restore, ref)
@@ -848,7 +872,8 @@ Related: docs/runbooks/page-versions.md, scripts.review.teacher_read, #14750""",
         "--prepare",
         nargs=3,
         metavar=("PAGE", "KIND", "SENTENCE"),
-        help="Keep HEAD and record the edit (draft, draft-rewrite, correction or rewrite). Default: check only.",
+        help="Keep HEAD and record the edit (draft, draft-rewrite, correction or rewrite; first replaces a new "
+        "lesson that was never public). Default: check only.",
     )
     mode.add_argument(
         "--switch",

@@ -17,6 +17,14 @@ The first correction after that is 1.1 and a rewrite is 2.0. `--prepare` and
 `--switch` write the first edition into the list of former editions as 1.0.
 The same first edition is 1.0 again after a rollback.
 
+The live check on main shows that a lesson was public. Record it before you
+correct a public lesson. If you correct a new lesson before its first
+publication, use `first`. The corrected text then stays the first edition.
+
+```sh
+.venv/bin/python -m scripts.review.page_versions --prepare a1/lesson-08 first "We added the lesson with a clearer map."
+```
+
 Lives and history pages keep the number in their index. Many of them were
 public before every step was required, so they stay at 0.9 until somebody
 promotes them.
@@ -35,8 +43,7 @@ run the second command before committing the edits.
 ```
 
 Use `draft` for corrections and `draft-rewrite` for rewrites. Preparation
-keeps the previous public edition from HEAD and writes the new index. A lesson
-on main counts as public.
+keeps the previous public edition from HEAD and writes the new index.
 After 1.0 the new text goes to main as “draft of 1.1” or “draft of 2.0”.
 Keep serving the previous release until promotion. Never publish a draft.
 Include the archive, index, sources and receipts in the same pull request.
