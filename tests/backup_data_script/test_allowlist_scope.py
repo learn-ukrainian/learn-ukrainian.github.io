@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import shlex
 import shutil
 import sqlite3
 import subprocess
@@ -24,6 +25,7 @@ from tests.backup_data_script._support import (
     _repository_snapshots,
     _run,
     _use_local_restic,
+    _write_executable,
 )
 
 SQLITE_HEADER = b"SQLite format 3\x00"
@@ -182,11 +184,24 @@ def test_missing_required_path_aborts_and_missing_optional_path_does_not(
     assert missing_database.returncode != 0
     assert "ERROR: Required recovery path is missing: data/sources.db" in missing_database.stderr
 
-    _make_database(source / "sources.db", "sources")
+
+def test_lesson_allowlist_allows_backup_without_legacy_fleet_comms(
+    backup_environment: tuple[dict[str, str], Path, Path, Path],
+    tmp_path: Path,
+) -> None:
+    environment, source, _staging, _legacy = backup_environment
+    # Supply the lesson copy through the script's package-resource lookup.
+    lesson_allowlist = SCRIPT.parent / "config" / "backup-allowlist.json"
+    lookup = tmp_path / "allowlist-lookup"
+    _write_executable(
+        lookup,
+        f"#!/bin/bash\n[[ $1 == -c ]] || exit 64\nprintf '%s\\n' {shlex.quote(str(lesson_allowlist))}\n",
+    )
+    environment["LU_BACKUP_PYTHON"] = str(lookup)
+
     shutil.rmtree(source.parent / "batch_state" / "fleet-comms")
-    missing_comms = _run(environment, "backup")
-    assert missing_comms.returncode != 0
-    assert "ERROR: Required recovery path is missing: batch_state/fleet-comms" in missing_comms.stderr
+    result = _run(environment, "backup")
+    assert result.returncode == 0, result.stderr
 
 
 def test_task_locks_and_snapshot_directories_are_not_staged(

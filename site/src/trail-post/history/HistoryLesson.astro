@@ -54,9 +54,13 @@ const letters = lesson.letters &&
         {cover && <figure class:list={['front', { 'l-wide': !tall, 'l-borrowed': cover.borrowed }]}>
           <div class="plate">
             {tall && <Fragment set:html={portrait} />}
-            <img src={cover.file + '.webp'} srcset={coverSrcset}
-              sizes={coverSrcset && '(max-width: 760px) 360px, 486px'}
-              width={cover.width} height={cover.height} alt={cover.alt} />
+            <picture>
+              {cover.width > 360 && <source media={tall ? '(max-width: 760px) and (max-resolution: 2dppx)' : '(max-width: 760px) and (max-resolution: 1dppx)'}
+                srcset={'/covers' + lesson.href.slice(0, -1) + '.webp'} />}
+              <img src={cover.file + '.webp'} srcset={coverSrcset} fetchpriority="high"
+                sizes={coverSrcset && '(max-width: 760px) 360px, 486px'}
+                width={cover.width} height={cover.height} alt={cover.alt} />
+            </picture>
           </div>
           {cover.caption && <figcaption set:html={cover.caption} />}
         </figure>}
