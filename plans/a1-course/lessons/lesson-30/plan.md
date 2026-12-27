@@ -15,7 +15,7 @@ Olena and Nina are friends and say “ти”. Olena calls her neighbour “па
 | 1 | What was for dinner? | Ри́ба, ка́ша, суп |
 | 2 | A bag for the borshch | О́вочі є? |
 | 3 | One tomato, many tomatoes | Помідо́р, помідо́ри |
-| 4 | One potato, a whole sack | Карто́пля й цибу́ля |
+| 4 | One potato, a whole sack | Карто́пля і цибу́ля |
 | 5 | The list on the fridge | Я́блука, гру́ші, огірки́ |
 | 6 | Unpack the bag | Що там? |
 
@@ -24,7 +24,7 @@ Olena and Nina are friends and say “ти”. Olena calls her neighbour “па
 1. Recall eight foods from lesson 29 (1) (5 min)
 2. Look into Nina’s bag and guess the problem. Then read the conversation (2) (7 min)
 3. Set one thing beside several and find the three endings (3–4) (12 min)
-4. Find the words that stay in one form, however much there is (5) (6 min)
+4. Find the words that stay in one form, however much there is, and say what you like (5) (6 min)
 5. Write three lines of a shopping list in joined letters (5 min)
 6. Unpack the shopping for Olena (6) (8 min)
 7. Dictionary and spelling (7–8) (8 min)
@@ -33,7 +33,7 @@ Estimated total **51 minutes**. Explanations and directions in English. Only the
 
 ## Conversation
 
-Proposed `main-text` (43 Ukrainian words).
+Proposed `main-text` (45 Ukrainian words).
 
 > **Olena** — Приві́т, Ні́но! О́вочі є?
 >
@@ -41,11 +41,11 @@ Proposed `main-text` (43 Ukrainian words).
 >
 > **Olena** — Ті́льки одна́?
 >
-> **Nina** — Так, одна́. А ось цибу́ля й мо́рква.
+> **Nina** — Так, одна́. А ось цибу́ля.
 >
 > **Olena** — Теж одна́?
 >
-> **Nina** — Так…
+> **Nina** — Так… І мо́рква теж одна́.
 >
 > **Taras** — До́брий день! Ось карто́пля, мо́рква й цибу́ля. А це я́блука й гру́ші!
 >
@@ -62,15 +62,15 @@ Nobody blames Nina. She read the list as it was written, and the joke is on the 
 | One | Several | Ending |
 | --- | --- | --- |
 | помідо́р, бана́н, апельси́н, фрукт | помідо́ри, бана́ни, апельси́ни, фру́кти | -и is added |
-| гру́ша, ви́шня | гру́ші, ви́шні | -а and -я become -і after ш and н’ |
+| гру́ша, ви́шня | гру́ші, ви́шні | -ша becomes -ші, -я becomes -і |
 | о́воч | о́вочі | -і after ч |
-| я́блуко | я́блука | -о becomes -а |
+| я́блуко (an “it” word) | я́блука | -о becomes -а |
 
-Say it in three short steps.
+Say it in three short steps. They cover the everyday words of this lesson.
 
-1. Most words end in *-и*: **помідо́ри**, **бана́ни**. Words in *-а* do too: **ри́ба — ри́би**, **цуке́рка — цуке́рки**.
-2. After *ш*, *ч* and other hissing sounds, and in words with *-я*, it’s *-і*: **гру́ші**, **о́вочі**, **ви́шні**.
-3. Words in *-о* get *-а*: **я́блука**.
+1. Most words end in *-и*: **помідо́ри**, **бана́ни**. Most “she” words in *-а* do too: **ри́ба — ри́би**, **цуке́рка — цуке́рки**.
+2. After a hissing sound (*ж*, *ч*, *ш*, *щ*) it’s *-і*, and “she” words in *-я* change it to *-і*: **гру́ші**, **о́вочі**, **ви́шні**.
+3. “It” words in *-о* get *-а*: **я́блуко — я́блука**. *Какао*, *кіно* and *метро* never change. *Батько* is a “he” word and has **батьки́**, as in lesson 18.
 
 *Огірок* loses its *о*: **оди́н огіро́к**, but **огірки́**. Learn that pair by heart. The stress may move, as in **гриб — гриби́**, so listen to both words.
 
@@ -94,7 +94,7 @@ A new adjective ending waits until lesson 39. So keep to **Я́блука тут
 - **Три я́блука** and **три гру́ші** on Olena’s plate. **Да́йте, будь ла́ска, хліб.** to Nina and Taras as she lays the table.
 - A magnet on the fridge says **Чо́рне мо́ре**. Olena’s thought bubble over the one potato says **Це зо́всім ма́ло!**
 - The timer on the stove stands at *сорок* minutes.
-- *Гриби*, *торт* and *шоколад* wait on the shelf for later.
+- *Гриби*, *торт* and *шоколад* wait on the shelf for later. The label on the freezer says **Ось макаро́ни, рис і пі́ца.**
 
 ## Exercises
 
@@ -109,11 +109,11 @@ A new adjective ending waits until lesson 39. So keep to **Я́блука тут
 | 7 | TypeWords | Write я́блуко, гру́ша, бана́н, мо́рква and огіро́к by ear | 5 |
 | 8 | Anagram | Rebuild помідо́р, апельси́н and цибу́ля | 3 |
 
-Every option gets a reason. After the answer the learner hears the whole line.
+Every option gets a reason. After the answer the learner hears the whole line. Before each exercise, hide the tables, the text and the finished exercises above it. The learner can open them again after answering. That matters most before exercise 4, because the open tiles of exercise 3 show some of its answers.
 
 **Exercise 2.**
 
-1. What did Nina bring a whole bag of? **Помідо́ри й огірки́.** ✓ · Я́блука й гру́ші. · Карто́пля й мо́рква.
+1. What did Nina bring a whole bag of? **Помідо́ри й огірки́.** ✓ · Я́блука й гру́ші. · Карто́пля і мо́рква.
 2. How many potatoes are in Nina’s bag? **Ті́льки одна́.** ✓ · Три. · Ду́же бага́то.
 3. What’s in Taras’s box besides the vegetables? **Я́блука й гру́ші.** ✓ · Бана́ни й апельси́ни. · Помідо́ри й огірки́.
 4. What does Nina say about the box? **Тут бага́то!** ✓ · Тут ти́хо! · Ті́льки одна́!
@@ -124,7 +124,7 @@ Every option gets a reason. After the answer the learner hears the whole line.
 
 1. бана́н → Це ___. **Це бана́ни.**
 2. гру́ша → Ось ___. **Ось гру́ші.**
-3. я́блуко → Я люблю́ ___. **Я люблю́ я́блука.**
+3. я́блуко → Там ___. **Там я́блука.**
 4. огіро́к → Тут ___. **Тут огірки́.**
 5. апельси́н → Це ___. **Це апельси́ни.**
 
@@ -189,16 +189,16 @@ Without a recording of a single word: none. The words for several are heard in w
 
 ### Sentences to record
 
-57 whole takes, each by one voice in one go.
+60 whole takes, each by one voice in one go.
 
 | Voice | Who | Whole take |
 | --- | --- | --- |
 | Leda | Olena | Приві́т, Ні́но! О́вочі є? |
 | Zephyr | Nina | Так, є. Ось помідо́ри й огірки́! А це карто́пля. |
 | Leda | Olena | Ті́льки одна́? |
-| Zephyr | Nina | Так, одна́. А ось цибу́ля й мо́рква. |
+| Zephyr | Nina | Так, одна́. А ось цибу́ля. |
 | Leda | Olena | Теж одна́? |
-| Zephyr | Nina | Так… |
+| Zephyr | Nina | Так… І мо́рква теж одна́. |
 | Puck | Taras | До́брий день! Ось карто́пля, мо́рква й цибу́ля. А це я́блука й гру́ші! |
 | Leda | Olena | Ду́же дя́кую, па́не Тара́се! |
 | Zephyr | Nina | Тут бага́то! |
@@ -213,6 +213,9 @@ Without a recording of a single word: none. The words for several are heard in w
 | Leda | Olena | Ось буря́к і капу́ста. |
 | Leda | Olena | Да́йте, будь ла́ска, хліб. |
 | Leda | Olena | Це зо́всім ма́ло! |
+| Leda | Storyteller | Я́блуко — я́блука |
+| Leda | Storyteller | ба́тько — батьки́ |
+| Leda | Storyteller | Ось макаро́ни, рис і пі́ца. |
 | Leda | Storyteller | Чо́рне мо́ре |
 | Leda | Storyteller | Це помідо́р. А це помідо́ри. |
 | Leda | Storyteller | помідо́ри, бана́ни, апельси́ни, фру́кти |
@@ -227,6 +230,7 @@ Without a recording of a single word: none. The words for several are heard in w
 | Leda | Storyteller | Я́блука тут. |
 | Leda | Storyteller | Три я́блука |
 | Leda | Storyteller | три гру́ші |
+| Leda | Exercises | Там я́блука. |
 | Leda | Exercises | Помідо́ри й огірки́. |
 | Leda | Exercises | Ті́льки одна́. |
 | Leda | Exercises | Я́блука й гру́ші. |
@@ -241,7 +245,6 @@ Without a recording of a single word: none. The words for several are heard in w
 | Leda | Exercises | одне́ я́блуко — я́блука |
 | Leda | Exercises | Це бана́ни. |
 | Leda | Exercises | Ось гру́ші. |
-| Leda | Exercises | Я люблю́ я́блука. |
 | Leda | Exercises | Тут огірки́. |
 | Leda | Exercises | Це апельси́ни. |
 | Leda | Exercises | Це помідо́ри. |

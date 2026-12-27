@@ -92,7 +92,7 @@ Before it, in step 1, a short second scene. Olena’s neighbours have a table at
 
 **To understand** — пи́во, вино́, напі́й, кака́о, компо́т, дава́ти.
 
-Print пи́во, вино́ and кака́о on the board behind the counter under the heading *напої*, each with a picture. *Давати* and *дати* are both “to give” in the dictionary. The learner only says **Да́йте**.
+Print пи́во, вино́ and кака́о on the board behind the counter under the printed heading **Напо́ї**, each with a picture. *Давати* and *дати* are both “to give” in the dictionary. The learner only says **Да́йте**.
 
 **Returns** — будь ла́ска, зва́ти, до́брий, до поба́чення, борщ, добра́ніч, з, проба́чити, ї́хній, бу́ти (є), ті́льки, ма́ти (я ма́ю), ліни́вий, вони́, ми, ра́зом, газе́та, пан, па́ні, сусі́д, ось, сюди́, вдо́ма, шви́дко, звича́йно, ти́хо, добри́день, у́чень.
 
@@ -100,12 +100,12 @@ Print пи́во, вино́ and кака́о on the board behind the counter un
 - **Проба́чте!** when Nina’s elbow meets the door. Taras holds it open and says **Шви́дко!** because the cup is hot.
 - On the board, **Кака́о є? — Ні. Є ті́льки чай і ка́ва.**
 - At a corner table a pupil (*учень*) has a book and a glass of milk. Nina thinks he’s Olena’s neighbour (*сусід*). A cat asleep on the newspaper is *лінивий кіт*.
-- Nina shows her two drinks to Taras. **Я ма́ю ка́ву й компо́т!**
+- Nina shows her two drinks to Taras. **У ме́не ка́ва й компо́т!** He points at his own table: **Ма́ю борщ, ма́ю газе́ту!**
 - *Добраніч* is on the card that hangs on the door after closing time.
 
 ## Exercises
 
-Every option gets a reason in English. After the answer the learner hears the whole line.
+Every option gets a reason in English. After the answer the learner hears the whole line. Before each exercise, hide the tables, the text and the finished exercises above it. The learner can open them again after answering.
 
 | No. | Type | Aim | Items |
 | --- | --- | --- | ---: |
@@ -125,7 +125,7 @@ Every option gets a reason in English. After the answer the learner hears the wh
 3. What’s in the jug? **Це компо́т.** ✓ · Це чай. · Це сік.
 4. Why should she wait before she drinks the coffee? **Ка́ва ду́же гаря́ча!** ✓ · Ка́ва ду́же холо́дна! · Ка́ва ду́же смачна́!
 
-**Exercise 3.** Two options each, the ready form and the dictionary form. A cup with or without a drop of milk stands beside each line.
+**Exercise 3.** Two options each, the ready form and the dictionary form. A small picture stands beside each line: a cup with or without milk (1, 3), a glass of tea with or without sugar (2, 4), a glass of water (5).
 
 1. Ка́ву з ___, будь ла́ска. → молоко́м ✓ · молоко́. Whole line: **Ка́ву з молоко́м, будь ла́ска.**
 2. Чай без ___, будь ла́ска. → цу́кру ✓ · цу́кор. **Чай без цу́кру, будь ла́ска.**
@@ -148,9 +148,9 @@ Every option gets a reason in English. After the answer the learner hears the wh
 >
 > **You** — До́брий день! Чай, будь ла́ска.
 >
-> **Barista** — Чай з молоко́м чи без молока́?
+> **Barista** — Гаря́чий чи холо́дний?
 >
-> **You** — Без молока́, будь ла́ска.
+> **You** — Гаря́чий, будь ла́ска.
 >
 > **Barista** — А цу́кор?
 >
@@ -160,7 +160,7 @@ Every option gets a reason in English. After the answer the learner hears the wh
 >
 > **You** — Дя́кую! До поба́чення!
 
-Then put the text away and draw a card: coffee, milk, no sugar · water · tea, no milk, no sugar. Working alone, the learner plays the barista’s lines and answers aloud. The three model orders stand behind a button: **Ка́ву з молоко́м, без цу́кру, будь ла́ска.** · **Во́ду, будь ла́ска.** · **Чай без молока́, без цу́кру, будь ла́ска.**
+Then put the text away and draw a card: coffee, milk, no sugar · water · tea, no sugar. Working alone, the learner plays the barista’s lines and answers aloud. The three model orders stand behind a button: **Ка́ву з молоко́м, без цу́кру, будь ла́ска.** · **Во́ду, будь ла́ска.** · **Чай без цу́кру, будь ла́ска.**
 
 ## By hand
 
@@ -195,7 +195,7 @@ Without a recording of a single word: none. The forms *каву*, *воду*, *�
 
 ### Sentences to record
 
-49 whole takes, each by one voice in one go.
+50 whole takes, each by one voice in one go.
 
 | Voice | Who | Whole take |
 | --- | --- | --- |
@@ -213,17 +213,18 @@ Without a recording of a single word: none. The forms *каву*, *воду*, *�
 | Zephyr | Nina | Добри́день! Ви тут ра́зом? |
 | Puck | Taras | Звича́йно! Вдо́ма ти́хо, а тут борщ! |
 | Puck | You | До́брий день! Чай, будь ла́ска. |
-| Leda | Barista | Чай з молоко́м чи без молока́? |
-| Puck | You | Без молока́, будь ла́ска. |
+| Leda | Barista | Гаря́чий чи холо́дний? |
+| Puck | You | Гаря́чий, будь ла́ска. |
 | Puck | You | Так, будь ла́ска. З цу́кром. |
 | Leda | Barista | Ось, будь ла́ска. Чай ду́же гаря́чий! |
 | Puck | You | Дя́кую! До поба́чення! |
 | Zephyr | Nina | Це пан Тара́с і па́ні Окса́на. Вони́ тут ра́зом. |
-| Zephyr | Nina | Я ма́ю ка́ву й компо́т! |
+| Zephyr | Nina | У ме́не ка́ва й компо́т! |
 | Zephyr | Nina | Проба́чте! |
 | Zephyr | Nina | Кака́о є? |
 | Zephyr | Nina | Ні́на. |
 | Puck | A man at the counter | Да́йте, будь ла́ска, чай без цу́кру. |
+| Puck | Taras | Ма́ю борщ, ма́ю газе́ту! |
 | Puck | Taras | Шви́дко! |
 | Leda | Barista | Ні. Є ті́льки чай і ка́ва. |
 | Leda | Barista | Як вас зва́ти? |
@@ -247,7 +248,7 @@ Without a recording of a single word: none. The forms *каву*, *воду*, *�
 | Leda | Exercises | Борщ ду́же смачни́й! |
 | Puck | You, model orders | Ка́ву з молоко́м, без цу́кру, будь ла́ска. |
 | Puck | You, model orders | Во́ду, будь ла́ска. |
-| Puck | You, model orders | Чай без молока́, без цу́кру, будь ла́ска. |
+| Puck | You, model orders | Чай без цу́кру, будь ла́ска. |
 
 ## Language checks
 

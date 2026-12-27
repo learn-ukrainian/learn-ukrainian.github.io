@@ -25,7 +25,7 @@ Hanna is Olena’s grandmother. She and Bohdan say “ти” to each other. *В
 1. Recall the family words from six portraits (1) (5 min)
 2. Listen to the call without the text and point at each plate. Then read it (2) (8 min)
 3. Collect the forms of *їсти* and *пити* from the call and complete two short sets (3–4) (11 min)
-4. Compare the word on the shopping bag with the word in the line. Name the accusative (5–6) (12 min)
+4. Meet the other foods in labelled pictures. Compare the word on the shopping bag with the word in the line and name the accusative (5–6) (12 min)
 5. Read about supper at Uncle Petro’s (3 min)
 6. Write two lines about your plate in joined letters (4 min)
 7. Answer Hanna’s call (7) (8 min)
@@ -74,19 +74,19 @@ Her “ми” is herself and Ostap. After the call Marko and Olena look at the 
 | ви | їсте́ | п’єте́ |
 | вони́ | їдя́ть | п’ють |
 
-*Їсти* has endings of its own, so learn the six forms with the whole lines **Я їм ри́бу. Ти їси́ ка́шу. Вона́ їсть сала́т. Ми їмо́ суп. Ви їсте́ пі́цу. Вони́ їдя́ть рис.** In *п’ю* the apostrophe keeps [п] hard, and *ю* starts with [й]. *Ї* always has it too.
+*Їсти* has endings of its own, so learn the six forms with the whole lines **Я їм ри́бу. Ти їси́ ка́шу. Вона́ їсть сала́т. Ми їмо́ борщ. Ви їсте́ ри́бу. Вони́ їдя́ть ка́шу.** In *п’ю* the apostrophe keeps [п] hard, and *ю* starts with [й]. *Ї* always has it too.
 
 **The new point: the thing you eat.** Hanna could see the word on a bag in the kitchen, *риба*. In the line it becomes **Я їм ри́бу.** Put the pairs next to each other.
 
 | In the dictionary | In the line | What happens |
 | --- | --- | --- |
-| ри́ба, ка́ша, вода́ | Я їм ри́бу. Я їм ка́шу. Я п’ю во́ду. | -а becomes -у |
-| карто́пля | Я їм карто́плю. | -я becomes -ю |
-| сала́т, суп, чай | Я їм сала́т. Я їм суп. Я п’ю чай. | nothing |
-| молоко́, моро́зиво | Я п’ю молоко́. Я їм моро́зиво. | nothing |
-| макаро́ни, варе́ники | Я їм макаро́ни. Я їм варе́ники. | nothing |
+| “she” words, one thing: ри́ба, ка́ша, вода́ | Я їм ри́бу. Я їм ка́шу. Я п’ю во́ду. | -а becomes -у |
+| “she” words, one thing: карто́пля | Я їм карто́плю. | -я becomes -ю |
+| “he” words for things: сала́т, суп, чай | Я їм сала́т. Я їм суп. Я п’ю чай. | nothing |
+| “it” words: молоко́, моро́зиво | Я п’ю молоко́. Я їм моро́зиво. | nothing |
+| words for several things: макаро́ни, варе́ники | Я їм макаро́ни. Я їм варе́ники. | nothing |
 
-This form is called the **accusative**. Say the name once. It’s also the reason for **Ка́ву, будь ла́ска.** and **Я люблю́ ка́ву.** from the last two lessons. Compare *Мені подобається кава*, where the coffee does the work and keeps *-а*.
+The change belongs to a “she” word in the singular. An *-а* at the end isn’t enough by itself, as *яблука* in lesson 30 will show. This form is called the **accusative**. Say the name once. It’s also the reason for **Ка́ву, будь ла́ска.** and **Я люблю́ ка́ву.** from the last two lessons. Compare *Мені подобається кава*, where the coffee does the work and keeps *-а*.
 
 The table is for things. How people and animals change comes later, so ask nothing about them here. Point out no adjective in this form either.
 
@@ -94,9 +94,9 @@ The table is for things. How people and animals change comes later, so ask nothi
 
 **One or many.** **Варе́ник** is one dumpling and **варе́ники** is a plateful. *Макарони* is always a plural word. Take *вареники* and *макарони* as ready words. Plurals are the topic of the next lesson.
 
-**Supper at Uncle Petro’s.** Hanna has a photo of last night’s table. The family is the one from lesson 19. A short reading beside the picture.
+**Supper at Uncle Petro’s.** Hanna has a photo of last night’s table. He and Olha are the uncle and aunt from lesson 19. Anna is their daughter, twelve and cheerful (unit 3 source pack). Hanna’s own name isn’t printed here, so the two names don’t meet. A short reading beside the picture.
 
-> **Діду́сь їсть борщ. Дя́дько Петро́ й ті́тка О́льга їдя́ть варе́ники. Ї́хня до́нька Софі́я не їсть ри́бу. Вона́ їсть карто́плю й сала́т. Вони́ п’ють чай. Без цу́кру? Ні, з цу́кром!**
+> **Діду́сь їсть борщ. Дя́дько Петро́ й ті́тка О́льга їдя́ть варе́ники. Ї́хня до́нька А́нна не їсть ри́бу. Вона́ їсть карто́плю і сала́т. Вони́ п’ють чай. Без цу́кру? Ні, з цу́кром!**
 
 ## Words
 
@@ -104,7 +104,7 @@ The table is for things. How people and animals change comes later, so ask nothi
 
 **To understand** — са́ло, макаро́ни, пі́ца, гриб, гре́чка.
 
-*Курка* is both the hen and the meat. *Гречка* is buckwheat, one of the most common side dishes at home: **Марко́ їсть ка́шу. Це гре́чка.** Print *сало* under a picture of thin white slices on dark bread. One line is enough: **Діду́сь лю́бить са́ло.**
+*Курка* is both the hen and the meat. **Це пі́ца, а це гриб.** is the label on a slice with one big mushroom. *Гречка* is buckwheat, one of the most common side dishes at home: **Марко́ їсть ка́шу. Це гре́чка.** Print *сало* under a picture of thin white slices on dark bread. One line is enough: **Діду́сь лю́бить са́ло.**
 
 **Returns** — а, батьки́, сестра́, ба́тько, діду́сь, дити́на (ді́ти), її́, до́нька, дя́дько, ті́тка, ста́рший, вони́, ка́ва, цу́кор, люби́ти, подо́батися, але́, шокола́д, моро́зиво, торт, соло́дкий, улю́блений, цуке́рка, чудо́вий, соло́ний.
 
@@ -127,7 +127,7 @@ The table is for things. How people and animals change comes later, so ask nothi
 | 7 | DialogueBox | Tell Hanna what you’re eating and drinking | 8 |
 | 8 | Anagram | Rebuild карто́пля, варе́ник and ку́рка | 3 |
 
-Every option gets a reason. After the answer the learner hears the whole line.
+Every option gets a reason. After the answer the learner hears the whole line. Before each exercise, hide the tables, the text and the finished exercises above it. The learner can open them again after answering.
 
 **Exercise 2.**
 
@@ -138,12 +138,14 @@ Every option gets a reason. After the answer the learner hears the whole line.
 
 **Exercise 3.** The person stands in the line. Offer three forms.
 
-1. Я ___ ри́бу. → **Я їм ри́бу.** (їсть, їси́)
-2. Ти ___ ка́шу? → **Ти їси́ ка́шу?** (їм, їсте́)
-3. Оле́на ___ сала́т. → **Оле́на їсть сала́т.** (їм, їдя́ть)
-4. Ми ___ суп. → **Ми їмо́ суп.** (їм, їсте́)
-5. Ви ___ пі́цу? → **Ви їсте́ пі́цу?** (їси́, їмо́)
-6. Вони́ ___ варе́ники. → **Вони́ їдя́ть варе́ники.** (їсть, їмо́)
+1. Я ___ сала́т. → **Я їм сала́т.** (їсть, їси́)
+2. Ти ___ ри́бу? → **Ти їси́ ри́бу?** (їм, їсте́)
+3. Оле́на ___ борщ. → **Оле́на їсть борщ.** (їм, їдя́ть)
+4. Ми ___ ри́бу. → **Ми їмо́ ри́бу.** (їм, їсте́)
+5. Ви ___ ка́шу? → **Ви їсте́ ка́шу?** (їси́, їмо́)
+6. Вони́ ___ сала́т. → **Вони́ їдя́ть сала́т.** (їсть, їмо́)
+
+The foods are the ones from the call, in the forms the learner has just heard.
 
 **Exercise 4.** Same form as exercise 3.
 
@@ -215,7 +217,7 @@ Without a recording of a single word: none. Anna’s forms of *їсти* on [ph-
 
 ### Sentences to record
 
-71 whole takes, each by one voice in one go.
+72 whole takes, each by one voice in one go.
 
 | Voice | Who | Whole take |
 | --- | --- | --- |
@@ -238,7 +240,8 @@ Without a recording of a single word: none. Anna’s forms of *їсти* on [ph-
 | Puck | You | Я п’ю ка́ву з молоко́м. |
 | Leda | Hanna | До́бре! А кіт? |
 | Puck | You | Кіт їсть ри́бу! |
-| Leda | Storyteller | Я їм ри́бу. Ти їси́ ка́шу. Вона́ їсть сала́т. Ми їмо́ суп. Ви їсте́ пі́цу. Вони́ їдя́ть рис. |
+| Leda | Storyteller | Це пі́ца, а це гриб. |
+| Leda | Storyteller | Я їм ри́бу. Ти їси́ ка́шу. Вона́ їсть сала́т. Ми їмо́ борщ. Ви їсте́ ри́бу. Вони́ їдя́ть ка́шу. |
 | Leda | Storyteller | Я п’ю чай. Ти п’єш ка́ву. Він п’є молоко́. Ми п’ємо́ компо́т. Ви п’єте́ кака́о. Вони́ п’ють сік. |
 | Leda | Storyteller | Я їм ри́бу. Я їм ка́шу. Я п’ю во́ду. |
 | Leda | Storyteller | Я їм карто́плю. |
@@ -246,7 +249,7 @@ Without a recording of a single word: none. Anna’s forms of *їсти* on [ph-
 | Leda | Storyteller | Я п’ю молоко́. Я їм моро́зиво. |
 | Leda | Storyteller | Я їм макаро́ни. Я їм варе́ники. |
 | Leda | Storyteller | Ка́ша смачна́. |
-| Leda | Storyteller | Діду́сь їсть борщ. Дя́дько Петро́ й ті́тка О́льга їдя́ть варе́ники. Ї́хня до́нька Софі́я не їсть ри́бу. Вона́ їсть карто́плю й сала́т. Вони́ п’ють чай. Без цу́кру? Ні, з цу́кром! |
+| Leda | Storyteller | Діду́сь їсть борщ. Дя́дько Петро́ й ті́тка О́льга їдя́ть варе́ники. Ї́хня до́нька А́нна не їсть ри́бу. Вона́ їсть карто́плю і сала́т. Вони́ п’ють чай. Без цу́кру? Ні, з цу́кром! |
 | Leda | Storyteller | Марко́ їсть ка́шу. Це гре́чка. |
 | Leda | Storyteller | Діду́сь лю́бить са́ло. |
 | Leda | Storyteller | Ста́рша сестра́ |
@@ -263,11 +266,11 @@ Without a recording of a single word: none. Anna’s forms of *їсти* on [ph-
 | Leda | Exercises | Кіт їсть ри́бу. |
 | Leda | Exercises | Ка́ша ду́же смачна́! |
 | Leda | Exercises | Я їм ри́бу. |
-| Leda | Exercises | Ти їси́ ка́шу? |
-| Leda | Exercises | Оле́на їсть сала́т. |
-| Leda | Exercises | Ми їмо́ суп. |
-| Leda | Exercises | Ви їсте́ пі́цу? |
-| Leda | Exercises | Вони́ їдя́ть варе́ники. |
+| Leda | Exercises | Ти їси́ ри́бу? |
+| Leda | Exercises | Оле́на їсть борщ. |
+| Leda | Exercises | Ми їмо́ ри́бу. |
+| Leda | Exercises | Ви їсте́ ка́шу? |
+| Leda | Exercises | Вони́ їдя́ть сала́т. |
 | Leda | Exercises | Я п’ю чай. |
 | Leda | Exercises | Ти п’єш ка́ву? |
 | Leda | Exercises | Марко́ п’є молоко́. |
