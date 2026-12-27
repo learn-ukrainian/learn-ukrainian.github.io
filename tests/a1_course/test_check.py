@@ -375,14 +375,21 @@ def test_the_command_checks_sound_and_links(tmp_path: Path, capsys: pytest.Captu
 
 
 def test_the_command_prints_each_word_without_a_recording(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    """Defect class: a word stays without its sound, and the command asks for it all the same or says nothing."""
+    """Defect class: a word stays without its sound, and the command asks for it all the same, also in an exercise or on a
+    letter card, or says nothing."""
 
     def voices(_: dict) -> None:
-        rows = "file\ttext\tspeaker\toriginal\n\tви́хід\tno recording\tthe и sounds like і\n"
+        rows = "file\ttext\tspeaker\toriginal\n\tви́хід\tno recording\tthe и sounds like і\n\tка́ва\tno recording\tnoisy\n"
         (tmp_path / "lesson-01/voices.tsv").write_text(rows, encoding="utf-8")
 
-    page = lesson(PARTS, letters=ALL_LETTERS, text="<p>Ви́хід, вхід</p>")
+    silent = {"CountSyllables": {**copy.deepcopy(PARTS["CountSyllables"]), "items": [{"word": "ви́хід", "correct": 2}]}}
+    card = island("LetterGrid", {"letters": [{**CARD, "sound": None}]})
+    page = lesson(PARTS | silent, letters=card, text="<p>Ви́хід, вхід</p>")
+    (tmp_path / "before").mkdir()
+    _, before = run(tmp_path / "before", capsys, page, whole=True)
+    assert "has no sound" in before and "“ви́хід”: no recording plays" in before
     _, out = run(tmp_path, capsys, page, change=voices, whole=True)
+    assert "has no sound" not in out and "“ви́хід”: no recording plays" not in out
     assert "lesson 1: note, “ви́хід” has no recording: the и sounds like і" in out
     assert "“вхід” has no recording" in out and "“вихід” has no recording" not in out
 

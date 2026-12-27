@@ -2340,8 +2340,9 @@ def validate_step_order(
             if earlier in parsed and earlier not in needs:
                 needs = [*needs, earlier]
         if step_id in BESIDE_SOUND and "sound" in needs and "sound" in parsed and re.fullmatch(r"a1/lesson-\d+", page):
-            # What the sound run itself waits for, the automatic checks of the final text, still comes first.
-            earlier_still = by_id.get("sound", {}).get("needs")
+            # The automatic checks run again with each build, so they too have no order against the readings; what they
+            # wait for, the edited text, still comes first. The receipt binds their last run to the finished page.
+            earlier_still = by_id.get("auto_checks", {}).get("needs")
             needs = [dep for dep in needs if dep != "sound"] + (earlier_still if isinstance(earlier_still, list) else [])
         for dep in needs:
             if not isinstance(dep, str):

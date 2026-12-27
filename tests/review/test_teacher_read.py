@@ -325,11 +325,15 @@ def test_repairs_follow_the_first_teacher_reading(tmp_path: Path, repaired_at: s
     ],
 )
 def test_the_sound_run_stands_beside_the_readings_of_the_text(tmp_path: Path, sound_at: str, fault: str) -> None:
-    """Defect class: a sound run after a reading of the same text and files is refused; or the final reading, which plays
+    """Defect class: a sound run, or the automatic checks of the last build, after a reading of the same text and files is
+    refused; or the final reading, which plays
     the recordings, counts although the run came later; or the readings outlive a replaced recording."""
     dist = _real_a1_lesson(tmp_path)
     _write_a1_receipt(tmp_path, recorded_at=f"2026-12-25T{sound_at}Z")
     path = _settle_lesson(tmp_path, 1, 11)
+    record = json.loads(path.read_text())  # the last build, with its automatic checks, came just before the sound run
+    record["step_timestamps"]["auto_checks"] = f"2026-12-25T{int(sound_at[:2]) - 1:02d}:59:30Z"
+    path.write_text(json.dumps(record))
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     assert [f for f in faults if not (fault and fault in f and "'sound'" in f)] == [] and bool(faults) == bool(fault), faults
     receipt = json.loads((tmp_path / "plans/a1-course/lessons/lesson-01/receipt.json").read_text())
@@ -562,10 +566,10 @@ def test_a1_workflow_cannot_omit_an_agreed_step_or_its_prerequisite() -> None:
     ]
     for previous, step in pairwise(steps):
         assert previous["id"] in step["needs"]
-        if previous["id"] == "sound":  # the first reading may precede the sound run, but not what that run waits for
-            previous = steps[steps.index(previous) - 1]
+        if previous["id"] == "sound":  # the first reading may precede the sound run and the automatic checks, not the edit
+            previous = steps[steps.index(previous) - 2]
         faults = tr.validate_step_order(
-            {"steps": [previous, *(s for s in steps if s["id"] == "sound"), step]} if step["id"] == "teacher_read" else {"steps": [previous, step]},
+            {"steps": steps[steps.index(previous) : steps.index(step) + 1]},
             {previous["id"]: "2026-12-25T12:00:00Z", "sound": "2026-12-25T13:00:00Z", step["id"]: "2026-12-25T11:00:00Z"}
             if step["id"] == "teacher_read" else {previous["id"]: "2026-12-25T12:00:00Z", step["id"]: "2026-12-25T11:00:00Z"},
             page="a1/lesson-01",
