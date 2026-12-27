@@ -53,5 +53,7 @@
   "step_timestamps": {
     "teacher_read": "2026-12-27T01:34:07Z",
     "teacher_reread": "2026-12-27T02:47:18Z"
-  }
+  },
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6"
 }
