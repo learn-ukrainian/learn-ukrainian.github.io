@@ -102,13 +102,12 @@ export const recordings = {
   student: job('студе́нт', 'student'),
   inzhener: job('інжене́р', 'engineer'),
   prohramist: job('програмі́ст', 'programmer'),
-  vodii: shtooka('воді́й', 'driver'),
+  vodii: job('воді́й', 'driver'),
   'vchytel-pair': job('вчи́тель · вчи́телька', 'teacher'),
   'likar-pair': job('лі́кар · лі́карка', 'doctor'),
   'student-pair': job('студе́нт · студе́нтка', 'student'),
   'inzhener-pair': job('інжене́р · інжене́рка', 'engineer'),
   'prohramist-pair': job('програмі́ст · програмі́стка', 'programmer'),
-  uchytel: shtooka('учи́тель', 'teacher'),
   uchytelka: shtooka('учи́телька', 'teacher'),
   robota: job('робо́та', 'work'),
   koleha: shtooka('коле́га', 'colleague'),
@@ -118,27 +117,25 @@ export const recordings = {
   zoshyt: school('зо́шит', 'notebook'),
   ruchka: school('ру́чка', 'pen'),
   olivets: school('оліве́ць', 'pencil'),
-  knyzhka: shtooka('кни́жка', 'book'),
-  knyha: school('кни́га', 'book'),
   slovnyk: school('словни́к', 'dictionary'),
   foto: { uk: 'фо́то', en: 'photo', voice: 'andriana', source: commons + 'LL-Q8798_(ukr)-Po_ukraińsku_(Andriana)-фото-.wav' },
   vin: ohoiko('він', 'he'),
   vono: ohoiko('воно́', 'it'),
   abo: shtooka('або́', 'or'),
   vybachyty: shtooka('ви́бачити', 'to excuse'),
-  rozumity: shtooka('розумі́ти', 'to understand'),
+  rozumity: ohoiko('розумі́ти', 'to understand'),
   mozhna: shtooka('мо́жна', 'may I'),
   zapytaty: shtooka('запита́ти', 'to ask a question'),
   skazaty: shtooka('сказа́ти', 'to say'),
   chytaty: shtooka('чита́ти', 'to read'),
   slukhaty: shtooka('слу́хати', 'to listen'),
   treba: shtooka('тре́ба', 'it’s necessary'),
-  znaty: shtooka('зна́ти', 'to know'),
-  kazaty: shtooka('каза́ти', 'to say'),
+  znaty: ohoiko('зна́ти', 'to know'),
+  kazaty: ohoiko('каза́ти', 'to say'),
   'ya-ne-znaiu': ohoiko('Я не зна́ю.', 'I don’t know.'),
-  unsure: line('Я не розумі́ю.', 'I don’t understand.'),
+  unsure: ohoiko('Я не розумі́ю.', 'I don’t understand.', 'ph-language'),
   ask: line('Мо́жна запита́ти?', 'May I ask a question?'),
-  ready: line('Кажі́ть, я слу́хаю.', 'I’m listening. Please go on.'),
+  ready: line('Кажі́ть, я слу́хаю.', 'I’m listening. You can go ahead.'),
   say: line('Як це сказа́ти украї́нською?', 'How do you say this in Ukrainian?'),
   commands: line('Чита́йте! Слу́хайте!', 'Read! Listen!'),
   read: line('Тре́ба чита́ти.', 'We need to read.'),
@@ -178,11 +175,11 @@ const match = (rows: [Key, string, string][]) => ({
   pairs: rows.map(([key, right, why]) => ({ left: uk(key), right, why })),
   sounds: urls(rows.map(([key]) => key)),
 });
-function sort(groups: Record<string, Choice[]>) {
+function sort(groups: Record<string, [Key | 'кни́жка', string][]>) {
   return {
     groups: Object.fromEntries(Object.entries(groups).map(([name, items]) =>
-      [name, items.map(([key, why]) => ({ text: uk(key), why }))])),
-    sounds: urls(Object.values(groups).flat().map(([key]) => key)),
+      [name, items.map(([key, why]) => ({ text: key === 'кни́жка' ? key : uk(key), why }))])),
+    sounds: urls(Object.values(groups).flat().map(([key]) => key).filter(key => key !== 'кни́жка')),
   };
 }
 const places = match([
@@ -213,7 +210,7 @@ const slips = [
 ];
 const objects = sort({
   він: [['zoshyt', 'The phrase is мій зо́шит.'], ['slovnyk', 'It’s мій словни́к, like мій зо́шит.'], ['olivets', 'The soft sign stays in мій оліве́ць.']],
-  вона́: [['ruchka', 'It’s моя́ ру́чка.'], ['knyzhka', 'The red book is моя́ кни́жка.']],
+  вона́: [['ruchka', 'It’s моя́ ру́чка.'], ['кни́жка', 'The red book is моя́ кни́жка.']],
   воно́: [['foto', 'The reply about the photo begins with воно́.'], ['misto', 'The city is моє́ мі́сто.'], ['prizvyshche', 'The visitor said моє́ прі́звище.']],
 });
 const requests = [
@@ -253,7 +250,7 @@ const reads = (voice: string) => keys.filter(k => recordings[k].voice === voice)
 export const lesson: Lesson = {
   number: 17,
   title: 'Review: meeting people',
-  subtitle: 'Two badges, one first name',
+  subtitle: 'At the evening class',
   description: 'Welcome a visitor to an evening class, check a name and a phone number and introduce two people in Ukrainian.',
   sounds: Object.fromEntries(keys.map(k => [k, sound(k)])),
   cover: {
@@ -261,12 +258,12 @@ export const lesson: Lesson = {
     lead: 'Two badges say {nina} — Nina. One is yours.',
     text: [
       'It’s the last evening of the unit. This time you’re behind the desk, in Nina’s place. The woman in round glasses is here for her first class. Olena is waving from the doorway.',
-      'By the time you take the visitor in, you’ll have a name for her badge, four digits for the contact list and enough to introduce her to Olena.',
+      'Can you fill in her badge, check four digits and introduce her to Olena?',
     ],
   },
   parts: [
     { id: 'entrance', title: 'Back at the entrance', blocks: [
-      { p: 'The desk opens twice a day. On the early shift you greet the first visitor with {dobroho-ranku} On your shift the lamps are on by the time the doors open.' },
+      { p: 'The morning shift starts with {dobroho-ranku} By the time your shift starts, the lamps are on.' },
       { scene: scene('morning-clock') },
       { p: 'Which greeting fits the clock in your picture? In the morning it shows seven. At night it shows ten.' },
       { list: cards('ranok', 'dobroho-ranku', 'vechir', 'dobryi-vechir'), columns: 2 },
@@ -307,7 +304,7 @@ export const lesson: Lesson = {
       ] },
       { p: '**в Ки́єві** means “in Kyiv”. The answer to {city-name} is just {kyiv}. The host’s flag goes in Canada even though she lives in Kyiv.' },
       { exercise: { kind: 'match', name: 'A flag moves', instruction: 'Match each country on the map to the words you’d put after Я to say where you’re from.', ...places } },
-      { p: 'How would your answer change if you moved the flag? Germany gives you {z-nimechchyny} America gives you {z-ameryky} Back in Canada, you can also say **Я із Кана́ди.**. Here **з**, {iz} and {zi} all mean “from”.' },
+      { p: 'How would your answer change if you moved the flag? Germany gives you {z-nimechchyny} America gives you {z-ameryky} Back in Canada, you can also say **Я із Кана́ди.** Here **з**, {iz} and {zi} all mean “from”.' },
       { p: 'Andrii’s card says **зі Льво́ва** (from Lviv). {tse-lviv}' },
     ] },
     { id: 'notes', title: 'Two notes on the board', blocks: [
@@ -327,7 +324,7 @@ export const lesson: Lesson = {
         ['Visitor', '**Я студе́нтка. А ви?**', 'I’m a student. And you?'],
         ['Host', '**Я вчи́телька. Це мій коле́га.**', 'I’m a teacher. This is my colleague.'],
       ] },
-      { p: 'The host is pointing to Andrii. She teaches by day and comes here to learn in the evening. Which title did she put on her badge?' },
+      { p: 'The host points to Andrii. She teaches by day and comes here to learn in the evening. Which title did she put on her badge?' },
       { exercise: { kind: 'sort', name: 'Loose labels', instruction: 'Put each label in the right column of the class list. The language column is for the names of languages.', ...fields } },
       { p: 'The badges now read **Ні́на Ковале́нко · вчи́телька** and **Ні́на Ме́льник · студе́нтка**.' },
     ] },
@@ -349,7 +346,7 @@ export const lesson: Lesson = {
       { heading: 'A line for your notebook' },
       { p: 'In italics the four words run like this.' },
       { p: '*сім, нуль, два, один*' },
-      { p: 'Can you write those four words in joined handwriting with the model covered? A partner can read the digits back. On your own, you can check each word against the line above and the four digits on the screen.' },
+      { p: 'Can you write all four words in joined handwriting from memory? A partner can read them back or you can check against the model.' },
     ] },
     { id: 'help', title: 'The things on the desk', blocks: [
       { scene: scene('ram-and-schoolbooks') },
@@ -362,12 +359,12 @@ export const lesson: Lesson = {
         ['Host', '**Де фо́то?**', 'Where’s the photo?'],
         ['Visitor', '**Воно́ тут.**', 'It’s here.'],
       ] },
-      { p: 'The visitor lifts the notebook. There’s the photo. Which two things did she ask for?' },
-      { p: 'What if she’d found a pen instead? **Де ру́чка?** — **Вона́ тут.** The word you use for “it” depends on the thing you’ve found.' },
+      { p: 'The visitor lifts the notebook and hands back the photo. Which two things did she ask to choose between?' },
+      { p: 'What if she’d found a pen instead? **Де ру́чка?** — **Вона́ тут.** With the notebook it’s **Де зо́шит?** — **Він тут.** What changes each time?' },
       { exercise: { kind: 'sort', name: 'It’s here', instruction: 'Sort each word by the one you’d use to refer to it again. The words for “my” can help.', ...objects } },
       { p: '**Зо́шит або́ словни́к** means either would do. The visitor takes the notebook and opens her book.' },
       { heading: 'When you lose your place' },
-      { p: 'She’s caught every word of the first question but still needs help.' },
+      { p: 'She understands the instructions but can’t make sense of the first question.' },
       { table: [
         ['Visitor', '**Ви́бачте, я не розумі́ю.** {ask}', 'Excuse me, I don’t understand. May I ask a question?'],
         ['Host', '{ready}', recordings.ready.en],
@@ -391,15 +388,16 @@ export const lesson: Lesson = {
       { heading: 'At the phone' },
       { list: cards('mobilnyi', 'nomer', 'skilky', ...digits), columns: 2 },
       { heading: 'On the desk' },
-      { list: cards('chy', 'abo', 'zoshyt', 'ruchka', 'olivets', 'knyzhka', 'knyha', 'slovnyk', 'foto', 'vin', 'vona', 'vono', 'de', 'tut', 'mii'), columns: 2 },
+      { list: cards('chy', 'abo', 'zoshyt', 'ruchka', 'olivets', 'slovnyk', 'foto', 'vin', 'vona', 'vono', 'de', 'tut', 'mii'), columns: 2 },
+      { p: 'Both **кни́жка** and **кни́га** mean “book”.' },
       { heading: 'When you need help' },
       { list: cards('vybachyty', 'rozumity', 'mozhna', 'zapytaty', 'skazaty', 'chytaty', 'slukhaty', 'treba', 'znaty', 'kazaty'), columns: 2 },
       { list: cards('repeat', 'unsure', 'ya-ne-znaiu', 'read', 'hear') },
       { heading: 'The old work cards' },
       { p: 'Six cards have lost their English captions. Can you put them back before you check the titles below?' },
       { exercise: { kind: 'match', name: 'Who does what?', instruction: 'Tap a title to hear it. Match it to the work or study described on the card.', ...jobs } },
-      { p: 'In each pair the second title is the one a woman can use for herself. The two forms beginning with **у** are other ways to say “teacher”.' },
-      { list: cards('vchytel-pair', 'uchytel', 'uchytelka', 'likar-pair', 'student-pair', 'inzhener-pair', 'prohramist-pair', 'vodii', 'robota', 'koleha') },
+      { p: 'In each pair the second title is the one a woman can use for herself. The forms **учи́тель** and **учи́телька** are other ways to say “teacher”.' },
+      { list: cards('vchytel-pair', 'uchytelka', 'likar-pair', 'student-pair', 'inzhener-pair', 'prohramist-pair', 'vodii', 'robota', 'koleha') },
     ] },
     { id: 'door', title: 'Olena waves you in', blocks: [
       { scene: scene('meeting-at-the-fence') },
@@ -409,7 +407,7 @@ export const lesson: Lesson = {
         ['Olena', '**Норма́льно, дя́кую!**', 'Fine, thank you!'],
         ['Host', '**Це Ні́на. Вона́ студе́нтка.**', 'This is Nina. She’s a student.'],
       ] },
-      { p: 'Olena and the visitor have something in common. When the visitor says she’s a student, Olena can answer **Я теж!** — “Me too!”' },
+      { p: 'Olena and the visitor have something in common. The visitor says **Я студе́нтка.** Olena can answer **Я теж!** — “Me too!”' },
       { pictures: [couple] },
       { p: 'In the photo, Olena wears red and Andrii wears green. Who’s asking and who’s answering in these four moments?' },
       { table: [
@@ -458,6 +456,10 @@ export const lesson: Lesson = {
         ['Host', '**Ні́на Ковале́нко · вчи́телька**', '7021'],
         ['Visitor', '**Ні́на Ме́льник · студе́нтка**', '5804'],
       ] },
+      { p: 'One last check. Which Nina said each of these? Can you say their surnames with the badges covered?' },
+      { p: '**Я з По́льщі. Моя́ рі́дна мо́ва — украї́нська. Я студе́нтка. Мій но́мер — п’ять, ві́сім, нуль, чоти́ри.**' },
+      { p: '**Я з Кана́ди. Я живу́ в Ки́єві. Моя́ рі́дна мо́ва — англі́йська. Я вчи́телька. Мій но́мер — сім, нуль, два, оди́н.**' },
+      { p: 'The visitor spoke first. **Моє́ прі́звище — Ме́льник.** The host came second. {moie-prizvyshche}' },
       { p: 'Did you ask again for the surname? **Повторі́ть, будь ла́ска.** And who did you introduce to Olena? **Це Ні́на. Вона́ студе́нтка.** At the desk the visitor can say {do-pobachennia} Later, Olena can say {buvai} to her friend.' },
       { p: 'Olena turns the old photo over. There’s another picture on the back. Next time you’ll find out who’s in her family.' },
     ] },

@@ -112,8 +112,8 @@ export const cover: DrawnScene = {
     at(169, 231, badge(['Ніна']), .39, -10), at(253, 213, badge(['Ніна'], green), .39, 9),
     dot(178, 260, 12, skin, 2), dot(342, 261, 12, skin, 2),
     at(74, 287, badge([]), .28, 8),
-    at(467, 255, person('other'), 1.68),
-    path('M448 326Q512 369 548 392', 'none', 10, green),
+    at(414, 255, person('other'), 1.68),
+    path('M395 326Q459 369 495 392', 'none', 10, green),
   ].join(''),
 };
 
