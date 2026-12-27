@@ -61,6 +61,7 @@ def faults(
     more: str = "",
     source: str = FILE,
     table: list[dict] | None = None,
+    silent: dict[str, str] | None = None,
     **kava: object,
 ) -> str:
     """The faults of a lesson with two good recordings, after ``kava`` changed what is known about one of them."""
@@ -74,7 +75,10 @@ def faults(
     facts = sound.listen(page, tmp_path, {}, about)
     if kava:
         facts["/audio/a1/lesson-01/kava.mp3"].update(kava)
-    found = [*sound.sound_faults(page, tmp_path, facts, about, table or []), *sound.said_faults(page, facts, about)]
+    found = [
+        *sound.sound_faults(page, tmp_path, facts, about, table or [], silent),
+        *sound.said_faults(page, facts, about),
+    ]
     return "\n".join(map(str, found))
 
 
@@ -287,6 +291,112 @@ def test_a_word_of_one_letter_must_be_heard(tmp_path: Path, folder: Path, monkey
     assert faults(tmp_path, monkeypatch, named, table=table) == ""
 
 
+VOICES = "file\ttext\tspeaker\toriginal\n"
+EXIT = [("ви́хід", "the и sounds like і")]
+BUTTON = '<button data-say="/audio/a1/lesson-01/sut.mp3"{}>{}</button>'
+
+
+@pytest.mark.parametrize(
+    ("rows", "words"),
+    [
+        ("exit\tви́хід\tno recording\tthe и sounds like і\nkava\tка́ва\tAnna Ohoiko\thttps://example.org/kava.mp3\n", EXIT),
+        ("\tви́хід\tno recording\t\n", [("ви́хід", "")]),  # a row without a reason is not lost: it is a fault
+        ("no recording\tви́хід\t\tthe и sounds like і\n", []),  # in another column it excuses nothing
+        ('\tви́хід\tno recording\t"и" sounds like і\n', [("ви́хід", '"и" sounds like і')]),  # the file is no CSV
+        ("\tви́хід\tno recording\t\n\tви́хід\tno recording\tnoisy\n", [("ви́хід", ""), ("ви́хід", "noisy")]),  # each row counts
+    ],
+)
+def test_the_words_without_a_recording_are_read_from_the_voices_table(
+    rows: str, words: list[tuple[str, str]], tmp_path: Path
+) -> None:
+    """Defect class: a row in the wrong form excuses a word, or a right row is not found."""
+    assert sound.without_recording(tmp_path / "voices.tsv") == []
+    (tmp_path / "voices.tsv").write_text(VOICES + rows, encoding="utf-8")
+    assert sound.without_recording(tmp_path / "voices.tsv") == words
+
+
+def test_a_word_in_the_voices_table_may_stand_without_a_recording(
+    tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a word that nobody has recorded well stops the lesson, or its row excuses other words too."""
+    assert "“вихід” has no recording" in faults(tmp_path, monkeypatch, "Ви́хід")
+    assert faults(tmp_path, monkeypatch, "Ви́хід", silent=EXIT) == ""
+    others = faults(tmp_path, monkeypatch, "Ви́хід, вхід, ви́ходу", silent=EXIT)
+    assert "“вхід” has no recording" in others and "“виходу” has no recording" in others and "“вихід”" not in others
+    table = [{"lesson": 1, "word": "я", "also": ""}]
+    assert faults(tmp_path, monkeypatch, "Я", table=table, silent=[("я", "too short")]) == ""
+
+
+@pytest.mark.parametrize(
+    ("text", "silent", "missing"),
+    [
+        ("Я живу́ в Ки́єві", [], ["в"]),
+        ("Я живу́ в Ки́єві", ["у"], ["в"]),  # the row of lesson 5 that the review tried
+        ("Я живу́ в Ки́єві", ["в"], []),
+        ("Живу́ в Ки́єві, у шко́лі", ["в"], ["у"]),
+        ("Живу́ в Ки́єві, у шко́лі", ["в", "у"], []),
+        ("Ки́їв", ["у"], ["в"]),  # the word is not on the page at all
+        ("Я живу́ в Ки́єві, <button data-say='/audio/a1/lesson-01/sut.mp3'>у шко́лі</button>", [], ["в"]),
+        ("Я живу́ в Ки́єві, <button data-say='/audio/a1/lesson-01/sut.mp3'>у шко́лі</button>", ["в"], []),
+        *((f"Я {text} <button data-say='/audio/a1/lesson-01/sut.mp3'>у шко́лі</button>", [], ["в"])
+          for text in ("в «Шко́лі»", "в “Шко́лі”", "в (нові́й) шко́лі", "<b>в</b> <i>Ки́єві</i>")),
+        *((f"Я в {mark}<button data-say='/audio/a1/lesson-01/sut.mp3'>шко́лі</button>, у шко́лі "
+           "<button data-say='/audio/a1/lesson-01/sut.mp3'>у шко́лі</button>", [], ["в"]) for mark in "«(["),
+        ("В — вели́ка. <button data-say='/audio/a1/lesson-01/sut.mp3'>у шко́лі</button>", [], []),  # the label of a letter
+        ("The letters в, г. <button data-say='/audio/a1/lesson-01/sut.mp3'>у шко́лі</button>", [], []),  # “в” is a letter here
+    ],
+)
+def test_a_row_for_one_form_does_not_excuse_the_other(
+    text: str, silent: list[str], missing: list[str], tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a row for «у», or a recording of it, excuses the «в» that the learner reads and never hears."""
+    tone(folder / "sut.mp3")
+    table = [{"lesson": 1, "word": "в", "also": "у"}]
+    found = faults(tmp_path, monkeypatch, text, table=table, silent=[(word, "too short") for word in silent])
+    assert [line for line in found.splitlines() if "word table" in line] == [
+        f"lesson 1: word table: “{form}” is new in this lesson, and no recording says it" for form in missing
+    ]
+
+
+@pytest.mark.parametrize("button", [("", "ви́хід"), ("", "Тут ви́хід!"), (' aria-label="Play ви́хід"', "")])
+def test_no_button_plays_a_word_without_a_recording(
+    button: tuple[str, str], tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: the table says that a word has no recording, and the learner hears one that nobody approved."""
+    tone(folder / "sut.mp3")
+    assert faults(tmp_path, monkeypatch, BUTTON.format(*button)) == ""
+    assert "sut.mp3: plays “ви́хід”, but voices.tsv says" in faults(
+        tmp_path, monkeypatch, BUTTON.format(*button), silent=EXIT
+    )
+
+
+def test_a_hidden_word_without_a_recording_is_not_played(tmp_path: Path) -> None:
+    """Defect class: an exercise hides the word that its button plays, and the check looks only at the label."""
+    (tmp_path / "index.html").write_text(PAGE.format(more=BUTTON.format("", "Play")), encoding="utf-8")
+    page = read_page(tmp_path / "index.html", 1)
+    about = {"sut": {"source": ANNA, "voice": "anna", "uk": "ви́хід"}}
+    assert [place for place, _ in sound._silent_faults(page, EXIT, about)] == ["/audio/a1/lesson-01/sut.mp3"]
+
+
+@pytest.mark.parametrize(
+    ("silent", "reason"),
+    [
+        ([(f"сло́во{letter}", "no good take") for letter in "абвгде"], "6 words have no recording; a lesson may have 5"),
+        ([("ви́хід", "")], "“ви́хід” has no recording, and the column “original” gives no reason"),
+        ([("ви́хід тут", "no good take")], "“ви́хід тут” is not one word"),
+        ([("", "no good take")], "“” is not one word"),
+        ([("ви́хід", "no good take"), ("ВИ́ХІД", "no good take")], "“вихід” stands in 2 rows; each form has one"),
+        ([("ви́хід", ""), ("ви́хід", "no good take")], "“ви́хід” has no recording, and the column “original” gives no reason"),
+    ],
+)
+def test_words_without_a_recording_have_a_limit_and_a_reason(
+    silent: list[tuple[str, str]], reason: str, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: the exception grows until the lesson is silent, or nobody can see why a word has no sound."""
+    assert reason in faults(tmp_path, monkeypatch, silent=silent)
+    assert faults(tmp_path, monkeypatch, silent=[(f"сло́во{letter}", "no good take") for letter in "абвгд"]) == ""
+
+
 @pytest.mark.site_toolchain
 @pytest.mark.parametrize(
     ("lesson", "known"),
@@ -412,6 +522,19 @@ def test_only_the_known_mistake_in_a_known_recording_needs_no_person(
     assert len(doubtful) == len(heard) and all(part in reason for part, (_, reason) in zip(heard, doubtful, strict=True))
     fact = {"text": "Дя́кую! До поба́чення!", "word": "Дя́кую! До поба́чення!"} | says("дякую до побачення", **change)
     assert len(sound.stress_notes({"/thanks.mp3": fact})) == len(stress) - len(heard)  # said once, never lost
+
+
+@pytest.mark.parametrize(("file", "distance", "doubts"), [(None, 0.4, 0), ("0" * 64, 0.4, 1)])
+def test_a_known_vowel_beside_y_needs_no_person(file: str | None, distance: float, doubts: int, tmp_path: Path) -> None:
+    """Defect class: a lesson waits for a person to hear a proven «и» beside «й», or another file passes in its place."""
+    known, words = next(iter(sound.vowels.NEAR_Y.items()))
+    i_of_anna = sound.vowels.VOICES["anna"]
+    change = {"sha256": file or known, "said": words, "vowels": [[2, i_of_anna[0] + distance, i_of_anna[1]]]}
+    page = '<button data-say="/which.mp3">Яки́й? Яка́? Яке́? Які́?</button>'
+    wrong, doubtful = verdicts(tmp_path, page, {"which": "anna"}, which=change)
+    assert not wrong and len(doubtful) == doubts
+    fact = says(words, **change) | {"word": "Яки́й? Яка́? Яке́? Які́?"}
+    assert len(sound.stress_notes({"/which.mp3": fact})) == 1 - doubts  # said once, never lost
 
 
 def test_each_recording_the_stress_model_mishears_has_its_proof() -> None:
