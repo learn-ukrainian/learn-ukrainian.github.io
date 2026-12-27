@@ -118,7 +118,7 @@ def _quiz(props: Props, meanings: dict[str, str], quiet: Quiet) -> Iterator[str]
         yield from _silent(name, sounds[0] if sounds else None, _answered(item), quiet)
         played = _bare(sounds[0]["text"]) if sounds else ""
         spoken = [option["text"] for option in options if _bare(option["text"]) == played]
-        if spoken and spoken != right:
+        if spoken and right[0] not in spoken:  # two options may differ in a capital letter alone
             yield f"{name}: the key says “{right[0]}”, but the recording says “{spoken[0]}”"
         if asked := re.search(r"\bmeans “([^”]+)”", item["question"]):
             means = [o["text"] for o in options if meanings.get(_bare(o["text"]), "").lower() == asked[1].lower()]

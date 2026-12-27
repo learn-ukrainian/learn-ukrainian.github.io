@@ -151,7 +151,8 @@ def run(
         (tmp_path / "lesson-01/receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
     course = SimpleNamespace(table={"lessons.tsv": [row], "words.tsv": table}.__getitem__, LETTERS=["маотук"])
     places = ["--dist", str(tmp_path / "dist"), "--data", str(tmp_path / "data"), "--receipt-dir", str(tmp_path)]
-    elsewhere = {} if whole else {"sound_faults": lambda *_: [], "link_faults": lambda *_: []}  # they have own tests
+    names = [] if whole else ["sound_faults", "lesson_faults", "link_faults"]  # they have own tests
+    elsewhere = {name: lambda *_: [] for name in names}
     with patch.multiple(check, tables=lambda: course, **elsewhere):
         code = check.main(places)
     return code, capsys.readouterr().out
@@ -541,6 +542,16 @@ def _item_faults(tmp_path: Path, name: str, props: dict, *silent: str) -> list[s
     path.write_text(lesson({name: {**copy.deepcopy(PARTS[name]), **props}}, letters=cards), encoding="utf-8")
     quiet = sound.printed_only([(word, "no good take") for word in silent])
     return [fault.reason for fault in exercise_faults(read_page(path, 1), 1, {}, quiet)]
+
+
+@pytest.mark.parametrize(("plays", "wrong"), [("Це украї́нська мо́ва.", False), ("Це англі́йська мо́ва.", True)])
+def test_a_recording_may_fit_two_options_that_differ_in_a_capital_letter(plays: str, wrong: bool, tmp_path: Path) -> None:
+    """Defect class: nobody can hear a capital letter, but the check calls the right key wrong; or it then misses a
+    recording of a wrong option."""
+    options = [option("Це Украї́нська мо́ва."), option("Це украї́нська мо́ва.", True), option("Це англі́йська мо́ва.")]
+    question = {"question": "Which is right?", "options": options, "optionWhy": ["a", "b", "c"], "sounds": [said(plays)]}
+    found = _item_faults(tmp_path, "Quiz", {"questions": [question]})
+    assert any("but the recording says" in reason for reason in found) == wrong, found
 
 
 @pytest.mark.parametrize(("name", "props", "place", "asks"), SILENT)

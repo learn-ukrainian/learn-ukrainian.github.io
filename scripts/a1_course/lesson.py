@@ -1,0 +1,216 @@
+"""What a learner hears in a whole A1 lesson: every Ukrainian sentence, the whole right answer, and one voice for each
+person of a conversation. The recordings themselves are checked in ``sound``.
+
+A public lesson that is older than these rules stands in ``KNOWN_GAPS`` until somebody repairs it.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterator
+from itertools import combinations
+from pathlib import Path
+from typing import Any
+
+from scripts.a1_course.page import ACUTE, CYRILLIC, Component, Fault, Page
+from scripts.a1_course.sound import GEMINI, conversations, labels
+from scripts.a1_course.vowels import letters
+
+TICKET = "#14882"
+# Gaps of the lessons that were public before these rules, by rule. More gaps than here fail the lesson, and a repaired
+# lesson leaves the list. The list only gets shorter: a new lesson has no gaps.
+KNOWN_GAPS: dict[int, dict[str, int]] = {
+    1: {"voice": 2},
+    2: {"silent": 6, "part": 3, "voice": 1},
+    3: {"silent": 21, "part": 12, "joined": 5, "voice": 3},
+    4: {"silent": 12, "part": 3, "joined": 4, "voice": 7},
+    5: {"silent": 4, "part": 3, "voice": 1},
+    6: {"silent": 6, "part": 4, "voice": 6},
+    7: {"silent": 15, "part": 10},
+}
+
+LETTER = f"А-Яа-яЄєІіЇїҐґ{ACUTE}"
+# Ukrainian words with the marks between them, up to and with the mark that ends the sentence.
+RUN = re.compile(rf"[{LETTER}][{LETTER}'’ʼ,:;–—«»\- ]*(?:\.\.\.|[.!?…]+)?")
+GAP = re.compile(r"_{3,}|\[blank\]")
+# “How does Mariia finish Я живу́ в …?” leaves a gap too.
+OPEN = re.compile(rf"(?<=[{LETTER}] )(?:…|\.\.\.)(?:\?|(?=[.!”]|$))")
+# No sentence for the learner: tiles and choices of an exercise, whose right answer is looked at by itself.
+NOT_READ = {"options", "words", "scrambled", "distractors", "video", "src", "url"}
+# Who the people of the course are, and who speaks in our recordings. A person or a voice without an entry is not judged.
+MEN = {"Andrii", "Dad", "Ivan", "Pavlo", "Dmytro", "Marko", "Denys", "Boy", "Man"}
+WOMEN = {"Olena", "Mariia", "Nina", "Mum", "Vira", "Oksana", "Anna", "Girl", "Woman"}
+MEN_VOICES = {"computer-Puck", "computer-dad"}
+WOMEN_VOICES = {"computer-Leda", "computer-Zephyr", "computer-olena", "computer-nina", "anna", "halia", "svitlana",
+                "andriana", "female-mezzo-senior-warm"}  # fmt: skip
+GOOGLE_VOICES = ("computer-Leda", "computer-Puck", "computer-Zephyr")
+
+
+def _same(text: str) -> tuple[str, bool]:
+    """What is heard: the words in their order, and whether the voice asks."""
+    return letters(text), "?" in text
+
+
+def _long(text: str) -> bool:
+    """A sentence or a phrase. “А, О.” are letters, and ``sound`` asks for a recording of each single word."""
+    found = letters(text).split()
+    return len(found) > 1 and any(len(word) > 1 for word in found)
+
+
+def sentences(text: str) -> list[str]:
+    """The whole Ukrainian sentences in a text, most of which is English."""
+    text, found = text.replace("**", ""), []
+    for match in RUN.finditer(text):
+        run = match[0].strip()
+        whole = run[0].isupper() and re.search(r"[.!?]$", run) and not re.search(r"…|\.\.\.", run)
+        # After a gap stands only the rest of a sentence: the right answer has all of it.
+        if whole and _long(run) and not re.search(r"(?:_{3,}|\[blank\])\s*$", text[: match.start()]):
+            found.append(run)
+    return found
+
+
+def _read(value: Any) -> Iterator[str]:
+    """The sentences in the data of an exercise that the learner reads as true: no wrong option, also where the feedback
+    quotes it."""
+    if isinstance(value, str):
+        yield from sentences(value)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _read(item)
+    elif isinstance(value, dict):
+        options = [option for option in value.get("options") or [] if isinstance(option, dict)]
+        wrong = {_same(str(option.get("text"))) for option in options if not option.get("correct")}
+        for name, item in value.items():
+            if name not in NOT_READ and not (name == "statement" and value.get("isTrue") is False):
+                yield from (sentence for sentence in _read(item) if _same(sentence) not in wrong)
+
+
+class _Sounds:
+    """What each recording of a lesson says: by the lesson's data, else by its label on the page."""
+
+    def __init__(self, page: Page, about: dict[str, dict[str, str]]) -> None:
+        self.about = about
+        self.used = [*labels(page)]
+        texts = [text for address, label in self.used for text in self.says(address, label)[:1]]
+        self.heard = {_same(part) for text in texts for part in (text, *sentences(text))}
+
+    def says(self, address: str, label: str) -> list[str]:
+        """The text of the recording behind the address, then the label. Both must be right."""
+        own = self.about.get(Path(address).stem, {}).get("uk", "")
+        return [own, label] if own else [label]
+
+
+def _filled(text: str, answer: str) -> str:
+    """The Ukrainian sentence or phrase around a gap, with the answer in it."""
+    before, after = GAP.split(text, maxsplit=1)
+    left = re.search(rf"[{LETTER}'’,—– ]*$", before)
+    right = re.match(rf"[{LETTER}'’,—– ]*[.!?…]*", after)
+    return f"{left[0] if left else ''}{answer}{right[0] if right else ''}".strip()
+
+
+def _answers(part: Component) -> Iterator[tuple[str, str, dict[str, str]]]:
+    """Each right answer: its place, all that the learner should hear, and the sound that plays first after it."""
+    props = part.props
+    if part.name == "Quiz":
+        for n, item in enumerate(props["questions"], 1):
+            right = next((option["text"] for option in item["options"] if option["correct"]), "").replace("**", "")
+            question = OPEN.sub("___.", item["question"].replace("**", ""))
+            if CYRILLIC.search(right) and not re.search("[A-Za-z]", right):  # else the answer is in English
+                yield f"question {n}", _filled(question, right) if GAP.search(question) else right, _first(item)
+    elif part.name == "FillIn":
+        for item in props["items"]:
+            yield f"“{item['sentence']}”", GAP.sub(item["answer"], item["sentence"], count=1), _first(item)
+    elif part.name == "TrueFalseQuestion" and props["isTrue"]:
+        yield f"“{props['statement']}”", props["statement"], _first(props)
+    elif part.name == "UnjumbleQuestion":
+        yield f"“{props['answer']}”", props["answer"], _first(props)
+    elif part.name == "DialogueBox":
+        for line in props["exchanges"]:
+            yield f"“{line['text']}”", line["text"], {"url": line.get("audioUrl") or "", "text": line["text"]}
+
+
+def _first(item: dict[str, Any]) -> dict[str, str]:
+    return (item.get("sounds") or [item.get("sound")])[0] or {}
+
+
+def _partly(whole: str, said: list[str]) -> str:
+    """The first text that says less than the whole."""
+    want, asks = _same(whole)
+    return next((text for text in said if f" {want} " not in f" {letters(text)} " or (asks and "?" not in text)), "")
+
+
+def _answered(part: Component) -> list[tuple[str, str, dict[str, str]]]:
+    """The same, but none for data of another shape than expected, which ``exercises`` reports."""
+    try:
+        return [*_answers(part)]
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+        return []
+
+
+def _silent(page: Page, sounds: _Sounds) -> Iterator[tuple[str, str]]:
+    read = [(x.place, one) for x in page.lines if x.kind in ("text", "heading") for one in sentences(x.text)]
+    for part in page.components:
+        answers = [one for _, answer, _ in _answered(part) for one in sentences(answer)]
+        read += [(part.place, one) for one in [*_read(part.props), *answers]]
+    first = {_same(sentence): (place, sentence) for place, sentence in reversed(read)}
+    for place, sentence in reversed([row for said, row in first.items() if said not in sounds.heard]):
+        yield place, f"“{sentence}” is a whole sentence, and no recording says it"
+
+
+def _part(page: Page, sounds: _Sounds) -> Iterator[tuple[str, str]]:
+    for part in page.components:
+        for name, whole, sound in _answered(part):
+            if not _long(whole):
+                continue
+            if not sound.get("url"):
+                yield part.place, f"{name}: nobody says the right answer “{whole}”"
+            elif less := _partly(whole, sounds.says(sound["url"], sound.get("text", ""))):
+                yield part.place, f"{name}: the right answer is “{whole}”, but the sound after it says “{less}”"
+
+
+def _joined(about: dict[str, dict[str, str]]) -> Iterator[tuple[str, str]]:
+    for name, item in about.items():
+        if item.get("joined"):
+            yield name, "is joined from parts; one person must say the whole in one recording"
+
+
+def _voices(page: Page, about: dict[str, dict[str, str]]) -> Iterator[tuple[str, str]]:
+    for place, talk in conversations(page):
+        voices: dict[str, dict[str, None]] = {}
+        for turn in talk:
+            known = (about.get(Path(address).stem, {}).get("voice", "") for address in turn.addresses)
+            voices.setdefault(turn.speaker, {}).update((voice, None) for voice in known if voice)
+        for person, own in voices.items():
+            if len(own) > 1:
+                yield place, f"{person} speaks with {len(own)} voices: {', '.join(own)}"
+            wrong = WOMEN_VOICES if person in MEN else MEN_VOICES if person in WOMEN else set()
+            if unfit := wrong & own.keys():
+                yield place, f"the voice {min(unfit)} does not fit {person}"
+        for one, other in combinations(voices, 2):
+            if both := voices[one].keys() & voices[other].keys():
+                yield place, f"{one} and {other} speak with the same voice: {min(both)}"
+    for name, item in about.items():
+        if item.get("source") == GEMINI and item.get("voice") not in GOOGLE_VOICES:
+            yield name, f"“{item.get('voice')}” is no voice of the course ({', '.join(GOOGLE_VOICES)})"
+
+
+def lesson_faults(page: Page, about: dict[str, dict[str, str]]) -> list[Fault]:
+    """``about`` comes from ``sound.sources``. The known gaps of an old lesson are printed and fail nothing."""
+    sounds = _Sounds(page, about)
+    found = {
+        "silent": [*_silent(page, sounds)],
+        "part": [*_part(page, sounds)],
+        "joined": [*_joined(about)],
+        "voice": [*_voices(page, about)],
+    }
+    known, faults = KNOWN_GAPS.get(page.lesson, {}), []
+    for rule, gaps in found.items():
+        rows = [Fault(page.lesson, place, reason) for place, reason in gaps]
+        if len(rows) > known.get(rule, 0):
+            faults += rows
+        else:
+            for row in rows:
+                print(f"known gap, waits for {TICKET}: {row}")
+    if known and not any(found.values()):
+        faults.append(Fault(page.lesson, "KNOWN_GAPS", "the lesson has no gaps any more; take it off this list in scripts/a1_course/lesson.py"))
+    return faults

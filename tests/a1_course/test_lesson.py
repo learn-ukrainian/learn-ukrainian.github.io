@@ -1,0 +1,185 @@
+"""What a learner hears in a whole A1 lesson: each test plants one gap in a small page."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from scripts.a1_course import lesson, sound
+from scripts.a1_course.page import Page, read_page
+from tests.a1_course.test_check import island, option
+
+SITE = Path(__file__).resolve().parents[2] / "site"
+NEW = 99  # a lesson without known gaps
+IVAN = "Це Іва́н."
+
+
+def play(name: str, text: str) -> dict[str, str]:
+    return {"url": f"/audio/a1/lesson-99/{name}.mp3", "text": text}
+
+
+def button(name: str, text: str) -> str:
+    return f'<button data-say="/audio/a1/lesson-99/{name}.mp3">{text}</button>'
+
+
+def built(tmp_path: Path, body: str, number: int = NEW) -> Page:
+    path = tmp_path / "index.html"
+    path.write_text(f"<main><h1>Photos</h1>{body}</main>", encoding="utf-8")
+    return read_page(path, number)
+
+
+def gaps(tmp_path: Path, body: str, **about: dict[str, str]) -> list[str]:
+    return [fault.reason for fault in lesson.lesson_faults(built(tmp_path, body), about)]
+
+
+def answer(name: str, whole: str, sound: dict[str, str] | None) -> str:
+    """An exercise of this type whose right answer is ``whole``, with the sound that plays after it."""
+    first, _, last = whole.partition(" ")
+    return island(name, {
+        "Quiz": {"questions": [{"question": "Who is it?", "options": [option(whole, True), option("Це не ма́ма.")],
+                                "optionWhy": ["Yes.", "“Це не ма́ма.” is “It is not mum.”"], "sounds": [sound] if sound else []}]},
+        "FillIn": {"items": [{"sentence": f"{first} ___", "answer": last, "options": [last], "sound": sound}]},
+        "TrueFalseQuestion": {"statement": whole, "isTrue": True, "sound": sound},
+        "UnjumbleQuestion": {"words": f"{last} / {first}", "answer": whole, "sound": sound},
+        "DialogueBox": {"exchanges": [{"speaker": "Nina", "text": whole, "audioUrl": (sound or {}).get("url")}]},
+    }[name])  # fmt: skip
+
+
+@pytest.mark.parametrize("name", ["Quiz", "FillIn", "TrueFalseQuestion", "UnjumbleQuestion", "DialogueBox"])
+def test_the_whole_right_answer_is_heard(name: str, tmp_path: Path) -> None:
+    """Defect class: after a right answer the learner hears only a part of it, another recording, or nothing."""
+    whole = play("tse-ivan", IVAN)
+    assert gaps(tmp_path, answer(name, IVAN, whole), **{"tse-ivan": {"uk": IVAN}}) == []
+    # The label is right, but the recording behind the address says less.
+    assert any("says “Іва́н”" in why for why in gaps(tmp_path, answer(name, IVAN, whole), **{"tse-ivan": {"uk": "Іва́н"}}))
+    assert any("nobody says" in why for why in gaps(tmp_path, answer(name, IVAN, None)))
+
+
+@pytest.mark.parametrize(
+    ("whole", "said", "fits"),
+    [
+        (IVAN, "Іва́н", False),
+        (IVAN, "Іва́н це.", False),
+        ("Це Іва́н?", IVAN, False),
+        ("мій кіт", "кіт", False),
+        ("мій кіт", "Це мій кіт!", True),
+        ("Іва́н", "Іва́н", True),
+        ("А, О", "а", True),
+        ("It is Іва́н.", "Іва́н", True),
+    ],
+)
+def test_a_phrase_is_compared_whole_and_in_its_order(whole: str, said: str, fits: bool, tmp_path: Path) -> None:
+    """Defect class: a part, another order or a statement for a question passes; or a word, letters or English fail."""
+    found = gaps(tmp_path, answer("Quiz", whole, play("x", said)) + button("whole", whole))
+    assert (found == []) == fits, found
+
+
+@pytest.mark.parametrize("question", ["Він ___.", "How does he finish “Він …?”"])
+def test_an_answer_that_completes_a_sentence_is_heard_as_the_sentence(question: str, tmp_path: Path) -> None:
+    """Defect class: the learner completes a sentence and hears only the word from the button."""
+    props = {"questions": [{"question": question, "options": [option("тут", True)], "sounds": [play("tut", "тут")]}]}
+    assert any("“Він тут" in why and "says “тут”" in why for why in gaps(tmp_path, island("Quiz", props)))
+    props["questions"][0]["sounds"] = [play("vin-tut", "Він тут.")]
+    assert gaps(tmp_path, island("Quiz", props)) == []
+
+
+@pytest.mark.parametrize(
+    ("body", "silent"),
+    [
+        ("<p>Look at the photo. А де Іва́н? He is late.</p>", ["А де Іва́н?"]),
+        ("<h2>Хто там?</h2>", ["Хто там?"]),
+        (island("Order", {"items": [IVAN]}), [IVAN]),
+        (f"<p>{IVAN}</p>{button('ivan', 'Іва́н')}", [IVAN]),
+        (f"<p>{IVAN}</p>{button('ivan', IVAN)}", []),
+        (f"<p>{IVAN}</p>{button('both', 'Хто це? Це Іва́н.')}", []),
+        ("<p>The word кіт means cat. А, О. Say Добра́ніч! The letters а and о.</p>", []),
+        ("<p>Мене́ зва́ти …</p>", []),
+        (island("TrueFalseQuestion", {"statement": IVAN, "isTrue": False, "sound": play("kit", "кіт")}), []),
+        (island("Quiz", {"questions": [{"question": "Who?", "options": [option("Ivan", True), option(IVAN)],
+                                        "optionWhy": ["Yes.", f"“{IVAN}” is no English."]}]}), []),
+    ],
+)  # fmt: skip
+def test_each_whole_sentence_has_a_sound(body: str, silent: list[str], tmp_path: Path) -> None:
+    """Defect class: a Ukrainian sentence that nobody says passes because each of its words has a recording; or words,
+    letters, open sentences and wrong answers are taken for sentences."""
+    found = [why for why in gaps(tmp_path, body) if "whole sentence" in why]
+    assert found == [f"“{text}” is a whole sentence, and no recording says it" for text in silent]
+
+
+def row(speaker: str, name: str, text: str, english: str = "<td>English</td>") -> str:
+    return f"<tr><td>{speaker}</td><td>{button(name, text)}</td>{english}</tr>"
+
+
+@pytest.mark.parametrize(
+    ("voices", "reason"),
+    [
+        (("computer-Puck", "computer-Leda", "computer-Puck"), ""),
+        (("tohaomg", "anna", "tohaomg"), ""),
+        (("computer-Puck", "computer-Leda", "tohaomg"), "Andrii speaks with 2 voices: computer-Puck, tohaomg"),
+        (("computer-Puck", "computer-Puck", "computer-Puck"), "Andrii and Nina speak with the same voice: computer-Puck"),
+        (("anna", "halia", "anna"), "the voice anna does not fit Andrii"),
+        (("tohaomg", "computer-Puck", "tohaomg"), "the voice computer-Puck does not fit Nina"),
+    ],
+)
+@pytest.mark.parametrize("as_table", [True, False])
+def test_each_person_of_a_conversation_has_one_fitting_voice(
+    voices: tuple[str, ...], reason: str, as_table: bool, tmp_path: Path
+) -> None:
+    """Defect class: a man speaks with a woman's voice, one person with two voices, or two people with one."""
+    lines = [("Andrii", "a", "Хто там?"), ("Nina", "b", "Це я!"), ("Andrii", "c", "Ти де?")]
+    if as_table:  # the last row has its English elsewhere
+        rows = [row(*line, *([""] if n == 2 else [])) for n, line in enumerate(lines)]
+        body = f"<table>{''.join(rows)}</table>"
+    else:
+        body = island("DialogueBox", {"exchanges": [{"speaker": who, "text": text, "audioUrl": play(name, "")["url"]}
+                                                    for who, name, text in lines]})  # fmt: skip
+    about = {name: {"uk": text, "voice": voice} for (_, name, text), voice in zip(lines, voices, strict=True)}
+    found = gaps(tmp_path, body, **about)
+    assert found == [] if not reason else reason in found, found
+
+
+def test_a_table_of_words_is_no_conversation(tmp_path: Path) -> None:
+    """Defect class: a table that compares words is judged as people who speak with one voice."""
+    head = "<tr><th>Who</th><th>Ukrainian</th><th>English</th></tr>"
+    body = f"<table>{head}{row('He', 'a', 'він')}{row('She', 'b', 'вона́')}</table><table>{row('One', 'a', 'він', '')}</table>"
+    assert gaps(tmp_path, body, a={"voice": "anna"}, b={"voice": "anna"}) == []
+
+
+def test_only_the_three_google_voices_of_the_course_speak(tmp_path: Path) -> None:
+    """Defect class: a lesson brings a fourth Google voice that no other lesson has."""
+    found = gaps(tmp_path, "", a={"source": sound.GEMINI, "voice": "computer-Kore"})
+    assert found == ["“computer-Kore” is no voice of the course (computer-Leda, computer-Puck, computer-Zephyr)"]
+    assert gaps(tmp_path, "", a={"source": sound.GEMINI, "voice": "computer-Leda"}) == []
+
+
+@pytest.mark.site_toolchain
+@pytest.mark.parametrize("parts", ["['a', 'b']", "[]", "null", "undefined"])
+@pytest.mark.parametrize("reused", [False, True])
+def test_a_recording_joined_from_parts_is_refused(parts: str, reused: bool, tmp_path: Path) -> None:
+    """Defect class: a sentence glued together from words of several people passes as a recording of the sentence."""
+    entry = f"{{ uk: 'Хто там?', parts: {parts} }}"
+    code = f"const old = {{ a: {entry} }};\nexport const lesson = {{ parts: ['one', 'two'] }};\n"
+    code += f"export const recordings = {{ joined: {'{ ...old.a }' if reused else entry}, good: {{ source: 'x' }} }};"
+    (tmp_path / "lesson.ts").write_text(code, encoding="utf-8")
+    page = built(tmp_path, button("joined", "Хто там?"))
+    found = lesson.lesson_faults(page, sound.sources(page, tmp_path / "lesson.ts", SITE))
+    assert [(fault.place, fault.reason.split(";")[0]) for fault in found] == [("joined", "is joined from parts")]
+
+
+def test_known_gaps_are_printed_until_there_are_more_or_none(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: an old lesson gets a new gap unseen, a repaired one stays on the list, or a new one is excused."""
+    monkeypatch.setattr(lesson, "KNOWN_GAPS", {3: {"silent": 1}})
+    one, two = "<p>Хто там?</p>", "<p>Хто там?</p><p>Це Іва́н.</p>"
+    assert lesson.lesson_faults(built(tmp_path, one, 3), {}) == []
+    assert "known gap, waits for #14882: lesson 3: Photos: “Хто там?”" in capsys.readouterr().out
+    assert len(lesson.lesson_faults(built(tmp_path, two, 3), {})) == 2
+    assert "take it off this list" in str(lesson.lesson_faults(built(tmp_path, "", 3), {})[0])
+    assert len(lesson.lesson_faults(built(tmp_path, one, 4), {})) == 1
+
+
+def test_the_list_of_known_gaps_gets_no_new_lesson() -> None:
+    """Defect class: a new lesson without its sounds is waved through by a new entry instead of being repaired."""
+    assert set(lesson.KNOWN_GAPS) <= set(range(1, 8)), "only lessons from before these rules may stand here"
