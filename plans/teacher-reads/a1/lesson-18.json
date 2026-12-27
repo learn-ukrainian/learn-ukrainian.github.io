@@ -1,0 +1,138 @@
+{
+  "page": "a1/lesson-18",
+  "fingerprint": "sha256-v2-b64:E1UAKJxh60KSikF8pUA0Jbw_MPRcBj58qYn0xI5EV1g",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "d04928c9bc50c1319b944f637d3d15ae20ad7d839af6a111a96f5a4e7c471a98",
+  "model": "gemini-4-neon",
+  "date": "2026-12-27",
+  "recordings_checked": false,
+  "could_count": 15,
+  "about_plan": [
+    "Two faces together: scheduling Чи це ма́ма? to recycle чи makes a casual exchange between two friends pointing at a photo sound stiff; in everyday Ukrainian Це ма́ма? or А це ма́ма? is more natural.",
+    "1. Seven faces: placing the decorative four-person framed print immediately under the heading '1. Seven faces' creates a brief visual count mismatch before the seven-person print appears below the text.",
+    "Exercises 2 and 3 test bare фо́то alongside мої́, creating a second-right-answer trap because фо́то is indeclinable in both singular and plural; the plan should require a singular cue ('one photo') whenever мої́ is an option.",
+    "In Section 3, using Я не розумі́ю ('I don't understand') for a thumb-covered signature stretches its sense; framing it as not understanding who wrote the note fits the verb better.",
+    "Lesson 18 plan places мій (моя́, моє́, мої́) under Scheduled returns rather than To use, even though моє́ and мої́ are introduced here for the first time, which led the page to place them under From earlier lessons.",
+    "Lesson 18 plan lists Це ___ фо́то. in Exercise 5 without requiring a singular cue or picture to rule out grammatical plural Це мої́ фо́то."
+  ],
+  "must": [
+    {
+      "place": "2. Who wrote the note? (dialogue)",
+      "issue": "Pravopys 2019 §164 Note 1 places a period outside closing guillemets, never before them, and Ukrainian guillemets take no inner spaces; move the period after the closing guillemet and remove the inner spaces.",
+      "status": "repaired",
+      "proof": "The speaker label identifies the reader and the turn uses a plain sentence with no quotation marks.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "2. Who wrote the note? (practice card)",
+      "issue": "On the phone view, this caption sits directly inside the solo portrait card of the brother in green, visually mislabelling him as the asking friend and clashing with Section 3's rule that a portrait shows the speaker.",
+      "status": "repaired",
+      "proof": "The question belongs to the prompt outside the portrait. The caption identifies the brother.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "3. The signature — Exercise 2",
+      "issue": "ULIF and VESUM attest фо́то as indeclinable in both singular neuter (моє́ фо́то) and plural (мої́ фо́то). Without specifying one photo in the question, мої́ is a second grammatically right answer.",
+      "status": "repaired",
+      "proof": "The question specifies one photo and the feedback explains what the plural would mean.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "4. A second print — Exercise 3",
+      "issue": "ULIF and VESUM attest фо́то as both singular neuter and plural, so мої́ is a second right pile right after a section showing two prints; the feedback also omits 'one photo', misleading beginners that фо́то is only singular.",
+      "status": "repaired",
+      "proof": "The sorting instruction and feedback both specify one photo.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "4. A second print — Exercise 4",
+      "issue": "Calls the audio reader by an unintroduced first name that appears only in the credits at the end of the page, risking confusion with a story character (especially the grandmother); say 'type what you hear'.",
+      "status": "repaired",
+      "proof": "The prompt now asks for the word the learner hears without naming a new speaker.",
+      "before_count": [
+        1,
+        2
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "5. Two captions by hand — Exercise 5. Fresh copies (Q3)",
+      "issue": "In ULIF and VESUM, фо́то is indeclinable and both neuter singular and plural, so both Це моє́ фо́то. (one photo) and Це мої́ фо́то. (photos) are grammatical. Because the prompt gives no picture or singular cue (singular context appears only in feedback after answering), a second option (мої́) is also right, and marking мої́ wrong with a plural-only rule misleads beginners into thinking фо́то cannot be plural.",
+      "status": "repaired",
+      "proof": "The exercise directions and third question specify one photo before a choice. The plural feedback distinguishes several.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "7. Words for the album — From earlier lessons",
+      "issue": "Only мій was taught earlier (lesson 8, with моя́ in a lesson 12 example); моє́ and мої́ are new in lesson 18 as the lesson grammar target. Listing them under From earlier lessons misleads beginners into thinking they missed them earlier, and glossing all four identically as my without gender or number labels leaves the dictionary unable to show which form goes with which noun.",
+      "status": "repaired",
+      "proof": "The four forms have their own table giving the gender or number for each form.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "7. Words for the album — From earlier lessons",
+      "issue": "ULIF classifies мо́жна as an impersonal predicative word and СУМ-20 defines it as it is allowed or possible, with no first-person subject or question built in. Glossing the standalone dictionary entry as may I misleads a beginner into concluding мо́жна encodes I and works only in first-person permission questions rather than statements or other subjects.",
+      "status": "repaired",
+      "proof": "The permission word now has an impersonal gloss.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    }
+  ],
+  "sound_sha256": "sha256-b64:jzEz30tFpBjVRaKcsUa-FlHFmkGQ7kdjVExVkCglZ2k",
+  "sound_check_run": {
+    "run_id": "dc40ca4b17f444008f387b1d0e9d88bb",
+    "runner": "lead1-snd18b"
+  },
+  "response": "{\"fingerprint\": \"sha256-v2-b64:kAXBx5l6Q5cxBI8sm5SNprdibseQ95CwbDLBLKJq_64\", \"plan_sha256\": \"d04928c9bc50c1319b944f637d3d15ae20ad7d839af6a111a96f5a4e7c471a98\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"1. Seven faces: the opening asks where the photo is and lifts it from the album even though the intro already slid it across the desk; keeping the sequence in one order would read more smoothly.\", \"Two faces together: the sudden mention of room for one more portrait to print feels bolted on to elicit Ма́ма або́ та́то.; choosing which parent to label first in the album would fit the scene better.\", \"Two faces together: a one-line note on the stress shift from ба́тько to батьки́ (and that батьки́ covers both parents) would help beginners who just drilled ба́тько in Exercise 1.\"], \"about_plan\": [\"Two faces together: scheduling Чи це ма́ма? to recycle чи makes a casual exchange between two friends pointing at a photo sound stiff; in everyday Ukrainian Це ма́ма? or А це ма́ма? is more natural.\", \"1. Seven faces: placing the decorative four-person framed print immediately under the heading '1. Seven faces' creates a brief visual count mismatch before the seven-person print appears below the text.\"]}\n{\"fingerprint\": \"sha256-v2-b64:kAXBx5l6Q5cxBI8sm5SNprdibseQ95CwbDLBLKJq_64\", \"plan_sha256\": \"d04928c9bc50c1319b944f637d3d15ae20ad7d839af6a111a96f5a4e7c471a98\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"2. Who wrote the note? (dialogue)\", \"issue\": \"Pravopys 2019 §164 Note 1 places a period outside closing guillemets, never before them, and Ukrainian guillemets take no inner spaces; move the period after the closing guillemet and remove the inner spaces.\", \"quote\": \"« Це моя́ сестра́ Оле́на. »\"}, {\"place\": \"2. Who wrote the note? (practice card)\", \"issue\": \"On the phone view, this caption sits directly inside the solo portrait card of the brother in green, visually mislabelling him as the asking friend and clashing with Section 3's rule that a portrait shows the speaker.\", \"quote\": \"[Caption] Nina asks А хто це?\"}, {\"place\": \"3. The signature — Exercise 2\", \"issue\": \"ULIF and VESUM attest фо́то as indeclinable in both singular neuter (моє́ фо́то) and plural (мої́ фо́то). Without specifying one photo in the question, мої́ is a second grammatically right answer.\", \"quote\": \"- Q: Which form of “my” goes with фо́то?\"}, {\"place\": \"4. A second print — Exercise 3\", \"issue\": \"ULIF and VESUM attest фо́то as both singular neuter and plural, so мої́ is a second right pile right after a section showing two prints; the feedback also omits 'one photo', misleading beginners that фо́то is only singular.\", \"quote\": \"- фо́то (feedback: фо́то is a neuter noun, so the pair is моє́ фо́то.)\"}, {\"place\": \"4. A second print — Exercise 4\", \"issue\": \"Calls the audio reader by an unintroduced first name that appears only in the credits at the end of the page, risking confusion with a story character (especially the grandmother); say 'type what you hear'.\", \"quote\": \"Play each word and type what Anna says, without stress marks.\"}], \"could\": [\"3. The signature — Four forms of “my”: 'A photo is neuter.' (and 'One photo is neuter.' in Exercise 2) conflates the object with the Ukrainian noun; write 'The word фо́то is neuter' as done for сім'я́.\", \"3. The signature — Four forms of “my”: 'Both nouns are masculine, though та́то ends in the same letter as фо́то.' omits that ба́тько right beside it also ends in -о.\", \"3. The signature — Exercise 2: The heading 'The word before the noun' is vague and could look like a grammar label for 'my'; 'Choosing the form of “my”' is clearer.\", \"3. The signature — Four forms of “my”: Adding a brief note that Це stays unchanged for plural ('This is / These are') would support Це мої́ батьки́ and Це мої́ ді́ти.\", \"4. A second print — Exercise 4: 'Move the piles out of view.' is unclear on wider screens; 'Scroll past the piles above' is clearer.\"], \"about_plan\": [\"Exercises 2 and 3 test bare фо́то alongside мої́, creating a second-right-answer trap because фо́то is indeclinable in both singular and plural; the plan should require a singular cue ('one photo') whenever мої́ is an option.\", \"In Section 3, using Я не розумі́ю ('I don't understand') for a thumb-covered signature stretches its sense; framing it as not understanding who wrote the note fits the verb better.\"]}\n{\"fingerprint\": \"sha256-v2-b64:kAXBx5l6Q5cxBI8sm5SNprdibseQ95CwbDLBLKJq_64\", \"plan_sha256\": \"d04928c9bc50c1319b944f637d3d15ae20ad7d839af6a111a96f5a4e7c471a98\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"5. Two captions by hand — Exercise 5. Fresh copies (Q3)\", \"issue\": \"In ULIF and VESUM, фо́то is indeclinable and both neuter singular and plural, so both Це моє́ фо́то. (one photo) and Це мої́ фо́то. (photos) are grammatical. Because the prompt gives no picture or singular cue (singular context appears only in feedback after answering), a second option (мої́) is also right, and marking мої́ wrong with a plural-only rule misleads beginners into thinking фо́то cannot be plural.\", \"quote\": \"- Q: Це ___ фо́то.\\n  - мій (feedback: мій goes with a masculine noun.)\\n  - моя́ (feedback: моя́ goes with a feminine noun.)\\n  - моє́ [correct] (feedback: There’s one photo. Its noun is neuter. Це моє́ фо́то.)\\n  - мої́ (feedback: мої́ goes with a plural noun.)\"}, {\"place\": \"7. Words for the album — From earlier lessons\", \"issue\": \"Only мій was taught earlier (lesson 8, with моя́ in a lesson 12 example); моє́ and мої́ are new in lesson 18 as the lesson grammar target. Listing them under From earlier lessons misleads beginners into thinking they missed them earlier, and glossing all four identically as my without gender or number labels leaves the dictionary unable to show which form goes with which noun.\", \"quote\": \"- мій my\\n- моя́ my\\n- моє́ my\\n- мої́ my\"}, {\"place\": \"7. Words for the album — From earlier lessons\", \"issue\": \"ULIF classifies мо́жна as an impersonal predicative word and СУМ-20 defines it as it is allowed or possible, with no first-person subject or question built in. Glossing the standalone dictionary entry as may I misleads a beginner into concluding мо́жна encodes I and works only in first-person permission questions rather than statements or other subjects.\", \"quote\": \"- мо́жна may I\"}], \"could\": [\"5. Two captions by hand: the opening sentence says the album captions are in italics, while the visual shows two lined handwriting models rather than an album page.\", \"6. Whose words? — Exercise 6 heading Behind the camera: every speaker pictured is inside the photo they point to, not behind the camera.\", \"6. Whose words? — Back at the evening class: putting the English glosses right beside the two acquaintance cards answers the question above before the learner checks the endings; also noting that the mother in the photo is the evening-class teacher would clarify why the friend follows her instructions.\", \"7. Words for the album — From earlier lessons: glossing тре́ба as it is necessary / need to would better reflect its impersonal predicative grammar in ULIF and СУМ-20.\", \"Voices and pictures: recordings were compared with their words by a separate sound run and cannot be heard here.\"], \"about_plan\": [\"Lesson 18 plan places мій (моя́, моє́, мої́) under Scheduled returns rather than To use, even though моє́ and мої́ are introduced here for the first time, which led the page to place them under From earlier lessons.\", \"Lesson 18 plan lists Це ___ фо́то. in Exercise 5 without requiring a singular cue or picture to rule out grammatical plural Це мої́ фо́то.\"]}\n{\"fingerprint\": \"sha256-v2-b64:E1UAKJxh60KSikF8pUA0Jbw_MPRcBj58qYn0xI5EV1g\", \"plan_sha256\": \"d04928c9bc50c1319b944f637d3d15ae20ad7d839af6a111a96f5a4e7c471a98\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Section 3, Four forms of “my”\", \"issue\": \"In 'One ending can be deceptive', saying 'final letter' instead of 'ending' would avoid suggesting that the final -о of indeclinable фо́то is a grammatical ending (the next sentence already says 'end in the same letter').\"}, {\"place\": \"Section 7, From earlier lessons\", \"issue\": \"The list gives the dictionary infinitives ви́бачити, розумі́ти, and зна́ти while the lesson text uses only Ви́бачте!, розумі́ю, and зна́ю; showing the in-lesson form beside each infinitive could help a beginner connect the list to the page.\"}]}\n",
+  "response_sha256": "401e779f623af9a43aa016c876668474c5256cb38f8a5890a03e5c3ffb3bdf6e",
+  "verdicts": {
+    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14857#issuecomment-8120867455",
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14857#issuecomment-8121261584"
+  },
+  "must_count": 8,
+  "before_fingerprint": "sha256-v2-b64:kAXBx5l6Q5cxBI8sm5SNprdibseQ95CwbDLBLKJq_64",
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "reviewer": "gemini-4-neon",
+  "recorded_at": "2026-12-27T12:56:33Z",
+  "step_timestamps": {
+    "sources": "2026-12-24T23:38:03Z",
+    "plan": "2026-12-27T10:38:51Z",
+    "write": "2026-12-27T11:29:29Z",
+    "edit": "2026-12-27T12:32:49Z",
+    "teacher_read": "2026-12-27T12:40:07Z",
+    "teacher_repairs": "2026-12-27T12:46:48Z",
+    "teacher_reread": "2026-12-27T12:56:33Z",
+    "auto_checks": "2026-12-27T12:46:15Z",
+    "ukrainian_check": "2026-12-27T12:58:19Z",
+    "final_read": "2026-12-27T13:18:56Z",
+    "publish": "2026-12-27T13:19:19Z"
+  }
+}
