@@ -71,7 +71,7 @@ describe('A1 lesson 2: words and voices', () => {
   });
 
   test('defect class: the credits name another exercise than the one that plays the city recording', () => {
-    const [[, number]] = [...numberExercises(lesson)].filter(([block]) => 'exercise' in block && block.exercise.name === 'Places in a city');
+    const [[, number]] = [...numberExercises(lesson)].filter(([block]) => 'exercise' in block && block.exercise.name === 'Around the city');
     expect(lesson.credits.text.join(' ')).toContain(`The five lines in exercise ${number} are`);
   });
 
@@ -210,6 +210,15 @@ describe('A1 lesson 2: the six letters', () => {
   });
 });
 
+test('defect class: the loop of ц is so long that the right form looks like the mistake, у', () => {
+  const below = (letter: string) => Math.max(...layoutHandwriting(letter).strokes.flatMap(({ d }) =>
+    [...d.matchAll(/([MCV])([^A-Za-z]*)/g)].flatMap(([, command, values]) => values.trim().split(/ +/).map(Number).filter((_, index) => command === 'V' || index % 2)))) - 60;
+  const smallLetter = 24; // from the writing line, 60, up to the middle line, 36
+  expect(below('ц') / smallLetter).toBeCloseTo(1 / 2, 1);
+  expect(below('Ц') / smallLetter).toBeCloseTo(2 / 3, 1);
+  expect(below('у')).toBeGreaterThan(2 * below('ц'));
+});
+
 const quizzes = Object.entries({ read: exercises.read, pictures: exercises.pictures, niOrNe: exercises.niOrNe, evening: exercises.evening, city: exercises.city, situations: exercises.situations, check: exercises.check })
   .flatMap(([name, items]) => items.map((item, index) => [`${name} ${index + 1}`, item] as const));
 
@@ -243,7 +252,7 @@ describe('A1 lesson 2: every exercise can be solved, explains a mistake and play
     for (const item of exercises.read) expect(item.host!.url).toBe(item.sounds[0].url);
     for (const { options, sounds } of exercises.read) expect(options.find(({ correct }) => correct)!.text).toBe(sounds[0].text);
     for (const { sentence, answer, sound, explanation } of exercises.gaps) {
-      expect(plain(sound!.text)).toBe(sentence.replace('___', answer));
+      expect(plain(sound!.text)).toBe(plain(sentence).replace('___', answer));
       expect(explanation).toContain(answer === 'і' ? 'soft' : 'hard');
     }
     for (const [group, entries] of Object.entries(exercises.sort.groups)) {

@@ -98,8 +98,8 @@ export const LETTER_DRAWINGS: Record<string, Drawing> = {
     mistake: [32, 'M6 60 C11 58 15 49 18 36 V53 C18 58 20 60 23 60 C27 60 29 57 32 53'],
   },
   Ц: {
-    capital: [['M-1 14 C2 5 6 2 12 2', -4, 23], ['M12 26 V44', 7, 38], ['M24 53 C30 48 34 36 36 24', 25, 44], ['M49 12 V32', 51, 8], ['M59 64 V72 C59 80 56 85 50 85', 67, 79]],
-    small: [['M5 38 V50', -2, 48], ['M12 65 C17 67 21 66 24 62', 8, 72], ['M30 37 V47', 32, 33], ['M40 64 V72 C40 80 37 85 31 85', 48, 79]],
+    capital: [['M-1 14 C2 5 6 2 12 2', -4, 23], ['M12 26 V44', 7, 38], ['M24 53 C30 48 34 36 36 24', 25, 44], ['M49 12 V32', 51, 8], ['M59 64 V70 C59 77 56 81.5 50 81.5', 67, 77]],
+    small: [['M5 38 V50', -2, 48], ['M12 65 C17 67 21 66 24 62', 8, 72], ['M30 37 V47', 32, 33], ['M40 64 V68 C40 74.5 37 78.5 31 78.5', 48, 75]],
     mistake: [43, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 49 25 36 V53 C25 58 27 60 29 60 C32 60 33.5 57 34 53 V74 C34 84 32 88 28 88 C24 88 22 85 22 81 C22 73 32 64 43 53'],
   },
   Н: {
@@ -167,7 +167,7 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     smallText: 'Straight down from the middle line, then a turn on the writing line and out to the right. The dot comes last.',
     next: 'т',
     joinText: 'The last stroke of і runs up to the top of т.',
-    mistakeText: 'The capital gets a dot as well. Only small і has one.',
+    mistakeText: 'A dot above the capital. Only small і has a dot.',
   },
   Л: {
     capitalText: 'A small hook just above the writing line, a long stroke up to a point on the top line, then straight down and out to the right. The pen stays on the paper.',

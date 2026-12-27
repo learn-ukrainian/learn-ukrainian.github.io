@@ -92,3 +92,54 @@ The page was compared with lesson 1, with the course plan and with the points of
 | “Tap each word, then its meaning.”, “Whole words” and similar | “Tap each word to hear it, then tap its meaning.”, “Five words to read” and similar | The wording of lesson 1, and headings that say what follows. |
 | – | “The red ring only marks the place where two letters join. You don’t write it.” | The ring could be taken for a stroke. |
 | – | “In italics, *н*, *і*, *е*, *с* and *л* lean but keep their printed shapes. *ц* becomes round …” | Letters are shown in italics, too, as in lesson 1. |
+
+## The readings of 27 December 2026
+
+Four teacher readings (one for each quarter of the page), one check with the dictionaries and one edit of the English. Every point is settled here.
+
+### Must
+
+| Point | Settled |
+| --- | --- |
+| Italic *л* doesn’t keep its printed shape: it has a pointed top. | Right, as the page itself shows. The sentence now puts *л* beside *ц*. |
+| The loop of Ц and ц is nearly as deep as the letter is tall, so ц looks like у (two readers). | Right. It went four fifths of a small letter below the line. In Іваниця’s primer, part 2, page 38, it is half for ц and two thirds for Ц. Both are redrawn to that. A test keeps the loop short. |
+| The credits name metro and bank, but no recording of them plays. | Not so. After an answer to question 1 or 3 of exercise 10, the button “Play the recording” plays метро or банк by Anna Ohoiko. A browser proved both. The credit stays. |
+
+### Could, taken
+
+| Place | Now |
+| --- | --- |
+| Line under the title | “Six letters and the sounds they make”: two of the six are vowels, which are neither hard nor soft. |
+| 1, the hall | “Mum is right beside her, and Dad is a few steps away.” That gives тут and там a reason. |
+| 1, а | It moves from Mum to Dad, then compares where they are. “Side by side” could mean that they stand together. |
+| 2, the letters | Lesson 1 showed all six, so no letter is called new. “Misleading” is the word of lesson 1. |
+| 2, five words | “You can read all five words below”: сік and кіт were in lesson 1. |
+| 3, soft consonants | The tongue rises while the consonant is said, so no separate “y” follows. |
+| 3, the rule | “The vowel after the consonant tells you which it is.” A word can also end in a consonant. |
+| Exercise 3 | Two reasons say which letter was heard. |
+| Exercises 6, 7 and 12 | The instructions of lesson 1, and “Listen and …” where the choices can be heard. |
+| Exercise 7 | с___ло́ has its stress mark, like село́ everywhere else. |
+| 4, the table | “At the table, Nina has a question.” |
+| Exercise 10 | “Around the city”, because one question asks for a name. The instruction says that the questions are about the first three lines. |
+| Exercise 11 | “Which word ends Olena’s first answer?” needs no translation first. |
+| Exercise 12 | “How do you greet a friend at your door?” Будь ла́ска! could invite the friend in. |
+| Exercise 16 | “Which name is Nina?”; “You’ve helped someone, and they say Дя́кую!”; “gives ‘not a cat’”. |
+| 6 and 8, будь ласка | “Please / Here you are”: two uses, not two things to say one after the other. |
+| 7, capital І | “A dot above the capital.” The old sentence read like an instruction. |
+| 8, це | “this”, as on its card. |
+| Voices and pictures | “The whole sentences outside exercise 10”: some of them are not in the story. |
+| Plan | Exercise 14 has 12 items. |
+
+### Could, not taken
+
+| Point | Why not |
+| --- | --- |
+| The voice rises at the end of a question, not on the word asked about. | Авраменко, grade 5, 2022, page 150: “інтонацію посилюємо на слові, у якому зосереджено зміст запитання”. In Це Окса́на? both fall together. |
+| Exercise 8: Це мак. could fit the picture of the village. | This picture has no flowers. They are in the big picture on the wall. |
+| Explain Н, С and Л by the Ukrainian recordings only. | The three names stand right above, each with its recording. |
+| “A common mistake”; a heading over the word buttons of exercise 14; more room between the question’s button and the answers | These parts are shared with lesson 1, which is approved as it is. |
+| No arrowhead at the dot of і | The arrow shows where the pen goes next, as in all other drawings. |
+| One button for all of exercise 10 | The quiz puts the recording beside each question. The instruction now says that the lines belong together. |
+| “(by ear)” beside Дя́кую! and Будь ла́ска!; село́ in the spelling exercise | Part 6 says that they are learned by ear. All letters of село́ are taught here. |
+| мак and там belong to lesson 1 in older lists | The lesson teaches both before it asks for them. |
+| Lesson 1 shows the former handwriting of these letters. | It keeps it until its own next edition. |
