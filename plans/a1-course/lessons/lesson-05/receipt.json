@@ -1,371 +1,371 @@
 {
- "links": {
-  "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Bicolino34-Києві.wav": {
-   "status": 200
+  "links": {
+    "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Bicolino34-Києві.wav": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Київ.wav": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-Андрій.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-Марія.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-дякувати.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-жити.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-журнал.ogg": {
+      "status": 200
+    },
+    "https://commons.wikimedia.org/wiki/File:Uk-жінка.ogg": {
+      "status": 200
+    },
+    "https://creativecommons.org/licenses/by-sa/4.0/": {
+      "status": 200
+    },
+    "https://creativecommons.org/licenses/by/3.0/us/": {
+      "status": 200
+    },
+    "https://creativecommons.org/publicdomain/zero/1.0/": {
+      "status": 200
+    },
+    "https://honchar.org.ua/collections/detail/1128": {
+      "status": 200
+    },
+    "https://honchar.org.ua/collections/detail/2977": {
+      "status": 200
+    },
+    "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0": {
+      "status": 200
+    },
+    "https://www.ukrainianlessons.com/": {
+      "status": 200
+    },
+    "https://www.ukrainianlessons.com/express-support-to-ukrainians/": {
+      "status": 200
+    },
+    "https://www.ukrainianlessons.com/ph-education/": {
+      "status": 200
+    },
+    "https://www.ukrainianlessons.com/ph-essential/": {
+      "status": 200
+    },
+    "https://www.ukrainianlessons.com/ph-food/": {
+      "status": 200
+    },
+    "https://www.ukrainianlessons.com/ph-language/": {
+      "status": 200
+    },
+    "https://www.ukrainianlessons.com/ph-needs/": {
+      "status": 200
+    },
+    "https://www.ukrainianlessons.com/ph-places/": {
+      "status": 200
+    },
+    "https://www.ukrainianlessons.com/ukrainian-alphabet/": {
+      "status": 200
+    },
+    "https://www.youtube.com/watch?v=1D-6MIw3OXY": {
+      "status": 200,
+      "title": "Ukrainian Alphabet: How to pronounce Ш in Ukrainian"
+    },
+    "https://www.youtube.com/watch?v=9JdIBYCTWGw": {
+      "status": 200,
+      "title": "Ukrainian Alphabet: How to pronounce Ю in Ukrainian"
+    },
+    "https://www.youtube.com/watch?v=O0bwRyyBQSc": {
+      "status": 200,
+      "title": "Ukrainian Alphabet: How to pronounce Є in Ukrainian"
+    },
+    "https://www.youtube.com/watch?v=UcjdjQXhAY8": {
+      "status": 200,
+      "title": "Ukrainian Alphabet: How to pronounce Ї in Ukrainian"
+    },
+    "https://www.youtube.com/watch?v=UsJkbdsY2RA": {
+      "status": 200,
+      "title": "Ukrainian Alphabet: How to pronounce Ч in Ukrainian"
+    },
+    "https://www.youtube.com/watch?v=dIrGVcqPwqM": {
+      "status": 200,
+      "title": "Ukrainian Alphabet: How to pronounce Ж in Ukrainian"
+    }
   },
-  "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Київ.wav": {
-   "status": 200
-  },
-  "https://commons.wikimedia.org/wiki/File:Uk-Андрій.ogg": {
-   "status": 200
-  },
-  "https://commons.wikimedia.org/wiki/File:Uk-Марія.ogg": {
-   "status": 200
-  },
-  "https://commons.wikimedia.org/wiki/File:Uk-дякувати.ogg": {
-   "status": 200
-  },
-  "https://commons.wikimedia.org/wiki/File:Uk-жити.ogg": {
-   "status": 200
-  },
-  "https://commons.wikimedia.org/wiki/File:Uk-журнал.ogg": {
-   "status": 200
-  },
-  "https://commons.wikimedia.org/wiki/File:Uk-жінка.ogg": {
-   "status": 200
-  },
-  "https://creativecommons.org/licenses/by-sa/4.0/": {
-   "status": 200
-  },
-  "https://creativecommons.org/licenses/by/3.0/us/": {
-   "status": 200
-  },
-  "https://creativecommons.org/publicdomain/zero/1.0/": {
-   "status": 200
-  },
-  "https://honchar.org.ua/collections/detail/1128": {
-   "status": 200
-  },
-  "https://honchar.org.ua/collections/detail/2977": {
-   "status": 200
-  },
-  "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0": {
-   "status": 200
-  },
-  "https://www.ukrainianlessons.com/": {
-   "status": 200
-  },
-  "https://www.ukrainianlessons.com/express-support-to-ukrainians/": {
-   "status": 200
-  },
-  "https://www.ukrainianlessons.com/ph-education/": {
-   "status": 200
-  },
-  "https://www.ukrainianlessons.com/ph-essential/": {
-   "status": 200
-  },
-  "https://www.ukrainianlessons.com/ph-food/": {
-   "status": 200
-  },
-  "https://www.ukrainianlessons.com/ph-language/": {
-   "status": 200
-  },
-  "https://www.ukrainianlessons.com/ph-needs/": {
-   "status": 200
-  },
-  "https://www.ukrainianlessons.com/ph-places/": {
-   "status": 200
-  },
-  "https://www.ukrainianlessons.com/ukrainian-alphabet/": {
-   "status": 200
-  },
-  "https://www.youtube.com/watch?v=1D-6MIw3OXY": {
-   "status": 200,
-   "title": "Ukrainian Alphabet: How to pronounce Ш in Ukrainian"
-  },
-  "https://www.youtube.com/watch?v=9JdIBYCTWGw": {
-   "status": 200,
-   "title": "Ukrainian Alphabet: How to pronounce Ю in Ukrainian"
-  },
-  "https://www.youtube.com/watch?v=O0bwRyyBQSc": {
-   "status": 200,
-   "title": "Ukrainian Alphabet: How to pronounce Є in Ukrainian"
-  },
-  "https://www.youtube.com/watch?v=UcjdjQXhAY8": {
-   "status": 200,
-   "title": "Ukrainian Alphabet: How to pronounce Ї in Ukrainian"
-  },
-  "https://www.youtube.com/watch?v=UsJkbdsY2RA": {
-   "status": 200,
-   "title": "Ukrainian Alphabet: How to pronounce Ч in Ukrainian"
-  },
-  "https://www.youtube.com/watch?v=dIrGVcqPwqM": {
-   "status": 200,
-   "title": "Ukrainian Alphabet: How to pronounce Ж in Ukrainian"
+  "ukrainian": {
+    "sha256": "89a12a5c1984872e445d1d593eccdfcc2dd7459b0c2a82bd31485f9c6590b91a",
+    "words": {
+      "андрій": {
+        "lemmas": [
+          "Андрій"
+        ],
+        "stress": [
+          "андрі́й"
+        ],
+        "name": "always"
+      },
+      "будь": {
+        "lemmas": [
+          "бути"
+        ],
+        "stress": []
+      },
+      "вас": {
+        "lemmas": [
+          "ви"
+        ],
+        "stress": []
+      },
+      "день": {
+        "lemmas": [
+          "день"
+        ],
+        "stress": []
+      },
+      "до": {
+        "lemmas": [
+          "до"
+        ],
+        "stress": []
+      },
+      "добрий": {
+        "lemmas": [
+          "добрий",
+          "добрити"
+        ],
+        "stress": [
+          "до́брий",
+          "добри́й"
+        ]
+      },
+      "друг": {
+        "lemmas": [
+          "друг"
+        ],
+        "stress": []
+      },
+      "друзі": {
+        "lemmas": [
+          "Друзь",
+          "друг",
+          "друза"
+        ],
+        "stress": [
+          "дру́зі"
+        ],
+        "name": "perhaps"
+      },
+      "дуже": {
+        "lemmas": [
+          "дуже",
+          "дужий"
+        ],
+        "stress": [
+          "ду́же"
+        ]
+      },
+      "дякувати": {
+        "lemmas": [
+          "дякувати"
+        ],
+        "stress": [
+          "дя́кувати",
+          "дякува́ти"
+        ]
+      },
+      "дякую": {
+        "lemmas": [
+          "дякувати"
+        ],
+        "stress": [
+          "дя́кую",
+          "дяку́ю"
+        ]
+      },
+      "живу": {
+        "lemmas": [
+          "живий",
+          "жити"
+        ],
+        "stress": [
+          "живу́"
+        ]
+      },
+      "жити": {
+        "lemmas": [
+          "жити"
+        ],
+        "stress": [
+          "жи́ти"
+        ]
+      },
+      "журнал": {
+        "lemmas": [
+          "журнал"
+        ],
+        "stress": [
+          "журна́л"
+        ]
+      },
+      "жінка": {
+        "lemmas": [
+          "жінка"
+        ],
+        "stress": [
+          "жі́нка"
+        ]
+      },
+      "звати": {
+        "lemmas": [
+          "звати"
+        ],
+        "stress": [
+          "зва́ти"
+        ]
+      },
+      "києві": {
+        "lemmas": [
+          "Кий",
+          "Київ",
+          "кий"
+        ],
+        "stress": [
+          "ки́єві"
+        ],
+        "name": "always"
+      },
+      "київ": {
+        "lemmas": [
+          "Київ",
+          "кий"
+        ],
+        "stress": [
+          "ки́їв",
+          "киї́в"
+        ],
+        "name": "perhaps"
+      },
+      "ласка": {
+        "lemmas": [
+          "ласка"
+        ],
+        "stress": [
+          "ла́ска"
+        ]
+      },
+      "марія": {
+        "lemmas": [
+          "Марія"
+        ],
+        "stress": [
+          "марі́я"
+        ],
+        "name": "always"
+      },
+      "мене": {
+        "lemmas": [
+          "Мен",
+          "я"
+        ],
+        "stress": [
+          "ме́не",
+          "мене́"
+        ],
+        "name": "perhaps"
+      },
+      "побачення": {
+        "lemmas": [
+          "побачення"
+        ],
+        "stress": [
+          "поба́чення"
+        ]
+      },
+      "повторити": {
+        "lemmas": [
+          "повторити"
+        ],
+        "stress": [
+          "повтори́ти"
+        ]
+      },
+      "повторіть": {
+        "lemmas": [
+          "повторити"
+        ],
+        "stress": [
+          "повторі́ть"
+        ]
+      },
+      "подруга": {
+        "lemmas": [
+          "подруга"
+        ],
+        "stress": [
+          "по́друга"
+        ]
+      },
+      "село": {
+        "lemmas": [
+          "село"
+        ],
+        "stress": [
+          "село́"
+        ]
+      },
+      "україна": {
+        "lemmas": [
+          "Україна",
+          "україна"
+        ],
+        "stress": [
+          "украї́на"
+        ],
+        "name": "perhaps"
+      },
+      "хліб": {
+        "lemmas": [
+          "хліб"
+        ],
+        "stress": []
+      },
+      "чоловік": {
+        "lemmas": [
+          "чоловік"
+        ],
+        "stress": [
+          "чолові́к"
+        ]
+      },
+      "школа": {
+        "lemmas": [
+          "Школа",
+          "школа"
+        ],
+        "stress": [
+          "шко́ла"
+        ],
+        "name": "perhaps"
+      },
+      "як": {
+        "lemmas": [
+          "як"
+        ],
+        "stress": []
+      },
+      "їжа": {
+        "lemmas": [
+          "їжа"
+        ],
+        "stress": [
+          "ї́жа"
+        ]
+      }
+    },
+    "russianisms": [],
+    "phrases": [],
+    "right": []
   }
- },
- "ukrainian": {
-  "sha256": "79fb1ac929b6d18d6b97937e20ca689338e5f47993f3cd821c9bfae592ddd157",
-  "words": {
-   "андрій": {
-    "lemmas": [
-     "Андрій"
-    ],
-    "stress": [
-     "андрі́й"
-    ],
-    "name": "always"
-   },
-   "будь": {
-    "lemmas": [
-     "бути"
-    ],
-    "stress": []
-   },
-   "вас": {
-    "lemmas": [
-     "ви"
-    ],
-    "stress": []
-   },
-   "день": {
-    "lemmas": [
-     "день"
-    ],
-    "stress": []
-   },
-   "до": {
-    "lemmas": [
-     "до"
-    ],
-    "stress": []
-   },
-   "добрий": {
-    "lemmas": [
-     "добрий",
-     "добрити"
-    ],
-    "stress": [
-     "до́брий",
-     "добри́й"
-    ]
-   },
-   "друг": {
-    "lemmas": [
-     "друг"
-    ],
-    "stress": []
-   },
-   "друзі": {
-    "lemmas": [
-     "Друзь",
-     "друг",
-     "друза"
-    ],
-    "stress": [
-     "дру́зі"
-    ],
-    "name": "perhaps"
-   },
-   "дуже": {
-    "lemmas": [
-     "дуже",
-     "дужий"
-    ],
-    "stress": [
-     "ду́же"
-    ]
-   },
-   "дякувати": {
-    "lemmas": [
-     "дякувати"
-    ],
-    "stress": [
-     "дя́кувати",
-     "дякува́ти"
-    ]
-   },
-   "дякую": {
-    "lemmas": [
-     "дякувати"
-    ],
-    "stress": [
-     "дя́кую",
-     "дяку́ю"
-    ]
-   },
-   "живу": {
-    "lemmas": [
-     "живий",
-     "жити"
-    ],
-    "stress": [
-     "живу́"
-    ]
-   },
-   "жити": {
-    "lemmas": [
-     "жити"
-    ],
-    "stress": [
-     "жи́ти"
-    ]
-   },
-   "журнал": {
-    "lemmas": [
-     "журнал"
-    ],
-    "stress": [
-     "журна́л"
-    ]
-   },
-   "жінка": {
-    "lemmas": [
-     "жінка"
-    ],
-    "stress": [
-     "жі́нка"
-    ]
-   },
-   "звати": {
-    "lemmas": [
-     "звати"
-    ],
-    "stress": [
-     "зва́ти"
-    ]
-   },
-   "києві": {
-    "lemmas": [
-     "Кий",
-     "Київ",
-     "кий"
-    ],
-    "stress": [
-     "ки́єві"
-    ],
-    "name": "always"
-   },
-   "київ": {
-    "lemmas": [
-     "Київ",
-     "кий"
-    ],
-    "stress": [
-     "ки́їв",
-     "киї́в"
-    ],
-    "name": "perhaps"
-   },
-   "ласка": {
-    "lemmas": [
-     "ласка"
-    ],
-    "stress": [
-     "ла́ска"
-    ]
-   },
-   "марія": {
-    "lemmas": [
-     "Марія"
-    ],
-    "stress": [
-     "марі́я"
-    ],
-    "name": "always"
-   },
-   "мене": {
-    "lemmas": [
-     "Мен",
-     "я"
-    ],
-    "stress": [
-     "ме́не",
-     "мене́"
-    ],
-    "name": "perhaps"
-   },
-   "побачення": {
-    "lemmas": [
-     "побачення"
-    ],
-    "stress": [
-     "поба́чення"
-    ]
-   },
-   "повторити": {
-    "lemmas": [
-     "повторити"
-    ],
-    "stress": [
-     "повтори́ти"
-    ]
-   },
-   "повторіть": {
-    "lemmas": [
-     "повторити"
-    ],
-    "stress": [
-     "повторі́ть"
-    ]
-   },
-   "подруга": {
-    "lemmas": [
-     "подруга"
-    ],
-    "stress": [
-     "по́друга"
-    ]
-   },
-   "село": {
-    "lemmas": [
-     "село"
-    ],
-    "stress": [
-     "село́"
-    ]
-   },
-   "україна": {
-    "lemmas": [
-     "Україна",
-     "україна"
-    ],
-    "stress": [
-     "украї́на"
-    ],
-    "name": "perhaps"
-   },
-   "хліб": {
-    "lemmas": [
-     "хліб"
-    ],
-    "stress": []
-   },
-   "чоловік": {
-    "lemmas": [
-     "чоловік"
-    ],
-    "stress": [
-     "чолові́к"
-    ]
-   },
-   "школа": {
-    "lemmas": [
-     "Школа",
-     "школа"
-    ],
-    "stress": [
-     "шко́ла"
-    ],
-    "name": "perhaps"
-   },
-   "як": {
-    "lemmas": [
-     "як"
-    ],
-    "stress": []
-   },
-   "їжа": {
-    "lemmas": [
-     "їжа"
-    ],
-    "stress": [
-     "ї́жа"
-    ]
-   }
-  },
-  "russianisms": [],
-  "phrases": [],
-  "right": []
- }
 }
