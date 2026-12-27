@@ -153,10 +153,10 @@ export const lesson: Lesson = {
   sounds: Object.fromEntries(keys.map(key => [key, sound(key)])),
   cover: {
     scene: cover,
-    lead: 'Two tall men in the same grey raincoat are looking out over a wall. One is Olena’s father and the other is her older brother. Nina has to know which is which.',
+    lead: 'Two tall men in matching grey raincoats are looking over a wall. One is Olena’s father and the other is her older brother. Nina needs to tell them apart.',
     text: [
       'She has borrowed some photos from Olena, and a paper strip has slipped off one of them. It says “dad”. Before Nina gives the photos back, she wants the strip under the right man.',
-      'By the end you’ll be able to pick one person out of a group from a clue about height and a clue about hair, and give two clues of your own. A pen and a sheet of paper will be useful.',
+      'By the end of the lesson you’ll be able to pick someone out of a group using two clues, one about height and one about hair. You’ll also be able to give both clues yourself. Have a pen and paper ready.',
     ],
   },
   parts: [
@@ -165,7 +165,7 @@ export const lesson: Lesson = {
       { p: 'She has made a card for each of the four, with a name and an age.' },
       { scene: ageCards },
       { exercise: {
-        kind: 'match', name: 'Four ages', instruction: 'Use the four cards above. Match each number to the person of that age and say the number aloud.',
+        kind: 'match', name: 'Four ages', instruction: 'Use the cards above to match each age to a name. Say each number aloud.',
         pairs: [
           { left: uk('visimnadtsiat'), right: 'Olena', why: 'Olena’s card says 18.' },
           { left: uk('odynadtsiat'), right: 'Marko', why: 'Marko’s card says 11.' },
@@ -177,9 +177,9 @@ export const lesson: Lesson = {
     ] },
     { id: 'main-text', title: 'Which one is Dad?', blocks: [
       { scene: photo(false) },
-      { p: 'Mariia, Ostap and Iryna have seen the camera. The two men at the back haven’t. They bought the same raincoat in the same sale, so their clothes won’t help. The loose strip says {tato} (“dad”).' },
+      { p: 'Mariia, Ostap and Iryna have spotted the camera. The two men at the back haven’t. They bought matching raincoats in the same sale, so you can’t tell them apart by their clothes. The loose strip says {tato} (“dad”).' },
       { table: [['Nina', '{ask-dad}', 'Where’s your dad?'], ['Olena', '{clue-dad}', 'He’s tall. His hair is black.']] },
-      { p: 'Which man would you choose? Both of them are tall, so the first clue fits them both. Everything depends on the second one. In the rain Nina isn’t sure, and she points to the man on the left.' },
+      { p: 'Which man would you choose? Both are tall, so look at their hair. The rain makes it hard for Nina to see the difference. She points to the man on the left.' },
       { table: [
         ['Nina', '{is-dad}', 'Is this your dad?'],
         ['Olena', '{its-andrii}', 'No, this is my brother Andrii. His hair is short. His eyes are light.'],
@@ -187,17 +187,17 @@ export const lesson: Lesson = {
       ] },
       { p: 'How does Olena know about the eyes? She’s already looking at the next photo.' },
       { scene: photo(true) },
-      { p: 'Now the men have turned round. Andrii is on the left. Bohdan, Olena’s father, is on the right. If Olena’s lines were covered, could you still give Nina both clues about him?' },
+      { p: 'Now the men have turned round. Andrii is on the left. Bohdan, Olena’s father, is on the right. Cover Olena’s lines and give Nina both clues about Bohdan.' },
     ] },
     { id: 'endings', title: 'One clue for two men', blocks: [
       { p: '{he-tall} “He’s tall.” You can say that about either man. {his-short} “His hair is short.” That’s true of both as well. {his-black} “His hair is black.” Now only Bohdan is left, because Andrii’s hair is dark brown.' },
       { p: 'Andrii’s wife Iryna is on the right of the photo, and she’s nearly as tall as the men. {she-tall} “She’s tall.” Her hair comes down past her shoulders. {her-long} “Her hair is long.”' },
-      { p: 'The word for “tall” wasn’t quite the same for Iryna. Words like “tall” and “black” are adjectives, and in Ukrainian their endings change. The noun or pronoun they describe decides which ending you need. In the table, the line stands for the part of the word that stays the same.' },
+      { p: 'Did you hear the ending of the word for “tall” change when we described Iryna? Words like “tall” and “black” are adjectives. In Ukrainian, the ending of an adjective depends on the noun or pronoun it describes. In the table, the line stands for the part of the word that stays the same.' },
       { head: ['Describing', 'Ending', 'Example'], table: [
         ['masculine', '**__ий**', '{he-tall}'], ['feminine', '**__а**', '{she-tall}'], ['neuter', '**__е**', '{his-black}'],
       ] },
-      { p: 'Why neuter for a man’s hair? Because the adjective describes the hair and not the man. {volossia} (“hair”) is a neuter noun, and it’s singular however much of it there is. From **його́** (“his”) to **її́** (“her”) only the owner changes. The hair still needs **е**.' },
-      { p: 'Ostap, Olena’s grandfather, has something nobody else in the photo has. {his-beard-long} “His beard is long.” Which gender must {boroda} (“beard”) be? The **а** at the end of **до́вга** tells you. It’s feminine, even on a man.' },
+      { p: 'Why is the ending neuter when we’re talking about Bohdan? The adjective describes his hair. The noun {volossia} (“hair”) is singular and neuter. Whether you say **його́** (“his”) or **її́** (“her”), the adjective still ends in **е**.' },
+      { p: 'Only Ostap, Olena’s grandfather, has a beard in this photo. {his-beard-long} “His beard is long.” What gender is the noun {boroda} (“beard”)? The **а** at the end of **до́вга** tells you it’s feminine.' },
       { exercise: {
         kind: 'quiz', name: 'The person in the ring', instruction: 'Look at the ring in each picture and choose the only line that fits. Then say it aloud.',
         questions: [
@@ -213,16 +213,16 @@ export const lesson: Lesson = {
         ],
       } },
       { heading: 'A tall man at a low entrance' },
-      { p: 'There are two entrances in the photos as well. The word **вхід** (“entrance”) is masculine, so the adjectives look the same as they do for a man. Andrii can walk through the first one with an umbrella up. At the second he has to bend down.' },
+      { p: 'Look at the two entrances. The word **вхід** (“entrance”) is masculine, so the adjectives take the same endings as they do for a man. Andrii can walk through the first entrance with his umbrella up. At the second he has to duck.' },
       { pictures: [{ ...doorway(false), caption: '{gate} “The entrance is high.”' }, { ...doorway(true), caption: '{low-gate} “The entrance is low.”' }] },
-      { p: 'So {vysokyi} is both “tall” and “high”, and **низьки́й** is “low”. It’s safest to keep the second word for things. Said about a person, it can come across as an insult. If somebody isn’t tall, you can say {not-tall} “He isn’t tall.”' },
+      { p: 'Use {vysokyi} for both a tall man and a high entrance. The opposite of “high” is **низьки́й** (“low”). Keep it for things. Using it to describe a person’s height can sound insulting. For a man, you can say {not-tall} “He isn’t tall.”' },
     ] },
     { id: 'details', title: 'Up close', blocks: [
       { scene: scene('magnifying-glass') },
-      { p: 'Some clues only work when you’re near enough to see them. Ostap has all five of these.' },
+      { p: 'Take a closer look at Ostap’s face. Compare the picture of one eye with the picture of both eyes.' },
       { words: (['volossia', 'oblychchia', 'oko', 'ochi', 'boroda'] as const).map((key, i) => ({
         ...cards(key)[0], image: close((['hair', 'face', 'eye', 'eyes', 'beard'] as const)[i]) })) },
-      { p: 'The plural {ochi} (“eyes”) is irregular. The **к** of {oko} has turned into **ч**. In the plural the adjective ends in **і**, as in {eyes-light} “The eyes are light.” That line is worth learning as it stands, and so is {eyes-dark} “The eyes are dark.”' },
+      { p: 'The plural {ochi} (“eyes”) is irregular. The **к** in {oko} changes to **ч**. Listen for the ending **і** on the adjective in both examples. {eyes-light} “The eyes are light.” {eyes-dark} “The eyes are dark.” Learn each pair of words together.' },
       { p: 'Here are five details from other photos in the album. Each belongs to a different person.' },
       { scene: five },
       { exercise: {
@@ -243,8 +243,8 @@ export const lesson: Lesson = {
       { words: [
         { ...cards('dovhyi')[0], image: lock('dark') }, { ...cards('korotkyi')[0], image: lock('dark', false) },
       ] },
-      { p: 'Is black hair dark too? Of course, but if you say **те́мне**, people will usually think of brown. For hair, **сві́тле** means “fair”. For eyes, **сві́тлі** can be blue, grey or green.' },
-      { p: 'Beside {volossia} every one of these words ends in **е**.' },
+      { p: 'Black hair is dark too, but **те́мне** usually suggests brown hair. For hair, **сві́тле** means “fair”. For eyes, **сві́тлі** means “light”. Light eyes can be blue, grey or green.' },
+      { p: 'When these adjectives describe {volossia}, they all end in **е**.' },
       { list: cards('hair-dark', 'hair-fair', 'hair-long', 'hair-short') },
       { exercise: {
         kind: 'quiz', name: 'The right ending', instruction: 'Decide what the adjective describes and complete the line. Then read the whole line aloud.',
@@ -257,10 +257,10 @@ export const lesson: Lesson = {
       } },
     ] },
     { id: 'hand', title: 'Two captions by hand', blocks: [
-      { p: 'In italics these two captions are *волосся довге* and *борода довга*. You can hear them both. {hair-long} {beard-long} The **д** has a tail like *g*, and the **г** looks a little like a backwards *s*. In joined writing the two captions become two smooth lines.' },
+      { p: 'Read the two captions in italics, *волосся довге* and *борода довга*. Then listen. {hair-long} {beard-long} The **д** has a tail like *g*, and the **г** looks a little like a backwards *s*. Look at how the letters join in the handwritten captions below.' },
       { scene: joined('волосся довге') },
       { scene: joined('борода довга') },
-      { p: 'Once you’ve copied each caption, can you cover the models and write both again from memory? The last letter of each adjective is the one to check, **е** for hair and **а** for a beard.' },
+      { p: 'Copy each caption by hand. Cover both examples and write them again from memory. Check the last letter of each adjective. It should be **е** for hair and **а** for a beard.' },
       { exercise: {
         kind: 'quiz', name: 'Three heads from behind', instruction: 'Read the handwritten caption and choose the head it describes.',
         questions: [
@@ -277,7 +277,7 @@ export const lesson: Lesson = {
       { p: 'Who’s the {khlopchyk} (“little boy”) in green? It’s Andrii, about twenty years ago. {little} “He’s little.” The man beside him is Ostap, long before his beard turned grey. {his-beard-black} “His beard is black.”' },
       { p: 'Andrii has a daughter of his own now. Sofiia is three. Here she is beside Marko, her father’s younger brother.' },
       { words: [{ ...cards('khlopchyk')[0], image: twoChildren.boy }, { ...cards('divchynka')[0], image: twoChildren.girl }] },
-      { p: 'And who is Denys to the two of them? A {rodych} (“relative”). Olena could introduce him with {relative} “This is my relative.” But {cousin} (“male cousin”) says more.' },
+      { p: 'Denys is a {rodych} (“relative”) of both Marko and Sofiia. Olena could introduce him by saying {relative} “This is my relative.” She can be more specific about how he’s related to her. He’s her {cousin} (“male cousin”).' },
       { p: 'Who in the family has fair hair? You know about Iryna. And Marko’s hair? {also-fair} “It’s also fair.” Here {vono} (“it”) stands for the hair, so the adjective ends in **е** again.' },
       { scene: fair },
       { heading: 'The family on the cover' },
@@ -293,7 +293,7 @@ export const lesson: Lesson = {
     { id: 'return', title: 'The strip goes back', blocks: [
       { p: 'Nina wants to be sure this time. Olena covers the names and gives her one description after another.' },
       { exercise: {
-        kind: 'quiz', name: 'Who is it?', instruction: 'Read each description and choose the person. After the last one, pick one of the three and describe him aloud from memory.',
+        kind: 'quiz', name: 'Who is it?', instruction: 'Choose the man who fits each description. When you’ve finished, describe one of the three men aloud from memory.',
         questions: [
           who(['his-beard-long'], 2, ['Bohdan has a moustache but no beard.', 'Andrii has no beard.', 'Ostap is the one with the long beard.']),
           who(['he-tall', 'his-short', 'eyes-light'], 1, ['Bohdan is tall and his hair is short too, but his eyes are dark.', 'Andrii is tall, with short hair and light eyes.', 'Ostap’s eyes are dark, and he isn’t as tall as the other two.']),
@@ -303,22 +303,22 @@ export const lesson: Lesson = {
       { scene: restored },
       { p: 'The strip is back where it belongs. Now it’s your turn to give the clues.' },
       { heading: 'Two clues are enough' },
-      { p: 'With a partner, one of you secretly chooses somebody in the photo and gives one clue about height and one about hair. The other points. If two people still fit, it takes one more clue. After that you swap.' },
-      { p: 'On your own, you could describe Iryna in two short sentences before you look at the next line.' },
+      { p: 'With a partner, choose someone in the photo without saying who it is. Give one clue about height and one about hair. Ask your partner to point to the person you mean. If the clues fit more than one person, give another clue. Then swap roles.' },
+      { p: 'On your own, cover the next line. Describe Iryna aloud in two short sentences, one about her height and one about her hair. Then uncover the line and compare your answer.' },
       { p: '{she-tall} {her-long}' },
-      { p: 'You can also describe somebody you know. Is that person tall? Is the hair long or short, dark or fair?' },
+      { p: 'For more practice, describe someone you know. Are they tall? Is their hair long or short, dark or fair?' },
       { heading: 'A face in your purse' },
       { p: 'Nina pays for the copies with a 200-hryvnia note. On the front is the {oblychchia} (“face”) of the poet Lesia Ukrainka. On the back is the entrance tower of [Lutsk Castle](https://bank.gov.ua/ua/uah/obig-banknote/200_2019), where Olena took her photos.' },
       { p: 'The historian Mykhailo Hrushevsky is on the [50-hryvnia note](https://bank.gov.ua/ua/uah/obig-banknote/50_2019). Which of the lines about Ostap would suit him too? {his-beard-long}' },
-      { p: 'A bank can’t decide who is **краси́вий** (“beautiful”). That’s a matter of taste, and in Ukrainian the word suits men as well as women. About your favourite actor you might say {he-handsome} “He’s handsome.” About an actress it’s {she-beautiful} “She’s beautiful.” The ending changes as it does in **висо́ка**.' },
+      { p: 'The adjective **краси́вий** (“beautiful”) can describe a man or a woman. Who you find beautiful is a matter of taste. In English we often say “handsome” for a man. Think of a favourite actor. You might say {he-handsome} “He’s handsome.” For an actress, you might say {she-beautiful} “She’s beautiful.” Notice how the ending changes, just as it did in **висо́ка**.' },
     ] },
     { id: 'words', title: 'Words for a description', blocks: [
       { heading: 'To use' },
       { list: cards('volossia', 'oko', 'ochi', 'vysokyi', 'dovhyi', 'korotkyi', 'chornyi', 'temnyi', 'svitlyi') },
-      { p: '**Низьки́й** (“low”) is the opposite of “high”, and {korotkyi} is the opposite of “long”. For a person who isn’t tall, use {not-tall} “He isn’t tall.”' },
+      { p: '**Низьки́й** (“low”) is the opposite of “high”, and {korotkyi} is the opposite of “long”. To say that a man isn’t tall, use {not-tall} “He isn’t tall.”' },
       { heading: 'To recognise' },
       { list: cards('oblychchia', 'boroda') },
-      { p: '**Краси́вий** (“beautiful”) is for men, women and things.' },
+      { p: '**Краси́вий** (“beautiful”) can describe men, women and things. Change the ending to match the noun.' },
       { heading: 'From earlier lessons' },
       { list: cards('tato', 'yoho', 'vono', 'malenkyi', 'takozh', 'rodych', 'cousin', 'khlopchyk', 'divchynka') },
       { exercise: {

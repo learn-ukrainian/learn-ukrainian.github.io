@@ -50,3 +50,33 @@ Anna Ohoiko reads the numbers, **воло́сся**, **о́чі**, **обли́�
 **Низьки́й** and **краси́вий** have no recording on their own and are heard only in **Вхід низьки́й** and **Він краси́вий**. In the only recordings we found, the stressed vowel is too close to the speaker’s **і**. The reasons are in `voices.tsv`.
 
 VESUM supplies the forms. ULIF supplies the stress, including **о́чі** under **о́ко**. For **його́** the course keeps its own reading, because ULIF has the stress only for another word with the same letters.
+
+## English edit
+
+Editor: gpt-6.3-astra
+
+- Cover, opening — “matching grey raincoats” gives each man his own coat.
+- Cover, aim — separate finding someone from giving clues and ask for pen and paper.
+- Exercise 1 — name the two things to match, age and name.
+- First photo — explain why the coats are no help.
+- Nina’s guess — direct attention to the hair before Nina points.
+- Second photo — ask the learner to recall both clues about Bohdan.
+- Endings table — point out the change the learner can hear in “tall”.
+- Hair — show why the adjective keeps its ending when the owner changes.
+- Beard — ask about the gender of the noun.
+- Entrances — use Andrii’s umbrella and the way he ducks to show the difference.
+- Height — pair “tall” and “high” with examples and explain when “low” can offend.
+- Close-ups — give the learner a reason to compare the two eye pictures.
+- Eyes — ask the learner to listen for the plural ending in both phrases.
+- Shade — distinguish “fair” for hair from “light” for eyes.
+- Hair adjectives — explain the ending through what the words describe.
+- Handwriting models — direct attention to the joins.
+- Copying — give the steps in order, including how to check the endings.
+- Denys — make clear whose cousin he is.
+- Exercise 7 — separate the three choices from the one spoken description.
+- Partner practice — spell out who points and when to swap.
+- Solo practice — cover the example before speaking and compare afterwards.
+- Extra practice — use “they” and “their” for someone the learner knows.
+- Favourite actor — explain why English uses “handsome” in the first example.
+- Word list, height — match the prompt to the example about a man.
+- Word list, beauty — remind the learner to change the ending.
