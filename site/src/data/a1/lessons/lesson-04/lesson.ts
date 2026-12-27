@@ -290,7 +290,7 @@ export const words = {
 
 const listed = new Intl.ListFormat('en-GB', { type: 'conjunction' });
 /** One plain name for a recording in the credits: “good, kind” is “good”, and a full stop would end the list. */
-const named = ({ en }: Recording) => `“${en.split(', ')[0].replace(/\.$/, '')}”`;
+const named = ({ en }: Recording) => (en.startsWith('the vowel') ? en : `“${en.split(', ')[0].replace(/\.$/, '')}”`);
 const linked = (items: Recording[]) => listed.format(items.map((item) => `[${named(item)}](${encodeURI(item.source).replace('?', '%3F')})`));
 const everyRecording = [...Object.values<Recording>(recordings).filter(({ parts }) => !parts), please];
 /** What one speaker reads: each recording by its English name, linked to its own page on Wikimedia Commons. */
