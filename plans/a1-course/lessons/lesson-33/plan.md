@@ -13,11 +13,11 @@ The shop is small, and the same assistant works at the counter and the till. She
 | Step | English | Ukrainian |
 | --- | --- | --- |
 | 1 | From the market to the shop | Ри́нок, паке́т, грам |
-| 2 | Three things on the list | Пля́шка води́ й де́сять яє́ць |
-| 3 | Dairy and the rest | Сир — моло́чний проду́кт |
-| 4 | A bottle of water, a litre of milk | Літр молока́ |
+| 2 | Three things on the list | Сир, вода́, я́йця |
+| 3 | Dairy and the rest | Мед чи ма́сло? |
+| 4 | A bottle of water, a litre of milk | Пля́шка, літр, грам |
 | 5 | What’s on the receipt? | Ось чек |
-| 6 | Your list | Де́сять яє́ць, будь ла́ска |
+| 6 | Your list | Що купу́ємо? |
 | 7 | Your turn at the till | Паке́т? — Ні, дя́кую |
 
 ## Order
@@ -55,7 +55,7 @@ Proposed `main-text` (45 Ukrainian words). A line in the text marks the walk fro
 >
 > **Assistant** — Ва́ша ре́шта — дві́сті гри́вень. Ось чек.
 >
-> **Bohdan** — Шокола́д? Ду́же до́бре. Ще оди́н шокола́д, будь ла́ска!
+> **Bohdan** — Шокола́д? Ду́же до́бре. І мені́ шокола́д, будь ла́ска!
 
 Bohdan turned down a cake in lesson 28 because he doesn’t like sweet things. Readers who remember it get a second smile. The text doesn’t explain it.
 
@@ -118,7 +118,7 @@ Every option gets a reason. After the answer the learner hears the whole line. B
 1. How much cheese does Bohdan ask for? **Дві́сті гра́мів си́ру.** ✓ · Сто гра́мів си́ру. · П’ятсо́т гра́мів си́ру.
 2. What else is on his list? **Пля́шка води́ й де́сять яє́ць.** ✓ · Кілогра́м я́блук. · Кілогра́м карто́плі.
 3. How much change does he get? **Дві́сті гри́вень.** ✓ · Три́ста гри́вень. · П’ятсо́т гри́вень.
-4. What does he buy at the very end? **Ще оди́н шокола́д.** ✓ · Паке́т. · Кілогра́м я́блук.
+4. What does he ask for at the very end? **І мені́ шокола́д.** ✓ · Паке́т, будь ла́ска. · Кілогра́м я́блук, будь ла́ска.
 
 **Exercise 4.** *Dairy*: сир, ма́сло, смета́на, молоко́. *Not dairy*: мед, яйце́, м’я́со, ковбаса́. The boxes carry a cow and a crossed-out cow, because eggs often stand beside the milk. Give the reason for *яйце* first.
 
@@ -215,7 +215,7 @@ Without a recording of a single word: none. The forms *води*, *молока*
 | Zephyr | Assistant | З вас три́ста гри́вень. |
 | Puck | Bohdan | Ось п’ятсо́т. |
 | Zephyr | Assistant | Ва́ша ре́шта — дві́сті гри́вень. Ось чек. |
-| Puck | Bohdan | Шокола́д? Ду́же до́бре. Ще оди́н шокола́д, будь ла́ска! |
+| Puck | Bohdan | Шокола́д? Ду́же до́бре. І мені́ шокола́д, будь ла́ска! |
 | Puck | You | До́брий день! Сир сві́жий? |
 | Zephyr | Assistant | Так, ду́же сві́жий! |
 | Puck | You | Дві́сті гра́мів си́ру й літр молока́, будь ла́ска. |
@@ -248,7 +248,7 @@ Without a recording of a single word: none. The forms *води*, *молока*
 | Leda | Exercises | Дві́сті гра́мів си́ру. |
 | Leda | Exercises | Пля́шка води́ й де́сять яє́ць. |
 | Leda | Exercises | Дві́сті гри́вень. |
-| Leda | Exercises | Ще оди́н шокола́д. |
+| Leda | Exercises | І мені́ шокола́д. |
 | Leda | Exercises | Три́дцять гри́вень. |
 | Leda | Exercises | Три́ста гри́вень. |
 | Leda | Exercises | Сир — сто два́дцять гри́вень. |

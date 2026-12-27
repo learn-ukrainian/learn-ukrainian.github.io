@@ -12,12 +12,12 @@ The friends say “ти” to each other. They and the waiter say “ви”. Th
 
 | Step | English | Ukrainian |
 | --- | --- | --- |
-| 1 | What goes where? | Фру́кти, о́вочі й моло́чні проду́кти |
-| 2 | A table for three | Три борщі́, будь ла́ска |
-| 3 | Order without a slip | Мені́ ри́бу, будь ла́ска |
-| 4 | Vira’s morning | Мед дороги́й, але́ ду́же сві́жий |
+| 1 | What goes where? | Фру́кти, о́вочі й молоко́ |
+| 2 | A table for three | Де Ві́ра? |
+| 3 | Order without a slip | Мені́, будь ла́ска… |
+| 4 | Vira’s morning | Ри́нок і суперма́ркет |
 | 5 | Numbers on the board | Шістдеся́т чи шістсо́т? |
-| 6 | Check the bill | Шістсо́т гри́вень |
+| 6 | Check the bill | Ось раху́нок |
 | 7 | A line for the guest book | Борщ ду́же смачни́й! |
 | 8 | Lunch is on you | Ми пла́тимо ра́зом! |
 
@@ -78,7 +78,7 @@ Nothing new. Each point gets one line from the scene and a way back to its lesso
 | Meals | На обі́д ми їмо́ борщ. | 34 |
 | At the table | Раху́нок, будь ла́ска. | 35 |
 
-*Борщ* has *щ* at the end, so several bowls are **борщі́**. After *два*, *три* and *чотири* the learner uses the word for several, as in *три груші*.
+*Борщ* has *щ* at the end, so several bowls are **борщі́**. After *два*, *три* and *чотири* the learner uses the plural ending, as in *три груші*. The stress may move, so take each pair from its recording.
 
 ## Words
 
@@ -97,9 +97,9 @@ No new words. Most of these stand in the exercises, in Vira’s morning or on th
 | 1 | GroupSort | Sort the shopping into fruit, vegetables and dairy | 11 |
 | 2 | MatchUpAloud | Match тарі́лка, ло́жка, виде́лка, ніж, скля́нка, раху́нок, меню́ and офіціа́нт | 8 |
 | 3 | Quiz | Say what the friends ordered and where Vira is | 4 |
-| 4 | FillIn | Order from the dictionary form | 6 |
+| 4 | FillIn | Choose the dictionary form or the accusative | 6 |
 | 5 | FillIn | Say who’s eating, drinking, cooking | 7 |
-| 6 | TrueFalseQuestion | Read about Vira’s morning | 5 |
+| 6 | Quiz | Read about Vira’s morning | 5 |
 | 7 | FillIn | Complete six amounts | 6 |
 | 8 | MatchUpAloud | Match four tens and four hundreds with digits | 8 |
 | 9 | Quiz | Check the bill and the change | 4 |
@@ -116,16 +116,14 @@ Every option gets a reason and the number of the lesson to go back to. After the
 3. What does Nina drink? **Ка́ву з молоко́м.** ✓ · Ка́ву без молока́. · Чай без цу́кру.
 4. What does Vira write? **Борщ гаря́чий!** ✓ · Борщ холо́дний! · Борщ дороги́й!
 
-**Exercise 4.** The dictionary form stands under the picture. The learner types.
+**Exercise 4.** Two forms each.
 
-1. ри́ба → Мені́ ___, будь ла́ска. **Мені́ ри́бу, будь ла́ска.**
-2. ка́ша → Мені́ ___, будь ла́ска. **Мені́ ка́шу, будь ла́ска.**
-3. суп → Мо́жна ___, будь ла́ска? **Мо́жна суп, будь ла́ска?**
-4. вода́ → Я п’ю ___. **Я п’ю во́ду.**
-5. рис → Да́йте, будь ла́ска, ___. **Да́йте, будь ла́ска, рис.**
-6. ло́жка → Мо́жна ___, будь ла́ска? **Мо́жна ло́жку, будь ла́ска?**
-
-If a learner types *супу* or *рису* (“some soup”, “some rice”), accept it, and show the model.
+1. Мені́ ___, будь ла́ска. (ри́ба, ри́бу) → **Мені́ ри́бу, будь ла́ска.**
+2. Я їм ___. (ка́ша, ка́шу) → **Я їм ка́шу.**
+3. ___ ду́же гаря́ча. (Ка́ша, Ка́шу) → **Ка́ша ду́же гаря́ча.**
+4. Я п’ю ___. (вода́, во́ду) → **Я п’ю во́ду.**
+5. ___ ду́же холо́дна. (Вода́, Во́ду) → **Вода́ ду́же холо́дна.**
+6. Мо́жна ___, будь ла́ска? (ло́жка, ло́жку) → **Мо́жна ло́жку, будь ла́ска?**
 
 **Exercise 5.** Two forms of the same verb each.
 
@@ -137,15 +135,15 @@ If a learner types *супу* or *рису* (“some soup”, “some rice”), 
 6. Вони́ ___ вдо́ма. (19:00) → **Вони́ вече́ряють вдо́ма.** (вече́ряє)
 7. Оста́п ___ вече́рю. → **Оста́п готу́є вече́рю.** (готу́ю)
 
-**Exercise 6.** Read first, then decide.
+**Exercise 6.** Read first, then choose.
 
-> **За́раз ра́нок. Ось ри́нок. Ві́ра купу́є помідо́ри, огірки́ й кілогра́м я́блук. А мед? Він ду́же сві́жий, але́ дороги́й: п’ятсо́т гри́вень! Ві́ра купу́є мед. А це суперма́ркет. Тут Ві́ра купу́є ковбасу́, літр молока́ й паке́т. Ковбаса́ деше́ва. Ось чек. А де кафе́? Ось воно́!**
+> **За́раз ра́нок. На сніда́нок Ві́ра їсть бутербро́д. А ось ри́нок. Ві́ра купу́є помідо́ри, огірки́ й кілогра́м я́блук. «Покажі́ть, будь ла́ска, мед!» Він ду́же сві́жий, але́ дороги́й: п’ятсо́т гри́вень! Ві́ра купу́є мед. А це суперма́ркет. Тут Ві́ра купу́є ковбасу́, літр молока́ й паке́т. Ковбаса́ деше́ва. Ось чек. А де кафе́? Ось воно́!**
 
-1. **Мед сві́жий.** ✓ true
-2. **Ковбаса́ дорога́.** false. **Ковбаса́ деше́ва.**
-3. **Ві́ра купу́є гру́ші.** false. **Ві́ра купу́є я́блука.**
-4. **Мед ко́штує п’ятсо́т гри́вень.** ✓ true
-5. **Ві́ра купу́є літр води́.** false. **Ві́ра купу́є літр молока́.**
+1. What is the honey like? **Мед ду́же сві́жий.** ✓ · Мед ду́же деше́вий.
+2. What is the sausage like? **Ковбаса́ деше́ва.** ✓ · Ковбаса́ дорога́.
+3. What fruit does Vira buy? **Ві́ра купу́є я́блука.** ✓ · Ві́ра купу́є гру́ші.
+4. How much is the honey? **Мед ко́штує п’ятсо́т гри́вень.** ✓ · Мед ко́штує п’ятдеся́т гри́вень.
+5. What does she buy in the shop? **Ві́ра купу́є літр молока́.** ✓ · Ві́ра купу́є літр води́.
 
 **Exercise 7.** Vira’s list for the next day. Two forms each.
 
@@ -223,7 +221,7 @@ No word is new, so take the recordings of single words from lessons 27–35.
 
 ### Sentences to record
 
-74 whole takes, each by one voice in one go.
+71 whole takes, each by one voice in one go.
 
 | Voice | Who | Whole take |
 | --- | --- | --- |
@@ -261,7 +259,7 @@ No word is new, so take the recordings of single words from lessons 27–35.
 | Leda | Storyteller | Офіціа́нт дає́ сіль. |
 | Leda | Storyteller | Ось гро́ші. |
 | Leda | Storyteller | Продаве́ць продає́ я́йця, а Ві́ра купу́є мед. |
-| Leda | Storyteller | За́раз ра́нок. Ось ри́нок. Ві́ра купу́є помідо́ри, огірки́ й кілогра́м я́блук. А мед? Він ду́же сві́жий, але́ дороги́й: п’ятсо́т гри́вень! Ві́ра купу́є мед. А це суперма́ркет. Тут Ві́ра купу́є ковбасу́, літр молока́ й паке́т. Ковбаса́ деше́ва. Ось чек. А де кафе́? Ось воно́! |
+| Leda | Storyteller | За́раз ра́нок. На сніда́нок Ві́ра їсть бутербро́д. А ось ри́нок. Ві́ра купу́є помідо́ри, огірки́ й кілогра́м я́блук. «Покажі́ть, будь ла́ска, мед!» Він ду́же сві́жий, але́ дороги́й: п’ятсо́т гри́вень! Ві́ра купу́є мед. А це суперма́ркет. Тут Ві́ра купу́є ковбасу́, літр молока́ й паке́т. Ковбаса́ деше́ва. Ось чек. А де кафе́? Ось воно́! |
 | Zephyr | A guest at the next table | Скі́льки ко́штує бутербро́д? |
 | Zephyr | A guest at the next table | Дороги́й бутербро́д! |
 | Puck | Waiter | П’ятсо́т гри́вень! |
@@ -270,10 +268,10 @@ No word is new, so take the recordings of single words from lessons 27–35.
 | Leda | Exercises | Ка́ву з молоко́м. |
 | Leda | Exercises | Борщ гаря́чий! |
 | Leda | Exercises | Мені́ ри́бу, будь ла́ска. |
-| Leda | Exercises | Мені́ ка́шу, будь ла́ска. |
-| Leda | Exercises | Мо́жна суп, будь ла́ска? |
+| Leda | Exercises | Я їм ка́шу. |
+| Leda | Exercises | Ка́ша ду́же гаря́ча. |
+| Leda | Exercises | Вода́ ду́же холо́дна. |
 | Leda | Exercises | Я п’ю во́ду. |
-| Leda | Exercises | Да́йте, будь ла́ска, рис. |
 | Leda | Exercises | Мо́жна ло́жку, будь ла́ска? |
 | Leda | Exercises | Оле́на їсть борщ. |
 | Leda | Exercises | Ми їмо́ ри́бу. |
@@ -282,13 +280,10 @@ No word is new, so take the recordings of single words from lessons 27–35.
 | Leda | Exercises | Ми обі́даємо ра́зом. |
 | Leda | Exercises | Вони́ вече́ряють вдо́ма. |
 | Leda | Exercises | Оста́п готу́є вече́рю. |
-| Leda | Exercises | Мед сві́жий. |
-| Leda | Exercises | Ковбаса́ дорога́. |
+| Leda | Exercises | Мед ду́же сві́жий. |
 | Leda | Exercises | Ковбаса́ деше́ва. |
-| Leda | Exercises | Ві́ра купу́є гру́ші. |
 | Leda | Exercises | Ві́ра купу́є я́блука. |
 | Leda | Exercises | Мед ко́штує п’ятсо́т гри́вень. |
-| Leda | Exercises | Ві́ра купу́є літр води́. |
 | Leda | Exercises | Ві́ра купу́є літр молока́. |
 | Leda | Exercises | пля́шка води́ |
 | Leda | Exercises | де́сять яє́ць |

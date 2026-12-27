@@ -13,11 +13,11 @@ They’re strangers, so both say “ви”. The market man has no name in the l
 | Step | English | Ukrainian |
 | --- | --- | --- |
 | 1 | What’s on the tags? | Со́рок гри́вень, сімдеся́т гри́вень |
-| 2 | Everything is sweet | Цибу́ля теж соло́дка! |
+| 2 | Everything is sweet | Я́блуко, помідо́р, цибу́ля |
 | 3 | One costs, many cost | Ко́штує, ко́штують |
-| 4 | A kilo of apples | Кілогра́м я́блук |
-| 5 | Who’s buying what? | Ні́на купу́є фру́кти |
-| 6 | A list with amounts | Два кілогра́ми карто́плі |
+| 4 | A kilo of apples | Бага́то чи ма́ло? |
+| 5 | Who’s buying what? | Що купу́єте? |
+| 6 | A list with amounts | О́вочі й фру́кти |
 | 7 | Your turn at the stall | Це все? — Так, це все |
 
 ## Order
@@ -84,7 +84,7 @@ The form after an amount is called the **genitive**. Say the name once. English 
 
 **Counting kilos.** The pattern is the one from *гривня, гривні, гривень*: **оди́н кілогра́м, два кілогра́ми, п’ять кілогра́мів**. For less there’s **сто гра́мів** and **дві́сті гра́мів**.
 
-**Buying.** *Купувати* works like *малювати*: **я купу́ю, ти купу́єш, він купу́є, ми купу́ємо, ви купу́єте, вони́ купу́ють**. The thing you buy is in the accusative of lesson 29: **Я купу́ю ри́бу.** Several things stay as on the list: **Ні́на купу́є фру́кти.**
+**Buying.** In *купувати* the *-ува-* turns into *-у-*, as in **Марко́ малю́є.** from lesson 24. Give all six forms, because lesson 24 showed only that one: **я купу́ю, ти купу́єш, він купу́є, ми купу́ємо, ви купу́єте, вони́ купу́ють**. The thing you buy is in the accusative of lesson 29: **Я купу́ю ри́бу.** Several things stay as on the list: **Ні́на купу́є фру́кти.**
 
 **Polite at the stall.** **Покажі́ть, будь ла́ска, гру́ші.** means “Please show me”. **Да́йте, будь ла́ска, паке́т.** is known from lesson 27. **Це все.** closes the purchase. The learner needs no other form of *весь* yet.
 
@@ -211,7 +211,7 @@ Without a recording of a single word: продавчиня, покупни́ця
 
 ### Sentences to record
 
-75 whole takes, each by one voice in one go.
+76 whole takes, each by one voice in one go.
 
 | Voice | Who | Whole take |
 | --- | --- | --- |
@@ -241,6 +241,7 @@ Without a recording of a single word: продавчиня, покупни́ця
 | Zephyr | Nina | Скі́льки ко́штує полуни́ця? |
 | Zephyr | Nina | Покажі́ть, будь ла́ска, гру́ші. |
 | Zephyr | Nina | Да́йте, будь ла́ска, паке́т. |
+| Leda | Storyteller | Марко́ малю́є. |
 | Leda | Storyteller | Скі́льки ко́штує кілогра́м? |
 | Leda | Storyteller | Скі́льки ко́штують помідо́ри? |
 | Leda | Storyteller | Скі́льки ко́штує карто́пля? |

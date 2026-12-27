@@ -14,9 +14,9 @@ The waitress is a stranger, so everyone at the table says “ви” to her and 
 | --- | --- | --- |
 | 1 | What was for lunch? | Сніда́нок, обі́д, вече́ря |
 | 2 | Dinner for three | До́брий ве́чір! Ось меню́ |
-| 3 | Something’s missing | Мо́жна ло́жку, будь ла́ска? |
+| 3 | Something’s missing | Де ло́жка? |
 | 4 | Reading the menu | Скі́льки ко́штує борщ? |
-| 5 | Who pays? | Ні, я плачу́! |
+| 5 | Who pays? | Ка́ртка чи готі́вка? |
 | 6 | Three words on the bill | Ду́же сма́чно! Дя́кую! |
 | 7 | First the guest, then the waiter | Що замовля́єте? |
 
@@ -36,7 +36,7 @@ Estimated total **56 minutes**. Explanations and directions in English. Only the
 
 ## Conversation
 
-Proposed `main-text` (48 Ukrainian words). A line in the text marks the end of the meal.
+Proposed `main-text` (47 Ukrainian words). A line in the text marks the end of the meal.
 
 > **Waitress** — До́брий ве́чір! Ось меню́. Що замовля́єте?
 >
@@ -56,7 +56,7 @@ Proposed `main-text` (48 Ukrainian words). A line in the text marks the end of t
 >
 > **Bohdan** — Ні, я плачу́!
 >
-> **Waitress** — Перепро́шую! Раху́нок пла́тить па́ні Марі́я.
+> **Waitress** — Перепро́шую! Пла́тить па́ні Марі́я.
 
 Mariia is at the till with her purse open. She waves.
 
@@ -95,7 +95,7 @@ Mariia is at the till with her purse open. She waves.
 
 **Returns** — дя́кувати, прі́звище, бува́й, приє́мно, норма́льно, воно́, ви́бачити, наш, бу́ти, нема́є, перепро́шувати, молоко́, дев’ятсо́т, дороги́й, весь, літр, ре́шта, сніда́нок, обі́д, вече́ря, вече́ряти, бутербро́д, сіль, сма́чно, стра́ва, пе́рець, йо́гурт, си́рник, яє́чня.
 
-- The table is booked. **Ва́ше прі́звище? — Ковале́нко.** Then **Ду́же приє́мно!**
+- The table is booked. **Ва́ше прі́звище? — Ковале́нко.** Then **Дя́кую! Ось ваш сто́лик.** Nina looks round: **Тут ду́же приє́мно!**
 - **Ми вече́ряємо ра́зом. Це наш сто́лик.** under the three at the window.
 - **Ви́бачте, пе́рець є? — Ні, нема́є. Є ті́льки сіль.** Nina asks the waitress.
 - The menu has three parts, *Сніданок*, *Обід* and *Вечеря*, with *яєчня*, *сирники*, *йогурт*, *бутерброд* and *молоко*. *Страва* and *перець* stand in exercise 1 and on the table.
@@ -123,16 +123,16 @@ Every option gets a reason. After the answer the learner hears the whole line. B
 
 1. What does Nina order? **Борщ і варе́ники.** ✓ · Ри́бу й сала́т. · Борщ і ри́бу.
 2. What’s missing on her side of the table? **Ло́жка** ✓ · Сіль · Пля́шка
-3. Why does she order so much? **Я ду́же голо́дна!** ✓ · Я ду́же холо́дна! · Я не голо́дна.
-4. Who pays in the end? **Раху́нок пла́тить па́ні Марі́я.** ✓ · Раху́нок пла́тить Богда́н. · Раху́нок пла́тить Ні́на.
+3. Why does she order so much? **Я ду́же голо́дна!** ✓ · Я ду́же весе́ла! · Я не голо́дна.
+4. Who pays in the end? **Пла́тить па́ні Марі́я.** ✓ · Пла́тить Богда́н. · Пла́тить Ні́на.
 
-**Exercise 4.** The picture shows what’s missing, with its name. Two forms each, except in item 5, which offers two different things.
+**Exercise 4.** The picture shows what’s missing, with its name in items 1–4 and without it in item 5. Two forms each, except in item 5, which offers two different things.
 
 1. ло́жка. Мо́жна ___, будь ла́ска? → **Мо́жна ло́жку, будь ла́ска?** (ло́жка)
 2. виде́лка. Мо́жна ___, будь ла́ска? → **Мо́жна виде́лку, будь ла́ска?** (виде́лка)
 3. тарі́лка. Мо́жна ___, будь ла́ска? → **Мо́жна тарі́лку, будь ла́ска?** (тарі́лка)
 4. скля́нка. Мо́жна ___ води́, будь ла́ска? → **Мо́жна скля́нку води́, будь ла́ска?** (скля́нка)
-5. ніж. Мо́жна ___, будь ла́ска? → **Мо́жна ніж, будь ла́ска?** (сіль)
+5. (a knife) Мо́жна ___, будь ла́ска? → **Мо́жна ніж, будь ла́ска?** (сіль)
 
 **Exercise 5.** Print this menu.
 
@@ -219,7 +219,7 @@ Without a recording of a single word: столо́ві при́лади. The sou
 
 ### Sentences to record
 
-68 whole takes, each by one voice in one go.
+69 whole takes, each by one voice in one go.
 
 | Voice | Who | Whole take |
 | --- | --- | --- |
@@ -232,7 +232,7 @@ Without a recording of a single word: столо́ві при́лади. The sou
 | Leda | Waitress | Ось ваш раху́нок. Ка́ртка чи готі́вка? |
 | Zephyr | Nina | Ка́ртка. Я плачу́! |
 | Puck | Bohdan | Ні, я плачу́! |
-| Leda | Waitress | Перепро́шую! Раху́нок пла́тить па́ні Марі́я. |
+| Leda | Waitress | Перепро́шую! Пла́тить па́ні Марі́я. |
 | Leda | Waitress | До́брий ве́чір! Що замовля́єте? |
 | Puck | You | До́брий ве́чір! Борщ і сала́т, будь ла́ска. |
 | Leda | Waitress | А що ви п’єте́? |
@@ -248,10 +248,11 @@ Without a recording of a single word: столо́ві при́лади. The sou
 | Puck | You | Ось ваш раху́нок. Чоти́риста гри́вень. |
 | Zephyr | Nina | Ось моя́ ка́ртка. Дя́кую! |
 | Leda | Waitress | Ва́ше прі́звище? |
-| Leda | Waitress | Ду́же приє́мно! |
+| Leda | Waitress | Дя́кую! Ось ваш сто́лик. |
 | Leda | Waitress | Ва́ша пі́ца гото́ва! |
 | Leda | Waitress | Ні, нема́є. Є ті́льки сіль. |
 | Zephyr | Nina | Тут є сто́лик? |
+| Zephyr | Nina | Тут ду́же приє́мно! |
 | Zephyr | Nina | Ковале́нко. |
 | Zephyr | Nina | Ви́бачте, пе́рець є? |
 | Zephyr | Nina | Дя́кую, це все. |
@@ -274,7 +275,7 @@ Without a recording of a single word: столо́ві при́лади. The sou
 | Puck | Bohdan | Я голо́дний. |
 | Leda | Exercises | Борщ і варе́ники. |
 | Leda | Exercises | Я ду́же голо́дна! |
-| Leda | Exercises | Раху́нок пла́тить па́ні Марі́я. |
+| Leda | Exercises | Пла́тить па́ні Марі́я. |
 | Leda | Exercises | Дві́сті гри́вень. |
 | Leda | Exercises | Чай, будь ла́ска. |
 | Leda | Exercises | На десе́рт моро́зиво. |

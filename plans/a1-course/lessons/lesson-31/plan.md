@@ -14,8 +14,8 @@ Nina and Vira are friends and say “ти”. Vira says “ви” to Bohdan.
 | --- | --- | --- |
 | 1 | Numbers you know | Одина́дцять, п’ятна́дцять |
 | 2 | Ninety-nine or sixty-six? | Скі́льки ко́штує кни́жка? |
-| 3 | From sixty to a hundred | Шістдеся́т, сімдеся́т… |
-| 4 | Up to a thousand | Дві́сті, три́ста… |
+| 3 | From sixty to a hundred | Де́сять, два́дцять, три́дцять… |
+| 4 | Up to a thousand | Ду́же бага́то! |
 | 5 | One hryvnia, two hryvnias | Гри́вня, гри́вні, гри́вень |
 | 6 | A price by hand | Сто гри́вень |
 | 7 | Your turn at the stall | Скі́льки ко́штує торт? |
@@ -85,7 +85,7 @@ No soft sign stands in the middle of these words: *п’ять*, but *п’ят�
 
 *Гривень* is by far the most common on price tags. Its name comes in the next lesson. With a number such as 21 or 62 the last word decides. That’s a note for curious learners, and no exercise asks for it.
 
-**Два or дві.** *Гривня* is a “she” word, so it’s **дві гри́вні**, like **дві гру́ші**. Words for “he” and “it” take *два*: **два бана́ни**, **два я́блука**. *Три* and *чотири* never change.
+**Два or дві.** *Гривня* is a “she” word, so it’s **дві гри́вні**, like **дві гру́ші**. Words for “he” and “it” take *два*: **два бана́ни**, **два я́блука**. *Три* and *чотири* don’t change for gender.
 
 ## Words
 
@@ -108,8 +108,8 @@ All fourteen numbers belong to one closed set. The learner hears and writes ever
 | 2 | Quiz | Say what things cost at the stall | 4 |
 | 3 | Quiz | Hear a number from 60 to 100, choose the tag | 5 |
 | 4 | Quiz | Hear a number from 200 to 1,000, choose the tag | 7 |
-| 5 | TypeWords | Write шістдеся́т, сімдеся́т, вісімдеся́т, дев’яно́сто, сто, дві́сті and ти́сяча by ear | 7 |
-| 6 | TypeWords | Write три́ста, чоти́риста, п’ятсо́т, шістсо́т, сімсо́т, вісімсо́т and дев’ятсо́т by ear | 7 |
+| 5 | TypeWords | Write шістдеся́т, сімдеся́т, вісімдеся́т, дев’яно́сто and сто by ear | 5 |
+| 6 | TypeWords | Write дві́сті, три́ста, чоти́риста, п’ятсо́т, шістсо́т, сімсо́т, вісімсо́т, дев’ятсо́т and ти́сяча by ear | 9 |
 | 7 | GroupSort | Sort ten numbers under гри́вня, гри́вні and гри́вень | 10 |
 | 8 | FillIn | Choose два or дві | 5 |
 | 9 | DialogueBox | Ask three prices, buy a book and pay | 8 |

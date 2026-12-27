@@ -13,10 +13,10 @@ Nina says “ви” to both. They say “ти” to her.
 | Step | English | Ukrainian |
 | --- | --- | --- |
 | 1 | What’s in the fridge? | Смета́на, ма́сло, ковбаса́ |
-| 2 | Breakfast at Hanna’s | Ось ще си́рники! |
+| 2 | Breakfast at Hanna’s | До́брого ра́нку, Ні́но! |
 | 3 | Three meals | На сніда́нок, на обі́д, на вече́рю |
-| 4 | Who cooks, who eats | Оста́п готу́є вече́рю |
-| 5 | Good food, well said | Смачни́й борщ. Ду́же сма́чно! |
+| 4 | Who cooks, who eats | Ми вдо́ма ра́зом |
+| 5 | Good food, well said | Сма́чно чи смачни́й? |
 | 6 | A menu for the fridge | На обі́д борщ |
 | 7 | Hanna wants to know | Що ти їси́ на сніда́нок? |
 
@@ -157,7 +157,7 @@ Every option gets a reason. After the answer the learner hears the whole line. B
 >
 > **You** — Так, ду́же люблю́!
 
-Then the learner tells a true day in three lines, one for each meal. Cards help: eggs · soup and bread · fish. Yoghurt · borshch · chicken. Models stand behind a button: **На сніда́нок я їм я́йця. На обі́д я їм суп і хліб. На вече́рю я їм ри́бу.** · **На сніда́нок я їм йо́гурт. На обі́д я їм борщ. На вече́рю я їм ку́рку.**
+Then the learner tells a true day in three lines, one for each meal. Cards help: eggs · soup and bread · fish. An open sandwich · borshch · chicken. Models stand behind a button: **На сніда́нок я їм я́йця. На обі́д я їм суп і хліб. На вече́рю я їм ри́бу.** · **На сніда́нок я їм бутербро́д. На обі́д я їм борщ. На вече́рю я їм ку́рку.**
 
 ## By hand
 
@@ -244,7 +244,7 @@ Without a recording of a single word: none. Anna’s [Смачно́го!](https
 | Leda | Exercises | Ри́ба смачна́. |
 | Leda | Exercises | Ду́же сма́чно! |
 | Puck | You, models | На сніда́нок я їм я́йця. На обі́д я їм суп і хліб. На вече́рю я їм ри́бу. |
-| Puck | You, models | На сніда́нок я їм йо́гурт. На обі́д я їм борщ. На вече́рю я їм ку́рку. |
+| Puck | You, models | На сніда́нок я їм бутербро́д. На обі́д я їм борщ. На вече́рю я їм ку́рку. |
 
 ## Language checks
 
