@@ -55,5 +55,7 @@ Editor: gpt-6.2-sol
      source note is on the list for the next edition of the plans.
 - **Three last remarks of taste, left as they are.** “Them” in “has them in its window” means the pins. “That form is ‘from America’”
   stands beside the sentence with з. “Here it asks for the name of a city” speaks of the question on the map.
+- **One remark of the final reading, left as it is.** The credits do not name “Фра́нції” beside the other names cut from a podcast
+  episode, nor say that Olena’s second line joins two pieces. The speaker and the episode are credited.
 
 Questions for the owner: none
