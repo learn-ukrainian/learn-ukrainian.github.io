@@ -5,6 +5,30 @@ Run from the root of a complete, up-to-date dispatch checkout. Each public
 `site/page-versions/PAGE/index.json`. Its selected row supplies the footer.
 The publication flag or lesson route still controls visibility.
 
+## A new A1 lesson is 1.0 from its first minute
+
+Write its index with `--draft`, as below, and leave the number alone. The
+index says 0.9, because the lesson is approved before the publisher can prove
+its steps. The footer says “Version 1.0”. The publisher refuses a lesson with
+a missing, refused or foreign proof, so no reader sees that number too early.
+A build on your own computer shows it as well, but that is not a publication.
+
+The first correction after that is 1.1 and a rewrite is 2.0. `--prepare` and
+`--switch` write the first edition into the list of former editions as 1.0.
+The same first edition is 1.0 again after a rollback.
+
+The live check on main shows that a lesson was public. Record it before you
+correct a public lesson. If you correct a new lesson before its first
+publication, use `first`. The corrected text then stays the first edition.
+
+```sh
+.venv/bin/python -m scripts.review.page_versions --prepare a1/lesson-08 first "We added the lesson with a clearer map."
+```
+
+Lives and history pages keep the number in their index. Many of them were
+public before every step was required, so they stay at 0.9 until somebody
+promotes them.
+
 ## Record the change
 
 Start with the current public edition committed at HEAD. Finish the page,
@@ -29,6 +53,9 @@ of shared layouts and catalogs. Shared files stay in place. A later receipt
 gets a separate manifest so both readings survive.
 
 ## Promote after the publisher has checked the page
+
+This is for corrections and rewrites of a lesson, and for every number of a
+life or history page. A first lesson needs none of it.
 
 Run on the coordinator's checkout with the publisher's record available.
 Use `correction` for a fix or `rewrite` for a new text.

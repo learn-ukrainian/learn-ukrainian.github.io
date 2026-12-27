@@ -325,11 +325,15 @@ def test_repairs_follow_the_first_teacher_reading(tmp_path: Path, repaired_at: s
     ],
 )
 def test_the_sound_run_stands_beside_the_readings_of_the_text(tmp_path: Path, sound_at: str, fault: str) -> None:
-    """Defect class: a sound run after a reading of the same text and files is refused; or the final reading, which plays
+    """Defect class: a sound run, or the automatic checks of the last build, after a reading of the same text and files is
+    refused; or the final reading, which plays
     the recordings, counts although the run came later; or the readings outlive a replaced recording."""
     dist = _real_a1_lesson(tmp_path)
     _write_a1_receipt(tmp_path, recorded_at=f"2026-12-25T{sound_at}Z")
     path = _settle_lesson(tmp_path, 1, 11)
+    record = json.loads(path.read_text())  # the last build, with its automatic checks, came just before the sound run
+    record["step_timestamps"]["auto_checks"] = f"2026-12-25T{int(sound_at[:2]) - 1:02d}:59:30Z"
+    path.write_text(json.dumps(record))
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     assert [f for f in faults if not (fault and fault in f and "'sound'" in f)] == [] and bool(faults) == bool(fault), faults
     receipt = json.loads((tmp_path / "plans/a1-course/lessons/lesson-01/receipt.json").read_text())
@@ -337,6 +341,47 @@ def test_the_sound_run_stands_beside_the_readings_of_the_text(tmp_path: Path, so
     _write_a1_receipt(tmp_path, sound=receipt["sound"], recorded_at=f"2026-12-25T{sound_at}Z")
     assert json.loads(path.read_text())["sound_sha256"] != tr.sound_section_sha256(receipt)
     assert any("sound section changed since teacher read" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0])
+
+
+@pytest.mark.parametrize(
+    ("checked_at", "fault"),
+    [
+        ("11:30:00", ""), ("15:30:00", ""), ("16:59:59", ""),  # between the readings, after the final one, before publication
+        ("17:00:00", "step 'publish'"), ("00:20:00", "step 'auto_checks'"),
+    ],
+)
+def test_the_automatic_checks_may_follow_the_final_reading(tmp_path: Path, checked_at: str, fault: str) -> None:
+    """Defect class: a last build with the same text and files makes the sound run and the final reading worthless; or the
+    checks count although they came before the edit or after publication; or they cover a changed text."""
+    dist = _real_a1_lesson(tmp_path)
+    path = _settle_lesson(tmp_path, 1, 11)
+    record = json.loads(path.read_text())
+    record["step_timestamps"]["auto_checks"] = f"2026-12-25T{checked_at}Z"
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert bool(faults) == bool(fault) and all(fault in f for f in faults), faults
+    built = dist / "a1/lesson-01/index.html"
+    built.write_text(built.read_text().replace("Hi!", "Hello!"))
+    assert any("changed since" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0])
+
+
+@pytest.mark.parametrize(
+    ("edited_at", "fault"),
+    [
+        ("10:30:00", ""), ("11:30:00", ""), ("12:30:00", ""),  # after the sound run, the first reading, the Ukrainian check
+        ("13:30:00", "step 'teacher_repairs'"), ("14:30:00", "step 'teacher_reread'"), ("00:12:00", "step 'edit'"),
+    ],
+)
+def test_the_edit_may_stand_beside_the_first_readings(tmp_path: Path, edited_at: str, fault: str) -> None:
+    """Defect class: a true record is refused because the edit ended after a first reading; or the last reading counts
+    although the edit came later; or the edit came before there was a text."""
+    dist = _real_a1_lesson(tmp_path)
+    path = _settle_lesson(tmp_path, 1, 11)
+    record = json.loads(path.read_text())
+    record["step_timestamps"] |= {"edit": f"2026-12-25T{edited_at}Z", "auto_checks": "2026-12-25T14:45:00Z"}
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert bool(faults) == bool(fault) and (not fault or any(fault in f for f in faults)), faults
 
 
 @pytest.mark.parametrize(
@@ -472,7 +517,7 @@ def test_changed_a1_recording_does_not_change_text_fingerprint(tmp_path: Path) -
 def test_new_word_receipt_invalidates_every_approval_after_sound(tmp_path: Path, dated: bool) -> None:
     """An old sound timestamp in the reading must not hide a replacement recording."""
     page = "a1/lesson-01"
-    dist = _real_a1_lesson(tmp_path)
+    dist = _real_a1_lesson(tmp_path, legacy_owner_gate=True)
     workflow = tr.workflow_path_for_page(page, tmp_path)
     audio = dist / "audio/a1/lesson-01/pryvit.mp3"
     receipt = tmp_path / "plans/a1-course/lessons/lesson-01/receipt.json"
@@ -516,18 +561,34 @@ def test_new_word_receipt_invalidates_every_approval_after_sound(tmp_path: Path,
         assert len(faults) == len(stale) + 2
 
 
-def _real_a1_lesson(root: Path, number: int = 1) -> Path:
-    _init_git_repo(root)
+def _copy_a1_workflow(root: Path, *, legacy_owner_gate: bool = False) -> None:
     target = tr.workflow_path_for_page("a1/lesson-01", root)
     target.parent.mkdir(parents=True)
-    target.write_bytes(tr.workflow_path_for_page("a1/lesson-01").read_bytes())
+    workflow = json.loads(tr.workflow_path_for_page("a1/lesson-01").read_bytes())
+    if legacy_owner_gate:
+        steps = workflow["steps"]
+        publish = next(step for step in steps if step["id"] == "publish")
+        owner = next(step for step in steps if step["id"] == "owner_read")
+        steps.remove(owner)
+        steps.insert(steps.index(publish), owner)
+        owner.update(required_for_publish=True, needs=["final_read"], applies_to={
+            "lessons": [1, 2, 3, 4, 10, 27, 56, 84, 108], "when_open_question": True,
+        })
+        owner["redo"]["invalidates"] = ["publish", "version", "live_check"]
+        publish["needs"] = ["owner_read"]
+    target.write_text(json.dumps(workflow))
+
+
+def _real_a1_lesson(root: Path, number: int = 1, *, legacy_owner_gate: bool = False) -> Path:
+    _init_git_repo(root)
+    _copy_a1_workflow(root, legacy_owner_gate=legacy_owner_gate)
     dist = root / "site/dist"
     _write_a1_lesson(root, dist, number=number)
     _write_a1_step_proof_files(root, number=number)
     return dist
 
 
-def _settle_lesson(root: Path, number: int, hour: int, *, published: bool = True) -> Path:
+def _settle_lesson(root: Path, number: int, hour: int, *, owner_approved: bool = False) -> Path:
     page = f"a1/lesson-{number:02d}"
     early = {
         step: f"2026-12-25T00:{10 + i * 5:02d}:00Z"
@@ -537,16 +598,14 @@ def _settle_lesson(root: Path, number: int, hour: int, *, published: bool = True
         step: f"2026-12-25T{hour + i:02d}:00:00Z"
         for i, step in enumerate(("teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread", "final_read"))
     }
-    times = {**early, **later}
-    if published:
-        times["publish"] = f"2026-12-25T{hour + 6:02d}:00:00Z"
+    times = {**early, **later, "publish": f"2026-12-25T{hour + 6:02d}:00:00Z"}
     path, faults = tr.record_reading(
         page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE,
         could_count=0, must=[], response=_answer(root, page), verdicts=VALID_VERDICTS, **VALID_ROLES,
         step_timestamps=times, root=root,
     )
     assert not faults
-    if number == 1:
+    if owner_approved:
         tr.record_owner_read(
             page, approved_by="owner", recorded_at=f"2026-12-25T{hour + 5:02d}:00:00Z", source=VALID_OWNER_COMMENT_URL, root=root,
         )
@@ -558,14 +617,15 @@ def test_a1_workflow_cannot_omit_an_agreed_step_or_its_prerequisite() -> None:
     steps = json.loads(tr.workflow_path_for_page("a1/lesson-01").read_text())["steps"]
     assert [s["id"] for s in steps] == [
         "sources", "plan", "write", "edit", "auto_checks", "sound", "teacher_read", "ukrainian_check",
-        "teacher_repairs", "teacher_reread", "final_read", "owner_read", "publish", "version", "live_check",
+        "teacher_repairs", "teacher_reread", "final_read", "publish", "version", "live_check", "owner_read",
     ]
-    for previous, step in pairwise(steps):
+    by_id = {step["id"]: step for step in steps}
+    for previous, step in (*pairwise(steps[:-1]), (by_id["publish"], by_id["owner_read"])):
         assert previous["id"] in step["needs"]
-        if previous["id"] == "sound":  # the first reading may precede the sound run, but not what that run waits for
-            previous = steps[steps.index(previous) - 1]
+        if step["id"] in ("sound", "teacher_read"):  # both may stand beside the edit and the automatic checks
+            previous = next(s for s in steps if s["id"] == "write")
         faults = tr.validate_step_order(
-            {"steps": [previous, *(s for s in steps if s["id"] == "sound"), step]} if step["id"] == "teacher_read" else {"steps": [previous, step]},
+            {"steps": steps[steps.index(previous) : steps.index(step) + 1]},
             {previous["id"]: "2026-12-25T12:00:00Z", "sound": "2026-12-25T13:00:00Z", step["id"]: "2026-12-25T11:00:00Z"}
             if step["id"] == "teacher_read" else {previous["id"]: "2026-12-25T12:00:00Z", step["id"]: "2026-12-25T11:00:00Z"},
             page="a1/lesson-01",
@@ -573,11 +633,79 @@ def test_a1_workflow_cannot_omit_an_agreed_step_or_its_prerequisite() -> None:
         assert any(f"step '{step['id']}'" in f and f"before earlier needed step '{previous['id']}'" in f for f in faults)
 
 
-def test_first_ordinary_lesson_requires_owner_read(tmp_path: Path) -> None:
-    dist = _real_a1_lesson(tmp_path, 10)
-    _settle_lesson(tmp_path, 10, 11, published=False)
+def test_open_owner_question_stops_a_finished_lesson_but_plan_notes_do_not(tmp_path: Path) -> None:
+    dist = _real_a1_lesson(tmp_path, 3)
+    path = _settle_lesson(tmp_path, 3, 11)
+    record = json.loads(path.read_text())
+    record["about_plan"] = ["Consider a different order next edition."]
+    path.write_text(json.dumps(record))
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+    record["owner_question"] = True
+    path.write_text(json.dumps(record))
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
-    assert any("missing owner_read record" in f for f in faults)
+    assert any("owner_question" in fault for fault in faults), faults
+
+
+def test_lesson_two_can_publish_without_owner_read_but_requires_final_read(tmp_path: Path) -> None:
+    """The owner reading must not hold a finished lesson or substitute for the final reading."""
+    dist = _real_a1_lesson(tmp_path, 2)
+    path = _settle_lesson(tmp_path, 2, 11)
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+    faults, _ = tr.check_all(
+        root=tmp_path, dist=dist, base_ref=None,
+        issue_data={"body": "- [ ] Question for the owner: should we keep this example?"},
+    )
+    assert any("open ticket condition" in fault for fault in faults), faults
+
+    _, owner_faults = tr.record_owner_read(
+        "a1/lesson-02", approved_by="owner", recorded_at="2026-12-25T18:00:00Z",
+        source=VALID_OWNER_COMMENT_URL, root=tmp_path, dist=dist,
+    )
+    assert owner_faults == []
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+    record = json.loads(path.read_text())
+    del record["step_timestamps"]["final_read"], record["verdicts"]["final_read"]
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("missing required step 'final_read'" in fault for fault in faults), faults
+
+
+def test_unchanged_owner_receipt_from_before_publication_does_not_block_a_release(tmp_path: Path) -> None:
+    """The new post-publication step must not reject an owner receipt already accepted on the base."""
+    page = "a1/lesson-01"
+    dist = _real_a1_lesson(tmp_path, legacy_owner_gate=True)
+    reading = _settle_lesson(tmp_path, 1, 11, owner_approved=True)
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "Release under the previous workflow")
+    workflow = tr.workflow_path_for_page(page, tmp_path)
+    workflow.write_bytes(tr.workflow_path_for_page(page).read_bytes())
+    faults, count = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert (faults, count) == ([], 1)
+
+    owner = tr.owner_read_path(page, tmp_path)
+    receipt = json.loads(owner.read_text())
+    receipt["source"] = VALID_OWNER_COMMENT_URL + "2"
+    owner.write_text(json.dumps(receipt))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("step 'owner_read'" in fault and "earlier needed step 'publish'" in fault for fault in faults), faults
+
+    record = json.loads(reading.read_text())
+    page_fp = f"{page} {record['fingerprint']}"
+    comments = {
+        url: {"body": _verdict(step, record), "created_at": record["step_timestamps"][step]}
+        for step, url in record["verdicts"].items()
+    }
+    comments[receipt["source"]] = {
+        "author": "krisztiankoos", "body": f"Approved {page_fp}", "created_at": receipt["recorded_at"],
+    }
+    receipt["recorded_at"] = "2026-12-25T18:00:00Z"
+    owner.write_text(json.dumps(receipt))
+    faults, _ = tr.check_all(
+        root=tmp_path, dist=dist, base_ref=None, verify_comments=True, comment_fetcher=comments.__getitem__,
+    )
+    assert len(faults) == 1 and "owner approval must be posted after publication" in faults[0], faults
 
 
 @pytest.mark.parametrize("number", [5, 9])
@@ -594,10 +722,10 @@ def test_publish_without_applicable_owner_must_follow_review(tmp_path: Path, num
 
 def _approved_lesson_read_again(root: Path) -> tuple[Path, Path, Path]:
     """Lesson 1 on ``main``. Its sound check, readings and reviews were repeated after the owner's approval."""
-    dist = _real_a1_lesson(root)
+    dist = _real_a1_lesson(root, legacy_owner_gate=True)
     receipt = root / "plans/a1-course/lessons/lesson-01/receipt.json"
     sound = json.loads(receipt.read_text())["sound"]
-    path = _settle_lesson(root, 1, 11)
+    path = _settle_lesson(root, 1, 11, owner_approved=True)
     _git(root, "add", ".")
     _git(root, "commit", "-m", "published")
     _write_a1_receipt(root, sound=sound, recorded_at="2026-12-25T16:30:00Z")
@@ -879,7 +1007,7 @@ def test_old_live_proof_does_not_block_repaired_page_before_publication(tmp_path
         _write_a1_receipt(tmp_path, recorded_at="2026-12-25T10:00:00Z")
     else:
         _write_a1_lesson(tmp_path, dist, heading="New title", create_receipt=False)
-    path = _settle_lesson(tmp_path, 1, 11, published=True)
+    path = _settle_lesson(tmp_path, 1, 11)
     if repair == "recording":
         data = json.loads(path.read_text())
         for hour, step in enumerate(("teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread"), start=2):
@@ -1704,8 +1832,8 @@ def test_owner_read_record_required_and_rejects_agents(tmp_path: Path) -> None:
 
 
 def test_owner_read_applies_only_to_documented_a1_lessons_and_open_questions(tmp_path: Path) -> None:
-    """Defect class: CI blocks A1 lesson 5 (not on owner list, no open question) or fails to demand owner_read on lesson 1 / open-question lessons."""
-    dist = _real_a1_lesson(tmp_path, 5)
+    """The legacy gate blocks ordinary lessons or overlooks an open owner question."""
+    dist = _real_a1_lesson(tmp_path, 5, legacy_owner_gate=True)
     times = _full_a1_step_timestamps(hour=1)
     _write_a1_receipt(tmp_path, number=5, recorded_at=times["sound"])
     tr.record_reading(
@@ -1982,6 +2110,37 @@ def test_prepare_page_txt_includes_all_paginated_exercise_items(tmp_path: Path) 
     assert "суперма́ркет" in page_txt
 
 
+@pytest.mark.parametrize(("bad", "shown", "named"), [("", True, ""), ("/b.webp", True, "/b.webp"), ("/b.webp", False, "")])
+def test_the_phone_pictures_wait_for_every_image(tmp_path: Path, bad: str, shown: bool, named: str) -> None:
+    """Defect class: a late or missing picture is an empty frame in the reader's packet, and nobody is told; or a page with a
+    picture that waits hidden for its source gets no packet."""
+    launcher = tmp_path / tr.HARDENED_LAUNCHER_REL
+    launcher.parent.mkdir(parents=True)
+    # A browser that knows only what the script asks of it; a picture is there once somebody waited for `decode`.
+    launcher.write_text(
+        """import { writeFileSync } from 'node:fs';
+const image = (src, shown) => ({ src, currentSrc: src, alt: '', loading: 'lazy', ready: false,
+  checkVisibility: () => shown,
+  async decode() { await new Promise(setImmediate); if (this.loading !== 'eager' || src === BAD) throw new Error('no'); this.ready = true; } });
+const images = [image('/a.webp', true), image('/b.webp', SHOWN)];
+const tall = { scrollHeight: 100 };
+globalThis.document = { documentElement: tall, body: tall, querySelectorAll: (what) => (what === 'img' ? images : []) };
+globalThis.window = { scrollY: 0, scrollTo() {} };
+const page = { goto() {}, setViewportSize() {}, evaluate: async (ask, value) => ask(value),
+  screenshot({ path }) { writeFileSync(path, images.map((i) => `${i.src} ${i.ready}`).join()); } };
+export const launchHardenedChromium = async () => ({ newPage: async () => page, close() {} });
+""".replace("BAD", json.dumps(bad)).replace("SHOWN", json.dumps(shown)),
+        encoding="utf-8",
+    )
+    if named:
+        with pytest.raises(RuntimeError, match=f"does not load: {named}"):
+            tr._capture_phone_layout(tmp_path, "a1/lesson-01/", tmp_path, root=tmp_path)
+        return
+    layout = tr._capture_phone_layout(tmp_path, "a1/lesson-01/", tmp_path, root=tmp_path)
+    waited = Path(layout["tiles"][0]["file"]).read_text()
+    assert waited == ("/a.webp true,/b.webp false" if not shown else "/a.webp true,/b.webp true")
+
+
 def test_section_readings_groups_h2s_maps_tiles_and_keeps_full_context(tmp_path: Path) -> None:
     """Defect class: section-by-section mode drops sections, assigns wrong phone tiles, or omits full page/plan context."""
     h2s = [
@@ -2247,7 +2406,7 @@ def test_case_8c_8d_opening_new_unit_and_reading_a1_entrance_passes(tmp_path: Pa
     """Defect class (cases 8c, 8d): opening unit 2 (lesson 10) breaks a1/index fingerprint or demands lesson steps on a1/index."""
     dist = _real_a1_lesson(tmp_path, number=10)
     _write_a1_step_proof_files(tmp_path, number=10, unit=2)
-    times = _full_a1_step_timestamps(hour=1, include_owner=True)
+    times = _full_a1_step_timestamps(hour=1)
     _write_a1_receipt(tmp_path, number=10, recorded_at=times["sound"])
     tr.record_reading(
         "a1/lesson-10",
@@ -2260,14 +2419,6 @@ def test_case_8c_8d_opening_new_unit_and_reading_a1_entrance_passes(tmp_path: Pa
         **VALID_ROLES,
         recorded_at=times["teacher_read"],
         step_timestamps=times,
-        root=tmp_path,
-        dist=dist,
-    )
-    tr.record_owner_read(
-        "a1/lesson-10",
-        approved_by="owner",
-        recorded_at=times["owner_read"],
-        source=VALID_OWNER_COMMENT_URL,
         root=tmp_path,
         dist=dist,
     )
@@ -2585,7 +2736,7 @@ def test_case_1i_1j_answer_key_bool_order_and_number_change_invalidates_fingerpr
 
 def test_case_2e_sound_hash_in_teacher_and_owner_records_blocks_new_lesson_swap(tmp_path: Path) -> None:
     """Defect class (case 2e): swapping a recording in a brand-new lesson after teacher/owner read passes when timestamps stay unchanged."""
-    dist = _real_a1_lesson(tmp_path, number=4)
+    dist = _real_a1_lesson(tmp_path, number=4, legacy_owner_gate=True)
     times = _full_a1_step_timestamps(hour=1, include_owner=True)
     _write_a1_receipt(tmp_path, number=4, recorded_at=times["sound"])
     rec_path, rfaults = tr.record_reading(
@@ -3042,9 +3193,8 @@ def test_case_1g_6g_owner_comment_url_and_live_verification(tmp_path: Path) -> N
 def test_case_5d_workflow_owner_decision_requires_full_comment_url_and_verified_body(tmp_path: Path) -> None:
     """Defect class (case 5d): removing lesson 4 from owner_read or adding a workflow with bare '#14150' passes."""
     _init_git_repo(tmp_path)
+    _copy_a1_workflow(tmp_path, legacy_owner_gate=True)
     wf_path = tr.workflow_path_for_page("a1/lesson-01", tmp_path)
-    wf_path.parent.mkdir(parents=True, exist_ok=True)
-    wf_path.write_bytes(tr.workflow_path_for_page("a1/lesson-01").read_bytes())
     _git(tmp_path, "add", ".")
     _git(tmp_path, "commit", "-m", "base")
 
@@ -3612,7 +3762,7 @@ def test_existing_public_a2_correction_passes_without_workflow_and_persists_afte
 
     # Correct the page and record a valid Gemini Neon teacher reading (removes it from before-check.json).
     _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Виправлений текст вправи.")
-    _, rfaults = tr.record_reading(
+    reading, rfaults = tr.record_reading(
         "a2/aspect-mastery",
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
@@ -3625,6 +3775,8 @@ def test_existing_public_a2_correction_passes_without_workflow_and_persists_afte
     )
     assert rfaults == []
     assert "a2/aspect-mastery" not in json.loads(wpath.read_text(encoding="utf-8"))
+    assert any("writer" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref="main")[0])
+    reading.write_text(json.dumps(json.loads(reading.read_text()) | {"writer": VALID_ROLES["writer"]}))
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
 
     # After landing on main (no longer in before-check.json, now tracked in plans/teacher-reads/a2/
@@ -3646,10 +3798,14 @@ def test_existing_public_a2_correction_passes_without_workflow_and_persists_afte
         dist=dist,
     )
     assert rfaults2 == []
+    assert any("writer" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref="main")[0])
+    without_writer = reading.read_text()
+    reading.write_text(json.dumps(json.loads(without_writer) | {"writer": VALID_ROLES["writer"]}))
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
 
     # Once plans/workflow/a2.json exists, it takes over normally for the page itself.
     _write_workflow(tmp_path, "a2")
+    reading.write_text(without_writer)
     wf_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
     assert any("a2/aspect-mastery:" in f and "missing 'writer'" in f for f in wf_faults), wf_faults
 
@@ -4044,6 +4200,60 @@ def test_joined_quote_requires_every_excerpt_and_a_real_repair(tmp_path: Path, j
         record("First. Middle. Last.", joiner.join(["First", "Invented", "Last"]))
 
 
+@pytest.mark.parametrize(("rendered", "quote", "absent", "corrected"), [
+    (
+        "Fill in: в___ли́кий\nFill in: вели́к___й",
+        "в___ли́кий / вели́к___й",
+        ["в___ли́кий / вели́к___і", "в___лики́й / вели́к___й", "вли́кий / вели́к___й"],
+        "Corrected exercise.",
+    ),
+    ("«___», «___»", "«___» / «___»", ["«», «»"], "Corrected exercise."),
+    (
+        "- Q: ___ це? You want to know who the woman is.\n  - хто [correct]\n"
+        "- Q: Another question?\n  - another [correct]",
+        "___ це? You want to know who the woman is. — хто [correct]",
+        ["___ це? You want to know who the woman is. — another [correct]",
+         "це? You want to know who the woman is. — хто [correct]"],
+        "- Q: ___ це? You want to know who the woman is.\n  - another [correct]\n"
+        "- Q: Another question?\n  - хто [correct]",
+    ),
+], ids=["gaps", "punctuated-gaps", "quiz-option"])
+def test_exercise_repair_requires_exact_gaps_and_an_option_from_the_same_question(
+    tmp_path: Path, rendered: str, quote: str, absent: list[str], corrected: str,
+) -> None:
+    """Removing a different question with the same answer cannot prove a repair. Swapping the keys can."""
+    page = "bio/test-person"
+    _write_bio(tmp_path, text="Exercise.")
+    before = tr.extract_page_content(page, root=tmp_path)
+    other = "\n- Q: Extra question?\n  - хто [correct]" if "[correct]" in quote else ""
+    snapshot = tr._save_read_text(tmp_path, before, rendered + other)
+    _write_bio(tmp_path, text="Corrected exercise.")
+    dist = tmp_path / "site/dist"
+    (dist / page).mkdir(parents=True)
+    (dist / page / "index.html").write_text("<main>Exercise</main>")
+    markdown = dist / f"{page}.md"
+    point = {"place": "Exercise", "issue": "wrong answer"}
+
+    def record(excerpt: str) -> list[str]:
+        first = _answer(tmp_path, page, [{**point, "quote": excerpt}], fingerprint=before.fingerprint)
+        _, faults = tr.record_reading(
+            page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+            must=[{**point, "status": "repaired", "proof": "Corrected the exercise in entry.json:5."}],
+            before_fingerprint=before.fingerprint, before_text=[snapshot], root=tmp_path,
+            response=first + "\n" + _answer(tmp_path, page),
+            step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
+        )
+        return faults
+
+    markdown.write_text(rendered)
+    assert record(quote)
+    markdown.write_text(corrected + other)
+    assert not record(quote)
+    for wrong in absent:
+        with pytest.raises(ValueError, match="before-text"):
+            record(wrong)
+
+
 def test_literal_separator_is_part_of_the_original_phrase(tmp_path: Path) -> None:
     """Splitting a literal phrase would miss a repair that changes just the separator."""
     page = "bio/test-person"
@@ -4194,8 +4404,8 @@ def test_case_4_01_to_4_06_only_explicit_owner_approval_counts(template: str, ac
 
 
 def test_case_4_07_old_owner_comment_cannot_be_redated_in_the_record(tmp_path: Path) -> None:
-    dist = _real_a1_lesson(tmp_path)
-    path = _settle_lesson(tmp_path, 1, 11)
+    dist = _real_a1_lesson(tmp_path, legacy_owner_gate=True)
+    path = _settle_lesson(tmp_path, 1, 11, owner_approved=True)
     data = json.loads(path.read_text())
     page_fp = f"{data['page']} {data['fingerprint']}"
     comments = {
@@ -4512,6 +4722,60 @@ def test_unrepaired_quote_is_refused_when_only_the_page_text_is_at_hand(tmp_path
     assert expected in tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0]
 
 
+@pytest.mark.parametrize(
+    ("added", "fault"),
+    [
+        ("терх — a load on a horse", ""),
+        (None, "has no change to the quoted text"),  # without the words the old rule stays
+        ("Він віз терх", "already stood on the page that was read"),  # the quotation itself
+        ("Other line.", "already stood on the page that was read"),
+        ("a load on a horse", ""),  # the meaning that opens when the learner presses the word
+        ("терх — a tax", "no learner sees on this page"),
+        ("a hidden load", "no learner sees on this page"),
+        ("an unseen load", "no learner sees on this page"),
+        ("a silent load", "no learner sees on this page"),
+        ("nobody can press this", "no learner sees on this page"),
+        ("nobody sees this button", "no learner sees on this page"),
+        ("nobody can use this button", "no learner sees on this page"),
+        ("—", "needs the exact words of the repair"),
+    ],
+)
+def test_a_gloss_repairs_a_quotation_that_must_stay(tmp_path: Path, added: str | None, fault: str) -> None:
+    """Defect class: a new gloss for a word in an old source is no repair, so an agent edits the quotation; or words that
+    stood there before, stand nowhere or are hidden on the page count as the repair."""
+    page = "bio/test-person"
+    _write_bio(tmp_path, text="«Він віз терх». Other line.")
+    before = tr.extract_page_content(page, root=tmp_path)
+    snapshot = tr._save_read_text(tmp_path, before, "«Він віз терх». Other line.")
+    built = tmp_path / "dist/bio/test-person/index.html"
+    built.parent.mkdir(parents=True)
+    words = json.dumps([{"word": w, "meaning": m} for w, m in (
+        ("терх", "a load on a horse"), ("він", "nobody can press this"), ("віз", "nobody sees this button"),
+        ("other", "nobody can use this button"))])
+    built.write_text(
+        f"<main><svg><text>Карпати</text></svg><div hidden><button class='word' data-word='2'>віз</button></div><button class='word' data-word='3' disabled>line</button><p>«Він віз <button class='word' data-word='0'>терх</button>». Other line.</p><dialog data-words='{words}'></dialog><p hidden>a hidden load</p>"
+        "<p style='display: none'>an unseen load</p><span class='sr-only'>a silent load</span></main>"
+    )
+    built.parent.with_suffix(".md").write_text("«Він віз терх». Other line. a hidden load")
+    point = {"place": "Text", "issue": "the old word is not explained"}
+    first = _answer(tmp_path, page, [{**point, "quote": "Він віз терх"}])
+    _write_bio(tmp_path, text="«Він віз терх». Other line. терх — a load on a horse")
+    item = {**point, "status": "repaired", "proof": "Added the gloss in entry.json:5."} | ({"added": added} if added else {})
+    path, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0, must=[item],
+        before_fingerprint=before.fingerprint, before_text=[snapshot], response=first + "\n" + _answer(tmp_path, page),
+        step_timestamps={"teacher_reread": "2026-12-25T10:00:00Z"}, recorded_at="2026-12-25T09:00:00Z", root=tmp_path,
+    )
+    data = json.loads(path.read_text()) if path.is_file() else None
+    if data is None:
+        assert fault and any(fault in f for f in faults), faults
+        return
+    content = tr.extract_page_content(page, root=tmp_path)
+    for dist in (tmp_path / "dist", None):  # without a built page nobody can say what a learner sees
+        found = [f for f in tr._check_answers(page, data, tmp_path, content, dist=dist) if "MUST #1" in f]
+        assert [f for f in found if fault in f] == found and bool(found) == bool(fault and (dist or "no learner" not in fault)), found
+
+
 @pytest.mark.parametrize("name", ["Authored by", "Reviewer model"])
 def test_n05_writer_attribution_cannot_pass_as_independent_review(tmp_path: Path, name: str) -> None:
     _real_a1_lesson(tmp_path, 5)
@@ -4613,14 +4877,17 @@ def test_h12_a_zero_finding_summary_leaves_no_open_work(summary: str) -> None:
     "plans/history-drafts/battle/additions.md", "site/src/data/language-checks/bio/subject.json",
     "site/src/data/source-checks/hist/battle.json",
 ])
-def test_n16_unrelated_ticket_cannot_stand_in_for_page(file: str, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_n16_unrelated_ticket_cannot_stand_in_for_page(
+    file: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path,
+) -> None:
+    """A real page's verdict links must not interfere with the synthetic ticket match."""
     ticket = {"title": "Work on lesson-050", "body": "Completed", "comments": []}
     monkeypatch.setattr(tr, "fetch_ticket", lambda n: ticket)
     pr = {"body": "Refs #100", "files": [{"path": file}]}
-    assert tr.check_linked_tickets(pr)
+    assert tr.check_linked_tickets(pr, root=tmp_path)
     ticket["title"] = "Read lesson-05, reading, subject and battle"
-    assert not tr.check_linked_tickets(pr)
-    assert tr.check_linked_tickets({"body": "Refs #100"})  # Without a file list nothing proves the page.
+    assert not tr.check_linked_tickets(pr, root=tmp_path)
+    assert tr.check_linked_tickets({"body": "Refs #100"}, root=tmp_path)  # Without a file list nothing proves the page.
 
 
 @pytest.mark.parametrize("epic", [
@@ -4721,3 +4988,40 @@ def test_n07_unrelated_verdict_thread_cannot_approve_page(tmp_path: Path, monkey
         path.write_text(json.dumps({"verdicts": links}))
         result = tr.main(["check-conditions", "--pr-json", str(pr_file), "--linked-issues"], root=tmp_path)
         assert result == int(thread == "issues/1")
+
+
+def test_entrance_requires_independent_writer_even_for_staged_or_revised_readings(tmp_path: Path) -> None:
+    _init_git_repo(tmp_path)
+    _write_workflow(tmp_path)
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "course without an entrance")
+    page = "a1/index"
+    dist = tmp_path / "site/dist"
+    entrance = _write_a1_index(tmp_path, dist)
+    path, _ = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE,
+        could_count=0, must=[], response=_answer(tmp_path, page), root=tmp_path,
+    )
+
+    def faults() -> list[str]:
+        return tr.check_all(root=tmp_path, dist=dist, base_ref="main")[0]
+
+    assert any("writer" in fault for fault in faults())
+    _git(tmp_path, "add", str(path))
+    _git(tmp_path, "commit", "-m", "staged reading before publication")
+    assert any("writer" in fault for fault in faults())
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "legacy receipt without writer")
+    assert faults() == []
+    entrance.write_text(entrance.read_text().replace("How are you?", "How are things?"))
+    assert any("learner text changed" in fault for fault in faults())
+    tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE,
+        could_count=0, must=[], response=_answer(tmp_path, page), root=tmp_path,
+    )
+    assert any("writer" in fault for fault in faults())
+    data = json.loads(path.read_text())
+    path.write_text(json.dumps(data | {"writer": VALID_MODEL}))
+    assert any("writer" in fault for fault in faults())
+    path.write_text(json.dumps(data | {"writer": VALID_ROLES["writer"]}))
+    assert faults() == []
