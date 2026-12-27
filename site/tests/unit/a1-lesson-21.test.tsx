@@ -69,7 +69,7 @@ test('every full age on the page keeps the year form of its last word', () => {
   for (const [, number, year] of found) expect(year).toBe(form(number));
 });
 
-test('the year is silent in print until the choice, then the reply holds the right form', () => {
+test('the year is silent until the choice, and then only a part of the answer is heard', () => {
   for (const q of quizzes[2].questions!) {
     const options = q.options.map(o => o.text);
     const { container, unmount } = render(<QuizQuestion {...q} options={options}
@@ -77,8 +77,9 @@ test('the year is silent in print until the choice, then the reply holds the rig
     expect(container.querySelector('[data-say]')).toBeNull();
     fireEvent.click(screen.getByText(right(q.options)[0]));
     expect(container.querySelector('[data-activity="quiz-feedback"]')?.getAttribute('data-correct')).toBe('true');
-    const reply = [...container.querySelectorAll('[data-say]')].map(button => button.textContent).join(' ');
-    expect(reply).toContain(right(q.options)[0]);
+    // The first recording plays at once. It says the whole line with the right word in the gap.
+    expect(said(container.querySelector('[data-say]')!.getAttribute('data-say')!)).toBe(
+      bare(q.question.replace('___', right(q.options)[0])));
     unmount();
   }
 });
