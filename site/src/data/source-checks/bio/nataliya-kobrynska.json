@@ -1635,6 +1635,20 @@
           "settled": "corrected"
         }
       ]
+    },
+    {
+      "page": "bio/nataliya-kobrynska",
+      "date": "2026-12-27",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "gemini-4-neon"
+      ],
+      "read": 2,
+      "of": 773,
+      "text": "927ebcd1",
+      "ids": "027259bf 79d5f495",
+      "faults": []
     }
   ],
   "sentences": {
@@ -1672,6 +1686,6 @@
     "reading": "c0974bd3 81fe8124 bf4e503d f0c5de4b 4e8eddcf 374d51f2 8e90d2f6 1e70b2ea 02adbfca 6bbaa798 a3133587 1decf9a0 63ccf1e7 7e79552f 00161030 c7d657d3 0c58b8d7 f391ad67 749e3dde",
     "sentence": "a89286a3",
     "attribution": "a6fb3a8d f6bc199a",
-    "exercises": "917e1fdf 2a4d761c 5331111c 8a94534e 4d7d323b c20d7057 33acd044 f4e0c921 6244a7e3 ce7cd123 40b0e705 84498704 b128570c 5dc6888a 38e09d39 afcec244 624d662b feb91831 b9f43042 749530c4 ace74119 4c458f47 025a94d3 a1172d31 31ff967d c0873f9e e2948f0e ac51b1b5 3e0d5a11 610b1afe 302d8c31 0e9a2d14 381d8b00 4e433031 3e3ecf87 503f3f98 53c27a4a 7a8fa75f f18d0ce0 f43018dd 671f8fec 73e953aa f10ff56f 05fb21c1 33f21a1a bfdebb92 869caf77 8dc837af 15b02fa2 a1ef5ed3 dd75481d 3e75fe39 101cf2b2 56da2689 596a2c4d 5f00e5d5 b7fed2fe 602209a5 0ab20379 215e4ccc 61cc109b 9bcfd602 ce5d91c2 b4abe672 fbae9032 bffa2920"
+    "exercises": "917e1fdf 2a4d761c 5331111c 8a94534e 4d7d323b c20d7057 33acd044 f4e0c921 6244a7e3 ce7cd123 40b0e705 84498704 b128570c 5dc6888a 38e09d39 afcec244 624d662b feb91831 b9f43042 749530c4 ace74119 4c458f47 025a94d3 a1172d31 31ff967d c0873f9e e2948f0e ac51b1b5 3e0d5a11 610b1afe 302d8c31 0e9a2d14 381d8b00 4e433031 3e3ecf87 503f3f98 53c27a4a 7a8fa75f f18d0ce0 f43018dd 671f8fec 73e953aa f10ff56f 05fb21c1 33f21a1a bfdebb92 027259bf 79d5f495 869caf77 8dc837af 15b02fa2 a1ef5ed3 dd75481d 3e75fe39 101cf2b2 56da2689 596a2c4d 5f00e5d5 b7fed2fe 602209a5 0ab20379 215e4ccc 61cc109b 9bcfd602 ce5d91c2 b4abe672 fbae9032 bffa2920"
   }
 }
