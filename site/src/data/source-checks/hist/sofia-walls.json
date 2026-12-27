@@ -89,7 +89,8 @@
           "words": "0bc69070",
           "kind": "reference",
           "said": "У першому рядку — ім’я. У другому — «тать», тобто злодій.",
-          "why": "У другому рядку напису 281 на рисунку та в каталозі стоїть не називна форма «тать», а клична форма з утраченою літерою: у транскрипції «тат-ꙋ», в інтерпретації «тат[ь]ꙋ» (форму «тать» Корнієнко вжив лише в осучасненому переказі в нарисі на Local History)."
+          "why": "У другому рядку напису 281 на рисунку та в каталозі стоїть не називна форма «тать», а клична форма з утраченою літерою: у транскрипції «тат-ꙋ», в інтерпретації «тат[ь]ꙋ» (форму «тать» Корнієнко вжив лише в осучасненому переказі в нарисі на Local History).",
+          "settled": "corrected"
         }
       ]
     }
@@ -110,7 +111,7 @@
     "sections 6": "ff305bc7 aab4de37 161694b7 7aefc820 acb9ed3d 381ffd40 bae274b2 69f202d4 4e77841e 269293e3 3c3d5e4d 08d83298 4694eef0 ab55ef56 181af79f 2b2f9bae 40fcf16d 736cdfa8 62454464 e236d134 3fc47b9c 64b943d7 df4a9e3a 41f20a9c ed90acb2 c2016e98 7a747ed0 032ee0b7 8efc35f3 5a2ffc07 f3ddba00 5fd52b7e e6e89daf 9b82ffcb 53afa9f3 89d982f6 c38faa38 c8855bf2 af64640d 1205fcbc e02fd830 a392aa13 d908aa3f f6283805 7e3ed5a3 8bf1f28f 2356c011",
     "sections 7": "8b8d1ce7 ecaff452 ac4f9e37 b6456ec7 39fc8510 ae3e1f2a 844577be 0929ad38 56e69e0c e6aa9bd4 a20f34e3 fe6b10b2 2ea30e82 6130b4f3 895dc1fa 65e33961 4c44a2ce e5c449f7 7b831b6a 0f2ee398 7c2b1a32 4acf1b47 e86f2f9b d4469e87 9ac60f80 64ab7fd1 0a3ddcd4 9e786d4f 66aa4132 d189f746 3544dfaf 6120e438 9c497ad7 764c27f8 5963774a 044e8be2 132179b8 be490dc2 a3b740a5",
     "sections 8": "68b38263 66bffe78 0f8a5dfb 37508784 79e47fed e5af0c51 dc540d16 826cca33 b99c98a1 d524f47f 78b8a3fe 2aa64c71 d46a0179",
-    "sections 9": "b1b5277e 8541a64f e07a3ddd fb07ac5e dd956edb 2688ca14 68120ae2 6b73d9f0 9f2954ea 2aab9259 eac4eb70 37734a09 ae9c150e 8b9f0bcd 203cfee9 5327e676 e0a86a74 7ac468c6 35df13a4 406f9f66 40cb377b e8c27d56 f5650ac3 f5c2ea68 1232cf98 a838a431 0f2b0d23 aa767df4 ce0a37e6 2d639de2 eaa121ee 7b895a90 f47d7ef7 cc7065e6 f72a5798 c7068ec6 ba8468d5 798939b3 c9209777 29346082",
+    "sections 9": "8541a64f e07a3ddd fb07ac5e dd956edb 2688ca14 68120ae2 6b73d9f0 9f2954ea 2aab9259 eac4eb70 37734a09 ae9c150e 8b9f0bcd 203cfee9 5327e676 e0a86a74 7ac468c6 35df13a4 406f9f66 40cb377b e8c27d56 f5c2ea68 1232cf98 a838a431 0f2b0d23 aa767df4 ce0a37e6 7b895a90 ba8468d5 798939b3 c9209777 29346082",
     "sections 10": "99e2b0bc 3bdce154 147cacc0 1c5d241f 4a64483b 918e3da4 e6a07b6b 53ba0e98 00a04414 3f7a4bf9 f71023e4 cd2dfdcb 5440e90f 046ade87 250dcf76 a3aac24f a29e1b15 3e4eb408 f7cf4183 1a06f857 355ede0f c1f1de47 0f81a38f 595da192 0bb04e79 38f0c34f 48048620 d2d3ebde 2fba047f 7dc774e7 c58eea4e 941b3e8e cbfc69d4",
     "sections 11": "08e6b027 35540e69 80bf73f3 70a1a59b ae86b819 cf64d740 e86923cb b0f4fba8 efcb5042 40091c88 edfb9efe 654fd020 c87b37fc 29c86413 d4fb99ab 311f2de1 6e5df761 9f9ed78c 24085956 c3ad2d03 df0d385c 512d0fe8 21252220 94a192d0 dc92d427 d2058d9b 058350a3 4df8d008 84d68d94 2bd9527c 28b65a60 7eefa0d0 42f92dc0 e41b43b7 f0fd8a93 1f504e20 387f157d",
     "sections 12": "03998ec5 7d62b86f 213f8882 18da93ea 3d047879 62b9c431 aa42b79b 1dd0f9e7 24883b1b 21ce869a 7f11c1da 56483f97 90be84ac 93d2c6cc f61e19e8 49ed6924 bc10089d 14b99dc1 b1e7e249 a002366d 0600af69 0a614d25 9876586a 005ca2b9 0701ce11 4917b966 90a31368 142f0488 5bc96f8a 7cc3933e bd4881aa 0b823792",
