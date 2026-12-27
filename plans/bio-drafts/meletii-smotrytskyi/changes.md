@@ -76,3 +76,10 @@ The numbers follow the reading. Pack numbers refer to the numbered evidence in [
 | 7 | taste | Note 78 and the linked comparison give competing accounts of the tearing. Only the participant’s conduct is uncertain. | Keep the question about his conduct and label the link as a disagreement. |
 | 8 | true | Правопис §24.4 prescribes і or та after я, ю and ї in these conjunctions. | Change the seven conjunctions in parts III, IX, X and the source material. |
 | 9 | true | Правопис §23.1 covers the pause before яких and the consonants around the initial vowel of учитимуться. VESUM confirms учитися. | Adjust both passages in V and VIII. |
+
+## Teacher reading, 27 December 2026
+
+| MUST | Verdict | Evidence | Page change |
+| --- | --- | --- | --- |
+| 1. Note 7 | true | The [Korolenko Library description](https://archive.org/details/20230718_20230718_1544) in pack 13 has «маргиналії». ULIF entry 115448 and VESUM give «маргіналія», plural «маргіналії». See also Ukrainian Orthography (2019), §129.I.6. | Keep the spelling inside the quotation and use і in the explanation. |
+| 2. Note 32 | true | Pack 44 and [Nimchuk](http://litopys.org.ua/smotrgram/sm01.htm) give late 1617 to early 1618. The [encyclopedia](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CS%5CM%5CSmotrytskyMeletii.htm) gives 1618–20. VESUM and ULIF give «роках» as the locative plural of «рік». | Use «у 1618–1620 роках» with the implied «був». Both estimates stay. |
