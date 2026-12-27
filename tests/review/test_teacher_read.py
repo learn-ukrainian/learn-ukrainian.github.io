@@ -4249,6 +4249,54 @@ def test_n03_n04_same_family_or_ineligible_reviewer_cannot_approve(tmp_path: Pat
     assert tr.validate_record_data(data["page"], data)
 
 
+@pytest.mark.parametrize(("model", "writer", "editor", "fault"), [
+    pytest.param("claude-opus-5-6", "gpt-6.3-astra", "gemini-4-neon", None, id="opus-reads-what-neon-edited"),
+    pytest.param("claude-opus-5-6", "gemini-4-neon", "gpt-6.3-astra", None, id="opus-reads-what-neon-wrote"),
+    pytest.param("claude-opus-5-6", "gpt-6.3-astra", "gpt-6.2-sol", "only when", id="opus-without-need"),
+    pytest.param("claude-opus-5-6", "gemini-4-neon", "claude-opus-5-6", "cannot also be the editor", id="opus-edited"),
+    pytest.param("gemini-4-neon", "gpt-6.3-astra", "gemini-4-neon", "cannot also be the editor", id="neon-edited"),
+])
+def test_teacher_reader_never_reads_its_own_page_and_opus_only_stands_in_for_neon(
+    tmp_path: Path, model: str, writer: str, editor: str, fault: str | None
+) -> None:
+    """Defect class: a model approves its own text as the teacher, or replaces Neon without need."""
+    _real_a1_lesson(tmp_path, 5)
+    data = json.loads(_settle_lesson(tmp_path, 5, 11).read_text())
+    data.update(model=model, writer=writer, editor=editor, reviewer="claude-opus-5-6")
+    faults = [f for f in tr.validate_record_data(data["page"], data) if "belongs to the" not in f]
+    assert (fault is None and not faults) or (fault and len(faults) == 1 and fault in faults[0]), faults
+
+
+@pytest.mark.parametrize(("notes", "accepted"), [
+    pytest.param("Writer: gpt-6.3-astra\nEditor: gemini-4-neon-high\n", True, id="both-proven"),
+    pytest.param(None, False, id="no-notes"),
+    pytest.param("Writer: gpt-6.3-astra\n", False, id="editor-missing"),
+    pytest.param("Writer: gpt-6.3-astra\nEditor: gpt-6.2-sol\n", False, id="other-editor"),
+    pytest.param("Writer: gpt-6.3-astra\nEditor: gemini-4-neon\nEditor: gpt-6.2-sol\n", False, id="two-editors"),
+    pytest.param("Writer: gpt-6.2-astra\nEditor: gemini-4-neon\n", False, id="other-version-of-the-writer"),
+    pytest.param("Writer: gpt-6.3-astra\nEditor: Neon\n", False, id="unknown-name"),
+])
+@pytest.mark.parametrize("published", [True, False], ids=["public", "hidden"])
+def test_stand_in_teacher_needs_the_editor_in_the_change_notes(
+    tmp_path: Path, notes: str | None, accepted: bool, published: bool
+) -> None:
+    """Defect class: a record names Neon as editor only to use the exception for Opus."""
+    page = "bio/danylo"
+    _write_bio(tmp_path, "danylo", published=published, text="Князь їхав до міста.")
+    if notes is not None:
+        path = tmp_path / "plans/bio-drafts/danylo/changes.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(notes)
+    _, faults = tr.record_reading(
+        page, model="claude-opus-5-6", tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0, must=[],
+        response=_answer(tmp_path, page), writer="gpt-6.3-astra", editor="gemini-4-neon", reviewer="claude-opus-5-6",
+        root=tmp_path,
+    )
+    assert faults == []
+    found = [f for f in tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0] if "changes.md" in f]
+    assert bool(found) is not accepted, found
+
+
 @pytest.mark.parametrize("quiz", [False, True], ids=["H-10", "H-14"])
 def test_repair_can_leave_another_occurrence_or_move_the_quiz_key(tmp_path: Path, quiz: bool) -> None:
     page = "a1/lesson-05"
