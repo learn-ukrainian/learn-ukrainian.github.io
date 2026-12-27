@@ -187,10 +187,10 @@ const tens = ['trydtsiat', 'piatdesiat', 'dvadtsiat', 'sorok'] as const;
 function printNumber(n: number, other: number, last: number) {
   const key = teens[n - 11];
   const choices: [string, string][] = [n, other, last].map(v => [String(v), v === n
-    ? `${uk(key)} is ${n}. That’s the number on this print.`
-    : `Print ${v} would be ${uk(teens[v - 11])}. Anna says ${uk(key)}.`]);
+    ? `${uk(key)} is ${n}.`
+    : `${v} is ${uk(teens[v - 11])}. The recording says ${uk(key)}.`]);
   return {
-    ...ask('Which print does Anna want?', key, choices),
+    ...ask('Which print is it?', key, choices),
     host: { kind: 'audio' as const, label: 'Print number', url: sound(key).url },
   };
 }
@@ -203,7 +203,7 @@ function readingGap(i: number, j: number, k: number, image: LessonPicture) {
   const [subject] = uk(readForms[i]).split(' ');
   return ask(`${views[i]}. **${subject} ___.**`, readForms[i], [i, j, k].map(n => {
     const [pronoun, verb] = uk(readForms[n]).slice(0, -1).split(' ');
-    return [verb, `${verb} goes with ${pronoun} here. ${recordings[readForms[n]].en}`];
+    return [verb, `${verb} goes with ${pronoun}. That means “${recordings[readForms[n]].en}”`];
   }), image);
 }
 
@@ -228,27 +228,27 @@ export const lesson: Lesson = {
   number: 26,
   title: 'Review: a family photo',
   subtitle: 'Seven people and two prints',
-  description: 'Read a conversation about two family photos. Write the ages on the back and introduce the family from memory.',
+  description: 'Read a conversation about a family photo, write two ages in words and introduce the family from memory.',
   sounds: Object.fromEntries(keys.map(key => [key, sound(key)])),
   cover: {
     scene: scene('family-photo'),
-    lead: '“Which one is me?” Sofiia will ask one day. Olena has a better question. “What will she want to know about the rest of us?”',
+    lead: 'One day Sofiia will open the album and ask, “Which one is me?” After that she’ll want to know about everybody else.',
     text: [
-      'The old photo on the album cover has no names. On the back of the new one Olena wants to leave her niece a little story.',
-      'You’ll help her choose a print, write two captions by hand and tell the story yourself. You’ll need a pen and paper. A photo of your own can come in handy too.',
+      'So Olena wants to leave her niece a few lines on the back of the new family photo.',
+      'This time you’ll introduce the family from memory and answer a question about somebody in the photo. You’ll need something to write with. A family photo of your own would be useful too.',
     ],
   },
   parts: [
     { id: 'timer', title: 'One more turn of the timer', blocks: [
-      { p: 'The neighbours have their picture. Before anyone goes inside, Andrii and Iryna arrive with Sofiia. This time the family can fill the frame on their own.' },
-      { p: 'A moment ago Olena was calling her father. {dadCall} “Dad, where are you?” She called to the neighbour too. {neighbourCall} “Mr Taras!” His card says {pan} (“Mr”). When she calls him, both words change.' },
+      { p: 'The neighbours have gone home. Andrii and Iryna have come to fetch Sofiia, so this time the photo is just for the family.' },
+      { p: 'Do you remember the calls from lesson 25? {dadCall} “Dad, where are you?” {neighbourCall} “Mr Taras!” The word {pan} means “Mr”. In a call, both that word and the name change.' },
       { exercise: {
-        kind: 'match', name: 'The last few seconds', instruction: 'Match the words to the guest cards and the calls to the moment when you’d use them.',
+        kind: 'match', name: 'The last few seconds', instruction: 'Match each word or call to the person or the moment it fits.',
         ...match(
-          ['pan', 'Title before Taras', 'Mr goes before a man’s name.'],
-          ['pani', 'Title before Oksana', 'Ms goes before a woman’s name.'],
-          ['susid', 'The man next door', 'He’s a neighbour. This tells you where he lives.'],
-          ['os', 'Showing a print', 'Here is the print. You can point to it.'],
+          ['pan', 'Before the name Taras', '“Mr” goes before a man’s name.'],
+          ['pani', 'Before the name Oksana', '“Ms” goes before a woman’s name.'],
+          ['susid', 'The man next door', 'He’s a neighbour.'],
+          ['os', 'Showing a print', 'This word means “here is”. You’re showing somebody the print.'],
           ['here', 'Waving Dad over', 'Over here! You want him to come to you.'],
           ['vdoma', 'Still in the house', 'Someone who hasn’t gone out is at home.'],
           ['quick', 'One second left', 'Quickly! The camera won’t wait.'],
@@ -256,23 +256,23 @@ export const lesson: Lesson = {
           ['quiet', 'The baby is asleep', 'Quiet! You don’t want to wake anyone.'],
         ),
       } },
-      { p: 'The timer takes two photos a few seconds apart. This is print A.' },
+      { p: 'The camera clicks twice, a few minutes apart. This is print A.' },
       { scene: shot(false) },
-      { p: 'And here’s B. What changed between the two clicks?' },
+      { p: 'And here’s print B. What has changed?' },
       { scene: shot(true) },
     ] },
     { id: 'main-text', title: 'Which moment does Nina want to keep?', blocks: [
-      { p: 'Nina has a print in her hand. She knows the family, so she plays the part of someone opening the album years from now. Before each reply, can you ask her question aloud? First she checks a family tie, then an age. Her finger moves to another face and finally to a group.' },
-      { p: 'On paper, make room for two people. Who gets an age and a detail you can see? What does Olena tell you about the other person that a camera can’t show? Which words settle the choice of print?' },
+      { p: 'Nina has one of the two prints in her hand. She already knows everybody in it, but she asks what a stranger to the family might ask. Halfway through, her finger moves to another face. Can you ask each of her questions aloud before you play the reply?' },
+      { p: 'A short note about each of the two people will help you later. For which one does Olena give an age and something you can see? What does she say about the other one that you can’t see in the print? And which line tells you whether Nina is holding A or B?' },
       { table: readingTurns.map((key, i) => [speakers[i % 2], `{${key}}`]) },
-      { p: 'With the lines out of sight, can you point to both people in order and give Olena’s last reply? The English and the name strip are at the end.' },
+      { p: 'With the conversation covered, can you find the two people in the print and say Olena’s last reply? The English is in part 10.' },
     ] },
-    { id: 'ties', title: 'A seat beside Andrii', blocks: [
-      { p: 'Olena opens the album for Nina. {family} “Here is my family.” One finger rests on the line between the two faces at the top. {both} “These are my parents.”' },
+    { id: 'ties', title: 'The family tree', blocks: [
+      { p: 'Olena has drawn a family tree in the album. {family} “Here is my family.” She points to the two faces at the top. {both} “These are my parents.”' },
       { scene: tree },
-      { p: 'From Olena’s seat, who is the man in green? And from Sofiia’s? The same person is a {brat} to one of them and a {father} to the other.' },
-      { p: 'Andrii points to Iryna. {myWife} “This is my wife.” Olena follows the line down from the couple. {daughter} “This is their daughter.” The word for “their” takes the form **ї́хня** before the word for daughter. Which form goes with the word for son?' },
-      { p: 'On the facing page are Olena’s uncle Petro, her aunt Olha and their children Denys and Anna. Iryna has brought a print of her own. She took it herself.' },
+      { p: 'Who is the man in green to Olena? And who is he to Sofiia? You need {brat} for one answer and {father} for the other.' },
+      { p: 'Andrii points to Iryna. {myWife} “This is my wife.” Olena follows the line down to Sofiia. {daughter} “This is their daughter.” Before the word for “daughter”, “their” is **ї́хня**. What is it before the word for “son”?' },
+      { p: 'The next exercise also has some people who aren’t on this tree. Petro and Olha are Olena’s uncle and aunt, and Denys and Anna are their children. Iryna has brought a photo that she took herself.' },
       { exercise: {
         kind: 'quiz', name: 'Who has the album now?', instruction: 'Cover the examples. Choose the word that fits the speaker’s point of view. Say the complete line before you check.',
         questions: [
@@ -280,63 +280,63 @@ export const lesson: Lesson = {
             ['твій', 'Nina uses the familiar “your” with one friend.'], ['наш', 'That would make him Nina’s brother too.'], ['ї́хній', 'That asks about a brother of other people.'],
           ]),
           ask('Olena speaks for herself and Andrii. Both are pointing to Petro. **Це ___ дя́дько.**', 'uncle', [
-            ['наш', 'The two of them share an uncle. Olena can say “our”.'], ['ваш', 'That would mean the uncle of the people she’s talking to.'], ['його́', 'That gives one man’s connection to Petro and leaves Olena out.'],
+            ['наш', 'Petro is Andrii’s uncle too, so Olena says “our”.'], ['ваш', 'That would mean the uncle of the people she’s talking to.'], ['його́', 'That means “his uncle”. It leaves Olena out.'],
           ]),
           ask('Nina points to Marko and asks both his parents directly. **Це ___ син?**', 'yourSon', [
-            ['ваш', 'She’s speaking to two people. Both are his parents.'], ['твій', 'This addresses one person informally.'], ['ї́хній', 'That would ask about two people instead of addressing them.'],
+            ['ваш', 'She’s speaking to two people. Both are his parents.'], ['твій', 'This addresses one person informally.'], ['ї́хній', 'That would be a question about the parents. Nina is asking them directly.'],
           ]),
           ask('Olena points from Petro and Olha to Denys. She means both parents. **Це ___ син.**', 'theirSon', [
-            ['ї́хній', 'Both parents are in the picture. With “son”, “their” ends in й.'], ['її́', 'That would name only the mother’s connection.'], ['наш', 'That would make Olena one of his parents.'],
+            ['ї́хній', 'Denys has two parents, so it’s “their”. Before the word for “son” it ends in й.'], ['її́', 'That means “her son” and leaves Petro out.'], ['наш', 'That would make Olena one of his parents.'],
           ]),
-          ask('Olena has just named Andrii. How does she introduce Iryna as Andrii’s wife? **Це ___ дружи́на.**', 'hisWife', [
-            ['його́', 'The link is to Andrii, so she says “his”.'], ['її́', 'That would mean “her”. The person just named was Andrii.'], ['моя́', 'Andrii could say “my wife” himself. Olena is speaking.'],
+          ask('Olena has been talking about Andrii. Now she introduces Iryna. **Це ___ дружи́на.**', 'hisWife', [
+            ['його́', 'Iryna is Andrii’s wife, so Olena says “his”.'], ['її́', 'That means “her”. Olena has been talking about Andrii.'], ['моя́', 'Only Andrii could say “my wife” here.'],
           ]),
-          ask('Whose print is it? Olena tells Nina it belongs to Iryna. **Це ___ фо́то.**', 'herPhoto', [
-            ['її́', 'Iryna owns it. This says “her photo”.'], ['його́', 'This says the print belongs to a man.'],
+          ask('Olena holds up the photo that Iryna took. **Це ___ фо́то.**', 'herPhoto', [
+            ['її́', 'It’s Iryna’s, so Olena says “her photo”.'], ['його́', 'That means “his photo”.'],
           ]),
         ],
       } },
       { heading: 'Two brothers, one question left' },
-      { p: 'Nina can see the younger brother in front. Olena adds {older} “I have an older brother.” Nina still has a question. {sisterQ} “And a sister?” A shake of the head goes with {no} “No, I don’t.”' },
-      { p: 'What can Olena show someone who missed the whole afternoon? {have} “I have a photo.” This time she starts with “I”.' },
+      { p: 'Marko is Olena’s younger brother. She has another one. {older} “I have an older brother.” Nina asks {sisterQ} “And a sister?” Olena shakes her head. {no} “No, I don’t.”' },
+      { p: 'Hanna and Ostap missed the whole afternoon, but Olena can tell them {have} “I have a photo.” This line starts with the word for “I”.' },
       { exercise: {
         kind: 'quiz', name: 'Olena’s three replies', instruction: 'Hide the examples. Fill each gap with the word that makes the reply true.',
         questions: [
           ask('Yes, Andrii is older. **У ме́не ___ ста́рший брат.**', 'older', [
-            ['є', 'With this opening, “there is” tells us she has one.'], ['нема́є', 'This denies it and would need a different ending on “brother”.'], ['ма́ю', 'The verb “have” here takes the opening that means “I”.'],
+            ['є', 'Word for word, the line says “with me there is an older brother”.'], ['нема́є', 'This would mean that she hasn’t got one, and the word for “brother” would need a different ending.'], ['ма́ю', 'This verb doesn’t go with this opening.'],
           ]),
           ask('A sister? Olena shakes her head. **Ні, ___.**', 'no', [
-            ['нема́є', 'She can leave “sister” out of this short negative reply.'], ['є', 'This would say she has one.'], ['ма́ю', 'This also says she has one.'],
+            ['нема́є', 'The short answer is complete without the word for “sister”.'], ['є', 'This would mean that she has one.'], ['ма́ю', 'This would mean that she has one too.'],
           ]),
           ask('Yes, she has a photo to show. **Я ___ фо́то.**', 'have', [
-            ['ма́ю', 'The subject is “I”, so the verb ends in ю.'], ['є', 'To talk about having a photo this way, the opening would need two words.'], ['нема́є', 'This is a negative reply. Olena has the photo.'],
+            ['ма́ю', 'The line starts with the word for “I”, so the verb ends in ю.'], ['є', 'This word goes with the longer opening from the first line.'], ['нема́є', 'This would mean that there isn’t a photo.'],
           ]),
         ],
       } },
     ] },
-    { id: 'numbers', title: 'Print numbers and birthdays', blocks: [
-      { p: 'The photo shop puts a number in the corner of each print. Nina reads 18 on the back of a picture of herself as a baby. A good reason to put the ages in words!' },
+    { id: 'numbers', title: 'Print numbers and ages', blocks: [
+      { p: 'The photo shop stamps a number on every print. There’s an 18 on a picture of Nina as a baby. That’s why Olena would rather write the ages in words.' },
       { exercise: {
-        kind: 'quiz', name: 'Nine prints at the counter', instruction: 'Listen to Anna and choose the number to pull from the box.',
+        kind: 'quiz', name: 'Nine prints at the counter', instruction: 'The shop is calling out nine prints. Listen to each number and choose the print.',
         questions: [[16, 17, 18], [11, 12, 14], [19, 17, 15], [14, 13, 12], [17, 16, 19],
           [13, 14, 18], [15, 19, 16], [18, 11, 17], [12, 11, 13]].map(([n, a, b]) => printNumber(n, a, b)),
       } },
       { exercise: {
-        kind: 'type', name: 'The next four orders', instruction: 'Keep the captions out of sight. Type each number you hear as one word, without a stress mark. The apostrophe has its own key.',
+        kind: 'type', name: 'The next four orders', instruction: 'Now the shop calls out four bigger numbers. Listen and type each one as a word. You don’t need the stress mark.',
         items: tens.map((key, i) => ({ prompt: `Order ${i + 1}`, answers: [bare(uk(key))], sound: sound(key) })),
         rows: [["'", 'а', 'в', 'д', 'е'], ['и', 'к', 'о', 'п', 'р'], ['с', 'т', 'ц', 'ь', 'я']],
       } },
-      { heading: 'A line for the back of the print' },
-      { p: 'For Marko, the number comes from his sister’s reply. For Dad, Olena adds {fifty} “He’s fifty.” Both ages take **ро́ків**. In the first one, the last digit is 1, but the whole number is eleven.' },
-      { p: `In italics the two numbers look like this. *одинадцять* ends with a soft sign. *п'ятдесят* has an apostrophe after the first letter. Where will you lift your pen?` },
+      { heading: 'Two ages in words' },
+      { p: 'Marko’s age was in the conversation. Dad’s is new here. {fifty} “He’s fifty.” Both captions end with **ро́ків** (“years”), even though 11 has a 1 at the end.' },
+      { p: `These are the two numbers in italics, *одинадцять* and *п'ятдесят*. The first one ends in a soft sign. The second has an apostrophe after the first letter, and that’s where you lift your pen.` },
       { scene: joined('одинадцять') },
       { scene: joined("п'ятдесят") },
-      { p: 'Your two handwritten captions need a name in English, a dash, the age in Ukrainian words and **ро́ків**. After copying the two numbers once, hide the models and finish both captions. Can you read them back as complete sentences starting with **йому́**? You can check both after your story.' },
+      { p: 'Once you’ve copied each number, can you cover the models and write a caption for Marko and one for Bohdan from memory? Each has the name in English, a dash, the age in Ukrainian words and **ро́ків**. To read a caption aloud as a sentence, you start with **йому́** instead of the name. You can check both in part 10.' },
     ] },
-    { id: 'portraits', title: 'What would you leave in ink?', blocks: [
-      { p: 'Olena has room for one more line. She could write {tall} “He’s tall.” Or {black} “His hair is black.” Both describe Bohdan. Which detail might be hard to see in a faded print?' },
+    { id: 'portraits', title: 'What a print can’t show', blocks: [
+      { p: 'Olena wants to add a line about her father. She could write {tall} “He’s tall.” Or {black} “His hair is black.” But will Sofiia need to be told that?' },
       { pictures: [{ src: head('Bohdan'), alt: 'The man with the moustache.' }, { src: head('Mariia'), alt: 'The woman with glasses.' }] },
-      { p: 'For a comparison of height, here’s Andrii beside two entrances in Lutsk. The man stays the same height. A word for the second doorway would sound unkind if you used it about him.' },
+      { p: 'Here’s Andrii again beside the two entrances in Lutsk. One word fits both him and the first entrance. The word for the second entrance is only for things. About a person it sounds unkind.' },
       { pictures: [doorway(false), doorway(true)] },
       { exercise: {
         kind: 'sort', name: 'A measuring tape or a colour chart?', instruction: 'Sort the seven words. Is each one about height, shade or length?',
@@ -348,26 +348,26 @@ export const lesson: Lesson = {
         },
         sounds: urls('vysokyi', 'chornyi', 'temnyi', 'svitlyi', 'dovhyi', 'korotkyi'),
       } },
-      { p: 'Olena’s comments from the walk in the rain are still in the album. {mum} {calm} Which parent does she call kind? And which word tells you how kind? A smile in a photo won’t answer either question.' },
+      { p: 'In lesson 23 Olena told Nina what her parents are like. {mum} {calm} Which parent does she call kind? And which word makes that stronger?' },
       { exercise: {
-        kind: 'match', name: 'Six words in the margin', instruction: 'Match each description to its meaning. Then choose one that fits someone you know.',
+        kind: 'match', name: 'Six words for a person', instruction: 'Match each description to its meaning. Then choose one that fits someone you know.',
         ...match(
-          ['veselyi', 'cheerful', 'This describes someone often in good spirits.'],
-          ['sad', 'sad', 'This could describe Marko when he thought his kite was gone.'],
-          ['rozumnyi', 'clever', 'This fits someone who works out a difficult problem.'],
-          ['spokiinyi', 'calm', 'This fits Bohdan waiting patiently for the bus.'],
-          ['serioznyi', 'serious', 'This could describe Denys concentrating on a game.'],
-          ['tsikavyi', 'interesting', 'This is someone you’d like to know more about.'],
+          ['veselyi', 'cheerful', 'This is somebody who laughs a lot.'],
+          ['sad', 'sad', 'This was Marko when his kite was stuck in the tree.'],
+          ['rozumnyi', 'clever', 'This is Andrii, who can mend any computer.'],
+          ['spokiinyi', 'calm', 'This is Bohdan, even when the bus is late.'],
+          ['serioznyi', 'serious', 'This is Denys at his chessboard.'],
+          ['tsikavyi', 'interesting', 'This is Hanna with all her stories.'],
         ),
       } },
-      { p: 'Olena decides on the line about her father’s character. She wants Sofiia to know what it was like to sit beside him.' },
+      { p: 'Olena decides to write that her father is very calm. Sofiia can’t see that in the print.' },
     ] },
-    { id: 'book', title: 'Whose turn is it to read?', blocks: [
+    { id: 'book', title: 'Who’s reading now?', blocks: [
       { scene: scene('reader-and-cat') },
-      { p: 'The reader in this picture has an audience of one. Bohdan had two. In the photo, Olena can speak for the family. {together} “We’re together now.” Later, looking at the print, she points to the children. {listening} “They’re listening.”' },
-      { p: 'The next photos are from an evening indoors. A yellow bubble belongs to the speaker. One person can say “we” on behalf of the others. When Nina is outside the picture, she can speak to the readers or tell you about them.' },
+      { p: 'The reader in this picture has one listener. Bohdan had two. As the camera clicked, Olena could say {together} “We’re together now.” Now she’s looking at the print and talking about Marko and Sofiia. {listening} “They’re listening.”' },
+      { p: 'You know the next photos from lesson 24. Olena is in them, so her words are about herself or about the whole group. Nina is outside. She can talk to the readers or about them.' },
       { exercise: {
-        kind: 'quiz', name: 'Six views of the book', instruction: 'Follow the bubble and the first word. Choose the missing form of “read”. Say the sentence, then check it against the whole recording.',
+        kind: 'quiz', name: 'Six views of the book', instruction: 'Find the yellow bubble to see who’s talking, and read the first word. Choose the form of “read” that goes with it and say the whole sentence.',
         questions: [
           readingGap(3, 5, 4, speaks('three', 'Olena')),
           readingGap(1, 4, 0, speaks('Olena', 'Nina')),
@@ -377,96 +377,96 @@ export const lesson: Lesson = {
           readingGap(2, 0, 5, speaks('Dad', 'Nina')),
         ],
       } },
-      { p: 'With the first word covered, which ending tells you that the speaker is reading too, along with someone else?' },
+      { p: 'If you cover the first word of each sentence, which ending still tells you that the speaker is one of several readers?' },
     ] },
     { id: 'words', title: 'A dictionary for the album', blocks: [
-      { p: 'If you needed a second try, the heading for each group tells you which earlier lesson has more examples. For an extra round, hide the English and give a name or point to a picture for each word you can.' },
-      { heading: '18 and 19. People and their ties' },
+      { p: 'The numbers in the headings are the lessons these words come from. To practise, you can cover the English and find somebody or something in the album for each word.' },
+      { heading: '18 and 19. The family' },
       { list: cards('simia', 'parents', 'father', 'grandmother', 'grandfather', 'brat', 'sister', 'wife', 'syn', 'donka', 'child', 'children', 'diadko', 'titka'), columns: 2 },
       { list: cards('tvii', 'nash', 'vash', 'yikhnii', 'yoho', 'yii'), columns: 2 },
       { heading: '20. Who and how many' },
       { list: cards('buty', 'ye', 'nemaie', 'maty', 'maiu', 'starshyi', 'molodshyi', 'divchyna', 'khlopets', 'mashyna', 'tilky', 'malo', 'bahato') },
       { scene: envelopes },
-      { p: 'The envelopes read {onlyOne}, {malo} and {bahato} from left to right. Only the first gives an exact count. Would three be a lot if you had just one space left?' },
+      { p: 'From left to right, you could label these envelopes {onlyOne} (“only one”), {malo} and {bahato}. Only the first label gives an exact number.' },
       { heading: '21. Numbers for the back' },
       { list: cards(...teens, 'dvadtsiat', 'trydtsiat', 'sorok', 'piatdesiat', 'rik') },
       { heading: '22 and 23. A portrait and a memory' },
       { words: [{ ...cards('oko')[0], image: close('eye') }, { ...cards('ochi')[0], image: close('eyes') }] },
       { list: cards('volossia', 'vysokyi', 'chornyi', 'temnyi', 'svitlyi', 'dovhyi', 'korotkyi'), columns: 2 },
-      { p: 'For the height of the second entrance, **низьки́й** means “low”. The opposite of “cheerful” is **сумни́й** (“sad”).' },
+      { p: 'Two more words belong here. The second entrance is **низьки́й** (“low”), and the opposite of “cheerful” is **сумни́й** (“sad”).' },
       { list: cards('veselyi', 'rozumnyi', 'spokiinyi', 'serioznyi', 'tsikavyi', 'molodyi', 'staryi', 'person') },
-      { p: 'In {person}, **люди́на** means “person”. The same two words can describe either of the people below.' },
+      { p: 'The word **люди́на** means “person”. You could use {person} for either of these men.' },
       { pictures: [
         { src: head('Andrii'), alt: 'Andrii with short dark hair.', caption: '{young}' },
         { src: head('Ostap'), alt: 'Ostap with a grey beard.', caption: '{old}' },
       ] },
       { heading: '24. A moment in the picture' },
       { list: cards('my', 'vony', 'robyty', 'maliuvaty', 'dumaty', 'huliaty', 'muzyka', 'zaraz'), columns: 2 },
-      { p: 'In {together} the last word, **ра́зом**, means “together”.' },
+      { p: '{together} The last word, **ра́зом**, means “together”.' },
       { heading: '25. At the door' },
       { list: cards('pan', 'pani', 'susid', 'os', 'here', 'vdoma', 'quick', 'zvychaino', 'quiet'), columns: 2 },
     ] },
     { id: 'strip', title: 'The rest of the roll', blocks: [
-      { p: 'Nina has five spaces left under the little prints. Can you supply each caption before you see the choices?' },
+      { p: 'Four small prints still need captions, and Nina has one more question. Can you say each line yourself before you look at the choices?' },
       { exercise: {
-        kind: 'quiz', name: 'Four pictures and a question', instruction: 'Choose the line or label that fits. For the last picture, ask Nina’s question about the people inside the photo.',
+        kind: 'quiz', name: 'Four captions and a question', instruction: 'Choose the line or word that fits the picture. For the last one, choose Nina’s question.',
         questions: [
           ask('What is Marko doing?', 'draws', [
-            [uk('draws'), 'The pencil and the outline of a cat tell you he’s drawing.'], [uk('heReads'), 'He’d need something to read. His pencil is moving.'], [uk('walk'), 'This would be a group on a walk.'],
+            [uk('draws'), 'The pencil and the outline of a cat tell you he’s drawing.'], [uk('heReads'), 'This means “He’s reading.” But Marko is holding a pencil.'], [uk('walk'), 'This means “We’re out for a walk.” Marko is at a table on his own.'],
           ], album.drawing),
           ask('Denys is planning his next move. What’s the caption?', 'thinks', [
-            [uk('thinks'), 'He’s thinking about the game.'], [uk('draws'), 'That’s a caption for Marko with a pencil.'], [uk('theyRead'), 'There’s just one player in view and no book.'],
+            [uk('thinks'), 'He’s thinking about the game.'], [uk('draws'), 'That’s a caption for Marko with a pencil.'], [uk('theyRead'), 'This means “They’re reading.” Denys is alone, and he has no book.'],
           ], album.thinking),
           ask('Olena speaks for the group. What does she say?', 'walk', [
-            [uk('walk'), 'She includes herself in the walk.'], [uk('weRead'), 'She’d be reading with the others.'], [uk('iRead'), 'She’d be speaking only for herself about a book.'],
+            [uk('walk'), 'Olena is on the walk too, so she says “we”.'], [uk('weRead'), 'This means “We’re reading.” Nobody has a book here.'], [uk('iRead'), 'This means “I’m reading.” Olena is out in the park.'],
           ], album.walking),
           ask('What do the two notes stand for?', 'muzyka', [
-            [uk('muzyka'), 'They show music coming from the radio.'], [uk('volossia'), 'This is hair, a detail in a portrait.'], [uk('mashyna'), 'This belongs on the road. The notes here come from a radio.'],
+            [uk('muzyka'), 'They show music coming from the radio.'], [uk('volossia'), 'This means “hair”.'], [uk('mashyna'), 'This means “car”.'],
           ], music),
-          ask('Nina asks about the activity of the three people in the photo.', 'activityQ', [
-            [uk('activityQ'), 'She asks what they’re doing.'], [uk('ageQ'), 'This asks the age of one person.'], [uk('nextQ'), 'This asks who someone is.'],
+          ask('Nina wants to know what these three people are doing. What does she ask?', 'activityQ', [
+            [uk('activityQ'), 'This means “What are they doing?”'], [uk('ageQ'), 'This means “How old is he?”'], [uk('nextQ'), 'This means “And who’s this?”'],
           ], speaks('three', 'Nina', true)),
         ],
       } },
-      { p: 'And here’s the outing. Behind the cousins stand Petro and Olha. The two nearest the camera are Olena and Andrii. There are five labels, including one for the way they all got there.' },
+      { p: 'The last print is from a day out. Petro and Olha are standing behind their children, Denys and Anna. Olena and Andrii are closest to the camera.' },
       { scene: outing },
       { exercise: {
-        kind: 'match', name: 'Beside the road', instruction: 'From Olena’s point of view, match each word to a letter. Use the two words for young adults for the people in front.',
+        kind: 'match', name: 'Beside the road', instruction: 'Match each word to a letter in the picture. Who are Petro and Olha to Olena? For her and Andrii, use the words for a young woman and a young man.',
         ...match(
           ['divchyna', 'D', 'Olena is the young woman in red.'],
           ['khlopets', 'E', 'Andrii is the young man in green.'],
-          ['mashyna', 'C', 'The yellow car is behind the two young adults.'],
+          ['mashyna', 'C', 'The yellow car is behind Olena and Andrii.'],
           ['diadko', 'A', 'Petro, in blue, is Olena’s uncle.'],
           ['titka', 'B', 'Olha, beside Petro, is Olena’s aunt.'],
         ),
       } },
     ] },
     { id: 'show', title: 'A story for Sofiia', blocks: [
-      { p: 'Here are A and B again, in order. With the script and your notes put away, can you tell the story of the print Nina chose? Your listener should be able to pick it out without hearing its letter.' },
+      { p: 'Here are prints A and B again. Without your notes or the conversation, can you introduce the people in Nina’s print so clearly that your listener knows which of the two it is?' },
       { scene: shot(false) },
       { scene: shot(true) },
-      { heading: 'Your turn as Olena' },
-      { p: 'First, call Nina by name. Introduce the two people she asked about, in the same order. How is each related to you? Can you mention one more member of the family?' },
-      { p: 'Can you give the age and the visible detail from the conversation? How did you describe the other person’s character? Finish with the action that tells the two prints apart. Your listener points to each person and chooses a print.' },
-      { heading: 'A question from the listener' },
-      { p: 'Your partner can point to either person and ask who it is, or ask how old Marko is. On your own, you can toss a coin. Heads gives you the first question below, tails the second. Either way, Nina is pointing to Marko. Answer aloud before you move on.' },
+      { heading: 'Two people and one clue' },
+      { p: 'You’re Olena now, so you start with a call to Nina. Who are the two people she asked about? Can you mention one more member of the family?' },
+      { p: 'The first person needs an age and something you can see. What is the second one like? At the end you say what people are doing, because that’s the clue to the right print. Your listener points to each person and then to print A or B.' },
+      { heading: 'Your listener wants to know more' },
+      { p: 'Your partner points to one of the two people and asks who it is, or asks how old Marko is. On your own, you can toss a coin. Heads is the first question below, tails is the second, and both are about Marko. What’s your answer?' },
       { row: [sound('whoQ'), sound('ageQ')] },
-      { p: 'For the album, write one caption from memory. With just that line to help, introduce the photo once more. You can do the same with a photo of your own or make up a family.' },
+      { p: 'Can you write one caption for the album from memory and introduce the photo again with only that line in front of you? After that you could do the same with your own photo or with a family you’ve made up.' },
     ] },
     { id: 'key', title: 'The back of the print', blocks: [
-      { p: 'Nina wants B. Both children are turned towards the book. It’s Olena who tells us they’re listening. She gives her younger brother’s age and hair colour, then tells us how calm her father is.' },
-      { heading: 'The name strip' },
-      { p: 'A sheet of paper over the strip hides every name. Can you name all seven before you uncover it?' },
+      { p: 'Nina is holding print B. Dad has a book there, and both children have turned towards it. Olena gives you Marko’s age and the colour of his hair. She also says that her father is very calm, and that’s what you can’t see in the print.' },
+      { heading: 'Names and ages' },
+      { p: 'With the strip below the print covered, can you name all seven people?' },
       { scene: shot(true) },
       { scene: strip },
       { scene: ageCards },
-      { p: 'Marko’s caption ends with **одина́дцять ро́ків** and Bohdan’s with **п\'ятдеся́т ро́ків**. For Marko you can say {eleven} For Bohdan it’s {fifty}' },
-      { heading: 'Olena’s turn with a listener' },
-      { p: 'Olena opens with {address} She adds {older} Then Nina points to the boy.' },
+      { p: 'Marko is 11, as on his card from lesson 22. After the dash, his caption says **одина́дцять ро́ків** and Bohdan’s says **п\'ятдеся́т ро́ків**. These are the whole sentences. {eleven} {fifty}' },
+      { heading: 'One way to tell it' },
+      { p: 'You could begin like this. {address} “Nina, here is my family.” The extra person could be Andrii. {older} “I have an older brother.” For the rest, Olena’s answers to Nina are your model.' },
       { table: readingTurns.map((key, i) => [speakers[i % 2], `{${key}}`, recordings[key].en]) },
-      { p: 'For the question about Marko’s identity, the name and family tie in Olena’s first reply to Nina are enough. For his age, you can stop after **одина́дцять**.' },
-      { p: 'One more detail. Olena calls Mariia cheerful and very kind. In that line **ду́же** strengthens **до́бра**. And the ending that includes the speaker among the readers is in {weRead}' },
-      { p: 'Olena slides the print into the album face down. When Sofiia opens it, she’ll get to guess who’s in it too.' },
+      { p: 'If your listener asked who Marko is, Olena’s first answer works without the word for “yes”. If the question was about his age, you can stop after **одина́дцять**.' },
+      { p: 'Two answers are still missing. It’s her mother that Olena calls kind, and **ду́же** makes that stronger. The ending that puts the speaker among the readers is in {weRead}' },
+      { p: 'Olena slides the print into the album with the names at the back. One day Sofiia can guess who’s who before she turns it over.' },
     ] },
   ],
   credits: {

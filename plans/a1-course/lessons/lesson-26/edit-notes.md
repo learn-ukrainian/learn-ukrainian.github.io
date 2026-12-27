@@ -14,3 +14,5 @@ Allow 57 minutes. Spend 5 on the calls and prints, 6 on Nina’s questions, 8 on
 - The joined models use the course letters. The writer lifts the pen for the apostrophe. The keyboard in the dictation includes it.
 - The height comparison uses the door frames from the finished lesson 22 in place of the earlier sketch with cabinets. The portraits and contact details come from that lesson. The new prints turn the children towards the book without redrawing their faces. The inset uses the relatives from lesson 20. The family quotes, speaker marks, activities and doorway follow lessons 23–25.
 - The three short calls are whole utterances. The number dictations use Anna’s voice. The album uses one voice per person for the exchanges and whole takes for completed replies. A word heard only in a longer line has no separate button. The three exceptions for individual words are in `voices.tsv`. The credits follow the takes used on the page.
+
+Questions for the owner: none
