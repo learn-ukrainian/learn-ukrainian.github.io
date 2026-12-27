@@ -222,7 +222,7 @@ export const lesson: Lesson = {
     ] },
     { id: 'words', title: 'Words for the next street', blocks: [
       { heading: 'Seven words to use' },
-      { table: [['**вхід**', 'entrance'], ['**ви́хід**', 'exit'], ['**відчи́нено**', 'open for business'], ['**зачи́нено**', 'closed']] },
+      { table: [['**вхід**', 'entrance'], ['**ви́хід**', 'exit'], ['**відчи́нено**', 'it’s open'], ['**зачи́нено**', 'it’s closed']] },
       { list: cards('metro', 'restoran', 'tualet') },
       { heading: 'On the notice board' },
       { list: cards('uvaha') },
