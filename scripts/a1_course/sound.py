@@ -12,15 +12,16 @@ import re
 import statistics
 import subprocess
 from collections import Counter
-from collections.abc import Callable, Iterator
+from collections.abc import Iterator
 from itertools import combinations
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
 from scripts.a1_course import vowels
+from scripts.a1_course.exercises import PrintedOnly, completed, picture_text
 from scripts.a1_course.page import ACUTE, CYRILLIC, Fault, Page, plain
-from scripts.a1_course.ukrainian import APOSTROPHE, page_words, words
+from scripts.a1_course.ukrainian import APOSTROPHE, WHOLE_WORD, page_words, words
 
 RATE = 16_000
 LONGEST_WAIT = 0.35  # seconds before the word starts
@@ -68,25 +69,26 @@ def _played(value: Any) -> Iterator[tuple[str, str]]:
             yield from _played(item)
 
 
-def recordings(page: Page) -> dict[str, str]:
-    """Address of each recording on the page, with the Ukrainian text it is given for; two texts are joined by TWO."""
-    found: dict[str, dict[str, str]] = {}
-
-    def add(address: str, text: str) -> None:
-        texts, key = found.setdefault(address, {}), _said(text)
-        if key not in texts or (ACUTE in text and ACUTE not in texts[key]):  # the first one that shows the stress
-            texts[key] = text
-
+def _labels(page: Page) -> Iterator[tuple[str, str]]:
+    """Every use of a recording, before labels differing only in punctuation or stress are combined."""
     for button in page.soup.select("main button[data-say]"):
         label = " ".join(button.get_text().split())
         name = str(button.get("aria-label") or "")
-        add(
+        yield (
             str(button["data-say"]),
             next((text for text in (label, name) if words(text)), label if _said(label) else name),
         )
     for part in page.components:
-        for address, text in _played(part.props):
-            add(address, text)
+        yield from _played(part.props)
+
+
+def recordings(page: Page) -> dict[str, str]:
+    """Address of each recording on the page, with the Ukrainian text it is given for; two texts are joined by TWO."""
+    found: dict[str, dict[str, str]] = {}
+    for address, text in _labels(page):
+        texts, key = found.setdefault(address, {}), _said(text)
+        if key not in texts or (ACUTE in text and ACUTE not in texts[key]):  # the first one that shows the stress
+            texts[key] = text
     chosen = {}
     for address, texts in found.items():  # a word before the letter it shows, a letter before “Play”
         said = [text for text in texts.values() if words(text)] or [text for key, text in texts.items() if key]
@@ -297,9 +299,13 @@ def _credited(page: Page, source: str) -> bool:
     )
 
 
+def _sentence(text: str) -> bool:
+    """Two or more Ukrainian words, including short words and the labels on a pair of signs."""
+    return len(WHOLE_WORD.findall(APOSTROPHE.sub("'", plain(text)))) >= 2
+
+
 def without_recording(voices: Path) -> list[tuple[str, str]]:
-    """The words of a lesson that have no good recording, each with the reason: every row of its ``voices.tsv`` with
-    "no recording" in the column ``speaker``; the reason stands in the column ``original``."""
+    """Words and whole lines with no good recording. Only older word rows may name a file."""
     if not voices.is_file():
         return []
     with voices.open(encoding="utf-8", newline="") as file:
@@ -308,6 +314,7 @@ def without_recording(voices: Path) -> list[tuple[str, str]]:
         ((row.get("text") or "").strip(), (row.get("original") or "").strip())
         for row in rows
         if (row.get("speaker") or "").strip() == NO_RECORDING
+        and (not (row.get("file") or "").strip() or not _sentence(row.get("text") or ""))
     ]
 
 
@@ -315,34 +322,49 @@ def _spelled(word: str) -> str:
     return plain(APOSTROPHE.sub("'", word))
 
 
-def printed_only(silent: list[tuple[str, str]]) -> Callable[[str], bool]:
-    """Whether a text has a word without a recording. No button may play such a text, so it can only be read."""
-    excused = {_spelled(word) for word, _ in silent}
-    return lambda text: not excused.isdisjoint({*map(plain, words(text)), *_letters(text).split()})
+def printed_only(silent: list[tuple[str, str]]) -> PrintedOnly:
+    """Keep punctuation, stress and case for sentences. Never excuse the words of a sentence separately."""
+    sentences = frozenset(text for text, reason in silent if reason and _sentence(text))
+    excused = {_spelled(word) for word, reason in silent if reason and word not in sentences}
+
+    def missing_word(text: str) -> bool:
+        return not excused.isdisjoint({*map(plain, words(text)), *_letters(text).split()})
+
+    return PrintedOnly(missing_word, sentences)
 
 
 def _silent_faults(
     page: Page, silent: list[tuple[str, str]], about: dict[str, dict[str, str]]
 ) -> list[tuple[str, str]]:
-    """What is wrong with the words that a lesson leaves without a recording."""
+    """Check word rows and exact sentence rows against the page, including answers revealed after a choice."""
+    if not silent:
+        return []
     found = []
-    if len(silent) > MOST_SILENT:
-        found.append(("voices.tsv", f"{len(silent)} words have no recording; a lesson may have {MOST_SILENT}"))
-    rows = Counter(_spelled(word) for word, _ in silent)
+    sentences = {text for text, _ in silent if _sentence(text)}
+    count = sum(text not in sentences for text, _ in silent)
+    if count > MOST_SILENT:
+        found.append(("voices.tsv", f"{count} words have no recording; a lesson may have {MOST_SILENT}"))
+    rows = Counter(text if text in sentences else _spelled(text) for text, _ in silent)
     found += [("voices.tsv", f"“{form}” stands in {n} rows; each form has one") for form, n in rows.items() if n > 1]
+    if sentences:
+        shown = {line.text for line in page.lines}
+        shown.update(picture_text(line.text) for line in page.lines if line.key == "alt")
+        shown.update(text for text, _ in completed(page))
+        for text in sorted(sentences - shown):
+            found.append(("voices.tsv", f"“{text}” is not one word and no such line is on the page"))
     for word, reason in silent:
-        if not re.fullmatch(r"[\w'-]+", _spelled(word)):
+        if word not in sentences and not re.fullmatch(r"[\w'-]+", _spelled(word)):
             found.append(("voices.tsv", f"“{word}” is not one word; each word without a recording has its own row"))
         if not reason:
             found.append(("voices.tsv", f"“{word}” has no recording, and the column “original” gives no reason"))
-    for address, text in recordings(page).items():
-        played = f"{text} {_word(address, text, about)}"  # the page may hide the word that the button plays
+    for address, text in dict.fromkeys(_labels(page)):
+        hidden = about.get(Path(address).stem, {}).get("uk", "")
+        played = f"{text} {_word(address, text, about)}"
         heard = {*map(plain, words(played)), *_letters(played).split()}
-        found += [
-            (address, f"plays “{word}”, but voices.tsv says that it has no recording")
-            for word, _ in silent
-            if _spelled(word) in heard
-        ]
+        for line, _ in silent:
+            conflict = line in (text, hidden) if line in sentences else _spelled(line) in heard
+            if conflict:
+                found.append((address, f"plays “{line}”, but voices.tsv says that it has no recording"))
     return found
 
 
@@ -357,7 +379,7 @@ def sound_faults(
     """``about`` comes from ``sources``, ``table`` is words.tsv, ``silent`` comes from ``without_recording``."""
     source_of = {name: item["source"] for name, item in about.items()}
     found = _silent_faults(page, silent or [], about)
-    excused = {_spelled(word) for word, _ in silent or []}
+    excused = {_spelled(word) for word, _ in silent or [] if not _sentence(word)}
     on_page = recordings(page)
     heard = {letters for text in on_page.values() for letters in _letters(text).split()}
     shown = {letters for line in page.lines for letters in _letters(line.text).split()}
