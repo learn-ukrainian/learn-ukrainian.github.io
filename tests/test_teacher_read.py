@@ -1,6 +1,7 @@
 """Teacher readings must bind to what the reader saw, and settled points must read as settled."""
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -70,8 +71,10 @@ def test_must_in_one_sentence_is_recorded_unchanged(tmp_path: Path, item: dict[s
     pytest.param({"quote": ["Section 5"]}, "needs in 'quote'", id="not-quoted"),
     pytest.param({"quote": [CHOICE, "Is this a tax?"]}, "with the original quote", id="never-on-the-page"),
     pytest.param({"quote": ["Is this a pen?"]}, "no change to the quoted text", id="unchanged"),
+    pytest.param({"quote": ["Is this a pen?"], "added": "for a pencil"}, "no change to the quoted text", id="unchanged-but-added"),
     pytest.param({"issue": "Section 5 is wrong."}, "does not match the reader's finding", id="other-words"),
-    pytest.param({"quote": ["Is this a tax?"], "status": "declined"}, "a piece that is not on this page", id="declined"),
+    pytest.param({"quote": ["Is this a tax?"], "status": "declined"}, "with the original quote", id="declined"),
+    pytest.param({"quote": ["Is this a tax?"], "added": "pencil"}, "with the original quote", id="added"),
 ])
 def test_must_in_one_sentence_needs_its_own_proof(tmp_path: Path, item: dict[str, object] | None, fault: str) -> None:
     """Defect class: a MUST given as a sentence passes without a disposition or with a quotation that proves nothing."""
@@ -95,6 +98,20 @@ def test_quotations_marked_as_the_quote_come_before_the_others(tmp_path: Path) -
     assert any("needs in 'quote'" in fault for fault in faults), faults
 
 
+@pytest.mark.parametrize(("quoted", "piece", "accepted"), [
+    ("“Top line “pen” ends.”", "Top line “pen” ends.", True),
+    ("“Top line “pen” ends.”", "Top line “pen", False),
+    ("“Top line “pen” ends.”", "pen", False),
+    ("«Top line «pen» ends.»", "Top line «pen» ends.", True),
+    ('"Top line "pen" ends."', "Top line ", False),
+    ("“Goodbye” / “Quote: Top line”", "Goodbye", True),
+    ("“Goodbye” / “Quote: Top line”", "Quote: Top line", True),
+])
+def test_only_a_whole_quotation_of_the_sentence_counts(quoted: str, piece: str, accepted: bool) -> None:
+    """Defect class: a mark or a label inside a quotation cuts it, so a part passes and the whole is refused."""
+    assert bool(tr._named_pieces(f"The word “new” is new. Quote: {quoted}", [piece])) is accepted
+
+
 @pytest.mark.parametrize("point", ["", "  ", 5, [SENTENCE], None])
 def test_must_without_words_is_refused(point: object) -> None:
     """Defect class: an unreadable MUST is skipped instead of refused."""
@@ -108,7 +125,8 @@ def test_must_without_words_is_refused(point: object) -> None:
     ("Is this a pen? — Goodbye [correct] / Top line (feedback: Nina says there.)",
      ["Is this a pen?", "Goodbye [correct]", "Top line", "Nina says there."]),
     ("Is this a pen? | From the other chair | Goodbye |", ["Is this a pen?", "From the other chair", "Goodbye"]),
-], ids=["dash", "options-and-feedback", "table"])
+    ("From the other chair (feedback: d)", ["From the other chair", "d"]),
+], ids=["dash", "options-and-feedback", "table", "feedback-repeats-its-label"])
 def test_places_that_the_reader_joined_are_proved_piece_by_piece(
     tmp_path: Path, quote: str, pieces: list[str], status: str
 ) -> None:
@@ -141,26 +159,33 @@ def test_named_pieces_do_not_loosen_the_proof(tmp_path: Path, quote: str, pieces
 
 
 @pytest.mark.parametrize(("quote", "pieces", "fault"), [
-    (f"{CHAIR[0]} — For the tax", [CHAIR[0], "For the tax"], "a piece that is not on this page"),
-    ("Top line — next line.", ["Top line", "next line."], "the whole quotation stands"),
+    (f"{CHAIR[0]} — For the tax", [CHAIR[0], "For the tax"], r"a piece that is not on this page|with the original quote"),
+    ("Top line — next line.", ["Top line", "next line."], r"the whole quotation (stands|stood)"),
 ], ids=["one-never-there", "whole-stands"])
-def test_declined_point_needs_every_piece_on_the_page(tmp_path: Path, quote: str, pieces: list[str], fault: str) -> None:
+@pytest.mark.parametrize("new_page", [OLD_PAGE, OLD_PAGE + " For the tax."], ids=["same-page", "later-page"])
+def test_declined_point_needs_every_piece_on_the_page(
+    tmp_path: Path, quote: str, pieces: list[str], fault: str, new_page: str
+) -> None:
     """Defect class: a point is declined with a quotation of which one piece never stood on the page."""
     item = {**REPAIRED, "issue": "wrong", "status": "declined", "quote": pieces}
-    _, faults = _record_and_recheck(tmp_path, {"place": "Section 5", "issue": "wrong", "quote": quote}, [item], OLD_PAGE)
-    assert any(fault in found for found in faults), faults
+    _, faults = _record_and_recheck(tmp_path, {"place": "Section 5", "issue": "wrong", "quote": quote}, [item], new_page)
+    assert any(re.search(fault, found) for found in faults), faults
 
 
-def test_ci_needs_the_old_counts_of_named_pieces(tmp_path: Path) -> None:
-    """Defect class: a record that lost its counts passes in CI, where nobody has the old page."""
+@pytest.mark.parametrize("item", [{}, {"added": "A new note."}, {"status": "declined"}], ids=["repaired", "added", "declined"])
+def test_ci_needs_the_old_counts_of_named_pieces(tmp_path: Path, item: dict[str, object]) -> None:
+    """Defect class: a record whose counts are lost or do not fit its pieces passes in CI, where nobody has the old page."""
     record, faults = _record_and_recheck(
-        tmp_path, SENTENCE, [{**REPAIRED, "issue": SENTENCE, "quote": [CHOICE]}], OLD_PAGE.replace(CHOICE, "Ask.")
+        tmp_path, SENTENCE, [{**REPAIRED, "issue": SENTENCE, "quote": [CHOICE], **item}],
+        OLD_PAGE.replace(CHOICE, "Ask. A new note."),
     )
     assert faults == []
-    del record["must"][0]["excerpt_counts"]
     content = tr.extract_page_content("bio/test-person", root=tmp_path)
-    found = tr._check_answers("bio/test-person", record, tmp_path, content)
-    assert any("original counts for every excerpt" in fault for fault in found), found
+    del record["must"][0]["excerpt_counts"]
+    for counts in ({}, {"excerpt_counts": []}, {"excerpt_counts": [[1, 1], [1, 1]]}, {"excerpt_counts": [[0, 0]]}):
+        record["must"][0].update(counts)
+        found = tr._check_answers("bio/test-person", record, tmp_path, content)
+        assert any("original counts for every excerpt" in fault for fault in found), (counts, found)
 
 
 @pytest.mark.parametrize(("task", "accepted"), [

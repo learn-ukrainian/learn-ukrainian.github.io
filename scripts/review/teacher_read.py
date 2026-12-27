@@ -294,9 +294,12 @@ LIVE_CHECK_REQUIRED_KEYS = frozenset({"page", "url", "checked_at", "fingerprint"
 LIVE_CHECK_OPTIONAL_KEYS = frozenset({"checked_by", "note"})
 LIVE_CHECK_ALLOWED_KEYS = LIVE_CHECK_REQUIRED_KEYS | LIVE_CHECK_OPTIONAL_KEYS
 MUST_ALLOWED_KEYS = frozenset({"place", "issue", "quote", "status", "proof", "before_count", "correct_before", "excerpt_counts", "added", "added_before"})
-QUOTATION_RE = re.compile(r'"([^"]+)"|“([^”]+)”|«([^»]+)»')
-# What a reader puts between two places of the page: marks, and a label such as "feedback:" after a bracket.
-JOINING_RE = re.compile(r'(?:[\s/|—…()\[\]"“”«»]|\.{3}|(?<=\()\w+:)*')
+# One quotation of a reader, with the quotations inside it, or the word that marks the ones that count.
+QUOTATION_RE = re.compile(
+    r'(?<!\w)"(?!\s)([^"]+)(?<!\s)"(?!\w)|“((?:[^“”]|“[^“”]*”)+)”|«((?:[^«»]|«[^«»]*»)+)»|Quote:'
+)
+# What a reader puts between two places of the page: a mark, or a label such as "feedback:" after a bracket.
+JOINING = r'(?:[/|—…()\[\]"“”«»]|\.{3}|(?<=\()\w+:)'
 MIN_PROOF_LEN = 12
 VACUOUS_PROOFS = frozenset(
     {
@@ -3217,17 +3220,17 @@ def _named_pieces(point: dict[str, Any] | str, pieces: object) -> list[str]:
     In a MUST given as one sentence each piece is one whole quotation; "Quote:" marks those that count. Otherwise the
     pieces make up the whole quotation in its order, cut only where the reader joined two places of the page.
     """
-    if not isinstance(pieces, list) or not all(isinstance(piece, str) and _quote_text(piece) for piece in pieces):
+    if not isinstance(pieces, list) or not all(isinstance(piece, str) and re.search(r"\w", piece) for piece in pieces):
         return []
+    named = [_quote_text(piece) for piece in pieces]
     if isinstance(point, str):
-        quotations = {"".join(groups) for groups in QUOTATION_RE.findall(point.rpartition("Quote:")[2])}
-        return [_quote_text(piece) for piece in pieces] if quotations.issuperset(pieces) else []
-    rest = point["quote"]
-    for number, piece in enumerate(pieces):
-        gap, found, rest = rest.partition(piece)
-        if not found or not JOINING_RE.fullmatch(gap) or (number and not gap.strip()):
-            return []
-    return [_quote_text(piece) for piece in pieces] if JOINING_RE.fullmatch(rest) else []
+        quotations: set[str] = set()
+        for match in QUOTATION_RE.finditer(point):
+            quotations = quotations | {match[match.lastindex]} if match.lastindex else set()
+        return named if quotations.issuperset(pieces) else []
+    around = rf"(?:\s|{JOINING})*"
+    joined = around + rf"\s*{JOINING}{around}".join(re.escape(piece) for piece in pieces) + around
+    return named if pieces and re.fullmatch(joined, point["quote"]) else []
 
 
 def _valid_counts(pair: object) -> TypeGuard[list[int]]:
@@ -3235,6 +3238,24 @@ def _valid_counts(pair: object) -> TypeGuard[list[int]]:
         isinstance(pair, list) and len(pair) == 2 and any(pair)
         and all(type(n) is int and n >= 0 for n in pair)
     )
+
+
+def _counted(pieces: list[str], counts: object) -> bool:
+    """Every piece has its counts from the page that was read, and stood on it."""
+    return (
+        all(pieces) and isinstance(counts, list) and len(counts) == len(pieces)
+        and all(_valid_counts(pair) for pair in counts)
+    )
+
+
+def _original_counts(point: str, quote: str, named: list[str], original: tuple[str, str]) -> list[list[int]]:
+    """Count each piece on the page that was read, and refuse one that never stood there."""
+    if named and quote and any(_quote_count(quote, part) for part in original):
+        raise ValueError(f"{point} names pieces, but the whole quotation stood on the page")
+    pieces = named or _excerpts(quote)
+    if not all(piece and any(piece in part for part in original) for piece in pieces):
+        raise ValueError(f"{point} needs --before-text with the original quote")
+    return [[part.count(piece) for part in original] for piece in pieces]
 
 
 def _fewer(phrase: str, counts: list[int], text: str | None, rendered: str | None) -> bool:
@@ -3318,7 +3339,14 @@ def _check_answers(
                 "or all pieces of a joined quotation, cut only at its joining marks"
             )
             continue
-        if item.get("status") == "declined":
+        original = ("", "") if originals is None else originals.get(str(read_fp), ("", ""))
+        if item.get("status") == "declined" and named and read_fp != fp:
+            # CI has no copy of the old page, so the record keeps the counts, as it does for a repair.
+            if originals is not None:
+                item["excerpt_counts"] = _original_counts(f"{page}: MUST #{i}", quote, named, original)
+            if not _counted(named, item.get("excerpt_counts")):
+                faults.append(f"{page}: MUST #{i} needs original counts for every excerpt")
+        elif item.get("status") == "declined":
             # A later repair may have changed the text that an earlier version was asked about.
             source = current if read_fp == fp else None
             if read_fp != fp and originals is not None and str(read_fp) in originals:
@@ -3341,19 +3369,13 @@ def _check_answers(
             # own count. Quiz options can change their answer key.
             marked = f"- {quote} [correct]"
             if originals is not None:
-                original = originals.get(str(read_fp), ("", ""))
                 item.pop("excerpt_counts", None)
                 before = [_quote_count(quote, part) if quote else 0 for part in original]
-                if any(before) and named:
-                    raise ValueError(f"{page}: MUST #{i} names pieces, but the whole quotation stood on the page")
-                if any(before):
+                if any(before) and not named:
                     item["before_count"] = before
                     item["correct_before"] = original[1].count(marked)
                 else:
-                    pieces = named or _excerpts(quote)
-                    if not all(piece and any(piece in part for part in original) for piece in pieces):
-                        raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
-                    item["excerpt_counts"] = [[part.count(piece) for part in original] for piece in pieces]
+                    item["excerpt_counts"] = _original_counts(f"{page}: MUST #{i}", quote, named, original)
             if "added" in item:
                 # The quoted text must stay, such as a line of an old source; the repair is a new card or gloss for it.
                 added = _quote_text(item["added"]) if isinstance(item["added"], str) else ""
@@ -3365,14 +3387,12 @@ def _check_answers(
                     faults.append(f"{page}: MUST #{i} names added words that already stood on the page that was read")
                 elif seen is not None and added not in seen:  # without a built page nobody can say what a learner sees
                     faults.append(f"{page}: MUST #{i} names added words that no learner sees on this page")
-                continue
+                if not named:  # words that the record names as pieces must also stand there less often
+                    continue
             if named or "excerpt_counts" in item:
                 pieces = named or _excerpts(quote)
-                counts = item.get("excerpt_counts")
-                if not (
-                    (named or len(pieces) > 1) and all(pieces) and isinstance(counts, list)
-                    and len(counts) == len(pieces) and all(_valid_counts(pair) for pair in counts)
-                ):
+                counts: Any = item.get("excerpt_counts")
+                if not (named or len(pieces) > 1) or not _counted(pieces, counts):
                     faults.append(f"{page}: MUST #{i} needs original counts for every excerpt")
                 elif current is not None and not any(
                     _fewer(piece, pair, text, rendered) for piece, pair in zip(pieces, counts, strict=True)
