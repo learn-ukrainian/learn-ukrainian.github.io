@@ -2,6 +2,9 @@
 
 First version: GPT-6.3 Astra (`codex/cto-text1-vovchok`, commit `275a41f61313`). Source pack: `agy/cto-ny-src-vovchok` + `agy/cto-packfix-vovchok` + `codex/cto-text1-vovchok` (PR #14617). Second editor and hidden page: Gemini Neon High (`agy/cto-text2-vovchok`).
 
+Writer: gpt-6.3-astra
+Editor: gemini-4-neon
+
 ## Share of the first version kept
 
 | Measure | Result |
