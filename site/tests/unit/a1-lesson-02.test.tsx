@@ -65,6 +65,11 @@ describe('A1 lesson 2: words and voices', () => {
     }
   });
 
+  test('defect class: two speakers say the two words that an exercise asks to tell apart by ear', () => {
+    expect(recordings.ni.voice).toBe(recordings.ne.voice);
+    expect(exercises.gaps.map(({ sound }) => sound!.url)).toEqual(expect.arrayContaining(['ni', 'ne'].map((key) => `/audio/a1/lesson-02/${key}.mp3`)));
+  });
+
   test('defect class: the credits name another exercise than the one that plays the city recording', () => {
     const [[, number]] = [...numberExercises(lesson)].filter(([block]) => 'exercise' in block && block.exercise.name === 'Places in a city');
     expect(lesson.credits.text.join(' ')).toContain(`The five lines in exercise ${number} are`);
