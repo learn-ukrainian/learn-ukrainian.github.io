@@ -165,7 +165,7 @@ const exercises: LessonExercise[] = [
   },
   {
     kind: 'fill-in', name: 'A wrong guess',
-    instruction: 'Choose the missing word. Say the whole reply, then play it to check where the speaker pauses. Afterwards, ask a friend to choose between a pen and a pencil. How would you ask for either one?',
+    instruction: 'Choose the missing word. Say the whole reply, then play it to check where the speaker pauses. Is the object a pen or a pencil? Ask in Ukrainian. Then ask for a notebook or a dictionary. Either will do.',
     items: [gap('negative', 'Ні'), gap('notphoto', 'не'), gap('notpen', 'не'), gap('no', 'Ні')],
   },
   {
@@ -263,6 +263,7 @@ export const lesson: Lesson = {
         { heading: 'Why three words for “it”?' },
         { p: 'A noun is a word that names someone or something. A pronoun can take its place. In Nina’s reply, {vin} takes the place of {zoshyt}. You’ve met {vin} for “he” and {vona} for “she”. Both can refer to things, too.' },
         { p: 'Which pronoun fits depends on the noun’s grammatical gender. Ukrainian has three genders. The form of “my” you use with a noun gives you a clue to its gender.' },
+        { p: 'The form goes with the noun, whoever is speaking. A woman says **мій зо́шит** for her notebook. A man says **моя́ ру́чка** for his pen.' },
         { heading: 'Masculine nouns and “my”' },
         { p: 'If you say **мій зо́шит**, use {vin} for “it”.' },
         { p: '**мій зо́шит** · **мій оліве́ць** · **мій словни́к**' },
@@ -272,7 +273,6 @@ export const lesson: Lesson = {
         { heading: 'Neuter nouns and “my”' },
         { p: 'If you say **моє́ фо́то**, use {vono} for “it”.' },
         { p: "**моє́ фо́то** · **моє́ мі́сто** · **моє́ ім’я́**" },
-        { p: 'The form goes with the noun, whoever is speaking. A woman says **мій зо́шит** for her notebook. A man says **моя́ ру́чка** for his pen.' },
         { scene: scene('ram-and-schoolbooks') },
         { p: 'The two notebooks by the window are different shades of blue. For either one, Olena could ask {ask}' },
         { exercise: exercises[3] },

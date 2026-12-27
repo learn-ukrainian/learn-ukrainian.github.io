@@ -51,3 +51,8 @@ The paired job titles remain on single cards as the plan requires. Saying the qu
 for each card gives practice even when the shape of the card is a clue. Exercise 5 adds
 a spoken choice and request. The final change of viewpoint also invites a new reply
 about the book.
+
+Both rereaders found the same problem in the extra speaking prompt. Identifying a pen
+and asking someone for a pen use different forms of the noun. The identification question
+keeps the pen and pencil. The request now uses the notebook and dictionary from the
+model, so the learner can practise both exchanges with the forms already taught.
