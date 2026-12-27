@@ -4987,7 +4987,7 @@ def test_n07_unrelated_verdict_thread_cannot_approve_page(tmp_path: Path, monkey
         assert result == int(thread == "issues/1")
 
 
-def test_entrance_cannot_hide_self_reading_by_omitting_writer_on_new_or_revised_page(tmp_path: Path) -> None:
+def test_entrance_requires_independent_writer_even_for_staged_or_revised_readings(tmp_path: Path) -> None:
     _init_git_repo(tmp_path)
     _write_workflow(tmp_path)
     _git(tmp_path, "add", ".")
@@ -5004,6 +5004,9 @@ def test_entrance_cannot_hide_self_reading_by_omitting_writer_on_new_or_revised_
         return tr.check_all(root=tmp_path, dist=dist, base_ref="main")[0]
 
     assert any("writer" in fault for fault in faults())
+    _git(tmp_path, "add", str(path))
+    _git(tmp_path, "commit", "-m", "staged reading before publication")
+    assert any("writer" in fault for fault in faults())
     _git(tmp_path, "add", ".")
     _git(tmp_path, "commit", "-m", "legacy receipt without writer")
     assert faults() == []
@@ -5019,27 +5022,3 @@ def test_entrance_cannot_hide_self_reading_by_omitting_writer_on_new_or_revised_
     assert any("writer" in fault for fault in faults())
     path.write_text(json.dumps(data | {"writer": VALID_ROLES["writer"]}))
     assert faults() == []
-
-
-def test_staging_a_hidden_entrance_cannot_grandfather_a_writerless_receipt(tmp_path: Path) -> None:
-    _init_git_repo(tmp_path)
-    _write_workflow(tmp_path)
-    page = "a1/index"
-    dist = tmp_path / "site/dist"
-    html = _write_a1_index(tmp_path, dist)
-    path, faults = tr.record_reading(
-        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE,
-        could_count=0, must=[], response=_answer(tmp_path, page), root=tmp_path,
-    )
-    assert not faults
-    source = tmp_path / tr.A1_ENTRANCE_PAGE_REL
-    source.rename(tmp_path / "draft.astro")
-    html.rename(tmp_path / "draft.html")
-    _git(tmp_path, "add", ".")
-    _git(tmp_path, "commit", "-m", "staged reading before publication")
-    (tmp_path / "draft.astro").rename(source)
-    (tmp_path / "draft.html").rename(html)
-    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
-    assert any("writer" in fault for fault in faults)
-    path.write_text(json.dumps(json.loads(path.read_text()) | {"writer": VALID_ROLES["writer"]}))
-    assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
