@@ -121,4 +121,8 @@ Gemini 4 Neon read the page as a teacher in four parts, GPT-6.2 Sol checked the 
 
 **The final reading** approved the page and left three small wishes for its next edition: exercise 13, question 4, and exercise 16, question 3, could play the whole question Хто це? after the answer; exercise 7 says “Tap” in the lesson and “Click” in the shared component; “three whales” takes two lines on a narrow phone.
 
+**After the renewed sound run of 27 December, 06:58 UTC,** the text stayed as it was and was read again. Gemini 4 Neon read the whole page as a teacher and found nothing wrong. Another run checked the Ukrainian against the dictionaries: 39 of 39 forms in VESUM, 21 of 21 stresses right, no Russianism, one right answer in every exercise. The closing reading approved the page with the new sound run and has no new wish.
+
+Four matters of taste from the teacher: вона́ in exercise 2 and “Click” in exercise 7 were noted before. Two are for the next edition: compare the wrong в with a handwritten l, and look again at молоко́ among “Words you can now read”, because it has none of the six new letters.
+
 Questions for the owner: none
