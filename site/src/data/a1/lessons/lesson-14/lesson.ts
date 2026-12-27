@@ -1,10 +1,9 @@
-import { letterImage } from '../../../../components/letterStrokes';
 import type { FillInQuestionProps } from '../../../../components/FillIn';
 import type { ItemSound } from '../../../../components/SayWord';
 import { scene } from '../../../../trail-post/art/scenes';
 import type { Lesson } from '../../../../trail-post/lesson/lesson';
 import { recordings as first } from '../lesson-01/lesson';
-import { cover, driverCard, entrance, photo, portraits } from './pictures';
+import { caption, cover, driverCard, entrance, photo, portraits } from './pictures';
 
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
@@ -167,7 +166,7 @@ const loose = ([['т о р а б о', 'robota'], ['г о л к а е', 'koleha']
   .map(([scrambled, key]) => ({ scrambled, answer: recordings[key].uk, explanation: recordings[key].en, sound: sound(key) }));
 
 const meeting = [
-  ask('You have Mariia’s teaching badge. A visitor asks “Ви студе́нтка?” What word completes your answer, “Ні, я ___”?', 'vchytelka',
+  ask('You have Mariia’s teaching badge. A visitor asks «Ви студе́нтка?» What word completes your answer, «Ні, я ___»?', 'vchytelka',
     ['вчи́телька', 'Ні, я вчи́телька. You correct the visitor and give the title on your badge.'],
     ['студе́нтка', 'You’d be saying no and then repeating the visitor’s guess.'],
     ['лі́карка', 'The badge is for a teacher. This word means “doctor”.']),
@@ -208,10 +207,10 @@ export const lesson: Lesson = {
       id: 'photos', title: 'The class photos',
       blocks: [
         { p: 'The class is putting together an album. Nina has the photos on her phone and a folder of prints. The number on each envelope tells her how many people are in the photo.' },
-        { p: 'Andrii holds up the first print. {skilky} How many? There are four people at the back and three in front. Nina finds the envelope marked 7. That’s {sim}.' },
+        { p: 'Andrii holds up the first print. {skilky} How many? There are four people at the back and three in front. Nina finds the envelope marked 7. That’s {sim}, “seven”.' },
         { p: 'Even the empty classroom has an envelope. It’s marked 0.' },
         { exercise: { kind: 'quiz', name: 'Which envelope?', instruction: 'Count the people in each photo. Say the number aloud, then choose the word for it. Check your answer against the recording.', questions: photos } },
-        { p: 'The folder says 8, {visim}. There are eight prints, including the empty room. Nina has one more photo on her phone.' },
+        { p: 'There are eight prints, including the empty room. That matches the 8 on the folder, {visim}. Nina has one more photo on her phone.' },
       ],
     },
     {
@@ -241,10 +240,10 @@ export const lesson: Lesson = {
         { p: 'Out of the bag come the books and a set of badges for a conversation game. Mariia pins one on her jacket. It says {vchytelka}, “teacher”. Her first line is **Я вчи́телька.** “I’m a teacher.”' },
         { p: 'Andrii has {vchytel}, also “teacher”. His badge has a photo of the building. The word for school is {shkola}. **Я вчи́тель.** “I’m a teacher.” {school} “This is my school.”' },
         { p: 'Mariia offers you a badge. **А ви?** “And you?” With her badge your answer would be **Я вчи́телька.** With either of the next two you’re a doctor.' },
-        { table: [['{likar}', '{doctor}', 'I’m a doctor.'], ['{likarka}', '{physician}', 'I’m a doctor.']] },
-        { p: 'The title goes straight after {ya}, “I”. English puts “am a” between the two. Ukrainian needs just the two words here. A rising question like **Ви вчи́тель?** keeps the same word order.' },
+        { list: cards('doctor', 'physician') },
+        { p: 'The title goes straight after {ya}, “I”. English puts “am a” between the two. Ukrainian needs just the two words here. In **Ви вчи́тель?** the question is in the rise of Nina’s voice. The title still comes second.' },
         { heading: 'Who’s coming to the open day?' },
-        { p: 'The class has invited people to talk about their work. Some visitors are still at university. Each pair of badges goes with one activity.' },
+        { p: 'The class has invited people to talk about their work. Students have come along to talk about their courses, too. Each pair of badges goes with one activity.' },
         { pictures: [
           { ...portraits('teachers', 'Andrii and Mariia with an open book'), caption: 'teacher' },
           { ...portraits('doctors', 'Two doctors with a stethoscope'), caption: 'doctor' },
@@ -268,7 +267,7 @@ export const lesson: Lesson = {
         { p: 'Two reporters arrive to interview the guests. The person with the microphone has the first badge, the person taking notes has the second.' },
         { pictures: [{ ...portraits('journalists', 'Two journalists sharing a microphone'), caption: 'journalist' }] },
         { list: cards('zhurnalist-pair') },
-        { p: 'The first title in each pair is the masculine form. The second is the feminine form. These terms describe the words on the badges. Here’s the pair for “doctor” again.' },
+        { p: 'The first title in each pair is the masculine form. The second is the feminine form. These terms describe the words on the badges. The blue letters in the pair for “doctor” show what changes.' },
         { words: [cards('likar')[0], { ...cards('likarka')[0], mark: 'ка' }] },
         { p: 'In these pairs the feminine form has two extra letters at the end, **к** and **а**. Other job titles can work differently. A woman who introduces herself as **Я лі́кар.** has chosen the masculine title. That’s the one to use for her.' },
         { p: 'The office has printed a second set of teacher badges. The word **учи́тель** means the same as {vchytel}, and {uchytelka} means the same as {vchytelka}. Either spelling works.' },
@@ -287,9 +286,9 @@ export const lesson: Lesson = {
     {
       id: 'writing', title: 'One line by hand',
       blocks: [
-        { p: 'One visitor wants a handwritten caption. Her badge says {studentka}, “student”. In print her line is {student-card}. In italics it’s *Я студентка.* Here it is in joined writing.' },
-        { pictures: [{ src: letterImage('Я студентка.'), alt: 'Я студентка. in joined handwriting' }] },
-        { p: 'The capital **Я** stands alone. All the letters of the title join up. The stress mark has gone, just as it would in a note to a friend.' },
+        { p: 'A visitor wants a handwritten caption for her photo. Her badge says {studentka}, “student”. In print her line is {student-card} In italics it’s *Я студентка.* Here it is in joined writing.' },
+        { scene: caption },
+        { p: 'The capital **Я** stands alone. In the title, the tail of **у** dips below the line. The stress mark has gone, just as it would in a note to a friend.' },
         { heading: 'The next four visitors' },
         { p: 'One guest has parked the minibus outside. On the card, {profesiia} means “profession”. Under that heading is {vodii}, “driver”. Below the photo of the minibus is {robota}, “work”.' },
         { pictures: [driverCard, { ...portraits('drivers', 'Two drivers with a steering wheel'), caption: 'driver' }] },
@@ -321,9 +320,9 @@ export const lesson: Lesson = {
       blocks: [
         { scene: scene('dulcimer-talk') },
         { p: 'The reporters are interviewing a musician. A visitor arrives late and stops beside you. There’s just time for a few words before the music starts.' },
-        { p: 'The visitor’s first question is **Ви студе́нтка?** “Are you a student?” An answer can start with {tak}, “yes”, or {ni}, “no”. After “no” there’s room to say what you do.' },
+        { p: 'The visitor’s first question is **Ви студе́нтка?** “Are you a student?” An answer can start with {tak}, “yes”, or {ni}, “no”. A driver might say **Ні, я воді́й.** “No, I’m a driver.”' },
         { exercise: { kind: 'quiz', name: 'A visitor has three questions', instruction: 'Say each reply aloud before you choose. Afterwards, put the screen aside. Take a badge, introduce yourself and point out a colleague in the photo. With a partner, take turns being the visitor.', questions: meeting } },
-        { p: 'In the photo on Nina’s phone, the two people at the front now have captions. Andrii has written **Це моя́ коле́га.** Under his photo Mariia has written **Це мій коле́га.** The two captions differ by just one word.' },
+        { p: 'In the photo on Nina’s phone, the two people at the front now have captions. Andrii has written **Це моя́ коле́га.** Under his photo Mariia has written **Це мій коле́га.** Just one word has changed.' },
       ],
     },
   ],
@@ -333,7 +332,7 @@ export const lesson: Lesson = {
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the words and phrases from these pages about ${annaPages}. The job titles play in pairs and some also play separately. We trimmed the recordings and adjusted their volume.`,
       `For the Shtooka Project, Halia Raptova reads ${credit('halia')} and Zhenia Muzyka reads ${credit('zhenia')}. Nicolas Vion recorded them ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
       `Tohaomg recorded ${credit('tohaomg')} for Lingua Libre ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
-      `A computer-made voice reads these lines where we found no free recording by a person. ${list.format(keys.filter(k => recordings[k].source === holos).map(k => '“' + recordings[k].uk + '”'))}. HolosTTS (MIT) uses a voice from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian (CC0).`,
+      `A computer-made voice reads these lines where we found no free recording by a person. ${list.format(keys.filter(k => recordings[k].source === holos).map(k => '«' + recordings[k].uk + '»'))}. HolosTTS (MIT) uses a voice from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
       'Learn Ukrainian drew the pictures and the handwriting. The instrument in the interview is based on a [nineteenth-century hammered dulcimer](https://honchar.org.ua/collections/detail/2165) from the Ivan Honchar Museum in Kyiv, used in Lypovyi Skytok in the Kyiv region. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],
   },

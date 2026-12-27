@@ -1,3 +1,4 @@
+import { HANDWRITING_HEIGHT, HANDWRITING_SLANT, layoutHandwriting } from '../../../../components/letterStrokes';
 import type { DrawnScene } from '../../../../trail-post/lesson/lesson';
 
 const ink = '#292938', cream = '#fff3d4', gold = '#eda938', red = '#b73e32', teal = '#146860', blue = '#285a91';
@@ -118,4 +119,15 @@ export const driverCard = {
     + line('M274 143L299 174H274Z', teal, teal) + line('M73 187H328', 'none', red, 6)
     + [116, 288].map(x => dot(x, 207, 18) + dot(x, 207, 8, cream)).join(''), 300),
   alt: 'A driver’s card headed професія, with водій below it and робота under a picture of a minibus.',
+};
+
+const sample = layoutHandwriting('Я студентка.');
+export const caption: DrawnScene = {
+  width: sample.width, height: HANDWRITING_HEIGHT,
+  alt: 'Я студентка. in joined handwriting',
+  svg: box(0, 0, sample.width, HANDWRITING_HEIGHT, '#fff')
+    + line(`M0 60H${sample.width}`, 'none', '#9bc3e6', 1)
+    + `<g transform="${HANDWRITING_SLANT}">`
+    + sample.strokes.map(({ x, d }) => at(x, 0, line(d, 'none', '#12305c', d.endsWith('h.1') ? 5 : 2.8))).join('')
+    + '</g>',
 };

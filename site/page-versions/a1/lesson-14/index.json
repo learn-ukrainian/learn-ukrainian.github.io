@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-14",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "We added a lesson on job titles and introducing a colleague.",
+    "sha256": "b4fb25d4ba9d5c0dd1aa962fc1d209b63dcc1441cf85cd5c921a8dca3ca8b27b"
+  },
+  "kept": []
+}
