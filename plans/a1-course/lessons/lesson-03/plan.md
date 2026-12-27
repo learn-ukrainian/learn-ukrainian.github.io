@@ -83,8 +83,8 @@ Every choice has its own feedback, and a recording follows each answer.
 
 ## Handwriting
 
-Shapes and stroke order follow Inna Husielnikova, «Мій перший зошит. Прописи. 1 клас» (Ранок, 2019): part 1 for И, В, П, Р and Д, part 2 for Х. The names of the strokes were compared with the notebook of Vashulenko and Pryshchepa («Зошит для письма», Освіта, 2019).
-Two choices: the capital Д has two strokes, as in Husielnikova (Vashulenko and Pryshchepa draw it in one), and the round stroke of the capital Р does not close.
+The shapes follow Iryna Husielnikova, «Мій перший зошит. Прописи. 1 клас» (Ранок, 2019): part 1 for И, В, П, Р and Д, part 2 for Х. So does the stroke order, except in capital Д. The names of the strokes were compared with the notebook of Vashulenko and Pryshchepa («Зошит для письма», Освіта, 2019). The joins follow the handbook compiled by N. O. Yanko, «Методика навчання каліграфічного письма в початковій школі» (Чернігів, 2021), pp. 66–67.
+Two choices: capital Д is one stroke, down, through the flat loop and up the right side, as in Vashulenko and Pryshchepa, in Yanko (p. 64) and in the primer lessons of Ranok; Husielnikova starts the outer curve at the upper left. The round stroke of capital Р does not close.
 The four short texts of each letter use the words and the order agreed with the writer of lesson 1.
 
 ## Language checks

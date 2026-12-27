@@ -143,7 +143,7 @@ export const LETTER_DRAWINGS: Record<string, Drawing> = {
     mistake: [42, 'M4 41 C6 37 8 36 10 36 C14 36 16 42 16 48 C16 56 14 60 10 60 C7 60 5 58 4 55', 'M37 41 C36 37 34 36 31 36 C26 36 24 42 24 48 C24 56 27 60 31 60 C36 60 39 57 42 53'],
   },
   Д: {
-    capital: [['M27 16 V36', 28, 46], ['M14 66 C22 65 28 66 34 66', 6, 73], ['M1 17 C5 8 13 3 23 2', -4, 26]],
+    capital: [['M27 16 V36', 28, 46], ['M14 66 C22 65 28 66 34 66', 6, 73], ['M54 40 C56 28 53 15 46 8', 59, 50]],
     small: [['M20 31 C12 30 5 36 3 45', 9, 29], ['M31 42 V60', 34, 40], ['M8 84 C8 76 14 69 21 64', 3, 92]],
     mistake: [38, 'M14 36 V53 C14 58 16 60 19 60 C24 60 28 49 30 36 V72 C30 83 28 88 23 88 C19 88 17 85 17 81 C17 73 27 64 38 53'],
   },
@@ -270,7 +270,7 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     mistakeText: 'If the curves don’t touch, х looks like a pair of brackets facing outwards.',
   },
   Д: {
-    capitalText: 'The pen starts at the top line and comes down to the writing line. It makes a small flat loop to the left and runs on to the right. The second stroke starts at the upper left, curves over the top line and down the right side to meet the first stroke.',
+    capitalText: 'The pen starts at the top line and comes down to the writing line. It makes a small flat loop to the left and runs on to the right. Without a break it goes up the right side and over the top, and ends on the left, above the middle line.',
     smallText: 'The pen draws the oval of а, then goes straight down below the writing line. It makes a loop to the left and comes back up, crossing the downward stroke at the writing line.',
     next: 'е',
     joinText: 'In де, the loop of д runs on through the writing line into е.',
