@@ -70,3 +70,11 @@ The numbers follow the reading. Pack numbers refer to the numbered evidence in [
 | 6 | true | The king’s letter in Radyshevskyi’s translation, note 20, has грунт мій as the antecedent of весь. | Restore the noun in both extracts with the translator’s spelling. |
 | 7 | true | Hrushevsky VII p. 238 uses the older spacing. Правопис §41 and ULIF 128544 give напоказ. | Modernize 107 outside the quotation. |
 | 8 | true | Note 54 and the glossary describe the same union. Правопис §53.5 capitalizes the first word of church names. | Name both churches consistently in both places. |
+
+## Teacher reading, 27 December 2026
+
+| MUST | Verdict | Evidence | Page change |
+| --- | --- | --- | --- |
+| 1. Note 14 | true | Pack 16 distinguishes the verse from the editor’s identification. In [Pekalid](http://litopys.org.ua/suspil/sus32.htm), the name appears in note 66 and the date in note 67. | Separate the verse from both numbered notes. |
+| 2. Chronology, 2 February 1593 | true | Pack 16 and [note 67](http://litopys.org.ua/suspil/sus32.htm) give the date after the explanation of Simeon. | Attribute the date to note 67 in the chronology too. |
+| 3. Heading on the execution | true | Ukrainian Orthography (2019), §24.3(2), pp. 28–29, gives the example «хто і як?» before я. | Use «і як» in the heading. |
