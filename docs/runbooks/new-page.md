@@ -164,12 +164,11 @@ same reading packet before you can publish.
    and they may not have stood on the page that was read.
    The answer goes into the public record. Never include the private tutor text, prompts or a private transcript.
    In the same order, put one object per point in `must.json` with `place`, `issue`, `status` (`repaired` or `declined`) and `proof`.
-   Add `--about-plan "<doubt>"` for each doubt on the plan and `--owner-question` when a question for the owner is open. Without
-   them the check does not ask for the owner reading of the lesson. Each run writes the whole record again, so give every
-   option again, these two included.
+   Add `--about-plan "<doubt>"` for each doubt on the plan. For an open question about lesson content, follow the
+   [A1 course guide](../../plans/a1-course/README.md#how-a-lesson-is-made). Each run writes the whole record again, so give every option again.
 
 **The record of a new page also needs the time of every other required step,** one `--step-ts <step>=<time>` for each. In A1
-two come from elsewhere: `sound` from the receipt and `owner_read` from its own record. If a repair repeated the dictionary or
+the `sound` time comes from the receipt. If a repair repeated the dictionary or
 the source check, give the time of the repeated check. `teacher_read` keeps the time of the first reading.
 Add `final_read` (when the final review ended) and `publish` (when you freeze the page for landing) at the end. That
 commit moves the head, so the old approval and the old CI run no longer count. The reviewer of record confirms the new head, and CI runs again.
@@ -235,21 +234,7 @@ The coordinator does this, or you when your order says so.
    any other text now, repeat the checks of the text first. An A1 lesson has no switch.
 2. **Get the review of record** on the pushed head with the `review-loop` skill and `--review-profile ukrainian`. The reviewer
    comes from a model family that has no commit on the branch.
-3. **Owner reading of an A1 lesson.** It is needed for the lessons in `owner_read.applies_to` of `a1.json`, and when the
-   teacher record holds a question for the owner or a doubt about the plan. Only the owner approves. After the
-   final review, the owner can copy this sentence and fill in the page and its current fingerprint. When a
-   check of an unchanged lesson is repeated, the approval stays valid if `main` already holds its record for the same text and
-   the same recordings.
-
-   `Approved <page> <fingerprint>. OK to publish.`
-
-   Keep any explanation in a separate comment. Record the link to the approval.
-
-   ```bash
-   .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <full GitHub comment URL>
-   ```
-
-4. **Prove that nothing is open.** Give each ticket its own keyword in the PR body, such as `Refs #9` and
+3. **Prove that nothing is open.** Give each ticket its own keyword in the PR body, such as `Refs #9` and
    `Refs #12` on separate lines. Collect the PR and review
    threads as in [the A1 course guide](../../plans/a1-course/README.md#how-a-lesson-is-made). Run
    `.venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$out/pr.json" --linked-issues`
@@ -258,15 +243,24 @@ The coordinator does this, or you when your order says so.
    open points on the pull request and refuses them in the merge queue. After resolving a point, replace its original heading or line
    with `MUST: resolved`. For a clean report write `MUST: none` on one line. On a fresh `build:shell`, run `.venv/bin/python -m scripts.review.teacher_read check --verify-github-comments --pull-request <number>`.
    A change of only the editing notes, the dictionary receipt or the source receipt needs the page ticket too.
-5. **Land** with the `full-send` skill, when the approval and green CI are on the same head. Take off `[hold]` and the `hold`
+4. **Land** with the `full-send` skill, when the approval and green CI are on the same head. Take off `[hold]` and the `hold`
    label first.
-6. **Look at the public page** when the site is deployed, and record it:
+5. **Look at the public page** when the site is deployed, and record it:
 
    ```bash
    .venv/bin/python -m scripts.review.teacher_read record-live <page> --url https://learn-ukrainian.github.io/<page>/
    ```
 
    The page's pull request is merged by then. The coordinator puts this record into a following one.
+
+6. **Owner reading of an A1 lesson.** The owner reads the lesson after it goes public. Only the owner can
+   attest to that reading, using a comment with `Approved <page> <fingerprint>.` for the published text.
+   Record the link to that comment. The owner has already read lesson 1. Keep its receipt unchanged
+   until a new edition of that lesson goes public.
+
+   ```bash
+   .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <full GitHub comment URL>
+   ```
 
 ## Proof of each step
 
