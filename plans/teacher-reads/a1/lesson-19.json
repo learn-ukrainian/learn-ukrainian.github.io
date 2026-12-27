@@ -1,0 +1,68 @@
+{
+  "page": "a1/lesson-19",
+  "fingerprint": "sha256-v2-b64:IvpgG9PPymn9b93_dv_ZIi1bGEgDA0F8AoJ-t9E4qwU",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "cf2ca403304352fc8a8e8ce301a541cdfa5612d521e1d9423b5ce50fe3735b1f",
+  "model": "gemini-4-neon",
+  "date": "2026-12-27",
+  "recordings_checked": false,
+  "could_count": 11,
+  "about_plan": [
+    "The lesson plan lists кни́жка (кни́га) under Scheduled returns, so Section 5 introduces кни́га (Another word for a book is кни́га.), even though Words already taught for Lesson 15 lists only книжка, Planned words for Lesson 19 omits книга, and PULS classifies the separate lemma книга as A2 (while книжка is A1).",
+    "Glossing твій as \"your (one friend)\" is slightly narrow for beginners who also use it with family members and children; \"your (informal, one person)\" or \"your (one friend or family member)\" would match the lesson’s own family context."
+  ],
+  "must": [
+    {
+      "place": "1. Who’s in the album? — picture above Petro and Olha’s introduction",
+      "issue": "Wrong image layer for Section 1: the portrait above this paragraph already displays the two yellow upward arrows on the parents and two white circles around the children from the end of Section 3, before those possessive markers are ever explained in Section 3 (\"The arrow and the circle show where to start\" / \"Now both parents have arrows\"). Unlike the two clean portraits above it, these unexplained arrows and circles can mislead a beginner into reading them as a family-tree direction or task cue here; use the unmarked portrait from the cover spread instead.",
+      "status": "repaired",
+      "proof": "Section 1 uses the unmarked family portrait. The paragraph specifies left and right, and section 3 introduces the arrow and ring when they first appear.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "3. His, her or their? — Exercise 3, item 3",
+      "issue": "A second answer is also grammatical: VESUM and ULIF attest indeclinable фо́то as both neuter singular (photo) and plural (photos), so both ї́хнє фо́то (their photo) and ї́хні фо́то (their photos) fit bare ___ фо́то. Unlike Section 5 (One фо́то takes воно́), Exercise 3 gives no singular cue, and the ї́хні feedback flatly says Here the noun is neuter, which can mislead a learner into thinking фо́то is never plural. Add a singular cue such as one photo / their photo (recordings cannot be heard here; sound is checked separately).",
+      "status": "repaired",
+      "proof": "Exercise 3 item 3 says “One photo” before the blank. The plural choice explains that it would mean several photos, and the complete recording plays only after a choice.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    }
+  ],
+  "sound_sha256": "sha256-b64:ShdKo1JpunD5fcLOrUvAS62Nj8o09aQI5LmNOxNqkqM",
+  "sound_check_run": {
+    "run_id": "d760b2e8868a497a96760121cb169b74",
+    "runner": "lead1-snd19b"
+  },
+  "response": "{\"fingerprint\": \"sha256-v2-b64:XaybNAauKX0FilWsZDWQIEuCl4PDslBJxyJL9x4HBBc\", \"plan_sha256\": \"cf2ca403304352fc8a8e8ce301a541cdfa5612d521e1d9423b5ce50fe3735b1f\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"1. Who’s in the album? — picture above Petro and Olha’s introduction\", \"issue\": \"Wrong image layer for Section 1: the portrait above this paragraph already displays the two yellow upward arrows on the parents and two white circles around the children from the end of Section 3, before those possessive markers are ever explained in Section 3 (\\\"The arrow and the circle show where to start\\\" / \\\"Now both parents have arrows\\\"). Unlike the two clean portraits above it, these unexplained arrows and circles can mislead a beginner into reading them as a family-tree direction or task cue here; use the unmarked portrait from the cover spread instead.\", \"quote\": \"On the facing page are Petro, Olena’s дя́дько (uncle), and Olha, her ті́тка (aunt). Below them are their син (son) and daughter.\"}], \"could\": [\"1. Who’s in the album?: in \\\"Beside her is her діду́сь (grandfather).\\\", the two \\\"her\\\" pronouns refer to different people (the grandmother, then Olena); writing \\\"Beside her is Olena’s діду́сь (grandfather).\\\" avoids a momentary misreading.\", \"1. Who’s in the album?: in \\\"The stress falls at the beginning of the first and the end of the second.\\\", naming \\\"the first syllable of до́нька and the second syllable of дочка́\\\" is clearer and follows the standing preference for plain, real terms like \\\"syllable\\\".\"], \"about_plan\": []}\n{\"fingerprint\": \"sha256-v2-b64:XaybNAauKX0FilWsZDWQIEuCl4PDslBJxyJL9x4HBBc\", \"plan_sha256\": \"cf2ca403304352fc8a8e8ce301a541cdfa5612d521e1d9423b5ce50fe3735b1f\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"3. His, her or their? — Exercise 3, item 3\", \"issue\": \"A second answer is also grammatical: VESUM and ULIF attest indeclinable фо́то as both neuter singular (photo) and plural (photos), so both ї́хнє фо́то (their photo) and ї́хні фо́то (their photos) fit bare ___ фо́то. Unlike Section 5 (One фо́то takes воно́), Exercise 3 gives no singular cue, and the ї́хні feedback flatly says Here the noun is neuter, which can mislead a learner into thinking фо́то is never plural. Add a singular cue such as one photo / their photo (recordings cannot be heard here; sound is checked separately).\", \"quote\": \"- Fill in: ___ фо́то [choice: ї́хній / ї́хня / ї́хнє / ї́хні] -> ї́хнє\"}], \"could\": [\"Section 3 opening: First, whose family are we talking about? is slightly imprecise because both parents belong to one family and фо́то is an object; consider who it belongs to or whose it is.\", \"Section 3, Exercise 2: the question names the voice speaker before that speaker is introduced in the credits at the bottom (and shares a first name with a cousin in the unit family); consider saying the speaker or introducing the voice earlier.\", \"Section 4: So “your” starts with твій for a masculine noun parallels starts with наш/ваш, where all forms begin with наш-/ваш-, whereas твоя́/твоє́/твої́ shift і to о and move stress to the ending; consider phrasing it like Section 5 (the masculine form is твій) and saying two or more listeners for ви.\", \"Section 4, Exercise 4: options твій and ваш are lowercase even though the blank opens the question ___ зо́шит?.\", \"Section 5: the 5-item word list before Exercise 5 omits кни́жка even though кни́жка is one of the six tiles in Exercise 5 directly below.\"], \"about_plan\": [\"The lesson plan lists кни́жка (кни́га) under Scheduled returns, so Section 5 introduces кни́га (Another word for a book is кни́га.), even though Words already taught for Lesson 15 lists only книжка, Planned words for Lesson 19 omits книга, and PULS classifies the separate lemma книга as A2 (while книжка is A1).\"]}\n{\"fingerprint\": \"sha256-v2-b64:XaybNAauKX0FilWsZDWQIEuCl4PDslBJxyJL9x4HBBc\", \"plan_sha256\": \"cf2ca403304352fc8a8e8ce301a541cdfa5612d521e1d9423b5ce50fe3735b1f\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"6. The two loose strips (album illustration): the line above says the captions are face up, while the drawing shows the flower-marked backs already aligned under the left and right photos, and the white petals blend into the cream strips on a phone so they look like one and two yellow dots. Aligning the wording with the drawing and giving the petals clearer contrast would make the visual cue easier to follow.\", \"7. Words from the album (Words to recognise & Exercise 7): in Чиї́ це ді́ти?, saying \\\"because ді́ти is plural\\\" instead of \\\"it’s the plural that matters\\\" would make agreement clearer, and \\\"Put the labels out of sight\\\" in Exercise 7 could say \\\"Cover the word list above\\\" to match the section directly above it.\", \"8. Back at work (work cards on phone): the студе́нт, студе́нтка card spans full width (twice as wide as the other four cards) and renders visually after інжене́р, інжене́рка rather than in reading order; uniform card sizing and order would be cleaner.\"], \"about_plan\": [\"Glossing твій as \\\"your (one friend)\\\" is slightly narrow for beginners who also use it with family members and children; \\\"your (informal, one person)\\\" or \\\"your (one friend or family member)\\\" would match the lesson’s own family context.\"]}\n{\"fingerprint\": \"sha256-v2-b64:IvpgG9PPymn9b93_dv_ZIi1bGEgDA0F8AoJ-t9E4qwU\", \"plan_sha256\": \"cf2ca403304352fc8a8e8ce301a541cdfa5612d521e1d9423b5ce50fe3735b1f\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Section 6: turning the strips over puts the flower backs face up, so the heading 'On the backs' below reads slightly inverted for the hidden captions.\"]}\n",
+  "response_sha256": "1651259ff43cf7ab9773e5b0396d06de501a64a153c0b1b35e1f923a2bbfb4af",
+  "verdicts": {
+    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14859#issuecomment-8120022019",
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14859#issuecomment-8121682423"
+  },
+  "must_count": 2,
+  "before_fingerprint": "sha256-v2-b64:XaybNAauKX0FilWsZDWQIEuCl4PDslBJxyJL9x4HBBc",
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "reviewer": "gemini-4-neon",
+  "recorded_at": "2026-12-27T12:32:52Z",
+  "step_timestamps": {
+    "sources": "2026-12-24T23:38:03Z",
+    "plan": "2026-12-27T10:38:51Z",
+    "write": "2026-12-27T11:43:22Z",
+    "edit": "2026-12-27T12:10:06Z",
+    "teacher_read": "2026-12-27T12:05:30Z",
+    "ukrainian_check": "2026-12-27T12:12:48Z",
+    "auto_checks": "2026-12-27T12:19:14Z",
+    "teacher_repairs": "2026-12-27T12:19:21Z",
+    "teacher_reread": "2026-12-27T12:32:52Z",
+    "final_read": "2026-12-27T13:40:31Z",
+    "publish": "2026-12-27T14:30:13Z"
+  }
+}
