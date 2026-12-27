@@ -2,10 +2,18 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-04",
   "selected": {
-    "version": "0.9",
+    "version": "draft of 1.1",
     "date": "2026-12-27",
-    "change": "First version of the lesson.",
-    "sha256": "27a0d2ee36b97cbbb0e43572fe8c5ec9ce3089920b8ca47a5eaee24934864dda"
+    "change": "You can now hear complete sentences in conversations and after exercises.",
+    "sha256": "595107ebcdf88392e008e6be838402c7b712fa090509386cb88f64dc3bee3b50"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "First version of the lesson.",
+      "sha256": "27a0d2ee36b97cbbb0e43572fe8c5ec9ce3089920b8ca47a5eaee24934864dda",
+      "state": "former"
+    }
+  ]
 }
