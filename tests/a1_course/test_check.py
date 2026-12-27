@@ -24,6 +24,12 @@ CARD = {"upper": "К", "lower": "к", "key_word": "ка́ва", "note": "coffee"
         "handwriting": "data:image/svg+xml,x"}  # fmt: skip
 
 
+@pytest.fixture(autouse=True)
+def _made_up_pages_have_no_known_gaps(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The pages here carry the number of a real lesson, but not its gaps."""
+    monkeypatch.setattr("scripts.a1_course.lesson.KNOWN_GAPS", {})
+
+
 def said(text: str) -> dict:
     return {"url": SOUND, "text": text}
 
@@ -151,10 +157,28 @@ def run(
         (tmp_path / "lesson-01/receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
     course = SimpleNamespace(table={"lessons.tsv": [row], "words.tsv": table}.__getitem__, LETTERS=["маотук"])
     places = ["--dist", str(tmp_path / "dist"), "--data", str(tmp_path / "data"), "--receipt-dir", str(tmp_path)]
-    elsewhere = {} if whole else {"sound_faults": lambda *_: [], "link_faults": lambda *_: []}  # they have own tests
+    names = [] if whole else ["sound_faults", "lesson_faults", "link_faults"]  # they have own tests
+    elsewhere = {name: lambda *_: [] for name in names}
     with patch.multiple(check, tables=lambda: course, **elsewhere):
         code = check.main(places)
     return code, capsys.readouterr().out
+
+
+def test_neighbour_labels_cannot_change_lesson_receipts_or_hide_broken_links(tmp_path: Path) -> None:
+    path = tmp_path / "index.html"
+    content = "<p>Lesson 1</p><nav>Parts</nav><h3>Exercise 1. Read</h3><p>урок</p>"
+    path.write_text(f"<main>{content}</main>", encoding="utf-8")
+    original = read_page(path, 1)
+    top = '<nav class="lesson-next-prev" aria-label="урок">Lesson 2</nav>'
+    end = '<nav class="lesson-next-prev"><a href="/missing/"><span>Далі</span></a></nav>'
+    path.write_text(f"<main>{top}{content}{end}</main>", encoding="utf-8")
+    page = read_page(path, 1)
+
+    assert page.lines == original.lines
+    assert ukrainian.digest(page) == ukrainian.digest(original)
+    assert page.exercises[0].text == ["урок"]
+    assert any(line.text == "Parts" for line in page.lines)
+    assert any("/missing/" in fault.reason for fault in check.link_faults(page, tmp_path, {}))
 
 
 def test_a_good_lesson_passes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -541,6 +565,30 @@ def _item_faults(tmp_path: Path, name: str, props: dict, *silent: str) -> list[s
     path.write_text(lesson({name: {**copy.deepcopy(PARTS[name]), **props}}, letters=cards), encoding="utf-8")
     quiet = sound.printed_only([(word, "no good take") for word in silent])
     return [fault.reason for fault in exercise_faults(read_page(path, 1), 1, {}, quiet)]
+
+
+CAPITALS = ("Це украї́нська мо́ва.", "Це Украї́нська мо́ва.", "Це англі́йська мо́ва.")
+MARKS = ("Кафе́ відчи́нено.", "Кафе́ відчи́нено?", "Кафе́ відчи́нено!")
+
+
+@pytest.mark.parametrize(
+    ("texts", "plays", "fits"),
+    [
+        (CAPITALS, "Це украї́нська мо́ва.", True),
+        (CAPITALS, "Це украї́нська мо́ва", True),
+        (CAPITALS, "Це англі́йська мо́ва.", False),
+        (MARKS, "Кафе́ відчи́нено.", True),
+        (MARKS, "Кафе́ відчи́нено?", False),
+        (MARKS[::-1], "Кафе́ відчи́нено.", False),
+    ],
+)
+def test_a_recording_fits_options_that_sound_like_it(texts: tuple[str, ...], plays: str, fits: bool, tmp_path: Path) -> None:
+    """Defect class: nobody can hear a capital letter, but the check calls the right key wrong; or it misses that the
+    recording says a wrong option, such as the question for the statement. The first option is right."""
+    options = [option(text, n == 0) for n, text in enumerate(texts)]
+    question = {"question": "Which is right?", "options": options, "optionWhy": ["a", "b", "c"], "sounds": [said(plays)]}
+    found = _item_faults(tmp_path, "Quiz", {"questions": [question]})
+    assert any("but the recording says" in reason for reason in found) != fits, found
 
 
 @pytest.mark.parametrize(("name", "props", "place", "asks"), SILENT)

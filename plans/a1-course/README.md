@@ -248,6 +248,12 @@ Before that, with 589 recordings it was set on, it stopped 21: «Київ» with
 stressed и is mostly nearly her і. It stopped none of the 350 of Anna Ohoiko. So take a word with и from Anna.
 It does not hear an unnatural tune or a strange voice.
 
+A word that ends in a vowel or in в, й, л, м, н or р is doubtful when its last sound fades within 40 ms, because a cut one
+does so too. A computer voice often ends that fast by itself. Its recording counts as whole when at least 150 ms of the quiet
+room follow the very last sound, also a weak one after a pause. Silence that was added later does not count: it is
+digital zero. In 60 Google recordings for lessons 5, 8 and 9, 17 had such a fast end: 16 of them had 180 ms or more, and one
+had 120 ms and needs a listener. Six takes that were really cut had 0 to 50 ms, and with 200 ms of silence added 20 to 70 ms.
+
 The second model hears the stress. A stress on another syllable is only ever doubtful, because the model also knows many
 words: of 322 single words by Anna Ohoiko and on Commons with the right stress, it doubts 16, such as «таксі́» and
 «дя́кувати». Of 26 wrong stresses that were put on recordings it had not met, it found 25. That it listens and does not
@@ -273,12 +279,43 @@ Recordings the stress model mishears:
 | Lesson 15, `zoshyt.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-education/) | `233c983cfd6b` | зо́шит | зоши́т | 4.6 | −13.6 and −22.7 dB, 188 and 186 Hz |
 | Lesson 17, `zoshyt.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-education/) | `59130733e7f6` | зо́шит | зоши́т | 8.5 | −13.3 and −22.4 dB, 188 and 186 Hz |
 | Lesson 18, `simia.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-essential/), “family” | `fd971241a8c9` | сім'я́ | сі́м'я | 32.3 | −16.8 and −21.0 dB, 254 and 158 Hz |
-| Lesson 20, `ask-brother.mp3`, computer voice, «У те́бе є брат?» | `0626525899aa` | те́бе | тебе́ | 32.1 | −15.9 and −16.5 dB, 186 and 183 Hz; 207 and 132 ms |
-| Lesson 20, `ask-sister.mp3`, computer voice, «У те́бе є сестра́?» | `a3715b68167a` | те́бе | тебе́ | 29.4 | −15.9 and −17.9 dB, 189 and 185 Hz; 210 and 122 ms |
-| Lesson 20, `and-brother.mp3`, computer voice, «А в те́бе є брат?» | `9bcf83896ec7` | те́бе | тебе́ | 31.5 | −15.2 and −15.3 dB, 186 and 183 Hz; 188 and 110 ms |
-| Lesson 20, `lesia-q.mp3`, computer voice, «Ле́ся. А в те́бе є сестра́?» | `616844cb1948` | те́бе | тебе́ | 29.0 | −13.9 and −14.3 dB, 159 and 156 Hz; 217 and 87 ms |
-| Lesson 20, `have-brother.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-work/), «У ме́не є брат.» | `a90a9f88311b` | ме́не | мене́ | 14.1 | −15.8 and −15.0 dB, 242 and 240 Hz; 120 and 65 ms |
-| Lesson 20, `have-sister.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-work/), «У ме́не є сестра́.» | `2390f5747e61` | ме́не | мене́ | 16.6 | −15.7 and −14.9 dB, 242 and 240 Hz; 120 and 65 ms |
+| Lesson 20, `and-brother.mp3`, computer voice Leda, «А в те́бе є брат?» | `1efc67153af0` | те́бе | тебе́ | 32.6 | −15.5 and −16.4 dB, 232 and 216 Hz; 110 and 115 ms; first resonance 582 and 466 Hz |
+| Lesson 20, `lesia-q.mp3`, computer voice Zephyr, «Ле́ся. А в те́бе є сестра́?» | `c39df6896101` | те́бе | тебе́ | 31.3 | −14.4 and −15.1 dB, 246 and 229 Hz; 130 and 110 ms; first resonance 515 and 437 Hz |
+| Lesson 20, `and-sister.mp3`, computer voice Zephyr, «А в те́бе є сестра́?» | `36277912a27c` | те́бе | тебе́ | 27.0 | −15.1 and −15.9 dB, 213 and 188 Hz; 145 and 110 ms; first resonance 592 and 523 Hz |
+| Lesson 20, `ask-brother.mp3`, computer voice Leda, «У те́бе є брат?» | `dc3719180aa5` | те́бе | тебе́ | 30.9 | −15.6 and −15.9 dB, 242 and 229 Hz; 130 and 125 ms; first resonance 535 and 450 Hz |
+| Lesson 20, `ask-sister.mp3`, computer voice Leda, «У те́бе є сестра́?» | `9f1ac95ae439` | те́бе | тебе́ | 26.4 | −14.6 and −15.8 dB, 229 and 222 Hz; 115 and 120 ms; first resonance 595 and 475 Hz |
+| Lesson 20, `ask-cat.mp3`, computer voice Leda, «У те́бе є кіт?» | `9f8651131494` | те́бе | тебе́ | 25.9 | −15.9 and −17.0 dB, 232 and 216 Hz; 125 and 130 ms; first resonance 560 and 462 Hz |
+| Lesson 20, `ask-photo.mp3`, computer voice Leda, «У те́бе є фо́то?» | `8588a8a95428` | те́бе | тебе́ | 27.1 | −14.2 and −18.3 dB, 222 and 155 Hz; 155 and 125 ms; first resonance 682 and 516 Hz |
+| Lesson 20, `car-q.mp3`, computer voice Zephyr, «У те́бе є маши́на?» | `b31227747680` | те́бе | тебе́ | 27.4 | −14.8 and −16.2 dB, 216 and 205 Hz; 135 and 110 ms; first resonance 512 and 455 Hz |
+| Lesson 20, `nina-sister.mp3`, computer voice Zephyr, «У ме́не є сестра́.» | `e15baeebe63e` | ме́не | мене́ | 30.3 | −14.2 and −13.9 dB, 208 and 296 Hz; 195 and 135 ms; first resonance 745 and 379 Hz |
+| Lesson 20, `only-sister.mp3`, computer voice Zephyr, «У ме́не є ті́льки сестра́.» | `a79aa582dcfa` | ме́не | мене́ | 30.8 | −16.5 and −15.3 dB, 320 and 302 Hz; 145 and 110 ms; first resonance 627 and 375 Hz |
+| Lesson 20, `nina-photo.mp3`, computer voice Zephyr, «У ме́не є фо́то.» | `205abbe411cd` | ме́не | мене́ | 32.2 | −18.3 and −14.1 dB, 225 and 302 Hz; 200 and 130 ms; first resonance 711 and 382 Hz |
+| Lesson 20, `have-brother.mp3`, computer voice Leda, «У ме́не є брат.» | `8e1c2366f796` | ме́не | мене́ | 32.6 | −20.3 and −15.4 dB, 167 and 258 Hz; 170 and 135 ms; first resonance 919 and 478 Hz |
+| Lesson 20, `have-sister.mp3`, computer voice Leda, «У ме́не є сестра́.» | `83b169cdba7b` | ме́не | мене́ | 32.6 | −19.2 and −15.5 dB, 160 and 250 Hz; 165 and 145 ms; first resonance 909 and 444 Hz |
+| Lesson 20, `ends-4759.mp3`, computer voice Zephyr, «чоти́ри, сім, п'ять, де́в'ять» | `76f312b36c05` | де́в'ять | дев'я́ть | 3.3 | −11.3 and −21.2 dB, 320 and 140 Hz; 180 and 130 ms; first resonance 565 and 439 Hz |
+| Lesson 20, `ends-7459.mp3`, computer voice Zephyr, «сім, чоти́ри, п'ять, де́в'ять» | `f7e48932f6c1` | де́в'ять | дев'я́ть | 5.5 | −11.4 and −20.3 dB, 333 and 142 Hz; 170 and 195 ms; first resonance 500 and 421 Hz |
+| Lesson 21, `yomu.mp3`, [UnconcernedCape on Commons](https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-UnconcernedCape-йому.wav) | `109c05259a39` | йому́ | йо́му | 20.1 | −19.3 and −14.8 dB, 117 and 129 Hz; 65 and 153 ms |
+| Lesson 5, `editor-diakuiu.mp3`, computer voice | `b252d6cb76b1` | дя́кую | дяку́ю | 25.6 | −13.1 and −20.1 dB, 235 and 167 Hz; 220 and 90 ms |
+| Lesson 5, `mariia-thanks.mp3`, computer voice, «Ду́же дя́кую!» | `778a38e312f4` | дя́кую | дяку́ю | 26.8 | −17.3 and −24.5 dB, 229 and 170 Hz; 150 and 80 ms |
+| Lesson 9, `mariia-thanks.mp3`, the same recording, a little louder | `7796c4721ca2` | дя́кую | дяку́ю | 26.8 | −16.9 and −24.1 dB, 229 and 170 Hz; 150 and 80 ms |
+| Lesson 9, `nina-thanks.mp3`, computer voice, «Ду́же дя́кую!» | `3005f18d0feb` | дя́кую | дяку́ю | 28.4 | −12.8 and −19.6 dB, 219 and 163 Hz; 180 and 90 ms |
+| Lesson 9, `dobre-a-ty-yak.mp3`, computer voice, «До́бре, дя́кую! А ти як?» | `bbf80fc54306` | дя́кую | дяку́ю | 20.9 | −15.5 and −18.8 dB, 296 and 205 Hz; 180 and 100 ms |
+| Lesson 8, `moie-misto-kyiv.mp3`, computer voice, «Моє́ мі́сто — Ки́їв.» | `bc5bc8737224` | ки́їв | киї́в | 23.1 | −14.7 and −24.6 dB, 302 and 151 Hz; 120 and 70 ms |
+| Lesson 8, `dobranich.mp3`, computer voice | `eca8b149c7ab` | добра́ніч | до́браніч | 22.8 | −16.2 and −18.0 dB, 232 and 229 Hz; 120 and 320 ms |
+| Lesson 9, `dobranich.mp3`, the same recording, a little quieter | `06b71be9723a` | добра́ніч | до́браніч | 23.2 | −16.4 and −18.2 dB, 232 and 229 Hz; 120 and 320 ms |
+| Lesson 10, `dobranich.mp3`, the same recording, a little louder | `33c2b84ab27f` | добра́ніч | до́браніч | 22.5 | −15.5 and −17.3 dB, 232 and 229 Hz; 120 and 320 ms |
+| Lesson 10, `tak-diakuiu.mp3`, computer voice, «Так, дя́кую!» | `fb04b592ca31` | дя́кую | дяку́ю | 29.8 | −11.0 and −19.0 dB, 372 and 182 Hz; 120 and 70 ms |
+| Lesson 10, `normalno-diakuiu.mp3`, computer voice, «Норма́льно, дя́кую!» | `bba3b6b068a3` | дя́кую | дяку́ю | 24.5 | −15.3 and −19.7 dB, 356 and 205 Hz; 210 and 90 ms |
+| Lesson 12, `kyiv-zephyr.mp3`, computer voice | `02fa9d192ebe` | ки́їв | киї́в | 22.7 | −12.7 and −18.5 dB, 327 and 145 Hz; 140 and 110 ms |
+| Lesson 13, `thanks-goodbye.mp3`, computer voice, «Так, дя́кую! До поба́чення!» | `f3054dffed7c` | дя́кую | дяку́ю | 27.4 | −14.3 and −17.1 dB, 286 and 165 Hz; 300 and 90 ms |
+| Lesson 15, `without.mp3`, computer voice Leda, «Це зо́шит?» | `851941cc9903` | зо́шит | зоши́т | 15.5 | −14.5 and −18.2 dB, 254 and 216 Hz; 155 and 70 ms |
+| Lesson 15, `mynotebook.mp3`, computer voice Zephyr, «Це мій зо́шит.» | `36745219e0c2` | зо́шит | зоши́т | 2.9 | −11.8 and −25.9 dB, 174 and 180 Hz; 115 and 50 ms |
+| Lesson 16, `eitherOne.mp3`, computer voice Zephyr, «Зо́шит або́ словни́к, будь ла́ска.» | `f6a129da3c3c` | зо́шит | зоши́т | 3.0 | −11.6 and −15.3 dB, 205 and 314 Hz; 115 and 85 ms |
+| Lesson 16, `thanksNina.mp3`, computer voice Zephyr, «Дя́кую!» | `460280e78a73` | дя́кую | дяку́ю | 26.6 | −11.7 and −18.7 dB, 235 and 167 Hz; 215 and 90 ms |
+| Lesson 17, `normalno-diakuiu.mp3`, computer voice Leda, «Норма́льно, дя́кую!» | `41bcfe9d6aa6` | дя́кую | дяку́ю | 24.1 | −15.6 and −19.9 dB, 356 and 203 Hz; 210 and 165 ms |
+| Lesson 7, `thanks-open.mp3`, computer voice Leda, «Дя́кую! Кафе́ відчи́нено?» | `11bf68d069ac` | дя́кую | дяку́ю | 28.2 | −14.3 and −18.4 dB, 308 and 174 Hz; 240 and 160 ms |
+| Lesson 4, `diakuiu-do-pobachennia.mp3`, computer voice Puck, «Дя́кую! До поба́чення!» | `ec7831af34fe` | дя́кую | дяку́ю | 25.2 | −16.4 and −22.3 dB, 262 and 208 Hz; 210 and 40 ms |
+| Lesson 4, `mariia-bye.mp3`, computer voice Leda, «Дя́кую! Бува́й!» | `67e85e89596c` | дя́кую | дяку́ю | 28.3 | −17.2 and −16.0 dB, 308 and 246 Hz; 265 and 60 ms |
 
 ULIF entry 87918 gives only зо́шит. For this word the measurements use 50 ms windows starting at 220 and 470 ms in
 lesson 15 and at 190 and 440 ms in lesson 17.
@@ -291,10 +328,26 @@ After a preposition the stress of мене́ and тебе́ moves to the first s
 in its entries for я and ти, and Правопис 2019, § 108, gives the same. So these rows hold only for the phrase with a
 preposition («у ме́не», «в те́бе»), and without one the course prints мене́ and тебе́.
 
-In these six files loudness and pitch are those of the loudest 50 ms of each vowel, and both are nearly equal in the two vowels.
-The length shows the stress: the first vowel is at least one and a half times as long. In the computer voice the second «е» runs into
-the «й» of «є»; it ends where the spectrum is halfway between the two sounds. Anna Ohoiko’s two files have the «у ме́не» of her line
-«У ме́не свій бі́знес.», joined to her other words.
+In the files of lesson 20 the first vowel has the stress. The first resonance shows how open a vowel is: a stressed «е» is more
+open. In `ends-4759` and `ends-7459` the first vowel is 9 to 10 dB louder and about 180 Hz higher. In `ask-photo`, `and-sister`,
+`lesia-q` and `car-q` it is longer, louder, higher and more open. In `ask-brother`, `ask-sister`, `ask-cat` and `and-brother` it is
+louder, higher and more open, and about as long. In `nina-sister`, `only-sister`, `nina-photo`, `have-brother` and `have-sister`
+it is longer and much more open, 627 to 919 Hz against 375 to 478 Hz. There the tone may rise on the second vowel, as in Anna Ohoiko’s own
+«у ме́не» (741 and 453 Hz; 110 and 65 ms).
+
+In `yomu.mp3` of lesson 21 loudness and pitch are those of the loudest 50 ms of each vowel. The second vowel is more than twice as long as the first, 4.5 dB louder and
+higher. ULIF prints no forms of він and воно; Правопис 2019, § 108, gives йому́.
+
+The 13 files of lessons 5, 8, 9, 10, 12 and 13 have loudness and pitch of the loudest 50 ms of each vowel; its length is the
+time within 10 dB of its loudest moment, up to the next sound. In «дя́кую» and «Ки́їв» the first vowel is louder, higher and
+longer. In «добра́ніч» the numbers are those of о and а: the two are nearly equal in loudness and pitch, and the а is more than
+two and a half times as long. ULIF entry 62121 gives only добра́ніч, and entry 13603 gives Ки́їв for the city.
+
+In «Ки́їв — столи́ця.» (lessons 8 and 9) and «Це Ки́їв?» (lesson 9) the second vowel is as loud as the first or louder, and higher.
+That may be the tune of the sentence, but it is no proof, so these three files have no row.
+
+In the three computer recordings of lessons 4 and 7 the first vowel of «дя́кую» is longer and higher. In two it is also louder;
+in `mariia-bye.mp3` the second is 1.2 dB louder, but the first is more than four times as long.
 
 In «дя́кую» the first vowel is louder and higher, so the stress is on it. In «яка́» the second is much longer, in the first
 file also higher and louder, and ULIF gives яка́ as the only stress. The model makes the same mistake in one more right
@@ -306,6 +359,41 @@ must match exactly one of them for that entry’s stress to count as “the only
 
 In the same `which.mp3` the и of «який» measures 0.4 Bark from her і. The й after it pulls it there, and the word is right.
 `NEAR_Y` in `scripts/a1_course/vowels.py` names this file by its SHA-256, so the check prints a note and no person has to listen.
+Two lines of a computer voice stand there too. In «До́бре, дя́кую! А ти як?» (lesson 9, `dobre-a-ty-yak.mp3`) the и of «ти» begins
+1.8 Bark from the і of the same voice and comes as near as 0.3 only where the й of «як» begins. In «Я живу́ в Ки́єві.» (lesson 5,
+`mariia-city.mp3`) the и of «Ки́єві» begins at 1.3 and comes to 0.1 at the й of «є». In both the first model finds и e⁹ times
+more likely than і.
+
+In lesson 17 `host-kyiv.mp3`, computer voice Zephyr, says «Я з Кана́ди. Я живу́ в Ки́єві.» The и of «Ки́єві» measures 0.6 Bark
+from her і. The є after it pulls it there, and the word is right. This file is in `NEAR_Y` too.
+
+Three more lines of a computer voice are in `NEAR_Y`. In lesson 11 the и of «Ки́єв-» begins 3.4 Bark from Leda’s і in `olena-home.mp3`,
+«Я з Украї́ни. Я живу́ в Ки́єві.», and 2.4 in `z-kyieva.mp3`, «Я з Ки́єва.» It comes to 0.1 and 0.2 only where the й of «є» begins.
+In lesson 4, `andrii-hi.mp3`, «Приві́т! До́бре. А ти як?», the и of «ти» begins 2.0 Bark from Puck’s і and comes no nearer than 0.9 before
+the «я» of «як». In all three the first model finds и more than e⁹ times more likely than і.
+
+In the five files of lessons 15 to 17 with a computer voice the first vowel is louder and longer, measured over 25 ms. A vowel lasts here
+while it stays within 10 dB of its loudest moment. In `eitherOne.mp3` the voice rises before «або́», so the pitch says nothing about the stress there.
+
+The first model, which knows letters, sometimes hears another sound in a right recording. If the recording is in the next
+table and in `MISHEARD_SOUND` in `scripts/a1_course/vowels.py`, and the model is not sure, its doubt is only a note. A sure
+verdict still stops the lesson. A new row needs a measurement that shows the sound of the page.
+
+Recordings the letter model mishears:
+
+| File | SHA-256 begins | Printed | It hears | By | What the sound shows |
+| --- | --- | --- | --- | ---: | --- |
+| Lesson 15, `ask.mp3`, computer voice Leda, «Чи це мій зо́шит?» | `178c8f0d6f3b` | чи це мій зошит | чи це мій зошид | 0.6 | −72 dB before the т, −19 dB in the vowel |
+| Lesson 15, `deny.mp3`, computer voice Zephyr, «Ні, це не зо́шит.» | `80c89afe0193` | ні це не зошит | ні це не зошид | 0.1 | −60 dB before the т, −28 dB in the vowel |
+| Lesson 15, `without.mp3`, computer voice Leda, «Це зо́шит?» | `851941cc9903` | це зошит | це зошид | 1.7 | −61 dB before the т, −18 dB in the vowel |
+| Lesson 17, `de-zoshyt.mp3`, computer voice Zephyr, «Де зо́шит?» | `5cf2eaba886b` | де зошит | де зошид | 1.1 | −105 dB before the т, −17 dB in the vowel |
+| Lesson 17, `de-foto.mp3`, computer voice Zephyr, «Де фо́то?» | `70d24c3aebbe` | де фото | де фота | 0.3 | the last о has its resonances at 429 and 1108 Hz; the а of the same voice at 721 to 820 and 1740 to 1799 Hz |
+| Lesson 10, `pryvit-leda.mp3`, computer voice Leda, «Приві́т!» | `bda53eec8555` | привіт | прівіт | 0.1 | the и is 1.13 Bark from the voice’s і and 1.23 from the і of the same word; the limit is 0.6, or 1.0 with the stress |
+| Lesson 10, `yak-vas-puck.mp3`, computer voice Puck, «Як вас зва́ти?» | `64b4cedc5389` | як вас звати | і як вас звати | −8.4 | one й of about 120 ms before the а, with no dip in loudness; a person’s accepted recording of the line has about 100 ms, another line of this voice about 130 ms |
+
+A «д» keeps the voice while the mouth is closed. Before this «т» the sound falls to silence, so the consonant is «т».
+In `yak-vas-puck.mp3` no spelling with one other sound fits better than the printed one, so “By” is below zero. The doubt comes from the extra «і» that
+the model writes: 0.71 for each letter, just over the limit of 0.7.
 
 A word that nobody has recorded well gets a row in the lesson's `voices.tsv`: the word in the column `text`, `no recording`
 in the column `speaker`, the reason in the column `original`. The check then doesn't ask for its sound and prints the word and

@@ -14,7 +14,7 @@ import pytest
 from lu_machinery.ops import page_state
 
 from scripts.a1_course import check, sound
-from scripts.a1_course.page import Fault, read_page
+from scripts.a1_course.page import Fault, Page, read_page
 
 SITE = Path(__file__).resolve().parents[2] / "site"
 ANNA = "https://www.ukrainianlessons.com/ph-places/"
@@ -36,13 +36,27 @@ OTHER_FILE = (
 )
 
 
+def read(tmp_path: Path, body: str) -> Page:
+    (tmp_path / "index.html").write_text(f"<main><h1>Hello!</h1>{body}</main>", encoding="utf-8")
+    return read_page(tmp_path / "index.html", 1)
+
+
 def says(text: str, **change: object) -> dict[str, object]:
     """What the model finds in a recording that clearly says ``text``."""
     return {"said": text, "instead": "", "by": -9.0, "away": 0.0, "vowels": [], "stress": [], **change}
 
 
-def tone(path: Path, wait: float = 0.05, volume: float = 0.2, end: float = 0.1, fade: float = 0.1) -> None:
-    """A tone of 0.6 seconds that rises and falls, with silence around it. Each file has its own pitch."""
+def tone(
+    path: Path,
+    wait: float = 0.05,
+    volume: float = 0.2,
+    end: float = 0.1,
+    fade: float = 0.1,
+    room: float = 0.0,
+    weak: float = 0.0,
+) -> None:
+    """A tone of 0.6 seconds that rises and falls, with silence around it, or the noise of a ``room``. A ``weak`` second
+    sound may fill the last seconds of the file. Each file has its own pitch."""
     pitch = 300 + 10 * (sum(path.stem.encode()) % 20)
     t = numpy.arange(int(0.6 * sound.RATE)) / sound.RATE
     shape = numpy.minimum(1, t / 0.05)
@@ -50,6 +64,9 @@ def tone(path: Path, wait: float = 0.05, volume: float = 0.2, end: float = 0.1, 
         shape *= 10 ** (-2.5 * numpy.maximum(0, t - (0.6 - fade)) / fade)
     silence = [numpy.zeros(int(seconds * sound.RATE)) for seconds in (wait, end)]
     samples = numpy.concatenate([silence[0], volume * shape * numpy.sin(2 * numpy.pi * pitch * t), silence[1]])
+    samples += room * numpy.random.default_rng(1).standard_normal(len(samples))
+    again = numpy.arange(int(weak * sound.RATE)) / sound.RATE
+    samples[len(samples) - len(again) :] += 0.03 * volume * numpy.sin(2 * numpy.pi * pitch * again)
     path.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(path), "wb") as out:
         out.setparams((1, 2, sound.RATE, 0, "NONE", ""))
@@ -63,6 +80,7 @@ def faults(
     source: str = FILE,
     table: list[dict] | None = None,
     silent: dict[str, str] | None = None,
+    voice: str = "anna",
     **kava: object,
 ) -> str:
     """The faults of a lesson with two good recordings, after ``kava`` changed what is known about one of them."""
@@ -70,7 +88,7 @@ def faults(
     page = read_page(tmp_path / "index.html", 1)
     monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (says(text) for _, text in rows))
     about = {
-        name: {"source": source if name == "kava" else ANNA, "voice": "anna", "uk": ""}
+        name: {"source": source if name == "kava" else ANNA, "voice": voice if name == "kava" else "anna", "uk": ""}
         for name in ("kava", "voda", "sut", "ya")
     }
     facts = sound.listen(page, tmp_path, {}, about)
@@ -102,6 +120,38 @@ def test_a_padded_cut_needs_a_listener_but_natural_and_long_fades_pass(
     assert measured["fall_ms"] == milliseconds
     assert ("a person must listen" in faults(tmp_path, monkeypatch)) is doubt
     assert faults(tmp_path, monkeypatch, listened=True, listener="listener-A") == ""
+
+
+def test_a_computer_voice_may_end_fast_before_a_quiet_room(
+    tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a whole line of a computer voice needs a listener because it ends fast, or a cut one passes."""
+    path, computer = folder / "kava.mp3", {"source": sound.GEMINI, "voice": "computer-Leda"}
+    for room, rest, voice, doubt in [
+        (0.0002, 200, computer, False),  # the sound of a room
+        (0.0002, 100, computer, True),  # the file ends too soon after the last sound
+        (0.0, 200, computer, True),  # silence that was added after a cut
+        (0.0002, 200, {}, True),  # a person
+    ]:
+        tone(path, end=rest / 1000, fade=0.055, room=room)
+        measured = sound.measure(path)
+        assert measured["fall_ms"] == 40
+        assert abs(measured["rest_ms"] - (rest if room else 0)) <= 20
+        assert ("may be cut off" in faults(tmp_path, monkeypatch, **voice)) is doubt
+    fact = says("кава", fall_ms=40)  # a receipt from before the quiet was measured
+    assert sound.vowels.judge("ка́ва", fact, None, computer=True)[1]
+
+
+def test_a_weak_sound_after_a_pause_is_not_the_quiet_room(
+    tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a line of a computer voice that is cut inside a weak last vowel counts as whole."""
+    path = folder / "kava.mp3"
+    tone(path, end=0.3, fade=0.055, room=0.0002, weak=0.05)
+    measured = sound.measure(path)
+    assert (measured["fall_ms"], measured["rest_ms"]) == (40, 0)
+    assert measured["edge"] < sound.CUT
+    assert "may be cut off" in faults(tmp_path, monkeypatch, source=sound.GEMINI, voice="computer-Leda")
 
 
 @pytest.mark.parametrize("kind", ["a1_receipt", "a1_sound"])
@@ -281,6 +331,85 @@ def test_a_computer_reads_only_whole_lines_and_is_named(
     assert reason in found if reason else found == ""
 
 
+@pytest.mark.parametrize(("says", "alone"), [("Я з Кана́ди.", False), ("Так!", False), ("Кана́да", True), ("", True)])
+def test_the_whole_answer_of_a_pair_is_known_from_the_data(says: str, alone: bool, tmp_path: Path) -> None:
+    """Defect class: the right side of a pair is taken for the text of its whole answer, so that a good recording says
+    two different things; or a computer voice reads a single word there."""
+    address = "/audio/a1/lesson-01/ya.mp3"
+    match = f"""<astro-island opts='{{"name":"MatchUpAloud"}}' props='{{"whole":[0,{{"з Кана́ди":[0,"{address}"]}}]}}'></astro-island>"""
+    page = read(tmp_path, match)
+    assert sound.recordings(page) == {address: ""}
+    about = {"ya": {"source": sound.COMPUTER, "voice": "computer-nina", "uk": says}}
+    found = "\n".join(map(str, sound.sound_faults(page, tmp_path, {}, about, [])))
+    assert ("is a single word in a computer-made voice" in found) == alone
+    shown = read(tmp_path, f'{match}<button data-say="{address}">Я з Кана́ди.</button>')
+    assert sound.recordings(shown) == {address: "Я з Кана́ди."}
+
+
+KAVA = '<button data-say="/audio/a1/lesson-01/kava.mp3">{}</button>'
+GEMINI = "https://ai.google.dev/gemini-api/docs/speech-generation"
+GEMINI_CREDIT = f'<p>Leda, a computer-made <b>voice</b> from <a href="{GEMINI}">Google Gemini</a></p>'
+
+
+@pytest.mark.parametrize(
+    ("text", "more", "reason"),
+    [
+        ("Це ка́ва.", GEMINI_CREDIT, ""),
+        ("Це ка́ва.", GEMINI_CREDIT.replace("Leda", "Orus"), "its source or licence is not named"),
+        ("ка́ва", GEMINI_CREDIT, "is a single word in a computer-made voice"),
+        ("Це ка́ва.", GEMINI_CREDIT.replace("computer-made", "clear"), "its source or licence is not named"),
+        ("Добра́ніч!", GEMINI_CREDIT, ""),
+        ("«Добра́ніч»!", GEMINI_CREDIT, ""),
+        ("До́бре.", GEMINI_CREDIT, ""),
+        ("Добра́ніч", GEMINI_CREDIT, "is a single word in a computer-made voice"),
+        ("вай-фа́й", GEMINI_CREDIT, "is a single word in a computer-made voice"),
+        ("Добра́ніч!", f"{GEMINI_CREDIT}{KAVA.format('добра́ніч')}", "is a single word in a computer-made voice"),
+    ],
+)
+def test_gemini_requires_the_named_computer_voice_and_a_whole_line(
+    text: str, more: str, reason: str, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a computer reads a word that a person could read, or the page does not say that it is a computer."""
+    monkeypatch.setitem(globals(), "PAGE", PAGE.replace(">ка́ва<", f">{text}<"))
+    found = faults(tmp_path, monkeypatch, more, GEMINI, voice="computer-Leda")
+    assert reason in found if reason else found == ""
+
+
+KAVA_URL = "/audio/a1/lesson-01/kava.mp3"
+TALK = f"""<astro-island opts='{{"name":"DialogueBox"}}'
+  props='{{"exchanges":[1,[[0,{{"text":[0,"Так"],"audioUrl":[0,"{KAVA_URL}"]}}]]]}}'></astro-island>"""
+QUOTED = f"""<astro-island opts='{{"name":"Quiz"}}' props='{{"sound":[0,{{"text":[0,"Так"],"url":[0,"{KAVA_URL}"]}}]}}'></astro-island>"""
+TYPED = QUOTED.replace("Quiz", "TypeWords")
+ORDERED = f"""<astro-island opts='{{"name":"Order"}}' props='{{"sounds":[0,{{"Так":[0,"{KAVA_URL}"]}}]}}'></astro-island>"""
+IN_TABLE = f"<table><tr><td>Host</td><td>{KAVA.format('Так')}</td><td>Yes</td></tr></table>"
+
+
+@pytest.mark.parametrize(
+    ("more", "reason"),
+    [
+        (TALK, ""),
+        (IN_TABLE, ""),
+        (IN_TABLE + QUOTED, ""),
+        (IN_TABLE + TYPED, ""),
+        (IN_TABLE + ORDERED, ""),
+        (IN_TABLE + QUOTED.replace("Quiz", "StressWords"), "is a single word"),  # an exercise about a word
+        *((quote, "is a single word") for quote in (QUOTED, TYPED, ORDERED)),  # they quote nobody
+        (TALK + KAVA.format("Так"), "is a single word"),  # a word card beside the conversation
+        (IN_TABLE + IN_TABLE.replace("</button>", "</button> <b>ка́ва</b>"), "is a single word"),  # a part of another turn
+        (IN_TABLE.replace("Host", ""), "is a single word"),  # nobody speaks
+        (IN_TABLE.replace("Yes", ""), "is a single word"),
+        (IN_TABLE.replace("<table>", "<table><tr><th>Word</th></tr>"), "is a single word"),  # a table of words
+    ],
+)
+def test_a_computer_reads_one_word_only_as_a_turn_of_a_conversation(
+    more: str, reason: str, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a whole turn without a closing mark is refused, or a single word elsewhere shares its exception."""
+    monkeypatch.setitem(globals(), "PAGE", PAGE.replace(">ка́ва<", ">Так!<"))
+    found = faults(tmp_path, monkeypatch, GEMINI_CREDIT + more, GEMINI, voice="computer-Leda")
+    assert reason in found if reason else found == ""
+
+
 def test_a_copied_recording_is_caught(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Defect class: the file of one word was saved under the name of another."""
     (folder / "sut.mp3").write_bytes((folder / "voda.mp3").read_bytes())
@@ -406,7 +535,7 @@ def test_a_row_for_one_form_does_not_excuse_the_other(
     ]
 
 
-@pytest.mark.parametrize("button", [("", "ви́хід"), ("", "Тут ви́хід!"), (' aria-label="Play ви́хід"', "")])
+@pytest.mark.parametrize("button", [("", "ви́хід"), ("", "Ви́хід!"), (' aria-label="Play ви́хід"', "")])
 def test_no_button_plays_a_word_without_a_recording(
     button: tuple[str, str], tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -416,6 +545,14 @@ def test_no_button_plays_a_word_without_a_recording(
     assert "sut.mp3: plays “ви́хід”, but voices.tsv says" in faults(
         tmp_path, monkeypatch, BUTTON.format(*button), silent=EXIT
     )
+
+
+@pytest.mark.parametrize(("label", "uk"), [("Тут ви́хід!", ""), ("Play", "Тут ви́хід!")])
+def test_a_whole_line_may_hold_a_word_without_a_recording(label: str, uk: str, tmp_path: Path) -> None:
+    """Defect class: a lesson that prints a word nobody says well alone may not play any line with that word."""
+    (tmp_path / "index.html").write_text(PAGE.format(more=BUTTON.format("", label)), encoding="utf-8")
+    about = {"sut": {"source": ANNA, "voice": "anna", "uk": uk}}
+    assert sound._silent_faults(read_page(tmp_path / "index.html", 1), EXIT, about) == []
 
 
 def test_a_hidden_word_without_a_recording_is_not_played(tmp_path: Path) -> None:
@@ -585,12 +722,48 @@ def test_a_known_vowel_beside_y_needs_no_person(file: str | None, distance: floa
     assert len(sound.stress_notes({"/which.mp3": fact})) == 1 - doubts  # said once, never lost
 
 
-def test_each_recording_the_stress_model_mishears_has_its_proof() -> None:
-    """Defect class: a recording is excused from the check of stress, and nobody can see why."""
-    text = (check.COURSE / "README.md").read_text(encoding="utf-8").partition("Recordings the stress model mishears:")[2]
+ASK, PUCK = "Чи це мій зо́шит?", "Як вас зва́ти?"
+EXTRA = {"by": -8.4, "away": 0.71, "instead": "як ваз звати"}  # the model writes a sound more, and knows no better spelling
+
+
+@pytest.mark.parametrize(
+    ("label", "change", "wrong", "doubts"),
+    [
+        (ASK, {}, 0, 0),  # the known mistake
+        (ASK, {"sha256": "0" * 64}, 0, 1),  # a file put in its place, under the same name and speaker
+        ("Чи це твій зо́шит?", {}, 0, 1),  # the same file under other words
+        (ASK, {"instead": "чи це мій зошет"}, 0, 1),  # another sound in the same recording
+        (ASK, {"by": 4.1}, 1, 0),  # the model is sure
+        (ASK, {"away": 0.8, "said": "чи цей зошид"}, 0, 1),  # the recording is far from the whole line
+        (PUCK, EXTRA, 0, 0),
+        (PUCK, EXTRA | {"sha256": "0" * 64}, 0, 1),
+        (PUCK, EXTRA | {"said": "а як вас звати"}, 0, 1),
+        (PUCK, EXTRA | {"away": 3.1}, 1, 0),  # quite another line
+    ],
+)
+def test_only_the_known_sound_in_a_known_recording_needs_no_person(
+    label: str, change: dict, wrong: int, doubts: int, tmp_path: Path
+) -> None:
+    """Defect class: a lesson waits for a person to hear a proven recording, or the exception hides a wrong one."""
+    row = sound.vowels.letters(PUCK if label == PUCK else ASK)
+    known, heard = next((sha, heard) for sha, (words, heard) in sound.vowels.MISHEARD_SOUND.items() if words == row)
+    fact = {"sha256": known, "said": heard, "instead": heard, "by": 0.6} | change
+    page = f'<button data-say="/ask.mp3">{label}</button>'
+    stops, doubtful = verdicts(tmp_path, page, {"ask": "anna"}, ask=fact)
+    assert (len(stops), len(doubtful)) == (wrong, doubts)
+    notes = sound.stress_notes({"/ask.mp3": says(sound.vowels.letters(label), **fact) | {"word": label}})
+    assert len(notes) == 1 - wrong - doubts  # said once, never lost
+    assert all(f"“{heard}”" in reason for _, reason in notes)
+
+
+@pytest.mark.parametrize(("model", "table"), [("stress", "MISHEARD"), ("letter", "MISHEARD_SOUND")])
+def test_each_recording_a_model_mishears_has_its_proof(model: str, table: str) -> None:
+    """Defect class: a recording is excused from the check of its stress or sounds, and nobody can see why."""
+    text = (check.COURSE / "README.md").read_text(encoding="utf-8")
+    text = text.partition(f"Recordings the {model} model mishears:")[2]
     rows = [[cell.strip(" `") for cell in line.split("|")[1:-1]] for line in text.strip().split("\n\n")[0].splitlines()]
     assert {row[1]: (row[2], row[3]) for row in rows[2:]} == {
-        digest[:12]: words for digest, words in sound.vowels.MISHEARD.items()
+        digest[:12]: words for digest, words in getattr(sound.vowels, table).items()
     }
     assert all(len(row) == 6 and all(row) for row in rows)
 
@@ -697,7 +870,8 @@ def test_a_waiting_lesson_fails_as_soon_as_it_changes(
     monkeypatch.setattr(check, "tables", lambda: SimpleNamespace(table=rows.__getitem__, LETTERS=[]))
     monkeypatch.setattr(check, "sources", lambda *_: {})
     monkeypatch.setattr(check, "said_faults", lambda *_: [fault])
-    for other in ("course_faults", "text_faults", "exercise_faults", "ukrainian_faults", "sound_faults", "link_faults"):
+    for other in ("course_faults", "text_faults", "exercise_faults", "ukrainian_faults", "sound_faults", "lesson_faults",
+                  "link_faults"):  # fmt: skip
         monkeypatch.setattr(check, other, lambda *_: [])
     now = check.fingerprint(1, tmp_path, tmp_path / "data", tmp_path)
     monkeypatch.setattr(check, "WAITING", {1: ("#1", now, {"voda.mp3": "says “вада”"})})
