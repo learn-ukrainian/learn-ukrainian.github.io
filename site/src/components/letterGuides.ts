@@ -7,7 +7,8 @@
 export type Arrow = readonly [d: string, numberX: number, numberY: number];
 
 interface Drawing {
-  capital: readonly Arrow[];
+  /** Missing when no word begins with the letter. */
+  capital?: readonly Arrow[];
   small: readonly Arrow[];
   /** The usual mistake: width and strokes. */
   mistake: readonly [number, ...string[]];
@@ -27,10 +28,10 @@ export interface LetterGuide {
    */
   small: string;
   /**
-   * @schemaDescription How the capital is written: where the pen starts, its strokes in order and its height.
+   * @schemaDescription How the capital is written: where the pen starts, its strokes in order and its height. Left out for Ь, which begins no word.
    * @ukrainianText false
    */
-  capitalText: string;
+  capitalText?: string;
   /**
    * @schemaDescription How the small letter is written: where the pen starts, its strokes in order and its height.
    * @ukrainianText false
@@ -40,9 +41,14 @@ export interface LetterGuide {
    * @schemaDescription The letter that follows in the drawing of the join.
    * @ukrainianText true
    */
-  next: string;
+  next?: string;
   /**
-   * @schemaDescription How the small letter joins the next one.
+   * @schemaDescription Instead of next: the letter in front, for a letter that is joined at its own start.
+   * @ukrainianText true
+   */
+  before?: string;
+  /**
+   * @schemaDescription How the small letter is joined to its neighbour.
    * @ukrainianText false
    */
   joinText: string;
@@ -146,6 +152,35 @@ export const LETTER_DRAWINGS: Record<string, Drawing> = {
     capital: [['M27 16 V36', 28, 46], ['M14 66 C22 65 28 66 34 66', 6, 73], ['M54 40 C56 28 53 15 46 8', 59, 50]],
     small: [['M20 31 C12 30 5 36 3 45', 9, 29], ['M31 42 V60', 34, 40], ['M8 84 C8 76 14 69 21 64', 3, 92]],
     mistake: [38, 'M14 36 V53 C14 58 16 60 19 60 C24 60 28 49 30 36 V72 C30 83 28 88 23 88 C19 88 17 85 17 81 C17 73 27 64 38 53'],
+  },
+  Г: {
+    capital: [['M12 14 V34', 11, 44], ['M1 20 C-2 11 2 3 12 3', -3, 28]],
+    small: [['M3 38 C5 32 9 30 14 31', -3, 44], ['M4 55 C4 63 10 66 18 64', -1, 66]],
+    mistake: [28, 'M8 36 H22 L8 60 H20 C23 60 25 57 28 53'],
+  },
+  З: {
+    capital: [['M3 12 C6 6 11 3 18 3', -3, 19], ['M38 38 C41 48 37 58 29 63', 44, 52]],
+    small: [['M3 38 C5 32 9 30 14 31', -3, 44], ['M26 63 C27 74 25 82 21 88', 31, 80], ['M2 84 C2 76 9 69 16 64', -1, 72]],
+    mistake: [36, 'M16 41 C17 38 20 36 23 36 C27 36 30 39 30 43 C30 50 25 55 19 57 C25 56 29 60 29 68 C29 80 26 88 21 88 C17 88 15 85 14 81'],
+  },
+  Б: {
+    capital: [['M12 16 V36', 11, 46], ['M1 20 C-2 11 2 3 12 3', -3, 28], ['M32 26 C42 26 48 34 48 43', 45, 27]],
+    small: [['M16 31 C8 31 2 38 2 47', 6, 32], ['M12 25 C12 14 17 6 25 4', 9, 18]],
+    mistake: [27, 'M22 42 C21 38 19 36 16 36 C10 36 7 42 7 49 C7 56 10 60 14 60 C20 60 23 54 23 47 C23 45 22.6 43.5 22 42'],
+  },
+  Й: {
+    capital: [['M-1 14 C2 5 6 2 12 2', -4, 23], ['M12 26 V44', 7, 38], ['M24 53 C30 48 34 36 36 24', 25, 44], ['M49 14 V34', 51, 10], ['M25 -2 C27 2 34 2 36 -2', 20, 1]],
+    small: [['M5 38 V50', -2, 48], ['M12 65 C17 67 22 66 25 62', 6, 70], ['M30 38 V48', 34, 37], ['M12 18 C14 23 21 23 23 18', 6, 24]],
+    mistake: [37, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 49 25 36 V53 C25 58 27 60 30 60 C33 60 35 57 37 53'],
+  },
+  Я: {
+    capital: [[HOOK_UP, -6, 58], ['M26 3 C15 3 8 11 8 21', 9, 9], ['M44 14 V34', 47, 10]],
+    small: [['M-3 57 C-1 65 7 66 12 61', -7, 58], ['M15 31 C8 31 3 36 3 43', 5, 32], ['M29 38 V49', 33, 36]],
+    mistake: [36, 'M24 36 C21 36 19 36 17 36 C11 36 8 39 8 42 C8 46 11 48 15 48 C19 48 22 44 24 36 V53 C24 58 26 60 29 60 C32 60 34 57 36 53'],
+  },
+  Ь: {
+    small: [['M5 38 V50', -2, 48], ['M15 65 C23 65 28 60 28 53', 25, 72]],
+    mistake: [27, 'M10 8 V53 C10 58 12 60 16 60 C21 60 23 57 23 53 C23 49 20 47 17 47 C14 47 12 48 10 50'],
   },
 };
 
@@ -275,6 +310,47 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     next: 'е',
     joinText: 'In де, the loop of д runs on through the writing line into е.',
     mistakeText: 'If the oval is open at the top, д looks like у.',
+  },
+  Г: {
+    capitalText: 'The first stroke slopes down from the top line and curls to the left at the writing line. The second starts with a small hook on the left and runs to the right along the top line.',
+    smallText: 'A single wave. The pen starts on the left, just below the middle line. It curves up to that line and over to the right, then slants down to the left until it reaches the writing line. There it curves to the right and up.',
+    next: 'а',
+    joinText: 'The end of the wave runs up to the top of а.',
+    mistakeText: 'Both turns in small г are rounded. Sharp corners make it look like an English z.',
+  },
+  З: {
+    capitalText: 'It starts on the left, just below the top line. The pen curves to the right and back to the left, makes a small notch, then repeats the curve. The second curve ends on the writing line with a small curl to the left. When a letter follows, the pen lifts and joins it from the bottom of that curve.',
+    smallText: 'It begins on the left, just below the middle line. The pen curves up and over to the right, then down to a small notch just above the writing line. It dips below the line and loops back up on the left.',
+    next: 'и',
+    joinText: 'The loop of з crosses the writing line and runs up to the top of и.',
+    mistakeText: 'If the second half ends in an open curve and not in a loop, small з looks like the number 3.',
+  },
+  Б: {
+    capitalText: 'The first stroke slopes down from the top line and curls to the left at the writing line. The second is the bar along the top line, with the same small hook on the left as in Г. The third leaves the stem near the middle line, curves out to the right and down to the writing line, and ends in a small curl beside the stem.',
+    smallText: 'It begins with an oval. The pen starts on the right at the middle line, curves round to the left and down to the writing line, then comes up the right side to close the oval. It continues to the top line and turns a little to the right.',
+    next: 'р',
+    joinText: 'The pen lifts. A stroke from the bottom of the oval runs up to the top of р.',
+    mistakeText: 'Small б is as tall as a capital. If the pen stops at the middle line, all that’s left is an о.',
+  },
+  Й: {
+    capitalText: 'This is the capital И of lesson 3 with a small curved mark. The mark comes last.',
+    smallText: 'It starts like и. The pen goes from the middle line down to the writing line, turns to the right and climbs back to the middle line. It comes down to the writing line again and turns out to the right. The curved mark above the letter comes last, from left to right.',
+    next: 'о',
+    joinText: 'The turn to the right at the writing line runs up to the top of о. The curved mark still comes last.',
+    mistakeText: 'Without the mark, the letter is и.',
+  },
+  Я: {
+    capitalText: 'It follows the same path as the small letter, with the oval just below the top line.',
+    smallText: 'One continuous stroke. The pen starts on the left with a hook on the writing line. It climbs to the right as far as the middle line, goes round to the left and closes a small oval. Back at the middle line, it comes straight down to the writing line and turns out to the right.',
+    before: 'л',
+    joinText: 'The hook joins я to the letter before it.',
+    mistakeText: 'Without the hook, я looks like the number 9.',
+  },
+  Ь: {
+    smallText: 'The pen starts at the middle line and comes straight down to the writing line. It turns right, curves up and back to the left and closes a small oval against the stem. No word begins with the soft sign, so it has no capital in ordinary handwriting.',
+    before: 'н',
+    joinText: 'The letter before ь joins at the top of the stem.',
+    mistakeText: 'If the stem rises above the middle line, ь looks like a handwritten в.',
   },
 };
 
