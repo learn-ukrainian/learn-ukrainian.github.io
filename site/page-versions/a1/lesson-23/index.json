@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-23",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "First edition of the lesson on what somebody is like and the word “very”.",
+    "sha256": "f86ad114eb4282ae6bb965c576125a610503ca5fd213afeaf096348dfa2972a6"
+  },
+  "kept": []
+}
