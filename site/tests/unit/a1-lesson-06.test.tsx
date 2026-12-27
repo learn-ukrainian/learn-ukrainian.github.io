@@ -59,8 +59,8 @@ describe('The magazine picture index', () => {
 
   test('a line of a conversation is silent, broken into single words or spoken in the other person’s voice', () => {
     const rows = blocks.flatMap(b => 'table' in b ? b.table : []).filter(([speaker]) => speaker === 'Andrii' || speaker === 'Mariia');
-    // The photo exchange, the alphabet exchange, the two photos and the late call.
-    expect(rows).toHaveLength(2 + 2 + 6 + 3);
+    // The envelope, the two photos and the late call.
+    expect(rows).toHaveLength(2 + 6 + 3);
     for (const [speaker, line] of rows) {
       const tokens = parseProse(line, lesson.sounds);
       expect(tokens).toHaveLength(1);

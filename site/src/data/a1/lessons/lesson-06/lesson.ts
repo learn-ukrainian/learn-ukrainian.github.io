@@ -27,8 +27,6 @@ const own = {
   'goodnight': line('Leda', 'Добра́ніч!', 'Good night!'),
   'here': line('Leda', 'Тут.', 'Here.'),
   'this-photo': line('Leda', 'Це фо́то.', 'It’s a photo.'),
-  'is-letter': line('Puck', 'Це лі́тера?', 'Is this a letter?'),
-  'no-alphabet': line('Leda', 'Ні, це алфа́віт.', 'No, it’s the alphabet.'),
   'still-there': line('Puck', 'Ти ще тут?', 'Are you still there?'),
   'yes-goodnight': line('Leda', 'Так. Добра́ніч!', 'Yes. Good night!'),
   'goodnight-andrii': line('Puck', 'Добра́ніч!', 'Good night!'),
@@ -63,7 +61,7 @@ const fromFive = {
 export const recordings = {
   ...own, ...fromFive, borshch: { ...first.borshch, en: 'borshch (beetroot soup)' }, gudzyk: first.gudzyk,
   yevro: first.yevro, shkola: first.shkola, hotel: first.hotel, andrii: first.andrii, kyiv: first.kyiv, den: first.den, khto: first.khto,
-  ni: first.ni, tak: first.tak, tut: first.tut, abetka: first.abetka,
+  tak: first.tak, tut: first.tut, abetka: first.abetka,
   'vowel-u': { ...first['vowel-u'], en: 'in' },
 };
 type Key = keyof typeof recordings;
@@ -272,7 +270,7 @@ export const lesson: Lesson = {
       blocks: [
         { scene: scene('borshch') },
         { p: 'In the question, **щ** comes first in {shcho}. In the answer the same letter comes last in {borshch}.' },
-        { p: 'Andrii puts his {telefon}, his phone, on the table. Mariia holds up the print.' },
+        { p: 'Andrii puts his {telefon}, his phone, on the table. Mariia holds up a closed envelope, and he can’t see what’s inside.' },
         { table: [['Andrii', '{what-this}', 'What’s this?'], ['Mariia', '{this-photo}', 'It’s a photo.']] },
         { p: 'Both words, **телефо́н** and **фо́то**, have **ф**, and so does the sign in the window, **КАФЕ**.' },
         { scene: scene('tailor') },
@@ -312,12 +310,7 @@ export const lesson: Lesson = {
     {
       id: 'alphabet', title: 'All 33 in order',
       blocks: [
-        { p: 'The magazine files each picture under the first letter of its caption. The index starts with a row of all 33 letters. Andrii points to the whole row.' },
-        { table: [
-          ['Andrii', '{is-letter}', 'Is this a letter?'],
-          ['Mariia', '{no-alphabet}', 'No, it’s the alphabet.'],
-        ] },
-        { p: 'The reply starts with {ni}, “no”. Both **алфа́віт** and {abetka} mean “alphabet”. Mariia finds **Ґ** for the button just after **Г**.' },
+        { p: 'The magazine files each picture under the first letter of its caption. The index starts with the alphabet, a row of all 33 letters, and both **алфа́віт** and {abetka} mean “alphabet”. Mariia finds **Ґ** for the button just after **Г**.' },
         { p: 'The [alphabet recording from PodorozhiUA](https://podorozhiua.com/1-0/1-3m/) is track S1-11. It gives the name of each letter in order, with time to repeat it.' },
         { letters: Array.from('АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ') },
         { p: 'There’s a place for the soft sign, **ь**, between **щ** and **ю**. The apostrophe is a mark, so it has no place of its own in the alphabet.' },
