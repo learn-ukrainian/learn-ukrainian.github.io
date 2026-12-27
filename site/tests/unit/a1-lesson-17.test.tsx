@@ -1,8 +1,15 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { typingReply } from '@site/src/components/TypeWords';
 import { lesson } from '@site/src/data/a1/lessons/lesson-17/lesson';
 import { parseProse } from '@site/src/trail-post/lesson/lesson';
 
+const exceptions = new Set(
+  readFileSync('../plans/a1-course/lessons/lesson-17/voices.tsv', 'utf8').split('\n')
+    .map(line => line.split('\t'))
+    .filter(([, , speaker, reason]) => speaker === 'no recording' && reason)
+    .map(([, text]) => text),
+);
 const exercises = lesson.parts.flatMap(p => p.blocks.flatMap(b => 'exercise' in b ? [b.exercise] : []));
 const bare = (text: string) => text.replaceAll('\u0301', '').toLowerCase();
 
@@ -11,10 +18,25 @@ test('the order exercise does not reverse the request and its answer or play the
   const talk = lesson.parts.find(p => p.id === 'main-text')!.blocks.find(b => 'table' in b)!;
   const turns = talk.table.slice(0, 4).map(([, line]) => {
     const [token] = parseProse(line, lesson.sounds);
+    if (token.type === 'uk' && exceptions.has(token.text)) return { text: token.text, url: undefined };
     if (token.type !== 'sound') throw new Error('The turn needs a full recording');
+    expect(exceptions.has(token.sound.text)).toBe(false);
     return token.sound;
   });
   expect(order.correct_order.map(i => ({ text: order.items[i], url: order.sounds?.[order.items[i]] }))).toEqual(turns);
+});
+
+test('the classroom quiz never plays an unverified line or omits a recorded reply', () => {
+  const requests = exercises.filter(e => e.kind === 'quiz')[2];
+  for (const { options, sounds } of requests.questions!) {
+    const right = options.find(o => o.correct)!.text;
+    if (exceptions.has(right)) {
+      expect(sounds).toEqual([]);
+    } else {
+      expect(sounds?.map(item => item.text)).toEqual([right]);
+      expect(sounds![0].url).toBeTruthy();
+    }
+  }
 });
 
 test('dictation never asks for an unavailable key or rejects the number on its recording', () => {

@@ -22,3 +22,9 @@ The English editor checked the wording and all ten keys against the lesson and i
 ## Teaching the last nine minutes
 
 Give each partner just one identity. Keep both sets of model replies covered. As the host, wait for the repeat before filling in the surname. As the visitor, listen for a wrong final digit. After swapping roles, compare both cards and both slips. In a solo round, uncover a single reply after each turn. The two numbers are fictional.
+
+## After the recording checks
+
+The two Ninas still say the same words. The host’s opening turn and the visitor’s full surname reply stay in print in both the conversation and the ordering exercise. The learner can play the visitor’s greeting and the request to repeat. The dictionary now has Anna Ohoiko’s “My name is …” as a separate model.
+
+The question asking permission and the reply about reading also stay in print. The choices and feedback work without sound. The classroom quiz has no listening instruction. The question about the pencil uses the take from lesson 16. The other recording of the teacher title comes from lesson 14. The visitor’s greeting and the answer about America have new takes.

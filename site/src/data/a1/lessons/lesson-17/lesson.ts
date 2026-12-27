@@ -19,7 +19,7 @@ const libre = (uk: string, en: string) => ({ uk, en, voice: 'tohaomg', source: c
 const line = (uk: string, en: string) => ({ uk, en, voice: 'female-mezzo-senior-warm', source: holos });
 
 const shared = {
-  pryvit: first.pryvit, 'yak-vas-zvaty': first['yak-vas-zvaty'], 'duzhe-pryiemno': first['duzhe-pryiemno'],
+  'mene-zvaty': first['mene-zvaty'], pryvit: first.pryvit, 'yak-vas-zvaty': first['yak-vas-zvaty'], 'duzhe-pryiemno': first['duzhe-pryiemno'],
   tak: first.tak, sim: first.sim, try: first.try, vona: { ...first.vona, en: 'it (she for a person)' }, de: first.de, tut: first.tut,
 };
 export const recordings = {
@@ -29,11 +29,9 @@ export const recordings = {
   'dobryi-vechir': ohoiko('До́брий ве́чір!', 'Good evening!'),
   'do-pobachennia': ohoiko('До поба́чення!', 'Goodbye!'),
   buvai: shtooka('Бува́й!', 'Bye! (to one friend)', 'svitlana', 'бувай'),
-  host: line('До́брий ве́чір! Я Ні́на. Як вас зва́ти?', 'Good evening! I’m Nina. What is your name?'),
   guest: line('До́брий ве́чір! Я теж Ні́на. Ні́на Ме́льник.', 'Good evening! I’m Nina too. Nina Melnyk.'),
   // Anna’s opening word from the phrase list and the request from episode 11.
   again: ohoiko('Ви́бачте, повторі́ть, будь ла́ска.', 'Sorry, could you say that again, please?', 'episode11'),
-  full: line('Мене́ зва́ти Ні́на. Моє́ прі́звище — Ме́льник.', 'My name is Nina. My surname is Melnyk.'),
   repeat: ohoiko('Повторі́ть, будь ла́ска.', 'Could you say that again, please?', 'episode11'),
   'moie-prizvyshche': line('Моє́ прі́звище — Ковале́нко.', 'My surname is Kovalenko.'),
   'yak-tebe-zvaty': shtooka('Як тебе́ зва́ти?', 'What is your name?', 'zhenia', 'Як_тебе_звати%3F'),
@@ -134,12 +132,16 @@ export const recordings = {
   kazaty: ohoiko('каза́ти', 'to say'),
   'ya-ne-znaiu': ohoiko('Я не зна́ю.', 'I don’t know.'),
   unsure: ohoiko('Я не розумі́ю.', 'I don’t understand.', 'ph-language'),
-  ask: line('Мо́жна запита́ти?', 'May I ask a question?'),
   ready: line('Кажі́ть, я слу́хаю.', 'You can go ahead. I’m listening.'),
   say: line('Як це сказа́ти украї́нською?', 'How do you say this in Ukrainian?'),
   commands: line('Чита́йте! Слу́хайте!', 'Read! Listen!'),
-  read: line('Тре́ба чита́ти.', 'We need to read.'),
   hear: line('Тре́ба слу́хати.', 'We need to listen.'),
+};
+const printed = {
+  host: { uk: 'До́брий ве́чір! Я Ні́на. Як вас зва́ти?', en: 'Good evening! I’m Nina. What is your name?' },
+  full: { uk: 'Мене́ зва́ти Ні́на. Моє́ прі́звище — Ме́льник.', en: 'My name is Nina. My surname is Melnyk.' },
+  ask: { uk: 'Мо́жна запита́ти?', en: 'May I ask a question?' },
+  read: { uk: 'Тре́ба чита́ти.', en: 'We need to read.' },
 };
 type Key = keyof typeof recordings;
 const keys = Object.keys(recordings) as Key[];
@@ -150,12 +152,13 @@ const sound = (key: Key): ItemSound => ({
 const cards = (...items: Key[]) => items.map(k => ({ ...sound(k), en: recordings[k].en }));
 const urls = (items: Key[]) => Object.fromEntries(items.map(k => [uk(k), sound(k).url]));
 
-type Choice = [Key, string];
+type Choice = [Key | 'ask' | 'read', string];
+const spoken = (key: Choice[0]): key is Key => key !== 'ask' && key !== 'read';
 function question(question: string, right: Choice, ...others: Choice[]) {
   const choices = [right, ...others];
   return {
-    question, sounds: [sound(right[0])],
-    options: choices.map(([key], i) => ({ text: uk(key), correct: i === 0 })),
+    question, sounds: spoken(right[0]) ? [sound(right[0])] : [],
+    options: choices.map(([key], i) => ({ text: spoken(key) ? uk(key) : printed[key].uk, correct: i === 0 })),
     optionWhy: choices.map(([, why]) => why),
   };
 }
@@ -169,7 +172,7 @@ const greetings = [
   question('The visitor leaves. You’re still speaking politely.',
     ['do-pobachennia', 'This farewell works with someone you’ve just met.'], ['buvai', 'That’s for one person you address informally.'], ['dobryi-vechir', 'That would welcome the visitor in.']),
 ];
-const mixed: Key[] = ['again', 'host', 'full', 'guest'];
+const mixed = [uk('again'), printed.host.uk, printed.full.uk, uk('guest')];
 
 const match = (rows: [Key, string, string][]) => ({
   pairs: rows.map(([key, right, why]) => ({ left: uk(key), right, why })),
@@ -275,10 +278,10 @@ export const lesson: Lesson = {
     ] },
     { id: 'main-text', title: 'What did the door drown out?', blocks: [
       { table: [
-        ['Host', '{host}', recordings.host.en],
+        ['Host', `**${printed.host.uk}**`, printed.host.en],
         ['Visitor', '{guest}', recordings.guest.en],
         ['Host', '{again}', recordings.again.en],
-        ['Visitor', '{full}', recordings.full.en],
+        ['Visitor', `**${printed.full.uk}**`, printed.full.en],
         ['Host', '{duzhe-pryiemno} **А зві́дки ви?**', 'Nice to meet you! And where are you from?'],
         ['Visitor', '{z-polshchi} **А ви?**', 'I’m from Poland. And you?'],
         ['Host', '{z-kanady}', 'I’m from Canada.'],
@@ -289,7 +292,7 @@ export const lesson: Lesson = {
       { p: 'How much of the request can you say with the conversation out of sight? Here’s a shorter version. {repeat}' },
       { exercise: {
         kind: 'order', name: 'At the desk', instruction: 'Start with the host. Put the first four turns in order. Say the request yourself before you tap it.',
-        items: mixed.map(uk), correct_order: [1, 3, 0, 2], sounds: urls(mixed),
+        items: mixed, correct_order: [1, 3, 0, 2], sounds: urls(['again', 'guest']),
         explanation: 'The host gives her name and asks a question. The visitor says “too”. After the request she gives the surname its own sentence.',
       } },
       { scene: pair },
@@ -366,7 +369,7 @@ export const lesson: Lesson = {
       { heading: 'When you lose your place' },
       { p: 'The host has a question for the visitor. She points at the pencil.' },
       { table: [
-        ['Host', '**Ви́бачте, я не розумі́ю.** {ask}', 'Excuse me, I don’t understand. May I ask a question?'],
+        ['Host', `**Ви́бачте, я не розумі́ю.** **${printed.ask.uk}**`, `Excuse me, I don’t understand. ${printed.ask.en}`],
         ['Visitor', '{ready}', recordings.ready.en],
         ['Host', '{say}', recordings.say.en],
         ['Visitor', '{olivets}', 'Pencil.'],
@@ -379,6 +382,7 @@ export const lesson: Lesson = {
     { id: 'words', title: 'Words for the evening', blocks: [
       { heading: 'At the entrance' },
       { list: cards('ranok', 'vechir', 'dobroho-ranku', 'dobryi-vechir', 'pryvit', 'buvai', 'do-pobachennia', 'ty', 'vy', 'prizvyshche', 'tezh', 'pryiemno', 'duzhe-pryiemno', 'normalno', 'yak-spravy', 'diakuiu'), columns: 2 },
+      { list: cards('mene-zvaty') },
       { heading: 'On the map' },
       { p: 'In {z-kanady} the word **з** means “from”.' },
       { list: cards('iz', 'zi', 'kraina', 'misto', 'zvidky', 'nazyvatysia', 'kanada', 'polshcha', 'nimechchyna', 'ameryka', 'universytet'), columns: 2 },
@@ -393,7 +397,11 @@ export const lesson: Lesson = {
       { heading: 'When you need help' },
       { list: cards('vybachyty', 'rozumity', 'mozhna', 'zapytaty', 'skazaty', 'chytaty', 'slukhaty', 'treba', 'znaty', 'kazaty'), columns: 2 },
       { p: 'The host opens with **Ви́бачте!** — “Excuse me!” You heard it in {again}' },
-      { list: cards('repeat', 'unsure', 'ya-ne-znaiu', 'read', 'hear') },
+      { list: cards('repeat', 'unsure', 'ya-ne-znaiu') },
+      { table: [
+        [`**${printed.read.uk}**`, printed.read.en],
+        ['{hear}', recordings.hear.en],
+      ] },
       { heading: 'The old work cards' },
       { p: 'Can you match the six titles to what each person does before you check the cards below?' },
       { exercise: { kind: 'match', name: 'Who does what?', instruction: 'Tap a title to hear it. Match it to the work or study described on the card.', ...jobs } },
@@ -473,7 +481,7 @@ export const lesson: Lesson = {
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the numbers and the words and phrases from [essential phrases](${anna}ph-essential/), [places](${anna}ph-places/), [languages](${anna}ph-language/), [numbers](${anna}ph-numbers/), [education](${anna}ph-education/) and [work](${anna}ph-work/). We also used her podcast episodes ${[1, 4, 5, 11, 21, 47, 77].map(n => `[${n}](${anna}episode${n}/)`).join(', ')}. Some recordings are trimmed or joined. The job titles play separately and in their original pairs.`,
       `For the Shtooka Project, Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Svitlana Churak reads ${reads('svitlana')}. The recordings are on Wikimedia Commons under [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/).`,
       `For Lingua Libre, Tohaomg reads ${reads('tohaomg')} ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Andriana reads ${reads('andriana')} ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). We trimmed pauses and adjusted the volume.`,
-      `A computer-made voice reads whole lines for which we found no free recording by a person, including both greetings in the conversation. HolosTTS (MIT) uses a voice from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `A computer-made voice reads whole lines for which we found no free recording by a person, including the visitor’s greeting in the conversation. HolosTTS (MIT) uses a voice from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
       'Learn Ukrainian drew the illustrations. Three follow works in the Ivan Honchar Museum in Kyiv, [a rooster by Nadiia Bilokin](https://honchar.org.ua/collections/detail/2952), [a ram vessel from Pistyn](https://honchar.org.ua/collections/detail/2977) and [a meeting by the fence by Mariian Pryimak](https://honchar.org.ua/collections/detail/2359). Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],
   },
