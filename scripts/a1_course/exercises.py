@@ -293,17 +293,25 @@ def _watch(props: Props, _: dict[str, str], __: Quiet) -> Iterator[str]:
 
 
 def _true_false(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
-    """“Це (не) …” beside a picture. The recording names what the picture shows."""
+    """Check the pictured noun separately when the recording reads the statement."""
     name, picture = f"“{props['statement']}”", props.get("image") or {}
     if not (picture.get("src") and picture.get("alt")):
         yield f"{name}: no picture, or no words for a learner who does not see it"
     if not str(props.get("explanation") or "").strip():
         yield f"{name}: no feedback"
-    yield from _silent(name, props.get("sound"), "", quiet)  # the recording says what the picture shows, so it is a must
-    says = _bare(props["statement"]).split()
-    true = (_heard(props) in says) != ("не" in says)
+    yield from _silent(name, props.get("sound"), "", quiet)
+    statement, heard = _bare(props["statement"]), _heard(props)
+    # Older lessons play the name of the object in the picture.
+    noun = _bare(props["pictureWord"]) if "pictureWord" in props else heard
+    if len(noun.split()) != 1 or not CYRILLIC.search(noun):
+        yield f"{name}: the picture needs one Ukrainian word"
+        return
+    if "pictureWord" in props and heard != statement:
+        yield f"{name}: the recording says “{heard}” instead of the statement"
+    says = statement.split()
+    true = (noun in says) != ("не" in says)
     if true != props["isTrue"]:
-        yield f"{name}: the picture shows “{_heard(props)}”, so the key must be {true}"
+        yield f"{name}: the picture shows “{noun}”, so the key must be {true}"
 
 
 def _unjumble(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
@@ -404,9 +412,7 @@ def _guide_faults(page: Page) -> Iterator[Fault]:
         before = part.name
 
 
-def exercise_faults(
-    page: Page, unit: int, meanings: dict[str, str], quiet: Quiet = lambda _: False
-) -> list[Fault]:
+def exercise_faults(page: Page, unit: int, meanings: dict[str, str], quiet: Quiet = lambda _: False) -> list[Fault]:
     """Check each exercise and count each one using a sentence row once, however many lines it has."""
 
     words_of = {card["lower"]: card.get("key_word") or "" for card in letter_cards(page)}
