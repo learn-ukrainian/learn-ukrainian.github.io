@@ -79,6 +79,8 @@ them as bad, but the law and PULS use `поліцейський`, so the learner
 - **A letter is taught in the form of the Ukrainian school.** Compare it with a Ukrainian copybook, name the copybook in the
   plan of the lesson, and draw the letter yourself. Then `letterStrokes.ts` gets the form and `letterGuides.ts` the arrows and
   the texts; the lesson only names its letters: `letterGuides('П', 'Р')`.
+- **Conversations.** Each line answers what was just said or seen. A stage direction stands where something is handed
+  over, shown or done. Nobody asks a name and ignores the answer. Nobody says goodbye in the middle.
 
 ## What is checked in each lesson
 
@@ -114,7 +116,7 @@ Keep recordings by people. Look first for Anna Ohoiko, then on Wikimedia Commons
 Only a **whole line** with no suitable human recording may use [Google Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation)
 (`gemini-3.8-flash-lite-tts`). Keep the same voice for each person throughout A1.
 Use Leda for Mum and exercise prompts, Zephyr for a second woman in a scene, and Puck
-for male speakers. Reserve Sulafat for a third woman in the same scene. Give each
+for male speakers. Sulafat is the voice of Vira; otherwise reserve it for a third woman in the same scene. Give each
 person one fitting voice throughout a conversation and give each partner a distinct
 voice. Use a new voice only after the course owner has heard a sample. Add the choice to the table
 before ordering a batch. Each line should sound warm and alive. Request another take if it
@@ -249,8 +251,31 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Links | each link and video opens (outside addresses are asked once, with `--receipts`); a letter card has the video of its own letter |
 | Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; only a whole line that no person has recorded may be in our computer-made voice, and the page says so; none is lost, silent, cut, late or much louder than the others; up to five words may stand without a recording, each with its reason in `voices.tsv` |
 | Sounds | each recording clearly says its word: no і for и, no и for і or е, no а for a weak о, no hard ґ for г, no soft consonant before е or и, no missing end; two words that an exercise asks to tell apart by ear differ clearly and are said by one speaker |
+| Conversations | each line has one recording that holds the whole line, so none is glued from several and none stays only in print; a person keeps one voice through the lesson, and the people of the course the same voice in every lesson; two people of one conversation have two voices, the learner’s part too; the pitch of one person does not jump by more than six semitones. A conversation has a speaker in the first cell, is a `talk` exercise, or stands without names in an exercise as a question and an answer |
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
 | Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
+
+**Conversations of older lessons.** Lessons 1 to 10 were public before that check. Their faults stand in `KNOWN_FAULTS` in
+`scripts/a1_course/conversation.py` with the day, the reason and how many there are; the check prints each one. One more
+fault stops the lesson. When an edition repairs some, a note asks you to lower the number or to take the lesson off. No
+new lesson goes on the list.
+
+**The pitch** is the middle of all voiced moments of a line. A question or an exclamation may lie two semitones higher than
+a statement, which is about how much higher Leda, Puck and Zephyr read questions. What is left may be six semitones. This
+was set on 27 December 2026 with lessons 1 to 10, where a person says two or more whole lines in one conversation 31 times:
+
+| Person | Two lines farthest apart | Left |
+| --- | --- | ---: |
+| Lesson 8, Andrii | «А це?» 149 Hz, «Хто це?» 316 Hz | 13.0 |
+| Lesson 9, the boy | «А де кіт?» 147 Hz, «Це кіт!» 270 Hz | 10.5 |
+| Lesson 8, Mariia | «Це моя́ ма́ма.» 181 Hz, «Це мій та́то.» 268 Hz | 6.8 |
+| Lesson 4, Andrii, also as the learner’s part | «Хліб, будь ла́ска.» 107 Hz, «Дя́кую! До поба́чення!» 177 Hz | 6.7 |
+| Lesson 2, Olena, read by Anna Ohoiko, so surely one person | «Будь ла́ска!» 169 Hz, «Приві́т!» 233 Hz | 5.6 |
+| Lesson 10, Andrii | «А прі́звище?» 166 Hz, «До́брий ве́чір! Як вас зва́ти?» 228 Hz | 5.5 |
+| Everybody else | | 0.1 to 4.3 |
+
+A line with less than 0.15 seconds of voice is not measured. The check hears a jump, not whether a voice is pleasant or
+fits the scene.
 
 CI has no dictionaries. So the writer runs the check with `--receipts`: it asks VESUM and the stress sources and
 writes their answers to `lessons/lesson-NN/receipt.json`, which is committed with the lesson. When the Ukrainian on
