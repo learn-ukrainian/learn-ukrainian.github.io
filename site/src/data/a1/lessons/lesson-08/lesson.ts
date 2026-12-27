@@ -41,6 +41,9 @@ const own = {
   alfavit: line('Це лі́тера? Ні, це алфа́віт.', 'Is this a letter? No, it’s the alphabet.'),
   kafe: halia('кафе́', 'café'),
   vkhid: halia('вхід', 'entrance'),
+  vidchyneno: ohoiko('відчи́нено', 'open', 'fmu18/'),
+  zachyneno: ohoiko('зачи́нено', 'closed', 'fmu18/'),
+  vykhid: ohoiko('ви́хід', 'exit', 'fmu43/'),
   mariia: { uk: 'Марі́я', en: 'Mariia', voice: 'zhenia', source: commons + 'Uk-Марія.ogg' },
 };
 const again = {
@@ -194,6 +197,7 @@ function reads(voice: string) {
     .map(r => `[${r.uk}](${encodeURI(r.source)})`));
 }
 const pages = [
+  ['fmu18/', 'shopping'], ['fmu43/', 'describing a home'],
   ['ph-essential/', 'essential words'], ['ph-places/', 'places'], ['ph-education/', 'education'],
   ['ph-language/', 'language'], ['ph-needs/', 'basic needs'], ['vocabulary-family/', 'family'],
   ['animals-in-ukrainian-with-audio/', 'animals'], ['express-support-to-ukrainians/', 'support for Ukraine'],
@@ -336,7 +340,7 @@ export const lesson: Lesson = {
         { table: [['**лі́тера**', 'letter'], ['**алфа́віт**', 'alphabet']] },
         { heading: 'After hours' },
         { scene: doors },
-        { p: 'On the left, {vkhid} marks the entrance. The sign in the window turns from **відчи́нено** (it’s open) to **зачи́нено** (it’s closed). The arrow on the middle door marks the exit, **ви́хід**. On the right, {tualet} means “toilet”.' },
+        { p: 'On the left, {vkhid} marks the entrance. The sign in the window turns from {vidchyneno} (it’s open) to {zachyneno} (it’s closed). The arrow on the middle door marks the exit, {vykhid}. On the right, {tualet} means “toilet”.' },
         { p: 'Just before closing time, Mariia comes in for her coat. Andrii goes out with the empty frames. Mariia’s dad is looking for the toilet.' },
         { p: 'A few minutes later the lights go out in the café. The shop next door is still open. On the way home Mariia sends her friends one last message. “**Добра́ніч!**” (Good night!)' },
         { row: [sound('kafe'), sound('mahazyn'), sound('druzi')] },
@@ -347,7 +351,7 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and a phrase from her pages on ${fromAnna}.`,
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and a phrase from her lessons on ${fromAnna}.`,
       `Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Svitlana Churak reads ${reads('svitlana')}. Nicolas Vion recorded the first two speakers for the Shtooka Project, which also supplies the third recording ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
       `Tohaomg reads ${reads('tohaomg')}, the last word of a two-word recording for Lingua Libre ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The recordings were trimmed and adjusted for volume.`,
       `A computer-made voice reads the question and answer about the alphabet. We used HolosTTS (MIT) with a voice from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
