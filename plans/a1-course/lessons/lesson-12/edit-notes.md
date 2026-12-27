@@ -67,6 +67,8 @@ It approved the finished page with the fingerprint `sha256-v2-b64:t6wkgnkJMLOV1X
 | On a phone the numbered cards leave the screen while the learner fills in the last lines of exercise 5. | Kept. Each line has its own sound button beside it. |
 | The credits name a recording of **я** that the reader did not find in the lesson. | Repaired after the review of record. The page does not play it, so it is gone from the list. Nina’s joined caption no longer stands under one source either. A test compares the credits with what the page plays. |
 
+After the review of record, the teacher, the Ukrainian check and the final reader read the new line of the credits. All three approved the page with the fingerprint `sha256-v2-b64:n55NVHoYuEMtadbKOD0aJ0QBMuxPdnF-5JOwuspcveo`.
+
 ## Doubts about the plan
 
 - A reader misses the question **Яка твоя рідна мова?**, which the source pack of unit 2 keeps as a ready phrase. The conversation of the plan asks only about the notes.
