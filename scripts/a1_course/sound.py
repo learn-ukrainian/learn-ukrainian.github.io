@@ -155,7 +155,8 @@ def compared(page: Page, word: dict[str, str]) -> list[tuple[str, str]]:
 
 
 def measure(path: Path) -> dict[str, float]:
-    """Length, initial silence, speech loudness, level at the edges and duration of the final fade."""
+    """Length, initial silence, speech loudness, level at the edges, duration of the final fade and of the quiet room
+    after it."""
     import numpy
     from av import FFmpegError
     from faster_whisper import decode_audio
@@ -165,7 +166,7 @@ def measure(path: Path) -> dict[str, float]:
     except FFmpegError:  # not a sound file
         samples = numpy.zeros(0)
     if len(samples) < RATE / 100:
-        return {"seconds": 0.0, "wait": 0.0, "loudness": -180.0, "edge": -180.0, "fall_ms": 0}
+        return {"seconds": 0.0, "wait": 0.0, "loudness": -180.0, "edge": -180.0, "fall_ms": 0, "rest_ms": 0}
     frames = samples[: len(samples) // 160 * 160].reshape(-1, 160)  # 10 ms each
     level = 20 * numpy.log10(numpy.sqrt((frames**2).mean(axis=1)) + 1e-9)
     peak = level.max()
@@ -173,12 +174,15 @@ def measure(path: Path) -> dict[str, float]:
     # Padding after a cut can make the last frame quiet. Time the fall itself, up to silence or EOF.
     last = numpy.flatnonzero(level > peak - 20)[-1]
     quiet = numpy.flatnonzero(level[last:] < peak - 45)
+    fall = int(quiet[0] if len(quiet) else len(level) - last)
     return {
         "seconds": round(len(samples) / RATE, 2),
         "wait": round(float(speech[0]) / 100, 2),
         "loudness": round(float(10 * numpy.log10((10 ** (level[speech] / 10)).mean())), 1),
         "edge": round(float(max(level[0], level[-1]) - peak), 1),
-        "fall_ms": 10 * int(quiet[0] if len(quiet) else len(level) - last),
+        "fall_ms": 10 * fall,
+        # Silence that somebody added after a cut is digital zero, and a room never is.
+        "rest_ms": 10 * int((level[last + fall :] > peak - 120).sum()),
     }
 
 
@@ -300,7 +304,10 @@ def sound_verdicts(
     }
     middle = vowels.centres(said.values())
     results: list[tuple[tuple[str, ...], tuple[list[str], list[str]]]]
-    results = [((a,), vowels.judge(word, fact, middle.get(voice))) for a, (voice, word, fact) in said.items()]
+    computer = {a for a in said if about.get(Path(a).stem, {}).get("source") in COMPUTER_SOURCES}
+    results = [
+        ((a,), vowels.judge(word, fact, middle.get(voice), a in computer)) for a, (voice, word, fact) in said.items()
+    ]
     pairs = compared(page, {address: word for address, (_, word, _) in said.items()})
     results += [((a, b), vowels.judge_pair(said[a], said[b])) for a, b in pairs]
     results += [((a,), ([], ["nothing says which words it has"])) for a in facts if a not in said]
