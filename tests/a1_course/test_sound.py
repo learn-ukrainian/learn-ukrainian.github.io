@@ -47,10 +47,16 @@ def says(text: str, **change: object) -> dict[str, object]:
 
 
 def tone(
-    path: Path, wait: float = 0.05, volume: float = 0.2, end: float = 0.1, fade: float = 0.1, room: float = 0.0
+    path: Path,
+    wait: float = 0.05,
+    volume: float = 0.2,
+    end: float = 0.1,
+    fade: float = 0.1,
+    room: float = 0.0,
+    weak: float = 0.0,
 ) -> None:
-    """A tone of 0.6 seconds that rises and falls, with silence around it, or the noise of a ``room``. Each file has its
-    own pitch."""
+    """A tone of 0.6 seconds that rises and falls, with silence around it, or the noise of a ``room``. A ``weak`` second
+    sound may fill the last seconds of the file. Each file has its own pitch."""
     pitch = 300 + 10 * (sum(path.stem.encode()) % 20)
     t = numpy.arange(int(0.6 * sound.RATE)) / sound.RATE
     shape = numpy.minimum(1, t / 0.05)
@@ -59,6 +65,8 @@ def tone(
     silence = [numpy.zeros(int(seconds * sound.RATE)) for seconds in (wait, end)]
     samples = numpy.concatenate([silence[0], volume * shape * numpy.sin(2 * numpy.pi * pitch * t), silence[1]])
     samples += room * numpy.random.default_rng(1).standard_normal(len(samples))
+    again = numpy.arange(int(weak * sound.RATE)) / sound.RATE
+    samples[len(samples) - len(again) :] += 0.03 * volume * numpy.sin(2 * numpy.pi * pitch * again)
     path.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(path), "wb") as out:
         out.setparams((1, 2, sound.RATE, 0, "NONE", ""))
@@ -132,6 +140,18 @@ def test_a_computer_voice_may_end_fast_before_a_quiet_room(
         assert ("may be cut off" in faults(tmp_path, monkeypatch, **voice)) is doubt
     fact = says("кава", fall_ms=40)  # a receipt from before the quiet was measured
     assert sound.vowels.judge("ка́ва", fact, None, computer=True)[1]
+
+
+def test_a_weak_sound_after_a_pause_is_not_the_quiet_room(
+    tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a line of a computer voice that is cut inside a weak last vowel counts as whole."""
+    path = folder / "kava.mp3"
+    tone(path, end=0.3, fade=0.055, room=0.0002, weak=0.05)
+    measured = sound.measure(path)
+    assert (measured["fall_ms"], measured["rest_ms"]) == (40, 0)
+    assert measured["edge"] < sound.CUT
+    assert "may be cut off" in faults(tmp_path, monkeypatch, source=sound.GEMINI, voice="computer-Leda")
 
 
 @pytest.mark.parametrize("kind", ["a1_receipt", "a1_sound"])

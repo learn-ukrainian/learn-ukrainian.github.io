@@ -250,9 +250,9 @@ It does not hear an unnatural tune or a strange voice.
 
 A word that ends in a vowel or in в, й, л, м, н or р is doubtful when its last sound fades within 40 ms, because a cut one
 does so too. A computer voice often ends that fast by itself. Its recording counts as whole when at least 150 ms of the quiet
-room follow the last sound. Silence that was added later does not count: it is digital zero. In 60 Google recordings for
-lessons 5, 8 and 9, all 17 with such a fast end had 190 ms or more. Six takes that were really cut had 0 to 80 ms, and with 200 ms
-of silence added 20 to 90 ms.
+room follow the very last sound, also a weak one after a pause. Silence that was added later does not count: it is
+digital zero. In 60 Google recordings for lessons 5, 8 and 9, 17 had such a fast end: 16 of them had 180 ms or more, and one
+had 120 ms and needs a listener. Six takes that were really cut had 0 to 50 ms, and with 200 ms of silence added 20 to 70 ms.
 
 The second model hears the stress. A stress on another syllable is only ever doubtful, because the model also knows many
 words: of 322 single words by Anna Ohoiko and on Commons with the right stress, it doubts 16, such as «таксі́» and

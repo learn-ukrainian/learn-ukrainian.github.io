@@ -181,8 +181,9 @@ def measure(path: Path) -> dict[str, float]:
         "loudness": round(float(10 * numpy.log10((10 ** (level[speech] / 10)).mean())), 1),
         "edge": round(float(max(level[0], level[-1]) - peak), 1),
         "fall_ms": 10 * fall,
-        # Silence that somebody added after a cut is digital zero, and a room never is.
-        "rest_ms": 10 * int((level[last + fall :] > peak - 120).sum()),
+        # After the very last sound, also a weak one after a pause. Silence that somebody added is digital zero, and a
+        # room never is.
+        "rest_ms": 10 * int((level[numpy.flatnonzero(level >= peak - 45)[-1] + 1 :] > peak - 120).sum()),
     }
 
 
