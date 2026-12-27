@@ -1570,6 +1570,45 @@
       "text": "4e4e5ff1",
       "ids": "b8238917 a0f88b13 642e6654 0d0c76f9 22a6e4c1",
       "faults": []
+    },
+    {
+      "page": "bio/nataliya-kobrynska",
+      "date": "2026-12-27",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "gemini-4-neon"
+      ],
+      "read": 16,
+      "of": 773,
+      "text": "eff45d7a",
+      "ids": "466b1641 452d2e3b a4278122 1bf838a6 17c25e1d be58b943 7c52478a 0fa506bc c4c4e66e 4d3b5ae5 c634fbfb 7caf9a85 313ea8b2 2ad458b4 97d543fe 6985531c",
+      "faults": [
+        {
+          "words": "fe8397b0",
+          "kind": "reference",
+          "said": "Книш 1957, с. 215, 220 ⟨https://files.diasporiana.org.ua/books/16744/file.pdf#page=220⟩ (рецензія Павлика в «Народі» з цитатою з приватного листа неназваної …",
+          "why": "У передруку рецензії Павлик пише «друга видніша русинка». В обох місцях сторінка бере в лапки відмінену форму «другої виднішої русинки». Дата листа й цитата про січку відповідають передрукові."
+        },
+        {
+          "words": "9bee94fc",
+          "kind": "reference",
+          "said": "У рецензії в «Народі» Павлик навів ще дошкульніший присуд із листа неназваної авторки («другої виднішої русинки», тобто ще однієї відомої русинки) від 4 люто…",
+          "why": "У передруку рецензії Павлик пише «друга видніша русинка». В обох місцях сторінка бере в лапки відмінену форму «другої виднішої русинки». Дата листа й цитата про січку відповідають передрукові."
+        },
+        {
+          "words": "19baf881",
+          "kind": "stronger",
+          "said": "За якийсь час надійшов лист від Пантелеймона Куліша, і Кобринська згадувала: «Дрожачими руками роздираю коверту і не вірю своїм очам».",
+          "why": "У спогаді відлік іде від того, як Кобринська надіслала Кулішеві книжку. Порядок речень на сторінці прив’язує прихід листа до рецензії Павлика, а спогад їхньої послідовності не встановлює."
+        },
+        {
+          "words": "d7258eb1",
+          "kind": "reference",
+          "said": "Книш 1957, с. 284, 295 ⟨https://files.diasporiana.org.ua/books/16744/file.pdf#page=295⟩ (тиф, 21 січня, негода, епітафія із заповіту 1914 року); ЕІУ ⟨https:/…",
+          "why": "На с. 284 є текст епітафії. Дату заповіту подано на с. 283 і 285, тож посилання на с. 284 і 295 не охоплює місця, де зазначено рік."
+        }
+      ]
     }
   ],
   "sentences": {
@@ -1586,11 +1625,11 @@
     "chapters 6": "c7e4ddc5 df5bd75e d25a8c74 9a16868f 59533676 8936ea76 86e965f4 580a4670 7b54b789 b3e4b89f a3bad3ae 1c1175e0 919f06b7 83c002b2 1ec71dbb 06bb3efb 8e251b95 ceaade3e 5b85572d e2395fdd 85a09ad5 a1116ebb 6778f072 9a3f43ea 7dc03270 d7f11e95 6e394519 22656b72 c9ebbbc5 ba7cc557 5f2ec6cc 8b1fe60e c8732b04 a94dcad5 ed6fccc0 e618e7b8 c451593d cab9374f f8e6467b ebfc0154 8968046f",
     "chapters 7": "1b257e9b 23962fde a4e9e93a dee60bd3 1ac188fc fbc88798 0bb56600 e39ed3c0 450851a2 7e9150d6 edec0367 c147255d eb3052f8 603ec6ae db382ed2 b3bcde38 81eaf43f 9883bd9b d3e14f9b",
     "chapters 8": "e6296652 afbc80ad deafeaa5 3c4af7de 8318bb1a e11fde5c 29e1a766 4f07a483 f4345333 7a3879ae ff642662 3eb847e2 adae42c3 74382a9b 0247a5c9 e6cbe3a6 a551850d 264a10b5 07771afb 0875506b 9246cc47 69c1effa dbad000c 081bf245 4c838e5c",
-    "chapters 9": "13e30861 130abaa8 fbf9099e 1b711ef3 349e92f6 c8c86a0b 16121c3c cb1e7b1a 2f378e4b 9abe2532 b3f4161f 438d70ed cf07c1d4 75d0f415 d4ddb030 a8004259 fd5ba1ef 6cb567e4",
+    "chapters 9": "13e30861 466b1641 fbf9099e 1b711ef3 349e92f6 452d2e3b a4278122 1bf838a6 2f378e4b 9abe2532 b3f4161f 438d70ed cf07c1d4 75d0f415 d4ddb030 a8004259 fd5ba1ef 6cb567e4",
     "chapters 10": "0aeff75f 44292d7e a03af0f7 96af69e8 892a6b40 71b85e1a 63be3b7f d71169ea 4d1eef50 bf581afa 78b6d5ad 4f99d811 217ccf8f b0aff8c7 44d926ba f65e3618 42249bcf 71976f9a cd9ce9e4 49b59215 e9dd1da5 34e5a937 5796d05a aa6ea627 09fdd9c5 19bc0d9a 98674683 fa4d2d1f 8b1fcf5b",
     "chapters 11": "bf35c1fb cce965ce e5870ece 7eda7fa7 3b9aed4b ae2748db a85d4a1d 06f07f3a b47ad11c c69d2a75 84e83bf6 71201be8 b7c0d3c8 8859fb64 59645d72 67e4db3b ef36cb95 40316101 acad5a92 75f3c367 695d1027 665838c9",
     "chapters 12": "1a175696 25a69a92 151b24a5 b91340a8 edd0528b 8dc64efc 0dd81ddb a012e620 0da91504 3c9ba085 1e25666e 2dacde13 41f710b2 90ea8400 efb6fb4e da0b6a46 6c4b5827 75be02ee a770523a 4c8f815b 89580455 626a1c07",
-    "chapters 13": "ac0d2d07 f63a006b 49e2a565 6be4313a 9b2d98b5 83f7c5d4 b1afd48a 728ccd33 cdf150ae 2a26e807 0535bb1a 19d6663a beef29e9 b3b4428d a9857ca5 f5336125 62432b64 2b630bee f6b3013e 5ebff9c8 5318bdb3 a141f03a 6e463d58 55cf8082 226a1829 f9e2fe43",
+    "chapters 13": "ac0d2d07 17c25e1d 49e2a565 6be4313a 9b2d98b5 83f7c5d4 b1afd48a be58b943 cdf150ae 2a26e807 7c52478a 0fa506bc c4c4e66e beef29e9 b3b4428d a9857ca5 f5336125 62432b64 2b630bee f6b3013e 5ebff9c8 5318bdb3 a141f03a 6e463d58 55cf8082 226a1829 f9e2fe43",
     "maps": "9aaf09a8 f7e48ffd",
     "stops": "f47f4f30 d3a0a2bb f9670d12 a4db3bc1 f35a2caf 8c460914 1143a166 833843ff e66fecd9 8e84a227 3aedd58c fa8517db 16262cf1 fe67e158",
     "glossary": "f466b19a 4464757e ea8d863a 95794e8e c9442280 d0f0bd17 153dcb1b aecfebb9 6d049f5c 9f23ba3e f469d75e 047666d7 5e355227 632abc89 e692b7bc ca7fb7ea 1da7ca5c 1ebc8d1b 41954908 38e7e89b bb5994e9 66121387 958d6315 349c5529 a9ff76c2 8d56e2bc 5bafc47f 1773d371 f8150cf9 ac286a07 0f84f2a8 4e790b4d 3962ba59 32b9a7e1 b8041d51 c55af123 51566823 70ed92de ccdcfc34 5fc4a00f b429faa4 cb2b7e92 31865372 9bfe1741 9d233a8b a1042303 95c628a2 db1205b0 8fc2e038 55d541a8 d05e5ddc 9d7188a6 bf4bcae0 c4721dd7 f713847d 7526295c 31d43b31 93925d56 d4b197ca 0486d772 448b680d 13d31a73",
@@ -1601,7 +1640,7 @@
     "witness": "39102928 7db1af30 14e9d417 bd05eb91 b2706aa5 a815323e",
     "unknown": "d19f432f 912e51bf f2de1b1b e0c7b8e9 6318de75 fa6ba1f7 4bbbdc60 f7dd3473 203421d7 922ecf30",
     "sourceIntro": "25e1b8fa 7a7a4300 68ae5705 7f990b25 86fa9d6c",
-    "sources": "f5d56607 2c30a7a0 e3aa28bf e0e8d47d 5330ab85 11efc527 9e35bddf 47d0c0a7 d554ea7d 376b697c 78da5462 9a506e53 48676998 00e64306 057e7cfb a74f0287 80b46055 a6e554a7 8bd21844 c82da548 3b90c0d0 58f49efa aed159ae 08267d28 bd381073 7b9b2d76 7b4c1776 2c75261f e5417c7e bfe09137 145cc1d1 a632456a b5749322 f2b66652 fbc18b9a 85ac1df2 e6441a47 b612e836 8a61c99b a66cbc1d 042adf47 cdd406a3 f2f5e662 9e5b629e e8e8d6c3 f43f05ea 4091086d 5c62f6c3 bf147bfd 2a34ac9d c6f579c3 fcf9890e 76ba1072 0a14c138 a9650bd2 9dbfc2ae c1881d99 37a8190b e56b9529 e19d976e 8967940b 613ddeb3 5316d655 cec424a5 0b0104d5 b0fdb842 4b32978d a936008f f7076503 502efc6d 2b8ac6aa d4aec43b fca26eca 86253b07 06337c6d 2cf8716b e5cf22c2 3d9722ed 3caa21f6 d3579696 d0e39196 b2eff2e0 6dcc9578 02a0f153 a66f2131 6fbc7ae3 cb3f9299 6e067fe4 14b72625 b6004c07 2c27832a 6ce7ec51 944e42b5 9f55d2e2 4bfdafea 66f06b82 1360e9b3 27bcf7b5 3ee1b9d9 4223a079 afe8b268 ff67e138 e642dc1f e93541fb ccff0b0b 72dd46e7 9684d1ea e943a86f",
+    "sources": "f5d56607 2c30a7a0 e3aa28bf e0e8d47d 5330ab85 11efc527 9e35bddf 47d0c0a7 d554ea7d 376b697c 78da5462 4d3b5ae5 48676998 00e64306 057e7cfb a74f0287 80b46055 a6e554a7 8bd21844 c82da548 3b90c0d0 58f49efa aed159ae 08267d28 bd381073 7b9b2d76 7b4c1776 2c75261f e5417c7e c634fbfb 7caf9a85 313ea8b2 2ad458b4 b5749322 f2b66652 fbc18b9a 85ac1df2 e6441a47 b612e836 8a61c99b a66cbc1d 042adf47 cdd406a3 f2f5e662 9e5b629e e8e8d6c3 f43f05ea 4091086d 5c62f6c3 bf147bfd 2a34ac9d c6f579c3 fcf9890e 76ba1072 0a14c138 a9650bd2 9dbfc2ae c1881d99 37a8190b e56b9529 e19d976e 8967940b 613ddeb3 5316d655 cec424a5 0b0104d5 b0fdb842 4b32978d a936008f f7076503 502efc6d 2b8ac6aa d4aec43b fca26eca 97d543fe 06337c6d 2cf8716b 6985531c e5cf22c2 3d9722ed 3caa21f6 d3579696 d0e39196 b2eff2e0 6dcc9578 02a0f153 a66f2131 6fbc7ae3 cb3f9299 6e067fe4 14b72625 b6004c07 2c27832a 6ce7ec51 944e42b5 9f55d2e2 4bfdafea 66f06b82 1360e9b3 27bcf7b5 3ee1b9d9 4223a079 afe8b268 ff67e138 e642dc1f e93541fb ccff0b0b 72dd46e7 9684d1ea e943a86f",
     "pictures": "13a6f142 61bb4273 7cbd58b9 ab5427ee 096b646e 778242e2 418e08b3 d2618d1b 19dd26f9 a0098a14 cfb1984e b4eb4b8f bfe07836 5855e20e 97a207b2 30a30d7b 0f5f27bb 4da68be7 fdbe7e9c 3de67ee1 3313f551 10f2b766",
     "visit": "00928414 30efdc58 f60b52a6 ae5df411 c67e7383 9246fb54 e2938e22 a30ea33d 6696a195 4bc13de2",
     "reading": "c0974bd3 81fe8124 bf4e503d f0c5de4b 4e8eddcf 374d51f2 8e90d2f6 1e70b2ea 02adbfca 6bbaa798 a3133587 1decf9a0 63ccf1e7 7e79552f 00161030 c7d657d3 0c58b8d7 f391ad67 749e3dde",
