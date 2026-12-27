@@ -137,6 +137,52 @@ def test_practice_examples_cannot_share_recordings(tmp_path: Path) -> None:
     assert check(tmp_path) == []
 
 
+FIGURES = [
+    ("0", "нуль"),
+    ("9", "де́в'ять"),
+    ("11", "одина́дцять"),
+    ("21", "два́дцять оди́н"),
+    ("50", "п’ятдеся́т"),
+    ("90", "дев'яно́сто"),
+]
+
+
+@pytest.mark.parametrize(("figure", "word"), FIGURES)
+def test_a_figure_and_the_word_it_is_read_as_are_one_word(tmp_path: Path, figure: str, word: str) -> None:
+    """Defect class: a slip “21” that rightly plays «два́дцять оди́н» stops the lesson."""
+    (tmp_path / "number.mp3").write_bytes(b"number")
+    button = f'<button data-say="/number.mp3">{word}</button>'
+    _page(tmp_path, "lesson", button + _activity(sounds={figure: "/number.mp3"}))
+    assert check(tmp_path) == []
+
+
+WRONG_FIGURES = [
+    ("22", "два́дцять оди́н"),
+    ("31", "два́дцять оди́н"),
+    ("20", "два́дцять оди́н"),
+    ("12", "одина́дцять"),
+    ("19", "де́в'ять"),
+    ("2", "три"),
+    ("100", "два́дцять оди́н"),
+]
+
+
+@pytest.mark.parametrize(("figure", "word"), WRONG_FIGURES)
+def test_a_figure_that_plays_another_number_is_a_fault(tmp_path: Path, figure: str, word: str) -> None:
+    """Defect class: a slip plays the recording of another number, and the figure hides it."""
+    (tmp_path / "number.mp3").write_bytes(b"number")
+    button = f'<button data-say="/number.mp3">{word}</button>'
+    _page(tmp_path, "lesson", button + _activity(sounds={figure: "/number.mp3"}))
+    assert len(check(tmp_path)) == 1
+
+
+def test_two_figures_with_one_recording_are_a_fault(tmp_path: Path) -> None:
+    """Defect class: two slips with different figures play the same recording."""
+    (tmp_path / "number.mp3").write_bytes(b"number")
+    _page(tmp_path, "lesson", _activity(sounds={"11": "/number.mp3", "12": "/number.mp3"}))
+    assert len(check(tmp_path)) == 1
+
+
 def test_highlighting_preserves_the_space_between_words(tmp_path: Path) -> None:
     (tmp_path / "hello.mp3").write_bytes(b"hello")
     button = '<button data-say="/hello.mp3">{}</button>'

@@ -22,6 +22,24 @@ type Bounds = tuple[float | None, float | None]
 type Line = tuple[str, str, str, Bounds]
 WHOLE = (None, None)
 
+_ONES = ("нуль", "один", "два", "три", "чотири", "п ять", "шість", "сім", "вісім", "дев ять")
+_TEENS = (
+    "десять", "одинадцять", "дванадцять", "тринадцять", "чотирнадцять",
+    "п ятнадцять", "шістнадцять", "сімнадцять", "вісімнадцять", "дев ятнадцять",
+)
+_TENS = ("двадцять", "тридцять", "сорок", "п ятдесят", "шістдесят", "сімдесят", "вісімдесят", "дев яносто")
+
+
+def _label(text: str) -> str:
+    """The spoken words without punctuation or apostrophes. A figure up to 99 counts as the words it is read as."""
+    label = re.sub(r"[^\w\u0301]+", " ", unicodedata.normalize("NFC", text).casefold()).strip()
+    if not re.fullmatch(r"[0-9]|[1-9][0-9]", label):
+        return label
+    ten, one = divmod(int(label), 10)
+    if ten < 2:
+        return (_ONES, _TEENS)[ten][one]
+    return f"{_TENS[ten - 2]} {_ONES[one] if one else ''}".strip()
+
 
 def _practice(value: Any, place: str) -> Iterator[Line]:
     if isinstance(value, list):
@@ -128,7 +146,7 @@ def check(dist: Path) -> list[str]:
                 hashes[file] = sha256_file(file)
             if reason := BAD_RECORDING_HASHES.get(hashes[file]):
                 faults.append(f"{page.relative_to(dist)}: replace {path}: {reason}")
-            label = re.sub(r"[^\w\u0301]+", " ", unicodedata.normalize("NFC", text).casefold()).strip()
+            label = _label(text)
             key = (group, hashes[file], bounds)
             previous, address = seen.setdefault(key, (label, path))
             if label in (previous, previous.replace("\u0301", "")):
