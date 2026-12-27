@@ -15,6 +15,7 @@ from scripts.a1_course.text import unit_faults
 COURSE = Path(__file__).resolve().parents[2] / "plans/a1-course"
 ALPHABET = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя"
 WORD = re.compile("[А-Яа-яЄєІіЇїҐґ\u0301’']+")
+HEARD = {"дуже приємно"}  # taught by ear in lesson 1 as a whole phrase; words.tsv has its two words in lessons 5 and 10
 
 
 def tables() -> ModuleType:
@@ -36,10 +37,10 @@ def _same(text: str) -> str:
 def _by_ear(words: list[dict]) -> re.Pattern[str]:
     """What the learner has heard before all its letters are taught. The English column has the forms the lesson uses:
     “to thank; Дякую! = Thank you!”."""
-    heard = {_same(plain(text)) for word in words if word["first_met"] == "ear"
-             for text in (word["word"], word["also"], *WORD.findall(word["english"])) if text}  # fmt: skip
+    heard = HEARD | {_same(plain(text)) for word in words if word["first_met"] == "ear"
+                     for text in (word["word"], word["also"], *WORD.findall(word["english"])) if text}  # fmt: skip
     longest_first = sorted(map(re.escape, heard), key=len, reverse=True)
-    return re.compile(rf"(?<!\w)(?:{'|'.join(longest_first)})(?!\w)" if heard else "(?!)")
+    return re.compile(rf"(?<!\w)(?:{'|'.join(longest_first)})(?!\w)")
 
 
 def course_faults(

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.a1_course import lesson, sound
+from scripts.a1_course import course, lesson, sound
 from scripts.a1_course.page import Page, read_page
 from tests.a1_course.test_check import island
 
@@ -108,6 +108,18 @@ def test_a_table_of_words_is_no_conversation(tmp_path: Path) -> None:
     head = "<tr><th>Who</th><th>Ukrainian</th><th>English</th></tr>"
     body = f"<table>{head}{row('He', 'a', 'він')}{row('She', 'b', 'вона́')}</table><table>{row('One', 'a', 'він', '')}</table>"
     assert gaps(tmp_path, body, a={"voice": "anna"}, b={"voice": "anna"}) == []
+
+
+@pytest.mark.parametrize(
+    ("text", "refused"),
+    [("Ду́же приє́мно!", set()), ("Ду́же!", {"дуже"}), ("Приє́мно!", {"приємно"}), ("Приє́мно ду́же!", {"дуже", "приємно"})],
+)
+def test_the_greeting_of_lesson_1_may_come_back_only_as_a_whole(tmp_path: Path, text: str, refused: set[str]) -> None:
+    """Defect class: a phrase heard in lesson 1 is refused in lesson 3, or its words pass before their letters are taught."""
+    tables = course.tables()
+    page = built(tmp_path, f"<p>{text}</p>", 3)
+    found = course.course_faults(page, tables.table("lessons.tsv")[2], tables.table("words.tsv"), tables.LETTERS)
+    assert {fault.reason.split("”")[0][1:] for fault in found if "letters not taught yet" in fault.reason} == refused
 
 
 def test_only_the_four_google_voices_of_the_course_speak(tmp_path: Path) -> None:
