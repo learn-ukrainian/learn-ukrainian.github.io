@@ -173,6 +173,16 @@
   /* ---------- Parts ---------- */
   section { scroll-margin-top: 1.5rem; }
   section + section { margin-top: 5.5rem; }
+  /* Skip offscreen layout while the lesson HTML arrives. Resolve all section
+     heights when the trail initializes, before learners can navigate between
+     exercises. Fragment links need their final positions from the outset. */
+  @media screen {
+    .trail:not([data-ready]) + article:not(:has(:target)) > section {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 100vh;
+      overflow-clip-margin: 3rem;
+    }
+  }
   .part { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
   .part::after { content: ''; flex: 1; height: 1px; background: var(--tp-rule); }
   .stamp {
@@ -324,7 +334,7 @@
   .exercise [class*='quizQuestion'] { margin: 0; padding: 0 0 1.5rem; }
   .exercise [class*='quizQuestion']:last-child { padding-bottom: 0; }
   .exercise [class*='questionImage'], .exercise [data-activity='quiz-options'] img { border: 1px solid var(--tp-stamp-ink); border-radius: 6px; }
-  .exercise [class*='questionImage'] { width: 100%; }
+  .exercise [class*='questionImage'] { width: 100%; height: auto; }
   .exercise [data-activity='quiz-options'] img { width: 100%; max-width: none; height: auto; }
   .exercise button { border-radius: 8px; }
   .exercise button[data-say] { border-radius: 999px; }
