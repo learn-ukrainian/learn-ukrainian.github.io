@@ -366,6 +366,7 @@ export const lesson: Lesson = {
         { table: [['**фо́то**', 'photo']] },
         { p: 'The farewell before bed is {goodnight}, “Good night!”' },
         { heading: 'For reading' },
+        { table: [['**алфа́віт**', 'alphabet']] },
         { list: cards('gudzyk', 'abetka', 'dzhem'), columns: 2 },
         { heading: 'Words you’ve met before' },
         { list: cards('khto', 'tse', 'zhinka', 'cholovik', 'yizha', 'litera', 'zvuk', 'dva', 'dvi', 'povtoryty', 'please', 'thanks', 'warm', 'ty'), columns: 2 },

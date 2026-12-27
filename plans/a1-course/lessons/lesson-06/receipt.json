@@ -96,7 +96,7 @@
   "phrases": [],
   "right": []
  },
- "sound_recorded_at": "2026-12-27T21:59:29+00:00",
+ "sound_recorded_at": "2026-12-27T22:19:41+00:00",
  "links": {
   "https://ai.google.dev/gemini-api/docs/speech-generation": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D0%9A%D0%B8%D1%97%D0%B2.wav": { "status": 200 },
@@ -133,5 +133,5 @@
   "https://www.youtube.com/watch?v=haHRsFFZRQI": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Ф in Ukrainian" }
  },
  "in_print": { "Це лі́тера?": "The old computer voice was retired. Andrii’s take is due on 28 December.", "Ні, це алфа́віт.": "The old computer voice was retired. Mariia’s take is due on 28 December.", "Це фо́то.": "The two-turn recording used Andrii’s voice for both speakers. Mariia’s separate take is pending.", "Ти ще тут?": "The whole call stays in print until both voices have complete takes.", "Так. Добра́ніч!": "The available takes did not pass the stress check. A new take is due on 28 December." },
- "sound_check_run": { "run_id": "fe29d1f74f5a4b2d99c4165514138063", "runner": "lead2-ed06", "host": "main-server", "recorded_at": "2026-12-27T21:59:29+00:00", "sound_sha256": "sha256-b64:9Rjq6BkpngMxs5CnQPuy5IrZKLzI5Wo37p5kriW9hJc", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
+ "sound_check_run": { "run_id": "1114d0234f154c90ba494828768155a3", "runner": "lead2-fin06", "host": "main-server", "recorded_at": "2026-12-27T22:19:41+00:00", "sound_sha256": "sha256-b64:9Rjq6BkpngMxs5CnQPuy5IrZKLzI5Wo37p5kriW9hJc", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
