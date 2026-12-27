@@ -22,7 +22,18 @@ FEEDBACK = {"optionWhy", "why", "explanation"}
 IN_ENGLISH = {
     **dict.fromkeys(("Quiz", "FillIn", "GroupSort"), ("englishOnly", True)),
     **dict.fromkeys(
-        ("ImageToLetter", "WatchAndRepeat", "CountSyllables", "Anagram", "Order", "DialogueBox"), ("isUkrainian", False)
+        (
+            "ImageToLetter",
+            "WatchAndRepeat",
+            "CountSyllables",
+            "DivideWords",
+            "Anagram",
+            "Order",
+            "DialogueBox",
+            "TrueFalseQuestion",
+            "UnjumbleQuestion",
+        ),
+        ("isUkrainian", False),
     ),
 }
 GUIDE = "HandwritingGuide"  # teaches how the letters of a handwriting practice are written
@@ -183,6 +194,20 @@ def _syllables(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
             yield f"“{item['word']}”: the recording says “{_heard(item)}”"
 
 
+def _divide(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
+    for item in props["items"]:
+        name, parts = f"“{item['word']}”", re.split(r"[-\s·]", item["answer"])  # the marks that DivideWords.tsx reads
+        if "".join(parts) != item["word"]:
+            yield f"{name}: the parts {' '.join(parts)} do not make the word"
+        if wrong := [part for part in parts if len(VOWEL.findall(part)) != 1]:
+            yield f"{name}: “{wrong[0]}” is not a syllable, because it does not have exactly one vowel"
+        if not str(item.get("explanation") or "").strip():
+            yield f"{name}: no feedback"
+        yield from _silent(name, item.get("sound"), item["word"], quiet)
+        if _heard(item) != _bare(item["word"]) and not (_mute(item) and quiet(item["word"])):
+            yield f"{name}: the recording says “{_heard(item)}”"
+
+
 def _stress(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
     for sound in props["sounds"]:
         text, stressed = sound["text"], re.findall(f"(.){ACUTE}", sound["text"])
@@ -261,6 +286,39 @@ def _watch(props: Props, _: dict[str, str], __: Quiet) -> Iterator[str]:
             yield f"“{item.get('letter')}”: no video"
 
 
+def _true_false(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
+    """“Це (не) …” beside a picture. The recording names what the picture shows."""
+    name, picture = f"“{props['statement']}”", props.get("image") or {}
+    if not (picture.get("src") and picture.get("alt")):
+        yield f"{name}: no picture, or no words for a learner who does not see it"
+    if not str(props.get("explanation") or "").strip():
+        yield f"{name}: no feedback"
+    yield from _silent(name, props.get("sound"), "", quiet)  # the recording says what the picture shows, so it is a must
+    says = _bare(props["statement"]).split()
+    true = (_heard(props) in says) != ("не" in says)
+    if true != props["isTrue"]:
+        yield f"{name}: the picture shows “{_heard(props)}”, so the key must be {true}"
+
+
+def _unjumble(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
+    name, answer = f"“{props['answer']}”", _bare(props["answer"]).split()
+    marks = " / " if props.get("wordsAreJumbled") else r"[/|,]\s*"  # the marks that Unjumble.tsx reads
+    tiles = [_bare(tile) for tile in re.split(marks, props["words"])]
+    if props.get("wordsAreJumbled") and sorted(props["words"].split(marks)) != sorted(props["answer"].split()):
+        yield f"{name}: a tile has other punctuation than the sentence"
+    if sorted(tiles) != sorted(answer):
+        yield f"{name}: the tiles {' / '.join(tiles)} do not make the sentence"
+    if tiles == answer:
+        yield f"{name}: the tiles already stand in the right order"
+    if not str(props.get("hint") or "").strip():
+        yield f"{name}: the learner does not see the English"
+    if not str(props.get("explanation") or "").strip():
+        yield f"{name}: no feedback"
+    yield from _silent(name, props.get("sound"), "", quiet)  # the learner checks the order by ear, so it is a must
+    if _heard(props) != " ".join(answer):
+        yield f"{name}: the recording says “{_heard(props)}”"
+
+
 def _handwriting(props: Props, _: dict[str, str], __: Quiet) -> Iterator[str]:
     if props.get("copy") and props["copy"] not in props["lines"]:
         yield f"“{props['copy']}” is to be copied without help, but it was not traced before"
@@ -272,6 +330,7 @@ RULES: dict[str, Callable[[Props, dict[str, str], Quiet], Iterator[str]]] = {
     "MarkTheWordsActivity": _mark,
     "ImageToLetter": _image_to_letter,
     "CountSyllables": _syllables,
+    "DivideWords": _divide,
     "StressWords": _stress,
     "Anagram": _anagram,
     "Order": _order,
@@ -281,6 +340,8 @@ RULES: dict[str, Callable[[Props, dict[str, str], Quiet], Iterator[str]]] = {
     "DialogueBox": _dialogue,
     "WatchAndRepeat": _watch,
     "Handwriting": _handwriting,
+    "TrueFalseQuestion": _true_false,
+    "UnjumbleQuestion": _unjumble,
 }
 
 

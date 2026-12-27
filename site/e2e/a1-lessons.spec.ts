@@ -65,8 +65,10 @@ if (existsSync('dist/a1/index.html') && existsSync('dist/a1/lesson-01/index.html
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('[data-for="new"] a.start')).toHaveAttribute('href', '/a1/lesson-01/');
     await expect(page.locator('main a[href="/a1-v1/"]')).toHaveCount(1);
-    await page.click('#unit-2 summary');
-    await expect(page.locator('#unit-2')).toHaveAttribute('open', '');
+    // The first unit without a public lesson: which one that is changes with every new lesson.
+    const closed = page.locator('details.coming').first();
+    await closed.locator('summary').click();
+    await expect(closed).toHaveAttribute('open', '');
   });
 }
 

@@ -65,7 +65,6 @@ schema_version: "1.0"
 generator_version: "1.0.0"      # bumped when generator output changes shape
 generated_from:                 # deterministic provenance — content hashes, not timestamps
   components_dir: starlight/src/components/{*.tsx, *.astro}
-  components_sha256: <hex>      # hash of every input .tsx/.astro file's content concatenated by sorted path
   config_tables_sha256: <hex>   # hash of scripts/pipeline/config_tables.py at generation time
   lesson_contract_sha256: <hex> # hash of docs/lesson-contract.md at generation time
 
@@ -394,7 +393,10 @@ sources, not hand-maintained. The pipeline:
    only (the policy authority for which tab each component lives in).
 5. **Emit `docs/lesson-schema.yaml`** with deterministic provenance:
    `generator_version` (semver bumped when generator output changes
-   shape), plus `*_sha256` content hashes of every input source. NO
+   shape), plus `*_sha256` content hashes of the config tables and the
+   lesson contract. NO hash of the components: every component change
+   would rewrite that one line and all open pull requests would conflict
+   on it; the drift gate generates the whole file again instead. NO
    wall-clock `generated_at` — that would make the file change every
    regeneration even when no input did, breaking the drift gate.
 
