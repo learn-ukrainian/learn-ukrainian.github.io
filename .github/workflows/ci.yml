@@ -852,6 +852,13 @@ jobs:
           mkdir -p dist/atlas
           cp -a "$ATLAS_RUNTIME/atlas/." dist/atlas/
 
+      - if: steps.scope.outputs.run == 'true'
+        name: Phone performance on the built site
+        working-directory: site
+        run: |
+          node --test tests/performance/budget.test.mjs
+          node tests/performance/phone.mjs
+
       # Only main writes entries shared across refs: the nightly run.
       - if: github.ref == 'refs/heads/main' && steps.scope.outputs.run == 'true' && steps.mdx-cache.outputs.cache-hit != 'true'
         name: Save the compiled lessons
