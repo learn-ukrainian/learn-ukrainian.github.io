@@ -644,7 +644,8 @@ def test_site_test_parts_cover_the_whole_browser_suite() -> None:
     # They read origin/main, which only a full-history checkout has.
     checkout = job["steps"][0]["with"]
     assert _interpolate(checkout["fetch-depth"], {"matrix": {"part": "1/4"}}) == "0"
-    assert not job.get("continue-on-error") and not any(step.get("continue-on-error") for step in job["steps"])
+    # Only the first try at the checkout may fail (tests/test_ci_checkout_retry.py).
+    assert not job.get("continue-on-error") and not any(step.get("continue-on-error") for step in job["steps"][1:])
 
 
 def test_gate_requires_real_event_and_candidate_identity() -> None:
@@ -709,8 +710,9 @@ def test_ci_gate_guard_step_order_and_event_conditions() -> None:
     assert guard_idx < aggregation_idx
 
     # Record tested commit runs first on pull_request before checkout/guard; checkout, setup and release install run for every event.
+    # Step 2 is the second try at the checkout.
     guard_steps = steps[:aggregation_idx]
-    assert len(guard_steps) == 6
+    assert len(guard_steps) == 7
     record_step = guard_steps[0]
     assert record_step.get("name") == "Record tested commit"
     record_cond = record_step.get("if")
@@ -722,7 +724,7 @@ def test_ci_gate_guard_step_order_and_event_conditions() -> None:
     assert _condition(record_cond, {"github": _EVENTS["schedule"]}) is False
     assert _condition(record_cond, {"github": _EVENTS["workflow_dispatch"]}) is False
 
-    for step in guard_steps[5:]:
+    for step in guard_steps[6:]:
         cond = step.get("if")
         assert cond is not None, f"Step {step.get('name')} missing condition"
         # Test against all defined events
@@ -734,7 +736,7 @@ def test_ci_gate_guard_step_order_and_event_conditions() -> None:
         assert _condition(cond, {"github": _EVENTS["workflow_dispatch"]}) is False
 
     # Check checkout step configuration and expression bindings
-    assert all("if" not in step for step in guard_steps[1:5])
+    assert all("if" not in step for step in (guard_steps[1], *guard_steps[3:6]))
     checkout_step = steps[1]
     assert checkout_step.get("uses", "").startswith("actions/checkout@")
     assert checkout_step["with"]["fetch-depth"] == 0
@@ -759,7 +761,7 @@ def test_ci_gate_guard_step_order_and_event_conditions() -> None:
     assert _interpolate(ref_template, mg_ctx) == "mg_head_sha_def"
 
     # Evaluate guard base SHA binding
-    guard_step = steps[5]
+    guard_step = steps[guard_idx]
     base_template = guard_step["env"]["BASE_SHA"]
     assert _interpolate(base_template, pr_ctx) == "pr_base_sha_abc"
     assert _interpolate(base_template, mg_ctx) == "mg_base_sha_123"
@@ -805,11 +807,40 @@ def test_ci_gate_guard_steps_lack_continue_on_error() -> None:
     step_names = [step.get("name") for step in steps]
     aggregation_idx = step_names.index("Require every job")
     guard_steps = steps[:aggregation_idx]
-    assert len(guard_steps) == 6
-    for step in guard_steps:
+    assert len(guard_steps) == 7
+    # Only the first try at the checkout may fail (tests/test_ci_checkout_retry.py).
+    for step in (guard_steps[0], *guard_steps[2:]):
         assert "continue-on-error" not in step or not step["continue-on-error"], (
             f"Step {step.get('name')!r} must not have continue-on-error"
         )
+
+@pytest.mark.parametrize("mypy,boundary", [(0, 0), (1, 0), (0, 1), (2, 3)])
+def test_a_red_ratchet_beside_the_other_checks_fails_the_job(tmp_path: Path, mypy: int, boundary: int) -> None:
+    """Defect class: a check started in the background fails and nobody reads its result."""
+    steps = {step.get("name"): step for step in _load("ci.yml")["jobs"]["checks"]["steps"]}
+    start = steps["Start the mypy and package boundary ratchets"]
+    finish = steps["Mypy and package boundary ratchets"]
+    python = tmp_path / ".venv" / "bin" / "python"
+    python.parent.mkdir(parents=True)
+    python.write_text(
+        "#!/usr/bin/env bash\necho \"ran $2\"\n"
+        f"case $2 in lu_machinery.lint.mypy_ratchet) sleep 1; exit {mypy};; "
+        f"lu_machinery.lint.boundary_ratchet) exit {boundary};; esac\nexit 9\n"
+    )
+    python.chmod(0o755)
+    env = {**os.environ, "RUNNER_TEMP": str(tmp_path)}
+    for step in (start, finish):
+        assert "if" not in step and not step.get("continue-on-error")
+        result = subprocess.run(["bash", "-e", "-c", step["run"]], cwd=tmp_path, env=env, check=False,
+                                capture_output=True, text=True, timeout=30)
+        if step is start:
+            assert result.returncode == 0, result.stderr
+    assert result.returncode == (1 if mypy or boundary else 0), result.stdout
+    assert "ran lu_machinery.lint.mypy_ratchet" in result.stdout
+    assert "ran lu_machinery.lint.boundary_ratchet" in result.stdout
+    assert ("The mypy ratchet failed" in result.stdout) == bool(mypy)
+    assert ("The boundary ratchet failed" in result.stdout) == bool(boundary)
+
 
 def test_pr_affected_checks_are_required_and_defer_truthfully() -> None:
     """Missing or non-success changed-test proof must never admit a PR."""

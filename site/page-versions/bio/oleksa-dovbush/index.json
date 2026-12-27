@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/oleksa-dovbush",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "fb9916385d3ae47f96df62518d54173a1aef72bb2c7849d74608a41c2d36139b"
+  },
+  "kept": []
+}

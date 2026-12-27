@@ -10312,12 +10312,7 @@ _COMPONENT_TO_AUTHORING_RENAMES: dict[str, dict[str, str]] = {
 # any authoring YAML top-level field. `_component_prop_gate` skips
 # these when checking required props.
 #
-# Example: `mark-the-words` declares `children` as required because
-# the React component receives nested JSX. Authoring YAML has
-# `text:` and `answers:` instead — those are not required by the
-# schema (the gate validates the inner structure separately via
-# strict-JSON parser), so missing `children` in the authoring
-# artifact is correct, not a violation.
+# For example, highlight-morphemes receives its JSX children from the renderer.
 _COMPONENT_PROP_GATE_JSX_ONLY_PROPS: frozenset[str] = frozenset(
     {
         "children",
@@ -16379,7 +16374,7 @@ def _component_prop_gate(activities: list[dict[str, Any]]) -> dict[str, Any]:
     keeps it unchanged if no rename exists), then checks the authoring
     activity dict for that field. JSX-only props in
     `_COMPONENT_PROP_GATE_JSX_ONLY_PROPS` (e.g. `children` for
-    `mark-the-words`) are skipped — they're rendered from non-top-level
+    `highlight-morphemes`) are skipped — they're rendered from non-top-level
     activity content.
     """
     schema = load_yaml(PROJECT_ROOT / "docs" / "lesson-schema.yaml")
@@ -16412,7 +16407,13 @@ def _component_prop_gate(activities: list[dict[str, Any]]) -> dict[str, Any]:
             for comp_prop in required_component_props
             if isinstance(comp_prop, str) and comp_prop not in _COMPONENT_PROP_GATE_JSX_ONLY_PROPS
         ]
-        missing = [field for field in required_authoring_fields if field not in activity]
+        present = set(activity)
+        if activity_type == "mark-the-words":
+            from scripts.yaml_activities import MARK_THE_WORDS_ANSWER_FIELDS
+
+            if present.intersection(MARK_THE_WORDS_ANSWER_FIELDS):
+                present.add("answers")
+        missing = [field for field in required_authoring_fields if field not in present]
         if missing:
             errors.append(f"{activity.get('id', '<missing-id>')}: missing required props " + ", ".join(missing))
     return {"passed": not errors, "errors": errors}

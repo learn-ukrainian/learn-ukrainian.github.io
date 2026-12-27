@@ -17,6 +17,7 @@ if __package__ in (None, ""):  # run as a file: put the repository root on sys.p
 
 from lu_machinery.lib.readonly_sqlite import SQLiteConnection
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
+from lu_machinery.storage.topology import StoreId, StoreRefusal, resolve_store
 
 from scripts.lexicon.enrich_manifest import _antonyms_ulif, _section_item_key, _synonyms_ulif
 from scripts.verification import vesum
@@ -174,17 +175,29 @@ def audit(atlas_db: Path, sources_db: Path, vesum_db: Path, out_dir: Path, audit
     return {name: dict(totals[name]) for name in ("synonyms", "antonyms", "homonyms", "top-level sources")}
 
 
+def _resolve_store_path(store: StoreId, explicit: Path | None, parser: argparse.ArgumentParser) -> Path:
+    if explicit is not None:
+        return explicit
+    resolved = resolve_store(store, ROOT)
+    if isinstance(resolved, StoreRefusal):
+        parser.error(f"{store} database unavailable ({resolved.reason})")
+    return resolved.path
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--atlas-db", type=Path, default=PRIMARY_DATA / "atlas.db")
-    parser.add_argument("--sources-db", type=Path, default=PRIMARY_DATA / "sources.db")
-    parser.add_argument("--vesum-db", type=Path, default=PRIMARY_DATA / "vesum.db")
+    parser.add_argument("--sources-db", type=Path, default=None)
+    parser.add_argument("--vesum-db", type=Path, default=None)
     parser.add_argument("--out-dir", type=Path, default=ROOT / "docs" / "lexicon")
     parser.add_argument("--audit-doc", type=Path, default=ROOT / "docs" / "lexicon" / "sum11-reference-audit.md")
     args = parser.parse_args()
-    print(
-        json.dumps(audit(args.atlas_db, args.sources_db, args.vesum_db, args.out_dir, args.audit_doc), sort_keys=True)
-    )
+    sources_db = _resolve_store_path("sources", args.sources_db, parser)
+    vesum_db = _resolve_store_path("vesum", args.vesum_db, parser)
+    for label, path in (("atlas", args.atlas_db), ("sources", sources_db), ("vesum", vesum_db)):
+        if not path.is_file():
+            parser.error(f"{label} database not found: {path}")
+    print(json.dumps(audit(args.atlas_db, sources_db, vesum_db, args.out_dir, args.audit_doc), sort_keys=True))
 
 
 if __name__ == "__main__":

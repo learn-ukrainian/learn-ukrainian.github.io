@@ -17,17 +17,28 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import time
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+
+try:
+    import scripts  # binds the product roots for the installed release
+except ModuleNotFoundError:  # run by path: put the repository root on sys.path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    import scripts  # noqa: F401  (binds the product roots for the installed release)
+
+from scripts.lib.request_identity import ACCESS_REFUSED_STATUS_CODES, AccessRefusedError, build_user_agent
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_DIR = PROJECT_ROOT / "data" / "puls"
 OUTPUT_FILE = OUTPUT_DIR / "entries.jsonl"
 
 BASE_URL = "https://puls.peremova.org/entries"
+USER_AGENT = build_user_agent("LearnUkrainian", "1.0", "curriculum project")
 HEADERS = {
-    "User-Agent": "LearnUkrainian/1.0 (curriculum project; contact: github.com/learn-ukrainian)",
+    "User-Agent": USER_AGENT,
 }
 DELAY = 1.0  # Be respectful — 1 second between requests
 
@@ -35,8 +46,13 @@ DELAY = 1.0  # Be respectful — 1 second between requests
 def fetch_page(url: str) -> str:
     """Fetch a page with proper headers and delay."""
     req = Request(url, headers=HEADERS)
-    with urlopen(req, timeout=30) as resp:
-        return resp.read().decode("utf-8")
+    try:
+        with urlopen(req, timeout=30) as resp:
+            return resp.read().decode("utf-8")
+    except HTTPError as exc:
+        if exc.code in ACCESS_REFUSED_STATUS_CODES:
+            raise AccessRefusedError(url, exc.code) from exc
+        raise
 
 
 def parse_entries_page(html: str) -> list[dict]:
@@ -104,6 +120,9 @@ def scrape_all():
 
         try:
             html = fetch_page(url)
+        except AccessRefusedError as e:
+            print(f" REFUSED: {e}")
+            raise SystemExit(1) from e
         except Exception as e:
             print(f" ERROR: {e}")
             break

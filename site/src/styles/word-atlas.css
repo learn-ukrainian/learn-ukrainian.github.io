@@ -1325,7 +1325,8 @@ html[data-theme='dark'] .lu-content .word-atlas .word-hero .practice-cta-hero {
   color: var(--lu-text, #1e293b);
   font-size: 14px;
   cursor: pointer;
-  transition: all 0.15s ease-in-out;
+  /* Switch the background with the hint colour so contrast holds on pointer exit. */
+  transition: border-color 0.15s ease-in-out;
   text-decoration: none;
 }
 

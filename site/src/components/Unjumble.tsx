@@ -4,7 +4,6 @@ import ActivityHelp from './ActivityHelp';
 import { pickChipColor } from './chipColors';
 import {
   chromeFacingBilingual,
-  useActivityIsUkrainian,
   useChromeLocale,
 } from '../lib/i18n/useChromeLocale';
 import { shuffleNotCorrect } from './utils';
@@ -78,7 +77,7 @@ export function UnjumbleQuestion({
   // retaining the legacy separators used by lesson MDX inputs.
   const wordList = useMemo(() => {
     const rawWords = (
-      wordsAreJumbled ? words.split(' / ') : words.split(/[\/|,]\s*/)
+      wordsAreJumbled ? words.split(' / ') : words.split(/[/|,]\s*/)
     ).map(w => w.trim());
     const correctOrder = answer.split(/\s+/);
 
@@ -349,8 +348,8 @@ interface UnjumbleProps {
 }
 
 export default function Unjumble({ items, instruction, children, isUkrainian: bakedIsUkrainian }: UnjumbleProps) {
-  const isUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
   const locale = useChromeLocale();
+  const isUkrainian = bakedIsUkrainian || locale === 'uk';
   const wordMode = Boolean(items?.length) && items!.every((item) => isWordUnjumbleAnswer(item.answer));
   const headerLabel = wordMode
     ? (isUkrainian ? 'Складіть слово' : 'Build the Word')

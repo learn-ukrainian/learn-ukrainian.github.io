@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/pereiaslav-1654",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "130dc21197d5870edb4a684d80ed45e3a81e0d1410062bf13dffbf5b00e2d0be"
+  },
+  "kept": []
+}

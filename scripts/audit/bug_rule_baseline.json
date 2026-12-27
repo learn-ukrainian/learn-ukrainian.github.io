@@ -5455,20 +5455,6 @@
     },
     {
       "code": "BLE001",
-      "line_fingerprint": "2dc4ea7abb3d4f70630c42ee24d731ed2917f96feeb3d9e1a251a0b9e5b7a249",
-      "occurrence": 0,
-      "path": "scripts/projects/open_model_data/pilot_canary_gemma3_4b_colab.ipynb",
-      "scope": "<module>"
-    },
-    {
-      "code": "BLE001",
-      "line_fingerprint": "1ff559878edf3a60594fa3e905621cf40d4aa59242ebeedbc270be74c895cb40",
-      "occurrence": 0,
-      "path": "scripts/projects/open_model_data/production_train_gemma3_4b_colab.ipynb",
-      "scope": "<module>"
-    },
-    {
-      "code": "BLE001",
       "line_fingerprint": "762a0332b304f1ddf9510a2119e517540c1766f56a63c16a2f1df3615b5bf5a4",
       "occurrence": 0,
       "path": "scripts/projects/open_model_data/review_build/__main__.py",

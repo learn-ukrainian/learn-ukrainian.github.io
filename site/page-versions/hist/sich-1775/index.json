@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/sich-1775",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "d2cbd900bcb20f22bdbc032f67b738c097b619bde6e3e6abf3ac064f7d18f049"
+  },
+  "kept": []
+}

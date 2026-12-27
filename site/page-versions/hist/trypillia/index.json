@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/trypillia",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "bf6ff915a1a9c7738d798db9f11e701758122b29152839f3a099780b730ce4ee"
+  },
+  "kept": []
+}

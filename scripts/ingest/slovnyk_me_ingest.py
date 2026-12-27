@@ -29,6 +29,7 @@ if __package__ in {None, ""}:
 from lu_machinery.lib.readonly_sqlite import SQLiteConnection, open_readonly, refuse_writable_corpus_database
 from lu_machinery.storage.topology import is_network_filesystem_path, store_data_dir
 
+from scripts.lib.request_identity import AccessRefusedError
 from scripts.wiki.slovnyk_me import (
     DEFAULT_SLOVNYK_ME_DICTS,
     DEFAULT_USER_AGENT,
@@ -184,6 +185,22 @@ def ingest_words(
         rows.extend(fetched)
         note = ""
         if outages:
+            for outage in outages:
+                err_text = str(outage.get("error") or "")
+                err_low = err_text.lower()
+                if (
+                    err_text in {"HTTP 200", "HTTP 401", "HTTP 403", "HTTP 429"}
+                    or "cloudflare" in err_low
+                    or "challenge" in err_low
+                ):
+                    code = 403
+                    for candidate in (200, 401, 403, 429):
+                        if str(candidate) in err_text:
+                            code = candidate
+                            break
+                    slug = str(outage.get("dictionary_slug") or "")
+                    detail = "Cloudflare challenge" if code == 200 else err_text
+                    raise AccessRefusedError(f"{SLOVNYK_ME_BASE}/dict/{slug}", code, detail)
             # #9005: a failed fetch is not "no entry"; say so rather than print a bare count.
             failed = sorted({f"{o['dictionary_slug']} ({o['error']})" for o in outages})
             note = f" — UNAVAILABLE: {', '.join(failed)}"
@@ -943,17 +960,21 @@ def main(argv: list[str] | None = None) -> int:
                 f"`{OVERLAP_BLOCKED_DICTS[canonical]}` instead.",
                 file=sys.stderr,
             )
-    written, skipped = ingest_words(
-        args.db,
-        words,
-        dictionaries=dicts,
-        dry_run=args.dry_run,
-        sleep_s=max(0.0, args.sleep),
-        user_agent=args.user_agent,
-        max_text_chars=LIVE_TEXT_CHARS if args.max_text_chars is None else max(1, args.max_text_chars),
-        db_role=getattr(args, "db_role", "active"),
-        create=getattr(args, "create_db", False),
-    )
+    try:
+        written, skipped = ingest_words(
+            args.db,
+            words,
+            dictionaries=dicts,
+            dry_run=args.dry_run,
+            sleep_s=max(0.0, args.sleep),
+            user_agent=args.user_agent,
+            max_text_chars=LIVE_TEXT_CHARS if args.max_text_chars is None else max(1, args.max_text_chars),
+            db_role=getattr(args, "db_role", "active"),
+            create=getattr(args, "create_db", False),
+        )
+    except AccessRefusedError as error:
+        print(str(error), file=sys.stderr)
+        return 1
     if args.dry_run:
         return 0
     loaded = f"Loaded {written} slovnyk.me row(s)."
@@ -966,6 +987,6 @@ def main(argv: list[str] | None = None) -> int:
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except (GenerationError, ValueError) as error:
+    except (AccessRefusedError, GenerationError, ValueError) as error:
         print(getattr(error, "reason", str(error)), file=sys.stderr)
         raise SystemExit(1) from None

@@ -2,15 +2,12 @@
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
-import { unified } from '@astrojs/markdown-remark';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import { retired as retiredBiographies } from './src/data/bio/retired.mjs';
 import { retired as retiredHistory } from './src/data/history/retired.mjs';
-import remarkDirective from 'remark-directive';
-import remarkGfm from 'remark-gfm';
 import {
   atlasArtifactSelectionPlugin,
   installSelectedBrowseShards,
@@ -23,12 +20,9 @@ import {
   getTrailPostPreviewPaths,
   resolveTrailPostMode,
 } from './src/lib/trail-post-mode.mjs';
-import remarkAdmonitions from './plugins/remark-admonitions.mjs';
+import { siteMarkdown } from './plugins/mdx-compile-cache.mjs';
 import { rawAtlasShardTransport } from './plugins/raw-atlas-shard-transport.mjs';
-import vocabEtymologyLinker from './plugins/vocab-etymology-link.mjs';
 
-const remarkPlugins = [remarkDirective, remarkAdmonitions, remarkGfm, vocabEtymologyLinker];
-const markdownProcessor = unified({ remarkPlugins });
 const starlightRoot = fileURLToPath(new URL('.', import.meta.url));
 const starlightNodeModules = realpathSync(fileURLToPath(new URL('./node_modules', import.meta.url)));
 
@@ -175,7 +169,7 @@ export default defineConfig({
   compressHTML: true,
 
   markdown: {
-    processor: markdownProcessor,
+    processor: siteMarkdown(),
   },
 
   // Prevent duplicate React instances (SSR + client hydration)
