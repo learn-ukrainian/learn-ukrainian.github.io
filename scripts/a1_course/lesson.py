@@ -72,7 +72,7 @@ def _long(text: str) -> bool:
 
 def _whole(run: str) -> bool:
     """Whether Ukrainian words may be a sentence: they begin with a capital letter and are no name. “НЕ КУРИТИ!” is one,
-    “Ні́на Ковале́нко” is none, “Це Іва́н” is one."""
+    “Ні́на Ковале́нко” is none, “Це Іва́н” is one. A quoted part of a sentence, as “в Ки́єві”, is outside this rule."""
     words = re.findall(r"[\w'’ʼ\u0301-]+", run)
     name = all(word[0].isupper() and word[1:].islower() for word in words) and words[0] not in OPENERS
     return run[0].isupper() and _long(run) and not name
