@@ -1556,6 +1556,20 @@
           "settled": "corrected"
         }
       ]
+    },
+    {
+      "page": "bio/nataliya-kobrynska",
+      "date": "2026-12-27",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "gemini-4-neon"
+      ],
+      "read": 5,
+      "of": 770,
+      "text": "4e4e5ff1",
+      "ids": "b8238917 a0f88b13 642e6654 0d0c76f9 22a6e4c1",
+      "faults": []
     }
   ],
   "sentences": {
@@ -1580,9 +1594,9 @@
     "maps": "9aaf09a8 f7e48ffd",
     "stops": "f47f4f30 d3a0a2bb f9670d12 a4db3bc1 f35a2caf 8c460914 1143a166 833843ff e66fecd9 8e84a227 3aedd58c fa8517db 16262cf1 fe67e158",
     "glossary": "f466b19a 4464757e ea8d863a 95794e8e c9442280 d0f0bd17 153dcb1b aecfebb9 6d049f5c 9f23ba3e f469d75e 047666d7 5e355227 632abc89 e692b7bc ca7fb7ea 1da7ca5c 1ebc8d1b 41954908 38e7e89b bb5994e9 66121387 958d6315 349c5529 a9ff76c2 8d56e2bc 5bafc47f 1773d371 f8150cf9 ac286a07 0f84f2a8 4e790b4d 3962ba59 32b9a7e1 b8041d51 c55af123 51566823 70ed92de ccdcfc34 5fc4a00f b429faa4 cb2b7e92 31865372 9bfe1741 9d233a8b a1042303 95c628a2 db1205b0 8fc2e038 55d541a8 d05e5ddc 9d7188a6 bf4bcae0 c4721dd7 f713847d 7526295c 31d43b31 93925d56 d4b197ca 0486d772 448b680d 13d31a73",
-    "years": "d369672c ed8d5c6a 3b7a4fc1 f26a1418 a5992bb0 236405b9 4a919068 2511340a b727bb15 902b0bbc 1e6c160d baf9c009 3efdc5c7 f07fa20c 5a6d0f3a 7314dd8d 44fd50d9 3e5eb70b 52b0ad3d 5a725eb6 ed0d9df8 000b7fee 63a8552c 55d16e48 c9154368 647d1d7f 0686a9f1 6d2ab151 0861abd8 3d80b737 a8d71c41 e0e2b879 d30baeb5 5c49d5c2 57d9a7d5 48d18fa2 022a21cb",
+    "years": "d369672c ed8d5c6a 3b7a4fc1 f26a1418 a5992bb0 236405b9 4a919068 2511340a b727bb15 902b0bbc 1e6c160d baf9c009 3efdc5c7 f07fa20c 5a6d0f3a b8238917 a0f88b13 7314dd8d 44fd50d9 3e5eb70b 52b0ad3d 5a725eb6 ed0d9df8 000b7fee 63a8552c 55d16e48 c9154368 647d1d7f 0686a9f1 6d2ab151 0861abd8 3d80b737 a8d71c41 e0e2b879 d30baeb5 5c49d5c2 57d9a7d5 48d18fa2 022a21cb",
     "family": "c420753b 729010ac 76491bc8 fa48aa8d ef23408f c0cfe612 701d9acc 7009576b b1abbc3e 1920f2f0 860b99e9 911a2755 69d8fca5",
-    "afterword": "d1863d7e f0899f6e 6408948b 975c699d b2d1d0ad e6c59aba 9c6c23e2 fd3664e6 dc2ef0cf 908320e2 3c72c9b8 16d052e3 e8761591 7981926e 26833485 8cfdc474 1dc791f6",
+    "afterword": "642e6654 d1863d7e f0899f6e 6408948b 975c699d b2d1d0ad e6c59aba 9c6c23e2 fd3664e6 dc2ef0cf 0d0c76f9 22a6e4c1 908320e2 3c72c9b8 16d052e3 e8761591 7981926e 26833485 8cfdc474 1dc791f6",
     "world": "b4dc2c0f c4401361 cc2e7dc9 21a79225 a972ee48 ee9f3061 2e37878c c693f86d 9161cfcd",
     "witness": "39102928 7db1af30 14e9d417 bd05eb91 b2706aa5 a815323e",
     "unknown": "d19f432f 912e51bf f2de1b1b e0c7b8e9 6318de75 fa6ba1f7 4bbbdc60 f7dd3473 203421d7 922ecf30",
