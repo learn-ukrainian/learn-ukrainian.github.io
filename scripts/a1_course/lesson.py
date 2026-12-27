@@ -12,7 +12,9 @@ from itertools import combinations
 from pathlib import Path
 from typing import Any
 
-from scripts.a1_course.page import ACUTE, CYRILLIC, HEADINGS, Component, Fault, Page
+from bs4.element import Tag
+
+from scripts.a1_course.page import ACUTE, BLOCKS, CYRILLIC, HEADINGS, Component, Fault, Page
 from scripts.a1_course.sound import GEMINI, conversations, labels
 from scripts.a1_course.vowels import letters
 
@@ -32,6 +34,11 @@ KNOWN_GAPS: dict[int, dict[str, int]] = {
 LETTER = f"А-Яа-яЄєІіЇїҐґ{ACUTE}"
 # Ukrainian words with the marks between them, up to and with the mark that ends the sentence.
 RUN = re.compile(rf"[{LETTER}][{LETTER}'’ʼ,:;–—«»\- ]*(?:\.\.\.|[.!?…]+)?")
+ENDS = ".!?…"
+# Words in bold, and whether Ukrainian goes on after them, as in “**А де** магази́н?”
+BOLD = re.compile(rf"\*\*([^*]+)\*\*(?=(\s*[{LETTER}])?)")
+# “Це Іва́н” is a sentence, “Ні́на Ковале́нко” a name.
+OPENERS = {"А", "Де", "Він", "Вона́", "Ні", "Так", "Там", "Тут", "Хто", "Це", "Я"}
 GAP = re.compile(r"_{3,}|\[blank\]")
 # “Це … сік.” and “…, кіт там.” leave a gap too, and so does “How does Mariia finish Я живу́ в …?”
 INNER = re.compile(rf"(?:…|\.\.\.)(?=,? [{LETTER}])")
@@ -58,16 +65,50 @@ def _long(text: str) -> bool:
     return len(found) > 1 and any(len(word) > 1 for word in found)
 
 
+def _quoted(phrase: str) -> bool:
+    """Whether a phrase in bold, without a last mark, may be a sentence: “You might say **Це ма́ма** as you show it”. A
+    name such as “Ні́на Ковале́нко” is none."""
+    name = all(word[:1].isupper() for word in re.findall(r"[\w'’ʼ\u0301-]+", phrase))
+    return phrase[:1].isupper() and _long(phrase) and (not name or phrase.split()[0] in OPENERS)
+
+
 def sentences(text: str) -> list[str]:
-    """The whole Ukrainian sentences in a text, most of which is English."""
-    text, found = text.replace("**", ""), []
+    """The whole Ukrainian sentences in a text, most of which is English, and what stands there like one in bold."""
+    found = []
+    # A full stop after a phrase in bold belongs to the English sentence around it.
+    text = BOLD.sub(lambda bold: bold[1] + ("" if bold[1][-1:] in ENDS or bold[2] or not _long(bold[1]) else "\n"), text)
     for match in RUN.finditer(text):
-        run = match[0].strip()
-        whole = run[0].isupper() and re.search(r"[.!?]$", run) and not re.search(r"…|\.\.\.", run)
+        run, end = match[0].strip(), text[match.end() : match.end() + 1]
         # After a gap stands only the rest of a sentence: the right answer has all of it.
-        if whole and _long(run) and not re.search(r"(?:_{3,}|\[blank\])\s*$", text[: match.start()]):
+        if re.search(r"(?:_{3,}|\[blank\])\s*$", text[: match.start()]) or re.search(r"…|\.\.\.", run):
+            continue
+        if _quoted(run) if end == "\n" and run[-1] not in ENDS else run[0].isupper() and _long(run) and run[-1] in ENDS:
             found.append(run)
     return found
+
+
+def _place(tag: Tag) -> str:
+    heading = tag if tag.name in HEADINGS else tag.find_previous(HEADINGS)
+    return " ".join(heading.get_text().split()) if heading else "top of the page"
+
+
+def _prose(page: Page) -> Iterator[tuple[str, str]]:
+    """The place and the text of each block outside the exercises' data and the credits. Bold Ukrainian stands in ** as
+    in the data, and a play button with a whole line stands alone: the next button is another line."""
+    for block in page.soup.select(",".join(f"main {name}" for name in BLOCKS)):
+        if block.name == "footer" or block.find_parent(["footer", "astro-island"]):
+            continue
+        text = ""
+        for node in block.find_all(string=True):
+            if node.find_parent([*BLOCKS, "astro-island"]) is not block:
+                continue
+            button = node.find_parent("button")
+            line = button.get_text().strip() if button else ""
+            if _long(line) and line[-1] in ENDS:
+                text += f"\n{node}\n"
+            else:
+                text += f"**{node}**" if node.strip() and node.find_parent("b", lang="uk") else str(node)
+        yield _place(block), re.sub(r" (?=[.,;:!?)])", "", re.sub(r"[^\S\n]+", " ", text))
 
 
 def _read(value: Any) -> Iterator[str]:
@@ -158,23 +199,21 @@ def _answered(part: Component) -> list[tuple[str, str, dict[str, str]]]:
 
 
 def _silent(page: Page, sounds: _Sounds) -> Iterator[tuple[str, str]]:
-    read = [(x.place, one) for x in page.lines if x.kind in ("text", "heading") for one in sentences(x.text)]
+    read = [(place, one) for place, text in _prose(page) for one in sentences(text)]
     for part in page.components:
         answers = [one for _, answer, _ in _answered(part) for one in sentences(answer)]
         read += [(part.place, one) for one in [*_read(part.props), *answers]]
-    first = {_same(sentence): (place, sentence) for place, sentence in reversed(read)}
+    first = {_same(text): (place, text) for place, text in reversed(read) if text[-1] in ENDS}
     silent = [row for said, row in reversed(first.items()) if said not in sounds.heard]
     for place, sentence in silent:
         yield place, f"“{sentence}” is a whole sentence, and no recording says it"
-    # “You might say Це ма́ма as you show a photo”: without its last mark nothing tells a sentence from a part of one, so
-    # it is enough that some recording, or a sentence that is already named, has these words in this order.
+    # Without a last mark nothing tells a sentence from a part of one, so it is enough that some recording, or a sentence
+    # that is already named, has these words in this order.
     named = [*sounds.texts, *(sentence for _, sentence in silent)]
-    for tag in page.soup.select("main b[lang=uk]"):
-        text = " ".join(tag.get_text().split())
-        if text[:1].isupper() and _long(text) and text[-1] not in ".!?…" and all(_partly(text, [one]) for one in named):
+    for place, text in read:
+        if text[-1] not in ENDS and all(_partly(text, [one]) for one in named):
             named.append(text)
-            heading = tag.find_previous(HEADINGS)
-            yield heading.get_text() if heading else "", f"“{text}” stands there like a sentence, and no recording says it"
+            yield place, f"“{text}” stands there like a sentence, and no recording says it"
 
 
 def _part(page: Page, sounds: _Sounds) -> Iterator[tuple[str, str]]:
