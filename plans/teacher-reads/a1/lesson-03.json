@@ -1,0 +1,40 @@
+{
+  "page": "a1/lesson-03",
+  "fingerprint": "sha256-v2-b64:GeVf5HrVD25llsGphwZPuoMOpZ5tznBxDci557OURXk",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "a0ad3ca8737bef55a1a4223fd731f9e80ac877710c59cff9d952977a6d5a51a1",
+  "model": "gemini-4-neon",
+  "date": "2026-12-27",
+  "recordings_checked": false,
+  "could_count": 1,
+  "about_plan": [],
+  "must": [],
+  "sound_sha256": "sha256-b64:DN-AF4oCdvuDubAwVlDWAs84HuBq8HDJdEi8n2-vMlI",
+  "sound_check_run": {
+    "run_id": "50f174edc898468a8e0785748f88e70e",
+    "runner": "cto-a1l3sound2"
+  },
+  "response": "{\"fingerprint\": \"sha256-v2-b64:GeVf5HrVD25llsGphwZPuoMOpZ5tznBxDci557OURXk\", \"plan_sha256\": \"a0ad3ca8737bef55a1a4223fd731f9e80ac877710c59cff9d952977a6d5a51a1\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Part 1, How these six letters are written — И и (A usual mistake)\", \"issue\": \"The red example keeps the second downstroke after the sharp corner, so it looks closer to an angular printed и than a bare English v, though the contrast with the rounded u-shaped turn on the right is still clear.\", \"quote\": \"A sharp corner on the writing line makes и look like an English v. The turn is round, as in a handwritten u.\"}], \"about_plan\": []}",
+  "response_sha256": "c74766b7c72ef94d41ad0b0c02647bd2eba7df7e2e0f8b152ccc4ff7d0fdb093",
+  "verdicts": {
+    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14567#issuecomment-8110148899",
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14567#issuecomment-8110209841"
+  },
+  "must_count": 0,
+  "writer": "claude-opus-5-6",
+  "editor": "gpt-6.3-astra",
+  "reviewer": "gemini-4-neon",
+  "recorded_at": "2026-12-27T02:28:50Z",
+  "step_timestamps": {
+    "sources": "2026-12-24T23:38:03Z",
+    "plan": "2026-12-25T09:52:36Z",
+    "write": "2026-12-27T00:18:49Z",
+    "edit": "2026-12-27T00:39:23Z",
+    "auto_checks": "2026-12-27T00:45:48Z",
+    "teacher_reread": "2026-12-27T02:34:42Z",
+    "teacher_repairs": "2026-12-27T02:36:13Z",
+    "ukrainian_check": "2026-12-27T02:47:41Z",
+    "final_read": "2026-12-27T02:51:19Z",
+    "publish": "2026-12-27T02:52:18Z"
+  }
+}

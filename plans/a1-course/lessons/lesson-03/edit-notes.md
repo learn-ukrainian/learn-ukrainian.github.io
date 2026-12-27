@@ -108,3 +108,17 @@ Gemini 4 Neon read the page as a teacher in four parts, GPT-6.2 Sol checked the 
 | A note on Де ти? beside Ти де? | Nothing on the page says that only one order is right. |
 
 **From the English edit:** eleven changes proposed. Taken as proposed or joined with a repair above: the sentence about the dot, italics that “look handwritten”, “hardly change”, both “Tap a word” instructions, the more formal question of lesson 1, and the sentence about trimmed and joined recordings. “All the voices are human” was not taken: lesson 1 says it in two sentences, and the lessons say it alike. The three glosses with coffee and words went with their forms.
+
+**The letters by hand,** after the reviews of the shared drawings (#14788):
+
+| Before | After | Why |
+| --- | --- | --- |
+| Capital Д in two strokes | One stroke, up the right side and over the top | Yanko (p. 64), Vashulenko and Pryshchepa, and the primer lessons of Ranok. Husielnikova alone starts the outer curve at the upper left. |
+| “A small curl at the middle line joins в to the next letter” | “Before most letters, the oval of в stays a little open. A small curve leads from it to the next letter” | The school writes в closed at the end of a word and before л, м and я, and open before the other letters (Yanko, pp. 46 and 67). |
+| “If the oval stays open, в looks like a tall English e” | “Without the turn back to the left, в looks like a tall English e” | An open oval is right inside a word. |
+
+**The closing reading:** Gemini 4 Neon read the changed passages and the new drawings on the final text and found nothing wrong. One matter of taste was declined: the red example of и keeps its last stroke, so it is not a bare v. The example shows a whole letter with one fault, and the text names the corner that makes it look like a v.
+
+**The final reading** approved the page and left three small wishes for its next edition: exercise 13, question 4, and exercise 16, question 3, could play the whole question Хто це? after the answer; exercise 7 says “Tap” in the lesson and “Click” in the shared component; “three whales” takes two lines on a narrow phone.
+
+Questions for the owner: none
