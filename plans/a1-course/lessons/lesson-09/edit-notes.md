@@ -103,6 +103,4 @@ It covered the changed parts. It ran twice on the same text, because the first a
 | A longer wording of the self-check in exercise 14 | Declined. The table above it says the same. |
 | Дру́зі looks slanted in one phone picture | Not so on the page. The button has the same upright letters as the others. |
 
-## Questions for the owner
-
-None.
+Questions for the owner: none
