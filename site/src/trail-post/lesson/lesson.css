@@ -179,6 +179,10 @@
      heights when the trail initializes, before learners can navigate between
      exercises. Fragment links need their final positions from the outset. */
   @media screen {
+    .trail:not([data-ready]) + article[data-below-cover]:not(:has(:target)) {
+      content-visibility: hidden;
+      contain-intrinsic-block-size: 100vh;
+    }
     .trail:not([data-ready]) + article:not(:has(:target)) > section {
       content-visibility: auto;
       contain-intrinsic-block-size: auto 100vh;
