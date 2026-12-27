@@ -2614,7 +2614,7 @@ def fetch_github_comment(url: str, *, timeout: int = 20) -> dict[str, Any]:
 # else is read as a verdict, so a quoted text cannot count. One comment may name several pages, each with its text.
 VERDICT_TITLES = {"ukrainian_check": "Ukrainian check", "final_read": "final reading"}
 VERDICT_HEAD_RE = re.compile(
-    r"\A(?:gpt|gemini|claude)-[A-Za-z0-9.-]+(?: in [A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)?)?, (?P<title>Ukrainian check|final reading)\n"
+    r"\A(?:gpt|gemini|claude)-[A-Za-z0-9.-]+ in [A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)?, (?P<title>Ukrainian check|final reading)\n"
     r"Step: (?P<step>\S+)[ \t]*\n"
     r"(?P<texts>(?:Page: \S+[ \t]*\nFingerprint: \S+[ \t]*\n)+)"
     r"(?:Sound run: (?P<sound>[^\n]*\S)[ \t]*\n)?"

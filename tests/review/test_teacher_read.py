@@ -666,9 +666,10 @@ def test_a_later_ukrainian_check_needs_the_repaired_text(tmp_path: Path, case: s
         assert verdict(f"{earlier}{quoted}") == ["must approve this "]
     # The title has one form, so a head that is quoted in a list, or stands under any other line, is no verdict.
     title, rest = current.split("\n", 1)
-    for other in ("gpt-6.2-sol in Codex, Ukrainian check", "claude-opus-5-6 in Claude Code, Ukrainian check", "gemini-4-neon, Ukrainian check"):
+    for other in ("gpt-6.2-sol in Codex, Ukrainian check", "claude-opus-5-6 in Claude Code, Ukrainian check"):
         assert verdict(f"{other}\n{rest}") == [], other
-    for other in ("- > Draft, not read:", "- Draft", f"- > {title}", f"1. {title}", f"{title}, a draft", f"Not mine: {title}", "Ukrainian check"):
+    for other in ("- > Draft, not read:", "- Draft", f"- > {title}", f"1. {title}", f"{title}, a draft", f"Not mine: {title}", "Ukrainian check",
+                  "gemini-4-neon, Ukrainian check", "gemini-4-neon in , Ukrainian check"):
         assert verdict(f"{other}\n{rest}\n\n{earlier}") == ["must start with “<"], other
     assert verdict(current.replace("Ukrainian check", "final reading")) == ["must approve this "]
     # Nothing before the head or between its lines, and no head inside a quotation, a fence, code or a hidden comment.
