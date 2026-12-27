@@ -25,7 +25,7 @@ test('a swapped door picture cannot send the learner through the exit or contrad
     expect(labels.filter(label => label === 'A' || label === 'B')).toEqual(['A', 'B']);
     expect(correct(item.options)).toEqual([['Door A', 'Door B'][side]]);
     if (target === 'ВХІД') expect(item.sounds?.[0].text).toBe('Це вхід.');
-    else expect(item.sounds).toBeUndefined();
+    else expect(item.sounds?.[0].text).toBe('ви́хід');
     paths.add(`${target}-${side}`);
   }
   expect(paths.size).toBe(4);
@@ -42,24 +42,23 @@ test('moving the speaker around the corner reverses both location answers and th
   });
 });
 
-test('the three contexts distinguish final marks without relying on unavailable recordings', () => {
+test('the three contexts distinguish final marks with the same word hints for each mark', () => {
   const items = exercise(6, 'quiz').questions!;
   const targets = ['Кафе́ відчи́нено?', 'Кафе́ відчи́нено!', 'Кафе́ відчи́нено.'];
   expect(items).toHaveLength(targets.length);
   for (const [index, item] of items.entries()) {
-    expect(item.sounds).toBeUndefined();
+    expect(item.sounds?.map(sound => sound.text)).toEqual(['кафе́', 'відчи́нено']);
     expect(item.host).toBeUndefined();
     expect(item.options.map(o => o.text).sort()).toEqual([...targets].sort());
     expect(correct(item.options)).toEqual([targets[index]]);
   }
 });
 
-test('door spelling rejects a swapped door and never asks for an unavailable exit recording', () => {
+test('door spelling rejects a swapped door and checks every spoken model against its answer', () => {
   const items = exercise(11, 'type').items;
   const [entry, exit] = items;
-  expect(exit.sound).toBeUndefined();
   expect(typingReply('це вихід', exit.answers)).toBe('');
-  for (const item of [entry, ...items.slice(2)]) {
+  for (const item of items) {
     expect(item.sound).toBeDefined();
     expect(typingReply(item.sound!.text.replaceAll('́', ''), item.answers)).toBe('');
   }

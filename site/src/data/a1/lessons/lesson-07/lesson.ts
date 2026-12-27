@@ -15,6 +15,10 @@ const line = (uk: string, en: string) =>
   ({ uk, en, voice: 'female-mezzo-senior-warm', source: holos, lesson: '07' });
 
 export const recordings = {
+  vykhid: ohoiko('ви́хід', 'exit', 'fmu43'),
+  vidchyneno: ohoiko('відчи́нено', 'open', 'fmu18'),
+  zachyneno: ohoiko('зачи́нено', 'closed', 'fmu18'),
+  exit: ohoiko('Це ви́хід.', 'This is the exit.', 'fmu43'),
   entry: line('Це вхід.', 'This is the entrance.'),
   'entry-ask': line('Тут вхід?', 'Is the entrance here?'),
   photo: line('Що це? Це фо́то.', 'What’s this? It’s a photo.'),
@@ -72,7 +76,7 @@ function doorQuestion(left: 'ВХІД' | 'ВИХІД', key: 'entry' | 'exit') {
   ];
   return {
     ...ask(key === 'entry' ? 'You want to go in. Which door do you use?' : 'You want to leave. Which door do you use?',
-      side(need), [side(need === left ? right : left)], key === 'entry' ? key : undefined),
+      side(need), [side(need === left ? right : left)], key === 'entry' ? key : 'vykhid'),
     image: doors(left, right),
   };
 }
@@ -96,11 +100,11 @@ const open: Choice = ['ВІДЧИНЕНО', 'Відчи́нено means “open�
 const closed: Choice = ['ЗАЧИНЕНО', 'Зачи́нено means “closed”. Customers can’t go in.'];
 const hours = [
   ask('At 8:50 the café door says **ЗАЧИНЕНО**. Can you go in for breakfast?',
-    ['No', 'Зачи́нено means the café is closed.'], [['Yes', 'Зачи́нено means “closed”. The café opens at nine.']]),
+    ['No', 'Зачи́нено means the café is closed.'], [['Yes', 'Зачи́нено means “closed”. The café opens at nine.']], 'zachyneno'),
   ask('At nine it says **ВІДЧИНЕНО**. Can you go in now?',
-    ['Yes', 'Відчи́нено means the café is open.'], [['No', 'Відчи́нено means “open”, so you can go in.']]),
-  ask('At nine the shop next door is already serving customers. Which sign is showing?', open, [closed]),
-  ask('At six the last customer leaves the shop. The owner locks up for the night. Which sign faces the street?', closed, [open]),
+    ['Yes', 'Відчи́нено means the café is open.'], [['No', 'Відчи́нено means “open”, so you can go in.']], 'vidchyneno'),
+  ask('At nine the shop next door is already serving customers. Which sign is showing?', open, [closed], 'vidchyneno'),
+  ask('At six the last customer leaves the shop. The owner locks up for the night. Which sign faces the street?', closed, [open], 'zachyneno'),
 ];
 
 const report: Choice = ['Кафе́ відчи́нено.', 'Кафе́ відчи́нено. A full stop ends a statement.'];
@@ -110,7 +114,7 @@ const voice = [
   ask('You can’t see the sign. Ask a friend whether the café is open.', question, [report, news]),
   ask('Your friends have waited in the rain for an hour. Call out the good news.', news, [report, question]),
   ask('You work at the café. Calmly tell a colleague that it’s open.', report, [question, news]),
-];
+].map(item => ({ ...item, sounds: [sound('kafe'), sound('vidchyneno')] }));
 
 const attention: Choice = ['Pay attention', '⚠ Ува́га! draws your attention to what follows.'];
 const noSmoking: Choice = ['No smoking', '🚭 Не кури́ти! and Не пали́ти! both mean “No smoking”.'];
@@ -118,16 +122,16 @@ const operating: Choice = ['Open', 'Відчи́нено means “open”.'];
 const shut: Choice = ['Closed', 'Зачи́нено means “closed”.'];
 const notices = [
   ask('**НЕ ПАЛИТИ!**', noSmoking, [shut, attention]),
-  ask('**ВІДЧИНЕНО**', operating, [shut, noSmoking]),
+  ask('**ВІДЧИНЕНО**', operating, [shut, noSmoking], 'vidchyneno'),
   ask('**УВАГА!**', attention, [operating, noSmoking], 'uvaha'),
   ask('**НЕ КУРИТИ!**', noSmoking, [operating, attention]),
-  ask('**ЗАЧИНЕНО**', shut, [attention, operating]),
+  ask('**ЗАЧИНЕНО**', shut, [attention, operating], 'zachyneno'),
 ];
 const actions = [
   ask('Outside a gallery, you see **ВИХІД**. You have a ticket for the exhibition.',
-    ['Look for another door', 'Ви́хід is the exit. You need вхід.'], [['Go in here', 'The extra и makes this the way out.']]),
+    ['Look for another door', 'Ви́хід is the exit. You need вхід.'], [['Go in here', 'The extra и makes this the way out.']], 'vykhid'),
   ask('At the shop you see **ЗАЧИНЕНО**. You need to buy a phone today.',
-    ['Come back later', 'Зачи́нено means the shop is closed.'], [['Go in and ask the price', 'Зачи́нено means “closed”. You’ll have to wait.']]),
+    ['Come back later', 'Зачи́нено means the shop is closed.'], [['Go in and ask the price', 'Зачи́нено means “closed”. You’ll have to wait.']], 'zachyneno'),
   ask('On the café terrace there’s a **НЕ КУРИТИ!** sign. A friend takes out a cigarette.',
     ['Tell them they can’t smoke here', '🚭 Не кури́ти! applies on this terrace.'], [['Offer them a light', 'The sign rules out smoking here, even outdoors.']]),
 ];
@@ -140,15 +144,15 @@ const yes: Choice = ['Так', 'Так confirms that the café is open.'];
 const no: Choice = ['Ні', 'Ні means “no”, but the café is open.'];
 const exchange = [
   ask('Ask the same question another way. Is the entrance here? **Тут ___?**', entrance, [exit], 'entry-ask'),
-  ask('The man tells her this door is for leaving. **Ні, це ___.**', exit, [entrance]),
+  ask('The man tells her this door is for leaving. **Ні, це ___.**', exit, [entrance], 'vykhid'),
   ask('He points round the corner. **Вхід ___.**', there, [here], 'tam'),
   ask('The sign has just turned to ВІДЧИНЕНО. **Кафе́ відчи́нено? — ___, відчи́нено.**', yes, [no], 'tak'),
 ];
 const speak = [
   ask('At door 1, greet the man and ask if this is the entrance. Which word ends your question?',
-    ['вхід', 'До́брий день! Це вхід? means “Hello! Is this the entrance?” Listen to the greeting and try the whole line.'], [exit], 'dobryi-den'),
+    ['вхід', 'До́брий день! Це вхід? means “Hello! Is this the entrance?” Try saying the whole line.'], [exit], 'dobryi-den'),
   ask('At door 2, ask if the café is open. Which word comes after кафе́?',
-    ['відчи́нено', 'Кафе́ відчи́нено? asks if it’s open.'], [['зачи́нено', 'That would ask if it’s closed.']]),
+    ['відчи́нено', 'Кафе́ відчи́нено? asks if it’s open.'], [['зачи́нено', 'That would ask if it’s closed.']], 'vidchyneno'),
   ask('Inside, ask where the toilet is. Which word ends the question?',
     ['туале́т', 'А де тут туале́т? means “And where’s the toilet here?”'], [entrance, exit], 'tualet'),
   ask('The man points it out. Thank him warmly. Which word follows ду́же?',
@@ -156,7 +160,7 @@ const speak = [
 ];
 const spelling = [
   { prompt: 'This is the entrance.', answers: ['Це вхід.'], sound: sound('entry') },
-  { prompt: 'This is the exit.', answers: ['Це ви́хід.'] },
+  { prompt: 'This is the exit.', answers: ['Це ви́хід.'], sound: sound('exit') },
   { prompt: 'The metro', answers: ['метро'], sound: sound('metro') },
   { prompt: 'A restaurant', answers: ['ресторан'], sound: sound('restoran') },
 ];
@@ -250,7 +254,7 @@ export const lesson: Lesson = {
     { id: 'words', title: 'Words for the next street', blocks: [
       { heading: 'Signs to use' },
       { table: [['**вхід**', 'entrance'], ['**ви́хід**', 'exit'], ['**відчи́нено**', 'it’s open'], ['**зачи́нено**', 'it’s closed']] },
-      { list: cards('entry') },
+      { list: cards('entry', 'vykhid', 'vidchyneno', 'zachyneno') },
       { list: cards('metro', 'restoran', 'tualet') },
       { heading: 'On the notice board' },
       { list: cards('uvaha') },
@@ -260,14 +264,14 @@ export const lesson: Lesson = {
       { list: cards('mahazyn', 'kafe', 'telefon', 'borshch', 'shcho', 'tse', 'ne', 'ya', 'tut', 'tam', 'de', 'tak', 'ni', 'dobryi-den', 'shche', 'duzhe', 'diakuiu'), columns: 2 },
       { table: [['**фо́то**', 'photo'], ['**а**', 'and… (starting a new question)']] },
       { list: cards('photo') },
-      { exercise: { kind: 'type', name: 'A second street', instruction: 'Type the two sentences and the two signs in Ukrainian. Use the English prompts or play a recording where there’s a button. Leave out stress marks and full stops. Then write three signs on paper for your own café. Use the question below and check your signs against the list above.', items: spelling, rows: keyboard } },
+      { exercise: { kind: 'type', name: 'A second street', instruction: 'Type the two sentences and the two signs in Ukrainian. Use the English prompts. Leave out stress marks and full stops. Then write three signs on paper for your own café. Use the question below and check your signs against the list above.', items: spelling, rows: keyboard } },
       { p: 'Imagine your own café. Which three signs would you put up to mark the entrance, mark the exit and show that you’re open?' },
     ] },
   ],
   credits: {
     title: 'Voices and pictures',
     text: [
-      'Anna Ohoiko of [Ukrainian Lessons](https://www.ukrainianlessons.com/) reads the words for [places](https://www.ukrainianlessons.com/ph-places/) (metro, restaurant, shop, here, there and “not”), [basic needs](https://www.ukrainianlessons.com/ph-needs/) (phone and toilet), [language](https://www.ukrainianlessons.com/ph-language/) (this), [national symbols](https://www.ukrainianlessons.com/ukrainian-national-symbols/) (borshch) and [essential phrases](https://www.ukrainianlessons.com/ph-essential/) (hello, yes, no, I, what, where, very much and thank you).',
+      'Anna Ohoiko of [Ukrainian Lessons](https://www.ukrainianlessons.com/) reads the words for [places](https://www.ukrainianlessons.com/ph-places/) (metro, restaurant, shop, here, there and “not”), [basic needs](https://www.ukrainianlessons.com/ph-needs/) (phone and toilet), [language](https://www.ukrainianlessons.com/ph-language/) (this), [national symbols](https://www.ukrainianlessons.com/ukrainian-national-symbols/) (borshch) and [essential phrases](https://www.ukrainianlessons.com/ph-essential/) (hello, yes, no, I, what, where, very much and thank you). She also reads [open and closed](https://www.ukrainianlessons.com/fmu18/) and [exit](https://www.ukrainianlessons.com/fmu43/). We joined two of her recordings for “This is the exit.”',
       `Halia Raptova reads [café](${encodeURI(recordings.kafe.source)}), [still](${encodeURI(recordings.shche.source)}) and [attention](${encodeURI(recordings.uvaha.source)}). Nicolas Vion recorded her for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). The recordings were trimmed and their volume adjusted.`,
       `A computer-made voice reads the short lines about the entrance and the photo. It uses HolosTTS (MIT) with a voice from [holos-voices-uk-cc0](${holos}), based on Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
       'The fish sign follows [a decorated egg from the Ivano-Frankivsk region](https://honchar.org.ua/collections/detail/1357) and the bowl [a glazed bowl from Opishnia](https://honchar.org.ua/collections/detail/2264), both in the Ivan Honchar Museum. Learn Ukrainian made the drawings ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).',
