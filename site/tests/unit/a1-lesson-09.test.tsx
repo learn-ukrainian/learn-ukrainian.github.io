@@ -57,8 +57,8 @@ test('the listening questions cannot print the number that the learner has to he
   }
 });
 
-test('a word without a recording cannot get a button, and only the three door signs have none', () => {
-  const silent = ['ви́хід', 'відчи́нено', 'зачи́нено'];
+test('a word without a recording cannot get a button, and only the door signs and “capital city” have none', () => {
+  const silent = ['ви́хід', 'відчи́нено', 'зачи́нено', 'столи́ця'];
   const played = Object.values(recordings).map(({ uk }) => uk.toLowerCase());
   for (const word of silent) expect(played.filter(text => text.includes(word))).toEqual([]);
   const said = new Set(played.flatMap(text => text.match(/[а-яіїєґ][а-яіїєґ’́]*/g) ?? []));

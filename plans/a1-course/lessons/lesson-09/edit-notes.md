@@ -22,7 +22,7 @@
 
 ## Words without a recording
 
-Five words stay in print without a button: ви́хід, відчи́нено, зачи́нено, столи́ця and добра́ніч. The reasons are in `voices.tsv`. No exercise needs one of them by ear. A clear recording would turn each of them into a button.
+Four single words stay in print without a button: ви́хід, відчи́нено, зачи́нено and столи́ця. The reasons are in `voices.tsv`. No exercise needs one of them by ear. A clear recording would turn each of them into a button.
 
 ## Recordings
 
