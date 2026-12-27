@@ -16,12 +16,10 @@ import { birds, reader, shelf, street } from './scenes';
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
 const honchar = 'https://honchar.org.ua/collections/detail/';
-type Voice = 'anna' | 'halia' | 'zhenia' | 'svitlana' | 'tohaomg' | 'andriana' | 'computer-Zephyr';
+type Voice = 'anna' | 'halia' | 'zhenia' | 'svitlana' | 'tohaomg' | 'andriana';
 interface Recording { uk: string; en: string; voice: Voice; source: string }
 const by = (voice: Voice, base: string) => (uk: string, en: string, source: string): Recording =>
   ({ uk, en, voice, source: base + source });
-const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
-const guest = (uk: string, en: string): Recording => ({ uk, en, voice: 'computer-Zephyr', source: gemini });
 const ohoiko = by('anna', anna);
 const halia = by('halia', `${commons}Uk-`);
 const zhenia = by('zhenia', `${commons}Uk-`);
@@ -64,11 +62,8 @@ export const recordings = {
   'yak-vas-zvaty': ohoiko('Як вас зва́ти?', 'What is your name?', 'ph-essential/'),
   'mene-zvaty': ohoiko('Мене́ зва́ти …', 'My name is …', 'ph-essential/'),
   'duzhe-pryiemno': ohoiko('Ду́же приє́мно!', 'Nice to meet you!', 'ph-essential/'),
-  'guest-hello': guest('До́брий день!', 'Hello!'),
-  'guest-name': guest('Мене́ зва́ти …', 'My name is …'),
-  'guest-nice': guest('Ду́же приє́мно!', 'Nice to meet you!'),
-  // The podcast opening is one take. The separate question has its own button.
-  'anna-hello': ohoiko('До́брий день! Мене́ зва́ти А́нна.', 'Hello! My name is Anna.', 'episode3/'),
+  // The greeting and her name are one take, the opening of her podcast episode 1-03; the question is the phrase above.
+  'anna-hello': ohoiko('До́брий день! Мене́ зва́ти А́нна. Як вас зва́ти?', 'Hello! My name is Anna. What is your name?', 'episode3/'),
   // One speaker for the pair, with the clearest і and и found: plan.md, “Sound”.
   kit: ohoiko('кіт', 'cat', 'animals-in-ukrainian-with-audio/'),
   kyt: ohoiko('кит', 'whale', 'animals-in-ukrainian-with-audio/'),
@@ -99,8 +94,8 @@ export const recordings = {
   iryna: zhenia('Іри́на', 'Iryna', 'Ірина.ogg'),
   oksana: zhenia('Окса́на', 'Oksana', 'Оксана.ogg'),
   kyiv: tohaomg('Ки́їв', 'Kyiv', 'Київ.wav'),
-  'you-dobryi-den': svitlana('До́брий день!', 'Hello!', 'добрий_день.ogg'),
-  'you-duzhe-pryiemno': svitlana('Ду́же приє́мно!', 'Nice to meet you!', 'дуже_приємно.ogg'),
+  'you-dobryi-den': svitlana('До́брий день!', 'Hello! (your line)', 'добрий_день.ogg'),
+  'you-duzhe-pryiemno': svitlana('Ду́же приє́мно!', 'Nice to meet you! (your line)', 'дуже_приємно.ogg'),
   'vowel-a': halia('а', 'the vowel А', 'а.ogg'),
   'vowel-u': halia('у', 'the vowel У', 'у.ogg'),
   'vowel-i': halia('і', 'the vowel І', 'і.ogg'),
@@ -242,15 +237,14 @@ export const exercises = {
   },
   situations: [
     situation('It’s evening. You greet a close friend at the door.', [['pryvit', true, HI], ['dobryi-den', false, HELLO], ['mene-zvaty', false, NAME]]),
-    situation('It’s noon. You walk into a pharmacy where you don’t know anybody.', [['you-dobryi-den', true, HELLO], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
+    situation('It’s noon. You walk into a pharmacy where you don’t know anybody.', [['dobryi-den', true, HELLO], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
     situation(`Someone asks you **${recordings['yak-vas-zvaty'].uk}**`, [['mene-zvaty', true, NAME], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
-    situation('Someone has just told you their name.', [['you-duzhe-pryiemno', true, NICE], ['yak-vas-zvaty', false, QUESTION], ['pryvit', false, HI]]),
+    situation('Someone has just told you their name.', [['duzhe-pryiemno', true, NICE], ['yak-vas-zvaty', false, QUESTION], ['pryvit', false, HI]]),
   ],
   talk: ([
-    ['Anna', 'anna-hello'], ['Anna', 'yak-vas-zvaty'], ['You', 'guest-hello'],
-    ['You', 'guest-name'], ['Anna', 'duzhe-pryiemno'], ['You', 'guest-nice'],
+    ['Anna', 'anna-hello'], ['You', 'you-dobryi-den'], ['You', 'mene-zvaty'], ['Anna', 'duzhe-pryiemno'], ['You', 'you-duzhe-pryiemno'],
   ] as [string, Key][]).map(([speaker, key]) => ({
-    speaker, text: recordings[key].uk, translationEn: recordings[key].en, audioUrl: url(key),
+    speaker, text: recordings[key].uk, translationEn: recordings[key].en.replace(' (your line)', ''), audioUrl: url(key),
   })),
   order: {
     items: (['mene-zvaty', 'dobryi-den', 'duzhe-pryiemno', 'yak-vas-zvaty'] as const).map((key) => recordings[key].uk),
@@ -429,11 +423,10 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      'The recordings were trimmed for the lesson.',
+      'Every voice in this lesson belongs to a real person. None is made by a computer. The recordings were trimmed for the lesson.',
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads most of the words. They come from her pages about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
       `Three people recorded words for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Nicolas Vion made these recordings with them. Svitlana Churak reads ${reads('svitlana')}.`,
       `Two people recorded words for Lingua Libre. Tohaomg reads ${reads('tohaomg')} ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Andriana reads ${reads('andriana')} ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
-      `Some of the sentences are read by a computer-made voice from [Google Gemini](${gemini}), called Zephyr.`,
       'Learn Ukrainian provided the illustrations and handwriting.',
       `The birds follow [a toy whistle](${honchar}1121) by Yurii Iliuk from Kosiv, the ram [a vessel](${honchar}2977) from Pistyn, and the reader’s sleeve [a shirt](${honchar}3275) from Berezna. All three objects are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
     ],

@@ -94,11 +94,11 @@
  "sound_recorded_at": "2026-12-27T11:04:17+00:00",
  "sound_check_run": { "run_id": "e153ad8212174db3bdcf340fbad7afd1", "runner": "lead1-snd06b", "host": "main-server", "recorded_at": "2026-12-27T11:04:17+00:00", "sound_sha256": "sha256-b64:ksCqFjHc1vzDnoSEUXyUm5mG--s4Bq2u0K6a-_G-Yd8", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] },
  "links": {
-  "https://ai.google.dev/gemini-api/docs/speech-generation": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D0%9A%D0%B8%D1%97%D0%B2.wav": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%90%D0%BD%D0%B4%D1%80%D1%96%D0%B9.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%9C%D0%B0%D1%80%D1%96%D1%8F.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%B0%D0%B1%D0%B5%D1%82%D0%BA%D0%B0.ogg": { "status": 200 },
+  "https://commons.wikimedia.org/wiki/File:Uk-%D0%B0.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%B4%D0%B6%D0%B5%D0%BC.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%B6%D1%96%D0%BD%D0%BA%D0%B0.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%B7%D0%B2%D1%83%D0%BA.ogg": { "status": 200 },

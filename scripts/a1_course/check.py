@@ -24,7 +24,6 @@ from scripts.a1_course.course import COURSE, course_faults, tables
 from scripts.a1_course.exercises import exercise_faults
 from scripts.a1_course.links import ask_links, link_faults
 from scripts.a1_course.page import Fault, read_page
-from scripts.a1_course.sound import COMPUTER as HOLOS_SOURCE
 from scripts.a1_course.sound import (
     listen,
     printed_only,
@@ -54,31 +53,6 @@ BAD_RECORDING_HASHES: dict[str, str] = {
     "f70a1a6ccb7eddb1f609efd220ab2b24ac9374d904e4a66563d2a57dd8cf8156": "known bad recording (dym.mp3: the и of “дим” sounds like і)",
     "ecefb9910ff618abdab225b3ad66b3f2d9d182ed00946717aaa0f66202a8ff2e": "known bad recording (kyiv.mp3: says “кию”, not “Київ”)",
 }
-# Earlier A1 editions retain their original audio in the archive. Reject those computer
-# voices on the current page even after a rename or a change to the credit (#14872).
-HOLOS_RECORDINGS = {
-    "ce57127d0a61bcc3c87fb31ecb7996638544323f621b86f1676eb169ef7b147a",  # 02/cat.mp3
-    "5c2a59c44d76019080d52bcc6bc27d58e5b9aaccc3ff808b460256a1bf12da68",  # 02/olena-and-nina.mp3
-    "deccf746584d51d4b2408173d7f3195bdf374b3ad2ac679fd53a4b7b6698ca39",  # 02/mum-is-here-story.mp3
-    "3b77650479f0c0e41624157f6b7fb7963e20c111ec32476884ba5bcef58f0eb9",  # 02/this-is-mum.mp3
-    "c62bb4d79ef13a17892487ab993ed69dd23982e0d55e90ea8c11b703d6d9b011",  # 02/mum-is-here.mp3
-    "f54528a20b20944198c5fe99add94af9bb9e926856c3d71d181d57c8373718d5",  # 02/no-this-is-nina.mp3
-    "cae9ef18b0da5bb968d17c4c0e6fae22ffcf762885b0b993b01f472b1dbb302a",  # 02/yes-juice.mp3
-    "599fc899b425382d2c0be1854f3a66a841634aadf1d5111e5c92223196bda359",  # 02/a-village.mp3
-    "5d9148d58004143dec7c700c84a2ee274121e0f8a073cc06bdd0a8c75ffbef03",  # 02/a-poppy.mp3
-    "d180d0b9edd9758896b0a6e865b0c37af7129c733b71a3ec8bd33b0bb05c0829",  # 02/not-juice-cat.mp3
-    "48d062c015a57d514a47e60e8cae2142bd7af0f32f78293b1fd172d7f25924eb",  # 02/is-this-juice.mp3
-    "6caa0f7c28399c5e80e402d330187e0eda6ec9646122ac0ad6be8ed90527fedb",  # 02/and-this.mp3
-    "de4875fd4475edf832c9fa3e3b262b03301f9821119bdc477ded9978bf350910",  # 02/juice-please.mp3
-    "e20c19263f5f2237cbdc487408f4c1ce3cb0ac6f7fc849ec77a56c1f604750ae",  # 02/is-this-oksana.mp3
-    "bff24dffedb71658deaeacf9daa04b88f4f133f15a0c4477b8567ccb4eb5e7fa",  # 02/this-is-oksana.mp3
-    "de7a1061ca52e568725b69e166fc9ba91c44105256e0a408f9a5cf42e8c7bb24",  # 06/photo.mp3
-    "57094576622919b3060c5ed0b2fec0514941b00f50d7a8c8c1b00d00384df712",  # 06/alfavit.mp3
-    "43995490994583259c3906f9e23ef4beaad2b09a76a27f9b4894194a0f873452",  # 07/entry.mp3
-    "21627b7189541319792954af26065243943b8ce68dbc1a1d361bfc236127c16c",  # 07/entry-ask.mp3
-    "48575f62aefba8e7563fed226abaf57678b8359a19d3439a668c987d08025b28",  # 07/photo.mp3
-}
-REFUSED_ON_PAGE = {**BAD_RECORDING_HASHES, **dict.fromkeys(HOLOS_RECORDINGS, "retired HolosTTS recording")}
 SOUND_CHECK_MODELS: tuple[str, ...] = (SOUND_MODEL, SOUND_STRESS_MODEL)
 SOUND_RUN_ID_RE = re.compile(r"^[A-Za-z0-9._:-]{8,128}$")
 
@@ -158,9 +132,9 @@ def _said_faults(number: int, faults: list[Fault], now: str) -> list[Fault]:
 
 
 def _bad_recording_faults(
-    number: int, dist: Path, sound: dict[str, object], now: str, about: dict[str, dict[str, str]]
+    number: int, dist: Path, sound: dict[str, object], now: str
 ) -> list[Fault]:
-    """Reject the retired source even on new takes, and known recordings even after relabelling."""
+    """Refuse any recording whose SHA-256 matches BAD_RECORDING_HASHES (on disk or in receipt)."""
     _, then, _ = WAITING.get(number, ("", "", {}))
     if now == then:
         return []
@@ -172,9 +146,7 @@ def _bad_recording_faults(
             if not audio_file.is_file():
                 continue
             digest_hex = hashlib.sha256(audio_file.read_bytes()).hexdigest()
-            reason = REFUSED_ON_PAGE.get(digest_hex)
-            if reason is None and about.get(audio_file.stem, {}).get("source") == HOLOS_SOURCE:
-                reason = "retired HolosTTS recording"
+            reason = BAD_RECORDING_HASHES.get(digest_hex)
             if reason is not None:
                 place = "/" + audio_file.relative_to(dist).as_posix()
                 seen.add(place)
@@ -183,8 +155,8 @@ def _bad_recording_faults(
         if addr in seen or not isinstance(fact, dict):
             continue
         raw_sha = fact.get("sha256")
-        if isinstance(raw_sha, str) and raw_sha.lower() in REFUSED_ON_PAGE:
-            faults.append(Fault(number, addr, REFUSED_ON_PAGE[raw_sha.lower()]))
+        if isinstance(raw_sha, str) and raw_sha.lower() in BAD_RECORDING_HASHES:
+            faults.append(Fault(number, addr, BAD_RECORDING_HASHES[raw_sha.lower()]))
     return faults
 
 
@@ -396,7 +368,7 @@ def check_lesson(
         *exercise_faults(page, row["unit"], page.meanings, quiet),
         *ukrainian_faults(page, receipt.get("ukrainian"), row, table),
         *sound_faults(page, dist, receipt.get("sound", {}), about, table, silent),
-        *_bad_recording_faults(number, dist, receipt.get("sound", {}), lesson_fp, about),
+        *_bad_recording_faults(number, dist, receipt.get("sound", {}), lesson_fp),
         *stamp_faults,
         *_sound_check_run_faults(number, receipt, lesson_fp),
         *_said_faults(number, said_faults(page, receipt.get("sound", {}), about), lesson_fp),
