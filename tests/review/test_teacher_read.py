@@ -509,6 +509,45 @@ def test_lesson_two_can_publish_without_owner_read_but_requires_final_read(tmp_p
     assert any("missing required step 'final_read'" in fault for fault in faults), faults
 
 
+def test_unchanged_owner_receipt_from_before_publication_does_not_block_a_release(tmp_path: Path) -> None:
+    """The new post-publication step must not reject an owner receipt already accepted on the base."""
+    page = "a1/lesson-01"
+    dist = _real_a1_lesson(tmp_path, legacy_owner_gate=True)
+    reading = _settle_lesson(tmp_path, 1, 11, owner_approved=True)
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "Release under the previous workflow")
+    workflow = tr.workflow_path_for_page(page, tmp_path)
+    workflow.write_bytes(tr.workflow_path_for_page(page).read_bytes())
+    faults, count = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert (faults, count) == ([], 1)
+
+    owner = tr.owner_read_path(page, tmp_path)
+    receipt = json.loads(owner.read_text())
+    receipt["source"] = VALID_OWNER_COMMENT_URL + "2"
+    owner.write_text(json.dumps(receipt))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("step 'owner_read'" in fault and "earlier needed step 'publish'" in fault for fault in faults), faults
+
+    record = json.loads(reading.read_text())
+    page_fp = f"{page} {record['fingerprint']}"
+    comments = {
+        url: {"body": f"VERDICT: APPROVED\n{step} {page_fp}", "created_at": record["step_timestamps"][step]}
+        for step, url in record["verdicts"].items()
+    }
+    comments[record["verdicts"]["final_read"]]["body"] += (
+        f"\nSound run: {record['sound_check_run']['run_id']} {record['sound_sha256']}"
+    )
+    comments[receipt["source"]] = {
+        "author": "krisztiankoos", "body": f"Approved {page_fp}", "created_at": receipt["recorded_at"],
+    }
+    receipt["recorded_at"] = "2026-12-25T18:00:00Z"
+    owner.write_text(json.dumps(receipt))
+    faults, _ = tr.check_all(
+        root=tmp_path, dist=dist, base_ref=None, verify_comments=True, comment_fetcher=comments.__getitem__,
+    )
+    assert len(faults) == 1 and "owner approval must be posted after publication" in faults[0], faults
+
+
 @pytest.mark.parametrize("number", [5, 9])
 def test_publish_without_applicable_owner_must_follow_review(tmp_path: Path, number: int) -> None:
     dist = _real_a1_lesson(tmp_path, number)

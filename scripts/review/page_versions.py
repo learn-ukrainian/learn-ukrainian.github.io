@@ -198,9 +198,12 @@ def _proofs(root: Path, page: str) -> tuple[set[Path], set[Path]]:
     proofs = set()
     templates = []
     for step in _json(_path(root, workflow).read_bytes())["steps"]:
-        if step["id"] != "version":
-            proof = step["proof"]
-            templates.extend([proof.get("path"), *proof.get("paths", [])])
+        if step["id"] == "version":
+            continue
+        proof = step["proof"]
+        if proof.get("kind") == "owner_read" and step.get("required_for_publish") is False:
+            continue
+        templates.extend([proof.get("path"), *proof.get("paths", [])])
     for template in templates:
         if not template:
             continue

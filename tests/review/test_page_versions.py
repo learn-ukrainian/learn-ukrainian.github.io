@@ -418,6 +418,31 @@ def test_later_live_check_cannot_invalidate_earlier_publication_result(tmp_path:
     )
 
 
+def test_later_optional_owner_read_cannot_invalidate_a_released_edition(tmp_path: Path) -> None:
+    """A new post-publication receipt must not change the inputs of a promoted release."""
+    from tests.review.test_teacher_read import VALID_OWNER_COMMENT_URL, _real_a1_lesson, _settle_lesson
+
+    page = "a1/lesson-02"
+    dist = _real_a1_lesson(tmp_path, 2)
+    _settle_lesson(tmp_path, 2, 11)
+    _record(tmp_path, page)
+    _commit(tmp_path, "Release the lesson")
+    proof = _publisher(tmp_path, page)
+    index = tmp_path / versions.INDEX / page / "index.json"
+    version = json.loads(index.read_bytes())
+    version["selected"].update(version="1.0", proof=proof)
+    _write(index, json.dumps(version))
+    _commit(tmp_path, "Record version 1.0")
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+
+    _, faults = versions.teacher.record_owner_read(
+        page, approved_by="owner", recorded_at="2026-12-25T18:00:00Z",
+        source=VALID_OWNER_COMMENT_URL, root=tmp_path, dist=dist,
+    )
+    assert not faults, faults
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+
+
 def _publisher(root: Path, page: str) -> dict[str, str]:
     """Supply an isolated publisher at the committed main tip for the transition tests."""
     workflow = json.loads(versions.teacher.workflow_path_for_page(page, root).read_bytes())
