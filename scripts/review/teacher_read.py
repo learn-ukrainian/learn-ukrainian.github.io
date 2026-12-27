@@ -104,7 +104,10 @@ TILE_TARGET_HEIGHT = 4500
 TUTOR_ENV = "LU_TEACHER_TUTOR_PATH"
 STARTER_ENV = "LU_TEACHER_STARTER_PATH"
 
-KNOWN_MODELS = frozenset({"gemini-4-neon"})
+TEACHER_MODEL = "gemini-4-neon"
+# Reads as the teacher only when TEACHER_MODEL wrote or edited the page.
+STAND_IN_TEACHER_MODEL = "claude-opus-5-6"
+KNOWN_MODELS = frozenset({TEACHER_MODEL, STAND_IN_TEACHER_MODEL})
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 SHA256_B64_RE = re.compile(r"^sha256-b64:[A-Za-z0-9_-]{43}$")
 SHA256_V2_B64_RE = re.compile(r"^sha256-v2-b64:[A-Za-z0-9_-]{43}$")
@@ -2806,6 +2809,32 @@ def _extract_edit_notes_roles(notes_text: str) -> list[tuple[str, str]]:
     return found
 
 
+def _check_stand_in_teacher(page: str, record: dict[str, Any], root: Path) -> list[str]:
+    """STAND_IN_TEACHER_MODEL may read only when the page's own change notes prove the recorded roles."""
+    if record.get("model") != STAND_IN_TEACHER_MODEL:
+        return []
+    kind, slug = page.split("/", 1)
+    folder = {"a1": A1_COURSE_DIR_REL / "lessons", "bio": Path("plans/bio-drafts"),
+              "hist": Path("plans/history-drafts")}.get(kind)
+    if folder is None:
+        return [f"{page}: only a lesson, life or history page can have {STAND_IN_TEACHER_MODEL!r} as teacher"]
+    notes = folder / slug / ("edit-notes.md" if kind == "a1" else "changes.md")
+    try:
+        named = _extract_edit_notes_roles((root / notes).read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError):
+        return [f"{page}: cannot read {notes.as_posix()}, which must name the writer and the editor"]
+    faults = []
+    for role in ("writer", "editor"):
+        actors = [actor for note_role, actor in named if note_role == role]
+        recorded = str(record.get(role) or "")
+        if not actors or not all(_actor_matches(actor, recorded) for actor in actors):
+            faults.append(
+                f"{page}: {notes.as_posix()} needs a line '{role.capitalize()}: {recorded or '<model>'}' "
+                f"and no other {role}, got {actors}"
+            )
+    return faults
+
+
 def _a1_sound_run_for_page(page: str, root: Path) -> dict[str, str] | None:
     m = re.fullmatch(r"a1/lesson-(\d+)", page)
     if not m:
@@ -3882,6 +3911,13 @@ def validate_record_data(
             f"{page}: 'model' must be one of {', '.join(sorted(KNOWN_MODELS))}, got {model!r}"
         )
     else:
+        if model == STAND_IN_TEACHER_MODEL and not any(
+            _actor_matches(TEACHER_MODEL, actor) for actor in (writer_val, editor_val)
+        ):
+            faults.append(
+                f"{page}: {model!r} may read as the teacher only when {TEACHER_MODEL!r} "
+                "is the recorded writer or editor"
+            )
         if writer_val.strip() and _actor_matches(model, writer_val):
             faults.append(
                 f"{page}: teacher reader model {model!r} cannot also be the writer ({writer_val!r})"
@@ -4809,6 +4845,9 @@ def check_all(
                 f"{page}: public page has no teacher-read record in plans/teacher-reads/{page}.json"
             )
 
+        if page not in waiting and isinstance(rec, dict):
+            faults.extend(_check_stand_in_teacher(page, rec, root))
+
         # Owner-read gate: any non-waiting lesson page to which owner_read applies needs its own
         # owner_read record bound to the exact current fingerprint (allowlisted owner only).
         a1_match = re.fullmatch(r"a1/lesson-(\d+)", page)
@@ -5219,7 +5258,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_rec = sub.add_parser("record", help="Write a settled teacher-read record under plans/teacher-reads/.")
     p_rec.add_argument("page", help="Canonical page name")
-    p_rec.add_argument("--model", required=True, help="Teacher model name (e.g. gemini-4-neon-high)")
+    p_rec.add_argument("--model", required=True, help="Teacher model name: gemini-4-neon-high, or claude-opus-5-6 when Neon wrote or edited the page")
     p_rec.add_argument(
         "--read-fingerprint",
         required=True,
