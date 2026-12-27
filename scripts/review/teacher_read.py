@@ -371,7 +371,7 @@ SETTLED_POINTS_RE = re.compile(r"MUST \d{1,3}(?:(?:, |,? and )\d{1,3}){0,30} \((
 # A plain number is no point: "Exercises 1 and 2 (both on the first screen)", "p. 40: …".
 OTHER_POINT_RE = re.compile(
     r"\bMUST[ *#(№]{0,4}[:\d]|\(open\)|; \d{1,3}:(?!\d)"
-    r"|[;,] (?:and |but )?\d{1,3} \((?:[^()]{1,80}\):|(?:open|part|not |still|repair|declin))"
+    r"|[;,] (?:and |but )?\d{1,3} \((?:[^()]{1,80}\):|(?:open|part(?:ly|ially)|not|still|repaired|declined)\b)"
 )
 
 

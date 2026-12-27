@@ -51,6 +51,7 @@ def _open_musts(body: str) -> list[str]:
     "MUST 1 (repaired): this MUST is resolved.",
     "MUST 1 (repaired): Exercises 1 and 2 (both on the first screen) now have captions.",
     "MUST 2 (declined): the plan names it on p. 40: the caption stays.",
+    "MUST 1 (repaired): the note now agrees with the alphabet card and Exercises 2, 4 (part 2).",
     "MUST 1 (repaired): the letters of 6 (16) January, 27 (new style) and at 8:30 are named.",
 ])
 def test_settled_must_in_an_approval_is_not_open(line: str) -> None:
