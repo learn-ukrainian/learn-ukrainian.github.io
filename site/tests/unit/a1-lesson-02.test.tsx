@@ -18,7 +18,7 @@ import { alphabet as firstAlphabet, exercises as firstExercises } from '@site/sr
 import * as data from '@site/src/data/a1/lessons/lesson-02/lesson';
 import { numberExercises, parseProse, type ProseToken } from '@site/src/trail-post/lesson/lesson';
 
-const play = vi.hoisted(() => vi.fn((_clip: { url: string }) => ({ ok: true, token: 1 })));
+const play = vi.hoisted(() => vi.fn<(clip: { url: string }) => { ok: boolean; token: number }>(() => ({ ok: true, token: 1 })));
 vi.mock('@site/src/lib/audio/clip-playback', async (original) => ({
   ...(await original<object>()),
   getPageClipPlayer: () => ({ play, stop: () => {}, stopToken: () => {}, pause: () => {}, subscribe: () => () => {} }),
@@ -42,9 +42,15 @@ describe('A1 lesson 2: words and voices', () => {
   test('defect class: a Ukrainian word has no recording', () => {
     const heard = new Set(Object.values(recordings).flatMap(({ uk }) => plain(uk).match(/[\p{Script=Cyrillic}’]+/gu) ?? []));
     // The rows of letters, the tiles and the words with a gap are not words yet.
-    const { find: _rows, gaps, build, ...rest } = exercises;
-    const shown = [...strings({ ...lesson, parts: lesson.parts.map(({ blocks: all }) => all.filter((block) => !('exercise' in block))) }), ...strings(rest),
-      ...gaps.flatMap(({ sentence: _gap, ...item }) => strings(item)), ...build.flatMap(({ scrambled: _tiles, ...item }) => strings(item))];
+    const shown = strings({
+      ...lesson,
+      parts: lesson.parts.map(({ blocks: all }) => all.filter((block) => !('exercise' in block))),
+      exercises: {
+        ...exercises, find: undefined,
+        gaps: exercises.gaps.map(item => ({ ...item, sentence: undefined })),
+        build: exercises.build.map(item => ({ ...item, scrambled: undefined })),
+      },
+    });
     const found = [...new Set(shown.filter((text) => !/^(data:|https?:|\/)/.test(text)).flatMap((text) => plain(text).match(/[\p{Script=Cyrillic}’]{2,}/gu) ?? []))];
     expect(found.length).toBeGreaterThan(20);
     expect(found.filter((word) => !heard.has(word))).toEqual([]);
@@ -52,15 +58,18 @@ describe('A1 lesson 2: words and voices', () => {
 
   test('defect class: a button in a sentence plays another word than it shows', () => {
     expect(buttons.length).toBeGreaterThan(20);
-    for (const { sound } of buttons) expect(recordings[file(sound.url)!.replace('.mp3', '') as data.Key].uk, sound.url).toBe(sound.text);
+    // A line in the middle of an English sentence stands without its full stop.
+    const line = (text: string) => text.replace(/\.$/, '');
+    for (const { sound } of buttons) expect(line(recordings[file(sound.url)!.replace('.mp3', '') as data.Key].uk), sound.url).toBe(line(sound.text));
   });
 
   test('defect class: a line of a conversation is said in the voice of another person, or has no English beside it', () => {
     const rows = blocks.flatMap((block) => ('table' in block && !block.head ? block.table : [])).filter(([, said]) => said.startsWith('{'));
     expect(rows.length).toBeGreaterThan(10);
+    const cast: Record<string, string> = { Olena: 'Leda', Nina: 'Zephyr', Dad: 'Puck' };
     for (const [speaker, said, english] of rows) {
       const recording = recordings[said.slice(1, -1) as data.Key];
-      expect(recording.voice, said).toBe(`computer-${speaker.toLowerCase()}`);
+      expect(recording.voice, said).toBe(`computer-${cast[speaker]}`);
       if (english !== undefined) expect(english).toBe(recording.en);
     }
   });
@@ -81,14 +90,19 @@ describe('A1 lesson 2: words and voices', () => {
     const used = new Set([...strings(blocks), ...buttons.map(({ sound }) => sound.url)]);
     expect(files.filter((name) => !used.has(`/audio/a1/lesson-02/${name}`))).toEqual([]);
     const names = { anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', podorozhi: 'Alla Nedashkivska and Olena Sivachenko', computer: 'computer-made voice' };
-    const licences = { halia: 'licenses/by/3.0/us/', zhenia: 'licenses/by/3.0/us/', podorozhi: 'licenses/by-nc-nd/4.0/', computer: 'publicdomain/zero/1.0/' };
+    const licences = { halia: 'licenses/by/3.0/us/', zhenia: 'licenses/by/3.0/us/', podorozhi: 'licenses/by-nc-nd/4.0/' };
     for (const { voice: speaker, source } of Object.values(recordings)) {
       const voice = speaker.split('-')[0] as keyof typeof names;
       const credit = lesson.credits.text.find((text) => text.includes(names[voice]));
       expect(credit, voice).toBeDefined();
       if (voice !== 'anna') {
         expect(credit, source).toContain(`(${encodeURI(source)})`);
-        expect(credit, source).toContain(licences[voice]);
+        if (voice === 'computer') {
+          expect(source).toBe('https://ai.google.dev/gemini-api/docs/speech-generation');
+          expect(credit, speaker).toContain(speaker.slice('computer-'.length));
+        } else {
+          expect(credit, source).toContain(licences[voice]);
+        }
       }
     }
   });
@@ -246,6 +260,24 @@ describe('A1 lesson 2: every exercise can be solved, explains a mistake and play
       expect(played()).toEqual([file(item.sounds[0].url)]);
       unmount();
     });
+  });
+
+  test('a picture or negative answer plays only one word or a different sentence', () => {
+    for (const q of [...exercises.pictures, exercises.check[2]]) {
+      expect(q.sounds[0].text).toBe(q.options.find(o => o.correct)!.text);
+    }
+    for (const q of exercises.niOrNe) {
+      const answer = q.options.find(o => o.correct)!.text;
+      expect(q.sounds[0].text).toBe(q.question.split('**')[1].replace('…', answer));
+    }
+  });
+
+  test('Olena and her guest share a voice or switch roles at the table', () => {
+    for (const turn of exercises.talk) {
+      const key = file(turn.audioUrl)!.replace('.mp3', '') as data.Key;
+      expect(recordings[key].voice).toBe(turn.speaker === 'Olena' ? 'computer-Leda' : 'computer-Zephyr');
+      expect(recordings[key].uk).toBe(turn.text);
+    }
   });
 
   test('defect class: a key says another word than the recording, or a hard consonant is sorted as soft', () => {
