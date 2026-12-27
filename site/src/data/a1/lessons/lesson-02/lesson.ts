@@ -359,7 +359,7 @@ export const lesson: Lesson = {
         { scene: wall },
         { table: [turn('Olena', 'a-village'), turn('Nina', 'and-this'), turn('Olena', 'a-poppy')] },
         { p: 'At the start of a question, **А** moves on to the next thing. So **А це?** is “And this?”' },
-        { p: 'You might say {this-mum} as you show someone a family photo, or **Це не сік** if they mistake your coffee for juice.' },
+        { p: 'You might say {this-mum} as you show someone a family photo, or {not-juice-inline} if they mistake your coffee for juice.' },
         { heading: 'Exercises' },
         { exercise: { kind: 'quiz', name: 'What’s in the picture?', instruction: 'Choose the sentence that fits.', questions: exercises.pictures } },
         { exercise: { kind: 'quiz', name: 'Ні or не?', instruction: 'Choose the missing word.', questions: exercises.niOrNe } },
@@ -420,7 +420,11 @@ export const lesson: Lesson = {
       ],
     },
   ],
-  sounds: Object.fromEntries((Object.keys(recordings) as Key[]).map((key) => [key, sound(key)])),
+  sounds: {
+    ...Object.fromEntries((Object.keys(recordings) as Key[]).map((key) => [key, sound(key)])),
+    // The same take in the middle of an English sentence, so without its full stop.
+    'not-juice-inline': { ...sound('not-juice'), text: recordings['not-juice'].uk.replace(/\.$/, '') },
+  },
   credits: {
     title: 'Voices and pictures',
     text: [

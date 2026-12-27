@@ -58,7 +58,9 @@ describe('A1 lesson 2: words and voices', () => {
 
   test('defect class: a button in a sentence plays another word than it shows', () => {
     expect(buttons.length).toBeGreaterThan(20);
-    for (const { sound } of buttons) expect(recordings[file(sound.url)!.replace('.mp3', '') as data.Key].uk, sound.url).toBe(sound.text);
+    // A line in the middle of an English sentence stands without its full stop.
+    const line = (text: string) => text.replace(/\.$/, '');
+    for (const { sound } of buttons) expect(line(recordings[file(sound.url)!.replace('.mp3', '') as data.Key].uk), sound.url).toBe(line(sound.text));
   });
 
   test('defect class: a line of a conversation is said in the voice of another person, or has no English beside it', () => {
