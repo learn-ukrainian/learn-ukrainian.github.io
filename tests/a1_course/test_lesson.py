@@ -159,6 +159,20 @@ def test_a_sentence_in_prose_needs_a_sound_without_its_last_mark(body: str, name
     assert [why.split("”")[0][1:] for why in found] == named
 
 
+def test_a_line_that_waits_for_its_recording_may_stay_in_print(tmp_path: Path) -> None:
+    """Defect class: a lesson cannot come out although voices.tsv says why a line has no sound yet; or a row without a
+    reason, or one for another line, excuses it; or the row excuses a sound that says only a part."""
+    body = f"<p>{IVAN}</p>{answer('Quiz', IVAN, None)}"
+
+    def found(silent: list[tuple[str, str]], body: str = body) -> int:
+        return len(lesson.lesson_faults(built(tmp_path, body), {}, silent))
+
+    assert found([]) == 2
+    assert found([(IVAN, "no good take")]) == 0
+    assert found([(IVAN, "")]) == found([("Іва́н", "no good take")]) == 2
+    assert found([(IVAN, "no good take")], answer("Quiz", IVAN, play("ivan", "Іва́н"))) == 1
+
+
 def row(speaker: str, name: str, text: str, english: str = "<td>English</td>") -> str:
     return f"<tr><td>{speaker}</td><td>{button(name, text)}</td>{english}</tr>"
 

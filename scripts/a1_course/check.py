@@ -369,7 +369,7 @@ def check_lesson(
         *exercise_faults(page, row["unit"], page.meanings, quiet),
         *ukrainian_faults(page, receipt.get("ukrainian"), row, table),
         *sound_faults(page, dist, receipt.get("sound", {}), about, table, silent),
-        *lesson_faults(page, about),
+        *lesson_faults(page, about, silent),
         *_bad_recording_faults(number, dist, receipt.get("sound", {}), lesson_fp),
         *stamp_faults,
         *_sound_check_run_faults(number, receipt, lesson_fp),

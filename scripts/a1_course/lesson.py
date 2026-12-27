@@ -28,7 +28,7 @@ KNOWN_GAPS: dict[int, dict[str, int]] = {
     4: {"silent": 13, "part": 3, "joined": 4, "voice": 7},
     5: {"silent": 4, "part": 3, "voice": 2},
     6: {"silent": 6, "part": 4, "voice": 3},
-    7: {"silent": 15, "part": 10},
+    7: {"silent": 12, "part": 7},
 }
 
 LETTER = f"А-Яа-яЄєІіЇїҐґ{ACUTE}"
@@ -130,10 +130,12 @@ def _read(value: Any) -> Iterator[str]:
 
 
 class _Sounds:
-    """What each recording of a lesson says: by the lesson's data, else by its label on the page."""
+    """What each recording of a lesson says: by the lesson's data, else by its label on the page. A line that waits for
+    its recording, with a reason in voices.tsv (``silent``), is ``printed`` and may have none."""
 
-    def __init__(self, page: Page, about: dict[str, dict[str, str]]) -> None:
+    def __init__(self, page: Page, about: dict[str, dict[str, str]], silent: list[tuple[str, str]]) -> None:
         self.about = about
+        self.printed = {_same(text) for text, reason in silent if reason}
         self.used = [*labels(page)]
         self.texts = [text for address, label in self.used for text in self.says(address, label)[:1]]
         self.heard = {_same(part) for text in self.texts for part in (text, *sentences(text))}
@@ -206,14 +208,14 @@ def _silent(page: Page, sounds: _Sounds) -> Iterator[tuple[str, str]]:
         answers = [one for _, answer, _ in _answered(part) for one in sentences(answer)]
         read += [(part.place, one) for one in [*_read(part.props), *answers]]
     first = {_same(text): (place, text) for place, text in reversed(read) if text[-1] in ENDS}
-    silent = [row for said, row in reversed(first.items()) if said not in sounds.heard]
+    silent = [row for said, row in reversed(first.items()) if said not in sounds.heard | sounds.printed]
     for place, sentence in silent:
         yield place, f"“{sentence}” is a whole sentence, and no recording says it"
     # Without a last mark nothing tells a sentence from a part of one, so it is enough that some recording, or a sentence
     # that is already named, has these words in this order.
     named = [*sounds.texts, *(sentence for _, sentence in silent)]
     for place, text in read:
-        if text[-1] not in ENDS and all(_partly(text, [one]) for one in named):
+        if text[-1] not in ENDS and _same(text) not in sounds.printed and all(_partly(text, [one]) for one in named):
             named.append(text)
             yield place, f"“{text}” stands there like a sentence, and no recording says it"
 
@@ -224,7 +226,8 @@ def _part(page: Page, sounds: _Sounds) -> Iterator[tuple[str, str]]:
             if not _long(whole):
                 continue
             if not sound.get("url"):
-                yield part.place, f"{name}: nobody says the right answer “{whole}”"
+                if _same(whole) not in sounds.printed:
+                    yield part.place, f"{name}: nobody says the right answer “{whole}”"
             elif less := _partly(whole, sounds.says(sound["url"], sound.get("text", ""))):
                 yield part.place, f"{name}: the right answer is “{whole}”, but the sound after it says “{less}”"
 
@@ -255,9 +258,12 @@ def _voices(page: Page, about: dict[str, dict[str, str]]) -> Iterator[tuple[str,
             yield name, f"“{item.get('voice')}” is no voice of the course ({', '.join(GOOGLE_VOICES)})"
 
 
-def lesson_faults(page: Page, about: dict[str, dict[str, str]]) -> list[Fault]:
-    """``about`` comes from ``sound.sources``. The known gaps of an old lesson are printed and fail nothing."""
-    sounds = _Sounds(page, about)
+def lesson_faults(
+    page: Page, about: dict[str, dict[str, str]], silent: list[tuple[str, str]] | None = None
+) -> list[Fault]:
+    """``about`` comes from ``sound.sources``, ``silent`` from ``sound.without_recording``. The known gaps of an old
+    lesson are printed and fail nothing."""
+    sounds = _Sounds(page, about, silent or [])
     found = {
         "silent": [*_silent(page, sounds)],
         "part": [*_part(page, sounds)],
