@@ -124,6 +124,8 @@ def test_the_whole_answer_of_a_pair_has_its_right_side(says: str, fits: bool, tm
         (f"<p>{IVAN}</p>{button('both', 'Хто це? Це Іва́н.')}", []),
         ("<p>The word кіт means cat. А, О. Say Добра́ніч! The letters а and о.</p>", []),
         ("<p>Мене́ зва́ти …</p>", []),
+        ("<p>Ні́на Ковале́нко.</p>", []),
+        ("<p>НЕ КУРИТИ!</p>", ["НЕ КУРИТИ!"]),
         (island("TrueFalseQuestion", {"statement": IVAN, "isTrue": False, "sound": play("kit", "кіт")}), []),
         (island("Quiz", {"questions": [{"question": "Who?", "options": [option("Ivan", True), option(IVAN)],
                                         "optionWhy": ["Yes.", f"“{IVAN}” is no English."]}]}), []),

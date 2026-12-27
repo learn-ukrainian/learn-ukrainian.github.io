@@ -65,11 +65,12 @@ def _long(text: str) -> bool:
     return len(found) > 1 and any(len(word) > 1 for word in found)
 
 
-def _quoted(phrase: str) -> bool:
-    """Whether a phrase in bold, without a last mark, may be a sentence: “You might say **Це ма́ма** as you show it”. A
-    name such as “Ні́на Ковале́нко” is none."""
-    name = all(word[:1].isupper() for word in re.findall(r"[\w'’ʼ\u0301-]+", phrase))
-    return phrase[:1].isupper() and _long(phrase) and (not name or phrase.split()[0] in OPENERS)
+def _whole(run: str) -> bool:
+    """Whether Ukrainian words may be a sentence: they begin with a capital letter and are no name. “НЕ КУРИТИ!” is one,
+    “Ні́на Ковале́нко” is none, “Це Іва́н” is one."""
+    words = re.findall(r"[\w'’ʼ\u0301-]+", run)
+    name = all(word[0].isupper() and word[1:].islower() for word in words) and words[0] not in OPENERS
+    return run[0].isupper() and _long(run) and not name
 
 
 def sentences(text: str) -> list[str]:
@@ -82,7 +83,8 @@ def sentences(text: str) -> list[str]:
         # After a gap stands only the rest of a sentence: the right answer has all of it.
         if re.search(r"(?:_{3,}|\[blank\])\s*$", text[: match.start()]) or re.search(r"…|\.\.\.", run):
             continue
-        if _quoted(run) if end == "\n" and run[-1] not in ENDS else run[0].isupper() and _long(run) and run[-1] in ENDS:
+        # “You might say **Це ма́ма** as you show it”: in bold it may lack its last mark.
+        if (run[-1] in ENDS or end == "\n") and _whole(run):
             found.append(run)
     return found
 
