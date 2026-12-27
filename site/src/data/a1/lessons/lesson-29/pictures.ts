@@ -182,7 +182,7 @@ function kitchen(stolen: boolean, night = false) {
     + at(106, 160, stolen ? markoLooks() : portrait('Marko'), 1.16) + at(300, 146, onPhone('Bohdan'), 1.3) + at(494, 158, portrait('Olena'), 1.2)
     + path('M70 306V394M530 306V394', 'none', 20) + line('M70 306V394M530 306V394', wood, 13)
     + path('M46 236H554L590 304H10Z', '#e4b070') + card(8, 302, 584, 17, wood)
-    + at(116, 286, porridge, .92) + at(300, 276, stolen ? dish : fishDish, 1.12) + at(470, 278, saladDish) + at(550, 292, glass(water), .62)
+    + at(116, 286, porridge, .92) + at(300, 276, stolen ? dish : fishDish, 1.12) + at(470, 278, saladDish) + at(550, 292, glass(water), .62) + at(392, 292, glass(water), .62)
     + (stolen ? path('M392 370Q440 372 432 338', 'none', 15) + line('M392 370Q440 372 432 338', fur, 9) + path('M302 386Q300 334 350 332Q402 334 400 386Z', fur) + at(238, 370, fish, .94, -4)
       + at(300, 358, catHead('awake'), .74) + [270, 292].map(x => oval(x, 376, 12, 7, '#fffaf0', 2.5)).join('')
       : at(330, 356, catSits, .62));
@@ -193,7 +193,7 @@ export const cover: DrawnScene = {
 };
 export const before: DrawnScene = {
   width: 600, height: 400, svg: frame(kitchen(false)),
-  alt: 'Marko, Bohdan and Olena at the kitchen table. Marko has a blue bowl of something brown. Bohdan is on the phone, with a whole fish on his plate. Olena has a green salad and a glass of water. A black and white cat sits under the table and looks up.',
+  alt: 'Marko, Bohdan and Olena at the kitchen table. Marko has a blue bowl of something brown. Bohdan is on the phone, with a whole fish on his plate and a glass of water beside it. Olena has a green salad and a glass of water. A black and white cat sits under the table and looks up.',
 };
 export const after: DrawnScene = {
   width: 600, height: 400, svg: frame(kitchen(true)),

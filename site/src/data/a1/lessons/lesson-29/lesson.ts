@@ -220,7 +220,7 @@ export const lesson: Lesson = {
     { id: 'table', title: 'Who’s at the table? Ба́тько, до́нька, діду́сь', blocks: [
       { p: 'Mariia is out this evening, so Bohdan is in charge of dinner. Olena’s grandmother Hanna is at home, with six framed photos on her kitchen wall and a phone in her hand. Whose dinner should she worry about first?' },
       { scene: photos },
-      { p: 'You met these people when Olena opened the family album. Bohdan is “father” to one person and “husband” to another, so in the exercise it matters who’s looking at the photo.' },
+      { p: 'You met these people when Olena opened the family album. Bohdan is Olena’s father and Mariia’s husband, so in the exercise it matters who’s looking at the photo.' },
       { exercise: {
         kind: 'match', name: 'Six photos on the wall', instruction: 'Say each word aloud and match it to the photo and the person looking at it.',
         pairs: relatives.map(([key, right, why]) => ({ left: uk(key), right, why })), sounds: urls(...relatives.map(([key]) => key)),
@@ -274,7 +274,7 @@ export const lesson: Lesson = {
           ask('**Я ___ сала́т.**', 'eat-salad', [['їм', 'With я it’s the shortest form.'], ['їсть', 'That goes with one other person.'], ['їси́', 'That goes with ти.']]),
           ask('**Ти ___ ри́бу?**', 'gap-ty', [['їси́', 'This is how you ask a friend.'], ['їм', 'That goes with я.'], ['їсте́', 'That goes with ви.']]),
           ask('**Оле́на ___ борщ.**', 'gap-olena', [['їсть', 'Olena is one other person, like вона́.'], ['їм', 'That goes with я.'], ['їдя́ть', 'That goes with several other people.']]),
-          ask('**Ми ___ ри́бу.**', 'gap-my', [['їмо́', 'Both ми and їмо́ have an м.'], ['їм', 'That goes with я alone.'], ['їсте́', 'That goes with ви.']]),
+          ask('**Ми ___ ри́бу.**', 'gap-my', [['їмо́', 'This is for you and the people eating with you.'], ['їм', 'That goes with я alone.'], ['їсте́', 'That goes with ви.']]),
           ask('**Ви ___ ка́шу?**', 'gap-vy', [['їсте́', 'Hanna’s first question had the same form.'], ['їси́', 'That goes with ти.'], ['їмо́', 'That goes with ми.']]),
           ask('**Вони́ ___ сала́т.**', 'gap-vony', [['їдя́ть', 'Several other people are eating here.'], ['їсть', 'That goes with one other person.'], ['їмо́', 'That goes with ми.']]),
         ],
@@ -310,7 +310,7 @@ export const lesson: Lesson = {
       { p: `Words for several things stay the same too. One dumpling is **варе́ник**, and nobody stops at one. ${quoted('eat-varenyky')} **Макаро́ни** never comes as just one.` },
       { p: `You’ve used the accusative in the last two lessons without its name. ${quoted('coffee-please')} ${quoted('love-coffee')} It works the same way after “eat”, “drink” and “like”.` },
       { p: `And when nobody’s doing anything to the food? ${quoted('kasha-tasty')} The porridge is the subject here, so it keeps its **а**. After **Мені́ подо́бається** the food is the subject too.` },
-      { p: 'The rule here is for food and drink. People and animals have a surprise of their own, and it can wait. So can **а** at the end of a word that isn’t feminine. You’ll meet one in the next lesson.' },
+      { p: 'The rule here is for food and drink. People and animals have a surprise of their own, and it can wait. So can the words that end in **а** but aren’t feminine. You’ll meet one in the next lesson.' },
       { exercise: {
         kind: 'sort', name: 'Changed or unchanged?', instruction: 'Cover the pictures and tables. Say each word, then say that you’re eating or drinking it. Does the word change in the accusative?',
         groups: Object.fromEntries(Object.entries(accusative).map(([group, items]) => [group, items.map(([key, why]) => ({ text: uk(key as Key), why }))])),
@@ -330,7 +330,7 @@ export const lesson: Lesson = {
       { heading: 'Four favourites: Гре́чка, са́ло, пі́ца, ри́ба' },
       { p: 'What does everybody in this family go back for? The cat has an opinion too.' },
       { pictures: [captioned(buckwheat, 'marko-hrechka'), captioned(onBread, 'likes-salo'), captioned(slicePrint, 'pizza-mushroom'), captioned(catSays, 'cat-says')] },
-      { p: 'Buckwheat, {hrechka}, is one of the most common side dishes at home, and with a spoonful of butter it’s a dinner of its own. **Ка́ша** is a wider word than “porridge”. It covers buckwheat and other cooked grains. {salo} is cured pork fat. People slice it thin and eat it on dark bread.' },
+      { p: 'Buckwheat, {hrechka}, is one of the most common side dishes at home, and with a spoonful of butter it’s a dinner of its own. **Ка́ша** is a wider word than “porridge”. It covers buckwheat and other cooked grains. Ostap’s favourite, {salo}, is cured pork fat, sliced thin and eaten on dark bread.' },
     ] },
     { id: 'supper', title: 'Supper at Uncle Petro’s: Чай без цу́кру?', blocks: [
       { p: 'Last night Ostap had supper at Petro and Olha’s. When he came home, he told Hanna that he takes his tea without sugar these days. This morning Denys sent her a photo of the table.' },
