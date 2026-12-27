@@ -241,6 +241,18 @@ const LEARNER: Record<string, (task: Task) => Promise<void>> = {
       await task.button(/^(Next|Result)/);
     }
   },
+  async DivideWords(task) {
+    for (const { answer, explanation, sound } of task.data.items) {
+      const parts: string[] = answer.normalize('NFD').replaceAll('\u0301', '').normalize('NFC').split(/[-\s·]/);
+      const places = parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join('').length);
+      for (const place of task.wrong ? places.slice(1) : places) await task.at.locator(`button[data-split-index="${place}"]`).click();
+      await task.button(/^Check/);
+      await task.says(task.at.getByText(task.wrong ? /^❌ Correct answer:/ : '✅ Correct!'), [task.wrong && answer]);
+      await task.says(task.at.getByText(explanation));
+      await task.heard(firstSound(sound));
+      await task.button(/^(Next|Result)/);
+    }
+  },
   async StressWords(task) {
     for (const [index, { url, text }] of task.data.sounds.entries()) {
       const stress = String(text.indexOf('\u0301') - 1);
@@ -324,6 +336,21 @@ const LEARNER: Record<string, (task: Task) => Promise<void>> = {
       await task.heard(firstSound(sound));
       if (index < task.data.items.length - 1) await press('Next');
     }
+  },
+  async TrueFalseQuestion(task) {
+    const { isTrue, explanation, sound } = task.data;
+    await task.hook('tf-buttons').getByRole('button', { name: isTrue === task.wrong ? /False/ : /True/ }).click();
+    await task.told(task.hook('tf-feedback'), !task.wrong, [explanation]);
+    await task.heard(firstSound(sound));
+  },
+  async UnjumbleQuestion(task) {
+    const { words, answer, explanation, sound } = task.data;
+    const bare = (text: string) => plain(text).replace(/[.,?!]/g, '');
+    const right = answer.split(' ').map((word: string) => words.split(' / ').find((tile: string) => bare(tile) === bare(word)) ?? word);
+    for (const tile of task.wrong ? [...right.slice(1), right[0]] : right) await task.pick(task.hook('word-bank'), tile);
+    await task.button(/^Check/);
+    await task.told(task.hook('feedback'), !task.wrong, [explanation, task.wrong && answer]);
+    await task.heard(firstSound(sound));
   },
 };
 /** Nothing to answer here; the other checks see that they are on the page. */

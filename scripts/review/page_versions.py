@@ -16,6 +16,8 @@ from scripts.review import teacher_read as teacher
 from scripts.review.teacher_read import A1_LESSONS_DIR_REL, ROOT, public_pages, story_source_path
 
 INDEX = Path("site/page-versions")
+# Steps whose proof is a file here. Readings, verdicts, approvals and sound runs need the publisher.
+SITE_PROOFS = frozenset({"file", "json_field", "a1_receipt", "language_check"})
 PAGE = re.compile(r"(?:(?:bio|hist)/[a-z0-9]+(?:-[a-z0-9]+)*|a1/lesson-[0-9]{2,})")
 
 
@@ -454,20 +456,68 @@ def _canonical_sha(data: dict[str, Any]) -> str:
     return _sha(json.dumps(data, sort_keys=True, separators=(",", ":")).encode())
 
 
-def _binding(bundle: dict[str, Any]) -> str:
+def _binding(bundle: dict[str, Any], workflow: dict[str, Any] | None = None) -> str:
     """Bind the page and its pre-publication receipts. Shared files are checked at promotion."""
     live = f"plans/teacher-reads/live-checks/{bundle['page']}.json"
     files = {path: digest for path, digest in bundle.get("files", {}).items() if path != live}
+    if workflow and any(
+        step["id"] == "owner_read" and step["required_for_publish"] is False for step in workflow["steps"]
+    ):
+        files.pop(f"plans/teacher-reads/owner-reads/{bundle['page']}.json", None)
     return _canonical_sha({**bundle, "files": files, "shared": {}})
 
 
+def _workflow(raw: bytes) -> dict[str, Any]:
+    workflow = _json(raw)
+    faults, _ = teacher._validate_workflow_dict("workflow", workflow)
+    if faults:
+        raise ValueError(faults[0])
+    return workflow
+
+
+def _requirements(raw: bytes) -> dict[str, Any]:
+    """What a workflow demands before publication, without optional steps, mentions of them and the change log."""
+    workflow = _workflow(raw)
+    required = {s["id"]: s for s in workflow["steps"] if s.get("required_for_publish") is True}
+    steps = []
+    for step in required.values():
+        step = {**step, "needs": [sid for sid in step.get("needs", []) if sid in required]}
+        if "redo" in step:
+            repeated = [sid for sid in step["redo"]["invalidates"] if sid in required]
+            step["redo"] = {**step["redo"], "invalidates": repeated}
+        steps.append(step)
+    return {**{k: v for k, v in workflow.items() if k != "removed_steps"}, "steps": steps}
+
+
+def site_steps(root: Path, page: str, workflow: dict[str, Any], rec: dict[str, Any]) -> set[str]:
+    """Steps with a recorded time and a non-empty file here. teacher.check_all judges their order and content."""
+    times = rec.get("step_timestamps")
+    proved = set()
+    for step in workflow["steps"]:
+        proof = step["proof"]
+        if proof["kind"] not in SITE_PROOFS or not isinstance(proof.get("path"), str) or not isinstance(times, dict):
+            continue
+        name, err = teacher._resolve_step_proof_path(proof["path"], page, root)
+        if err or not name or teacher.parse_utc_timestamp(times.get(step["id"])) is None:
+            continue
+        file = _path(root, Path(name))
+        if file.is_file() and file.read_bytes().strip():
+            proved.add(step["id"])
+    return proved
+
+
 def publication_proof(
-    publication: dict[str, Any], workflow: dict[str, Any], page: str, rec: dict[str, Any], bundle: dict[str, Any]
+    publication: dict[str, Any],
+    workflow: dict[str, Any],
+    page: str,
+    rec: dict[str, Any],
+    bundle: dict[str, Any],
+    site: set[str],
 ) -> dict[str, str]:
-    """The publisher owns this result. The product binds it to all applicable steps and exact inputs."""
+    """Bind the publisher's result to the exact inputs. Each step needs the publisher or, for a file, the site."""
     from lu_machinery.api import page_history
 
-    required = {s["id"] for s in workflow["steps"] if s["required_for_publish"]}
+    required = {s["id"] for s in workflow["steps"] if s.get("required_for_publish") is True}
     if not {"teacher_read", "final_read", "publish"} <= required or "version" in required:
         raise ValueError("incomplete or circular publication workflow")
     if not teacher._page_requires_owner_read(page, workflow, rec):
@@ -478,9 +528,14 @@ def publication_proof(
     if not isinstance(head, str) or not re.fullmatch("[0-9a-f]{40}", head):
         raise ValueError("missing publication head")
     result = page_history.publication_result(head, publication["steps"].items())
-    if result != publication or result["verdict"] != "proved" or required - result["steps"].keys():
-        raise ValueError("not all publication steps proved")
-    return {"head": head, "sha256": _canonical_sha(result), "inputs_sha256": _binding(bundle)}
+    if result != publication:
+        raise ValueError("damaged publisher proof")
+    if unproved := sorted(sid for sid, state in result["steps"].items() if state != "proved"):
+        raise ValueError(f"publisher has not proved {', '.join(unproved)}")
+    filed = {s["id"] for s in workflow["steps"] if s["proof"]["kind"] in SITE_PROOFS}
+    if missing := required - result["steps"].keys() - (site & filed):
+        raise ValueError(f"no proof for {', '.join(sorted(missing))}")
+    return {"head": head, "sha256": _canonical_sha(result), "inputs_sha256": _binding(bundle, workflow)}
 
 
 def _release(root: Path, page: str) -> dict[str, str]:
@@ -488,7 +543,8 @@ def _release(root: Path, page: str) -> dict[str, str]:
     from lu_machinery.api import page_history
     from lu_machinery.state_paths import batch_state_dir
 
-    workflow = _json(teacher.workflow_path_for_page(page, root).read_bytes())
+    source = teacher.workflow_path_for_page(page, root)
+    workflow = _workflow(source.read_bytes())
     rec = _json(teacher.record_path(page, root).read_bytes())
     faults = teacher.validate_record_data(page, rec)
     if faults:
@@ -498,11 +554,19 @@ def _release(root: Path, page: str) -> dict[str, str]:
     except page_history.HistoryError as exc:
         raise ValueError("publication proof unavailable") from exc
     actual, _ = _snapshot(root, page)
-    proof = publication_proof(publication, workflow, page, rec, actual)
+    proof = publication_proof(publication, workflow, page, rec, actual, site_steps(root, page, workflow, rec))
     proved, _ = _snapshot(root, page, proof["head"])
-    if _binding(actual) != _binding(proved) or actual["shared"] != proved["shared"] or actual["baseline"] is not None:
+    # A later optional step changes the bytes of the workflow, not what this page had to prove.
+    name = str(source.relative_to(root))
+    if _requirements(source.read_bytes()) == _requirements(_git(root, "show", f"{proof['head']}:{name}")):
+        proved["shared"][name] = actual["shared"][name]
+    if (
+        _binding(actual, workflow) != _binding(proved, workflow)
+        or actual["shared"] != proved["shared"]
+        or actual["baseline"] is not None
+    ):
         raise ValueError("publisher proved a different page or proof set")
-    errors, _ = teacher.check_all(root=root, base_ref=None, no_dist=True)
+    errors, _ = teacher.check_all(root=root, base_ref="origin/main", no_dist=True)
     if errors:
         raise ValueError(errors[0])
     return proof
@@ -557,6 +621,17 @@ def _check_restored_inputs(root: Path, page: str, former: dict[str, Any], ref: s
     return meta
 
 
+def _bound(root: Path, row: dict[str, Any], bundle: dict[str, Any]) -> bool:
+    """Older releases bound the owner receipt. Keep checking those exact bytes after a workflow change."""
+    expected = row.get("proof", {}).get("inputs_sha256")
+    if not isinstance(expected, str):
+        return False
+    if expected == _binding(bundle):
+        return True
+    workflow = _workflow(teacher.workflow_path_for_page(bundle["page"], root).read_bytes())
+    return expected == _binding(bundle, workflow)
+
+
 def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, Any] | None, ref: str) -> bool:
     """Check history against the trusted tree and return whether this is an exact restoration."""
     row = record["selected"]
@@ -568,7 +643,7 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
     was_pending = before.get("version", "").startswith("draft of ")
     if not pending and row["version"] != "0.9":
         bundle, _ = _snapshot(root, page)
-        if not row.get("proof") or row["proof"]["inputs_sha256"] != _binding(bundle) or bundle["baseline"] is not None:
+        if not _bound(root, row, bundle) or bundle["baseline"] is not None:
             raise ValueError("missing proof or changed release inputs")
     if restore:
         if restore["state"] != "former" or _selected(restore) != row:
@@ -590,7 +665,7 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
         raise ValueError("history changed without an exact exchange")
     for item in record["kept"]:
         meta, _ = _load(root, page, item["sha256"], item.get("bundle_sha256"))
-        if item["version"] != "0.9" and (not item.get("proof") or item["proof"]["inputs_sha256"] != _binding(meta)):
+        if item["version"] != "0.9" and not _bound(root, item, meta):
             raise ValueError("unbound proof on kept release")
     if restore:
         _check_restored_inputs(root, page, restore, ref)

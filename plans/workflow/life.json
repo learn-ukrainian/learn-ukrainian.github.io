@@ -341,7 +341,7 @@
     },
     {
       "id": "teacher_read",
-      "title": "Gemini Neon reads the finished page with the private tutor text and the plan",
+      "title": "Gemini Neon, or Claude Opus when Neon wrote or edited the page, reads the finished page with the private tutor text and the plan",
       "required_for_publish": true,
       "required_since": "2026-12-26",
       "needs": ["source_check"],
@@ -391,7 +391,7 @@
     },
     {
       "id": "teacher_reread",
-      "title": "Gemini Neon rereads changed text until every point is settled",
+      "title": "The same teacher rereads changed text until every point is settled",
       "required_for_publish": true,
       "required_since": "2026-12-26",
       "needs": ["source_check", "teacher_repairs"],

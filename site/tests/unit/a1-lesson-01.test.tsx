@@ -9,8 +9,8 @@ import FillIn from '@site/src/components/FillIn';
 import GroupSort from '@site/src/components/GroupSort';
 import Handwriting from '@site/src/components/Handwriting';
 import HandwritingGuide from '@site/src/components/HandwritingGuide';
-import { letterGuides } from '@site/src/components/letterGuides';
-import { handwritingImage, layoutHandwriting, letterImage, strokeTimes } from '@site/src/components/letterStrokes';
+import { LETTER_DRAWINGS, letterGuides } from '@site/src/components/letterGuides';
+import { handwritingImage, layoutHandwriting, letterImage, strokeStart, strokeTimes } from '@site/src/components/letterStrokes';
 import ImageToLetter from '@site/src/components/ImageToLetter';
 import LetterGrid from '@site/src/components/LetterGrid';
 import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
@@ -137,8 +137,8 @@ describe('A1 lesson 1: what the learner reads', () => {
     expect(source('trail-post/frame/TrailPostA1Frame.astro')).toContain(
       "{(!isCourse || canonicalPath.startsWith('/preview/')) && <meta name=\"robots\" content=\"noindex, nofollow\" />}",
     );
-    const tags = [...source('trail-post/lesson/LessonExercise.astro').matchAll(/<(Quiz|FillIn|GroupSort|ImageToLetter|WatchAndRepeat|CountSyllables|Anagram|Order|DialogueBox)\b[^>]*?\/>/g)];
-    expect(tags.length).toBe(9);
+    const tags = [...source('trail-post/lesson/LessonExercise.astro').matchAll(/<(Quiz|FillIn|GroupSort|ImageToLetter|WatchAndRepeat|CountSyllables|DivideWords|Anagram|Order|DialogueBox|TrueFalseQuestion|UnjumbleQuestion)\b[^>]*?\/>/g)];
+    expect(tags.length).toBe(12);
     for (const [tag, name] of tags) expect(tag).toContain(/Quiz|FillIn|GroupSort/.test(name) ? ' englishOnly ' : 'isUkrainian={false}');
   });
 });
@@ -361,9 +361,126 @@ describe('A1 lesson 1: handwriting', () => {
     expect(() => layoutHandwriting('ы')).toThrow('No handwriting');
   });
 
+  test('defect class: a taught letter, small or capital, does not reach the next one, whichever two a later lesson writes together', () => {
+    /** Where the parts of a stroke meet: its start, its end and each point between two curves. */
+    const points = (d: string, left: number) => {
+      let [x, y] = [0, 0];
+      return [...d.matchAll(/([MLCVHh])([^MLCVHh]+)/g)].map(([, command, rest]) => {
+        const values = rest.match(/-?[\d.]+/g)!.map(Number);
+        if (command === 'V') y = values[0];
+        else if (command === 'H') x = values[0];
+        else if (command === 'h') x += values[0];
+        else [x, y] = values.slice(-2);
+        return [x + left, y];
+      });
+    };
+    const taught = Object.keys(LETTER_DRAWINGS);
+    expect(taught).toEqual(expect.arrayContaining([...'АМТОУКІЛЦНСЕПРИВХДГЗБЙЯЬ']));
+    const small = taught.map((capital) => capital.toLowerCase());
+    for (const one of [...taught.filter((letter) => letter !== 'Ь'), ...small]) { // no word begins with ь
+      const count = layoutHandwriting(one).strokes.length;
+      // After о, в and ь the letters that are not redrawn yet count too: ш began at the writing line and left a gap.
+      for (const two of /[овь]/.test(one) ? alphabet.map(({ lower }) => lower) : small) {
+        const { strokes } = layoutHandwriting(one + two);
+        const [x, y] = points(strokes[count].d, strokes[count].x)[0];
+        const gaps = strokes.slice(0, count).flatMap(({ d, x: left }) => points(d, left)).map(([px, py]) => Math.hypot(px - x, py - y));
+        expect(Math.min(...gaps), one + two).toBeLessThan(1);
+        // о, в and ь are joined to л, м, я and ґ from the writing line; from the side, о would look like а.
+        if (/[овь]/.test(one)) expect(y, one + two).toBe(/[лмяґ]/.test(two) ? 60 : 42);
+        if (one === 'о' && /[лмя]/.test(two)) {
+          const oval = Math.max(...strokes.slice(0, count).flatMap(({ d, x: left }) => points(d, left)).map(([px]) => px));
+          expect(strokes[count].x, `the hook of ${two} touches о`).toBeGreaterThan(oval + 3);
+        }
+      }
+    }
+  });
+
+  test('defect class: capital Б is drawn with the rounded part before the bar on the top line', () => {
+    const ends = layoutHandwriting('Б').strokes.map(({ d }) => strokeStart(d)[1] < 30 && /H42$/.test(d) ? 'bar' : strokeStart(d)[1] > 30 ? 'round' : 'stem');
+    expect(ends).toEqual(['stem', 'bar', 'round']);
+    const arrows = LETTER_DRAWINGS.Б.capital!.map(([d]) => strokeStart(d)[0]);
+    expect(arrows.indexOf(Math.max(...arrows)), 'the arrow on the right is the third').toBe(2);
+  });
+
+  test('defect class: в or ь closes its oval before an upper join or stays open at the end of a word, or the pen writes the top of an oval twice', () => {
+    const first = (text: string) => layoutHandwriting(text).strokes[0].d;
+    for (const one of 'вь') {
+      for (const two of ['', '.', ' а', 'л', 'м', 'я', 'ґ']) expect(first(one + two), one + two).toMatch(/ 10 (42|50)$/); // back on the stem
+      for (const { lower: two } of alphabet.filter(({ lower }) => !'лмяґ'.includes(lower))) expect(first(one + two), one + two).toMatch(/ 16 43 C[^C]* 26 42$/);
+    }
+    // Lesson 1 is finished and keeps its joins; after о, в and capitals without a stroke to the right the pen is lifted.
+    for (const one of [...'овьбБВГДЗІОРУ']) for (const two of [...'адосб']) {
+      const alone = layoutHandwriting(two).strokes.map(({ d }) => d);
+      const joined = layoutHandwriting(one + two).strokes.map(({ d }) => d);
+      expect(joined.slice(-alone.length), one + two).toEqual(alone);
+      expect(joined, one + two).toHaveLength(layoutHandwriting(one).strokes.length + 1 + alone.length);
+    }
+  });
+
+  test('defect class: a letter touches the one before it above the middle line, as в touched Р, or a capital after a capital loses its own start', () => {
+    /** Points along the part of a stroke above the middle line, as the reader sees it, with the slant. */
+    const upper = ({ d, x: left }: { d: string; x: number }) => {
+      let [x, y] = [0, 0];
+      return [...d.matchAll(/([MLCVHh])([^MLCVHh]+)/g)].flatMap(([, command, rest]) => {
+        const values = rest.match(/-?[\d.]+/g)!.map(Number);
+        const start = [x, y];
+        const path = command === 'V' ? [x, values[0]] : command === 'H' ? [values[0], y] : command === 'h' ? [x + values[0], y] : values;
+        [x, y] = path.slice(-2);
+        if (command === 'M') return [];
+        const [a, b] = path.length === 6 ? [path.slice(0, 2), path.slice(2, 4)] : [start, [x, y]];
+        return Array.from({ length: 21 }, (_, step) => step / 20)
+          .map((t) => [0, 1].map((n) => (1 - t) ** 3 * start[n] + 3 * (1 - t) ** 2 * t * a[n] + 3 * (1 - t) * t * t * b[n] + t ** 3 * [x, y][n]))
+          .filter(([, height]) => height <= 36).map(([px, height]) => [px + left - Math.tan((25 * Math.PI) / 180) * height, height]);
+      });
+    };
+    const taught = Object.keys(LETTER_DRAWINGS);
+    for (const one of taught.filter((letter) => letter !== 'Ь')) { // no word begins with ь
+      const count = layoutHandwriting(one).strokes.length;
+      for (const two of taught) {
+        const small = layoutHandwriting(one + two.toLowerCase()).strokes;
+        const alone = layoutHandwriting(two.toLowerCase()).strokes; // without the stroke that leads to it
+        const first = small.slice(0, count).flatMap(upper);
+        const second = alone.flatMap(({ d }) => upper({ d, x: small.at(-1)!.x }));
+        const gaps = first.flatMap(([x, y]) => second.map(([px, py]) => Math.hypot(px - x, py - y)));
+        expect(Math.min(...gaps), one + two.toLowerCase()).toBeGreaterThan(4.5); // the line is 2.8 wide
+        expect(layoutHandwriting(one + two).strokes.slice(count).map(({ d }) => d), one + two).toEqual(layoutHandwriting(two).strokes.map(({ d }) => d));
+      }
+    }
+  });
+
+  test.each([
+    { letters: 'ПРИВХД', words: ['хто', 'він', 'вода', 'привіт'], figures: 6 * 4 + 4 },
+    { letters: 'ГЗБЙЯЬ', words: ['хліб', 'магазин', 'добрий'], figures: 6 * 4 - 1 + 3 }, // ь has no capital
+  ])('defect class: the guide of a letter is cut by the edge of its drawing, or capital Р closes on its stem, $letters', ({ letters, words, figures }) => {
+    const numbers = (d: string) => d.match(/-?[\d.]+/g)!.map(Number);
+    const { container } = render(<HandwritingGuide letters={letterGuides(...letters)} words={words} />);
+    const drawings = [...container.querySelectorAll('svg[role="img"]')];
+    expect(drawings).toHaveLength(figures);
+    for (const drawing of drawings) {
+      const label = drawing.getAttribute('aria-label')!;
+      const [left, top, width, height] = drawing.getAttribute('viewBox')!.split(' ').map(Number);
+      for (const number of [...drawing.querySelectorAll('text')].filter(({ textContent }) => /^\d$/.test(textContent!))) {
+        const [x, y] = ['x', 'y'].map((name) => Number(number.getAttribute(name)));
+        expect(Math.min(x - 3 - left, left + width - x - 3, y - 7 - top, top + height - y), `${label}, ${number.textContent}`).toBeGreaterThanOrEqual(3);
+      }
+      // V has one height, H and h have none, and in the others every second number is one; a curve stays within its points.
+      const heights = [...drawing.querySelectorAll('g > path[class*="stroke"]')].flatMap((path) =>
+        path.getAttribute('d')!.match(/[MLCV][^MLCVHh]+/g)!.flatMap((command) => numbers(command).filter((_, index) => command[0] === 'V' || index % 2)));
+      expect(Math.max(...heights), label).toBeLessThan(top + height);
+    }
+    const [stem, round] = layoutHandwriting('Р').strokes.map(({ d }) => numbers(d));
+    expect(round.at(-2)! - stem[0]).toBeGreaterThan(5);
+    expect(round.at(-1)).toBeLessThan(36);
+  });
+
   test('defect class: a letter redrawn for a later lesson changes the approved pictures of lesson 1, or that lesson shows the former drawing', () => {
     const digest = createHash('sha256').update(alphabet.map(({ handwriting }) => handwriting).join('\n')).digest('hex');
     expect(digest, 'keep the former drawing in FORMER_GLYPHS').toBe('caff43e949b684eb86600085706dbc20039f3fab2f7cd693f14a4d4dc9589a3f');
+    // The guide and the practice of lesson 1 draw with the shared letters and joins.
+    const { letters, words } = exercises.writeGuide;
+    const drawn = [...letters.flatMap(({ capital, small, next }) => [capital, small, small + next]), ...words, ...exercises.write.letters, exercises.write.copy];
+    const shown = [drawn.map((text) => layoutHandwriting(text)), letters.map(({ capital }) => LETTER_DRAWINGS[capital]), exercises.handLetters.map(({ emoji }) => emoji), exercises.handWords.map(({ image }) => image)];
+    expect(createHash('sha256').update(JSON.stringify(shown)).digest('hex'), 'lesson 1 is finished: its guide and practice stay as they are').toBe('5225261b6fef8c96f5b02505932f210a5fd850c8119ccc0f81fece45b3bcb1ad');
     expect(letterImage('Н н')).not.toBe(handwritingImage('Н н'));
     const lessons = resolve(__dirname, '../../src/data/a1/lessons');
     const former = readdirSync(lessons, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.ts') && readFileSync(resolve(lessons, file), 'utf8').includes('handwritingImage'));
@@ -381,7 +498,7 @@ describe('A1 lesson 1: handwriting', () => {
       const goal = container.querySelector(screen.getByRole('link', { name }).getAttribute('href')!);
       expect(goal, name).toHaveAttribute('data-activity', place);
     }
-    expect(() => letterGuides('А', 'Ж')).toThrow('“Ж”');
+    expect(() => letterGuides('А', '?')).toThrow('“?”');
   });
 
   test('defect class: the drawing does not write itself, its strokes overlap in time, or the pen is too fast to follow', () => {
@@ -436,7 +553,7 @@ describe('A1 lesson page: one template for every lesson', () => {
   test('defect class: a kind of exercise or block is allowed in the data but the page shows nothing for it', () => {
     const types = source('trail-post/lesson/lesson.ts');
     const kinds = [...types.matchAll(/\| Task<'([a-z-]+)'/g)].map((match) => match[1]);
-    expect(kinds).toHaveLength(14);
+    expect(kinds).toHaveLength(17);
     for (const kind of kinds) expect(source('trail-post/lesson/LessonExercise.astro')).toContain(`task.kind === '${kind}' && <`);
     const fields = [...types.slice(types.indexOf('export type LessonBlock'), types.indexOf('export interface LessonPart')).matchAll(/^ {2}\| \{ (\w+)/gm)].map((match) => match[1]);
     expect(fields).toHaveLength(14);

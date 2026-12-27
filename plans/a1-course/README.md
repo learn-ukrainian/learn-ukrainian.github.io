@@ -111,7 +111,7 @@ the unit sequence, and the grammar and words taught earlier.
 ## How a lesson is made
 
 The exact ordered workflow and its proof records live in [`plans/workflow/a1.json`](../workflow/a1.json). A step without
-its record stops the next one, and a step can only be removed with a link to the owner's decision.
+its record stops any step that depends on it. Removing a step or making it optional requires a link to the owner's decision.
 
 Owner readings and workflow decisions link one full GitHub comment URL (`#issuecomment-<ID>` or `#discussion_r<ID>`)
 with an explicit non-negated owner approval line naming the page and fingerprint (or workflow file and step). Because
@@ -133,16 +133,20 @@ main server (`LEARN_UKRAINIAN_SERVER_ROLE=main-server`).
 | 9. Repair each confirmed problem from both readings or record evidence for declining it in `plans/teacher-reads/` | page worker |
 | 10. Check each repair again until the problem is resolved | the reader who raised the point |
 | 11. Review the finished page as a learner on a phone and computer, try every exercise right and wrong, play every recording and give the independent review of record | a different Gemini Neon reviewer |
-| 12. Read lessons 1–4, 10, 27, 56, 84 and 108 and any lesson with an open question for the owner | the owner |
-| 13. Freeze and publish the lesson after the review of record and any required owner approval | publisher |
-| 14. Check the public page and record the result with `record-live` | Gemini Neon |
+| 12. Freeze and publish the lesson after the final reading, once all publication checks pass | publisher |
+| 13. Check the public page and record the result with `record-live` | Gemini Neon |
+| 14. Read the lesson after it goes public | the owner |
 
 For step 7, `scripts/review/teacher_read.py prepare --parts` writes one order for each group of
 sections. Each order includes every exercise item, tiled phone pictures, the plan, prior and next lessons and standing decisions. Ask whether a heading or English explanation could
 be mistaken for a grammar term or mislead a beginner. Report doubts about the plan separately. Sound is checked
 in step 6. Only the fingerprint of the private tutor instructions goes in the repository.
 
-Before step 13, CI checks the teacher record, any required owner record and the sound receipt.
+Before step 12, CI checks the teacher record and the sound receipt.
+If the owner needs to decide a question about lesson content, add an unchecked item to the lesson ticket to hold
+publication, route it through `claude-cto` and close it once the owner answers. Clear `owner_question` in the
+teacher record once the answer is in. Notes in `about_plan` go on the list for the next edition of the plan
+and do not hold publication.
 The publisher checks open conditions with a fresh copy of the issue, PR and all pages of review threads.
 `gh pr view` omits threads. A missing list stops publication, and an empty list means there are no threads.
 Set `issue` and `pr` to their numbers and `out` to a private scratch directory outside the checkout.
@@ -173,8 +177,8 @@ jq -e --slurpfile pages "$out/thread-pages.json" '
 
 **Replacing even one word recording** makes step 6 and every later step outdated, even when the text
 fingerprint stays the same. Run `.venv/bin/python -m scripts.a1_course.check N --receipts` for lesson N.
-The new receipt records `sound_recorded_at` and renews only step 6. Repeat steps 7–14 in order, including
-step 12 when it applies. Record the new teacher reading time with `--recorded-at`. A lesson on the
+The new receipt records `sound_recorded_at` and renews only step 6. Repeat steps 7–13 in order.
+Record the new teacher reading time with `--recorded-at`. A lesson on the
 pre-check list must leave that list when its sound changes. The live check for a previous publication
 stays on file until the new page is public. Check the new page then and record the result with `record-live`.
 
@@ -208,7 +212,7 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Exercises | one right answer, a key that agrees with the recording, feedback for each answer, no answer shown before |
 | Handwriting | a teaching part directly before each practice of joined letters, with every letter that is practised alone and two or three words |
 | Links | each link and video opens (outside addresses are asked once, with `--receipts`); a letter card has the video of its own letter |
-| Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; only a whole line that no person has recorded may be in our computer-made voice, and the page says so; none is lost, silent, cut, late or much louder than the others |
+| Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; only a whole line that no person has recorded may be in our computer-made voice, and the page says so; none is lost, silent, cut, late or much louder than the others; up to five words may stand without a recording, each with its reason in `voices.tsv` |
 | Sounds | each recording clearly says its word: no і for и, no и for і or е, no а for a weak о, no hard ґ for г, no soft consonant before е or и, no missing end; two words that an exercise asks to tell apart by ear differ clearly and are said by one speaker |
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
 | Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
@@ -249,6 +253,51 @@ words: of 322 single words by Anna Ohoiko and on Commons with the right stress, 
 «дя́кувати». Of 26 wrong stresses that were put on recordings it had not met, it found 25. That it listens and does not
 only guess was tried with 60 pairs of syllables that make no word: the same letters, once with the first and once with
 the second stressed. Its answer moved the right way in 58 pairs. It hears a stress only where the page marks one.
+
+Its doubt is only a note, which `--receipts` prints, and nobody has to listen when the file is in this table and, by its
+SHA-256, in `MISHEARD` in `scripts/a1_course/vowels.py`, and the model hears exactly the stress that the table names. A new
+cut of the same recording is another file and needs its own row.
+
+Recordings the stress model mishears:
+
+| File | SHA-256 begins | Printed | It hears | By | First vowel, second vowel |
+| --- | --- | --- | --- | ---: | --- |
+| Lesson 2, `diakuiu.mp3`, Anna Ohoiko; the owner of the course listened | `e4aff973c3c9` | дя́кую | дяку́ю | 24.5 | the recording of the next row, cut a little shorter |
+| Lesson 4, `diakuiu.mp3`, Anna Ohoiko | `937cf731e43d` | дя́кую | дяку́ю | 24.4 | −17 and −23 dB, 258 and 165 Hz |
+| Lesson 4, `diakuiu-do-pobachennia.mp3`, Anna Ohoiko, the same recording | `6ade1bd0acae` | дя́кую | дяку́ю | 21.7 | −17 and −23 dB, 258 and 165 Hz |
+| Lesson 5, `thanks.mp3`, Anna Ohoiko, «Ду́же дя́кую!» | `976c5e41883c` | дя́кую | дяку́ю | 22.6 | −17 and −22 dB, 198 and 162 Hz |
+| Lesson 6, `thanks.mp3`, Anna Ohoiko | `f59b168a8ac5` | дя́кую | дяку́ю | 25.3 | −14 and −20 dB, 258 and 167 Hz |
+| Lesson 6, `warm.mp3`, Anna Ohoiko, «Ду́же дя́кую!» | `98687dea7b15` | дя́кую | дяку́ю | 28.1 | −16 and −22 dB, 198 and 163 Hz |
+| Lesson 12, `yaka-mova.mp3`, computer voice, «Яка́ це мо́ва?» | `35bac9190e2f` | яка́ | я́ка | 31.6 | −15 and −14 dB, 219 and 291 Hz; the second is almost twice as long |
+| Lesson 12, `which.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-essential/), «Яки́й? Яка́? Яке́? Які́?» | `64804dc0b0b0` | яка́ | я́ка | 14.1 | −13 and −16 dB, 205 and 186 Hz; the second is more than twice as long |
+| Lesson 15, `zoshyt.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-education/) | `233c983cfd6b` | зо́шит | зоши́т | 4.6 | −13.6 and −22.7 dB, 188 and 186 Hz |
+| Lesson 17, `zoshyt.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-education/) | `59130733e7f6` | зо́шит | зоши́т | 8.5 | −13.3 and −22.4 dB, 188 and 186 Hz |
+
+ULIF entry 87918 gives only зо́шит. For this word the measurements use 50 ms windows starting at 220 and 470 ms in
+lesson 15 and at 190 and 440 ms in lesson 17.
+
+In «дя́кую» the first vowel is louder and higher, so the stress is on it. In «яка́» the second is much longer, in the first
+file also higher and louder, and ULIF gives яка́ as the only stress. The model makes the same mistake in one more right
+recording: `Uk-дякую.ogg` by Halia Raptova on Commons (−14 and −21 dB, 193 and 174 Hz). In ULIF дя́кую is “thank you”; дяку́ю belongs to another verb, дякува́ти “to be a church
+cantor”. A new row needs the same proof: the measured loudness and pitch of the file, and ULIF. For a recording by Anna
+Ohoiko the link to her page and the only stress that ULIF gives are enough, because the course trusts her stress.
+
+In the same `which.mp3` the и of «який» measures 0.4 Bark from her і. The й after it pulls it there, and the word is right.
+`NEAR_Y` in `scripts/a1_course/vowels.py` names this file by its SHA-256, so the check prints a note and no person has to listen.
+
+A word that nobody has recorded well gets a row in the lesson's `voices.tsv`: the word in the column `text`, `no recording`
+in the column `speaker`, the reason in the column `original`. The check then doesn't ask for its sound and prints the word and
+the reason at each run. It refuses a listen button that plays such a word, more than five such words in a lesson, a row of
+several words, two rows for one form and a row without a reason. Each form of a word on the page needs its own row. «В» and
+«у» do too: a recording or a row of one says nothing about the other.
+
+An exercise item and a letter card may then stand in print without a recording, if the line that would play has such a
+word: «Кафе́ відчи́нено?» has no recording when «відчи́нено» has none. A letter follows the word of its card. The item
+must be solvable from print. If an exercise has such an item, no text of that exercise may tell the learner to listen,
+also when other items of it play: not its heading, its instruction, a question, an option, a hint, a label or the
+feedback. A question needs the word in the question, the right option or the picture, not only in the feedback. A word
+to type needs a prompt with its meaning, not “Word 3”. An exercise about stress always needs its recordings. For every
+other line a missing recording stays a fault.
 
 For any other list of recordings: `.venv/bin/python -m scripts.a1_course.vowels list.tsv --page doubts.html`.
 
