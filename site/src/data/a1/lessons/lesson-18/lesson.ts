@@ -63,10 +63,10 @@ export const recordings = {
   toSay: line('Тре́ба сказа́ти.', 'I need to say it.'),
   excuse: shtooka('ви́бачити', 'to excuse'),
   rozumity: ohoiko('розумі́ти', 'to understand'),
-  permission: shtooka('мо́жна', 'may I'),
+  permission: shtooka('мо́жна', 'it’s allowed'),
   ask: shtooka('запита́ти', 'to ask a question'),
   say: shtooka('сказа́ти', 'to say'),
-  need: shtooka('тре́ба', 'need to'),
+  need: shtooka('тре́ба', 'it’s necessary'),
   znaty: ohoiko('зна́ти', 'to know'),
 };
 type Key = keyof typeof recordings;
@@ -93,14 +93,15 @@ const fits = { mii: 'a masculine noun', moia: 'a feminine noun', moie: 'a neuter
 function possessive(noun: Key, form: Form, reason: string, gap = false, reply?: Key) {
   const phrase = `${uk(form)} ${uk(noun)}`;
   return {
-    question: gap ? `Це ___ ${uk(noun)}.` : `Which form of “my” goes with ${uk(noun)}?`,
+    question: gap ? `${noun === 'foto' ? 'One photo. ' : ''}Це ___ ${uk(noun)}.` : `Which form of “my” goes with ${uk(noun)}${noun === 'foto' ? ' (one photo)' : ''}?`,
     options: forms.map(key => ({ text: uk(key), correct: key === form })),
-    optionWhy: forms.map(key => key === form ? `${reason} Це ${phrase}.` : `${uk(key)} goes with ${fits[key]}.`),
+    optionWhy: forms.map(key => key === form ? `${reason} Це ${phrase}.` :
+      noun === 'foto' && key === 'moi' ? 'That would mean several photos. This caption is for one.' : `${uk(key)} goes with ${fits[key]}.`),
     sounds: reply ? [sound(reply)] : [sound(form), sound(noun)],
   };
 }
 const captions = [
-  possessive('foto', 'moie', 'One photo is neuter.', false, 'photo'),
+  possessive('foto', 'moie', 'The word for photo is neuter.', false, 'photo'),
   possessive('sister', 'moia', 'The word for sister is feminine.', false, 'her'),
   possessive('parents', 'moi', 'The word for parents is plural.'),
   possessive('brat', 'mii', 'The word for brother is masculine.', false, 'brother'),
@@ -108,7 +109,7 @@ const captions = [
 const gaps = [
   possessive('syn', 'mii', 'The word for son is masculine.', true),
   possessive('mama', 'moia', 'The word for mum is feminine.', true, 'myMum'),
-  possessive('foto', 'moie', 'There’s one photo. Its noun is neuter.', true, 'photo'),
+  possessive('foto', 'moie', 'The word for photo is neuter.', true, 'photo'),
   possessive('children', 'moi', 'The word for children is plural, even with everyone in one photo.', true, 'kids'),
 ];
 
@@ -159,7 +160,7 @@ export const lesson: Lesson = {
   sounds: Object.fromEntries(keys.map(key => [key, sound(key)])),
   cover: {
     scene: cover,
-    lead: 'Nina Kovalenko sets two name badges on the desk. Her friend Olena slides an old photo across the desk. On the back someone has written “my sister Olena”.',
+    lead: 'Nina Kovalenko sets two name badges on the desk. Her friend Olena has brought an old photo. On the back someone has written “my sister Olena”.',
     text: [
       'Nina knows Olena has two brothers. Which one wrote the note?',
       'By the end you’ll be able to introduce the people in the photo, first as Olena and then as the person who wrote those words. You’ll need a pen and a sheet of paper.',
@@ -181,9 +182,9 @@ export const lesson: Lesson = {
         sounds: byText(relations.map(([key]) => key)),
       } },
       { heading: 'Two faces together' },
-      { p: 'Nina rests a finger on the woman in glasses. {isMum} “Is this Mum?” Olena answers {tak}, “yes”. There’s room for one more portrait on Nina’s sheet. {choice} “Mum or Dad.” Which one would you print?' },
+      { p: 'Nina rests a finger on the woman in glasses. {isMum} “Is this Mum?” Olena answers {tak}, “yes”. Nina wants to label the portraits one at a time. {choice} “Mum or Dad.” Which would you label first?' },
       { words: [{ ...cards('mama')[0], image: head('Mariia') }, { ...cards('tato')[0], image: head('Bohdan') }] },
-      { p: 'Under both faces together Olena writes {parents}, “parents”. For everyone in the print she needs just one word, {simia}, “family”.' },
+      { p: 'Under both faces together Olena writes {parents}, “parents”. In {father} the first syllable carries the stress. In {parents} it’s the last. For everyone in the print she needs just one word, {simia}, “family”.' },
     ] },
     { id: 'main-text', title: 'Who wrote the note?', blocks: [
       { scene: scene('bird-whistles') },
@@ -194,24 +195,24 @@ export const lesson: Lesson = {
         ['Olena', '{brotherName}', 'This is my brother Andrii.'],
         ['Nina', '{and-this}', 'And this?'],
         ['Olena', '**Це мої́ батьки́.**', 'These are my parents.'],
-        ['Nina', '«{note}»', '“This is my sister Olena.”'],
+        ['Nina reads', '{note}', 'This is my sister Olena.'],
         ['Olena', '{me}', 'Yes, that’s me!'],
       ] },
       { scene: back(false) },
       { p: 'Nina has just read someone else’s words aloud. Could either brother have written them?' },
-      { p: 'It’s your turn as Olena. With the conversation covered, can you introduce the man in green and give his name?' },
-      { pictures: [{ src: head('Andrii'), alt: 'The man in green on his own.', caption: 'Nina asks {who}' }] },
+      { p: 'It’s your turn as Olena. With the conversation covered, how would you answer Nina’s question {who} and give the man’s name?' },
+      { pictures: [{ src: head('Andrii'), alt: 'The man in green on his own.', caption: 'Andrii in green' }] },
       { p: 'Olena’s second turn gives you the line to check against.' },
     ] },
     { id: 'signature', title: 'The signature', blocks: [
-      { p: 'Nina can’t make out the name. {lost} “I don’t understand.” Which brother is it? {unknown} “I don’t know.” Then she moves her thumb.' },
+      { p: 'Nina can’t work out who wrote the note. {lost} “I don’t understand.” Which brother is it? {unknown} “I don’t know.” Then she moves her thumb.' },
       { scene: back(true) },
-      { p: 'There’s the name, {andrii}. Andrii wrote the note about {olena}. Now the two of them can introduce each other.' },
+      { p: 'There’s the name, {andrii}. Andrii wrote the note about {olena}. Now the two of them can introduce each other. The small portrait on the left shows who’s talking. The ring shows who’s being introduced.' },
       { pictures: [
-        { ...cue('Olena', ['Andrii']), caption: 'Olena speaks. Andrii has the ring.' },
-        { ...cue('Andrii', ['Olena']), caption: 'Andrii speaks. Olena has the ring.' },
+        { ...cue('Olena', ['Andrii']), caption: 'Olena speaks. Andrii is circled.' },
+        { ...cue('Andrii', ['Olena']), caption: 'Andrii speaks. Olena is circled.' },
       ] },
-      { p: 'The small portrait on the left shows who’s talking. As Olena you say {brother} “This is my brother.” As Andrii you say {her} “This is my sister.”' },
+      { p: 'As Olena you say {brother} “This is my brother.” As Andrii you say {her} “This is my sister.”' },
       { p: 'What if Olena points to the print itself? What if she points to both parents? A slip of paper over the second column gives you a chance to supply each caption first.' },
       { head: ['Noun', 'Caption'], table: [
         ['{brat}', '**Це мій брат.**'], ['{sister}', '**Це моя́ сестра́.**'],
@@ -219,13 +220,13 @@ export const lesson: Lesson = {
       ] },
       { heading: 'Four forms of “my”' },
       { p: 'The noun after “my” decides the form. It makes no difference who speaks. Both Olena and Andrii can point to Marko and say **мій брат**.' },
-      { p: 'You met three genders in lesson 15. For one person or thing, {mii} goes with a masculine noun, {moia} with a feminine noun and {moie} with a neuter noun. A photo is neuter. For a plural noun you need {moi}.' },
+      { p: 'You met three genders in lesson 15. For one person or thing, {mii} goes with a masculine noun, {moia} with a feminine noun and {moie} with a neuter noun. Here **фо́то** means one photo. The word is neuter. For a plural noun you need {moi}. The opening word **Це** stays the same for “This is” and “These are”.' },
       { p: 'How many families do you see? Just one. **Моя́ сім\'я́** means “my family”. The word for family is feminine and singular, even with seven people in the picture. **Мої́ батьки́** means “my parents”. The noun itself is plural.' },
-      { p: 'One ending can be deceptive. Olena can introduce Bohdan as **мій та́то** (“my dad”) or **мій ба́тько** (“my father”). Both nouns are masculine, though **та́то** ends in the same letter as **фо́то**.' },
+      { p: 'One ending can be deceptive. Olena can introduce Bohdan as **мій та́то** (“my dad”) or **мій ба́тько** (“my father”). Both nouns are masculine, though both end in the same letter as **фо́то**.' },
       { heading: 'A caption by ear' },
       { p: 'Here are the four nouns again, in the order of the questions. What would you put before each one?' },
       { row: [sound('foto'), sound('sister'), sound('parents'), sound('brat')] },
-      { exercise: { kind: 'quiz', name: 'The word before the noun', instruction: 'Play the four nouns above. Say each pair aloud, then choose the form of “my” for each noun.', questions: captions } },
+      { exercise: { kind: 'quiz', name: 'Choosing a form of “my”', instruction: 'Play each noun above and say it with the form of “my” that fits. Then choose that form below.', questions: captions } },
     ] },
     { id: 'captions', title: 'A second print', blocks: [
       { p: 'Olena has four short captions for the album. The portrait tells you whose words to read. The rings show who’s being introduced.' },
@@ -243,9 +244,9 @@ export const lesson: Lesson = {
       { p: 'One child is {child}. Two or more are {children}. The word changes quite a bit, so it helps to learn the two together. **Дити́на** is feminine whether the child is a boy or a girl. Which form of “my” would you use for one child? And for three?' },
       { exercise: {
         kind: 'sort', name: 'Four piles of captions',
-        instruction: 'Sort each noun under the form of “my” that fits it. For each pile, say a whole caption starting with Це.',
+        instruction: 'Sort each noun under the form of “my” that fits it. Here фо́то means one photo. For each pile, say a whole caption starting with Це.',
         groups: Object.fromEntries(forms.map(form => [uk(form), groups[form].map(key => ({
-          text: uk(key), why: `${uk(key)} is ${fits[form]}, so the pair is ${uk(form)} ${uk(key)}.`,
+          text: uk(key), why: key === 'foto' ? 'Here фо́то means one photo. The noun is neuter, so the pair is моє́ фо́то.' : `${uk(key)} is ${fits[form]}, so the pair is ${uk(form)} ${uk(key)}.`,
         }))])),
         sounds: byText(sorted),
       } },
@@ -253,22 +254,22 @@ export const lesson: Lesson = {
       { p: 'As Nina copies the label for the whole family, she nearly misses a mark in **сім\'я́**. The apostrophe stands between **м** and **я**. There’s a key for it below.' },
       { exercise: {
         kind: 'type', name: 'Four words for the album',
-        instruction: 'Move the piles out of view. Play each word and type what Anna says, without stress marks. Use the apostrophe key for “family”.',
+        instruction: 'Scroll until you can’t see the words above. Play each word and type what you hear, without stress marks. Use the apostrophe key for “family”.',
         items: dictation.map(key => ({ prompt: recordings[key].en, answers: [bare(uk(key))], sound: sound(key) })),
         rows: [[...'уені'], [...'ардж'], [..."ясм'"], [...'итбк']],
       } },
     ] },
     { id: 'hand', title: 'Two captions by hand', blocks: [
-      { p: 'On the album page the captions are in italics. Can you read *мій брат* and *мої батьки*? In the joined writing from lesson 8, the short curve above **й** and the two dots above **ї** help you tell the words apart.' },
+      { p: 'Can you read the two captions in italics here, *мій брат* and *мої батьки*? In the joined writing from lesson 8, the short curve above **й** and the two dots above **ї** help you tell the words apart.' },
       { scene: joined('мій брат') },
       { scene: joined('мої батьки') },
       { p: 'Your sheet of paper can be the back of the photo. With both models covered, can you write each caption once from memory? When you uncover them, check the marks above the letters, the gap between the words and the soft sign after **т** in **батьки́**.' },
-      { exercise: { kind: 'quiz', name: 'Fresh copies', instruction: 'Complete each caption by choosing the missing word. Then read the whole line aloud.', questions: gaps } },
+      { exercise: { kind: 'quiz', name: 'Fresh copies', instruction: 'Complete each caption by choosing the missing word. The photo caption is for one print. Then read the whole line aloud.', questions: gaps } },
     ] },
     { id: 'voices', title: 'Whose words?', blocks: [
       { p: 'Nina has two captions for the same face. One says “my brother” and the other says “my son”. Before she sticks either under Andrii’s portrait, she needs to know who wrote it.' },
       { exercise: {
-        kind: 'quiz', name: 'Behind the camera', questions: viewpoints,
+        kind: 'quiz', name: 'Who’s speaking?', questions: viewpoints,
         instruction: 'Start with the speaker on the left. Choose the word for the person or people in the rings. Then introduce them in a sentence.',
       } },
       { heading: 'Your four lines' },
@@ -281,21 +282,23 @@ export const lesson: Lesson = {
       { p: 'Andrii, the woman in red. **Це моя́ сестра́ Оле́на.**' },
       { p: 'Two checks for each line. Did your word for “my” fit the noun? Could the person you were playing really say it? If you have a photo of your own you’d like to use, which of those lines would you keep?' },
       { heading: 'Back at the evening class' },
-      { p: 'Two cards from lesson 10 have fallen out of the album. They’re for people you know. Which card would fit a man at the desk? Which would fit a woman?' },
+      { p: 'Two cards from lesson 10 have fallen out of the album. They’re for people you know. With the English covered, which card would fit a man at the desk? Which would fit a woman?' },
       { list: cards('tse-moia-znaioma', 'tse-mii-znaiomyi') },
       { p: 'Two new classmates are talking about the languages they know. One asks {and-ukrainian} “And Ukrainian?” The answer is {trokhy}, “a little”. How would you say you know a little too? {too} “Me too.”' },
-      { p: 'Nina’s help card from lesson 16 is still in her pocket. When she can’t follow Mariia’s instructions, she starts with {vybachte} “Excuse me!” Then {lost} “I don’t understand.” Finally {askFirst} “May I ask a question?”' },
+      { p: 'Nina’s help card from lesson 16 is still in her pocket. When she can’t follow the teacher’s instructions, she starts with {vybachte} “Excuse me!” Then {lost} “I don’t understand.” Finally {askFirst} “May I ask a question?”' },
       { p: 'Nina has two jobs left. She needs to ask who wrote a caption, then say the name aloud. Which line goes with which job?' },
       { row: [sound('toSay'), sound('toAsk')] },
-      { p: 'The question comes with **тре́ба запита́ти**, “need to ask”. For the name she needs **тре́ба сказа́ти**, “need to say”.' },
+      { p: 'The question comes with **тре́ба запита́ти**, “need to ask a question”. For the name she needs **тре́ба сказа́ти**, “need to say”.' },
     ] },
     { id: 'words', title: 'Words for the album', blocks: [
       { heading: 'To use' },
       { list: cards('simia', 'parents', 'brat', 'sister', 'syn', 'father', 'grandmother', 'grandfather', 'wife', 'child', 'children') },
       { heading: 'To recognise' },
       { p: 'One label under Mariia’s portrait reads {mother}, “mother”. Olena calls her {mama}, “mum”. The album cover says **роди́на**, “family, including close relatives”. Both **роди́на** and **сім\'я́** can describe the people in the big print.' },
+      { heading: 'The four forms of “my”' },
+      { head: ['Form', 'Meaning', 'Noun'], table: forms.map(key => [`{${key}}`, 'my', fits[key]]) },
       { heading: 'From earlier lessons' },
-      { list: cards('tato', 'mama', 'foto', 'mii', 'moia', 'moie', 'moi') },
+      { list: cards('tato', 'mama', 'foto') },
       { list: cards('excuse', 'rozumity', 'permission', 'ask', 'say', 'need', 'znaty') },
       { exercise: { kind: 'anagram', name: 'Three labels to restore', instruction: 'Rebuild each word from the letters. The recording gives you the word to spell.', items: spelling } },
       { p: 'Nina puts the big photo back in the album. The small one stays on the table. Which two people could Andrii introduce to her next?' },
@@ -309,7 +312,7 @@ export const lesson: Lesson = {
       `Halia Raptova reads ${new Intl.ListFormat('en').format(halia)}. Zhenia Muzyka reads ${link('andrii')} and ${link('olena')}. Nicolas Vion recorded them for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
       `Po ukraińsku (Andriana) reads ${link('foto')} for Lingua Libre ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The recordings from Wikimedia Commons and Ukrainian Lessons were trimmed and their volume adjusted.`,
       `The conversations also use a computer-made voice. HolosTTS uses [voices donated to Mozilla Common Voice Ukrainian](${holos}) ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
-      'Learn Ukrainian drew the album and the portraits. Two prints are based on objects in the Ivan Honchar Museum in Kyiv. The framed photo draws on [The Family of Pavlo Petrenko](https://honchar.org.ua/collections/detail/1180) by Panas Yarmolenko, 1941. The birds follow a [toy whistle](https://honchar.org.ua/collections/detail/1121) by Yurii Iliuk, Kosiv, 1995. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
+      'Learn Ukrainian drew the album and the portraits. Two of our drawings are based on objects in the Ivan Honchar Museum in Kyiv. The framed picture draws on [The Family of Pavlo Petrenko](https://honchar.org.ua/collections/detail/1180) by Panas Yarmolenko, 1941. The birds follow a [toy whistle](https://honchar.org.ua/collections/detail/1121) by Yurii Iliuk, Kosiv, 1995. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],
   },
 };
