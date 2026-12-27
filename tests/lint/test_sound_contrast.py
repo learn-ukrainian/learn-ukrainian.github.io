@@ -108,3 +108,28 @@ def test_absent_build_and_missing_recording_cannot_pass_as_distinct(tmp_path: Pa
     assert check(tmp_path)
     _page(tmp_path, "lesson", _activity(exchanges=[{"text": "first", "audioUrl": "/absent.wav"}]))
     assert any("absent.wav" in fault for fault in check(tmp_path))
+
+
+def test_practice_examples_cannot_share_recordings(tmp_path: Path) -> None:
+    (tmp_path / "one.mp3").write_bytes(b"one")
+    (tmp_path / "two.mp3").write_bytes(b"one")
+    practice = [{"audio": {"src": f"/{name}.mp3"}} for name in ("one", "two")]
+    _page(tmp_path, "practice", _activity(examples=["first", "second"], practice=practice))
+    assert any("first" in fault and "second" in fault for fault in check(tmp_path))
+    (tmp_path / "two.mp3").write_bytes(b"two")
+    assert check(tmp_path) == []
+
+
+def test_highlighting_preserves_the_space_between_words(tmp_path: Path) -> None:
+    (tmp_path / "hello.mp3").write_bytes(b"hello")
+    button = '<button data-say="/hello.mp3">{}</button>'
+    _page(tmp_path, "lesson", button.format("good day") + button.format("good <b>d</b>ay"))
+    assert check(tmp_path) == []
+
+
+def test_bad_activity_props_report_the_page_and_keep_checking(tmp_path: Path) -> None:
+    _page(tmp_path, "bad", '<astro-island props="[]">/bad.mp3</astro-island>')
+    _page(tmp_path, "later", '<button data-say="/missing.mp3">word</button>')
+    faults = check(tmp_path)
+    assert any("bad/index.html" in fault for fault in faults)
+    assert any("missing.mp3" in fault for fault in faults)

@@ -29,6 +29,13 @@ def _practice(value: Any, place: str) -> Iterator[Line]:
             yield from _practice(item, f"{place}[{index}]")
     if not isinstance(value, dict):
         return
+    examples, practice = value.get("examples"), value.get("practice")
+    if isinstance(examples, list) and isinstance(practice, list):
+        closing = all(row.get("closingRead") and row.get("afterCheck") for row in practice)
+        for example, row in zip(examples, practice, strict=False):
+            if audio := row.get("audio"):
+                bounds = (audio.get("audioStart"), audio.get("audioEnd")) if closing else WHOLE
+                yield place, example, audio["src"], bounds
     for index, media in enumerate(value.get("option_media") or []):
         if media and media.get("kind") == "audio":
             yield place, f"option {index + 1}", media["src"], (media.get("audioStart"), media.get("audioEnd"))
@@ -67,20 +74,31 @@ def _practice(value: Any, place: str) -> Iterator[Line]:
                 yield "text", key, item, WHOLE
 
 
-def _lines(html: str) -> Iterator[Line]:
+def _lines(html: str, page: Path, faults: list[str]) -> Iterator[Line]:
     soup = BeautifulSoup(html, "lxml")
     for hidden in soup.select("button[data-say] [aria-hidden=true]"):
         hidden.decompose()
     for button in soup.select("button[data-say]"):
-        text = button.get_text(strip=True)
+        text = button.get_text().strip()
         if not text:
             text = str(button.get("aria-label", "")).removeprefix("Play ")
         if text and not button.find_parent("astro-island"):
             yield "text", text, str(button["data-say"]), WHOLE
     for index, island in enumerate(soup.select("astro-island[props]")):
-        raw = json.loads(str(island["props"]))
-        props = {key: _decode_astro_prop(item) for key, item in raw.items()}
-        yield from _practice(props, f"activity {index + 1}")
+        place = f"activity {index + 1}"
+        try:
+            raw = json.loads(str(island["props"]))
+            if not isinstance(raw, dict):
+                raise ValueError("expected an object")
+            props = {key: _decode_astro_prop(item) for key, item in raw.items()}
+            for group, text, url, bounds in _practice(props, place):
+                if not isinstance(text, str) or not isinstance(url, str):
+                    raise ValueError("expected text and a recording URL")
+                if any(bound is not None and not isinstance(bound, int | float) for bound in bounds):
+                    raise ValueError("expected numeric clip times")
+                yield group, text, url, bounds
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:
+            faults.append(f"{page}: {place}: fix invalid audio properties ({exc})")
 
 
 def check(dist: Path) -> list[str]:
@@ -98,7 +116,7 @@ def check(dist: Path) -> list[str]:
         if not re.search(r"\.(?:mp3|m4a|og[ag]|opus|wav)\b", html, re.IGNORECASE):
             continue
         seen: dict[tuple[str, str, Bounds], tuple[str, str]] = {}
-        for group, text, url, bounds in _lines(html):
+        for group, text, url, bounds in _lines(html, page.relative_to(dist), faults):
             path = urlsplit(url).path
             if not url.startswith("/") or url.startswith("//") or not SOUND_FILE_RE.search(path):
                 continue  # remote podcasts aren't part of the build
@@ -108,8 +126,8 @@ def check(dist: Path) -> list[str]:
                 continue
             if file not in hashes:
                 hashes[file] = sha256_file(file)
-                if reason := BAD_RECORDING_HASHES.get(hashes[file]):
-                    faults.append(f"{page.relative_to(dist)}: replace {path}: {reason}")
+            if reason := BAD_RECORDING_HASHES.get(hashes[file]):
+                faults.append(f"{page.relative_to(dist)}: replace {path}: {reason}")
             label = re.sub(r"[^\w\u0301]+", " ", unicodedata.normalize("NFC", text).casefold()).strip()
             previous, address = seen.setdefault((group, hashes[file], bounds), (label, path))
             if previous != label:

@@ -4498,6 +4498,11 @@ def _missing_writer_fault(
     previous, err = _git_json_at_ref(root, base_ref, (RECORDS_DIR_REL / f"{page}.json").as_posix())
     if err:
         return err
+    if page == "a1/index" and previous == record:
+        entrance, err = _git_text_at_ref(root, base_ref, A1_ENTRANCE_PAGE_REL.as_posix())
+        if err:
+            return err
+        goes_public = entrance is None
     if goes_public or previous != record:
         return f"{page}: record the writer with --writer so the teacher reading can be checked for independence"
     return None
@@ -4826,7 +4831,11 @@ def check_all(
                 continue
             assert data is not None
             faults.extend(validate_record_data(rel_page, data, now=ref_now))
-            # Hidden pages too: their reading is committed before they go public.
+            # A staged receipt must name the writer before it can become a legacy record.
+            if base_ref is not None and _is_entrance_page(rel_page):
+                missing_writer = _missing_writer_fault(rel_page, data, root=root, base_ref=base_ref, goes_public=False)
+                if missing_writer:
+                    faults.append(missing_writer)
             faults.extend(_check_stand_in_teacher(rel_page, data, root))
             records[rel_page] = data
             if rel_page in waiting:
@@ -4977,7 +4986,7 @@ def check_all(
 
         if rec is not None:
             # Workflow lessons already require all three roles below.
-            if base_ref is not None and (wf_data is None or _is_entrance_page(page)):
+            if base_ref is not None and wf_data is None and not _is_entrance_page(page):
                 missing_writer = _missing_writer_fault(page, rec, root=root, base_ref=base_ref, goes_public=goes_public)
                 if missing_writer:
                     faults.append(missing_writer)

@@ -5019,3 +5019,27 @@ def test_entrance_cannot_hide_self_reading_by_omitting_writer_on_new_or_revised_
     assert any("writer" in fault for fault in faults())
     path.write_text(json.dumps(data | {"writer": VALID_ROLES["writer"]}))
     assert faults() == []
+
+
+def test_staging_a_hidden_entrance_cannot_grandfather_a_writerless_receipt(tmp_path: Path) -> None:
+    _init_git_repo(tmp_path)
+    _write_workflow(tmp_path)
+    page = "a1/index"
+    dist = tmp_path / "site/dist"
+    html = _write_a1_index(tmp_path, dist)
+    path, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE,
+        could_count=0, must=[], response=_answer(tmp_path, page), root=tmp_path,
+    )
+    assert not faults
+    source = tmp_path / tr.A1_ENTRANCE_PAGE_REL
+    source.rename(tmp_path / "draft.astro")
+    html.rename(tmp_path / "draft.html")
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "staged reading before publication")
+    (tmp_path / "draft.astro").rename(source)
+    (tmp_path / "draft.html").rename(html)
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert any("writer" in fault for fault in faults)
+    path.write_text(json.dumps(json.loads(path.read_text()) | {"writer": VALID_ROLES["writer"]}))
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
