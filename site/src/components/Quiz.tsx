@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { drawingSize } from './drawingSize';
 import styles from './Activities.module.css';
 import { parseMarkdown, ukrainianLang, useShuffledChoices } from './utils';
 import ActivityHelp from './ActivityHelp';
@@ -113,7 +114,7 @@ export function QuizQuestion({
   return (
     <div className={styles.quizQuestion} data-activity="quiz-question">
       <p className={styles.questionText}>{parseMarkdown(question)}</p>
-      {image && <img loading="lazy" src={image.src} alt={image.alt} className={styles.questionImage} />}
+      {image && <img {...drawingSize(image.src)} src={image.src} alt={image.alt} className={styles.questionImage} />}
       {host && hostUrl && (audioHost || videoHost) && (
         <div data-activity="listening-host">
           {audioHost

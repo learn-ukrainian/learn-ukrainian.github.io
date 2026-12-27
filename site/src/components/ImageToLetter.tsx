@@ -227,7 +227,6 @@ export default function ImageToLetter({
         {/* Large emoji, or the picture for an asset path (alt must not name the answer) */}
         {IMAGE_ASSET_PATH.test(item.emoji) ? (
           <img
-            loading="lazy"
             src={item.emoji}
             alt={item.alt ?? item.cue_image?.alt ?? (isUkrainian && isA1ActivityPage() ? 'Зображення' : 'Picture prompt')}
             className={directStyles.itlImage}
