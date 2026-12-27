@@ -137,6 +137,22 @@ def test_weak_vowels_may_come_near_each_other() -> None:
 
 
 @pytest.mark.parametrize(
+    ("text", "other", "wrong"),
+    [
+        ("я з канади", "я с канади", False),
+        ("з польщі", "с польщі", False),
+        ("я з америки", "я с америки", True),  # before a vowel or a voiced sound it stays voiced
+        ("я з німеччини", "я с німеччини", True),
+        ("мороз", "морос", True),
+        ("мороз кусає", "морос кусає", True),  # the end of a whole word does not lean on the next one
+    ],
+)
+def test_the_preposition_may_lose_its_voice_before_a_voiceless_sound(text: str, other: str, wrong: bool) -> None:
+    """Defect class: a person must listen to each good “з Кана́ди”; or “с” passes for “з” where the voice must stay."""
+    assert (other in one_sound_away(text, set())) is wrong
+
+
+@pytest.mark.parametrize(
     ("text", "places"),
     [("вода́", {3}), ("кит", {1}), ("До́брий день!", {1, 8}), ("Мене́ зва́ти …", {3, 7}), ("ім’я́", {3}), ("вода", set())],
 )
