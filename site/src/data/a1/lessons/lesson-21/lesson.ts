@@ -202,7 +202,7 @@ function joined(text: string) {
       ${strokes.map(({ d, x }) => `<path transform="translate(${x} 0)" d="${d}"/>`).join('')}</g>`,
   };
 }
-const link = (key: Key) => `[${/[.?]$/.test(uk(key)) ? `“${uk(key)}”` : uk(key)}](${recordings[key].source})`;
+const link = (key: Key) => `[${/[.?]$/.test(uk(key)) ? `«${uk(key)}»` : uk(key)}](${recordings[key].source})`;
 const by = (voice: string) => new Intl.ListFormat('en').format(keys.filter(key => recordings[key].voice === voice).map(link));
 
 export const lesson: Lesson = {
@@ -282,7 +282,7 @@ export const lesson: Lesson = {
     { id: 'prints', title: 'Fifty prints in a box', blocks: [
       { p: 'Olena’s box holds fifty loose prints. She’s numbering them in words on the back, so nobody can turn a 1 into a 7. Between the tens she needs two words, first the ten and then the unit, a number from 1 to 9. There’s a space between them and no hyphen.' },
       { heading: 'The first envelope, 21 to 29' },
-      { p: 'You can say each number along with the speaker. Only the second word changes. Then choose three of the numbers and write them on your sheet in words.' },
+      { p: 'You can say each number along with the speaker. Only the second word changes. Which three of the numbers can you then write on your sheet in words?' },
       { list: [21, 22, 23, 24, 25, 26, 27, 28, 29].map(n => ({ ...sound(keyOf(n)), en: String(n) })) },
       { heading: 'The second envelope, 31 to 39' },
       { p: 'This envelope is yours to number. Start with the ten.' },
