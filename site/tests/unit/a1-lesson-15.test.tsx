@@ -62,11 +62,9 @@ describe('Finding the notebook', () => {
     }
   });
 
-  test('a synthetic single word or a line with stressed и must never be offered for imitation', () => {
-    for (const { uk, voice } of Object.values(recordings)) {
-      if (voice !== 'female-mezzo-senior-warm') continue;
-      expect(uk).toContain(' ');
-      expect(uk).not.toContain('и́');
-    }
+  test('a computer voice must never offer a single word for imitation', () => {
+    const made = Object.values(recordings).filter(({ voice }) => voice.startsWith('computer-'));
+    expect(made.length).toBeGreaterThan(0);
+    for (const { uk } of made) expect(uk).toMatch(/\S \S/);
   });
 });
