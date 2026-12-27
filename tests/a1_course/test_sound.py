@@ -722,12 +722,48 @@ def test_a_known_vowel_beside_y_needs_no_person(file: str | None, distance: floa
     assert len(sound.stress_notes({"/which.mp3": fact})) == 1 - doubts  # said once, never lost
 
 
-def test_each_recording_the_stress_model_mishears_has_its_proof() -> None:
-    """Defect class: a recording is excused from the check of stress, and nobody can see why."""
-    text = (check.COURSE / "README.md").read_text(encoding="utf-8").partition("Recordings the stress model mishears:")[2]
+ASK, PUCK = "Чи це мій зо́шит?", "Як вас зва́ти?"
+EXTRA = {"by": -8.4, "away": 0.71, "instead": "як ваз звати"}  # the model writes a sound more, and knows no better spelling
+
+
+@pytest.mark.parametrize(
+    ("label", "change", "wrong", "doubts"),
+    [
+        (ASK, {}, 0, 0),  # the known mistake
+        (ASK, {"sha256": "0" * 64}, 0, 1),  # a file put in its place, under the same name and speaker
+        ("Чи це твій зо́шит?", {}, 0, 1),  # the same file under other words
+        (ASK, {"instead": "чи це мій зошет"}, 0, 1),  # another sound in the same recording
+        (ASK, {"by": 4.1}, 1, 0),  # the model is sure
+        (ASK, {"away": 0.8, "said": "чи цей зошид"}, 0, 1),  # the recording is far from the whole line
+        (PUCK, EXTRA, 0, 0),
+        (PUCK, EXTRA | {"sha256": "0" * 64}, 0, 1),
+        (PUCK, EXTRA | {"said": "а як вас звати"}, 0, 1),
+        (PUCK, EXTRA | {"away": 3.1}, 1, 0),  # quite another line
+    ],
+)
+def test_only_the_known_sound_in_a_known_recording_needs_no_person(
+    label: str, change: dict, wrong: int, doubts: int, tmp_path: Path
+) -> None:
+    """Defect class: a lesson waits for a person to hear a proven recording, or the exception hides a wrong one."""
+    row = sound.vowels.letters(PUCK if label == PUCK else ASK)
+    known, heard = next((sha, heard) for sha, (words, heard) in sound.vowels.MISHEARD_SOUND.items() if words == row)
+    fact = {"sha256": known, "said": heard, "instead": heard, "by": 0.6} | change
+    page = f'<button data-say="/ask.mp3">{label}</button>'
+    stops, doubtful = verdicts(tmp_path, page, {"ask": "anna"}, ask=fact)
+    assert (len(stops), len(doubtful)) == (wrong, doubts)
+    notes = sound.stress_notes({"/ask.mp3": says(sound.vowels.letters(label), **fact) | {"word": label}})
+    assert len(notes) == 1 - wrong - doubts  # said once, never lost
+    assert all(f"“{heard}”" in reason for _, reason in notes)
+
+
+@pytest.mark.parametrize(("model", "table"), [("stress", "MISHEARD"), ("letter", "MISHEARD_SOUND")])
+def test_each_recording_a_model_mishears_has_its_proof(model: str, table: str) -> None:
+    """Defect class: a recording is excused from the check of its stress or sounds, and nobody can see why."""
+    text = (check.COURSE / "README.md").read_text(encoding="utf-8")
+    text = text.partition(f"Recordings the {model} model mishears:")[2]
     rows = [[cell.strip(" `") for cell in line.split("|")[1:-1]] for line in text.strip().split("\n\n")[0].splitlines()]
     assert {row[1]: (row[2], row[3]) for row in rows[2:]} == {
-        digest[:12]: words for digest, words in sound.vowels.MISHEARD.items()
+        digest[:12]: words for digest, words in getattr(sound.vowels, table).items()
     }
     assert all(len(row) == 6 and all(row) for row in rows)
 
@@ -834,7 +870,8 @@ def test_a_waiting_lesson_fails_as_soon_as_it_changes(
     monkeypatch.setattr(check, "tables", lambda: SimpleNamespace(table=rows.__getitem__, LETTERS=[]))
     monkeypatch.setattr(check, "sources", lambda *_: {})
     monkeypatch.setattr(check, "said_faults", lambda *_: [fault])
-    for other in ("course_faults", "text_faults", "exercise_faults", "ukrainian_faults", "sound_faults", "link_faults"):
+    for other in ("course_faults", "text_faults", "exercise_faults", "ukrainian_faults", "sound_faults", "lesson_faults",
+                  "link_faults"):  # fmt: skip
         monkeypatch.setattr(check, other, lambda *_: [])
     now = check.fingerprint(1, tmp_path, tmp_path / "data", tmp_path)
     monkeypatch.setattr(check, "WAITING", {1: ("#1", now, {"voda.mp3": "says “вада”"})})
