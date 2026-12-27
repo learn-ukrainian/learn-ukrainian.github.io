@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-01",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-27",
     "change": "The learner's lines in the first conversation have a voice of their own.",
-    "sha256": "d919a2a64eb285d95131043491f0e725864604c67a531aff42e4bf9338e22e9a"
+    "sha256": "d919a2a64eb285d95131043491f0e725864604c67a531aff42e4bf9338e22e9a",
+    "proof": {
+      "head": "dc7da5499b8305a79c9b47fcdb404b541bc95605",
+      "sha256": "588e0908546d7a0362d463b809cedfd9d74bd42f9f8369e7cdb76f25f7dae4b7",
+      "inputs_sha256": "74f2241166c5ee24cb205c5be415cd3ab1e813c4e8ab43a2a4be4e9045a9e7ff"
+    }
   },
   "kept": [
     {
