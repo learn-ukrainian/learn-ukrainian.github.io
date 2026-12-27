@@ -505,5 +505,14 @@
       }
     }
   ],
-  "removed_steps": []
+  "removed_steps": [
+    {
+      "id": "owner_read",
+      "owner_decision": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14753#issuecomment-8114698197"
+    },
+    {
+      "id": "publish",
+      "owner_decision": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14753#issuecomment-8114698197"
+    }
+  ]
 }
