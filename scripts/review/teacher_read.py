@@ -182,6 +182,10 @@ SHARED_FRAME_SELECTORS = (
     "nav.lesson-next-prev, nav.tp-lesson-crumb, span.lu-badge, [data-i18n]"
 )
 
+# What stands in a built page and no learner sees.
+UNSEEN_SELECTORS = "[hidden], .hidden, .sr-only, .visually-hidden, noscript"
+UNSEEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
+
 # Metadata and layout fields in bio/hist JSONs that are not learner-visible text.
 NOT_READ_JSON_KEYS = frozenset(
     {
@@ -281,13 +285,14 @@ RECORD_ALLOWED_KEYS = RECORD_REQUIRED_KEYS | RECORD_OPTIONAL_KEYS
 # to the SHA-256 and the text of each recording on the finished page; a run of another file or text does not count. The final
 # reading plays the recordings and names the run, so it still follows.
 BESIDE_SOUND = frozenset({"teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread"})
+BESIDE_EDIT = frozenset({"sound", "teacher_read", "ukrainian_check"})
 OWNER_READ_REQUIRED_KEYS = frozenset({"page", "fingerprint", "approved_by", "recorded_at", "source"})
 OWNER_READ_OPTIONAL_KEYS = frozenset({"note", "sound_sha256"})
 OWNER_READ_ALLOWED_KEYS = OWNER_READ_REQUIRED_KEYS | OWNER_READ_OPTIONAL_KEYS
 LIVE_CHECK_REQUIRED_KEYS = frozenset({"page", "url", "checked_at", "fingerprint"})
 LIVE_CHECK_OPTIONAL_KEYS = frozenset({"checked_by", "note"})
 LIVE_CHECK_ALLOWED_KEYS = LIVE_CHECK_REQUIRED_KEYS | LIVE_CHECK_OPTIONAL_KEYS
-MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof", "before_count", "correct_before", "excerpt_counts"})
+MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof", "before_count", "correct_before", "excerpt_counts", "added", "added_before"})
 MIN_PROOF_LEN = 12
 VACUOUS_PROOFS = frozenset(
     {
@@ -992,8 +997,13 @@ def _render_readable_page_txt(
     *,
     page: str | None = None,
     dist: Path | None = None,
+    visible_only: bool = False,
 ) -> str:
-    """Render built HTML <main> (or built bio .md + map labels) as clean Markdown for the teacher reader."""
+    """Render built HTML <main> (or built bio .md + map labels) as clean Markdown for the teacher reader.
+
+    With ``visible_only``, only what a learner can see on the built page counts: nothing hidden, but each meaning that opens
+    when the learner presses a word of a life.
+    """
     raw_html = html_path.read_text(encoding="utf-8")
     soup = BeautifulSoup(raw_html, "lxml")
     main = soup.find("main")
@@ -1001,10 +1011,17 @@ def _render_readable_page_txt(
         return ""
     for hidden in main.select(f"script, style, template, {SHARED_FRAME_SELECTORS}"):
         hidden.decompose()
+    glossary: list[dict[str, str]] = []
+    if visible_only:
+        unseen = [*main.select(UNSEEN_SELECTORS), *(t for t in main.select("[style]") if UNSEEN_STYLE.search(str(t["style"])))]
+        for hidden in unseen:
+            hidden.decompose()
+        for words in main.select("dialog[data-words]"):
+            glossary += json.loads(str(words["data-words"]))
 
     svg_labels = _extract_svg_map_labels(main)
 
-    if page and page.startswith("bio/") and page != "bio/index" and dist is not None:
+    if not visible_only and page and page.startswith("bio/") and page != "bio/index" and dist is not None:
         bio_md = dist / f"{page}.md"
         if bio_md.is_file():
             md_text = bio_md.read_text(encoding="utf-8").strip()
@@ -1038,6 +1055,11 @@ def _render_readable_page_txt(
         hidden.decompose()
 
     out: list[str] = []
+    if visible_only:
+        # A meaning opens only from a shown word that is not disabled; as in reader.ts, the word names its place in the list.
+        pressed = {str(word["data-word"]) for word in main.select(".word[data-word]:not(:disabled, [inert] *)")}
+        opened = [entry for n, entry in enumerate(glossary) if str(n) in pressed]
+        out = [_clean_space(main.get_text(" ")), *(f"{entry['word']} — {entry['meaning']}" for entry in opened)]
     for tag in main.find_all(True):
         if tag.find_parent("astro-island"):
             continue
@@ -2339,10 +2361,19 @@ def validate_step_order(
             earlier = {"teacher_repairs": "teacher_read", "final_read": "ukrainian_check"}.get(step_id)
             if earlier in parsed and earlier not in needs:
                 needs = [*needs, earlier]
-        if step_id in BESIDE_SOUND and "sound" in needs and "sound" in parsed and re.fullmatch(r"a1/lesson-\d+", page):
-            # What the sound run itself waits for, the automatic checks of the final text, still comes first.
-            earlier_still = by_id.get("sound", {}).get("needs")
-            needs = [dep for dep in needs if dep != "sound"] + (earlier_still if isinstance(earlier_still, list) else [])
+        if re.fullmatch(r"a1/lesson-\d+", page):
+            # The English edit may stand beside the sound run and the first readings, and the automatic checks run again
+            # with each build, also after the final reading. ``check_all`` binds the last reading, both verdicts and the
+            # sound run to the finished text and files, and CI runs the checks on them. The repairs, the last reading
+            # and the last automatic checks still follow the edit.
+            after = by_id.get("edit" if step_id in BESIDE_EDIT else "auto_checks", {}).get("needs")
+            after = after if isinstance(after, list) else []
+            if step_id in BESIDE_SOUND and "sound" in needs and "sound" in parsed:
+                needs = [dep for dep in needs if dep != "sound"] + after
+            elif step_id == "sound":
+                needs = [dep for dep in needs if dep != "auto_checks"] + after
+            elif step_id == "publish":
+                needs = [*needs, "auto_checks"]
         for dep in needs:
             if not isinstance(dep, str):
                 continue
@@ -2728,6 +2759,7 @@ def _verify_github_comment_proof(
     label: str,
     comment_fetcher: Callable[[str], dict[str, Any]] | None = None,
     after: dt.datetime | None = None,
+    after_step: str = "the final review",
 ) -> list[str]:
     """Open the GitHub comment and check its owner, creation time and explicit approval.
 
@@ -2771,7 +2803,7 @@ def _verify_github_comment_proof(
     if after is not None:
         created = parse_utc_timestamp(comment.get("created_at"))
         if created is None or created <= after:
-            faults.append(f"{label}: owner approval must be posted after the final review")
+            faults.append(f"{label}: owner approval must be posted after {after_step}")
     prose = _clean_space(body).replace("’", "'")
     if required_exact:
         # Match the entire decision so a relay or a condition cannot follow it.
@@ -3144,7 +3176,9 @@ def _quote_text(text: str) -> str:
     """Compare visible words across built Markdown and inline tags in story sources."""
     # Strip inline markup only. A year at the start of a line is part of the text.
     text = re.sub(r"\[([^\]\n]+)\]\([^\n)]*\)", r"\1", text)
-    return _clean_space(re.sub(r"(\*{1,3}|_{1,3})([^\n]+?)\1", r"\2", text))
+    # Underscore emphasis wraps words. Gaps inside words or beside spaces are literal.
+    text = re.sub(r"(?<![\w\u0301])(_{1,3})(?=\w)([^_\n]+?)(?<=[\w\u0301])\1(?!\w)", r"\2", text)
+    return _clean_space(re.sub(r"(\*{1,3})([^\n]+?)\1", r"\2", text))
 
 
 def _save_read_text(out_dir: Path, content: PageContent, rendered: str = "") -> Path:
@@ -3153,6 +3187,18 @@ def _save_read_text(out_dir: Path, content: PageContent, rendered: str = "") -> 
     snapshot = {"lines": [*content.lines, *content.pictures], "rendered": rendered}
     path.write_text(json.dumps(snapshot, ensure_ascii=False), encoding="utf-8")
     return path
+
+
+def _quote_count(quote: str, source: str) -> int:
+    """Count a question joined to its marked option as one quote, even when other questions share the answer."""
+    count = source.count(quote)
+    question, dash, option = quote.rpartition(" — ")
+    if dash and option.endswith(" [correct]"):
+        count += sum(
+            block.startswith(f"{question} - ") and f" - {option}" in block
+            for block in source.split("Q: ")[1:]
+        )
+    return count
 
 
 def _excerpts(quote: str) -> list[str]:
@@ -3168,7 +3214,7 @@ def _valid_counts(pair: object) -> TypeGuard[list[int]]:
 
 def _fewer(phrase: str, counts: list[int], text: str | None, rendered: str | None) -> bool:
     return any(
-        view is not None and view.count(phrase) < n
+        view is not None and _quote_count(phrase, view) < n
         for view, n in zip((text, rendered), counts, strict=True)
     )
 
@@ -3226,11 +3272,13 @@ def _check_answers(
     if not isinstance(dispositions, list) or len(points) != len(dispositions) or record.get("must_count") != len(points):
         return [*faults, f"{page}: must_count differs from the {len(points)} points in the answer"]
     text = _quote_text("\n".join(content.lines)) if content else None
-    rendered = None
+    rendered = seen = None
     if content and dist and dispositions:
         html_path = built_html_path(page, dist, allow_preview=allow_preview)
         if html_path.is_file():
             rendered = _quote_text(_render_readable_page_txt(html_path, page=page, dist=dist))
+            if any(isinstance(item, dict) and "added" in item for item in dispositions):
+                seen = _quote_text(_render_readable_page_txt(html_path, visible_only=True))
     current = None if text is None else f"{text}\n{rendered or ''}"
     for i, ((read_fp, point), item) in enumerate(zip(points, dispositions, strict=True), 1):
         if not isinstance(item, dict) or any(item.get(k) != point[k] for k in ("place", "issue")):
@@ -3243,7 +3291,7 @@ def _check_answers(
             if read_fp != fp and originals is not None and str(read_fp) in originals:
                 source = "\n".join(originals[str(read_fp)])
             if source is not None and not (
-                quote and (quote in source or all(piece and piece in source for piece in _excerpts(quote)))
+                quote and (_quote_count(quote, source) or all(piece and piece in source for piece in _excerpts(quote)))
             ):
                 faults.append(f"{page}: declined MUST #{i} quotes text that is not on this page")
         elif item.get("status") == "repaired":
@@ -3257,14 +3305,27 @@ def _check_answers(
             if originals is not None:
                 original = originals.get(str(read_fp), ("", ""))
                 item.pop("excerpt_counts", None)
-                if any(quote in part for part in original):
-                    item["before_count"] = [part.count(quote) for part in original]
+                before = [_quote_count(quote, part) for part in original]
+                if any(before):
+                    item["before_count"] = before
                     item["correct_before"] = original[1].count(marked)
                 else:
                     pieces = _excerpts(quote)
                     if not all(piece and any(piece in part for part in original) for piece in pieces):
                         raise ValueError(f"{page}: MUST #{i} needs --before-text with the original quote")
                     item["excerpt_counts"] = [[part.count(piece) for part in original] for piece in pieces]
+            if "added" in item:
+                # The quoted text must stay, such as a line of an old source; the repair is a new card or gloss for it.
+                added = _quote_text(item["added"]) if isinstance(item["added"], str) else ""
+                if originals is not None:
+                    item["added_before"] = [part.count(added) for part in original]
+                if not re.search(r"\w", added):
+                    faults.append(f"{page}: MUST #{i} needs the exact words of the repair in 'added'")
+                elif item.get("added_before") != [0, 0]:
+                    faults.append(f"{page}: MUST #{i} names added words that already stood on the page that was read")
+                elif seen is not None and added not in seen:  # without a built page nobody can say what a learner sees
+                    faults.append(f"{page}: MUST #{i} names added words that no learner sees on this page")
+                continue
             if "excerpt_counts" in item:
                 pieces = _excerpts(quote)
                 counts = item["excerpt_counts"]
@@ -3278,7 +3339,7 @@ def _check_answers(
                 ):
                     faults.append(f"{page}: MUST #{i} has no change to the quoted text")
                 continue
-            if current is not None and quote in current:
+            if current is not None and _quote_count(quote, current):
                 count, correct = item.get("before_count"), item.get("correct_before")
                 fewer = _valid_counts(count) and _fewer(quote, count, text, rendered)
                 moved = rendered is not None and type(correct) is int and rendered.count(marked) != correct
@@ -3389,6 +3450,14 @@ def _capture_phone_layout(
             f"  const page = await browser.newPage({{ viewport: {{ width: {PHONE_WIDTH}, height: 932 }} }});\n"
             f"  await page.goto({json.dumps(url)}, {{ waitUntil: 'networkidle', timeout: 30000 }});\n"
             "  await page.evaluate(() => document.fonts?.ready);\n"
+            # A picture that is not shown, such as one in a closed dialog or a hidden list of results, may still have no source.
+            "  const broken = await page.evaluate(async () => {\n"
+            "    const images = Array.from(document.querySelectorAll('img')).filter((img) => img.checkVisibility({ visibilityProperty: true }));\n"
+            "    for (const img of images) img.loading = 'eager';\n"
+            "    const shown = await Promise.allSettled(images.map((img) => img.decode()));\n"
+            "    return images.filter((_, i) => shown[i].status === 'rejected').map((img) => img.currentSrc || img.src || img.alt || 'no source');\n"
+            "  });\n"
+            "  if (broken.length) throw new Error(`the page has a picture that does not load: ${broken.join(', ')}`);\n"
             "  const total = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));\n"
             "  const h2s = await page.evaluate(() => Array.from(document.querySelectorAll('main h2')).map((el) => ({\n"
             "    text: (el.textContent || '').replace(/\\s+/g, ' ').trim(),\n"
@@ -4751,28 +4820,52 @@ def check_all(
                     f"{rel_page}: has a teacher-read record and must be removed from before-check.json"
                 )
 
-    if verify_comments:
-        for rel_owner_page, odata in owner_reads.items():
-            owner_page_record = records.get(rel_owner_page)
-            times = (owner_page_record or {}).get("step_timestamps")
-            if _approval_still_counts(rel_owner_page, odata, owner_page_record, root=root, base_ref=base_ref):
-                times = None
-            src_url = odata.get("source")
-            owner_fp = normalize_fingerprint(odata.get("fingerprint"))
-            if isinstance(src_url, str) and _parse_github_comment_url(src_url) is not None and owner_fp:
-                faults.extend(
-                    _verify_github_comment_proof(
-                        src_url.strip(),
-                        required_exact=[rel_owner_page, owner_fp],
-                        required_ci=[],
-                        allowed_logins=allowed_github_logins_for_page(rel_owner_page),
-                        label=f"{rel_owner_page}: owner_read",
-                        comment_fetcher=comment_fetcher,
-                        after=parse_utc_timestamp(times.get("final_read")) if isinstance(times, dict) else None,
-                    )
-                )
-
     workflow_cache: dict[Path, dict[str, Any] | None] = {}
+    historical_owner_reads: set[str] = set()
+    for rel_owner_page, odata in owner_reads.items():
+        wf_path = workflow_path_for_page(rel_owner_page, root)
+        if wf_path not in workflow_cache and wf_path.is_file():
+            workflow_cache[wf_path], _ = _load_json_dict(wf_path, wf_path.relative_to(root).as_posix())
+        owner_step = _workflow_step_map(workflow_cache.get(wf_path) or {}).get("owner_read", {})
+        prerequisites = owner_step.get("needs")
+        post_publish = (
+            owner_step.get("required_for_publish") is False
+            and isinstance(prerequisites, list) and "publish" in prerequisites
+        )
+        if post_publish:
+            # Keep an accepted receipt for its own edition. The release checker runs against
+            # committed HEAD with base comparison disabled, so use HEAD for this lookup only.
+            owner_rel = owner_read_path(rel_owner_page, root).relative_to(root).as_posix()
+            prior_owner, err = _git_json_at_ref(root, base_ref or "HEAD", owner_rel)
+            if err and base_ref is not None:
+                faults.append(err)
+            if prior_owner == odata:
+                historical_owner_reads.add(rel_owner_page)
+        if not verify_comments:
+            continue
+        owner_page_record = records.get(rel_owner_page)
+        times = (owner_page_record or {}).get("step_timestamps")
+        if rel_owner_page in historical_owner_reads or _approval_still_counts(
+            rel_owner_page, odata, owner_page_record, root=root, base_ref=base_ref,
+        ):
+            times = None
+        src_url = odata.get("source")
+        owner_fp = normalize_fingerprint(odata.get("fingerprint"))
+        prereq = "publish" if post_publish else "final_read"
+        if isinstance(src_url, str) and _parse_github_comment_url(src_url) is not None and owner_fp:
+            faults.extend(
+                _verify_github_comment_proof(
+                    src_url.strip(),
+                    required_exact=[rel_owner_page, owner_fp],
+                    required_ci=[],
+                    allowed_logins=allowed_github_logins_for_page(rel_owner_page),
+                    label=f"{rel_owner_page}: owner_read",
+                    comment_fetcher=comment_fetcher,
+                    after=parse_utc_timestamp(times.get(prereq)) if isinstance(times, dict) else None,
+                    after_step="publication" if post_publish else "the final review",
+                )
+            )
+
     resolved_dist = dist if dist is not None else root / "site/dist"
     if not no_dist:
         _, dist_route_faults = _discover_dist_pages_and_faults(resolved_dist)
@@ -4923,10 +5016,13 @@ def check_all(
                                 )
 
         owner_rec = owner_reads.get(page)
+        requires_reading = _page_requires_owner_read(page, wf_data, rec)
+        if page not in waiting and not requires_reading and isinstance(rec, dict) and rec.get("owner_question") is True:
+            faults.append(f"{page}: answer the open question for the owner and clear 'owner_question' before publication")
         needs_owner = (
             page not in waiting
             and not _is_entrance_page(page)
-            and (_page_requires_owner_read(page, wf_data, rec) or bool(open_owner_lines))
+            and (requires_reading or bool(open_owner_lines))
         )
         if needs_owner:
             if owner_rec is None:
@@ -5126,7 +5222,9 @@ def check_all(
                 rec_ts = rec.get("recorded_at")
                 if isinstance(rec_ts, str):
                     step_ts.setdefault("teacher_read", rec_ts)
-            if isinstance(owner_rec, dict):
+            if page in historical_owner_reads:
+                step_ts.pop("owner_read", None)
+            elif isinstance(owner_rec, dict):
                 owner_ts = owner_rec.get("recorded_at")
                 if isinstance(owner_ts, str):
                     step_ts["owner_read"] = owner_ts
@@ -5341,7 +5439,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rec.add_argument(
         "--owner-question",
         action="store_true",
-        help="Mark this page as having an open question for the owner (triggers owner_read requirement).",
+        help="Hold publication until the owner answers the question and the mark is cleared.",
     )
     p_rec.add_argument("--must-file", type=Path, default=None, help="JSON file holding the list of MUST objects")
     p_rec.add_argument(

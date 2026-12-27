@@ -7,9 +7,10 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Iterator
+from dataclasses import dataclass
 from typing import Any
 
-from scripts.a1_course.page import ACUTE, Component, Exercise, Fault, Page, plain, strings
+from scripts.a1_course.page import ACUTE, CYRILLIC, Component, Exercise, Fault, Page, letter_cards, plain, strings
 from scripts.a1_course.text import ENGLISH_UNTIL_UNIT
 
 VOWEL = re.compile("[аеєиіїоуюя]", re.I)
@@ -21,12 +22,38 @@ FEEDBACK = {"optionWhy", "why", "explanation"}
 IN_ENGLISH = {
     **dict.fromkeys(("Quiz", "FillIn", "GroupSort"), ("englishOnly", True)),
     **dict.fromkeys(
-        ("ImageToLetter", "WatchAndRepeat", "CountSyllables", "Anagram", "Order", "DialogueBox"), ("isUkrainian", False)
+        (
+            "ImageToLetter",
+            "WatchAndRepeat",
+            "CountSyllables",
+            "Anagram",
+            "Order",
+            "DialogueBox",
+            "TrueFalseQuestion",
+            "UnjumbleQuestion",
+        ),
+        ("isUkrainian", False),
     ),
 }
 GUIDE = "HandwritingGuide"  # teaches how the letters of a handwriting practice are written
 WITHOUT_KEY = {"DialogueBox", "WatchAndRepeat", "Handwriting"}  # may also stand in the text of the lesson
+# What sends the learner to a recording. “How do you ask to hear the question again?” does not.
+LISTENS = re.compile(r"\b(?:listen|recordings?|audio|play button|press play|you(?:[’']ll)?(?: \w+)? hear)\b", re.I)
+HOLDS = ("questions", "items", "pairs", "groups", "exchanges", "lines", "sounds")  # what an exercise is made of
+NUMBERED = re.compile(r"\W*(?:word|line|sentence|phrase|number|item)?\W*\d*\W*", re.I)  # “Word 3” names no meaning
 Props = dict[str, Any]
+Quiet = Callable[[str], bool]
+
+
+@dataclass(frozen=True)
+class PrintedOnly:
+    """A missing word affects every line containing it. A missing sentence affects only that exact line."""
+
+    missing_word: Quiet
+    sentences: frozenset[str]
+
+    def __call__(self, text: str) -> bool:
+        return text in self.sentences or self.missing_word(text)
 
 
 def _bare(text: str) -> str:
@@ -35,6 +62,10 @@ def _bare(text: str) -> str:
 
 def _heard(item: Props) -> str:
     return _bare((item.get("sound") or {}).get("text", ""))
+
+
+def _mute(item: Props) -> bool:
+    return not (item.get("sound") or {}).get("url")
 
 
 def _twice(texts: list[str]) -> list[str]:
@@ -46,12 +77,32 @@ def _explained(reasons: list[Any] | None, options: list[Any]) -> bool:
     return len(reasons or []) == len(options) and all(str(reason or "").strip() for reason in reasons or [])
 
 
-def _silent(name: str, sound: Any) -> Iterator[str]:
-    if not (sound.get("url") if isinstance(sound, dict) else sound):
+def _silent(name: str, sound: Any, text: str, quiet: Quiet) -> Iterator[str]:
+    """An answer needs a recording unless voices.tsv covers its text."""
+    if sound.get("url") if isinstance(sound, dict) else sound:
+        return
+    if not quiet(text):
         yield f"{name}: no recording plays after the answer"
 
 
-def _quiz(props: Props, meanings: dict[str, str]) -> Iterator[str]:
+def picture_text(alt: str) -> str:
+    """Read the signs in order when English describes their positions in a picture."""
+    if re.search("[A-Za-z]", alt) and not re.search("[!?]", alt):
+        labels = re.findall(r"[\u0400-\u04ff\u0301’ʼ'-]+", alt)
+        if len(labels) >= 2 and all(label.isupper() for label in labels):
+            return " ".join(labels)
+    return alt
+
+
+def _answered(item: Props) -> str:
+    """The Ukrainian that a question is about: its right answer, else the question or its picture. What stands only in
+    the feedback comes too late: without a recording the learner could only guess."""
+    right = next((option["text"] for option in item["options"] if option["correct"]), "")
+    texts = [right, item["question"], picture_text((item.get("image") or {}).get("alt") or "")]
+    return next((text for text in texts if text and CYRILLIC.search(text)), "")
+
+
+def _quiz(props: Props, meanings: dict[str, str], quiet: Quiet) -> Iterator[str]:
     for n, item in enumerate(props["questions"], 1):
         name, options = f"question {n}", item["options"]
         right = [option["text"] for option in options if option["correct"]]
@@ -63,7 +114,7 @@ def _quiz(props: Props, meanings: dict[str, str]) -> Iterator[str]:
         if not _explained(item.get("optionWhy"), options):
             yield f"{name}: an answer has no feedback"
         sounds = item.get("sounds") or []
-        yield from _silent(name, sounds[0] if sounds else None)
+        yield from _silent(name, sounds[0] if sounds else None, _answered(item), quiet)
         played = _bare(sounds[0]["text"]) if sounds else ""
         spoken = [option["text"] for option in options if _bare(option["text"]) == played]
         if spoken and spoken != right:
@@ -89,7 +140,7 @@ def completed(page: Page) -> list[tuple[str, str]]:
     ]  # fmt: skip
 
 
-def _fill_in(props: Props, _: dict[str, str]) -> Iterator[str]:
+def _fill_in(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
     for item in props["items"]:
         name, options = f"“{item['sentence']}”", item.get("options") or []
         choice = item.get("mode") in CHOICE_MODES
@@ -98,66 +149,71 @@ def _fill_in(props: Props, _: dict[str, str]) -> Iterator[str]:
             yield f"{name}: needs one gap"
         if options.count(item["answer"]) != 1 or _twice(options):
             yield f"{name}: the options must hold “{item['answer']}” once and nothing twice"
-        if _heard(item) != (whole := _bare(item["answer"].join(parts))):
+        sentence = item["answer"].join(parts)
+        whole = _bare(sentence)
+        if _heard(item) != whole and not (_mute(item) and quiet(sentence)):
             yield f"{name}: with the answer it reads “{whole}”, but the recording says “{_heard(item)}”"
         # In a choice mode FillIn shows `optionWhy` as soon as it is there, even an empty one, and then no `explanation`.
         own = choice and item.get("optionWhy") is not None
         if not (_explained(item["optionWhy"], options) if own else str(item.get("explanation") or "").strip()):
             yield f"{name}: an answer has no feedback"
-        yield from _silent(name, item.get("sound"))
+        yield from _silent(name, item.get("sound"), sentence, quiet)
 
 
-def _mark(props: Props, _: dict[str, str]) -> Iterator[str]:
+def _mark(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
     marks, right = {_bare(word) for word in WORD.findall(props["text"])}, props["correctWords"]
     if not right:
         yield f"“{props['text']}”: the key is empty"
     if missing := [word for word in right if _bare(word) not in marks]:
         yield f"“{props['text']}”: the right answer “{missing[0]}” is not in the row"
-    yield from _silent(f"“{props['text']}”", props.get("sound"))
+    word = props["text"].replace(" ", "") if props.get("unit") == "letters" else props["text"]
+    yield from _silent(f"“{props['text']}”", props.get("sound"), word, quiet)
 
 
-def _image_to_letter(props: Props, _: dict[str, str]) -> Iterator[str]:
+def _image_to_letter(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
     for item in props["items"]:
         name, options = f"picture of “{item['answer']}”", [item["answer"], *item["distractors"]]
         if _twice(options):
             yield f"{name}: the same letter is offered twice"
         if not _explained(item.get("optionWhy"), options):
             yield f"{name}: an answer has no feedback"
-        yield from _silent(name, item.get("sound"))
+        shows = " ".join([item["answer"], str(item.get("alt") or ""), *map(str, (item.get("optionWhy") or [])[:1])])
+        text = item["answer"] if _mute(item) and quiet(item["answer"]) else shows
+        yield from _silent(name, item.get("sound"), text, quiet)
 
 
-def _syllables(props: Props, _: dict[str, str]) -> Iterator[str]:
+def _syllables(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
     for item in props["items"]:
         if (count := len(VOWEL.findall(item["word"]))) != item["correct"]:
             yield f"“{item['word']}”: {count} syllables, but the key says {item['correct']}"
         if item["correct"] > props.get("maxCount", 6):
             yield f"“{item['word']}”: there is no button {item['correct']}"
-        yield from _silent(f"“{item['word']}”", item.get("sound"))
-        if _heard(item) != _bare(item["word"]):
+        yield from _silent(f"“{item['word']}”", item.get("sound"), item["word"], quiet)
+        if _heard(item) != _bare(item["word"]) and not (_mute(item) and quiet(item["word"])):
             yield f"“{item['word']}”: the recording says “{_heard(item)}”"
 
 
-def _stress(props: Props, _: dict[str, str]) -> Iterator[str]:
+def _stress(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
     for sound in props["sounds"]:
         text, stressed = sound["text"], re.findall(f"(.){ACUTE}", sound["text"])
         if text.count(ACUTE) != 1 or not VOWEL.match("".join(stressed)) or len(VOWEL.findall(text)) < 2:
             yield f"“{text}”: needs two or more syllables and exactly one stress, on a vowel"
-        yield from _silent(f"“{text}”", sound)
+        yield from _silent(f"“{text}”", sound, "", quiet)  # nobody can find a stress in print, so the sound is a must
 
 
-def _anagram(props: Props, _: dict[str, str]) -> Iterator[str]:
+def _anagram(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
     for item in props["items"]:
         tiles, answer = item["scrambled"].lower().split(), plain(item["answer"])
         if sorted(tiles) != sorted(answer):
             yield f"“{answer}”: the tiles {' '.join(tiles)} do not make the word"
         if "".join(tiles) == answer:
             yield f"“{answer}”: the tiles already stand in the right order"
-        yield from _silent(f"“{answer}”", item.get("sound"))
-        if _heard(item) != _bare(answer):
+        yield from _silent(f"“{answer}”", item.get("sound"), answer, quiet)
+        if _heard(item) != _bare(answer) and not (_mute(item) and quiet(answer)):
             yield f"“{answer}”: the recording says “{_heard(item)}”"
 
 
-def _order(props: Props, _: dict[str, str]) -> Iterator[str]:
+def _order(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
     lines, order = props["items"], props["correct_order"]
     if sorted(order) != list(range(len(lines))) or _twice(lines):
         yield "the key must name each line once, and no line may stand there twice"
@@ -166,57 +222,94 @@ def _order(props: Props, _: dict[str, str]) -> Iterator[str]:
     if not props.get("explanation"):
         yield "no feedback after the answer"
     for line in lines:
-        yield from _silent(f"“{line}”", (props.get("sounds") or {}).get(line))
+        yield from _silent(f"“{line}”", (props.get("sounds") or {}).get(line), line, quiet)
 
 
-def _match(props: Props, _: dict[str, str]) -> Iterator[str]:
+def _match(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
     for text in _twice([pair["left"] for pair in props["pairs"]]):  # two words may share an answer, such as “she”
         yield f"“{text}” stands there twice, so two answers are right"
     for pair in props["pairs"]:
         if not pair.get("why"):
             yield f"“{pair['left']}”: no feedback"
-        yield from _silent(f"“{pair['left']}”", (props.get("sounds") or {}).get(pair["left"]))
+        yield from _silent(f"“{pair['left']}”", (props.get("sounds") or {}).get(pair["left"]), pair["left"], quiet)
 
 
-def _group_sort(props: Props, _: dict[str, str]) -> Iterator[str]:
+def _group_sort(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
     entries = [entry for group in props["groups"].values() for entry in group]
     for text in _twice([entry["text"] for entry in entries]):
         yield f"“{text}” stands in two groups or twice in one"
     for entry in entries:
         if not entry.get("why"):
             yield f"“{entry['text']}”: no feedback"
-        yield from _silent(f"“{entry['text']}”", (props.get("sounds") or {}).get(entry["text"]))
+        yield from _silent(f"“{entry['text']}”", (props.get("sounds") or {}).get(entry["text"]), entry["text"], quiet)
 
 
-def _type_words(props: Props, _: dict[str, str]) -> Iterator[str]:
+def _type_words(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
     keys = {key for row in props["rows"] for key in row} | {" "}
     for item in props["items"]:
-        yield from _silent(f"“{item['answers'][0]}”", item.get("sound"))
-        if _heard(item) not in [_bare(answer) for answer in item["answers"]]:
-            yield f"“{item['answers'][0]}”: the recording says “{_heard(item)}”"
+        answer, asked = item["answers"][0], str(item.get("prompt") or "")
+        yield from _silent(f"“{answer}”", item.get("sound"), answer, quiet)
+        if _mute(item) and quiet(answer):
+            if NUMBERED.fullmatch(asked):
+                yield f"“{answer}”: it has no recording, and “{asked}” does not tell the learner what to write"
+        elif _heard(item) not in [_bare(answer) for answer in item["answers"]]:
+            yield f"“{answer}”: the recording says “{_heard(item)}”"
         written = "".join(item["answers"])
         if missing := sorted({*_bare(written), *("?" if "?" in written else "")} - keys):  # a question needs its mark
             yield f"“{item['answers'][0]}”: the keyboard has no {' '.join(missing)}"
 
 
-def _dialogue(props: Props, _: dict[str, str]) -> Iterator[str]:
+def _dialogue(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
     for line in props["exchanges"]:
-        if not (line.get("audioUrl") and line.get("translationEn")):
+        if not ((line.get("audioUrl") or quiet(line["text"])) and line.get("translationEn")):
             yield f"“{line['text']}”: a line needs a recording and its English"
 
 
-def _watch(props: Props, _: dict[str, str]) -> Iterator[str]:
+def _watch(props: Props, _: dict[str, str], __: Quiet) -> Iterator[str]:
     for item in props["items"]:
         if not re.search(r"(?:v=|/embed/|youtu\.be/)[\w-]{11}", item.get("video", "")):
             yield f"“{item.get('letter')}”: no video"
 
 
-def _handwriting(props: Props, _: dict[str, str]) -> Iterator[str]:
+def _true_false(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
+    """“Це (не) …” beside a picture. The recording names what the picture shows."""
+    name, picture = f"“{props['statement']}”", props.get("image") or {}
+    if not (picture.get("src") and picture.get("alt")):
+        yield f"{name}: no picture, or no words for a learner who does not see it"
+    if not str(props.get("explanation") or "").strip():
+        yield f"{name}: no feedback"
+    yield from _silent(name, props.get("sound"), "", quiet)  # the recording says what the picture shows, so it is a must
+    says = _bare(props["statement"]).split()
+    true = (_heard(props) in says) != ("не" in says)
+    if true != props["isTrue"]:
+        yield f"{name}: the picture shows “{_heard(props)}”, so the key must be {true}"
+
+
+def _unjumble(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
+    name, answer = f"“{props['answer']}”", _bare(props["answer"]).split()
+    marks = " / " if props.get("wordsAreJumbled") else r"[/|,]\s*"  # the marks that Unjumble.tsx reads
+    tiles = [_bare(tile) for tile in re.split(marks, props["words"])]
+    if props.get("wordsAreJumbled") and sorted(props["words"].split(marks)) != sorted(props["answer"].split()):
+        yield f"{name}: a tile has other punctuation than the sentence"
+    if sorted(tiles) != sorted(answer):
+        yield f"{name}: the tiles {' / '.join(tiles)} do not make the sentence"
+    if tiles == answer:
+        yield f"{name}: the tiles already stand in the right order"
+    if not str(props.get("hint") or "").strip():
+        yield f"{name}: the learner does not see the English"
+    if not str(props.get("explanation") or "").strip():
+        yield f"{name}: no feedback"
+    yield from _silent(name, props.get("sound"), "", quiet)  # the learner checks the order by ear, so it is a must
+    if _heard(props) != " ".join(answer):
+        yield f"{name}: the recording says “{_heard(props)}”"
+
+
+def _handwriting(props: Props, _: dict[str, str], __: Quiet) -> Iterator[str]:
     if props.get("copy") and props["copy"] not in props["lines"]:
         yield f"“{props['copy']}” is to be copied without help, but it was not traced before"
 
 
-RULES: dict[str, Callable[[Props, dict[str, str]], Iterator[str]]] = {
+RULES: dict[str, Callable[[Props, dict[str, str], Quiet], Iterator[str]]] = {
     "Quiz": _quiz,
     "FillIn": _fill_in,
     "MarkTheWordsActivity": _mark,
@@ -231,15 +324,20 @@ RULES: dict[str, Callable[[Props, dict[str, str]], Iterator[str]]] = {
     "DialogueBox": _dialogue,
     "WatchAndRepeat": _watch,
     "Handwriting": _handwriting,
+    "TrueFalseQuestion": _true_false,
+    "UnjumbleQuestion": _unjumble,
 }
 
 
-def _part_faults(part: Component, unit: int, meanings: dict[str, str]) -> Iterator[str]:
+def _part_faults(part: Component, unit: int, meanings: dict[str, str], quiet: Quiet) -> Iterator[str]:
     if part.name not in RULES:
         yield f"the exercise type {part.name} has no rule yet; add it to RULES in scripts/a1_course/exercises.py"
         return
     try:
-        yield from RULES[part.name](part.props, meanings)
+        for key in HOLDS:
+            if (held := part.props.get(key)) == [] or (key == "groups" and held is not None and not any(held.values())):
+                yield f"{part.name}: its “{key}” are empty, so the learner has nothing to do"
+        yield from RULES[part.name](part.props, meanings, quiet)
     except (AttributeError, IndexError, KeyError, TypeError) as error:
         yield f"{part.name}: its data has another shape than the rule expects ({error!r})"
     setting, value = IN_ENGLISH.get(part.name, ("", None))
@@ -249,6 +347,14 @@ def _part_faults(part: Component, unit: int, meanings: dict[str, str]) -> Iterat
     for key, text in strings(part.props):
         if key in FEEDBACK and len(text) > 5 and " ".join(text.split()) in shown:
             yield f"the answer stands on the page before the learner answers: “{text}”"
+
+
+def _wrapped(exercise: Exercise) -> str:
+    """Every text of an exercise: what its own wrapper holds, with the heading, and the data of its parts."""
+    wrapper = exercise.parts[0].html.find_parent(attrs={"data-exercise": True})
+    nodes = wrapper.find_all(string=True) if wrapper else [exercise.title, *exercise.text]
+    # The “kind” of a clip is “audio”; nobody reads that.
+    return "\n".join([*nodes, *(text for part in exercise.parts for key, text in strings(part.props) if key != "kind")])
 
 
 def _guide_faults(page: Page) -> Iterator[Fault]:
@@ -276,18 +382,45 @@ def _guide_faults(page: Page) -> Iterator[Fault]:
         before = part.name
 
 
-def exercise_faults(page: Page, unit: int, meanings: dict[str, str]) -> list[Fault]:
-    """``meanings`` gives the English of each word in the lesson's own word list."""
+def exercise_faults(
+    page: Page, unit: int, meanings: dict[str, str], quiet: Quiet = lambda _: False
+) -> list[Fault]:
+    """Check each exercise and count each one using a sentence row once, however many lines it has."""
+
+    words_of = {card["lower"]: card.get("key_word") or "" for card in letter_cards(page)}
+    sentences = quiet.sentences if isinstance(quiet, PrintedOnly) else frozenset()
+    in_print = 0
+
+    def quiet_here(text: str) -> bool:
+        """A letter is heard in the word of its card, so without that recording the letter has none either."""
+        return quiet(text) or quiet(words_of.get(plain(text), ""))
 
     def of(exercise: Exercise) -> Iterator[str]:
+        nonlocal in_print
+        printed: list[str] = []  # each line that stays in print because it has no recording
+
+        def noted(text: str) -> bool:
+            if silent := quiet_here(text):
+                printed.append(text)
+            return silent
+
         if not exercise.parts:
             yield "a heading without an exercise"
         if not exercise.text and not any(part.props.get("instruction") for part in exercise.parts):
             yield "the learner is not told what to do"
         for part in exercise.parts:
-            yield from _part_faults(part, unit, meanings)
+            yield from _part_faults(part, unit, meanings, noted)
+        if not sentences.isdisjoint(printed):
+            in_print += 1
+        if printed and (listens := LISTENS.search(_wrapped(exercise))):
+            yield f"“{printed[0]}” has no recording, but the exercise says “{listens[0]}”; no text in it may tell the learner to listen"
 
     faults = [Fault(page.lesson, exercise.title, reason) for exercise in page.exercises for reason in of(exercise)]
+    aloud = RULES.keys() - {"WatchAndRepeat", "Handwriting"}
+    total = sum(any(part.name in aloud for part in exercise.parts) for exercise in page.exercises)
+    if 3 * in_print > total:
+        reason = f"{in_print} of {total} exercises leave sentences in print; at most a third may"
+        faults.append(Fault(page.lesson, "exercises", reason))
     if (numbers := [exercise.number for exercise in page.exercises]) != list(range(1, len(numbers) + 1)):
         faults.append(Fault(page.lesson, "exercises", f"must be numbered 1 to {len(numbers)} in order, not {numbers}"))
     if not numbers:

@@ -5,11 +5,13 @@ doubtful goes to a person. The rules for that are in ``vowels``.
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import re
 import statistics
 import subprocess
+from collections import Counter
 from collections.abc import Iterator
 from itertools import combinations
 from pathlib import Path
@@ -17,8 +19,9 @@ from typing import Any
 from urllib.parse import unquote
 
 from scripts.a1_course import vowels
+from scripts.a1_course.exercises import PrintedOnly, completed, picture_text
 from scripts.a1_course.page import ACUTE, CYRILLIC, Fault, Page, plain
-from scripts.a1_course.ukrainian import APOSTROPHE, page_words, words
+from scripts.a1_course.ukrainian import APOSTROPHE, WHOLE_WORD, page_words, words
 
 RATE = 16_000
 LONGEST_WAIT = 0.35  # seconds before the word starts
@@ -38,6 +41,13 @@ PODOROZHI_WHOLE = {
 }
 # Our own computer voice, for whole lines that no person has recorded freely. The page must say that a computer speaks.
 COMPUTER = "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0"
+NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
+MOST_SILENT = 5  # such words in one lesson
+# “в” in “в Києві”, “в «Школі»” and “в (новій) школі”, not in “в, у”, “а б в” or the label “в — літера”. A space
+# may follow the opening mark, because the page is read with one before each play button.
+BEFORE_A_WORD = re.compile(
+    r"""(?<![\w'])([а-щьюяєіїґ])\s[\s«„“”‟"‘‚'‹(\[*]*(?=[а-щьюяєіїґ][а-щьюяєіїґ'-])"""
+)
 
 
 def _letters(text: str) -> str:
@@ -59,25 +69,26 @@ def _played(value: Any) -> Iterator[tuple[str, str]]:
             yield from _played(item)
 
 
-def recordings(page: Page) -> dict[str, str]:
-    """Address of each recording on the page, with the Ukrainian text it is given for; two texts are joined by TWO."""
-    found: dict[str, dict[str, str]] = {}
-
-    def add(address: str, text: str) -> None:
-        texts, key = found.setdefault(address, {}), _said(text)
-        if key not in texts or (ACUTE in text and ACUTE not in texts[key]):  # the first one that shows the stress
-            texts[key] = text
-
+def _labels(page: Page) -> Iterator[tuple[str, str]]:
+    """Every use of a recording, before labels differing only in punctuation or stress are combined."""
     for button in page.soup.select("main button[data-say]"):
         label = " ".join(button.get_text().split())
         name = str(button.get("aria-label") or "")
-        add(
+        yield (
             str(button["data-say"]),
             next((text for text in (label, name) if words(text)), label if _said(label) else name),
         )
     for part in page.components:
-        for address, text in _played(part.props):
-            add(address, text)
+        yield from _played(part.props)
+
+
+def recordings(page: Page) -> dict[str, str]:
+    """Address of each recording on the page, with the Ukrainian text it is given for; two texts are joined by TWO."""
+    found: dict[str, dict[str, str]] = {}
+    for address, text in _labels(page):
+        texts, key = found.setdefault(address, {}), _said(text)
+        if key not in texts or (ACUTE in text and ACUTE not in texts[key]):  # the first one that shows the stress
+            texts[key] = text
     chosen = {}
     for address, texts in found.items():  # a word before the letter it shows, a letter before “Play”
         said = [text for text in texts.values() if words(text)] or [text for key, text in texts.items() if key]
@@ -217,12 +228,16 @@ def named_listener(value: object) -> bool:
 
 
 def stress_notes(facts: dict[str, Any]) -> list[tuple[str, str]]:
-    """Known mistakes of the stress model, said once so that nobody loses them: (address, reason)."""
+    """Known mistakes of the models, said once so that nobody loses them: (address, reason)."""
     return [
         (address, reason)
         for address, fact in facts.items()
         for printed, heard, reason in (vowels.stress_doubts(fact["word"], fact) if "word" in fact else [])
         if vowels.MISHEARD.get(fact.get("sha256", "")) == (printed, heard)
+    ] + [
+        (address, f"the и of “{fact['word']}” comes near і because й follows it")
+        for address, fact in facts.items()
+        if "word" in fact and vowels.known_near_y(vowels.letters(fact["word"]), fact)
     ]
 
 
@@ -284,26 +299,103 @@ def _credited(page: Page, source: str) -> bool:
     )
 
 
+def _sentence(text: str) -> bool:
+    """Two or more Ukrainian words, including short words and the labels on a pair of signs."""
+    return len(WHOLE_WORD.findall(APOSTROPHE.sub("'", plain(text)))) >= 2
+
+
+def without_recording(voices: Path) -> list[tuple[str, str]]:
+    """Words and whole lines with no good recording. Only older word rows may name a file."""
+    if not voices.is_file():
+        return []
+    with voices.open(encoding="utf-8", newline="") as file:
+        rows = [*csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE)]
+    return [
+        ((row.get("text") or "").strip(), (row.get("original") or "").strip())
+        for row in rows
+        if (row.get("speaker") or "").strip() == NO_RECORDING
+        and (not (row.get("file") or "").strip() or not _sentence(row.get("text") or ""))
+    ]
+
+
+def _spelled(word: str) -> str:
+    return plain(APOSTROPHE.sub("'", word))
+
+
+def printed_only(silent: list[tuple[str, str]]) -> PrintedOnly:
+    """Keep punctuation, stress and case for sentences. Never excuse the words of a sentence separately."""
+    sentences = frozenset(text for text, reason in silent if reason and _sentence(text))
+    excused = {_spelled(word) for word, reason in silent if reason and word not in sentences}
+
+    def missing_word(text: str) -> bool:
+        return not excused.isdisjoint({*map(plain, words(text)), *_letters(text).split()})
+
+    return PrintedOnly(missing_word, sentences)
+
+
+def _silent_faults(
+    page: Page, silent: list[tuple[str, str]], about: dict[str, dict[str, str]]
+) -> list[tuple[str, str]]:
+    """Check word rows and exact sentence rows against the page, including answers revealed after a choice."""
+    if not silent:
+        return []
+    found = []
+    sentences = {text for text, _ in silent if _sentence(text)}
+    count = sum(text not in sentences for text, _ in silent)
+    if count > MOST_SILENT:
+        found.append(("voices.tsv", f"{count} words have no recording; a lesson may have {MOST_SILENT}"))
+    rows = Counter(text if text in sentences else _spelled(text) for text, _ in silent)
+    found += [("voices.tsv", f"“{form}” stands in {n} rows; each form has one") for form, n in rows.items() if n > 1]
+    if sentences:
+        shown = {line.text for line in page.lines}
+        shown.update(picture_text(line.text) for line in page.lines if line.key == "alt")
+        shown.update(text for text, _ in completed(page))
+        for text in sorted(sentences - shown):
+            found.append(("voices.tsv", f"“{text}” is not one word and no such line is on the page"))
+    for word, reason in silent:
+        if word not in sentences and not re.fullmatch(r"[\w'-]+", _spelled(word)):
+            found.append(("voices.tsv", f"“{word}” is not one word; each word without a recording has its own row"))
+        if not reason:
+            found.append(("voices.tsv", f"“{word}” has no recording, and the column “original” gives no reason"))
+    for address, text in dict.fromkeys(_labels(page)):
+        hidden = about.get(Path(address).stem, {}).get("uk", "")
+        played = f"{text} {_word(address, text, about)}"
+        heard = {*map(plain, words(played)), *_letters(played).split()}
+        for line, _ in silent:
+            conflict = line in (text, hidden) if line in sentences else _spelled(line) in heard
+            if conflict:
+                found.append((address, f"plays “{line}”, but voices.tsv says that it has no recording"))
+    return found
+
+
 def sound_faults(
     page: Page,
     dist: Path,
     facts: dict[str, Any],
     about: dict[str, dict[str, str]],
     table: list[dict],
+    silent: list[tuple[str, str]] | None = None,
 ) -> list[Fault]:
-    """``about`` comes from ``sources``, ``table`` is words.tsv."""
+    """``about`` comes from ``sources``, ``table`` is words.tsv, ``silent`` comes from ``without_recording``."""
     source_of = {name: item["source"] for name, item in about.items()}
-    found: list[tuple[str, str]] = []
+    found = _silent_faults(page, silent or [], about)
+    excused = {_spelled(word) for word, _ in silent or [] if not _sentence(word)}
     on_page = recordings(page)
     heard = {letters for text in on_page.values() for letters in _letters(text).split()}
+    shown = {letters for line in page.lines for letters in _letters(line.text).split()}
+    joined = {form for line in page.lines for form in BEFORE_A_WORD.findall(APOSTROPHE.sub("'", plain(line.text)))}
     for entry in table:  # “я” on a letter card is a letter; where the table makes it a word, it must be heard as one
         forms = {entry["word"], *_letters(entry["also"]).split()}
-        if entry["lesson"] == page.lesson and len(entry["word"]) == 1 and not forms & heard:
-            found.append(("word table", f"“{entry['word']}” is new in this lesson, and no recording says it"))
+        if entry["lesson"] == page.lesson and len(entry["word"]) == 1:
+            # A recording or a row in voices.tsv speaks for its own form only: “у” says nothing about the “в” that the
+            # page prints. Beside a form that is heard, “в” is a word only where the next word follows it.
+            printed = forms & (joined if forms & heard else shown)
+            missing_forms = sorted(printed - heard - excused) or ([] if printed or forms & heard else [entry["word"]])
+            found += [("word table", f"“{form}” is new in this lesson, and no recording says it") for form in missing_forms]
     same: dict[str, str] = {}
     said = {plain(word) for text in on_page.values() for word in words(text)}
-    silent = {plain(word): place for word, place in reversed(page_words(page).items()) if plain(word) not in said}
-    found += [(place, f"“{word}” has no recording") for word, place in silent.items()]
+    missing = {plain(word): place for word, place in reversed(page_words(page).items()) if plain(word) not in said}
+    found += [(place, f"“{word}” has no recording") for word, place in missing.items() if word not in excused]
     middle = statistics.median([fact["loudness"] for fact in facts.values()] or [0])
     for address in on_page:
         path, fact = dist / address[1:], facts.get(address)
