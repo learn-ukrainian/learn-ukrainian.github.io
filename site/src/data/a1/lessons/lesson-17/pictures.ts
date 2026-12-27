@@ -125,18 +125,24 @@ export const visitor = portrait('other', 'The visitor in gold with round glasses
 export const ten = picture(repeat(10, i =>
   at(6 + (i % 5) * 59, i < 5 ? 13 : 60, badge([], i % 2 ? green : red), .21)), 'Two rows of five blank badges', 300, 103);
 
-export const pins = picture(
-  box(6, 8, 288, 164, '#e0ecd9', 7) + path('M10 80Q74 96 107 49T224 40L292 22M84 169L93 89L247 135L292 100', 'none', 12, paper)
+export const faces: DrawnScene = {
+  width: 600, height: 180, alt: 'The host in blue on the left and the visitor in gold with round glasses on the right.',
+  svg: sky + at(300, 0, sky) + at(150, 73, person('nina'), 1.18) + at(450, 73, person('other'), 1.18),
+};
+
+export const pins: DrawnScene = {
+  width: 300, height: 180, alt: 'A flag by країна and a round pin by університет on a sketch map.',
+  svg: box(6, 8, 288, 164, '#e0ecd9', 7) + path('M10 80Q74 96 107 49T224 40L292 22M84 169L93 89L247 135L292 100', 'none', 12, paper)
   + path('M148 9Q201 55 146 84T132 170', 'none', 8, '#64adbf')
   + path('M43 90V29L113 42L43 59Z', red) + dot(43, 91, 4)
   + path('M217 106L209 83A22 22 0 1 1 225 83Z', blue) + dot(217, 63, 8, paper)
   + text(63, 119, 18, 'країна') + text(215, 136, 18, 'університет'),
-  'A flag by країна and a round pin by університет on a sketch map.');
+};
 
 export const notes = ['Good evening!', 'Добрий вечір!'].map((greeting, i) =>
   picture(box(8, 14, 284, 152, paper, 7) + box(118, 5, 64, 18, i ? gold : green, 2)
     + text(150, 80, 27, greeting) + path('M37 125H263', 'none', 3, blue),
-  'A note reading “' + greeting + '” with a blank strip below it.'));
+  'A note reading “' + greeting + '” with a blank line below it.'));
 
 export const work = [
   picture(sky + at(74, 71, person('other')) + at(158, 53, box(0, 0, 119, 86, blue, 5)
