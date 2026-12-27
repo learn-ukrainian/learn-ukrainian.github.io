@@ -980,6 +980,10 @@ components:
         default: false
     nested_types:
       FillInItem:
+      - name: maskLetter
+        type: number
+        description: One-based letter to cover in the completed spelling, counting the gap but ignoring accents.
+        ukrainian_text: 'false'
       - name: sound
         type: ItemSound
         description: Recording to listen to before answering; it plays again after the answer.
