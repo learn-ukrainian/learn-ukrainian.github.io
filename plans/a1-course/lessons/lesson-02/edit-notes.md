@@ -128,7 +128,6 @@ Four teacher readings (one for each quarter of the page), one check with the dic
 | 7, capital І | “A dot above the capital.” The old sentence read like an instruction. |
 | 8, це | “this”, as on its card. |
 | Voices and pictures | “The whole sentences outside exercise 10”: some of them are not in the story. |
-| Plan | Exercise 14 has 12 items. |
 
 ### Could, not taken
 
@@ -143,3 +142,13 @@ Four teacher readings (one for each quarter of the page), one check with the dic
 | “(by ear)” beside Дя́кую! and Будь ла́ска!; село́ in the spelling exercise | Part 6 says that they are learned by ear. All letters of село́ are taught here. |
 | мак and там belong to lesson 1 in older lists | The lesson teaches both before it asks for them. |
 | Lesson 1 shows the former handwriting of these letters. | It keeps it until its own next edition. |
+
+### Corrections to the plan
+
+`plan.md` stays as the readers had it, because the record of the reading holds its digest. These lines of it are out of date:
+
+- Line under the title: “Six letters and the sounds they make”.
+- Exercise 6: the vowel after the consonant decides. Exercise 10: “Around the city”. Exercise 14: 12 items, so 87 in all.
+- Handwriting: the length of the loop in Ц and ц is measured in Г. А. Іваниця, «Українська мова. Буквар», part 2, Ранок, 2018, page 38, where both stand on ruled lines.
+- Open: the drawing of Ц is settled by that page.
+- `outline.md` names hard and soft Л, Н and Ц. The lesson teaches С as well.

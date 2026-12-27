@@ -1,6 +1,6 @@
 # A1 lesson 2: This is…
 
-The title is the one in `plans/a1-course/lessons.tsv`. “Six letters and the sounds they make” stands under it.
+The title is the one in `plans/a1-course/lessons.tsv`. “Six letters, hard and soft” stands under it.
 
 The page is built from `site/src/data/a1/lessons/lesson-02/` with the template of lesson 1. `lesson.ts` has every sentence of it.
 The first text was `lesson.md` in this folder at 093c8d2b37. [`edit-notes.md`](edit-notes.md) lists what changed since then.
@@ -37,19 +37,19 @@ The evening comes back whole in “The whole evening”, 22 words without a new 
 | 3 Which word is it? | Quiz | reading whole words by ear | 5 |
 | 4 Letter order | Anagram | word and spelling | 5 |
 | 5 Word stress | PracticeStress | hearing the stress | 6 |
-| 6 Hard or soft? | GroupSort | the rule: the vowel after the consonant decides | 8 |
+| 6 Hard or soft? | GroupSort | the rule: the next letter decides | 8 |
 | 7 The missing vowel | FillIn | hard and soft by ear, with е and і | 6 |
 | 8 What’s in the picture? | Quiz | це and це не with a picture | 4 |
 | 9 Ні or не? | Quiz | the two words in a sentence | 4 |
-| 10 Around the city | Quiz | це and a name in real, longer speech | 3 |
+| 10 Places in a city | Quiz | це and a name in real, longer speech | 3 |
 | 11 About the evening | Quiz | understanding the main text | 3 |
 | 12 What do you say? | Quiz | the right word for a situation | 3 |
 | 13 A glass of juice | DialogueBox | saying one’s own lines | 5 |
-| 14 Letters and words by hand | Handwriting | the six pairs of letters, joins, one word copied | 12 |
+| 14 Letters and words by hand | Handwriting | the six pairs of letters, joins, one word copied | 11 |
 | 15 Spelling | TypeWords | spelling by ear on Ukrainian keys | 6 |
 | 16 Five questions | Quiz | a look back | 5 |
 
-Sixteen exercises, ten types, 87 items. All types are the site’s own.
+Sixteen exercises, ten types, 86 items. All types are the site’s own.
 The English of the main text stands open after exercise 11, so that the learner tries the Ukrainian first and nothing on the page is folded.
 
 ## Words
@@ -113,7 +113,6 @@ The copybook shows forms, arrows and joins. **The usual slips are deduced from t
 
 The six letters in `letterStrokes.ts` follow this source: І, Л, Н, С, Е, capital and small. Capital Н has its loop, and small н has three strokes with a level bar.
 Part 2 was not at hand for the drawing. Ц and ц follow the text and the same author’s «Зошит-шаблон».
-The length of their loop is measured in Г. А. Іваниця, «Українська мова. Буквар», part 2, Ранок, 2018, page 38, where both stand on ruled lines: ц goes half the height of a small letter below the writing line, Ц two thirds.
 The alphabet of lesson 1 was approved with the former drawings of these letters and keeps them until that lesson has a new edition.
 
 ## Language checks
@@ -126,4 +125,5 @@ The alphabet of lesson 1 was approved with the former drawings of these letters 
 
 ## Open
 
+- Capital Ц: compare the drawing with part 2 of the copybook, page 36.
 - The owner reads the page before it goes public.
