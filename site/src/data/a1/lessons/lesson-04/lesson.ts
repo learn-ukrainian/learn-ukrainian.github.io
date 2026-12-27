@@ -1,6 +1,6 @@
 import type { FillInQuestionProps } from '../../../../components/FillIn';
 import { letterGuides } from '../../../../components/letterGuides';
-import { handwritingImage } from '../../../../components/letterStrokes';
+import { letterImage } from '../../../../components/letterStrokes';
 import type { ItemSound } from '../../../../components/SayWord';
 import type { TypeWordsItem } from '../../../../components/TypeWords';
 import type { Lesson } from '../../../../trail-post/lesson/lesson';
@@ -9,7 +9,7 @@ import { shopWindow, sign, thing, wide, type Building, type Thing } from './pict
 import { jug, pots, street } from './scenes';
 
 /**
- * Lesson 4, “Good day!”: the letters Б, З, Г, Й, Я and Ь. The text is plans/a1-course/lessons/lesson-04/lesson.md.
+ * Lesson 4, “Good day!”: the letters Б, З, Г, Й, Я and Ь. The plan is plans/a1-course/lessons/lesson-04/plan.md.
  * Every Ukrainian string of the page is in this file, and a word reaches the page through `recordings`, so no word can
  * appear without its sound; site/tests/unit/a1-lesson-04.test.tsx checks that.
  */
@@ -86,6 +86,7 @@ export const recordings = {
   ...own,
   ...(Object.fromEntries(reused.map((key) => [key, first[key]])) as Record<Reused, Recording>),
   'dobryi-den': { ...first['dobryi-den'], en: 'Good day!' } as Recording,
+  'yak-vas-zvaty': { ...first['yak-vas-zvaty'], en: 'What’s your name?' } as Recording,
   'vowel-a': { ...first['vowel-a'], en: 'and, but' } as Recording,
   'vowel-i': { ...first['vowel-i'], en: 'and' } as Recording,
 };
@@ -118,7 +119,7 @@ const sixLetters: [upper: string, word: Key, second: Key, video: string][] = [
   ['Й', 'yohurt', 'muzei', 'aq0cjB90s3w'], ['Я', 'ya', 'mariia', 'yhSAf41LX8I'], ['Ь', 'den', 'sil', 'cJlal8XKBxo'],
 ];
 export const alphabet = sixLetters.map(([upper, word, , video]) => ({
-  upper, lower: upper.toLowerCase(), video, handwriting: handwritingImage(upper === 'Ь' ? 'ь' : `${upper} ${upper.toLowerCase()}`),
+  upper, lower: upper.toLowerCase(), video, handwriting: letterImage(upper === 'Ь' ? 'ь' : `${upper} ${upper.toLowerCase()}`),
   key_word: recordings[word].uk, note: recordings[word].en, sound: url(word),
   sound_type: upper === 'Я' ? 'vowel' : upper === 'Ь' ? 'special' : 'consonant',
 }));
@@ -260,7 +261,7 @@ export const exercises = {
     ask('Which word is written here?', [
       ['день', false, 'день ends in ь, a small oval on a stem.'], ['друг', true, 'The short wave at the end is г.'],
       ['хліб', false, 'хліб ends in a tall б.'],
-    ], said('druh', 'den', 'khlib'), { image: { src: handwritingImage('друг'), alt: 'Four joined letters. The last one is a short wave' } }),
+    ], said('druh', 'den', 'khlib'), { image: { src: letterImage('друг'), alt: 'Four joined letters. The last one is a short wave' } }),
     ask('What does **МАГАЗИН** mean on a sign?', [
       ['a museum', false, 'A museum is музе́й.'], ['a magazine', false, 'The word looks like “magazine” but means “shop”.'], ['a shop', true, 'магази́н means “shop”.'],
     ], said('mahazyn')),

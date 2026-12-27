@@ -120,20 +120,23 @@ The same reader found the lesson ready after three changes. All three are made.
 | **Мене́ зва́ти Андрі́й.** with two play signs | one play sign | Every other line with two recordings has one. |
 | Capital **З**: “… curl to the left. The stroke to the next letter …” | “Here the pen lifts.” in between | As with small **б**. |
 
-## The page
+## Before publication
 
-The page has the text of [`lesson.md`](lesson.md). These things look different on it:
+The lesson was compared with the finished lesson 1 and with the rules of the course. The text now stands only in [`lesson.ts`](../../../../site/src/data/a1/lessons/lesson-04/lesson.ts).
 
-| In the text | On the page | Why |
+| Before | After | Why |
 | --- | --- | --- |
-| Exercise 1, a letter and four words in a row | “Which word has no **б**?” with a reason for each word | The quiz asks a question and explains every choice. Each word has its own sound. |
-| Exercises 8 and 9, letters and then words by hand | One exercise, 8, so the page has 14 exercises | The handwriting of lesson 1 is one guided exercise too, after the letters are explained. |
-| The jug on the cover and in part 5 | The jug on the cover only | One drawing isn’t shown twice on a page. |
-| The conversation on the street with one ▶ for a line | A button for each word or set phrase | Nobody has recorded the sentences. |
-| The words of part 7 in one table | Words first, phrases under them | A phrase needs a wider column. |
-| Paragraphs about each letter | The same words under the drawings, with “Join” and “A usual mistake” | The handwriting block of lesson 1. It also shows a join for each letter. |
-| A choice of words in a table | A short question above it, such as “Which word do you hear?” | The quiz needs a question to show. |
-
-After each answer in exercises 3 and 11 the page plays the word or the sentence and leaves its button on the screen.
-
-The page job also changed the text in two places. син, суп and Як вас зва́ти? now stand among the words to recognise, because lesson 4 uses them before the course teaches them. The sentence about О́льга puts the name in the middle, so that its full stop can’t slip to a line of its own on a phone.
+| “Sometimes a soft consonant is all that distinguishes one word from another.” with рис and рись, булка and булька | “The two words in each row below end in the same consonant letter. On the left the consonant is hard. On the right it’s soft, and **ь** shows that.” with ліс and лось, пан and кінь | The old pairs had two speakers, so a learner could tell the voices apart and not the consonants. |
+| коза and коса, гриб and грип | плід and пліт; голод and холод stay | The same speaker, and the consonant is the only clear difference. |
+| “Rice or a lynx?”, “The missing letter” | “A forest or an elk?”, “The odd one out” | The new words; and the exercise asks for the word without the letter. |
+| гриб on the card of Г | голуб | гриб was there only for its pair. голуб has Anna Ohoiko’s voice and a picture in exercise 3. |
+| – | A paragraph on italic *г* and *й* before the handwriting | Books print these shapes, and the learner meets them there. |
+| One long part 6 | “A friend on the street” with the conversation, “Names and friends” with the rest | The conversation is the main text, and its questions now stand beside it. |
+| Questions about both texts in one quiz | “On the street” after the conversation, “Andrii, Mariia and the bread” after the passage | The learner looks back at one text, not at two. |
+| “**Тебе́** is the friendly “you” and **вас** the polite one.” | “In these questions **тебе́** is “you” for one friend or child, and **вас** is the polite “you”.” | ти was “you” in lesson 3, so the sentence says where тебе́ belongs. |
+| “My name is Andrii.” joined from two voices | “My name is Anna.”, one take | One speaker says the whole sentence. |
+| “It’s a simple way to point someone to a place.” | “It’s a simple way to tell someone where a place is.” | Plain English. |
+| Six questions at the end | Seven, with one about the handwritten word *друг* | Handwriting is part of the lesson. |
+| “friend (a woman or girl)” | “female friend” | The same words as in the text above. |
+| The credits named four speakers together | Each speaker with their own words, and each word with a link | As in lesson 1. |
+| The handwriting: the wrong *з* and the mark of *Й* were cut by the edge | Both stand inside | Seen on the phone page. |

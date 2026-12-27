@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import Handwriting from '@site/src/components/Handwriting';
 import HandwritingGuide from '@site/src/components/HandwritingGuide';
 import { layoutHandwriting } from '@site/src/components/letterStrokes';
 import { QuizQuestion } from '@site/src/components/Quiz';
@@ -61,7 +62,7 @@ test('defect class: the exercise with the videos shows the address of a recordin
   }
 });
 
-const questions = (['missing', 'riceOrLynx', 'whichOne', 'onTheStreet', 'check'] as const)
+const questions = (['missing', 'forestOrElk', 'whichOne', 'onTheStreet', 'passage', 'check'] as const)
   .flatMap((name) => exercises[name].map((item, index) => [`${name} ${index + 1}`, item] as const));
 
 describe('A1 lesson 4: every exercise can be solved', () => {
@@ -145,17 +146,25 @@ describe('A1 lesson 4: handwriting', () => {
     for (const [first, second] of pairs) expect(screen.getByRole('img', { name: `${first} joined to ${second}` })).toBeInTheDocument();
   });
 
-  test('defect class: a stroke or the number of an arrow is cut by the edge of its drawing', () => {
-    const { container } = render(<HandwritingGuide {...exercises.writeGuide} />);
+  test('defect class: a stroke or the number of an arrow is cut by the edge of its drawing or of the practice field', () => {
+    const { container } = render(<><HandwritingGuide {...exercises.writeGuide} /><Handwriting guided lines={exercises.write.lines} copy={exercises.write.copy} /></>);
     const drawings = [...container.querySelectorAll('svg[role="img"]')];
-    expect(drawings).toHaveLength(6 * 4 - 1 + exercises.writeGuide.words.length);
+    const fields = exercises.write.lines.length + 1; // the last one is empty, for the copy
+    expect(drawings).toHaveLength(6 * 4 - 1 + exercises.writeGuide.words.length + fields);
+    const pen = 2; // half the width of a stroke, and a little air
     for (const drawing of drawings) {
       const [left, top, width, height] = drawing.getAttribute('viewBox')!.split(' ').map(Number);
       const name = drawing.getAttribute('aria-label')!;
-      const heights = [...drawing.querySelectorAll('g > path[class*="stroke"]')].flatMap((path) =>
-        path.getAttribute('d')!.match(/[MLCV][^MLCVHh]+/g)!.flatMap((command) => numbers(command).filter((_, index) => command[0] === 'V' || index % 2)));
-      expect(Math.max(...heights), name).toBeLessThan(top + height);
-      expect(Math.min(...heights), name).toBeGreaterThan(top);
+      for (const path of drawing.querySelectorAll('g[transform^="skewX"] path')) {
+        const shift = Number((path.getAttribute('transform') ?? path.parentElement!.getAttribute('transform'))!.match(/translate\(([-\d.]+)/)![1]);
+        let last = [0, 0];
+        for (const command of path.getAttribute('d')!.match(/[MLCVH][^MLCVHh]+/g)!) {
+          const values = numbers(command);
+          last = command[0] === 'V' ? [last[0], values[0]] : command[0] === 'H' ? [values[0], last[1]] : values.slice(-2);
+          const x = shift + last[0] - last[1] * Math.tan((25 * Math.PI) / 180);
+          expect(Math.min(x - left, left + width - x, last[1] - top, top + height - last[1]), `${name}, ${path.getAttribute('d')}`).toBeGreaterThanOrEqual(pen);
+        }
+      }
       for (const number of [...drawing.querySelectorAll('text')].filter(({ textContent }) => /^\d$/.test(textContent!))) {
         const [x, y] = ['x', 'y'].map((key) => Number(number.getAttribute(key)));
         expect(Math.min(x - 3 - left, left + width - x - 3, y - 7 - top, top + height - y), `${name}, ${number.textContent}`).toBeGreaterThanOrEqual(3);
