@@ -11,6 +11,7 @@ from types import SimpleNamespace
 
 import numpy
 import pytest
+from lu_machinery.ops import page_state
 
 from scripts.a1_course import check, sound
 from scripts.a1_course.page import Fault, read_page
@@ -101,6 +102,18 @@ def test_a_padded_cut_needs_a_listener_but_natural_and_long_fades_pass(
     assert measured["fall_ms"] == milliseconds
     assert ("a person must listen" in faults(tmp_path, monkeypatch)) is doubt
     assert faults(tmp_path, monkeypatch, listened=True, listener="listener-A") == ""
+
+
+@pytest.mark.parametrize("kind", ["a1_receipt", "a1_sound"])
+def test_workflow_accepts_the_measured_fade_in_a_sound_receipt(folder: Path, kind: str) -> None:
+    """The workflow used to reject the sound check's own fall_ms measurement."""
+    clip = sound.measure(folder / "kava.mp3")
+    receipt = {"sound": {"kava.mp3": clip}}
+    digest = check.sound_section_sha256(receipt["sound"])
+    page_state.record(kind, receipt, "a1/lesson-01", {})
+    assert clip["fall_ms"] > 0
+    clip.pop("fall_ms")
+    assert check.sound_section_sha256(receipt["sound"]) != digest
 
 
 def test_a_short_fall_only_matters_for_voiced_endings() -> None:
@@ -313,6 +326,41 @@ def test_the_words_without_a_recording_are_read_from_the_voices_table(
     assert sound.without_recording(tmp_path / "voices.tsv") == []
     (tmp_path / "voices.tsv").write_text(VOICES + rows, encoding="utf-8")
     assert sound.without_recording(tmp_path / "voices.tsv") == words
+
+
+def test_only_a_reasoned_fileless_sentence_can_stay_in_print(tmp_path: Path) -> None:
+    voices = tmp_path / "voices.tsv"
+    line = "Ка́ва, вода́!"
+    for file, reason, allowed in [("", "joined", True), ("joined.mp3", "joined", False), ("", " ", False)]:
+        voices.write_text(VOICES + f"{file}\t{line}\tno recording\t{reason}\n", encoding="utf-8")
+        quiet = sound.printed_only(sound.without_recording(voices))
+        assert quiet(line) is allowed
+        assert not any(map(quiet, ("Ка́ва", "вода́", "Ка́ва, вода́?", "Ка́ва, вода́! Ка́ва!")))
+    assert not sound.printed_only([("Ка́ва!", "joined")])("Ка́ва!")
+
+
+def test_sentence_row_allows_recorded_words_but_neither_missing_words_nor_a_stale_row(
+    tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    line = "Ка́ва, вода́!"
+    silent = [(line, "joined")]
+    assert faults(tmp_path, monkeypatch, f"<p>{line}</p>", silent=silent) == ""
+    assert faults(tmp_path, monkeypatch, "<p>Ка́ва, вода́?</p>", silent=silent)
+    assert faults(tmp_path, monkeypatch, f"<p>{line}</p>", silent=silent * 2)
+    assert faults(tmp_path, monkeypatch, f"<p>{line}</p>", silent=[(line, "")])
+    assert "plays" in faults(tmp_path, monkeypatch, f"<p>{line}</p>" + BUTTON.format("", line), silent=silent)
+    assert "“сир” has no recording" in faults(
+        tmp_path, monkeypatch, "<p>Ка́ва, сир!</p>", silent=[("Ка́ва, сир!", "joined")]
+    )
+
+
+def test_a_shared_button_cannot_hide_playback_of_the_printed_variant(tmp_path: Path) -> None:
+    """The first label for a recording can mask a different final mark on a later button."""
+    path = tmp_path / "index.html"
+    buttons = BUTTON.format("", "Ка́ва, вода́?") + BUTTON.format("", "Ка́ва, вода́!")
+    path.write_text(f"<main><p>Ка́ва, вода́!</p>{buttons}</main>", encoding="utf-8")
+    faults = sound._silent_faults(read_page(path, 1), [("Ка́ва, вода́!", "joined")], {})
+    assert [place for place, _ in faults] == ["/audio/a1/lesson-01/sut.mp3"]
 
 
 def test_a_word_in_the_voices_table_may_stand_without_a_recording(
