@@ -110,7 +110,7 @@
   "/audio/a1/lesson-18/wife.mp3": { "text": "дружи́на", "sha256": "7ce381459366d0e5cbd8826120b3e1effaa86ccde69cb969bea5c33924478f45", "seconds": 1.0, "wait": 0.1, "loudness": -19.0, "edge": -169.1, "fall_ms": 70, "word": "дружи́на", "said": "дружина", "instead": "дружіна", "by": -8.3, "away": 0.0, "vowels": [ [ 4, 4.08, 13.34 ] ], "stress": [ [ 4, 6, -34.6 ] ] },
   "/audio/a1/lesson-18/znaty.mp3": { "text": "зна́ти", "sha256": "42cc80075f7daafa84f1437cec4e3e084ef9123fa15c95780c45d81d32f482d6", "seconds": 0.88, "wait": 0.11, "loudness": -19.5, "edge": -166.6, "fall_ms": 100, "word": "зна́ти", "said": "знати", "instead": "знади", "by": -8.9, "away": 0.0, "vowels": [ [ 4, 3.65, 12.93 ] ], "stress": [ [ 2, 4, -25.5 ] ] }
  },
- "sound_recorded_at": "2026-12-27T12:33:24+00:00",
+ "sound_recorded_at": "2026-12-27T13:10:08+00:00",
  "links": {
   "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Po_ukraińsku_(Andriana)-фото-.wav": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-Андрій.ogg": { "status": 200 },
@@ -136,5 +136,5 @@
   "https://www.ukrainianlessons.com/ph-language/": { "status": 200 },
   "https://www.ukrainianlessons.com/vocabulary-family/": { "status": 200 }
  },
- "sound_check_run": { "run_id": "02300ca20d404444bbe9f4ea4c10c4b5", "runner": "lead1-snd18a", "host": "main-server", "recorded_at": "2026-12-27T12:33:24+00:00", "sound_sha256": "sha256-b64:jzEz30tFpBjVRaKcsUa-FlHFmkGQ7kdjVExVkCglZ2k", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
+ "sound_check_run": { "run_id": "dc40ca4b17f444008f387b1d0e9d88bb", "runner": "lead1-snd18b", "host": "main-server", "recorded_at": "2026-12-27T13:10:08+00:00", "sound_sha256": "sha256-b64:jzEz30tFpBjVRaKcsUa-FlHFmkGQ7kdjVExVkCglZ2k", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
