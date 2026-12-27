@@ -1,0 +1,102 @@
+{
+  "page": "hist/trypillia",
+  "fingerprint": "sha256-v2-b64:CUZFvGEvrjn4PK-Wc9yJlES9Ml4NS6evbd9uCHgQLP0",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "4d013359403aafee378ea46f445b172b2c6c147713a4f06c9cc39ae45cb0e259",
+  "model": "gemini-4-neon",
+  "date": "2026-12-26",
+  "recordings_checked": false,
+  "could_count": 10,
+  "about_plan": [
+    "Scene 22 in scenes.md still describes the two cattle skulls as lying 'at the bottom of a pit' under the heading «Два черепи на дні ями», whereas the published lesson accurately places them in the fill after people had already begun filling the pit in («коли яму вже почали засипати», heading «Два черепи в ямі»); update scenes.md to match the verified stratigraphy.",
+    "For the «Куди піти сьогодні» section, require verification against current museum websites/records rather than relying on the 2007 book (Бурдо й Відейко, с. 41–42), which caused the outdated Talne Shuvalov Palace location."
+  ],
+  "must": [
+    {
+      "place": "Куди піти сьогодні",
+      "issue": "Outdated current-location fact: under «Куди піти сьогодні» this states in the present tense that the Talne museum is housed in Count Shuvalov's former hunting palace (citing the 2007 book by Burdo & Videiko, pp. 41–42) and tells visitors to ask to see the foam model there. In reality, the Museum of History of Agriculture was closed and moved out of Shuvalov Palace in 2006 for prolonged restoration; since 2017 the municipal Тальнівський музей історії has operated at a different address (вул. Соборна, 26), and Shuvalov Palace does not house the museum today. A reader following this advice today would go to the wrong building.",
+      "status": "repaired",
+      "proof": "The cited 2007 description on pages 41–42 documents the model. The walk no longer directs visitors to the former hunting palace or promises the exhibit. It asks them to check availability before travelling.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Що ми знаємо, а що уявляємо",
+      "issue": "Broken Ukrainian syntax/punctuation: the impersonal -но predicate «Відтворено» governs an accusative direct object («хату»), so placing a period and capital letter between the predicate and its objects leaves «Малюнок з димом, макет, хату в Небелівці.» as a verbless standalone sentence ending in an ungoverned accusative. For a learner studying Ukrainian case government, this obscures why «хату» is accusative (especially right after «Виміряно. Плями..., розміри..., склад..., вік...», where all nouns look nominative). Use a colon («Відтворено: малюнок з димом, макет, хату в Небелівці.») across all three bullets or switch the standalone list to the nominative.",
+      "status": "repaired",
+      "proof": "In the three evidence lists a colon now connects the impersonal predicate and the objects, including the reconstructed house at Nebelivka.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Що ми знаємо, а що уявляємо",
+      "issue": "Broken Ukrainian syntax/punctuation: the period after the impersonal -но predicate «Припущено.» separates it from its accusative direct object, producing a standalone capitalized sentence starting with accusative «Учту» («Учту біля ями, ляльковий театр, домовленості пастухів.») without a governing verb. Replace the period with a colon («Припущено: учту біля ями...») so the -но + accusative government is grammatical and transparent to learners.",
+      "status": "repaired",
+      "proof": "The accusative referring to the feast now follows the predicate and a colon in the same sentence, like the two adjoining entries.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Слова з поля та два міфи",
+      "issue": "Misleading dictionary gloss (genus/species conflation): under the headword «трипі́льська культу́ра», the first sentence defines the generic concept of an archaeological culture («археологічна культура»), not the Trypillian culture specifically. A learner reading this literally can conclude that archaeologists call any group of similar settlements and artifacts «трипільська культура», and the entry never states what defines Trypillian culture itself (e.g., Copper Age / IV–III millennium BCE farming settlements). Either change the headword to «археологі́чна культу́ра» (matching the single linked word «культуру» in the body text) or define «археологічна культура» and then specify Trypillia.",
+      "status": "repaired",
+      "proof": "The entry now dates this archaeological culture to the Copper Age and the beginning of the Bronze Age as in the linked Encyclopedia of the History of Ukraine, and distinguishes it from Cucuteni.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Світлі смуги",
+      "issue": "Typographical spacing error: missing space after the initial «К.» («К.Шишкіна» instead of «К. Шишкіна»; the same spacing error recurs in «Двісті років або три» in «не гра уяви К.Шишкіна»), inconsistent with Ukrainian typography and every other initial on the page («М. Штігліц», «К. В. Зіньковський», «Б. Безвенглинський»).",
+      "status": "repaired",
+      "proof": "Both quoted passages in sections s-smuhy and s-rakhunok now separate the initial from the surname with a nonbreaking space. The quoted wording is unchanged.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Що ми знаємо, а що уявляємо — Відтворено",
+      "issue": "With accusative «хату», the impersonal predicate «Відтворено» governs all three nouns as direct objects («відтворити що?»). In ULIF and СУМ-20, «відтворити» means to recreate, restore, or reproduce something that existed before («відтворити хату», «відтворити рельєф»), so «відтворено малюнок з димом, макет» falsely implies that the modern illustration and foam scale model were themselves restored or copied, rather than being reconstructions of Maidanetske, and teaches the learner a broken collocation (compare the lesson’s own «відтворили рельєф» / «зробили макет»). Use a noun label with nominative items («Відтворення: малюнок з димом, макет, хата в Небелівці.») to match the next sentence («Кожна така річ...»), or make every direct object of «Відтворено:» the reconstructed historical subject.",
+      "status": "repaired",
+      "proof": "The reconstruction list in section 12 now uses a noun label and nominative items. The drawing and the model are examples of reconstruction, rather than objects that were themselves restored. See 04d8bc3f2e9.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Слова з поля та два міфи — трипільська культура",
+      "issue": "Violates Український правопис (2019), § 24, п. 4 («Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та»). After «Трипілля» (ending in «я»), the conjunction must be «і» or «та» («Трипілля і Кукутень» or «Трипілля та Кукутень»), matching the rest of the page («поселення і оцінили», «ведмедя і попросив», «лінія і річки»); leaving «й» here teaches the learner the wrong euphony rule.",
+      "status": "repaired",
+      "proof": "The entry in section 13 now joins the two archaeological names with the conjunction permitted by section 24 of the 2019 Ukrainian spelling code. See 04d8bc3f2e9.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    }
+  ],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:pUNaUna24_zE6brCG1FIBOyZBYtzKYcyme1RVojKGoM\", \"plan_sha256\": \"4d013359403aafee378ea46f445b172b2c6c147713a4f06c9cc39ae45cb0e259\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Куди піти сьогодні\", \"issue\": \"Outdated current-location fact: under «Куди піти сьогодні» this states in the present tense that the Talne museum is housed in Count Shuvalov's former hunting palace (citing the 2007 book by Burdo & Videiko, pp. 41–42) and tells visitors to ask to see the foam model there. In reality, the Museum of History of Agriculture was closed and moved out of Shuvalov Palace in 2006 for prolonged restoration; since 2017 the municipal Тальнівський музей історії has operated at a different address (вул. Соборна, 26), and Shuvalov Palace does not house the museum today. A reader following this advice today would go to the wrong building.\", \"quote\": \"Тальне, музей. Він міститься в колишньому мисливському замку графа Шувалова. Попросіть показати макет.\"}, {\"place\": \"Що ми знаємо, а що уявляємо\", \"issue\": \"Broken Ukrainian syntax/punctuation: the impersonal -но predicate «Відтворено» governs an accusative direct object («хату»), so placing a period and capital letter between the predicate and its objects leaves «Малюнок з димом, макет, хату в Небелівці.» as a verbless standalone sentence ending in an ungoverned accusative. For a learner studying Ukrainian case government, this obscures why «хату» is accusative (especially right after «Виміряно. Плями..., розміри..., склад..., вік...», where all nouns look nominative). Use a colon («Відтворено: малюнок з димом, макет, хату в Небелівці.») across all three bullets or switch the standalone list to the nominative.\", \"quote\": \"Відтворено. Малюнок з димом, макет, хату в Небелівці.\"}, {\"place\": \"Що ми знаємо, а що уявляємо\", \"issue\": \"Broken Ukrainian syntax/punctuation: the period after the impersonal -но predicate «Припущено.» separates it from its accusative direct object, producing a standalone capitalized sentence starting with accusative «Учту» («Учту біля ями, ляльковий театр, домовленості пастухів.») without a governing verb. Replace the period with a colon («Припущено: учту біля ями...») so the -но + accusative government is grammatical and transparent to learners.\", \"quote\": \"Припущено. Учту біля ями, ляльковий театр, домовленості пастухів.\"}, {\"place\": \"Слова з поля та два міфи\", \"issue\": \"Misleading dictionary gloss (genus/species conflation): under the headword «трипі́льська культу́ра», the first sentence defines the generic concept of an archaeological culture («археологічна культура»), not the Trypillian culture specifically. A learner reading this literally can conclude that archaeologists call any group of similar settlements and artifacts «трипільська культура», and the entry never states what defines Trypillian culture itself (e.g., Copper Age / IV–III millennium BCE farming settlements). Either change the headword to «археологі́чна культу́ра» (matching the single linked word «культуру» in the body text) or define «археологічна культура» and then specify Trypillia.\", \"quote\": \"трипі́льська культу́ра — так археологи називають схожі між собою поселення і речі.\"}, {\"place\": \"Світлі смуги\", \"issue\": \"Typographical spacing error: missing space after the initial «К.» («К.Шишкіна» instead of «К. Шишкіна»; the same spacing error recurs in «Двісті років або три» in «не гра уяви К.Шишкіна»), inconsistent with Ukrainian typography and every other initial on the page («М. Штігліц», «К. В. Зіньковський», «Б. Безвенглинський»).\", \"quote\": \"у відкриття К.Шишкіна не повірили археологи\"}], \"could\": [{\"place\": \"Слова з поля та два міфи\", \"issue\": \"Ordinary stable carbon also remains in plant and animal remains; adding that radiocarbon gradually decays over time («і з часом поступово розпадається») would explain why the remaining quantity indicates age and why the term starts with «радіо-».\", \"quote\": \"радіовугле́ць — різновид вуглецю, який лишається в рештках рослин і тварин. За його кількістю визначають їхній вік.\"}, {\"place\": \"Слова з поля та два міфи\", \"issue\": \"Adding «тут» («тут так називають найбільші трипільські поселення», matching the pattern used for «обма́зка», «череда́», and «го́рно») avoids implying that the archaeological term «протомісто» applies only to Trypillian sites.\", \"quote\": \"протомі́сто — так називають найбільші трипільські поселення.\"}, {\"place\": \"Слова з поля та два міфи\", \"issue\": \"Adding the genitive plural («Родовий множини — го́рен», parallel to «Множина — суво́ї» under «суві́й») would help learners connect the headword «го́рно» to «Сім гончарних горен» in Map item 6. Likewise, under «толо́ка», ULIF attests dual stress «толо́ка / толока́» for the communal-work sense, which is worth noting for learners.\", \"quote\": \"го́рно — тут піч, у якій випалюють посуд.\"}, {\"place\": \"Двісті років або три\", \"issue\": \"In «Знімок приладу», the genitive can briefly be misread as a photograph of the magnetometer rather than an image produced by it («магнітограма» or «знімок, зроблений приладом»), though the next sentence resolves it.\", \"quote\": \"Знімок приладу й рисунок: R. Hofmann et al., PLOS ONE, 2019, мал. 4 і 7, CC BY 4.0\"}, {\"place\": \"Двісті років або три\", \"issue\": \"Although «радянський рубль» is attested in СУМ-20 and Note 8 clarifies the currency, the standard Ukrainian term for Soviet currency (and the word printed on Soviet banknotes in Ukrainian) was «карбованець» («карбованців»); noting or using «карбованців» fits a Ukrainian-perspective history lesson better.\", \"quote\": \"Коштуватиме це п’ятнадцять-двадцять мільйонів рублів.\"}, {\"place\": \"Горщик замість корка\", \"issue\": \"«Стопка» in the sense of a stack is attested in СУМ-20 (marked «рідко»), so it is not an error, but «стос мисок» or «кілька мисок, складених одна в одну» is more idiomatic modern Ukrainian and avoids interference with «стопка» (drinking glass) and Russian «стопка».\", \"quote\": \"Під рештками вогнища стояла стопка мисок\"}, {\"place\": \"Спалити, щоб зрозуміти\", \"issue\": \"Minor lexical tautology in «доводиться доводити»; rephrasing to «доводиться підтверджувати» or «треба доводити» reads more smoothly.\", \"quote\": \"Після Небелівки два поверхи доводиться доводити щоразу наново.\"}, {\"place\": \"Дві хати чи дві родини?\", \"issue\": \"A learner may briefly wonder why a modern 1980s barley grain is introduced here; one short clause stating that radiocarbon dating distinguishes modern topsoil contamination from sealed ancient finds would make the takeaway explicit.\", \"quote\": \"А от ячмінна зернина з того самого поля виросла, найімовірніше, на початку 1980‑х. Цю зернину знайшли у верхньому шарі ґрунту.\"}, {\"place\": \"Відкриті запитання\", \"issue\": \"While СУМ-20 attests «разом» in the sense «одночасно», learners primarily know «разом» as «together»; using «одночасно» or «водночас» makes the simultaneity question immediately unambiguous.\", \"quote\": \"Чи всі хати стояли разом?\"}, {\"place\": \"Стрічка часу\", \"issue\": \"Adding «до н. е.» after «близько 2500 року» removes any momentary ambiguity even though the row heading already specifies «до н. е.».\", \"quote\": \"Стоунгендж ще без великих каменів. Їх поставлять близько 2500 року.\"}], \"about_plan\": [\"Scene 22 in scenes.md still describes the two cattle skulls as lying 'at the bottom of a pit' under the heading «Два черепи на дні ями», whereas the published lesson accurately places them in the fill after people had already begun filling the pit in («коли яму вже почали засипати», heading «Два черепи в ямі»); update scenes.md to match the verified stratigraphy.\", \"For the «Куди піти сьогодні» section, require verification against current museum websites/records rather than relying on the 2007 book (Бурдо й Відейко, с. 41–42), which caused the outdated Talne Shuvalov Palace location.\"]}\n{\"fingerprint\": \"sha256-v2-b64:x23TvyQWjI1y9proioKSHdL2Lv5ufEAzxBv8RgAfvm0\", \"plan_sha256\": \"4d013359403aafee378ea46f445b172b2c6c147713a4f06c9cc39ae45cb0e259\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Що ми знаємо, а що уявляємо — Відтворено\", \"issue\": \"With accusative «хату», the impersonal predicate «Відтворено» governs all three nouns as direct objects («відтворити що?»). In ULIF and СУМ-20, «відтворити» means to recreate, restore, or reproduce something that existed before («відтворити хату», «відтворити рельєф»), so «відтворено малюнок з димом, макет» falsely implies that the modern illustration and foam scale model were themselves restored or copied, rather than being reconstructions of Maidanetske, and teaches the learner a broken collocation (compare the lesson’s own «відтворили рельєф» / «зробили макет»). Use a noun label with nominative items («Відтворення: малюнок з димом, макет, хата в Небелівці.») to match the next sentence («Кожна така річ...»), or make every direct object of «Відтворено:» the reconstructed historical subject.\", \"quote\": \"Відтворено: малюнок з димом, макет, хату в Небелівці.\"}, {\"place\": \"Слова з поля та два міфи — трипільська культура\", \"issue\": \"Violates Український правопис (2019), § 24, п. 4 («Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та»). After «Трипілля» (ending in «я»), the conjunction must be «і» or «та» («Трипілля і Кукутень» or «Трипілля та Кукутень»), matching the rest of the page («поселення і оцінили», «ведмедя і попросив», «лінія і річки»); leaving «й» here teaches the learner the wrong euphony rule.\", \"quote\": \"Трипілля й Кукутень належать до однієї археологічної спільності.\"}], \"could\": [{\"place\": \"Що ми знаємо, а що уявляємо — Припущено\", \"note\": \"Although СУМ-20 lists «припустити» as transitive («що»), «припущено» with bare event nouns («учту», «ляльковий театр») sounds elliptical and in Ukrainian more readily recalls sense 2 («припущено помилку»). Using parallel noun headings with nominative lists across all three bullets (e.g., «Виміри / Виміряне», «Відтворення», «Припущення») would read more naturally. In the second sentence, «Знахідки цьому не суперечать, але й не доводять цього» marks the contrast more clearly than «та й цього не доводять».\"}, {\"place\": \"Слова з поля та два міфи — трипільська культура\", \"note\": \"«мідно-кам’яного віку й початку бронзового віку» repeats «віку» closely («мідно-кам’яного й початку бронзового віку» is smoother). Also, «Кукутень» appears only here and «Трипілля» elsewhere on the page means the village, so briefly naming it («трипільська культура і культура Кукутень» or noting Cucuteni in Romania) would help a learner who has not met the term.\"}, {\"place\": \"Куди піти сьогодні — Тальне\", \"note\": \"Giving the museum’s name («Тальнівський музей історії хліборобства», as in the cited Burdo & Videiko p. 41) instead of generic «музей» matches the named museums in the list and helps a visitor know which institution to contact before going.\"}]}\n{\"fingerprint\": \"sha256-v2-b64:CUZFvGEvrjn4PK-Wc9yJlES9Ml4NS6evbd9uCHgQLP0\", \"plan_sha256\": \"4d013359403aafee378ea46f445b172b2c6c147713a4f06c9cc39ae45cb0e259\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Що ми знаємо, а що уявляємо (Припущення): у рядку спершу названо «ляльковий театр», а потім «домовленості про пасовища», тоді як посилання стоять у зворотному порядку («Пасовища · Театр»); порядок «Театр · Пасовища» точніше відповідав би тексту.\", \"Слова з поля та два міфи (трипі́льська культу́ра): «Кукутень» трапляється на сторінці вперше й без пояснення, на відміну від села Трипілля в основному тексті; коротке уточнення (наприклад, що це назва пам’яток тієї самої культури в Румунії) зробило б речення прозорішим для читача.\"]}",
+  "response_sha256": "acad3d7e8c12c55360d57f2b515e7491273579f531c712e82d86662881c64907",
+  "must_count": 7,
+  "before_fingerprint": "sha256-v2-b64:pUNaUna24_zE6brCG1FIBOyZBYtzKYcyme1RVojKGoM",
+  "recorded_at": "2026-12-26T23:52:48Z",
+  "step_timestamps": {
+    "teacher_read": "2026-12-26T23:52:48Z",
+    "teacher_reread": "2026-12-27T00:51:39Z"
+  }
+}
