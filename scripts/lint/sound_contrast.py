@@ -30,12 +30,17 @@ _TEENS = (
 _TENS = ("двадцять", "тридцять", "сорок", "п ятдесят", "шістдесят", "сімдесят", "вісімдесят", "дев яносто")
 
 
+# Punctuation around a figure is silent. A sign is spoken: “−10” and “5%” aren't «десять» and «п'ять».
+_FIGURE = re.compile(r"[\s«“„(]*([0-9]|[1-9][0-9])[\s»”).,:;!?…]*")
+
+
 def _label(text: str) -> str:
     """The spoken words without punctuation or apostrophes. A figure up to 99 counts as the words it is read as."""
-    label = re.sub(r"[^\w\u0301]+", " ", unicodedata.normalize("NFC", text).casefold()).strip()
-    if not re.fullmatch(r"[0-9]|[1-9][0-9]", label):
-        return label
-    ten, one = divmod(int(label), 10)
+    figure = _FIGURE.fullmatch(text)
+    if not figure:
+        # \w includes the apostrophe ʼ (U+02BC), but not ' and ’.
+        return re.sub(r"(?:[^\w\u0301]|ʼ)+", " ", unicodedata.normalize("NFC", text).casefold()).strip()
+    ten, one = divmod(int(figure[1]), 10)
     if ten < 2:
         return (_ONES, _TEENS)[ten][one]
     return f"{_TENS[ten - 2]} {_ONES[one] if one else ''}".strip()

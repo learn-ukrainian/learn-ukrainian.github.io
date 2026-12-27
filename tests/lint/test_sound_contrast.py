@@ -139,9 +139,11 @@ def test_practice_examples_cannot_share_recordings(tmp_path: Path) -> None:
 
 FIGURES = [
     ("0", "нуль"),
+    ("5", "пʼять"),
     ("9", "де́в'ять"),
     ("11", "одина́дцять"),
     ("21", "два́дцять оди́н"),
+    ("«21».", "два́дцять оди́н"),
     ("50", "п’ятдеся́т"),
     ("90", "дев'яно́сто"),
 ]
@@ -164,12 +166,17 @@ WRONG_FIGURES = [
     ("19", "де́в'ять"),
     ("2", "три"),
     ("100", "два́дцять оди́н"),
+    ("−10", "де́сять"),
+    ("-10", "де́сять"),
+    ("+10", "де́сять"),
+    ("5%", "п'ять"),
+    ("№ 5", "п'ять"),
 ]
 
 
 @pytest.mark.parametrize(("figure", "word"), WRONG_FIGURES)
 def test_a_figure_that_plays_another_number_is_a_fault(tmp_path: Path, figure: str, word: str) -> None:
-    """Defect class: a slip plays the recording of another number, and the figure hides it."""
+    """Defect class: a slip plays another number, or its sign is not spoken, and the figure hides it."""
     (tmp_path / "number.mp3").write_bytes(b"number")
     button = f'<button data-say="/number.mp3">{word}</button>'
     _page(tmp_path, "lesson", button + _activity(sounds={figure: "/number.mp3"}))
