@@ -1056,8 +1056,8 @@ def _render_readable_page_txt(
 
     out: list[str] = []
     if visible_only:
-        # A meaning opens only from a word that the learner can press; as in reader.ts, the word names its place in the list.
-        pressed = {str(word["data-word"]) for word in main.select(".word[data-word]")}
+        # A meaning opens only from a shown word that is not disabled; as in reader.ts, the word names its place in the list.
+        pressed = {str(word["data-word"]) for word in main.select(".word[data-word]:not(:disabled, [inert] *)")}
         opened = [entry for n, entry in enumerate(glossary) if str(n) in pressed]
         out = [_clean_space(main.get_text(" ")), *(f"{entry['word']} — {entry['meaning']}" for entry in opened)]
     for tag in main.find_all(True):

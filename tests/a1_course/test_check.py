@@ -437,7 +437,7 @@ def test_an_item_without_a_recording_must_be_solvable_from_print(
     assert _item_faults(tmp_path, name, props)  # without the row it is a fault, as before
     assert _item_faults(tmp_path, name, props, "вхід", "ви́ходу")
     told = _item_faults(tmp_path, name, {**props, "instruction": "Listen and choose."}, "ви́хід")
-    assert len(told) == 1 and "has no recording, but the exercise tells the learner to listen: “Listen”" in told[0]
+    assert len(told) == 1 and "has no recording, but the exercise says “Listen”" in told[0]
     if place:
         changed = copy.deepcopy(props)
         *path, last = [int(step) if step.isdigit() else step for step in place.split(".")]
@@ -446,37 +446,57 @@ def test_an_item_without_a_recording_must_be_solvable_from_print(
             target = target[step]  # type: ignore[index]
         target[last] = asks  # type: ignore[index]
         found = _item_faults(tmp_path, name, changed, "ви́хід")
-        assert len(found) == 1 and re.search("told to listen|does not tell the learner what to write", found[0]), found
+        assert len(found) == 1 and re.search("has no recording, but the exercise says|does not tell the learner what to write", found[0]), found
 
 
 @pytest.mark.parametrize(
     ("name", "place"),
     [
-        *(("Quiz", place) for place in ("question", "image", "host")),
+        *(("Quiz", place) for place in ("heading", "task", "title", "question", "image", "host", "options", "optionWhy")),
         ("FillIn", "sentence"),
         *(("ImageToLetter", place) for place in ("question", "alt", "note", "cue_image")),
-        ("CountSyllables", "hint"),
+        ("CountSyllables", "translation"),
         ("Anagram", "hint"),
-        *(("TypeWords", place) for place in ("prompt", "image")),
+        ("TypeWords", "prompt"),
+        ("DialogueBox", "title"),
+        ("GroupSort", "groups"),
     ],
 )
-def test_no_text_at_a_silent_item_sends_the_learner_to_a_recording(name: str, place: str, tmp_path: Path) -> None:
-    """Defect class: one of the texts that the learner sees at an item says “listen”, and the check reads only another."""
-    props = copy.deepcopy(next(props for kind, props, *_ in SILENT if kind == name))
-    item = next(iter(props.values() if name != "TypeWords" else [props["items"]]))[0]
-    assert _item_faults(tmp_path, name, props, "ви́хід") == []
-    kept = f"{item.get(place) or ''} Listen to the word."
-    item[place] = {"image": {"alt": kept}, "cue_image": {"alt": kept}, "host": {"label": kept}}.get(place, kept)
-    found = _item_faults(tmp_path, name, props, "ви́хід")
-    assert len(found) == 1 and "the learner is told to listen: “Listen”" in found[0], found
+def test_no_text_of_an_exercise_with_a_silent_item_says_listen(name: str, place: str, tmp_path: Path) -> None:
+    """Defect class: one of the texts of an exercise sends the learner to a recording that is not there, and the check reads
+    only another; or it reads a text that stands outside the exercise."""
+    props = {"instruction": "Choose one.", **copy.deepcopy(PARTS[name]), **copy.deepcopy(next(p for kind, p, *_ in SILENT if kind == name))}
+    said = "Listen to the word."
 
+    def found(told: dict[str, str]) -> list[str]:
+        path = tmp_path / "index.html"
+        path.write_text(
+            f"<main><p>{said}</p><div data-exercise='1'><h3>Exercise 1. {told.get('heading', 'Doors')}</h3>"
+            f"<p class='task'>{told.get('task', 'Read.')}</p>{island(name, props)}</div><p>{said}</p></main>",
+            encoding="utf-8",
+        )
+        return [fault.reason for fault in exercise_faults(read_page(path, 1), 1, {}, sound.printed_only([("ви́хід", "no good take")]))]
 
-@pytest.mark.parametrize("name", ["ImageToLetter", "DialogueBox"])
-def test_the_title_of_a_silent_exercise_does_not_say_listen(name: str, tmp_path: Path) -> None:
-    """Defect class: the title above the items sends the learner to a recording, and only the instruction is read."""
-    props = next(props for kind, props, *_ in SILENT if kind == name)
-    assert _item_faults(tmp_path, name, {**props, "title": "At the door"}, "ви́хід") == []
-    assert len(_item_faults(tmp_path, name, {**props, "title": "Listen at the door"}, "ви́хід")) == 1
+    if name == "ImageToLetter":
+        props["items"][0]["answer"] = "ви́хід"  # this page has no letter cards
+    before = found({})
+    assert not [reason for reason in before if "but the exercise says" in reason]
+    item = (props.get("questions") or props.get("items") or [props])[0]
+    match place:
+        case "title":
+            props["title"] = said
+        case "groups":
+            props["groups"][said] = props["groups"].pop("Doors")
+        case "options" | "optionWhy":
+            item[place] = [*item[place][:-1], {"text": said, "correct": False} if name == "Quiz" and place == "options" else said]
+        case "image" | "cue_image" | "host":
+            item[place] = {"label" if place == "host" else "alt": said}
+        case "heading" | "task":
+            pass
+        case _:
+            item[place] = f"{item.get(place) or ''} {said}"
+    after = [reason for reason in found({place: said}) if reason not in before]
+    assert len(after) == 1 and "has no recording, but the exercise says “Listen”" in after[0], after
 
 
 def test_a_silent_question_has_its_word_before_the_answer(tmp_path: Path) -> None:
@@ -493,12 +513,8 @@ def test_a_silent_question_beside_others_that_play_is_not_for_listening(tmp_path
     silent = {"question": "**ВИХІД**", "options": [option("Exit", True), option("Entrance")], "optionWhy": ["Yes.", "No."]}
     questions = [*copy.deepcopy(PARTS["Quiz"]["questions"]), silent]
     assert _item_faults(tmp_path, "Quiz", {"questions": questions, "instruction": "Read and choose."}, "ви́хід") == []
-    some = "Use the prompts or play a recording where there’s a button."
-    assert _item_faults(tmp_path, "Quiz", {"questions": questions, "instruction": some}, "ви́хід") == []
-    assert len(_item_faults(tmp_path, "Quiz", {"questions": questions, "instruction": f"{some} Listen."}, "ви́хід")) == 1
-    assert len(_item_faults(tmp_path, "Quiz", {"questions": [silent], "instruction": some}, "ви́хід")) == 1  # no button at all
     found = _item_faults(tmp_path, "Quiz", {"questions": questions, "instruction": "Listen and choose."}, "ви́хід")
-    assert found == ["“**ВИХІД**” has no recording, but the exercise tells the learner to listen: “Listen”"]
+    assert found == ["“**ВИХІД**” has no recording, but the exercise says “Listen”; no text in it may tell the learner to listen"]
 
 
 def test_an_exercise_about_stress_needs_its_recordings(tmp_path: Path) -> None:

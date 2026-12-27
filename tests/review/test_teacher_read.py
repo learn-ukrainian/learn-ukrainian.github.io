@@ -4602,6 +4602,7 @@ def test_unrepaired_quote_is_refused_when_only_the_page_text_is_at_hand(tmp_path
         ("a silent load", "no learner sees on this page"),
         ("nobody can press this", "no learner sees on this page"),
         ("nobody sees this button", "no learner sees on this page"),
+        ("nobody can use this button", "no learner sees on this page"),
         ("—", "needs the exact words of the repair"),
     ],
 )
@@ -4615,9 +4616,10 @@ def test_a_gloss_repairs_a_quotation_that_must_stay(tmp_path: Path, added: str |
     built = tmp_path / "dist/bio/test-person/index.html"
     built.parent.mkdir(parents=True)
     words = json.dumps([{"word": w, "meaning": m} for w, m in (
-        ("терх", "a load on a horse"), ("він", "nobody can press this"), ("віз", "nobody sees this button"))])
+        ("терх", "a load on a horse"), ("він", "nobody can press this"), ("віз", "nobody sees this button"),
+        ("other", "nobody can use this button"))])
     built.write_text(
-        f"<main><svg><text>Карпати</text></svg><div hidden><button class='word' data-word='2'>віз</button></div><p>«Він віз <button class='word' data-word='0'>терх</button>». Other line.</p><dialog data-words='{words}'></dialog><p hidden>a hidden load</p>"
+        f"<main><svg><text>Карпати</text></svg><div hidden><button class='word' data-word='2'>віз</button></div><button class='word' data-word='3' disabled>line</button><p>«Він віз <button class='word' data-word='0'>терх</button>». Other line.</p><dialog data-words='{words}'></dialog><p hidden>a hidden load</p>"
         "<p style='display: none'>an unseen load</p><span class='sr-only'>a silent load</span></main>"
     )
     built.parent.with_suffix(".md").write_text("«Він віз терх». Other line. a hidden load")
