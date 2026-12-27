@@ -133,7 +133,7 @@ const LEADS_AFTER_HIGH: Record<string, string> = {
 /**
  * Letters that end with no stroke to the right. The pen is lifted, and a stroke from their foot on the writing line leads
  * to the next letter: how far from the left the foot is, and how wide the capital is before a small letter.
- * After: O. Yanko, methods of handwriting, pp. 66–67, and the copybook of I. Husielnikova, part 1, p. 62.
+ * After: N. O. Yanko, handbook of handwriting methods (2021), pp. 66–67, and the copybook of I. Husielnikova, part 1, p. 62.
  */
 const FEET: Record<string, readonly [foot: number, width: number]> = {
   В: [29, 47], Д: [34, 52], І: [11, 26], О: [16, 36], Р: [11, 34], У: [30, 46],
