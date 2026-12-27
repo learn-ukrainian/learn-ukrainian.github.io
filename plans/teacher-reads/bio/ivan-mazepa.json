@@ -1,0 +1,83 @@
+{
+  "page": "bio/ivan-mazepa",
+  "fingerprint": "sha256-v2-b64:YGwSx0w0TFSZtUpz3we3YseQXReApbvRrQ6htRxrD-s",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "8f37a167005202f34c14496a43cf133ac28c4bcdd854f469d0994eab43e5e6c9",
+  "model": "gemini-4-neon",
+  "date": "2026-12-27",
+  "recordings_checked": false,
+  "could_count": 9,
+  "about_plan": [
+    "scenes.md, рядки 19–20, 22 · The plan's ban «не додавати смоли» contradicts the full text of Krman's «Подорожній щоденник» (Part I), which explicitly describes throwing Mazepa into a barrel of tar and rolling him in feathers; the finished page (paragraph 9) follows Krman accurately, so the plan note is outdated.",
+    "scenes.md, рядок 21 · The plan's note «Саду й танцю в уривку немає» reflects an incomplete excerpt; Pavlenko (2020, pp. 91–92) includes both walking in the garden and dancing in the 1674 Zahorovskyi court testimony, as rendered in paragraph 11.",
+    "scenes.md, рядок 150 (і рядки 24–25, 33–34/42, 38–40, 97–99, 106–107, 141) · Several plan exclusions («поза текстом» for the Bendery delirium and downpour in row 150, «не додавати видачі грамоти» in row 141, «без суми» in rows 38–40, «кінського хвоста в уривку немає» in rows 106–107) no longer match the current draft, which either draws on fuller source passages or includes row 150 with explicit hedging («Розповідають... Кажуть...» and ‡ in note 82). Reconcile the scene plan with the verified full sources and current narrative choices."
+  ],
+  "must": [
+    {
+      "place": "Що про нього розповідають (пункт «За ним пішла вся Україна. За ним не пішов ніхто.»)",
+      "issue": "Transfers Ogloblin's ~3,000 estimate to the Desna crossing, contradicting both the page's own source comparison (which places Ogloblin's ~3,000 under «Скільки людей прибуло з ним до шведів») and the plan rule not to transfer the arrival count onto the river crossing. A learner concludes ~3,000 crossed the Desna rather than arrived at the Swedish camp (note also the leftover heading «Десна й Батурин.» in «До свідчень і нерозв’язаних питань»).",
+      "status": "repaired",
+      "proof": "Ohloblyn IX, note 18, estimates how many reached the Swedes. Both the account and the source heading now identify that event.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Частина VIII, абзац 61 (і «Що залишилося невідомим», пункт «Скільки людей прибуло з ним до шведів»)",
+      "issue": "Without an indefinite marker or author names, «У щоденнику... у листі...» reads in Ukrainian as referring to already-known sources. Because paragraph 61 immediately cites «швед Адлерфельд» and note 61 names only Adlerfeld as keeping a diary (omitting David Siltmann's diary, p. 221, and Josef Cederhielm's letter, p. 179), a learner is misled into attributing the 1,000 estimate to Adlerfeld's diary and conflating «у листі» with Orlyk's letter. Name the authors (or at least mark them as «в одному шведському щоденнику... в одному листі...» and identify both in note 61).",
+      "status": "repaired",
+      "proof": "Paragraph 61, note 61 and the open question identify Ziltman’s diary and Cederhielm’s letter, matching the documents on pages 221 and 179.",
+      "before_count": [
+        2,
+        2
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Частина X, абзац 79 і Словник (перепра́ва)",
+      "issue": "The underlined reflexive verb «переправилися» ('crossed over') links to the noun card «перепра́ва» (the noun itself does not occur in the narrative; compare verb «марив» → «ма́рити» in 82), and the card defines only the transitive sense ('ferrying/transporting across'), omitting the reflexive sense ('crossing over'), whereas СУМ-20 defines «перепра́ва» via both «переправля́ти» and «переправля́тися». A learner tapping «переправилися» gets the wrong part of speech and a gloss that does not match the reflexive verb. Link to «перепра́витися» (ULIF: перепра́витися) or add the reflexive sense.",
+      "status": "repaired",
+      "proof": "The card gives перепра́витися, ULIF 159353, and the river crossing in paragraph 79.",
+      "excerpt_counts": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "place": "Частина VI, абзац 51 і Словник (я́струб)",
+      "issue": "In the phone view (page-3.png), the non-modern Russianized form «ястребом» inside the 1721 quote is underlined as a dictionary link directly to the modern Ukrainian card «я́струб» with no note on the form difference. In VESUM, «ястребом» is unattested (Russian «ястреб»); the normative Ukrainian instrumental is «я́струбом». Because every other underlined link connects a modern Ukrainian inflected form to its lemma, a learner can mistakenly learn «ястребом» as the Ukrainian instrumental of «я́струб». Either unlink the quote form or explicitly note the modern Ukrainian form «я́струбом» on the card.",
+      "status": "repaired",
+      "proof": "The card supplies the modern instrumental я́струбом, ULIF 269043, without altering the quotation on page 356.",
+      "excerpt_counts": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:U0vujVqjbHApyPp7Wukk0q-6b9w0BOHo6JlQlACC92U\", \"plan_sha256\": \"8f37a167005202f34c14496a43cf133ac28c4bcdd854f469d0994eab43e5e6c9\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Що про нього розповідають (пункт «За ним пішла вся Україна. За ним не пішов ніхто.»)\", \"quote\": \"Десну з ним перейшли, мабуть, близько трьох тисяч людей, а навесні прийшли запорожці.\", \"issue\": \"Transfers Ogloblin's ~3,000 estimate to the Desna crossing, contradicting both the page's own source comparison (which places Ogloblin's ~3,000 under «Скільки людей прибуло з ним до шведів») and the plan rule not to transfer the arrival count onto the river crossing. A learner concludes ~3,000 crossed the Desna rather than arrived at the Swedish camp (note also the leftover heading «Десна й Батурин.» in «До свідчень і нерозв’язаних питань»).\"}, {\"place\": \"Частина VIII, абзац 61 (і «Що залишилося невідомим», пункт «Скільки людей прибуло з ним до шведів»)\", \"quote\": \"У щоденнику йдеться про тисячу людей, у листі — про чотири тисячі.\", \"issue\": \"Without an indefinite marker or author names, «У щоденнику... у листі...» reads in Ukrainian as referring to already-known sources. Because paragraph 61 immediately cites «швед Адлерфельд» and note 61 names only Adlerfeld as keeping a diary (omitting David Siltmann's diary, p. 221, and Josef Cederhielm's letter, p. 179), a learner is misled into attributing the 1,000 estimate to Adlerfeld's diary and conflating «у листі» with Orlyk's letter. Name the authors (or at least mark them as «в одному шведському щоденнику... в одному листі...» and identify both in note 61).\"}, {\"place\": \"Частина X, абзац 79 і Словник (перепра́ва)\", \"quote\": \"Король, гетьман і Гордієнко переправилися / перепра́ва — Перевезення з одного берега на другий.\", \"issue\": \"The underlined reflexive verb «переправилися» ('crossed over') links to the noun card «перепра́ва» (the noun itself does not occur in the narrative; compare verb «марив» → «ма́рити» in 82), and the card defines only the transitive sense ('ferrying/transporting across'), omitting the reflexive sense ('crossing over'), whereas СУМ-20 defines «перепра́ва» via both «переправля́ти» and «переправля́тися». A learner tapping «переправилися» gets the wrong part of speech and a gloss that does not match the reflexive verb. Link to «перепра́витися» (ULIF: перепра́витися) or add the reflexive sense.\"}, {\"place\": \"Частина VI, абзац 51 і Словник (я́струб)\", \"quote\": \"«як перепелица под ястребом» / я́струб — Хижий птах із коротким гачкуватим дзьобом і гострими пазурами.\", \"issue\": \"In the phone view (page-3.png), the non-modern Russianized form «ястребом» inside the 1721 quote is underlined as a dictionary link directly to the modern Ukrainian card «я́струб» with no note on the form difference. In VESUM, «ястребом» is unattested (Russian «ястреб»); the normative Ukrainian instrumental is «я́струбом». Because every other underlined link connects a modern Ukrainian inflected form to its lemma, a learner can mistakenly learn «ястребом» as the Ukrainian instrumental of «я́струб». Either unlink the quote form or explicitly note the modern Ukrainian form «я́струбом» on the card.\"}], \"could\": [{\"place\": \"Частина I, абзац 1\", \"quote\": \"Пасека недавно вартували німецькі вояки.\", \"issue\": \"In СУМ-20, «вартувати кого» primarily means 'to guard/protect', so without opening note 1 a learner may wonder why being guarded by German soldiers makes «пане капрале» an insult. «Тримали під вартою» would make the detention immediately clear.\"}, {\"place\": \"Частина IV, абзац 28\", \"quote\": \"На під’їзді до молодого царя Петра його спинили.\", \"issue\": \"Per СУМ-20, «на під’їзді до» governs a place or landmark («до якогось пункту, місця»), not a person; «на під’їзді до монастиря, де перебував молодий цар Петро» (or «дорогою до...») would sound more natural.\"}, {\"place\": \"Частина VI, абзац 46\", \"quote\": \"Волох привіз його зашитим у шапці.\", \"issue\": \"Capitalized at sentence start and explained only in note 46 (no word card), «Волох» can easily be misread by a learner as a personal surname rather than an ethnonym; adding a word card or rephrasing so «волох» is lowercase would prevent confusion.\"}, {\"place\": \"Частина XI, абзац 82\", \"quote\": \"Кажуть, над Бендерами стояла тоді небувала злива.\", \"issue\": \"«Стояти» collocates naturally with static weather states («стояла спека / тиша»), whereas a downpour more idiomatically «лила», «йшла», or «почалася» (as in note 82's quote).\"}, {\"place\": \"Карта\", \"quote\": \"Навесні 1707 · Жовква\", \"issue\": \"Every other map date uses the nominative («Червень 1674», «Осінь 1674», «Липень 1704»); «Весна 1707» would match the series.\"}, {\"place\": \"Словник (по́сох)\", \"quote\": \"по́сох — Тут — палиця як знак влади.\", \"issue\": \"Uses «Тут —» whereas «па́стка», «гра́мота», and «ма́рити» use «Тут:».\"}, {\"place\": \"Оповідь (абзаци 19, 20, 56, 59, 67, 73, 85)\", \"quote\": \"чолобитною / молебню / ксьондза / небіж / обозного / архієреї / панахиду\", \"issue\": \"Several archaic, ecclesiastical, or B2/C1 terms lack word cards despite the glossary pattern (some are glossed only in endnotes or not at all).\"}], \"about_plan\": [{\"place\": \"scenes.md, рядки 19–20, 22\", \"issue\": \"The plan's ban «не додавати смоли» contradicts the full text of Krman's «Подорожній щоденник» (Part I), which explicitly describes throwing Mazepa into a barrel of tar and rolling him in feathers; the finished page (paragraph 9) follows Krman accurately, so the plan note is outdated.\"}, {\"place\": \"scenes.md, рядок 21\", \"issue\": \"The plan's note «Саду й танцю в уривку немає» reflects an incomplete excerpt; Pavlenko (2020, pp. 91–92) includes both walking in the garden and dancing in the 1674 Zahorovskyi court testimony, as rendered in paragraph 11.\"}, {\"place\": \"scenes.md, рядок 150 (і рядки 24–25, 33–34/42, 38–40, 97–99, 106–107, 141)\", \"issue\": \"Several plan exclusions («поза текстом» for the Bendery delirium and downpour in row 150, «не додавати видачі грамоти» in row 141, «без суми» in rows 38–40, «кінського хвоста в уривку немає» in rows 106–107) no longer match the current draft, which either draws on fuller source passages or includes row 150 with explicit hedging («Розповідають... Кажуть...» and ‡ in note 82). Reconcile the scene plan with the verified full sources and current narrative choices.\"}]}\n{\"fingerprint\": \"sha256-v2-b64:YGwSx0w0TFSZtUpz3we3YseQXReApbvRrQ6htRxrD-s\", \"plan_sha256\": \"8f37a167005202f34c14496a43cf133ac28c4bcdd854f469d0994eab43e5e6c9\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"В абзаці [61] корінь «швед-» повторюється тричі у двох сусідніх реченнях («швед Адлерфельд», «бити шведів», «А шведи боялися пастки»); для природнішого звучання одне з повторень можна опустити або перефразувати.\", \"У тексті й примітці 61 вжито ім’я «Йозефа Цедергельма»; у шведському оригіналі його звали Josias Cederhielm (Йозіас / Йосіас), тож варто звірити, чи саме форма «Йозеф» стоїть на с. 179 цитованого видання «Україна 1708–1709 років».\"]}",
+  "response_sha256": "8118feb20c2e7de55a83ea8577bd2fefde88b79c07e46dfd10c8fd2a0a39aa7b",
+  "must_count": 4,
+  "before_fingerprint": "sha256-v2-b64:U0vujVqjbHApyPp7Wukk0q-6b9w0BOHo6JlQlACC92U",
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "reviewer": "gemini-4-neon",
+  "recorded_at": "2026-12-27T04:49:26Z",
+  "step_timestamps": {
+    "teacher_read": "2026-12-27T03:41:21Z",
+    "teacher_reread": "2026-12-27T04:44:08Z"
+  }
+}
