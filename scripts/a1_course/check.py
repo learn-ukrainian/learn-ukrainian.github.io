@@ -24,7 +24,7 @@ from scripts.a1_course.course import COURSE, course_faults, tables
 from scripts.a1_course.exercises import exercise_faults
 from scripts.a1_course.links import ask_links, link_faults
 from scripts.a1_course.page import Fault, read_page
-from scripts.a1_course.sound import listen, said_faults, sound_faults, sound_verdicts, sources
+from scripts.a1_course.sound import listen, said_faults, sound_faults, sound_verdicts, sources, stress_notes
 from scripts.a1_course.text import text_faults
 from scripts.a1_course.ukrainian import ask_dictionaries, digest, doubts, ukrainian_faults
 from scripts.a1_course.vowels import MODEL as SOUND_MODEL
@@ -335,6 +335,8 @@ def check_lesson(
         text = re.sub(r"\{[^{}]*\}", lambda row: re.sub(r"\s*\n\s*", " ", row[0]), text)  # one line for each word
         path.write_text(text + "\n", encoding="utf-8")
         unclear = sound_verdicts(page, receipt["sound"], about)[1]
+        for place, reason in stress_notes(receipt["sound"]):
+            print(f"lesson {number}: note, nobody needs to listen: {place}: {reason}")
         for doubt in doubts(page, receipt["ukrainian"], table):
             print(f"lesson {number}: for a person: {doubt}")
         if to_hear is not None:

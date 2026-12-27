@@ -216,6 +216,16 @@ def named_listener(value: object) -> bool:
     return len(letters) > 1 and letters not in placeholders and not placeholders.issuperset(words)
 
 
+def stress_notes(facts: dict[str, Any]) -> list[tuple[str, str]]:
+    """Known mistakes of the stress model, said once so that nobody loses them: (address, reason)."""
+    return [
+        (address, reason)
+        for address, fact in facts.items()
+        for printed, heard, reason in (vowels.stress_doubts(fact["word"], fact) if "word" in fact else [])
+        if vowels.MISHEARD.get(fact.get("sha256", "")) == (printed, heard)
+    ]
+
+
 def sound_verdicts(
     page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]]
 ) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
