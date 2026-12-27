@@ -1,0 +1,88 @@
+file	text	speaker	original
+voda.mp3	вода́	anna	https://www.ukrainianlessons.com/ph-food/
+moloko.mp3	молоко́	anna	https://www.ukrainianlessons.com/ph-food/
+kakao.mp3	кака́о	halia	https://commons.wikimedia.org/wiki/File:Uk-какао.ogg
+kompot.mp3	компо́т	halia	https://commons.wikimedia.org/wiki/File:Uk-компот.ogg
+pyvo.mp3	пи́во	halia	https://commons.wikimedia.org/wiki/File:Uk-пиво.ogg
+vyno.mp3	вино́	halia	https://commons.wikimedia.org/wiki/File:Uk-вино.ogg
+chai.mp3	чай	anna	https://www.ukrainianlessons.com/ph-food/
+kava.mp3	ка́ва	anna	https://www.ukrainianlessons.com/ph-food/
+hariachyi.mp3	гаря́чий	anna	https://www.ukrainianlessons.com/ph-food/
+kholodnyi.mp3	холо́дний	anna	https://www.ukrainianlessons.com/ph-food/
+bez-tsukru.mp3	без цу́кру	anna	https://www.ukrainianlessons.com/ph-food/
+liubyty.mp3	люби́ти	halia	https://commons.wikimedia.org/wiki/File:Uk-любити.ogg
+podobatysia.mp3	подо́батися	halia	https://commons.wikimedia.org/wiki/File:Uk-подобатися.ogg
+ale.mp3	але́	halia	https://commons.wikimedia.org/wiki/File:Uk-але.ogg
+shokolad.mp3	шокола́д	halia	https://commons.wikimedia.org/wiki/File:Uk-шоколад.ogg
+morozyvo.mp3	моро́зиво	halia	https://commons.wikimedia.org/wiki/File:Uk-морозиво.ogg
+tort.mp3	торт	anna	https://www.ukrainianlessons.com/ph-food/
+solodkyi.mp3	соло́дкий	anna	https://www.ukrainianlessons.com/ph-food/
+uliublenyi.mp3	улю́блений	halia	https://commons.wikimedia.org/wiki/File:Uk-улюблений.ogg
+tsukerka.mp3	цуке́рка	halia	https://commons.wikimedia.org/wiki/File:Uk-цукерка.ogg
+chudovyi.mp3	чудо́вий	halia	https://commons.wikimedia.org/wiki/File:Uk-чудовий.ogg
+pechyvo.mp3	пе́чиво	anna	https://www.ukrainianlessons.com/ph-food/
+desert.mp3	десе́рт	anna	https://www.ukrainianlessons.com/ph-food/
+solonyi.mp3	соло́ний	anna	https://www.ukrainianlessons.com/ph-food/
+zovsim.mp3	зо́всім	halia	https://commons.wikimedia.org/wiki/File:Uk-зовсім.ogg
+smak.mp3	смак	halia	https://commons.wikimedia.org/wiki/File:Uk-смак.ogg
+meni.mp3	Мені́ подо́бається	anna	https://www.ukrainianlessons.com/ph-essential/
+tobi.mp3	Тобі́ подо́бається	anna	https://www.ukrainianlessons.com/ph-essential/
+vam.mp3	Вам подо́бається	anna	https://www.ukrainianlessons.com/ph-essential/
+joinQuestion.mp3	І чи але́?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+offer.mp3	Чудо́вий торт, Ні́но! Ти лю́биш ка́ву чи чай?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+preference.mp3	Я люблю́ ка́ву. А ви?	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+teaOnly.mp3	Я люблю́ чай, але́ не люблю́ ка́ву.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+slice.mp3	Па́не Богда́не, торт?	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+decline.mp3	Дя́кую, ні. Я не люблю́ соло́дке.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation
+howIsIt.mp3	Вам подо́бається торт?	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+another.mp3	Мені́ ду́же подо́бається! Він соло́дкий, але́ чудо́вий. Ще, будь ла́ска!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation
+more.mp3	Ще?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+yes.mp3	Звича́йно!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation
+yourTea.mp3	Ось твій чай.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+music.mp3	Мені́ подо́бається му́зика.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+cat.mp3	Кіт ду́же акти́вний.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+salt.mp3	Пе́чиво не соло́дке, а соло́не.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+wrapper.mp3	Чудо́вий смак!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+ninaLikes.mp3	Ні́на лю́бить ка́ву.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+mariiaLikes.mp3	Марі́я лю́бить чай.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+children.mp3	Ді́ти лю́блять цуке́рки.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+artist.mp3	Марко́ малю́є торт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+tea.mp3	Я люблю́ чай.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+friendCoffee.mp3	Ти лю́биш ка́ву?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+politeTea.mp3	Ви лю́бите чай?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+noCoffee.mp3	Я не люблю́ ка́ву.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+beer.mp3	Я зо́всім не люблю́ пи́во.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+she.mp3	Вона́ лю́бить чай.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+noSweets.mp3	Я не люблю́ соло́дке.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+really.mp3	Мені́ ду́же подо́бається!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+cake.mp3	Я люблю́ торт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+friendTea.mp3	Ти лю́биш чай?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+olenaLikes.mp3	Оле́на лю́бить шокола́д.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+ice.mp3	Ді́ти лю́блять моро́зиво.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+both.mp3	Я люблю́ ка́ву й чай.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+twoPeople.mp3	Я люблю́ чай, і Оле́на теж лю́бить чай.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+sideBySide.mp3	Ні́на лю́бить ка́ву, а Марі́я лю́бить чай.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+surprising.mp3	Торт соло́дкий, але́ чудо́вий.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+twoViews.mp3	Ні́на лю́бить торт, але́ Богда́н не лю́бить соло́дке.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+twoDrinks.mp3	Я люблю́ чай і компо́т.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+oneDessert.mp3	Я люблю́ торт, але́ не люблю́ шокола́д.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+praise.mp3	Торт соло́дкий і смачни́й.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+twoFans.mp3	Ні́на лю́бить торт, і Марко́ теж лю́бить торт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+wait.mp3	Чай смачни́й, але́ ду́же гаря́чий.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+coffee.mp3	Я люблю́ ка́ву.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+pleasingCake.mp3	Мені́ подо́бається торт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+pleasingCoffee.mp3	Мені́ подо́бається ка́ва.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+askFriend.mp3	Тобі́ подо́бається торт?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+myIce.mp3	Я люблю́ моро́зиво.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+jug.mp3	Мій улю́блений напі́й — компо́т.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+cafe.mp3	Це його́ улю́блене кафе́.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+restaurant.mp3	Це мій улю́блений рестора́н.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+favourite.mp3	Мій улю́блений десе́рт — торт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+sweet.mp3	моя́ улю́блена цуке́рка	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+favouriteIce.mp3	моє́ улю́блене моро́зиво	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+question.mp3	Ти лю́биш шокола́д?	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+back.mp3	Так, ду́же люблю́! А ти?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation
+instead.mp3	Я люблю́ моро́зиво, але́ не люблю́ шокола́д.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+mine.mp3	А мій улю́блений десе́рт — торт.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation
+myCake.mp3	Тобі́ подо́бається мій торт?	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+compliment.mp3	Так, мені́ ду́же подо́бається! Він чудо́вий.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation
