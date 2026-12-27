@@ -73,7 +73,7 @@ export const LETTER_DRAWINGS: Record<string, Drawing> = {
     mistake: [25, 'M22 42 C21 38 19 36 16 36 C10 36 7 42 7 49 C7 56 10 60 14 60 C19 60 22 57 25 53'],
   },
   Ї: {
-    capital: [['M14 22 V42', 7, 36], ['M4 1 L9 1', -3, 4], ['M34 1 L30 1', 37, 4]],
+    capital: [['M14 22 V42', 7, 36], ['M6 4 L9 4', 0, 7], ['M34 4 L31 4', 40, 7]],
     small: [['M5 38 V52', 1, 45], ['M-4 22 L1 24', -9, 22], ['M24 22 L19 24', 28, 21]],
     mistake: [22, 'M10 36 V53 C10 58 12 60 15 60 C18 60 20 57 22 53', 'M10 26 h.1'],
   },
@@ -90,7 +90,7 @@ export const LETTER_DRAWINGS: Record<string, Drawing> = {
   Ж: {
     capital: [['M6 4 Q17 -1 24 11', 0, 8], ['M39 10 V27', 39, 4], ['M20 31 L29 26', 14, 33], ['M62 3 Q48 2 42 16', 69, 6]],
     small: [['M5 33 Q12 26 19 33', 0, 32], ['M27 21 V31', 27, 18], ['M16 62 L28 56', 12, 68], ['M51 31 Q44 27 38 33', 57, 34]],
-    mistake: [56, 'M6 41 C11 32 18 36 18 47 C18 58 10 63 5 56', 'M27 36 V60', 'M34 48 L39 39', 'M49 41 C47 32 37 36 37 48 C37 62 49 63 56 53'],
+    mistake: [56, 'M6 41 C11 32 18 36 18 47 C18 58 10 63 5 56', 'M27 36 V60', 'M49 41 C47 32 37 36 37 48 C37 62 49 63 56 53'],
   },
   Щ: {
     capital: [['M20 14 V36', 18, 4], ['M43 14 V36', 43, 4], ['M66 14 V36', 66, 4], ['M80 55 V70', 86, 62]],
@@ -209,7 +209,7 @@ export const LETTER_DRAWINGS: Record<string, Drawing> = {
     mistake: [36, 'M16 41 C17 38 20 36 23 36 C27 36 30 39 30 43 C30 50 25 55 19 57 C25 56 29 60 29 68 C29 80 26 88 21 88 C17 88 15 85 14 81'],
   },
   Б: {
-    capital: [['M12 16 V36', 11, 46], ['M32 26 C42 26 48 34 48 43', 45, 27], ['M1 20 C-2 11 2 3 12 3', -3, 28]],
+    capital: [['M12 16 V36', 11, 46], ['M1 20 C-2 11 2 3 12 3', -3, 28], ['M32 26 C42 26 48 34 48 43', 45, 27]],
     small: [['M16 31 C8 31 2 38 2 47', 6, 32], ['M12 25 C12 14 17 6 25 4', 9, 18]],
     mistake: [27, 'M22 42 C21 38 19 36 16 36 C10 36 7 42 7 49 C7 56 10 60 14 60 C20 60 23 54 23 47 C23 45 22.6 43.5 22 42'],
   },
@@ -245,8 +245,8 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     mistakeText: 'Without the short stroke, є becomes с.',
   },
   Ї: {
-    capitalText: 'The first stroke rises to the top line, comes straight down and curls to the left on the writing line. Two dots sit above the top line.',
-    smallText: 'The pen goes down from the middle line and turns to the right on the writing line. The two dots come last.',
+    capitalText: 'The first stroke rises to the top line, comes straight down and curls to the left on the writing line. Lift the pen and put two dots side by side above the top line.',
+    smallText: 'The pen goes down from the middle line and turns to the right on the writing line. Lift the pen for each of the two dots.',
     next: 'ж',
     joinText: 'The turn at the bottom leads up to the left curve of ж in їжа.',
     mistakeText: 'One dot gives і. The two dots of ї stand side by side.',
@@ -255,14 +255,14 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     capitalText: 'A short curve rises to the top line and turns down into a cup. The pen climbs back to the top line and comes straight down to the writing line, then out to the right.',
     smallText: 'The cup starts at the middle line. Only the second stroke reaches the writing line.',
     next: 'о',
-    joinText: 'The turn on the writing line leads up to the oval of о.',
+    joinText: 'The turn on the writing line leads up to the oval of о in чоловік.',
     mistakeText: 'If both strokes reach the writing line, ч looks like и.',
   },
   Ш: {
     capitalText: 'A short curve at the top left leads into the first of three downstrokes. Each starts at the top line and turns on the writing line.',
     smallText: 'The first stroke starts on the middle line. The next two rise to that same height before coming down.',
     next: 'к',
-    joinText: 'After the third turn, the pen rises to the first stroke of к.',
+    joinText: 'After the third turn, the pen rises to the first stroke of к in школа.',
     mistakeText: 'Two downstrokes give и. All three are needed for ш.',
   },
   Ж: {
@@ -270,7 +270,7 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     smallText: 'The curves and the centre stroke all fit between the middle line and the writing line. The sloping stroke joins the curves across the centre.',
     next: 'а',
     joinText: 'The right curve runs into the top of а at the end of їжа.',
-    mistakeText: 'The left curve has come loose. The sloping stroke reaches from one curve to the other.',
+    mistakeText: 'Both curves are separate from the centre stroke. Draw the sloping stroke across the centre to join them.',
   },
   Щ: {
     capitalText: 'Start as for Ш. After the third turn, bring the pen below the writing line. Loop to the left and cross the downstroke on the way up.',
@@ -402,8 +402,8 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     capitalText: 'The first stroke is the same as in Р. The second starts on the left, between the middle line and the top line. It rises to the top line and makes two curves on the right, one below the other. The lower curve turns back to the left on the writing line and ends in a small hook.',
     smallText: 'The pen starts near the middle line, goes up to the top line and loops over to the left. A long stroke comes down to the writing line. It turns right, goes back up to the middle line and curves to the left to close a small oval.',
     next: 'і',
-    joinText: 'A small curl at the middle line joins в to the next letter, as in він.',
-    mistakeText: 'If the oval stays open, в looks like a tall English e.',
+    joinText: 'Before most letters, the oval of в stays a little open. A small curve leads from it to the next letter, as in він.',
+    mistakeText: 'Without the turn back to the left, в looks like a tall English e.',
   },
   Х: {
     capitalText: 'Two curves meet in the middle, back to back. The pen starts at the upper left, curves right and ends in a hook to the left on the writing line. The second stroke starts at the upper right, curves left and ends in a hook to the right.',
@@ -434,7 +434,7 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     mistakeText: 'If the second half ends in an open curve and not in a loop, small з looks like the number 3.',
   },
   Б: {
-    capitalText: 'The first stroke slopes down from the top line and curls to the left at the writing line. The second leaves the stem near the middle line, curves out to the right and down to the writing line, and ends in a small curl beside the stem. The third is the bar along the top line, with the same small hook on the left as in Г.',
+    capitalText: 'The first stroke slopes down from the top line and curls to the left at the writing line. The second is the bar along the top line, with the same small hook on the left as in Г. The third leaves the stem near the middle line, curves out to the right and down to the writing line, and ends in a small curl beside the stem.',
     smallText: 'It begins with an oval. The pen starts on the right at the middle line, curves round to the left and down to the writing line, then comes up the right side to close the oval. It continues to the top line and turns a little to the right.',
     next: 'р',
     joinText: 'The pen lifts. A stroke from the bottom of the oval runs up to the top of р.',

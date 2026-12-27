@@ -10,7 +10,7 @@ import GroupSort from '@site/src/components/GroupSort';
 import Handwriting from '@site/src/components/Handwriting';
 import HandwritingGuide from '@site/src/components/HandwritingGuide';
 import { LETTER_DRAWINGS, letterGuides } from '@site/src/components/letterGuides';
-import { handwritingImage, layoutHandwriting, letterImage, strokeTimes } from '@site/src/components/letterStrokes';
+import { handwritingImage, layoutHandwriting, letterImage, strokeStart, strokeTimes } from '@site/src/components/letterStrokes';
 import ImageToLetter from '@site/src/components/ImageToLetter';
 import LetterGrid from '@site/src/components/LetterGrid';
 import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
@@ -379,13 +379,14 @@ describe('A1 lesson 1: handwriting', () => {
     const small = taught.map((capital) => capital.toLowerCase());
     for (const one of [...taught.filter((letter) => letter !== 'Ь'), ...small]) { // no word begins with ь
       const count = layoutHandwriting(one).strokes.length;
-      for (const two of small) {
+      // After о, в and ь the letters that are not redrawn yet count too: ш began at the writing line and left a gap.
+      for (const two of /[овь]/.test(one) ? alphabet.map(({ lower }) => lower) : small) {
         const { strokes } = layoutHandwriting(one + two);
         const [x, y] = points(strokes[count].d, strokes[count].x)[0];
         const gaps = strokes.slice(0, count).flatMap(({ d, x: left }) => points(d, left)).map(([px, py]) => Math.hypot(px - x, py - y));
         expect(Math.min(...gaps), one + two).toBeLessThan(1);
-        // о, в and ь are joined to л, м and я from the writing line; from the side, о would look like а.
-        if (/[овь]/.test(one)) expect(y, one + two).toBe(/[лмя]/.test(two) ? 60 : 42);
+        // о, в and ь are joined to л, м, я and ґ from the writing line; from the side, о would look like а.
+        if (/[овь]/.test(one)) expect(y, one + two).toBe(/[лмяґ]/.test(two) ? 60 : 42);
         if (one === 'о' && /[лмя]/.test(two)) {
           const oval = Math.max(...strokes.slice(0, count).flatMap(({ d, x: left }) => points(d, left)).map(([px]) => px));
           expect(strokes[count].x, `the hook of ${two} touches о`).toBeGreaterThan(oval + 3);
@@ -394,9 +395,57 @@ describe('A1 lesson 1: handwriting', () => {
     }
   });
 
-  test('defect class: ь at the end of a word or before л, м or я keeps its oval open, or ь before another letter closes it', () => {
-    const softSign = (text: string) => layoutHandwriting(text).strokes.map(({ d }) => d).find((d) => /V53 C10 58 12 60 16 60 C21 60/.test(d))!;
-    for (const text of ['день', 'льм', 'ься']) expect(softSign(text), text).toMatch(text === 'ься' ? /26 42$/ : /10 50$/);
+  test('defect class: capital Б is drawn with the rounded part before the bar on the top line', () => {
+    const ends = layoutHandwriting('Б').strokes.map(({ d }) => strokeStart(d)[1] < 30 && /H42$/.test(d) ? 'bar' : strokeStart(d)[1] > 30 ? 'round' : 'stem');
+    expect(ends).toEqual(['stem', 'bar', 'round']);
+    const arrows = LETTER_DRAWINGS.Б.capital!.map(([d]) => strokeStart(d)[0]);
+    expect(arrows.indexOf(Math.max(...arrows)), 'the arrow on the right is the third').toBe(2);
+  });
+
+  test('defect class: в or ь closes its oval before an upper join or stays open at the end of a word, or the pen writes the top of an oval twice', () => {
+    const first = (text: string) => layoutHandwriting(text).strokes[0].d;
+    for (const one of 'вь') {
+      for (const two of ['', '.', ' а', 'л', 'м', 'я', 'ґ']) expect(first(one + two), one + two).toMatch(/ 10 (42|50)$/); // back on the stem
+      for (const { lower: two } of alphabet.filter(({ lower }) => !'лмяґ'.includes(lower))) expect(first(one + two), one + two).toMatch(/ 16 43 C[^C]* 26 42$/);
+    }
+    // Lesson 1 is finished and keeps its joins; after о, в and capitals without a stroke to the right the pen is lifted.
+    for (const one of [...'овьбБВГДЗІОРУ']) for (const two of [...'адосб']) {
+      const alone = layoutHandwriting(two).strokes.map(({ d }) => d);
+      const joined = layoutHandwriting(one + two).strokes.map(({ d }) => d);
+      expect(joined.slice(-alone.length), one + two).toEqual(alone);
+      expect(joined, one + two).toHaveLength(layoutHandwriting(one).strokes.length + 1 + alone.length);
+    }
+  });
+
+  test('defect class: a letter touches the one before it above the middle line, as в touched Р, or a capital after a capital loses its own start', () => {
+    /** Points along the part of a stroke above the middle line, as the reader sees it, with the slant. */
+    const upper = ({ d, x: left }: { d: string; x: number }) => {
+      let [x, y] = [0, 0];
+      return [...d.matchAll(/([MLCVHh])([^MLCVHh]+)/g)].flatMap(([, command, rest]) => {
+        const values = rest.match(/-?[\d.]+/g)!.map(Number);
+        const start = [x, y];
+        const path = command === 'V' ? [x, values[0]] : command === 'H' ? [values[0], y] : command === 'h' ? [x + values[0], y] : values;
+        [x, y] = path.slice(-2);
+        if (command === 'M') return [];
+        const [a, b] = path.length === 6 ? [path.slice(0, 2), path.slice(2, 4)] : [start, [x, y]];
+        return Array.from({ length: 21 }, (_, step) => step / 20)
+          .map((t) => [0, 1].map((n) => (1 - t) ** 3 * start[n] + 3 * (1 - t) ** 2 * t * a[n] + 3 * (1 - t) * t * t * b[n] + t ** 3 * [x, y][n]))
+          .filter(([, height]) => height <= 36).map(([px, height]) => [px + left - Math.tan((25 * Math.PI) / 180) * height, height]);
+      });
+    };
+    const taught = Object.keys(LETTER_DRAWINGS);
+    for (const one of taught.filter((letter) => letter !== 'Ь')) { // no word begins with ь
+      const count = layoutHandwriting(one).strokes.length;
+      for (const two of taught) {
+        const small = layoutHandwriting(one + two.toLowerCase()).strokes;
+        const alone = layoutHandwriting(two.toLowerCase()).strokes; // without the stroke that leads to it
+        const first = small.slice(0, count).flatMap(upper);
+        const second = alone.flatMap(({ d }) => upper({ d, x: small.at(-1)!.x }));
+        const gaps = first.flatMap(([x, y]) => second.map(([px, py]) => Math.hypot(px - x, py - y)));
+        expect(Math.min(...gaps), one + two.toLowerCase()).toBeGreaterThan(4.5); // the line is 2.8 wide
+        expect(layoutHandwriting(one + two).strokes.slice(count).map(({ d }) => d), one + two).toEqual(layoutHandwriting(two).strokes.map(({ d }) => d));
+      }
+    }
   });
 
   test.each([

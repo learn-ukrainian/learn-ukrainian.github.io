@@ -12,13 +12,15 @@ test('a capital or small letter loses its arrows, example join or correction', (
   }
 });
 
-test('both forms of Ї have two distinct dots after the body of the letter', () => {
+test('both dots of Ї and ї fit inside the tracing pad without clipping', () => {
   for (const letter of 'Її') {
     const [body, ...dots] = layoutHandwriting(letter).strokes;
     const points = dots.map(({ d }) => strokeStart(d));
     expect(points).toHaveLength(2);
     expect(points[0][0]).toBeLessThan(points[1][0]);
     expect(points[0][1]).toBe(points[1][1]);
+    // The tracing pen has a round tip three units across. Keep the ink inside the frame.
+    expect(points[0][1] - 1.5, letter).toBeGreaterThan(0);
     expect(points[0][1]).toBeLessThan(strokeStart(body.d)[1]);
     expect(strokeStart(body.d)[0]).toBeGreaterThan(0);
   }
