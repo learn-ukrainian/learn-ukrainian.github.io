@@ -227,7 +227,9 @@ def test_pages_preview_wiring_has_no_controls_flag_secrets_or_dispatch_inputs() 
         assert "PUBLIC_ATLAS_WORD_CARD_PREVIEW_CONTROLS" not in (scope.get("env") or {})
     assert "PUBLIC_ATLAS_WORD_CARD_PREVIEW_CONTROLS:" not in workflow_text
     # PyYAML reads the bare ``on`` key as boolean True.
-    assert workflow[True]["workflow_dispatch"] is None
+    inputs = workflow[True]["workflow_dispatch"]["inputs"]
+    assert set(inputs) == {"sha"}
+    assert inputs["sha"]["required"] is True and inputs["sha"]["type"] == "string"
     assert build["permissions"] == {"contents": "read"}
     assert "environment" not in build
     assert deploy["needs"] == "build"
@@ -384,3 +386,20 @@ def test_deploy_pages_refuses_injected_preview_leftover_dir_and_preview_upload(t
     # 4. Clean off artifact passes the pre-upload guard.
     clean_res = _run_workflow_step(refuse_run, cwd=site, env={**base_env, "LU_TRAIL_POST": "off"})
     assert clean_res.returncode == 0, clean_res.stderr
+
+
+def test_manual_pages_build_refuses_a_moved_or_missing_proved_commit_before_checkout() -> None:
+    steps = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))["jobs"]["build"]["steps"]
+    gate = steps[0]
+    assert gate["if"] == "github.event_name == 'workflow_dispatch'"
+    assert gate["working-directory"] == "."
+    assert gate["env"] == {"PROVED_SHA": "${{ inputs.sha }}"}
+    for proved in ("a" * 40, "b" * 40, "", "a" * 7):
+        result = subprocess.run(
+            ["bash", "-e", "-c", gate["run"]],
+            env={"GITHUB_SHA": "a" * 40, "PROVED_SHA": proved},
+            capture_output=True,
+            check=False,
+            timeout=10,
+        )
+        assert (result.returncode == 0) == (proved == "a" * 40)
