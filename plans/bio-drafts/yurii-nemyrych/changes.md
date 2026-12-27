@@ -107,3 +107,11 @@ The numbers follow the reading. Pack numbers refer to the numbered evidence in [
 | 16 | true | The pack’s January 1655 row identifies the battlefield. Правопис §154.2.3 joins imperative compounds and GRAC attests Дрижиполем. | Join the name in the world chronology. |
 | 17 | true | Правопис §24.4 covers the conjunction after друкарню and Берестя. | Use і in 23 and 60. |
 | 18 | true | Note 94 and the historians list identify the same author of the Encyclopedia of Ukraine article. | Follow the list’s Олександр in the editorial attribution. |
+
+## Teacher reading, 27 December 2026
+
+| MUST | Verdict | Evidence | Page change |
+| --- | --- | --- | --- |
+| 1. Paragraph 77 and the comparison card | true | Pack 112 and [Hrushevsky X.III.6](http://litopys.org.ua/hrushrus/iurt100306.htm) preserve the older form. ULIF 143904 gives огню́ for gunfire, confirmed by VESUM. The historical form alone does not establish a Russianism. | Modernize the genitive in the story and on the card. Preserve the transcript in the source notes. |
+| 2. Paragraph 83 | true | [Hrushevsky X.III.6](http://litopys.org.ua/hrushrus/iurt100306.htm) prints two words. Here the adverb means «насправді» (СУМ-20, slovnyk.me mirror). ULIF 128638, VESUM and Ukrainian Orthography (2019), §41.1(2), support the joined spelling. | Join the adverb in the story and retain the original in note 83. |
+| 3. Nizhyn in the map key | true | The pin leads to paragraph 113 about the detachments. The claim that no witness places the death near Nizhyn is false. Pack 156 and Horobets in the Encyclopedia of the History of Ukraine, linked in note 113, explicitly say «Загинув неподалік Ніжина». | Explain the pin by the command described in 113. Leave the conflicting accounts of the death intact. |
