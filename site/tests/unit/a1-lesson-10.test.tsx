@@ -26,7 +26,7 @@ test('a moved poster cannot leave its old letter in the matching key', () => {
   };
   const pairs = activity(1, 'match').pairs;
   expect(pairs.map(pair => pair.left).sort()).toEqual(Object.keys(shown).sort());
-  for (const { left, right } of pairs) expect(posters.pictures.find(poster => poster.caption === right)?.alt).toMatch(shown[left]);
+  for (const { left, right } of pairs) expect(posters.pictures.find(poster => poster.caption === `Poster ${right}`)?.alt).toMatch(shown[left]);
 });
 
 test('the two identical questions cannot swap places and give the friend the polite form', () => {
@@ -46,7 +46,7 @@ test('a wrong pronoun gets its own reason first and then the reason for the righ
   const item = activity(3, 'fill-in').items[3];
   const { container } = render(<FillIn items={[item]} englishOnly />);
   fireEvent.click(screen.getByRole('button', { name: 'Мене́' }));
-  expect(container.textContent).toMatch(/The answer is: Його́.*Only he can say it\..*Olena is telling Nina his name\./);
+  expect(container.textContent).toMatch(/The answer is: Його́.*Here Olena is giving the man’s name\..*Olena is telling Nina his name\./);
 });
 
 test('the arrow on a badge points to the line the key names, on both layouts', () => {

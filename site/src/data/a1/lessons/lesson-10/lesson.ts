@@ -34,7 +34,7 @@ const own = {
   vechir: ohoiko('ве́чір', 'evening'),
   'yak-spravy': ohoiko('Як спра́ви?', 'How are you?', 'episode1/'),
   normalno: halia('норма́льно', 'fine, all right', 'нормально'),
-  buvai: svitlana('Бува́й!', 'Bye! (to one friend)', 'бувай'),
+  buvai: svitlana('Бува́й!', 'Bye (to one friend)', 'бувай'),
   'do-pobachennia': ohoiko('До поба́чення!', 'Goodbye!'),
   imia: svitlana('ім’я́', 'first name', 'ім’я'),
   prizvyshche: halia('прі́звище', 'surname', 'прізвище'),
@@ -108,7 +108,7 @@ const moments = [
   gap('Як ___ зва́ти?', 'yak-tebe-zvaty', 'тебе́', { 'тебе́': 'She’s speaking informally to one person.', 'вас': 'That’s for a polite question or for several people. These two have agreed to be informal.' }),
   gap('Як ___ зва́ти?', 'yak-vas-zvaty', 'вас', { 'тебе́': 'The visitor is an adult and a stranger.', 'вас': 'This is how to ask a stranger politely.' }),
   gap('До́брий ве́чір! ___ зва́ти Ні́на.', 'evening-nina', 'Мене́', { 'Мене́': 'Nina is giving her own name.', 'Тебе́': 'That would mean “Your name is Nina.”', 'Його́': 'That would mean “His name is Nina.”' }),
-  gap('___ зва́ти Андрі́й.', 'yoho-andrii', 'Його́', { 'Мене́': 'That would mean “My name is Andrii.” Only he can say it.', 'Його́': 'Olena is telling Nina his name.', 'Вас': 'That would mean “Your name is Andrii.”' }),
+  gap('___ зва́ти Андрі́й.', 'yoho-andrii', 'Його́', { 'Мене́': 'That would mean “My name is Andrii.” Here Olena is giving the man’s name.', 'Його́': 'Olena is telling Nina his name.', 'Вас': 'That would mean “Your name is Andrii.”' }),
 ];
 const door = {
   groups: {
@@ -136,7 +136,7 @@ const lines = [
 const captions = ([
   ['yii-olena', 'the woman’s name', 'Її́ goes with a woman.'],
   ['yoho-andrii', 'the man’s name', 'Його́ goes with a man.'],
-  ['tse-mii-znaiomyi', 'how Olena knows the man', 'Olena says that she knows him.'],
+  ['tse-mii-znaiomyi', 'that Olena knows the man', 'Знайо́мий is a man you know.'],
   ['ya-radyi', 'how a man feels', 'He’s glad. A man says ра́дий about himself.'],
 ] as [Key, string, string][]);
 const turns = ['a-prizvyshche', 'evening-yak-vas', 'moie-prizvyshche', 'evening-nina'] as const;
@@ -191,7 +191,7 @@ export const lesson: Lesson = {
           ['**Ковале́нко**', 'Kovalenko', 'surname'], ['**Ме́льник**', 'Melnyk', 'surname'],
         ] },
         { p: 'Nina and Olena are early. Posters from earlier courses hang along the corridor. You’ve met all these words before.' },
-        { pictures: posters.map((poster, i) => ({ ...poster, caption: letters[i] })) },
+        { pictures: posters.map((poster, i) => ({ ...poster, caption: `Poster ${letters[i]}` })) },
         { exercise: { kind: 'match', name: 'Six posters', instruction: 'Tap a word to hear it, then tap the letter of its poster.', ...matched(known) } },
         { p: 'There’s one more poster by the door, a view of Kyiv. It’s the capital city, **столи́ця**.' },
         { pictures: [{ ...tiles.capital, caption: '**столи́ця** — capital city' }] },
@@ -252,7 +252,7 @@ export const lesson: Lesson = {
       id: 'greetings', title: 'Hello and goodbye',
       blocks: [
         { scene: scene('morning-clock') },
-        { p: 'The course meets in the evening, but on Saturdays it starts early. Then Andrii greets people with {dobroho-ranku} (“Good morning!”). During the day it’s {dobryi-den} (“Good afternoon!”), and in the evening {dobryi-vechir} (“Good evening!”).' },
+        { p: 'The course meets in the evening, but on Saturdays it starts early. Then Andrii greets people with {dobroho-ranku} (“Good morning!”). During the day it’s {dobryi-den} (“Hello! Good afternoon!”), and in the evening {dobryi-vechir} (“Good evening!”).' },
         { words: cards('ranok', 'vechir') },
         { p: 'In the morning greeting both words look different. **До́брий** becomes **до́брого**, and **ра́нок** becomes **ра́нку**. It’s easiest to learn it whole. All three greetings are polite, and friends can use them too.' },
         { scene: scene('meeting-at-the-fence') },
@@ -318,7 +318,7 @@ export const lesson: Lesson = {
           { ...sound('ya-radyi'), en: 'ра́дий — glad (a man speaking)' },
         ] },
         { heading: 'Words you’ve met again' },
-        { list: cards('ty', 'imia', 'zhinka', 'cholovik', 'metro', 'restoran', 'more', 'ukraina', 'pryvit', 'dobroho-ranku', 'dobryi-den', 'dobryi-vechir', 'do-pobachennia', 'yak-spravy', 'diakuiu'), columns: 2 },
+        { list: cards('ty', 'imia', 'zhinka', 'cholovik', 'metro', 'restoran', 'more', 'ukraina', 'pryvit', 'dobryi-den', 'do-pobachennia', 'yak-spravy', 'diakuiu'), columns: 2 },
         { table: [['**столи́ця**', 'capital city'], ['**Добра́ніч!**', 'Good night!']] },
         { heading: 'Time to go home' },
         { p: 'Tonight’s class is over. The two Ninas put on their coats and leave together. At the next class a third line goes on every badge, the name of a home town.' },
