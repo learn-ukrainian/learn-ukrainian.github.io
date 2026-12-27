@@ -7,12 +7,12 @@ import { contact, cover, tray } from './pictures';
 
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
-const holos = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
+const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 const bare = (text: string) => text.replaceAll('\u0301', '');
 const ohoiko = (uk: string, en: string, page = 'ph-essential') => ({ uk, en, voice: 'anna', source: anna + page + '/' });
 const number = (uk: string, en: string) => ohoiko(uk, en, 'ph-numbers');
 const shtooka = (uk: string, en: string, voice = 'halia') => ({ uk, en, voice, source: commons + 'Uk-' + bare(uk) + '.ogg' });
-const line = (uk: string, en: string) => ({ uk, en, voice: 'female-mezzo-senior-warm', source: holos });
+const line = (name: string, uk: string, en: string) => ({ uk, en, voice: `computer-${name}`, source: gemini });
 
 const shared = {
   ya: first.ya, tak: first.tak, ni: first.ni, try: first.try, sim: first.sim,
@@ -44,11 +44,25 @@ export const recordings = {
   normalno: shtooka('норма́льно', 'fine'),
   trokhy: shtooka('тро́хи', 'a little'),
   foto: { uk: 'фо́то', en: 'photo', voice: 'andriana', source: commons + 'LL-Q8798_(ukr)-Po_ukraińsku_(Andriana)-фото-.wav' },
-  'and-ukrainian': line('А украї́нська?', 'And Ukrainian?'),
-  'phone-question': line('А но́мер телефо́ну?', 'And the phone number?'),
-  give: line('Сім, нуль, два, ві́сім.', 'Seven, zero, two, eight.'),
-  back: line('Сім, нуль, шість, ві́сім?', 'Seven, zero, six, eight?'),
-  correct: line('Ні, не шість, а два.', 'No, not six but two.'),
+  'and-ukrainian': line('Leda', 'А украї́нська?', 'And Ukrainian?'),
+  'phone-question': line('Puck', 'А но́мер телефо́ну?', 'And the phone number?'),
+  give: line('Zephyr', 'Сім, нуль, два, ві́сім.', 'Seven, zero, two, eight.'),
+  back: line('Puck', 'Сім, нуль, шість, ві́сім?', 'Seven, zero, six, eight?'),
+  correct: line('Zephyr', 'Ні, не шість, а два.', 'No, not six but two.'),
+  'tak-diakuiu': line('Zephyr', 'Так, дя́кую!', 'Yes, thank you!'),
+  'my-name-nina': line('Zephyr', 'Мене́ зва́ти Ні́на.', 'My name is Nina.'),
+  'ya-nina': line('Zephyr', 'Я Ні́на.', 'I’m Nina.'),
+  'which-number': line('Leda', 'Яки́й но́мер телефо́ну?', 'What’s the phone number?'),
+  'give-7021': line('Zephyr', 'Сім, нуль, два, оди́н.', 'Seven, zero, two, one.'),
+  'back-7031': line('Leda', 'Сім, нуль, три, оди́н?', 'Seven, zero, three, one?'),
+  'correct-3': line('Zephyr', 'Ні, не три, а два.', 'No, not three but two.'),
+  'back-7021': line('Leda', 'Сім, нуль, два, оди́н?', 'Seven, zero, two, one?'),
+  'my-number': line('Zephyr', 'Мій но́мер — сім, нуль, два, оди́н.', 'My number is seven, zero, two, one.'),
+  'thanks-goodbye': line('Zephyr', 'Так, дя́кую! До поба́чення!', 'Yes, thank you! Goodbye!'),
+  'duzhe-pryiemno-leda': line('Leda', 'Ду́же приє́мно!', 'Nice to meet you!'),
+  'trokhy-zephyr': line('Zephyr', 'Тро́хи.', 'A little.'),
+  'yak-spravy-leda': line('Leda', 'Як спра́ви?', 'How are you?'),
+  'normalno-zephyr': line('Zephyr', 'Норма́льно.', 'Fine.'),
 };
 type Key = keyof typeof recordings;
 const sound = (key: Key): ItemSound => ({
@@ -133,8 +147,7 @@ export const lesson: Lesson = {
   },
   sounds: {
     ...Object.fromEntries((Object.keys(recordings) as Key[]).map(key => [key, sound(key)])),
-    fine: { ...sound('normalno'), text: 'Норма́льно.' },
-    little: { ...sound('trokhy'), text: 'Тро́хи.' },
+    ten: { ...sound('desiat'), text: 'Де́сять.' },
   },
   parts: [
     {
@@ -142,14 +155,14 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'The woman in blue is Olena’s friend {nina} (Nina). They met before the course began.' },
         { table: [
-          ['Nina', '**Мене́ зва́ти Ні́на.**', 'My name is Nina.'],
-          ['Olena', '{duzhe-pryiemno}', 'Nice to meet you!'],
+          ['Nina', '{my-name-nina}', 'My name is Nina.'],
+          ['Olena', '{duzhe-pryiemno-leda}', 'Nice to meet you!'],
         ] },
-        { p: 'After {mene-zvaty} (“My name is …”), Nina adds her name. A shorter introduction starts with {ya} (“I”) — **Я Ні́на.** “I’m Nina.”' },
+        { p: 'After {mene-zvaty} (“My name is …”), Nina adds her name. A shorter introduction starts with {ya} (“I”) — {ya-nina} “I’m Nina.”' },
         { p: 'Back in class this evening, Olena asks how Nina is.' },
-        { table: [['Olena', '{yak-spravy}', 'How are you?'], ['Nina', '{fine}', 'Fine.']] },
+        { table: [['Olena', '{yak-spravy-leda}', 'How are you?'], ['Nina', '{normalno-zephyr}', 'Fine.']] },
         { p: 'Later they talk about languages. Nina speaks English. How much Ukrainian does she speak?' },
-        { table: [['Olena', '{and-ukrainian}', 'And Ukrainian?'], ['Nina', '{little}', 'A little.']] },
+        { table: [['Olena', '{and-ukrainian}', 'And Ukrainian?'], ['Nina', '{trokhy-zephyr}', 'A little.']] },
         { p: 'Nina holds up her phone. “My phone” is **мій телефо́н**. On Olena’s screen the {foto} (“photo”) helps her pick the right Nina. Below the name, {mobilnyi} means “mobile”.' },
         { pictures: [contact('••••')] },
         { p: 'On the classroom wall there’s a picture of three animals. How far can you count in Ukrainian from memory?' },
@@ -170,15 +183,15 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'The last four digits on Olena’s phone are still covered. Nina gives the number, and Olena reads it back. Where does Olena’s version first differ? You can follow each line with a finger. What would you say in Nina’s place?' },
         { table: [
-          ['Olena', '**Яки́й но́мер телефо́ну?**'],
-          ['Nina', '**Сім, нуль, два, оди́н.**'],
-          ['Olena', '**Сім, нуль, три, оди́н?**'],
+          ['Olena', '{which-number}'],
+          ['Nina', '{give-7021}'],
+          ['Olena', '{back-7031}'],
         ] },
         { p: 'Here’s what Nina says.' },
         { table: [
-          ['Nina', '**Ні, не три, а два.**'],
-          ['Olena', '**Сім, нуль, два, оди́н?**'],
-          ['Nina', '**Так, дя́кую!**'],
+          ['Nina', '{correct-3}'],
+          ['Olena', '{back-7021}'],
+          ['Nina', '{tak-diakuiu}'],
         ] },
         { p: 'Olena asked “What’s the phone number?” Nina said seven, zero, two, one. Olena read back seven, zero, three, one. One wrong digit could send the photo to someone else.' },
         { p: 'Nina’s {ni} means “no”. Then she puts {ne} (“not”) before the wrong digit and **а** (“but”) before the right one. “No, not three but two.” Olena changes the third digit and tries again. This time Nina says “Yes, thank you!”' },
@@ -221,8 +234,8 @@ export const lesson: Lesson = {
         { p: 'The first of these four forms from lesson 12 goes with {nomer}.' },
         { list: cards('which') },
         { table: [
-          ['How many?', '**Скі́льки? — Де́сять.**', 'Ten.'],
-          ['My number', '**Мій но́мер — сім, нуль, два, оди́н.**', '7021'],
+          ['How many?', '{skilky} — {ten}', 'Ten.'],
+          ['My number', '{my-number}', '7021'],
         ] },
         { p: 'Ten can tell you how many contacts there are. In a phone number each place holds a single digit from zero to nine. When you read one digit at a time, say 1 followed by 0 as **оди́н, нуль**. Leaving out a zero changes the number.' },
         { heading: 'Two words with an apostrophe' },
@@ -293,10 +306,10 @@ export const lesson: Lesson = {
         } },
         { heading: 'Can the photo go now?' },
         { p: 'Back in the evening class, you’re Nina. Your number ends in 7021. Give the digits, correct a mistake, then confirm the number when it’s right. Can you answer Olena aloud before you read Nina’s lines below?' },
-        { table: [['Olena', '**Яки́й но́мер телефо́ну?**'], ['Olena', '**Сім, нуль, три, оди́н?**'], ['Olena', '**Сім, нуль, два, оди́н?**']] },
+        { table: [['Olena', '{which-number}'], ['Olena', '{back-7031}'], ['Olena', '{back-7021}']] },
         { p: 'After the last reply you can say {do-pobachennia} (“Goodbye!”).' },
         { heading: 'Nina’s lines' },
-        { table: [['1', '**Сім, нуль, два, оди́н.**'], ['2', '**Ні, не три, а два.**'], ['3', '**Так, дя́кую! До поба́чення!**']] },
+        { table: [['1', '{give-7021}'], ['2', '{correct-3}'], ['3', '{thanks-goodbye}']] },
         { p: 'A moment later, the map appears on Nina’s phone.' },
       ],
     },
@@ -307,7 +320,7 @@ export const lesson: Lesson = {
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the [numbers](${anna}ph-numbers/), [everyday words and phrases](${anna}ph-essential/), “[phone](${anna}ph-needs/)”, “[not](${anna}ph-places/)” and “[How are you?](${anna}episode1/)”`,
       `For the Shtooka Project, Halia Raptova reads [number](${recordings.nomer.source}), [mobile](${recordings.mobilnyi.source}), [fine](${recordings.normalno.source}) and [a little](${recordings.trokhy.source}). Zhenia Muzyka reads [Nina](${recordings.nina.source}). Nicolas Vion recorded them ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
       `Po ukraińsku (Andriana) reads [photo](${recordings.foto.source}) for Lingua Libre ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The recordings were trimmed for the lesson.`,
-      `A [computer-made voice](${holos}) reads “And Ukrainian?” and the four lines of the last exercise ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `Some of the sentences are read by three computer-made voices from [Google Gemini](${gemini}), called Leda, Zephyr and Puck.`,
       'Learn Ukrainian drew the illustrations. The three sheep are based on the [toy whistle “Little Ram”](https://honchar.org.ua/collections/detail/1275) by Kupriian Nechyporuk from the Uman district, Cherkasy region, in the Ivan Honchar Museum. The illustrations are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],
   },

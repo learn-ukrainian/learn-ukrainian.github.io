@@ -12,8 +12,9 @@ Give the two calls and the handwritten note 7 minutes, the dictionary and spelli
 
 - In the first call 7031 differs from 7021 in third place. In the second, 5084 differs from 5804 in two places. The learner needs the first difference, in second place. Both numbers stay visible. A match earns a spoken confirmation.
 - The dictation keyboard has four rows of five keys. Longer rows pushed the last keys off a narrow screen. The apostrophe stays on the keyboard even though the stress marks disappear.
-- The opening dialogue stays in print. The question and several replies have a stressed и. The recording of the four question words is for recall together. It cannot stand in for the phone question.
-- The ordering exercise uses a new call. A shorter question follows the caller’s name, and the ending is 7028, misheard as 7068. This gives all four turns a whole recording without a stressed и. The learner has to work out who corrects whom. The original conversation returns for the spoken ending.
+- Whole lines that no person has recorded are read by three voices of Google Gemini. Leda is Olena, Mariia and the storyteller, Zephyr is Nina and a second woman, and Puck is Andrii and the other men. No recording is joined from two. Every line of the opening conversation has a button.
+- The recording of the four question words is for recall together. It cannot stand in for the phone question.
+- The ordering exercise uses a new call. A shorter question follows the caller’s name, and the ending is 7028, misheard as 7068. All four turns have a whole recording. The learner has to work out who corrects whom. The original conversation returns for the spoken ending.
 - One speaker reads all eleven numbers, including the zero on an empty screen and the ten on a full one. In the read-back exercise the replay gives the caller’s digit at the first difference.
 
 ## English edit and teacher reading

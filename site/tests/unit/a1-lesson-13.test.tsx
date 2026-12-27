@@ -86,3 +86,25 @@ test('each ordered turn plays its whole line and the correction reverses the rea
   expect(changed).toHaveLength(1);
   expect(digits(lines[3])).toEqual([...changed, ...given.filter((word, i) => word !== heard[i])]);
 });
+
+test('in a conversation nobody changes the voice and two people never share one', () => {
+  let conversations = 0;
+  for (const block of lesson.parts.flatMap(part => part.blocks)) {
+    if (!('table' in block)) continue;
+    const voices = new Map<string, Set<string>>();
+    let speaker = '';
+    for (const [name, line] of block.table) {
+      speaker = name || speaker;
+      if (!/^(Nina|Olena|Andrii|Mariia|Woman|Friend|Visitor)$/.test(speaker)) continue;
+      for (const [, key] of line.matchAll(/\{([\w-]+)\}/g)) {
+        voices.set(speaker, (voices.get(speaker) ?? new Set()).add(recordings[key as keyof typeof recordings].voice));
+      }
+    }
+    if (voices.size > 1) conversations += 1;
+    const all = [...voices.values()].flatMap(set => [...set]);
+    expect(all).toHaveLength(voices.size);
+    expect(new Set(all).size).toBe(voices.size);
+    for (const name of ['Andrii', 'Friend']) if (voices.has(name)) expect([...voices.get(name)!]).toEqual(['computer-Puck']);
+  }
+  expect(conversations).toBeGreaterThan(0);
+});
