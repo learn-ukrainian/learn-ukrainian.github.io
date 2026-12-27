@@ -3122,20 +3122,24 @@ def _check_answers(
     fp = record.get("fingerprint")
     if record.get("tutor_sha256") != pin or any(a.get("tutor_sha256") != pin for a in answers):
         faults.append(f"{page}: tutor_sha256 differs from the current input or reader's answer")
-    # Only the first answer can use a saved packet. Bind its original snapshot to this
-    # page at record time and require every rereading to use today's plan.
+    # A reading in parts has one answer per part. Only the leading group with the
+    # original snapshot's fingerprint can use the saved packet.
+    first_end = 0
     if "before_plan" in record:
         old_fp = answers[0].get("fingerprint")
         if originals is not None and str(old_fp) not in originals:
             raise ValueError(f"{page}: --before-plan needs --before-text for the first answer")
+        while first_end < len(answers) and answers[first_end].get("fingerprint") == old_fp:
+            first_end += 1
         if (
-            len(answers) < 2 or old_fp != record.get("before_fingerprint")
+            first_end == len(answers) or old_fp != record.get("before_fingerprint")
             or normalize_fingerprint(old_fp) == normalize_fingerprint(fp)
         ):
             faults.append(f"{page}: before_plan needs the original fingerprint and a current rereading")
     if (
-        record.get("plan_sha256") != plan_sha or answers[0].get("plan_sha256") != first_plan
-        or any(a.get("plan_sha256") != plan_sha for a in answers[1:])
+        record.get("plan_sha256") != plan_sha
+        or any(a.get("plan_sha256") != first_plan for a in answers[:first_end])
+        or any(a.get("plan_sha256") != plan_sha for a in answers[first_end:])
     ):
         faults.append(f"{page}: plan_sha256 differs from the current input or reader's answer")
     if answers[-1].get("fingerprint") != fp or any(

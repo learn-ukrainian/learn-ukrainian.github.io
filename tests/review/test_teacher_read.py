@@ -3900,7 +3900,8 @@ def test_literal_separator_is_part_of_the_original_phrase(tmp_path: Path) -> Non
     assert not faults, faults
 
 
-def test_old_plan_needs_the_intact_packet_and_a_current_reread(tmp_path: Path) -> None:
+@pytest.mark.parametrize("parts", [1, 2])
+def test_old_plan_needs_the_intact_packet_and_a_current_reread(tmp_path: Path, parts: int) -> None:
     page = "hist/test-event"
     _write_hist(tmp_path, text="Old year.")
     before = tr.extract_page_content(page, root=tmp_path)
@@ -3908,6 +3909,7 @@ def test_old_plan_needs_the_intact_packet_and_a_current_reread(tmp_path: Path) -
     plan.write_text(tr.build_plan_packet(page, root=tmp_path))
     point = {"place": "Date", "issue": "wrong year"}
     first = _answer(tmp_path, page, [{**point, "quote": "Old year."}])
+    original = first if parts == 1 else first + "\n" + _answer(tmp_path, page)
     lesson = _write_hist(tmp_path, text="Correct year.")
     lesson.write_text(json.dumps({**json.loads(lesson.read_text()), "year": 1986}))
     last = _answer(tmp_path, page)
@@ -3915,14 +3917,18 @@ def test_old_plan_needs_the_intact_packet_and_a_current_reread(tmp_path: Path) -
         page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
         must=[{**point, "status": "repaired", "proof": "Corrected the year in lesson.json:5."}],
         before_fingerprint=before.fingerprint, before_text=[tr._save_read_text(tmp_path, before)],
-        before_plan=plan, response=first + "\n" + last, root=tmp_path,
+        before_plan=plan, response=original + "\n" + last, root=tmp_path,
         step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
         verdicts=VALID_VERDICTS, **VALID_ROLES,
     )
     assert not faults, faults
     assert tr.check_all(root=tmp_path, no_dist=True, base_ref=None) == ([], 1)
     record = json.loads(path.read_text())
-    assert record["response"] == first + "\n" + last
+    assert record["response"] == original + "\n" + last
+    stale = {**json.loads(last), "plan_sha256": json.loads(first)["plan_sha256"]}
+    response = original + "\n" + json.dumps(stale) + "\n" + last
+    path.write_text(json.dumps({**record, "response": response, "response_sha256": tr.sha256_bytes(response.encode())}))
+    assert any("plan_sha256" in f for f in tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0])
     packet = record.pop("before_plan")
     for bad in (record, {**record, "before_plan": packet + " "}, {**record, "before_plan": packet + "\n"}):
         path.write_text(json.dumps(bad))

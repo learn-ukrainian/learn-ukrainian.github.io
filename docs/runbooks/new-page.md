@@ -143,9 +143,9 @@ same reading packet before you can publish.
    one object per point with `place`, `issue` and `quote` (the exact passage to fix). An empty list means no points.
    After a repair, supply `--before-fingerprint <original>`. Every answer must use the current tutor.
    If the first reading used a different plan, add `--before-plan <first-reading-dir>/plan.md` and keep
-   the original answer as the first line. The command saves this **public** packet beside the answer in
-   the record and checks its exact digest. Include the first snapshot with `--before-text`. Every later
-   answer must use the current plan, and the last must cover the repaired page. If the original packet
+   all lines of the first reading together at the start. Each must have the original fingerprint and
+   match the exact digest of this **public** packet, which the command saves in the record. Include the
+   first snapshot with `--before-text`. Every rereading must use the current plan. If the original packet
    is missing or changed, repeat the reading. Never supply the tutor file as a plan.
    For each version with a repair, add `--before-text <read-….json>` using the file that `prepare` saved in
    the reading directory. Keep these snapshots in scratch. The command checks each quote against the original.
