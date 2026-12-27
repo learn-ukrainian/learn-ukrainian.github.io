@@ -83,3 +83,9 @@ The numbers follow the reading. Pack numbers refer to the numbered evidence in [
 | 6 | true | Pack 167–169. Smolii and Stepankov p. 614 place the second appointment in 1682 and cite the 1684 transfer. The Encyclopedia dates Viatka differently. | Attribute 85 and the map to the first account and keep the dispute visible. |
 | 7 | true | Pack 171 and the place list, Bushyn and Hurzhii p. 120, identify the two names of the village. | Connect the names in the caption and visit note. |
 | 8 | true | Pack 57, 78 and notes 44, 61, 64, 84 concern the tsar’s service and prisoners. The issue is consistency across the same offices. | Align period narration and Hultz’s label, retaining quotations and the modern location. |
+
+## Teacher reading, 27 December 2026
+
+| MUST | Verdict | Evidence | Page change |
+| --- | --- | --- | --- |
+| 1. Open question and its source label | true | Pack 6 identifies the reminiscence in paragraph 6. Pack 145 and [Velychko II, ch. 17](http://litopys.org.ua/velichko/vel34.htm), note 709, attach the uncertainty to the farewell letter signed on 21 March 1676. | Name the chronicle and date in both labels so the question cannot point to the earlier letter. |
