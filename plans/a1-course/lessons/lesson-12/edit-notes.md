@@ -43,6 +43,14 @@ Four teacher parts, one dictionary check and one English edit read the page with
 | Box text “Drag letters here” in exercise 6. | Declined. It belongs to the shared exercise. |
 | The remaining suggestions for shorter English | Taken where the new line says the same with less. The scenes with the fallen cards, Andrii’s absence and the wrong strip stay, because they carry the story. |
 
+## Second reading, only the changed parts
+
+It read the fingerprint `sha256-v2-b64:RuXTGzKGVWVL3RDLkW_S5yrrvF2GG5AFa06r1Dtr1sM` and found all eight points of the first teacher settled.
+
+| Point | Decision |
+| --- | --- |
+| The page cut off the directions of exercise 5 at the dash, so the task to write by hand was missing. | Repaired. The exercise shows only what follows a dash after Ukrainian words. The task now stands in the text above the cards, and a test covers the directions of every exercise. |
+
 ## Doubts about the plan
 
 - A reader misses the question **Яка твоя рідна мова?**, which the source pack of unit 2 keeps as a ready phrase. The conversation of the plan asks only about the notes.

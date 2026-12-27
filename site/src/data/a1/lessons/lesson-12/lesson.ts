@@ -313,8 +313,9 @@ export const lesson: Lesson = {
         { p: 'The map hangs in a school, {shkola}, and all the captions on it are handwritten. The word {pysaty} means “to write”. Here’s Andrii’s caption in his own writing.' },
         { scene: andriiByHand },
         { p: 'In italics the same lines are *Я українець. Моя рідна мова — українська.* In Andrii’s handwriting the tails of **р**, **д**, **у** and **ц** go below the line, and **ї** keeps both its dots.' },
+        { p: 'On paper, write two lines by hand. Say where you’re from (**Я з …**) and name a language you grew up with (**Моя́ рі́дна мо́ва — …**). If your country or language isn’t in this lesson, copy Andrii’s caption.' },
         { scene: people },
-        { exercise: { kind: 'fill-in', name: 'What’s on the card?', instruction: 'On paper, write two lines by hand. Say where you’re from (Я з …) and name a language you grew up with (Моя́ рі́дна мо́ва — …). If your country or language isn’t in this lesson, copy Andrii’s caption. Then complete the four lines below. Card 1 goes with the first line, card 2 with the second, and so on.', items: captions } },
+        { exercise: { kind: 'fill-in', name: 'What’s on the card?', instruction: 'Complete the four lines below. Card 1 goes with the first line, card 2 with the second, and so on.', items: captions } },
       ],
     },
     {

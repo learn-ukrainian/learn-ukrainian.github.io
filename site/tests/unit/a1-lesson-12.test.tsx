@@ -3,6 +3,7 @@ import { afterEach, expect, test } from 'vitest';
 import FillIn from '@site/src/components/FillIn';
 import GroupSort from '@site/src/components/GroupSort';
 import Order from '@site/src/components/Order';
+import { chromeFacingBilingual } from '@site/src/lib/i18n/useChromeLocale';
 import { lesson, recordings } from '@site/src/data/a1/lessons/lesson-12/lesson';
 import type { LessonBlock, LessonExercise } from '@site/src/trail-post/lesson/lesson';
 
@@ -16,6 +17,10 @@ function activity<K extends LessonExercise['kind']>(number: number, kind: K) {
   return task as Extract<LessonExercise, { kind: K }>;
 }
 const heardAt = (url: string | undefined) => Object.values(lesson.sounds).find((sound) => sound.url === url)?.text;
+
+test('no instruction is cut off: the exercises show only what follows a dash after Ukrainian words', () => {
+  for (const task of tasks) expect(chromeFacingBilingual(task.instruction, 'en')).toBe(task.instruction);
+});
 
 test('a country card cannot be paired with the answer of another country, or play another country’s name', () => {
   const task = activity(1, 'match');
