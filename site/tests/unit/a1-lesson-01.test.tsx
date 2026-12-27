@@ -390,6 +390,20 @@ describe('A1 lesson 1: handwriting', () => {
     }
   });
 
+  test('defect class: в closes its oval before an upper join or stays open at the end of a word, or the pen writes the top of an oval twice', () => {
+    const v = (text: string) => layoutHandwriting(text).strokes[0].d;
+    const small = Object.keys(LETTER_DRAWINGS).map((capital) => capital.toLowerCase());
+    for (const text of ['в', 'в.', 'в а', 'вл', 'вм']) expect(v(text), text).toMatch(/ 10 42$/); // back on the stem
+    for (const two of small.filter((letter) => !'лм'.includes(letter))) expect(v(`в${two}`), two).toMatch(/ 16 43 C[^C]* 26 42$/);
+    // Lesson 1 is finished and keeps its joins; after о, в and capitals without a stroke to the right the pen is lifted.
+    for (const one of [...'овВДІОРУ']) for (const two of [...'адос']) {
+      const alone = layoutHandwriting(two).strokes.map(({ d }) => d);
+      const joined = layoutHandwriting(one + two).strokes.map(({ d }) => d);
+      expect(joined.slice(-alone.length), one + two).toEqual(alone);
+      expect(joined, one + two).toHaveLength(layoutHandwriting(one).strokes.length + 1 + alone.length);
+    }
+  });
+
   test('defect class: a letter touches the one before it above the middle line, as в touched Р, or a capital after a capital loses its own start', () => {
     /** Points along the part of a stroke above the middle line, as the reader sees it, with the slant. */
     const upper = ({ d, x: left }: { d: string; x: number }) => {
@@ -413,7 +427,7 @@ describe('A1 lesson 1: handwriting', () => {
         const small = layoutHandwriting(one + two.toLowerCase()).strokes;
         const alone = layoutHandwriting(two.toLowerCase()).strokes; // without the stroke that leads to it
         const first = small.slice(0, count).flatMap(upper);
-        const second = small.slice(count).flatMap(({ x }, index) => upper({ d: alone[index].d, x }));
+        const second = alone.flatMap(({ d }) => upper({ d, x: small.at(-1)!.x }));
         const gaps = first.flatMap(([x, y]) => second.map(([px, py]) => Math.hypot(px - x, py - y)));
         expect(Math.min(...gaps), one + two.toLowerCase()).toBeGreaterThan(4.5); // the line is 2.8 wide
         expect(layoutHandwriting(one + two).strokes.slice(count).map(({ d }) => d), one + two).toEqual(layoutHandwriting(two).strokes.map(({ d }) => d));
