@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-09",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "We added a lesson on a first conversation beside a picture.",
+    "sha256": "00778111e240b38bb1a1e9dadb64baa0b93412e34fad5c9bc7c3a9564678e1ed"
+  },
+  "kept": []
+}
