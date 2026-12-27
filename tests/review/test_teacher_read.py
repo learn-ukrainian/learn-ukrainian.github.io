@@ -4871,14 +4871,17 @@ def test_h12_a_zero_finding_summary_leaves_no_open_work(summary: str) -> None:
     "plans/history-drafts/battle/additions.md", "site/src/data/language-checks/bio/subject.json",
     "site/src/data/source-checks/hist/battle.json",
 ])
-def test_n16_unrelated_ticket_cannot_stand_in_for_page(file: str, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_n16_unrelated_ticket_cannot_stand_in_for_page(
+    file: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path,
+) -> None:
+    """A real page's verdict links must not interfere with the synthetic ticket match."""
     ticket = {"title": "Work on lesson-050", "body": "Completed", "comments": []}
     monkeypatch.setattr(tr, "fetch_ticket", lambda n: ticket)
     pr = {"body": "Refs #100", "files": [{"path": file}]}
-    assert tr.check_linked_tickets(pr)
+    assert tr.check_linked_tickets(pr, root=tmp_path)
     ticket["title"] = "Read lesson-05, reading, subject and battle"
-    assert not tr.check_linked_tickets(pr)
-    assert tr.check_linked_tickets({"body": "Refs #100"})  # Without a file list nothing proves the page.
+    assert not tr.check_linked_tickets(pr, root=tmp_path)
+    assert tr.check_linked_tickets({"body": "Refs #100"}, root=tmp_path)  # Without a file list nothing proves the page.
 
 
 @pytest.mark.parametrize("epic", [
