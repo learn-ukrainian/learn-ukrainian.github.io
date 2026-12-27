@@ -59,12 +59,12 @@
   "recorded_at": "2026-12-26T23:58:05Z",
   "step_timestamps": {
     "teacher_reread": "2026-12-27T06:08:21Z",
-    "final_read": "2026-12-27T03:19:53Z"
+    "final_read": "2026-12-27T06:34:48Z"
   },
   "writer": "gpt-6.3-astra",
   "editor": "claude-opus-5-6",
   "reviewer": "gemini-4-neon",
   "verdicts": {
-    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14756#issuecomment-8110696139"
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14756#issuecomment-8113960148"
   }
 }
