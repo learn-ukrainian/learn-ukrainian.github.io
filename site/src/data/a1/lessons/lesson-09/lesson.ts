@@ -174,7 +174,7 @@ const labels = ([
 
 const visit = [
   cue('An older visitor walks up to the desk. Mariia has never met him.', [
-    ['dobryi-den', 'This greeting suits a stranger at any time of the day.'],
+    ['dobryi-den', 'It’s polite, and it suits someone she’s never met.'],
     ['pryvit', 'Приві́т! is for Andrii and her other friends.'], ['goodbye', 'That’s for the end of the visit.'],
   ]),
   cue('She wants to tell him her name. How does she begin?', [
