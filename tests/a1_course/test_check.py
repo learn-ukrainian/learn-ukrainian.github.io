@@ -499,6 +499,26 @@ def test_no_text_of_an_exercise_with_a_silent_item_says_listen(name: str, place:
     assert len(after) == 1 and "has no recording, but the exercise says “Listen”" in after[0], after
 
 
+@pytest.mark.parametrize(
+    ("name", "key", "empty"),
+    [
+        ("Quiz", "questions", []),
+        *((name, "items", []) for name in ("FillIn", "ImageToLetter", "CountSyllables", "Anagram", "TypeWords", "WatchAndRepeat")),
+        ("StressWords", "sounds", []),
+        ("Order", "items", []),
+        ("MatchUpAloud", "pairs", []),
+        ("GroupSort", "groups", {}),
+        ("GroupSort", "groups", {"Doors": []}),
+        ("DialogueBox", "exchanges", []),
+        ("Handwriting", "lines", []),
+    ],
+)
+def test_an_exercise_without_items_is_refused(name: str, key: str, empty: object, tmp_path: Path) -> None:
+    """Defect class: the last question is removed, and the learner reads “Listen and choose.” above nothing."""
+    found = _item_faults(tmp_path, name, {key: empty, "instruction": "Listen and choose."})
+    assert f"{name}: its “{key}” are empty, so the learner has nothing to do" in found
+
+
 def test_a_silent_question_has_its_word_before_the_answer(tmp_path: Path) -> None:
     """Defect class: the word that nobody can hear stands only in the feedback, so the learner has to guess."""
     question = {"question": "Which door?", "options": [option("Door B", True), option("Door A")], "optionWhy": ["Ви́хід.", "Вхід."]}

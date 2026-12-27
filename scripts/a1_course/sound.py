@@ -42,9 +42,10 @@ PODOROZHI_WHOLE = {
 COMPUTER = "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0"
 NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
 MOST_SILENT = 5  # such words in one lesson
-# “в” in “в Києві”, “в «Школі»” and “в (новій) школі”, not in “в, у”, “а б в” or the label “в — літера”.
+# “в” in “в Києві”, “в «Школі»” and “в (новій) школі”, not in “в, у”, “а б в” or the label “в — літера”. A space
+# may follow the opening mark, because the page is read with one before each play button.
 BEFORE_A_WORD = re.compile(
-    r"""(?<![\w'])([а-щьюяєіїґ])\s[«„“”‟"‘‚'‹(\[*]*(?=[а-щьюяєіїґ][а-щьюяєіїґ'-])"""
+    r"""(?<![\w'])([а-щьюяєіїґ])\s[\s«„“”‟"‘‚'‹(\[*]*(?=[а-щьюяєіїґ][а-щьюяєіїґ'-])"""
 )
 
 

@@ -28,6 +28,7 @@ GUIDE = "HandwritingGuide"  # teaches how the letters of a handwriting practice 
 WITHOUT_KEY = {"DialogueBox", "WatchAndRepeat", "Handwriting"}  # may also stand in the text of the lesson
 # What sends the learner to a recording. “How do you ask to hear the question again?” does not.
 LISTENS = re.compile(r"\b(?:listen|recordings?|audio|play button|press play|you(?:[’']ll)?(?: \w+)? hear)\b", re.I)
+HOLDS = ("questions", "items", "pairs", "groups", "exchanges", "lines", "sounds")  # what an exercise is made of
 NUMBERED = re.compile(r"\W*(?:word|line|sentence|phrase|number|item)?\W*\d*\W*", re.I)  # “Word 3” names no meaning
 Props = dict[str, Any]
 Quiet = Callable[[str], bool]  # whether a text has a word without a recording; see ``sound.printed_only``
@@ -267,6 +268,9 @@ def _part_faults(part: Component, unit: int, meanings: dict[str, str], quiet: Qu
         yield f"the exercise type {part.name} has no rule yet; add it to RULES in scripts/a1_course/exercises.py"
         return
     try:
+        for key in HOLDS:
+            if (held := part.props.get(key)) == [] or (key == "groups" and held is not None and not any(held.values())):
+                yield f"{part.name}: its “{key}” are empty, so the learner has nothing to do"
         yield from RULES[part.name](part.props, meanings, quiet)
     except (AttributeError, IndexError, KeyError, TypeError) as error:
         yield f"{part.name}: its data has another shape than the rule expects ({error!r})"
