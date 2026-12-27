@@ -517,7 +517,7 @@ def test_changed_a1_recording_does_not_change_text_fingerprint(tmp_path: Path) -
 def test_new_word_receipt_invalidates_every_approval_after_sound(tmp_path: Path, dated: bool) -> None:
     """An old sound timestamp in the reading must not hide a replacement recording."""
     page = "a1/lesson-01"
-    dist = _real_a1_lesson(tmp_path)
+    dist = _real_a1_lesson(tmp_path, legacy_owner_gate=True)
     workflow = tr.workflow_path_for_page(page, tmp_path)
     audio = dist / "audio/a1/lesson-01/pryvit.mp3"
     receipt = tmp_path / "plans/a1-course/lessons/lesson-01/receipt.json"
@@ -561,18 +561,34 @@ def test_new_word_receipt_invalidates_every_approval_after_sound(tmp_path: Path,
         assert len(faults) == len(stale) + 2
 
 
-def _real_a1_lesson(root: Path, number: int = 1) -> Path:
-    _init_git_repo(root)
+def _copy_a1_workflow(root: Path, *, legacy_owner_gate: bool = False) -> None:
     target = tr.workflow_path_for_page("a1/lesson-01", root)
     target.parent.mkdir(parents=True)
-    target.write_bytes(tr.workflow_path_for_page("a1/lesson-01").read_bytes())
+    workflow = json.loads(tr.workflow_path_for_page("a1/lesson-01").read_bytes())
+    if legacy_owner_gate:
+        steps = workflow["steps"]
+        publish = next(step for step in steps if step["id"] == "publish")
+        owner = next(step for step in steps if step["id"] == "owner_read")
+        steps.remove(owner)
+        steps.insert(steps.index(publish), owner)
+        owner.update(required_for_publish=True, needs=["final_read"], applies_to={
+            "lessons": [1, 2, 3, 4, 10, 27, 56, 84, 108], "when_open_question": True,
+        })
+        owner["redo"]["invalidates"] = ["publish", "version", "live_check"]
+        publish["needs"] = ["owner_read"]
+    target.write_text(json.dumps(workflow))
+
+
+def _real_a1_lesson(root: Path, number: int = 1, *, legacy_owner_gate: bool = False) -> Path:
+    _init_git_repo(root)
+    _copy_a1_workflow(root, legacy_owner_gate=legacy_owner_gate)
     dist = root / "site/dist"
     _write_a1_lesson(root, dist, number=number)
     _write_a1_step_proof_files(root, number=number)
     return dist
 
 
-def _settle_lesson(root: Path, number: int, hour: int, *, published: bool = True) -> Path:
+def _settle_lesson(root: Path, number: int, hour: int, *, owner_approved: bool = False) -> Path:
     page = f"a1/lesson-{number:02d}"
     early = {
         step: f"2026-12-25T00:{10 + i * 5:02d}:00Z"
@@ -582,16 +598,14 @@ def _settle_lesson(root: Path, number: int, hour: int, *, published: bool = True
         step: f"2026-12-25T{hour + i:02d}:00:00Z"
         for i, step in enumerate(("teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread", "final_read"))
     }
-    times = {**early, **later}
-    if published:
-        times["publish"] = f"2026-12-25T{hour + 6:02d}:00:00Z"
+    times = {**early, **later, "publish": f"2026-12-25T{hour + 6:02d}:00:00Z"}
     path, faults = tr.record_reading(
         page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE,
         could_count=0, must=[], response=_answer(root, page), verdicts=VALID_VERDICTS, **VALID_ROLES,
         step_timestamps=times, root=root,
     )
     assert not faults
-    if number == 1:
+    if owner_approved:
         tr.record_owner_read(
             page, approved_by="owner", recorded_at=f"2026-12-25T{hour + 5:02d}:00:00Z", source=VALID_OWNER_COMMENT_URL, root=root,
         )
@@ -603,9 +617,10 @@ def test_a1_workflow_cannot_omit_an_agreed_step_or_its_prerequisite() -> None:
     steps = json.loads(tr.workflow_path_for_page("a1/lesson-01").read_text())["steps"]
     assert [s["id"] for s in steps] == [
         "sources", "plan", "write", "edit", "auto_checks", "sound", "teacher_read", "ukrainian_check",
-        "teacher_repairs", "teacher_reread", "final_read", "owner_read", "publish", "version", "live_check",
+        "teacher_repairs", "teacher_reread", "final_read", "publish", "version", "live_check", "owner_read",
     ]
-    for previous, step in pairwise(steps):
+    by_id = {step["id"]: step for step in steps}
+    for previous, step in (*pairwise(steps[:-1]), (by_id["publish"], by_id["owner_read"])):
         assert previous["id"] in step["needs"]
         if step["id"] in ("sound", "teacher_read"):  # both may stand beside the edit and the automatic checks
             previous = next(s for s in steps if s["id"] == "write")
@@ -618,11 +633,79 @@ def test_a1_workflow_cannot_omit_an_agreed_step_or_its_prerequisite() -> None:
         assert any(f"step '{step['id']}'" in f and f"before earlier needed step '{previous['id']}'" in f for f in faults)
 
 
-def test_first_ordinary_lesson_requires_owner_read(tmp_path: Path) -> None:
-    dist = _real_a1_lesson(tmp_path, 10)
-    _settle_lesson(tmp_path, 10, 11, published=False)
+def test_open_owner_question_stops_a_finished_lesson_but_plan_notes_do_not(tmp_path: Path) -> None:
+    dist = _real_a1_lesson(tmp_path, 3)
+    path = _settle_lesson(tmp_path, 3, 11)
+    record = json.loads(path.read_text())
+    record["about_plan"] = ["Consider a different order next edition."]
+    path.write_text(json.dumps(record))
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+    record["owner_question"] = True
+    path.write_text(json.dumps(record))
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
-    assert any("missing owner_read record" in f for f in faults)
+    assert any("owner_question" in fault for fault in faults), faults
+
+
+def test_lesson_two_can_publish_without_owner_read_but_requires_final_read(tmp_path: Path) -> None:
+    """The owner reading must not hold a finished lesson or substitute for the final reading."""
+    dist = _real_a1_lesson(tmp_path, 2)
+    path = _settle_lesson(tmp_path, 2, 11)
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+    faults, _ = tr.check_all(
+        root=tmp_path, dist=dist, base_ref=None,
+        issue_data={"body": "- [ ] Question for the owner: should we keep this example?"},
+    )
+    assert any("open ticket condition" in fault for fault in faults), faults
+
+    _, owner_faults = tr.record_owner_read(
+        "a1/lesson-02", approved_by="owner", recorded_at="2026-12-25T18:00:00Z",
+        source=VALID_OWNER_COMMENT_URL, root=tmp_path, dist=dist,
+    )
+    assert owner_faults == []
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+    record = json.loads(path.read_text())
+    del record["step_timestamps"]["final_read"], record["verdicts"]["final_read"]
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("missing required step 'final_read'" in fault for fault in faults), faults
+
+
+def test_unchanged_owner_receipt_from_before_publication_does_not_block_a_release(tmp_path: Path) -> None:
+    """The new post-publication step must not reject an owner receipt already accepted on the base."""
+    page = "a1/lesson-01"
+    dist = _real_a1_lesson(tmp_path, legacy_owner_gate=True)
+    reading = _settle_lesson(tmp_path, 1, 11, owner_approved=True)
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "Release under the previous workflow")
+    workflow = tr.workflow_path_for_page(page, tmp_path)
+    workflow.write_bytes(tr.workflow_path_for_page(page).read_bytes())
+    faults, count = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert (faults, count) == ([], 1)
+
+    owner = tr.owner_read_path(page, tmp_path)
+    receipt = json.loads(owner.read_text())
+    receipt["source"] = VALID_OWNER_COMMENT_URL + "2"
+    owner.write_text(json.dumps(receipt))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("step 'owner_read'" in fault and "earlier needed step 'publish'" in fault for fault in faults), faults
+
+    record = json.loads(reading.read_text())
+    page_fp = f"{page} {record['fingerprint']}"
+    comments = {
+        url: {"body": _verdict(step, record), "created_at": record["step_timestamps"][step]}
+        for step, url in record["verdicts"].items()
+    }
+    comments[receipt["source"]] = {
+        "author": "krisztiankoos", "body": f"Approved {page_fp}", "created_at": receipt["recorded_at"],
+    }
+    receipt["recorded_at"] = "2026-12-25T18:00:00Z"
+    owner.write_text(json.dumps(receipt))
+    faults, _ = tr.check_all(
+        root=tmp_path, dist=dist, base_ref=None, verify_comments=True, comment_fetcher=comments.__getitem__,
+    )
+    assert len(faults) == 1 and "owner approval must be posted after publication" in faults[0], faults
 
 
 @pytest.mark.parametrize("number", [5, 9])
@@ -639,10 +722,10 @@ def test_publish_without_applicable_owner_must_follow_review(tmp_path: Path, num
 
 def _approved_lesson_read_again(root: Path) -> tuple[Path, Path, Path]:
     """Lesson 1 on ``main``. Its sound check, readings and reviews were repeated after the owner's approval."""
-    dist = _real_a1_lesson(root)
+    dist = _real_a1_lesson(root, legacy_owner_gate=True)
     receipt = root / "plans/a1-course/lessons/lesson-01/receipt.json"
     sound = json.loads(receipt.read_text())["sound"]
-    path = _settle_lesson(root, 1, 11)
+    path = _settle_lesson(root, 1, 11, owner_approved=True)
     _git(root, "add", ".")
     _git(root, "commit", "-m", "published")
     _write_a1_receipt(root, sound=sound, recorded_at="2026-12-25T16:30:00Z")
@@ -924,7 +1007,7 @@ def test_old_live_proof_does_not_block_repaired_page_before_publication(tmp_path
         _write_a1_receipt(tmp_path, recorded_at="2026-12-25T10:00:00Z")
     else:
         _write_a1_lesson(tmp_path, dist, heading="New title", create_receipt=False)
-    path = _settle_lesson(tmp_path, 1, 11, published=True)
+    path = _settle_lesson(tmp_path, 1, 11)
     if repair == "recording":
         data = json.loads(path.read_text())
         for hour, step in enumerate(("teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread"), start=2):
@@ -1749,8 +1832,8 @@ def test_owner_read_record_required_and_rejects_agents(tmp_path: Path) -> None:
 
 
 def test_owner_read_applies_only_to_documented_a1_lessons_and_open_questions(tmp_path: Path) -> None:
-    """Defect class: CI blocks A1 lesson 5 (not on owner list, no open question) or fails to demand owner_read on lesson 1 / open-question lessons."""
-    dist = _real_a1_lesson(tmp_path, 5)
+    """The legacy gate blocks ordinary lessons or overlooks an open owner question."""
+    dist = _real_a1_lesson(tmp_path, 5, legacy_owner_gate=True)
     times = _full_a1_step_timestamps(hour=1)
     _write_a1_receipt(tmp_path, number=5, recorded_at=times["sound"])
     tr.record_reading(
@@ -2323,7 +2406,7 @@ def test_case_8c_8d_opening_new_unit_and_reading_a1_entrance_passes(tmp_path: Pa
     """Defect class (cases 8c, 8d): opening unit 2 (lesson 10) breaks a1/index fingerprint or demands lesson steps on a1/index."""
     dist = _real_a1_lesson(tmp_path, number=10)
     _write_a1_step_proof_files(tmp_path, number=10, unit=2)
-    times = _full_a1_step_timestamps(hour=1, include_owner=True)
+    times = _full_a1_step_timestamps(hour=1)
     _write_a1_receipt(tmp_path, number=10, recorded_at=times["sound"])
     tr.record_reading(
         "a1/lesson-10",
@@ -2336,14 +2419,6 @@ def test_case_8c_8d_opening_new_unit_and_reading_a1_entrance_passes(tmp_path: Pa
         **VALID_ROLES,
         recorded_at=times["teacher_read"],
         step_timestamps=times,
-        root=tmp_path,
-        dist=dist,
-    )
-    tr.record_owner_read(
-        "a1/lesson-10",
-        approved_by="owner",
-        recorded_at=times["owner_read"],
-        source=VALID_OWNER_COMMENT_URL,
         root=tmp_path,
         dist=dist,
     )
@@ -2661,7 +2736,7 @@ def test_case_1i_1j_answer_key_bool_order_and_number_change_invalidates_fingerpr
 
 def test_case_2e_sound_hash_in_teacher_and_owner_records_blocks_new_lesson_swap(tmp_path: Path) -> None:
     """Defect class (case 2e): swapping a recording in a brand-new lesson after teacher/owner read passes when timestamps stay unchanged."""
-    dist = _real_a1_lesson(tmp_path, number=4)
+    dist = _real_a1_lesson(tmp_path, number=4, legacy_owner_gate=True)
     times = _full_a1_step_timestamps(hour=1, include_owner=True)
     _write_a1_receipt(tmp_path, number=4, recorded_at=times["sound"])
     rec_path, rfaults = tr.record_reading(
@@ -3118,9 +3193,8 @@ def test_case_1g_6g_owner_comment_url_and_live_verification(tmp_path: Path) -> N
 def test_case_5d_workflow_owner_decision_requires_full_comment_url_and_verified_body(tmp_path: Path) -> None:
     """Defect class (case 5d): removing lesson 4 from owner_read or adding a workflow with bare '#14150' passes."""
     _init_git_repo(tmp_path)
+    _copy_a1_workflow(tmp_path, legacy_owner_gate=True)
     wf_path = tr.workflow_path_for_page("a1/lesson-01", tmp_path)
-    wf_path.parent.mkdir(parents=True, exist_ok=True)
-    wf_path.write_bytes(tr.workflow_path_for_page("a1/lesson-01").read_bytes())
     _git(tmp_path, "add", ".")
     _git(tmp_path, "commit", "-m", "base")
 
@@ -4120,6 +4194,60 @@ def test_joined_quote_requires_every_excerpt_and_a_real_repair(tmp_path: Path, j
         record("First. Middle. Last.", joiner.join(["First", "Invented", "Last"]))
 
 
+@pytest.mark.parametrize(("rendered", "quote", "absent", "corrected"), [
+    (
+        "Fill in: в___ли́кий\nFill in: вели́к___й",
+        "в___ли́кий / вели́к___й",
+        ["в___ли́кий / вели́к___і", "в___лики́й / вели́к___й", "вли́кий / вели́к___й"],
+        "Corrected exercise.",
+    ),
+    ("«___», «___»", "«___» / «___»", ["«», «»"], "Corrected exercise."),
+    (
+        "- Q: ___ це? You want to know who the woman is.\n  - хто [correct]\n"
+        "- Q: Another question?\n  - another [correct]",
+        "___ це? You want to know who the woman is. — хто [correct]",
+        ["___ це? You want to know who the woman is. — another [correct]",
+         "це? You want to know who the woman is. — хто [correct]"],
+        "- Q: ___ це? You want to know who the woman is.\n  - another [correct]\n"
+        "- Q: Another question?\n  - хто [correct]",
+    ),
+], ids=["gaps", "punctuated-gaps", "quiz-option"])
+def test_exercise_repair_requires_exact_gaps_and_an_option_from_the_same_question(
+    tmp_path: Path, rendered: str, quote: str, absent: list[str], corrected: str,
+) -> None:
+    """Removing a different question with the same answer cannot prove a repair. Swapping the keys can."""
+    page = "bio/test-person"
+    _write_bio(tmp_path, text="Exercise.")
+    before = tr.extract_page_content(page, root=tmp_path)
+    other = "\n- Q: Extra question?\n  - хто [correct]" if "[correct]" in quote else ""
+    snapshot = tr._save_read_text(tmp_path, before, rendered + other)
+    _write_bio(tmp_path, text="Corrected exercise.")
+    dist = tmp_path / "site/dist"
+    (dist / page).mkdir(parents=True)
+    (dist / page / "index.html").write_text("<main>Exercise</main>")
+    markdown = dist / f"{page}.md"
+    point = {"place": "Exercise", "issue": "wrong answer"}
+
+    def record(excerpt: str) -> list[str]:
+        first = _answer(tmp_path, page, [{**point, "quote": excerpt}], fingerprint=before.fingerprint)
+        _, faults = tr.record_reading(
+            page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0,
+            must=[{**point, "status": "repaired", "proof": "Corrected the exercise in entry.json:5."}],
+            before_fingerprint=before.fingerprint, before_text=[snapshot], root=tmp_path,
+            response=first + "\n" + _answer(tmp_path, page),
+            step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "teacher_reread": "2026-12-25T11:00:00Z"},
+        )
+        return faults
+
+    markdown.write_text(rendered)
+    assert record(quote)
+    markdown.write_text(corrected + other)
+    assert not record(quote)
+    for wrong in absent:
+        with pytest.raises(ValueError, match="before-text"):
+            record(wrong)
+
+
 def test_literal_separator_is_part_of_the_original_phrase(tmp_path: Path) -> None:
     """Splitting a literal phrase would miss a repair that changes just the separator."""
     page = "bio/test-person"
@@ -4270,8 +4398,8 @@ def test_case_4_01_to_4_06_only_explicit_owner_approval_counts(template: str, ac
 
 
 def test_case_4_07_old_owner_comment_cannot_be_redated_in_the_record(tmp_path: Path) -> None:
-    dist = _real_a1_lesson(tmp_path)
-    path = _settle_lesson(tmp_path, 1, 11)
+    dist = _real_a1_lesson(tmp_path, legacy_owner_gate=True)
+    path = _settle_lesson(tmp_path, 1, 11, owner_approved=True)
     data = json.loads(path.read_text())
     page_fp = f"{data['page']} {data['fingerprint']}"
     comments = {

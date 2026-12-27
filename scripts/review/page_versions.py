@@ -456,10 +456,14 @@ def _canonical_sha(data: dict[str, Any]) -> str:
     return _sha(json.dumps(data, sort_keys=True, separators=(",", ":")).encode())
 
 
-def _binding(bundle: dict[str, Any]) -> str:
+def _binding(bundle: dict[str, Any], workflow: dict[str, Any] | None = None) -> str:
     """Bind the page and its pre-publication receipts. Shared files are checked at promotion."""
     live = f"plans/teacher-reads/live-checks/{bundle['page']}.json"
     files = {path: digest for path, digest in bundle.get("files", {}).items() if path != live}
+    if workflow and any(
+        step["id"] == "owner_read" and step["required_for_publish"] is False for step in workflow["steps"]
+    ):
+        files.pop(f"plans/teacher-reads/owner-reads/{bundle['page']}.json", None)
     return _canonical_sha({**bundle, "files": files, "shared": {}})
 
 
@@ -531,7 +535,7 @@ def publication_proof(
     filed = {s["id"] for s in workflow["steps"] if s["proof"]["kind"] in SITE_PROOFS}
     if missing := required - result["steps"].keys() - (site & filed):
         raise ValueError(f"no proof for {', '.join(sorted(missing))}")
-    return {"head": head, "sha256": _canonical_sha(result), "inputs_sha256": _binding(bundle)}
+    return {"head": head, "sha256": _canonical_sha(result), "inputs_sha256": _binding(bundle, workflow)}
 
 
 def _release(root: Path, page: str) -> dict[str, str]:
@@ -556,7 +560,11 @@ def _release(root: Path, page: str) -> dict[str, str]:
     name = str(source.relative_to(root))
     if _requirements(source.read_bytes()) == _requirements(_git(root, "show", f"{proof['head']}:{name}")):
         proved["shared"][name] = actual["shared"][name]
-    if _binding(actual) != _binding(proved) or actual["shared"] != proved["shared"] or actual["baseline"] is not None:
+    if (
+        _binding(actual, workflow) != _binding(proved, workflow)
+        or actual["shared"] != proved["shared"]
+        or actual["baseline"] is not None
+    ):
         raise ValueError("publisher proved a different page or proof set")
     errors, _ = teacher.check_all(root=root, base_ref="origin/main", no_dist=True)
     if errors:
@@ -613,6 +621,17 @@ def _check_restored_inputs(root: Path, page: str, former: dict[str, Any], ref: s
     return meta
 
 
+def _bound(root: Path, row: dict[str, Any], bundle: dict[str, Any]) -> bool:
+    """Older releases bound the owner receipt. Keep checking those exact bytes after a workflow change."""
+    expected = row.get("proof", {}).get("inputs_sha256")
+    if not isinstance(expected, str):
+        return False
+    if expected == _binding(bundle):
+        return True
+    workflow = _workflow(teacher.workflow_path_for_page(bundle["page"], root).read_bytes())
+    return expected == _binding(bundle, workflow)
+
+
 def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, Any] | None, ref: str) -> bool:
     """Check history against the trusted tree and return whether this is an exact restoration."""
     row = record["selected"]
@@ -624,7 +643,7 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
     was_pending = before.get("version", "").startswith("draft of ")
     if not pending and row["version"] != "0.9":
         bundle, _ = _snapshot(root, page)
-        if not row.get("proof") or row["proof"]["inputs_sha256"] != _binding(bundle) or bundle["baseline"] is not None:
+        if not _bound(root, row, bundle) or bundle["baseline"] is not None:
             raise ValueError("missing proof or changed release inputs")
     if restore:
         if restore["state"] != "former" or _selected(restore) != row:
@@ -646,7 +665,7 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
         raise ValueError("history changed without an exact exchange")
     for item in record["kept"]:
         meta, _ = _load(root, page, item["sha256"], item.get("bundle_sha256"))
-        if item["version"] != "0.9" and (not item.get("proof") or item["proof"]["inputs_sha256"] != _binding(meta)):
+        if item["version"] != "0.9" and not _bound(root, item, meta):
             raise ValueError("unbound proof on kept release")
     if restore:
         _check_restored_inputs(root, page, restore, ref)

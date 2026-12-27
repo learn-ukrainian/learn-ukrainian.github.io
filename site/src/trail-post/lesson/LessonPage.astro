@@ -59,7 +59,7 @@ const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId
 </TrailPostA1Frame>
 
 <script>
-  import { playSound } from '../../components/SayWord';
+  import { playSound } from '../../components/playSound';
   import { rememberLesson } from '../a1/last-lesson';
   import { initTrail } from './trail';
   const lessonNumber = Number(document.querySelector<HTMLElement>('.tp-lesson')?.dataset.a1Lesson);
