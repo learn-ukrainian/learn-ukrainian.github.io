@@ -12,6 +12,9 @@ const ohoiko = by('anna', anna);
 const essential = (uk: string, en: string) => ohoiko(uk, en, 'ph-essential/');
 const halia = by('halia', commons + 'Uk-');
 const zhenia = by('zhenia', commons + 'Uk-');
+const google = 'https://ai.google.dev/gemini-api/docs/speech-generation';
+const leda = by('computer-Leda', google);
+const zephyr = by('computer-Zephyr', google);
 
 // Each key names a file. Recordings already on the alphabet page keep their original URL.
 export const recordings = {
@@ -40,10 +43,20 @@ export const recordings = {
   andrii: zhenia('Андрі́й', 'Andrii', 'Андрій.ogg'),
   mariia: zhenia('Марі́я', 'Mariia', 'Марія.ogg'),
   kyiv: by('tohaomg', commons)('Ки́їв', 'Kyiv', 'LL-Q8798_(ukr)-Tohaomg-Київ.wav'),
+  // The editor (Zephyr) and Mariia (Leda) keep their voices from the first line to the last.
+  'editor-dobryi-den': zephyr('До́брий день!', 'Hello!'),
+  'editor-yak-vas-zvaty': zephyr('Як вас зва́ти?', 'What’s your name?'),
+  'editor-diakuiu': zephyr('Дя́кую!', 'Thank you!'),
+  'editor-welcome': zephyr('Будь ла́ска.', 'You’re welcome.'),
+  'editor-goodbye': zephyr('До поба́чення!', 'Goodbye!'),
+  'mariia-repeat': leda('Повторі́ть, будь ла́ска.', 'Could you say that again, please?'),
+  'mene-zvaty-mariia': leda('Мене́ зва́ти Марі́я.', 'My name is Mariia.'),
+  'mariia-city': leda('Я живу́ в Ки́єві.', 'I live in Kyiv.'),
+  'mariia-thanks': leda('Ду́же дя́кую!', 'Thank you very much!'),
+  'druzi-line': leda('Андрі́й і Марі́я — дру́зі.', 'Andrii and Mariia are friends.'),
 };
 type Key = keyof typeof recordings;
 const printed = {
-  repeat: 'Повторі́ть, будь ла́ска.',
   kyievi: 'Ки́єві',
 };
 type Example = Key | keyof typeof printed;
@@ -73,35 +86,37 @@ const hand = (answer: string, key: Example, alt: string, why: string, ...others:
 const labels = ['yizha', 'shkola', 'zhurnal', 'zhinka'] as const;
 const gallery = labels.map((key, index) => ({ ...pictures[key], caption: 'Picture ' + (index + 1) }));
 const matches: Key[] = ['shkola', 'selo', 'khlib', 'yizha', 'cholovik', 'zhinka'];
-const cues: Key[] = ['mene-zvaty', 'goodbye', 'dobryi-den', 'yak-vas-zvaty'];
+const cues: Key[] = ['mene-zvaty-mariia', 'editor-goodbye', 'editor-dobryi-den', 'editor-yak-vas-zvaty'];
 const handwriting = ['дякую', 'їжа', 'школа'];
 
 type Option = [Example, string];
-function choose(question: string, [answer, reason]: Option, other: Option, last: Option, image?: LessonPicture) {
+/** `line` is the whole line that the learner hears when the answer is only a part of it, or a line of a scene. */
+function choose(question: string, [answer, reason]: Option, other: Option, last: Option, image?: LessonPicture, line?: Key) {
   const options: Option[] = [[answer, reason], other, last];
   return {
-    question, image, sounds: hasAudio(answer) ? [sound(answer)] : undefined,
+    question, image, sounds: line ? [sound(line)] : hasAudio(answer) ? [sound(answer)] : undefined,
     options: options.map(([key]) => ({ text: text(key), correct: key === answer })),
     optionWhy: options.map(([, why]) => why),
   };
 }
-function interpret(key: 'repeat' | 'yak-vas-zvaty' | 'diakuiu', label: string, right: [string, string], ...others: [string, string][]) {
+function interpret(key: 'mariia-repeat' | 'editor-yak-vas-zvaty' | 'editor-diakuiu', label: string, right: [string, string], ...others: [string, string][]) {
   const options = [right, ...others];
+  const read = key === 'mariia-repeat';
   return {
-    question: hasAudio(key) ? label : `${printed[key]} ${label}`,
-    host: hasAudio(key) ? { kind: 'audio', url: url(key), label } : undefined,
-    sounds: hasAudio(key) ? [sound(key)] : undefined,
+    // The learner reads the request, so its sound comes only after the answer.
+    question: read ? `${recordings[key].uk} ${label}` : label,
+    host: read ? undefined : { kind: 'audio' as const, url: url(key), label },
+    sounds: [sound(key)],
     options: options.map(([text], index) => ({ text, correct: index === 0 })),
     optionWhy: options.map(([, why]) => why),
   };
 }
-const request: Option = ['repeat', 'Повторі́ть asks the speaker to say it again. Будь ла́ска adds “please”.'];
+const request: Option = ['mariia-repeat', 'Повторі́ть asks the speaker to say it again. Будь ла́ска adds “please”.'];
 const welcome: Option = ['welcome', 'This is the reply to someone else’s thanks.'];
 
-const gap = (key: 'kyiv' | 'kyievi', label: string, sentence: string) => ({
-  sentence: '___', answer: text(key), mode: 'form-choice' as const,
-  options: [recordings.kyiv.uk, printed.kyievi], optionWhy: [label, sentence],
-  sound: hasAudio(key) ? sound(key) : undefined,
+const gap = (key: 'kyiv' | 'kyievi', sentence: string, line: Key, label: string, answer: string) => ({
+  sentence, answer: text(key), mode: 'form-choice' as const,
+  options: [recordings.kyiv.uk, printed.kyievi], optionWhy: [label, answer], sound: sound(line),
 });
 
 export const lesson: Lesson = {
@@ -119,24 +134,24 @@ export const lesson: Lesson = {
     {
       id: 'table', title: 'At the sign-up table',
       blocks: [
-        { p: 'Mariia catches the greeting, {dobryi-den} The rest gets lost in the noise.' },
+        { p: 'Mariia catches the greeting, {editor-dobryi-den} The rest gets lost in the noise.' },
         { p: 'The editor waits, pencil in hand. How can Mariia ask to hear the question again?' },
         { exercise: { kind: 'quiz', name: 'Three lines at the table', instruction: 'Read Mariia’s request. Choose what each of the three lines means.', questions: [
-          interpret('repeat', 'What does Mariia ask for after the tram goes by?',
+          interpret('mariia-repeat', 'What does Mariia ask for after the tram goes by?',
             ['The question again', '“Повторі́ть, будь ла́ска.” means “Could you say that again, please?”'],
             ['The editor’s name', 'A question about a name would begin with Як.'],
             ['A loaf of bread', 'There’s no хліб in her request.']),
-          interpret('yak-vas-zvaty', 'What does the editor want to know?',
+          interpret('editor-yak-vas-zvaty', 'What does the editor want to know?',
             ['Mariia’s name', 'Як вас зва́ти? asks for a name.'],
             ['Where the school is', 'The editor is asking who to put on the list.'],
             ['Who came in with her', 'The editor is speaking to Mariia about her own name.']),
-          interpret('diakuiu', 'What does the editor say after getting Mariia’s details?',
+          interpret('editor-diakuiu', 'What does the editor say after getting Mariia’s details?',
             ['Thank you!', 'Дя́кую! is the editor’s way of thanking Mariia.'],
             ['Hello!', 'The greeting was До́брий день!'],
             ['Goodbye!', 'До поба́чення! comes when they part.']),
         ] } },
         { heading: 'When you miss a few words' },
-        { table: [['**Повторі́ть, будь ла́ска.**', 'Could you say that again, please?']] },
+        { table: [['{mariia-repeat}', 'Could you say that again, please?']] },
         { list: list('yak-vas-zvaty') },
         { p: 'In Mariia’s reply, **Повторі́ть** means “say that again”. With **будь ла́ска**, “please”, it’s a polite request you can make to a stranger.' },
         { p: 'Once she hears the question, Mariia starts with {mene-zvaty} and gives her name, {mariia}.' },
@@ -146,7 +161,7 @@ export const lesson: Lesson = {
       id: 'letters', title: 'Six letters in the pictures',
       blocks: [
         { p: 'The editor wants to know where each contributor lives. On the wall is a map of {ukraina}, Ukraine. Mariia finds {kyiv}, Kyiv.' },
-        { p: 'She points to the pin by the river. **Я живу́ в Ки́єві.** “I live in Kyiv.” Look at the end of the city name in her answer.' },
+        { p: 'She points to the pin by the river. {mariia-city} “I live in Kyiv.” Look at the end of the city name in her answer.' },
         { letters: ['Ю', 'Є', 'Ї'] },
         { p: 'The editor’s {diakuiu} ends in **ю**. The city in Mariia’s answer has **є**, and the name of the country has **ї**.' },
         { table: [['**ю**', '{diakuiu}', 'Thank you!'], ['**є**', '**Ки́єві**', 'Kyiv, after “in”'], ['**ї**', '{ukraina}', 'Ukraine']] },
@@ -202,16 +217,16 @@ export const lesson: Lesson = {
       blocks: [
         { scene: map },
         { p: 'The editor has a picture of a village, {selo}. Andrii rests his loaf of bread, {khlib}, beside it. There’s a pin on the map for Mariia’s picture. Its label is {kyiv}.' },
-        { p: 'The editor points to the pin. Mariia gives her whole answer again. **Я живу́ в Ки́єві.**' },
+        { p: 'The editor points to the pin. Mariia gives her whole answer again. {mariia-city}' },
         { table: [['1. On the pin', '___'], ['2. Mariia’s answer', '**Я живу́ в** ___.']] },
         { exercise: { kind: 'fill-in', name: 'Two spaces for one city', instruction: 'Choose the missing word for line 1, then for line 2.', items: [
-          gap('kyiv', 'Ки́їв is the name on the map.', 'Ки́єві follows в in Mariia’s sentence. The label has only the name of the city.'),
-          gap('kyievi', 'Ки́їв fits the label. The answer needs the form that follows в here.', 'After в in this answer, Ки́їв becomes Ки́єві.'),
+          gap('kyiv', '___', 'kyiv', 'Ки́їв is the name on the map.', 'Ки́єві follows в in Mariia’s sentence. The label has only the name of the city.'),
+          gap('kyievi', 'Я живу́ в ___.', 'mariia-city', 'Ки́їв fits the label. The answer needs the form that follows в here.', 'After в in this answer, Ки́їв becomes Ки́єві.'),
         ] } },
         { heading: 'Where Mariia lives' },
-        { table: [['{kyiv}', 'Kyiv'], ['**Я живу́ в Ки́єві.**', 'I live in Kyiv.']] },
+        { table: [['{kyiv}', 'Kyiv'], ['{mariia-city}', 'I live in Kyiv.']] },
         { p: 'The label names the city. In the answer, **Я живу́** means “I live” and **в Ки́єві** means “in Kyiv”. **Ки́їв** becomes **Ки́єві**. The first two letters stay the same. **ї** changes to **є**, and **і** comes at the end. The stress stays on **и**.' },
-        { p: 'Another place can have a different ending. For Kyiv, keep the whole answer together. **Я живу́ в Ки́єві.**' },
+        { p: 'Another place can have a different ending. For Kyiv, keep the whole answer together. {mariia-city}' },
         { exercise: { kind: 'match', name: 'Six labels', instruction: 'Tap each word to hear it, then tap its meaning.', pairs: matches.map(key => ({
           left: recordings[key].uk, right: recordings[key].en, why: recordings[key].uk + ' means “' + recordings[key].en + '”.',
         })), sounds: byText(matches) } },
@@ -222,23 +237,23 @@ export const lesson: Lesson = {
       id: 'main-text', title: 'A copy to take home',
       blocks: [
         { p: 'The editor wants a caption for a picture of the two friends. The word **і** joins their names.' },
-        { p: '{andrii} **і** {mariia} — {druzi}. Andrii and Mariia are friends.' },
+        { p: '{druzi-line} Andrii and Mariia are friends.' },
         { p: 'The dash stands where English has “are”. Here’s how the conversation went.' },
         { table: [
-          ['Editor', '{dobryi-den} {yak-vas-zvaty}', 'Hello! What’s your name?'],
-          ['Mariia', '**Повторі́ть, будь ла́ска.**', 'Could you say that again, please?'],
-          ['Editor', '{yak-vas-zvaty}', 'What’s your name?'],
-          ['Mariia', '**Мене́ зва́ти** {mariia}.', 'My name is Mariia.'],
+          ['Editor', '{editor-dobryi-den} {editor-yak-vas-zvaty}', 'Hello! What’s your name?'],
+          ['Mariia', '{mariia-repeat}', 'Could you say that again, please?'],
+          ['Editor', '{editor-yak-vas-zvaty}', 'What’s your name?'],
+          ['Mariia', '{mene-zvaty-mariia}', 'My name is Mariia.'],
         ] },
         { p: 'The editor writes down her name and points to the map.' },
         { table: [
-          ['Mariia', '**Я живу́ в Ки́єві.**', 'I live in Kyiv.'],
-          ['Editor', '{diakuiu}', 'Thank you!'],
+          ['Mariia', '{mariia-city}', 'I live in Kyiv.'],
+          ['Editor', '{editor-diakuiu}', 'Thank you!'],
         ] },
         { p: 'The editor takes a fresh copy of the magazine from the pile and hands it to Mariia.' },
         { table: [
-          ['Mariia', '{thanks}', 'Thank you very much!'],
-          ['Editor', '{welcome} {goodbye}', 'You’re welcome. Goodbye!'],
+          ['Mariia', '{mariia-thanks}', 'Thank you very much!'],
+          ['Editor', '{editor-welcome} {editor-goodbye}', 'You’re welcome. Goodbye!'],
         ] },
         { p: 'The editor thanks Mariia for the details. Mariia adds {duzhe}, “very”, to thank the editor for the gift. **Будь ла́ска** appears twice. In the request it means “please”. After a thank you it means “you’re welcome”.' },
         { exercise: { kind: 'order', name: 'A quieter moment', instruction: 'This time there’s no tram, so the editor asks only once. Tap the lines in order. You’ll hear each line as you tap it.', items: cues.map(key => recordings[key].uk), correct_order: [2, 3, 0, 1],
@@ -247,10 +262,10 @@ export const lesson: Lesson = {
           choose('The tram goes by. How do you ask to hear the question again?', request,
             ['welcome', 'On its own, this doesn’t ask for the question again. Повторі́ть does that.'],
             ['yak-vas-zvaty', 'This is the editor’s question. It asks for your name.'], pictures.tram),
-          choose('The editor asks your name. How does Mariia finish **Мене́ зва́ти …**?', ['mariia', 'Mariia gives her own name.'], ['andrii', 'Andrii is the friend with the loaf.'], ['kyiv', 'Kyiv is the city on the map.'], pictures.zhinka),
-          choose('The editor points to the map. How does Mariia finish **Я живу́ в …**?', ['kyievi', 'After в in this answer, Ки́їв becomes Ки́єві.'], ['kyiv', 'Ки́їв is the label on the map.'], ['ukraina', 'Украї́на is the country’s name on a map. Its ending would also change after в. Here Mariia names the city.'], pictures.pin),
+          choose('The editor asks your name. How does Mariia finish **Мене́ зва́ти …**?', ['mariia', 'Mariia gives her own name.'], ['andrii', 'Andrii is the friend with the loaf.'], ['kyiv', 'Kyiv is the city on the map.'], pictures.zhinka, 'mene-zvaty-mariia'),
+          choose('The editor points to the map. How does Mariia finish **Я живу́ в …**?', ['kyievi', 'After в in this answer, Ки́їв becomes Ки́єві.'], ['kyiv', 'Ки́їв is the label on the map.'], ['ukraina', 'Украї́на is the country’s name on a map. Its ending would also change after в. Here Mariia names the city.'], pictures.pin, 'mariia-city'),
           choose('The magazine is yours to keep. How do you thank the editor warmly?', ['thanks', 'Ду́же adds “very much” to your thanks.'], welcome,
-            ['repeat', 'This asks the speaker to say something again. It doesn’t thank anyone.'], pictures.zhurnal),
+            ['mariia-repeat', 'This asks the speaker to say something again. It doesn’t thank anyone.'], pictures.zhurnal, 'mariia-thanks'),
         ] } },
       ],
     },
@@ -259,7 +274,7 @@ export const lesson: Lesson = {
       blocks: [
         { heading: 'At the table' },
         { list: list('dobryi-den', 'yak-vas-zvaty', 'mene-zvaty') },
-        { table: [['**Повторі́ть, будь ла́ска.**', 'Could you say that again, please?'], ['**Я живу́ в Ки́єві.**', 'I live in Kyiv.']] },
+        { table: [['{mariia-repeat}', 'Could you say that again, please?'], ['{mariia-city}', 'I live in Kyiv.']] },
         { list: list('diakuiu', 'thanks', 'welcome', 'goodbye') },
         { heading: 'In a dictionary' },
         { p: 'Mariia says {zhyvu}, “I live”. In a dictionary you’ll find it under **жи́ти**, “to live”.' },
@@ -287,7 +302,8 @@ export const lesson: Lesson = {
     title: 'Voices and pictures',
     text: [
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the [greetings, the name exchange, “man” and thanks](${anna}ph-essential/), [to repeat](${anna}ph-language/), [school and friends](${anna}ph-education/), [food](${anna}ph-needs/), [bread](${anna}ph-food/), [village](${anna}ph-places/), [“I live”](${anna}episode4/) and [Ukraine](${anna}express-support-to-ukrainians/). The [alphabet videos](${anna}ukrainian-alphabet/) are hers too.`,
-      `For the Shtooka Project, Halia Raptova reads [у](${recordings['vowel-u'].source}), [woman](${recordings.zhinka.source}) and [magazine](${recordings.zhurnal.source}). Zhenia Muzyka reads [Andrii](${recordings.andrii.source}) and [Mariia](${recordings.mariia.source}). Nicolas Vion recorded them. [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/).`,
+      `For the Shtooka Project, Halia Raptova reads [у](${recordings['vowel-u'].source}), [woman](${recordings.zhinka.source}) and [magazine](${recordings.zhurnal.source}). Zhenia Muzyka reads [Mariia](${recordings.mariia.source}). Nicolas Vion recorded them. [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/).`,
+      `Some of the sentences are read by two computer-made voices from [Google Gemini](${google}), called Leda and Zephyr.`,
       `For Lingua Libre, Tohaomg reads [the map label](${recordings.kyiv.source}) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The recording was trimmed and its volume adjusted.`,
       'Learn Ukrainian drew the illustrations and handwriting. The [ram from Pistyn](https://honchar.org.ua/collections/detail/2977) and the [jug from Malyi Rozhyn](https://honchar.org.ua/collections/detail/1128) are in the Ivan Honchar Museum in Kyiv. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],

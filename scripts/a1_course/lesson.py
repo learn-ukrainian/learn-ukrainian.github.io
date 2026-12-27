@@ -19,7 +19,6 @@ TICKET = "#14882"
 KNOWN_GAPS: dict[int, dict[str, int]] = {
     3: {"joined": 5, "voice": 2},
     4: {"joined": 4, "voice": 7},
-    5: {"voice": 2},
     6: {"voice": 3},
 }
 

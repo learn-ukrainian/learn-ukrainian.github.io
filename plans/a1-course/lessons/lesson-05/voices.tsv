@@ -1,7 +1,15 @@
 file	text	speaker	original
-repeat	Повторі́ть	no recording	The request has an unresolved stress warning. The learner reads the request on the page.
-v	в	no recording	The preposition is printed in Mariia’s answer. There is no separate recording of it.
 kyievi	Ки́єві	no recording	The recording does not give a clear ending. The exercise compares the two written forms.
 diakuvaty	дя́кувати	no recording	The infinitive has a stress warning. The learner can hear Дя́кую! in the conversation.
 zhyty	жи́ти	no recording	The speaker’s vowel cannot be confirmed on this page. The two forms are printed together.
 zhyvu	живу́	Anna Ohoiko	https://www.buzzsprout.com/1370836/episodes/5566330 (near 8:20, https://www.ukrainianlessons.com/episode4/)
+editor-dobryi-den	До́брий день!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+editor-yak-vas-zvaty	Як вас зва́ти?	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+editor-diakuiu	Дя́кую!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+editor-welcome	Будь ла́ска.	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+editor-goodbye	До поба́чення!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation
+mariia-repeat	Повторі́ть, будь ла́ска.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+mene-zvaty-mariia	Мене́ зва́ти Марі́я.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+mariia-city	Я живу́ в Ки́єві.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+mariia-thanks	Ду́же дя́кую!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
+druzi-line	Андрі́й і Марі́я — дру́зі.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation
