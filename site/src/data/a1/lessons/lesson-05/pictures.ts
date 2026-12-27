@@ -81,10 +81,10 @@ const pin = `<path fill="#e1dfad" d="M0 0H260V176H0Z"/>
 export const map = drawing(paper + at(20, 43, pin) + at(316, 43, village) + at(355, 251, loaf, 1.46) + at(65, 305, pencil, 1.5),
   'A red pin marks a spot just west of the river on a street map. A village picture and the loaf lie beside it.');
 const magazine = `<path fill="#fff3cd" d="M1 5Q104-9 169 19Q233-9 338 5V217Q263 205 169 232Q78 205 1 217Z"/>
-  <path d="M169 19V231"/>${at(18, 40, friends, .52)}${at(186, 31, food, .7)}
+  <path d="M169 19V231"/>${at(18, 40, tram, .48)}${at(186, 31, food, .7)}
   <path stroke="#b17444" stroke-width="6" d="M19 155H142M19 173H129M19 191H108M195 155H312M195 173H282M195 191H302"/>`;
 export const spread = drawing(paper + at(31, 16, magazine, 1.58),
-  'An open magazine with two portraits on the left and a loaf and an apple on the right.');
+  'An open magazine with a tram on the left and a loaf and an apple on the right.');
 
 // Each crop is a printed illustration on its own paper, so it remains legible in either theme.
 function crop(body: string, alt: string) {

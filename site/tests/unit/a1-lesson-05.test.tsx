@@ -43,7 +43,7 @@ describe('At the magazine table', () => {
     }
   });
 
-  it('lets a reader find every letter in the same word that plays and recognise it in handwriting', () => {
+  it('keeps capitals in the recorded spelling and matches the selected letter to its handwriting', () => {
     const find = exercises[2], pen = exercises[4];
     if (find.kind !== 'find' || pen.kind !== 'picture-to-letter') throw new Error('Missing letter practice');
     for (const letter of 'юєїчшж') {
@@ -51,16 +51,19 @@ describe('At the magazine table', () => {
       expect(row, letter).toBeDefined();
       const letters = row.text.split(' ');
       expect(letters.filter(ch => ch === letter)).toHaveLength(1);
-      expect(letters.join('')).toBe(bare(row.sound!.text).replace('!', ''));
+      expect(letters.join('')).toBe(row.sound!.text.replaceAll('́', '').replace('!', ''));
       const hand = pen.items!.find(item => item.answer === letter)!;
       expect(hand.emoji).toBe(letterImage(letter));
       expect(hand.sound).toEqual(row.sound);
     }
   });
 
-  it('offers exactly the letters needed to rebuild each illustrated label', () => {
+  it('pairs each shuffled label with the correct numbered picture and letters', () => {
     const build = exercises[3];
     if (build.kind !== 'anagram') throw new Error('Missing picture labels');
+    const gallery = lesson.parts.flatMap(part => part.blocks).find(block => 'pictures' in block);
+    if (!gallery || !('pictures' in gallery)) throw new Error('Missing picture labels');
+    expect(build.items!.map(item => item.hint)).toEqual(gallery.pictures.map(picture => picture.caption));
     for (const item of build.items!) {
       expect(item.scrambled.split(' ').sort()).toEqual([...bare(item.answer)].sort());
       expect(item.sound?.text).toBe(item.answer);
