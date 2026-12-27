@@ -3762,7 +3762,7 @@ def test_existing_public_a2_correction_passes_without_workflow_and_persists_afte
 
     # Correct the page and record a valid Gemini Neon teacher reading (removes it from before-check.json).
     _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Виправлений текст вправи.")
-    _, rfaults = tr.record_reading(
+    reading, rfaults = tr.record_reading(
         "a2/aspect-mastery",
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
@@ -3775,6 +3775,8 @@ def test_existing_public_a2_correction_passes_without_workflow_and_persists_afte
     )
     assert rfaults == []
     assert "a2/aspect-mastery" not in json.loads(wpath.read_text(encoding="utf-8"))
+    assert any("writer" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref="main")[0])
+    reading.write_text(json.dumps(json.loads(reading.read_text()) | {"writer": VALID_ROLES["writer"]}))
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
 
     # After landing on main (no longer in before-check.json, now tracked in plans/teacher-reads/a2/
@@ -3796,10 +3798,14 @@ def test_existing_public_a2_correction_passes_without_workflow_and_persists_afte
         dist=dist,
     )
     assert rfaults2 == []
+    assert any("writer" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref="main")[0])
+    without_writer = reading.read_text()
+    reading.write_text(json.dumps(json.loads(without_writer) | {"writer": VALID_ROLES["writer"]}))
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
 
     # Once plans/workflow/a2.json exists, it takes over normally for the page itself.
     _write_workflow(tmp_path, "a2")
+    reading.write_text(without_writer)
     wf_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
     assert any("a2/aspect-mastery:" in f and "missing 'writer'" in f for f in wf_faults), wf_faults
 
@@ -4979,3 +4985,37 @@ def test_n07_unrelated_verdict_thread_cannot_approve_page(tmp_path: Path, monkey
         path.write_text(json.dumps({"verdicts": links}))
         result = tr.main(["check-conditions", "--pr-json", str(pr_file), "--linked-issues"], root=tmp_path)
         assert result == int(thread == "issues/1")
+
+
+def test_entrance_cannot_hide_self_reading_by_omitting_writer_on_new_or_revised_page(tmp_path: Path) -> None:
+    _init_git_repo(tmp_path)
+    _write_workflow(tmp_path)
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "course without an entrance")
+    page = "a1/index"
+    dist = tmp_path / "site/dist"
+    entrance = _write_a1_index(tmp_path, dist)
+    path, _ = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE,
+        could_count=0, must=[], response=_answer(tmp_path, page), root=tmp_path,
+    )
+
+    def faults() -> list[str]:
+        return tr.check_all(root=tmp_path, dist=dist, base_ref="main")[0]
+
+    assert any("writer" in fault for fault in faults())
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "legacy receipt without writer")
+    assert faults() == []
+    entrance.write_text(entrance.read_text().replace("How are you?", "How are things?"))
+    assert any("learner text changed" in fault for fault in faults())
+    tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE,
+        could_count=0, must=[], response=_answer(tmp_path, page), root=tmp_path,
+    )
+    assert any("writer" in fault for fault in faults())
+    data = json.loads(path.read_text())
+    path.write_text(json.dumps(data | {"writer": VALID_MODEL}))
+    assert any("writer" in fault for fault in faults())
+    path.write_text(json.dumps(data | {"writer": VALID_ROLES["writer"]}))
+    assert faults() == []
