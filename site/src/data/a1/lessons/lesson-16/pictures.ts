@@ -46,11 +46,25 @@ const lines = (x: number, y: number, n: number, width: number) => Array.from({ l
   (_, i) => `<path d="M${x} ${y + 13 * i}h${width}"/>`).join('');
 const label = (x: number, y: number, value: string) =>
   `<text fill="${ink}" stroke="none" x="${x}" y="${y}" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="32">${value}</text>`;
-function picture(body: string, alt: string, caption?: string): LessonPicture {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 320 192">
-    <rect width="320" height="192" rx="18" fill="${paper}"/>
-    <g fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
+function print(body: string) {
+  return `<rect width="320" height="192" rx="18" fill="${paper}"/>
+    <g fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${body}</g>`;
+}
+function picture(body: string, alt: string, caption: string): LessonPicture {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 320 192">${print(body)}</svg>`;
   return { src: 'data:image/svg+xml,' + encodeURIComponent(svg), alt, caption };
+}
+
+// One print keeps pairs side by side and the numbered cues in reading order on narrow screens.
+function sheet(cells: { body: string; caption: string }[], labelled = true): DrawnScene {
+  const height = labelled ? 244 : 208;
+  return {
+    width: 656, height: Math.ceil(cells.length / 2) * height - 12,
+    alt: cells.map(cell => cell.caption).join('. '),
+    svg: cells.map(({body, caption}, index) =>
+      `<g transform="translate(${(index % 2) * 336} ${Math.floor(index / 2) * height})">${print(body)}
+      ${labelled ? label(160, 226, caption) : ''}</g>`).join(''),
+  };
 }
 
 const pencil = `<g transform="translate(48 109) rotate(-23)">
@@ -62,30 +76,48 @@ const pen = `<g transform="translate(44 96) rotate(-17)">
 const book = (colour: string, title: string) => `<rect x="94" y="12" width="130" height="133" rx="7" fill="${colour}"/>
   <path d="M107 12v123m-10 4h124v9H97q-9-5 0-9Z" fill="#fff"/>${title}`;
 const exercise = `<rect x="120" y="34" width="90" height="78" fill="${paper}"/>${label(145, 70, '1.')}<path d="M166 61h30m-60 23h21m18 0h21"/> `;
-const deskItem = (letter: string, body: string, alt: string) => picture(body + label(160, 183, letter), `${letter}. ${alt}`);
-export const desk = {
-  olivets: deskItem('A', pencil, 'A pencil with a sharp point and an eraser'),
-  slovnyk: deskItem('B', book(green, `<path fill="#efab32" d="M224 24h18v27h-18m0 9h18v27h-18m0 9h18v27h-18"/>
+const deskItem = (letter: string, body: string, alt: string) => ({ body: body + label(160, 183, letter), caption: `${letter}. ${alt}` });
+export const desk = sheet([
+  deskItem('A', pencil, 'A pencil with a sharp point and an eraser'),
+  deskItem('B', book(green, `<path fill="#efab32" d="M224 24h18v27h-18m0 9h18v27h-18m0 9h18v27h-18"/>
     <rect x="120" y="45" width="90" height="50" fill="${paper}"/>${label(165, 80, 'А–Я')}`), 'A dictionary with alphabet tabs'),
-  ruchka: deskItem('C', pen, 'A blue ballpoint pen with a clip'),
-  zoshyt: deskItem('D', `<rect x="98" y="12" width="124" height="134" fill="white"/><path stroke="${red}" d="M137 14v130"/>
+  deskItem('C', pen, 'A blue ballpoint pen with a clip'),
+  deskItem('D', `<rect x="98" y="12" width="124" height="134" fill="white"/><path stroke="${red}" d="M137 14v130"/>
     <g stroke="${blue}" stroke-width="2">${lines(116, 35, 8, 92)}</g>${Array.from({ length: 6 }, (_, i) => `<path d="M88 ${27 + i * 20}h20"/>`).join('')}`, 'A spiral notebook with ruled pages'),
-  pidruchnyk: deskItem('E', book(blue, exercise), 'A textbook with a numbered exercise'),
-  knyzhka: deskItem('F', book(red, `<circle cx="165" cy="70" r="38" fill="#efab32"/><path d="M140 69l17 4 8-24 8 24 17-4-25 24Z" fill="${paper}"/>`), 'A book of stories with a star on the cover'),
-};
+  deskItem('E', book(blue, exercise), 'A textbook with a numbered exercise'),
+  deskItem('F', book(red, `<circle cx="165" cy="70" r="38" fill="#efab32"/><path d="M140 69l17 4 8-24 8 24 17-4-25 24Z" fill="${paper}"/>`), 'A book of stories with a star on the cover'),
+], false);
 
 const finger = `<path fill="#edac71" d="M117 191l-20-41q0-12 11-7l13 11-1-57q5-13 14 0l3 32q26-9 46 12l-4 50"/>`;
 const line = (slow: boolean) => `<rect x="26" y="23" width="268" height="132" rx="6" fill="#fff"/>
-  ${label(97, 82, 'Це')}${label(211, 82, 'ручка.')}
+  ${slow ? label(97, 82, 'Це') + label(211, 82, 'ручка.') : label(160, 82, 'Це ручка.')}
   ${slow ? `<path d="M132 53v29m12-29v29" stroke="${red}" stroke-width="6"/>` : ''}
   ${lines(55, 118, 2, 200)}${finger}`;
 export const follow = picture(line(false), 'A finger follows the first line.', 'Reading a line aloud');
-export const pause = picture(line(true), 'Two red bars mark a pause between the same two words.', 'Reading slowly, with a pause');
-export const ear = picture(`<path fill="#edac71" d="M114 87c-31-94 133-99 94 2-7 19-30 20-31 50-2 49-64 35-54-7Z"/>
+const earArt = `<path fill="#edac71" d="M114 87c-31-94 133-99 94 2-7 19-30 20-31 50-2 49-64 35-54-7Z"/>
   <path d="M135 82c-17-48 59-58 55-13-2 22-28 15-27 45m-26-26q28 10 5 35"/>
-  <path stroke="${green}" stroke-width="8" d="M53 62l28 12m-39 19h34m-25 34 32-14"/>`, 'Sound reaching an ear.', 'Listening');
-export const page = picture(`<path fill="#fff" d="M39 10h242v172H39Z"/>${label(148, 57, 'Вправа')}${label(239, 57, '1')}
-  <circle cx="239" cy="46" r="23" stroke="${red}"/>${lines(69, 92, 5, 176)}`, 'The number 1 circled beside the heading Вправа.', 'Exercise 1 in Mariia’s textbook');
-export const hidden = picture(`${pen}<path fill="${green}" d="M26 18h268v148H26Z"/><path stroke="#efab32" d="M40 31h240v122H40Z"/>
-  <text x="160" y="123" font-size="86" text-anchor="middle" stroke="none" fill="${paper}">?</text>`, 'An object hidden under a green card.', 'Under the card');
+  <path stroke="${green}" stroke-width="8" d="M53 62l28 12m-39 19h34m-25 34 32-14"/>`;
+export const ear = picture(earArt, 'Sound reaching an ear.', 'Listening');
+const pageArt = `<path fill="#fff" d="M39 10h242v172H39Z"/>${label(148, 57, 'Вправа')}${label(239, 57, '1')}
+  <circle cx="239" cy="46" r="23" stroke="${red}"/>${lines(69, 92, 5, 176)}`;
+export const page = picture(pageArt, 'The number 1 circled beside the heading Вправа.', 'Exercise 1 in Mariia’s textbook');
+const hiddenArt = `${pen}<path fill="${green}" d="M26 18h268v148H26Z"/><path stroke="#efab32" d="M40 31h240v122H40Z"/>
+  <text x="160" y="123" font-size="86" text-anchor="middle" stroke="none" fill="${paper}">?</text>`;
+export const hidden = picture(hiddenArt, 'An object hidden under a green card.', 'Under the card');
 export const reveal = picture(pen, 'A blue ballpoint pen with a clip.', 'With the card lifted');
+
+export const pencilCue = picture(pencil, 'A sharp pencil with an eraser.', 'The pencil on the table');
+export const readingSpeeds = sheet([
+  { body: line(false), caption: 'Reading aloud' },
+  { body: line(true), caption: 'With a pause' },
+]);
+export const prompts = sheet([
+  { body: pageArt, caption: '1. The exercise' },
+  { body: line(true), caption: '2. A pause' },
+  { body: hiddenArt, caption: '3. Under the card' },
+  { body: pencil, caption: '4. The pencil' },
+]);
+export const roles = sheet([
+  { body: line(false), caption: 'Reading aloud' },
+  { body: earArt, caption: 'Listening' },
+]);

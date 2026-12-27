@@ -68,3 +68,20 @@ test('matching tiles never play another label or offer a missing recording for t
     }
   }
 });
+
+test('the pencil used to ask for a word cannot carry a matching letter into the final quiz', () => {
+  const cue = exercises.filter(exercise => exercise.kind === 'quiz')[1].questions![1].image!;
+  const images = lesson.parts.find(part => part.id === 'under-card')!.blocks
+    .flatMap(block => 'pictures' in block ? block.pictures : []);
+  expect(images.some(image => image.src === cue.src && image.caption)).toBe(true);
+  expect(decodeURIComponent(cue.src)).not.toMatch(/>[A-F]<\/text>/);
+});
+
+test('a report of reading cannot be presented as the reply to a request to read', () => {
+  const tables = lesson.parts.flatMap(part => part.blocks.flatMap(block => 'table' in block ? [block.table] : []));
+  const requests = tables.filter(table => table.some(row => row.includes('{readNow}')));
+  expect(requests.length).toBeGreaterThan(0);
+  for (const table of requests) {
+    expect(table.some(row => row.includes('{reading}'))).toBe(false);
+  }
+});

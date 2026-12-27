@@ -21,3 +21,17 @@ The other full lines use the donated Common Voice preset female-mezzo-senior-war
 ## Language
 
 VESUM returned the forms in the conversation and practice. ULIF supplies the stress, including дя́кую for giving thanks. The short senses for the pen and the exercise distinguish them from other readings. For gaps in ULIF the writer consulted the СУМ-20 mirror, then ВТС for the remaining gaps, including the notebook, asking and knowing. PULS lists ви́бачити and пові́льно at A2. The approved word list introduces the first through the short interruption and the second for recognition in a classroom request. PULS gave no level for проба́чити. Its apology stays together.
+
+## The first readings and the repairs
+
+Gemini 4 Neon read the page in three parts. The separate Ukrainian check approved the original language, including the 53 forms, the 42 marked stresses and all eight exercises. It confirmed the PULS limits above. Claude Opus 5.6 read the English in the source and could not open the phone pictures. The teacher saw the pictures. The following changes take the ten English suggestions and the six required teacher repairs together.
+
+1. The pencil now has an eraser in the text as well as a sharp point in the drawing. The six desk objects share a single print in alphabetical order. Mariia holds up the notebook as a quick quiz. Nina answers with a nod.
+2. The teacher wondered how Nina finds the right number when nobody says it. The scene now goes back to the start of the reading. Nina looks across at Mariia’s page. This resolves the question about the plan without changing the conversation.
+3. The pen leads to an apology. The request to repeat now explains which word to leave out and which to change. The short label “You” gives the second speaker a part the learner can play and leaves the button clear on a phone. The third quiz makes the permission and second hearing explicit.
+4. Nina starts to read when asked. A classmate then asks what she is doing. That gives the report of reading a separate occasion. The matching exercise and the closing activity ask learners to act on a request. Nina asks the faster reader to slow down. The two pictures of the line now have the same size.
+5. The card comes right off. The picture of the pencil outside the matching activity has a caption in place of its letter. The numbered pictures sit in two rows of two, so the order no longer depends on the screen width. The three phrases have separate uses, and the dictionary form for pencil stands in the narration. The writing tip asks learners to notice the italic letters as well as the join.
+6. Both apologies now lead back to the dictionary. A question replaces the heading about requests and statements. Learners listen for the endings. I kept all four polite requests in the sort. It is useful to spot the familiar words for “please” and “I” here. Exercise 4 already checks who is to act, and each tile in the sort has a full recording.
+7. The final pencil has no letter. The feedback uses “invite” instead of an idiom about the floor. The two action pictures have equal space, and the reports follow a new question.
+
+No spoken words, answer keys or recordings changed in this pass.
