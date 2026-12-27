@@ -11,6 +11,7 @@ from types import SimpleNamespace
 
 import numpy
 import pytest
+from lu_machinery.ops import page_state
 
 from scripts.a1_course import check, sound
 from scripts.a1_course.page import Fault, read_page
@@ -101,6 +102,18 @@ def test_a_padded_cut_needs_a_listener_but_natural_and_long_fades_pass(
     assert measured["fall_ms"] == milliseconds
     assert ("a person must listen" in faults(tmp_path, monkeypatch)) is doubt
     assert faults(tmp_path, monkeypatch, listened=True, listener="listener-A") == ""
+
+
+@pytest.mark.parametrize("kind", ["a1_receipt", "a1_sound"])
+def test_workflow_accepts_the_measured_fade_in_a_sound_receipt(folder: Path, kind: str) -> None:
+    """The workflow used to reject the sound check's own fall_ms measurement."""
+    clip = sound.measure(folder / "kava.mp3")
+    receipt = {"sound": {"kava.mp3": clip}}
+    digest = check.sound_section_sha256(receipt["sound"])
+    page_state.record(kind, receipt, "a1/lesson-01", {})
+    assert clip["fall_ms"] > 0
+    clip.pop("fall_ms")
+    assert check.sound_section_sha256(receipt["sound"]) != digest
 
 
 def test_a_short_fall_only_matters_for_voiced_endings() -> None:
