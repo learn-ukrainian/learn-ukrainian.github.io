@@ -1,13 +1,12 @@
 {
  "ukrainian": {
-  "sha256": "af9c4992542cf1a743f689b6395f8d93605041b3d8b4f2bcdee8cba6229ab250",
+  "sha256": "c7f773710f8d550b41e24453ed721924ac778af969dadc4786bc4bba338af59c",
   "words": {
    "вода": { "lemmas": [ "вода" ], "stress": [ "вода́" ] },
    "вона": { "lemmas": [ "Вон", "вона" ], "stress": [ "вона́" ], "name": "perhaps" },
    "він": { "lemmas": [ "він" ], "stress": [] },
    "віра": { "lemmas": [ "Віра", "віра" ], "stress": [ "ві́ра" ], "name": "always" },
    "два": { "lemmas": [ "два" ], "stress": [] },
-   "дві": { "lemmas": [ "два" ], "stress": [] },
    "де": { "lemmas": [ "де" ], "stress": [] },
    "дмитро": { "lemmas": [ "Дмитро" ], "stress": [ "дмитро́" ], "name": "always" },
    "звати": { "lemmas": [ "звати" ], "stress": [ "зва́ти" ] },
@@ -22,8 +21,6 @@
    "ні": { "lemmas": [ "ні" ], "stress": [] },
    "ніна": { "lemmas": [ "Ніна" ], "stress": [ "ні́на" ], "name": "always" },
    "один": { "lemmas": [ "один" ], "stress": [ "оди́н" ] },
-   "одна": { "lemmas": [ "один" ], "stress": [ "одна́" ] },
-   "одне": { "lemmas": [ "один" ], "stress": [ "одне́" ] },
    "оксана": { "lemmas": [ "Оксана" ], "stress": [ "окса́на" ], "name": "always" },
    "олена": { "lemmas": [ "Олена" ], "stress": [ "оле́на" ], "name": "always" },
    "павло": { "lemmas": [ "Павла", "Павло" ], "stress": [ "па́вло", "павло́" ], "name": "always" },
@@ -72,15 +69,12 @@
   "/audio/a1/lesson-01/voda.mp3": { "text": "вода́", "sha256": "7660ac910f60131b77324217c400b0e128e61da2a40d35d7ef771765f05b5bc6", "seconds": 0.75, "wait": 0.06, "loudness": -17.8, "edge": -73.0, "word": "вода́", "said": "вода", "instead": "вота", "by": -10.0, "away": 0.0, "vowels": [], "stress": [ [ 3, 1, -26.3 ] ] },
   "/audio/a1/lesson-01/vona.mp3": { "text": "вона́", "sha256": "af7b03980a5ea54eba1ce5a2b76ba327922efb3ae2d557c5e25cc4a1cd940b80", "seconds": 0.7, "wait": 0.06, "loudness": -17.6, "edge": -69.1, "word": "вона́", "said": "вона", "instead": "вон", "by": -8.1, "away": 0.0, "vowels": [], "stress": [ [ 3, 1, -33.4 ] ] },
   "/audio/a1/lesson-03/dmytro.mp3": { "text": "Дмитро́", "sha256": "37cea73689d034b92895c1331c9483229ea88c552218ee88508402bc61ab8ae5", "seconds": 0.82, "wait": 0.05, "loudness": -18.7, "edge": -52.7, "word": "Дмитро́", "said": "д митро", "instead": "митро", "by": -5.6, "away": 0.09, "vowels": [ [ 2, 2.72, 11.53 ] ], "stress": [ [ 5, 2, -13.6 ] ] },
-  "/audio/a1/lesson-03/dva.mp3": { "text": "Два", "sha256": "220024068f92996a882f62f6ae0aeb11900c6162cecc74cec817f48d313be9a7", "seconds": 0.6, "wait": 0.09, "loudness": -18.6, "edge": -56.7, "word": "Два", "said": "два", "instead": "дв", "by": -5.9, "away": 0.0, "vowels": [], "stress": [] },
-  "/audio/a1/lesson-03/dvi.mp3": { "text": "дві", "sha256": "4de494f2b41f100d9939bb64a31dbb4b2c40d7b66aabc484e88a1a6c8b898731", "seconds": 0.69, "wait": 0.08, "loudness": -18.6, "edge": -167.6, "word": "дві", "said": "дві", "instead": "дви", "by": -8.3, "away": 0.0, "vowels": [ [ 2, 3.54, 14.69 ] ], "stress": [] },
+  "/audio/a1/lesson-03/dva.mp3": { "text": "два", "sha256": "220024068f92996a882f62f6ae0aeb11900c6162cecc74cec817f48d313be9a7", "seconds": 0.6, "wait": 0.09, "loudness": -18.6, "edge": -56.7, "fall_ms": 80, "word": "два", "said": "два", "instead": "дв", "by": -5.9, "away": 0.0, "vowels": [], "stress": [] },
   "/audio/a1/lesson-03/kateryna.mp3": { "text": "Катери́на", "sha256": "6e6b665bc4d7d4a41a0f504fe1eb94f9280bf41f13d76c9de9e4d30394e2a62e", "seconds": 0.95, "wait": 0.03, "loudness": -18.7, "edge": -51.5, "word": "Катери́на", "said": "катерина", "instead": "котерина", "by": -1.8, "away": 0.0, "vowels": [ [ 5, 2.75, 12.15 ] ], "stress": [ [ 5, 1, -5.1 ] ] },
   "/audio/a1/lesson-03/khto-tse.mp3": { "text": "Хто це?", "sha256": "fa7d945be9a1a1184a57a6bc67e9122225525ac622b06f3693118ce8efad87d9", "seconds": 1.04, "wait": 0.05, "loudness": -18.8, "edge": -166.9, "word": "Хто це?", "said": "хто це", "instead": "хта це", "by": -8.0, "away": 0.0, "vowels": [], "stress": [] },
   "/audio/a1/lesson-03/ne.mp3": { "text": "не", "sha256": "7b3a6aa1a3db45b83ce6abc708ba6674fc7a486153e643c30775b2258e63f30d", "seconds": 0.38, "wait": 0.05, "loudness": -18.6, "edge": -164.8, "word": "не", "said": "не", "instead": "ни", "by": -8.6, "away": 0.0, "vowels": [], "stress": [] },
   "/audio/a1/lesson-03/ni-tse-ne-vin.mp3": { "text": "src", "sha256": "5263113da969ee06914f2b93f0c16c40b822aafc86183b1f984f9eb19485b7b2", "seconds": 2.08, "wait": 0.05, "loudness": -18.9, "edge": -165.4, "word": "Ні, це не він.", "said": "ні це не він", "instead": "ні це не вин", "by": -8.6, "away": 0.0, "vowels": [ [ 1, 3.39, 15.52 ], [ 10, 3.27, 14.46 ] ], "stress": [] },
   "/audio/a1/lesson-03/nina.mp3": { "text": "Ні́на", "sha256": "aa17663ffe1f5db3bffd279b528889a102c2f77c31fd1635e5c3d91b9a7b3a53", "seconds": 0.81, "wait": 0.04, "loudness": -18.6, "edge": -53.2, "word": "Ні́на", "said": "ніна", "instead": "ніно", "by": -6.7, "away": 0.0, "vowels": [ [ 1, 2.74, 14.15 ] ], "stress": [ [ 1, 3, -32.8 ] ] },
-  "/audio/a1/lesson-03/odna.mp3": { "text": "одна́", "sha256": "10f819ffadafe45268a3e09a55fd9dab4ffc4b2daa3ad682f98bca928c736062", "seconds": 0.72, "wait": 0.07, "loudness": -18.7, "edge": -166.4, "word": "одна́", "said": "одна", "instead": "адна", "by": -7.8, "away": 0.0, "vowels": [], "stress": [ [ 3, 0, -31.6 ] ] },
-  "/audio/a1/lesson-03/odne.mp3": { "text": "одне́", "sha256": "53761b746513c697fdb73a8daf400c83541f8f0faf080578110ef6ad618cf5fa", "seconds": 0.74, "wait": 0.05, "loudness": -18.6, "edge": -166.5, "word": "одне́", "said": "одне", "instead": "адне", "by": -7.9, "away": 0.0, "vowels": [], "stress": [ [ 3, 0, -22.5 ] ] },
   "/audio/a1/lesson-03/odyn.mp3": { "text": "Оди́н", "sha256": "ba76d345b22415af965edb52b252beb54bdc2b2ffc421cc818e592b29feb6a6e", "seconds": 0.62, "wait": 0.07, "loudness": -18.8, "edge": -58.8, "word": "Оди́н", "said": "один", "instead": "одін", "by": -8.0, "away": 0.0, "vowels": [ [ 2, 3.86, 13.05 ] ], "stress": [ [ 2, 0, -33.2 ] ] },
   "/audio/a1/lesson-03/pavlo.mp3": { "text": "Павло́", "sha256": "2d0d26964194fd8823897bbd37022132e35fc30e36dcc132a5c8e42994323fdf", "seconds": 0.84, "wait": 0.03, "loudness": -18.6, "edge": -51.4, "word": "Павло́", "said": "павло", "instead": "повло", "by": -4.7, "away": 0.0, "vowels": [], "stress": [ [ 4, 1, -28.8 ] ] },
   "/audio/a1/lesson-03/slovo.mp3": { "text": "сло́во", "sha256": "91d8440d463d6065ca89346bee8baacc82e86da16969a91588a057e843f648ac", "seconds": 0.97, "wait": 0.04, "loudness": -18.7, "edge": -60.0, "word": "сло́во", "said": "слово", "instead": "лово", "by": -5.7, "away": 0.0, "vowels": [], "stress": [ [ 2, 4, -33.2 ] ] },
@@ -132,6 +126,6 @@
   "https://www.youtube.com/watch?v=g4Bh-lqzd48": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Д in Ukrainian" },
   "https://www.youtube.com/watch?v=vpr58zJSJKc": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Х in Ukrainian" }
  },
- "sound_recorded_at": "2026-12-27T00:29:16+00:00",
- "sound_check_run": { "run_id": "cto-sound-l3-r1", "runner": "cto-seat", "host": "main-server", "recorded_at": "2026-12-27T00:29:16+00:00", "sound_sha256": "sha256-b64:v8gmq-mjBWq7IijWj475K_wCmAG1YD_r0reeXfghh0g", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
+ "sound_recorded_at": "2026-12-27T00:58:58+00:00",
+ "sound_check_run": { "run_id": "50f174edc898468a8e0785748f88e70e", "runner": "cto-a1l3sound2", "host": "main-server", "recorded_at": "2026-12-27T00:58:58+00:00", "sound_sha256": "sha256-b64:DN-AF4oCdvuDubAwVlDWAs84HuBq8HDJdEi8n2-vMlI", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
