@@ -99,25 +99,68 @@ test('the restored conversation is the one the learner read, and another order i
   expect(again.container.textContent).toContain('✓');
 });
 
-test('no computer voice says a single word or a line with a stressed и', () => {
-  const made = Object.values(recordings).filter(({ source }) => source.startsWith('https://huggingface.co/'));
+test('a computer voice reads only whole sentences, never a loose word', () => {
+  const made = Object.values(recordings).filter(({ voice }) => voice.startsWith('computer-'));
   expect(made.length).toBeGreaterThan(0);
-  for (const { uk } of made) {
-    expect(uk).toMatch(/\p{L}.* .*\p{L}/u);
-    expect(uk).not.toContain('и́');
-  }
+  for (const { uk } of made) expect(uk).toMatch(/^\p{Lu}.*[.?!]$/u);
 });
 
-test('Andrii’s lines stay in print: no woman’s voice speaks for him', () => {
-  const his = ['Я украї́нець.', 'Моя́ рі́дна мо́ва — украї́нська.'];
+test('no woman’s voice speaks for Andrii', () => {
   const rows = lesson.parts.find(({ id }) => id === 'caption')!.blocks.flatMap((block) => ('table' in block ? block.table : []));
-  for (const text of his) expect(rows.map((row) => row[1])).toContain(`**${text}**`);
+  const his = rows.filter(([speaker]) => speaker === 'Andrii').map(([, key]) => recordings[key.slice(1, -1) as keyof typeof recordings]);
+  expect(his.map(({ uk }) => uk)).toEqual(['Я украї́нець.', 'Моя́ рі́дна мо́ва — украї́нська.']);
+  for (const { voice } of his) expect(voice).toBe('computer-Puck');
 });
 
-test('the credits name what the page plays: no unused recording and no joined line under a single source', () => {
+test('the credits name what the page plays, and no recording is unused', () => {
   const page = JSON.stringify([lesson.cover, lesson.parts]);
   const played = Object.entries(lesson.sounds).filter(([key, { url }]) => page.includes(`{${key}}`) || page.includes(url)).map(([, { url }]) => url);
   expect(Object.keys(recordings).filter((key) => !played.includes(lesson.sounds[key]!.url))).toEqual([]);
-  for (const key of ['olena-reply', 'nina-caption'] as const)
-    expect(lesson.credits.text.join(' ')).not.toContain(recordings[key].uk.replace(/\.$/, ''));
+});
+
+test('a right answer that is or completes a Ukrainian sentence plays that whole sentence', () => {
+  const plain = (text: string) => text.replaceAll('\u0301', '').replace(/[.]$/, '');
+  let checked = 0;
+  for (const block of lesson.parts.flatMap((part) => part.blocks)) {
+    if (!('exercise' in block) || block.exercise.kind !== 'quiz') continue;
+    for (const { question, options, sounds } of block.exercise.questions!) {
+      const right = options.find((option) => option.correct)!.text;
+      const [gap] = /(?:[\p{Script=Cyrillic}\u0301,]+ )*___(?: [\p{Script=Cyrillic}\u0301]+)*[?]?/u.exec(question) ?? [];
+      const whole = gap ? gap.replace('___', right) : right;
+      if (!/^\p{Script=Cyrillic}.* /u.test(whole)) continue;
+      expect(plain(sounds![0].text)).toBe(plain(whole));
+      checked += 1;
+    }
+  }
+  expect(checked).toBeGreaterThan(0);
+});
+
+test('in a conversation nobody changes the voice and two people never share one', () => {
+  let conversations = 0;
+  for (const block of lesson.parts.flatMap((part) => part.blocks)) {
+    if (!('table' in block)) continue;
+    const voices = new Map<string, Set<string>>();
+    let speaker = '';
+    for (const [name, line] of block.table) {
+      speaker = name || speaker;
+      if (!/^(Nina|Olena|Andrii|Mariia|Woman|Friend|Visitor)$/.test(speaker)) continue;
+      for (const [, key] of line.matchAll(/\{([\w-]+)\}/g)) {
+        voices.set(speaker, (voices.get(speaker) ?? new Set()).add(recordings[key as keyof typeof recordings].voice));
+      }
+    }
+    if (voices.size > 1) conversations += 1;
+    const all = [...voices.values()].flatMap((set) => [...set]);
+    expect(all).toHaveLength(voices.size);
+    expect(new Set(all).size).toBe(voices.size);
+    for (const name of ['Andrii', 'Friend']) if (voices.has(name)) expect([...voices.get(name)!]).toEqual(['computer-Puck']);
+  }
+  expect(conversations).toBeGreaterThan(0);
+});
+
+test('a right pair of country and answer plays the whole line of that answer', () => {
+  const task = tasks.find((one) => one.kind === 'match' && 'whole' in one) as Extract<LessonExercise, { kind: 'match' }>;
+  for (const { right } of task.pairs) {
+    const played = Object.values(lesson.sounds).find(({ url }) => url === task.whole![right]);
+    expect(played?.text).toBe(`Я ${right}.`);
+  }
 });

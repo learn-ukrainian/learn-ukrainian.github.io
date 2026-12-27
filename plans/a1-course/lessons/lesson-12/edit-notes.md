@@ -3,10 +3,9 @@
 ## Where the page departs from the plan
 
 - Exercise 5 comes before the page shows Nina’s caption in full. The plan prints **Моя рідна мова — англійська** earlier, which would give away the first answer.
-- Andrii’s two lines stay in print. The only recording of **Моя рідна мова — українська** is by a woman, and Olena uses it.
-- The question **Ти українка?** and its answer stay in print too. No person has recorded them as whole lines, and the course uses no computer voice for a line with a stressed и.
-- After exercise 3 the replay is the single word with the capital or small letter in question. The two versions sound the same, so a replay of the caption could not help.
-- Exercise 4 plays Anna Ohoiko’s row of four forms after the first question. No separate recording of **яка** is needed.
+- Andrii has his own voice for his two lines. The recording of **Моя рідна мова — українська** by a woman belongs to Olena.
+- After exercise 3 the learner hears the whole caption. The two versions sound the same, so the sound cannot decide between them and comes after the answer.
+- Exercise 4 plays Olena’s whole question after the first answer. Anna Ohoiko’s row of four forms stands above it.
 - Exercise 1 has **Україна** instead of **Німеччина**. The only free recording of **Німеччина** does not say the long ч clearly: one recogniser writes “німенчина”, another “немайчина”. Every country card now has a clean recording, and Olena is one of the six people.
 
 ## Language
@@ -19,10 +18,9 @@
 ## Sound
 
 - Anna Ohoiko says **Я з Канади**, **Я з України** and **Я з Англії** in episode 4 of her podcast. These replaced the computer voice.
-- Nina’s caption joins **Я з Канади**, **Моя рідна мова** from episode 21 and **англійська** from her phrasebook.
-- Olena’s reply joins two lines that Anna Ohoiko says in episodes 21 and 4 of her podcast. **українська** and **українка** are cut from the same lines.
-- Whole lines that no person has recorded use the computer voice female-mezzo-senior-warm at 0.82. Five of them were made again with a short lead-in word, because the first take swallowed the first vowel. The lead-in is cut off.
-- **Яка це мова?** No person’s recording of this line was found on Anna Ohoiko’s pages, in the texts of her videos or on Commons. The stress model hears “я́ка” in it. It hears the same in Anna Ohoiko’s **Яка ваша адреса?** and in the single word **яка** on Commons (`Uk-яка.ogg`), in seven computer voices and in five other wordings. Only in her **Яка сьогодні температура?** are the two readings nearly equal. ULIF explains why: я́ка is the genitive of **як**, the animal. In our recording the second vowel is louder (−13 against −15 dB) and higher (291 against 216 Hz), so the stress is on it.
+- **українська** and **українка** are cut from lines that she says in episodes 21 and 4.
+- Whole lines that no person has recorded are read by three voices of Google Gemini. Leda is Olena, Mariia and the storyteller, Zephyr is Nina and a second woman, and Puck is Andrii and the other men. No recording is joined from two.
+- **Яка це мова?** The stress model often hears “я́ка” where a person says **яка́**, for example in Anna Ohoiko’s **Яка ваша адреса?** and in the single word on Commons (`Uk-яка.ogg`). ULIF explains why: я́ка is the genitive of **як**, the animal. A report of a wrong stress in this line needs a check by ear.
 - **Який? Яка? Яке? Які?** is one natural row by Anna Ohoiko. The model mishears **яка** there too. The и of **який** stands beside й and comes near і. In six other clips with **який** by the same speaker the measure is close as well in five.
 - **Америка** by Tohaomg: the check had no і of this speaker. In four of his words with a stressed і it lies near 2.8 and 13.5 Bark. The и of **Америка** lies at 5.4 and 11.6 Bark, far away from it.
 

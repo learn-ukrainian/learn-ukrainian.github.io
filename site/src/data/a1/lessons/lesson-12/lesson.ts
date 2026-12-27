@@ -7,14 +7,14 @@ import { andriiByHand, andriiPhoto, cards as people, cover, kyivPhoto, ninaByHan
 
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
-const holos = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
+const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 const bare = (uk: string) => uk.replaceAll('́', '');
 const ohoiko = (uk: string, en: string, page: string) => ({ uk, en, voice: 'anna', source: anna + page });
 const shtooka = (voice: string) => (uk: string, en: string) => ({ uk, en, voice, source: `${commons}Uk-${bare(uk)}.ogg` });
 const halia = shtooka('halia');
 const zhenia = shtooka('zhenia');
 const tohaomg = (uk: string, en: string) => ({ uk, en, voice: 'tohaomg', source: `${commons}LL-Q8798_(ukr)-Tohaomg-${bare(uk)}.wav` });
-const line = (uk: string, en: string) => ({ uk, en, voice: 'female-mezzo-senior-warm', source: holos });
+const line = (name: string, uk: string, en: string) => ({ uk, en, voice: `computer-${name}`, source: gemini });
 
 /** The key is the file name in site/public/audio/a1/lesson-12. */
 const own = {
@@ -23,8 +23,7 @@ const own = {
   'native-language': ohoiko('рі́дна мо́ва', 'native language', 'episode21/'),
   'native-ukrainian': ohoiko('Моя́ рі́дна мо́ва — украї́нська.', 'My native language is Ukrainian.', 'episode21/'),
   'i-am-ukrainian': ohoiko('Я украї́нка.', 'I’m Ukrainian.', 'episode4/'),
-  // Two lines of the same speaker, one after the other.
-  'olena-reply': ohoiko('Моя́ рі́дна мо́ва — украї́нська. Я украї́нка.', 'My native language is Ukrainian. I’m Ukrainian.', 'episode21/'),
+  'olena-reply': line('Leda', 'Моя́ рі́дна мо́ва — украї́нська. Я украї́нка.', 'My native language is Ukrainian. I’m Ukrainian.'),
   ukrainska: ohoiko('украї́нська', 'Ukrainian (the language)', 'episode21/'),
   ukrainka: ohoiko('украї́нка', 'Ukrainian (a woman)', 'episode4/'),
   ukrainets: tohaomg('украї́нець', 'Ukrainian (a man)'),
@@ -58,26 +57,36 @@ const own = {
   ameryka: tohaomg('Аме́рика', 'America'),
   anhliia: tohaomg('А́нглія', 'England'),
   frantsiia: tohaomg('Фра́нція', 'France'),
-  'yaka-mova': line('Яка́ це мо́ва?', 'What language is this?'),
-  'nina-reply': line('Англі́йська. Це моя́ рі́дна мо́ва. А це?', 'English. It’s my native language. And this?'),
-  'very-good': line('Ду́же до́бре!', 'Very good!'),
+  'yaka-mova': line('Leda', 'Яка́ це мо́ва?', 'What language is this?'),
+  'nina-reply': line('Zephyr', 'Англі́йська. Це моя́ рі́дна мо́ва. А це?', 'English. It’s my native language. And this?'),
+  'very-good': line('Leda', 'Ду́же до́бре!', 'Very good!'),
   'from-canada': ohoiko('Я з Кана́ди.', 'I’m from Canada.', 'episode4/'),
-  'from-poland': line('Я з По́льщі.', 'I’m from Poland.'),
-  'from-america': line('Я з Аме́рики.', 'I’m from America.'),
+  'from-poland': line('Leda', 'Я з По́льщі.', 'I’m from Poland.'),
+  'from-america': line('Leda', 'Я з Аме́рики.', 'I’m from America.'),
   'from-england': ohoiko('Я з А́нглії.', 'I’m from England.', 'episode4/'),
-  'from-france': line('Я з Фра́нції.', 'I’m from France.'),
+  'from-france': line('Leda', 'Я з Фра́нції.', 'I’m from France.'),
   'from-ukraine': ohoiko('Я з Украї́ни.', 'I’m from Ukraine.', 'episode4/'),
-  'she-poland': line('Вона́ з По́льщі.', 'She’s from Poland.'),
-  'city-name': line('Як назива́ється мі́сто?', 'What’s the city called?'),
-  'which-city': line('Яке́ це мі́сто?', 'What city is this?'),
-  // Three takes of one speaker, one after the other.
-  'nina-caption': ohoiko('Я з Кана́ди. Моя́ рі́дна мо́ва — англі́йська.', 'I’m from Canada. My native language is English.', 'episode21/'),
-  'and-ukrainian': line('А украї́нська?', 'And Ukrainian?'),
-  'two-labels': line('Украї́нська і англі́йська.', 'Ukrainian and English.'),
-  'not-english': line('Ні, не англі́йська.', 'No, not English.'),
+  'she-poland': line('Leda', 'Вона́ з По́льщі.', 'She’s from Poland.'),
+  'city-name': line('Leda', 'Як назива́ється мі́сто?', 'What’s the city called?'),
+  'which-city': line('Puck', 'Яке́ це мі́сто?', 'What city is this?'),
+  'nina-caption': line('Zephyr', 'Я з Кана́ди. Моя́ рі́дна мо́ва — англі́йська.', 'I’m from Canada. My native language is English.'),
+  'and-ukrainian': line('Puck', 'А украї́нська?', 'And Ukrainian?'),
+  'two-labels': line('Leda', 'Украї́нська і англі́йська.', 'Ukrainian and English.'),
+  'not-english': line('Leda', 'Ні, не англі́йська.', 'No, not English.'),
+  'label-language': line('Leda', 'Це украї́нська мо́ва.', 'This is the Ukrainian language.'),
+  'friend-ukrainian': line('Leda', 'Мій друг — украї́нець.', 'My friend is Ukrainian.'),
+  'she-ukrainian': line('Leda', 'Вона́ украї́нка.', 'She’s Ukrainian.'),
+  'andrii-ukrainian': line('Puck', 'Я украї́нець.', 'I’m Ukrainian.'),
+  'andrii-native': line('Puck', 'Моя́ рі́дна мо́ва — украї́нська.', 'My native language is Ukrainian.'),
+  'are-you-ukrainian': line('Zephyr', 'Ти украї́нка?', 'Are you Ukrainian?'),
+  'yes-ukrainian': line('Leda', 'Так, я украї́нка.', 'Yes, I’m Ukrainian.'),
+  'kyiv-zephyr': line('Zephyr', 'Ки́їв.', 'Kyiv.'),
+  'vyvchaiu-zephyr': line('Zephyr', 'Я вивча́ю украї́нську мо́ву.', 'I’m learning Ukrainian.'),
+  'trokhy-zephyr': line('Zephyr', 'Тро́хи.', 'A little.'),
+  'ukrainska-zephyr': line('Zephyr', 'Украї́нська!', 'Ukrainian!'),
 };
 const again = {
-  olena: first.olena, andrii: first.andrii, ukraina: first.ukraina, kyiv: first.kyiv, shkola: first.shkola,
+  olena: first.olena, andrii: first.andrii, ukraina: first.ukraina, shkola: first.shkola,
   tak: first.tak, vona: first.vona,
 };
 export const recordings = { ...again, ...own };
@@ -87,10 +96,8 @@ const sound = (key: Key): ItemSound => ({ text: recordings[key].uk, url: url(key
 const cards = (...keys: Key[]) => keys.map((key) => ({ ...sound(key), en: recordings[key].en }));
 const sounds = {
   ...Object.fromEntries((Object.keys(recordings) as Key[]).map((key) => [key, sound(key)])),
-  // The same words as answers of one word, with a capital and a full stop.
-  'answer-kyiv': { ...sound('kyiv'), text: 'Ки́їв.' },
-  'answer-trokhy': { ...sound('trokhy'), text: 'Тро́хи.' },
-  'answer-ukrainska': { ...sound('ukrainska'), text: 'Украї́нська!' },
+  // The line inside an English sentence, without its full stop.
+  'native-inside': { ...sound('native-ukrainian'), text: 'Моя́ рі́дна мо́ва — украї́нська' },
 };
 const byText = (...keys: Key[]) => Object.fromEntries(keys.map((key) => [recordings[key].uk, url(key)]));
 
@@ -112,6 +119,8 @@ const countries: [Key, string, string][] = [
   ['anhliia', 'з А́нглії', 'The я at the end of **А́нглія** (England) turns into ї.'],
   ['frantsiia', 'з Фра́нції', 'Like **А́нглія**, **Фра́нція** (France) ends in ї after **з**.'],
 ];
+// After a right pair the whole line plays: “з Кана́ди” is heard as “Я з Кана́ди.”
+const whole = Object.fromEntries((['from-canada', 'from-poland', 'from-ukraine', 'from-america', 'from-england', 'from-france'] as Key[]).map((key) => [recordings[key].uk.slice(2, -1), url(key)]));
 const answers = countries.map(([key, right, why]) => ({ left: recordings[key].uk, right, why }));
 
 const groups = {
@@ -130,22 +139,22 @@ const groups = {
 };
 
 const capitals = [
-  ask('The label on a Ukrainian book', 'ukrainska',
+  ask('The label on a Ukrainian book', 'label-language',
     ['Це украї́нська мо́ва.', 'A language has a small letter in the middle of a sentence.'],
     ['Це Украї́нська мо́ва.', 'In the middle of a sentence the word for the language needs a small **у**.']),
-  ask('Under a photo of a friend', 'ukrainets',
+  ask('Under a photo of a friend', 'friend-ukrainian',
     ['Мій друг — украї́нець.', 'The word tells us who he is. It isn’t his name, so it has a small letter.'],
     ['Мій друг — Украї́нець.', 'This word says that he’s Ukrainian. In Ukrainian it has a small **у** here.']),
-  ask('Under a photo of a woman', 'ukrainka',
+  ask('Under a photo of a woman', 'she-ukrainian',
     ['Вона́ украї́нка.', 'The word for a Ukrainian woman has a small letter inside a sentence.'],
     ['Вона́ Украї́нка.', '**Украї́нка** isn’t her name. It says that she’s Ukrainian, so it needs a small **у** here.']),
-  ask('On the back of a postcard', 'ukraina',
+  ask('On the back of a postcard', 'from-ukraine',
     ['Я з Украї́ни.', 'The name of a country has a capital wherever it stands.'],
     ['Я з украї́ни.', 'This is the country itself, so **У** has to be a capital.']),
 ];
 
 const question = [
-  ask('Olena points to Nina’s note. Which word begins her question? ___ це мо́ва?', 'which',
+  ask('Olena points to Nina’s note. Which word begins her question? ___ це мо́ва?', 'yaka-mova',
     ['Яка́', '**Яка́** goes with **мо́ва**, just as **моя́** does.'],
     ['Яки́й', '**Яки́й** goes with words like **друг**.'],
     ['Яке́', '**Яке́** goes with **мі́сто**.'],
@@ -193,13 +202,12 @@ const labels = [
   { left: recordings.inozemka.uk, right: 'a woman from another country', why: 'It ends like **украї́нка**, so it’s a woman.' },
 ];
 
-const talk = (['olena-reply', 'yaka-mova', 'vyvchaiu', 'nina-reply'] as const).map((key) => recordings[key].uk);
+const talk = (['olena-reply', 'yaka-mova', 'vyvchaiu-zephyr', 'nina-reply'] as const).map((key) => recordings[key].uk);
 
 export const exercises = { answers, groups, capitals, question, captions, letters, labels, talk };
 
 const listed = new Intl.ListFormat('en-GB');
-// Two lines are joined from recordings that stand in the list by themselves.
-const all = Object.values(recordings).filter((r) => r !== recordings['olena-reply'] && r !== recordings['nina-caption']);
+const all = Object.values(recordings);
 const reads = (voice: string) => listed.format(all.filter((r) => r.voice === voice).map((r) => `[${r.uk}](${encodeURI(r.source)})`));
 const pages = [
   ['ph-essential/', 'essential words'], ['ph-places/', 'places'], ['ph-education/', 'education'], ['ph-language/', 'language'],
@@ -227,14 +235,14 @@ export const lesson: Lesson = {
       id: 'pins', title: 'Six pins',
       blocks: [
         { p: 'You already know the question {where-from} (“Where are you from?”). Six people have answered it, but their cards have fallen off the wall. Each answer has to go back to its country.' },
-        { exercise: { kind: 'match', name: 'Back on the map', instruction: 'Tap a country to hear it, then tap the answer that goes with it. Say the whole answer aloud, starting with Я.', pairs: answers, sounds: byText(...countries.map(([key]) => key)) } },
+        { exercise: { kind: 'match', name: 'Back on the map', instruction: 'Tap a country to hear it, then tap the answer that goes with it. Say the whole answer aloud, starting with Я.', pairs: answers, whole, sounds: byText(...countries.map(([key]) => key)) } },
         { p: 'Here are the six answers in full. The short word **з** means “from”.' },
         { list: cards('from-canada', 'from-poland', 'from-ukraine', 'from-america', 'from-england', 'from-france') },
         { p: 'The third answer is Olena’s own.' },
         { p: 'She pins up the photo of a woman from Warsaw. {she-poland} “She’s from Poland.”' },
         { p: 'Nina’s second photo shows golden domes above a river. The label gives the {kraina} (“country”), but the city is missing.' },
         { pictures: [{ ...kyivPhoto, caption: '**Украї́на** — Ukraine' }] },
-        { table: [['Olena', '{city-name}', 'What’s the city called?'], ['Nina', '{answer-kyiv}', 'Kyiv.']] },
+        { table: [['Olena', '{city-name}', 'What’s the city called?'], ['Nina', '{kyiv-zephyr}', 'Kyiv.']] },
       ],
     },
     {
@@ -246,7 +254,7 @@ export const lesson: Lesson = {
           ['Olena', '{yaka-mova}', 'What language is this?'],
           ['Nina', '{nina-reply}', 'English. It’s my native language. And this?'],
           ['Olena', '{olena-reply}', 'My native language is Ukrainian. I’m Ukrainian.'],
-          ['Nina', '{vyvchaiu}', 'I’m learning Ukrainian.'],
+          ['Nina', '{vyvchaiu-zephyr}', 'I’m learning Ukrainian.'],
           ['Olena', '{very-good}', 'Very good!'],
         ] },
         { p: 'The word {mova} means “language”, and {native-language} is “native language”, the one you grew up with. Some people have more than one.' },
@@ -263,7 +271,7 @@ export const lesson: Lesson = {
           ['{ukrainska}', 'Ukrainian, the language'],
         ] },
         { p: 'Olena says {i-am-ukrainian} about herself. Ukrainian doesn’t need a word for *am* or *a* here.' },
-        { p: 'In **Моя́ рі́дна мо́ва — украї́нська** there’s a dash where English has “is”. After **я**, **вона́** and **це** there’s usually none.' },
+        { p: 'In {native-inside} there’s a dash where English has “is”. After **я**, **вона́** and **це** there’s usually none.' },
         { p: 'The full name of the language is **украї́нська мо́ва**. When it’s clear that you’re talking about languages, **украї́нська** is enough. The same goes for {anhliiska}, “English”.' },
         { exercise: { kind: 'sort', name: 'Where does it go?', instruction: 'Tap a word to hear it, then tap the group it belongs to.', groups, sounds: byText('ukraina', 'kanada', 'ukrainets', 'ukrainka', 'ukrainska', 'anhliiska') } },
         { heading: 'Capital or small letter?' },
@@ -294,20 +302,20 @@ export const lesson: Lesson = {
         { p: '{andrii} is teaching today, but he has left his photo and the words to go with it.' },
         { pictures: [andriiPhoto] },
         { table: [
-          ['Andrii', '**Я украї́нець.**', 'I’m Ukrainian.'],
-          ['Andrii', '**Моя́ рі́дна мо́ва — украї́нська.**', 'My native language is Ukrainian.'],
+          ['Andrii', '{andrii-ukrainian}', 'I’m Ukrainian.'],
+          ['Andrii', '{andrii-native}', 'My native language is Ukrainian.'],
         ] },
         { p: 'Before Nina writes the strip for Olena’s photo, she checks one thing.' },
         { table: [
-          ['Nina', '**Ти украї́нка?**', 'Are you Ukrainian?'],
-          ['Olena', '**Так, я украї́нка.**', 'Yes, I’m Ukrainian.'],
+          ['Nina', '{are-you-ukrainian}', 'Are you Ukrainian?'],
+          ['Olena', '{yes-ukrainian}', 'Yes, I’m Ukrainian.'],
         ] },
         { p: 'Two people from the same country can have different native languages. So nobody fills in that line for anyone else.' },
         { heading: 'Learning Ukrainian' },
         { p: 'Nina wants one more line in her caption. The word {vyvchaty} means “to learn, to study”, and {vyvchaiu} is “I’m learning Ukrainian.”' },
         { p: 'Both **украї́нську** and **мо́ву** end in **у** in this sentence. For now it’s easiest to know it as one whole line.' },
         { p: 'A visitor has heard Nina speaking English and is curious.' },
-        { table: [['Visitor', '{and-ukrainian}', 'And Ukrainian?'], ['Nina', '{answer-trokhy}', 'A little.']] },
+        { table: [['Visitor', '{and-ukrainian}', 'And Ukrainian?'], ['Nina', '{trokhy-zephyr}', 'A little.']] },
         { heading: 'Two lines by hand' },
         { p: 'The map hangs in a school, {shkola}, and all the captions on it are handwritten. The word {pysaty} means “to write”. Here’s Andrii’s caption in his own writing.' },
         { scene: andriiByHand },
@@ -338,10 +346,10 @@ export const lesson: Lesson = {
         { p: 'Two strips are left on the table. Olena reads them out: {two-labels} The word **і** means “and”.' },
         { p: 'Nina holds the English one under Olena’s photo, just to see whether she’s paying attention.' },
         { table: [['Olena', '{not-english}', 'No, not English.']] },
-        { exercise: { kind: 'order', name: 'From start to finish', instruction: 'Tap the four lines in the order of the conversation. Then read both people’s lines aloud.', items: talk, correct_order: [1, 3, 0, 2], explanation: 'Olena asks about Nina’s note first. Nina answers and asks about the other note. Olena answers, and then Nina says what she’s learning.', sounds: byText('olena-reply', 'yaka-mova', 'vyvchaiu', 'nina-reply') } },
+        { exercise: { kind: 'order', name: 'From start to finish', instruction: 'Tap the four lines in the order of the conversation. Then read both people’s lines aloud.', items: talk, correct_order: [1, 3, 0, 2], explanation: 'Olena asks about Nina’s note first. Nina answers and asks about the other note. Olena answers, and then Nina says what she’s learning.', sounds: byText('olena-reply', 'yaka-mova', 'vyvchaiu-zephyr', 'nina-reply') } },
         { p: 'One strip of paper is still blank. Nina takes the pen and adds what she’s learning.' },
         { scene: ninaByHand },
-        { p: 'She pins it under her photo. Olena points at it and asks {yaka-mova} again. This time Nina has a new answer: {answer-ukrainska}' },
+        { p: 'She pins it under her photo. Olena points at it and asks {yaka-mova} again. This time Nina has a new answer: {ukrainska-zephyr}' },
         { p: 'Nina would love a photo of the finished map. Olena can send her one, but she needs a phone number first.' },
       ],
     },
@@ -349,10 +357,10 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and lines from ${fromAnna}. Olena’s longer reply and Nina’s caption are joined from several of these recordings.`,
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and lines from ${fromAnna}.`,
       `Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Nicolas Vion recorded both speakers for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
       `Tohaomg reads ${reads('tohaomg')} for Lingua Libre ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). All the recordings were trimmed and adjusted for volume.`,
-      `A computer-made voice reads the other whole lines. We used HolosTTS (MIT) with a voice from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `Some of the sentences are read by three computer-made voices from [Google Gemini](${gemini}), called Leda, Zephyr and Puck.`,
       'Learn Ukrainian drew the illustrations and the handwriting. The reader’s shirt is based on [an embroidered shirt](https://honchar.org.ua/collections/detail/3275) from Berezna in the Ivan Honchar Museum in Kyiv. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],
   },
