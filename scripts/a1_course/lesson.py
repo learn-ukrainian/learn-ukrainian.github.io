@@ -95,9 +95,8 @@ class _Sounds:
         self.heard = {_same(part) for text in texts for part in (text, *sentences(text))}
 
     def says(self, address: str, label: str) -> list[str]:
-        """The text of the recording behind the address, then the label. Both must be right."""
-        own = self.about.get(Path(address).stem, {}).get("uk", "")
-        return [own, label] if own else [label]
+        """The text of the recording behind the address, then the label. Each that is there must be right."""
+        return [text for text in (self.about.get(Path(address).stem, {}).get("uk", ""), label) if text]
 
 
 def _filled(text: str, answer: str) -> str:
@@ -124,6 +123,9 @@ def _answers(part: Component) -> Iterator[tuple[str, str, dict[str, str]]]:
         yield f"“{props['statement']}”", props["statement"], _first(props)
     elif part.name == "UnjumbleQuestion":
         yield f"“{props['answer']}”", props["answer"], _first(props)
+    elif part.name == "MatchUpAloud":  # the right side is a part of the whole answer, which has no label
+        for right, address in (props.get("whole") or {}).items():
+            yield f"“{right}”", right, {"url": address, "text": ""}
     elif part.name == "DialogueBox":
         for line in props["exchanges"]:
             yield f"“{line['text']}”", line["text"], {"url": line.get("audioUrl") or "", "text": line["text"]}

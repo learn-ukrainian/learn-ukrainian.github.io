@@ -84,6 +84,15 @@ def test_an_answer_that_completes_a_sentence_is_heard_as_the_sentence(question: 
     assert gaps(tmp_path, island("Quiz", props)) == []
 
 
+@pytest.mark.parametrize(("says", "fits"), [("Я з Кана́ди.", True), ("Я з По́льщі.", False), ("Кана́ди", False)])
+def test_the_whole_answer_of_a_pair_has_its_right_side(says: str, fits: bool, tmp_path: Path) -> None:
+    """Defect class: a right pair plays the whole answer of another pair, and nothing on the page shows it."""
+    pairs = [{"left": "Marko", "right": "з Кана́ди"}, {"left": "кіт", "right": "the cat"}]
+    whole = {"з Кана́ди": play("a", "")["url"], "the cat": play("b", "")["url"]}
+    found = gaps(tmp_path, island("MatchUpAloud", {"pairs": pairs, "whole": whole}), a={"uk": says}, b={"uk": "Це кіт."})
+    assert (found == []) == fits, found
+
+
 @pytest.mark.parametrize(
     ("body", "silent"),
     [

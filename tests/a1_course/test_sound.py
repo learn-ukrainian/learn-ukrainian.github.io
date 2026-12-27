@@ -14,7 +14,7 @@ import pytest
 from lu_machinery.ops import page_state
 
 from scripts.a1_course import check, sound
-from scripts.a1_course.page import Fault, read_page
+from scripts.a1_course.page import Fault, Page, read_page
 
 SITE = Path(__file__).resolve().parents[2] / "site"
 ANNA = "https://www.ukrainianlessons.com/ph-places/"
@@ -34,6 +34,11 @@ OTHER_WORD = '<button data-say="/audio/a1/lesson-01/voda.mp3">ка́ва</button
 OTHER_FILE = (
     """<astro-island opts='{"name":"Quiz"}' props='{"sound":[0,{"url":[0,"/audio/chai.ogg"]}]}'></astro-island>"""
 )
+
+
+def read(tmp_path: Path, body: str) -> Page:
+    (tmp_path / "index.html").write_text(f"<main><h1>Hello!</h1>{body}</main>", encoding="utf-8")
+    return read_page(tmp_path / "index.html", 1)
 
 
 def says(text: str, **change: object) -> dict[str, object]:
@@ -280,6 +285,21 @@ def test_a_computer_reads_only_whole_lines_and_is_named(
     monkeypatch.setitem(globals(), "PAGE", PAGE.replace(">ка́ва<", f">{text}<"))
     found = faults(tmp_path, monkeypatch, more, sound.COMPUTER)
     assert reason in found if reason else found == ""
+
+
+@pytest.mark.parametrize(("says", "alone"), [("Я з Кана́ди.", False), ("Так!", False), ("Кана́да", True), ("", True)])
+def test_the_whole_answer_of_a_pair_is_known_from_the_data(says: str, alone: bool, tmp_path: Path) -> None:
+    """Defect class: the right side of a pair is taken for the text of its whole answer, so that a good recording says
+    two different things; or a computer voice reads a single word there."""
+    address = "/audio/a1/lesson-01/ya.mp3"
+    match = f"""<astro-island opts='{{"name":"MatchUpAloud"}}' props='{{"whole":[0,{{"з Кана́ди":[0,"{address}"]}}]}}'></astro-island>"""
+    page = read(tmp_path, match)
+    assert sound.recordings(page) == {address: ""}
+    about = {"ya": {"source": sound.COMPUTER, "voice": "computer-nina", "uk": says}}
+    found = "\n".join(map(str, sound.sound_faults(page, tmp_path, {}, about, [])))
+    assert ("is a single word in a computer-made voice" in found) == alone
+    shown = read(tmp_path, f'{match}<button data-say="{address}">Я з Кана́ди.</button>')
+    assert sound.recordings(shown) == {address: "Я з Кана́ди."}
 
 
 KAVA = '<button data-say="/audio/a1/lesson-01/kava.mp3">{}</button>'
