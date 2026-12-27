@@ -131,16 +131,6 @@ const tile = (body: string, n = 0) => `<svg width="140" height="140" viewBox="-7
   + `<rect x="1.5" y="1.5" width="137" height="137" fill="none" stroke="${ink}" stroke-width="3"/>`
   + (n ? dot(20, 20, 15, ink) + `<text x="20" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fff">${n}</text>` : '');
 export const close = (feature: Parameters<typeof detail>[1]) => image(tile(detail('Ostap', feature)), 140, 140);
-// ---------- The older print ----------
-
-/** Ostap with a black beard and Andrii as a little boy. */
-export const older: DrawnScene = {
-  width: 600, height: 376,
-  alt: 'An older photo. A man with a long black beard stands beside a little boy in green who reaches to his waist.',
-  svg: card(4, 4, 592, 368, paper) + card(17, 17, 566, 342, '#e3cf9f') + path('M18 262Q180 226 330 258Q460 236 582 262V358H18Z', '#a9a46a', 0)
-    + at(250, 350, standing(draw('Ostap', blue, black, 'beard'), blue, 316, .84)) + at(392, 350, standing(portrait('Andrii'), pine, 150, .56)),
-};
-
 // ---------- New in this lesson ----------
 
 type Mood = 'solemn' | 'sad' | 'glad';
@@ -183,6 +173,17 @@ export const cover: DrawnScene = {
   svg: card(6, 6, 588, 388, '#bcd3d8') + `<svg x="9" y="9" width="582" height="382" viewBox="9 9 582 382">` + path('M6 170Q150 100 310 160Q460 90 594 150V394H6Z', '#7fa07a', 0)
     + bricks(4, 250, 592, 150) + at(300, 296, face('Mariia', 'solemn'), 1.5) + at(438, 396, umbrella(1.62, -14)) + rain(600, 400) + '</svg>',
   alt: 'A woman with red-brown curls, glasses and a wine-red coat stands under a green umbrella in the rain. She isn’t smiling.',
+};
+
+/** Ostap more than fifty years ago. The face, the hair cut and the beard are those of today, in black. */
+const bicycle = [365, 505].map(x => `<circle cx="${x}" cy="296" r="50" fill="none" stroke="${ink}" stroke-width="6"/>` + path(`M${x - 48} 296H${x + 48}M${x} 248V344M${x - 34} 262L${x + 34} 330M${x - 34} 330L${x + 34} 262`, 'none', 1) + dot(x, 296, 5, ink)).join('')
+  + `<path d="M365 296L384 206M380 224H456L430 296L380 224M430 296H505L456 224L450 206" fill="none" stroke="${red}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`
+  + path('M384 206L388 192H352', 'none', 6) + card(430, 198, 42, 10, ink) + dot(430, 296, 9, ink);
+export const young: DrawnScene = {
+  width: 600, height: 376,
+  svg: card(4, 4, 592, 368, paper) + card(17, 17, 566, 342, '#e3cf9f') + path('M18 262Q180 226 330 258Q460 236 582 262V358H18Z', '#a9a46a', 0)
+    + at(232, 350, standing(draw('Ostap', '#7d6a45', black, 'beard'), '#7d6a45', 306, .82)) + bicycle + arm('M272 146L292 206L348 197', '#7d6a45', 352, 194),
+  alt: 'A very old photo. Ostap has black hair and a long black beard. He holds the handlebars of a red bicycle.',
 };
 
 /** Marko twice. The kite is stuck in a tree, then it flies. */
