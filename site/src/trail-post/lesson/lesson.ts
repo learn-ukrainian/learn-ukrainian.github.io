@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react';
 import type Anagram from '../../components/Anagram';
 import type CountSyllables from '../../components/CountSyllables';
 import type DialogueBox from '../../components/DialogueBox';
+import type DivideWords from '../../components/DivideWords';
 import type FillIn from '../../components/FillIn';
 import type GroupSort from '../../components/GroupSort';
 import type Handwriting from '../../components/Handwriting';
@@ -54,6 +55,7 @@ export type LessonExercise =
   | Task<'watch', ComponentProps<typeof WatchAndRepeat>>
   | Task<'fill-in', ComponentProps<typeof FillIn>>
   | Task<'syllables', ComponentProps<typeof CountSyllables>>
+  | Task<'divide', ComponentProps<typeof DivideWords>>
   | Task<'stress', ComponentProps<typeof StressWords>>
   | Task<'anagram', ComponentProps<typeof Anagram>>
   | Task<'type', ComponentProps<typeof TypeWords>>

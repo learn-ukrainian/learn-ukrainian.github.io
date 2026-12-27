@@ -42,6 +42,8 @@ PARTS: dict[str, dict] = {
     "ImageToLetter": {"isUkrainian": False, "items": [
         {"answer": "т", "distractors": ["м"], "optionWhy": ["Two arches.", "Two peaks."], "sound": said("та́то")}]},
     "CountSyllables": {"isUkrainian": False, "items": [{"word": "ка́ва", "correct": 2, "sound": said("ка́ва")}]},
+    "DivideWords": {"isUkrainian": False, "items": [
+        {"word": "ка́ва", "answer": "ка́·ва", "explanation": "Both end in а.", "sound": said("ка́ва")}]},
     "StressWords": {"sounds": [said("вода́")]},
     "Anagram": {"isUkrainian": False, "items": [{"scrambled": "т і к", "answer": "кіт", "sound": said("кіт")}]},
     "Order": {"isUkrainian": False, "items": ["Мене́ зва́ти …", "До́брий день!"], "correct_order": [1, 0],
@@ -155,6 +157,23 @@ def run(
     return code, capsys.readouterr().out
 
 
+def test_neighbour_labels_cannot_change_lesson_receipts_or_hide_broken_links(tmp_path: Path) -> None:
+    path = tmp_path / "index.html"
+    content = "<p>Lesson 1</p><nav>Parts</nav><h3>Exercise 1. Read</h3><p>урок</p>"
+    path.write_text(f"<main>{content}</main>", encoding="utf-8")
+    original = read_page(path, 1)
+    top = '<nav class="lesson-next-prev" aria-label="урок">Lesson 2</nav>'
+    end = '<nav class="lesson-next-prev"><a href="/missing/"><span>Далі</span></a></nav>'
+    path.write_text(f"<main>{top}{content}{end}</main>", encoding="utf-8")
+    page = read_page(path, 1)
+
+    assert page.lines == original.lines
+    assert ukrainian.digest(page) == ukrainian.digest(original)
+    assert page.exercises[0].text == ["урок"]
+    assert any(line.text == "Parts" for line in page.lines)
+    assert any("/missing/" in fault.reason for fault in check.link_faults(page, tmp_path, {}))
+
+
 def test_a_good_lesson_passes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Defect class: a check that fails on good text, or an exercise type with a rule that no test covers."""
     assert PARTS.keys() == RULES.keys()
@@ -187,10 +206,10 @@ PAGE_FAULTS = [
     ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [{**CARD, "sound": ""}]})}, "letter card К: has no sound"),
     ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [CARD, CARD]})}, "has the video of another letter"),
     ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [{**CARD, "lower": "л"}]})}, "are not one letter"),
-    ({"after": "<h3>Exercise 17. Empty</h3><p>Choose.</p>"}, "Exercise 17. Empty: a heading without an exercise"),
-    ({"after": f"<h3>Exercise 25. Late</h3>{island('StressWords', PARTS['StressWords'])}"}, "must be numbered 1 to 17"),
-    ({"after": f"<h3>Exercise 17. Mute</h3>{island('StressWords', PARTS['StressWords'])}"}, "is not told what to do"),
-    ({"after": f"<h3>Exercise 17. New</h3>{island('Crossword', {})}"}, "the exercise type Crossword has no rule yet"),
+    ({"after": "<h3>Exercise 18. Empty</h3><p>Choose.</p>"}, "Exercise 18. Empty: a heading without an exercise"),
+    ({"after": f"<h3>Exercise 26. Late</h3>{island('StressWords', PARTS['StressWords'])}"}, "must be numbered 1 to 18"),
+    ({"after": f"<h3>Exercise 18. Mute</h3>{island('StressWords', PARTS['StressWords'])}"}, "is not told what to do"),
+    ({"after": f"<h3>Exercise 18. New</h3>{island('Crossword', {})}"}, "the exercise type Crossword has no rule yet"),
     ({"after": f"<h2>More</h2>{island('Quiz', PARTS['Quiz'])}"}, "stands outside an exercise"),
     ({"text": "<p>That greeting has two beats.</p>"}, "calls a syllable a beat, “two beats”"),
     ({"text": "<p>Each beat in a word has a vowel.</p>"}, "calls a syllable a beat"),
@@ -237,6 +256,12 @@ KEY_FAULTS = [
     ("CountSyllables", "items.0.correct", 3, "2 syllables, but the key says 3"),
     ("CountSyllables", "items.0.sound", said("вода́"), "the recording says “вода”"),
     ("CountSyllables", "maxCount", 1, "there is no button 2"),
+    ("DivideWords", "items.0.answer", "ка́·в", "the parts ка́ в do not make the word"),
+    ("DivideWords", "items.0.answer", "к·а́ва", "“к” is not a syllable"),
+    ("DivideWords", "items.0.answer", "ка́ва", "“ка́ва” is not a syllable"),
+    ("DivideWords", "items.0.explanation", "", "no feedback"),
+    ("DivideWords", "items.0.sound", said("вода́"), "the recording says “вода”"),
+    ("DivideWords", "isUkrainian", None, "can turn Ukrainian"),
     ("StressWords", "sounds.0.text", "вода", "exactly one stress"),
     ("StressWords", "sounds.0.text", "вод\u0301а", "on a vowel"),
     ("StressWords", "sounds.0.text", "\u0301вода\u0301", "exactly one stress"),
@@ -275,7 +300,7 @@ KEY_FAULTS = [
     ("UnjumbleQuestion", "sound", said("кіт"), "the recording says “кіт”"),
     ("UnjumbleQuestion", "isUkrainian", None, "can turn Ukrainian"),
     *((name, place, "", "no recording") for name, place in [
-        ("FillIn", "items.0.sound.url"), ("CountSyllables", "items.0.sound.url"), ("StressWords", "sounds.0.url"),
+        ("FillIn", "items.0.sound.url"), ("CountSyllables", "items.0.sound.url"), ("DivideWords", "items.0.sound.url"), ("StressWords", "sounds.0.url"),
         ("Anagram", "items.0.sound.url"), ("TypeWords", "items.0.sound.url"),
         ("TrueFalseQuestion", "sound.url"), ("UnjumbleQuestion", "sound.url")]),
 ]  # fmt: skip
@@ -437,6 +462,7 @@ SILENT = [  # an item of each type, with a line that has a word without a record
     ("ImageToLetter", {"items": [{"answer": "к", "distractors": ["м"], "optionWhy": ["Two arms.", "Two peaks."], "sound": None}]},
      "items.0.alt", "The letter you hear"),
     ("CountSyllables", {"items": [{"word": "ви́хід", "correct": 2}]}, "", ""),
+    ("DivideWords", {"items": [{"word": "ви́хід", "answer": "ви́·хід", "explanation": "Both have и or і."}]}, "", ""),
     ("Anagram", {"items": [{"scrambled": "д и х і в", "answer": "ви́хід", "sound": None}]}, "", ""),
     ("Order", {"items": ["Це ви́хід.", "До́брий день!"], "sounds": {"До́брий день!": SOUND}}, "", ""),
     ("MatchUpAloud", {"pairs": [{"left": "ви́хід", "right": "exit", "why": "The way out."}], "sounds": {}}, "", ""),
@@ -722,6 +748,8 @@ OTHER_STRESS = [{**row, "stressed": row["stressed"].replace("ка́ва", "ка�
         ("<p>мол[blank]ко</p>", TABLE, "lesson", ""),  # a gap to fill in
         ("<p>алфа́віт алфаві́т</p>", TABLE, "lesson", ""),  # both stresses are right
         ("<p>за́мок замо́к</p>", TABLE, "lesson", ""),  # a castle and a lock
+        ("<p>ка́ · ва</p>", TABLE, "lesson", ""),  # a word shown in syllables is the word itself
+        ("<p>ка · ва́</p>", TABLE, "lesson", "“кава́” is “ка́ва” in the table"),
         ("<p>вай-фай</p>", TABLE, "lesson", ""),  # no source has its stress
         ("", [*TABLE, entry("з")], "lesson", ""),  # one letter is not looked for
         ("<svg><text>кіт</text><text>кит</text></svg>", TABLE, "lesson", ""),  # two signs in a drawing
@@ -735,6 +763,12 @@ def test_the_words_follow_the_word_table(
     row = {**ROW, "kind": kind, "teaches": "review" if kind == "review" else "letters"}
     code, out = run(tmp_path, capsys, page, table=table, row=row)
     assert (code, reason in out) == (1 if reason else 0, True), out
+
+
+def test_middle_dots_join_syllables_without_fusing_paired_job_titles(tmp_path: Path) -> None:
+    path = tmp_path / "index.html"
+    path.write_text("<main><p>мо · ло · ко́, журналі́ст · журналі́стка, сім’я́ · кіт</p></main>", encoding="utf-8")
+    assert set(ukrainian.page_words(read_page(path, 14))) == {"молоко́", "журналі́ст", "журналі́стка", "сім'я́", "кіт"}
 
 
 def test_the_receipt_lists_printed_sentences_and_drops_stale_ones(tmp_path: Path) -> None:

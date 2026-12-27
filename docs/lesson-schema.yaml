@@ -716,12 +716,21 @@ components:
         description: Array of activity items rendered by the component.
         ukrainian_text: 'true'
       optional:
+      - name: isUkrainian
+        type: boolean
+        description: UI language flag for Ukrainian labels and feedback.
+        ukrainian_text: 'false'
+        default: false
       - name: instruction
         type: string
         description: Instruction shown to the learner above the activity.
         ukrainian_text: 'true'
     nested_types:
       DivideWordsItem:
+      - name: sound
+        type: ItemSound
+        description: Recording to listen to before answering; it plays again after the answer.
+        ukrainian_text: 'false'
       - name: word
         type: string
         description: Ukrainian word shown to the learner.
@@ -1676,7 +1685,11 @@ components:
         type: Record<string, string>
         description: Recordings by left item; a left tile plays when it is tapped.
         ukrainian_text: 'false'
-      optional: []
+      optional:
+      - name: whole
+        type: Record<string, string>
+        description: Recordings of whole answers by right item; one plays when its pair is right.
+        ukrainian_text: 'false'
     nested_types: {}
     example:
       sounds: <Record<string, string>>
