@@ -177,7 +177,7 @@ export function ruled(text: string): DrawnScene {
     svg: plain(0, 0, width, 92, '#fffae8') + `<path d="M0 36H${width}M0 60H${width}" stroke="#99bbd2"/>` + at(24, 0, line.svg),
   };
 }
-export const named = small('A paper cup with a name written on it by hand.', plain(0, 0, 280, 210, cream) + counterTop(160, 280, 210) + at(140, 174, paperCup(latte) + at(-13, -55, byHand('Ніна').svg, .27), 1.85));
+export const named = small('A paper cup with a name written on it by hand.', plain(0, 0, 280, 210, cream) + counterTop(160, 280, 210) + at(140, 174, paperCup(latte) + at(-17, -53, byHand('Ніна').svg, .25), 1.7));
 
 // ---------- The board and the next customer ----------
 

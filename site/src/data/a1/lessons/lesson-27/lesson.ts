@@ -226,7 +226,7 @@ export const lesson: Lesson = {
       { pictures: [captioned(cups.milk, 'c-milk'), captioned(cups.black, 'c-no-milk'), captioned(cups.sugar, 'c-sugar'), captioned(cups.plain, 'c-no-sugar')] },
       { p: 'Four short phrases do all the work.' },
       { head: ['With', 'Without'], table: [['**з молоко́м**', '**без молока́**'], ['**з цу́кром**', '**без цу́кру**']] },
-      { p: '**З** means “with” here. In lesson 11 it meant “from”. The opposite is {bez}. After these two little words **молоко́** and **цу́кор** get new endings. For now it’s enough to know the four phrases as they are, each in one piece.' },
+      { p: '**З** means “with” here. In lesson 11 it meant “from”. With {bez} you get the opposite. After these two little words **молоко́** and **цу́кор** get new endings. For now it’s enough to know the four phrases as they are, each in one piece.' },
       { exercise: {
         kind: 'quiz', name: 'What happened at the counter?', instruction: 'Cover the conversation and the four cups. Answer from memory and say the answer aloud.',
         questions: [
@@ -252,12 +252,12 @@ export const lesson: Lesson = {
       { heading: 'The next customer: Кака́о є?' },
       { p: `Nina steps aside, and a man with a black beard comes up. He can’t decide. The barista points to the board. ${quoted('drinks')}` },
       { scene: board },
-      { p: 'One drink is {napii}, and the heading on the board is the plural. Six of the nine words may be old friends by now. Which of the others can you guess from the pictures?' },
+      { p: 'The word {napii} means one drink, and the heading on the board is the plural. Six of the nine words may be old friends by now. Which of the others can you guess from the pictures?' },
       { table: [turn('Man', 'cocoa-q'), turn('Barista', 'only-tea'), turn('Man', 'give-tea')] },
       { p: 'The cocoa tin is empty, so tea and coffee are the only hot drinks left. **Да́йте** means “give” when you’re polite to one person or speaking to several. With **будь ла́ска** beside it, it’s a perfectly polite way to order.' },
-      { p: 'In the dictionary, “to give” has two forms, {daty} and {davaty}. At a counter you need only **Да́йте**.' },
+      { p: 'In the dictionary you’ll find both {daty} and {davaty} for “to give”. At a counter you need only **Да́йте**.' },
       { p: `So there are three ways to ask a stranger, and they’re all right. You can name the drink. ${quoted('coffee-please')} You can start with **Да́йте**, like the man with the beard. Or you can ask with a word you know from lesson 16. ${quoted('may-coffee')}` },
-      { p: `The dictionary has {kava} and {voda}, but in an order both words change. ${quoted('water-please')} These two are ready lines, and lesson 29 explains the ending. **Чай**, **сік**, **компо́т**, **молоко́** and **кака́о** are easier. They stay the same in an order.` },
+      { p: `You’ll find {kava} and {voda} in the dictionary, but in an order both words change. ${quoted('water-please')} These two are ready lines, and lesson 29 explains the ending. **Чай**, **сік**, **компо́т**, **молоко́** and **кака́о** are easier. They stay the same in an order.` },
       { p: 'English needs “a coffee” or “some water”. The Ukrainian line is complete without a word like that.' },
       { exercise: {
         kind: 'quiz', name: 'Five orders', instruction: 'Cover the phrases above. Look at the picture, choose the missing word and say the whole order aloud.',
@@ -287,8 +287,8 @@ export const lesson: Lesson = {
       { p: 'Taras would love to read his newspaper. The café’s cat has other plans. Nina starts with **у ме́не** and Taras with **ма́ю**, and both of them mean “I have”.' },
       { p: 'In the corner a boy with a mug of milk is reading. Nina has met so many neighbours today that she asks about him too.' },
       { table: [turn('Nina', 'neighbour-q'), turn('Taras', 'a-pupil')] },
-      { p: 'His milk is steaming, and Nina’s kompot is cold. The endings for that are the ones you met in lesson 22.' },
-      { head: ['Hot', 'Cold'], table: [['{t-tea-hot}', '{t-tea-cold}'], ['{t-coffee-hot}', '{t-coffee-cold}'], ['{t-milk-hot}', '{t-milk-cold}']] },
+      { p: 'His milk is steaming, and Nina’s kompot is cold. In each pair below, the first drink is hot and the second is cold. The endings are the ones you met in lesson 22.' },
+      { table: [['Tea', '{t-tea-hot} {t-tea-cold}'], ['Coffee', '{t-coffee-hot} {t-coffee-cold}'], ['Milk', '{t-milk-hot} {t-milk-cold}']] },
       { p: 'You can use {hariachyi} for anything that’s hot to touch or to drink. Hot weather needs another word, and that one can wait.' },
       { p: 'The word for “tasty” works in the same way. All three forms have the stress at the end.' },
       { row: [sound('t-tea-tasty'), sound('t-coffee-tasty'), sound('t-milk-tasty')] },
@@ -338,7 +338,7 @@ export const lesson: Lesson = {
           draw('The third card', slips.tea, 'm-tea', [
             ['Tea, no sugar', 'You needed без цу́кру.', trays.tea],
             ['Tea with sugar', 'The sugar is crossed out on the card.', trays.teaSugar],
-            ['Black coffee, no sugar', 'There’s a glass of tea on the card.', trays.black],
+            ['Black coffee', 'There’s a glass of tea on the card.', trays.black],
           ]),
         ],
       } },
@@ -347,7 +347,7 @@ export const lesson: Lesson = {
       { p: 'It’s time for Nina to go. She tries the door handle with her elbow and bumps into Taras, who has jumped up to help.' },
       { scene: doorway },
       { table: [turn('Nina', 'sorry-door'), turn('Taras', 'quick-door'), turn('Barista', 'bye-barista')] },
-      { p: 'Taras isn’t being rude. He can see how hot that cup is. The dictionary form of Nina’s word is {probachyty}.' },
+      { p: 'Taras isn’t being rude. He can see how hot that cup is. In the dictionary, Nina’s word is {probachyty} (“to forgive”).' },
       { p: 'One coffee, one kompot and one open door. She practised a single line and used a dozen.' },
     ] },
     { id: 'words', title: 'The dictionary: Словни́к', blocks: [
@@ -366,7 +366,7 @@ export const lesson: Lesson = {
         rows: [[...'авдйк'], [...'лмору'], [...'цч']],
       } },
       { exercise: {
-        kind: 'anagram', name: 'Letters in the wrong order', instruction: 'Keep the word lists covered. Read the English word, say the Ukrainian one aloud and spell it.',
+        kind: 'anagram', name: 'Loose letters', instruction: 'Keep the word lists covered. Read the English word, say the Ukrainian one aloud and spell it.',
         items: [anagram('smachnyi', 'ч и с й м а н'), anagram('hariachyi', 'ч г й а и р я'), anagram('kholodnyi', 'л й о х и д н о')],
       } },
       { p: `The last cup is washed, and the cat has found a new place to sleep. The barista hangs a card on the door. ${quoted('dobranich')}` },
