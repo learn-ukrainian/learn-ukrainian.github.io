@@ -73,7 +73,6 @@
   "/audio/a1/lesson-02/you-are-welcome.mp3": { "text": "Будь ла́ска!", "sha256": "e31d3538698ee1ea438fce723ace7f2c5403b71cd1eddb58024c55c9ff87c202", "seconds": 0.88, "wait": 0.06, "loudness": -18.7, "edge": -69.5, "fall_ms": 90, "word": "Будь ла́ска!", "said": "будь ласка", "instead": "будь ласк", "by": -6.1, "away": 0.0, "vowels": [], "stress": [ [ 6, 9, -31.1 ] ] }
  },
  "links": {
-  "https://ai.google.dev/gemini-api/docs/speech-generation": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%9D%D1%96%D0%BD%D0%B0.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%9E%D0%BA%D1%81%D0%B0%D0%BD%D0%B0.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%9E%D0%BB%D0%B5%D0%BD%D0%B0.ogg": { "status": 200 },
@@ -86,8 +85,11 @@
   "https://creativecommons.org/licenses/by-nc-nd/4.0/": { "status": 200 },
   "https://creativecommons.org/licenses/by-sa/4.0/": { "status": 200 },
   "https://creativecommons.org/licenses/by/3.0/us/": { "status": 200 },
+  "https://creativecommons.org/publicdomain/zero/1.0/": { "status": 200 },
   "https://honchar.org.ua/collections/detail/1083": { "status": 200 },
   "https://honchar.org.ua/collections/detail/2964": { "status": 200 },
+  "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0": { "status": 200 },
+  "https://huggingface.co/patriotyk/HolosTTS": { "status": 200 },
   "https://podorozhiua.com/1-0/1-3m/": { "status": 200 },
   "https://www.ukrainianlessons.com/": { "status": 200 },
   "https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/": { "status": 200 },

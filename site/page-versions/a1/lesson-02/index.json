@@ -2,18 +2,10 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-02",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "0.9",
     "date": "2026-12-27",
-    "change": "Olena, Nina and Dad have new, livelier voices, and you can hear more whole answers.",
-    "sha256": "709f68af4a3b69b8c6db755ad213ad9212c6f7e2d8b861276a4f26099c89acf0"
+    "change": "First edition of this lesson.",
+    "sha256": "37befd2af88b748c5ca58dc9b4775131dc6ab69b5ad658a4a1bf5e065c9363ec"
   },
-  "kept": [
-    {
-      "version": "1.0",
-      "date": "2026-12-27",
-      "change": "First edition of this lesson.",
-      "sha256": "37befd2af88b748c5ca58dc9b4775131dc6ab69b5ad658a4a1bf5e065c9363ec",
-      "state": "former"
-    }
-  ]
+  "kept": []
 }
