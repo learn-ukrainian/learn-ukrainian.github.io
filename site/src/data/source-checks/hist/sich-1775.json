@@ -463,28 +463,6 @@
         "gpt-6-3-astra",
         "claude-opus-5-6"
       ],
-      "read": 76,
-      "of": 713,
-      "text": "c09cb4da",
-      "ids": "3dec7ac9 4c510bad 7506a045 bb220b43 a0c207a2 ad6a30e6 1f2730ac 5b816510 f7243ff8 8c958b2b d03e29f5 34f14386 7264b5bf dc44453b 38fa7561 258aec15 8f649c10 bcece3dd 02b7c254 3beecf14 f836f4a6 6e5d3c3e 6bb2c744 556efa8f c8aa9cac 9ab5966a f9c81454 d087a2de 2e5a2db4 13bb6e96 814d6a1b 4e270aa5 c6a23775 651eafd2 6c3b60ce 7e6a4713 70486d14 f7bb9229 fddb6ac8 2ecc90dd 9de996c9 4fce82ce a16cb17b eb1381c6 0551d04c 5fa97082 de117a52 c2c14a7e 4f32ac01 56d7e3e6 92b5a3bb 3ea8d997 e6bf491b 002d3a47 006f2ff2 c27b4bc1 321e5542 5063895b b256e47a e7bbf035 07666bc8 a4ac2384 44466db0 f6859f84 7f92f9c6 a2d74529 f674119a 2e90a5c6 6669eea4 5131b2b7 ea75bd6c fde2a241 b0afbe04 eabb0465 dc10234c 86f322ad",
-      "faults": [
-        {
-          "words": "925227d9",
-          "kind": "stronger",
-          "said": "кошовий: виборний отаман на чолі Січі. СУМ-20 ⟨https://slovnyk.me/dict/newsum/%D0%BA%D0%BE%D1%88%D0%BE%D0%B2%D0%B8%D0%B9⟩",
-          "why": "У наведеній статті СУМ-20 визначення обмежується словами «Отаман козаків на Запорізькій Січі» і не містить означення «виборний»",
-          "settled": "corrected"
-        }
-      ]
-    },
-    {
-      "page": "hist/sich-1775",
-      "date": "2026-12-26",
-      "checker": "gemini-4-neon",
-      "wrote": [
-        "gpt-6-3-astra",
-        "claude-opus-5-6"
-      ],
       "read": 2,
       "of": 713,
       "text": "aecec8d6",

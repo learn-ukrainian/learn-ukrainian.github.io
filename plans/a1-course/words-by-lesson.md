@@ -51,7 +51,7 @@ This page is written by `check_words.py --page` from `words.tsv`. Change the tab
 - **де** — where · adverb · 4 9 25 40 81
 - **він** — he · pronoun · 4 9 16 19 22 44
 - **вона́** — she · pronoun · 4 9 12 14 19 23 28
-- **зва́ти** 👂 — to call; Мене звати… = My name is… · verb impf · 4 8 9 10 13 27
+- **зва́ти** 👂 — to call; Мене звати… = My name is…; Як тебе звати? = What’s your name? · verb impf · 4 8 9 10 13 27
 - **ти** — you (one friend) · pronoun · 4 9 11 15 20 25
 - **оди́н** (одна, одне) — one · numeral · 4 9 13 38
 - **два** (дві) — two · numeral · 6 9 13 38 84

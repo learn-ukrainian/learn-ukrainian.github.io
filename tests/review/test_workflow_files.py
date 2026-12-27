@@ -164,6 +164,9 @@ def test_correction_owes_only_the_steps_in_force_when_the_page_went_public(
     faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
     assert faults == [f"{page}: public page has no teacher-read record in plans/teacher-reads/{page}.json"]
     _record(tmp_path, page)
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
+    assert any("writer" in fault for fault in faults)
+    _record(tmp_path, page, writer=VALID_ROLES["writer"])
     assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
 
 
@@ -216,7 +219,8 @@ def _publish(root: Path, page: str, *, pull_request: int | None, body: str = "",
     data["verdicts"] = {"final_read": url}
     data["step_timestamps"] |= {"final_read": posted, "publish": "2026-12-26T09:00:00Z"}
     path.write_text(json.dumps(data))
-    comment = {"body": f"final_read {page} {data['fingerprint']}\nVERDICT: APPROVED\n{body}", "created_at": posted}
+    head = f"gemini-4-neon-high in Antigravity, final reading\nStep: final_read\nPage: {page}\nFingerprint: {data['fingerprint']}\nVERDICT: APPROVED\n"
+    comment = {"body": f"{head}\n{body}", "created_at": posted}
     return tr.check_all(root=root, no_dist=True, base_ref="main", verify_comments=True, pull_request=pull_request,
                         comment_fetcher=lambda _: comment, now=datetime(2026, 12, 26, 12, tzinfo=UTC))[0]
 

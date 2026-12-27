@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/nataliya-kobrynska",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "Опублікували життєпис Наталії Кобринської.",
+    "sha256": "352a3e8013286fec5f10881d333e9f21907b2a248aac2dd19638b3bf3cc5e80c"
+  },
+  "kept": []
+}

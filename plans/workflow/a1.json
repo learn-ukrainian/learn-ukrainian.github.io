@@ -405,44 +405,11 @@
       }
     },
     {
-      "id": "owner_read",
-      "title": "The owner reads lessons 1–4, 10, 27, 56, 84 and 108 and any lesson with an open question",
-      "required_for_publish": true,
-      "required_since": "2026-12-25",
-      "needs": ["final_read"],
-      "applies_to": {
-        "lessons": [1, 2, 3, 4, 10, 27, 56, 84, 108],
-        "when_open_question": true
-      },
-      "redo": {
-        "role": "owner",
-        "invalidates": [
-          "publish",
-          "version",
-          "live_check"
-        ]
-      },
-      "prompt": {
-        "path": "plans/a1-course/README.md",
-        "name": "Owner reading gate",
-        "private": false
-      },
-      "inputs": [
-        "site/dist/a1/{slug}/index.html"
-      ],
-      "proof": {
-        "kind": "owner_read",
-        "path": "plans/teacher-reads/owner-reads/a1/{slug}.json",
-        "reject_agents": true,
-        "allowed_identities": ["owner", "site-owner", "operator"]
-      }
-    },
-    {
       "id": "publish",
       "title": "Publication (all prior records present, zero open ticket conditions or review points, CI green)",
       "required_for_publish": true,
       "required_since": "2026-12-25",
-      "needs": ["owner_read"],
+      "needs": ["final_read"],
       "redo": {
         "role": "publisher",
         "invalidates": [
@@ -511,7 +478,41 @@
         "path": "plans/teacher-reads/live-checks/a1/{slug}.json",
         "required_fields": ["page", "url", "checked_at", "fingerprint"]
       }
+    },
+    {
+      "id": "owner_read",
+      "title": "The owner reads the public lesson",
+      "required_for_publish": false,
+      "required_since": "2026-12-25",
+      "needs": ["publish"],
+      "redo": {
+        "role": "owner",
+        "invalidates": []
+      },
+      "prompt": {
+        "path": "plans/a1-course/README.md",
+        "name": "Owner reading after publication",
+        "private": false
+      },
+      "inputs": [
+        "site/dist/a1/{slug}/index.html"
+      ],
+      "proof": {
+        "kind": "owner_read",
+        "path": "plans/teacher-reads/owner-reads/a1/{slug}.json",
+        "reject_agents": true,
+        "allowed_identities": ["owner", "site-owner", "operator"]
+      }
     }
   ],
-  "removed_steps": []
+  "removed_steps": [
+    {
+      "id": "owner_read",
+      "owner_decision": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14753#issuecomment-8114698197"
+    },
+    {
+      "id": "publish",
+      "owner_decision": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14753#issuecomment-8114698197"
+    }
+  ]
 }

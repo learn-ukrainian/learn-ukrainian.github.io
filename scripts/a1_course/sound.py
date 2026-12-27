@@ -5,20 +5,25 @@ doubtful goes to a person. The rules for that are in ``vowels``.
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import re
 import statistics
 import subprocess
+from collections import Counter
 from collections.abc import Iterator
 from itertools import combinations
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
+from bs4.element import Tag
+
 from scripts.a1_course import vowels
+from scripts.a1_course.exercises import PrintedOnly, completed, picture_text
 from scripts.a1_course.page import ACUTE, CYRILLIC, Fault, Page, plain
-from scripts.a1_course.ukrainian import APOSTROPHE, page_words, words
+from scripts.a1_course.ukrainian import APOSTROPHE, WHOLE_WORD, page_words, words
 
 RATE = 16_000
 LONGEST_WAIT = 0.35  # seconds before the word starts
@@ -38,6 +43,19 @@ PODOROZHI_WHOLE = {
 }
 # Our own computer voice, for whole lines that no person has recorded freely. The page must say that a computer speaks.
 COMPUTER = "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0"
+GEMINI = "https://ai.google.dev/gemini-api/docs/speech-generation"
+COMPUTER_SOURCES = (COMPUTER, GEMINI)
+NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
+MOST_SILENT = 5  # such words in one lesson
+ONE_WORD_LINE = re.compile(rf"[\u0400-\u04ff{ACUTE}][»”\"’']*[.!?]")  # “Добра́ніч!” is a whole line, “ка́ва” is a word
+# What plays a line of a conversation, or an answer that may be one. Exercises about letters and single words, and tiles
+# that play when they are tapped, are not among them: people read their words.
+ANSWERS = {"DialogueBox", "Quiz", "FillIn", "TrueFalseQuestion", "UnjumbleQuestion", "TypeWords", "Order"}
+# “в” in “в Києві”, “в «Школі»” and “в (новій) школі”, not in “в, у”, “а б в” or the label “в — літера”. A space
+# may follow the opening mark, because the page is read with one before each play button.
+BEFORE_A_WORD = re.compile(
+    r"""(?<![\w'])([а-щьюяєіїґ])\s[\s«„“”‟"‘‚'‹(\[*]*(?=[а-щьюяєіїґ][а-щьюяєіїґ'-])"""
+)
 
 
 def _letters(text: str) -> str:
@@ -50,34 +68,74 @@ def _said(text: str) -> str:
 
 
 def _played(value: Any) -> Iterator[tuple[str, str]]:
-    """Each recording in the data of a component: its address and the text it is given for."""
+    """Each recording in the data of a component: its address and the text it is given for. ``whole`` of a MatchUpAloud
+    names only the right side of a pair, not what the recording says, so its recordings have no text here."""
     for key, item in value.items() if isinstance(value, dict) else enumerate(value):
-        if isinstance(item, str) and SOUND_FILE.search(item):
+        if key == "whole" and isinstance(item, dict):
+            yield from ((address, "") for address in item.values())
+        elif isinstance(item, str) and SOUND_FILE.search(item):
             said = value.get("text") or value.get("key_word") if isinstance(value, dict) else None
             yield item, said or str(key)  # a list of sounds is written as {text: address}
         elif isinstance(item, dict | list):
             yield from _played(item)
 
 
+def _label(button: Tag) -> str:
+    label = " ".join(button.get_text().split())
+    name = str(button.get("aria-label") or "")
+    return next((text for text in (label, name) if words(text)), label if _said(label) else name)
+
+
+def _labels(page: Page) -> Iterator[tuple[str, str]]:
+    """Every use of a recording, before labels differing only in punctuation or stress are combined."""
+    for button in page.soup.select("main button[data-say]"):
+        yield str(button["data-say"]), _label(button)
+    for part in page.components:
+        yield from _played(part.props)
+
+
+def _turns(page: Page) -> Iterator[tuple[str, Tag | None]]:
+    """What each person says in a conversation: a line of a DialogueBox, or the second cell of a table row of speaker,
+    Ukrainian and English. A table with a head compares words, and its rows are no turns."""
+
+    def english(cell: Tag) -> bool:
+        return bool(re.search("[A-Za-z]", cell.get_text())) and not CYRILLIC.search(cell.get_text())
+
+    for part in page.components:
+        if part.name == "DialogueBox":
+            yield from ((line.get("text") or "", None) for line in part.props.get("exchanges") or [])
+    rows = [table.find_all("tr") for table in page.soup.select("main table") if not table.find("th")]
+    for cells in (row.find_all("td") for table in rows for row in table):
+        if len(cells) == 3 and english(cells[0]) and CYRILLIC.search(cells[1].get_text()) and cells[2].get_text().strip():
+            yield cells[1].get_text(), cells[1]
+
+
+def _lone_words(page: Page) -> set[str]:
+    """Recordings that play a single word somewhere on the page. A sentence of one word is none, and neither is a whole
+    turn of a conversation, in its own place or as an answer that quotes it. A word card beside it still is one."""
+    turns = [(vowels.letters(text), cell) for text, cell in _turns(page)]
+    said, by_cell = {text for text, _ in turns}, {id(cell): {text} for text, cell in turns if cell}
+    # Each use with the turns that it may repeat: a button in a table only the turn of its own cell.
+    uses = [
+        (str(button["data-say"]), _label(button), by_cell.get(id(button.find_parent("td")), set()))
+        for button in page.soup.select("main button[data-say]")
+    ]
+    uses += [(*use, said if part.name in ANSWERS else set()) for part in page.components for use in _played(part.props)]
+    return {
+        address
+        for address, text, may_repeat in uses
+        if _said(text) and not _sentence(text) and not ONE_WORD_LINE.search(text)
+        and vowels.letters(text) not in may_repeat
+    }  # fmt: skip
+
+
 def recordings(page: Page) -> dict[str, str]:
     """Address of each recording on the page, with the Ukrainian text it is given for; two texts are joined by TWO."""
     found: dict[str, dict[str, str]] = {}
-
-    def add(address: str, text: str) -> None:
+    for address, text in _labels(page):
         texts, key = found.setdefault(address, {}), _said(text)
         if key not in texts or (ACUTE in text and ACUTE not in texts[key]):  # the first one that shows the stress
             texts[key] = text
-
-    for button in page.soup.select("main button[data-say]"):
-        label = " ".join(button.get_text().split())
-        name = str(button.get("aria-label") or "")
-        add(
-            str(button["data-say"]),
-            next((text for text in (label, name) if words(text)), label if _said(label) else name),
-        )
-    for part in page.components:
-        for address, text in _played(part.props):
-            add(address, text)
     chosen = {}
     for address, texts in found.items():  # a word before the letter it shows, a letter before “Play”
         said = [text for text in texts.values() if words(text)] or [text for key, text in texts.items() if key]
@@ -216,6 +274,20 @@ def named_listener(value: object) -> bool:
     return len(letters) > 1 and letters not in placeholders and not placeholders.issuperset(words)
 
 
+def stress_notes(facts: dict[str, Any]) -> list[tuple[str, str]]:
+    """Known mistakes of the models, said once so that nobody loses them: (address, reason)."""
+    return [
+        (address, reason)
+        for address, fact in facts.items()
+        for printed, heard, reason in (vowels.stress_doubts(fact["word"], fact) if "word" in fact else [])
+        if vowels.MISHEARD.get(fact.get("sha256", "")) == (printed, heard)
+    ] + [
+        (address, f"the и of “{fact['word']}” comes near і because й follows it")
+        for address, fact in facts.items()
+        if "word" in fact and vowels.known_near_y(vowels.letters(fact["word"]), fact)
+    ]
+
+
 def sound_verdicts(
     page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]]
 ) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
@@ -257,7 +329,7 @@ def said_faults(page: Page, facts: dict[str, Any], about: dict[str, dict[str, st
     return [Fault(page.lesson, place, reason) for place, reason in found]
 
 
-def _credited(page: Page, source: str) -> bool:
+def _credited(page: Page, source: str, voice: str) -> bool:
     """A paragraph may credit several recordings at once, but the licence of a picture elsewhere does not count."""
     if source.startswith(ANNA):
         return "Anna Ohoiko" in page.soup.get_text()
@@ -266,12 +338,92 @@ def _credited(page: Page, source: str) -> bool:
         for link in page.soup.select("main a[href]")
         if unquote(str(link["href"])) == unquote(source)
     ]
-    return any(
-        credit
-        and credit.find("a", href=LICENCE)
-        and (source != COMPUTER or "computer-made voice" in " ".join(credit.get_text().split()))
-        for credit in credits
-    )
+    if source != GEMINI:
+        return any(
+            credit
+            and credit.find("a", href=LICENCE)
+            and (source != COMPUTER or "computer-made voice" in " ".join(credit.get_text().split()))
+            for credit in credits
+        )
+    if not voice.startswith("computer-"):
+        return False
+    name = voice.removeprefix("computer-")
+    for credit in credits:
+        if credit:
+            paragraph = " ".join(credit.get_text().split())
+            if "computer-made voice" in paragraph and name in re.findall(r"\w+", paragraph):
+                return True
+    return False
+
+
+def _sentence(text: str) -> bool:
+    """Two or more Ukrainian words, including short words and the labels on a pair of signs."""
+    return len(WHOLE_WORD.findall(APOSTROPHE.sub("'", plain(text)))) >= 2
+
+
+def without_recording(voices: Path) -> list[tuple[str, str]]:
+    """Words and whole lines with no good recording. Only older word rows may name a file."""
+    if not voices.is_file():
+        return []
+    with voices.open(encoding="utf-8", newline="") as file:
+        rows = [*csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE)]
+    return [
+        ((row.get("text") or "").strip(), (row.get("original") or "").strip())
+        for row in rows
+        if (row.get("speaker") or "").strip() == NO_RECORDING
+        and (not (row.get("file") or "").strip() or not _sentence(row.get("text") or ""))
+    ]
+
+
+def _spelled(word: str) -> str:
+    return plain(APOSTROPHE.sub("'", word))
+
+
+def printed_only(silent: list[tuple[str, str]]) -> PrintedOnly:
+    """Keep punctuation, stress and case for sentences. Never excuse the words of a sentence separately."""
+    sentences = frozenset(text for text, reason in silent if reason and _sentence(text))
+    excused = {_spelled(word) for word, reason in silent if reason and word not in sentences}
+
+    def missing_word(text: str) -> bool:
+        return not excused.isdisjoint({*map(plain, words(text)), *_letters(text).split()})
+
+    return PrintedOnly(missing_word, sentences)
+
+
+def _silent_faults(
+    page: Page, silent: list[tuple[str, str]], about: dict[str, dict[str, str]]
+) -> list[tuple[str, str]]:
+    """Check word rows and exact sentence rows against the page, including answers revealed after a choice."""
+    if not silent:
+        return []
+    found = []
+    sentences = {text for text, _ in silent if _sentence(text)}
+    count = sum(text not in sentences for text, _ in silent)
+    if count > MOST_SILENT:
+        found.append(("voices.tsv", f"{count} words have no recording; a lesson may have {MOST_SILENT}"))
+    rows = Counter(text if text in sentences else _spelled(text) for text, _ in silent)
+    found += [("voices.tsv", f"“{form}” stands in {n} rows; each form has one") for form, n in rows.items() if n > 1]
+    if sentences:
+        shown = {line.text for line in page.lines}
+        shown.update(picture_text(line.text) for line in page.lines if line.key == "alt")
+        shown.update(text for text, _ in completed(page))
+        for text in sorted(sentences - shown):
+            found.append(("voices.tsv", f"“{text}” is not one word and no such line is on the page"))
+    for word, reason in silent:
+        if word not in sentences and not re.fullmatch(r"[\w'-]+", _spelled(word)):
+            found.append(("voices.tsv", f"“{word}” is not one word; each word without a recording has its own row"))
+        if not reason:
+            found.append(("voices.tsv", f"“{word}” has no recording, and the column “original” gives no reason"))
+    for address, text in dict.fromkeys(_labels(page)):
+        hidden = about.get(Path(address).stem, {}).get("uk", "")
+        # A whole line may hold a word that nobody says well alone; only a recording of the word itself contradicts its row.
+        played = " ".join(part for part in (text, _word(address, text, about)) if not _sentence(part))
+        heard = {*map(plain, words(played)), *_letters(played).split()}
+        for line, _ in silent:
+            conflict = line in (text, hidden) if line in sentences else _spelled(line) in heard
+            if conflict:
+                found.append((address, f"plays “{line}”, but voices.tsv says that it has no recording"))
+    return found
 
 
 def sound_faults(
@@ -280,24 +432,33 @@ def sound_faults(
     facts: dict[str, Any],
     about: dict[str, dict[str, str]],
     table: list[dict],
+    silent: list[tuple[str, str]] | None = None,
 ) -> list[Fault]:
-    """``about`` comes from ``sources``, ``table`` is words.tsv."""
-    source_of = {name: item["source"] for name, item in about.items()}
-    found: list[tuple[str, str]] = []
+    """``about`` comes from ``sources``, ``table`` is words.tsv, ``silent`` comes from ``without_recording``."""
+    found = _silent_faults(page, silent or [], about)
+    excused = {_spelled(word) for word, _ in silent or [] if not _sentence(word)}
     on_page = recordings(page)
     heard = {letters for text in on_page.values() for letters in _letters(text).split()}
+    shown = {letters for line in page.lines for letters in _letters(line.text).split()}
+    joined = {form for line in page.lines for form in BEFORE_A_WORD.findall(APOSTROPHE.sub("'", plain(line.text)))}
     for entry in table:  # “я” on a letter card is a letter; where the table makes it a word, it must be heard as one
         forms = {entry["word"], *_letters(entry["also"]).split()}
-        if entry["lesson"] == page.lesson and len(entry["word"]) == 1 and not forms & heard:
-            found.append(("word table", f"“{entry['word']}” is new in this lesson, and no recording says it"))
+        if entry["lesson"] == page.lesson and len(entry["word"]) == 1:
+            # A recording or a row in voices.tsv speaks for its own form only: “у” says nothing about the “в” that the
+            # page prints. Beside a form that is heard, “в” is a word only where the next word follows it.
+            printed = forms & (joined if forms & heard else shown)
+            missing_forms = sorted(printed - heard - excused) or ([] if printed or forms & heard else [entry["word"]])
+            found += [("word table", f"“{form}” is new in this lesson, and no recording says it") for form in missing_forms]
     same: dict[str, str] = {}
     said = {plain(word) for text in on_page.values() for word in words(text)}
-    silent = {plain(word): place for word, place in reversed(page_words(page).items()) if plain(word) not in said}
-    found += [(place, f"“{word}” has no recording") for word, place in silent.items()]
+    missing = {plain(word): place for word, place in reversed(page_words(page).items()) if plain(word) not in said}
+    found += [(place, f"“{word}” has no recording") for word, place in missing.items() if word not in excused]
     middle = statistics.median([fact["loudness"] for fact in facts.values()] or [0])
+    lone = _lone_words(page)
     for address in on_page:
         path, fact = dist / address[1:], facts.get(address)
-        source = source_of.get(Path(address).stem, "")
+        recording = about.get(Path(address).stem, {})
+        source = recording.get("source", "")
         unchanged = source.startswith(PODOROZHI)
         if TWO in on_page[address]:
             found.append((address, f"one recording for different words: “{on_page[address]}”"))
@@ -312,11 +473,13 @@ def sound_faults(
             other = same.setdefault(fact["sha256"], address)
             if _said(on_page[other]) != _said(on_page[address]):
                 found.append((address, f"is the same recording as {other}, but stands for another word"))
-        if source == COMPUTER and len(_said(on_page[address]).split()) < 2:
+        hidden = "" if _said(on_page[address]) else recording.get("uk", "")  # the page does not show what it says
+        whole = _said(on_page[address]) or _sentence(hidden) or ONE_WORD_LINE.search(hidden)
+        if source in COMPUTER_SOURCES and (address in lone or not whole):
             found.append((address, "is a single word in a computer-made voice; take a recording by a person"))
-        if not source.startswith((ANNA, COMMONS, PODOROZHI)) and source != COMPUTER:
+        if not source.startswith((ANNA, COMMONS, PODOROZHI)) and source not in COMPUTER_SOURCES:
             found.append((address, f"has no source we may use: “{source}”"))
-        elif not _credited(page, source):
+        elif not _credited(page, source, recording.get("voice", "")):
             found.append((address, "its source or licence is not named on the page"))
     unused = {f"/{path.relative_to(dist)}" for path in (dist / f"audio/a1/lesson-{page.lesson:02d}").glob("*")} - {
         *on_page
