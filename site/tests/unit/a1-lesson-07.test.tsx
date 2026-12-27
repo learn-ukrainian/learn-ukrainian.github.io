@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { typingReply } from '@site/src/components/TypeWords';
 import { lesson } from '@site/src/data/a1/lessons/lesson-07/lesson';
 import type { LessonExercise } from '@site/src/trail-post/lesson/lesson';
 
@@ -16,20 +17,54 @@ test('a swapped door picture cannot send the learner through the exit or contrad
   for (const item of exercise(3, 'quiz').questions!) {
     const svg = decodeURIComponent(item.image!.src.split(',')[1]);
     const labels = Array.from(new DOMParser().parseFromString(svg, 'image/svg+xml').querySelectorAll('text'), el => el.textContent);
-    expect(item.image!.alt.match(/ВИХІД|ВХІД/g)).toEqual(labels);
-    const target = item.question.includes('takes you in') ? 'ВХІД' : 'ВИХІД';
-    const side = labels.indexOf(target);
-    expect(correct(item.options)).toEqual([['Left', 'Right'][side]]);
+    const signs = labels.filter(label => label?.startsWith('В'));
+    expect(item.image!.alt.match(/ВИХІД|ВХІД/g)).toEqual(signs);
+    const target = item.question.includes('go in') ? 'ВХІД' : 'ВИХІД';
+    expect(item.host).toBeUndefined();
+    const side = signs.indexOf(target);
+    expect(labels.filter(label => label === 'A' || label === 'B')).toEqual(['A', 'B']);
+    expect(correct(item.options)).toEqual([['Door A', 'Door B'][side]]);
+    if (target === 'ВХІД') expect(item.sounds?.[0].text).toBe('Це вхід.');
+    else expect(item.sounds).toBeUndefined();
     paths.add(`${target}-${side}`);
   }
   expect(paths.size).toBe(4);
 });
 
 test('moving the speaker around the corner reverses both location answers and their spoken hints', () => {
-  const items = exercise(4, 'fill-in').items!;
+  const items = exercise(4, 'quiz').questions!;
   const sources = ['тут', 'там', 'там', 'тут'];
-  expect(items.map(item => item.answer)).toEqual(sources);
-  expect(items.map(item => Object.values(lesson.sounds).find(s => s.url === item.sound?.url)?.text)).toEqual(sources);
+  expect(items.map(item => correct(item.options))).toEqual(sources.map(s => [s]));
+  expect(items.map(item => Object.values(lesson.sounds).find(s => s.url === item.host?.url)?.text)).toEqual(sources);
+  items.forEach((item, index) => {
+    expect(item.question).toContain(`${index + 1} · ${index % 2 ? 'ВХІД' : 'ВИХІД'}`);
+    expect(item.sounds?.[0].url).toBe(item.host?.url);
+  });
+});
+
+test('the three contexts distinguish final marks without relying on unavailable recordings', () => {
+  const items = exercise(6, 'quiz').questions!;
+  const targets = ['Кафе́ відчи́нено?', 'Кафе́ відчи́нено!', 'Кафе́ відчи́нено.'];
+  expect(items).toHaveLength(targets.length);
+  for (const [index, item] of items.entries()) {
+    expect(item.sounds).toBeUndefined();
+    expect(item.host).toBeUndefined();
+    expect(item.options.map(o => o.text).sort()).toEqual([...targets].sort());
+    expect(correct(item.options)).toEqual([targets[index]]);
+  }
+});
+
+test('door spelling rejects a swapped door and never asks for an unavailable exit recording', () => {
+  const items = exercise(11, 'type').items;
+  const [entry, exit] = items;
+  expect(exit.sound).toBeUndefined();
+  expect(typingReply('це вихід', exit.answers)).toBe('');
+  for (const item of [entry, ...items.slice(2)]) {
+    expect(item.sound).toBeDefined();
+    expect(typingReply(item.sound!.text.replaceAll('́', ''), item.answers)).toBe('');
+  }
+  expect(typingReply('це вихід', entry.answers)).not.toBe('');
+  expect(typingReply(entry.sound!.text, exit.answers)).not.toBe('');
 });
 
 test('equivalent smoking notices have the same meaning and never compete as answers or enter dictation', () => {

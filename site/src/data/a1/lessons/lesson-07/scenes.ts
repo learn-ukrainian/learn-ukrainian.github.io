@@ -47,14 +47,14 @@ export const street: DrawnScene = {
     + '<circle cx="576" cy="322" r="7" fill="#fff1cf"/></g>',
 };
 
-const door = (word: string) => box(0, 0, 206, 164, green, 7) + box(12, 12, 182, 140, glass)
-  + box(8, 41, 190, 51, cream) + label(103, 78, word, 34)
+const door = (word: string, id: string) => box(0, 0, 206, 164, green, 7) + box(12, 12, 182, 140, glass)
+  + label(103, 34, id, 23) + box(8, 41, 190, 51, cream) + label(103, 78, word, 34)
   + box(165, 111, 12, 31, gold, 6) + path('M15 140L49 106M41 140L75 106');
 export function doors(left: string, right: string) {
   // Quiz pictures are standalone images. The frame stays light on both themes for legibility.
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 190">${group(10, 12, door(left))}${group(244, 12, door(right))}</svg>`
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 190">${group(10, 12, door(left, 'A'))}${group(244, 12, door(right, 'B'))}</svg>`
     .replaceAll(ink, '#472a23').replaceAll(green, '#176353').replaceAll(glass, '#80bfb3').replaceAll(cream, '#fff1cf').replaceAll(gold, '#efab32');
-  return { src: 'data:image/svg+xml,' + encodeURIComponent(svg), alt: `Left door marked ${left}. Right door marked ${right}.` };
+  return { src: 'data:image/svg+xml,' + encodeURIComponent(svg), alt: `Door A on the left reads ${left}. Door B on the right reads ${right}.` };
 }
 
 function corner(n: number, atLeft: boolean) {
@@ -64,6 +64,11 @@ function corner(n: number, atLeft: boolean) {
     + label(68, 59, `${n} · ВИХІД`, 21) + label(508, 125, `${n + 1} · ВХІД`, 21)
     + group(x, atLeft ? 110 : 52, `<circle r="20" fill="${red}" ${outline}/>${label(0, 8, 'Я', 24, cream)}`));
 }
+export const streetPlan: DrawnScene = {
+  width: 600, height: 184,
+  alt: 'Door 1 is marked ВИХІД. Door 2 is round the corner and marked ВХІД. Я stands by door 1.',
+  svg: corner(1, true),
+};
 export const maps: DrawnScene = {
   width: 600, height: 366,
   alt: 'Top plan, Я stands by door 1 (ВИХІД). Door 2 (ВХІД) is round the corner. Bottom plan, Я has walked from door 3 (ВИХІД) to door 4 (ВХІД).',
@@ -74,9 +79,9 @@ const hanging = (word: string) => path('M28 66L139 7L250 66') + box(3, 54, 272, 
   + label(139, 103, word, 32) + `<circle cx="139" cy="10" r="6" fill="${red}"/>`;
 export const beforeAfter: DrawnScene = {
   width: 600, height: 190,
-  alt: 'Two sides of the same hanging sign. At 08.50 it reads ЗАЧИНЕНО. At 09.00 it reads ВІДЧИНЕНО.',
+  alt: 'Two sides of the same hanging sign. At 08:50 it reads ЗАЧИНЕНО. At 09:00 it reads ВІДЧИНЕНО.',
   svg: box(-3, -3, 606, 196, 'var(--art-wall)') + group(9, 9, hanging('ЗАЧИНЕНО'))
-    + group(311, 9, hanging('ВІДЧИНЕНО')) + label(148, 174, '08.50') + label(450, 174, '09.00'),
+    + group(311, 9, hanging('ВІДЧИНЕНО')) + label(148, 174, '08:50') + label(450, 174, '09:00'),
 };
 
 export const board: DrawnScene = {
