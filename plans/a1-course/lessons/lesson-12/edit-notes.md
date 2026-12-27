@@ -7,18 +7,24 @@
 - The question **Ти українка?** and its answer stay in print too. No person has recorded them as whole lines, and the course uses no computer voice for a line with a stressed и.
 - After exercise 3 the replay is the single word with the capital or small letter in question. The two versions sound the same, so a replay of the caption could not help.
 - Exercise 4 plays Anna Ohoiko’s row of four forms after the first question. No separate recording of **яка** is needed.
+- Exercise 1 has **Україна** instead of **Німеччина**. The only free recording of **Німеччина** does not say the long ч clearly: one recogniser writes “німенчина”, another “немайчина”. Every country card now has a clean recording, and Olena is one of the six people.
 
 ## Language
 
 - **і** in **українська і англійська** follows Правопис 2019, § 24. The two languages are set beside each other as separate labels, so the conjunction stays і after a vowel.
-- In **Я з Канади** and **Я з Польщі** the voice says з as [с] before the voiceless consonant. This is the usual pronunciation of the preposition.
+- In **Я з Канади** and **Я з Польщі** з sounds like [с] before the voiceless consonant. This is the usual pronunciation of the preposition.
 - **національність** is explained as ethnic background on a form. The page says that it can differ from the country in a passport. No character states somebody else’s nationality or native language.
 - **рідна мова** has no entry in the style guide of Антоненко-Давидович. The state standard and the school textbook named in the plan both use it.
 
 ## Sound
 
+- Anna Ohoiko says **Я з Канади**, **Я з України** and **Я з Англії** in episode 4 of her podcast. These replaced the computer voice.
+- Nina’s caption joins **Я з Канади**, **Моя рідна мова** from episode 21 and **англійська** from her phrasebook.
 - Olena’s reply joins two lines that Anna Ohoiko says in episodes 21 and 4 of her podcast. **українська** and **українка** are cut from the same lines.
 - Whole lines that no person has recorded use the computer voice female-mezzo-senior-warm at 0.82. Five of them were made again with a short lead-in word, because the first take swallowed the first vowel. The lead-in is cut off.
+- **Яка це мова?** No person’s recording of this line was found on Anna Ohoiko’s pages, in the texts of her videos or on Commons. The stress model hears “я́ка” in it. It hears the same in Anna Ohoiko’s **Яка ваша адреса?** and in the single word **яка** on Commons (`Uk-яка.ogg`), in seven computer voices and in five other wordings. Only in her **Яка сьогодні температура?** are the two readings nearly equal. ULIF explains why: я́ка is the genitive of **як**, the animal. In our recording the second vowel is louder (−13 against −15 dB) and higher (291 against 216 Hz), so the stress is on it.
+- **Який? Яка? Яке? Які?** is one natural row by Anna Ohoiko. The model mishears **яка** there too. The и of **який** stands beside й and comes near і. In six other clips with **який** by the same speaker the measure is close as well in five.
+- **Америка** by Tohaomg: the check had no і of this speaker. In four of his words with a stressed і it lies near 2.8 and 13.5 Bark. The и of **Америка** lies at 5.4 and 11.6 Bark, far away from it.
 
 ## First readings, settled in one pass
 
@@ -49,9 +55,13 @@ It read the fingerprint `sha256-v2-b64:RuXTGzKGVWVL3RDLkW_S5yrrvF2GG5AFa06r1Dtr1
 
 | Point | Decision |
 | --- | --- |
-| The page cut off the directions of exercise 5 at the dash, so the task to write by hand was missing. | Repaired. The exercise shows only what follows a dash after Ukrainian words. The directions now have no dash. They point to Andrii’s caption just above, which shows the line. A test covers the directions of every exercise. |
+| The page cut off the directions of exercise 5 at the dash, so the task to write by hand was missing. | Repaired. The exercise shows only what follows a dash after Ukrainian words. The directions now have no dash. They point to Andrii’s caption just above, which shows the line. A test covers the directions of every exercise. Checked in the built page at 390 and 1280 px. |
 
 ## Doubts about the plan
 
 - A reader misses the question **Яка твоя рідна мова?**, which the source pack of unit 2 keeps as a ready phrase. The conversation of the plan asks only about the notes.
 - A reader would leave **які** to a later lesson. The plan teaches the four forms as one heard row.
+
+Both doubts wait for the next edition of the plan. The page stays as planned.
+
+Questions for the owner: none

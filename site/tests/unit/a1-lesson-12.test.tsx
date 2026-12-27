@@ -25,7 +25,7 @@ test('no instruction is cut off: the exercises show only what follows a dash aft
 test('a country card cannot be paired with the answer of another country, or play another country’s name', () => {
   const task = activity(1, 'match');
   expect(Object.fromEntries(task.pairs!.map(({ left, right }) => [left, right]))).toEqual({
-    'Кана́да': 'з Кана́ди', 'По́льща': 'з По́льщі', 'Німе́ччина': 'з Німе́ччини',
+    'Кана́да': 'з Кана́ди', 'По́льща': 'з По́льщі', 'Украї́на': 'з Украї́ни',
     'Аме́рика': 'з Аме́рики', 'А́нглія': 'з А́нглії', 'Фра́нція': 'з Фра́нції',
   });
   for (const { left } of task.pairs!) expect(heardAt(task.sounds[left])).toBe(left);
