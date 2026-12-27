@@ -142,4 +142,37 @@ The lesson was compared with the finished lesson 1 and with the rules of the cou
 | The handwriting: the wrong *з* and the mark of *Й* were cut by the edge | Both stand inside | Seen on the phone page. |
 | “**До́брий** means “good” or “kind”.” | “**до́брий** describes people and things.” | The meaning stands in the word list; the sentence shows the word at work. |
 
+## After the readings of 27 December
+
+Gemini 4 Neon read the page in four parts as a teacher, and GPT-6.3 Astra read the English. Their points were settled together.
+
+| Before | After | Why |
+| --- | --- | --- |
+| син, рис and суп first met in an exercise | All three are glossed in the text before it | A learner alone could not know them. |
+| Exercise 1: син has no **ь** | хліб has no **ь** | A word that this lesson teaches. |
+| Exercise 5: син, рис | магази́н, ліс | The same. |
+| “English pairs *g* with *k*, but Ukrainian pairs **г** with **х**.” | “Ukrainian **г** isn’t the sound of English *g*. You’ll meet the letter for that sound in lesson 6. The voiceless partner of **г** is **х**.” | The comparison sounded as if **г** were *g*. |
+| Small **б**: two arrows explained, three drawn | The third arrow is the stroke to the next letter. At the end of a word **б** goes without it | хліб was drawn with a loose stroke. |
+| **Й**: “the short stroke up” | “The turn to the right at the writing line runs up to the top of **о**.” | Names what the drawing shows. |
+| The tile “магази́н” without its comma | “магази́н,” | The finished sentence was missing the comma. |
+| “(friendly)” | “(informal)”, also at **А ти як?** and **Бува́й!** | One term for one idea. |
+| The credits left out the word “please” | It stands with the other words by Anna Ohoiko | A credit was missing. |
+| “**Тебе́** is “you” for one friend or child” | “the informal “you” for one person” | Simpler, and true for family too. |
+| “You use your voice for the first and only your breath for the second …” | “English *b* is voiced too, and *p* is voiceless.” | Shorter, and nothing to misread. |
+| “Books print these shapes in italics.” | “In books, some letters look like handwriting when they’re in italics.” | Says what the reader sees. |
+| “What’s next to the shop?”, “What is it?”, “copy the last two words” | “What’s near the shop?”, “What does the word you hear mean?”, “copy the greeting” | Clear questions. |
+| **Мене́ зва́ти А́нна.** only in the text | Also in the list to recognise | The list was incomplete. |
+
+These points stay as they were:
+
+| Point | Reason |
+| --- | --- |
+| “A usual mistake”, “show the way of the pen”, “Word to copy” | Shared parts of the page. Lesson 1 is public and uses the same words. |
+| The credits say that recordings were trimmed and joined | The licence CC BY asks for a note about changes. |
+| лось as “moose”, пліт as “wattle fence”, “friend” with “male”, “cold” with “noun”, лі́тера with “of the alphabet” | One plain meaning for each word on the page. The picture or the sentence shows which one. |
+| **До́брий** without a meaning in the text | Its meaning stands in the word list. |
+| **ч** in **До поба́чення!** without its name | The letter comes later in the course. |
+| The literal sense of **зва́ти** | The phrase is learnt as a whole. |
+| **я** among the words to trace | The plan asks for it. |
+
 Questions for the owner: none

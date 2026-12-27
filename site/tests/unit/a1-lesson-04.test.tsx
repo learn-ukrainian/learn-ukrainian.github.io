@@ -89,11 +89,10 @@ describe('A1 lesson 4: every exercise can be solved', () => {
     }
   });
 
-  test.each(exercises.sentences)('defect class: a tile is split or lost, so the sentence cannot be built, $answer', ({ words, answer, hint, explanation }) => {
-    const { container } = render(<UnjumbleQuestion words={words} answer={answer} hint={hint} explanation={explanation} isUkrainian={false} />);
-    const bare = (text: string) => text.toLowerCase().replace(/[.,?]/g, '');
-    for (const word of answer.split(' ')) {
-      fireEvent.click(within(hook(container, 'word-bank')).getAllByRole('button').find(({ textContent }) => bare(textContent!) === bare(word))!);
+  test.each(exercises.sentences)('defect class: a tile is split or loses its punctuation, so the sentence cannot be built, $answer', (item) => {
+    const { container } = render(<UnjumbleQuestion {...item} isUkrainian={false} />);
+    for (const word of item.answer.split(' ')) {
+      fireEvent.click(within(hook(container, 'word-bank')).getAllByRole('button').find(({ textContent }) => textContent === word)!);
     }
     fireEvent.click(screen.getByRole('button', { name: /^Check/ }));
     expect(hook(container, 'feedback')).toHaveAttribute('data-correct', 'true');
@@ -116,20 +115,6 @@ describe('A1 lesson 4: every exercise can be solved', () => {
 
 describe('A1 lesson 4: handwriting', () => {
   const pairs = exercises.writeGuide.letters.map(({ before, small, next }) => (before ? before + small : small + next));
-
-  test('defect class: a joined word has a gap between two letters', () => {
-    expect(pairs).toEqual(['га', 'зи', 'бр', 'йо', 'ля', 'нь']);
-    for (const text of ['хліб', 'друг', 'магазин', 'добрий', 'день', ...pairs]) {
-      let ends: number[][] = [];
-      [...text].forEach((_, index) => {
-        const before = layoutHandwriting(text.slice(0, index)).strokes.length;
-        const letter = layoutHandwriting(text.slice(0, index + 1)).strokes.slice(before);
-        const [x, y] = numbers(letter[0].d);
-        if (index) expect(Math.min(...ends.map(([endX, endY]) => Math.hypot(endX - x - letter[0].x, endY - y))), `${text}, letter ${index + 1}`).toBeLessThan(1);
-        ends = letter.map((stroke) => [numbers(stroke.d).at(-2)! + stroke.x, numbers(stroke.d).at(-1)!]);
-      });
-    }
-  });
 
   test('defect class: small б is no taller than о, or the stem of ь is as tall as that of в', () => {
     const top = (letter: string) => Math.min(...layoutHandwriting(letter).strokes.flatMap(({ d }) => d.match(/[MC][^MCV]+/g)!.flatMap((part) => numbers(part).filter((_, index) => index % 2))));

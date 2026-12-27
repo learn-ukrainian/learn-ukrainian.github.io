@@ -237,7 +237,10 @@ def _true_false(props: Props, _: dict[str, str]) -> Iterator[str]:
 
 def _unjumble(props: Props, _: dict[str, str]) -> Iterator[str]:
     name, answer = f"“{props['answer']}”", _bare(props["answer"]).split()
-    tiles = [_bare(tile) for tile in re.split(r"[/|,]\s*", props["words"])]  # the marks that Unjumble.tsx reads
+    marks = " / " if props.get("wordsAreJumbled") else r"[/|,]\s*"  # the marks that Unjumble.tsx reads
+    tiles = [_bare(tile) for tile in re.split(marks, props["words"])]
+    if props.get("wordsAreJumbled") and sorted(props["words"].split(marks)) != sorted(props["answer"].split()):
+        yield f"{name}: a tile has other punctuation than the sentence"
     if sorted(tiles) != sorted(answer):
         yield f"{name}: the tiles {' / '.join(tiles)} do not make the sentence"
     if tiles == answer:

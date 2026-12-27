@@ -295,6 +295,14 @@ def test_a_wrong_key_is_caught(
     assert (code, f". {name}: " in out, reason in out) == (1, True, True), out
 
 
+def test_a_sentence_tile_without_its_comma_is_caught(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: the learner builds a sentence whose comma is missing, although the answer beside it has one."""
+    parts = copy.deepcopy(PARTS)
+    parts["UnjumbleQuestion"] |= {"wordsAreJumbled": True, "words": "кіт. / Я", "answer": "Я, кіт."}
+    code, out = run(tmp_path, capsys, lesson(parts, letters=ALL_LETTERS))
+    assert (code, "a tile has other punctuation than the sentence" in out) == (1, True), out
+
+
 @pytest.mark.parametrize(
     ("page", "folder", "reason"),
     [
@@ -325,6 +333,7 @@ def test_a_lesson_is_found_by_itself(
         ("WatchAndRepeat", {"items": [{"video": "https://youtu.be/hvB3VpcR3ZE?t=3", "letter": "А"}]}),
         ("TrueFalseQuestion", {"statement": "Я не кіт.", "isTrue": False}),
         ("TrueFalseQuestion", {"statement": "Я не кит.", "isTrue": True}),
+        ("UnjumbleQuestion", {"wordsAreJumbled": True, "words": "кіт. / Я,", "answer": "Я, кіт."}),
     ],
 )  # fmt: skip
 def test_what_an_exercise_accepts_passes(
