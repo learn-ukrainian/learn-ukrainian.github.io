@@ -9,7 +9,7 @@ It is the last evening of the unit. This time Nina is looking after the desk. Th
 ## Order
 
 1. Recognise the course entrance and choose greetings for a friend and a stranger (1) (5 min)
-2. Read the meeting. Find the missing detail in the visitor’s first answer and try Nina’s request (2) (7 min)
+2. Read the meeting. Identify the detail Nina missed in the visitor’s first answer and try Nina’s request (2) (7 min)
 3. Rebuild the badge and map from the visitor’s words, then compare language and job cards (3–4) (8 min)
 4. Listen to numbers and correct the contact slip. Write the last four digits in words by hand (5–6) (7 min)
 5. Return the misplaced desk items and match the classroom requests to the right response (7–8) (7 min)
@@ -21,11 +21,11 @@ Estimated total **54 minutes**. English explanations and directions. Keep the le
 
 ## Conversation
 
-Proposed `main-text` (35 Ukrainian words). The names in the margin identify speakers.
+Proposed `main-text` (37 Ukrainian words). The names in the margin identify speakers.
 
 > **Nina** — Добрий вечір! Я Ніна. Як вас звати?
 >
-> **Visitor** — Я теж Ніна. Ніна Мельник.
+> **Visitor** — Добрий вечір! Я теж Ніна. Ніна Мельник.
 >
 > **Nina** — Вибачте, повторіть, будь ласка.
 >
@@ -43,7 +43,7 @@ The host missed the surname. The familiar badge reads Ніна Коваленк�
 
 1. Name — **Мене звати Ніна. Моє прізвище — Коваленко.** Use **Як тебе́ звати?** in the friendly version.
 2. Place — **Я з Канади. Я живу в Києві.** Change the pin and retrieve **з Німеччини**, **з Америки**, **із Канади** or **зі Львова**. Ask **Як називається місто?** again.
-3. Language — **Моя рідна мова — англійська. Я вивчаю українську мову.** With a friend use **Яка твоя рідна мова?** and **А українська? — Трохи.**
+3. Language — **Моя рідна мова — англійська. Я вивчаю українську мову.** Return to the two notes for **Яка це мова?** Then ask **А українська? — Трохи.**
 4. Work or study — **Я студентка. А ви?** A second card reads **Я вчителька. Це мій колега.** Retain each person’s own title.
 5. Contact — **Який номер телефону? — Мій номер — сім, нуль, два, один.** Correct the changed digit or confirm the match. Use fictional endings only.
 
@@ -52,6 +52,8 @@ At the classroom door, retrieve **Привіт! Як справи? — Норм�
 **Final task.** Give the learner one card with a name, country, native language, role and contact ending. The partner’s card stays hidden. For a solo round, the visitor card reads Ніна Мельник · Польща · українська · студентка · 5804. The host card reads Ніна Коваленко · Канада · англійська · вчителька · 7021. Misread 5804 as 5806. The learner covers the visitor’s replies and uncovers one after each question. Ask for the missing surname, give the five facts, find out the other person’s name and origin and introduce them to a friend. Swap cards. Check both badges and the corrected digit on the contact slip. Accept either familiar order of the origin question. No new rule or word.
 
 ## Words
+
+Show these names with their English labels before use — Ніна (Nina), Коваленко (Kovalenko), Мельник (Melnyk), в Києві (in Kyiv) and зі Львова (from Lviv).
 
 No new words or forms. The return list below follows the original lessons.
 
@@ -82,15 +84,15 @@ At the help desk recall **Вибачте, я не розумію. Можна з�
 | 1 | Quiz | Choose an arrival or farewell from time of day and relationship | 4 |
 | 2 | Order | Arrange the first four turns through the visitor’s fuller reply | 4 |
 | 3 | MatchUpAloud | Connect the four active countries to the corresponding “from” phrases | 4 |
-| 4 | GroupSort | Sort country, nationality, language and job labels from the old cards | 8 |
+| 4 | GroupSort | Sort Канада, Польща, українець, українка, українська, англійська, вчитель and студент by country, nationality, language and job | 8 |
 | 5 | TypeWords | Dictate 0–10 in the order 7, 0, 2, 1, 4, 8, 3, 5, 9, 6, 10. Include the apostrophe key | 11 |
-| 6 | Quiz | Compare the fictional ending 7021 with two matches and two single-digit errors in different positions | 4 |
-| 7 | GroupSort | Sort зошит, словник, олівець, ручка, книжка, фото, місто and море by він, вона and воно | 8 |
+| 6 | Quiz | Compare 7021 with two matches and two single-digit errors in different positions. Confirm a match with Так | 4 |
+| 7 | GroupSort | Sort зошит, словник, олівець, ручка, книжка, фото, місто and прізвище by він, вона and воно | 8 |
 | 8 | Quiz | Choose a repeat, permission, reading or listening response from four classroom situations | 4 |
-| 9 | MatchUpAloud | Match six familiar job and study cards to the titles given by the speakers | 6 |
-| 10 | FillIn | Complete one polite name question, one friendly question and two third-person introductions with його or її | 4 |
+| 9 | MatchUpAloud | Match six spoken titles on the left to six distinct job or study descriptions | 6 |
+| 10 | FillIn | Supply вас or тебе in the two name questions and його or її in the two introductions | 4 |
 
-Give a reason for each choice after the attempt. The dictionary gives stress, meaning and sound. No new letters. Keep the joined writing from lesson 8 and show the model in italics before the learner writes.
+Give a reason for each choice after the attempt. Use one `words` section for the dictionary, with stress where verified, meaning and sound. No new letters. Keep the joined writing from lesson 8 and show the model in italics before the learner writes.
 
 ## Pictures
 
@@ -114,6 +116,7 @@ Anna Ohoiko, [Ukrainian Lessons](https://www.ukrainianlessons.com/), © publishe
 | Я не знаю. | [ph-essential](https://www.ukrainianlessons.com/ph-essential/) | `2022/04/17_ya_ne_znaiu.mp3` |
 | Який? Яка? Яке? Які? | [ph-essential](https://www.ukrainianlessons.com/ph-essential/) | `2022/04/28_yakyi_yaka_yake_yaki.mp3` |
 | вечір | [ph-essential](https://www.ukrainianlessons.com/ph-essential/) | `2022/04/91_vechir.mp3` |
+| Так | [ph-essential](https://www.ukrainianlessons.com/ph-essential/) | `2022/04/5_tak.mp3` |
 | я | [ph-essential](https://www.ukrainianlessons.com/ph-essential/) | `2022/04/48_ya.mp3` |
 | Як? | [ph-essential](https://www.ukrainianlessons.com/ph-essential/) | `2022/04/40_yak.mp3` |
 | Вибачте | [ph-essential](https://www.ukrainianlessons.com/ph-essential/) | `2022/04/7_vybachte.mp3` |
@@ -162,15 +165,17 @@ On [Wikimedia Commons](https://commons.wikimedia.org/), open each exact file tit
 Playback still needs a listening check, including the ends of words and the vowels in Raptova’s clips.
 
 - Zhenia Muzyka, Shtooka, CC BY 3.0 US — `Uk-Як_тебе_звати?.ogg`, `Uk-Ніна.ogg`, `Uk-Німеччина.ogg`.
-- Svitlana Churak, Shtooka, CC BY 3.0 US — `Uk-як_справи.ogg`, `Uk-бувай.ogg`.
-- Halia Raptova, Shtooka, CC BY 3.0 US — `Uk-добрий.ogg`, `Uk-звати.ogg`, `Uk-теж.ogg`, `Uk-ласка.ogg`, `Uk-моє.ogg`, `Uk-прізвище.ogg`, `Uk-дуже.ogg`, `Uk-приємно.ogg`, `Uk-а.ogg`, `Uk-з.ogg`, `Uk-в.ogg`, `Uk-із.ogg`, `Uk-зі.ogg`, `Uk-моя.ogg`, `Uk-мова.ogg`, `Uk-твоя.ogg`, `Uk-трохи.ogg`, `Uk-колега.ogg`, `Uk-номер.ogg`, `Uk-нормально.ogg`, `Uk-до.ogg`, `Uk-побачення.ogg`, `Uk-країна.ogg`, `Uk-називатися.ogg`, `Uk-рідний.ogg`, `Uk-український.ogg`, `Uk-англійський.ogg`, `Uk-вивчати.ogg`, `Uk-мобільний.ogg`, `Uk-водій.ogg`, `Uk-чи.ogg`, `Uk-книжка.ogg`, `Uk-або.ogg`, `Uk-вибачити.ogg`, `Uk-розуміти.ogg`, `Uk-можна.ogg`, `Uk-запитати.ogg`, `Uk-сказати.ogg`, `Uk-читати.ogg`, `Uk-слухати.ogg`, `Uk-треба.ogg`, `Uk-знати.ogg`, `Uk-казати.ogg`, `Uk-учитель.ogg`, `Uk-учителька.ogg`, `Uk-не.ogg`, `Uk-море.ogg`.
-- Tohaomg, Lingua Libre, CC BY-SA 4.0 — `LL-Q8798_(ukr)-Tohaomg-Польща.wav`, `LL-Q8798_(ukr)-Tohaomg-Канада.wav`, `LL-Q8798_(ukr)-Tohaomg-Америка.wav`, `LL-Q8798_(ukr)-Tohaomg-українець.wav`, `LL-Q8798_(ukr)-Tohaomg-українка.wav`.
+- Svitlana Churak, Shtooka, CC BY 3.0 US — `Uk-як_справи.ogg`, `Uk-бувай.ogg`, `Uk-яка.ogg`, `Uk-яке.ogg`.
+- Halia Raptova, Shtooka, CC BY 3.0 US — `Uk-добрий.ogg`, `Uk-звати.ogg`, `Uk-теж.ogg`, `Uk-ласка.ogg`, `Uk-моє.ogg`, `Uk-прізвище.ogg`, `Uk-дуже.ogg`, `Uk-приємно.ogg`, `Uk-а.ogg`, `Uk-з.ogg`, `Uk-в.ogg`, `Uk-із.ogg`, `Uk-зі.ogg`, `Uk-моя.ogg`, `Uk-мова.ogg`, `Uk-трохи.ogg`, `Uk-колега.ogg`, `Uk-номер.ogg`, `Uk-нормально.ogg`, `Uk-до.ogg`, `Uk-побачення.ogg`, `Uk-країна.ogg`, `Uk-називатися.ogg`, `Uk-рідний.ogg`, `Uk-український.ogg`, `Uk-англійський.ogg`, `Uk-вивчати.ogg`, `Uk-мобільний.ogg`, `Uk-водій.ogg`, `Uk-чи.ogg`, `Uk-книжка.ogg`, `Uk-або.ogg`, `Uk-вибачити.ogg`, `Uk-розуміти.ogg`, `Uk-можна.ogg`, `Uk-запитати.ogg`, `Uk-сказати.ogg`, `Uk-читати.ogg`, `Uk-слухати.ogg`, `Uk-треба.ogg`, `Uk-знати.ogg`, `Uk-казати.ogg`, `Uk-учитель.ogg`, `Uk-учителька.ogg`, `Uk-не.ogg`, `Uk-який.ogg`, `Uk-вчитель.ogg`, `Uk-вчителька.ogg`, `Uk-лікар.ogg`, `Uk-студент.ogg`, `Uk-студентка.ogg`, `Uk-інженер.ogg`.
+- Tohaomg, Lingua Libre, CC BY-SA 4.0 — `LL-Q8798_(ukr)-Tohaomg-Польща.wav`, `LL-Q8798_(ukr)-Tohaomg-Канада.wav`, `LL-Q8798_(ukr)-Tohaomg-Америка.wav`, `LL-Q8798_(ukr)-Tohaomg-українець.wav`, `LL-Q8798_(ukr)-Tohaomg-українка.wav`, `LL-Q8798_(ukr)-Tohaomg-українська.wav`, `LL-Q8798_(ukr)-Tohaomg-лікарка.wav`, `LL-Q8798_(ukr)-Tohaomg-програміст.wav`.
+- UnconcernedCape, Lingua Libre, CC0 — `LL-Q8798_(ukr)-UnconcernedCape-які.wav`.
+- Po ukraińsku (Andriana), Lingua Libre, CC0 — `LL-Q8798_(ukr)-Po_ukraińsku_(Andriana)-фото-.wav`.
 
-**Missing as separate recordings** — вас, Мельник, повторіть, будь, мене, Польщі, Канади, Коваленко, тебе, живу, Києві, Німеччини, Америки, Львова, називається, рідна, вивчаю, українську, мову, українська, телефону, справи, доброго, ранку, фото, розумію, українською, читайте, слухайте, знаю, кажіть, слухаю.
+**Missing as separate recordings** — вас, Мельник, повторіть, будь, мене, Польщі, Канади, Коваленко, тебе, живу, Києві, Німеччини, Америки, Львова, називається, рідна, вивчаю, українську, мову, телефону, справи, доброго, ранку, розумію, українською, читайте, слухайте, знаю, кажіть, слухаю, інженерка, програмістка.
 
-**Missing as continuous speech** — every dialogue turn and practice phrase without an exact match above. Keep those lines for reading and live replies. No play control until the sound check passes. A recorded word alone cannot stand for a sentence.
+**Missing as continuous speech** — every dialogue turn and practice phrase without an exact match above. Read these lines live while drafting. Before building, check the public audio for every Ukrainian word and every quiz answer. Each Order line needs its own take. Recordings for FillIn must match the completed text. Every left match needs sound. Every sorting tile needs sound. A single word cannot stand for a sentence.
 
-Keep Anna’s voice for all numbers and any pronoun contrast. The friendly and formal questions are separate situations with different speakers, so compare them in print only. Reuse the checked lesson 16 repeat request if it has cleared listening review. The role-play remains possible as a reading exchange.
+For exercise 6 compare printed endings and play the changed digit or Так after the choice. For 7 recall **Моє прізвище** from the visitor’s reply. For 9 use вчитель, лікар, студент, інженер, програміст and водій. Use Anna’s voice for all numbers and any pronoun contrast. In exercise 10 give each name question its own situation and play the full question after the answer. Keep the choice in print so the speakers’ voices cannot give it away. Reuse the checked lesson 16 repeat request if it has cleared listening review. The role-play remains possible as a reading exchange.
 
 ## Language checks
 
@@ -179,6 +184,6 @@ Use the [word table](../../words.tsv) for first use and returns. VESUM supplies 
 
 ## Open
 
-- Writer — select a different previously used role for the second visitor. Keep the two answer cards separate and cover the sample exchange during the final round.
+- Writer — keep студентка on the visitor’s card and вчителька on the host’s when the learner swaps parts. Keep the two answer cards separate and cover the sample exchange during the final round.
 - Outline unchanged. The repeat request gives observable evidence for the unit’s help goal.
 - <!-- VERIFY --> Carry forward the stress-oracle readings вона́, воно́, його́ and її́ where ULIF lacks usable paradigms. No new language.

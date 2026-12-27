@@ -4,7 +4,7 @@ Afterwards the learner can ask whether an object is theirs, correct a guess and 
 
 ## Situation
 
-Mariia empties the bag after the session. A folded handout on the chair hides most of a pen. Nina and Olena have been writing at the same table. Each is missing something. They check the table, the bag and the chair before going home.
+Mariia empties the bag after the session. A folded handout on the table hides most of a book. A pen has rolled onto the chair. Nina and Olena have been writing at the same table. Each is missing something. They check the table, the bag and the chair before going home.
 
 ## Order
 
@@ -24,7 +24,7 @@ Proposed `main-text` (21 Ukrainian words). The names in the margin identify spea
 
 > **Olena** — Чи це мій зошит?
 >
-> **Nina** — Ні, це ручка.
+> **Nina** — Ні, це книжка.
 >
 > **Olena** — А де зошит?
 >
@@ -64,16 +64,16 @@ Keep the pairs from lesson 14 on the backs of the role cards — вчитель�
 
 | No. | Type | Aim | Items |
 | --- | --- | --- | ---: |
-| 1 | GroupSort | Separate the six returning job and student cards from six objects | 12 |
+| 1 | GroupSort | Sort five intact title pairs and водій into people, and six single object labels into things | 12 |
 | 2 | Quiz | Choose the reply that names what was just hidden for each of the three clues | 3 |
-| 3 | MatchUpAloud | Connect six visible objects to their nouns. Give книга and книжка one shared picture with both labels printed together | 6 |
-| 4 | GroupSort | File the nine examples above under він, вона and воно | 9 |
+| 3 | MatchUpAloud | Match six spoken nouns to the letters under six pictures. Use книжка for the book and show книга beside it after the match | 6 |
+| 4 | GroupSort | Sort the nine bare nouns above under він, вона and воно. Reveal the “my” clues with the feedback | 9 |
 | 5 | FillIn | Complete two short answers and two corrections with ні or не in a fixed position | 4 |
 | 6 | Quiz | Tell a text from a sentence and an exercise from a textbook, using the printed features as clues | 4 |
 | 7 | TypeWords | Hear and type зошит, ручка, олівець and словник | 4 |
 | 8 | Order | Put the first four turns in order to locate the notebook | 4 |
 
-Give a reason for each choice after the attempt. The dictionary gives stress, meaning and sound. No new letters. Keep the joined writing from lesson 8 and show the model in italics before the learner writes.
+Give a reason for each choice after the attempt. Use one `words` section for the dictionary, with stress where verified, meaning and sound. No new letters. Keep the joined writing from lesson 8 and show the model in italics before the learner writes.
 
 ## Pictures
 
@@ -117,13 +117,15 @@ Anna Ohoiko, [Ukrainian Lessons](https://www.ukrainianlessons.com/), © publishe
 On [Wikimedia Commons](https://commons.wikimedia.org/), open each exact file title below. The file pages identify the recordings and credits.
 Playback still needs a listening check, including the ends of words and the vowels in Raptova’s clips.
 
-- Halia Raptova, Shtooka, CC BY 3.0 US — `Uk-чи.ogg`, `Uk-а.ogg`, `Uk-моє.ogg`, `Uk-моя.ogg`, `Uk-книжка.ogg`, `Uk-ім'я.ogg`, `Uk-не.ogg`, `Uk-або.ogg`, `Uk-ласка.ogg`, `Uk-вправа.ogg`, `Uk-писати.ogg`, `Uk-речення.ogg`, `Uk-текст.ogg`, `Uk-мова.ogg`, `Uk-український.ogg`, `Uk-колега.ogg`, `Uk-водій.ogg`.
+- Halia Raptova, Shtooka, CC BY 3.0 US — `Uk-чи.ogg`, `Uk-а.ogg`, `Uk-моє.ogg`, `Uk-моя.ogg`, `Uk-книжка.ogg`, `Uk-ім'я.ogg`, `Uk-не.ogg`, `Uk-або.ogg`, `Uk-ласка.ogg`, `Uk-вправа.ogg`, `Uk-писати.ogg`, `Uk-речення.ogg`, `Uk-текст.ogg`, `Uk-мова.ogg`, `Uk-український.ogg`, `Uk-колега.ogg`, `Uk-водій.ogg`, `Uk-вчитель.ogg`, `Uk-вчителька.ogg`, `Uk-лікар.ogg`, `Uk-студент.ogg`, `Uk-студентка.ogg`, `Uk-інженер.ogg`.
+- Tohaomg, Lingua Libre, CC BY-SA 4.0 — `LL-Q8798_(ukr)-Tohaomg-лікарка.wav`, `LL-Q8798_(ukr)-Tohaomg-програміст.wav`, `LL-Q8798_(ukr)-Tohaomg-українська.wav`.
+- Po ukraińsku (Andriana), Lingua Libre, CC0 — `LL-Q8798_(ukr)-Po_ukraińsku_(Andriana)-фото-.wav`.
 
-**Missing as separate recordings** — фото, будь, українська.
+**Missing as separate recordings** — будь, інженерка, програмістка.
 
-**Missing as continuous speech** — every dialogue turn and practice phrase without an exact match above. Keep those lines for reading and live replies. No play control until the sound check passes. A recorded word alone cannot stand for a sentence.
+**Missing as continuous speech** — every dialogue turn and practice phrase without an exact match above. Read these lines live while drafting. Before building, check the public audio for every Ukrainian word and every quiz answer. Each Order line needs its own take. Recordings for FillIn must match the completed text. Every left match needs sound. Every sorting tile needs sound. A single word cannot stand for a sentence.
 
-For dictation take all four single words from Anna’s education page. Use her three pronoun files for any listening comparison. The two words for a book are equivalent. Do not set them against each other as right and wrong.
+For exercise 1 each pair is one tile with its full recording. For dictation take all four single words from Anna’s education page. Use her three pronoun files for any listening comparison. The two words for a book are equivalent. Do not set them against each other as right and wrong.
 
 ## Language checks
 

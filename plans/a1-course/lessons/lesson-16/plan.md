@@ -60,7 +60,7 @@ Recall **Чи це зошит?** and **Зошит або словник, буд�
 
 | No. | Type | Aim | Items |
 | --- | --- | --- | ---: |
-| 1 | MatchUpAloud | Pair зошит, ручка, олівець, книжка, словник and підручник with the six pictures | 6 |
+| 1 | MatchUpAloud | Pair зошит, ручка, олівець, книжка, словник and підручник with the letters below the six pictures | 6 |
 | 2 | Order | Arrange the interruption, permission, clarification question and reply from the middle of the scene | 4 |
 | 3 | Quiz | Choose between asking permission and requesting repetition in two contexts each | 4 |
 | 4 | MatchUpAloud | Match the two quoted commands and the two first-person reports to speaker and action | 4 |
@@ -69,7 +69,7 @@ Recall **Чи це зошит?** and **Зошит або словник, буд�
 | 7 | TypeWords | Hear and type Вибачте and Дякую in either order set by the recording | 2 |
 | 8 | Quiz | Recover from missing an instruction, needing a name for an object and not knowing the answer | 3 |
 
-Give a reason for each choice after the attempt. The dictionary gives stress, meaning and sound. No new letters. Keep the joined writing from lesson 8 and show the model in italics before the learner writes.
+Give a reason for each choice after the attempt. Use one `words` section for the dictionary, with stress where verified, meaning and sound. No new letters. Keep the joined writing from lesson 8 and show the model in italics before the learner writes.
 
 ## Pictures
 
@@ -111,9 +111,9 @@ Playback still needs a listening check, including the ends of words and the vowe
 
 **Missing as separate recordings** — слухайте, будь, розумію, повторіть, пробачте, мені, читайте, скажіть, кажіть, слухаю, українською, рідна, знаю, читаю.
 
-**Missing as continuous speech** — every dialogue turn and practice phrase without an exact match above. Keep those lines for reading and live replies. No play control until the sound check passes. A recorded word alone cannot stand for a sentence.
+**Missing as continuous speech** — every dialogue turn and practice phrase without an exact match above. Read these lines live while drafting. Before building, check the public audio for every Ukrainian word and every quiz answer. Each Order line needs its own take. Recordings for FillIn must match the completed text. Every left match needs sound. Every sorting tile needs sound. A single word cannot stand for a sentence.
 
-Use Anna alone for the two dictation items. The public [ULP 11](https://www.ukrainianlessons.com/episode11/) player at 368.8–370.0 s is a lead for Повторіть, будь ласка. Verify that cut by ear. No confirmed public take for Читайте, Слухайте or Я не розумію. Keep the action match visual. Use the infinitive files for dictionary entries only.
+Use Anna alone for the two dictation items. The public [ULP 11](https://www.ukrainianlessons.com/episode11/) player at 368.8–370.0 s is a lead for Повторіть, будь ласка. Verify that cut by ear. No confirmed public take for Читайте, Слухайте or Я не розумію. Keep the pictures beside the matching task. Exercise 4 needs a recording of each command and each first-person report on the left. Exercises 2, 5 and 6 need complete turns, completed requests and individual statements respectively. Use the infinitive files for dictionary entries only.
 
 ## Language checks
 

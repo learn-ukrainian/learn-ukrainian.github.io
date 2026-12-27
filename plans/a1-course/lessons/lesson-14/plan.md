@@ -42,11 +42,13 @@ The learner borrows Mariia’s badge to answer **А ви? — Я вчитель�
 
 ## Words
 
+Show these names with their English labels before use — Марія (Mariia).
+
 **To use** — вчи́тель (вчи́телька, учи́тель, учи́телька), лі́кар (лі́карка), студе́нт (студе́нтка), робо́та, коле́га, інжене́р (інжене́рка), програмі́ст (програмі́стка), воді́й, університе́т.
 
 **To understand** — профе́сія, журналі́ст (журналі́стка).
 
-Also for recognition only, воді́йка <!-- VERIFY -->. Keep воді́й as the word to produce.
+For recognition only, **водійка** (woman driver). Leave it unaccented throughout the page until the stress oracle or word table supplies an approved stress. Keep **воді́й** as the word to produce.
 
 **Returns** — як, ні, вона́, друг, кури́ти, пали́ти, украї́нець, вивча́ти, націона́льність, інозе́мець, нуль, чоти́ри, п'ять, шість, сім, ві́сім, де́в'ять, де́сять, скі́льки.
 
@@ -58,14 +60,14 @@ For the driver card, try Я водій. Use a card headed професія, with
 | --- | --- | --- | ---: |
 | 1 | Quiz | Answer Скільки? for groups of нуль, чотири, п'ять, шість, сім, вісім, дев'ять and десять people | 8 |
 | 2 | MatchUpAloud | Connect the paired teacher, doctor, student, engineer and programmer titles to five areas of work or study | 5 |
-| 3 | GroupSort | Sort the ten individual titles by the forms the speakers use for themselves | 10 |
+| 3 | GroupSort | Sort ten individual titles into “masculine form” and “feminine form”. Highlight the last two letters of лікарка as the ending. Judge the word on the badge, never the person | 10 |
 | 4 | Quiz | Choose the colleague caption for each named person, then identify the two teacher spellings as equivalents | 4 |
 | 5 | FillIn | Complete short introductions from a badge with the person’s own title | 4 |
-| 6 | MatchUpAloud | Match the profession label, the two journalist titles and the recognition-only driver title to captions | 4 |
+| 6 | MatchUpAloud | Match професія, журналіст, журналістка and the intact driver pair to four distinct captions | 4 |
 | 7 | Anagram | Rebuild робота, колега and водій | 3 |
 | 8 | Quiz | Answer Ви студентка? from a teacher card with Ні, я вчителька. Choose a matching introduction for a friend and a colleague | 3 |
 
-Give a reason for each choice after the attempt. The dictionary gives stress, meaning and sound. No new letters. Keep the joined writing from lesson 8 and show the model in italics before the learner writes.
+Give a reason for each choice after the attempt. Use one `words` section for the dictionary, with stress where verified, meaning and sound. No new letters. Keep the joined writing from lesson 8 and show the model in italics before the learner writes.
 
 ## Pictures
 
@@ -112,17 +114,16 @@ Anna Ohoiko, [Ukrainian Lessons](https://www.ukrainianlessons.com/), © publishe
 
 On [Wikimedia Commons](https://commons.wikimedia.org/), open each exact file title below. The file pages identify the recordings and credits.
 Playback still needs a listening check, including the ends of words and the vowels in Raptova’s clips.
-
 - Svitlana Churak, Shtooka, CC BY 3.0 US — `Uk-як_справи.ogg`.
-- Halia Raptova, Shtooka, CC BY 3.0 US — `Uk-колега.ogg`, `Uk-а.ogg`, `Uk-моя.ogg`, `Uk-звати.ogg`, `Uk-дуже.ogg`, `Uk-приємно.ogg`, `Uk-учитель.ogg`, `Uk-учителька.ogg`, `Uk-професія.ogg`, `Uk-друг.ogg`, `Uk-курити.ogg`, `Uk-палити.ogg`, `Uk-вивчати.ogg`, `Uk-національність.ogg`, `Uk-іноземець.ogg`, `Uk-не.ogg`.
+- Halia Raptova, Shtooka, CC BY 3.0 US — `Uk-колега.ogg`, `Uk-а.ogg`, `Uk-моя.ogg`, `Uk-звати.ogg`, `Uk-дуже.ogg`, `Uk-приємно.ogg`, `Uk-учитель.ogg`, `Uk-учителька.ogg`, `Uk-професія.ogg`, `Uk-друг.ogg`, `Uk-курити.ogg`, `Uk-палити.ogg`, `Uk-вивчати.ogg`, `Uk-національність.ogg`, `Uk-іноземець.ogg`, `Uk-не.ogg`, `Uk-водій.ogg`, `Uk-журналіст.ogg`, `Uk-журналістка.ogg`, `Uk-вчитель.ogg`, `Uk-вчителька.ogg`, `Uk-лікар.ogg`, `Uk-студент.ogg`, `Uk-студентка.ogg`, `Uk-інженер.ogg`.
 - Zhenia Muzyka, Shtooka, CC BY 3.0 US — `Uk-Марія.ogg`.
-- Tohaomg, Lingua Libre, CC BY-SA 4.0 — `LL-Q8798_(ukr)-Tohaomg-українець.wav`.
+- Tohaomg, Lingua Libre, CC BY-SA 4.0 — `LL-Q8798_(ukr)-Tohaomg-українець.wav`, `LL-Q8798_(ukr)-Tohaomg-лікарка.wav`, `LL-Q8798_(ukr)-Tohaomg-програміст.wav`.
 
-**Missing as separate recordings** — вивчаю, українську, мову, справи.
+**Missing as separate recordings** — вивчаю, українську, мову, справи, інженерка, програмістка, водійка.
 
-**Missing as continuous speech** — every dialogue turn and practice phrase without an exact match above. Keep those lines for reading and live replies. No play control until the sound check passes. A recorded word alone cannot stand for a sentence.
+**Missing as continuous speech** — every dialogue turn and practice phrase without an exact match above. Read these lines live while drafting. Before building, check the public audio for every Ukrainian word and every quiz answer. Recordings for FillIn must match the completed text. Every left match needs sound. Every sorting tile needs sound. A single word cannot stand for a sentence.
 
-Use Anna’s [work recordings](https://www.ukrainianlessons.com/ph-work/) as intact pairs. The single-title sort is a reading task. Let a title on a badge settle the answer. Never decide anyone’s profession by appearance. For counts use Anna’s numbers only.
+Use Anna’s [work recordings](https://www.ukrainianlessons.com/ph-work/) as intact pairs. Exercise 3 needs one clip per title. Use the ten single clips for the pairs headed by вчитель, учитель, лікар, студент and журналіст. Keep the journalist pair for recognition. The engineer and programmer pairs stay whole in exercise 2. In exercise 6 each left label needs its own clip. With no separate recording of the feminine title, put **водій · водійка** together on the left with the intact recording and one caption for the pair. Let a title on a badge settle the answer. Never decide anyone’s profession by appearance. For counts use Anna’s numbers only.
 
 ## Language checks
 
@@ -133,5 +134,5 @@ Use the [word table](../../words.tsv) for first use and returns. VESUM supplies 
 
 - Writer — choose the badge that best fits the reader, or a fictional role. Keep the two speakers’ actual titles on their cards.
 - Outline unchanged. The photo allows a job question without an untaught verb.
-- <!-- VERIFY --> воді́йка is in VESUM. Stress comes from the SUM-20 mirror only, with no ULIF entry.
+- <!-- VERIFY --> VESUM attests водійка. The stress oracle has no reading and the table lists it only as an alternative. Omit the accent on the page until an approved entry is available.
 - <!-- VERIFY --> The stress oracle gives вона́ and її́. ULIF has no usable pronoun paradigm here.

@@ -8,7 +8,7 @@ At the next meeting Olena adds a city to the back of Nina’s badge. She starts 
 
 ## Order
 
-1. Follow the signs back to the room and find the badge by surname (1) (5 min)
+1. Follow the signs back to the room and find the badge by the surname under **прізвище** (1) (5 min)
 2. Read the talk. Place one pin for origin and the other for home now (6 min)
 3. Take Nina’s part with the Canada card, then choose a different card (2) (7 min)
 4. Compare the label with what follows the question, then practise whole replies (3–4) (8 min)
@@ -40,6 +40,8 @@ Keep the country and its answer together. The name changes after “from”. Mod
 
 ## Words
 
+Show these names with their English labels before use — Андрій (Andrii), Київ (Kyiv), в Києві (in Kyiv), з Києва (from Kyiv), Львів (Lviv) and зі Львова (from Lviv).
+
 **To use** — зві́дки, з (із, зі), краї́на, назива́тися, Кана́да, По́льща, Німе́ччина, Аме́рика.
 
 **To understand** — А́нглія, Фра́нція.
@@ -58,9 +60,9 @@ Read вхід, вихід, туалет, відчинено and зачинено
 | 4 | FillIn | Supply the changed name in five already modelled answers with the preposition given | 5 |
 | 5 | Quiz | Identify Канада, Польща, Англія and Франція by ear from country labels | 4 |
 | 6 | Order | Restore the question, a reply ending in А ти?, the other origin with its city and the shared city reply | 4 |
-| 7 | Anagram | Rebuild місто, ранок and країна from the letters on a badge | 3 |
+| 7 | Anagram | Rebuild місто, ранок and країна from shuffled letters | 3 |
 
-Give a reason for each choice after the attempt. The dictionary gives stress, meaning and sound. No new letters. Keep the joined writing from lesson 8 and show the model in italics before the learner writes.
+Give a reason for each choice after the attempt. Use one `words` section for the dictionary, with stress where verified, meaning and sound. No new letters. Keep the joined writing from lesson 8 and show the model in italics before the learner writes.
 
 ## Pictures
 
@@ -95,9 +97,9 @@ Playback still needs a listening check, including the ends of words and the vowe
 
 **Missing as separate recordings** — Канади, України, живу, Києві, Польщі, Німеччини, Америки, Англії, Франції, Львова, називається, відчинено, зачинено, Києва.
 
-**Missing as continuous speech** — every dialogue turn and practice phrase without an exact match above. Keep those lines for reading and live replies. No play control until the sound check passes. A recorded word alone cannot stand for a sentence.
+**Missing as continuous speech** — every dialogue turn and practice phrase without an exact match above. Read these lines live while drafting. Before building, check the public audio for every Ukrainian word and every quiz answer. Each Order line needs its own take. Recordings for FillIn must match the completed text. Every left match needs sound. A single word cannot stand for a sentence.
 
-Use Tohaomg alone for exercise 5. Play the names on their own. The origin answers need different endings. The public [ULP 4](https://www.ukrainianlessons.com/episode4/) example Я з Києва at 396.3–397.6 s is a listening lead from the pack, pending an ear check.
+Use Tohaomg alone for exercise 5. Put each recording in the question’s audio host before the choice and replay it in the feedback. Play the names on their own. The origin answers need different endings. The public [ULP 4](https://www.ukrainianlessons.com/episode4/) example Я з Києва at 396.3–397.6 s is a listening lead from the pack, pending an ear check.
 
 ## Language checks
 

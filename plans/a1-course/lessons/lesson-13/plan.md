@@ -43,6 +43,8 @@ Nina hears 7031 and corrects it to 7021. Before seeing the key, the learner poin
 
 ## Words
 
+Show these names with their English labels before use — Ніна (Nina).
+
 **To use** — нуль, чоти́ри, п'ять, шість, сім, ві́сім, де́в'ять, де́сять, но́мер, скі́льки.
 
 **To understand** — мобі́льний.
@@ -55,7 +57,7 @@ Bring back **Добрий вечір!**, **Мене звати Ніна**, **Д�
 
 | No. | Type | Aim | Items |
 | --- | --- | --- | ---: |
-| 1 | MatchUpAloud | Pair один, два and три with the first three groups of dots | 3 |
+| 1 | MatchUpAloud | Match один, два and три to one, two and three dots printed as text | 3 |
 | 2 | Quiz | Hear each of 0–10 once and choose the matching numeral | 11 |
 | 3 | Quiz | Answer Скільки? for empty, full and three partly filled trays | 5 |
 | 4 | FillIn | Restore one missing character in each of п'ять, дев'ять, чотири and вісім | 4 |
@@ -64,7 +66,7 @@ Bring back **Добрий вечір!**, **Мене звати Ніна**, **Д�
 | 7 | Anagram | Rebuild нуль, чотири and десять | 3 |
 | 8 | Order | Arrange the number question, first reply, wrong read-back and correction | 4 |
 
-Give a reason for each choice after the attempt. The dictionary gives stress, meaning and sound. No new letters. Keep the joined writing from lesson 8 and show the model in italics before the learner writes.
+Give a reason for each choice after the attempt. Use one `words` section for the dictionary, with stress where verified, meaning and sound. No new letters. Keep the joined writing from lesson 8 and show the model in italics before the learner writes.
 
 ## Pictures
 
@@ -106,16 +108,18 @@ Anna Ohoiko, [Ukrainian Lessons](https://www.ukrainianlessons.com/), © publishe
 
 On [Wikimedia Commons](https://commons.wikimedia.org/), open each exact file title below. The file pages identify the recordings and credits.
 Playback still needs a listening check, including the ends of words and the vowels in Raptova’s clips.
-
-- Svitlana Churak, Shtooka, CC BY 3.0 US — `Uk-як_справи.ogg`.
-- Halia Raptova, Shtooka, CC BY 3.0 US — `Uk-номер.ogg`, `Uk-не.ogg`, `Uk-а.ogg`, `Uk-мобільний.ogg`, `Uk-звати.ogg`, `Uk-добрий.ogg`, `Uk-до.ogg`, `Uk-побачення.ogg`, `Uk-дуже.ogg`, `Uk-приємно.ogg`, `Uk-нормально.ogg`, `Uk-трохи.ogg`.
+- Svitlana Churak, Shtooka, CC BY 3.0 US — `Uk-як_справи.ogg`, `Uk-яка.ogg`, `Uk-яке.ogg`.
+- Halia Raptova, Shtooka, CC BY 3.0 US — `Uk-номер.ogg`, `Uk-не.ogg`, `Uk-а.ogg`, `Uk-мобільний.ogg`, `Uk-звати.ogg`, `Uk-добрий.ogg`, `Uk-до.ogg`, `Uk-побачення.ogg`, `Uk-дуже.ogg`, `Uk-приємно.ogg`, `Uk-нормально.ogg`, `Uk-трохи.ogg`, `Uk-який.ogg`.
 - Zhenia Muzyka, Shtooka, CC BY 3.0 US — `Uk-Ніна.ogg`.
+- UnconcernedCape, Lingua Libre, CC0 — `LL-Q8798_(ukr)-UnconcernedCape-які.wav`.
+- Tohaomg, Lingua Libre, CC BY-SA 4.0 — `LL-Q8798_(ukr)-Tohaomg-українська.wav`.
+- Po ukraińsku (Andriana), Lingua Libre, CC0 — `LL-Q8798_(ukr)-Po_ukraińsku_(Andriana)-фото-.wav`.
 
-**Missing as separate recordings** — телефону, фото, мене, справи, українська.
+**Missing as separate recordings** — телефону, мене, справи.
 
-**Missing as continuous speech** — every dialogue turn and practice phrase without an exact match above. Keep those lines for reading and live replies. No play control until the sound check passes. A recorded word alone cannot stand for a sentence.
+**Missing as continuous speech** — every dialogue turn and practice phrase without an exact match above. Read these lines live while drafting. Before building, check the public audio for every Ukrainian word and every quiz answer. Each Order line needs its own take. Recordings for FillIn must match the completed text. Every left match needs sound. A single word cannot stand for a sentence.
 
-For exercise 5 use the eleven separate files on [Anna’s numbers page](https://www.ukrainianlessons.com/ph-numbers/), also for every contrast in 1–4. Keep one voice throughout. The four-digit sequences can use consecutive buttons for individual digits. Their full spoken turns are missing. The question-word series is for recall as a set, never a substitute for the phone question.
+For exercise 5 use the eleven separate files on [Anna’s numbers page](https://www.ukrainianlessons.com/ph-numbers/), also for every contrast in 1–4. Keep one voice throughout. In exercise 2 put the number in the question’s audio host as well as in the feedback. In exercise 6 print the two strings side by side and play the digit at the first difference after the choice, or Так for a match. Exercise 8 needs a whole recording for each turn. The separate digits cannot supply it. The question-word series is for recall as a set, never a substitute for the phone question.
 
 ## Language checks
 

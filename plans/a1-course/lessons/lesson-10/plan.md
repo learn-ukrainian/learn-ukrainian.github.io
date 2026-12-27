@@ -20,11 +20,11 @@ Estimated total **48 minutes**. English explanations and directions. Keep the le
 
 ## Conversation
 
-Proposed `main-text` (21 Ukrainian words). The names in the margin identify speakers.
+Proposed `main-text` (23 Ukrainian words). The names in the margin identify speakers.
 
 > **Andrii** — Добрий вечір! Як вас звати?
 >
-> **Nina** — Мене́ звати Ніна.
+> **Nina** — Добрий вечір! Мене́ звати Ніна.
 >
 > **Andrii** — А прізвище?
 >
@@ -32,7 +32,7 @@ Proposed `main-text` (21 Ukrainian words). The names in the margin identify spea
 >
 > **Andrii** — Ніна Коваленко?
 >
-> **Nina** — Так, дякую!
+> **Nina, as Andrii hands her the badge** — Так, дякую!
 >
 > **Nina, aside to Olena** — А хто це?
 >
@@ -48,19 +48,21 @@ Match **Доброго ранку!**, **Добрий день!** and **Добр�
 
 ## Words
 
+Show these names with their English labels before use — Ніна (Nina), Олена (Olena), Андрій (Andrii), Коваленко (Kovalenko) and Мельник (Melnyk).
+
 **To use** — ви, прі́звище, ра́нок, ве́чір, бува́й, приє́мно, теж, норма́льно.
 
 **To understand** — знайо́мий (знайо́ма), ра́дий.
 
 **Returns** — приві́т, як, дя́кувати, зва́ти, день, Украї́на, жі́нка, чолові́к, що, ім'я́, ще, добра́ніч, метро́, рестора́н, мій, столи́ця, мо́ре.
 
-Use жінка and чоловік for the two people in the photograph. Under the travel photos keep Україна, столиця and море as labels. Contrast ім'я and прізвище in the form. Retrieve ще in Ще? and добраніч as a farewell. Ask Що це? over a badge and retrieve мій in Це мій друг. A second Nina can answer Я теж Ніна. The recognition captions are Це мій знайомий and Я радий. Let the photo of a woman prompt recognition of знайома.
+Use жінка and чоловік for the two people in the photograph. Under the travel photos keep Україна, столиця and море as labels. Contrast ім'я and прізвище in the form. After giving her first name, a visitor sees the second blank field and asks **А ще?** Andrii points to the surname field. Bring back **Добраніч!** as a farewell. Ask Що це? over a badge and retrieve мій in Це мій друг. A second Nina can answer Я теж Ніна. For recognition, Olena introduces Andrii with **Це мій знайомий**. Give **Я радий** to Andrii alone and explain that this is the masculine form. Let the photo of a woman prompt recognition of знайома.
 
 ## Exercises
 
 | No. | Type | Aim | Items |
 | --- | --- | --- | ---: |
-| 1 | MatchUpAloud | Connect метро, ресторан, чоловік, жінка, столиця and море to pictures | 6 |
+| 1 | MatchUpAloud | Match метро, ресторан, чоловік, жінка, столиця and море to the letters under six pictures | 6 |
 | 2 | Quiz | Choose ти or ви for a friend, a stranger, two friends together and the desk attendant | 4 |
 | 3 | FillIn | Complete the name question from the relationship and the reply from the speaker | 4 |
 | 4 | GroupSort | Separate arrivals from departures, including Привіт! and Добраніч! | 6 |
@@ -70,7 +72,7 @@ Use жінка and чоловік for the two people in the photograph. Under th
 | 8 | TypeWords | Hear and type ранок, вечір and ви in a new order | 3 |
 | 9 | Quiz | Pick a farewell for a friend and for an unfamiliar adult | 2 |
 
-Give a reason for each choice after the attempt. The dictionary gives stress, meaning and sound. No new letters. Keep the joined writing from lesson 8 and show the model in italics before the learner writes.
+Give a reason for each choice after the attempt. Use one `words` section for the dictionary, with stress where verified, meaning and sound. No new letters. Keep the joined writing from lesson 8 and show the model in italics before the learner writes.
 
 ## Pictures
 
@@ -121,9 +123,9 @@ Playback still needs a listening check, including the ends of words and the vowe
 
 **Missing as separate recordings** — вас, мене, Коваленко, тебе, доброго, ранку, справи, знайома, Мельник.
 
-**Missing as continuous speech** — every dialogue turn and practice phrase without an exact match above. Keep those lines for reading and live replies. No play control until the sound check passes. A recorded word alone cannot stand for a sentence.
+**Missing as continuous speech** — every dialogue turn and practice phrase without an exact match above. Read these lines live while drafting. Before building, check the public audio for every Ukrainian word and every quiz answer. Each Order line needs its own take. Recordings for FillIn must match the completed text. Every left match needs sound. Every sorting tile needs sound. A single word cannot stand for a sentence.
 
-Use Anna alone for the listening choices ти / ви and ранок / вечір. Compare the two name questions on the page, since the recordings have different speakers. Keep the surname off the listening key.
+Use Anna alone for the listening choices ти / ви and ранок / вечір. In exercise 3 compare the name questions in print and play the completed line after the choice. The speakers differ. Keep the surname off the listening key. Exercise 6 needs the four complete captions on the left. Exercise 7 needs all four complete turns, including Nina’s greeting.
 
 ## Language checks
 
