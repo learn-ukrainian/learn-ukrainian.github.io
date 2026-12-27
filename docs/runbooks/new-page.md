@@ -103,7 +103,12 @@ the build, and do not commit it before publication.
 
 ## Teacher reading
 
-Gemini Neon reads the finished page as a teacher. `<page>` is `a1/lesson-NN`, `bio/<slug>` or `hist/<slug>`. `prepare`
+Gemini Neon reads the finished page as a teacher. When Neon wrote or edited the page, `claude-opus-5-6` gives all its
+teacher readings instead, with the same tutor text and the same briefs
+([decision](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14800#issuecomment-8111687284)). Opus must
+not have written, edited or committed the page. `changes.md` (A1: `edit-notes.md`) must then name both on lines of their
+own, `Writer: <model>` and `Editor: <model>`. Below, "Neon" means whichever of the two reads. The teacher may also give the
+final review, but only in a separate session. `<page>` is `a1/lesson-NN`, `bio/<slug>` or `hist/<slug>`. `prepare`
 and `record` need the private tutor text: set `LU_TEACHER_TUTOR_PATH` or add `--tutor <file>`. If you have neither, ask the
 coordinator. The text never goes into the repository. CI checks the digest in `docs/workflow/tutor.sha256`.
 When the tutor text changes, the CTO updates that digest and gives the reason in the same change.
@@ -264,7 +269,7 @@ The coordinator does this, or you when your order says so.
 ## Who decides
 
 - **You:** the text, the exercises and the repairs inside your paths.
-- **Gemini Neon as teacher:** what a learner would stumble over. It judges no recordings.
+- **Gemini Neon as teacher, or Opus in its place:** what a learner would stumble over. It judges no recordings.
 - **The reviewer of record:** whether this exact version is good enough.
 - **The coordinator:** the order of stages, more paths, doubts about the plan, and when a page goes public.
 - **The owner:** changes of the plan, the owner reading and the standing rules.
