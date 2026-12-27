@@ -1,8 +1,0 @@
-{
-  "page": "a1/lesson-07",
-  "url": "https://learn-ukrainian.github.io/a1/lesson-07/",
-  "checked_at": "2026-12-27T15:42:00Z",
-  "fingerprint": "sha256-v2-b64:EJdMEgA47inDc_nCEKcqbQOExzEtZA3WM1zO7IG5SA0",
-  "checked_by": "claude-opus-5-6",
-  "note": "The footer says Version 1.0 at 1280 and 390 px in Chrome. These functions of site/e2e/support/a1-lesson.ts found no fault: openLesson, lookAt and accessibility at both widths, listen and solve with right answers at 1280 px, solve with wrong answers at 390 px. The 27 sound files that the page names are the same as on main by checksum. Not tested: whatever these functions skip, Safari, night colors, listening by ear"
-}

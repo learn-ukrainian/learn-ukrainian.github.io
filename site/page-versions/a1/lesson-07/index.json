@@ -2,18 +2,10 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-07",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "0.9",
     "date": "2026-12-27",
-    "change": "You can hear Mariia’s whole conversation at the café, and how the same words sound as a question, a statement and an exclamation.",
-    "sha256": "8bba651a82813e68cd90b5bd7a8fbd730842278c62e5e5a1201ba47883f0fee7"
+    "change": "We added a lesson on reading signs in town.",
+    "sha256": "3634aa98ee5cd992bb30e25a41d403d9e7be1924bacce58f13f1268c2f019018"
   },
-  "kept": [
-    {
-      "version": "1.0",
-      "date": "2026-12-27",
-      "change": "We added a lesson on reading signs in town.",
-      "sha256": "3634aa98ee5cd992bb30e25a41d403d9e7be1924bacce58f13f1268c2f019018",
-      "state": "former"
-    }
-  ]
+  "kept": []
 }
