@@ -36,7 +36,15 @@ test('a caption or a question cannot get the number of another print', () => {
     expect(what.split(' ')).toEqual(expect.arrayContaining(clue[bare(left)].split(' ')));
   }
   const things = [...pointing.alt.matchAll(/\d(?: is)? ([^,.]+)/g)].map(([, what]) => /man$/.test(what) ? 'Хто' : 'Що');
-  expect(exercises.pointed.map(item => item.answer)).toEqual(things);
+  expect(exercises.pointed.map(question => right(question)[0])).toEqual(things);
+});
+
+test('no button can say Хто or Що before the learner has chosen', () => {
+  render(<Quiz questions={exercises.pointed} englishOnly />);
+  const buttons = () => screen.getAllByRole('button').map(button => button.textContent!.trim()).filter(text => text !== '?');
+  expect(buttons().sort()).toEqual([...Array(4).fill('Хто'), ...Array(4).fill('Що')]);
+  for (const button of screen.getAllByRole('button', { name: 'Хто' })) fireEvent.click(button);
+  expect(buttons().filter(text => /^[▶\s]*(хто|що)$/.test(text))).toHaveLength(4);
 });
 
 test('the listening questions cannot print the number that the learner has to hear', () => {

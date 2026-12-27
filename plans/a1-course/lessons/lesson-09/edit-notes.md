@@ -74,7 +74,7 @@ The colours of the seven doors no longer follow open and closed. The two prints 
 | Suggestion | Why not |
 | --- | --- |
 | Keep the buttons Door A and Door B in a fixed order | The shared exercise mixes all options, so the key never has a fixed place. The letters are painted on the doors. |
-| A number and це in each row of exercise 5 | The recording must say the whole line, and the plan asks for the word alone. The direction now says to work from print 1 to print 4. |
+| A number and це in each row of exercise 5 | Declined at first and taken after the closing reading, see below. |
 | Take мак out of exercise 3 | The approved plan names it there. The picture and the recording carry it. |
 | Move the paper task out of exercise 8 | Directions stand only inside exercises. |
 | Ask in exercise 11 why Nina wants to hear it again | The first question of the exercise already asks what she missed. |
@@ -102,5 +102,18 @@ It covered the changed parts. It ran twice on the same text, because the first a
 | “The visitor” in place of Nina in the third question of exercise 11 | Declined. The next question still asks for the name in Ukrainian letters. |
 | A longer wording of the self-check in exercise 14 | Declined. The table above it says the same. |
 | Дру́зі looks slanted in one phone picture | Not so on the page. The button has the same upright letters as the others. |
+
+### The closing reading
+
+The first closing reading tried the whole page and found one fault.
+
+| Fault | Repair |
+| --- | --- |
+| The play buttons of exercise 5 said що or хто before the learner had chosen | The exercise is a plain choice, “Print 1. ___ це?” to “Print 4. ___ це?”. The word plays only after the answer. This also gives each row its number and це. |
+
+| Suggestion of taste | Decision |
+| --- | --- |
+| The feedback for the way in says the same thing twice | Declined. The learner sees the sentence with the word at its start and at its end. |
+| Exercise 13 does not mention its play buttons | Declined. The buttons explain themselves, and the task can be solved without them. |
 
 Questions for the owner: none

@@ -1,4 +1,3 @@
-import type { FillInQuestionProps } from '../../../../components/FillIn';
 import type { ItemSound } from '../../../../components/SayWord';
 import { scene } from '../../../../trail-post/art/scenes';
 import type { Lesson, LessonPicture } from '../../../../trail-post/lesson/lesson';
@@ -139,12 +138,12 @@ const captions = ([
 }));
 const box: Key[] = ['imia', 'shkola', 'borshch', 'gudzyk'];
 
-const pointed = (['borshch', 'zhinka', 'telefon', 'cholovik'] as const).map((key): FillInQuestionProps => {
+const pointed = (['borshch', 'zhinka', 'telefon', 'cholovik'] as const).map((key, i) => {
+  const who: Choice = ['Хто', 'Хто asks about a person or an animal.'];
+  const what: Choice = ['Що', 'Що asks about a thing.'];
   const person = key === 'zhinka' || key === 'cholovik';
-  return {
-    sentence: '___?', mode: 'form-choice', options: ['Хто', 'Що'], answer: person ? 'Хто' : 'Що', sound: sound(person ? 'khto' : 'shcho'),
-    explanation: `${recordings[key].uk} means “${recordings[key].en}”. ${person ? 'Хто asks about a person or an animal.' : 'Що asks about a thing.'}`,
-  };
+  const [[word, why], other] = person ? [who, what] : [what, who];
+  return ask(`Print ${i + 1}. ___ це?`, person ? 'khto' : 'shcho', [[word, `${recordings[key].uk} means “${recordings[key].en}”. ${why}`], other]);
 });
 
 const slips = [
@@ -315,7 +314,7 @@ export const lesson: Lesson = {
           sounds: byText(...box) } },
         { p: 'The boy walks along the wall with Nina and points at everything he sees. {photo} “What’s this? It’s a photo.” He’s got plenty more questions.' },
         { scene: pointing },
-        { exercise: { kind: 'fill-in', name: 'The boy’s questions', instruction: 'Work from print 1 to print 4. Choose Хто or Що for each, ask the whole question with це aloud and answer it.', items: pointed } },
+        { exercise: { kind: 'quiz', name: 'The boy’s questions', instruction: 'Work from print 1 to print 4. Choose Хто or Що for each, ask the whole question with це aloud and answer it.', questions: pointed } },
         { p: 'His sister has a question of her own. She can’t see her parents.' },
         { table: [
           ['Girl', '{Where} {tato}?', 'Where’s Dad?'], ['Nina', '{He} {tam}.', 'He’s over there.'],
