@@ -29,11 +29,18 @@ const record = z.strictObject({
 }).refine(({ selected, kept }) =>
   new Set([selected, ...kept].map(row => row.sha256)).size === kept.length + 1 &&
   kept.every(row => !row.version.startsWith('draft of ')) &&
-  [selected, ...kept].every(row => (row.version === '0.9' || row.version.startsWith('draft of ')) === !row.proof)
+  // A lesson's former first edition was public as 1.0 without a proof of its own.
+  [selected, ...kept].every(row =>
+    (row.version === '0.9' || row.version.startsWith('draft of ')) === !row.proof ||
+    (english && 'state' in row && row.state === 'former' && row.version === '1.0'))
 );
 function readEdition() {
   try {
-    return record.parse(JSON.parse(readFileSync(file, 'utf8'))).selected;
+    const { selected, kept } = record.parse(JSON.parse(readFileSync(file, 'utf8')));
+    // The publisher refuses a lesson until every required step is proved, so its first edition is 1.0 once it is
+    // public. The index says 0.9, because it is approved before that. Same rule: public_edition in page_versions.py.
+    const first = !kept.some(row => row.state === 'former' && ['0.9', '1.0'].includes(row.version));
+    return english && selected.version === '0.9' && first ? { ...selected, version: '1.0' } : selected;
   } catch (cause) {
     throw new Error(`${page}: missing or invalid version record at ${file}`, { cause });
   }

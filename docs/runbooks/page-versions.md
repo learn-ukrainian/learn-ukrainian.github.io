@@ -5,6 +5,22 @@ Run from the root of a complete, up-to-date dispatch checkout. Each public
 `site/page-versions/PAGE/index.json`. Its selected row supplies the footer.
 The publication flag or lesson route still controls visibility.
 
+## A new A1 lesson is 1.0 from its first minute
+
+Write its index with `--draft`, as below, and leave the number alone. The
+index says 0.9, because the lesson is approved before the publisher can prove
+its steps. The footer says “Version 1.0”. The publisher refuses a lesson with
+a missing, refused or foreign proof, so no reader sees that number too early.
+A build on your own computer shows it as well, but that is not a publication.
+
+The first correction after that is 1.1 and a rewrite is 2.0. `--prepare` and
+`--switch` write the first edition into the list of former editions as 1.0.
+The same first edition is 1.0 again after a rollback.
+
+Lives and history pages keep the number in their index. Many of them were
+public before every step was required, so they stay at 0.9 until somebody
+promotes them.
+
 ## Record the change
 
 Start with the current public edition committed at HEAD. Finish the page,
@@ -19,7 +35,8 @@ run the second command before committing the edits.
 ```
 
 Use `draft` for corrections and `draft-rewrite` for rewrites. Preparation
-keeps the previous public edition from HEAD and writes the new index.
+keeps the previous public edition from HEAD and writes the new index. A lesson
+on main counts as public.
 After 1.0 the new text goes to main as “draft of 1.1” or “draft of 2.0”.
 Keep serving the previous release until promotion. Never publish a draft.
 Include the archive, index, sources and receipts in the same pull request.
@@ -29,6 +46,9 @@ of shared layouts and catalogs. Shared files stay in place. A later receipt
 gets a separate manifest so both readings survive.
 
 ## Promote after the publisher has checked the page
+
+This is for corrections and rewrites of a lesson, and for every number of a
+life or history page. A first lesson needs none of it.
 
 Run on the coordinator's checkout with the publisher's record available.
 Use `correction` for a fix or `rewrite` for a new text.
@@ -72,18 +92,3 @@ one page per pull request. CI checks the files and proof references. The
 publisher must run `.venv/bin/python -m scripts.review.page_versions --publication`
 and confirm the trusted result again before deployment. A refusal keeps
 the current site live.
-
-## What the first 1.0 still needed by hand
-
-A1 lesson 1 on 27 December 2026. This is the list that #14753 automates.
-
-1. Make the checkout complete (`git sparse-checkout disable`) and fetch `origin/main`.
-2. Look up which steps the publisher and the site prove. The Monitor does not show the two lists apart.
-3. Choose the kind (`correction` or `rewrite`), write the sentence and run `--prepare`.
-4. Run the two checks and read the difference: one file, the same `sha256`.
-5. Open the pull request with `Refs` to the page ticket that names the slug. Name a parent ticket in plain words.
-6. Order the Ukrainian reviews at that head. A code review does not count for a page.
-7. Wait for both verdicts and the CI, then enqueue and wait for the merge.
-8. Save the public page before the publication: text, sounds and pictures as checksums.
-9. Ask the coordinator to publish, and wait for the deployment.
-10. Save the public page again at 390 and 1280 pixels, compare, and record the look in another pull request.

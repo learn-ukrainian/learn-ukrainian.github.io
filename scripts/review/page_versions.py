@@ -380,6 +380,22 @@ def _selected(row: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in row.items() if k not in ("state", "bundle_sha256")}
 
 
+def public_edition(page: str, record: dict[str, Any]) -> dict[str, Any]:
+    """The selected edition with the number that readers see. PageVersion.astro applies the same rule.
+
+    The publisher refuses an A1 lesson until every required step is proved, so its first edition is 1.0 as soon
+    as it is public. The index keeps 0.9 for it, because the file is approved before the publisher can prove it.
+    """
+    row = record["selected"]
+    first = not any(r["state"] == "former" and r["version"] in ("0.9", "1.0") for r in record["kept"])
+    return {**row, "version": "1.0"} if page.startswith("a1/") and row["version"] == "0.9" and first else row
+
+
+def _first_lesson(page: str, row: dict[str, Any]) -> bool:
+    """A former first edition of a lesson. The publisher's acceptance is its proof, so it carries none itself."""
+    return page.startswith("a1/") and row["state"] == "former" and row["version"] == "1.0" and "proof" not in row
+
+
 def _restorable(meta: dict[str, Any]) -> None:
     if teacher.BAD_RECORDING_HASHES.keys() & set(meta["files"].values()):
         raise ValueError("withdrawn recording")
@@ -395,7 +411,7 @@ def switch(root: Path, page: str, digest: str) -> None:
     target = next((r for r in index["kept"] if r["sha256"] == digest and r["state"] == "former"), None)
     if not target:
         raise ValueError("not a previously public edition")
-    selected = index["selected"]
+    selected, shown = index["selected"], public_edition(page, index)["version"]
     meta, files = _load(root, page, digest, target.get("bundle_sha256"))
     _restorable(meta)
     current, _ = _snapshot(root, page)
@@ -405,8 +421,10 @@ def switch(root: Path, page: str, digest: str) -> None:
     index["kept"].remove(target)
     if not selected["version"].startswith("draft of "):
         former, writes = _archive(root, page, selected)
-        index["kept"].append(former)
+        index["kept"].append({**former, "version": shown})
     index["selected"] = _selected(target)
+    if _first_lesson(page, target):
+        index["selected"]["version"] = "0.9"  # As it was approved. Readers see 1.0 again.
     writes.update(files)
     writes[INDEX / page / "index.json"] = _encode(index)
     _apply(root, writes, set(map(Path, current["files"])) - files.keys())
@@ -426,7 +444,7 @@ def prepare(root: Path, page: str, kind: str, change: str) -> None:
     changed = digest != old["sha256"]
     if changed and not pending:
         former, writes = _archive(root, page, old)
-        index["kept"].append(former)
+        index["kept"].append({**former, "version": public_edition(page, index)["version"]})
     previous = [r["version"] for r in index["kept"] if r["state"] == "former"]
     if kind in ("draft", "draft-rewrite"):
         if not changed:
@@ -646,14 +664,16 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
         if not _bound(root, row, bundle) or bundle["baseline"] is not None:
             raise ValueError("missing proof or changed release inputs")
     if restore:
-        if restore["state"] != "former" or _selected(restore) != row:
+        if restore["state"] != "former" or _selected(restore) != (
+            public_edition(page, record) if _first_lesson(page, restore) else row
+        ):
             raise ValueError("cannot promote a waiting or modified edition")
         kept.remove(restore)
     if changed and not was_pending:
         if len(record["kept"]) <= len(kept):
             raise ValueError("previous edition missing")
         former = record["kept"][len(kept)]
-        if former["state"] != "former" or _selected(former) != before:
+        if old is None or former["state"] != "former" or _selected(former) != public_edition(page, old):
             raise ValueError("previous edition changed")
         expected, _ = _previous(root, page, before, ref)
         saved, _ = _load(root, page, before["sha256"], former.get("bundle_sha256"))
@@ -665,7 +685,7 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
         raise ValueError("history changed without an exact exchange")
     for item in record["kept"]:
         meta, _ = _load(root, page, item["sha256"], item.get("bundle_sha256"))
-        if item["version"] != "0.9" and not _bound(root, item, meta):
+        if item["version"] != "0.9" and not _first_lesson(page, item) and not _bound(root, item, meta):
             raise ValueError("unbound proof on kept release")
     if restore:
         _check_restored_inputs(root, page, restore, ref)
@@ -818,7 +838,8 @@ Related: docs/runbooks/page-versions.md, scripts.review.teacher_read, #14750""",
         "--draft",
         nargs=2,
         metavar=("PAGE", "SENTENCE"),
-        help="Print a 0.9 record for a public page and change sentence (e.g. a1/lesson-01, default: check all).",
+        help="Print a 0.9 record for a new page and change sentence. The site shows it as 1.0 on a lesson "
+        "(e.g. a1/lesson-01, default: check all).",
     )
     mode.add_argument(
         "--base-ref", help="Verify history and proofs against this Git revision (e.g. origin/main, default: HEAD)."
