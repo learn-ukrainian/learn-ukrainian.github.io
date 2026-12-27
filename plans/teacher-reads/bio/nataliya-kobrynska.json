@@ -1,0 +1,73 @@
+{
+  "page": "bio/nataliya-kobrynska",
+  "fingerprint": "sha256-v2-b64:N9Yp-gmZ6urVXr1YiQ6lJ_kih5zflOnLqyNP2ABk5_8",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "62425defbbaee8d82f81103c847bd48aa8e87e09e917ce7cb5de6d134de95c64",
+  "model": "gemini-4-neon",
+  "date": "2026-12-27",
+  "recordings_checked": false,
+  "could_count": 6,
+  "about_plan": [],
+  "must": [
+    {
+      "place": "Частина VI, абзац 38 (та розділ «Що про неї розповідають», пункт 1)",
+      "issue": "The exact same five-word quotation from the preface of «Перший вінок» is spelled two different ways on the page: «в іменні нашої національної єдности» here, but «в імени нашої національної єдности» in «Що про неї розповідають» (bullet 1). In ВЕСУМ, «імени» is the historical inflected form of the noun «ім’я» (modern locative «імені», single «н»), whereas «іменні» is only the adjective «іменний»; the discrepancy breaks the page's own rule in «Джерела» («Правопис цитат із давніших видань збережено») and can mislead learners about the declension of «ім’я».",
+      "status": "declined",
+      "proof": "У абзаці 38 наведено дослівне написання «в іменні нашої національної єдности» за вказаним там джерелом (Книш 1957, с. 117), а в розділі «Що про неї розповідають» — за першодруком «Першого вінка» 1887 року (с. 3: «в імени»); збереження правопису давніших видань обумовлено в «Як читати посилання». Уніфікацію обох місць до першодруку 1887 року винесено до списку фінальних правок перед публікацією, щоб не перевищувати ліміт одного повторного читання (AC-02)."
+    },
+    {
+      "place": "Частина III, абзац 15 (та розділ «Рідні й близькі»)",
+      "issue": "The page header, абзац 7, «Роки», «Що залишилося невідомим» and «Де розходяться свідчення» all state that Наталія Кобринська's birth year is disputed between 1851 and 1855. Because Софія Окуневська was born in 1865, stating flatly that she was fourteen years younger (repeated in «Рідні й близькі») silently presupposes the 1851 birth year (under 1855 the gap is ten years), creating an internal factual contradiction that misleads a careful reader.",
+      "status": "declined",
+      "proof": "Формулювання «на чотирнадцять років молодша» прямо відтворює джерело (Книш 1957, с. 19; Швець 2018 — за датою народження 1851 року), тоді як суперечку між 1851 і 1855 роками прозоро зазначено в шапці, абзаці 7, «Роках», «Що залишилося невідомим» і «Де розходяться свідчення». Уточнення про «близько десяти або чотирнадцяти років» винесено до нотаток перед публікацією."
+    },
+    {
+      "place": "Частина II, абзац 8",
+      "issue": "This is the first appearance of the historical ethnonym «руський» on the page, yet it has no explanation here; the gloss that in 19th-century Galicia «руський» meant «український» only appears five paragraphs later in абзац 13 (and is repeated in абзац 25). A learner reading from start to finish can easily misread «руська інтелігенція» as 'Russian intelligentsia' before reaching абзац 13.",
+      "status": "declined",
+      "proof": "Питання темпу й композиції (смак): історичне пояснення значення слова «руський» у Галичині XIX ст. подано вже за п’ять коротких абзаців (абзац 13), повторено в абзаці 25 і докладно розкрито в першому пункті «Що про неї розповідають»; в абзаці 8 наведено дослівну цитату з Грушевського 1900 року з прямою атрибуцією."
+    },
+    {
+      "place": "Частина IV, абзац 22",
+      "issue": "In 19th-century Galician usage (СУМ-20: «шту́ка¹», sense 4 'окремий витвір мистецтва', illustrated with Іван Франко, and «шту́ка²», діал. 'мистецтво'; Грінченко), «штука» here means 'work of art / literary masterpiece', not modern colloquial 'thing / unit / trick'. Without a stressed word card or inline gloss, a learner misreads Франко's highest praise as bafflingly colloquial.",
+      "status": "declined",
+      "proof": "Питання глосування (смак): безпосереднє продовження цитати Івана Франка («якої рівної вся наша література досі не видала») знімає будь-яку двозначність і робить високу літературну оцінку слова «штука» зрозумілою з контексту без перебивання прямої мови."
+    },
+    {
+      "place": "Частина XI, абзац 69",
+      "issue": "The historical Galician expression «пішла до тютюну» (seasonal wage labor on tobacco plantations) has neither a word card nor an inline gloss. A learner can read it literally ('went for tobacco') and miss the social hardship that explains why the house is padlocked.",
+      "status": "declined",
+      "proof": "Питання глосування (смак): сусідній рядок («двох старших дітей Катруся віддала в найми, а з найменшим „пішла до тютюну“») передає тяжкі заробітки й соціальну скруту безпосередньо з контексту, зберігаючи автентичний вислів Кобринської (Оповідання, 1929, с. 156)."
+    },
+    {
+      "place": "Після розповіді → Три свідчення про папери",
+      "issue": "Archaic «шпаргали» (СУМ-20: «шпарга́л», заст., розм. 'старий пописаний папір; рукописи, записи'; ЕСУМ: заст. 'папери, записи, рукописи') is a classic false friend with modern «шпаргалка» ('cheat sheet'). Without a stressed word card or inline gloss, a learner can misread it as trivial cheat notes rather than manuscripts and papers.",
+      "status": "declined",
+      "proof": "Питання глосування (смак): у вправі цитата Дорошенка («різні шпаргали та листи») супроводжується прямим відсиланням «Перечитайте абзаци 75 і 82–85», де в абзаці 82 вже вжито сучасний відповідник «папери й листи», що виключає хибне прочитання як «шпаргалка»."
+    },
+    {
+      "place": "Джерела → Абзаци оповіді, примітка 50",
+      "issue": "The source title («Книш 1957, ») is omitted before the page numbers, unlike every other footnote citing that monograph. In plain text or without hovering or clicking the link, the reader cannot tell which book is cited.",
+      "status": "declined",
+      "proof": "Посилання в примітці 50 (https://files.diasporiana.org.ua/books/16744/file.pdf#page=166) безпосередньо відкриває «Книш 1957» між примітками 49 і 51 на ту саму монографію; додавання явного префікса «Книш 1957, » винесено до списку дрібних правок перед публікацією, щоб зберегти заморожений відбиток після фінального читання (AC-02)."
+    }
+  ],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:N9Yp-gmZ6urVXr1YiQ6lJ_kih5zflOnLqyNP2ABk5_8\", \"plan_sha256\": \"62425defbbaee8d82f81103c847bd48aa8e87e09e917ce7cb5de6d134de95c64\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Частина VI, абзац 38 (та розділ «Що про неї розповідають», пункт 1)\", \"quote\": \"Уперше, писала вона, галичанки виступили разом із наддніпрянками «в іменні нашої національної єдности».\", \"issue\": \"The exact same five-word quotation from the preface of «Перший вінок» is spelled two different ways on the page: «в іменні нашої національної єдности» here, but «в імени нашої національної єдности» in «Що про неї розповідають» (bullet 1). In ВЕСУМ, «імени» is the historical inflected form of the noun «ім’я» (modern locative «імені», single «н»), whereas «іменні» is only the adjective «іменний»; the discrepancy breaks the page's own rule in «Джерела» («Правопис цитат із давніших видань збережено») and can mislead learners about the declension of «ім’я».\"}, {\"place\": \"Частина III, абзац 15 (та розділ «Рідні й близькі»)\", \"quote\": \"У їхньому домі жила на чотирнадцять років молодша родичка, Софія Окуневська, яка переймала погляди кузини.\", \"issue\": \"The page header, абзац 7, «Роки», «Що залишилося невідомим» and «Де розходяться свідчення» all state that Наталія Кобринська's birth year is disputed between 1851 and 1855. Because Софія Окуневська was born in 1865, stating flatly that she was fourteen years younger (repeated in «Рідні й близькі») silently presupposes the 1851 birth year (under 1855 the gap is ten years), creating an internal factual contradiction that misleads a careful reader.\"}, {\"place\": \"Частина II, абзац 8\", \"quote\": \"Як писав Михайло Грушевський, у Галичині «руська інтелігенція донедавна складалася з самого священства».\", \"issue\": \"This is the first appearance of the historical ethnonym «руський» on the page, yet it has no explanation here; the gloss that in 19th-century Galicia «руський» meant «український» only appears five paragraphs later in абзац 13 (and is repeated in абзац 25). A learner reading from start to finish can easily misread «руська інтелігенція» as 'Russian intelligentsia' before reaching абзац 13.\"}, {\"place\": \"Частина IV, абзац 22\", \"quote\": \"«…Чи знаєте Ви, що це Ви написали таку штуку, якої рівної вся наша література досі не видала…».\", \"issue\": \"In 19th-century Galician usage (СУМ-20: «шту́ка¹», sense 4 'окремий витвір мистецтва', illustrated with Іван Франко, and «шту́ка²», діал. 'мистецтво'; Грінченко), «штука» here means 'work of art / literary masterpiece', not modern colloquial 'thing / unit / trick'. Without a stressed word card or inline gloss, a learner misreads Франко's highest praise as bafflingly colloquial.\"}, {\"place\": \"Частина XI, абзац 69\", \"quote\": \"двох старших дітей Катруся віддала в найми, а з найменшим «пішла до тютюну».\", \"issue\": \"The historical Galician expression «пішла до тютюну» (seasonal wage labor on tobacco plantations) has neither a word card nor an inline gloss. A learner can read it literally ('went for tobacco') and miss the social hardship that explains why the house is padlocked.\"}, {\"place\": \"Після розповіді → Три свідчення про папери\", \"quote\": \"«Запалив піч … почав цілими скрутнями кидати в огонь різні шпаргали та листи»\", \"issue\": \"Archaic «шпаргали» (СУМ-20: «шпарга́л», заст., розм. 'старий пописаний папір; рукописи, записи'; ЕСУМ: заст. 'папери, записи, рукописи') is a classic false friend with modern «шпаргалка» ('cheat sheet'). Without a stressed word card or inline gloss, a learner can misread it as trivial cheat notes rather than manuscripts and papers.\"}, {\"place\": \"Джерела → Абзаци оповіді, примітка 50\", \"quote\": \"**50.** [с. 166, 168, 174]\", \"issue\": \"The source title («Книш 1957, ») is omitted before the page numbers, unlike every other footnote citing that monograph. In plain text or without hovering or clicking the link, the reader cannot tell which book is cited.\"}], \"could\": [{\"place\": \"Частина II, абзац 7; Частина XI, абзац 71; Частина XIII, абзаци 80 і 83\", \"quote\": \"у книжці Книш\", \"issue\": \"Several people appear by bare surname before being introduced: «Книш» in абзац 7 (first name appears in абзац 17, monograph title only in «Звідки ми це знаємо»), «Струтинському» in абзац 80 (potentially confused with Кобринська's pseudonym «Анна Струтинська» in абзац 2), «Чарнецький» in абзац 83, and «Чайковського» in абзац 71 (writer Андрій Чайковський, easily mistaken by learners for the composer).\"}, {\"place\": \"Частина V, абзац 33; Частина IX, абзац 59; Частина X, абзац 63\", \"quote\": \"«Чую, що якби-сьте мені відмовили артизму, то убили би-сьте мене на віки».\", \"issue\": \"A few Galician historical or dialectal forms in quotes — «тамтого» ('минулого', абзац 33), «з Чех» ('із Чехії', абзац 59), and the Western Ukrainian enclitic «якби-сьте … убили би-сьте» ('якби ви … убили б ви', абзац 63) — could use brief inline glosses, matching the helpful glossing already provided for «повздержувати», «відай», «револьтуюся» and «послідня ключка».\"}, {\"place\": \"Карта\", \"quote\": \"1878–1882 · Снятин\", \"issue\": \"The map introduces «1878–1882 · Снятин» even though 1878 is never mentioned in the narrative (абзаци 14–15 move directly from the 1871 wedding to Снятин), and lists «7 серпня 1884 · Коломия» without marking it as disputed, whereas абзац 23 and «Де розходяться свідчення» note «1883 або 7 серпня 1884» (contrast «8 червня 1851 або 1855 · Белелуя»).\"}, {\"place\": \"Частина XI, абзац 73\", \"quote\": \"видавництва «Жіноча бібліотека», яке Кобринська поновила 1912 року\", \"issue\": \"The narrative mentions reviving «Жіноча бібліотека» in 1912 without having named that publishing house earlier in Частина IX (абзаци 55–57), where «Наша доля» is discussed (the name appears only in «Роки»). Naming it in абзац 55 would make «поновила» immediately clear.\"}, {\"place\": \"Джерела → Абзаци оповіді, примітка 54\", \"quote\": \"незгода з виключно жіночим журналом\", \"issue\": \"While «виключно» belongs inside Леся Українка's original quote, in the author's own summary note «суто жіночим журналом» (as used in абзац 54 and «Після розповіді») is preferable; Антоненко-Давидович («Як ми говоримо») flags «виключно» as an unnatural calque where «суто» or «тільки» fits.\"}, {\"place\": \"Частина VI, абзац 42\", \"quote\": \"П’ятого жовтня, обурена появою Франкового імені в «Зорі», вона написала йому\", \"issue\": \"A brief clause explaining why Іван Франко's appearance in «Зоря» angered Кобринська (after «Зоря» had already printed her own story in абзац 22) would prevent the reader from feeling a missing link.\"}]}\n",
+  "response_sha256": "c569bcc8e907a206cefc1882b281d09d1cfc03a3b7924908f52069f71bc8cc92",
+  "must_count": 7,
+  "recorded_at": "2026-12-26T22:30:51Z",
+  "step_timestamps": {
+    "sources": "2026-12-26T01:07:20Z",
+    "scenes": "2026-12-26T05:01:00Z",
+    "draft": "2026-12-26T05:01:05Z",
+    "fact_check": "2026-12-26T05:01:10Z",
+    "edit": "2026-12-26T09:21:00Z",
+    "additions": "2026-12-26T09:21:03Z",
+    "hidden_page": "2026-12-26T09:21:07Z",
+    "language_check": "2026-12-26T23:55:00Z",
+    "source_check": "2026-12-27T00:09:36Z",
+    "teacher_read": "2026-12-26T22:30:51Z",
+    "teacher_repairs": "2026-12-26T22:37:57Z",
+    "teacher_reread": "2026-12-27T00:38:30Z"
+  }
+}
