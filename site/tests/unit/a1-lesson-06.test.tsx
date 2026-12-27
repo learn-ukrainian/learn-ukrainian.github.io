@@ -25,9 +25,13 @@ describe('The magazine picture index', () => {
     }
   });
 
-  test('a swapped caption would file the pictures under the wrong initials', () => {
+  test('a misplaced card or caption teaches the wrong Ukrainian alphabetical order', () => {
     const { items, correct_order } = task(8, 'order');
     const order = new Intl.Collator('uk');
+    const index = lesson.parts.find(part => part.id === 'alphabet')!;
+    const cards = index.blocks.flatMap(block => 'list' in block ? block.list.map(card => card.text) : []);
+    expect(cards).toHaveLength(15);
+    expect(cards).toEqual([...cards].sort(order.compare));
     expect(correct_order.map(i => items[i])).toEqual([...items].sort(order.compare));
     expect(new Set(items.map(item => item[0])).size).toBe(items.length);
   });
