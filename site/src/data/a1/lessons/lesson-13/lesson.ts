@@ -1,0 +1,309 @@
+import type { FillInQuestionProps } from '../../../../components/FillIn';
+import type { ItemSound } from '../../../../components/SayWord';
+import { scene } from '../../../../trail-post/art/scenes';
+import type { Lesson } from '../../../../trail-post/lesson/lesson';
+import { recordings as first } from '../lesson-01/lesson';
+import { contact, cover, tray } from './pictures';
+
+const anna = 'https://www.ukrainianlessons.com/';
+const commons = 'https://commons.wikimedia.org/wiki/File:';
+const holos = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
+const bare = (text: string) => text.replaceAll('\u0301', '');
+const ohoiko = (uk: string, en: string, page = 'ph-essential') => ({ uk, en, voice: 'anna', source: anna + page + '/' });
+const number = (uk: string, en: string) => ohoiko(uk, en, 'ph-numbers');
+const shtooka = (uk: string, en: string, voice = 'halia') => ({ uk, en, voice, source: commons + 'Uk-' + bare(uk) + '.ogg' });
+const line = (uk: string, en: string) => ({ uk, en, voice: 'female-mezzo-senior-warm', source: holos });
+
+const shared = {
+  ya: first.ya, tak: first.tak, ni: first.ni, try: first.try, sim: first.sim,
+  'mene-zvaty': first['mene-zvaty'], 'duzhe-pryiemno': first['duzhe-pryiemno'],
+};
+export const recordings = {
+  ...shared,
+  nul: number('нуль', 'zero'),
+  odyn: number('оди́н', 'one'),
+  dva: number('два', 'two'),
+  chotyry: number('чоти́ри', 'four'),
+  piat: number("п'ять", 'five'),
+  shist: number('шість', 'six'),
+  visim: number('ві́сім', 'eight'),
+  deviat: number("де́в'ять", 'nine'),
+  desiat: number('де́сять', 'ten'),
+  skilky: ohoiko('Скі́льки?', 'How many?'),
+  'dobryi-vechir': ohoiko('До́брий ве́чір!', 'Good evening!'),
+  'do-pobachennia': ohoiko('До поба́чення!', 'Goodbye!'),
+  'yak-spravy': ohoiko('Як спра́ви?', 'How are you?', 'episode1'),
+  diakuiu: ohoiko('Дя́кую!', 'Thank you!'),
+  which: ohoiko('Яки́й? Яка́? Яке́? Які́?', 'what, which'),
+  mii: ohoiko('мій', 'my'),
+  telefon: ohoiko('телефо́н', 'phone', 'ph-needs'),
+  ne: ohoiko('не', 'not', 'ph-places'),
+  nina: shtooka('Ні́на', 'Nina', 'zhenia'),
+  nomer: shtooka('но́мер', 'number'),
+  mobilnyi: shtooka('мобі́льний', 'mobile'),
+  normalno: shtooka('норма́льно', 'fine'),
+  trokhy: shtooka('тро́хи', 'a little'),
+  foto: { uk: 'фо́то', en: 'photo', voice: 'andriana', source: commons + 'LL-Q8798_(ukr)-Po_ukraińsku_(Andriana)-фото-.wav' },
+  'and-ukrainian': line('А украї́нська?', 'And Ukrainian?'),
+  'phone-question': line('А но́мер телефо́ну?', 'And the phone number?'),
+  give: line('Сім, нуль, два, ві́сім.', 'Seven, zero, two, eight.'),
+  back: line('Сім, нуль, шість, ві́сім?', 'Seven, zero, six, eight?'),
+  correct: line('Ні, не шість, а два.', 'No, not six, two.'),
+};
+type Key = keyof typeof recordings;
+const sound = (key: Key): ItemSound => ({
+  text: recordings[key].uk, url: `/audio/a1/${key in shared ? 'lesson-01' : 'lesson-13'}/${key}.mp3`,
+});
+const cards = (...keys: Key[]) => keys.map(key => ({ ...sound(key), en: recordings[key].en }));
+const byText = (keys: Key[]) => Object.fromEntries(keys.map(key => [recordings[key].uk, sound(key).url]));
+const numbers: Key[] = ['nul', 'odyn', 'dva', 'try', 'chotyry', 'piat', 'shist', 'sim', 'visim', 'deviat', 'desiat'];
+const word = (n: number) => recordings[numbers[n]].uk;
+const dots = numbers.slice(1, 4);
+const turns: Key[] = ['back', 'phone-question', 'correct', 'give'];
+
+function choices(options: string[], answer: string, reasons: string[], key: Key) {
+  return { options: options.map(text => ({ text, correct: text === answer })), optionWhy: reasons, sounds: [sound(key)] };
+}
+
+function hear([n, a, b]: number[], index: number) {
+  const options = [n, a, b];
+  return {
+    question: 'Which number do you hear?',
+    host: { kind: 'audio' as const, label: `number ${index + 1}`, url: sound(numbers[n]).url },
+    ...choices(options.map(String), String(n), options.map(i => i === n
+      ? `${word(n)} means ${recordings[numbers[n]].en}.`
+      : `${i} is ${word(i)}. Anna said ${word(n)} (${n}).`), numbers[n]),
+  };
+}
+
+function count(n: number, a: number, b: number, why: string) {
+  const options = [n, a, b];
+  return {
+    question: 'Скі́льки?', image: tray(n),
+    ...choices(options.map(word), word(n), options.map(i =>
+      i === n ? why : `${word(i)} means ${recordings[numbers[i]].en}. ${why}`), numbers[n]),
+  };
+}
+
+function gap(n: number, position: number, other: string, why: string): FillInQuestionProps {
+  const spelling = bare(word(n));
+  const answer = spelling[position];
+  return {
+    mode: 'orthography', sentence: spelling.slice(0, position) + '___' + spelling.slice(position + 1),
+    answer, options: [answer, other], sound: sound(numbers[n]), optionWhy: [why, why],
+  };
+}
+
+const places = ['First', 'Second', 'Third', 'Fourth'];
+function compare(screen: string, read: string) {
+  const mismatch = [...screen].findIndex((digit, i) => digit !== read[i]);
+  const options = [...places, 'They match'];
+  const why = mismatch < 0
+    ? `Both end in ${screen}. All four digits agree.`
+    : `The first change is at digit ${mismatch + 1}. The screen shows ${word(+screen[mismatch])} (${screen[mismatch]}), but the caller said ${word(+read[mismatch])} (${read[mismatch]}).`;
+  return {
+    question: `Screen **${screen}** · Caller **${read}**`,
+    ...choices(options, places[mismatch] ?? 'They match', options.map((_, i) => {
+      if (i === 4 || i === mismatch) return why;
+      return screen[i] === read[i] ? `Both have ${screen[i]} here. ${why}` : `That digit changes too. ${why}`;
+    }), mismatch < 0 ? 'tak' : numbers[+read[mismatch]]),
+  };
+}
+
+const dictation = [8, 2, 0, 9, 4, 1, 10, 7, 3, 5, 6].map((n, i) => ({
+  prompt: `Word ${i + 1}`, answers: [bare(word(n))], sound: sound(numbers[n]),
+}));
+const rebuild = (key: Key, scrambled: string, explanation: string) => ({
+  scrambled, answer: recordings[key].uk, explanation, sound: sound(key),
+});
+
+export const lesson: Lesson = {
+  number: 13,
+  title: 'My phone number',
+  subtitle: 'Counting to ten and checking a number',
+  description: 'Hear and write the numbers from zero to ten. Catch a wrong digit before a photo goes to the wrong person.',
+  cover: {
+    scene: cover,
+    lead: '{dobryi-vechir} Good evening!',
+    text: [
+      'The map is finished. Olena takes a photo of it, and Nina would like a copy. There are two people called Nina in the evening class. Which one should get the photo?',
+      'You’ll need a pencil and paper. All the phone numbers here are made up, and you’ll see only the last four digits.',
+    ],
+  },
+  sounds: {
+    ...Object.fromEntries((Object.keys(recordings) as Key[]).map(key => [key, sound(key)])),
+    fine: { ...sound('normalno'), text: 'Норма́льно.' },
+    little: { ...sound('trokhy'), text: 'Тро́хи.' },
+  },
+  parts: [
+    {
+      id: 'evening', title: 'The woman in blue',
+      blocks: [
+        { p: 'Olena remembers meeting {nina} (Nina) on the first evening. She was wearing blue then too.' },
+        { table: [
+          ['Nina', '**Мене́ зва́ти Ні́на.**', 'My name is Nina.'],
+          ['Olena', '{duzhe-pryiemno}', 'Nice to meet you!'],
+        ] },
+        { p: 'After {mene-zvaty} (“My name is …”), Nina adds her name. A shorter introduction starts with {ya} (“I”) — **Я Ні́на.** “I’m Nina.”' },
+        { p: 'This evening they already know each other.' },
+        { table: [['Olena', '{yak-spravy}', 'How are you?'], ['Nina', '{fine}', 'Fine.']] },
+        { p: 'Olena wonders how much Ukrainian Nina speaks.' },
+        { table: [['Olena', '{and-ukrainian}', 'And Ukrainian?'], ['Nina', '{little}', 'A little.']] },
+        { p: 'Nina holds up her phone. “My phone” is **мій телефо́н**. On Olena’s screen the {foto} (“photo”) helps her pick the right Nina. Below the name, {mobilnyi} means “mobile”.' },
+        { pictures: [contact('••••')] },
+        { p: 'The picture on the classroom wall has a family of three. How far can you count in Ukrainian from memory?' },
+        { scene: scene('three-sheep') },
+        { exercise: {
+          kind: 'match', name: 'One, two, three',
+          instruction: 'Count the three animals aloud. Tap each word to hear it, then match it to the dots.',
+          pairs: dots.map((key, i) => ({
+            left: recordings[key].uk, right: '●'.repeat(i + 1),
+            why: `${recordings[key].uk} means ${recordings[key].en}. You need ${i + 1} ${i ? 'dots' : 'dot'}.`,
+          })),
+          sounds: byText(dots),
+        } },
+      ],
+    },
+    {
+      id: 'main-text', title: 'Before Olena sends the photo',
+      blocks: [
+        { p: 'The digits are still covered. Nina gives the number, and Olena reads it back. Where does Olena’s version first differ? A finger under each word will help. What would you say in Nina’s place?' },
+        { table: [
+          ['Olena', '**Яки́й но́мер телефо́ну?**'],
+          ['Nina', '**Сім, нуль, два, оди́н.**'],
+          ['Olena', '**Сім, нуль, три, оди́н?**'],
+        ] },
+        { p: 'Here’s what Nina says.' },
+        { table: [
+          ['Nina', '**Ні, не три, а два.**'],
+          ['Olena', '**Сім, нуль, два, оди́н?**'],
+          ['Nina', '**Так, дя́кую!**'],
+        ] },
+        { p: 'Olena asked “What’s the phone number?” Nina said seven, zero, two, one. Olena read back seven, zero, three, one. The third digit would have sent the photo to someone else.' },
+        { p: 'Nina’s {ni} means “no”. Then she puts {ne} (“not”) before the wrong digit and **а** before the right one. “No, not three, two.” Olena tries again. This time Nina says “Yes, thank you!”' },
+      ],
+    },
+    {
+      id: 'contacts', title: 'How many contacts?',
+      blocks: [
+        { pictures: [tray(0), tray(10)] },
+        { p: 'Olena’s phone has room for ten favourite contacts. Each green square with a person in it is one contact. {skilky} means “How many?” The empty screen gives you {nul} (“zero”). When both rows are full, the answer is {desiat} (“ten”).' },
+        { p: 'As Olena fills the spaces, she counts. You can play each group twice, once to hear it and once to count along.' },
+        { words: cards(...numbers.slice(0, 4)) },
+        { words: cards(...numbers.slice(4, 7)) },
+        { words: cards(...numbers.slice(7)) },
+        { exercise: {
+          kind: 'quiz', name: 'Numbers by ear', instruction: 'Listen to Anna and choose the number she says.',
+          questions: [[6, 7, 8], [0, 1, 10], [3, 4, 2], [9, 10, 5], [1, 0, 2], [7, 8, 6],
+            [4, 3, 5], [10, 9, 0], [2, 1, 3], [5, 9, 4], [8, 6, 7]].map(hear),
+        } },
+        { exercise: {
+          kind: 'quiz', name: 'Favourite contacts', instruction: 'Count only the squares with a person. Say the answer and choose the word.',
+          questions: [
+            count(0, 10, 1, 'All the spaces are empty. There are zero contacts.'),
+            count(4, 5, 6, 'The first row has four contacts and one space left.'),
+            count(7, 3, 8, 'Five in the first row and two in the second make seven.'),
+            count(10, 5, 9, 'Both rows are full. Five and five make ten.'),
+            count(9, 1, 10, 'Just one of the ten spaces is empty. That leaves nine contacts.'),
+          ],
+        } },
+      ],
+    },
+    {
+      id: 'digits', title: 'A number one digit at a time',
+      blocks: [
+        { pictures: [contact('7021')] },
+        { p: 'Olena has the right number now. In her question, **но́мер телефо́ну** means “phone number”. It’s useful to remember the two words together. The word for “phone” on its own is {telefon}.' },
+        { p: 'Of the four forms you met in the last lesson, the first goes with {nomer} (“number”).' },
+        { list: cards('which') },
+        { table: [
+          ['How many?', '**Скі́льки? — Де́сять.**', 'Ten.'],
+          ['My number', '**Мій но́мер — сім, нуль, два, оди́н.**', '7021'],
+        ] },
+        { p: 'Ten can tell you how many contacts there are. In a phone number each place holds a single digit from zero to nine. Even if you see 1 followed by 0, that’s **оди́н, нуль**. Leaving out a zero changes the number.' },
+        { heading: 'Two words with an apostrophe' },
+        { words: cards('piat', 'deviat') },
+        { p: "The apostrophe goes just before **я** in both words. In **п'ять** it follows **п**. In **де́в'ять** it follows **в**. The little stroke above **е** marks stress and disappears in everyday writing. The apostrophe stays." },
+        { exercise: {
+          kind: 'fill-in', name: 'One missing character', instruction: 'Choose the letter or apostrophe that completes each word.',
+          items: [
+            gap(5, 1, 'ь', "In п'ять the apostrophe separates п and я. The soft sign comes at the end."),
+            gap(9, 3, 'і', "In де́в'ять the apostrophe goes between в and я."),
+            gap(4, 3, 'і', 'Both vowels after т in чоти́ри are и. The first carries the stress.'),
+            gap(8, 1, 'и', 'Both vowels in ві́сім are і. Each has a dot.'),
+          ],
+        } },
+      ],
+    },
+    {
+      id: 'by-ear', title: 'From ear to paper',
+      blocks: [
+        { p: 'This time the numbers come in a different order. A good way to check your listening is to jot down each figure before you spell the word. At the end you should have every number from 0 to 10 once.' },
+        { exercise: {
+          kind: 'type', name: 'Eleven words', instruction: 'Listen and type the Ukrainian word. Leave off stress marks. Use the apostrophe key for five and nine.',
+          items: dictation, rows: [["'", 'у', 'е', 'н', 'ш'], ['і', 'в', 'а', 'п', 'р', 'о', 'л', 'д'], ['я', 'ч', 'с', 'м', 'и', 'т', 'ь']],
+        } },
+      ],
+    },
+    {
+      id: 'read-back', title: 'Two calls',
+      blocks: [
+        { p: 'You’re looking at the number on a screen while a caller gives you the last four digits. If two digits have traded places, the first difference from the left is the one to catch.' },
+        { exercise: {
+          kind: 'quiz', name: 'Is the screen right?', instruction: 'Read both endings aloud. Choose the first place that differs, or “They match”. The caller has the right number.',
+          questions: [compare('7031', '7021'), compare('7021', '7021'), compare('5804', '5804'), compare('5084', '5804')],
+        } },
+        { heading: 'A note beside the phone' },
+        { p: 'Here are the two corrected endings in figures and in italics. In the second one the eight comes before the zero.' },
+        { table: [['7021', '*сім, нуль, два, один*'], ['5804', "*п'ять, вісім, нуль, чотири*"]] },
+        { p: 'Can you copy both endings on paper in figures and in joined handwriting, as in lesson 8? Then, with the model covered, can you read the words back and check your figures one by one?' },
+      ],
+    },
+    {
+      id: 'words', title: 'Words from this lesson',
+      blocks: [
+        { heading: 'Zero to ten' }, { list: cards(...numbers), columns: 2 },
+        { heading: 'On the phone' },
+        { list: cards('nomer', 'skilky', 'mobilnyi', 'foto', 'mii', 'telefon', 'nina'), columns: 2 },
+        { heading: 'In conversation' },
+        { list: cards('dobryi-vechir', 'mene-zvaty', 'duzhe-pryiemno', 'yak-spravy', 'normalno', 'and-ukrainian', 'trokhy', 'ya', 'ni', 'ne', 'tak', 'diakuiu', 'do-pobachennia') },
+        { exercise: {
+          kind: 'anagram', name: 'Three more spellings', instruction: 'Put the letters in order to spell the word you hear.',
+          items: [
+            rebuild('nul', 'ь у н л', 'Zero ends in a soft sign after л.'),
+            rebuild('chotyry', 'и р ч и т о', 'Four starts with ч and ends in и.'),
+            rebuild('desiat', 'ь с т д я е', 'Ten has я between с and т.'),
+          ],
+        } },
+      ],
+    },
+    {
+      id: 'caller', title: 'Your turn on the phone',
+      blocks: [
+        { p: 'Someone has already taken your name and asks {phone-question} (“And the phone number?”). This call has a new ending. The other person gets one digit wrong.' },
+        { exercise: {
+          kind: 'order', name: 'One wrong digit', instruction: 'Put the question, your answer, the mistaken read-back and your correction in order.',
+          items: turns.map(key => recordings[key].uk), sounds: byText(turns), correct_order: [1, 3, 0, 2],
+          explanation: 'The question asks for the number. You give 7028. The other person says six instead of two in third place, so you correct the six.',
+        } },
+        { heading: 'Can the photo go now?' },
+        { p: 'Back in the evening class, you’re Nina. Your number ends in 7021. Can you answer Olena aloud before you read Nina’s lines below?' },
+        { table: [['Olena', '**Яки́й но́мер телефо́ну?**'], ['Olena', '**Сім, нуль, три, оди́н?**'], ['Olena', '**Сім, нуль, два, оди́н?**']] },
+        { p: 'After the last reply you can say {do-pobachennia} (“Goodbye!”).' },
+        { heading: 'Nina’s lines' },
+        { table: [['1', '**Сім, нуль, два, оди́н.**'], ['2', '**Ні, не три, а два.**'], ['3', '**Так, дя́кую! До поба́чення!**']] },
+        { p: 'A moment later, the map appears on Nina’s phone.' },
+      ],
+    },
+  ],
+  credits: {
+    title: 'Voices and pictures',
+    text: [
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the [numbers](${anna}ph-numbers/), [everyday words and phrases](${anna}ph-essential/), [phone](${anna}ph-needs/), [not](${anna}ph-places/) and [How are you?](${anna}episode1/).`,
+      `For the Shtooka Project, Halia Raptova reads [number](${recordings.nomer.source}), [mobile](${recordings.mobilnyi.source}), [fine](${recordings.normalno.source}) and [a little](${recordings.trokhy.source}). Zhenia Muzyka reads [Nina](${recordings.nina.source}). Nicolas Vion recorded them ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
+      `Po ukraińsku (Andriana) reads [photo](${recordings.foto.source}) for Lingua Libre ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The recordings were trimmed for the lesson.`,
+      `A [computer-made voice](${holos}) reads “And Ukrainian?” and the four lines of the last exercise ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      'Learn Ukrainian drew the illustrations. The three sheep are based on the [toy whistle “Little Ram”](https://honchar.org.ua/collections/detail/1275) by Kupriian Nechyporuk from the Uman district, Cherkasy region, in the Ivan Honchar Museum. The illustrations are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
+    ],
+  },
+};
