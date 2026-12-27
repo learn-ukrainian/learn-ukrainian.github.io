@@ -18,12 +18,18 @@ from scripts.a1_course.page import ACUTE, CYRILLIC, Fault, Page, plain
 
 APOSTROPHE = re.compile("[’ʼ]")  # the word table and VESUM write '
 WORD = re.compile("[А-Яа-яЄєІіЇїҐґЁё\u0301'-]+")
-WHOLE_WORD = re.compile("[А-Яа-яЄєІіЇїҐґЁё\u0301]+(?:['-][А-Яа-яЄєІіЇїҐґЁё\u0301]+)*")  # without a quotation mark at its end
+WHOLE_WORD = re.compile("[А-Яа-яЄєІіЇїҐґЁё\u0301]+(?:['’ʼ-][А-Яа-яЄєІіЇїҐґЁё\u0301]+)*")  # no trailing quotation mark
 VOWEL = re.compile("[аеєиіїоуюя]", re.I)
 GAP = re.compile(r"\S*(?:_|\[blank\])\S*")  # a word with a gap is not a word yet
-DIVIDED = re.compile("(?<=[А-Яа-яЄєІіЇїҐґ\u0301])\\s*·\\s*(?=[А-Яа-яЄєІіЇїҐґ])")  # “мо · ло · ко́” is молоко́
+DIVIDED = re.compile(rf"{WHOLE_WORD.pattern}(?:\s*·\s*{WHOLE_WORD.pattern})+")
 FOREIGN = re.compile("[A-Za-zÀ-ž“”]+")  # Russian letters stay: a word with them is a fault
 COUNTED = re.compile(r"(?<![а-яіїєґ])(?<![а-яіїєґ]')(?:два|дві|три|чотири)[\s-]+[а-яіїєґ]")  # a numeral can move the stress of its noun
+
+
+def _join_syllables(match: re.Match[str]) -> str:
+    """A middle dot also separates job titles. Join only a chain of single syllables."""
+    parts = [part.strip() for part in match[0].split("·")]
+    return "".join(parts) if all(len(VOWEL.findall(part)) == 1 for part in parts) else match[0]
 
 
 def phrases(page: Page) -> list[tuple[str, str]]:
@@ -31,7 +37,7 @@ def phrases(page: Page) -> list[tuple[str, str]]:
     syllables is the whole word, so it needs a dictionary form, a stress and a recording like any other."""
     found: dict[str, str] = {}
     for line in page.lines:
-        for piece in FOREIGN.split(GAP.sub(" ", DIVIDED.sub("", line.text))):
+        for piece in FOREIGN.split(GAP.sub(" ", DIVIDED.sub(_join_syllables, line.text))):
             if CYRILLIC.search(piece):
                 found.setdefault(piece.strip(), line.place)
     return list(found.items())

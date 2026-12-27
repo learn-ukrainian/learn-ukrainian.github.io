@@ -110,6 +110,8 @@
   .scene > * { display: block; width: 100%; height: auto; }
   .cover .scene { transform: rotate(1.2deg); }
   article .scene { max-width: 40rem; margin: 0 0 1.8rem; }
+  .next-picture { flex: none; width: min(24vw, 9rem); }
+  .next-picture .scene { margin: 0; padding: 4px; transform: rotate(-2deg); }
   .pictures {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -465,7 +467,7 @@
     .subtitle { margin-bottom: 1.3rem; }
     .pictures { grid-template-columns: 1fr 1fr; }
     .pictures figure { transform: none !important; padding: 6px; }
-    .pictures figure:nth-child(2) { grid-area: 2 / 1 / 3 / 3; }
+    .pictures figure:nth-child(2):nth-last-child(2) { grid-area: 2 / 1 / 3 / 3; }
     .vowels { grid-template-columns: 1fr 1fr; }
     .two { grid-template-columns: 1fr; }
     section + section, .credits { margin-top: 4rem; }

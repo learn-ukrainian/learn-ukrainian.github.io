@@ -2,9 +2,7 @@
  * Joined Ukrainian handwriting, drawn for this site: width, then one path per pen stroke, in the order of writing.
  * Lines: capitals reach 8, small letters 36, the writing line is 60. Every letter ends
  * where the next one starts, so a word is one joined line.
- * А, М, Т, О, У and К (lesson 1), Н, І, Е, С, Ц and Л (lesson 2), П, Р, И, В, Х and Д (lesson 3) and Б, З, Г, Й, Я
- * and small ь (lesson 4) are the forms of the Ukrainian school; the plan of each lesson in plans/a1-course/lessons names
- * the source.
+ * Lessons 1–6 teach the forms of the Ukrainian school. Each plan in plans/a1-course/lessons names its source.
  */
 const GLYPHS: Record<string, readonly [number, ...string[]]> = {
   а: [38, 'M24 41 C23 37 20 36 17 36 C11 36 8 42 8 49 C8 56 11 60 15 60 C20 60 24 51 26 36 V53 C26 58 28 60 31 60 C34 60 36 57 38 53'],
@@ -22,56 +20,56 @@ const GLYPHS: Record<string, readonly [number, ...string[]]> = {
   б: [30, 'M22 42 C21 38 19 36 16 36 C10 36 7 42 7 49 C7 56 10 60 14 60 C20 60 23 55 23 48 C23 40 17 34 17 24 C17 14 22 8 31 10'],
   в: [30, 'M10 42 C16 34 23 22 23 14 C23 10 21 8 18 8 C12 8 10 16 10 24 V50 C10 57 12 60 16 60 C22 60 25 54 25 47 C25 40 22 36 18 36 C14 36 11 38 10 42'],
   г: [28, 'M8 41 C9 38 12 36 15 36 C19 36 21 38 21 41 C21 47 9 49 9 55 C9 58 11 60 15 60 C20 60 24 57 28 53'],
-  ґ: [26, 'M0 53 C3 49 4 42 6 39 C9 34 15 35 15 40 C15 45 7 48 7 54 C7 62 18 62 26 53', 'M13 36 C17 38 20 36 21 29'],
+  ґ: [25, 'M10 36 V51 C10 57 8 60 5 60 C2 60 1 58 1 56 C5 63 17 60 25 53', 'M10 36 C14 38 20 38 24 33'],
   д: [34, 'M24 41 C23 37 20 36 17 36 C11 36 8 42 8 49 C8 56 11 60 15 60 C20 60 24 51 26 36 V72 C26 83 24 88 19 88 C15 88 13 85 13 81 C13 73 23 64 34 53'],
   е: [25, 'M8 51 C15 51 22 47 22 41 C22 38 20 36 17 36 C11 36 7 42 7 49 C7 56 10 60 14 60 C19 60 22 57 25 53'],
-  є: [25, 'M0 53 C2 52 4 50 4 48 C4 35 16 34 19 40 C15 34 4 35 4 48 C4 62 18 62 25 53', 'M5 48 C9 45 12 50 16 47'],
-  ж: [50, 'M3 41 C6 34 15 35 15 46 C15 57 7 63 2 57', 'M24 36 V60', 'M15 48 H33', 'M43 41 C40 34 33 36 33 47 C33 62 43 62 50 53'],
+  є: [25, 'M22 42 C21 38 19 36 16 36 C10 36 7 42 7 49 C7 56 10 60 14 60 C19 60 22 57 25 53', 'M7 48 H19'],
+  ж: [56, 'M6 41 C11 32 18 36 18 47 C18 58 10 63 5 56', 'M27 36 V60', 'M17 52 L38 44', 'M49 41 C47 32 37 36 37 48 C37 62 49 63 56 53'],
   з: [30, 'M8 41 C9 38 12 36 15 36 C19 36 22 39 22 43 C22 50 17 55 11 57 C17 56 21 60 21 68 C21 80 18 88 13 88 C9 88 7 85 7 81 C7 73 18 63 30 53'],
   и: [37, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 49 25 36 V53 C25 58 27 60 30 60 C33 60 35 57 37 53'],
   і: [22, 'M10 36 V53 C10 58 12 60 15 60 C18 60 20 57 22 53', 'M10 26 h.1'],
-  ї: [21, 'M0 53 C3 49 6 42 7 36 V54 C7 61 14 61 21 53', 'M3 26 h.1', 'M12 26 h.1'],
+  ї: [22, 'M10 36 V53 C10 58 12 60 15 60 C18 60 20 57 22 53', 'M5 26 h.1', 'M15 26 h.1'],
   й: [37, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 49 25 36 V53 C25 58 27 60 30 60 C33 60 35 57 37 53', 'M12 23 C13 30 22 30 23 23'],
   л: [32, 'M0 53 C0 58 2 60 6 60 C11 60 15 49 18 36 V53 C18 58 20 60 23 60 C27 60 29 57 32 53'],
   н: [37, 'M10 36 V60', 'M10 48 H25', 'M25 36 V53 C25 58 27 60 30 60 C33 60 35 57 37 53'],
   п: [40, 'M10 36 V60 V50 C12 42 16 36 21 36 C25 36 26 39 26 43 V53 C26 58 28 60 31 60 C35 60 37 57 40 53'],
   р: [40, 'M10 36 V84 V50 C12 42 16 36 21 36 C25 36 26 39 26 43 V53 C26 58 28 60 31 60 C35 60 37 57 40 53'],
   с: [25, 'M22 42 C21 38 19 36 16 36 C10 36 7 42 7 49 C7 56 10 60 14 60 C19 60 22 57 25 53'],
-  ф: [44, 'M0 53 C2 52 4 50 4 48 C4 34 18 33 20 44 C20 36 5 33 4 48 C4 62 18 63 20 51', 'M20 22 V82', 'M20 45 C22 33 37 33 37 47 C37 63 22 62 20 51 C24 62 38 61 44 53'],
+  ф: [46, 'M23 41 C20 31 7 36 7 48 C7 62 20 64 23 55 C24 50 24 46 23 41', 'M23 41 C26 31 39 36 39 48 C39 62 26 64 23 55 C22 50 22 46 23 41', 'M23 36 V88', 'M34 59 C39 58 43 56 46 53'],
   х: [35, 'M4 41 C6 37 8 36 10 36 C14 36 16 42 16 48 C16 56 14 60 10 60 C7 60 5 58 4 55', 'M29 41 C28 37 26 36 23 36 C18 36 16 42 16 48 C16 56 19 60 23 60 C28 60 32 57 35 53'],
   ц: [43, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 49 25 36 V53 C25 58 27 60 29 60 C32 60 33.5 57 34 53 V66 C34 70 32 72.5 29.5 72.5 C27 72.5 26 70 27 67.5 C29 63.5 37 61 43 53'],
-  ч: [33, 'M0 53 C3 49 6 42 7 36 C5 45 7 50 12 50 C17 50 19 45 20 36 V54 C20 61 27 61 33 53'],
-  ш: [51, 'M0 53 C3 49 6 42 7 36 V51 C7 62 20 62 22 48 V36 V51 C22 62 35 62 37 48 V36 V54 C37 61 44 61 51 53'],
-  щ: [51, 'M0 53 C3 49 6 42 7 36 V51 C7 62 20 62 22 48 V36 V51 C22 62 35 62 37 48 V36 V57 C39 61 43 60 43 66 C43 74 36 74 37 67 C38 61 46 58 51 53'],
+  ч: [37, 'M10 36 V40 C10 46 12 48 16 48 C21 48 24 41 25 36 V53 C25 58 27 60 30 60 C33 60 35 57 37 53'],
+  ш: [57, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 49 25 36 V53 C25 58 27 60 30 60 C35 60 38 49 40 36 V53 C40 58 42 60 46 60 C50 60 54 57 57 53'],
+  щ: [58, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 49 25 36 V53 C25 58 27 60 30 60 C35 60 38 49 40 36 V53 C40 58 42 60 44 60 C47 60 48.5 57 49 53 V71 C49 76 47 79 44.5 79 C42 79 41 76 42 73 C44 67 52 61 58 53'],
   ь: [23, 'M10 36 V53 C10 58 12 60 16 60 C21 60 23 57 23 53 C23 49 20 47 17 47 C14 47 12 48 10 50'],
-  ю: [44, 'M0 53 C3 49 6 42 7 36 V60 V48 H18', 'M28 36 C21 36 18 42 18 48 C18 55 22 60 28 60 C34 60 38 54 38 48 C38 41 34 36 28 36'],
+  ю: [41, 'M10 36 V60', 'M10 48 H22', 'M37 42 C36 38 34 36 31 36 C25 36 22 42 22 49 C22 56 26 60 30 60 C36 60 38 54 38 47 C38 45 38 43 37 42'],
   я: [36, 'M0 53 C0 58 2 60 5 60 C11 60 19 47 24 36 C21 36 19 36 17 36 C11 36 8 39 8 42 C8 46 11 48 15 48 C19 48 22 44 24 36 V53 C24 58 26 60 29 60 C32 60 34 57 36 53'],
   Б: [47, 'M19 8 V44 C19 55 16 60 11 60 C6 60 3 58 3 53', 'M7 21 C3 14 5 8 14 8 H42', 'M19 36 C22 32 26 31 30 31 C39 31 43 37 43 44 C43 54 36 60 29 60 C25 60 23 58 22 55'],
   В: [47, 'M19 8 V44 C19 55 16 60 11 60 C6 60 3 58 3 53', 'M7 22 C7 13 14 8 25 8 C35 8 40 12 40 19 C40 27 33 31 25 32 C36 32 43 37 43 46 C43 55 36 60 29 60 C25 60 23 58 22 55'],
   Г: [42, 'M19 8 V44 C19 55 16 60 11 60 C6 60 3 58 3 53', 'M7 21 C3 14 5 8 14 8 H42'],
-  Ґ: [40, 'M20 17 C19 33 19 46 14 55 C10 62 3 60 3 53', 'M7 22 C12 11 24 19 35 14 V5'],
+  Ґ: [38, 'M20 8 V44 C20 55 17 60 11 60 C6 60 3 58 3 53', 'M20 8 C25 10 32 10 37 5'],
   Д: [52, 'M21 8 V42 C21 52 17 60 10 60 C5 60 5 54 10 54 C17 54 22 60 34 60 C43 60 48 50 48 34 C48 18 40 8 25 8 C16 8 8 12 5 20'],
   Е: [36, 'M31 18 C31 11 27 8 22 8 C15 8 11 14 11 21 C11 28 16 32 23 32 C12 32 5 40 5 48 C5 56 10 60 18 60 C26 60 32 57 36 53'],
-  Є: [40, 'M35 17 C31 5 6 7 5 35 C5 62 29 66 38 50', 'M6 34 C12 30 18 38 26 33'],
-  Ж: [70, 'M5 17 C9 6 24 9 24 33 C24 54 11 65 4 54', 'M34 9 V60', 'M24 34 H44', 'M62 17 C58 6 44 9 44 34 C44 61 60 65 68 52'],
+  Є: [36, 'M31 18 C31 11 28 8 23 8 C12 8 5 24 5 40 C5 53 10 60 18 60 C26 60 32 57 36 53', 'M6 34 H26'],
+  Ж: [73, 'M5 17 C9 5 25 4 25 30 C25 55 12 67 4 54', 'M35 8 V60', 'M24 40 L46 28', 'M65 17 C62 3 45 5 45 34 C45 60 60 66 73 53'],
   З: [42, 'M7 17 C9 11 14 8 20 8 C28 8 32 13 32 19 C32 27 25 32 16 33 C27 33 34 38 34 46 C34 55 27 60 18 60 C11 60 7 57 6 52'],
   И: [57, 'M4 17 C7 11 9 8 13 8 C16 8 17 11 17 15 V48 C17 56 20 60 25 60 C33 60 40 40 43 8 V53 C43 58 45 60 49 60 C53 60 55 57 57 53'],
   І: [26, 'M3 17 C9 17 15 13 20 8 V44 C20 55 17 60 11 60 C6 60 3 58 3 53'],
-  Ї: [32, 'M5 25 C5 15 15 13 27 13 C22 28 23 44 17 54 C12 62 3 60 4 52', 'M14 4 h.1', 'M25 4 h.1'],
+  Ї: [30, 'M3 17 C9 17 15 13 20 8 V44 C20 55 17 60 11 60 C6 60 3 58 3 53', 'M14 4 h.1', 'M26 4 h.1'],
   Й: [57, 'M4 17 C7 11 9 8 13 8 C16 8 17 11 17 15 V48 C17 56 20 60 25 60 C33 60 40 40 43 8 V53 C43 58 45 60 49 60 C53 60 55 57 57 53', 'M25 4 C26 9 35 9 36 4'],
   Л: [48, 'M2 53 C2 58 5 60 10 60 C20 60 29 34 34 8 V53 C34 58 36 60 40 60 C43 60 46 57 48 53'],
   Н: [52, 'M3 17 C9 17 15 13 20 8 V44 C20 55 17 60 11 60 C6 60 3 58 3 53', 'M20 34 C32 33 43 22 45 13 C46 10 44 8 42 8 C39 8 37 12 37 18 V53 C37 58 39 60 43 60 C47 60 50 57 52 53'],
   П: [54, 'M19 8 V44 C19 55 16 60 11 60 C6 60 3 58 3 53', 'M40 8 V53 C40 58 42 60 45 60 C49 60 52 57 54 53', 'M7 22 C3 14 5 8 14 8 H54'],
   Р: [46, 'M19 8 V44 C19 55 16 60 11 60 C6 60 3 58 3 53', 'M7 22 C7 13 14 8 25 8 C36 8 42 13 42 20 C42 27 36 32 29 31'],
   С: [36, 'M31 18 C31 11 28 8 23 8 C12 8 5 24 5 40 C5 53 10 60 18 60 C26 60 32 57 36 53'],
-  Ф: [56, 'M27 8 V60', 'M27 19 C18 9 5 15 5 29 C5 44 20 47 27 38', 'M27 19 C36 9 49 15 49 29 C49 44 34 47 27 38', 'M18 60 H36'],
+  Ф: [59, 'M29 15 C23 0 7 9 7 26 C7 45 23 48 29 34 C32 25 30 18 29 15', 'M29 15 C35 0 51 9 51 26 C51 45 35 48 29 34 C26 25 28 18 29 15', 'M29 9 V48 C29 60 16 65 12 54 C23 64 41 57 59 53'],
   Х: [50, 'M4 17 C7 11 10 8 14 8 C22 8 25 20 25 34 C25 50 21 60 13 60 C8 60 5 57 4 53', 'M47 17 C45 11 42 8 37 8 C29 8 25 20 25 34 C25 50 30 60 38 60 C43 60 47 57 50 53'],
   Ц: [63, 'M4 17 C7 11 9 8 13 8 C16 8 17 11 17 15 V48 C17 56 20 60 25 60 C33 60 40 40 43 8 V53 C43 58 45 60 48 60 C51 60 52.5 57 53 53 V68.5 C53 73 51 75.5 48.5 75.5 C46 75.5 45 73 46 70 C48 65.5 57 61 63 53'],
-  Ч: [48, 'M4 17 C7 7 15 7 14 18 C12 36 27 41 35 26 V8 V52 C35 61 42 61 48 53'],
-  Ш: [76, 'M4 18 C7 7 15 7 15 18 V44 C15 63 34 62 37 42 V8 V44 C37 63 56 62 60 42 V8 V52 C60 61 69 61 76 53'],
-  Щ: [76, 'M4 18 C7 7 15 7 15 18 V44 C15 63 34 62 37 42 V8 V44 C37 63 56 62 60 42 V8 V56 C62 61 67 60 67 66 C67 75 59 75 60 67 C61 61 70 58 76 53'],
+  Ч: [53, 'M4 17 C7 11 9 8 13 8 C16 8 17 11 17 15 V27 C17 34 20 37 25 37 C33 37 36 19 36 8 V53 C36 58 38 60 42 60 C46 60 50 57 53 53'],
+  Ш: [78, 'M4 17 C7 11 9 8 13 8 C16 8 17 11 17 15 V48 C17 56 20 60 25 60 C33 60 37 40 37 8 V48 C37 56 40 60 45 60 C53 60 59 40 59 8 V53 C59 58 61 60 66 60 C70 60 75 57 78 53'],
+  Щ: [83, 'M4 17 C7 11 9 8 13 8 C16 8 17 11 17 15 V48 C17 56 20 60 25 60 C33 60 37 40 37 8 V48 C37 56 40 60 45 60 C53 60 59 40 59 8 V53 C59 58 61 60 65 60 C68 60 72 57 74 53 V71 C74 76 72 79 69.5 79 C67 79 66 76 67 73 C69 67 77 61 83 53'],
   Ь: [40, 'M4 18 C7 7 15 7 15 18 V44 C15 64 36 63 35 47 C34 34 20 33 15 42'],
-  Ю: [62, 'M6 17 C9 7 15 7 15 17 C15 32 14 46 11 60', 'M14 35 H27', 'M42 8 C31 8 27 22 27 34 C27 48 32 60 42 60 C52 60 57 47 57 34 C57 21 52 8 42 8'],
+  Ю: [70, 'M3 17 C9 17 15 13 20 8 V44 C20 55 17 60 11 60 C6 60 3 58 3 53', 'M20 34 H34', 'M50 8 C40 8 34 21 34 36 C34 52 39 60 49 60 C58 60 64 48 64 32 C64 17 59 8 50 8'],
   Я: [52, 'M2 53 C2 58 5 60 9 60 C19 60 34 34 38 10 C34 8 31 8 28 8 C18 8 13 14 13 21 C13 29 18 33 24 33 C32 33 37 22 38 10 V53 C38 58 40 60 44 60 C47 60 50 57 52 53'],
 };
 
@@ -80,6 +78,24 @@ const GLYPHS: Record<string, readonly [number, ...string[]]> = {
  * stay as they are until that lesson has a new edition; then this table and handwritingImage go.
  */
 const FORMER_GLYPHS: typeof GLYPHS = {
+  ґ: [26, 'M0 53 C3 49 4 42 6 39 C9 34 15 35 15 40 C15 45 7 48 7 54 C7 62 18 62 26 53', 'M13 36 C17 38 20 36 21 29'],
+  Ґ: [40, 'M20 17 C19 33 19 46 14 55 C10 62 3 60 3 53', 'M7 22 C12 11 24 19 35 14 V5'],
+  ф: [44, 'M0 53 C2 52 4 50 4 48 C4 34 18 33 20 44 C20 36 5 33 4 48 C4 62 18 63 20 51', 'M20 22 V82', 'M20 45 C22 33 37 33 37 47 C37 63 22 62 20 51 C24 62 38 61 44 53'],
+  Ф: [56, 'M27 8 V60', 'M27 19 C18 9 5 15 5 29 C5 44 20 47 27 38', 'M27 19 C36 9 49 15 49 29 C49 44 34 47 27 38', 'M18 60 H36'],
+  щ: [51, 'M0 53 C3 49 6 42 7 36 V51 C7 62 20 62 22 48 V36 V51 C22 62 35 62 37 48 V36 V57 C39 61 43 60 43 66 C43 74 36 74 37 67 C38 61 46 58 51 53'],
+  Щ: [76, 'M4 18 C7 7 15 7 15 18 V44 C15 63 34 62 37 42 V8 V44 C37 63 56 62 60 42 V8 V56 C62 61 67 60 67 66 C67 75 59 75 60 67 C61 61 70 58 76 53'],
+  ш: [51, 'M0 53 C3 49 6 42 7 36 V51 C7 62 20 62 22 48 V36 V51 C22 62 35 62 37 48 V36 V54 C37 61 44 61 51 53'],
+  Ш: [76, 'M4 18 C7 7 15 7 15 18 V44 C15 63 34 62 37 42 V8 V44 C37 63 56 62 60 42 V8 V52 C60 61 69 61 76 53'],
+  ч: [33, 'M0 53 C3 49 6 42 7 36 C5 45 7 50 12 50 C17 50 19 45 20 36 V54 C20 61 27 61 33 53'],
+  Ч: [48, 'M4 17 C7 7 15 7 14 18 C12 36 27 41 35 26 V8 V52 C35 61 42 61 48 53'],
+  ж: [50, 'M3 41 C6 34 15 35 15 46 C15 57 7 63 2 57', 'M24 36 V60', 'M15 48 H33', 'M43 41 C40 34 33 36 33 47 C33 62 43 62 50 53'],
+  Ж: [70, 'M5 17 C9 6 24 9 24 33 C24 54 11 65 4 54', 'M34 9 V60', 'M24 34 H44', 'M62 17 C58 6 44 9 44 34 C44 61 60 65 68 52'],
+  ї: [21, 'M0 53 C3 49 6 42 7 36 V54 C7 61 14 61 21 53', 'M3 26 h.1', 'M12 26 h.1'],
+  Ї: [32, 'M5 25 C5 15 15 13 27 13 C22 28 23 44 17 54 C12 62 3 60 4 52', 'M14 4 h.1', 'M25 4 h.1'],
+  є: [25, 'M0 53 C2 52 4 50 4 48 C4 35 16 34 19 40 C15 34 4 35 4 48 C4 62 18 62 25 53', 'M5 48 C9 45 12 50 16 47'],
+  Є: [40, 'M35 17 C31 5 6 7 5 35 C5 62 29 66 38 50', 'M6 34 C12 30 18 38 26 33'],
+  ю: [44, 'M0 53 C3 49 6 42 7 36 V60 V48 H18', 'M28 36 C21 36 18 42 18 48 C18 55 22 60 28 60 C34 60 38 54 38 48 C38 41 34 36 28 36'],
+  Ю: [62, 'M6 17 C9 7 15 7 15 17 C15 32 14 46 11 60', 'M14 35 H27', 'M42 8 C31 8 27 22 27 34 C27 48 32 60 42 60 C52 60 57 47 57 34 C57 21 52 8 42 8'],
   в: [28, 'M0 53 C9 46 17 28 16 17 C15 9 8 11 8 22 V49 C8 56 11 60 15 60 C21 60 23 54 23 50 C23 43 17 40 12 43 C15 49 21 53 28 53'],
   д: [31, 'M0 53 C2 52 3 51 3 48 C4 35 16 35 20 40 C16 35 3 35 3 49 C3 62 17 63 20 48 V37 V69 C20 83 6 83 6 75 C6 68 18 64 31 53'],
   е: [24, 'M0 53 C8 52 18 47 17 41 C16 34 4 35 4 49 C4 62 17 62 24 53'],
@@ -123,11 +139,14 @@ const UP_TO_CURVE = 'M0 53 C4 50 7 45 9 41 C11 37 13 36 16 36 C19 36 21 38 22 42
 const UP_TO_OVAL = 'M0 53 C5 50 8 45 10 41 C12 37 14 36 17 36 C20 36 23 37 24 41';
 const UP_TO_WAVE = 'M0 53 C3 50 6 45 8 41';
 const LEADS: Record<string, string> = {
+  щ: UP_TO_STEM, ґ: UP_TO_STEM, ф: 'M0 53 C6 50 6 36 15 36 C19 36 22 38 23 41',
+  ю: UP_TO_STEM, ї: UP_TO_STEM, ш: UP_TO_STEM, ч: UP_TO_STEM, є: UP_TO_CURVE,
+  ж: 'M0 53 C3 50 4 44 6 41',
   а: UP_TO_OVAL, д: UP_TO_OVAL,
   о: UP_TO_CURVE, с: UP_TO_CURVE,
   е: 'M0 53 C3 53 5 52 8 51',
   в: 'M0 53 C4 51 8 46 10 42',
-  х: 'M0 53 C3 50 1 45 4 41', ж: 'M0 53 C2 50 1 45 3 41',
+  х: 'M0 53 C3 50 1 45 4 41',
   т: UP_TO_STEM, у: UP_TO_STEM, к: UP_TO_STEM, і: UP_TO_STEM, н: UP_TO_STEM, ц: UP_TO_STEM, п: UP_TO_STEM, р: UP_TO_STEM, и: UP_TO_STEM,
   й: UP_TO_STEM, ь: UP_TO_STEM,
   б: UP_TO_CURVE,
@@ -141,25 +160,25 @@ const OPEN: typeof GLYPHS = {
   в: [30, 'M10 42 C16 34 23 22 23 14 C23 10 21 8 18 8 C12 8 10 16 10 24 V50 C10 57 12 60 15 60 C20 60 23 55 23 50 C23 46 20 43 16 43 C19 45 23 43 26 42'],
   ь: [30, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 55 23 50 C23 46 20 43 16 43 C19 45 23 43 26 42'],
 };
-/** о and an open в or ь end near the middle line, so the next letter is reached from there. */
-const HIGH_END = /[овь]/;
+/** о, ю and an open в or ь end near the middle line, so the next letter is reached from there. */
+const HIGH_END = /[овью]/;
 const ACROSS_TO_STEM = 'M-4 42 C-1 46 5 43 10 36';
 const ACROSS_TO_OVAL = 'M-4 42 C1 45 7 42 10 39 C12 37 14 36 17 36 C20 36 23 37 24 41';
 const ACROSS_TO_CURVE = 'M-4 42 C1 45 6 42 9 39 C11 37 13 36 16 36 C19 36 21 38 22 42';
 const ACROSS_TO_WAVE = 'M-4 42 C0 46 5 45 8 41';
 const LEADS_AFTER_HIGH: Record<string, string> = {
+  щ: ACROSS_TO_STEM, ґ: ACROSS_TO_STEM, ф: ACROSS_TO_CURVE,
+  ю: ACROSS_TO_STEM, ї: ACROSS_TO_STEM, ш: ACROSS_TO_STEM, ч: ACROSS_TO_STEM, є: ACROSS_TO_CURVE,
+  ж: 'M-4 42 C0 46 4 44 6 41',
   а: ACROSS_TO_OVAL, д: ACROSS_TO_OVAL,
   о: ACROSS_TO_CURVE, с: ACROSS_TO_CURVE,
   е: 'M-4 42 C-2 47 3 51 8 51',
   в: 'M-4 42 C0 46 6 46 10 42',
-  х: 'M-4 42 C-1 45 1 44 4 41', ж: 'M-4 42 C-1 45 1 44 3 41',
+  х: 'M-4 42 C-1 45 1 44 4 41',
   т: ACROSS_TO_STEM, у: ACROSS_TO_STEM, к: ACROSS_TO_STEM, і: ACROSS_TO_STEM, н: ACROSS_TO_STEM, ц: ACROSS_TO_STEM, п: ACROSS_TO_STEM, р: ACROSS_TO_STEM, и: ACROSS_TO_STEM,
   й: ACROSS_TO_STEM, ь: ACROSS_TO_STEM,
   б: ACROSS_TO_CURVE,
   г: ACROSS_TO_WAVE, з: ACROSS_TO_WAVE,
-  // These are not redrawn yet. This lead takes the place of their own one, which starts at the writing line, and is 3 wider.
-  ї: 'M-7 42 C-4 46 2 43 7 36', ч: 'M-7 42 C-4 46 2 43 7 36', ш: 'M-7 42 C-4 46 2 43 7 36', щ: 'M-7 42 C-4 46 2 43 7 36', ю: 'M-7 42 C-4 46 2 43 7 36',
-  є: 'M-7 42 C-4 45 4 44 4 48', ф: 'M-7 42 C-4 45 4 44 4 48',
 };
 /**
  * Letters that end with no stroke to the right. The pen is lifted, and a stroke from their foot on the writing line leads
@@ -168,17 +187,18 @@ const LEADS_AFTER_HIGH: Record<string, string> = {
  */
 const FEET: Record<string, readonly [foot: number, width: number]> = {
   Б: [29, 47], В: [29, 47], Г: [11, 37], Д: [34, 52], З: [18, 38], І: [11, 26], О: [16, 36], Р: [11, 38], У: [30, 46],
+  Ґ: [11, 37], Ї: [11, 26], Ю: [49, 70],
   б: [14, 30],
 };
 /**
- * л, м, я and ґ start low, so о, в and ь are joined to them from the foot too, and в and ь stay closed. Between the oval and
+ * л, м, я and ґ start low, so о, ю, в and ь are joined to them from the foot too, and в and ь stay closed. Between the oval and
  * the hook of the next letter is a little room; when they touch, о looks like а.
  */
 const LOW_START = /[лмяґ]/;
-const LOW_FEET: typeof FEET = { о: [14, 31], в: [16, 33], ь: [16, 29] };
+const LOW_FEET: typeof FEET = { о: [14, 31], в: [16, 33], ь: [16, 29], ю: [30, 47] };
 
-/** These begin on the right of an oval. After о, в, ь, б and a capital the pen stops at the oval and is lifted. */
-const OVAL = /[адосб]/;
+/** These begin on the right of an oval. After о, ю, в, ь, б and a capital the pen stops at the oval and is lifted. */
+const OVAL = /[адосбєф]/;
 
 /** Printed letters: width, then for each stroke its path and the place of its number. */
 const PRINT: Record<string, readonly [number, ...(readonly [string, number, number])[]]> = {
@@ -231,7 +251,8 @@ export function strokeTimes(strokes: Stroke[]) {
 
 /** The stroke that leads from one letter to the next one, whose own first stroke is known, and the width of the first. */
 function join(before: string, char: string, own: string, width: number): [lead: string, width: number] {
-  const foot = FEET[before] ?? (LOW_START.test(char) ? LOW_FEET[before] : undefined);
+  // Leave the two dots of ї clear of the bowl of Р.
+  const foot = before === 'Р' && char === 'ї' ? [11, 42] : FEET[before] ?? (LOW_START.test(char) ? LOW_FEET[before] : undefined);
   if (!foot) {
     const lead = (HIGH_END.test(before) ? LEADS_AFTER_HIGH : LEADS)[char] ?? '';
     // The curve of an open в or ь already rises there; the lead to е still goes down to its middle.
@@ -263,10 +284,9 @@ export function layoutHandwriting(text: string, print = false, glyphs = GLYPHS) 
       const next = text[index + 1] ?? '';
       const glyph = (glyphs === GLYPHS && /[а-яґєії]/.test(next) && !LOW_START.test(next) && OPEN[char]) || glyphs[char];
       if (!glyph) throw new Error(`No handwriting for "${char}".`);
-      const [width, first, ...rest] = glyph;
-      const [lead, taken] = /[ .]/.test(before) ? ['', last] : join(before, char, first, last);
-      const own = lead.startsWith('M-7') ? first.replace(/ C[^C]*/, '') : first;
-      x += taken - last + (own === first ? 0 : 3);
+      const [width, own, ...rest] = glyph;
+      const [lead, taken] = /[ .]/.test(before) ? ['', last] : join(before, char, own, last);
+      x += taken - last;
       const lifted = OVAL.test(char) && (HIGH_END.test(before) || before in FEET);
       // The last two curves of a lead to an oval go over its top and back; a lifted pen does not write them.
       const front = lifted ? [lead.split(' C').slice(0, -2).join(' C'), own] : [lead ? lead + own.replace(/^M[-\d.]+ [-\d.]+/, '') : own];
