@@ -294,13 +294,15 @@ LIVE_CHECK_REQUIRED_KEYS = frozenset({"page", "url", "checked_at", "fingerprint"
 LIVE_CHECK_OPTIONAL_KEYS = frozenset({"checked_by", "note"})
 LIVE_CHECK_ALLOWED_KEYS = LIVE_CHECK_REQUIRED_KEYS | LIVE_CHECK_OPTIONAL_KEYS
 MUST_ALLOWED_KEYS = frozenset({"place", "issue", "quote", "status", "proof", "before_count", "correct_before", "excerpt_counts", "added", "added_before"})
-# One quotation of a reader, with the quotations inside it, or the word that marks the ones that count.
+# One quotation of a reader, with the quotations inside it, or the word that marks the ones that count. A straight mark
+# opens an inner quotation before a word, or unless the text before it can end one or a joining mark follows.
 QUOTATION_RE = re.compile(
-    r'(?<!\w)"(?!\s)((?:[^"]|(?<=[\s("])"(?!\s)[^"]+(?<!\s)"(?!\w))+)(?<!\s)"(?!\w)|'
+    r'(?<!\w)"(?!\s)((?:[^"]|(?<![\w\u0301])(?:"(?=\w)|(?<![.,;:!?…)\]»”])"(?![\w\s/|,;.]))[^"]+(?<!\s)"(?!\w))+)'
+    r'(?<!\s)"(?!\w)|'
     r'“((?:[^“”]|“[^“”]*”)+)”|«((?:[^«»]|«[^«»]*»)+)»|Quote:'
 )
 # What a reader puts between two places of the page: a mark, or a label such as "feedback:" after a bracket.
-JOINING = r'(?:[/|—…()\[\]"“”«»]|\.{3}|(?<=\()\w+:)'
+JOINING = r'(?:[/|—…()\[\]"“”«»]|\.{3}|(?<=[(\[])\w+:)'
 MIN_PROOF_LEN = 12
 VACUOUS_PROOFS = frozenset(
     {
@@ -3226,9 +3228,15 @@ def _named_pieces(point: dict[str, Any] | str, pieces: object) -> list[str]:
     named = [_quote_text(piece) for piece in pieces]
     if isinstance(point, str):
         quotations: set[str] = set()
+        start = 0
         for match in QUOTATION_RE.finditer(point):
-            quotations = quotations | {match[match.lastindex]} if match.lastindex else set()
-        return named if quotations.issuperset(pieces) else []
+            if match.lastindex:
+                quotations.add(match[match.lastindex])
+            else:
+                quotations, start = set(), match.end()
+        # A mark that belongs to no quotation means that one was read only in part.
+        unpaired = re.search('["“”«»]', QUOTATION_RE.sub("", point[start:]))
+        return named if not unpaired and quotations.issuperset(pieces) else []
     around = rf"(?:\s|{JOINING})*"
     joined = around + rf"\s*{JOINING}{around}".join(re.escape(piece) for piece in pieces) + around
     return named if pieces and re.fullmatch(joined, point["quote"]) else []

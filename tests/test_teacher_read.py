@@ -2,6 +2,8 @@
 
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -111,12 +113,33 @@ def test_quotations_marked_as_the_quote_come_before_the_others(tmp_path: Path) -
     ('""Pen" is "new"" / "Goodbye?" ("Top line")', '"Pen" is "new"', True),
     ('""Pen" is "new"" / "Goodbye?" ("Top line")', "Goodbye?", True),
     ('""Pen" is "new"" / "Goodbye?" ("Top line")', "Top line", True),
+    ('"Top line ["pen"] ends."', "pen", False),
+    ('"Top line ["pen"] ends."', 'Top line ["pen"] ends.', True),
+    ('"Top line—"pen" ends."', "pen", False),
+    ('"Top line—"pen" ends."', 'Top line—"pen" ends.', True),
+    ('"Top line:"pen" ends."', 'Top line:"pen" ends.', True),
+    ('"Top line!"/"[Goodbye]","вона́"/"pen"', "Top line!", True),
+    ('"Top line!"/"[Goodbye]","вона́"/"pen"', "[Goodbye]", True),
+    ('"Top line!"/"[Goodbye]","вона́"/"pen"', "вона́", True),
+    ('"Top line!"/"[Goodbye]","вона́"/"pen"', "pen", True),
+    ('"Top line!"/"[Goodbye]"', 'Top line!"/"[Goodbye]', False),
+    ('"Top line "pen" ends.', "pen", False),
+    ("“Top “line “pen” ends” now.”", "line “pen” ends", False),
     ("“Goodbye” / “Quote: Top line”", "Goodbye", True),
     ("“Goodbye” / “Quote: Top line”", "Quote: Top line", True),
 ])
 def test_only_a_whole_quotation_of_the_sentence_counts(quoted: str, piece: str, accepted: bool) -> None:
     """Defect class: a mark or a label inside a quotation cuts it, so a part passes and the whole is refused."""
     assert bool(tr._named_pieces(f"The word “new” is new. Quote: {quoted}", [piece])) is accepted
+
+
+def test_many_quoted_words_do_not_stop_the_reading_of_a_sentence() -> None:
+    """Defect class: a quotation without its last mark doubles the work with each word quoted inside it."""
+    script = (
+        "from scripts.review import teacher_read as tr\n"
+        "assert not tr._named_pieces('Quote: \"' + 'a \"b\" ' * 2000, ['b'])"
+    )
+    subprocess.run([sys.executable, "-c", script], cwd=tr.ROOT, check=True, timeout=30)
 
 
 @pytest.mark.parametrize(("option", "status", "new_page", "accepted"), [
@@ -152,7 +175,8 @@ def test_must_without_words_is_refused(point: object) -> None:
      ["Is this a pen?", "Goodbye [correct]", "Top line", "Nina says there."]),
     ("Is this a pen? | From the other chair | Goodbye |", ["Is this a pen?", "From the other chair", "Goodbye"]),
     ("From the other chair (feedback: d)", ["From the other chair", "d"]),
-], ids=["dash", "options-and-feedback", "table", "feedback-repeats-its-label"])
+    ("Is this a pen? [choice: Goodbye / Top line]", ["Is this a pen?", "Goodbye", "Top line"]),
+], ids=["dash", "options-and-feedback", "table", "feedback-repeats-its-label", "choice"])
 def test_places_that_the_reader_joined_are_proved_piece_by_piece(
     tmp_path: Path, quote: str, pieces: list[str], status: str
 ) -> None:
