@@ -1,6 +1,5 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import FillIn from '@site/src/components/FillIn';
 import { QuizQuestion } from '@site/src/components/Quiz';
 import { exercises, lesson } from '@site/src/data/a1/lessons/lesson-19/lesson';
 
@@ -36,22 +35,26 @@ test('a change of listener cannot give away the notebook answer or mark the wron
   });
 });
 
-test('each noun accepts only its matching form of their and plays the whole corrected phrase after a choice', () => {
+test('their photo rules out a plural reading before the choice and every answer plays its corrected phrase', () => {
   const gaps = exercises[2];
-  if (gaps.kind !== 'fill-in') throw new Error('Missing caption exercise');
+  if (gaps.kind !== 'quiz') throw new Error('Missing caption exercise');
   const phrases = ['ї́хній син', 'ї́хня до́нька', 'ї́хнє фо́то', 'ї́хні ді́ти'];
-  expect(gaps.items.map(item => item.sound.text).sort()).toEqual([...phrases].sort());
-  for (const item of gaps.items) {
+  expect(gaps.questions.map(item => item.sounds[0].text).sort()).toEqual([...phrases].sort());
+  for (const item of gaps.questions) {
     for (const choice of item.options) {
       play.mockClear();
-      const { container, unmount } = render(<FillIn englishOnly items={[item]} />);
+      const { container, unmount } = render(<QuizQuestion {...item}
+        options={item.options.map(o => o.text)} correctIndex={item.options.findIndex(o => o.correct)} />);
+      expect(container.querySelector('[data-say]')).toBeNull();
+      if (item.sounds[0].text === 'ї́хнє фо́то') expect(container).toHaveTextContent(/one photo/i);
       expect(play).not.toHaveBeenCalled();
-      fireEvent.click(screen.getByRole('button', { name: choice }));
-      const correct = phrases.includes(item.sentence.replace('___', choice));
-      const feedback = container.querySelector('[data-activity="fillin-feedback"]');
+      fireEvent.click(screen.getByRole('button', { name: choice.text }));
+      const label = item.question.slice(item.question.indexOf('___'));
+      const correct = phrases.includes(label.replace('___', choice.text));
+      const feedback = container.querySelector('[data-activity="quiz-feedback"]');
       expect(feedback).toHaveAttribute('data-correct', String(correct));
       expect(feedback).toHaveTextContent(item.optionWhy[item.options.indexOf(choice)]);
-      expect(play.mock.calls.map(([clip]) => clip.url)).toEqual([item.sound.url]);
+      expect(play.mock.calls.map(([clip]) => clip.url)).toEqual([item.sounds[0].url]);
       unmount();
     }
   }
@@ -63,7 +66,7 @@ test('the listening quiz cannot substitute the wrong voice prompt, meaning or re
   const answers = hearing.questions.map(question => {
     if (!('host' in question)) throw new Error('No prompt before answering');
     const [answer] = question.sounds;
-    expect(question.host.url).toBe(answer.url);
+    expect(question.host).toMatchObject({ kind: 'audio', url: answer.url });
     const right = question.options.filter(o => o.correct).map(o => o.text);
     expect(right).toEqual([{ його́: 'his', її́: 'her', ї́хній: 'their' }[answer.text as 'його́' | 'її́' | 'ї́хній']]);
     return right[0];

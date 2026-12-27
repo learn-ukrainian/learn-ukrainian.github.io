@@ -99,6 +99,11 @@ const cousins = card(4, 4, 592, 468, paper) + card(16, 16, 568, 444, 'var(--art-
   + at(168, 105, petro, 1.48) + at(432, 117, olha, 1.35)
   + at(168, 325, boy, 1.39) + at(432, 341, girl, 1.23);
 
+export const family: DrawnScene = {
+  width: 600, height: 476, svg: cousins,
+  alt: 'Petro and Olha in the back row. Their teenage son is below Petro on the left and their daughter below Olha on the right.',
+};
+
 type Parent = 'petro' | 'olha' | 'both';
 type Child = 'son' | 'daughter' | 'both';
 const choose = (which: Parent | Child) => which === 'both' ? [168, 432]
@@ -134,7 +139,8 @@ export const cover: DrawnScene = {
   width: 800, height: 520, svg: desk + slip(43, 3, backs) + slip(419, -4, backs),
   alt: 'An open album. Andrii, Sofiia and Iryna are on the left. A couple with two older children are on the right. Two strips lie loose below the empty slots.',
 };
+const stamp = (x: number) => at(x, 34, dot(0, 0, 14, pine) + flower(0, 0), 2);
 export const spread: DrawnScene = {
-  width: 800, height: 520, svg: desk + slip(43, 2, flower(169, 34)) + slip(419, -3, flower(139, 34) + flower(199, 34)),
+  width: 800, height: 520, svg: desk + slip(43, 2, stamp(169)) + slip(419, -3, stamp(129) + stamp(209)),
   alt: 'Two empty slots. The strip with one flower belongs under the photo with one child. The strip with two flowers belongs under the photo with two children.',
 };
