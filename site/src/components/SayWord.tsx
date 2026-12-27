@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { getPageClipPlayer, type ClipPlaybackState } from '../lib/audio/clip-playback';
+import type { ClipPlaybackState } from '../lib/audio/clip-playback';
+import { playSound } from './playSound';
 import styles from './SayWord.module.css';
 import { ukrainianLang } from './utils';
+
+export { playSound };
 
 /** One recording. Exercises play it after an answer; exercises by ear also play it before. */
 export interface ItemSound {
@@ -9,14 +12,6 @@ export interface ItemSound {
   url: string;
   /** The Ukrainian word or phrase that is heard. */
   text: string;
-}
-
-/** Plays one recording through the page's shared player, so only one voice speaks at a time. */
-export function playSound(url: string | undefined, onChange: (state: ClipPlaybackState) => void = () => {}): number | null {
-  if (!url) return null;
-  const result = getPageClipPlayer().play({ url }, { onStateChange: onChange });
-  if (!result.ok) onChange('error');
-  return result.ok ? result.token : null;
 }
 
 export interface SayWordProps {
