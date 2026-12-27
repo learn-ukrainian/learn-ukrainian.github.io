@@ -40,7 +40,10 @@ Use `correction` for a fix or `rewrite` for a new text.
 The first proved edition is 1.0. After 1.0 a correction gives 1.1 and a
 rewrite gives 2.0. The number follows the highest proved edition even after
 a rollback. The version step follows publication. Neither it nor the later
-live check counts toward its own result. Missing proof, a different input
+live check counts toward its own result. The publisher proves the readings,
+verdicts, approvals and sound runs. The files and recorded times on this
+checkout prove the other steps, and `teacher_read` checks them against
+`origin/main`, so fetch it first. Missing proof, a different input
 or an unknown result stops promotion. Complete the missing checks and run
 the command again. Never edit a number or copy another edition's approval.
 
