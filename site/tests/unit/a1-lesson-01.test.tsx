@@ -364,22 +364,37 @@ describe('A1 lesson 1: handwriting', () => {
   test('defect class: a taught letter does not reach the next one, whichever two a later lesson writes together', () => {
     const numbers = (d: string) => d.match(/-?[\d.]+/g)!.map(Number);
     const small = Object.keys(LETTER_DRAWINGS).map((capital) => capital.toLowerCase());
-    expect(small).toEqual(expect.arrayContaining([...'амтоукілцнсепривхд']));
+    expect(small).toEqual(expect.arrayContaining([...'амтоукілцнсепривхдбзгйяь']));
     for (const one of small) {
       for (const two of small.filter((letter) => letter !== 'х')) { // х begins with a stroke of its own
         const [first, both] = [one, one + two].map((text) => layoutHandwriting(text).strokes);
         const [x, y] = numbers(both[first.length].d);
-        const gaps = first.map(({ d, x: left }) => Math.hypot(numbers(d).at(-2)! + left - x - both[first.length].x, numbers(d).at(-1)! - y));
+        // The oval of ь closes on its stem, so the next letter leaves from the side of the oval and not from the end.
+        const ends = first.flatMap(({ d, x: left }) => (one === 'ь' ? d.match(/C[^MLCVHh]+/g)! : [d]).map((part) => [numbers(part).at(-2)! + left, numbers(part).at(-1)!]));
+        const gaps = ends.map(([endX, endY]) => Math.hypot(endX - x - both[first.length].x, endY - y));
         expect(Math.min(...gaps), one + two).toBeLessThan(1);
       }
     }
   });
 
-  test('defect class: the guide of a letter is cut by the edge of its drawing, or capital Р closes on its stem', () => {
+  test('defect class: a word that ends in б has a loose stroke to a letter that isn’t there, or б loses it before a letter', () => {
+    const strokes = (text: string) => layoutHandwriting(text).strokes.length;
+    expect([strokes('хліб') - strokes('хлі'), strokes('добрий') - strokes('дорий'), strokes('б')]).toEqual([1, 2, 2]);
+  });
+
+  test('defect class: о before л, м or я is closed by the next letter and reads as а', () => {
+    const room = (one: string, two: string) => layoutHandwriting(one + two).width - layoutHandwriting(one).width - layoutHandwriting(two).width;
+    for (const letter of 'лмя') expect(room('о', letter) - room('а', letter), `о${letter}`).toBeGreaterThan(6);
+  });
+
+  test.each([
+    { letters: 'ПРИВХД', words: ['хто', 'він', 'вода', 'привіт'], figures: 6 * 4 + 4 },
+    { letters: 'ГЗБЙЯЬ', words: ['хліб', 'магазин', 'добрий'], figures: 6 * 4 - 1 + 3 }, // ь has no capital
+  ])('defect class: the guide of a letter is cut by the edge of its drawing, or capital Р closes on its stem, $letters', ({ letters, words, figures }) => {
     const numbers = (d: string) => d.match(/-?[\d.]+/g)!.map(Number);
-    const { container } = render(<HandwritingGuide letters={letterGuides('П', 'Р', 'И', 'В', 'Х', 'Д')} words={['хто', 'він', 'вода', 'привіт']} />);
+    const { container } = render(<HandwritingGuide letters={letterGuides(...letters)} words={words} />);
     const drawings = [...container.querySelectorAll('svg[role="img"]')];
-    expect(drawings).toHaveLength(6 * 4 + 4);
+    expect(drawings).toHaveLength(figures);
     for (const drawing of drawings) {
       const label = drawing.getAttribute('aria-label')!;
       const [left, top, width, height] = drawing.getAttribute('viewBox')!.split(' ').map(Number);
