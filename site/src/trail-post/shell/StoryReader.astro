@@ -60,7 +60,10 @@ const imageProps = ({ file, width, height, alt }: Story['opening']) => ({
         <figure class="front">
           <div class="plate">
             <Fragment set:html={portrait} />
-            <img {...imageProps(opening)} loading="lazy" />
+            <picture>
+              {opening.width > 360 && <source media="(max-width: 760px) and (max-resolution: 2dppx)" srcset={'/covers' + Astro.url.pathname.replace(/\/$/, '') + '.webp'} />}
+              <img {...imageProps(opening)} loading="eager" fetchpriority="high" />
+            </picture>
           </div>
           <figcaption set:html={opening.caption} />
         </figure>
