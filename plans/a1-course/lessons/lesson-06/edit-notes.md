@@ -33,3 +33,9 @@ The first reading covered the two magazine photos, all thirteen exercises and th
 - The alphabet has a second name, абе́тка. It now has its own gloss. The letter Є appears in є́вро, the same example as on the first lesson’s letter card.
 - The written caption gives the form Ки́єві. The quiz asks for the name on the map, Ки́їв, which learners can hear. The recap connects жи́ти to живу́ in the caption.
 - The farewell is in the printed conversation. The last question asks for the word that comes before it in Mariia’s reply. The learner can check the answer against the conversation and hear Так.
+
+## Edition 1.1 audio
+
+- Andrii’s recorded turns use Puck and Mariia’s use Leda. Exercise 1 plays the complete replies and Exercise 11 plays Mariia’s complete lines at the counter. Exercise 12 plays the words tested in the quiz while the call is in print.
+- The alphabet exchange, the late call and the last reply in the short photo exchange appear in print. The separate recording of the word for “alphabet” uses a different stress from the one taught here. See `voices.tsv` for the reasons and sources.
+- Mariia’s standalone farewell uses the Leda take from lesson 8.
