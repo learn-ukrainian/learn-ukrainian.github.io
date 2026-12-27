@@ -59,7 +59,10 @@ discards the draft without listing it as a former public edition.
 ```
 
 Stop on any error. Never restore withdrawn audio or add an entry to
-`before-check.json`. A changed shared input needs a fresh review. Ask the
+`before-check.json`. For a public life or history lesson whose pre-check
+entry has retired, the teacher check uses the former 0.9 on the base branch.
+Keep its files byte-for-byte, including the announcement and pictures.
+A hidden page needs a new reading. A changed shared input needs a fresh review. Ask the
 coordinator before adding more than 30 MB. Inspect the built page at 390
 and 1280 pixels and check that only the selected edition appears. Submit
 one page per pull request. CI checks the files and proof references. The
