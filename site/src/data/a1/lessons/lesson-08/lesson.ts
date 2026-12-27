@@ -13,6 +13,8 @@ const ohoiko = (uk: string, en: string, page: string) => ({ uk, en, voice: 'anna
 const halia = (uk: string, en: string) => ({
   uk, en, voice: 'halia', source: commons + 'Uk-' + uk.replaceAll('́', '').replace('’', "'") + '.ogg',
 });
+const holos = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
+const line = (uk: string, en: string) => ({ uk, en, voice: 'female-contralto-adult-even', source: holos });
 const own = {
   tse: ohoiko('це', 'this, this is', 'ph-language/'),
   ty: ohoiko('ти', 'you (one friend)', 'ph-essential/'),
@@ -29,19 +31,25 @@ const own = {
   moia: halia('моя́', 'my'),
   moie: halia('моє́', 'my'),
   moi: halia('мої́', 'my'),
-  stolytsia: halia('столи́ця', 'capital city'),
+  stolytsia: line('Ки́їв — столи́ця.', 'столи́ця · capital city'),
+  father: line('Це мій та́то.', 'This is my dad.'),
+  pet: line('Це мій кіт!', 'That’s my cat!'),
+  signature: line('Мене́ зва́ти Марі́я.', 'My name is Mariia.'),
+  home: line('Моє́ мі́сто — Ки́їв.', 'My city is Kyiv.'),
   malenkyi: halia('мале́нький', 'small'),
-  more: halia('мо́ре', 'sea'),
+  more: { uk: 'мо́ре', en: 'sea', voice: 'tohaomg', source: commons + 'LL-Q8798_(ukr)-Tohaomg-Жовте_море.wav' },
   rechennia: halia('ре́чення', 'sentence'),
   tekst: halia('текст', 'text'),
   slovo: ohoiko('сло́во', 'word', 'ph-language/'),
   zvaty: halia('зва́ти', 'to call'),
-  imia: halia('ім’я́', 'first name'),
-  alfavit: halia('алфа́віт', 'alphabet'),
+  imia: { uk: 'ім’я́', en: 'first name', voice: 'svitlana', source: commons + 'Uk-ім’я.ogg' },
+  alfavit: line('Це алфа́віт.', 'алфа́віт · alphabet'),
   vkhid: halia('вхід', 'entrance'),
-  vykhid: halia('ви́хід', 'exit'),
+  vykhid: line('Ви́хід там.', 'The exit is over there.'),
+  open: line('Магази́н відчи́нено.', 'The shop is open.'),
+  closed: line('Кафе́ зачи́нено.', 'The café is closed.'),
   mariia: { uk: 'Марі́я', en: 'Mariia', voice: 'zhenia', source: commons + 'Uk-Марія.ogg' },
-  dobranich: { uk: 'Добра́ніч!', en: 'Good night!', voice: 'tohaomg', source: commons + 'LL-Q8798_(ukr)-Tohaomg-добраніч.wav' },
+  dobranich: line('Добра́ніч, дру́зі!', 'Good night, friends!'),
 };
 const again = {
   mama: first.mama, tato: first.tato, kit: first.kit, ya: first.ya, khto: first.khto, de: first.de,
@@ -182,13 +190,13 @@ const groups = {
     { text: recordings.vykhid.uk, why: 'The exit is the way out.' },
   ],
   'Open or closed': [
-    { text: 'відчи́нено', why: 'The café is open.' },
-    { text: 'зачи́нено', why: 'The café is closed.' },
+    { text: recordings.open.uk, why: 'The shop is open.' },
+    { text: recordings.closed.uk, why: 'The café is closed.' },
   ],
   'Facilities': [{ text: recordings.tualet.uk, why: 'This sign marks the toilet.' }],
   'A late message': [{ text: recordings.dobranich.uk, why: 'Добра́ніч! means “Good night!” People say it at bedtime.' }],
 };
-const signSounds = Object.fromEntries(cards('vkhid', 'vykhid', 'tualet', 'dobranich').map(({ text, url }) => [text, url]));
+const signSounds = Object.fromEntries(cards('vkhid', 'vykhid', 'tualet', 'open', 'closed', 'dobranich').map(({ text, url }) => [text, url]));
 
 export const exercises = { photo, shapes, slips, names, stress, gaps, wall, talk, sample, groups };
 
@@ -226,16 +234,16 @@ export const lesson: Lesson = {
         { scene: scene('family-photo') },
         { p: 'The first picture is a family portrait in a frame. Under it lies a loose snapshot from Mariia’s childhood. Andrii recognises the cat straight away. Who did it belong to? And where’s Mariia?' },
         { pictures: [prints.family] },
-        { p: 'Andrii points first to the woman, then to the man. Mariia is the child on the far right.' },
+        { p: 'Andrii points first to the woman, then to the man. Mariia is the child on the far right. The two buttons play her lines about her dad and her cat in a computer-made voice.' },
         { table: [
           ['Andrii', '**Хто це?**', 'Who’s this?'],
           ['Mariia', '**Це моя́ ма́ма.**', 'This is my mum.'],
           ['Andrii', '**А це?**', 'And this one?'],
-          ['Mariia', '**Це мій та́то.**', 'This is my dad.'],
+          ['Mariia', '{father}', 'This is my dad.'],
           ['Andrii', '**А де ти?**', 'And where are you?'],
           ['Mariia', '**А це я!**', 'And that’s me!'],
           ['Andrii', '**А кіт?**', 'And the cat?'],
-          ['Mariia', '**Це мій кіт!**', 'That’s my cat!'],
+          ['Mariia', '{pet}', 'That’s my cat!'],
         ] },
         { p: 'Andrii points to the next person and asks **А це?** (“And this one?”). The little word {vowel-a} means “and” here.' },
         { row: [sound('khto'), sound('tse'), sound('de'), sound('ty'), sound('ya')] },
@@ -249,7 +257,7 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'The magazine’s printed label says {imia} for “first name”. Mariia copies the word by hand onto a slip of paper. The apostrophe between **м** and **я** stays in handwriting too.' },
         { pictures: [{ src: written('ім’я'), alt: 'The word for first name in joined handwriting', caption: 'The apostrophe sits above the line.' }] },
-        { p: 'Beside the family picture is a view across the river. Andrii pauses with his pencil in the air. **Як писа́ти сло́во?** “How do you write a word?” Mariia opens the magazine to the page with the alphabet, {alfavit} in Ukrainian. She shows him how to join the letters of {misto} (“city”).' },
+        { p: 'Beside the family picture is a view across the river. Andrii pauses with his pencil in the air. **Як писа́ти сло́во?** “How do you write a word?” Mariia opens the magazine at the alphabet. {alfavit} means “This is the alphabet.” She shows him how to join the letters of {misto} (“city”).' },
         { list: cards('yak', 'pysaty', 'slovo') },
         { p: 'Some small letters in italics look much like handwriting. The **т** in *місто* has two round arches. The **и** in *писати* is open at the top.' },
         { p: 'Two more prints show two friends, {druzi}, and the cat. Mariia has written **га́рний кіт**, “a beautiful cat”. In *гарний* the **г** looks like a short wave. On Mariia’s slip below, the handwritten **д** has a loop below the line.' },
@@ -264,7 +272,7 @@ export const lesson: Lesson = {
       id: 'names', title: 'A name and a place',
       blocks: [
         { pictures: [{ ...prints.city, caption: '**Ки́їв — столи́ця.** Kyiv is the capital.' }] },
-        { p: 'The city is {kyiv} and the country is {ukraina} (Ukraine). The word {stolytsia} means “capital city”. In this caption the dash stands where English has “is”.' },
+        { p: '{stolytsia} The city is {kyiv} and the country is {ukraina} (Ukraine). The word **столи́ця** means “capital city”. In this caption the dash stands where English has “is”.' },
         { p: 'Mariia signs the first line of her card. On the second she names the city in her photograph.' },
         { table: [['**Мене́ зва́ти Марі́я.**', 'My name is Mariia.'], ['Моє́ мі́сто — Ки́їв.', 'My city is Kyiv.']] },
         { p: 'Each line is a sentence. The word {rechennia} means “sentence”. The two together make up the {tekst} or text of the card.' },
@@ -320,6 +328,8 @@ export const lesson: Lesson = {
         { heading: 'Two cards' },
         { p: 'Mariia’s small card has room for just a name and a city. The ruled lines on the left help her keep the letters level. The plain card on the right stands for yours, which you’ll write on paper. Everyday handwriting has no stress marks.' },
         { scene: card },
+        { p: 'On a larger card Mariia could fit both sentences. Here’s how they sound together.' },
+        { row: [sound('signature'), sound('home')] },
         { exercise: { kind: 'quiz', name: 'Your own card', instruction: 'On paper, write a first name and a city without tracing. Start both with capitals. If you’re unsure of the spelling, use Марія and Київ. For a larger card, write both sentences from Mariia’s model. Leave a space between words. Read your card aloud. Can you tell the name from the city? Keep your card private. Answer two questions about the ruled card and one about the full city caption.', questions: sample } },
       ],
     },
@@ -338,9 +348,11 @@ export const lesson: Lesson = {
         { list: cards('rechennia', 'tekst', 'imia', 'mene-zvaty', 'slovo', 'alfavit', 'zhurnal', 'shkola'), columns: 2 },
         { heading: 'After hours' },
         { scene: doors },
-        { p: 'The café has three doors. On the left, {vkhid} marks the entrance. The sign turns from **відчи́нено** (it’s open) to **зачи́нено** (it’s closed). In the middle, {vykhid} marks the way out. On the right, {tualet} means “toilet”.' },
-        { p: 'One last message arrives on Mariia’s phone. {dobranich} Good night!' },
-        { exercise: { kind: 'sort', name: 'After hours', instruction: 'Choose a group for each sign and for the message. Find the matching door for each sign in the picture. Which two words go on opposite sides of one sign?', groups, sounds: signSounds } },
+        { p: 'On the left, {vkhid} marks the entrance. The sign in the window turns from **відчи́нено** (it’s open) to **зачи́нено** (it’s closed). The arrow on the middle door marks the exit, **ви́хід**. On the right, {tualet} means “toilet”.' },
+        { p: 'The shop next door has the same signs. A visitor hears three sentences on the way out.' },
+        { table: [['{open}', 'The shop is open.'], ['{closed}', 'The café is closed.'], ['{vykhid}', 'The exit is over there.']] },
+        { p: 'One last message arrives on Mariia’s phone. {dobranich} Good night, friends!' },
+        { exercise: { kind: 'sort', name: 'After hours', instruction: 'Sort the five clues to the doors and the message. Find the matching door for each clue. Which two lines describe opposite sides of one sign?', groups, sounds: signSounds } },
       ],
     },
   ],
@@ -348,8 +360,9 @@ export const lesson: Lesson = {
     title: 'Voices and pictures',
     text: [
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and a phrase from her pages on ${fromAnna}.`,
-      `Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Nicolas Vion recorded them for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
-      `Tohaomg recorded ${reads('tohaomg')} for Lingua Libre ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The recordings were trimmed and adjusted for volume.`,
+      `Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Svitlana Churak reads ${reads('svitlana')}. Nicolas Vion recorded the first two speakers for the Shtooka Project, which also supplies the third recording ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
+      `Tohaomg reads ${reads('tohaomg')}, the last word of a two-word recording for Lingua Libre ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The recordings were trimmed and adjusted for volume.`,
+      `A computer-made voice reads the two lines with мій, the sentence about the alphabet, the capital and card captions, the three lines about the shop and café and the goodnight message. We used HolosTTS (MIT) with a voice from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
       'Learn Ukrainian drew the illustrations and handwriting. The framed portrait draws on [The Family of Pavlo Petrenko](https://honchar.org.ua/collections/detail/1180) by Panas Yarmolenko. The birds beside the letter come from [a woven towel](https://honchar.org.ua/collections/detail/2314) from Makyshyn. Both originals are in the Ivan Honchar Museum in Kyiv. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],
   },

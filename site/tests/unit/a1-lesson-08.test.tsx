@@ -3,7 +3,7 @@ import { afterEach, expect, test } from 'vitest';
 import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
 import FillIn from '@site/src/components/FillIn';
 import { layoutHandwriting } from '@site/src/components/letterStrokes';
-import { lesson } from '@site/src/data/a1/lessons/lesson-08/lesson';
+import { lesson, recordings } from '@site/src/data/a1/lessons/lesson-08/lesson';
 import type { LessonExercise } from '@site/src/trail-post/lesson/lesson';
 
 afterEach(cleanup);
@@ -65,14 +65,31 @@ test('a picture or card answer cannot replay a different word or credit two answ
       const winners = question.options.filter(o => o.correct);
       expect(winners).toHaveLength(1);
       const tokens = winners[0].text.replace(/[.!?]/g, '').split(' ');
-      expect(tokens).toContain(question.sounds?.[0].text);
+      const replay = question.sounds?.[0].text;
+      if (replay?.includes(' ')) expect(replay).toBe(winners[0].text);
+      else expect(tokens).toContain(replay);
       expect(question.optionWhy?.filter(Boolean)).toHaveLength(question.options.length);
       expect(new Set(question.options.map(o => o.text)).size).toBe(question.options.length);
     }
   }
   const wall = activity(8, 'quiz').questions!;
-  expect(wall.map(q => q.sounds?.[0].text)).toEqual(['кіт', 'ма́ма', 'мі́сто', 'дру́зі', 'мо́ре', 'столи́ця']);
+  expect(wall.map(q => q.sounds?.[0].text)).toEqual(['кіт', 'ма́ма', 'мі́сто', 'дру́зі', 'мо́ре', 'Ки́їв — столи́ця.']);
   expect(wall.every(q => q.image?.src && q.image.alt)).toBe(true);
+});
+
+test('every tile plays what is printed, including the open and closed signs, with no synthetic single words', () => {
+  const task = activity(11, 'sort');
+  const tiles = Object.values(task.groups).flat().map(entry => typeof entry === 'string' ? entry : entry.text);
+  expect(tiles).toHaveLength(6);
+  for (const word of ['відчи́нено', 'зачи́нено']) expect(tiles.some(tile => tile.includes(word))).toBe(true);
+  for (const tile of tiles) {
+    const clip = Object.values(lesson.sounds).find(s => s.text === tile);
+    expect(clip).toBeDefined();
+    expect(task.sounds?.[tile]).toBe(clip!.url);
+  }
+  for (const { uk, source } of Object.values(recordings)) {
+    if (source.startsWith('https://huggingface.co/')) expect(uk).toMatch(/\p{L}.* .*\p{L}.*[.?!]$/u);
+  }
 });
 
 test('the first word of the question cannot teach a lower-case sentence opening, even on a wrong choice', () => {
