@@ -3,7 +3,7 @@ import type { ItemSound } from '../../../../components/SayWord';
 import { scene } from '../../../../trail-post/art/scenes';
 import type { Lesson } from '../../../../trail-post/lesson/lesson';
 import { recordings as first } from '../lesson-01/lesson';
-import { caption, cover, driverCard, entrance, photo, portraits } from './pictures';
+import { caption, cover, driverCard, entrance, photo, portrait } from './pictures';
 
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
@@ -38,7 +38,7 @@ export const recordings = {
   druh: ohoiko('друг', 'friend', 'ph-education'),
   'vchytel-pair': ohoiko('вчи́тель · вчи́телька', 'teacher'),
   'likar-pair': ohoiko('лі́кар · лі́карка', 'doctor'),
-  'student-pair': ohoiko('студе́нт · студе́нтка', 'student'),
+  'student-pair': ohoiko('студе́нт · студе́нтка', 'university student'),
   'inzhener-pair': ohoiko('інжене́р · інжене́рка', 'engineer'),
   'prohramist-pair': ohoiko('програмі́ст · програмі́стка', 'programmer'),
   'vodii-pair': ohoiko('воді́й · водійка', 'driver'),
@@ -46,17 +46,17 @@ export const recordings = {
   vchytel: ohoiko('вчи́тель', 'teacher'), vchytelka: ohoiko('вчи́телька', 'teacher'),
   uchytelka: shtooka('учи́телька', 'teacher'),
   likar: ohoiko('лі́кар', 'doctor'), likarka: ohoiko('лі́карка', 'doctor'),
-  student: ohoiko('студе́нт', 'student'), studentka: ohoiko('студе́нтка', 'student'),
+  student: ohoiko('студе́нт', 'university student'), studentka: ohoiko('студе́нтка', 'university student'),
   zhurnalist: ohoiko('журналі́ст', 'journalist'), zhurnalistka: ohoiko('журналі́стка', 'journalist'),
   vodii: ohoiko('воді́й', 'driver'),
-  robota: ohoiko('робо́та', 'work'),
+  robota: ohoiko('робо́та', 'work, job'),
   koleha: shtooka('коле́га', 'colleague'),
   universytet: ohoiko('університе́т', 'university', 'ph-education'),
   profesiia: shtooka('профе́сія', 'profession'),
   doctor: line('Я лі́кар.', 'I’m a doctor.'),
   physician: line('Я лі́карка.', 'I’m a doctor.'),
-  undergrad: line('Я студе́нт.', 'I’m a student.'),
-  'student-card': line('Я студе́нтка.', 'I’m a student.'),
+  undergrad: line('Я студе́нт.', 'I’m a university student.'),
+  'student-card': line('Я студе́нтка.', 'I’m a university student.'),
   driver: line('Я воді́й.', 'I’m a driver.'),
   ne: shtooka('не', 'not'),
   ukrainets: { uk: 'украї́нець', en: 'Ukrainian (a man)', voice: 'tohaomg', source: commons + 'LL-Q8798_(ukr)-Tohaomg-українець.wav' },
@@ -68,7 +68,9 @@ export const recordings = {
 type Key = keyof typeof recordings;
 const url = (key: Key) => `/audio/a1/lesson-${key in again ? '01' : '14'}/${key}.mp3`;
 const sound = (key: Key): ItemSound => ({ text: recordings[key].uk, url: url(key) });
-const cards = (...keys: Key[]) => keys.map(key => ({ ...sound(key), en: recordings[key].en }));
+const card = (key: Key) => ({ ...sound(key), en: recordings[key].en });
+const cards = (...keys: Key[]) => keys.map(card);
+const badge = (job: Parameters<typeof portrait>[0], key: Key) => ({ ...card(key), image: portrait(job) });
 const urls = (keys: Key[]) => Object.fromEntries(keys.map(key => [recordings[key].uk, url(key)]));
 const keys = Object.keys(recordings) as Key[];
 
@@ -101,11 +103,11 @@ function match(rows: [Key, string, string][]) {
 }
 
 const work = match([
-  ['student-pair', 'studying at university', 'These two people are taking a course.'],
+  ['student-pair', 'studying at university', 'Both words describe someone studying at a university or college.'],
   ['inzhener-pair', 'designing a bridge', 'An engineer works out how the bridge will carry the traffic.'],
   ['vchytel-pair', 'teaching a class', 'Andrii and Mariia both teach.'],
   ['prohramist-pair', 'writing a computer program', 'A programmer writes the code.'],
-  ['likar-pair', 'treating a patient', 'Both titles belong to a doctor.'],
+  ['likar-pair', 'treating a patient', 'Doctors treat patients. The second title is for a woman.'],
 ]);
 
 const masculine: Key[] = ['vchytel', 'likar', 'student', 'zhurnalist'];
@@ -113,10 +115,10 @@ const feminine: Key[] = ['uchytelka', 'studentka', 'zhurnalistka', 'likarka', 'v
 const titles = {
   groups: {
     'Masculine form': [
-      ...masculine.map(key => ({ text: recordings[key].uk, why: `The masculine form here ends in **${recordings[key].uk.at(-1)}**.` })),
+      ...masculine.map(key => ({ text: recordings[key].uk, why: 'This is the first word in the pair. It has no extra к and а at the end.' })),
       { text: 'учи́тель', why: 'Changing the first letter of вчи́тель leaves the form masculine.' },
     ],
-    'Feminine form': feminine.map(key => ({ text: recordings[key].uk, why: 'The last two letters are **к** and **а**.' })),
+    'Feminine form': feminine.map(key => ({ text: recordings[key].uk, why: 'This is the second word in the pair. The last two letters are к and а.' })),
   },
   sounds: urls([...masculine, ...feminine]),
 };
@@ -130,14 +132,14 @@ const captions = [
     ['Це мій коле́га.', 'She uses мій for Andrii.'],
     ['Це мій друг.', 'This says “friend”. The caption needs their connection at work.'],
     ['Це моя́ коле́га.', 'The word before коле́га has to fit Andrii.']),
-  ask('The office printed учи́тель for Andrii. Which word on his own badge says the same thing?', 'vchytel',
+  ask('The office printed учи́тель for Andrii. Which badge says the same thing?', 'vchytel',
     ['вчи́тель', 'The first letter changes. Both words mean “teacher”.'],
-    ['студе́нт', 'That’s a student.'],
+    ['студе́нт', 'That’s a university student.'],
     ['лі́кар', 'That’s a doctor.']),
-  ask('Which badge keeps both the meaning and the feminine form of вчи́телька?', 'uchytelka',
-    ['учи́телька', 'Both spellings keep the final к and а.'],
+  ask('Which badge is another feminine form of вчи́телька?', 'uchytelka',
+    ['учи́телька', 'Both teacher badges have the feminine form. One begins with у and the other with в.'],
     ['учи́тель', 'This has the right meaning but the masculine form.'],
-    ['студе́нтка', 'This is feminine, but it means “student”.']),
+    ['студе́нтка', 'This is feminine, but it means “university student”.']),
 ];
 
 function gap(clip: Key, ...options: Key[]): FillInQuestionProps {
@@ -146,7 +148,8 @@ function gap(clip: Key, ...options: Key[]): FillInQuestionProps {
     mode: 'form-choice', sentence: 'Я ___.', answer: recordings[answer].uk, sound: sound(clip),
     options: options.map(key => recordings[key].uk),
     optionWhy: options.map(key => key === answer ? `The badge says ${recordings[key].uk}. ${recordings[clip].en}`
-      : recordings[key].en === recordings[answer].en ? 'That means the same thing. The last letters differ from the badge.'
+      : key === 'likarka' && answer === 'likar' ? 'This is the feminine form for a woman doctor. The badge has the masculine form.'
+      : key === 'likar' && answer === 'likarka' ? 'This is the masculine form. Her badge has the feminine form with к and а at the end.'
       : `That would introduce you as a ${recordings[key].en}.`),
   };
 }
@@ -157,20 +160,20 @@ const introductions = [
   gap('doctor', 'likar', 'likarka', 'vodii'),
 ];
 const visitors = match([
-  ['zhurnalistka', 'the reporter’s feminine title', 'The last two letters are к and а.'],
+  ['zhurnalistka', 'the feminine title for a journalist', 'The last two letters are к and а.'],
   ['profesiia', 'the heading above the job title', 'It asks what the person does for a living.'],
   ['vodii-pair', 'two titles for the person at the wheel', 'Both words mean “driver”.'],
-  ['zhurnalist', 'the reporter’s masculine title', 'This title ends in т.'],
+  ['zhurnalist', 'the masculine title for a journalist', 'This title ends in т.'],
 ]);
 const loose = ([['т о р а б о', 'robota'], ['г о л к а е', 'koleha'], ['д й і о в', 'vodii']] as [string, Key][])
   .map(([scrambled, key]) => ({ scrambled, answer: recordings[key].uk, explanation: recordings[key].en, sound: sound(key) }));
 
 const meeting = [
-  ask('You have Mariia’s teaching badge. A visitor asks «Ви студе́нтка?» What word completes your answer, «Ні, я ___»?', 'vchytelka',
+  ask('You have Mariia’s teaching badge. A visitor asks «Ви студе́нтка?» Which word completes your answer, «Ні, я ___»?', 'vchytelka',
     ['вчи́телька', 'Ні, я вчи́телька. You correct the visitor and give the title on your badge.'],
     ['студе́нтка', 'You’d be saying no and then repeating the visitor’s guess.'],
     ['лі́карка', 'The badge is for a teacher. This word means “doctor”.']),
-  ask('Another visitor wants to know how you know the man by the door. He’s a friend from school. You’ve never worked together.', 'friend',
+  ask('Another visitor wants to know how you know the man by the door. He’s an old friend. You’ve never worked together. What do you say?', 'friend',
     ['Це мій друг.', 'You introduce a friend.'],
     ['Це мій коле́га.', 'This would introduce someone from work.'],
     ['Я студе́нт.', 'This tells the visitor about you.']),
@@ -206,8 +209,8 @@ export const lesson: Lesson = {
     {
       id: 'photos', title: 'The class photos',
       blocks: [
-        { p: 'The class is putting together an album. Nina has the photos on her phone and a folder of prints. The number on each envelope tells her how many people are in the photo.' },
-        { p: 'Andrii holds up the first print. {skilky} How many? There are four people at the back and three in front. Nina finds the envelope marked 7. That’s {sim}, “seven”.' },
+        { p: 'The class is putting together an album. Nina has the photos on her phone and a folder of prints. The number on the folder tells her how many prints there are. The number on each envelope tells her how many people are in that photo.' },
+        { p: 'Andrii holds up a print. {skilky} “How many?” There are three people at the back and four in front. Nina finds the envelope marked 7. That’s {sim}, “seven”.' },
         { p: 'Even the empty classroom has an envelope. It’s marked 0.' },
         { exercise: { kind: 'quiz', name: 'Which envelope?', instruction: 'Count the people in each photo. Say the number aloud, then choose the word for it. Check your answer against the recording.', questions: photos } },
         { p: 'There are eight prints, including the empty room. That matches the 8 on the folder, {visim}. Nina has one more photo on her phone.' },
@@ -216,8 +219,8 @@ export const lesson: Lesson = {
     {
       id: 'main-text', title: 'The woman with the books',
       blocks: [
-        { p: 'The three people in the room are {nina} (Nina), {andrii} (Andrii) and {mariia} (Mariia). Nina has just greeted Andrii at the door with {yak-spravy} “How are you?”' },
-        { p: 'Nina points to Andrii in the photo. She uses {vy}, the polite “you”, with him.' },
+        { p: 'The names in the conversation are {nina} (Nina), {andrii} (Andrii) and {mariia} (Mariia). Earlier, Nina greeted Andrii at the door with {yak-spravy} “How are you?”' },
+        { p: 'Nina points to Andrii in the photo. She knows his name but isn’t sure what he does. She uses {vy}, the polite “you”, with him.' },
         { table: [
           ['Nina', '**Ви вчи́тель?**', 'Are you a teacher?'],
           ['Andrii', '**Так, я вчи́тель.**', 'Yes, I’m a teacher.'],
@@ -231,54 +234,42 @@ export const lesson: Lesson = {
           ['Nina', '{duzhe-pryiemno}', 'Nice to meet you!'],
           ['Mariia', '{duzhe-pryiemno}', 'Nice to meet you!'],
         ] },
-        { p: 'Andrii and Mariia both teach the class. The word {vona} means “she”.' },
+        { p: 'Andrii and Mariia are both teachers. The word {vona} means “she”.' },
       ],
     },
     {
       id: 'badges', title: 'A badge for you',
       blocks: [
         { p: 'Out of the bag come the books and a set of badges for a conversation game. Mariia pins one on her jacket. It says {vchytelka}, “teacher”. Her first line is **Я вчи́телька.** “I’m a teacher.”' },
-        { p: 'Andrii has {vchytel}, also “teacher”. His badge has a photo of the building. The word for school is {shkola}. **Я вчи́тель.** “I’m a teacher.” {school} “This is my school.”' },
-        { p: 'Mariia offers you a badge. **А ви?** “And you?” With her badge your answer would be **Я вчи́телька.** With either of the next two you’re a doctor.' },
+        { p: 'Andrii has {vchytel}, also “teacher”. His badge has a photo of his school. The word for “school” is {shkola}. **Я вчи́тель.** “I’m a teacher.” {school} “This is my school.”' },
+        { p: 'Mariia offers you a badge. **А ви?** “And you?” With her badge your answer would be **Я вчи́телька.** Next come two doctors’ badges. The first line uses the masculine form. A man would use this one. The second uses the feminine form for a woman. A woman can use either title.' },
         { list: cards('doctor', 'physician') },
-        { p: 'The title goes straight after {ya}, “I”. English puts “am a” between the two. Ukrainian needs just the two words here. In **Ви вчи́тель?** the question is in the rise of Nina’s voice. The title still comes second.' },
+        { p: 'The job title goes straight after {ya}, “I”. English puts “am a” between the two. Ukrainian needs just the two words here. In **Ви вчи́тель?** the word order stays the same. Your voice rises at the end. In writing, the question mark shows it’s a question.' },
         { heading: 'Who’s coming to the open day?' },
-        { p: 'The class has invited people to talk about their work. Students have come along to talk about their courses, too. Each pair of badges goes with one activity.' },
-        { pictures: [
-          { ...portraits('teachers', 'Andrii and Mariia with an open book'), caption: 'teacher' },
-          { ...portraits('doctors', 'Two doctors with a stethoscope'), caption: 'doctor' },
-          { ...portraits('students', 'Two students with a notebook'), caption: 'student' },
-        ] },
-        { list: cards('vchytel-pair', 'likar-pair', 'student-pair') },
+        { p: 'The class has invited people to talk about their work. Some guests are still studying. Both **студе́нт** and **студе́нтка** mean someone studying at a university or college. There’s a different word for a schoolchild.' },
+        { words: [badge('teachers', 'vchytel-pair'), badge('doctors', 'likar-pair'), badge('students', 'student-pair')] },
         { scene: entrance },
-        { p: 'On the student’s card, {universytet} means “university”. The picture shows the entrance. On the noticeboard, **Не кури́ти!** and **Не пали́ти!** both mean “No smoking!” The word {ne} means “not”.' },
-        { p: 'Two more guests bring examples of their work. One has a drawing of a bridge. The other opens a laptop to show the program that runs the traffic lights.' },
-        { pictures: [
-          { ...portraits('engineers', 'A pair of engineers with a bridge design'), caption: 'engineer' },
-          { ...portraits('programmers', 'A pair of programmers with a laptop'), caption: 'programmer' },
-        ] },
-        { list: cards('inzhener-pair', 'prohramist-pair') },
-        { exercise: { kind: 'match', name: 'At the open day', instruction: 'First borrow Mariia’s badge and answer “And you?” aloud. Swap it for a doctor’s badge and answer again. Then tap each pair to hear both titles and match it to the activity at the open day.', ...work } },
+        { p: 'Here’s the entrance to their university. The word for “university” is {universytet}. On the noticeboard, **Не кури́ти!** and **Не пали́ти!** both mean “No smoking!” The word {ne} means “not”.' },
+        { p: 'Two engineers bring a drawing of a bridge. Two programmers open a laptop to show the program that runs the traffic lights.' },
+        { words: [badge('engineers', 'inzhener-pair'), badge('programmers', 'prohramist-pair')] },
+        { exercise: { kind: 'match', name: 'At the open day', instruction: 'First borrow Mariia’s badge and answer “And you?” aloud. Choose a doctor’s badge and answer again with the title on it. Then tap each pair to hear both titles and match it to the activity at the open day.', ...work } },
       ],
     },
     {
       id: 'titles', title: 'What the badges tell you',
       blocks: [
-        { p: 'Two reporters arrive to interview the guests. The person with the microphone has the first badge, the person taking notes has the second.' },
-        { pictures: [{ ...portraits('journalists', 'Two journalists sharing a microphone'), caption: 'journalist' }] },
-        { list: cards('zhurnalist-pair') },
-        { p: 'The first title in each pair is the masculine form. The second is the feminine form. These terms describe the words on the badges. The blue letters in the pair for “doctor” show what changes.' },
-        { words: [cards('likar')[0], { ...cards('likarka')[0], mark: 'ка' }] },
-        { p: 'In these pairs the feminine form has two extra letters at the end, **к** and **а**. Other job titles can work differently. A woman who introduces herself as **Я лі́кар.** has chosen the masculine title. That’s the one to use for her.' },
-        { p: 'The office has printed a second set of teacher badges. The word **учи́тель** means the same as {vchytel}, and {uchytelka} means the same as {vchytelka}. Either spelling works.' },
-        { exercise: { kind: 'sort', name: 'Two trays of badges', instruction: 'Sort each word by its form. Go by the letters on the badge, even if a different form would also suit the person.', ...titles } },
+        { p: 'Two journalists arrive to interview the guests. Their badges show these two titles.' },
+        { words: [badge('journalists', 'zhurnalist-pair')] },
+        { p: 'The first title in each pair is the masculine form. The second is the feminine form. These terms describe the words on the badges. Here are the two doctors’ badges again.' },
+        { words: cards('likar', 'likarka') },
+        { p: 'The difference between лі́кар and лі́кар**ка** is in the last two letters of the second word. The bold **к** and **а** are the two letters added in all these pairs. Other job titles can work differently. A woman who introduces herself as **Я лі́кар.** has chosen the masculine title. That’s the one to use for her.' },
+        { p: 'The office has printed a second set of teacher badges. The word **учи́тель** means the same as {vchytel}, and {uchytelka} means the same as {vchytelka}. The first sound changes too. Both versions work on a badge.' },
+        { exercise: { kind: 'sort', name: 'Two trays of badges', instruction: 'Sort each word by its form. Go by the letters on the badge, whoever wears it.', ...titles } },
         { heading: 'A word they share' },
-        { p: 'Andrii writes a caption for Mariia’s photo. Mariia writes one for his. They each use {koleha}, “colleague”.' },
-        { table: [
-          ['For Mariia', '{my-colleague}', 'This is my colleague.'],
-          ['For Andrii', '{his-card}', 'This is my colleague.'],
-        ] },
-        { p: 'The last letter of **коле́га** is **а** both times. The word for “my” changes. For Andrii it’s {mii}, for Mariia it’s {moia}.' },
+        { p: 'Andrii and Mariia write captions for each other’s photos. Both use {koleha}, “colleague”.' },
+        { p: 'Under Mariia’s photo Andrii writes {my-colleague} “This is my colleague.”' },
+        { p: 'Under Andrii’s photo Mariia writes {his-card} “This is my colleague.”' },
+        { p: 'The last letter of **коле́га** is **а** both times. The word for “my” matches the person in the photo. For Mariia it’s {moia}. For Andrii it’s {mii}.' },
         { p: 'Nina points to a different photo. {friend} “This is my friend.” The word {druh} tells us he’s a friend. It says nothing about his work.' },
         { exercise: { kind: 'quiz', name: 'Under the photos', instruction: 'Choose a caption for each photo, then check the two teacher badges.', questions: captions } },
       ],
@@ -286,13 +277,13 @@ export const lesson: Lesson = {
     {
       id: 'writing', title: 'One line by hand',
       blocks: [
-        { p: 'A visitor wants a handwritten caption for her photo. Her badge says {studentka}, “student”. In print her line is {student-card} In italics it’s *Я студентка.* Here it is in joined writing.' },
+        { p: 'A visitor wants a handwritten caption for her photo. Her badge says {studentka}, “university student”. In print her line is {student-card} In italics it’s *Я студентка.* Here it is in joined writing.' },
         { scene: caption },
-        { p: 'The capital **Я** stands alone. In the title, the tail of **у** dips below the line. The stress mark has gone, just as it would in a note to a friend.' },
+        { p: 'The capital **Я** stands alone. In the handwritten word the tails of **у** and **д** dip below the line. The letter **т** looks like an English *m*. People usually leave out the stress mark when writing by hand.' },
         { heading: 'The next four visitors' },
-        { p: 'One guest has parked the minibus outside. On the card, {profesiia} means “profession”. Under that heading is {vodii}, “driver”. Below the photo of the minibus is {robota}, “work”.' },
-        { pictures: [driverCard, { ...portraits('drivers', 'Two drivers with a steering wheel'), caption: 'driver' }] },
-        { list: cards('vodii-pair') },
+        { p: 'One guest has parked the minibus outside. On the card, {profesiia} means “profession”. Under that heading is {vodii}, “driver”. Below the photo of the minibus is {robota}, “work, job”.' },
+        { scene: driverCard },
+        { words: [badge('drivers', 'vodii-pair')] },
         { p: 'The second word is one you may see for a woman driver. For the visitor with the minibus the line is {driver} “I’m a driver.”' },
         { table: [['1', '{likarka}'], ['2', '{student}'], ['3', '{vodii}'], ['4', '{likar}']] },
         { exercise: { kind: 'fill-in', name: 'Four captions', instruction: 'On paper, write a caption in joined handwriting for one of the four badges. Start with Я and leave a space. Then complete all four lines in badge order. Choose the exact title on each badge. The play button gives you the whole line if you need it.', items: introductions } },
@@ -307,22 +298,22 @@ export const lesson: Lesson = {
         { p: 'The other teacher badges read **учи́тель** and {uchytelka}.' },
         { heading: 'Words to recognise' },
         { list: cards('profesiia', 'zhurnalist-pair', 'vodii-pair') },
-        { heading: 'Two lines from last time' },
+        { heading: 'Two lines from earlier lessons' },
         { p: 'The album already has a page about languages. Andrii wrote **Я украї́нець.** “I’m Ukrainian.” Nina wrote {vyvchaiu} “I’m learning Ukrainian.” The word for “to learn” is {vyvchaty}.' },
-        { p: 'The old cards have a heading for ethnic background. The last word below describes a man who is a citizen of another country.' },
+        { p: 'Here are three words from earlier lessons. The second is a heading for ethnic background. The third describes a man from another country.' },
         { list: cards('ukrainets', 'natsionalnist', 'inozemets') },
-        { exercise: { kind: 'match', name: 'The visitors’ desk', instruction: 'Tap each word or pair on the left. Match it to a description on the right.', ...visitors } },
-        { exercise: { kind: 'anagram', name: 'Loose letters', instruction: 'Listen to each word and tap the letters in order. Then say a line from the open day using that word.', items: loose } },
+        { exercise: { kind: 'match', name: 'The visitors’ desk', instruction: 'Tap each Ukrainian word or pair. Match it to an English description.', ...visitors } },
+        { exercise: { kind: 'anagram', name: 'Loose letters', instruction: 'Listen to each word and tap the letters in order. Then say a line from the lesson with the second word and another with the third.', items: loose } },
       ],
     },
     {
       id: 'visitor', title: 'Your turn at the door',
       blocks: [
         { scene: scene('dulcimer-talk') },
-        { p: 'The reporters are interviewing a musician. A visitor arrives late and stops beside you. There’s just time for a few words before the music starts.' },
-        { p: 'The visitor’s first question is **Ви студе́нтка?** “Are you a student?” An answer can start with {tak}, “yes”, or {ni}, “no”. A driver might say **Ні, я воді́й.** “No, I’m a driver.”' },
-        { exercise: { kind: 'quiz', name: 'A visitor has three questions', instruction: 'Say each reply aloud before you choose. Afterwards, put the screen aside. Take a badge, introduce yourself and point out a colleague in the photo. With a partner, take turns being the visitor.', questions: meeting } },
-        { p: 'In the photo on Nina’s phone, the two people at the front now have captions. Andrii has written **Це моя́ коле́га.** Under his photo Mariia has written **Це мій коле́га.** Just one word has changed.' },
+        { p: 'The journalists are interviewing a musician. A visitor arrives late and stops beside you. There’s just time for a few words before the music starts.' },
+        { p: 'The visitor’s first question is **Ви студе́нтка?** “Are you a university student?” An answer can start with {tak}, “yes”, or {ni}, “no”. A driver might say **Ні, я воді́й.** “No, I’m a driver.”' },
+        { exercise: { kind: 'quiz', name: 'Three questions at the door', instruction: 'Say each reply aloud before you choose. Afterwards, look away from the screen. Pick a job title and introduce yourself. Then introduce Andrii or Mariia as your colleague. If you have a partner, take turns being the visitor.', questions: meeting } },
+        { p: 'The photo on Nina’s phone now has two captions. For Mariia, Andrii has written **Це моя́ коле́га.** For Andrii, Mariia has written **Це мій коле́га.** Only one word is different.' },
       ],
     },
   ],
@@ -332,7 +323,7 @@ export const lesson: Lesson = {
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the words and phrases from these pages about ${annaPages}. The job titles play in pairs and some also play separately. We trimmed the recordings and adjusted their volume.`,
       `For the Shtooka Project, Halia Raptova reads ${credit('halia')} and Zhenia Muzyka reads ${credit('zhenia')}. Nicolas Vion recorded them ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
       `Tohaomg recorded ${credit('tohaomg')} for Lingua Libre ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
-      `A computer-made voice reads these lines where we found no free recording by a person. ${list.format(keys.filter(k => recordings[k].source === holos).map(k => '«' + recordings[k].uk + '»'))}. HolosTTS (MIT) uses a voice from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `We found no free human recordings for some lines. A computer-made voice reads ${list.format(keys.filter(k => recordings[k].source === holos).map(k => '«' + recordings[k].uk + '»'))} HolosTTS (MIT) uses a voice from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
       'Learn Ukrainian drew the pictures and the handwriting. The instrument in the interview is based on a [nineteenth-century hammered dulcimer](https://honchar.org.ua/collections/detail/2165) from the Ivan Honchar Museum in Kyiv, used in Lypovyi Skytok in the Kyiv region. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],
   },

@@ -1,5 +1,5 @@
 import { HANDWRITING_HEIGHT, HANDWRITING_SLANT, layoutHandwriting } from '../../../../components/letterStrokes';
-import type { DrawnScene } from '../../../../trail-post/lesson/lesson';
+import type { DrawnScene, PrintScene } from '../../../../trail-post/lesson/lesson';
 
 const ink = '#292938', cream = '#fff3d4', gold = '#eda938', red = '#b73e32', teal = '#146860', blue = '#285a91';
 const at = (x: number, y: number, body: string, scale = 1) =>
@@ -9,15 +9,15 @@ const line = (d: string, fill = 'none', stroke = ink, width = 3) =>
   `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`;
 const box = (x: number, y: number, w: number, h: number, fill: string, r = 4) =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
-const picture = (body: string, h = 240) => `data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 ${h}">${body}</svg>`,
+const picture = (body: string, h = 240, w = 400) => `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${body}</svg>`,
 )}`;
 
 // Andrii has a blue jacket, Mariia a red scarf and Nina round glasses.
 function person(id: number, gaze = 0) {
   const skin = ['#efaa75', '#f7be8a', '#b26b4a', '#e89a6a'][id % 4];
   const hair = [ink, '#7b382a', ink, '#633429', '#c4b5a2'][id % 5];
-  const coat = [blue, teal, red, '#55496f', '#934432', '#387457'][id % 6];
+  const coat = [blue, teal, red, '#55496f', '#934432', '#387457', '#785116'][id % 7];
   const long = id % 4 === 1;
   return (long ? line('M-29 -6 Q-25 -56 10 -36 Q33 -32 31 16 L42 47 H-37Z', hair) : '')
     + line('M-48 83 Q-47 34 -13 31 L13 31 Q47 34 48 83Z', coat)
@@ -50,15 +50,18 @@ const tools = {
     + box(-2, -30, 22, 43, ink, 11) + line('M1 -19H12 M1 -12H12 M1 -5H12', 'none', cream, 2),
 };
 
-export function portraits(job: keyof typeof tools, alt: string) {
-  const first = Object.keys(tools).indexOf(job) * 2;
-  return {
-    src: picture(box(0, 0, 400, 240, '#f8dfaf') + box(0, 0, 400, 20, teal)
-      + dot(95, 119, 80, cream) + dot(305, 119, 80, cream)
-      + at(95, 110, person(first, 3), 1.4) + at(305, 110, person(first + 1, -3), 1.4)
-      + box(0, 218, 400, 22, teal) + dot(200, 145, 55, gold) + at(200, 145, tools[job], 1.2)),
-    alt,
-  };
+// Keep the speakers and visitors distinct, with the badges in the same order as the recording.
+const pairs = {
+  teachers: [0, 1], doctors: [3, 6], students: [4, 5], engineers: [7, 9],
+  programmers: [8, 10], drivers: [12, 13], journalists: [11, 14],
+} satisfies Record<keyof typeof tools, [number, number]>;
+
+export function portrait(job: keyof typeof tools) {
+  const [first, second] = pairs[job];
+  return picture(box(0, 0, 400, 240, '#f8dfaf') + box(0, 0, 400, 20, teal)
+    + dot(95, 119, 80, cream) + dot(305, 119, 80, cream)
+    + at(95, 110, person(first, 3), 1.4) + at(305, 110, person(second, -3), 1.4)
+    + box(0, 218, 400, 22, teal) + dot(200, 145, 55, gold) + at(200, 145, tools[job], 1.2));
 }
 
 export function photo(count: number, index: number) {
@@ -67,7 +70,7 @@ export function photo(count: number, index: number) {
     const row = i < back ? back : count - back;
     const column = i < back ? i : i - back;
     return at(200 + (column - (row - 1) / 2) * 75, i < back ? 58 : 165,
-      person((i + index) % 14), 0.76);
+      person((i + index) % 15), 0.76);
   });
   return {
     src: picture(box(0, 0, 400, 240, '#f4daac') + box(24, 10, 352, 166, teal)
@@ -96,20 +99,24 @@ export const cover: DrawnScene = {
     + line('M291 366L249 333Q224 334 209 321L205 306L228 298L236 271Q253 267 262 309L335 366Z', '#efaa75'),
 };
 
-export const entrance: DrawnScene = {
-  width: 540, height: 215,
+const entrancePrint = (sky: string, glow: string) => ({
   alt: 'A university entrance beside two No smoking notices. The first reads Не курити! and the second Не палити!',
-  svg: box(0, 0, 540, 215, 'var(--art-sky)') + dot(68, 61, 43, 'var(--art-glow)')
+  src: picture(box(0, 0, 540, 215, sky) + dot(68, 61, 43, glow)
     + box(15, 83, 260, 124, red) + line('M4 86L146 15 287 86Z', cream)
     + dot(146, 58, 18, teal) + line('M146 44 V58 L155 63', 'none', cream, 3)
     + [29, 86, 189, 244].map(x => box(x, 90, 17, 107, cream)).join('')
     + box(119, 112, 55, 85, teal) + line('M146 114V197', 'none', cream)
     + box(4, 198, 282, 17, ink) + box(295, 16, 236, 184, '#794031')
     + ['Не курити!', 'Не палити!'].map((sign, i) => box(306, 29 + i * 86, 214, 72, cream)
-      + `<text x="413" y="${75 + i * 86}" text-anchor="middle" fill="${ink}" font-family="sans-serif" font-weight="bold" font-size="32">${sign}</text>`).join(''),
+      + `<text x="413" y="${75 + i * 86}" text-anchor="middle" fill="${ink}" font-family="sans-serif" font-weight="bold" font-size="32">${sign}</text>`).join(''), 215, 540),
+});
+
+export const entrance: PrintScene = {
+  day: entrancePrint('#97d6de', '#ffe6a4'),
+  night: entrancePrint('#2c436b', '#fcf2cc'),
 };
 
-export const driverCard = {
+const minibus = {
   src: picture(box(0, 0, 400, 300, cream) + box(12, 12, 376, 51, teal)
     + '<g font-family="sans-serif" font-size="34" text-anchor="middle" fill="#292938">'
     + '<text x="200" y="49" fill="#fff3d4">профе́сія</text><text x="200" y="105">воді́й</text>'
@@ -120,6 +127,8 @@ export const driverCard = {
     + [116, 288].map(x => dot(x, 207, 18) + dot(x, 207, 8, cream)).join(''), 300),
   alt: 'A driver’s card headed професія, with водій below it and робота under a picture of a minibus.',
 };
+
+export const driverCard: PrintScene = { day: minibus, night: minibus };
 
 const sample = layoutHandwriting('Я студентка.');
 export const caption: DrawnScene = {
