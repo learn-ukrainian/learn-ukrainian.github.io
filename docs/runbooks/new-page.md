@@ -195,9 +195,10 @@ When no reading of an A1 lesson raised a `MUST` and all were for the current tex
 their real times and need not follow the Ukrainian check. Both still follow the first reading and precede the final review.
 
 For A1 recordings, run `.venv/bin/python -m scripts.a1_course.check N --receipts` on the main server.
-The run and the automatic checks of the last build may come before, between or after the readings of the text, once the final
-text and the final files exist. The run counts
+The run may come before, between or after the readings of the text, once the final text and the final files exist. It counts
 while each recording on the page has the file and the text of the run. The final reading plays the recordings, so it follows the run.
+The automatic checks run again with each build. `auto_checks` is the time of their last run, after the edit and before `publish`;
+it may be later than the sound run and the final reading, because both name the text and the files they are for.
 The reviewer checks the run against the receipt and adds a line `Sound run: <run_id> <sound_sha256>` to the
 final verdict. Copy the values from the new receipt. A person who settles a doubt sets `"listened": true` and
 records their name in `"listener"` on each recording. Renew the receipt after listening. A wrong recording

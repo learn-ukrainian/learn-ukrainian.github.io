@@ -35,6 +35,7 @@ STEP = 0.02  # seconds from one answer of the model to the next
 
 # What a learner must not hear for a letter. “і” for “и” is also what a soft consonant before “и” sounds like.
 NEAR = {"и": "іе", "і": "и", "е": "иє", "о": "а", "а": "о", "г": "ґх", "ґ": "г"}
+VOICELESS = "кпстфхцчшщ"
 VOICED = {a: b for pair in ("бп", "дт", "зс", "жш") for a, b in (tuple(pair), tuple(pair[::-1]))}  # “гриб”, “грип”
 WEAK = {"и": "е", "е": "и"}  # these two come close to each other in every unstressed syllable; that is correct
 SOFT = "дтзсцлн"  # a “ь” makes another sound of these: “рис”, “рись”
@@ -142,8 +143,10 @@ def one_sound_away(word: str, strong: set[int]) -> list[str]:
             if i not in strong and WEAK.get(letter) == other:
                 continue
             found.append(word[:i] + other + word[i + 1 :])
-        if letter in VOICED and not {*word[max(i - 1, 0) : i], *word[i + 1 : i + 2]} - {*VOWELS, " "}:
-            found.append(word[:i] + VOICED[letter] + word[i + 1 :])  # beside a consonant it may change by rule
+        # Beside a consonant the voice may change by rule. The preposition “з” leans on the next word: “з Канади” with “с”.
+        leans = f" {word}"[i : i + 3] == " з " and word[i + 2 : i + 3] in VOICELESS
+        if letter in VOICED and not leans and not {*word[max(i - 1, 0) : i], *word[i + 1 : i + 2]} - {*VOWELS, " "}:
+            found.append(word[:i] + VOICED[letter] + word[i + 1 :])
         if letter == "ь":
             found.append(word[:i] + word[i + 1 :])
         elif letter in SOFT and word[i + 1 : i + 2] in ("", " "):

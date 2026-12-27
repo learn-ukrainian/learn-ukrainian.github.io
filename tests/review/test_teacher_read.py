@@ -344,6 +344,28 @@ def test_the_sound_run_stands_beside_the_readings_of_the_text(tmp_path: Path, so
 
 
 @pytest.mark.parametrize(
+    ("checked_at", "fault"),
+    [
+        ("11:30:00", ""), ("15:30:00", ""), ("16:59:59", ""),  # between the readings, after the final one, before publication
+        ("17:00:00", "step 'publish'"), ("00:20:00", "step 'auto_checks'"),
+    ],
+)
+def test_the_automatic_checks_may_follow_the_final_reading(tmp_path: Path, checked_at: str, fault: str) -> None:
+    """Defect class: a last build with the same text and files makes the sound run and the final reading worthless; or the
+    checks count although they came before the edit or after publication; or they cover a changed text."""
+    dist = _real_a1_lesson(tmp_path)
+    path = _settle_lesson(tmp_path, 1, 11)
+    record = json.loads(path.read_text())
+    record["step_timestamps"]["auto_checks"] = f"2026-12-25T{checked_at}Z"
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert bool(faults) == bool(fault) and all(fault in f for f in faults), faults
+    built = dist / "a1/lesson-01/index.html"
+    built.write_text(built.read_text().replace("Hi!", "Hello!"))
+    assert any("changed since" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0])
+
+
+@pytest.mark.parametrize(
     ("title", "fault"), [("claude-opus-5-6", ""), ("claude-opus-5-6-high", ""), ("claude-opus-5-5", "not by the recorded reviewer")]
 )
 def test_another_version_of_the_recorded_reviewer_gives_no_verdict(tmp_path: Path, title: str, fault: str) -> None:
@@ -566,8 +588,8 @@ def test_a1_workflow_cannot_omit_an_agreed_step_or_its_prerequisite() -> None:
     ]
     for previous, step in pairwise(steps):
         assert previous["id"] in step["needs"]
-        if previous["id"] == "sound":  # the first reading may precede the sound run and the automatic checks, not the edit
-            previous = steps[steps.index(previous) - 2]
+        if step["id"] in ("sound", "teacher_read"):  # may precede the automatic checks, the reading also the sound run
+            previous = next(s for s in steps if s["id"] == "edit")
         faults = tr.validate_step_order(
             {"steps": steps[steps.index(previous) : steps.index(step) + 1]},
             {previous["id"]: "2026-12-25T12:00:00Z", "sound": "2026-12-25T13:00:00Z", step["id"]: "2026-12-25T11:00:00Z"}
