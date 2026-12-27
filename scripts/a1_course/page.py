@@ -82,6 +82,10 @@ def plain(text: str) -> str:
     return text.replace(ACUTE, "").lower()
 
 
+def letter_cards(page: Page) -> list[dict[str, Any]]:
+    return [card for part in page.components if part.name == "LetterGrid" for card in part.props["letters"]]
+
+
 def _decode(value: Any) -> Any:
     """Astro writes each property as [type, value]; 0 is a plain value or an object, 1 is a list."""
     kind, content = value[0], value[1] if len(value) > 1 else None
