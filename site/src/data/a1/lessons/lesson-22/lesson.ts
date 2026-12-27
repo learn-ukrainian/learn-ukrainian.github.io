@@ -138,7 +138,7 @@ function joined(text: string) {
       ${strokes.map(({ d, x }) => `<path transform="translate(${x} 0)" d="${d}"/>`).join('')}</g>`,
   };
 }
-const links = (voice: string) => new Intl.ListFormat('en').format(keys.filter(key => recordings[key].voice === voice).map(key => `[${uk(key)}](${recordings[key].source})`));
+const links = (voice: string) => new Intl.ListFormat('en-GB').format(keys.filter(key => recordings[key].voice === voice).map(key => `[${uk(key)}](${recordings[key].source})`));
 
 export const lesson: Lesson = {
   number: 22,

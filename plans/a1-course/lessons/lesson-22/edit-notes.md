@@ -41,7 +41,7 @@ The first photo is the situation. The learner sees both men from behind, hears t
 
 ## Voices and language
 
-Anna Ohoiko reads the numbers, **воло́сся**, **о́чі**, **обли́ччя**, **чо́рний** and the returning words she has recorded. Halia Raptova reads nine other words. No word on its own uses synthesis. The conversation and the other whole lines use the donated HolosTTS voices, Olena and Nina as in the earlier lessons of the unit. None of them has a stressed **и**.
+Anna Ohoiko reads the numbers, **воло́сся**, **о́чі**, **обли́ччя**, **чо́рний** and the returning words she has recorded. Halia Raptova reads ten other words. No word on its own uses synthesis. The conversation and the other whole lines use the donated HolosTTS voices, Olena and Nina as in the earlier lessons of the unit. None of them has a stressed **и**.
 
 **Низьки́й** and **краси́вий** stay in print. In the only recordings we found, the stressed vowel is too close to the speaker’s **і**. The reasons are in `voices.tsv`.
 
