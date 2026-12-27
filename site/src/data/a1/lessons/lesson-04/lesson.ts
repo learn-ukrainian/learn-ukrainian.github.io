@@ -389,7 +389,7 @@ export const lesson: Lesson = {
           ['Shop assistant', '{here-you-are}', 'Here you are.'], ['Andrii', '{diakuiu-do-pobachennia}', 'Thank you! Goodbye!'], ['Shop assistant', '{goodbye-too}', 'Goodbye!'],
         ] },
         { p: '{do-pobachennia} is the usual goodbye in a shop, a bank or a hotel. The words mean “until we meet again”. One of the letters comes later in the course. You can learn the phrase by ear, just as you did with {diakuiu}' },
-        { p: '{dobryi} means “good” or “kind”. **До́брий день!** is “good day”, and **до́брий друг** is a good friend.' },
+        { p: '{dobryi} describes people and things. **До́брий день!** is “good day”, and **до́брий друг** is a good friend.' },
         { p: '{vowel-i} means “and”. If Andrii wants juice too, he can say **Хліб і сік, будь ла́ска**, “Bread and juice, please.”' },
         { p: 'Bread has a place of honour in Ukraine. Special guests are welcomed with a loaf and some salt, **хліб і сіль**, on an embroidered towel.' },
         { heading: 'Exercises' },

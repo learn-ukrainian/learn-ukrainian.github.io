@@ -140,3 +140,6 @@ The lesson was compared with the finished lesson 1 and with the rules of the cou
 | “friend (a woman or girl)” | “female friend” | The same words as in the text above. |
 | The credits named four speakers together | Each speaker with their own words, and each word with a link | As in lesson 1. |
 | The handwriting: the wrong *з* and the mark of *Й* were cut by the edge | Both stand inside | Seen on the phone page. |
+| “**До́брий** means “good” or “kind”.” | “**до́брий** describes people and things.” | The meaning stands in the word list; the sentence shows the word at work. |
+
+Questions for the owner: none
