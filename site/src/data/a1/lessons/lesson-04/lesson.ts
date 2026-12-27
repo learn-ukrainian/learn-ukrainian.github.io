@@ -87,7 +87,8 @@ export const recordings = {
   ...(Object.fromEntries(reused.map((key) => [key, first[key]])) as Record<Reused, Recording>),
   'dobryi-den': { ...first['dobryi-den'], en: 'Good day!' } as Recording,
   'yak-vas-zvaty': { ...first['yak-vas-zvaty'], en: 'What’s your name?' } as Recording,
-  'vowel-a': { ...first['vowel-a'], en: 'and, but' } as Recording,
+  'you-dobryi-den': { ...first['you-dobryi-den'], en: 'Good day!' } as Recording,
+  'vowel-a': { ...first['vowel-a'], en: 'but' } as Recording,
   'vowel-i': { ...first['vowel-i'], en: 'and' } as Recording,
 };
 export type Key = keyof typeof recordings;
@@ -282,11 +283,14 @@ export const words = {
   recognise: cards('podruha', 'druzi', 'litera', 'zvuk', 'bank', 'hotel', 'muzei', 'yohurt', 'sup', 'sil', 'zub', 'syn',
     'rys', 'holub', 'kin', 'los', 'lis', 'pan', 'holod', 'kholod', 'plid', 'plit'),
   // Phrases need the wide column of a list on its own.
-  recognisePhrases: cards('yak-spravy', 'a-ty-yak', 'buvai', 'yak-tebe-zvaty', 'yak-vas-zvaty'),
+  recognisePhrases: [...cards('yak-spravy', 'a-ty-yak', 'buvai'),
+    { ...say('yak-tebe-zvaty'), en: 'What’s your name? (friendly)' }, { ...say('yak-vas-zvaty'), en: 'What’s your name? (polite)' }],
 };
 
 const listed = new Intl.ListFormat('en-GB', { type: 'conjunction' });
-const linked = (items: Recording[]) => listed.format(items.map(({ en, source }) => `[${en}](${encodeURI(source).replace('?', '%3F')})`));
+/** One plain name for a recording in the credits: “good, kind” is “good”, and a full stop would end the list. */
+const named = ({ en }: Recording) => en.split(', ')[0].replace(/\.$/, '').replace(/^I$/, '“I”');
+const linked = (items: Recording[]) => listed.format(items.map((item) => `[${named(item)}](${encodeURI(item.source).replace('?', '%3F')})`));
 const everyRecording = Object.values<Recording>(recordings).filter(({ parts }) => !parts);
 /** What one speaker reads: each recording by its English name, linked to its own page on Wikimedia Commons. */
 const reads = (voice: Voice) => linked(everyRecording.filter((item) => item.voice === voice));
@@ -296,7 +300,7 @@ const annaPages: Record<string, string> = {
   'ph-language/': 'language', 'vocabulary-family/': 'family', 'animals-in-ukrainian-with-audio/': 'animals', 'episode1/': 'informal greetings', 'episode3/': 'introducing yourself',
 };
 const annaReads = listed.format(Object.entries(annaPages).map(([page, name]) =>
-  `[${name}](${anna}${page}) (${everyRecording.filter(({ source }) => source === anna + page).map(({ en }) => en.replace(/^I$/, '“I”')).join(', ')})`));
+  `[${name}](${anna}${page}) (${everyRecording.filter(({ source }) => source === anna + page).map(named).join(', ')})`));
 const onSign = (name: Building, key: Key) => ({ src: sign(name), alt: `A building under the sign ${bare(recordings[key].uk).replace('\u0301', '').toUpperCase()}`, caption: `{${key}} ${recordings[key].en}` });
 
 /* ---------- The lesson, in the order of the page ---------- */
