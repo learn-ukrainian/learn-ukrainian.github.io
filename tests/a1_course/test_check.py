@@ -42,6 +42,8 @@ PARTS: dict[str, dict] = {
     "ImageToLetter": {"isUkrainian": False, "items": [
         {"answer": "т", "distractors": ["м"], "optionWhy": ["Two arches.", "Two peaks."], "sound": said("та́то")}]},
     "CountSyllables": {"isUkrainian": False, "items": [{"word": "ка́ва", "correct": 2, "sound": said("ка́ва")}]},
+    "DivideWords": {"isUkrainian": False, "items": [
+        {"word": "ка́ва", "answer": "ка́·ва", "explanation": "Both end in а.", "sound": said("ка́ва")}]},
     "StressWords": {"sounds": [said("вода́")]},
     "Anagram": {"isUkrainian": False, "items": [{"scrambled": "т і к", "answer": "кіт", "sound": said("кіт")}]},
     "Order": {"isUkrainian": False, "items": ["Мене́ зва́ти …", "До́брий день!"], "correct_order": [1, 0],
@@ -187,10 +189,10 @@ PAGE_FAULTS = [
     ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [{**CARD, "sound": ""}]})}, "letter card К: has no sound"),
     ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [CARD, CARD]})}, "has the video of another letter"),
     ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [{**CARD, "lower": "л"}]})}, "are not one letter"),
-    ({"after": "<h3>Exercise 17. Empty</h3><p>Choose.</p>"}, "Exercise 17. Empty: a heading without an exercise"),
-    ({"after": f"<h3>Exercise 25. Late</h3>{island('StressWords', PARTS['StressWords'])}"}, "must be numbered 1 to 17"),
-    ({"after": f"<h3>Exercise 17. Mute</h3>{island('StressWords', PARTS['StressWords'])}"}, "is not told what to do"),
-    ({"after": f"<h3>Exercise 17. New</h3>{island('Crossword', {})}"}, "the exercise type Crossword has no rule yet"),
+    ({"after": "<h3>Exercise 18. Empty</h3><p>Choose.</p>"}, "Exercise 18. Empty: a heading without an exercise"),
+    ({"after": f"<h3>Exercise 26. Late</h3>{island('StressWords', PARTS['StressWords'])}"}, "must be numbered 1 to 18"),
+    ({"after": f"<h3>Exercise 18. Mute</h3>{island('StressWords', PARTS['StressWords'])}"}, "is not told what to do"),
+    ({"after": f"<h3>Exercise 18. New</h3>{island('Crossword', {})}"}, "the exercise type Crossword has no rule yet"),
     ({"after": f"<h2>More</h2>{island('Quiz', PARTS['Quiz'])}"}, "stands outside an exercise"),
     ({"text": "<p>That greeting has two beats.</p>"}, "calls a syllable a beat, “two beats”"),
     ({"text": "<p>Each beat in a word has a vowel.</p>"}, "calls a syllable a beat"),
@@ -237,6 +239,12 @@ KEY_FAULTS = [
     ("CountSyllables", "items.0.correct", 3, "2 syllables, but the key says 3"),
     ("CountSyllables", "items.0.sound", said("вода́"), "the recording says “вода”"),
     ("CountSyllables", "maxCount", 1, "there is no button 2"),
+    ("DivideWords", "items.0.answer", "ка́·в", "the parts ка́ в do not make the word"),
+    ("DivideWords", "items.0.answer", "к·а́ва", "“к” is not a syllable"),
+    ("DivideWords", "items.0.answer", "ка́ва", "“ка́ва” is not a syllable"),
+    ("DivideWords", "items.0.explanation", "", "no feedback"),
+    ("DivideWords", "items.0.sound", said("вода́"), "the recording says “вода”"),
+    ("DivideWords", "isUkrainian", None, "can turn Ukrainian"),
     ("StressWords", "sounds.0.text", "вода", "exactly one stress"),
     ("StressWords", "sounds.0.text", "вод\u0301а", "on a vowel"),
     ("StressWords", "sounds.0.text", "\u0301вода\u0301", "exactly one stress"),
@@ -275,7 +283,7 @@ KEY_FAULTS = [
     ("UnjumbleQuestion", "sound", said("кіт"), "the recording says “кіт”"),
     ("UnjumbleQuestion", "isUkrainian", None, "can turn Ukrainian"),
     *((name, place, "", "no recording") for name, place in [
-        ("FillIn", "items.0.sound.url"), ("CountSyllables", "items.0.sound.url"), ("StressWords", "sounds.0.url"),
+        ("FillIn", "items.0.sound.url"), ("CountSyllables", "items.0.sound.url"), ("DivideWords", "items.0.sound.url"), ("StressWords", "sounds.0.url"),
         ("Anagram", "items.0.sound.url"), ("TypeWords", "items.0.sound.url"),
         ("TrueFalseQuestion", "sound.url"), ("UnjumbleQuestion", "sound.url")]),
 ]  # fmt: skip
@@ -437,6 +445,7 @@ SILENT = [  # an item of each type, with a line that has a word without a record
     ("ImageToLetter", {"items": [{"answer": "к", "distractors": ["м"], "optionWhy": ["Two arms.", "Two peaks."], "sound": None}]},
      "items.0.alt", "The letter you hear"),
     ("CountSyllables", {"items": [{"word": "ви́хід", "correct": 2}]}, "", ""),
+    ("DivideWords", {"items": [{"word": "ви́хід", "answer": "ви́·хід", "explanation": "Both have и or і."}]}, "", ""),
     ("Anagram", {"items": [{"scrambled": "д и х і в", "answer": "ви́хід", "sound": None}]}, "", ""),
     ("Order", {"items": ["Це ви́хід.", "До́брий день!"], "sounds": {"До́брий день!": SOUND}}, "", ""),
     ("MatchUpAloud", {"pairs": [{"left": "ви́хід", "right": "exit", "why": "The way out."}], "sounds": {}}, "", ""),
@@ -722,6 +731,8 @@ OTHER_STRESS = [{**row, "stressed": row["stressed"].replace("ка́ва", "ка�
         ("<p>мол[blank]ко</p>", TABLE, "lesson", ""),  # a gap to fill in
         ("<p>алфа́віт алфаві́т</p>", TABLE, "lesson", ""),  # both stresses are right
         ("<p>за́мок замо́к</p>", TABLE, "lesson", ""),  # a castle and a lock
+        ("<p>ка́ · ва</p>", TABLE, "lesson", ""),  # a word shown in syllables is the word itself
+        ("<p>ка · ва́</p>", TABLE, "lesson", "“кава́” is “ка́ва” in the table"),
         ("<p>вай-фай</p>", TABLE, "lesson", ""),  # no source has its stress
         ("", [*TABLE, entry("з")], "lesson", ""),  # one letter is not looked for
         ("<svg><text>кіт</text><text>кит</text></svg>", TABLE, "lesson", ""),  # two signs in a drawing

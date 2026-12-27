@@ -401,6 +401,9 @@
   .exercise .practice-stress button.stress-vowel { min-width: 46px; font-size: inherit; color: var(--lu-text); background: color-mix(in srgb, var(--vowel) 10%, var(--lu-surface)); border-color: var(--vowel); }
   .exercise .practice-stress button.stress-vowel:is(.correct, .wrong), .exercise [data-activity='order'] button:disabled:not([class*='submit']) { color: var(--lu-text); opacity: 1; }
   .exercise :is(.stress-vowel-key, .practice-stress-verdict) { display: none; }
+  /* The places between the letters are narrow, so that a word stays on one line on a phone. */
+  .exercise [data-activity='divide-words-letters'] { --co-gray-300: var(--lu-text-muted); --co-blue-deep: var(--lu-primary); }
+  .exercise button[data-activity='divide-words-split'] { min-width: 34px; }
 
   @media (min-width: 640px) {
     /* A question about a picture: the picture on the left, the answers beside it. */
