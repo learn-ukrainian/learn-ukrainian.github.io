@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "hist/baturyn-1708",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-27",
     "change": "Звірили розповідь із джерелами, виправили неточності й помилки в мові.",
-    "sha256": "f507c7644c92eece5eb083d1f48707ac27f4d3635220cf6b215ea8b865074c3b"
+    "sha256": "f507c7644c92eece5eb083d1f48707ac27f4d3635220cf6b215ea8b865074c3b",
+    "proof": {
+      "head": "59080fc4581ce9d7507f5a30007aaed4214e344e",
+      "sha256": "627abf890662faaa522b1cb48f309da9c4ac3236e7f1d1af3b0732afd37402db",
+      "inputs_sha256": "8fc44b6e28c164dd7b16609331c7034f24bc7e5f17c222e0951baf11909a0549"
+    }
   },
   "kept": [
     {
