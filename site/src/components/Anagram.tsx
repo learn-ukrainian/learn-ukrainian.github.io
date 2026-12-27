@@ -153,6 +153,7 @@ export function AnagramQuestion({ scrambled, answer, hint, explanation, sound, i
               }}
               draggable={!showResult}
               onDragStart={(e) => handleDragStart(e, letter.id)}
+              onDragEnd={() => setDraggedLetter(null)}
               onClick={() => handleLetterClick(letter, true)}
               disabled={showResult}
             >
@@ -182,6 +183,7 @@ export function AnagramQuestion({ scrambled, answer, hint, explanation, sound, i
             }}
             draggable={!showResult}
             onDragStart={(e) => handleDragStart(e, letter.id)}
+            onDragEnd={() => setDraggedLetter(null)}
             onClick={() => handleLetterClick(letter, false)}
             disabled={showResult}
           >
