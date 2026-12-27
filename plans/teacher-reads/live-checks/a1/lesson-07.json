@@ -4,5 +4,5 @@
   "checked_at": "2026-12-27T15:42:00Z",
   "fingerprint": "sha256-v2-b64:EJdMEgA47inDc_nCEKcqbQOExzEtZA3WM1zO7IG5SA0",
   "checked_by": "claude-opus-5-6",
-  "note": "Seen as public version 1.0 at 1280 and 390 px in Chrome. No console error. All 27 sound files same as on main by checksum. Every listen button pressed at 1280 px. All exercises answered right at 1280 px and wrong first at 390 px. Not tested: Safari, night colors, listening by ear"
+  "note": "Seen as public version 1.0 at 1280 and 390 px in Chrome. No console error; the visit counter was blocked. The 27 sound files that the page names are the same as on main by checksum. At 1280 px the visible word buttons outside the exercises played. The browser test gave right answers at 1280 px and wrong ones at 390 px. Not tested: play buttons inside exercises, Safari, night colors, listening by ear"
 }
