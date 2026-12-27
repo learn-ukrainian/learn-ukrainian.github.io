@@ -7,7 +7,7 @@ import { badge, cities, cover, mapCards, shops, street, twoPins, visitor } from 
 
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
-const holos = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
+const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 const ohoiko = (uk: string, en: string, page: string) => ({ uk, en, voice: 'anna', source: anna + page });
 const shtooka = (voice: string) => (uk: string, en: string) => ({
   uk, en, voice, source: commons + 'Uk-' + uk.replaceAll('́', '') + '.ogg',
@@ -16,7 +16,7 @@ const halia = shtooka('halia');
 const tohaomg = (uk: string, en: string) => ({
   uk, en, voice: 'tohaomg', source: commons + 'LL-Q8798_(ukr)-Tohaomg-' + uk.replaceAll('́', '') + '.wav',
 });
-const line = (uk: string, en: string) => ({ uk, en, voice: 'female-mezzo-senior-warm', source: holos });
+const line = (name: string, uk: string, en: string) => ({ uk, en, voice: `computer-${name}`, source: gemini });
 
 const own = {
   zvidky: ohoiko('зві́дки', 'where from', 'ph-essential/'),
@@ -36,14 +36,14 @@ const own = {
   lviv: ohoiko('Львів', 'Lviv', 'episode106/'),
   'zvidky-ty': ohoiko('Зві́дки ти?', 'Where are you from?', 'episode4/'),
   'zvidky-vy': ohoiko('Зві́дки ви?', 'Where are you from?', 'episode47/'),
-  'olena-home': ohoiko('Я з Украї́ни. Я живу́ в Ки́єві.', 'I’m from Ukraine. I live in Kyiv.', 'episode4/'),
+  'olena-home': line('Leda', 'Я з Украї́ни. Я живу́ в Ки́єві.', 'I’m from Ukraine. I live in Kyiv.'),
   'z-kanady': ohoiko('Я з Кана́ди.', 'I’m from Canada.', 'episode4/'),
   'z-ukrainy': ohoiko('Я з Украї́ни.', 'I’m from Ukraine.', 'episode4/'),
   'z-anhlii': ohoiko('Я з А́нглії.', 'I’m from England.', 'episode4/'),
   'v-kyievi': ohoiko('Я живу́ в Ки́єві.', 'I live in Kyiv.', 'episode4/'),
   'z-frantsii': ohoiko('Фра́нції', 'France, after “from”', 'episode4/'),
-  'nina-z-kanady': ohoiko('Я з Кана́ди. А ти?', 'I’m from Canada. And you?', 'episode4/'),
-  'nina-tezh': ohoiko('Я теж живу́ в Ки́єві!', 'I live in Kyiv too!', 'episode4/'),
+  'nina-z-kanady': line('Zephyr', 'Я з Кана́ди. А ти?', 'I’m from Canada. And you?'),
+  'nina-tezh': line('Zephyr', 'Я теж живу́ в Ки́єві!', 'I live in Kyiv too!'),
   vkhid: halia('вхід', 'entrance'),
   malenkyi: halia('мале́нький', 'small'),
   prizvyshche: halia('прі́звище', 'surname'),
@@ -54,12 +54,20 @@ const own = {
   anhliia: tohaomg('А́нглія', 'England'),
   frantsiia: tohaomg('Фра́нція', 'France'),
   buvai: { uk: 'Бува́й!', en: 'Bye! (to a friend)', voice: 'svitlana', source: commons + 'Uk-бувай.ogg' },
-  'z-polshchi': line('Я з По́льщі.', 'I’m from Poland.'),
-  'z-nimechchyny': line('Я з Німе́ччини.', 'I’m from Germany.'),
-  'z-ameryky': line('Я з Аме́рики.', 'I’m from America.'),
-  'tezh-iz-nimechchyny': line('Я теж із Німе́ччини.', 'I’m from Germany too.'),
-  'tse-misto': line('Як назива́ється це мі́сто?', 'What’s this city called?'),
-  'tse-lviv': line('Це Львів. Андрі́й зі Льво́ва.', 'It’s Lviv. Andrii is from Lviv.'),
+  'z-polshchi': line('Leda', 'Я з По́льщі.', 'I’m from Poland.'),
+  'z-nimechchyny': line('Zephyr', 'Я з Німе́ччини.', 'I’m from Germany.'),
+  'z-ameryky': line('Leda', 'Я з Аме́рики.', 'I’m from America.'),
+  'tezh-iz-nimechchyny': line('Puck', 'Я теж із Німе́ччини.', 'I’m from Germany too.'),
+  'tse-misto': line('Zephyr', 'Як назива́ється це мі́сто?', 'What’s this city called?'),
+  'tse-lviv': line('Leda', 'Це Львів. Андрі́й зі Льво́ва.', 'It’s Lviv. Andrii is from Lviv.'),
+  'z-kyieva': line('Leda', 'Я з Ки́єва.', 'I’m from Kyiv.'),
+  'misto-lviv': line('Leda', 'Мі́сто назива́ється Львів.', 'The city is called Lviv.'),
+  'a-ty-zvidky': line('Leda', 'А ти зві́дки?', 'And where are you from?'),
+  'pryvit-puck': line('Puck', 'Приві́т!', 'Hi!'),
+  'zvidky-ty-leda': line('Leda', 'Зві́дки ти?', 'Where are you from?'),
+  'zvidky-vy-zephyr': line('Zephyr', 'Зві́дки ви?', 'Where are you from?'),
+  'zvidky-ty-puck': line('Puck', 'Зві́дки ти?', 'Where are you from?'),
+  'ya-z-frantsii': line('Leda', 'Я з Фра́нції.', 'I’m from France.'),
 };
 const again = {
   ya: first.ya, ukraina: first.ukraina, olena: first.olena, andrii: first.andrii,
@@ -107,6 +115,8 @@ const pins = [
   ], { image: visitor('ukraine', 'canada', 'flag', 'A flag pin stands in Ukraine and a round pin in Canada. The arrow points to the flag.') }),
 ];
 
+// After a right pair the whole line plays: “з Кана́ди” is heard as “Я з Кана́ди.”
+const whole = Object.fromEntries((['z-kanady', 'z-polshchi', 'z-nimechchyny', 'z-ameryky', 'z-ukrainy', 'z-anhlii', 'ya-z-frantsii'] as Key[]).map((key) => [recordings[key].uk.slice(2, -1), url(key)]));
 const places = ([
   ['kanada', 'з Кана́ди'], ['polshcha', 'з По́льщі'], ['nimechchyna', 'з Німе́ччини'], ['ameryka', 'з Аме́рики'],
   ['ukraina', 'з Украї́ни'], ['anhliia', 'з А́нглії'], ['frantsiia', 'з Фра́нції'],
@@ -156,8 +166,8 @@ const desk = [
   ]),
 ];
 
-const talk: Key[] = ['zvidky-ty', 'nina-z-kanady', 'olena-home', 'nina-tezh'];
-const mixed: Key[] = ['nina-z-kanady', 'nina-tezh', 'zvidky-ty', 'olena-home'];
+const talk: Key[] = ['zvidky-ty-leda', 'nina-z-kanady', 'olena-home', 'nina-tezh'];
+const mixed: Key[] = ['nina-z-kanady', 'nina-tezh', 'zvidky-ty-leda', 'olena-home'];
 
 export const exercises = { signs, pins, places, gaps, heard, desk };
 
@@ -165,7 +175,7 @@ const listed = new Intl.ListFormat('en-GB');
 const reads = (voice: string) => listed.format(Object.values(recordings).filter((r) => r.voice === voice)
   .map((r) => `[${r.uk.replace('!', '')}](${encodeURI(r.source)})`));
 const episodes = [
-  ['episode4/', 'where you live and where you’re from'], ['episode5/', 'numbers'], ['episode22/', 'going to a party'], ['episode77/', 'the Second World War'], ['episode106/', 'weekend events'], ['episode47/', 'food festivals'],
+  ['episode4/', 'where you live and where you’re from'], ['episode5/', 'numbers'], ['episode77/', 'the Second World War'], ['episode106/', 'weekend events'], ['episode47/', 'food festivals'],
   ['fmu18/', 'opening hours'], ['fmu43/', 'a flat'],
 ];
 
@@ -199,7 +209,7 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'Nina’s surname is Ukrainian, so Olena is already holding a flag over Ukraine. Then she stops, because she has never actually asked.' },
         { table: [
-          ['Olena', '{zvidky-ty}', 'Where are you from?'],
+          ['Olena', '{zvidky-ty-leda}', 'Where are you from?'],
           ['Nina', '{nina-z-kanady}', 'I’m from Canada. And you?'],
           ['Olena', '{olena-home}', 'I’m from Ukraine. I live in Kyiv.'],
           ['Nina', '{nina-tezh}', 'I live in Kyiv too!'],
@@ -218,11 +228,11 @@ export const lesson: Lesson = {
         { list: cards('kanada', 'z-kanady', 'polshcha', 'z-polshchi', 'nimechchyna', 'z-nimechchyny', 'ameryka', 'z-ameryky', 'ukraina', 'z-ukrainy') },
         { p: 'In everyday talk **Аме́рика** usually means the United States, much as “America” does in English.' },
         { p: 'Two more labels are good to recognise. {anhliia} is England only, since Scotland and Wales have names of their own. {frantsiia} is France. An English visitor might say {z-anhlii} After **з**, the name of France becomes {z-frantsii}.' },
-        { p: 'City names can change after “from” too. The label is {kyiv}, but somebody who grew up there can say **Я з Ки́єва.**' },
+        { p: 'City names can change after “from” too. The label is {kyiv}, but somebody who grew up there can say {z-kyieva}' },
         { exercise: { kind: 'talk', name: 'Take Nina’s part', instruction: 'Play Olena’s lines and say Nina’s answers yourself. Then do it again with another country from the list. If yours is there, take that one.', exchanges: talk.map((key, index) => ({
           speaker: index % 2 ? 'Nina' : 'Olena', text: recordings[key].uk, translationEn: recordings[key].en, audioUrl: url(key),
         })) } },
-        { exercise: { kind: 'match', name: 'From the map to the answer', instruction: 'Tap a country name to hear it, then tap the matching “from” phrase.', pairs: places, sounds: urls('kanada', 'polshcha', 'nimechchyna', 'ameryka', 'ukraina', 'anhliia', 'frantsiia') } },
+        { exercise: { kind: 'match', name: 'From the map to the answer', instruction: 'Tap a country name to hear it, then tap the matching “from” phrase.', pairs: places, whole, sounds: urls('kanada', 'polshcha', 'nimechchyna', 'ameryka', 'ukraina', 'anhliia', 'frantsiia') } },
       ],
     },
     {
@@ -241,14 +251,14 @@ export const lesson: Lesson = {
       id: 'desk', title: 'At the desk',
       blocks: [
         { p: 'Andrii, {andrii}, is on the phone. On the map of Ukraine he has put his flag on his home city, but there’s no name beside it. Nina hardly knows him, so she says {vy} and not {ty}.' },
-        { table: [['Nina', '{zvidky-vy}', 'Where are you from?']] },
+        { table: [['Nina', '{zvidky-vy-zephyr}', 'Where are you from?']] },
         { p: 'He smiles, points to his flag and goes back to his call. Nina turns to {olena}.' },
         { scene: cities },
         { table: [
           ['Nina', '{tse-misto}', 'What’s this city called?'],
           ['Olena', '{tse-lviv}', 'It’s Lviv. Andrii is from Lviv.'],
         ] },
-        { p: 'The full answer would be **Мі́сто назива́ється Львів.** The word for “city” is {misto}, and {nazyvatysia} means “to be called”. Here it asks for the name of a city. For a person’s name you already know {yak-vas-zvaty}' },
+        { p: 'The full answer would be {misto-lviv} The word for “city” is {misto}, and {nazyvatysia} means “to be called”. Here it asks for the name of a city. For a person’s name you already know {yak-vas-zvaty}' },
         { p: 'The city with two round pins is Kyiv. It’s also the capital of Ukraine, its **столи́ця**.' },
         { heading: 'Easier to say' },
         { p: 'The city is {lviv}, but Olena said **зі Льво́ва**. The name changes after “from”, and here the word for “from” is **зі**. Without the extra vowel too many consonants would come together.' },
@@ -256,7 +266,7 @@ export const lesson: Lesson = {
         { exercise: { kind: 'fill-in', name: 'What did they say?', instruction: 'Listen to the line. Choose the name you hear, with its right ending, and repeat the whole line aloud.', items: gaps } },
         { heading: 'With a friend' },
         { scene: scene('meeting-at-the-fence') },
-        { p: 'You say **ти** to one person you know well, such as a friend. Over a garden fence the talk can start with {pryvit} and go straight on to **Зві́дки ти?** The other person can ask back with **А ти зві́дки?** Both orders are natural.' },
+        { p: 'You say **ти** to one person you know well, such as a friend. Over a garden fence the talk can start with {pryvit-puck} and go straight on to {zvidky-ty-puck} The other person can ask back with {a-ty-zvidky} Both orders are natural.' },
         { exercise: { kind: 'quiz', name: 'What do you ask?', instruction: 'Decide what you’d ask in each situation and say it aloud. Then choose the question.', questions: desk } },
         { exercise: { kind: 'order', name: 'Olena and Nina again', instruction: 'Tap the lines in the order of the conversation. You’ll hear each one as you tap it.', items: mixed.map((key) => recordings[key].uk), correct_order: talk.map((key) => mixed.indexOf(key)),
           explanation: 'Olena asks first. Nina answers and asks back. Then Olena names her country and her city, and Nina is pleased that they share it.', sounds: urls(...mixed) } },
@@ -292,10 +302,10 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the words from her pages on [essential words](${anna}ph-essential/), [places](${anna}ph-places/) and [basic needs](${anna}ph-needs/). The lines in her voice, the words on the signs and the names **Ки́їв**, **Аме́рика**, **Німе́ччина** and **Львів** come from her podcast episodes about ${listed.format(episodes.map(([page, name]) => `[${name}](${anna}${page})`))}. They were cut out and adjusted for volume. Nina’s first line joins two of them.`,
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the words from her pages on [essential words](${anna}ph-essential/), [places](${anna}ph-places/) and [basic needs](${anna}ph-needs/). The lines in her voice, the words on the signs and the names **Ки́їв**, **Аме́рика**, **Німе́ччина** and **Львів** come from her podcast episodes about ${listed.format(episodes.map(([page, name]) => `[${name}](${anna}${page})`))}. They were cut out and adjusted for volume.`,
       `Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Svitlana Churak reads ${reads('svitlana')}. These recordings come from the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
       `Tohaomg reads ${reads('tohaomg')} for Lingua Libre ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). All these recordings were trimmed and adjusted for volume.`,
-      `A computer-made voice reads the lines about Poland, Germany, America and Lviv and the question **Як назива́ється це мі́сто?** We used HolosTTS (MIT) with a voice from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `Some of the sentences are read by three computer-made voices from [Google Gemini](${gemini}), called Leda, Zephyr and Puck.`,
       'Learn Ukrainian drew the pictures. The maps use outlines from [Natural Earth](https://www.naturalearthdata.com/), which are in the public domain. The scene at the fence is based on [Meeting by the Wattle Fence](https://honchar.org.ua/collections/detail/2359) by Mariian Pryimak, painted in 1983 and kept in the Ivan Honchar Museum in Kyiv. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],
   },
