@@ -10,7 +10,7 @@ import GroupSort from '@site/src/components/GroupSort';
 import Handwriting from '@site/src/components/Handwriting';
 import HandwritingGuide from '@site/src/components/HandwritingGuide';
 import { LETTER_DRAWINGS, letterGuides } from '@site/src/components/letterGuides';
-import { handwritingImage, layoutHandwriting, letterImage, strokeTimes } from '@site/src/components/letterStrokes';
+import { handwritingImage, layoutHandwriting, letterImage, strokeStart, strokeTimes } from '@site/src/components/letterStrokes';
 import ImageToLetter from '@site/src/components/ImageToLetter';
 import LetterGrid from '@site/src/components/LetterGrid';
 import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
@@ -379,13 +379,14 @@ describe('A1 lesson 1: handwriting', () => {
     const small = taught.map((capital) => capital.toLowerCase());
     for (const one of [...taught.filter((letter) => letter !== 'Ь'), ...small]) { // no word begins with ь
       const count = layoutHandwriting(one).strokes.length;
-      for (const two of small) {
+      // After о, в and ь the letters that are not redrawn yet count too: ш began at the writing line and left a gap.
+      for (const two of /[овь]/.test(one) ? alphabet.map(({ lower }) => lower) : small) {
         const { strokes } = layoutHandwriting(one + two);
         const [x, y] = points(strokes[count].d, strokes[count].x)[0];
         const gaps = strokes.slice(0, count).flatMap(({ d, x: left }) => points(d, left)).map(([px, py]) => Math.hypot(px - x, py - y));
         expect(Math.min(...gaps), one + two).toBeLessThan(1);
-        // о, в and ь are joined to л, м and я from the writing line; from the side, о would look like а.
-        if (/[овь]/.test(one)) expect(y, one + two).toBe(/[лмя]/.test(two) ? 60 : 42);
+        // о, в and ь are joined to л, м, я and ґ from the writing line; from the side, о would look like а.
+        if (/[овь]/.test(one)) expect(y, one + two).toBe(/[лмяґ]/.test(two) ? 60 : 42);
         if (one === 'о' && /[лмя]/.test(two)) {
           const oval = Math.max(...strokes.slice(0, count).flatMap(({ d, x: left }) => points(d, left)).map(([px]) => px));
           expect(strokes[count].x, `the hook of ${two} touches о`).toBeGreaterThan(oval + 3);
@@ -394,9 +395,33 @@ describe('A1 lesson 1: handwriting', () => {
     }
   });
 
-  test('defect class: ь at the end of a word or before л, м or я keeps its oval open, or ь before another letter closes it', () => {
-    const softSign = (text: string) => layoutHandwriting(text).strokes.map(({ d }) => d).find((d) => /V53 C10 58 12 60 16 60 C21 60/.test(d))!;
-    for (const text of ['день', 'льм', 'ься']) expect(softSign(text), text).toMatch(text === 'ься' ? /26 42$/ : /10 50$/);
+  test('defect class: в or ь closes its oval before a letter that is joined from the side, or leaves it open before л, м, я, ґ and at the end', () => {
+    for (const letter of ['в', 'ь']) {
+      const [stem] = strokeStart(layoutHandwriting(letter).strokes[0].d);
+      for (const next of ['', ' ', '.', ...alphabet.map(({ lower }) => lower)]) {
+        const end = layoutHandwriting(letter + next).strokes[0].d.match(/-?[\d.]+/g)!.map(Number).at(-2)!;
+        if (['', ' ', '.', 'л', 'м', 'я', 'ґ'].includes(next)) expect(end, `${letter}${next} is closed`).toBe(stem);
+        else expect(end, `${letter}${next} is open`).toBeGreaterThan(stem + 8);
+      }
+    }
+  });
+
+  test('defect class: after о, в or ь the pen draws the top of an oval twice, once to the right and once back', () => {
+    for (const one of 'овь') {
+      for (const two of 'аодсб') {
+        const [lead, oval] = layoutHandwriting(one + two).strokes.slice(1);
+        expect(oval.d, one + two).toBe(layoutHandwriting(two).strokes[0].d); // a stroke of its own, from the right
+        const end = lead.d.match(/-?[\d.]+/g)!.map(Number).at(-2)!;
+        expect(end, one + two).toBeLessThan(strokeStart(oval.d)[0] - 10); // the lead stops at the left side
+      }
+    }
+  });
+
+  test('defect class: capital Б is drawn with the rounded part before the bar on the top line', () => {
+    const ends = layoutHandwriting('Б').strokes.map(({ d }) => strokeStart(d)[1] < 30 && /H42$/.test(d) ? 'bar' : strokeStart(d)[1] > 30 ? 'round' : 'stem');
+    expect(ends).toEqual(['stem', 'bar', 'round']);
+    const arrows = LETTER_DRAWINGS.Б.capital!.map(([d]) => strokeStart(d)[0]);
+    expect(arrows.indexOf(Math.max(...arrows)), 'the arrow on the right is the third').toBe(2);
   });
 
   test('defect class: a letter touches the one before it above the middle line, as в touched Р, or a capital after a capital loses its own start', () => {

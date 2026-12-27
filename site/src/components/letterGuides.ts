@@ -164,7 +164,7 @@ export const LETTER_DRAWINGS: Record<string, Drawing> = {
     mistake: [36, 'M16 41 C17 38 20 36 23 36 C27 36 30 39 30 43 C30 50 25 55 19 57 C25 56 29 60 29 68 C29 80 26 88 21 88 C17 88 15 85 14 81'],
   },
   Б: {
-    capital: [['M12 16 V36', 11, 46], ['M32 26 C42 26 48 34 48 43', 45, 27], ['M1 20 C-2 11 2 3 12 3', -3, 28]],
+    capital: [['M12 16 V36', 11, 46], ['M1 20 C-2 11 2 3 12 3', -3, 28], ['M32 26 C42 26 48 34 48 43', 45, 27]],
     small: [['M16 31 C8 31 2 38 2 47', 6, 32], ['M12 25 C12 14 17 6 25 4', 9, 18]],
     mistake: [27, 'M22 42 C21 38 19 36 16 36 C10 36 7 42 7 49 C7 56 10 60 14 60 C20 60 23 54 23 47 C23 45 22.6 43.5 22 42'],
   },
@@ -294,8 +294,8 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     capitalText: 'The first stroke is the same as in Р. The second starts on the left, between the middle line and the top line. It rises to the top line and makes two curves on the right, one below the other. The lower curve turns back to the left on the writing line and ends in a small hook.',
     smallText: 'The pen starts near the middle line, goes up to the top line and loops over to the left. A long stroke comes down to the writing line. It turns right, goes back up to the middle line and curves to the left to close a small oval.',
     next: 'і',
-    joinText: 'A small curl at the middle line joins в to the next letter, as in він.',
-    mistakeText: 'If the oval stays open, в looks like a tall English e.',
+    joinText: 'Before most letters, the oval stays a little open and a short line leads on, as in він.',
+    mistakeText: 'If the stroke on the writing line doesn’t turn back to the left, в looks like a tall English e.',
   },
   Х: {
     capitalText: 'Two curves meet in the middle, back to back. The pen starts at the upper left, curves right and ends in a hook to the left on the writing line. The second stroke starts at the upper right, curves left and ends in a hook to the right.',
@@ -326,7 +326,7 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     mistakeText: 'If the second half ends in an open curve and not in a loop, small з looks like the number 3.',
   },
   Б: {
-    capitalText: 'The first stroke slopes down from the top line and curls to the left at the writing line. The second leaves the stem near the middle line, curves out to the right and down to the writing line, and ends in a small curl beside the stem. The third is the bar along the top line, with the same small hook on the left as in Г.',
+    capitalText: 'The first stroke slopes down from the top line and curls to the left at the writing line. The second is the bar along the top line, with the same small hook on the left as in Г. The third leaves the stem near the middle line, curves out to the right and down to the writing line, and ends in a small curl beside the stem.',
     smallText: 'It begins with an oval. The pen starts on the right at the middle line, curves round to the left and down to the writing line, then comes up the right side to close the oval. It continues to the top line and turns a little to the right.',
     next: 'р',
     joinText: 'The pen lifts. A stroke from the bottom of the oval runs up to the top of р.',
