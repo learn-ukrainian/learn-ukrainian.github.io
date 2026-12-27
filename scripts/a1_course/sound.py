@@ -18,6 +18,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
+from bs4.element import Tag
+
 from scripts.a1_course import vowels
 from scripts.a1_course.exercises import PrintedOnly, completed, picture_text
 from scripts.a1_course.page import ACUTE, CYRILLIC, Fault, Page, plain
@@ -46,6 +48,8 @@ COMPUTER_SOURCES = (COMPUTER, GEMINI)
 NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
 MOST_SILENT = 5  # such words in one lesson
 ONE_WORD_LINE = re.compile(rf"[\u0400-\u04ff{ACUTE}][»”\"’']*[.!?]")  # “Добра́ніч!” is a whole line, “ка́ва” is a word
+# What plays a line of a conversation, or the answer to a question about it.
+ANSWERS = {"DialogueBox", "Quiz", "FillIn", "TrueFalseQuestion", "UnjumbleQuestion"}
 # “в” in “в Києві”, “в «Школі»” and “в (новій) школі”, not in “в, у”, “а б в” or the label “в — літера”. A space
 # may follow the opening mark, because the page is read with one before each play button.
 BEFORE_A_WORD = re.compile(
@@ -72,17 +76,48 @@ def _played(value: Any) -> Iterator[tuple[str, str]]:
             yield from _played(item)
 
 
+def _label(button: Tag) -> str:
+    label = " ".join(button.get_text().split())
+    name = str(button.get("aria-label") or "")
+    return next((text for text in (label, name) if words(text)), label if _said(label) else name)
+
+
 def _labels(page: Page) -> Iterator[tuple[str, str]]:
     """Every use of a recording, before labels differing only in punctuation or stress are combined."""
     for button in page.soup.select("main button[data-say]"):
-        label = " ".join(button.get_text().split())
-        name = str(button.get("aria-label") or "")
-        yield (
-            str(button["data-say"]),
-            next((text for text in (label, name) if words(text)), label if _said(label) else name),
-        )
+        yield str(button["data-say"]), _label(button)
     for part in page.components:
         yield from _played(part.props)
+
+
+def _turns(page: Page) -> Iterator[tuple[str, Tag | None]]:
+    """What each person says in a conversation: a line of a DialogueBox, or the second cell of a table row of speaker,
+    Ukrainian and English. A table with a head compares words, and its rows are no turns."""
+    for part in page.components:
+        if part.name == "DialogueBox":
+            yield from ((line.get("text") or "", None) for line in part.props.get("exchanges") or [])
+    rows = [table.find_all("tr") for table in page.soup.select("main table") if not table.find("th")]
+    for cells in (row.find_all("td") for table in rows for row in table):
+        if len(cells) == 3 and not CYRILLIC.search(cells[0].get_text()) and CYRILLIC.search(cells[1].get_text()):
+            yield cells[1].get_text(), cells[1]
+
+
+def _lone_words(page: Page) -> set[str]:
+    """Recordings that play a single word somewhere on the page. A sentence of one word is none, and neither is a whole
+    turn of a conversation, in its own place or as an answer that quotes it. A word card beside it still is one."""
+    turns = [*_turns(page)]
+    said, cells = {vowels.letters(text) for text, _ in turns}, {id(cell) for _, cell in turns if cell}
+    uses = [
+        (str(button["data-say"]), _label(button), id(button.find_parent("td")) in cells)
+        for button in page.soup.select("main button[data-say]")
+    ]
+    uses += [(*use, part.name in ANSWERS) for part in page.components for use in _played(part.props)]
+    return {
+        address
+        for address, text, may_quote in uses
+        if _said(text) and not _sentence(text) and not ONE_WORD_LINE.search(text)
+        and not (may_quote and vowels.letters(text) in said)
+    }  # fmt: skip
 
 
 def recordings(page: Page) -> dict[str, str]:
@@ -410,8 +445,7 @@ def sound_faults(
     missing = {plain(word): place for word, place in reversed(page_words(page).items()) if plain(word) not in said}
     found += [(place, f"“{word}” has no recording") for word, place in missing.items() if word not in excused]
     middle = statistics.median([fact["loudness"] for fact in facts.values()] or [0])
-    talk = {use for part in page.components if part.name == "DialogueBox" for use in _played(part.props)}
-    single = {use[0] for use in _labels(page) if _said(use[1]) and not ONE_WORD_LINE.search(use[1]) and use not in talk}
+    lone = _lone_words(page)
     for address in on_page:
         path, fact = dist / address[1:], facts.get(address)
         recording = about.get(Path(address).stem, {})
@@ -430,8 +464,7 @@ def sound_faults(
             other = same.setdefault(fact["sha256"], address)
             if _said(on_page[other]) != _said(on_page[address]):
                 found.append((address, f"is the same recording as {other}, but stands for another word"))
-        count = len(_said(on_page[address]).split())
-        if source in COMPUTER_SOURCES and (count == 0 or (count == 1 and address in single)):
+        if source in COMPUTER_SOURCES and (address in lone or not _said(on_page[address])):
             found.append((address, "is a single word in a computer-made voice; take a recording by a person"))
         if not source.startswith((ANNA, COMMONS, PODOROZHI)) and source not in COMPUTER_SOURCES:
             found.append((address, f"has no source we may use: “{source}”"))

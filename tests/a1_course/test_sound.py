@@ -298,6 +298,7 @@ GEMINI_CREDIT = f'<p>Leda, a computer-made <b>voice</b> from <a href="{GEMINI}">
         ("«Добра́ніч»!", GEMINI_CREDIT, ""),
         ("До́бре.", GEMINI_CREDIT, ""),
         ("Добра́ніч", GEMINI_CREDIT, "is a single word in a computer-made voice"),
+        ("вай-фа́й", GEMINI_CREDIT, "is a single word in a computer-made voice"),
         ("Добра́ніч!", f"{GEMINI_CREDIT}{KAVA.format('добра́ніч')}", "is a single word in a computer-made voice"),
     ],
 )
@@ -310,15 +311,31 @@ def test_gemini_requires_the_named_computer_voice_and_a_whole_line(
     assert reason in found if reason else found == ""
 
 
-@pytest.mark.parametrize(("name", "reason"), [("DialogueBox", ""), ("Quiz", "is a single word in a computer-made voice")])
-def test_a_computer_reads_a_one_word_line_of_a_conversation(
-    name: str, reason: str, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+KAVA_URL = "/audio/a1/lesson-01/kava.mp3"
+TALK = f"""<astro-island opts='{{"name":"DialogueBox"}}'
+  props='{{"exchanges":[1,[[0,{{"text":[0,"Так"],"audioUrl":[0,"{KAVA_URL}"]}}]]]}}'></astro-island>"""
+QUOTED = f"""<astro-island opts='{{"name":"Quiz"}}' props='{{"sound":[0,{{"text":[0,"Так"],"url":[0,"{KAVA_URL}"]}}]}}'></astro-island>"""
+IN_TABLE = f"<table><tr><td>Host</td><td>{KAVA.format('Так')}</td><td>Yes</td></tr></table>"
+
+
+@pytest.mark.parametrize(
+    ("more", "reason"),
+    [
+        (TALK, ""),
+        (IN_TABLE, ""),
+        (IN_TABLE + QUOTED, ""),
+        (QUOTED, "is a single word"),  # it quotes nobody
+        (TALK + KAVA.format("Так"), "is a single word"),  # a word card beside the conversation
+        (IN_TABLE.replace("</button>", "</button> <b>ка́ва</b>"), "is a single word"),  # one word of a longer turn
+        (IN_TABLE.replace("<table>", "<table><tr><th>Word</th></tr>"), "is a single word"),  # a table of words
+    ],
+)
+def test_a_computer_reads_one_word_only_as_a_turn_of_a_conversation(
+    more: str, reason: str, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Defect class: a line of a conversation without a closing mark is refused, or its exception reaches other parts."""
-    data = '{"exchanges":[1,[[0,{"text":[0,"Так…"],"audioUrl":[0,"/audio/a1/lesson-01/kava.mp3"]}]]]}'
-    line = f"""<astro-island opts='{{"name":"{name}"}}' props='{data}'></astro-island>"""
+    """Defect class: a whole turn without a closing mark is refused, or a single word elsewhere shares its exception."""
     monkeypatch.setitem(globals(), "PAGE", PAGE.replace(">ка́ва<", ">Так!<"))
-    found = faults(tmp_path, monkeypatch, GEMINI_CREDIT + line, GEMINI, voice="computer-Leda")
+    found = faults(tmp_path, monkeypatch, GEMINI_CREDIT + more, GEMINI, voice="computer-Leda")
     assert reason in found if reason else found == ""
 
 
