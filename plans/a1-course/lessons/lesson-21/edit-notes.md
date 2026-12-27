@@ -32,3 +32,33 @@ The word **чий** stands in print without a recording, as in lesson 19. In Ann
 The stress model hears **йо́му** in the recording of **йому́** by a person. In that recording the second vowel is twice as long, 5 dB louder and higher. The measurements stand in the table “Recordings the stress model mishears” of the course README.
 
 VESUM supplies the forms. ULIF supplies the stress of the numbers. The forms **мені́**, **тобі́**, **йому́**, **їй** and **вам** follow Pravopys §108.
+
+## English edit
+
+Editor: gpt-6.3-astra
+
+- Description (line 212) — Name both sides of the conversation and the purpose of the portraits.
+- Cover, opening (line 216) — Make it clear that each age has its own slip.
+- Cover, materials (line 219) — List the slips before the learner needs them and keep the reassurance about privacy.
+- Two brothers, two captions (line 228) — Explain the advantage of removable slips through the birthday routine.
+- Two brothers, the loose slips (line 229) — Give a listening clue without suggesting both smaller words survive intact.
+- Years to me, Marko’s age (line 240) — Point to the beginning of the number because a pronoun comes first in the reply.
+- Years to me, the pattern (line 241) — Start with Olena’s own reply so the three short translations have a context.
+- Years to me, the short reply (line 243) — Limit this form of “years” to the example before the other forms appear.
+- Ten and a few more, spelling (line 256) — Remove the preamble and spell out what all nine words have in common.
+- Fifty prints in a box (line 283) — Explain when two words are needed and why the photos are numbered in words.
+- First envelope (line 285) — Let the learner choose freely and make the writing task explicit.
+- Second envelope, listening (line 290) — Specify how to turn each recording into a number in the thirties.
+- Second envelope, writing (line 292) — Separate the column from the three full numbers and identify the recorded example.
+- Third envelope (line 295) — Give the second column the same steps as the first.
+- Two numbers by hand (line 305) — Separate copying, recall and the spelling check.
+- One year, two years, five years (line 312) — Name the choice the table helps the learner make.
+- Three summers (line 323) — Explain why a word is missing from each note.
+- One year, the baby’s slip (line 328) — Replace the unnatural phrase “shortest age” with the words on the slip.
+- One year, Sofiia’s slip (line 329) — Distinguish the last word of the number from the last word of the sentence.
+- Someone you’ve just met (line 333) — Connect the change in the question to the polite form of address.
+- Someone you’ve just met, practice (line 335) — Make all three ages and the speaking role explicit.
+- He and she (line 337) — Identify the people behind the pronouns before the dialogue.
+- Exercise 7, Three questions about ages (line 340) — Give a solo learner a way to practise both roles and check each full answer.
+- Five slips, one mistake (line 344) — Let the learner work out the one age nobody has said yet.
+- Five slips, solo and pair practice (line 345) — Lead with solo practice and distinguish speaking as someone from speaking about them.
