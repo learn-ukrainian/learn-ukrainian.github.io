@@ -1,0 +1,161 @@
+{
+  "page": "a1/lesson-14",
+  "fingerprint": "sha256-v2-b64:8qtuBIPutWNHOLRcD5mRu87CVJ3how1UGvIqwyUrlzg",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "025387b5aaeef8136eed11e0c82a3297a0adb8ffe7855c16155b57aa1e95a2bc",
+  "model": "gemini-4-neon",
+  "date": "2026-12-27",
+  "recordings_checked": false,
+  "could_count": 16,
+  "about_plan": [
+    "In the lesson plan Situation and main-text, Nina recognises Andrii at the front of the room (and has never met \"the other teacher\") yet still opens the dialogue by asking him Ви вчитель? Clarifying that Nina was unsure of Andrii’s role at the front of the room (or shifting the question to Mariia) would make the exchange more natural.",
+    "Step 3 asks the learner to produce Я лікар or Я лікарка aloud in Exercise 2 before Step 4 explains masculine and feminine forms. Keeping Step 3 receptive for the paired forms — or giving a one-line cue on masculine vs. feminine before spoken production — prevents a male beginner from practising Я лікарка as a gender-neutral variant.",
+    "The Unit 2 source pack flags студент as a false friend (university/college student only, not a school pupil), but the Lesson 14 plan’s Words section drops that caveat and glosses it only as \"student\"; carrying the caveat into the Lesson 14 plan ensures the page states it explicitly.",
+    "Lesson plan Exercises table (row 4) and Unit sources (Lesson 14): calling «учи́тель»/«вчи́тель» «the two teacher spellings» and writing «Accept both everywhere» nudges the page into claiming «Either spelling works», even though у-/в- is a spoken euphony alternation (Український правопис 2019, § 23) taught in Lesson 44. Phrasing the plan as «the two teacher forms» accepted on badges/at A1 would prevent that overstatement.",
+    "Lesson plan Pictures section: naming «dulcimer-talk» for the journalist card while also specifying a shared work-object portrait pair for all seven title pairs creates a mismatch if the prose describes an interview scene (microphone + note-taking) while the card displays the standard shared-icon portrait pair.",
+    "Lesson plan Exercises table (row 3): «Highlight the last two letters of лікарка as the ending» conflates the derivational suffix -к- and inflectional ending -а (Правопис 2019, § 32.4); the page itself wisely avoided calling «-ка» an ending and wrote «two extra letters at the end, к and а»."
+  ],
+  "must": [
+    {
+      "place": "3. A badge for you -> Who’s coming to the open day? (university entrance illustration text)",
+      "issue": "Three untaught Ukrainian words appear in the accessible text (написи from напис, на, карті from карта) — none are in the taught lists for Lessons 1–14, violating the unit vocabulary rule and the English-directions rule for units 1–6. In addition, карта means a map or playing/bank card (ВТС), not a flashcard (картка) or noticeboard, so a screen-reader or text learner is told the no-smoking signs are on a map.",
+      "status": "repaired",
+      "proof": "The entrance print has an English description and both signs. The reading copy no longer labels it as a map.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "3. A badge for you -> Who’s coming to the open day? (phone view, page-2.png)",
+      "issue": "Broken two-column card grid in the phone view: doctor and programmer render at full width (twice the size of teacher, student and engineer), which pulls student onto row 1 ahead of doctor (reordering the pictures to teacher, student, doctor so they no longer match the teacher, doctor, student pair list directly underneath) and leaves an empty half-row beside engineer.",
+      "status": "repaired",
+      "proof": "Each portrait shares a card with its recording and English meaning, in the same order at both widths.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "3. A badge for you -> Who’s coming to the open day? and Exercise 2. At the open day",
+      "issue": "False friend left unexplained: студент / студентка is glossed only as \"student\" right after школа (\"school\"), with prose and Exercise 2 feedback referring broadly to \"taking a course\". Per СУМ-20 (mirror copy: \"Той, хто навчається у вищому або середньому спеціальному навчальному закладі\"), студент/студентка denotes a university or college student, not a school pupil (учень/учениця); without an explicit gloss such as \"university student\", an English-speaking beginner will misapply it to schoolchildren or any course attendee.",
+      "status": "repaired",
+      "proof": "The cards and dictionary specify university students. The explanation distinguishes them from schoolchildren.",
+      "before_count": [
+        0,
+        2
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "3. A badge for you",
+      "issue": "Misleading English explanation before grammatical gender is introduced in Section 4: telling a beginner \"With either of the next two you’re a doctor\" with identical translations (\"I’m a doctor.\"), followed by Exercise 2 asking them to answer aloud before Section 4 explains masculine and feminine forms, invites a male learner to treat Я лі́кар. and Я лі́карка. as interchangeable variants for any speaker, whereas forms in -к-(-а) denote women (Правопис 2019 § 32.4) and a man cannot introduce himself as Я лі́карка.",
+      "status": "repaired",
+      "proof": "The two forms are explained before the learner speaks. A woman can choose either title.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "4. What the badges tell you (doctor pair highlight)",
+      "issue": "The text says the blue letters show what changes and that the feminine form adds two extra letters at the end, к and а (Український правопис 2019, § 32.4), but the page highlights the stem-internal «ка» in «лі́[ка]рка» instead of the final two letters «-ка» («лі́кар[ка]»). A beginner is shown letters already present in «лі́кар» as the change while the real added «-ка» stays unhighlighted.",
+      "status": "repaired",
+      "proof": "The comparison keeps the two final letters in bold. Neither play button divides the word.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "4. What the badges tell you -> A word they share (caption rows)",
+      "issue": "On the phone layout, the audio buttons for «Це моя́ коле́га.» and «Це мій коле́га.» overlap and hide the ends of the labels «For Mariia» and «For Andrii», leaving only «For Mari» and «For Andr» visible. Because this contrast teaches matching «моя́» to Mariia and «мій» to Andrii with common-gender «коле́га», both labels need to be fully legible.",
+      "status": "repaired",
+      "proof": "Both captions now begin with the person in the photo and place the writer and recording in the same paragraph.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "4. What the badges tell you (opening paragraph and journalist picture)",
+      "issue": "The text assigns the two badges using visual cues («the person with the microphone» and «the person taking notes»), but the illustration directly below shows a man and a woman with one shared microphone icon between them and nobody taking notes. A beginner looking at the picture to see who wears «журналі́ст» and who wears «журналі́стка» gets cues that contradict the image.",
+      "status": "repaired",
+      "proof": "The journalists arrive for an interview without any reference to taking notes.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "4. What the badges tell you (teacher variants paragraph; also Exercise 4, Q4 feedback)",
+      "issue": "Calling «учи́тель»/«вчи́тель» and «учи́телька»/«вчи́телька» «Either spelling» (and «Both spellings» in Exercise 4) misleads a beginner into thinking only the spelling differs (not the initial sound and syllable count) and that the two are freely interchangeable in any sentence. Under Український правопис (2019) § 23, initial у- and в- alternate by euphony in speech and writing (e.g. у- after consonants, в- after vowels, taught in Lesson 44), even though both are allowed standalone on a badge (§ 23.1.2, Примітка 1). Calling them two forms that mean the same thing and both work on a badge avoids teaching an unconditional rule the learner must later unlearn.",
+      "status": "repaired",
+      "proof": "The text explains the change of sound and limits the choice to the badges. Feedback identifies the two initial letters.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "5. One line by hand — Exercise 5. Four captions (items 1 and 4)",
+      "issue": "VESUM and ULIF distinguish masculine лі́кар (noun:anim:m) from feminine лі́карка (noun:anim:f; СУМ-20 mirror: 'жін. до лі́кар'). Telling the learner that лі́карка 'means the same thing' as лі́кар (and vice versa) — echoing Section 4's wording for interchangeable spelling variants учи́тель/вчи́тель — misleads a beginner into concluding that the two forms are interchangeable in either direction, including using feminine лі́карка for a man.",
+      "status": "repaired",
+      "proof": "Feedback distinguishes the masculine and feminine titles and asks for the form printed on the badge.",
+      "before_count": [
+        2,
+        2
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "6. Words from the open day — Exercise 7. Loose letters",
+      "issue": "The first word to unscramble is робо́та, which never appears in any Ukrainian sentence ('line') anywhere on the page — only as a one-word label under the minibus picture in Section 5 and as a single word in Section 6's vocabulary list. Because grammatical gender for inanimate nouns (моя́ робо́та) is not taught until Lessons 15 and 18 (Lesson 14 links мій/моя́ only to a man or woman) and work verbs arrive in Lesson 47, a beginner cannot produce a taught open-day line using робо́та and may guess an ungrammatical line such as 'Я робо́та' or 'Це мій робо́та'.",
+      "status": "repaired",
+      "proof": "Only the taught lines about a colleague and a driver are requested after the three spelling tasks.",
+      "before_count": [
+        1,
+        2
+      ],
+      "correct_before": 0
+    }
+  ],
+  "sound_sha256": "sha256-b64:KcFK9-YQRPx5zdmGV1K3Oyf6tGv4wwBWLEWoFXYjFAw",
+  "sound_check_run": {
+    "run_id": "82cdf4b008dd434a9abbbec01cacfb93",
+    "runner": "cto-snd14a"
+  },
+  "response": "{\"fingerprint\": \"sha256-v2-b64:_gSsaA3pkRT4TVq8WiVscNnnttKLVy-aS309QeOK3v8\", \"plan_sha256\": \"025387b5aaeef8136eed11e0c82a3297a0adb8ffe7855c16155b57aa1e95a2bc\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"1. The class photos (intro and closing)\", \"issue\": \"Minor story continuity mismatch: the intro describes 'the first print' as four people at the back and three in front (7), while Exercise 1 presents eight prints whose 7-person photo is item 5 with three at the back and four in front, and the closing line says 'There are eight prints, including the empty room'. Matching the intro example to one of the eight prints (or phrasing it so the count stays consistent) would make the scene seamless.\", \"quote\": \"Andrii holds up the first print. Скі́льки? How many? There are four people at the back and three in front.\"}, {\"place\": \"1. The class photos, Exercise 1 (items 6 and 8)\", \"issue\": \"In the 10-person photo (item 6) and the 8-person photo (item 8), the same bearded man in a blue sweater appears twice in the front row. The headcounts remain clear and unambiguous, though using distinct portraits in each photo would look more natural.\", \"quote\": \"Скі́льки?\"}]}\n{\"fingerprint\": \"sha256-v2-b64:_gSsaA3pkRT4TVq8WiVscNnnttKLVy-aS309QeOK3v8\", \"plan_sha256\": \"025387b5aaeef8136eed11e0c82a3297a0adb8ffe7855c16155b57aa1e95a2bc\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"3. A badge for you -> Who’s coming to the open day? (university entrance illustration text)\", \"issue\": \"Three untaught Ukrainian words appear in the accessible text (написи from напис, на, карті from карта) — none are in the taught lists for Lessons 1–14, violating the unit vocabulary rule and the English-directions rule for units 1–6. In addition, карта means a map or playing/bank card (ВТС), not a flashcard (картка) or noticeboard, so a screen-reader or text learner is told the no-smoking signs are on a map.\", \"quote\": \"Написи на карті: Не курити!, Не палити!\"}, {\"place\": \"3. A badge for you -> Who’s coming to the open day? (phone view, page-2.png)\", \"issue\": \"Broken two-column card grid in the phone view: doctor and programmer render at full width (twice the size of teacher, student and engineer), which pulls student onto row 1 ahead of doctor (reordering the pictures to teacher, student, doctor so they no longer match the teacher, doctor, student pair list directly underneath) and leaves an empty half-row beside engineer.\", \"quote\": \"[Caption] teacher\\n[Caption] doctor\\n[Caption] student\"}, {\"place\": \"3. A badge for you -> Who’s coming to the open day? and Exercise 2. At the open day\", \"issue\": \"False friend left unexplained: студент / студентка is glossed only as \\\"student\\\" right after школа (\\\"school\\\"), with prose and Exercise 2 feedback referring broadly to \\\"taking a course\\\". Per СУМ-20 (mirror copy: \\\"Той, хто навчається у вищому або середньому спеціальному навчальному закладі\\\"), студент/студентка denotes a university or college student, not a school pupil (учень/учениця); without an explicit gloss such as \\\"university student\\\", an English-speaking beginner will misapply it to schoolchildren or any course attendee.\", \"quote\": \"- студе́нт · студе́нтка student\"}, {\"place\": \"3. A badge for you\", \"issue\": \"Misleading English explanation before grammatical gender is introduced in Section 4: telling a beginner \\\"With either of the next two you’re a doctor\\\" with identical translations (\\\"I’m a doctor.\\\"), followed by Exercise 2 asking them to answer aloud before Section 4 explains masculine and feminine forms, invites a male learner to treat Я лі́кар. and Я лі́карка. as interchangeable variants for any speaker, whereas forms in -к-(-а) denote women (Правопис 2019 § 32.4) and a man cannot introduce himself as Я лі́карка.\", \"quote\": \"With either of the next two you’re a doctor.\"}], \"could\": [{\"place\": \"2. The woman with the books\", \"issue\": \"Narrative continuity slip: the opening sentence says all three people are in the room, including Mariia, before the stage direction six lines later says \\\"Just then the woman from the picture walks in with a bag full of books\\\" (and gives away Mariia’s identity before Nina asks А хто це?).\", \"quote\": \"The three people in the room are Ні́на (Nina), Андрі́й (Andrii) and Марі́я (Mariia).\"}, {\"place\": \"2. The woman with the books\", \"issue\": \"Pragmatic oddity in the scene: the opening says Nina is at \\\"the next class\\\" and this line adds that \\\"Andrii and Mariia both teach the class\\\", which makes it unnatural that Nina has just pointed to Andrii in a photo and asked Ви вчи́тель? (\\\"Are you a teacher?\\\").\", \"quote\": \"Andrii and Mariia both teach the class.\"}, {\"place\": \"3. A badge for you\", \"issue\": \"Using bare \\\"title\\\" (\\\"The title goes straight after я\\\", \\\"The title still comes second\\\") right after introducing doctor (лі́кар) could momentarily suggest an honorific title (Mr, Ms, Dr) rather than an occupation, and sits awkwardly for student (студе́нт). Saying \\\"job title\\\" or \\\"word for the job/role\\\" is clearer for a beginner.\", \"quote\": \"The title goes straight after я, “I”.\"}, {\"place\": \"3. A badge for you -> Who’s coming to the open day?\", \"issue\": \"Neither the student portrait card nor the building-entrance illustration actually displays the word університе́т, whereas the very next sentence (\\\"On the noticeboard, Не кури́ти! and Не пали́ти!...\\\") refers to text that is visibly drawn in the picture. Adding університет to the artwork or rephrasing \\\"On the student’s card\\\" avoids sending the learner hunting for a missing label.\", \"quote\": \"On the student’s card, університе́т means “university”. The picture shows the entrance.\"}], \"about_plan\": [\"In the lesson plan Situation and main-text, Nina recognises Andrii at the front of the room (and has never met \\\"the other teacher\\\") yet still opens the dialogue by asking him Ви вчитель? Clarifying that Nina was unsure of Andrii’s role at the front of the room (or shifting the question to Mariia) would make the exchange more natural.\", \"Step 3 asks the learner to produce Я лікар or Я лікарка aloud in Exercise 2 before Step 4 explains masculine and feminine forms. Keeping Step 3 receptive for the paired forms — or giving a one-line cue on masculine vs. feminine before spoken production — prevents a male beginner from practising Я лікарка as a gender-neutral variant.\", \"The Unit 2 source pack flags студент as a false friend (university/college student only, not a school pupil), but the Lesson 14 plan’s Words section drops that caveat and glosses it only as \\\"student\\\"; carrying the caveat into the Lesson 14 plan ensures the page states it explicitly.\"]}\n{\"fingerprint\": \"sha256-v2-b64:_gSsaA3pkRT4TVq8WiVscNnnttKLVy-aS309QeOK3v8\", \"plan_sha256\": \"025387b5aaeef8136eed11e0c82a3297a0adb8ffe7855c16155b57aa1e95a2bc\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"4. What the badges tell you (doctor pair highlight)\", \"issue\": \"The text says the blue letters show what changes and that the feminine form adds two extra letters at the end, к and а (Український правопис 2019, § 32.4), but the page highlights the stem-internal «ка» in «лі́[ка]рка» instead of the final two letters «-ка» («лі́кар[ка]»). A beginner is shown letters already present in «лі́кар» as the change while the real added «-ка» stays unhighlighted.\", \"quote\": \"лі́ ка рка\"}, {\"place\": \"4. What the badges tell you -> A word they share (caption rows)\", \"issue\": \"On the phone layout, the audio buttons for «Це моя́ коле́га.» and «Це мій коле́га.» overlap and hide the ends of the labels «For Mariia» and «For Andrii», leaving only «For Mari» and «For Andr» visible. Because this contrast teaches matching «моя́» to Mariia and «мій» to Andrii with common-gender «коле́га», both labels need to be fully legible.\", \"quote\": \"For Mariia | Це моя́ коле́га.\"}, {\"place\": \"4. What the badges tell you (opening paragraph and journalist picture)\", \"issue\": \"The text assigns the two badges using visual cues («the person with the microphone» and «the person taking notes»), but the illustration directly below shows a man and a woman with one shared microphone icon between them and nobody taking notes. A beginner looking at the picture to see who wears «журналі́ст» and who wears «журналі́стка» gets cues that contradict the image.\", \"quote\": \"The person with the microphone has the first badge, the person taking notes has the second.\"}, {\"place\": \"4. What the badges tell you (teacher variants paragraph; also Exercise 4, Q4 feedback)\", \"issue\": \"Calling «учи́тель»/«вчи́тель» and «учи́телька»/«вчи́телька» «Either spelling» (and «Both spellings» in Exercise 4) misleads a beginner into thinking only the spelling differs (not the initial sound and syllable count) and that the two are freely interchangeable in any sentence. Under Український правопис (2019) § 23, initial у- and в- alternate by euphony in speech and writing (e.g. у- after consonants, в- after vowels, taught in Lesson 44), even though both are allowed standalone on a badge (§ 23.1.2, Примітка 1). Calling them two forms that mean the same thing and both work on a badge avoids teaching an unconditional rule the learner must later unlearn.\", \"quote\": \"The word учи́тель means the same as вчи́тель, and учи́телька means the same as вчи́телька. Either spelling works.\"}], \"could\": [{\"place\": \"4. What the badges tell you -> Exercise 3. Two trays of badges (feedback for вчи́тель)\", \"issue\": \"Saying «The masculine form here ends in ь.» is qualified by «here», but right before Lesson 15 (three noun genders) it risks priming beginners to treat final ь as a masculine marker even though feminine nouns like «націона́льність» (Lesson 12, returned in Section 6) also end in ь. Pointing to the absence of «-ка» avoids that false cue. Also verify that GroupSort renders the markdown bold markers (**ь**, **р**, **т**, **к**, **а**) in feedback rather than showing literal asterisks.\", \"quote\": \"The masculine form here ends in **ь**.\"}, {\"place\": \"4. What the badges tell you -> A word they share\", \"issue\": \"Because the two caption rows reuse the same layout as the dialogue in Section 2 (where the left column names the speaker), labels such as «Under Mariia’s photo» / «Under Andrii’s photo» (and matching that order in «For Andrii it’s мій, for Mariia it’s моя́») would make it unmistakably clear to English speakers that «мій»/«моя́» matches the person being introduced rather than the speaker.\", \"quote\": \"The word for “my” changes. For Andrii it’s мій, for Mariia it’s моя́.\"}], \"about_plan\": [\"Lesson plan Exercises table (row 4) and Unit sources (Lesson 14): calling «учи́тель»/«вчи́тель» «the two teacher spellings» and writing «Accept both everywhere» nudges the page into claiming «Either spelling works», even though у-/в- is a spoken euphony alternation (Український правопис 2019, § 23) taught in Lesson 44. Phrasing the plan as «the two teacher forms» accepted on badges/at A1 would prevent that overstatement.\", \"Lesson plan Pictures section: naming «dulcimer-talk» for the journalist card while also specifying a shared work-object portrait pair for all seven title pairs creates a mismatch if the prose describes an interview scene (microphone + note-taking) while the card displays the standard shared-icon portrait pair.\", \"Lesson plan Exercises table (row 3): «Highlight the last two letters of лікарка as the ending» conflates the derivational suffix -к- and inflectional ending -а (Правопис 2019, § 32.4); the page itself wisely avoided calling «-ка» an ending and wrote «two extra letters at the end, к and а».\"]}\n{\"fingerprint\": \"sha256-v2-b64:_gSsaA3pkRT4TVq8WiVscNnnttKLVy-aS309QeOK3v8\", \"plan_sha256\": \"025387b5aaeef8136eed11e0c82a3297a0adb8ffe7855c16155b57aa1e95a2bc\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"5. One line by hand — Exercise 5. Four captions (items 1 and 4)\", \"issue\": \"VESUM and ULIF distinguish masculine лі́кар (noun:anim:m) from feminine лі́карка (noun:anim:f; СУМ-20 mirror: 'жін. до лі́кар'). Telling the learner that лі́карка 'means the same thing' as лі́кар (and vice versa) — echoing Section 4's wording for interchangeable spelling variants учи́тель/вчи́тель — misleads a beginner into concluding that the two forms are interchangeable in either direction, including using feminine лі́карка for a man.\", \"quote\": \"That means the same thing. The last letters differ from the badge.\"}, {\"place\": \"6. Words from the open day — Exercise 7. Loose letters\", \"issue\": \"The first word to unscramble is робо́та, which never appears in any Ukrainian sentence ('line') anywhere on the page — only as a one-word label under the minibus picture in Section 5 and as a single word in Section 6's vocabulary list. Because grammatical gender for inanimate nouns (моя́ робо́та) is not taught until Lessons 15 and 18 (Lesson 14 links мій/моя́ only to a man or woman) and work verbs arrive in Lesson 47, a beginner cannot produce a taught open-day line using робо́та and may guess an ungrammatical line such as 'Я робо́та' or 'Це мій робо́та'.\", \"quote\": \"Then say a line from the open day using that word.\"}], \"could\": [{\"place\": \"5. One line by hand\", \"issue\": \"In the cursive model of 'Я студентка.', the loop of д right next to у also dips below the baseline; mentioning only у is slightly incomplete, and 'In the title' right after 'handwritten caption' could momentarily read as a heading rather than the job title.\"}, {\"place\": \"5. One line by hand — The next four visitors\", \"issue\": \"The driver illustration places the woman on the left and the man on the right, reversing the left-to-right order of 'воді́й · водійка' and Section 4's journalist illustration (though the following sentence clarifies that the second word is for a woman driver).\"}, {\"place\": \"6. Words from the open day — Words to use\", \"issue\": \"Adding '(university student)' to 'студе́нт · студе́нтка' would reinforce the distinction from a school pupil against the English false friend, and glossing 'робо́та' as 'work; job' would match the lesson plan.\"}, {\"place\": \"6. Words from the open day — Two lines from last time\", \"issue\": \"The recycled language lines come from Lesson 12 rather than Lesson 13 (numbers), so 'Two lines from earlier' would fit the unit sequence more closely than 'from last time'.\"}, {\"place\": \"6. Words from the open day — Exercise 6. The visitors' desk\", \"issue\": \"The instruction refers to 'on the left' and 'on the right', whereas on phone screens the Match Up cards stack vertically (Ukrainian items above, English descriptions below).\"}, {\"place\": \"Voices and pictures\", \"issue\": \"The sentence 'A computer-made voice reads these lines where we found no free recording by a person. «А хто це?», ... and «Я воді́й.».' uses a period instead of a colon before the list, leaving the quoted items as a fragment, and ends with a double period.\"}], \"about_plan\": []}\n{\"fingerprint\": \"sha256-v2-b64:8qtuBIPutWNHOLRcD5mRu87CVJ3how1UGvIqwyUrlzg\", \"plan_sha256\": \"025387b5aaeef8136eed11e0c82a3297a0adb8ffe7855c16155b57aa1e95a2bc\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"4. What the badges tell you -> Exercise 4. Under the photos (item 4)\", \"issue\": \"Because вчи́телька is already a feminine form, asking for 'another feminine form of вчи́телька' is slightly awkward; phrasing it as 'another version of the feminine badge вчи́телька' or 'the other feminine form for “teacher”' states the relationship more cleanly.\", \"quote\": \"Which badge is another feminine form of вчи́телька?\"}, {\"place\": \"6. Words from the open day -> Exercise 7. Loose letters\", \"issue\": \"Referring to the speaking targets by position ('the second word' and 'the third') works because the three anagram items stay in fixed order, though naming their meanings ('the word for “colleague”' and 'the word for “driver”') would remain clear without the learner tracking item numbers.\", \"quote\": \"Then say a line from the lesson with the second word and another with the third.\"}]}\n",
+  "response_sha256": "2037cc85e81928a878e6dc9f0c2d7e9bdf3604bb50d4120c4db6bf377b79ce8f",
+  "verdicts": {
+    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14831#issuecomment-8117360811",
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14831#issuecomment-8117849058"
+  },
+  "must_count": 10,
+  "before_fingerprint": "sha256-v2-b64:_gSsaA3pkRT4TVq8WiVscNnnttKLVy-aS309QeOK3v8",
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "reviewer": "gemini-4-neon",
+  "recorded_at": "2026-12-27T08:37:11Z",
+  "step_timestamps": {
+    "sources": "2026-12-24T23:38:03Z",
+    "plan": "2026-12-27T00:40:19Z",
+    "write": "2026-12-27T07:54:55Z",
+    "edit": "2026-12-27T08:36:10Z",
+    "teacher_read": "2026-12-27T08:37:11Z",
+    "teacher_repairs": "2026-12-27T09:00:46Z",
+    "teacher_reread": "2026-12-27T09:18:49Z",
+    "sound": "2026-12-27T09:47:02+00:00",
+    "auto_checks": "2026-12-27T10:06:44Z",
+    "publish": "2026-12-27T10:19:57Z",
+    "ukrainian_check": "2026-12-27T09:51:47Z",
+    "final_read": "2026-12-27T10:18:50Z"
+  }
+}
