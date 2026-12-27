@@ -178,8 +178,8 @@ export const lesson: Lesson = {
           ask('Hanna could listen to Maksym all evening. What does she call him?', 'interesting', [
             [uk('interesting'), 'This means “An interesting person.”'], [uk('he-sad'), 'This means “He’s sad.” He was, until the driver came back.'], [uk('he-calm'), 'This means “He’s calm.”'],
           ]),
-          age('Bohdan', 'piatdesiat', [['50', 'Yes, Olena’s father is fifty.'], ['15', 'Fifteen is cousin Denys’s age.'], ['40', 'Forty is ten years too few.']]),
-          age('Maksym', 'dvadtsiat', [['20', 'Yes, he’s twenty.'], ['12', 'Twelve is cousin Anna’s age.'], ['30', 'Thirty is ten years too many.']]),
+          age('Bohdan', 'piatdesiat', [['50', 'Olena’s father is fifty.'], ['15', 'Fifteen is cousin Denys’s age.'], ['40', 'Forty is ten years too few.']]),
+          age('Maksym', 'dvadtsiat', [['20', 'Maksym is twenty.'], ['12', 'Twelve is cousin Anna’s age.'], ['30', 'Thirty is ten years too many.']]),
         ],
       } },
       { p: 'In whole lines the two ages go like this.' },
@@ -344,7 +344,7 @@ export const lesson: Lesson = {
     text: [
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads ${links('anna')}.`,
       `Halia Raptova reads ${links('halia')}. Nicolas Vion recorded her for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). The recordings from Wikimedia Commons and Ukrainian Lessons were trimmed and their volume adjusted.`,
-      `The other whole lines use a computer-made voice from [Google Gemini](${gemini}). Leda reads Olena’s lines about her family and the photos. Zephyr reads Nina’s questions and what she says about the photos. Puck reads Bohdan’s line at the end.`,
+      `Some of the sentences are read by three computer-made voices from [Google Gemini](${gemini}), called Leda, Zephyr and Puck.`,
       'The reader and the cat follow [an embroidered shirt from Berezna](https://honchar.org.ua/collections/detail/3275), the painted flower [a watercolour](https://honchar.org.ua/collections/detail/2380) by Nadiia Bilokin and the bandura [an instrument from 1922](https://honchar.org.ua/collections/detail/2135). All three are in the Ivan Honchar Museum in Kyiv.',
       'Learn Ukrainian drew the pictures and the handwriting. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],
