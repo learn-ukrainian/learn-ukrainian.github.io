@@ -146,6 +146,7 @@
   "/audio/a1/lesson-01/zhurnal.mp3": { "text": "журна́л", "sha256": "edbdc08aa8cacf76be5d4a13a2f310de2c9b110cdd7f5a6a9cfa6c4143e2eea9", "seconds": 1.08, "wait": 0.07, "loudness": -17.6, "edge": -46.3, "word": "журна́л", "said": "журнал", "instead": "журналь", "by": -8.2, "away": 0.0, "vowels": [], "stress": [ [ 4, 1, -37.5 ] ] }
  },
  "links": {
+  "https://ai.google.dev/gemini-api/docs/speech-generation": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Kiev_metro_-_metro_sign.jpg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Po_ukrai%C5%84sku_(Andriana)-%D0%B8.wav": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D0%95.wav": { "status": 200 },
