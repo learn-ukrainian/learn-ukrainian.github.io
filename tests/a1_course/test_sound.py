@@ -389,6 +389,41 @@ def test_a_person_settles_a_doubt_and_not_a_wrong_recording(tmp_path: Path) -> N
     assert verdicts(tmp_path, page, {}, **listened) == (wrong, [])
 
 
+THANKS = '<button data-say="/thanks.mp3">Дя́кую! До поба́чення!</button>'
+KNOWN_FILE = next(iter(sound.vowels.MISHEARD))
+
+
+@pytest.mark.parametrize(
+    ("file", "stress", "heard"),
+    [
+        (KNOWN_FILE, [[1, 3, 24.0]], []),  # дяку́ю, the known mistake
+        ("0" * 64, [[1, 3, 24.0]], ["дяку́ю до"]),  # a file put in its place, under the same name and speaker
+        (KNOWN_FILE, [[1, 4, 24.0]], ["дякую́ до"]),  # another mistake in the same word
+        (KNOWN_FILE, [[1, 3, 24.0], [12, 10, 5.0]], ["до по́бачення"]),  # another word of the same recording
+    ],
+)
+def test_only_the_known_mistake_in_a_known_recording_needs_no_person(
+    file: str, stress: list, heard: list[str], tmp_path: Path
+) -> None:
+    """Defect class: a lesson waits for a person to hear a proven recording, or the exception hides a wrong stress."""
+    change = {"sha256": file, "stress": stress}
+    wrong, doubtful = verdicts(tmp_path, THANKS, {"thanks": "anna"}, thanks=change)
+    assert not wrong
+    assert len(doubtful) == len(heard) and all(part in reason for part, (_, reason) in zip(heard, doubtful, strict=True))
+    fact = {"text": "Дя́кую! До поба́чення!", "word": "Дя́кую! До поба́чення!"} | says("дякую до побачення", **change)
+    assert len(sound.stress_notes({"/thanks.mp3": fact})) == len(stress) - len(heard)  # said once, never lost
+
+
+def test_each_recording_the_stress_model_mishears_has_its_proof() -> None:
+    """Defect class: a recording is excused from the check of stress, and nobody can see why."""
+    text = (check.COURSE / "README.md").read_text(encoding="utf-8").partition("Recordings the stress model mishears:")[2]
+    rows = [[cell.strip(" `") for cell in line.split("|")[1:-1]] for line in text.strip().split("\n\n")[0].splitlines()]
+    assert {row[1]: (row[2], row[3]) for row in rows[2:]} == {
+        digest[:12]: words for digest, words in sound.vowels.MISHEARD.items()
+    }
+    assert all(len(row) == 6 and all(row) for row in rows)
+
+
 def test_a_wrong_recording_stops_the_lesson(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Defect class: the check knows that a recording says something else, or may do so, and the lesson passes."""
     assert "kava.mp3: says “каза”, not “кава”" in faults(tmp_path, monkeypatch, by=8.0, instead="каза")

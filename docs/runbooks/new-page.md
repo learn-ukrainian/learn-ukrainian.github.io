@@ -172,16 +172,31 @@ Add `final_read` (when the final review ended) and `publish` (when you freeze th
 commit moves the head, so the old approval and the old CI run no longer count. The reviewer of record confirms the new head, and CI runs again.
 
 Also add `--writer <model> --editor <model> --reviewer <model>` and the full GitHub comment link
-`--final-read-url <link>`, for A1 lessons `--ukrainian-check-url <link>` too. Use a comment of its own for each, on this PR or its page ticket. Each holds the reviewer's own answer word for word. The automatic "Cross-family review" comment does not count. A line `Authored by: <model>` or `Reviewer model: <model>` may name only the reviewer. Each includes the step name
-(`ukrainian_check` or `final_read`), page name and fingerprint in the verdict, with `VERDICT: APPROVED` on its own
-line when approved. If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint.
-The final review must name the current one. Use each comment's GitHub creation time for its step. CI opens both links.
+`--final-read-url <link>`, for A1 lessons `--ukrainian-check-url <link>` too. Use a comment of its own for each, on this PR or its page ticket. Each holds the reviewer's own answer word for word. The automatic "Cross-family review" comment does not count. A line `Authored by: <model>` or `Reviewer model: <model>` may name only the reviewer. Each starts with
+these lines in this form and nothing before or between them; what stands below is never read as a verdict:
+
+```text
+<model> in <harness>, <Ukrainian check | final reading>
+Step: <ukrainian_check | final_read>
+Page: <page>
+Fingerprint: <fingerprint>
+Sound run: <run_id> <sound_sha256>
+VERDICT: APPROVED
+```
+
+`Sound run` stands only in the final reading of an A1 lesson. A comment on several pages repeats `Page` and `Fingerprint`.
+If you repair a MUST after the Ukrainian check, that verdict may name the earlier fingerprint. The check may also follow the
+repairs: then it must approve the repaired text, and it still precedes the final reading.
+The final review must name the current one. The model in its title is exactly the recorded reviewer, with or without the
+effort; the Ukrainian check is by any model of the catalogue but the writer. The repairs always follow the first reading. Use each comment's GitHub creation time for its step. CI opens both links.
 Use exact catalogue IDs. The reviewer must be active for Ukrainian review and from a different family than
 both writer and editor. Each required step must be later than its prerequisites, even within the same minute.
 When no reading of an A1 lesson raised a `MUST` and all were for the current text, `teacher_repairs` and `teacher_reread` keep
 their real times and need not follow the Ukrainian check. Both still follow the first reading and precede the final review.
 
 For A1 recordings, run `.venv/bin/python -m scripts.a1_course.check N --receipts` on the main server.
+The run may come before, between or after the readings of the text, once the final text and the final files exist. It counts
+while each recording on the page has the file and the text of the run. The final reading plays the recordings, so it follows the run.
 The reviewer checks the run against the receipt and adds a line `Sound run: <run_id> <sound_sha256>` to the
 final verdict. Copy the values from the new receipt. A person who settles a doubt sets `"listened": true` and
 records their name in `"listener"` on each recording. Renew the receipt after listening. A wrong recording
