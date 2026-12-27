@@ -195,7 +195,7 @@ export const lesson: Lesson = {
         ],
       } },
       { heading: 'A kind person' },
-      { p: `Olena’s grandfather Ostap mends bicycles for half the street and won’t take any money. ${quoted('good-person')} Why does the adjective end in **а** here, although Ostap is a man? It describes the noun **люди́на** (“person”), and that noun is feminine for everybody. It’s the same with {boroda} (“beard”).` },
+      { p: `Olena’s grandfather Ostap mends bicycles for half the street and won’t take any money. ${quoted('good-person')} Why does the adjective end in **а** here, although Ostap is a man? It describes the noun **люди́на** (“person”), and that noun is feminine for everybody. The noun {boroda} (“beard”) is feminine too.` },
       { p: `For more than one person the word is {liudy} (“people”). ${quoted('parents')} In the plural the adjective ends in **і**, and the dash stands where English has “are”.` },
     ] },
     { id: 'moods', title: 'One person, two photos', blocks: [
@@ -237,7 +237,7 @@ export const lesson: Lesson = {
       { p: 'The umbrella photo is going into a frame, and Olena has written two lines on the back. In italics they are *вона весела* and *вона дуже добра*. Here they are in joined writing.' },
       { scene: joined('вона весела') },
       { scene: joined('вона дуже добра') },
-      { p: 'After one copy of each line, can you cover the models and write both from memory? The endings are worth a second look. Three words here end in **а**, and only **ду́же** ends in **е**.' },
+      { p: 'After one copy of each line, can you cover the models and write both from memory? The endings are worth a second look. Three different words here end in **а**, and only **ду́же** ends in **е**.' },
       { p: 'If you have a printed photo of a woman you like, its back is a good place for your two lines. An imagined person will do just as well.' },
       { exercise: {
         kind: 'quiz', name: 'Three comments by hand', instruction: 'Read the handwritten comment and choose its meaning.',
@@ -256,7 +256,7 @@ export const lesson: Lesson = {
       { heading: 'A photo with labels' },
       { scene: university },
       { p: 'There’s an older print of Mariia too. She’s standing outside the university where she works. The label on the building says {big-university} (“a big university”). The one in the sky says {nice-day} (“a nice day”).' },
-      { p: `On the back Olena has written ${quoted('my-mother')} The number on the birthday card is {sorok}. ${quoted('she-forty')}` },
+      { p: `On the back Olena has written ${quoted('my-mother')} The number on the birthday card is {sorok}. On the day of this photo Olena could say ${quoted('she-forty')}` },
     ] },
     { id: 'words', title: 'The same cat twice', blocks: [
       { scene: scene('reader-and-cat') },
@@ -270,12 +270,12 @@ export const lesson: Lesson = {
       { heading: 'From earlier lessons' },
       { list: cards('duzhe', 'dobryi', 'radyi', 'velykyi', 'maty', 'sorok') },
       { exercise: {
-        kind: 'match', name: 'Hanna’s five notes', instruction: 'Cover the word lists. Match each Ukrainian note to its English meaning.',
+        kind: 'match', name: 'Five notes from the album', instruction: 'Cover the word lists. Match each Ukrainian note to its English meaning.',
         pairs: [
           { left: uk('active-cat'), right: 'an active cat', why: 'This is the cat with the ball of wool.' },
           { left: uk('kharakter'), right: 'character', why: 'This is what somebody is like on most days.' },
           { left: uk('kind-person'), right: 'a kind person', why: 'The second word means “person”.' },
-          { left: uk('tsikavyi'), right: 'interesting', why: 'Hanna’s stories make her interesting.' },
+          { left: uk('tsikavyi'), right: 'interesting', why: 'Hanna, with a story about every house, is an interesting person.' },
           { left: uk('lazy-cat'), right: 'a lazy cat', why: 'This is the cat on the cushion.' },
         ],
         sounds: urls('active-cat', 'kharakter', 'kind-person', 'tsikavyi', 'lazy-cat'),
@@ -304,7 +304,7 @@ export const lesson: Lesson = {
       } },
       { p: 'Now it’s your turn to introduce them. Nina asks about one person after another, and you’re Olena.' },
       { exercise: {
-        kind: 'talk', name: 'What are they like?', instruction: 'Play each of Nina’s questions and answer aloud before you play Olena’s reply. Then swap, so that you ask and Olena answers.',
+        kind: 'talk', name: 'What are they like?', instruction: 'Cover Olena’s lines. Play each of Nina’s questions and answer aloud before you play Olena’s reply. Then swap, so that you ask and Olena answers.',
         exchanges: talk.map(([speaker, key]) => ({ speaker, text: uk(key), translationEn: recordings[key].en, audioUrl: sound(key).url })),
       } },
       { heading: 'Somebody you find interesting' },
@@ -323,7 +323,7 @@ export const lesson: Lesson = {
     text: [
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads ${links('anna')}.`,
       `Halia Raptova reads ${links('halia')}. Nicolas Vion recorded her for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). The recordings from Wikimedia Commons and Ukrainian Lessons were trimmed and their volume adjusted.`,
-      `The whole lines use a computer-made voice from [Google Gemini](${gemini}). Leda reads Olena’s lines about her family, the labels, the comments about the cat and the handwritten comments. Zephyr reads Nina’s questions, her introduction and what Iryna says about Andrii. Puck reads Bohdan’s welcome.`,
+      `Some of the sentences are read by three computer-made voices from [Google Gemini](${gemini}), called Leda, Zephyr and Puck.`,
       'The birds under the umbrella follow [a Petrykivka panel](https://museum.mincult.gov.ua/en/collections/panno-buket-kvitiv-petrykivskyy-rozpys) by Liubov Davydenko. The woman with the book wears [an embroidered shirt from Berezna](https://honchar.org.ua/collections/detail/3275) in the Ivan Honchar Museum in Kyiv.',
       'Learn Ukrainian drew the pictures and the handwriting. The wall, the entrances and the university are imagined. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],
