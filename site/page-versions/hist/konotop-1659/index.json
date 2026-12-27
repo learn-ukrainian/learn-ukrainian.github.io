@@ -3,9 +3,17 @@
   "page": "hist/konotop-1659",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "1df8ebff99bc2829deeb8d7e40ec2fd47ba2c8a9b992f41a5cf9fdf3df27beab"
+    "date": "2026-12-27",
+    "change": "Уточнили дати й зіставили три розповіді про долю полоненого князя.",
+    "sha256": "6948288f6fefa64a884953d550415f6697e2daf52953ee188dd30b9efa6183b8"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "1df8ebff99bc2829deeb8d7e40ec2fd47ba2c8a9b992f41a5cf9fdf3df27beab",
+      "state": "former"
+    }
+  ]
 }
