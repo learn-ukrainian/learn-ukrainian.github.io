@@ -646,8 +646,9 @@ def test_a_later_ukrainian_check_needs_the_repaired_text(tmp_path: Path, case: s
         found = tr._check_verdicts(record["page"], record, workflow, lambda url: comment if url == check else {})
         return [f for f in found if "ukrainian_check verdict" in f]
 
-    assert verdict(record["fingerprint"]) == []
+    assert verdict("", f"Fingerprint: {record['fingerprint']}") == []
     refused = "must approve this step, page and fingerprint"
+    assert any(refused in f for f in verdict(record["fingerprint"]))  # after the repairs, the line is needed
     assert any(refused in f for f in verdict(old))
     assert any(refused in f for f in verdict(old, at="2026-12-25T11:05:00Z"))  # the second of the repair: the order is unknown
     assert verdict(old, at="2026-12-25T11:04:59Z") == []
@@ -655,6 +656,19 @@ def test_a_later_ukrainian_check_needs_the_repaired_text(tmp_path: Path, case: s
     assert any(refused in f for f in verdict(old, f"{new} was not reviewed."))
     assert any(refused in f for f in verdict(f"Fingerprint: {old}", f"Fingerprint: {old}\n{new} was not reviewed."))
     assert verdict("", f"Fingerprint: `{new}`\nThe text before, {old}, had one fault.") == []
+    # A text that the comment only quotes is not the one it approves, and a former kind of fingerprint counts as one too.
+    for quoted in (f"```text\nFingerprint: {new}\n```", f"> Fingerprint: {new}"):
+        assert any(refused in f for f in verdict(old, f"I did not read this one:\n{quoted}"))
+        assert any(refused in f for f in verdict("", f"Fingerprint: {old}\n{quoted}"))
+        assert verdict("", f"Fingerprint: {new}\n{quoted.replace(new, old)}") == []
+    former = "sha256-b64:" + "A" * 43
+    early = "2026-12-25T11:04:59Z"
+    assert any(refused in f for f in verdict(former, f"{new} was not reviewed."))
+    assert any(refused in f for f in verdict(former, f"{new} was not reviewed.", at=early))
+    record["before_fingerprint"] = former
+    assert verdict(former, at=early) == []
+    assert any(refused in f for f in verdict("", f"> {former}", at=early))
+    record["before_fingerprint"] = old
     record["step_timestamps"]["ukrainian_check"] = "2026-12-25T15:30:00Z"
     path.write_text(json.dumps(record))
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)

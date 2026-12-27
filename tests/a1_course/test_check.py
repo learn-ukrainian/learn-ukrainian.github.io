@@ -862,7 +862,14 @@ def test_round2_r2_1_receipts_preserves_listened_mark_on_doubtful_recording(
         assert renewed != stamped["sound_sha256"]
         assert updated["sound_check_run"] == {**stamped, "sound_sha256": renewed}
         assert updated["sound_recorded_at"] == stamped["recorded_at"]
-        # The same for a second listening after the first one was stamped.
+        # The same for a second listening after the first one was stamped, also by a run that kept no digest of the measurements.
+        updated["sound_check_run"].pop("measured_sha256")
+        receipt.write_text(json.dumps(updated, ensure_ascii=False, indent=2), encoding="utf-8")
+        check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="final-reviewer-sol", run_id="run-doubt-0002a",
+        )
+        updated = json.loads(receipt.read_text(encoding="utf-8"))
         updated["sound"]["/audio/a1/lesson-04/ok.mp3"]["listener"] = "listener-B"
         receipt.write_text(json.dumps(updated, ensure_ascii=False, indent=2), encoding="utf-8")
         check.check_lesson(

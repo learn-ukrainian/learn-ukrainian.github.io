@@ -2610,6 +2610,12 @@ def fetch_github_comment(url: str, *, timeout: int = 20) -> dict[str, Any]:
     }
 
 
+def _own_words(body: str) -> str:
+    """A comment without what it only quotes: fenced blocks and lines that start with ``>``."""
+    body = re.sub(r"(?ms)^[ \t]*(```+|~~~+).*?(?:^[ \t]*\1[`~]*[ \t]*$|\Z)", "", body)
+    return "\n".join(line for line in body.splitlines() if not line.lstrip().startswith(">"))
+
+
 def _check_verdicts(
     page: str,
     record: dict[str, Any],
@@ -2655,6 +2661,7 @@ def _check_verdicts(
                 f"{label} names {', '.join(authors)}, not only the recorded reviewer. Link the comment that holds "
                 "the reviewer's own answer word for word"
             )
+        body = _own_words(body)
         run = record.get("sound_check_run")
         if step == "final_read" and isinstance(run, dict):
             expected = f"Sound run: {run.get('run_id')} {record.get('sound_sha256')}"
@@ -2664,20 +2671,26 @@ def _check_verdicts(
         must = record.get("must")
         repaired_at = parse_utc_timestamp(times.get("teacher_repairs")) if isinstance(times, dict) else None
         # Only a check that surely came before the repairs may approve the old text, see validate_step_order.
-        if step == "ukrainian_check" and isinstance(must, list) and any(
+        repaired = step == "ukrainian_check" and isinstance(must, list) and any(
             isinstance(item, dict) and item.get("status") == "repaired" for item in must
-        ) and normalize_fingerprint(record.get("before_fingerprint")) and stamp and repaired_at and stamp < repaired_at:
+        )
+        early = bool(stamp and repaired_at and stamp < repaired_at)
+        if repaired and early and normalize_fingerprint(record.get("before_fingerprint")):
             fingerprints.append(record["before_fingerprint"])
 
         def mentions(token: str, text: str = body) -> bool:
             return bool(re.search(rf"(?<![\w/-]){re.escape(token)}(?![\w/-])", text))
 
-        # The text that is approved: the one on the line "Fingerprint: …", or else the only one that the comment names.
-        approved = re.findall(r"(?im)^Fingerprint:[ \t]*`?([^\s`]+)`?[ \t]*$", body) or re.findall(r"sha256-v\d+-b64:[\w-]+", body)
+        # The text that is approved: the one on the line "Fingerprint: …". A check after the repairs needs that line, for it
+        # may speak of both texts. Another verdict may instead name one fingerprint only, in any format.
+        approved = set(re.findall(r"(?im)^Fingerprint:[ \t]*`?([^\s`]+)`?[ \t]*$", body))
+        if not approved and (early or not repaired):
+            named = re.findall(r"(?<![\w/-])(?:sha256-(?:v\d+-)?b64:[\w-]+|[0-9a-f]{64})(?![\w-])", body)
+            approved = set(named) - {str(record.get("sound_sha256"))}
 
         if re.findall(r"(?im)^VERDICT:[ \t]*(\S+)[ \t]*$", body) != ["APPROVED"] or not all(
             mentions(token) for token in (step, page)
-        ) or not any(mentions(fp) for fp in fingerprints) or (approved and (len(set(approved)) != 1 or approved[0] not in fingerprints)):
+        ) or len(approved) != 1 or not approved <= set(fingerprints):
             faults.append(f"{label} must approve this step, page and fingerprint, with one line “Fingerprint: …”")
         if step == "final_read" and publication is not None and isinstance(comment, dict):
             faults.extend(publication(comment, url))

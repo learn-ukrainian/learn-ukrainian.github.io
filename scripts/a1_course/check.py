@@ -273,6 +273,8 @@ def check_lesson(
                 "measured_sha256": _measured_sha256(prior_sound),
             }
         prior_valid = _has_valid_sound_check_run(number, receipt)
+        if prior_valid:  # a run stamped before this digest was kept gets it now, for the next listening
+            receipt["sound_check_run"].setdefault("measured_sha256", _measured_sha256(prior_sound))
         # Only reuse cached sound measurements when the prior receipt already carries valid
         # main-server sound_check_run provenance; hand-typed sound facts must be re-measured and re-heard.
         known_sound = prior_sound if prior_valid else {}
