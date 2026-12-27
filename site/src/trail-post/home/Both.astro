@@ -1,0 +1,10 @@
+---
+// One text in both languages. home.css shows the one that the reader chose, before the first paint.
+import type { Words } from './words';
+
+interface Props {
+  of: Words;
+}
+const { en, uk } = Astro.props.of;
+---
+<span class="lu-i18n">{en && <span data-loc="en" lang="en">{en}</span>}{uk && <span data-loc="uk" lang="uk">{uk}</span>}</span>

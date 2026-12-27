@@ -1,0 +1,256 @@
+---
+// The front page: one book, and its ribbon that leads from the first lesson past every part of the site.
+import '../entrance/entrance.css';
+import '../a1/a1.css';
+import '../lesson/art.css';
+import './home.css';
+import { recordings } from '../../data/a1/lessons/lesson-01/lesson';
+import { a1SecondaryEdition } from '../../lib/a1-entry';
+import { CHROME_STRINGS as chrome } from '../../lib/i18n/chrome';
+import { PUBLIC_CORE_TRACK_IDS, isPublicTrack } from '../../lib/public-tracks';
+import { openLine, units } from '../a1/course';
+import type { MarkId } from '../art/motifs';
+import register from '../art/register.json';
+import type { SceneId } from '../art/scenes';
+import Scene from '../entrance/Scene.astro';
+import { counted } from '../entrance/sections';
+import { buildTrailPostFooterLinks, buildTrailPostMenuDestinations } from '../frame/route-scope';
+import LessonScene from '../lesson/Scene.astro';
+import TrailPostShell from '../shell/TrailPostShell.astro';
+import { TRAIL_POST_STRINGS as labels } from '../strings';
+import Both from './Both.astro';
+import { loadHome } from './data';
+import { NAV, WORDS as w, type Words } from './words';
+
+const { first, open, total, latest, line, counts, news } = await loadHome();
+const marks = { course: 'lozenge', stories: 'wave', words: 'loom', news: 'bird' } satisfies Record<string, MarkId>;
+const drawings: SceneId[] = ['mountain-book', 'magnifying-glass', 'loom-and-bag'];
+const day = { timeZone: 'Europe/Kyiv', day: 'numeric', month: 'long' } as const;
+const dated = (instant: string): Words => ({
+  en: new Intl.DateTimeFormat('en-GB', day).format(Date.parse(instant)),
+  uk: new Intl.DateTimeFormat('uk-UA', day).format(Date.parse(instant)),
+});
+const courses = PUBLIC_CORE_TRACK_IDS.filter((id) => id !== 'a1' && id !== 'a1-v1');
+
+const title: Words = {
+  en: 'Beginner course, biographies and history',
+  uk: [w.course.uk, w.lives.uk, w.history.uk].join(' · '),
+};
+const titles: Words = { en: `${title.en} · ${w.title.en}`, uk: `${title.uk} · ${w.title.uk}` };
+// The shared frame is written in one language. These are its Ukrainian words, by address.
+const frame = Object.fromEntries(
+  [...buildTrailPostMenuDestinations('/'), ...buildTrailPostFooterLinks('/'), { href: '/privacy/', uk: 'Що ми рахуємо' }]
+    .map(({ href, uk }) => [href, uk]),
+);
+---
+<TrailPostShell lang="en" title={title.en} section={{ href: '/', name: w.title.en }} marks={Object.values(marks)}>
+  <Fragment slot="head">
+    <meta name="google-site-verification" content="6k4x4JikPHSL3eiMTEwmg3ZB6lOTKvwTYMdACIenZpU" />
+    <meta name="description" content="Learn Ukrainian free, from the first letter: a course for beginners, biographies and the history of Ukraine, practice and a word atlas." />
+    <script is:inline define:vars={{ titles, frame, menu: chrome.uk['nav.menu'], skip: labels.content.uk }}>
+      // The same choice, under the same key, as on the other pages: the button, then the browser, then English.
+      (() => {
+        const KEY = 'lu-chrome-locale';
+        const root = document.documentElement;
+        let choice = null;
+        try { choice = localStorage.getItem(KEY); } catch { /* This visit only. */ }
+        if (choice !== 'uk' && choice !== 'en')
+          choice = /^uk\b/i.test((navigator.languages || [])[0] || navigator.language || '') ? 'uk' : 'en';
+        const say = (element, uk) => {
+          if (!element || !uk) return;
+          element.dataset.en ??= element.textContent.trim();
+          element.textContent = choice === 'uk' ? uk : element.dataset.en;
+        };
+        const apply = () => {
+          root.dataset.chromeLocale = root.lang = choice;
+          document.title = titles[choice];
+          say(document.querySelector('.skip'), skip);
+          say(document.querySelector('.site-menu summary span + span'), menu);
+          // The sign of the menu keeps one font in both languages.
+          document.querySelector('.site-menu summary span')?.setAttribute('lang', 'en');
+          for (const link of document.querySelectorAll('.site-menu nav a, .site-footer > a[href]:not(:first-child)'))
+            say(link, frame[link.getAttribute('href')]);
+        };
+        apply();
+        window.luFrame = apply;
+        document.addEventListener('DOMContentLoaded', apply);
+        document.addEventListener('click', (event) => {
+          if (!event.target.closest('#lu-locale-toggle')) return;
+          choice = choice === 'uk' ? 'en' : 'uk';
+          apply();
+          try { localStorage.setItem(KEY, choice); } catch { /* This visit only. */ }
+        });
+      })();
+    </script>
+  </Fragment>
+  <Fragment slot="tools">
+    {NAV.map((item) => <a href={item.href}><Both of={item} /></a>)}
+    <button id="lu-locale-toggle" class="only-js" type="button">
+      <span class="lu-i18n"><span data-loc="en" lang="uk">УКР</span><span data-loc="uk" lang="en">ENG</span></span>
+    </button>
+  </Fragment>
+  <script is:inline>
+    // The header stands now, and nothing of it is painted yet.
+    window.luFrame?.();
+  </script>
+
+  <div class="wrap way a1 home">
+    <div class="hero">
+      <div class="hail">
+        <h1><Both of={w.title} /></h1>
+        <p class="lead"><Both of={w.lead} /></p>
+        {first.href && (
+          <a class="start" href={first.href} data-open={JSON.stringify(open.map(({ number, title, href }) => [number, title, href]))}>
+            <span>
+              <small><span data-for="new"><Both of={w.begin} /></span><span data-for="back" hidden><Both of={w.back} /></span></small>
+              <b><Both of={w.lesson} /> <span data-number>{first.number}</span>. <span data-title lang="en">{first.title}</span></b>
+              <span data-for="new"><Both of={w.first} /></span>
+            </span>
+          </a>
+        )}
+        <div class="tail"><p class="state"><Both of={w.free} /></p></div>
+      </div>
+      <figure class="cover">
+        <Scene id="mountain-book" />
+        <button class="post" type="button" data-say="/audio/a1/lesson-01/pryvit.mp3">
+          <b lang="uk">{recordings.pryvit.uk}</b>
+          <span><i aria-hidden="true">▶</i> <Both of={w.listen} /></span>
+        </button>
+      </figure>
+    </div>
+
+    <div class="road">
+      <section class="stop" aria-labelledby="home-course">
+        <svg class="mark" aria-hidden="true" viewBox="0 0 64 64"><use href={`#tp-m-${marks.course}`} /></svg>
+        <h2 id="home-course"><a href="/a1/"><Both of={w.course} /></a></h2>
+        <p class="gist"><Both of={{ en: openLine(units), uk: `${open.length} із ${total} уроків відкрито. ${chrome.uk['home.cardA1PublishedDesc']}` }} /></p>
+        <ul class="windows">
+          {latest.map((lesson, i) => (
+            <li>
+              <a href={lesson.href}>
+                <LessonScene scene={lesson.scene} />
+                <small>{i === 0 && <em class="tag"><Both of={w.newest} /></em>}<Both of={w.lesson} /> {lesson.number}</small>
+                <b lang="en">{lesson.title}</b>
+              </a>
+              {lesson.subtitle && <span lang="en">{lesson.subtitle}</span>}
+            </li>
+          ))}
+        </ul>
+        <a class="all" href="/a1/#course"><Both of={w.map} />&nbsp;→</a>
+      </section>
+
+      <section class="stop" aria-labelledby="home-lives home-history">
+        <svg class="mark" aria-hidden="true" viewBox="0 0 64 64"><use href={`#tp-m-${marks.stories}`} /></svg>
+        <div class="doors">
+          <div>
+            <h2 id="home-lives"><a href="/bio/"><Both of={w.lives} /></a></h2>
+            <p class="gist"><Both of={w.livesLine} /></p>
+            <a class="all" href="/bio/"><Both of={{ en: `${counts.life} biographies`, uk: counted(counts.life, 'life') }} />&nbsp;→</a>
+          </div>
+          <div>
+            <h2 id="home-history"><a href="/hist/"><Both of={w.history} /></a></h2>
+            <p class="gist"><Both of={w.historyLine} /></p>
+            <a class="all" href="/hist/"><Both of={{ en: `${counts.event} events`, uk: counted(counts.event, 'event') }} />&nbsp;→</a>
+          </div>
+        </div>
+        <ol class="line">
+          {line.map((story) => (
+            <li class:list={[story.kind, { quiet: story.quiet }]}>
+              {story.picture && (
+                <img src={story.image.small} srcset={`${story.image.small} 1x, ${story.image.large} 2x`} alt="" loading="lazy" decoding="async"
+                  width={story.kind === 'life' ? 168 : 240} height={story.kind === 'life' ? 210 : 160} />
+              )}
+              <span class="when"><Both of={{ en: story.en.years, uk: story.years }} /></span>
+              <div class="told">
+                <a href={story.href} hreflang="uk"><Both of={{ en: story.en.title, uk: story.title }} /></a>
+                <p><Both of={{ en: story.en.line, uk: story.line }} /></p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="note"><Both of={w.inUkrainian} /></p>
+      </section>
+
+      <section class="stop" aria-labelledby="home-atlas home-practice">
+        <svg class="mark" aria-hidden="true" viewBox="0 0 64 64"><use href={`#tp-m-${marks.words}`} /></svg>
+        <div class="doors with-words">
+          <div>
+            <h2 id="home-atlas"><a href="/lexicon/"><Both of={w.atlas} /></a></h2>
+            <Scene id="magnifying-glass" />
+            <p><Both of={w.atlasLine} /></p>
+          </div>
+          <div>
+            <h2 id="home-practice"><a href="/practice/"><Both of={w.practice} /></a></h2>
+            <Scene id="loom-and-bag" />
+            <p><Both of={w.practiceLine} /></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="stop" aria-labelledby="home-news">
+        <svg class="mark" aria-hidden="true" viewBox="0 0 64 64"><use href={`#tp-m-${marks.news}`} /></svg>
+        <h2 id="home-news"><a href="/whats-new/"><Both of={w.news} /></a></h2>
+        <ul class="fresh">
+          {news.map((item) => (
+            <li>
+              <time datetime={item.published}><Both of={dated(item.published)} /></time>
+              <a href={item.href}><Both of={{ en: item.en_title, uk: item.uk_title }} /></a>
+              <p><Both of={item} /></p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <p class="more">
+      <span><Both of={w.courses} />:</span>
+      {courses.map((id) => <a href={`/${id}/`}>{id.toUpperCase()}</a>)}
+      {isPublicTrack(a1SecondaryEdition.id) && <a href={a1SecondaryEdition.href}><Both of={w.previous} /></a>}
+    </p>
+    <p class="soul"><Both of={w.soul} /></p>
+  </div>
+
+  <div slot="footer" class="home-foot">
+    <p><Both of={{ en: chrome.en['footer.mission1'], uk: chrome.uk['footer.mission1'] }} /></p>
+    <p>
+      <Both of={{ en: chrome.en['footer.mission2'], uk: chrome.uk['footer.mission2'] }} />{' '}
+      <a href="https://www.ukrainianlessons.com/">Ukrainian Lessons</a> · <a href="https://www.ukrainianlessons.com/the-inukrainian-podcast/">ULP Podcast</a>
+    </p>
+    <details>
+      <summary><Both of={w.credits} /></summary>
+      <p><Both of={w.drawn} /></p>
+      <ul>
+        {drawings.flatMap((id) => register.scenes[id].sources).map(({ object, url }) => <li><a href={url} lang="en">{object}</a></li>)}
+        {line.map((story) => story.credit && <li lang="uk">{story.title}: <Fragment set:html={story.credit} /></li>)}
+      </ul>
+      <p><Both of={w.voice} /> <a href={recordings.pryvit.source}>Ukrainian Lessons</a></p>
+    </details>
+  </div>
+</TrailPostShell>
+<script>
+  import { playSound } from '../../components/playSound';
+  import { lastLesson } from '../a1/last-lesson';
+
+  const stamp = document.querySelector<HTMLButtonElement>('.post');
+  stamp?.addEventListener('click', () => {
+    playSound(stamp.dataset.say, (state) => { stamp.dataset.state = state; });
+  });
+
+  // Somebody who comes back finds the lesson opened last behind the same button.
+  const start = document.querySelector<HTMLAnchorElement>('.start[data-open]');
+  function greet(start: HTMLAnchorElement) {
+    const open: [number, string, string][] = JSON.parse(start.dataset.open!);
+    const saved = lastLesson();
+    const back = open.find(([number]) => number === saved);
+    const [number, title, href] = back ?? open[0];
+    start.href = href;
+    start.querySelector('[data-number]')!.textContent = String(number);
+    start.querySelector('[data-title]')!.textContent = title;
+    for (const part of start.querySelectorAll<HTMLElement>('[data-for]'))
+      part.hidden = part.dataset.for !== (back ? 'back' : 'new');
+  }
+  if (start) {
+    greet(start);
+    window.addEventListener('pageshow', () => greet(start));
+  }
+</script>
