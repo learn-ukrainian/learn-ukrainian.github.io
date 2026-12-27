@@ -128,7 +128,7 @@ def test_only_a_whole_quotation_of_the_sentence_counts(quoted: str, piece: str, 
 
 @pytest.mark.parametrize("quoted", [
     'Top line "pen" ends.', '"Pen" is "new"', 'Top line ["pen"] ends.', 'Top line—"pen" ends.', 'Top line:"pen" ends.',
-    'Top line "..." ends.', 'Top line:"[pen]".', 'Top line ("-ти") ends.',
+    'Top line "..." ends.', 'Top line:"[pen]".', 'Top line ("-ти") ends.', 'Top line:"| pen |"| ends |', 'Top line—"—pen,"—ends.',
 ])
 def test_straight_marks_inside_straight_marks_are_refused_as_a_whole(tmp_path: Path, quoted: str) -> None:
     """Defect class: a part of a quotation passes for the whole, because nobody can tell which straight mark opens one."""

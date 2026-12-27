@@ -3235,7 +3235,9 @@ def _named_pieces(point: dict[str, Any] | str, pieces: object) -> list[str]:
                 quotations, start = set(), match.end()
         # A mark that belongs to no quotation, as in a straight one inside another, means that one was read only in part.
         unpaired = re.search('["„“”«»]', QUOTATION_RE.sub("", point[start:]))
-        return named if not unpaired and quotations.issuperset(pieces) else []
+        # Words between two straight quotations, without a space at either end, can be a quotation inside a longer one.
+        nested = any(re.search(r"\w", gap) and gap == gap.strip() for gap in point[start:].split('"')[2:-1:2])
+        return named if not unpaired and not nested and quotations.issuperset(pieces) else []
     around = rf"(?:\s|{JOINING})*"
     joined = around + rf"\s*{JOINING}{around}".join(re.escape(piece) for piece in pieces) + around
     return named if pieces and re.fullmatch(joined, point["quote"]) else []
