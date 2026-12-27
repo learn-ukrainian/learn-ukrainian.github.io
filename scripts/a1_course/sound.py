@@ -95,6 +95,12 @@ def _labels(page: Page) -> Iterator[tuple[str, str]]:
         yield from _played(part.props)
 
 
+# The people of the course.
+MEN = {"Andrii", "Dad", "Ivan", "Pavlo", "Dmytro", "Marko", "Denys", "Boy", "Man"}
+WOMEN = {"Olena", "Mariia", "Nina", "Mum", "Vira", "Oksana", "Anna", "Girl", "Woman"}
+READS = re.compile(r" (?:reads|says|asks|answers|writes)$")
+
+
 @dataclass(frozen=True)
 class Turn:
     """What one person says in a conversation, and the recordings that play it."""
@@ -108,17 +114,21 @@ class Turn:
 def conversations(page: Page) -> Iterator[tuple[str, list[Turn]]]:
     """Each conversation and its place: a DialogueBox, or rows of speaker, Ukrainian and English in the tables of an
     exercise or of a whole part of the lesson, whose smaller headings only divide the scene. A row may lack the English
-    when its speaker has it elsewhere on the page. A table with a head compares words."""
+    when its speaker is known or has it elsewhere on the page. “Nina reads” in the place of a name is Nina. A table with
+    a head compares words."""
 
     def english(cell: Tag) -> bool:
         return bool(re.search("[A-Za-z]", cell.get_text())) and not CYRILLIC.search(cell.get_text())
+
+    def name(speaker: str) -> str:
+        return READS.sub("", " ".join(speaker.split()))
 
     for part in page.components:
         if part.name == "DialogueBox":
             lines = part.props.get("exchanges") or []
             yield (
                 part.place,
-                [Turn(x.get("speaker") or "", x.get("text") or "", (x.get("audioUrl") or "",)) for x in lines],
+                [Turn(name(x.get("speaker") or ""), x.get("text") or "", (x.get("audioUrl") or "",)) for x in lines],
             )
     tables = [
         (table, [cells for row in table.find_all("tr") if len(cells := row.find_all("td")) in (2, 3)])
@@ -128,15 +138,15 @@ def conversations(page: Page) -> Iterator[tuple[str, list[Turn]]]:
     tables = [
         (table, [c for c in rows if english(c[0]) and CYRILLIC.search(c[1].get_text())]) for table, rows in tables
     ]
-    speakers = {
-        c[0].get_text().strip() for _, rows in tables for c in rows if len(c) == 3 and c[2].get_text().strip()
+    speakers = MEN | WOMEN | {
+        name(c[0].get_text()) for _, rows in tables for c in rows if len(c) == 3 and c[2].get_text().strip()
     }
     scenes: dict[str, list[Turn]] = {}
     for table, rows in tables:
         turns = [
-            Turn(name, c[1].get_text(), tuple(str(b["data-say"]) for b in c[1].select("button[data-say]")), c[1])
+            Turn(who, c[1].get_text(), tuple(str(b["data-say"]) for b in c[1].select("button[data-say]")), c[1])
             for c in rows
-            if (name := c[0].get_text().strip()) in speakers and (len(c) == 2 or c[2].get_text().strip())
+            if (who := name(c[0].get_text())) in speakers
         ]
         heading = table.find_previous(HEADINGS)
         if heading and not EXERCISE.match(" ".join(heading.get_text().split())):

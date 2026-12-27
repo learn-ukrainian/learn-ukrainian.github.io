@@ -76,10 +76,23 @@ def test_one_scene_in_several_tables_is_one_conversation(tmp_path: Path) -> None
 
 def test_a_person_who_reads_is_the_same_person(tmp_path: Path) -> None:
     """Defect class: “Nina reads” counts as a second person with the voice of Nina, or may have another voice."""
-    body = f"<table>{row('Nina', 'a', 'Хто там?')}{row('Nina reads', 'b', 'Ти де?')}</table>"
     zephyr, leda = {"voice": "computer-Zephyr"}, {"voice": "computer-Leda"}
-    assert gaps(tmp_path, body, a=zephyr, b=zephyr) == []
-    assert gaps(tmp_path, body, a=zephyr, b=leda) == ["Nina speaks with 2 voices: computer-Zephyr, computer-Leda"]
+    # The second row has its English beside it or elsewhere on the page.
+    for one, other, english in (("Nina", "Nina reads", "<td>English</td>"), ("Guest", "Guest reads", ""),
+                                ("Guest reads", "Guest", "")):  # fmt: skip
+        body = f"<table>{row(one, 'a', 'Хто там?')}{row(other, 'b', 'Ти де?', english)}</table>"
+        assert gaps(tmp_path, body, a=zephyr, b=zephyr) == []
+        found = gaps(tmp_path, body, a=zephyr, b=leda)
+        assert found == [f"{one.split()[0]} speaks with 2 voices: computer-Zephyr, computer-Leda"]
+
+
+def test_a_known_person_needs_no_english_on_the_page(tmp_path: Path) -> None:
+    """Defect class: a scene without any English is no conversation, and nobody looks at its voices."""
+    scene = f"<table>{row('Nina', 'a', 'Хто там?', '')}{row('Olena', 'b', 'Це я!', '')}</table>"
+    labels = f"<table>{row('Place', 'a', 'Хто там?', '')}{row('Role', 'b', 'Це я!', '')}</table>"
+    about = {name: {"voice": "computer-Leda"} for name in "ab"}
+    assert gaps(tmp_path, scene, **about) == ["Nina and Olena speak with the same voice: computer-Leda"]
+    assert gaps(tmp_path, labels, **about) == []
 
 
 def test_the_learners_own_line_may_have_any_voice(tmp_path: Path) -> None:

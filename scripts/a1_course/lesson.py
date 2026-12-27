@@ -6,13 +6,12 @@ A public lesson that is older than these rules stands in ``KNOWN_GAPS`` until so
 
 from __future__ import annotations
 
-import re
 from collections.abc import Iterator
 from itertools import combinations
 from pathlib import Path
 
 from scripts.a1_course.page import Fault, Page
-from scripts.a1_course.sound import GEMINI, conversations
+from scripts.a1_course.sound import GEMINI, MEN, WOMEN, conversations
 
 TICKET = "#14882"
 # Gaps of the lessons that were public before these rules, by rule. More gaps than here fail the lesson, and a repaired
@@ -24,10 +23,7 @@ KNOWN_GAPS: dict[int, dict[str, int]] = {
     6: {"voice": 3},
 }
 
-# Who the people of the course are, and who speaks in our recordings. A person or a voice without an entry is not judged.
-MEN = {"Andrii", "Dad", "Ivan", "Pavlo", "Dmytro", "Marko", "Denys", "Boy", "Man"}
-WOMEN = {"Olena", "Mariia", "Nina", "Mum", "Vira", "Oksana", "Anna", "Girl", "Woman"}
-READS = re.compile(r" (?:reads|says|asks|answers|writes)$")  # “Nina reads” in the place of a name is Nina
+# Who speaks in our recordings. A person or a voice without an entry is not judged.
 MEN_VOICES = {"computer-Puck", "computer-dad"}
 WOMEN_VOICES = {"computer-Leda", "computer-Zephyr", "computer-olena", "computer-nina", "anna", "halia", "svitlana",
                 "andriana", "female-mezzo-senior-warm"}  # fmt: skip
@@ -47,7 +43,7 @@ def _voices(page: Page, about: dict[str, dict[str, str]]) -> Iterator[tuple[str,
             if turn.speaker == "You":  # the learner's own line has no voice of its own
                 continue
             known = (about.get(Path(address).stem, {}).get("voice", "") for address in turn.addresses)
-            voices.setdefault(READS.sub("", turn.speaker), {}).update((voice, None) for voice in known if voice)
+            voices.setdefault(turn.speaker, {}).update((voice, None) for voice in known if voice)
         for person, own in voices.items():
             if len(own) > 1:
                 yield place, f"{person} speaks with {len(own)} voices: {', '.join(own)}"
