@@ -37,3 +37,33 @@ Anna Ohoiko reads the words she has recorded, the question **Що ви ро́б�
 Leda also reads three single words, because the recordings by people are not good enough. In the Commons recordings of **люди́на** and **сумни́й** the **и** is too close to the speaker’s **і**. In that of **ра́зом** the unstressed **о** sounds like **у**.
 
 VESUM has the forms. ULIF has the stress, including **му́зика** for the art and **за́раз** for “now”. For **вони́** the stress check uses its fallback, because the ULIF row for the pronoun is incomplete.
+
+## English edit
+
+Editor: gpt-6.3-astra
+
+- Opening (154, 157) — Name Bohdan to avoid the suggestion that the book was published on Sunday. Give the listening aim and a reminder to find a pen and paper.
+- Sunday tea (162) — Introduce the family’s descriptions in everyday English.
+- Maksym (163, 165) — Let him tell the story over tea and name the folder again after the pictures.
+- Exercise 1 (167) — Separate the five descriptions from the two ages heard aloud.
+- First photo (191) — Explain why Nina calls Olena’s father “Dad”.
+- Yellow bubble (208–209) — Show who says “you” and “I”, then who counts as “we” and “they”.
+- Nina’s question (212, 214) — Distinguish talking about Bohdan from asking him politely.
+- Six forms (218–219) — Show what stays the same in questions and how the same sentence can describe a photo or a habit.
+- Exercise 3 (224) — Explain why Nina needs “you” when speaking to the readers.
+- Exercise 4 (232) — Give a clue for each pair of pictures.
+- Two questions (243–244) — Identify the two earlier examples of “do” and distinguish asking people from asking about them.
+- Handwriting (257) — Describe the join between the upright stroke and the circle.
+- Written replies (258–259) — Tell the learner what to cover and how to check each answer.
+- Four photos (262) — Give a reason to read the captions aloud.
+- Evening walk (264) — Keep the story in the past and point out how the ending includes Olena.
+- Drawing and painting (266) — Use the pencil and brush to illustrate one verb without repeating the gloss.
+- Radio (280) — Say what listeners do each autumn.
+- Dictionary (286) — Explain what the two adjectives describe.
+- Classroom verbs (291) — Tie the distinction to the requests in lesson 16 so it does not sound like a universal rule.
+- Exercise 6 (293) — Cut the repeated direction to find a match.
+- Exercise 8 (321) — Make the instruction work for the listeners as well as the readers.
+- Exercise 9 (333) — Tell a solo learner which buttons to leave visible and which lines to play after swapping roles.
+- Last photo (339–340) — Put Nina in the empty chair and give the solo instructions before the partner option.
+- Closing practice (342) — Make the task possible when nobody else is nearby.
+- Picture credits (352) — Give each drawing and its source a separate sentence.
