@@ -5,12 +5,13 @@ doubtful goes to a person. The rules for that are in ``vowels``.
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import re
 import statistics
 import subprocess
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from itertools import combinations
 from pathlib import Path
 from typing import Any
@@ -38,6 +39,8 @@ PODOROZHI_WHOLE = {
 }
 # Our own computer voice, for whole lines that no person has recorded freely. The page must say that a computer speaks.
 COMPUTER = "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0"
+NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
+MOST_SILENT = 5  # such words in one lesson
 
 
 def _letters(text: str) -> str:
@@ -284,26 +287,78 @@ def _credited(page: Page, source: str) -> bool:
     )
 
 
+def without_recording(voices: Path) -> dict[str, str]:
+    """The words of a lesson that have no good recording, each with the reason: the rows of its ``voices.tsv`` with
+    "no recording" in the column ``speaker``; the reason stands in the column ``original``."""
+    if not voices.is_file():
+        return {}
+    with voices.open(encoding="utf-8", newline="") as file:
+        rows = [*csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE)]
+    return {
+        (row.get("text") or "").strip(): (row.get("original") or "").strip()
+        for row in rows
+        if (row.get("speaker") or "").strip() == NO_RECORDING
+    }
+
+
+def _spelled(word: str) -> str:
+    return plain(APOSTROPHE.sub("'", word))
+
+
+def printed_only(silent: dict[str, str]) -> Callable[[str], bool]:
+    """Whether a text has a word without a recording. No button may play such a text, so it can only be read."""
+    excused = {_spelled(word) for word in silent}
+    return lambda text: not excused.isdisjoint({*map(plain, words(text)), *_letters(text).split()})
+
+
+def _silent_faults(
+    page: Page, silent: dict[str, str], about: dict[str, dict[str, str]]
+) -> list[tuple[str, str]]:
+    """What is wrong with the words that a lesson leaves without a recording."""
+    found = []
+    if len(silent) > MOST_SILENT:
+        found.append(("voices.tsv", f"{len(silent)} words have no recording; a lesson may have {MOST_SILENT}"))
+    for word, reason in silent.items():
+        if not re.fullmatch(r"[\w'-]+", _spelled(word)):
+            found.append(("voices.tsv", f"“{word}” is not one word; each word without a recording has its own row"))
+        if not reason:
+            found.append(("voices.tsv", f"“{word}” has no recording, and the column “original” gives no reason"))
+    for address, text in recordings(page).items():
+        played = f"{text} {_word(address, text, about)}"  # the page may hide the word that the button plays
+        heard = {*map(plain, words(played)), *_letters(played).split()}
+        found += [
+            (address, f"plays “{word}”, but voices.tsv says that it has no recording")
+            for word in silent
+            if _spelled(word) in heard
+        ]
+    return found
+
+
 def sound_faults(
     page: Page,
     dist: Path,
     facts: dict[str, Any],
     about: dict[str, dict[str, str]],
     table: list[dict],
+    silent: dict[str, str] | None = None,
 ) -> list[Fault]:
-    """``about`` comes from ``sources``, ``table`` is words.tsv."""
+    """``about`` comes from ``sources``, ``table`` is words.tsv, ``silent`` comes from ``without_recording``."""
     source_of = {name: item["source"] for name, item in about.items()}
-    found: list[tuple[str, str]] = []
+    found = _silent_faults(page, silent or {}, about)
+    excused = {_spelled(word) for word in silent or {}}
     on_page = recordings(page)
     heard = {letters for text in on_page.values() for letters in _letters(text).split()}
+    shown = {letters for line in page.lines for letters in _letters(line.text).split()}
     for entry in table:  # “я” on a letter card is a letter; where the table makes it a word, it must be heard as one
         forms = {entry["word"], *_letters(entry["also"]).split()}
         if entry["lesson"] == page.lesson and len(entry["word"]) == 1 and not forms & heard:
-            found.append(("word table", f"“{entry['word']}” is new in this lesson, and no recording says it"))
+            # A row in voices.tsv speaks for its own form only: “у” says nothing about the “в” that the page prints.
+            used = [form for form in sorted(forms & shown) if form not in excused] or ([] if forms & shown else [entry["word"]])
+            found += [("word table", f"“{form}” is new in this lesson, and no recording says it") for form in used]
     same: dict[str, str] = {}
     said = {plain(word) for text in on_page.values() for word in words(text)}
-    silent = {plain(word): place for word, place in reversed(page_words(page).items()) if plain(word) not in said}
-    found += [(place, f"“{word}” has no recording") for word, place in silent.items()]
+    missing = {plain(word): place for word, place in reversed(page_words(page).items()) if plain(word) not in said}
+    found += [(place, f"“{word}” has no recording") for word, place in missing.items() if word not in excused]
     middle = statistics.median([fact["loudness"] for fact in facts.values()] or [0])
     for address in on_page:
         path, fact = dist / address[1:], facts.get(address)

@@ -6,6 +6,7 @@ import copy
 import hashlib
 import html
 import json
+import re
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -14,8 +15,8 @@ from unittest.mock import patch
 
 import pytest
 
-from scripts.a1_course import check, course, text, ukrainian
-from scripts.a1_course.exercises import RULES
+from scripts.a1_course import check, course, sound, text, ukrainian
+from scripts.a1_course.exercises import RULES, exercise_faults
 from scripts.a1_course.page import ACUTE, Line, Page, plain, read_page
 
 SOUND = "/audio/a1/lesson-01/x.mp3"
@@ -139,8 +140,8 @@ def run(
         path = tmp_path / "dist/preview" / folder / "index.html"
         path.write_text(page, encoding="utf-8")
         receipt = {"ukrainian": facts(path)}
-        change(receipt)
         (tmp_path / "lesson-01").mkdir()
+        change(receipt)
         (tmp_path / "lesson-01/receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
     course = SimpleNamespace(table={"lessons.tsv": [row], "words.tsv": table}.__getitem__, LETTERS=["маотук"])
     places = ["--dist", str(tmp_path / "dist"), "--data", str(tmp_path / "data"), "--receipt-dir", str(tmp_path)]
@@ -371,6 +372,100 @@ def test_the_command_checks_sound_and_links(tmp_path: Path, capsys: pytest.Captu
     assert code == 1
     assert f"{SOUND}: the file is not on the site" in out
     assert "nobody has opened https://www.youtube.com/watch?v=hvB3VpcR3ZE" in out
+
+
+def test_the_command_prints_each_word_without_a_recording(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: a word stays without its sound, and the command asks for it all the same or says nothing."""
+
+    def voices(_: dict) -> None:
+        rows = "file\ttext\tspeaker\toriginal\n\tви́хід\tno recording\tthe и sounds like і\n"
+        (tmp_path / "lesson-01/voices.tsv").write_text(rows, encoding="utf-8")
+
+    page = lesson(PARTS, letters=ALL_LETTERS, text="<p>Ви́хід, вхід</p>")
+    _, out = run(tmp_path, capsys, page, change=voices, whole=True)
+    assert "lesson 1: note, “ви́хід” has no recording: the и sounds like і" in out
+    assert "“вхід” has no recording" in out and "“вихід” has no recording" not in out
+
+
+SILENT = [  # an item of each type, with a line that has a word without a recording
+    ("Quiz", {"questions": [{"question": "**ВИХІД**", "options": [option("Exit", True), option("Entrance")],
+                             "optionWhy": ["Ви́хід is the way out.", "That is вхід."], "sounds": None}]}, "questions.0.question", "What do you hear? ВИХІД"),
+    ("Quiz", {"questions": [{"question": "Which door?", "options": [option("Door B", True), option("Door A")],
+                             "optionWhy": ["Ви́хід is the way out.", "That is the way in."]}]}, "questions.0.question", "Listen. Which door?"),
+    ("Quiz", {"questions": [{"question": "Ask if it is the exit.", "options": [option("Це ви́хід?", True), option("Це ви́хід.")],
+                             "optionWhy": ["You ask.", "You tell."], "sounds": []}]}, "questions.0.question", "Press play."),
+    ("FillIn", {"items": [{"sentence": "Це ___.", "answer": "ви́хід", "options": ["вхід", "ви́хід"], "explanation": "Out."}]},
+     "items.0.sentence", "(Play the recording) Це ___."),
+    ("MarkTheWordsActivity", {"text": "в и х і д", "unit": "letters", "correctWords": ["х"], "sound": None}, "", ""),
+    ("ImageToLetter", {"items": [{"answer": "к", "distractors": ["м"], "optionWhy": ["Two arms.", "Two peaks."], "sound": None}]},
+     "items.0.alt", "The letter you hear"),
+    ("CountSyllables", {"items": [{"word": "ви́хід", "correct": 2}]}, "", ""),
+    ("Anagram", {"items": [{"scrambled": "д и х і в", "answer": "ви́хід", "sound": None}]}, "", ""),
+    ("Order", {"items": ["Це ви́хід.", "До́брий день!"], "sounds": {"До́брий день!": SOUND}}, "", ""),
+    ("MatchUpAloud", {"pairs": [{"left": "ви́хід", "right": "exit", "why": "The way out."}], "sounds": {}}, "", ""),
+    ("GroupSort", {"groups": {"Doors": [{"text": "ви́хід", "why": "The way out."}]}, "sounds": {}}, "", ""),
+    ("TypeWords", {"rows": [[*"вихідце"]], "items": [{"prompt": "This is the exit.", "answers": ["Це ви́хід"]}]},
+     "items.0.prompt", "Listen and type."),
+    ("TypeWords", {"rows": [[*"вихідце"]], "items": [{"prompt": "This is the exit.", "answers": ["Це ви́хід"]}]}, "items.0.prompt", "Word 3"),
+    ("DialogueBox", {"exchanges": [{"text": "Це ви́хід?", "translationEn": "Is it the exit?", "audioUrl": None}]}, "", ""),
+]  # fmt: skip
+
+
+def _item_faults(tmp_path: Path, name: str, props: dict, *silent: str) -> list[str]:
+    """The faults of one exercise when these words have no recording."""
+    cards = island("LetterGrid", {"letters": [{**CARD, "key_word": "ви́хід"}]})
+    path = tmp_path / "index.html"
+    path.write_text(lesson({name: {**copy.deepcopy(PARTS[name]), **props}}, letters=cards), encoding="utf-8")
+    quiet = sound.printed_only(dict.fromkeys(silent, "no good take"))
+    return [fault.reason for fault in exercise_faults(read_page(path, 1), 1, {}, quiet)]
+
+
+@pytest.mark.parametrize(("name", "props", "place", "asks"), SILENT)
+def test_an_item_without_a_recording_must_be_solvable_from_print(
+    name: str, props: dict, place: str, asks: str, tmp_path: Path
+) -> None:
+    """Defect class: a word that nobody has recorded well stops its exercise; or any item may lose its recording; or the
+    learner is sent to a recording that is not there."""
+    assert _item_faults(tmp_path, name, props, "ви́хід") == []
+    assert _item_faults(tmp_path, name, props)  # without the row it is a fault, as before
+    assert _item_faults(tmp_path, name, props, "вхід", "ви́ходу")
+    told = _item_faults(tmp_path, name, {**props, "instruction": "Listen and choose."}, "ви́хід")
+    if name not in ("DialogueBox", "Order"):  # a dialogue is only read; one line of the other exercise does play
+        assert len(told) == 1 and "nothing here has a recording, but the learner is told to listen" in told[0]
+    else:
+        assert told == []
+    if place:
+        changed = copy.deepcopy(props)
+        *path, last = [int(step) if step.isdigit() else step for step in place.split(".")]
+        target: object = changed
+        for step in path:
+            target = target[step]  # type: ignore[index]
+        target[last] = asks  # type: ignore[index]
+        found = _item_faults(tmp_path, name, changed, "ви́хід")
+        assert len(found) == 1 and re.search("told to listen|does not tell the learner what to write", found[0]), found
+
+
+def test_an_exercise_about_stress_needs_its_recordings(tmp_path: Path) -> None:
+    """Defect class: the learner must find a stress that nobody pronounces and that the page may not show."""
+    found = _item_faults(tmp_path, "StressWords", {"sounds": [{"text": "ви́хід", "url": None}]}, "ви́хід")
+    assert found == ["“ви́хід”: no recording plays after the answer"]
+
+
+def test_a_recorded_answer_beside_a_silent_word_keeps_its_recording(tmp_path: Path) -> None:
+    """Defect class: one silent word in a question excuses the missing recording of another answer."""
+    question = {"question": "Це **ВИХІД**. Is it?", "options": [option("Так", True), option("Ні")], "optionWhy": ["Yes.", "No."]}
+    found = _item_faults(tmp_path, "Quiz", {"questions": [question]}, "ви́хід")
+    assert found == ["question 1: no recording plays after the answer"]
+
+
+def test_a_letter_card_with_a_silent_word_needs_no_sound(tmp_path: Path) -> None:
+    """Defect class: the card of a letter waits for a recording that nobody has made; or any card may lose its sound."""
+    path = tmp_path / "index.html"
+    path.write_text(lesson(PARTS, letters=island("LetterGrid", {"letters": [{**CARD, "sound": None}]})), encoding="utf-8")
+    page = read_page(path, 1)
+    for silent, count in (({"ка́ва": "no good take"}, 0), ({"ка́ву": "no good take"}, 1), ({}, 1)):
+        found = course.course_faults(page, ROW, TABLE, [], sound.printed_only(silent))
+        assert sum("has no sound" in fault.reason for fault in found) == count
 
 
 def fact(word: str, **values: object) -> Callable[[dict], object]:
