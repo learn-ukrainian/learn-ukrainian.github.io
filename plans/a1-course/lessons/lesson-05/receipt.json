@@ -103,6 +103,6 @@
   "/audio/a1/lesson-05/zhinka.mp3": { "text": "жі́нка", "sha256": "389ee85a00691362f9c9e7b53efede19207f152dc2a6d7842bcd95b8e47c8e2d", "seconds": 1.1, "wait": 0.09, "loudness": -19.4, "edge": -166.2, "fall_ms": 150, "rest_ms": 20, "word": "жі́нка", "said": "жінка", "instead": "жінк", "by": -6.6, "away": 0.0, "vowels": [ [ 1, 3.12, 14.95 ] ], "stress": [ [ 1, 4, -34.0 ] ] },
   "/audio/a1/lesson-05/zhyvu.mp3": { "text": "живу́", "sha256": "181bc677704a5b28ba7dbf5beb1d50e9ba24e7fac3b7c38c1546529f4ee60e0b", "seconds": 0.76, "wait": 0.05, "loudness": -19.1, "edge": -165.0, "fall_ms": 50, "rest_ms": 30, "word": "живу́", "said": "живу", "instead": "жіву", "by": -9.0, "away": 0.0, "vowels": [], "stress": [ [ 3, 1, -31.0 ] ] }
  },
- "sound_recorded_at": "2026-12-27T18:46:54+00:00",
- "sound_check_run": { "run_id": "2b73ec42707e4b7e81c42302ac45f24c", "runner": "lead2-fin257", "host": "main-server", "recorded_at": "2026-12-27T18:46:54+00:00", "sound_sha256": "sha256-b64:-SJoMnAqRvxCQO3YFsCLS_90ykfrde7Pa1RbI2CruoE", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
+ "sound_recorded_at": "2026-12-27T20:09:56+00:00",
+ "sound_check_run": { "run_id": "f890aa58d9ec434e8ca982ee23c52910", "runner": "lead2-rec05", "host": "main-server", "recorded_at": "2026-12-27T20:09:56+00:00", "sound_sha256": "sha256-b64:-SJoMnAqRvxCQO3YFsCLS_90ykfrde7Pa1RbI2CruoE", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
