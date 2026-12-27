@@ -430,6 +430,9 @@ def test_publication_requires_exact_publisher_result_and_every_required_step(tmp
     ):
         with pytest.raises(ValueError):
             versions.publication_proof({**result, **mutation}, workflow, page, {}, {"page": page}, site)
+    refused = {**result, "steps": {**result["steps"], "teacher_read": "missing"}, "verdict": "missing"}
+    with pytest.raises(ValueError, match=r"has not proved teacher_read$"):
+        versions.publication_proof(refused, workflow, page, {}, {"page": page}, site)
     assert "source_check" in result["steps"]
     for step in result["steps"]:
         rest = {k: v for k, v in result["steps"].items() if k != step}
@@ -550,11 +553,18 @@ def test_optional_step_keeps_a_proof_but_a_changed_requirement_voids_it(
     for step in optional["steps"][:-1]:
         if step["required_for_publish"]:
             step["redo"]["invalidates"].append("later")
+    # The teacher check demands this entry for a changed optional step and accepts an omitted empty list.
+    optional["removed_steps"] = [{"id": "live_check", "owner_decision": "https://github.com/unit/public/issues/1"}]
+    assert optional["steps"][0].pop("needs") == []
     _write(source, json.dumps(optional))
     assert versions._release(tmp_path, "bio/story")
     proved["steps"][0]["proof"]["path"] = "plans/bio-drafts/{slug}/draft.md"
     _write(source, json.dumps(proved))
     with pytest.raises(ValueError, match="different page or proof set"):
+        versions._release(tmp_path, "bio/story")
+    proved["steps"][1]["needs"] = [{"id": "sources"}]
+    _write(source, json.dumps(proved))
+    with pytest.raises(ValueError, match="'needs' must be a list of step ids"):
         versions._release(tmp_path, "bio/story")
 
 

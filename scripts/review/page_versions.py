@@ -463,18 +463,26 @@ def _binding(bundle: dict[str, Any]) -> str:
     return _canonical_sha({**bundle, "files": files, "shared": {}})
 
 
-def _requirements(raw: bytes) -> dict[str, Any]:
-    """What a workflow demands before publication, without optional steps and mentions of them."""
+def _workflow(raw: bytes) -> dict[str, Any]:
     workflow = _json(raw)
-    required = {s["id"]: s for s in workflow["steps"] if s["required_for_publish"]}
+    faults, _ = teacher._validate_workflow_dict("workflow", workflow)
+    if faults:
+        raise ValueError(faults[0])
+    return workflow
+
+
+def _requirements(raw: bytes) -> dict[str, Any]:
+    """What a workflow demands before publication, without optional steps, mentions of them and the change log."""
+    workflow = _workflow(raw)
+    required = {s["id"]: s for s in workflow["steps"] if s.get("required_for_publish") is True}
     steps = []
     for step in required.values():
-        step = {**step, "needs": [sid for sid in step["needs"] if sid in required]}
+        step = {**step, "needs": [sid for sid in step.get("needs", []) if sid in required]}
         if "redo" in step:
             repeated = [sid for sid in step["redo"]["invalidates"] if sid in required]
             step["redo"] = {**step["redo"], "invalidates": repeated}
         steps.append(step)
-    return {**workflow, "steps": steps}
+    return {**{k: v for k, v in workflow.items() if k != "removed_steps"}, "steps": steps}
 
 
 def site_steps(root: Path, page: str, workflow: dict[str, Any], rec: dict[str, Any]) -> set[str]:
@@ -483,7 +491,7 @@ def site_steps(root: Path, page: str, workflow: dict[str, Any], rec: dict[str, A
     proved = set()
     for step in workflow["steps"]:
         proof = step["proof"]
-        if proof["kind"] not in SITE_PROOFS or not isinstance(times, dict):
+        if proof["kind"] not in SITE_PROOFS or not isinstance(proof.get("path"), str) or not isinstance(times, dict):
             continue
         name, err = teacher._resolve_step_proof_path(proof["path"], page, root)
         if err or not name or teacher.parse_utc_timestamp(times.get(step["id"])) is None:
@@ -505,7 +513,7 @@ def publication_proof(
     """Bind the publisher's result to the exact inputs. Each step needs the publisher or, for a file, the site."""
     from lu_machinery.api import page_history
 
-    required = {s["id"] for s in workflow["steps"] if s["required_for_publish"]}
+    required = {s["id"] for s in workflow["steps"] if s.get("required_for_publish") is True}
     if not {"teacher_read", "final_read", "publish"} <= required or "version" in required:
         raise ValueError("incomplete or circular publication workflow")
     if not teacher._page_requires_owner_read(page, workflow, rec):
@@ -516,8 +524,10 @@ def publication_proof(
     if not isinstance(head, str) or not re.fullmatch("[0-9a-f]{40}", head):
         raise ValueError("missing publication head")
     result = page_history.publication_result(head, publication["steps"].items())
-    if result != publication or result["verdict"] != "proved":
-        raise ValueError("not all publication steps proved")
+    if result != publication:
+        raise ValueError("damaged publisher proof")
+    if unproved := sorted(sid for sid, state in result["steps"].items() if state != "proved"):
+        raise ValueError(f"publisher has not proved {', '.join(unproved)}")
     filed = {s["id"] for s in workflow["steps"] if s["proof"]["kind"] in SITE_PROOFS}
     if missing := required - result["steps"].keys() - (site & filed):
         raise ValueError(f"no proof for {', '.join(sorted(missing))}")
@@ -530,7 +540,7 @@ def _release(root: Path, page: str) -> dict[str, str]:
     from lu_machinery.state_paths import batch_state_dir
 
     source = teacher.workflow_path_for_page(page, root)
-    workflow = _json(source.read_bytes())
+    workflow = _workflow(source.read_bytes())
     rec = _json(teacher.record_path(page, root).read_bytes())
     faults = teacher.validate_record_data(page, rec)
     if faults:
