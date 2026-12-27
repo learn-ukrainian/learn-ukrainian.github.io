@@ -50,7 +50,23 @@ const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId
           <li><a href={`#${id}`}><svg aria-hidden="true" viewBox="0 0 64 64"><use href={symbol(mark)} /></svg><span>{title}</span></a></li>
         ))}</ol>
       </nav>
-      <article>
+      <article><script is:inline>
+          // Avoid laying out a growing list of exercises behind the cover.
+          // Release it even if the lesson module fails or the download stops.
+          if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate' && 'IntersectionObserver' in window) {
+            const article = document.currentScript.parentElement;
+            const reveal = () => {
+              observer.disconnect();
+              article.removeAttribute('data-below-cover');
+            };
+            const observer = new IntersectionObserver(([entry]) => {
+              if (entry.isIntersecting) reveal();
+            });
+            observer.observe(article);
+            document.addEventListener('DOMContentLoaded', reveal, { once: true });
+            article.setAttribute('data-below-cover', '');
+          }
+        </script>
         {parts.map(({ id, title, blocks, mark }, index) => (
           <section id={id}>
             <div class="part" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 64 64"><use href={symbol(mark)} /></svg></span></div>

@@ -69,3 +69,15 @@ The three photographs of the funeral stand without the old printed lines under t
 - Title in English: Kruty, 1918
 - Ukrainian: Батьки Андрія Соколовського дали оголошення в газету. В одному реченні їхній син і загинув, і, може, живий.
 - English: The parents of Andrii Sokolovskyi placed a notice in the newspaper. In one sentence their son has been killed and may be alive.
+
+## Source comparison of 26 December 2026
+
+The original record counted check 9 (text `32f09858`) separately without a matching finished comparison. Original check 10 (text `32f09858`) matches all 81 sentence IDs and the full set of findings. The record now counts that run once.
+
+The earlier entry listed the same 81 sentences with no faults. The three findings below belong to that single comparison.
+
+| Sentence | Finished comparison | Recorded outcome |
+| --- | --- | --- |
+| ae8af9cc | The newspaper list does not explain the form of Popovych’s name. | The editors cited the paired forms on pp. 36–37 of the 2013 collection. The list on p. 53 alone does not establish the gloss. |
+| dc4d8afb | The rename link was blocked and the witnesses named only the district. | The record cites the archived rename report and the barracks address on p. 43. |
+| 942250fb | The map credit does not verify present-day numbering. | The editors retained the mapmaker’s explanation of how the point was plotted. The licence supplies no address evidence. |
