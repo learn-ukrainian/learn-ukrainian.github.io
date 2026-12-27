@@ -3176,7 +3176,9 @@ def _quote_text(text: str) -> str:
     """Compare visible words across built Markdown and inline tags in story sources."""
     # Strip inline markup only. A year at the start of a line is part of the text.
     text = re.sub(r"\[([^\]\n]+)\]\([^\n)]*\)", r"\1", text)
-    return _clean_space(re.sub(r"(\*{1,3}|_{1,3})([^\n]+?)\1", r"\2", text))
+    # Underscore emphasis wraps words. Gaps inside words or beside spaces are literal.
+    text = re.sub(r"(?<![\w\u0301])(_{1,3})(?=\w)([^_\n]+?)(?<=[\w\u0301])\1(?!\w)", r"\2", text)
+    return _clean_space(re.sub(r"(\*{1,3})([^\n]+?)\1", r"\2", text))
 
 
 def _save_read_text(out_dir: Path, content: PageContent, rendered: str = "") -> Path:
@@ -3185,6 +3187,18 @@ def _save_read_text(out_dir: Path, content: PageContent, rendered: str = "") -> 
     snapshot = {"lines": [*content.lines, *content.pictures], "rendered": rendered}
     path.write_text(json.dumps(snapshot, ensure_ascii=False), encoding="utf-8")
     return path
+
+
+def _quote_count(quote: str, source: str) -> int:
+    """Count a question joined to its marked option as one quote, even when other questions share the answer."""
+    count = source.count(quote)
+    question, dash, option = quote.rpartition(" — ")
+    if dash and option.endswith(" [correct]"):
+        count += sum(
+            block.startswith(f"{question} - ") and f" - {option}" in block
+            for block in source.split("Q: ")[1:]
+        )
+    return count
 
 
 def _excerpts(quote: str) -> list[str]:
@@ -3200,7 +3214,7 @@ def _valid_counts(pair: object) -> TypeGuard[list[int]]:
 
 def _fewer(phrase: str, counts: list[int], text: str | None, rendered: str | None) -> bool:
     return any(
-        view is not None and view.count(phrase) < n
+        view is not None and _quote_count(phrase, view) < n
         for view, n in zip((text, rendered), counts, strict=True)
     )
 
@@ -3277,7 +3291,7 @@ def _check_answers(
             if read_fp != fp and originals is not None and str(read_fp) in originals:
                 source = "\n".join(originals[str(read_fp)])
             if source is not None and not (
-                quote and (quote in source or all(piece and piece in source for piece in _excerpts(quote)))
+                quote and (_quote_count(quote, source) or all(piece and piece in source for piece in _excerpts(quote)))
             ):
                 faults.append(f"{page}: declined MUST #{i} quotes text that is not on this page")
         elif item.get("status") == "repaired":
@@ -3291,8 +3305,9 @@ def _check_answers(
             if originals is not None:
                 original = originals.get(str(read_fp), ("", ""))
                 item.pop("excerpt_counts", None)
-                if any(quote in part for part in original):
-                    item["before_count"] = [part.count(quote) for part in original]
+                before = [_quote_count(quote, part) for part in original]
+                if any(before):
+                    item["before_count"] = before
                     item["correct_before"] = original[1].count(marked)
                 else:
                     pieces = _excerpts(quote)
@@ -3324,7 +3339,7 @@ def _check_answers(
                 ):
                     faults.append(f"{page}: MUST #{i} has no change to the quoted text")
                 continue
-            if current is not None and quote in current:
+            if current is not None and _quote_count(quote, current):
                 count, correct = item.get("before_count"), item.get("correct_before")
                 fewer = _valid_counts(count) and _fewer(quote, count, text, rendered)
                 moved = rendered is not None and type(correct) is int and rendered.count(marked) != correct

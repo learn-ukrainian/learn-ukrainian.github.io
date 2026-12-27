@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/marko-vovchok",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "Опублікували життєпис Марка Вовчка.",
+    "sha256": "244ee23628b78b2db7a34400ed27ab89bd9f289f50eb8635ad1a9d15ade74137"
+  },
+  "kept": []
+}
