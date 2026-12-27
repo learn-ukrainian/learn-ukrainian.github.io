@@ -205,6 +205,11 @@ def test_each_speaker_is_judged_by_their_own_voice() -> None:
     assert not {"Olia", None} & middle.keys()  # one word is too little to know a voice
 
 
+def test_each_google_voice_of_the_course_is_known_without_words_of_its_own() -> None:
+    """Defect class: a lesson with few lines of a Google voice sends each of its sentences with “и” to a person."""
+    assert {"computer-Leda", "computer-Zephyr", "computer-Puck"} <= centres([]).keys()
+
+
 def test_only_words_that_differ_in_a_near_sound_are_a_pair() -> None:
     """Defect class: any two short words count as a pair, or a real one such as “рис” and “рись” is missed."""
     pairs = [("дім", "дим"), ("Рис", "рись"), ("гриб", "грип"), ("коза́", "коса́"), ("не", "ні"), ("го́ри", "хо́ри")]
