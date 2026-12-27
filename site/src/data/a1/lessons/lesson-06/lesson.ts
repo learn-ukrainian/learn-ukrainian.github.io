@@ -17,7 +17,7 @@ const halia = (uk: string, en: string) => ({
 const holos = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
 const line = (uk: string, en: string) => ({ uk, en, voice: 'female-mezzo-senior-warm', source: holos });
 const own = {
-  repeat: line('Повторі́ть, будь ла́ска.', 'Please say that again.'),
+  repeat: ohoiko('Повторі́ть, будь ла́ска.', 'Please say that again.', 'episode11/'),
   photo: line('Що це? Це фо́то.', 'What’s this? It’s a photo.'),
   'vowel-ya': halia('я', 'I, me'),
   shcho: ohoiko('що', 'what', 'ph-essential/'),
@@ -362,10 +362,10 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and phrases from her pages on ${annaCredits}. Her [alphabet videos](${anna}ukrainian-alphabet/) show the three letters.`,
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and phrases from her pages on ${annaCredits}. She reads “Повторі́ть, будь ла́ска.” in [episode 11 of the podcast](${anna}episode11/). Her [alphabet videos](${anna}ukrainian-alphabet/) show the three letters.`,
       `For the Shtooka Project, Nicolas Vion recorded Halia Raptova reading ${credits('halia')} and recorded Zhenia Muzyka reading ${credits('zhenia')} ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
       `Svitlana Churak reads ${credits('svitlana')} for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Tohaomg recorded ${credits('tohaomg')} for Lingua Libre ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
-      `A computer-made voice reads the two exchanges about the photo and the alphabet and the request to say the price again. It uses HolosTTS (MIT) with a voice from [holos-voices-uk-cc0](${holos}), based on Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `A computer-made voice reads the two exchanges about the photo and the alphabet. It uses HolosTTS (MIT) with a voice from [holos-voices-uk-cc0](${holos}), based on Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
       'The short recordings were trimmed and their volume adjusted. The [complete alphabet](https://podorozhiua.com/1-0/1-3m/) is by Alla Nedashkivska and Olena Sivachenko, PodorozhiUA ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)).',
       'The illustrations and handwriting are by Learn Ukrainian ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The bowl and the sleeping lions follow [a bowl from Pistyn](https://honchar.org.ua/collections/detail/2276) and [a clay lion from Ichnia](https://honchar.org.ua/collections/detail/1065) in the Ivan Honchar Museum. The tailor’s shirt follows [an embroidered shirt](https://museum.kh.ua/kolektsiia/tk-5267/) in the Sumtsov Kharkiv Historical Museum.',
     ],
