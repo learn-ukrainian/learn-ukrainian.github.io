@@ -17,6 +17,9 @@ Allow about 51 minutes. The seven parts take about 5, 6, 12, 7, 9, 7 and 5 minut
 - The first card in the sixth exercise ends in 7459, not 4795 as planned. With the nine before the five, the stress model could not follow Anna Ohoiko’s **де́в'ять** in the joined line. At the end it can. The exchanged digits are now the first two. The second is right, so the driver could be called. The metro sign makes that unnecessary.
 - **У ме́не є ті́льки сестра́.**, **У ме́не є фо́то.**, **Я ма́ю фо́то.**, **У те́бе є кіт?** and **У те́бе є маши́на?** stand in print. Their words can be played one by one. The last has a stressed **и**, which the computer voice may not say.
 - The four forms from lesson 19 come back as short lines in the word list and not as a second grammar table.
+- **Тре́ба запита́ти.** closes the lesson and does not answer an unexpected reply, as the plan has it. The phrase means that somebody needs to find something out. Nina says it when she notices that she doesn’t know how old the brothers are, and lesson 21 begins there.
+- **Ма́ло** has all three meanings of the course list. **Хло́пець** and **ді́вчина** keep one wording, “young man” and “young woman”, because “boy” and “girl” would make both prints right in the fifth exercise. One sentence adds that they fit teenagers too.
+- The word list gives **У ме́не є брат.** and **У ме́не є сестра́.** before **Я ма́ю**, and says why.
 - The legend of Kyi, Shchek, Khoryv and Lybid is not in the plan. It comes from the source pack of the unit and gives grown-ups one more reason to use the short answer. The text calls it a legend.
 
 ## Pictures
