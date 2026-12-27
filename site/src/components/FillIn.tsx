@@ -22,6 +22,8 @@ const BLANK_SLOT = '\u00A0';
 const EMPTY_OPTION_VALUE = '__empty__';
 
 export interface FillInQuestionProps {
+  /** One-based letter to cover in the completed spelling, counting the gap but ignoring accents. */
+  maskLetter?: number;
   /**
    * @schemaDescription Recording to listen to before answering; it plays again after the answer.
    * @ukrainianText false
@@ -70,6 +72,7 @@ export interface FillInQuestionProps {
 
 export function FillInQuestion({
   sentence,
+  maskLetter,
   answer,
   options = [],
   explanation,
@@ -169,6 +172,18 @@ export function FillInQuestion({
 
   if (mode === 'form-choice' || mode === 'orthography') {
     const modeParts = sentence.split(/_{3,}|\[blank\]/);
+    // Keep a neighbouring gap's answer out of both the question and its replay label.
+    let replay = sound;
+    if (mode === 'orthography' && maskLetter !== undefined) {
+      let position = 0;
+      const cover = (text: string) => text.replace(/\p{L}\p{M}*/gu, letter =>
+        ++position === maskLetter ? '•' : letter);
+      modeParts[0] = cover(modeParts[0]);
+      position += answer.match(/\p{L}/gu)?.length ?? 0;
+      modeParts[1] = cover(modeParts[1] ?? '');
+      position = 0;
+      if (sound) replay = { ...sound, text: cover(sound.text) };
+    }
     const slotClass =
       mode === 'orthography'
         ? styles.orthographySlot
@@ -235,7 +250,7 @@ export function FillInQuestion({
                 </p>
               )
             )}
-            <AnswerSound sounds={sound} />
+            <AnswerSound sounds={replay} />
           </div>
         )}
       </div>
@@ -336,6 +351,11 @@ export function FillInQuestion({
 }
 
 interface FillInItem {
+  /**
+   * @schemaDescription One-based letter to cover in the completed spelling, counting the gap but ignoring accents.
+   * @ukrainianText false
+   */
+  maskLetter?: number;
   /**
    * @schemaDescription Recording to listen to before answering; it plays again after the answer.
    * @ukrainianText false
@@ -454,6 +474,7 @@ export default function FillIn({ items, instruction, isUkrainian: bakedIsUkraini
               <FillInQuestion
                 key={index}
                 sentence={item.sentence}
+                maskLetter={item.maskLetter}
                 answer={item.answer}
                 options={item.options}
                 explanation={item.explanation}

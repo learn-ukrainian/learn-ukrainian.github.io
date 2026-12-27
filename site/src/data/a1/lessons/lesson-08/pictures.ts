@@ -111,7 +111,7 @@ export const card: DrawnScene = {
 };
 
 export const doors: DrawnScene = {
-  width: 600, height: 230, alt: 'Café at closing time. The front door has a reversible sign, the back door leads outside and a side door has a toilet symbol.',
+  width: 600, height: 230, alt: 'Café at closing time. The left door has a reversible sign, the middle door has an arrow and the right door has a toilet symbol.',
   svg: box(0, 0, 600, 230, 'var(--art-wall)') + [38, 243, 430].map(x =>
     box(x, 35, 126, 181, teal, 4) + box(x + 10, 48, 106, 114, paper) + dot(x + 108, 183, 7, gold)).join('')
     + line('M64 98 L100 62 L139 98') + box(58, 95, 86, 46, red, 4)

@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import FillIn from '@site/src/components/FillIn';
 import { layoutHandwriting } from '@site/src/components/letterStrokes';
 import { lesson } from '@site/src/data/a1/lessons/lesson-08/lesson';
 import type { LessonExercise } from '@site/src/trail-post/lesson/lesson';
@@ -72,4 +73,41 @@ test('a picture or card answer cannot replay a different word or credit two answ
   const wall = activity(8, 'quiz').questions!;
   expect(wall.map(q => q.sounds?.[0].text)).toEqual(['кіт', 'ма́ма', 'мі́сто', 'дру́зі', 'мо́ре', 'столи́ця']);
   expect(wall.every(q => q.image?.src && q.image.alt)).toBe(true);
+});
+
+test('the first word of the question cannot teach a lower-case sentence opening, even on a wrong choice', () => {
+  const opening = activity(9, 'quiz').questions![0];
+  expect(opening.question).toMatch(/^___/);
+  for (const option of opening.options) expect(option.text).toMatch(/^\p{Lu}/u);
+  expect(opening.sounds?.[0].text).toBe('Хто');
+});
+
+test('the dictionary keeps each form of my with its own model noun', () => {
+  const entries = lesson.parts.at(-1)!.blocks.flatMap(block => 'list' in block ? block.list : []);
+  for (const pair of ['мій кіт', 'моя́ ма́ма', 'моє́ мі́сто', 'мої́ дру́зі']) {
+    const entry = entries.find(item => item.text === pair.split(' ')[0]);
+    expect(entry?.en).toContain(pair);
+  }
+});
+
+test('neighbouring spelling questions cannot disclose the other vowel in the prompt or the replay', () => {
+  const { container } = render(<FillIn items={activity(7, 'fill-in').items} englishOnly />);
+  const rows = container.querySelectorAll<HTMLElement>('[data-activity="fillin-question"]');
+  for (const [i, visible, answer, replay] of [[1, 'ли́к•й', 'е', 'вели́к•й'], [2, 'в•ли́к', 'и', 'в•ли́кий']] as const) {
+    const row = rows[i];
+    expect(row.textContent).toContain(visible);
+    const buttons = row.querySelectorAll<HTMLButtonElement>('[data-activity="fillin-chips"] button');
+    fireEvent.click([...buttons].find(button => button.textContent === answer)!);
+    expect(row.querySelector('[data-activity="answer-sound"]')?.textContent).toContain(replay);
+    expect(row.textContent).not.toContain('вели́кий');
+    expect(row.querySelector('[data-correct="true"]')).toBeTruthy();
+  }
+});
+
+test('ordinary spelling items leave the entire prompt and replay visible without a mask', () => {
+  const item = activity(7, 'fill-in').items[0];
+  const { container } = render(<FillIn items={[item]} englishOnly />);
+  expect(container.textContent).toContain('не́ зва́ти');
+  fireEvent.click(screen.getByRole('button', { name: item.answer }));
+  expect(container.querySelector('[data-activity="answer-sound"]')?.textContent).toContain('Мене́ зва́ти …');
 });

@@ -94,14 +94,14 @@ const shapes = [
   letter('г', 'harnyi', 'A short wave on the line', 'The wave is г.', [['з', 'The tail of з goes below the line.'], ['ч', 'The right side of ч is straight.']]),
 ];
 function manuscript(key: Key, alt: string, why: string, others: [Key, string][]) {
-  return cue('Which word is on the slip?', key, why, others, { src: written(recordings[key].uk.replaceAll('́', '')), alt });
+  return cue('Which word is written here?', key, why, others, { src: written(recordings[key].uk.replaceAll('́', '')), alt });
 }
 const slips = [
   manuscript('imia', 'A dot above the first letter and a raised mark before the last', 'The apostrophe separates м and я.', [
-    ['misto', 'The dot over і comes second in мі́сто.'], ['moi', 'The last letter of мої́ has two dots.'],
+    ['misto', 'The dot over і comes second in мі́сто.'], ['kit', 'The word кіт ends in the two arches of т.'],
   ]),
   manuscript('misto', 'Five letters ending in an oval', 'The arches of т come just before the final о.', [
-    ['more', 'The р in мо́ре reaches below the line.'], ['mama', 'The two halves of ма́ма look alike.'],
+    ['tato', 'The first letter of та́то already has two arches.'], ['mama', 'The two halves of ма́ма look alike.'],
   ]),
   manuscript('pysaty', 'Six letters, with a single arch at the start and a double arch near the end', 'The first letter is п and the fifth is т.', [
     ['tato', 'Both the first and third letters of та́то have two arches.'], ['misto', 'The last letter of мі́сто is round.'],
@@ -125,11 +125,11 @@ function gap(sentence: string, answer: 'е' | 'и', key: 'mene-zvaty' | 'velykyi
 }
 const gaps = [
   gap('М___не́ зва́ти …', 'е', 'mene-zvaty', 'Мене́ has е twice. The second е carries the stress.'),
-  gap('в___ли́кий', 'е', 'velykyi', 'The first vowel in вели́кий is е.'),
-  gap('вели́к___й', 'и', 'velykyi', 'The last two vowels in вели́кий are both и. Only the first of those two is stressed.'),
+  { ...gap('в___ли́кий', 'е', 'velykyi', 'The first vowel is е. Without stress it can sound close to и.'), maskLetter: 6 },
+  { ...gap('вели́к___й', 'и', 'velykyi', 'The last two vowels are both и. Only the middle vowel carries the stress.'), maskLetter: 2 },
 ];
 const wall = [
-  ask('Which caption goes with the portrait?', 'kit', ['мій кіт', 'The cat in the bow is Mariia’s cat.'], [
+  ask('Which caption goes with the portrait?', 'kit', ['мій кіт', 'The cat wearing the bow tie is Mariia’s cat.'], [
     ['моя́ ма́ма', 'Her mum wears red.'], ['мої́ дру́зі', 'Her friends are the two people together.'],
   ], prints.cat),
   ask('Who is in this close-up?', 'mama', ['моя́ ма́ма', 'The red top and the bun belong to her mum.'], [
@@ -149,9 +149,12 @@ const wall = [
   ], prints.city),
 ];
 const talk = [
-  cue('___ це? You want to know who the woman is.', 'khto', 'Хто це? asks “Who’s this?”', [
-    ['de', 'Де asks about a place.'], ['yak', 'Як means “how”.'],
-  ]),
+  {
+    ...ask('___ це? You want to know who the woman is.', 'khto', ['Хто', 'Хто це? asks “Who’s this?”'], [
+      ['Де', 'Де asks about a place.'], ['Як', 'Як means “how”.'],
+    ]),
+    sounds: [{ ...sound('khto'), text: 'Хто' }],
+  },
   cue('Це моя́ ___. Mariia points to the woman.', 'mama', 'She is Mariia’s mum.', [
     ['tato', 'Her dad is on the right.'], ['kit', 'The cat is between the child and the woman.'],
   ]),
@@ -169,7 +172,7 @@ const sample = [
   cue('Which place is on the second line?', 'kyiv', 'The capital К and the two dots over ї identify Ки́їв.', [
     ['ukraina', 'Украї́на has seven letters and starts with У.'], ['misto', 'The word for “city” ends in о.'],
   ]),
-  cue('In the full caption, which word starts with a small letter after Моє́?', 'misto', 'The word for “city” starts with м in Моє́ мі́сто — Ки́їв.', [
+  cue('Which word starts with a small letter in the middle of Mariia’s city caption?', 'misto', 'мі́сто means “city”. It isn’t a name, so it has a small letter in Моє́ мі́сто — Ки́їв.', [
     ['kyiv', 'The city’s name keeps its capital К.'], ['mariia', 'A person’s name starts with a capital too.'],
   ]),
 ];
@@ -178,12 +181,12 @@ const groups = {
     { text: recordings.vkhid.uk, why: 'The entrance is the way in.' },
     { text: recordings.vykhid.uk, why: 'The exit is the way out.' },
   ],
-  'Opening hours': [
+  'Open or closed': [
     { text: 'відчи́нено', why: 'The café is open.' },
     { text: 'зачи́нено', why: 'The café is closed.' },
   ],
   'Facilities': [{ text: recordings.tualet.uk, why: 'This sign marks the toilet.' }],
-  'A late message': [{ text: recordings.dobranich.uk, why: 'Good night! is a farewell before sleep.' }],
+  'A late message': [{ text: recordings.dobranich.uk, why: 'Добра́ніч! means “Good night!” People say it at bedtime.' }],
 };
 const signSounds = Object.fromEntries(cards('vkhid', 'vykhid', 'tualet', 'dobranich').map(({ text, url }) => [text, url]));
 
@@ -221,7 +224,7 @@ export const lesson: Lesson = {
       id: 'main-text', title: 'At the café table',
       blocks: [
         { scene: scene('family-photo') },
-        { p: 'The first picture is a family portrait in a frame. Under it lies a loose snapshot from Mariia’s childhood. Andrii recognises the cat straight away. Where’s Mariia?' },
+        { p: 'The first picture is a family portrait in a frame. Under it lies a loose snapshot from Mariia’s childhood. Andrii recognises the cat straight away. Who did it belong to? And where’s Mariia?' },
         { pictures: [prints.family] },
         { p: 'Andrii points first to the woman, then to the man. Mariia is the child on the far right.' },
         { table: [
@@ -234,103 +237,110 @@ export const lesson: Lesson = {
           ['Andrii', '**А кіт?**', 'And the cat?'],
           ['Mariia', '**Це мій кіт!**', 'That’s my cat!'],
         ] },
-        { p: 'A short {vowel-a} turns the same question towards someone else. With a finger on the picture, two words are enough for “And this one?”' },
+        { p: 'Andrii points to the next person and asks **А це?** (“And this one?”). The little word {vowel-a} means “and” here.' },
         { row: [sound('khto'), sound('tse'), sound('de'), sound('ty'), sound('ya')] },
-        { p: 'Mariia uses three pairs of words for her family. The first word in each pair means “my”.' },
+        { p: 'Mariia uses three pairs of words for her family. The first word in each pair means “my”. It’s easiest to learn the two words together.' },
         { table: [['{moia} {mama}', 'my mum'], ['{mii} {tato}', 'my dad'], ['{mii} {kit}', 'my cat']] },
-        { exercise: { kind: 'quiz', name: 'Whose picture?', instruction: 'Follow the arrows. Say Mariia’s lines aloud, then choose a word for each question.', questions: photo } },
+        { exercise: { kind: 'quiz', name: 'Who’s in the picture?', instruction: 'Read Mariia’s lines in the conversation aloud. Then look at the arrow in each picture and choose the right word.', questions: photo } },
       ],
     },
     {
-      id: 'slips', title: 'Reading the slips',
+      id: 'slips', title: 'Reading handwriting',
       blocks: [
-        { p: 'The magazine prints a label, {imia}, for the first name. Mariia jots the same word on a slip. In print the apostrophe sits between **м** and **я**. It stays there in handwriting too.' },
-        { pictures: [{ src: written('ім’я'), alt: 'The word for first name in joined handwriting', caption: 'In print **ім’я**, in italics *ім’я*.' }] },
-        { p: 'Beside the family picture is a view across the river. Its label is {misto}, “city”. Andrii pauses with his pencil in the air. **Як писа́ти сло́во?** “How do you write the word?”' },
+        { p: 'The magazine’s printed label says {imia} for “first name”. Mariia copies the word by hand onto a slip of paper. The apostrophe between **м** and **я** stays in handwriting too.' },
+        { pictures: [{ src: written('ім’я'), alt: 'The word for first name in joined handwriting', caption: 'The apostrophe sits above the line.' }] },
+        { p: 'Beside the family picture is a view across the river. Andrii pauses with his pencil in the air. **Як писа́ти сло́во?** “How do you write a word?” Mariia opens the magazine to the page with the alphabet, {alfavit} in Ukrainian. She shows him how to join the letters of {misto} (“city”).' },
         { list: cards('yak', 'pysaty', 'slovo') },
         { p: 'Some small letters in italics look much like handwriting. The **т** in *місто* has two round arches. The **и** in *писати* is open at the top.' },
-        { p: 'Two more prints show a group of friends, {druzi}, and the cat. Mariia has written **га́рний кіт**, “a beautiful cat”. In *друзі* the handwritten **д** has a loop below the line. In *гарний* the **г** looks like a short wave.' },
+        { p: 'Two more prints show two friends, {druzi}, and the cat. Mariia has written **га́рний кіт**, “a beautiful cat”. In *гарний* the **г** looks like a short wave. On Mariia’s slip below, the handwritten **д** has a loop below the line.' },
+        { pictures: [{ src: written('друзі'), alt: 'Joined handwriting with a loop below the line on the first letter, д', caption: 'дру́зі — friends' }] },
         { byHand: ['т', 'и', 'д', 'г'].map(letter => ({ letter, image: letterImage(letter) })) },
         { words: cards('misto', 'pysaty', 'druzi', 'harnyi') },
-        { exercise: { kind: 'picture-to-letter', name: 'By hand', title: 'Which letter is it?', instruction: 'Choose the printed letter that matches the handwriting. Then listen for it in a word.', items: shapes } },
-        { exercise: { kind: 'quiz', name: 'Two versions', instruction: 'Read the slip aloud, then find the same word in print.', questions: slips } },
+        { exercise: { kind: 'picture-to-letter', name: 'By hand', title: 'Which letter is it?', instruction: 'Choose the matching letter in print. Then listen for it in a word.', items: shapes } },
+        { exercise: { kind: 'quiz', name: 'Two versions', instruction: 'Read the word aloud, then choose the matching word in print.', questions: slips } },
       ],
     },
     {
       id: 'names', title: 'A name and a place',
       blocks: [
         { pictures: [{ ...prints.city, caption: '**Ки́їв — столи́ця.** Kyiv is the capital.' }] },
-        { p: 'This is {kyiv}, the capital city, {stolytsia}, of {ukraina}. The dash in the caption stands where English has “is”.' },
+        { p: 'The city is {kyiv} and the country is {ukraina} (Ukraine). The word {stolytsia} means “capital city”. In this caption the dash stands where English has “is”.' },
         { p: 'Mariia signs the first line of her card. On the second she names the city in her photograph.' },
         { table: [['**Мене́ зва́ти Марі́я.**', 'My name is Mariia.'], ['Моє́ мі́сто — Ки́їв.', 'My city is Kyiv.']] },
-        { p: 'The line in bold is one sentence, {rechennia}. Both lines together make up the text, {tekst}, of her card.' },
-        { p: 'The word {zvaty} means “to call”. In {mene-zvaty} the whole phrase means “My name is …”. Her city comes after **моє́ мі́сто**, “my city”.' },
+        { p: 'Each line is a sentence. The word {rechennia} means “sentence”. The two together make up the {tekst} or text of the card.' },
+        { p: 'On its own, {zvaty} means “to call by name”. The whole phrase {mene-zvaty} means “My name is …”. Her city comes after **моє́ мі́сто**, “my city”.' },
         { row: [sound('moie'), sound('misto'), sound('kyiv')] },
-        { p: 'The first word of a sentence starts with a capital. A person’s name or a place name keeps its capital even in the middle of a line. That’s why *Марія* and *Київ* start with **М** and **К**, but *місто* and *кіт* have small letters in **Моє́ мі́сто** and **мій кіт**. Even “I” is small at the end of **А це я!**' },
-        { heading: 'From the first stroke to the last dot' },
-        { p: 'In *Марія* the **р** dips below the line and **і** has one dot. In *Київ* the **ї** has two. In *місто* the two arches of **т** lead into the final oval. A red ring marks a join in the drawings.' },
+        { p: 'The first word of a sentence starts with a capital. A person’s name or a place name keeps its capital anywhere in a sentence. That’s why *Марія* and *Київ* start with **М** and **К**, but *місто* and *кіт* have small letters in **Моє́ мі́сто** and **мій кіт**. The word for “I” has a small letter inside a sentence, as in **А це я!**' },
+        { heading: 'How М and К are written' },
+        { p: 'In *Марія* the **р** dips below the line and **і** has one dot. In *Київ* the **ї** has two. In *місто* the two arches of **т** lead into the final oval. In the two-letter examples, the red rings mark where the letters join.' },
         { guide: { letters: letterGuides('М', 'К'), words: ['Марія', 'Київ', 'місто'] } },
-        { exercise: { kind: 'handwriting', guided: true, name: 'Name and place', instruction: 'Trace each pair of letters and each word. Write Mariia’s name again without the outline. Check the height of the first letter, the stroke below the line and the dot.', lines: ['М м', 'К к', 'Марія', 'Київ', 'місто'], copy: 'Марія', sounds: cards('mariia', 'kyiv', 'misto') } },
-        { exercise: { kind: 'find', name: 'Names in captions', instruction: 'Tap the one person or place name in each line. Check each answer, then read the whole line aloud.', rows: names } },
+        { exercise: { kind: 'handwriting', guided: true, name: 'Name and place', instruction: 'Trace the letters and words, then copy Марія without the outline. Check that М is tall, р goes below the line and і has its dot.', lines: ['М м', 'К к', 'Марія', 'Київ', 'місто'], copy: 'Марія', sounds: cards('mariia', 'kyiv', 'misto') } },
+        { exercise: { kind: 'find', name: 'Names in captions', instruction: 'Tap the name of a person or place in each line, then read the line aloud.', rows: names } },
       ],
     },
     {
-      id: 'spelling', title: 'When a vowel is hard to hear',
+      id: 'spelling', title: 'When е and и sound close',
       blocks: [
-        { p: 'Andrii has two more pictures. In one, a shop fills the frame. In the other, a kitten could almost fit inside a mug. The last print is a portrait of that same cat a year later.' },
+        { p: 'Andrii lays out three prints. A big shop fills one frame. In another, a kitten sits beside a mug. The cat wearing the bow tie is the same kitten a year later.' },
         { pictures: [
           { ...prints.shop, caption: '**вели́кий магази́н** — a big shop' },
           { ...prints.small, caption: '**мале́нький кіт** — a small cat' },
           { ...prints.cat, caption: '**га́рний кіт** — a beautiful cat' },
         ] },
         { words: cards('velykyi', 'mahazyn', 'malenkyi', 'harnyi') },
-        { p: 'There’s just room for a sailing boat on the wall. The caption needs only one word, {more}, “sea”.' },
+        { p: 'There’s room for one more picture, a sailing boat at sea. Its caption is a single word. {more} means “sea”.' },
         { pictures: [prints.sea] },
-        { exercise: { kind: 'stress', name: 'Hear and see', instruction: 'Listen to each word and tap the vowel that carries the stress. Say the word again with the same stress.', sounds: stress } },
+        { exercise: { kind: 'stress', name: 'Hear and see', instruction: 'Listen and choose the stressed vowel. Then say the word aloud.', sounds: stress } },
         { heading: 'The spelling on the card' },
-        { p: 'In {mene-zvaty} the first vowel of the first word is easy to miss. In {velykyi} the middle vowel stands out. What about the other two?' },
-        { p: 'Away from the stress, **е** and **и** can sound very close. The spelling is easier to remember by eye. The underlines show where the ear may leave you in doubt.' },
+        { p: 'In {mene-zvaty} the first word has its stress on the second **е**. In {velykyi} the middle vowel is stressed.' },
+        { p: 'When **е** and **и** are unstressed, they can sound so close that you can’t always tell which to write. The underlined letters are the ones to remember by eye.' },
         { scene: {
           width: 580, height: 88, alt: 'The first е in мене and the first е and last и in великий are underlined.',
           svg: '<rect width="580" height="88" rx="8" fill="#fff4d9"/><g fill="#12305c" font-size="46" font-family="serif" text-anchor="middle" lang="uk"><text x="140" y="58">М<tspan text-decoration="underline">е</tspan>не́</text><text x="420" y="58">в<tspan text-decoration="underline">е</tspan>ли́к<tspan text-decoration="underline">и</tspan>й</text></g>',
         } },
-        { exercise: { kind: 'fill-in', name: 'Hidden vowels', instruction: 'Cover the models and write the phrase and the word on paper from memory. Listen to the whole recording, then choose the missing letter in each line. Check your spelling against the answers.', items: gaps } },
+        { exercise: { kind: 'fill-in', name: 'Which letter?', instruction: 'Cover the models and write both examples from memory. Listen to each recording and choose the letter you remember for the box. In the last two lines a dot covers the other unstressed vowel. Compare your paper with the models.', items: gaps } },
       ],
     },
     {
       id: 'card', title: 'The exhibition card',
       blocks: [
         { scene: scene('letter-and-paper-boat') },
-        { p: 'The boat has a place on the wall. The last photo shows two friends. On the back Mariia has written **мої́ дру́зі**, “my friends”.' },
+        { p: 'The boat has its caption. Now it’s the turn of the two friends. On the back Mariia has written **мої́ дру́зі**, “my friends”.' },
         { pictures: [prints.friends] },
-        { p: 'There are four ways of saying “my” on the slips. For now each pair belongs together, just as Mariia wrote it.' },
+        { p: 'Mariia uses four forms of “my”. Each one goes with the word beside it.' },
         { table: [
           ['{mii} {kit}', 'my cat'], ['{moia} {mama}', 'my mum'],
           ['{moie} {misto}', 'my city'], ['{moi} {druzi}', 'my friends'],
         ] },
-        { exercise: { kind: 'quiz', name: 'On the wall', instruction: 'Choose the caption for each print. Listen to the word for what’s in the picture, then read the full caption aloud.', questions: wall } },
-        { heading: 'Another table' },
-        { p: 'A second print turns up at the next table. Everyone has changed places.' },
+        { exercise: { kind: 'quiz', name: 'On the wall', instruction: 'Choose the right caption for each picture, then read it aloud.', questions: wall } },
+        { heading: 'Another family photo' },
+        { p: 'Here’s another photo of Mariia’s family. This time they’ve all changed places.' },
         { pictures: [prints.other] },
-        { exercise: { kind: 'quiz', name: 'A second photograph', instruction: 'Point to the woman, then to the child. Ask and answer both questions aloud, taking both parts. Choose the missing words to check what you said.', questions: talk } },
-        { heading: 'One card for each contributor' },
-        { p: 'Mariia’s small card has room for just a name and a city. The lines on the left help her keep the letters level. The plain card is yours to make on paper. In everyday handwriting the stress marks come off.' },
+        { exercise: { kind: 'quiz', name: 'A second photograph', instruction: 'Look at the new photo. Ask who the woman is and where Mariia is. Answer aloud as Mariia, then choose the missing words.', questions: talk } },
+        { heading: 'Two cards' },
+        { p: 'Mariia’s small card has room for just a name and a city. The ruled lines on the left help her keep the letters level. The plain card on the right stands for yours, which you’ll write on paper. Everyday handwriting has no stress marks.' },
         { scene: card },
-        { exercise: { kind: 'quiz', name: 'Your own card', instruction: 'Write a first name and a city on paper without tracing. Use Марія and Київ if you prefer or if you’re unsure of your spelling. For a larger card, write both full sentences from Mariia’s model. Lift your pen and leave a space between words. Cover the model and read your card back. Can you tell the name from the city? Do both have capitals? Keep your card private. Answer the questions about the ruled card above.', questions: sample } },
+        { exercise: { kind: 'quiz', name: 'Your own card', instruction: 'On paper, write a first name and a city without tracing. Start both with capitals. If you’re unsure of the spelling, use Марія and Київ. For a larger card, write both sentences from Mariia’s model. Leave a space between words. Read your card aloud. Can you tell the name from the city? Keep your card private. Answer two questions about the ruled card and one about the full city caption.', questions: sample } },
       ],
     },
     {
       id: 'words', title: 'Words from the exhibition',
       blocks: [
         { heading: 'Words to use' },
-        { list: cards('mii', 'moia', 'moie', 'moi', 'misto', 'stolytsia', 'velykyi', 'malenkyi', 'harnyi', 'more', 'pysaty'), columns: 2 },
-        { heading: 'On a card' },
+        { list: [
+          { ...sound('mii'), en: 'my · мій кіт (my cat)' },
+          { ...sound('moia'), en: 'my · моя́ ма́ма (my mum)' },
+          { ...sound('moie'), en: 'my · моє́ мі́сто (my city)' },
+          { ...sound('moi'), en: 'my · мої́ дру́зі (my friends)' },
+        ], columns: 2 },
+        { list: cards('misto', 'stolytsia', 'velykyi', 'malenkyi', 'harnyi', 'more', 'pysaty'), columns: 2 },
+        { heading: 'More words from this lesson' },
         { list: cards('rechennia', 'tekst', 'imia', 'mene-zvaty', 'slovo', 'alfavit', 'zhurnal', 'shkola'), columns: 2 },
         { heading: 'After hours' },
         { scene: doors },
-        { p: 'The café has three doors. At the front, {vkhid} marks the entrance. The sign turns from **відчи́нено** (open) to **зачи́нено** (closed). The arrow marks the way out, {vykhid}. The side door is marked {tualet}.' },
+        { p: 'The café has three doors. On the left, {vkhid} marks the entrance. The sign turns from **відчи́нено** (it’s open) to **зачи́нено** (it’s closed). In the middle, {vykhid} marks the way out. On the right, {tualet} means “toilet”.' },
         { p: 'One last message arrives on Mariia’s phone. {dobranich} Good night!' },
-        { exercise: { kind: 'sort', name: 'After hours', instruction: 'Sort the five signs and one message by what they tell you. Point to the right door in the sketch for each sign. Which words belong on the two sides of the same sign?', groups, sounds: signSounds } },
+        { exercise: { kind: 'sort', name: 'After hours', instruction: 'Choose a group for each sign and for the message. Find the matching door for each sign in the picture. Which two words go on opposite sides of one sign?', groups, sounds: signSounds } },
       ],
     },
   ],
