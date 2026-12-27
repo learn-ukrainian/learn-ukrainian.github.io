@@ -21,15 +21,17 @@ WORD = re.compile("[А-Яа-яЄєІіЇїҐґЁё\u0301'-]+")
 WHOLE_WORD = re.compile("[А-Яа-яЄєІіЇїҐґЁё\u0301]+(?:['-][А-Яа-яЄєІіЇїҐґЁё\u0301]+)*")  # without a quotation mark at its end
 VOWEL = re.compile("[аеєиіїоуюя]", re.I)
 GAP = re.compile(r"\S*(?:_|\[blank\])\S*")  # a word with a gap is not a word yet
+DIVIDED = re.compile("(?<=[А-Яа-яЄєІіЇїҐґ\u0301])\\s*·\\s*(?=[А-Яа-яЄєІіЇїҐґ])")  # “мо · ло · ко́” is молоко́
 FOREIGN = re.compile("[A-Za-zÀ-ž“”]+")  # Russian letters stay: a word with them is a fault
 COUNTED = re.compile(r"(?<![а-яіїєґ])(?<![а-яіїєґ]')(?:два|дві|три|чотири)[\s-]+[а-яіїєґ]")  # a numeral can move the stress of its noun
 
 
 def phrases(page: Page) -> list[tuple[str, str]]:
-    """Each piece of Ukrainian on the page with its place, without English around it and without gaps."""
+    """Each piece of Ukrainian on the page with its place, without English around it and without gaps. A word shown in
+    syllables is the whole word, so it needs a dictionary form, a stress and a recording like any other."""
     found: dict[str, str] = {}
     for line in page.lines:
-        for piece in FOREIGN.split(GAP.sub(" ", line.text)):
+        for piece in FOREIGN.split(GAP.sub(" ", DIVIDED.sub("", line.text))):
             if CYRILLIC.search(piece):
                 found.setdefault(piece.strip(), line.place)
     return list(found.items())
