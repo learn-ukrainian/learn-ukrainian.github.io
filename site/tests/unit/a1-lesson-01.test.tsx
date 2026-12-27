@@ -399,6 +399,37 @@ describe('A1 lesson 1: handwriting', () => {
     for (const text of ['день', 'льм', 'ься']) expect(softSign(text), text).toMatch(text === 'ься' ? /26 42$/ : /10 50$/);
   });
 
+  test('defect class: a letter touches the one before it above the middle line, as в touched Р, or a capital after a capital loses its own start', () => {
+    /** Points along the part of a stroke above the middle line, as the reader sees it, with the slant. */
+    const upper = ({ d, x: left }: { d: string; x: number }) => {
+      let [x, y] = [0, 0];
+      return [...d.matchAll(/([MLCVHh])([^MLCVHh]+)/g)].flatMap(([, command, rest]) => {
+        const values = rest.match(/-?[\d.]+/g)!.map(Number);
+        const start = [x, y];
+        const path = command === 'V' ? [x, values[0]] : command === 'H' ? [values[0], y] : command === 'h' ? [x + values[0], y] : values;
+        [x, y] = path.slice(-2);
+        if (command === 'M') return [];
+        const [a, b] = path.length === 6 ? [path.slice(0, 2), path.slice(2, 4)] : [start, [x, y]];
+        return Array.from({ length: 21 }, (_, step) => step / 20)
+          .map((t) => [0, 1].map((n) => (1 - t) ** 3 * start[n] + 3 * (1 - t) ** 2 * t * a[n] + 3 * (1 - t) * t * t * b[n] + t ** 3 * [x, y][n]))
+          .filter(([, height]) => height <= 36).map(([px, height]) => [px + left - Math.tan((25 * Math.PI) / 180) * height, height]);
+      });
+    };
+    const taught = Object.keys(LETTER_DRAWINGS);
+    for (const one of taught.filter((letter) => letter !== 'Ь')) { // no word begins with ь
+      const count = layoutHandwriting(one).strokes.length;
+      for (const two of taught) {
+        const small = layoutHandwriting(one + two.toLowerCase()).strokes;
+        const alone = layoutHandwriting(two.toLowerCase()).strokes; // without the stroke that leads to it
+        const first = small.slice(0, count).flatMap(upper);
+        const second = small.slice(count).flatMap(({ x }, index) => upper({ d: alone[index].d, x }));
+        const gaps = first.flatMap(([x, y]) => second.map(([px, py]) => Math.hypot(px - x, py - y)));
+        expect(Math.min(...gaps), one + two.toLowerCase()).toBeGreaterThan(4.5); // the line is 2.8 wide
+        expect(layoutHandwriting(one + two).strokes.slice(count).map(({ d }) => d), one + two).toEqual(layoutHandwriting(two).strokes.map(({ d }) => d));
+      }
+    }
+  });
+
   test.each([
     { letters: 'ПРИВХД', words: ['хто', 'він', 'вода', 'привіт'], figures: 6 * 4 + 4 },
     { letters: 'ГЗБЙЯЬ', words: ['хліб', 'магазин', 'добрий'], figures: 6 * 4 - 1 + 3 }, // ь has no capital

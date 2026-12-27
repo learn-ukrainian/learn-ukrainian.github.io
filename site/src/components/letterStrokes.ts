@@ -152,11 +152,11 @@ const LEADS_AFTER_HIGH: Record<string, string> = {
 };
 /**
  * Letters that end with no stroke to the right. The pen is lifted, and a stroke from their foot on the writing line leads
- * to the next letter: how far from the left the foot is, and how wide the capital is before a small letter.
+ * to the next letter: how far from the left the foot is and how wide the letter is before a small one.
  * After: N. O. Yanko, handbook of handwriting methods (2021), pp. 66–67, and the copybook of I. Husielnikova, part 1, p. 62.
  */
 const FEET: Record<string, readonly [foot: number, width: number]> = {
-  Б: [29, 47], В: [29, 47], Г: [11, 32], Д: [34, 52], З: [18, 38], І: [11, 26], О: [16, 36], Р: [11, 34], У: [30, 46],
+  Б: [29, 47], В: [29, 47], Г: [11, 37], Д: [34, 52], З: [18, 38], І: [11, 26], О: [16, 36], Р: [11, 38], У: [30, 46],
   б: [14, 30],
 };
 /**
@@ -217,10 +217,11 @@ export function strokeTimes(strokes: Stroke[]) {
   });
 }
 
-/** The stroke that leads from one letter to the next one, and the width of the first. */
-function join(before: string, char: string, width: number): [lead: string, width: number] {
+/** The stroke that leads from one letter to the next one, whose own first stroke is known, and the width of the first. */
+function join(before: string, char: string, own: string, width: number): [lead: string, width: number] {
   const foot = FEET[before] ?? (LOW_START.test(char) ? LOW_FEET[before] : undefined);
   if (!foot) return [(HIGH_END.test(before) ? LEADS_AFTER_HIGH : LEADS)[char] ?? '', width];
+  if (!LEADS[char] && !own.startsWith('M0 53')) return ['', width]; // a capital, which nothing leads to
   const start = foot[0] - foot[1];
   return [`M${start} 60 C${start / 2} 60 -4 57 0 53${(LEADS[char] ?? '').replace('M0 53', '')}`, foot[1]];
 }
@@ -247,9 +248,9 @@ export function layoutHandwriting(text: string, print = false, glyphs = GLYPHS) 
       const glyph = char === 'ь' && /[а-яґєії]/.test(next) && !LOW_START.test(next) ? OPEN_SOFT_SIGN : glyphs[char];
       if (!glyph) throw new Error(`No handwriting for "${char}".`);
       const [width, first, ...rest] = glyph;
-      const [lead, taken] = /[ .]/.test(before) ? ['', last] : join(before, char, last);
-      x += taken - last;
       const own = char === 'в' && LOW_START.test(next) ? first.replace(/ C[^C]*$/, '') : first;
+      const [lead, taken] = /[ .]/.test(before) ? ['', last] : join(before, char, own, last);
+      x += taken - last;
       strokes.push(...[lead ? lead + own.replace(/^M[-\d.]+ [-\d.]+/, '') : own, ...rest].map((d) => ({ d, x })));
       x += width;
       last = width;
