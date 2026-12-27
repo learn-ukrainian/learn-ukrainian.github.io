@@ -113,7 +113,7 @@ export function QuizQuestion({
   return (
     <div className={styles.quizQuestion} data-activity="quiz-question">
       <p className={styles.questionText}>{parseMarkdown(question)}</p>
-      {image && <img src={image.src} alt={image.alt} className={styles.questionImage} />}
+      {image && <img loading="lazy" src={image.src} alt={image.alt} className={styles.questionImage} />}
       {host && hostUrl && (audioHost || videoHost) && (
         <div data-activity="listening-host">
           {audioHost

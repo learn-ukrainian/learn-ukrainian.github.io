@@ -173,6 +173,16 @@
   /* ---------- Parts ---------- */
   section { scroll-margin-top: 1.5rem; }
   section + section { margin-top: 5.5rem; }
+  /* Defer layout only while every exercise in a part is waiting for client:visible.
+     Once the first one hydrates, keep the full height through answers, help and
+     viewport changes. The trail links and lesson text stay in the document. */
+  @media screen {
+    article > section:has(astro-island[ssr]):not(:has(astro-island:not([ssr]))) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 100vh;
+      overflow-clip-margin: 3rem;
+    }
+  }
   .part { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
   .part::after { content: ''; flex: 1; height: 1px; background: var(--tp-rule); }
   .stamp {
