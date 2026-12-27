@@ -1683,6 +1683,20 @@
           "settled": "kept: Hrushevsky X.III.6 prints «дала такого огня», transcribed literally in source note 77. The exercise panel repeats the modernized card and explicitly credits it as «За Михайлом Грушевським». The genitive огню for gunfire follows ULIF 143904 and the modernization notice. The two forms distinguish the adapted passage from the original in note 77."
         }
       ]
+    },
+    {
+      "page": "bio/yurii-nemyrych",
+      "date": "2026-12-27",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 2,
+      "of": 1164,
+      "text": "0b207379",
+      "ids": "6b48bf83 a506bd33 6b48bf83",
+      "faults": []
     }
   ],
   "sentences": {
@@ -1717,6 +1731,6 @@
     "reading": "777a244a 1e4f4b2c 6c0f5bd9 54199a4c 13dc3971 e68c363e 2542a2c1",
     "sentence": "2e5795a4",
     "attribution": "ed4cc9f8 61b97fdf",
-    "exercises": "fb2b52de ca38ee90 eaea5097 5170de24 aeaacb3b ff8bf85f fc162be8 1f159304 0c909dff bf7da07c c2a3c6c5 6daf1a7c f4c879be 65ac140e a6684032 99c6d59d 807586d6 2bce9a54 11fd2fa6 2cba89d0 c92b443a 09eb68f8 e8a14bc6 fb30e267 d8581b8c 833813c2 b9482aff 7039f27d 7d101905 910fcc0a 841baf45 5b7d6bec d9a303c9 c0fd9c79 a685965c 9ac35e20 d7155e8d 4d7309eb e3f0fc05 d7155e8d 091c160c 6c9298f8 3a5d8358 ea9eadab 5059cf51 370d44ac fe94a0da c45ebc73 d5d97f3e 4e3a8182 555984e4 431ca11a 44699710 610b53d0 b24e2123 91c13daa a6c678fc b8739a9a 48a3136f 33914bc3 3daa170b 2b765b6d ee7c263e 53a56a70 3b4ce642 452f147e 560905f6 79cdc6d3"
+    "exercises": "fb2b52de ca38ee90 eaea5097 5170de24 aeaacb3b ff8bf85f fc162be8 1f159304 0c909dff bf7da07c c2a3c6c5 6daf1a7c f4c879be 65ac140e a6684032 99c6d59d 807586d6 2bce9a54 11fd2fa6 2cba89d0 c92b443a 09eb68f8 e8a14bc6 fb30e267 d8581b8c 833813c2 b9482aff 7039f27d 7d101905 910fcc0a 841baf45 5b7d6bec d9a303c9 c0fd9c79 a685965c 9ac35e20 6b48bf83 a506bd33 e3f0fc05 6b48bf83 091c160c 6c9298f8 3a5d8358 ea9eadab 5059cf51 370d44ac fe94a0da c45ebc73 d5d97f3e 4e3a8182 555984e4 431ca11a 44699710 610b53d0 b24e2123 91c13daa a6c678fc b8739a9a 48a3136f 33914bc3 3daa170b 2b765b6d ee7c263e 53a56a70 3b4ce642 452f147e 560905f6 79cdc6d3"
   }
 }
