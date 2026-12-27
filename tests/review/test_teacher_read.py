@@ -4273,11 +4273,16 @@ def test_teacher_reader_never_reads_its_own_page_and_opus_only_stands_in_for_neo
     pytest.param("Writer: gpt-6.3-astra\n", False, id="editor-missing"),
     pytest.param("Writer: gpt-6.3-astra\nEditor: gpt-6.2-sol\n", False, id="other-editor"),
     pytest.param("Writer: gpt-6.3-astra\nEditor: gemini-4-neon\nEditor: gpt-6.2-sol\n", False, id="two-editors"),
+    pytest.param("Writer: gpt-6.2-astra\nEditor: gemini-4-neon\n", False, id="other-version-of-the-writer"),
+    pytest.param("Writer: gpt-6.3-astra\nEditor: Neon\n", False, id="unknown-name"),
 ])
-def test_stand_in_teacher_needs_the_editor_in_the_change_notes(tmp_path: Path, notes: str | None, accepted: bool) -> None:
+@pytest.mark.parametrize("published", [True, False], ids=["public", "hidden"])
+def test_stand_in_teacher_needs_the_editor_in_the_change_notes(
+    tmp_path: Path, notes: str | None, accepted: bool, published: bool
+) -> None:
     """Defect class: a record names Neon as editor only to use the exception for Opus."""
     page = "bio/danylo"
-    _write_bio(tmp_path, "danylo", published=True, text="Князь їхав до міста.")
+    _write_bio(tmp_path, "danylo", published=published, text="Князь їхав до міста.")
     if notes is not None:
         path = tmp_path / "plans/bio-drafts/danylo/changes.md"
         path.parent.mkdir(parents=True, exist_ok=True)

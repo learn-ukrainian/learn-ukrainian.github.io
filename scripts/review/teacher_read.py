@@ -2823,11 +2823,14 @@ def _check_stand_in_teacher(page: str, record: dict[str, Any], root: Path) -> li
         named = _extract_edit_notes_roles((root / notes).read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError):
         return [f"{page}: cannot read {notes.as_posix()}, which must name the writer and the editor"]
+    from lu_machinery.review.model_catalog import canonical_model_id
+
     faults = []
     for role in ("writer", "editor"):
         actors = [actor for note_role, actor in named if note_role == role]
         recorded = str(record.get(role) or "")
-        if not actors or not all(_actor_matches(actor, recorded) for actor in actors):
+        # Exact catalogue IDs: _actor_matches would take one version of a model for another.
+        if not recorded or {canonical_model_id(actor) for actor in actors} != {recorded}:
             faults.append(
                 f"{page}: {notes.as_posix()} needs a line '{role.capitalize()}: {recorded or '<model>'}' "
                 f"and no other {role}, got {actors}"
@@ -4697,6 +4700,8 @@ def check_all(
                 continue
             assert data is not None
             faults.extend(validate_record_data(rel_page, data, now=ref_now))
+            # Hidden pages too: their reading is committed before they go public.
+            faults.extend(_check_stand_in_teacher(rel_page, data, root))
             records[rel_page] = data
             if rel_page in waiting:
                 faults.append(
@@ -4844,9 +4849,6 @@ def check_all(
             faults.append(
                 f"{page}: public page has no teacher-read record in plans/teacher-reads/{page}.json"
             )
-
-        if page not in waiting and isinstance(rec, dict):
-            faults.extend(_check_stand_in_teacher(page, rec, root))
 
         # Owner-read gate: any non-waiting lesson page to which owner_read applies needs its own
         # owner_read record bound to the exact current fingerprint (allowlisted owner only).
