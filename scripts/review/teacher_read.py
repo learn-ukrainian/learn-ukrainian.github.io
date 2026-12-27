@@ -45,7 +45,7 @@ from bs4 import BeautifulSoup
 from bs4.element import Tag
 
 from scripts.a1_course.course import teacher_questions, teaching
-from scripts.a1_course.sound import named_listener
+from scripts.a1_course.sound import named_listener, without_listening
 
 # Recordings proven wrong by ear and by sound check: refused by SHA-256 hash everywhere,
 # kept in lockstep with scripts/a1_course/check.py (enforced by test_known_bad_recording_hash_*).
@@ -727,6 +727,32 @@ def sound_section_sha256(a1_receipt: dict[str, Any]) -> str | None:
     payload = json.dumps(sound, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     digest = hashlib.sha256(payload.encode("utf-8")).digest()
     return "sha256-b64:" + base64.urlsafe_b64encode(digest).decode("ascii").rstrip("=")
+
+
+def measured_sound_sha256(a1_receipt: dict[str, Any]) -> str | None:
+    """The digest of the recordings and what the models measured, without a person's listening."""
+    return sound_section_sha256({"sound": without_listening(a1_receipt.get("sound"))})
+
+
+def _same_recordings(record: dict[str, Any], a1_receipt: dict[str, Any]) -> bool:
+    """Whether a reading was made with the recordings of this receipt. A listening that a person added later changes the
+    digest of the section and no recording; ``measured_sha256`` of the record, or its digest from before any listening, shows it."""
+    claimed, measured = normalize_fingerprint(record.get("sound_sha256")), measured_sound_sha256(a1_receipt)
+    run = record.get("sound_check_run")
+    before = normalize_fingerprint(run.get("measured_sha256")) if isinstance(run, dict) else None
+    return claimed is not None and (
+        claimed == sound_section_sha256(a1_receipt) or (measured is not None and measured in (claimed, before))
+    )
+
+
+def _owner_heard_these(owner: dict[str, Any], record: Any, a1_receipt: dict[str, Any]) -> bool:
+    """The same for an approval by the owner, which may also name the section that the teacher's record names."""
+    if _same_recordings({"sound_sha256": owner.get("sound_sha256")}, a1_receipt):
+        return True
+    return (
+        isinstance(record, dict) and _same_recordings(record, a1_receipt)
+        and normalize_fingerprint(owner.get("sound_sha256")) == normalize_fingerprint(record.get("sound_sha256"))
+    )
 
 
 def _a1_sound_sha_for_page(page: str, root: Path) -> str | None:
@@ -2114,8 +2140,12 @@ def _approval_still_counts(
         return False
     rel = (A1_COURSE_DIR_REL / "lessons" / f"lesson-{match.group(1)}" / "receipt.json").as_posix()
     base, _ = _git_json_at_ref(root, base_ref, rel)
-    sound = sound_section_sha256(base or {})
-    return sound is not None and sound == _a1_sound_sha_for_page(page, root) == normalize_fingerprint(owner.get("sound_sha256"))
+    current, _ = _load_json_dict(root / rel, rel) if (root / rel).is_file() else (None, None)
+    measured = measured_sound_sha256(base or {})
+    return (
+        measured is not None and current is not None and measured == measured_sound_sha256(current)
+        and _owner_heard_these(owner, record, current)
+    )
 
 
 def _announced_day(story: dict[str, Any] | None) -> str | None:
@@ -2327,8 +2357,11 @@ def validate_step_order(
                 "final_read": ("ukrainian_check", "teacher_repairs"),
             }.get(step_id, ())
             needs = [*needs, *(dep for dep in still if dep in parsed and dep not in needs)]
-        elif text_repaired and step_id == "final_read" and "ukrainian_check" in parsed:
-            needs = [*needs, "ukrainian_check"]
+        elif text_repaired:
+            # The check may follow the repairs. So the repairs name the first reading, and the final reading the check.
+            earlier = {"teacher_repairs": "teacher_read", "final_read": "ukrainian_check"}.get(step_id)
+            if earlier in parsed and earlier not in needs:
+                needs = [*needs, earlier]
         for dep in needs:
             if not isinstance(dep, str):
                 continue
@@ -2614,7 +2647,7 @@ def fetch_github_comment(url: str, *, timeout: int = 20) -> dict[str, Any]:
 # else is read as a verdict, so a quoted text cannot count. One comment may name several pages, each with its text.
 VERDICT_TITLES = {"ukrainian_check": "Ukrainian check", "final_read": "final reading"}
 VERDICT_HEAD_RE = re.compile(
-    r"\A(?:gpt|gemini|claude)-[A-Za-z0-9.-]+ in [A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)?, (?P<title>Ukrainian check|final reading)\n"
+    r"\A(?P<model>(?:gpt|gemini|claude)-[A-Za-z0-9.-]+) in [A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)?, (?P<title>Ukrainian check|final reading)\n"
     r"Step: (?P<step>\S+)[ \t]*\n"
     r"(?P<texts>(?:Page: \S+[ \t]*\nFingerprint: \S+[ \t]*\n)+)"
     r"(?:Sound run: (?P<sound>[^\n]*\S)[ \t]*\n)?"
@@ -2673,6 +2706,15 @@ def _check_verdicts(
                 f"{label} must start with “<model> in <harness>, <Ukrainian check or final reading>” and, line by line, “Step: …”, “Page: …”, “Fingerprint: …”, for a final "
                 "reading of an A1 lesson “Sound run: …”, and “VERDICT: …”, with nothing before or between them"
             )
+        if head and step == "final_read" and not _actor_matches(head["model"], str(record.get("reviewer") or "")):
+            faults.append(f"{label} is by {head['model']}, not by the recorded reviewer {record.get('reviewer')!r}")
+        if head and step == "ukrainian_check":  # the record names no model for this step, so any other one may do it
+            from lu_machinery.review.model_catalog import load_model_catalog
+
+            if re.sub(r"-(?:low|medium|high|xhigh|max)$", "", head["model"]) not in load_model_catalog()["models"]:
+                faults.append(f"{label} is by {head['model']}, which is not in the catalogue of models")
+            if _actor_matches(head["model"], str(record.get("writer") or "")):
+                faults.append(f"{label} is by {head['model']}, who wrote the page")
         run = record.get("sound_check_run")
         if head and step == "final_read" and isinstance(run, dict) and head["sound"] != f"{run.get('run_id')} {record.get('sound_sha256')}":
             faults.append(f"{label} must confirm the main-server sound run and sound digest")
@@ -2843,7 +2885,10 @@ def _a1_sound_run_for_page(page: str, root: Path) -> dict[str, str] | None:
     run_id = run_meta.get("run_id")
     runner = run_meta.get("runner")
     if isinstance(run_id, str) and run_id.strip() and isinstance(runner, str) and runner.strip():
-        return {"run_id": run_id.strip(), "runner": runner.strip()}
+        measured = measured_sound_sha256(rdata)
+        return {
+            "run_id": run_id.strip(), "runner": runner.strip(), **({"measured_sha256": measured} if measured else {}),
+        }
     return None
 
 
@@ -3817,6 +3862,8 @@ def validate_record_data(
                 faults.append(f"{page}: 'sound_check_run.run_id' must be an 8-128 char identifier")
             if not isinstance(rnr, str) or not rnr.strip():
                 faults.append(f"{page}: 'sound_check_run.runner' must be a non-empty string")
+            if "measured_sha256" in scr and normalize_fingerprint(scr["measured_sha256"]) is None:
+                faults.append(f"{page}: 'sound_check_run.measured_sha256' must be a canonical sha256-b64:... digest")
 
     response = data.get("response")
     if not isinstance(response, str) or not response.strip():
@@ -5012,7 +5059,7 @@ def check_all(
                                     faults.append(
                                         f"{page}: teacher-read record missing 'sound_sha256' for the A1 sound section"
                                     )
-                                elif rec_sound_sha != current_sound_sha:
+                                elif not _same_recordings(rec, rdata):
                                     faults.append(
                                         f"{page}: sound section changed since teacher read "
                                         f"(record={rec_sound_sha[:16]}, current={current_sound_sha[:16]}); "
@@ -5024,7 +5071,7 @@ def check_all(
                                     faults.append(
                                         f"{page}: owner_read record missing 'sound_sha256' for the A1 sound section"
                                     )
-                                elif own_sound_sha != current_sound_sha:
+                                elif not _owner_heard_these(owner_rec, rec, rdata):
                                     faults.append(
                                         f"{page}: sound section changed since owner_read "
                                         f"(record={own_sound_sha[:16]}, current={current_sound_sha[:16]}); "
@@ -5041,7 +5088,10 @@ def check_all(
                 elif before.get("sound") != current.get("sound"):
                     prior = parse_utc_timestamp(before.get("sound_recorded_at") or before.get("recorded_at"))
                     renewed = parse_utc_timestamp(current.get("sound_recorded_at"))
-                    if renewed is None or (prior is not None and renewed <= prior):
+                    # A listening alone keeps the run and its time, as the writer of the receipt does.
+                    measured = measured_sound_sha256(current)
+                    listened = measured is not None and measured == measured_sound_sha256(before)
+                    if renewed is None or (prior is not None and renewed <= prior and not listened):
                         faults.append(f"{page}: changed sound requires a newer sound_recorded_at in the receipt")
                     if page in waiting:
                         faults.append(f"{page}: sound changed on a before-check page; record a teacher reading")

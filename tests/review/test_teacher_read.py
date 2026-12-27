@@ -13,6 +13,7 @@ from unittest.mock import patch
 import pytest
 import yaml
 
+from scripts.a1_course import check as a1_check
 from scripts.review import teacher_read as tr
 
 VALID_TUTOR_SHA = "a" * 64
@@ -262,6 +263,102 @@ def _write_a1_index(
     )
     (dist / "index.html").write_text("<html><body>home</body></html>", encoding="utf-8")
     return html_path
+
+
+@pytest.mark.parametrize(
+    ("step", "model", "fault"),
+    [
+        ("ukrainian_check", "gpt-6.2-sol in Codex", ""),
+        ("ukrainian_check", "gemini-4-neon-high in Antigravity", ""),
+        ("ukrainian_check", "claude-opus-5-6 in Claude Code", "who wrote the page"),
+        ("ukrainian_check", "claude-opus-5-6-high in Claude Code", "who wrote the page"),
+        ("ukrainian_check", "gpt-0-nobody in Codex", "not in the catalogue"),
+        ("final_read", "gemini-4-neon in Antigravity", ""),
+        ("final_read", "gemini-4-neon-high in Antigravity", ""),
+        ("final_read", "claude-opus-5-6 in Claude Code", "not by the recorded reviewer"),
+        ("final_read", "gpt-6.2-sol in Codex", "not by the recorded reviewer"),
+    ],
+)
+def test_the_writer_of_a_page_gives_no_verdict_on_it(tmp_path: Path, step: str, model: str, fault: str) -> None:
+    """Defect class: the title of a verdict names the writer, or somebody else than the recorded reviewer, and counts."""
+    _real_a1_lesson(tmp_path)
+    record = json.loads(_settle_lesson(tmp_path, 1, 11).read_text())
+    workflow = json.loads((tmp_path / "plans/workflow/a1.json").read_text())
+    bodies = {}
+    for name, url in record["verdicts"].items():
+        body = _verdict(name, record)
+        title = body.split(" in Antigravity", 1)[1]
+        bodies[url] = {"body": f"{model}{title}" if name == step else body, "created_at": record["step_timestamps"][name]}
+    found = tr._check_verdicts(record["page"], record, workflow, bodies.__getitem__)
+    assert len(found) == bool(fault) and all(fault in f for f in found), found
+
+
+@pytest.mark.parametrize(("repaired_at", "counts"), [("10:59:59", False), ("11:00:00", False), ("11:00:01", True)])
+def test_repairs_follow_the_first_teacher_reading(tmp_path: Path, repaired_at: str, counts: bool) -> None:
+    """Defect class: points count as repaired before the teacher raised them, because the Ukrainian check comes later."""
+    dist = _real_a1_lesson(tmp_path)
+    path = _settle_lesson(tmp_path, 1, 11)
+    record = json.loads(path.read_text())
+    old = tr._fingerprint_payload(record["page"], ["Old sentence."])
+    point = {"place": "title", "issue": "typo", "quote": "Old sentence."}
+    record["response"] = _answer(tmp_path, record["page"], [point], fingerprint=old) + "\n" + _answer(tmp_path, record["page"])
+    record.update(
+        before_fingerprint=old, must_count=1, response_sha256=tr.sha256_bytes(record["response"].encode()),
+        must=[{"place": "title", "issue": "typo", "status": "repaired", "proof": "Changed the title in lesson.ts:4"}],
+    )
+    record["step_timestamps"] |= {
+        "teacher_repairs": f"2026-12-25T{repaired_at}Z", "teacher_reread": "2026-12-25T11:10:00Z",
+        "ukrainian_check": "2026-12-25T11:30:00Z",
+    }
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert (faults == []) is counts, faults
+    assert counts or all("step 'teacher_repairs'" in f and "earlier needed step 'teacher_read'" in f for f in faults)
+
+
+def test_a_listening_after_the_readings_needs_no_new_reading(tmp_path: Path) -> None:
+    """Defect class: a person listens to a recording, the writer of the receipt keeps the sound run, and the check of
+    the publication asks for a newer run and new readings; or a new recording passes as a listening."""
+    dist = _real_a1_lesson(tmp_path)
+    receipt = tmp_path / "plans/a1-course/lessons/lesson-01/receipt.json"
+    address = "/audio/a1/lesson-01/pryvit.mp3"
+
+    def refresh(**change: object) -> None:
+        """What `check --receipts` does with a changed sound section on the main server."""
+        data = json.loads(receipt.read_text())
+        data["sound"][address].update(change)
+        a1_check.keep_run_after_listening(data)
+        receipt.write_text(json.dumps(data))
+
+    def check() -> list[str]:
+        return tr.check_all(root=tmp_path, dist=dist, base_ref="main")[0]
+
+    data = json.loads(receipt.read_text())
+    data["sound"][address]["sha256"] = tr.sha256_file(dist / address[1:])
+    data["sound_check_run"]["sound_sha256"] = tr.sound_section_sha256(data)
+    receipt.write_text(json.dumps(data))
+    refresh(listened=True, listener="listener-A")  # one listening is older than the readings
+    record = _settle_lesson(tmp_path, 1, 11)
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "published")
+    assert check() == []
+    refresh(listened=True, listener="listener-B")
+    assert check() == []
+    _git(tmp_path, "commit", "-am", "listened again")
+    assert check() == []  # on the base too, where no older receipt can prove it
+    listened = receipt.read_text()
+    refresh(listened=True, listener="yes")
+    assert any("requires a named listener" in f for f in check())
+    receipt.write_text(listened)
+    refresh(by=-2.0)  # the measurements belong to another recording
+    faults = "\n".join(check())
+    assert "newer sound_recorded_at" in faults and "changed since teacher read" in faults and "changed since owner_read" in faults
+    # A record from before `measured_sha256` proves only a first listening.
+    receipt.write_text(listened)
+    data = json.loads(record.read_text())
+    del data["sound_check_run"]["measured_sha256"]
+    record.write_text(json.dumps(data))
+    assert any("changed since teacher read" in f for f in check())
 
 
 def _git(cwd: Path, *args: str) -> str:
@@ -666,7 +763,7 @@ def test_a_later_ukrainian_check_needs_the_repaired_text(tmp_path: Path, case: s
         assert verdict(f"{earlier}{quoted}") == ["must approve this "]
     # The title has one form, so a head that is quoted in a list, or stands under any other line, is no verdict.
     title, rest = current.split("\n", 1)
-    for other in ("gpt-6.2-sol in Codex, Ukrainian check", "claude-opus-5-6 in Claude Code, Ukrainian check"):
+    for other in ("gpt-6.2-sol in Codex, Ukrainian check", "gemini-4-neon-high in Antigravity, Ukrainian check"):
         assert verdict(f"{other}\n{rest}") == [], other
     for other in ("- > Draft, not read:", "- Draft", f"- > {title}", f"1. {title}", f"{title}, a draft", f"Not mine: {title}", "Ukrainian check",
                   "gemini-4-neon, Ukrainian check", "gemini-4-neon in , Ukrainian check"):

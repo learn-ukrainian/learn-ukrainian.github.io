@@ -31,7 +31,7 @@ from scripts.a1_course.sound import (
     sound_verdicts,
     sources,
     stress_notes,
-    without_recording,
+    without_listening,
 )
 from scripts.a1_course.text import text_faults
 from scripts.a1_course.ukrainian import ask_dictionaries, digest, doubts, ukrainian_faults
@@ -227,12 +227,8 @@ def _has_valid_sound_check_run(number: int, receipt: dict[str, Any]) -> bool:
 
 
 def _measured_sha256(sound: Any) -> str | None:
-    """The digest of a sound section without what a person adds: "listened" and "listener"."""
-    if not isinstance(sound, dict) or not all(isinstance(fact, dict) for fact in sound.values()):
-        return None
-    return sound_section_sha256(
-        {a: {k: v for k, v in fact.items() if k not in ("listened", "listener")} for a, fact in sound.items()}
-    )
+    """The digest of a sound section without what a person adds."""
+    return sound_section_sha256(without_listening(sound))
 
 
 def _only_listening_added(receipt: dict[str, Any]) -> bool:
@@ -243,6 +239,15 @@ def _only_listening_added(receipt: dict[str, Any]) -> bool:
         return False
     measured = _measured_sha256(sound)
     return measured is not None and run.get("measured_sha256", run.get("sound_sha256")) == measured
+
+
+def keep_run_after_listening(receipt: dict[str, Any]) -> None:
+    """A listening changes no recording, so the run keeps its id and time, and the readings after it still count."""
+    if _only_listening_added(receipt):
+        receipt["sound_check_run"] |= {
+            "sound_sha256": sound_section_sha256(receipt["sound"]),
+            "measured_sha256": _measured_sha256(receipt["sound"]),
+        }
 
 
 def check_lesson(
@@ -268,21 +273,14 @@ def check_lesson(
     page, table, path = read_page(pages[0], number), course.table("words.tsv"), receipts / RECEIPT.format(number)
     receipt = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     about = sources(page, data / f"lesson-{number:02d}/lesson.ts", SITE)
-    silent = without_recording(path.with_name("voices.tsv"))
-    for word, reason in silent.items():
-        print(f"lesson {number}: note, “{word}” has no recording: {reason}")
     stamp_faults: list[Fault] = []
     if write:
         known = receipt.get("ukrainian", {})
         if known.get("sha256") != digest(page) or "phrases" not in known:
             receipt["ukrainian"] = ask_dictionaries(page)
         prior_sound = receipt.get("sound", {})
-        if _only_listening_added(receipt) and _resolve_sound_check_host(host) == "main-server":
-            # The recordings are the same, so the run keeps its id and time, and the readings after it still count.
-            receipt["sound_check_run"] |= {
-                "sound_sha256": sound_section_sha256(prior_sound),
-                "measured_sha256": _measured_sha256(prior_sound),
-            }
+        if _resolve_sound_check_host(host) == "main-server":
+            keep_run_after_listening(receipt)
         prior_valid = _has_valid_sound_check_run(number, receipt)
         if prior_valid:  # a run stamped before this digest was kept gets it now, for the next listening
             receipt["sound_check_run"].setdefault("measured_sha256", _measured_sha256(prior_sound))
@@ -388,7 +386,7 @@ def check_lesson(
         *text_faults(page, row["unit"]),
         *exercise_faults(page, row["unit"], page.meanings),
         *ukrainian_faults(page, receipt.get("ukrainian"), row, table),
-        *sound_faults(page, dist, receipt.get("sound", {}), about, table, silent),
+        *sound_faults(page, dist, receipt.get("sound", {}), about, table),
         *_bad_recording_faults(number, dist, receipt.get("sound", {}), lesson_fp),
         *stamp_faults,
         *_sound_check_run_faults(number, receipt, lesson_fp),
