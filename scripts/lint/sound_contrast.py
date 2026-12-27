@@ -129,12 +129,18 @@ def check(dist: Path) -> list[str]:
             if reason := BAD_RECORDING_HASHES.get(hashes[file]):
                 faults.append(f"{page.relative_to(dist)}: replace {path}: {reason}")
             label = re.sub(r"[^\w\u0301]+", " ", unicodedata.normalize("NFC", text).casefold()).strip()
-            previous, address = seen.setdefault((group, hashes[file], bounds), (label, path))
-            if previous != label:
-                faults.append(
-                    f"{page.relative_to(dist)}: {group}: {previous!r} ({address}) and {label!r} ({path}) "
-                    "play identical audio. Supply distinct recordings."
-                )
+            key = (group, hashes[file], bounds)
+            previous, address = seen.setdefault(key, (label, path))
+            if label in (previous, previous.replace("\u0301", "")):
+                continue
+            if previous == label.replace("\u0301", ""):
+                # A form without stress marks is the same word. Keep the marked one to compare later forms with.
+                seen[key] = (label, path)
+                continue
+            faults.append(
+                f"{page.relative_to(dist)}: {group}: {previous!r} ({address}) and {label!r} ({path}) "
+                "play identical audio. Supply distinct recordings."
+            )
     return list(dict.fromkeys(faults))
 
 
