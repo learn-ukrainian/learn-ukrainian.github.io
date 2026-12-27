@@ -65,6 +65,7 @@ export const recordings = {
   maliuvaty: shtooka('малюва́ти', 'to draw, to paint'),
   dumaty: ohoiko('ду́мати', 'to think'),
   huliaty: ohoiko('гуля́ти', 'to go for a walk', 'ph-children'),
+  razom: olena('ра́зом', 'together'),
   muzyka: ohoiko('му́зика', 'music', 'ph-education'),
   zaraz: shtooka('за́раз', 'now'),
   hazeta: shtooka('газе́та', 'newspaper'),
@@ -90,6 +91,8 @@ export const recordings = {
   rik: ohoiko('рік', 'year'),
   dvadtsiat: ohoiko('два́дцять', 'twenty', 'ph-numbers'),
   piatdesiat: ohoiko("п'ятдеся́т", 'fifty', 'ph-numbers'),
+  liudyna: olena('люди́на', 'person'),
+  sumnyi: olena('сумни́й', 'sad'),
   veselyi: shtooka('весе́лий', 'cheerful'),
   rozumnyi: shtooka('розу́мний', 'clever'),
   spokiinyi: ohoiko('спокі́йний', 'calm', 'ph-feelings'),
@@ -102,8 +105,6 @@ const keys = Object.keys(recordings) as Key[];
 const uk = (key: Key) => recordings[key].uk;
 const sound = (key: Key): ItemSound => ({ text: uk(key), url: `/audio/a1/lesson-24/${key}.mp3` });
 const cards = (...items: Key[]) => items.map(key => ({ ...sound(key), en: recordings[key].en }));
-/** Words that people have recorded, but not well enough: the reasons are in edit-notes.md. A whole line says each one. */
-const heardIn = (...rows: [text: string, en: string, line: Key][]) => ({ table: rows.map(([text, en, key]) => [`**${text}**`, en, `{${key}}`]) });
 const urls = (...items: Key[]) => Object.fromEntries(items.map(key => [uk(key), sound(key).url]));
 const quoted = (key: Key) => `{${key}} “${recordings[key].en}”`;
 const turn = (speaker: string, key: Key) => [speaker, `{${key}}`, recordings[key].en];
@@ -214,7 +215,7 @@ export const lesson: Lesson = {
       { heading: 'Six present forms of one verb' },
       { head: ['One', 'More than one'], table: [['{i-read}', '{we-read}'], ['{you-read-fact}', '{you-all-read-fact}'], ['{he-reads}', '{they-read}']] },
       { scene: endings },
-      { p: `The dictionary has {chytaty} (“to read”). The ending shows who’s reading. A question needs no other form: {you-read} After “she” it’s the same as after “he”: ${quoted('she-reads')}` },
+      { p: `The dictionary has {chytaty} (“to read”). The ending shows who’s reading. To one friend you say {you-read-fact} To several people you say {you-all-read-fact} A question needs no other form: {you-read} After “she” it’s the same as after “he”: ${quoted('she-reads')}` },
       { p: `English has “is reading” and “reads”. Ukrainian has one form for both, so {dad-reads} can be about this minute or about every Sunday. When you want to make it clear that you mean this minute, you can add {zaraz} (“now”). ${quoted('dad-now')}` },
       { exercise: {
         kind: 'quiz', name: 'The missing form', instruction: 'Cover the six forms above. The bubble shows who’s speaking. Choose the form that completes the line and say the whole line aloud.',
@@ -287,6 +288,7 @@ export const lesson: Lesson = {
       { p: `What have the two friends been doing all this time? ${quoted('asks-answers')}` },
       { words: [{ ...cards('pytaty')[0], image: icon.asks }, { ...cards('vidpovidaty')[0], image: icon.answers }] },
       { p: 'You know {zapytaty} (“to ask a question”) from lesson 16. It’s a close relative of {pytaty} (“to ask”). For now it’s enough to recognise the new one.' },
+      { p: 'Two more verbs from lesson 16 belong together. When you tell somebody one thing, the verb is {skazaty}. When you talk and others listen, it’s {kazaty}.' },
       { exercise: {
         kind: 'match', name: 'Six moments in class', instruction: 'Say each verb aloud and match it to the line from lesson 16 that goes with it.',
         ...match(
@@ -301,18 +303,16 @@ export const lesson: Lesson = {
     ] },
     { id: 'words', title: 'Words for a busy evening', blocks: [
       { heading: 'To use' },
-      { list: cards('robyty', 'dumaty', 'maliuvaty', 'huliaty', 'my', 'vony', 'muzyka', 'zaraz') },
-      heardIn(['ра́зом', 'together', 'together']),
+      { list: cards('robyty', 'dumaty', 'maliuvaty', 'huliaty', 'my', 'vony', 'muzyka', 'razom', 'zaraz') },
       { heading: 'To recognise' },
       { list: cards('hazeta', 'pytaty', 'vidpovidaty') },
       { heading: 'From the classroom' },
       { list: cards('chytaty', 'slukhaty', 'povtoryty', 'zapytaty', 'skazaty', 'kazaty', 'vyvchaty', 'rozumity', 'povilno', 'slovnyk', 'mova', 'ridnyi', 'ukrainskyi', 'anhliiskyi') },
       { heading: 'About people' },
-      { list: cards('dytyna', 'dity', 'veselyi', 'rozumnyi', 'spokiinyi', 'serioznyi', 'tsikavyi', 'molodyi', 'rik', 'dvadtsiat', 'piatdesiat') },
-      heardIn(['люди́на', 'person', 'interesting'], ['сумни́й', 'sad', 'he-sad']),
+      { list: cards('liudyna', 'dytyna', 'dity', 'veselyi', 'sumnyi', 'rozumnyi', 'spokiinyi', 'serioznyi', 'tsikavyi', 'molodyi', 'rik', 'dvadtsiat', 'piatdesiat') },
       { exercise: {
         kind: 'anagram', name: 'Four words in pieces', instruction: 'Cover the word lists. Play the word or use the English clue, and put the letters in order.',
-        items: [anagram('vony', 'н и в о'), anagram('muzyka', 'з у а м к и'), anagram('dumaty', 'т у и д а м'), anagram('zaraz', 'р з а з а')],
+        items: [anagram('vony', 'н и в о'), anagram('muzyka', 'з у а м к и'), anagram('razom', 'м а о р з'), anagram('zaraz', 'р з а з а')],
       } },
     ] },
     { id: 'chair', title: 'The empty chair', blocks: [
