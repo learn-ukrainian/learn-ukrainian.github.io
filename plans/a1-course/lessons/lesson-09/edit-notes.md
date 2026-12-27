@@ -125,6 +125,6 @@ The teacher, the dictionary check and the second closing reading found nothing m
 - Each person keeps one voice, and two people who talk with each other have different ones. Nina is Zephyr. Mariia and the girl are Leda. Andrii, the boy and the visitor in exercise 2 are Puck.
 - In the conversations these lines replace recordings by Anna Ohoiko, because she spoke both people. Her recordings stay for the word lists. Two of her files are no longer played and are gone, А ти як? and Я живу́ в Ки́єві.
 - A line that was put together from single words is now one button with the same words.
+- The teacher who read this text (27 December) had no point that must change. Two optional ideas are not taken. Exercise 2, question 4 cannot play ви́хід, because the word has no recording that can be used. Exercise 11, question 1 keeps Мене́ зва́ти Марі́я., the line that the answer is about.
 
 Questions for the owner: none
-- The teacher who read this text (27 December) had no point that must change. Two optional ideas are not taken. Exercise 2, question 4 cannot play ви́хід, because the word has no recording that can be used. Exercise 11, question 1 keeps Мене́ зва́ти Марі́я., the line that the answer is about.
