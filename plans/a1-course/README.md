@@ -279,6 +279,7 @@ Recordings the stress model mishears:
 | Lesson 20, `lesia-q.mp3`, computer voice, «Ле́ся. А в те́бе є сестра́?» | `616844cb1948` | те́бе | тебе́ | 29.0 | −13.9 and −14.3 dB, 159 and 156 Hz; 217 and 87 ms |
 | Lesson 20, `have-brother.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-work/), «У ме́не є брат.» | `a90a9f88311b` | ме́не | мене́ | 14.1 | −15.8 and −15.0 dB, 242 and 240 Hz; 120 and 65 ms |
 | Lesson 20, `have-sister.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-work/), «У ме́не є сестра́.» | `2390f5747e61` | ме́не | мене́ | 16.6 | −15.7 and −14.9 dB, 242 and 240 Hz; 120 and 65 ms |
+| Lesson 21, `yomu.mp3`, [UnconcernedCape on Commons](https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-UnconcernedCape-йому.wav) | `109c05259a39` | йому́ | йо́му | 20.1 | −19.3 and −14.8 dB, 117 and 129 Hz; 65 and 153 ms |
 
 ULIF entry 87918 gives only зо́шит. For this word the measurements use 50 ms windows starting at 220 and 470 ms in
 lesson 15 and at 190 and 440 ms in lesson 17.
@@ -291,10 +292,13 @@ After a preposition the stress of мене́ and тебе́ moves to the first s
 in its entries for я and ти, and Правопис 2019, § 108, gives the same. So these rows hold only for the phrase with a
 preposition («у ме́не», «в те́бе»), and without one the course prints мене́ and тебе́.
 
-In these six files loudness and pitch are those of the loudest 50 ms of each vowel, and both are nearly equal in the two vowels.
-The length shows the stress: the first vowel is at least one and a half times as long. In the computer voice the second «е» runs into
+In the six files of lesson 20 loudness and pitch are those of the loudest 50 ms of each vowel, and both are nearly equal in the
+two vowels. The length shows the stress: the first vowel is at least one and a half times as long. In the computer voice the second «е» runs into
 the «й» of «є»; it ends where the spectrum is halfway between the two sounds. Anna Ohoiko’s two files have the «у ме́не» of her line
 «У ме́не свій бі́знес.», joined to her other words.
+
+`yomu.mp3` of lesson 21 is measured in the same way. The second vowel is more than twice as long as the first, 4.5 dB louder and
+higher. ULIF prints no forms of він and воно; Правопис 2019, § 108, gives йому́.
 
 In «дя́кую» the first vowel is louder and higher, so the stress is on it. In «яка́» the second is much longer, in the first
 file also higher and louder, and ULIF gives яка́ as the only stress. The model makes the same mistake in one more right
