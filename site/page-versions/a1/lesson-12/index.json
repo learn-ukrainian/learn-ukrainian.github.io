@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-12",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "We added a lesson on languages and captions.",
+    "sha256": "e2453f709630f85e075d69f175edb0a97bf0958d940bfb7b6fd9bd6d498ee583"
+  },
+  "kept": []
+}
