@@ -107,6 +107,6 @@
   "https://www.youtube.com/watch?v=v6-3Xg52Buk": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Л in Ukrainian" },
   "https://www.youtube.com/watch?v=vNUfiKHPYaU": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Н in Ukrainian" }
  },
- "sound_recorded_at": "2026-12-27T06:21:59+00:00",
- "sound_check_run": { "run_id": "cf2dc527df5349d2b6c138b6e2d6ef48", "runner": "cto-seat", "host": "main-server", "recorded_at": "2026-12-27T06:21:59+00:00", "sound_sha256": "sha256-b64:t5Be4HWyOAWv5CXyJkigCObrLldN8FyafzVJX8tgazA", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
+ "sound_recorded_at": "2026-12-27T06:38:42+00:00",
+ "sound_check_run": { "run_id": "b62a51cb7b684cd296a471ab29bd2029", "runner": "cto-snd02a", "host": "main-server", "recorded_at": "2026-12-27T06:38:42+00:00", "sound_sha256": "sha256-b64:t5Be4HWyOAWv5CXyJkigCObrLldN8FyafzVJX8tgazA", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
