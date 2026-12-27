@@ -87,3 +87,12 @@ The numbers follow the reading. Pack numbers refer to the numbered evidence in [
 | 9 | true | The pack’s 1699 row cites Ohloblyn III, which retains the older singular. GRAC records у Карловицях for the treaty of 26 January. Правопис §152 gives the plural locative. | Use the plural in the modern timeline. |
 | 10 | true | Ohloblyn I spells the niece’s name Маріянна. ULIF 115544 and VESUM give Маріанна. | Modernize the family label. |
 | 11 | true | Pack 156 and Seheda retain Миколає. VESUM attests indeclinable Ніколае for the Romanian given name. | Normalize both references outside quotation marks. |
+
+## Teacher reading, 27 December 2026
+
+| MUST | Verdict | Evidence | Page change |
+| --- | --- | --- | --- |
+| 1. Arrival estimate | true | Pack 104–105 and [Ohloblyn IX, note 18](http://litopys.org.ua/coss3/ohl14.htm) count the troops who came to the Swedes. The crossing is a separate event on 25 October. | Attribute the estimate to Ohloblyn and identify the arrival in the account and the source heading. |
+| 2. Paragraph 61 and open question | true | Pack 105 and «Україна 1708–1709 років», pp. 179 and 221, identify the letter from Cederhielm to his brother and Ziltman’s diary. Adlerfeld describes the soldiers’ expectations. | Name both witnesses in the story, note and question, as in the comparison. |
+| 3. Word card in 79 | true | Pack 144 and Ohloblyn IX describe crossing the Dnipro. ULIF 159353 gives перепра́витися. СУМ-20, переправлятися 1 (slovnyk.me mirror), includes crossing water. | Link the reflexive verb to its infinitive and explain the crossing. |
+| 4. Word card in 51 | true | «Доба гетьмана Івана Мазепи в документах», p. 356, preserves the spelling in Orlyk’s account. ULIF 269043 and VESUM give the modern instrumental я́струбом. | Give the modern instrumental on the card and preserve the historical spelling in the letter. |
