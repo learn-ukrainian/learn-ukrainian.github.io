@@ -508,6 +508,55 @@ def _release(root: Path, page: str) -> dict[str, str]:
     return proof
 
 
+def _trusted_archive(root: Path, page: str, row: dict[str, Any], ref: str) -> dict[str, Any]:
+    manifest = _manifest(page, row["sha256"], row.get("bundle_sha256"))
+    try:
+        if _git(root, "show", f"{ref}:{manifest}") != _path(root, manifest).read_bytes():
+            raise ValueError("restore requires a trusted base manifest")
+        meta, _ = _load(root, page, row["sha256"], row.get("bundle_sha256"))
+        for key in set(meta["files"].values()):
+            if _sha(_git(root, "show", f"{ref}:{INDEX}/blobs/{key}")) != key:
+                raise ValueError("damaged archive on base")
+    except subprocess.CalledProcessError as exc:
+        raise ValueError("missing archive on base") from exc
+    _restorable(meta)
+    return meta
+
+
+def restored_story_baseline(root: Path, page: str, ref: str) -> str | None:
+    """Prove a retired pre-check entry without putting it back on the waiting list."""
+    try:
+        selected = _index(root, page)["selected"]
+        if selected["version"] != "0.9" or selected["sha256"] != fingerprint(root, page):
+            return None
+        prior = _index(root, page, ref)
+        if prior["selected"] == selected:
+            # After the switch lands, the row is selected, not kept. Never allow
+            # removing a current reading in favour of an older manifest.
+            receipt = teacher.record_path(page, root).relative_to(root)
+            if _git(root, "ls-tree", "--end-of-options", ref, "--", str(receipt)):
+                return None
+            meta = _trusted_archive(root, page, selected, ref)
+        else:
+            former = next((r for r in prior["kept"] if _selected(r) == selected), None)
+            if not former or former["state"] != "former":
+                return None
+            meta = _check_restored_inputs(root, page, former, ref)
+        return teacher.normalize_fingerprint(meta["baseline"])
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+        return None
+
+
+def _check_restored_inputs(root: Path, page: str, former: dict[str, Any], ref: str) -> dict[str, Any]:
+    meta = _trusted_archive(root, page, former, ref)
+    actual, _ = _snapshot(root, page)
+    if actual["baseline"] is None:
+        actual["baseline"] = meta["baseline"]
+    if actual != meta:
+        raise ValueError("switch changed archived inputs or proofs")
+    return meta
+
+
 def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, Any] | None, ref: str) -> bool:
     """Check history against the trusted tree and return whether this is an exact restoration."""
     row = record["selected"]
@@ -544,16 +593,7 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
         if item["version"] != "0.9" and (not item.get("proof") or item["proof"]["inputs_sha256"] != _binding(meta)):
             raise ValueError("unbound proof on kept release")
     if restore:
-        manifest = _manifest(page, row["sha256"], restore.get("bundle_sha256"))
-        if _git(root, "show", f"{ref}:{manifest}") != _path(root, manifest).read_bytes():
-            raise ValueError("restore requires a trusted base manifest")
-        meta, _ = _load(root, page, row["sha256"], restore.get("bundle_sha256"))
-        _restorable(meta)
-        actual, _ = _snapshot(root, page)
-        if actual["baseline"] is None:
-            actual["baseline"] = meta["baseline"]
-        if actual != meta:
-            raise ValueError("switch changed archived inputs or proofs")
+        _check_restored_inputs(root, page, restore, ref)
         return True
     if before != row:
         previous = [r["version"] for r in kept if r["state"] == "former"]
