@@ -2,10 +2,18 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-03",
   "selected": {
-    "version": "0.9",
+    "version": "draft of 1.1",
     "date": "2026-12-27",
-    "change": "First public version of this lesson.",
-    "sha256": "7bc966fee47df69e5f637f875159d16096868c3d529632ea00146692c7416dac"
+    "change": "You can hear whole lines in the photo conversations, with a different voice for each person.",
+    "sha256": "c76aee09d0196b0421a4d147fda379c5ccc1ad2f20e05404715a2a0066a8704b"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "First public version of this lesson.",
+      "sha256": "7bc966fee47df69e5f637f875159d16096868c3d529632ea00146692c7416dac",
+      "state": "former"
+    }
+  ]
 }

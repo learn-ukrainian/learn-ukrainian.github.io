@@ -29,15 +29,15 @@ beforeEach(() => { document.documentElement.dataset.chromeLocale = 'en'; play.mo
 afterEach(cleanup);
 
 describe('A1 lesson 3: recordings', () => {
-  test('defect class: a recording is missing, unused, or a phrase is joined from a voice that nobody credits', () => {
+  test('defect class: a recording is missing, unused, joined from pieces or uncredited', () => {
     const files = readdirSync(resolve(__dirname, '../../public/audio/a1/lesson-03')).sort();
     expect(Object.keys(own).map((key) => `${key}.mp3`).sort()).toEqual(files);
     const used = new Set([...strings(blocks), ...prose.flatMap((text) => parseProse(text, lesson.sounds)).flatMap(strings)].filter((text) => text.startsWith('/audio/')));
-    for (const [key, { parts = [] }] of Object.entries(recordings)) {
+    for (const [key, recording] of Object.entries(recordings)) {
+      expect(recording, key).not.toHaveProperty('parts');
       expect(used, key).toContain(`/audio/a1/lesson-0${key in own ? 3 : 1}/${key}.mp3`);
-      for (const part of parts) expect(Object.keys(recordings), key).toContain(part);
     }
-    const names = { anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', tohaomg: 'Tohaomg' };
+    const names = { anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', tohaomg: 'Tohaomg', 'computer-Leda': 'Leda', 'computer-Zephyr': 'Zephyr', 'computer-Puck': 'Puck', 'computer-Sulafat': 'Sulafat' };
     for (const { voice } of Object.values(recordings)) expect(lesson.credits.text.join(' ')).toContain(names[voice]);
   });
 
@@ -53,13 +53,40 @@ const questions = (['read', 'replies', 'howMany', 'situations', 'check'] as cons
   .flatMap((name) => exercises[name].map((item, index) => [`${name} ${index + 1}`, item] as const));
 
 describe('A1 lesson 3: every exercise can be solved', () => {
-  test.each(questions)('defect class: a choice is graded wrong, gives no reason or stays silent, %s', (_name, item) => {
+  test('defect class: the learner never asks who or where in the photo, or a speaker changes voice', () => {
+    const voices = new Map<string, string>();
+    for (const { speaker, text, audioUrl } of exercises.talk) {
+      const key = audioUrl.split('/').pop()!.replace(/\.mp3$/, '') as keyof typeof recordings;
+      const take = recordings[key];
+      expect(take.uk).toBe(text);
+      if (voices.has(speaker)) expect(take.voice).toBe(voices.get(speaker));
+      voices.set(speaker, take.voice);
+    }
+    expect(new Set(voices.values()).size).toBe(2);
+    expect(voices.get('Vira')).toBe('computer-Sulafat');
+    const mine = exercises.talk.filter(({ speaker }) => speaker === 'You').map(({ text }) => text);
+    expect(mine).toContain(recordings['khto-tse'].uk);
+    expect(mine).toContain(recordings['a-de-dmytro'].uk);
+  });
+
+  test.each(questions)('defect class: a choice is graded wrong, gives no reason or plays an incomplete answer, %s', (_name, item) => {
     expect(item.options.filter(({ correct }) => correct)).toHaveLength(1);
     item.options.forEach((option, index) => {
       const { container, unmount } = render(
         <QuizQuestion question={item.question} options={item.options.map(({ text }) => text)} correctIndex={item.options.findIndex(({ correct }) => correct)}
           optionWhy={item.optionWhy} optionMedia={item.option_media} host={item.host} sounds={item.sounds} />,
       );
+      const prompt = item.question.match(/\*\*([^*]+[?.])\*\*/)?.[1];
+      if (prompt) {
+        expect(item.host?.text).toBe(prompt);
+        play.mockClear();
+        fireEvent.click(within(container).getByRole('button', { name: /^Play clip:/ }));
+        expect(played()).toHaveLength(1);
+        expect(Object.values(lesson.sounds)).toContainEqual({ text: prompt, url: played()[0] });
+      }
+      item.option_media?.forEach((media, i) => {
+        if (media.kind === 'audio') expect(media.text).toBe(item.options[i].text);
+      });
       play.mockClear();
       const bank = within(container.querySelector('[data-activity="quiz-options"]') as HTMLElement);
       fireEvent.click(bank.getAllByRole('button').find((button) => button.textContent === option.text)!);
@@ -67,6 +94,11 @@ describe('A1 lesson 3: every exercise can be solved', () => {
       expect(feedback).toHaveAttribute('data-correct', String(option.correct));
       expect(feedback).toHaveTextContent(item.optionWhy[index]);
       expect(played()).toEqual([item.sounds[0].url]);
+      const right = item.options.find(({ correct }) => correct)!.text;
+      if (/\p{Script=Cyrillic}.* \p{Script=Cyrillic}/u.test(right)) {
+        expect(item.sounds[0].text).toBe(right);
+        expect(Object.values(lesson.sounds)).toContainEqual({ text: right, url: played()[0] });
+      }
       unmount();
     });
   });
@@ -108,6 +140,10 @@ describe('A1 lesson 3: every exercise can be solved', () => {
 describe('A1 lesson 3: handwriting', () => {
   // a1-lesson-01.test.tsx holds the shapes of these letters: every join, and the edges of every drawing.
   test('defect class: a letter has no lesson before its practice', () => {
+    const guide = blocks.findIndex((block) => 'guide' in block);
+    const recognition = blocks.findIndex((block) => 'exercise' in block && block.exercise.kind === 'picture-to-letter');
+    expect(guide).toBeGreaterThanOrEqual(0);
+    expect(recognition).toBeGreaterThan(guide);
     render(<HandwritingGuide {...exercises.writeGuide} />);
     const letters = exercises.write.lines.slice(0, 6).flatMap((line) => line.split(' '));
     expect(letters).toHaveLength(12);

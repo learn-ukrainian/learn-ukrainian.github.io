@@ -1,20 +1,52 @@
-file	text	speaker	original	same	another word
+file	text	speaker	original	same	another word	take status
+a-de-dmytro	А де Дмитро́?	Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a	2026-12-28 — replacement recording pending.
+a-de-ivan	А де Іва́н?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a	2026-12-28 — replacement recording pending.
+a-de-kit	А де кіт?	Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a	2026-12-28 — replacement recording pending.
+a-de-vira	А де Ві́ра?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+a-oksana	А Окса́на?	Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+a-tse-dmytro	А це Дмитро́?	Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a	2026-12-28 — replacement recording pending.
+a-tse-khto	А це хто?	Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
 dmytro	Дмитро́	Zhenia Muzyka	https://upload.wikimedia.org/wikipedia/commons/1/1c/Uk-%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%BE.ogg	0.97	0.87
 dva	два	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dva.mp3	0.97	0.83
 kateryna	Катери́на	Zhenia Muzyka	https://upload.wikimedia.org/wikipedia/commons/f/f2/Uk-%D0%9A%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0.ogg	0.98	0.80
-khto-tse	Хто це?	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_khto.mp3 + 39_tse.mp3	0.98 + 0.98	0.81
+khto-tam	Хто там?	Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+khto-tse	Хто це?	Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+mene-zvaty-nina	Мене́ зва́ти Ні́на.	Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
 ne	не	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/38_ne_daleko.mp3	0.96	0.78
-ni-tse-ne-vin	Ні, це не він.	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_ni.mp3 + 39_tse.mp3 + 38_ne_daleko.mp3 + 50_vin.mp3	1.00 + 0.99 + 0.97 + 0.98	0.82
+ni-tse-ne-dmytro	Ні, це не Дмитро́.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+ni-tse-ne-pavlo	Ні, це не Павло́. Це Дмитро́.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+ni-tse-ne-vin	Ні, це не він.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a	2026-12-28 — replacement recording pending.
 nina	Ні́на	Zhenia Muzyka	https://upload.wikimedia.org/wikipedia/commons/b/bf/Uk-%D0%9D%D1%96%D0%BD%D0%B0.ogg	0.98	0.76
 odyn	оди́н	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_odyn.mp3	0.98	0.82
 pavlo	Павло́	Zhenia Muzyka	https://upload.wikimedia.org/wikipedia/commons/1/18/Uk-%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE.ogg	0.98	0.81
+pryvit-leda	Приві́т!	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+pryvit-puck	Приві́т!	Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
 slovo	сло́во	Halia Raptova	https://upload.wikimedia.org/wikipedia/commons/5/55/Uk-%D1%81%D0%BB%D0%BE%D0%B2%D0%BE.ogg	0.98	0.75
 tam	там	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/22_tam.mp3	0.99	0.87
-try-dva-odyn	Три, два, оди́н!	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_try.mp3 + 3_dva.mp3 + 2_odyn.mp3	0.99 + 0.99 + 0.98	0.89
+try-dva-odyn	Три, два, оди́н!	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a	2026-12-28 — replacement recording pending.
 tse	це	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/39_tse.mp3	0.97	0.82
-tse-kit	Це кіт.	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/39_tse.mp3 + 1.kit_.mp3	0.98 + 0.99	0.82
+tse-ivan	Це Іва́н.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+tse-kit	Це кіт.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+tse-kit-cat	Це кіт!	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+tse-oksana	Це Окса́на.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+tse-pavlo	Це Павло́.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+tse-pavlo-question	Це Павло́?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+tse-vira	Це Ві́ра.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+tse-vira-door	Це Ві́ра!	Sulafat	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a	2026-12-28 — Vira: first recording pending.
 ty	ти	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/49_ty.mp3	0.98	0.82
+ty-de	Ти де?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
 vin	він	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/50_vin.mp3	0.97	0.79
-vin-tam	Він там.	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/50_vin.mp3 + 22_tam.mp3	0.99 + 1.00	0.92
+vin-tam	Він там.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+vin-tam-cat	Він там!	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+vin-tut	Він тут.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
 vira	Ві́ра	Tohaomg	https://upload.wikimedia.org/wikipedia/commons/9/91/LL-Q8798_%28ukr%29-Tohaomg-%D0%92%D1%96%D1%80%D0%B0.wav	0.99	0.86
+vira-asks	Як тебе́ зва́ти?	Sulafat	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a	2026-12-28 — Vira: first recording pending.
+vira-pryvit	Приві́т!	Sulafat	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a	2026-12-28 — Vira: first recording pending.
+vira-tse-pavlo	Це Павло́.	Sulafat	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a	2026-12-28 — Vira: first recording pending.
+vira-vin-tam	Він там.	Sulafat	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a	2026-12-28 — Vira: first recording pending.
+vona-tam	Вона́ там.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+vona-tut	Вона́ тут.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
 yak-tebe-zvaty	Як тебе́ зва́ти?	Anna Ohoiko	https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3 (302.74–304.04 s)	0.99	0.75
+you-a-de-dmytro	А де Дмитро́?	Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+you-khto-tse	Хто це?	Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+you-reply	Мене́ зва́ти …	Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
