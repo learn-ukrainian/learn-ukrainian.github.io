@@ -3,9 +3,17 @@
   "page": "bio/yurii-nemyrych",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "d58757fa64bca73072abb4a2e6d7b93d2c173c78407aecf377aa73f7c97a62d0"
+    "date": "2026-12-27",
+    "change": "Уточнили текст і примітки до джерел.",
+    "sha256": "98e19ad0517860b1063fd71db355750fa5340bc05437c4161ec7dad03f6816a4"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "d58757fa64bca73072abb4a2e6d7b93d2c173c78407aecf377aa73f7c97a62d0",
+      "state": "former"
+    }
+  ]
 }

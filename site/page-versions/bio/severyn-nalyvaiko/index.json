@@ -3,9 +3,17 @@
   "page": "bio/severyn-nalyvaiko",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "20ae2611329bad6b79b4c14e6185832dd150e44ef68b268f6c5356dc94e2a456"
+    "date": "2026-12-27",
+    "change": "Уточнили текст і примітки до джерел.",
+    "sha256": "159e5c8f29e36dec2d5581645211ca2b7dbc4f16db80b782c2b6597af3f40ec6"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "20ae2611329bad6b79b4c14e6185832dd150e44ef68b268f6c5356dc94e2a456",
+      "state": "former"
+    }
+  ]
 }
