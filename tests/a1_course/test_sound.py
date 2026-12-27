@@ -390,43 +390,47 @@ def test_a_person_settles_a_doubt_and_not_a_wrong_recording(tmp_path: Path) -> N
 
 
 THANKS = '<button data-say="/thanks.mp3">Дя́кую! До поба́чення!</button>'
+KNOWN_FILE = next(iter(sound.vowels.MISHEARD))
 SHOP = '<button data-say="/shop.mp3">магази́н</button>'
 ONE_STRESS = {"words": {"магазин": {"stress": ["магази́н"]}}}
 TWO_STRESSES = {"words": {"магазин": {"stress": ["мага́зин", "магази́н"]}}}
 
 
 @pytest.mark.parametrize(
-    ("stress", "heard"),
+    ("file", "stress", "heard"),
     [
-        ([[1, 3, 24.0]], []),  # дяку́ю, the known mistake
-        ([[1, 4, 24.0]], ["дякую́ до"]),  # another mistake in the same word
-        ([[1, 3, 24.0], [12, 10, 5.0]], ["до по́бачення"]),  # another word of the same recording
+        (KNOWN_FILE, [[1, 3, 24.0]], []),  # дяку́ю, the known mistake
+        ("0" * 64, [[1, 3, 24.0]], ["дяку́ю до"]),  # another recording may really say it so
+        (KNOWN_FILE, [[1, 4, 24.0]], ["дякую́ до"]),  # another mistake in the same word
+        (KNOWN_FILE, [[1, 3, 24.0], [12, 10, 5.0]], ["до по́бачення"]),  # another word of the same recording
     ],
 )
-def test_only_the_known_mistake_of_the_stress_model_needs_no_person(
-    stress: list, heard: list[str], tmp_path: Path
+def test_only_the_known_mistake_in_a_known_recording_needs_no_person(
+    file: str, stress: list, heard: list[str], tmp_path: Path
 ) -> None:
-    """Defect class: every lesson waits for a person to hear «дя́кую», or the exception hides another wrong stress."""
-    wrong, doubtful = verdicts(tmp_path, THANKS, {"thanks": "halia"}, thanks={"stress": stress})
+    """Defect class: a lesson waits for a person to hear a proven recording, or the exception hides a wrong stress."""
+    change = {"sha256": file, "stress": stress}
+    wrong, doubtful = verdicts(tmp_path, THANKS, {"thanks": "halia"}, thanks=change)
     assert not wrong
     assert len(doubtful) == len(heard) and all(part in reason for part, (_, reason) in zip(heard, doubtful, strict=True))
 
 
 @pytest.mark.parametrize(
-    ("source", "ukrainian", "doubted"),
+    ("source", "voice", "ukrainian", "doubted"),
     [
-        (ANNA, ONE_STRESS, False),
-        (ANNA, TWO_STRESSES, True),  # the word has another right stress, so hers may be the wrong one here
-        (ANNA, None, True),
-        (FILE, ONE_STRESS, True),
+        (ANNA, "anna", ONE_STRESS, False),
+        (ANNA, "anna", TWO_STRESSES, True),  # the word has another right stress, so hers may be the wrong one here
+        (ANNA, "anna", None, True),
+        (ANNA, "olia", ONE_STRESS, True),  # her page, but another speaker
+        (FILE, "anna", ONE_STRESS, True),
     ],
 )
 def test_the_stress_of_anna_ohoiko_is_trusted_where_the_dictionary_agrees(
-    source: str, ukrainian: dict | None, doubted: bool, tmp_path: Path
+    source: str, voice: str, ukrainian: dict | None, doubted: bool, tmp_path: Path
 ) -> None:
     """Defect class: a person must hear a stress that is settled, or another speaker's wrong stress passes unheard."""
     (tmp_path / "index.html").write_text(f"<main><h1>Hello!</h1>{SHOP}</main>", encoding="utf-8")
-    page, about = read_page(tmp_path / "index.html", 1), {"shop": {"source": source, "voice": "anna", "uk": ""}}
+    page, about = read_page(tmp_path / "index.html", 1), {"shop": {"source": source, "voice": voice, "uk": ""}}
     fact = {"text": "магази́н", "word": "магази́н"} | says("магазин", stress=[[5, 3, 9.0]])
     wrong, doubtful = sound.sound_verdicts(page, {"/shop.mp3": fact}, about, ukrainian)
     assert (wrong, bool(doubtful)) == ([], doubted)
@@ -455,12 +459,14 @@ def test_the_check_of_a_lesson_uses_the_dictionaries_of_its_receipt(
         assert (check.check_lesson(1, [built], course, tmp_path, tmp_path, tmp_path) == []) is passed
 
 
-def test_each_word_the_stress_model_mishears_has_its_proof() -> None:
-    """Defect class: a word is excused from the check of stress, and nobody can see why."""
-    table = (check.COURSE / "README.md").read_text(encoding="utf-8").partition("Words the stress model mishears:")[2]
-    rows = [[cell.strip() for cell in line.split("|")[1:-1]] for line in table.strip().split("\n\n")[0].splitlines()]
-    assert {row[0]: row[1] for row in rows[2:]} == sound.vowels.MISHEARD
-    assert all(len(row) == 5 and all(row) for row in rows)
+def test_each_recording_the_stress_model_mishears_has_its_proof() -> None:
+    """Defect class: a recording is excused from the check of stress, and nobody can see why."""
+    text = (check.COURSE / "README.md").read_text(encoding="utf-8").partition("Recordings the stress model mishears:")[2]
+    rows = [[cell.strip(" `") for cell in line.split("|")[1:-1]] for line in text.strip().split("\n\n")[0].splitlines()]
+    assert {row[1]: (row[2], row[3]) for row in rows[2:]} == {
+        digest[:12]: words for digest, words in sound.vowels.MISHEARD.items()
+    }
+    assert all(len(row) == 6 and all(row) for row in rows)
 
 
 def test_a_wrong_recording_stops_the_lesson(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -218,8 +218,10 @@ def named_listener(value: object) -> bool:
 
 def _settled(address: str, about: dict[str, dict[str, str]], ukrainian: dict[str, Any] | None) -> set[str]:
     """Words whose stress nobody needs to listen for in this recording. The owner of the course trusts Anna Ohoiko where
-    the dictionaries of the receipt (``ukrainian``, ULIF first) know one stress only. A word with two is not settled."""
-    if not about.get(Path(address).stem, {}).get("source", "").startswith(ANNA):
+    the dictionaries of the receipt (``ukrainian``, ULIF first) know one stress only. A word with two is not settled.
+    The lesson must name her as the speaker and one of her pages as the source."""
+    credit = about.get(Path(address).stem, {})
+    if credit.get("voice") != "anna" or not credit.get("source", "").startswith(ANNA):
         return set()
     return {fact["stress"][0] for fact in (ukrainian or {}).get("words", {}).values() if len(fact["stress"]) == 1}
 
@@ -232,7 +234,8 @@ def stress_notes(
         (address, reason)
         for address, fact in facts.items()
         for printed, heard, reason in (vowels.stress_doubts(fact["word"], fact) if "word" in fact else [])
-        if printed in _settled(address, about, ukrainian) or vowels.MISHEARD.get(printed) == heard
+        if printed in _settled(address, about, ukrainian)
+        or vowels.MISHEARD.get(fact.get("sha256", "")) == (printed, heard)
     ]
 
 

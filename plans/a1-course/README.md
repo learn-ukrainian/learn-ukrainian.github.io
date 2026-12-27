@@ -252,18 +252,24 @@ the second stressed. Its answer moved the right way in 58 pairs. It hears a stre
 
 In two cases its doubt is only a note, which `--receipts` prints, and nobody has to listen:
 
-- The recording is by Anna Ohoiko, and the dictionaries of the receipt, ULIF first, give the word no other stress than
-  the printed one. The course trusts her stress. A wrong word, a cut end or bad sound stays a fault in her files too.
-- The word is in this table and in `MISHEARD` in `scripts/a1_course/vowels.py`, and the model hears exactly the stress
-  that the table names. Any other word still needs a person.
+- The recording is by Anna Ohoiko: the lesson names her as the speaker and one of her pages as the source. The
+  dictionaries of the receipt, ULIF first, give the word no other stress than the printed one. The course trusts her
+  stress. A wrong word, a cut end or bad sound stays a fault in her files too.
+- The file is in this table and, by its SHA-256, in `MISHEARD` in `scripts/a1_course/vowels.py`, and the model hears
+  exactly the stress that the table names. A new cut of the same recording is another file and needs its own row.
 
-Words the stress model mishears:
+Recordings the stress model mishears:
 
-| Word | It hears | Recordings with the right stress that it doubted | First vowel, second vowel | ULIF |
-| --- | --- | --- | --- | --- |
-| дя́кую | дяку́ю | «Дякую» and «Дуже дякую» by Anna Ohoiko, `Uk-дякую.ogg` by Halia Raptova on Commons; it prefers the wrong stress by 22 to 30 | −20 and −27 dB, 258 and 165 Hz; −25 and −31 dB, 198 and 162 Hz; −14 and −21 dB, 193 and 174 Hz: the first is louder and higher each time | дя́кую is “thank you”; дяку́ю belongs to another verb, дякува́ти “to be a church cantor” |
+| File | SHA-256 begins | Printed | It hears | By | First vowel, second vowel |
+| --- | --- | --- | --- | ---: | --- |
+| Lesson 2, `diakuiu.mp3`, Anna Ohoiko; the owner of the course listened | `e4aff973c3c9` | дя́кую | дяку́ю | 24.5 | the recording of the next row, cut a little shorter |
+| Lesson 4, `diakuiu.mp3`, Anna Ohoiko | `937cf731e43d` | дя́кую | дяку́ю | 24.4 | −17 and −23 dB, 258 and 165 Hz |
+| Lesson 4, `diakuiu-do-pobachennia.mp3`, Anna Ohoiko, the same recording | `6ade1bd0acae` | дя́кую | дяку́ю | 21.7 | −17 and −23 dB, 258 and 165 Hz |
 
-A new row needs the same proof: at least three recordings by two speakers, the measured loudness and pitch, and ULIF.
+The first vowel is louder and higher, so the stress is on it. The model makes the same mistake in two more right
+recordings: «Дуже дякую» by Anna Ohoiko (−25 and −31 dB, 198 and 162 Hz) and `Uk-дякую.ogg` by Halia Raptova on Commons
+(−14 and −21 dB, 193 and 174 Hz). In ULIF дя́кую is “thank you”; дяку́ю belongs to another verb, дякува́ти “to be a church
+cantor”. A new row needs the same proof: the measured loudness and pitch of the file, and ULIF.
 
 For any other list of recordings: `.venv/bin/python -m scripts.a1_course.vowels list.tsv --page doubts.html`.
 

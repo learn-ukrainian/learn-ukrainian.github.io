@@ -47,9 +47,14 @@ SAME, CLOSE = 0.6, 1.0  # Bark: “и” within the speaker's own “і”, and 
 # The middle of the stressed “і” of the people whose recordings the course uses: 28, 44 and 8 words.
 VOICES = {"halia": (3.02, 15.02), "anna": (3.36, 14.64), "zhenia": (2.64, 13.26)}
 ENOUGH = 3  # words with a stressed “і” that tell how another speaker says it
-# Words that the stress model mishears although the recording is right: the stress as printed, and the one it hears.
-# Each needs its proof in the table “Words the stress model mishears” of `plans/a1-course/README.md`.
-MISHEARD = {"дя́кую": "дяку́ю"}
+# Recordings that are right although the stress model hears another stress: SHA-256 of the file, the word as printed, the
+# word as heard. A new cut of the same recording is another file and needs its own line. The proof of each stands in the
+# table “Recordings the stress model mishears” of `plans/a1-course/README.md`.
+MISHEARD = {
+    "e4aff973c3c9b695f5e205d26fc39c6c655629a6d9404c4ca8e7f6e00ab1ae3b": ("дя́кую", "дяку́ю"),
+    "937cf731e43d1587e8d2047869899110c61f32b431ed65752f5d406ddbeb05a1": ("дя́кую", "дяку́ю"),
+    "6ade1bd0acae85e2a7a570b0f43b453f08734b040168ed5ab1333100be210a08": ("дя́кую", "дяку́ю"),
+}
 
 
 def letters(text: str) -> str:
@@ -314,7 +319,7 @@ def judge(
     text: str, fact: dict[str, Any], centre: tuple[float, float] | None, settled: Collection[str] = ()
 ) -> tuple[list[str], list[str]]:
     """What is wrong with a recording, and what a person must listen to. For the words in ``settled``, written with
-    their stress, a doubt about the stress needs nobody; nor does it for a word in ``MISHEARD``."""
+    their stress, a doubt about the stress needs nobody; nor does it for a recording in ``MISHEARD``."""
     word, strong = letters(text), stressed(text)
     wrong: list[str] = []
     doubtful: list[str] = []
@@ -342,7 +347,7 @@ def judge(
     doubtful += [
         reason
         for printed, heard, reason in stress_doubts(text, fact)
-        if printed not in settled and MISHEARD.get(printed) != heard
+        if printed not in settled and MISHEARD.get(fact.get("sha256", "")) != (printed, heard)
     ]
     return wrong, doubtful
 
