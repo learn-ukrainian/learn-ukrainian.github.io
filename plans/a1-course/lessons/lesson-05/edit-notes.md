@@ -12,3 +12,5 @@ The English reader proposed 33 changes. I used the suggestions throughout, with 
 ## Questions about the plan
 
 The first reading identified two points for the planner. The letter note could mention word beginnings explicitly (Ukrainian spelling rules, 2019, §§ 3–4). Exercise 8 has an exhibition title although the scene is a magazine sign-up. The page addresses both points without changing the plan, the vocabulary or the tasks.
+
+Questions for the owner: none
