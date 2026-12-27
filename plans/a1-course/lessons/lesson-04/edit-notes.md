@@ -163,6 +163,7 @@ Gemini 4 Neon read the page in four parts as a teacher, and GPT-6.3 Astra read t
 | “Books print these shapes in italics.” | “In books, some letters look like handwriting when they’re in italics.” | Says what the reader sees. |
 | “What’s next to the shop?”, “What is it?”, “copy the last two words” | “What’s near the shop?”, “What does the word you hear mean?”, “copy the greeting” | Clear questions. |
 | **Мене́ зва́ти А́нна.** only in the text | Also in the list to recognise | The list was incomplete. |
+| Capital **Б**: the rounded part second, the bar on the top line third | The bar second, the rounded part third | The order in N. O. Yanko’s handbook, p. 63. |
 
 These points stay as they were:
 
@@ -175,5 +176,9 @@ These points stay as they were:
 | **ч** in **До поба́чення!** without its name | The letter comes later in the course. |
 | The literal sense of **зва́ти** | The phrase is learnt as a whole. |
 | **я** among the words to trace | The plan asks for it. |
+| син in the text of part 2, though no exercise uses it now | It shows a second word with a hard consonant at the end. |
+| Small **б**: “at the middle line” for a start just below it | The dot in the drawing shows the exact start. |
+| Final reading: a listen button at each word in “Friends”, two voices for the shop assistant, the order of the signs on a phone, the two words above two buttons in exercise 8, “the vowel О” in the credits | Matters of taste. Real voices exist only for these words and phrases; the sound and the text are right. |
+| Final reading: the button of question 6 in the last exercise is called “question 7” for a screen reader | True, but it stops nothing: the right phrase plays. The name is part of the approved text, so it changes with the next edition of the lesson (“question 6” in `lesson.ts`). |
 
 Questions for the owner: none
