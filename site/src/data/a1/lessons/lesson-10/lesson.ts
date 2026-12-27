@@ -318,7 +318,7 @@ export const lesson: Lesson = {
           { ...sound('ya-radyi'), en: 'ра́дий — glad (a man speaking)' },
         ] },
         { heading: 'Words you’ve met again' },
-        { list: cards('ty', 'imia', 'zhinka', 'cholovik', 'metro', 'restoran', 'more', 'ukraina', 'pryvit', 'dobryi-den', 'do-pobachennia', 'yak-spravy', 'diakuiu'), columns: 2 },
+        { list: cards('ty', 'imia', 'zhinka', 'cholovik', 'metro', 'restoran', 'more', 'ukraina', 'pryvit', 'dobryi-den', 'do-pobachennia', 'yak-spravy', 'diakuiu') },
         { table: [['**столи́ця**', 'capital city'], ['**Добра́ніч!**', 'Good night!']] },
         { heading: 'Time to go home' },
         { p: 'Tonight’s class is over. The two Ninas put on their coats and leave together. At the next class a third line goes on every badge, the name of a home town.' },

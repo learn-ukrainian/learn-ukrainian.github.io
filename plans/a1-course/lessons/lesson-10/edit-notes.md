@@ -53,4 +53,13 @@ Three teacher readings, one dictionary check and one English edit read the first
 | столи́ця and добра́ніч stand in a table below the word cards. | Declined. A word card needs a recording, and these two words have none. |
 | The heading “Words you’ve met again” | Kept. It says what the list holds. |
 
+The final reading asked for one change and named three matters of taste.
+
+| Point | Decision |
+| --- | --- |
+| On a computer the button of До поба́чення! broke inside the word in the list “Words you’ve met again”. | Repaired. The list stands in one column, like the lists above it. A browser then found no word on two lines at nine widths from 320 to 1440 pixels. |
+| До́брого ра́нку! and До́брий ве́чір! could stand among the words to use. | Declined. The plan lists ра́нок and ве́чір, and part 4 teaches both greetings. |
+| “(“This is a woman I know.”).” ends with two full stops. | Left for the next edition. The first belongs to the quoted sentence. |
+| The lines of exercise 3 could carry the numbers 1 to 4. | Left for the next edition. The instruction says that they follow scenes 1 to 4. |
+
 Questions for the owner: none
