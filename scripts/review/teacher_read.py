@@ -2610,10 +2610,15 @@ def fetch_github_comment(url: str, *, timeout: int = 20) -> dict[str, Any]:
     }
 
 
-def _own_words(body: str) -> str:
-    """A comment without what it only quotes: fenced blocks and lines that start with ``>``."""
-    body = re.sub(r"(?ms)^[ \t]*(```+|~~~+).*?(?:^[ \t]*\1[`~]*[ \t]*$|\Z)", "", body)
-    return "\n".join(line for line in body.splitlines() if not line.lstrip().startswith(">"))
+# The verdict is the start of the comment: a title, then these lines with nothing between them. Nothing below is read as a
+# verdict, so a text that the reviewer quotes there cannot count. One comment may name several pages, each with its text.
+VERDICT_HEAD_RE = re.compile(
+    r"\A[^\s>`~<][^\n<`]*\n"
+    r"Step: (?P<step>\S+)[ \t]*\n"
+    r"(?P<texts>(?:Page: \S+[ \t]*\nFingerprint: \S+[ \t]*\n)+)"
+    r"(?:Sound run: (?P<sound>[^\n]*\S)[ \t]*\n)?"
+    r"VERDICT: (?P<verdict>\S+)[ \t]*(?:\n|\Z)"
+)
 
 
 def _check_verdicts(
@@ -2661,37 +2666,28 @@ def _check_verdicts(
                 f"{label} names {', '.join(authors)}, not only the recorded reviewer. Link the comment that holds "
                 "the reviewer's own answer word for word"
             )
-        body = _own_words(body)
+        head = VERDICT_HEAD_RE.match(body)
+        if head is None:
+            faults.append(
+                f"{label} must start with a title and, line by line, “Step: …”, “Page: …”, “Fingerprint: …”, for a final "
+                "reading of an A1 lesson “Sound run: …”, and “VERDICT: …”, with nothing before or between them"
+            )
         run = record.get("sound_check_run")
-        if step == "final_read" and isinstance(run, dict):
-            expected = f"Sound run: {run.get('run_id')} {record.get('sound_sha256')}"
-            if expected not in body.splitlines():
-                faults.append(f"{label} must confirm the main-server sound run and sound digest")
+        if head and step == "final_read" and isinstance(run, dict) and head["sound"] != f"{run.get('run_id')} {record.get('sound_sha256')}":
+            faults.append(f"{label} must confirm the main-server sound run and sound digest")
         fingerprints = [str(record.get("fingerprint"))]
         must = record.get("must")
         repaired_at = parse_utc_timestamp(times.get("teacher_repairs")) if isinstance(times, dict) else None
         # Only a check that surely came before the repairs may approve the old text, see validate_step_order.
-        repaired = step == "ukrainian_check" and isinstance(must, list) and any(
+        if step == "ukrainian_check" and isinstance(must, list) and any(
             isinstance(item, dict) and item.get("status") == "repaired" for item in must
-        )
-        early = bool(stamp and repaired_at and stamp < repaired_at)
-        if repaired and early and normalize_fingerprint(record.get("before_fingerprint")):
+        ) and normalize_fingerprint(record.get("before_fingerprint")) and stamp and repaired_at and stamp < repaired_at:
             fingerprints.append(record["before_fingerprint"])
-
-        def mentions(token: str, text: str = body) -> bool:
-            return bool(re.search(rf"(?<![\w/-]){re.escape(token)}(?![\w/-])", text))
-
-        # The text that is approved: the one on the line "Fingerprint: …". A check after the repairs needs that line, for it
-        # may speak of both texts. Another verdict may instead name one fingerprint only, in any format.
-        approved = set(re.findall(r"(?im)^Fingerprint:[ \t]*`?([^\s`]+)`?[ \t]*$", body))
-        if not approved and (early or not repaired):
-            named = re.findall(r"(?<![\w/-])(?:sha256-(?:v\d+-)?b64:[\w-]+|[0-9a-f]{64})(?![\w-])", body)
-            approved = set(named) - {str(record.get("sound_sha256"))}
-
-        if re.findall(r"(?im)^VERDICT:[ \t]*(\S+)[ \t]*$", body) != ["APPROVED"] or not all(
-            mentions(token) for token in (step, page)
-        ) or len(approved) != 1 or not approved <= set(fingerprints):
-            faults.append(f"{label} must approve this step, page and fingerprint, with one line “Fingerprint: …”")
+        if head:
+            texts = re.findall(r"Page: (\S+)[ \t]*\nFingerprint: (\S+)", head["texts"])
+            approved = [text for named, text in texts if named == page]
+            if head["step"] != step or head["verdict"] != "APPROVED" or len(approved) != 1 or approved[0] not in fingerprints:
+                faults.append(f"{label} must approve this step, page and fingerprint")
         if step == "final_read" and publication is not None and isinstance(comment, dict):
             faults.extend(publication(comment, url))
     return faults

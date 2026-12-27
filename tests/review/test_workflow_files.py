@@ -216,7 +216,8 @@ def _publish(root: Path, page: str, *, pull_request: int | None, body: str = "",
     data["verdicts"] = {"final_read": url}
     data["step_timestamps"] |= {"final_read": posted, "publish": "2026-12-26T09:00:00Z"}
     path.write_text(json.dumps(data))
-    comment = {"body": f"final_read {page} {data['fingerprint']}\nVERDICT: APPROVED\n{body}", "created_at": posted}
+    head = f"Final reading\nStep: final_read\nPage: {page}\nFingerprint: {data['fingerprint']}\nVERDICT: APPROVED\n"
+    comment = {"body": f"{head}\n{body}", "created_at": posted}
     return tr.check_all(root=root, no_dist=True, base_ref="main", verify_comments=True, pull_request=pull_request,
                         comment_fetcher=lambda _: comment, now=datetime(2026, 12, 26, 12, tzinfo=UTC))[0]
 

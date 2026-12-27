@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 from itertools import pairwise
 from pathlib import Path
@@ -25,6 +26,14 @@ VALID_VERDICTS = {
     "final_read": VALID_OWNER_COMMENT_URL.replace("800000001", "800000003"),
 }
 VALID_ROLES = {"writer": "claude-opus-5-6", "editor": "gpt-6.3-astra", "reviewer": "gemini-4-neon"}
+
+
+def _verdict(step: str, data: dict, fingerprint: str | None = None) -> str:
+    """A reviewer's comment, in the form that the orders ask for."""
+    run = data.get("sound_check_run")
+    sound = f"Sound run: {run['run_id']} {data['sound_sha256']}\n" if step == "final_read" and run else ""
+    return (f"{data['reviewer']} in Antigravity\nStep: {step}\nPage: {data['page']}\n"
+            f"Fingerprint: {fingerprint or data['fingerprint']}\n{sound}VERDICT: APPROVED\n\n## What was checked\n")
 
 
 def _answer(root: Path, page: str, points: list[dict[str, str]] | None = None, *, fingerprint: str | None = None) -> str:
@@ -515,12 +524,9 @@ def test_approval_of_the_same_text_and_recordings_survives_a_repeated_final_read
     data = json.loads(path.read_text())
     page_fp = f"{data['page']} {data['fingerprint']}"
     comments = {
-        url: {"body": f"VERDICT: APPROVED\n{step} {page_fp}", "created_at": data["step_timestamps"][step]}
+        url: {"body": _verdict(step, data), "created_at": data["step_timestamps"][step]}
         for step, url in data["verdicts"].items()
     }
-    comments[data["verdicts"]["final_read"]]["body"] += (
-        f"\nSound run: {data['sound_check_run']['run_id']} {data['sound_sha256']}"
-    )
     comments[VALID_OWNER_COMMENT_URL] = {
         "author": "krisztiankoos", "body": f"Approved {page_fp}", "created_at": "2026-12-25T16:00:00Z",
     }
@@ -587,7 +593,7 @@ def test_old_approval_comment_cannot_take_over_a_replaced_recording(tmp_path: Pa
         first: {"author": "krisztiankoos", "body": f"Approved {page_fp}", "created_at": "2026-12-25T06:00:00Z"},
         second: {"author": "krisztiankoos", "body": f"Approved {page_fp}", "created_at": "2026-12-25T21:30:00Z"},
     } | {
-        url: {"body": f"VERDICT: APPROVED\n{step} {page_fp}\nSound run: {data['sound_check_run']['run_id']} {data['sound_sha256']}",
+        url: {"body": _verdict(step, data),
               "created_at": data["step_timestamps"][step]}
         for step, url in data["verdicts"].items()
     }
@@ -640,35 +646,37 @@ def test_a_later_ukrainian_check_needs_the_repaired_text(tmp_path: Path, case: s
     workflow = json.loads((tmp_path / "plans/workflow/a1.json").read_text())
     check = record["verdicts"]["ukrainian_check"]
 
-    def verdict(fingerprint: str, more: str = "", at: str = "2026-12-25T11:30:00Z") -> list[str]:
-        comment = {"body": f"VERDICT: APPROVED\nukrainian_check {record['page']} {fingerprint}\n{more}", "created_at": at}
-        record["step_timestamps"]["ukrainian_check"] = at
-        found = tr._check_verdicts(record["page"], record, workflow, lambda url: comment if url == check else {})
-        return [f for f in found if "ukrainian_check verdict" in f]
+    new, current, early = record["fingerprint"], _verdict("ukrainian_check", record), "2026-12-25T11:04:59Z"
 
-    assert verdict("", f"Fingerprint: {record['fingerprint']}") == []
-    refused = "must approve this step, page and fingerprint"
-    assert any(refused in f for f in verdict(record["fingerprint"]))  # after the repairs, the line is needed
-    assert any(refused in f for f in verdict(old))
-    assert any(refused in f for f in verdict(old, at="2026-12-25T11:05:00Z"))  # the second of the repair: the order is unknown
-    assert verdict(old, at="2026-12-25T11:04:59Z") == []
-    new = record["fingerprint"]
-    assert any(refused in f for f in verdict(old, f"{new} was not reviewed."))
-    assert any(refused in f for f in verdict(f"Fingerprint: {old}", f"Fingerprint: {old}\n{new} was not reviewed."))
-    assert verdict("", f"Fingerprint: `{new}`\nThe text before, {old}, had one fault.") == []
-    # A text that the comment only quotes is not the one it approves, and a former kind of fingerprint counts as one too.
-    for quoted in (f"```text\nFingerprint: {new}\n```", f"> Fingerprint: {new}"):
-        assert any(refused in f for f in verdict(old, f"I did not read this one:\n{quoted}"))
-        assert any(refused in f for f in verdict("", f"Fingerprint: {old}\n{quoted}"))
-        assert verdict("", f"Fingerprint: {new}\n{quoted.replace(new, old)}") == []
-    former = "sha256-b64:" + "A" * 43
-    early = "2026-12-25T11:04:59Z"
-    assert any(refused in f for f in verdict(former, f"{new} was not reviewed."))
-    assert any(refused in f for f in verdict(former, f"{new} was not reviewed.", at=early))
-    record["before_fingerprint"] = former
-    assert verdict(former, at=early) == []
-    assert any(refused in f for f in verdict("", f"> {former}", at=early))
-    record["before_fingerprint"] = old
+    def verdict(body: str, at: str = "2026-12-25T11:30:00Z") -> list[str]:
+        record["step_timestamps"]["ukrainian_check"] = at
+        found = tr._check_verdicts(
+            record["page"], record, workflow, lambda url: {"body": body, "created_at": at} if url == check else {})
+        return [f.split("verdict ")[1][:18] for f in found if "ukrainian_check verdict" in f]
+
+    earlier = _verdict("ukrainian_check", record, old)
+    assert verdict(current) == [] and verdict(f"{current}The text before, {old}, had one fault.") == []
+    assert verdict(earlier) == ["must approve this "]
+    assert verdict(earlier, at="2026-12-25T11:05:00Z") == ["must approve this "]  # the second of the repair: the order is unknown
+    assert verdict(earlier, at=early) == []
+    # What stands below the head is no verdict, however it is quoted.
+    line = f"Fingerprint: {new}"
+    for quoted in (line, f"> Not read:\n{line}", f"```text\n    ```\n{line}\n```", current):
+        assert verdict(f"{earlier}{quoted}") == ["must approve this "]
+    # Nothing before the head or between its lines, and no head inside a quotation, a fence, code or a hidden comment.
+    for broken in (
+        f"\n{current}", f"I read it.\n{current}", f"> {current}", f"```text\n{current}```", f"<!--\n{current}-->",
+        f"Read <!--\n{current.split(chr(10), 1)[1]}", f"    {current}", current.replace("\nVERDICT", "\n\nVERDICT"),
+        current.replace("Page: ", "> Page: "), current.replace(line, f"{line} was not read"),
+        "\n".join(row for row in current.splitlines() if not row.startswith("Fingerprint")),
+    ):
+        assert verdict(broken) == ["must start with a "], broken
+    # One comment on several pages: each page has its own text, once.
+    pair, other = f"Page: {record['page']}\n{line}\n", f"Page: a1/lesson-02\nFingerprint: {old}\n"
+    assert verdict(current.replace(pair, other + pair)) == []
+    for wrong in (other, pair + pair, f"{pair}Page: {record['page']}\nFingerprint: {old}\n",
+                  f"Page: {record['page']}\nFingerprint: {old}\nPage: a1/lesson-02\n{line}\n"):
+        assert verdict(current.replace(pair, wrong)) == ["must approve this "], wrong
     record["step_timestamps"]["ukrainian_check"] = "2026-12-25T15:30:00Z"
     path.write_text(json.dumps(record))
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
@@ -3743,13 +3751,11 @@ def test_case_4_22_live_verdict_must_approve_the_right_step_page_and_time(tmp_pa
     path = _settle_lesson(tmp_path, 5, 11)
     data = json.loads(path.read_text())
     comments = {
-        url: {"body": f"VERDICT: APPROVED\n{step} {data['page']} {data['fingerprint']}",
+        url: {"body": _verdict(step, data),
               "created_at": data["step_timestamps"][step]}
         for step, url in data["verdicts"].items()
     }
 
-    run = data["sound_check_run"]
-    comments[data["verdicts"]["final_read"]]["body"] += f"\nSound run: {run['run_id']} {data['sound_sha256']}"
 
     def check() -> list[str]:
         return tr.check_all(root=tmp_path, dist=dist, base_ref=None, verify_comments=True,
@@ -3780,13 +3786,11 @@ def test_repaired_lesson_ukrainian_verdict_precedes_the_repair(tmp_path: Path) -
     data["response_sha256"] = tr.sha256_bytes(data["response"].encode())
     path.write_text(json.dumps(data))
     comments = {
-        url: {"body": f"VERDICT: APPROVED\r\n{step} {data['page']} {old if step == 'ukrainian_check' else data['fingerprint']}",
+        url: {"body": _verdict(step, data, old if step == "ukrainian_check" else None).replace("\n", "\r\n"),
               "created_at": data["step_timestamps"][step]}
         for step, url in data["verdicts"].items()
     }
 
-    run = data["sound_check_run"]
-    comments[data["verdicts"]["final_read"]]["body"] += f"\nSound run: {run['run_id']} {data['sound_sha256']}"
 
     def check() -> list[str]:
         return tr.check_all(root=tmp_path, dist=dist, base_ref=None, verify_comments=True,
@@ -4083,14 +4087,12 @@ def test_case_4_07_old_owner_comment_cannot_be_redated_in_the_record(tmp_path: P
     data = json.loads(path.read_text())
     page_fp = f"{data['page']} {data['fingerprint']}"
     comments = {
-        url: {"body": f"VERDICT: APPROVED\n{step} {page_fp}", "created_at": data["step_timestamps"][step]}
+        url: {"body": _verdict(step, data), "created_at": data["step_timestamps"][step]}
         for step, url in data["verdicts"].items()
     }
     owner = {"author": "krisztiankoos", "body": f"Approved {page_fp}", "created_at": "2026-12-25T14:00:00Z"}
     comments[VALID_OWNER_COMMENT_URL] = owner
 
-    run = data["sound_check_run"]
-    comments[data["verdicts"]["final_read"]]["body"] += f"\nSound run: {run['run_id']} {data['sound_sha256']}"
 
     def check() -> list[str]:
         return tr.check_all(root=tmp_path, dist=dist, base_ref=None, verify_comments=True,
@@ -4216,7 +4218,7 @@ def test_case_3a_run_stamp_needs_independent_confirmation_in_the_final_verdict(t
     path = _settle_lesson(tmp_path, 5, 11)
     data = json.loads(path.read_text())
     comments = {
-        url: {"body": f"VERDICT: APPROVED\n{step} {data['page']} {data['fingerprint']}",
+        url: {"body": _verdict(step, data),
               "created_at": data["step_timestamps"][step]}
         for step, url in data["verdicts"].items()
     }
@@ -4225,9 +4227,12 @@ def test_case_3a_run_stamp_needs_independent_confirmation_in_the_final_verdict(t
         return tr.check_all(root=tmp_path, dist=dist, base_ref=None, verify_comments=True,
                             comment_fetcher=comments.__getitem__)[0]
 
-    assert check()
-    run = data["sound_check_run"]
-    comments[data["verdicts"]["final_read"]]["body"] += f"\nSound run: {run['run_id']} {data['sound_sha256']}"
+    final = comments[data["verdicts"]["final_read"]]
+    body = final["body"]
+    for sound in ("", "Sound run: another sha256-b64:other\n"):
+        final["body"] = re.sub(r"Sound run: .*\n", sound, body)
+        assert any("must confirm the main-server sound run" in fault for fault in check())
+    final["body"] = body
     assert check() == []
 
 
@@ -4354,8 +4359,7 @@ def test_n05_writer_attribution_cannot_pass_as_independent_review(tmp_path: Path
     workflow = json.loads(tr.workflow_path_for_page(data["page"], tmp_path).read_text())
     run = data["sound_check_run"]
     comments = {
-        url: {"body": f"VERDICT: APPROVED\n{step} {data['page']} {data['fingerprint']}\n"
-                      f"{name}: {data['reviewer']}\nSound run: {run['run_id']} {data['sound_sha256']}",
+        url: {"body": f"{_verdict(step, data)}{name}: {data['reviewer']}\n",
               "created_at": data["step_timestamps"][step]}
         for step, url in data["verdicts"].items()
     }
