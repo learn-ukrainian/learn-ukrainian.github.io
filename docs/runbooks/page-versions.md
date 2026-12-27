@@ -72,3 +72,18 @@ one page per pull request. CI checks the files and proof references. The
 publisher must run `.venv/bin/python -m scripts.review.page_versions --publication`
 and confirm the trusted result again before deployment. A refusal keeps
 the current site live.
+
+## What the first 1.0 still needed by hand
+
+A1 lesson 1 on 27 December 2026. This is the list that #14753 automates.
+
+1. Make the checkout complete (`git sparse-checkout disable`) and fetch `origin/main`.
+2. Look up which steps the publisher and the site prove. The Monitor does not show the two lists apart.
+3. Choose the kind (`correction` or `rewrite`), write the sentence and run `--prepare`.
+4. Run the two checks and read the difference: one file, the same `sha256`.
+5. Open the pull request with `Refs` to the page ticket that names the slug. Name a parent ticket in plain words.
+6. Order the Ukrainian reviews at that head. A code review does not count for a page.
+7. Wait for both verdicts and the CI, then enqueue and wait for the merge.
+8. Save the public page before the publication: text, sounds and pictures as checksums.
+9. Ask the coordinator to publish, and wait for the deployment.
+10. Save the public page again at 390 and 1280 pixels, compare, and record the look in another pull request.

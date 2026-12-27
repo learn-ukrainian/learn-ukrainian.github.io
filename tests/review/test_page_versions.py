@@ -395,6 +395,9 @@ def test_the_site_cannot_vouch_for_a_step_that_only_the_publisher_proves(step: s
     """A time typed into the page record must not replace a reading, verdict, sound run or approval."""
     page = "a1/lesson-01"
     workflow, rec = _lesson_1()
+    if step == "owner_read":
+        # A workflow that still requires owner approval needs the publisher's evidence.
+        next(s for s in workflow["steps"] if s["id"] == step)["required_for_publish"] = True
     rec["step_timestamps"][step] = "2026-12-26T22:45:57Z"
     result = {**LESSON_1, "steps": {k: v for k, v in LESSON_1["steps"].items() if k != step}}
     site = versions.site_steps(versions.ROOT, page, workflow, rec)
@@ -482,6 +485,52 @@ def test_later_live_check_cannot_invalidate_earlier_publication_result(tmp_path:
     assert versions.publication_proof(result, workflow, page, {}, before, site) == versions.publication_proof(
         result, workflow, page, {}, after, site
     )
+
+
+def test_existing_release_keeps_its_required_owner_receipt_when_the_workflow_changes(tmp_path: Path) -> None:
+    """Dropping the receipt from the snapshot invalidates the first published edition."""
+    from tests.review.test_teacher_read import _real_a1_lesson, _settle_lesson
+
+    page = "a1/lesson-01"
+    _real_a1_lesson(tmp_path, legacy_owner_gate=True)
+    _settle_lesson(tmp_path, 1, 11, owner_approved=True)
+    index = _record(tmp_path, page)
+    _commit(tmp_path, "Read before publication")
+    version = json.loads(index.read_bytes())
+    version["selected"].update(version="1.0", proof=_publisher(tmp_path, page))
+    _write(index, json.dumps(version))
+    _commit(tmp_path, "Release under the old workflow")
+    versions.teacher.workflow_path_for_page(page, tmp_path).write_bytes(versions.teacher.workflow_path_for_page(page).read_bytes())
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    owner = versions.teacher.owner_read_path(page, tmp_path)
+    owner.write_text(owner.read_text() + "\n")
+    errors, _ = versions.check(tmp_path, "HEAD", publication=True)
+    assert any("changed release inputs" in error for error in errors)
+
+
+def test_later_optional_owner_read_cannot_invalidate_a_released_edition(tmp_path: Path) -> None:
+    """A new post-publication receipt must not change the inputs of a promoted release."""
+    from tests.review.test_teacher_read import VALID_OWNER_COMMENT_URL, _real_a1_lesson, _settle_lesson
+
+    page = "a1/lesson-02"
+    dist = _real_a1_lesson(tmp_path, 2)
+    _settle_lesson(tmp_path, 2, 11)
+    _record(tmp_path, page)
+    _commit(tmp_path, "Release the lesson")
+    proof = _publisher(tmp_path, page)
+    index = tmp_path / versions.INDEX / page / "index.json"
+    version = json.loads(index.read_bytes())
+    version["selected"].update(version="1.0", proof=proof)
+    _write(index, json.dumps(version))
+    _commit(tmp_path, "Record version 1.0")
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+
+    _, faults = versions.teacher.record_owner_read(
+        page, approved_by="owner", recorded_at="2026-12-25T18:00:00Z",
+        source=VALID_OWNER_COMMENT_URL, root=tmp_path, dist=dist,
+    )
+    assert not faults, faults
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
 
 
 def _proved_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, list[str | None]]:
