@@ -48,7 +48,7 @@ export const recordings = {
   'phone-question': line('А но́мер телефо́ну?', 'And the phone number?'),
   give: line('Сім, нуль, два, ві́сім.', 'Seven, zero, two, eight.'),
   back: line('Сім, нуль, шість, ві́сім?', 'Seven, zero, six, eight?'),
-  correct: line('Ні, не шість, а два.', 'No, not six, two.'),
+  correct: line('Ні, не шість, а два.', 'No, two, not six.'),
 };
 type Key = keyof typeof recordings;
 const sound = (key: Key): ItemSound => ({
@@ -72,7 +72,7 @@ function hear([n, a, b]: number[], index: number) {
     host: { kind: 'audio' as const, label: `number ${index + 1}`, url: sound(numbers[n]).url },
     ...choices(options.map(String), String(n), options.map(i => i === n
       ? `${word(n)} means ${recordings[numbers[n]].en}.`
-      : `${i} is ${word(i)}. Anna said ${word(n)} (${n}).`), numbers[n]),
+      : `${i} is ${word(i)}.`), numbers[n]),
   };
 }
 
@@ -81,16 +81,16 @@ function count(n: number, a: number, b: number, why: string) {
   return {
     question: 'Скі́льки?', image: tray(n),
     ...choices(options.map(word), word(n), options.map(i =>
-      i === n ? why : `${word(i)} means ${recordings[numbers[i]].en}. ${why}`), numbers[n]),
+      i === n ? why : `${word(i)} means ${recordings[numbers[i]].en}.`), numbers[n]),
   };
 }
 
-function gap(n: number, position: number, other: string, why: string): FillInQuestionProps {
+function gap(n: number, position: number, other: string, why: string, whyNot: string): FillInQuestionProps {
   const spelling = bare(word(n));
   const answer = spelling[position];
   return {
     mode: 'orthography', sentence: spelling.slice(0, position) + '___' + spelling.slice(position + 1),
-    answer, options: [answer, other], sound: sound(numbers[n]), optionWhy: [why, why],
+    answer, options: [answer, other], sound: sound(numbers[n]), optionWhy: [why, whyNot],
   };
 }
 
@@ -104,8 +104,9 @@ function compare(screen: string, read: string) {
   return {
     question: `Screen **${screen}** · Caller **${read}**`,
     ...choices(options, places[mismatch] ?? 'They match', options.map((_, i) => {
-      if (i === 4 || i === mismatch) return why;
-      return screen[i] === read[i] ? `Both have ${screen[i]} here. ${why}` : `That digit changes too. ${why}`;
+      if (i === mismatch || (mismatch < 0 && i === 4)) return why;
+      if (i === 4) return 'At least one digit is different.';
+      return screen[i] === read[i] ? `Both have ${screen[i]} here.` : 'That digit changes too, but an earlier one has already changed.';
     }), mismatch < 0 ? 'tak' : numbers[+read[mismatch]]),
   };
 }
@@ -126,7 +127,7 @@ export const lesson: Lesson = {
     scene: cover,
     lead: '{dobryi-vechir} Good evening!',
     text: [
-      'The map is finished. Olena takes a photo of it, and Nina would like a copy. There are two people called Nina in the evening class. Which one should get the photo?',
+      'The class has finished drawing a map. Olena takes a photo of it, and Nina would like a copy. There are two people called Nina in the evening class. Which one should get the photo?',
       'You’ll need a pencil and paper. All the phone numbers here are made up, and you’ll see only the last four digits.',
     ],
   },
@@ -151,7 +152,7 @@ export const lesson: Lesson = {
         { table: [['Olena', '{and-ukrainian}', 'And Ukrainian?'], ['Nina', '{little}', 'A little.']] },
         { p: 'Nina holds up her phone. “My phone” is **мій телефо́н**. On Olena’s screen the {foto} (“photo”) helps her pick the right Nina. Below the name, {mobilnyi} means “mobile”.' },
         { pictures: [contact('••••')] },
-        { p: 'The picture on the classroom wall has a family of three. How far can you count in Ukrainian from memory?' },
+        { p: 'On the classroom wall there’s a picture of three animals. How far can you count in Ukrainian from memory?' },
         { scene: scene('three-sheep') },
         { exercise: {
           kind: 'match', name: 'One, two, three',
@@ -167,7 +168,7 @@ export const lesson: Lesson = {
     {
       id: 'main-text', title: 'Before Olena sends the photo',
       blocks: [
-        { p: 'The digits are still covered. Nina gives the number, and Olena reads it back. Where does Olena’s version first differ? A finger under each word will help. What would you say in Nina’s place?' },
+        { p: 'The digits are still covered. Nina gives the number, and Olena reads it back. Where does Olena’s version first differ? It helps to follow each line with a finger and pause at the first difference. What would you say in Nina’s place?' },
         { table: [
           ['Olena', '**Яки́й но́мер телефо́ну?**'],
           ['Nina', '**Сім, нуль, два, оди́н.**'],
@@ -179,8 +180,8 @@ export const lesson: Lesson = {
           ['Olena', '**Сім, нуль, два, оди́н?**'],
           ['Nina', '**Так, дя́кую!**'],
         ] },
-        { p: 'Olena asked “What’s the phone number?” Nina said seven, zero, two, one. Olena read back seven, zero, three, one. The third digit would have sent the photo to someone else.' },
-        { p: 'Nina’s {ni} means “no”. Then she puts {ne} (“not”) before the wrong digit and **а** before the right one. “No, not three, two.” Olena tries again. This time Nina says “Yes, thank you!”' },
+        { p: 'Olena asked “What’s the phone number?” Nina said seven, zero, two, one. Olena read back seven, zero, three, one. One wrong digit could send the photo to someone else.' },
+        { p: 'Nina’s {ni} means “no”. Then she puts {ne} (“not”) before the wrong digit and **а** before the right one. “No, two, not three.” Olena changes the third digit and tries again. This time Nina says “Yes, thank you!”' },
       ],
     },
     {
@@ -213,7 +214,7 @@ export const lesson: Lesson = {
       id: 'digits', title: 'A number one digit at a time',
       blocks: [
         { pictures: [contact('7021')] },
-        { p: 'Olena has the right number now. In her question, **но́мер телефо́ну** means “phone number”. It’s useful to remember the two words together. The word for “phone” on its own is {telefon}.' },
+        { p: 'Olena has the right number now. In her question, **но́мер телефо́ну** means “phone number”. It’s useful to remember the two words together. On its own, “phone” is {telefon}. That’s the form in **мій телефо́н** (“my phone”).' },
         { p: 'Of the four forms you met in the last lesson, the first goes with {nomer} (“number”).' },
         { list: cards('which') },
         { table: [
@@ -223,14 +224,14 @@ export const lesson: Lesson = {
         { p: 'Ten can tell you how many contacts there are. In a phone number each place holds a single digit from zero to nine. Even if you see 1 followed by 0, that’s **оди́н, нуль**. Leaving out a zero changes the number.' },
         { heading: 'Two words with an apostrophe' },
         { words: cards('piat', 'deviat') },
-        { p: "The apostrophe goes just before **я** in both words. In **п'ять** it follows **п**. In **де́в'ять** it follows **в**. The little stroke above **е** marks stress and disappears in everyday writing. The apostrophe stays." },
+        { p: "The apostrophe keeps **я** separate from the consonant before it. It goes just before **я** in both words. In **п'ять** it follows **п**. In **де́в'ять** it follows **в**. The little stroke above **е** marks stress and disappears in everyday writing. The apostrophe stays." },
         { exercise: {
           kind: 'fill-in', name: 'One missing character', instruction: 'Choose the letter or apostrophe that completes each word.',
           items: [
-            gap(5, 1, 'ь', "In п'ять the apostrophe separates п and я. The soft sign comes at the end."),
-            gap(9, 3, 'і', "In де́в'ять the apostrophe goes between в and я."),
-            gap(4, 3, 'і', 'Both vowels after т in чоти́ри are и. The first carries the stress.'),
-            gap(8, 1, 'и', 'Both vowels in ві́сім are і. Each has a dot.'),
+            gap(5, 1, 'ь', "In п'ять the apostrophe separates п and я.", "The soft sign comes at the end of this word."),
+            gap(9, 3, 'і', "In де́в'ять the apostrophe goes between в and я.", "There’s no і in the word for nine."),
+            gap(4, 3, 'і', 'Both vowels after т in чоти́ри are и.', 'Here the missing vowel is the same as the last letter.'),
+            gap(8, 1, 'и', 'Both vowels in ві́сім are і.', 'The letter и has no dot. Here you need a dot.'),
           ],
         } },
       ],
@@ -241,7 +242,7 @@ export const lesson: Lesson = {
         { p: 'This time the numbers come in a different order. A good way to check your listening is to jot down each figure before you spell the word. At the end you should have every number from 0 to 10 once.' },
         { exercise: {
           kind: 'type', name: 'Eleven words', instruction: 'Listen and type the Ukrainian word. Leave off stress marks. Use the apostrophe key for five and nine.',
-          items: dictation, rows: [["'", 'у', 'е', 'н', 'ш'], ['і', 'в', 'а', 'п', 'р', 'о', 'л', 'д'], ['я', 'ч', 'с', 'м', 'и', 'т', 'ь']],
+          items: dictation, rows: [["'", 'у', 'е', 'н', 'ш'], ['і', 'в', 'а', 'п', 'р'], ['о', 'л', 'д', 'я', 'ч'], ['с', 'м', 'и', 'т', 'ь']],
         } },
       ],
     },
@@ -287,7 +288,7 @@ export const lesson: Lesson = {
           explanation: 'The question asks for the number. You give 7028. The other person says six instead of two in third place, so you correct the six.',
         } },
         { heading: 'Can the photo go now?' },
-        { p: 'Back in the evening class, you’re Nina. Your number ends in 7021. Can you answer Olena aloud before you read Nina’s lines below?' },
+        { p: 'Back in the evening class, you’re Nina. Your number ends in 7021. Give the digits, correct a mistake, then confirm the number when it’s right. Can you answer Olena aloud before you read Nina’s lines below?' },
         { table: [['Olena', '**Яки́й но́мер телефо́ну?**'], ['Olena', '**Сім, нуль, три, оди́н?**'], ['Olena', '**Сім, нуль, два, оди́н?**']] },
         { p: 'After the last reply you can say {do-pobachennia} (“Goodbye!”).' },
         { heading: 'Nina’s lines' },

@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-13",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-27",
+    "change": "We added a lesson on checking a phone number.",
+    "sha256": "3f0066d5ba5b450cdcb43cf60d61ea7beb1beea4fc6c6b33f455084edb27866d"
+  },
+  "kept": []
+}
