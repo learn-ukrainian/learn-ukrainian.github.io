@@ -2,10 +2,18 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-06",
   "selected": {
-    "version": "0.9",
+    "version": "draft of 1.1",
     "date": "2026-12-27",
-    "change": "First edition of the lesson on the whole alphabet.",
-    "sha256": "dc00b5ca677c84c01952b39419d396f9fd2badc733fcd4e6b1c2e4748c7138fc"
+    "change": "You can hear the questions about the photos and Mariia’s replies in full.",
+    "sha256": "d6257a45df1a965eded57f1d37460985719791a83a851d59b47ed952e98c744d"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "First edition of the lesson on the whole alphabet.",
+      "sha256": "dc00b5ca677c84c01952b39419d396f9fd2badc733fcd4e6b1c2e4748c7138fc",
+      "state": "former"
+    }
+  ]
 }

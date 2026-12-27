@@ -2,10 +2,18 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-05",
   "selected": {
-    "version": "0.9",
+    "version": "draft of 1.1",
     "date": "2026-12-27",
-    "change": "The first edition follows Mariia to a magazine’s sign-up table.",
-    "sha256": "d3b40e8dfb5ef290e7a59faf522b0c06b34a41b0908792e7a552abf4608f9789"
+    "change": "You can hear every line at the magazine table and replay whole answers.",
+    "sha256": "ab43e28da493b7c7f1a673c61d8a683e8674303e8c4398f431c512dd3ec146f3"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "The first edition follows Mariia to a magazine’s sign-up table.",
+      "sha256": "d3b40e8dfb5ef290e7a59faf522b0c06b34a41b0908792e7a552abf4608f9789",
+      "state": "former"
+    }
+  ]
 }

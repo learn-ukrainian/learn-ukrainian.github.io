@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { letterImage } from '../../src/components/letterStrokes';
 import { numberExercises, parseProse } from '../../src/trail-post/lesson/lesson';
-import { lesson } from '../../src/data/a1/lessons/lesson-05/lesson';
+import { lesson, recordings } from '../../src/data/a1/lessons/lesson-05/lesson';
 
 const exercises = [...numberExercises(lesson).keys()].flatMap(block => 'exercise' in block ? [block.exercise] : []);
 const bare = (text: string) => text.replaceAll('́', '').toLowerCase();
@@ -13,9 +13,9 @@ const choices = (n: number) => {
     expect(new Set(optionWhy).size).toBe(options.length);
     const correct = options.filter(option => option.correct);
     expect(correct).toHaveLength(1);
-    if (['Повторі́ть, будь ла́ска.', 'Ки́єві'].includes(correct[0].text)) expect(sounds).toBeUndefined();
-    else expect(sounds?.[0].text).toBe(correct[0].text);
-    return correct[0].text;
+    const heard = sounds![0].text;
+    expect(` ${heard.replace(/[.!?]/g, '')} `).toContain(` ${correct[0].text.replace(/[.!?]/g, '')} `);
+    return [correct[0].text, heard];
   });
 };
 
@@ -26,26 +26,24 @@ describe('At the magazine table', () => {
     const [request, ...editor] = opening.questions!;
     expect(request.question).toContain('Повторі́ть, будь ла́ска.');
     expect(request.host).toBeUndefined();
-    expect(request.sounds).toBeUndefined();
+    expect(request.sounds![0].text).toBe('Повторі́ть, будь ла́ска.');
     expect(editor.map(q => q.sounds![0].text)).toEqual(['Як вас зва́ти?', 'Дя́кую!']);
     for (const q of editor) expect(q.host?.url).toBe(q.sounds![0].url);
     for (const q of opening.questions!) {
       expect(q.options.map(o => o.text).join(' ')).not.toMatch(/[а-яіїєґ]/i);
     }
-    expect(choices(11)).toEqual(['Повторі́ть, будь ла́ска.', 'Марі́я', 'Ки́єві', 'Ду́же дя́кую!']);
-    expect(choices(12)).toEqual(['дру́зі', 'журна́л', 'шко́ла', 'село́']);
+    expect(choices(11)).toEqual([
+      ['Повторі́ть, будь ла́ска.', 'Повторі́ть, будь ла́ска.'], ['Марі́я', 'Мене́ зва́ти Марі́я.'], ['Ки́єві', 'Я живу́ в Ки́єві.'], ['Ду́же дя́кую!', 'Ду́же дя́кую!'],
+    ]);
+    expect(choices(12).map(([answer]) => answer)).toEqual(['дру́зі', 'журна́л', 'шко́ла', 'село́']);
   });
 
   it('keeps the label and the city in the sentence in the right gaps, even when both choices are offered', () => {
     const map = exercises[6];
     if (map.kind !== 'fill-in') throw new Error('Missing map practice');
-    expect(map.items!.map(item => item.answer)).toEqual(['Ки́їв', 'Ки́єві']);
+    expect(map.items!.map(item => [item.answer, item.sound?.text])).toEqual([['Ки́їв', 'Ки́їв'], ['Ки́єві', 'Я живу́ в Ки́єві.']]);
     for (const item of map.items!) {
-      const completed = item.sentence.replace('___', item.answer);
-      if (item.answer === 'Ки́єві') {
-        expect(completed).toBe('Ки́єві');
-        expect(item.sound).toBeUndefined();
-      } else expect(completed).toBe(item.sound?.text);
+      expect(item.sound?.text).toBe(item.sentence.replace('___', item.answer));
       expect(item.options).toContain('Ки́їв');
       expect(item.options).toContain('Ки́єві');
       expect(item.optionWhy?.length).toBe(item.options?.length);
@@ -86,20 +84,22 @@ describe('At the magazine table', () => {
     const task = exercises[9];
     if (task.kind !== 'order') throw new Error('Missing conversation');
     const lines = task.correct_order.map(index => task.items[index]);
-    expect(lines).toEqual(['До́брий день!', 'Як вас зва́ти?', 'Мене́ зва́ти …', 'До поба́чення!']);
-    for (const line of lines) expect(task.sounds?.[line]).toBe(Object.values(lesson.sounds).find(s => s.text === line)!.url);
+    expect(lines).toEqual(['До́брий день!', 'Як вас зва́ти?', 'Мене́ зва́ти Марі́я.', 'До поба́чення!']);
+    for (const line of lines) expect(Object.values(lesson.sounds).filter(s => s.text === line).map(s => s.url)).toContain(task.sounds?.[line]);
   });
 
-  it('keeps printed replies in the conversation without offering unusable recordings', () => {
-    const lines = lesson.parts.find(part => part.id === 'main-text')!.blocks
-      .flatMap(block => 'table' in block ? block.table : [])
-      .filter(([speaker]) => speaker === 'Mariia')
-      .flatMap(([, line]) => parseProse(line, lesson.sounds))
-      .flatMap(token => token.type === 'uk' ? [token.text] : []);
-    expect(lines).toContain('Повторі́ть, будь ла́ска.');
-    expect(lines).toContain('Я живу́ в Ки́єві.');
-    for (const sound of Object.values(lesson.sounds)) {
-      expect(sound.url).not.toMatch(/\/(repeat|city|kyievi|diakuvaty|zhyty)\.mp3$/);
+  it('cannot leave a line of the conversation silent, or give the editor and Mariia the same voice', () => {
+    const voices: Record<string, string> = { Editor: 'computer-Zephyr', Mariia: 'computer-Leda' };
+    const rows = lesson.parts.find(part => part.id === 'main-text')!.blocks.flatMap(block => 'table' in block ? block.table : []);
+    expect(rows).toHaveLength(8);
+    for (const [speaker, line] of rows) {
+      const tokens = parseProse(line, lesson.sounds).filter(token => token.type !== 'text' || token.text.trim());
+      expect(tokens.length).toBeGreaterThan(0);
+      for (const token of tokens) {
+        if (token.type !== 'sound') throw new Error(`Nobody says “${line}”`);
+        const key = token.sound.url.split('/').at(-1)!.replace('.mp3', '') as keyof typeof recordings;
+        expect(recordings[key].voice).toBe(voices[speaker]);
+      }
     }
   });
 

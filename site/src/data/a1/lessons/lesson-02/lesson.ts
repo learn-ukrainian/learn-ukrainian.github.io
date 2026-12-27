@@ -16,7 +16,7 @@ import { chest, wall } from './scenes';
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
 const honchar = 'https://honchar.org.ua/collections/detail/';
-type Computer = 'computer-story' | 'computer-olena' | 'computer-nina' | 'computer-dad';
+type Computer = 'computer-Leda' | 'computer-Zephyr' | 'computer-Puck';
 type Voice = 'anna' | 'halia' | 'zhenia' | 'podorozhi' | Computer;
 interface Recording { uk: string; en: string; voice: Voice; source: string }
 const by = (voice: Voice, base: string) => (uk: string, en: string, source: string): Recording =>
@@ -24,13 +24,14 @@ const by = (voice: Voice, base: string) => (uk: string, en: string, source: stri
 const ohoiko = by('anna', anna);
 const halia = by('halia', `${commons}Uk-`);
 const zhenia = by('zhenia', `${commons}Uk-`);
-/** Whole lines that no person has recorded freely: plans/a1-course/lessons/lesson-02/make_lines.py made them. */
-const holos = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
-const line = (voice: Computer) => (uk: string, en: string): Recording => ({ uk, en, voice, source: holos });
-const story = line('computer-story');
-const olena = line('computer-olena');
-const nina = line('computer-nina');
-const dad = line('computer-dad');
+/** Whole lines that no person has recorded freely: see docs/runbooks/computer-voice.md. */
+const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
+const line = (voice: Computer) => (uk: string, en: string): Recording => ({ uk, en, voice, source: gemini });
+const story = line('computer-Leda');
+const olena = line('computer-Leda');
+const guest = line('computer-Zephyr');
+const nina = line('computer-Zephyr');
+const dad = line('computer-Puck');
 
 /** The key is the file name in site/public/audio/a1/lesson-02. */
 export const own = {
@@ -50,6 +51,22 @@ export const own = {
   nina: zhenia('Ні́на', 'Nina', 'Ніна.ogg'),
   // Five lines of a free course, whole and unchanged, as its licence asks. The page does not write them down.
   podorozhi: by('podorozhi', 'https://podorozhiua.com/')('Оди́н. Це метро́. Два. Я Окса́на. До́брого дня! Три. Це банк. Чоти́ри. Приві́т! Я Лука. П’ять. Це о́пера.', 'five short lines', '1-0/1-3m/'),
+  'olena-hi': olena('Приві́т!', 'Hi!'),
+  'guest-hi': guest('Приві́т!', 'Hi!'),
+  'guest-thanks': guest('Дя́кую!', 'Thank you!'),
+  'olena-offer': olena('Будь ла́ска!', 'Here you are!'),
+  'juice': story('Це сік.', 'This is juice.'),
+  'is-this-cat': nina('Це кіт?', 'Is this a cat?'),
+  'no-not-cat': story('Ні, це не кіт.', 'No, this isn’t a cat.'),
+  'not-juice': story('Це не сік.', 'This isn’t juice.'),
+  'no-nina': story('Ні, це Ні́на.', 'No, this is Nina.'),
+  'dad-not-here': story('Та́то не тут.', 'Dad isn’t here.'),
+  'no-cat-there': story('Ні, кіт там.', 'No, the cat is there.'),
+  'mum-here': story('Ма́ма тут.', 'Mum’s here.'),
+  'the-cat': story('Це кіт!', 'It’s the cat!'),
+  'not-cat': story('Це не кіт.', 'This isn’t a cat.'),
+  'this-mum': story('Це ма́ма', 'This is Mum'),
+  'dad-there': story('Та́то там.', 'Dad’s over there.'),
   cat: story('Це кіт.', 'This is a cat.'),
   'olena-and-nina': story('Це Оле́на, а це Ні́на.', 'This is Olena, and this is Nina.'),
   'mum-is-here-story': story('Ма́ма тут, а та́то там.', 'Mum is here, and Dad is over there.'),
@@ -171,29 +188,29 @@ export const exercises = {
   pictures: [
     fits(picture('cat'), 'An animal with whiskers, two pointed ears and a long tail', 'cat',
       [['Це кіт.', true, 'кіт is a cat.'], ['Це сік.', false, 'сік is juice.'], ['Це мак.', false, 'мак is a poppy.']]),
-    fits(picture('juice'), 'A full glass with a straw and a slice of orange', 'sik', [
+    fits(picture('juice'), 'A full glass with a straw and a slice of orange', 'juice', [
       ['Це не сік.', false, 'With не, the sentence means “This isn’t juice.”'], ['Це сік.', true, 'сік means “juice”, which is what’s in the glass.'],
       ['Це село́.', false, 'село́ means “village”.'],
     ]),
     ask('Nina asks **Це кіт?** Which answer is right?', [
       ['Так, це кіт.', false, 'Так is “yes”, but the picture shows a poppy.'], ['Ні, це не кіт.', true, '“No, this isn’t a cat.” It’s a poppy.'],
       ['Ні, це не мак.', false, 'This says “No, this isn’t a poppy.” But it is one.'],
-    ], said('a-poppy'), { image: { src: picture('poppy'), alt: 'A red flower with four petals and a dark centre' } }),
+    ], said('no-not-cat', 'is-this-cat', 'a-poppy'), { image: { src: picture('poppy'), alt: 'A red flower with four petals and a dark centre' } }),
     fits(picture('village'), 'Three white cottages with thatched roofs among green hills', 'a-village',
       [['Це кіно́.', false, 'кіно́ is a cinema.'], ['Це мак.', false, 'мак is a flower.'], ['Це село́.', true, 'село́ is a village.']]),
   ],
   niOrNe: [
-    ask('This isn’t juice. **Це … сік.**', [['ні', false, 'ні means “no”. Here we need “not”.'], ['не', true, 'не goes just before the word for “juice”.']], said('ne')),
-    ask('No, this is Nina. **…, це Ні́на.**', [['Ні', true, 'Ні is the answer “no”.'], ['Не', false, 'Не means “not”. Here the speaker is answering “no”.']], said('ni')),
-    ask('Dad isn’t here. **Та́то … тут.**', [['не', true, 'не before тут gives “not here”.'], ['ні', false, 'ні would answer a question with “no”.']], said('ne')),
-    ask('No, the cat is there. **…, кіт там.**', [['Не', false, 'Не means “not”. Here the speaker answers “no”.'], ['Ні', true, 'Ні means “no”. The rest tells us where the cat is.']], said('ni')),
+    ask('This isn’t juice. **Це … сік.**', [['ні', false, 'ні means “no”. Here we need “not”.'], ['не', true, 'не goes just before the word for “juice”.']], said('not-juice')),
+    ask('No, this is Nina. **…, це Ні́на.**', [['Ні', true, 'Ні is the answer “no”.'], ['Не', false, 'Не means “not”. Here the speaker is answering “no”.']], said('no-nina')),
+    ask('Dad isn’t here. **Та́то … тут.**', [['не', true, 'не before тут gives “not here”.'], ['ні', false, 'ні would answer a question with “no”.']], said('dad-not-here')),
+    ask('No, the cat is there. **…, кіт там.**', [['Не', false, 'Не means “not”. Here the speaker answers “no”.'], ['Ні', true, 'Ні means “no”. The rest tells us where the cat is.']], said('no-cat-there')),
   ],
   evening: [
-    ask('Who is close by?', [['ма́ма', true, 'Ма́ма тут. Mum’s here.'], ['та́то', false, 'Та́то там. Dad’s over there.']], said('mama')),
-    ask('Which word ends Olena’s first answer?', [['кіт', false, 'кіт comes later, in the last sentence.'], ['сік', true, 'Так, це сік. Yes, this is juice.']], said('sik')),
+    ask('Who is close by?', [['ма́ма', true, 'Ма́ма тут. Mum’s here.'], ['та́то', false, 'Та́то там. Dad’s over there.']], said('mum-here', 'dad-there')),
+    ask('Which word ends Olena’s first answer?', [['кіт', false, 'кіт comes later, in the last sentence.'], ['сік', true, 'Так, це сік. Yes, this is juice.']], said('yes-juice')),
     ask('What do they name last?', [
       ['сік', false, 'Це не сік. It isn’t juice.'], ['село́', false, 'The village is in the picture on the wall, not in this story.'], ['кіт', true, 'Це кіт! The cat comes last.'],
-    ], said('kit')),
+    ], said('the-cat')),
   ],
   city: [
     inTheCity('Which place do you hear after **це** in the first line?', 'metro', [
@@ -215,7 +232,8 @@ export const exercises = {
       ['diakuiu', 'Дя́кую!', false, NOTE.thanks], ['bud-laska', 'Будь ла́ска!', false, 'Будь ла́ска! is “please”, “here you are” or “you’re welcome”, not a greeting.'], ['pryvit', 'Приві́т!', true, NOTE.hi],
     ]),
   ],
-  talk: ([['Olena', 'pryvit', 'Hi!'], ['You', 'pryvit', 'Hi!'], ['Olena', 'bud-laska', 'Here you are!'], ['You', 'diakuiu', 'Thank you!'], ['Olena', 'you-are-welcome', 'You’re welcome!']] as [string, Key, string][])
+  talk: ([['Olena', 'olena-hi', 'Hi!'], ['You', 'guest-hi', 'Hi!'], ['Olena', 'olena-offer', 'Here you are!'],
+    ['You', 'guest-thanks', 'Thank you!'], ['Olena', 'olena-offer', 'You’re welcome!']] as [string, Key, string][])
     .map(([speaker, key, translationEn]) => ({ speaker, text: recordings[key].uk, translationEn, audioUrl: url(key) })),
   writeGuide: { letters: letterGuides('І', 'Л', 'Ц', 'Н', 'С', 'Е'), words: ['кіт', 'це', 'село'] },
   write: {
@@ -229,7 +247,7 @@ export const exercises = {
     ask('In which word is **С** soft?', [['село́', false, 'Before е it’s hard.'], ['сік', true, 'Before і it’s soft.']], said('sik')),
     ask('Which sentence means “This isn’t a cat”?', [
       ['Ні, це кіт.', false, 'This says “No, this is a cat.”'], ['Це кіт?', false, 'This asks “Is this a cat?”'], ['Це не кіт.', true, 'не before кіт gives “not a cat”.'],
-    ], said('ne')),
+    ], said('not-cat')),
     ask('Which word do you hear?', [
       ['не', true, 'The vowel is е, so the first consonant is hard.'], ['ні', false, 'With і the first consonant would be soft. You heard the hard one.'],
     ], said('ne'), hear('ne', 'question 4')),
@@ -341,7 +359,7 @@ export const lesson: Lesson = {
         { scene: wall },
         { table: [turn('Olena', 'a-village'), turn('Nina', 'and-this'), turn('Olena', 'a-poppy')] },
         { p: 'At the start of a question, **А** moves on to the next thing. So **А це?** is “And this?”' },
-        { p: 'You might say **Це ма́ма** as you show someone a family photo, or **Це не сік** if they mistake your coffee for juice.' },
+        { p: 'You might say {this-mum} as you show someone a family photo, or **Це не сік** if they mistake your coffee for juice.' },
         { heading: 'Exercises' },
         { exercise: { kind: 'quiz', name: 'What’s in the picture?', instruction: 'Choose the sentence that fits.', questions: exercises.pictures } },
         { exercise: { kind: 'quiz', name: 'Ні or не?', instruction: 'Choose the missing word.', questions: exercises.niOrNe } },
@@ -365,7 +383,7 @@ export const lesson: Lesson = {
       id: 'thank-you',
       title: 'Thank you',
       blocks: [
-        { p: 'Olena hands Nina a glass of juice and says {bud-laska} “Here you are.” Nina replies {diakuiu} “Thank you.” Olena says {you-are-welcome} again. This time it means “You’re welcome.”' },
+        { p: 'Olena hands Nina a glass of juice and says {olena-offer} “Here you are.” Nina replies {guest-thanks} “Thank you.” Olena says {olena-offer} again. This time it means “You’re welcome.”' },
         { p: 'It can also mean “please”. At a café, {juice-please} (“Juice, please”) is all you need to place an order.' },
         { p: 'You can learn both phrases by ear before you know all the letters.' },
         { list: cards('diakuiu', 'bud-laska', 'you-are-welcome') },
@@ -406,9 +424,9 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `People read all the single words and the phrases of thanks. Anna Ohoiko of [Ukrainian Lessons](${anna}) reads most of them. They come from her pages about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
+      `People read the single words and the phrases in the word list. Anna Ohoiko of [Ukrainian Lessons](${anna}) reads most of them. They come from her pages about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
       `Two people recorded words for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Nicolas Vion made these recordings with them. All these recordings were trimmed for the lesson.`,
-      `The whole sentences outside exercise 10 are in a computer-made voice, because no free recording of a person saying them was found. Olena, Nina, Dad and the storyteller have a voice each. They were made with [HolosTTS](https://huggingface.co/patriotyk/HolosTTS) from [free Ukrainian voices](${holos}) ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `Some of the sentences are read by three computer-made voices from [Google Gemini](${gemini}), called Leda, Zephyr and Puck.`,
       `The five lines in exercise 10 are the unchanged recording from [PodorozhiUA](${recordings.podorozhi.source}) by Alla Nedashkivska and Olena Sivachenko ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)).`,
       `The cat sits on [a painted chest](${honchar}2964) used in the Chernivtsi region. The windmill follows [a decorated egg](${honchar}1083) from Novyi Dorohyn. Both are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
     ],

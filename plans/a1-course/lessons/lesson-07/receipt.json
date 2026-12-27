@@ -66,15 +66,14 @@
  },
  "sound_recorded_at": "2026-12-27T11:25:31+00:00",
  "links": {
+  "https://ai.google.dev/gemini-api/docs/speech-generation": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%BA%D0%B0%D1%84%D0%B5.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D1%83%D0%B2%D0%B0%D0%B3%D0%B0.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D1%89%D0%B5.ogg": { "status": 200 },
   "https://creativecommons.org/licenses/by-sa/4.0/": { "status": 200 },
   "https://creativecommons.org/licenses/by/3.0/us/": { "status": 200 },
-  "https://creativecommons.org/publicdomain/zero/1.0/": { "status": 200 },
   "https://honchar.org.ua/collections/detail/1357": { "status": 200 },
   "https://honchar.org.ua/collections/detail/2264": { "status": 200 },
-  "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0": { "status": 200 },
   "https://www.ukrainianlessons.com/": { "status": 200 },
   "https://www.ukrainianlessons.com/fmu18/": { "status": 200 },
   "https://www.ukrainianlessons.com/fmu43/": { "status": 200 },
@@ -84,6 +83,5 @@
   "https://www.ukrainianlessons.com/ph-places/": { "status": 200 },
   "https://www.ukrainianlessons.com/ukrainian-national-symbols/": { "status": 200 }
  },
- "in_print": { "ВХІД ВИХІД": "The two signs have no matched pair in one voice. Read the letters on the doors.", "ВИХІД ВХІД": "The same signs exchange places without a matched recording.", "Кафе́ відчи́нено?": "No continuous question in the same voice as the statement and exclamation.", "Кафе́ відчи́нено!": "No continuous exclamation in the same voice as the question and statement.", "Кафе́ відчи́нено.": "No continuous statement in the same voice as the question and exclamation.", "Це ви́хід.": "No continuous take of the sentence. Two separate words cannot model its rhythm." },
  "sound_check_run": { "run_id": "9a72a569f7ab47ccadc1ec132b00ce04", "runner": "lead1-snd07c", "host": "main-server", "recorded_at": "2026-12-27T11:25:31+00:00", "sound_sha256": "sha256-b64:Mt3cHgnB18bEdRS2pnSGfVawdeI5GVMyaqK5GrPKmaU", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }

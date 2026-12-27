@@ -1,15 +1,34 @@
 file	text	speaker	original	same	another word
-entry	Це вхід.	female-mezzo-senior-warm	https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0	—	—
-entry-ask	Тут вхід?	female-mezzo-senior-warm	https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0	—	—
-photo	Що це? Це фо́то.	female-mezzo-senior-warm	https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0	—	—
+entry	Це вхід.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+entry-ask	Тут вхід?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+photo	Що це? Це фо́то.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 vidchyneno	відчи́нено	Anna Ohoiko	https://www.buzzsprout.com/1370695/episodes/6459307-fmu-1-18-vocabulary-booster-shopping-vocabulary-in-ukrainian-5-minute-ukrainian.mp3 (39.2–40.8 s)	—	—
 vykhid	ви́хід	Anna Ohoiko	https://www.buzzsprout.com/1370695/episodes/8050345-fmu-1-43-how-to-describe-your-house-apartment-in-ukrainian-5-minute-ukrainian.mp3 (242.5–243.6 s)	—	—
 zachyneno	зачи́нено	Anna Ohoiko	https://www.buzzsprout.com/1370695/episodes/6459307-fmu-1-18-vocabulary-booster-shopping-vocabulary-in-ukrainian-5-minute-ukrainian.mp3 (49.8–51.0 s)	—	—
 	пали́ти	no recording	Stressed и is too close to і in the available takes.	—	—
 	кури́ти	no recording	Stressed и is too close to і in the available takes.	—	—
-	ВХІД ВИХІД	no recording	The two signs have no matched pair in one voice. Read the letters on the doors.	—	—
-	ВИХІД ВХІД	no recording	The same signs exchange places without a matched recording.	—	—
-	Кафе́ відчи́нено?	no recording	No continuous question in the same voice as the statement and exclamation.	—	—
-	Кафе́ відчи́нено!	no recording	No continuous exclamation in the same voice as the question and statement.	—	—
-	Кафе́ відчи́нено.	no recording	No continuous statement in the same voice as the question and exclamation.	—	—
-	Це ви́хід.	no recording	No continuous take of the sentence. Two separate words cannot model its rhythm.	—	—
+exit-here	ВИ́ХІД тут	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+entry-there	ВХІД там	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+exit-there	ВИ́ХІД там	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+entry-here	ВХІД тут	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+cafe-open	Кафе́ відчи́нено.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+cafe-question	Кафе́ відчи́нено?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+cafe-news	Кафе́ відчи́нено!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+no-kuryty	Не кури́ти!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+no-palyty	Не пали́ти!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+no-exit	Ні, це ви́хід.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+door-there	Вхід там.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+yes-open	Так, відчи́нено.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+hello-door	До́брий день! Це вхід?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+where-toilet	А де тут туале́т?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+many-thanks	Ду́же дя́кую!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+exit	Це ви́хід.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+what-this	Що це?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+this-borshch	Це борщ.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+is-entry	Це вхід?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+wrong-door	Ні, це ви́хід. Вхід там.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+still-closed	Ще зачи́нено.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+shop-open	Магази́н відчи́нено.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+shop-closed	Магази́н зачи́нено.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+thanks-open	Дя́кую! Кафе́ відчи́нено?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+over-there	Там.	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—

@@ -901,6 +901,24 @@ def test_find_lessons_reads_public_a1_lesson_and_skips_preview_redirect(tmp_path
     assert check.find_lessons(dist, data) == {1: [public_page]}
 
 
+def test_new_holos_take_rejected_without_a_known_digest(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Re-encoding a retired voice changes its hash but leaves the source in the lesson."""
+    clip = tmp_path / "dist" / SOUND.lstrip("/")
+    clip.parent.mkdir(parents=True)
+    clip.write_bytes(b"new encoding")
+    with patch.object(check, "sources", return_value={"x": {"source": sound.COMPUTER}}):
+        code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS))
+    assert code == 1 and SOUND in out and "HolosTTS" in out
+
+
+def test_renamed_holos_recording_rejected_even_with_new_credits(tmp_path: Path) -> None:
+    """The original lesson 2 cat clip reappears in another lesson under a new name."""
+    address = "/audio/a1/lesson-04/renamed.mp3"
+    receipt = {address: {"sha256": "ce57127d0a61bcc3c87fb31ecb7996638544323f621b86f1676eb169ef7b147a"}}
+    faults = check._bad_recording_faults(4, tmp_path, receipt, "changed", {})
+    assert any(f.place == address and "HolosTTS" in f.reason for f in faults)
+
+
 def test_known_bad_recording_hash_refused_in_other_lessons(tmp_path: Path) -> None:
     """Defect class: a recording known to be wrong (dym.mp3 or kyiv.mp3) is copied under another name into lesson 4."""
     bad_sha = next(iter(check.BAD_RECORDING_HASHES))

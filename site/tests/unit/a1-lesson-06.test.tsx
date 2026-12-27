@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { lesson } from '@site/src/data/a1/lessons/lesson-06/lesson';
+import { lesson, recordings } from '@site/src/data/a1/lessons/lesson-06/lesson';
 import { parseProse, type LessonExercise } from '@site/src/trail-post/lesson/lesson';
 
 const blocks = lesson.parts.flatMap(part => part.blocks);
@@ -46,6 +46,30 @@ describe('The magazine picture index', () => {
     }
   });
 
+  test('a pictured reply or completed sentence plays only the last word', () => {
+    for (const q of task(1, 'quiz').questions!) {
+      expect(q.sounds?.[0].text).toBe(q.options.find(o => o.correct)!.text);
+    }
+    for (const q of task(11, 'quiz').questions!.slice(1)) {
+      const answer = q.options.find(o => o.correct)!.text;
+      expect(q.question.replace('___', answer).endsWith(q.sounds![0].text)).toBe(true);
+      expect(q.sounds![0].text).not.toBe(answer);
+    }
+  });
+
+  test('a photo conversation is broken into single words or shares the same voice', () => {
+    const rows = lesson.parts.find(part => part.id === 'main-text')!.blocks.flatMap(b => 'table' in b ? b.table : []);
+    expect(rows.slice(0, 6).map(([speaker]) => speaker)).toEqual(['Andrii', 'Mariia', 'Andrii', 'Mariia', 'Andrii', 'Mariia']);
+    for (const [speaker, line] of rows.slice(0, 6)) {
+      const tokens = parseProse(line, lesson.sounds);
+      expect(tokens).toHaveLength(1);
+      const [token] = tokens;
+      if (token.type !== 'sound') throw new Error('Silent turn');
+      const key = token.sound.url.split('/').at(-1)!.replace('.mp3', '') as keyof typeof recordings;
+      expect(recordings[key].voice).toBe(speaker === 'Andrii' ? 'computer-Puck' : 'computer-Leda');
+    }
+  });
+
   test('a counter quiz choice introduced only in the later phone call leaves a beginner guessing', () => {
     const quiz = task(11, 'quiz');
     const scene = lesson.parts.find(part => part.id === 'main-text')!.blocks;
@@ -54,15 +78,15 @@ describe('The magazine picture index', () => {
     const heard = lines.flatMap(line => parseProse(line, lesson.sounds))
       .flatMap(token => token.type === 'sound' ? [plain(token.sound.text).replace(/[.,!?]/g, '')] : []);
     const [caption, ...spoken] = quiz.questions!;
-    const printed = lines.flatMap(line => parseProse(line, lesson.sounds))
-      .flatMap(token => token.type === 'uk' ? [plain(token.text).replace(/[.,!?]/g, '')] : []);
+    const examples = lines.flatMap(line => parseProse(line, lesson.sounds))
+      .flatMap(token => token.type === 'uk' ? [token.text] : token.type === 'sound' ? [token.sound.text] : []).map(text => plain(text).replace(/[.,!?]/g, ''));
     // The map name is spoken. Learners can compare the different form in the written caption.
     const mapName = caption.options.find(option => option.correct)!.text;
     expect(caption.sounds?.map(sound => sound.text)).toEqual([mapName]);
     expect(heard).toContain(plain(mapName));
     const captionForms = caption.options.filter(option => !heard.includes(plain(option.text)));
     expect(captionForms).toHaveLength(1);
-    expect(printed).toContain('я живу в ' + plain(captionForms[0].text));
+    expect(examples).toContain('я живу в ' + plain(captionForms[0].text));
     const choices = spoken.flatMap(question => question.options.map(option => plain(option.text)));
     expect(choices.filter(choice => !heard.some(line => (' ' + line + ' ').includes(' ' + choice + ' ')))).toEqual([]);
   });

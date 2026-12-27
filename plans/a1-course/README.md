@@ -108,6 +108,39 @@ can cover both listening and writing. The check uses the dictionary readings of 
 Run the course checker and the teacher’s automatic checks before the reading. The teacher receives the questions for the selected kinds,
 the unit sequence, and the grammar and words taught earlier.
 
+## Computer voices
+
+Keep recordings by people. Look first for Anna Ohoiko, then on Wikimedia Commons.
+Only a **whole line** with no suitable human recording may use [Google Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation)
+(`gemini-3.8-flash-lite-tts`). Keep the same voice for each person throughout A1.
+Use Leda for Mum and exercise prompts, Zephyr for a second woman in a scene, and Puck
+for male speakers. Reserve Sulafat for a third woman in the same scene. Give each
+person one fitting voice throughout a conversation and give each partner a distinct
+voice. Use a new voice only after the course owner has heard a sample. Add the choice to the table
+before ordering a batch. Each line should sound warm and alive. Request another take if it
+sounds sad or flat, even if the words and stress pass. Never use HolosTTS for A1.
+
+| Person | Voice | Start the style instruction with this sentence |
+| --- | --- | --- |
+| Storyteller | Leda | Tell a warm, lively story, pointing out a small discovery to a friend. |
+| Olena | Leda | Speak with a bright, playful smile as you show a friend what you see. |
+| Nina | Zephyr | Sound curious and eager, as if exploring a picture with a friend. |
+| Dad | Puck | Speak with a warm, gently amused smile as you look at a family photo together. |
+| Mariia | Leda | Sound friendly and interested as you work something out with a classmate. |
+| Andrii | Puck | Sound cheerful and encouraging as you share a discovery with a classmate. |
+
+Read the scene to identify the speaker. If the line needs a particular delivery, add a
+short cue after the opening sentence, such as “Greet a friend you’re delighted to see”
+or “Ask with a hint of surprise.” Finish with the shared instruction below.
+
+> Speak natural standard Ukrainian, clearly and a little slowly for beginners. Keep the marked stress. Let questions rise on the word in focus and statements fall. Pause briefly between sentences. Say only the supplied text.
+
+Follow the [recording instructions](../../docs/runbooks/computer-voice.md) to prepare `lines.json`,
+credit the voices and check the returned MP3s. Keep the lesson’s spelling, stress marks and punctuation
+in a separate text field. For a question and its answer on one button, one reader says both with a short pause.
+Before ordering, read the learner’s part aloud. Does it use the words the title and picture
+promise and the lesson just taught? A greeting and thanks alone won’t practise asking for a drink.
+
 ## How a lesson is made
 
 The exact ordered workflow and its proof records live in [`plans/workflow/a1.json`](../workflow/a1.json). A step without
@@ -139,7 +172,9 @@ main server (`LEARN_UKRAINIAN_SERVER_ROLE=main-server`).
 
 For step 7, `scripts/review/teacher_read.py prepare --parts` writes one order for each group of
 sections. Each order includes every exercise item, tiled phone pictures, the plan, prior and next lessons and standing decisions. Ask whether a heading or English explanation could
-be mistaken for a grammar term or mislead a beginner. Report doubts about the plan separately. Sound is checked
+be mistaken for a grammar term or mislead a beginner. In spoken exercises, check the learner’s turns
+against the title and picture. Does the learner actually say the new words, or only greet someone
+and thank them? Report doubts about the plan separately. Sound is checked
 in step 6. Only the fingerprint of the private tutor instructions goes in the repository.
 
 Before step 12, CI checks the teacher record and the sound receipt.

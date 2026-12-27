@@ -2,10 +2,18 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-02",
   "selected": {
-    "version": "0.9",
+    "version": "draft of 1.1",
     "date": "2026-12-27",
-    "change": "First edition of this lesson.",
-    "sha256": "37befd2af88b748c5ca58dc9b4775131dc6ab69b5ad658a4a1bf5e065c9363ec"
+    "change": "You can hear whole answers about the pictures and tell the speakers apart.",
+    "sha256": "3bc657128c89499765a96c736f4dc8641ab6f9ae5051bae00efccba3d53a8a23"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "First edition of this lesson.",
+      "sha256": "37befd2af88b748c5ca58dc9b4775131dc6ab69b5ad658a4a1bf5e065c9363ec",
+      "state": "former"
+    }
+  ]
 }
