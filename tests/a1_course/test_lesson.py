@@ -177,6 +177,38 @@ def test_a_line_that_waits_for_its_recording_may_stay_in_print(tmp_path: Path) -
     assert found([(f"Хто там? {IVAN}", "a new take is ordered")], cell) == 0
 
 
+def test_a_written_reason_counts_for_one_last_mark(tmp_path: Path) -> None:
+    """Defect class: the reason for “It is open.” also excuses the silent “It is open!”, which is another reading."""
+    body, reasons = "<p>Кафе́ відчи́нено? Кафе́ відчи́нено! Кафе́ відчи́нено.</p>", "no take in one voice"
+    texts = ("Кафе́ відчи́нено?", "Кафе́ відчи́нено!", "Кафе́ відчи́нено.")
+    for left in texts:
+        silent = [(text, reasons) for text in texts if text != left]
+        found = [fault.reason for fault in lesson.lesson_faults(built(tmp_path, body), {}, silent)]
+        assert found == [f"“{left}” is a whole sentence, and no recording says it"]
+    assert lesson.lesson_faults(built(tmp_path, body), {}, [(" ".join(texts), reasons)]) == []
+
+
+@pytest.mark.parametrize(("printed", "silent"), [("Він там!", 0), ("Він там! Він там.", 1), ("Він там! Він там?", 1)])
+def test_two_readings_on_a_page_need_two_recordings(printed: str, silent: int, tmp_path: Path) -> None:
+    """Defect class: the page compares “He is there!” with “He is there.”, and one recording passes for both; or a
+    line that stands alone fails for another last mark in the data."""
+    body = f"<p>{printed}</p>{button('a', 'Він там.' if silent == 0 else 'Він там!')}"
+    assert len(gaps(tmp_path, body)) == silent
+
+
+@pytest.mark.parametrize("words", ["Кафе́ відчи́нено", "Відчи́нено"])
+@pytest.mark.parametrize(("other", "uk", "fits"), [(".", "!", True), (".", ".", False), ("?", "?", False), ("", "!", True)])
+def test_a_quiz_about_the_last_mark_hears_the_right_one(
+    words: str, other: str, uk: str, fits: bool, tmp_path: Path
+) -> None:
+    """Defect class: the label shows the excited reading, but the recording behind it is the calm one, a wrong option."""
+    options = [option(f"{words}!", True), option(f"{words}{other}"), option("За́раз зачи́нено.")]
+    props = {"questions": [{"question": "Who calls?", "options": options, "sounds": [play("a", f"{words}!")]}]}
+    found = gaps(tmp_path, island("Quiz", props), a={"uk": f"{words}{uk}"})
+    # A recording that only asks also leaves the exclamation itself without a sound.
+    assert found[-1:] == ([] if fits else [f"question 1: the right answer is “{words}!”, but the sound after it says “{words}{uk}”"])
+
+
 def row(speaker: str, name: str, text: str, english: str = "<td>English</td>") -> str:
     return f"<tr><td>{speaker}</td><td>{button(name, text)}</td>{english}</tr>"
 

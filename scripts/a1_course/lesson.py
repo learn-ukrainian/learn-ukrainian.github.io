@@ -23,7 +23,7 @@ TICKET = "#14882"
 # lesson leaves the list. The list only gets shorter: a new lesson has no gaps.
 KNOWN_GAPS: dict[int, dict[str, int]] = {
     2: {"silent": 9, "part": 7},
-    3: {"silent": 21, "part": 12, "joined": 5, "voice": 2},
+    3: {"silent": 23, "part": 12, "joined": 5, "voice": 2},
     4: {"silent": 13, "part": 3, "joined": 4, "voice": 7},
     5: {"silent": 4, "part": 3, "voice": 2},
     6: {"silent": 6, "part": 4, "voice": 3},
@@ -57,6 +57,11 @@ GOOGLE_VOICES = ("computer-Leda", "computer-Puck", "computer-Zephyr")
 def _same(text: str) -> tuple[str, bool]:
     """What is heard: the words in their order, and whether the voice asks."""
     return letters(text), "?" in text
+
+
+def _line(text: str) -> tuple[str, str]:
+    """What is printed: the words in their order, and the last mark."""
+    return letters(text), (re.search(rf"[{ENDS}]*(?=[^\w{ENDS}]*$)", text) or [""])[0]
 
 
 def _long(text: str) -> bool:
@@ -137,10 +142,11 @@ class _Sounds:
 
     def __init__(self, page: Page, about: dict[str, dict[str, str]], silent: list[tuple[str, str]]) -> None:
         self.about = about
-        self.printed = {_same(part) for text, reason in silent if reason for part in (text, *sentences(text))}
+        self.printed = {_line(part) for text, reason in silent if reason for part in (text, *sentences(text))}
         self.used = [*labels(page)]
         self.texts = [text for address, label in self.used for text in self.says(address, label)[:1]]
-        self.heard = {_same(part) for text in self.texts for part in (text, *sentences(text))}
+        parts = [part for text in self.texts for part in (text, *sentences(text))]
+        self.heard, self.lines = {_same(part) for part in parts}, {_line(part) for part in parts}
 
     def says(self, address: str, label: str) -> list[str]:
         """The text of the recording behind the address, then the label. Each that is there must be right."""
@@ -155,40 +161,46 @@ def _filled(text: str, answer: str) -> str:
     return f"{left[0] if left else ''}{answer}{right[0] if right else ''}".strip()
 
 
-def _answers(part: Component) -> Iterator[tuple[str, str, dict[str, str]]]:
-    """Each right answer: its place, all that the learner should hear, and the sound that plays first after it."""
+def _answers(part: Component) -> Iterator[tuple[str, str, dict[str, str], bool]]:
+    """Each right answer: its place, all that the learner should hear, the sound that plays first after it, and whether
+    a wrong option has the same words with another last mark."""
     props = part.props
     if part.name == "Quiz":
         for n, item in enumerate(props["questions"], 1):
             right = next((option["text"] for option in item["options"] if option["correct"]), "").replace("**", "")
             question = OPEN.sub("___.", INNER.sub("___", item["question"].replace("**", "")))
             if CYRILLIC.search(right) and not re.search("[A-Za-z]", right):  # else the answer is in English
-                yield f"question {n}", _filled(question, right) if GAP.search(question) else right, _first(item)
+                (words, mark), others = _line(right), [_line(option["text"].replace("**", "")) for option in item["options"]]
+                twin = any(other[0] == words and other[1] != mark for other in others)
+                yield f"question {n}", _filled(question, right) if GAP.search(question) else right, _first(item), twin
     elif part.name == "FillIn":
         for item in props["items"]:
-            yield f"“{item['sentence']}”", GAP.sub(item["answer"], item["sentence"], count=1), _first(item)
+            yield f"“{item['sentence']}”", GAP.sub(item["answer"], item["sentence"], count=1), _first(item), False
     elif part.name == "TrueFalseQuestion" and props["isTrue"]:
-        yield f"“{props['statement']}”", props["statement"], _first(props)
+        yield f"“{props['statement']}”", props["statement"], _first(props), False
     elif part.name == "UnjumbleQuestion":
-        yield f"“{props['answer']}”", props["answer"], _first(props)
+        yield f"“{props['answer']}”", props["answer"], _first(props), False
     elif part.name == "MatchUpAloud":  # the right side is a part of the whole answer, which has no label
         for right, address in (props.get("whole") or {}).items():
-            yield f"“{right}”", right, {"url": address, "text": ""}
+            yield f"“{right}”", right, {"url": address, "text": ""}, False
     elif part.name == "DialogueBox":
         for line in props["exchanges"]:
-            yield f"“{line['text']}”", line["text"], {"url": line.get("audioUrl") or "", "text": line["text"]}
+            yield f"“{line['text']}”", line["text"], {"url": line.get("audioUrl") or "", "text": line["text"]}, False
 
 
 def _first(item: dict[str, Any]) -> dict[str, str]:
     return (item.get("sounds") or [item.get("sound")])[0] or {}
 
 
-def _partly(whole: str, said: list[str]) -> str:
-    """The first text that says less than the whole, or asks what the whole states."""
+def _partly(whole: str, said: list[str], twin: bool = False) -> str:
+    """The first text that says less than the whole, or asks what the whole states. With a ``twin`` among the wrong
+    options it needs the same last mark."""
     want, asks = _same(whole)
     states = bool(re.search(r"[.!]\W*$", whole))
 
     def right(text: str) -> bool:
+        if twin:
+            return _line(whole) in {_line(part) for part in (text, *sentences(text))}
         found, question = _same(text)
         # “Хто це? Це Іва́н.” asks too, but not with the words of the answer alone.
         return f" {want} " in f" {found} " and (question if asks else not (question and states and found == want))
@@ -196,7 +208,7 @@ def _partly(whole: str, said: list[str]) -> str:
     return next((text for text in said if not right(text)), "")
 
 
-def _answered(part: Component) -> list[tuple[str, str, dict[str, str]]]:
+def _answered(part: Component) -> list[tuple[str, str, dict[str, str], bool]]:
     """The same, but none for data of another shape than expected, which ``exercises`` reports."""
     try:
         return [*_answers(part)]
@@ -207,30 +219,37 @@ def _answered(part: Component) -> list[tuple[str, str, dict[str, str]]]:
 def _silent(page: Page, sounds: _Sounds) -> Iterator[tuple[str, str]]:
     read = [(place, one) for place, text in _prose(page) for one in sentences(text)]
     for part in page.components:
-        answers = [one for _, answer, _ in _answered(part) for one in sentences(answer)]
+        answers = [one for _, answer, *_ in _answered(part) for one in sentences(answer)]
         read += [(part.place, one) for one in [*_read(part.props), *answers]]
-    first = {_same(text): (place, text) for place, text in reversed(read) if text[-1] in ENDS}
-    silent = [row for said, row in reversed(first.items()) if said not in sounds.heard | sounds.printed]
+    first = {_line(text): (place, text) for place, text in reversed(read) if text[-1] in ENDS}
+    printed = [words for words, _ in first]
+    silent = [
+        (place, text)
+        for line, (place, text) in reversed(first.items())
+        # Where the page has “It is open.” and “It is open!”, each needs its own recording.
+        if (line not in sounds.lines if printed.count(line[0]) > 1 else _same(text) not in sounds.heard)
+        and line not in sounds.printed
+    ]
     for place, sentence in silent:
         yield place, f"“{sentence}” is a whole sentence, and no recording says it"
     # Without a last mark nothing tells a sentence from a part of one, so it is enough that some recording, or a sentence
     # that is already named, has these words in this order.
     named = [*sounds.texts, *(sentence for _, sentence in silent)]
     for place, text in read:
-        if text[-1] not in ENDS and _same(text) not in sounds.printed and all(_partly(text, [one]) for one in named):
+        if text[-1] not in ENDS and _line(text) not in sounds.printed and all(_partly(text, [one]) for one in named):
             named.append(text)
             yield place, f"“{text}” stands there like a sentence, and no recording says it"
 
 
 def _part(page: Page, sounds: _Sounds) -> Iterator[tuple[str, str]]:
     for part in page.components:
-        for name, whole, sound in _answered(part):
-            if not _long(whole):
+        for name, whole, sound, twin in _answered(part):
+            if not _long(whole) and not (twin and sound.get("url")):
                 continue
             if not sound.get("url"):
-                if _same(whole) not in sounds.printed:
+                if _line(whole) not in sounds.printed:
                     yield part.place, f"{name}: nobody says the right answer “{whole}”"
-            elif less := _partly(whole, sounds.says(sound["url"], sound.get("text", ""))):
+            elif less := _partly(whole, sounds.says(sound["url"], sound.get("text", "")), twin):
                 yield part.place, f"{name}: the right answer is “{whole}”, but the sound after it says “{less}”"
 
 
