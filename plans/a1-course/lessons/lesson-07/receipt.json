@@ -49,7 +49,6 @@
   "/audio/a1/lesson-07/duzhe.mp3": { "text": "ду́же", "sha256": "2302898fb208658f9a3cf43678253e2670af112a2e19c4b0edcd6d44c63e8311", "seconds": 0.4, "wait": 0.06, "loudness": -16.9, "edge": -27.1, "fall_ms": 50, "word": "ду́же", "said": "дуже", "instead": "душе", "by": -5.5, "away": 0.0, "vowels": [], "stress": [ [ 1, 3, -29.4 ] ] },
   "/audio/a1/lesson-07/entry-ask.mp3": { "text": "Тут вхід?", "sha256": "21627b7189541319792954af26065243943b8ce68dbc1a1d361bfc236127c16c", "seconds": 1.57, "wait": 0.23, "loudness": -18.5, "edge": -166.6, "fall_ms": 170, "word": "Тут вхід?", "said": "тут вхід", "instead": "тут вхіт", "by": -4.3, "away": 0.0, "vowels": [ [ 6, 3.55, 15.12 ] ], "stress": [] },
   "/audio/a1/lesson-07/entry.mp3": { "text": "Це вхід.", "sha256": "7623135abe6201fb2fc0d00edeac698c693353ce810508f533f89202c45d0176", "seconds": 1.6, "wait": 0.31, "loudness": -17.7, "edge": -169.5, "fall_ms": 40, "word": "Це вхід.", "said": "се вхід", "instead": "е вхід", "by": -1.3, "away": 0.59, "vowels": [ [ 5, 3.4, 15.18 ] ], "stress": [] },
-  "/audio/a1/lesson-07/exit.mp3": { "text": "Це ви́хід.", "sha256": "92fe08e233dd2d99fb4c632e04b67d14bddb92bdd4a3a38a4daa1415f77f8adf", "seconds": 1.45, "wait": 0.06, "loudness": -19.2, "edge": -67.1, "fall_ms": 100, "word": "Це ви́хід.", "said": "це вихід", "instead": "це вихид", "by": -7.5, "away": 0.0, "vowels": [ [ 4, 3.87, 12.83 ], [ 6, 3.56, 13.57 ] ], "stress": [ [ 4, 6, -28.1 ] ] },
   "/audio/a1/lesson-07/kafe.mp3": { "text": "кафе́", "sha256": "5e0ed502078c7c3ec81456b39b8903f32afe5655e055d45e5d016a884a26c8bc", "seconds": 0.94, "wait": 0.09, "loudness": -19.0, "edge": -40.3, "fall_ms": 240, "word": "кафе́", "said": "кафе", "instead": "каф", "by": -0.7, "away": 0.0, "vowels": [], "stress": [ [ 3, 1, -21.9 ] ] },
   "/audio/a1/lesson-07/mahazyn.mp3": { "text": "магази́н", "sha256": "baa96a5174d2d1479994ccd1bf5c5b9f330e896cb90dcd40df5bbabe1a6d5ba9", "seconds": 0.78, "wait": 0.04, "loudness": -18.5, "edge": -168.0, "fall_ms": 60, "word": "магази́н", "said": "магазин", "instead": "могазин", "by": -7.9, "away": 0.0, "vowels": [ [ 5, 4.62, 12.84 ] ], "stress": [ [ 5, 1, -23.4 ] ] },
   "/audio/a1/lesson-07/ne.mp3": { "text": "не", "sha256": "7b3a6aa1a3db45b83ce6abc708ba6674fc7a486153e643c30775b2258e63f30d", "seconds": 0.38, "wait": 0.05, "loudness": -18.6, "edge": -164.8, "fall_ms": 50, "word": "не", "said": "не", "instead": "ни", "by": -8.6, "away": 0.0, "vowels": [], "stress": [] },
@@ -65,8 +64,7 @@
   "/audio/a1/lesson-07/vykhid.mp3": { "text": "ви́хід", "sha256": "888879a13fd49d9a4957647b99155e08c4a4990a598443f801240407b0713228", "seconds": 0.86, "wait": 0.05, "loudness": -18.7, "edge": -75.0, "fall_ms": 100, "word": "ви́хід", "said": "вихід", "instead": "вихид", "by": -5.6, "away": 0.0, "vowels": [ [ 1, 3.87, 12.87 ], [ 3, 3.57, 13.57 ] ], "stress": [ [ 1, 3, -29.9 ] ] },
   "/audio/a1/lesson-07/zachyneno.mp3": { "text": "зачи́нено", "sha256": "a627593c3c7ad3f7d86696cadb9445e1234c2e4746c32e493081fe33b34d4dd5", "seconds": 1.1, "wait": 0.05, "loudness": -18.9, "edge": -72.5, "fall_ms": 80, "word": "зачи́нено", "said": "зачинено", "instead": "зачинена", "by": -5.5, "away": 0.0, "vowels": [], "stress": [ [ 3, 5, -34.4 ] ] }
  },
- "sound_recorded_at": "2026-12-27T08:25:37+00:00",
- "sound_check_run": { "run_id": "44e82d7223a7412ebd9d5c9d79833416", "runner": "cto-snd07a", "host": "main-server", "recorded_at": "2026-12-27T08:25:37+00:00", "sound_sha256": "sha256-b64:1XoF0oIOpCs_5uIRgnTvDk2R_AUYi4ucmqMHWEfA-J4", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] },
+ "sound_recorded_at": "2026-12-27T10:15:35+00:00",
  "links": {
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%BA%D0%B0%D1%84%D0%B5.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D1%83%D0%B2%D0%B0%D0%B3%D0%B0.ogg": { "status": 200 },
@@ -85,5 +83,7 @@
   "https://www.ukrainianlessons.com/ph-needs/": { "status": 200 },
   "https://www.ukrainianlessons.com/ph-places/": { "status": 200 },
   "https://www.ukrainianlessons.com/ukrainian-national-symbols/": { "status": 200 }
- }
+ },
+ "in_print": { "ВХІД ВИХІД": "The two signs have no matched pair in one voice. Read the letters on the doors.", "ВИХІД ВХІД": "The same signs exchange places without a matched recording.", "Кафе́ відчи́нено?": "No continuous question in the same voice as the statement and exclamation.", "Кафе́ відчи́нено!": "No continuous exclamation in the same voice as the question and statement.", "Кафе́ відчи́нено.": "No continuous statement in the same voice as the question and exclamation.", "Це ви́хід.": "No continuous take of the sentence. Two separate words cannot model its rhythm." },
+ "sound_check_run": { "run_id": "f7a937b8fc51411fb7ca740341b52945", "runner": "lead1-snd07b", "host": "main-server", "recorded_at": "2026-12-27T10:15:35+00:00", "sound_sha256": "sha256-b64:_a6dtkGeoA13R5WUQ6-5KelSxml4KR27eEZKLEZVhNE", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
