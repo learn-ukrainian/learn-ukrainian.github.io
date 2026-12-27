@@ -250,6 +250,26 @@ words: of 322 single words by Anna Ohoiko and on Commons with the right stress, 
 only guess was tried with 60 pairs of syllables that make no word: the same letters, once with the first and once with
 the second stressed. Its answer moved the right way in 58 pairs. It hears a stress only where the page marks one.
 
+Its doubt is only a note, which `--receipts` prints, and nobody has to listen when the file is in this table and, by its
+SHA-256, in `MISHEARD` in `scripts/a1_course/vowels.py`, and the model hears exactly the stress that the table names. A new
+cut of the same recording is another file and needs its own row.
+
+Recordings the stress model mishears:
+
+| File | SHA-256 begins | Printed | It hears | By | First vowel, second vowel |
+| --- | --- | --- | --- | ---: | --- |
+| Lesson 2, `diakuiu.mp3`, Anna Ohoiko; the owner of the course listened | `e4aff973c3c9` | дя́кую | дяку́ю | 24.5 | the recording of the next row, cut a little shorter |
+| Lesson 4, `diakuiu.mp3`, Anna Ohoiko | `937cf731e43d` | дя́кую | дяку́ю | 24.4 | −17 and −23 dB, 258 and 165 Hz |
+| Lesson 4, `diakuiu-do-pobachennia.mp3`, Anna Ohoiko, the same recording | `6ade1bd0acae` | дя́кую | дяку́ю | 21.7 | −17 and −23 dB, 258 and 165 Hz |
+| Lesson 5, `thanks.mp3`, Anna Ohoiko, «Ду́же дя́кую!» | `976c5e41883c` | дя́кую | дяку́ю | 22.6 | −17 and −22 dB, 198 and 162 Hz |
+| Lesson 6, `thanks.mp3`, Anna Ohoiko | `f59b168a8ac5` | дя́кую | дяку́ю | 25.3 | −14 and −20 dB, 258 and 167 Hz |
+| Lesson 6, `warm.mp3`, Anna Ohoiko, «Ду́же дя́кую!» | `98687dea7b15` | дя́кую | дяку́ю | 28.1 | −16 and −22 dB, 198 and 163 Hz |
+
+The first vowel is louder and higher, so the stress is on it. The model makes the same mistake in one more right
+recording: `Uk-дякую.ogg` by Halia Raptova on Commons (−14 and −21 dB, 193 and 174 Hz). In ULIF дя́кую is “thank you”; дяку́ю belongs to another verb, дякува́ти “to be a church
+cantor”. A new row needs the same proof: the measured loudness and pitch of the file, and ULIF. For a recording by Anna
+Ohoiko the link to her page and the only stress that ULIF gives are enough, because the course trusts her stress.
+
 For any other list of recordings: `.venv/bin/python -m scripts.a1_course.vowels list.tsv --page doubts.html`.
 
 A link that refuses the machine but opens for a person gets `"opened": true`,
