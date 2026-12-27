@@ -385,6 +385,30 @@
       ],
       "listened": true,
       "listener": "project owner"
+    },
+    "/audio/a1/lesson-05/diakuiu.mp3": {
+      "text": "Дя́кую!",
+      "sha256": "e4aff973c3c9b695f5e205d26fc39c6c655629a6d9404c4ca8e7f6e00ab1ae3b",
+      "seconds": 0.75,
+      "wait": 0.07,
+      "loudness": -18.4,
+      "edge": -74.5,
+      "fall_ms": 80,
+      "word": "Дя́кую!",
+      "said": "дякую",
+      "instead": "якую",
+      "by": -8.1,
+      "away": 0.0,
+      "vowels": [],
+      "stress": [
+        [
+          1,
+          3,
+          24.5
+        ]
+      ],
+      "listened": true,
+      "listener": "project owner"
     }
   }
 }
