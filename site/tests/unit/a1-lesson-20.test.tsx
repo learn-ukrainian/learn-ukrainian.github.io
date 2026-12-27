@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { QuizQuestion } from '@site/src/components/Quiz';
 import { exercises, lesson } from '@site/src/data/a1/lessons/lesson-20/lesson';

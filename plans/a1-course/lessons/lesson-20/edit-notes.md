@@ -29,7 +29,7 @@ Anna Ohoiko’s pages have **хло́пчик**, **ді́вчинка** and **м
 
 The other lines use the computer voice with the method and the transcription package that lesson 2 pins. The release of the package that is installed by default writes a stressed **а** with another sign, and the voice then half drops it. Olena has the voice she has in lesson 18. Nina says **Це ва́ші ді́ти?** as well as her own lines, so the vowel check has enough of her **і** to compare.
 
-The stress model hears “мене́” and “тебе́” in every clean take of **у ме́не** and **у те́бе**, also in both lines where Anna Ohoiko says **у ме́не** herself. It stopped only for takes with a stretched vowel, and those sounded like another word to the letter model. They were not used. The seven files have their own rows in the course README.
+The stress model hears “мене́” and “тебе́” in every clean take of **у ме́не** and **у те́бе**, also in both lines where Anna Ohoiko says **у ме́не** herself. It stopped only for takes with a stretched vowel, and those sounded like another word to the letter model. They were not used. In Nina’s first take of **У ме́не є сестра́.** the voice did climb on the second syllable, so the line was made again. Its first **е** is now more than twice as long as the second. The seven files need their own rows in the course README.
 
 **Так, це Марко́.** has no button. In the computer take the last vowel is weaker than the first, so the doubt of the model is fair. The reason is in `voices.tsv`.
 
