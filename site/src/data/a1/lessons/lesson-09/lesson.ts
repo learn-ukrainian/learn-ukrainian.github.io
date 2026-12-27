@@ -79,7 +79,6 @@ const again = {
   vona: first.vona, den: first.den, try: first.try, kit: first.kit, sik: first.sik, shkola: first.shkola, metro: first.metro,
   restoran: first.restoran, borshch: { ...first.borshch, en: 'beetroot soup' }, gudzyk: first.gudzyk, andrii: first.andrii, kyiv: first.kyiv,
   pryvit: first.pryvit, 'dobryi-den': first['dobryi-den'], 'mene-zvaty': first['mene-zvaty'],
-  'yak-vas-zvaty': first['yak-vas-zvaty'],
   'vowel-a': { ...first['vowel-a'], en: 'and, what about…?' }, 'vowel-i': { ...first['vowel-i'], en: 'and' },
   'vowel-u': { ...first['vowel-u'], en: 'in' },
 };
@@ -128,7 +127,7 @@ const route = [
   ask('Somebody has just painted one of these doors. Which one does Nina keep away from?', 'uvaha', [
     ['Door A', 'Ува́га! tells her to watch out.'], ['Door B', 'Відчи́нено means that the door is open. She can go through.'],
   ], { image: doors('УВАГА!', 'ВІДЧИНЕНО') }),
-  ask('A visitor waves and says До поба́чення! Which door is he looking for?', 'goodbye', [
+  ask('A visitor waves and says “До поба́чення!” Which door is he looking for?', 'goodbye', [
     ['Door B', 'He’s saying goodbye, so he needs ви́хід, the way out.'], ['Door A', 'Вхід is the way in, and he’s leaving.'],
   ], { image: doors('ВХІД', 'ВИХІД') }),
 ];
@@ -179,13 +178,13 @@ const visit = [
     ['pryvit', 'Приві́т! is for Andrii and her other friends.'], ['goodbye', 'That’s for the end of the visit.'],
   ]),
   cue('She wants to tell him her name. How does she begin?', [
-    ['mene-zvaty', 'Her name comes next.'], ['yak-vas-zvaty', 'That asks for his name.'], ['yak-spravy', 'That asks how he is.'],
-  ], { sounds: [sound('mene-zvaty'), sound('yak-vas-zvaty')] }),
+    ['mene-zvaty', 'Her name comes next.'], ['city', 'That tells him where she lives.'], ['yak-spravy', 'That asks a friend how things are.'],
+  ]),
   cue('He has brought her a coffee from the café.', [
     ['thanks', 'Ду́же makes her thanks warmer.'], ['welcome', 'He could say that after she thanks him.'], ['yak-spravy', 'That’s a question for a friend.'],
   ]),
-  cue('He buys a postcard and says Дя́кую! What does Mariia answer?', [
-    ['welcome', 'Here Будь ла́ска. means “You’re welcome.”'], ['repeat', 'She heard him, so there’s nothing to repeat.'], ['dobryi-den', 'They’ve already greeted each other.'],
+  cue('He buys a postcard and says “Дя́кую!” What does Mariia answer?', [
+    ['welcome', 'Here будь ла́ска means “You’re welcome.”'], ['repeat', 'She heard him, so there’s nothing to repeat.'], ['dobryi-den', 'They’ve already greeted each other.'],
   ]),
   ask('It’s three in the afternoon, and he’s off to catch his train.', 'goodbye', [
     [recordings.goodbye.uk, 'This is a polite goodbye to someone you’ve just met.'],
@@ -224,34 +223,34 @@ const part = [
     ['dobryi-den', 'They’ve never met, so she uses the polite greeting.'], ['thanks', 'There’s nothing to thank anyone for yet.'], ['pryvit', 'That’s for a friend.'],
   ]),
   cue('She didn’t catch the name. What does she say?', [
-    ['repeat', 'Повторі́ть asks to hear it again. Будь ла́ска makes it polite.'], ['yak-spravy', 'That asks how someone is.'], ['welcome', 'By itself it can mean “please”, but it doesn’t say what she needs.'],
+    ['repeat', 'Повторі́ть asks to hear it again. Будь ла́ска makes it polite.'], ['goodbye', 'That would end the conversation.'], ['welcome', 'By itself it can mean “please”, but it doesn’t say what she needs.'],
   ]),
   cue('How does she begin when she gives her own name?', [
-    ['mene-zvaty', 'Her name comes straight after it.'], ['yak-vas-zvaty', 'That’s a question.'], ['city', 'That tells people where someone lives.'],
+    ['mene-zvaty', 'Her name comes straight after it.'], ['yak-spravy', 'That asks a friend how things are.'], ['city', 'That tells people where someone lives.'],
   ]),
-  cue('She sees people on the back of the print. Which word does she need in А ___ це?', [
+  cue('She sees people on the back of the print. Which word goes in “А ___ це?”', [
     ['khto', 'Хто asks about people.'], ['shcho', 'Що asks about things.'], ['de', 'Де asks about a place.'],
   ]),
   cue('How does she thank Mariia?', [
-    ['thanks', 'It means “Thank you very much!”'], ['dobre', 'That means “fine” or “well”.'], ['goodbye', 'Mariia says that in the last line.'],
+    ['thanks', 'It means “Thank you very much!”'], ['welcome', 'That’s how Mariia answers her thanks.'], ['goodbye', 'Mariia says that in the last line.'],
   ]),
 ];
 
 const spare = ([
-  ['druh', 'р г у д', 'Picture 1. Andrii and a …', 'друг is “friend”. Two or more are дру́зі.'],
-  ['metro', 'о р м т е', 'Picture 2. Nina’s way here this morning', 'The stress is on the last letter of метро́.'],
-  ['khlib', 'б і л х', 'Picture 3. Fresh from the shop', 'хліб means “bread”.'],
-  ['misto', 'т о м с і', 'Picture 4. A place with many streets', 'мі́сто means “city”.'],
+  ['druh', 'р г у д', 'Print 1. Andrii and a …', 'друг is “friend”. Two or more are дру́зі.'],
+  ['metro', 'о р м т е', 'Print 2. Nina’s way here this morning', 'The stress is on the last letter of метро́.'],
+  ['khlib', 'б і л х', 'Print 3. Fresh from the shop', 'хліб means “bread”.'],
+  ['misto', 'т о м с і', 'Print 4. A place with many streets', 'мі́сто means “city”.'],
 ] as const).map(([key, scrambled, hint, explanation]) => ({ scrambled, hint, explanation, answer: recordings[key].uk.replace('́', ''), sound: sound(key) }));
 
 const sample = [
-  cue('Two people meet beside the family photo. The one at the desk says До́брий день! Мене́ зва́ти Марі́я. What’s her name?', [
+  cue('Two people meet beside the family photo. The one at the desk says “До́брий день! Мене́ зва́ти Марі́я.” What’s her name?', [
     ['mariia', 'She gives it right after the greeting.'], ['nina', 'That name hasn’t come up yet.'], ['mama', 'That’s a word for someone in the family.'],
   ]),
-  cue('A phone rings while the visitor is speaking. Mariia says Повторі́ть, будь ла́ска. This time she hears Мене́ зва́ти Ні́на. Who is the visitor?', [
+  cue('A phone rings while the visitor is speaking. Mariia says “Повторі́ть, будь ла́ска.” This time she hears “Мене́ зва́ти Ні́на.” Who is the visitor?', [
     ['nina', 'Mariia asked again, and now she knows.'], ['mariia', 'She’s the one at the desk.'], ['andrii', 'His name isn’t in the conversation.'],
   ]),
-  cue('Nina points and asks А хто це? Mariia answers Це моя́ ма́ма. Who is Nina pointing to?', [
+  cue('Nina points and asks “А хто це?” Mariia answers “Це моя́ ма́ма.” Who is Nina pointing to?', [
     ['mama', 'She’s pointing to the woman in red.'], ['tato', 'He’s the man in green.'], ['kit', 'The ginger cat is on the table.'],
   ], { image: prints.family }),
 ];
@@ -275,7 +274,7 @@ export const lesson: Lesson = {
   description: 'Bring back the words of the first eight lessons and have your own first conversation in Ukrainian beside a photograph.',
   sounds: {
     ...Object.fromEntries((Object.keys(recordings) as Key[]).map(key => [key, sound(key)])),
-    No: capital('ni'), This: capital('tse'), Where: capital('de'), He: capital('vin'), She: capital('vona'), And: capital('vowel-a'), Fine: capital('dobre'),
+    No: capital('ni'), This: capital('tse'), Where: capital('de'), He: capital('vin'), She: capital('vona'), And: capital('vowel-a'), Fine: capital('dobre'), Cat: capital('kit'), Yes: capital('tak'),
   },
   cover: {
     scene: cover,
@@ -304,16 +303,17 @@ export const lesson: Lesson = {
         { p: 'Mariia’s {druzi}, her friends, hung the pictures last night. This morning eight of them have a number and no caption.' },
         { scene: wall },
         { exercise: { kind: 'match', name: 'Eight prints', instruction: 'Match each caption to the number of its print.', pairs: captions, sounds: byText('kit', 'more', 'cholovik', 'mak', 'khlib', 'zhinka', 'sik', 'kino') } },
-        { p: 'Someone has already tried to help. Under the glass of juice Nina finds a caption for the cat.' },
+        { p: 'A small boy has already tried to help. He has put the caption for the cat under the glass of juice.' },
         { table: [
-          ['{No}, {tse} {ne} {kit}.', 'No, this isn’t a cat.'], ['{This} {sik}.', 'This is juice.'], ['{And} {kit} {tam}.', 'And the cat is over there.'],
+          ['Boy', '{This} {kit}!', 'This is a cat!'], ['Nina', '{No}, {tse} {ne} {kit}. {This} {sik}.', 'No, this isn’t a cat. This is juice.'],
+          ['Boy', '{And} {de} {kit}?', 'And where’s the cat?'], ['Nina', '{Cat} {tam}.', 'The cat is over there.'],
         ] },
         { scene: scene('reader-and-cat') },
         { p: 'The other captions are in a box, filed by their first letter. Four of them have slipped out.' },
         { exercise: { kind: 'order', name: 'Back in the box', instruction: 'Tap the four captions in the order of the Ukrainian alphabet.', items: box.map(key => recordings[key].uk), correct_order: [2, 3, 0, 1],
           explanation: 'The order is Б, Ґ, І, Ш. The last letter of борщ gives two sounds, ш and ч. In ґу́дзик it’s the other way round, and two letters in the middle give one sound. The apostrophe in ім’я́ keeps м hard.',
           sounds: byText(...box) } },
-        { p: 'A small boy walks along the wall and points at everything he sees. {photo} “What’s this? It’s a photo.” He’s got plenty more questions.' },
+        { p: 'The boy walks along the wall with Nina and points at everything he sees. {photo} “What’s this? It’s a photo.” He’s got plenty more questions.' },
         { scene: pointing },
         { exercise: { kind: 'fill-in', name: 'The boy’s questions', instruction: 'Start with print 1 and take one question for each print. Choose “Who?” or “What?”, then ask the whole question with це and answer it aloud.', items: pointed } },
         { p: 'His sister has a question of her own. She can’t see her parents.' },
@@ -339,7 +339,7 @@ export const lesson: Lesson = {
         { exercise: { kind: 'stress', name: 'Four words from the wall', instruction: 'Listen and choose the stressed vowel. Then say the word aloud.', sounds: stress } },
         { p: 'Four prints have an empty card under them.' },
         { exercise: { kind: 'type', name: 'Empty cards', instruction: 'Listen and type each caption. Then take the card you wrote in lesson 8, or a new piece of paper, and sign it with your first name.', items: labels,
-          rows: [['а', 'е', 'и', 'і', 'о', 'у'], ['к', 'л', 'м', 'р', 'с', 'т', 'ф', 'ш']] } },
+          rows: [['а', 'е', 'и', 'і', 'о', 'у'], ['к', 'л', 'м', 'р', 'с'], ['т', 'ф', 'ш']] } },
       ],
     },
     {
@@ -370,7 +370,7 @@ export const lesson: Lesson = {
           ['Nina', '{repeat}', 'Could you say that again, please?'],
           ['Mariia', '**Мене́ зва́ти Марі́я.**', 'My name is Mariia.'],
           ['Nina', '**Мене́ зва́ти Ні́на. Це Ки́їв?**', 'My name is Nina. Is this Kyiv?'],
-          ['Mariia', '{tak}. {city}', 'Yes. I live in Kyiv.'],
+          ['Mariia', '{Yes}. {city}', 'Yes. I live in Kyiv.'],
           ['Nina', '**А хто це?**', 'And who’s this?'],
           ['Mariia', '**Це мої́ дру́зі.**', 'These are my friends.'],
           ['Nina', '{thanks}', 'Thank you very much!'],
@@ -387,8 +387,10 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'These are the words from the first eight lessons, sorted by when you’ll need them.' },
         { heading: 'To meet someone' },
-        { list: cards('dobryi-den', 'pryvit', 'mene-zvaty', 'yak-spravy', 'dobre', 'repeat', 'welcome', 'diakuiu', 'thanks', 'goodbye'), columns: 2 },
-        { table: [['**Добра́ніч!**', 'Good night!']] },
+        { table: [
+          ...(['dobryi-den', 'pryvit', 'mene-zvaty', 'yak-spravy', 'dobre', 'repeat', 'welcome', 'diakuiu', 'thanks', 'goodbye'] as const).map(key => [`{${key}}`, recordings[key].en]),
+          ['**Добра́ніч!**', 'Good night!'],
+        ] },
         { heading: 'To talk about people' },
         { list: cards('ya', 'ty', 'vin', 'vona', 'khto', 'imia', 'mama', 'tato', 'zhinka', 'cholovik', 'druh', 'podruha', 'druzi', 'zhyvu'), columns: 2 },
         { heading: 'To find your way' },
@@ -397,6 +399,11 @@ export const lesson: Lesson = {
         { heading: 'To talk about a picture' },
         { list: cards('shcho', 'tse', 'kit', 'sik', 'khlib', 'borshch', 'mak', 'kino', 'more', 'telefon', 'gudzyk', 'dobryi', 'velykyi', 'malenkyi', 'harnyi', 'pysaty', 'povtoryty'), columns: 2 },
         { p: 'The word for “photo” is **фо́то**, as in {photo}' },
+        { heading: 'To count' },
+        { list: [
+          { ...sound('odyn'), en: 'one · оди́н кіт' }, { ...sound('odna'), en: 'one · одна́ шко́ла' }, { ...sound('odne'), en: 'one · одне́ мі́сто' },
+          ...cards('dva'), { ...sound('dvi'), en: 'two, with words such as шко́ла' }, ...cards('try'),
+        ], columns: 2 },
         { heading: 'Small words that do a lot' },
         { list: [
           ...cards('tak', 'ni', 'ne', 'vowel-a'), { ...sound('vowel-i'), en: 'and · й after a vowel' }, { ...sound('vowel-u'), en: 'in · also в, as in в Ки́єві' },
@@ -416,13 +423,13 @@ export const lesson: Lesson = {
         { pictures: [prints.family] },
         { p: 'This time you’re at the desk, and the visitor is a stranger. You can be Mariia or yourself.' },
         { table: [
-          ['1. The visitor comes in.', 'You greet them.'],
-          ['2. The visitor waits.', 'You give your name.'],
-          ['3. The visitor says a name, but a phone rings.', 'You ask to hear it again.'],
-          ['4. The visitor asks if this is Kyiv.', 'You say yes.'],
-          ['5. The visitor points to someone in the photo.', 'You say who it is.'],
-          ['6. The visitor thanks you.', 'You answer and say goodbye.'],
-        ], head: ['The visitor', 'You'] },
+          ['1', 'The visitor comes in.', 'You greet them.'],
+          ['2', 'The visitor waits.', 'You give your name.'],
+          ['3', 'The visitor says a name, but a phone rings.', 'You ask to hear it again.'],
+          ['4', 'The visitor asks if this is Kyiv.', 'You say yes.'],
+          ['5', 'The visitor points to someone in the photo.', 'You say who it is.'],
+          ['6', 'The visitor thanks you.', 'You answer and say goodbye.'],
+        ], head: ['Turn', 'The visitor', 'You'] },
         { exercise: { kind: 'quiz', name: 'Your first conversation', instruction: 'Cover the questions below and speak first. With a partner, take one part each and then swap. On your own, read what the visitor does and say your six lines aloud. Did you give both names and point to the right person? If not, do that bit once more. Then answer three questions about one way it could go.', questions: sample } },
         { p: 'The card is back under the right picture, and you’ve met someone in Ukrainian.' },
       ],

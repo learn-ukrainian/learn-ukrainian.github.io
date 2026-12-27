@@ -66,8 +66,8 @@ const poppy = box(0, 0, 300, 180, '#95d5cb') + line('M0 150 Q80 128 150 146 Q230
   + line('M150 104 Q92 118 96 62 Q112 28 150 48 Q190 28 204 62 Q208 118 150 104Z', red)
   + line('M150 48 Q138 74 150 100 M150 48 Q166 74 150 100', 'none', ink, 2) + dot(150, 78, 13, ink)
   + repeat(8, i => `<g transform="rotate(${i * 45} 150 78)">${line('M150 60 V55', 'none', gold, 3)}</g>`);
-const cinema = box(0, 0, 300, 180, ink) + line('M36 18 H264 V104 H36Z', paper) + line('M150 8 L82 104 H218Z', '#ffe9ae', 'none')
-  + line('M112 82 Q150 50 188 82 M126 60 h.1 M174 60 h.1', 'none', ink, 6)
+const cinema = box(0, 0, 300, 180, ink) + box(36, 14, 228, 92, '#95d5cb') + dot(222, 38, 14, gold)
+  + line('M36 88 L92 44 L136 82 L182 34 L264 92 V106 H36Z', '#789747', 'none') + line('M36 14 H264 V106 H36Z', 'none', paper, 6)
   + repeat(2, row => repeat(7 - row, i => at(28 + 40 * i + row * 20, 128 + row * 28,
     dot(0, -8, 10, row ? teal : gold) + line('M-15 22 V8 Q0 -6 15 8 V22Z', red))));
 const table = box(0, 0, 300, 180, '#f5cb91') + box(0, 126, 300, 54, '#c96736');
@@ -148,22 +148,24 @@ export const street: DrawnScene = {
 export function doors(left: string, right: string): LessonPicture {
   const door = (x: number, word: string, id: string) => at(x, 12, box(0, 0, 206, 166, teal, 7) + box(12, 12, 182, 142, '#80bfb3')
     + `<text x="103" y="37" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="23" fill="${ink}">${id}</text>`
-    + box(8, 46, 190, 50, paper) + `<text x="103" y="82" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="32" fill="${ink}">${word}</text>`
+    + box(8, 46, 190, 50, paper) + `<text x="103" y="82" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="${word.length > 7 ? 27 : 32}" fill="${ink}">${word}</text>`
     + box(166, 112, 12, 31, gold, 6));
   return picture(door(10, left, 'A') + door(244, right, 'B'), `Door A on the left reads ${left}. Door B on the right reads ${right}.`, 460, 190);
 }
 
+/** Keeps a print inside its own frame. */
+const cut = (body: string) => `<svg width="300" height="180" viewBox="0 0 300 180">${body}</svg>`;
 const print = (body: string) => box(-9, -9, 318, 198, paper) + body;
 /** Nina stands at the desk with one hand out. Two prints hang behind it, and the card lies between them. */
 const visitor = line('M-46 172 Q-50 78 0 72 Q50 78 46 172Z', '#236c94') + at(0, 34, sitter('#236c94', '#5b2f1f', 'fringe'), 1.02)
   + line('M34 92 Q70 98 92 84', 'none', '#236c94', 20) + dot(98, 81, 9, '#f7be84') + line('M-40 96 Q-58 120 -44 150', 'none', gold, 8);
 const host = at(0, 34, sitter(red, '#33241c', 'bun'), 1.02);
 export const cover: DrawnScene = {
-  width: 600, height: 400, alt: 'A visitor in a blue coat stops at a desk. A woman in red sits behind it. On the wall are a print of a city with golden domes and a print of the sea, and a small card with no picture lies between them.',
+  width: 600, height: 400, alt: 'A visitor in a blue coat stops at a desk. A woman in red sits behind it. On the wall are a print of a city with golden domes and a print of the sea. A small card with writing on it lies on the floor.',
   svg: '<rect width="600" height="400" fill="var(--art-wall)"/>' + repeat(13, i => `<rect x="${i * 48}" y="0" width="3" height="300" fill="var(--art-plaster)" opacity=".5"/>`)
-    + at(38, 28, print(city), .72, -2) + at(344, 28, print(sea), .72, 2)
-    + at(272, 168, box(-2, -2, 66, 44, paper, 3) + line('M8 14 q10 -8 18 0 t18 0 M8 28 q8 -7 15 0 t26 0', 'none', '#12305c', 2.500), 1, -9)
+    + at(38, 28, print(cut(city)), .72, -2) + at(344, 28, print(cut(sea)), .72, 2)
     + '<rect y="300" width="600" height="100" fill="var(--art-ground)"/>'
+    + at(196, 356, line('M0 14 L20 -8 H88 L74 14Z', paper, ink, 2.500) + line('M22 -1 q9 -6 17 0 t17 0 M17 7 q8 -6 15 0 t24 0', 'none', '#12305c', 2.500))
     + at(424, 178, host, 1.12) + at(132, 180, visitor, 1.18)
     + `<rect x="262" y="292" width="330" height="22" rx="4" fill="var(--art-brown)" stroke="${ink}" stroke-width="3"/><rect x="282" y="314" width="292" height="86" fill="var(--art-bark)" stroke="${ink}" stroke-width="3"/>`
     + at(330, 292, line('M-30 0 L-24 -10 H24 L30 0Z', paper) + line('M0 -10 V0', 'none', ink, 2)) + at(540, 292, line('M-14 0 V-26 H14 V0Z', gold) + repeat(3, i => line(`M${-6 + i * 6} -26 V-${44 + i * 5}`, 'none', [red, teal, ink][i], 4))),
@@ -176,7 +178,7 @@ function writing(text: string) {
 }
 
 /** The card from the floor: two lines by hand on a slip with ruled lines. */
-export const looseCard: LessonPicture = picture(box(0, 0, 300, 180, '#fff', 8)
-  + [66, 140].map(y => line(`M12 ${y}H288`, 'none', '#9bc3e6', 1.500)).join('') + at(20, 6, writing('Марія')) + at(20, 80, writing('мої друзі')),
-  'A white card with two lines in blue ink, one word on the first and two on the second');
+export const looseCard: LessonPicture = picture(box(0, 0, 340, 180, '#fff', 8)
+  + [66, 140].map(y => line(`M12 ${y}H328`, 'none', '#9bc3e6', 1.500)).join('') + at(20, 6, writing('Марія')) + at(20, 80, writing('мої друзі')),
+  'A white card with two lines in blue ink, one word on the first and two on the second', 340, 180);
 export const written = (text: string, alt: string): LessonPicture => ({ src: letterImage(text), alt });
