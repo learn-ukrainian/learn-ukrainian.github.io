@@ -325,11 +325,15 @@ def test_repairs_follow_the_first_teacher_reading(tmp_path: Path, repaired_at: s
     ],
 )
 def test_the_sound_run_stands_beside_the_readings_of_the_text(tmp_path: Path, sound_at: str, fault: str) -> None:
-    """Defect class: a sound run after a reading of the same text and files is refused; or the final reading, which plays
+    """Defect class: a sound run, or the automatic checks of the last build, after a reading of the same text and files is
+    refused; or the final reading, which plays
     the recordings, counts although the run came later; or the readings outlive a replaced recording."""
     dist = _real_a1_lesson(tmp_path)
     _write_a1_receipt(tmp_path, recorded_at=f"2026-12-25T{sound_at}Z")
     path = _settle_lesson(tmp_path, 1, 11)
+    record = json.loads(path.read_text())  # the last build, with its automatic checks, came just before the sound run
+    record["step_timestamps"]["auto_checks"] = f"2026-12-25T{int(sound_at[:2]) - 1:02d}:59:30Z"
+    path.write_text(json.dumps(record))
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     assert [f for f in faults if not (fault and fault in f and "'sound'" in f)] == [] and bool(faults) == bool(fault), faults
     receipt = json.loads((tmp_path / "plans/a1-course/lessons/lesson-01/receipt.json").read_text())
@@ -337,6 +341,47 @@ def test_the_sound_run_stands_beside_the_readings_of_the_text(tmp_path: Path, so
     _write_a1_receipt(tmp_path, sound=receipt["sound"], recorded_at=f"2026-12-25T{sound_at}Z")
     assert json.loads(path.read_text())["sound_sha256"] != tr.sound_section_sha256(receipt)
     assert any("sound section changed since teacher read" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0])
+
+
+@pytest.mark.parametrize(
+    ("checked_at", "fault"),
+    [
+        ("11:30:00", ""), ("15:30:00", ""), ("16:59:59", ""),  # between the readings, after the final one, before publication
+        ("17:00:00", "step 'publish'"), ("00:20:00", "step 'auto_checks'"),
+    ],
+)
+def test_the_automatic_checks_may_follow_the_final_reading(tmp_path: Path, checked_at: str, fault: str) -> None:
+    """Defect class: a last build with the same text and files makes the sound run and the final reading worthless; or the
+    checks count although they came before the edit or after publication; or they cover a changed text."""
+    dist = _real_a1_lesson(tmp_path)
+    path = _settle_lesson(tmp_path, 1, 11)
+    record = json.loads(path.read_text())
+    record["step_timestamps"]["auto_checks"] = f"2026-12-25T{checked_at}Z"
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert bool(faults) == bool(fault) and all(fault in f for f in faults), faults
+    built = dist / "a1/lesson-01/index.html"
+    built.write_text(built.read_text().replace("Hi!", "Hello!"))
+    assert any("changed since" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref=None)[0])
+
+
+@pytest.mark.parametrize(
+    ("edited_at", "fault"),
+    [
+        ("10:30:00", ""), ("11:30:00", ""), ("12:30:00", ""),  # after the sound run, the first reading, the Ukrainian check
+        ("13:30:00", "step 'teacher_repairs'"), ("14:30:00", "step 'teacher_reread'"), ("00:12:00", "step 'edit'"),
+    ],
+)
+def test_the_edit_may_stand_beside_the_first_readings(tmp_path: Path, edited_at: str, fault: str) -> None:
+    """Defect class: a true record is refused because the edit ended after a first reading; or the last reading counts
+    although the edit came later; or the edit came before there was a text."""
+    dist = _real_a1_lesson(tmp_path)
+    path = _settle_lesson(tmp_path, 1, 11)
+    record = json.loads(path.read_text())
+    record["step_timestamps"] |= {"edit": f"2026-12-25T{edited_at}Z", "auto_checks": "2026-12-25T14:45:00Z"}
+    path.write_text(json.dumps(record))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert bool(faults) == bool(fault) and (not fault or any(fault in f for f in faults)), faults
 
 
 @pytest.mark.parametrize(
@@ -562,10 +607,10 @@ def test_a1_workflow_cannot_omit_an_agreed_step_or_its_prerequisite() -> None:
     ]
     for previous, step in pairwise(steps):
         assert previous["id"] in step["needs"]
-        if previous["id"] == "sound":  # the first reading may precede the sound run, but not what that run waits for
-            previous = steps[steps.index(previous) - 1]
+        if step["id"] in ("sound", "teacher_read"):  # both may stand beside the edit and the automatic checks
+            previous = next(s for s in steps if s["id"] == "write")
         faults = tr.validate_step_order(
-            {"steps": [previous, *(s for s in steps if s["id"] == "sound"), step]} if step["id"] == "teacher_read" else {"steps": [previous, step]},
+            {"steps": steps[steps.index(previous) : steps.index(step) + 1]},
             {previous["id"]: "2026-12-25T12:00:00Z", "sound": "2026-12-25T13:00:00Z", step["id"]: "2026-12-25T11:00:00Z"}
             if step["id"] == "teacher_read" else {previous["id"]: "2026-12-25T12:00:00Z", step["id"]: "2026-12-25T11:00:00Z"},
             page="a1/lesson-01",
@@ -1980,6 +2025,37 @@ def test_prepare_page_txt_includes_all_paginated_exercise_items(tmp_path: Path) 
     assert "кіт" in page_txt
     assert "ма́ма" in page_txt
     assert "суперма́ркет" in page_txt
+
+
+@pytest.mark.parametrize(("bad", "shown", "named"), [("", True, ""), ("/b.webp", True, "/b.webp"), ("/b.webp", False, "")])
+def test_the_phone_pictures_wait_for_every_image(tmp_path: Path, bad: str, shown: bool, named: str) -> None:
+    """Defect class: a late or missing picture is an empty frame in the reader's packet, and nobody is told; or a page with a
+    picture that waits hidden for its source gets no packet."""
+    launcher = tmp_path / tr.HARDENED_LAUNCHER_REL
+    launcher.parent.mkdir(parents=True)
+    # A browser that knows only what the script asks of it; a picture is there once somebody waited for `decode`.
+    launcher.write_text(
+        """import { writeFileSync } from 'node:fs';
+const image = (src, shown) => ({ src, currentSrc: src, alt: '', loading: 'lazy', ready: false,
+  checkVisibility: () => shown,
+  async decode() { await new Promise(setImmediate); if (this.loading !== 'eager' || src === BAD) throw new Error('no'); this.ready = true; } });
+const images = [image('/a.webp', true), image('/b.webp', SHOWN)];
+const tall = { scrollHeight: 100 };
+globalThis.document = { documentElement: tall, body: tall, querySelectorAll: (what) => (what === 'img' ? images : []) };
+globalThis.window = { scrollY: 0, scrollTo() {} };
+const page = { goto() {}, setViewportSize() {}, evaluate: async (ask, value) => ask(value),
+  screenshot({ path }) { writeFileSync(path, images.map((i) => `${i.src} ${i.ready}`).join()); } };
+export const launchHardenedChromium = async () => ({ newPage: async () => page, close() {} });
+""".replace("BAD", json.dumps(bad)).replace("SHOWN", json.dumps(shown)),
+        encoding="utf-8",
+    )
+    if named:
+        with pytest.raises(RuntimeError, match=f"does not load: {named}"):
+            tr._capture_phone_layout(tmp_path, "a1/lesson-01/", tmp_path, root=tmp_path)
+        return
+    layout = tr._capture_phone_layout(tmp_path, "a1/lesson-01/", tmp_path, root=tmp_path)
+    waited = Path(layout["tiles"][0]["file"]).read_text()
+    assert waited == ("/a.webp true,/b.webp false" if not shown else "/a.webp true,/b.webp true")
 
 
 def test_section_readings_groups_h2s_maps_tiles_and_keeps_full_context(tmp_path: Path) -> None:
@@ -4510,6 +4586,60 @@ def test_unrepaired_quote_is_refused_when_only_the_page_text_is_at_hand(tmp_path
     expected = f"{page}: MUST #1 has no change to the quoted text"
     assert expected in faults
     assert expected in tr.check_all(root=tmp_path, no_dist=True, base_ref=None)[0]
+
+
+@pytest.mark.parametrize(
+    ("added", "fault"),
+    [
+        ("терх — a load on a horse", ""),
+        (None, "has no change to the quoted text"),  # without the words the old rule stays
+        ("Він віз терх", "already stood on the page that was read"),  # the quotation itself
+        ("Other line.", "already stood on the page that was read"),
+        ("a load on a horse", ""),  # the meaning that opens when the learner presses the word
+        ("терх — a tax", "no learner sees on this page"),
+        ("a hidden load", "no learner sees on this page"),
+        ("an unseen load", "no learner sees on this page"),
+        ("a silent load", "no learner sees on this page"),
+        ("nobody can press this", "no learner sees on this page"),
+        ("nobody sees this button", "no learner sees on this page"),
+        ("nobody can use this button", "no learner sees on this page"),
+        ("—", "needs the exact words of the repair"),
+    ],
+)
+def test_a_gloss_repairs_a_quotation_that_must_stay(tmp_path: Path, added: str | None, fault: str) -> None:
+    """Defect class: a new gloss for a word in an old source is no repair, so an agent edits the quotation; or words that
+    stood there before, stand nowhere or are hidden on the page count as the repair."""
+    page = "bio/test-person"
+    _write_bio(tmp_path, text="«Він віз терх». Other line.")
+    before = tr.extract_page_content(page, root=tmp_path)
+    snapshot = tr._save_read_text(tmp_path, before, "«Він віз терх». Other line.")
+    built = tmp_path / "dist/bio/test-person/index.html"
+    built.parent.mkdir(parents=True)
+    words = json.dumps([{"word": w, "meaning": m} for w, m in (
+        ("терх", "a load on a horse"), ("він", "nobody can press this"), ("віз", "nobody sees this button"),
+        ("other", "nobody can use this button"))])
+    built.write_text(
+        f"<main><svg><text>Карпати</text></svg><div hidden><button class='word' data-word='2'>віз</button></div><button class='word' data-word='3' disabled>line</button><p>«Він віз <button class='word' data-word='0'>терх</button>». Other line.</p><dialog data-words='{words}'></dialog><p hidden>a hidden load</p>"
+        "<p style='display: none'>an unseen load</p><span class='sr-only'>a silent load</span></main>"
+    )
+    built.parent.with_suffix(".md").write_text("«Він віз терх». Other line. a hidden load")
+    point = {"place": "Text", "issue": "the old word is not explained"}
+    first = _answer(tmp_path, page, [{**point, "quote": "Він віз терх"}])
+    _write_bio(tmp_path, text="«Він віз терх». Other line. терх — a load on a horse")
+    item = {**point, "status": "repaired", "proof": "Added the gloss in entry.json:5."} | ({"added": added} if added else {})
+    path, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE, could_count=0, must=[item],
+        before_fingerprint=before.fingerprint, before_text=[snapshot], response=first + "\n" + _answer(tmp_path, page),
+        step_timestamps={"teacher_reread": "2026-12-25T10:00:00Z"}, recorded_at="2026-12-25T09:00:00Z", root=tmp_path,
+    )
+    data = json.loads(path.read_text()) if path.is_file() else None
+    if data is None:
+        assert fault and any(fault in f for f in faults), faults
+        return
+    content = tr.extract_page_content(page, root=tmp_path)
+    for dist in (tmp_path / "dist", None):  # without a built page nobody can say what a learner sees
+        found = [f for f in tr._check_answers(page, data, tmp_path, content, dist=dist) if "MUST #1" in f]
+        assert [f for f in found if fault in f] == found and bool(found) == bool(fault and (dist or "no learner" not in fault)), found
 
 
 @pytest.mark.parametrize("name", ["Authored by", "Reviewer model"])

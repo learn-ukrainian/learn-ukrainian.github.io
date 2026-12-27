@@ -208,7 +208,7 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Exercises | one right answer, a key that agrees with the recording, feedback for each answer, no answer shown before |
 | Handwriting | a teaching part directly before each practice of joined letters, with every letter that is practised alone and two or three words |
 | Links | each link and video opens (outside addresses are asked once, with `--receipts`); a letter card has the video of its own letter |
-| Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; only a whole line that no person has recorded may be in our computer-made voice, and the page says so; none is lost, silent, cut, late or much louder than the others |
+| Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; only a whole line that no person has recorded may be in our computer-made voice, and the page says so; none is lost, silent, cut, late or much louder than the others; up to five words may stand without a recording, each with its reason in `voices.tsv` |
 | Sounds | each recording clearly says its word: no і for и, no и for і or е, no а for a weak о, no hard ґ for г, no soft consonant before е or и, no missing end; two words that an exercise asks to tell apart by ear differ clearly and are said by one speaker |
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
 | Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
@@ -264,11 +264,31 @@ Recordings the stress model mishears:
 | Lesson 5, `thanks.mp3`, Anna Ohoiko, «Ду́же дя́кую!» | `976c5e41883c` | дя́кую | дяку́ю | 22.6 | −17 and −22 dB, 198 and 162 Hz |
 | Lesson 6, `thanks.mp3`, Anna Ohoiko | `f59b168a8ac5` | дя́кую | дяку́ю | 25.3 | −14 and −20 dB, 258 and 167 Hz |
 | Lesson 6, `warm.mp3`, Anna Ohoiko, «Ду́же дя́кую!» | `98687dea7b15` | дя́кую | дяку́ю | 28.1 | −16 and −22 dB, 198 and 163 Hz |
+| Lesson 12, `yaka-mova.mp3`, computer voice, «Яка́ це мо́ва?» | `35bac9190e2f` | яка́ | я́ка | 31.6 | −15 and −14 dB, 219 and 291 Hz; the second is almost twice as long |
+| Lesson 12, `which.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/ph-essential/), «Яки́й? Яка́? Яке́? Які́?» | `64804dc0b0b0` | яка́ | я́ка | 14.1 | −13 and −16 dB, 205 and 186 Hz; the second is more than twice as long |
 
-The first vowel is louder and higher, so the stress is on it. The model makes the same mistake in one more right
+In «дя́кую» the first vowel is louder and higher, so the stress is on it. In «яка́» the second is much longer, in the first
+file also higher and louder, and ULIF gives яка́ as the only stress. The model makes the same mistake in one more right
 recording: `Uk-дякую.ogg` by Halia Raptova on Commons (−14 and −21 dB, 193 and 174 Hz). In ULIF дя́кую is “thank you”; дяку́ю belongs to another verb, дякува́ти “to be a church
 cantor”. A new row needs the same proof: the measured loudness and pitch of the file, and ULIF. For a recording by Anna
 Ohoiko the link to her page and the only stress that ULIF gives are enough, because the course trusts her stress.
+
+In the same `which.mp3` the и of «який» measures 0.4 Bark from her і. The й after it pulls it there, and the word is right.
+`NEAR_Y` in `scripts/a1_course/vowels.py` names this file by its SHA-256, so the check prints a note and no person has to listen.
+
+A word that nobody has recorded well gets a row in the lesson's `voices.tsv`: the word in the column `text`, `no recording`
+in the column `speaker`, the reason in the column `original`. The check then doesn't ask for its sound and prints the word and
+the reason at each run. It refuses a listen button that plays such a word, more than five such words in a lesson, a row of
+several words, two rows for one form and a row without a reason. Each form of a word on the page needs its own row. «В» and
+«у» do too: a recording or a row of one says nothing about the other.
+
+An exercise item and a letter card may then stand in print without a recording, if the line that would play has such a
+word: «Кафе́ відчи́нено?» has no recording when «відчи́нено» has none. A letter follows the word of its card. The item
+must be solvable from print. If an exercise has such an item, no text of that exercise may tell the learner to listen,
+also when other items of it play: not its heading, its instruction, a question, an option, a hint, a label or the
+feedback. A question needs the word in the question, the right option or the picture, not only in the feedback. A word
+to type needs a prompt with its meaning, not “Word 3”. An exercise about stress always needs its recordings. For every
+other line a missing recording stays a fault.
 
 For any other list of recordings: `.venv/bin/python -m scripts.a1_course.vowels list.tsv --page doubts.html`.
 
