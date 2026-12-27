@@ -1,0 +1,369 @@
+import type { FillInQuestionProps } from '../../../../components/FillIn';
+import { letterImage } from '../../../../components/letterStrokes';
+import { scene } from '../../../../trail-post/art/scenes';
+import type { Lesson, LessonExercise } from '../../../../trail-post/lesson/lesson';
+import { recordings as first } from '../lesson-01/lesson';
+import { desk, picture, type ObjectName } from './pictures';
+
+const anna = 'https://www.ukrainianlessons.com/';
+const commons = 'https://commons.wikimedia.org/wiki/File:';
+const holos = 'https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0';
+const bare = (text: string) => text.replaceAll('́', '');
+const fromPage = (page: string) => (uk: string, en: string) => ({ uk, en, voice: 'anna', source: anna + page });
+const essential = fromPage('ph-essential/');
+const work = fromPage('ph-work/');
+const education = fromPage('ph-education/');
+const places = fromPage('ph-places/');
+const halia = (uk: string, en: string) => ({ uk, en, voice: 'halia', source: commons + 'Uk-' + bare(uk) + '.ogg' });
+const line = (uk: string, en: string) => ({ uk, en, voice: 'female-mezzo-senior-warm', source: holos });
+const again = { vona: { ...first.vona, en: 'she, it' }, ni: first.ni, tut: first.tut, de: first.de, khto: first.khto };
+
+export const recordings = {
+  ...again,
+  teacher: work('вчи́тель · вчи́телька', 'teacher'),
+  doctor: work('лі́кар · лі́карка', 'doctor'),
+  student: work('студе́нт · студе́нтка', 'student'),
+  engineer: work('інжене́р · інжене́рка', 'engineer'),
+  programmer: work('програмі́ст · програмі́стка', 'programmer'),
+  vodii: halia('воді́й', 'driver'),
+  robota: work('робо́та', 'work'),
+  koleha: halia('коле́га', 'colleague'),
+  zoshyt: education('зо́шит', 'notebook'),
+  ruchka: education('ру́чка', 'pen'),
+  olivets: education('оліве́ць', 'pencil'),
+  slovnyk: education('словни́к', 'dictionary'),
+  pidruchnyk: education('підру́чник', 'textbook'),
+  vprava: halia('впра́ва', 'exercise'),
+  chy: halia('чи', 'opens a yes-or-no question, or means “or”'),
+  abo: halia('або́', 'or'),
+  a: halia('а', 'and, what about'),
+  ne: halia('не', 'not'),
+  vin: essential('він', 'he, it'),
+  vono: essential('воно́', 'it'),
+  tse: essential('це', 'this'),
+  shcho: essential('що', 'what'),
+  ty: essential('ти', 'you (one friend)'),
+  please: essential('будь ла́ска', 'please'),
+  mii: essential('мій', 'my'),
+  moia: halia('моя́', 'my'),
+  moie: halia('моє́', 'my'),
+  tam: places('там', 'there'),
+  misto: places('мі́сто', 'city'),
+  imia: { uk: 'ім’я́', en: 'first name', voice: 'svitlana', source: commons + 'Uk-ім’я.ogg' },
+  foto: { uk: 'фо́то', en: 'photo', voice: 'andriana', source: commons + 'LL-Q8798_(ukr)-Po_ukraińsku_(Andriana)-фото-.wav' },
+  ukrainskyi: halia('украї́нський', 'Ukrainian (adjective)'),
+  ukrainska: { uk: 'украї́нська', en: 'Ukrainian (feminine)', voice: 'tohaomg', source: commons + 'LL-Q8798_(ukr)-Tohaomg-українська.wav' },
+  mova: halia('мо́ва', 'language'),
+  tekst: halia('текст', 'text'),
+  rechennia: halia('ре́чення', 'sentence'),
+  pysaty: halia('писа́ти', 'to write'),
+  ask: line('Чи це мій зо́шит?', 'Is this my notebook?'),
+  deny: line('Ні, це не зо́шит.', 'No, it isn’t a notebook.'),
+  where: line('А де зо́шит?', 'Then where’s the notebook?'),
+  here: line('Він тут.', 'It’s here.'),
+  pen: line('А ру́чка?', 'What about the pen?'),
+  there: line('Вона́ там.', 'It’s there.'),
+  photo: line('А моє́ фо́то?', 'And my photo?'),
+  found: line('Воно́ тут!', 'It’s here!'),
+  wherebook: line('Де зо́шит?', 'Where’s the notebook?'),
+  wherepen: line('Де ру́чка?', 'Where’s the pen?'),
+  wherephoto: line('Де фо́то?', 'Where’s the photo?'),
+  with: line('Чи це зо́шит?', 'Is this a notebook?'),
+  correction: line('Ні, це не зо́шит, це ру́чка.', 'No, it isn’t a notebook, it’s a pen.'),
+  choice: line('Це ру́чка чи оліве́ць?', 'Is this a pen or a pencil?'),
+  negative: line('Ні, це оліве́ць.', 'No, it’s a pencil.'),
+  no: line('Ні, це фо́то.', 'No, it’s a photo.'),
+  notpen: line('Це не ру́чка, це оліве́ць.', 'It isn’t a pen, it’s a pencil.'),
+  notphoto: line('Це не фо́то, це ру́чка.', 'It isn’t a photo, it’s a pen.'),
+};
+const words = {
+  ...recordings,
+  knyha: { uk: 'кни́га', en: 'book' },
+  knyzhka: { uk: 'кни́жка', en: 'book' },
+};
+type Key = keyof typeof words;
+type Spoken = keyof typeof recordings;
+const spoken = (key: Key): key is Spoken => key in recordings;
+const uk = (key: Key) => words[key].uk;
+const url = (key: Spoken) => `/audio/a1/lesson-${key in again ? '01' : '15'}/${key}.mp3`;
+const sound = (key: Spoken) => ({ text: uk(key), url: url(key) });
+const cards = (...keys: Spoken[]) => keys.map(key => ({ ...sound(key), en: words[key].en }));
+const sounds = (keys: Key[]) => Object.fromEntries(keys.filter(spoken).map(key => [uk(key), url(key)]));
+const tile = (key: Key, why: string) => ({ text: uk(key), why });
+const roles: Spoken[] = ['teacher', 'doctor', 'student', 'engineer', 'programmer', 'vodii'];
+const things: Key[] = ['zoshyt', 'ruchka', 'olivets', 'knyzhka', 'slovnyk', 'pidruchnyk'];
+const talk: Spoken[] = ['ask', 'deny', 'where', 'here', 'pen', 'there', 'photo', 'found'];
+const show = (keys: Spoken[]) => keys.map(key => [`{${key}}`, words[key].en]);
+
+const drawings: [ObjectName, Key, string][] = [
+  ['pen', 'ruchka', 'A red barrel with a clip and a ballpoint'],
+  ['dictionary', 'slovnyk', 'Alphabet tabs down the edge'],
+  ['notebook', 'zoshyt', 'Wire loops along the spine and a blank name label'],
+  ['book', 'knyzhka', 'A blue cover with a flower and a ribbon bookmark'],
+  ['pencil', 'olivets', 'A sharpened point and an eraser'],
+  ['textbook', 'pidruchnyk', 'A yellow cover with a sum and three answer spaces'],
+];
+const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+const pairs = (['olivets', 'knyzhka', 'pidruchnyk', 'ruchka', 'zoshyt', 'slovnyk'] as const).map(key => {
+  const index = drawings.findIndex(([, word]) => word === key);
+  return { left: uk(key), right: letters[index], why: drawings[index][2] + '.' };
+});
+const clues = (my: Key, ...nouns: Key[]) => nouns.map(noun => tile(noun, `${uk(my)} ${uk(noun)}`));
+
+type Choice = [text: string, reason: string];
+const quiz = (question: string, key: Spoken, why: string, ...others: Choice[]) => ({
+  question,
+  options: [{ text: uk(key), correct: true }, ...others.map(([text]) => ({ text, correct: false }))],
+  optionWhy: [why, ...others.map(([, reason]) => reason)],
+  sounds: [sound(key)],
+});
+
+const gap = (key: Spoken, answer: 'Ні' | 'не'): FillInQuestionProps => ({
+  sentence: uk(key).replace(answer, '___'), answer, mode: 'form-choice', sound: sound(key),
+  options: answer === 'Ні' ? ['Ні', 'Не'] : ['ні', 'не'],
+  optionWhy: answer === 'Ні'
+    ? ['Ні answers the question. The comma marks the pause before the correction.', 'Не belongs with the word you’re ruling out. It can’t answer on its own here.']
+    : ['Ні would answer the question on its own, before the comma.', 'Не goes just before the thing you’re ruling out.'],
+});
+const shuffled: Spoken[] = ['here', 'ask', 'where', 'deny'];
+const exercises: LessonExercise[] = [
+  {
+    kind: 'sort', name: 'Two piles of cards',
+    instruction: 'Tap a card, then choose its pile. Keep both names for the same job together. Ask “Who’s this?” or “What’s this?” in Ukrainian as you sort.',
+    groups: {
+      People: roles.map(key => tile(key, `Хто це? The card names a person (${words[key].en}).`)),
+      Things: things.map(key => tile(key, `Що це? The card names an object (${words[key].en}).`)),
+    },
+    sounds: sounds([...roles, ...things]),
+  },
+  {
+    kind: 'quiz', name: 'Under the sheet',
+    instruction: 'Hide the picture above. For each question, say Nina’s reply first, then choose it. She’s beside the table, a few steps from the chair.',
+    questions: [
+      quiz('Де зо́шит?', 'here', 'Він stands for the notebook. It’s here beside Nina.',
+        ['Він там.', 'That puts the notebook over by the chair.'], ['Вона́ тут.', 'That puts the pen on the table.']),
+      quiz('Де ру́чка?', 'there', 'Вона́ stands for the pen. It’s over on the chair.',
+        ['Воно́ там.', 'That puts the photo on the chair.'], ['Вона́ тут.', 'The pen is over on the chair.']),
+      quiz('Де фо́то?', 'found', 'Воно́ stands for the photo. Nina has just uncovered it.',
+        ['Він там.', 'That sends someone to the chair for the notebook.'], ['Воно́ там.', 'The photo is right beside Nina.']),
+    ],
+  },
+  {
+    kind: 'match', name: 'Six labels for six pictures',
+    instruction: 'Match each label to the letter under its picture. For the book, choose the blue one with the ribbon.',
+    pairs, sounds: sounds(things),
+  },
+  {
+    kind: 'sort', name: 'Which word for “it”?',
+    instruction: 'Say “my” with each word, then choose the word you’d use for “it”. Each pile takes three words.',
+    groups: {
+      він: clues('mii', 'zoshyt', 'olivets', 'slovnyk'),
+      вона́: clues('moia', 'ruchka', 'knyzhka', 'knyha'),
+      воно́: clues('moie', 'foto', 'misto', 'imia'),
+    },
+    sounds: sounds(['zoshyt', 'olivets', 'slovnyk', 'ruchka', 'knyzhka', 'knyha', 'foto', 'misto', 'imia']),
+  },
+  {
+    kind: 'fill-in', name: 'A wrong guess',
+    instruction: 'Choose the missing word. Say the whole reply, then play it to check where the speaker pauses.',
+    items: [gap('negative', 'Ні'), gap('notphoto', 'не'), gap('notpen', 'не'), gap('no', 'Ні')],
+  },
+  {
+    kind: 'quiz', name: 'What’s marked on the page?',
+    instruction: 'First copy the three labels above by hand, joining the letters. Then choose the Ukrainian label for each part of the writing task.',
+    questions: [
+      quiz('What does the bracket beside all three lines mark?', 'tekst',
+        'The bracket takes in the entire passage.', [uk('pysaty'), 'This is what you do with a pen. The bracket marks what Nina wrote.']),
+      quiz('Which label goes on the yellow volume, with a title on the spine and a list of lessons inside?', 'pidruchnyk',
+        'This is the book the class learns from.', [uk('slovnyk'), 'The volume with alphabet tabs is for looking up words.']),
+      quiz('What does the blue line under the first few words mark?', 'rechennia',
+        'The blue line picks out one complete sentence.', [uk('mova'), 'That word means “language”.']),
+      quiz('Number 3 asks you to copy a line and change one word. What is the task called?', 'vprava',
+        'The number marks one exercise inside the book.', [uk('zoshyt'), 'You can write the answer in this.']),
+    ],
+  },
+  {
+    kind: 'type', name: 'Four things to pack',
+    instruction: 'Listen and type each word without the stress mark. Before you move on, say it again with “my”.',
+    rows: ['цукен', 'шзіва', 'пролч', 'сить'].map(row => [...row]),
+    items: (['slovnyk', 'ruchka', 'zoshyt', 'olivets'] as const).map((key, index) => ({
+      prompt: `Word ${index + 1}`, answers: [bare(uk(key))], sound: sound(key),
+    })),
+  },
+  {
+    kind: 'order', name: 'Your side of the table',
+    instruction: 'Without looking back, put the first four turns in order. Olena starts with a guess. Then take Nina’s part. Answer the two questions below aloud and point to each place. Swap roles with “А ти?” or say both parts yourself.',
+    items: shuffled.map(uk), correct_order: [1, 3, 2, 0], sounds: sounds(shuffled),
+    explanation: 'The guess gets a no. Olena then asks where the notebook is, and Nina points it out. The pen is on the chair and the photo is on the table.',
+  },
+];
+
+const reads = (voice: string) => Object.values(recordings).filter(item => item.voice === voice)
+  .map(({ uk, source }) => `[${uk}](${source})`).join(', ');
+const labels = ['zoshyt', 'olivets', 'ruchka'] as const;
+
+export const lesson: Lesson = {
+  number: 15,
+  title: 'Is this a notebook?',
+  subtitle: 'Finding three things after class',
+  description: 'Ask whether a notebook is yours, correct a guess and tell a friend where to find a pen or a photo.',
+  sounds: Object.fromEntries((Object.keys(recordings) as Spoken[]).map(key => [key, sound(key)])),
+  cover: {
+    scene: desk(false),
+    lead: 'Everyone’s ready to go home. Somehow everyone’s things have ended up in one bag.',
+    text: [
+      'Olena and Nina shared a table at an evening class. Now Mariia empties the bag onto the table. A folded handout covers something blue.',
+      'By the time the three friends leave, you’ll be able to ask if something is yours and help someone else find what they’ve lost.',
+    ],
+  },
+  parts: [
+    {
+      id: 'cards', title: 'The cards left on the table',
+      blocks: [
+        { p: 'The class has been talking about work. Nina holds up a picture of a man. **Хто це?** (“Who’s this?”) Olena knows him. **Це мій коле́га.** (“This is my colleague.”)' },
+        { p: 'Next comes a page in Nina’s handwriting. **Що це?** (“What’s this?”) **Це моя́ робо́та.** (“This is my work.”)' },
+        { heading: 'Who’s this?' },
+        { p: 'Each picture has a job title on the back. Five cards give two forms, one for a man and one for a woman. The driver’s card shows just the one used for the man in the picture.' },
+        { list: cards(...roles) },
+        { heading: 'What’s this?' },
+        { p: 'Six loose labels go with the things the friends brought to class. The dictionary and the textbook are both books. One helps you look up a word. The other has a lesson to work through.' },
+        { words: cards(...things.filter(spoken)) },
+        { p: 'The sixth label reads **кни́жка** (“book”).' },
+        { p: 'On the yellow cover, {pidruchnyk} means “textbook”. Inside, {vprava} marks an exercise.' },
+        { exercise: exercises[0] },
+      ],
+    },
+    {
+      id: 'main-text', title: 'A corner of blue',
+      blocks: [
+        { p: 'Olena can see a corner sticking out from under the handout. Nina is standing beside the table.' },
+        { table: talk.map((key, index) => [index % 2 ? 'Nina' : 'Olena', `{${key}}`, words[key].en]) },
+        { scene: desk(true) },
+        { p: 'The blue corner belongs to a book. Nina could also have answered **Ні, це кни́жка.** (“No, it’s a book.”) The photo was under the same sheet. The pen had slipped off the table onto the chair.' },
+      ],
+    },
+    {
+      id: 'point', title: 'Two things here, one over there',
+      blocks: [
+        { p: 'Nina taps the green cover. The notebook is {tut}, “here”. For the pen she points across to the chair. It’s {tam}, “there”.' },
+        { p: 'Once she’s asked where the notebook is, Olena can leave out “where”. The little word {a} brings in the next thing she’s looking for. Her short question {pen} means “What about the pen?”' },
+        { p: '{wherebook} {here}' },
+        { p: '{wherepen} {there}' },
+        { p: '{wherephoto} {found}' },
+        { p: 'In English, all three replies start with “it”. Nina uses three different words. She uses {vin} for the notebook, {vona} for the pen and {vono} for the photo.' },
+        { exercise: exercises[1] },
+      ],
+    },
+    {
+      id: 'labels', title: 'The labels go back on',
+      blocks: [
+        { p: 'Nina has found her pencil on the table. It has an eraser at one end. Olena’s pen has a clip. That still leaves three books and a spiral notebook to sort out.' },
+        { pictures: drawings.map(([name, , alt], index) => ({ src: picture(name), alt, caption: letters[index] })) },
+        { exercise: exercises[2] },
+        { p: 'The blue book has two labels, **кни́жка** and **кни́га**. Both mean “book”. Either fits.' },
+        { heading: 'Why three words for “it”?' },
+        { p: 'A noun is a word that names someone or something. A pronoun can take its place. In Nina’s reply, {vin} takes the place of {zoshyt}. You’ve met {vin} for “he” and {vona} for “she”. Both can refer to things, too.' },
+        { p: 'Which pronoun fits depends on the noun’s grammatical gender. Ukrainian has three genders. The form of “my” you use with a noun gives you a clue to its gender.' },
+        { heading: 'Masculine nouns and “my”' },
+        { p: 'If you say **мій зо́шит**, use {vin} for “it”. Try the other two nouns with {mii}.' },
+        { p: '**мій зо́шит** · **мій оліве́ць** · **мій словни́к**' },
+        { heading: 'Feminine nouns and “my”' },
+        { p: 'If you say **моя́ ру́чка**, use {vona} for “it”. Try the other two nouns with {moia}.' },
+        { p: '**моя́ ру́чка** · **моя́ кни́жка** · **моя́ кни́га**' },
+        { heading: 'Neuter nouns and “my”' },
+        { p: 'If you say **моє́ фо́то**, use {vono} for “it”. Try the other two nouns with {moie}.' },
+        { p: "**моє́ фо́то** · **моє́ мі́сто** · **моє́ ім’я́**" },
+        { p: 'It’s the noun that matters here. Both Nina and Olena say **мій зо́шит** for their own notebook.' },
+        { scene: scene('ram-and-schoolbooks') },
+        { p: 'The two notebooks by the window are different shades of blue. For either one, Olena could ask {ask}' },
+        { exercise: exercises[3] },
+      ],
+    },
+    {
+      id: 'guesses', title: 'One label left',
+      blocks: [
+        { p: 'Mariia can barely read the last label. She thinks it says “notebook”. There are two ways she can ask.' },
+        { table: [...show(['with']), ['Це зо́шит?', recordings.with.en]] },
+        { p: 'At the start, {chy} tells you straight away to expect a yes-or-no question. Without it, the speaker’s voice makes the question clear. In writing, both have a question mark.' },
+        { p: 'Nina turns the label round. It belongs on the pen.' },
+        { row: [sound('correction')] },
+        { p: recordings.correction.en },
+        { p: '{ni} answers the question. It can stand alone. The word {ne} means “not” and comes just before the name Nina rules out. Then she gives the right name.' },
+        { heading: 'A pen or a pencil?' },
+        { p: 'Something else is poking out of a side pocket. This time Mariia wants a name, so she offers a choice.' },
+        { table: show(['choice']) },
+        { p: 'The “or” between these two names is {chy}. Nina’s answer could be just {olivets}.' },
+        { p: 'Later, Mariia needs something flat to slip under the photo so it won’t bend. Either of two things will do. **Зо́шит або́ словни́к, будь ла́ска.** (“A notebook or a dictionary, please.”) Here {abo} means “or”.' },
+        { exercise: exercises[4] },
+      ],
+    },
+    {
+      id: 'writing', title: 'Inside the textbook',
+      blocks: [
+        { p: 'Nina opens the book at a tab marked **украї́нська мо́ва** (“Ukrainian language”). The heading over the passage is **украї́нський текст** (“Ukrainian text”).' },
+        { p: 'The passage is the {tekst}. It has three sentences. Nina has underlined the first {rechennia}, “sentence”, in blue.' },
+        { scene: {
+          width: 520, height: 224,
+          alt: 'A bracket groups three sentences. The first is underlined in blue. Це моя́ робо́та. Це мій зо́шит. Він тут.',
+          svg: `<rect width="520" height="224" fill="#fff1cf"/>
+            <g stroke="#c1b89d" stroke-width="1"><path d="M0 75H520 M0 132H520 M0 189H520"/></g>
+            <path d="M69 27 H48 V190 H69" fill="none" stroke="#923b1f" stroke-width="5"/>
+            <g font-family="serif" font-size="37" fill="#422d21">
+              <text x="90" y="65">Це моя́ робо́та.</text>
+              <text x="90" y="122">Це мій зо́шит.</text>
+              <text x="90" y="179">Він тут.</text>
+            </g>
+            <path d="M90 73 Q205 78 327 72" fill="none" stroke="#2265a2" stroke-width="4"/>`,
+        } },
+        { p: 'Below it is **Впра́ва 3** (“Exercise 3”). It’s a chance to practise how to write, {pysaty}. Nina has to replace the notebook with something else in the second sentence. With a pen instead of a notebook, even the next sentence changes.' },
+        { table: [['**Це мій зо́шит.**', '**Він тут.**'], ['**Це моя́ ру́чка.**', '**Вона́ тут.**']] },
+        { heading: 'Three labels in joined writing' },
+        { p: 'In italics the labels read *зошит*, *олівець* and *ручка*. Nina joins the letters as she did on her name card. She leaves off the stress marks.' },
+        { pictures: labels.map(key => ({ alt: uk(key) + " in joined writing", src: letterImage(bare(uk(key))) })) },
+        { exercise: exercises[5] },
+      ],
+    },
+    {
+      id: 'words', title: 'Words from this lesson',
+      blocks: [
+        { heading: 'For the table and the bag' },
+        { list: cards('zoshyt', 'ruchka', 'olivets', 'slovnyk'), columns: 2 },
+        { table: [words.knyzhka, words.knyha].map(({ uk, en }) => [uk, en]) },
+        { heading: 'For a question or a reply' },
+        { list: cards('chy', 'abo', 'vono', 'vin', 'vona', 'ni', 'ne', 'a', 'please') },
+        { heading: 'Inside the book' },
+        { list: cards('pidruchnyk', 'vprava', 'tekst', 'rechennia', 'pysaty', 'ukrainskyi', 'ukrainska', 'mova') },
+        { heading: 'From earlier conversations' },
+        { list: cards('khto', 'shcho', 'tse', 'ty', 'koleha', 'robota', 'de', 'tut', 'tam', 'mii', 'moia', 'moie', 'foto', 'misto', 'imia'), columns: 2 },
+        { exercise: exercises[6] },
+      ],
+    },
+    {
+      id: 'again', title: 'Before the friends go home',
+      blocks: [
+        { p: 'This time you’re beside the table. The other person can’t see past the bag. When it’s their turn to answer, **А ти?** means “And you?”' },
+        { exercise: exercises[7] },
+        { row: [sound('pen'), sound('photo')] },
+        { heading: 'From the other chair' },
+        { p: 'For the pen on the chair, Nina says {there} The photo is on the table beside her, so she says {found}' },
+        { p: 'Now move to the chair. How would you answer all three questions from there? Say your replies before you look below.' },
+        { table: [
+          ['Де зо́шит?', 'Він там.'],
+          ['Де ру́чка?', 'Вона́ тут.'],
+          ['Де фо́то?', 'Воно́ там.'],
+        ] },
+        { p: 'The pen is now here beside you. The notebook and photo are over there. In each reply the last word changes, but the first stays the same.' },
+      ],
+    },
+  ],
+  credits: {
+    title: 'Voices and pictures',
+    text: [
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the job titles in pairs and many of the other words. Her recordings come from [work](${anna}ph-work/), [education](${anna}ph-education/), [places](${anna}ph-places/) and [essential words](${anna}ph-essential/).`,
+      `Halia Raptova recorded ${reads('halia')} with Nicolas Vion. Svitlana Churak recorded ${reads('svitlana')}. Both recorded for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
+      `For Lingua Libre, Tohaomg recorded ${reads('tohaomg')} ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) and Andriana recorded ${reads('andriana')} ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The recordings were trimmed and their volume adjusted.`,
+      `The conversation and the other complete sentences use a computer-made voice. HolosTTS (MIT), voice from [holos-voices-uk-cc0](${holos}), made from Mozilla Common Voice Ukrainian ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      'Learn Ukrainian drew the table, the six objects and the handwriting. The ram beside the books is based on [a vessel from Pistyn](https://honchar.org.ua/collections/detail/2977) in the Ivan Honchar Museum in Kyiv. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
+    ],
+  },
+};
