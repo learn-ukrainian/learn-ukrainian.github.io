@@ -302,7 +302,7 @@ BUTTON = '<button data-say="/audio/a1/lesson-01/sut.mp3"{}>{}</button>'
         ("exit\tви́хід\tno recording\tthe и sounds like і\nkava\tка́ва\tAnna Ohoiko\thttps://example.org/kava.mp3\n", EXIT),
         ("\tви́хід\tno recording\t\n", {"ви́хід": ""}),  # a row without a reason is not lost: it is a fault
         ("no recording\tви́хід\t\tthe и sounds like і\n", {}),  # in another column it excuses nothing
-        ('\tви́хід\tno recording\tthe "и" sounds like і\n', {"ви́хід": 'the "и" sounds like і'}),
+        ('\tви́хід\tno recording\t"и" sounds like і\n', {"ви́хід": '"и" sounds like і'}),  # the file is no CSV
     ],
 )
 def test_the_words_without_a_recording_are_read_from_the_voices_table(
