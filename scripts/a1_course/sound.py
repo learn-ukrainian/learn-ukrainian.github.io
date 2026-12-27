@@ -290,6 +290,10 @@ def stress_notes(facts: dict[str, Any]) -> list[tuple[str, str]]:
         (address, f"the и of “{fact['word']}” comes near і because й follows it")
         for address, fact in facts.items()
         if "word" in fact and vowels.known_near_y(vowels.letters(fact["word"]), fact)
+    ] + [
+        (address, f"the letter model hears “{vowels.sounds_like(fact)}”, not “{vowels.letters(fact['word'])}”")
+        for address, fact in facts.items()
+        if "word" in fact and vowels.misheard_sound(vowels.letters(fact["word"]), fact)
     ]
 
 
