@@ -41,8 +41,11 @@ PODOROZHI_WHOLE = {
 }
 # Our own computer voice, for whole lines that no person has recorded freely. The page must say that a computer speaks.
 COMPUTER = "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0"
+GEMINI = "https://ai.google.dev/gemini-api/docs/speech-generation"
+COMPUTER_SOURCES = (COMPUTER, GEMINI)
 NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
 MOST_SILENT = 5  # such words in one lesson
+ONE_WORD_LINE = re.compile(rf"[\u0400-\u04ff{ACUTE}][»”\"’']*[!?]")  # “Добра́ніч!” is a whole line, “ка́ва” is a word
 # “в” in “в Києві”, “в «Школі»” and “в (новій) школі”, not in “в, у”, “а б в” or the label “в — літера”. A space
 # may follow the opening mark, because the page is read with one before each play button.
 BEFORE_A_WORD = re.compile(
@@ -282,7 +285,7 @@ def said_faults(page: Page, facts: dict[str, Any], about: dict[str, dict[str, st
     return [Fault(page.lesson, place, reason) for place, reason in found]
 
 
-def _credited(page: Page, source: str) -> bool:
+def _credited(page: Page, source: str, voice: str) -> bool:
     """A paragraph may credit several recordings at once, but the licence of a picture elsewhere does not count."""
     if source.startswith(ANNA):
         return "Anna Ohoiko" in page.soup.get_text()
@@ -291,12 +294,22 @@ def _credited(page: Page, source: str) -> bool:
         for link in page.soup.select("main a[href]")
         if unquote(str(link["href"])) == unquote(source)
     ]
-    return any(
-        credit
-        and credit.find("a", href=LICENCE)
-        and (source != COMPUTER or "computer-made voice" in " ".join(credit.get_text().split()))
-        for credit in credits
-    )
+    if source != GEMINI:
+        return any(
+            credit
+            and credit.find("a", href=LICENCE)
+            and (source != COMPUTER or "computer-made voice" in " ".join(credit.get_text().split()))
+            for credit in credits
+        )
+    if not voice.startswith("computer-"):
+        return False
+    name = voice.removeprefix("computer-")
+    for credit in credits:
+        if credit:
+            paragraph = " ".join(credit.get_text().split())
+            if "computer-made voice" in paragraph and name in re.findall(r"\w+", paragraph):
+                return True
+    return False
 
 
 def _sentence(text: str) -> bool:
@@ -359,7 +372,8 @@ def _silent_faults(
             found.append(("voices.tsv", f"“{word}” has no recording, and the column “original” gives no reason"))
     for address, text in dict.fromkeys(_labels(page)):
         hidden = about.get(Path(address).stem, {}).get("uk", "")
-        played = f"{text} {_word(address, text, about)}"
+        # A whole line may hold a word that nobody says well alone; only a recording of the word itself contradicts its row.
+        played = " ".join(part for part in (text, _word(address, text, about)) if not _sentence(part))
         heard = {*map(plain, words(played)), *_letters(played).split()}
         for line, _ in silent:
             conflict = line in (text, hidden) if line in sentences else _spelled(line) in heard
@@ -377,7 +391,6 @@ def sound_faults(
     silent: list[tuple[str, str]] | None = None,
 ) -> list[Fault]:
     """``about`` comes from ``sources``, ``table`` is words.tsv, ``silent`` comes from ``without_recording``."""
-    source_of = {name: item["source"] for name, item in about.items()}
     found = _silent_faults(page, silent or [], about)
     excused = {_spelled(word) for word, _ in silent or [] if not _sentence(word)}
     on_page = recordings(page)
@@ -397,9 +410,11 @@ def sound_faults(
     missing = {plain(word): place for word, place in reversed(page_words(page).items()) if plain(word) not in said}
     found += [(place, f"“{word}” has no recording") for word, place in missing.items() if word not in excused]
     middle = statistics.median([fact["loudness"] for fact in facts.values()] or [0])
+    single = {address for address, text in _labels(page) if _said(text) and not ONE_WORD_LINE.search(text)}
     for address in on_page:
         path, fact = dist / address[1:], facts.get(address)
-        source = source_of.get(Path(address).stem, "")
+        recording = about.get(Path(address).stem, {})
+        source = recording.get("source", "")
         unchanged = source.startswith(PODOROZHI)
         if TWO in on_page[address]:
             found.append((address, f"one recording for different words: “{on_page[address]}”"))
@@ -414,11 +429,12 @@ def sound_faults(
             other = same.setdefault(fact["sha256"], address)
             if _said(on_page[other]) != _said(on_page[address]):
                 found.append((address, f"is the same recording as {other}, but stands for another word"))
-        if source == COMPUTER and len(_said(on_page[address]).split()) < 2:
+        count = len(_said(on_page[address]).split())
+        if source in COMPUTER_SOURCES and (count == 0 or (count == 1 and address in single)):
             found.append((address, "is a single word in a computer-made voice; take a recording by a person"))
-        if not source.startswith((ANNA, COMMONS, PODOROZHI)) and source != COMPUTER:
+        if not source.startswith((ANNA, COMMONS, PODOROZHI)) and source not in COMPUTER_SOURCES:
             found.append((address, f"has no source we may use: “{source}”"))
-        elif not _credited(page, source):
+        elif not _credited(page, source, recording.get("voice", "")):
             found.append((address, "its source or licence is not named on the page"))
     unused = {f"/{path.relative_to(dist)}" for path in (dist / f"audio/a1/lesson-{page.lesson:02d}").glob("*")} - {
         *on_page
