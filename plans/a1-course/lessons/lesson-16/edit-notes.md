@@ -12,11 +12,11 @@ Nina has the right book open at the wrong exercise. The opening question asks wh
 
 ## Recordings
 
-The public sound index supplies the separate words and the lines about knowing and understanding. The request to repeat comes from Ukrainian Lessons Podcast 11, near 6:10, using the cut from lesson 9. The thanks and the verb for repeating use the same cuts as lesson 9. The language card starts after the first sentence of Anna Ohoiko’s introduction from episode 21. The Shtooka file pages credit Halia Raptova and Nicolas Vion.
+The public sound index supplies the separate words and the lines about knowing and understanding. The request to repeat comes from Ukrainian Lessons Podcast 11, near 6:10, using the cut from lesson 9. The thanks and the verb for repeating use the same cuts as lesson 9. The recording of the language card had been joined from two of Anna Ohoiko’s lines, so a computer voice reads the whole sentence now. The Shtooka file pages credit Halia Raptova and Nicolas Vion.
 
-The recording of зо́шит alone raised a stress doubt in both human takes. The opening and the matching tile use the complete question instead. The single word впра́ва sounded like a different word in the check. The heading is followed by a full spoken sentence identifying the exercise. The book stays in print for the reason in `voices.tsv`. The two examples containing словни́к and повтори́ти have stressed и, so the learner can play those words separately.
+The recording of зо́шит alone raised a stress doubt in both human takes. The opening and the matching tile use the complete question instead. The single word впра́ва sounded like a different word in the check. The heading is followed by a full spoken sentence identifying the exercise. The book stays in print for the reason in `voices.tsv`. Both examples containing словни́к and повтори́ти play as whole sentences.
 
-The other full lines use the donated Common Voice preset female-mezzo-senior-warm at 0.82. For the listening request, the pen, the notebook question and the dictionary reply a lead-in was cut away after synthesis to retain the opening sound. No isolated word uses a computer voice.
+Whole lines that no person has recorded are read by Google voices, one voice for each person in the scene. No recording is joined from two. No isolated word uses a computer voice.
 
 ## Language
 
