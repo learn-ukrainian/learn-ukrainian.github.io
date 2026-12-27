@@ -30,7 +30,7 @@ afterEach(cleanup);
 test('a verb ending that belongs to another person teaches a wrong form', () => {
   let found = 0;
   for (const { uk } of Object.values(recordings)) for (const part of bare(uk).split(/[.?!,]\s*/)) {
-    const [, subject, stem, ending] = part.match(/(?:^|а |Ні, )(я|Я|Ти|Він|Вона|Ми|Ви|Вони|Тато|Марко|діти)(?: зараз)? (чита|слуха|дума|малю|гуля)([а-яєїі]+)/) ?? [];
+    const [, subject, ending] = part.match(/(?:^|а |Ні, )(я|Я|Ти|Він|Вона|Ми|Ви|Вони|Тато|Марко|діти)(?: зараз)? (?:чита|слуха|дума|малю|гуля)([а-яєїі]+)/) ?? [];
     if (!subject) continue;
     const person = subject === 'я' ? 'Я' : subject === 'діти' ? 'Вони' : oneSubject[subject] ?? subject;
     expect(ending, part).toBe(endings[person]);
