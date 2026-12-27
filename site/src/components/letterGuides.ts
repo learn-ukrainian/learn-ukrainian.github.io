@@ -7,10 +7,13 @@
 export type Arrow = readonly [d: string, numberX: number, numberY: number];
 
 interface Drawing {
-  capital: readonly Arrow[];
+  /** Missing when no word begins with the letter. */
+  capital?: readonly Arrow[];
   small: readonly Arrow[];
   /** The usual mistake: width and strokes. */
   mistake: readonly [number, ...string[]];
+  /** Set when the mistake is made in the capital: the right form beside it is then the capital too. */
+  mistakeInCapital?: true;
 }
 
 export interface LetterGuide {
@@ -25,10 +28,10 @@ export interface LetterGuide {
    */
   small: string;
   /**
-   * @schemaDescription How the capital is written: where the pen starts, its strokes in order and its height.
+   * @schemaDescription How the capital is written: where the pen starts, its strokes in order and its height. Left out for Ь, which begins no word.
    * @ukrainianText false
    */
-  capitalText: string;
+  capitalText?: string;
   /**
    * @schemaDescription How the small letter is written: where the pen starts, its strokes in order and its height.
    * @ukrainianText false
@@ -38,9 +41,14 @@ export interface LetterGuide {
    * @schemaDescription The letter that follows in the drawing of the join.
    * @ukrainianText true
    */
-  next: string;
+  next?: string;
   /**
-   * @schemaDescription How the small letter joins the next one.
+   * @schemaDescription Instead of next: the letter in front, for a letter that is joined at its own start.
+   * @ukrainianText true
+   */
+  before?: string;
+  /**
+   * @schemaDescription How the small letter is joined to its neighbour.
    * @ukrainianText false
    */
   joinText: string;
@@ -83,6 +91,96 @@ export const LETTER_DRAWINGS: Record<string, Drawing> = {
     capital: [['M1 12 C7 12 11 9 15 4', -4, 16], ['M14 22 V42', 8, 36], ['M41 2 C34 2 30 10 27 19', 49, 5], ['M39 35 C40 42 38 46 38 52', 42, 34]],
     small: [['M3 38 V52', -3, 46], ['M31 29 C24 25 17 27 14 34', 37, 32], ['M32 43 V51', 38, 49]],
     mistake: [34, 'M10 8 V60', 'M26 41 C26 38 25 36 22 36 C17 36 17 46 10 47 C17 45 21 46 21 50 C21 53 20 54 20 56 C20 59 22 60 25 60 C29 60 31 57 34 53'],
+  },
+  І: {
+    capital: [['M1 12 C7 12 11 9 15 4', -4, 16], ['M14 22 V42', 8, 36], ['M16 65 C11 68 4 67 0 61', 20, 72]],
+    small: [['M5 38 V52', -2, 48], ['M12 65 C16 67 20 65 23 61', 8, 72], ['M20 21 L14 25', 25, 23]],
+    mistake: [26, 'M3 17 C9 17 15 13 20 8 V44 C20 55 17 60 11 60 C6 60 3 58 3 53', 'M20 -2 h.1'],
+    mistakeInCapital: true,
+  },
+  Л: {
+    capital: [[HOOK_UP, -6, 58], ['M40 4 V28', 40, -2], ['M37 65 C42 68 47 66 50 60', 43, 76]],
+    small: [['M-3 57 C-1 65 7 66 12 61', -7, 58], ['M24 34 V46', 24, 30], ['M19 65 C23 68 28 66 31 61', 24, 76]],
+    mistake: [32, 'M6 60 C11 58 15 49 18 36 V53 C18 58 20 60 23 60 C27 60 29 57 32 53'],
+  },
+  Ц: {
+    capital: [['M-1 14 C2 5 6 2 12 2', -4, 23], ['M12 26 V44', 7, 38], ['M24 53 C30 48 34 36 36 24', 25, 44], ['M49 12 V32', 51, 8], ['M59 64 V72 C59 80 56 85 50 85', 67, 79]],
+    small: [['M5 38 V50', -2, 48], ['M12 65 C17 67 21 66 24 62', 8, 72], ['M30 37 V47', 32, 33], ['M40 64 V72 C40 80 37 85 31 85', 48, 79]],
+    mistake: [43, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 49 25 36 V53 C25 58 27 60 29 60 C32 60 33.5 57 34 53 V74 C34 84 32 88 28 88 C24 88 22 85 22 81 C22 73 32 64 43 53'],
+  },
+  Н: {
+    capital: [['M1 12 C7 12 11 9 15 4', -4, 16], ['M14 22 V42', 8, 36], ['M36 34 C43 30 48 23 51 15', 56, 25], ['M43 41 V53', 50, 46]],
+    small: [['M5 38 V52', -2, 48], ['M12 53 H21', 18, 71], ['M31 36 V47', 33, 32]],
+    mistake: [37, 'M10 36 V60', 'M10 57 H25', 'M25 36 V53 C25 58 27 60 30 60 C33 60 35 57 37 53'],
+  },
+  С: {
+    capital: [['M36 17 C36 7 31 2 23 2', 40, 20], ['M0 28 C-2 38 -1 46 2 53', -6, 44], ['M16 66 C23 67 30 64 35 59', 11, 73]],
+    small: [['M26 40 C25 33 21 30 14 31', 30, 41], ['M11 66 C16 67 21 64 25 59', 6, 72]],
+    mistake: [27, 'M22 42 C21 38 19 36 16 36 C10 36 7 42 7 49 C7 56 10 60 14 60 C20 60 23 54 23 47 C23 45 22.6 43.5 22 42'],
+  },
+  Е: {
+    capital: [['M36 17 C36 7 31 2 23 2', 40, 20], ['M5 16 C4 23 7 29 12 32', 0, 20], ['M-1 42 C-2 52 2 61 9 65', -7, 54]],
+    small: [['M15 56 C22 54 27 48 28 42', 35, 48], ['M16 31 C9 31 4 37 2 45', 17, 27], ['M11 66 C16 67 21 65 25 61', 6, 73]],
+    mistake: [25, 'M8 49 C13 43 17 39.5 20 38 C19 36.5 18 36 16 36 C11 36 7 42 7 49 C7 56 10 60 14 60 C19 60 22 57 25 53'],
+  },
+  П: {
+    capital: [['M12 14 V34', 11, 44], ['M34 16 V36', 33, 46], ['M1 20 C-2 11 2 3 12 3', -3, 28]],
+    small: [['M5 38 V52', -2, 50], ['M14 32 C17 27 23 27 27 33', 13, 29], ['M31 40 V50', 36, 40]],
+    mistake: [37, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 49 25 36 V53 C25 58 27 60 30 60 C33 60 35 57 37 53'],
+  },
+  Р: {
+    capital: [['M12 16 V36', 11, 46], ['M1 18 C4 9 12 3 22 3', -4, 26]],
+    small: [['M5 40 V60', -2, 54], ['M14 32 C17 27 23 27 27 33', 13, 29], ['M31 40 V50', 35, 40]],
+    mistake: [40, 'M16 36 V84', 'M16 42 C19 37 22 36 26 36 C32 36 34 42 34 48 C34 55 31 60 25 60 C21 60 18 58 16 55'],
+  },
+  И: {
+    capital: [['M-1 14 C2 5 6 2 12 2', -4, 23], ['M12 26 V44', 7, 38], ['M24 53 C30 48 34 36 36 24', 25, 44], ['M49 14 V34', 51, 10]],
+    small: [['M5 38 V50', -2, 48], ['M12 65 C17 67 22 66 25 62', 6, 70], ['M30 38 V48', 34, 37]],
+    mistake: [38, 'M7 36 L16 60 L26 36 V53 C26 58 28 60 31 60 C34 60 36 57 38 53'],
+  },
+  В: {
+    capital: [['M12 16 V36', 11, 46], ['M1 18 C4 9 12 3 22 3', -4, 26], ['M46 34 C50 40 50 48 46 55', 54, 48]],
+    small: [['M18 30 C24 23 28 17 28 11', 31, 26], ['M5 16 V34', -2, 28], ['M20 64 C27 62 30 55 30 48', 23, 75]],
+    mistake: [30, 'M10 42 C16 34 23 22 23 14 C23 10 21 8 18 8 C12 8 10 16 10 24 V50 C10 57 13 60 17 60 C22 60 26 57 30 53'],
+  },
+  Х: {
+    capital: [['M-1 14 C2 5 8 2 15 3', -4, 23], ['M52 14 C49 5 43 2 36 3', 56, 23]],
+    small: [['M0 38 C2 32 7 30 13 32', -3, 46], ['M33 38 C32 32 27 30 21 31', 39, 45]],
+    mistake: [42, 'M4 41 C6 37 8 36 10 36 C14 36 16 42 16 48 C16 56 14 60 10 60 C7 60 5 58 4 55', 'M37 41 C36 37 34 36 31 36 C26 36 24 42 24 48 C24 56 27 60 31 60 C36 60 39 57 42 53'],
+  },
+  Д: {
+    capital: [['M27 16 V36', 28, 46], ['M14 66 C22 65 28 66 34 66', 6, 73], ['M54 40 C56 28 53 15 46 8', 59, 50]],
+    small: [['M20 31 C12 30 5 36 3 45', 9, 29], ['M31 42 V60', 34, 40], ['M8 84 C8 76 14 69 21 64', 3, 92]],
+    mistake: [38, 'M14 36 V53 C14 58 16 60 19 60 C24 60 28 49 30 36 V72 C30 83 28 88 23 88 C19 88 17 85 17 81 C17 73 27 64 38 53'],
+  },
+  Г: {
+    capital: [['M12 14 V34', 11, 44], ['M1 20 C-2 11 2 3 12 3', -3, 28]],
+    small: [['M3 38 C5 32 9 30 14 31', -3, 44], ['M4 55 C4 63 10 66 18 64', -1, 66]],
+    mistake: [28, 'M8 36 H22 L8 60 H20 C23 60 25 57 28 53'],
+  },
+  З: {
+    capital: [['M3 12 C6 6 11 3 18 3', -3, 19], ['M38 38 C41 48 37 58 29 63', 44, 52]],
+    small: [['M3 38 C5 32 9 30 14 31', -3, 44], ['M26 63 C27 74 25 82 21 88', 31, 80], ['M2 84 C2 76 9 69 16 64', -1, 72]],
+    mistake: [36, 'M16 41 C17 38 20 36 23 36 C27 36 30 39 30 43 C30 50 25 55 19 57 C25 56 29 60 29 68 C29 80 26 88 21 88 C17 88 15 85 14 81'],
+  },
+  Б: {
+    capital: [['M12 16 V36', 11, 46], ['M1 20 C-2 11 2 3 12 3', -3, 28], ['M32 26 C42 26 48 34 48 43', 45, 27]],
+    small: [['M16 31 C8 31 2 38 2 47', 6, 32], ['M12 25 C12 14 17 6 25 4', 9, 18]],
+    mistake: [27, 'M22 42 C21 38 19 36 16 36 C10 36 7 42 7 49 C7 56 10 60 14 60 C20 60 23 54 23 47 C23 45 22.6 43.5 22 42'],
+  },
+  Й: {
+    capital: [['M-1 14 C2 5 6 2 12 2', -4, 23], ['M12 26 V44', 7, 38], ['M24 53 C30 48 34 36 36 24', 25, 44], ['M49 14 V34', 51, 10], ['M25 -2 C27 2 34 2 36 -2', 20, 1]],
+    small: [['M5 38 V50', -2, 48], ['M12 65 C17 67 22 66 25 62', 6, 70], ['M30 38 V48', 34, 37], ['M12 18 C14 23 21 23 23 18', 6, 24]],
+    mistake: [37, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 49 25 36 V53 C25 58 27 60 30 60 C33 60 35 57 37 53'],
+  },
+  Я: {
+    capital: [[HOOK_UP, -6, 58], ['M26 3 C15 3 8 11 8 21', 9, 9], ['M44 14 V34', 47, 10]],
+    small: [['M-3 57 C-1 65 7 66 12 61', -7, 58], ['M15 31 C8 31 3 36 3 43', 5, 32], ['M29 38 V49', 33, 36]],
+    mistake: [36, 'M24 36 C21 36 19 36 17 36 C11 36 8 39 8 42 C8 46 11 48 15 48 C19 48 22 44 24 36 V53 C24 58 26 60 29 60 C32 60 34 57 36 53'],
+  },
+  Ь: {
+    small: [['M5 38 V50', -2, 48], ['M15 65 C23 65 28 60 28 53', 25, 72]],
+    mistake: [27, 'M10 8 V53 C10 58 12 60 16 60 C21 60 23 57 23 53 C23 49 20 47 17 47 C14 47 12 48 10 50'],
   },
 };
 
@@ -128,6 +226,131 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     next: 'а',
     joinText: 'The last stroke of к runs up to the top of а.',
     mistakeText: 'к is no taller than а. A long first stroke belongs to the English k.',
+  },
+  І: {
+    capitalText: 'It starts just below the top line, on the left. A short curve rises to the top line. Then a long straight stroke comes down and curls to the left on the writing line.',
+    smallText: 'Straight down from the middle line, then a turn on the writing line and out to the right. The dot comes last.',
+    next: 'т',
+    joinText: 'The last stroke of і runs up to the top of т.',
+    mistakeText: 'The capital gets a dot as well. Only small і has one.',
+  },
+  Л: {
+    capitalText: 'A small hook just above the writing line, a long stroke up to a point on the top line, then straight down and out to the right. The pen stays on the paper.',
+    smallText: 'The same path, only as high as the middle line.',
+    next: 'о',
+    joinText: 'The last stroke of л runs up to the top of о. The oval then goes back to the left.',
+    mistakeText: 'The hook is missing. Without it, л gets lost in the letter before it.',
+  },
+  Ц: {
+    capitalText: 'It begins on the left, with a small curve just below the top line. The pen goes down, turns on the writing line and climbs back to the top line. It comes down again, turns on the writing line and rises a little to the right. From there it makes a small loop to the left, below the writing line.',
+    smallText: 'It begins like і, then climbs back to the middle line and comes down again. The second turn and the small loop are the same as in the capital.',
+    next: 'е',
+    joinText: 'The loop of ц comes back up and leads into е.',
+    mistakeText: 'The loop grows too long. Then ц looks like у.',
+  },
+  Н: {
+    capitalText: 'The first stroke is the same as capital І. The second begins halfway down the first, sweeps up to the right and turns over to the left at the top line in a narrow loop. Then it comes straight down and out to the right.',
+    smallText: 'A straight stroke down from the middle line, and a short, level bar from halfway down that stroke to the right. The last stroke comes down from the middle line and turns out to the right.',
+    next: 'а',
+    joinText: 'The last stroke of н runs up to the top of а. The oval then goes back to the left.',
+    mistakeText: 'The bar sits too low or too high. It belongs halfway up.',
+  },
+  С: {
+    capitalText: 'One curve. It starts just below the top line, on the right, goes up and over to the left, down to the writing line and out to the right.',
+    smallText: 'The same curve, only as high as the middle line.',
+    next: 'і',
+    joinText: 'The last stroke of с runs up to the top of і.',
+    mistakeText: 'The curve closes. Then с becomes о.',
+  },
+  Е: {
+    capitalText: 'One stroke, two curves. It starts just below the top line, on the right. The pen goes up and over to the left and turns in about halfway down. Then it makes a larger curve to the left, down to the writing line and out to the right.',
+    smallText: 'It starts inside the letter, just below halfway. The pen rises to the right, turns over at the middle line, comes down on the left and runs out to the right. That leaves a small open loop at the top.',
+    next: 'л',
+    joinText: 'The last stroke of е rises only a little, then dips into the small hook of л.',
+    mistakeText: 'The loop is squeezed flat. Then е looks like с.',
+  },
+  П: {
+    capitalText: 'The pen starts at the top line and comes straight down to the writing line, ending in a small hook to the left. The second stroke comes down beside the first and turns out to the right. The bar comes last. It starts with a small curve on the left and runs to the right along the top line.',
+    smallText: 'The pen starts at the middle line and comes straight down to the writing line. It goes back up the same stroke and over into a round arch, comes down again and turns out to the right.',
+    next: 'р',
+    joinText: 'In привіт, the last stroke of п runs up to the middle line, where р begins.',
+    mistakeText: 'The arch of п is at the top. With the curve at the bottom, it becomes и.',
+  },
+  Р: {
+    capitalText: 'The pen starts at the top line and comes straight down to the writing line, ending in a small hook to the left. The second stroke starts on the left, between the middle line and the top line. It rises to the top line, curves over to the right, comes down and turns in a little to the left. It stops above the middle line, short of the first stroke.',
+    smallText: 'The pen starts at the middle line and goes straight down, well below the writing line. It goes back up the same stroke and over into a round arch at the middle line, comes down to the writing line and turns out to the right.',
+    next: 'и',
+    joinText: 'In три, the last stroke of р runs up to the middle line, where и begins.',
+    mistakeText: 'Closing the arch of р gives it its printed shape. By hand it stays open at the bottom.',
+  },
+  И: {
+    capitalText: 'The pen starts on the left, just below the top line, and a small curve leads up to it. A long stroke comes down, turns on the writing line and goes back up to the top line. The last stroke comes down and turns out to the right.',
+    smallText: 'The pen starts at the middle line, comes down, turns on the writing line and goes back up. The last stroke comes down and turns out to the right.',
+    next: 'в',
+    joinText: 'In привіт, the last stroke of и runs straight into в.',
+    mistakeText: 'A sharp corner on the writing line makes и look like an English v. The turn is round, as in a handwritten u.',
+  },
+  В: {
+    capitalText: 'The first stroke is the same as in Р. The second starts on the left, between the middle line and the top line. It rises to the top line and makes two curves on the right, one below the other. The lower curve turns back to the left on the writing line and ends in a small hook.',
+    smallText: 'The pen starts near the middle line, goes up to the top line and loops over to the left. A long stroke comes down to the writing line. It turns right, goes back up to the middle line and curves to the left to close a small oval.',
+    next: 'і',
+    joinText: 'Before most letters, the oval of в stays a little open. A small curve leads from it to the next letter, as in він.',
+    mistakeText: 'Without the turn back to the left, в looks like a tall English e.',
+  },
+  Х: {
+    capitalText: 'Two curves meet in the middle, back to back. The pen starts at the upper left, curves right and ends in a hook to the left on the writing line. The second stroke starts at the upper right, curves left and ends in a hook to the right.',
+    smallText: 'The same two curves fit between the middle line and the writing line.',
+    next: 'т',
+    joinText: 'In хто, the second curve of х runs up to the middle line, where т begins.',
+    mistakeText: 'If the curves don’t touch, х looks like a pair of brackets facing outwards.',
+  },
+  Д: {
+    capitalText: 'The pen starts at the top line and comes down to the writing line. It makes a small flat loop to the left and runs on to the right. Without a break it goes up the right side and over the top, and ends on the left, above the middle line.',
+    smallText: 'The pen draws the oval of а, then goes straight down below the writing line. It makes a loop to the left and comes back up, crossing the downward stroke at the writing line.',
+    next: 'е',
+    joinText: 'In де, the loop of д runs on through the writing line into е.',
+    mistakeText: 'If the oval is open at the top, д looks like у.',
+  },
+  Г: {
+    capitalText: 'The first stroke slopes down from the top line and curls to the left at the writing line. The second starts with a small hook on the left and runs to the right along the top line.',
+    smallText: 'A single wave. The pen starts on the left, just below the middle line. It curves up to that line and over to the right, then slants down to the left until it reaches the writing line. There it curves to the right and up.',
+    next: 'а',
+    joinText: 'The end of the wave runs up to the top of а.',
+    mistakeText: 'Both turns in small г are rounded. Sharp corners make it look like an English z.',
+  },
+  З: {
+    capitalText: 'It starts on the left, just below the top line. The pen curves to the right and back to the left, makes a small notch, then repeats the curve. The second curve ends on the writing line with a small curl to the left. When a letter follows, the pen lifts and joins it from the bottom of that curve.',
+    smallText: 'It begins on the left, just below the middle line. The pen curves up and over to the right, then down to a small notch just above the writing line. It dips below the line and loops back up on the left.',
+    next: 'и',
+    joinText: 'The loop of з crosses the writing line and runs up to the top of и.',
+    mistakeText: 'If the second half ends in an open curve and not in a loop, small з looks like the number 3.',
+  },
+  Б: {
+    capitalText: 'The first stroke slopes down from the top line and curls to the left at the writing line. The second is the bar along the top line, with the same small hook on the left as in Г. The third leaves the stem near the middle line, curves out to the right and down to the writing line, and ends in a small curl beside the stem.',
+    smallText: 'It begins with an oval. The pen starts on the right at the middle line, curves round to the left and down to the writing line, then comes up the right side to close the oval. It continues to the top line and turns a little to the right.',
+    next: 'р',
+    joinText: 'The pen lifts. A stroke from the bottom of the oval runs up to the top of р.',
+    mistakeText: 'Small б is as tall as a capital. If the pen stops at the middle line, all that’s left is an о.',
+  },
+  Й: {
+    capitalText: 'This is the capital И of lesson 3 with a small curved mark. The mark comes last.',
+    smallText: 'It starts like и. The pen goes from the middle line down to the writing line, turns to the right and climbs back to the middle line. It comes down to the writing line again and turns out to the right. The curved mark above the letter comes last, from left to right.',
+    next: 'о',
+    joinText: 'The turn to the right at the writing line runs up to the top of о. The curved mark still comes last.',
+    mistakeText: 'Without the mark, the letter is и.',
+  },
+  Я: {
+    capitalText: 'It follows the same path as the small letter, with the oval just below the top line.',
+    smallText: 'One continuous stroke. The pen starts on the left with a hook on the writing line. It climbs to the right as far as the middle line, goes round to the left and closes a small oval. Back at the middle line, it comes straight down to the writing line and turns out to the right.',
+    before: 'л',
+    joinText: 'The hook joins я to the letter before it.',
+    mistakeText: 'Without the hook, я looks like the number 9.',
+  },
+  Ь: {
+    smallText: 'The pen starts at the middle line and comes straight down to the writing line. It turns right, curves up and back to the left and closes a small oval against the stem. No word begins with the soft sign, so it has no capital in ordinary handwriting.',
+    before: 'н',
+    joinText: 'The letter before ь joins at the top of the stem.',
+    mistakeText: 'If the stem rises above the middle line, ь looks like a handwritten в.',
   },
 };
 
