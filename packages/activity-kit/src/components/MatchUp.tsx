@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import styles from './Activities.module.css';
 import { parseMarkdown, useShuffledChoices } from './utils';
 import ActivityHelp from './ActivityHelp';
@@ -233,8 +233,9 @@ export default function MatchUp({
     return `${pair.left} — ${pair.right}, pair ${tag}, matched with ${partner}`;
   };
 
-  const instructionId = `match-up-instruction-${Math.random().toString(36).slice(2)}`;
-  const progressRegionId = `match-up-progress-${Math.random().toString(36).slice(2)}`;
+  const boardId = useId();
+  const instructionId = `match-up-instruction-${boardId}`;
+  const progressRegionId = `match-up-progress-${boardId}`;
 
   const headerLabel = isUkrainian ? (
     <span lang="uk">Знайдіть пару</span>
