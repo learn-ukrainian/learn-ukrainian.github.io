@@ -105,34 +105,39 @@ def test_quotations_marked_as_the_quote_come_before_the_others(tmp_path: Path) -
     ("“Top line “pen” ends.”", "Top line “pen” ends.", True),
     ("“Top line “pen” ends.”", "Top line “pen", False),
     ("“Top line “pen” ends.”", "pen", False),
-    ("«Top line «pen» ends.»", "Top line «pen» ends.", True),
-    ('"Top line "pen" ends."', "Top line ", False),
-    ('"Top line "pen" ends."', "pen", False),
-    ('"Top line "pen" ends."', 'Top line "pen" ends.', True),
-    ('""Pen" is "new"" / "Goodbye?" ("Top line")', "Pen", False),
-    ('""Pen" is "new"" / "Goodbye?" ("Top line")', '"Pen" is "new"', True),
-    ('""Pen" is "new"" / "Goodbye?" ("Top line")', "Goodbye?", True),
-    ('""Pen" is "new"" / "Goodbye?" ("Top line")', "Top line", True),
-    ('"Top line ["pen"] ends."', "pen", False),
-    ('"Top line ["pen"] ends."', 'Top line ["pen"] ends.', True),
-    ('"Top line—"pen" ends."', "pen", False),
-    ('"Top line—"pen" ends."', 'Top line—"pen" ends.', True),
-    ('"Top line:"pen" ends."', 'Top line:"pen" ends.', True),
-    ('"Top line "..." ends."', 'Top line "..." ends.', True),
-    ('"Top line:"[pen]"."', "Top line:", False),
-    ('"Top line!"/"[Goodbye]","вона́"/"pen"', "Top line!", True),
-    ('"Top line!"/"[Goodbye]","вона́"/"pen"', "[Goodbye]", True),
-    ('"Top line!"/"[Goodbye]","вона́"/"pen"', "вона́", True),
-    ('"Top line!"/"[Goodbye]","вона́"/"pen"', "pen", True),
-    ('"Top line!"/"[Goodbye]"', 'Top line!"/"[Goodbye]', False),
-    ('"Top line "pen" ends.', "pen", False),
     ("“Top “line “pen” ends” now.”", "line “pen” ends", False),
+    ("«Top line «pen» ends.»", "Top line «pen» ends.", True),
+    ('“Top line "pen" ends.”', 'Top line "pen" ends.', True),
+    ('"«Різні „редактори“ дописували дати»"', "«Різні „редактори“ дописували дати»", True),
+    ('"«Різні „редактори“ дописували дати»"', "редактори", False),
+    ("“Різні „редактори“ дописували дати”", "Різні „редактори“ дописували дати", True),
+    ("“Різні „редактори“ дописували дати”", "редактори", False),
     ("“Goodbye” / “Quote: Top line”", "Goodbye", True),
     ("“Goodbye” / “Quote: Top line”", "Quote: Top line", True),
+    ('"Top line!"/"[Goodbye]","вона́" ("– pen")', "Top line!", True),
+    ('"Top line!"/"[Goodbye]","вона́" ("– pen")', "[Goodbye]", True),
+    ('"Top line!"/"[Goodbye]","вона́" ("– pen")', "вона́", True),
+    ('"Top line!"/"[Goodbye]","вона́" ("– pen")', "– pen", True),
+    ('"Top line!"/"[Goodbye]"', 'Top line!"/"[Goodbye]', False),
+    ('"Top line "pen" ends.', "pen", False),
 ])
 def test_only_a_whole_quotation_of_the_sentence_counts(quoted: str, piece: str, accepted: bool) -> None:
     """Defect class: a mark or a label inside a quotation cuts it, so a part passes and the whole is refused."""
     assert bool(tr._named_pieces(f"The word “new” is new. Quote: {quoted}", [piece])) is accepted
+
+
+@pytest.mark.parametrize("quoted", [
+    'Top line "pen" ends.', '"Pen" is "new"', 'Top line ["pen"] ends.', 'Top line—"pen" ends.', 'Top line:"pen" ends.',
+    'Top line "..." ends.', 'Top line:"[pen]".', 'Top line ("-ти") ends.',
+])
+def test_straight_marks_inside_straight_marks_are_refused_as_a_whole(tmp_path: Path, quoted: str) -> None:
+    """Defect class: a part of a quotation passes for the whole, because nobody can tell which straight mark opens one."""
+    sentence = f'Wrong word. Quote: "Goodbye" / "{quoted}"'
+    parts = [part for part in re.split('"', quoted) if re.search(r"\w", part)]
+    for piece in ["Goodbye", quoted, *parts, *(part.strip() for part in parts)]:
+        assert tr._named_pieces(sentence, [piece]) == [], piece
+    _, faults = _record_and_recheck(tmp_path, sentence, [{**REPAIRED, "issue": sentence, "quote": [quoted]}], "Bye.")
+    assert any("the reader has to put curved marks" in fault for fault in faults), faults
 
 
 def test_many_quoted_words_do_not_stop_the_reading_of_a_sentence() -> None:
