@@ -132,5 +132,6 @@
   "https://www.youtube.com/watch?v=g4Bh-lqzd48": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Д in Ukrainian" },
   "https://www.youtube.com/watch?v=vpr58zJSJKc": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Х in Ukrainian" }
  },
- "sound_recorded_at": "2026-12-27T00:09:20+00:00"
+ "sound_recorded_at": "2026-12-27T00:29:16+00:00",
+ "sound_check_run": { "run_id": "cto-sound-l3-r1", "runner": "cto-seat", "host": "main-server", "recorded_at": "2026-12-27T00:29:16+00:00", "sound_sha256": "sha256-b64:v8gmq-mjBWq7IijWj475K_wCmAG1YD_r0reeXfghh0g", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
