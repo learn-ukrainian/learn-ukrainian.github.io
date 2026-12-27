@@ -246,7 +246,7 @@ export const lesson: Lesson = {
         kind: 'match', name: 'The last few seconds', instruction: 'Match each word to the person or the moment it fits.',
         ...match(
           ['pan', 'Before the name Taras', '“Mr” goes before a man’s name.'],
-          ['pani', 'Before the name Oksana', '“Ms” goes before a woman’s name. This word stays the same in the vocative.'],
+          ['pani', 'Before the name Oksana', '“Ms” goes before a woman’s name. In the vocative this word stays the same, and only the name changes.'],
           ['susid', 'The man next door', 'He’s a neighbour.'],
           ['os', 'Showing a print', 'This word means “here is”. You’re showing somebody the print.'],
           ['here', 'Waving Dad over', 'Over here! You want him to come to you.'],
@@ -309,7 +309,7 @@ export const lesson: Lesson = {
             ['нема́є', 'The short answer is complete without the word for “sister”.'], ['є', 'This would mean that she has one.'], ['ма́ю', 'This would mean that she has one too.'],
           ]),
           ask('Yes, she has a photo to show. **Я ___ фо́то.**', 'have', [
-            ['ма́ю', 'The line starts with the word for “I”, so the verb ends in ю.'], ['є', 'This word goes with the longer opening from the first line.'], ['нема́є', 'This word doesn’t go with “I”. It also needs the longer opening.'],
+            ['ма́ю', 'The line starts with the word for “I”, so the verb ends in ю.'], ['є', 'This word goes with the longer opening from the first line.'], ['нема́є', 'This word means that something isn’t there, and it can’t follow “I”.'],
           ]),
         ],
       } },
@@ -395,7 +395,7 @@ export const lesson: Lesson = {
       { list: cards('volossia', 'vysokyi', 'chornyi', 'temnyi', 'svitlyi', 'dovhyi', 'korotkyi'), columns: 2 },
       { p: 'Two more words belong here. The second entrance is **низьки́й** (“low”), and the opposite of “cheerful” is **сумни́й** (“sad”).' },
       { list: cards('veselyi', 'rozumnyi', 'spokiinyi', 'serioznyi', 'tsikavyi', 'molodyi', 'staryi', 'person') },
-      { p: 'The word **люди́на** means “person”. You could use {person} for either of these men. It’s a feminine noun, so “good” has a feminine ending even here.' },
+      { p: 'The word **люди́на** means “person”. You could use {person} for either of these men. The noun is feminine, so “kind” has a feminine ending even here.' },
       { pictures: [
         { src: head('Andrii'), alt: 'Andrii with short dark hair.', caption: '{young}' },
         { src: head('Ostap'), alt: 'Ostap with a grey beard.', caption: '{old}' },
