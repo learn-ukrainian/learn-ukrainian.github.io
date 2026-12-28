@@ -498,6 +498,22 @@ def test_a_recording_that_may_not_be_changed_must_still_be_whole_and_credited(
     assert f"kava.mp3: {reason}" in faults(tmp_path, monkeypatch, more, COURSE)
 
 
+def test_either_voice_saying_i_for_y_stops_a_conversation(tmp_path: Path) -> None:
+    """A clear exchange needs no listener, but either voice saying і for и must stop the lesson."""
+    address, text = "/conversation.mp3", "Ми. Ви."
+    page = read(tmp_path, f'<button data-say="{address}">{text}</button>')
+    about = {"conversation": {"source": GEMINI, "voice": "computer-Leda and computer-Puck"}}
+    # Two и from conversation-lesson-03-your-name, then stressed і from no-this-is-nina and andrii-hi.
+    for first, last, faults in [
+        ((4.40, 13.74), (4.10, 12.09), 0),
+        ((2.89, 16.14), (4.10, 12.09), 1),
+        ((4.40, 13.74), (2.94, 14.03), 1),
+        ((2.89, 16.14), (2.94, 14.03), 2),
+    ]:
+        heard = says(sound.vowels.letters(text), word=text, vowels=[[1, *first], [4, *last]]) | {"text": text}
+        assert len(sound.said_faults(page, {address: heard}, about)) == faults
+
+
 def test_credits_for_a_whole_conversation_name_both_voices(tmp_path: Path) -> None:
     voice = "computer-Leda and computer-Puck"
     start = f'<p>A computer-made voice from <a href="{sound.GEMINI}">Google Gemini</a>'

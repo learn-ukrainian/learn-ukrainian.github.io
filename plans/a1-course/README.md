@@ -309,6 +309,7 @@ the original WAV and `recorded.jsonl` in that folder. The check repeats the cuts
 of digital silence only where the raw take has the same pause at a cut between lines. It records the
 position, length and raw checksum in the receipt. CI checks the pauses against the MP3 and both
 checksums against `recordings.tsv`. The 20 ms rule still applies inside lines and in every other file.
+At either edge of a proven pause the MP3 may extend one measuring step (5 ms) beyond the raw silence.
 
 **The pitch** is the middle of all voiced moments of a line. A question or an exclamation may lie two semitones higher than
 a statement, which is about how much higher Leda, Puck and Zephyr read questions. What is left may be six semitones. This
@@ -333,8 +334,10 @@ the page changes, the receipt is old and the check fails until it is renewed.
 
 With `--receipts` two free models also listen once to each new recording, on this machine; lesson 1 takes about a
 minute and a half. The first knows letters and no words. It compares the recording with the word and with every spelling
-that is one sound away. For и and і the vowel is also measured, and compared with the і of the same speaker. There are
-two results:
+that is one sound away. For и and і the vowel is also measured, and compared with the і of the same speaker.
+In a conversation the check compares each и with the measured і of every voice named for the recording
+and uses the shortest distance. If any voice lacks a measured і, a person must listen to the recording with и.
+There are two results:
 
 - **Wrong** stops the lesson: the fault names the file, the word and what was heard. Take another recording.
 - **Doubtful** stops it until a person has listened; `--page doubts.html` writes a page that plays each one. After

@@ -46,7 +46,9 @@ OTHER_WORD, ODD = 3.0, 0.7  # the same for quite another word, for each letter
 OTHER_STRESS = 2.0  # the same for the word with its stress on another vowel; never sure enough to stop a lesson
 SAME, CLOSE = 0.6, 1.0  # Bark: “и” within the speaker's own “і”, and so near that a learner may take it for “і”
 # The middle of the stressed “і” of the people whose recordings the course uses: 28, 44, 8, 4, 8 and 4 words. Then the
-# three Google voices measured in lessons 10 to 14: 24, 18 and 16 words. For a new voice, use its own recordings in centres.
+# three Google voices measured in lessons 10 to 14: 24, 18 and 16 words. Gacrux and Sulafat: 13 and 6 stressed і
+# in individual lines recorded on 28 December 2026.
+Centre = tuple[float, float]
 VOICES = {
     "halia": (3.02, 15.02),
     "anna": (3.36, 14.64),
@@ -57,7 +59,11 @@ VOICES = {
     "computer-Leda": (2.96, 15.78),
     "computer-Zephyr": (3.51, 15.83),
     "computer-Puck": (2.92, 15.08),
+    "computer-Gacrux": (3.21, 15.26),
+    "computer-Sulafat": (3.60, 15.49),
 }
+# Keep the older readings too. The new takes (49 and 13 stressed і) place Puck more than a Bark from his old і.
+CONVERSATION_VOICES = {"computer-Leda": (3.29, 15.43), "computer-Puck": (3.03, 14.03)}
 FAST, REST = 40, 150  # ms: the last sound ends as fast as a cut one; the quiet room after it that shows it is whole
 ENOUGH = 3  # words with a stressed “і” that tell how another speaker says it
 # Recordings that are right although the stress model hears another stress: SHA-256 of the file, the word as printed, the
@@ -372,18 +378,29 @@ def _strong_i(text: str, fact: dict[str, Any]) -> list[list[float]]:
     return [vowel for i, *vowel in fact["vowels"] if word[i] == "і" and i in strong]
 
 
-def centres(heard: Iterable[tuple[str | None, str, dict[str, Any]]]) -> dict[str | None, tuple[float, float]]:
-    """The middle of each speaker's stressed “і”, from (speaker, text, facts); a speaker with too few has none."""
-    found: dict[str | None, list[list[float]]] = {}
+def centres(heard: Iterable[tuple[str | None, str, dict[str, Any]]]) -> dict[str | None, Centre | list[Centre]]:
+    """Learn stressed і only from individual voices. A conversation needs a reference for every speaker."""
+    found: dict[str, list[list[float]]] = {}
+    conversations = set()
     for speaker, text, fact in heard:
-        if speaker:
+        if speaker and " and " in speaker:
+            conversations.add(speaker)
+        elif speaker:
             found.setdefault(speaker, []).extend(_strong_i(text, fact))
     own = {
         speaker: (statistics.median(v[0] for v in vowels), statistics.median(v[1] for v in vowels))
         for speaker, vowels in found.items()
         if len(vowels) >= ENOUGH
     }
-    return own | VOICES
+    single = own | VOICES
+    result: dict[str | None, Centre | list[Centre]] = {name: point for name, point in single.items()}
+    for group in conversations:
+        names = group.split(" and ")
+        if all(name in single for name in names):
+            result[group] = [single[name] for name in names] + [
+                CONVERSATION_VOICES[name] for name in names if name in CONVERSATION_VOICES
+            ]
+    return result
 
 
 def stress_doubts(text: str, fact: dict[str, Any]) -> list[tuple[str, str, str]]:
@@ -421,7 +438,7 @@ def misheard_sound(word: str, fact: dict[str, Any]) -> bool:
 
 
 def judge(
-    text: str, fact: dict[str, Any], centre: tuple[float, float] | None, computer: bool = False, *, speaker: str | None = None
+    text: str, fact: dict[str, Any], centre: Centre | list[Centre] | None, computer: bool = False, *, speaker: str | None = None
 ) -> tuple[list[str], list[str]]:
     """What is wrong with a recording, and what a person must listen to. ``MISHEARD`` settles a doubt about the stress,
     ``MISHEARD_SOUND`` one about a sound, ``NEAR_Y`` one about an “и” beside “й”. A ``computer`` voice often ends fast,
@@ -440,10 +457,12 @@ def judge(
         (wrong if sure(fact) else doubtful).append(f"says “{sounds_like(fact)}”, not “{word}”")
     if centre is None and not wrong and not doubtful and "и" in word:
         doubtful.append(f"no measured і for {speaker or 'the speaker'} of “{word}”")
-    for i, *vowel in fact["vowels"] if centre else []:
-        if word[i] != "и" or (distance := _distance(vowel, centre or vowel)) >= CLOSE:
+    references = [centre] if isinstance(centre, tuple) else centre or []
+    for i, *vowel in fact["vowels"] if references else []:
+        if word[i] != "и" or (distance := min(_distance(vowel, ref) for ref in references)) >= CLOSE:
             continue
-        reason = f"the и of “{word}” sounds like і: {distance:.1f} Bark from the і of the same speaker"
+        whose = "the same speaker" if len(references) == 1 else "one of the speakers"
+        reason = f"the и of “{word}” sounds like і: {distance:.1f} Bark from the і of {whose}"
         beside_y = {*word[:i].rstrip()[-1:], *word[i + 1 :].lstrip()[:1]} & {*"йєїюя"}  # “и” comes near “і” by itself
         if i in strong and distance < SAME and not beside_y and " " not in word:  # a phrase blurs its vowels
             wrong.append(reason)
