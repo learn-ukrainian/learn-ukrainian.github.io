@@ -192,24 +192,34 @@ def test_silent_or_short_recording_does_not_make_its_neighbour_too_loud(
     assert "voda.mp3:" not in found
 
 
-def test_a_computer_word_needs_a_reason_and_measured_vowels(
-    tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+@pytest.mark.parametrize(("word", "needs_measurement"), [("ка́ва", False), ("сир", True), ("кіт", True)])
+def test_a_computer_word_requires_its_receipt_and_measures_i_or_y(
+    word: str, needs_measurement: bool, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """A computer word with a reason for rejecting the human take passes only with its own sound measurements."""
+    """A missing open-vowel measurement alone cannot stop a word whose exact sound receipt is otherwise valid."""
     path = tmp_path / "voices.tsv"
-    path.write_text(VOICES + "kava\tка́ва\tcomputer-Leda\twrong stress\t—\t—\n", encoding="utf-8")
-    about = {"kava": {"source": GEMINI, "voice": "computer-Leda", "uk": "ка́ва"}}
+    path.write_text(VOICES + f"kava\t{word}\tcomputer-Leda\twrong stress\t—\t—\n", encoding="utf-8")
+    about = {"kava": {"source": GEMINI, "voice": "computer-Leda", "uk": word}}
     reasons = sound.word_reasons(path, about)
-    page = read(tmp_path, PAGE.format(more=GEMINI_CREDIT))
-    monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (says(text) for _, text in rows))
+    page = read(tmp_path, PAGE.format(more=GEMINI_CREDIT).replace("ка́ва", word))
+    monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (says(sound.vowels.letters(text)) for _, text in rows))
     facts = sound.listen(page, tmp_path, {}, about)
     address = "/audio/a1/lesson-01/kava.mp3"
-    assert any(f.place == address for f in sound.sound_faults(page, tmp_path, facts, about, [], reasons=reasons))
-    facts[address]["vowels"] = [[1, 5.0, 10.0]]
-    assert not any(f.place == address for f in sound.sound_faults(page, tmp_path, facts, about, [], reasons=reasons))
+
+    def rejected() -> bool:
+        return any(f.place == address for f in sound.sound_faults(page, tmp_path, facts, about, [], reasons=reasons))
+
+    assert rejected() is needs_measurement
+    facts[address]["vowels"] = [[1, 4.1, 12.0]]
+    assert not rejected()
+    facts[address]["word"] = "вода́"
+    assert rejected()
+    facts[address]["word"] = word
+    facts[address].update(said="мама", instead="мама", by=8.0)
+    assert any(f.place == address for f in sound.said_faults(page, facts, about))
     path.write_text(VOICES + "kava\tвода́\tcomputer-Leda\twrong stress\t—\t—\n", encoding="utf-8")
     reasons = sound.word_reasons(path, about)
-    assert any(f.place == address for f in sound.sound_faults(page, tmp_path, facts, about, [], reasons=reasons))
+    assert rejected()
 
 
 def conversation_take(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, pause: int = 400, inside: int = 0):
@@ -993,7 +1003,7 @@ def test_each_recording_a_model_mishears_has_its_proof(model: str, table: str) -
     text = (check.COURSE / "README.md").read_text(encoding="utf-8")
     text = text.partition(f"Recordings the {model} model mishears:")[2]
     rows = [[cell.strip(" `") for cell in line.split("|")[1:-1]] for line in text.strip().split("\n\n")[0].splitlines()]
-    assert {row[1]: (row[2], row[3]) for row in rows[2:]} == {
+    assert {row[1]: (row[2], "" if row[3] == "∅" else row[3]) for row in rows[2:]} == {
         digest[:12]: words for digest, words in getattr(sound.vowels, table).items()
     }
     assert all(len(row) == 6 and all(row) for row in rows)
