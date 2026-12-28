@@ -72,6 +72,23 @@ def test_wrong_language_role_is_not_hidden_by_the_overall_percentage(tmp_path: P
         assert not text.unit_faults(page_at(tmp_path, 29, passage + "<h2>Read / Ми</h2>"), unit)
 
 
+def test_review_accepts_only_the_words_of_earlier_phrases_named_in_its_plan(tmp_path: Path) -> None:
+    """Defect class: the check refuses phrases already taught whole or lets other later words through."""
+    page = page_at(tmp_path, 9, "<p>Як вас зва́ти? Ду́же приє́мно! Ось.</p>")
+    receipt = facts(page.path)
+    receipt["words"]["вас"]["lemmas"] = ["ви"]
+    table = course.tables().table("words.tsv")
+    without = {"lesson": 9, "kind": "review", "closed_set": "", "teaches": "review; conversation"}
+    row = {**without, "teaches": "review; conversation; known phrases: Як вас зва́ти?, Ду́же приє́мно!, Ось"}
+    assert not ukrainian.ukrainian_faults(page, receipt, row, table)
+    faults = ukrainian.ukrainian_faults(page, receipt, without, table)
+    assert len(faults) == 3
+    assert all(any(word in fault.reason for fault in faults) for word in ("вас", "приємно", "ось"))
+
+    page = page_at(tmp_path, 9, "<p>Ви.</p>")
+    assert ukrainian.ukrainian_faults(page, facts(page.path), row, table)
+
+
 def test_future_gloss_and_review_day_additions_do_not_count_as_known(tmp_path: Path) -> None:
     table = course.tables().table("words.tsv")
     word = next(w for w in table if w["lesson"] == 30)
