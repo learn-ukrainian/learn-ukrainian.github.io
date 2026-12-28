@@ -521,7 +521,7 @@ def _rank(source: str) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    from scripts.a1_course.sound import COMPUTER_SOURCES, measure, recording_faults
+    from scripts.a1_course.sound import COMPUTER_SOURCES, measure, median_loudness, recording_faults
 
     parser = argparse.ArgumentParser(
         description="Listen to a plain list of recordings and say which do not clearly say their word.",
@@ -566,7 +566,7 @@ def main(argv: list[str] | None = None) -> int:
                 out.write(json.dumps({"key": key, **fact}, ensure_ascii=False) + "\n")
     # The cache holds model answers. Measure even cached takes so older lists get today's checks.
     facts = [known[key] | measure(path) for key, (path, *_) in zip(keys, rows, strict=True)]
-    loudness = statistics.median([fact["loudness"] for fact in facts] or [0])
+    loudness = median_loudness(facts)
     middle = centres((speaker, text, fact) for (_, text, speaker, _), fact in zip(rows, facts, strict=True))
     results = []
     for (path, text, speaker, source), fact in zip(rows, facts, strict=True):
