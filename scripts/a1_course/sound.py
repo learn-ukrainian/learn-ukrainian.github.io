@@ -239,7 +239,7 @@ def _silent_or_empty(fact: dict[str, Any]) -> bool:
 
 def median_loudness(facts: Iterable[dict[str, Any]]) -> float:
     """Silent or empty recordings fail on their own and cannot set the level for the others."""
-    levels = [fact["loudness"] for fact in facts if not _silent_or_empty(fact)]
+    levels = [fact["loudness"] for fact in facts if "seconds" in fact and not _silent_or_empty(fact)]
     return statistics.median(levels) if levels else 0.0
 
 
