@@ -213,7 +213,7 @@ def _condition(raw: Any, context: dict[str, Any]) -> bool:
 )
 @pytest.mark.parametrize("event", ["workflow_dispatch", "pull_request", "merge_group", "push", "schedule"])
 def test_secret_scan_audit_budget_cannot_widen_other_events(event: str, mode: str | None, budget: int) -> None:
-    """Only an explicit manual audit gets the larger job budget; the scan still runs."""
+    """Only a manual audit gets extra time. Both scan paths must use the reviewed action."""
     workflow = _load("ci.yml")
     dispatch = _triggers(workflow)["workflow_dispatch"]["inputs"]["secret_scan_mode"]
     assert dispatch["type"] == "choice"
@@ -235,7 +235,9 @@ def test_secret_scan_audit_budget_cannot_widen_other_events(event: str, mode: st
         step for step in scan["steps"] if str(step.get("uses", "")).startswith("trufflesecurity/trufflehog@")
     )
     assert "if" not in scanner
-    assert scanner["uses"] == "trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71"
+    assert scanner["uses"] == "trufflesecurity/trufflehog@1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821"
+    queue_steps = workflow["jobs"]["queue-metadata-scan"]["steps"]
+    assert any(step.get("uses") == scanner["uses"] for step in queue_steps)
     assert scanner["with"]["image"] == "ghcr.io/trufflesecurity/trufflehog@sha256"
     assert re.fullmatch(r"[0-9a-f]{64}", scanner["with"]["version"])
 

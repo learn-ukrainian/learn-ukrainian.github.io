@@ -3,9 +3,17 @@
   "page": "bio/petro-kalnyshevskyi",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "d078c0270ab393b9aebefe69d3220a426e12958edaa133f0ededaeb25a6fead2"
+    "date": "2026-12-27",
+    "change": "Ми уточнили, скільки років могло бути кошовому під час походу й скільки грошей давали на його утримання.",
+    "sha256": "a5c869176b638fa119c26225a54c4aa5e0e3d82c616a6a1dbf7a1842b20dc3a8"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "d078c0270ab393b9aebefe69d3220a426e12958edaa133f0ededaeb25a6fead2",
+      "state": "former"
+    }
+  ]
 }

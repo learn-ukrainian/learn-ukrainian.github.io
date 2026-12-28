@@ -51,8 +51,18 @@ coordinator for a person who listens.
 
 **If the report is mistaken,** change nothing and send the coordinator the proof.
 
+**If the report is right,** that alone does not permit the change. A change to an accepted page needs the operator's
+decision. A decision already given counts: now this is
+[#14751](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14751) for the 57 pages on the
+news list. Without a decision, change nothing and send the coordinator the proof. If you do not know whether the page is
+accepted, ask the coordinator.
+
+**If the page is technically broken** (a dead button, a page that does not load), the lead of the area may repair it at
+once and reports it. If you are not the lead, tell the coordinator.
+
 ### 2. Repair it in one pull request
 
+- Link the decision in the pull request. For a technically broken page, say what was broken.
 - Repair the fault everywhere it stands: text, notes, word cards, timeline, map, captions, exercises and news. Change nothing else.
 - **A sound:** try the sources in the order that step `sound` of [`a1.json`](../../plans/workflow/a1.json) gives, and check each
   candidate with the command above. The computer voice [is not ready for lessons](new-page.md#steps-an-a1-lesson). Put
@@ -104,5 +114,11 @@ the sound, open the link, read the sentence.
 
 ## Who decides
 
-You decide whether the report is right, with proof. The coordinator decides whether a page is taken down until it is
-repaired. For everything else, see [New page](new-page.md#who-decides).
+- **You:** whether the report is right, with proof. That does not permit the change.
+- **The operator:** every change to an accepted page. A decision already given counts, as in
+  [step 1](#1-see-the-fault-yourself). A reviewed fix is then published without a second approval.
+- **The lead of the area:** the repair of a page that is technically broken, at once and with a report.
+- **The coordinator:** whether a page is taken down until it is repaired.
+
+For everything else, see [New page](new-page.md#who-decides). The repairs that you decide there are those on a page that is
+not public yet.
