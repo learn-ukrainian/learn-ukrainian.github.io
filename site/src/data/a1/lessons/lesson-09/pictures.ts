@@ -126,8 +126,19 @@ function numbered(names: Print[], alt: string): DrawnScene {
 }
 export const wall = numbered(['poppy', 'man', 'juice', 'sea', 'cat', 'woman', 'cinema', 'bread'],
   'Eight prints with numbers. 1 is a red flower, 2 a man, 3 an orange drink, 4 a sailing boat, 5 a ginger animal with whiskers, 6 a woman, 7 a dark hall with a screen, 8 a loaf.');
-export const pointing = numbered(['soup', 'woman', 'phone', 'man'], 'Four prints with numbers. 1 is a bowl of something dark red, 2 a woman, 3 a flat screen in a case, 4 a man.');
+export const pointing = numbered(['bread', 'woman', 'phone', 'man'], 'Four prints with numbers. 1 is a loaf, 2 a woman, 3 a flat screen in a case, 4 a man.');
 export const loose = numbered(['pals', 'train', 'bread', 'streets'], 'Four prints with numbers. 1 is a man with a beard beside a friend, 2 a train underground, 3 a loaf, 4 tall buildings.');
+
+/** The caption of the cat hangs under the juice, and the cat has none. The numbers are those of the long wall. */
+const hung = (x: number, name: Print, number: number, caption = '') => at(x, 22, box(-9, -9, 258, 162, paper, 3)
+  + `<svg x="0" y="0" width="240" height="144" viewBox="0 0 300 180">${bodies[name][0]}</svg>`
+  + `<circle cx="22" cy="190" r="17" fill="var(--art-milk)" stroke="var(--art-ink)" stroke-width="2"/><text x="22" y="196.500" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="700" fill="var(--art-ink)">${number}</text>`
+  + (caption && `<rect x="62" y="166" width="124" height="48" rx="4" fill="${paper}" stroke="${ink}" stroke-width="2.500"/><text x="124" y="200" text-anchor="middle" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="${ink}">${caption}</text>`));
+export const misplaced: DrawnScene = {
+  width: 600, height: 254,
+  alt: 'Two prints on the wall. The card under print 3, an orange drink, reads кіт. Print 5, a ginger animal with whiskers, has no card.',
+  svg: '<rect width="600" height="254" fill="var(--art-wall)"/>' + hung(36, 'juice', 3, 'кіт') + hung(324, 'cat', 5),
+};
 
 // The colours follow the place in the row, so only the words say what is open.
 const sign = (x: number, y: number, name: string, state: string, i: number) => at(x, y,

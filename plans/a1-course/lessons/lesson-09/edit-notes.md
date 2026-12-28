@@ -128,3 +128,31 @@ The teacher, the dictionary check and the second closing reading found nothing m
 - The teacher who read this text (27 December) had no point that must change. Two optional ideas are not taken. Exercise 2, question 4 cannot play ви́хід, because the word has no recording that can be used. Exercise 11, question 1 keeps Мене́ зва́ти Марі́я., the line that the answer is about.
 
 Questions for the owner: none
+
+## Draft of 1.1 (#14793)
+
+Every conversation is one recording, played by the button “Play the conversation”. Each line under it plays its own part of the same recording. What somebody shows, gives or does stands between the lines. The visitor in exercise 9 and the family photo in exercise 14 now have their conversations printed after the exercise. Every Ukrainian word and phrase on the page can be played.
+
+Nina is Gacrux. Mariia, the girl, and the reader of words and phrases are Leda. Andrii, the boy and the visitor are Puck. Anna Ohoiko, Halia Raptova, Zhenia Muzyka, Svitlana Churak and Tohaomg read the words of the lists. Одна́, одне́, два and дві are now all read by Halia Raptova, so that the learner hears the ending change and not the person.
+
+| Before | Now |
+| --- | --- |
+| — | [Picture] Two prints on the wall. The card under print 3, an orange drink, reads кіт. Print 5, a ginger animal with whiskers, has no card. |
+| — (the boy’s mistake about the cat) | Nina points to print 5. |
+| Що це? Це фо́то. “What’s this? It’s a photo.” He’s got plenty more questions. | [Picture of the soup] The boy points to the bowl. &#124; Boy &#124; Що це? &#124; What’s this? &#124; Nina &#124; Це борщ. &#124; It’s beetroot soup. He’s got plenty more questions. |
+| Exercise 5, print 1 is the soup (feedback: борщ means “beetroot soup”.) | Exercise 5, print 1 is a loaf (feedback: хліб means “bread”.) The new line above would have given the first answer away. |
+| She can’t see her parents. | She can’t see her parents in the crowd. Nina has just seen both of them wave. |
+| — (between the girl’s questions) | Nina points across the room. / Her mum comes up behind her. |
+| One shows a мі́сто and the other the мо́ре. | One shows a city, мі́сто, and the other the sea, мо́ре. |
+| — (after До́бре, дя́кую! А ти як?) | &#124; Andrii &#124; До́бре! &#124; Fine! |
+| He’s off to catch his train. What does Mariia say? | He’s off to catch his train, and he says goodbye. What does Mariia answer? |
+| — (after exercise 9) | Here’s the whole visit. До́брий день! До́брий день! Мене́ зва́ти Марі́я. (Mariia drops her pen, and he picks it up.) Ду́же дя́кую! Будь ла́ска. (He buys a postcard, and Mariia hands it to him.) Дя́кую! Будь ла́ска. (He turns to go.) До поба́чення! До поба́чення! |
+| The front door bangs just as the woman says her name. | The exhibition has prints of several cities, so she isn’t sure which one this is. In the conversation: The front door bangs. / Nina holds up the print of the city. |
+| Mariia: До́брий день! Мене́ зва́ти Марі́я. | Mariia: До́брий день! / Mariia: Мене́ зва́ти Марі́я. |
+| Nina: Мене́ зва́ти Ні́на. Це Ки́їв? | Nina: Мене́ зва́ти Ні́на. / Nina: Це Ки́їв? |
+| Nina: Ду́же дя́кую! / Mariia: Будь ла́ска. До поба́чення! | Nina: Ду́же дя́кую! / Nina: До поба́чення! / Mariia: Будь ла́ска. / Mariia: До поба́чення! |
+| Exercise 12: Say a warm thank you. | Exercise 12: Say a warm thank you and goodbye. |
+| The word for “photo” is фо́то, as in Що це? Це фо́то. | The word for “photo” is фо́то, as in Це фо́то. |
+| — (after exercise 14) | Here’s that conversation from start to finish. До́брий день! Мене́ зва́ти Марі́я. До́брий день! Мене́ зва́ти … (A phone rings over her name.) Повторі́ть, будь ла́ска. Мене́ зва́ти Ні́на. (Nina points to the woman in red.) А хто це? Це моя́ ма́ма. |
+| Credits: Leda, Zephyr and Puck read some of the sentences. The word for “sea” is the end of a two-word recording. | Credits: Leda reads Mariia, the girl and the words and phrases. Gacrux reads Nina. Puck reads Andrii, the boy and the visitor. |
+| Credits: Anna Ohoiko reads день, До́брий день, ду́же, Дя́кую, Ду́же дя́кую, Будь ла́ска, До поба́чення, метро́, не, магази́н, одна́, одне́, два, дві, Украї́на, Як спра́ви, живу́ and Повторі́ть, будь ла́ска. Tohaomg reads мо́ре. | Credits: Anna Ohoiko also reads відчи́нено, зачи́нено and ви́хід. Halia Raptova also reads не, ду́же, дві, мо́ре, одна́, одне́ and два. Zhenia Muzyka also reads Украї́на. |

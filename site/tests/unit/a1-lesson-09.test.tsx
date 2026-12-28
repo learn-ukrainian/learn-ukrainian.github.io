@@ -2,9 +2,15 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, expect, test } from 'vitest';
 import Quiz from '@site/src/components/Quiz';
 import { exercises, lesson, recordings } from '@site/src/data/a1/lessons/lesson-09/lesson';
-import { pointing, street, wall } from '@site/src/data/a1/lessons/lesson-09/pictures';
+import { misplaced, pointing, prints, street, wall } from '@site/src/data/a1/lessons/lesson-09/pictures';
 
 afterEach(cleanup);
+
+type Row = [who: string, text: string, en: string];
+type Talk = { table: Row[]; conversation?: { url: string; text: string } };
+const tables = lesson.parts.flatMap(part => part.blocks).filter(block => 'table' in block) as unknown as Talk[];
+const key = (cell: string) => /^\{([^}]+)\}$/.exec(cell)?.[1] as keyof typeof recordings | undefined;
+const stem = (url: string) => url.split('/').at(-1)!.replace('.mp3', '') as keyof typeof recordings;
 
 const bare = (text: string) => text.replaceAll('́', '');
 const right = (question: { options: { text: string; correct: boolean }[] }) => question.options.filter(option => option.correct).map(option => option.text);
@@ -57,22 +63,54 @@ test('the listening questions cannot print the number that the learner has to he
   }
 });
 
-test('a word without a recording cannot get a button, and only the door signs and “capital city” have none', () => {
-  const silent = ['ви́хід', 'відчи́нено', 'зачи́нено', 'столи́ця'];
-  const played = Object.values(recordings).map(({ uk }) => uk.toLowerCase());
-  for (const word of silent) expect(played.filter(text => text.includes(word))).toEqual([]);
-  const said = new Set(played.flatMap(text => text.match(/[а-яіїєґ][а-яіїєґ’́]*/g) ?? []));
-  const options = [...exercises.visit, ...exercises.part, ...exercises.interruption, ...exercises.slips, ...exercises.sample].flatMap(question => question.options);
-  for (const { text } of options) for (const word of text.toLowerCase().match(/[а-яіїєґ][а-яіїєґ’́]*/g) ?? []) expect([...said, ...silent]).toContain(word);
+test('the picture of the boy’s mistake cannot hang the caption under the cat, or change the numbers of the long wall', () => {
+  expect(misplaced.alt).toBe('Two prints on the wall. The card under print 3, an orange drink, reads кіт. Print 5, a ginger animal with whiskers, has no card.');
+  for (const name of ['orange drink', 'whiskers']) {
+    const number = (alt: string) => new RegExp(`(\\d)(?:,| is)? [^,.\\d]*${name}`).exec(alt)![1];
+    expect(number(misplaced.alt)).toBe(number(wall.alt));
+  }
+  expect(misplaced.svg.match(/>кіт</g)).toHaveLength(1);
+  expect(prints.soup.alt).not.toMatch(/beetroot|borshch/i);
+});
+
+test('a Ukrainian sentence or phrase that an exercise prints cannot stay without a recording', () => {
+  const played = new Set(Object.values(recordings).map(({ uk }) => uk));
+  const options = [...exercises.visit, ...exercises.part, ...exercises.interruption, ...exercises.sample].flatMap(question => question.options);
+  const whole = options.map(({ text }) => text).filter(text => /[а-яіїєґ]/i.test(text) && !text.includes('…'));
+  expect(whole.length).toBeGreaterThan(20);
+  expect(whole.filter(text => !played.has(text))).toEqual([]);
 });
 
 test('the check after Nina’s part cannot ask for a line that the conversation does not have', () => {
-  const rows = lesson.parts.find(part => part.id === 'main-text')!.blocks.flatMap(block => 'table' in block ? block.table : []);
-  const lines = rows.map(([who, text]) => [who, text.replace(/\{([^}]+)\}/g, (_, key: string) => lesson.sounds[key].text).replaceAll('**', '')]);
-  const nina = lines.filter(([who]) => who === 'Nina').map(([, text]) => text);
-  expect(nina).toHaveLength(5);
-  exercises.part.forEach((question, i) => expect(nina[i]).toContain(right(question)[0].replace(' …', '')));
-  expect(lines.map(([, text]) => text).join(' ')).toBe('До́брий день! До́брий день! Мене́ зва́ти Марі́я. Повторі́ть, будь ла́ска. Мене́ зва́ти Марі́я. Мене́ зва́ти Ні́на. Це Ки́їв? Так. Я живу́ в Ки́єві. А хто це? Це мої́ дру́зі. Ду́же дя́кую! Будь ла́ска. До поба́чення!');
+  const nina = lesson.parts.find(part => part.id === 'main-text')!.blocks.flatMap(block => 'table' in block ? block.table as Row[] : [])
+    .filter(([who]) => who === 'Nina').map(([, cell]) => key(cell)!);
+  expect(nina).toEqual(['nina-dobryi-den', 'nina-repeat', 'mene-zvaty-nina', 'is-this-kyiv', 'a-khto-tse', 'nina-thanks', 'nina-goodbye']);
+  for (const question of exercises.part) {
+    expect(nina).toContain(stem(question.sounds[0].url));
+    expect(question.sounds[0].text).toContain(right(question)[0].replace(' …', ''));
+  }
+});
+
+test('“Play the conversation” cannot leave out a line, add one or play the lines in another order', () => {
+  const rows = tables.flatMap(({ table, conversation }) => [...(conversation ? [conversation] : []), ...table]);
+  const talks: { url: string; text: string; lines: string[] }[] = [];
+  for (const row of rows) {
+    if (!Array.isArray(row)) talks.push({ ...row, lines: [] });
+    else if (key(row[1])) talks.at(-1)!.lines.push(recordings[key(row[1])!].uk);
+  }
+  expect(talks.map(({ url }) => stem(url).replace('conversation-lesson-09-', ''))).toEqual(
+    ['boy', 'what', 'girl', 'friend', 'visitor', 'first-meeting', 'family-photo']);
+  for (const { text, lines, url } of talks) {
+    expect(lines.join(' ')).toBe(text);
+    expect(recordings[stem(url)].uk).toBe(text);
+  }
+  // The two who meet say goodbye only at the end, and the visitor who leaves says it first.
+  for (const [url, who] of [['visitor', 'visitor-goodbye'], ['first-meeting', 'nina-goodbye']] as const) {
+    const { lines } = talks.find(talk => talk.url.endsWith(`-${url}.mp3`))!;
+    const first = lines.indexOf('До поба́чення!');
+    expect(lines.slice(first).filter(line => !['До поба́чення!', 'Будь ла́ска.'].includes(line))).toEqual([]);
+    expect(recordings[who].uk).toBe('До поба́чення!');
+  }
 });
 
 test('a wrong greeting explains itself and gives the right line to hear', () => {
@@ -86,23 +124,23 @@ test('a wrong greeting explains itself and gives the right line to hear', () => 
 
 test('a person in a conversation cannot change voice, or speak with the voice of the partner', () => {
   const voices: Record<string, string> = {
-    Boy: 'computer-Puck', Girl: 'computer-Leda', Nina: 'computer-Zephyr', Andrii: 'computer-Puck', Mariia: 'computer-Leda',
+    Boy: 'computer-Puck', Girl: 'computer-Leda', Nina: 'computer-Gacrux', Andrii: 'computer-Puck', Mariia: 'computer-Leda', Visitor: 'computer-Puck',
   };
-  const rows = lesson.parts.flatMap(part => part.blocks).flatMap(block => 'table' in block ? block.table : []).filter(([who]) => who in voices);
-  expect(rows).toHaveLength(20);
-  for (const [who, line] of rows) {
-    const keys = [...line.matchAll(/\{([^}]+)\}/g)].map(match => match[1] as keyof typeof recordings);
-    // Two lines stand in print until there is a good recording; voices.tsv gives the reasons.
-    expect(['', '**Приві́т! Як спра́ви?**', '**Це Ки́їв?**']).toContain(line.replace(/\{[^}]+\}/g, '').trim());
-    for (const key of keys) expect(recordings[key].voice).toBe(voices[who]);
+  const spoken = tables.flatMap(({ table }) => table).filter(([who]) => who in voices);
+  expect(new Set(spoken.map(([who]) => who))).toEqual(new Set(Object.keys(voices)));
+  for (const [who, cell] of spoken) expect([who, recordings[key(cell)!]?.voice]).toEqual([who, voices[who]]);
+  for (const { table, conversation } of tables) {
+    if (!conversation) continue;
+    const people = [...new Set(table.map(([who]) => voices[who]).filter(Boolean))];
+    expect(recordings[stem(conversation.url)].voice).toBe(people.join(' and '));
   }
 });
 
 test('an answer that is a line of a scene cannot play only a part, or play it in the voice of another person', () => {
   const heard = (questions: { sounds: { url: string; text: string }[] }[]) => questions.map(({ sounds: [{ url, text }] }) =>
-    [text, recordings[url.split('/').at(-1)!.replace('.mp3', '') as keyof typeof recordings].voice.replace('computer-', '')]);
+    [text, recordings[stem(url)].voice.replace('computer-', '')]);
   expect(heard(exercises.part)).toEqual([
-    ['До́брий день!', 'Zephyr'], ['Повторі́ть, будь ла́ска.', 'Zephyr'], ['Мене́ зва́ти Ні́на.', 'Zephyr'], ['А хто це?', 'Zephyr'], ['Ду́же дя́кую!', 'Zephyr'],
+    ['До́брий день!', 'Gacrux'], ['Повторі́ть, будь ла́ска.', 'Gacrux'], ['Мене́ зва́ти Ні́на.', 'Gacrux'], ['А хто це?', 'Gacrux'], ['Ду́же дя́кую!', 'Gacrux'],
   ]);
   expect(heard(exercises.visit)).toEqual([
     ['До́брий день!', 'Leda'], ['Мене́ зва́ти Марі́я.', 'Leda'], ['Ду́же дя́кую!', 'Leda'], ['Будь ла́ска.', 'Leda'], ['До поба́чення!', 'Leda'],

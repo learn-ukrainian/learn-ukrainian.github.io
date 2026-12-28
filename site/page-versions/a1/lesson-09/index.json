@@ -2,10 +2,18 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-09",
   "selected": {
-    "version": "0.9",
-    "date": "2026-12-27",
-    "change": "First edition of this lesson.",
-    "sha256": "623e22c8a5000094075001d9f27fcb0eda89f19d0577265d67f73dce7cbe3557"
+    "version": "draft of 1.1",
+    "date": "2026-12-28",
+    "change": "Hear every conversation as one recording, and play every Ukrainian word on the page.",
+    "sha256": "08a5c6c240ac944dcfba4a173c0d33f17b3122ed5e7d25e4f7e925a245d4219f"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "First edition of this lesson.",
+      "sha256": "623e22c8a5000094075001d9f27fcb0eda89f19d0577265d67f73dce7cbe3557",
+      "state": "former"
+    }
+  ]
 }
