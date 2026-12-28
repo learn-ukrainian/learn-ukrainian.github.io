@@ -54,3 +54,21 @@ The cover is the bust in Vyhiv. There are eight more pictures: a portrait of the
 Three pictures of the pack are not used: the English map, the scheme of the battle, which shows the disputed flight as a fact, and the picture from Lutsk, which may show a namesake.
 
 No source gives the coordinates of Княжі Байраки. The pin stands on the place of the battle of Жовті Води and is marked as approximate.
+
+## 28 December 2026: made ready for the first full teacher reading
+
+Editor: Claude Opus 5.6. The page was public at 0.9. No fact changed.
+
+**Links.** Every address on the page opens.
+
+**«й» after й, я, ю, є, ї.** Правопис 2019, § 24, item 4, asks for «і» or «та» there. 10 places on the page changed, and the same places in `draft.md`: напився і вибовкав; Тетеря і Лісницький; уклонився і пішов; на коня і помчав; землю і носили; воєводою і сенатором; Полтавою і спустошив (years); хвалиться і скаржиться (disputes); народився і де саме (open questions); у бою і під час відступу (sources).
+
+Left as they are:
+
+| Words | Why |
+| --- | --- |
+| «кіннота переправилася й затримала їх» | a quotation keeps its letters |
+| «переконання й певности» | a quotation keeps its letters |
+| «залучалися й укр. козаки» | a quotation keeps its letters |
+
+**Teacher reading of 25 December.** Neither these notes nor #14553 hold a point of it on this life.

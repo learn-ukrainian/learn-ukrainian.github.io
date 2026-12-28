@@ -72,3 +72,20 @@ brother and to Yarema Vyshnevetskyi, the promise in Lviv in June 1631, Suceava i
 - **Pictures.** Nine, all under a free licence. The seal is left out, because phones crop it.
 - **World events.** The source pack lists few of them. The list on the page adds events from Ukrainian school textbooks and
   one from СУМ-20. The page quotes the words of each.
+
+## 28 December 2026: made ready for the first full teacher reading
+
+Editor: Claude Opus 5.6. The page was public at 0.9. No fact changed.
+
+**Links.** Every address on the page opens.
+
+**«й» after й, я, ю, є, ї.** Правопис 2019, § 24, item 4, asks for «і» or «та» there. 10 places on the page changed, and the same places in `draft.md`: Молдавії і Валахії; Євпраксію і небогу; злякалися і перейшли; висповідався і чекав; водою і піском (word card); волосяницю і коня (disputes); діалектикою і логікою (sources); народження і навчання (sources); каменю і цегли (picture description); із собою і записав (exercise).
+
+Left as they are:
+
+| Words | Why |
+| --- | --- |
+| «озвалася й сама Софія» | «й» means "also" |
+| «відписую й записую шість тисяч» | a quotation keeps its letters |
+
+**Teacher reading of 25 December.** Neither these notes nor #14553 hold a point of it on this life. Correction 110 on this life was applied with #14553 on 25 December.

@@ -3,9 +3,17 @@
   "page": "bio/ivan-bohun",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "acb931a6161e2522caee0cf8cfa54d220944276183935dc04dcec554d58a2ea4"
+    "date": "2026-12-28",
+    "change": "Виправили сполучник «й» на «і» в п’яти місцях.",
+    "sha256": "4994e1634534acc56d6b4a8a5b9a4718f97063220f333a8bc8fa9a774bd5faaa"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "acb931a6161e2522caee0cf8cfa54d220944276183935dc04dcec554d58a2ea4",
+      "state": "former"
+    }
+  ]
 }

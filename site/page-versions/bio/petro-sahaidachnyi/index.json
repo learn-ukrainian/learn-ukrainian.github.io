@@ -3,9 +3,17 @@
   "page": "bio/petro-sahaidachnyi",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "497b696606c2eb0f4150b8f8b1fb89972df22a083110c76ae2ec8bb4c85f40f4"
+    "date": "2026-12-28",
+    "change": "Виправили сполучник «й» на «і» в шести місцях.",
+    "sha256": "51b9cb48928f33ae2d916dd71a6b09a1ef700e6c73b8682077b4bfd895cbcb37"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "497b696606c2eb0f4150b8f8b1fb89972df22a083110c76ae2ec8bb4c85f40f4",
+      "state": "former"
+    }
+  ]
 }

@@ -62,3 +62,24 @@ Nine, all from Wikimedia Commons under a free licence, with author and licence o
 ## Language
 
 Word forms were checked in VESUM. It lacks only surnames, one place name and old words inside quotations («Коморовим», «фіґа», «їлисьте», «зросши»). Stress marks are from ULIF; «очерет» has none there, so its stress is from СУМ-20. Meanings are from СУМ-20 in the copy on slovnyk.me, and from ВТС where the card says so. Old spelling is modernised in the story and kept in the notes. No Russian-language source was used, and no СУМ-11.
+
+## 28 December 2026: made ready for the first full teacher reading
+
+Editor: Claude Opus 5.6. The page was public at 0.9. No fact changed.
+
+**Links.** No address on the page is dead. The library card of the article of 2021 (`nasplib.isofts.kiev.ua`) first asks whether the visitor is a robot, so its content could not be seen from here. The notes link to the whole issue on archive.org, which opens.
+
+**«й» after й, я, ю, є, ї.** Правопис 2019, § 24, item 4, asks for «і» or «та» there. 5 places on the page changed, and the same places in `draft.md`: кіннотою і загукав; від царя і від Хмельницького; передмістя і два нижні міста; пересувається і б’ється (word card); в бою і подався (sources).
+
+Left as they are:
+
+| Words | Why |
+| --- | --- |
+| «є й погроза» | «й» means "also" |
+| «лишається й інше» | «й» means "also" |
+| «узявся й за самого Скуратова» | «й» means "also" |
+| «серед замішання й огню» | a quotation keeps its letters |
+| «воєнну ситуацію й за цих умов» | a quotation keeps its letters |
+| «сміливою й сильною людиною», twice | a quotation keeps its letters |
+
+**Teacher reading of 25 December.** Neither these notes nor #14553 hold a point of it on this life.

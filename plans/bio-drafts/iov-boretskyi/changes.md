@@ -70,3 +70,21 @@ A script compares the two texts in order and counts runs of three words or more.
 - 1, 3–5, 30, 31, 33. The Ukrainian words from the official's letter are our translation from Polish.
 - 84. Who owed whom the four hundred zlotys. Pasichnyk and Ohiienko read the will in opposite ways, and the page gives both.
 - 23–24. The day of the consecration. The sources give August, 9 (19) October and 18 October. The story gives no day.
+
+## 28 December 2026: made ready for the first full teacher reading
+
+Editor: Claude Opus 5.6. The page was public at 0.9. No fact changed.
+
+**Links.** The page of the [virtual museum of the Kyiv-Mohyla Academy](https://vm.ukma.edu.ua/person/boretsky/) answers 403 Forbidden, also in a browser. All four links now open the kept copy of 8 October 2025 in the Internet Archive. It has both statements that the page takes from it: no portrait from life is known, and the lane was renamed on 22 February 2018. Every other address opens, except the site of Saint Sophia (`st-sophia.org.ua`): its guard against robots refuses our requests. That does not show that readers cannot open it, so it stays.
+
+**«й» after й, я, ю, є, ї.** Правопис 2019, § 24, item 4, asks for «і» or «та» there. 6 places on the page changed, and the same places in `draft.md`: Євпраксію і сестриницю (note); Порфирія і Андрія; Підляшшя і Литви; «Апології» і заразом; протестує і не їде; обличчя і руки (word card).
+
+Left as they are:
+
+| Words | Why |
+| --- | --- |
+| «потяглася й рідня» | «й» means "also" |
+| «доведеться й маєтки» | «й» means "also" |
+| «ся гадка не зміцнила ся й рішучої умови» | a quotation keeps its letters |
+
+**Teacher reading of 25 December.** Neither these notes nor #14553 hold a point of it on this life. Correction 122 on this life was applied with #14553 on 25 December.
