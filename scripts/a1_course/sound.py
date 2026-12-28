@@ -97,7 +97,7 @@ def _labels(page: Page) -> Iterator[tuple[str, str]]:
 
 # The people of the course.
 MEN = {"Andrii", "Dad", "Ivan", "Pavlo", "Dmytro", "Marko", "Denys", "Boy", "Man"}
-WOMEN = {"Olena", "Mariia", "Nina", "Mum", "Vira", "Oksana", "Anna", "Girl", "Woman"}
+WOMEN = {"Olena", "Mariia", "Nina", "Mum", "Vira", "Oksana", "Anna", "Girl", "Woman", "Editor"}
 READS = re.compile(r" (?:reads|says|asks|answers|writes)$")
 
 
@@ -360,7 +360,8 @@ def sound_verdicts(
     results: list[tuple[tuple[str, ...], tuple[list[str], list[str]]]]
     computer = {a for a in said if about.get(Path(a).stem, {}).get("source") in COMPUTER_SOURCES}
     results = [
-        ((a,), vowels.judge(word, fact, middle.get(voice), a in computer)) for a, (voice, word, fact) in said.items()
+        ((a,), vowels.judge(word, fact, middle.get(voice), a in computer, speaker=voice))
+        for a, (voice, word, fact) in said.items()
     ]
     pairs = compared(page, {address: word for address, (_, word, _) in said.items()})
     results += [((a, b), vowels.judge_pair(said[a], said[b])) for a, b in pairs]

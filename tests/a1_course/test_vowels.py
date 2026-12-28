@@ -211,6 +211,13 @@ def test_each_google_voice_of_the_course_is_known_without_words_of_its_own() -> 
     assert {"computer-Leda", "computer-Zephyr", "computer-Puck"} <= centres([]).keys()
 
 
+def test_an_unmeasured_voice_is_named_in_the_doubt_about_a_vowel() -> None:
+    """Defect class: a listener cannot tell whose vowel needs measuring, or a new voice borrows another's values."""
+    speaker = "computer-Gacrux"
+    wrong, doubtful = judge("дим", fact("дим", "дим"), centres([]).get(speaker), computer=True, speaker=speaker)
+    assert not wrong and len(doubtful) == 1 and speaker in doubtful[0]
+
+
 def test_only_words_that_differ_in_a_near_sound_are_a_pair() -> None:
     """Defect class: any two short words count as a pair, or a real one such as “рис” and “рись” is missed."""
     pairs = [("дім", "дим"), ("Рис", "рись"), ("гриб", "грип"), ("коза́", "коса́"), ("не", "ні"), ("го́ри", "хо́ри")]

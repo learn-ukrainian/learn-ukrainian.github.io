@@ -23,9 +23,9 @@ KNOWN_GAPS: dict[int, dict[str, int]] = {
 
 # Who speaks in our recordings. A person or a voice without an entry is not judged.
 MEN_VOICES = {"computer-Puck", "computer-dad"}
-WOMEN_VOICES = {"computer-Leda", "computer-Zephyr", "computer-olena", "computer-nina", "anna", "halia", "svitlana",
-                "andriana", "female-mezzo-senior-warm"}  # fmt: skip
-GOOGLE_VOICES = ("computer-Leda", "computer-Puck", "computer-Zephyr")
+WOMEN_VOICES = {"computer-Gacrux", "computer-Leda", "computer-Zephyr", "computer-olena", "computer-nina", "anna",
+                "halia", "svitlana", "andriana", "female-mezzo-senior-warm"}  # fmt: skip
+GOOGLE_VOICES = ("computer-Gacrux", "computer-Leda", "computer-Puck", "computer-Zephyr")
 
 
 def _joined(about: dict[str, dict[str, str]]) -> Iterator[tuple[str, str]]:
