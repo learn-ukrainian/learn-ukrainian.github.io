@@ -272,5 +272,5 @@
   "https://www.youtube.com/watch?v=yhSAf41LX8I": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Я in Ukrainian" }
  },
  "sound_recorded_at": "2026-12-28T14:32:03+00:00",
- "sound_check_run": { "run_id": "lead4-y04-sound-3", "runner": "lead4-y04", "host": "main-server", "recorded_at": "2026-12-28T14:32:03+00:00", "sound_sha256": "sha256-b64:LiiH96Gaeeoiz8s4vI-crf4MjA478L6GN91-nxoLPQc", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
+ "sound_check_run": { "run_id": "24d1fd8e908e4a01b5f4c380c344b446", "runner": "lead4-y04", "host": "main-server", "recorded_at": "2026-12-28T14:32:03+00:00", "sound_sha256": "sha256-b64:LiiH96Gaeeoiz8s4vI-crf4MjA478L6GN91-nxoLPQc", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
