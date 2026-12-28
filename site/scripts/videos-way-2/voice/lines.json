@@ -1,0 +1,308 @@
+[
+  {
+    "start": 1.8,
+    "end": 3.96,
+    "uk": "Княги́ня купи́ла зе́млю.",
+    "en": "A princess bought land.",
+    "page": "p1: «Княгиня купила землю.»",
+    "source": "Inscription 88, lines 3–10",
+    "mark": "fact",
+    "ends": {
+      "achernar-uk": 3.43,
+      "kore-uk": 3.22,
+      "algenib-uk": 3.59,
+      "enceladus-uk": 3.89,
+      "algenib-en": 3.67,
+      "kore-en": 3.96
+    }
+  },
+  {
+    "start": 4.26,
+    "end": 7.58,
+    "uk": "Імена́ сві́дків ви́дряпали на цій стіні́.",
+    "en": "The witnesses' names are scratched into this wall.",
+    "page": "p1: «Серед свідків були Яким, Степко, Данило, Марко… На стіні Софійського собору в Києві для їхніх імен місце знайшлося.» p5: «угоду видряпали просто на розписаному тиньку»",
+    "source": "Inscription 88, lines 3–10",
+    "mark": "fact",
+    "ends": {
+      "achernar-uk": 6.85,
+      "kore-uk": 6.81,
+      "algenib-uk": 7.58,
+      "enceladus-uk": 7.04,
+      "algenib-en": 7.08,
+      "kore-en": 7.3
+    }
+  },
+  {
+    "start": 7.85,
+    "end": 9.67,
+    "uk": "Її́ і́мені тут нема́є.",
+    "en": "Hers is not here.",
+    "page": "p1: «Для її власного імені — ні.»",
+    "source": "Inscription 88, line 3",
+    "mark": "fact",
+    "ends": {
+      "achernar-uk": 9.31,
+      "kore-uk": 9.18,
+      "algenib-uk": 9.27,
+      "enceladus-uk": 9.3,
+      "algenib-en": 9.06,
+      "kore-en": 9.67
+    }
+  },
+  {
+    "start": 13.34,
+    "end": 17.15,
+    "uk": "День запи́сано: тридця́те сі́чня.",
+    "en": "The day is written: the thirtieth of January.",
+    "page": "p2: «Зате ми знаємо день. Тридцятого січня, на святого Іполита.»",
+    "source": "Inscription 88, line 1",
+    "mark": "fact",
+    "ends": {
+      "achernar-uk": 15.87,
+      "kore-uk": 15.61,
+      "algenib-uk": 15.89,
+      "enceladus-uk": 16.06,
+      "algenib-en": 16.56,
+      "kore-en": 17.15
+    }
+  },
+  {
+    "start": 17.55,
+    "end": 18.68,
+    "uk": "Ро́ку нема́є.",
+    "en": "No year.",
+    "page": "Note 2: «Року в написі немає.»",
+    "source": "Inscription 88, line 1",
+    "mark": "fact",
+    "ends": {
+      "achernar-uk": 18.68,
+      "kore-uk": 18.36,
+      "algenib-uk": 18.34,
+      "enceladus-uk": 18.48,
+      "algenib-en": 18.15,
+      "kore-en": 18.24
+    }
+  },
+  {
+    "start": 19.1,
+    "end": 21.26,
+    "uk": "Це Софі́йський собо́р у Ки́єві.",
+    "en": "This is Saint Sophia, Kyiv.",
+    "page": "p1: «На стіні Софійського собору в Києві»",
+    "source": "the place of inscription 88",
+    "mark": "fact",
+    "ends": {
+      "achernar-uk": 20.52,
+      "kore-uk": 20.62,
+      "algenib-uk": 21.04,
+      "enceladus-uk": 20.86,
+      "algenib-en": 21.26,
+      "kore-en": 21.13
+    }
+  },
+  {
+    "start": 24.1,
+    "end": 27.85,
+    "uk": "Її́ на́звано за чолові́ком: Все́володова.",
+    "en": "She is named after her husband: Vsevolod's.",
+    "page": "p12: «Княгиню названо Всеволодовою, тобто за чоловіком.»",
+    "source": "Inscription 88, line 3 and Korniienko's comment",
+    "mark": "fact",
+    "ends": {
+      "achernar-uk": 26.68,
+      "kore-uk": 27.07,
+      "algenib-uk": 27.79,
+      "enceladus-uk": 27.85,
+      "algenib-en": 27.19,
+      "kore-en": 27.85
+    }
+  },
+  {
+    "start": 29.6,
+    "end": 30.95,
+    "uk": "Котро́го Все́волода?",
+    "en": "Which Vsevolod?",
+    "page": "p12: «Та є дві версії. Висоцький вважав… Корнієнко підтримує іншу версію»",
+    "source": "Korniienko's comment on inscription 88",
+    "mark": "disputed",
+    "ends": {
+      "achernar-uk": 30.66,
+      "kore-uk": 30.86,
+      "algenib-uk": 30.67,
+      "enceladus-uk": 30.95,
+      "algenib-en": 30.62,
+      "kore-en": 30.91
+    }
+  },
+  {
+    "start": 31.52,
+    "end": 32.6,
+    "uk": "Є дві ве́рсії.",
+    "en": "There are two versions.",
+    "page": "p12: «Та є дві версії. Висоцький вважав… Корнієнко підтримує іншу версію»",
+    "source": "Korniienko's comment on inscription 88",
+    "mark": "fact",
+    "ends": {
+      "achernar-uk": 32.6,
+      "kore-uk": 32.58,
+      "algenib-uk": 32.45,
+      "enceladus-uk": 32.5,
+      "algenib-en": 32.58,
+      "kore-en": 32.57
+    }
+  },
+  {
+    "start": 35.3,
+    "end": 41.47,
+    "uk": "В одному́ спи́ску літо́пису вдова́ Яросла́вича теж без і́мені.",
+    "en": "In one copy of the chronicle, Yaroslavych's widow is nameless too.",
+    "page": "p13: «В Іпатіївському списку стоїть тільки „княгыни Всеволожая“.»",
+    "source": "Chronicle, year 1111, Hypatian copy",
+    "mark": "fact",
+    "ends": {
+      "achernar-uk": 39.17,
+      "kore-uk": 39.46,
+      "algenib-uk": 41.47,
+      "enceladus-uk": 40.18,
+      "algenib-en": 39.58,
+      "kore-en": 40.69
+    }
+  },
+  {
+    "start": 46,
+    "end": 48.73,
+    "uk": "Ім’я́ А́нна взя́то з і́ншого спи́ску.",
+    "en": "The name Anna comes from another copy.",
+    "page": "p13: «Так Махновець позначив те, що взяв з іншого списку літопису — Хлєбниковського.»",
+    "source": "Makhnovets’ preface and the Khliebnykov copy, year 1111",
+    "mark": "fact",
+    "ends": {
+      "achernar-uk": 48.02,
+      "kore-uk": 48.54,
+      "algenib-uk": 48.73,
+      "enceladus-uk": 48.3,
+      "algenib-en": 48.22,
+      "kore-en": 48.43
+    }
+  },
+  {
+    "start": 50.12,
+    "end": 56.06,
+    "uk": "Якщо́ це була́ А́нна, то навесні́ ти́сяча дев’яно́сто тре́тього ро́ку поме́р її́ чолові́к.",
+    "en": "If she was Anna, then in the spring of ten ninety-three, her husband died.",
+    "page": "p14: «Припустімо, що землю купила Анна.» «Тоді ми знаємо, яку весну вона пережила. У квітні 1093 року помер її чоловік Всеволод».",
+    "source": "Identification disputed in p12. Chronicle, year 1093",
+    "mark": "assumption",
+    "ends": {
+      "achernar-uk": 55.63,
+      "kore-uk": 55.87,
+      "algenib-uk": 55.36,
+      "enceladus-uk": 56.06,
+      "algenib-en": 55.6,
+      "kore-en": 55.62
+    }
+  },
+  {
+    "start": 58.21,
+    "end": 61.31,
+    "uk": "І тоді́ це її́ син тіка́в че́рез рі́чку.",
+    "en": "Then it was her son who fled across the river.",
+    "page": "p15: «Військо перейшло її, програло битву й кинулося назад, у ту саму воду.» p16: «Разом із Володимиром тікав його брат Ростислав, син княгині.»",
+    "source": "Chronicle, year 1093",
+    "mark": "assumption",
+    "ends": {
+      "achernar-uk": 60.71,
+      "kore-uk": 61.06,
+      "algenib-uk": 61.28,
+      "enceladus-uk": 61.04,
+      "algenib-en": 60.8,
+      "kore-en": 61.31
+    }
+  },
+  {
+    "start": 65.72,
+    "end": 68.05,
+    "uk": "І пла́кала за ним ма́ти його́.",
+    "en": "And his mother wept for him.",
+    "page": "p16: «І плакала за ним мати його», — пише літописець.",
+    "source": "Chronicle, year 1093, note 16",
+    "mark": "fact",
+    "ends": {
+      "achernar-uk": 67.3,
+      "kore-uk": 67.83,
+      "algenib-uk": 68.05,
+      "enceladus-uk": 67.71,
+      "algenib-en": 67.01,
+      "kore-en": 67.63
+    }
+  },
+  {
+    "start": 69.98,
+    "end": 72.74,
+    "uk": "Тут літопи́сець не записа́в її́ і́мені.",
+    "en": "Here the chronicler did not write her name.",
+    "page": "Note 16: «Ім’я Анни в цьому місці теж додав перекладач.»",
+    "source": "Chronicle, year 1093, this passage only. Compare p13, year 1111.",
+    "mark": "fact",
+    "ends": {
+      "achernar-uk": 72.29,
+      "kore-uk": 72.04,
+      "algenib-uk": 72.74,
+      "enceladus-uk": 72.35,
+      "algenib-en": 72.04,
+      "kore-en": 72.7
+    }
+  },
+  {
+    "start": 77.18,
+    "end": 81.34,
+    "uk": "Че́рез кі́лька столі́ть тут писа́в вірме́нською А́лекс.",
+    "en": "Centuries later Alex wrote here, in Armenian.",
+    "page": "p56: «Через кілька століть після обох Петрів на північних хорах писав вірменською Алекс.»",
+    "source": "Inscription 2781 (1501–1625)",
+    "mark": "fact",
+    "ends": {
+      "achernar-uk": 80.29,
+      "kore-uk": 79.9,
+      "algenib-uk": 80.87,
+      "enceladus-uk": 80.72,
+      "algenib-en": 80.95,
+      "kore-en": 81.34
+    }
+  },
+  {
+    "start": 81.7,
+    "end": 86.33,
+    "uk": "Він проси́в читача́ сказа́ти: Го́споди, поми́луй цього́ раба́.",
+    "en": "He asked readers to say: Lord, have mercy on this servant.",
+    "page": "p56: «Хто написане прочитає – скаже: Господи помилуй цього раба.»",
+    "source": "Inscription 2781, translation from Armenian",
+    "mark": "fact",
+    "ends": {
+      "achernar-uk": 85.25,
+      "kore-uk": 85.09,
+      "algenib-uk": 85.55,
+      "enceladus-uk": 85.66,
+      "algenib-en": 85.96,
+      "kore-en": 86.33
+    }
+  },
+  {
+    "start": 86.68,
+    "end": 87.72,
+    "uk": "А як зва́ти вас?",
+    "en": "And your name?",
+    "page": "Names page: «Напишіть своє ім’я і подивіться, чи є там таке саме.»",
+    "source": "Viewer prompt from the name search, no historical claim",
+    "mark": "question",
+    "ends": {
+      "achernar-uk": 87.61,
+      "kore-uk": 87.61,
+      "algenib-uk": 87.58,
+      "enceladus-uk": 87.72,
+      "algenib-en": 87.33,
+      "kore-en": 87.39
+    }
+  }
+]

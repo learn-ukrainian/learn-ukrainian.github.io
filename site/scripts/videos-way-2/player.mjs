@@ -82,7 +82,7 @@ export async function makePlayer({ film, art, fonts, format }) {
     const rows = lines.map((line, i) => {
       const m = screen.measureText(line);
       const left = c.center ? x - m.width / 2 : x;
-      const baseline = y + size * (0.83 + i * 1.09);
+      const baseline = y + size * (0.83 + i * 1.09) + (i ? (c.gap ?? 0) : 0);
       const pad = (c.jitter ?? 0) + (c.outline ? 2 : 0);
       if (
         !views.every(

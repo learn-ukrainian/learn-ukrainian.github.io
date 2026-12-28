@@ -4,20 +4,21 @@ import process from 'node:process';
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
-import { basename, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { parseArgs } from 'node:util';
 import { launchHardenedChromium } from '../../e2e/support/hardened-browser.mjs';
 import { makePlayer } from './player.mjs';
 
 const help = `Render a local illustrated film with Playwright, Chrome and ffmpeg.
-Use for timed scenes and stills. Audio must be recorded, never synthesized.
+Use for timed scenes and stills. The narrator can be a checked synthetic take.
 
 node render.mjs [--scene scenes/sofia.json] [--format wide|upright] [options]
   --scene FILE   JSON timeline (default scenes/sofia.json beside the script)
   --format NAME  wide (1920×1080, default) or upright (1080×1920)
   --out DIR      output directory (default current directory, replaces same names)
   --pages N      simultaneous capture pages, 1–6 (default 4)
+  --voice FILE   aligned narration WAV, starting at zero (default no narrator)
   --sheet        contact sheet at changes and cue midpoints instead of a movie
   --score        add the scene's music to both full MP4s in --out by stream copy
   --at SEC       single PNG at a time such as 12.5 instead of a movie
@@ -26,12 +27,13 @@ node render.mjs [--scene scenes/sofia.json] [--format wide|upright] [options]
   --help         print this guide and exit
 
 node render.mjs --sheet --format upright
-node render.mjs --at 12.5
+node render.mjs --scene scenes/sofia-en.json --voice narrator.wav --out english
 node render.mjs --from 35 --to 45 --out previews
-node render.mjs --score --out films
+node render.mjs --score --voice narrator.wav --out films
 
 Outputs: NAME-FORMAT.mp4 or NAME-FORMAT-sheet.jpg or NAME-FORMAT-SEC.png,
-NAME.uk.vtt and cues.md. Music lives in --out (optional for a render,
+NAME.LANGUAGE.vtt and cues.md. Use a separate --out per voice. Give --score
+the same --voice file to keep narration. Music lives in --out (optional for a render,
 required for --score, which writes NAME-FORMAT-scored.mp4). Drawings and
 recordings live in art/ and sound/ beside the script. See SOURCES.md.
 Exit codes: 0 success, 1 invalid input or render failure.`;
@@ -80,11 +82,11 @@ function vtt(cues) {
   );
 }
 
-function cueSheet(film) {
-  return [
+function cueSheet(film, lines) {
+  const guide = [
     '# The walls of Saint Sophia',
     '',
-    `One stereo file \`${film.music}\` from 0 to ${film.duration} seconds. ${fps} fps. No voice.`,
+    `One stereo file \`${film.music}\` from 0 to ${film.duration} seconds. ${fps} fps. ${film.narrator ? 'With narration.' : 'Picture guide without narration.'}`,
     'The picture already carries the stylus at ' +
       film.sound.map((c) => `${c.at}–${(c.at + c.duration).toFixed(2)} s`).join(' and ') +
       '.',
@@ -96,7 +98,26 @@ function cueSheet(film) {
         `| ${start}–${film.score[i + 1]?.[0] ?? film.duration} | ${picture} | ${music} |`,
     ),
     '',
-  ].join('\n');
+  ];
+  if (lines.length) {
+    const voices = Object.keys(lines[0].ends);
+    guide.push(
+      '## Narration in seconds',
+      '',
+      'All six takes share a start time. Each column gives the end time. The voice rests until the next line.',
+      'The first line starts after the opening scratch. Leave the final address free of music.',
+      '',
+      '| Words | Start | ' + voices.join(' | ') + ' |',
+      '| --- | --- | ' + voices.map(() => '---').join(' | ') + ' |',
+      ...lines.map((l) => `| ${l.en} | ${l.start} | ${voices.map((v) => l.ends[v]).join(' | ')} |`),
+      '',
+      '## Text alone',
+      '',
+      ...film.cues.map((c) => `- ${c.start}–${c.end} s · ${c.text}`),
+      '',
+    );
+  }
+  return guide.join('\n');
 }
 
 // Share each recording between its trims. Mix on the full timeline before
@@ -105,7 +126,10 @@ function audio(film, start, end, music) {
   const inputs = [],
     filters = [],
     mixes = [];
-  const clips = [...(film.sound ?? [])];
+  const clips = (film.sound ?? []).map((c) => ({
+    ...c,
+    db: (c.db ?? 0) - (film.narrator ? 4 : 0),
+  }));
   for (const c of film.cues) {
     if (c.voice !== null) clips.push({ file: c.voice, at: c.start, duration: c.end - c.start });
   }
@@ -138,13 +162,17 @@ function audio(film, start, end, music) {
         trims.join(''),
     );
   }
-  if (music) {
+  for (const [file, label] of [
+    [film.narrator, 'voice'],
+    [music, 'score'],
+  ]) {
+    if (!file) continue;
     const index = inputs.length / 2 + 1;
-    inputs.push('-i', music);
+    inputs.push('-i', file);
     filters.push(
-      `[${index}:a:0]aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS[score]`,
+      `[${index}:a:0]aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS[${label}]`,
     );
-    mixes.push('[score]');
+    mixes.push('[' + label + ']');
   }
   filters.push(`anullsrc=r=48000:cl=stereo:d=${film.duration}[bed]`);
   filters.push(
@@ -274,7 +302,10 @@ async function movie(pages, film, first, last, file, music) {
 
 async function main() {
   const options = Object.fromEntries(
-    ['scene', 'out', 'from', 'to', 'at', 'format', 'pages'].map((k) => [k, { type: 'string' }]),
+    ['scene', 'out', 'from', 'to', 'at', 'format', 'pages', 'voice'].map((k) => [
+      k,
+      { type: 'string' },
+    ]),
   );
   const { values: opt } = parseArgs({
     options: {
@@ -287,6 +318,37 @@ async function main() {
   if (opt.help) return console.log(help);
   const scene = opt.scene ?? join(root, 'scenes/sofia.json');
   const film = JSON.parse(await readFile(scene, 'utf8'));
+  // Language editions supply their own captions and labels, sharing one set of shots.
+  if (film.picture) {
+    const picture = JSON.parse(await readFile(join(dirname(scene), film.picture), 'utf8'));
+    for (const key of [
+      'duration',
+      'shots',
+      'changes',
+      'lights',
+      'sound',
+      'music',
+      'score',
+      'script',
+    ])
+      film[key] = picture[key];
+  }
+  if (opt.voice != null) {
+    const duration = execFileSync('ffprobe', [
+      '-v',
+      'error',
+      '-select_streams',
+      'a:0',
+      '-show_entries',
+      'stream=duration',
+      '-of',
+      'csv=p=0',
+      resolve(opt.voice),
+    ]);
+    if (!(Math.abs(Number(duration) - film.duration) < 1 / fps))
+      throw Error('Expected narration aligned to the full film, including silence');
+    film.narrator = resolve(opt.voice);
+  }
   for (const c of film.cues)
     if (c.voice !== null && !(typeof c.voice === 'string' && c.voice.trim()))
       throw Error('Expected voice to be null or a recording filename at ' + c.start);
@@ -324,6 +386,12 @@ async function main() {
     if (!music) throw Error('Missing music for --score');
     return scoreBoth(stem, film, music);
   }
+  const lines = film.script ? JSON.parse(await readFile(join(root, film.script), 'utf8')) : [];
+  const subtitles = [...film.cues];
+  if (film.narrator)
+    for (const { start, end, ...row } of lines)
+      subtitles.push({ start, end, text: row[film.language].replaceAll('́', '') });
+  subtitles.sort((a, b) => a.start - b.start);
   const bundle = await resources(film);
   const browser = await launchHardenedChromium();
   try {
@@ -336,8 +404,8 @@ async function main() {
     await (await prepare(format === 'wide' ? 'upright' : 'wide')).close();
     const page = await prepare(format);
     await mkdir(out, { recursive: true });
-    await writeFile(stem + '.uk.vtt', vtt(film.cues));
-    if (film.score) await writeFile(join(out, 'cues.md'), cueSheet(film));
+    await writeFile(stem + '.' + (film.language ?? 'uk') + '.vtt', vtt(subtitles));
+    if (film.score) await writeFile(join(out, 'cues.md'), cueSheet(film, lines));
     if (opt.sheet) {
       const times = [
         ...new Set([...film.changes, ...film.cues.map((c) => (c.start + c.end) / 2)]),

@@ -83,3 +83,70 @@ test('scoring refuses excerpts and preserves both picture streams while adding a
     assert.ok(pcm.length / 2 >= 48000 && pcm.length / 2 < 49024);
   }
 });
+
+test('a scored film keeps the aligned voice, rejects a short track and lowers the effects', async (t) => {
+  const out = await mkdtemp(join(tmpdir(), 'sophia-'));
+  t.after(() => rm(out, { recursive: true }));
+  const scene = join(out, 'fixture.json');
+  const voice = join(out, 'voice.wav');
+  const music = join(out, 'quiet.wav');
+  await writeFile(
+    scene,
+    JSON.stringify({
+      duration: 1,
+      cues: [],
+      music: 'quiet.wav',
+      sound: [{ file: 'scratch.ogg', offset: 1.28, at: 0, duration: 0.45, db: -12 }],
+    }),
+  );
+  function generate(source, file) {
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', source, file]);
+  }
+  generate('anullsrc=d=1', music);
+  generate('sine=duration=0.25', voice);
+  const score = (...args) =>
+    spawnSync(
+      process.execPath,
+      [join(import.meta.dirname, 'render.mjs'), '--score', '--scene', scene, '--out', out, ...args],
+      { encoding: 'utf8' },
+    );
+  assert.match(score('--voice', voice).stderr, /Expected narration aligned/);
+  for (const [format, size] of [
+    ['wide', '1920x1080'],
+    ['upright', '1080x1920'],
+  ]) {
+    generate('color=s=' + size + ':r=2:d=1', join(out, 'fixture-' + format + '.mp4'));
+  }
+  const energy = (start) => {
+    const pcm = execFileSync('ffmpeg', [
+      '-v',
+      'error',
+      '-ss',
+      String(start),
+      '-i',
+      join(out, 'fixture-wide-scored.mp4'),
+      '-t',
+      '0.3',
+      '-ac',
+      '1',
+      '-ar',
+      '48000',
+      '-f',
+      's16le',
+      '-',
+    ]);
+    let sum = 0;
+    for (let i = 0; i < pcm.length; i += 2) sum += pcm.readInt16LE(i) ** 2;
+    return sum;
+  };
+  const plain = score();
+  assert.equal(plain.status, 0, plain.stderr);
+  const effect = energy(0.05);
+  assert.equal(energy(0.6), 0);
+  generate('aevalsrc=sin(440*2*PI*t)*0.1*gte(t\\,0.5):d=1', voice);
+  const voiced = score('--voice', voice);
+  assert.equal(voiced.status, 0, voiced.stderr);
+  const db = 10 * Math.log10(energy(0.05) / effect);
+  assert.ok(db < -3 && db > -5);
+  assert.ok(energy(0.6) > 0);
+});

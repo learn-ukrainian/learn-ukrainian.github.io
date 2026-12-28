@@ -1,10 +1,15 @@
 # Sources and licences · «Стіни Софії говорять»
 
-The [public lesson](https://learn-ukrainian.github.io/hist/sofia-walls/) supplies the story,
-including the clause «Вдова Ярославича померла 1111 року» up to its comma.
-The last sentence and the example name Анна come from the [name search](https://learn-ukrainian.github.io/sophia-names/).
-`verify-public.mjs` checks the captions against those pages, including punctuation, after
-collapsing whitespace. It also checks the labels, wall words, artist's name and destination.
+The [public lesson](https://learn-ukrainian.github.io/hist/sofia-walls/) supplies the story.
+[Paragraph 16](https://learn-ukrainian.github.io/hist/sofia-walls/#p16) supplies the words
+«І плакала за ним мати його». The label «син Анни» combines Rostyslav’s relationship
+to the princess with her name in note 16. The omission concerns this passage alone.
+[Paragraph 13](https://learn-ukrainian.github.io/hist/sofia-walls/#p13) discusses a different
+passage and another copy. The invitation and example name Анна come from the
+[name search](https://learn-ukrainian.github.io/sophia-names/).
+`verify-public.mjs` checks the Ukrainian captions, quotation, source of the relationship label,
+other labels, wall words, artist’s name and destination. The English edition translates the modern text.
+See the [sentence table](voice/facts.md) for the source and status of each spoken line.
 Licence symbols and the OpenStreetMap credit come from the attributions below.
 
 ## Drawings (`art/`)
@@ -30,7 +35,7 @@ The place where Rostyslav drowned is not known exactly, so the map has no mark f
 
 ## Sound (`sound/`)
 
-All recordings are CC0 (public domain dedication), cut and re-encoded. The current cut uses only
+The sound effects are CC0 (public domain dedication), cut and re-encoded. The current cut uses only
 two short excerpts from `scratch.ogg`. The other recordings belong to the original pilot.
 
 | File | Recording |
@@ -42,7 +47,11 @@ two short excerpts from `scratch.ogg`. The other recordings belong to the origin
 | `room.ogg` | [Quiet air of a small church](https://freesound.org/s/427862/), leonelmail. Made louder |
 | `quill.ogg` | [A feather dragged across paper](https://freesound.org/s/615343/), microman502 |
 
-There is no synthetic voice and no sound made by a machine.
+## Narration
+
+The [request](voice/sophia-voices.json) specifies four synthetic voices in Ukrainian and English.
+Gemini 3.8 Flash TTS produced the takes as 24 kHz mono audio. The effects licences above apply
+only to the files in `sound/`. The narration WAVs and the movies stay outside the repository.
 
 ## Fonts
 

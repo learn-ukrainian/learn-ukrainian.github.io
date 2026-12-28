@@ -1,48 +1,49 @@
 # Our own videos, way 2: a director and a builder
 
 The second pilot (#14429, #14452) now ends at the [name search](https://learn-ukrainian.github.io/sophia-names/) (#14927).
-«Стіни Софії говорять» runs for 90 seconds. The film and the music stay outside the repository.
+«Стіни Софії говорять» runs for 94.1 seconds with narration. The film and the music stay outside the repository.
 The [source notes](../../site/scripts/videos-way-2/SOURCES.md) identify the drawings, photographs, recordings and fonts.
 
 ## Watch and score the film
 
 Use the site's Node dependencies, system Chrome, FreeSerif, FFmpeg and ffprobe.
-From the repository root, set `FILMS` to a separate output directory. With no music file, these commands
-produce the two pictures with just the recorded scratch at the beginning and the end.
+From the repository root, set `FILMS` to a separate output directory per voice and language.
+Set `VOICE` to the [aligned narration WAV](own-videos-voice.md). For English, replace
+`sofia.json` with `sofia-en.json` in all three commands. Omit `--voice "$VOICE"` for a picture preview with only the recorded scratches.
 
 ```bash
-node site/scripts/videos-way-2/render.mjs --format wide --out "$FILMS"
-node site/scripts/videos-way-2/render.mjs --format upright --out "$FILMS"
+node site/scripts/videos-way-2/render.mjs --scene site/scripts/videos-way-2/scenes/sofia.json --voice "$VOICE" --format wide --out "$FILMS"
+node site/scripts/videos-way-2/render.mjs --scene site/scripts/videos-way-2/scenes/sofia.json --voice "$VOICE" --format upright --out "$FILMS"
 ```
 
-Give the composer `cues.md` and either film. Both use the same zero point and run at 30 fps.
-The timings and musical directions come from `score` in [the scene file](../../site/scripts/videos-way-2/scenes/sofia.json).
-The shield sinks at the musical high point. Leave the unread name almost silent.
+Give the composer `cues.md` and either film. Both start at zero and run at 30 fps.
+The [scene file](../../site/scripts/videos-way-2/scenes/sofia.json) supplies the picture cues and the
+[script](../../site/scripts/videos-way-2/voice/lines.json) supplies each voice’s intervals.
+Leave the silence after the chronicle quotation empty.
 
-Put the finished 90-second stereo recording beside `sophia-wide.mp4` and `sophia-upright.mp4` as
-`sophia.wav`, or change just the `music` filename in the scene file. Run this once for both formats.
+Put the 94.1-second stereo score in `$FILMS/sophia.wav` alongside both full movies.
+This command copies the picture streams and rebuilds the mix from the scratches, narration and music.
 
 ```bash
-node site/scripts/videos-way-2/render.mjs --score --out "$FILMS"
+node site/scripts/videos-way-2/render.mjs --scene site/scripts/videos-way-2/scenes/sofia.json --voice "$VOICE" --score --out "$FILMS"
 ```
 
-This copies the picture streams, mixes the original scratches with the new recording and writes
-`sophia-wide-scored.mp4` and `sophia-upright-scored.mp4`. The originals stay intact.
-Short audio ends in silence and longer audio stops at 90 seconds. A missing recording stops
-`--score`. An ordinary render includes the recording when present. Keep preview excerpts in
-another directory because they use the same filenames. Use the same cut for both inputs.
+The new movies end in `-scored.mp4`. Short music ends in silence and longer music stops with the film.
+A missing score stops `--score`. An ordinary render includes music when present. Keep preview excerpts
+in another directory because they use the same filenames. Use the same cut for both inputs.
 
-To compare the captions with the current public pages, run
+Compare the Ukrainian captions and the quotation with the current public pages by running
 `node site/scripts/videos-way-2/verify-public.mjs` online. Run the offline tests with
-`node --test site/scripts/videos-way-2/*.test.mjs`. The renderer also writes `sophia.uk.vtt`.
-Use `--help` for stills and contact sheets. The site does not load the film.
+`node --test site/scripts/videos-way-2/*.test.mjs`. The renderer also writes `sophia.uk.vtt` or
+`sophia-en.en.vtt`. The [translated subtitles](../../site/scripts/videos-way-2/voice/) share the
+same time base. Use `--help` for stills and contact sheets. The site does not load the film.
 
 ## What research says, and what we did with it
 
 - **Length.** In 6.9 million viewing sessions of four online courses the median viewer stayed six minutes at most, however long the video was; short pieces and drawings that grow on the screen held people better than slides
-  ([Guo, Kim, Rubin 2014](https://pg.ucsd.edu/publications/edX-MOOC-video-production-and-engagement_LAS-2014.pdf)). A film that only invites to a lesson can be much shorter: 90 seconds, one question.
-- **First seconds.** We found no study we would trust for a film like this. Our own rule: the first frame already works as a still picture, the first sentence is a fact, and the question comes at second 11.
-- **Text on screen.** The usual advice against text that repeats the speaker does not apply, because nobody speaks here: the sentences are the narration. One sentence at a time, one picture for it.
+  ([Guo, Kim, Rubin 2014](https://pg.ucsd.edu/publications/edX-MOOC-video-production-and-engagement_LAS-2014.pdf)). A film that only invites to a lesson can be much shorter: one question in under two minutes.
+- **First seconds.** We found no study we would trust for a film like this. Our own rule: the first frame already works as a still picture, the first sentence is a fact, and the question comes at 9.8 seconds.
+- **Text on screen.** Four captions appear on their own during pauses in the narration. Names and source labels stay beside the drawings.
 - **Reading speed.** British broadcasting asks for [160 to 180 words a minute](https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/). Most viewers in
   [one experiment](https://doi.org/10.1371/journal.pone.0199331) coped even with 20 characters a second, but [another](https://doi.org/10.1017/S0142716421000503) shows that understanding falls as speed rises. Those were fluent or
   advanced readers. For B1–C1 we took 12 characters a second, and after the first version 10. The renderer refuses a faster sentence.
@@ -52,7 +53,7 @@ Use `--help` for stills and contact sheets. The site does not load the film.
 Claude Opus 5.6 was director and artist: the idea, the story in 14 scenes, every drawing, the choice of sounds, two rounds of corrections. GPT-6.3 Astra was builder and editor: the renderer, all movement, the cut, the sound mix,
 the subtitles. Gemini 4 Neon checked the pilot's Ukrainian and facts. The current cut follows the revised public lesson and the invitation on the name page.
 
-Each sentence has a `voice` field, empty for now. A real speaker can be added there; no machine voice is used.
+The narrated editions use one synthetic voice per take. The [cut list](../../site/scripts/videos-way-2/voice/narration.md) compares their timing with the pilot.
 
 | Step | Who | Time | Usage (tokens) |
 | --- | --- | --- | --- |
