@@ -5314,7 +5314,10 @@ def check_all(
                     prior = parse_utc_timestamp(before.get("sound_recorded_at") or before.get("recorded_at"))
                     renewed = parse_utc_timestamp(current.get("sound_recorded_at"))
                     if renewed is None or (prior is not None and renewed <= prior):
-                        faults.append(f"{page}: changed sound requires a newer sound_recorded_at in the receipt")
+                        from scripts.review.page_versions import is_restored_edition
+
+                        if not is_restored_edition(root, page, base_ref):
+                            faults.append(f"{page}: changed sound requires a newer sound_recorded_at in the receipt")
                     if page in waiting:
                         faults.append(f"{page}: sound changed on a before-check page; record a teacher reading")
 

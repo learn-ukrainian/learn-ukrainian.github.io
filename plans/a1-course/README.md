@@ -115,10 +115,12 @@ the unit sequence, and the grammar and words taught earlier.
 Keep recordings by people. Look first for Anna Ohoiko, then on Wikimedia Commons.
 Only a **whole line** with no suitable human recording may use [Google Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation)
 (`gemini-3.8-flash-lite-tts`). Keep the same voice for each person throughout A1.
-Use Leda for Mum and exercise prompts, Zephyr for a second woman in a scene, and Puck
-for male speakers. Sulafat is the voice of Vira; otherwise reserve it for a third woman in the same scene. Give each
-person one fitting voice throughout a conversation and give each partner a distinct
-voice. Use a new voice only after the course owner has heard a sample. Add the choice to the table
+Use Leda for Olena, Mariia, Mum, single words and phrases. Use Gacrux for Nina, the magazine
+editor and “You” as a woman. Use Puck for Andrii, Dad, other men and “You” as a man.
+Use Sulafat for Vira and, in lesson 10, for Nina Melnyk.
+To tell two people in a scene apart with your eyes closed, choose voices at least three semitones
+apart or a man and a woman. Gacrux is 6.5 semitones below Leda. Zephyr and Leda have the same pitch.
+Use a new voice only after the course owner has heard a sample. Add the choice to the table
 before ordering a batch. Each line should sound warm and alive. Request another take if it
 sounds sad or flat, even if the words and stress pass. Never use HolosTTS for A1.
 
@@ -126,7 +128,7 @@ sounds sad or flat, even if the words and stress pass. Never use HolosTTS for A1
 | --- | --- | --- |
 | Storyteller | Leda | Tell a warm, lively story, pointing out a small discovery to a friend. |
 | Olena | Leda | Speak with a bright, playful smile as you show a friend what you see. |
-| Nina | Zephyr | Sound curious and eager, as if exploring a picture with a friend. |
+| Nina | Gacrux | Sound curious and eager, as if exploring a picture with a friend. |
 | Dad | Puck | Speak with a warm, gently amused smile as you look at a family photo together. |
 | Mariia | Leda | Sound friendly and interested as you work something out with a classmate. |
 | Andrii | Puck | Sound cheerful and encouraging as you share a discovery with a classmate. |
@@ -485,8 +487,9 @@ from words. If two recordings have the same words, the one with the same final m
 A phrase that the speaker leaves open, such as «Мене́ зва́ти …», gets its button if the recording's text ends with “…” too;
 otherwise the page takes the “…” for a gap to fill, and the list below does not name it.
 A choice of an answer gets its button only after the learner has answered. So does every statement of a `true-false` exercise
-in which not all statements have a recording: otherwise the button could tell which ones are true. To see which texts still have no recording, run
-`.venv/bin/python -m scripts.a1_course.aloud 3`; with `--json` it prints the same list as data.
+in which not all statements have a recording: otherwise the button could tell which ones are true.
+To see which texts still have no recording, run `.venv/bin/python -m scripts.a1_course.aloud 3`; with `--json` it prints the
+same list as data.
 
 A table with speakers, a `talk` exercise and an `order` exercise can also name one recording of the whole conversation:
 `conversation: { url, text }`, where `text` is all of its lines. The page then shows the button “Play the conversation” above the

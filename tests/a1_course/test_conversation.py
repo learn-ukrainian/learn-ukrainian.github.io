@@ -14,7 +14,7 @@ from scripts.a1_course.sound import RATE
 from tests.a1_course.test_check import island
 from tests.a1_course.test_lesson import NEW, built, button, play, row
 
-LEDA, PUCK, ZEPHYR, SULAFAT = (f"computer-{name}" for name in ("Leda", "Puck", "Zephyr", "Sulafat"))
+LEDA, PUCK, ZEPHYR, SULAFAT, GACRUX = (f"computer-{name}" for name in ("Leda", "Puck", "Zephyr", "Sulafat", "Gacrux"))
 ASKS, SAYS = "Хто там?", "Це я!"
 
 
@@ -42,7 +42,7 @@ def box(*lines: tuple[str, str, str]) -> str:
 
 def test_a_whole_conversation_passes(tmp_path: Path) -> None:
     """Defect class: the check stops a lesson in which nothing is wrong."""
-    about = {"a": said(ASKS), "b": said(SAYS, ZEPHYR), "c": said("Мене́ зва́ти …", PUCK)}
+    about = {"a": said(ASKS), "b": said(SAYS, GACRUX), "c": said("Мене́ зва́ти …", PUCK)}
     body = table(row("Olena", "a", ASKS), row("Nina", "b", SAYS)) + box(("Olena", "a", ASKS), ("You", "c", "Мене́ зва́ти …"))
     assert rules(tmp_path, body, **about) == []
 
@@ -84,13 +84,30 @@ def test_a_person_keeps_one_voice_through_the_lesson(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize(
     ("person", "voice"),
-    [("Olena", LEDA), ("Mariia", LEDA), ("Mum", LEDA), ("Nina", ZEPHYR), ("Andrii", PUCK), ("Dad", PUCK), ("Vira", SULAFAT)],
+    [
+        ("Olena", LEDA),
+        ("Mariia", LEDA),
+        ("Mum", LEDA),
+        ("Nina", GACRUX),
+        ("Editor", GACRUX),
+        ("Andrii", PUCK),
+        ("Dad", PUCK),
+        ("Vira", SULAFAT),
+    ],
 )
 def test_a_person_of_the_course_has_the_same_voice_in_every_lesson(person: str, voice: str, tmp_path: Path) -> None:
     """Defect class: a person of an earlier lesson comes back with the voice of somebody else."""
     body = table(row(person, "a", ASKS))
     assert rules(tmp_path, body, a=said(ASKS, voice)) == []
     assert [rule for rule, _ in rules(tmp_path, body, a=said(ASKS, "anna"))] == ["voice"]
+
+
+@pytest.mark.parametrize("person", ["Nina", "Editor"])
+def test_zephyr_is_refused_for_a_new_recording_of_nina_or_the_editor(person: str, tmp_path: Path) -> None:
+    """Defect class: the allowance for a published conversation lets Zephyr through in a new lesson."""
+    page = built(tmp_path, table(row(person, "a", ASKS, "")))
+    faults = conversation.conversation_faults(page, {"a": said(ASKS, ZEPHYR)}, tmp_path)
+    assert len(faults) == 1 and person in faults[0].reason and GACRUX in faults[0].reason
 
 
 def test_the_learner_and_the_partner_have_two_voices(tmp_path: Path) -> None:
