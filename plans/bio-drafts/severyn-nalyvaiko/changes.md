@@ -156,3 +156,14 @@ The newest answers of Gemini 4 Neon cover all 1072 statements of the page on `7d
 | 13.5 | 8b6cc96a | Corrected. Kraliuk dates the defeat, and the page now says so. | Kraliuk 2010, p. 22: «які розгромили козаків 7 червня 1596 р. в урочищі Солониця поблизу Лубен». | “Де розходяться свідчення”. The row in the years list already speaks of the defeat. |
 | 13.6 | 4f5dc3dd | Corrected. A source that carries both names is now cited. | [Encyclopedia of Ukraine, “Bendery”](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CB%5CE%5CBendery.htm): “Bendery (Бендери; Тягиня; Tiahynia; Romanian: Tighina)”. | Source list “До місць”. |
 | 13.7 | 4df4a972 | Corrected. The old address fails with a certificate error. | [«Міщани»](https://history.org.ua/?termin=Mischany): «МІЩАНИ – мешканці укр. міст і містечок доби середньовіччя та Нового часу». | Source list “Мовні джерела”. |
+
+## Last comparison and teacher reading, 28 December 2026
+
+Gemini 4 Neon compared the 9 statements changed on `1c156cc467` with their sources (run hist16-src14780, 06:37:49 to 06:45:25 UTC, check 14). It found 6 right and 3 without a fact, no fault. The teacher reading of the same text (run hist16-teach-nal, nonce `d6a0e901219d44249b42daf98b0c7e2f`, 06:52:27 to 06:58:04 UTC) has no required point. The page stays as it is.
+
+For the next edition:
+
+- «Ружинський вийшов з міста»: «із міста» would read more smoothly (Правопис 2019, § 25.2). The rule allows both.
+- Card «міщанин»: «міщанського стану» explains the word by its own root. A few words on the town estate with its own rights and duties would help.
+- Card «гадина»: Żółkiewski uses the word for the rising and not for a person. A short remark could say so.
+- “Рідні й близькі”, «Батько»: «Северин» begins two sentences in a row. A pronoun would do in the second.

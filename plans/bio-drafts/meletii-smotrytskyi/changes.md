@@ -209,3 +209,27 @@ The newest answers of Gemini 4 Neon cover all 1185 statements of the page on `7d
 | 15.4 | 3c7a9698 | Corrected. Two of the four partners are historians and no witnesses. | The exercises themselves: Kraliuk, Hrushevsky, the bishops, and Meletii nine years later. | Opening line of the exercises, page and draft. |
 | 15.5 | 2cfece85 | Corrected. The arrests belong to the spring, the book to the end of the year. | Kraliuk, p. 108: «На пасху 1621 p. чимало шанованих віленських міщан знаходилося по в’язницях». P. 121: «Вийшов цей твір десь у кінці 1621 р.» | Fourth exercise, first card, page and draft. Paragraph 45 already names Easter. |
 | 15.6 | 1f4472e3 | Corrected. The page now says what the sources name. | Kraliuk, p. 138: «в місті Дубно». [Hrushevsky VI, pp. 360–382](http://litopys.org.ua/hrushukr/hrush614.htm): «до кн. Заславського, до Дубна». | Source list “До місць”. |
+
+## Last comparison and teacher reading, 28 December 2026
+
+Gemini 4 Neon compared the 11 statements changed on `1c156cc467` with their sources (run hist16-src14780, 06:37:49 to 06:45:25 UTC, check 16). It found 7 right and 4 without a fact, no fault. The teacher reading of the same text (run hist16-teach-smot, nonce `6725e1883aef49c3a06d17ac611982ee`, 06:50:30 to 06:58:09 UTC) has three required points. Both were recorded before the text changed.
+
+| Point | Decision | Words of the source | Places changed |
+| --- | --- | --- | --- |
+| MUST 1, the hands | Corrected. The source has the hands open, the charter held in the fingers and the letter offered to the other hand. The page now says so. | [Hrushevsky VI, pp. 477–513](http://litopys.org.ua/hrushukr/hrush618.htm): «руки його легко розігнулись, щоб прийняти папську грамоту (breve) … А потім так міцно стулились, що не можна було вийняти її з його пальців; коли ж до другої руки хотіли вложити патріаршого листа, то небіжчик його "ані одним пальцем" не прийняв» | Paragraph 89, page and draft. One «небіжчик» fewer. |
+| MUST 2, card «митрополит» | Corrected. ULIF 118857 has no meaning, and the СУМ-20 copy names only Orthodox bishops. | [ВТС, meaning 2](https://slovnyk.me/dict/vts/митрополит): «Вище звання православних і католицьких єпископів». [СУМ-20, copy](https://slovnyk.me/dict/newsum/митрополит): «а також особа, що має це звання» | The card and its source line. |
+| MUST 3, «Так у книжці.» | Corrected. The remark now names the word and gives the difference between the two adjectives. It does not say what Kraliuk meant. | [СУМ-20, copy](https://slovnyk.me/dict/newsum/магістратський): «Прикм. до магістра́т 1». [Магістрат 1](https://slovnyk.me/dict/newsum/магістрат): «орган міського самоврядування». ULIF 113596 and 113597: «магістерський» from «магістр» | Third exercise, second card, page and draft. Note 45 already named the word. |
+| COULD, card «архімандрит» | Taken. The page uses the word for a person. | [ВТС](https://slovnyk.me/dict/vts/архімандрит): «титул ігумена монастиря. ‖ Особа, що має цей титул». [ВТС, ігумен](https://slovnyk.me/dict/vts/ігумен): «Настоятель православного монастиря» | The card and its source line. |
+| COULD, card «писар» | Taken. ULIF has the meaning for an office. The third meaning in ВТС covers only the Zaporozhian Sich. | ULIF, synonyms of «писар», group 2: «працівник канцелярії» | The card and its source line. |
+
+For the next edition:
+
+- The paragraph after note 34 says «старослов’янських граматиках» after Kraliuk, two paragraphs after «церковнослов’янської мови». A word in note 35 could connect the two terms.
+- The map note «Береги й річки можна порівняти з картами Natural Earth» sounds like advice to the reader and not like a source.
+
+## Evidence kept from the pull request
+
+- The old records of this life and of Nalyvaiko grouped sentences with semicolons. At commit `920d134e66` the word hashes matched 1,175 of 1,186 sentences here and 1,063 of 1,065 there. Only matching sentences were indexed again by context. The rest went to an independent comparison.
+- On `6519628078` the five lives of the pull request had 5,864 statements, all compared.
+- Of the 2,080 statements in the 12 comparison packets of 28 December, 1,557 were checked independently and 523 by an editor. Those 523 answers informed the repairs and approve nothing. The whole readings by Gemini 4 Neon replaced them for these two lives.
+- [CI run 52088723127](https://github.com/learn-ukrainian/learn-ukrainian.github.io/actions/runs/52088723127) on `0af5ab2b10` failed both teacher checks because three revised texts still needed new answers.
