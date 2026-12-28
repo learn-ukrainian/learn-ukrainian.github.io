@@ -480,3 +480,9 @@ What the check needs: the lesson stands in `<main>` with its title as the `h1`; 
 "Exercise N. Name"; the lesson's word list is in `section id="words"`;
 `lesson.ts` exports `recordings`, file name to `{ source }`. A new exercise type needs a rule in
 `scripts/a1_course/exercises.py`; without one the check fails.
+
+With `everyWordAloud: true` in the lesson's data, each Ukrainian word or phrase on the page gets a play button by itself if a
+recording in `sounds` has exactly the same words; a question and a statement are different, and a sentence is never put together
+from words. If two recordings have the same words, the one with the same final mark plays, otherwise the first one in `sounds`.
+A choice of an answer gets its button only after the learner has answered. To see which texts still have no recording, run
+`.venv/bin/python -m scripts.a1_course.aloud 3`; with `--json` it prints the same list as data.
