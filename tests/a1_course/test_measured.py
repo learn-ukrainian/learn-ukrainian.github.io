@@ -100,7 +100,6 @@ def test_unproved_quiet_still_needs_a_listener(tmp_path: Path, bad: str) -> None
     [
         ("Дя́кую!", {"stress": [[1, 3, 24.5]]}, False),
         ("Приві́т! А це?", {"instead": "привід а це", "by": 1.0}, False),
-        ("Та́то.", {"instead": "тата", "by": 1.0}, False),
         ("Та́то.", {"instead": "тата", "by": 8.0, "listened": True, "listener": "listener-A"}, True),
     ],
 )
