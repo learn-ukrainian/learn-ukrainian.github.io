@@ -248,7 +248,7 @@
           "kind": "reference",
           "said": "Тягиня — тепер Бендери: ЕІУ, «Наливайко» ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?Z21ID=&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_…",
           "why": "У цитованій статті ЕІУ «Наливайко» назва «Тягиня» відсутня; ототожнення «Бендери (нині місто в Молдові; див. Тягиня)» є в іншій статті ЕІУ — «Молдовські походи козаків 1594–1595».",
-          "settled": "kept: The town is Bendery today; Tiahynia is its old name"
+          "settled": "corrected"
         },
         {
           "words": "8634f336",
@@ -730,7 +730,7 @@
           "kind": "reference",
           "said": "Кралюк 2010, с. 22 ⟨https://heritage.oa.edu.ua/assets/files/kralyuk_povstanets.pdf#page=10⟩: «які розгромили козаків 7 червня 1596 р. в урочищі Солониця побл…",
           "why": "7 червня Кралюк датує розгром козаків. Цей вислів не встановлює окремого дня видачі Наливайка.",
-          "settled": "kept: The row sets side by side what each source says about these days; the reader sees the difference"
+          "settled": "corrected"
         },
         {
           "words": "bbc898e6",
@@ -765,7 +765,7 @@
           "kind": "reference",
           "said": "Тягиня — тепер Бендери: ЕІУ, «Наливайко» ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?Z21ID=&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_…",
           "why": "Цитована стаття ЕІУ називає Бендери, але не наводить назву Тягиня. Обидві назви разом є, зокрема, в описі світлини фортеці.",
-          "settled": "kept: The town is Bendery today; Tiahynia is its old name"
+          "settled": "corrected"
         },
         {
           "words": "4ee658fa",
@@ -1421,7 +1421,7 @@
           "kind": "stronger",
           "said": "Кралюк 2010, с. 22 ⟨https://heritage.oa.edu.ua/assets/files/kralyuk_povstanets.pdf#page=10⟩: «які розгромили козаків 7 червня 1596 р. в урочищі Солониця побл…",
           "why": "Цитата дослівна, але під заголовком «Якого дня видали Наливайка» вона видає дату розгрому козаків (7 червня) за день видачі Наливайка, тоді як Кралюк на с. 22 не називає окремо дня його видачі.",
-          "settled": "kept: The note distinguishes the defeat on 7 June in Kraliuk, p. 22, from the day of extradition. This quotation gives only the former."
+          "settled": "corrected"
         },
         {
           "words": "59bcd3a6",
@@ -1456,43 +1456,50 @@
           "words": "1bca33c3",
           "kind": "uncheckable",
           "said": "Лист, польський текст, с. 219 ⟨https://pbc.biaman.pl/Content/1701/download/#page=113⟩: «Kopja listu Nalewaykowego pisanego do Króla Jegomości i kondycye poda…",
-          "why": "Could not open https://pbc.biaman.pl/Content/1701/download/ (timed out with 0 bytes after 45s, 20s, and 15s with default and Mozilla User-Agent; /dlibra/publication/1701 also timed out with 0 bytes; Wayback Machine returned Temporarily Offline; Archive.org, Polona, and Google Books had no openable scan of Broel-Plater vol. II, 1858). The Polish-text quotes and page numbers (с. 218–219, #page=113) are uncheckable; the Radyshevskyi quotes in the same line match http://litopys.org.ua/suspil/sus24.htm."
+          "why": "Could not open https://pbc.biaman.pl/Content/1701/download/ (timed out with 0 bytes after 45s, 20s, and 15s with default and Mozilla User-Agent; /dlibra/publication/1701 also timed out with 0 bytes; Wayback Machine returned Temporarily Offline; Archive.org, Polona, and Google Books had no openable scan of Broel-Plater vol. II, 1858). The Polish-text quotes and page numbers (с. 218–219, #page=113) are uncheckable; the Radyshevskyi quotes in the same line match http://litopys.org.ua/suspil/sus24.htm.",
+          "settled": "kept: The scan opened on 28 December 2026. Page 113 of the file shows p. 218 «Semexij Nalewayko, Hetman i wszystko rycerstwo ręką własną.» and p. 219 «Kopja listu Nalewaykowego pisanego do Króla Jegomości i kondycye podane.», letter by letter as quoted."
         },
         {
           "words": "5b6477f0",
           "kind": "reference",
           "said": "Загинув полковник Сасько.",
-          "why": "Загибель Саська і його чин полковника підтверджуються, але примітка до абзацу 78 посилається лише на с. 80 («Szasko zabith») і Грушевського («Саська вбито»), де чину «полковник» немає; чин засвідчено на с. 64 того ж видання («SASKO półkownik woijska Zaporos[kie]go», #page=76), яку в примітці не зазначено."
+          "why": "Загибель Саська і його чин полковника підтверджуються, але примітка до абзацу 78 посилається лише на с. 80 («Szasko zabith») і Грушевського («Саська вбито»), де чину «полковник» немає; чин засвідчено на с. 64 того ж видання («SASKO półkownik woijska Zaporos[kie]go», #page=76), яку в примітці не зазначено.",
+          "settled": "kept: Note 78 already cites both pages. The page images read «SASKO półkownik woijska Zaporos…go» on p. 64 and «Szasko zabith» on p. 80."
         },
         {
           "words": "6df359c5",
           "kind": "reference",
           "said": "«Вся Україна покозачилася, зрадників, шпигунів повно», — писав Жолкевський другого дня. А повстання назвав гадиною, яка знову оживе, якщо сейм не вживе сувор…",
-          "why": "Зміст твердження відповідає джерелу, але дата листа («Z Białeiczerkwie 4 April. 1596.», що підтверджує «другого дня» після бою 3 квітня) міститься на с. 81 (#page=93), тоді як примітка до абзацу 80 називає лише с. 80 (#page=92) і не наводить у цитаті фрагмент про сейм («ieśli się tho Seymową iaką szurową uchwałą»)."
+          "why": "Зміст твердження відповідає джерелу, але дата листа («Z Białeiczerkwie 4 April. 1596.», що підтверджує «другого дня» після бою 3 квітня) міститься на с. 81 (#page=93), тоді як примітка до абзацу 80 називає лише с. 80 (#page=92) і не наводить у цитаті фрагмент про сейм («ieśli się tho Seymową iaką szurową uchwałą»).",
+          "settled": "kept: Note 80 already quotes both. The page images read «ieśli się tho Seymową iaką szurową uchwałą …» on p. 80 and «Z Białeiczerkwie 4 April. 1596.» on p. 81."
         },
         {
           "words": "4d43d786",
           "kind": "reference",
           "said": "11 квітня 1597 року у Варшаві Наливайкові відтяли голову.",
-          "why": "Факт підтверджується, але примітка до абзацу 107 посилається лише на Грушевського (с. 238), де в цьому уривку не названо місце страти — Варшаву; Варшаву підтверджує інше джерело зі списку сторінки — ЕІУ («Страчений у Варшаві»)."
+          "why": "Факт підтверджується, але примітка до абзацу 107 посилається лише на Грушевського (с. 238), де в цьому уривку не названо місце страти — Варшаву; Варшаву підтверджує інше джерело зі списку сторінки — ЕІУ («Страчений у Варшаві»).",
+          "settled": "kept: Note 107 already cites the Encyclopedia of the History of Ukraine, «Наливайко Семерій»: «Страчений у Варшаві». Hrushevsky, p. 238, gives the day and the manner."
         },
         {
           "words": "076d380b",
           "kind": "stronger",
           "said": "Кралюк 2010, с. 22 ⟨https://heritage.oa.edu.ua/assets/files/kralyuk_povstanets.pdf#page=10⟩: «які розгромили козаків 7 червня 1596 р. в урочищі Солониця побл…",
-          "why": "Цитата дослівна, але під заголовком «Якого дня видали Наливайка» вона видає дату розгрому козаків (7 червня) за день видачі Наливайка, тоді як Кралюк на с. 22 не називає окремо дня його видачі."
+          "why": "Цитата дослівна, але під заголовком «Якого дня видали Наливайка» вона видає дату розгрому козаків (7 червня) за день видачі Наливайка, тоді як Кралюк на с. 22 не називає окремо дня його видачі.",
+          "settled": "corrected"
         },
         {
           "words": "f6ebc1de",
           "kind": "stronger",
           "said": "Тягиня — тепер Бендери: ЕІУ, «Наливайко» ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?Z21ID=&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_…",
-          "why": "Цитата точна, але стаття ЕІУ «Наливайко Семерій» жодного разу не згадує назву «Тягиня» (чи «Тегиня») і не ототожнює Тягиню з Бендерами — вона називає лише фортецю Бендери."
+          "why": "Цитата точна, але стаття ЕІУ «Наливайко Семерій» жодного разу не згадує назву «Тягиня» (чи «Тегиня») і не ототожнює Тягиню з Бендерами — вона називає лише фортецю Бендери.",
+          "settled": "corrected"
         },
         {
           "words": "d8e7e7a5",
           "kind": "reference",
           "said": "Слово «міщанин» пояснено за статтею «Міщани» ⟨https://www.history.org.ua/?termin=Mischany⟩ в «Енциклопедії історії України».",
-          "why": "Слово «міщанин» у словничку справді пояснено за статтею ЕІУ «Міщани», але посилання https://www.history.org.ua/?termin=Mischany не відкривається через помилку TLS-сертифіката (CN=history.org.ua без www.history.org.ua у SAN); робочі адреси — https://history.org.ua/?termin=Mischany або https://resource.history.org.ua/cgi-bin/eiu/history.exe?...&S21STR=Mischany."
+          "why": "Слово «міщанин» у словничку справді пояснено за статтею ЕІУ «Міщани», але посилання https://www.history.org.ua/?termin=Mischany не відкривається через помилку TLS-сертифіката (CN=history.org.ua без www.history.org.ua у SAN); робочі адреси — https://history.org.ua/?termin=Mischany або https://resource.history.org.ua/cgi-bin/eiu/history.exe?...&S21STR=Mischany.",
+          "settled": "corrected"
         }
       ]
     }
@@ -1523,7 +1530,7 @@
     "witness": "61984093 e237784d 6ded382c ea66ccf4 3b564d6f d5301a37 1e0170b7 4f259f70 35c9af01 adf22e79 22452e2c fdd8f801 4c88672c 8ef3d19c b1fe12c4 1d67250b",
     "unknown": "2963194f f23420a8 808f6837 39c7de8f 9a2a953c f73ccfe9 5e1f9173 de3985f4 9e5685cc affc31bc c029640f b736f430 b0663502 f8609599 eb189f84 7da98be7 a0bbbc33 b4ae9dce 2f2d555b a48ca595 f11e0762",
     "sourceIntro": "25e1b8fa 7a7a4300 b27bd12e f4c2f8e7 f421624d 6a1f8a23 bea56fde 75f1566d",
-    "sources": "3589b00e beaa7b6a 7b96ff5f c4011fca db51e2f2 00e126f0 573fdafe 8df63ff0 4df8ded3 65bc22e6 855cb7f4 062ad79f 91f5bd5f 1d3c595c ed952551 1e1f4e96 5a7d15fb 39a5e04b e508a43c f73df637 01cfe959 e5bca167 7f88c4e0 44e3be7c 44e9d926 72dc5ad9 c961d95d 8e0196aa e4b5ebdb cddfaad0 bad449b5 86df6769 6683c03f df349bb7 50cf552f cd060ab5 8d7e043c eb34d442 c68fe1c5 09d2f2de 0d54a0c3 fecdf405 b10853eb d6e8066b 1d851dfd c59d7140 8aaea4db 7e127393 ef4264ec f2693804 917edbbd 5f02cefc 4cca74be f3ec549d 28552a0d b1c30ee1 891f9035 9cce98ac 0866ea54 cf76a215 f11a6d43 1fde2346 75f47655 30edf5bf 88d0bd53 5a369ad7 85962325 ebbeeec1 374ede58 09972904 e28151ea fe404759 4534ea70 4a6d9fa7 088eed94 4ca38e22 90264094 c23e3f4d f1f298a7 2f97d58a f023a3b6 6abf59dc 541394e1 abda971a eb601c0b 45db2646 7cdfe7fd ab532fae e5b7a0da 8b6cc96a 759bd4fc 678f053d 2777154e a7c7c408 54d20e1b 9cdcdf30 572b7762 216950cb 93a34d72 c0b0ab38 b5749322 10d2bb7b 921a39ef b845f059 bed17a75 851ff8a1 6ef45d41 cad2e234 bfc403d2 dd5170a2 c44be315 c7ef14b6 55c294e9 3dcaa20b 43ea7657 04b1439d 98e02c6a 88f1d116 392d0580 68ba0561 a35d348e 572e06db 668f3b08 de0b2368 e0b0815c a85afdde 9426747e 2c47e2fa b278de9c 59bd7228 4bd7b29c c64ab0f5 99fc2402 156955b4 77e3fc2c 56167006 180e07bf 0c8526d0 e2d1b3be 02ed1e12 35d583bf cb9a6d51 670dac05 48d2a7aa 770476c4 c1eca85f 98152f38 29ae9bf5 e278f5da 074b9914 1d356325 f6406dd5 1f0432c5 c56fb98d 21b9d10a 3bf32f57 475b2432 e7c8069d c6d1f23d 2ed79898 93617099 f8753d02 c3ef826b 0ca987cc e5e508ab b2438501 0ce85e3f cafd76d5 b9bfc32d 5d3e1f01 27e541ca 247b088d 863bbf92 c4ac4dad 1cd633f5 1909dc90 4fbbc08f f4c409af f1906fec e82edce2 630ee044 6b584707 1b7943df 8fb97837 6e1f00ac 12bd9a95 cfea54f8 205f46fa 0555e0a8 99044bec 6d4b32fb 420d81b8 2bdff603 8fb1e640 62b4b277 3dd5dcca 53aea349 ed07fda6 4f5dc3dd a1ec7510 89a6fda9 45eb2c0e 1990e75c 6f2e1fe6 7054d494 db65102a f5e9d3c2 2e45e0a2 f1c48f11 6cd80991 3279dd0c 40560328 e7ba288a 9615bb7d 7310e271 48c1172c 8b6622d7 cf481b46 d032e71d 4df4a972 43d5669d d31717af 8bc65dde d69644b0 54107bab c361922e",
+    "sources": "3589b00e beaa7b6a 7b96ff5f c4011fca db51e2f2 00e126f0 573fdafe 8df63ff0 4df8ded3 65bc22e6 855cb7f4 062ad79f 91f5bd5f 1d3c595c ed952551 1e1f4e96 5a7d15fb 39a5e04b e508a43c f73df637 01cfe959 7f88c4e0 44e3be7c 44e9d926 72dc5ad9 c961d95d 8e0196aa e4b5ebdb cddfaad0 bad449b5 86df6769 6683c03f df349bb7 50cf552f cd060ab5 8d7e043c eb34d442 c68fe1c5 09d2f2de 0d54a0c3 fecdf405 b10853eb d6e8066b 1d851dfd c59d7140 8aaea4db 7e127393 ef4264ec f2693804 917edbbd 5f02cefc 4cca74be f3ec549d 28552a0d b1c30ee1 891f9035 9cce98ac 0866ea54 cf76a215 f11a6d43 1fde2346 75f47655 30edf5bf 88d0bd53 5a369ad7 85962325 ebbeeec1 374ede58 09972904 e28151ea fe404759 4534ea70 4a6d9fa7 088eed94 4ca38e22 90264094 c23e3f4d f1f298a7 2f97d58a f023a3b6 6abf59dc 541394e1 abda971a eb601c0b 45db2646 7cdfe7fd ab532fae e5b7a0da 678f053d 2777154e a7c7c408 54d20e1b 9cdcdf30 572b7762 216950cb 93a34d72 c0b0ab38 b5749322 10d2bb7b 921a39ef b845f059 bed17a75 851ff8a1 6ef45d41 cad2e234 bfc403d2 dd5170a2 c44be315 c7ef14b6 55c294e9 3dcaa20b 43ea7657 04b1439d 98e02c6a 88f1d116 392d0580 68ba0561 a35d348e 572e06db 668f3b08 de0b2368 e0b0815c a85afdde 9426747e 2c47e2fa b278de9c 59bd7228 4bd7b29c c64ab0f5 99fc2402 156955b4 77e3fc2c 56167006 180e07bf 0c8526d0 e2d1b3be 02ed1e12 35d583bf cb9a6d51 670dac05 48d2a7aa 770476c4 c1eca85f 98152f38 29ae9bf5 e278f5da 074b9914 1d356325 f6406dd5 1f0432c5 c56fb98d 21b9d10a 3bf32f57 475b2432 e7c8069d c6d1f23d 2ed79898 93617099 f8753d02 c3ef826b 0ca987cc e5e508ab b2438501 0ce85e3f cafd76d5 b9bfc32d 5d3e1f01 27e541ca 247b088d 863bbf92 c4ac4dad 1cd633f5 1909dc90 4fbbc08f f4c409af f1906fec e82edce2 630ee044 6b584707 1b7943df 8fb97837 12bd9a95 cfea54f8 205f46fa 0555e0a8 99044bec 6d4b32fb 420d81b8 2bdff603 8fb1e640 62b4b277 3dd5dcca 53aea349 ed07fda6 a1ec7510 89a6fda9 45eb2c0e 1990e75c 6f2e1fe6 7054d494 db65102a f5e9d3c2 2e45e0a2 f1c48f11 6cd80991 3279dd0c 40560328 e7ba288a 9615bb7d 7310e271 8b6622d7 cf481b46 d032e71d d31717af 8bc65dde d69644b0 54107bab c361922e",
     "pictures": "81c90fa0 c59c24b9 811495f4 142f2a58 246bee59 ab20e792 6735b77b b6e99885 0a63a58e e162e500 8906022f 6f93a583 7b2a658a dc365460 975df349 8cabff7e 625044e2 08d2587b 6b01c839 8a5dc627 f6572f48 3686844d ede98f29 fadf01d6 c7b572df ce2034f7 8434638c e27e3a0c 04326674 463526ab 7924a3a0 72cf74ea 275b9af9 734b2d07 caf9c27c 321d7620 76f00448 9be4d5f1 2e7845b6 57d63b77 413d2bf0 daa0fed6 0727abe3 3c9b31e6 85f8f655 d6593df3 94f84656 ade16546",
     "visit": "00928414 d4f3efd7 ab900a6f ba029947 32eaf325 8fad554e 2b292d90 4356bf45 2aadfdf2 189807aa dd3019db 5ad98d29 ace7ae28 7e2f5be8 e1ff5cf2",
     "sentence": "a23a264d",

@@ -142,3 +142,17 @@ d54c09d9 a64e08d9 c80d7388 7aeec196 10eeb054
 a63d96b9 457428ea 09f3d39e 1666c397 c8baa8ff 37a17f08 d48d286b 1adda279 815c93d8 209e41c8
 fb2844e4 dc99b62b
 ```
+
+## Whole reading by Gemini 4 Neon, 28 December 2026
+
+The newest answers of Gemini 4 Neon cover all 1072 statements of the page on `7d0e048ead98`. They are recorded as one reading, check 13. It names 7 faults. Each source was opened again before the decision.
+
+| Fault | Statement | Decision | Words of the source | Places changed |
+| --- | --- | --- | --- | --- |
+| 13.1 | fe24bcae | Kept. The scan opened and shows both quotations. | [1858 edition, file page 113](https://pbc.biaman.pl/Content/1701/download/#page=113), p. 218: «Semexij Nalewayko, Hetman i wszystko rycerstwo ręką własną.» P. 219: «Kopja listu Nalewaykowego pisanego do Króla Jegomości i kondycye podane.» | None. |
+| 13.2 | 07a88117 | Kept. The finding describes note 78 before its last correction. | Letters of Żółkiewski, page images, p. 64: «SASKO półkownik woijska Zaporos…go». P. 80: «Szasko zabith». | None. |
+| 13.3 | 1ef8e4bb | Kept. Note 80 already quotes both. | Same edition, p. 80: «ieśli się tho Seymową iaką szurową uchwałą». P. 81: «Z Białeiczerkwie 4 April. 1596.» | None. |
+| 13.4 | a47ca3dd | Kept. Note 107 already cites the encyclopedia for Warsaw. | Encyclopedia of the History of Ukraine, «Наливайко Семерій»: «Страчений у Варшаві». | None. |
+| 13.5 | 8b6cc96a | Corrected. Kraliuk dates the defeat, and the page now says so. | Kraliuk 2010, p. 22: «які розгромили козаків 7 червня 1596 р. в урочищі Солониця поблизу Лубен». | “Де розходяться свідчення”. The row in the years list already speaks of the defeat. |
+| 13.6 | 4f5dc3dd | Corrected. A source that carries both names is now cited. | [Encyclopedia of Ukraine, “Bendery”](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CB%5CE%5CBendery.htm): “Bendery (Бендери; Тягиня; Tiahynia; Romanian: Tighina)”. | Source list “До місць”. |
+| 13.7 | 4df4a972 | Corrected. The old address fails with a certificate error. | [«Міщани»](https://history.org.ua/?termin=Mischany): «МІЩАНИ – мешканці укр. міст і містечок доби середньовіччя та Нового часу». | Source list “Мовні джерела”. |

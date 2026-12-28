@@ -196,3 +196,16 @@ cd5d01f6 48a73979 2cfece85 ce27b690 4f328e25 3f382fe5 a1e3070b 0aacd7f8 24faceee
 ```text
 5e84a6d4 09922dd8 cadb3734 ea02adbc ae6bb4d3
 ```
+
+## Whole reading by Gemini 4 Neon, 28 December 2026
+
+The newest answers of Gemini 4 Neon cover all 1185 statements of the page on `7d0e048ead98`. They are recorded as one reading, check 15. It names 6 faults. Each source was opened again before the decision.
+
+| Fault | Statement | Decision | Words of the source | Places changed |
+| --- | --- | --- | --- | --- |
+| 15.1 | 378aadda | Corrected. The encyclopedia gives the years as a belief. | [Encyclopedia of Ukraine](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CS%5CM%5CSmotrytskyMeletii.htm): “He is believed to have served as a professor and rector … in 1618–20.” | Note 32 on the page and in the draft. “Де розходяться свідчення” already said “як припущення”. |
+| 15.2 | 4e848c92 | Kept. The finding describes the note before its last correction. | [Hrushevsky VI, pp. 383–421](http://litopys.org.ua/hrushukr/hrush615.htm): «Достанеться тут і Павлу, і Савлу!» | None. Note 90 already links this page. |
+| 15.3 | a0613dae | Sentence kept, source added for the Turks. | Kraliuk, p. 122: «Хотинської битви, яку поляки виграли завдяки козакам». [Encyclopedia of Ukraine, “Khotyn, Battle of”](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CK%5CH%5CKhotynBattleof.htm): “joint Cossack and Polish forces defeated their Turkish enemy”. | Source list “До подій у світі”. |
+| 15.4 | 3c7a9698 | Corrected. Two of the four partners are historians and no witnesses. | The exercises themselves: Kraliuk, Hrushevsky, the bishops, and Meletii nine years later. | Opening line of the exercises, page and draft. |
+| 15.5 | 2cfece85 | Corrected. The arrests belong to the spring, the book to the end of the year. | Kraliuk, p. 108: «На пасху 1621 p. чимало шанованих віленських міщан знаходилося по в’язницях». P. 121: «Вийшов цей твір десь у кінці 1621 р.» | Fourth exercise, first card, page and draft. Paragraph 45 already names Easter. |
+| 15.6 | 1f4472e3 | Corrected. The page now says what the sources name. | Kraliuk, p. 138: «в місті Дубно». [Hrushevsky VI, pp. 360–382](http://litopys.org.ua/hrushukr/hrush614.htm): «до кн. Заславського, до Дубна». | Source list “До місць”. |
