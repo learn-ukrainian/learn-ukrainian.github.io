@@ -43,6 +43,14 @@ def read(tmp_path: Path, body: str) -> Page:
     return read_page(tmp_path / "index.html", 1)
 
 
+def test_speaker_aliases_survive_a_colon_and_missing_translation(tmp_path: Path) -> None:
+    """The same person in Cyrillic and Latin labels must not split into two speakers or disappear."""
+    body = '<table><tr><td>Ніна:</td><td>Хто там?</td></tr><tr><td>Ніна Мельник</td><td>Це я!</td></tr></table>'
+    body += island("DialogueBox", {"exchanges": [{"speaker": "Nina:", "text": "Хто там?"}]})
+    talks = sound.conversations(read(tmp_path, body))
+    assert [turn.speaker for _, lines in talks for turn in lines] == ["Nina", "Nina", "Nina Melnyk"]
+
+
 def says(text: str, **change: object) -> dict[str, object]:
     """What the model finds in a recording that clearly says ``text``."""
     return {"said": text, "instead": "", "by": -9.0, "away": 0.0, "vowels": [], "stress": [], **change}

@@ -23,6 +23,8 @@ from scripts.a1_course.course import COURSE
 from scripts.a1_course.page import CYRILLIC, EXERCISE, HEADINGS, Fault, Page
 from scripts.a1_course.sound import (
     COMPUTER_SOURCES,
+    COURSE_PEOPLE,
+    GOOGLE_VOICES,
     LEARNER,
     ONE_WORD_LINE,
     RATE,
@@ -45,30 +47,33 @@ TODAY = "2026-12-28"
 KNOWN_FAULTS: dict[int, tuple[str, str, dict[str, int], str]] = {
     1: (TODAY, "Anna reads both sides and the guest speaks in separate takes on the reader's model",
         {"shared": 1, "take": 3, "repeat": 2, "model": 3}, "1.1"),
-    2: (TODAY, "the first voices read separate lines and two files have joins",
-        {"shared": 1, "take": 13, "repeat": 1, "join": 2}, "1.0"),
-    3: (TODAY, "the photo scene lacks recordings and four files have internal silence",
-        {"silent": 17, "glued": 2, "shared": 1, "join": 4}, "1.0"),
-    4: (TODAY, "the shop and street lines use Flash Lite, including Andrii's lines as You",
-        {"model": 17}, "1.1"),
+    2: (TODAY, "Olena has two voices, the lines use separate takes and two files have joins",
+        {"voice": 7, "shared": 1, "take": 13, "repeat": 1, "join": 2}, "1.0"),
+    3: (TODAY, "the photo scene lacks recordings, Nina has two voices and four files have internal silence",
+        {"silent": 17, "glued": 2, "voice": 1, "shared": 1, "join": 4}, "1.0"),
+    4: (TODAY, "the shop and street conversations and their lines use Flash Lite",
+        {"model": 15}, "1.1"),
     5: (TODAY, "the editor and Mariia speak in separate takes on the reader's model",
         {"glued": 2, "take": 14, "model": 9}, "1.1"),
-    6: (TODAY, "the questions and answers play word by word",
-        {"glued": 10, "part": 1, "silent": 1, "row": 3}, "1.0"),
+    6: (TODAY, "the questions and answers play word by word and Andrii has two voices",
+        {"glued": 10, "part": 1, "silent": 1, "voice": 2, "row": 3}, "1.0"),
     7: (TODAY, "the street conversation and two exercises in the restored edition wait for whole takes",
         {"silent": 12}, "1.0"),
     8: (TODAY, "the family phrases play word by word and the voices jump in pitch on the reader's model",
-        {"pitch": 2, "row": 7, "take": 8, "model": 8}, "1.0"),
+        {"pitch": 2, "row": 7, "take": 8, "model": 9}, "1.0"),
     9: (TODAY, "the scene uses separate takes on the reader's model",
-        {"silent": 1, "part": 1, "glued": 2, "pitch": 1, "row": 3, "take": 21, "repeat": 2, "model": 20}, "1.0"),  # Remove with #14972.
+        {"silent": 1, "part": 1, "glued": 2, "pitch": 1, "row": 3, "take": 21, "repeat": 2, "model": 24}, "1.0"),  # Remove with #14972.
     10: (TODAY, "Nina speaks with Zephyr, the greetings use separate takes and Friend speaks on two forbidden models",
-         {"glued": 3, "voice": 4, "take": 22, "repeat": 2, "model": 18, "mixed": 1}, "1.0"),
+         {"glued": 3, "voice": 4, "take": 22, "repeat": 2, "model": 25, "mixed": 1}, "1.0"),
 }  # fmt: skip
+
+
+FORBIDDEN_MODELS = {"gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview"}
 
 
 @dataclass(frozen=True)
 class Person:
-    voice: str
+    voices: tuple[str, ...]
     model: str
     from_lesson: int
     reference: str
@@ -85,18 +90,25 @@ def read_people(path: Path) -> dict[str, Person]:
             if None in row or None in row.values():
                 raise ValueError(f"{path.name}, line {rows.line_num}: expected five columns")
             name, voice = row["person"].strip(), row["voice"].strip()
-            if not name or name in people or not row["from_lesson"].isdecimal() or int(row["from_lesson"]) < 1:
-                raise ValueError(f"{path.name}, line {rows.line_num}: give each person once with a first lesson")
-            people[name] = Person(
-                f"computer-{voice}" if voice else "", row["model"].strip(), int(row["from_lesson"]), row["reference"]
-            )
+            label = f"{path.name}, line {rows.line_num}"
+            if name not in COURSE_PEOPLE or name in people:
+                raise ValueError(f"{label}: unknown or repeated person {name!r}")
+            first = row["from_lesson"]
+            if not first.isdecimal() or not 1 <= int(first) <= 114:
+                raise ValueError(f"{label}: {name} needs a first lesson from 1 to 114")
+            voices = tuple(f"computer-{part}" for part in voice.split(" or ")) if voice else ()
+            if any(part not in GOOGLE_VOICES for part in voices):
+                raise ValueError(f"{label}: unknown voice for {name}: {voice}")
+            model = row["model"].strip()
+            if model.lower() in FORBIDDEN_MODELS:
+                raise ValueError(f"{label}: {model} is forbidden for {name}")
+            people[name] = Person(voices, model, int(first), row["reference"])
     if not people:
         raise ValueError(f"{path.name}: no people listed")
     return people
 
 
 COURSE_VOICES = read_people(COURSE / "persons.tsv")
-FORBIDDEN_MODELS = {"gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview"}
 
 # Pitch in semitones, set on the conversations of lessons 1 to 10 on 27 December 2026; plans/a1-course/README.md has the
 # numbers. A question or an exclamation lies about RISE above a statement of the same voice.
@@ -196,40 +208,48 @@ def _line_fault(turn: Turn, about: About) -> tuple[str, str] | None:
 def _named_files(talks: list[tuple[str, list[Turn]]]) -> Iterator[tuple[str, Turn, str]]:
     """Count a file once per printed person. When You repeats a partner's file, it is still the partner speaking."""
     seen: set[tuple[str, str]] = set()
+    partners = {
+        address for _, talk in talks for turn in talk if turn.speaker not in ("", LEARNER) for address in turn.addresses
+    }
     for place, talk in talks:
-        partners = {address for turn in talk if turn.speaker != LEARNER for address in turn.addresses}
         for turn in talk:
             person = turn.speaker
-            if not person or (person == LEARNER and partners.intersection(turn.addresses)):
+            if not person:
                 continue
             for address in turn.addresses:
+                if person == LEARNER and address in partners:
+                    continue
                 if address and (person, address) not in seen:
                     seen.add((person, address))
                     yield place, turn, address
 
 
 def _voice_faults(number: int, talks: list[tuple[str, list[Turn]]], about: About, register: About) -> Found:
-    """Check each computer line against the active assignment and the person's first line in this lesson."""
+    """Compare all voices within a lesson. Only a computer line needs a model or a matching cast assignment."""
     voices: dict[str, str] = {}
     models: dict[str, tuple[str, str]] = {}
     for place, turn, address in _named_files(talks):
         person = turn.speaker
         item = about.get(Path(address).stem, {})
         source, voice = item.get("source"), item.get("voice", "")
-        if source and source not in COMPUTER_SOURCES:
-            continue
+        human = bool(source and source not in COMPUTER_SOURCES)
         row = register.get(address.removeprefix("/"))
-        if row is None and (source in COMPUTER_SOURCES or voice.startswith("computer-")):
+        if not human and row is None and (source in COMPUTER_SOURCES or voice.startswith("computer-")):
             yield "register", place, f"{person} speaks in {address}, which has no row in recordings.tsv"
             continue
-        model = row.get("model", "").strip() if row else ""
+        model = row.get("model", "").strip() if row and not human else ""
         assignment = COURSE_VOICES.get(person)
+        if number >= 10 and person in COURSE_PEOPLE and assignment is None:
+            yield "cast", place, f"{person} speaks in {address} but has no row in persons.tsv"
         if assignment and number < assignment.from_lesson:
             assignment = None
         if voice:
-            expected = assignment.voice if assignment and assignment.voice else voices.setdefault(person, voice)
+            expected = voices.setdefault(person, voice)
+            if not human and assignment and assignment.voices and voice not in assignment.voices:
+                expected = " or ".join(assignment.voices)
             if voice != expected:
-                yield "voice", place, f"{person} says {_quoted(turn.text)} with {voice}, not {expected} ({address}, {model})"
+                file = f"{address}, {model}" if model else address
+                yield "voice", place, f"{person} says {_quoted(turn.text)} with {voice}, not {expected} ({file})"
         if not model:
             continue  # checked_register reports an unnamed model
         if model.lower() in FORBIDDEN_MODELS:
@@ -239,6 +259,43 @@ def _voice_faults(number: int, talks: list[tuple[str, list[Turn]]], about: About
             yield "mixed", place, f"{person} speaks in {first} on {previous} and in {address} on {model}"
         if assignment and assignment.model and model != assignment.model:
             yield "assigned", place, f"{person} speaks in {address} on {model}, but persons.tsv gives {assignment.model}"
+
+
+def _playback_faults(
+    page: Page, talks: list[tuple[str, list[Turn]]], whole_files: dict[str, list[Turn]], about: About, register: About
+) -> Found:
+    """Whole recordings must match their cuts. Outside the named turns only Leda can be the reader."""
+    named = {address for _, talk in talks for turn in talk if turn.speaker for address in turn.addresses}
+
+    def model_of(address: str) -> str:
+        return register.get(address.removeprefix("/"), {}).get("model", "").strip()
+
+    for address, lines in whole_files.items():
+        model = model_of(address)
+        if not model:
+            source = about.get(Path(address).stem, {}).get("source")
+            if address.removeprefix("/") not in register and isinstance(source, str) and source in COMPUTER_SOURCES:
+                yield "register", address, "the whole conversation has no row in recordings.tsv"
+            continue
+        if model.lower() in FORBIDDEN_MODELS:
+            people = ", ".join(dict.fromkeys(turn.speaker for turn in lines if turn.speaker))
+            who = f" with {people}" if people else ""
+            yield "model", address, f"the whole conversation{who} uses {model}, forbidden for a person"
+        cuts = ((turn.speaker, cut, model_of(cut)) for turn in lines for cut in turn.addresses)
+        for speaker, cut, other in cuts:
+            if other and model != other:
+                yield "mixed", address, f"{speaker} speaks in {address} on {model} and in {cut} on {other}"
+                break
+    for address in dict.fromkeys(address for address, _ in _labels(page)):
+        if address in named or address in whole_files:
+            continue
+        item = about.get(Path(address).stem, {})
+        source, voice = item.get("source"), item.get("voice", "")
+        model = model_of(address)
+        if not isinstance(source, str) or source not in COMPUTER_SOURCES:
+            continue
+        if voice != "computer-Leda" and model.lower() in FORBIDDEN_MODELS:
+            yield "model", address, f"{voice} speaks in {address} on {model}, forbidden for a person"
 
 
 def _shared_faults(talks: list[tuple[str, list[Turn]]], about: About) -> Found:
@@ -402,6 +459,13 @@ def all_faults(page: Page, about: About, dist: Path, register: About | None = No
     printed = [(p.place, lines) for p in page.components for lines in _printed_exchanges(p.props, about)]
     nameless = [*_nameless_table(page)]
     everywhere = [*talks, *ordered, *printed, *nameless]
+    whole_files: dict[str, list[Turn]] = {}
+    playback = list(conversations(page, by_playback=True, whole_files=whole_files))
+    for part in page.components:
+        if part.name == "WholeConversation" and (address := part.props.get("url")):
+            whole_files.setdefault(address, [])
+        if part.name == "Order" and isinstance(whole := part.props.get("conversation"), dict) and whole.get("url"):
+            whole_files.setdefault(whole["url"], []).extend(_ordered_lines(part.props, whole=True))
     return [
         *(
             (why[0], place, why[1])
@@ -410,11 +474,12 @@ def all_faults(page: Page, about: About, dist: Path, register: About | None = No
             if not (turn.own and not any(turn.addresses)) and (why := _line_fault(turn, about))
         ),
         *_voice_faults(page.lesson, talks, about, register or {}),
+        *_playback_faults(page, talks, whole_files, about, register or {}),
         *_shared_faults(talks, about),
         *(fault for place, lines in ordered for fault in _one_voice(place, lines, about)),
         *_pitch_faults(talks, about, dist),
         *_phrase_rows(page, everywhere),
-        *_take_faults([*conversations(page, by_playback=True), *ordered_takes, *printed, *nameless], about, register or {}),
+        *_take_faults([*playback, *ordered_takes, *printed, *nameless], about, register or {}),
         *_repeat_faults(page, everywhere, about),
     ]
 

@@ -270,6 +270,101 @@ def test_an_unassigned_nazar_keeps_one_voice_across_scenes(tmp_path: Path, monke
     assert [rule for rule, _ in rules(tmp_path, body, a=said(ASKS, PUCK), b=said(SAYS, LEDA))] == ["voice"]
 
 
+def test_nazar_is_limited_to_the_candidates_until_a_voice_is_chosen(tmp_path: Path) -> None:
+    """A pending choice between two voices must not let a third voice through."""
+    body = box(("Назар", "a", ASKS))
+    for candidate in ("computer-Achird", "computer-Umbriel"):
+        assert rules(tmp_path, body, a=said(ASKS, candidate)) == []
+    assert [rule for rule, _ in rules(tmp_path, body, a=said(ASKS, PUCK))] == ["voice"]
+
+
+@pytest.mark.parametrize(("person", "voice"), [("Anton", PUCK), ("Nina Melnyk", SULAFAT)])
+def test_the_new_cast_members_have_their_own_assignments(tmp_path: Path, person: str, voice: str) -> None:
+    """The visitor and Anton must not inherit the voice of another person."""
+    body = box((person, "a", ASKS))
+    assert rules(tmp_path, body, a=said(ASKS, voice)) == []
+    assert [rule for rule, _ in rules(tmp_path, body, a=said(ASKS, GACRUX))] == ["voice"]
+
+
+@pytest.mark.parametrize("line", [
+    "Nnia\tGacrux\t\t10\t",
+    "Nina\tKore\t\t10\t",
+    "Nina\tGacrux\tgemini-3.1-flash-tts-preview\t10\t",
+    "Nina\tGacrux\t\t115\t",
+])
+def test_an_invalid_assignment_cannot_silently_leave_a_person_unbound(tmp_path: Path, line: str) -> None:
+    """Reject an unknown name, unknown voice, forbidden model or lesson beyond the course."""
+    path = tmp_path / "persons.tsv"
+    path.write_text(f"person\tvoice\tmodel\tfrom_lesson\treference\n{line}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match=r"persons\.tsv"):
+        conversation.read_people(path)
+
+
+def test_a_course_person_missing_from_the_table_is_named(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Removing a person's row cannot turn their voice into a free choice from lesson 10."""
+    monkeypatch.setattr(conversation, "COURSE_VOICES", {})
+    body = box(("Nina", "a", ASKS))
+    about = {"a": said(ASKS, GACRUX, source=GEMINI)}
+    assert conversation.all_faults(built(tmp_path, body, 9), about, tmp_path, register_for("a")) == []
+    faults = conversation.conversation_faults(built(tmp_path, body, 10), about, tmp_path, register_for("a"))
+    assert len(faults) == 1 and all(word in str(faults[0]) for word in ("Nina", "persons.tsv", "a.mp3"))
+
+
+@pytest.mark.parametrize("first, second", [(ANNA, GEMINI), (GEMINI, ANNA), (ANNA, COMMONS)])
+def test_a_human_line_still_counts_towards_one_voice(tmp_path: Path, first: str, second: str) -> None:
+    """A change of speaker between two scenes is audible even when a line has no computer model."""
+    body = box(("Olha", "a", ASKS)) + box(("Olha", "b", SAYS))
+    about = {
+        "a": said(ASKS, GACRUX if first == GEMINI else "anna", source=first),
+        "b": said(SAYS, GACRUX if second == GEMINI else "halia", source=second),
+    }
+    register = register_for(*(name for name, item in about.items() if item["source"] == GEMINI))
+    faults = conversation.all_faults(built(tmp_path, body, 5), about, tmp_path, register)
+    assert [rule for rule, _, _ in faults] == ["voice"]
+    assert all(word in faults[0][2] for word in ("Olha", about["a"]["voice"], about["b"]["voice"]))
+
+
+def test_you_can_play_two_peoples_files_from_other_scenes(tmp_path: Path) -> None:
+    """When the learner swaps parts, the original speakers still own their recordings."""
+    body = box(("You", "a", ASKS)) + box(("You", "b", SAYS))
+    body += "<h2>Outside</h2>" + table(row("Olena", "a", ASKS)) + "<h2>Inside</h2>" + table(row("Andrii", "b", SAYS))
+    about = {"a": said(ASKS, LEDA, source=GEMINI), "b": said(SAYS, PUCK, source=GEMINI)}
+    register = register_for("a", "b")
+    register[play("b", "")["url"][1:]] = {"model": OTHER}
+    assert conversation.all_faults(built(tmp_path, body, 5), about, tmp_path, register) == []
+
+
+def test_the_whole_conversation_must_use_the_model_of_its_lines(tmp_path: Path) -> None:
+    """A whole playback cannot use a different model or a forbidden one even if its cut lines pass."""
+    body = playback_table("whole", row("Olena", "a", ASKS), row("Andrii", "b", SAYS))
+    page = built(tmp_path, body, 4)
+    about = {
+        "a": said(ASKS, LEDA, source=GEMINI), "b": said(SAYS, PUCK, source=GEMINI),
+        "whole": said(f"{ASKS} {SAYS}", f"{LEDA} and {PUCK}", source=GEMINI),
+    }
+    take = {"model": FLASH, "way": "conversation", "raw_sha256": "a" * 64}
+    register = {play(name, "")["url"][1:]: take for name in ("a", "b", "whole")}
+    assert conversation.all_faults(page, about, tmp_path, register) == []
+    whole = play("whole", "")["url"][1:]
+    register[whole] = {**take, "model": OTHER}
+    faults = conversation.conversation_faults(page, about, tmp_path, register)
+    assert any(all(word in str(fault) for word in ("whole.mp3", "a.mp3", OTHER, FLASH)) for fault in faults)
+    banned = "gemini-3.8-flash-lite-tts"
+    register = {key: {**take, "model": banned} for key in register}
+    faults = conversation.conversation_faults(page, about, tmp_path, register)
+    assert any("whole.mp3" in str(fault) and banned in str(fault) for fault in faults)
+
+
+def test_a_non_reader_line_in_prose_cannot_use_the_readers_model(tmp_path: Path) -> None:
+    """A line outside a table can still be a person's line. The reader's own words may use this model."""
+    page = built(tmp_path, f"<p>{button('a', ASKS)} {button('b', SAYS)}</p>", 5)
+    about = {"a": said(ASKS, PUCK, source=GEMINI), "b": said(SAYS, LEDA, source=GEMINI)}
+    model = "gemini-3.1-flash-tts-preview"
+    register = {play(name, "")["url"][1:]: {"model": model} for name in "ab"}
+    faults = conversation.conversation_faults(page, about, tmp_path, register)
+    assert len(faults) == 1 and all(word in str(faults[0]) for word in ("a.mp3", PUCK, model))
+
+
 def test_olha_has_gacrux_even_on_her_first_line(tmp_path: Path) -> None:
     """Defect class: the first line assigns Olha another woman's voice."""
     body = box(("Ольга", "a", ASKS))
