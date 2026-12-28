@@ -28,11 +28,15 @@ def faults(tmp_path: Path, body: str, *, table: list[dict] = TABLE, switch: str 
 def test_a_conversation_after_its_lines_passes(tmp_path: Path) -> None:
     """Defect class: the check stops a lesson in the right order, also one with a stage direction, with its meanings in the
     text, or with one recording for two tables."""
-    in_text = f"<p>Nina looks round. {button('a', ASKS)} “Where’s the juice?” Olena points. {button('b', SAYS)} means “Over there.”</p>"
+    in_text = f"<p>Nina looks round. {button('a', ASKS)} “Where’s the juice?” Olena points. {button('b', SAYS)} (“Over there.”)</p>"
     bare = f"<table>{row('Nina', 'a', ASKS, '<td></td>')}{row('Olena', 'b', SAYS, '<td>(She points.)</td>')}</table>"
     two = LINES.replace("</tr><tr>", "</tr></table><p>She points.</p><table><tr>")
     talk = island("DialogueBox", {"conversation": play("whole", f"{ASKS} {SAYS}"), "exchanges": [{"text": ASKS}, {"text": SAYS}]})
-    for body in (LINES + whole(), in_text + bare + whole(), two + whole(), LINES + whole() + talk):
+    one_row = f"<table>{row('Nina', 'a', ASKS)}{row('Nina', 'c', f'{ASKS} {SAYS}')}</table>"
+    card = island("LetterGrid", {"letters": [{"key_word": text, "note": "English"} for text in (ASKS, SAYS)]})
+    for body in (
+        LINES + whole(), in_text + bare + whole(), card + bare + whole(), two + whole(), one_row + whole(), LINES + whole() + talk
+    ):  # fmt: skip
         assert faults(tmp_path, body) == []
 
 
@@ -54,34 +58,33 @@ def test_a_line_without_its_own_button_is_caught(tmp_path: Path) -> None:
     ]
 
 
-@pytest.mark.parametrize("cell", ["<td></td>", "<td>(She points to the shelf.)</td>", "<td>at the end</td>"])
+@pytest.mark.parametrize("cell", ["<td></td>", "<td>(She points to the shelf.)</td>", "<td>at the end</td>", "<td></td><td>polite</td>"])
 def test_a_line_without_a_meaning_is_caught(cell: str, tmp_path: Path) -> None:
-    """Defect class: a line has no English before the button: none, only what somebody does or where a letter stands,
-    or only later."""
+    """Defect class: a line has no English before the button: none, only what somebody does, where a letter stands or
+    a note, or only later."""
     bare = LINES.replace("<td>Over there.</td>", cell)
-    after = f"<p>{button('b', SAYS)} “Over there.”</p>"
-    assert faults(tmp_path, bare + whole() + after) == [f"“{SAYS}” has no English meaning before the whole conversation"]
+    card = island("LetterGrid", {"letters": [{"key_word": SAYS, "note": "Over there."}]})
+    for after in (f"<p>{button('b', SAYS)} “Over there.”</p>", card):
+        assert faults(tmp_path, bare + whole() + after) == [f"“{SAYS}” has no English meaning before the whole conversation"]
 
 
 @pytest.mark.parametrize(
     ("after", "means"),
     [
         ("“Over there.”", True),
-        ("is “over there”.", True),
+        ("— “over there”.", True),
         ("(“Over there.”)", True),
-        ("means over there.", True),
-        ("is a usual answer. The words mean “juice is there”.", True),
+        ("means “over there”.", False),
+        ("is a usual answer. The words mean “juice is there”.", False),
         ("She points to the sign “Juice”.", False),
-        ("is her answer. The sign says “Juice”.", False),
         ("Olena points at the door. The sign means “exit”.", False),
-        ("The first word means “juice”.", False),
-        ("“Juice” is on the sign.", False),
         ("(“Juice” is on the sign.)", False),
     ],
 )
-def test_only_words_about_the_line_give_its_meaning(after: str, means: bool, tmp_path: Path) -> None:
-    """Defect class: a quotation or a sentence about something else hides that a line has no meaning."""
+def test_in_a_paragraph_only_a_quotation_after_the_button_is_a_meaning(after: str, means: bool, tmp_path: Path) -> None:
+    """Defect class: a sentence of the text, about the line or about something else, hides that a line has no meaning."""
     bare = LINES.replace("<td>Over there.</td>", "<td></td>")
+    assert len(faults(tmp_path, f"<p><b>{SAYS}</b> {after}</p>{bare}{whole()}")) == 1
     assert faults(tmp_path, f"<p>Olena answers. {button('b', SAYS)} {after}</p>{bare}{whole()}") == (
         [] if means else [f"“{SAYS}” has no English meaning before the whole conversation"]
     )
@@ -105,15 +108,16 @@ def test_a_talk_that_plays_line_after_line_is_a_whole_conversation(tmp_path: Pat
     ("first", "then"), [("Де сік?", "Сік."), ("Де сік?", "Сік?"), ("Де сік?", "Сік там."), ("Сік?", "Сік."), ("Сік там.", "Сік.")]
 )
 def test_a_line_with_the_same_word_does_not_hide_a_late_line(first: str, then: str, tmp_path: Path) -> None:
-    """Defect class: the button stands between two tables, and the line after it repeats a word of the line before it. A
-    line that the recording says twice needs one row, and rows for its single words are not the line."""
+    """Defect class: the button stands between two tables, and the line after it repeats a word of the line before it, or
+    the whole line. Rows for its single words are not the line."""
     row = "<table><tr><td>Olena</td><td>{}</td><td>{}</td></tr></table>"
     before, after = (row.format(button("a", text), "Juice.") for text in (first, then))
     late = [f"“{then}” is not in a table before the button of its whole conversation"]
     words = "".join(row.format(button("w", word), "Juice.") for word in then.rstrip(".?").split() if len(then.split()) > 1)
     for text in (f"{first} {then}", f"{then} {first}"):
         assert faults(tmp_path, before + words + whole(text) + after) == late
-        assert faults(tmp_path, before + after + whole(f"{text} {then}")) == []
+        assert faults(tmp_path, before + after + whole(f"{text} {then}")) == late
+        assert faults(tmp_path, before + after + after + whole(f"{text} {then}")) == []
         bare = row.format(button("a", first), "")
         assert faults(tmp_path, bare + after + whole(text)) == [f"“{first}” has no English meaning before the whole conversation"]
 
@@ -127,8 +131,7 @@ def test_the_recording_of_a_talk_is_checked_beyond_its_lines(tmp_path: Path, mon
     monkeypatch.setitem(FACTS, "банк", {"lemmas": ["банк"]})
     assert faults(tmp_path, LINES + talk(f"{ASKS} {SAYS}")) == []
     assert faults(tmp_path, LINES + talk(f"{ASKS} {SAYS} Банк.")) == [
-        "“Банк.” has no sound button of its own before the whole conversation",
-        "“Банк.” has no English meaning before the whole conversation",
+        "“Банк.” is not among the lines of the exercise that plays it",
         "the conversation says “банк”, which the course explains never",
     ]
 
