@@ -253,3 +253,16 @@ The owner decided the new conversations. The lesson was reworked as one whole, s
 | Exercise 11, last question | How does Mariia say goodbye? | How does Mariia thank Andrii? Дя́кую! or Будь ла́ска! | She says no goodbye any more. |
 | Part 8, the passage and exercise 12 | А Марі́я і О́льга там, де банк. | А Марі́я і Ві́ра там, де банк. | The same friend. |
 | Credits | “mum”, “dad” | Gone | The page plays neither word alone. |
+
+### For the next edition
+
+The teacher read the finished text on 28 December and asked for no repair. These wishes are a matter of taste and wait for the next edition.
+
+| Where | Wish |
+| --- | --- |
+| Part 3 | Colour the consonant that changes in го́лод and хо́лод, плід and пліт, as part 1 colours the new letters. Then it is clear why хо́лод stands under “voiceless” there and under “voiced” in exercise 6. |
+| Part 8 | “Friends together are дру́зі” instead of “The plural is дру́зі”, because по́друга has a plural of its own. |
+| Part 9 | лі́тера as “letter of the alphabet”, as in the plan. пліт is also a wattle fence, its more usual meaning. |
+| Exercise 8 | The label “Word to copy” stands above two words. It belongs to the shared page. |
+| Plan, exercises 4 and 15 | The pairs differ in a vowel or a first letter too; only exercise 5 isolates the soft consonant. |
+| Plan, word lists | рис stands both under the words from earlier lessons and under those to recognise. |
