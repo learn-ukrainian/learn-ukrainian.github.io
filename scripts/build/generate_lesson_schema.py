@@ -174,16 +174,6 @@ def discover_components(components_dir: Path) -> list[Path]:
     )
 
 
-def _hash_files(paths: list[Path]) -> str:
-    digest = hashlib.sha256()
-    for path in sorted(paths):
-        digest.update(path.relative_to(PROJECT_ROOT).as_posix().encode())
-        digest.update(b"\0")
-        digest.update(path.read_bytes())
-        digest.update(b"\0")
-    return digest.hexdigest()
-
-
 def _hash_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -367,9 +357,11 @@ def build_schema(components_dir: Path) -> dict[str, Any]:
     return {
         "schema_version": "1.0",
         "generator_version": GENERATOR_VERSION,
+        # No checksum over the components here: every component change would rewrite that
+        # one line, and all open pull requests would conflict on it. The drift check in
+        # scripts/ci/checks.sh regenerates this file and compares the whole result.
         "generated_from": {
             "components_dir": "site/src/components/{*.tsx, *.astro}",
-            "components_sha256": _hash_files(paths),
             "config_tables_sha256": _hash_file(CONFIG_TABLES_PATH),
             "lesson_contract_sha256": _hash_file(LESSON_CONTRACT_PATH),
         },

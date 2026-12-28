@@ -24,7 +24,7 @@ import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
 import { numberExercises, parseProse, type LessonBlock } from '@site/src/trail-post/lesson/lesson';
 import { initTrail } from '@site/src/trail-post/lesson/trail';
 
-const play = vi.hoisted(() => vi.fn((_clip: { url: string }) => ({ ok: true, token: 1 })));
+const play = vi.hoisted(() => vi.fn((clip: { url: string }) => ({ ok: Boolean(clip.url), token: 1 })));
 vi.mock('@site/src/lib/audio/clip-playback', async (original) => ({
   ...(await original<object>()),
   getPageClipPlayer: () => ({ play, stop: () => {}, stopToken: () => {}, pause: () => {}, subscribe: () => () => {} }),
@@ -83,12 +83,34 @@ describe('A1 lesson 1: what the learner reads', () => {
     // The template holds no Ukrainian of its own, so every word is in the lesson data.
     expect(template).not.toMatch(/\p{Script=Cyrillic}/u);
     const heard = new Set(Object.values(recordings).flatMap(({ uk }) => plain(uk).match(/[\p{Script=Cyrillic}’]+/gu)!));
-    const { find: _rows, build, gaps, check, ...rest } = exercises;
-    const shown = [...strings({ ...data, exercises: rest, keyboard: null, lesson: blocks.filter((block) => !('exercise' in block)) }), ...strings(lesson.cover), ...strings(build.map(({ scrambled: _tiles, ...item }) => item)),
-      ...strings(gaps.map(({ sentence: _gap, ...item }) => item)), ...strings(check).map((text) => text.replace(/\*\*с_р\*\*/, ''))].filter((text) => !text.startsWith('data:')).map(drawn);
+    // Exclude letter grids, tiles and incomplete words, but keep the surrounding prompts and feedback.
+    const except = (item: object, ...keys: string[]) =>
+      Object.fromEntries(Object.entries(item).filter(([key]) => !keys.includes(key)));
+    const rest = except(exercises, 'find', 'build', 'gaps', 'check');
+    const shown = [
+      ...strings({ ...data, exercises: rest, keyboard: null, lesson: blocks.filter((block) => !('exercise' in block)) }),
+      ...strings(lesson.cover),
+      ...strings(exercises.build.map(item => except(item, 'scrambled'))),
+      ...strings(exercises.gaps.map(item => except(item, 'sentence'))),
+      ...strings(exercises.check).map((text) => text.replace(/\*\*с_р\*\*/, '')),
+    ].filter((text) => !text.startsWith('data:')).map(drawn);
     const words = [...new Set(shown.flatMap((text) => plain(text).match(/[\p{Script=Cyrillic}’]{2,}/gu) ?? []))];
     expect(words.length).toBeGreaterThan(50);
     expect(words.filter((word) => !heard.has(word) && word !== 'та')).toEqual([]); // “ТА” is the start of a sign in one hint
+  });
+
+  test('Anna and the learner cannot share a voice or switch voices during the introduction', () => {
+    const turns = exercises.talk.map(({ speaker, text, audioUrl }) => {
+      const key = audioUrl.split('/').at(-1)!.replace('.mp3', '') as data.Key;
+      expect(recordings[key].uk).toBe(text);
+      expect(recordings[key].voice).toBe(speaker === 'Anna' ? 'anna' : 'computer-Zephyr');
+      return [speaker, text];
+    });
+    expect(turns.slice(0, 2)).toEqual([
+      ['Anna', 'До́брий день! Мене́ зва́ти А́нна.'], ['Anna', recordings['yak-vas-zvaty'].uk],
+    ]);
+    expect(turns.filter(([speaker]) => speaker === 'You').map(([, text]) => text)).toEqual(
+      ['dobryi-den', 'mene-zvaty', 'duzhe-pryiemno'].map(key => recordings[key as data.Key].uk));
   });
 
   test('defect class: a recording is missing, unused, from another host or without a source', () => {
@@ -97,10 +119,14 @@ describe('A1 lesson 1: what the learner reads', () => {
     const used = new Set([...strings(blocks), ...prose.flatMap((text) => parseProse(text, lesson.sounds)).flatMap(strings)].filter((text) => text.startsWith('/audio/')));
     expect(files.filter((file) => !used.has(`/audio/a1/lesson-01/${file}`))).toEqual([]);
     for (const [key, { source: from, voice }] of Object.entries(recordings)) {
+      if (voice === 'computer-Zephyr') {
+        expect(from).toBe('https://ai.google.dev/gemini-api/docs/speech-generation');
+        continue;
+      }
       expect(from, key).toMatch(voice === 'anna' ? /^https:\/\/www\.ukrainianlessons\.com\/[a-z0-9-]+\/$/ : /^https:\/\/commons\.wikimedia\.org\/wiki\/File:.+\.(ogg|wav)$/);
     }
     const credits = lesson.credits.text.join(' ');
-    const names = { anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', svitlana: 'Svitlana Churak', tohaomg: 'Tohaomg', andriana: 'Andriana' };
+    const names = { 'computer-Zephyr': 'Zephyr', anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', svitlana: 'Svitlana Churak', tohaomg: 'Tohaomg', andriana: 'Andriana' };
     for (const { voice, source: from } of Object.values(recordings)) {
       expect(credits, voice).toContain(names[voice]);
       if (voice !== 'anna') expect(credits, from).toContain(encodeURI(from));
@@ -137,8 +163,8 @@ describe('A1 lesson 1: what the learner reads', () => {
     expect(source('trail-post/frame/TrailPostA1Frame.astro')).toContain(
       "{(!isCourse || canonicalPath.startsWith('/preview/')) && <meta name=\"robots\" content=\"noindex, nofollow\" />}",
     );
-    const tags = [...source('trail-post/lesson/LessonExercise.astro').matchAll(/<(Quiz|FillIn|GroupSort|ImageToLetter|WatchAndRepeat|CountSyllables|Anagram|Order|DialogueBox)\b[^>]*?\/>/g)];
-    expect(tags.length).toBe(9);
+    const tags = [...source('trail-post/lesson/LessonExercise.astro').matchAll(/<(Quiz|FillIn|GroupSort|ImageToLetter|WatchAndRepeat|CountSyllables|DivideWords|Anagram|Order|DialogueBox|TrueFalseQuestion|UnjumbleQuestion)\b[^>]*?\/>/g)];
+    expect(tags.length).toBe(12);
     for (const [tag, name] of tags) expect(tag).toContain(/Quiz|FillIn|GroupSort/.test(name) ? ' englishOnly ' : 'isUkrainian={false}');
   });
 });
@@ -498,7 +524,7 @@ describe('A1 lesson 1: handwriting', () => {
       const goal = container.querySelector(screen.getByRole('link', { name }).getAttribute('href')!);
       expect(goal, name).toHaveAttribute('data-activity', place);
     }
-    expect(() => letterGuides('А', 'Ж')).toThrow('“Ж”');
+    expect(() => letterGuides('А', '?')).toThrow('“?”');
   });
 
   test('defect class: the drawing does not write itself, its strokes overlap in time, or the pen is too fast to follow', () => {
@@ -553,7 +579,7 @@ describe('A1 lesson page: one template for every lesson', () => {
   test('defect class: a kind of exercise or block is allowed in the data but the page shows nothing for it', () => {
     const types = source('trail-post/lesson/lesson.ts');
     const kinds = [...types.matchAll(/\| Task<'([a-z-]+)'/g)].map((match) => match[1]);
-    expect(kinds).toHaveLength(14);
+    expect(kinds).toHaveLength(17);
     for (const kind of kinds) expect(source('trail-post/lesson/LessonExercise.astro')).toContain(`task.kind === '${kind}' && <`);
     const fields = [...types.slice(types.indexOf('export type LessonBlock'), types.indexOf('export interface LessonPart')).matchAll(/^ {2}\| \{ (\w+)/gm)].map((match) => match[1]);
     expect(fields).toHaveLength(14);

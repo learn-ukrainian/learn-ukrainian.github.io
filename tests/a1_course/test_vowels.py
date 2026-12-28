@@ -13,6 +13,7 @@ import numpy
 import pytest
 
 from scripts.a1_course import vowels
+from scripts.a1_course.sound import GEMINI
 from scripts.a1_course.vowels import (
     centres,
     hear,
@@ -205,6 +206,18 @@ def test_each_speaker_is_judged_by_their_own_voice() -> None:
     assert not {"Olia", None} & middle.keys()  # one word is too little to know a voice
 
 
+def test_each_google_voice_of_the_course_is_known_without_words_of_its_own() -> None:
+    """Defect class: a lesson with few lines of a Google voice sends each of its sentences with “и” to a person."""
+    assert {"computer-Leda", "computer-Zephyr", "computer-Puck"} <= centres([]).keys()
+
+
+def test_an_unmeasured_voice_is_named_in_the_doubt_about_a_vowel() -> None:
+    """Defect class: a listener cannot tell whose vowel needs measuring, or a new voice borrows another's values."""
+    speaker = "computer-Gacrux"
+    wrong, doubtful = judge("дим", fact("дим", "дим"), centres([]).get(speaker), computer=True, speaker=speaker)
+    assert not wrong and len(doubtful) == 1 and speaker in doubtful[0]
+
+
 def test_only_words_that_differ_in_a_near_sound_are_a_pair() -> None:
     """Defect class: any two short words count as a pair, or a real one such as “рис” and “рись” is missed."""
     pairs = [("дім", "дим"), ("Рис", "рись"), ("гриб", "грип"), ("коза́", "коса́"), ("не", "ні"), ("го́ри", "хо́ри")]
@@ -313,6 +326,21 @@ def test_a_plain_list_names_the_recording_to_use(
     assert asked == ["a.mp3", "b.mp3"]
 
 
+@pytest.mark.parametrize("damaged", [b"", b"not audio"])
+def test_an_unreadable_take_does_not_prevent_selection_of_a_good_one(
+    damaged: bytes, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "bad.wav").write_bytes(damaged)
+    tone(tmp_path / "good.wav")
+    table = tmp_path / "list.tsv"
+    table.write_text("bad.wav\tка́ва\ngood.wav\tка́ва\n", encoding="utf-8")
+    monkeypatch.setattr(vowels, "hear_all", lambda rows: (says(text) for _, text in rows))
+    assert main([str(table)]) == 1
+    bad, good = [line.split("\t") for line in capsys.readouterr().out.splitlines()]
+    assert bad[0] == "wrong" and "silent or empty" in bad[4]
+    assert (good[0], good[3]) == ("good", "use")
+
+
 def test_cached_recognition_cannot_select_a_damaged_replacement(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """The list used to prefer a damaged first take even when a whole one followed it."""
     takes = {"cut": {"fade": 0.0}, "hard": {"end": 0.0}, "late": {"wait": 0.7}, "quiet": {"volume": 0.02}, "whole": {}}
@@ -330,6 +358,17 @@ def test_cached_recognition_cannot_select_a_damaged_replacement(tmp_path: Path, 
         ("doubtful", ""), ("wrong", ""), ("wrong", ""), ("wrong", ""), ("good", "use")
     ]
     assert result == 1
+
+
+def test_the_plain_list_knows_a_computer_voice(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: a line of a computer voice that is whole for a lesson is doubtful in the list, or a person's cut is good."""
+    tone(tmp_path / "a.wav", end=0.2, fade=0.055, room=0.0002)
+    key = hashlib.sha256((tmp_path / "a.wav").read_bytes()).hexdigest() + " ка́ва"
+    (tmp_path / "heard.jsonl").write_text(json.dumps({"key": key, **says("кава")}) + "\n", encoding="utf-8")
+    for source, state in ((GEMINI, "good"), ("https://commons.wikimedia.org/wiki/File:x.ogg", "doubtful")):
+        (tmp_path / "list.tsv").write_text(f"a.wav\tка́ва\tsomebody\t{source}\n", encoding="utf-8")
+        main([str(tmp_path / "list.tsv"), "--facts", str(tmp_path / "heard.jsonl")])
+        assert capsys.readouterr().out.split("\t")[0] == state
 
 
 def test_a_list_with_a_missing_file_is_refused(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

@@ -355,6 +355,51 @@ def _published(workflow: dict, head: str = "b" * 40) -> tuple[dict, set[str]]:
     return {"head": head, "steps": steps, "verdict": "proved"}, filed
 
 
+@pytest.mark.parametrize("published", ["original", "2026-12-25T23:00:00-01:00", "2026-12-27T00:00:00Z", None, "invalid"])
+def test_orsha_needs_a_reread_only_from_the_workflow_cutoff(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, published: str | None
+) -> None:
+    """Only the original announcement predates the requirement, even though the teacher record does not."""
+    from lu_machinery.api import page_history
+
+    page = "hist/orsha-1514"
+    for path in (
+        versions.story_source_path(page),
+        versions.teacher.record_path(page),
+        versions.teacher.workflow_path_for_page(page),
+    ):
+        _write(tmp_path / path.relative_to(versions.ROOT), path.read_text())
+    if published != "original":
+        source = versions.story_source_path(page, tmp_path)
+        story = json.loads(source.read_bytes())
+        story["whats_new"]["published"] = published
+        _write(source, json.dumps(story))
+    index = _record(tmp_path, page)
+    # Original publisher steps at 59080fc4581c, bound to the fixture commit.
+    result = {
+        "head": _commit(tmp_path, "Orsha"),
+        "steps": dict.fromkeys(
+            (
+                "teacher_read", "teacher_repairs", "final_read", "source_check", "sources", "scenes", "draft",
+                "fact_check", "edit", "additions", "render", "hidden_page", "language_check", "publish",
+                "ukrainian_review", "version",
+            ),
+            "proved",
+        ),
+        "verdict": "proved",
+    }
+    monkeypatch.setattr(page_history, "read", lambda *_: {"publication": result})
+    monkeypatch.setattr(versions.teacher, "check_all", lambda **_: ([], 1))
+    if published != "original":
+        with pytest.raises(ValueError, match="no proof for teacher_reread"):
+            versions.prepare(tmp_path, page, "correction", "First release.")
+        return
+    versions.prepare(tmp_path, page, "correction", "First release.")
+    selected = json.loads(index.read_bytes())["selected"]
+    assert selected["version"] == "1.0"
+    assert selected["proof"]["head"] == result["head"]
+
+
 # The publisher's stored result for the first lesson, as it was on 27 December 2026.
 LESSON_1 = {
     "head": "93c5505f06a88a1115bff6eaaed298303765d35a",
@@ -766,3 +811,235 @@ def test_rollback_to_pre_release_does_not_allow_a_new_unproved_public_revision(
     _write(tmp_path / versions.INDEX / page / "index.json", json.dumps(record))
     assert versions.check(tmp_path, "HEAD")[0]
     assert versions.check(tmp_path, "HEAD", publication=True)[0]
+
+
+def _first_lesson(root: Path, *, public: bool = True) -> Path:
+    page = "a1/lesson-98"
+    if public:
+        _write(root / versions._live(page), json.dumps({"page": page}))
+    source = _write(root / "site/src/data/a1/lessons/lesson-98/lesson.ts", "First")
+    _write(root / "site/public/audio/a1/lesson-98/hello.mp3", "Audio")
+    for name in ("plans/workflow/a1.json", "plans/a1-course/lessons.tsv"):
+        _write(root / name, (versions.ROOT / name).read_text())
+    _write(versions.teacher.waiting_path(root), "{}")
+    verdict = {"final_read": "https://github.com/unit/public/pull/42#issuecomment-1"}
+    _write(versions.teacher.record_path(page, root), json.dumps({"page": page, "verdicts": verdict}))
+    _record(root, page)
+    _commit(root, "First edition")
+    return source
+
+
+def _numbers(root: Path) -> tuple[str, str, list[str]]:
+    record = versions._index(root, "a1/lesson-98")
+    shown = versions.public_edition("a1/lesson-98", record)["version"]
+    return shown, record["selected"]["version"], [row["version"] for row in record["kept"]]
+
+
+@pytest.mark.parametrize(
+    ("draft", "kind", "expected"), [("draft", "correction", "1.1"), ("draft-rewrite", "rewrite", "2.0")]
+)
+def test_first_public_lesson_counts_as_1_0_in_its_next_edition_and_after_a_rollback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, draft: str, kind: str, expected: str
+) -> None:
+    """A second 1.0, or a return to 0.9, tells readers something else than the footer told them before."""
+    page = "a1/lesson-98"
+    source = _first_lesson(tmp_path)
+    first = versions._index(tmp_path, page)
+    monkeypatch.setattr(versions, "_release", _publisher)
+    assert _numbers(tmp_path) == ("1.0", "0.9", [])
+    _write(source, "Second")
+    versions.prepare(tmp_path, page, draft, "We corrected the lesson.")
+    assert _numbers(tmp_path) == (f"draft of {expected}", f"draft of {expected}", ["1.0"])
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+    assert versions.check(tmp_path, "HEAD", publication=True)[0]
+    _commit(tmp_path, "Draft")
+
+    versions.switch(tmp_path, page, first["selected"]["sha256"])
+    assert versions._index(tmp_path, page) == first
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    versions._git(tmp_path, "checkout", "-q", "--", ".")
+
+    versions.prepare(tmp_path, page, kind, "We checked the correction.")
+    assert _numbers(tmp_path) == (expected, expected, ["1.0"])
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    second = versions.fingerprint(tmp_path, page)
+    _commit(tmp_path, "Release")
+
+    versions.switch(tmp_path, page, first["selected"]["sha256"])
+    assert source.read_text() == "First"
+    assert _numbers(tmp_path) == ("1.0", "0.9", [expected])
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    _commit(tmp_path, "Rollback")
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    versions.switch(tmp_path, page, second)
+    assert _numbers(tmp_path) == (expected, expected, ["1.0"])
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    versions._git(tmp_path, "checkout", "-q", "--", ".")
+    versions._git(tmp_path, "clean", "-fdq")
+    _write(source, "Third")
+    versions.prepare(tmp_path, page, "draft", "We corrected the lesson again.")
+    assert _numbers(tmp_path)[0] == f"draft of {versions.next_version([expected], 'correction')}"
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+
+
+@pytest.mark.parametrize("fault", ["former 0.9", "second 0.9", "both 0.9", "typed 1.0", "typed 1.1"])
+def test_a_lesson_number_that_nobody_proved_is_refused(tmp_path: Path, fault: str) -> None:
+    """Each fault is one way to hide the public 1.0 or to claim a number without the publisher."""
+    page = "a1/lesson-98"
+    source = _first_lesson(tmp_path)
+    index = tmp_path / versions.INDEX / page / "index.json"
+    if not fault.startswith("typed"):
+        _write(source, "Second")
+        versions.prepare(tmp_path, page, "draft", "We corrected the lesson.")
+        assert versions.check(tmp_path, "HEAD") == ([], 1)
+    record = json.loads(index.read_bytes())
+    if fault in ("former 0.9", "both 0.9"):  # Before this rule the program wrote both as 0.9.
+        record["kept"][0]["version"] = "0.9"
+    if fault != "former 0.9":
+        record["selected"]["version"] = fault.split()[1]
+    _write(index, json.dumps(record))
+    assert versions.check(tmp_path, "HEAD")[0]
+
+
+def test_a_lesson_corrected_before_its_first_publication_stays_the_first_edition(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Otherwise its first public text is 1.1 and the list names a 1.0 that no reader saw."""
+    page = "a1/lesson-98"
+    source = _first_lesson(tmp_path, public=False)
+    index = tmp_path / versions.INDEX / page / "index.json"
+    before = index.read_bytes()
+    with pytest.raises(ValueError, match="never public"):
+        versions.prepare(tmp_path, page, "first", "Nothing changed.")
+    _write(source, "Second")
+    with pytest.raises(ValueError, match="live check"):
+        versions.prepare(tmp_path, page, "draft", "We corrected the lesson.")
+    assert index.read_bytes() == before
+    versions.prepare(tmp_path, page, "first", "We corrected the lesson.")
+    assert _numbers(tmp_path) == ("1.0", "0.9", [])
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+
+    index.write_bytes(before)
+    with monkeypatch.context() as patch:
+        patch.setattr(versions, "_was_public", lambda *_: True)
+        versions.prepare(tmp_path, page, "draft", "We corrected the lesson.")
+    assert _numbers(tmp_path)[2] == ["1.0"]
+    assert versions.check(tmp_path, "HEAD")[0]
+
+
+def test_a_public_lesson_cannot_be_replaced_as_if_nobody_had_seen_it(tmp_path: Path) -> None:
+    """Two different public texts would both be 1.0, and the first one would be lost."""
+    page = "a1/lesson-98"
+    source = _first_lesson(tmp_path)
+    _write(source, "Second")
+    with pytest.raises(ValueError, match="never public"):
+        versions.prepare(tmp_path, page, "first", "We corrected the lesson.")
+    record = versions._index(tmp_path, page)
+    record["selected"].update(change="We corrected the lesson.", sha256=versions.fingerprint(tmp_path, page))
+    _write(tmp_path / versions.INDEX / page / "index.json", json.dumps(record))
+    assert versions.check(tmp_path, "HEAD")[0]
+
+
+def test_an_edition_that_was_never_public_cannot_be_listed_as_1_0_without_a_proof(tmp_path: Path) -> None:
+    """Only a former first edition was accepted by the publisher. A waiting text was not."""
+    page = "a1/lesson-98"
+    source = _first_lesson(tmp_path)
+    _write(source, "Waiting")
+    manifest, blobs = versions._snapshot(tmp_path, page)
+    _write(source, "First")
+    versions._apply(
+        tmp_path,
+        {
+            versions._manifest(page, manifest["sha256"]): versions._encode(manifest),
+            **{versions.INDEX / "blobs" / key: data for key, data in blobs.items()},
+        },
+        set(),
+    )
+    record = versions._index(tmp_path, page)
+    for version, accepted in (("0.9", True), ("1.0", False)):
+        waiting = {**record["selected"], "version": version, "sha256": manifest["sha256"], "state": "waiting"}
+        _write(tmp_path / versions.INDEX / page / "index.json", json.dumps({**record, "kept": [waiting]}))
+        assert (versions.check(tmp_path, "HEAD") == ([], 1)) is accepted
+
+
+def test_a_first_edition_promoted_with_its_own_proof_keeps_that_entry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Lessons 1 to 7 carry 1.0 with a proof. Their archive must keep it, and nobody may remove it."""
+    page = "a1/lesson-98"
+    source = _first_lesson(tmp_path)
+    monkeypatch.setattr(versions, "_release", _publisher)
+    versions.prepare(tmp_path, page, "correction", "We checked the complete lesson.")
+    promoted = versions._index(tmp_path, page)["selected"]
+    assert promoted["version"] == "1.0" and promoted["proof"]
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+    _commit(tmp_path, "Version 1.0")
+    _write(source, "Second")
+    versions.prepare(tmp_path, page, "draft", "We corrected the lesson.")
+    record = versions._index(tmp_path, page)
+    assert record["selected"]["version"] == "draft of 1.1"
+    assert versions._selected(record["kept"][0]) == promoted
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+    _commit(tmp_path, "Draft")
+    versions.switch(tmp_path, page, promoted["sha256"])
+    assert versions._index(tmp_path, page)["selected"] == promoted
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    versions._git(tmp_path, "checkout", "-q", "--", ".")
+    del record["kept"][0]["proof"]
+    _write(tmp_path / versions.INDEX / page / "index.json", json.dumps(record))
+    assert versions.check(tmp_path, "HEAD")[0]
+
+
+def test_lives_and_history_pages_with_open_steps_stay_at_0_9() -> None:
+    """Many of them went public before the full proof was required, so being public proves nothing."""
+    for page in versions.pages(versions.ROOT):
+        if not page.startswith("a1/"):
+            record = versions._index(versions.ROOT, page)
+            assert versions.public_edition(page, record) == record["selected"], page
+
+
+@pytest.mark.parametrize("fault", ["missing", "foreign", "refused"])
+def test_the_publisher_refuses_a_first_lesson_without_its_own_accepted_proof(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fault: str
+) -> None:
+    """The footer says 1.0 only because of this refusal. A release of the machinery that drops it must fail here."""
+    import base64
+
+    from lu_machinery.api import page_history
+    from lu_machinery.ops import page_proof
+
+    page = "a1/lesson-98"
+    _first_lesson(tmp_path)
+    record = versions.teacher.record_path(page, tmp_path)
+    if fault == "missing":
+        record.unlink()
+    elif fault == "foreign":
+        _write(record, json.dumps({"page": "a1/lesson-97", "fingerprint": "a" * 64}))
+    else:  # The record names readings that no finished run gave.
+        _write(record, json.dumps({"page": page, "fingerprint": "a" * 64}))
+    base, head = "a" * 40, "b" * 40
+    lesson = "site/src/data/a1/lessons/lesson-98/lesson.ts"
+    answers = {
+        "commits/main": {"sha": head},
+        "deployments?environment=github-pages&per_page=100": [{"id": 1, "sha": base}],
+        "deployments/1/statuses?per_page=100": [{"state": "success"}],
+        f"compare/{base}...{head}?per_page=1": {"status": "ahead", "files": [{"filename": lesson, "status": "added"}]},
+    }
+
+    def get(endpoint: str) -> object:
+        if endpoint.startswith("contents/"):
+            path, _, ref = endpoint.removeprefix("contents/").partition("?ref=")
+            file = tmp_path / path
+            if ref != head or not file.is_file():
+                return None
+            data = file.read_bytes()
+            return {"encoding": "base64", "size": len(data), "content": base64.b64encode(data).decode()}
+        return answers[endpoint]
+
+    saved = []
+    monkeypatch.setattr(page_proof, "github", lambda *_: get)
+    monkeypatch.setattr(page_proof, "batch_state_dir", lambda: tmp_path / "state")
+    monkeypatch.setattr(page_history, "add", lambda *_, publication=None, **__: saved.append(publication))
+    proved, refusal = page_proof.publication(None, tmp_path, {})
+    assert proved is None and refusal and refusal.startswith(page), refusal
+    assert [result["verdict"] for result in saved] != ["proved"]

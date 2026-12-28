@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { LETTER_DRAWINGS, type Arrow, type LetterGuide } from './letterGuides';
 import { GUIDE_ID, HANDWRITING_SLANT, PRACTICE_ID, layoutHandwriting, strokeStart, strokeTimes } from './letterStrokes';
+import { Spoken, withRecordings } from './Spoken';
 import styles from './Writing.module.css';
 
 /** Two figures of one size, so that both letters stand at the same height: each is centred in the wider width. */
@@ -101,7 +102,7 @@ export interface HandwritingGuideProps {
 }
 
 /** Teaches how joined letters are written: start, order of the strokes, height, join and usual mistake. The practice follows it. */
-export default function HandwritingGuide({ letters, words }: HandwritingGuideProps) {
+function HandwritingGuide({ letters, words }: HandwritingGuideProps) {
   const line = { width: Math.max(...words.map((word) => layoutHandwriting(word).width)), bottom: words.some((word) => BELOW.test(word)) ? 94 : 72 };
   return (
     <div className={styles.guide} id={GUIDE_ID} data-activity="handwriting-guide">
@@ -127,10 +128,10 @@ export default function HandwritingGuide({ letters, words }: HandwritingGuidePro
           <section key={guide.capital} className={styles.card} aria-label={`${guide.capital} ${guide.small}`}>
             <p className={styles.print}><b lang="uk">{guide.capital} {guide.small}</b> <span>in print</span></p>
             <div className={styles.figures}>
-              {guide.capitalText && <div><Written text={guide.capital} frame={letters} name={`capital ${guide.capital} in handwriting`} arrows={drawing.capital} /><p>{guide.capitalText}</p></div>}
-              <div><Written text={guide.small} frame={letters} name={`small ${guide.small} in handwriting`} arrows={drawing.small} /><p>{guide.smallText}</p></div>
-              <div><Written text={pair} frame={pairs} name={`${first} joined to ${second}`} join /><p><b>Join.</b> {guide.joinText}</p></div>
-              <div><Mistake guide={guide} frame={pairs} /><p><b>A usual mistake.</b> {guide.mistakeText}</p></div>
+              {guide.capitalText && <div><Written text={guide.capital} frame={letters} name={`capital ${guide.capital} in handwriting`} arrows={drawing.capital} /><p><Spoken text={guide.capitalText} /></p></div>}
+              <div><Written text={guide.small} frame={letters} name={`small ${guide.small} in handwriting`} arrows={drawing.small} /><p><Spoken text={guide.smallText} /></p></div>
+              <div><Written text={pair} frame={pairs} name={`${first} joined to ${second}`} join /><p><b>Join.</b> <Spoken text={guide.joinText} /></p></div>
+              <div><Mistake guide={guide} frame={pairs} /><p><b>A usual mistake.</b> <Spoken text={guide.mistakeText} /></p></div>
             </div>
           </section>
         );
@@ -143,3 +144,5 @@ export default function HandwritingGuide({ letters, words }: HandwritingGuidePro
     </div>
   );
 }
+
+export default withRecordings(HandwritingGuide);

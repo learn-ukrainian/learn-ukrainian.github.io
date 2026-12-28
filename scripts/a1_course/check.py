@@ -20,8 +20,10 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
+from scripts.a1_course.conversation import conversation_faults
 from scripts.a1_course.course import COURSE, course_faults, tables
 from scripts.a1_course.exercises import exercise_faults
+from scripts.a1_course.lesson import lesson_faults
 from scripts.a1_course.links import ask_links, link_faults
 from scripts.a1_course.page import Fault, read_page
 from scripts.a1_course.sound import (
@@ -251,10 +253,16 @@ def check_lesson(
     receipt = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     about = sources(page, data / f"lesson-{number:02d}/lesson.ts", SITE)
     silent = without_recording(path.with_name("voices.tsv"))
-    for word, reason in silent:
-        print(f"lesson {number}: note, “{word}” has no recording: {reason}")
+    quiet = printed_only(silent)
+    for text, reason in silent:
+        note = "stays in print" if text in quiet.sentences else "has no recording"
+        print(f"lesson {number}: note, “{text}” {note}: {reason}")
     stamp_faults: list[Fault] = []
     if write:
+        if quiet.sentences:
+            receipt["in_print"] = {text: reason for text, reason in silent if text in quiet.sentences}
+        else:
+            receipt.pop("in_print", None)
         known = receipt.get("ukrainian", {})
         if known.get("sha256") != digest(page) or "phrases" not in known:
             receipt["ukrainian"] = ask_dictionaries(page)
@@ -357,11 +365,13 @@ def check_lesson(
             ]
     lesson_fp = fingerprint(number, dist, data, receipts)
     return [
-        *course_faults(page, row, table, course.LETTERS, printed_only(silent)),
+        *course_faults(page, row, table, course.LETTERS, quiet.missing_word),
         *text_faults(page, row["unit"]),
-        *exercise_faults(page, row["unit"], page.meanings, printed_only(silent)),
+        *exercise_faults(page, row["unit"], page.meanings, quiet),
         *ukrainian_faults(page, receipt.get("ukrainian"), row, table),
         *sound_faults(page, dist, receipt.get("sound", {}), about, table, silent),
+        *lesson_faults(page, about),
+        *conversation_faults(page, about, dist),
         *_bad_recording_faults(number, dist, receipt.get("sound", {}), lesson_fp),
         *stamp_faults,
         *_sound_check_run_faults(number, receipt, lesson_fp),

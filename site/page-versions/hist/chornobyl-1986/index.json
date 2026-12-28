@@ -2,10 +2,23 @@
   "schema": "page-versions.v1",
   "page": "hist/chornobyl-1986",
   "selected": {
-    "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "f0545505c4bc0ee04b70994c076ceb020612eea2ae8db488f8181bb9ce64295d"
+    "version": "1.0",
+    "date": "2026-12-27",
+    "change": "Уточнили час оголошення про евакуацію з Прип’яті й пояснили, чому в листі назву міста написано інакше.",
+    "sha256": "346438846908e828ba0f97a308c6292cdcb90bb27a3abd4e9fb29682ffba9b3c",
+    "proof": {
+      "head": "23ebe402b78b4f519ea58b30035be47a972e3179",
+      "sha256": "addc04cdd3ec4ea9871f3ac5b14127d3a0677eabe93d6505d26d484d8f827455",
+      "inputs_sha256": "99763e8b4dfc554a56e83289ad027d15a666b650d061e9af0558acb1cae291de"
+    }
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "f0545505c4bc0ee04b70994c076ceb020612eea2ae8db488f8181bb9ce64295d",
+      "state": "former"
+    }
+  ]
 }

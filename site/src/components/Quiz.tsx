@@ -5,7 +5,8 @@ import { parseMarkdown, ukrainianLang, useShuffledChoices } from './utils';
 import ActivityHelp from './ActivityHelp';
 import ClipPlayer, { ClipCredit, getSharedClipCredit } from './ClipPlayer';
 import YouTubeVideo from './YouTubeVideo';
-import { AnswerSound, type ItemSound } from './SayWord';
+import { Choice, FeedbackSound, Spoken, withRecordings } from './Spoken';
+import type { ItemSound } from './SayWord';
 import { LOCAL_AUDIO_RE, isPlayableAudioUrl, isSafeExternalUrl } from '../lib/audio/clip-playback';
 import {
   chromeFacingBilingual,
@@ -99,6 +100,7 @@ export function QuizQuestion({
   const hasNumberedClips = indexedOptions.every(({ opt, originalIndex }) => (
     optionMedia?.[originalIndex]?.kind === 'audio' && opt === `Clip ${originalIndex + 1}`
   ));
+  const clipsToChoose = optionMedia?.some((media) => media?.kind === 'audio');
   const labels = shuffledOptions.map(({ opt }, index) => hasNumberedClips ? `Clip ${index + 1}` : opt);
   const isCorrect = selected === correctShuffledIndex;
   const selectedOriginalIndex = selected !== null ? shuffledOptions[selected].originalIndex : null;
@@ -113,7 +115,7 @@ export function QuizQuestion({
 
   return (
     <div className={styles.quizQuestion} data-activity="quiz-question">
-      <p className={styles.questionText}>{parseMarkdown(question)}</p>
+      <p className={styles.questionText}><Spoken marks text={question} choices={options} answered={showResult} wait={clipsToChoose} /></p>
       {image && <img {...drawingSize(image.src)} src={image.src} alt={image.alt} className={styles.questionImage} />}
       {host && hostUrl && (audioHost || videoHost) && (
         <div data-activity="listening-host">
@@ -128,9 +130,8 @@ export function QuizQuestion({
         {shuffledOptions.map((item, index) => {
           const media = optionMedia?.[item.originalIndex];
           const label = labels[index];
-          const choice = (
+          const button = (
             <button
-              key={index}
               className={`${styles.option} ${showResult
                 ? index === correctShuffledIndex
                   ? styles.correct
@@ -155,6 +156,7 @@ export function QuizQuestion({
               {parseMarkdown(label)}
             </button>
           );
+          const choice = <Choice key={index} text={label} among={options} answered={showResult}>{button}</Choice>;
           if (media?.kind === 'audio') {
             return (
               <div key={index} className={styles.mediaChoice}>
@@ -184,21 +186,21 @@ export function QuizQuestion({
           {...(optionWhy ? { role: 'status' as const, 'aria-live': 'polite' as const } : {})}
         >
           {isCorrect ? correctLabel : (
-            <>{incorrectLabel} <span lang={ukrainianLang(options[correctIndex])}>{labels[correctShuffledIndex] ?? options[correctIndex]}</span></>
+            <>{incorrectLabel} <span lang={ukrainianLang(options[correctIndex])}><Spoken text={labels[correctShuffledIndex] ?? options[correctIndex]} /></span></>
           )}
           {optionWhy ? (
             <>
               {chosenWhy && (
-                <p className={styles.explanation} data-activity="quiz-option-why">{chosenWhy}</p>
+                <p className={styles.explanation} data-activity="quiz-option-why"><Spoken text={chosenWhy} /></p>
               )}
               {!isCorrect && correctWhy && (
-                <p className={styles.explanation} data-activity="quiz-correct-why">{correctWhy}</p>
+                <p className={styles.explanation} data-activity="quiz-correct-why"><Spoken text={correctWhy} /></p>
               )}
             </>
           ) : (
-            explanation && <p className={styles.explanation}>{explanation}</p>
+            explanation && <p className={styles.explanation}><Spoken text={explanation} /></p>
           )}
-          <AnswerSound sounds={sounds} />
+          <FeedbackSound sounds={sounds} above={[!isCorrect && labels[correctShuffledIndex], ...(optionWhy ? [chosenWhy, !isCorrect && correctWhy] : [explanation])]} />
         </div>
       )}
     </div>
@@ -278,7 +280,7 @@ interface QuizProps {
   englishOnly?: boolean;
 }
 
-export default function Quiz({ questions, instruction, children, isUkrainian: bakedIsUkrainian, englishOnly = false }: QuizProps) {
+function Quiz({ questions, instruction, children, isUkrainian: bakedIsUkrainian, englishOnly = false }: QuizProps) {
   const followsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
   const siteLocale = useChromeLocale();
   const isUkrainian = followsUkrainian && !englishOnly;
@@ -304,7 +306,7 @@ export default function Quiz({ questions, instruction, children, isUkrainian: ba
         <ActivityHelp activityType="quiz" isUkrainian={isUkrainian} />
       </div>
       {chromeFacingBilingual(instruction, locale) && (
-        <p className={styles.instruction}><strong>{chromeFacingBilingual(instruction, locale)}</strong></p>
+        <p className={styles.instruction}><strong><Spoken text={chromeFacingBilingual(instruction, locale)!} choices={questions?.flatMap(({ options }) => options.map(({ text }) => text))} /></strong></p>
       )}
       <div className={styles.activityContent}>
         {questions ? questions.map((item, index) => {
@@ -345,3 +347,5 @@ export default function Quiz({ questions, instruction, children, isUkrainian: ba
     </div>
   );
 }
+
+export default withRecordings(Quiz);
