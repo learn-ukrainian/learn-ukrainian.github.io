@@ -80,9 +80,10 @@ step 8. It runs once, before acceptance. Reading again what was repaired in that
 
 An accepted biography is not reviewed or reworked again. Only a reported factual error or a broken page is repaired, and
 only after `claude-cto` or the lead of that area has decided it and the decision is on the ticket or the pull request.
-The repair changes nothing else, and the page keeps its date and its place in the series. CI still asks for the records
-of steps 6 to 9 for what changed. If a checker names something else on the page, that needs its own decision; it does not
-start the next repair.
+The repair changes nothing else, and the page keeps its date and its place in the series. Only the repair is checked:
+[Repair a Public Page](../runbooks/repair-page.md#3-repeat-what-the-repair-made-old) says which records CI needs for it.
+Such a check does not open the biography for another outside review. If a checker names something else on the page, that
+needs its own decision; it does not start the next repair.
 
 ### What both writers keep to
 
