@@ -90,3 +90,27 @@ Left as they are:
 | «добру зброю й були по кілька разів» | a quotation keeps its letters |
 
 **Teacher reading of 25 December.** Neither these notes nor #14553 hold a point of it on this life. Correction 111 on this life was applied with #14553 on 25 December.
+
+## 28 December 2026: the findings of the whole source comparison
+
+Gemini 4 Neon compared all 1188 sentences in six turns (hist16-src-sah6-1 to -6, 09:15 to 09:54 UTC) and named 15 faults. Editor:
+Claude Opus 5.6. The source of each fault was opened again on that day, except Natural Earth (13).
+
+| No. | Place | What the source says | What was done |
+| --- | --- | --- | --- |
+| 1, 2, 5 | 8, notes 8 and 88: «лицар» | The page names litopys.org.ua/human/hum29.htm. It prints «Славний лицар, як коли вирве на свободу» and «на погребі того шляхетного лицаря». «Рицар» stands in another copy of the same translation. | Mistaken, kept. All quotations from Sakovych on the page were compared with litopys by script: each one agrees, letter for letter. |
+| 3 | 14: «Історики відповідають» | Hrushevskyi, note 7 to ch. VI, p. 8: «Я думаю, що в піснї маємо імя гетьмана Сагайдачного, але тільки імя». Sas 2006, p. 183: «стає очевидною безпідставність народних переказів»; some scholars believe the tale. | The song is Hrushevskyi's opinion, the tale is Sas's judgement. Each is named. |
+| 4 | 51: «невідомо» | Hrushevskyi VII, ch. VII, p. 6, names who took part: the patriarch, Neofit and Avraamii. He says nothing of Sahaidachnyi in the church. No source says that it is unknown. | «Грушевський не пише». His sentence is now in note 51. |
+| 6 | Witnesses: «майже не чуємо» | Sas quotes several letters: to Władysław (2024, p. 126), to Radziwiłł (2006, p. 108), to the commissioners (2006, p. 115). A clerk wrote the one to Radziwiłł, the hetman added two lines of signature. | The sentence says just that, with a link. |
+| 7 | Witnesses: «Найвиразніше» | Sas 2006, p. 30, calls the sketch of Sobieski an important source, not the most vivid one. | «Словесний портрет гетьмана лишив…» |
+| 8 | Unsolved: «Її власних слів не знаємо» | Sas 2006, p. 182: «Наше знання про родинне життя П.Сагайдачного вельми обмежене». | Sas's words, named and linked. |
+| 9, 10 | Source list: two books of Sas | The links opened a page inside the book. | They open the title pages (PDF pages 2 and 1). |
+| 11 | Map note: «невідомо» | The sources name the rivers. Hrushevskyi adds «сливе під Білу Церкву» for Uzen. | The note says only that the points on the rivers are approximate. |
+| 12 | Language sources: «Значення — за СУМ-20» | 41 of 53 cards name СУМ-20, 7 ВТС, 4 only УМІФ, 1 ЕІУ. | The note sends the reader to the card and explains ВТС and ЕІУ. |
+| 13 | Map note: rivers and lakes of the 17th century | Natural Earth shows today's outlines and says nothing of the past. | «Це сучасні обриси.» |
+| 14 | To visit: the academy «на місці того самого Братського монастиря» | No source on the page. LB.ua, 26 December 2023: the cells of the Brotherhood Monastery in Podil have been a building of the academy for more than ten years. | Weaker wording with this link. |
+| 15 | Exercise «Хрест і вогонь»: «двох людей» | Sas 2024, pp. 125–126: Khrushchov, Bredikhin and a man of Cheliustkin were burned, Cheliustkin was tortured too. | «людей із царського посольства». Paragraph 25 speaks of Khrushchov and Semeika only, so «Обох» stays. |
+
+**The same kinds of fault elsewhere.** All places with «історики», «дослідники», «найбільш-», «невідомо», «не знаємо», «ніхто», «двох», «поруч» were read again.
+«Історики називають королівські обіцянки ухильними» (57) stays: Sas writes «ухильні обіцянки», Hrushevskyi «ухильчиво». «Невідомо» in 13 and 75
+rests on Sas, who says so himself. The links to Hrushevskyi in the source list open a page of the chapter they name.
