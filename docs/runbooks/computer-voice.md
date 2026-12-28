@@ -92,6 +92,23 @@ npm --prefix site run build:shell
 .venv/bin/python -m scripts.a1_course.check "$lesson"
 ```
 
+After renewing the lesson receipt, plan model listening from it so recordings already heard for the same digest and
+exact stressed text are skipped, measurable faults (missing words, cut ends, pauses, loudness) are rejected before a
+model listens, and short sounds are packed into shared requests:
+
+```sh
+.venv/bin/python -m scripts.a1_course.sound plan plans/a1-course/lessons/lesson-NN/receipt.json \
+  --heard "$out/heard-digests.json" --audio-root site/public --out "$out/listen-plan.json"
+```
+
+Ask the listener for one JSON line per clip naming `name` and non-empty `heard` text, then validate the reply before
+recording any clip as heard (a listener that received no sound aborts at the start and marks nothing heard):
+
+```sh
+.venv/bin/python -m scripts.a1_course.sound check-reply "$out/listen-plan.json" "$out/reply.jsonl" \
+  --heard "$out/heard-digests.json"
+```
+
 Have a fluent speaker listen for natural rhythm and clear questions. Request a fresh take
 if a line sounds sad or flat. The voice should sound warm and alive. Play every changed
 line on the lesson page at phone and desktop widths. Confirm the button plays the right

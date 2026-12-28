@@ -2528,12 +2528,12 @@ def step_decision(
 
     missing: list[str] = []
     if step_id == "teacher_reread":
-        if "teacher_read" not in done:
+        if "teacher_read" not in done or (teacher_must_count == 0 and not _settled("teacher_read")):
             missing.append("teacher_read")
-        if teacher_must_count != 0 and "teacher_repairs" not in done:
+        if teacher_must_count != 0 and not _settled("teacher_repairs"):
             missing.append("teacher_repairs")
     elif step_id == "final_read":
-        if is_a1 and snd is not None and not _settled("sound"):
+        if is_a1 and not _settled("sound"):
             missing.append("sound")
         if not _settled("ukrainian_check"):
             missing.append("ukrainian_check")
@@ -5610,6 +5610,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_cond.add_argument("--receipt", type=Path, default=None, help="Optional A1 lesson receipt.json to check for unlistened sound doubts.")
     p_cond.add_argument("--label", default="publication", help="Label printed in fault lines.")
 
+    p_step = sub.add_parser(
+        "check-step",
+        help="Decide whether a page workflow step should run, be skipped for an unchanged digest, or wait for prerequisites.",
+    )
+    p_step.add_argument("page", help="Canonical page name (e.g. a1/lesson-04)")
+    p_step.add_argument("--step", required=True, help="Workflow step id (e.g. teacher_read, ukrainian_check, teacher_reread, final_read, review_of_record)")
+    p_step.add_argument("--dist", type=Path, default=None, help="Built site directory (default: site/dist)")
+    p_step.add_argument("--allow-preview", action="store_true", help="Allow preview HTML for unpublished A1 lessons.")
+    p_step.add_argument("--completed-json", type=Path, default=None, help="Optional JSON object mapping step_id -> [fingerprint, sound_sha256].")
+    p_step.add_argument("--teacher-must-count", type=int, default=None, help="Override teacher MUST count from the current reading.")
+
     p_fp = sub.add_parser("fingerprint", help="Print the learner text fingerprint for one or all public pages.")
     p_fp.add_argument("page", nargs="*", help="Page names (e.g. a1/lesson-01, a1/index, bio/danylo-romanovych)")
     p_fp.add_argument("--all-public", action="store_true", help="Fingerprint every currently public learner page.")
@@ -5835,6 +5846,67 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 print(fault)
             print(f"{len(faults)} open condition(s)")
             return 1 if faults else 0
+
+        if args.command == "check-step":
+            resolved_dist = args.dist if args.dist is not None else root / "site/dist"
+            content = extract_page_content(
+                args.page, root=root, dist=resolved_dist, allow_preview=args.allow_preview
+            )
+            sound_sha = _a1_sound_sha_for_page(args.page, root)
+            completed: dict[str, tuple[str | None, str | None]] = {}
+            must_count = args.teacher_must_count
+            if sound_sha is not None:
+                completed["sound"] = (content.fingerprint, sound_sha)
+            rec_file = record_path(args.page, root)
+            if rec_file.is_file():
+                rec_data, err = _load_json_dict(rec_file, args.page)
+                if err is None and isinstance(rec_data, dict):
+                    rec_fp = normalize_fingerprint(rec_data.get("fingerprint"))
+                    rec_snd = normalize_fingerprint(rec_data.get("sound_sha256"))
+                    raw_sts = rec_data.get("step_timestamps")
+                    sts: dict[str, Any] = raw_sts if isinstance(raw_sts, dict) else {}
+                    if rec_fp is not None:
+                        if "teacher_read" in sts or rec_data.get("recorded_at"):
+                            completed["teacher_read"] = (rec_fp, None)
+                        for sid in ("ukrainian_check", "teacher_repairs", "teacher_reread"):
+                            if sid in sts:
+                                completed[sid] = (rec_fp, None)
+                        if "final_read" in sts:
+                            completed["final_read"] = (rec_fp, rec_snd)
+                    if must_count is None and isinstance(rec_data.get("must"), list):
+                        must_count = len(rec_data["must"])
+            extra = _load_cli_json_object(args.completed_json, "--completed-json")
+            if extra is not None:
+                for sid, pair in extra.items():
+                    if isinstance(pair, list) and len(pair) == 2:
+                        completed[str(sid)] = (
+                            str(pair[0]) if pair[0] is not None else None,
+                            str(pair[1]) if pair[1] is not None else None,
+                        )
+            decision = step_decision(
+                args.step,
+                page=args.page,
+                fingerprint=content.fingerprint,
+                sound_sha256=sound_sha,
+                completed=completed,
+                teacher_must_count=must_count,
+            )
+            print(
+                json.dumps(
+                    {
+                        "page": args.page,
+                        "step": args.step,
+                        "action": decision.action,
+                        "reason": decision.reason,
+                        "missing": list(decision.missing),
+                        "fingerprint": content.fingerprint,
+                        "sound_sha256": sound_sha,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            )
+            return 1 if decision.action == "wait" else 0
 
         if args.command == "fingerprint":
             resolved_dist = args.dist if args.dist is not None else root / "site/dist"

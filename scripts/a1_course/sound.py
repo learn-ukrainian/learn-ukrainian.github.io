@@ -5,12 +5,15 @@ doubtful goes to a person. The rules for that are in ``vowels``.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
 import re
 import statistics
 import subprocess
+import sys
+import unicodedata
 from collections import Counter
 from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
@@ -797,10 +800,11 @@ LISTEN_MAX_FILES = 7  # leaves 1 of 8 model input slots for lines.md
 LISTEN_MAX_CLIPS_PER_FILE = 12
 LISTEN_MAX_FILE_SECONDS = 90.0
 NO_SOUND_REPLY_RE = re.compile(
-    r"(?:returned\s+(?:a\s+|only\s+a\s+)?(?:timestamped\s+)?(?:plain-text\s+)?(?:text\s+)?transcripts?\s+instead\s+of\s+(?:actual\s+)?(?:sound|audio)"
-    r"|received\s+(?:a\s+|only\s+)?(?:timestamped\s+)?(?:plain-text\s+)?(?:text\s+transcripts?|text|transcripts?)\s+(?:rather\s+than|instead\s+of)\s+(?:actual\s+)?(?:sound|audio)"
-    r"|cannot\s+(?:hear|listen\s+to)\s+\S+"
-    r"|no\s+(?:audio|sound)\s+(?:received|delivered|returned|available)"
+    r"(?:returned\s+(?:a\s+|only\s+(?:a\s+)?)?(?:timestamped\s+)?(?:plain-text\s+)?(?:text\s+)?transcripts?\s+instead\s+of\s+(?:actual\s+)?(?:sound|audio)"
+    r"|received\s+(?:a\s+|only\s+(?:a\s+)?)?(?:timestamped\s+)?(?:plain-text\s+)?(?:text\s+transcripts?|text|transcripts?)\s+(?:rather\s+than|instead\s+of)\s+(?:actual\s+)?(?:sound|audio)"
+    r"|only\s+(?:see|saw|got|have|received)\s+(?:a\s+)?(?:text\s+)?transcripts?"
+    r"|(?:can'?t|cannot|unable\s+to)\s+(?:hear|listen\s+to)\s+(?!any\s+(?:fault|issue|problem|error|mistake|defect)\b)\S+"
+    r"|no\s+(?:audio|sound)\s+(?:was\s+)?(?:received|delivered|returned|available|provided)"
     r'|"(?:error|reason)"\s*:\s*"no_sound"'
     r'|"(?:heard)"\s*:\s*null\b)',
     re.IGNORECASE,
@@ -808,8 +812,9 @@ NO_SOUND_REPLY_RE = re.compile(
 
 
 def listen_digest_key(sha256: str, word: str) -> tuple[str, str]:
-    """Canonical listening key: file SHA-256 plus normalised expected text."""
-    return sha256.strip().lower(), vowels.letters(word)
+    """Canonical listening key: file SHA-256 plus exact NFC-normalised expected text (stress and punctuation kept)."""
+    normalized = " ".join(unicodedata.normalize("NFC", word).split())
+    return sha256.strip().lower(), normalized
 
 
 def prescreen_faults(
@@ -822,35 +827,33 @@ def prescreen_faults(
     unchanged: bool = False,
     max_pause_ms: int = JOIN_MS,
 ) -> list[str]:
-    """Programmatic checks run before any model listens: loudness, pauses, cut ends and missing/wrong words."""
-    faults = recording_faults(fact, middle, unchanged=unchanged)
+    """Programmatic checks run before any model listens: loudness, pauses, cut ends and missing/wrong words.
+
+    ``vowels.fast_end`` stays a listener doubt (as in ``vowels.judge``), not a hard pre-screen stop, so words
+    ending in stops like ``хліб`` are never rejected spuriously.
+    """
+    is_unchanged = unchanged or str(fact.get("sha256") or "") in PODOROZHI_WHOLE
+    faults = recording_faults(fact, middle, unchanged=is_unchanged)
     if (
         isinstance(fact.get("gap_ms"), int)
         and fact["gap_ms"] >= max_pause_ms
         and not fact.get("raw_pauses")
     ):
         faults.append(f"has {fact['gap_ms']} ms of silence inside")
-    fall_ms = fact.get("fall_ms")
-    rest_ms = fact.get("rest_ms")
-    if (
-        isinstance(fall_ms, int | float)
-        and isinstance(rest_ms, int | float)
-        and fall_ms <= vowels.FAST
-        and rest_ms < vowels.REST
-        and not any("cut" in f for f in faults)
-        and vowels.WHOLE_ENDS.get(str(fact.get("sha256") or "")) != (vowels.letters(word), fall_ms)
-    ):
-        faults.append(f"ends abruptly ({int(fall_ms)} ms fade with {int(rest_ms)} ms quiet tail)")
     if word and vowels.sayable(word) and isinstance(fact.get("said"), str):
         centre = vowels.VOICES.get(voice) if voice else None
         stops, _ = vowels.judge(word, fact, centre, computer, speaker=voice)
         faults.extend(stops)
         expected_words = vowels.letters(word).split()
         heard_words = vowels.letters(fact["said"]).split()
+        heard_joined = "".join(heard_words)
+        already_settled = fact.get("listened") is True and named_listener(fact.get("listener"))
         if (
             len(expected_words) >= 2
             and len(heard_words) < len(expected_words)
+            and any(token not in heard_joined for token in expected_words if len(token) >= 2)
             and not vowels.misheard_sound(vowels.letters(word), fact)
+            and not already_settled
             and not stops
         ):
             faults.append(
@@ -969,8 +972,8 @@ def listener_got_no_sound(reply: str) -> bool:
         return True
     if NO_SOUND_REPLY_RE.search(stripped):
         return True
-    for line in stripped.splitlines():
-        line = line.strip()
+    for raw_line in stripped.split("\n"):
+        line = raw_line.strip()
         if line.startswith("{") and line.endswith("}"):
             try:
                 parsed = json.loads(line)
@@ -984,9 +987,51 @@ def listener_got_no_sound(reply: str) -> bool:
     return False
 
 
+def _row_has_fault(row: dict[str, Any]) -> bool:
+    if row.get("fault"):
+        return True
+    if row.get("answer") == "neither":
+        return True
+    return any(row.get(k) == "no" for k in ("right", "words", "stress", "persons", "melody", "clean", "whole"))
+
+
+def parse_listening_reply(
+    batch: ListeningBatch, reply: str
+) -> tuple[list[ListeningItem], list[tuple[str, dict[str, Any]]], list[str]]:
+    """Classify every clip in ``batch`` from a structured JSON-lines reply: ``(clean, faults, unheard)``.
+
+    Fails closed: a clip is marked clean-heard only when the reply contains a JSON object for its exact
+    ``name`` with non-empty string ``heard`` text and no reported fault.
+    """
+    by_name: dict[str, dict[str, Any]] = {}
+    for raw_line in reply.split("\n"):
+        line = raw_line.strip()
+        if not (line.startswith("{") and line.endswith("}")):
+            continue
+        try:
+            parsed = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(parsed, dict) and isinstance(parsed.get("name"), str) and parsed["name"].strip():
+            by_name[parsed["name"].strip()] = parsed
+
+    clean: list[ListeningItem] = []
+    faults: list[tuple[str, dict[str, Any]]] = []
+    unheard: list[str] = []
+    for item in batch.items:
+        row = by_name.get(item.name)
+        if row is None or not isinstance(row.get("heard"), str) or not row["heard"].strip():
+            unheard.append(item.name)
+        elif _row_has_fault(row):
+            faults.append((item.name, row))
+        else:
+            clean.append(item)
+    return clean, faults, unheard
+
+
 @dataclass(frozen=True)
 class ListeningRunResult:
-    """Outcome of running a ``ListeningPlan`` with fail-fast on missing sound."""
+    """Outcome of running a ``ListeningPlan`` with fail-fast on missing sound and fail-closed verdict parsing."""
 
     runs: int
     aborted: bool
@@ -994,6 +1039,8 @@ class ListeningRunResult:
     replies: tuple[str, ...]
     newly_heard: frozenset[tuple[str, str]]
     skipped_batches: int
+    faults: tuple[tuple[str, dict[str, Any]], ...] = ()
+    unheard: tuple[str, ...] = ()
 
 
 def run_listening_plan(
@@ -1002,7 +1049,7 @@ def run_listening_plan(
     *,
     heard_digests: set[tuple[str, str]] | None = None,
 ) -> ListeningRunResult:
-    """Execute listening batches, failing immediately if inputs lack audio or a listener gets no sound."""
+    """Execute listening batches, failing immediately on missing audio, no-sound replies, or unverified output."""
     if plan.missing_audio:
         return ListeningRunResult(
             runs=0,
@@ -1014,6 +1061,8 @@ def run_listening_plan(
         )
     replies: list[str] = []
     newly_heard: set[tuple[str, str]] = set()
+    all_faults: list[tuple[str, dict[str, Any]]] = []
+    all_unheard: list[str] = []
     for idx, batch in enumerate(plan.batches):
         reply = invoke(batch)
         if listener_got_no_sound(reply):
@@ -1024,9 +1073,25 @@ def run_listening_plan(
                 replies=tuple(replies),
                 newly_heard=frozenset(newly_heard),
                 skipped_batches=len(plan.batches) - (idx + 1),
+                faults=tuple(all_faults),
+                unheard=tuple(all_unheard),
+            )
+        clean, batch_faults, batch_unheard = parse_listening_reply(batch, reply)
+        if batch.items and not clean and not batch_faults:
+            return ListeningRunResult(
+                runs=idx + 1,
+                aborted=True,
+                reason="unverified_reply",
+                replies=tuple(replies),
+                newly_heard=frozenset(newly_heard),
+                skipped_batches=len(plan.batches) - (idx + 1),
+                faults=tuple(all_faults),
+                unheard=tuple([*all_unheard, *batch_unheard]),
             )
         replies.append(reply)
-        for item in batch.items:
+        all_faults.extend(batch_faults)
+        all_unheard.extend(batch_unheard)
+        for item in clean:
             key = listen_digest_key(item.sha256, item.word)
             newly_heard.add(key)
             if heard_digests is not None:
@@ -1038,4 +1103,130 @@ def run_listening_plan(
         replies=tuple(replies),
         newly_heard=frozenset(newly_heard),
         skipped_batches=0,
+        faults=tuple(all_faults),
+        unheard=tuple(all_unheard),
     )
+
+
+def load_heard_digests(path: Path | None) -> set[tuple[str, str]]:
+    """Load a JSON list of ``[sha256, word]`` pairs already verified by a listener."""
+    if path is None or not path.is_file():
+        return set()
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, list):
+        raise ValueError(f"{path}: expected a JSON list of [sha256, word] pairs")
+    return {
+        listen_digest_key(str(pair[0]), str(pair[1]))
+        for pair in raw
+        if isinstance(pair, list) and len(pair) == 2
+    }
+
+
+def save_heard_digests(path: Path, digests: Iterable[tuple[str, str]]) -> None:
+    """Persist sorted ``[sha256, word]`` pairs to JSON."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rows = [[sha, word] for sha, word in sorted(set(digests))]
+    path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def items_from_receipt(receipt_path: Path, *, audio_root: Path | None = None) -> list[ListeningItem]:
+    """Build ``ListeningItem`` entries from an A1 lesson ``receipt.json``."""
+    data = json.loads(receipt_path.read_text(encoding="utf-8"))
+    snd = data.get("sound") if isinstance(data, dict) else None
+    if not isinstance(snd, dict):
+        raise ValueError(f"{receipt_path}: missing 'sound' object")
+    items: list[ListeningItem] = []
+    for addr, fact in sorted(snd.items()):
+        if not isinstance(fact, dict) or not isinstance(fact.get("sha256"), str):
+            continue
+        word = str(fact.get("word") or fact.get("text") or "")
+        path = (audio_root / addr.lstrip("/")) if audio_root is not None else None
+        items.append(ListeningItem(name=Path(addr).stem, sha256=fact["sha256"], word=word, fact=fact, path=path))
+    return items
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Plan packed listening batches from a lesson receipt or validate a listener reply."""
+    parser = argparse.ArgumentParser(
+        prog="python -m scripts.a1_course.sound",
+        description="Plan pre-screened, digest-cached listening batches and verify listener replies.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_plan = sub.add_parser("plan", help="Pre-screen recordings in a receipt and pack new digests into batches.")
+    p_plan.add_argument("receipt", type=Path, help="Path to plans/a1-course/lessons/lesson-NN/receipt.json")
+    p_plan.add_argument("--heard", type=Path, default=None, help="JSON file of already-heard [sha256, word] pairs")
+    p_plan.add_argument("--audio-root", type=Path, default=None, help="Site public/dist directory to verify audio files exist")
+    p_plan.add_argument("--max-files", type=int, default=LISTEN_MAX_FILES, help="Max audio files per listener request")
+    p_plan.add_argument("--out", type=Path, default=None, help="Optional JSON path to save the listening plan")
+
+    p_check = sub.add_parser("check-reply", help="Validate a listener reply against a saved plan and update heard digests.")
+    p_check.add_argument("plan_file", type=Path, help="Plan JSON written by `sound plan --out`")
+    p_check.add_argument("reply_file", type=Path, help="Listener reply file (JSON lines)")
+    p_check.add_argument("--heard", type=Path, default=None, help="JSON file of heard [sha256, word] pairs to update")
+
+    args = parser.parse_args(argv)
+    if args.command == "plan":
+        heard = load_heard_digests(args.heard)
+        items = items_from_receipt(args.receipt, audio_root=args.audio_root)
+        plan = plan_listening(items, heard_digests=heard, max_files=args.max_files)
+        payload = {
+            "skipped": [it.name for it in plan.skipped],
+            "rejected": [{"name": it.name, "reasons": list(reasons)} for it, reasons in plan.rejected],
+            "missing_audio": [it.name for it in plan.missing_audio],
+            "batches": [
+                {
+                    "files": [
+                        [{"name": it.name, "sha256": it.sha256, "word": it.word} for it in packed]
+                        for packed in batch.files
+                    ]
+                }
+                for batch in plan.batches
+            ],
+        }
+        rendered = json.dumps(payload, ensure_ascii=False, indent=2)
+        if args.out is not None:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(rendered + "\n", encoding="utf-8")
+        print(rendered)
+        return 2 if plan.missing_audio else 0
+
+    raw_plan = json.loads(args.plan_file.read_text(encoding="utf-8"))
+    batches = tuple(
+        ListeningBatch(
+            files=tuple(
+                tuple(
+                    ListeningItem(name=entry["name"], sha256=entry["sha256"], word=entry["word"], fact={})
+                    for entry in packed
+                )
+                for packed in batch["files"]
+            )
+        )
+        for batch in raw_plan.get("batches", [])
+    )
+    loaded_plan = ListeningPlan(skipped=(), rejected=(), missing_audio=(), batches=batches)
+    reply_text = args.reply_file.read_text(encoding="utf-8")
+    heard = load_heard_digests(args.heard)
+    result = run_listening_plan(loaded_plan, lambda _batch: reply_text, heard_digests=heard)
+    if args.heard is not None and result.newly_heard:
+        save_heard_digests(args.heard, heard)
+    print(
+        json.dumps(
+            {
+                "runs": result.runs,
+                "aborted": result.aborted,
+                "reason": result.reason,
+                "newly_heard": [[sha, word] for sha, word in sorted(result.newly_heard)],
+                "faults": [{"name": name, "row": row} for name, row in result.faults],
+                "unheard": list(result.unheard),
+                "skipped_batches": result.skipped_batches,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+    return 1 if (result.aborted or result.faults or result.unheard) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
