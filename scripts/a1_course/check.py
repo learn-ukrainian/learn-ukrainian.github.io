@@ -20,6 +20,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
+from scripts.a1_course import newsounds
 from scripts.a1_course.conversation import conversation_faults, known_edition
 from scripts.a1_course.course import COURSE, course_faults, tables
 from scripts.a1_course.exercises import exercise_faults
@@ -262,6 +263,7 @@ def check_lesson(
     run_id: str | None = None,
     host: str | None = None,
     raw_dir: Path | None = None,
+    bulk_root: Path | None = None,
 ) -> list[Fault]:
     """The faults of one lesson. ``to_hear`` collects the recordings a person must listen to: word, file, reason."""
     row = next((row for row in course.table("lessons.tsv") if row["lesson"] == number), None)
@@ -275,6 +277,9 @@ def check_lesson(
     missing: list[dict] = []
     about = sources(page, lesson_data, SITE, missing)
     register, register_faults = checked_register(page, about, dist, receipts)
+    recording_faults = newsounds.check(page, about, register, dist, path, receipt.get("sound", {}), bulk_root=bulk_root)
+    if write and recording_faults:
+        return [*register_faults, *recording_faults]
     voices = path.with_name("voices.tsv")
     silent = without_recording(voices)
     quiet = printed_only(silent)
@@ -404,6 +409,7 @@ def check_lesson(
         *aloud_faults(missing, number, silent),
         *lesson_faults(page, about, allow_known=known_edition(page)),
         *register_faults,
+        *recording_faults,
         *conversation_faults(page, about, dist, register, {"join": joins}),
         *_bad_recording_faults(number, dist, receipt.get("sound", {}), lesson_fp),
         *stamp_faults,
@@ -427,7 +433,10 @@ def main(argv: list[str] | None = None) -> int:
         "Exit codes: 0 no fault, 1 at least one fault, 2 wrong use or no built site.\n"
         "Related: plans/a1-course/README.md, issue #14360",
     )
-    parser.add_argument("lesson", nargs="*", type=int, help="lesson numbers; without one, every lesson is checked")
+    parser.add_argument(
+        "lesson", nargs="*", type=int,
+        help="lesson numbers (e.g. 1 2); by default check every lesson, keeping the rule of unchanged receipts",
+    )
     parser.add_argument("--dist", type=Path, default=ROOT / "site/dist", help="the built site (default: site/dist)")
     parser.add_argument("--data", type=Path, default=ROOT / "site/src/data/a1/lessons", help=argparse.SUPPRESS)
     parser.add_argument(
@@ -472,6 +481,7 @@ def main(argv: list[str] | None = None) -> int:
             runner=args.runner,
             run_id=args.run_id,
             raw_dir=args.raw_dir,
+            bulk_root=ROOT if not args.lesson and not args.receipts else None,
         )
     ]
     if args.page:

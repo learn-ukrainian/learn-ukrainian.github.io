@@ -27,7 +27,6 @@ from scripts.a1_course import measured, sound, takes, vowels
 from scripts.a1_course.course import COURSE
 from scripts.a1_course.page import Fault, Page
 from scripts.a1_course.sound import COMPUTER_SOURCES, GEMINI, google_voices, voice_rows
-from scripts.a1_course.sound import recordings as played
 from scripts.curriculum.evidence.lock import atomic_write
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,9 +34,9 @@ LESSONS = COURSE / "lessons"
 REGISTER = "recordings.tsv"
 COLUMNS = ("file", "sha256", "model", "voice", "date", "way", "instruction", "raw_sha256")
 UNKNOWN = "unknown"  # nobody can prove it any more; never allowed for the model
-LESSON = re.compile(r"lesson-[0-9]{2}")
-AUDIO_FILE = re.compile(r"audio/a1/(lesson-[0-9]{2})/[^/\t\r\n]+\.mp3")
-TAKE_FILE = re.compile(r"((lesson-[0-9]{2})-[\w-]+)-[0-9]+\.wav")
+LESSON = re.compile(r"lesson-[0-9]{2,}")
+AUDIO_FILE = re.compile(rf"audio/a1/({LESSON.pattern})/[^/\t\r\n]+\.mp3")
+TAKE_FILE = re.compile(rf"(({LESSON.pattern})-[\w-]+)-[0-9]+\.wav")
 # TruffleHog's Phrase detector counts characters between its keyword and a hexadecimal token.
 PHRASE_CHECKSUM = re.compile(r"phrase.{0,40}[0-9a-f]{64}", re.IGNORECASE | re.DOTALL)
 Row = dict[str, str]
@@ -86,6 +85,19 @@ def register_bytes(rows: Iterable[Row]) -> bytes:
     writer.writeheader()
     writer.writerows(sorted(rows, key=lambda row: row["file"]))
     return file.getvalue().encode("utf-8")
+
+
+def played(page: Page) -> dict[str, str]:
+    """Include native audio controls, such as a first-line card, alongside the lesson's buttons and islands."""
+    files = sound.recordings(page)
+    for audio in page.soup.select("main audio, [data-first-line] audio"):
+        card = audio.find_parent(attrs={"data-first-line": True})
+        line = card.find("blockquote") if card else None
+        text = line.get_text(" ", strip=True) if line else str(audio.get("aria-label", ""))
+        for tag in [audio, *audio.select("source")]:
+            if address := tag.get("src"):
+                files.setdefault(str(address), text)
+    return files
 
 
 def checked_register(
@@ -290,22 +302,39 @@ def prove_pauses(page: Page, facts: dict[str, Any], register: dict[str, Row], ra
     return faults
 
 
-def take_rows(take: dict[str, Any], public: Path) -> tuple[list[Row], list[str]]:
+def _targets(line: dict[str, Any], lesson: str) -> list[str]:
+    stem = line["file"]
+    if not re.fullmatch(r"[\w-]+", stem):
+        raise ValueError(f"invalid recording name {stem}")
+    targets = line.get("targets", [f"{lesson}/{stem}.mp3"])
+    if not isinstance(targets, list) or not targets or not all(
+        isinstance(target, str) and re.fullmatch(rf"{LESSON.pattern}/[\w-]+\.mp3", target) for target in targets
+    ):
+        raise ValueError(f"{stem}: each target must be a file like lesson-04/hello.mp3")
+    return [f"audio/a1/{target}" for target in targets]
+
+
+def take_rows(take: dict[str, Any], public: Path, *, only: str | None = None) -> tuple[list[Row], list[str]]:
     """The published files of a take and the files that are still absent."""
     if not (match := TAKE_FILE.fullmatch(take["file"])):
         raise ValueError(f"{take['file']}: name the take like lesson-04-shop-1.wav")
     inferred_name, lesson = match.groups()
     name = take.get("name", inferred_name)
     lines, voices = take["lines"], take["voices"]
-    kind = take.get("kind", "phrase" if len(lines) == 1 else "conversation")
+    targeted = any("targets" in line for line in lines)
+    kind = take.get("kind", "phrase" if len(lines) == 1 or targeted or take["way"] == "phrase" else "conversation")
     valid_ways = ("one take", "phrase") if kind == "phrase" else ("one take",)
     if kind not in ("phrase", "conversation") or take["way"] not in valid_ways:
         raise ValueError(f"{take['file']}: use a phrase or a conversation recorded in one take")
     model = take["model"].strip()
     if model.lower() in ("", UNKNOWN):
         raise ValueError(f"{take['file']}: names no model")
-    if not lines or (kind == "phrase" and len(lines) != 1):
-        raise ValueError(f"{take['file']}: a phrase needs one line and a conversation needs its spoken lines")
+    if not lines:
+        raise ValueError(f"{take['file']}: the take needs its spoken lines")
+    if kind == "phrase" and (len(lines) > 7 or len({voices[line["speaker"]] for line in lines}) != 1):
+        raise ValueError(f"{take['file']}: use up to seven phrases in one voice")
+    if kind == "conversation" and targeted:
+        raise ValueError(f"{take['file']}: targets are for phrases, not conversations")
     raw = take["sha256"]
     if not re.fullmatch(r"[0-9a-f]{64}", raw):
         raise ValueError(f"{take['file']}: give the hexadecimal SHA-256 of the raw take")
@@ -314,17 +343,21 @@ def take_rows(take: dict[str, Any], public: Path) -> tuple[list[Row], list[str]]
     if kind == "phrase":
         raw = _raw_digest(raw)
     scene = take.get("scene", "")
-    destinations = [(line["file"], voices[line["speaker"]], f"{scene} {line.get('style', '')}") for line in lines]
-    if len(lines) > 1:
+    destinations = [
+        (file, voices[line["speaker"]], f"{scene} {line.get('style', '')}")
+        for line in lines
+        for file in _targets(line, lesson)
+    ]
+    if kind == "conversation" and len(lines) > 1:
         speakers = dict.fromkeys(line["speaker"] for line in lines)
         whole_voices = " and ".join(f"computer-{voices[speaker].removeprefix('computer-')}" for speaker in speakers)
-        destinations.append((f"conversation-{name}", whole_voices, scene))
+        [file] = _targets({"file": f"conversation-{name}"}, lesson)
+        destinations.append((file, whole_voices, scene))
     rows: list[Row] = []
     absent: list[str] = []
-    for stem, voice, instruction in destinations:
-        if not re.fullmatch(r"[\w-]+", stem):
-            raise ValueError(f"{take['file']}: invalid recording name {stem}")
-        file = f"audio/a1/{lesson}/{stem}.mp3"
+    for file, voice, instruction in destinations:
+        if only is not None and Path(file).parent.name != only:
+            continue
         audio = public / file
         if not audio.is_file():
             absent.append(file)
@@ -344,7 +377,7 @@ def take_rows(take: dict[str, Any], public: Path) -> tuple[list[Row], list[str]]
     return rows, absent
 
 
-def add(recorded: Path, chosen: list[str], public: Path, lessons: Path) -> int:
+def add(recorded: Path, chosen: list[str], public: Path, lessons: Path, *, only: str | None = None) -> int:
     """Validate the takes and all affected lesson registers before replacing any register."""
     with recorded.open(encoding="utf-8") as file:
         takes = [json.loads(line) for line in file if line.strip()]
@@ -354,7 +387,7 @@ def add(recorded: Path, chosen: list[str], public: Path, lessons: Path) -> int:
     for take in takes:
         if chosen and take["file"] not in chosen:
             continue
-        found, absent = take_rows(take, public)
+        found, absent = take_rows(take, public, only=only)
         for name in absent:
             print(f"{take['file']}: {name} is not published, no row")
         for row in found:
@@ -402,8 +435,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--public", type=Path, default=ROOT / "site/public", help=argparse.SUPPRESS)
     commands = parser.add_subparsers(dest="command", required=True)
-    adding = commands.add_parser("add", help="add or renew the rows of conversations and phrases recorded in one take")
+    adding = commands.add_parser("add", help="add or renew rows for one conversation or up to seven phrases per take")
     adding.add_argument("recorded", type=Path, help="the recorded.jsonl beside the takes, one JSON object a line")
+    adding.add_argument(
+        "--lesson", type=int, choices=range(1, 115), metavar="NN",
+        help="register only targets in lesson-NN, e.g. 04 (default: all targets)",
+    )
     adding.add_argument(
         "--take",
         action="append",
@@ -416,7 +453,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "add":
-            return add(args.recorded, args.take, args.public, args.lessons)
+            only = f"lesson-{args.lesson:02d}" if args.lesson is not None else None
+            return add(args.recorded, args.take, args.public, args.lessons, only=only)
         rows = [
             row
             for path in sorted(args.lessons.iterdir())

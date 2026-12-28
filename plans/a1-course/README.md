@@ -287,6 +287,13 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
 | Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
 
+**New recordings.** A lesson checked by number, revised or given a new receipt may play only Anna Ohoiko’s
+recordings from her site or takes dated 28 December 2026 or later. This includes borrowed sounds and first-line
+cards. In the file’s own `recordings.tsv`, name the model, voice, date, method, instruction and raw take, and
+match the published file’s SHA-256. For up to seven words or phrases in one voice, `recordings add` registers
+each line’s `targets` such as `lesson-04/hello.mp3`. Use `--lesson 04` to limit the writes. One button plays one
+unbroken recording. CI keeps the earlier rule only for an unchanged lesson with the same receipt.
+
 **One take.** In a conversation of two or more turns, each computer line comes from the same raw take.
 Cut at the pauses between turns. A button that repeats a line uses its file. If only computer voices say the
 line in the conversations of the page, the button may also play a recording by a person. A human recording needs

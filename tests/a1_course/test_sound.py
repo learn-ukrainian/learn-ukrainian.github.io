@@ -1097,7 +1097,7 @@ def test_a_waiting_lesson_fails_as_soon_as_it_changes(
     fault = Fault(1, "kava.mp3", "says “каза”, not “кава”")
     rows = {"lessons.tsv": [{"lesson": 1, "unit": 1}], "words.tsv": []}
     monkeypatch.setattr(check, "tables", lambda: SimpleNamespace(table=rows.__getitem__, LETTERS=[]))
-    monkeypatch.setattr(check, "sources", lambda *_: {})
+    monkeypatch.setattr(check, "sources", lambda *_: {"kava": {"source": ANNA}, "voda": {"source": ANNA}})
     monkeypatch.setattr(check, "said_faults", lambda *_: [fault])
     for other in ("course_faults", "text_faults", "exercise_faults", "ukrainian_faults", "sound_faults", "lesson_faults",
                   "link_faults"):  # fmt: skip
