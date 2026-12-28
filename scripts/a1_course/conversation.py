@@ -26,8 +26,7 @@ KNOWN_FAULTS: dict[int, tuple[str, str, dict[str, int]]] = {
     1: (TODAY, "Anna reads both sides of the lines to put in order", {"shared": 1}),
     2: (TODAY, "recorded before the course chose its voices", {"voice": 16, "shared": 1}),
     3: (TODAY, "most lines of the photo scene were never recorded", {"silent": 17, "glued": 2, "voice": 5, "shared": 1}),
-    4: ("2026-12-28", "the draft still lacks a greeting while edition 1.0 has joined lines and mixed voices, "
-        "and Andrii changes pitch in both", {"glued": 9, "voice": 13, "pitch": 2, "silent": 1}),
+    4: (TODAY, "the greeting waits for a take; Andrii begins low and ends high", {"silent": 1, "pitch": 2}),
     5: ("2026-12-28", "the editor still speaks with Zephyr; two lines have a recording for each sentence",
         {"glued": 2, "voice": 4}),
     6: (TODAY, "the lines are put together from single words", {"glued": 10, "part": 1, "silent": 1, "voice": 8}),
