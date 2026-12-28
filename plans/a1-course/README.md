@@ -281,7 +281,8 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 
 **One take.** In a conversation of two or more turns, each computer line comes from the same raw take.
 Cut at the pauses between turns. A button that repeats a line uses its file. If only computer voices say the
-line in the conversations of the page, the button may also play a recording by a person. A human recording needs
+line in the conversations of the page, the button may also play a recording by a person. A line of another
+conversation with its own take may have the same words. A human recording needs
 no row in the register. A learner repeating the partner’s file keeps the partner’s pitch.
 
 **A file that nothing plays.** Each file in a lesson’s sound folder is played by that lesson or by the built page of
