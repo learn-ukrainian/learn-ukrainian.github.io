@@ -262,6 +262,20 @@ def test_a_nameless_conversation_in_an_exercise_is_checked(tmp_path: Path) -> No
     assert [rule for rule, _ in found] == ["glued", "silent"]
 
 
+def test_one_sentence_with_three_final_marks_is_no_conversation(tmp_path: Path) -> None:
+    """Defect class: a table that compares a question, a statement and an exclamation in the same words is told to use one
+    take of a conversation. A different answer in the last row makes it a conversation again."""
+
+    def found(last: str) -> list[str]:
+        lines = {"a": "Кафе́ відчи́нено?", "b": "Кафе́ відчи́нено.", "c": last}
+        rows = "".join(f"<tr><td>{button(name, text)}</td><td>English</td></tr>" for name, text in lines.items())
+        about = {name: said(text, source=GEMINI) for name, text in lines.items()}
+        return [rule for rule, _ in rules(tmp_path, f"<h3>Exercise 1. The sign</h3><table>{rows}</table>", **about)]
+
+    assert found("Кафе́ відчи́нено!") == []
+    assert found("Так, відчи́нено!") == ["take", "take", "take"]
+
+
 def test_a_row_that_nobody_says_is_no_conversation(tmp_path: Path) -> None:
     """Defect class: a word list, a table of forms or a card with a name is asked for a recording and a voice."""
     head = "<tr><th>Who</th><th>Ukrainian</th></tr>"
