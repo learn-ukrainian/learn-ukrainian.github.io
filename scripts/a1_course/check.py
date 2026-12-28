@@ -20,13 +20,17 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
-from scripts.a1_course.conversation import conversation_faults
+from scripts.a1_course.conversation import conversation_faults, known_edition
 from scripts.a1_course.course import COURSE, course_faults, tables
 from scripts.a1_course.exercises import exercise_faults
 from scripts.a1_course.lesson import lesson_faults
 from scripts.a1_course.links import ask_links, link_faults
 from scripts.a1_course.page import Fault, read_page
+from scripts.a1_course.recordings import checked_register
 from scripts.a1_course.sound import (
+    _said,
+    _sentence,
+    join_faults,
     listen,
     printed_only,
     said_faults,
@@ -35,6 +39,7 @@ from scripts.a1_course.sound import (
     sources,
     stress_notes,
     without_recording,
+    word_reasons,
 )
 from scripts.a1_course.text import text_faults
 from scripts.a1_course.ukrainian import ask_dictionaries, digest, doubts, ukrainian_faults
@@ -229,6 +234,20 @@ def _has_valid_sound_check_run(number: int, receipt: dict[str, Any]) -> bool:
     return not (isinstance(sound_ts, str) and sound_ts.strip() and recorded_at.strip() != sound_ts.strip())
 
 
+def aloud_faults(missing: list[dict], number: int, silent: list[tuple[str, str]]) -> list[Fault]:
+    """Only an individual word with a reason may stay in print in an everyWordAloud lesson."""
+    words = {_said(text) for text, reason in silent if reason and not _sentence(text)}
+    faults = []
+    for item in missing:
+        text = str(item["text"])
+        if not _sentence(text) and _said(text) in words:
+            continue
+        exercise = f", exercise {item['exercise']}" if item["exercise"] else ""
+        place = f"{item['section']}{exercise}, {item['place']}"
+        faults.append(Fault(number, place, f"“{text}” has no sound, so give it a recording of its own"))
+    return faults
+
+
 def check_lesson(
     number: int,
     pages: list[Path],
@@ -251,8 +270,11 @@ def check_lesson(
         return [Fault(number, "page", f"the site has {len(pages)} pages for lesson-{number:02d}, not 1")]
     page, table, path = read_page(pages[0], number), course.table("words.tsv"), receipts / RECEIPT.format(number)
     receipt = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-    about = sources(page, data / f"lesson-{number:02d}/lesson.ts", SITE)
-    silent = without_recording(path.with_name("voices.tsv"))
+    lesson_data = data / f"lesson-{number:02d}/lesson.ts"
+    missing: list[dict] = []
+    about = sources(page, lesson_data, SITE, missing)
+    voices = path.with_name("voices.tsv")
+    silent = without_recording(voices)
     quiet = printed_only(silent)
     for text, reason in silent:
         note = "stays in print" if text in quiet.sentences else "has no recording"
@@ -364,14 +386,17 @@ def check_lesson(
                 (receipt["sound"][place].get("word", ""), dist / place[1:], reason) for place, reason in unclear
             ]
     lesson_fp = fingerprint(number, dist, data, receipts)
+    register, register_faults = checked_register(page, about, dist, receipts.parent / "recordings.tsv")
     return [
         *course_faults(page, row, table, course.LETTERS, quiet.missing_word),
         *text_faults(page, row["unit"]),
         *exercise_faults(page, row["unit"], page.meanings, quiet),
         *ukrainian_faults(page, receipt.get("ukrainian"), row, table),
-        *sound_faults(page, dist, receipt.get("sound", {}), about, table, silent),
-        *lesson_faults(page, about),
-        *conversation_faults(page, about, dist),
+        *sound_faults(page, dist, receipt.get("sound", {}), about, table, silent, reasons=word_reasons(voices, about)),
+        *aloud_faults(missing, number, silent),
+        *lesson_faults(page, about, allow_known=known_edition(page)),
+        *register_faults,
+        *conversation_faults(page, about, dist, register, {"join": join_faults(page, dist, receipt.get("sound", {}))}),
         *_bad_recording_faults(number, dist, receipt.get("sound", {}), lesson_fp),
         *stamp_faults,
         *_sound_check_run_faults(number, receipt, lesson_fp),

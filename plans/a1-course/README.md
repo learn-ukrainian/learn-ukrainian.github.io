@@ -113,8 +113,11 @@ the unit sequence, and the grammar and words taught earlier.
 ## Computer voices
 
 Keep recordings by people. Look first for Anna Ohoiko, then on Wikimedia Commons.
-Only a **whole line** with no suitable human recording may use [Google Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation)
-(`gemini-3.8-flash-lite-tts`). Keep the same voice for each person throughout A1.
+When no suitable human recording serves, use [Google Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation).
+Record a conversation with `gemini-3.8-flash-tts`, two speakers in one take. Use
+`gemini-3.8-flash-lite-tts` for standalone phrases and words. The two older preview models
+retire on 30 January 2027. Use the current models for all new recordings.
+Keep the same voice for each person throughout A1.
 Use Leda for Olena, Mariia, Mum, single words and phrases. Use Gacrux for Nina, the magazine
 editor and “You” as a woman. Use Puck for Andrii, Dad, other men and “You” as a man.
 Use Sulafat for Vira and, in lesson 10, for Nina Melnyk.
@@ -139,9 +142,16 @@ or “Ask with a hint of surprise.” Finish with the shared instruction below.
 
 > Speak natural standard Ukrainian, clearly and a little slowly for beginners. Keep the marked stress. Let questions rise on the word in focus and statements fall. Pause briefly between sentences. Say only the supplied text.
 
-Follow the [recording instructions](../../docs/runbooks/computer-voice.md) to prepare `lines.json`,
+Follow the [recording instructions](../../docs/runbooks/computer-voice.md) to prepare the scene or `lines.json`,
 credit the voices and check the returned MP3s. Keep the lesson’s spelling, stress marks and punctuation
 in a separate text field. For a question and its answer on one button, one reader says both with a short pause.
+
+Every computer recording has a row in [`recordings.tsv`](recordings.tsv): its model, voice, day, way and instruction, and
+the checksums of the published file and of the raw recording. What nobody can prove any more is `unknown` there, but
+the check refuses a recording without a row, with another checksum or without a known model.
+Add the rows of a conversation from its raw take with `.venv/bin/python -m scripts.a1_course.recordings add recorded.jsonl`.
+Each line has way `conversation` and the same raw SHA-256. For a standalone file fill the row with
+way `phrase` or `list` as described in the runbook. Find the recordings of one model with `list --model NAME`.
 Before ordering, read the learner’s part aloud. Does it use the words the title and picture
 promise and the lesson just taught? A greeting and thanks alone won’t practise asking for a drink.
 
@@ -264,16 +274,24 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Exercises | one right answer, a key that agrees with the recording, feedback for each answer, no answer shown before |
 | Handwriting | a teaching part directly before each practice of joined letters, with every letter that is practised alone and two or three words |
 | Links | each link and video opens (outside addresses are asked once, with `--receipts`); a letter card has the video of its own letter |
-| Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; only a whole line that no person has recorded may be in our computer-made voice, and the page says so; none is lost, silent, cut, late or much louder than the others; up to five words may stand without a recording, each with its reason in `voices.tsv` |
+| Sound | credit the source and licence on the page and name computer voices; each phrase plays one unbroken file; no file is silent, cut, joined, late or much louder than its neighbours; up to five words may stay in print with a reason in `voices.tsv` |
 | Sounds | each recording clearly says its word: no і for и, no и for і or е, no а for a weak о, no hard ґ for г, no soft consonant before е or и, no missing end; two words that an exercise asks to tell apart by ear differ clearly and are said by one speaker |
 | Conversations | each line has one recording that holds the whole line, so none is glued from several and none stays only in print; a person keeps one voice through the lesson, and the people of the course the same voice in every lesson; two people of one conversation have two voices, the learner’s part too; the pitch of one person does not jump by more than six semitones. A conversation has a speaker in the first cell, is a `talk` exercise, or stands without names in an exercise as a question and an answer |
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
 | Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
 
-**Conversations of older lessons.** Lessons 1 to 10 were public before that check. Their faults stand in `KNOWN_FAULTS` in
-`scripts/a1_course/conversation.py` with the day, the reason and how many there are; the check prints each one. One more
-fault stops the lesson. When an edition repairs some, a note asks you to lower the number or to take the lesson off. No
-new lesson goes on the list.
+**One take.** In a conversation of two or more turns, each computer line comes from the same raw take.
+Cut at the pauses between turns. A button that repeats a line uses its file. A human recording needs
+no row in the register. A learner repeating the partner’s file keeps the partner’s pitch.
+
+**Older editions.** Each row of `KNOWN_FAULTS` in `scripts/a1_course/conversation.py` gives the day,
+reason, counts by rule and edition printed in the footer. The check prints each fault. One more stops
+the lesson. A lower count prints a note. Remove the row with the next edition, which starts at zero.
+
+**Joins.** The check reads the recording’s declared parts and measures the longest run of digital
+silence inside the sound. At 24 kHz, four consecutive 5 ms frames below 0.000003 RMS between active
+frames fail. An active frame exceeds 1.26% of the peak sample. The sound receipt stores `gap_ms`
+for the exact file. A plain check measures older files whose receipts lack that field.
 
 **The pitch** is the middle of all voiced moments of a line. A question or an exclamation may lie two semitones higher than
 a statement, which is about how much higher Leda, Puck and Zephyr read questions. What is left may be six semitones. This
@@ -470,13 +488,18 @@ A «д» keeps the voice while the mouth is closed. Before this «т» the sound
 In `yak-vas-puck.mp3` no spelling with one other sound fits better than the printed one, so “By” is below zero. The doubt comes from the extra «і» that
 the model writes: 0.71 for each letter, just over the limit of 0.7.
 
-A word that nobody has recorded well gets a row in the lesson's `voices.tsv`: the word in the column `text`, `no recording`
+A computer word needs a row in the lesson’s `voices.tsv` with the file stem, exact text, speaker
+and a reason in `original` or `reason` (`none exists`, `wrong stress` or `unclear vowel`).
+The sound reviewer must run `--receipts` and the receipt must contain measured vowels for that word.
+
+A word left in print gets a row in the lesson's `voices.tsv`: the word in the column `text`, `no recording`
 in the column `speaker`, the reason in the column `original`. The check then doesn't ask for its sound and prints the word and
 the reason at each run. It refuses a listen button that plays such a word, more than five such words in a lesson, a row of
 several words, two rows for one form and a row without a reason. Each form of a word on the page needs its own row. «В» and
 «у» do too: a recording or a row of one says nothing about the other.
 
-An exercise item and a letter card may then stand in print without a recording, if the line that would play has such a
+In a lesson with `everyWordAloud`, this exception covers only the named word. Every phrase on the
+`aloud` list needs its own recording. In other lessons an exercise item and a letter card may then stand in print without a recording, if the line that would play has such a
 word: «Кафе́ відчи́нено?» has no recording when «відчи́нено» has none. A letter follows the word of its card. The item
 must be solvable from print. If an exercise has such an item, no text of that exercise may tell the learner to listen,
 also when other items of it play: not its heading, its instruction, a question, an option, a hint, a label or the
@@ -507,3 +530,7 @@ same list as data.
 A table with speakers, a `talk` exercise and an `order` exercise can also name one recording of the whole conversation:
 `conversation: { url, text }`, where `text` is all of its lines. The page then shows the button “Play the conversation” above the
 lines; in an `order` exercise it comes only after the learner has found the right order.
+The single-take check follows that button. Two tables in one part can use separate takes or share one.
+Without whole-conversation playback, the check groups table lines by part as before.
+For a speaking exercise, #14959 passes the lesson's `conversation` setting through to the rendered
+`DialogueBox`. The single-take check skips a talk when that rendered setting is `false`.
