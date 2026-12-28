@@ -107,9 +107,16 @@ def _labels(page: Page) -> Iterator[tuple[str, str]]:
 
 
 # The people of the course.
-MEN = {"Andrii", "Dad", "Ivan", "Pavlo", "Dmytro", "Marko", "Denys", "Man", "Nazar"}
-WOMEN = {"Olena", "Mariia", "Nina", "Mum", "Vira", "Oksana", "Anna", "Girl", "Woman", "Editor", "Olha"}
-SPEAKER_NAMES = {"Назар": "Nazar", "Ольга": "Olha"}
+MEN = {"Andrii", "Anton", "Dad", "Ivan", "Pavlo", "Dmytro", "Marko", "Denys", "Man", "Nazar"}
+WOMEN = {"Olena", "Mariia", "Nina", "Nina Melnyk", "Mum", "Vira", "Oksana", "Anna", "Girl", "Woman", "Editor", "Olha"}
+COURSE_PEOPLE = MEN | WOMEN | {"Boy"}
+SPEAKER_NAMES = {
+    "Андрій": "Andrii", "Антон": "Anton", "Денис": "Denys", "Дмитро": "Dmytro", "Іван": "Ivan",
+    "Марко": "Marko", "Марія": "Mariia", "Назар": "Nazar", "Ніна": "Nina", "Ніна Коваленко": "Nina",
+    "Nina Kovalenko": "Nina", "Ніна Мельник": "Nina Melnyk", "Олена": "Olena", "Ольга": "Olha",
+    "Павло": "Pavlo", "Віра": "Vira", "Мама": "Mum", "Тато": "Dad", "Хлопчик": "Boy",
+    "Чоловік": "Man", "Редактор": "Editor",
+}  # fmt: skip
 LEARNER = "You"
 READS = re.compile(r" (?:reads|says|asks|answers|writes)$")
 
@@ -135,15 +142,18 @@ def _whole_below(page: Page, table: Tag, turns: list[Turn]) -> str | None:
     return str(whole.props["url"]) if whole and all(f" {_letters(turn.text)} " in said for turn in turns) else None
 
 
-def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[str, list[Turn]]]:
+def conversations(
+    page: Page, *, by_playback: bool = False, whole_files: dict[str, list[Turn]] | None = None
+) -> Iterator[tuple[str, list[Turn]]]:
     """Each conversation and its place: a DialogueBox, or rows of speaker, Ukrainian and English in the tables of an
     exercise or of a whole part of the lesson, whose smaller headings only divide the scene. A row may lack the English
     when its speaker is known or has it elsewhere on the page. “Nina reads” in the place of a name is Nina. A table with
     a head compares words. The take check uses ``by_playback`` to keep each table with its own whole recording, above it
-    or with ``linesFirst`` below it, separate and skip a speaking exercise that explicitly opts out."""
+    or with ``linesFirst`` below it, separate and skip a speaking exercise that explicitly opts out.
+    With ``whole_files`` collect the lines of each whole recording as well, including its use in an exercise."""
 
     def name(speaker: str) -> str:
-        label = READS.sub("", " ".join(speaker.split()))
+        label = READS.sub("", " ".join(speaker.split()).removesuffix(":").rstrip()).replace(ACUTE, "")
         return SPEAKER_NAMES.get(label, label)
 
     def speaker_cell(cell: Tag) -> bool:
@@ -158,6 +168,9 @@ def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[st
                 who = name(line.get("speaker") or "")
                 sounds = (line.get("audioUrl") or "",)
                 turns.append(Turn(who, line.get("text") or "", sounds, own=role_play and who == LEARNER))
+            whole = part.props.get("conversation")
+            if whole_files is not None and isinstance(whole, dict) and whole.get("url"):
+                whole_files.setdefault(whole["url"], []).extend(turns)
             yield part.place, turns
     tables = [
         (table, [cells for row in table.find_all("tr") if len(cells := row.find_all("td")) in (2, 3)])
@@ -167,7 +180,7 @@ def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[st
     tables = [
         (table, [c for c in rows if speaker_cell(c[0]) and CYRILLIC.search(c[1].get_text())]) for table, rows in tables
     ]
-    speakers = MEN | WOMEN | {"Boy"} | {
+    speakers = COURSE_PEOPLE | {
         name(c[0].get_text()) for _, rows in tables for c in rows if len(c) == 3 and c[2].get_text().strip()
     }
     scenes: dict[str, list[Turn]] = {}
@@ -186,13 +199,18 @@ def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[st
             continue
         if by_playback and turns and not lines_first:
             preceding = table.find_previous_sibling()
-            if preceding and preceding.css.match("div.row") and preceding.select_one("button[data-whole][data-say]"):
+            if preceding and preceding.css.match("div.row") and (button := preceding.select_one("button[data-whole][data-say]")):
+                if whole_files is not None:
+                    whole_files.setdefault(str(button["data-say"]), []).extend(turns)
                 yield " ".join(heading.get_text().split()) if heading else "top of the page", turns
                 continue
         if heading and not EXERCISE.match(" ".join(heading.get_text().split())):
             heading = table.find_previous("h2") or heading
         place = " ".join(heading.get_text().split()) if heading else "top of the page"
         scenes.setdefault(place, []).extend(turns)
+    if whole_files is not None:
+        for address, (_, lines) in takes.items():
+            whole_files.setdefault(address, []).extend(lines)
     yield from takes.values()
     yield from ((place, turns) for place, turns in scenes.items() if turns)
 

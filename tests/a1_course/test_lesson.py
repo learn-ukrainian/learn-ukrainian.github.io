@@ -186,3 +186,13 @@ def test_known_gaps_are_printed_until_there_are_more_or_none(
 def test_the_list_of_known_gaps_gets_no_new_lesson() -> None:
     """Defect class: a new lesson with several voices for one person is waved through by a new entry."""
     assert set(lesson.KNOWN_GAPS) <= set(range(3, 7)), "only lessons from before these rules may stand here"
+
+
+def test_lesson_four_has_no_allowance_for_a_join_or_a_shared_voice(tmp_path: Path) -> None:
+    """The edition 1.1 model allowance must not restore the retired sound gaps."""
+    body = f"<table>{row('Mariia', 'a', 'Хто там?')}{row('Andrii', 'b', 'Це я!')}</table>"
+    page = built(tmp_path, body, 4)
+    about = {"a": {"voice": "computer-Leda", "joined": "yes"}, "b": {"voice": "computer-Leda"}}
+    faults = lesson.lesson_faults(page, about)
+    assert any("joined" in fault.reason for fault in faults)
+    assert any("same voice" in fault.reason for fault in faults)
