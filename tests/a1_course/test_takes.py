@@ -199,22 +199,31 @@ def test_a_man_who_plays_a_boy_is_left_to_the_listener(studio: Studio, tmp_path:
     """Defect class: every take with the boy is refused, because he sounds like a woman; or nobody hears of the doubt."""
     studio.record("talk-1", (ASKS, WOMAN), 0.3, (SAYS, WOMAN))
     [take] = cut(studio, tmp_path, job("talk", ("Boy", ASKS), ("Olena", SAYS)))
-    assert (take.faults, take.doubts) == ([], ["line 1 of Boy (Puck) sounds like a woman"])
+    assert (take.faults, take.doubts) == ([], ["line 1 of Boy (Puck) may be a woman"])
 
 
-@pytest.mark.parametrize(
-    ("hertz", "colour", "man"),
-    [
-        (107, "8.7 2.3 -2.7 1.6 -0.2 1.9 0.2 1.2 -1.0 0.1 0.3 -1.5 0.0 -0.1 -0.8 -0.7 0.3 -0.9 -0.3 -0.3", True),
-        (200, "11.7 4.5 2.0 1.3 -1.1 2.3 -1.3 0.5 -1.0 -1.6 -1.1 -0.1 -0.5 -1.5 -0.1 -1.3 -1.0 -0.5 -0.7 0.0", False),
-        (233, "10.6 1.7 -1.1 -0.1 0.2 1.4 -0.6 0.8 -0.9 -1.1 -0.3 0.8 -0.9 -0.5 -0.4 -1.1 -1.6 -0.4 -1.2 -0.7", False),
-    ],
-    ids=["Puck", "Leda", "a woman in the place of Puck"],
-)
-def test_real_voices_are_told_apart(hertz: float, colour: str, man: bool) -> None:
-    """Defect class: weights in a wrong order or with a wrong sign let a woman pass for a man. The numbers were measured on three drafts."""
-    side = takes.manly(hertz, map(float, colour.split()))
-    assert (side > takes.WRONG_SIDE, side < -takes.WRONG_SIDE) == (man, not man)
+def test_real_voices_are_told_apart() -> None:
+    """Defect class: a wrong weight or limit lets the other person speak a line, or an unclear voice passes in silence. The
+    pitch and the colour of each line were measured on drafts and on recordings of the lessons."""
+    dad = (107, "8.7 2.3 -2.7 1.6 -0.2 1.9 0.2 1.2 -1.0 0.1 0.3 -1.5 0.0 -0.1 -0.8 -0.7 0.3 -0.9 -0.3 -0.3")
+    olena = (200, "11.7 4.5 2.0 1.3 -1.1 2.3 -1.3 0.5 -1.0 -1.6 -1.1 -0.1 -0.5 -1.5 -0.1 -1.3 -1.0 -0.5 -0.7 0.0")
+    woman_for_andrii = (233, "10.6 1.7 -1.1 -0.1 0.2 1.4 -0.6 0.8 -0.9 -1.1 -0.3 0.8 -0.9 -0.5 -0.4 -1.1 -1.6 -0.4 -1.2 -0.7")
+    high_puck = (248, "12.7 1.0 0.4 -1.2 -1.9 -0.1 -0.2 -0.2 -0.9 0.4 -0.4 -1.4 -0.6 -1.2 -2.1 -1.0 -0.6 -1.2 0.2 0.0")
+    unclear = (185, "2.6 5.1 2.6 -0.8 -2.8 0.2 0.9 -1.3 -0.7 0.8 -0.1 0.6 0.1 0.5 -0.1 -0.2 0.6 -0.9 -0.4 0.1")
+
+    def judged(who: str, measured: tuple[int, str]) -> tuple[list[str], list[str]]:
+        take = Take(job("talk", (who, ASKS)), 1, Path("talk-1.wav"))
+        take.pitches, take.colours = [measured[0]], [[*map(float, measured[1].split())]]
+        takes.check_voices(take)
+        return take.faults, take.doubts
+
+    for who, measured in (("Andrii", dad), ("Olena", olena), ("Andrii", high_puck)):
+        assert judged(who, measured) == ([], [])
+    assert judged("Andrii", woman_for_andrii) == (["line 1 of Andrii (Puck) sounds like a woman"], [])
+    assert judged("Boy", woman_for_andrii) == ([], ["line 1 of Boy (Puck) may be a woman"])
+    for man in (dad, high_puck):
+        assert judged("Olena", man) == (["line 1 of Olena (Leda) sounds like a man"], [])
+    assert judged("Olena", unclear) == ([], ["line 1 of Olena (Leda) may be a man"])
 
 
 def test_a_take_with_an_old_text_or_voice_is_refused(studio: Studio, tmp_path: Path) -> None:
@@ -266,11 +275,12 @@ def test_packs_keep_the_conversations_apart_and_in_order(
     for name in ("one", "two", "three"):
         studio.record(f"{name}-1", (ASKS, MAN), 0.3, (SAYS, WOMAN))
     made = cut(studio, tmp_path, *jobs)
+    made[1].doubts.append("line 2 may be a man")
     takes.packs(made, tmp_path / "packs")
     alone = sum(len(takes.pieces(take)[0]) / RATE for take in made[:2])
     assert seconds(tmp_path / "packs/pack-1/l04-1.mp3") == pytest.approx(alone + 2, abs=0.05)
     text = (tmp_path / "packs/pack-1/lines.md").read_text(encoding="utf-8")
-    places = [text.index(part) for part in ("l04-1.mp3", "1 of l04-1.mp3: one", "A street.", f"1. Andrii: {ASKS} (Way 1.)", "2 of l04-1.mp3: two")]
+    places = [text.index(part) for part in ("l04-1.mp3", "1 of l04-1.mp3: one", "A street.", f"1. Andrii: {ASKS} (Way 1.)", "2 of l04-1.mp3: two", "Listen closely: line 2 may be a man.")]
     assert places == sorted(places)
     assert "three" not in text
     assert "l04-2.mp3: three" in (tmp_path / "packs/pack-2/lines.md").read_text(encoding="utf-8")

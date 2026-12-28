@@ -56,12 +56,13 @@ FASTEST, SLOWEST = 0.035, 0.30  # seconds for each letter of a line
 CHILDREN = {"Boy", "Girl"}  # a man who plays a boy sounds like a woman, so only a listener can tell
 MEN, WOMEN = {"Puck"}, {"Leda", "Zephyr", "Sulafat", "Gacrux", "Aoede", "Autonoe", "Despina"}  # the voices it was tried on
 # Weights of the pitch and of the 20 numbers of ``colour``: above zero a man speaks, below it a woman. Found by linear
-# discriminant analysis of 268 lines of those voices. A line must lie this far on the wrong side to be refused.
+# discriminant analysis of 407 lines, 139 of them from the lessons, where Puck often reads as high as a woman.
 MANLY = (
-    -1.555, 0.074, -1.308, 0.316, 0.787, -1.136, 0.014, -0.345, -1.466, 0.142, 1.212,
-    1.438, -4.246, 2.749, 0.926, -0.160, 0.796, 0.314, -4.467, 5.270, 0.101,
+    -0.382, 0.010, -0.608, -0.023, 0.579, -0.554, 0.498, 0.012, -1.640, 0.405, 1.126,
+    0.639, -1.566, 1.668, 0.079, -0.712, 0.781, 1.022, -2.338, 3.389, -0.754,
 )  # fmt: skip
-MANLY_START, WRONG_SIDE = 14.35, 4.0
+# A line this far on the wrong side is refused; one that is not even this far on its own side is for the listener.
+MANLY_START, WRONG_SIDE, OWN_SIDE = 6.26, -4.0, 1.0
 
 LONGEST_FILE, MOST_FILES, BETWEEN = 9, 7, 2.0  # conversations in a file, files in a pack, seconds between conversations
 ROWS = 10  # conversations on one picture
@@ -346,15 +347,19 @@ def manly(hertz: float, colour: Any) -> float:
 
 
 def check_voices(take: Take) -> None:
-    """A line of a man that a woman says, or the reverse. It needs no other take."""
+    """A line of a man that a woman says, or the reverse. It needs no other take. A high voice of a man is close to a
+    woman's, so between a clear yes and a clear no the listener decides."""
     for i, (line, hertz, tone) in enumerate(zip(take.job["lines"], take.pitches, take.colours, strict=True), 1):
         voice = take.job["voices"].get(line["speaker"], "")
-        who = f"line {i} of {line['speaker']} ({voice})"
+        who, other = f"line {i} of {line['speaker']} ({voice})", "woman" if voice in MEN else "man"
         if voice not in MEN | WOMEN or not hertz:
             take.doubts.append(f"{who}: nobody checked whether a man or a woman speaks")
-        elif (manly(hertz, tone) if voice in MEN else -manly(hertz, tone)) < -WRONG_SIDE:
-            where = take.doubts if line["speaker"] in CHILDREN else take.faults
-            where.append(f"{who} sounds like a {'woman' if voice in MEN else 'man'}")
+            continue
+        side = manly(hertz, tone) if voice in MEN else -manly(hertz, tone)
+        if side < WRONG_SIDE and line["speaker"] not in CHILDREN:
+            take.faults.append(f"{who} sounds like a {other}")
+        elif side < OWN_SIDE:
+            take.doubts.append(f"{who} may be a {other}")
 
 
 # ---------- Choosing ----------
@@ -481,6 +486,8 @@ def packs(takes: list[Take], folder: Path) -> None:
                 sound += [numpy.zeros(round(BETWEEN * RATE) if k > 1 else 0), pieces(take)[0]]
                 scene = take.job.get("scene", "").split(" Standard Ukrainian.")[0]
                 text += [f"### Conversation {k} of {name}: {take.job['name']}", "", f"Scene: {scene}", ""]
+                if take.doubts:
+                    text += [f"Listen closely: {'; '.join(take.doubts)}.", ""]
                 for i, line in enumerate(take.job["lines"], 1):
                     text.append(f"{i}. {line['speaker']}: {line['text']} ({line.get('style', '')})")
                 text.append("")
