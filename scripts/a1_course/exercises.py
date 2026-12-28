@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 from scripts.a1_course.page import ACUTE, CYRILLIC, Component, Exercise, Fault, Page, letter_cards, plain, strings
@@ -38,6 +38,9 @@ IN_ENGLISH = {
 }
 GUIDE = "HandwritingGuide"  # teaches how the letters of a handwriting practice are written
 WITHOUT_KEY = {"DialogueBox", "WatchAndRepeat", "Handwriting"}  # may also stand in the text of the lesson
+# The button above a conversation in a table. It belongs to the table, never to the exercise that stands before it: the
+# exercises “talk” and “order” hold the recording of their conversation in their own data.
+TABLE_BUTTON = "WholeConversation"
 # What sends the learner to a recording. “How do you ask to hear the question again?” does not.
 LISTENS = re.compile(r"\b(?:listen|recordings?|audio|play button|press play|you(?:[’']ll)?(?: \w+)? hear)\b", re.I)
 HOLDS = ("questions", "items", "pairs", "groups", "exchanges", "lines", "sounds")  # what an exercise is made of
@@ -418,6 +421,10 @@ def exercise_faults(page: Page, unit: int, meanings: dict[str, str], quiet: Quie
     words_of = {card["lower"]: card.get("key_word") or "" for card in letter_cards(page)}
     sentences = quiet.sentences if isinstance(quiet, PrintedOnly) else frozenset()
     in_print = 0
+    exercises = [
+        replace(exercise, parts=[part for part in exercise.parts if part.name != TABLE_BUTTON])
+        for exercise in page.exercises
+    ]
 
     def quiet_here(text: str) -> bool:
         """A letter is heard in the word of its card, so without that recording the letter has none either."""
@@ -443,9 +450,9 @@ def exercise_faults(page: Page, unit: int, meanings: dict[str, str], quiet: Quie
         if printed and (listens := LISTENS.search(_wrapped(exercise))):
             yield f"“{printed[0]}” has no recording, but the exercise says “{listens[0]}”; no text in it may tell the learner to listen"
 
-    faults = [Fault(page.lesson, exercise.title, reason) for exercise in page.exercises for reason in of(exercise)]
+    faults = [Fault(page.lesson, exercise.title, reason) for exercise in exercises for reason in of(exercise)]
     aloud = RULES.keys() - {"WatchAndRepeat", "Handwriting"}
-    total = sum(any(part.name in aloud for part in exercise.parts) for exercise in page.exercises)
+    total = sum(any(part.name in aloud for part in exercise.parts) for exercise in exercises)
     if 3 * in_print > total:
         reason = f"{in_print} of {total} exercises leave sentences in print; at most a third may"
         faults.append(Fault(page.lesson, "exercises", reason))
