@@ -246,3 +246,4 @@ The owner decided the new conversations. The lesson was reworked as one whole, s
 | Tables of the conversations | The button for the whole stands above the lines | It stands below them | First the lines, then the whole. |
 | до́брий, до́бре, магази́н, Будь ла́ска!, суп | Computer voice, or another person | Anna Ohoiko | Her recordings come first. |
 | Sounds of lessons 1 and 2 | Six files played from there | Files of this lesson | The lesson goes online first. |
+| Part 5, the last line | {До поба́чення!} without its English | “Goodbye!” directly after it | Every line has its meaning beside its button. |

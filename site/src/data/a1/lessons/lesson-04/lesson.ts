@@ -442,7 +442,7 @@ export const lesson: Lesson = {
         { p: 'The shop assistant wants to know if he’d like anything else. {assistant-is-that-all} “Is that all?”' },
         { p: 'Andrii remembers the juice. {andrii-and-juice} “And juice.” **і** means “and”. It adds one thing to another, as in **ма́ма і та́то**, “mum and dad”.' },
         { p: 'The shop assistant puts both on the counter. {assistant-here} “Here’s the bread, and here’s the juice.” You say **ось** as you point to something close by or hand it over. You know **а** from lesson 2. Here it moves on from the bread to the juice.' },
-        { p: 'Andrii picks up his shopping. {diakuiu-do-pobachennia} “Thank you! Goodbye!” The shop assistant says goodbye too. {assistant-goodbye}' },
+        { p: 'Andrii picks up his shopping. {diakuiu-do-pobachennia} “Thank you! Goodbye!” The shop assistant says goodbye too. {assistant-goodbye} “Goodbye!”' },
         { p: '**До поба́чення!** is the usual goodbye in a shop, a bank or a hotel. The words mean “until we meet again”. One of the letters comes later in the course. You can learn the phrase by ear, just as you did with **Дя́кую!**' },
         { p: 'And here’s the whole conversation, from hello to goodbye.' },
         { table: dialogue(shop), conversation: shopConversation },
