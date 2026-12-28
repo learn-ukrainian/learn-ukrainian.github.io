@@ -119,12 +119,22 @@ class Turn:
     own: bool = False  # the learner's own line in a role-play, which may be silent
 
 
+def _whole_below(page: Page, table: Tag, turns: list[Turn]) -> str | None:
+    """The recording whose button is the next one below this table in the same part of the lesson, if it says all of these
+    lines. Tables of one recording share the button below the last of them."""
+    below, part = {id(tag) for tag in table.find_all_next("astro-island")}, table.find_parent("section")
+    whole = next((c for c in page.components
+                  if c.name == "WholeConversation" and id(c.html) in below and c.html.find_parent("section") is part), None)  # fmt: skip
+    said = f" {_letters(str(whole.props.get('text') or ''))} " if whole else ""
+    return str(whole.props["url"]) if whole and all(f" {_letters(turn.text)} " in said for turn in turns) else None
+
+
 def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[str, list[Turn]]]:
     """Each conversation and its place: a DialogueBox, or rows of speaker, Ukrainian and English in the tables of an
     exercise or of a whole part of the lesson, whose smaller headings only divide the scene. A row may lack the English
     when its speaker is known or has it elsewhere on the page. “Nina reads” in the place of a name is Nina. A table with
-    a head compares words. The take check uses ``by_playback`` to keep each table with its own whole recording
-    separate and skip a speaking exercise that explicitly opts out."""
+    a head compares words. The take check uses ``by_playback`` to keep each table with its own whole recording, above it
+    or with ``linesFirst`` below it, separate and skip a speaking exercise that explicitly opts out."""
 
     def english(cell: Tag) -> bool:
         return bool(re.search("[A-Za-z]", cell.get_text())) and not CYRILLIC.search(cell.get_text())
@@ -153,6 +163,8 @@ def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[st
         name(c[0].get_text()) for _, rows in tables for c in rows if len(c) == 3 and c[2].get_text().strip()
     }
     scenes: dict[str, list[Turn]] = {}
+    takes: dict[str, tuple[str, list[Turn]]] = {}  # by the recording below the tables
+    lines_first = page.soup.select_one("[data-lines-first]") is not None
     for table, rows in tables:
         turns = [
             Turn(who, c[1].get_text(), tuple(str(b["data-say"]) for b in c[1].select("button[data-say]")), c[1])
@@ -160,7 +172,11 @@ def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[st
             if (who := name(c[0].get_text())) in speakers
         ]
         heading = table.find_previous(HEADINGS)
-        if by_playback and turns:
+        if by_playback and turns and lines_first and (whole := _whole_below(page, table, turns)):
+            place = " ".join(heading.get_text().split()) if heading else "top of the page"
+            takes.setdefault(whole, (place, []))[1].extend(turns)
+            continue
+        if by_playback and turns and not lines_first:
             preceding = table.find_previous_sibling()
             if preceding and preceding.css.match("div.row") and preceding.select_one("button[data-whole][data-say]"):
                 yield " ".join(heading.get_text().split()) if heading else "top of the page", turns
@@ -169,6 +185,7 @@ def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[st
             heading = table.find_previous("h2") or heading
         place = " ".join(heading.get_text().split()) if heading else "top of the page"
         scenes.setdefault(place, []).extend(turns)
+    yield from takes.values()
     yield from ((place, turns) for place, turns in scenes.items() if turns)
 
 

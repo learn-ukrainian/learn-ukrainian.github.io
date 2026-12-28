@@ -682,3 +682,12 @@ Without whole-conversation playback, the check groups table lines by part as bef
 For a speaking exercise, #14959 passes the lesson's `conversation` setting through to the rendered
 `DialogueBox`. The single-take check skips a talk when that rendered setting is `false`. The lines of the speaker
 “You” may be silent there, because the learner says them. Every other line still needs its recording.
+
+**The lines come first.** A learner meets each line of a conversation alone, with its own sound button, and only then the
+button for the whole. A lesson gets this order with `linesFirst: true` in its data: the button then stands below its table.
+When one recording spans several tables, put `conversation` on the last of them. The check (`scripts/a1_course/pieces.py`)
+compares the recording with the lines before the button once from left to right and names each line that is missing there or
+has no sound button of its own before the button. A `talk` exercise follows the same rule, also when its button plays line
+after line: its lines have their buttons before it, and its recording says nothing beyond them. Whether each line also has
+its English before the button is a question for the closing reading. When every lesson has the switch, it goes and this
+order stays.
