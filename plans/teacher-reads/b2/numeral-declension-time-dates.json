@@ -1,0 +1,52 @@
+{
+  "page": "b2/numeral-declension-time-dates",
+  "fingerprint": "sha256-v2-b64:oFsZbfZQpwqRjWdK2LsDwxxcvHYfB8smMQ2QPcegqog",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "a9dab9ce6cf62e66ad443a253adb470d4f08d7283aa25ec90b318249c6bc4569",
+  "model": "gemini-4-neon",
+  "date": "2026-12-28",
+  "recordings_checked": false,
+  "could_count": 11,
+  "about_plan": [
+    "Plan references cite 'State Standard 2024: B2 SS 4.1.3 (verb forms), SS 4.2 (word formation)', which do not match a numeral-declension/time/dates grammar module."
+  ],
+  "must": [
+    {
+      "place": "Складіть календарне речення, item 6",
+      "issue": "The repaired word-order item accepts only «У розмові 8:30 — це пів на дев’яту.» and has no hint, so it wrongly rejects the equally natural, normative sentence built from the exact same tiles («У розмові пів на дев’яту — це 8:30.»), which directly mirrors the lesson’s own wording («пів на дев'яту означає 8:30»). Add a disambiguating hint (for example, «Спочатку цифри, потім розмовна форма.»), just as items 1, 5 and 7 do.",
+      "status": "repaired",
+      "added": "Спочатку цифри, потім розмовна форма.",
+      "proof": "Question 6 now has the hint «Спочатку цифри, потім розмовна форма.», as the other questions have hints. So only «У розмові 8:30 — це пів на дев’яту.» fits the task. Solved right and wrong on the built page.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0,
+      "added_before": [
+        0,
+        0
+      ]
+    },
+    {
+      "place": "Оголошення з датами, item 7",
+      "issue": "The newly surfaced explanation contradicts itself by asking the instrumental question «яким числом?» (орудний відмінок) while labeling the answer «родовий» (whose question is «якого числа?»). Furthermore, «датовано» («датувати») governs the instrumental case («тридцять першим грудня», attested consistently in GRAC: «Документ датовано другим червня», «датовано третім грудня», «датовано п'ятим травня», «датовано десятим квітня», «Лист датований першим квітня», with zero GRAC hits for «датовано/датований» + genitive ordinal), so the keyed answer «тридцять першого» is ungrammatical and the normative form «тридцять першим» is missing from the options. Either change the key, options and explanation to instrumental («тридцять першим»), or replace «датовано» with a genitive-governing frame (e.g., «від ____ грудня») and align the explanation question to «якого числа?».",
+      "status": "repaired",
+      "proof": "The key is now «тридцять першим», the genitive left the options and the explanation reads «Датовано яким числом? - орудний.». The lesson itself writes «датовано п'ятим червня» (module.md line 56); GRAC has «датовано десятим квітня» and «датовано 20 числом».",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    }
+  ],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:HnRE0dhKza5nmqFOkkv85tBZeB883pzXy6lQ-2UthPQ\", \"plan_sha256\": \"a9dab9ce6cf62e66ad443a253adb470d4f08d7283aa25ec90b318249c6bc4569\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Складіть календарне речення, item 6\", \"issue\": \"The repaired word-order item accepts only «У розмові 8:30 — це пів на дев’яту.» and has no hint, so it wrongly rejects the equally natural, normative sentence built from the exact same tiles («У розмові пів на дев’яту — це 8:30.»), which directly mirrors the lesson’s own wording («пів на дев'яту означає 8:30»). Add a disambiguating hint (for example, «Спочатку цифри, потім розмовна форма.»), just as items 1, 5 and 7 do.\", \"quote\": \"У розмові 8:30 — це пів на дев’яту.\"}, {\"place\": \"Оголошення з датами, item 7\", \"issue\": \"The newly surfaced explanation contradicts itself by asking the instrumental question «яким числом?» (орудний відмінок) while labeling the answer «родовий» (whose question is «якого числа?»). Furthermore, «датовано» («датувати») governs the instrumental case («тридцять першим грудня», attested consistently in GRAC: «Документ датовано другим червня», «датовано третім грудня», «датовано п'ятим травня», «датовано десятим квітня», «Лист датований першим квітня», with zero GRAC hits for «датовано/датований» + genitive ordinal), so the keyed answer «тридцять першого» is ungrammatical and the normative form «тридцять першим» is missing from the options. Either change the key, options and explanation to instrumental («тридцять першим»), or replace «датовано» with a genitive-governing frame (e.g., «від ____ грудня») and align the explanation question to «якого числа?».\", \"quote\": \"Повідомлення датовано ____ грудня. [choice: тридцять першого / тридцять перше / тридцять першому / тридцять один] -> тридцять першого (Датовано яким числом? - родовий.)\"}], \"could\": [{\"place\": \"Дата керує родовим, item 12\", \"issue\": \"The new explanation calls «трьох» «родовий множини», but cardinal «три» has no singular/plural distinction in ULIF («числівник кількісний») or school grammar (Avramenko, Grade 6); «трьох» is simply «родовий відмінок» of the cardinal numeral, while «років» is genitive plural.\"}, {\"place\": \"Дата керує родовим, item 8\", \"issue\": \"The new explanation asks «Документ якого року?», whereas in «Довідка стосується дві тисячі двадцять четвертого року» genitive is governed by the verb «стосуватися» («стосується чого? / якого року?»).\"}, {\"place\": \"Оголошення з датами, item 4\", \"issue\": \"The new explanation («З дев'ятої до сімнадцятої - найпрозоріша модель інтервалу.») makes distractor «з; по» sound merely stylistic, whereas «по сімнадцятої» is ungrammatical because «по» governs the accusative («по сімнадцяту»), not the genitive.\"}, {\"place\": \"Rules of the lesson (unchanged)\", \"issue\": \"In the 14:30 table row («у розмові рахуємо дванадцятигодинно»), «дванадцятигодинно» is unattested in VESUM, ULIF and heritage sources (as is «годинно»; VESUM/ULIF attest only the adjective «дванадцятигодинний»); prefer «у розмові користуємося дванадцятигодинним форматом». Also, «об - перед голосним або для милозвучності» is looser than СУМ-20 (mirror) for temporal «об» («тільки перед голосним», e.g., «об одинадцятій») and could invite non-standard «об» before consonants.\"}]}\n{\"fingerprint\": \"sha256-v2-b64:1o7PtG8hpoF0cO7Ep-ZDXpsfbu48_CvijGkVFiE2K0k\", \"plan_sha256\": \"a9dab9ce6cf62e66ad443a253adb470d4f08d7283aa25ec90b318249c6bc4569\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Дата керує родовим, item 12: explanation says «родовий множини» for the blank «трьох», whereas cardinal «три» has no number category in ULIF (only case); naming «родовий відмінок» for the numeral (with genitive plural «років») would be morphologically exact.\", \"Оголошення з датами, item 30: explanation «Перед одинадцятій природно об.» is slightly soft for a mandatory choice before a vowel-initial ordinal; «потрібно» or «уживаємо» states the rule more clearly.\", \"Changed fill-in items and explanations: straight (') and curly (’) apostrophes are mixed (including inside item 29 of «Оголошення з датами»: «дев'ятої» in the sentence vs «дев’ятої» in the explanation), and explanations use ASCII hyphens (-) instead of em-dashes (—).\"], \"about_plan\": [\"Plan references cite 'State Standard 2024: B2 SS 4.1.3 (verb forms), SS 4.2 (word formation)', which do not match a numeral-declension/time/dates grammar module.\"]}\n{\"fingerprint\": \"sha256-v2-b64:0uWsPHQi4kan768sKOFH94eUJqDw386PWpyRlMnRK4M\", \"plan_sha256\": \"a9dab9ce6cf62e66ad443a253adb470d4f08d7283aa25ec90b318249c6bc4569\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Складіть календарне речення (речення 6 і 7)\", \"note\": \"У підказках «Спочатку цифри, потім розмовна форма.» та «Спочатку час, потім місце.» велика літера в «У» й «Зустрінемося» вже фіксує початок речення, але для єдності з реченнями 1–5 і 8 можна уточнити «Після «У розмові»…» / «Після першого слова…», щоб учень не вагався щодо першої позиції.\"}, {\"place\": \"Дата керує родовим (пункт 12)\", \"note\": \"У поясненні «Упродовж скількох років? - родовий множини.» для самого кількісного числівника «три» («трьох») точніше «родовий відмінок», бо в УЛІФ числівник «три» відмінюється за відмінками без категорії числа (у множині стоїть іменник «років»).\"}, {\"place\": \"Дата керує родовим / Оголошення з датами (пояснення)\", \"note\": \"Варто уніфікувати типографіку пояснень із «Підсумком», «Складіть календарне речення» та пунктом 29: замінити дефіс «-» на тире «—» і прямий апостроф «'» на «’».\"}]}\n{\"fingerprint\": \"sha256-v2-b64:oFsZbfZQpwqRjWdK2LsDwxxcvHYfB8smMQ2QPcegqog\", \"plan_sha256\": \"a9dab9ce6cf62e66ad443a253adb470d4f08d7283aa25ec90b318249c6bc4569\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Складіть календарне речення (instruction)\", \"quote\": \"Узгоджене означення ставте перед іменником.\", \"issue\": \"The added sentence is grammatically and normatively correct (all five words verified in VESUM with no Russian shadow; direct word order matches Заболотний, 8 клас, 2025, с. 107 and Глазова, 11 клас, 2019, §23, с. 99), does not conflict with any of the eight sentences, and together with the item hints leaves each of the eight sentences with exactly one accepted normative order (including цього року and біля головного входу). Because «узгоджене означення» is L1 school syntax terminology (not in PULS CEFR A1–C1 or this module's plan vocabulary), adding a brief parenthetical example (e.g., головного входу, цього року) would make it immediately transparent to L2 B2 learners without losing precision.\"}]}",
+  "response_sha256": "6e96edc6852884332cb99d6e4262dc66edb30a2bfb96b535f21d3f56d1f5af87",
+  "must_count": 2,
+  "before_fingerprint": "sha256-v2-b64:HnRE0dhKza5nmqFOkkv85tBZeB883pzXy6lQ-2UthPQ",
+  "writer": "claude-opus-5-6",
+  "recorded_at": "2026-12-28T09:21:12Z",
+  "step_timestamps": {
+    "teacher_read": "2026-12-28T09:21:12Z",
+    "teacher_reread": "2026-12-28T11:36:52Z"
+  }
+}

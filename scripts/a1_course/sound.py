@@ -24,12 +24,14 @@ from bs4.element import Tag
 
 from scripts.a1_course import vowels
 from scripts.a1_course.exercises import PrintedOnly, completed, picture_text
-from scripts.a1_course.page import ACUTE, CYRILLIC, EXERCISE, HEADINGS, Fault, Page, plain
+from scripts.a1_course.page import ACUTE, CYRILLIC, EXERCISE, HEADINGS, Fault, Page, plain, read_page
 from scripts.a1_course.ukrainian import APOSTROPHE, WHOLE_WORD, page_words, words
 
 RATE = 16_000
 GAP_RATE = 24_000
+FRAME_MS = 5
 JOIN_MS = 20
+MAX_PAUSE_MS = 700
 LONGEST_WAIT = 0.35  # seconds before the word starts
 LOUDER = 5.0  # dB from the middle of the lesson
 CUT = -25.0  # dB: a whole recording begins and ends much quieter than its loudest moment
@@ -102,6 +104,7 @@ def _labels(page: Page) -> Iterator[tuple[str, str]]:
 # The people of the course.
 MEN = {"Andrii", "Dad", "Ivan", "Pavlo", "Dmytro", "Marko", "Denys", "Boy", "Man"}
 WOMEN = {"Olena", "Mariia", "Nina", "Mum", "Vira", "Oksana", "Anna", "Girl", "Woman", "Editor"}
+LEARNER = "You"
 READS = re.compile(r" (?:reads|says|asks|answers|writes)$")
 
 
@@ -113,6 +116,7 @@ class Turn:
     text: str
     addresses: tuple[str, ...]
     cell: Tag | None = None
+    own: bool = False  # the learner's own line in a role-play, which may be silent
 
 
 def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[str, list[Turn]]]:
@@ -130,11 +134,13 @@ def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[st
 
     for part in page.components:
         if part.name == "DialogueBox" and not (by_playback and part.props.get("conversation") is False):
-            lines = part.props.get("exchanges") or []
-            yield (
-                part.place,
-                [Turn(name(x.get("speaker") or ""), x.get("text") or "", (x.get("audioUrl") or "",)) for x in lines],
-            )
+            role_play = part.props.get("conversation") is False
+            turns = []
+            for line in part.props.get("exchanges") or []:
+                who = name(line.get("speaker") or "")
+                sounds = (line.get("audioUrl") or "",)
+                turns.append(Turn(who, line.get("text") or "", sounds, own=role_play and who == LEARNER))
+            yield part.place, turns
     tables = [
         (table, [cells for row in table.find_all("tr") if len(cells := row.find_all("td")) in (2, 3)])
         for table in page.soup.select("main table")
@@ -199,6 +205,19 @@ def recordings(page: Page) -> dict[str, str]:
     return chosen
 
 
+def _played_elsewhere(page: Page, dist: Path, addresses: set[str]) -> set[str]:
+    """Those of the addresses that the built page of another lesson plays. Naming a file is not playing it."""
+    found: set[str] = set()
+    for path in sorted(dist.glob("a1/lesson-*/index.html")) if addresses else ():
+        number = path.parent.name.removeprefix("lesson-")
+        if not number.isdecimal() or int(number) == page.lesson:
+            continue
+        text = path.read_text(encoding="utf-8")
+        if any(address in text for address in addresses - found):  # parsing every page would be slow
+            found |= addresses & recordings(read_page(path, int(number))).keys()
+    return found
+
+
 def compared(page: Page, word: dict[str, str]) -> list[tuple[str, str]]:
     """Compare every near pair in one exercise, even in questions with different options."""
     found: dict[tuple[str, str], None] = {}
@@ -232,21 +251,25 @@ def _samples(path: Path, *rates: int) -> list[Any]:
     return [numpy.concatenate(parts) if parts else numpy.zeros(0) for parts in blocks]
 
 
-def _gap_ms(samples: Any) -> int:
-    """The audit's --sound rule: successive 5 ms frames of digital silence strictly inside the speech."""
+def gaps(samples: Any) -> list[tuple[int, int]]:
+    """Start and length in ms of each run of silent 5 ms frames strictly inside the speech."""
     import numpy
 
-    size = GAP_RATE // 200
+    size = GAP_RATE * FRAME_MS // 1000
     if len(samples) < size:
-        return 0
+        return []
     frames = samples[: len(samples) // size * size].reshape(-1, size)
     level = numpy.sqrt(numpy.mean(frames**2, axis=1))
     active = numpy.flatnonzero(level > numpy.max(numpy.abs(samples)) * 0.0126)
     if len(active) < 2:
-        return 0
+        return []
     quiet = level[active[0] : active[-1]] < 3e-6
     cuts = numpy.flatnonzero(numpy.diff(numpy.r_[False, quiet, False]))
-    return 5 * int(numpy.max(cuts[1::2] - cuts[::2], initial=0))
+    return [(FRAME_MS * int(active[0] + start), FRAME_MS * int(end - start)) for start, end in cuts.reshape(-1, 2)]
+
+
+def _gap_ms(samples: Any) -> int:
+    return max((length for _, length in gaps(samples)), default=0)
 
 
 @lru_cache(maxsize=512)
@@ -255,7 +278,46 @@ def _old_gap(path: Path, digest: str) -> int:
     return _gap_ms(_samples(path, GAP_RATE)[0])
 
 
-def join_faults(page: Page, dist: Path, facts: dict[str, Any]) -> list[Fault]:
+def conversation_raw(address: str, digest: str, row: dict[str, str], *, line: bool = False) -> str | None:
+    """Only a whole take can prove a pause, only a line cut from it can prove a quiet tail."""
+    raw = row.get("raw_sha256", "")
+    if (
+        Path(address).stem.startswith("conversation-") != line
+        and row.get("way") == "conversation"
+        and row.get("sha256") == digest
+        and re.fullmatch("[0-9a-f]{64}", raw)
+    ):
+        return raw
+    return None
+
+
+def _proven_pauses(path: Path, proof: Any, raw: str) -> bool:
+    """Every MP3 run must fit a raw pause containing a cut, allowing one frame at either edge."""
+    if not isinstance(proof, dict) or proof.get("raw_sha256") != raw:
+        return False
+    trim, pauses = proof.get("trim_ms"), proof.get("pauses")
+    if type(trim) is not int or trim < 0 or not isinstance(pauses, list):
+        return False
+    spans = []
+    for pause in pauses:
+        if not isinstance(pause, dict):
+            return False
+        first, duration, cut = (pause.get(key) for key in ("start_ms", "length_ms", "cut_ms"))
+        if type(first) is not int or type(duration) is not int or type(cut) is not int:
+            return False
+        if first < 0 or not JOIN_MS <= duration <= MAX_PAUSE_MS or not first <= cut < first + duration:
+            return False
+        spans.append((first, first + duration))
+    runs = [(start + trim, length) for start, length in gaps(_samples(path, GAP_RATE)[0]) if length >= JOIN_MS]
+    return bool(runs) and all(
+        any(first - FRAME_MS <= start and start + length <= end + FRAME_MS for first, end in spans)
+        for start, length in runs
+    )
+
+
+def join_faults(
+    page: Page, dist: Path, facts: dict[str, Any], register: dict[str, dict[str, str]] | None = None
+) -> list[Fault]:
     """A signed fact belongs only to its own bytes. Missing files and stale receipts fail in sound_faults."""
     faults = []
     for address in recordings(page):
@@ -268,6 +330,11 @@ def join_faults(page: Page, dist: Path, facts: dict[str, Any]) -> list[Fault]:
         if fact.get("sha256") != digest or type(gap) is not int or gap < 0:
             gap = _old_gap(path, digest)
         if gap >= JOIN_MS:
+            row = (register or {}).get(address.removeprefix("/"), {})
+            raw = conversation_raw(address, digest, row)
+            proof = fact.get("raw_pauses")
+            if raw and fact.get("sha256") == digest and gap <= MAX_PAUSE_MS and _proven_pauses(path, proof, raw):
+                continue
             faults.append(Fault(page.lesson, address, f"has {gap} ms of digital silence inside, so replace it with one unbroken take"))
     return faults
 
@@ -437,7 +504,8 @@ def stress_notes(facts: dict[str, Any]) -> list[tuple[str, str]]:
 
 
 def sound_verdicts(
-    page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]]
+    page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]],
+    register: dict[str, dict[str, str]] | None = None, notes: list[tuple[str, str]] | None = None,
 ) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
     """Recordings that say something else, and recordings a person must listen to: (address, reason). The person sets
     "listened": true and names the "listener" in the receipt; that settles a doubt, not a recording that is wrong."""
@@ -449,10 +517,15 @@ def sound_verdicts(
     middle = vowels.centres(said.values())
     results: list[tuple[tuple[str, ...], tuple[list[str], list[str]]]]
     computer = {a for a in said if about.get(Path(a).stem, {}).get("source") in COMPUTER_SOURCES}
-    results = [
-        ((a,), vowels.judge(word, fact, middle.get(voice), a in computer, speaker=voice))
-        for a, (voice, word, fact) in said.items()
-    ]
+    results = []
+    for a, (voice, word, fact) in said.items():
+        row = (register or {}).get(a.removeprefix("/"), {})
+        raw = conversation_raw(a, fact.get("sha256", ""), row, line=True)
+        settled: list[str] = []
+        verdict = vowels.judge(word, fact, middle.get(voice), a in computer, speaker=voice, raw=raw, notes=settled)
+        results.append(((a,), verdict))
+        if notes is not None and not verdict[0]:
+            notes.extend((a, reason) for reason in settled)
     pairs = compared(page, {address: word for address, (_, word, _) in said.items()})
     results += [((a, b), vowels.judge_pair(said[a], said[b])) for a, b in pairs]
     results += [((a,), ([], ["nothing says which words it has"])) for a in facts if a not in said]
@@ -467,13 +540,15 @@ def sound_verdicts(
     return wrong, doubtful
 
 
-def said_faults(page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]]) -> list[Fault]:
+def said_faults(
+    page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]], register: dict[str, dict[str, str]] | None = None
+) -> list[Fault]:
     """Recordings that say something else, that a person must listen to, or that nobody has heard: a receipt from
     before this check holds no sounds, and does not count as passed. ``about`` comes from ``sources``."""
     now = {address: facts[address] for address in recordings(page) if address in facts}
     word = {address: _word(address, fact["text"], about) for address, fact in now.items()}
     old = [a for a, fact in now.items() if not _heard(fact, word[a]) and (fact["seconds"] or "word" in fact)]
-    wrong, doubtful = sound_verdicts(page, {a: fact for a, fact in now.items() if a not in old}, about)
+    wrong, doubtful = sound_verdicts(page, {a: fact for a, fact in now.items() if a not in old}, about, register)
     found = [*wrong, *((a, f'a person must listen, then set "listened" and name the "listener" in the receipt: {why}') for a, why in doubtful)]
     if old:
         some = f"{len(old)} of {len(now)}, such as {old[0]}"
@@ -674,5 +749,6 @@ def sound_faults(
     unused = {f"/{path.relative_to(dist)}" for path in (dist / f"audio/a1/lesson-{page.lesson:02d}").glob("*")} - {
         *on_page
     }
-    found += [(address, "is on the site, but nothing on the page plays it") for address in sorted(unused)]
+    unused -= _played_elsewhere(page, dist, unused)
+    found += [(address, "is on the site, but no lesson plays it") for address in sorted(unused)]
     return [Fault(page.lesson, place, reason) for place, reason in found]

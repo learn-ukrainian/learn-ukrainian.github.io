@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import wave
 from collections.abc import Callable
@@ -13,8 +14,9 @@ import numpy
 import pytest
 from lu_machinery.ops import page_state
 
-from scripts.a1_course import check, sound
+from scripts.a1_course import check, recordings, sound, takes
 from scripts.a1_course.page import Fault, Page, read_page
+from tests.a1_course.test_check import island
 
 SITE = Path(__file__).resolve().parents[2] / "site"
 ANNA = "https://www.ukrainianlessons.com/ph-places/"
@@ -210,6 +212,137 @@ def test_a_computer_word_needs_a_reason_and_measured_vowels(
     assert any(f.place == address for f in sound.sound_faults(page, tmp_path, facts, about, [], reasons=reasons))
 
 
+def conversation_take(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, pause: int = 400, inside: int = 0):
+    """Cut a real MP3 from synthetic speech with exact zeros at the indicated positions."""
+    from tests.a1_course.test_takes import ASKS, LETTER, SAYS, WOMAN, Studio, job
+
+    studio = Studio(tmp_path / "raw")
+    name = "lesson-01-door"
+    reply = [("До́бре.", WOMAN), inside / 1000, ("А ти як?", WOMAN)] if inside else [(SAYS, WOMAN)]
+    studio.record(name + "-1", (ASKS, WOMAN), pause / 1000, *reply)
+    raw = studio.folder / f"{name}-1.wav"
+    samples = sound._samples(raw, takes.RATE)[0]
+    start = round(1000 * (0.3 + LETTER * len(takes.letters(ASKS))))
+    per_ms = takes.RATE // 1000
+    for offset, length in [(start, pause), (start + pause + 350, inside)]:
+        samples[per_ms * offset : per_ms * (offset + length)] = 0
+    with wave.open(str(raw), "wb") as out:
+        out.setparams((1, 2, takes.RATE, 0, "NONE", ""))
+        out.writeframes((samples * 32767).astype("<i2").tobytes())
+    take = job(name, ("Nina", ASKS), ("Olena", SAYS)) | {
+        "lesson": "01", "file": raw.name, "sha256": hashlib.sha256(raw.read_bytes()).hexdigest(),
+        "model": "voice", "way": "one take", "at": "2026-12-28",
+    }
+    (studio.folder / "recorded.jsonl").write_text(json.dumps(take) + "\n")
+    monkeypatch.setattr(takes, "model", lambda: studio.hear)
+    monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (says(text) for _, text in rows))
+    audio = tmp_path / "audio/a1"
+    [chosen] = takes.run([take], studio.folder, audio, studio.hear, {name: 1})
+    assert chosen.chosen, chosen.faults
+    rows, absent = recordings.take_rows(take, tmp_path)
+    assert not absent
+    whole = rows[-1]
+    address = "/" + whole["file"]
+    page = read(tmp_path, f'<button data-say="{address}">{ASKS} {SAYS}</button>')
+    facts = sound.listen(page, tmp_path, {}, {})
+    assert facts[address]["gap_ms"] >= 20
+    return page, facts, address, whole, raw
+
+
+@pytest.mark.parametrize("pause", [400, 700])
+def test_pause_at_the_cut_survives_a_receipt_round_trip(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, pause: int) -> None:
+    from tests.a1_course.test_check import ROW, TABLE, facts
+
+    page, _, address, row, raw = conversation_take(tmp_path, monkeypatch, pause)
+    folder = tmp_path / "lesson-01"
+    folder.mkdir()
+    public = tmp_path / "a1/lesson-01"
+    public.mkdir(parents=True)
+    (public / "index.html").write_bytes(page.path.read_bytes())
+    (folder / recordings.REGISTER).write_bytes(recordings.register_bytes([row]))
+    path = folder / "receipt.json"
+    path.write_text(json.dumps({"ukrainian": {**facts(page.path), "phrases": []}}))
+    course = SimpleNamespace(table={"lessons.tsv": [ROW], "words.tsv": TABLE}.__getitem__, LETTERS=[])
+    monkeypatch.setattr(check, "tables", lambda: course)
+    about = {Path(address).stem: {"source": sound.GEMINI, "voice": row["voice"], "uk": sound.recordings(page)[address]}}
+    monkeypatch.setattr(check, "sources", lambda *_: about)
+    monkeypatch.setenv("LEARN_UKRAINIAN_SERVER_ROLE", "main-server")
+    root = str(tmp_path)
+    args = ["1", "--dist", root, "--data", root, "--receipt-dir", root]
+    check.main([*args, "--receipts", "--raw-dir", str(raw.parent)])
+    saved = json.loads(path.read_text())
+    assert check._has_valid_sound_check_run(1, saved)
+    register = {row["file"]: row}
+    receipt = saved["sound"]
+    proof = receipt[address]["raw_pauses"]
+    assert proof["raw_sha256"] == hashlib.sha256(raw.read_bytes()).hexdigest()
+    assert proof["pauses"][0]["length_ms"] == pause
+    assert sound.join_faults(page, tmp_path, receipt, register) == []
+    proof["pauses"][0]["start_ms"] += pause
+    assert sound.join_faults(page, tmp_path, receipt, register)
+
+
+@pytest.mark.parametrize(("early", "late", "allowed"), [(5, 5, True), (10, 0, False), (0, 10, False)])
+def test_a_proven_pause_may_extend_one_frame_at_each_edge(
+    monkeypatch: pytest.MonkeyPatch, early: int, late: int, allowed: bool
+) -> None:
+    # After 50 ms of trimming, the raw pause from 150 to 550 ms falls at 100 to 500 ms in the MP3.
+    samples = numpy.ones(sound.GAP_RATE)
+    samples[(100 - early) * 24 : (500 + late) * 24] = 0
+    monkeypatch.setattr(sound, "_samples", lambda path, rate: [samples])
+    pause = {"start_ms": 150, "length_ms": 400, "cut_ms": 350}
+    proof = {"raw_sha256": "raw", "trim_ms": 50, "pauses": [pause]}
+    assert sound._proven_pauses(Path("conversation.mp3"), proof, "raw") is allowed
+
+
+@pytest.mark.parametrize(("pause", "inside"), [(800, 0), (400, 200)], ids=["too-long", "also-inside-line"])
+def test_a_cut_cannot_excuse_other_zeros(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, pause: int, inside: int) -> None:
+    page, facts, _, row, raw = conversation_take(tmp_path, monkeypatch, pause, inside)
+    register = {row["file"]: row}
+    recordings.prove_pauses(page, facts, register, raw.parent)
+    assert sound.join_faults(page, tmp_path, facts, register)
+
+
+@pytest.mark.parametrize("fault", ["absent", "wrong-checksum", "no-zeros"])
+def test_renewal_must_reread_the_registered_raw_take(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fault: str) -> None:
+    page, facts, address, row, raw = conversation_take(tmp_path, monkeypatch)
+    register = {row["file"]: row}
+    assert recordings.prove_pauses(page, facts, register, raw.parent) == []
+    if fault == "absent":
+        raw.rename(raw.with_suffix(".missing"))
+    elif fault == "wrong-checksum":
+        raw.write_bytes(raw.read_bytes() + b"extra")  # same audio, different bytes
+    else:
+        samples = numpy.frombuffer(raw.read_bytes(), dtype="<i2", offset=44).copy()
+        samples[samples == 0] = 4
+        raw.write_bytes(raw.read_bytes()[:44] + samples.tobytes())
+        recorded = raw.parent / "recorded.jsonl"
+        job = json.loads(recorded.read_text())
+        row["raw_sha256"] = job["sha256"] = hashlib.sha256(raw.read_bytes()).hexdigest()
+        recorded.write_text(json.dumps(job) + "\n")
+    assert recordings.prove_pauses(page, facts, register, raw.parent)
+    assert "raw_pauses" not in facts[address]
+    assert sound.join_faults(page, tmp_path, facts, register)
+
+
+@pytest.mark.parametrize("fault", ["no-row", "phrase", "other-raw", "other-mp3", "no-proof"])
+def test_ci_requires_both_checksums_and_a_whole_conversation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fault: str) -> None:
+    page, facts, address, row, raw = conversation_take(tmp_path, monkeypatch)
+    register = {row["file"]: row}
+    assert recordings.prove_pauses(page, facts, register, raw.parent) == []
+    if fault == "no-row":
+        register.clear()
+    elif fault == "phrase":
+        row["way"] = "phrase"
+    elif fault == "other-raw":
+        row["raw_sha256"] = "c" * 64
+    elif fault == "other-mp3":
+        row["sha256"] = "d" * 64
+    else:
+        del facts[address]["raw_pauses"]
+    assert sound.join_faults(page, tmp_path, facts, register)
+
+
 def test_internal_silence_is_measured_once_per_file(
     tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -263,7 +396,7 @@ def test_a_bad_recording_is_caught(
             "kava.mp3: is silent or empty",
         ),
         (lambda folder: (folder / "kava.mp3").unlink(), "", "kava.mp3: the file is not on the site"),
-        (lambda folder: tone(folder / "chai.mp3"), "", "chai.mp3: is on the site, but nothing on the page plays it"),
+        (lambda folder: tone(folder / "chai.mp3"), "", "chai.mp3: is on the site, but no lesson plays it"),
         (lambda _: None, "сир", "“сир” has no recording"),
         (lambda _: None, OTHER_WORD, "voda.mp3: one recording for different words: “вода́ | ка́ва”"),
         (lambda _: None, OTHER_FILE, "/audio/chai.ogg: the file is not on the site"),
@@ -280,6 +413,28 @@ def test_a_missing_recording_is_caught(
     """Defect class: a word without a sound, or a sound without a word."""
     change(folder)
     assert reason in faults(tmp_path, monkeypatch, more)
+
+
+@pytest.mark.parametrize(
+    ("use", "played"),
+    [
+        ('<button data-say="{}">чай</button>', True),
+        (island("Quiz", {"sound": {"url": "{}", "text": "чай"}}), True),
+        ('<a href="{}">чай</a>', False),
+        ('<button data-say="{}.mp3">чай</button>', False),
+    ],
+)
+def test_a_recording_that_another_lesson_plays_is_in_use(
+    use: str, played: bool, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a lesson is refused because a later one uses its recording, or a file that no lesson plays stays
+    on the site because another page names it."""
+    tone(folder / "chai.mp3")
+    other = tmp_path / "a1/lesson-04/index.html"
+    other.parent.mkdir(parents=True)
+    body = use.replace("{}", "/audio/a1/lesson-01/chai.mp3")
+    other.write_text(f"<main><h1>In the shop</h1>{body}</main>", encoding="utf-8")
+    assert ("lesson-01/chai.mp3" not in faults(tmp_path, monkeypatch)) is played
 
 
 @pytest.mark.parametrize(
@@ -343,6 +498,22 @@ def test_a_recording_that_may_not_be_changed_must_still_be_whole_and_credited(
     tone(folder / "kava.mp3", **change)
     publish(monkeypatch, folder / "kava.mp3")
     assert f"kava.mp3: {reason}" in faults(tmp_path, monkeypatch, more, COURSE)
+
+
+def test_either_voice_saying_i_for_y_stops_a_conversation(tmp_path: Path) -> None:
+    """A clear exchange needs no listener, but either voice saying і for и must stop the lesson."""
+    address, text = "/conversation.mp3", "Ми. Ви."
+    page = read(tmp_path, f'<button data-say="{address}">{text}</button>')
+    about = {"conversation": {"source": GEMINI, "voice": "computer-Leda and computer-Puck"}}
+    # Two и from conversation-lesson-03-your-name, then stressed і from no-this-is-nina and andrii-hi.
+    for first, last, faults in [
+        ((4.40, 13.74), (4.10, 12.09), 0),
+        ((2.89, 16.14), (4.10, 12.09), 1),
+        ((4.40, 13.74), (2.94, 14.03), 1),
+        ((2.89, 16.14), (2.94, 14.03), 2),
+    ]:
+        heard = says(sound.vowels.letters(text), word=text, vowels=[[1, *first], [4, *last]]) | {"text": text}
+        assert len(sound.said_faults(page, {address: heard}, about)) == faults
 
 
 def test_credits_for_a_whole_conversation_name_both_voices(tmp_path: Path) -> None:
@@ -928,7 +1099,7 @@ def test_a_waiting_lesson_fails_as_soon_as_it_changes(
     fault = Fault(1, "kava.mp3", "says “каза”, not “кава”")
     rows = {"lessons.tsv": [{"lesson": 1, "unit": 1}], "words.tsv": []}
     monkeypatch.setattr(check, "tables", lambda: SimpleNamespace(table=rows.__getitem__, LETTERS=[]))
-    monkeypatch.setattr(check, "sources", lambda *_: {})
+    monkeypatch.setattr(check, "sources", lambda *_: {"kava": {"source": ANNA}, "voda": {"source": ANNA}})
     monkeypatch.setattr(check, "said_faults", lambda *_: [fault])
     for other in ("course_faults", "text_faults", "exercise_faults", "ukrainian_faults", "sound_faults", "lesson_faults",
                   "link_faults"):  # fmt: skip

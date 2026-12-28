@@ -214,14 +214,18 @@ def test_each_speaker_is_judged_by_their_own_voice() -> None:
 
 def test_each_google_voice_of_the_course_is_known_without_words_of_its_own() -> None:
     """Defect class: a lesson with few lines of a Google voice sends each of its sentences with “и” to a person."""
-    assert {"computer-Leda", "computer-Zephyr", "computer-Puck"} <= centres([]).keys()
+    assert {"computer-Leda", "computer-Zephyr", "computer-Puck", "computer-Gacrux", "computer-Sulafat"} <= centres([]).keys()
 
 
 def test_an_unmeasured_voice_is_named_in_the_doubt_about_a_vowel() -> None:
     """Defect class: a listener cannot tell whose vowel needs measuring, or a new voice borrows another's values."""
-    speaker = "computer-Gacrux"
-    wrong, doubtful = judge("дим", fact("дим", "дим"), centres([]).get(speaker), computer=True, speaker=speaker)
-    assert not wrong and len(doubtful) == 1 and speaker in doubtful[0]
+    for speaker in ("computer-Kore", "computer-Leda and computer-Puck and computer-Kore"):
+        # Even three stressed і in mixed audio cannot establish whose і they are.
+        text = "Ні. Ні. Ні. Ми."
+        heard = fact(letters(text), text, vowels=[[1, 3.2, 15.6], [4, 3.1, 15.7], [7, 3.0, 15.2], [10, 4.4, 13.74]])
+        middle = centres([(speaker, text, heard)] if " and " in speaker else [])
+        wrong, doubtful = judge(text, heard, middle.get(speaker), computer=True, speaker=speaker)
+        assert not wrong and len(doubtful) == 1 and speaker in doubtful[0]
 
 
 def test_only_words_that_differ_in_a_near_sound_are_a_pair() -> None:
