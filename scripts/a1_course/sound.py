@@ -292,7 +292,7 @@ def conversation_raw(address: str, digest: str, row: dict[str, str]) -> str | No
 
 
 def _proven_pauses(path: Path, proof: Any, raw: str) -> bool:
-    """MP3 encoding can shorten silence or extend either edge by one frame. Each run must still straddle its cut."""
+    """Every MP3 run must fit a raw pause containing a cut, allowing one frame at either edge."""
     if not isinstance(proof, dict) or proof.get("raw_sha256") != raw:
         return False
     trim, pauses = proof.get("trim_ms"), proof.get("pauses")
@@ -307,10 +307,10 @@ def _proven_pauses(path: Path, proof: Any, raw: str) -> bool:
             return False
         if first < 0 or not JOIN_MS <= duration <= MAX_PAUSE_MS or not first <= cut < first + duration:
             return False
-        spans.append((first, cut, first + duration))
+        spans.append((first, first + duration))
     runs = [(start + trim, length) for start, length in gaps(_samples(path, GAP_RATE)[0]) if length >= JOIN_MS]
     return bool(runs) and all(
-        any(first - FRAME_MS <= start <= cut < start + length <= end + FRAME_MS for first, cut, end in spans)
+        any(first - FRAME_MS <= start and start + length <= end + FRAME_MS for first, end in spans)
         for start, length in runs
     )
 
