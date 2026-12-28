@@ -7,6 +7,8 @@ bank	банк	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uplo
 borshch	борщ	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2024/08/Борщ.wav	0.91	0.40
 brat	брат	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/77_brat.mp3	0.93	0.40
 chai	чай	Halia Raptova	https://upload.wikimedia.org/wikipedia/commons/e/e9/Uk-%D1%87%D0%B0%D0%B9.ogg	0.88	0.45
+conversation-lesson-01-order	До́брий день! Як вас зва́ти? Мене́ зва́ти … Ду́же приє́мно!	computer-Gacrux and computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+conversation-lesson-01-reply	Як вас зва́ти? Мене́ зва́ти …	computer-Gacrux and computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 de	де	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_de.mp3	0.95	0.33
 den	день	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3	0.93	0.49
 dobryi-den	До́брий день!	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3	0.94	0.18
@@ -26,7 +28,7 @@ lymon	лимо́н	Halia Raptova	https://upload.wikimedia.org/wikipedia/commons/
 mama	ма́ма	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/4_mama.mp3	0.92	0.32
 mene-zvaty	Мене́ зва́ти …	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3	0.93	0.25
 menyu	меню́	Halia Raptova	https://upload.wikimedia.org/wikipedia/commons/5/53/Uk-%D0%BC%D0%B5%D0%BD%D1%8E.ogg	0.93	0.46
-metro	метро́	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/74_stantsiia_metro.mp3	0.98	0.36
+metro-word	метро́	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 moloko	молоко́	Halia Raptova	https://upload.wikimedia.org/wikipedia/commons/7/7c/Uk-%D0%BC%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE.ogg	0.94	0.38
 muzei	музе́й	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/64_muzei.mp3	0.93	0.35
 my	ми	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/53_my.mp3	0.94	0.40
@@ -34,7 +36,13 @@ ni	ні	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/20
 oksana	Окса́на	Zhenia Muzyka	https://upload.wikimedia.org/wikipedia/commons/8/89/Uk-%D0%9E%D0%BA%D1%81%D0%B0%D0%BD%D0%B0.ogg	0.73	0.35
 olena	Оле́на	Zhenia Muzyka	https://upload.wikimedia.org/wikipedia/commons/f/f9/Uk-%D0%9E%D0%BB%D0%B5%D0%BD%D0%B0.ogg	0.74	0.47
 olha	О́льга	Zhenia Muzyka	https://upload.wikimedia.org/wikipedia/commons/0/0f/Uk-%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0.ogg	0.76	0.36
+order-hello	До́брий день!	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+order-name	Мене́ зва́ти …	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+order-nice	Ду́же приє́мно!	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+order-question	Як вас зва́ти?	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 pryvit	Приві́т!	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3	0.92	0.31
+reply-name	Мене́ зва́ти …	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+reply-question	Як вас зва́ти?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 restoran	рестора́н	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/69_restoran.mp3	0.92	0.28
 shkola	шко́ла	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/70_shkola.mp3	0.95	0.45
 sik	сік	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/50_sik.mp3	1.00	0.48
@@ -54,6 +62,7 @@ try	три	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads
 tsentr	центр	Halia Raptova	https://upload.wikimedia.org/wikipedia/commons/d/dd/Uk-%D1%86%D0%B5%D0%BD%D1%82%D1%80.ogg	0.91	0.57
 tut	тут	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/33_tut.mp3	1.00	0.41
 ukraina	Украї́на	Zhenia Muzyka	https://upload.wikimedia.org/wikipedia/commons/2/21/Uk-%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0.ogg	0.70	0.36
+vas	вас	UnconcernedCape	https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-UnconcernedCape-%D0%B2%D0%B0%D1%81.wav	—	—
 voda	вода́	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/40_voda.mp3	0.94	0.33
 vona	вона́	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/51_vona.mp3	0.93	0.37
 vowel-a	а	Halia Raptova	https://upload.wikimedia.org/wikipedia/commons/a/a0/Uk-%D0%B0.ogg	0.93	0.47
@@ -65,11 +74,6 @@ vowel-y	и	Andriana	https://upload.wikimedia.org/wikipedia/commons/9/98/LL-Q8798
 ya	я	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/48_ya.mp3	0.95	0.33
 ya-tut	Я тут	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2025/09/Я-тут.wav	0.97	0.44
 yak-vas-zvaty	Як вас зва́ти?	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3	0.95	0.16
-yevro	є́вро	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/64_odne_yevro.mp3	1.00	0.51
-you-dobryi-den	До́брий день!	Svitlana Churak	https://upload.wikimedia.org/wikipedia/commons/f/f9/Uk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B8%D0%B9_%D0%B4%D0%B5%D0%BD%D1%8C.ogg	0.96	0.26
-you-duzhe-pryiemno	Ду́же приє́мно!	Svitlana Churak	https://upload.wikimedia.org/wikipedia/commons/c/c2/Uk-%D0%B4%D1%83%D0%B6%D0%B5_%D0%BF%D1%80%D0%B8%D1%94%D0%BC%D0%BD%D0%BE.ogg	0.92	0.24
+yevro-word	є́вро	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 zebra	зе́бра	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2020/09/36.zebra_.mp3	1.00	0.31
 zhurnal	журна́л	Halia Raptova	https://upload.wikimedia.org/wikipedia/commons/f/f9/Uk-%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB.ogg	0.90	0.43
-guest-hello	До́брий день!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-guest-name	Мене́ зва́ти …	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-guest-nice	Ду́же приє́мно!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	—	—

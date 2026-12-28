@@ -10,27 +10,30 @@ import { birds, reader, shelf, street } from './scenes';
 
 /**
  * Lesson 1, “Hello!”: the alphabet and the vowels. Every Ukrainian string of the page is in this file.
- * The page is trail-post/lesson/LessonPage.astro. A word reaches it through `recordings`, so no word can appear without its sound;
+ * The page is trail-post/lesson/LessonPage.astro. A word or phrase can play automatically from the lesson's recordings;
  * site/tests/unit/a1-lesson-01.test.tsx checks that.
  */
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
 const honchar = 'https://honchar.org.ua/collections/detail/';
-type Voice = 'anna' | 'halia' | 'zhenia' | 'svitlana' | 'tohaomg' | 'andriana' | 'computer-Zephyr';
+type Voice = 'anna' | 'halia' | 'zhenia' | 'unconcerned' | 'tohaomg' | 'andriana'
+  | 'computer-Gacrux' | 'computer-Puck' | 'computer-Leda';
 interface Recording { uk: string; en: string; voice: Voice; source: string }
 const by = (voice: Voice, base: string) => (uk: string, en: string, source: string): Recording =>
   ({ uk, en, voice, source: base + source });
 const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
-const guest = (uk: string, en: string): Recording => ({ uk, en, voice: 'computer-Zephyr', source: gemini });
+const guest = by('computer-Gacrux', gemini);
+const stranger = by('computer-Puck', gemini);
+const narrator = by('computer-Leda', gemini);
 const ohoiko = by('anna', anna);
 const halia = by('halia', `${commons}Uk-`);
 const zhenia = by('zhenia', `${commons}Uk-`);
-const svitlana = by('svitlana', `${commons}Uk-`);
+const unconcerned = by('unconcerned', `${commons}LL-Q8798_(ukr)-UnconcernedCape-`);
 const tohaomg = by('tohaomg', `${commons}LL-Q8798_(ukr)-Tohaomg-`);
 const andriana = by('andriana', `${commons}LL-Q8798_(ukr)-Po_ukraińsku_(Andriana)-`);
 
 /** The key is the file name in site/public/audio/a1/lesson-01. */
-export const recordings = {
+const wordsAndLines = {
   mama: ohoiko('ма́ма', 'mum', 'vocabulary-family/'),
   tato: ohoiko('та́то', 'dad', 'vocabulary-family/'),
   tak: ohoiko('так', 'yes', 'ph-essential/'),
@@ -60,13 +63,17 @@ export const recordings = {
   borshch: ohoiko('борщ', 'borshch', 'ukrainian-national-symbols/'),
   'ya-tut': ohoiko('Я тут', 'I’m here', 'support-ukrainian-military/'),
   pryvit: ohoiko('Приві́т!', 'Hi!', 'ph-essential/'),
+  'order-hello': guest('До́брий день!', 'Hello!', ''),
   'dobryi-den': ohoiko('До́брий день!', 'Hello! Good afternoon!', 'ph-essential/'),
+  'reply-question': stranger('Як вас зва́ти?', 'What is your name?', ''),
   'yak-vas-zvaty': ohoiko('Як вас зва́ти?', 'What is your name?', 'ph-essential/'),
+  vas: unconcerned('вас', 'you', 'вас.wav'),
+  'reply-name': guest('Мене́ зва́ти …', 'My name is …', ''),
   'mene-zvaty': ohoiko('Мене́ зва́ти …', 'My name is …', 'ph-essential/'),
+  'order-nice': guest('Ду́же приє́мно!', 'Nice to meet you!', ''),
   'duzhe-pryiemno': ohoiko('Ду́же приє́мно!', 'Nice to meet you!', 'ph-essential/'),
-  'guest-hello': guest('До́брий день!', 'Hello!'),
-  'guest-name': guest('Мене́ зва́ти …', 'My name is …'),
-  'guest-nice': guest('Ду́же приє́мно!', 'Nice to meet you!'),
+  'order-question': guest('Як вас зва́ти?', 'What is your name?', ''),
+  'order-name': stranger('Мене́ зва́ти …', 'My name is …', ''),
   // The podcast opening is one take. The separate question has its own button.
   'anna-hello': ohoiko('До́брий день! Мене́ зва́ти А́нна.', 'Hello! My name is Anna.', 'episode3/'),
   // One speaker for the pair, with the clearest і and и found: plan.md, “Sound”.
@@ -77,14 +84,14 @@ export const recordings = {
   sup: halia('суп', 'soup', 'суп.ogg'),
   kava: halia('ка́ва', 'coffee', 'кава.ogg'),
   moloko: halia('молоко́', 'milk', 'молоко.ogg'),
-  metro: ohoiko('метро́', 'metro', 'ph-places/'),
+  'metro-word': narrator('метро́', 'metro', ''),
   supermarket: ohoiko('суперма́ркет', 'supermarket', 'ph-places/'),
   tema: halia('те́ма', 'topic', 'тема.ogg'),
   teatr: halia('теа́тр', 'theatre', 'театр.ogg'),
   abetka: halia('абе́тка', 'alphabet', 'абетка.ogg'),
   sklad: halia('склад', 'syllable', 'склад.ogg'),
   gudzyk: halia('ґу́дзик', 'button', 'ґудзик.ogg'),
-  yevro: ohoiko('є́вро', 'euro', 'ph-numbers/'),
+  'yevro-word': narrator('є́вро', 'euro', ''),
   zhurnal: halia('журна́л', 'magazine', 'журнал.ogg'),
   zebra: ohoiko('зе́бра', 'zebra', 'animals-in-ukrainian-with-audio/'),
   lymon: halia('лимо́н', 'lemon', 'лимон.ogg'),
@@ -99,8 +106,6 @@ export const recordings = {
   iryna: zhenia('Іри́на', 'Iryna', 'Ірина.ogg'),
   oksana: zhenia('Окса́на', 'Oksana', 'Оксана.ogg'),
   kyiv: tohaomg('Ки́їв', 'Kyiv', 'Київ.wav'),
-  'you-dobryi-den': svitlana('До́брий день!', 'Hello!', 'добрий_день.ogg'),
-  'you-duzhe-pryiemno': svitlana('Ду́же приє́мно!', 'Nice to meet you!', 'дуже_приємно.ogg'),
   'vowel-a': halia('а', 'the vowel А', 'а.ogg'),
   'vowel-u': halia('у', 'the vowel У', 'у.ogg'),
   'vowel-i': halia('і', 'the vowel І', 'і.ogg'),
@@ -108,11 +113,27 @@ export const recordings = {
   'vowel-e': tohaomg('е', 'the vowel Е', 'Е.wav'),
   'vowel-y': andriana('и', 'the vowel И', 'и.wav'),
 } satisfies Record<string, Recording>;
-export type Key = keyof typeof recordings;
+export type Key = keyof typeof wordsAndLines;
 
-const url = (key: Key) => `/audio/a1/lesson-01/${key}.mp3`;
+const meeting = ['order-hello', 'order-question', 'order-name', 'order-nice'] as const;
+const reply = ['reply-question', 'reply-name'] as const;
+const conversation = (keys: readonly Key[], first: 'computer-Gacrux' | 'computer-Puck') => ({
+  uk: keys.map((key) => wordsAndLines[key].uk).join(' '),
+  en: keys.map((key) => wordsAndLines[key].en).join(' '),
+  source: gemini, voice: first, voices: { You: 'Gacrux', Stranger: 'Puck' },
+});
+export const recordings = {
+  ...wordsAndLines,
+  'conversation-lesson-01-order': conversation(meeting, 'computer-Gacrux'),
+  'conversation-lesson-01-reply': conversation(reply, 'computer-Puck'),
+  // The other lessons also look up these words by their original keys.
+  metro: wordsAndLines['metro-word'],
+  yevro: wordsAndLines['yevro-word'],
+};
+
+const url = (key: keyof typeof recordings) => `/audio/a1/lesson-01/${key}.mp3`;
 export const say = (key: Key): ItemSound & { en: string } => ({ url: url(key), text: recordings[key].uk, en: recordings[key].en });
-const sound = (key: Key): ItemSound => ({ url: url(key), text: recordings[key].uk });
+const sound = (key: keyof typeof recordings): ItemSound => ({ url: url(key), text: recordings[key].uk });
 const said = (...keys: Key[]) => keys.map(sound);
 const byText = (...keys: Key[]) => Object.fromEntries(keys.map((key) => [recordings[key].uk, url(key)]));
 const cards = (...keys: Key[]) => keys.map(say);
@@ -135,7 +156,7 @@ export const vowels = ([
 const alphabetRows: [upper: string, lower: string, word: Key, video: string][] = [
   ['А', 'а', 'apteka', 'hvB3VpcR3ZE'], ['Б', 'б', 'bank', 'V1hxBE_JbGg'], ['В', 'в', 'voda', 'aFcvYfvQ2X4'],
   ['Г', 'г', 'hotel', 'gVnclpSI0DU'], ['Ґ', 'ґ', 'gudzyk', 'gNjHqjTW9WQ'], ['Д', 'д', 'de', 'g4Bh-lqzd48'],
-  ['Е', 'е', 'ekzamen', 'KFlsroBW0dk'], ['Є', 'є', 'yevro', 'O0bwRyyBQSc'], ['Ж', 'ж', 'zhurnal', 'dIrGVcqPwqM'],
+  ['Е', 'е', 'ekzamen', 'KFlsroBW0dk'], ['Є', 'є', 'yevro-word', 'O0bwRyyBQSc'], ['Ж', 'ж', 'zhurnal', 'dIrGVcqPwqM'],
   ['З', 'з', 'zebra', 'BhASNxitC1A'], ['И', 'и', 'syn', 'W-1rCu0indE'], ['І', 'і', 'ivan', 'Z9TH0H4ShGo'],
   ['Ї', 'ї', 'kyiv', 'UcjdjQXhAY8'], ['Й', 'й', 'muzei', 'aq0cjB90s3w'], ['К', 'к', 'kava', 'J7sGEI4-xJo'],
   ['Л', 'л', 'lymon', 'v6-3Xg52Buk'], ['М', 'м', 'mama', 'Ez95H4ibuJo'], ['Н', 'н', 'ni', 'vNUfiKHPYaU'],
@@ -154,7 +175,7 @@ const videoOf = (letter: string) => alphabet.find(({ upper }) => upper === lette
 
 /* ---------- Exercises ---------- */
 type Option = [text: string, correct: boolean, why: string];
-type Extra = { host?: { kind: 'audio'; url: string; label: string }; image?: { src: string; alt: string }; option_media?: ({ kind: 'image'; src: string; alt: string } | { kind: 'audio'; src: string })[] };
+type Extra = { host?: { kind: 'audio'; url: string; label: string }; image?: { src: string; alt: string }; option_media?: { kind: 'image'; src: string; alt: string }[] };
 const ask = (question: string, options: Option[], sounds: ItemSound[], extra: Extra = {}) => ({
   question, options: options.map(([option, correct]) => ({ text: option, correct })), optionWhy: options.map(([, , why]) => why), sounds, ...extra,
 });
@@ -175,8 +196,7 @@ const pictured = (key: Key, answer: Parameters<typeof thing>[0], others: Paramet
   });
 };
 const situation = (question: string, options: [Key, boolean, string][]) =>
-  ask(question, options.map(([key, correct, why]) => [recordings[key].uk, correct, why]), said(options.find(([, correct]) => correct)![0]),
-    { option_media: options.map(([key]) => ({ kind: 'audio', src: url(key) })) });
+  ask(question, options.map(([key, correct, why]) => [recordings[key].uk, correct, why]), said(options.find(([, correct]) => correct)![0]));
 const gap = (sentence: string, answer: 'і' | 'и', key: Key): FillInQuestionProps => ({
   sentence, answer, options: ['і', 'и'], mode: 'orthography', sound: sound(key), explanation: `${recordings[key].uk}: ${recordings[key].en}`,
 });
@@ -188,8 +208,8 @@ const QUESTION = 'Як вас зва́ти? asks the other person’s name.';
 
 export const exercises = {
   signs: [
-    readSign('taxi', 'ТАКСІ', 'taksi', [['a taxi', true, 'ТАКСІ means “taxi”.'], ['a tax office', false, 'This sign is for a ride across town.'], ['a tattoo', false, 'The three letters after ТА complete the word for “taxi”.']]),
-    readSign('metro', 'МЕТРО', 'metro', [['the metro', true, 'МЕТРО means “metro”.'], ['a market', false, 'Here М starts the five-letter word for “metro”.'], ['a parking meter', false, 'The P shape before the final O is the clue to “metro”.']]),
+    readSign('taxi', 'ТАКСІ', 'taksi', [['a taxi', true, 'ТАКСІ means “taxi”.'], ['a tax office', false, 'This sign is for a ride across town.'], ['a tattoo', false, 'The last three letters complete the word for “taxi”.']]),
+    readSign('metro', 'МЕТРО', 'metro-word', [['the metro', true, 'МЕТРО means “metro”.'], ['a market', false, 'Here М starts the five-letter word for “metro”.'], ['a parking meter', false, 'The P shape before the final O is the clue to “metro”.']]),
     readSign('theatre', 'ТЕАТР', 'teatr', [['a theatre', true, 'ТЕАТР means “theatre”.'], ['a tea room', false, 'The first three letters are only part of “theatre”.'], ['a tyre shop', false, 'This is the word for “theatre” you heard earlier.']]),
     readSign('restaurant', 'РЕСТОРАН', 'restoran', [['a restaurant', true, 'РЕСТОРАН means “restaurant”.'], ['a rest room', false, 'This is a place to eat.'], ['a post office', false, 'This is the restaurant sign with the P shape.']]),
     readSign('cafe', 'КАВА', 'kava', [['coffee', true, 'КАВА means “coffee”.'], ['a cave', false, 'This is the word on the café sign.'], ['cake', false, 'The sign names a drink.']]),
@@ -230,7 +250,7 @@ export const exercises = {
     word: recordings[key].uk, translation: recordings[key].en, correct, sound: sound(key),
   })),
   strong: said('mama', 'voda', 'apteka', 'tato', 'restoran', 'moloko'),
-  build: ([['т і к', 'kit'], ['р с и', 'syr'], ['в а к а', 'kava'], ['р о м е т', 'metro'], ['т р а е т', 'teatr']] as [string, Key][])
+  build: ([['т і к', 'kit'], ['р с и', 'syr'], ['в а к а', 'kava'], ['р о м е т', 'metro-word'], ['т р а е т', 'teatr']] as [string, Key][])
     .map(([scrambled, key]) => ({ scrambled, answer: recordings[key].uk, explanation: recordings[key].en, sound: sound(key) })),
   type: ([['ні', 'ni'], ['тато', 'tato'], ['син', 'syn'], ['кіт', 'kit'], ['кава', 'kava'], ['вона', 'vona']] as [string, Key][])
     .map(([answer, key], index): TypeWordsItem => ({ prompt: `Word ${index + 1}`, answers: [answer], sound: sound(key) })),
@@ -242,21 +262,22 @@ export const exercises = {
   },
   situations: [
     situation('It’s evening. You greet a close friend at the door.', [['pryvit', true, HI], ['dobryi-den', false, HELLO], ['mene-zvaty', false, NAME]]),
-    situation('It’s noon. You walk into a pharmacy where you don’t know anybody.', [['you-dobryi-den', true, HELLO], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
-    situation(`Someone asks you **${recordings['yak-vas-zvaty'].uk}**`, [['mene-zvaty', true, NAME], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
-    situation('Someone has just told you their name.', [['you-duzhe-pryiemno', true, NICE], ['yak-vas-zvaty', false, QUESTION], ['pryvit', false, HI]]),
+    situation('It’s noon. You walk into a pharmacy where you don’t know anybody.', [['order-hello', true, HELLO], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
+    situation(`Someone asks you **${recordings['reply-question'].uk}**`, [['reply-name', true, NAME], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
+    situation('Someone has just told you their name.', [['order-nice', true, NICE], ['reply-question', false, QUESTION], ['pryvit', false, HI]]),
   ],
   talk: ([
-    ['Anna', 'anna-hello'], ['Anna', 'yak-vas-zvaty'], ['You', 'guest-hello'],
-    ['You', 'guest-name'], ['Anna', 'duzhe-pryiemno'], ['You', 'guest-nice'],
+    ['Anna', 'anna-hello'], ['You', 'order-hello'], ['Anna', 'yak-vas-zvaty'],
+    ['You', 'reply-name'], ['Anna', 'duzhe-pryiemno'], ['You', 'order-nice'],
   ] as [string, Key][]).map(([speaker, key]) => ({
     speaker, text: recordings[key].uk, translationEn: recordings[key].en, audioUrl: url(key),
   })),
   order: {
-    items: (['mene-zvaty', 'dobryi-den', 'duzhe-pryiemno', 'yak-vas-zvaty'] as const).map((key) => recordings[key].uk),
+    items: (['order-name', 'order-hello', 'order-nice', 'order-question'] as const).map((key) => recordings[key].uk),
     correct_order: [1, 3, 0, 2],
     explanation: 'The greeting comes first, then the question, the name and “Nice to meet you!”',
-    sounds: byText('mene-zvaty', 'dobryi-den', 'duzhe-pryiemno', 'yak-vas-zvaty'),
+    sounds: byText(...meeting),
+    conversation: sound('conversation-lesson-01-order'),
   },
   sort: (() => {
     const groups: Record<string, Key[]> = {
@@ -272,7 +293,7 @@ export const exercises = {
     ask('Which vowel is missing in **с_р**?', [['и', true, 'сир means “cheese”.'], ['і', false, 'The vowel і appears in сік, “juice”.'], ['у', false, 'The vowel у appears in суп, “soup”.']], said('syr'), hear('syr', 'question 2')),
     ask('Which vowel carries the stress in **вода**?', [['the first', false, 'The first vowel carries the stress in ма́ма. Here it’s the second.'], ['the second', true, 'In вода́ the stress falls on the second vowel.']], said('voda'), hear('voda', 'question 3')),
     ask('Which word is written here?', [['та́то', true, 'The word ends in о.'], ['ма́ма', false, 'The first letter has the two arches of т.'], ['так', false, 'так has only three letters.']], said('tato', 'mama', 'tak'), { image: { src: handwritingImage('тато'), alt: 'Four letters ending in a circle' } }),
-    ask('How would you reply?', [['Мене́ зва́ти …', true, NAME], ['Приві́т!', false, 'Приві́т! is a casual “hi”. The question asks for your name.'], ['Так.', false, 'так means “yes”. The question asks for your name.']], said('mene-zvaty', 'pryvit', 'tak'), hear('yak-vas-zvaty', 'question 5')),
+    ask('How would you reply?', [['Мене́ зва́ти …', true, NAME], ['Приві́т!', false, 'Приві́т! is a casual “hi”. The question asks for your name.'], ['Так.', false, 'так means “yes”. The question asks for your name.']], said('reply-name'), hear('reply-question', 'question 5')),
   ],
 };
 /** The 13 letters of the typing exercise, in the order of a Ukrainian keyboard. */
@@ -280,13 +301,13 @@ export const keyboard = [['у', 'к', 'е', 'н'], ['і', 'в', 'а', 'р', 'о'
 
 export const words = {
   first: cards('tak', 'ni', 'ya', 'tut', 'khto', 'de', 'mama', 'tato', 'voda', 'kava'),
-  more: cards('abetka', 'apteka', 'brat', 'vona', 'den', 'kyt', 'kit', 'metro', 'my', 'moloko', 'muzei', 'restoran', 'syn', 'syr', 'sik', 'sim', 'sklad', 'sto', 'sup', 'supermarket', 'taksi', 'teatr', 'tema', 'try'),
+  more: cards('abetka', 'apteka', 'brat', 'vona', 'den', 'kyt', 'kit', 'metro-word', 'my', 'moloko', 'muzei', 'restoran', 'syn', 'syr', 'sik', 'sim', 'sklad', 'sto', 'sup', 'supermarket', 'taksi', 'teatr', 'tema', 'try'),
 };
 
 const listed = new Intl.ListFormat('en-GB', { type: 'conjunction' });
 /** What one speaker reads: each recording by its English name, linked to its own page on Wikimedia Commons. */
 const reads = (voice: Voice) =>
-  listed.format((Object.keys(recordings) as Key[]).filter((key) => recordings[key].voice === voice).map((key) => `[${recordings[key].en}](${encodeURI(recordings[key].source)})`));
+  listed.format((Object.keys(wordsAndLines) as Key[]).filter((key) => recordings[key].voice === voice).map((key) => `[${recordings[key].en}](${encodeURI(recordings[key].source)})`));
 /** Anna Ohoiko’s pages, by the last part of their address. */
 const annaPages: Record<string, string> = {
   'ph-essential/': 'essential words and phrases', 'ph-places/': 'places', 'ph-numbers/': 'numbers', 'ph-needs/': 'basic needs',
@@ -302,10 +323,11 @@ export const lesson: Lesson = {
   title: 'Hello!',
   subtitle: 'The alphabet and the vowels',
   description: 'Ukrainian letters, vowels and word stress, with a first conversation.',
-  sounds: Object.fromEntries((Object.keys(recordings) as Key[]).map((key) => [key, sound(key)])),
+  everyWordAloud: true,
+  sounds: Object.fromEntries((Object.keys(wordsAndLines) as Key[]).map((key) => [key, sound(key)])),
   cover: {
     scene: street,
-    lead: '{pryvit} Hi!',
+    lead: 'Приві́т! Hi!',
     text: ['That greeting has two syllables. The stroke above **і** marks the stressed one. Here the stress falls on the second.'],
   },
   parts: [
@@ -315,8 +337,8 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'Ukrainian is the state language of Ukraine. You may already recognise the words for “taxi”, “restaurant” and “theatre” by ear.' },
         { row: said('taksi', 'restoran', 'teatr') },
-        { p: 'Ukrainian has no articles, so {kit} can mean “a cat” or “the cat”.' },
-        { p: '{ya-tut} means “I’m here”. The two words are “I” and “here”. There’s no separate word for “am” in this sentence.' },
+        { p: 'Ukrainian has no articles, so кіт can mean “a cat” or “the cat”.' },
+        { p: 'Я тут means “I’m here”. The two words are “I” and “here”. There’s no separate word for “am” in this sentence.' },
         { p: 'Ukrainian spelling is fairly regular. Once you know the letters, you can often read a new word aloud.' },
       ],
     },
@@ -325,14 +347,14 @@ export const lesson: Lesson = {
       title: 'The alphabet',
       blocks: [
         { scene: shelf },
-        { p: 'The Ukrainian alphabet, {abetka}, has 33 Cyrillic letters. In the next lessons we’ll get to know them a few at a time.' },
+        { p: 'The Ukrainian alphabet, абе́тка, has 33 Cyrillic letters. In the next lessons we’ll get to know them a few at a time.' },
         { heading: 'Seven familiar shapes' },
         { letters: ['А', 'Е', 'І', 'К', 'М', 'О', 'Т'] },
         { p: 'These seven capitals look familiar from English. The five words below use only those letters, in lowercase.' },
         { words: cards('mama', 'tato', 'kit', 'tak', 'tema') },
         { heading: 'A restaurant in Kyiv' },
         { letters: ['В', 'Н', 'Р', 'С', 'У', 'Х'] },
-        { p: 'These six shapes can be misleading. The sign **РЕСТОРАН** seems to start with an English P. It’s a word you’ve already heard — {restoran}, “restaurant”. In {metro} (“metro”, a city railway that is often underground), the same shape comes just before the final O. At the café next door, {kava} means “coffee”.' },
+        { p: 'These six shapes can be misleading. The sign **РЕСТОРАН** seems to start with an English P. It’s a word you’ve already heard — рестора́н, “restaurant”. In метро́ (“metro”, a city railway that is often underground), the same shape comes just before the final O. At the café next door, ка́ва means “coffee”.' },
         { pictures: [
           { src: sign('restaurant', 'РЕСТОРАН'), alt: 'A restaurant sign reading РЕСТОРАН' },
           { src: metroSign, alt: 'A big green letter М on a post at the entrance of a metro station', caption: 'A metro sign in Kyiv. [Photo: Roland Geider, public domain](https://commons.wikimedia.org/wiki/File:Kiev_metro_-_metro_sign.jpg)' },
@@ -364,7 +386,7 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'Ukrainian has ten vowel letters and six vowel sounds. These six names introduce all six.' },
         { words: [pair('andrii', 'А'), pair('olha', 'О́'), pair('ukraina', 'У'), pair('ivan', 'І'), pair('olena', 'е́'), pair('iryna', 'и́')] },
-        { p: 'The first four names begin with the vowel shown in blue. In the last two it’s the second vowel — **е** in {olena} and **и** in {iryna}. Very few Ukrainian words begin with **И**.' },
+        { p: 'The first four names begin with the vowel shown in blue. In the last two it’s the second vowel — **е** in Оле́на and **и** in Іри́на. Very few Ukrainian words begin with **И**.' },
         { heading: 'Six vowels on their own and in words' },
         { vowels },
         { p: 'The other four vowel letters, **Є**, **Ї**, **Ю** and **Я**, come later in the course.' },
@@ -374,10 +396,10 @@ export const lesson: Lesson = {
         { p: 'The words for juice, cheese and soup show three of the six vowels: **і**, **и** and **у**.' },
         { words: [withPicture('sik', 'juice'), withPicture('syr', 'cheese'), withPicture('sup', 'soup')] },
         { heading: 'Stress' },
-        { p: 'A syllable, {sklad} in Ukrainian, is a part of a word with one vowel in it. So {mama} has two syllables and {apteka} has three. One syllable stands out: it is stressed. Different words have it in different places, so you learn the stress together with the word.' },
+        { p: 'A syllable, склад in Ukrainian, is a part of a word with one vowel in it. So ма́ма has two syllables and апте́ка has three. One syllable stands out: it is stressed. Different words have it in different places, so you learn the stress together with the word.' },
         { words: [{ ...say('mama'), place: 'at the start' }, { ...say('apteka'), place: 'in the middle' }, { ...say('voda'), place: 'at the end' }] },
         { p: 'As in the greeting, the stress mark goes above the stressed vowel (**а́**). It’s common in dictionaries and textbooks, rare on signs and in messages. Words with one syllable don’t need it.' },
-        { p: 'In {moloko} (“milk”), all three vowels are **О**. Only the last one is stressed.' },
+        { p: 'In молоко́ (“milk”), all three vowels are **О**. Only the last one is stressed.' },
         { heading: 'Exercises' },
         { exercise: { kind: 'watch', name: 'Six vowels with Anna', instruction: 'Repeat each vowel after Anna.', items: exercises.watchVowels } },
         { exercise: { kind: 'quiz', name: 'The first vowel', instruction: 'Choose the first vowel you hear in each name.', questions: exercises.firstVowel } },
@@ -394,15 +416,19 @@ export const lesson: Lesson = {
       title: 'Meeting someone',
       blocks: [
         { scene: birds },
-        { p: '{pryvit} is an informal “hi” for friends, family and children. {dobryi-den} is a polite daytime greeting. It works just as well with a stranger as with the pharmacist you see every week.' },
+        { p: 'Приві́т! is an informal “hi” for friends, family and children. До́брий день! is a polite daytime greeting. It works just as well with a stranger as with the pharmacist you see every week.' },
         { list: cards('pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'duzhe-pryiemno') },
-        { p: 'Your name goes straight after {mene-zvaty}' },
-        { p: '{yak-vas-zvaty} is a polite way to ask someone’s name, as polite as the greeting {dobryi-den} In this question **вас** means “you”, said politely to one person, or to several people. It isn’t the only Ukrainian word for “you”: other sentences need another form, and with one friend or child you usually use another word. You’ll meet those later in the course.' },
-        { p: 'When someone has told you their name, you can say {duzhe-pryiemno}' },
+        { p: 'Here’s a polite way to ask someone’s name. Your name goes straight after the two words of the reply.' },
+        { table: [
+          ['Stranger', '{reply-question}', recordings['reply-question'].en],
+          ['You', '{reply-name}', recordings['reply-name'].en],
+        ], conversation: sound('conversation-lesson-01-reply') },
+        { p: 'In this question **вас** means “you”, said politely to one person, or to several people. It isn’t the only Ukrainian word for “you”: other sentences need another form, and with one friend or child you usually use another word. You’ll meet those later in the course.' },
+        { p: 'When someone has told you their name, you can say Ду́же приє́мно!' },
         { heading: 'Exercises' },
         { exercise: { kind: 'match', name: 'Five phrases', instruction: 'Tap each phrase to hear it, then tap its meaning.', ...exercises.phrases } },
         { exercise: { kind: 'quiz', name: 'What do you say?', instruction: 'Choose what you’d say in each situation.', questions: exercises.situations } },
-        { exercise: { kind: 'order', name: 'A first conversation', instruction: 'You greet someone and ask their name, and they answer. Tap the lines in the right order. You hear each line as you tap it.', ...exercises.order } },
+        { exercise: { kind: 'order', name: 'A first conversation', instruction: 'You and a stranger are waiting at the same table. You greet him, ask his name and say “Nice to meet you!” after he answers. Tap the lines in the right order. You hear each line as you tap it.', ...exercises.order } },
         { exercise: { kind: 'talk', name: 'You and Anna', instruction: 'Listen to Anna and say your own lines aloud.', title: 'A first meeting', exchanges: exercises.talk } },
       ],
     },
@@ -431,9 +457,9 @@ export const lesson: Lesson = {
     text: [
       'The recordings were trimmed for the lesson.',
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads most of the words. They come from her pages about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
-      `Three people recorded words for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Nicolas Vion made these recordings with them. Svitlana Churak reads ${reads('svitlana')}`,
-      `Two people recorded words for Lingua Libre. Tohaomg reads ${reads('tohaomg')} ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Andriana reads ${reads('andriana')} ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
-      `Some of the sentences are read by a computer-made voice from [Google Gemini](${gemini}), called Zephyr.`,
+      `Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Nicolas Vion made these recordings with them for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
+      `Three people recorded words for Lingua Libre. Tohaomg reads ${reads('tohaomg')} ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Andriana reads ${reads('andriana')} and UnconcernedCape reads ${reads('unconcerned')} ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
+      `The conversations use a computer-made voice from [Google Gemini](${gemini}) for your lines (Gacrux) and for the stranger’s lines (Puck). Leda reads the words for “metro” and “euro”.`,
       'Learn Ukrainian provided the illustrations and handwriting.',
       `The birds follow [a toy whistle](${honchar}1121) by Yurii Iliuk from Kosiv, the ram [a vessel](${honchar}2977) from Pistyn, and the reader’s sleeve [a shirt](${honchar}3275) from Berezna. All three objects are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
     ],

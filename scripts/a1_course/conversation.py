@@ -23,7 +23,6 @@ TODAY = "2026-12-27"
 # Lessons that were public before this check: the day of the entry, the reason, and how many faults of each rule they may
 # have. The next edition repairs them; a repaired lesson passes with a note to take it off. No other lesson may stand here.
 KNOWN_FAULTS: dict[int, tuple[str, str, dict[str, int]]] = {
-    1: (TODAY, "Anna reads both sides of the lines to put in order", {"shared": 1}),
     2: (TODAY, "recorded before the course chose its voices", {"voice": 16, "shared": 1}),
     3: (TODAY, "most lines of the photo scene were never recorded", {"silent": 17, "glued": 2, "voice": 5, "shared": 1}),
     4: (TODAY, "the greeting waits for a take; Andrii begins low and ends high", {"silent": 1, "pitch": 2}),

@@ -96,41 +96,62 @@ describe('A1 lesson 1: what the learner reads', () => {
     ].filter((text) => !text.startsWith('data:')).map(drawn);
     const words = [...new Set(shown.flatMap((text) => plain(text).match(/[\p{Script=Cyrillic}’]{2,}/gu) ?? []))];
     expect(words.length).toBeGreaterThan(50);
-    expect(words.filter((word) => !heard.has(word) && word !== 'та')).toEqual([]); // “ТА” is the start of a sign in one hint
+    expect(words.filter((word) => !heard.has(word))).toEqual([]);
+    expect(lesson.everyWordAloud).toBe(true);
+    const aloud = Object.values(lesson.sounds);
+    const buttons = prose.flatMap((text) => parseProse(text, lesson.sounds, aloud))
+      .flatMap((token) => token.type === 'sound' ? [token.sound.url] : []);
+    expect(buttons).toContain('/audio/a1/lesson-01/vas.mp3');
+    expect(buttons).toContain('/audio/a1/lesson-01/metro-word.mp3');
+    expect(alphabet.find(({ upper }) => upper === 'Є')?.sound).toBe('/audio/a1/lesson-01/yevro-word.mp3');
   });
 
   test('Anna and the learner cannot share a voice or switch voices during the introduction', () => {
     const turns = exercises.talk.map(({ speaker, text, audioUrl }) => {
       const key = audioUrl.split('/').at(-1)!.replace('.mp3', '') as data.Key;
       expect(recordings[key].uk).toBe(text);
-      expect(recordings[key].voice).toBe(speaker === 'Anna' ? 'anna' : 'computer-Zephyr');
+      expect(recordings[key].voice).toBe(speaker === 'Anna' ? 'anna' : 'computer-Gacrux');
       return [speaker, text];
     });
-    expect(turns.slice(0, 2)).toEqual([
-      ['Anna', 'До́брий день! Мене́ зва́ти А́нна.'], ['Anna', recordings['yak-vas-zvaty'].uk],
+    expect(turns).toEqual([
+      ['Anna', 'До́брий день! Мене́ зва́ти А́нна.'], ['You', recordings['dobryi-den'].uk],
+      ['Anna', recordings['yak-vas-zvaty'].uk], ['You', recordings['mene-zvaty'].uk],
+      ['Anna', recordings['duzhe-pryiemno'].uk], ['You', recordings['duzhe-pryiemno'].uk],
     ]);
-    expect(turns.filter(([speaker]) => speaker === 'You').map(([, text]) => text)).toEqual(
-      ['dobryi-den', 'mene-zvaty', 'duzhe-pryiemno'].map(key => recordings[key as data.Key].uk));
+    expect(exercises.talk.map(({ audioUrl }) => audioUrl.split('/').pop())).toEqual([
+      'anna-hello.mp3', 'order-hello.mp3', 'yak-vas-zvaty.mp3', 'reply-name.mp3', 'duzhe-pryiemno.mp3', 'order-nice.mp3',
+    ]);
+    for (const reply of [exercises.situations[2], exercises.check[4]]) {
+      expect(reply.sounds[0].url).toBe('/audio/a1/lesson-01/reply-name.mp3');
+    }
+    expect(exercises.check[4].host?.url).toBe('/audio/a1/lesson-01/reply-question.mp3');
   });
 
   test('defect class: a recording is missing, unused, from another host or without a source', () => {
     const files = readdirSync(resolve(__dirname, '../../public/audio/a1/lesson-01')).sort();
-    expect(Object.keys(recordings).map((key) => `${key}.mp3`).sort()).toEqual(files);
-    const used = new Set([...strings(blocks), ...prose.flatMap((text) => parseProse(text, lesson.sounds)).flatMap(strings)].filter((text) => text.startsWith('/audio/')));
-    expect(files.filter((file) => !used.has(`/audio/a1/lesson-01/${file}`))).toEqual([]);
+    const sounds = Object.values(lesson.sounds);
+    const text = [...prose, ...blocks.flatMap((block) => 'table' in block ? block.table.flat() : [])];
+    const used = new Set([...strings(blocks), ...text.flatMap((line) => parseProse(line, lesson.sounds, sounds)).flatMap(strings)]
+      .filter((value) => value.startsWith('/audio/')));
+    expect(used).toEqual(new Set(Object.values(lesson.sounds).map(({ url }) => url).concat(
+      exercises.order.conversation.url, '/audio/a1/lesson-01/conversation-lesson-01-reply.mp3',
+    )));
+    expect([...used].map((url) => url.split('/').pop()).sort()).toEqual(files);
     for (const [key, { source: from, voice }] of Object.entries(recordings)) {
-      if (voice === 'computer-Zephyr') {
+      if (voice.startsWith('computer-')) {
         expect(from).toBe('https://ai.google.dev/gemini-api/docs/speech-generation');
         continue;
       }
       expect(from, key).toMatch(voice === 'anna' ? /^https:\/\/www\.ukrainianlessons\.com\/[a-z0-9-]+\/$/ : /^https:\/\/commons\.wikimedia\.org\/wiki\/File:.+\.(ogg|wav)$/);
     }
     const credits = lesson.credits.text.join(' ');
-    const names = { 'computer-Zephyr': 'Zephyr', anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', svitlana: 'Svitlana Churak', tohaomg: 'Tohaomg', andriana: 'Andriana' };
+    const names = { 'computer-Gacrux': 'Gacrux', 'computer-Puck': 'Puck', 'computer-Leda': 'Leda', anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', unconcerned: 'UnconcernedCape', tohaomg: 'Tohaomg', andriana: 'Andriana' };
     for (const { voice, source: from } of Object.values(recordings)) {
       expect(credits, voice).toContain(names[voice]);
       if (voice !== 'anna') expect(credits, from).toContain(encodeURI(from));
     }
+    expect(credits).toContain('UnconcernedCape reads [you]');
+    expect(credits).toContain('https://creativecommons.org/publicdomain/zero/1.0/');
     // A photo needs its author and a link to its page; the drawings are our own.
     const photos = blocks.flatMap((block) => ('pictures' in block ? block.pictures : [])).filter(({ src }) => !src.startsWith('data:'));
     expect(photos).toHaveLength(1);
@@ -315,20 +336,32 @@ describe('A1 lesson 1: every exercise can be solved, explains a mistake and play
     expect(Object.keys(sort.sounds).sort()).toEqual(Object.values(sort.groups).flat().map(({ text }) => text).sort());
     expect(order.correct_order.map((index) => order.items[index])).toEqual(
       (['dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'duzhe-pryiemno'] as const).map((key) => recordings[key].uk));
-    const { container } = render(<>
+    const { container, unmount } = render(<>
       <MatchUpAloud pairs={phrases.pairs} sounds={phrases.sounds} /><Order {...order} isUkrainian={false} /><GroupSort englishOnly {...sort} />
     </>);
     const press = (text: string) => fireEvent.click(within(container).getAllByRole('button').filter((button) => button.textContent === text).at(-1)!);
     fireEvent.click(container.querySelector('[data-activity="match-left-tile"]')!);
     press(order.items[0]);
     press('ка́ва');
-    expect(played()).toEqual(['pryvit.mp3', 'mene-zvaty.mp3', 'kava.mp3']);
+    expect(played()).toEqual(['pryvit.mp3', 'order-name.mp3', 'kava.mp3']);
     order.correct_order.slice(0, 3).filter((index) => index !== 0).forEach((index) => press(order.items[index]));
     press(order.items[2]);
     play.mockClear();
     fireEvent.click(screen.getByRole('button', { name: 'Check' }));
     expect(container.querySelectorAll('[data-activity="order-feedback"] button[data-say]')).toHaveLength(4);
-    expect(played()).toEqual(['dobryi-den.mp3']);
+    expect(played()).toEqual(['order-hello.mp3']);
+    expect(screen.queryByRole('button', { name: 'Play the conversation' })).toBeNull();
+    unmount();
+    render(<Order {...order} isUkrainian={false} />);
+    const sequence = order.correct_order.map((index) => order.items[index]);
+    expect(sequence.map((text) => order.sounds[text].split('/').pop())).toEqual([
+      'order-hello.mp3', 'order-question.mp3', 'order-name.mp3', 'order-nice.mp3',
+    ]);
+    expect(order.conversation.text).toBe(sequence.join(' '));
+    for (const text of sequence) fireEvent.click(screen.getByRole('button', { name: text }));
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Play the conversation' }));
+    expect(played().at(-1)).toBe('conversation-lesson-01-order.mp3');
   });
 
   test('defect class: the page keyboard cannot type an answer, or a wrong answer passes', () => {

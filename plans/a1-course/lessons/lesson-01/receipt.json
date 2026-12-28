@@ -1,6 +1,6 @@
 {
  "ukrainian": {
-  "sha256": "d4e40ef29e9203844ff8d7026cf0ae163febcfccd7943fb054319fa50686e302",
+  "sha256": "cb4a83a3783277998f6836e94b2ab732c8ebe05b897c9e7d8611c8aec4dcae5a",
   "words": {
    "абетка": { "lemmas": [ "абетка" ], "stress": [ "абе́тка" ] },
    "андрій": { "lemmas": [ "Андрій" ], "stress": [ "андрі́й" ], "name": "always" },
@@ -48,7 +48,6 @@
    "супермаркет": { "lemmas": [ "супермаркет" ], "stress": [ "суперма́ркет" ] },
    "сік": { "lemmas": [ "сік", "сікти" ], "stress": [] },
    "сім": { "lemmas": [ "се", "сей", "сім" ], "stress": [] },
-   "та": { "lemmas": [ "та", "той" ], "stress": [] },
    "так": { "lemmas": [ "так" ], "stress": [] },
    "таксі": { "lemmas": [ "такса", "таксі" ], "stress": [ "та́ксі", "таксі́" ] },
    "тато": { "lemmas": [ "тато" ], "stress": [ "та́то" ] },
@@ -155,6 +154,7 @@
   "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D0%95.wav": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D0%9A%D0%B8%D1%97%D0%B2.wav": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-%D0%9E.wav": { "status": 200 },
+  "https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-UnconcernedCape-%D0%B2%D0%B0%D1%81.wav": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%86%D0%B2%D0%B0%D0%BD.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%86%D1%80%D0%B8%D0%BD%D0%B0.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%90%D0%BD%D0%B4%D1%80%D1%96%D0%B9.ogg": { "status": 200 },
@@ -164,8 +164,6 @@
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%B0%D0%B1%D0%B5%D1%82%D0%BA%D0%B0.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%B0.ogg": { "status": 200 },
-  "https://commons.wikimedia.org/wiki/File:Uk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B8%D0%B9_%D0%B4%D0%B5%D0%BD%D1%8C.ogg": { "status": 200 },
-  "https://commons.wikimedia.org/wiki/File:Uk-%D0%B4%D1%83%D0%B6%D0%B5_%D0%BF%D1%80%D0%B8%D1%94%D0%BC%D0%BD%D0%BE.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%BA%D0%B0%D0%B2%D0%B0.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%BB%D0%B8%D0%BC%D0%BE%D0%BD.ogg": { "status": 200 },
