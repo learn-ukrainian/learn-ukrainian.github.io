@@ -134,3 +134,15 @@ The first comparison lacked the cards for 3346c081, a0f854d8, 7e70cac9 and 97919
 - hist5-src14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `079e8528a0a4b990df32fc604f9a76f5c12ae0df955fa8b1a3e7ef26c43d78b2`
 - hist7-teach14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `5588c1bcff1108fc0125f94c9d2081f52da37eb64cdc75b47049cf4e3e69cd7e`
 - hist8-src14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `6fd1082b80722710aec8f11577f447ae08909948911fb13cea3eaf3e0ce57335`
+
+## The reading hist1-teach14780, taken out of the record on 28 December 2026
+
+This answer is not in the teacher record, because its order did not name the page fingerprint and the publication proof can therefore not tie it to this text. The passages it covered were given to a new teacher reading. The answer word for word:
+
+```json
+{"fingerprint": "sha256-v2-b64:zLc70LwkH_5wKshm8_pxMiBgkuMwm_a5pQMgS3Y4y7E", "plan_sha256": "8b53c5f453b1fa22379c9bf52cde05e0bde256fd44c3097c866dc781e443d55b", "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d", "must": [], "could": ["Мовні джерела: expand «ЕСУМ» (Етимологічний словник української мови) on its only mention and introduce the full name of «ВТС» on its first mention in paragraph 1 rather than in paragraph 2 so an adult learner does not meet unexpanded acronyms."]}
+```
+
+## A misprint in a source, 28 December 2026
+
+Paragraph 39 quotes Tazbir 1984, p. 27: «zapytywał on wojewodę krakowskiego». The [print](https://bazhum.muzhp.pl/media/texts/przeglad-historyczny/1984-tom-75-numer-1/przeglad_historyczny-r1984-t75-n1-s23-37.pdf#page=6) has “wojewodą”. The verb asks for the accusative, so the page keeps the correct form.

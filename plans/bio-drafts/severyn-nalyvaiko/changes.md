@@ -176,3 +176,14 @@ For the next edition:
 | --- | --- | --- |
 | Paragraph 67 | тещею й ледве | тещею і ледве |
 | Paragraph 95 | Лободою й Наливайком | Лободою і Наливайком |
+
+## Four quotations letter by letter, 28 December 2026
+
+Gemini 4 Neon compared the 10 statements around the two conjunctions with their sources (run hist16-src14780b, 08:20:35 to 08:36:18 UTC, check 15). It found 7 right, 2 without a fact and one lost diacritic, in paragraph 95. All Polish and Latin quotations of the page were then compared with the cited pages, by script where the text is online and by eye in the letters of Żółkiewski.
+
+| Paragraph | Before | Now | Source |
+| --- | --- | --- | --- |
+| 95 | wzruszyli sie byli | wzruszyli się byli | [Hrushevsky VII, chapter IV, page 7, note 9](http://litopys.org.ua/hrushrus/iur70407.htm). |
+| 31 | uciekaią | ucziekaią | [Letters of Żółkiewski, p. 59](https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=71). |
+| 53 | Bojaźń Bożą | Bojaźń Bozą | [The same edition, p. 66](https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=78). |
+| 9 | senes erat | senex erat | Hrushevsky VII, 1909, p. 218, as read by checks 2.3 and 12.24. The linked page has the misreading “senes”. The source list already had “senex”. |

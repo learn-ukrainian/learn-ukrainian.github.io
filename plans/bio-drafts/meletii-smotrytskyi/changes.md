@@ -242,3 +242,15 @@ Two optional points of this reading, for the next edition:
 - On `6519628078` the five lives of the pull request had 5,864 statements, all compared.
 - Of the 2,080 statements in the 12 comparison packets of 28 December, 1,557 were checked independently and 523 by an editor. Those 523 answers informed the repairs and approve nothing. The whole readings by Gemini 4 Neon replaced them for these two lives.
 - [CI run 52088723127](https://github.com/learn-ukrainian/learn-ukrainian.github.io/actions/runs/52088723127) on `0af5ab2b10` failed both teacher checks because three revised texts still needed new answers.
+
+## The reading hist1-teach14780, taken out of the record on 28 December 2026
+
+This answer is not in the teacher record, because its order did not name the page fingerprint and the publication proof can therefore not tie it to this text. The passages it covered were given to a new teacher reading. The answer word for word:
+
+```json
+{"fingerprint": "sha256-v2-b64:7wE7mHGy8-PzOe-TlwVLRfovEVsi_1WT44kdA0WQ8Sc", "plan_sha256": "2574512a350aefa65dd31608d8846356fc1f22c3e66ba4d42afa04c47f4b54ae", "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d", "must": [], "could": ["sourceIntro: briefly clarify in one clause that «старий стиль» is the Julian calendar and «новий стиль» is the Gregorian calendar (ten days apart in the 17th century), so an adult learner unfamiliar with the Ukrainian calendar idiom grasps the difference on the page."]}
+```
+
+## The calendar marks read again, 28 December 2026
+
+For the next edition, from the teacher reading of the calendar marks (run hist16-teach14780-smo, 08:26:37 to 08:32:35 UTC, no required point): in “Як читати посилання” the date 27 December 1633 stands right after the Kyiv council and joined to it by «й». «А також 27 грудня 1633 року» would keep the two events apart.

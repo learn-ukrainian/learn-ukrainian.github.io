@@ -38,7 +38,7 @@
           "kind": "uncheckable",
           "said": "«Не зважаючи на свій молодечий вік і перебування на чужині, чим можу, прагну прислужитися», — пояснив він на початку книжки.",
           "why": "Не вдалося відкрити http://litopys.org.ua/suspil/sus64.htm: адреса не відкрилася, https://litopys.org.ua/ перенаправляє на HTTP, web.archive.org повернув 403, у базі MCP sources текст відсутній, а українського перекладу 2001 р. немає на archive.org, diasporiana.org.ua чи chtyvo.org.ua. Латинський оригінал у Брика 1974 (с. 120, 124, 135, 138) підтверджує самі думки, але точний текст українського перекладу й дату 1634 перевірити неможливо.",
-          "settled": "kept: GPT-6.2 Sol opened the source (Немирич, «Роздуми про війну з московитами», початок тексту, https://www.ar25.org/pl/node/36959) and found: «Не зважаючи на свій молодечий вік і перебування на чужині, чим можу, прагну прислужитися [Батьківщині].»"
+          "settled": "corrected"
         },
         {
           "words": "ef618412",
@@ -591,7 +591,7 @@
           "kind": "uncheckable",
           "said": "III, стор. 6",
           "why": "Розділ III тому X підтверджено у виданні Грушевського на Archive.org, але номер частини «стор. 6» на сайті litopys.org.ua не вдалося перевірити (HTTP 403, HTTPS Hostname mismatch).",
-          "settled": "kept: GPT-6.2 Sol opened the source (Щоденник учасника посольства, у Грушевського, т. X, розд. III, ч. 6, https://diasporiana.org.ua/wp-content/uploads/books/3955/file.pdf#page=) and found: «дала такого огня, наче небо відкрилося […] з 10 гармат»"
+          "settled": "corrected"
         },
         {
           "words": "605cbece",
@@ -723,7 +723,7 @@
           "kind": "reference",
           "said": "— Бо коли ваші милості на амнестію не дозволите, то знайте, що і нас погубите, і краї наші, і самим вам дістанеться!",
           "why": "Це осучаснений переказ перекладу Брика. Відмінності в прямій мові включають звертання й написання «дістанеться».",
-          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+          "settled": "corrected"
         },
         {
           "words": "41f41b1e",
@@ -849,7 +849,7 @@
           "kind": "reference",
           "said": "Піхота схилила корогви і «дала такого огня, наче небо відкрилося».",
           "why": "Перевірений друкований примірник має «огню». У тексті й цитаті примітки стоїть «огня».",
-          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+          "settled": "corrected"
         },
         {
           "words": "d3bfa5c9",
@@ -877,7 +877,7 @@
           "kind": "reference",
           "said": "— Наказував ти нам покладатися на ласку государську, а на правду нема її ні до гетьмана, ні до війська!",
           "why": "Перевірене друковане видання має «направду» разом. У цитаті примітки також пропущено кому після «гетьмана».",
-          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+          "settled": "corrected"
         },
         {
           "words": "97c5f535",
@@ -1353,14 +1353,14 @@
           "kind": "uncheckable",
           "said": "Наголоси в словнику сторінки — за УМІФ.",
           "why": "У картках є позначки джерел, проте немає записів перевірки для кожної форми та наголосу. ВЕСУМ повернув database_unavailable, а локальна копія УМІФ мала стан unavailable.",
-          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+          "settled": "corrected"
         },
         {
           "words": "ce84b579",
           "kind": "stronger",
           "said": "Значення — за УМІФ і СУМ-20, здебільшого за дзеркальною копією на slovnyk.me. Там, де на картці стоїть ВТС, — за Великим тлумачним словником сучасної українс…",
           "why": "Підписи джерел у картках є. Щонайменше два наведені формулювання додають або змінюють ознаку визначення відповідного словника.",
-          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+          "settled": "corrected"
         },
         {
           "words": "678e5dc9",
@@ -1409,14 +1409,14 @@
           "kind": "uncheckable",
           "said": "Серед міст видно Кременчук, Кобеляки й Нові Санджари, які, за словами Пушкаря, гетьман віддав НемиричевіҐійом Левассер де Боплан, гравер Віллем Гондіус, 1651…",
           "why": "Скарга Пушкаря підтверджує всі три назви. У відкритому обрізі сторінки не вдалося надійно прочитати всі три відповідні підписи.",
-          "settled": "kept: Gemini 4 Neon opened the source (Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Delineatio_Specialis_Et_Accurata_Ukrainae.jpg; Грушевський, т. X, розд. II, https) and found: «Krzemienczuk... Kobilak... Nowy Szandarow; Гійом Левассер де Боплан | Гравюра Вільгельма Гондіуса | date=1651 | PD-old-100-expired; дав Виговський... »"
+          "settled": "corrected"
         },
         {
           "words": "d5e470bd",
           "kind": "uncheckable",
           "said": "Серед міст видно Кременчук, Кобеляки й Нові Санджари, які, за словами Пушкаря, гетьман віддав Немиричеві ⟨https://commons.wikimedia.org/wiki/File:Delineatio_…",
           "why": "Скарга Пушкаря підтверджує всі три назви. У відкритому обрізі сторінки не вдалося надійно прочитати всі три відповідні підписи.",
-          "settled": "kept: Gemini 4 Neon opened the source (Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Delineatio_Specialis_Et_Accurata_Ukrainae.jpg; Грушевський, т. X, розд. II, https) and found: «Krzemienczuk... Kobilak... Nowy Szandarow; Гійом Левассер де Боплан | Гравюра Вільгельма Гондіуса | date=1651 | PD-old-100-expired; дав Виговський... »"
+          "settled": "corrected"
         },
         {
           "words": "1f98cd5a",
@@ -1768,6 +1768,20 @@
       "of": 1166,
       "text": "2730b737",
       "ids": "22366e80 672dc795 c7b1adc3",
+      "faults": []
+    },
+    {
+      "page": "bio/yurii-nemyrych",
+      "date": "2026-12-28",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 5,
+      "of": 1166,
+      "text": "2730b737",
+      "ids": "22366e80 3346c081 672dc795 c7b1adc3 979191e3",
       "faults": []
     }
   ],

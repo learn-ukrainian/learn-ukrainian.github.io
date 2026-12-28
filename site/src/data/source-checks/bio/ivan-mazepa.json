@@ -786,7 +786,7 @@
           "kind": "stronger",
           "said": "шляхта: Дворянство в Польщі. СУМ-20 (копія slovnyk.me)",
           "why": "Визначення в указаній статті обмежене дрібним дворянством.",
-          "settled": "kept: The card explains the word in three plain words for this story of the Polish court"
+          "settled": "corrected"
         },
         {
           "words": "6eb95cfc",
@@ -1474,7 +1474,7 @@
           "kind": "stronger",
           "said": "Шведи називають і тисячу, і понад п’ять тисяч.",
           "why": "Зільтман називає тисячу при прибутті до полку Гілма. Понад п’ять тисяч у Ілленштієрни — оцінка всього війська, що прийшло з Мазепою.",
-          "settled": "kept: The line stands in the list of what is not known for certain and only says which numbers Swedish papers give; both are printed there"
+          "settled": "corrected"
         }
       ]
     },
@@ -1733,6 +1733,20 @@
       "text": "e0c64b6e",
       "ids": "ee49aeb0 c87f7f46",
       "faults": []
+    },
+    {
+      "page": "bio/ivan-mazepa",
+      "date": "2026-12-28",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 1286,
+      "text": "bdeed1d9",
+      "ids": "8f741e05",
+      "faults": []
     }
   ],
   "sentences": {
@@ -1758,7 +1772,7 @@
     "years": "393347ae e4f12a6d 58c49cc5 6f2885cb 9d63957f 1e9fafe4 8b792027 764b815f 0a10da7e 42dd801e 452aaf1a 559793fe b2099b25 e3f61781 48334253 5f38ba7a 3974d172 a2681a1f a6f3ad1e d8b1cbef 7acedd7d 395a8f0d a6318984 32b83ece 13f83da9 152fd603 6edecd9a 78787615 fb8458a9 1b5d7d4d 834a2714 01c43fa9 85dfcff7 2bb6b269 1b5b5b33 24851a9e d7e1c95e 4819258c ee1ce644 db3beea4 391ea8bd ff4ec4c8 27f7acf7 3b1ab06e 0ab147ae 58dee593 c93d3947 1bcb2e9d bd985cae cd1fcc03 eff187ef b2a8588b bebe2314 f432aca5 d0e650a0 4f1b133a 796720e8 c35bb385",
     "family": "47e156e8 dac0feb5 70583f42 4940ccab 66d93a3e a9be1cd7 5c0ba5ce 20a13c89 6176e044 a024b542 23a2879a fe07ebe6 29434b0b f485e74e 82f8701c ad86b8c2 8f2f4f2b c1e7ca67 3edd8f66 a604392c ba33b2ea",
     "afterword": "4ffe16d2 6039bc6b 074668f1 0c86cddc 1c338f35 6bb4a37b c9bddc58 32be2755 8c89d35f eddd9ce4 0851f04f 78a4aa28 12053a3b ed3c61dc 89d34dfc c7562996 616b6d64 ad7123a7 6899a922 4952ef55 6ae704f2 780854df c52d7783 ac7abf13 950fc84e 7e455d0b b1471e2e 7263f566 e9eb49da db5a1a52 109da8d5 5d3663b6",
-    "world": "47660f1e 6fde1ede ea845b3e 7ee399f8 b50d7907 ac6512e4 5fbb23ca cb5a97ea cff865c1 24464915",
+    "world": "47660f1e 6fde1ede 8f741e05 7ee399f8 b50d7907 ac6512e4 5fbb23ca cb5a97ea cff865c1 24464915",
     "witness": "688b908a c006c206 a3dbb84a 5e11e444 c565283d 42e8671c b3c2b756 c4faa2e8 2eb8eb02 b31a25e6 78fc7110 6ef967c4",
     "unknown": "2996b0d6 861633b7 cd139e3a f2dda80b 39e04858 fea130a8 1a6651ca 0245b6b9 361962b9 52d64283 01e98fcc e25a0ea8 e0bc8a4a f63b31ce 3ef93570 52b76201 e94011a9 0aca208c 2dade098 f8d5a5df 4aafab8e 6ae0fb17 81982e24 f28a060b b492cfa4 85235f86 7b9324da",
     "sourceIntro": "25e1b8fa 7a7a4300 50e4be70 c663ee0b 85bc4bdf 23e03974 15c29b0d d6e1a8e7",

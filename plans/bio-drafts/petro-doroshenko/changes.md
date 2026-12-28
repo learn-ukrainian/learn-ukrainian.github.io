@@ -109,3 +109,11 @@ The four statements de8de1ce, 0d795863, a3e6f9f1 and 8f86ab60 agree with Smolii 
 | Paragraph 45 | латинською й руською | латинською і руською |
 | Paragraph 61 | слугою й писав | слугою і писав |
 | Paragraph 64 | неволю й самі | неволю і самі |
+
+## The reading hist1-teach14780, taken out of the record on 28 December 2026
+
+This answer is not in the teacher record, because its order did not name the page fingerprint and the publication proof can therefore not tie it to this text. The passages it covered were given to a new teacher reading. The answer word for word:
+
+```json
+{"fingerprint": "sha256-v2-b64:FshFAC1H2Soew1PLRTcR0R5IQLEm2Hx-Z5_hv5u9voE", "plan_sha256": "db08f9a87d9bb0fe78d8debcb021d328ba40c2fcc82e1ef072b269d199c0c8b8", "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d", "must": []}
+```
