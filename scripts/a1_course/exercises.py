@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 from scripts.a1_course.page import ACUTE, CYRILLIC, Component, Exercise, Fault, Page, letter_cards, plain, strings
@@ -38,6 +38,9 @@ IN_ENGLISH = {
 }
 GUIDE = "HandwritingGuide"  # teaches how the letters of a handwriting practice are written
 WITHOUT_KEY = {"DialogueBox", "WatchAndRepeat", "Handwriting"}  # may also stand in the text of the lesson
+# The button above a conversation in a table. It belongs to the table, never to the exercise that stands before it: the
+# exercises “talk” and “order” hold the recording of their conversation in their own data.
+TABLE_BUTTON = "WholeConversation"
 # What sends the learner to a recording. “How do you ask to hear the question again?” does not.
 LISTENS = re.compile(r"\b(?:listen|recordings?|audio|play button|press play|you(?:[’']ll)?(?: \w+)? hear)\b", re.I)
 HOLDS = ("questions", "items", "pairs", "groups", "exchanges", "lines", "sounds")  # what an exercise is made of
@@ -59,6 +62,10 @@ class PrintedOnly:
 
 def _bare(text: str) -> str:
     return re.sub(r"[^\w’' -]", "", plain(text)).strip()
+
+
+def _last_mark(text: str) -> str:
+    return "".join(re.findall(r"[.!?…]", text))[-1:]
 
 
 def _heard(item: Props) -> str:
@@ -116,9 +123,11 @@ def _quiz(props: Props, meanings: dict[str, str], quiet: Quiet) -> Iterator[str]
             yield f"{name}: an answer has no feedback"
         sounds = item.get("sounds") or []
         yield from _silent(name, sounds[0] if sounds else None, _answered(item), quiet)
-        played = _bare(sounds[0]["text"]) if sounds else ""
-        spoken = [option["text"] for option in options if _bare(option["text"]) == played]
-        if spoken and spoken != right:
+        played = sounds[0]["text"] if sounds else ""
+        spoken = [option["text"] for option in options if _bare(option["text"]) == _bare(played)]
+        # Nobody hears a capital letter, so one recording may fit two options. A question sounds unlike a statement.
+        spoken = [text for text in spoken if _last_mark(text) == _last_mark(played)] or spoken
+        if spoken and right[0] not in spoken:
             yield f"{name}: the key says “{right[0]}”, but the recording says “{spoken[0]}”"
         if asked := re.search(r"\bmeans “([^”]+)”", item["question"]):
             means = [o["text"] for o in options if meanings.get(_bare(o["text"]), "").lower() == asked[1].lower()]
@@ -287,17 +296,25 @@ def _watch(props: Props, _: dict[str, str], __: Quiet) -> Iterator[str]:
 
 
 def _true_false(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
-    """“Це (не) …” beside a picture. The recording names what the picture shows."""
+    """After the answer the learner hears a true sentence or the word of the picture, never a false sentence."""
     name, picture = f"“{props['statement']}”", props.get("image") or {}
     if not (picture.get("src") and picture.get("alt")):
         yield f"{name}: no picture, or no words for a learner who does not see it"
     if not str(props.get("explanation") or "").strip():
         yield f"{name}: no feedback"
-    yield from _silent(name, props.get("sound"), "", quiet)  # the recording says what the picture shows, so it is a must
-    says = _bare(props["statement"]).split()
-    true = (_heard(props) in says) != ("не" in says)
+    yield from _silent(name, props.get("sound"), "", quiet)
+    statement, heard = _bare(props["statement"]), _heard(props)
+    # Without a word in the data, the recording names the picture: “хліб” or “Це хліб.”
+    noun = _bare(props["pictureWord"]) if "pictureWord" in props else heard.removeprefix("це ")
+    if len(noun.split()) != 1 or not CYRILLIC.search(noun):
+        yield f"{name}: the picture needs one Ukrainian word"
+        return
+    says = statement.split()
+    true = (noun in says) != ("не" in says)
     if true != props["isTrue"]:
-        yield f"{name}: the picture shows “{_heard(props)}”, so the key must be {true}"
+        yield f"{name}: the picture shows “{noun}”, so the key must be {true}"
+    if heard not in {noun, f"це {noun}", *([statement] if true else [])}:
+        yield f"{name}: the recording says “{heard}”, but the picture shows “{noun}”"
 
 
 def _unjumble(props: Props, _: dict[str, str], quiet: Quiet) -> Iterator[str]:
@@ -398,14 +415,16 @@ def _guide_faults(page: Page) -> Iterator[Fault]:
         before = part.name
 
 
-def exercise_faults(
-    page: Page, unit: int, meanings: dict[str, str], quiet: Quiet = lambda _: False
-) -> list[Fault]:
+def exercise_faults(page: Page, unit: int, meanings: dict[str, str], quiet: Quiet = lambda _: False) -> list[Fault]:
     """Check each exercise and count each one using a sentence row once, however many lines it has."""
 
     words_of = {card["lower"]: card.get("key_word") or "" for card in letter_cards(page)}
     sentences = quiet.sentences if isinstance(quiet, PrintedOnly) else frozenset()
     in_print = 0
+    exercises = [
+        replace(exercise, parts=[part for part in exercise.parts if part.name != TABLE_BUTTON])
+        for exercise in page.exercises
+    ]
 
     def quiet_here(text: str) -> bool:
         """A letter is heard in the word of its card, so without that recording the letter has none either."""
@@ -431,9 +450,9 @@ def exercise_faults(
         if printed and (listens := LISTENS.search(_wrapped(exercise))):
             yield f"“{printed[0]}” has no recording, but the exercise says “{listens[0]}”; no text in it may tell the learner to listen"
 
-    faults = [Fault(page.lesson, exercise.title, reason) for exercise in page.exercises for reason in of(exercise)]
+    faults = [Fault(page.lesson, exercise.title, reason) for exercise in exercises for reason in of(exercise)]
     aloud = RULES.keys() - {"WatchAndRepeat", "Handwriting"}
-    total = sum(any(part.name in aloud for part in exercise.parts) for exercise in page.exercises)
+    total = sum(any(part.name in aloud for part in exercise.parts) for exercise in exercises)
     if 3 * in_print > total:
         reason = f"{in_print} of {total} exercises leave sentences in print; at most a third may"
         faults.append(Fault(page.lesson, "exercises", reason))

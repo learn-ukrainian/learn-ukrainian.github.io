@@ -45,8 +45,20 @@ WRONG, UNSURE = 4.0, 0.0  # another spelling explains the recording exp(4) times
 OTHER_WORD, ODD = 3.0, 0.7  # the same for quite another word, for each letter
 OTHER_STRESS = 2.0  # the same for the word with its stress on another vowel; never sure enough to stop a lesson
 SAME, CLOSE = 0.6, 1.0  # Bark: “и” within the speaker's own “і”, and so near that a learner may take it for “і”
-# The middle of the stressed “і” of the people whose recordings the course uses: 28, 44, 8 and 4 words.
-VOICES = {"halia": (3.02, 15.02), "anna": (3.36, 14.64), "zhenia": (2.64, 13.26), "tohaomg": (2.78, 13.50)}
+# The middle of the stressed “і” of the people whose recordings the course uses: 28, 44, 8, 4, 8 and 4 words. Then the
+# three Google voices measured in lessons 10 to 14: 24, 18 and 16 words. For a new voice, use its own recordings in centres.
+VOICES = {
+    "halia": (3.02, 15.02),
+    "anna": (3.36, 14.64),
+    "zhenia": (2.64, 13.26),
+    "tohaomg": (2.78, 13.50),
+    "Bicolino34": (3.06, 14.48),
+    "UnconcernedCape": (3.04, 14.08),
+    "computer-Leda": (2.96, 15.78),
+    "computer-Zephyr": (3.51, 15.83),
+    "computer-Puck": (2.92, 15.08),
+}
+FAST, REST = 40, 150  # ms: the last sound ends as fast as a cut one; the quiet room after it that shows it is whole
 ENOUGH = 3  # words with a stressed “і” that tell how another speaker says it
 # Recordings that are right although the stress model hears another stress: SHA-256 of the file, the word as printed, the
 # word as heard. A new cut of the same recording is another file and needs its own line. The proof of each stands in the
@@ -63,16 +75,67 @@ MISHEARD = {
     "233c983cfd6bf0868f720c9bd65ee643ca81a6403d78b775930ade1636e485a0": ("зо́шит", "зоши́т"),
     "59130733e7f655f98fb1c76aebf22e9e51e20e0d5ac28af757f795a4d1fa44c0": ("зо́шит", "зоши́т"),
     "fd971241a8c9caa6324cb28d1282520c511e682cde85a845c4c0d2bdb32feada": ("сім'я́", "сі́м'я"),
-    "0626525899aaab5d30a0e6cc1270a4c59a745b45aef38f26e1297214131f9548": ("те́бе", "тебе́"),
-    "a3715b68167a9c3acc4c9dc6e971424bde2564b366a0741ac36aa95531934951": ("те́бе", "тебе́"),
-    "9bcf83896ec7e4241cf980dd040124bf841dd299fd7658bc7d8afbf3a2f5ef11": ("те́бе", "тебе́"),
-    "616844cb1948f7c5a0f07793ce1c111ae8c2737a02e0cbf1af813826ae5ca892": ("те́бе", "тебе́"),
-    "a90a9f88311b942bc0a9530b0e7bb2c881c03758ee7f492fbd2b923b93c5f908": ("ме́не", "мене́"),
-    "2390f5747e619d6ca9fb36f286d392386f9b45a3251ab65f2603c447f35afa4a": ("ме́не", "мене́"),
+    "1efc67153af0b86ad5ddd07d762f8225faa10135c211a55274e526f7349488e2": ("те́бе", "тебе́"),
+    "c39df689610168c1b69ad2ff07edb8c412130043968a9a2900f3a0dbaff537f8": ("те́бе", "тебе́"),
+    "36277912a27c63db4741df1ad6cc961e6ecccae8cdc7a8dc8c2d2f3fc7bf35f7": ("те́бе", "тебе́"),
+    "dc3719180aa5036df2469d97a9b6aafebf7d16f4fe668306b71c85b5e22c1341": ("те́бе", "тебе́"),
+    "9f1ac95ae43996c828a59cbc640f3a4511d0ffe908b6b4267e9f3c9f18511a0a": ("те́бе", "тебе́"),
+    "9f8651131494c4a55c4767819f4427d9986e936e058983fb74d1d0bdf75f415f": ("те́бе", "тебе́"),
+    "8588a8a95428b5d6acb3e54c127cacde104d545b862dedb37e22028bed03b6a5": ("те́бе", "тебе́"),
+    "b3122774768065c1e87886617be8c41cca60a08deca286fabfcd24579139cbf4": ("те́бе", "тебе́"),
+    "e15baeebe63e1ae869c8d4dc6d19e37251bb0a72ec3665c3d9769c34a7d35462": ("ме́не", "мене́"),
+    "a79aa582dcfad7da49d4bdc2e3dffac40b16b822055d64f8ff2c301af155809a": ("ме́не", "мене́"),
+    "205abbe411cd93f1bfa8027e937ee26696c3f18637b8d2a5b68d8890da16dee9": ("ме́не", "мене́"),
+    "8e1c2366f79664b2c04c7f1c0ce884555e6b7bce9815d302684295b48b12c631": ("ме́не", "мене́"),
+    "83b169cdba7b574f14e2bb1d5c59e8d282617a74dc2980e35f5266aef28dd77a": ("ме́не", "мене́"),
+    "76f312b36c05dc3857553762b98251277f616120f6d9a22c37fecd396f0147a6": ("де́в'ять", "дев'я́ть"),
+    "f7e48932f6c15d6150c804aa21193095faed755a475106e961e6866f3928d2cb": ("де́в'ять", "дев'я́ть"),
+    "109c05259a39a692c4f920c1dd972f914fc84ed74419f7d9406e0afb02fcc613": ("йому́", "йо́му"),
+    "b252d6cb76b1a1995f245f6bb4d06ff43ed51244e31f4008d70b1223502c48b4": ("дя́кую", "дяку́ю"),
+    "778a38e312f4b921ae8e20cf66e30570081c8a04fdbf5e3e827823ea6501f165": ("дя́кую", "дяку́ю"),
+    "7796c4721ca2cc0abda691d0a9465a7ee401de1252f0061abec0a550f21d049f": ("дя́кую", "дяку́ю"),
+    "3005f18d0feb62aa908a764d7ce6bca25bd62c94dbf55b2d703df073ad36115f": ("дя́кую", "дяку́ю"),
+    "bbf80fc543061e9c4c1c96a4134b64a12ac0a9d70bf537b7ee6f9502421106a6": ("дя́кую", "дяку́ю"),
+    "bc5bc87372246aec3456fa3c31c6f846b948c3b34ca881cbe87efda210833096": ("ки́їв", "киї́в"),
+    "eca8b149c7ab88026a5462034b62dd6673536d58c13acbca411fd72461b3966f": ("добра́ніч", "до́браніч"),
+    "06b71be9723a7b09d0ebcf9f0bc3a401c041cc77ce981adc0744f972493eb983": ("добра́ніч", "до́браніч"),
+    "33c2b84ab27ffd33284c330b6452dfc937254e0be46547ef91acb6d4dfd75e89": ("добра́ніч", "до́браніч"),
+    "fb04b592ca31620318ec1bdbf7ef4205b4ec4e324de3930f424f5209561d725a": ("дя́кую", "дяку́ю"),
+    "bba3b6b068a33c77f3560a7b3249ffccc5b6965ce358422d4a5448d481fc1e88": ("дя́кую", "дяку́ю"),
+    "02fa9d192ebefb642805fe6d851d032a26d7d8dcde430af1228b8170f79d9ec7": ("ки́їв", "киї́в"),
+    "f3054dffed7cc7ef7ceacafa3d47dab3cb5bcb19bccd7c2bc20024df532a64fc": ("дя́кую", "дяку́ю"),
+    "851941cc9903a4cc0a1938d4fae40b3dd6a4e9343d970d3f1c8066113893c87c": ("зо́шит", "зоши́т"),
+    "36745219e0c202e6a305515b807d23ec5e02a22e6627d5175d68d6dcd899d169": ("зо́шит", "зоши́т"),
+    "f6a129da3c3ca273a9863ab8a2c9b68f8a40a00cd7bcff61eec4b1863f65f1b0": ("зо́шит", "зоши́т"),
+    "460280e78a73198f4deba64d618868561cf883cb7fbadadc166d5214dc6a20a0": ("дя́кую", "дяку́ю"),
+    "41bcfe9d6aa61a707455566e64e32048102d720ff78b6b9b6de3ff62d7daf439": ("дя́кую", "дяку́ю"),
+    # Lesson 7, thanks-open.mp3: first vowel −14.3 dB, 308 Hz, 240 ms; second −18.4 dB, 174 Hz, 160 ms.
+    "11bf68d069acebceed49297f6f4fb808017ae453a972fcc036e8ab565f202bb4": ("дя́кую", "дяку́ю"),
+    "ec7831af34fe10d80fa2d76884d9c8711e1b48f16ce49c117fb51df4e3b44dc3": ("дя́кую", "дяку́ю"),
+    "67e85e89596c728ec7cedfe471165e17e5cf789521efeeb7750799911dda14e9": ("дя́кую", "дяку́ю"),
+}
+# Recordings that are right although the letter model hears another sound in them: SHA-256 of the file, all its words
+# as printed, the same as heard. The proof of each stands in the table “Recordings the letter model mishears” there.
+MISHEARD_SOUND = {
+    "178c8f0d6f3bbe0b708f91c2f944f12b8341ebce9b3d3f5a033b328c8ec461d0": ("чи це мій зошит", "чи це мій зошид"),
+    "80c89afe01932a2694027cf27186e221548a81b4d301e3ba3c49064972164f97": ("ні це не зошит", "ні це не зошид"),
+    "851941cc9903a4cc0a1938d4fae40b3dd6a4e9343d970d3f1c8066113893c87c": ("це зошит", "це зошид"),
+    "5cf2eaba886bda9b786a03b9dc55d24e07c71d757425ef11060612c06d99c129": ("де зошит", "де зошид"),
+    "70d24c3aebbe68a5d39f45a39e5a0ba6d8a11f56ae77b6939a4139dd80acff12": ("де фото", "де фота"),
+    "bda53eec8555121018e898a990d46293162479ba956d1d74169f3507342a3db9": ("привіт", "прівіт"),
+    "64b4cedc53898adebe7b31e3f6739e34e01d933adf4d3a0a495d346c6e32325e": ("як вас звати", "і як вас звати"),
 }
 # Recordings that are right although an “и” beside “й” measures near “і”: SHA-256 of the file and all its words. The
 # proof stands below the same table.
-NEAR_Y = {"64804dc0b0b07944e9df2130711a57d599a6da36c74d5fcb5f76334191fc66c5": "який яка яке які"}
+NEAR_Y = {
+    "64804dc0b0b07944e9df2130711a57d599a6da36c74d5fcb5f76334191fc66c5": "який яка яке які",
+    "bbf80fc543061e9c4c1c96a4134b64a12ac0a9d70bf537b7ee6f9502421106a6": "добре дякую а ти як",
+    "4a1968d1d305bb908a257cde78094eef5815ba7eb242f67025cf3035e3ef26ec": "я живу в києві",
+    "055e752c5af0aa0aea1454e22ee0a8cc976b89b4f6c0fd77e114f62b51125c8b": "я з канади я живу в києві",
+    "826d02ebdcff6888f31f2d3086260835bb648c37225533fcea33fb6d6c6c8cb7": "я з україни я живу в києві",
+    "8b63719cbc34458aae9dca3e085d40f2b7574f014694a6b9f8f860da8b307d3b": "я з києва",
+    "a46499caecc676a730c4985e54bef480b04a367a32f53bea2109abd554f4479c": "привіт добре а ти як",
+}
 
 
 def letters(text: str) -> str:
@@ -171,7 +234,7 @@ def one_sound_away(word: str, strong: set[int]) -> list[str]:
 
 
 def _formants(samples: Any, start: float, end: float) -> tuple[float, float] | None:
-    """The two resonances that make a vowel, in Bark, for “и” or “і” between two moments; None when it is unclear."""
+    """The two resonances that make a vowel, in Bark, between two moments; None when it is unclear."""
     import numpy
     from scipy.signal import resample_poly
 
@@ -216,7 +279,8 @@ def _formants(samples: Any, start: float, end: float) -> tuple[float, float] | N
 
 def hear(answers: Any, samples: Any, text: str, vocabulary: dict[str, int], blank: int) -> dict[str, Any]:
     """The facts about one recording: what the model writes, which wrong spelling comes nearest and by how much
-    (above zero it fits better than the word), and the measured “и” and “і” with their places in the word."""
+    (above zero it fits better than the word), and the measured vowels with their places in the word.
+    For a phrase only “и” and “і” are measured."""
     word, strong = letters(text), stressed(text)
 
     def fit(spelling: str) -> float:
@@ -233,7 +297,7 @@ def hear(answers: Any, samples: Any, text: str, vocabulary: dict[str, int], blan
     when = _places(answers, [vocabulary["|" if letter == " " else letter] for letter in word], blank)
     vowels = []
     for i, letter in enumerate(word):
-        if when and letter in "иі":
+        if when and (letter in "иі" or (" " not in word and letter in VOWELS)):
             start = max(when[i] - 0.08, when[i - 1] + STEP if i else 0, 0)
             end = min(when[i] + 0.14, when[i + 1] if i + 1 < len(word) else 1e9)
             if measured := _formants(samples, start, end):
@@ -339,24 +403,43 @@ def known_near_y(word: str, fact: dict[str, Any]) -> bool:
     return NEAR_Y.get(fact.get("sha256", "")) == word
 
 
-def judge(text: str, fact: dict[str, Any], centre: tuple[float, float] | None) -> tuple[list[str], list[str]]:
+def sounds_like(fact: dict[str, Any]) -> str:
+    """The words that the letter model hears instead of the printed ones."""
+    return str(fact["said"] if fact["away"] > ODD else fact["instead"])
+
+
+def sure(fact: dict[str, Any]) -> bool:
+    """Whether the letter model is sure that the recording says something else."""
+    return bool(fact["by"] > WRONG or fact["away"] > OTHER_WORD)
+
+
+def misheard_sound(word: str, fact: dict[str, Any]) -> bool:
+    """Whether the only doubt about the sounds is the proven mistake of the letter model in this very file. A verdict
+    that is sure, or another sound, still counts."""
+    known = MISHEARD_SOUND.get(fact.get("sha256", "")) == (word, sounds_like(fact))
+    return known and (fact["by"] > UNSURE or fact["away"] > ODD) and not sure(fact)
+
+
+def judge(
+    text: str, fact: dict[str, Any], centre: tuple[float, float] | None, computer: bool = False, *, speaker: str | None = None
+) -> tuple[list[str], list[str]]:
     """What is wrong with a recording, and what a person must listen to. ``MISHEARD`` settles a doubt about the stress,
-    ``NEAR_Y`` one about an “и” beside “й”."""
+    ``MISHEARD_SOUND`` one about a sound, ``NEAR_Y`` one about an “и” beside “й”. A ``computer`` voice often ends fast,
+    and is whole when a quiet room follows."""
     word, strong = letters(text), stressed(text)
     wrong: list[str] = []
     doubtful: list[str] = []
     # Finished lessons keep their signed sound facts from before the fade was measured.
     ending = word.rstrip("ь")[-1:]
-    if "fall_ms" in fact and fact["fall_ms"] <= 40 and ending and ending in VOWELS + "вйлмнр":
+    whole = computer and fact.get("rest_ms", 0) >= REST
+    if "fall_ms" in fact and fact["fall_ms"] <= FAST and not whole and ending and ending in VOWELS + "вйлмнр":
         doubtful.append(f"the end of “{word}” may be cut off (fades in {fact['fall_ms']} ms)")
     if not fact["said"]:
         wrong.append(f"says nothing, not “{word}”")
-    elif fact["by"] > UNSURE or fact["away"] > ODD:
-        said = fact["said"] if fact["away"] > ODD else fact["instead"]
-        sure = fact["by"] > WRONG or fact["away"] > OTHER_WORD
-        (wrong if sure else doubtful).append(f"says “{said}”, not “{word}”")
+    elif (fact["by"] > UNSURE or fact["away"] > ODD) and not misheard_sound(word, fact):
+        (wrong if sure(fact) else doubtful).append(f"says “{sounds_like(fact)}”, not “{word}”")
     if centre is None and not wrong and not doubtful and "и" in word:
-        doubtful.append(f"no measured і for the speaker of “{word}”")
+        doubtful.append(f"no measured і for {speaker or 'the speaker'} of “{word}”")
     for i, *vowel in fact["vowels"] if centre else []:
         if word[i] != "и" or (distance := _distance(vowel, centre or vowel)) >= CLOSE:
             continue
@@ -439,7 +522,7 @@ def _rank(source: str) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    from scripts.a1_course.sound import measure, recording_faults
+    from scripts.a1_course.sound import COMPUTER_SOURCES, measure, median_loudness, recording_faults
 
     parser = argparse.ArgumentParser(
         description="Listen to a plain list of recordings and say which do not clearly say their word.",
@@ -484,11 +567,11 @@ def main(argv: list[str] | None = None) -> int:
                 out.write(json.dumps({"key": key, **fact}, ensure_ascii=False) + "\n")
     # The cache holds model answers. Measure even cached takes so older lists get today's checks.
     facts = [known[key] | measure(path) for key, (path, *_) in zip(keys, rows, strict=True)]
-    loudness = statistics.median([fact["loudness"] for fact in facts] or [0])
+    loudness = median_loudness(facts)
     middle = centres((speaker, text, fact) for (_, text, speaker, _), fact in zip(rows, facts, strict=True))
     results = []
     for (path, text, speaker, source), fact in zip(rows, facts, strict=True):
-        wrong, doubtful = judge(text, fact, middle.get(speaker))
+        wrong, doubtful = judge(text, fact, middle.get(speaker), source in COMPUTER_SOURCES, speaker=speaker)
         wrong.extend(recording_faults(fact, loudness))
         results.append((2 if wrong else 1 if doubtful else 0, _rank(source), path, text, "; ".join(wrong + doubtful)))
     best: dict[str, tuple[int, int, Path, str, str]] = {}

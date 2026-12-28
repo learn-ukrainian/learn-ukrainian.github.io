@@ -7,12 +7,14 @@ import os
 import re
 import subprocess
 from itertools import pairwise
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from typing import Any
 from unittest.mock import patch
 
 import pytest
 import yaml
 
+from scripts.review import page_versions as versions
 from scripts.review import teacher_read as tr
 
 VALID_TUTOR_SHA = "a" * 64
@@ -988,6 +990,70 @@ def test_changed_sound_cannot_keep_old_time_or_baseline_exemption(tmp_path: Path
     receipt.write_text(json.dumps(data))
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
     assert any(("before-check" if waiting else "sound_recorded_at") in f for f in faults)
+
+
+@pytest.fixture
+def switched_lesson(tmp_path: Path) -> Path:
+    page = "a1/lesson-01"
+    dist = _real_a1_lesson(tmp_path)
+    audio = tmp_path / "site/public/audio/a1/lesson-01/pryvit.mp3"
+    audio.parent.mkdir(parents=True)
+    audio.write_bytes((dist / "audio/a1/lesson-01/pryvit.mp3").read_bytes())
+    receipt = tmp_path / "plans/a1-course/lessons/lesson-01/receipt.json"
+    sound = json.loads(receipt.read_text())["sound"]
+    sound["/audio/a1/lesson-01/pryvit.mp3"]["sha256"] = tr.sha256_file(audio)
+    _write_a1_receipt(tmp_path, sound=sound)
+    _settle_lesson(tmp_path, 1, 11)
+    _, faults = tr.record_live_check(
+        page, url=f"https://example.org/{page}/", checked_at="2026-12-25T18:00:00Z", root=tmp_path
+    )
+    assert not faults
+    digest = versions.fingerprint(tmp_path, page)
+    index = tmp_path / versions.INDEX / page / "index.json"
+    index.parent.mkdir(parents=True)
+    index.write_text(json.dumps({
+        "schema": "page-versions.v1", "page": page, "kept": [],
+        "selected": {"version": "0.9", "date": VALID_DATE, "change": "First lesson.", "sha256": digest},
+    }))
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "Published")
+    audio.write_bytes(b"replacement")
+    sound["/audio/a1/lesson-01/pryvit.mp3"]["sha256"] = tr.sha256_file(audio)
+    _write_a1_receipt(tmp_path, sound=sound, recorded_at="2026-12-25T11:00:00Z")
+    versions.prepare(tmp_path, page, "draft", "New recording.")
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "Draft")
+    versions.switch(tmp_path, page, digest)
+    return tmp_path
+
+
+def test_return_to_public_sound_accepts_its_older_receipt(switched_lesson: Path) -> None:
+    assert versions.check(switched_lesson, "main") == ([], 1)
+    assert tr.check_all(root=switched_lesson, no_dist=True, base_ref="main") == ([], 1)
+
+
+def test_archive_alone_cannot_replace_a_former_entry_on_the_base(switched_lesson: Path) -> None:
+    index = versions.INDEX / "a1/lesson-01/index.json"
+    selected = (switched_lesson / index).read_bytes()
+    draft = json.loads(_git(switched_lesson, "show", f"main:{index}"))
+    draft["kept"] = []
+    (switched_lesson / index).write_text(json.dumps(draft))
+    _git(switched_lesson, "commit", "-m", "Unlisted archive", "--", str(index))
+    (switched_lesson / index).write_bytes(selected)
+    faults, _ = tr.check_all(root=switched_lesson, no_dist=True, base_ref="main")
+    assert any("changed sound requires a newer sound_recorded_at" in fault for fault in faults)
+
+
+@pytest.mark.parametrize("file", [
+    "plans/a1-course/lessons/lesson-01/receipt.json",
+    "plans/teacher-reads/a1/lesson-01.json",
+    "site/public/audio/a1/lesson-01/pryvit.mp3",
+])
+def test_edited_bundle_after_switch_cannot_reuse_old_sound_date(switched_lesson: Path, file: str) -> None:
+    path = switched_lesson / file
+    path.write_bytes(path.read_bytes() + b"\n")
+    faults, _ = tr.check_all(root=switched_lesson, no_dist=True, base_ref="main")
+    assert any("changed sound requires a newer sound_recorded_at" in fault for fault in faults)
 
 
 @pytest.mark.parametrize("repair", ["sound", "recording", "text", "reread"])
@@ -4988,6 +5054,61 @@ def test_n07_unrelated_verdict_thread_cannot_approve_page(tmp_path: Path, monkey
         path.write_text(json.dumps({"verdicts": links}))
         result = tr.main(["check-conditions", "--pr-json", str(pr_file), "--linked-issues"], root=tmp_path)
         assert result == int(thread == "issues/1")
+
+
+@pytest.mark.parametrize("case", [
+    "restored", "restored-in-keeper", "changed-byte", "line-endings", "never-on-main", "merged-side-commit",
+    "other-page", "no-history", "not-a-comment",
+])
+def test_only_a_record_that_was_on_main_keeps_its_old_verdict_threads(
+    case: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Defect class: a return to an accepted edition is refused, or a record that main never held brings foreign verdicts."""
+    monkeypatch.setattr(tr, "fetch_ticket", lambda n: {"title": "a1/lesson-05", "comments": []})
+    _init_git_repo(tmp_path)
+    path, other = (tr.record_path(f"a1/{name}", tmp_path) for name in ("lesson-05", "lesson-06"))
+    path.parent.mkdir(parents=True)
+
+    def commit(file: Path, thread: str) -> bytes:
+        links = {step: url.replace("issues/14150", thread) for step, url in VALID_VERDICTS.items()}
+        file.write_text(json.dumps({"verdicts": links}) + "\n")
+        _git(tmp_path, "add", ".")
+        _git(tmp_path, "commit", "-m", thread)
+        return file.read_bytes()
+
+    first, other_page = commit(path, "pull/1"), commit(other, "pull/2")
+    unreadable = commit(path, "x/1")
+    _git(tmp_path, "checkout", "-q", "-b", "side")
+    side = commit(path, "pull/3")
+    commit(path, "pull/6")
+    _git(tmp_path, "checkout", "-q", "main")
+    # Main receives the last record of the side branch. It never showed the one before.
+    _git(tmp_path, "merge", "-q", "--no-ff", "-m", "merge", "side")
+    commit(path, "pull/4")
+    _git(tmp_path, "checkout", "-q", "-b", "pull-request")
+    never = commit(path, "pull/5")
+    if case != "no-history":
+        _git(tmp_path, "update-ref", "refs/remotes/origin/main", "main")
+    record = {
+        "changed-byte": first + b"\n", "line-endings": first.replace(b"\n", b"\r\n"), "never-on-main": never,
+        "merged-side-commit": side, "other-page": other_page, "not-a-comment": unreadable,
+    }.get(case, first)
+    path.write_bytes(record)
+    rel = path.relative_to(tmp_path).as_posix()
+    root: Any = tmp_path
+    if case == "restored-in-keeper":
+        class HeadPath(PurePosixPath):  # As in lu_machinery.ops.page_conditions, run in the checkout of main.
+            def is_file(self) -> bool:
+                return self.as_posix() == rel
+
+            def read_text(self, encoding: str) -> str:
+                return record.decode(encoding)
+
+        monkeypatch.chdir(tmp_path)
+        root = HeadPath()
+    faults = tr.check_linked_tickets({"number": 123, "body": "Refs #14150", "files": [{"path": rel}]}, root=root)
+    refused = [f"a1/lesson-05: {step} verdict must be on this PR or its page ticket" for step in VALID_VERDICTS]
+    assert faults == ([] if case.startswith("restored") else refused)
 
 
 def test_entrance_requires_independent_writer_even_for_staged_or_revised_readings(tmp_path: Path) -> None:

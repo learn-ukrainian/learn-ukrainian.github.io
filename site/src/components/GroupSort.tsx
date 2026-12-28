@@ -2,6 +2,7 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import styles from './Activities.module.css';
 import { shuffle } from './utils';
 import ActivityHelp from './ActivityHelp';
+import { Choice, Spoken, withRecordings } from './Spoken';
 import { playSound } from './SayWord';
 import { pickChipColor } from './chipColors';
 import {
@@ -53,7 +54,7 @@ interface GroupSortProps {
   isUkrainian?: boolean;
 }
 
-export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkrainian, sounds, englishOnly = false }: GroupSortProps) {
+function GroupSort({ groups, instruction, isUkrainian: bakedIsUkrainian, sounds, englishOnly = false }: GroupSortProps) {
   const followsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
   const siteLocale = useChromeLocale();
   const isUkrainian = followsUkrainian && !englishOnly;
@@ -102,6 +103,9 @@ export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkr
   // focus next so it never falls back to document.body.
   const [pendingFocusId, setPendingFocusId] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  // A tile with a recording of its own plays when it is tapped, also after the check. If another tile needs a button beside
+  // it, every tile gets the same room, so the room tells nothing.
+  const withoutOwnSound = allItems.map(({ word }) => word).filter((word) => !sounds?.[word]);
   const hasAnyWhy = allItems.some((item) => item.why);
 
   useEffect(() => {
@@ -329,7 +333,7 @@ export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkr
         <ActivityHelp activityType="group-sort" isUkrainian={isUkrainian} />
       </div>
       {chromeFacingBilingual(instruction, locale) && (
-        <p className={styles.instruction}><strong>{chromeFacingBilingual(instruction, locale)}</strong></p>
+        <p className={styles.instruction}><strong><Spoken text={chromeFacingBilingual(instruction, locale)!} choices={allItems.map(({ word }) => word)} /></strong></p>
       )}
 
       <div className={styles.groupSortContainer}>
@@ -383,12 +387,13 @@ export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkr
               onDragLeave={handleDragLeave}
               onDrop={(e) => handleDropOnGroup(e, groupName)}
             >
-              <h4 className={styles.groupTitle}>{groupName}</h4>
+              <h4 className={styles.groupTitle}><Spoken text={groupName} /></h4>
               <div className={styles.groupItems}>
                 {sorted[groupName].map((item) => {
                   const isCorrect = item.correctGroup === groupName;
                   const isSelected = selectedItemId === item.id;
                   const tile = (
+                    <Choice text={item.word} among={withoutOwnSound} answered={showResult}>
                     <button
                       className={`${styles.wordTile} ${
                         showResult ? (isCorrect ? styles.correct : styles.incorrect) : (isSelected ? styles.selectedWord : '')
@@ -407,6 +412,7 @@ export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkr
                     >
                       {item.word}
                     </button>
+                    </Choice>
                   );
                   const chooser = isSelected && !showResult ? renderChooser(item.id, groupName) : null;
                   // Only wrap in an extra element (and gain the why paragraph)
@@ -431,7 +437,7 @@ export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkr
                           role="status"
                           aria-live="polite"
                         >
-                          {item.why}
+                          <Spoken text={item.why} />
                         </p>
                       )}
                     </div>
@@ -472,3 +478,5 @@ export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkr
     </div>
   );
 }
+
+export default withRecordings(GroupSort);

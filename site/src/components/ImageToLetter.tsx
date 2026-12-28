@@ -3,7 +3,8 @@ import { isA1ActivityPage, useBakedActivityIsUkrainian } from '../lib/i18n/useCh
 import styles from './Activities.module.css';
 import directStyles from './Direct.module.css';
 import { useShuffledChoices } from './utils';
-import { AnswerSound, playSound, type ItemSound } from './SayWord';
+import { Choice, FeedbackSound, Spoken, withRecordings } from './Spoken';
+import { playSound, type ItemSound } from './SayWord';
 import type { ChoiceImage } from './Quiz';
 
 interface ImageToLetterItem {
@@ -86,7 +87,7 @@ interface ImageToLetterProps {
 // scripts/build/activity_renderer.py, plus drawings kept in a page's own code; anything else is an emoji shown as text.
 const IMAGE_ASSET_PATH = /^(?:[A-Za-z0-9_./-]+\.(?:png|jpe?g|webp|svg)|data:image\/svg\+xml,.+)$/;
 
-export default function ImageToLetter({
+function ImageToLetter({
   items,
   title,
   instruction,
@@ -205,7 +206,7 @@ export default function ImageToLetter({
 
       {instruction && (
         <p className={styles.instruction}>
-          <strong>{instruction}</strong>
+          <strong><Spoken text={instruction} choices={items.flatMap(({ answer, distractors }) => [answer, ...distractors])} /></strong>
         </p>
       )}
 
@@ -223,7 +224,7 @@ export default function ImageToLetter({
       </div>
 
       <div className={directStyles.itlCard}>
-        {item.question && <p className={styles.questionText}>{item.question}</p>}
+        {item.question && <p className={styles.questionText}><Spoken text={item.question} choices={originalOrder} answered={answered} /></p>}
         {/* Large emoji, or the picture for an asset path (alt must not name the answer) */}
         {IMAGE_ASSET_PATH.test(item.emoji) ? (
           <img
@@ -258,14 +259,15 @@ export default function ImageToLetter({
             }
 
             return (
+              <Choice key={option} text={option} among={originalOrder} answered={answered}>
               <button
-                key={option}
                 className={className}
                 onClick={() => handleOptionClick(option)}
                 disabled={answered}
               >
                 {option}
               </button>
+              </Choice>
             );
           })}
         </div>
@@ -277,24 +279,24 @@ export default function ImageToLetter({
           <div role="status" aria-live="polite" data-activity="itl-option-why-panel">
             {attemptedOrigIndex >= 0 && item.optionWhy[attemptedOrigIndex] && (
               <p className={directStyles.warNote} data-activity="itl-option-why">
-                {item.optionWhy[attemptedOrigIndex]}
+                <Spoken text={item.optionWhy[attemptedOrigIndex]} />
               </p>
             )}
             {!isAttemptCorrect && item.optionWhy[0] && (
               <p className={directStyles.warNote} data-activity="itl-correct-why">
-                {item.optionWhy[0]}
+                <Spoken text={item.optionWhy[0]} />
               </p>
             )}
           </div>
         )}
         {/* Note and explanation shown after correct answer */}
         {answered && item.note && (
-          <p className={directStyles.warNote}>{item.note}</p>
+          <p className={directStyles.warNote}><Spoken text={item.note} /></p>
         )}
         {answered && item.explanation && (
-          <p className={directStyles.warNote}>{item.explanation}</p>
+          <p className={directStyles.warNote}><Spoken text={item.explanation} /></p>
         )}
-        {answered && <AnswerSound sounds={item.sound} />}
+        {answered && <FeedbackSound sounds={item.sound} above={[item.optionWhy?.[0], item.note, item.explanation]} />}
 
         {answered && (
           <button className={styles.submitButton} onClick={handleNext}>
@@ -305,3 +307,5 @@ export default function ImageToLetter({
     </div>
   );
 }
+
+export default withRecordings(ImageToLetter);

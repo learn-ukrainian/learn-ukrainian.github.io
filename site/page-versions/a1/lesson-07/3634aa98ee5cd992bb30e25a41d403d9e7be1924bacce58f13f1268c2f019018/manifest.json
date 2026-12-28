@@ -1,0 +1,39 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "a1/lesson-07",
+  "sha256": "3634aa98ee5cd992bb30e25a41d403d9e7be1924bacce58f13f1268c2f019018",
+  "files": {
+    "plans/a1-course/lessons/lesson-07/edit-notes.md": "4ed8ffb625d52185c6f5c123057957ce629df1feb068bb7405cac9bbe1ed6d38",
+    "plans/a1-course/lessons/lesson-07/plan.md": "03a207dcaba63274137fb3d96f8ae7713eadb4046e7969f1ad23bec66a3399b0",
+    "plans/a1-course/lessons/lesson-07/receipt.json": "e3b7abfa1f577cee0b8d52b9fdf2bc54a52a5cc0375d57656fab96212e36fda3",
+    "plans/teacher-reads/a1/lesson-07.json": "45b2b5febf805b67480cc35a429d8ee07bf0177155c8eace86a18538628ced3b",
+    "plans/teacher-reads/live-checks/a1/lesson-07.json": "0e6232c411c5785f830acd5bc8836bbb5948f97a6bd185304df1fbdfc8ff5755",
+    "site/public/audio/a1/lesson-07/diakuiu.mp3": "e4aff973c3c9b695f5e205d26fc39c6c655629a6d9404c4ca8e7f6e00ab1ae3b",
+    "site/public/audio/a1/lesson-07/duzhe.mp3": "2302898fb208658f9a3cf43678253e2670af112a2e19c4b0edcd6d44c63e8311",
+    "site/public/audio/a1/lesson-07/entry-ask.mp3": "21627b7189541319792954af26065243943b8ce68dbc1a1d361bfc236127c16c",
+    "site/public/audio/a1/lesson-07/entry.mp3": "43995490994583259c3906f9e23ef4beaad2b09a76a27f9b4894194a0f873452",
+    "site/public/audio/a1/lesson-07/kafe.mp3": "5e0ed502078c7c3ec81456b39b8903f32afe5655e055d45e5d016a884a26c8bc",
+    "site/public/audio/a1/lesson-07/mahazyn.mp3": "baa96a5174d2d1479994ccd1bf5c5b9f330e896cb90dcd40df5bbabe1a6d5ba9",
+    "site/public/audio/a1/lesson-07/ne.mp3": "7b3a6aa1a3db45b83ce6abc708ba6674fc7a486153e643c30775b2258e63f30d",
+    "site/public/audio/a1/lesson-07/photo.mp3": "48575f62aefba8e7563fed226abaf57678b8359a19d3439a668c987d08025b28",
+    "site/public/audio/a1/lesson-07/shche.mp3": "616f814653c57632b8f7e58da4e03d75a28048f95b97efd85605d93eb0501357",
+    "site/public/audio/a1/lesson-07/shcho.mp3": "a7b16d150890169bb1a3b246bf648a027d77f3abeb2980f1b011fe8d1aece6cb",
+    "site/public/audio/a1/lesson-07/tam.mp3": "0cc165f10305b38db7aeaa914afa914a8a458afe0c2be82de194957b3fc06858",
+    "site/public/audio/a1/lesson-07/telefon.mp3": "ae06f362a4238c5d90c27106a0ae36ddb717d2cbe1b9a723540017c78b51c2e9",
+    "site/public/audio/a1/lesson-07/tse.mp3": "c6a03b80f55a7693fa14e5b356de9a80f0cb5230762358c43294dc8c063b40e6",
+    "site/public/audio/a1/lesson-07/tualet.mp3": "0455f1d63e8c26404068b4558d2c27759c9bb3463fc9506223ecb0a0049f7e56",
+    "site/public/audio/a1/lesson-07/uvaha.mp3": "b907a39b338a2bffed666b4c702a7d2e7814d8698769a02aa309c3cdb6808521",
+    "site/public/audio/a1/lesson-07/vidchyneno.mp3": "8d86372e6fd2408f87b0a62ac6338884c88699ca4f1ab7827494c3a1b6dedbf9",
+    "site/public/audio/a1/lesson-07/vykhid.mp3": "888879a13fd49d9a4957647b99155e08c4a4990a598443f801240407b0713228",
+    "site/public/audio/a1/lesson-07/zachyneno.mp3": "a627593c3c7ad3f7d86696cadb9445e1234c2e4746c32e493081fe33b34d4dd5",
+    "site/src/data/a1/lessons/lesson-07/lesson.ts": "4a2963312acecca371be6b248b18048b5cdc96b1cbebbaf1a71c9bb0ed158a85",
+    "site/src/data/a1/lessons/lesson-07/scenes.ts": "bf6d88750b2ea8fb5f127f094514f7c251b05eb44dee276b4e843f0594d3465c"
+  },
+  "shared": {
+    "plans/a1-course/sources/unit-01.md": "dcb5e0c8091c0947871fb8b44f29a6b9c2a78182c1a31d719007c05aa532632a",
+    "plans/workflow/a1.json": "9491812fab85faf64a822e16111a7bc68edc68411f7f5c00b1b1a26b9424914e",
+    "site/src/trail-post/frame/TrailPostA1Frame.astro": "f3ccd6313fde4260db866f67bbfdf92ba4774d75a379ea38c10f797f794c9c26",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": null
+}

@@ -5,8 +5,9 @@ stand-ins at the provider, manager and interpreter boundaries. This module runs 
 driver launch with nothing replaced: the frozen product wrapper sources the release's
 launcher core, and its shell helpers, provider adapter and every Python child (model catalog,
 handoff slot registry, rules core, git identity, plane mode, driver agent type) are the
-installed release's own files. A dry run stops before scope entry, deployment, lease and
-provider execution, so no provider is launched.
+installed release's own files. A dry run stops before scope entry, deployment or verification
+of the extension files, lease and provider execution, so no provider is launched; a recording
+stand-in for the provider's command proves that.
 
 The project interpreter records each Python child: its argv, and for the release's isolated
 module bootstrap and its host-binding children every file the child opened. The test fails if
@@ -18,6 +19,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
 import shlex
 import subprocess
@@ -186,6 +188,11 @@ def test_installed_release_runs_a_driver_launch_helper_chain_without_a_provider(
     )
     interpreter.chmod(0o755)
     _bind_host(tmp_path, root, interpreter, release, env)
+    # First on the launch's PATH: a started provider is recorded, never a real one run.
+    provider_started = tmp_path / "provider-started"
+    provider = Path(env["PATH"].split(os.pathsep)[0]) / "claude"
+    provider.write_text(f"#!/bin/sh\n: > {shlex.quote(str(provider_started))}\n", encoding="utf-8")
+    provider.chmod(0o755)
 
     result = subprocess.run(
         ["bash", str(root / WRAPPER), "--epic", "devops", "--effort", "high"],
@@ -199,14 +206,22 @@ def test_installed_release_runs_a_driver_launch_helper_chain_without_a_provider(
     output = result.stdout + result.stderr
     assert result.returncode == 0, output
     assert not Path(env["LU_TEST_REAL_MANAGER_CONTACT"]).exists(), output
+    assert not provider_started.exists(), output
     for expected in (
         "LAUNCHER_DRY_RUN=1: would enter a verified per-driver memory-limited scope in lu-driver.slice",
         "launcher: rules core seat=core bytes=",
-        "LAUNCHER_DRY_RUN=1: would deploy agent extensions (agents:deploy)",
         "launcher: session epic=devops slot=claude-devops ",
         "launcher: would select agent infra-orchestrator for lane devops",
     ):
         assert expected in output, (expected, output)
+    # A release plans to deploy the extension files or, from machinery#3923, only to verify
+    # them. That plan must be the only word on them: a dry run does neither, so a reported
+    # deploy, or a refused drift under exit code 0, fails here.
+    extension_lines = [line for line in output.splitlines() if re.search("agent[- ]extensions", line, re.IGNORECASE)]
+    assert extension_lines in (
+        ["LAUNCHER_DRY_RUN=1: would deploy agent extensions (agents:deploy)"],
+        ["LAUNCHER_DRY_RUN=1: would verify agent extensions"],
+    ), (extension_lines, output)
     # The release chooses the driver's default model; the launch must carry one.
     assert re.search(r"would exec claude --model claude-\S+ --effort high ", result.stdout.splitlines()[-1]), output
 
