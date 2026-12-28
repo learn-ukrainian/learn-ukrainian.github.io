@@ -5,15 +5,19 @@ doubtful goes to a person. The rules for that are in ``vowels``.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
 import re
 import statistics
 import subprocess
+import sys
+import unicodedata
 from collections import Counter
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
+from functools import lru_cache
 from itertools import combinations
 from pathlib import Path
 from typing import Any
@@ -23,10 +27,14 @@ from bs4.element import Tag
 
 from scripts.a1_course import vowels
 from scripts.a1_course.exercises import PrintedOnly, completed, picture_text
-from scripts.a1_course.page import ACUTE, CYRILLIC, EXERCISE, HEADINGS, Fault, Page, plain
+from scripts.a1_course.page import ACUTE, CYRILLIC, EXERCISE, HEADINGS, Fault, Page, plain, read_page
 from scripts.a1_course.ukrainian import APOSTROPHE, WHOLE_WORD, page_words, words
 
 RATE = 16_000
+GAP_RATE = 24_000
+FRAME_MS = 5
+JOIN_MS = 20
+MAX_PAUSE_MS = 700
 LONGEST_WAIT = 0.35  # seconds before the word starts
 LOUDER = 5.0  # dB from the middle of the lesson
 CUT = -25.0  # dB: a whole recording begins and ends much quieter than its loudest moment
@@ -46,6 +54,9 @@ PODOROZHI_WHOLE = {
 COMPUTER = "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0"
 GEMINI = "https://ai.google.dev/gemini-api/docs/speech-generation"
 COMPUTER_SOURCES = (COMPUTER, GEMINI)
+GOOGLE_VOICES = tuple(
+    f"computer-{name}" for name in ("Achird", "Gacrux", "Leda", "Puck", "Sulafat", "Umbriel", "Zephyr")
+)
 NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
 MOST_SILENT = 5  # such words in one lesson
 ONE_WORD_LINE = re.compile(rf"[\u0400-\u04ff{ACUTE}][»”\"’']*[.!?]")  # “Добра́ніч!” is a whole line, “ка́ва” is a word
@@ -96,8 +107,17 @@ def _labels(page: Page) -> Iterator[tuple[str, str]]:
 
 
 # The people of the course.
-MEN = {"Andrii", "Dad", "Ivan", "Pavlo", "Dmytro", "Marko", "Denys", "Boy", "Man"}
-WOMEN = {"Olena", "Mariia", "Nina", "Mum", "Vira", "Oksana", "Anna", "Girl", "Woman", "Editor"}
+MEN = {"Andrii", "Anton", "Dad", "Ivan", "Pavlo", "Dmytro", "Marko", "Denys", "Man", "Nazar"}
+WOMEN = {"Olena", "Mariia", "Nina", "Nina Melnyk", "Mum", "Vira", "Oksana", "Anna", "Girl", "Woman", "Editor", "Olha"}
+COURSE_PEOPLE = MEN | WOMEN | {"Boy"}
+SPEAKER_NAMES = {
+    "Андрій": "Andrii", "Антон": "Anton", "Денис": "Denys", "Дмитро": "Dmytro", "Іван": "Ivan",
+    "Марко": "Marko", "Марія": "Mariia", "Назар": "Nazar", "Ніна": "Nina", "Ніна Коваленко": "Nina",
+    "Nina Kovalenko": "Nina", "Ніна Мельник": "Nina Melnyk", "Олена": "Olena", "Ольга": "Olha",
+    "Павло": "Pavlo", "Віра": "Vira", "Мама": "Mum", "Тато": "Dad", "Хлопчик": "Boy",
+    "Чоловік": "Man", "Редактор": "Editor",
+}  # fmt: skip
+LEARNER = "You"
 READS = re.compile(r" (?:reads|says|asks|answers|writes)$")
 
 
@@ -109,39 +129,63 @@ class Turn:
     text: str
     addresses: tuple[str, ...]
     cell: Tag | None = None
+    own: bool = False  # the learner's own line in a role-play, which may be silent
 
 
-def conversations(page: Page) -> Iterator[tuple[str, list[Turn]]]:
+def _whole_below(page: Page, table: Tag, turns: list[Turn]) -> str | None:
+    """The recording whose button is the next one below this table in the same part of the lesson, if it says all of these
+    lines. Tables of one recording share the button below the last of them."""
+    below, part = {id(tag) for tag in table.find_all_next("astro-island")}, table.find_parent("section")
+    whole = next((c for c in page.components
+                  if c.name == "WholeConversation" and id(c.html) in below and c.html.find_parent("section") is part), None)  # fmt: skip
+    said = f" {_letters(str(whole.props.get('text') or ''))} " if whole else ""
+    return str(whole.props["url"]) if whole and all(f" {_letters(turn.text)} " in said for turn in turns) else None
+
+
+def conversations(
+    page: Page, *, by_playback: bool = False, whole_files: dict[str, list[Turn]] | None = None
+) -> Iterator[tuple[str, list[Turn]]]:
     """Each conversation and its place: a DialogueBox, or rows of speaker, Ukrainian and English in the tables of an
     exercise or of a whole part of the lesson, whose smaller headings only divide the scene. A row may lack the English
     when its speaker is known or has it elsewhere on the page. “Nina reads” in the place of a name is Nina. A table with
-    a head compares words."""
-
-    def english(cell: Tag) -> bool:
-        return bool(re.search("[A-Za-z]", cell.get_text())) and not CYRILLIC.search(cell.get_text())
+    a head compares words. The take check uses ``by_playback`` to keep each table with its own whole recording, above it
+    or with ``linesFirst`` below it, separate and skip a speaking exercise that explicitly opts out.
+    With ``whole_files`` collect the lines of each whole recording as well, including its use in an exercise."""
 
     def name(speaker: str) -> str:
-        return READS.sub("", " ".join(speaker.split()))
+        label = READS.sub("", " ".join(speaker.split()).removesuffix(":").rstrip()).replace(ACUTE, "")
+        return SPEAKER_NAMES.get(label, label)
+
+    def speaker_cell(cell: Tag) -> bool:
+        label = name(cell.get_text())
+        return bool(re.search("[A-Za-z]", label)) and not CYRILLIC.search(label)
 
     for part in page.components:
-        if part.name == "DialogueBox":
-            lines = part.props.get("exchanges") or []
-            yield (
-                part.place,
-                [Turn(name(x.get("speaker") or ""), x.get("text") or "", (x.get("audioUrl") or "",)) for x in lines],
-            )
+        if part.name == "DialogueBox" and not (by_playback and part.props.get("conversation") is False):
+            role_play = part.props.get("conversation") is False
+            turns = []
+            for line in part.props.get("exchanges") or []:
+                who = name(line.get("speaker") or "")
+                sounds = (line.get("audioUrl") or "",)
+                turns.append(Turn(who, line.get("text") or "", sounds, own=role_play and who == LEARNER))
+            whole = part.props.get("conversation")
+            if whole_files is not None and isinstance(whole, dict) and whole.get("url"):
+                whole_files.setdefault(whole["url"], []).extend(turns)
+            yield part.place, turns
     tables = [
         (table, [cells for row in table.find_all("tr") if len(cells := row.find_all("td")) in (2, 3)])
         for table in page.soup.select("main table")
         if not table.find("th")
     ]
     tables = [
-        (table, [c for c in rows if english(c[0]) and CYRILLIC.search(c[1].get_text())]) for table, rows in tables
+        (table, [c for c in rows if speaker_cell(c[0]) and CYRILLIC.search(c[1].get_text())]) for table, rows in tables
     ]
-    speakers = MEN | WOMEN | {
+    speakers = COURSE_PEOPLE | {
         name(c[0].get_text()) for _, rows in tables for c in rows if len(c) == 3 and c[2].get_text().strip()
     }
     scenes: dict[str, list[Turn]] = {}
+    takes: dict[str, tuple[str, list[Turn]]] = {}  # by the recording below the tables
+    lines_first = page.soup.select_one("[data-lines-first]") is not None
     for table, rows in tables:
         turns = [
             Turn(who, c[1].get_text(), tuple(str(b["data-say"]) for b in c[1].select("button[data-say]")), c[1])
@@ -149,10 +193,25 @@ def conversations(page: Page) -> Iterator[tuple[str, list[Turn]]]:
             if (who := name(c[0].get_text())) in speakers
         ]
         heading = table.find_previous(HEADINGS)
+        if by_playback and turns and lines_first and (whole := _whole_below(page, table, turns)):
+            place = " ".join(heading.get_text().split()) if heading else "top of the page"
+            takes.setdefault(whole, (place, []))[1].extend(turns)
+            continue
+        if by_playback and turns and not lines_first:
+            preceding = table.find_previous_sibling()
+            if preceding and preceding.css.match("div.row") and (button := preceding.select_one("button[data-whole][data-say]")):
+                if whole_files is not None:
+                    whole_files.setdefault(str(button["data-say"]), []).extend(turns)
+                yield " ".join(heading.get_text().split()) if heading else "top of the page", turns
+                continue
         if heading and not EXERCISE.match(" ".join(heading.get_text().split())):
             heading = table.find_previous("h2") or heading
         place = " ".join(heading.get_text().split()) if heading else "top of the page"
         scenes.setdefault(place, []).extend(turns)
+    if whole_files is not None:
+        for address, (_, lines) in takes.items():
+            whole_files.setdefault(address, []).extend(lines)
+    yield from takes.values()
     yield from ((place, turns) for place, turns in scenes.items() if turns)
 
 
@@ -189,6 +248,19 @@ def recordings(page: Page) -> dict[str, str]:
     return chosen
 
 
+def _played_elsewhere(page: Page, dist: Path, addresses: set[str]) -> set[str]:
+    """Those of the addresses that the built page of another lesson plays. Naming a file is not playing it."""
+    found: set[str] = set()
+    for path in sorted(dist.glob("a1/lesson-*/index.html")) if addresses else ():
+        number = path.parent.name.removeprefix("lesson-")
+        if not number.isdecimal() or int(number) == page.lesson:
+            continue
+        text = path.read_text(encoding="utf-8")
+        if any(address in text for address in addresses - found):  # parsing every page would be slow
+            found |= addresses & recordings(read_page(path, int(number))).keys()
+    return found
+
+
 def compared(page: Page, word: dict[str, str]) -> list[tuple[str, str]]:
     """Compare every near pair in one exercise, even in questions with different options."""
     found: dict[tuple[str, str], None] = {}
@@ -200,17 +272,123 @@ def compared(page: Page, word: dict[str, str]) -> list[tuple[str, str]]:
     return [*found]
 
 
+def _samples(path: Path, *rates: int) -> list[Any]:
+    """Decode once, keeping the sound check's 16 kHz samples and the audit's 24 kHz float samples."""
+    import av
+    import numpy
+
+    readers = [av.AudioResampler(format="s16" if rate == RATE else "flt", layout="mono", rate=rate) for rate in rates]
+    blocks: list[list[Any]] = [[] for _ in rates]
+    try:
+        with av.open(str(path)) as file:
+            for frame in [*file.decode(audio=0), None]:
+                # PyAV can consume a frame when it pushes it into a filter graph.
+                for index, (reader, parts) in enumerate(zip(readers, blocks, strict=True)):
+                    sample = frame
+                    if frame is not None and index < len(readers) - 1:
+                        sample = av.AudioFrame.from_ndarray(frame.to_ndarray(), format=frame.format.name, layout=frame.layout.name)
+                        sample.sample_rate = frame.sample_rate
+                    parts.extend(chunk.to_ndarray().ravel() for chunk in reader.resample(sample))
+    except (av.FFmpegError, IndexError):
+        return [numpy.zeros(0) for _ in rates]
+    return [numpy.concatenate(parts) if parts else numpy.zeros(0) for parts in blocks]
+
+
+def gaps(samples: Any) -> list[tuple[int, int]]:
+    """Start and length in ms of each run of silent 5 ms frames strictly inside the speech."""
+    import numpy
+
+    size = GAP_RATE * FRAME_MS // 1000
+    if len(samples) < size:
+        return []
+    frames = samples[: len(samples) // size * size].reshape(-1, size)
+    level = numpy.sqrt(numpy.mean(frames**2, axis=1))
+    active = numpy.flatnonzero(level > numpy.max(numpy.abs(samples)) * 0.0126)
+    if len(active) < 2:
+        return []
+    quiet = level[active[0] : active[-1]] < 3e-6
+    cuts = numpy.flatnonzero(numpy.diff(numpy.r_[False, quiet, False]))
+    return [(FRAME_MS * int(active[0] + start), FRAME_MS * int(end - start)) for start, end in cuts.reshape(-1, 2)]
+
+
+def _gap_ms(samples: Any) -> int:
+    return max((length for _, length in gaps(samples)), default=0)
+
+
+@lru_cache(maxsize=512)
+def _old_gap(path: Path, digest: str) -> int:
+    """Receipts from before the gap check need a measurement, even on a read-only run."""
+    return _gap_ms(_samples(path, GAP_RATE)[0])
+
+
+def conversation_raw(address: str, digest: str, row: dict[str, str], *, line: bool = False) -> str | None:
+    """Only a whole take can prove a pause, only a line cut from it can prove a quiet tail."""
+    raw = row.get("raw_sha256", "")
+    if (
+        Path(address).stem.startswith("conversation-") != line
+        and row.get("way") == "conversation"
+        and row.get("sha256") == digest
+        and re.fullmatch("[0-9a-f]{64}", raw)
+    ):
+        return raw
+    return None
+
+
+def _proven_pauses(path: Path, proof: Any, raw: str) -> bool:
+    """Every MP3 run must fit a raw pause containing a cut, allowing one frame at either edge."""
+    if not isinstance(proof, dict) or proof.get("raw_sha256") != raw:
+        return False
+    trim, pauses = proof.get("trim_ms"), proof.get("pauses")
+    if type(trim) is not int or trim < 0 or not isinstance(pauses, list):
+        return False
+    spans = []
+    for pause in pauses:
+        if not isinstance(pause, dict):
+            return False
+        first, duration, cut = (pause.get(key) for key in ("start_ms", "length_ms", "cut_ms"))
+        if type(first) is not int or type(duration) is not int or type(cut) is not int:
+            return False
+        if first < 0 or not JOIN_MS <= duration <= MAX_PAUSE_MS or not first <= cut < first + duration:
+            return False
+        spans.append((first, first + duration))
+    runs = [(start + trim, length) for start, length in gaps(_samples(path, GAP_RATE)[0]) if length >= JOIN_MS]
+    return bool(runs) and all(
+        any(first - FRAME_MS <= start and start + length <= end + FRAME_MS for first, end in spans)
+        for start, length in runs
+    )
+
+
+def join_faults(
+    page: Page, dist: Path, facts: dict[str, Any], register: dict[str, dict[str, str]] | None = None
+) -> list[Fault]:
+    """A signed fact belongs only to its own bytes. Missing files and stale receipts fail in sound_faults."""
+    faults = []
+    for address in recordings(page):
+        path = dist / address[1:]
+        if not path.is_file():
+            continue
+        fact = facts.get(address, {})
+        digest = _sha256(path)
+        gap = fact.get("gap_ms")
+        if fact.get("sha256") != digest or type(gap) is not int or gap < 0:
+            gap = _old_gap(path, digest)
+        if gap >= JOIN_MS:
+            row = (register or {}).get(address.removeprefix("/"), {})
+            raw = conversation_raw(address, digest, row)
+            proof = fact.get("raw_pauses")
+            if raw and fact.get("sha256") == digest and gap <= MAX_PAUSE_MS and _proven_pauses(path, proof, raw):
+                continue
+            faults.append(Fault(page.lesson, address, f"has {gap} ms of digital silence inside, so replace it with one unbroken take"))
+    return faults
+
+
 def measure(path: Path) -> dict[str, float]:
     """Length, initial silence, speech loudness, level at the edges, duration of the final fade and of the quiet room
     after it."""
     import numpy
-    from av import FFmpegError
-    from faster_whisper import decode_audio
 
-    try:
-        samples = numpy.asarray(decode_audio(str(path), sampling_rate=RATE))
-    except FFmpegError:  # not a sound file
-        samples = numpy.zeros(0)
+    raw, audit = _samples(path, RATE, GAP_RATE)
+    samples = raw.astype(numpy.float32) / 32768
     if len(samples) < RATE / 100:
         return {"seconds": 0.0, "wait": 0.0, "loudness": -180.0, "edge": -180.0, "fall_ms": 0, "rest_ms": 0}
     frames = samples[: len(samples) // 160 * 160].reshape(-1, 160)  # 10 ms each
@@ -222,6 +400,7 @@ def measure(path: Path) -> dict[str, float]:
     quiet = numpy.flatnonzero(level[last:] < peak - 45)
     fall = int(quiet[0] if len(quiet) else len(level) - last)
     return {
+        "gap_ms": _gap_ms(audit),
         "seconds": round(len(samples) / RATE, 2),
         "wait": round(float(speech[0]) / 100, 2),
         "loudness": round(float(10 * numpy.log10((10 ** (level[speech] / 10)).mean())), 1),
@@ -258,17 +437,22 @@ def recording_faults(fact: dict[str, Any], middle: float, unchanged: bool = Fals
     return faults
 
 
-def sources(page: Page, lesson_data: Path, site: Path) -> dict[str, dict[str, str]]:
+def sources(page: Page, lesson_data: Path, site: Path, missing: list[dict] | None = None) -> dict[str, dict[str, str]]:
     """What the lesson's data says of each recording, by file name: its ``source``, who speaks (``voice``) and what
     (``uk``), and whether it is ``joined`` from parts. It is the export ``recordings``, read at every run, in CI too, so
-    a changed source needs no receipt."""
-    if not recordings(page) or not lesson_data.is_file():
+    a changed source needs no receipt. When checking a lesson, collect the same silent texts as aloud.py in this
+    pass, including for a page on which no button plays."""
+    if not lesson_data.is_file() or (missing is None and not recordings(page)):
         return {}
-    ask = f"""import * as lesson from {json.dumps(str(lesson_data.resolve()))};
+    walker = json.dumps(str((site / "src/trail-post/lesson/texts.ts").resolve()))
+    ask = f"""import {{ silentTexts }} from {walker};
+        import * as lesson from {json.dumps(str(lesson_data.resolve()))};
         const all = Object.entries(lesson.recordings ?? {{}}).map(([name, item]) => [name, Object(item)]);
         const known = all.filter(([, item]) => typeof item.source === "string" || Object.hasOwn(item, "parts"));
-        console.log(JSON.stringify(known.map(([name, item]) => [name, {{source: item.source ?? "",
-          voice: item.voice ?? "", uk: item.uk ?? "", ...(Object.hasOwn(item, "parts") && {{joined: "yes"}})}}])));"""
+        const sources = known.map(([name, item]) => [name, {{source: item.source ?? "",
+          voice: item.voice ?? "", uk: item.uk ?? "", ...(Object.hasOwn(item, "parts") && {{joined: "yes"}})}}]);
+        const silent = lesson.lesson?.everyWordAloud === true ? silentTexts(lesson.lesson) : [];
+        console.log(JSON.stringify([sources, silent]));"""
     bundle = [
         str(site / "node_modules/.bin/esbuild"),
         "--bundle",
@@ -281,7 +465,10 @@ def sources(page: Page, lesson_data: Path, site: Path) -> dict[str, dict[str, st
     code = subprocess.run(bundle, input=ask, capture_output=True, check=True, timeout=60, text=True).stdout
     node = ["node", "--input-type=module", "-"]
     answer = subprocess.run(node, input=code, capture_output=True, check=True, timeout=60, text=True).stdout
-    return dict(json.loads(answer))
+    sources, silent = json.loads(answer)
+    if missing is not None:
+        missing.extend(silent)
+    return dict(sources)
 
 
 def _word(address: str, text: str, about: dict[str, dict[str, str]]) -> str:
@@ -299,16 +486,32 @@ def _sha256(path: Path) -> str:
 
 
 def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[str, str]]) -> dict[str, Any]:
-    """Facts about each recording. ``known`` is the receipt so far; a recording already heard is not heard again.
+    """Facts about each recording. ``known`` is the receipt so far; a recording already heard (at the same
+    address or under another address with the same file digest, text and word) is not heard again.
     ``about`` comes from ``sources``."""
     found = {address: text for address, text in recordings(page).items() if (dist / address[1:]).is_file()}
-    same = {
+    digests = {address: _sha256(dist / address[1:]) for address in found}
+    word = {address: _word(address, text, about) for address, text in found.items()}
+    by_digest = {
+        (fact["sha256"], fact["text"], fact.get("word", "")): fact
+        for fact in known.values()
+        if isinstance(fact, dict) and isinstance(fact.get("sha256"), str) and isinstance(fact.get("text"), str)
+    }
+    same_at_address = {
         address
         for address, text in found.items()
-        if known.get(address, {}).get("sha256") == _sha256(dist / address[1:]) and known[address]["text"] == text
+        if known.get(address, {}).get("sha256") == digests[address] and known[address].get("text") == text
     }
-    word = {address: _word(address, text, about) for address, text in found.items()}
-    new = [a for a in found if a not in same or not _heard(known[a], word[a])]
+    reused: dict[str, dict[str, Any]] = {}
+    for address, text in found.items():
+        if address in same_at_address and _heard(known[address], word[address]):
+            reused[address] = known[address]
+        elif (
+            (prior := by_digest.get((digests[address], text, word[address]))) is not None
+            and _heard(prior, word[address])
+        ):
+            reused[address] = prior
+    new = [address for address in found if address not in reused]
     measured = {address: measure(dist / address[1:]) for address in new}
     spoken = [address for address in new if vowels.sayable(word[address]) and measured[address]["seconds"]]
     listened = vowels.hear_all((dist / address[1:], word[address]) for address in spoken) if spoken else []
@@ -317,14 +520,16 @@ def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[
     for address, text in sorted(found.items()):
         if address in new:
             # A person who listened to a word on the page need not do so again; for a new hidden word they must.
-            settled = address in same and "word" not in known[address] and vowels.sayable(text)
+            settled = address in same_at_address and "word" not in known[address] and vowels.sayable(text)
             kept = {k: known[address][k] for k in ("listened", "listener") if settled and k in known[address]}
-            digest = _sha256(dist / address[1:])
-            facts[address] = {"text": text, "sha256": digest, **measured[address], **kept}
+            facts[address] = {"text": text, "sha256": digests[address], **measured[address], **kept}
             if address in heard:
                 facts[address] |= {"word": word[address], **heard[address]}
         else:
-            facts[address] = dict(known[address])
+            facts[address] = dict(reused[address])
+        gap = facts[address].get("gap_ms")
+        if type(gap) is not int or gap < 0:
+            facts[address]["gap_ms"] = _old_gap(dist / address[1:], facts[address]["sha256"])
     return facts
 
 
@@ -340,7 +545,7 @@ def named_listener(value: object) -> bool:
 
 def stress_notes(facts: dict[str, Any]) -> list[tuple[str, str]]:
     """Known mistakes of the models, said once so that nobody loses them: (address, reason)."""
-    return [
+    notes = [
         (address, reason)
         for address, fact in facts.items()
         for printed, heard, reason in (vowels.stress_doubts(fact["word"], fact) if "word" in fact else [])
@@ -349,15 +554,18 @@ def stress_notes(facts: dict[str, Any]) -> list[tuple[str, str]]:
         (address, f"the и of “{fact['word']}” comes near і because й follows it")
         for address, fact in facts.items()
         if "word" in fact and vowels.known_near_y(vowels.letters(fact["word"]), fact)
-    ] + [
-        (address, f"the letter model hears “{vowels.sounds_like(fact)}”, not “{vowels.letters(fact['word'])}”")
-        for address, fact in facts.items()
-        if "word" in fact and vowels.misheard_sound(vowels.letters(fact["word"]), fact)
     ]
+    for address, fact in facts.items():
+        if "word" in fact and vowels.misheard_sound(word := vowels.letters(fact["word"]), fact):
+            heard = vowels.sounds_like(fact)
+            what = f"“{heard}”" if heard else "nothing"
+            notes.append((address, f"the letter model hears {what}, not “{word}”"))
+    return notes
 
 
 def sound_verdicts(
-    page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]]
+    page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]],
+    register: dict[str, dict[str, str]] | None = None, notes: list[tuple[str, str]] | None = None,
 ) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
     """Recordings that say something else, and recordings a person must listen to: (address, reason). The person sets
     "listened": true and names the "listener" in the receipt; that settles a doubt, not a recording that is wrong."""
@@ -369,10 +577,15 @@ def sound_verdicts(
     middle = vowels.centres(said.values())
     results: list[tuple[tuple[str, ...], tuple[list[str], list[str]]]]
     computer = {a for a in said if about.get(Path(a).stem, {}).get("source") in COMPUTER_SOURCES}
-    results = [
-        ((a,), vowels.judge(word, fact, middle.get(voice), a in computer, speaker=voice))
-        for a, (voice, word, fact) in said.items()
-    ]
+    results = []
+    for a, (voice, word, fact) in said.items():
+        row = (register or {}).get(a.removeprefix("/"), {})
+        raw = conversation_raw(a, fact.get("sha256", ""), row, line=True)
+        settled: list[str] = []
+        verdict = vowels.judge(word, fact, middle.get(voice), a in computer, speaker=voice, raw=raw, notes=settled)
+        results.append(((a,), verdict))
+        if notes is not None and not verdict[0]:
+            notes.extend((a, reason) for reason in settled)
     pairs = compared(page, {address: word for address, (_, word, _) in said.items()})
     results += [((a, b), vowels.judge_pair(said[a], said[b])) for a, b in pairs]
     results += [((a,), ([], ["nothing says which words it has"])) for a in facts if a not in said]
@@ -387,18 +600,28 @@ def sound_verdicts(
     return wrong, doubtful
 
 
-def said_faults(page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]]) -> list[Fault]:
+def said_faults(
+    page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]], register: dict[str, dict[str, str]] | None = None
+) -> list[Fault]:
     """Recordings that say something else, that a person must listen to, or that nobody has heard: a receipt from
     before this check holds no sounds, and does not count as passed. ``about`` comes from ``sources``."""
     now = {address: facts[address] for address in recordings(page) if address in facts}
     word = {address: _word(address, fact["text"], about) for address, fact in now.items()}
     old = [a for a, fact in now.items() if not _heard(fact, word[a]) and (fact["seconds"] or "word" in fact)]
-    wrong, doubtful = sound_verdicts(page, {a: fact for a, fact in now.items() if a not in old}, about)
+    wrong, doubtful = sound_verdicts(page, {a: fact for a, fact in now.items() if a not in old}, about, register)
     found = [*wrong, *((a, f'a person must listen, then set "listened" and name the "listener" in the receipt: {why}') for a, why in doubtful)]
     if old:
         some = f"{len(old)} of {len(now)}, such as {old[0]}"
         found.append(("recordings", f"nobody has heard which sounds they say ({some}); run the check with --receipts"))
     return [Fault(page.lesson, place, reason) for place, reason in found]
+
+
+def google_voices(voice: str) -> list[str]:
+    """The known Google voices of a recording, in the order they first speak."""
+    names = voice.split(" and ")
+    if len(names) <= 2 and len(set(names)) == len(names) and all(name in GOOGLE_VOICES for name in names):
+        return names
+    return []
 
 
 def _credited(page: Page, source: str, voice: str) -> bool:
@@ -417,13 +640,13 @@ def _credited(page: Page, source: str, voice: str) -> bool:
             and (source != COMPUTER or "computer-made voice" in " ".join(credit.get_text().split()))
             for credit in credits
         )
-    if not voice.startswith("computer-"):
+    if not (voices := google_voices(voice)):
         return False
-    name = voice.removeprefix("computer-")
+    names = {name.removeprefix("computer-") for name in voices}
     for credit in credits:
         if credit:
             paragraph = " ".join(credit.get_text().split())
-            if "computer-made voice" in paragraph and name in re.findall(r"\w+", paragraph):
+            if "computer-made voice" in paragraph and names.issubset(re.findall(r"\w+", paragraph)):
                 return True
     return False
 
@@ -433,15 +656,40 @@ def _sentence(text: str) -> bool:
     return len(WHOLE_WORD.findall(APOSTROPHE.sub("'", plain(text)))) >= 2
 
 
-def without_recording(voices: Path) -> list[tuple[str, str]]:
-    """Words and whole lines with no good recording. Only older word rows may name a file."""
+def voice_rows(voices: Path) -> list[dict[str, str]]:
     if not voices.is_file():
         return []
     with voices.open(encoding="utf-8", newline="") as file:
-        rows = [*csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE)]
+        return list(csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE))
+
+
+def word_reasons(voices: Path, about: dict[str, dict[str, str]]) -> set[str]:
+    """A reason for a computer word belongs to one file, form and voice, never to the other uses of the word."""
+    allowed = set()
+    rows = voice_rows(voices)
+    counts = Counter(row.get("file") for row in rows)
+    for row in rows:
+        name = (row.get("file") or "").strip()
+        item = about.get(name, {})
+        reason = (row.get("reason") or row.get("original") or "").strip().lower()
+        if (
+            counts[name] == 1
+            and item.get("source") in COMPUTER_SOURCES
+            and row.get("speaker") == item.get("voice")
+            and row.get("text") == item.get("uk")
+            and bool(_said(item["uk"]))
+            and not _sentence(item["uk"])
+            and reason in {"none exists", "wrong stress", "unclear vowel"}
+        ):
+            allowed.add(name)
+    return allowed
+
+
+def without_recording(voices: Path) -> list[tuple[str, str]]:
+    """Words and whole lines with no good recording. Only older word rows may name a file."""
     return [
         ((row.get("text") or "").strip(), (row.get("original") or "").strip())
-        for row in rows
+        for row in voice_rows(voices)
         if (row.get("speaker") or "").strip() == NO_RECORDING
         and (not (row.get("file") or "").strip() or not _sentence(row.get("text") or ""))
     ]
@@ -505,6 +753,8 @@ def sound_faults(
     about: dict[str, dict[str, str]],
     table: list[dict],
     silent: list[tuple[str, str]] | None = None,
+    *,
+    reasons: set[str] | None = None,
 ) -> list[Fault]:
     """``about`` comes from ``sources``, ``table`` is words.tsv, ``silent`` comes from ``without_recording``."""
     found = _silent_faults(page, silent or [], about)
@@ -548,7 +798,13 @@ def sound_faults(
         hidden = "" if _said(on_page[address]) else recording.get("uk", "")  # the page does not show what it says
         whole = _said(on_page[address]) or _sentence(hidden) or ONE_WORD_LINE.search(hidden)
         if source in COMPUTER_SOURCES and (address in lone or not whole):
-            found.append((address, "is a single word in a computer-made voice; take a recording by a person"))
+            if Path(address).stem not in (reasons or set()):
+                found.append((address, "is a single word in a computer-made voice, so use a human take or give the reason in voices.tsv"))
+            # The measurement is used to distinguish и and і. Every word still needs its own sound receipt.
+            elif not fact or not _heard(fact, recording["uk"]) or (
+                not fact.get("vowels") and any(letter in vowels.letters(recording["uk"]) for letter in "иі")
+            ):
+                found.append((address, "has no measured vowels for this computer word, so renew its sound receipt with --receipts"))
         if not source.startswith((ANNA, COMMONS, PODOROZHI)) and source not in COMPUTER_SOURCES:
             found.append((address, f"has no source we may use: “{source}”"))
         elif not _credited(page, source, recording.get("voice", "")):
@@ -556,5 +812,519 @@ def sound_faults(
     unused = {f"/{path.relative_to(dist)}" for path in (dist / f"audio/a1/lesson-{page.lesson:02d}").glob("*")} - {
         *on_page
     }
-    found += [(address, "is on the site, but nothing on the page plays it") for address in sorted(unused)]
+    unused -= _played_elsewhere(page, dist, unused)
+    found += [(address, "is on the site, but no lesson plays it") for address in sorted(unused)]
     return [Fault(page.lesson, place, reason) for place, reason in found]
+
+
+# ---------- Model listening: digest cache, pre-screen, batching and fail-fast ----------
+
+LISTEN_MAX_FILES = 7  # leaves 1 of 8 model input slots for lines.md
+LISTEN_MAX_CLIPS_PER_FILE = 12
+LISTEN_MAX_FILE_SECONDS = 90.0
+NO_SOUND_REPLY_RE = re.compile(
+    r"(?:returned\s+(?:a\s+|only\s+(?:a\s+)?)?(?:timestamped\s+)?(?:plain-text\s+)?(?:text\s+)?transcripts?\s+instead\s+of\s+(?:actual\s+)?(?:sound|audio)"
+    r"|received\s+(?:a\s+|only\s+(?:a\s+)?)?(?:timestamped\s+)?(?:plain-text\s+)?(?:text\s+transcripts?|text|transcripts?)\s+(?:rather\s+than|instead\s+of)\s+(?:actual\s+)?(?:sound|audio)"
+    r"|only\s+(?:see|saw|got|have|received)\s+(?:a\s+)?(?:text\s+)?transcripts?"
+    r"|(?:can'?t|cannot|unable\s+to)\s+(?:hear|listen\s+to)\s+(?!any\s+(?:fault|issue|problem|error|mistake|defect)\b)\S+"
+    r"|no\s+(?:audio|sound)\s+(?:was\s+)?(?:received|delivered|returned|available|provided)"
+    r'|"(?:error|reason)"\s*:\s*"no_sound"'
+    r'|"(?:heard)"\s*:\s*null\b)',
+    re.IGNORECASE,
+)
+
+
+def listen_digest_key(sha256: str, word: str) -> tuple[str, str]:
+    """Canonical listening key: file SHA-256 plus exact NFC-normalised expected text (stress and punctuation kept)."""
+    normalized = " ".join(unicodedata.normalize("NFC", word).split())
+    return sha256.strip().lower(), normalized
+
+
+def prescreen_faults(
+    fact: dict[str, Any],
+    middle: float,
+    *,
+    word: str = "",
+    voice: str | None = None,
+    computer: bool = False,
+    unchanged: bool = False,
+    max_pause_ms: int = JOIN_MS,
+) -> list[str]:
+    """Programmatic checks run before any model listens: loudness, pauses, cut ends and missing/wrong words.
+
+    ``vowels.fast_end`` stays a listener doubt (as in ``vowels.judge``), not a hard pre-screen stop, so words
+    ending in stops like ``хліб`` are never rejected spuriously.
+    """
+    is_unchanged = unchanged or str(fact.get("sha256") or "") in PODOROZHI_WHOLE
+    faults = recording_faults(fact, middle, unchanged=is_unchanged)
+    if (
+        isinstance(fact.get("gap_ms"), int)
+        and fact["gap_ms"] >= max_pause_ms
+        and not fact.get("raw_pauses")
+    ):
+        faults.append(f"has {fact['gap_ms']} ms of silence inside")
+    if word and vowels.sayable(word) and isinstance(fact.get("said"), str):
+        centre = vowels.VOICES.get(voice) if voice else None
+        stops, _ = vowels.judge(word, fact, centre, computer, speaker=voice)
+        faults.extend(stops)
+        expected_words = vowels.letters(word).split()
+        heard_words = vowels.letters(fact["said"]).split()
+        heard_joined = "".join(heard_words)
+        already_settled = fact.get("listened") is True and named_listener(fact.get("listener"))
+        if (
+            len(expected_words) >= 2
+            and len(heard_words) < len(expected_words)
+            and any(token not in heard_joined for token in expected_words if len(token) >= 2)
+            and not vowels.misheard_sound(vowels.letters(word), fact)
+            and not already_settled
+            and not stops
+        ):
+            faults.append(
+                f"is missing word(s): expected {len(expected_words)} ({' '.join(expected_words)}), "
+                f"heard {len(heard_words)} ({' '.join(heard_words)})"
+            )
+    return faults
+
+
+@dataclass(frozen=True)
+class ListeningItem:
+    """One recording candidate for model listening."""
+
+    name: str
+    sha256: str
+    word: str
+    fact: dict[str, Any]
+    voice: str | None = None
+    computer: bool = False
+    unchanged: bool = False
+    path: Path | None = None
+
+
+@dataclass(frozen=True)
+class ListeningBatch:
+    """One model request holding up to ``LISTEN_MAX_FILES`` packed audio files."""
+
+    files: tuple[tuple[ListeningItem, ...], ...]
+
+    @property
+    def items(self) -> tuple[ListeningItem, ...]:
+        return tuple(item for packed in self.files for item in packed)
+
+
+@dataclass(frozen=True)
+class ListeningPlan:
+    """Result of filtering and packing recordings before calling any model listener."""
+
+    skipped: tuple[ListeningItem, ...]
+    rejected: tuple[tuple[ListeningItem, tuple[str, ...]], ...]
+    missing_audio: tuple[ListeningItem, ...]
+    batches: tuple[ListeningBatch, ...]
+
+
+def plan_listening(
+    items: Iterable[ListeningItem],
+    *,
+    heard_digests: frozenset[tuple[str, str]] | set[tuple[str, str]] = frozenset(),
+    middle: float | None = None,
+    max_files: int = LISTEN_MAX_FILES,
+    max_clips_per_file: int = LISTEN_MAX_CLIPS_PER_FILE,
+    max_file_seconds: float = LISTEN_MAX_FILE_SECONDS,
+) -> ListeningPlan:
+    """Plan model listening: skip already-heard digests, reject programmatic faults, pack short sounds."""
+    ordered = list(items)
+    ref_middle = median_loudness(item.fact for item in ordered) if middle is None else middle
+    skipped: list[ListeningItem] = []
+    rejected: list[tuple[ListeningItem, tuple[str, ...]]] = []
+    missing_audio: list[ListeningItem] = []
+    to_send: list[ListeningItem] = []
+    seen: set[tuple[str, str]] = set()
+    for item in ordered:
+        key = listen_digest_key(item.sha256, item.word)
+        if key in heard_digests or key in seen:
+            skipped.append(item)
+            continue
+        if item.path is not None and (not item.path.is_file() or item.path.stat().st_size == 0):
+            missing_audio.append(item)
+            continue
+        faults = prescreen_faults(
+            item.fact,
+            ref_middle,
+            word=item.word,
+            voice=item.voice,
+            computer=item.computer,
+            unchanged=item.unchanged,
+        )
+        if faults:
+            rejected.append((item, tuple(faults)))
+            continue
+        seen.add(key)
+        to_send.append(item)
+
+    packed_files: list[tuple[ListeningItem, ...]] = []
+    current_file: list[ListeningItem] = []
+    current_seconds = 0.0
+    for item in to_send:
+        dur = float(item.fact.get("seconds") or 0.0)
+        if current_file and (
+            len(current_file) >= max_clips_per_file or current_seconds + dur > max_file_seconds
+        ):
+            packed_files.append(tuple(current_file))
+            current_file = []
+            current_seconds = 0.0
+        current_file.append(item)
+        current_seconds += dur
+    if current_file:
+        packed_files.append(tuple(current_file))
+
+    batches = tuple(
+        ListeningBatch(files=tuple(packed_files[i : i + max_files]))
+        for i in range(0, len(packed_files), max_files)
+    )
+    return ListeningPlan(
+        skipped=tuple(skipped),
+        rejected=tuple(rejected),
+        missing_audio=tuple(missing_audio),
+        batches=batches,
+    )
+
+
+def listener_got_no_sound(reply: str) -> bool:
+    """Return True when a listener reply shows it received no audio (e.g. only a text transcript)."""
+    stripped = reply.strip()
+    if not stripped:
+        return True
+    if NO_SOUND_REPLY_RE.search(stripped):
+        return True
+    for raw_line in stripped.split("\n"):
+        line = raw_line.strip()
+        if line.startswith("{") and line.endswith("}"):
+            try:
+                parsed = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(parsed, dict) and (
+                (parsed.get("heard") is None and any(k in parsed for k in ("error", "name", "words")))
+                or str(parsed.get("error") or "").lower().startswith("no_sound")
+            ):
+                return True
+    return False
+
+
+KNOWN_VERDICT_FIELDS = ("words", "stress", "persons", "melody", "clean", "whole")
+CLEAN_VERDICT_VALUES = frozenset({"yes", "pass", "ok", "clean"})
+
+
+def _non_empty_fault(value: Any) -> bool:
+    if value is None or value is False:
+        return False
+    if isinstance(value, str):
+        return bool(value.strip())
+    if isinstance(value, (list, tuple, set, dict)):
+        return any(_non_empty_fault(v) for v in (value.values() if isinstance(value, dict) else value))
+    return bool(value)
+
+
+def _row_fault_reasons(row: dict[str, Any], expected_word: str) -> list[str]:
+    """Return every fault reason in a listener verdict row; empty list means no fault detected."""
+    reasons: list[str] = []
+    heard = row.get("heard")
+    if isinstance(heard, str) and heard.strip():
+        expected_letters = vowels.letters(expected_word)
+        heard_letters = vowels.letters(heard)
+        if vowels.sayable(expected_word) and heard_letters != expected_letters:
+            reasons.append(f"heard {heard!r} does not match expected {expected_word!r}")
+        elif expected_letters and not heard_letters:
+            reasons.append(f"heard {heard!r} contains no Ukrainian letters for {expected_word!r}")
+    for key in ("fault", "faults", "error"):
+        if _non_empty_fault(row.get(key)):
+            reasons.append(f"{key}={row.get(key)!r}")
+    ans = row.get("answer")
+    if ans is not None and ans != "" and (
+        not isinstance(ans, str) or ans.strip().lower() in ("neither", "no", "fail", "wrong")
+    ):
+        reasons.append(f"answer={ans!r}")
+    verdict = row.get("verdict")
+    if verdict is not None and verdict != "" and (
+        not isinstance(verdict, str) or verdict.strip().lower() not in CLEAN_VERDICT_VALUES
+    ):
+        reasons.append(f"verdict={verdict!r}")
+    if "right" in row and row.get("right") is not None and row.get("right") != "yes":
+        reasons.append(f"right={row.get('right')!r} (must be 'yes')")
+    for key in KNOWN_VERDICT_FIELDS:
+        if key in row and row.get(key) is not None and row.get(key) != "yes":
+            reasons.append(f"{key}={row.get(key)!r} (must be 'yes')")
+    return reasons
+
+
+def parse_listening_reply(
+    batch: ListeningBatch, reply: str
+) -> tuple[list[ListeningItem], list[tuple[str, dict[str, Any]]], list[str]]:
+    """Classify every clip in ``batch`` from a structured JSON-lines reply: ``(clean, faults, unheard)``.
+
+    Fails closed: a clip is marked clean-heard only when the reply contains a single JSON object for
+    its exact ``name`` with non-empty matching ``heard`` text, explicit ``right == "yes"``, every
+    other known verdict field absent or ``"yes"``, and no fault/error field set.
+    """
+    rows_by_name: dict[str, list[dict[str, Any]]] = {}
+    for raw_line in reply.split("\n"):
+        line = raw_line.strip()
+        if not (line.startswith("{") and line.endswith("}")):
+            continue
+        try:
+            parsed = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(parsed, dict) and isinstance(parsed.get("name"), str) and parsed["name"].strip():
+            rows_by_name.setdefault(parsed["name"].strip(), []).append(parsed)
+
+    clean: list[ListeningItem] = []
+    faults: list[tuple[str, dict[str, Any]]] = []
+    unheard: list[str] = []
+    for item in batch.items:
+        rows = rows_by_name.get(item.name, [])
+        if not rows:
+            unheard.append(item.name)
+            continue
+        if len(rows) > 1:
+            faults.append(
+                (
+                    item.name,
+                    {
+                        "name": item.name,
+                        "expected": item.word,
+                        "duplicate_rows": rows,
+                        "reasons": [f"duplicate verdict rows ({len(rows)}) for clip {item.name!r}"],
+                    },
+                )
+            )
+            continue
+        row = rows[0]
+        reasons = _row_fault_reasons(row, item.word)
+        if reasons:
+            faults.append((item.name, {**row, "expected": item.word, "reasons": reasons}))
+        elif (
+            not isinstance(row.get("heard"), str)
+            or not row["heard"].strip()
+            or row.get("right") != "yes"
+        ):
+            unheard.append(item.name)
+        else:
+            clean.append(item)
+    return clean, faults, unheard
+
+
+@dataclass(frozen=True)
+class ListeningRunResult:
+    """Outcome of running a ``ListeningPlan`` with fail-fast on missing sound and fail-closed verdict parsing."""
+
+    runs: int
+    aborted: bool
+    reason: str
+    replies: tuple[str, ...]
+    newly_heard: frozenset[tuple[str, str]]
+    skipped_batches: int
+    faults: tuple[tuple[str, dict[str, Any]], ...] = ()
+    unheard: tuple[str, ...] = ()
+
+
+def run_listening_plan(
+    plan: ListeningPlan,
+    invoke: Callable[[ListeningBatch], str],
+    *,
+    heard_digests: set[tuple[str, str]] | None = None,
+) -> ListeningRunResult:
+    """Execute listening batches, failing immediately on missing audio, no-sound replies, or unverified output."""
+    if plan.missing_audio:
+        return ListeningRunResult(
+            runs=0,
+            aborted=True,
+            reason="missing_audio",
+            replies=(),
+            newly_heard=frozenset(),
+            skipped_batches=len(plan.batches),
+        )
+    replies: list[str] = []
+    newly_heard: set[tuple[str, str]] = set()
+    all_faults: list[tuple[str, dict[str, Any]]] = []
+    all_unheard: list[str] = []
+    for idx, batch in enumerate(plan.batches):
+        reply = invoke(batch)
+        if listener_got_no_sound(reply):
+            return ListeningRunResult(
+                runs=idx + 1,
+                aborted=True,
+                reason="listener_got_no_sound",
+                replies=tuple(replies),
+                newly_heard=frozenset(newly_heard),
+                skipped_batches=len(plan.batches) - (idx + 1),
+                faults=tuple(all_faults),
+                unheard=tuple(all_unheard),
+            )
+        clean, batch_faults, batch_unheard = parse_listening_reply(batch, reply)
+        if batch.items and not clean and not batch_faults:
+            return ListeningRunResult(
+                runs=idx + 1,
+                aborted=True,
+                reason="unverified_reply",
+                replies=tuple(replies),
+                newly_heard=frozenset(newly_heard),
+                skipped_batches=len(plan.batches) - (idx + 1),
+                faults=tuple(all_faults),
+                unheard=tuple([*all_unheard, *batch_unheard]),
+            )
+        replies.append(reply)
+        all_faults.extend(batch_faults)
+        all_unheard.extend(batch_unheard)
+        for item in clean:
+            key = listen_digest_key(item.sha256, item.word)
+            newly_heard.add(key)
+            if heard_digests is not None:
+                heard_digests.add(key)
+    return ListeningRunResult(
+        runs=len(plan.batches),
+        aborted=False,
+        reason="ok",
+        replies=tuple(replies),
+        newly_heard=frozenset(newly_heard),
+        skipped_batches=0,
+        faults=tuple(all_faults),
+        unheard=tuple(all_unheard),
+    )
+
+
+def load_heard_digests(path: Path | None) -> set[tuple[str, str]]:
+    """Load a JSON list of ``[sha256, word]`` pairs already verified by a listener."""
+    if path is None or not path.is_file():
+        return set()
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, list):
+        raise ValueError(f"{path}: expected a JSON list of [sha256, word] pairs")
+    return {
+        listen_digest_key(str(pair[0]), str(pair[1]))
+        for pair in raw
+        if isinstance(pair, list) and len(pair) == 2
+    }
+
+
+def save_heard_digests(path: Path, digests: Iterable[tuple[str, str]]) -> None:
+    """Persist sorted ``[sha256, word]`` pairs to JSON."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rows = [[sha, word] for sha, word in sorted(set(digests))]
+    path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def items_from_receipt(receipt_path: Path, *, audio_root: Path | None = None) -> list[ListeningItem]:
+    """Build ``ListeningItem`` entries from an A1 lesson ``receipt.json``."""
+    data = json.loads(receipt_path.read_text(encoding="utf-8"))
+    snd = data.get("sound") if isinstance(data, dict) else None
+    if not isinstance(snd, dict):
+        raise ValueError(f"{receipt_path}: missing 'sound' object")
+    items: list[ListeningItem] = []
+    for addr, fact in sorted(snd.items()):
+        if not isinstance(fact, dict) or not isinstance(fact.get("sha256"), str):
+            continue
+        word = str(fact.get("word") or fact.get("text") or "")
+        path = (audio_root / addr.lstrip("/")) if audio_root is not None else None
+        items.append(ListeningItem(name=Path(addr).stem, sha256=fact["sha256"], word=word, fact=fact, path=path))
+    return items
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Plan packed listening batches from a lesson receipt or validate a listener reply."""
+    parser = argparse.ArgumentParser(
+        prog="python -m scripts.a1_course.sound",
+        description="Plan pre-screened, digest-cached listening batches and verify listener replies.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_plan = sub.add_parser("plan", help="Pre-screen recordings in a receipt and pack new digests into batches.")
+    p_plan.add_argument("receipt", type=Path, help="Path to plans/a1-course/lessons/lesson-NN/receipt.json")
+    p_plan.add_argument("--heard", type=Path, default=None, help="JSON file of already-heard [sha256, word] pairs")
+    p_plan.add_argument("--audio-root", type=Path, default=None, help="Site public/dist directory to verify audio files exist")
+    p_plan.add_argument("--max-files", type=int, default=LISTEN_MAX_FILES, help="Max audio files per listener request")
+    p_plan.add_argument("--out", type=Path, default=None, help="Optional JSON path to save the listening plan")
+
+    p_check = sub.add_parser("check-reply", help="Validate a listener reply against a saved plan and update heard digests.")
+    p_check.add_argument("plan_file", type=Path, help="Plan JSON written by `sound plan --out`")
+    p_check.add_argument("reply_file", type=Path, help="Listener reply file (JSON lines)")
+    p_check.add_argument("--heard", type=Path, default=None, help="JSON file of heard [sha256, word] pairs to update")
+    p_check.add_argument(
+        "--batch",
+        type=int,
+        default=None,
+        help="1-based batch number from the plan to validate (default: all batches)",
+    )
+
+    args = parser.parse_args(argv)
+    if args.command == "plan":
+        heard = load_heard_digests(args.heard)
+        items = items_from_receipt(args.receipt, audio_root=args.audio_root)
+        plan = plan_listening(items, heard_digests=heard, max_files=args.max_files)
+        payload = {
+            "skipped": [it.name for it in plan.skipped],
+            "rejected": [{"name": it.name, "reasons": list(reasons)} for it, reasons in plan.rejected],
+            "missing_audio": [it.name for it in plan.missing_audio],
+            "batches": [
+                {
+                    "files": [
+                        [{"name": it.name, "sha256": it.sha256, "word": it.word} for it in packed]
+                        for packed in batch.files
+                    ]
+                }
+                for batch in plan.batches
+            ],
+        }
+        rendered = json.dumps(payload, ensure_ascii=False, indent=2)
+        if args.out is not None:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(rendered + "\n", encoding="utf-8")
+        print(rendered)
+        return 2 if plan.missing_audio else 0
+
+    raw_plan = json.loads(args.plan_file.read_text(encoding="utf-8"))
+    all_batches = tuple(
+        ListeningBatch(
+            files=tuple(
+                tuple(
+                    ListeningItem(name=entry["name"], sha256=entry["sha256"], word=entry["word"], fact={})
+                    for entry in packed
+                )
+                for packed in batch["files"]
+            )
+        )
+        for batch in raw_plan.get("batches", [])
+    )
+    batches: tuple[ListeningBatch, ...]
+    if args.batch is not None:
+        if args.batch < 1 or args.batch > len(all_batches):
+            print(f"sound: --batch must be between 1 and {len(all_batches)}, got {args.batch}", file=sys.stderr)
+            return 2
+        batches = (all_batches[args.batch - 1],)
+    else:
+        batches = all_batches
+    loaded_plan = ListeningPlan(skipped=(), rejected=(), missing_audio=(), batches=batches)
+    reply_text = args.reply_file.read_text(encoding="utf-8")
+    heard = load_heard_digests(args.heard)
+    result = run_listening_plan(loaded_plan, lambda _batch: reply_text, heard_digests=heard)
+    if args.heard is not None and result.newly_heard:
+        save_heard_digests(args.heard, heard)
+    print(
+        json.dumps(
+            {
+                "runs": result.runs,
+                "aborted": result.aborted,
+                "reason": result.reason,
+                "newly_heard": [[sha, word] for sha, word in sorted(result.newly_heard)],
+                "faults": [{"name": name, "row": row} for name, row in result.faults],
+                "unheard": list(result.unheard),
+                "skipped_batches": result.skipped_batches,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+    return 1 if (result.aborted or result.faults or result.unheard) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

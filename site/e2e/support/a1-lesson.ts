@@ -182,6 +182,21 @@ class Task {
     if (!played) this.faults.push(`the recording ${url} does not play`);
     await this.at.page().evaluate(() => { (window as any).heard.length = 0; });
   }
+
+  /** Presses “Play the conversation”: its own recording must start, once, and no other one with it. */
+  async conversation(sound?: Data) {
+    if (!sound) return;
+    const page = this.at.page();
+    await page.evaluate(() => { (window as any).heard.length = 0; });
+    await this.pick(this.at, 'Play the conversation');
+    const plays = await page.waitForFunction(() => (window as any).heard.some((item: Data) => item.ok), undefined, { timeout: 3000 })
+      .then(() => true, () => false);
+    // Two frames later the page has done everything that the press started.
+    await page.evaluate(() => new Promise((next) => requestAnimationFrame(() => requestAnimationFrame(next))));
+    const urls: string[] = await page.evaluate(() => (window as any).heard.splice(0).map((item: Data) => item.url));
+    if (urls.join() !== sound.url) this.faults.push(`“Play the conversation” plays ${urls.join(' and ') || 'nothing'}, not just ${sound.url}`);
+    else if (!plays) this.faults.push(`the recording ${sound.url} does not play`);
+  }
 }
 
 const firstSound = (sound: any): string | undefined => [sound].flat()[0]?.url;
@@ -277,12 +292,17 @@ const LEARNER: Record<string, (task: Task) => Promise<void>> = {
     }
   },
   async Order(task) {
-    const { items, correct_order: key, explanation, sounds } = task.data;
+    const { items, correct_order: key, explanation, sounds, conversation } = task.data;
     for (const index of task.wrong ? [...key].reverse() : key) await task.pick(task.hook('order-available'), items[index]);
     await task.button(/^Check/);
     await task.told(task.hook('order-feedback'), !task.wrong, [explanation]);
     await task.heard(sounds?.[items[key[0]]]);
+    if (!task.wrong) await task.conversation(conversation); // the button comes with the right order
   },
+  /** The button above a table. */
+  WholeConversation: (task) => task.conversation(task.data),
+  /** A `talk` has nothing to answer, but it may have the button. */
+  DialogueBox: (task) => task.conversation(task.data.conversation),
   async MatchUpAloud(task) {
     const { pairs, sounds } = task.data;
     const right = (index: number) => task.at.locator(`[data-activity="match-right-tile"][data-original-index="${index}"]`);
@@ -354,7 +374,7 @@ const LEARNER: Record<string, (task: Task) => Promise<void>> = {
   },
 };
 /** Nothing to answer here; the other checks see that they are on the page. */
-const WITHOUT_ANSWER = new Set(['LetterGrid', 'DialogueBox', 'WatchAndRepeat', 'Handwriting', 'HandwritingGuide']);
+const WITHOUT_ANSWER = new Set(['LetterGrid', 'WatchAndRepeat', 'Handwriting', 'HandwritingGuide']);
 
 /** Does every exercise of the lesson, all right or all wrong. */
 export async function solve(page: Page, wrong: boolean): Promise<string[]> {

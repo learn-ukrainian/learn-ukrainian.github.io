@@ -210,7 +210,7 @@ def test_pages_marker_is_audited_then_uploaded_with_hidden_files() -> None:
     for writer in ("Build Site", "Emit immutable deployment marker", "Vendor Atlas runtime tree"):
         assert steps.index(by_name[writer]) < audit_index
 
-    assert upload["uses"].startswith("actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9")
+    assert upload["uses"] == "actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf"
     assert upload["with"] == {"path": "./site/dist", "include-hidden-files": True}
 
 

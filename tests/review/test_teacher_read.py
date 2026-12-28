@@ -7,7 +7,8 @@ import os
 import re
 import subprocess
 from itertools import pairwise
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from typing import Any
 from unittest.mock import patch
 
 import pytest
@@ -2137,6 +2138,58 @@ def test_step_ordering_refuses_step_done_before_earlier_needed_step(tmp_path: Pa
     assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
 
 
+def test_step_ordering_refuses_judging_or_repair_step_at_same_time_as_needed_step() -> None:
+    """Defect class: a reading, check, repair or publication step at the same time as the text or step it needs passes."""
+    workflow = {
+        "steps": [
+            {"id": "sources", "title": "Sources", "required_for_publish": True, "needs": [], "proof": {"kind": "file"}},
+            {"id": "edit", "title": "Edit", "required_for_publish": True, "needs": ["sources"], "proof": {"kind": "file"}},
+            {"id": "teacher_read", "title": "Teacher read", "required_for_publish": True, "needs": ["edit"], "proof": {"kind": "teacher_read"}},
+            {"id": "review_of_record", "title": "Review", "required_for_publish": True, "needs": ["teacher_read"], "proof": {"kind": "github_verdict"}},
+            {"id": "publish", "title": "Publish", "required_for_publish": True, "needs": ["review_of_record"], "proof": {"kind": "json_field"}},
+        ]
+    }
+    base = {
+        "sources": "2026-12-26T01:00:00Z",
+        "edit": "2026-12-26T01:00:00Z",
+        "teacher_read": "2026-12-26T02:00:00Z",
+        "review_of_record": "2026-12-26T03:00:00Z",
+        "publish": "2026-12-26T04:00:00Z",
+    }
+    assert tr.validate_step_order(workflow, base, page="bio/story") == []
+
+    # A teacher reading at the same time as the edit fails, as do review_of_record and publish.
+    for step_id, dep in (("teacher_read", "edit"), ("review_of_record", "teacher_read"), ("publish", "review_of_record")):
+        faults = tr.validate_step_order(workflow, {**base, step_id: base[dep]}, page="bio/story")
+        assert any(
+            f"step '{step_id}'" in f and f"at the same time as earlier needed step '{dep}'" in f for f in faults
+        ), (step_id, dep, faults)
+
+    # Every A1 judging, repair, publication and owner-reading step still refuses an equal timestamp.
+    a1_workflow = json.loads(tr.workflow_path_for_page("a1/lesson-01").read_text())
+    a1_times = {step["id"]: f"2026-12-26T{hour:02d}:00:00Z" for hour, step in enumerate(a1_workflow["steps"])}
+    assert tr.validate_step_order(a1_workflow, a1_times, page="a1/lesson-01", needs_owner=True) == []
+    for step_id, dep in (
+        ("sound", "write"),
+        ("teacher_read", "write"),
+        ("ukrainian_check", "teacher_read"),
+        ("teacher_repairs", "ukrainian_check"),
+        ("teacher_repairs", "edit"),
+        ("teacher_reread", "teacher_repairs"),
+        ("teacher_reread", "edit"),
+        ("final_read", "teacher_reread"),
+        ("final_read", "sound"),
+        ("publish", "final_read"),
+        ("owner_read", "publish"),
+    ):
+        faults = tr.validate_step_order(
+            a1_workflow, {**a1_times, step_id: a1_times[dep]}, page="a1/lesson-01", needs_owner=True
+        )
+        assert any(
+            f"step '{step_id}'" in f and f"at the same time as earlier needed step '{dep}'" in f for f in faults
+        ), (step_id, dep, faults)
+
+
 def test_prepare_page_txt_includes_all_paginated_exercise_items(tmp_path: Path) -> None:
     """Defect class: page.txt given to the teacher shows only item 1 of a paginated exercise and hides later items."""
     repo = tmp_path / "repo"
@@ -2423,12 +2476,12 @@ def test_case_3d_missing_plan_edit_notes_or_sources_file_and_time_refused(tmp_pa
 
 
 def test_case_3e_missing_ukrainian_check_reread_or_final_read_refused(tmp_path: Path) -> None:
-    """Defect class (case 3e): A1 lesson passes without ukrainian_check, teacher_reread, or final_read timestamps."""
+    """Defect class (case 3e): A1 lesson passes without ukrainian_check, teacher_reread (when text changed), or final_read timestamps."""
     dist = _real_a1_lesson(tmp_path, number=5)
     _write_a1_step_proof_files(tmp_path, number=5, unit=1)
     times = _full_a1_step_timestamps(hour=1)
     _write_a1_receipt(tmp_path, number=5, recorded_at=times["sound"])
-    # Case 3e: omit all steps after teacher_read (no ukrainian_check, teacher_repairs, teacher_reread, final_read, publish).
+    # On a clean first reading (must=[], same digest), omitting ukrainian_check, final_read, or publish is still refused.
     early_only = {k: v for k, v in times.items() if k in ("sources", "plan", "write", "edit", "auto_checks", "sound", "teacher_read")}
     tr.record_reading(
         "a1/lesson-05",
@@ -2445,24 +2498,42 @@ def test_case_3e_missing_ukrainian_check_reread_or_final_read_refused(tmp_path: 
     )
     tail_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     joined = "\n".join(tail_faults)
-    for omitted in ("ukrainian_check", "teacher_repairs", "teacher_reread", "final_read", "publish"):
+    for omitted in ("ukrainian_check", "final_read", "publish"):
         assert f"'{omitted}'" in joined, f"missing step {omitted!r} not named in: {tail_faults}"
 
-    # Omitting any single required step is also refused and names that step.
+    # When a MUST was raised/repaired, omitting ANY single required step (including teacher_repairs and teacher_reread) is refused.
+    old_fp = tr.normalize_fingerprint("b" * 64)
+    assert old_fp is not None
+    rec_path, _ = tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        response=_answer(tmp_path, 'a1/lesson-05'),
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
+        root=tmp_path,
+        dist=dist,
+    )
+    base_rec = json.loads(rec_path.read_text(encoding="utf-8"))
+    repaired_resp = (
+        _answer(tmp_path, 'a1/lesson-05', points=[{"place": "title", "issue": "typo", "quote": "Урок"}], fingerprint=old_fp)
+        + "\n"
+        + _answer(tmp_path, 'a1/lesson-05')
+    )
     for omitted in ("ukrainian_check", "teacher_repairs", "teacher_reread", "final_read", "publish"):
-        partial = {k: v for k, v in times.items() if k != omitted}
-        tr.record_reading(
-            "a1/lesson-05",
-            model=VALID_MODEL,
-            tutor_sha256=VALID_TUTOR_SHA,
-            date_str=VALID_DATE,
-            could_count=0,
-            must=[],
-            recorded_at=times["teacher_read"],
-            step_timestamps=partial,
-            root=tmp_path,
-            dist=dist,
-        )
+        rec = {
+            **base_rec,
+            "before_fingerprint": old_fp,
+            "must": [{"place": "title", "issue": "typo", "status": "repaired", "proof": "Fixed typo in lesson.ts:4"}],
+            "must_count": 1,
+            "response": repaired_resp,
+            "response_sha256": tr.sha256_bytes(repaired_resp.encode("utf-8")),
+            "step_timestamps": {k: v for k, v in times.items() if k != omitted},
+        }
+        rec_path.write_text(json.dumps(rec), encoding="utf-8")
         faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
         assert any(f"'{omitted}'" in f for f in faults), f"omitting {omitted} produced {faults}"
 
@@ -3788,8 +3859,8 @@ def test_round1_f8_placeholder_proofs_and_header_edited_copies_refused(tmp_path:
     assert any("plan.md" in f and "copy" in f for f in faults), faults
 
 
-def _write_a2_dist_page(dist: Path, slug: str, heading: str, body: str) -> Path:
-    page_file = dist / "a2" / slug / "index.html"
+def _write_a2_dist_page(dist: Path, slug: str, heading: str, body: str, *, level: str = "a2") -> Path:
+    page_file = dist / level / slug / "index.html"
     page_file.parent.mkdir(parents=True, exist_ok=True)
     page_file.write_text(
         f"<!doctype html><html><body><main><h1>{heading}</h1><p>{body}</p></main></body></html>\n",
@@ -3798,8 +3869,8 @@ def _write_a2_dist_page(dist: Path, slug: str, heading: str, body: str) -> Path:
     return page_file
 
 
-def _write_a2_mdx(root: Path, slug: str, title: str, *, draft: bool | None = None) -> Path:
-    mdx_file = root / "site/src/content/docs/a2" / f"{slug}.mdx"
+def _write_a2_mdx(root: Path, slug: str, title: str, *, draft: bool | None = None, level: str = "a2") -> Path:
+    mdx_file = root / "site/src/content/docs" / level / f"{slug}.mdx"
     mdx_file.parent.mkdir(parents=True, exist_ok=True)
     draft_line = f"draft: {'true' if draft else 'false'}\n" if draft is not None else ""
     mdx_file.write_text(
@@ -3809,56 +3880,58 @@ def _write_a2_mdx(root: Path, slug: str, title: str, *, draft: bool | None = Non
     return mdx_file
 
 
-def test_existing_public_a2_correction_passes_without_workflow_and_persists_after_graduation(
-    tmp_path: Path,
+@pytest.mark.parametrize("level", ["a2", "b1", "b2"])
+def test_existing_public_old_course_correction_passes_without_workflow_and_persists_after_graduation(
+    level: str, tmp_path: Path,
 ) -> None:
-    """Defect class: correcting an already-public A2 page fails for missing plans/workflow/a2.json before or after graduation."""
+    """Defect class: correcting an already-public A2, B1 or B2 page fails for its missing workflow file before or after graduation."""
+    page = f"{level}/aspect-mastery"
     _init_git_repo(tmp_path)
     dist = tmp_path / "site/dist"
-    _write_a2_mdx(tmp_path, "aspect-mastery", "Вид дієслова")
-    _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Старий текст вправи.")
-    old_fp = tr.extract_page_content("a2/aspect-mastery", root=tmp_path, dist=dist).fingerprint
+    _write_a2_mdx(tmp_path, "aspect-mastery", "Вид дієслова", level=level)
+    _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Старий текст вправи.", level=level)
+    old_fp = tr.extract_page_content(page, root=tmp_path, dist=dist).fingerprint
 
     wpath = tr.waiting_path(tmp_path)
     wpath.parent.mkdir(parents=True, exist_ok=True)
-    wpath.write_text(json.dumps({"a2/aspect-mastery": old_fp}, indent=2) + "\n", encoding="utf-8")
-    _git(tmp_path, "add", "plans/teacher-reads/before-check.json", "site/src/content/docs/a2/aspect-mastery.mdx")
-    _git(tmp_path, "commit", "-m", "base with pre-check a2 page")
+    wpath.write_text(json.dumps({page: old_fp}, indent=2) + "\n", encoding="utf-8")
+    _git(tmp_path, "add", "plans/teacher-reads/before-check.json", f"site/src/content/docs/{page}.mdx")
+    _git(tmp_path, "commit", "-m", "base with pre-check page")
 
     # Correct the page and record a valid Gemini Neon teacher reading (removes it from before-check.json).
-    _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Виправлений текст вправи.")
+    _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Виправлений текст вправи.", level=level)
     reading, rfaults = tr.record_reading(
-        "a2/aspect-mastery",
+        page,
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=_answer(tmp_path, "a2/aspect-mastery"),
+        response=_answer(tmp_path, page),
         root=tmp_path,
         dist=dist,
     )
     assert rfaults == []
-    assert "a2/aspect-mastery" not in json.loads(wpath.read_text(encoding="utf-8"))
+    assert page not in json.loads(wpath.read_text(encoding="utf-8"))
     assert any("writer" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref="main")[0])
     reading.write_text(json.dumps(json.loads(reading.read_text()) | {"writer": VALID_ROLES["writer"]}))
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
 
-    # After landing on main (no longer in before-check.json, now tracked in plans/teacher-reads/a2/
+    # After landing on main (no longer in before-check.json, now tracked in plans/teacher-reads/<level>/
     # alongside its published MDX source), unchanged checks and subsequent corrections stay accepted.
     _git(tmp_path, "add", "plans/teacher-reads")
-    _git(tmp_path, "commit", "-m", "graduate a2 page to teacher-read record")
+    _git(tmp_path, "commit", "-m", "graduate page to teacher-read record")
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
 
-    _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Друге виправлення вправи.")
+    _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Друге виправлення вправи.", level=level)
     _, rfaults2 = tr.record_reading(
-        "a2/aspect-mastery",
+        page,
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=_answer(tmp_path, "a2/aspect-mastery"),
+        response=_answer(tmp_path, page),
         root=tmp_path,
         dist=dist,
     )
@@ -3868,31 +3941,59 @@ def test_existing_public_a2_correction_passes_without_workflow_and_persists_afte
     reading.write_text(json.dumps(json.loads(without_writer) | {"writer": VALID_ROLES["writer"]}))
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
 
-    # Once plans/workflow/a2.json exists, it takes over normally for the page itself.
-    _write_workflow(tmp_path, "a2")
+    # Once plans/workflow/<level>.json exists, it takes over normally for the page itself.
+    _write_workflow(tmp_path, level)
     reading.write_text(without_writer)
     wf_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
-    assert any("a2/aspect-mastery:" in f and "missing 'writer'" in f for f in wf_faults), wf_faults
+    assert any(f"{page}:" in f and "missing 'writer'" in f for f in wf_faults), wf_faults
+
+
+@pytest.mark.parametrize("level", ["b1", "b2"])
+def test_new_b_page_with_a_reading_stays_refused_without_workflow(level: str, tmp_path: Path) -> None:
+    """Defect class: the exception for old public B1 and B2 pages lets a brand-new page skip the missing workflow."""
+    _init_git_repo(tmp_path)
+    dist, page = tmp_path / "site/dist", f"{level}/brand-new"
+    tr.waiting_path(tmp_path).parent.mkdir(parents=True, exist_ok=True)
+    tr.waiting_path(tmp_path).write_text("{}\n", encoding="utf-8")
+    _git(tmp_path, "add", "plans/teacher-reads/before-check.json")
+    _git(tmp_path, "commit", "-m", "base without the page")
+    _write_a2_mdx(tmp_path, "brand-new", "Новий урок", level=level)
+    _write_a2_dist_page(dist, "brand-new", "Новий урок", "Новий текст уроку.", level=level)
+    _, rfaults = tr.record_reading(
+        page,
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        response=_answer(tmp_path, page),
+        writer=VALID_ROLES["writer"],
+        root=tmp_path,
+        dist=dist,
+    )
+    assert rfaults == []
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert f"{page}: kind has no workflow file at plans/workflow/{level}.json" in faults
 
 
 def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Path) -> None:
-    """Defect class: a brand-new A2 page, an unread A2 correction, an unbaselined A2 page, or a non-A2 pre-check page bypasses missing workflow."""
+    """Defect class: a brand-new A2 page, an unread A2 correction, an unbaselined A2 page, or a pre-check page outside the old A2, B1 and B2 course bypasses missing workflow."""
     _init_git_repo(tmp_path)
     dist = tmp_path / "site/dist"
     _write_a2_dist_page(dist, "existing-a2", "Існуючий урок", "Початковий текст.")
-    b1_file = dist / "b1/existing-b1/index.html"
-    b1_file.parent.mkdir(parents=True, exist_ok=True)
-    b1_file.write_text(
-        "<!doctype html><html><body><main><h1>B1</h1><p>Старий B1.</p></main></body></html>\n",
+    folk_file = dist / "folk/existing-folk/index.html"
+    folk_file.parent.mkdir(parents=True, exist_ok=True)
+    folk_file.write_text(
+        "<!doctype html><html><body><main><h1>Фольклор</h1><p>Старий текст.</p></main></body></html>\n",
         encoding="utf-8",
     )
     fp_a2 = tr.extract_page_content("a2/existing-a2", root=tmp_path, dist=dist).fingerprint
-    fp_b1 = tr.extract_page_content("b1/existing-b1", root=tmp_path, dist=dist).fingerprint
+    fp_folk = tr.extract_page_content("folk/existing-folk", root=tmp_path, dist=dist).fingerprint
 
     wpath = tr.waiting_path(tmp_path)
     wpath.parent.mkdir(parents=True, exist_ok=True)
     wpath.write_text(
-        json.dumps({"a2/existing-a2": fp_a2, "b1/existing-b1": fp_b1}, indent=2) + "\n",
+        json.dumps({"a2/existing-a2": fp_a2, "folk/existing-folk": fp_folk}, indent=2) + "\n",
         encoding="utf-8",
     )
     _git(tmp_path, "add", "plans/teacher-reads/before-check.json")
@@ -3920,39 +4021,39 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
     (dist / "a2/brand-new/index.html").unlink()
     (dist / "a2/brand-new").rmdir()
 
-    # 2. Existing B1 page corrected with a reading MUST still be refused (rule is A2-only).
-    b1_file.write_text(
-        "<!doctype html><html><body><main><h1>B1</h1><p>Новий B1.</p></main></body></html>\n",
+    # 2. A corrected page of any other kind MUST still be refused, even with a reading.
+    folk_file.write_text(
+        "<!doctype html><html><body><main><h1>Фольклор</h1><p>Новий текст.</p></main></body></html>\n",
         encoding="utf-8",
     )
     tr.record_reading(
-        "b1/existing-b1",
+        "folk/existing-folk",
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=_answer(tmp_path, "b1/existing-b1"),
+        response=_answer(tmp_path, "folk/existing-folk"),
         root=tmp_path,
         dist=dist,
     )
-    faults_b1, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    faults_folk, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
     assert any(
-        "b1/existing-b1: kind has no workflow file at plans/workflow/b1.json" in f for f in faults_b1
-    ), faults_b1
-    tr.record_path("b1/existing-b1", tmp_path).unlink()
-    b1_file.write_text(
-        "<!doctype html><html><body><main><h1>B1</h1><p>Старий B1.</p></main></body></html>\n",
+        "folk/existing-folk: kind has no workflow file at plans/workflow/folk.json" in f for f in faults_folk
+    ), faults_folk
+    tr.record_path("folk/existing-folk", tmp_path).unlink()
+    folk_file.write_text(
+        "<!doctype html><html><body><main><h1>Фольклор</h1><p>Старий текст.</p></main></body></html>\n",
         encoding="utf-8",
     )
     wpath.write_text(
-        json.dumps({"a2/existing-a2": fp_a2, "b1/existing-b1": fp_b1}, indent=2) + "\n",
+        json.dumps({"a2/existing-a2": fp_a2, "folk/existing-folk": fp_folk}, indent=2) + "\n",
         encoding="utf-8",
     )
 
     # 3. Existing A2 page edited and dropped from before-check.json WITHOUT a reading stays refused.
     _write_a2_dist_page(dist, "existing-a2", "Існуючий урок", "Оновлений текст.")
-    wpath.write_text(json.dumps({"b1/existing-b1": fp_b1}, indent=2) + "\n", encoding="utf-8")
+    wpath.write_text(json.dumps({"folk/existing-folk": fp_folk}, indent=2) + "\n", encoding="utf-8")
     faults_unread, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
     assert any("a2/existing-a2: public page has no teacher-read record" in f for f in faults_unread), (
         faults_unread
@@ -5053,6 +5154,61 @@ def test_n07_unrelated_verdict_thread_cannot_approve_page(tmp_path: Path, monkey
         path.write_text(json.dumps({"verdicts": links}))
         result = tr.main(["check-conditions", "--pr-json", str(pr_file), "--linked-issues"], root=tmp_path)
         assert result == int(thread == "issues/1")
+
+
+@pytest.mark.parametrize("case", [
+    "restored", "restored-in-keeper", "changed-byte", "line-endings", "never-on-main", "merged-side-commit",
+    "other-page", "no-history", "not-a-comment",
+])
+def test_only_a_record_that_was_on_main_keeps_its_old_verdict_threads(
+    case: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Defect class: a return to an accepted edition is refused, or a record that main never held brings foreign verdicts."""
+    monkeypatch.setattr(tr, "fetch_ticket", lambda n: {"title": "a1/lesson-05", "comments": []})
+    _init_git_repo(tmp_path)
+    path, other = (tr.record_path(f"a1/{name}", tmp_path) for name in ("lesson-05", "lesson-06"))
+    path.parent.mkdir(parents=True)
+
+    def commit(file: Path, thread: str) -> bytes:
+        links = {step: url.replace("issues/14150", thread) for step, url in VALID_VERDICTS.items()}
+        file.write_text(json.dumps({"verdicts": links}) + "\n")
+        _git(tmp_path, "add", ".")
+        _git(tmp_path, "commit", "-m", thread)
+        return file.read_bytes()
+
+    first, other_page = commit(path, "pull/1"), commit(other, "pull/2")
+    unreadable = commit(path, "x/1")
+    _git(tmp_path, "checkout", "-q", "-b", "side")
+    side = commit(path, "pull/3")
+    commit(path, "pull/6")
+    _git(tmp_path, "checkout", "-q", "main")
+    # Main receives the last record of the side branch. It never showed the one before.
+    _git(tmp_path, "merge", "-q", "--no-ff", "-m", "merge", "side")
+    commit(path, "pull/4")
+    _git(tmp_path, "checkout", "-q", "-b", "pull-request")
+    never = commit(path, "pull/5")
+    if case != "no-history":
+        _git(tmp_path, "update-ref", "refs/remotes/origin/main", "main")
+    record = {
+        "changed-byte": first + b"\n", "line-endings": first.replace(b"\n", b"\r\n"), "never-on-main": never,
+        "merged-side-commit": side, "other-page": other_page, "not-a-comment": unreadable,
+    }.get(case, first)
+    path.write_bytes(record)
+    rel = path.relative_to(tmp_path).as_posix()
+    root: Any = tmp_path
+    if case == "restored-in-keeper":
+        class HeadPath(PurePosixPath):  # As in lu_machinery.ops.page_conditions, run in the checkout of main.
+            def is_file(self) -> bool:
+                return self.as_posix() == rel
+
+            def read_text(self, encoding: str) -> str:
+                return record.decode(encoding)
+
+        monkeypatch.chdir(tmp_path)
+        root = HeadPath()
+    faults = tr.check_linked_tickets({"number": 123, "body": "Refs #14150", "files": [{"path": rel}]}, root=root)
+    refused = [f"a1/lesson-05: {step} verdict must be on this PR or its page ticket" for step in VALID_VERDICTS]
+    assert faults == ([] if case.startswith("restored") else refused)
 
 
 def test_entrance_requires_independent_writer_even_for_staged_or_revised_readings(tmp_path: Path) -> None:

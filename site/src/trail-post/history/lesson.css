@@ -487,6 +487,8 @@
   scroll-padding-bottom: 9rem;
 }
 [data-trail-post] :is(.l-back, .l-here) {
+  /* The buttons stand inside the space kept for the bar. Their focus must not move the page. */
+  scroll-margin-bottom: -9rem;
   min-height: 44px;
   padding: 0.5rem 0.75rem;
   border-radius: 0.45rem;

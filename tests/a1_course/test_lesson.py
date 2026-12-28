@@ -32,8 +32,42 @@ def gaps(tmp_path: Path, body: str, **about: dict[str, str]) -> list[str]:
     return [fault.reason for fault in lesson.lesson_faults(built(tmp_path, body), about)]
 
 
+@pytest.mark.parametrize(
+    ("voice", "passes"),
+    [
+        ("computer-Sulafat", True),
+        ("computer-Leda and computer-Puck", True),
+        ("computer-Leda and Puck", False),
+        ("computer-Leda, computer-Puck", False),
+        ("computer-Leda and computer-Leda", False),
+    ],
+)
+def test_lesson_names_two_distinct_computer_voices_in_the_required_form(tmp_path: Path, voice: str, passes: bool) -> None:
+    found = gaps(tmp_path, "", conversation={"source": sound.GEMINI, "voice": voice})
+    if passes:
+        assert found == []
+    else:
+        assert len(found) == 1 and voice in found[0]
+
+
 def row(speaker: str, name: str, text: str, english: str = "<td>English</td>") -> str:
     return f"<tr><td>{speaker}</td><td>{button(name, text)}</td>{english}</tr>"
+
+
+@pytest.mark.parametrize("voice", ["computer-Achird", "computer-Umbriel"])
+def test_nazar_and_olha_have_distinct_voices_without_translations(tmp_path: Path, voice: str) -> None:
+    """Defect class: the check refuses a candidate or drops an untranslated speaker and misses a shared voice."""
+    body = f"<table>{row('Nazar', 'a', 'Хто там?', '')}{row('Olha', 'b', 'Це я!', '')}</table>"
+    about = {
+        "a": {"source": sound.GEMINI, "voice": voice},
+        "b": {"source": sound.GEMINI, "voice": "computer-Gacrux"},
+        "whole": {"source": sound.GEMINI, "voice": f"{voice} and computer-Gacrux"},
+    }
+    assert gaps(tmp_path, body, **about) == []
+    about["b"] = about["a"]
+    reasons = gaps(tmp_path, body, **about)
+    assert any("same voice" in reason for reason in reasons)
+    assert any("does not fit Olha" in reason for reason in reasons)
 
 
 @pytest.mark.parametrize(
@@ -152,3 +186,13 @@ def test_known_gaps_are_printed_until_there_are_more_or_none(
 def test_the_list_of_known_gaps_gets_no_new_lesson() -> None:
     """Defect class: a new lesson with several voices for one person is waved through by a new entry."""
     assert set(lesson.KNOWN_GAPS) <= set(range(3, 7)), "only lessons from before these rules may stand here"
+
+
+def test_lesson_four_has_no_allowance_for_a_join_or_a_shared_voice(tmp_path: Path) -> None:
+    """The edition 1.1 model allowance must not restore the retired sound gaps."""
+    body = f"<table>{row('Mariia', 'a', 'Хто там?')}{row('Andrii', 'b', 'Це я!')}</table>"
+    page = built(tmp_path, body, 4)
+    about = {"a": {"voice": "computer-Leda", "joined": "yes"}, "b": {"voice": "computer-Leda"}}
+    faults = lesson.lesson_faults(page, about)
+    assert any("joined" in fault.reason for fault in faults)
+    assert any("same voice" in fault.reason for fault in faults)
