@@ -112,7 +112,7 @@ export const recordings = {
   ...clips,
   ...Object.fromEntries([redPatch, photos, print, phone].map(({ conversation, file }) => [
     file,
-    { ...line('Puck', conversation.text, 'conversation'), voices: ['computer-Puck', 'computer-Leda'] },
+    { uk: conversation.text, en: 'conversation', voice: 'computer-Puck and computer-Leda', source: gemini },
   ])),
 };
 const card = (key: Key) => ({ ...sound(key), en: clips[key].en });
