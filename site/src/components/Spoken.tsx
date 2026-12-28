@@ -1,5 +1,5 @@
 import { createContext, useContext, type ComponentType, type ReactNode } from 'react';
-import { boldParts, cutAloud, findPhrases, givesAway, recordingOf, touching, type Touch } from './phrases';
+import { cutAloud, findPhrases, givesAway, printedParts, recordingOf, type Touch } from './phrases';
 import SayWord, { AnswerSound, type ItemSound } from './SayWord';
 import { parseMarkdown, ukrainianLang } from './utils';
 
@@ -56,13 +56,12 @@ interface SpokenProps {
 export function Spoken({ text, marks = false, touch, choices, answered, wait = false }: SpokenProps) {
   const sounds = useRecordings();
   if (!sounds || !text) return <>{marks ? parseMarkdown(text) : text}</>;
-  const parts = marks ? boldParts(text) : [{ text, bold: false }];
-  const touches = touch ? [touch] : touching(parts.map((part) => part.text));
+  const parts = marks ? printedParts(text, touch) : [{ text, bold: false, touch }];
   const isInstruction = answered === undefined;
   return (
     <>
       {parts.map((part, at) => {
-        const pieces = cutAloud(part.text, sounds, touches[at]).map(({ text: words, sound }, index) => {
+        const pieces = cutAloud(part.text, sounds, part.touch).map(({ text: words, sound }, index) => {
           if (!sound) return words;
           const early = !answered && (wait || (choices !== undefined && givesAway(words, choices, isInstruction ? '' : text)));
           if (early && isInstruction) return words;
