@@ -182,3 +182,20 @@ These points stay as they were:
 | Final reading: the button of question 6 in the last exercise is called “question 7” for a screen reader | True, but it stops nothing: the right phrase plays. The name is part of the approved text, so it changes with the next edition of the lesson (“question 6” in `lesson.ts`). |
 
 Questions for the owner: none
+
+## Draft of 1.1
+
+| Where | Before | After |
+| --- | --- | --- |
+| In the shop | Andrii: «До́брий день!» then Shop assistant: «До́брий день!» | Shop assistant: «До́брий день!» then Andrii: «До́брий день!» |
+| In the shop and exercise 9 | Shop assistant: «Будь ла́ска.» — Here you are. | Shop assistant: «Ось, будь ла́ска.» — Here you are. (She hands him the bread.) |
+| A friend on the street, before the table | Outside, Andrii meets Mariia. She can smell the bread too. | Just outside the shop, Andrii runs into Mariia. She can smell the bread too. |
+| A friend on the street, after the table | — | Mariia heads towards the bank, and Andrii carries the bread home. |
+| A friend on the street, directions | Там, де банк is literally “there, where the bank is”. | “Там, де банк.” literally means “there, where the bank is”. |
+| Words from this lesson, To use | — | «Ось, будь ла́ска.» — Here you are. |
+| After exercise 15 | — | Friend: «Як спра́ви?» — How are you? You: «До́бре!» — Fine! |
+| Voice credits | Some of the sentences are read by two computer-made voices from Google Gemini, called Leda and Puck. | The conversations and some words and sentences use the computer-made voices Leda and Puck from Google Gemini. Leda reads the shop assistant, Mariia, the friend and the story. Puck reads Andrii and your part. |
+| Anna Ohoiko credit | They come from her pages about … | They come from her free recordings about …, used with credit. |
+| Lingua Libre credit | — | UnconcernedCape recorded “you (informal)” and “you (polite)” for Lingua Libre (CC0 1.0). |
+
+The shop and street tables, the shop practice and the replay after the quiz each offer one recording of the whole conversation. Each individual turn has its own button and comes from the same take. The automatic play buttons use whole recordings of the printed words and phrases.
