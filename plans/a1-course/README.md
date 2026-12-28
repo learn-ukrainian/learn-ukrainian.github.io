@@ -531,5 +531,6 @@ A table with speakers, a `talk` exercise and an `order` exercise can also name o
 `conversation: { url, text }`, where `text` is all of its lines. The page then shows the button “Play the conversation” above the
 lines; in an `order` exercise it comes only after the learner has found the right order.
 The single-take check follows that button. Two tables in one part can use separate takes or share one.
-Without whole-conversation playback, the check groups table lines by part as before. A speaking exercise
-with `conversation: false` is outside the single-take check.
+Without whole-conversation playback, the check groups table lines by part as before.
+For a speaking exercise, #14959 passes the lesson's `conversation` setting through to the rendered
+`DialogueBox`. The single-take check skips a talk when that rendered setting is `false`.

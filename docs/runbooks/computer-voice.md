@@ -60,6 +60,8 @@ and style. Select the take you used, for example
 ```
 
 The command records `conversation` and the same raw checksum on every line of that take.
+If the page plays the whole MP3, add its own row with way `conversation`, its file checksum,
+and the model and raw checksum of that take.
 For each standalone file add the site-relative path, MP3 SHA-256, model, voice, date,
 `phrase` or `list`, instruction and raw SHA-256 in the register’s column order.
 Replace the row when you replace the file. Check the names with
