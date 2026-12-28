@@ -79,4 +79,9 @@ Browser check of the changed page, Chromium, one-file build, 1440 and 390 px: no
 
 ## Cover replacement (28 December 2026, #15047)
 
+For this edition, the writer credit follows the original lesson record. The editor supplied the three new cover sentences.
+
+Writer: gpt-6.3-astra
+Editor: gemini-4-neon
+
 Replaced the borrowed Saint Onuphrius cover with a photograph of Saint Sophia’s Cathedral in Kyiv (`cover.jpg`, 1600×1000, cropped 16:10 from top and scaled from Rbrechko’s 4800×3603 CC BY-SA 4.0 photograph on Wikimedia Commons). Saint Onuphrius remains in section «Золотавий пустельник» where his fresco and inscription 88 are explained. No reader text outside the cover, alternative text, caption and version line changed.
