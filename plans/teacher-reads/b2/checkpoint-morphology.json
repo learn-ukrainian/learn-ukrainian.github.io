@@ -1,0 +1,17 @@
+{
+  "page": "b2/checkpoint-morphology",
+  "fingerprint": "sha256-v2-b64:KYC7USWwaSh8DvWvjKSdGV9D70g6e0cw4TYEYeF2Jfs",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "c8ccd13dcff1ca0b9cbb529ad9fbfdcfea73bca246793a4c5fa1f7e99a6545e4",
+  "model": "gemini-4-neon",
+  "date": "2026-12-28",
+  "recordings_checked": false,
+  "could_count": 1,
+  "about_plan": [],
+  "must": [],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:KYC7USWwaSh8DvWvjKSdGV9D70g6e0cw4TYEYeF2Jfs\", \"plan_sha256\": \"c8ccd13dcff1ca0b9cbb529ad9fbfdcfea73bca246793a4c5fa1f7e99a6545e4\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Морфемні підказки: writing simply «прислівники» (or «означальні прислівники») instead of «прислівники способу дії» would avoid the narrow school-grammar boundary between якісно-означальні (офіційно) and способу дії (по-українському), though the plural and the sentence's two adverbs already keep the key unambiguous.\"]}",
+  "response_sha256": "a989de34aaa29faaaa8445d29ac4fe95d2b41017f692d79c61724859fafaa44a",
+  "must_count": 0,
+  "writer": "claude-opus-5-6",
+  "recorded_at": "2026-12-28T09:18:29Z"
+}
