@@ -385,7 +385,8 @@ test.describe('test build with every lesson published', () => {
   }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto('/hist/trypillia/');
-    await page.locator('.l-stops a[href^="#"]').last().press('Enter');
+    // A stop that leads to a row with a place: a chapter heading has none, so its bar is lower.
+    await page.locator('.l-stops a[href^="#p"]').last().press('Enter');
     await expect(page.locator('#back')).toBeVisible();
     await expect(page.locator('#here')).toBeVisible();
     const hidden = (selector: string) =>
