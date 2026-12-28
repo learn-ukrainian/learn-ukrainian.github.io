@@ -368,6 +368,22 @@ room follow the very last sound, also a weak one after a pause. Silence that was
 digital zero. In 60 Google recordings for lessons 5, 8 and 9, 17 had such a fast end: 16 of them had 180 ms or more, and one
 had 120 ms and needs a listener. Six takes that were really cut had 0 to 50 ms, and with 200 ms of silence added 20 to 70 ms.
 
+For a line cut from a computer conversation, `--receipts --raw-dir FOLDER` can also prove a fast end.
+The cutter must reproduce the registered MP3 from the registered WAV. At least 150 ms before the cut and 20 ms
+after it must be continuously quiet in that take (10 ms frames, 40 dB below its loudest frame). The note gives
+both lengths and the cut time. CI checks the signed times and both checksums. We set the rules on lessons 1, 4,
+6 and 8 and tested them on other recordings from lessons 2, 3, 5, 7, 9 and 10, including Anna Ohoiko, Commons
+and computer voices. Each trial compares two readings of real speech or cuts a line short. Only the last rule
+settled at least half the right examples and let no wrong one through. The other three still need a listener
+unless a row below already settles them. A wrong verdict always stands.
+
+| Measurement tried | Right examples settled | Wrong examples let through | Use it? |
+| --- | ---: | ---: | --- |
+| Loudness, pitch and length of the first two vowels of «дя́кую», tested against words stressed on the second vowel | 9 of 17 | 2 of 131 | No |
+| Voice before and during the closure of final т, tested against д | 34 of 42 | 2 of 12 | No |
+| Resonances of weak final о against the speaker’s own о and а, tested against weak а | 7 of 36 | 1 of 63 | No |
+| Quiet in the raw take around a fast end, tested against cuts inside speech | 5 of 10 | 0 of 94 | Yes |
+
 The second model hears the stress. A stress on another syllable is only ever doubtful, because the model also knows many
 words: of 322 single words by Anna Ohoiko and on Commons with the right stress, it doubts 16, such as «таксі́» and
 «дя́кувати». Of 26 wrong stresses that were put on recordings it had not met, it found 25. That it listens and does not

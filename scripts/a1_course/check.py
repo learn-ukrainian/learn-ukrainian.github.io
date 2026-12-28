@@ -381,9 +381,12 @@ def check_lesson(
         text = json.dumps(receipt, ensure_ascii=False, indent=1)
         text = re.sub(r"\{[^{}]*\}", lambda row: re.sub(r"\s*\n\s*", " ", row[0]), text)  # one line for each word
         path.write_text(text + "\n", encoding="utf-8")
-        unclear = sound_verdicts(page, receipt["sound"], about)[1]
-        for place, reason in stress_notes(receipt["sound"]):
-            print(f"lesson {number}: note, nobody needs to listen: {place}: {reason}")
+    verified = register if _has_valid_sound_check_run(number, receipt) else None
+    if write:
+        notes = stress_notes(receipt["sound"])
+        unclear = sound_verdicts(page, receipt["sound"], about, verified, notes)[1]
+        for place, reason in notes:
+            print(f"lesson {number}: note, this doubt is settled: {place}: {reason}")
         for doubt in doubts(page, receipt["ukrainian"], table):
             print(f"lesson {number}: for a person: {doubt}")
         if to_hear is not None:
@@ -391,7 +394,7 @@ def check_lesson(
                 (receipt["sound"][place].get("word", ""), dist / place[1:], reason) for place, reason in unclear
             ]
     lesson_fp = fingerprint(number, dist, data, receipts)
-    joins = join_faults(page, dist, receipt.get("sound", {}), register if _has_valid_sound_check_run(number, receipt) else None)
+    joins = join_faults(page, dist, receipt.get("sound", {}), verified)
     return [
         *course_faults(page, row, table, course.LETTERS, quiet.missing_word),
         *text_faults(page, row["unit"]),
@@ -405,7 +408,7 @@ def check_lesson(
         *_bad_recording_faults(number, dist, receipt.get("sound", {}), lesson_fp),
         *stamp_faults,
         *_sound_check_run_faults(number, receipt, lesson_fp),
-        *_said_faults(number, said_faults(page, receipt.get("sound", {}), about), lesson_fp),
+        *_said_faults(number, said_faults(page, receipt.get("sound", {}), about, verified), lesson_fp),
         *link_faults(page, dist, receipt.get("links", {})),
     ]
 
@@ -433,7 +436,7 @@ def main(argv: list[str] | None = None) -> int:
         help="renew missing and old receipts (needs the dictionaries, the network and time)",
     )
     parser.add_argument(
-        "--raw-dir", type=Path, help="with --receipts: folder with recorded.jsonl and raw WAVs for conversation pauses (default: none)"
+        "--raw-dir", type=Path, help="with --receipts: folder with recorded.jsonl and raw WAVs for pauses and fast ends (default: none)"
     )
     parser.add_argument(
         "--page", type=Path, help="with --receipts: write a page that plays each recording a person must listen to"

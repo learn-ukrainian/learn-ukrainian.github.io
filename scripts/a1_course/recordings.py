@@ -23,7 +23,7 @@ from typing import Any
 
 from lu_machinery.common.scratch import ensure_scratch_root
 
-from scripts.a1_course import sound, takes
+from scripts.a1_course import measured, sound, takes, vowels
 from scripts.a1_course.course import COURSE
 from scripts.a1_course.page import Fault, Page
 from scripts.a1_course.sound import COMPUTER_SOURCES, GEMINI, google_voices, voice_rows
@@ -199,7 +199,7 @@ def _raw_pauses(samples: Any, cuts: list[int]) -> list[dict[str, int]]:
     ]
 
 
-def _pause_proof(folder: Path, address: str, digest: str, raw: str, hear: takes.Hear) -> dict[str, Any]:
+def _cut_proof(folder: Path, address: str, digest: str, raw: str, hear: takes.Hear) -> dict[str, Any] | None:
     """Replay the cutter on the registered bytes. A cut report alone does not identify those bytes."""
     with (folder / "recorded.jsonl").open(encoding="utf-8") as file:
         jobs = (json.loads(line) for line in file if line.strip())
@@ -207,13 +207,19 @@ def _pause_proof(folder: Path, address: str, digest: str, raw: str, hear: takes.
     if not job or not (match := TAKE_FILE.fullmatch(job["file"])):
         raise ValueError("recorded.jsonl has no named take with the registered checksum")
     name = job.get("name", match[1])
+    whole_take = Path(address).stem.startswith("conversation-")
+    folder_name = f"/audio/a1/{match[2]}/"
     if (
-        address != f"/audio/a1/{match[2]}/conversation-{name}.mp3"
-        or job["way"] != "one take"
+        job["way"] != "one take"
         or len(job["lines"]) < 2
         or not all(takes.letters(line["text"]) for line in job["lines"])
+        or (whole_take and address != f"{folder_name}conversation-{name}.mp3")
     ):
         raise ValueError("recorded.jsonl does not name this whole conversation")
+    if not whole_take:
+        lines = [i for i, line in enumerate(job["lines"]) if address == f"{folder_name}{line['file']}.mp3"]
+        if len(lines) != 1:
+            return None
     data = (folder / job["file"]).read_bytes()
     if hashlib.sha256(data).hexdigest() != raw:
         raise ValueError(f"{job['file']} does not match the raw checksum in recordings.tsv")
@@ -227,7 +233,19 @@ def _pause_proof(folder: Path, address: str, digest: str, raw: str, hear: takes.
             takes.find_lines(take, work)
         if take.faults or not take.cuts:
             raise ValueError(f"the cutter could not verify the lines of {job['file']}")
-        whole, _ = takes.pieces(take)
+        whole, parts = takes.pieces(take)
+        if not whole_take:
+            i = lines[0]
+            takes.encode(parts[i], work / "line.mp3")
+            if _sha256(work / "line.mp3") != digest:
+                return None
+            # The line ends inside the pause, not necessarily at its midpoint (takes.cuts).
+            cut = take.bounds[i][1] + takes.TAIL
+            if i < len(take.pauses):
+                start, end = take.pauses[i]
+                cut = min(start + takes.TAIL, end - takes.MARGIN)
+            level = takes.levels(take.sound, takes.HEARING)
+            return measured.quiet_span(level < level.max() + takes.SILENT, round(1000 * cut), raw)
         takes.encode(whole, work / "whole.mp3")
         if _sha256(work / "whole.mp3") != digest:
             raise ValueError(f"the whole recording does not come from {job['file']}")
@@ -243,14 +261,27 @@ def prove_pauses(page: Page, facts: dict[str, Any], register: dict[str, Row], ra
     faults = []
     for address, fact in facts.items():
         fact.pop("raw_pauses", None)
+        fact.pop("raw_end", None)
         row = register.get(address.removeprefix("/"), {})
+        line = sound.conversation_raw(address, fact["sha256"], row, line=True)
+        if line:
+            if not raw_dir or "word" not in fact or not vowels.fast_end(fact["word"], fact, computer=True):
+                continue
+            try:
+                proof = _cut_proof(raw_dir, address, fact["sha256"], line, lambda samples: model()(samples))
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                # This proof is optional. Without it the fast fade still goes to a listener.
+                continue
+            if measured.end_note(proof, line):
+                fact["raw_end"] = proof
+            continue
         raw = sound.conversation_raw(address, fact["sha256"], row)
         if not raw or not sound.JOIN_MS <= fact.get("gap_ms", 0) <= sound.MAX_PAUSE_MS:
             continue
         try:
             if raw_dir is None:
                 raise ValueError("give --raw-dir with recorded.jsonl and the raw WAV")
-            fact["raw_pauses"] = _pause_proof(raw_dir, address, fact["sha256"], raw, lambda samples: model()(samples))
+            fact["raw_pauses"] = _cut_proof(raw_dir, address, fact["sha256"], raw, lambda samples: model()(samples))
         except OSError as error:
             name = Path(error.filename).name if error.filename else "the raw take or letter model"
             faults.append(Fault(page.lesson, address, f"cannot read {name} to verify the pause"))
