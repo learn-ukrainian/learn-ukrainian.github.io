@@ -80,3 +80,65 @@ The numbers follow the reading. Pack numbers refer to the numbered evidence in [
 | 3. Heading on the execution | true | Ukrainian Orthography (2019), §24.3(2), pp. 28–29, gives the example «хто і як?» before я. | Use «і як» in the heading. |
 | Reread 1. Execution date | true | [Hrushevsky VII, p. 238](http://litopys.org.ua/hrushrus/iur70408.htm) ends the sentence with a period. Ukrainian Orthography (2019), §164, note 1, puts the enclosing punctuation after the quotation mark. | Remove the internal period wherever the passage recurs. Keep the two dates in pack 139, omitting the inference about the calendar. The [encyclopedia](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CN%5CA%5CNalyvaikoSeveryn.htm) gives 21 April without explaining the discrepancy (source finding 45039d18). |
 | Reread 2. April 1594 | true | [Letter, p. 65](https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=77) ends the dating clause at 1594. The same §164 rule governs the quotation. | Keep the words and the punctuation of the enclosing sentence. |
+
+## Source decisions for the 28 December correction
+
+The six comparison packets cover 1,012 distinct statements on `bdbbb8caeefe`. The combined file has SHA-256 `324683f6272f57c3c51bec42cc59bf3f5e690ce89a15a4b88c2bc9554def2505`. Dates are UTC. The source record groups eligible comparisons by checker and day. Claude Opus 5.6 edited the page, so its findings guide the corrections but its answers cannot establish independent coverage.
+
+| Run | Date | Checker | IDs | Findings | SHA-256 of reply |
+| --- | --- | --- | ---: | ---: | --- |
+| hist9-nal1 | 2026-12-27 | Gemini 4 Neon High | 169 | 8 | `29deb7d5845aa39f4383890ad3521d282bb1b4a9ddd9437716ce2720d9e079b2` |
+| hist10-nal2 | 2026-12-27 | Gemini 4 Neon High | 169 | 2 | `d5c0c28e72f554d88d606b612b668705199d3832ba107c53431376da8ebe2409` |
+| hist12-nal3 | 2026-12-28 | Gemini 4 Neon High | 169 | 7 | `f1d7707d2afc9e3013f771a5d5937b7dd52c38254d30046a43c269cf71ebcdeb` |
+| hist12-nal4 | 2026-12-28 | Gemini 4 Neon High | 169 | 12 | `ca9239e35e99776fc1194329c96e1f38887bd11b3f59a0e8abc22ef1c5a0531f` |
+| hist13-nal5 | 2026-12-28 | Gemini 4 Neon High | 169 | 5 | `4a439cfda372741fad2f20e0e5ad10435432689f7e3f5a3f159f1b547c6f09dd` |
+| hist13-nal6 | 2026-12-28 | Claude Opus 5.6 | 167 | 6 | `5fa2e0b28c550a61d10ba0a3b606c9d75fcfb7947820857c15bf794ba2ee9b3d` |
+
+### What the sources establish
+
+| IDs | Decision and evidence |
+| --- | --- |
+| a30cdff8 d8aefa74 d14b0578 | The stamp record establishes the artist and date. Remove the inference about the face and the claim about all lifetime portraits. Cite the linked Commons file for PD-UA-exempt in Ukraine. Distinguish the explanation of the public domain mark from the basis for the status. |
+| 6f55caa5 d5607d8f 94315d9e 01f939de | Restore the punctuation and spelling in Lasota, p. 223, in notes 1, 3, 27 and 99. |
+| 9a4dbf93 1f5a7603 | Follow the printed letters of Żółkiewski, pp. 64 and 59, for the two quoted spellings. |
+| 0b41fb7a 10e40ebe 3ffe095a | Attribute the gentry’s fear to their own account. Remove the claim about masonry and restore the approximation in Hrushevsky VII.IV.6. |
+| fe24bcae ad2679cc | The 1858 edition, pp. 218–219, is quoted independently in 44e3be7c and 9615bb7d for the signature and heading. Retain note 48. In note 49 quote the location from Radyshevskyi’s translation, confirmed in 8fc9c0fe. |
+| 07a88117 1ef8e4bb a47ca3dd | Add the colonel’s rank from p. 64, the Diet clause and letter date from pp. 80–81, and Warsaw from the Encyclopedia of the History of Ukraine. |
+| 1d5d66d9 5b9d2972 76d8f97a | Distinguish the letter’s account of discord from the historian’s inference about agency. Follow Hrushevsky VII, printed notes on pp. 228 and 218, for the Polish and Latin readings. |
+| 19839e7b d7c8edb7 792b1015 d4def667 e333c0e8 c4212ba0 | Narrow the six definitions to the cited senses. Card 20 uses the [historical estate](https://www.history.org.ua/?termin=Mischany). Cards 3, 27, 30, 44 and 50 retain their dictionary references. The Gemini dictionary reviewer should verify these attributions, including the mirrored entry for card 50. |
+| 1d8aaf93 930f3c96 56f04e7f 42d78881 0456e461 8540ad22 | Keep the distance from Kiliia without inferring the terrain. Limit family gaps to the quoted texts and the Ostroh tradition. Remove the generalization about how the letters treat fire and robbery. |
+| 3c2a4012 8b6cc96a | Distinguish the handover from the attack on 8 June and the defeat dated 7 June by Kraliuk. Neither quotation dates the handover. |
+| 457428ea 09f3d39e 1666c397 | Remove the uncited reservoir claim. Identify the portrait by its date in both the caption and the credit. |
+| c8baa8ff d48d286b 1adda279 | Hrushevsky VII, pp. 203, 209 and 213, describes a campaign total, a plan to burn the town and a later attribution. Distinguish these and limit the exercise source list to its quotations. |
+
+### IDs still requiring independent comparison
+
+The following IDs belong to the Opus packets. A retired ID identifies the former passage only. The new comparison order includes the current replacements and their changed context.
+
+**hist13-nal6 · 155 still present**
+
+```text
+cafd76d5 b9bfc32d 27e541ca 247b088d 1909dc90 4fbbc08f f4c409af f1906fec e82edce2 630ee044
+6b584707 1b7943df cfea54f8 0555e0a8 6d4b32fb 2bdff603 62b4b277 53aea349 7e2f5be8 4f5dc3dd
+6f2e1fe6 db65102a 2e45e0a2 6cd80991 40560328 9615bb7d a23a264d 7310e271 8b6622d7 cf481b46
+d032e71d d69644b0 54107bab c361922e 81c90fa0 c59c24b9 811495f4 142f2a58 246bee59 ab20e792
+6735b77b b6e99885 0a63a58e e162e500 6f93a583 dc365460 975df349 8cabff7e 625044e2 08d2587b
+6b01c839 8a5dc627 f6572f48 3686844d ede98f29 fadf01d6 c7b572df ce2034f7 8434638c e27e3a0c
+04326674 463526ab 7924a3a0 72cf74ea 275b9af9 734b2d07 caf9c27c 321d7620 76f00448 9be4d5f1
+2e7845b6 57d63b77 413d2bf0 daa0fed6 0727abe3 3c9b31e6 85f8f655 d6593df3 94f84656 ade16546
+ab900a6f 32eaf325 4356bf45 189807aa dd3019db 5ad98d29 41f0ac7f 59ca1dea acb5bfbb fe3bcff7
+09701c0f 46a716c9 b08cae26 895f2eb0 2addf6ee 50815105 c533afe4 fa2fe535 a47e1742 e6b0309a
+3847a47b 6268635f c8af6a45 f35c0e81 7ddddf6a 7c71de4b 6171f0ec 8625012b 84b36856 5d3e1f01
+6e1f00ac 12bd9a95 205f46fa 99044bec 420d81b8 8fb1e640 3dd5dcca ed07fda6 89a6fda9 1990e75c
+7054d494 f5e9d3c2 f1c48f11 3279dd0c e7ba288a d31717af 00928414 d4f3efd7 ba029947 2aadfdf2
+ace7ae28 e1ff5cf2 fb2b52de e6d9ef3a 0feee3e5 5170de24 4591dd41 1f676595 dce70a7c 20b69274
+d44b3315 13ebd788 0ddb5b36 07a2c947 29be8fd8 384452df 6d641e33 d473b7d1 4e4e87c5 5c818ac4
+d54c09d9 a64e08d9 c80d7388 7aeec196 10eeb054
+```
+
+**hist13-nal6 · 12 retired**
+
+```text
+a63d96b9 457428ea 09f3d39e 1666c397 c8baa8ff 37a17f08 d48d286b 1adda279 815c93d8 209e41c8
+fb2844e4 dc99b62b
+```

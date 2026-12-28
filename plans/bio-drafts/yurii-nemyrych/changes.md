@@ -124,3 +124,13 @@ The numbers follow the reading. Pack numbers refer to the numbered evidence in [
 ## Dictionary sources, 27 December 2026
 
 At `0af5ab2b10b9` the teacher raised no required change. The suggestion to expand the abbreviations concerns the surrounding text. The source comparison found one overstatement in `a0f854d8`. All 31 cards citing SUM-20 name the copy on slovnyk.me. Another 16 give VTS for the meaning. Two cite historical works and one cites ESUM for the meaning and VTS for the stress. The revised sentence gives the first two counts and leaves the credits for forms, stress and the three exceptions intact. The earlier reading covers only the earlier text.
+
+## Source decisions for the 28 December correction
+
+The first comparison lacked the cards for 3346c081, a0f854d8, 7e70cac9 and 979191e3. The card check confirmed three and found the overstatement in a0f854d8. The earlier cfe6e92d needed no source. The two unchanged answers are 3346c081 and 979191e3. The new comparison replaces cfe6e92d, a0f854d8 and 7e70cac9 with 22366e80, 672dc795 and c7b1adc3 respectively. Only the middle sentence changed wording. The other IDs changed with context. Both teacher replies are retained in order. The later one suggests expanding the dictionary abbreviation and repeating the noun after 16. Neither suggestion was required.
+
+- hist1-teach14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `f0f3db51f1ee5700271e71a6cf6afb520e4ba2348a898d64365737e0fc47b9df`
+- hist2-src14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `be3213b84240225685df169787b5c78f34b3784ccfb5850d46e0bcaa2a2a0c1f`
+- hist5-src14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `079e8528a0a4b990df32fc604f9a76f5c12ae0df955fa8b1a3e7ef26c43d78b2`
+- hist7-teach14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `5588c1bcff1108fc0125f94c9d2081f52da37eb64cdc75b47049cf4e3e69cd7e`
+- hist8-src14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `6fd1082b80722710aec8f11577f447ae08909948911fb13cea3eaf3e0ce57335`

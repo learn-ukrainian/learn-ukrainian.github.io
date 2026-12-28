@@ -95,3 +95,104 @@ The numbers follow the reading. Pack numbers refer to the numbered evidence in [
 - Mark 12 November 1623 as New Style in the story, map, chronology and references. Keep the letter of 22 February 1627 separate from the reply the next day. Preserve 6 July as printed (notes 50, 61–62).
 - Mark 13–15 August 1628 and the bishops’ 24 August document as Old Style. The letter of 28 September retains the source date. The two dates in 1630, 16 February and 16 November, are conflicting reports, not a calendar conversion (notes 76–80, 84).
 - The account of 27 December 1633 explicitly uses Old Style. Preserve Nimchuk’s alternatives including 17 December and the memorial entry of 13 December 1630. No calendar conversion for years, ranges, months, or approximate dates.
+
+## Source decisions for the 28 December correction
+
+The six comparison packets cover 1,068 distinct statements on `bdbbb8caeefe`. The combined file has SHA-256 `6ebc924150aa53bd287d1be1431e5c812c24d37d353975081477069933b07121`. Dates are UTC. The source record groups eligible comparisons by checker and day. Claude Opus 5.6 edited the page, so its findings guide the corrections but its answers cannot establish independent coverage.
+
+| Run | Date | Checker | IDs | Findings | SHA-256 of reply |
+| --- | --- | --- | ---: | ---: | --- |
+| hist10-smot1 | 2026-12-27 | Gemini 4 Neon High | 178 | 10 | `298ba710dc064a88b0a7b54d8361d4786d35d7a52c6c163fbd90f2bd76558579` |
+| hist12-smot2 | 2026-12-28 | Gemini 4 Neon High | 178 | 9 | `ab9260959bef69ef24cecf3bbf8e7b240c0f47f3d529f3049c045cebc8026f8f` |
+| hist12-smot3 | 2026-12-28 | Gemini 4 Neon High | 178 | 5 | `09a30832a320c356955fc4113eeb872003790c195374fdb63ef1992acad9bcfd` |
+| hist12-smot4 | 2026-12-28 | Gemini 4 Neon High | 178 | 14 | `de8a94ec7868318e18b7ce2e4b77cb651867681640948daf668ad4f9faea533e` |
+| hist13-smot5 | 2026-12-28 | Claude Opus 5.6 | 178 | 4 | `de6be20c97ab86a54f2e5225d4ced7dd078a8b494126a7f4963fd0167100c44c` |
+| hist13-smot6 | 2026-12-28 | Claude Opus 5.6 | 178 | 34 | `357bc646879246224ae049a4f0273008a5581b2398a6dd47e49ca441fae95431` |
+
+The earlier 40 changed IDs were compared separately. The teacher reply with fingerprint `7wE7mHGy8-PzOe-TlwVLRfovEVsi_1WT44kdA0WQ8Sc` applies to the page before the changes below.
+
+- hist1-teach14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `f0f3db51f1ee5700271e71a6cf6afb520e4ba2348a898d64365737e0fc47b9df`
+- hist2-src14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `be3213b84240225685df169787b5c78f34b3784ccfb5850d46e0bcaa2a2a0c1f`
+
+### What the sources establish
+
+| IDs | Decision and evidence |
+| --- | --- |
+| 2f8d1cde 54f5162b d13fce74 | Add Yakovenko p. 173 for 1633. Attribute the stated aim of the journey to the letter. Remove the unsupported register label from the historical name. |
+| 97ffed35 6bfb4cc3 9073e3af 13682e4e | Kraliuk pp. 55, 184 and 186 distinguish the addressees. Cite pp. 103–104 for the funeral sermon. |
+| e4a2a155 9c22bbf6 97ca847c 4360acad 546b0558 | Separate the novice in Yakovenko p. 170 from the monk in Kraliuk pp. 87–88. Remove the inferred emotion and purpose. |
+| bf76f02d f24fcaa9 f5bc1540 | Distinguish Nimchuk’s assertion from Kraliuk’s interpretation. Separate the year of entry into the monastery from the dating of the tonsure. Cite Kraliuk pp. 86–87. |
+| b33d2e57 97df5238 da94f2a5 5284a8d2 | Follow the title page, limit priority to the grammars Kraliuk discusses, put the talks in the past and cite p. 137 for the monastery’s location. |
+| d404b509 cdc36ae0 d9624ad3 | Remove the uncited office definition. Quote Kraliuk p. 7 for the biblical comparison. Distinguish the clergy on the ambo from the reading at the lectern on p. 198. |
+| 6e8ec95f 232e0554 4d79e950 d80b3adb | Hrushevsky VI names Boretskyi and Mohyla. The passage about schools states their importance. The reported miracle involves both hands and the attempt to put the second letter in the other hand. |
+| 4e848c92 1a70cd32 2e6d13d0 | Cite Hrushevsky VI, pp. 383–421, for Solenyk. Preserve Kraliuk’s comparison with Vyshenskyi without generalizing about biographies. |
+| 266c4137 e6f01c87 65482055 b22de58f e07b7592 efa10a07 | Cards 2, 7, 11, 35, 37 and 48 now follow the narrower dictionary senses. The Gemini dictionary reviewer should check the attribution to the official entry, the mirror and ULIF respectively. |
+| 3234564c 512b8dc7 82b9e385 38e0ee86 | Limit the gap about the mother to the excerpts. Attribute the teacher relationship to the letter, the inscription to Studynskyi and the council details to the author’s account. |
+| 27622aa0 84fd049b eb4fff7c 5e84a6d4 09922dd8 cadb3734 | Qualify all three estimates of the rectorship. Cite [Hrushevsky V.2, note 2](http://litopys.org.ua/hrushukr/hrush529.htm) for Rome in 1666. Describe the map’s marks without claiming precise coordinates, knowledge of the route or an unverified origin for the outlines. |
+| 7893bad1 8a9e71cc d6721fb4 6cf7ff3f e34f473b f370811b ed42e72b | The five linked electronic chapters opened. Their headers give V.2 pp. 280–294 and VI pp. 360–382, 383–421, 435–477 and 477–513. The second section of VI also describes the clean copy sent to Kyiv. |
+| 6a44e6e7 917ec459 2e808cee ea50ea3c 63e7fd86 f7ccff91 76766a38 06ea8d67 04e91c9a 5fda8f1f f0970e33 5ab0e07a | [VI, pp. 360–382](http://litopys.org.ua/hrushukr/hrush614.htm) dates the letter to August 1627, introduces a free translation, quotes the appeal for advice, explains the plan to obtain the confession and states that the patriarch did not reply. Kraliuk p. 138 records the earlier secret agreement. |
+| f185eacf e1aa130c 825e2fbd 377bb60d a44f5df4 | [VI, pp. 383–421](http://litopys.org.ua/hrushukr/hrush615.htm) prints the prayer followed by the account of the service in the Holy Land and reproduces the bishops’ account in its historical wording. |
+| 84748451 11cfa98f 277cbb6b 32e32320 3b861571 ea02adbc | [VI, pp. 435–477](http://litopys.org.ua/hrushukr/hrush617.htm) places the reply in 1629 and describes the crowds, four choirs and gold. Kraliuk p. 108 describes imprisonment. Remove the unsupported interpretation of the office from the exercise. |
+| e6ed8300 | [Nimchuk](http://litopys.org.ua/smotrgram/sm01.htm) covers both the writing of the grammar in Kyiv and the treatment of the alphabet and parts of speech. |
+
+### IDs still requiring independent comparison
+
+The following IDs belong to the Opus packets. A retired ID identifies the former passage only. The new comparison order includes the current replacements and their changed context.
+
+**hist13-smot5 · 174 still present**
+
+```text
+ddd50bac 3aa89661 9b339656 006f66e4 61574745 6c15e7c1 e16aabd4 a6e512b2 a0613dae 90470026
+5d61cdbe 48fe0a6d d6df9b20 220bf189 45adb2ba 7ed83977 2f8bd307 b8e5a532 84ac6b3f bd27c16a
+057b5acf dcdef414 bb6ac9c5 25c2463e 2963194f fc5c805c d6bb159c a2ece5c4 8c9b9abb 51c54b10
+72c35411 12303c67 379f3fbb 18619fd3 51c2cdbd d2204f71 16e0570e 493a135d 11725cf6 aab7cffe
+acd0db33 5c0d7ca9 d3728fa2 758a81b4 561aa1b1 c912af09 25e1b8fa 7a7a4300 50e4be70 4108a083
+006f99a4 b5a9e103 0a60fb7a 22d2b469 ec8a6268 e2178f19 9808155e 22dcbe33 348d75fe f27ac2e5
+5d99b88d e4b5ebdb 2e1a02cf f234a36d 82fdc3e0 ed64a803 74e807e6 b8f6f356 2219dc66 fb7704cb
+1911eb23 d1460085 a287ae57 5567a2c7 0a4aa37d 5ce3364d fcc484d7 9d2c78db 6bf62aef 14c2fc1e
+1b196762 11efc722 7238fa1d d16894c6 204afce4 8844c436 a6676923 63c4eeab e618475c d107f05d
+c533040b 54fc3777 7b9d0010 b5749322 921a39ef b845f059 018a6dce 644bc4f2 6445a5a4 0ded1a1a
+eb3dd531 557a20fa 1a85f874 fc48b7f3 31231b76 8b2065f9 a6e86676 ebe9b0a6 765032d4 7221584e
+fd2adc4b 40fdd878 fb9d366d a2028f29 f560f6c2 2c2ef125 c885e4a8 e352ba64 9fc5fb26 36fc15db
+dd7bceb6 81856255 eedd824d dffb7a71 ee26c474 b744af08 5b4538b6 207c936c 202833e9 62b194e0
+72ebc4d1 f1a24c51 d4db1ae8 a70acade 8371d7c7 9b3e9b9d 551c3ad0 4c615b65 a8c4c804 8f46e9bd
+0b680916 b02819b2 626f04e4 b7fdcfcd 80c2a90b ad100324 e24e19b3 406bc01e b0a04ca4 1b245fea
+0251d850 fa136701 d92cb1e5 5236bee3 526c29c7 3f4a13de 79f18436 68196bad e96574cf 57ab37b6
+3e78d4e8 8ce61347 772e7691 93f70ee3 af022d52 2fbd8fd2 264eca7a ed784aca 06337c6d 18e3fa46
+482f8605 56310e85 1f4472e3 1f7bd29e
+```
+
+**hist13-smot5 · 4 retired**
+
+```text
+38e0ee86 27622aa0 84fd049b eb4fff7c
+```
+
+**hist13-smot6 · 173 still present**
+
+```text
+27d72afe 944e4a9b 79c2b7d8 8dd1e01c 76a5ecfe 7893bad1 3b54664d 8a9e71cc 9a66de13 a5c279e9
+309fc31d 81ce4bbd d6721fb4 bc1d1896 75a232b2 dce46394 982027dd 1946e321 b580da8b 70af458f
+8a8bbade 6cf7ff3f 047eb319 5dec596c 2c20df06 1b061d47 12efb628 e34f473b 252fa498 e6d9668c
+1ac3b479 2e758857 9b4f10e3 f370811b 6aac2109 ed42e72b 103d145b bd18d283 afe8b268 ff67e138
+d1491a51 af83fecf 2e028292 ca8ff1d3 9b21e361 344d6c4a 95abb0ca 2917cfdf 1e371222 bad020ba
+6a95fe8a 9504c9b3 02694bd7 a0c119f1 27e0e13e d5d9bfe4 47201657 3cfc02f2 a412a443 33f204f8
+4337afe4 66132040 9456d8c7 a404dd96 4b653f94 e61c6f91 6a44e6e7 579b5bdb 917ec459 a5c6ff38
+c6b4d3b9 09fd96bf 62c3785c bfce4e4d ed3a0660 f823a14c 6b200cd1 027bd835 19990226 b66943d5
+f36b85e9 20829875 a8bf6772 3210053d 29f5a684 00928414 086a3e1c 4c281216 7fa088db 920308df
+abbd5b1d 2d308ee6 8eab0307 3a7d7651 28a5d942 a36b981c 1b45c468 d54b5d2e 6fc18a86 e095d4cd
+84748451 cac54cff 6ba16c95 fe1d249e a5644c70 18b324a8 1ceae048 c57f1b75 2e808cee ea50ea3c
+73d10f06 e6ed8300 f185eacf e1aa130c 92f10573 825e2fbd 3c7a9698 ea92128c e2fc20c6 34f4c2ce
+56211505 e326188c 065cc9dc 8c20e9e4 11cfa98f 08746413 277cbb6b 149d779d 82bf69a1 32e32320
+91dbbd6e 7000d0e0 3b861571 50f0025f 0c909dff 32a49841 63e7fd86 f7ccff91 76766a38 06ea8d67
+04e91c9a fca28bc2 f2a13c3a 5fda8f1f f0970e33 5ab0e07a 169174dc 1f343503 60f6d567 0162ffa0
+8f5c9d5a ace432fc 29312bf3 2cdaf999 ed391208 8a90d5b8 377bb60d a44f5df4 2fabfc64 63866662
+cd5d01f6 48a73979 2cfece85 ce27b690 4f328e25 3f382fe5 a1e3070b 0aacd7f8 24faceee da3f779a
+30fe656e 1adda279 815c93d8
+```
+
+**hist13-smot6 · 5 retired**
+
+```text
+5e84a6d4 09922dd8 cadb3734 ea02adbc ae6bb4d3
+```

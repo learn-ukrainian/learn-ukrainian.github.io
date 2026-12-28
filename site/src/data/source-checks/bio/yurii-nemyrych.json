@@ -1733,6 +1733,42 @@
       "text": "0034d95f",
       "ids": "8a7d4812",
       "faults": []
+    },
+    {
+      "page": "bio/yurii-nemyrych",
+      "date": "2026-12-27",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 4,
+      "of": 1166,
+      "text": "633036aa",
+      "ids": "3346c081 a0f854d8 7e70cac9 979191e3",
+      "faults": [
+        {
+          "words": "f968b9cd",
+          "kind": "stronger",
+          "said": "Значення — за УМІФ і СУМ-20, здебільшого за дзеркальною копією на slovnyk.me. Деякі значення подано за Великим тлумачним словником сучасної української мови …",
+          "why": "По суті всі 31 значення карток із посиланням на СУМ-20 і всі 16 значень карток із посиланням на ВТС узгоджуються з відповідними словниковими статтями (query_sum20, зокрема «верста́» через «верства́¹ 1», «ру́син, руси́н» через «руси́ни», «Святе́ Письмо́» в статті «письмо́» (5); search_slovnyk_me / query_slovnyk_me з dictionaries=[vts] — усі 16 карток підтверджено, лише на картці #21 «наї́зд» додано контекстне уточнення «збройний ... на чужий маєток» проти ВТС «Раптовий, короткочасний напад»). Проте формулювання першого речення сильніше за джерела та картки у двох пунктах: (1) на картках усі 31 з 31 СУМ-20-посилання (100% СУМ-20-карток, 62% усіх 50) явно позначені як «СУМ-20 (копія slovnyk.me)» і жодна не посилається на офіційний sum20ua.com, тому «здебільшого за дзеркальною копією на slovnyk.me» применшує частку дзеркала (у query_sum20 30/31 — mirror_only, і лише «багно» має офіційний запис sum20ua.com/?wordid=2195, але картка #4 теж позначена «копія slovnyk.me»); (2) УМІФ не виступає повноцінним джерелом значень поруч із СУМ-20: 0/50 карток посилаються на самий УМІФ, поле sense_gloss порожнє для 38/50 карток (ще в 4 містить лише омоніми-власні назви, а у «звірина́» — «(звірі)», без значення «м’ясо дикого звіра»), і лише на 7/50 картках УМІФ дає короткий омонімічний глос. Друге речення про ВТС відповідає 16/50 карткам (32%). Перевірки verify-ukrainian (verify_words, query_cefr_level, check_russian_shadow — усі matches_russian: false) виконано.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/yurii-nemyrych",
+      "date": "2026-12-27",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 3,
+      "of": 1166,
+      "text": "2730b737",
+      "ids": "22366e80 672dc795 c7b1adc3",
+      "faults": []
     }
   ],
   "sentences": {
@@ -1761,7 +1797,7 @@
     "witness": "a99808d7 8f8fff81 2100d757 10bbbd6c 850d1144 9e32f9db e1d85181 ea341d0f e5916e81 ee16535d 12944e41 64207673",
     "unknown": "f65f46aa 5615fccf b464bf94 24905504 d7bdf4e6 b7cebd4c 54c6a276 fd57414a 189bddc2 c5977708 4683f619 85480d8d bd03b6d7 753c54e3 5e9e1f6b 1599bfc3 9dfa71f1 4429f28e 52146e6b 85b4304a 300788b9 92a58ef9 32aab389 0640a8f8",
     "sourceIntro": "25e1b8fa 7a7a4300 91e0f15f 7ac47f35 8a7d4812",
-    "sources": "9400efac 13ea22c0 04d306e0 e2a10c1f 9b4817f4 8953cd1f 6a51ef2e 969a52af 5e1fc4fe 98b2b9f7 ee2eff7d 0adbf239 5ae8ba3d 538d80cb 4faec642 30fef960 04fe62b4 8720e892 4ca13a16 db4aa4c1 509d31db 36a8f720 30fb7394 6251a37b 30a96cc2 db6aef4c 1eac4b6a e1fbffd9 fe1fd894 f3ce7a9b 079ad8fb 1758b4b1 53e9b64f 492f1a1b 89eed608 5a76fb85 1de8c05f 7b8aafe6 dc0fd86f c6435d1a b29d0c28 c27d7b11 967839d0 33e87f99 c6f333c7 9ea3820c 3b3c7f9b 0177fe77 5c35e3ac 0e316091 5d121085 d3aa3ff6 7f6b551a 7948f2a4 45161a9d b5749322 10f60de0 fa69e214 46f171eb 0acf64bc ba58b0cd 3b04fdbb a53c898a 6b2e5310 45625fe8 62ed6080 37ca87c5 b441c51f b299ac9c e5ecc788 3718c2e6 13707c23 1900052e 6689b8f1 eef1eb98 a5960e48 4fe442fd 80967e76 45073807 e603c8a4 bd812379 7ed0f9f7 c09febf1 105c12ad de1262c6 b3ad8925 cc75ec76 17bc1ed6 7b3b35fc 8b6622d7 43f40179 0da179c1 98313a7a 85dd4019 4e3d9003 d69644b0 e5fe4429 61ace476",
+    "sources": "9400efac 13ea22c0 04d306e0 e2a10c1f 9b4817f4 8953cd1f 6a51ef2e 969a52af 5e1fc4fe 98b2b9f7 ee2eff7d 0adbf239 5ae8ba3d 538d80cb 4faec642 30fef960 04fe62b4 8720e892 4ca13a16 db4aa4c1 509d31db 36a8f720 30fb7394 6251a37b 30a96cc2 db6aef4c 1eac4b6a e1fbffd9 fe1fd894 f3ce7a9b 079ad8fb 1758b4b1 53e9b64f 492f1a1b 89eed608 5a76fb85 1de8c05f 7b8aafe6 dc0fd86f c6435d1a b29d0c28 c27d7b11 967839d0 33e87f99 c6f333c7 9ea3820c 3b3c7f9b 0177fe77 5c35e3ac 0e316091 5d121085 d3aa3ff6 7f6b551a 7948f2a4 45161a9d b5749322 10f60de0 fa69e214 46f171eb 0acf64bc ba58b0cd 3b04fdbb a53c898a 6b2e5310 45625fe8 62ed6080 37ca87c5 b441c51f b299ac9c e5ecc788 3718c2e6 13707c23 1900052e 6689b8f1 eef1eb98 a5960e48 4fe442fd 80967e76 45073807 e603c8a4 bd812379 7ed0f9f7 c09febf1 105c12ad de1262c6 b3ad8925 cc75ec76 17bc1ed6 22366e80 8b6622d7 3346c081 672dc795 c7b1adc3 979191e3 98313a7a 85dd4019 4e3d9003 d69644b0 e5fe4429 61ace476",
     "pictures": "2368534c 0ac1ed9f ce620c95 c8b2ebd6 7a5c4f75 f52a2440 fd5ae33d 6c808374 7b82d35d e14fadd6 48f9d011 3406ec66 cf921180 5a0a64e9 461954dc 2b3db0c3 0349edf9 7a9657a3 bae8ef3d 9254dfc9 6a037cfe 6eea543b a8f67588 3e5eebd8 b36e4221 7adf4654 acc146d1 e1090633 f97fef02 aaa3678e 20fbd551 0bcd514d 5c32d104 e13f4694 fff1cd95 e28df851 7543ab53 74c00cc4 b725fd0f 8fc8fb67",
     "visit": "84068e62 26a42811 aa1a7873 336ab8d9 a8307aef a2daa0bb 5343d64b 6e61d56e 4ad61b7d ee37c579 ce3f55c0 87201b90 92edbdf9",
     "reading": "777a244a 1e4f4b2c 6c0f5bd9 54199a4c 13dc3971 e68c363e 2542a2c1",

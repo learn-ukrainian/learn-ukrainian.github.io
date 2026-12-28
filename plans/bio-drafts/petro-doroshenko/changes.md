@@ -92,3 +92,10 @@ The numbers follow the reading. Pack numbers refer to the numbered evidence in [
 | Reread 1. Who doubts the letter | true | [Velychko II.17](http://litopys.org.ua/velichko/vel34.htm) sets the sentence in an editorial note numbered 709, outside the chronicle. | The 1991 edition credits its commentary to V. O. Shevchuk. Name Valerii Shevchuk in the question, comparison and both references to note 709 (source findings 9ac6dc01 and b7112143). |
 | Closing reading. Oath in paragraph 42 | true | VESUM identifies the two forms as a verb and an accusative noun respectively. ULIF entries 188461 and 188459 distinguish them. | Link card 26 to the noun. The sentence is unchanged. |
 | Closing reading. First exercise, card 2 | true | [Smolii and Stepankov, p. 164](https://archive.org/download/petro-doroshenko--politychnyj-portret-2011/Petro%20Doroshenko.pdf#page=167) summarize the testimony in the third person. See note 32 and glossary card 13. ULIF 214010–11 give affectionate senses, while 214054 identifies a soldier. | Identify the historians as the source of the wording and explain the military sense in this passage. |
+
+## Source decisions for the 28 December correction
+
+The four statements de8de1ce, 0d795863, a3e6f9f1 and 8f86ab60 agree with Smolii and Stepankov, pp. 98 and 164. The teacher reply has no required changes. Both replies apply to the unchanged text of this biography.
+
+- hist1-teach14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `f0f3db51f1ee5700271e71a6cf6afb520e4ba2348a898d64365737e0fc47b9df`
+- hist2-src14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `be3213b84240225685df169787b5c78f34b3784ccfb5850d46e0bcaa2a2a0c1f`

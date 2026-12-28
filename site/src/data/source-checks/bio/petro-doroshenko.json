@@ -1072,6 +1072,20 @@
       "text": "4f4add9a",
       "ids": "472081eb 68a6a9bf 22ca12c0 83b2aaee 77185f17 bee7a7c3 9c8cf261 246bbf15 2dd910e6",
       "faults": []
+    },
+    {
+      "page": "bio/petro-doroshenko",
+      "date": "2026-12-27",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 4,
+      "of": 1160,
+      "text": "8705893a",
+      "ids": "de8de1ce 0d795863 a3e6f9f1 8f86ab60",
+      "faults": []
     }
   ],
   "sentences": {
@@ -1107,6 +1121,6 @@
     "reading": "ddbc887e e32887eb be58c543 8795b75e 8b7c57e8 d460846c ef683af4 f7395a1a",
     "sentence": "f23fe759",
     "attribution": "7d2a32cb",
-    "exercises": "fb2b52de e6d9ef3a 0feee3e5 5170de24 510293fd 0427439f 520e5935 93c97ceb 6fb5a6a6 b00422c9 326b4fd1 2ae1d8de 3da19ac4 7814ee47 191fe44e d83979de a83cec7e 5d3fb99d b5079ceb 8ffdbd5f 152aec69 c6ca2148 9887d8a9 340f722c 1a6ef58f e3be4068 f7498919 9bd24fc1 b45227c2 88bcf47a 4e87b683 3d5551d9 9c3ea4f4 f242c6d6 878bf753 edc3ee7c 7f34422a 0dfcf5ce 39eac1fc d2d48a80 140af9c2 a5e8f868 325fc348 236bd752 b3b3b8bb 21586f73 1c53be62 61d6dfa9 50a72a84 4b6508a5 fa02c18c d12d569c bad0841d 896d27cc 5fa4b804 c84f57ce f953489a 95ca08be 007497a2 c2f54d83 fe4e0355 a60f2a4b 3217b1ae 92fd0e27 a694dc0e a4399df2 5cf50931 bbd315bb 72495892 bdcb0570 25bb10b6 af8620f9 f09304fa 12c4a07b 1adda279 60ffd070 7ffe6f96"
+    "exercises": "fb2b52de e6d9ef3a 0feee3e5 5170de24 510293fd 0427439f 520e5935 93c97ceb 6fb5a6a6 b00422c9 326b4fd1 2ae1d8de 3da19ac4 7814ee47 191fe44e d83979de a83cec7e de8de1ce 0d795863 a3e6f9f1 8f86ab60 8ffdbd5f 152aec69 c6ca2148 9887d8a9 340f722c 1a6ef58f e3be4068 f7498919 9bd24fc1 b45227c2 88bcf47a 4e87b683 3d5551d9 9c3ea4f4 f242c6d6 878bf753 edc3ee7c 7f34422a 0dfcf5ce 39eac1fc d2d48a80 140af9c2 a5e8f868 325fc348 236bd752 b3b3b8bb 21586f73 1c53be62 61d6dfa9 50a72a84 4b6508a5 fa02c18c d12d569c bad0841d 896d27cc 5fa4b804 c84f57ce f953489a 95ca08be 007497a2 c2f54d83 fe4e0355 a60f2a4b 3217b1ae 92fd0e27 a694dc0e a4399df2 5cf50931 bbd315bb 72495892 bdcb0570 25bb10b6 af8620f9 f09304fa 12c4a07b 1adda279 60ffd070 7ffe6f96"
   }
 }
