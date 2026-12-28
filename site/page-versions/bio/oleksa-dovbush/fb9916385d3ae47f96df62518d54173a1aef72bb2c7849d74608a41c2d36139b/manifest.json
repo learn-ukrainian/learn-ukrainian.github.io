@@ -1,0 +1,41 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "bio/oleksa-dovbush",
+  "sha256": "fb9916385d3ae47f96df62518d54173a1aef72bb2c7849d74608a41c2d36139b",
+  "files": {
+    "plans/bio-drafts/oleksa-dovbush/additions.md": "4296d7415b5f0ef7d9f05df79ec8ee058f3fb76170a8127835b262b0d54b47fc",
+    "plans/bio-drafts/oleksa-dovbush/changes.md": "519fa3e435c29fb151a37cdcd85f3a24f86dbf9f23b68183bec0787cb1637e7e",
+    "plans/bio-drafts/oleksa-dovbush/draft.md": "a52d9772bd378c5bc3d2e705bfaafe19bace392d2948f1a796c4c569fe67e535",
+    "plans/bio-drafts/oleksa-dovbush/fact-check.md": "5a7f0b821a464a871359775dbfaec787d2161e9a7e1bde007d4018f51f906553",
+    "plans/bio-drafts/oleksa-dovbush/scenes.md": "ce336ab46db5ba198168ee7d225debda33923eb6beee7e5afc0955d50489a187",
+    "plans/bio-drafts/oleksa-dovbush-sources/sources.md": "ecd13e27e7ac0d6e27114ab76efd6a39aafb09be062baedb1dcc0ee31576da51",
+    "site/src/data/bio/entries/oleksa-dovbush/bubnyshche.webp": "6546a882c9117628411230a7882f88c548d63bb7016a87f6d79ba4ef202b2d4f",
+    "site/src/data/bio/entries/oleksa-dovbush/bubnyshche@2x.webp": "54054d2e2e2dc4dd392fe9b0c3a6d5808534d0c3cea8f6c2e1284aa906566af1",
+    "site/src/data/bio/entries/oleksa-dovbush/doshka.webp": "e3cf943092066e8d238267858a4273f32bc5b9eddf4f1857dbb0503764f90b78",
+    "site/src/data/bio/entries/oleksa-dovbush/doshka@2x.webp": "cec506db134a7673696ed54650f423643ef0345ab74b1d71e34fd4c468f5f25f",
+    "site/src/data/bio/entries/oleksa-dovbush/entry.json": "c1390bd8cbc27be659083809c65da84bff73baf90f7103ed51b7795a51987e93",
+    "site/src/data/bio/entries/oleksa-dovbush/kryvorivnia.webp": "8fbaa87a8418d99cd7c0364bd90644b1a949316d10a9b9b1ec4591a9bed24d45",
+    "site/src/data/bio/entries/oleksa-dovbush/kryvorivnia@2x.webp": "a9ec2320e8175a6a8df7172452c8c3da51102869e1ac44afcd896f705dbb59b4",
+    "site/src/data/bio/entries/oleksa-dovbush/maliunok.webp": "5345f97a3ec93865c64c78d43a735f25f458b8302282a3cf42ac15006c258549",
+    "site/src/data/bio/entries/oleksa-dovbush/maliunok@2x.webp": "36ab73c456cc3aa7b1fa57b03e8569811fc7553374099723b3ec266b75c3d814",
+    "site/src/data/bio/entries/oleksa-dovbush/pamiatnyk.webp": "0cb7c50553f93dd8598c72b2de932abe3b902b4e97f9a90e995aba34e677225f",
+    "site/src/data/bio/entries/oleksa-dovbush/pamiatnyk@2x.webp": "244704a23f81aed356d23b24e96e5a5b8e481aff627fc8bbb3de689d697c8c20",
+    "site/src/data/bio/entries/oleksa-dovbush/pohruddia.webp": "88eb0ce5822c31887524078e4136e5ca84520175cd5d24da5fcb2e02840780b0",
+    "site/src/data/bio/entries/oleksa-dovbush/pohruddia@2x.webp": "44bbee8c6f5e1226daf66b2607c98202e223694a13ac8b0a0aaaa45f69c6c101",
+    "site/src/data/bio/entries/oleksa-dovbush/pstrak.webp": "b5565793bb1d851f78100a2647cd14769ef881a7c11cdb7233a8f60432376e0f",
+    "site/src/data/bio/entries/oleksa-dovbush/pstrak@2x.webp": "45df9b41f21a30e28d3d0b6564c2d7c65d3607404617075c63ab823794224aa8",
+    "site/src/data/bio/entries/oleksa-dovbush/skeli.webp": "676d63961f76ddd8b53aaf2fa5543861b02c25b6da142ca749b0b3dd1bb9942b",
+    "site/src/data/bio/entries/oleksa-dovbush/skeli@2x.webp": "2df1b884a26c361b5bf3c32fdb60b8677c0774dca334716f8c7d5d759e34ef0a",
+    "site/src/data/language-checks/bio/oleksa-dovbush.json": "7bc928fa2a9e3456f2ab811689c687cfed562f48197f1ed94197dd9d7e357a43",
+    "site/src/data/source-checks/bio/oleksa-dovbush.json": "5c5b77bdd7b5fd4bf1cc51a2552067727c7a893358ebbd30ae9ec02ab4fc6118"
+  },
+  "shared": {
+    "plans/workflow/life.json": "98e3561d19a63e56945c2b6e8e88f10205618fbae0cf6eb626964db66cc171aa",
+    "site/src/data/bio/people.json": "c71dffaea85a848416f6623947b3118ac3d7791fe8cebc9bbde065144314df45",
+    "site/src/data/bio/series.json": "7eeea22b6d0cb4a0f6b4a851d2d68197df4aa7a29a10d7cb7c2a01135beee41a",
+    "site/src/data/bio/timeline.json": "a54fa638d97bbfc8118fea60fd0dfb8b917b5effd49314a9b22520d687dcb229",
+    "site/src/trail-post/shell/StoryReader.astro": "4991d262d8f64eaf009ef0e65f064f9c5ba4e9a74816999434c584c08914f4bf",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": "sha256-v2-b64:R9Toda3ARiTtdEBODaKxUp4U7WBencEkBcb92DMvsKQ"
+}

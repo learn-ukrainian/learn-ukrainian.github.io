@@ -177,6 +177,8 @@ WORKFLOW_KIND_ALIASES = {"bio": "life", "hist": "history"}
 # Biographies (bio -> life.json) and history lessons (hist -> history.json) need only the teacher
 # reading record in a tree without their workflow files. check_workflows refuses their deletion.
 KINDS_WITHOUT_WORKFLOW_YET = frozenset({"bio", "hist"})
+# The old course. Its public pages may be corrected without a workflow file; a new page may not.
+OLD_COURSE_KINDS = frozenset({"a2", "b1", "b2"})
 SHARED_FRAME_SELECTORS = (
     "nav.lu-breadcrumbs, details.lu-sidebar, aside.lesson-companion, "
     "nav.lesson-next-prev, nav.tp-lesson-crumb, span.lu-badge, [data-i18n]"
@@ -287,6 +289,10 @@ RECORD_ALLOWED_KEYS = RECORD_REQUIRED_KEYS | RECORD_OPTIONAL_KEYS
 # reading plays the recordings and names the run, so it still follows.
 BESIDE_SOUND = frozenset({"teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread"})
 BESIDE_EDIT = frozenset({"sound", "teacher_read", "ukrainian_check"})
+# Writing steps that land together in one commit share its time; judging, repair and publication steps must still follow.
+WRITING_STEPS = frozenset(
+    {"sources", "scenes", "draft", "fact_check", "edit", "additions", "render", "hidden_page"}
+)
 OWNER_READ_REQUIRED_KEYS = frozenset({"page", "fingerprint", "approved_by", "recorded_at", "source"})
 OWNER_READ_OPTIONAL_KEYS = frozenset({"note", "sound_sha256"})
 OWNER_READ_ALLOWED_KEYS = OWNER_READ_REQUIRED_KEYS | OWNER_READ_OPTIONAL_KEYS
@@ -2426,7 +2432,12 @@ def validate_step_order(
                         f"earlier needed step {dep!r} has no recorded UTC timestamp"
                     )
                 continue
-            if parsed[step_id] <= parsed[dep] and not (
+            too_early = (
+                parsed[step_id] < parsed[dep]
+                if step_id in WRITING_STEPS and dep in WRITING_STEPS
+                else parsed[step_id] <= parsed[dep]
+            )
+            if too_early and not (
                 text_repaired and _repeated_after_repair(steps, step_id, dep, parsed)
             ):
                 relation = "before" if parsed[step_id] < parsed[dep] else "at the same time as"
@@ -4611,22 +4622,22 @@ def _missing_writer_fault(
     return None
 
 
-def _is_existing_public_a2_correction(
+def _is_existing_public_old_course_correction(
     page: str,
     *,
     root: Path,
     base_ref: str | None,
     base_waiting: dict[str, str],
 ) -> tuple[bool, str | None]:
-    """Allow corrections to already-public A2 pages until ``plans/workflow/a2.json`` exists.
+    """Allow corrections to already-public pages of the old course until ``plans/workflow/<level>.json`` exists.
 
-    An ``a2/`` page that was already public on ``base_ref`` (present in ``before-check.json``,
+    An A2, B1 or B2 page that was already public on ``base_ref`` (present in ``before-check.json``,
     or carrying both an existing teacher-read record and a published non-draft MDX source at
     ``site/src/content/docs/<page>.mdx`` there) is checked like ``bio`` and ``hist``: it
-    requires a matching Gemini Neon teacher reading record, while any new ``a2/`` page stays
+    requires a matching Gemini Neon teacher reading record, while any new page of these levels stays
     refused. Without ``base_ref`` this fails closed.
     """
-    if not page.startswith("a2/") or base_ref is None or not PAGE_RE.fullmatch(page):
+    if page.split("/", 1)[0] not in OLD_COURSE_KINDS or base_ref is None or not PAGE_RE.fullmatch(page):
         return False, None
     if page in base_waiting:
         return True, None
@@ -5065,15 +5076,15 @@ def check_all(
             wf_path = workflow_path_for_page(page, root)
             if not wf_path.is_file():
                 if page_kind not in KINDS_WITHOUT_WORKFLOW_YET:
-                    a2_ok, a2_err = _is_existing_public_a2_correction(
+                    old_ok, old_err = _is_existing_public_old_course_correction(
                         page,
                         root=root,
                         base_ref=base_ref,
                         base_waiting=base_waiting,
                     )
-                    if a2_err:
-                        faults.append(a2_err)
-                    if not a2_ok:
+                    if old_err:
+                        faults.append(old_err)
+                    if not old_ok:
                         faults.append(
                             f"{page}: kind has no workflow file at {wf_path.relative_to(root).as_posix()}"
                         )
