@@ -258,3 +258,17 @@ For the next edition, from the teacher reading of the calendar marks (run hist16
 ## One run recorded on its own, 28 December 2026
 
 Check 15 was put together from the newest answers of several runs, so the publication proof cannot tie it to one run. It stays, because it covers the whole page. The run hist14-read-smot1 (154 statements, 03:41 to 04:00 UTC) now also has its own entry, check 18. Its answers are the same as in check 15, not a second reading.
+
+## The day of his death, 28 December 2026
+
+Gemini 4 Neon compared 334 statements again whose older answers no run proved (runs hist16-src-b-smo1, 10:09 to 10:25 UTC, check 19, and hist16-src-b-smo2, 10:19 to 10:34 UTC, check 20). It found two faults, both on the day of death.
+
+- [Kraliuk, p. 156](https://eprints.oa.edu.ua/id/eprint/99/1/Smotrytcky.pdf#page=156): 27 December 1633, «за старим стилем». [Yakovenko, p. 173](https://archive.org/details/doba1997/page/173/mode/1up): «Помер 27 грудня 1633 р.»
+- [Nimchuk](http://litopys.org.ua/smotrgram/sm01.htm): «Усі біографи Смотрицького пишуть, що Мелетій помер 17 (27 за старим стилем) грудня 1633 р. Ієрофей же зазначає, що в монастирській молитовній книзі поминання померлих (пом’янику) відмічено дату смерті 13 грудня 1630 р.» This is one date in two calendars, not two days. The page quotes his words and does not correct them.
+
+| Place | Before | Now |
+| --- | --- | --- |
+| Якого дня він помер | Німчук наводить 17 і 27 грудня, а ще запис монастирського пом’яника з датою 13 грудня 1630 року. | За Німчуком, усі біографи «пишуть, що Мелетій помер 17 (27 за старим стилем) грудня 1633 р.», але в монастирському пом’янику записано 13 грудня 1630 року. |
+| Sources of the chronicle, December 1633 | День спірний. | (removed) |
+
+«День спірний» stays at autumn 1620, the day of the consecration: Hrushevsky (VII, chapter VII, part 6, note 37) sets the dates of the Hustyn chronicle against the words of Smotrytskyi himself.

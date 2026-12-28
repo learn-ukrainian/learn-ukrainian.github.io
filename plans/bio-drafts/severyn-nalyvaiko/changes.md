@@ -191,3 +191,24 @@ Gemini 4 Neon compared the 10 statements around the two conjunctions with their 
 ## Four runs recorded on their own, 28 December 2026
 
 Checks 12 and 13 were put together from several runs, so the publication proof cannot tie them to one run. They stay, because check 13 covers the whole page. Four of their runs now also have their own entries: hist12-nal3 (check 16), hist13-nal5 (check 17), hist14-read-nal1 (check 18) and hist14-read-nal2 (check 19). The answers are the same, not a second reading.
+
+## The quotations from the print of 1909, 28 December 2026
+
+One correction above was wrong. For paragraph 95 it followed the online transcription, which has “się”. The print (Hrushevsky VII, 1909, [p. 228, note 4](https://files.diasporiana.org.ua/books/3903/file.pdf#page=242)) has «wzruszyli sie byli». In the page image, enlarged, the e of «sie» has nothing below the line, while «Łobodą» and «sektą» have clear hooks. Gemini 4 Neon named the fault (run hist16-src-b-nal, 10:08 to 10:21 UTC, check 20).
+
+| Paragraph | Before | Now |
+| --- | --- | --- |
+| 95 | wzruszyli się byli | wzruszyli sie byli |
+| 95, both quotations from p. 228 | link to the transcription | link to the print, «с. 228, прим. 4» and «с. 228 і прим. 4» |
+| 9 and “Батько” | link to the transcription, which has “senes” | link to the print, [p. 218](https://files.diasporiana.org.ua/books/3903/file.pdf#page=232), which has «senex» |
+
+All Polish and Latin quotations from this volume (pp. 208, 212, 218, 228) were compared with the page images. One doubt stays: on p. 212 the scan shows “Naliwajku” and “czynil”, while the page has «Nałiwajku» and «czynił», as in the transcription. The compression of this scan reuses images of letters, so the thin stroke of ł can be lost in it. The page keeps ł.
+
+## The third brother, 28 December 2026
+
+Gemini 4 Neon compared 153 statements again whose older answers no run proved (run hist16-src-b-restnal, 10:21 to 10:46 UTC, check 21). It found one fault, in two sentences: the list of relatives told the third brother as a fact. Hrushevsky (VII, 1909, [p. 218](https://files.diasporiana.org.ua/books/3903/file.pdf#page=232)) has him only from a late tradition of Ostroh that the priest Yonchynskyi wrote down. The story already says «В Острозі переказували».
+
+| Place | Before | Now |
+| --- | --- | --- |
+| Рідні й близькі | Ще один брат. Простий хлібороб. Пізній острозький переказ згадує його без імені. | Ще один брат (за переказом). Пізній острозький переказ називає його простим хліборобом, але імені не подає. |
+| Sources, “До рідних і близьких” | Ще один брат. | Ще один брат (за переказом). The quotation links to the print. |
