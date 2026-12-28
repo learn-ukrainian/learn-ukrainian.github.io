@@ -64,11 +64,13 @@ KNOWN_FAULTS: dict[int, tuple[str, str, dict[str, int], str]] = {
 }  # fmt: skip
 
 # The voice that a person keeps in every lesson. Another person keeps the first voice they have in a lesson.
-COURSE_VOICES = {
+COURSE_VOICES: dict[str, str | tuple[str, ...]] = {
     **dict.fromkeys(MEN, "computer-Puck"),
     **dict.fromkeys(("Olena", "Mariia", "Mum"), "computer-Leda"),
     "Boy": "computer-Sulafat",
     "Nina": "computer-Gacrux",
+    "Olha": "computer-Gacrux",
+    "Nazar": ("computer-Achird", "computer-Umbriel"),  # Replace with the one voice chosen on 29 December 2026.
     "Editor": "computer-Gacrux",
     "Vira": "computer-Sulafat",
 }
@@ -175,6 +177,11 @@ def _voice_faults(talks: list[tuple[str, list[Turn]]], about: About) -> Found:
             if turn.speaker in ("", LEARNER) or not (voices := _voices(turn, about)):
                 continue
             voice = own.setdefault(turn.speaker, voices[0])
+            if isinstance(voice, tuple):
+                if voices[0] not in voice:
+                    yield "voice", place, f"{turn.speaker} speaks with {voices[0]}, use one of {', '.join(voice)}"
+                    continue
+                voice = own[turn.speaker] = voices[0]
             if others := [other for other in voices if other != voice]:
                 yield "voice", place, f"{turn.speaker} says {_quoted(turn.text)} with {', '.join(others)}, not {voice}"
 

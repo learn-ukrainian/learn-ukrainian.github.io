@@ -139,7 +139,8 @@ sounds sad or flat, even if the words and stress pass. Never use HolosTTS for A1
 | Andrii | Puck | Sound cheerful and encouraging as you share a discovery with a classmate. |
 | Mum | Leda | Speak warmly as you help someone in the family. |
 | Exercises | Leda | Speak clearly and encouragingly to a beginner. |
-| Magazine editor | Gacrux | Speak with warm interest as you meet someone new. |
+| Magazine editor, Olha | Gacrux | Speak with warm interest as you meet someone new. |
+| Nazar | Achird or Umbriel | Speak warmly and clearly in keeping with the scene. |
 | Other named men | Puck | Speak warmly and clearly in keeping with the scene. |
 | Vira, Nina Melnyk | Sulafat | Speak with friendly interest as you get to know someone. |
 
@@ -344,6 +345,9 @@ minute and a half. The first knows letters and no words. It compares the recordi
 that is one sound away. For и and і the vowel is also measured, and compared with the і of the same speaker.
 In a conversation the check compares each и with the measured і of every voice named for the recording
 and uses the shortest distance. If any voice lacks a measured і, a person must listen to the recording with и.
+Achird and Umbriel have no stored reference for і. The check can learn the median of the two resonances
+from at least three measured stressed і in that voice’s individual recordings. A whole conversation
+cannot supply those measurements. Until then, a line or conversation with и needs a listener.
 There are two results:
 
 - **Wrong** stops the lesson: the fault names the file, the word and what was heard. Take another recording.
