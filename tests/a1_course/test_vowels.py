@@ -319,6 +319,21 @@ def test_a_plain_list_names_the_recording_to_use(
     assert asked == ["a.mp3", "b.mp3"]
 
 
+@pytest.mark.parametrize("damaged", [b"", b"not audio"])
+def test_an_unreadable_take_does_not_prevent_selection_of_a_good_one(
+    damaged: bytes, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "bad.wav").write_bytes(damaged)
+    tone(tmp_path / "good.wav")
+    table = tmp_path / "list.tsv"
+    table.write_text("bad.wav\tка́ва\ngood.wav\tка́ва\n", encoding="utf-8")
+    monkeypatch.setattr(vowels, "hear_all", lambda rows: (says(text) for _, text in rows))
+    assert main([str(table)]) == 1
+    bad, good = [line.split("\t") for line in capsys.readouterr().out.splitlines()]
+    assert bad[0] == "wrong" and "silent or empty" in bad[4]
+    assert (good[0], good[3]) == ("good", "use")
+
+
 def test_cached_recognition_cannot_select_a_damaged_replacement(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """The list used to prefer a damaged first take even when a whole one followed it."""
     takes = {"cut": {"fade": 0.0}, "hard": {"end": 0.0}, "late": {"wait": 0.7}, "quiet": {"volume": 0.02}, "whole": {}}

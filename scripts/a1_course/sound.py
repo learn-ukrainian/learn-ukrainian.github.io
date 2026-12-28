@@ -12,7 +12,7 @@ import re
 import statistics
 import subprocess
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from itertools import combinations
 from pathlib import Path
@@ -233,11 +233,21 @@ def measure(path: Path) -> dict[str, float]:
     }
 
 
+def _silent_or_empty(fact: dict[str, Any]) -> bool:
+    return bool(fact["loudness"] < -60 or fact["seconds"] < 0.15)
+
+
+def median_loudness(facts: Iterable[dict[str, Any]]) -> float:
+    """Silent or empty recordings fail on their own and cannot set the level for the others."""
+    levels = [fact["loudness"] for fact in facts if not _silent_or_empty(fact)]
+    return statistics.median(levels) if levels else 0.0
+
+
 def recording_faults(fact: dict[str, Any], middle: float, unchanged: bool = False) -> list[str]:
     """Hard failures for a lesson or a list of replacement recordings. A file that nobody may change (``unchanged``)
     keeps its loudness and its first pause."""
     faults = []
-    if fact["loudness"] < -60 or fact["seconds"] < 0.15:
+    if _silent_or_empty(fact):
         faults.append("is silent or empty")
     elif abs(fact["loudness"] - middle) > LOUDER and not unchanged:
         faults.append(f"is {fact['loudness'] - middle:+.0f} dB beside the other recordings")
@@ -514,7 +524,7 @@ def sound_faults(
     said = {plain(word) for text in on_page.values() for word in words(text)}
     missing = {plain(word): place for word, place in reversed(page_words(page).items()) if plain(word) not in said}
     found += [(place, f"“{word}” has no recording") for word, place in missing.items() if word not in excused]
-    middle = statistics.median([fact["loudness"] for fact in facts.values()] or [0])
+    middle = median_loudness(facts.values())
     lone = _lone_words(page)
     for address in on_page:
         path, fact = dist / address[1:], facts.get(address)
