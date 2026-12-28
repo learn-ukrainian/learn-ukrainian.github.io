@@ -167,7 +167,7 @@ same reading packet before you can publish.
    Add `--about-plan "<doubt>"` for each doubt on the plan. For an open question about lesson content, follow the
    [A1 course guide](../../plans/a1-course/README.md#how-a-lesson-is-made). Each run writes the whole record again, so give every option again.
 
-**The record of a new page also needs the time of every other required step,** one `--step-ts <step>=<time>` for each. In A1
+**The record of a new page also needs the time of every other required step,** one `--step-ts <step>=<time>` for each. For the writing steps (`sources`, `scenes`, `draft`, `fact_check`, `edit`, `additions`, `render`, `hidden_page`), use the time of the commit that first held the file; equal times are right. In A1
 the `sound` time comes from the receipt. If a repair repeated the dictionary or
 the source check, give the time of the repeated check. `teacher_read` keeps the time of the first reading.
 Add `final_read` (when the final review ended) and `publish` (when you freeze the page for landing) at the end. That
@@ -192,7 +192,7 @@ repairs: then it must approve the repaired text, and it still precedes the final
 The final review must name the current one. The model in its title is exactly the recorded reviewer, with or without the
 effort; the Ukrainian check is by any model of the catalogue but the writer. The repairs always follow the first reading. Use each comment's GitHub creation time for its step. CI opens both links.
 Use exact catalogue IDs. The reviewer must be active for Ukrainian review and from a different family than
-both writer and editor. Each required step must be later than its prerequisites, even within the same minute.
+both writer and editor. Each checking, repair, publication or owner-reading step must be later than its prerequisites, even within the same minute.
 When no reading of an A1 lesson raised a `MUST` and all were for the current text, `teacher_repairs` and `teacher_reread` keep
 their real times and need not follow the Ukrainian check. Both still follow the first reading and precede the final review.
 

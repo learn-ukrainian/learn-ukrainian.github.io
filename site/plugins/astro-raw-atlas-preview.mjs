@@ -32,7 +32,10 @@ const require = createRequire(import.meta.url);
 // differs only in the embedded version string; messages/runtime.js updates that
 // version string and drops the /g flag from STACK_LINE_REGEXP and
 // IRRELEVANT_STACK_REGEXP inside formatErrorStackTrace.
-const supportedAstroVersions = new Set(['7.2.9', '7.3.1', '7.3.2', '7.3.3', '7.3.5', '7.3.8', '7.4.2', '7.4.4', '7.4.7', '7.4.10', '7.4.12', '7.4.13', '7.4.14', '7.5.1']);
+// From 7.5.1 to 7.5.2 (npm tarballs), only the embedded versions in the
+// provider and messages/runtime.js changed. The other four imports and
+// static-preview-server.js are byte-identical.
+const supportedAstroVersions = new Set(['7.2.9', '7.3.1', '7.3.2', '7.3.3', '7.3.5', '7.3.8', '7.4.2', '7.4.4', '7.4.7', '7.4.10', '7.4.12', '7.4.13', '7.4.14', '7.5.1', '7.5.2']);
 const { version: installedAstroVersion } = require('../node_modules/astro/package.json');
 
 if (!supportedAstroVersions.has(installedAstroVersion)) {

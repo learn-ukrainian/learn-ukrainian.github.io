@@ -1,0 +1,43 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "bio/semen-palii",
+  "sha256": "107914a7e0e7d55820674a3d28b11e757c84528d69afc847f2ea6e5dfac8ad2d",
+  "files": {
+    "plans/bio-drafts/semen-palii/additions.md": "18f39349a9431aa1dddd19d7a6095e5ff5d2133f95ec594a9093dc35aada329c",
+    "plans/bio-drafts/semen-palii/changes.md": "1f9a34b8b783b20616b797aa6d071ba9a4623059840741f523c47fe68ceb2e75",
+    "plans/bio-drafts/semen-palii/draft.md": "d122c493726b9533d3dd39292ddcd35f9515f7d2d26ca719a0480ba9c74938bf",
+    "plans/bio-drafts/semen-palii/fact-check.md": "7b5c65d9a98de591dd2385fdcf6a8a9490d7036dc89d16bc2c5ec4df91963ab9",
+    "plans/bio-drafts/semen-palii/scenes.md": "965281982b1dbb4de97c03fa8fdf59bdbdef91e8e02b78bd301decdfd9f0a261",
+    "plans/bio-drafts/semen-palii-sources/sources.md": "83892e5d8e2ecd030219d44ca2e44a679313e5c2373d36ba33ecc9e7b7abe02a",
+    "site/src/data/bio/entries/semen-palii/dub.webp": "44989f922acc7e0e121449c17b5b04cec1900d2af3f5aab4917a90d139218c9f",
+    "site/src/data/bio/entries/semen-palii/dub@2x.webp": "61060cd396aafa290b49a5203544c444a63bb9cf935b3edc85c51ede617e58f4",
+    "site/src/data/bio/entries/semen-palii/entry.json": "b8ac1754b9643e9a430af07e66efa02595f6c43d4d3a8770e6d419abe16f95b3",
+    "site/src/data/bio/entries/semen-palii/mezhyhiria.webp": "ba07b4f61adef8b9edec98e3e4fcafca9dbd1dedb7626bc82b047c899c8aff97",
+    "site/src/data/bio/entries/semen-palii/mezhyhiria@2x.webp": "58339ad3d42541a6e48de7d5dfde4ecef60a800ba1b2b2340fbf4a3e0b0c4097",
+    "site/src/data/bio/entries/semen-palii/pechatka.webp": "c415b75a3f67643bdb3bc8b7cd1d4a9da488e0efb702c4f8a5481f99591a859e",
+    "site/src/data/bio/entries/semen-palii/pechatka@2x.webp": "6f15e98786fd72fc5154ac5ee6c8bf5d24bdceac1fde0b88b6d30cd38a670295",
+    "site/src/data/bio/entries/semen-palii/pohruddia.webp": "0f9013686d610b55e2b9ecedb35a5c96c730b246b8ed5ce5f15388249a29db77",
+    "site/src/data/bio/entries/semen-palii/pohruddia@2x.webp": "c52a7417465460961d291545f7c655c0398b66b141dcc04f842c42d5390ad3dd",
+    "site/src/data/bio/entries/semen-palii/portret.webp": "8cae4a2289f7b68dc0b9f1ef2286963724cc54167aff6fd19d6baa4f7bdf06a0",
+    "site/src/data/bio/entries/semen-palii/portret@2x.webp": "9717b794b8bb10fbfe9d61913eb48def9b3bf0c8121ac1d6e6e9105570de2f0f",
+    "site/src/data/bio/entries/semen-palii/relief.webp": "725b4ce1c76d7126ec2cb52c2896a53de7ed9980f07562f968329f1c501dbc76",
+    "site/src/data/bio/entries/semen-palii/relief@2x.webp": "600d56d62c0720b99d8cf4fc7dbcc974a72ee066b60326049ea03394b4be8f8d",
+    "site/src/data/bio/entries/semen-palii/stovp.webp": "53b44dd9f67cb21636443579bcd4d2bfbf931eaf57d8cd5a53e7957bc5e70e80",
+    "site/src/data/bio/entries/semen-palii/stovp@2x.webp": "b6ce4aac58c67b245ec55e157366c81c15ebdc4fd10d8ed3cae8344163c614bf",
+    "site/src/data/bio/entries/semen-palii/tserkva.webp": "b7195354fa1c7be813152d3ebcd80356b3404b48afbc8dd56411b8185f06e724",
+    "site/src/data/bio/entries/semen-palii/tserkva@2x.webp": "ec6f62f6ec16d6e712e73b33229cf2ae9ffaf439fc3ee775c8ba168fe86d6927",
+    "site/src/data/bio/entries/semen-palii/znak.webp": "756d6b60e26f9a31ce2b2ff6ed0f328a09d56161cc5a987f2060a24bdce350c1",
+    "site/src/data/bio/entries/semen-palii/znak@2x.webp": "18f3fe941cf8370e58a78f3cb5b71d65fe8383136ceaf3bef98bc71fe2cf4936",
+    "site/src/data/language-checks/bio/semen-palii.json": "bc9aa11d656cf62db72500918246035e26585b0282ea4b3e8aa698d7aeb91bd8",
+    "site/src/data/source-checks/bio/semen-palii.json": "1b684107ad7654d2e434a41c9ca6edfe899f8e6a7a7c9b7e7c4da595ef4ee84b"
+  },
+  "shared": {
+    "plans/workflow/life.json": "98e3561d19a63e56945c2b6e8e88f10205618fbae0cf6eb626964db66cc171aa",
+    "site/src/data/bio/people.json": "c71dffaea85a848416f6623947b3118ac3d7791fe8cebc9bbde065144314df45",
+    "site/src/data/bio/series.json": "7eeea22b6d0cb4a0f6b4a851d2d68197df4aa7a29a10d7cb7c2a01135beee41a",
+    "site/src/data/bio/timeline.json": "a54fa638d97bbfc8118fea60fd0dfb8b917b5effd49314a9b22520d687dcb229",
+    "site/src/trail-post/shell/StoryReader.astro": "4991d262d8f64eaf009ef0e65f064f9c5ba4e9a74816999434c584c08914f4bf",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": "sha256-v2-b64:XOtnimA5XXkWD5QlFyuwrple9-Uxiv75rLRIS5pTw-s"
+}
