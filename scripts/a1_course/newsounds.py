@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import csv
 import io
-import os
 import re
 import subprocess
 from collections import Counter
@@ -28,8 +27,7 @@ def _borrowed_rows(text: str, keys: set[str]) -> list[dict[str, str]]:
 
 def _unchanged(root: Path, path: Path, files: dict[str, str], facts: dict[str, Any]) -> bool:
     """Only the very same receipt on the base, for the same lesson and sounds, can keep the earlier rule."""
-    event = os.environ.get("GITHUB_EVENT_NAME")
-    base = "HEAD^1" if event in {"pull_request", "merge_group", "push"} else "refs/remotes/origin/main"
+    base = recordings.base_ref()
     if not path.is_file() or files.keys() != facts.keys():
         return False
     for address, words in files.items():
@@ -39,7 +37,8 @@ def _unchanged(root: Path, path: Path, files: dict[str, str], facts: dict[str, A
     try:
         relative = path.relative_to(root)
         paths = [
-            str(relative.parent), f"site/src/data/a1/lessons/{path.parent.name}",
+            str(relative), str(relative.with_name(recordings.REGISTER)), str(relative.with_name("voices.tsv")),
+            f"site/src/data/a1/lessons/{path.parent.name}",
             f"site/public/audio/a1/{path.parent.name}",
             *(f"site/public{address}" for address in files),
         ]
@@ -125,22 +124,38 @@ def check(
     facts: dict[str, Any],
     *,
     bulk_root: Path | None = None,
+    data: Path | None = None,
+    site: Path | None = None,
 ) -> list[Fault]:
     """Read the actual page, never a list supplied by the receipt. Without MP3s use its hashes, not its dates."""
     files = recordings.played(page)
     if bulk_root is not None and _unchanged(bulk_root, path, files, facts):
         return []
     faults = _sequences(page)
+    owners: dict[str, dict[str, recordings.Row]] = {path.parent.name: about}
+    stems = Counter(Path(address).stem for address in files)
     casts: dict[str, dict[str, str]] = {}
     unreadable: set[str] = set()
     counts = Counter(recordings._raw_digest(row["raw_sha256"]) for row in register.values() if row["way"] == "list")
     for address, label in sorted(files.items()):
         file = address.removeprefix("/")
         audio = Path(file)
-        item = about.get(audio.stem, {}) if recordings.AUDIO_FILE.fullmatch(file) else {}
+        valid = recordings.AUDIO_FILE.fullmatch(file)
+        folder = audio.parent.name if valid else ""
+        # A lesson can supply a borrowed file's credit under its key only when that key names one address.
+        if valid and stems[audio.stem] == 1 and audio.stem in about:
+            item = about[audio.stem]
+        elif valid:
+            owner = data / folder / "lesson.ts" if data is not None else None
+            if folder not in owners:
+                owners[folder] = sound.sources(page, owner, site) if owner and site and owner.is_file() else {}
+            item = owners[folder].get(audio.stem, {})
+        else:
+            item = {}
         source = item.get("source", "")
+        if not isinstance(source, str):
+            source = ""
         row = register.get(file)
-        folder = audio.parent.name
         if folder not in casts:
             voices = path.parent.parent / folder / "voices.tsv"
             try:
@@ -153,7 +168,9 @@ def check(
         if not isinstance(fact, dict):
             fact = {}
         words = item.get("uk") or label or "unknown"
-        if folder in unreadable:
+        if not valid:
+            reason = "use the recording's full /audio/a1/lesson-NN/FILE.mp3 address"
+        elif folder in unreadable:
             reason = "cannot read the cast in voices.tsv"
         elif item.get("joined"):
             reason = "joined from parts"
@@ -161,6 +178,8 @@ def check(
             continue
         elif not row:
             reason = "no recording row in the file's recordings.tsv"
+        elif source not in sound.COMPUTER_SOURCES:
+            reason = "the register names a computer take but lesson.ts gives no matching computer source"
         else:
             count = counts[recordings._raw_digest(row["raw_sha256"])]
             reason = _recipe(row, cast, item.get("voice", ""), words, count)

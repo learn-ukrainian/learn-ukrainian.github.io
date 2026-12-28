@@ -264,6 +264,8 @@ def test_pause_at_the_cut_survives_a_receipt_round_trip(tmp_path: Path, monkeypa
     path.write_text(json.dumps({"ukrainian": {**facts(page.path), "phrases": []}}))
     course = SimpleNamespace(table={"lessons.tsv": [ROW], "words.tsv": TABLE}.__getitem__, LETTERS=[])
     monkeypatch.setattr(check, "tables", lambda: course)
+    about = {Path(address).stem: {"source": sound.GEMINI, "voice": row["voice"], "uk": sound.recordings(page)[address]}}
+    monkeypatch.setattr(check, "sources", lambda *_: about)
     monkeypatch.setenv("LEARN_UKRAINIAN_SERVER_ROLE", "main-server")
     root = str(tmp_path)
     args = ["1", "--dist", root, "--data", root, "--receipt-dir", root]

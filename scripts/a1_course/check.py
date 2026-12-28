@@ -277,7 +277,9 @@ def check_lesson(
     missing: list[dict] = []
     about = sources(page, lesson_data, SITE, missing)
     register, register_faults = checked_register(page, about, dist, receipts)
-    recording_faults = newsounds.check(page, about, register, dist, path, receipt.get("sound", {}), bulk_root=bulk_root)
+    recording_faults = newsounds.check(
+        page, about, register, dist, path, receipt.get("sound", {}), bulk_root=bulk_root, data=data, site=SITE
+    )
     if write and recording_faults:
         return [*register_faults, *recording_faults]
     voices = path.with_name("voices.tsv")

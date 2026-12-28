@@ -81,6 +81,36 @@ def test_a_commons_credit_cannot_borrow_annas_name(course, capsys):
     assert all(value in out for value in (FILE, WORDS, "Anna Ohoiko", source, "unknown", "replace"))
 
 
+def test_a_new_computer_row_cannot_relabel_a_commons_recording(course, capsys):
+    register(course)
+    course.about["hello"]["source"] = sound.COMMONS + "hello.ogg"
+    out = issues(capsys, "1")
+    assert FILE in out and "replace" in out and sound.COMMONS in out
+
+
+@pytest.mark.parametrize("base_only", [False, True])
+def test_add_cannot_give_an_old_file_its_first_row_as_a_new_take(course, tmp_path, monkeypatch, base_only):
+    recorded = tmp_path / "recorded.jsonl"
+    recorded.write_text(json.dumps({
+        "file": "lesson-01-greetings-1.wav", "model": "new", "at": "2026-12-28T08:10:00Z",
+        "sha256": "a" * 64, "way": "one take", "voices": {"Narrator": "Leda"},
+        "lines": [{"file": "hello", "speaker": "Narrator", "style": "Quietly."}],
+    }))
+    public = tmp_path / "site/public"
+    audio = public / FILE[1:]
+    audio.parent.mkdir(parents=True)
+    audio.write_bytes(b"take")
+    if base_only:
+        course.receipt.rename(course.receipt.with_suffix(".missing"))
+        monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+        commit_base(tmp_path)
+    with pytest.raises(ValueError, match="recording"):
+        recordings.add(recorded, [], public, course.plans)
+    assert not (course.plans / "lesson-01/recordings.tsv").exists()
+    audio.write_bytes(b"replacement")
+    assert recordings.add(recorded, [], public, course.plans) == 0
+
+
 def test_a_borrowed_sound_uses_its_own_folders_date(course, capsys):
     borrowed = FILE.replace("lesson-01", "lesson-02")
     course.page.write_text(lesson({}, text=BUTTON.replace(FILE, borrowed)), encoding="utf-8")
@@ -89,6 +119,27 @@ def test_a_borrowed_sound_uses_its_own_folders_date(course, capsys):
     audio.write_bytes(b"take")
     register(course, file=borrowed[1:], date="2026-12-27")
     assert "2026-12-27" in issues(capsys, "1")
+
+
+def test_a_second_folder_cannot_borrow_a_same_named_files_credit(course, capsys):
+    borrowed = FILE.replace("lesson-01", "lesson-02")
+    course.about["hello"]["source"] = sound.ANNA
+    course.page.write_text(lesson({}, text=BUTTON + BUTTON.replace(FILE, borrowed)), encoding="utf-8")
+    audio = course.audio.parent.parent / "lesson-02/hello.mp3"
+    audio.parent.mkdir()
+    audio.write_bytes(b"other take")
+    out = issues(capsys, "1")
+    assert borrowed in out and "replace" in out
+    assert f"{FILE}: “{WORDS}”" not in out
+
+
+@pytest.mark.parametrize("address", [FILE + "?play=1", FILE.removesuffix(".mp3") + ".webm", FILE.upper()])
+def test_an_exercise_cannot_hide_a_file_with_a_query_or_another_extension(course, capsys, address):
+    course.page.write_text(lesson({}, text=island("Quiz", {
+        "questions": [{"sounds": [{"url": address, "text": WORDS}]}],
+    })), encoding="utf-8")
+    out = issues(capsys, "1")
+    assert address in out and "replace" in out
 
 
 @pytest.mark.parametrize("html", [
@@ -181,7 +232,7 @@ def commit_base(tmp_path: Path) -> None:
         subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True, timeout=30)
 
     git("init", "-b", "main")
-    git("add", "plans", "site/src")
+    git("add", "plans", "site")
     git("config", "user.name", "Tester")
     git("config", "user.email", "test@example.org")
     git("commit", "-m", "Base")
@@ -194,6 +245,9 @@ def test_a_new_receipt_or_a_changed_lesson_ends_the_old_receipts_protection(cour
 
     commit_base(tmp_path)
     before = course.receipt.read_bytes()
+    assert "replace" not in issues(capsys)
+    for name in ("plan.md", "edit-notes.md"):
+        (course.receipt.parent / name).write_text("Notes for the writer.")
     assert "replace" not in issues(capsys)
     assert "2026-12-27" in issues(capsys, "1")
     course.receipt.write_bytes(before + b"\n")

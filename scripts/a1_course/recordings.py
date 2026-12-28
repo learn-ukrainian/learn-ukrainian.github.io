@@ -12,7 +12,9 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
+import subprocess
 import sys
 import tempfile
 from collections import Counter
@@ -44,6 +46,33 @@ Row = dict[str, str]
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def base_ref() -> str:
+    event = os.environ.get("GITHUB_EVENT_NAME")
+    return "HEAD^1" if event in {"pull_request", "merge_group", "push"} else "refs/remotes/origin/main"
+
+
+def _published_hashes(public: Path, files: set[str]) -> dict[str, str]:
+    """A human recording may have no old register row. Compare the bytes before crediting a new take."""
+    root = public.resolve().parent.parent
+    if not files or public.resolve() != root / "site/public" or not (root / ".git").exists():
+        return {}
+    base = base_ref()
+    try:
+        names = subprocess.check_output(
+            ["git", "ls-tree", "-r", "-z", "--name-only", base, "--", "site/public/audio/a1"],
+            cwd=root, timeout=30, stderr=subprocess.DEVNULL,
+        ).decode().split("\0")
+        known = {name.removeprefix("site/public/") for name in names}
+        return {
+            file: hashlib.sha256(subprocess.check_output(
+                ["git", "show", f"{base}:site/public/{file}"], cwd=root, timeout=30, stderr=subprocess.DEVNULL,
+            )).hexdigest()
+            for file in files & known
+        }
+    except (OSError, subprocess.SubprocessError) as error:
+        raise ValueError("cannot compare the published files with the base; check the Git checkout") from error
 
 
 def _check_scan(path: Path, text: str) -> None:
@@ -87,16 +116,34 @@ def register_bytes(rows: Iterable[Row]) -> bytes:
     return file.getvalue().encode("utf-8")
 
 
+def _audio_fields(value: Any, *, sounds: bool = False) -> Iterable[tuple[str, str]]:
+    """Include malformed addresses in actual playback fields, regardless of the file extension."""
+    if isinstance(value, list):
+        for item in value:
+            yield from _audio_fields(item, sounds=sounds)
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            if isinstance(item, str) and item:
+                audio = key in {"sound", "audioUrl"} or (value.get("kind") == "audio" and key in {"src", "url"})
+                if audio or sounds or item.startswith("/audio/") or (key == "url" and "text" in value):
+                    yield item, str(value.get("text") or value.get("key_word") or key)
+            elif isinstance(item, (list, dict)):
+                yield from _audio_fields(item, sounds=key in {"sounds", "whole"} and isinstance(item, dict))
+
+
 def played(page: Page) -> dict[str, str]:
     """Include native audio controls, such as a first-line card, alongside the lesson's buttons and islands."""
     files = sound.recordings(page)
+    for part in page.components:
+        for address, words in _audio_fields(part.props):
+            files.setdefault(address, words)
     for audio in page.soup.select("main audio, [data-first-line] audio"):
         card = audio.find_parent(attrs={"data-first-line": True})
         line = card.find("blockquote") if card else None
         text = line.get_text(" ", strip=True) if line else str(audio.get("aria-label", ""))
         for tag in [audio, *audio.select("source")]:
-            if address := tag.get("src"):
-                files.setdefault(str(address), text)
+            if src := tag.get("src"):
+                files.setdefault(str(src), text)
     return files
 
 
@@ -398,14 +445,19 @@ def add(recorded: Path, chosen: list[str], public: Path, lessons: Path, *, only:
                 raise ValueError(f"two takes have {name}; name the one that is published with --take")
             additions[name] = row
     writes = {}
+    previous = _published_hashes(public, {file for group in new.values() for file in group})
     for register, additions in sorted(new.items()):
         rows = read_register(register)
+        receipt = register.with_name("receipt.json")
+        heard = json.loads(receipt.read_text(encoding="utf-8")).get("sound", {}) if receipt.is_file() else {}
         for name, row in additions.items():
             old = rows.get(name)
+            if not old and row["sha256"] in (previous.get(name), heard.get(f"/{name}", {}).get("sha256")):
+                raise ValueError(f"{name} is still the earlier recording; publish the new one first")
             if (
                 old
                 and old["sha256"] == row["sha256"]
-                and _raw_digest(old["raw_sha256"]) != _raw_digest(row["raw_sha256"])
+                and (old["date"] != row["date"] or _raw_digest(old["raw_sha256"]) != _raw_digest(row["raw_sha256"]))
             ):
                 raise ValueError(f"{name} is still the recording of its old row; publish the new one first")
         data = register_bytes((rows | additions).values())
