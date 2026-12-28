@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "hist/sofia-walls",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-28",
     "change": "Замінили обкладинку на фотографію Софійського собору в Києві.",
-    "sha256": "dbc7d313ab6e3f06656f95b6695752ac38223f18d4231d38a0c4a6b6406c1d62"
+    "sha256": "dbc7d313ab6e3f06656f95b6695752ac38223f18d4231d38a0c4a6b6406c1d62",
+    "proof": {
+      "head": "15029a9f26775165f4f10b00b35c253521c70f26",
+      "sha256": "c7e68126da5e3139bca374547c5824232e2e6e083b472c2957040db537349165",
+      "inputs_sha256": "0a9cac6ca5b0c8ddfdea3b1f5bd4f2d851228efbb7c51b3920a12e63865c323f"
+    }
   },
   "kept": [
     {
