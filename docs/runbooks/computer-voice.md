@@ -11,13 +11,8 @@ The [course rules](../../plans/a1-course/README.md) cover words left in print.
 
 ## 2. Order a whole conversation
 
-Use [Google Gemini speech generation](https://ai.google.dev/gemini-api/docs/speech-generation)
-with `gemini-3.8-flash-tts` for two speakers in one take. Use `gemini-3.8-flash-lite-tts`
-for a standalone phrase or word. The two older preview models retire on 30 January 2027.
-Use the current models for every new order. The [A1 cast and style instructions](../../plans/a1-course/README.md#computer-voices)
-apply across lessons. Keep each person’s voice even when two people say the same words.
-Never use HolosTTS for A1. The old lesson 2 generator reproduces a previous edition only.
-Have the owner hear a sample before adding a new voice to the cast.
+For every order, follow the [A1 model, take count, casting and style rules](../../plans/a1-course/README.md#computer-voices).
+The old lesson 2 generator reproduces a previous edition only. Apply the [listening checklist](#4-check-each-take) to every take.
 
 Read the lesson’s exported `recordings`. Send the coordinator each conversation as one
 ordered scene, with both speakers and their voices. Keep every turn in the same request.
@@ -73,6 +68,8 @@ Keep the human credits and their licences intact.
 
 ## 4. Check each take
 
+Before installing audio, send every raw take to a listener from a different model family than the writer to check the words, stress, speaker, melody and clean starts and ends.
+
 For a first check, put a tab-separated list beside the audio in scratch. Use one row per
 file without a header. Give its relative path, exact stressed text, speaker and source URL.
 Run from the checkout with `out` set to that scratch directory.
@@ -93,6 +90,25 @@ on the designated machine. Set `lesson` to the lesson number.
 npm --prefix site run build:shell
 .venv/bin/python -m scripts.a1_course.check "$lesson" --receipts --page "$out/doubts.html"
 .venv/bin/python -m scripts.a1_course.check "$lesson"
+```
+
+After renewing the lesson receipt, plan model listening from it so recordings already heard for the same digest and
+exact stressed text are skipped, measurable faults (missing words, cut ends, pauses, loudness) are rejected before a
+model listens, and short sounds are packed into shared requests:
+
+```sh
+.venv/bin/python -m scripts.a1_course.sound plan plans/a1-course/lessons/lesson-NN/receipt.json \
+  --heard "$out/heard-digests.json" --audio-root site/public --out "$out/listen-plan.json"
+```
+
+Ask the listener for one JSON line per clip naming `name`, `heard`, `right` (`"yes"` or `"no"`), and `fault`
+(empty when clean), then validate the reply before recording any clip as heard (a listener that received no sound,
+mismatched text, or a missing/negative verdict marks nothing heard). When a plan has several batches, pass the
+1-based `--batch N` for each batch reply:
+
+```sh
+.venv/bin/python -m scripts.a1_course.sound check-reply "$out/listen-plan.json" "$out/reply.jsonl" \
+  --heard "$out/heard-digests.json" --batch 1
 ```
 
 Have a fluent speaker listen for natural rhythm and clear questions. Request a fresh take

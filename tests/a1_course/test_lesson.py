@@ -54,6 +54,22 @@ def row(speaker: str, name: str, text: str, english: str = "<td>English</td>") -
     return f"<tr><td>{speaker}</td><td>{button(name, text)}</td>{english}</tr>"
 
 
+@pytest.mark.parametrize("voice", ["computer-Achird", "computer-Umbriel"])
+def test_nazar_and_olha_have_distinct_voices_without_translations(tmp_path: Path, voice: str) -> None:
+    """Defect class: the check refuses a candidate or drops an untranslated speaker and misses a shared voice."""
+    body = f"<table>{row('Nazar', 'a', 'Хто там?', '')}{row('Olha', 'b', 'Це я!', '')}</table>"
+    about = {
+        "a": {"source": sound.GEMINI, "voice": voice},
+        "b": {"source": sound.GEMINI, "voice": "computer-Gacrux"},
+        "whole": {"source": sound.GEMINI, "voice": f"{voice} and computer-Gacrux"},
+    }
+    assert gaps(tmp_path, body, **about) == []
+    about["b"] = about["a"]
+    reasons = gaps(tmp_path, body, **about)
+    assert any("same voice" in reason for reason in reasons)
+    assert any("does not fit Olha" in reason for reason in reasons)
+
+
 @pytest.mark.parametrize(
     ("voices", "reason"),
     [

@@ -2476,12 +2476,12 @@ def test_case_3d_missing_plan_edit_notes_or_sources_file_and_time_refused(tmp_pa
 
 
 def test_case_3e_missing_ukrainian_check_reread_or_final_read_refused(tmp_path: Path) -> None:
-    """Defect class (case 3e): A1 lesson passes without ukrainian_check, teacher_reread, or final_read timestamps."""
+    """Defect class (case 3e): A1 lesson passes without ukrainian_check, teacher_reread (when text changed), or final_read timestamps."""
     dist = _real_a1_lesson(tmp_path, number=5)
     _write_a1_step_proof_files(tmp_path, number=5, unit=1)
     times = _full_a1_step_timestamps(hour=1)
     _write_a1_receipt(tmp_path, number=5, recorded_at=times["sound"])
-    # Case 3e: omit all steps after teacher_read (no ukrainian_check, teacher_repairs, teacher_reread, final_read, publish).
+    # On a clean first reading (must=[], same digest), omitting ukrainian_check, final_read, or publish is still refused.
     early_only = {k: v for k, v in times.items() if k in ("sources", "plan", "write", "edit", "auto_checks", "sound", "teacher_read")}
     tr.record_reading(
         "a1/lesson-05",
@@ -2498,24 +2498,42 @@ def test_case_3e_missing_ukrainian_check_reread_or_final_read_refused(tmp_path: 
     )
     tail_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     joined = "\n".join(tail_faults)
-    for omitted in ("ukrainian_check", "teacher_repairs", "teacher_reread", "final_read", "publish"):
+    for omitted in ("ukrainian_check", "final_read", "publish"):
         assert f"'{omitted}'" in joined, f"missing step {omitted!r} not named in: {tail_faults}"
 
-    # Omitting any single required step is also refused and names that step.
+    # When a MUST was raised/repaired, omitting ANY single required step (including teacher_repairs and teacher_reread) is refused.
+    old_fp = tr.normalize_fingerprint("b" * 64)
+    assert old_fp is not None
+    rec_path, _ = tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        response=_answer(tmp_path, 'a1/lesson-05'),
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
+        root=tmp_path,
+        dist=dist,
+    )
+    base_rec = json.loads(rec_path.read_text(encoding="utf-8"))
+    repaired_resp = (
+        _answer(tmp_path, 'a1/lesson-05', points=[{"place": "title", "issue": "typo", "quote": "Урок"}], fingerprint=old_fp)
+        + "\n"
+        + _answer(tmp_path, 'a1/lesson-05')
+    )
     for omitted in ("ukrainian_check", "teacher_repairs", "teacher_reread", "final_read", "publish"):
-        partial = {k: v for k, v in times.items() if k != omitted}
-        tr.record_reading(
-            "a1/lesson-05",
-            model=VALID_MODEL,
-            tutor_sha256=VALID_TUTOR_SHA,
-            date_str=VALID_DATE,
-            could_count=0,
-            must=[],
-            recorded_at=times["teacher_read"],
-            step_timestamps=partial,
-            root=tmp_path,
-            dist=dist,
-        )
+        rec = {
+            **base_rec,
+            "before_fingerprint": old_fp,
+            "must": [{"place": "title", "issue": "typo", "status": "repaired", "proof": "Fixed typo in lesson.ts:4"}],
+            "must_count": 1,
+            "response": repaired_resp,
+            "response_sha256": tr.sha256_bytes(repaired_resp.encode("utf-8")),
+            "step_timestamps": {k: v for k, v in times.items() if k != omitted},
+        }
+        rec_path.write_text(json.dumps(rec), encoding="utf-8")
         faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
         assert any(f"'{omitted}'" in f for f in faults), f"omitting {omitted} produced {faults}"
 

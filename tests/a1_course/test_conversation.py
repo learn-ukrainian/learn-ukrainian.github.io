@@ -12,7 +12,7 @@ from scripts.a1_course import conversation
 from scripts.a1_course.page import Page
 from scripts.a1_course.sound import ANNA, COMMONS, GEMINI, RATE
 from tests.a1_course.test_check import island
-from tests.a1_course.test_lesson import NEW, built, button, play, row
+from tests.a1_course.test_lesson import NEW, built, button, gaps, play, row
 
 LEDA, PUCK, ZEPHYR, SULAFAT, GACRUX = (f"computer-{name}" for name in ("Leda", "Puck", "Zephyr", "Sulafat", "Gacrux"))
 ASKS, SAYS = "Хто там?", "Це я!"
@@ -45,6 +45,18 @@ def test_a_whole_conversation_passes(tmp_path: Path) -> None:
     about = {"a": said(ASKS), "b": said(SAYS, GACRUX), "c": said("Мене́ зва́ти …", PUCK)}
     body = table(row("Olena", "a", ASKS), row("Nina", "b", SAYS)) + box(("Olena", "a", ASKS), ("You", "c", "Мене́ зва́ти …"))
     assert rules(tmp_path, body, **about) == []
+
+
+def test_the_boy_can_speak_with_sulafat_but_cannot_share_ninas_voice(tmp_path: Path) -> None:
+    """Defect class: the check rejects the boy's voice or loses his line when the table omits its translation."""
+    body = table(row("Boy", "a", ASKS, ""), row("Nina", "b", SAYS))
+    about = {"a": said(ASKS, SULAFAT), "b": said(SAYS, GACRUX)}
+    assert gaps(tmp_path, body, **about) == []
+    assert rules(tmp_path, body, **about) == []
+
+    about["a"] = said(ASKS, GACRUX)
+    assert any("same voice" in reason for reason in gaps(tmp_path, body, **about))
+    assert [rule for rule, _ in rules(tmp_path, body, **about)] == ["voice"]
 
 
 def test_a_phrase_cannot_play_as_separate_words(tmp_path: Path) -> None:
@@ -133,6 +145,23 @@ def test_two_playback_tables_in_one_part_can_use_separate_takes(tmp_path: Path) 
     assert len(take_faults(tmp_path, without_playback, "aabb")) == 1
 
 
+def test_a_button_below_its_table_limits_the_take_check_too(tmp_path: Path) -> None:
+    """With ``linesFirst`` two conversations of one part are taken for one, or two tables of one recording for two."""
+    first, second = (table(row("Olena", a, ASKS), row("Andrii", b, SAYS)) for a, b in ("ab", "cd"))
+
+    def below(name: str) -> str:
+        return playback_table(name).removesuffix(table())
+
+    apart = f"{first}{below('first')}<p>Later.</p>{second}{below('second')}"
+    shared = f"{first}<p>Then.</p>{second}{below('first')}"
+
+    def takes(body: str, letters: str) -> int:
+        return len(take_faults(tmp_path, f"<div data-lines-first><h2>At the door</h2>{body}</div>", letters))
+
+    assert [takes(apart, "aabb"), takes(apart, "abbb")] == [0, 1]
+    assert [takes(shared, "aaaa"), takes(shared, "aabb")] == [0, 1]
+
+
 def test_a_playback_table_cannot_mix_takes(tmp_path: Path) -> None:
     """A conversation with a playback button still fails when its rows come from different takes."""
     body = playback_table("first", row("Olena", "a", ASKS), row("Andrii", "b", SAYS))
@@ -219,6 +248,25 @@ def test_a_person_keeps_one_voice_through_the_lesson(tmp_path: Path) -> None:
     assert rules(tmp_path, scenes, a=said(ASKS, PUCK), b=said(SAYS, PUCK)) == []
     found = rules(tmp_path, scenes, a=said(ASKS, PUCK), b=said(SAYS, LEDA))
     assert found == [("voice", "Staff says “Це я!” with computer-Leda, not computer-Puck")]
+
+
+@pytest.mark.parametrize("first, second", [("computer-Achird", "computer-Umbriel"), ("computer-Umbriel", "computer-Achird")])
+def test_nazar_keeps_one_candidate_across_scenes(tmp_path: Path, first: str, second: str) -> None:
+    """Defect class: a candidate is refused, a third voice passes, or Nazar changes voices between scenes."""
+    body = table(row("Назар", "a", ASKS, "")) + box(("Nazar answers", "b", SAYS))
+    # After the listening decision, the other candidate must fail even if it is used consistently.
+    choice = conversation.COURSE_VOICES.get("Nazar")
+    expected = ["voice", "voice"] if isinstance(choice, str) and first != choice else []
+    assert [rule for rule, _ in rules(tmp_path, body, a=said(ASKS, first), b=said(SAYS, first))] == expected
+    assert [rule for rule, _ in rules(tmp_path, body, a=said(ASKS, first), b=said(SAYS, second))] == ["voice"]
+    assert [rule for rule, _ in rules(tmp_path, body, a=said(ASKS, PUCK))] == ["voice"]
+
+
+def test_olha_has_gacrux_even_on_her_first_line(tmp_path: Path) -> None:
+    """Defect class: the first line assigns Olha another woman's voice."""
+    body = box(("Ольга", "a", ASKS))
+    assert rules(tmp_path, body, a=said(ASKS, GACRUX)) == []
+    assert [rule for rule, _ in rules(tmp_path, body, a=said(ASKS, LEDA))] == ["voice"]
 
 
 @pytest.mark.parametrize(
