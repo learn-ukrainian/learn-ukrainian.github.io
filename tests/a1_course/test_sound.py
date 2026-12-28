@@ -264,6 +264,8 @@ def test_pause_at_the_cut_survives_a_receipt_round_trip(tmp_path: Path, monkeypa
     path.write_text(json.dumps({"ukrainian": {**facts(page.path), "phrases": []}}))
     course = SimpleNamespace(table={"lessons.tsv": [ROW], "words.tsv": TABLE}.__getitem__, LETTERS=[])
     monkeypatch.setattr(check, "tables", lambda: course)
+    about = {Path(address).stem: {"source": sound.GEMINI, "voice": row["voice"], "uk": sound.recordings(page)[address]}}
+    monkeypatch.setattr(check, "sources", lambda *_: about)
     monkeypatch.setenv("LEARN_UKRAINIAN_SERVER_ROLE", "main-server")
     root = str(tmp_path)
     args = ["1", "--dist", root, "--data", root, "--receipt-dir", root]
@@ -1097,7 +1099,7 @@ def test_a_waiting_lesson_fails_as_soon_as_it_changes(
     fault = Fault(1, "kava.mp3", "says “каза”, not “кава”")
     rows = {"lessons.tsv": [{"lesson": 1, "unit": 1}], "words.tsv": []}
     monkeypatch.setattr(check, "tables", lambda: SimpleNamespace(table=rows.__getitem__, LETTERS=[]))
-    monkeypatch.setattr(check, "sources", lambda *_: {})
+    monkeypatch.setattr(check, "sources", lambda *_: {"kava": {"source": ANNA}, "voda": {"source": ANNA}})
     monkeypatch.setattr(check, "said_faults", lambda *_: [fault])
     for other in ("course_faults", "text_faults", "exercise_faults", "ukrainian_faults", "sound_faults", "lesson_faults",
                   "link_faults"):  # fmt: skip

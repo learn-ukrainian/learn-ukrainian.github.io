@@ -21,7 +21,7 @@ def line_take(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, pause: int = 400)
     _, _, _, whole, raw = conversation_take(tmp_path, monkeypatch, pause)
     file = whole["file"].replace("conversation-lesson-01-door", "lesson-01-door-1")
     address = "/" + file
-    row = {**whole, "file": file, "sha256": hashlib.sha256((tmp_path / file).read_bytes()).hexdigest()}
+    row = {**whole, "file": file, "voice": "Zephyr", "sha256": hashlib.sha256((tmp_path / file).read_bytes()).hexdigest()}
     page = read(tmp_path, f'<button data-say="{address}">{ASKS}</button>')
     about = {Path(file).stem: {"source": sound.GEMINI, "voice": "computer-Zephyr", "uk": ASKS}}
     facts = sound.listen(page, tmp_path, {}, about)
