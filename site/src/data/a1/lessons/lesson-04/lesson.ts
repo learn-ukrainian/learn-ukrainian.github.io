@@ -29,7 +29,7 @@ export const own = {
   tse: ohoiko('це', 'this is', 'ph-language/'),
   diakuiu: ohoiko('Дя́кую!', 'Thank you!', 'ph-essential/'),
   'do-pobachennia': ohoiko('До поба́чення!', 'Goodbye!', 'ph-essential/'),
-  // Lessons 5 to 7 play this file too, so it keeps its old name.
+  // Lessons 7 to 9 play this file too, so it keeps its old name.
   'mahazyn-leda': ohoiko('магази́н', 'shop', 'vocabulary-town/'),
   holub: ohoiko('го́луб', 'pigeon', 'animals-in-ukrainian-with-audio/'),
   druh: ohoiko('друг', 'friend', 'ph-education/'),
@@ -73,7 +73,6 @@ export const own = {
   'tse-sil': line('Leda', 'Це сіль.', 'This is salt.'),
   'tse-ne-muzei': line('Leda', 'Це не музе́й.', 'This is not a museum.'),
   'tse-zub': line('Leda', 'Це зуб.', 'This is a tooth.'),
-  'dobryi-druh': line('Leda', 'до́брий друг', 'a good friend'),
   'khlib-i-sil': line('Leda', 'хліб і сіль', 'bread and salt'),
   spravy: line('Leda', 'спра́ви', 'affairs'),
   'mama-i-tato': line('Leda', 'ма́ма і та́то', 'mum and dad'),
@@ -437,7 +436,7 @@ export const lesson: Lesson = {
       title: 'In the shop',
       blocks: [
         { p: 'It’s noon, and the shop smells of fresh bread. The shop assistant greets Andrii with {assistant-day} He answers {andrii-day}' },
-        { p: '**До́брий день!** means “Hello!” (literally “good day”). **до́брий** means “good, kind”, so **до́брий друг** is a good friend.' },
+        { p: '**До́брий день!** means “Hello!” (literally “good day”). **до́брий** means “good, kind”.' },
         { p: 'Andrii asks for bread. {khlib-bud-laska} “Bread, please.”' },
         { p: 'The shop assistant wants to know if he’d like anything else. {assistant-is-that-all} “Is that all?”' },
         { p: 'Andrii remembers the juice. {andrii-and-juice} “And juice.” **і** means “and”. It adds one thing to another, as in **ма́ма і та́то**, “mum and dad”.' },
