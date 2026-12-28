@@ -386,7 +386,7 @@ def check_lesson(
                 (receipt["sound"][place].get("word", ""), dist / place[1:], reason) for place, reason in unclear
             ]
     lesson_fp = fingerprint(number, dist, data, receipts)
-    register, register_faults = checked_register(page, about, dist, receipts.parent / "recordings.tsv")
+    register, register_faults = checked_register(page, about, dist, receipts)
     return [
         *course_faults(page, row, table, course.LETTERS, quiet.missing_word),
         *text_faults(page, row["unit"]),

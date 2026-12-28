@@ -32,6 +32,24 @@ def gaps(tmp_path: Path, body: str, **about: dict[str, str]) -> list[str]:
     return [fault.reason for fault in lesson.lesson_faults(built(tmp_path, body), about)]
 
 
+@pytest.mark.parametrize(
+    ("voice", "passes"),
+    [
+        ("computer-Sulafat", True),
+        ("computer-Leda and computer-Puck", True),
+        ("computer-Leda and Puck", False),
+        ("computer-Leda, computer-Puck", False),
+        ("computer-Leda and computer-Leda", False),
+    ],
+)
+def test_lesson_names_two_distinct_computer_voices_in_the_required_form(tmp_path: Path, voice: str, passes: bool) -> None:
+    found = gaps(tmp_path, "", conversation={"source": sound.GEMINI, "voice": voice})
+    if passes:
+        assert found == []
+    else:
+        assert len(found) == 1 and voice in found[0]
+
+
 def row(speaker: str, name: str, text: str, english: str = "<td>English</td>") -> str:
     return f"<tr><td>{speaker}</td><td>{button(name, text)}</td>{english}</tr>"
 

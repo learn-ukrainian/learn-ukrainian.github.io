@@ -49,6 +49,7 @@ PODOROZHI_WHOLE = {
 COMPUTER = "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0"
 GEMINI = "https://ai.google.dev/gemini-api/docs/speech-generation"
 COMPUTER_SOURCES = (COMPUTER, GEMINI)
+GOOGLE_VOICES = tuple(f"computer-{name}" for name in ("Gacrux", "Leda", "Puck", "Sulafat", "Zephyr"))
 NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
 MOST_SILENT = 5  # such words in one lesson
 ONE_WORD_LINE = re.compile(rf"[\u0400-\u04ff{ACUTE}][»”\"’']*[.!?]")  # “Добра́ніч!” is a whole line, “ка́ва” is a word
@@ -480,6 +481,14 @@ def said_faults(page: Page, facts: dict[str, Any], about: dict[str, dict[str, st
     return [Fault(page.lesson, place, reason) for place, reason in found]
 
 
+def google_voices(voice: str) -> list[str]:
+    """The known Google voices of a recording, in the order they first speak."""
+    names = voice.split(" and ")
+    if len(names) <= 2 and len(set(names)) == len(names) and all(name in GOOGLE_VOICES for name in names):
+        return names
+    return []
+
+
 def _credited(page: Page, source: str, voice: str) -> bool:
     """A paragraph may credit several recordings at once, but the licence of a picture elsewhere does not count."""
     if source.startswith(ANNA):
@@ -496,13 +505,13 @@ def _credited(page: Page, source: str, voice: str) -> bool:
             and (source != COMPUTER or "computer-made voice" in " ".join(credit.get_text().split()))
             for credit in credits
         )
-    if not voice.startswith("computer-"):
+    if not (voices := google_voices(voice)):
         return False
-    name = voice.removeprefix("computer-")
+    names = {name.removeprefix("computer-") for name in voices}
     for credit in credits:
         if credit:
             paragraph = " ".join(credit.get_text().split())
-            if "computer-made voice" in paragraph and name in re.findall(r"\w+", paragraph):
+            if "computer-made voice" in paragraph and names.issubset(re.findall(r"\w+", paragraph)):
                 return True
     return False
 
@@ -512,7 +521,7 @@ def _sentence(text: str) -> bool:
     return len(WHOLE_WORD.findall(APOSTROPHE.sub("'", plain(text)))) >= 2
 
 
-def _voice_rows(voices: Path) -> list[dict[str, str]]:
+def voice_rows(voices: Path) -> list[dict[str, str]]:
     if not voices.is_file():
         return []
     with voices.open(encoding="utf-8", newline="") as file:
@@ -522,7 +531,7 @@ def _voice_rows(voices: Path) -> list[dict[str, str]]:
 def word_reasons(voices: Path, about: dict[str, dict[str, str]]) -> set[str]:
     """A reason for a computer word belongs to one file, form and voice, never to the other uses of the word."""
     allowed = set()
-    rows = _voice_rows(voices)
+    rows = voice_rows(voices)
     counts = Counter(row.get("file") for row in rows)
     for row in rows:
         name = (row.get("file") or "").strip()
@@ -545,7 +554,7 @@ def without_recording(voices: Path) -> list[tuple[str, str]]:
     """Words and whole lines with no good recording. Only older word rows may name a file."""
     return [
         ((row.get("text") or "").strip(), (row.get("original") or "").strip())
-        for row in _voice_rows(voices)
+        for row in voice_rows(voices)
         if (row.get("speaker") or "").strip() == NO_RECORDING
         and (not (row.get("file") or "").strip() or not _sentence(row.get("text") or ""))
     ]
