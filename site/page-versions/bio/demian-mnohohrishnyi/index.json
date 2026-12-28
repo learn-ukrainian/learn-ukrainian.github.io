@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/demian-mnohohrishnyi",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-28",
+    "change": "Опублікували життєпис Дем’яна Многогрішного.",
+    "sha256": "9a4cbf19bf45cbf1d09f04f803b46d8c4051cc217ce7cd96a2a91a3518df8107"
+  },
+  "kept": []
+}

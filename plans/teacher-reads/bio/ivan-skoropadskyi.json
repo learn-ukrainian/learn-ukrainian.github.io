@@ -209,6 +209,17 @@
   "before_fingerprint": "sha256-v2-b64:OoSEIQYHrN1f2KxZPbBKsH3iLg26Cqugk4PcudPmM4Q",
   "recorded_at": "2026-12-26T02:49:36Z",
   "step_timestamps": {
+    "sources": "2026-12-25T07:21:32Z",
+    "scenes": "2026-12-25T09:08:35Z",
+    "draft": "2026-12-25T09:18:46Z",
+    "fact_check": "2026-12-25T09:24:54Z",
+    "edit": "2026-12-25T10:14:19Z",
+    "additions": "2026-12-25T10:14:19Z",
+    "hidden_page": "2026-12-25T10:30:27Z",
+    "language_check": "2026-12-26T09:24:58Z",
+    "source_check": "2026-12-26T09:35:20Z",
     "teacher_reread": "2026-12-26T09:32:26Z"
-  }
+  },
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6"
 }

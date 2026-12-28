@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/ivan-skoropadskyi",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-28",
+    "change": "Опублікували життєпис Івана Скоропадського.",
+    "sha256": "c6f361a468224f9b2d4bdc2e59e02d79a042e3399729faf9359ccbc041676a28"
+  },
+  "kept": []
+}

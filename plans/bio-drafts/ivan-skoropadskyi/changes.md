@@ -2,6 +2,9 @@
 
 First version: GPT-6.3 Astra (this pull request, #14565). Source pack: PR #14543. Second editor and page: Claude Opus 5.6.
 
+Writer: gpt-6.3-astra
+Editor: claude-opus-5-6
+
 ## Share of the first version kept
 
 | Measure | Result |
