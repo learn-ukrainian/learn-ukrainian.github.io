@@ -270,7 +270,8 @@ export const exercises = {
     ['Anna', 'anna-hello'], ['You', 'order-hello'], ['Anna', 'yak-vas-zvaty'],
     ['You', 'reply-name'], ['Anna', 'duzhe-pryiemno'], ['You', 'order-nice'],
   ] as [string, Key][]).map(([speaker, key]) => ({
-    speaker, text: recordings[key].uk, translationEn: recordings[key].en, audioUrl: url(key),
+    speaker, text: recordings[key].uk, translationEn: recordings[key].en,
+    ...(speaker === 'Anna' && { audioUrl: url(key) }),
   })),
   order: {
     items: (['order-name', 'order-hello', 'order-nice', 'order-question'] as const).map((key) => recordings[key].uk),
@@ -429,7 +430,7 @@ export const lesson: Lesson = {
         { exercise: { kind: 'match', name: 'Five phrases', instruction: 'Tap each phrase to hear it, then tap its meaning.', ...exercises.phrases } },
         { exercise: { kind: 'quiz', name: 'What do you say?', instruction: 'Choose what you’d say in each situation.', questions: exercises.situations } },
         { exercise: { kind: 'order', name: 'A first conversation', instruction: 'You and a stranger are waiting at the same table. You greet him, ask his name and say “Nice to meet you!” after he answers. Tap the lines in the right order. You hear each line as you tap it.', ...exercises.order } },
-        { exercise: { kind: 'talk', name: 'You and Anna', instruction: 'Listen to Anna and say your own lines aloud.', title: 'A first meeting', exchanges: exercises.talk } },
+        { exercise: { kind: 'talk', name: 'You and Anna', instruction: 'Play each of Anna’s lines, then say your next line aloud.', title: 'A first meeting', exchanges: exercises.talk, conversation: false } },
       ],
     },
     {

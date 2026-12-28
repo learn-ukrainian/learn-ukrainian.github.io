@@ -5,6 +5,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import Anagram from '@site/src/components/Anagram';
 import CountSyllables from '@site/src/components/CountSyllables';
+import DialogueBox from '@site/src/components/DialogueBox';
 import FillIn from '@site/src/components/FillIn';
 import GroupSort from '@site/src/components/GroupSort';
 import Handwriting from '@site/src/components/Handwriting';
@@ -106,11 +107,16 @@ describe('A1 lesson 1: what the learner reads', () => {
     expect(alphabet.find(({ upper }) => upper === 'Є')?.sound).toBe('/audio/a1/lesson-01/yevro-word.mp3');
   });
 
-  test('Anna and the learner cannot share a voice or switch voices during the introduction', () => {
+  test('defect class: Anna loses a line, the learner gets a recording, or the role-play sequences its clips', () => {
     const turns = exercises.talk.map(({ speaker, text, audioUrl }) => {
-      const key = audioUrl.split('/').at(-1)!.replace('.mp3', '') as data.Key;
-      expect(recordings[key].uk).toBe(text);
-      expect(recordings[key].voice).toBe(speaker === 'Anna' ? 'anna' : 'computer-Gacrux');
+      if (speaker === 'Anna') {
+        expect(audioUrl).toBeDefined();
+        const key = audioUrl!.split('/').at(-1)!.replace('.mp3', '') as data.Key;
+        expect(recordings[key].uk).toBe(text);
+        expect(recordings[key].voice).toBe('anna');
+      } else {
+        expect(audioUrl).toBeUndefined();
+      }
       return [speaker, text];
     });
     expect(turns).toEqual([
@@ -118,16 +124,23 @@ describe('A1 lesson 1: what the learner reads', () => {
       ['Anna', recordings['yak-vas-zvaty'].uk], ['You', recordings['mene-zvaty'].uk],
       ['Anna', recordings['duzhe-pryiemno'].uk], ['You', recordings['duzhe-pryiemno'].uk],
     ]);
-    expect(exercises.talk.map(({ audioUrl }) => audioUrl.split('/').pop())).toEqual([
-      'anna-hello.mp3', 'order-hello.mp3', 'yak-vas-zvaty.mp3', 'reply-name.mp3', 'duzhe-pryiemno.mp3', 'order-nice.mp3',
-    ]);
+    const talk = blocks.flatMap((block) => 'exercise' in block && block.exercise.kind === 'talk' ? [block.exercise] : []);
+    expect(talk).toHaveLength(1);
+    render(<DialogueBox {...talk[0]} isUkrainian={false} />);
+    const buttons = screen.getAllByRole('button');
+    expect(buttons.map((button) => button.getAttribute('aria-label'))).toEqual(
+      [0, 2, 4].map((index) => `Play line ${index + 1}: Anna — ${exercises.talk[index].text}`),
+    );
+    expect(played()).toEqual([]);
+    buttons.forEach((button) => fireEvent.click(button));
+    expect(played()).toEqual(['anna-hello.mp3', 'yak-vas-zvaty.mp3', 'duzhe-pryiemno.mp3']);
+  });
+
+  test('defect class: a recording is missing, unused, from another host or without a source', () => {
     for (const reply of [exercises.situations[2], exercises.check[4]]) {
       expect(reply.sounds[0].url).toBe('/audio/a1/lesson-01/reply-name.mp3');
     }
     expect(exercises.check[4].host?.url).toBe('/audio/a1/lesson-01/reply-question.mp3');
-  });
-
-  test('defect class: a recording is missing, unused, from another host or without a source', () => {
     const files = readdirSync(resolve(__dirname, '../../public/audio/a1/lesson-01')).sort();
     const sounds = Object.values(lesson.sounds);
     const text = [...prose, ...blocks.flatMap((block) => 'table' in block ? block.table.flat() : [])];

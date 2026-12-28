@@ -15,6 +15,7 @@ from itertools import combinations
 from pathlib import Path
 from typing import Any
 
+from scripts.a1_course.exercises import LEARNER
 from scripts.a1_course.page import CYRILLIC, EXERCISE, HEADINGS, Fault, Page
 from scripts.a1_course.sound import MEN, ONE_WORD_LINE, RATE, Turn, _letters, _sentence, conversations
 
@@ -45,8 +46,6 @@ COURSE_VOICES = {
     "Editor": "computer-Gacrux",
     "Vira": "computer-Sulafat",
 }
-LEARNER = "You"
-
 # Pitch in semitones, set on the conversations of lessons 1 to 10 on 27 December 2026; plans/a1-course/README.md has the
 # numbers. A question or an exclamation lies about RISE above a statement of the same voice.
 RISE = 2.0
@@ -233,16 +232,25 @@ def _pitch_faults(talks: list[tuple[str, list[Turn]]], about: About, dist: Path)
 
 def all_faults(page: Page, about: About, dist: Path) -> list[tuple[str, str, str]]:
     """Every fault with its rule, also those of the lessons in ``KNOWN_FAULTS``."""
-    talks = [*conversations(page)]
+    talks = iter(conversations(page))
+    dialogues = []
+    # conversations yields the DialogueBox components first, in page order, then the tables.
+    for part in page.components:
+        if part.name == "DialogueBox":
+            place, turns = next(talks)
+            if part.props.get("conversation") is False:
+                turns = [turn for turn in turns if turn.speaker != LEARNER or any(turn.addresses)]
+            dialogues.append((place, turns))
+    named = [*dialogues, *talks]
     ordered = [(p.place, lines) for p in page.components if p.name == "Order" and (lines := _ordered_lines(p.props))]
     printed = [(p.place, lines) for p in page.components for lines in _printed_exchanges(p.props, about)]
-    everywhere = [*talks, *ordered, *printed, *_nameless_table(page)]
+    everywhere = [*named, *ordered, *printed, *_nameless_table(page)]
     return [
         *((why[0], place, why[1]) for place, talk in everywhere for turn in talk if (why := _line_fault(turn, about))),
-        *_voice_faults(talks, about),
-        *_shared_faults(talks, about),
+        *_voice_faults(named, about),
+        *_shared_faults(named, about),
         *(fault for place, lines in ordered for fault in _one_voice(place, lines, about)),
-        *_pitch_faults(talks, about, dist),
+        *_pitch_faults(named, about, dist),
     ]
 
 

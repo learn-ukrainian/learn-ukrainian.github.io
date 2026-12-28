@@ -130,3 +130,8 @@ Questions for the owner: none
 | Credits | Some of the sentences are read by a computer-made voice from Google Gemini, called Zephyr. | The conversations use a computer-made voice from Google Gemini for your lines (Gacrux) and for the stranger’s lines (Puck). Leda reads the words for “metro” and “euro”. |
 
 The greeting in exercise 17 now comes between Anna’s introduction and her question. The name exchange has a recording for both lines together. In exercise 16 the learner hears the whole meeting after putting the lines in order.
+
+| Place | Before | Now |
+| --- | --- | --- |
+| Exercise 17 instruction | Listen to Anna and say your own lines aloud. | Play each of Anna’s lines, then say your next line aloud. |
+| Exercise 17 playback | Six lines have buttons and can play in sequence. | Anna’s three lines have individual buttons. Say the three lines marked “You” aloud. |

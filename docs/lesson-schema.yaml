@@ -637,8 +637,8 @@ components:
       required: []
       optional:
       - name: conversation
-        type: ItemSound
-        description: One recording of the whole dialogue. Its button takes the place of the one that plays line after line.
+        type: ItemSound | false
+        description: One recording of the whole dialogue, or false to show only individual line buttons. If omitted, recorded lines can play in sequence.
         ukrainian_text: 'true'
       - name: exchanges
         type: DialogueExchange[]
