@@ -380,3 +380,5 @@ Done on 28 December 2026. The comparison `hist16-src-dash5` and the first teache
 | 81, примітка | «pieniędzy» (у друці «pieniędy») | Знімок сторінки: Бл, с. 1059 | У книжці помилка друку. |
 
 The second teacher reading `hist16-teach-dash2` and the comparison `hist16-src-dash6` read commit `ead53c9cd1`. After them every quotation from the scanned books was read once letter by letter on the image of its page, not in the machine text: АЗР II, АЮЗР II, Архив ЮЗР VII and VIII, Bielski, Stryjkowski and Herberstein. Two words differed; both are in the last two rows.
+
+The third teacher reading `hist16-teach-dash3` and the comparison `hist16-src-dash7` read commit `b6573ad4f7`. Neither found a fault.
