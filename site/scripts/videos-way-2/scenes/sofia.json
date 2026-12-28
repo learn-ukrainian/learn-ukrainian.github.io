@@ -82,16 +82,18 @@
   "score": [
     [0.0,"Names cut into plaster","Low cellos and bass. Leave space for the first scratch, then isolated kobza notes."],
     [9.8,"The question","Let the last note ring."],
-    [13.1,"Fresco, then the cathedral at 17.78","Keep the low strings close and quiet."],
+    [13.1,"Fresco","Keep the low strings close and quiet."],
+    [17.78,"The cathedral","Leave room for the name of the cathedral."],
     [23.73,"The princess and the two princes","Solo fiddle, slow as a voice."],
     [34.45,"The chronicle opens","Thin the accompaniment."],
     [45.75,"Anna appears in translation","Leave the question suspended."],
     [49.65,"Spring of 1093","Violas and cellos take a second line."],
     [58.6,"The river floods","Build toward the shield."],
-    [61.4,"The drowned son","Let the sound recede as the shield sinks."],
-    [64.4,"The river after the shield sinks","HIGH POINT at 65.72. And his mother wept for him. No music from the end of that line until 69.98."],
-    [73.0,"Her name was never read","Hold back until the other hands appear."],
-    [77.0,"Other hands, then Alex at 78.4","Bring the melody back, warm and full."],
+    [61.32,"The drowned son","Let the sound recede as the shield sinks."],
+    [64.4,"The river after the shield sinks","High point. Leave silence after the chronicle quotation."],
+    [73.0,"The unread name on the deed","Hold back until the other hands appear."],
+    [76.85,"Other hands","Bring the melody back, warm and full."],
+    [78.4,"Alex’s inscription","Keep the prayer clear."],
     [86.1,"An empty space, the beginning of a name","Release the chord under the final scratch. Leave the address in silence."]
   ],
   "shots": [
@@ -359,5 +361,6 @@
     }
   ],
   "language": "uk",
+  "timing": "voice/timing.json",
   "script": "voice/lines.json"
 }

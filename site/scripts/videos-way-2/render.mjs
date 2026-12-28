@@ -8,6 +8,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { parseArgs } from 'node:util';
 import { launchHardenedChromium } from '../../e2e/support/hardened-browser.mjs';
+import { timeEdition } from './timing.mjs';
 import { makePlayer } from './player.mjs';
 
 const help = `Render a local illustrated film with Playwright, Chrome and ffmpeg.
@@ -100,20 +101,26 @@ function cueSheet(film, lines) {
     '',
   ];
   if (lines.length) {
-    const voices = Object.keys(lines[0].ends);
+    const peak = lines.findIndex((l) => l.highPoint);
+    if (peak >= 0 && lines[peak + 1]) {
+      guide.push(
+        `**High point at ${lines[peak].start} s.** ${lines[peak].en}`,
+        `Leave ${lines[peak].end}–${lines[peak + 1].start} s completely silent.`,
+        '',
+      );
+    }
+    const events = [
+      ...lines.map((l) => [l.start, l.end, 'Voice', l[film.language].replaceAll('́', '')]),
+      ...film.cues.map((c) => [c.start, c.end, 'Read', c.text]),
+    ].sort(([a], [b]) => a - b);
     guide.push(
-      '## Narration in seconds',
+      '## Words and pauses',
       '',
-      'All six takes share a start time. Each column gives the end time. The voice rests until the next line.',
-      'The first line starts after the opening scratch. Leave the final address free of music.',
+      'The voice rests outside the voice intervals. Leave the address unscored.',
       '',
-      '| Words | Start | ' + voices.join(' | ') + ' |',
-      '| --- | --- | ' + voices.map(() => '---').join(' | ') + ' |',
-      ...lines.map((l) => `| ${l.en} | ${l.start} | ${voices.map((v) => l.ends[v]).join(' | ')} |`),
-      '',
-      '## Text alone',
-      '',
-      ...film.cues.map((c) => `- ${c.start}–${c.end} s · ${c.text}`),
+      '| Seconds | Track | Words |',
+      '| --- | --- | --- |',
+      ...events.map(([a, b, track, words]) => `| ${a}–${b} | ${track} | ${words} |`),
       '',
     );
   }
@@ -330,9 +337,14 @@ async function main() {
       'music',
       'score',
       'script',
+      'timing',
     ])
       film[key] = picture[key];
   }
+  const script = film.script ? JSON.parse(await readFile(join(root, film.script), 'utf8')) : [];
+  const lines = film.timing
+    ? timeEdition(film, script, JSON.parse(await readFile(join(root, film.timing), 'utf8')))
+    : script;
   if (opt.voice != null) {
     const duration = execFileSync('ffprobe', [
       '-v',
@@ -386,7 +398,6 @@ async function main() {
     if (!music) throw Error('Missing music for --score');
     return scoreBoth(stem, film, music);
   }
-  const lines = film.script ? JSON.parse(await readFile(join(root, film.script), 'utf8')) : [];
   const subtitles = [...film.cues];
   if (film.narrator)
     for (const { start, end, ...row } of lines)

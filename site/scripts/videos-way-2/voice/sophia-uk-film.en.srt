@@ -1,14 +1,14 @@
 1
-00:00:01,800 --> 00:00:03,960
+00:00:01,250 --> 00:00:03,300
 A princess bought land.
 
 2
-00:00:04,260 --> 00:00:07,580
+00:00:04,350 --> 00:00:07,270
 The witnesses' names are
 scratched into this wall.
 
 3
-00:00:07,850 --> 00:00:09,670
+00:00:07,670 --> 00:00:09,370
 Hers is not here.
 
 4
@@ -16,82 +16,85 @@ Hers is not here.
 What was the princess's name?
 
 5
-00:00:13,340 --> 00:00:17,150
-The day is written:
-the thirtieth of January.
+00:00:13,460 --> 00:00:16,170
+The day is written: the
+thirtieth of January.
 
 6
-00:00:17,550 --> 00:00:18,680
+00:00:17,300 --> 00:00:18,440
 No year.
 
 7
-00:00:19,100 --> 00:00:21,260
-This is Saint Sophia, Kyiv.
+00:00:19,650 --> 00:00:21,890
+This is Saint Sophia Cathedral in Kyiv.
 
 8
-00:00:24,100 --> 00:00:27,850
-She is named after
-her husband: Vsevolod's.
+00:00:23,150 --> 00:00:26,360
+She is called
+by her husband's name: Vsevolod's.
 
 9
-00:00:29,600 --> 00:00:30,950
+00:00:27,700 --> 00:00:28,820
 Which Vsevolod?
 
 10
-00:00:31,520 --> 00:00:32,600
-There are two versions.
+00:00:29,850 --> 00:00:30,940
+There are two theories.
 
 11
-00:00:35,300 --> 00:00:41,470
+00:00:32,350 --> 00:00:39,330
 In one copy of the chronicle,
-Yaroslavych's widow is nameless too.
+the death notice for Vsevolod Yaroslavych's
+widow leaves her nameless too.
 
 12
-00:00:46,000 --> 00:00:48,730
-The name Anna comes from another copy.
+00:00:40,600 --> 00:00:44,870
+In that notice, the name Anna
+comes from another copy.
 
 13
-00:00:50,120 --> 00:00:56,060
-If she was Anna, then in the spring of
-ten ninety-three, her husband died.
+00:00:45,950 --> 00:00:52,670
+If Anna bought the land,
+then in the spring of ten ninety-three,
+her husband died.
 
 14
-00:00:58,210 --> 00:01:01,310
-Then it was her son who
-fled across the river.
+00:00:53,650 --> 00:00:59,140
+And if so, it was her son
+who drowned as he fled across the river.
 
 15
-00:01:01,700 --> 00:01:04,400
+00:00:59,650 --> 00:01:02,350
 Rostyslav drowned here.
 
 16
-00:01:05,720 --> 00:01:08,050
+00:01:03,550 --> 00:01:05,690
 And his mother wept for him.
 
 17
-00:01:09,980 --> 00:01:12,740
-Here the chronicler
+00:01:07,920 --> 00:01:10,910
+Here too, the chronicler
 did not write her name.
 
 18
-00:01:13,100 --> 00:01:17,000
-The princess's name was never read.
+00:01:11,350 --> 00:01:15,250
+No one could read her name here.
 
 19
-00:01:17,180 --> 00:01:21,340
-Centuries later Alex
-wrote here, in Armenian.
+00:01:15,600 --> 00:01:20,480
+Centuries later Alex wrote
+in this cathedral, in Armenian.
 
 20
-00:01:21,700 --> 00:01:26,330
+00:01:21,160 --> 00:01:25,640
 He asked readers to say:
 Lord, have mercy on this servant.
 
 21
-00:01:26,680 --> 00:01:27,720
+00:01:26,250 --> 00:01:27,350
 And your name?
 
 22
-00:01:28,100 --> 00:01:34,100
+00:01:27,600 --> 00:01:33,600
 Write your name and see
 whether the same one is there.

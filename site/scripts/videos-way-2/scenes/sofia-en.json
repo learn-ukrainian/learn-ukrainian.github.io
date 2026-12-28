@@ -29,9 +29,9 @@
       "start": 73.1,
       "end": 77,
       "voice": null,
-      "text": "The princess's name was never read.",
-      "lines": "The princess's name was never read.",
-      "linesUp": "The princess's name|was never read.",
+      "text": "No one could read her name here.",
+      "lines": "No one could read her name here.",
+      "linesUp": "No one could read|her name here.",
       "pos": [116,894,72],
       "up": [84,1270,84],
       "shade": 0.74

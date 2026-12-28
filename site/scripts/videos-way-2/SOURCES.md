@@ -50,7 +50,7 @@ two short excerpts from `scratch.ogg`. The other recordings belong to the origin
 ## Narration
 
 The [request](voice/sophia-voices.json) specifies four synthetic voices in Ukrainian and English.
-Gemini 3.8 Flash TTS produced the takes as 24 kHz mono audio. The effects licences above apply
+Gemini 2.5 Pro Preview TTS produced the takes as 24 kHz mono audio. The effects licences above apply
 only to the files in `sound/`. The narration WAVs and the movies stay outside the repository.
 
 ## Fonts

@@ -1,7 +1,7 @@
 # Our own videos, way 2: a director and a builder
 
 The second pilot (#14429, #14452) now ends at the [name search](https://learn-ukrainian.github.io/sophia-names/) (#14927).
-«Стіни Софії говорять» runs for 94.1 seconds with narration. The film and the music stay outside the repository.
+«Стіни Софії говорять» runs for 93.6 seconds in the Ukrainian trial and 94.1 seconds in English. The film and the music stay outside the repository.
 The [source notes](../../site/scripts/videos-way-2/SOURCES.md) identify the drawings, photographs, recordings and fonts.
 
 ## Watch and score the film
@@ -18,10 +18,10 @@ node site/scripts/videos-way-2/render.mjs --scene site/scripts/videos-way-2/scen
 
 Give the composer `cues.md` and either film. Both start at zero and run at 30 fps.
 The [scene file](../../site/scripts/videos-way-2/scenes/sofia.json) supplies the picture cues and the
-[script](../../site/scripts/videos-way-2/voice/lines.json) supplies each voice’s intervals.
+[timing table](../../site/scripts/videos-way-2/voice/timing.json) places them and the voice in the chosen language.
 Leave the silence after the chronicle quotation empty.
 
-Put the 94.1-second stereo score in `$FILMS/sophia.wav` alongside both full movies.
+Put the stereo score for that language in `$FILMS/sophia.wav` alongside both full movies.
 This command copies the picture streams and rebuilds the mix from the scratches, narration and music.
 
 ```bash
@@ -35,8 +35,8 @@ in another directory because they use the same filenames. Use the same cut for b
 Compare the Ukrainian captions and the quotation with the current public pages by running
 `node site/scripts/videos-way-2/verify-public.mjs` online. Run the offline tests with
 `node --test site/scripts/videos-way-2/*.test.mjs`. The renderer also writes `sophia.uk.vtt` or
-`sophia-en.en.vtt`. The [translated subtitles](../../site/scripts/videos-way-2/voice/) share the
-same time base. Use `--help` for stills and contact sheets. The site does not load the film.
+`sophia-en.en.vtt`. The [translated subtitles](../../site/scripts/videos-way-2/voice/) follow the
+timing of the film they translate. Use `--help` for stills and contact sheets. The site does not load the film.
 
 ## What research says, and what we did with it
 
