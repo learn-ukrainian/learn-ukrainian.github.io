@@ -442,7 +442,8 @@ def _checkout(tmp_path: Path) -> tuple[Path, dict[str, str]]:
     _write(
         root / package / "lib/deploy_extensions.sh",
         _EVENT + "deploy_agent_extensions() { lu_test_event deploy; }\n"
-        + "verify_agent_workspace() { lu_test_event deploy; }\n",
+        + "verify_agent_workspace() { lu_test_event deploy; }\n"
+        + "verify_agent_extensions() { lu_test_event deploy; }\n",
     )
     _write(root / package / "lib/claude_weekly_used.py", "print('0')\n")
     # The interpreter intercepts the rollover import by path or module name; the

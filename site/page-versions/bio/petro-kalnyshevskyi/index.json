@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/petro-kalnyshevskyi",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "d078c0270ab393b9aebefe69d3220a426e12958edaa133f0ededaeb25a6fead2"
+  },
+  "kept": []
+}

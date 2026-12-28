@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/kost-hordiyenko",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "459bbe52f5aa21e6b5b7a3ce1d9ca142914f40f0b22fff84102e51f8d24b620d"
+  },
+  "kept": []
+}

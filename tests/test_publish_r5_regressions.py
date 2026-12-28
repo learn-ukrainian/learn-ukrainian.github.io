@@ -173,6 +173,8 @@ class _recovery_Transport:
                             "headRefOid": self.head,
                             "isMergeQueueEnabled": True,
                             "id": "PR_fixture_42",
+                            "title": "change",
+                            "labels": {"totalCount": 0, "pageInfo": {"hasNextPage": False}, "nodes": []},
                             "viewerMergeHeadlineText": "change (#42)",
                             "viewerMergeBodyText": "change",
                         }
@@ -420,6 +422,8 @@ def test_merge_readiness_applies_to_public_and_private(synthetic_opsec, repo, st
                 return subprocess.CompletedProcess(args, 0, json.dumps(body), "")
             body = {"data": {"repository": {"pullRequest": {
                 "id": "PR_fixture_1", "headRefOid": "a" * 40, "isMergeQueueEnabled": True,
+                "title": "clean",
+                "labels": {"totalCount": 0, "pageInfo": {"hasNextPage": False}, "nodes": []},
                 "viewerMergeHeadlineText": "clean (#1)", "viewerMergeBodyText": "clean"}}}}
         elif args[1:4] == ["api", "--method", "GET"]:
             reads.append(args)
@@ -459,6 +463,8 @@ def test_review_contract_change_without_canary_evidence_can_merge(synthetic_opse
         elif args[1:5] == ["api", "--method", "POST", "graphql"]:
             body = {"data": {"repository": {"pullRequest": {
                 "id": "PR_fixture_1", "headRefOid": "a" * 40, "isMergeQueueEnabled": False,
+                "title": "clean",
+                "labels": {"totalCount": 0, "pageInfo": {"hasNextPage": False}, "nodes": []},
                 "viewerMergeHeadlineText": "clean (#1)", "viewerMergeBodyText": "clean"}}}}
         elif args[1:4] == ["api", "--method", "GET"]:
             if "/pulls/1/files" in args[4]:
@@ -543,7 +549,7 @@ def test_workflow_closed_names_and_inputs(fields):
         pub.publish("workflow-run", repo="unit/public", runner=lambda *a, **k: pytest.fail("send"), **fields)
 
 
-@pytest.mark.parametrize("workflow", ["ci.yml", "deploy-pages.yml", "stale-branch-cleanup.yml"])
+@pytest.mark.parametrize("workflow", ["ci.yml", "stale-branch-cleanup.yml"])
 @pytest.mark.parametrize("inputs", [None, {}])
 @pytest.mark.parametrize("entrypoint", ["publisher", "cli"])
 def test_named_workflow_run_no_inputs(workflow, inputs, entrypoint, synthetic_opsec):
@@ -565,6 +571,21 @@ def test_named_workflow_run_no_inputs(workflow, inputs, entrypoint, synthetic_op
         )
         assert result.returncode == 0
     assert calls == [["gh", "workflow", "run", workflow, "--repo", "unit/public", "--ref=main"]]
+
+
+@pytest.mark.parametrize("inputs", [None, {}])
+def test_pages_dispatch_refuses_unproved_non_site_target_before_send(inputs, synthetic_opsec):
+    def sender(*args, **kwargs):
+        pytest.fail("send")
+
+    fields = {} if inputs is None else {"inputs": inputs}
+    with pytest.raises(gate.PublishBlocked):
+        pub.publish("workflow-run", repo="unit/public", workflow="deploy-pages.yml", ref="main", runner=sender, **fields)
+
+    args = ["workflow-run", "--repo", "unit/public", "--workflow", "deploy-pages.yml", "--ref", "main"]
+    if inputs is not None:
+        args += ["--inputs", json.dumps(inputs)]
+    assert pub.main(args, runner=sender) == 2
 
 
 @pytest.mark.parametrize("workflow", ["ci.yml", "deploy-pages.yml", "stale-branch-cleanup.yml"])

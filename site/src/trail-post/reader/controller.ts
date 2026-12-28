@@ -114,7 +114,6 @@ export function initTrailPostReader(
     return () => {};
   }
 
-  let activeIndex = 0;
   let userInteracted = false;
   let pendingRafId: number | null = null;
 
@@ -137,7 +136,6 @@ export function initTrailPostReader(
     options: { focusTab?: boolean; historyMode?: 'none' | 'push' | 'replace' } = {},
   ) => {
     const safeIndex = Math.max(0, Math.min(index, panels.length - 1));
-    activeIndex = safeIndex;
 
     panels.forEach((panel, idx) => {
       const isActive = idx === safeIndex;
@@ -239,7 +237,8 @@ export function initTrailPostReader(
   const onTablistFocusOut = (event: FocusEvent) => {
     const related = event.relatedTarget as Node | null;
     if (!related || !tablist.contains(related)) {
-      setRovingFocus(activeIndex);
+      // Continue can select a different panel without a hashchange.
+      setRovingFocus(tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'));
     }
   };
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import { parseMarkdown } from './utils';
@@ -68,6 +68,11 @@ export default function Transcription({
   const [isCorrect, setIsCorrect] = useState(false);
   const [showHints, setShowHints] = useState(false);
   const [inputRef, setInputRef] = useState<HTMLTextAreaElement | null>(null);
+  const cursorTimers = useRef(new Set<ReturnType<typeof setTimeout>>());
+  useEffect(() => {
+    const timers = cursorTimers.current;
+    return () => timers.forEach((timer) => clearTimeout(timer));
+  }, []);
 
   const headerLabel = isUkrainian ? 'Транскрипція' : 'Transcription';
   const checkLabel = isUkrainian ? 'Перевірити' : 'Check';
@@ -108,10 +113,12 @@ export default function Transcription({
       setUserAnswer(newValue);
       setShowResult(false);
       // Restore focus and cursor position
-      setTimeout(() => {
+      const timer = setTimeout(() => {
+        cursorTimers.current.delete(timer);
         inputRef.focus();
         inputRef.setSelectionRange(start + char.length, start + char.length);
       }, 0);
+      cursorTimers.current.add(timer);
     } else {
       setUserAnswer(userAnswer + char);
       setShowResult(false);

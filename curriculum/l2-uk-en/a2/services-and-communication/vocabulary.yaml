@@ -34,7 +34,7 @@
   gender: f
   example: "Це бандероль для бабусі."
 - word: бланк
-  translation: form
+  translation: form to fill in
   pos: noun
   gender: m
   example: "Заповніть бланк, будь ласка."
@@ -47,17 +47,17 @@
   translation: postal code
   pos: noun
   gender: m
-  example: "Я не знаю індекс."
+  example: "Я не знаю індексу."
 - word: одержувач
   translation: recipient
   pos: noun
   gender: m
-  example: "Одержувач - моя сестра."
+  example: "Одержувач — моя сестра."
 - word: відправник
   translation: sender
   pos: noun
   gender: m
-  example: "Відправник - я."
+  example: "Відправник — я."
 - word: квитанція
   translation: receipt
   pos: noun
@@ -66,9 +66,9 @@
 - word: листоноша
   translation: mail carrier
   pos: noun
-  gender: m
-  example: "Я передам листоноші посилку."
-- word: допомагати
+  gender: common
+  example: "Наша листоноша принесла листа. Наш листоноша приніс посилку."
+- word: допомогти
   translation: to help
   pos: verb
   example: "Допоможіть мені, будь ласка."

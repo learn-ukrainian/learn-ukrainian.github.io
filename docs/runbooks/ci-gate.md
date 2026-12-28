@@ -126,7 +126,8 @@ Operator approval under the gate freeze, 2026-10-23.
 | PR changed tests and guards | PRs execute changed test files, tests that import changed files, tests that name a changed file as text, and all explicit guards; full tiers exit without duplicate execution. |
 | PR repository invariants | PR events only. Runs the marker-only `repo_wide` selection and publishes `pr-invariants-proof`; skipped on full tiers. |
 | MDX compiler checks | Every event. Runs the real MDX compiler and Chrome sandbox regressions (`-m site_toolchain`) beside Frontend. |
-| Frontend | Every event. Builds and tests the site only when the diff touches the frontend denominator. |
+| Frontend | Every event. Builds the site only when the diff touches the frontend denominator. |
+| Frontend tests | Whenever Frontend built the site. The browser suite in four parallel parts, the first with the unit tests, on that one build. |
 | Refresh pytest durations | Full tier only. Freezes one file-weight snapshot for every shard (below). |
 | pytest (1..N) | Full tier only. The full `not atlas_release and not slow and not site_toolchain` suite, split over N static shards. |
 | pytest report | Whole-run checks over every shard; records the tested tree, commit, PR and run, then the runner-normalized file durations. |
@@ -287,7 +288,12 @@ measurement proof; the driver owns the declaration dependency and observation.
 ## Frontend: one hydrate, one recorded build (#9718)
 
 The Frontend step runs `npm run hydrate` once, then
-`site/tests/helpers/ci-build-artifact.ts record` runs `astro build` once. The
+`site/tests/helpers/ci-build-artifact.ts record` runs `astro build` once, beside the
+dictionary export. The job packs `dist/`, the record and the hydrated inputs into the
+artifact `frontend-build`; each part of `Frontend tests` unpacks it over its own checkout
+of the same commit. The Playwright parts are split by `--shard`, which puts every test into
+exactly one part; `PWTEST_SHARD_WEIGHTS` (tests per part) only evens out their time. CI Gate
+requires every part unless Frontend reports that it built nothing. The
 record (under `$RUNNER_TEMP`) keeps the complete build log and exit code, writes a
 fresh nonce into `dist/`, and stores the input identity: HEAD, the tracked
 working-tree diff and the content hash of every file under `site/src/data`,
@@ -299,7 +305,8 @@ runner. Such a file is hashed after the build, listed in the record's
 changes or removes an existing input fails verification. A failed build fails
 the step at once.
 
-The generated-artifact drift check runs directly after the build. Then:
+The generated-artifact drift check runs directly after the build. Then, in the
+first part of `Frontend tests`:
 
 1. `npm run test:unit:ci` verifies the record, then runs the same Vitest
    selection and excludes as `test:unit`, without a second hydrate, with
@@ -424,6 +431,32 @@ clone fails. Both scan jobs fetch and verify the blobs of their range first and
 scan in place; see
 [secret-scanning.md](secret-scanning.md#blobless-ci-checkout-fr-58). The
 `full-history-audit` dispatch keeps a full clone.
+
+### A slow download does not end the run (#14744)
+
+A checkout normally takes 2 to 57 s. On 2026-12-26 a few took 9 to 15 minutes instead, and
+five queue runs were cancelled inside `git fetch` before any test ran. It hit the 333 MB
+shallow fetch and the 1.1 GB full one alike: git has no limit on a slow connection, so the
+fetch never failed and the three attempts built into `actions/checkout` were never used.
+
+- `ci.yml` sets `GIT_HTTP_LOW_SPEED_LIMIT` and `GIT_HTTP_LOW_SPEED_TIME`: under 1 MB/s for
+  60 s, git fails the fetch and `actions/checkout` fetches the same commit again. A shallow
+  fetch is quiet for about 17 s while GitHub packs it, so do not set the time near that.
+- `actions/checkout` does not repeat a failed `git checkout`, where a blobless clone downloads
+  its files. Every checkout step therefore also has a 3-minute limit and one second try
+  directly after it, with the same inputs. The second try can fail the job. Nothing after it
+  is repeated.
+
+In the job log, look for `Operation too slow` and for the step `Second try at the checkout`.
+To count the queue runs that still ended in a checkout since a date (at most one in fifty is
+the target):
+
+```bash
+gh run list --workflow ci.yml --event merge_group --created '>=2026-12-27' --limit 50 --json databaseId -q '.[].databaseId' | xargs -P8 -I@ gh api --paginate 'repos/learn-ukrainian/learn-ukrainian.github.io/actions/runs/@/jobs?per_page=100' -q '.jobs[]|select(any(.steps[];(.name|test("actions/checkout|Second try at the checkout")) and (.conclusion=="failure" or .conclusion=="cancelled")))|.run_id' | sort -u | wc -l
+```
+
+The count includes the Fleet security jobs, whose checkouts live in the shared workflow and
+have neither the limit nor the second try.
 
 ## Shard setup
 

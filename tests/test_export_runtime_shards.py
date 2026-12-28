@@ -1032,6 +1032,38 @@ def _version_dirs(out: Path) -> list[str]:
     return sorted(p.name for p in (out / "atlas" / "versions").iterdir() if not p.name.startswith("."))
 
 
+def test_every_row_is_rendered_once_however_deep_the_shards_split(
+    tmp_path: Path, fixture_db: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: each level of a shard trie renders its rows again, so the export takes a multiple of its time."""
+    rendered: dict[str, list] = defaultdict(list)
+
+    def count(owner: object, name: str, key: int) -> None:
+        real = getattr(owner, name)
+
+        def counted(*args: object) -> object:
+            rendered[name].append(args[key] if name != "_record" else args[key]["slug"])
+            return real(*args)
+
+        monkeypatch.setattr(owner, name, counted)
+
+    count(exporter.EntryReplay, "_record", 1)
+    count(exporter, "_replay_article_search_row", 1)
+    count(exporter, "_replay_alias_search_row", 1)
+    report = export_runtime_shards(
+        db_path=fixture_db, out_dir=tmp_path, include_decks=False, verify=True, entry_max_gzip_bytes=6_000,
+        search_max_gzip_bytes=700,
+    )
+    counts = report["counts"]
+    assert min(counts["entryShards"], counts["searchArticleShards"], counts["searchAliasShards"]) > 1
+    assert {name: len(keys) for name, keys in rendered.items()} == {
+        "_record": counts["publicRoutes"],
+        "_replay_article_search_row": counts["searchArticles"],
+        "_replay_alias_search_row": counts["searchAliases"],
+    }
+    assert all(len(set(keys)) == len(keys) for keys in rendered.values())
+
+
 _CHANGED_LIMITS = [
     {"compression_level": 6},
     {"entry_max_gzip_bytes": 6_000},
@@ -1736,3 +1768,80 @@ def _json_loads_outcome(doc: bytes) -> tuple:
     except (ValueError, ArithmeticError, RecursionError):
         return ("invalid",)
     return ("ok", json.dumps(dataclasses.asdict(expected), sort_keys=True))
+
+
+def test_unattributed_definition_in_existing_database_cannot_reach_runtime_pointer(tmp_path):
+    db = _make_source_db(tmp_path / "source.db")
+    with sqlite3.connect(db) as conn:
+        slug, raw = conn.execute("SELECT slug, payload_json FROM article_payloads WHERE is_public_route=1 LIMIT 1").fetchone()
+        entry = json.loads(raw)
+        entry["enrichment"]["definition_cards"] = [{"id": "sum20", "definitions": ["probe"]}]
+        conn.execute("UPDATE article_payloads SET payload_json=? WHERE slug=?", (json.dumps(entry), slug))
+    out = tmp_path / "runtime"
+    with pytest.raises(ExportError, match="unnamed Atlas definition"):
+        _export(db, out)
+    assert not (out / "atlas/current.json").exists()
+
+
+@pytest.mark.parametrize("raw", ["{", "null", "[]", '{"slug":1}'])
+def test_invalid_description_inventory_stops_export_before_writing_a_pointer(tmp_path, raw):
+    db = _make_source_db(tmp_path / "source.db")
+    with sqlite3.connect(db) as conn:
+        conn.execute("INSERT INTO manifest_metadata VALUES ('stage_a_descriptions', ?)", (raw,))
+    out = tmp_path / "runtime"
+    with pytest.raises(ExportError, match="Stage A description inventory"):
+        _export(db, out)
+    assert not (out / "atlas/current.json").exists()
+
+
+@pytest.mark.parametrize("target", ["search", "payload"])
+def test_unapproved_gloss_after_migration_cannot_reach_stage_a_search_or_article(tmp_path, target, monkeypatch):
+    from scripts.lexicon import source_heteronyms as sources
+
+    monkeypatch.setattr(sources, "STAGE_A_ROUTES_SHA256", sources.projection_digest([]))
+    db = _make_source_db(tmp_path / "source.db")
+    with sqlite3.connect(db) as conn:
+        conn.execute("INSERT INTO manifest_metadata VALUES ('stage_a_descriptions', '{}')")
+        conn.execute("INSERT INTO manifest_metadata VALUES ('stage_a_projection', '{}')")
+        # No approved descriptions in this fixture.
+        conn.execute("UPDATE articles SET gloss=NULL")
+        if target == "search":
+            conn.execute("UPDATE articles SET gloss='стяг'")
+        else:
+            conn.execute("UPDATE article_payloads SET payload_json=json_set(payload_json,'$.gloss','стяг')")
+    out = tmp_path / "runtime"
+    with pytest.raises(ExportError, match=r"unapproved Atlas (search )?description"):
+        _export(db, out)
+    assert not (out / "atlas/current.json").exists()
+
+
+@pytest.mark.parametrize("change", ["drop_array", "restore_translation", "rewrite_search", "missing_route"])
+def test_shards_refuse_post_migration_rewrite_of_enrolled_reading(tmp_path, monkeypatch, change):
+    from scripts.atlas.atlas_db import migrate_manifest
+    from scripts.lexicon import source_heteronyms as sources
+
+    slug = "held"
+    entry = {"url_slug": slug, "lemma": slug, "heteronyms": [], "gloss": None, "entry_type": "lemma"}
+    data = {"entries": [entry], "generated_at": "2026-01-02T03:04:05+00:00", "stage_a_descriptions": {},
+            "stage_a_projection": {slug: sources.projection_digest(entry)}}
+    monkeypatch.setattr(sources, "STAGE_A_ROUTES_SHA256", sources.projection_digest([slug]))
+    path = tmp_path / "source.json"
+    path.write_text(json.dumps(data))
+    db = tmp_path / "atlas.db"
+    migrate_manifest(path, db)
+    with sqlite3.connect(db) as conn:
+        if change == "drop_array":
+            conn.execute("UPDATE article_payloads SET payload_json=json_remove(payload_json,'$.heteronyms')")
+        elif change == "restore_translation":
+            entry["enrichment"] = {"translation": {"en": ["other"]}}
+            conn.execute("UPDATE article_payloads SET payload_json=?", (json.dumps(entry),))
+        elif change == "missing_route":
+            conn.execute("UPDATE article_payloads SET slug='other'")
+            conn.execute("UPDATE articles SET slug='other'")
+            conn.execute("UPDATE aliases SET target_slug='other'")
+        else:
+            conn.execute("UPDATE articles SET display_head='other'")
+    out = tmp_path / "runtime"
+    with pytest.raises(ExportError, match="Stage A"):
+        _export(db, out)
+    assert not (out / "atlas/current.json").exists()

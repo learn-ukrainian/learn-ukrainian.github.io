@@ -1,8 +1,10 @@
 // @vitest-environment node
 
 import Database from 'better-sqlite3';
-import { describe, expect, test, beforeAll, vi } from 'vitest';
-import { resolve } from 'node:path';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
 import {
   getAtlasPayloadCache,
   resetAtlasPayloadCacheForTests,
@@ -142,17 +144,148 @@ function deepFreeze<T>(value: T): T {
   return value;
 }
 
+const SUBSET_TABLES = [
+  'articles',
+  'manifest_metadata',
+  'article_payloads',
+  'article_provenance',
+  'aliases',
+  'related_entries',
+] as const;
+
+function copyRows(
+  target: InstanceType<typeof Database>,
+  table: (typeof SUBSET_TABLES)[number],
+  rows: Array<Record<string, unknown>>,
+): void {
+  if (rows.length === 0) return;
+  const columns = Object.keys(rows[0]!);
+  const quotedCols = columns.map((col) => `"${col.replace(/"/g, '""')}"`).join(', ');
+  const placeholders = columns.map(() => '?').join(', ');
+  const insert = target.prepare(`INSERT OR IGNORE INTO "${table}" (${quotedCols}) VALUES (${placeholders})`);
+  for (const row of rows) {
+    insert.run(...columns.map((col) => row[col]));
+  }
+}
+
+/**
+ * Copy only the tested real production fixtures (plus one real form_of route
+ * and their metadata/aliases/provenance/relations) out of atlas.db into a
+ * scratch SQLite DB, opening atlas.db strictly read-only so parallel Vitest
+ * workers never contend on writes/WAL. Reading the full ~440 MB / 27k-row
+ * catalog twice in beforeAll (getAtlasPayloadCache + SqliteAtlasDataSource)
+ * caused 5-10+ s beforeAll hook timeouts under parallel workers; full-DB parity
+ * is already covered by atlas-db-read.test.ts and the full-DB gate test below.
+ */
+function buildFixtureSubsetDb(sourceDbPath: string, targetDir: string): string {
+  const src = new Database(sourceDbPath, { readonly: true, fileMustExist: true });
+  const subsetDbPath = join(targetDir, 'atlas-subset.db');
+  const subset = new Database(subsetDbPath);
+  try {
+    subset.exec('PRAGMA foreign_keys = OFF');
+    const tablePlaceholders = SUBSET_TABLES.map(() => '?').join(', ');
+    const ddlRows = src
+      .prepare(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name IN (${tablePlaceholders})`)
+      .all(...SUBSET_TABLES) as Array<{ sql: string }>;
+    for (const row of ddlRows) {
+      subset.exec(row.sql);
+    }
+
+    copyRows(
+      subset,
+      'manifest_metadata',
+      src.prepare('SELECT * FROM manifest_metadata').all() as Array<Record<string, unknown>>,
+    );
+    copyRows(
+      subset,
+      'articles',
+      src
+        .prepare('SELECT * FROM articles WHERE slug IN (?, ?)')
+        .all(MULTIWORD_FIXTURE, LEMMA_FIXTURE) as Array<Record<string, unknown>>,
+    );
+    copyRows(
+      subset,
+      'article_payloads',
+      src
+        .prepare('SELECT * FROM article_payloads WHERE slug IN (?, ?)')
+        .all(MULTIWORD_FIXTURE, LEMMA_FIXTURE) as Array<Record<string, unknown>>,
+    );
+    copyRows(
+      subset,
+      'article_payloads',
+      src
+        .prepare(
+          `SELECT ap.*
+           FROM article_payloads ap
+           LEFT JOIN articles a ON a.slug = ap.slug
+           WHERE ap.is_public_route = 1 AND a.slug IS NULL
+           ORDER BY ap.route_order
+           LIMIT 1`,
+        )
+        .all() as Array<Record<string, unknown>>,
+    );
+    copyRows(
+      subset,
+      'aliases',
+      src
+        .prepare('SELECT * FROM aliases WHERE target_slug IN (?, ?)')
+        .all(MULTIWORD_FIXTURE, LEMMA_FIXTURE) as Array<Record<string, unknown>>,
+    );
+    copyRows(
+      subset,
+      'article_provenance',
+      src
+        .prepare('SELECT * FROM article_provenance WHERE slug IN (?, ?)')
+        .all(MULTIWORD_FIXTURE, LEMMA_FIXTURE) as Array<Record<string, unknown>>,
+    );
+    copyRows(
+      subset,
+      'related_entries',
+      src
+        .prepare('SELECT * FROM related_entries WHERE slug IN (?, ?) AND related_slug IN (?, ?)')
+        .all(MULTIWORD_FIXTURE, LEMMA_FIXTURE, MULTIWORD_FIXTURE, LEMMA_FIXTURE) as Array<Record<string, unknown>>,
+    );
+  } finally {
+    subset.close();
+    src.close();
+  }
+  // Empty search artifacts keep SqliteAtlasDataSource off the full catalog JSON
+  // even when ATLAS_ARTIFACT_SELECTION=pinned is set.
+  writeFileSync(join(targetDir, 'lexicon-search-index.json'), '[]', 'utf8');
+  writeFileSync(join(targetDir, 'lexicon-search-aliases.json'), '[]', 'utf8');
+  return subsetDbPath;
+}
+
 describe('entry_type-branched article rendering (#4385)', () => {
   let cache: AtlasPayloadCache;
-  // Building the source reads the whole atlas.db, so the file builds it once.
-  // Nothing in this file changes ATLAS_DB_PATH, and render() freezes every
-  // record it uses, so the shared source stays a read-only snapshot.
+  // Build the source once against a subset copy containing the real production
+  // rows for the fixtures this suite exercises, and freeze every rendered record
+  // so no test can mutate shared state.
   let source: SqliteAtlasDataSource;
+  let subsetDir: string | null = null;
+  let previousAtlasDbPath: string | undefined;
 
   beforeAll(() => {
+    previousAtlasDbPath = process.env.ATLAS_DB_PATH;
+    subsetDir = mkdtempSync(join(tmpdir(), 'atlas-entry-type-templates-'));
+    const subsetDbPath = buildFixtureSubsetDb(atlasDbPath, subsetDir);
+    process.env.ATLAS_DB_PATH = subsetDbPath;
     resetAtlasPayloadCacheForTests();
     cache = getAtlasPayloadCache();
-    source = new SqliteAtlasDataSource();
+    source = new SqliteAtlasDataSource({ searchArtifactsDir: subsetDir });
+  });
+
+  afterAll(() => {
+    if (previousAtlasDbPath === undefined) {
+      delete process.env.ATLAS_DB_PATH;
+    } else {
+      process.env.ATLAS_DB_PATH = previousAtlasDbPath;
+    }
+    resetAtlasPayloadCacheForTests();
+    if (subsetDir) {
+      rmSync(subsetDir, { recursive: true, force: true });
+      subsetDir = null;
+    }
   });
 
   async function render(entry: LexiconEntry | undefined, slug: string): Promise<string> {

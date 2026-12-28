@@ -25,7 +25,7 @@ ${news
     (item) => `  <entry>
     <id>${page}#${item.id}</id>
     <title>${xml(item.uk_title)} / ${xml(item.en_title)}</title>
-    <link rel="alternate" href="${SITE_ORIGIN}${item.href}" hreflang="uk"/>
+    <link rel="alternate" href="${SITE_ORIGIN}${item.href}" hreflang="${item.kind === 'a1' ? 'en' : 'uk'}"/>
     <published>${item.published}</published>
     <updated>${item.updated ?? item.published}</updated>
     <summary type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">

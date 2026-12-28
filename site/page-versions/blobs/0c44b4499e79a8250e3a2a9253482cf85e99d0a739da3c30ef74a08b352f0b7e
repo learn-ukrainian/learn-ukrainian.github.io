@@ -1,0 +1,131 @@
+{
+  "page": "a1/lesson-05",
+  "fingerprint": "sha256-v2-b64:bUUBmk4BR7lCW5Hbog0iDf-lgLVNh8oRulBB5FndiHQ",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "e68f24b7f0721f8f89c7729c0801bc934b5a7d6a6c7864b0266a3eb805141a50",
+  "model": "gemini-4-neon",
+  "date": "2026-12-27",
+  "recordings_checked": false,
+  "could_count": 25,
+  "about_plan": [
+    "The plan contrasts \"After a soft consonant the first two give just the vowel, while ї always gives two sounds\" without stating that ю and є also give two sounds at the start of a word (Правопис 2019 § 4.1). Stating the word-initial rule in the plan avoids leading the page writer to frame word-initial two-sound pronunciation as special to ї, and avoids the slightly circular \"After a soft consonant ... show that the consonant is soft\" phrasing (§ 4.2: after a consonant letter, to mark its softness).",
+    "Exercise 8 is titled \"At the exhibition\" in the plan, whereas the lesson 5 story takes place at a magazine sign-up table at a school and never mentions an exhibition.",
+    "The lesson plan (Order, Conversation, Open) still describes the repetition request (Повторі́ть, будь ла́ска.) as oral-first, and Exercises row 3 expects audio after every Exercise 3 item, whereas this build intentionally presents the request in print first and omits audio for the printed forms (including Ки́єві).",
+    "Exercise 1 starts the repetition request from print instead of orally first because the sound run has no standalone recording of Повторі́ть, будь ла́ска.; all its letters were taught in lessons 1–4 and the form and stress are verified in VESUM and ULIF, so print-first is workable while the plan and outline can note the change unless a full-request recording is sourced.",
+    "The plan’s sound table listed a different recording for живу́ (verified in VESUM and ULIF as 1sg present of жи́ти, A1); switching to the podcast episode 4 recording follows the standing sound priority and can be updated in the plan."
+  ],
+  "must": [
+    {
+      "place": "2. Six letters in the pictures (Ю Є Ї explanation)",
+      "issue": "Right after contrasting ю and є with ї, saying \"Ї always gives two sounds, even at the start of a word\" misleads a beginner into thinking ю and є do not give two sounds at the start of a word. Under Український правопис (2019) § 3 and § 4.1, я, ю, є and ї all denote two sounds (й + vowel) at the start of a word as well as after a vowel; ї differs from ю and є after a consonant, where ю and є denote one vowel sound and soften the preceding consonant (§ 4.2) while ї always denotes two sounds.",
+      "status": "repaired",
+      "proof": "The letter note says all three give two sounds at the beginning of a word and after a vowel, and shows what changes directly after a consonant. Ukrainian spelling rules (2019), §§ 3 and 4.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "2. Six letters in the pictures — Exercise 3. One letter in each word",
+      "issue": "The city name Ки́єві and country name Украї́на appear with lowercase initial letters (к и є в і, у к р а ї н а), violating Ukrainian orthography for geographical and state proper names (Український правопис 2019, § 50.1, § 50.6) and showing beginners wrong capitalisation. Because the target letters є and ї are medial lowercase letters, К and У can remain capitalised without interfering with the task.",
+      "status": "repaired",
+      "proof": "Exercise 3 preserves capital К and У from the card word in each selectable row. Ukrainian spelling rules (2019), § 50.1.",
+      "excerpt_counts": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "place": "2. Six letters in the pictures — Exercise 4. Picture labels (phone view)",
+      "issue": "In the phone view above Exercise 4, Picture 3 (the magazine) renders in the top row before Picture 2 (the wide school image on row 2), putting the pictures in visual order 1, 3, 2, 4 while the four anagram items below are unnumbered. A beginner following the pictures in reading order maps item 2 (шко́ла) to Picture 3 and item 3 (журна́л) to Picture 2.",
+      "status": "repaired",
+      "proof": "At 390 and 1280 pixels the gallery reads 1, 2, 3, 4. Each anagram repeats the matching picture number beside its recording.",
+      "before_count": [
+        1,
+        2
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "3. A label by hand > Exercise 6. Three labels (Ї ї tracing box)",
+      "issue": "In the Ї ї tracing box on the phone view, the top dashed border cuts right through both grey dots above capital Ї, clipping their top halves off. This contradicts 'Two dots sit above the top line' in Where the letters join and prevents a beginner from tracing capital Ї with both dots placed above the top line (or misleads them into squeezing the dots below the top line).",
+      "status": "repaired",
+      "proof": "The two dots are centred four units below the edge, above the rule at eight. The full pen tip fits inside the trace pad. The guide now asks the learner to lift the pen for each dot.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "3. A label by hand > Where the letters join > Ж ж (A usual mistake)",
+      "issue": "In the red ✗ drawing above this caption, the sloping cross-stroke is omitted completely, leaving both the left curve and the right curve detached from the centre stroke—not only the left curve. Saying 'The left curve has come loose' contradicts the drawing and can mislead a beginner into thinking the gap on the right side is acceptable.",
+      "status": "repaired",
+      "proof": "The red drawing leaves both sides separate. The caption now names both curves and shows how the sloping stroke crosses the centre.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "4. A pin on the map — Where Mariia lives",
+      "issue": "Factually wrong letter count: Ки́їв (К-и-ї-в) and Ки́єві (К-и-є-в-і; ULIF київ#1, Правопис 2019 § 9.1.1.г Ки́їв — Ки́єва) share only the first two letters (К, и), not three — the third letter changes from ї to є as well as adding -і. Telling a beginner who just learned ї vs є in section 2 that the first three letters stay the same contradicts the forms on the page and leads them to write *Ки́їві or conflate ї and є.",
+      "status": "repaired",
+      "proof": "ULIF 13603 gives Ки́їв and the locative Ки́єві. The lesson keeps the first two letters and stress, then identifies the changed third letter and the final і.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "5. A copy to take home — Exercise 11. Your turn at the table (Q3)",
+      "issue": "Misleading wrong-answer feedback for completing Я живу́ в …: rejecting Украї́на solely because the pin marks a city invites the wrong conclusion that *Я живу́ в Украї́на would be grammatical for the country, whereas ULIF (україна#1) requires the locative form в Украї́ні. Because Украї́на is an active word in this lesson, the feedback should also note that Украї́на is the map-label form and changes after в.",
+      "status": "repaired",
+      "proof": "The feedback distinguishes the country label from the city and explains that the country name also changes after в. ULIF 241958 gives Украї́на and the locative Украї́ні.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    }
+  ],
+  "sound_sha256": "sha256-b64:-LAf1OY934gGY04GWoPnivbDeEcYQui3c4rrBm4H8mk",
+  "sound_check_run": {
+    "run_id": "a4f4ae370f254eb7a6aad73088a3e42c",
+    "runner": "cto-snd05b"
+  },
+  "response": "{\"fingerprint\": \"sha256-v2-b64:FT91L8SEe2jtuFQo6ZSRJLtAljzB8gIXf2lL-cDs_8A\", \"plan_sha256\": \"e68f24b7f0721f8f89c7729c0801bc934b5a7d6a6c7864b0266a3eb805141a50\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"2. Six letters in the pictures (Ю Є Ї explanation)\", \"issue\": \"Right after contrasting ю and є with ї, saying \\\"Ї always gives two sounds, even at the start of a word\\\" misleads a beginner into thinking ю and є do not give two sounds at the start of a word. Under Український правопис (2019) § 3 and § 4.1, я, ю, є and ї all denote two sounds (й + vowel) at the start of a word as well as after a vowel; ї differs from ю and є after a consonant, where ю and є denote one vowel sound and soften the preceding consonant (§ 4.2) while ї always denotes two sounds.\", \"quote\": \"After a soft consonant, ю and є give just the vowel and show that the consonant is soft. Ї always gives two sounds, even at the start of a word.\"}, {\"place\": \"2. Six letters in the pictures — Exercise 3. One letter in each word\", \"issue\": \"The city name Ки́єві and country name Украї́на appear with lowercase initial letters (к и є в і, у к р а ї н а), violating Ukrainian orthography for geographical and state proper names (Український правопис 2019, § 50.1, § 50.6) and showing beginners wrong capitalisation. Because the target letters є and ї are medial lowercase letters, К and У can remain capitalised without interfering with the task.\", \"quote\": \"к и є в і / у к р а ї н а\"}, {\"place\": \"2. Six letters in the pictures — Exercise 4. Picture labels (phone view)\", \"issue\": \"In the phone view above Exercise 4, Picture 3 (the magazine) renders in the top row before Picture 2 (the wide school image on row 2), putting the pictures in visual order 1, 3, 2, 4 while the four anagram items below are unnumbered. A beginner following the pictures in reading order maps item 2 (шко́ла) to Picture 3 and item 3 (журна́л) to Picture 2.\", \"quote\": \"Follow the picture numbers. Listen and put the letters of each label in order.\"}], \"could\": [{\"place\": \"1. At the sign-up table — Exercise 1. The words Mariia missed\", \"issue\": \"The heading \\\"The words Mariia missed\\\" fits only question 2 (Як вас зва́ти?); question 1 is Mariia’s own request and question 3 is the editor’s thanks after receiving the details.\"}, {\"place\": \"2. Six letters in the pictures — In print and by hand (alphabet cards)\", \"issue\": \"On phone view, the two dots above the handwritten capital Ї in the Ї ї card are slightly clipped at the top edge of the box; adding top padding would keep both dots fully visible.\"}, {\"place\": \"2. Six letters in the pictures — Exercise 3. One letter in each word\", \"issue\": \"On phone view, the seven-letter rows (у к р а ї н а and ч о л о в і к) wrap a single orphan letter tile onto a second line; tighter tile spacing would keep each word intact on one line.\"}, {\"place\": \"2. Six letters in the pictures (opening illustration)\", \"issue\": \"The ram-and-schoolbooks print sits directly above the map/Ukraine/Kyiv paragraph rather than near шко́ла, making its connection to the text less immediate than apples-and-jug before ї́жа.\"}], \"about_plan\": [{\"place\": \"One point (Ю, Є, Ї)\", \"issue\": \"The plan contrasts \\\"After a soft consonant the first two give just the vowel, while ї always gives two sounds\\\" without stating that ю and є also give two sounds at the start of a word (Правопис 2019 § 4.1). Stating the word-initial rule in the plan avoids leading the page writer to frame word-initial two-sound pronunciation as special to ї, and avoids the slightly circular \\\"After a soft consonant ... show that the consonant is soft\\\" phrasing (§ 4.2: after a consonant letter, to mark its softness).\"}]}\n{\"fingerprint\": \"sha256-v2-b64:FT91L8SEe2jtuFQo6ZSRJLtAljzB8gIXf2lL-cDs_8A\", \"plan_sha256\": \"e68f24b7f0721f8f89c7729c0801bc934b5a7d6a6c7864b0266a3eb805141a50\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"3. A label by hand > Exercise 6. Three labels (Ї ї tracing box)\", \"issue\": \"In the Ї ї tracing box on the phone view, the top dashed border cuts right through both grey dots above capital Ї, clipping their top halves off. This contradicts 'Two dots sit above the top line' in Where the letters join and prevents a beginner from tracing capital Ї with both dots placed above the top line (or misleads them into squeezing the dots below the top line).\", \"quote\": \"Two dots sit above the top line.\"}, {\"place\": \"3. A label by hand > Where the letters join > Ж ж (A usual mistake)\", \"issue\": \"In the red ✗ drawing above this caption, the sloping cross-stroke is omitted completely, leaving both the left curve and the right curve detached from the centre stroke—not only the left curve. Saying 'The left curve has come loose' contradicts the drawing and can mislead a beginner into thinking the gap on the right side is acceptable.\", \"quote\": \"A usual mistake. The left curve has come loose. The sloping stroke reaches from one curve to the other.\"}], \"could\": [{\"place\": \"3. A label by hand > Where the letters join > Ї ї\", \"issue\": \"In the Ї and ї stroke diagrams, the two dots appear only as red start-dots (no blue ink dots) with arrows 2 and 3 pointing inward toward each other (→ • and • ←), which sits awkwardly with the legend 'The numbered arrows show the way of the pen.' Showing blue dots with numbered tap labels would be clearer.\"}, {\"place\": \"3. A label by hand > Exercise 6. Three labels\", \"issue\": \"Calling the exercise 'Three labels' is slightly loose because one of the three traced words (дякую / Дя́кую!) is thanks rather than a picture label, and the final prompt 'Word to copy — їжа' sits under 'Write їжа from memory on the empty line' (wording like 'Write from memory — їжа' avoids mixing copying with writing from memory).\"}, {\"place\": \"3. A label by hand > Where the letters join\", \"issue\": \"Card headers show only print ('Ю ю in print', etc.) without repeating italics beside them (though italics are shown in section 2), and naming the lesson words in the чо (чоловік) and шк (школа) join captions would match the helpful word links on єв, їж and жа.\"}, {\"place\": \"3. A label by hand > Exercise 5. Print and pen (item 4 feedback)\", \"issue\": \"'ш has three long strokes.' is slightly loose for small ш, which stays between the writing line and the middle line; wording like item 5's 'All three strokes of ш reach the writing line.' is more precise.\"}]}\n{\"fingerprint\": \"sha256-v2-b64:FT91L8SEe2jtuFQo6ZSRJLtAljzB8gIXf2lL-cDs_8A\", \"plan_sha256\": \"e68f24b7f0721f8f89c7729c0801bc934b5a7d6a6c7864b0266a3eb805141a50\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"4. A pin on the map — Where Mariia lives\", \"issue\": \"Factually wrong letter count: Ки́їв (К-и-ї-в) and Ки́єві (К-и-є-в-і; ULIF київ#1, Правопис 2019 § 9.1.1.г Ки́їв — Ки́єва) share only the first two letters (К, и), not three — the third letter changes from ї to є as well as adding -і. Telling a beginner who just learned ї vs є in section 2 that the first three letters stay the same contradicts the forms on the page and leads them to write *Ки́їві or conflate ї and є.\", \"quote\": \"Ки́їв becomes Ки́єві. The first three letters stay the same, and the stress stays on и.\"}, {\"place\": \"5. A copy to take home — Exercise 11. Your turn at the table (Q3)\", \"issue\": \"Misleading wrong-answer feedback for completing Я живу́ в …: rejecting Украї́на solely because the pin marks a city invites the wrong conclusion that *Я живу́ в Украї́на would be grammatical for the country, whereas ULIF (україна#1) requires the locative form в Украї́ні. Because Украї́на is an active word in this lesson, the feedback should also note that Украї́на is the map-label form and changes after в.\", \"quote\": \"Украї́на (feedback: Украї́на names the country. The pin marks a city.)\"}], \"could\": [\"4. A pin on the map — Exercise 7: On mobile the two fill-in-the-blank rows inside the card are unnumbered bare blanks without 1./2. or Я живу́ в, so the learner has to look back up above the card to tell which gap is which.\", \"4. A pin on the map — Where Mariia lives: \\\"For Kyiv you already have the whole phrase, в Ки́єві.\\\" would be clearer as the whole sentence Я живу́ в Ки́єві., since в fits specifically after the vowel at the end of живу́ (Правопис 2019 § 23.2.6; section 6 explains в/у, but keeping в tied to живу́ avoids locking in в after consonants).\", \"5. A copy to take home — intro: \\\"The little word і joins their names.\\\" sounds slightly juvenile for an adult learner (plain \\\"The word і\\\" is cleaner); a short note that the dash — stands where English has \\\"are\\\" in Андрі́й і Марі́я — дру́зі. would also help before lesson 8.\", \"5. A copy to take home — Exercise 11 (Q1): The feedback on Будь ла́ска. (\\\"This is the reply to someone else’s thanks.\\\") fits Q4 well, but in Q1 the learner is asking for repetition; noting that Будь ла́ска. alone just means \\\"please\\\"/\\\"you’re welcome\\\" and needs Повторі́ть to ask someone to repeat avoids implying it only replies to thanks (ULIF ласка#1).\", \"5. A copy to take home — Exercise 11 (Q3): The prompt says \\\"The pencil points to the map.\\\", but the cropped picture beneath it shows only the map and pin with no pencil.\"], \"about_plan\": [\"Exercise 8 is titled \\\"At the exhibition\\\" in the plan, whereas the lesson 5 story takes place at a magazine sign-up table at a school and never mentions an exhibition.\"]}\n{\"fingerprint\": \"sha256-v2-b64:FT91L8SEe2jtuFQo6ZSRJLtAljzB8gIXf2lL-cDs_8A\", \"plan_sha256\": \"e68f24b7f0721f8f89c7729c0801bc934b5a7d6a6c7864b0266a3eb805141a50\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"6. Words from the magazine > In a dictionary\", \"issue\": \"The adverb ду́же ('very') sits inside the same four-item button list immediately after the paragraph introducing verb infinitives ('This dictionary form of a verb is called the infinitive.'). Separating ду́же from the three verbs (жи́ти, повтори́ти, дя́кувати) — for example grouping it with в, у and і, й under a brief label — would avoid bundling a non-verb under the infinitive note.\", \"quote\": \"This dictionary form of a verb is called the infinitive. - жи́ти to live - повтори́ти to repeat - дя́кувати to thank - ду́же very\"}, {\"place\": \"6. Words from the magazine > In a dictionary\", \"issue\": \"The note below the two-row table (в, у and і, й) explains only в, у and leaves і, й unexplained even though й never appears as a standalone word meaning 'and' in Lesson 5 (only as a sound in section 2). Also, saying в fits 'between the vowel at the end of the first word and the consonant at the start of the next' is true for живу́ в Ки́єві (Правопис 2019 § 23.2.6), but naming the following consonant could nudge an attentive beginner to assume в requires a following consonant (whereas в also occurs before vowels, § 23.2.1, and у is used before в, ф, and clusters such as льв-, § 23.1.5). Briefly noting that Ukrainian chooses between в/у and і/й for smooth pronunciation and that the full pattern comes later would be clearer.\", \"quote\": \"Both в and у can mean “in”. In живу́ в Ки́єві, в fits between the vowel at the end of the first word and the consonant at the start of the next.\"}, {\"place\": \"6. Words from the magazine > People and places\", \"issue\": \"хліб ('bread') is neither a person nor a place; moving it into On the page beside ї́жа ('food') and the drawing of the loaf, or broadening the heading to 'People, places and things', would match its category.\", \"quote\": \"### People and places ... - хліб bread\"}, {\"place\": \"6. Words from the magazine > At the table\", \"issue\": \"Будь ла́ска. is glossed only as 'You’re welcome.' (matching its dialogue position after Ду́же дя́кую!), even though section 5 just taught both uses. Adding 'please' (e.g. 'You’re welcome. / Please.') would make it more complete as a standalone dictionary line.\", \"quote\": \"Будь ла́ска. You’re welcome.\"}, {\"place\": \"6. Words from the magazine > On the page\", \"issue\": \"Minor visual continuity quirk: the open magazine spread handed to Mariia already shows the portrait of Andrii and Mariia on its left page, even though the caption below says they will choose a picture of their own over lunch.\", \"quote\": \"There’s a surprise on the food page. The loaf in the picture looks just like Andrii’s. Over lunch the friends will choose a picture of their own.\"}], \"about_plan\": []}\n{\"fingerprint\": \"sha256-v2-b64:tYSWRXe7sr0FUa4sg_KmYXdqJw0YcR2-V2YpV0lNRUI\", \"plan_sha256\": \"e68f24b7f0721f8f89c7729c0801bc934b5a7d6a6c7864b0266a3eb805141a50\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"2. Six letters in the pictures — Exercise 3. One letter in each word (phone view)\", \"issue\": \"On a 430px phone screen, the two seven-letter words (У к р а ї н а and ч о л о в і к) wrap their final letter tile onto a second line by itself; slightly tighter tile sizing or spacing would keep every word on a single line.\"}, {\"place\": \"2. Six letters in the pictures (phone view)\", \"issue\": \"Trailing punctuation after inline audio buttons occasionally wraps onto the next line by itself (for example, the comma before 'Kyiv.' after Ки́їв); keeping punctuation attached to the audio pill would improve phone readability.\"}], \"about_plan\": [\"The lesson plan (Order, Conversation, Open) still describes the repetition request (Повторі́ть, будь ла́ска.) as oral-first, and Exercises row 3 expects audio after every Exercise 3 item, whereas this build intentionally presents the request in print first and omits audio for the printed forms (including Ки́єві).\"]}\n{\"fingerprint\": \"sha256-v2-b64:tYSWRXe7sr0FUa4sg_KmYXdqJw0YcR2-V2YpV0lNRUI\", \"plan_sha256\": \"e68f24b7f0721f8f89c7729c0801bc934b5a7d6a6c7864b0266a3eb805141a50\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}\n{\"fingerprint\": \"sha256-v2-b64:tYSWRXe7sr0FUa4sg_KmYXdqJw0YcR2-V2YpV0lNRUI\", \"plan_sha256\": \"e68f24b7f0721f8f89c7729c0801bc934b5a7d6a6c7864b0266a3eb805141a50\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}\n{\"fingerprint\": \"sha256-v2-b64:tYSWRXe7sr0FUa4sg_KmYXdqJw0YcR2-V2YpV0lNRUI\", \"plan_sha256\": \"e68f24b7f0721f8f89c7729c0801bc934b5a7d6a6c7864b0266a3eb805141a50\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Exercise 12, item 1 (по́друга feedback): 'По́друга names one friend, Mariia.' could say 'one female friend, Mariia' to echo the dictionary gloss just above it.\", \"Section 6, At the table (phone layout): the English glosses for the two print-only rows ('Could you say that again, please?' and 'I live in Kyiv.') sit slightly further right than those of the audio-button rows above and below; aligning the English column would tidy the phone view.\", \"Voices and pictures: Anna Ohoiko's list puts '“man”' in quotation marks unlike the other single-word glosses (woman, magazine, school, food, bread, village) and does not explicitly mention 'very' (ду́же, which has a play button under Short words).\"]}\n{\"fingerprint\": \"sha256-v2-b64:bUUBmk4BR7lCW5Hbog0iDf-lgLVNh8oRulBB5FndiHQ\", \"plan_sha256\": \"e68f24b7f0721f8f89c7729c0801bc934b5a7d6a6c7864b0266a3eb805141a50\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Exercise 1 (Three lines at the table): the instruction tells the learner to read the request in item 1 but does not mention listening to items 2 and 3, which play audio without printed Ukrainian; adding that the learner listens to the next two lines would make the mixed format explicit.\", \"Voices and pictures: the new link on “I live” points to episode 4 and matches the surrounding credit style, though naming the podcast episode in the visible text would also identify it without hovering the link or in print.\"], \"about_plan\": [\"Exercise 1 starts the repetition request from print instead of orally first because the sound run has no standalone recording of Повторі́ть, будь ла́ска.; all its letters were taught in lessons 1–4 and the form and stress are verified in VESUM and ULIF, so print-first is workable while the plan and outline can note the change unless a full-request recording is sourced.\", \"The plan’s sound table listed a different recording for живу́ (verified in VESUM and ULIF as 1sg present of жи́ти, A1); switching to the podcast episode 4 recording follows the standing sound priority and can be updated in the plan.\"]}\n",
+  "response_sha256": "85259168476c69ba284e95cdbde053d869027492695c71715c26d09835f51d77",
+  "verdicts": {
+    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14795#issuecomment-8115921825",
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14795#issuecomment-8117782721"
+  },
+  "must_count": 7,
+  "before_fingerprint": "sha256-v2-b64:FT91L8SEe2jtuFQo6ZSRJLtAljzB8gIXf2lL-cDs_8A",
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "reviewer": "gemini-4-neon",
+  "recorded_at": "2026-12-27T02:14:14Z",
+  "step_timestamps": {
+    "sources": "2026-12-24T23:38:03Z",
+    "plan": "2026-12-27T00:38:56Z",
+    "write": "2026-12-27T01:37:09Z",
+    "edit": "2026-12-27T02:09:04Z",
+    "teacher_read": "2026-12-27T02:14:14Z",
+    "teacher_repairs": "2026-12-27T08:13:01Z",
+    "teacher_reread": "2026-12-27T08:47:43Z",
+    "auto_checks": "2026-12-27T09:39:52Z",
+    "ukrainian_check": "2026-12-27T08:30:46Z",
+    "final_read": "2026-12-27T10:15:08Z",
+    "publish": "2026-12-27T10:16:34Z"
+  }
+}

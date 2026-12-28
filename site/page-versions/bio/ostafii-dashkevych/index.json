@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/ostafii-dashkevych",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "3a974e357d119ea23aea14976bd8bdcd1a4333d435f35f16e0a1e4e719c6bc07"
+  },
+  "kept": []
+}

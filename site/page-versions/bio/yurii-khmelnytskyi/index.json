@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/yurii-khmelnytskyi",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "c1ea17a460495835296120d0cceb6ab8ceebb7f236741ae4432a8a8ce444f9f9"
+  },
+  "kept": []
+}

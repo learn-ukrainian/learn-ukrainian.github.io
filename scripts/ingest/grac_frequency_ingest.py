@@ -27,11 +27,14 @@ if __package__ in {None, ""}:
 
 from lu_machinery.storage.topology import is_network_filesystem_path
 
+from scripts.lib.request_identity import build_user_agent
 from scripts.rag.source_query import GRAC_BASE, GRAC_CORPUS, grac_db_path
 
-USER_AGENT = (
-    "learn-ukrainian-grac-frequency/1.0 (noncommercial educational; resumable wordlist snapshot; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+USER_AGENT = build_user_agent(
+    "learn-ukrainian-grac-frequency",
+    "1.0",
+    "noncommercial educational",
+    "resumable wordlist snapshot",
 )
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS items (

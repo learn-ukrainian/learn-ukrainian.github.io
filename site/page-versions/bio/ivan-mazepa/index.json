@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/ivan-mazepa",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "34d1518ed2d12cfea05b9649eb1319e9b80161a5d39b3575216d7411cae749aa"
+  },
+  "kept": []
+}

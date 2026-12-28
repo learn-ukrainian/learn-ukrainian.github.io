@@ -2,15 +2,12 @@
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
-import { unified } from '@astrojs/markdown-remark';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import { retired as retiredBiographies } from './src/data/bio/retired.mjs';
 import { retired as retiredHistory } from './src/data/history/retired.mjs';
-import remarkDirective from 'remark-directive';
-import remarkGfm from 'remark-gfm';
 import {
   atlasArtifactSelectionPlugin,
   installSelectedBrowseShards,
@@ -23,12 +20,9 @@ import {
   getTrailPostPreviewPaths,
   resolveTrailPostMode,
 } from './src/lib/trail-post-mode.mjs';
-import remarkAdmonitions from './plugins/remark-admonitions.mjs';
+import { siteMarkdown } from './plugins/mdx-compile-cache.mjs';
 import { rawAtlasShardTransport } from './plugins/raw-atlas-shard-transport.mjs';
-import vocabEtymologyLinker from './plugins/vocab-etymology-link.mjs';
 
-const remarkPlugins = [remarkDirective, remarkAdmonitions, remarkGfm, vocabEtymologyLinker];
-const markdownProcessor = unified({ remarkPlugins });
 const starlightRoot = fileURLToPath(new URL('.', import.meta.url));
 const starlightNodeModules = realpathSync(fileURLToPath(new URL('./node_modules', import.meta.url)));
 
@@ -55,6 +49,8 @@ const redirects = {
   ...Object.fromEntries(legacyFolkRedirects.readings.map((slug) => [`/readings/${slug}`, '/readings/'])),
   '/lexicon/practice': '/practice/',
   '/words-of-the-day/practice': '/practice/',
+  '/preview/a1-entrance-way': '/a1/',
+  '/preview/a1-lesson-01': '/a1/lesson-01/',
   '/lexicon/проєк': '/lexicon/проєкт/',
   '/lexicon/%D0%BF%D1%80%D0%BE%D1%94%D0%BA': '/lexicon/проєкт/',
   ...hiddenTrackRedirects,
@@ -173,7 +169,7 @@ export default defineConfig({
   compressHTML: true,
 
   markdown: {
-    processor: markdownProcessor,
+    processor: siteMarkdown(),
   },
 
   // Prevent duplicate React instances (SSR + client hydration)
@@ -199,6 +195,17 @@ export default defineConfig({
   },
 
   integrations: [
+    {
+      name: 'reader-covers',
+      hooks: {
+        'astro:config:setup': ({ config, injectRoute }) => {
+          injectRoute({
+            pattern: '/covers/[...story].webp',
+            entrypoint: new URL('trail-post/entrance/cover.ts', config.srcDir),
+          });
+        },
+      },
+    },
     {
       // public/ carries the committed browse shards into dist/; a pinned build ships its own (#12527).
       name: 'atlas-pinned-browse-shards',

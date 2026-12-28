@@ -36,12 +36,15 @@ from starlette.routing import Mount, Route, WebSocketRoute
 
 from . import tracking_issues
 from .mutation_recipes import (
+    PAGE_PARAMS,
+    PAGE_REQUESTS,
     RECIPES,
     REFUSAL_RECIPES,
     RETIRING_ROUTE_KEYS,
     MutationEnv,
     MutationRecipe,
     Prepared,
+    prepare_page_store,
 )
 
 HTTP_METHODS = frozenset({"DELETE", "GET", "PATCH", "POST", "PUT"})
@@ -668,6 +671,19 @@ def _record_for(operation: Operation, openapi_by_key: Mapping[str, Any]) -> Exer
 
     if operation.method in MUTATION_METHODS:
         return _mutation_record(operation, path_values, statuses)
+
+    if operation.key == f"GET {PAGE_REQUESTS}":
+        return ExerciseRecord(
+            method=operation.method,
+            path_template=operation.path_template,
+            classification="read",
+            fixture="isolated",
+            path_values=PAGE_PARAMS,
+            reason="reads receipts from an empty fixture Fleet inbox",
+            setup=prepare_page_store,
+            loopback=True,
+            expected_statuses=(200,),
+        )
 
     exact = EXACT_READ_OUTCOMES.get(operation.key)
     if exact is not None:
