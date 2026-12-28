@@ -46,3 +46,27 @@ The word list uses the earliest course recordings where the same words recur. Th
 | &#124; Повторі́ть, будь ла́ска. &#124; Could you say that again, please? &#124;<br>&#124; Я живу́ в Ки́єві. &#124; I live in Kyiv. &#124; | Повторі́ть, будь ла́ска. Could you say that again, please?<br>Я живу́ в Ки́єві. I live in Kyiv.<br>Ось, будь ла́ска. Here you are.<br>Ду́же приє́мно! Nice to meet you! |
 | &#124; жи́ти &#124; to live &#124;<br>&#124; повтори́ти &#124; to repeat &#124;<br>&#124; дя́кувати &#124; to thank &#124; | жи́ти to live<br>повтори́ти to repeat<br>дя́кувати to thank |
 | Anna Ohoiko of Ukrainian Lessons reads the greetings, the name exchange, “man” and thanks, to repeat, school and friends, food, bread, village, “I live” and Ukraine. The alphabet videos are hers too.<br>For the Shtooka Project, Halia Raptova reads у, woman and magazine. Zhenia Muzyka reads Mariia. Nicolas Vion recorded them. CC BY 3.0 US.<br>Some of the sentences are read by two computer-made voices from Google Gemini, called Leda and Zephyr. | Anna Ohoiko of Ukrainian Lessons reads the greetings, the name exchange, “man” and thanks, to repeat, friends, food, bread and school and village. © Ukrainian Lessons. The alphabet videos are hers too.<br>For the Shtooka Project, Halia Raptova reads у, і, woman, magazine, very and to thank. Zhenia Muzyka reads Andrii, Mariia and Ukraine. Nicolas Vion recorded them. CC BY 3.0 US.<br>For Lingua Libre, UnconcernedCape reads to live ( CC0 1.0).<br>The editor speaks with Gacrux and Mariia with Leda. Leda also reads the examples. Both are computer-made voices from Google Gemini. |
+
+## Draft of 1.2, the approved scenes and new sounds
+
+This section wins over the ones above. The owner of the course chose both scenes. `plan.md` has them with their models.
+
+| Place | Before | Now | Why |
+| --- | --- | --- | --- |
+| Opening | A local magazine wants pictures of the neighbourhood. | Mariia comes back from seeing Vira. The magazine collects pictures from all over Ukraine, and the school is taking part. | Lesson 4 ends with Vira. Lessons 6 and 8 tell of the same magazine. |
+| Exercise 1, question 3 | «Дя́кую!» | «Дя́кую! Ось журна́л.», and the question asks what the editor says first | The learner hears the whole line. |
+| The map in part 2 | Mariia points to the pin by the river. | Others have pins. She finds the city and gets her answer ready. | Her pin goes in only after her answer. |
+| Part 4 | The pin was in the map before anyone asked. | «Де ви живете́?» and its answer stand first, then the pin. | The question gives the answer a reason. |
+| Before the conversation | Ду́же дя́кую! was explained after it. | It stands before it with its meaning. | First the words, then the whole. |
+| The conversation | Thirteen buttons. «Мене́ зва́ти Марі́я. Я живу́ в Ки́єві.», «Ось, будь ла́ска.» and «Будь ла́ска.» after the thanks | Nine lines, with «Де ви живете́?» and «Ось журна́л.» | The scene as approved. |
+| After the conversation | Three uses of будь ла́ска | “please” in Mariia’s request | The editor no longer says it. |
+| The caption about the two friends | Before the conversation | Beside the words for friends in the last part | The main passage has room for 40 Ukrainian words. The caption has no part in the scene. |
+| Exercise 10 | Four cards from the editor’s greeting on | The page gives the editor’s greeting as the first line. Four cards follow, with Іри́на. | The scene as approved. Two cards with «До́брий день!» could not be told apart. |
+| Exercise 11 | The short phrases sounded after the answer. “The editor points to the map.” | Mariia’s whole lines from the scene. “The editor asks Де ви живете́?” | The question comes from the conversation. |
+| Word list | — | «Де ви живете́?» and «Дя́кую! Ось журна́л.» | Two new lines to use. «Ось, будь ла́ска.» stays for lesson 9. |
+| Last page | “a picture of their own” | “pictures of their own” | In lesson 6 the magazine wants two. |
+| Button for the whole conversation | Above the lines | Below the lines | The learner hears each line alone first. |
+| Voices | Anna Ohoiko, four other people and the computer voices | Anna Ohoiko and the computer voices Gacrux and Leda | жі́нка is Anna Ohoiko’s now. |
+
+- The answers in all twelve exercises stay the same except for the order of the lines in exercise 10.
+- The sounds of the two scenes are recorded separately and come with the next change of this lesson.
