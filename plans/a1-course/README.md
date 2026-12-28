@@ -114,13 +114,16 @@ the unit sequence, and the grammar and words taught earlier.
 
 Keep recordings by people. Look first for Anna Ohoiko, then on Wikimedia Commons.
 When no suitable human recording serves, use [Google Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation).
-Record a conversation with `gemini-3.8-flash-tts`, two speakers in one take. Use
-`gemini-3.8-flash-lite-tts` for standalone phrases and words. The two older preview models
-retire on 30 January 2027. Use the current models for all new recordings.
+Order one take of each whole conversation with `gemini-2.5-flash-preview-tts`. Gacrux sounds like a man on the 3.8 models.
+Use `gemini-3.8-flash-tts` for standalone words and phrases by Leda, Puck or Sulafat. With one speaker, the 2.5 model sometimes reads the directions aloud.
+For a standalone Gacrux word or phrase, use `gemini-2.5-flash-preview-tts` and order two takes.
+Gacrux usually sounds like a man beside Puck, as in lessons 1, 2 and 9. She sounds right beside Leda or Sulafat.
+In a scene with Gacrux, use Leda or Sulafat for an unnamed “You”, visitor or child. Use Leda for an unnamed “You” speaking to Puck.
+When Nina must speak with Andrii, order three whole takes and have the listener choose.
+[Google lists 30 January 2027](https://aistudio.google.com/docs/deprecations#audio-preview-models) as the earliest shutdown for the 2.5 preview TTS models.
+Record lessons 1–17 before then. Look for a new voice for Nina in January for later lessons.
+
 Keep the same voice for each person throughout A1.
-Use Leda for Olena, Mariia, Mum, single words and phrases. Use Gacrux for Nina, the magazine
-editor and “You” as a woman. Use Puck for Andrii, Dad, other men and “You” as a man.
-Use Sulafat for Vira and, in lesson 10, for Nina Melnyk.
 To tell two people in a scene apart with your eyes closed, choose voices at least three semitones
 apart or a man and a woman. Gacrux is 6.5 semitones below Leda. Zephyr and Leda have the same pitch.
 Use a new voice only after the course owner has heard a sample. Add the choice to the table
@@ -135,6 +138,11 @@ sounds sad or flat, even if the words and stress pass. Never use HolosTTS for A1
 | Dad | Puck | Speak with a warm, gently amused smile as you look at a family photo together. |
 | Mariia | Leda | Sound friendly and interested as you work something out with a classmate. |
 | Andrii | Puck | Sound cheerful and encouraging as you share a discovery with a classmate. |
+| Mum | Leda | Speak warmly as you help someone in the family. |
+| Exercises | Leda | Speak clearly and encouragingly to a beginner. |
+| Magazine editor | Gacrux | Speak with warm interest as you meet someone new. |
+| Other named men | Puck | Speak warmly and clearly in keeping with the scene. |
+| Vira, Nina Melnyk | Sulafat | Speak with friendly interest as you get to know someone. |
 
 Read the scene to identify the speaker. If the line needs a particular delivery, add a
 short cue after the opening sentence, such as “Greet a friend you’re delighted to see”
@@ -142,8 +150,8 @@ or “Ask with a hint of surprise.” Finish with the shared instruction below.
 
 > Speak natural standard Ukrainian, clearly and a little slowly for beginners. Keep the marked stress. Let questions rise on the word in focus and statements fall. Pause briefly between sentences. Say only the supplied text.
 
-Follow the [recording instructions](../../docs/runbooks/computer-voice.md) to prepare the scene or `lines.json`,
-credit the voices and check the returned MP3s. Keep the lesson’s spelling, stress marks and punctuation
+Follow the [ordering instructions](../../docs/runbooks/computer-voice.md#2-order-a-whole-conversation) to prepare the scene or `lines.json`.
+Use the [listening checklist](../../docs/runbooks/computer-voice.md#4-check-each-take) before installation. Keep the lesson’s spelling, stress marks and punctuation
 in a separate text field. For a question and its answer on one button, one reader says both with a short pause.
 
 Keep a `recordings.tsv` beside `voices.tsv` in the plan folder for the lesson that owns the MP3.
@@ -156,13 +164,13 @@ promise and the lesson just taught? A greeting and thanks alone won’t practise
 
 ### A conversation in one take
 
-1. The two voices record a whole conversation in one take, `NAME-1.wav`; a second try is `NAME-2.wav`. A phrase is a conversation with one line.
+1. Number the raw takes `NAME-1.wav`, `NAME-2.wav` and so on. The cutter treats a standalone phrase as one line.
 2. `python -m scripts.a1_course.takes JOBS.json FOLDER OUT` cuts every take. It needs the letter model that the sound check uses, in the cache of the machine.
 3. The model hears when each letter of the known text is spoken. The cut lies in the longest quiet between two lines, never in a pause inside a line.
 4. `OUT/lesson-NN/` gets the whole take as `conversation-NAME.mp3` and each line as `FILE.mp3`: 24 kHz, 96 kbit/s, speech at −19 dB, one gain for the whole take, up to 60 ms of its own quiet before a line and 200 ms after it. Nothing is joined, stretched or faded.
 5. A take is refused, writes no file and is recorded again when a line or word is missing, doubled or too much, a line is much too short or long, a woman clearly speaks for a man or a man for a woman, or less than 100 ms of quiet lies between two lines. Nobody repairs it by hand.
 6. `OUT/takes.jsonl` says for each take: ok, refused or unclear, why, the cuts, how sure each cut is (0 to 1), the middle pitch of each line, and in `listen` what a person should hear again.
-7. Of two good takes the one with fewer doubts and surer cuts is used; `--take NAME=2` chooses by hand, but never a refused take. A take in which a man may speak for a woman, or a woman for a man, is unclear: it is used only by hand, when somebody has listened to it.
+7. Prefer the good take with fewer doubts and surer cuts unless the ordering rules call for the listener to choose. Use `--take NAME=2` to choose by hand. Refused takes are never used. An unclear take needs a listener’s approval and manual selection.
 8. `--listen DIR` packs the takes in use for a listener, up to seven files in a pack, with `lines.md`, which also names the doubts. `--check-cuts` draws `OUT/cuts-1.png` and so on: look at them once.
 9. The program cannot tell two women apart, and it does not judge the tune. A man who plays a boy sounds like a woman: it only names such lines for the listener.
 10. The limits were set on 47 drafts of 27 December 2026: it refused the 7 that a listener had found wrong, called 1 unclear and passed 39. In copies of the good ones it found every line taken out (40 of 40) and every line said twice (40 of 40). Of 120 lines in talks of a man and a woman it called 2 unclear and refused none; said by the other person it would refuse 107 of them, call 12 unclear and miss 1. Each talk was judged by weights found without it.
@@ -296,6 +304,14 @@ silence inside the sound. At 24 kHz, four consecutive 5 ms frames below 0.000003
 frames fail. An active frame exceeds 1.26% of the peak sample. The sound receipt stores `gap_ms`
 for the exact file. A plain check measures older files whose receipts lack that field.
 
+For a whole conversation, run `python -m scripts.a1_course.check N --receipts --raw-dir FOLDER` with
+the original WAV and `recorded.jsonl` in that folder. The check repeats the cuts and allows up to 700 ms
+of digital silence only where the raw take has the same pause at a cut between lines. It records the
+position, length and raw checksum in the receipt. CI checks the pauses against the MP3 and both
+checksums against `recordings.tsv`. The 20 ms rule still applies inside lines and in every other file.
+The check joins raw runs of at least 20 ms across samples of magnitude at most 2 in 16-bit audio,
+limits the whole pause to 700 ms and allows the MP3 one extra 5 ms frame at either edge.
+
 **The pitch** is the middle of all voiced moments of a line. A question or an exclamation may lie two semitones higher than
 a statement, which is about how much higher Leda, Puck and Zephyr read questions. What is left may be six semitones. This
 was set on 27 December 2026 with lessons 1 to 10, where a person says two or more whole lines in one conversation 31 times:
@@ -319,8 +335,10 @@ the page changes, the receipt is old and the check fails until it is renewed.
 
 With `--receipts` two free models also listen once to each new recording, on this machine; lesson 1 takes about a
 minute and a half. The first knows letters and no words. It compares the recording with the word and with every spelling
-that is one sound away. For и and і the vowel is also measured, and compared with the і of the same speaker. There are
-two results:
+that is one sound away. For и and і the vowel is also measured, and compared with the і of the same speaker.
+In a conversation the check compares each и with the measured і of every voice named for the recording
+and uses the shortest distance. If any voice lacks a measured і, a person must listen to the recording with и.
+There are two results:
 
 - **Wrong** stops the lesson: the fault names the file, the word and what was heard. Take another recording.
 - **Doubtful** stops it until a person has listened; `--page doubts.html` writes a page that plays each one. After
