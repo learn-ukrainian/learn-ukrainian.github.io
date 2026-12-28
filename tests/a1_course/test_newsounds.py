@@ -210,11 +210,13 @@ def test_one_button_cannot_chain_two_lines(course, capsys):
     course.about["hello"].update(source=sound.ANNA)
     course.about["again"] = course.about["hello"]
     other = FILE.replace("hello", "again")
-    course.page.write_text(lesson({}, text=island("DialogueBox", {"exchanges": [
-        {"audioUrl": FILE, "text": WORDS}, {"audioUrl": other, "text": WORDS},
-    ]})), encoding="utf-8")
+    lines = {"exchanges": [{"audioUrl": FILE, "text": WORDS}, {"audioUrl": other, "text": WORDS}]}
+    course.page.write_text(lesson({}, text=island("DialogueBox", lines)), encoding="utf-8")
     out = issues(capsys, "1")
     assert FILE in out and other in out and "one take" in out
+    # With ``conversation: false`` the page shows no button for the whole talk, so nothing plays in sequence.
+    course.page.write_text(lesson({}, text=island("DialogueBox", {**lines, "conversation": False})), encoding="utf-8")
+    assert "in sequence" not in issues(capsys, "1")
 
 
 def test_a_receipt_cannot_hide_an_old_sound_without_the_mp3(course, capsys):

@@ -104,10 +104,12 @@ def _recipe(row: recordings.Row, cast: str, declared: str, words: str, count: in
 
 
 def _sequences(page: Page) -> list[Fault]:
-    """DialogueBox plays its exchanges in order when it has no whole recording, even in a role-play."""
+    """DialogueBox plays its exchanges in order when it has no whole recording, also in a role-play. Only a talk with
+    ``conversation: false`` shows no button for all of it."""
     faults = []
     for part in page.components:
-        if part.name != "DialogueBox" or part.props.get("conversation"):
+        whole = part.props.get("conversation")
+        if part.name != "DialogueBox" or whole or whole is False:
             continue
         lines = [line["audioUrl"] for line in part.props.get("exchanges") or [] if line.get("audioUrl")]
         if len(lines) > 1:

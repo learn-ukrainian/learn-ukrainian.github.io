@@ -135,3 +135,21 @@ The greeting in exercise 17 now comes between Anna’s introduction and her ques
 | --- | --- | --- |
 | Exercise 17 instruction | Listen to Anna and say your own lines aloud. | Play each of Anna’s lines, then say your next line aloud. |
 | Exercise 17 playback | Six lines have buttons and can play in sequence. | Anna’s three lines have individual buttons. Say the three lines marked “You” aloud. |
+
+### The approved scene and new sounds
+
+This part wins over the ones above. The owner of the course chose the scene of exercise 16. `plan.md` has it with its models.
+
+| Place | Before | Now | Why |
+| --- | --- | --- | --- |
+| Exercise 16 | “A first conversation”: «До́брий день!» «Як вас зва́ти?» «Мене́ зва́ти …» «Ду́же приє́мно!» at a table where two people wait | “Two strangers”: «До́брий день!» «До́брий день! Мене́ зва́ти Оле́на. Як вас зва́ти?» «Мене́ зва́ти Іва́н.» «Ду́же приє́мно!» at a language class | The scene as approved. Both greet, and the learner gives a name before asking for one. |
+| Exercise 16, instruction | “You greet him, ask his name and say ‘Nice to meet you!’ after he answers.” | “Your partner greets you. Introduce yourself as Olena, ask his name and say you’re pleased to meet him.” | It says who begins, so there is one right order. |
+| Exercise 16, feedback | “The greeting comes first, then the question, the name and ‘Nice to meet you!’” | It says what each of the two does in turn. | The learner’s line now has three steps. |
+| Before exercise 16 | — | Two sentences and a table with the four lines, sorted by speaker | The learner hears each line alone and sees its meaning before the whole is played. The cards of the exercise show neither the speaker nor the English. |
+| Exercise 15, “Hello!” and “Nice to meet you!” | Leda, from the old scene | Anna Ohoiko | The old scene is gone, and her recordings come first. |
+| The name pattern | The button for the whole stood above the lines. | It stands below them. | First the lines, then the whole. |
+| ка́ва, молоко́, суп, чай | Halia Raptova | Anna Ohoiko | Her recordings come first. |
+| The six vowels, the names, вас, Ки́їв, Украї́на and nine more words | Five other people | Leda | Only Anna Ohoiko and new takes are heard. |
+| Credits | Anna Ohoiko, five other people and two computer voices | Anna Ohoiko, Leda and Puck | They name exactly who is heard. |
+
+Questions for the owner: none

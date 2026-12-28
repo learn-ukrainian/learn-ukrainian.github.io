@@ -16,21 +16,17 @@ import { birds, reader, shelf, street } from './scenes';
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
 const honchar = 'https://honchar.org.ua/collections/detail/';
-type Voice = 'anna' | 'halia' | 'zhenia' | 'svitlana' | 'unconcerned' | 'tohaomg' | 'andriana'
-  | 'computer-Puck' | 'computer-Leda';
+type Voice = 'anna' | 'halia' | 'zhenia' | 'svitlana' | 'tohaomg' | 'computer-Puck' | 'computer-Leda';
 interface Recording { uk: string; en: string; voice: Voice; source: string }
 const by = (voice: Voice, base: string) => (uk: string, en: string, source: string): Recording =>
   ({ uk, en, voice, source: base + source });
 const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
-const guest = by('computer-Leda', gemini);
-const stranger = by('computer-Puck', gemini);
-const narrator = by('computer-Leda', gemini);
+const leda = (uk: string, en: string) => by('computer-Leda', gemini)(uk, en, '');
+const puck = (uk: string, en: string) => by('computer-Puck', gemini)(uk, en, '');
 const ohoiko = by('anna', anna);
 const halia = by('halia', `${commons}Uk-`);
 const zhenia = by('zhenia', `${commons}Uk-`);
-const unconcerned = by('unconcerned', `${commons}LL-Q8798_(ukr)-UnconcernedCape-`);
 const tohaomg = by('tohaomg', `${commons}LL-Q8798_(ukr)-Tohaomg-`);
-const andriana = by('andriana', `${commons}LL-Q8798_(ukr)-Po_ukraińsku_(Andriana)-`);
 
 /** The key is the file name in site/public/audio/a1/lesson-01. */
 const wordsAndLines = {
@@ -63,17 +59,13 @@ const wordsAndLines = {
   borshch: ohoiko('борщ', 'borshch', 'ukrainian-national-symbols/'),
   'ya-tut': ohoiko('Я тут', 'I’m here', 'support-ukrainian-military/'),
   pryvit: ohoiko('Приві́т!', 'Hi!', 'ph-essential/'),
-  'order-hello': guest('До́брий день!', 'Hello!', ''),
   'dobryi-den': ohoiko('До́брий день!', 'Hello! Good afternoon!', 'ph-essential/'),
-  'reply-question': stranger('Як вас зва́ти?', 'What is your name?', ''),
+  'reply-question': puck('Як вас зва́ти?', 'What is your name?'),
   'yak-vas-zvaty': ohoiko('Як вас зва́ти?', 'What is your name?', 'ph-essential/'),
-  vas: unconcerned('вас', 'you', 'вас.wav'),
-  'reply-name': guest('Мене́ зва́ти …', 'My name is …', ''),
+  vas: leda('вас', 'you'),
+  'reply-name': leda('Мене́ зва́ти …', 'My name is …'),
   'mene-zvaty': ohoiko('Мене́ зва́ти …', 'My name is …', 'ph-essential/'),
-  'order-nice': guest('Ду́же приє́мно!', 'Nice to meet you!', ''),
   'duzhe-pryiemno': ohoiko('Ду́же приє́мно!', 'Nice to meet you!', 'ph-essential/'),
-  'order-question': guest('Як вас зва́ти?', 'What is your name?', ''),
-  'order-name': stranger('Мене́ зва́ти …', 'My name is …', ''),
   // The podcast opening is one take. The separate question has its own button.
   'anna-hello': ohoiko('До́брий день! Мене́ зва́ти А́нна.', 'Hello! My name is Anna.', 'episode3/'),
   // One speaker for the pair, with the clearest і and и found: plan.md, “Sound”.
@@ -81,59 +73,81 @@ const wordsAndLines = {
   kyt: ohoiko('кит', 'whale', 'animals-in-ukrainian-with-audio/'),
   sik: ohoiko('сік', 'juice', 'ph-food/'),
   syr: ohoiko('сир', 'cheese', 'ph-food/'),
-  sup: halia('суп', 'soup', 'суп.ogg'),
-  kava: halia('ка́ва', 'coffee', 'кава.ogg'),
-  moloko: halia('молоко́', 'milk', 'молоко.ogg'),
-  'metro-word': narrator('метро́', 'metro', ''),
+  'sup-anna': ohoiko('суп', 'soup', 'ph-food/'),
+  'kava-anna': ohoiko('ка́ва', 'coffee', 'ph-food/'),
+  'moloko-anna': ohoiko('молоко́', 'milk', 'ph-food/'),
+  'metro-word': leda('метро́', 'metro'),
   supermarket: ohoiko('суперма́ркет', 'supermarket', 'ph-places/'),
-  tema: halia('те́ма', 'topic', 'тема.ogg'),
-  teatr: halia('теа́тр', 'theatre', 'театр.ogg'),
-  abetka: halia('абе́тка', 'alphabet', 'абетка.ogg'),
-  sklad: halia('склад', 'syllable', 'склад.ogg'),
-  gudzyk: halia('ґу́дзик', 'button', 'ґудзик.ogg'),
-  'yevro-word': narrator('є́вро', 'euro', ''),
-  zhurnal: halia('журна́л', 'magazine', 'журнал.ogg'),
+  tema: leda('те́ма', 'topic'),
+  'teatr-leda': leda('теа́тр', 'theatre'),
+  'abetka-leda': leda('абе́тка', 'alphabet'),
+  sklad: leda('склад', 'syllable'),
+  'gudzyk-leda': leda('ґу́дзик', 'button'),
+  'yevro-word': leda('є́вро', 'euro'),
+  'zhurnal-leda': leda('журна́л', 'magazine'),
   zebra: ohoiko('зе́бра', 'zebra', 'animals-in-ukrainian-with-audio/'),
-  lymon: halia('лимо́н', 'lemon', 'лимон.ogg'),
-  menyu: halia('меню́', 'menu', 'меню.ogg'),
-  tsentr: halia('центр', 'centre', 'центр.ogg'),
-  chai: halia('чай', 'tea', 'чай.ogg'),
-  andrii: zhenia('Андрі́й', 'Andrii', 'Андрій.ogg'),
-  olha: zhenia('О́льга', 'Olha', 'Ольга.ogg'),
-  ukraina: zhenia('Украї́на', 'Ukraine', 'Україна.ogg'),
-  ivan: zhenia('Іва́н', 'Ivan', 'Іван.ogg'),
-  olena: zhenia('Оле́на', 'Olena', 'Олена.ogg'),
-  iryna: zhenia('Іри́на', 'Iryna', 'Ірина.ogg'),
-  oksana: zhenia('Окса́на', 'Oksana', 'Оксана.ogg'),
-  kyiv: tohaomg('Ки́їв', 'Kyiv', 'Київ.wav'),
-  'vowel-a': halia('а', 'the vowel А', 'а.ogg'),
-  'vowel-u': halia('у', 'the vowel У', 'у.ogg'),
-  'vowel-i': halia('і', 'the vowel І', 'і.ogg'),
-  'vowel-o': tohaomg('о', 'the vowel О', 'О.wav'),
-  'vowel-e': tohaomg('е', 'the vowel Е', 'Е.wav'),
-  'vowel-y': andriana('и', 'the vowel И', 'и.wav'),
+  lymon: leda('лимо́н', 'lemon'),
+  menyu: leda('меню́', 'menu'),
+  tsentr: leda('центр', 'centre'),
+  chai: ohoiko('чай', 'tea', 'ph-food/'),
+  'andrii-leda': leda('Андрі́й', 'Andrii'),
+  'olha-leda': leda('О́льга', 'Olha'),
+  ukraina: leda('Украї́на', 'Ukraine'),
+  'ivan-leda': leda('Іва́н', 'Ivan'),
+  'olena-leda': leda('Оле́на', 'Olena'),
+  iryna: leda('Іри́на', 'Iryna'),
+  'oksana-leda': leda('Окса́на', 'Oksana'),
+  'kyiv-leda': leda('Ки́їв', 'Kyiv'),
+  'vowel-a-leda': leda('а', 'the vowel А'),
+  'vowel-u-leda': leda('у', 'the vowel У'),
+  'vowel-i-leda': leda('і', 'the vowel І'),
+  'vowel-o-leda': leda('о', 'the vowel О'),
+  'vowel-e': leda('е', 'the vowel Е'),
+  'vowel-y': leda('и', 'the vowel И'),
+  // One take of the scene in exercise 16. Each line is a button there and in the small table before it.
+  'strangers-ivan-hello': puck('До́брий день!', 'Hello!'),
+  'strangers-you-introduce': leda('До́брий день! Мене́ зва́ти Оле́на. Як вас зва́ти?', 'Hello! I’m Olena. What’s your name?'),
+  'strangers-ivan-name': puck('Мене́ зва́ти Іва́н.', 'I’m Ivan.'),
+  'strangers-you-pleased': leda('Ду́же приє́мно!', 'Nice to meet you!'),
 } satisfies Record<string, Recording>;
 export type Key = keyof typeof wordsAndLines;
 
-const meeting = ['order-hello', 'order-question', 'order-name', 'order-nice'] as const;
+const strangers = ['strangers-ivan-hello', 'strangers-you-introduce', 'strangers-ivan-name', 'strangers-you-pleased'] as const;
 const reply = ['reply-question', 'reply-name'] as const;
 /** Both voices of one take, the first speaker first, as in voices.tsv and recordings.tsv. */
-const conversation = (keys: readonly Key[], voice: string) => ({
+const conversation = (keys: readonly Key[], partner: string) => ({
   uk: keys.map((key) => wordsAndLines[key].uk).join(' '),
   en: keys.map((key) => wordsAndLines[key].en).join(' '),
-  source: gemini, voice, voices: { You: 'Leda', Stranger: 'Puck' },
+  source: gemini, voice: 'computer-Puck and computer-Leda', voices: { [partner]: 'Puck', You: 'Leda' },
 });
-/** This page plays none of these. Lessons 2, 3, 7, 9 and 10 play metro, lesson 6 yevro and lesson 4 you-dobryi-den.
- * Each one goes, with its file, when the last of its lessons has another recording. */
+/** This page plays none of these. The public editions of lessons 2 to 10 do, so the older recordings keep their names here.
+ * Each one goes, with its file and its row in voices.tsv, when the last of its lessons has another recording. */
 export const forOtherLessons = {
   metro: ohoiko('метро́', 'metro', 'ph-places/'),
   yevro: ohoiko('є́вро', 'euro', 'ph-numbers/'),
   'you-dobryi-den': by('svitlana', `${commons}Uk-`)('До́брий день!', 'Hello!', 'добрий_день.ogg'),
+  abetka: halia('абе́тка', 'alphabet', 'абетка.ogg'),
+  andrii: zhenia('Андрі́й', 'Andrii', 'Андрій.ogg'),
+  gudzyk: halia('ґу́дзик', 'button', 'ґудзик.ogg'),
+  ivan: zhenia('Іва́н', 'Ivan', 'Іван.ogg'),
+  kyiv: tohaomg('Ки́їв', 'Kyiv', 'Київ.wav'),
+  oksana: zhenia('Окса́на', 'Oksana', 'Оксана.ogg'),
+  olena: zhenia('Оле́на', 'Olena', 'Олена.ogg'),
+  olha: zhenia('О́льга', 'Olha', 'Ольга.ogg'),
+  teatr: halia('теа́тр', 'theatre', 'театр.ogg'),
+  zhurnal: halia('журна́л', 'magazine', 'журнал.ogg'),
+  kava: halia('ка́ва', 'coffee', 'кава.ogg'),
+  moloko: halia('молоко́', 'milk', 'молоко.ogg'),
+  sup: halia('суп', 'soup', 'суп.ogg'),
+  'vowel-a': halia('а', 'the vowel А', 'а.ogg'),
+  'vowel-i': halia('і', 'the vowel І', 'і.ogg'),
+  'vowel-o': tohaomg('о', 'the vowel О', 'О.wav'),
+  'vowel-u': halia('у', 'the vowel У', 'у.ogg'),
 } satisfies Record<string, Recording>;
 export const recordings = {
   ...wordsAndLines,
-  'conversation-lesson-01-order': conversation(meeting, 'computer-Leda and computer-Puck'),
-  'conversation-lesson-01-reply': conversation(reply, 'computer-Puck and computer-Leda'),
+  'conversation-lesson-01-strangers': conversation(strangers, 'Ivan'),
+  'conversation-lesson-01-reply': conversation(reply, 'Stranger'),
   ...forOtherLessons,
 };
 
@@ -150,10 +164,10 @@ const withPicture = (key: Key, name: Parameters<typeof thing>[0]) => ({ ...say(k
 
 /** Each vowel alone, then in three words. */
 export const vowels = ([
-  ['А', 'vowel-a', ['tak', 'mama', 'brat']],
-  ['О', 'vowel-o', ['sto', 'vona', 'moloko']],
-  ['У', 'vowel-u', ['tut', 'sup', 'muzei']],
-  ['І', 'vowel-i', ['ni', 'sim', 'taksi']],
+  ['А', 'vowel-a-leda', ['tak', 'mama', 'brat']],
+  ['О', 'vowel-o-leda', ['sto', 'vona', 'moloko-anna']],
+  ['У', 'vowel-u-leda', ['tut', 'sup-anna', 'muzei']],
+  ['І', 'vowel-i-leda', ['ni', 'sim', 'taksi']],
   ['Е', 'vowel-e', ['de', 'den', 'apteka']],
   ['И', 'vowel-y', ['my', 'syn', 'try']],
 ] as [string, Key, Key[]][]).map(([letter, alone, words]) => ({ letter, alone: say(alone), words: cards(...words) }));
@@ -161,13 +175,13 @@ export const vowels = ([
 /* ---------- The alphabet: print, hand, one word, Anna Ohoiko's video ---------- */
 const alphabetRows: [upper: string, lower: string, word: Key, video: string][] = [
   ['А', 'а', 'apteka', 'hvB3VpcR3ZE'], ['Б', 'б', 'bank', 'V1hxBE_JbGg'], ['В', 'в', 'voda', 'aFcvYfvQ2X4'],
-  ['Г', 'г', 'hotel', 'gVnclpSI0DU'], ['Ґ', 'ґ', 'gudzyk', 'gNjHqjTW9WQ'], ['Д', 'д', 'de', 'g4Bh-lqzd48'],
-  ['Е', 'е', 'ekzamen', 'KFlsroBW0dk'], ['Є', 'є', 'yevro-word', 'O0bwRyyBQSc'], ['Ж', 'ж', 'zhurnal', 'dIrGVcqPwqM'],
-  ['З', 'з', 'zebra', 'BhASNxitC1A'], ['И', 'и', 'syn', 'W-1rCu0indE'], ['І', 'і', 'ivan', 'Z9TH0H4ShGo'],
-  ['Ї', 'ї', 'kyiv', 'UcjdjQXhAY8'], ['Й', 'й', 'muzei', 'aq0cjB90s3w'], ['К', 'к', 'kava', 'J7sGEI4-xJo'],
+  ['Г', 'г', 'hotel', 'gVnclpSI0DU'], ['Ґ', 'ґ', 'gudzyk-leda', 'gNjHqjTW9WQ'], ['Д', 'д', 'de', 'g4Bh-lqzd48'],
+  ['Е', 'е', 'ekzamen', 'KFlsroBW0dk'], ['Є', 'є', 'yevro-word', 'O0bwRyyBQSc'], ['Ж', 'ж', 'zhurnal-leda', 'dIrGVcqPwqM'],
+  ['З', 'з', 'zebra', 'BhASNxitC1A'], ['И', 'и', 'syn', 'W-1rCu0indE'], ['І', 'і', 'ivan-leda', 'Z9TH0H4ShGo'],
+  ['Ї', 'ї', 'kyiv-leda', 'UcjdjQXhAY8'], ['Й', 'й', 'muzei', 'aq0cjB90s3w'], ['К', 'к', 'kava-anna', 'J7sGEI4-xJo'],
   ['Л', 'л', 'lymon', 'v6-3Xg52Buk'], ['М', 'м', 'mama', 'Ez95H4ibuJo'], ['Н', 'н', 'ni', 'vNUfiKHPYaU'],
-  ['О', 'о', 'olha', 'gJFxRIPRZbI'], ['П', 'п', 'pryvit', 'JksSjjxyW5Y'], ['Р', 'р', 'restoran', 'fMGsQ5KPQgg'],
-  ['С', 'с', 'sup', '7UsFBgSL91E'], ['Т', 'т', 'taksi', 'm-jcLR_gK0k'], ['У', 'у', 'ukraina', 'VB1O6PmtYRU'],
+  ['О', 'о', 'olha-leda', 'gJFxRIPRZbI'], ['П', 'п', 'pryvit', 'JksSjjxyW5Y'], ['Р', 'р', 'restoran', 'fMGsQ5KPQgg'],
+  ['С', 'с', 'sup-anna', '7UsFBgSL91E'], ['Т', 'т', 'taksi', 'm-jcLR_gK0k'], ['У', 'у', 'ukraina', 'VB1O6PmtYRU'],
   ['Ф', 'ф', 'futbol', 'haHRsFFZRQI'], ['Х', 'х', 'khto', 'vpr58zJSJKc'], ['Ц', 'ц', 'tsentr', 'u44eCjR2Oz8'],
   ['Ч', 'ч', 'chai', 'UsJkbdsY2RA'], ['Ш', 'ш', 'shkola', '1D-6MIw3OXY'], ['Щ', 'щ', 'borshch', 'QmBLieIuf6Q'],
   ['Ь', 'ь', 'den', 'cJlal8XKBxo'], ['Ю', 'ю', 'menyu', '9JdIBYCTWGw'], ['Я', 'я', 'ya', 'yhSAf41LX8I'],
@@ -195,7 +209,7 @@ const firstVowel = (key: Key, answer: string, others: string[], n: number) =>
   ask('Which vowel starts this name?', [answer, ...others].map((vowel): Option =>
     [vowel, vowel === answer, vowel === answer ? `${recordings[key].uk} begins with ${answer}.` : `${vowel} isn’t the first vowel here.`]), said(key), hear(key, `name ${n}`));
 const pictured = (key: Key, answer: Parameters<typeof thing>[0], others: Parameters<typeof thing>[0][], n: number) => {
-  const names = { juice: 'sik', cheese: 'syr', soup: 'sup', cat: 'kit', whale: 'kyt' } as const;
+  const names = { juice: 'sik', cheese: 'syr', soup: 'sup-anna', cat: 'kit', whale: 'kyt' } as const;
   const all = [answer, ...others];
   return ask('Which picture matches the word?', all.map((name): Option => [name, name === answer, `“${name}” is ${recordings[names[name]].uk}.`]), said(key), {
     ...hear(key, `word ${n}`), option_media: all.map((name) => ({ kind: 'image', src: thing(name), alt: name })),
@@ -216,9 +230,9 @@ export const exercises = {
   signs: [
     readSign('taxi', 'ТАКСІ', 'taksi', [['a taxi', true, 'ТАКСІ means “taxi”.'], ['a tax office', false, 'This sign is for a ride across town.'], ['a tattoo', false, 'The last three letters complete the word for “taxi”.']]),
     readSign('metro', 'МЕТРО', 'metro-word', [['the metro', true, 'МЕТРО means “metro”.'], ['a market', false, 'Here М starts the five-letter word for “metro”.'], ['a parking meter', false, 'The P shape before the final O is the clue to “metro”.']]),
-    readSign('theatre', 'ТЕАТР', 'teatr', [['a theatre', true, 'ТЕАТР means “theatre”.'], ['a tea room', false, 'The first three letters are only part of “theatre”.'], ['a tyre shop', false, 'This is the word for “theatre” you heard earlier.']]),
+    readSign('theatre', 'ТЕАТР', 'teatr-leda', [['a theatre', true, 'ТЕАТР means “theatre”.'], ['a tea room', false, 'The first three letters are only part of “theatre”.'], ['a tyre shop', false, 'This is the word for “theatre” you heard earlier.']]),
     readSign('restaurant', 'РЕСТОРАН', 'restoran', [['a restaurant', true, 'РЕСТОРАН means “restaurant”.'], ['a rest room', false, 'This is a place to eat.'], ['a post office', false, 'This is the restaurant sign with the P shape.']]),
-    readSign('cafe', 'КАВА', 'kava', [['coffee', true, 'КАВА means “coffee”.'], ['a cave', false, 'This is the word on the café sign.'], ['cake', false, 'The sign names a drink.']]),
+    readSign('cafe', 'КАВА', 'kava-anna', [['coffee', true, 'КАВА means “coffee”.'], ['a cave', false, 'This is the word on the café sign.'], ['cake', false, 'The sign names a drink.']]),
   ],
   find: ([
     ['В', 'Б В З в Ь В ф', 'vona'], ['Н', 'Н К н П и Н м', 'ni'], ['Р', 'Я Р п р Ф Р ь', 'restoran'], ['У', 'У Ч у Х й У ц', 'tut'],
@@ -228,7 +242,7 @@ export const exercises = {
   handLetters: ([
     ['т', ['м', 'п'], 'tato', 'A letter with two rounded arches', 'The two arches belong to т.', ['Handwritten м has two sharp peaks.', 'Handwritten п has just one arch.']],
     ['и', ['у', 'н'], 'syn', 'A letter open at the top and rounded below', 'The curve of и rests on the line.', ['The loop of у dips below the line.', 'A bar joins the two sides of н.']],
-    ['п', ['л', 'н'], 'sup', 'A letter with one rounded arch', 'The single arch belongs to п.', ['Handwritten л has a pointed top.', 'A bar joins the two sides of н.']],
+    ['п', ['л', 'н'], 'sup-anna', 'A letter with one rounded arch', 'The single arch belongs to п.', ['Handwritten л has a pointed top.', 'A bar joins the two sides of н.']],
     ['д', ['у', 'б'], 'de', 'An oval with a loop below the line', 'The oval and loop belong to д.', ['Handwritten у is open at the top.', 'The tail of б goes upwards.']],
     ['г', ['з', 'ч'], 'hotel', 'A small wave resting on the line', 'The short wave is г.', ['The loop of з goes below the line.', 'Handwritten ч has a straight back.']],
   ] as [string, string[], Key, string, string, string[]][]).map(([answer, distractors, key, alt, why, whyNot]) => ({
@@ -244,21 +258,21 @@ export const exercises = {
   write: { letters: ['А а', 'М м', 'Т т', 'О о', 'У у', 'К к', 'мама', 'тато', 'так'], copy: 'так', sounds: cards('mama', 'tato', 'tak') },
   watchVowels: vowels.map(({ letter }) => ({ video: `https://www.youtube.com/watch?v=${videoOf(letter)}`, letter: `${letter} ${letter.toLowerCase()}` })),
   firstVowel: [
-    firstVowel('ivan', 'І', ['А', 'О'], 1), firstVowel('oksana', 'О', ['У', 'А'], 2), firstVowel('andrii', 'А', ['І', 'У'], 3),
+    firstVowel('ivan-leda', 'І', ['А', 'О'], 1), firstVowel('oksana-leda', 'О', ['У', 'А'], 2), firstVowel('andrii-leda', 'А', ['І', 'У'], 3),
     firstVowel('ukraina', 'У', ['О', 'І'], 4), firstVowel('iryna', 'І', ['А', 'О'], 5),
   ],
   gaps: [gap('н___', 'і', 'ni'), gap('с___н', 'и', 'syn'), gap('с___м', 'і', 'sim'), gap('тр___', 'и', 'try'), gap('м___', 'и', 'my'), gap('такс___', 'і', 'taksi')],
   pictures: [
-    pictured('syr', 'cheese', ['juice', 'soup'], 1), pictured('kyt', 'whale', ['cat'], 2), pictured('sup', 'soup', ['cheese', 'juice'], 3),
+    pictured('syr', 'cheese', ['juice', 'soup'], 1), pictured('kyt', 'whale', ['cat'], 2), pictured('sup-anna', 'soup', ['cheese', 'juice'], 3),
     pictured('kit', 'cat', ['whale'], 4), pictured('sik', 'juice', ['soup', 'cheese'], 5),
   ],
-  syllables: ([['sik', 1], ['kava', 2], ['moloko', 3], ['apteka', 3], ['supermarket', 4]] as [Key, number][]).map(([key, correct]) => ({
+  syllables: ([['sik', 1], ['kava-anna', 2], ['moloko-anna', 3], ['apteka', 3], ['supermarket', 4]] as [Key, number][]).map(([key, correct]) => ({
     word: recordings[key].uk, translation: recordings[key].en, correct, sound: sound(key),
   })),
-  strong: said('mama', 'voda', 'apteka', 'tato', 'restoran', 'moloko'),
-  build: ([['т і к', 'kit'], ['р с и', 'syr'], ['в а к а', 'kava'], ['р о м е т', 'metro-word'], ['т р а е т', 'teatr']] as [string, Key][])
+  strong: said('mama', 'voda', 'apteka', 'tato', 'restoran', 'moloko-anna'),
+  build: ([['т і к', 'kit'], ['р с и', 'syr'], ['в а к а', 'kava-anna'], ['р о м е т', 'metro-word'], ['т р а е т', 'teatr-leda']] as [string, Key][])
     .map(([scrambled, key]) => ({ scrambled, answer: recordings[key].uk, explanation: recordings[key].en, sound: sound(key) })),
-  type: ([['ні', 'ni'], ['тато', 'tato'], ['син', 'syn'], ['кіт', 'kit'], ['кава', 'kava'], ['вона', 'vona']] as [string, Key][])
+  type: ([['ні', 'ni'], ['тато', 'tato'], ['син', 'syn'], ['кіт', 'kit'], ['кава', 'kava-anna'], ['вона', 'vona']] as [string, Key][])
     .map(([answer, key], index): TypeWordsItem => ({ prompt: `Word ${index + 1}`, answers: [answer], sound: sound(key) })),
   phrases: {
     pairs: (['pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'duzhe-pryiemno'] as const).map((key, index) => ({
@@ -268,27 +282,27 @@ export const exercises = {
   },
   situations: [
     situation('It’s evening. You greet a close friend at the door.', [['pryvit', true, HI], ['dobryi-den', false, HELLO], ['mene-zvaty', false, NAME]]),
-    situation('It’s noon. You walk into a pharmacy where you don’t know anybody.', [['order-hello', true, HELLO], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
+    situation('It’s noon. You walk into a pharmacy where you don’t know anybody.', [['dobryi-den', true, HELLO], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
     situation(`Someone asks you **${recordings['reply-question'].uk}**`, [['reply-name', true, NAME], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
-    situation('Someone has just told you their name.', [['order-nice', true, NICE], ['reply-question', false, QUESTION], ['pryvit', false, HI]]),
+    situation('Someone has just told you their name.', [['duzhe-pryiemno', true, NICE], ['reply-question', false, QUESTION], ['pryvit', false, HI]]),
   ],
   talk: ([
-    ['Anna', 'anna-hello'], ['You', 'order-hello'], ['Anna', 'yak-vas-zvaty'],
-    ['You', 'reply-name'], ['Anna', 'duzhe-pryiemno'], ['You', 'order-nice'],
-  ] as [string, Key][]).map(([speaker, key]) => ({
-    speaker, text: recordings[key].uk, translationEn: recordings[key].en,
+    ['Anna', 'anna-hello'], ['You', 'dobryi-den', 'Hello!'], ['Anna', 'yak-vas-zvaty'],
+    ['You', 'reply-name'], ['Anna', 'duzhe-pryiemno'], ['You', 'duzhe-pryiemno'],
+  ] as [string, Key, string?][]).map(([speaker, key, en = recordings[key].en]) => ({
+    speaker, text: recordings[key].uk, translationEn: en,
     ...(speaker === 'Anna' && { audioUrl: url(key) }),
   })),
   order: {
-    items: (['order-name', 'order-hello', 'order-nice', 'order-question'] as const).map((key) => recordings[key].uk),
+    items: (['strangers-ivan-name', 'strangers-ivan-hello', 'strangers-you-pleased', 'strangers-you-introduce'] as const).map((key) => recordings[key].uk),
     correct_order: [1, 3, 0, 2],
-    explanation: 'The greeting comes first, then the question, the name and “Nice to meet you!”',
-    sounds: byText(...meeting),
-    conversation: sound('conversation-lesson-01-order'),
+    explanation: 'Ivan greets you. You return the greeting, introduce yourself and ask his name. He answers, and you say you’re pleased to meet him.',
+    sounds: byText(...strangers),
+    conversation: sound('conversation-lesson-01-strangers'),
   },
   sort: (() => {
     const groups: Record<string, Key[]> = {
-      Family: ['mama', 'tato', 'brat', 'syn'], 'Food and drink': ['kava', 'syr', 'sup', 'moloko'], Places: ['apteka', 'muzei', 'restoran', 'teatr'],
+      Family: ['mama', 'tato', 'brat', 'syn'], 'Food and drink': ['kava-anna', 'syr', 'sup-anna', 'moloko-anna'], Places: ['apteka', 'muzei', 'restoran', 'teatr-leda'],
     };
     return {
       groups: Object.fromEntries(Object.entries(groups).map(([name, keys]) => [name, keys.map((key) => ({ text: recordings[key].uk, why: `${recordings[key].uk} means “${recordings[key].en}”.` }))])),
@@ -307,14 +321,11 @@ export const exercises = {
 export const keyboard = [['у', 'к', 'е', 'н'], ['і', 'в', 'а', 'р', 'о'], ['с', 'м', 'и', 'т']];
 
 export const words = {
-  first: cards('tak', 'ni', 'ya', 'tut', 'khto', 'de', 'mama', 'tato', 'voda', 'kava'),
-  more: cards('abetka', 'apteka', 'brat', 'vona', 'den', 'kyt', 'kit', 'metro-word', 'my', 'moloko', 'muzei', 'restoran', 'syn', 'syr', 'sik', 'sim', 'sklad', 'sto', 'sup', 'supermarket', 'taksi', 'teatr', 'tema', 'try'),
+  first: cards('tak', 'ni', 'ya', 'tut', 'khto', 'de', 'mama', 'tato', 'voda', 'kava-anna'),
+  more: cards('abetka-leda', 'apteka', 'brat', 'vona', 'den', 'kyt', 'kit', 'metro-word', 'my', 'moloko-anna', 'muzei', 'restoran', 'syn', 'syr', 'sik', 'sim', 'sklad', 'sto', 'sup-anna', 'supermarket', 'taksi', 'teatr-leda', 'tema', 'try'),
 };
 
 const listed = new Intl.ListFormat('en-GB', { type: 'conjunction' });
-/** What one speaker reads: each recording by its English name, linked to its own page on Wikimedia Commons. */
-const reads = (voice: Voice) =>
-  listed.format((Object.keys(wordsAndLines) as Key[]).filter((key) => recordings[key].voice === voice).map((key) => `[${recordings[key].en}](${encodeURI(recordings[key].source)})`));
 /** Anna Ohoiko’s pages, by the last part of their address. */
 const annaPages: Record<string, string> = {
   'ph-essential/': 'essential words and phrases', 'ph-places/': 'places', 'ph-numbers/': 'numbers', 'ph-needs/': 'basic needs',
@@ -331,6 +342,7 @@ export const lesson: Lesson = {
   subtitle: 'The alphabet and the vowels',
   description: 'Ukrainian letters, vowels and word stress, with a first conversation.',
   everyWordAloud: true,
+  linesFirst: true,
   sounds: Object.fromEntries((Object.keys(wordsAndLines) as Key[]).map((key) => [key, sound(key)])),
   cover: {
     scene: street,
@@ -343,7 +355,7 @@ export const lesson: Lesson = {
       title: 'Your first words',
       blocks: [
         { p: 'Ukrainian is the state language of Ukraine. You may already recognise the words for “taxi”, “restaurant” and “theatre” by ear.' },
-        { row: said('taksi', 'restoran', 'teatr') },
+        { row: said('taksi', 'restoran', 'teatr-leda') },
         { p: 'Ukrainian has no articles, so кіт can mean “a cat” or “the cat”.' },
         { p: 'Я тут means “I’m here”. The two words are “I” and “here”. There’s no separate word for “am” in this sentence.' },
         { p: 'Ukrainian spelling is fairly regular. Once you know the letters, you can often read a new word aloud.' },
@@ -392,7 +404,7 @@ export const lesson: Lesson = {
       title: 'The vowels',
       blocks: [
         { p: 'Ukrainian has ten vowel letters and six vowel sounds. These six names introduce all six.' },
-        { words: [pair('andrii', 'А'), pair('olha', 'О́'), pair('ukraina', 'У'), pair('ivan', 'І'), pair('olena', 'е́'), pair('iryna', 'и́')] },
+        { words: [pair('andrii-leda', 'А'), pair('olha-leda', 'О́'), pair('ukraina', 'У'), pair('ivan-leda', 'І'), pair('olena-leda', 'е́'), pair('iryna', 'и́')] },
         { p: 'The first four names begin with the vowel shown in blue. In the last two it’s the second vowel — **е** in Оле́на and **и** in Іри́на. Very few Ukrainian words begin with **И**.' },
         { heading: 'Six vowels on their own and in words' },
         { vowels },
@@ -401,7 +413,7 @@ export const lesson: Lesson = {
         { p: '**і** and **и** are two different vowels. One vowel changes the meaning: the word for “cat” has **і**, and the word for “whale” has **и**. In upright print, **і** has a dot and **и** looks like a backwards N.' },
         { words: [withPicture('kit', 'cat'), withPicture('kyt', 'whale')] },
         { p: 'The words for juice, cheese and soup show three of the six vowels: **і**, **и** and **у**.' },
-        { words: [withPicture('sik', 'juice'), withPicture('syr', 'cheese'), withPicture('sup', 'soup')] },
+        { words: [withPicture('sik', 'juice'), withPicture('syr', 'cheese'), withPicture('sup-anna', 'soup')] },
         { heading: 'Stress' },
         { p: 'A syllable, склад in Ukrainian, is a part of a word with one vowel in it. So ма́ма has two syllables and апте́ка has three. One syllable stands out: it is stressed. Different words have it in different places, so you learn the stress together with the word.' },
         { words: [{ ...say('mama'), place: 'at the start' }, { ...say('apteka'), place: 'in the middle' }, { ...say('voda'), place: 'at the end' }] },
@@ -435,7 +447,11 @@ export const lesson: Lesson = {
         { heading: 'Exercises' },
         { exercise: { kind: 'match', name: 'Five phrases', instruction: 'Tap each phrase to hear it, then tap its meaning.', ...exercises.phrases } },
         { exercise: { kind: 'quiz', name: 'What do you say?', instruction: 'Choose what you’d say in each situation.', questions: exercises.situations } },
-        { exercise: { kind: 'order', name: 'A first conversation', instruction: 'You and a stranger are waiting at the same table. You greet him, ask his name and say “Nice to meet you!” after he answers. Tap the lines in the right order. You hear each line as you tap it.', ...exercises.order } },
+        { p: 'You’re at a table for two at a language class. Your partner has just arrived.' },
+        { p: 'In this conversation you’re Olena. Here are the four lines, first Ivan’s two and then your two.' },
+        { table: (['strangers-ivan-hello', 'strangers-ivan-name', 'strangers-you-introduce', 'strangers-you-pleased'] as const)
+          .map((key) => [key.includes('-you-') ? 'You' : 'Ivan', `{${key}}`, recordings[key].en]) },
+        { exercise: { kind: 'order', name: 'Two strangers', instruction: 'Your partner greets you. Introduce yourself as Olena, ask his name and say you’re pleased to meet him. Tap the lines in order.', ...exercises.order } },
         { exercise: { kind: 'talk', name: 'You and Anna', instruction: 'Play each of Anna’s lines, then say your next line aloud.', title: 'A first meeting', exchanges: exercises.talk, conversation: false } },
       ],
     },
@@ -464,9 +480,7 @@ export const lesson: Lesson = {
     text: [
       'The recordings were trimmed for the lesson.',
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads most of the words. They come from her pages about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
-      `Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Nicolas Vion made these recordings with them for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
-      `Three people recorded words for Lingua Libre. Tohaomg reads ${reads('tohaomg')} ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Andriana reads ${reads('andriana')} and UnconcernedCape reads ${reads('unconcerned')} ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
-      `The conversations use a computer-made voice from [Google Gemini](${gemini}) for your lines (Leda) and for the stranger’s lines (Puck). Leda reads the words for “metro” and “euro”.`,
+      `The six vowels, the other words and names, and your lines use a computer-made voice from [Google Gemini](${gemini}) called Leda. Another one, Puck, reads the lines of the stranger and of Ivan.`,
       'Learn Ukrainian provided the illustrations and handwriting.',
       `The birds follow [a toy whistle](${honchar}1121) by Yurii Iliuk from Kosiv, the ram [a vessel](${honchar}2977) from Pistyn, and the reader’s sleeve [a shirt](${honchar}3275) from Berezna. All three objects are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
     ],
