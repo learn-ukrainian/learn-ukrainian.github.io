@@ -113,16 +113,16 @@ const say = (key: Key) => ({ ...sound(key), en: wordsAndLines[key].en });
 const cards = (...keys: Key[]) => keys.map(say);
 const byText = (...keys: Key[]) => Object.fromEntries(keys.map((key) => [wordsAndLines[key].uk, url(key)]));
 
-/** The whole take and its cuts share one order. The first voice identifies the take in the sound check. */
+/** The whole take and its cuts share one order. Its credit names each voice once, the first speaker first. */
 const scene = (name: string, turns: [string, Key, string?][]) => {
   const file = `conversation-lesson-02-${name}`;
   const text = turns.map(([, key]) => wordsAndLines[key].uk).join(' ');
-  const voices = turns.map(([, key]) => wordsAndLines[key].voice);
+  const voice = [...new Set(turns.map(([, key]) => wordsAndLines[key].voice))].join(' and ');
   return {
     turns,
     table: turns.map(([speaker, key, action = '']) => [speaker, `{${key}}`, action + wordsAndLines[key].en]),
     conversation: { url: `/audio/a1/lesson-02/${file}.mp3`, text },
-    recording: { [file]: { uk: text, source: gemini, voice: voices[0], voices } },
+    recording: { [file]: { uk: text, source: gemini, voice } },
   };
 };
 

@@ -131,7 +131,7 @@ describe('A1 lesson 2: words and voices', () => {
         expect(credit, source).toContain(`(${encodeURI(source)})`);
         if (voice === 'computer') {
           expect(source).toBe('https://ai.google.dev/gemini-api/docs/speech-generation');
-          expect(credit, speaker).toContain(speaker.slice('computer-'.length));
+          for (const name of speaker.split(' and ')) expect(credit, speaker).toContain(name.slice('computer-'.length));
         } else {
           expect(credit, source).toContain(licences[voice]);
         }
