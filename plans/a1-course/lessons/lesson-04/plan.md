@@ -28,7 +28,7 @@ On the street, away from the shop. Марія is looking for their friend Оль
 | Марія | Приві́т! Як спра́ви? |
 | Андрій | Приві́т! До́бре. А ти як? |
 | Марія | До́бре! А де О́льга? |
-| Андрій | Там, де банк. |
+| Андрій | Вона там, де банк. |
 | Марія | Дя́кую! Бува́й! |
 | Андрій | Бува́й! |
 
@@ -126,8 +126,11 @@ Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn.me/wp-conten
 | там, це | Anna Ohoiko | her pages on places and on language |
 | ось | Anna Ohoiko | `2022/04/39_os.mp3`, from her page on basic needs; the quiet at both ends is shorter and the level is that of her other words |
 | я, день, син, банк, готель, музей, сік, кіт, мама, тато, тут, Добрий день!, Привіт!, Як вас звати? | Anna Ohoiko | lesson 1 |
-| суп | Anna Ohoiko | `2022/05/42_sup.mp3`, from her page on food; comes with lesson 1 |
-| Андрій, Ольга, вас; не, Будь ласка! | Leda | come with lessons 1 and 2 |
+| суп | Anna Ohoiko | `2022/05/42_sup.mp3`, from her page on food |
+| добрий, добре | Anna Ohoiko | `2018/09/3_dobryj.mp3`, `4_dobre.mp3`, from her page on adjectives and adverbs |
+| магазин | Anna Ohoiko | `2016/10/5_magazyn.mp3`, from her page on the town; the quiet before the word is shorter |
+| Будь ласка! | Anna Ohoiko | the file `you-are-welcome.mp3` of lesson 2, kept here too |
+| Андрій, Ольга, вас, не, і | Leda | files of this lesson, so that it can go online before lessons 1 and 2 |
 | the shop, the street | Leda and Puck | one take of each whole conversation; every line is cut from it |
 | the other words and sentences | Leda | [`voices.tsv`](voices.tsv) gives the reason for each single word |
 | Letter videos | Anna Ohoiko | YouTube: Б `V1hxBE_JbGg`, З `BhASNxitC1A`, Г `gVnclpSI0DU`, Й `aq0cjB90s3w`, Я `yhSAf41LX8I`, Ь `cJlal8XKBxo` |
@@ -153,5 +156,5 @@ The pictures of the exercises (forest, elk, gentleman, horse, pigeon, bread, too
 ## Open
 
 - Exercise 1 is a quiz, not OddOneOut. That component takes the language of its buttons from the site, and a lesson needs them in English.
-- The lesson goes online after lessons 1 and 2, which bring five recordings in Leda’s voice and Anna Ohoiko’s суп.
+- The lesson goes online before the new editions of lessons 1 and 2. From lesson 1 it plays only recordings by Anna Ohoiko that are public already.
 - Anna Ohoiko’s six letter videos open in the page. YouTube asked the test browser to prove that it isn’t a robot, so nobody has seen them play there.

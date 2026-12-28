@@ -237,3 +237,12 @@ The owner decided the new conversations. The lesson was reworked as one whole, s
 | Part 8 | The dash in «Андрі́й і Марі́я — дру́зі.» without a word | One sentence explains it | Lessons 1 to 3 have no such dash. |
 | Part 8, before exercise 13 | — | а не is “this, not that” | The exercise uses it. |
 | Sounds | «Як спра́ви?» from the small conversation | Anna Ohoiko’s recording, as in edition 1.0; як is hers too | Her recordings come first. |
+
+### Before the sounds went in
+
+| Where | Before | After | Why |
+| --- | --- | --- | --- |
+| The street, exercise 11 | «Там, де банк.» “Over there, by the bank.” | «Вона́ там, де банк.» “She’s over there, by the bank.” | A full answer to «А де О́льга?»; вона́ is known from lesson 3. The note says “the last three words”. |
+| Tables of the conversations | The button for the whole stands above the lines | It stands below them | First the lines, then the whole. |
+| до́брий, до́бре, магази́н, Будь ла́ска!, суп | Computer voice, or another person | Anna Ohoiko | Her recordings come first. |
+| Sounds of lessons 1 and 2 | Six files played from there | Files of this lesson | The lesson goes online first. |

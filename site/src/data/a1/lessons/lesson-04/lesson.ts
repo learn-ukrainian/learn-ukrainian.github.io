@@ -29,23 +29,30 @@ export const own = {
   tse: ohoiko('це', 'this is', 'ph-language/'),
   diakuiu: ohoiko('Дя́кую!', 'Thank you!', 'ph-essential/'),
   'do-pobachennia': ohoiko('До поба́чення!', 'Goodbye!', 'ph-essential/'),
-  'mahazyn-leda': line('Leda', 'магази́н', 'shop'),
+  // Lessons 5 to 7 play this file too, so it keeps its old name.
+  'mahazyn-leda': ohoiko('магази́н', 'shop', 'vocabulary-town/'),
   holub: ohoiko('го́луб', 'pigeon', 'animals-in-ukrainian-with-audio/'),
   druh: ohoiko('друг', 'friend', 'ph-education/'),
   podruha: ohoiko('по́друга', 'female friend', 'ph-education/'),
   druzi: ohoiko('дру́зі', 'friends', 'ph-education/'),
   rys: ohoiko('рис', 'rice', 'ph-food/'),
+  sup: ohoiko('суп', 'soup', 'ph-food/'),
   os: ohoiko('ось', 'here is, here are', 'ph-needs/'),
   yak: ohoiko('як', 'how', 'ph-essential/'),
+  'you-are-welcome': ohoiko('Будь ла́ска!', 'You’re welcome!', 'ph-essential/'),
   // Whole phrases with quiet on either side in their original recordings.
   'yak-spravy': ohoiko('Як спра́ви?', 'How are you?', 'episode1/'),
   'a-ty-yak': ohoiko('А ти як?', 'And you?', 'episode1/'),
   'mene-zvaty-anna': ohoiko('Мене́ зва́ти А́нна.', 'My name is Anna.', 'episode3/'),
-  dobryi: line('Leda', 'до́брий', 'good, kind'),
-  dobre: line('Leda', 'до́бре', 'well, fine'),
+  dobryi: ohoiko('до́брий', 'good, kind', 'adjectives-and-adverbs/'),
+  dobre: ohoiko('до́бре', 'well, fine', 'adjectives-and-adverbs/'),
   litera: line('Leda', 'лі́тера', 'letter'),
   zvuk: line('Leda', 'звук', 'sound'),
   i: line('Leda', 'і', 'and'),
+  ne: line('Leda', 'не', 'not'),
+  vas: line('Leda', 'вас', 'you (polite)'),
+  andrii: line('Leda', 'Андрі́й', 'Andrii'),
+  olha: line('Leda', 'О́льга', 'Olha'),
   // Words that the exercises tell apart by ear. One voice says both words of a pair.
   lis: line('Leda', 'ліс', 'forest'),
   los: line('Leda', 'лось', 'elk'),
@@ -83,7 +90,7 @@ export const own = {
   'khlib-bud-laska': line('Puck', 'Хліб, будь ла́ска.', 'Bread, please.'),
   'andrii-and-juice': line('Puck', 'І сік.', 'And juice.'),
   'diakuiu-do-pobachennia': line('Puck', 'Дя́кую! До поба́чення!', 'Thank you! Goodbye!'),
-  'tam-de-bank': line('Puck', 'Там, де банк.', 'Over there, by the bank.'),
+  'vona-tam-de-bank': line('Puck', 'Вона́ там, де банк.', 'She’s over there, by the bank.'),
   'andrii-i-mariia': line('Leda', 'Андрі́й і Марі́я — дру́зі.', 'Andrii and Mariia are friends.'),
   'andrii-tut': line('Leda', 'Андрі́й тут.', 'Andrii is here.'),
   'khlib-i-sik-tut': line('Leda', 'Хліб і сік тут.', 'The bread and the juice are here.'),
@@ -95,26 +102,16 @@ const reused = ['pryvit', 'yak-vas-zvaty', 'ya', 'den', 'syn', 'bank', 'hotel', 
   'mama', 'tato', 'tut'] as const;
 type Reused = (typeof reused)[number];
 
-/** All recordings of the page: the new ones, and those of lessons 1 and 2 that come back. */
+/** All recordings of the page: its own, and those of Anna Ohoiko in lesson 1 that come back. */
 const clips = {
   ...own,
   ...(Object.fromEntries(reused.map((key) => [key, first[key]])) as Record<Reused, Recording>),
   'dobryi-den': { ...first['dobryi-den'], en: 'Hello!' } as Recording,
   'yak-vas-zvaty': { ...first['yak-vas-zvaty'], en: 'What’s your name?' } as Recording,
-  // The new recordings of these words come with lessons 1 and 2, so this lesson goes online after them.
-  sup: ohoiko('суп', 'soup', 'ph-food/'),
-  olha: line('Leda', 'О́льга', 'Olha'),
-  andrii: line('Leda', 'Андрі́й', 'Andrii'),
-  vas: line('Leda', 'вас', 'you (polite)'),
-  ne: line('Leda', 'не', 'not'),
-  'olena-offer': line('Leda', 'Будь ла́ска!', 'You’re welcome!'),
 };
 export type Key = keyof typeof clips;
 
-const url = (key: Key) => {
-  const lesson = key in own ? '04' : key === 'ne' || key === 'olena-offer' ? '02' : '01';
-  return `/audio/a1/lesson-${lesson}/${key}.mp3`;
-};
+const url = (key: Key) => `/audio/a1/lesson-${key in own ? '04' : '01'}/${key}.mp3`;
 const sound = (key: Key): ItemSound => ({ url: url(key), text: clips[key].uk });
 const said = (...keys: Key[]) => keys.map(sound);
 const say = (key: Key) => ({ ...sound(key), en: recordings[key].en });
@@ -136,7 +133,7 @@ const onTheStreet = [
   ['Mariia', 'mariia-hi'],
   ['Andrii', 'andrii-hi'],
   ['Mariia', 'mariia-olha'],
-  ['Andrii', 'tam-de-bank', 'He points down the street.'],
+  ['Andrii', 'vona-tam-de-bank', 'He points down the street.'],
   ['Mariia', 'mariia-bye'],
   ['Andrii', 'andrii-bye'],
 ] satisfies Turn[];
@@ -283,9 +280,9 @@ export const exercises = {
       ['Андрі́й', false, 'Андрі́й is the friend she’s talking to.'], ['О́льга', true, 'Mariia says До́бре! А де О́льга? “Fine! And where’s Olha?”'],
     ], said('olha')),
     ask('Where’s Olha?', [
-      ['by a hotel', false, 'Andrii doesn’t mention a hotel.'], ['by the bank', true, 'Там, де банк. “Over there, by the bank.”'],
+      ['by a hotel', false, 'Andrii doesn’t mention a hotel.'], ['by the bank', true, 'Вона́ там, де банк. “She’s over there, by the bank.”'],
       ['in the shop', false, 'The shop is where Andrii bought his bread and juice.'],
-    ], said('tam-de-bank', 'bank')),
+    ], said('vona-tam-de-bank', 'bank')),
     ask('How does Mariia say goodbye?', [
       ['До поба́чення!', false, 'До поба́чення! is the polite goodbye from the shop.'], ['Бува́й!', true, 'Бува́й! is an informal goodbye to one person.'],
     ], said('andrii-bye')),
@@ -347,7 +344,8 @@ const everyRecording = Object.values<Recording>(clips);
 /** Anna Ohoiko’s pages, by the last part of their address. */
 const annaPages: Record<string, string> = {
   'ph-essential/': 'essential words and phrases', 'ph-food/': 'food', 'ph-places/': 'places', 'ph-education/': 'education', 'ph-health/': 'health', 'ph-needs/': 'basic needs',
-  'ph-language/': 'language', 'vocabulary-family/': 'family', 'animals-in-ukrainian-with-audio/': 'animals', 'episode1/': 'informal greetings', 'episode3/': 'introducing yourself',
+  'ph-language/': 'language', 'vocabulary-family/': 'family', 'animals-in-ukrainian-with-audio/': 'animals',
+  'vocabulary-town/': 'the town', 'adjectives-and-adverbs/': 'adjectives and adverbs', 'episode1/': 'informal greetings', 'episode3/': 'introducing yourself',
 };
 const annaReads = listed.format(Object.entries(annaPages).flatMap(([page, name]) => {
   const items = everyRecording.filter(({ source }) => source === anna + page);
@@ -359,6 +357,7 @@ const onSign = (name: Building, key: Key) => ({ src: sign(name), alt: `A buildin
 export const lesson: Lesson = {
   number: 4,
   everyWordAloud: true,
+  linesFirst: true,
   title: 'Good day!',
   subtitle: 'Six letters, bread and juice',
   description: 'Six more Ukrainian letters, the soft sign, and what to say in a shop and to a friend on the street.',
@@ -464,7 +463,7 @@ export const lesson: Lesson = {
         { p: 'Mariia is happy to see him. {mariia-hi} “Hi! How are you?”' },
         { p: 'Andrii is fine, and he asks her the same. {andrii-hi} “Hi! Fine. And you?”' },
         { p: 'Mariia is fine too. Then she asks about Olha. {mariia-olha} “Fine! And where’s Olha?”' },
-        { p: 'Andrii points down the street. {tam-de-bank} “Over there, by the bank.” The words literally mean “there, where the bank is”. It’s a simple way to say where someone or something is.' },
+        { p: 'Andrii points down the street. {vona-tam-de-bank} “She’s over there, by the bank.” The last three words literally mean “there, where the bank is”. It’s a simple way to say where someone or something is.' },
         { p: 'Mariia thanks him and hurries off. {mariia-bye} “Thanks! Bye!” Andrii calls after her. {andrii-bye} “Bye!”' },
         { p: '**Бува́й!** is how you say goodbye to one friend. It goes with **Приві́т!** In the shop, **До поба́чення!** goes with **До́брий день!**' },
         { heading: 'Exercises' },
