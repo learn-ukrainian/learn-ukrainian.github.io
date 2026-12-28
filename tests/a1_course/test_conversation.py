@@ -12,7 +12,7 @@ from scripts.a1_course import conversation
 from scripts.a1_course.page import Page
 from scripts.a1_course.sound import ANNA, COMMONS, GEMINI, RATE
 from tests.a1_course.test_check import island
-from tests.a1_course.test_lesson import NEW, built, button, play, row
+from tests.a1_course.test_lesson import NEW, built, button, gaps, play, row
 
 LEDA, PUCK, ZEPHYR, SULAFAT, GACRUX = (f"computer-{name}" for name in ("Leda", "Puck", "Zephyr", "Sulafat", "Gacrux"))
 ASKS, SAYS = "Хто там?", "Це я!"
@@ -45,6 +45,18 @@ def test_a_whole_conversation_passes(tmp_path: Path) -> None:
     about = {"a": said(ASKS), "b": said(SAYS, GACRUX), "c": said("Мене́ зва́ти …", PUCK)}
     body = table(row("Olena", "a", ASKS), row("Nina", "b", SAYS)) + box(("Olena", "a", ASKS), ("You", "c", "Мене́ зва́ти …"))
     assert rules(tmp_path, body, **about) == []
+
+
+def test_the_boy_can_speak_with_sulafat_but_cannot_share_ninas_voice(tmp_path: Path) -> None:
+    """Defect class: the check rejects the boy's voice or loses his line when the table omits its translation."""
+    body = table(row("Boy", "a", ASKS, ""), row("Nina", "b", SAYS))
+    about = {"a": said(ASKS, SULAFAT), "b": said(SAYS, GACRUX)}
+    assert gaps(tmp_path, body, **about) == []
+    assert rules(tmp_path, body, **about) == []
+
+    about["a"] = said(ASKS, GACRUX)
+    assert any("same voice" in reason for reason in gaps(tmp_path, body, **about))
+    assert [rule for rule, _ in rules(tmp_path, body, **about)] == ["voice"]
 
 
 def test_a_phrase_cannot_play_as_separate_words(tmp_path: Path) -> None:
@@ -131,6 +143,23 @@ def test_two_playback_tables_in_one_part_can_use_separate_takes(tmp_path: Path) 
     other_playback = island("DialogueBox", {}, '<button data-whole data-say="/other.mp3"></button>')
     without_playback = "<h2>At the door</h2>" + other_playback + table(*first) + table(*second)
     assert len(take_faults(tmp_path, without_playback, "aabb")) == 1
+
+
+def test_a_button_below_its_table_limits_the_take_check_too(tmp_path: Path) -> None:
+    """With ``linesFirst`` two conversations of one part are taken for one, or two tables of one recording for two."""
+    first, second = (table(row("Olena", a, ASKS), row("Andrii", b, SAYS)) for a, b in ("ab", "cd"))
+
+    def below(name: str) -> str:
+        return playback_table(name).removesuffix(table())
+
+    apart = f"{first}{below('first')}<p>Later.</p>{second}{below('second')}"
+    shared = f"{first}<p>Then.</p>{second}{below('first')}"
+
+    def takes(body: str, letters: str) -> int:
+        return len(take_faults(tmp_path, f"<div data-lines-first><h2>At the door</h2>{body}</div>", letters))
+
+    assert [takes(apart, "aabb"), takes(apart, "abbb")] == [0, 1]
+    assert [takes(shared, "aaaa"), takes(shared, "aabb")] == [0, 1]
 
 
 def test_a_playback_table_cannot_mix_takes(tmp_path: Path) -> None:

@@ -1,0 +1,199 @@
+"""Which recordings a learner can play in a new or revised A1 lesson."""
+
+from __future__ import annotations
+
+import csv
+import io
+import re
+import subprocess
+from collections import Counter
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+from scripts.a1_course import recordings, sound
+from scripts.a1_course.page import Fault, Page
+
+FIRST_DAY = date(2026, 12, 28)
+# A 32-byte digest has 43 unpadded base64url characters, with two zero bits in the last one.
+RAW = re.compile(r"[0-9a-f]{64}|sha256-b64:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]")
+
+
+def _borrowed_rows(text: str, keys: set[str]) -> list[dict[str, str]]:
+    """Compare only the rows for borrowed sounds, even if another row in their register changed."""
+    reader = csv.DictReader(io.StringIO(text), delimiter="\t")
+    return [row for row in reader if row.get("file") in keys]
+
+
+def _unchanged(root: Path, path: Path, files: dict[str, str], facts: dict[str, Any]) -> bool:
+    """Only the very same receipt on the base, for the same lesson and sounds, can keep the earlier rule."""
+    base = recordings.base_ref()
+    if not path.is_file() or files.keys() != facts.keys():
+        return False
+    for address, words in files.items():
+        fact = facts[address]
+        if not isinstance(fact, dict) or fact.get("text") != words or not fact.get("sha256"):
+            return False
+    try:
+        relative = path.relative_to(root)
+        paths = [
+            str(relative), str(relative.with_name(recordings.REGISTER)), str(relative.with_name("voices.tsv")),
+            f"site/src/data/a1/lessons/{path.parent.name}",
+            f"site/public/audio/a1/{path.parent.name}",
+            *(f"site/public{address}" for address in files),
+        ]
+        borrowed: dict[str, set[str]] = {}
+        for address in files:
+            file = Path(address)
+            if file.parent.name != path.parent.name:
+                owner = relative.parent.parent / file.parent.name
+                borrowed.setdefault(str(owner / recordings.REGISTER), set()).add(address.removeprefix("/"))
+                borrowed.setdefault(str(owner / "voices.tsv"), set()).add(file.stem)
+        def git(*args: str) -> bytes:
+            return subprocess.check_output(["git", *args], cwd=root, stderr=subprocess.DEVNULL, timeout=30)
+
+        previous = git("show", f"{base}:{relative}")
+        if previous != path.read_bytes():
+            return False
+        inputs = [*paths, *borrowed]
+        changed = git("diff", "-z", "--name-only", "--no-renames", base, "--", *inputs)
+        extra = git("ls-files", "-z", "--others", "--exclude-standard", "--", *inputs)
+        for name in (changed + extra).decode().split("\0"):
+            if not name:
+                continue
+            if name not in borrowed:
+                return False
+            old = git("show", f"{base}:{name}").decode()
+            current = (root / name).read_text(encoding="utf-8")
+            if _borrowed_rows(old, borrowed[name]) != _borrowed_rows(current, borrowed[name]):
+                return False
+        return True
+    except (OSError, ValueError, csv.Error, subprocess.SubprocessError):
+        return False
+
+
+def _voice(name: str) -> str:
+    """A take names Leda, while the cast credits computer-Leda."""
+    return " and ".join(part.removeprefix("computer-") for part in name.split(" and "))
+
+
+def _recipe(row: recordings.Row, cast: str, declared: str, words: str, count: int) -> str:
+    try:
+        day = date.fromisoformat(row["date"])
+    except ValueError:
+        return "missing or unreadable recording date"
+    if day.isoformat() != row["date"]:
+        return "use a recording date in YYYY-MM-DD"
+    if day < FIRST_DAY:
+        return "recorded before 28 December 2026"
+    if not row["model"].strip() or row["model"].strip().lower() == recordings.UNKNOWN:
+        return "no model named"
+    if row["way"] == "list":
+        if len(sound._said(words).split()) != 1 or count > 7:
+            return "a word list must have at most seven single words per raw take"
+    elif row["way"] not in {"conversation", "phrase"}:
+        return "use one unbroken phrase or a whole conversation or a line cut from it"
+    if not row["instruction"].strip():
+        return "no recording instruction"
+    if not RAW.fullmatch(row["raw_sha256"]):
+        return "needs the SHA-256 of exactly one raw take"
+    voice = _voice(row["voice"])
+    if not voice.strip() or any(_voice(name) != voice for name in (cast, declared) if name):
+        return f"the take's voice “{row['voice']}” must match lesson.ts and voices.tsv"
+    return ""
+
+
+def _sequences(page: Page) -> list[Fault]:
+    """DialogueBox plays its exchanges in order when it has no whole recording, even in a role-play."""
+    faults = []
+    for part in page.components:
+        if part.name != "DialogueBox" or part.props.get("conversation"):
+            continue
+        lines = [line["audioUrl"] for line in part.props.get("exchanges") or [] if line.get("audioUrl")]
+        if len(lines) > 1:
+            faults.append(Fault(page.lesson, part.place, f"one button plays {', '.join(lines)} in sequence; use one take"))
+    return faults
+
+
+def check(
+    page: Page,
+    about: dict[str, recordings.Row],
+    register: dict[str, recordings.Row],
+    dist: Path,
+    path: Path,
+    facts: dict[str, Any],
+    *,
+    bulk_root: Path | None = None,
+    data: Path | None = None,
+    site: Path | None = None,
+) -> list[Fault]:
+    """Read the actual page, never a list supplied by the receipt. Without MP3s use its hashes, not its dates."""
+    files = recordings.played(page)
+    if bulk_root is not None and _unchanged(bulk_root, path, files, facts):
+        return []
+    faults = _sequences(page)
+    owners: dict[str, dict[str, recordings.Row]] = {path.parent.name: about}
+    stems = Counter(Path(address).stem for address in files)
+    casts: dict[str, dict[str, str]] = {}
+    unreadable: set[str] = set()
+    counts = Counter(recordings._raw_digest(row["raw_sha256"]) for row in register.values() if row["way"] == "list")
+    for address, label in sorted(files.items()):
+        file = address.removeprefix("/")
+        audio = Path(file)
+        valid = recordings.AUDIO_FILE.fullmatch(file)
+        folder = audio.parent.name if valid else ""
+        # A lesson can supply a borrowed file's credit under its key only when that key names one address.
+        if valid and stems[audio.stem] == 1 and audio.stem in about:
+            item = about[audio.stem]
+        elif valid:
+            owner = data / folder / "lesson.ts" if data is not None else None
+            if folder not in owners:
+                owners[folder] = sound.sources(page, owner, site) if owner and site and owner.is_file() else {}
+            item = owners[folder].get(audio.stem, {})
+        else:
+            item = {}
+        source = item.get("source", "")
+        if not isinstance(source, str):
+            source = ""
+        row = register.get(file)
+        if folder not in casts:
+            voices = path.parent.parent / folder / "voices.tsv"
+            try:
+                casts[folder] = {r["file"]: r.get("speaker", "") for r in sound.voice_rows(voices) if r.get("file")}
+            except (OSError, ValueError, csv.Error):
+                casts[folder] = {}
+                unreadable.add(folder)
+        cast = casts[folder].get(audio.stem, "")
+        fact = facts.get(address, {})
+        if not isinstance(fact, dict):
+            fact = {}
+        words = item.get("uk") or label or "unknown"
+        if not valid:
+            reason = "use the recording's full /audio/a1/lesson-NN/FILE.mp3 address"
+        elif folder in unreadable:
+            reason = "cannot read the cast in voices.tsv"
+        elif item.get("joined"):
+            reason = "joined from parts"
+        elif not row and source.startswith(sound.ANNA):
+            continue
+        elif not row:
+            reason = "no recording row in the file's recordings.tsv"
+        elif source not in sound.COMPUTER_SOURCES:
+            reason = "the register names a computer take but lesson.ts gives no matching computer source"
+        else:
+            count = counts[recordings._raw_digest(row["raw_sha256"])]
+            reason = _recipe(row, cast, item.get("voice", ""), words, count)
+            if not reason:
+                mp3 = dist / file
+                digest = recordings._sha256(mp3) if mp3.is_file() else fact.get("sha256")
+                if not digest or digest != row["sha256"]:
+                    reason = "the recording does not match the SHA-256 in recordings.tsv"
+        if not reason:
+            if fact.get("raw_pauses"):
+                print(f"lesson {page.lesson}: {address}: pause at a cut in one raw take")
+            continue
+        speaker = cast or item.get("voice") or (row or {}).get("voice") or "unknown"
+        day = (row or {}).get("date") or "unknown"
+        detail = f"“{words}”, {speaker}, {source or 'unknown'}, {day}"
+        faults.append(Fault(page.lesson, address, f"{detail} — {reason}; replace with Anna Ohoiko or a new single take"))
+    return faults
