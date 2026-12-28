@@ -1,7 +1,6 @@
 // @vitest-environment node
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import type { Page } from '@playwright/test';
 import { afterAll, beforeAll, expect, test } from 'vitest';
@@ -44,11 +43,13 @@ let browser: Awaited<ReturnType<typeof launchHardenedChromium>>;
 let address: string;
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'every-word-aloud-'));
+  // Inside the site: Astro misreads the address of a linked file that shares no folder with the root. .astro is never committed.
+  mkdirSync(join(site, '.astro'), { recursive: true });
+  root = mkdtempSync(join(site, '.astro/every-word-aloud-'));
   mkdirSync(join(root, 'src/pages'), { recursive: true });
   for (const name of ['node_modules', 'page-versions']) symlinkSync(join(site, name), join(root, name), 'dir');
   for (const name of readdirSync(join(site, 'src'))) if (name !== 'pages') symlinkSync(join(site, 'src', name), join(root, 'src', name));
-  writeFileSync(join(root, 'astro.config.mjs'), "import react from '@astrojs/react';\nexport default { integrations: [react()] };\n");
+  writeFileSync(join(root, 'astro.config.mjs'), "import react from '@astrojs/react';\nexport default { integrations: [react()], cacheDir: './cache' };\n");
   writeFileSync(join(root, 'src/pages/_lesson.ts'), LESSON);
   for (const [name, change] of [['on', ', everyWordAloud: true'], ['off', '']]) writeFileSync(join(root, `src/pages/${name}.astro`), `---
 import LessonPage from '../trail-post/lesson/LessonPage.astro';
