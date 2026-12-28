@@ -35,13 +35,15 @@ def faults(tmp_path: Path, body: str, *, switch: str = "data-lines-first") -> li
 
 def test_a_conversation_after_its_lines_passes(tmp_path: Path) -> None:
     """Defect class: the check stops a lesson in the right order, also one recording for two tables, two conversations in
-    one part, or a row with two sentences after a row with the first of them."""
+    one part, a row with two sentences after a row with the first of them,
+    or a row with a button for each of its sentences."""
     said_in_talk = talk(ASKS, SAYS, conversation=play("whole", f"{ASKS} {SAYS}"))
     for body in (
         table(ASKS, SAYS) + whole() + said_in_talk,
         table(ASKS) + "<p>She points.</p>" + table(SAYS) + whole(),
         table(ASKS, SAYS) + whole() + table(SAYS, ASKS) + whole(f"{SAYS} {ASKS}"),
         table(ASKS, f"{ASKS} {SAYS}") + whole(),
+        table("").replace(button("a", ""), f"{button('a', ASKS)} {button('b', SAYS)}") + whole(),
     ):
         assert faults(tmp_path, body) == []
 
@@ -76,6 +78,8 @@ def test_a_line_without_its_own_button_is_caught(tmp_path: Path) -> None:
     own = f"<p>{button('b', SAYS)}</p>"
     for before in ("", talk(SAYS)):
         assert faults(tmp_path, before + printed + whole() + own) == [f"“{SAYS}” {SILENT}"]
+    in_one_row = table("").replace(button("a", ""), f"{button('a', ASKS)} <b>{SAYS}</b>")
+    assert faults(tmp_path, in_one_row + whole() + own) == [f"“{ASKS} {SAYS}” {SILENT}"]
     for before in (own, talk(SAYS, recorded=(SAYS,)), island("FillIn", {}, own)):
         assert faults(tmp_path, before + printed + whole() + own) == []
 

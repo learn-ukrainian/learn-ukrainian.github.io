@@ -94,7 +94,8 @@ def _faults(page: Page) -> Iterator[tuple[str, str]]:
         for line, stands in _lines(whole, before):
             if not stands:
                 yield whole.place, f"“{line}” is not {where}"
-            elif buttons.get(_key(line), at) >= at:
+            # A line has one button for all of it, or one for each of its sentences.
+            elif any(buttons.get(_key(line), at) >= at and buttons.get(_key(part), at) >= at for part in _sentences(line)):
                 yield whole.place, f"“{line}” has no sound button of its own before the whole conversation"
 
 
