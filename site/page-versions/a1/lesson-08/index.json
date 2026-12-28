@@ -4,8 +4,8 @@
   "selected": {
     "version": "draft of 1.1",
     "date": "2026-12-28",
-    "change": "Every word on the page now has its own button, and each conversation plays from start to finish.",
-    "sha256": "ee32e754db86d3f4ecfd00035fe9a38e1613d4d4e077a6b8592d38ae2c4ea833"
+    "change": "Three new conversations, and every line has its own sound before the whole is played.",
+    "sha256": "a655bf67077cb98f62625626dea12bff3a88bcd57e69bbdd27b50efba6c4026e"
   },
   "kept": [
     {
