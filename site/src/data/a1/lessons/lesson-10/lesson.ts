@@ -5,19 +5,12 @@ import type { Lesson, LessonPicture } from '../../../../trail-post/lesson/lesson
 import { coffee, couple, cover, fields, handwritten, ninas, pair, tiles } from './pictures';
 
 const anna = 'https://www.ukrainianlessons.com/';
-const commons = 'https://commons.wikimedia.org/wiki/File:';
 const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
-type Person = 'anna' | 'halia' | 'zhenia' | 'svitlana' | 'UnconcernedCape' | 'andriana';
-type Computer = 'Gacrux' | 'Leda' | 'Puck' | 'Sulafat' | 'Zephyr';
-/** `lesson` is the folder of the MP3. A recording that several lessons play is kept once, in the first of them. */
-interface Recording { uk: string; en: string; voice: Person | `computer-${Computer}`; source: string; lesson: string }
-const by = (voice: Person, base: string, ending = '') => (uk: string, en: string, file: string, lesson = '10'): Recording =>
-  ({ uk, en, voice, source: base + file + ending, lesson });
-const ohoiko = (uk: string, en: string, page = 'ph-essential/', lesson = '10') => by('anna', anna)(uk, en, page, lesson);
-const halia = by('halia', `${commons}Uk-`, '.ogg'), zhenia = by('zhenia', `${commons}Uk-`, '.ogg'), svitlana = by('svitlana', `${commons}Uk-`, '.ogg');
-const unconcernedCape = by('UnconcernedCape', `${commons}LL-Q8798_(ukr)-UnconcernedCape-`, '.wav');
-const andriana = by('andriana', `${commons}LL-Q8798_(ukr)-Po_ukraińsku_(Andriana)-`, '.wav');
-const line = (name: Computer, uk: string, en: string, lesson = '10'): Recording => ({ uk, en, voice: `computer-${name}`, source: gemini, lesson });
+type Computer = 'Gacrux' | 'Leda' | 'Puck' | 'Sulafat';
+/** `lesson` is the folder of the MP3. Only recordings by Anna Ohoiko that are public already come from other lessons. */
+interface Recording { uk: string; en: string; voice: 'anna' | `computer-${Computer}`; source: string; lesson: string }
+const ohoiko = (uk: string, en: string, page = 'ph-essential/', lesson = '10'): Recording => ({ uk, en, voice: 'anna', source: anna + page, lesson });
+const line = (name: Computer, uk: string, en: string): Recording => ({ uk, en, voice: `computer-${name}`, source: gemini, lesson: '10' });
 
 // Where two people say the same words, the page plays the first one of this list outside their conversations.
 const lines = {
@@ -54,9 +47,9 @@ const lines = {
   'woman-nice': line('Sulafat', 'Ду́же приє́мно!', 'Nice to meet you!'),
   'woman-name': line('Sulafat', 'Мене́ зва́ти Ні́на.', 'My name is Nina.'),
   // One line at a time
-  'yak-vas-puck': line('Puck', 'Як вас зва́ти?', 'What’s your name?'),
-  'shcho-tse': line('Zephyr', 'Що це?', 'What’s this?'),
-  'a-shche': line('Zephyr', 'А ще?', 'And what else?'),
+  'yak-vas-zvaty': ohoiko('Як вас зва́ти?', 'What’s your name?', 'ph-essential/', '01'),
+  'shcho-tse': ohoiko('Що це?', 'What’s this?', 'useful-ukrainian-questions/'),
+  'a-shche': line('Leda', 'А ще?', 'And what else?'),
   'tezh-nina-sulafat': line('Sulafat', 'Я теж Ні́на!', 'I’m Nina too!'),
   'nina-melnyk-sulafat': line('Sulafat', 'Ні́на Ме́льник.', 'Nina Melnyk.'),
   'nina-kovalenko-badge': line('Leda', 'Ні́на Ковале́нко', 'Nina Kovalenko'),
@@ -70,37 +63,37 @@ const lines = {
   // Single words
   ty: ohoiko('ти', 'you (one friend)'),
   vy: ohoiko('ви', 'you (politely, or more than one person)'),
-  tebe: unconcernedCape('тебе́', 'you, your (one friend)', 'тебе', '04'),
-  vas: unconcernedCape('вас', 'you, your (politely, or more than one person)', 'вас', '01'),
-  mene: unconcernedCape('мене́', 'me, my', 'мене', '08'),
+  tebe: line('Leda', 'тебе́', 'you, your (one friend)'),
+  vas: line('Leda', 'вас', 'you, your (politely, or more than one person)'),
+  mene: line('Leda', 'мене́', 'me, my'),
   yoho: ohoiko('його́', 'him, his'),
   yii: ohoiko('її́', 'her'),
   mii: ohoiko('мій', 'my', 'ph-essential/', '08'),
-  moia: halia('моя́', 'my', 'моя', '08'),
+  moia: line('Leda', 'моя́', 'my'),
   ranok: ohoiko('ра́нок', 'morning'),
   ranku: line('Leda', 'ра́нку', 'morning (in the greeting)'),
   vechir: ohoiko('ве́чір', 'evening'),
-  dobryi: halia('до́брий', 'good', 'добрий', '04'),
+  dobryi: ohoiko('до́брий', 'good', 'adjectives-and-adverbs/'),
   dobroho: line('Leda', 'до́брого', 'good (in the morning greeting)'),
-  normalno: halia('норма́льно', 'fine, all right', 'нормально'),
-  imia: svitlana('ім’я́', 'first name', 'ім’я'),
-  prizvyshche: halia('прі́звище', 'surname', 'прізвище'),
-  nina: zhenia('Ні́на', 'Nina', 'Ніна'),
-  olena: zhenia('Оле́на', 'Olena', 'Олена', '01'),
-  andrii: zhenia('Андрі́й', 'Andrii', 'Андрій', '01'),
-  kovalenko: andriana('Ковале́нко', 'Kovalenko', 'коваленко'),
-  melnyk: halia('Ме́льник', 'Melnyk', 'мельник'),
-  tezh: halia('теж', 'too', 'теж'),
-  zhinka: halia('жі́нка', 'woman', 'жінка'),
+  normalno: line('Leda', 'норма́льно', 'fine, all right'),
+  imia: ohoiko('ім’я́', 'first name', 'plural-of-ukrainian-nouns-special-forms/'),
+  prizvyshche: line('Leda', 'прі́звище', 'surname'),
+  nina: line('Leda', 'Ні́на', 'Nina'),
+  olena: line('Leda', 'Оле́на', 'Olena'),
+  andrii: line('Leda', 'Андрі́й', 'Andrii'),
+  kovalenko: line('Leda', 'Ковале́нко', 'Kovalenko'),
+  melnyk: line('Leda', 'Ме́льник', 'Melnyk'),
+  tezh: line('Leda', 'теж', 'too'),
+  zhinka: ohoiko('жі́нка', 'woman', 'ph-legal/'),
   cholovik: ohoiko('чолові́к', 'man'),
-  znaiomyi: halia('знайо́мий', 'a man you know', 'знайомий'),
+  znaiomyi: line('Leda', 'знайо́мий', 'a man you know'),
   znaioma: line('Leda', 'знайо́ма', 'a woman you know'),
   radyi: ohoiko('ра́дий', 'glad (a man speaking)', 'ph-feelings/'),
-  'metro-word': line('Leda', 'метро́', 'metro', '01'),
+  'metro-word': line('Leda', 'метро́', 'metro'),
   restoran: ohoiko('рестора́н', 'restaurant', 'ph-places/', '01'),
-  ukraina: zhenia('Украї́на', 'Ukraine', 'Україна', '01'),
-  more: halia('мо́ре', 'sea', 'море', '08'),
-  stolytsia: line('Leda', 'столи́ця', 'capital city', '08'),
+  ukraina: line('Leda', 'Украї́на', 'Ukraine'),
+  more: line('Leda', 'мо́ре', 'sea'),
+  stolytsia: line('Leda', 'столи́ця', 'capital city'),
 } satisfies Record<string, Recording>;
 type Key = keyof typeof lines;
 const url = (key: Key) => `/audio/a1/lesson-${lines[key].lesson}/${key}.mp3`;
@@ -179,7 +172,7 @@ function gap(sentence: string, key: Key, answer: string, reasons: Record<string,
 }
 const moments = [
   gap('Як ___ зва́ти?', 'woman-yak-tebe', 'тебе́', { 'тебе́': 'She’s speaking informally to one person.', 'вас': 'That’s for a polite question or for several people. These two have agreed to be informal.' }),
-  gap('Як ___ зва́ти?', 'yak-vas-puck', 'вас', { 'тебе́': 'The visitor is an adult and a stranger.', 'вас': 'This is how to ask a stranger politely.' }),
+  gap('Як ___ зва́ти?', 'yak-vas-zvaty', 'вас', { 'тебе́': 'The visitor is an adult and a stranger.', 'вас': 'This is how to ask a stranger politely.' }),
   gap('До́брий ве́чір! ___ зва́ти Ні́на.', 'evening-nina', 'Мене́', { 'Мене́': 'Nina is giving her own name.', 'Тебе́': 'That would mean “Your name is Nina.”', 'Його́': 'That would mean “His name is Nina.”' }),
   gap('___ зва́ти Андрі́й.', 'yoho-andrii', 'Його́', { 'Мене́': 'That would mean “My name is Andrii.” Here Olena is giving the man’s name.', 'Його́': 'Olena is telling Nina his name.', 'Вас': 'That would mean “Your name is Andrii.”' }),
 ];
@@ -234,17 +227,22 @@ const goodbye = [
 export const exercises = { known, who, moments, door, badges, captions: matched(captions), desk, typed, goodbye };
 
 const listed = new Intl.ListFormat('en-GB');
-const reads = (voice: string) => listed.format(Object.values<Recording>(lines).filter(r => r.voice === voice).map(r => `[${r.uk.replace(/[.!?]$/, '')}](${encodeURI(r.source).replace('?', '%3F')})`));
-const pages = [
-  ['ph-essential/', 'essential words'], ['ph-places/', 'places'], ['ph-feelings/', 'feelings'],
-];
-const fromAnna = listed.format(pages.map(([page, name]) => `[${name}](${anna}${page})`));
+/** Anna Ohoiko’s pages, by the last part of their address. */
+const annaPages: Record<string, string> = {
+  'ph-essential/': 'essential words and phrases', 'ph-places/': 'places', 'ph-legal/': 'personal details', 'ph-feelings/': 'feelings',
+  'adjectives-and-adverbs/': 'adjectives and adverbs', 'plural-of-ukrainian-nouns-special-forms/': 'plural nouns', 'useful-ukrainian-questions/': 'useful questions',
+};
+const annaReads = listed.format(Object.entries(annaPages).map(([page, name]) => {
+  const words = Object.values<Recording>(lines).filter(({ source }) => source === anna + page).map(({ en }) => `“${en.replace(/ \(.*\)$/, '').replace(/\.$/, '')}”`);
+  return `[${name}](${anna}${page}) (${listed.format([...new Set(words)])})`;
+}));
 
 export const lesson: Lesson = {
   number: 10,
   title: 'What is your name?',
   subtitle: 'An evening course, a list and two people called Nina',
   everyWordAloud: true,
+  linesFirst: true,
   description: 'Ask a stranger or a friend for a name, give your first name and surname, and introduce somebody else in Ukrainian.',
   sounds,
   cover: {
@@ -275,9 +273,10 @@ export const lesson: Lesson = {
       id: 'main-text', title: 'At the desk',
       blocks: [
         { scene: pair },
+        { p: 'People greet each other with До́брий ве́чір! (“Good evening!”). Andrii also asks for the **прі́звище** (“surname”).' },
         { p: 'Two badges are waiting beside Andrii’s list. Which one is for Olena’s friend?' },
         talk('desk'),
-        { p: 'Both badges start with the same first name, so Andrii needs the surname to hand over the right one. Nina pins it on. Then she quietly asks Olena about the man at the desk.' },
+        { p: 'Both badges start with the same first name, so Andrii needs the surname to hand over the right one. Nina pins it on. Then she quietly asks Olena about the man at the desk. In Olena’s answer, **його́** (“him, his”) refers to Andrii.' },
         talk('whisper'),
       ],
     },
@@ -316,7 +315,7 @@ export const lesson: Lesson = {
         { words: cards('ranok', 'vechir') },
         { p: 'In the morning greeting both words look different. **До́брий** becomes **до́брого**, and **ра́нок** becomes **ра́нку**. It’s easiest to learn it whole. All three greetings are polite, and friends can use them too.' },
         { scene: scene('meeting-at-the-fence') },
-        { p: 'Olena meets a friend outside. They stop for a quick chat before she goes in.' },
+        { p: 'Olena meets a friend outside. They stop for a quick chat before she goes in. Olena’s answer to “How are you?” is **норма́льно** (“fine, all right”).' },
         talk('fence'),
         { p: 'You can say Бува́й! to one friend. До поба́чення! (“Goodbye!”) works with everyone, so it’s the right one at the desk or for several people. Late at night, when everyone is off to bed, it’s Добра́ніч! (“Good night!”).' },
         { exercise: { kind: 'sort', name: 'At the door', instruction: 'Listen to each phrase. Put it under “Arriving” if it’s a greeting and under “Leaving” if it’s a goodbye.', ...door } },
@@ -348,12 +347,10 @@ export const lesson: Lesson = {
           ['Це мій друг.', lines['tse-mii-druh'].en],
           ['Це мій знайо́мий.', lines['tse-mii-znaiomyi'].en],
         ] },
-        { p: 'Olena chooses the second, because she only knows Andrii from the course. Then he says the same about her.' },
+        { p: 'Olena chooses the second, because she only knows Andrii from the course. Then he says the same about her. Two words change when he talks about a woman. **Мій** becomes **моя́**, and **знайо́мий** becomes **знайо́ма** (“a woman you know”).' },
         talk('people-you-know'),
-        { p: 'Two words change when he talks about a woman. **Мій** becomes **моя́**, and **знайо́мий** becomes **знайо́ма**.' },
-        { p: 'There was no time to chat at the desk, so Olena now introduces Nina to Andrii.' },
+        { p: 'There was no time to chat at the desk, so Olena now introduces Nina to Andrii. When a man says he’s glad, the word is **ра́дий** (“glad”).' },
         talk('glad'),
-        { p: 'When a man says he’s glad, the word is **ра́дий**.' },
         { exercise: { kind: 'match', name: 'People in the photograph', instruction: 'Tap a line, then tap what it tells you.', ...matched(captions) } },
       ],
     },
@@ -387,10 +384,8 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads most of the single words and set phrases. They come from her pages about ${fromAnna}.`,
-      `Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Svitlana Churak reads ${reads('svitlana')}. All three recorded words for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
-      `UnconcernedCape reads ${reads('UnconcernedCape')}, and Andriana reads ${reads('andriana')}. Both recorded words for Lingua Libre ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)). We trimmed the recordings and adjusted their volume.`,
-      `Five computer-made voices from [Google Gemini](${gemini}) read the conversations and some of the words and sentences. Gacrux is Nina, Leda is Olena, and Puck is Andrii and the friend outside. Sulafat is the woman with the round glasses, and Zephyr is the visitor with the blank badge. Leda also reads single words and Nina’s badge.`,
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads some of the words and set phrases. They come from her pages on ${annaReads}.`,
+      `Four computer-made voices from [Google Gemini](${gemini}) read the conversations and everything else. Gacrux is Nina, Puck is Andrii and the friend outside, and Sulafat is the woman with the round glasses. Leda is Olena, and she also reads the other words and lines, such as Nina’s badge.`,
       'Learn Ukrainian drew the pictures and the handwriting. We based the two people at the fence on [a painting](https://honchar.org.ua/collections/detail/2359) by Mariian Pryimak from Podillia. We based the rooster beside the clock on [a watercolour](https://honchar.org.ua/collections/detail/2952) by Nadiia Bilokin from Petrykivka. Both originals are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).',
     ],
   },

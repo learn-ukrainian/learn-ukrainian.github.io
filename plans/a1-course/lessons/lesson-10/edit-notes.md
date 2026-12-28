@@ -26,8 +26,8 @@ The approved plan stays as it is. These are the decisions made while writing the
 ## Sound
 
 Every Ukrainian word and phrase on the page has one whole recording. The six conversations are recorded in one take each, and the lines are cut from that take.
-People read most single words. Five words are read by a computer voice, and `voices.tsv` gives the reason for each.
-Leda is Olena and also reads single words. Gacrux is Nina, Puck is Andrii and the friend outside, Sulafat is the woman with the round glasses, and Zephyr is the visitor with the blank badge.
+Anna Ohoiko reads 21 words and set phrases. Everything else is a computer take of 28 December 2026 or later, and `voices.tsv` gives the reason for each single word.
+Leda is Olena and also reads the other words and lines. Gacrux is Nina, Puck is Andrii and the friend outside, and Sulafat is the woman with the round glasses.
 Nina’s two lines at the photograph are one take. They have no button “Play the conversation”, because only Nina speaks.
 
 ## Decisions after the readings
@@ -81,11 +81,28 @@ The final reading asked for one change and named three matters of taste.
 | Words to understand | «Це мій знайо́мий.» — знайо́мий — a man you know | «знайо́мий» — a man you know |
 | Words to understand | «Це моя́ знайо́ма.» — знайо́ма — a woman you know | «знайо́ма» — a woman you know |
 | Words to understand | «Я ду́же ра́дий!» — ра́дий — glad (a man speaking) | «ра́дий» — glad (a man speaking) |
-| Six conversations | Each line had its own button. | The button “Play the conversation” stands above each table as well. |
+| Six conversations | Each line had its own button. | A button for the whole conversation stands below each table as well. |
 | Every text, also in the answers | A word had a button where the writer put one. | Each Ukrainian word and phrase has one. An answer gets it after the learner has chosen. |
-| Credits | Tohaomg reads мо́ре. Three computer-made voices, called Leda, Zephyr and Puck, read some of the sentences. | UnconcernedCape reads вас, тебе́ and мене́, and Andriana reads Ковале́нко. Five computer-made voices read the conversations and some of the words and sentences. The page says who is who. |
+| Credits | Six people and three computer-made voices, called Leda, Zephyr and Puck. | Anna Ohoiko and four computer-made voices. The page says who is who. |
 
 The woman with the round glasses now gives her name by the coffee machine. So the learner knows that she is a Nina before she reads the other Nina’s badge.
 The friend at the fence is asked back, and his answer closes the talk before the goodbye.
+
+### New sounds, and the lines before the whole
+
+| Where | Before | After | Why |
+| --- | --- | --- | --- |
+| Tables of the six conversations | The button for the whole stands above the lines. | It stands below them. | First the lines, then the whole. |
+| At the desk | До́брий ве́чір! and прі́звище are explained in parts 4 and 5. | One sentence before the desk gives both meanings. | The conversation uses them first. |
+| Before the whisper | — | “In Olena’s answer, його́ (“him, his”) refers to Andrii.” | The word was explained only in part 3. |
+| Before the chat at the fence | норма́льно stands in the dictionary only. | “Olena’s answer to “How are you?” is норма́льно (“fine, all right”).” | The conversation uses it first. |
+| Who’s in the photograph? | The sentences about моя́, знайо́ма and ра́дий follow the conversations. | They stand before them, знайо́ма and ра́дий with their meanings. | The same. |
+| Exercise 3, line 2 | «Як вас зва́ти?» by Puck | Anna Ohoiko | Her recordings come first. |
+| до́брий, ім’я́, жі́нка, Що це? | Other people or a computer voice | Anna Ohoiko | The same. |
+| The visitor’s А ще? | Zephyr | Leda | A new take. |
+| All other single words and sentences | People on Commons, or takes of 27 December | New takes by Leda | Only Anna Ohoiko and new takes are heard. |
+| Sounds from other lessons | 15 files | 5 files, all by Anna Ohoiko and public | The lesson stands alone. |
+
+No spoken line changed.
 
 Questions for the owner: none
