@@ -1,5 +1,5 @@
-"""What a learner hears in the conversations of an A1 lesson: one recording for each whole line, one voice for each person
-through the lesson, and no jump in the pitch of that voice.
+"""What a learner hears in the conversations of an A1 lesson: one recording for each whole line, one voice and model
+for each person through the lesson, and no jump in the pitch of that voice.
 
 ``lesson`` compares the named people of one conversation. This module looks at each line, at the whole lesson, at the
 learner's own part and at the conversations without names inside exercises. Only the pitch needs the sound files.
@@ -7,21 +7,23 @@ learner's own part and at the conversations without names inside exercises. Only
 
 from __future__ import annotations
 
+import csv
 import math
 import re
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from itertools import combinations
 from pathlib import Path
 from typing import Any
 
 from bs4.element import Tag
 
+from scripts.a1_course.course import COURSE
 from scripts.a1_course.page import CYRILLIC, EXERCISE, HEADINGS, Fault, Page
 from scripts.a1_course.sound import (
     COMPUTER_SOURCES,
     LEARNER,
-    MEN,
     ONE_WORD_LINE,
     RATE,
     Turn,
@@ -41,39 +43,60 @@ TODAY = "2026-12-28"
 # Each entry gives the day, reason, counts by rule and edition printed in the page footer.
 # Remove the lesson's entry with the next edition.
 KNOWN_FAULTS: dict[int, tuple[str, str, dict[str, int], str]] = {
-    1: (TODAY, "Anna reads both sides and the guest speaks in separate takes",
-        {"shared": 1, "take": 3, "repeat": 2}, "1.1"),
+    1: (TODAY, "Anna reads both sides and the guest speaks in separate takes on the reader's model",
+        {"shared": 1, "take": 3, "repeat": 2, "model": 3}, "1.1"),
     2: (TODAY, "the first voices read separate lines and two files have joins",
-        {"voice": 16, "shared": 1, "take": 13, "repeat": 1, "join": 2}, "1.0"),
+        {"shared": 1, "take": 13, "repeat": 1, "join": 2}, "1.0"),
     3: (TODAY, "the photo scene lacks recordings and four files have internal silence",
-        {"silent": 17, "glued": 2, "voice": 5, "shared": 1, "join": 4}, "1.0"),
-    4: (TODAY, "the restored shop scene has joined lines, mixed voices and a repeated line with another recording",
-        {"glued": 9, "voice": 13, "pitch": 2, "row": 6, "repeat": 1, "join": 4}, "1.0"),
-    5: (TODAY, "the editor speaks with Zephyr and the scene uses separate takes",
-        {"glued": 2, "voice": 4, "take": 14, "repeat": 5}, "1.1"),
+        {"silent": 17, "glued": 2, "shared": 1, "join": 4}, "1.0"),
+    4: (TODAY, "the shop and street lines use Flash Lite, including Andrii's lines as You",
+        {"model": 17}, "1.1"),
+    5: (TODAY, "the editor and Mariia speak in separate takes on the reader's model",
+        {"glued": 2, "take": 14, "model": 9}, "1.1"),
     6: (TODAY, "the questions and answers play word by word",
-        {"glued": 10, "part": 1, "silent": 1, "voice": 8, "row": 3}, "1.0"),
+        {"glued": 10, "part": 1, "silent": 1, "row": 3}, "1.0"),
     7: (TODAY, "the street conversation and two exercises in the restored edition wait for whole takes",
         {"silent": 12}, "1.0"),
-    8: (TODAY, "the family phrases play word by word and the voices jump in pitch",
-        {"pitch": 2, "row": 7, "take": 8}, "1.0"),
-    9: (TODAY, "Nina speaks with Zephyr, the boy has two lines with Puck and the scene uses separate takes",
-        {"silent": 1, "part": 1, "glued": 2, "pitch": 1, "voice": 11, "row": 3, "take": 21, "repeat": 5}, "1.0"),  # Remove with #14972.
-    10: (TODAY, "Nina speaks with Zephyr and the greetings use separate takes",
-         {"glued": 3, "voice": 4, "take": 22, "repeat": 4}, "1.0"),
+    8: (TODAY, "the family phrases play word by word and the voices jump in pitch on the reader's model",
+        {"pitch": 2, "row": 7, "take": 8, "model": 8}, "1.0"),
+    9: (TODAY, "the scene uses separate takes on the reader's model",
+        {"silent": 1, "part": 1, "glued": 2, "pitch": 1, "row": 3, "take": 21, "repeat": 2, "model": 20}, "1.0"),  # Remove with #14972.
+    10: (TODAY, "Nina speaks with Zephyr, the greetings use separate takes and Friend speaks on two forbidden models",
+         {"glued": 3, "voice": 4, "take": 22, "repeat": 2, "model": 18, "mixed": 1}, "1.0"),
 }  # fmt: skip
 
-# The voice that a person keeps in every lesson. Another person keeps the first voice they have in a lesson.
-COURSE_VOICES: dict[str, str | tuple[str, ...]] = {
-    **dict.fromkeys(MEN, "computer-Puck"),
-    **dict.fromkeys(("Olena", "Mariia", "Mum"), "computer-Leda"),
-    "Boy": "computer-Sulafat",
-    "Nina": "computer-Gacrux",
-    "Olha": "computer-Gacrux",
-    "Nazar": ("computer-Achird", "computer-Umbriel"),  # Replace with the one voice chosen on 29 December 2026.
-    "Editor": "computer-Gacrux",
-    "Vira": "computer-Sulafat",
-}
+
+@dataclass(frozen=True)
+class Person:
+    voice: str
+    model: str
+    from_lesson: int
+    reference: str
+
+
+def read_people(path: Path) -> dict[str, Person]:
+    """A blank voice or model leaves that choice open within each lesson."""
+    people: dict[str, Person] = {}
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = csv.DictReader(stream, delimiter="\t")
+        if rows.fieldnames != ["person", "voice", "model", "from_lesson", "reference"]:
+            raise ValueError(f"{path.name}: expected person, voice, model, from_lesson and reference")
+        for row in rows:
+            if None in row or None in row.values():
+                raise ValueError(f"{path.name}, line {rows.line_num}: expected five columns")
+            name, voice = row["person"].strip(), row["voice"].strip()
+            if not name or name in people or not row["from_lesson"].isdecimal() or int(row["from_lesson"]) < 1:
+                raise ValueError(f"{path.name}, line {rows.line_num}: give each person once with a first lesson")
+            people[name] = Person(
+                f"computer-{voice}" if voice else "", row["model"].strip(), int(row["from_lesson"]), row["reference"]
+            )
+    if not people:
+        raise ValueError(f"{path.name}: no people listed")
+    return people
+
+
+COURSE_VOICES = read_people(COURSE / "persons.tsv")
+FORBIDDEN_MODELS = {"gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview"}
 
 # Pitch in semitones, set on the conversations of lessons 1 to 10 on 27 December 2026; plans/a1-course/README.md has the
 # numbers. A question or an exclamation lies about RISE above a statement of the same voice.
@@ -89,7 +112,8 @@ REPAIRS = {
     "silent": "record the whole line",
     "glued": "replace the pieces with one take",
     "part": "use a recording of the complete printed line",
-    "voice": "use the speaker’s assigned voice throughout",
+    "voice": "use one voice for this person throughout",
+    "model": "use one allowed model for this person throughout",
     "shared": "give each speaker a distinct voice",
     "pitch": "record the lines again at a consistent pitch",
 }
@@ -169,21 +193,52 @@ def _line_fault(turn: Turn, about: About) -> tuple[str, str] | None:
     return None
 
 
-def _voice_faults(talks: list[tuple[str, list[Turn]]], about: About) -> Found:
-    """A line of a person in another voice than the voice of the course, or than their first one in the lesson."""
-    own = dict(COURSE_VOICES)
+def _named_files(talks: list[tuple[str, list[Turn]]]) -> Iterator[tuple[str, Turn, str]]:
+    """Count a file once per printed person. When You repeats a partner's file, it is still the partner speaking."""
+    seen: set[tuple[str, str]] = set()
     for place, talk in talks:
+        partners = {address for turn in talk if turn.speaker != LEARNER for address in turn.addresses}
         for turn in talk:
-            if turn.speaker in ("", LEARNER) or not (voices := _voices(turn, about)):
+            person = turn.speaker
+            if not person or (person == LEARNER and partners.intersection(turn.addresses)):
                 continue
-            voice = own.setdefault(turn.speaker, voices[0])
-            if isinstance(voice, tuple):
-                if voices[0] not in voice:
-                    yield "voice", place, f"{turn.speaker} speaks with {voices[0]}, use one of {', '.join(voice)}"
-                    continue
-                voice = own[turn.speaker] = voices[0]
-            if others := [other for other in voices if other != voice]:
-                yield "voice", place, f"{turn.speaker} says {_quoted(turn.text)} with {', '.join(others)}, not {voice}"
+            for address in turn.addresses:
+                if address and (person, address) not in seen:
+                    seen.add((person, address))
+                    yield place, turn, address
+
+
+def _voice_faults(number: int, talks: list[tuple[str, list[Turn]]], about: About, register: About) -> Found:
+    """Check each computer line against the active assignment and the person's first line in this lesson."""
+    voices: dict[str, str] = {}
+    models: dict[str, tuple[str, str]] = {}
+    for place, turn, address in _named_files(talks):
+        person = turn.speaker
+        item = about.get(Path(address).stem, {})
+        source, voice = item.get("source"), item.get("voice", "")
+        if source and source not in COMPUTER_SOURCES:
+            continue
+        row = register.get(address.removeprefix("/"))
+        if row is None and (source in COMPUTER_SOURCES or voice.startswith("computer-")):
+            yield "register", place, f"{person} speaks in {address}, which has no row in recordings.tsv"
+            continue
+        model = row.get("model", "").strip() if row else ""
+        assignment = COURSE_VOICES.get(person)
+        if assignment and number < assignment.from_lesson:
+            assignment = None
+        if voice:
+            expected = assignment.voice if assignment and assignment.voice else voices.setdefault(person, voice)
+            if voice != expected:
+                yield "voice", place, f"{person} says {_quoted(turn.text)} with {voice}, not {expected} ({address}, {model})"
+        if not model:
+            continue  # checked_register reports an unnamed model
+        if model.lower() in FORBIDDEN_MODELS:
+            yield "model", place, f"{person} speaks in {address} on {model}, forbidden for a person"
+        first, previous = models.setdefault(person, (address, model))
+        if model != previous:
+            yield "mixed", place, f"{person} speaks in {first} on {previous} and in {address} on {model}"
+        if assignment and assignment.model and model != assignment.model:
+            yield "assigned", place, f"{person} speaks in {address} on {model}, but persons.tsv gives {assignment.model}"
 
 
 def _shared_faults(talks: list[tuple[str, list[Turn]]], about: About) -> Found:
@@ -354,7 +409,7 @@ def all_faults(page: Page, about: About, dist: Path, register: About | None = No
             for turn in talk
             if not (turn.own and not any(turn.addresses)) and (why := _line_fault(turn, about))
         ),
-        *_voice_faults(talks, about),
+        *_voice_faults(page.lesson, talks, about, register or {}),
         *_shared_faults(talks, about),
         *(fault for place, lines in ordered for fault in _one_voice(place, lines, about)),
         *_pitch_faults(talks, about, dist),

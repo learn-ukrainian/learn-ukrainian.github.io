@@ -113,36 +113,34 @@ the unit sequence, and the grammar and words taught earlier.
 
 Keep recordings by people. Look first for Anna Ohoiko, then on Wikimedia Commons.
 When no suitable human recording serves, use [Google Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation).
-Order one take of each whole conversation with `gemini-2.5-flash-preview-tts`. Gacrux sounds like a man on the 3.8 models.
-Use `gemini-3.8-flash-tts` for standalone words and phrases by Leda, Puck or Sulafat. With one speaker, the 2.5 model sometimes reads the directions aloud.
-For a standalone Gacrux word or phrase, use `gemini-2.5-flash-preview-tts` and order two takes.
+In lessons 1–9, give each person one voice and one model for the whole lesson. Use both for every conversation and single line, including the part marked “You”.
+From lesson 10 on, keep the same voice and model whenever a person returns. Record the choice in [persons.tsv](persons.tsv) with the first lesson it applies to and a sample file under `site/public`. Leave a choice open until the listening test settles it.
+Never use `gemini-3.8-flash-lite-tts` or `gemini-3.1-flash-tts-preview` for a person in the story. The reader says single words and phrases in Leda’s voice on `gemini-3.1-flash-tts-preview`.
+Order each whole conversation in one take. With one speaker, `gemini-2.5-flash-preview-tts` sometimes reads the directions aloud. Order two takes of a single line on that model.
 Gacrux usually sounds like a man beside Puck, as in lessons 1, 2 and 9. She sounds right beside Leda or Sulafat.
 In a scene with Gacrux, use Leda or Sulafat for an unnamed “You”, visitor or child. Use Leda for an unnamed “You” speaking to Puck.
 When Nina must speak with Andrii, order three whole takes and have the listener choose.
 [Google lists 30 January 2027](https://aistudio.google.com/docs/deprecations#audio-preview-models) as the earliest shutdown for the 2.5 preview TTS models.
-Record lessons 1–17 before then. Look for a new voice for Nina in January for later lessons.
 
-Keep the same voice for each person throughout A1.
 To tell two people in a scene apart with your eyes closed, choose voices at least three semitones
 apart or a man and a woman. Gacrux is 6.5 semitones below Leda. Zephyr and Leda have the same pitch.
-Use a new voice only after the course owner has heard a sample. Add the choice to the table
+Use a new voice only after the course owner has heard a sample. Add the choice to `persons.tsv`
 before ordering a batch. Each line should sound warm and alive. Request another take if it
 sounds sad or flat, even if the words and stress pass. Never use HolosTTS for A1.
 
-| Person | Voice | Start the style instruction with this sentence |
-| --- | --- | --- |
-| Storyteller | Leda | Tell a warm, lively story, pointing out a small discovery to a friend. |
-| Olena | Leda | Speak with a bright, playful smile as you show a friend what you see. |
-| Nina | Gacrux | Sound curious and eager, as if exploring a picture with a friend. |
-| Dad | Puck | Speak with a warm, gently amused smile as you look at a family photo together. |
-| Mariia | Leda | Sound friendly and interested as you work something out with a classmate. |
-| Andrii | Puck | Sound cheerful and encouraging as you share a discovery with a classmate. |
-| Mum | Leda | Speak warmly as you help someone in the family. |
-| Exercises | Leda | Speak clearly and encouragingly to a beginner. |
-| Magazine editor, Olha | Gacrux | Speak with warm interest as you meet someone new. |
-| Nazar | Achird or Umbriel | Speak warmly and clearly in keeping with the scene. |
-| Other named men | Puck | Speak warmly and clearly in keeping with the scene. |
-| Vira, Nina Melnyk | Sulafat | Speak with friendly interest as you get to know someone. |
+| Person | Start the style instruction with this sentence |
+| --- | --- |
+| Storyteller | Tell a warm, lively story, pointing out a small discovery to a friend. |
+| Olena | Speak with a bright, playful smile as you show a friend what you see. |
+| Nina | Sound curious and eager, as if exploring a picture with a friend. |
+| Dad | Speak with a warm, gently amused smile as you look at a family photo together. |
+| Mariia | Sound friendly and interested as you work something out with a classmate. |
+| Andrii | Sound cheerful and encouraging as you share a discovery with a classmate. |
+| Mum | Speak warmly as you help someone in the family. |
+| Exercises | Speak clearly and encouragingly to a beginner. |
+| Magazine editor, Olha | Speak with warm interest as you meet someone new. |
+| Nazar, other named men | Speak warmly and clearly in keeping with the scene. |
+| Vira, Nina Melnyk | Speak with friendly interest as you get to know someone. |
 
 Read the scene to identify the speaker. If the line needs a particular delivery, add a
 short cue after the opening sentence, such as “Greet a friend you’re delighted to see”
@@ -283,7 +281,7 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Links | each link and video opens (outside addresses are asked once, with `--receipts`); a letter card has the video of its own letter |
 | Sound | credit the source and licence on the page and name computer voices; each phrase plays one unbroken file; no file is silent, cut, joined, late or much louder than its neighbours; up to five words may stay in print with a reason in `voices.tsv` |
 | Sounds | each recording clearly says its word: no і for и, no и for і or е, no а for a weak о, no hard ґ for г, no soft consonant before е or и, no missing end; two words that an exercise asks to tell apart by ear differ clearly and are said by one speaker |
-| Conversations | each line has one recording that holds the whole line, so none is glued from several and none stays only in print; a person keeps one voice through the lesson, and the people of the course the same voice in every lesson; two people of one conversation have two voices, the learner’s part too; the pitch of one person does not jump by more than six semitones. A conversation has a speaker in the first cell, is a `talk` exercise, or stands without names in an exercise as a question and an answer |
+| Conversations | each line has one recording that holds the whole line, so none is glued from several and none stays only in print. The check reads the speaker on the page and the model in the file’s `recordings.tsv`. Each person keeps one voice and model in the lesson and follows `persons.tsv` from lesson 10. Two people of one conversation have two voices, the learner’s part too. The pitch of one person does not jump by more than six semitones. A conversation has a speaker in the first cell, is a `talk` exercise, or stands without names in an exercise as a question and an answer |
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
 | Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
 
