@@ -22,6 +22,11 @@ const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 const line = (voice: 'Leda' | 'Puck', uk: string, en: string) =>
   ({ uk, en, voice: `computer-${voice}`, source: gemini });
 const own = {
+  // The cover, red patch and its quiz use these lines when playback is picked by text.
+  'patch-what': line('Puck', 'Що це?', 'What’s this?'),
+  'patch-borshch': line('Leda', 'Це борщ.', 'It’s borshch.'),
+  'patch-who': line('Puck', 'А хто це?', 'And who’s this?'),
+  'patch-me': line('Leda', 'Це я!', 'It’s me!'),
   'what-this': line('Puck', 'Що це?', 'What’s this?'),
   'this-borshch': line('Leda', 'Це борщ.', 'It’s borshch.'),
   'who-this': line('Puck', 'А хто це?', 'And who’s this?'),
@@ -92,6 +97,9 @@ const dialogue = (name: string, turns: [string, Key][]) => {
   const conversation = { url: `/audio/a1/lesson-06/${file}.mp3`, text };
   return { table, conversation, file };
 };
+const redPatch = dialogue('red-patch', [
+  ['Andrii', 'patch-what'], ['Mariia', 'patch-borshch'], ['Andrii', 'patch-who'], ['Mariia', 'patch-me'],
+]);
 const photos = dialogue('two-photos', [
   ['Andrii', 'what-this'], ['Mariia', 'this-borshch'], ['Andrii', 'who-this'], ['Mariia', 'this-me'],
   ['Andrii', 'where-phone'], ['Mariia', 'here'],
@@ -102,7 +110,7 @@ const phone = dialogue('call', [['Andrii', 'still-there'], ['Mariia', 'yes-goodn
 // Only the individual turns belong in the automatic phrase lookup.
 export const recordings = {
   ...clips,
-  ...Object.fromEntries([photos, print, phone].map(({ conversation, file }) => [
+  ...Object.fromEntries([redPatch, photos, print, phone].map(({ conversation, file }) => [
     file,
     { ...line('Puck', conversation.text, 'conversation'), voices: ['computer-Puck', 'computer-Leda'] },
   ])),
@@ -130,12 +138,12 @@ function ask(question: string, key: Key, choices: Choice[], extra: Partial<Quest
 }
 
 const views = [
-  ask('Що це? A spoon appears at the edge of the red patch. There’s a swirl of cream and a sprig of dill.', 'this-borshch', [
+  ask('Що це? A spoon appears at the edge of the red patch. There’s a swirl of cream and a sprig of dill.', 'patch-borshch', [
     ['Це борщ.', 'The spoon is in a bowl of borshch, a beetroot soup.'],
     ['Це джем.', 'Jam could be just as red. The dill is the clue to a savoury dish.'],
     ['Це кафе́.', 'The café is where Mariia and Andrii are sitting now. The question is about the dish.'],
   ]),
-  ask('А хто це? And who’s this? The woman serving lunch recognises herself. What does she say?', 'this-me', [
+  ask('А хто це? And who’s this? The woman serving lunch recognises herself. What does she say?', 'patch-me', [
     ['Це я!', 'She recognises herself. Це я! means “It’s me!”'],
     ['Це Андрі́й.', 'That would put Andrii in the picture. He’s the one asking.'],
     ['Це борщ.', 'That tells us what’s in the bowl. Now he’s asking about the woman.'],
@@ -299,7 +307,7 @@ export const lesson: Lesson = {
         { exercise: { kind: 'quiz', name: 'Two views', instruction: 'Say each question aloud. Choose Mariia’s reply, first about the dish and then about the woman.', questions: views } },
         { scene: counter },
         { p: 'The photo shows lunch at the school last year. Mariia is the one serving the soup. Here are the first four lines of their conversation.' },
-        { table: photos.table.slice(0, 4).map(([, turn, en]) => [turn, en]), conversation: photos.conversation },
+        { table: redPatch.table.map(([, turn, en]) => [turn, en]), conversation: redPatch.conversation },
         { p: 'Here **що** asks about the thing and **хто** about the person. The reply can start with **це** either way.' },
       ],
     },

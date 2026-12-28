@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest';
 import { lesson, recordings } from '@site/src/data/a1/lessons/lesson-06/lesson';
+import { findPhrases, recordingOf } from '@site/src/components/phrases';
 import { parseProse, soundsForEveryText, type LessonExercise } from '@site/src/trail-post/lesson/lesson';
+import { soundsForBlock } from '@site/src/trail-post/lesson/texts';
 
 const blocks = lesson.parts.flatMap(part => part.blocks);
 const tasks = blocks.flatMap(block => 'exercise' in block ? [block.exercise] : []);
@@ -57,31 +59,49 @@ describe('The magazine picture index', () => {
     }
   });
 
-  test('a line of a conversation is silent, broken into single words or spoken in the other person’s voice', () => {
-    const tables = blocks.flatMap(block => 'table' in block && block.table[0].length === 3 ? [block] : []);
-    expect(tables.map(({ table }) => table.length)).toEqual([2, 6, 3]);
+  test('a conversation plays extra, missing or reordered turns, or plays a line from another take', () => {
+    const tables = blocks.flatMap(block => 'table' in block && block.conversation ? [block] : []);
+    const takes = [
+      ['red-patch', ['patch-what', 'patch-borshch', 'patch-who', 'patch-me']],
+      ['print', ['print-what-this', 'this-photo']],
+      ['two-photos', ['what-this', 'this-borshch', 'who-this', 'this-me', 'where-phone', 'here']],
+      ['call', ['still-there', 'yes-goodnight', 'goodnight-andrii']],
+    ] as const;
+    expect(tables).toHaveLength(takes.length);
     const all = soundsForEveryText(lesson);
     expect(all).toBeDefined();
-    for (const { table, conversation } of tables) {
-      expect(conversation?.url).toMatch(/\/conversation-lesson-06-.*\.mp3$/);
-      const lines = table.map(([speaker, line]) => {
+    for (const [index, { table, conversation }] of tables.entries()) {
+      const [take, files] = takes[index];
+      const lines = table.map(row => {
+        const [speaker, line] = row.length === 3 ? row : [undefined, row[0]];
         const tokens = parseProse(line, lesson.sounds, all);
         expect(tokens).toHaveLength(1);
         const [token] = tokens;
         if (token.type !== 'sound') throw new Error('Silent turn');
         const key = token.sound.url.split('/').at(-1)!.replace('.mp3', '') as keyof typeof recordings;
-        expect(recordings[key].voice).toBe(speaker === 'Andrii' ? 'computer-Puck' : 'computer-Leda');
+        if (speaker) expect(recordings[key].voice).toBe(speaker === 'Andrii' ? 'computer-Puck' : 'computer-Leda');
         return token.sound;
       });
       expect(conversation?.text).toBe(lines.map(line => line.text).join(' '));
-      if (table.length === 3) {
+      expect(conversation?.url).toBe(`/audio/a1/lesson-06/conversation-lesson-06-${take}.mp3`);
+      expect(lines.map(line => line.url)).toEqual(files.map(file => `/audio/a1/lesson-06/${file}.mp3`));
+      if (take === 'call') {
         const replies = task(12, 'quiz').questions!.flatMap(q => q.sounds ?? []);
         expect(replies).toEqual([lines[0], lines[0], lines[1], lines[2]]);
       }
     }
-    const [envelope, photos] = tables;
-    const question = (line: string) => parseProse(line, lesson.sounds, all).find(t => t.type === 'sound')?.sound;
-    expect(question(envelope.table[0][1])?.url).not.toBe(question(photos.table[0][1])?.url);
+  });
+
+  test('Two views uses the red patch take for its questions, choices and answer playback', () => {
+    const exercise = task(1, 'quiz');
+    const sounds = soundsForBlock({ exercise }, soundsForEveryText(lesson) || []);
+    const [dish, person] = exercise.questions!;
+    const file = (sound: { url: string } | undefined) => sound?.url.split('/').at(-1);
+    expect([dish, person].map(q => file(findPhrases(q.question, sounds)[0]?.sound)))
+      .toEqual(['patch-what.mp3', 'patch-who.mp3']);
+    expect([dish, person].map(q => file(q.sounds?.[0]))).toEqual(['patch-borshch.mp3', 'patch-me.mp3']);
+    expect(person.options.map(option => file(recordingOf(option.text, sounds))))
+      .toEqual(['patch-me.mp3', 'this-andrii.mp3', 'patch-borshch.mp3']);
   });
 
   test('a counter quiz choice introduced only in the later phone call leaves a beginner guessing', () => {

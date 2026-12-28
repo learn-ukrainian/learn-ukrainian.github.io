@@ -47,7 +47,7 @@
   "/audio/a1/lesson-06/zvuk.mp3": { "text": "звук", "sha256": "d75f2341871a149d6ce4f37ecfcf864d199532a817c4ddb8d8d5bee83783fc45", "seconds": 0.97, "wait": 0.1, "loudness": -19.2, "edge": -166.7, "fall_ms": 180, "rest_ms": 30, "word": "звук", "said": "звук", "instead": "вук", "by": -8.6, "away": 0.0, "vowels": [], "stress": [] }
  },
  "ukrainian": {
-  "sha256": "ddb46a8557b5838118c26f00c802e4080a29853e0d844bea1a1549603c4e4d53",
+  "sha256": "768a31de3d7739460a98ee25d6d0df080f3b5061c2226aff79e2b8c647f8029a",
   "words": {
    "абетка": { "lemmas": [ "абетка" ], "stress": [ "абе́тка" ] },
    "алфавіт": { "lemmas": [ "алфавіт" ], "stress": [ "алфа́ві́т" ] },

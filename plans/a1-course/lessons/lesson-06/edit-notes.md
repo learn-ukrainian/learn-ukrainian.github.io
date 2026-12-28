@@ -64,3 +64,21 @@ The red patch repeats the first four turns of the scene with the two photos. The
 | For the Shtooka Project, Nicolas Vion recorded Halia Raptova reading “I, me”, “café”, “still”, “jam”, “sound”, “letter of the alphabet”, “woman”, “button”, “alphabet” and “in” and recorded Zhenia Muzyka reading “Mariia” and “Andrii” ( CC BY 3.0 US). | For the Shtooka Project, Nicolas Vion recorded Halia Raptova reading “button”, “alphabet”, “in”, “letter of the alphabet”, “sound”, “woman”, “café”, “still”, “jam” and “two (as in two letters)” and recorded Zhenia Muzyka reading “Andrii” and “Mariia” ( CC BY 3.0 US). |
 | — | UnconcernedCape reads “to live” for Lingua Libre ( CC0 1.0). |
 | Leda reads Mariia’s lines and Puck reads Andrii’s. Both are computer-made voices from Google Gemini. | Leda reads Mariia’s lines and the words for “photo”, “alphabet”, “euro”, “Kyiv” after “in”, “in Kyiv” and “say that again”. Puck reads Andrii’s lines. Both are computer-made voices from Google Gemini. |
+
+## The red patch recording
+
+The cover question, the first table and exercise 1, “Two views”, use the four-line red-patch take. Its conversation button ends after «Це я!». The table about the two photos has its own six-line take and is where the learner hears «Де телефо́н? Тут.» The print in the envelope and the late call keep their two- and three-line takes. The printed lesson text stays as it was.
+
+| Before | Now |
+| --- | --- |
+| [WholeConversation] Що це? Це борщ. А хто це? Це я! Де телефо́н? Тут. | [WholeConversation] Що це? Це борщ. А хто це? Це я! |
+
+### Single words in the computer voice
+
+| Word | Why a human recording does not serve |
+| --- | --- |
+| є́вро | Anna Ohoiko’s word was cut from running speech. A listener rejected the Commons take. |
+| Повторі́ть | The human source has the complete request «Повторі́ть, будь ла́ска.». The word button needs the verb on its own. |
+| Ки́єві | The separate human take has an unclear ending, as recorded in lesson 5’s voice list. |
+| фо́то | The available clip contains only the start of the word. The lesson plan calls for a complete standalone take. |
+| алфа́віт | The Commons take uses a different stress from the one taught in the lesson. |
