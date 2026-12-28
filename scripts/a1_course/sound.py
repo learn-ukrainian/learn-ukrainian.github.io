@@ -487,7 +487,7 @@ def named_listener(value: object) -> bool:
 
 def stress_notes(facts: dict[str, Any]) -> list[tuple[str, str]]:
     """Known mistakes of the models, said once so that nobody loses them: (address, reason)."""
-    return [
+    notes = [
         (address, reason)
         for address, fact in facts.items()
         for printed, heard, reason in (vowels.stress_doubts(fact["word"], fact) if "word" in fact else [])
@@ -496,11 +496,13 @@ def stress_notes(facts: dict[str, Any]) -> list[tuple[str, str]]:
         (address, f"the и of “{fact['word']}” comes near і because й follows it")
         for address, fact in facts.items()
         if "word" in fact and vowels.known_near_y(vowels.letters(fact["word"]), fact)
-    ] + [
-        (address, f"the letter model hears “{vowels.sounds_like(fact)}”, not “{vowels.letters(fact['word'])}”")
-        for address, fact in facts.items()
-        if "word" in fact and vowels.misheard_sound(vowels.letters(fact["word"]), fact)
     ]
+    for address, fact in facts.items():
+        if "word" in fact and vowels.misheard_sound(word := vowels.letters(fact["word"]), fact):
+            heard = vowels.sounds_like(fact)
+            what = f"“{heard}”" if heard else "nothing"
+            notes.append((address, f"the letter model hears {what}, not “{word}”"))
+    return notes
 
 
 def sound_verdicts(
@@ -740,7 +742,10 @@ def sound_faults(
         if source in COMPUTER_SOURCES and (address in lone or not whole):
             if Path(address).stem not in (reasons or set()):
                 found.append((address, "is a single word in a computer-made voice, so use a human take or give the reason in voices.tsv"))
-            elif not fact or not fact.get("vowels") or not _heard(fact, recording["uk"]):
+            # The measurement is used to distinguish и and і. Every word still needs its own sound receipt.
+            elif not fact or not _heard(fact, recording["uk"]) or (
+                not fact.get("vowels") and any(letter in vowels.letters(recording["uk"]) for letter in "иі")
+            ):
                 found.append((address, "has no measured vowels for this computer word, so renew its sound receipt with --receipts"))
         if not source.startswith((ANNA, COMMONS, PODOROZHI)) and source not in COMPUTER_SOURCES:
             found.append((address, f"has no source we may use: “{source}”"))

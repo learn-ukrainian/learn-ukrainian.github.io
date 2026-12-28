@@ -403,7 +403,7 @@ cut of the same recording is another file and needs its own row.
 
 Recordings the stress model mishears:
 
-| File | SHA-256 begins | Printed | It hears | By | First vowel, second vowel |
+| File | SHA-256 begins | Printed | It hears | By | What the sound shows |
 | --- | --- | --- | --- | ---: | --- |
 | Lesson 2, `diakuiu.mp3`, Anna Ohoiko; the owner of the course listened | `e4aff973c3c9` | дя́кую | дяку́ю | 24.5 | the recording of the next row, cut a little shorter |
 | Lesson 4, `diakuiu.mp3`, Anna Ohoiko | `937cf731e43d` | дя́кую | дяку́ю | 24.4 | −17 and −23 dB, 258 and 165 Hz |
@@ -453,6 +453,45 @@ Recordings the stress model mishears:
 | Lesson 7, `thanks-open.mp3`, computer voice Leda, «Дя́кую! Кафе́ відчи́нено?» | `11bf68d069ac` | дя́кую | дяку́ю | 28.2 | −14.3 and −18.4 dB, 308 and 174 Hz; 240 and 160 ms |
 | Lesson 4, `diakuiu-do-pobachennia.mp3`, computer voice Puck, «Дя́кую! До поба́чення!» | `ec7831af34fe` | дя́кую | дяку́ю | 25.2 | −16.4 and −22.3 dB, 262 and 208 Hz; 210 and 40 ms |
 | Lesson 4, `mariia-bye.mp3`, computer voice Leda, «Дя́кую! Бува́й!» | `67e85e89596c` | дя́кую | дяку́ю | 28.3 | −17.2 and −16.0 dB, 308 and 246 Hz; 265 and 60 ms |
+| Lesson 1, `kyiv.mp3` | `932050249fb7` | ки́їв | киї́в | 21.9 | A blind listener heard «ки́їв». ULIF entry 13603 gives ки́їв here. Peak measurements for the two vowels in the order printed and misheard are -15.3 and -19.1 dB, 185 and 155 ms, 340 and 186 Hz. |
+| Lesson 2, `guest-thanks.mp3` | `b50ea2f11e96` | дя́кую | дяку́ю | 22.8 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -14.9 and -18.7 dB, 185 and 90 ms, 172 and 86 Hz. |
+| Lesson 2, `welcome-thanks.mp3` | `4e291fc23174` | дя́кую | дяку́ю | 28.5 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -13.3 and -18.8 dB, 175 and 95 ms, 176 and 95 Hz. |
+| Lesson 3, `conversation-lesson-03-photo.mp3` | `27857d50e822` | дмитро́ | дми́тро | 2.6 | A blind listener heard «дмитро́». ULIF entry 61948 gives дмитро́ here. Peak measurements for the two vowels in the order printed and misheard are -17.7 and -20.6 dB, 100 and 75 ms, 235 and 168 Hz. |
+| Lesson 3, `dmytro.mp3` | `487005f96465` | дмитро́ | дми́тро | 17.7 | A blind listener heard «дмитро́». ULIF entry 61948 gives дмитро́ here. Peak measurements for the two vowels in the order printed and misheard are -21.4 and -15.9 dB, 195 and 130 ms, 168 and 281 Hz. |
+| Lesson 3, `ni-tse-ne-dmytro.mp3` | `b9c346e17ce3` | дмитро́ | дми́тро | 4.9 | A blind listener heard «дмитро́». ULIF entry 61948 gives дмитро́ here. Peak measurements for the two vowels in the order printed and misheard are -21.0 and -21.0 dB, 115 and 65 ms, 150 and 167 Hz. |
+| Lesson 3, `tse-dmytro.mp3` | `043219986a67` | дмитро́ | дми́тро | 11.7 | A blind listener heard «дмитро́». ULIF entry 61948 gives дмитро́ here. Peak measurements for the two vowels in the order printed and misheard are -19.1 and -16.1 dB, 165 and 105 ms, 190 and 271 Hz. |
+| Lesson 3, `tse-pavlo-question.mp3` | `3784ec150ca3` | павло́ | па́вло | 3.6 | A blind listener heard «павло́». ULIF entry 152208 gives павло́ here. Peak measurements for the two vowels in the order printed and misheard are -17.2 and -16.5 dB, 185 and 75 ms, 113 and 129 Hz. |
+| Lesson 4, `diakuiu-do-pobachennia.mp3` | `a5b6b8e777e0` | дя́кую | дяку́ю | 24.5 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -15.3 and -16.2 dB, 95 and 65 ms. |
+| Lesson 5, `conversation-lesson-05-table.mp3` | `b5db7bdde879` | дя́кую | дяку́ю | 19.4 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -14.0 and -15.6 dB, 115 and 75 ms, 246 and 208 Hz. |
+| Lesson 5, `diakuvaty.mp3` | `7a6d04e2dbc9` | дя́кувати | дякува́ти | 20.0 | A blind listener heard «дя́кувати». ULIF entry 66678 gives дя́кувати here. Peak measurements for the two vowels in the order printed and misheard are -11.9 and -18.9 dB, 145 and 80 ms, 333 and 163 Hz. |
+| Lesson 5, `editor-diakuiu.mp3` | `979df41e9b40` | дя́кую | дяку́ю | 21.4 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -15.5 and -17.6 dB, 135 and 80 ms, 136 and 119 Hz. |
+| Lesson 5, `mariia-thanks.mp3` | `ad821288c6ef` | дя́кую | дяку́ю | 23.2 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -14.0 and -15.6 dB, 115 and 75 ms, 246 and 208 Hz. |
+| Lesson 5, `povtorit.mp3` | `81d39c7f1a08` | повторі́ть | повто́ріть | 5.8 | A blind listener heard «повторі́ть». ULIF entry 170470 gives повторі́ть here. Peak measurements for the two vowels in the order printed and misheard are -16.6 and -18.0 dB, 125 and 85 ms, 254 and 198 Hz. |
+| Lesson 5, `zhyvu-leda.mp3` | `9127cbd7df52` | живу́ | жи́ву | 14.3 | A blind listener heard «живу́». ULIF entry 70870 gives живу́ here. Peak measurements for the two vowels in the order printed and misheard are -18.4 and -15.0 dB, 215 and 145 ms, 182 and 340 Hz. |
+| Lesson 2, `conversation-lesson-02-welcome.mp3` | `7e210d7d881f` | дя́кую | дяку́ю | 20.2 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -13.3 and -18.8 dB, 175 and 95 ms, 176 and 95 Hz. |
+| Lesson 4, `conversation-lesson-04-shop.mp3` | `34e83cc20634` | дя́кую | дяку́ю | 25.4 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -15.4 and -16.2 dB, 105 and 65 ms. |
+| Lesson 6, `conversation-lesson-06-call.mp3` | `f099c84ee9cf` | добра́ніч | добрані́ч | 8.1 | A blind listener heard «добра́ніч». Peak measurements for the two vowels in the order printed and misheard are -14.9 and -45.2 dB, 85 and 95 ms. |
+| Lesson 9, `conversation-lesson-09-visitor.mp3` | `e6d9f9a3d04c` | дя́кую | дяку́ю | 18.3 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
+| Lesson 9, `dobre-a-ty-yak.mp3` | `cecbf0a76558` | дя́кую | дяку́ю | 21.0 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
+| Lesson 9, `is-this-kyiv.mp3` | `a1d3613b87a4` | ки́їв | киї́в | 23.0 | A blind listener heard «ки́їв». ULIF entry 13603 gives ки́їв here. |
+| Lesson 9, `visitor-thanks.mp3` | `bf06315d9fb5` | дя́кую | дяку́ю | 24.4 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
+| Lesson 10, `conversation-lesson-10-names.mp3` | `1d76559c3c85` | оле́на | о́лена | 6.7 | A blind listener heard «оле́на». |
+| Lesson 10, `dobranich.mp3` | `9cf86026c86d` | добра́ніч | добрані́ч | 23.9 | A blind listener heard «добра́ніч». Peak measurements for the two vowels in the order printed and misheard are -15.3 and -20.3 dB, 165 and 120 ms, 296 and 163 Hz. |
+| Lesson 10, `nina-kovalenko.mp3` | `20c33ca43566` | ні́на | ніна́ | 4.0 | A blind listener heard «ні́на». |
+| Lesson 10, `normalno-diakuiu.mp3` | `d23bbeebc3f8` | дя́кую | дяку́ю | 22.5 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
+| Lesson 10, `tak-diakuiu.mp3` | `22d34860664f` | дя́кую | дяку́ю | 23.6 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
+| Lesson 10, `yii-olena.mp3` | `cd1e4abbe95d` | оле́на | о́лена | 11.2 | A blind listener heard «оле́на». |
+| Lesson 2, `conversation-lesson-02-glass-of-juice.mp3` | `752b187010ff` | дя́кую | дяку́ю | 18.2 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -14.9 and -18.7 dB, 195 and 90 ms, 176 and 86 Hz. |
+| Lesson 6, `goodnight-andrii.mp3` | `dcfcd01efd71` | добра́ніч | до́браніч | 5.5 | A blind listener heard «добра́ніч». ULIF entry 62121 gives добра́ніч here. Peak measurements for the two vowels in the order printed and misheard are -16.7 and -15.3 dB, 85 and 55 ms. |
+| Lesson 6, `yes-goodnight.mp3` | `e2ded787f784` | добра́ніч | добрані́ч | 13.7 | A blind listener heard «добра́ніч». ULIF entry 62121 gives добра́ніч here. Peak measurements for the two vowels in the order printed and misheard are -14.9 and -45.1 dB, 85 and 95 ms. |
+| Lesson 8, `kyiv-stolytsia.mp3` | `bde9894fb446` | ки́їв | киї́в | 23.9 | A blind listener heard «ки́їв». ULIF entry 13603 gives ки́їв here. Peak measurements for the two vowels in the order printed and misheard are -18.6 and -12.5 dB, 225 and 145 ms, 152 and 314 Hz. |
+| Lesson 8, `moie-misto-kyiv.mp3` | `b2b609096d64` | ки́їв | киї́в | 20.1 | A blind listener heard «ки́їв». ULIF entry 13603 gives ки́їв here. Peak measurements for the two vowels in the order printed and misheard are -19.3 and -27.1 dB, 170 and 190 ms, 211 and 158 Hz. |
+| Lesson 9, `conversation-lesson-09-friend.mp3` | `3b217cbd75e4` | дя́кую | дяку́ю | 22.2 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
+| Lesson 9, `mariia-thanks.mp3` | `93a0b724e962` | дя́кую | дяку́ю | 20.5 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
+| Lesson 9, `nina-thanks.mp3` | `5d3163b56720` | дя́кую | дяку́ю | 23.2 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
+| Lesson 10, `conversation-lesson-10-desk.mp3` | `f7d2098a970e` | дя́кую | дяку́ю | 20.0 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
+| Lesson 10, `conversation-lesson-10-fence.mp3` | `6051e01077d1` | дя́кую | дяку́ю | 20.6 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
+| Lesson 10, `nina-melnyk-sulafat.mp3` | `c8b355e2227e` | ні́на | ніна́ | 2.9 | A blind listener heard «ні́на». ULIF entry 137993 gives ні́на here. |
 
 ULIF entry 87918 gives only зо́шит. For this word the measurements use 50 ms windows starting at 220 and 470 ms in
 lesson 15 and at 190 and 440 ms in lesson 17.
@@ -509,6 +548,27 @@ Three more lines of a computer voice are in `NEAR_Y`. In lesson 11 the и of «�
 In lesson 4, `andrii-hi.mp3`, «Приві́т! До́бре. А ти як?», the и of «ти» begins 2.0 Bark from Puck’s і and comes no nearer than 0.9 before
 the «я» of «як». In all three the first model finds и more than e⁹ times more likely than і.
 
+Near vowels confirmed by listening:
+
+| File | SHA-256 begins | Printed | Letter position (counting spaces, starting from 1) | Proof |
+| --- | --- | --- | ---: | --- |
+| Lesson 1, `kyiv.mp3` | `932050249fb7` | Ки́їв | 2 | 0.66 Bark from і. A blind listener heard и. |
+| Lesson 2, `conversation-lesson-02-glass-of-juice.mp3` | `752b187010ff` | Приві́т! Приві́т! Сік? Так, будь ла́ска! Дя́кую! Будь ла́ска! | 3 | 0.45 Bark from і. A blind listener heard и. |
+| Lesson 3, `conversation-lesson-03-names.mp3` | `5f66f240e811` | Як тебе́ зва́ти? Мене́ зва́ти Ні́на. Ду́же приє́мно! | 24 | 0.52 Bark from і. A blind listener heard и. |
+| Lesson 3, `conversation-lesson-03-selfie.mp3` | `d0e4cdb45417` | Три, два, оди́н! А де кіт? Він там! | 3 | 0.62 Bark from і. A blind listener heard и. |
+| Lesson 3, `mene-zvaty-nina.mp3` | `0867d3c46d7f` | Мене́ зва́ти Ні́на. | 10 | 0.50 Bark from і. A blind listener heard и. |
+| Lesson 5, `kyievi.mp3` | `975808aaabbb` | Ки́єві | 2 | 0.59 Bark from і. A blind listener heard и. |
+| Lesson 7, `conversation-lesson-07-wrong-door.mp3` | `fde64fd3b7c2` | Це вхід? Ні, це ви́хід. Вхід там. | 16 | 0.54 Bark from і. A blind listener heard и. |
+| Lesson 8, `kyiv-stolytsia.mp3` | `bde9894fb446` | Ки́їв — столи́ця. | 2 | 0.20 Bark from і. A blind listener heard и. |
+| Lesson 8, `kyiv-stolytsia.mp3` | `bde9894fb446` | Ки́їв — столи́ця. | 10 | 0.23 Bark from і. A blind listener heard и. |
+| Lesson 10, `conversation-lesson-10-desk.mp3` | `f7d2098a970e` | До́брий ве́чір! Як вас зва́ти? До́брий ве́чір! Мене́ зва́ти Ні́на. А прі́звище? Моє́ прі́звище — Ковале́нко. Ні́на Ковале́нко? Так, дя́кую! | 49 | 0.50 Bark from і. A blind listener heard и. |
+| Lesson 8, `moie-misto-kyiv.mp3` | `b2b609096d64` | Моє́ мі́сто — Ки́їв. | 12 | 0.80 Bark from і. A blind listener heard и. |
+| Lesson 9, `conversation-lesson-09-family-photo.mp3` | `9b9ad19003d1` | До́брий день! Мене́ зва́ти Марі́я. До́брий день! Мене́ зва́ти … Повторі́ть, будь ла́ска. Мене́ зва́ти Ні́на. А хто це? Це моя́ ма́ма. | 83 | 0.50 Bark from і. A blind listener heard и. |
+| Lesson 9, `family-nina.mp3` | `e21e22d59bd0` | Мене́ зва́ти Ні́на. | 10 | 0.45 Bark from і. A blind listener heard и. |
+| Lesson 9, `is-this-kyiv.mp3` | `a1d3613b87a4` | Це Ки́їв? | 5 | 0.47 Bark from і. A blind listener heard и. |
+| Lesson 9, `mene-zvaty-nina.mp3` | `93a07a1220e9` | Мене́ зва́ти Ні́на. | 10 | 0.41 Bark from і. A blind listener heard и. |
+| Lesson 10, `conversation-lesson-10-fence.mp3` | `6051e01077d1` | Приві́т! Як спра́ви? Приві́т! Норма́льно, дя́кую! А ти як? До́бре! Бува́й! Бува́й! | 44 | 0.63 Bark from і. A blind listener heard и. |
+
 In the five files of lessons 15 to 17 with a computer voice the first vowel is louder and longer, measured over 25 ms. A vowel lasts here
 while it stays within 10 dB of its loudest moment. In `eitherOne.mp3` the voice rises before «або́», so the pitch says nothing about the stress there.
 
@@ -527,14 +587,57 @@ Recordings the letter model mishears:
 | Lesson 17, `de-foto.mp3`, computer voice Zephyr, «Де фо́то?» | `70d24c3aebbe` | де фото | де фота | 0.3 | the last о has its resonances at 429 and 1108 Hz; the а of the same voice at 721 to 820 and 1740 to 1799 Hz |
 | Lesson 10, `pryvit-leda.mp3`, computer voice Leda, «Приві́т!» | `bda53eec8555` | привіт | прівіт | 0.1 | the и is 1.13 Bark from the voice’s і and 1.23 from the і of the same word; the limit is 0.6, or 1.0 with the stress |
 | Lesson 10, `yak-vas-puck.mp3`, computer voice Puck, «Як вас зва́ти?» | `64b4cedc5389` | як вас звати | і як вас звати | −8.4 | one й of about 120 ms before the а, with no dip in loudness; a person’s accepted recording of the line has about 100 ms, another line of this voice about 130 ms |
+| Lesson 1, `olha.mp3` | `1162cc20c9d6` | ольга | ойь га | -1.6 | A blind listener heard «О́льга». By -1.6, away 1.76. |
+| Lesson 1, `teatr.mp3` | `396c1eb7f35b` | театр | тиатр | -4.4 | A blind listener heard «Теа́тр». By -4.4, away 0.78. |
+| Lesson 1, `vowel-e.mp3` | `3e5d03e8b8f4` | е | ее | -3.9 | A blind listener heard «Е́». By -3.9, away 0.78. |
+| Lesson 1, `vowel-i.mp3` | `01e4c4ab1f48` | і | іі | -5.0 | A blind listener heard «І́». By -5.0, away 1.01. |
+| Lesson 1, `vowel-o.mp3` | `50ce9dc43a04` | о | е | -0.2 | A blind listener heard «О́». By -0.2, away 2.23. |
+| Lesson 1, `vowel-u.mp3` | `95512a3f2b3c` | у | уну | 0.0 | A blind listener heard «У́». By 0.0, away 1.34. |
+| Lesson 2, `conversation-lesson-02-glass-of-juice.mp3` | `752b187010ff` | привіт привіт сік так будь ласка дякую будь ласка | привід привіт сік так будь ласка дякую будь ласка | 0.5 | A blind listener heard «Приві́т! Приві́т! Сік? Так, будь ла́ска. Дя́кую. Будь ла́ска.». By 0.5, away 0.02. |
+| Lesson 2, `guest-hi.mp3` | `28dbb40b605a` | привіт | привід | 1.2 | A blind listener heard «Приві́т». By 1.2, away 0.20. |
+| Lesson 2, `olena-hi.mp3` | `f85d178c55c4` | привіт | привід | 3.6 | A blind listener heard «Приві́т». By 3.6, away 0.61. |
+| Lesson 2, `olena-mum-is-here.mp3` | `b7e313960ba3` | мама тут а тато там | мама тут а тата там | 3.9 | A blind listener heard «Ма́ма тут, а та́то там.». By 3.9, away 0.25. |
+| Lesson 3, `pryvit-leda.mp3` | `ff4777adcaae` | привіт | привід | 2.2 | A blind listener heard «Приві́т». By 2.2, away 0.36. |
+| Lesson 3, `vira-nice.mp3` | `8f96fa4859f0` | дуже приємно | дуже приємна | 1.0 | A blind listener heard «Ду́же приє́мно». By 1.0, away 0.08. |
+| Lesson 5, `quiet-nice.mp3` | `3903a76b0d34` | дуже приємно | дуже приємна | 1.4 | A blind listener heard «Ду́же приє́мно». By 1.4, away 0.12. |
+| Lesson 1, `vowel-y.mp3` | `46bc19d38511` | и | ∅ | -2.0 | A blind listener heard «И́». By -2.0, away 0.00. |
+| Lesson 3, `conversation-lesson-03-message.mp3` | `b0549ecfc505` | привіт ти де | привід ти де | 0.2 | A blind listener heard «Приві́т! Ти де́?». By 0.2, away 0.01. |
+| Lesson 6, `goodnight-andrii.mp3` | `dcfcd01efd71` | добраніч | добреенч | -2.8 | A blind listener heard «Добра́ніч.». By -2.8, away 0.87. |
+| Lesson 6, `this-cafe.mp3` | `80be86e24c6e` | це кафе | це каф | 1.1 | A blind listener heard «Це кафе́.». By 1.1, away 0.16. |
+| Lesson 8, `kafe.mp3` | `c6d4ac153741` | кафе | каф | 1.3 | A blind listener heard «Кафе́.». By 1.3, away 0.32. |
+| Lesson 9, `a-de-kit.mp3` | `4e3e901f1093` | а де кіт | а де кід | 0.3 | A blind listener heard «А де́ кі́т?». By 0.3, away 0.04. |
+| Lesson 9, `boy-what.mp3` | `e5b1a29572f5` | що це | о це | 0.7 | A blind listener heard «Що́ це?». By 0.7, away 0.14. |
+| Lesson 10, `duzhe-pryiemno-zephyr.mp3` | `bd445358c447` | дуже приємно | дуже приємна | 2.7 | A blind listener heard «Ду́же приє́мно.». By 2.7, away 0.23. |
+| Lesson 10, `moie-prizvyshche.mp3` | `17cc02c5a066` | моє прізвище коваленко | моє прізвище коваленка | 2.6 | A blind listener heard «Моє́ прі́звище — Ковале́нко.». By 2.6, away 0.12. |
+| Lesson 10, `pryvit-leda.mp3` | `4561592abf0d` | привіт | привід | 2.8 | A blind listener heard «Приві́т!». By 2.8, away 0.47. |
+| Lesson 2, `conversation-lesson-02-olena-parents.mp3` | `a38540e459ef` | це мама а це тато мама тут а тато там | це мама а це тато мама тут а тата там | 1.0 | A blind listener heard «Це ма́ма, а це та́то. Ма́ма ту́т, а та́то та́м.». By 1.0, away 0.05. |
+| Lesson 6, `conversation-lesson-06-two-photos.mp3` | `78d801fa2881` | що це це борщ а хто це це я де телефон тут | що це це борщ а хто це ци я де телефон тут | 3.0 | A blind listener heard «Що́ це? Це бо́рщ. А хто́ це? Це я́! Де телефо́н? Ту́т.». By 3.0, away 0.26. |
+| Lesson 8, `moie-misto-kyiv.mp3` | `b2b609096d64` | моє місто київ | моє міста київ | 3.4 | A blind listener heard «Моє́ мі́сто — Ки́їв.». By 3.4, away 0.25. |
+| Lesson 9, `conversation-lesson-09-friend.mp3` | `3b217cbd75e4` | привіт як справи добре дякую а ти як добре | привід як справи добре дякую а ти як добре | 0.4 | A blind listener heard «Приві́т! Як спра́ви? До́бре, дя́кую. А ти́ як? До́бре!». By 0.4, away 0.01. |
+| Lesson 9, `ni-tse-ne-kit.mp3` | `f9954db28b85` | ні це не кіт це сік | ні це не кід це сік | 0.1 | A blind listener heard «Ні́, це не кі́т, це сі́к.». By 0.1, away 0.01. |
+| Lesson 10, `conversation-lesson-10-fence.mp3` | `6051e01077d1` | привіт як справи привіт нормально дякую а ти як добре бувай бувай | привіт як справи привід нормально дякую а ти як добре бувай бувай | 1.0 | A blind listener heard «Приві́т! Як спра́ви? Приві́т! Норма́льно, дя́кую. А ти́ як? До́бре. Бува́й! Бува́й!». By 1.0, away 0.02. |
+| Lesson 10, `conversation-lesson-10-glad.mp3` | `83f9493f997d` | дуже приємно я дуже радий | дуже приємна я дуже радий | 3.2 | A blind listener heard «Ду́же приє́мно. Я ду́же ра́дий.». By 3.2, away 0.29. |
 
 A «д» keeps the voice while the mouth is closed. Before this «т» the sound falls to silence, so the consonant is «т».
+In the table, ∅ means that the model wrote no letters.
 In `yak-vas-puck.mp3` no spelling with one other sound fits better than the printed one, so “By” is below zero. The doubt comes from the extra «і» that
 the model writes: 0.71 for each letter, just over the limit of 0.7.
 
+Fast endings confirmed by listening:
+
+| File | SHA-256 begins | Printed | Fade | Proof |
+| --- | --- | --- | ---: | --- |
+| Lesson 1, `vowel-o.mp3` | `50ce9dc43a04` | о | 40 ms | A blind listener heard the whole end of «О́». |
+| Lesson 5, `conversation-lesson-05-table.mp3` | `b5db7bdde879` | До́брий день! Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Як вас зва́ти? Мене́ зва́ти Марі́я. Я живу́ в Ки́єві. Дя́кую! Ось, будь ла́ска. Ду́же дя́кую! До поба́чення! Будь ла́ска. До поба́чення! | 40 ms | A blind listener heard the whole end of «До́брий де́нь! Як ва́с зва́ти? До́брий де́нь! Повторі́ть, будь ла́ска. Як ва́с зва́ти? Мене́ зва́ти Марі́я. Я живу́ в Ки́єві. Дя́кую! О́сь, будь ла́ска. Ду́же дя́кую! До поба́чення! Будь ла́ска. До поба́чення!». |
+| Lesson 5, `ya-zhyvu-v.mp3` | `6fa268c23ee0` | Я живу́ в … | 20 ms | A blind listener heard the whole end of «Я живу́ в». |
+| Lesson 5, `zhyvu-leda.mp3` | `9127cbd7df52` | живу́ | 30 ms | A blind listener heard the whole end of «Живу́.». |
+| Lesson 1, `vowel-u.mp3` | `95512a3f2b3c` | у | 40 ms | A blind listener heard the whole end of «У́». |
+| Lesson 3, `conversation-lesson-03-next-vira.mp3` | `36a2938cb57b` | А де Ві́ра? Вона́ там. | 40 ms | A blind listener heard the whole end of «А де́ Ві́ра? Вона́ та́м.». |
+| Lesson 5, `editor-goodbye.mp3` | `f8ed20b26730` | До поба́чення! | 40 ms | A blind listener heard the whole end of «До поба́чення.». |
+
 A computer word needs a row in the lesson’s `voices.tsv` with the file stem, exact text, speaker
 and a reason in `original` or `reason` (`none exists`, `wrong stress` or `unclear vowel`).
-The sound reviewer must run `--receipts` and the receipt must contain measured vowels for that word.
+The sound reviewer must run `--receipts` for the word. The receipt must contain measured vowels when the word contains «и» or «і».
 
 A word left in print gets a row in the lesson's `voices.tsv`: the word in the column `text`, `no recording`
 in the column `speaker`, the reason in the column `original`. The check then doesn't ask for its sound and prints the word and
