@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ClipPlaybackState } from '../lib/audio/clip-playback';
+import { getPageClipPlayer, type ClipPlaybackState } from '../lib/audio/clip-playback';
 import { playSound } from './playSound';
 import styles from './SayWord.module.css';
 import { ukrainianLang } from './utils';
@@ -82,6 +82,32 @@ export default function SayWord({ url, text, mark, label, inline, italic, waitin
       onClick={() => { playSound(url, setState); }}
     >
       {content}
+    </button>
+  );
+}
+
+/** One recording of a whole conversation. A second press stops it, and so does any other recording on the page. */
+export function WholeConversation({ url }: ItemSound) {
+  const [state, setState] = useState<ClipPlaybackState>('idle');
+  const started = useRef<number | null>(null);
+  /** Stops this recording, never one that another button has started since. */
+  const stop = () => { if (started.current !== null) getPageClipPlayer().stop(started.current); };
+  useEffect(() => stop, []);
+  return (
+    <button
+      type="button"
+      className={styles.say}
+      data-say={url}
+      data-whole=""
+      data-state={state}
+      aria-pressed={state === 'playing'}
+      onClick={() => {
+        if (state === 'playing') stop();
+        else started.current = playSound(url, setState);
+      }}
+    >
+      <span className={styles.icon} aria-hidden="true" />
+      <span className={styles.text}>Play the conversation</span>
     </button>
   );
 }
