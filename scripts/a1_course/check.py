@@ -26,7 +26,7 @@ from scripts.a1_course.exercises import exercise_faults
 from scripts.a1_course.lesson import lesson_faults
 from scripts.a1_course.links import ask_links, link_faults
 from scripts.a1_course.page import Fault, read_page
-from scripts.a1_course.recordings import checked_register
+from scripts.a1_course.recordings import checked_register, prove_pauses
 from scripts.a1_course.sound import (
     _said,
     _sentence,
@@ -261,6 +261,7 @@ def check_lesson(
     runner: str | None = None,
     run_id: str | None = None,
     host: str | None = None,
+    raw_dir: Path | None = None,
 ) -> list[Fault]:
     """The faults of one lesson. ``to_hear`` collects the recordings a person must listen to: word, file, reason."""
     row = next((row for row in course.table("lessons.tsv") if row["lesson"] == number), None)
@@ -273,6 +274,7 @@ def check_lesson(
     lesson_data = data / f"lesson-{number:02d}/lesson.ts"
     missing: list[dict] = []
     about = sources(page, lesson_data, SITE, missing)
+    register, register_faults = checked_register(page, about, dist, receipts)
     voices = path.with_name("voices.tsv")
     silent = without_recording(voices)
     quiet = printed_only(silent)
@@ -294,6 +296,9 @@ def check_lesson(
         # main-server sound_check_run provenance; hand-typed sound facts must be re-measured and re-heard.
         known_sound = prior_sound if prior_valid else {}
         sound = listen(page, dist, known_sound, about)
+        if pause_faults := prove_pauses(page, sound, register, raw_dir):
+            # Missing raw material must not overwrite an existing verified receipt.
+            return [*register_faults, *pause_faults]
         if not prior_valid and isinstance(prior_sound, dict):
             # Re-hearing discards untrusted model measurements, but a person's "listened"
             # settlement stays valid for any recording whose file hash, text and word did not change.
@@ -386,7 +391,7 @@ def check_lesson(
                 (receipt["sound"][place].get("word", ""), dist / place[1:], reason) for place, reason in unclear
             ]
     lesson_fp = fingerprint(number, dist, data, receipts)
-    register, register_faults = checked_register(page, about, dist, receipts)
+    joins = join_faults(page, dist, receipt.get("sound", {}), register if _has_valid_sound_check_run(number, receipt) else None)
     return [
         *course_faults(page, row, table, course.LETTERS, quiet.missing_word),
         *text_faults(page, row["unit"]),
@@ -396,7 +401,7 @@ def check_lesson(
         *aloud_faults(missing, number, silent),
         *lesson_faults(page, about, allow_known=known_edition(page)),
         *register_faults,
-        *conversation_faults(page, about, dist, register, {"join": join_faults(page, dist, receipt.get("sound", {}))}),
+        *conversation_faults(page, about, dist, register, {"join": joins}),
         *_bad_recording_faults(number, dist, receipt.get("sound", {}), lesson_fp),
         *stamp_faults,
         *_sound_check_run_faults(number, receipt, lesson_fp),
@@ -412,7 +417,7 @@ def main(argv: list[str] | None = None) -> int:
         epilog="Examples:\n"
         "  .venv/bin/python -m scripts.a1_course.check\n"
         "  .venv/bin/python -m scripts.a1_course.check 1 2 --dist site/dist\n"
-        "  .venv/bin/python -m scripts.a1_course.check 1 --receipts --page doubts.html\n"
+        "  .venv/bin/python -m scripts.a1_course.check 1 --receipts --raw-dir takes --page doubts.html\n"
         "Outputs: one line for each fault on stdout (lesson, place, reason). With --receipts it also asks the\n"
         "local dictionaries about new or changed Ukrainian, measures and listens to new recordings on this machine and\n"
         "opens every link; it writes lesson-NN/receipt.json in plans/a1-course/lessons.\n"
@@ -428,12 +433,17 @@ def main(argv: list[str] | None = None) -> int:
         help="renew missing and old receipts (needs the dictionaries, the network and time)",
     )
     parser.add_argument(
+        "--raw-dir", type=Path, help="with --receipts: folder with recorded.jsonl and raw WAVs for conversation pauses (default: none)"
+    )
+    parser.add_argument(
         "--page", type=Path, help="with --receipts: write a page that plays each recording a person must listen to"
     )
     parser.add_argument("--runner", default=None, help="with --receipts: reviewer identity recorded in sound_check_run")
     parser.add_argument("--run-id", default=None, help="with --receipts: explicit run identifier recorded in sound_check_run")
     parser.add_argument("--receipt-dir", type=Path, default=COURSE / "lessons", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    if args.raw_dir and not args.receipts:
+        parser.error("--raw-dir requires --receipts")
     if not (args.dist / "index.html").is_file():
         print(f"check: no built site in {args.dist}; run `npm run build:shell` in site/ first", file=sys.stderr)
         return 2
@@ -458,6 +468,7 @@ def main(argv: list[str] | None = None) -> int:
             to_hear,
             runner=args.runner,
             run_id=args.run_id,
+            raw_dir=args.raw_dir,
         )
     ]
     if args.page:
