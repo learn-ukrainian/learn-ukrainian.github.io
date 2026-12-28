@@ -4,7 +4,8 @@
  * English names that are the same name as a Ukrainian one, not only similar in sound. Every Ukrainian name is in ВЕСУМ
  * and, except Патриція, in «Словники України». The pairs follow the English–Ukrainian dictionary of Балла, which gives
  * the biblical or historical name too (James: Іаков, Charles: Карл). Where it gives only the English sound (Andrew:
- * Ендрю), the pair follows the origin in the etymological dictionary (ЕСУМ) and, for Paul, the English Wiktionary.
+ * Ендрю), the pair follows the origin in the etymological dictionary (ЕСУМ) and, for Paul and Julia,
+ * the English Wiktionary.
  */
 const ENGLISH: Record<string, string> = {
   Яків: 'James Jacob', Іван: 'John', Роберт: 'Robert', Михайло: 'Michael', Вільгельм: 'William', Давид: 'David',
@@ -12,10 +13,10 @@ const ENGLISH: Record<string, string> = {
   Антон: 'Anthony', Марко: 'Mark', Павло: 'Paul', Степан: 'Steven Stephen', Андрій: 'Andrew', Петро: 'Peter',
   Георгій: 'George', Григорій: 'Gregory', Олександр: 'Alexander', Василь: 'Basil', Симон: 'Simon', Лука: 'Luke',
   Микола: 'Nicholas', Пилип: 'Philip', Ілля: 'Elijah', Веніамін: 'Benjamin', Самійло: 'Samuel', Тимофій: 'Timothy',
-  Федір: 'Theodore', Кирило: 'Cyril', Валентин: 'Valentine',
+  Федір: 'Theodore', Кирило: 'Cyril', Юліан: 'Julian',
   Марія: 'Mary', Патриція: 'Patricia', Єлизавета: 'Elizabeth', Варвара: 'Barbara', Сусанна: 'Susan Susanna',
   Маргарита: 'Margaret', Сара: 'Sarah', Анна: 'Ann Anne', Катерина: 'Catherine Katherine', Олександра: 'Alexandra',
-  Олена: 'Helen', Марта: 'Martha', Софія: 'Sophia', Єва: 'Eve Eva',
+  Олена: 'Helen', Марта: 'Martha', Софія: 'Sophia', Єва: 'Eve Eva', Юлія: 'Julia',
 };
 
 /** Short forms, by the same dictionary: «Betty (зменш. від Elisabeth)». */
@@ -25,12 +26,12 @@ const SHORT: Record<string, string> = {
 
 /** Ukrainian names that a visitor may write in Latin letters, beside those above. All are in ВЕСУМ as first names. */
 const UKRAINIAN = (
-  'Адам Анастасія Аркадій Артем Богдан Богдана Борис Вадим Валерій Віктор Вікторія Віра Віталій Володимир ' +
-  'Всеволод Ганна Галина Гліб Гнат Дарина Денис Дмитро Євген Євдокія Захар Зенон Зоряна Іванна Ігнат Ігор Ірина ' +
-  'Йоан Катря Лариса Лев Леонід Леся Лідія Любов Людмила Максим Марина Марфа Мирослав Надія Назар Настя Наталія ' +
-  'Нестор Оксана Олег Олексій Ольга Опанас Орися Остап Панас Параска Прокіп Роман Ростислав Руслан Святослав ' +
-  'Семен Сергій Світлана Соломія Станіслав Стефан Тарас Тетяна Тиміш Уляна Фома Христина Юліан Юлія Юрій ' +
-  'Ярослав'
+  'Адам Анастасія Аркадій Артем Богдан Богдана Борис Вадим Валентин Валентина Валерій Віктор Вікторія Віра ' +
+  'Віталій Володимир Всеволод Ганна Галина Гліб Гнат Дарина Денис Дмитро Євген Євдокія Захар Зенон Зоряна ' +
+  'Іванна Ігнат Ігор Ірина Йоан Катря Лариса Лев Леонід Леся Лідія Любов Людмила Максим Марина Марфа Мирослав ' +
+  'Надія Назар Настя Наталія Нестор Оксана Олег Олексій Ольга Опанас Орися Остап Панас Параска Прокіп Роман ' +
+  'Ростислав Руслан Святослав Семен Сергій Світлана Соломія Станіслав Стефан Тарас Тетяна Тиміш Уляна Фома ' +
+  'Христина Юрій Ярослав'
 ).split(' ');
 
 const LATIN: Record<string, string> = {
@@ -48,8 +49,8 @@ export function romanise(name: string): string {
   }).join('');
 }
 
-/** One key for the usual spellings of one name: Serhii and Serhiy, Olha and Olga, Maksym and Maxim. */
-const key = (latin: string) => latin.toLowerCase().replace(/[^a-z]/g, '').replace(/[yj]/g, 'i').replace(/kh|g/g, 'h')
+/** One key for the usual spellings of one name: Serhii and Serhiy, Olha and Olga, Maksym and Maxim. J stays: Joan is not Йоан. */
+const key = (latin: string) => latin.toLowerCase().replace(/[^a-z]/g, '').replace(/y/g, 'i').replace(/kh|g/g, 'h')
   .replace(/c(?!h)/g, 'k').replace(/ks/g, 'x').replace(/(.)\1+/g, '$1');
 
 const english = new Map(Object.entries(ENGLISH).flatMap(([name, all]) => all.split(' ').map((one) => [one, name] as const)));

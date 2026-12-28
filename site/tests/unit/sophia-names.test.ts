@@ -50,6 +50,9 @@ test('defect class: an English name leads to another name, or a name without a U
   };
   expect(Object.keys(pairs)).toHaveLength(40);
   expect(Object.fromEntries(Object.keys(pairs).map((typed) => [typed, fromLatin(tidy(typed))?.name ?? null]))).toEqual(pairs);
+  // Valentine is a man's or a woman's name, and Joan is a woman's name that only looks like Йоан.
+  expect(['Valentine', 'Joan', 'Joann'].map(fromLatin)).toEqual([null, null, null]);
+  expect(['Julia', 'Julian'].map((typed) => fromLatin(typed)?.name)).toEqual(['Юлія', 'Юліан']);
   // A letter outside a–z, a name in Ukrainian letters or a word of the language itself is no name in Latin letters.
   expect(['Jörg', 'Іван', 'Constructor', '', '-'].map(fromLatin)).toEqual([null, null, null, null, null]);
 });

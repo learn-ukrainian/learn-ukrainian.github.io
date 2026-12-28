@@ -233,13 +233,13 @@ const women = en ? ['Anna', 'Barbara', 'Olena', 'Uliana'] : ['Олена', 'Ма
   function remembered(who: string): Answer | null {
     let answer: Answer | null = kept.get(who) ?? null;
     if (!answer) try { answer = JSON.parse(sessionStorage.getItem(KEY + who) ?? 'null') as Answer | null; } catch { /* Ask again. */ }
-    // A tab may still hold an answer from before the page kept the English text.
-    return answer?.found.every((one) => one.english) ? answer : null;
+    // A tab may still hold an answer from before the page kept the English text. Only the English view needs that text.
+    return lang === 'uk' || answer?.found.every((one) => one.english) ? answer : null;
   }
   function remember(who: string, answer: Answer) {
     try { sessionStorage.setItem(KEY + who, JSON.stringify(answer)); } catch {
       kept.set(who, answer);
-      carry(who);
+      carry(typedName);
     }
   }
 

@@ -282,6 +282,24 @@ test('defect class: a name in Latin letters is not understood in the Ukrainian v
   await expect(page.locator('#pair')).toBeHidden();
 });
 
+test('defect class: without room in the browser a reload loses the line that says which name John is', async ({ page }) => {
+  await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; });
+  await portal(page);
+  let release = () => {};
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route('https://saintsophia.dh.gu.se/**', async (route) => { await held; await route.fallback(); });
+  await page.goto('/sophia-names/en/');
+  await page.locator('.entrance').getByRole('button', { name: 'John' }).click();
+  await expect(page.locator('#wait')).toBeVisible();
+  // The skip link, before the portal answers.
+  await page.evaluate(() => { location.hash = 'main'; });
+  release();
+  await expect(page.locator('#found h2')).toHaveText('Іван (Ivan): 2 inscriptions');
+  await page.reload();
+  await expect(page.locator('#found h2')).toHaveText('Іван (Ivan): 2 inscriptions');
+  await expect(page.locator('#pair')).toHaveText('John is Іван (Ivan) in Ukrainian.');
+});
+
 for (const theme of ['light', 'dark'] as const) {
   test(`defect class: on a phone the film’s address needs more than one step to an inscription in English (${theme})`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -340,8 +358,8 @@ test('defect class: with the portal away the English view offers nothing, or for
   await expect(page.locator('#english')).toBeVisible();
 });
 
-test('defect class: an answer that a tab kept before the page had English texts breaks the English view', async ({ page }) => {
-  await portal(page);
+test('defect class: an answer that a tab kept before the page had English texts breaks the English view, or is lost to the Ukrainian one', async ({ page }) => {
+  const seen = await portal(page);
   await page.goto('/sophia-names/');
   await type(page, 'Марко');
   await expect(page.locator('#found h2')).toHaveText('Марко: 2 написи');
@@ -351,6 +369,10 @@ test('defect class: an answer that a tab kept before the page had English texts 
     for (const one of answer.found) delete one.english;
     sessionStorage.setItem(key, JSON.stringify(answer));
   });
+  const before = seen.asked.length;
+  await page.reload();
+  await expect(page.locator('#found h2')).toHaveText('Марко: 2 написи');
+  expect(seen.asked).toHaveLength(before);
   await page.goto('/sophia-names/en/');
   await page.getByLabel('Your name').fill('Mark');
   await page.getByLabel('Your name').press('Enter');
