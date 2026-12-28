@@ -62,6 +62,40 @@ def test_a_line_without_a_meaning_is_caught(cell: str, tmp_path: Path) -> None:
     assert faults(tmp_path, bare + whole() + after) == [f"“{SAYS}” has no English meaning before the whole conversation"]
 
 
+@pytest.mark.parametrize(
+    ("after", "means"),
+    [
+        ("“Over there.”", True),
+        ("is “over there”.", True),
+        ("means over there.", True),
+        ("is a usual answer. The words mean “juice is there”.", True),
+        ("She points to the sign “Juice”.", False),
+        ("is her answer. The sign says “Juice”.", False),
+        ("(“Juice” is on the sign.)", False),
+    ],
+)
+def test_only_words_about_the_line_give_its_meaning(after: str, means: bool, tmp_path: Path) -> None:
+    """Defect class: a quotation or a sentence about something else hides that a line has no meaning."""
+    bare = LINES.replace("<td>Over there.</td>", "<td></td>")
+    assert faults(tmp_path, f"<p>Olena answers. {button('b', SAYS)} {after}</p>{bare}{whole()}") == (
+        [] if means else [f"“{SAYS}” has no English meaning before the whole conversation"]
+    )
+
+
+def test_a_talk_that_plays_line_after_line_is_a_whole_conversation(tmp_path: Path) -> None:
+    """Defect class: a speaking exercise without one recording of the whole plays all its lines before the learner met
+    them. A single recorded line is no conversation, and the button does not play a silent line."""
+
+    def talk(*recorded: str, **more: object) -> str:
+        lines = [{"text": text, "audioUrl": play("x", "")["url"] if text in recorded else ""} for text in (ASKS, SAYS, "Дя́кую!")]
+        return island("DialogueBox", {"exchanges": lines, **more})
+
+    for more in ({}, {"conversation": False}):
+        assert len(faults(tmp_path, talk(ASKS, SAYS, **more))) == 4
+        assert faults(tmp_path, LINES + talk(ASKS, SAYS, **more)) == []
+        assert faults(tmp_path, talk(ASKS, **more)) == []
+
+
 def test_a_talk_does_not_explain_its_own_lines(tmp_path: Path) -> None:
     """Defect class: a speaking exercise, whose button stands above its lines, is the first place with a line."""
     lines = [{"text": SAYS, "translationEn": "Over there.", "audioUrl": play("b", "")["url"]}]

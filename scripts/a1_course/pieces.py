@@ -1,8 +1,9 @@
 """In a lesson with ``linesFirst`` a learner meets each line of a conversation alone, with its sound and its meaning, before
 the button that plays the whole, and no word of a conversation waits for a later explanation.
 
-It looks at the buttons below tables and at ``talk`` exercises. An ``order`` exercise shows its button only after the
-learner has put the lines in order. When every lesson has the switch, delete ``SWITCH`` and check them all.
+It looks at the buttons below tables and at ``talk`` exercises, whose button plays one recording or line after line. An
+``order`` exercise shows its button only after the learner has put the lines in order. When every lesson has the switch,
+delete ``SWITCH`` and check them all.
 """
 
 from __future__ import annotations
@@ -24,8 +25,9 @@ WHOLE = "WholeConversation"
 BLOCKS = ("p", "li", "figcaption", "tr")
 ENGLISH = re.compile("[A-Za-z]")
 DIRECTION = re.compile(r"\([^()]*\)")  # “(She points down the street.)” says what somebody does, not what the line means
-# In a sentence of the text only this gives a meaning: “Bread, please.” in quotation marks, or “means …” and “is …”.
-SAYS_MEANING = re.compile(r"“[^”]*[A-Za-z][^”]*”|^\W*(?:means|is)\b")
+# What gives a meaning in the text: “Bread, please.” or is “bread” directly after the Ukrainian, means …, and the words
+# mean “until we meet again”. Any other quotation is about something else.
+SAYS_MEANING = re.compile(r"^[^\w“]*(?:is )?“[^”]*[A-Za-z]|^\W*means\b|\bmeans? “[^”]*[A-Za-z]")
 Key = tuple[str, bool]
 
 
@@ -67,10 +69,8 @@ def _met(page: Page) -> tuple[Met, dict[int, int]]:
     for block in page.soup.select(", ".join(f"main {name}" for name in BLOCKS)):
         if block.find_parent("astro-island"):
             continue
-        in_text = block.name == "p" and "lead" not in (block.get("class") or ())
         for ukrainian, after in _pieces(block):
-            english = after.strip() if in_text else DIRECTION.sub("", after)
-            if (SAYS_MEANING if in_text else ENGLISH).search(english):
+            if (SAYS_MEANING if block.name == "p" else ENGLISH).search(DIRECTION.sub("", after)):
                 met.meanings.setdefault(_key(ukrainian), places[id(block)])
     for part in page.components:
         for line in part.props.get("exchanges") or [] if part.name == "DialogueBox" else []:
@@ -91,12 +91,22 @@ def _rows_before(whole: Component, places: dict[int, int], start: int) -> list[s
     return [" ".join(cells[1].get_text().split()) for cells in rows if len(cells) > 1 and CYRILLIC.search(cells[1].get_text())]
 
 
+def _talk(part: Component) -> list[str]:
+    """The lines that the button of a ``talk`` plays: all of its one recording, else each line with a recording."""
+    lines = part.props.get("exchanges") or []
+    return [str(line.get("text") or "") for line in lines if part.props.get("conversation") or line.get("audioUrl")]
+
+
+def _spoken(whole: Component) -> str:
+    return str(whole.props.get("text") or "") if whole.name == WHOLE else " ".join(_talk(whole))
+
+
 def _lines(whole: Component, before: list[str]) -> Iterator[tuple[str, bool]]:
     """Each line of a whole conversation, and whether it stands in a table before the button."""
-    said = str((whole.props if whole.name == WHOLE else whole.props["conversation"]).get("text") or "")
     if whole.name != WHOLE:
-        yield from ((str(line.get("text") or ""), True) for line in whole.props.get("exchanges") or [])
+        yield from ((line, True) for line in _talk(whole))
         return
+    said = _spoken(whole)
     spoken = f" {_letters(said)} "
     here = [line for line in before if f" {_letters(line)} " in spoken]
     yield from ((line, True) for line in here)
@@ -108,7 +118,8 @@ def _lines(whole: Component, before: list[str]) -> Iterator[tuple[str, bool]]:
 
 def _wholes(page: Page) -> list[Component]:
     return [part for part in page.components
-            if part.name == WHOLE or (part.name == "DialogueBox" and part.props.get("conversation"))]  # fmt: skip
+            if part.name == WHOLE
+            or (part.name == "DialogueBox" and (part.props.get("conversation") or len(_talk(part)) > 1))]  # fmt: skip
 
 
 def _line_faults(page: Page, met: Met, places: dict[int, int], earlier: set[Key]) -> Iterator[tuple[str, str]]:
@@ -152,8 +163,7 @@ def _word_faults(
     small = {plain(word) for word in page_words(page) if word[0].islower()}
     for whole in _wholes(page):
         at = places[id(whole.html)]
-        said = str((whole.props if whole.name == WHOLE else whole.props["conversation"]).get("text") or "")
-        for word in dict.fromkeys(_words(said)):
+        for word in dict.fromkeys(_words(_spoken(whole))):
             lesson = min((taught[form] for form in forms(word) if form in taught), default=None)
             fact = facts.get(word, {} if len(word) == 1 else None)  # the receipt has no words of one letter
             name = fact and word not in small and (fact.get("name") == "always" or (lesson is None and "name" in fact))
