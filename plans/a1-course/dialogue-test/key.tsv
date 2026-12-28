@@ -1,0 +1,41 @@
+number	verdict	reason	source
+1	good	A search ends with a handover	A1 06 · The two photos · approved revision
+2	bad	Calls a glass of juice a cat	A1 09 · The boy at the wall · draft
+3	good	Nina can hear but cannot see the caller	A1 02 · In the hall · approved revision
+4	bad	Asks again about the same faces	A1 08 · The second photograph · draft
+5	bad	Asks if open after being let in	A1 07 · The way into the café · draft
+6	bad	Mutual labels in place of conversation	A1 10 · Who’s in the photograph?, acquaintances · lesson at 4b376a68bed8
+7	bad	Photographer asks who his subject is	A1 06 · The red patch · draft
+8	good	The editor offers her own name	A1 05 · A quieter moment · approved revision
+9	good	Pointing makes the short reply clear	A1 02 · The whole evening · approved revision
+10	bad	Talks past the guest on arrival	A1 02 · Dad and the guest · draft
+11	bad	Checks opening after an invitation inside	A1 07 · Two doors · draft
+12	good	The demonstration answers the question	A1 08 · Writing the caption · approved revision
+13	good	Names exchanged before looking at faces	A1 03 · You and Vira · approved revision
+14	good	Noise and a loose card motivate the questions	A1 09 · The first meeting · approved revision
+15	bad	No greeting in return	A1 01 · Two strangers · draft
+16	good	Only the person who wrapped them knows	A1 02 · The picture · approved revision
+17	bad	Starts greeting midway through a chat	A1 10 · Two ways to ask, coffee machine · lesson at 4b376a68bed8
+18	good	Several children to choose from	A1 08 · The family photograph · approved revision
+19	bad	Repeats both questions just answered	A1 06 · The two photos · draft
+20	good	A missed name and a bus to catch	A1 09 · A different first meeting · approved revision
+21	bad	Narrating where visible parents stand	A1 02 · In the hall · draft
+22	bad	Olena tells her friend her own name in the third person	A1 10 · Who’s in the photograph? · draft at 922b3ae7ca05
+23	good	The second thanks follows a second favour	A1 07 · The way into the café · approved revision
+24	good	Contents hidden by dark glass	A1 02 · At the table · approved revision
+25	good	Unusual angle obscures the dish	A1 09 · The next picture · approved revision
+26	bad	Volunteers her name to a passing buyer	A1 09 · The visitor · draft
+27	good	A familiar face is hidden	A1 08 · The second photograph · approved revision
+28	bad	Unprompted home city and premature goodbye	A1 09 · The first meeting · draft
+29	good	Private question before greeting the guest	A1 02 · Dad and the guest · approved revision
+30	good	Both greet and exchange names	A1 01 · Two strangers · approved revision
+31	good	The picture comes into view in stages	A1 06 · The red patch · approved revision
+32	bad	Mariia skips the greeting	A1 05 · A quieter moment · draft
+33	bad	Labelling what both see	A1 02 · The picture · draft
+34	bad	Asks about a pet he recognises	A1 08 · The family photograph · draft
+35	good	The sign is out of sight	A1 07 · Two doors · approved revision
+36	bad	Rules out juice for a visible cat	A1 02 · The whole evening · draft
+37	bad	Vira asks but never gives her name	A1 03 · You and Vira · draft
+38	bad	Introductions repeated on the same visit	A1 09 · A different first meeting · draft
+39	good	The child needs directions	A1 09 · The boy at the wall · approved revision
+40	good	Delivery explains the name and thanks	A1 09 · The visitor · approved revision

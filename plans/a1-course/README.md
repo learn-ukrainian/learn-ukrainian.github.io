@@ -79,8 +79,7 @@ them as bad, but the law and PULS use `поліцейський`, so the learner
 - **A letter is taught in the form of the Ukrainian school.** Compare it with a Ukrainian copybook, name the copybook in the
   plan of the lesson, and draw the letter yourself. Then `letterStrokes.ts` gets the form and `letterGuides.ts` the arrows and
   the texts; the lesson only names its letters: `letterGuides('П', 'Р')`.
-- **Conversations.** Each line answers what was just said or seen. A stage direction stands where something is handed
-  over, shown or done. Nobody asks a name and ignores the answer. Nobody says goodbye in the middle.
+- **Conversations.** Follow [Dialogues](../../docs/best-practices/dialogues.md). Mark actions where they happen.
 
 ## What is checked in each lesson
 
@@ -94,7 +93,7 @@ seven teach letters or handwriting.
 | --- | --- |
 | All lessons | Can a beginner solve each exercise with the words and forms taught so far? Check the key, feedback, spelling, stress, dictionary forms and possible Russianisms. Check the language and length against the unit. The word table schedules later practice. |
 | Grammar | Show one new point in a situation before explaining it. Have learners use it in sentences. Look for forms taught too early. |
-| Conversation | Would people say this? Keep the right form of address. Give the learner a turn. |
+| Conversation | Read the [whole scene](../../docs/best-practices/dialogues.md). Keep the right form of address. Give the learner a turn. |
 | A closed set | Include every member and practise each by ear and in writing, including those met earlier. |
 | Letters or handwriting | Check example words, handwriting, italics and the letters needed for each exercise. |
 | Review | Introduce no words or grammar. Bring back the unit's words and grammar. Finish with the task the unit promised. |

@@ -102,7 +102,7 @@ def _labels(page: Page) -> Iterator[tuple[str, str]]:
 
 
 # The people of the course.
-MEN = {"Andrii", "Dad", "Ivan", "Pavlo", "Dmytro", "Marko", "Denys", "Boy", "Man"}
+MEN = {"Andrii", "Dad", "Ivan", "Pavlo", "Dmytro", "Marko", "Denys", "Man"}
 WOMEN = {"Olena", "Mariia", "Nina", "Mum", "Vira", "Oksana", "Anna", "Girl", "Woman", "Editor"}
 LEARNER = "You"
 READS = re.compile(r" (?:reads|says|asks|answers|writes)$")
@@ -159,7 +159,7 @@ def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[st
     tables = [
         (table, [c for c in rows if english(c[0]) and CYRILLIC.search(c[1].get_text())]) for table, rows in tables
     ]
-    speakers = MEN | WOMEN | {
+    speakers = MEN | WOMEN | {"Boy"} | {
         name(c[0].get_text()) for _, rows in tables for c in rows if len(c) == 3 and c[2].get_text().strip()
     }
     scenes: dict[str, list[Turn]] = {}

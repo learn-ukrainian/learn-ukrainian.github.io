@@ -57,8 +57,8 @@ KNOWN_FAULTS: dict[int, tuple[str, str, dict[str, int], str]] = {
         {"silent": 12}, "1.0"),
     8: (TODAY, "the family phrases play word by word and the voices jump in pitch",
         {"pitch": 2, "row": 7, "take": 8}, "1.0"),
-    9: (TODAY, "Nina speaks with Zephyr and the scene uses separate takes",
-        {"silent": 1, "part": 1, "glued": 2, "pitch": 1, "voice": 9, "row": 3, "take": 21, "repeat": 5}, "1.0"),
+    9: (TODAY, "Nina speaks with Zephyr, the boy has two lines with Puck and the scene uses separate takes",
+        {"silent": 1, "part": 1, "glued": 2, "pitch": 1, "voice": 11, "row": 3, "take": 21, "repeat": 5}, "1.0"),  # Remove with #14972.
     10: (TODAY, "Nina speaks with Zephyr and the greetings use separate takes",
          {"glued": 3, "voice": 4, "take": 22, "repeat": 4}, "1.0"),
 }  # fmt: skip
@@ -67,6 +67,7 @@ KNOWN_FAULTS: dict[int, tuple[str, str, dict[str, int], str]] = {
 COURSE_VOICES = {
     **dict.fromkeys(MEN, "computer-Puck"),
     **dict.fromkeys(("Olena", "Mariia", "Mum"), "computer-Leda"),
+    "Boy": "computer-Sulafat",
     "Nina": "computer-Gacrux",
     "Editor": "computer-Gacrux",
     "Vira": "computer-Sulafat",
