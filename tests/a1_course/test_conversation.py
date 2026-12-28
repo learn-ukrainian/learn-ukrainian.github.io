@@ -1,0 +1,240 @@
+"""The conversations of an A1 lesson: each test plants one fault that a learner would hear."""
+
+from __future__ import annotations
+
+import wave
+from pathlib import Path
+
+import numpy
+import pytest
+
+from scripts.a1_course import conversation
+from scripts.a1_course.page import Page
+from scripts.a1_course.sound import RATE
+from tests.a1_course.test_check import island
+from tests.a1_course.test_lesson import NEW, built, button, play, row
+
+LEDA, PUCK, ZEPHYR, SULAFAT, GACRUX = (f"computer-{name}" for name in ("Leda", "Puck", "Zephyr", "Sulafat", "Gacrux"))
+ASKS, SAYS = "Хто там?", "Це я!"
+
+
+def said(text: str, voice: str = LEDA, **more: str) -> dict[str, str]:
+    return {"uk": text, "voice": voice, **more}
+
+
+def table(*rows: str) -> str:
+    return f"<table>{''.join(rows)}</table>"
+
+
+def silent(speaker: str, text: str) -> str:
+    return f"<tr><td>{speaker}</td><td>{text}</td><td>English</td></tr>"
+
+
+def rules(tmp_path: Path, body: str, **about: dict[str, str]) -> list[tuple[str, str]]:
+    """The rule and the reason of each fault. Only the tests of the pitch have sound files."""
+    return [(rule, why) for rule, _, why in conversation.all_faults(built(tmp_path, body), about, tmp_path)]
+
+
+def box(*lines: tuple[str, str, str]) -> str:
+    exchanges = [{"speaker": who, "text": text, "audioUrl": play(name, "")["url"] if name else ""} for who, name, text in lines]
+    return island("DialogueBox", {"exchanges": exchanges})
+
+
+def test_a_whole_conversation_passes(tmp_path: Path) -> None:
+    """Defect class: the check stops a lesson in which nothing is wrong."""
+    about = {"a": said(ASKS), "b": said(SAYS, GACRUX), "c": said("Мене́ зва́ти …", PUCK)}
+    body = table(row("Olena", "a", ASKS), row("Nina", "b", SAYS)) + box(("Olena", "a", ASKS), ("You", "c", "Мене́ зва́ти …"))
+    assert rules(tmp_path, body, **about) == []
+
+
+@pytest.mark.parametrize("speaker", ["Olena", "You"])
+def test_a_glued_line_is_caught(speaker: str, tmp_path: Path) -> None:
+    """Defect class: a learner hears a line put together from words or from sentences, in two files or in one."""
+    cell = f"<td>{button('a', 'Хто')} {button('b', 'там')}?</td>"
+    about = {"a": said("хто"), "b": said("там"), "c": said(ASKS, joined="yes")}
+    two = f"<tr><td>{speaker}</td>{cell}<td>English</td></tr>"
+    assert ("glued", "“Хто там?” is glued from 2 recordings: a, b") in rules(tmp_path, table(two), **about)
+    one = rules(tmp_path, table(row(speaker, "c", ASKS)), **about)
+    assert one == [("glued", "“Хто там?” is glued from parts in one file: c")]
+
+
+def test_a_silent_line_in_the_middle_is_caught(tmp_path: Path) -> None:
+    """Defect class: a conversation goes silent in the middle, in a table or in a box."""
+    about = {"a": said(ASKS), "c": said("Ти де?")}
+    rows = table(row("Olena", "a", ASKS), silent("Nina", SAYS), row("Olena", "c", "Ти де?"))
+    lines = box(("Olena", "a", ASKS), ("Nina", "", SAYS), ("Olena", "c", "Ти де?"))
+    for body in (rows, lines):
+        assert rules(tmp_path, body, **about) == [("silent", "“Це я!” has no recording")]
+
+
+def test_a_recording_of_half_a_line_is_caught(tmp_path: Path) -> None:
+    """Defect class: a line has one recording, but it says only the first sentence, or the data does not say what."""
+    body = table(row("Olena", "a", f"{SAYS} {ASKS}"))
+    assert rules(tmp_path, body, a=said(SAYS)) == [("part", "“Це я! Хто там?” is not what its recording a says: “Це я!”")]
+    assert [rule for rule, _ in rules(tmp_path, body, a=said(""))] == ["part"]
+
+
+def test_a_person_keeps_one_voice_through_the_lesson(tmp_path: Path) -> None:
+    """Defect class: a person has another voice in the next scene, or not the voice of the course."""
+    scenes = f"<h2>Outside</h2>{table(row('Staff', 'a', ASKS))}<h2>Inside</h2>{table(row('Staff', 'b', SAYS))}"
+    assert rules(tmp_path, scenes, a=said(ASKS, PUCK), b=said(SAYS, PUCK)) == []
+    found = rules(tmp_path, scenes, a=said(ASKS, PUCK), b=said(SAYS, LEDA))
+    assert found == [("voice", "Staff says “Це я!” with computer-Leda, not computer-Puck")]
+
+
+@pytest.mark.parametrize(
+    ("person", "voice"),
+    [
+        ("Olena", LEDA),
+        ("Mariia", LEDA),
+        ("Mum", LEDA),
+        ("Nina", GACRUX),
+        ("Editor", GACRUX),
+        ("Andrii", PUCK),
+        ("Dad", PUCK),
+        ("Vira", SULAFAT),
+    ],
+)
+def test_a_person_of_the_course_has_the_same_voice_in_every_lesson(person: str, voice: str, tmp_path: Path) -> None:
+    """Defect class: a person of an earlier lesson comes back with the voice of somebody else."""
+    body = table(row(person, "a", ASKS))
+    assert rules(tmp_path, body, a=said(ASKS, voice)) == []
+    assert [rule for rule, _ in rules(tmp_path, body, a=said(ASKS, "anna"))] == ["voice"]
+
+
+@pytest.mark.parametrize("person", ["Nina", "Editor"])
+def test_zephyr_is_refused_for_a_new_recording_of_nina_or_the_editor(person: str, tmp_path: Path) -> None:
+    """Defect class: the allowance for a published conversation lets Zephyr through in a new lesson."""
+    page = built(tmp_path, table(row(person, "a", ASKS, "")))
+    faults = conversation.conversation_faults(page, {"a": said(ASKS, ZEPHYR)}, tmp_path)
+    assert len(faults) == 1 and person in faults[0].reason and GACRUX in faults[0].reason
+
+
+def test_the_learner_and_the_partner_have_two_voices(tmp_path: Path) -> None:
+    """Defect class: the learner's own line has the voice of the partner. Repeating the partner's line is no fault."""
+    body = box(("Olena", "a", ASKS), ("You", "a", ASKS), ("You", "b", SAYS))
+    assert rules(tmp_path, body, a=said(ASKS), b=said(SAYS, ZEPHYR)) == []
+    found = rules(tmp_path, body, a=said(ASKS), b=said(SAYS))
+    assert found == [("shared", "You and Olena speak with the same voice: computer-Leda")]
+
+
+def order(*lines: tuple[str, str]) -> str:
+    sounds = {text: play(name, "")["url"] for name, text in lines if name}
+    return f"<h3>Exercise 1. In order</h3>{island('Order', {'items': [text for _, text in lines], 'sounds': sounds})}"
+
+
+def test_a_conversation_to_put_in_order_is_a_conversation(tmp_path: Path) -> None:
+    """Defect class: lines without names, which the learner puts in order, are silent or have one voice for two people."""
+    body = order(("a", ASKS), ("b", SAYS))
+    assert rules(tmp_path, body, a=said(ASKS), b=said(SAYS, ZEPHYR)) == []
+    assert [rule for rule, _ in rules(tmp_path, body, a=said(ASKS), b=said(SAYS))] == ["shared"]
+    assert rules(tmp_path, order(("a", ASKS), ("", SAYS)), a=said(ASKS)) == [("silent", "“Це я!” has no recording")]
+    words, story = order(("a", "борщ"), ("", "кафе́")), order(("a", "Це мій кіт."), ("b", SAYS))
+    assert rules(tmp_path, words, a=said("борщ")) == []
+    assert rules(tmp_path, story, a=said("Це мій кіт."), b=said(SAYS)) == [], "one person tells a story"
+
+
+def test_an_exchange_printed_inside_a_question_is_a_conversation(tmp_path: Path) -> None:
+    """Defect class: the learner reads a question and its answer, and only the answer can be heard."""
+
+    def quiz(*names: str) -> str:
+        right = {"text": "я", "correct": True}
+        questions = [{"question": "At the door: **Хто там? — Це ___!**", "options": [{"text": "ти", "correct": False}, right],
+                      "sounds": [play(name, "") for name in names]}]  # fmt: skip
+        return island("Quiz", {"questions": questions})
+
+    about = {"a": said(ASKS), "b": said(SAYS), "both": said(f"{ASKS} {SAYS}")}
+    assert rules(tmp_path, quiz("b"), **about) == [("silent", "“Хто там?” has no recording")]
+    assert rules(tmp_path, quiz("a", "b"), **about) == rules(tmp_path, quiz("both"), **about) == []
+
+
+def test_a_nameless_conversation_in_an_exercise_is_checked(tmp_path: Path) -> None:
+    """Defect class: before the learner knows who speaks, the lines of an exercise may be glued or silent."""
+    rows = table(f"<tr><td>{button('a', 'Хто')} {button('b', 'там')}?</td><td>Who’s there?</td></tr>",
+                 f"<tr><td>{SAYS}</td><td>It’s me!</td></tr>")  # fmt: skip
+    found = rules(tmp_path, f"<h3>Exercise 1. Two views</h3>{rows}", a=said("хто"), b=said("там"))
+    assert [rule for rule, _ in found] == ["glued", "silent"]
+
+
+def test_a_row_that_nobody_says_is_no_conversation(tmp_path: Path) -> None:
+    """Defect class: a word list, a table of forms or a card with a name is asked for a recording and a voice."""
+    head = "<tr><th>Who</th><th>Ukrainian</th></tr>"
+    lists = [
+        table(silent("One", "оди́н").replace("English", "")),
+        table(head, silent("He", "він"), silent("She", "вона́")),
+        "<table><tr><td>Ковале́нко</td><td>Kovalenko</td><td>surname</td></tr></table>",
+        "<h3>Exercise 1. Forms</h3><table><tr><td>мій кіт</td><td>my cat</td></tr><tr><td>кіт</td><td>cat</td></tr></table>",
+        "<h3>Exercise 2. Captions</h3><table><tr><td>Це мій кіт.</td><td>my cat</td></tr><tr><td>Це я!</td><td>me</td></tr></table>",
+        "<h3>Exercise 3. The pin</h3><table><tr><td>Who?</td><td>___</td></tr><tr><td>On the pin</td><td>___</td></tr></table>",
+        "<table><tr><td>Nina</td><td>Is this juice?</td></tr></table>",
+    ]
+    assert rules(tmp_path, "".join(lists)) == []
+
+
+def tone(path: Path, hz: float, seconds: float = 0.6) -> None:
+    """A voice-like tone: the ground note is weaker than its first overtone, as in many recordings of people."""
+    t = numpy.arange(int(seconds * RATE)) / RATE
+    samples = sum(part * numpy.sin(2 * numpy.pi * hz * n * t) for n, part in ((1, 0.15), (2, 0.3), (3, 0.15)))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(path), "wb") as out:
+        out.setparams((1, 2, RATE, 0, "NONE", ""))
+        out.writeframes((numpy.concatenate([samples, numpy.zeros(RATE // 5)]) * 32767).astype("<i2").tobytes())
+
+
+def test_the_pitch_of_a_voice_is_measured(tmp_path: Path) -> None:
+    """Defect class: a loud overtone or a second period counts as the pitch, or a moment of sound as a whole line."""
+    for hz in (85, 111, 148, 220, 333):
+        tone(tmp_path / "a.mp3", hz)
+        assert conversation.pitch(tmp_path / "a.mp3") == pytest.approx(hz, rel=0.01)
+    tone(tmp_path / "a.mp3", 200, seconds=0.1)
+    assert conversation.pitch(tmp_path / "a.mp3") is None
+    (tmp_path / "a.mp3").write_bytes(b"no sound")
+    assert conversation.pitch(tmp_path / "a.mp3") is None
+
+
+@pytest.mark.parametrize(
+    ("low", "high", "jumps"),
+    [
+        (("Хліб, будь ла́ска.", 111), ("Дя́кую! До поба́чення!", 220), True),  # Puck in lesson 4
+        (("А це?", 149), ("Хто це?", 316), True),  # Puck in lesson 8
+        (("Будь ла́ска!", 169), ("Приві́т!", 233), False),  # Anna Ohoiko in lesson 2
+        (("Мене́ зва́ти Марі́я.", 200), ("Це мій та́то.", 300), True),  # seven semitones between two statements
+        (("Мене́ зва́ти Марі́я.", 200), ("Хто там?", 300), False),  # a question lies higher
+        (("Хто там?", 200), ("Мене́ зва́ти Марі́я.", 300), True),  # but a statement above a question does not
+    ],
+)
+def test_a_jump_in_pitch_is_caught(low: tuple[str, float], high: tuple[str, float], jumps: bool, tmp_path: Path) -> None:
+    """Defect class: one person sounds like two, or a lively question of the same person is stopped."""
+    for name, (_, hz) in zip("ab", (low, high), strict=True):
+        tone(tmp_path / play(name, "")["url"][1:], hz)
+    body = table(row("Staff", "a", low[0]), row("Staff", "b", high[0]))
+    found = rules(tmp_path, body, a=said(low[0], PUCK), b=said(high[0], PUCK))
+    assert [rule for rule, _ in found] == (["pitch"] if jumps else [])
+    apart = table(row("Staff", "a", low[0]), row("Guest", "b", high[0]))
+    assert rules(tmp_path, apart, a=said(low[0], PUCK), b=said(high[0], PUCK)) == [], "two people may lie far apart"
+
+
+def test_known_faults_are_printed_until_there_are_more_or_none(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: a fault of today turns main red, one more hides behind it, or a repaired lesson stays on the list."""
+    monkeypatch.setattr(conversation, "KNOWN_FAULTS", {3: ("2026-12-27", "waits for a take", {"silent": 2})})
+
+    def check(*rows: str, number: int = 3) -> tuple[int, str]:
+        page: Page = built(tmp_path, table(*rows), number)
+        faults = conversation.conversation_faults(page, {"a": said(ASKS)}, tmp_path)
+        return len(faults), capsys.readouterr().out
+
+    one, two, three = (silent("Olena", text) for text in (ASKS, SAYS, "Ти де?"))
+    count, out = check(one, two)
+    assert count == 0 and out.count("known fault, 2026-12-27, waits for a take, #14872: lesson 3") == 2
+    assert check(one, two, three)[0] == 3
+    assert "has 1 faults, not 2: lower KNOWN_FAULTS" in check(one)[1]
+    count, out = check(row("Olena", "a", ASKS))
+    assert count == 0 and "lesson 3 has no such faults any more: take it off KNOWN_FAULTS" in out
+    assert check(one, number=NEW) == (1, "")
+
+
+def test_the_list_of_known_faults_gets_no_new_lesson() -> None:
+    """Defect class: a new lesson with glued or silent lines is waved through by a new entry."""
+    assert set(conversation.KNOWN_FAULTS) <= set(range(1, 11)), "only lessons from before this check may stand here"

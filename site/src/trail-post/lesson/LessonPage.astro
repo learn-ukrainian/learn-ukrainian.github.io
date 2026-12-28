@@ -11,7 +11,7 @@ import { TRAIL_POST_STRINGS as labels } from '../strings';
 import LessonBlock from './LessonBlock.astro';
 import Prose from './Prose.astro';
 import Scene from './Scene.astro';
-import { numberExercises, type Lesson } from './lesson';
+import { numberExercises, soundsForEveryText, type Lesson } from './lesson';
 
 interface Props { lesson: Lesson; path: string }
 const { lesson, path } = Astro.props;
@@ -21,11 +21,12 @@ const lessons = import.meta.glob<{ lesson: Lesson }>('../../data/a1/lessons/*/le
 const following = Object.values(lessons).find(({ lesson }) => lesson.number === pages.next?.number);
 const { cover, sounds, credits } = lesson;
 const numbers = numberExercises(lesson);
+const aloud = soundsForEveryText(lesson);
 const parts = lesson.parts.map((part, index) => ({ ...part, mark: part.mark ?? A1_ORNAMENT_IDS[index % A1_ORNAMENT_IDS.length] }));
 const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId(mark)}`;
 ---
 <TrailPostA1Frame title={lesson.title} description={lesson.description} currentPath={path} isCourse spriteOrnaments={parts.map(({ mark }) => mark)}>
-  <div class="tp-lesson" data-a1-lesson={lesson.number}>
+  <div class="tp-lesson" data-a1-lesson={lesson.number} data-every-word-aloud={aloud && ''}>
     <div class="tp-wrap"><NextPage pages={pages} entrance={entrance} compact /></div>
     <header class="cover">
       <div class="tp-wrap cover-in">
@@ -33,8 +34,8 @@ const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId
           <p class="kicker">Lesson {lesson.number}</p>
           <h1>{lesson.title}</h1>
           {lesson.subtitle && <p class="subtitle">{lesson.subtitle}</p>}
-          <p class="lead"><Prose text={cover.lead} sounds={sounds} /></p>
-          {cover.text.map((text) => <p><Prose text={text} sounds={sounds} /></p>)}
+          <p class="lead"><Prose text={cover.lead} sounds={sounds} aloud={aloud} /></p>
+          {cover.text.map((text) => <p><Prose text={text} sounds={sounds} aloud={aloud} /></p>)}
         </div>
         <Scene scene={cover.scene} />
       </div>
@@ -71,7 +72,7 @@ const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId
           <section id={id}>
             <div class="part" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 64 64"><use href={symbol(mark)} /></svg></span></div>
             <h2><span>{index + 1}.</span> {title}</h2>
-            {blocks.map((block) => <LessonBlock block={block} sounds={sounds} number={numbers.get(block)} />)}
+            {blocks.map((block) => <LessonBlock block={block} sounds={sounds} aloud={aloud} number={numbers.get(block)} />)}
           </section>
         ))}
         <NextPage pages={pages} entrance={entrance}>

@@ -4,7 +4,8 @@ import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import { pickChipColor } from './chipColors';
 import { shuffleNotCorrect } from './utils';
-import SayWord, { AnswerSound, type ItemSound } from './SayWord';
+import { FeedbackSound, Spoken, withRecordings } from './Spoken';
+import SayWord, { type ItemSound } from './SayWord';
 import { stripStress, toGraphemes } from './graphemes';
 
 interface AnagramQuestionProps {
@@ -133,7 +134,7 @@ export function AnagramQuestion({ scrambled, answer, hint, explanation, sound, i
   return (
     <div className={styles.anagramQuestion} data-activity="anagram-question">
       {sound && <SayWord url={sound.url} label="the word" />}
-      {hint && <p className={styles.hint}>💡 {hint}</p>}
+      {hint && <p className={styles.hint}>💡 <Spoken text={hint} choices={[answer]} answered={showResult} /></p>}
       {/* Answer Zone */}
       <div
         className={`${styles.answerZone} ${showResult ? (isCorrect ? styles.correct : styles.incorrect) : ''}`}
@@ -214,9 +215,9 @@ export function AnagramQuestion({ scrambled, answer, hint, explanation, sound, i
           data-activity="feedback"
           data-correct={isCorrect ? 'true' : 'false'}
         >
-          {isCorrect ? correctLabel : `${incorrectLabel} ${answer}`}
-          {explanation && <p className={styles.explanation} data-activity="explanation">{explanation}</p>}
-          <AnswerSound sounds={sound} />
+          {isCorrect ? correctLabel : <Spoken text={`${incorrectLabel} ${answer}`} />}
+          {explanation && <p className={styles.explanation} data-activity="explanation"><Spoken text={explanation} /></p>}
+          <FeedbackSound sounds={sound} above={[!isCorrect && `${incorrectLabel} ${answer}`, explanation]} />
         </div>
       )}
     </div>
@@ -274,7 +275,7 @@ interface AnagramProps {
   isUkrainian?: boolean;
 }
 
-export default function Anagram({ items, instruction, children, isUkrainian: bakedIsUkrainian }: AnagramProps) {
+function Anagram({ items, instruction, children, isUkrainian: bakedIsUkrainian }: AnagramProps) {
   const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian);
   const headerLabel = isUkrainian ? 'Переставте літери' : 'Unscramble the Letters';
 
@@ -286,7 +287,7 @@ export default function Anagram({ items, instruction, children, isUkrainian: bak
         <ActivityHelp activityType="anagram" isUkrainian={isUkrainian} />
       </div>
       {instruction && (
-        <p className={styles.instruction}><strong>{instruction}</strong></p>
+        <p className={styles.instruction}><strong><Spoken text={instruction} choices={items?.map(({ answer }) => answer)} /></strong></p>
       )}
       <div className={styles.activityContent}>
         {items ? items.map((item, index) => (
@@ -304,3 +305,5 @@ export default function Anagram({ items, instruction, children, isUkrainian: bak
     </div>
   );
 }
+
+export default withRecordings(Anagram);

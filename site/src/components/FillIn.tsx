@@ -4,7 +4,9 @@ import { parseMarkdown, useShuffledChoices, useShuffledLists } from './utils';
 import ActivityHelp from './ActivityHelp';
 import { pickChipColor } from './chipColors';
 import { stripStress } from './graphemes';
-import SayWord, { AnswerSound, type ItemSound } from './SayWord';
+import type { Touch } from './phrases';
+import { Choice, FeedbackSound, Spoken, withRecordings } from './Spoken';
+import SayWord, { type ItemSound } from './SayWord';
 import {
   chromeFacingBilingual,
   isA1ActivityPage,
@@ -188,11 +190,14 @@ export function FillInQuestion({
       mode === 'orthography'
         ? styles.orthographySlot
         : `${styles.modeBlank} ${showResult ? (isCorrect ? styles.correct : styles.incorrect) : ''}`;
+    // A spelling exercise prints parts of words, which nobody has recorded.
+    const print = (part: string, touch: Touch) => mode === 'orthography' ? parseMarkdown(part)
+      : <Spoken marks text={part} touch={touch} choices={options} answered={showResult} />;
     return (
       <div className={styles.fillInQuestion} data-activity="fillin-question" data-mode={mode}>
         {sound && <SayWord url={sound.url} label="the word with the gap" />}
         <p className={styles.sentenceWithBlank}>
-          {parseMarkdown(modeParts[0] || '')}
+          {print(modeParts[0] || '', { after: 'gap' })}
           <span
             className={slotClass}
             data-activity="fillin-blank"
@@ -200,13 +205,13 @@ export function FillInQuestion({
           >
             {selected !== null ? selected || BLANK_SLOT : BLANK_SLOT}
           </span>
-          {parseMarkdown(modeParts[1] || '')}
+          {print(modeParts[1] || '', { before: 'gap' })}
         </p>
         {options.length > 0 && (
           <div className={styles.optionChips} data-activity="fillin-chips">
             {coloredOptions.map((option, index) => (
+              <Choice key={index} text={option.text} among={mode === 'orthography' ? [] : options} answered={showResult}>
               <button
-                key={index}
                 type="button"
                 className={styles.chip}
                 aria-pressed={selected === option.text}
@@ -216,6 +221,7 @@ export function FillInQuestion({
               >
                 {option.text || BLANK_SLOT}
               </button>
+              </Choice>
             ))}
           </div>
         )}
@@ -233,24 +239,24 @@ export function FillInQuestion({
             data-correct={isCorrect ? 'true' : 'false'}
             {...(optionWhy ? { role: 'status' as const, 'aria-live': 'polite' as const } : {})}
           >
-            {isCorrect ? correctLabel : `${answerLabel} ${answer || emptyAnswerLabel}`}
+            {isCorrect ? correctLabel : <Spoken text={`${answerLabel} ${answer || emptyAnswerLabel}`} />}
             {optionWhy ? (
               <>
                 {chosenWhy && (
-                  <p className={styles.explanation} data-activity="fillin-option-why">{chosenWhy}</p>
+                  <p className={styles.explanation} data-activity="fillin-option-why"><Spoken text={chosenWhy} /></p>
                 )}
                 {!isCorrect && correctWhy && (
-                  <p className={styles.explanation} data-activity="fillin-correct-why">{correctWhy}</p>
+                  <p className={styles.explanation} data-activity="fillin-correct-why"><Spoken text={correctWhy} /></p>
                 )}
               </>
             ) : (
               explanation && (
                 <p className={styles.explanation} data-activity="fillin-explanation">
-                  {explanation}
+                  <Spoken text={explanation} />
                 </p>
               )
             )}
-            <AnswerSound sounds={replay} />
+            <FeedbackSound sounds={replay} above={[!isCorrect && `${answerLabel} ${answer}`, ...(optionWhy ? [chosenWhy, !isCorrect && correctWhy] : [explanation])]} />
           </div>
         )}
       </div>
@@ -343,7 +349,7 @@ export function FillInQuestion({
           data-activity="fillin-feedback"
           data-correct={isCorrect ? 'true' : 'false'}
         >
-          {isCorrect ? correctLabel : `${answerLabel} ${answer || emptyAnswerLabel}`}
+          {isCorrect ? correctLabel : <Spoken text={`${answerLabel} ${answer || emptyAnswerLabel}`} />}
           {explanation && <p>{parseMarkdown(explanation)}</p>}
         </div>
       )}
@@ -416,7 +422,7 @@ interface FillInProps {
   isUkrainian?: boolean;
 }
 
-export default function FillIn({ items, instruction, isUkrainian: bakedIsUkrainian, englishOnly = false }: FillInProps) {
+function FillIn({ items, instruction, isUkrainian: bakedIsUkrainian, englishOnly = false }: FillInProps) {
   const followsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
   const siteLocale = useChromeLocale();
   const isUkrainian = followsUkrainian && !englishOnly;
@@ -460,7 +466,7 @@ export default function FillIn({ items, instruction, isUkrainian: bakedIsUkraini
       </div>
       {chromeFacingBilingual(instruction, locale) && (
         <p className={styles.instruction}>
-          <strong>{chromeFacingBilingual(instruction, locale)}</strong>
+          <strong><Spoken text={chromeFacingBilingual(instruction, locale)!} choices={items.flatMap(({ answer, options = [] }) => [answer, ...options])} /></strong>
         </p>
       )}
       {batchItems.some(item => item.options?.includes('')) && (
@@ -492,7 +498,7 @@ export default function FillIn({ items, instruction, isUkrainian: bakedIsUkraini
           return (
             <div key={index} className={styles.fillInRow} data-activity="fillin-row">
               <span className={styles.fillInText}>
-                {parseMarkdown(parts[0])}
+                <Spoken marks text={parts[0]} touch={{ after: 'gap' }} choices={item.options} answered={showResults} />
                 <select
                   aria-label={isUkrainian ? `Пропуск ${index + 1} з ${items.length}` : `Blank ${index + 1} of ${items.length}`}
                   aria-invalid={incorrect}
@@ -512,12 +518,12 @@ export default function FillIn({ items, instruction, isUkrainian: bakedIsUkraini
                     </option>
                   ))}
                 </select>
-                {parseMarkdown(parts[1])}
+                <Spoken marks text={parts[1]} touch={{ before: 'gap' }} choices={item.options} answered={showResults} />
               </span>
-              {showResults && item.explanation && <p className={styles.feedback}>{parseMarkdown(item.explanation)}</p>}
+              {showResults && item.explanation && <p className={styles.feedback}><Spoken marks text={item.explanation} /></p>}
               {incorrect && (
                 <span className={`${styles.feedback} ${styles.feedbackIncorrect}`}>
-                  {isUkrainian ? 'Правильна відповідь:' : 'The answer is:'} {item.answer || emptyChoiceLabel}
+                  {isUkrainian ? 'Правильна відповідь:' : 'The answer is:'} <Spoken text={item.answer || emptyChoiceLabel} />
                 </span>
               )}
             </div>
@@ -550,3 +556,5 @@ export default function FillIn({ items, instruction, isUkrainian: bakedIsUkraini
     </div>
   );
 }
+
+export default withRecordings(FillIn);

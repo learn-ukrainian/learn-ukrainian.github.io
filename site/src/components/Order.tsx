@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
+import { Choice, Spoken, withRecordings } from './Spoken';
 import { AnswerSound, playSound } from './SayWord';
 import { shuffleNotCorrect } from './utils';
 
@@ -40,7 +41,7 @@ interface OrderProps {
   isUkrainian?: boolean;
 }
 
-export default function Order({ items, correct_order, explanation, instruction, isUkrainian: bakedIsUkrainian, sounds }: OrderProps) {
+function Order({ items, correct_order, explanation, instruction, isUkrainian: bakedIsUkrainian, sounds }: OrderProps) {
   const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian);
   const correctSequence = useMemo(() => correct_order.map(i => items[i]), [items, correct_order]);
 
@@ -98,7 +99,7 @@ export default function Order({ items, correct_order, explanation, instruction, 
         <ActivityHelp activityType="order" isUkrainian={isUkrainian} />
       </div>
       {instruction && (
-        <p className={styles.instruction}><strong>{instruction}</strong></p>
+        <p className={styles.instruction}><strong><Spoken text={instruction} choices={items} /></strong></p>
       )}
       <div className={styles.activityContent}>
         {/* Selected (answer) zone */}
@@ -109,8 +110,8 @@ export default function Order({ items, correct_order, explanation, instruction, 
         >
           {selected.length > 0 ? (
             selected.map((item, idx) => (
+              <Choice key={item.id} text={item.text} among={sounds ? [] : items} answered={showResult}>
               <button
-                key={item.id}
                 className={styles.wordTile}
                 style={{ width: '100%', textAlign: 'left', padding: '0.5rem 0.75rem', cursor: showResult ? 'default' : 'pointer' }}
                 onClick={() => handleClick(item, true)}
@@ -118,6 +119,7 @@ export default function Order({ items, correct_order, explanation, instruction, 
               >
                 {idx + 1}. {item.text}
               </button>
+              </Choice>
             ))
           ) : (
             <span className={styles.placeholder}>
@@ -173,7 +175,7 @@ export default function Order({ items, correct_order, explanation, instruction, 
               </div>
             )}
             {explanation && (
-              <p className={styles.explanation} data-activity="order-explanation">{explanation}</p>
+              <p className={styles.explanation} data-activity="order-explanation"><Spoken text={explanation} /></p>
             )}
             {sounds && <AnswerSound sounds={correct_order.map((index) => ({ url: sounds[items[index]], text: items[index] }))} />}
           </div>
@@ -182,3 +184,5 @@ export default function Order({ items, correct_order, explanation, instruction, 
     </div>
   );
 }
+
+export default withRecordings(Order);

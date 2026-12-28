@@ -20,6 +20,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
+from scripts.a1_course.conversation import conversation_faults
 from scripts.a1_course.course import COURSE, course_faults, tables
 from scripts.a1_course.exercises import exercise_faults
 from scripts.a1_course.lesson import lesson_faults
@@ -370,6 +371,7 @@ def check_lesson(
         *ukrainian_faults(page, receipt.get("ukrainian"), row, table),
         *sound_faults(page, dist, receipt.get("sound", {}), about, table, silent),
         *lesson_faults(page, about),
+        *conversation_faults(page, about, dist),
         *_bad_recording_faults(number, dist, receipt.get("sound", {}), lesson_fp),
         *stamp_faults,
         *_sound_check_run_faults(number, receipt, lesson_fp),

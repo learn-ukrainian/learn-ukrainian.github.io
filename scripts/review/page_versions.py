@@ -747,6 +747,14 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
     return False
 
 
+def is_restored_edition(root: Path, page: str, ref: str) -> bool:
+    """Only an exact exchange with a former edition on the base can reuse its proofs."""
+    try:
+        return _transition(root, page, _index(root, page), _index(root, page, ref), ref)
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+        return False
+
+
 def check(root: Path, base_ref: str | None = None, *, publication: bool = False) -> tuple[list[str], int]:
     """Collect per-page errors so a missing index cannot hide another page."""
     public = pages(root)

@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "hist/sich-1775",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-27",
     "change": "Звірили розповідь із джерелами, виправили неточності й помилки в мові.",
-    "sha256": "8c158ee90e3c03fedcea76a3e35b4613fc7c02a84b353232907da4950ece815e"
+    "sha256": "8c158ee90e3c03fedcea76a3e35b4613fc7c02a84b353232907da4950ece815e",
+    "proof": {
+      "head": "59080fc4581ce9d7507f5a30007aaed4214e344e",
+      "sha256": "627abf890662faaa522b1cb48f309da9c4ac3236e7f1d1af3b0732afd37402db",
+      "inputs_sha256": "4b4f9868563225fbb232bf375271ec5f24cbb02a14ab3908e5d0739406bda7a8"
+    }
   },
   "kept": [
     {
