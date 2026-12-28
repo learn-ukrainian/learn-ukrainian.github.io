@@ -90,6 +90,9 @@ of the 326 × 400 GIF (SHA-256 `6b1c536a08869949bed00d0a61e0d64c05b28c0addc7b715
   very end of the 18th or the 19th century and considers it an imagined portrait made much later than Dovbush lived.
   The caption and the discussion of the accounts now say so. The match between the Commons file and fig. 1b is our own
   comparison: figure, clothes, axe, birds, trees and the name at the lower left.
+- The first form of this caption told the later date as a fact after a colon. The source comparison of 28 December 2026
+  (Gemini 4 Neon) named that. The caption now uses the words of the discussion of the accounts, so the whole judgement is
+  Shamenkov’s. He says that there was no expert examination, and he infers the date from the manner of painting.
 - “Private collection” is only what the Commons description says, so the credit names that description and gives
   Shamenkov’s statement about the museum beside it.
 - The description of 1850 was read directly in the scan of Hrabovetskyi 1994, printed p. 75 (scan page 76 of 274, file
