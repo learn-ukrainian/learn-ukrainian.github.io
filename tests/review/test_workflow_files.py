@@ -344,3 +344,51 @@ def test_a_later_start_of_a_step_needs_the_owner(tmp_path: Path, route: str) -> 
     target.write_text(json.dumps(workflow))
     faults = tr.check_workflows(root=tmp_path, base_ref="main")
     assert len(faults) == 1 and "step 'fact_check' moved 'required_since' later" in faults[0]
+
+
+def test_writing_steps_may_share_a_commit_time_but_checks_and_earlier_steps_may_not(route: str) -> None:
+    """Defect class: equal commit times for writing steps fail, or an earlier writing step or same-time check passes."""
+    page = f"{route}/story"
+    workflow = json.loads(tr.workflow_path_for_page(page).read_text())
+    steps = workflow["steps"]
+    writing_ids = {"sources", "scenes", "draft", "fact_check", "edit", "additions", "render", "hidden_page"}
+    base_times = {step["id"]: f"2026-12-26T{hour:02d}:00:00Z" for hour, step in enumerate(steps)}
+
+    # Equal timestamps across one-commit writing groups (first writer and second writer) pass.
+    grouped = {
+        **base_times,
+        "scenes": "2026-12-26T03:08:31Z",
+        "draft": "2026-12-26T03:08:31Z",
+        "fact_check": "2026-12-26T03:08:31Z",
+        "edit": "2026-12-26T03:48:06Z",
+        "additions": "2026-12-26T03:48:06Z",
+        "hidden_page": "2026-12-26T03:48:06Z",
+    }
+    if "render" in grouped:
+        grouped["render"] = "2026-12-26T03:48:06Z"
+    assert tr.validate_step_order(workflow, grouped, page=page) == []
+
+    # Even all writing steps sharing one commit time pass.
+    all_writing_equal = {
+        sid: ("2026-12-26T03:00:00Z" if sid in writing_ids else ts)
+        for sid, ts in base_times.items()
+    }
+    assert tr.validate_step_order(workflow, all_writing_equal, page=page) == []
+
+    # An earlier writing step still fails; every non-writing step at the same time as its needed step still fails.
+    for step in steps:
+        sid = step["id"]
+        for dep in step["needs"]:
+            if sid in writing_ids:
+                earlier_hour = int(base_times[dep][11:13])
+                earlier_ts = f"2026-12-26T{earlier_hour - 1:02d}:59:59Z" if earlier_hour else "2026-12-25T23:59:59Z"
+                faults = tr.validate_step_order(workflow, {**base_times, sid: earlier_ts}, page=page)
+                assert any(
+                    f"step '{sid}'" in f and f"before earlier needed step '{dep}'" in f for f in faults
+                ), (sid, dep, faults)
+            else:
+                same = {**base_times, sid: base_times[dep]}
+                faults = tr.validate_step_order(workflow, same, page=page)
+                assert any(
+                    f"step '{sid}'" in f and f"at the same time as earlier needed step '{dep}'" in f for f in faults
+                ), (sid, dep, faults)

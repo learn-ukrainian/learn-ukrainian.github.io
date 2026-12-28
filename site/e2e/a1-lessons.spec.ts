@@ -30,7 +30,8 @@ for (const lesson of LESSONS) {
   // Two visits, because opening a lesson is the slow part. Defect classes: a cut, covered, unreadable or lost part of
   // the page, a cover without a picture, a label that is not English or follows the language of the site, an error; an
   // exercise that nobody can finish, that calls a right answer wrong or a wrong one right, that gives no reason, or
-  // whose recording does not play; and a page that breaks once the answers are shown.
+  // whose recording does not play; a button “Play the conversation” that is silent, plays another recording or plays more
+  // than its own; and a page that breaks once the answers are shown.
   test(`${lesson} looks right, stays in English and answers every learner`, async ({ page, context }) => {
     test.setTimeout(180_000);
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -75,28 +76,45 @@ if (existsSync('dist/a1/index.html') && existsSync('dist/a1/lesson-01/index.html
 /** A silent recording, one tenth of a second long. */
 const WAV = Buffer.concat([Buffer.from('524946466403000057415645666d74201000000001000100401f0000401f00000100080064617461200300', 'hex'), Buffer.from([0]), Buffer.alloc(800, 128)]);
 const SOUND = '/audio/a1-check.wav';
+/** The recordings of three whole conversations: above a table, in a `talk` and in an `order` exercise. */
+const [TABLE, TALK, ORDER] = ['table', 'talk', 'order'].map((name) => `/audio/a1-${name}.wav`);
 /** Writes data the way Astro does. */
 const encode = (value: unknown): unknown => Array.isArray(value) ? [1, value.map(encode)]
   : [0, value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, encode(item)])) : value];
-const QUIZ = (encode({ questions: [{
+const props = (data: object) => JSON.stringify((encode(data) as [number, object])[1]);
+const QUIZ = props({ questions: [{
   question: 'Which word means “cat”?', options: [{ text: 'кіт', correct: true }, { text: 'кит', correct: false }],
   optionWhy: ['It has і.', 'It is a whale.'], sounds: [{ url: SOUND, text: 'кіт' }],
-}] }) as [number, object])[1];
-/** A small lesson with one question that works like Quiz.tsx. */
+}] });
+/** A small lesson: a question that works like Quiz.tsx, and three conversations that work like SayWord.tsx and Order.tsx. */
 const PAGE = `<!doctype html><html lang="en" data-trail-post><head><meta charset="utf-8"><title>Hello</title><meta name="robots" content="noindex"></head>
 <body><main><nav data-trail><button id="place"></button></nav><h1>Hello!</h1><svg role="img" aria-label="A house" width="40" height="40"><rect id="wall" width="40" height="40"/></svg><h2>One</h2>
 <p id="text">The word <button data-say="${SOUND}">кіт</button> is short.</p>
-<astro-island opts='{"name":"Quiz"}' props='${JSON.stringify(QUIZ)}'><div data-activity="quiz-question">
-<div data-activity="quiz-options"><button>кит</button> <button>кіт</button></div></div></astro-island></main>
+<astro-island opts='{"name":"Quiz"}' props='${QUIZ}'><div data-activity="quiz-question">
+<div data-activity="quiz-options"><button>кит</button> <button>кіт</button></div></div></astro-island>
+<astro-island opts='{"name":"WholeConversation"}' props='${props({ url: TABLE, text: 'Hi! Bye!' })}'><button data-whole="${TABLE}">Play the conversation</button></astro-island>
+<astro-island opts='{"name":"DialogueBox"}' props='${props({ conversation: { url: TALK, text: 'Hi! Bye!' } })}'><button data-whole="${TALK}">Play the conversation</button></astro-island>
+<astro-island opts='{"name":"Order"}' props='${props({ items: ['Bye!', 'Hi!'], correct_order: [1, 0], conversation: { url: ORDER, text: 'Hi! Bye!' } })}'>
+<div data-activity="order-available"><button>Bye!</button> <button>Hi!</button></div><button id="check">Check</button></astro-island></main>
+<script>const say = (url) => new Audio(url).play().catch(() => {});</script>
 <script>
   place.textContent = 'Part ' + performance.now();
-  const say = (url) => new Audio(url).play().catch(() => {});
   document.querySelector('[data-say]').onclick = () => say('${SOUND}');
   for (const button of document.querySelectorAll('[data-activity=quiz-options] button')) button.onclick = () => {
     const right = button.textContent === 'кіт';
     button.closest('[data-activity=quiz-question]').insertAdjacentHTML('beforeend',
       '<p data-activity="quiz-feedback" data-correct="' + right + '">' + (right ? '' : 'It is a whale. ') + 'It has і.</p>');
     say('${SOUND}');
+  };
+</script>
+<script>
+  document.addEventListener('click', ({ target }) => { if (target.dataset.whole) say(target.dataset.whole); });
+  const lines = [];
+  for (const line of document.querySelectorAll('[data-activity=order-available] button')) line.onclick = () => { lines.push(line.textContent); };
+  check.onclick = () => {
+    const right = lines[0] === 'Hi!';
+    check.insertAdjacentHTML('afterend', '<div data-activity="order-feedback" data-correct="' + right + '">'
+      + (right ? 'Yes! <button data-whole="${ORDER}">Play the conversation</button>' : 'No.') + '</div>');
   };
 </script></body></html>`;
 const add = (html: string) => (page: string) => page.replace('<h2>', `${html}<h2>`);
@@ -131,11 +149,20 @@ const PLANTED: Record<string, Plant[]> = {
     ['an answer without a mark', swap("data-correct=", "data-other="), 'not marked as right or wrong'],
     ['an answer without a reason', swap("'It is a whale. '", "''"), 'the answer does not say “It is a whale.”'],
   ],
+  'what a conversation lacks': [
+    ['a conversation that stays silent', swap(`data-whole="${TABLE}"`, 'data-whole=""'),
+      `WholeConversation, part 2 of the page, answered right: “Play the conversation” plays nothing, not just ${TABLE}`],
+    ['a conversation of another part', swap(`data-whole="${TALK}"`, `data-whole="${TABLE}"`),
+      `DialogueBox, part 3 of the page, answered right: “Play the conversation” plays ${TABLE}, not just ${TALK}`],
+    ['a line that plays with the conversation', swap('Yes! <button', `Yes! <button onclick="say(this.dataset.line)" data-line="${SOUND}"`),
+      `Order, part 4 of the page, answered right: “Play the conversation” plays ${SOUND} and ${ORDER}, not just ${ORDER}`],
+  ],
   'an answer that says nothing': [
     ['an answer that says nothing', swap("'beforeend'", "'beforebegin', '') || ('"), 'nothing answers the learner'],
   ],
   'a choice that is not there': [
     ['a choice that is not there', swap('<button>кіт</button></div>', '</div>'), 'there is no “кіт” to press'],
+    ['a conversation without its button', swap(`<button data-whole="${TABLE}">Play the conversation</button>`, ''), 'there is no “Play the conversation” to press'],
   ],
   'an exercise nobody can answer': [
     ['an exercise nobody can answer', swap('"Quiz"', '"Crossword"'), 'does not know how to answer it'],
@@ -163,7 +190,7 @@ for (const [group, plants] of Object.entries(PLANTED)) {
       return changed;
     }, PAGE);
     await context.route('**/preview/a1-lesson-00/', (route) => route.fulfill({ contentType: 'text/html', body: planted }));
-    await context.route(`**${SOUND}`, (route) => route.fulfill({ contentType: 'audio/wav', body: WAV }));
+    await context.route('**/audio/a1-*.wav', (route) => route.fulfill({ contentType: 'audio/wav', body: WAV }));
     const faults = (await allFaults(() => context.newPage())).join('\n');
     if (!plants.length) expect(faults).toBe('');
     for (const [name, , fault] of plants) expect.soft(faults, name).toContain(fault);

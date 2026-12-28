@@ -5,8 +5,8 @@ thresholds, recycle cadence and the writer's global constraints. It binds no
 model seat. Prompt generation, the build engines and the audit gates
 read them from here. Machinery does not import this module: dispatch admission
 keeps its ``DISPATCH_*`` floors in ``scripts/config.py`` and reads the product
-decisions it needs from ``scripts/curriculum/admission_policy.v1.json`` through
-``scripts/orchestration/product_policy.py`` (#12680).
+decisions it needs from ``scripts/curriculum/admission_policy.v2.json`` through
+``lu_machinery/orchestration/product_policy.py`` (#12680).
 """
 
 import sys
