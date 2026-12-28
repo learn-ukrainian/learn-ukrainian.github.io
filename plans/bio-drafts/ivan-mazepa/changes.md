@@ -97,3 +97,11 @@ The numbers follow the reading. Pack numbers refer to the numbered evidence in [
 | 3. Word card in 79 | true | Pack 144 and Ohloblyn IX describe crossing the Dnipro. ULIF 159353 gives перепра́витися. СУМ-20, переправлятися 1 (slovnyk.me mirror), includes crossing water. | Link the reflexive verb to its infinitive and explain the crossing. |
 | 4. Word card in 51 | true | «Доба гетьмана Івана Мазепи в документах», p. 356, preserves the spelling in Orlyk’s account. ULIF 269043 and VESUM give the modern instrumental я́струбом. | Give the modern instrumental on the card and preserve the historical spelling in the letter. |
 | Reread 1–3. Paragraph 61, note 61 and open question | true | The [Swedish manuscript catalogue](https://manuscripta.kb.se/person/101466) and [Nationalencyklopedin](https://www.ne.se/uppslagsverk/skola/article/josias-cederhielm) identify Josias Cederhielm. | Use the surname throughout, including the bibliography and the comparison of estimates. Keep the letter and diary references distinct. |
+
+## The conjunction after й, я, ю, є, ї, 28 December 2026
+
+Правопис 2019, § 24, item 4 (pp. 28–29): «Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та». It applies to the passages that this correction changed. Quotations, titles and «й» in the sense of “also” stay.
+
+| Place | Before | Now |
+| --- | --- | --- |
+| Світ, 1699 | Австрія й Польща | Австрія і Польща |

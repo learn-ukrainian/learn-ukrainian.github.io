@@ -99,3 +99,13 @@ The four statements de8de1ce, 0d795863, a3e6f9f1 and 8f86ab60 agree with Smolii 
 
 - hist1-teach14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `f0f3db51f1ee5700271e71a6cf6afb520e4ba2348a898d64365737e0fc47b9df`
 - hist2-src14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `be3213b84240225685df169787b5c78f34b3784ccfb5850d46e0bcaa2a2a0c1f`
+
+## The conjunction after й, я, ю, є, ї, 28 December 2026
+
+Правопис 2019, § 24, item 4 (pp. 28–29): «Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та». It applies to the passages that this correction changed. Quotations, titles and «й» in the sense of “also” stay.
+
+| Place | Before | Now |
+| --- | --- | --- |
+| Paragraph 45 | латинською й руською | латинською і руською |
+| Paragraph 61 | слугою й писав | слугою і писав |
+| Paragraph 64 | неволю й самі | неволю і самі |

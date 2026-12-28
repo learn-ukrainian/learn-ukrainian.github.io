@@ -167,3 +167,12 @@ For the next edition:
 - Card «міщанин»: «міщанського стану» explains the word by its own root. A few words on the town estate with its own rights and duties would help.
 - Card «гадина»: Żółkiewski uses the word for the rising and not for a person. A short remark could say so.
 - “Рідні й близькі”, «Батько»: «Северин» begins two sentences in a row. A pronoun would do in the second.
+
+## The conjunction after й, я, ю, є, ї, 28 December 2026
+
+Правопис 2019, § 24, item 4 (pp. 28–29): «Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та». It applies to the passages that this correction changed. Quotations, titles and «й» in the sense of “also” stay.
+
+| Place | Before | Now |
+| --- | --- | --- |
+| Paragraph 67 | тещею й ледве | тещею і ледве |
+| Paragraph 95 | Лободою й Наливайком | Лободою і Наливайком |
