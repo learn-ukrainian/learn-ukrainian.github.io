@@ -8,7 +8,9 @@ OUT/lesson-NN/ gets conversation-NAME.mp3 and FILE.mp3 for each line.
 
 The letter model of ``vowels`` says when each letter of the known text is spoken. A cut lies in the longest quiet between
 the last letter of a line and the first letter of the next one, so a pause inside a line is never a place to cut. A take
-that does not hold exactly its lines is refused: record it again. Each take is one JSON line, also in OUT/takes.jsonl.
+that does not hold exactly its lines is refused: record it again. One in which a man may speak for a woman, or a woman for
+a man, is used only when a person has listened and chosen it with --take. Each take is one JSON line, also in
+OUT/takes.jsonl.
 """
 
 from __future__ import annotations
@@ -61,8 +63,9 @@ MANLY = (
     -0.382, 0.010, -0.608, -0.023, 0.579, -0.554, 0.498, 0.012, -1.640, 0.405, 1.126,
     0.639, -1.566, 1.668, 0.079, -0.712, 0.781, 1.022, -2.338, 3.389, -0.754,
 )  # fmt: skip
-# A line this far on the wrong side is refused; one that is not even this far on its own side is for the listener.
+# A line this far on the wrong side is refused; for one that is not even this far on its own side a person must listen.
 MANLY_START, WRONG_SIDE, OWN_SIDE = 6.26, -4.0, 1.0
+BETWEEN_THEM = 165  # Hz, for a line too short to have a pitch: neither a man's nor a woman's, so the colour decides
 
 LONGEST_FILE, MOST_FILES, BETWEEN = 9, 7, 2.0  # conversations in a file, files in a pack, seconds between conversations
 ROWS = 10  # conversations on one picture
@@ -77,6 +80,7 @@ class Take:
     number: int
     path: Path
     faults: list[str] = field(default_factory=list)
+    unclear: list[str] = field(default_factory=list)  # who speaks: only a person can say, so the program does not choose it
     doubts: list[str] = field(default_factory=list)
     samples: Any = None
     sound: Any = None  # the same samples for the model
@@ -114,10 +118,10 @@ class Take:
         return {
             "name": self.job["name"],
             "take": self.number,
-            "result": "refused" if self.faults else "ok",
+            "result": "refused" if self.faults else "unclear" if self.unclear else "ok",
             "chosen": self.chosen,
             "why": self.faults or [self.why],
-            "listen": self.doubts,
+            "listen": self.unclear + self.doubts,
             "cuts": [round(cut, 2) for cut in self.cuts],
             "pauses_ms": [round(1000 * (end - start)) for start, end in self.pauses],
             "sure": [round(value, 2) for value in self.sure],
@@ -347,32 +351,47 @@ def manly(hertz: float, colour: Any) -> float:
 
 
 def check_voices(take: Take) -> None:
-    """A line of a man that a woman says, or the reverse. It needs no other take. A high voice of a man is close to a
-    woman's, so between a clear yes and a clear no the listener decides."""
-    for i, (line, hertz, tone) in enumerate(zip(take.job["lines"], take.pitches, take.colours, strict=True), 1):
-        voice = take.job["voices"].get(line["speaker"], "")
-        who, other = f"line {i} of {line['speaker']} ({voice})", "woman" if voice in MEN else "man"
-        if voice not in MEN | WOMEN or not hertz:
-            take.doubts.append(f"{who}: nobody checked whether a man or a woman speaks")
+    """A line of the man that the woman says, or the reverse. It needs no other take. A high voice of a man is close to a
+    woman's, so between a clear yes and a clear no a person decides."""
+    voices = [take.job["voices"].get(line["speaker"], "") for line in take.job["lines"]]
+    if new := {*voices} - MEN - WOMEN:
+        take.unclear.append(f"no line was checked for its speaker: write {', '.join(sorted(new))} under MEN or WOMEN")
+        return
+    if not {*voices} & MEN or not {*voices} & WOMEN:
+        return
+    for i, (line, voice, hertz, tone) in enumerate(
+        zip(take.job["lines"], voices, take.pitches, take.colours, strict=True), 1
+    ):
+        if tone is None:  # a line without a sound is a fault already
             continue
+        who, other = f"line {i} of {line['speaker']} ({voice})", "woman" if voice in MEN else "man"
+        hertz = hertz or BETWEEN_THEM
         side = manly(hertz, tone) if voice in MEN else -manly(hertz, tone)
-        if side < WRONG_SIDE and line["speaker"] not in CHILDREN:
-            take.faults.append(f"{who} sounds like a {other}")
-        elif side < OWN_SIDE:
+        if side >= OWN_SIDE:
+            continue
+        if line["speaker"] in CHILDREN:
             take.doubts.append(f"{who} may be a {other}")
+        elif side < WRONG_SIDE:
+            take.faults.append(f"{who} sounds like a {other}")
+        else:
+            take.unclear.append(f"{who} may be a {other}")
 
 
 # ---------- Choosing ----------
 
 
 def choose(takes: list[Take], by_hand: int | None) -> None:
-    """Mark the take to use, and say why. A refused take is never used, not even by hand."""
+    """Mark the take to use, and say why. A refused take is never used, an unclear one only by hand."""
     good = [take for take in takes if not take.faults]
     if by_hand is not None:
         good = [take for take in good if take.number == by_hand]
+    else:
+        good = [take for take in good if not take.unclear]
     if not good:
         for take in takes:
             take.why = f"take {by_hand}, chosen by hand, is refused"
+            if by_hand is None:
+                take.why = f"listen to it; --take {take.job['name']}={take.number} uses it, else record it again"
         return
 
     def rank(take: Take) -> tuple[int, float, float]:
@@ -386,7 +405,7 @@ def choose(takes: list[Take], by_hand: int | None) -> None:
         elif len(takes) == 1:
             take.why = "the only take"
         elif len(good) == 1:
-            take.why = "every other take is refused"
+            take.why = "every other take is refused or unclear"
         else:
             told = [
                 f"take {other.number}: {len(other.doubts)} doubts, least sure cut {min(other.sure):.2f}, "
@@ -486,8 +505,8 @@ def packs(takes: list[Take], folder: Path) -> None:
                 sound += [numpy.zeros(round(BETWEEN * RATE) if k > 1 else 0), pieces(take)[0]]
                 scene = take.job.get("scene", "").split(" Standard Ukrainian.")[0]
                 text += [f"### Conversation {k} of {name}: {take.job['name']}", "", f"Scene: {scene}", ""]
-                if take.doubts:
-                    text += [f"Listen closely: {'; '.join(take.doubts)}.", ""]
+                if doubts := take.unclear + take.doubts:
+                    text += [f"Listen closely: {'; '.join(doubts)}.", ""]
                 for i, line in enumerate(take.job["lines"], 1):
                     text.append(f"{i}. {line['speaker']}: {line['text']} ({line.get('style', '')})")
                 text.append("")
@@ -516,8 +535,9 @@ def draw(takes: list[Take], folder: Path) -> list[Path]:
         pen = ImageDraw.Draw(image)
         for row, take in enumerate(rows):
             top = row * high + 30
-            state = "refused: " + "; ".join(take.faults) if take.faults else f"ok, least sure cut {min(take.sure):.2f}"
-            pen.text((left, top - 26), f"{take.job['name']}, take {take.number}: {state}"[:190], "#b00020" if take.faults else "black", font)
+            wrong = take.faults or take.unclear
+            state = f"{take.report()['result']}: {'; '.join(wrong)}" if wrong else f"ok, least sure cut {min(take.sure):.2f}"
+            pen.text((left, top - 26), f"{take.job['name']}, take {take.number}: {state}"[:190], "#b00020" if wrong else "black", font)
             if take.samples is None or not len(take.samples):
                 continue
             level = levels(take.samples, RATE)
@@ -634,7 +654,7 @@ def main(argv: list[str] | None = None) -> int:
         shown = {take.job["name"]: take for take in sorted(takes, key=lambda take: take.chosen) if len(take.job["lines"]) > 1}
         draw([shown[job["name"]] for job in jobs if job["name"] in shown], args.out)
     again = [job["name"] for job in jobs if job["name"] not in {take.job["name"] for take in used}]
-    print(f"{len(used)} of {len(jobs)} are ready" + (f"; record again: {', '.join(again)}" if again else ""), file=sys.stderr)
+    print(f"{len(used)} of {len(jobs)} are ready" + (f"; listen or record again: {', '.join(again)}" if again else ""), file=sys.stderr)
     for name in again:
         job = next(job for job in jobs if job["name"] == name)
         home = args.out / f"lesson-{int(job['lesson']):02d}"

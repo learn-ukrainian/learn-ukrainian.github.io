@@ -18,7 +18,7 @@ from scripts.a1_course.vowels import _score
 SIGNS = {sign: i for i, sign in enumerate(["[PAD]", "|", "'", "-", *"абвгґдеєжзиіїйклмнопрстуфхцчшщьюя"])}
 LETTER = 0.07  # seconds
 MAN, WOMAN = (110, 0.75), (220, 0.93)  # pitch, and how slowly the overtones fade: the colour of the voice
-VOICES = {"Andrii": "Puck", "Olena": "Leda", "Boy": "Puck"}
+VOICES = {"Andrii": "Puck", "Olena": "Leda", "Nina": "Zephyr", "Boy": "Puck"}
 ASKS, SAYS = "Як спра́ви?", "До́бре. А ти як?"
 
 Said = tuple[str, tuple[int, float]]
@@ -195,6 +195,32 @@ def test_a_line_in_the_voice_of_the_other_person_is_refused(studio: Studio, tmp_
     assert not [*tmp_path.glob("lesson-04/*")]
 
 
+def test_an_unclear_voice_is_used_only_when_a_person_chose_the_take(
+    studio: Studio, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a line that the other person may have said reaches the lesson, and nobody has listened to it."""
+    monkeypatch.setattr(takes, "MANLY_START", 24.0)  # with it the woman's 220 Hz lie just beside the border
+    studio.record("talk-1", (ASKS, WOMAN), 0.3, (SAYS, (330, 0.93)))
+    [take] = cut(studio, tmp_path)
+    assert (take.report()["result"], take.chosen) == ("unclear", False)
+    assert take.report()["listen"] == ["line 1 of Andrii (Puck) may be a woman"]
+    assert not [*tmp_path.glob("lesson-04/*")]
+    [take] = cut(studio, tmp_path, talk=1)
+    assert take.chosen
+    assert len([*tmp_path.glob("lesson-04/*")]) == 3
+
+
+def test_only_the_other_person_of_the_talk_can_say_a_line(studio: Studio, tmp_path: Path) -> None:
+    """Defect class: a good take of two women is held back, because one of them is said to be a man who is not there."""
+    studio.record("talk-1", (ASKS, MAN), 0.3, (SAYS, WOMAN))
+    talk = job("talk", ("Olena", ASKS), ("Nina", SAYS))
+    [take] = cut(studio, tmp_path, talk)
+    assert (take.report()["result"], take.doubts) == ("ok", [])
+    talk["voices"]["Nina"] = "Nobody"
+    [take] = cut(studio, tmp_path, talk)
+    assert take.unclear == ["no line was checked for its speaker: write Nobody under MEN or WOMEN"]
+
+
 def test_a_man_who_plays_a_boy_is_left_to_the_listener(studio: Studio, tmp_path: Path) -> None:
     """Defect class: every take with the boy is refused, because he sounds like a woman; or nobody hears of the doubt."""
     studio.record("talk-1", (ASKS, WOMAN), 0.3, (SAYS, WOMAN))
@@ -212,10 +238,12 @@ def test_real_voices_are_told_apart() -> None:
     unclear = (185, "2.6 5.1 2.6 -0.8 -2.8 0.2 0.9 -1.3 -0.7 0.8 -0.1 0.6 0.1 0.5 -0.1 -0.2 0.6 -0.9 -0.4 0.1")
 
     def judged(who: str, measured: tuple[int, str]) -> tuple[list[str], list[str]]:
-        take = Take(job("talk", (who, ASKS)), 1, Path("talk-1.wav"))
-        take.pitches, take.colours = [measured[0]], [[*map(float, measured[1].split())]]
+        partner = ("Andrii", dad) if who == "Olena" else ("Olena", olena)
+        take = Take(job("talk", (who, ASKS), (partner[0], SAYS)), 1, Path("talk-1.wav"))
+        take.pitches = [measured[0], partner[1][0]]
+        take.colours = [[*map(float, colour.split())] for colour in (measured[1], partner[1][1])]
         takes.check_voices(take)
-        return take.faults, take.doubts
+        return take.faults, take.unclear + take.doubts
 
     for who, measured in (("Andrii", dad), ("Olena", olena), ("Andrii", high_puck)):
         assert judged(who, measured) == ([], [])
@@ -224,6 +252,9 @@ def test_real_voices_are_told_apart() -> None:
     for man in (dad, high_puck):
         assert judged("Olena", man) == (["line 1 of Olena (Leda) sounds like a man"], [])
     assert judged("Olena", unclear) == ([], ["line 1 of Olena (Leda) may be a man"])
+    # Too short for a pitch: the colour alone still tells the two apart.
+    assert judged("Andrii", (0, dad[1])) == ([], [])
+    assert judged("Andrii", (0, woman_for_andrii[1]))[0] == ["line 1 of Andrii (Puck) sounds like a woman"]
 
 
 def test_a_take_with_an_old_text_or_voice_is_refused(studio: Studio, tmp_path: Path) -> None:
