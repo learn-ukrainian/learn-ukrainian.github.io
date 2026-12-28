@@ -150,3 +150,55 @@ test('a scored film keeps the aligned voice, rejects a short track and lowers th
   assert.ok(db < -3 && db > -5);
   assert.ok(energy(0.6) > 0);
 });
+
+test('a silent film has a picture and no audio track, and refuses a voice', async (t) => {
+  const out = await mkdtemp(join(tmpdir(), 'sophia-'));
+  t.after(() => rm(out, { recursive: true }));
+  const scene = join(out, 'fixture.json');
+  const film = {
+    duration: 0.2,
+    cues: [],
+    changes: [0],
+    sound: [{ file: 'scratch.ogg', offset: 1.28, at: 0, duration: 0.1 }],
+    shots: [{ at: 0, layers: [{ fill: '#fff1cf', pos: [0, 0, 500, 500] }] }],
+  };
+  await writeFile(scene, JSON.stringify(film));
+  const render = (...args) =>
+    spawnSync(
+      process.execPath,
+      [
+        join(import.meta.dirname, 'render.mjs'),
+        '--scene',
+        scene,
+        '--out',
+        out,
+        '--pages',
+        '1',
+        ...args,
+      ],
+      { encoding: 'utf8' },
+    );
+  const streams = () =>
+    JSON.parse(
+      execFileSync('ffprobe', [
+        '-v',
+        'error',
+        '-show_entries',
+        'stream=codec_type',
+        '-of',
+        'json',
+        join(out, 'fixture-wide.mp4'),
+      ]),
+    ).streams.map((stream) => stream.codec_type);
+  const loud = render();
+  assert.equal(loud.status, 0, loud.stderr);
+  assert.deepEqual(streams(), ['video', 'audio']);
+  const silent = render('--silent');
+  assert.equal(silent.status, 0, silent.stderr);
+  assert.deepEqual(streams(), ['video']);
+  const voice = join(out, 'voice.wav');
+  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=d=0.2', voice]);
+  const refused = render('--silent', '--voice', voice);
+  assert.notEqual(refused.status, 0);
+  assert.match(refused.stderr, /Invalid options/);
+});

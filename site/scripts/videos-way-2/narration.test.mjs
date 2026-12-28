@@ -1,127 +1,124 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { URL } from 'node:url';
-import { timeEdition } from './timing.mjs';
+import { pickLanguage, timeEdition } from './timing.mjs';
 
 const read = (file) => readFile(new URL(file, import.meta.url), 'utf8');
 const json = async (file) => JSON.parse(await read(file));
 
-async function edition(lang) {
+async function load(language) {
   const film = await json('scenes/sofia.json');
-  if (lang === 'en') Object.assign(film, await json('scenes/sofia-en.json'));
-  const timing = await json(film.timing);
-  const lines = timeEdition(film, await json(film.script), timing);
-  return { film, lines, take: timing[lang] };
+  pickLanguage(film, language);
+  return { film, script: await json(film.script), timing: await json(film.timing) };
 }
 
-test('each take follows the supported sentences in order and leaves the captions silent', async () => {
+test('the marks give every recorded line its place in both films, in order and with room to spare', async () => {
   const jobs = await json('voice/sophia-voices.json');
   const facts = await read('voice/facts.md');
   for (const lang of ['uk', 'en']) {
-    const { film, lines, take } = await edition(lang);
-    const requests = jobs.filter((job) => job.name.endsWith('-' + lang));
-    assert.ok(requests.some((job) => job.voices.narrator === take.voice));
-    const text = lines.map((l) => l[lang]).join('\n\n');
-    // Keep the original phonetic cue and the one documented difference in Charon's reading.
-    const expected =
-      lang === 'en' ? text.replace('Kyiv.', 'Keev.').replace('as he fled', 'while fleeing') : text;
-    for (const job of requests) {
-      assert.equal(job.name, 'sophia3-' + job.voices.narrator.toLowerCase() + '-' + lang);
-      assert.deepEqual(
-        job.lines.map((l) => l.text),
-        [expected],
-      );
-    }
+    const { film, script, timing } = await load(lang);
+    const lines = timeEdition(film, script, timing);
+    const job = jobs.find((j) => j.name.endsWith('-' + lang));
+    assert.equal(job.voices.narrator, timing[lang].voice);
+    // The program that lays the voice under the film pairs paragraphs and marks by number.
+    // Kyiv is spelled for the ear in the English request only.
+    const spoken = job.lines[0].text.replace('Keev.', 'Kyiv.').split('\n\n');
+    assert.deepEqual(
+      lines.map((l) => l[lang]),
+      spoken,
+    );
     for (const [i, row] of lines.entries()) {
-      assert.ok(row.page && row.mark && row.source);
       assert.ok(facts.includes([row.uk, row.en, row.page, row.source, row.mark].join(' | ')));
-      const [from, to, start] = take.speech[i];
-      assert.equal(row.start, start);
-      assert.ok(Math.abs(row.end - row.start - (to - from)) < 0.0001);
-      assert.ok(
-        row.start >= (lines[i - 1]?.end ?? 0) && row.end > row.start && row.end <= film.duration,
-      );
-      for (const cue of film.cues)
-        assert.ok(row.end <= cue.start || row.start >= cue.end, row.en + ' / ' + cue.text);
+      const room = (lines[i + 1]?.start ?? film.duration) - row.end;
+      assert.ok(room >= 0.8, lang + ' line ' + (i + 1) + ' leaves ' + room);
     }
+    // Two silent seconds after the quotation, five with the search field after the question.
+    const peak = lines.findIndex((l) => l.highPoint);
+    assert.ok(lines[peak + 1].start - lines[peak].end >= 2);
+    assert.ok(film.duration - lines.at(-1).end >= 5);
   }
-  assert.ok(jobs.every((job) => /-(en|uk)$/.test(job.name)));
 });
 
-test('each translation follows the spoken language’s cut through speech and silent captions', async () => {
-  const uk = await json('scenes/sofia.json');
-  const en = await json('scenes/sofia-en.json');
+test('one scene file speaks one language at a time and refuses an unknown one', async () => {
+  const { film: uk } = await load('uk');
+  const { film: en } = await load('en');
   assert.notEqual(uk.name, en.name);
-  const spans = (film) => film.cues.map(({ start, end }) => [start, end]);
-  assert.deepEqual(spans(uk), spans(en));
-  const stamp = (t) => new Date(Math.round(t * 1000)).toISOString().slice(11, 23).replace('.', ',');
-  for (const [lang, other, translation] of [
-    ['uk', 'en', uk],
-    ['en', 'uk', en],
-  ]) {
-    const { film, lines } = await edition(other);
-    const track = await read('voice/sophia-' + other + '-film.' + lang + '.srt');
-    const captions = film.cues.map((cue, i) => ({ ...cue, text: translation.cues[i].text }));
-    const events = [...lines, ...captions].sort((a, b) => a.start - b.start);
-    const blocks = track.trim().split('\n\n');
-    assert.equal(blocks.length, events.length);
-    for (const [i, event] of events.entries()) {
-      const [, time, ...text] = blocks[i].split('\n');
-      assert.equal(time, stamp(event.start) + ' --> ' + stamp(event.end));
-      assert.equal(
-        text.join(' '),
-        (event[lang] ?? event.text).replaceAll('́', '').replace('your ім’я', 'your name'),
-      );
-    }
-  }
+  assert.deepEqual(uk.shots, en.shots);
+  assert.equal(uk.labels.length, en.labels.length);
+  for (const { text } of en.labels) assert.doesNotMatch(text, /[а-яіїєґ]/iu);
+  for (const label of uk.labels) assert.ok(label.text && !('uk' in label) && !('en' in label));
+  await assert.rejects(load('de'), /Unknown language/);
 });
 
-test('moving an edit moves the picture, highlights, captions, score and effects together without stretching speech', async () => {
-  const film = await json('scenes/sofia.json');
-  const script = await json(film.script);
-  const timing = await json(film.timing);
-  const base = timeEdition(globalThis.structuredClone(film), script, timing);
-  for (const anchor of timing.picture.slice(1)) anchor[1] += 1;
-  for (const row of timing.uk.speech) row[2] += 1;
+test('every drawing in the film has its row with a licence in SOURCES.md, and none is left over', async () => {
+  const { film } = await load('uk');
+  const used = new Set();
+  const visit = (o) => {
+    if (o.art) used.add(o.art);
+    if (o.tool) visit(o.tool);
+    o.layers?.forEach(visit);
+  };
+  film.shots.forEach(visit);
+  const listed = [
+    ...(await read('SOURCES.md')).matchAll(/^\| `([\w-]+\.svg)` \|.*\| ([^|]+) \|$/gm),
+  ];
+  assert.deepEqual(listed.map(([, file]) => file).sort(), [...used].sort());
+  for (const [, file, licence] of listed) assert.match(licence, /CC BY|ODbL/, file);
+  assert.deepEqual((await readdir(new URL('art/', import.meta.url))).sort(), [...used].sort());
+});
+
+test('moving an edit moves the picture, highlights, labels and score together without stretching speech', async () => {
+  const { film, script, timing } = await load('uk');
   const before = globalThis.structuredClone(film);
-  timeEdition(before, script, await json(film.timing));
+  const base = timeEdition(before, script, globalThis.structuredClone(timing));
+  for (const anchor of timing.picture.slice(1)) anchor[1] += 1;
+  timing.uk.speech = timing.uk.speech.map(([a, b]) => [a + 1, b + 1]);
   const moved = timeEdition(film, script, timing);
   const ends = (f) => [
     f.duration,
     f.shots.at(-1).at,
     f.shots.at(-2).layers[0].pos[0][0],
-    f.lights.name[0][0],
+    f.lights.ivan[0][0],
     f.labels.at(-1).start,
-    f.cues.at(-1).start,
     f.score.at(-1)[0],
-    f.sound.at(-1).at,
     f.changes.at(-1),
   ];
-  assert.deepEqual(
-    ends(film),
-    ends(before).map((v) => v + 1),
-  );
-  assert.equal(moved.at(-1).end, base.at(-1).end + 1);
+  const round = (row) => row.map((v) => v.toFixed(3));
+  assert.deepEqual(round(ends(film)), round(ends(before).map((v) => v + 1)));
+  const length = (l) => (l.end - l.start).toFixed(3);
+  assert.deepEqual(moved.map(length), base.map(length));
 });
 
-test('reject reversed picture times, overlapping speech and speech over a silent caption', async () => {
-  const film = await json('scenes/sofia.json');
-  const script = await json(film.script);
-  const timing = await json(film.timing);
-  const check = (edit) => {
-    const data = globalThis.structuredClone(timing);
-    edit(data);
-    timeEdition(globalThis.structuredClone(film), script, data);
+test('reject reversed picture times, overlapping speech and pictures beyond the end', async () => {
+  const check = async (edit) => {
+    const { film, script, timing } = await load('uk');
+    edit(timing, film);
+    timeEdition(film, script, timing);
   };
-  assert.throws(() => check((t) => (t.picture[2][1] = t.picture[1][1])), /timeline/);
-  assert.throws(() => check((t) => (t.uk.speech[1][2] = t.uk.speech[0][2])), /speech/);
-  assert.throws(() => check((t) => (t.uk.speech[2][2] = film.cues[0].start)), /speech/);
-  assert.throws(
-    () =>
-      check(() => {
-        film.changes.push(film.duration + 1);
-      }),
+  await check(() => {});
+  await assert.rejects(
+    check((t) => (t.picture[2][1] = t.picture[1][1])),
+    /timeline/,
+  );
+  await assert.rejects(
+    check((t) => t.uk.speech.pop()),
+    /timeline/,
+  );
+  await assert.rejects(
+    check((t) => (t.uk.speech[0][1] = t.uk.speech[1][0] + 0.1)),
+    /speech/,
+  );
+  await assert.rejects(
+    check((t) => (t.uk.speech[2][1] = t.uk.speech[2][0])),
+    /speech/,
+  );
+  await assert.rejects(
+    check((t, f) => (t.uk.speech.at(-1)[1] = f.duration + 1)),
+    /speech/,
+  );
+  await assert.rejects(
+    check((t, f) => f.changes.push(f.duration + 1)),
     /outside/,
   );
 });

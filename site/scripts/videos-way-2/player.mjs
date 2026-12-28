@@ -204,11 +204,13 @@ export async function makePlayer({ film, art, fonts, format }) {
         ctx.strokeStyle = p.color;
         if (!f) continue;
         if (o.dots) {
-          ctx.setLineDash(o.dots);
-          const b = p.bounds;
-          ctx.beginPath();
-          ctx.rect(b.x - 20, b.y - 20, b.width + 40, (b.height + 40) * f);
-          ctx.clip();
+          // Whole dots along the path, in the direction it was drawn.
+          const [dot, gap] = o.dots;
+          const count = Math.floor((p.length * f) / (dot + gap));
+          if (!count) continue;
+          const row = Array.from({ length: count }, () => [dot, gap]).flat();
+          row[row.length - 1] = p.length;
+          ctx.setLineDash(row);
         } else if (!o.grow && !o.downstream) ctx.setLineDash([p.length * f, p.length + 1]);
         ctx.stroke(p.path);
       }

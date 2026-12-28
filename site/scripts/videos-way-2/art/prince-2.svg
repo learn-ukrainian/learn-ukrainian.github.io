@@ -1,11 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1020" stroke-linecap="round" stroke-linejoin="round">
-<g transform="translate(600 0) scale(-1 1)">
-<path d="M206 230Q90 268 74 420Q40 760 28 980H572Q560 700 520 420Q506 268 392 230Z" fill="#35636b"/>
-<path d="M392 230Q506 268 520 420Q560 700 572 980H380Q392 640 350 420Q336 300 300 262Z" fill="#234a52"/>
-<path d="M206 236Q300 330 392 236Q430 252 446 270Q400 420 380 980H350Q360 560 366 330Q300 372 220 326Q180 296 172 256Z" fill="#e3a63d"/><path d="M392 300L376 980" stroke="#fff1cf" stroke-width="6" stroke-dasharray="2 22"/>
-<circle cx="386" cy="290" r="21" fill="#e3a63d" stroke="#472a23" stroke-width="6"/>
-<path d="M228 120Q226 236 300 262Q374 236 372 120Z" fill="#142b2c"/>
-<path d="M206 122Q214 16 300 8Q386 16 394 122Z" fill="#234a52"/><path d="M196 96Q300 60 404 96V150Q300 118 196 150Z" fill="#5e3123"/><path d="M214 104v36M246 94v36M280 88v36M320 88v36M354 94v36M386 104v36" stroke="#a4673a" stroke-width="7"/><path d="M300 8V70" stroke="#e3a63d" stroke-width="9"/>
-<path d="M34 940Q300 980 568 940" fill="none" stroke="#e3a63d" stroke-width="16"/><path d="M34 940Q300 980 568 940" fill="none" stroke="#472a23" stroke-width="5" stroke-dasharray="3 18"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1120" stroke-linecap="round" stroke-linejoin="round">
+<!-- After the family of Prince Sviatoslav in the Izbornyk of 1073 (public domain). Dress and type of face of that time, not a portrait. -->
+<g id="prince">
+<g transform="translate(236 930) scale(-1 1)"><path d="M-28 0H28L30 104Q56 116 66 132Q62 144 20 144H-26Q-32 120-28 0Z" fill="#3a2730"/><path d="M-26 40Q0 52 27 40M-27 76Q0 88 29 76" fill="none" stroke="#6d4a4b" stroke-width="5"/></g><g transform="translate(360 930)"><path d="M-28 0H28L30 104Q56 116 66 132Q62 144 20 144H-26Q-32 120-28 0Z" fill="#3a2730"/><path d="M-26 40Q0 52 27 40M-27 76Q0 88 29 76" fill="none" stroke="#6d4a4b" stroke-width="5"/></g>
+<path d="M176 330Q300 280 424 330Q440 640 452 900Q300 936 150 900Q160 640 176 330Z" fill="#dcc592"/><path d="M330 300Q400 306 424 330Q440 640 452 900Q400 914 340 918Q360 600 330 300Z" fill="#c2a56e"/>
+<path d="M222 640Q214 780 206 906M286 660Q286 800 284 916" fill="none" stroke="#a98a55" stroke-width="7"/>
+<path d="M148 884Q301.0 918 454 884L459 942Q301.0 978 143 942Z" fill="#9c3a22"/><path d="M148 884Q301.0 918 454 884M143 942Q301.0 978 459 942" fill="none" stroke="#e3a63d" stroke-width="7"/><path d="M156 913.0Q301.0 948.0 446 913.0" fill="none" stroke="#f0cf86" stroke-width="9" stroke-dasharray="1 27"/>
+<path d="M190 326Q132 372 128 470Q128 548 170 566Q214 574 300 534L290 478Q226 506 204 494Q206 430 238 372Z" fill="#b9835a"/><path d="M128 470Q128 548 170 566Q214 574 300 534L296 508Q200 548 160 528Q136 510 128 470Z" fill="#96613f"/>
+<path d="M268 478L304 464L322 526L284 546Z" fill="#e3a63d"/><path d="M280 476L298 538" stroke="#9c3a22" stroke-width="6" stroke-dasharray="1 15"/>
+<path d="M206 308Q300 268 398 300Q478 336 494 470Q512 640 500 800L470 770L462 838L424 800L408 862L372 800Q384 640 344 520Q300 430 214 352Z" fill="#35636b"/><path d="M398 300Q478 336 494 470Q512 640 500 800L470 770L462 838L448 822Q466 560 436 440Q418 360 360 300Z" fill="#234a52"/><path d="M236 330Q330 372 380 520M270 318Q376 370 416 540M320 306Q420 350 452 520" fill="none" stroke="#5a8a90" stroke-width="7"/><path d="M214 352Q300 430 344 520Q384 640 372 800" fill="none" stroke="#e3a63d" stroke-width="13"/><path d="M214 352Q300 430 344 520Q384 640 372 800" fill="none" stroke="#7b2415" stroke-width="5" stroke-dasharray="1 19"/>
+<g transform="translate(310 506) rotate(4) scale(1 1)"><path d="M-6-22Q34-26 66-12Q94-6 92 2Q90 8 70 6Q92 12 88 20Q84 26 64 20Q80 28 74 34Q68 38 48 30Q20 34-6 20Z" fill="#e6bd92"/><path d="M70 6Q58 4 46 2M64 20Q54 16 44 14" fill="none" stroke="#b27b52" stroke-width="4"/></g>
+<path d="M190 300L254 312L248 360L200 356Z" fill="#a1341c" stroke="#e3a63d" stroke-width="8"/><circle cx="223" cy="333" r="9" fill="#f0cf86"/>
+<path d="M262 238H342V292Q302 326 262 292Z" fill="#cc9668"/><path d="M246 296Q302 344 358 292L366 312Q302 368 236 316Z" fill="#e3a63d"/>
+<path d="M224 140Q196 146 200 186Q206 214 236 206ZM378 140Q406 146 402 186Q396 214 366 206Z" fill="#5b3a28"/>
+<g transform="translate(302 182) scale(0.98)"><path d="M0-96Q70-94 68-14Q64 56 28 84Q0 100-28 84Q-64 56 -68-14Q-70-94 0-96Z" fill="#e6bd92"/><path d="M10-94Q70-90 68-14Q64 56 28 84Q14 92 4 93Q46 50 40-14Q38-66 10-94Z" fill="#cc9668" opacity=".7"/><path d="M-67 0Q-64 60-28 90Q0 112 28 90Q64 60 67 0Q52 34 34 44Q18 30 0 34Q-18 30-34 44Q-52 34 -67 0Z" fill="#5b3a28"/><path d="M-15 56Q0 50 15 56Q0 68-15 56Z" fill="#a4553f"/><path d="M-46-34Q-28-50-10-36M46-34Q28-50 10-36" fill="none" stroke="#3b211b" stroke-width="7"/><path d="M-44-14Q-28-30-11-14Q-28-4-44-14ZM44-14Q28-30 11-14Q28-4 44-14Z" fill="#fff4dc" stroke="#3b211b" stroke-width="4"/><circle cx="-26" cy="-15" r="7" fill="#3b211b"/><circle cx="29" cy="-15" r="7" fill="#3b211b"/><path d="M8-32Q4 0 12 18Q6 30-8 25" fill="none" stroke="#8d5a3c" stroke-width="5"/></g>
+<path d="M214 118Q218 28 302 24Q386 28 390 118Q302 92 214 118Z" fill="#d8b47c"/><path d="M318 25Q386 34 390 118Q366 108 346 104Q352 54 318 25Z" fill="#b98f58"/><path d="M302 24V96" stroke="#b98f58" stroke-width="6"/><path d="M206 104Q302 72 398 104Q412 124 402 148Q302 112 202 148Q192 124 206 104Z" fill="#6a4430"/><path d="M222 118l-4 16M250 108l-4 18M282 103l-2 18M316 103l2 18M348 108l4 18M378 118l5 16" stroke="#8d6144" stroke-width="6"/>
 </g>
 </svg>

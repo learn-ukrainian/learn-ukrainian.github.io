@@ -1,15 +1,16 @@
 # Our own videos, way 2: a director and a builder
 
 The second pilot (#14429, #14452) now ends at the [name search](https://learn-ukrainian.github.io/sophia-names/) (#14927).
-«Стіни Софії говорять» runs for 93.6 seconds in the Ukrainian trial and 94.1 seconds in English. The film and the music stay outside the repository.
-The [source notes](../../site/scripts/videos-way-2/SOURCES.md) identify the drawings, photographs, recordings and fonts.
+«Стіни Софії говорять» runs for 83 seconds in Ukrainian and 82 seconds in English, before the recording of the new text (#15031). The film and the music stay outside the repository.
+The [source notes](../../site/scripts/videos-way-2/SOURCES.md) identify the drawings, what each one follows, the recordings and the font.
 
 ## Watch and score the film
 
-Use the site's Node dependencies, system Chrome, FreeSerif, FFmpeg and ffprobe.
+Use the site's Node dependencies, system Chrome, FFmpeg and ffprobe.
 From the repository root, set `FILMS` to a separate output directory per voice and language.
-Set `VOICE` to the [aligned narration WAV](own-videos-voice.md). For English, replace
-`sofia.json` with `sofia-en.json` in all three commands. Omit `--voice "$VOICE"` for a picture preview with only the recorded scratches.
+Set `VOICE` to the [aligned narration WAV](own-videos-voice.md). One scene file holds both languages: for English, add
+`--language en` to all three commands. Omit `--voice "$VOICE"` for a picture preview with only the recorded scratch, or replace it
+with `--silent` for a movie without any audio track.
 
 ```bash
 node site/scripts/videos-way-2/render.mjs --scene site/scripts/videos-way-2/scenes/sofia.json --voice "$VOICE" --format wide --out "$FILMS"
@@ -32,18 +33,17 @@ The new movies end in `-scored.mp4`. Short music ends in silence and longer musi
 A missing score stops `--score`. An ordinary render includes music when present. Keep preview excerpts
 in another directory because they use the same filenames. Use the same cut for both inputs.
 
-Compare the Ukrainian captions and the quotation with the current public pages by running
+Compare the Ukrainian words on screen and the quotation with the current public pages by running
 `node site/scripts/videos-way-2/verify-public.mjs` online. Run the offline tests with
 `node --test site/scripts/videos-way-2/*.test.mjs`. The renderer also writes `sophia.uk.vtt` or
-`sophia-en.en.vtt`. The [translated subtitles](../../site/scripts/videos-way-2/voice/) follow the
-timing of the film they translate. Use `--help` for stills and contact sheets. The site does not load the film.
+`sophia-en.en.vtt`. Use `--help` for stills and contact sheets. The site does not load the film.
 
 ## What research says, and what we did with it
 
 - **Length.** In 6.9 million viewing sessions of four online courses the median viewer stayed six minutes at most, however long the video was; short pieces and drawings that grow on the screen held people better than slides
   ([Guo, Kim, Rubin 2014](https://pg.ucsd.edu/publications/edX-MOOC-video-production-and-engagement_LAS-2014.pdf)). A film that only invites to a lesson can be much shorter: one question in under two minutes.
-- **First seconds.** We found no study we would trust for a film like this. Our own rule: the first frame already works as a still picture, the first sentence is a fact, and the question comes at 9.8 seconds.
-- **Text on screen.** Four captions appear on their own during pauses in the narration. Names and source labels stay beside the drawings.
+- **First seconds.** We found no study we would trust for a film like this. Our own rule: the first frame already works as a still picture, and the first sentence is a fact.
+- **Text on screen.** Since #15031 nothing has to be read in silence. Short labels stand beside the old letters.
 - **Reading speed.** British broadcasting asks for [160 to 180 words a minute](https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/). Most viewers in
   [one experiment](https://doi.org/10.1371/journal.pone.0199331) coped even with 20 characters a second, but [another](https://doi.org/10.1017/S0142716421000503) shows that understanding falls as speed rises. Those were fluent or
   advanced readers. For B1–C1 we took 12 characters a second, and after the first version 10. The renderer refuses a faster sentence.
@@ -53,7 +53,7 @@ timing of the film they translate. Use `--help` for stills and contact sheets. T
 Claude Opus 5.6 was director and artist: the idea, the story in 14 scenes, every drawing, the choice of sounds, two rounds of corrections. GPT-6.3 Astra was builder and editor: the renderer, all movement, the cut, the sound mix,
 the subtitles. Gemini 4 Neon checked the pilot's Ukrainian and facts. The current cut follows the revised public lesson and the invitation on the name page.
 
-The narrated editions use one synthetic voice per take. The [cut list](../../site/scripts/videos-way-2/voice/narration.md) compares their timing with the pilot.
+The narrated editions use one synthetic voice per take. The [cut list](../../site/scripts/videos-way-2/voice/narration.md) says which picture belongs to which line.
 
 | Step | Who | Time | Usage (tokens) |
 | --- | --- | --- | --- |

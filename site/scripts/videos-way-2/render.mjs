@@ -4,22 +4,24 @@ import process from 'node:process';
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { parseArgs } from 'node:util';
 import { launchHardenedChromium } from '../../e2e/support/hardened-browser.mjs';
-import { timeEdition } from './timing.mjs';
+import { pickLanguage, timeEdition } from './timing.mjs';
 import { makePlayer } from './player.mjs';
 
 const help = `Render a local illustrated film with Playwright, Chrome and ffmpeg.
 Use for timed scenes and stills. The narrator can be a checked synthetic take.
 
-node render.mjs [--scene scenes/sofia.json] [--format wide|upright] [options]
+node render.mjs [--scene scenes/sofia.json] [--language uk|en] [--format wide|upright] [options]
   --scene FILE   JSON timeline (default scenes/sofia.json beside the script)
+  --language L   uk (default) or en, for the words on screen and the timing
   --format NAME  wide (1920×1080, default) or upright (1080×1920)
   --out DIR      output directory (default current directory, replaces same names)
   --pages N      simultaneous capture pages, 1–6 (default 4)
   --voice FILE   aligned narration WAV, starting at zero (default no narrator)
+  --silent       movie without any audio track, for a later mix with --score
   --sheet        contact sheet at changes and cue midpoints instead of a movie
   --score        add the scene's music to both full MP4s in --out by stream copy
   --at SEC       single PNG at a time such as 12.5 instead of a movie
@@ -28,12 +30,13 @@ node render.mjs [--scene scenes/sofia.json] [--format wide|upright] [options]
   --help         print this guide and exit
 
 node render.mjs --sheet --format upright
-node render.mjs --scene scenes/sofia-en.json --voice narrator.wav --out english
+node render.mjs --language en --voice narrator.wav --out english
+node render.mjs --language en --format upright --silent --out films
 node render.mjs --from 35 --to 45 --out previews
 node render.mjs --score --voice narrator.wav --out films
 
 Outputs: NAME-FORMAT.mp4 or NAME-FORMAT-sheet.jpg or NAME-FORMAT-SEC.png,
-NAME.LANGUAGE.vtt and cues.md. Use a separate --out per voice. Give --score
+NAME.LANGUAGE.vtt and cues.md. NAME ends in -en for English. Use a separate --out per voice. Give --score
 the same --voice file to keep narration. Music lives in --out (optional for a render,
 required for --score, which writes NAME-FORMAT-scored.mp4). Drawings and
 recordings live in art/ and sound/ beside the script. See SOURCES.md.
@@ -242,7 +245,7 @@ function scoreBoth(stem, film, music) {
   }
 }
 
-async function movie(pages, film, first, last, file, music) {
+async function movie(pages, film, first, last, file, music, silent) {
   const proc = spawn(
     'ffmpeg',
     [
@@ -260,7 +263,7 @@ async function movie(pages, film, first, last, file, music) {
       'mjpeg',
       '-i',
       'pipe:0',
-      ...audio(film, first / fps, last / fps, music),
+      ...(silent ? ['-an'] : audio(film, first / fps, last / fps, music)),
       '-c:v',
       'libx264',
       '-threads',
@@ -272,9 +275,9 @@ async function movie(pages, film, first, last, file, music) {
       '-crf',
       '18',
       '-maxrate',
-      '1500k',
+      '3500k',
       '-bufsize',
-      '2800k',
+      '7000k',
       '-colorspace',
       'bt709',
       '-color_primaries',
@@ -283,7 +286,7 @@ async function movie(pages, film, first, last, file, music) {
       'bt709',
       '-vf',
       'scale=out_color_matrix=bt709:out_range=tv',
-      ...encodeAudio,
+      ...(silent ? ['-movflags', '+faststart'] : encodeAudio),
       file,
     ],
     { stdio: ['pipe', 'ignore', 'inherit'] },
@@ -309,7 +312,7 @@ async function movie(pages, film, first, last, file, music) {
 
 async function main() {
   const options = Object.fromEntries(
-    ['scene', 'out', 'from', 'to', 'at', 'format', 'pages', 'voice'].map((k) => [
+    ['scene', 'language', 'out', 'from', 'to', 'at', 'format', 'pages', 'voice'].map((k) => [
       k,
       { type: 'string' },
     ]),
@@ -320,27 +323,13 @@ async function main() {
       help: { type: 'boolean' },
       sheet: { type: 'boolean' },
       score: { type: 'boolean' },
+      silent: { type: 'boolean' },
     },
   });
   if (opt.help) return console.log(help);
   const scene = opt.scene ?? join(root, 'scenes/sofia.json');
   const film = JSON.parse(await readFile(scene, 'utf8'));
-  // Language editions supply their own captions and labels, sharing one set of shots.
-  if (film.picture) {
-    const picture = JSON.parse(await readFile(join(dirname(scene), film.picture), 'utf8'));
-    for (const key of [
-      'duration',
-      'shots',
-      'changes',
-      'lights',
-      'sound',
-      'music',
-      'score',
-      'script',
-      'timing',
-    ])
-      film[key] = picture[key];
-  }
+  pickLanguage(film, opt.language ?? 'uk');
   const script = film.script ? JSON.parse(await readFile(join(root, film.script), 'utf8')) : [];
   const lines = film.timing
     ? timeEdition(film, script, JSON.parse(await readFile(join(root, film.timing), 'utf8')))
@@ -377,14 +366,15 @@ async function main() {
     !(0 <= first && first < last && last <= film.duration * fps) ||
     (still && (!(+opt.at >= 0 && +opt.at < film.duration) || opt.sheet)) ||
     ((still || opt.sheet || opt.score) && (opt.from != null || opt.to != null)) ||
-    (opt.score && (still || opt.sheet || opt.format || opt.pages))
+    (opt.score && (still || opt.sheet || opt.format || opt.pages)) ||
+    (opt.silent && (opt.voice != null || opt.score || still || opt.sheet))
   )
     throw Error('Invalid options. See --help');
   const out = resolve(opt.out ?? '.'),
     stem = join(out, basename(film.name ?? scene, '.json'));
   const name = stem + '-' + format;
   let music;
-  if (film.music && !still && !opt.sheet) {
+  if (film.music && !still && !opt.sheet && !opt.silent) {
     music = join(out, film.music);
     try {
       await stat(music);
@@ -415,7 +405,7 @@ async function main() {
     await (await prepare(format === 'wide' ? 'upright' : 'wide')).close();
     const page = await prepare(format);
     await mkdir(out, { recursive: true });
-    await writeFile(stem + '.' + (film.language ?? 'uk') + '.vtt', vtt(subtitles));
+    await writeFile(stem + '.' + film.language + '.vtt', vtt(subtitles));
     if (film.score) await writeFile(join(out, 'cues.md'), cueSheet(film, lines));
     if (opt.sheet) {
       const times = [
@@ -434,7 +424,7 @@ async function main() {
       );
     } else {
       const extra = await Promise.all(Array.from({ length: count - 1 }, () => prepare(format)));
-      await movie([page, ...extra], film, first, last, name + '.mp4', music);
+      await movie([page, ...extra], film, first, last, name + '.mp4', music, opt.silent);
     }
   } finally {
     await browser.close();

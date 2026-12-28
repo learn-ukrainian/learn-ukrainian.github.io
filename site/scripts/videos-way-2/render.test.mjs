@@ -58,3 +58,42 @@ test('refuse short, fast or unsafe text before capture, including fade time and 
     await browser.close();
   }
 });
+
+test('dots follow the path from where it starts, also when it runs uphill', async () => {
+  const browser = await launchHardenedChromium();
+  try {
+    const page = await browser.newPage();
+    const svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><path d="M960 1000V80" stroke="#ff0000" stroke-width="40"/></svg>';
+    const layer = {
+      art: 'flight.svg',
+      pos: [0, 0, 1920],
+      trace: 'path',
+      draw: [0, 2],
+      dots: [4, 60],
+    };
+    const film = { duration: 3, shots: [{ at: 0, layers: [layer] }], cues: [] };
+    await page.evaluate(makePlayer, {
+      film,
+      format: 'wide',
+      art: { 'flight.svg': svg },
+      fonts: {},
+    });
+    // Rows of the picture with a red dot on the line, halfway through the drawing.
+    const rows = await page.evaluate(async () => {
+      const img = new globalThis.Image();
+      img.src = 'data:image/png;base64,' + globalThis.frame(1, 'png');
+      await img.decode();
+      const c = globalThis.document.createElement('canvas').getContext('2d');
+      c.canvas.width = 1920;
+      c.canvas.height = 1080;
+      c.drawImage(img, 0, 0);
+      const { data } = c.getImageData(960, 0, 1, 1080);
+      return Array.from({ length: 1080 }, (_, y) => y).filter((y) => data[y * 4] > 150);
+    });
+    assert.ok(rows.at(-1) > 990 && rows[0] > 520 && rows[0] < 620, rows[0] + '-' + rows.at(-1));
+    assert.ok(rows.length < 440, 'dots, not a line');
+  } finally {
+    await browser.close();
+  }
+});

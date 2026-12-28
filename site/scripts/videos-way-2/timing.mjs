@@ -1,3 +1,17 @@
+// One scene file holds both languages. A caption or label keeps the words of
+// each under uk and en, either as text alone or with its own layout.
+export function pickLanguage(film, language) {
+  if (!['uk', 'en'].includes(language)) throw Error('Unknown language ' + language);
+  const pick = ({ uk, en, ...row }) => {
+    const own = language === 'uk' ? uk : en;
+    return { ...row, ...(typeof own === 'string' ? { text: own } : own) };
+  };
+  film.language = language;
+  film.cues = film.cues.map(pick);
+  film.labels = film.labels?.map(pick);
+  if (language !== 'uk' && film.name) film.name += '-' + language;
+}
+
 // Map the shared drawings to one edition before layout, capture or scoring.
 // Picture rows contain reference, Ukrainian and English seconds respectively.
 export function timeEdition(film, script, timing) {
@@ -37,20 +51,17 @@ export function timeEdition(film, script, timing) {
   for (const cue of film.score) cue[0] = time(cue[0]);
   film.duration = time(film.duration);
 
-  // A speech row is [source in, source out, film in]. Only the pauses change.
-  let previous = 0,
-    lastCut = 0;
+  // A speech row is [start, end] in film seconds: where the line begins and
+  // where it ends. The voice may run up to the next start, never past it.
+  let previous = 0;
   return script.map((row, i) => {
-    const [from, to, start] = speech[i];
-    const end = +(start + (to - from)).toFixed(4);
+    const [start, end] = speech[i];
     if (
-      ![from, to, start].every(Number.isFinite) ||
-      !(from >= lastCut && to > from && start >= previous && end <= film.duration) ||
+      !(start >= previous && end > start && end <= film.duration) ||
       film.cues.some((c) => start < c.end && end > c.start)
     )
       throw Error('Invalid or overlapping speech at line ' + (i + 1));
     previous = end;
-    lastCut = to;
     return { ...row, start, end };
   });
 }
