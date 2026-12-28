@@ -20,13 +20,13 @@ conversation-lesson-03-selfie	Три, два, оди́н! А де кіт? Він
 conversation-lesson-03-tail	А це хто? Це кіт!	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 conversation-lesson-03-where-dmytro	А де Дмитро́? Він тут.	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 conversation-lesson-03-you-and-vira	Приві́т! Приві́т! Як тебе́ зва́ти? Мене́ зва́ти … Ду́же приє́мно! Хто це? Це Павло́. А де Дмитро́? Він там.	computer-Sulafat and computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-conversation-lesson-03-your-name	Як тебе́ зва́ти? Мене́ зва́ти …	computer-Leda and computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-de-ivan	Де Іва́н?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-de-vin	Де він?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-de-vona	Де вона́?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+conversation-lesson-03-your-name	Як тебе́ зва́ти? Мене́ зва́ти …	computer-Leda and computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+de-ivan	Де Іва́н?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+de-vin	Де він?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
+de-vona	Де вона́?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
 dmytro	Дмитро́	Zhenia Muzyka	https://upload.wikimedia.org/wikipedia/commons/1/1c/Uk-%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%BE.ogg	0.97	0.87
 dva	два	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dva.mp3	0.97	0.83
-friend-asks-name	Як тебе́ зва́ти?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+friend-asks-name	Як тебе́ зва́ти?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
 kateryna	Катери́на	Zhenia Muzyka	https://upload.wikimedia.org/wikipedia/commons/f/f2/Uk-%D0%9A%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0.ogg	0.98	0.80
 khto-tam	Хто там?	Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 khto-tse	Хто це?	Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
@@ -51,13 +51,13 @@ talk-vira-nice	Ду́же приє́мно!	Sulafat	https://ai.google.dev/gemini
 tam	там	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/22_tam.mp3	0.99	0.87
 try-dva-odyn	Три, два, оди́н!	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 tse	це	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/39_tse.mp3	0.97	0.82
-tse-dmytro	Це Дмитро́.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+tse-dmytro	Це Дмитро́.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
 tse-ivan	Це Іва́н.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 tse-kit-cat	Це кіт!	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 tse-oksana	Це Окса́на.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 tse-pavlo	Це Павло́.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 tse-pavlo-question	Це Павло́?	Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-tse-ty	Це ти?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+tse-ty	Це ти?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
 tse-vira	Це Ві́ра.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 tse-vira-door	Це Ві́ра!	Sulafat	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 ty	ти	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/49_ty.mp3	0.98	0.82
@@ -75,7 +75,7 @@ vira-vin-tam	Він там.	Sulafat	https://ai.google.dev/gemini-api/docs/speech
 vona-tam	Вона́ там.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 vona-tut	Вона́ тут.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 you-a-de-dmytro	А де Дмитро́?	Puck	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-you-give-name	Мене́ зва́ти …	Puck	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+you-give-name	Мене́ зва́ти …	Puck	https://ai.google.dev/gemini-api/docs/speech-generation	n/a	n/a
 you-khto-tse	Хто це?	Puck	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 you-reply	Мене́ зва́ти …	Puck	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 	а	no recording	The conjunction is heard at the start of the questions where it means “and”. A word on its own would sound like the letter.
