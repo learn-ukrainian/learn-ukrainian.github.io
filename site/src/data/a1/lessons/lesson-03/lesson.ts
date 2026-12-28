@@ -5,7 +5,6 @@ import type { ItemSound } from '../../../../components/SayWord';
 import type { TypeWordsItem } from '../../../../components/TypeWords';
 import type { Lesson } from '../../../../trail-post/lesson/lesson';
 import { recordings as first } from '../lesson-01/lesson';
-import { recordings as second } from '../lesson-02/lesson';
 import { thing } from '../lesson-01/pictures';
 import { picture, type Thing } from './pictures';
 import { bag, birds, lens, letterBird, sheep } from './scenes';
@@ -16,20 +15,14 @@ import { bag, birds, lens, letterBird, sheep } from './scenes';
  * The recording keys bind each conversation turn to its cut. Ordinary prose finds its own recordings.
  */
 const anna = 'https://www.ukrainianlessons.com/';
-const commons = 'https://commons.wikimedia.org/wiki/File:';
 const honchar = 'https://honchar.org.ua/collections/detail/';
 const museum = 'https://museum.mincult.gov.ua/';
 const google = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 type Computer = 'Gacrux' | 'Leda' | 'Puck' | 'Sulafat';
-type Voice = 'anna' | 'halia' | 'zhenia' | 'tohaomg' | `computer-${Computer}`;
+type Voice = 'anna' | `computer-${Computer}`;
 interface Recording { uk: string; en: string; voice: Voice; source: string }
-const by = (voice: Voice, base: string) => (uk: string, en: string, source: string): Recording =>
-  ({ uk, en, voice, source: base + source });
 const line = (voice: Computer, uk: string, en: string): Recording => ({ uk, en, voice: `computer-${voice}`, source: google });
-const ohoiko = by('anna', anna);
-const halia = by('halia', `${commons}Uk-`);
-const zhenia = by('zhenia', `${commons}Uk-`);
-const tohaomg = by('tohaomg', `${commons}LL-Q8798_(ukr)-Tohaomg-`);
+const ohoiko = (uk: string, en: string, page: string): Recording => ({ uk, en, voice: 'anna', source: anna + page });
 
 /** The key is the file name in site/public/audio/a1/lesson-03. */
 export const own = {
@@ -39,12 +32,22 @@ export const own = {
   tse: ohoiko('це', 'this is', 'ph-language/'),
   odyn: ohoiko('оди́н', 'one', 'ph-numbers/'),
   dva: ohoiko('два', 'two', 'ph-numbers/'),
-  slovo: halia('сло́во', 'word', 'слово.ogg'),
-  dmytro: zhenia('Дмитро́', 'Dmytro', 'Дмитро.ogg'),
-  pavlo: zhenia('Павло́', 'Pavlo', 'Павло.ogg'),
-  nina: zhenia('Ні́на', 'Nina', 'Ніна.ogg'),
-  kateryna: zhenia('Катери́на', 'Kateryna', 'Катерина.ogg'),
-  vira: tohaomg('Ві́ра', 'Vira', 'Віра.wav'),
+  kava: ohoiko('ка́ва', 'coffee', 'ph-food/'),
+  moloko: ohoiko('молоко́', 'milk', 'ph-food/'),
+  sup: ohoiko('суп', 'soup', 'ph-food/'),
+  'yak-tebe-zvaty': ohoiko('Як тебе́ зва́ти?', 'What’s your name?', 'episode3/'),
+  slovo: line('Leda', 'сло́во', 'word'),
+  dmytro: line('Leda', 'Дмитро́', 'Dmytro'),
+  pavlo: line('Leda', 'Павло́', 'Pavlo'),
+  nina: line('Leda', 'Ні́на', 'Nina'),
+  kateryna: line('Leda', 'Катери́на', 'Kateryna'),
+  vira: line('Leda', 'Ві́ра', 'Vira'),
+  ivan: line('Leda', 'Іва́н', 'Ivan'),
+  olena: line('Leda', 'Оле́на', 'Olena'),
+  oksana: line('Leda', 'Окса́на', 'Oksana'),
+  teatr: line('Leda', 'теа́тр', 'theatre'),
+  'metro-word': line('Leda', 'метро́', 'metro'),
+  ne: line('Leda', 'не', 'not'),
   'next-khto-tse': line('Gacrux', 'Хто це?', 'Who’s this?'),
   'check-a-de-dmytro': line('Gacrux', 'А де Дмитро́?', 'And where’s Dmytro?'),
   'friend-asks-name': line('Leda', 'Як тебе́ зва́ти?', 'What’s your name?'),
@@ -64,20 +67,19 @@ export const own = {
   'try-dva-odyn': line('Leda', 'Три, два, оди́н!', 'Three, two, one!'),
   'a-de-kit': line('Gacrux', 'А де кіт?', 'Where’s the cat?'),
   'vin-tam-cat': line('Leda', 'Він там!', 'He’s over there!'),
-  'khto-tam': line('Gacrux', 'Хто там?', 'Who’s there?'),
-  'tse-vira-door': line('Sulafat', 'Це Ві́ра!', 'It’s Vira!'),
-  'vira-asks': line('Sulafat', 'Як тебе́ зва́ти?', 'What’s your name?'),
-  'mene-zvaty-nina': line('Gacrux', 'Мене́ зва́ти Ні́на.', 'My name is Nina.'),
-  'vira-nice': line('Sulafat', 'Ду́же приє́мно!', 'Nice to meet you!'),
-  'vira-pryvit': line('Sulafat', 'Приві́т!', 'Hi!'),
-  'pryvit-puck': line('Puck', 'Приві́т!', 'Hi!'),
-  'talk-vira-asks': line('Sulafat', 'Як тебе́ зва́ти?', 'What’s your name?'),
-  'you-reply': line('Puck', 'Мене́ зва́ти …', 'My name is …'),
-  'talk-vira-nice': line('Sulafat', 'Ду́же приє́мно!', 'Nice to meet you!'),
-  'you-khto-tse': line('Puck', 'Хто це?', 'Who’s this?'),
-  'vira-tse-pavlo': line('Sulafat', 'Це Павло́.', 'This is Pavlo.'),
-  'you-a-de-dmytro': line('Puck', 'А де Дмитро́?', 'And where’s Dmytro?'),
-  'vira-vin-tam': line('Sulafat', 'Він там.', 'He’s over there.'),
+  'door-nina-knock': line('Gacrux', 'Хто там?', 'Who’s there?'),
+  'door-vira-outside': line('Sulafat', 'Це Ві́ра!', 'It’s Vira!'),
+  'door-nina-welcome': line('Gacrux', 'Приві́т!', 'Hi!'),
+  'door-vira-ask': line('Sulafat', 'Приві́т! Як тебе́ зва́ти?', 'Hi! What’s your name?'),
+  'door-nina-name': line('Gacrux', 'Мене́ зва́ти Ні́на.', 'I’m Nina.'),
+  'door-vira-pleased': line('Sulafat', 'Ду́же приє́мно!', 'Nice to meet you!'),
+  'vira-vira-introduce': line('Sulafat', 'Приві́т! Мене́ зва́ти Ві́ра. Як тебе́ зва́ти?', 'Hi! I’m Vira. What’s your name?'),
+  'vira-you-name': line('Puck', 'Приві́т! Мене́ зва́ти …', 'Hi! I’m …'),
+  'vira-vira-pleased': line('Sulafat', 'Ду́же приє́мно!', 'Nice to meet you!'),
+  'vira-you-face': line('Puck', 'Хто це?', 'Who’s this?'),
+  'vira-vira-pavlo': line('Sulafat', 'Це Павло́.', 'That’s Pavlo.'),
+  'vira-you-dmytro': line('Puck', 'А це Дмитро́?', 'And is this Dmytro?'),
+  'vira-vira-him': line('Sulafat', 'Так, це він.', 'Yes, that’s him.'),
   'next-tse-ivan': line('Leda', 'Це Іва́н.', 'That’s Ivan.'),
   'a-de-vira': line('Gacrux', 'А де Ві́ра?', 'And where’s Vira?'),
   'vona-tam': line('Leda', 'Вона́ там.', 'She’s over there.'),
@@ -100,24 +102,21 @@ export const own = {
   'ty-de': line('Leda', 'Ти де?', 'Where are you?'),
 } satisfies Record<string, Recording>;
 
-const reused = ['khto', 'de', 'voda', 'kava', 'moloko', 'syr', 'sup', 'restoran', 'teatr', 'kit', 'kyt',
-  'ivan', 'olena', 'oksana', 'vona', 'ni', 'tut', 'tak', 'try', 'mene-zvaty'] as const;
+const reused = ['khto', 'de', 'voda', 'syr', 'restoran', 'kit', 'kyt', 'vona', 'ni', 'tut', 'tak', 'try', 'mene-zvaty', 'duzhe-pryiemno'] as const;
 type Reused = (typeof reused)[number];
 
-/** All recordings of the page: the new ones, and those of lesson 1 that come back. */
+/** All recordings of the page: its own, and those of Anna Ohoiko in lesson 1 that come back. */
 const lineRecordings = {
   ...own,
   // Exercise 13 prints the line of the photo scene without its exclamation mark and plays the same recording.
   'tse-kit': line('Leda', 'Це кіт.', 'It’s a cat.'),
   ...(Object.fromEntries(reused.map((key) => [key, first[key]])) as Record<Reused, Recording>),
   pryvit: { ...first.pryvit, uk: 'приві́т', en: 'hi' } as Recording,
-  ne: second.ne,
-  'metro-word': line('Leda', 'метро́', 'metro'),
 };
 export type Key = keyof typeof lineRecordings;
 
 const url = (key: Key): string => key === 'tse-kit' ? url('tse-kit-cat')
-  : `/audio/a1/lesson-0${key in own ? 3 : key === 'ne' ? 2 : 1}/${key}.mp3`;
+  : `/audio/a1/lesson-0${key in own ? 3 : 1}/${key}.mp3`;
 const sound = (key: Key): ItemSound => ({ url: url(key), text: lineRecordings[key].uk });
 const said = (...keys: Key[]) => keys.map(sound);
 const say = (key: Key) => ({ ...sound(key), en: lineRecordings[key].en });
@@ -127,9 +126,8 @@ const takes = {
   'photo': ['khto-tse', 'tse-vira', 'a-tse-khto', 'tse-pavlo', 'a-tse-dmytro', 'ni-tse-ne-dmytro', 'tse-ivan', 'a-de-dmytro', 'vin-tam', 'a-oksana', 'vona-tut'],
   'tail': ['tail-who', 'tse-kit-cat'],
   'selfie': ['try-dva-odyn', 'a-de-kit', 'vin-tam-cat'],
-  'knock': ['khto-tam', 'tse-vira-door'],
-  'names': ['vira-asks', 'mene-zvaty-nina', 'vira-nice'],
-  'you-and-vira': ['vira-pryvit', 'pryvit-puck', 'talk-vira-asks', 'you-reply', 'talk-vira-nice', 'you-khto-tse', 'vira-tse-pavlo', 'you-a-de-dmytro', 'vira-vin-tam'],
+  'door': ['door-nina-knock', 'door-vira-outside', 'door-nina-welcome', 'door-vira-ask', 'door-nina-name', 'door-vira-pleased'],
+  'vira': ['vira-vira-introduce', 'vira-you-name', 'vira-vira-pleased', 'vira-you-face', 'vira-vira-pavlo', 'vira-you-dmytro', 'vira-vira-him'],
   'next-ivan': ['next-khto-tse', 'next-tse-ivan'],
   'next-vira': ['a-de-vira', 'vona-tam'],
   'next-pavlo': ['tse-pavlo-question', 'ni-tse-ne-pavlo'],
@@ -281,7 +279,7 @@ export const exercises = {
   build: ([['н в і', 'vin'], ['о т х', 'khto'], ['р и т', 'try'], ['а н о в', 'vona'], ['н о и д', 'odyn'], ['о в л о с', 'slovo']] as [string, Key][])
     .map(([scrambled, key]) => ({ scrambled, answer: lineRecordings[key].uk, explanation: lineRecordings[key].en, sound: sound(key) })),
   situations: [
-    ask('Someone knocks at your door.', [['Де він?', false, 'This means “Where is he?”'], ['Хто там?', true, '“Who’s there?”'], ['Три, два, оди́н!', false, 'That’s the countdown before a photo.']], said('khto-tam')),
+    ask('Someone knocks at your door.', [['Де він?', false, 'This means “Where is he?”'], ['Хто там?', true, '“Who’s there?”'], ['Три, два, оди́н!', false, 'That’s the countdown before a photo.']], said('door-nina-knock')),
     ask('A friend is late. You send a message asking where they are.', [['Ти де?', true, '“Where are you?”'], ['Це ти?', false, '“Is that you?” checks who’s there.'], ['Хто він?', false, '“Who is he?” asks about someone else.']], said('ty-de')),
     ask('Everyone’s ready. You’re about to take the photo.', [['Хто там?', false, '“Who’s there?” is what Nina asked at the door.'], ['Де вона́?', false, 'This means “Where is she?”'], ['Три, два, оди́н!', true, '“Three, two, one!”']], said('try-dva-odyn')),
     ask('Only a tail shows in the photo. You want to know which animal it belongs to.', [['Ти де?', false, 'This asks a friend “Where are you?”'], ['Хто це?', true, 'In Ukrainian, you use хто for animals too.'], ['Він тут.', false, 'This means “He’s here.”']], said('khto-tse')),
@@ -289,11 +287,11 @@ export const exercises = {
   ],
   /** A direction follows the English of a line, so it is read before the next line. */
   talk: ([
-    ['Vira', 'vira-pryvit'], ['You', 'pryvit-puck'],
-    ['Vira', 'talk-vira-asks'], ['You', 'you-reply'],
-    ['Vira', 'talk-vira-nice', 'You show Vira the group photo.'],
-    ['You', 'you-khto-tse'], ['Vira', 'vira-tse-pavlo'],
-    ['You', 'you-a-de-dmytro'], ['Vira', 'vira-vin-tam'],
+    ['Vira', 'vira-vira-introduce'], ['You', 'vira-you-name'],
+    ['Vira', 'vira-vira-pleased', 'You point to a face in the group photograph.'],
+    ['You', 'vira-you-face'],
+    ['Vira', 'vira-vira-pavlo', 'Dmytro’s name is under the photograph too. You point to the next face.'],
+    ['You', 'vira-you-dmytro'], ['Vira', 'vira-vira-him'],
   ] as [string, Key, string?][]).map(([speaker, key, direction]) => ({
     speaker, text: lineRecordings[key].uk, translationEn: lineRecordings[key].en + (direction ? ` (${direction})` : ''), audioUrl: url(key),
   })),
@@ -313,19 +311,16 @@ export const keyboard = [['ц', 'у', 'к', 'е', 'н', 'х'], ['і', 'в', 'а'
 /** The dictionary of the lesson: every new word, the phrases for the ear, and the words that can be read now. */
 export const words = {
   new: cards('khto', 'de', 'vin', 'vona', 'ty', 'odyn', 'dva', 'try', 'slovo').map((word) => ({ ...word, en: word.text === lineRecordings.ty.uk ? 'you (informal, one person)' : word.en })),
-  ear: [{ ...say('vira-asks'), en: 'What’s your name? (informal)' }, say('mene-zvaty'), say('vira-nice')],
+  ear: [{ ...say('yak-tebe-zvaty'), en: 'What’s your name? (informal)' }, say('mene-zvaty'), say('duzhe-pryiemno')],
   readable: cards('pryvit', 'voda', 'kava', 'syr', 'sup', 'moloko', 'teatr', 'metro-word', 'restoran', 'kyt'),
 };
 
 const listed = new Intl.ListFormat('en-GB', { type: 'conjunction' });
 const everyRecording = Object.values(lineRecordings);
-/** What one speaker reads: each recording by its English name, linked to its own page on Wikimedia Commons. */
-const reads = (voice: Voice) =>
-  listed.format(everyRecording.filter((item) => item.voice === voice).map(({ en, source }) => `[${en}](${encodeURI(source)})`));
 /** Anna Ohoiko’s pages, by the last part of their address. */
 const annaPages: Record<string, string> = {
   'ph-essential/': 'essential words and phrases', 'ph-numbers/': 'numbers', 'ph-needs/': 'basic needs', 'ph-places/': 'places', 'ph-food/': 'food',
-  'ph-language/': 'languages', 'animals-in-ukrainian-with-audio/': 'animals',
+  'ph-language/': 'languages', 'animals-in-ukrainian-with-audio/': 'animals', 'episode3/': 'introducing yourself',
 };
 const annaReads = listed.format(Object.entries(annaPages).map(([page, name]) => {
   const words = new Set(everyRecording.filter(({ source }) => source === anna + page).map(({ en }) => (/^[A-Z]/.test(en) ? `“${en}”` : en)));
@@ -339,6 +334,7 @@ export const lesson: Lesson = {
   subtitle: 'Six more letters and five names',
   description: 'Six more Ukrainian letters, he and she, one, two and three, and how to ask who someone is.',
   everyWordAloud: true,
+  linesFirst: true,
   sounds: Object.fromEntries((Object.keys(lineRecordings) as Key[]).map((key) => [key, sound(key)])),
   cover: {
     scene: birds,
@@ -402,7 +398,7 @@ export const lesson: Lesson = {
       blocks: [
         { scene: lens },
         { p: 'Olena opens the group photo. Underneath are five names — **Ві́ра**, **Павло́**, **Іва́н**, **Дмитро́** and **Окса́на**. Nina can read them. The faces are another matter.' },
-        { conversation: conversation('photo'), table: [
+        { table: [
           turn('Nina', 'khto-tse'),
           turn('Olena', 'tse-vira'),
           turn('Nina', 'a-tse-khto'),
@@ -414,10 +410,10 @@ export const lesson: Lesson = {
           turn('Olena', 'vin-tam'),
           turn('Nina', 'a-oksana'),
           turn('Olena', 'vona-tut'),
-        ] },
+        ], conversation: conversation('photo') },
         { p: 'Dmytro’s right at the back, behind someone’s hat. Oksana’s at the front. So that’s who Olena’s dad mistook Nina for in lesson 2.' },
         { p: 'Nina spots a tail at the edge of the next photo.' },
-        { conversation: conversation('tail'), table: [turn('Nina', 'tail-who'), turn('Olena', 'tse-kit-cat')] },
+        { table: [turn('Nina', 'tail-who'), turn('Olena', 'tse-kit-cat')], conversation: conversation('tail') },
         { p: 'The rest of him is out of the picture.' },
       ],
     },
@@ -440,12 +436,12 @@ export const lesson: Lesson = {
       title: 'One, two, three',
       blocks: [
         { scene: sheep },
-        { p: 'Olena wants a photo of the three of them. The cat’s on a chair beside Nina. Olena holds the phone at arm’s length.' },
-        { conversation: conversation('selfie'), table: [turn('Olena', 'try-dva-odyn')] },
-        { p: 'There are two smiles in the picture and an empty chair.' },
-        { table: [turn('Nina', 'a-de-kit'), turn('Olena', 'vin-tam-cat')] },
-        { p: 'He’s under the table, with his back to both of them.' },
         { p: '**Оди́н** means “one”, **два** means “two” and **три** means “three”. These are the words for counting. In a phrase such as “two cats”, some words change their form. That comes later in the course.' },
+        { p: 'Olena wants a photo of the three of them. The cat’s on a chair beside Nina. Olena holds the phone at arm’s length and counts down.' },
+        { table: [turn('Olena', 'try-dva-odyn')] },
+        { p: 'There are two smiles in the picture and an empty chair.' },
+        { table: [turn('Nina', 'a-de-kit'), turn('Olena', 'vin-tam-cat')], conversation: conversation('selfie') },
+        { p: 'He’s under the table, with his back to both of them.' },
         { heading: 'Exercises' },
         { exercise: { kind: 'quiz', name: 'How many?', instruction: 'Choose the picture that matches the number you hear.', questions: exercises.howMany } },
         { exercise: { kind: 'anagram', name: 'Build the word', instruction: 'Listen and put the letters in order.', items: exercises.build } },
@@ -458,15 +454,20 @@ export const lesson: Lesson = {
         { scene: letterBird },
         { p: 'Vira, the first person Nina asked about in the photo, is coming over too. She’s late, so Olena sends her a message.' },
         { table: [turn('Olena', 'pryvit-leda'), turn('Olena', 'ty-de')] },
-        { p: 'Vira doesn’t write back. She knocks. Nina’s closest to the door.' },
-        { conversation: conversation('knock'), table: [turn('Nina', 'khto-tam'), turn('Vira', 'tse-vira-door')] },
-        { p: '**Хто там?** is what you might ask when someone knocks. **Ти** is the informal “you” for one person, often a friend or someone in the family.' },
-        { p: 'Olena opens the door. Nina recognises Vira, but Vira doesn’t know Nina’s name. A few letters in the next three lines come later in the course. For now, it’s enough to recognise the lines by ear.' },
-        { conversation: conversation('names'), table: [turn('Vira', 'vira-asks'), turn('Nina', 'mene-zvaty-nina'), turn('Vira', 'vira-nice')] },
-        { p: 'You know Vira’s reply from lesson 1. Her question is informal, the kind friends of friends ask each other. Lesson 1 has a more formal question, the kind you might ask a stranger. Either way, your name goes straight after **Мене́ зва́ти**' },
+        { p: '**Ти** is the informal “you” for one person, often a friend or someone in the family.' },
+        { p: 'Vira doesn’t write back. Then there’s a knock at the door. When someone knocks, you can ask **Хто там?** (“Who’s there?”).' },
+        { p: 'Vira will ask Nina’s name with **Як тебе́ зва́ти?** (“What’s your name?”). It’s the informal question, the kind friends of friends ask each other. Lesson 1 has a more formal one, the kind you might ask a stranger. Either way, the answer starts with {mene-zvaty} and your name comes next. You also know **Ду́же приє́мно!** (“Nice to meet you!”) from lesson 1.' },
+        { p: 'You can read the first three lines of this conversation yourself. The last three have some letters that come later in the course. For now, it’s enough to recognise those lines by ear.' },
+        { p: 'Nina answers the knock. She knows Vira from the photograph. Vira has never seen Nina before.' },
+        { table: [turn('Nina', 'door-nina-knock'), turn('Vira', 'door-vira-outside')] },
+        { p: 'Nina opens the door.' },
+        { table: [turn('Nina', 'door-nina-welcome'), turn('Vira', 'door-vira-ask'), turn('Nina', 'door-nina-name'), turn('Vira', 'door-vira-pleased')], conversation: conversation('door') },
+        { p: 'Now it’s your turn to meet Vira, at Olena’s table. She’ll give you her own name before she asks for yours. You’ll ask her about the group photograph too. If you guess a man’s name and you’re right, she’ll use the second line.' },
+        { table: [['{vira-vira-introduce}', 'Hi! I’m Vira. What’s your name?'], ['{vira-vira-him}', 'Yes, that’s him.']] },
+        { p: 'English has “him” in the second line. Ukrainian uses **він**, the word for “he”.' },
         { heading: 'Exercises' },
         { exercise: { kind: 'quiz', name: 'What do you say?', instruction: 'Choose what you’d say in each situation.', questions: exercises.situations } },
-        { exercise: { kind: 'talk', name: 'You and Vira', instruction: 'Say your lines aloud. Give your own name, then ask Vira about the group photo.', title: 'Meeting Vira at Olena’s', exchanges: exercises.talk, conversation: conversation('you-and-vira') } },
+        { exercise: { kind: 'talk', name: 'You and Vira', instruction: 'You’re visiting Olena. Vira sits down beside you at the table. You’ve never met. Give your own name. Ask about one face in the group photograph, then guess the next.', title: 'Meeting Vira at Olena’s', exchanges: exercises.talk, conversation: conversation('vira') } },
         { exercise: { kind: 'type', name: 'Spelling', instruction: 'Type the word you hear without the stress mark.', items: exercises.type, rows: keyboard } },
       ],
     },
@@ -493,10 +494,8 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `The conversations and the word for “metro” use four computer-made voices from [Google Gemini](${google}). Gacrux reads Nina, Leda reads Olena and the friend, Puck reads your lines, and Sulafat reads Vira.`,
-      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads most of the words. They come from her pages about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
-      `Two people recorded words for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Nicolas Vion made these recordings with them.`,
-      `Tohaomg recorded ${reads('tohaomg')} for Lingua Libre ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
+      `The conversations, most of the sentences, the names and the words for “word”, “not”, “theatre” and “metro” use four computer-made voices from [Google Gemini](${google}). Gacrux reads Nina. Leda reads Olena, the friend in the exercises and the single words and names. Puck reads your lines, and Sulafat reads Vira.`,
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the other words. They come from her free recordings about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
       'Learn Ukrainian provided the illustrations and handwriting.',
       `The birds under the umbrella are based on [a Petrykivka painting](${museum}en/collections/panno-buket-kvitiv-petrykivskyy-rozpys) by Liubov Davydenko. The flower under the lens comes from [a towel](${museum}collections/rushnyk-tkanyy-krolevetskyy-136419) woven by Valentyna Hetsevych in Krolevets.`,
       `Three designs come from the Ivan Honchar Museum in Kyiv. The bag of letters was inspired by [a shoulder bag](${honchar}3006) from Chernivtsi. The sheep are modelled on [a toy whistle](${honchar}1275) by Kupriian Nechyporuk. The bird carrying a letter comes from [a painting](${honchar}2066) by Halyna Kalenchenko.`,

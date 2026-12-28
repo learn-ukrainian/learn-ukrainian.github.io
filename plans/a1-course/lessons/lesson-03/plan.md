@@ -1,15 +1,59 @@
 # A1 lesson 3: Who is this?
 
 The title is the one in `plans/a1-course/lessons.tsv`. Page: `/a1/lesson-03/`. Its text is `site/src/data/a1/lessons/lesson-03/lesson.ts`. `lesson.md` beside this file is the draft the page was built from; it is kept for its history and is not changed any more.
-Afterwards the learner reads and writes П, Р, И, В, Х and Д, counts the syllables of a word, asks who and where, says he, she, one, two and three, and understands a friendly question about a name.
+Afterwards the learner reads and writes П, Р, И, В, Х and Д, counts the syllables of a word, asks who and where, says he, she, one, two and three, and understands and answers a friendly question about a name.
 
 ## Situation
 
-Nina is still at Olena’s, where lesson 2 left her. They look at photos on Olena’s phone. Nina can read the names under a group photo but doesn’t know the faces, so she has to ask. One photo shows only the tail of the cat, and a new one is missing him. Vira, whom Nina has just seen in the photo, is late. Olena sends her a message, and Vira knocks at the door and asks Nina’s name.
+Nina is still at Olena’s, where lesson 2 left her. They look at photos on Olena’s phone. Nina can read the names under a group photo but doesn’t know the faces, so she has to ask. One photo shows only the tail of the cat, and a new one is missing him. Vira, whom Nina has just seen in the photo, is late. Olena sends her a message. It stays unanswered, because Vira is already at the door. Nina opens it, and the two of them meet. At the end the learner meets Vira too, at Olena’s table.
 
 People: Olena and Nina (from lesson 2); Vira, Pavlo, Ivan, Dmytro and Oksana in the photo. Oksana is the friend whom Olena’s father had in mind in lesson 2. Petro, Mariia and Andrii belong to lesson 4.
 
 The photo conversation has 27 Ukrainian words. The whole situation can be understood without lesson 2.
+
+## Conversations
+
+The owner of the course chose the next two scenes. No spoken line changes without the owner. Every line has its own sound and its English beside it. The button for the whole conversation stands below the lines (`linesFirst`).
+
+**Vira at the door**, part 6. Nina answers the knock. She knows Vira from the photograph. Vira has never seen Nina before.
+
+| Who | Line |
+| --- | --- |
+| Ніна | Хто там? |
+| Віра | Це Ві́ра! |
+| | Nina opens the door. |
+| Ніна | Приві́т! |
+| Віра | Приві́т! Як тебе́ зва́ти? |
+| Ніна | Мене́ зва́ти Ні́на. |
+| Віра | Ду́же приє́мно! |
+
+**You and Vira**, exercise 14. The learner is visiting Olena. Vira sits down beside them at the table. They have never met.
+
+| Who | Line |
+| --- | --- |
+| Віра | Приві́т! Мене́ зва́ти Ві́ра. Як тебе́ зва́ти? |
+| The learner | Приві́т! Мене́ зва́ти … |
+| Віра | Ду́же приє́мно! |
+| | The learner points to a face in the group photograph. |
+| The learner | Хто це? |
+| Віра | Це Павло́. |
+| | Dmytro’s name is under the photograph too. The learner points to the next face. |
+| The learner | А це Дмитро́? |
+| Віра | Так, це він. |
+
+### Models
+
+| Scene | Model | What it supplies |
+| --- | --- | --- |
+| The door | Ukrainian Lessons Podcast 3-83, *Meeting a roommate in Ukrainian*, `ext-ulp_youtube-220` | Someone finds out who is outside before opening the door |
+| The door, the table | Грущинська, *Я досліджую світ*, grade 2, 2019, p. 102, `2-klas-ya-doslidzhuiu-svit-hrushchynska-2019_s0101` | A friendly approach to a newcomer |
+| The door | Ukrainian Lessons Podcast 1-03, *How to Introduce Yourself in Ukrainian*, `ext-ulp_youtube-301` | Two people exchange names, and the introduction gets its reply |
+| The table | 5 Minute Ukrainian 1-21, *How to introduce yourself in Ukrainian*, `ext-ulp_youtube-110` | Someone gives their own name first |
+| The table | Ukrainian Lessons Podcast 1-07, *More about family in Ukrainian + Possessive pronouns*, `ext-ulp_youtube-297` | Someone asks about unfamiliar faces in a photograph, and a person who knows them says who they are |
+| The table | Anna Ohoiko, *Oho! Ukrainian Grammar & Workbook A1*, p. 43 (paid workbook, named without a quotation) | The question about a person and the question about a place |
+
+**First the pieces, then the whole.** оди́н, два and три stand with their meaning before the countdown. Хто там?, Як тебе́ зва́ти?, Мене́ зва́ти … and Ду́же приє́мно! stand before the scene at the door. Two lines of exercise 14 are new as wholes. They stand with sound and English before the exercise, with a sentence about він where English says “him”.
+Як тебе́ зва́ти? is compared with the formal question of lesson 1. The first three lines at the door can be read. The last three have letters of later lessons and are for the ear.
 
 ## Order
 
@@ -39,7 +83,7 @@ The minutes are an estimate, and they stay out of the text. The six videos are e
 `words.tsv` names одна, одне and дві as forms of the numbers. They are left to later lessons: the three genders come in lesson 15 and the plural after that, and without them a learner can only guess why the form changes. Here the numbers are for counting.
 `words.tsv` also sends сік and будь ла́ска back into this lesson. Both are left out. Будь ла́ска: nobody in this situation asks for anything, and lesson 4 has it in a shop.
 Some words of lesson 1 are taught in later lessons by the table (вода́ in 27, рестора́н in 7 and so on). Here they stand in the word list with their meaning, as words the learner can now read.
-Letters of later lessons appear only in the two phrases for the ear.
+Letters of later lessons appear only in the phrases for the ear: Як тебе́ зва́ти?, Мене́ зва́ти … and Ду́же приє́мно! The names Ні́на and Ві́ра in them can be read.
 
 ## Pictures
 
@@ -72,12 +116,12 @@ Part 2 has the syllable table, part 4 the picture of the cat, part 7 the word li
 | 11 How many? | Quiz with pictures | оди́н, два, три by ear | 5 |
 | 12 Build the word | Anagram | spelling the new words | 6 |
 | 13 What do you say? | Quiz | the right sentence for a situation | 5 |
-| 14 You and Vira | DialogueBox | saying one’s own lines | 4 |
+| 14 You and Vira | DialogueBox | giving one’s own name, asking about one face and guessing the next | 3 |
 | 15 Spelling | TypeWords | spelling by ear on Ukrainian keys | 6 |
 | 16 Five questions | Quiz | a look back at the lesson | 5 |
 
-Sixteen exercises, twelve types, 95 items. All types are the site’s own.
-Against lesson 1: DivideWords is new; MarkTheWords, WatchAndRepeat and Order are not used. Order would need a recording of every line, and no free recording has the sentences of the photo conversation.
+Sixteen exercises, twelve types, 94 items. All types are the site’s own.
+Against lesson 1: DivideWords is new; MarkTheWords, WatchAndRepeat and Order are not used.
 Exercise 7 has only words whose division cannot be argued about, with one consonant between the vowels or сл at the start.
 Every choice has its own feedback, and a recording follows each answer.
 
@@ -98,26 +142,29 @@ The four short texts of each letter use the words and the order agreed with the 
 
 ## Sound
 
-Anna Ohoiko’s free pages first, then Wikimedia Commons. Nothing from a paid page, no computer voice. The page plays 41 recordings: 19 of its own and 22 of lesson 1. `voices.tsv` has the address of each original of this lesson and how well the file agrees with it: 0.90 or more, and always better than with any other original.
+Two kinds of recordings: Anna Ohoiko’s, and the computer voices Gacrux, Leda, Puck and Sulafat. Recordings by other people are no longer used. Gacrux reads Nina. Leda reads Olena, the friend in the exercises, the single sentences and some of the single words. Puck reads the learner’s part, and Sulafat reads Vira.
+The page plays 101 recordings: 86 of its own and 15 of lesson 1.
 
-| Voice | Words of this lesson | Licence or source |
+| Word | Voice | Where it comes from |
 | --- | --- | --- |
-| Anna Ohoiko | ти, він, там, це, оди́н, два, не, Як тебе́ зва́ти? and the joined Хто це?, Він там, Це кіт, Ні, це не він, Три, два, оди́н! | free pages of ukrainianlessons.com and her podcast, episode 1-03 |
-| Halia Raptova, Shtooka | сло́во | CC BY 3.0 US |
-| Zhenia Muzyka, Shtooka | Дмитро́, Павло́, Ні́на, Катери́на | CC BY 3.0 US |
-| Tohaomg, Lingua Libre | Ві́ра | CC BY-SA 4.0 |
+| ти, він | Anna Ohoiko | her page on essential words |
+| там | Anna Ohoiko | her page on basic needs |
+| це | Anna Ohoiko | her page on language |
+| оди́н, два | Anna Ohoiko | her page on numbers |
+| ка́ва, молоко́, суп | Anna Ohoiko | her page on food; the level is that of her other words |
+| Як тебе́ зва́ти? | Anna Ohoiko | podcast episode 1-03, 302.74 to 304.04 s, one unbroken stretch |
+| приві́т, хто, де, вода́, сир, рестора́н, кіт, кит, вона́, ні, тут, так, три, Мене́ зва́ти …, Ду́же приє́мно! | Anna Ohoiko | files of lesson 1, public already |
+| the names, сло́во, теа́тр, метро́, не | Leda | takes of 28 December 2026, files of this lesson; [`voices.tsv`](voices.tsv) gives the reason for each word |
+| the conversations, the exchanges in the exercises | the four computer voices | one take of each whole conversation; every line is cut from it |
+| the other sentences | Leda | one take each |
 
-Cut from a longer phrase of hers, with an even fade at the end:
+[`recordings.tsv`](recordings.tsv) names the model and the take of each computer recording.
 
-| Word | Original | Stretch |
-| --- | --- | --- |
-| не | «не далеко», `38_ne_daleko.mp3` | 0.03 to 0.255 s |
-| Як тебе́ зва́ти? | podcast episode 1-03 | 302.74 to 304.04 s |
-
-- **One voice in every comparison by ear.** кіт and кит are the pair of lesson 1. ні and не are both Anna Ohoiko’s; before, не was another speaker’s. Every joined phrase has one speaker.
-- **One play sign, one line.** Мене́ зва́ти Ні́на is two buttons, because the name has another voice.
+- **One voice in every comparison by ear.** кіт and кит are the pair of lesson 1. In exercises 2 and 3 Anna Ohoiko reads every word.
+- **One play sign, one line.** No sound is joined from pieces.
+- **One person, one voice.** Nina, Olena, Vira and the learner keep their voices through the whole lesson.
 - Exercise 13, question 5, and exercise 16, question 5, have a sound on every choice: Мене́ зва́ти has a letter the learner can’t read yet, and a sound on that choice alone would give the answer away.
-- The photo conversation has no recording as a whole. Its lines are reading text, and the words in them can be heard in the text around it.
+- “а” alone has no sound. On its own it would sound like the letter. The learner hears it at the start of the questions.
 
 ## The page
 
@@ -126,10 +173,9 @@ Cut from a longer phrase of hers, with an even fade at the end:
 - The row of зва́ти in `words.tsv` names “Як тебе звати?” as well as “Мене звати…”.
 - The table of part 7 is the dictionary of the lesson: every word with its stress, meaning and recording.
 - Printed italics are shown before the handwriting guide: п, и and д change the most.
-- What changed against `lesson.md` after the page was built is in `edit-notes.md`, last part.
+- What changed against `lesson.md` after the page was built is in `edit-notes.md`.
 
 ## Open
 
-- No person has listened to the recordings of this lesson yet. They were measured and compared with their originals.
 - The handwriting is drawn for this lesson after the copybook. A teacher should look at the finished letters.
 - The videos load from YouTube’s privacy address. That they play could not be seen on the build machine, because YouTube asks it to sign in.

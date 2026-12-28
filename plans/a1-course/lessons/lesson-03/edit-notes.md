@@ -149,3 +149,19 @@ Questions for the owner: none
 | Nina is Zephyr and Vira shares the same clips between her scene and the learner’s dialogue | Nina is Gacrux. Vira stays Sulafat and uses the clips from each scene’s own take. Olena and the friend are Leda, and the learner is Puck. |
 | Some printed phrases and quiz choices have no button | The page finds the whole recordings for its printed text. The standalone «а» is explained in the voice table and is heard in the questions that use it. |
 | «метро́» reuses an extract and «не» reuses a local cut | «метро́» uses the whole word for lesson 1, and «не» uses Halia Raptova’s whole word from lesson 2. |
+
+## Edition 1.1, the approved scenes and new sounds
+
+This section wins over the ones above. The owner of the course chose the scene at the door and the talk with Vira. `plan.md` has them with their models.
+
+| Place | Before | Now | Why |
+| --- | --- | --- | --- |
+| Vira at the door | «Хто там?» «Це Ві́ра!», then Olena opens and Vira asks «Як тебе́ зва́ти?» without a greeting. | Nina opens the door herself. «Приві́т!» «Приві́т! Як тебе́ зва́ти?» «Мене́ зва́ти Ні́на.» «Ду́же приє́мно!» | The scene as approved. Two people greet each other before they ask for names. |
+| Before the scene | The questions were explained between and after the lines. | Хто там?, Як тебе́ зва́ти?, Мене́ зва́ти … and Ду́же приє́мно! stand before it with their meanings. | First the pieces, then the whole. |
+| ти | Explained after the knock | Straight after the message «Ти де?» | There the learner needs it. |
+| Exercise 14 | Nine lines. The learner asked «А де Дмитро́?» and heard «Він там.» | Seven lines. Vira gives her own name first. The learner asks about one face and guesses the next: «А це Дмитро́?» «Так, це він.» | The scene as approved. |
+| Before exercise 14 | — | A small table with «Приві́т! Мене́ зва́ти Ві́ра. Як тебе́ зва́ти?» and «Так, це він.» | The learner meets each line alone before the whole conversation is played. A sentence below explains він for “him”. |
+| One, two, three | оди́н, два and три were explained after the photo. | They stand before the countdown. | The learner heard два before its meaning. |
+| Buttons for a whole conversation | Above the lines | Below the lines | The learner hears each line alone first. |
+| Voices | Anna Ohoiko, three other people and computer voices | Anna Ohoiko and the computer voices Gacrux, Leda, Puck and Sulafat | ка́ва, молоко́, суп and the question Як тебе́ зва́ти? are Anna Ohoiko’s now. |
+| Credits | Nina, Olena, the friend, Vira and three other people | The same four computer voices, and Anna Ohoiko | They name exactly who is heard. |

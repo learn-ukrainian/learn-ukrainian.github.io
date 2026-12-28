@@ -46,10 +46,8 @@ describe('A1 lesson 3: recordings', () => {
       expect(recording, key).not.toHaveProperty('parts');
       expect(used, key).toContain(`${audio}${key}.mp3`);
     }
-    const names = { anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', tohaomg: 'Tohaomg', 'computer-Leda': 'Leda', 'computer-Gacrux': 'Gacrux', 'computer-Puck': 'Puck', 'computer-Sulafat': 'Sulafat' };
+    const names = { anna: 'Anna Ohoiko', 'computer-Leda': 'Leda', 'computer-Gacrux': 'Gacrux', 'computer-Puck': 'Puck', 'computer-Sulafat': 'Sulafat' };
     for (const { voice } of Object.values(own)) expect(lesson.credits.text.join(' ')).toContain(names[voice]);
-    expect(used).toContain('/audio/a1/lesson-01/metro-word.mp3');
-    expect(used).toContain('/audio/a1/lesson-02/ne.mp3');
     expect(local).toEqual(files);
   });
 
@@ -75,7 +73,7 @@ const dialogueQuestions: Record<string, [take: string, prompt: string, reply: st
 };
 
 describe('A1 lesson 3: every exercise can be solved', () => {
-  test('defect class: the learner never asks who or where in the photo, or a speaker changes voice or speaks twice in a row', () => {
+  test('defect class: the learner never says a name, asks who or guesses, or a speaker changes voice or speaks twice in a row', () => {
     const voices = new Map<string, string>();
     for (const { speaker, text, audioUrl } of exercises.talk) {
       const key = audioUrl.split('/').pop()!.replace(/\.mp3$/, '') as keyof typeof recordings;
@@ -89,8 +87,9 @@ describe('A1 lesson 3: every exercise can be solved', () => {
     expect(voices.get('Vira')).toBe('computer-Sulafat');
     expect(voices.get('You')).toBe('computer-Puck');
     const mine = exercises.talk.filter(({ speaker }) => speaker === 'You').map(({ text }) => text);
+    expect(mine.some((text) => text.endsWith('…'))).toBe(true);
     expect(mine).toContain(recordings['khto-tse'].uk);
-    expect(mine).toContain(recordings['a-de-dmytro'].uk);
+    expect(mine).toContain(recordings['a-tse-dmytro'].uk);
   });
 
   test.each(questions)('defect class: a choice is graded wrong, gives no reason or plays an incomplete answer, %s', (name, item) => {
