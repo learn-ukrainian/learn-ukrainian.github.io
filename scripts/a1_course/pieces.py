@@ -24,10 +24,13 @@ SWITCH = "[data-lines-first]"
 WHOLE = "WholeConversation"
 BLOCKS = ("p", "li", "figcaption", "tr")
 ENGLISH = re.compile("[A-Za-z]")
-DIRECTION = re.compile(r"\([^()]*\)")  # “(She points down the street.)” says what somebody does, not what the line means
-# What gives a meaning in the text: “Bread, please.” or is “bread” directly after the Ukrainian, means …, and the words
-# mean “until we meet again”. Any other quotation is about something else.
-SAYS_MEANING = re.compile(r"^[^\w“]*(?:is )?“[^”]*[A-Za-z]|^\W*means\b|\bmeans? “[^”]*[A-Za-z]")
+# “(She points down the street.)” says what somebody does, and “at the end” on a card where its letter stands.
+NO_MEANING = re.compile(r"\([^()]*\)|^\s*(?:at the (?:start|end)|in the middle)\s*$")
+QUOTE = "“[^”]*[A-Za-z][^”]*”"
+IN_BRACKETS = re.compile(rf"^[^\w“(]*\({QUOTE}\)")
+# What gives a meaning in a paragraph, where other English stands too: “Bread, please.” or is “bread” directly after the
+# Ukrainian, “means …” directly after it, or: The words mean “until we meet again”. “Juice” is on the sign gives none.
+SAYS_MEANING = re.compile(rf"^[^\w“]*(?:is )?{QUOTE}(?!\s+(?!and\b)[a-z])|^\W*means\b|\bThe words mean {QUOTE}")
 Key = tuple[str, bool]
 
 
@@ -42,6 +45,11 @@ class Met:
 def _key(text: str) -> Key:
     """The same words. A question and a statement are two lines."""
     return _said(text), "?" in text
+
+
+def _means(english: str, *, in_text: bool = False) -> bool:
+    """Whether the English beside a Ukrainian piece gives its meaning."""
+    return bool(IN_BRACKETS.search(english) or (SAYS_MEANING if in_text else ENGLISH).search(NO_MEANING.sub("", english)))
 
 
 def _pieces(block: Tag) -> Iterator[tuple[str, str]]:
@@ -70,11 +78,11 @@ def _met(page: Page) -> tuple[Met, dict[int, int]]:
         if block.find_parent("astro-island"):
             continue
         for ukrainian, after in _pieces(block):
-            if (SAYS_MEANING if block.name == "p" else ENGLISH).search(DIRECTION.sub("", after)):
+            if _means(after, in_text=block.name == "p"):
                 met.meanings.setdefault(_key(ukrainian), places[id(block)])
     for part in page.components:
         for line in part.props.get("exchanges") or [] if part.name == "DialogueBox" else []:
-            if ENGLISH.search(DIRECTION.sub("", line.get("translationEn") or "")):
+            if _means(line.get("translationEn") or ""):
                 # The button of a talk stands above its lines, so they come after it.
                 met.meanings.setdefault(_key(line.get("text") or ""), places[id(part.html)] + 1)
     for card in letter_cards(page):
@@ -97,23 +105,38 @@ def _talk(part: Component) -> list[str]:
     return [str(line.get("text") or "") for line in lines if part.props.get("conversation") or line.get("audioUrl")]
 
 
-def _spoken(whole: Component) -> str:
-    return str(whole.props.get("text") or "") if whole.name == WHOLE else " ".join(_talk(whole))
+def _sentences(whole: Component) -> list[str]:
+    """What the button plays."""
+    recording = whole.props if whole.name == WHOLE else whole.props.get("conversation") or {}
+    said = [str(recording["text"])] if recording.get("text") else _talk(whole)
+    return [sentence for text in said for sentence in re.split(r"(?<=[.!?…])\s+", text) if _said(sentence)]
+
+
+def _tokens(sentences: list[str]) -> list[Key]:
+    return [(word, "?" in sentence) for sentence in sentences for word in _letters(sentence).split()]
 
 
 def _lines(whole: Component, before: list[str]) -> Iterator[tuple[str, bool]]:
-    """Each line of a whole conversation, and whether it stands in a table before the button."""
-    if whole.name != WHOLE:
-        yield from ((line, True) for line in _talk(whole))
-        return
-    said = _spoken(whole)
-    spoken = f" {_letters(said)} "
-    here = [line for line in before if f" {_letters(line)} " in spoken]
-    yield from ((line, True) for line in here)
-    rows = [f" {_letters(line)} " for line in here]
-    for sentence in re.split(r"(?<=[.!?…])\s+", said):
-        if _said(sentence) and not any(f" {_letters(sentence)} " in row for row in rows):
-            yield sentence, False
+    """Each line of a whole conversation, and whether it stands in a table before the button. A talk has its own lines, and
+    what its recording says beyond them must have been met like them."""
+    sentences = _sentences(whole)
+    spoken = _tokens(sentences)
+    lines = before if whole.name == WHOLE else _talk(whole)
+    edges = [0]
+    for sentence in sentences:
+        edges.append(edges[-1] + len(_letters(sentence).split()))
+    covered: set[int] = set()
+    for line in lines:
+        words = _tokens(re.split(r"(?<=[.!?…])\s+", line))
+        for at in edges:
+            end = at + len(words)
+            # Whole sentences only: a row for “сік” is not the line “Сік там.”, and “Де сік?” does not cover a later “Сік.”.
+            if words and end in edges and spoken[at:end] == words:
+                covered |= set(range(at, end))
+                yield line, True
+    for sentence, at in zip(sentences, edges, strict=False):
+        if at not in covered:
+            yield sentence, whole.name != WHOLE
 
 
 def _wholes(page: Page) -> list[Component]:
@@ -163,7 +186,7 @@ def _word_faults(
     small = {plain(word) for word in page_words(page) if word[0].islower()}
     for whole in _wholes(page):
         at = places[id(whole.html)]
-        for word in dict.fromkeys(_words(_spoken(whole))):
+        for word in dict.fromkeys(_words(" ".join(_sentences(whole)))):
             lesson = min((taught[form] for form in forms(word) if form in taught), default=None)
             fact = facts.get(word, {} if len(word) == 1 else None)  # the receipt has no words of one letter
             name = fact and word not in small and (fact.get("name") == "always" or (lesson is None and "name" in fact))

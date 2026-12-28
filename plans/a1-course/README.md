@@ -577,9 +577,10 @@ For a speaking exercise, #14959 passes the lesson's `conversation` setting throu
 meaning, and only then the button for the whole. A lesson gets this order with `linesFirst: true` in its data: the button
 then stands below its table. When one recording spans several tables, put `conversation` on the last of them. The check
 (`scripts/a1_course/pieces.py`) names a line that is not in a table before the button, has no button of its own before it,
-or has no meaning before it. The meaning may stand in the row, in the text before (in quotation marks directly after the
-line, or after “means”) or beside the same words in an earlier lesson. A stage direction in brackets is no meaning. The
-check also names a word of a conversation that the course explains only after it or never. The word lists of the lesson and
-of earlier lessons, their rows in `words.tsv` and a meaning beside the single word before the conversation explain a word. A
-`talk` exercise follows the same rule, also when its button plays line after line, so its lines stand in the lesson before
-it. When every lesson has the switch, it goes and this order stays.
+or has no meaning before it. The meaning may stand in the row, in the text before or beside the same words in an earlier
+lesson. In the text it stands directly after the line, in quotation marks or after “means”, or later in the paragraph as:
+The words mean “until we meet again”. A stage direction in brackets is no meaning. The check also names a word of a
+conversation that the course explains only after it or never. The word lists of the lesson and of earlier lessons, their
+rows in `words.tsv` and a meaning beside the single word before the conversation explain a word. A `talk` exercise follows
+the same rule, also when its button plays line after line, so its lines and all that its recording says stand in the lesson
+before it. When every lesson has the switch, it goes and this order stays.
