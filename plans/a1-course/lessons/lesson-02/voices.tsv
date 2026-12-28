@@ -27,7 +27,7 @@ you-yes-please	Так, будь ла́ска!	computer-Gacrux	https://ai.google.
 guest-thanks	Дя́кую!	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 olena-offer	Будь ла́ска!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 welcome-thanks	Дя́кую!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-welcome-reply	Будь ла́ска!	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+welcome-reply	Будь ла́ска!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 olena-this-is-mum	Це ма́ма, а це та́то.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 olena-mum-is-here	Ма́ма тут, а та́то там.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 not-oksana	не Окса́на	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
@@ -43,6 +43,6 @@ conversation-lesson-02-picture	Це село́. А це? Це мак.	computer-L
 conversation-lesson-02-not-a-cat	Це кіт? Ні, це не кіт.	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 conversation-lesson-02-evening	Це сік? Так, це сік. А це? Це не сік. Це кіт!	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 conversation-lesson-02-glass-of-juice	Приві́т! Приві́т! Сік? Так, будь ла́ска! Дя́кую! Будь ла́ска!	computer-Leda and computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-conversation-lesson-02-welcome	Дя́кую! Будь ла́ска!	computer-Puck and computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+conversation-lesson-02-welcome	Дя́кую! Будь ла́ска!	computer-Puck and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 conversation-lesson-02-olena-parents	Це ма́ма, а це та́то. Ма́ма тут, а та́то там.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 metro-word	метро́	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	none exists	Lesson 1 owns the file. Anna Ohoiko’s word was clipped from running speech. The Commons take failed the listening check.

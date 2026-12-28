@@ -96,7 +96,7 @@ describe('A1 lesson 2: words and voices', () => {
   test('defect class: a line of a conversation is said in the voice of another person, or has no English beside it', () => {
     const rows = blocks.flatMap((block) => ('table' in block && !block.head ? block.table : [])).filter(([, said]) => said.startsWith('{'));
     expect(rows.length).toBeGreaterThan(10);
-    const cast: Record<string, string> = { Olena: 'Leda', Nina: 'Gacrux', Dad: 'Puck', Someone: 'Puck', You: 'Gacrux' };
+    const cast: Record<string, string> = { Olena: 'Leda', Nina: 'Gacrux', Dad: 'Puck', Someone: 'Puck', You: 'Leda' };
     for (const [speaker, said, english] of rows) {
       const recording = recordings[said.slice(1, -1) as data.Key];
       expect(recording.voice, said).toBe(`computer-${cast[speaker]}`);

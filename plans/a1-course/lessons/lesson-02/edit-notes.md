@@ -165,7 +165,7 @@ Lines of `plan.md` that this makes out of date, as under “Corrections to the p
 
 ## Edition 1.1: whole conversations
 
-Each replay uses the same take as its individual lines. Nina speaks with Gacrux, including the learner’s part at Olena’s table. The other speaker is Leda there and Puck at the door. The two introductions and the two lines about the cat stay in their original order. The new page gives the printed examples and the choices their own recordings.
+Each replay uses the same take as its individual lines. Nina speaks with Gacrux, including the learner’s part at Olena’s table. The other speaker is Leda there. At the door Puck is the man, and Leda says the learner’s reply: beside a man’s voice Gacrux came out as a man. The two introductions and the two lines about the cat stay in their original order. The new page gives the printed examples and the choices their own recordings.
 
 | Before | Now |
 | --- | --- |
@@ -197,4 +197,4 @@ Each replay uses the same take as its individual lines. Nina speaks with Gacrux,
 | — | \| Someone \| Дя́кую! \| Thank you! \| |
 | — | \| You \| Будь ла́ска! \| You’re welcome! \| |
 | People read the single words and the phrases in the word list. Anna Ohoiko of Ukrainian Lessons reads most of them. They come from her pages about essential words and phrases (“Thank you!”, “Please”, “You’re welcome!”, “yes”, “Hi!”), places (“there”, village, “here”, metro, bank), food (juice), language (“this”), family (mum, dad), the seasons (summer) and animals (cat). The letter videos are hers too. | People read the words and phrases in the word list. Anna Ohoiko of Ukrainian Lessons reads most of them. They come from her pages about essential words and phrases (“Thank you!”, “Please”, “You’re welcome!”, “yes”, “Hi!”), places (“there”, village, “here”, bank), food (juice), language (“this”), family (mum, dad), the seasons (summer) and animals (cat). The letter videos are hers too. |
-| Some of the sentences are read by three computer-made voices from Google Gemini, called Leda, Zephyr and Puck. | The conversations use computer-made voices from Google Gemini. Leda speaks for Olena and tells the story. Gacrux is Nina and reads your lines. Puck is Dad and the man at the door. Zephyr reads the café order. Leda also reads the word for the metro. |
+| Some of the sentences are read by three computer-made voices from Google Gemini, called Leda, Zephyr and Puck. | The conversations use computer-made voices from Google Gemini. Leda speaks for Olena, tells the story and reads your reply at the door. Gacrux is Nina and reads your lines at Olena’s table. Puck is Dad and the man at the door. Zephyr reads the café order. Leda also reads the word for the metro. |

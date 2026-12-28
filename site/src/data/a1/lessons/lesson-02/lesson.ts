@@ -29,6 +29,8 @@ const line = (voice: Computer) => (uk: string, en: string): Recording => ({ uk, 
 const story = line('computer-Leda');
 const olena = line('computer-Leda');
 const nina = line('computer-Gacrux');
+/** Beside a man, Gacrux came out as a man, so Leda says the learner’s reply at the door. */
+const you = line('computer-Leda');
 const café = line('computer-Zephyr');
 const dad = line('computer-Puck');
 
@@ -57,7 +59,7 @@ export const own = {
   'olena-juice': olena('Сік?', 'Juice?'),
   'you-yes-please': nina('Так, будь ла́ска!', 'Yes, please!'),
   'welcome-thanks': dad('Дя́кую!', 'Thank you!'),
-  'welcome-reply': nina('Будь ла́ска!', 'You’re welcome!'),
+  'welcome-reply': you('Будь ла́ска!', 'You’re welcome!'),
   'not-oksana': story('не Окса́на', 'not Oksana'),
   'mum-photo': olena('Це ма́ма.', 'This is Mum.'),
   'yes-cat': olena('Так, це кіт.', 'Yes, this is a cat.'),
@@ -478,7 +480,7 @@ export const lesson: Lesson = {
     text: [
       `People read the words and phrases in the word list. Anna Ohoiko of [Ukrainian Lessons](${anna}) reads most of them. They come from her pages about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
       `Two people recorded words for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Nicolas Vion made these recordings with them. All these recordings were trimmed for the lesson.`,
-      `The conversations use computer-made voices from [Google Gemini](${gemini}). Leda speaks for Olena and tells the story. Gacrux is Nina and reads your lines. Puck is Dad and the man at the door. Zephyr reads the café order. Leda also reads the word for the metro.`,
+      `The conversations use computer-made voices from [Google Gemini](${gemini}). Leda speaks for Olena, tells the story and reads your reply at the door. Gacrux is Nina and reads your lines at Olena’s table. Puck is Dad and the man at the door. Zephyr reads the café order. Leda also reads the word for the metro.`,
       `The five lines in exercise 10 are the unchanged recording from [PodorozhiUA](${recordings.podorozhi.source}) by Alla Nedashkivska and Olena Sivachenko ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)).`,
       `The cat sits on [a painted chest](${honchar}2964) used in the Chernivtsi region. The windmill follows [a decorated egg](${honchar}1083) from Novyi Dorohyn. Both are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
     ],
