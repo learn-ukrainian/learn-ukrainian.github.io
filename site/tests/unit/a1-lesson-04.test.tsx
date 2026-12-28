@@ -9,8 +9,9 @@ import { QuizQuestion } from '@site/src/components/Quiz';
 import TypeWords from '@site/src/components/TypeWords';
 import { UnjumbleQuestion } from '@site/src/components/Unjumble';
 import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
-import { exercises, keyboard, lesson, own, recordings } from '@site/src/data/a1/lessons/lesson-04/lesson';
-import { parseProse } from '@site/src/trail-post/lesson/lesson';
+import { exercises, keyboard, lesson, recordings } from '@site/src/data/a1/lessons/lesson-04/lesson';
+import { parseProse, soundsForEveryText } from '@site/src/trail-post/lesson/lesson';
+import { soundsForBlock } from '@site/src/trail-post/lesson/texts';
 
 /**
  * What scripts/a1_course/check.py cannot see in the built page of lesson 4: what happens after a click and the shape of
@@ -36,14 +37,20 @@ beforeEach(() => { play.mockClear(); });
 afterEach(cleanup);
 
 describe('A1 lesson 4: recordings', () => {
-  test('defect class: a recording is missing, unused, joined from pieces or uncredited', () => {
+  test('defect class: a local recording is unlisted, unused, joined from pieces or uncredited', () => {
     const files = readdirSync(resolve(__dirname, '../../public/audio/a1/lesson-04')).sort();
-    expect(Object.keys(own).map((key) => `${key}.mp3`).sort()).toEqual(files);
-    const used = new Set([...strings(blocks), ...prose.flatMap((text) => parseProse(text, lesson.sounds)).flatMap(strings)].filter((text) => text.startsWith('/audio/')));
-    for (const [key, recording] of Object.entries(recordings)) {
-      expect(recording, key).not.toHaveProperty('parts');
-      expect(used, key).toContain(`/audio/a1/lesson-0${key in own ? 4 : 1}/${key}.mp3`);
+    const aloud = soundsForEveryText(lesson);
+    expect(aloud).toBeTruthy();
+    const used = new Set([
+      ...strings(blocks),
+      ...prose.flatMap((text) => parseProse(text, lesson.sounds, aloud || undefined)).flatMap(strings),
+      ...blocks.flatMap((block) => 'exercise' in block ? soundsForBlock(block, aloud || []).map(({ url }) => url) : []),
+    ]);
+    for (const file of files) {
+      expect(recordings, file).toHaveProperty([file.replace(/\.mp3$/, ''), 'source']);
+      expect(used, file).toContain(`/audio/a1/lesson-04/${file}`);
     }
+    for (const recording of Object.values(recordings)) expect(recording).not.toHaveProperty('parts');
     for (const { statement, sound, pictureWord, isTrue, image } of exercises.isItTrue) {
       const words = statement.replace(/\.$/, '').split(' ');
       expect(words.includes(pictureWord ?? sound.text) !== words.includes('не'), statement).toBe(isTrue);
@@ -55,17 +62,48 @@ describe('A1 lesson 4: recordings', () => {
       }
       expect(Object.values(lesson.sounds)).toContainEqual(sound);
     }
-    const names = { anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', tohaomg: 'Tohaomg', 'computer-Leda': 'Leda', 'computer-Puck': 'Puck' };
-    for (const { voice } of Object.values(recordings)) expect(lesson.credits.text.join(' ')).toContain(names[voice]);
+    const names = { anna: 'Anna Ohoiko' };
+    for (const { voice } of Object.values(recordings)) {
+      const readers = voice.startsWith('computer-') ? voice.split(' and ').map((part) => part.replace('computer-', '')) : [names[voice as keyof typeof names]];
+      for (const reader of readers) expect(lesson.credits.text.join(' ')).toContain(reader);
+    }
   });
 
-  test('defect class: a rejected take still plays, or its line disappears from print', () => {
-    const lines = prose.flatMap((text) => parseProse(text, lesson.sounds));
-    const printed = lines.flatMap((token) => token.type === 'text' ? [token.text] : []).join(' ');
-    expect(printed).toContain('Приві́т! Як спра́ви?');
-    expect(printed).toContain('Де Андрі́й?');
-    expect(lines).not.toContainEqual(expect.objectContaining({ type: 'sound', sound: expect.objectContaining({ text: 'Приві́т! Як спра́ви?' }) }));
-    expect(lines).not.toContainEqual(expect.objectContaining({ type: 'sound', sound: expect.objectContaining({ text: 'Де Андрі́й?' }) }));
+  test('defect class: the shop table and practice disagree about who greets first or which take they play', () => {
+    const shop = lesson.parts.find(({ id }) => id === 'shop')!;
+    const table = shop.blocks.find((block) => 'table' in block)!;
+    const practice = shop.blocks.find((block) => 'exercise' in block && block.exercise.kind === 'talk');
+    if (!practice || !('exercise' in practice) || practice.exercise.kind !== 'talk') throw new Error('Shop practice is missing');
+
+    expect(table.table[0][0]).toBe('Shop assistant');
+    expect(practice.exercise.exchanges?.[0].speaker).toBe('Shop assistant');
+    expect(table.conversation?.url).toMatch(/\/conversation-lesson-04-shop\.mp3$/);
+    expect(practice.exercise.conversation).toEqual(table.conversation);
+    expect(table.table.map((row) => {
+      const line = parseProse(row[1], lesson.sounds)[0];
+      return line.type === 'sound' ? line.sound : undefined;
+    })).toEqual(practice.exercise.exchanges?.map(({ audioUrl, text }) => ({ url: audioUrl, text })));
+  });
+
+  test('defect class: a whole conversation can be played before each of its lines had its own button and its meaning', () => {
+    const talks = blocks.flatMap((block, at) => ('table' in block && block.conversation ? [{ block, at }] : []));
+    expect(talks).toHaveLength(2);
+    const aloud = soundsForEveryText(lesson) || undefined;
+    for (const { block, at } of talks) {
+      const before = blocks.slice(0, at).flatMap((earlier) => ('p' in earlier ? [parseProse(earlier.p, lesson.sounds, aloud)] : []));
+      for (const row of block.table) {
+        const line = parseProse(row[1], lesson.sounds)[0];
+        if (line.type !== 'sound') throw new Error(`${row[1]} is no recording`);
+        const places = before.flatMap((tokens) => tokens.flatMap((token, index) => (
+          token.type === 'sound' && token.sound.url === line.sound.url ? [tokens[index + 1]] : [])));
+        expect(places, line.sound.text).not.toHaveLength(0);
+        const known = [recordings['dobryi-den'], recordings['do-pobachennia']].some(({ uk }) => uk === line.sound.text);
+        const explained = places.some((next) => next?.type === 'text' && /^\s(?:means )?“[^”]+[.?!]”/.test(next.text));
+        expect(known || explained, `${line.sound.text} has no meaning beside it`).toBe(true);
+      }
+      const exercise = blocks.findIndex((other) => 'exercise' in other && other.exercise.kind === 'talk' && other.exercise.conversation === block.conversation);
+      if (exercise >= 0) expect(exercise).toBeGreaterThan(at);
+    }
   });
 
   test('defect class: a mark in the text, a table or a caption is shown raw', () => {
@@ -108,8 +146,8 @@ describe('A1 lesson 4: every exercise can be solved', () => {
       }
       if (exercises.passage.includes(item)) {
         const passage = lesson.parts.find(({ id }) => id === 'names')!;
-        const lines = passage.blocks.flatMap((block) => 'p' in block ? parseProse(block.p, lesson.sounds) : []);
-        expect(lines).toContainEqual({ type: 'sound', sound: item.sounds[0] });
+        const lines = passage.blocks.flatMap((block) => 'p' in block ? parseProse(block.p, lesson.sounds, soundsForEveryText(lesson) || undefined) : []);
+        expect(lines).toContainEqual(expect.objectContaining({ type: 'sound', sound: item.sounds[0] }));
         expect(item.sounds[0].text).toMatch(/\s/);
       }
       unmount();

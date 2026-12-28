@@ -192,13 +192,14 @@ def _table_faults(
     topics = teaching(row)
     # Alphabet examples are introduced with a meaning before the vocabulary lesson.
     presented = {lemma for text in shown for lemma in lemmas(text)} if "letters" in topics else set()
+    known_forms = {plain(word) for word in words(topics.get("known phrases", ""))}
     small = {plain(word) for word in places if word[0].islower()}
     for word, place in places.items():
         fact, known = facts["words"][plain(word)], lemmas(word)
         lesson = min((taught[lemma] for lemma in known if lemma in taught), default=None)
         # “Роман” is a man, “роман” is a novel
         is_name = plain(word) not in small and (fact.get("name") == "always" or (lesson is None and "name" in fact))
-        if not fact["lemmas"] or is_name or known & presented:
+        if not fact["lemmas"] or is_name or known & presented or plain(word) in known_forms:
             continue
         if "review" in topics and lesson == page.lesson:
             yield place, f"“{plain(word)}” is new in a review"

@@ -31,8 +31,9 @@ skill: inside a bound attempt it receives only the rendered prompt's exact bytes
 
 ## Who may review
 
-- The seat of record is a GPT or Gemini seat with the `sources` MCP (rules core P2, Ukrainian
-  review), never Claude, and never the lesson writer's family. The recorder reads the writer from
+- The first seat is a GPT or Gemini seat with the `sources` MCP (rules core P2, Ukrainian
+  review), never Claude, and never the lesson writer's family. Claude Opus takes only the second
+  seat described under "Failures, budgets and samples". The recorder reads the writer from
   `lesson-<n>.writer.yaml` and refuses a same-family reviewer (`same_family_review`).
 - Pick the concrete seat from the live routing rules (`model-assignment.md`, the model catalog),
   not from this file. A seat that cannot record Sources calls in its attempt ledger is not a
@@ -254,10 +255,9 @@ skill: inside a bound attempt it receives only the rendered prompt's exact bytes
   regenerations per module, counted by module slug and lesson number. `record` and `fixloop`
   enforce them; never reset them.
 - One lesson in ten also gets a second-seat review from a third family on the same manifest,
-  recorded with `record --second-seat`. **Check the pairing before dispatching the primary
-  review of a sampled lesson.** Only GPT and Gemini may review Ukrainian, so a lesson written by
-  one of them and reviewed by the other has no eligible second seat (#13466). Stop and escalate
-  that pairing to claude-cto before any paid attempt.
+  recorded with `record --second-seat`. When GPT wrote the lesson and Gemini reviewed it, or the
+  other way round, that seat is Claude Opus on its native route with the `sources` MCP
+  (`CLAUDE-UK-REVIEW-1129`, #13466). The first seat stays with GPT or Gemini.
 - A seeded or clean measurement lesson is recorded with `record --seed-id seed-<id>` or
   `clean-<id>`. It never enters the fix loop.
 

@@ -12,6 +12,10 @@ status: held reading copy, not published
 
 *Софійський собор у Києві · Київська Русь, XI–XIII століття, і пізніші голоси*
 
+![Софійський собор у Києві: білі стіни, зелені й золоті бані з хрестами під хмарним небом, навколо — осінні дерева.](render/cover.jpg)
+
+Софійський собор у Києві сьогодні: теперішнього зовнішнього вигляду храм набув уже після доби Київської Русі, [під час пізніших перебудов][rebuild]. Фото: [Rbrechko][cover], жовтень 2017 року, [CC BY-SA 4.0][ccbysa4], обрізано й зменшено.
+
 Княгиня купила землю. Серед свідків були Яким, Степко, Данило, Марко та ще ціла низка людей. Як звали саму княгиню? На стіні Софійського собору в Києві для їхніх імен місце знайшлося. Для її власного імені — ні.
 
 > [1 · Напис 88, рядки 3–10][r88] · Імена свідків. Покупницю в рядку 3 записано «Всеволожаа», у перекладі — «Всеволодова».
@@ -413,6 +417,9 @@ status: held reading copy, not published
 [i2100p]: https://data.dh.gu.se/saintsophia/korniienkoimages/Korniienko_v101_159_1_photo_307.png
 [i2100d]: https://data.dh.gu.se/saintsophia/korniienkoimages/Korniienko_v101_159_1_drawing_307.png
 [i2781p]: https://data.dh.gu.se/saintsophia/korniienkoimages/Korniienko_v101_140_1_photo_320.png
+[rebuild]: https://sofiia-kyivska.ua/audioguide/ukr/4/
+[cover]: https://commons.wikimedia.org/wiki/File:80-391-0151_Kyiv_St.Sophia%27s_Cathedral_RB_18_2_(cropped).jpg
+[ccbysa4]: https://creativecommons.org/licenses/by-sa/4.0/
 [onuph]: https://commons.wikimedia.org/wiki/File:St._Onuphrius_-_Google_Art_Project.jpg
 [tombpic]: https://commons.wikimedia.org/wiki/File:Sarcophagus_of_Yaroslav_the_Wise.jpg
 [khorypic]: https://commons.wikimedia.org/wiki/File:Хори_(податі)_собору.jpg
