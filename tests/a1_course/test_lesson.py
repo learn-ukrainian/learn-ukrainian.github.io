@@ -44,6 +44,7 @@ def row(speaker: str, name: str, text: str, english: str = "<td>English</td>") -
         (("computer-Puck", "computer-Leda", "tohaomg"), "Andrii speaks with 2 voices: computer-Puck, tohaomg"),
         (("computer-Puck", "computer-Puck", "computer-Puck"), "Andrii and Nina speak with the same voice: computer-Puck"),
         (("anna", "halia", "anna"), "the voice anna does not fit Andrii"),
+        (("computer-Gacrux", "computer-Leda", "computer-Gacrux"), "the voice computer-Gacrux does not fit Andrii"),
         (("tohaomg", "computer-Puck", "tohaomg"), "the voice computer-Puck does not fit Nina"),
     ],
 )
@@ -110,11 +111,12 @@ def test_a_table_of_words_is_no_conversation(tmp_path: Path) -> None:
     assert gaps(tmp_path, body, a={"voice": "anna"}, b={"voice": "anna"}) == []
 
 
-def test_only_the_three_google_voices_of_the_course_speak(tmp_path: Path) -> None:
-    """Defect class: a lesson brings a fourth Google voice that no other lesson has."""
+def test_only_the_google_voices_of_the_course_speak(tmp_path: Path) -> None:
+    """Defect class: the course refuses Gacrux or accepts an unapproved Google voice."""
     found = gaps(tmp_path, "", a={"source": sound.GEMINI, "voice": "computer-Kore"})
-    assert found == ["“computer-Kore” is no voice of the course (computer-Leda, computer-Puck, computer-Zephyr)"]
-    assert gaps(tmp_path, "", a={"source": sound.GEMINI, "voice": "computer-Leda"}) == []
+    assert len(found) == 1 and "computer-Kore" in found[0]
+    for name in ("Leda", "Puck", "Zephyr", "Gacrux"):
+        assert gaps(tmp_path, "", a={"source": sound.GEMINI, "voice": f"computer-{name}"}) == []
 
 
 @pytest.mark.site_toolchain
