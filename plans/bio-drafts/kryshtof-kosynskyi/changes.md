@@ -75,3 +75,32 @@ Gemini compared each statement of the page with its cited source. Claude Opus 5.
 Remarks about how the page was made are gone from the page.
 
 Gemini's review of the page added three corrections: «пів року» in two words and «Бельський» (Правопис 2019, § 36 and § 144); the card on Vyshnevetskyi's letter now says that his own men killed the hetman, because «його ж люди» could mean Kosynskyi's; the note on relatives has the same heading as the list.
+
+## Before the source comparison and the first full teacher reading, 28 December 2026
+
+Order #14751. Claude Opus 5.6 repaired only what a script, a dictionary or an opened source shows. Another model compares the page next.
+
+**Links.** All 61 addresses were opened. None was dead. One leads elsewhere now, see the table.
+
+**«й» after й, я, ю, є, ї** became «і» (Правопис 2019, § 24, item 4) in 1 place: «козаками довелося й князеві, і». No «у» or «в» beside them had to change (§ 23). Left as they were: «Поросю, і зза неї й пішла біда.»» (quotation); «короля. Розумію й те, що за одного» («й» means “also”); «відповіді немає й досі. Просять» («й досі» is a particle); ««без стріляння й без пролиття» (quotation); «середа. У місті є й пам’ятний знак» («й» means “also”).
+
+**Teacher reading of 25 December.** Neither the drafts nor the tickets hold an open point for this page. The one correction of that day (number 119, paragraph 1) has been on the page since #14553.
+
+**`additions.md`** is new: each added or changed fact beside the words of its source. While the rows were written, these places turned out to say more than their source, and were corrected:
+
+| Place | Was | Is now | Reason |
+| --- | --- | --- | --- |
+| 17b | історики сперечаються досі. | історики пояснюють по-різному. | Грушевський (т. VII, розд. IV, стор. 1) бачить на початку особисту зачіпку ватажка, Леп’явко (1994, № 4, с. 125) — несплату грошей. Про суперечку, що триває й тепер, жоден не пише. |
+| 20d | доганяючи чоловіка своєї сестри, ніхто не записав. | доганяючи чоловіка своєї сестри, князів лист не каже. | Лист від 30 травня (Тесленко, с. 116) повідомляє тільки, що Кирик ішов першим. Жодне джерело не каже, що таких записів немає ніде. |
+| 26c | Про травневу угоду, про сукно й гроші в цьому листі ані слова. | Про травневу угоду, про обіцяні сукно й гроші в цьому листі ані слова. | У тому самому жовтневому листі (Тесленко, с. 121) князь пише про гроші від короля, які привіз Претвич. Мовчить він про травневу обіцянку. |
+| 34e | Невідомо. | З цих двох паперів цього не видно. | Жовтневий лист (Тесленко, с. 120) згадує розбиту комору, але не скриньку, а скарга (АЮЗР, с. 32) ставить 29 грудня. Жодне джерело не каже, що відповіді немає. |
+| 57c | Звідти вони вбили понад двісті коней. | Звідти, за переказом історика Сергія Леп’явка, вони вбили понад двісті коней. | Леп’явко (1994, № 5, с. 119, прим. 19) посилається для цього числа на один архівний лист. Ані Чешинський, ані Пекалід, ані Грушевський двохсот коней не називають. |
+| opening.2 | Обличчя скульптор уявив, бо справжнього ми не знаємо | Прижиттєвого портрета Косинського ми не знайшли | Опис світлини у Вікісховищі говорить лише про пам’ятний знак. Про обличчя чи портрет не пишуть ні ЕІУ, ні Грушевський, ні Леп’явко. |
+| pictures.16 | Обличчя на ній уявне | Прижиттєвого портрета Косинського ми не знайшли | Дані про марку називають видавця, дату й тему. Звідки художник узяв обличчя, там не сказано. |
+| family.8 | Чи були вони в Криштофа й Маруші, невідомо. | Відомостей про них ми не знайшли. | Стаття ЕІУ «Ружинські» називає Марушу дружиною Косинського й про дітей не каже нічого. Так само мовчать Грушевський і Леп’явко. |
+| visit.6 | Де саме було поле бою, невідомо. | Де саме було поле бою, ми не з’ясували. | Леп’явко (1994, № 5, с. 119) і Грушевський (стор. 1) пишуть про поле біля П’ятки й не кажуть, що місце невідоме. |
+| exercises.34 | Він пише за свіжими слідами. | Він пише як учасник. | У листі від 23 травня («Listy», с. 26–28) князь пише «ми зійшлися з неприятелем», але не каже, коли це було. |
+| visit.5 link | https://shevchenko-museum.com.ua/ | https://web.archive.org/web/20240616230407/https://shevchenko-museum.com.ua/ | The site of the reserve opens but advertises casinos. No other address of it was found, so the link leads to a copy of 16 June 2024 without advertising. Hours must be asked elsewhere. |
+| sources1.7 | Бій був 2 лютого, тож історики беруть десяте. | Бій був 2 лютого. Історики беруть десяте. | Грушевський (т. VII, розд. IV, стор. 1) і Леп’явко (1994, № 5, с. 119) подають 10 лютого без пояснення, чому не перше. |
+
+**Declined.** Paragraph 13, «Набраним людям так і не заплатили»: Леп’явко (2019, p. 65) says that the volunteers got neither pay nor compensation. The royal money of autumn 1591 went to the Cossacks.

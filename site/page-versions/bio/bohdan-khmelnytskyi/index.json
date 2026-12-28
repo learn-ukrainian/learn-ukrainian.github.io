@@ -3,9 +3,17 @@
   "page": "bio/bohdan-khmelnytskyi",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "3b50cd19370dddb3c053e2b8b024ce11a3c58d177c1c40e63866b2350b45cda7"
+    "date": "2026-12-28",
+    "change": "Виправили сполучник «й» на «і» в одинадцяти місцях, а перемир’я 1656 року назвали Віленським.",
+    "sha256": "c53dff666c190f0c3b77e6b4cb3c15eb5b27840a6f7ff5c16120f9e6fd1995de"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "3b50cd19370dddb3c053e2b8b024ce11a3c58d177c1c40e63866b2350b45cda7",
+      "state": "former"
+    }
+  ]
 }

@@ -56,3 +56,21 @@ These are now in «Де розходяться свідчення» or in the no
 ## Language
 
 All word forms went through VESUM. It lacks only names, words inside old quotations and abbreviations. Stress marks are from ULIF. The source of each meaning is on its card. The check for calques gave no finding that fits the context. Old quotations keep the spelling of their editions.
+
+## Before the source comparison and the first full teacher reading, 28 December 2026
+
+Order #14751. Claude Opus 5.6 repaired only what a script, a dictionary or an opened source shows. Another model compares the page next.
+
+**Links.** All 60 addresses were opened. None was dead.
+
+**«й» after й, я, ю, є, ї** became «і» (Правопис 2019, § 24, item 4) in 11 places: «українською, польською й латинською»; «повстанці розійшлися й видали свого»; «бо не готувався й не сповідався.»; «Джалалій розгнівався й пішов»; «польського короля й московського»; «дні, з музикою й гарматами. Та»; «Держак із кулькою й китицею з»; «Південна Італія й»; «Слова про шаблю й козацьку матір.»; «подібні оповідання й вважав їх»; «голеною головою й вусами тримає». No «у» or «в» beside them had to change (§ 23). Left as they were: «— Тобою... й іншими з» (quotation); «с. 109: «Тобою… й іншими з» (quotation); «загальне розгрішеннє й» (quotation); ««нарештї загнївав ся й пішов» (quotation).
+
+**Teacher reading of 25 December.** Neither the drafts nor the tickets hold an open point for this page.
+
+**`additions.md`** was renewed: its rows had been written before the last corrections of the page. While the rows were written, these places turned out to say more than their source, and were corrected:
+
+| Place | Was | Is now | Reason |
+| --- | --- | --- | --- |
+| 113b | 1656 року Москва замирилася з Річчю Посполитою під Вільном. | 1656 року Москва уклала з Річчю Посполитою Віленське перемир’я. | Сказане правдиве, крім місця: усі відкриті джерела пишуть «у Вільно» чи «Віленське перемир’я»; «під Вільном» не стоїть у жодному. ЕІУ, «Хмельницький Богдан», стаття без сторінок. Якщо «під Вільном» лишити, у примітку 113 треба додати джерело, яке так каже. |
+| years.40 | Москва замирилася з Річчю Посполитою під Вільном. | Москва уклала з Річчю Посполитою Віленське перемир’я. | Сказане правдиве, крім місця: усі відкриті джерела пишуть «у Вільно» чи «Віленське перемир’я»; «під Вільном» не стоїть у жодному. ЕІУ, «Хмельницький Богдан», стаття без сторінок. Те саме місце, що в 113b. |
+| world.6 | Москва й Річ Посполита уклали перемир’я під Вільном. | Москва й Річ Посполита уклали Віленське перемир’я. | Сказане правдиве, крім місця: усі відкриті джерела пишуть «у Вільно» чи «Віленське перемир’я»; «під Вільном» не стоїть у жодному. Примітка до цього рядка теж цитує «у Вільно» (ЕІУ, «Хмельницький Богдан»). Те саме місце, що в 113b. |
