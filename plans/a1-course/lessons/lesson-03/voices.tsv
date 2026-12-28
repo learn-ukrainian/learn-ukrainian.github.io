@@ -8,19 +8,19 @@ a-tse-dmytro	А це Дмитро́?	Gacrux	https://ai.google.dev/gemini-api/doc
 a-tse-khto	А це хто?	Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 check-a-de-dmytro	А де Дмитро́?	Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 check-vin-tut	Він тут.	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-conversation-lesson-03-knock	Хто там? Це Ві́ра!	Nina: Gacrux, Vira: Sulafat	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-conversation-lesson-03-names	Як тебе́ зва́ти? Мене́ зва́ти Ні́на. Ду́же приє́мно!	Vira: Sulafat, Nina: Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-conversation-lesson-03-next-de-ivan	А де Іва́н? Він тут.	Nina: Gacrux, Olena: Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-conversation-lesson-03-next-ivan	Хто це? Це Іва́н.	Nina: Gacrux, Olena: Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-conversation-lesson-03-next-oksana	Це Окса́на. А це хто?	Olena: Leda, Nina: Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-conversation-lesson-03-next-pavlo	Це Павло́? Ні, це не Павло́. Це Дмитро́.	Nina: Gacrux, Olena: Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-conversation-lesson-03-next-vira	А де Ві́ра? Вона́ там.	Nina: Gacrux, Olena: Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-conversation-lesson-03-photo	Хто це? Це Ві́ра. А це хто? Це Павло́. А це Дмитро́? Ні, це не Дмитро́. Це Іва́н. А де Дмитро́? Він там. А Окса́на? Вона́ тут.	Nina: Gacrux, Olena: Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-conversation-lesson-03-selfie	Три, два, оди́н! А де кіт? Він там!	Olena: Leda, Nina: Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-conversation-lesson-03-tail	А це хто? Це кіт!	Nina: Gacrux, Olena: Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-conversation-lesson-03-where-dmytro	А де Дмитро́? Він тут.	Nina: Gacrux, Olena: Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-conversation-lesson-03-you-and-vira	Приві́т! Приві́т! Як тебе́ зва́ти? Мене́ зва́ти … Ду́же приє́мно! Хто це? Це Павло́. А де Дмитро́? Він там.	Vira: Sulafat, You: Puck	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
-conversation-lesson-03-your-name	Як тебе́ зва́ти? Мене́ зва́ти …	Friend: Leda, You: Puck	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+conversation-lesson-03-knock	Хто там? Це Ві́ра!	computer-Gacrux and computer-Sulafat	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+conversation-lesson-03-names	Як тебе́ зва́ти? Мене́ зва́ти Ні́на. Ду́же приє́мно!	computer-Sulafat and computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+conversation-lesson-03-next-de-ivan	А де Іва́н? Він тут.	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+conversation-lesson-03-next-ivan	Хто це? Це Іва́н.	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+conversation-lesson-03-next-oksana	Це Окса́на. А це хто?	computer-Leda and computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+conversation-lesson-03-next-pavlo	Це Павло́? Ні, це не Павло́. Це Дмитро́.	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+conversation-lesson-03-next-vira	А де Ві́ра? Вона́ там.	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+conversation-lesson-03-photo	Хто це? Це Ві́ра. А це хто? Це Павло́. А це Дмитро́? Ні, це не Дмитро́. Це Іва́н. А де Дмитро́? Він там. А Окса́на? Вона́ тут.	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+conversation-lesson-03-selfie	Три, два, оди́н! А де кіт? Він там!	computer-Leda and computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+conversation-lesson-03-tail	А це хто? Це кіт!	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+conversation-lesson-03-where-dmytro	А де Дмитро́? Він тут.	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+conversation-lesson-03-you-and-vira	Приві́т! Приві́т! Як тебе́ зва́ти? Мене́ зва́ти … Ду́же приє́мно! Хто це? Це Павло́. А де Дмитро́? Він там.	computer-Sulafat and computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
+conversation-lesson-03-your-name	Як тебе́ зва́ти? Мене́ зва́ти …	computer-Leda and computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 de-ivan	Де Іва́н?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 de-vin	Де він?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.
 de-vona	Де вона́?	Leda	https://ai.google.dev/gemini-api/docs/speech-generation			Recording pending.

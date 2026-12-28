@@ -142,11 +142,10 @@ const takeFile = (name: Take) => `conversation-lesson-03-${name}`;
 const takeText = (name: Take) => takes[name].map((key) => lineRecordings[key].uk).join(' ');
 const conversation = (name: Take): ItemSound => ({ url: `/audio/a1/lesson-03/${takeFile(name)}.mp3`, text: takeText(name) });
 
-/** The first speaker supplies the voice for readers of the single-voice field. Each turn keeps its own voice. */
+/** A whole take names both voices, the first speaker first, as voices.tsv and recordings.tsv do. */
 const wholeRecordings = Object.fromEntries((Object.keys(takes) as Take[]).map((name) => [
   takeFile(name),
-  { uk: takeText(name), voice: lineRecordings[takes[name][0]].voice, source: google,
-    voices: [...new Set(takes[name].map((key) => lineRecordings[key].voice))] },
+  { uk: takeText(name), voice: [...new Set(takes[name].map((key) => lineRecordings[key].voice))].join(' and '), source: google },
 ]));
 
 export const recordings = { ...lineRecordings, ...wholeRecordings };
