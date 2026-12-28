@@ -57,9 +57,11 @@ def _unchanged(root: Path, path: Path, files: dict[str, str], facts: dict[str, A
         if previous != path.read_bytes():
             return False
         inputs = [*paths, *borrowed]
-        changed = git("diff", "--name-only", "--no-renames", base, "--", *inputs)
-        extra = git("ls-files", "--others", "--exclude-standard", "--", *inputs)
-        for name in (changed + extra).decode().splitlines():
+        changed = git("diff", "-z", "--name-only", "--no-renames", base, "--", *inputs)
+        extra = git("ls-files", "-z", "--others", "--exclude-standard", "--", *inputs)
+        for name in (changed + extra).decode().split("\0"):
+            if not name:
+                continue
             if name not in borrowed:
                 return False
             old = git("show", f"{base}:{name}").decode()
