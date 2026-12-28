@@ -1,14 +1,16 @@
 """Which model made each computer recording of the A1 course.
 
-plans/a1-course/recordings.tsv has one row for each file. A row belongs to the exact file (``sha256``): a new recording
-under an old name needs a new row, so nobody can publish one without naming its model.
+Each lesson's recordings.tsv has one row for each computer recording in its audio folder. A row belongs to the exact
+file (``sha256``): a new recording under an old name needs a new row, so nobody can publish one without naming its model.
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import csv
 import hashlib
+import io
 import json
 import re
 import sys
@@ -19,14 +21,20 @@ from typing import Any
 
 from scripts.a1_course.course import COURSE
 from scripts.a1_course.page import Fault, Page
-from scripts.a1_course.sound import COMPUTER_SOURCES
+from scripts.a1_course.sound import COMPUTER_SOURCES, GEMINI, google_voices, voice_rows
 from scripts.a1_course.sound import recordings as played
+from scripts.curriculum.evidence.lock import atomic_write
 
 ROOT = Path(__file__).resolve().parents[2]
-REGISTER = COURSE / "recordings.tsv"
+LESSONS = COURSE / "lessons"
+REGISTER = "recordings.tsv"
 COLUMNS = ("file", "sha256", "model", "voice", "date", "way", "instruction", "raw_sha256")
 UNKNOWN = "unknown"  # nobody can prove it any more; never allowed for the model
-LESSON = re.compile(r"lesson-\d\d")
+LESSON = re.compile(r"lesson-[0-9]{2}")
+AUDIO_FILE = re.compile(r"audio/a1/(lesson-[0-9]{2})/[^/\t\r\n]+\.mp3")
+TAKE_FILE = re.compile(r"((lesson-[0-9]{2})-[\w-]+)-[0-9]+\.wav")
+# TruffleHog's Phrase access-token detector also matches nearby hexadecimal SHA-256 checksums.
+PHRASE_CHECKSUM = re.compile(rb"phrase.{0,40}[0-9a-f]{64}", re.IGNORECASE | re.DOTALL)
 Row = dict[str, str]
 
 
@@ -34,104 +42,198 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _check_scan(path: Path, data: bytes) -> None:
+    if match := PHRASE_CHECKSUM.search(data):
+        line = data.count(b"\n", 0, match.start()) + 1
+        raise ValueError(
+            f"{path.parent.name}/{path.name}, line {line}: ‘phrase’ is too close to a hexadecimal checksum for the "
+            "secret scan. Use recordings add for a phrase's raw checksum or reword the instruction if it says ‘phrase’."
+        )
+
+
 def read_register(path: Path) -> dict[str, Row]:
     """The rows by file. A register that does not exist has no rows, so every computer recording is refused."""
-    if not path.is_file():
+    try:
+        data = path.read_bytes()
+    except FileNotFoundError:
         return {}
-    with path.open(encoding="utf-8", newline="") as file:
-        reader = csv.DictReader(file, delimiter="\t")
-        if tuple(reader.fieldnames or ()) != COLUMNS:
-            raise ValueError(f"{path.name}: the columns must be {', '.join(COLUMNS)}")
-        rows: dict[str, Row] = {}
-        for row in reader:
-            if None in row or None in row.values():
-                raise ValueError(f"{path.name}, line {reader.line_num}: not {len(COLUMNS)} columns")
-            if row["file"] in rows:
-                raise ValueError(f"{path.name}, line {reader.line_num}: a second row for {row['file']}")
-            rows[row["file"]] = row
-        return rows
+    _check_scan(path, data)
+    reader = csv.DictReader(io.StringIO(data.decode("utf-8"), newline=""), delimiter="\t")
+    label = f"{path.parent.name}/{path.name}"
+    if tuple(reader.fieldnames or ()) != COLUMNS:
+        raise ValueError(f"{label}: the columns must be {', '.join(COLUMNS)}")
+    rows: dict[str, Row] = {}
+    for row in reader:
+        if None in row or None in row.values():
+            raise ValueError(f"{label}, line {reader.line_num}: not {len(COLUMNS)} columns")
+        name = row["file"]
+        if not (audio := AUDIO_FILE.fullmatch(name)) or audio[1] != path.parent.name:
+            raise ValueError(f"{label}, line {reader.line_num}: move {name} to the register of its audio folder")
+        if name in rows:
+            raise ValueError(f"{label}, line {reader.line_num}: a second row for {name}")
+        rows[name] = row
+    return rows
 
 
-def write_register(path: Path, rows: Iterable[Row]) -> None:
-    with path.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, COLUMNS, delimiter="\t", lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(sorted(rows, key=lambda row: row["file"]))
-
-
-def register_faults(page: Page, about: dict[str, dict[str, str]], dist: Path, register: Path) -> list[Fault]:
-    return checked_register(page, about, dist, register)[1]
+def register_bytes(rows: Iterable[Row]) -> bytes:
+    file = io.StringIO(newline="")
+    writer = csv.DictWriter(file, COLUMNS, delimiter="\t", lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(sorted(rows, key=lambda row: row["file"]))
+    return file.getvalue().encode("utf-8")
 
 
 def checked_register(
-    page: Page, about: dict[str, dict[str, str]], dist: Path, register: Path
+    page: Page, about: dict[str, dict[str, str]], dist: Path, lessons: Path
 ) -> tuple[dict[str, Row], list[Fault]]:
     """``about`` comes from ``sound.sources``. Checks the computer recordings that the page plays and every row of the
     lesson's own folder. Recordings by people need no row."""
-    try:
-        rows = read_register(register)
-    except (OSError, ValueError) as error:
-        return {}, [Fault(page.lesson, register.name, f"cannot read the register, so repair {register.name} ({error})")]
     files = [address.removeprefix("/") for address in played(page)]
     computer = {file for file in files if str(about.get(Path(file).stem, {}).get("source")) in COMPUTER_SOURCES}
-    faults = [
-        Fault(page.lesson, f"/{file}", f"is in a computer-made voice and has no row in {register.name}, so add its recording details")
-        for file in sorted(computer - rows.keys())
-    ]
-    own = {file for file in rows if file.startswith(f"audio/a1/lesson-{page.lesson:02d}/")}
-    for file in sorted(own | computer & rows.keys()):
+    own = f"lesson-{page.lesson:02d}"
+    folders = {own} | {match[1] for file in files if (match := AUDIO_FILE.fullmatch(file))}
+    rows: dict[str, Row] = {}
+    faults: list[Fault] = []
+    unreadable = set()
+    for folder in sorted(folders):
+        try:
+            rows.update(read_register(lessons / folder / REGISTER))
+        except (OSError, ValueError) as error:
+            unreadable.add(folder)
+            faults.append(
+                Fault(page.lesson, f"{folder}/{REGISTER}", f"cannot read the register, so repair it ({error})")
+            )
+    for file in sorted(computer - rows.keys()):
+        if Path(file).parent.name not in unreadable:
+            faults.append(
+                Fault(
+                    page.lesson,
+                    f"/{file}",
+                    f"is in a computer-made voice and has no row in {REGISTER}, so add its recording details",
+                )
+            )
+    to_check = {file for file in rows if Path(file).parent.name == own} | (rows.keys() & set(files))
+    voices: dict[str, list[Row]] = {}
+    for file in sorted(to_check):
         row = rows[file]
+        reasons = []
         if row["model"].strip().lower() in ("", UNKNOWN):
-            faults.append(Fault(page.lesson, f"/{file}", f"its row in {register.name} names no model, so identify the model or replace the take"))
+            reasons.append(f"its row in {REGISTER} names no model, so identify the model or replace the take")
         if row["way"].strip() not in {"list", "phrase", "conversation"}:
-            faults.append(Fault(page.lesson, f"/{file}", f"the register gives way “{row['way']}”, so use one unbroken take and enter its way"))
-        if not (dist / file).is_file():
-            faults.append(Fault(page.lesson, f"/{file}", f"has a row in {register.name}, but the file is gone, so restore it or remove the obsolete row"))
-        elif rows[file]["sha256"] != _sha256(dist / file):
-            faults.append(Fault(page.lesson, f"/{file}", f"is not the recording of its row in {register.name}, so restore the take or register the replacement"))
+            reasons.append(f"the register gives way “{row['way']}”, so use one unbroken take and enter its way")
+        audio = dist / file
+        if not audio.is_file():
+            reasons.append(f"has a row in {REGISTER}, but the file is gone, so restore it or remove the obsolete row")
+        elif row["sha256"] != _sha256(audio):
+            reasons.append(
+                f"is not the recording of its row in {REGISTER}, so restore the take or register the replacement"
+            )
+        faults.extend(Fault(page.lesson, f"/{file}", reason) for reason in reasons)
+        item = about.get(Path(file).stem, {})
+        if item.get("source") == GEMINI:
+            faults.extend(_voice_faults(page.lesson, file, item.get("voice", ""), row["voice"], lessons, voices))
     return rows, faults
 
 
+def _voice_faults(
+    lesson: int, file: str, declared: str, registered: str, lessons: Path, voices: dict[str, list[Row]]
+) -> Iterable[Fault]:
+    """For a whole conversation, preserve the spoken order everywhere the voices are credited."""
+    audio = Path(file)
+    if not (audio.stem.startswith("conversation-") or " and " in declared or " and " in registered):
+        return
+    if not google_voices(registered) or registered != declared:
+        yield Fault(
+            lesson,
+            f"/{file}",
+            f"voices ‘{registered}’ in {REGISTER} and ‘{declared}’ in lesson.ts must match; "
+            "for two voices use computer-Leda and computer-Puck, first speaker first",
+        )
+    folder = audio.parent.name
+    if folder not in voices:
+        path = lessons / folder / "voices.tsv"
+        try:
+            voices[folder] = voice_rows(path)
+        except (OSError, ValueError) as error:
+            voices[folder] = []
+            yield Fault(lesson, f"{folder}/{path.name}", f"cannot read the voices ({error})")
+    for row in voices[folder]:
+        if row.get("file") == audio.stem and (speaker := row.get("speaker", "")) != registered:
+            yield Fault(
+                lesson,
+                f"/{file}",
+                f"voice ‘{speaker}’ in voices.tsv does not match ‘{registered}’ in {REGISTER}; use the voices in speaking order",
+            )
+
+
+def _raw_digest(raw: str) -> str:
+    if re.fullmatch(r"[0-9a-f]{64}", raw):
+        encoded = base64.urlsafe_b64encode(bytes.fromhex(raw)).decode("ascii").rstrip("=")
+        return "sha256-b64:" + encoded
+    return raw
+
+
 def take_rows(take: dict[str, Any], public: Path) -> tuple[list[Row], list[str]]:
-    """The rows for the lines of one take of a conversation, and the lines that no published file has. ``take`` is one
-    line of recorded.jsonl: file, model, at, sha256, way, voices, scene and lines."""
-    lesson = LESSON.match(take["file"])
-    if not lesson:
-        raise ValueError(f"{take['file']}: the name does not begin with the lesson, like lesson-04-shop-1.wav")
-    if take["way"] != "one take":
-        raise ValueError(f"{take['file']}: the way is “{take['way']}”, not “one take”")
-    if not take["model"].strip() or take["model"].strip() == UNKNOWN:
+    """The published files of a take and the files that are still absent."""
+    if not (match := TAKE_FILE.fullmatch(take["file"])):
+        raise ValueError(f"{take['file']}: name the take like lesson-04-shop-1.wav")
+    inferred_name, lesson = match.groups()
+    name = take.get("name", inferred_name)
+    lines, voices = take["lines"], take["voices"]
+    kind = take.get("kind", "phrase" if len(lines) == 1 else "conversation")
+    valid_ways = ("one take", "phrase") if kind == "phrase" else ("one take",)
+    if kind not in ("phrase", "conversation") or take["way"] not in valid_ways:
+        raise ValueError(f"{take['file']}: use a phrase or a conversation recorded in one take")
+    model = take["model"].strip()
+    if model.lower() in ("", UNKNOWN):
         raise ValueError(f"{take['file']}: names no model")
+    if not lines or (kind == "phrase" and len(lines) != 1):
+        raise ValueError(f"{take['file']}: a phrase needs one line and a conversation needs its spoken lines")
+    raw = take["sha256"]
+    if not re.fullmatch(r"[0-9a-f]{64}", raw):
+        raise ValueError(f"{take['file']}: give the hexadecimal SHA-256 of the raw take")
+    # A short phrase instruction leaves the rest of the row next to the raw checksum. Use the same digest in the
+    # tagged base64url form used for other A1 checksums.
+    if kind == "phrase":
+        raw = _raw_digest(raw)
+    scene = take.get("scene", "")
+    destinations = [(line["file"], voices[line["speaker"]], f"{scene} {line.get('style', '')}") for line in lines]
+    if len(lines) > 1:
+        speakers = dict.fromkeys(line["speaker"] for line in lines)
+        whole_voices = " and ".join(f"computer-{voices[speaker].removeprefix('computer-')}" for speaker in speakers)
+        destinations.append((f"conversation-{name}", whole_voices, scene))
     rows: list[Row] = []
     absent: list[str] = []
-    for line in take["lines"]:
-        file = f"audio/a1/{lesson[0]}/{line['file']}.mp3"
-        if not (public / file).is_file():
+    for stem, voice, instruction in destinations:
+        if not re.fullmatch(r"[\w-]+", stem):
+            raise ValueError(f"{take['file']}: invalid recording name {stem}")
+        file = f"audio/a1/{lesson}/{stem}.mp3"
+        audio = public / file
+        if not audio.is_file():
             absent.append(file)
             continue
         rows.append(
             {
                 "file": file,
-                "sha256": _sha256(public / file),
-                "model": take["model"].strip(),
-                "voice": take["voices"][line["speaker"]],
+                "sha256": _sha256(audio),
+                "model": model,
+                "voice": voice,
                 "date": take["at"][:10],
-                "way": "conversation",
-                "instruction": " ".join(f"{take['scene']} {line['style']}".split()),
-                "raw_sha256": take["sha256"],
+                "way": kind,
+                "instruction": " ".join(instruction.split()),
+                "raw_sha256": raw,
             }
         )
     return rows, absent
 
 
-def add(recorded: Path, chosen: list[str], public: Path, register: Path) -> int:
-    """Write the rows of the takes in ``recorded``; nothing is written when one of them is refused."""
+def add(recorded: Path, chosen: list[str], public: Path, lessons: Path) -> int:
+    """Validate the takes and all affected lesson registers before replacing any register."""
     with recorded.open(encoding="utf-8") as file:
         takes = [json.loads(line) for line in file if line.strip()]
     if missing := set(chosen) - {take["file"] for take in takes}:
         raise ValueError(f"{recorded.name} has no take {', '.join(sorted(missing))}")
-    rows = read_register(register)
-    new: dict[str, Row] = {}
+    new: dict[Path, dict[str, Row]] = {}
     for take in takes:
         if chosen and take["file"] not in chosen:
             continue
@@ -139,34 +241,51 @@ def add(recorded: Path, chosen: list[str], public: Path, register: Path) -> int:
         for name in absent:
             print(f"{take['file']}: {name} is not published, no row")
         for row in found:
-            name, old = row["file"], rows.get(row["file"])
-            if name in new:
+            name = row["file"]
+            register = lessons / Path(name).parent.name / REGISTER
+            additions = new.setdefault(register, {})
+            if name in additions:
                 raise ValueError(f"two takes have {name}; name the one that is published with --take")
-            if old and old["sha256"] == row["sha256"] and old["raw_sha256"] != row["raw_sha256"]:
+            additions[name] = row
+    writes = {}
+    for register, additions in sorted(new.items()):
+        rows = read_register(register)
+        for name, row in additions.items():
+            old = rows.get(name)
+            if (
+                old
+                and old["sha256"] == row["sha256"]
+                and _raw_digest(old["raw_sha256"]) != _raw_digest(row["raw_sha256"])
+            ):
                 raise ValueError(f"{name} is still the recording of its old row; publish the new one first")
-            new[name] = row
-    write_register(register, (rows | new).values())
-    print(f"{len(new)} row(s) written to {register.name}")
+        data = register_bytes((rows | additions).values())
+        _check_scan(register, data)
+        writes[register] = data
+    for register, data in writes.items():
+        atomic_write(register, data)
+    print(f"{sum(map(len, new.values()))} row(s) written to {len(writes)} lesson register(s)")
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="The register of the computer recordings of the A1 course: which model made each file.\n"
+        description="Registers of the computer recordings of the A1 course: which model made each file.\n"
         "Use it after new recordings are in site/public, or to find the recordings of one model. It records nothing.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="Examples:\n"
         "  .venv/bin/python -m scripts.a1_course.recordings add takes/recorded.jsonl --take lesson-04-shop-1.wav\n"
         "  .venv/bin/python -m scripts.a1_course.recordings list\n"
         "  .venv/bin/python -m scripts.a1_course.recordings list --model HolosTTS\n"
-        "Outputs: add writes plans/a1-course/recordings.tsv; list prints and writes nothing.\n"
-        "Exit codes: 0 done, 1 refused and nothing written, 2 wrong use.\n"
+        "Outputs: add writes plans/a1-course/lessons/lesson-NN/recordings.tsv; list prints and writes nothing.\n"
+        "Exit codes: 0 done, 1 invalid take or register or I/O error, 2 wrong use.\n"
         "Related: plans/a1-course/README.md (Computer voices), scripts/a1_course/check.py, issue #14872",
     )
-    parser.add_argument("--register", type=Path, default=REGISTER, help=argparse.SUPPRESS)
+    parser.add_argument(
+        "--lessons", type=Path, default=LESSONS, help="lesson register directory (default: plans/a1-course/lessons)"
+    )
     parser.add_argument("--public", type=Path, default=ROOT / "site/public", help=argparse.SUPPRESS)
     commands = parser.add_subparsers(dest="command", required=True)
-    adding = commands.add_parser("add", help="add or renew the rows of conversations recorded in one take")
+    adding = commands.add_parser("add", help="add or renew the rows of conversations and phrases recorded in one take")
     adding.add_argument("recorded", type=Path, help="the recorded.jsonl beside the takes, one JSON object a line")
     adding.add_argument(
         "--take",
@@ -180,8 +299,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "add":
-            return add(args.recorded, args.take, args.public, args.register)
-        rows = read_register(args.register).values()
+            return add(args.recorded, args.take, args.public, args.lessons)
+        rows = [
+            row
+            for path in sorted(args.lessons.iterdir())
+            if LESSON.fullmatch(path.name)
+            for row in read_register(path / REGISTER).values()
+        ]
     except (OSError, ValueError, KeyError) as error:
         reason = f"no field {error}" if isinstance(error, KeyError) else error
         print(f"recordings: {reason}", file=sys.stderr)

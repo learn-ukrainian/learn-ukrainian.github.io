@@ -50,26 +50,21 @@ Use `ffprobe` for the format and `scripts.a1_course.sound.measure` for the level
 length and edges. Keep quiet space at both ends so the first and last sounds survive.
 Put the files in `site/public/audio/a1/lesson-NN/`.
 
-Fill `plans/a1-course/recordings.tsv` after installing the MP3s. For a conversation, use
-the coordinator’s `recorded.jsonl` with the raw take’s name, model, date (`at`), SHA-256,
-`way` set to `one take`, voices, scene and lines. Each line gives its file stem, speaker
-and style. Select the take you used, for example
+After installing the MP3s, register the chosen takes from the coordinator’s `recorded.jsonl`.
+Repeat `--take` for each chosen WAV in the batch.
 
 ```sh
 .venv/bin/python -m scripts.a1_course.recordings add recorded.jsonl --take lesson-04-shop-1.wav
 ```
 
-The command records `conversation` and the same raw checksum on every line of that take.
-If the page plays the whole MP3, add its own row with way `conversation`, its file checksum,
-and the model and raw checksum of that take.
-For each standalone file add the site-relative path, MP3 SHA-256, model, voice, date,
-`phrase` or `list`, instruction and raw SHA-256 in the register’s column order.
-Replace the row when you replace the file. Check the names with
-`.venv/bin/python -m scripts.a1_course.recordings list`.
+The command writes `plans/a1-course/lessons/lesson-NN/recordings.tsv` for the folder that owns each MP3.
+It adds the whole conversation and its cut lines, or one phrase for a take with a single line.
+Run the command again when you replace a recording. Use `recordings list` to see the registered models.
 
 In `lesson.ts`, set `voice` to `computer-` followed by the voice name and `source` to
-`https://ai.google.dev/gemini-api/docs/speech-generation`. Update any matching
-`voices.tsv` rows. In the same credit paragraph, say “computer-made voice”, link to the
+`https://ai.google.dev/gemini-api/docs/speech-generation`. For a whole conversation with two speakers,
+write `computer-Leda and computer-Puck` with the first voice first, in `lesson.ts`, `voices.tsv` and `recordings.tsv`.
+In the credit paragraph, say “computer-made voice”, link to the
 source and list only the voices heard on the page. For example, “Some of the sentences are read
 by two computer-made voices from [Google Gemini](https://ai.google.dev/gemini-api/docs/speech-generation),
 called Leda and Puck.”

@@ -52,6 +52,14 @@ def test_changed_lesson_or_recording_invalidates_the_edition(tmp_path: Path, fil
     assert len(errors) == 1 and "a1/lesson-01" in errors[0]
 
 
+def test_draft_refuses_an_edition_note_that_triggers_the_secret_scan(tmp_path: Path) -> None:
+    _write(tmp_path / "site/src/data/a1/lessons/lesson-01/lesson.ts", "Hello")
+    page = "a1/lesson-01"
+    with pytest.raises(ValueError, match=r"change sentence.*‘phrase’"):
+        versions.draft(tmp_path, page, "We corrected the phrases on the page.")
+    assert json.loads(versions.draft(tmp_path, page, "We corrected the examples on the page."))["page"] == page
+
+
 @pytest.mark.parametrize(
     ("field", "value"),
     [

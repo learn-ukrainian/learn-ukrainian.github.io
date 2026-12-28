@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 from pathlib import Path
@@ -25,6 +26,16 @@ def row(file: str, content: bytes, **changed: str) -> dict[str, str]:
     return dict(zip(recordings.COLUMNS, values, strict=True)) | changed
 
 
+def lesson_register(site: Path, folder: str = "lesson-01") -> Path:
+    return site / folder / "recordings.tsv"
+
+
+def write_lesson_register(site: Path, rows: list[dict[str, str]], folder: str = "lesson-01") -> None:
+    path = lesson_register(site, folder)
+    path.parent.mkdir(exist_ok=True)
+    path.write_bytes(recordings.register_bytes(rows))
+
+
 @pytest.fixture
 def site(tmp_path: Path) -> Path:
     """A page that plays a computer's greeting and a person's thanks, with a right register."""
@@ -33,17 +44,17 @@ def site(tmp_path: Path) -> Path:
         (tmp_path / file).write_bytes(file.encode())
     buttons = "".join(f'<button data-say="/{file}">Приві́т!</button>' for file in (HELLO, THANKS))
     (tmp_path / "index.html").write_text(f"<main><p>Lesson 1</p>{buttons}</main>", encoding="utf-8")
-    recordings.write_register(tmp_path / "recordings.tsv", [row(HELLO, HELLO.encode())])
+    write_lesson_register(tmp_path, [row(HELLO, HELLO.encode())])
     return tmp_path
 
 
 def faults(site: Path) -> list[str]:
     page = read_page(site / "index.html", 1)
-    return [f"{x.place} {x.reason}" for x in recordings.register_faults(page, ABOUT, site, site / "recordings.tsv")]
+    return [f"{x.place} {x.reason}" for x in recordings.checked_register(page, ABOUT, site, site)[1]]
 
 
 def command(site: Path, *words: str) -> int:
-    return recordings.main(["--register", str(site / "recordings.tsv"), "--public", str(site), *words])
+    return recordings.main(["--lessons", str(site), "--public", str(site), *words])
 
 
 def recorded(site: Path, *takes: dict) -> str:
@@ -58,15 +69,15 @@ def test_a_person_needs_no_row_and_a_right_row_passes(site: Path) -> None:
 
 def test_a_declared_join_fails_even_without_digital_silence(site: Path) -> None:
     """A crossfade can hide a join from the waveform check, but the register still names it."""
-    recordings.write_register(site / "recordings.tsv", [row(HELLO, HELLO.encode(), way="joined")])
+    write_lesson_register(site, [row(HELLO, HELLO.encode(), way="joined")])
     assert any(HELLO in fault for fault in faults(site))
 
 
 def test_a_computer_recording_without_a_row_is_refused(site: Path) -> None:
-    recordings.write_register(site / "recordings.tsv", [])
+    write_lesson_register(site, [])
     (found,) = faults(site)
     assert HELLO in found and "no row" in found
-    (site / "recordings.tsv").unlink()  # a lost register lets nothing through either
+    lesson_register(site).unlink()  # a lost register lets nothing through either
     assert faults(site) == [found]
 
 
@@ -78,28 +89,31 @@ def test_a_new_recording_under_an_old_name_is_refused(site: Path) -> None:
 
 @pytest.mark.parametrize("model", ["unknown", " Unknown ", "", " "])
 def test_a_recording_whose_model_is_not_known_is_refused(site: Path, model: str) -> None:
-    recordings.write_register(site / "recordings.tsv", [row(HELLO, HELLO.encode(), model=model)])
+    write_lesson_register(site, [row(HELLO, HELLO.encode(), model=model)])
     (found,) = faults(site)
     assert HELLO in found and "names no model" in found
 
 
 def test_a_row_whose_file_is_gone_is_refused_when_no_page_plays_it(site: Path) -> None:
     gone = "audio/a1/lesson-01/gone.mp3"
-    recordings.write_register(site / "recordings.tsv", [row(HELLO, HELLO.encode()), row(gone, b"")])
+    write_lesson_register(site, [row(HELLO, HELLO.encode()), row(gone, b"")])
     (found,) = faults(site)
     assert gone in found and "is gone" in found
 
 
 def test_a_recording_borrowed_from_another_lesson_is_checked(site: Path) -> None:
     """Lesson 2 plays a file of lesson 1: its own folder is not the only place to look."""
-    (site / HELLO).write_bytes(b"another take")
     page = read_page(site / "index.html", 2)
-    assert len(recordings.register_faults(page, ABOUT, site, site / "recordings.tsv")) == 1
+    found, faults = recordings.checked_register(page, ABOUT, site, site)
+    assert set(found) == {HELLO}
+    assert faults == []
+    (site / HELLO).write_bytes(b"another take")
+    assert len(recordings.checked_register(page, ABOUT, site, site)[1]) == 1
 
 
 @pytest.mark.parametrize("damage", ["second row", "lost column", "short row"])
 def test_a_damaged_register_is_a_fault_and_not_a_guess(site: Path, damage: str) -> None:
-    path = site / "recordings.tsv"
+    path = lesson_register(site)
     lines = path.read_text(encoding="utf-8").splitlines()
     if damage == "second row":
         lines.append(lines[1].replace("model-old", "model-other"))
@@ -116,7 +130,7 @@ def test_add_replaces_the_row_of_a_new_recording(site: Path) -> None:
     lines = [*TAKE["lines"], {"file": "cut-from-the-lesson", "speaker": "Olena", "text": "Так.", "style": ""}]
     assert command(site, "add", recorded(site, {**TAKE, "lines": lines})) == 0
     assert faults(site) == []
-    (now,) = recordings.read_register(site / "recordings.tsv").values()
+    (now,) = recordings.read_register(lesson_register(site)).values()
     assert now == row(HELLO, b"another take", model="model-new", voice="Puck", date="2026-12-28", way="conversation",
                       instruction="At the door. Glad to see her.", raw_sha256="e" * 64)  # fmt: skip
 
@@ -130,32 +144,95 @@ def test_add_reads_a_take_with_a_line_separator_in_its_text(site: Path) -> None:
 
 def test_add_never_gives_an_old_recording_the_new_model(site: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """The take exists, but the lesson still has the old file."""
-    before = (site / "recordings.tsv").read_bytes()
+    before = lesson_register(site).read_bytes()
     assert command(site, "add", recorded(site, TAKE)) == 1
     assert "old row" in capsys.readouterr().err
-    assert (site / "recordings.tsv").read_bytes() == before
+    assert lesson_register(site).read_bytes() == before
 
 
 def test_add_asks_which_of_two_takes_is_published(site: Path, capsys: pytest.CaptureFixture[str]) -> None:
     (site / HELLO).write_bytes(b"another take")
     second = {**TAKE, "file": "lesson-01-door-2.wav", "model": "model-second"}
-    path, before = recorded(site, TAKE, second), (site / "recordings.tsv").read_bytes()
+    path, before = recorded(site, TAKE, second), lesson_register(site).read_bytes()
     assert command(site, "add", path) == 1
     assert "--take" in capsys.readouterr().err
-    assert (site / "recordings.tsv").read_bytes() == before
+    assert lesson_register(site).read_bytes() == before
     assert command(site, "add", path, "--take", "lesson-01-door-2.wav") == 0
-    assert recordings.read_register(site / "recordings.tsv")[HELLO]["model"] == "model-second"
+    assert recordings.read_register(lesson_register(site))[HELLO]["model"] == "model-second"
 
 
 @pytest.mark.parametrize("change", [{"model": ""}, {"model": "unknown"}, {"file": "door-1.wav"}, {"way": "list"}])
 def test_add_refuses_a_take_it_cannot_name(site: Path, change: dict[str, str]) -> None:
     (site / HELLO).write_bytes(b"another take")
-    before = (site / "recordings.tsv").read_bytes()
+    before = lesson_register(site).read_bytes()
     assert command(site, "add", recorded(site, {**TAKE, **change})) == 1
-    assert (site / "recordings.tsv").read_bytes() == before
+    assert lesson_register(site).read_bytes() == before
 
 
 def test_the_recordings_of_one_model_are_listed(site: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    recordings.write_register(site / "recordings.tsv", [row(HELLO, b""), row(THANKS, b"", model="model-new")])
+    write_lesson_register(site, [row(HELLO, b""), row(THANKS, b"", model="model-new")])
     assert command(site, "list", "--model", "model-old") == 0
     assert capsys.readouterr().out.split() == [HELLO]
+
+
+def test_take_rows_include_the_whole_conversation_and_its_voices_in_playback_order(site: Path) -> None:
+    whole = "audio/a1/lesson-01/conversation-lesson-01-door.mp3"
+    (site / whole).write_bytes(b"the whole take")
+    lines = [*TAKE["lines"], {"file": "thanks", "speaker": "Olena", "style": "Warmly."}]
+    rows, absent = recordings.take_rows({**TAKE, "kind": "conversation", "lines": lines}, site)
+    assert absent == []
+    assert {row["file"] for row in rows} == {HELLO, THANKS, whole}
+    full = next(row for row in rows if row["file"] == whole)
+    assert full["voice"] == "computer-Puck and computer-Leda"
+    assert full["sha256"] == hashlib.sha256(b"the whole take").hexdigest()
+    assert {row["raw_sha256"] for row in rows} == {TAKE["sha256"]}
+
+
+@pytest.mark.parametrize("kind", [{}, {"kind": "phrase"}])
+def test_a_phrase_with_a_short_instruction_has_a_scan_safe_raw_checksum(site: Path, kind: dict[str, str]) -> None:
+    line = {**TAKE["lines"][0], "style": "Smile."}
+    take = {**TAKE, **kind, "scene": "", "lines": [line]}
+    (spoken,), absent = recordings.take_rows(take, site)
+    assert absent == []
+    assert spoken["way"] == "phrase"
+    assert spoken["instruction"] == "Smile."
+    digest = spoken["raw_sha256"].removeprefix("sha256-b64:")
+    assert base64.urlsafe_b64decode(digest + "=") == bytes.fromhex(TAKE["sha256"])
+
+
+def test_add_routes_rows_to_their_own_lesson_and_leaves_other_registers_alone(site: Path) -> None:
+    clip = "audio/a1/lesson-02/hello.mp3"
+    (site / clip).parent.mkdir()
+    (site / clip).write_bytes(b"another recording")
+    before = lesson_register(site).read_bytes()
+    take = {**TAKE, "file": "lesson-02-door-1.wav", "kind": "phrase"}
+    assert command(site, "add", recorded(site, take)) == 0
+    rows = recordings.read_register(lesson_register(site, "lesson-02"))
+    assert set(rows) == {clip}
+    assert lesson_register(site).read_bytes() == before
+    write_lesson_register(site, [rows[clip]], "lesson-01")
+    assert any("move" in fault and clip in fault for fault in faults(site))
+
+
+def test_the_register_refuses_a_hex_checksum_next_to_a_short_phrase_instruction(site: Path) -> None:
+    write_lesson_register(site, [row(HELLO, HELLO.encode(), way="phrase", instruction="Smile.")])
+    (fault,) = faults(site)
+    assert "secret scan" in fault and "recordings add" in fault
+
+
+def test_a_whole_conversations_voices_must_match_in_lesson_data_and_voices_tsv(site: Path) -> None:
+    full = "audio/a1/lesson-01/conversation-door.mp3"
+    (site / full).write_bytes(b"conversation")
+    first, reversed_order = "computer-Leda and computer-Puck", "computer-Puck and computer-Leda"
+    write_lesson_register(site, [row(full, b"conversation", voice=first, way="conversation")])
+    page = read_page(site / "index.html", 1)
+    about = {"conversation-door": {"source": sound.GEMINI, "voice": first}}
+    voices = lesson_register(site).with_name("voices.tsv")
+    voices.write_text(f"file\tspeaker\nconversation-door\t{reversed_order}\n", encoding="utf-8")
+    (_, [fault]) = recordings.checked_register(page, about, site, site)
+    assert "voices.tsv" in fault.reason and reversed_order in fault.reason
+    voices.write_text(f"file\tspeaker\nconversation-door\t{first}\n", encoding="utf-8")
+    assert recordings.checked_register(page, about, site, site)[1] == []
+    about["conversation-door"]["voice"] = reversed_order
+    (_, [fault]) = recordings.checked_register(page, about, site, site)
+    assert "lesson.ts" in fault.reason and reversed_order in fault.reason
