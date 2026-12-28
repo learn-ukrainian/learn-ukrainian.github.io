@@ -24,7 +24,7 @@ from bs4.element import Tag
 
 from scripts.a1_course import vowels
 from scripts.a1_course.exercises import PrintedOnly, completed, picture_text
-from scripts.a1_course.page import ACUTE, CYRILLIC, EXERCISE, HEADINGS, Fault, Page, plain
+from scripts.a1_course.page import ACUTE, CYRILLIC, EXERCISE, HEADINGS, Fault, Page, plain, read_page
 from scripts.a1_course.ukrainian import APOSTROPHE, WHOLE_WORD, page_words, words
 
 RATE = 16_000
@@ -102,6 +102,7 @@ def _labels(page: Page) -> Iterator[tuple[str, str]]:
 # The people of the course.
 MEN = {"Andrii", "Dad", "Ivan", "Pavlo", "Dmytro", "Marko", "Denys", "Boy", "Man"}
 WOMEN = {"Olena", "Mariia", "Nina", "Mum", "Vira", "Oksana", "Anna", "Girl", "Woman", "Editor"}
+LEARNER = "You"
 READS = re.compile(r" (?:reads|says|asks|answers|writes)$")
 
 
@@ -113,6 +114,7 @@ class Turn:
     text: str
     addresses: tuple[str, ...]
     cell: Tag | None = None
+    own: bool = False  # the learner's own line in a role-play, which may be silent
 
 
 def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[str, list[Turn]]]:
@@ -130,11 +132,13 @@ def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[st
 
     for part in page.components:
         if part.name == "DialogueBox" and not (by_playback and part.props.get("conversation") is False):
-            lines = part.props.get("exchanges") or []
-            yield (
-                part.place,
-                [Turn(name(x.get("speaker") or ""), x.get("text") or "", (x.get("audioUrl") or "",)) for x in lines],
-            )
+            role_play = part.props.get("conversation") is False
+            turns = []
+            for line in part.props.get("exchanges") or []:
+                who = name(line.get("speaker") or "")
+                sounds = (line.get("audioUrl") or "",)
+                turns.append(Turn(who, line.get("text") or "", sounds, own=role_play and who == LEARNER))
+            yield part.place, turns
     tables = [
         (table, [cells for row in table.find_all("tr") if len(cells := row.find_all("td")) in (2, 3)])
         for table in page.soup.select("main table")
@@ -197,6 +201,19 @@ def recordings(page: Page) -> dict[str, str]:
         said = [text for text in texts.values() if words(text)] or [text for key, text in texts.items() if key]
         chosen[address] = TWO.join(said or [*texts.values()][:1])
     return chosen
+
+
+def _played_elsewhere(page: Page, dist: Path, addresses: set[str]) -> set[str]:
+    """Those of the addresses that the built page of another lesson plays. Naming a file is not playing it."""
+    found: set[str] = set()
+    for path in sorted(dist.glob("a1/lesson-*/index.html")) if addresses else ():
+        number = path.parent.name.removeprefix("lesson-")
+        if not number.isdecimal() or int(number) == page.lesson:
+            continue
+        text = path.read_text(encoding="utf-8")
+        if any(address in text for address in addresses - found):  # parsing every page would be slow
+            found |= addresses & recordings(read_page(path, int(number))).keys()
+    return found
 
 
 def compared(page: Page, word: dict[str, str]) -> list[tuple[str, str]]:
@@ -674,5 +691,6 @@ def sound_faults(
     unused = {f"/{path.relative_to(dist)}" for path in (dist / f"audio/a1/lesson-{page.lesson:02d}").glob("*")} - {
         *on_page
     }
-    found += [(address, "is on the site, but nothing on the page plays it") for address in sorted(unused)]
+    unused -= _played_elsewhere(page, dist, unused)
+    found += [(address, "is on the site, but no lesson plays it") for address in sorted(unused)]
     return [Fault(page.lesson, place, reason) for place, reason in found]
