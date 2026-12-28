@@ -1,6 +1,6 @@
 {
  "ukrainian": {
-  "sha256": "a175712fb1976e82910f9d80892f4b9b7211e4b77832aa975eb16f8fb963e50f",
+  "sha256": "c767b06fc5337cb8cd07aecd3ea24f03554ab420c8bff391ec01d4c171f286b0",
   "words": {
    "андрій": { "lemmas": [ "Андрій" ], "stress": [ "андрі́й" ], "name": "always" },
    "анна": { "lemmas": [ "Анна" ], "stress": [ "а́нна" ], "name": "always" },
@@ -189,7 +189,6 @@
   "/audio/a1/lesson-04/diakuiu.mp3": { "text": "Дя́кую!", "sha256": "937cf731e43d1587e8d2047869899110c61f32b431ed65752f5d406ddbeb05a1", "gap_ms": 0, "seconds": 0.81, "wait": 0.09, "loudness": -18.5, "edge": -168.0, "fall_ms": 80, "rest_ms": 70, "word": "Дя́кую!", "said": "дякую", "instead": "якую", "by": -8.3, "away": 0.0, "vowels": [ [ 3, 4.72, 11.62 ], [ 4, 4.75, 11.53 ] ], "stress": [ [ 1, 3, 24.4 ] ] },
   "/audio/a1/lesson-04/do-pobachennia.mp3": { "text": "До поба́чення!", "sha256": "09ff878f0355108071105bd82a5db320deed8f9eda8baf54c47482dcc762392c", "gap_ms": 0, "seconds": 1.05, "wait": 0.09, "loudness": -18.5, "edge": -168.4, "fall_ms": 50, "rest_ms": 70, "word": "До поба́чення!", "said": "до побачення", "instead": "до попачення", "by": -8.0, "away": 0.0, "vowels": [], "stress": [ [ 6, 11, -31.4 ] ] },
   "/audio/a1/lesson-04/dobre.mp3": { "text": "До́бре!", "sha256": "7f0092f0f8cc8a34fe531191f6ef97cc1a7705260b1767c439df38316eeae603", "gap_ms": 0, "seconds": 0.58, "wait": 0.09, "loudness": -19.3, "edge": -52.1, "fall_ms": 70, "rest_ms": 50, "word": "До́бре!", "said": "добре", "instead": "добр", "by": -8.7, "away": 0.0, "vowels": [ [ 1, 6.0, 14.87 ], [ 4, 5.79, 12.71 ] ], "stress": [ [ 1, 4, -25.8 ] ] },
-  "/audio/a1/lesson-04/dobryi-druh.mp3": { "text": "до́брий друг", "sha256": "4bee71618d3a414014e95162f91c747ef318fdbc890f2ec27d71abaf547134e0", "gap_ms": 0, "seconds": 1.51, "wait": 0.01, "loudness": -19.4, "edge": -38.0, "fall_ms": 200, "rest_ms": 10, "word": "до́брий друг", "said": "добрий друг", "instead": "добрий друх", "by": -3.4, "away": 0.0, "vowels": [ [ 4, 3.96, 14.69 ] ], "stress": [ [ 1, 4, -28.3 ] ] },
   "/audio/a1/lesson-04/dobryi.mp3": { "text": "до́брий", "sha256": "04ba3eec2fa1e54a9836eb52d79b21c3c495fdbd961460f080956fe2206835b5", "gap_ms": 0, "seconds": 0.63, "wait": 0.04, "loudness": -19.2, "edge": -54.4, "fall_ms": 100, "rest_ms": 40, "word": "до́брий", "said": "добрий", "instead": "добрій", "by": -7.4, "away": 0.0, "vowels": [ [ 1, 5.39, 14.97 ], [ 4, 4.41, 12.77 ] ], "stress": [ [ 1, 4, -34.4 ] ] },
   "/audio/a1/lesson-04/druh.mp3": { "text": "друг", "sha256": "261d7054ec06a579432cc504adddbc404f6e29d3c1f5750cf580f8acfb11ae2e", "gap_ms": 0, "seconds": 0.92, "wait": 0.07, "loudness": -18.4, "edge": -167.6, "fall_ms": 60, "rest_ms": 110, "word": "друг", "said": "друг", "instead": "друх", "by": -5.0, "away": 0.0, "vowels": [ [ 2, 3.2, 14.88 ] ], "stress": [] },
   "/audio/a1/lesson-04/druzi.mp3": { "text": "дру́зі", "sha256": "9df85da57876dc4804f11c492db525a097633491fc26c5ddabfb1ec0e5b5b839", "gap_ms": 0, "seconds": 0.84, "wait": 0.09, "loudness": -18.5, "edge": -169.1, "fall_ms": 60, "rest_ms": 80, "word": "дру́зі", "said": "друзі", "instead": "друсі", "by": -9.2, "away": 0.0, "vowels": [], "stress": [ [ 2, 4, -31.4 ] ] },
@@ -273,6 +272,6 @@
   "https://www.youtube.com/watch?v=gVnclpSI0DU": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Г in Ukrainian" },
   "https://www.youtube.com/watch?v=yhSAf41LX8I": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Я in Ukrainian" }
  },
- "sound_recorded_at": "2026-12-28T13:47:49+00:00",
- "sound_check_run": { "run_id": "lead4-y04-sound-1", "runner": "lead4-y04", "host": "main-server", "recorded_at": "2026-12-28T13:47:49+00:00", "sound_sha256": "sha256-b64:OKsX4_oROfHt0iNXeHkDXc8QsC9Sx4_R_Ip1VvfD4Tc", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
+ "sound_recorded_at": "2026-12-28T13:53:19+00:00",
+ "sound_check_run": { "run_id": "lead4-y04-sound-2", "runner": "lead4-y04", "host": "main-server", "recorded_at": "2026-12-28T13:53:19+00:00", "sound_sha256": "sha256-b64:5867WIb-QjH0GAdgh6nKxCCAxi5aOwiYyRIg7CPfs5M", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
