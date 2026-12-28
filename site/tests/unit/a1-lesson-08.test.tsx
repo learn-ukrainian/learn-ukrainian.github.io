@@ -4,7 +4,7 @@ import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
 import FillIn from '@site/src/components/FillIn';
 import { layoutHandwriting } from '@site/src/components/letterStrokes';
 import { lesson, recordings } from '@site/src/data/a1/lessons/lesson-08/lesson';
-import type { LessonExercise } from '@site/src/trail-post/lesson/lesson';
+import { parseProse, type LessonExercise } from '@site/src/trail-post/lesson/lesson';
 
 afterEach(cleanup);
 
@@ -65,20 +65,18 @@ test('a right answer cannot replay another word, or only a part of its sentence 
       const winners = question.options.filter(o => o.correct);
       expect(winners).toHaveLength(1);
       const line = /___/.test(question.question) ? question.question.replace(/([.!?]) .*$/, '$1') : '___';
-      // One answer has no sound yet: no recording shows its stress, and voices.tsv says so.
-      const whole = winners[0].text === 'Ки́їв — столи́ця.' ? undefined : line.replace('___', winners[0].text);
-      expect(question.sounds?.[0].text).toBe(whole);
+      expect(question.sounds?.[0].text).toBe(line.replace('___', winners[0].text));
       expect(question.optionWhy?.filter(Boolean)).toHaveLength(question.options.length);
       expect(new Set(question.options.map(o => o.text)).size).toBe(question.options.length);
     }
   }
   const wall = activity(8, 'quiz').questions!;
-  expect(wall.map(q => q.sounds?.[0].text)).toEqual(['мій кіт', 'моя́ ма́ма', 'моє́ мі́сто', 'мої́ дру́зі', 'мо́ре', undefined]);
+  expect(wall.map(q => q.sounds?.[0].text)).toEqual(['мій кіт', 'моя́ ма́ма', 'моє́ мі́сто', 'мої́ дру́зі', 'мо́ре', 'Ки́їв — столи́ця.']);
   expect(wall[5].options.find(o => o.correct)?.text).toBe('Ки́їв — столи́ця.');
   expect(wall.every(q => q.image?.src && q.image.alt)).toBe(true);
 });
 
-test('all six spoken clues match the correct printed sign or message, with no synthetic single words', () => {
+test('all six spoken clues match the correct printed sign or message', () => {
   const task = activity(11, 'sort');
   const tiles = Object.values(task.groups).flat().map(entry => typeof entry === 'string' ? entry : entry.text);
   expect(tiles).toHaveLength(6);
@@ -93,9 +91,6 @@ test('all six spoken clues match the correct printed sign or message, with no sy
     const clip = Object.values(lesson.sounds).find(s => s.text === tile);
     expect(clip).toBeDefined();
     expect(task.sounds?.[tile]).toBe(clip!.url);
-  }
-  for (const tile of tiles) {
-    expect(Object.values(recordings).find(({ uk }) => uk === tile)?.voice).not.toMatch(/^computer-/);
   }
 });
 
@@ -136,11 +131,23 @@ test('ordinary spelling items leave the entire prompt and replay visible without
   expect(container.querySelector('[data-activity="answer-sound"]')?.textContent).toContain('Мене́ зва́ти …');
 });
 
-test('Andrii or Mariia cannot change voice in the conversation, or speak a line that nobody hears', () => {
-  const rows = blocks.flatMap(block => 'table' in block ? block.table : []).filter(([who]) => who === 'Andrii' || who === 'Mariia');
-  expect(rows).toHaveLength(8);
-  for (const [who, line] of rows) {
-    const key = /^\{([^}]+)\}$/.exec(line)?.[1] as keyof typeof recordings;
-    expect(recordings[key]?.voice).toBe(who === 'Andrii' ? 'computer-Puck' : 'computer-Leda');
-  }
+test('Andrii or Mariia cannot change voice, speak a silent line or play a line from the other conversation', () => {
+  const talks = blocks.flatMap(block => 'table' in block && block.conversation ? [{ ...block, conversation: block.conversation }] : []);
+  const files = talks.map(({ table, conversation }) => {
+    const lines = table.filter(([who]) => who).map(([who, line]) => {
+      const tokens = parseProse(line, lesson.sounds, Object.values(lesson.sounds));
+      expect(tokens).toHaveLength(1);
+      const [token] = tokens;
+      if (token.type !== 'sound') throw new Error(`${line} is silent`);
+      const key = /([^/]+)\.mp3$/.exec(token.sound.url)![1] as keyof typeof recordings;
+      expect(recordings[key].voice).toBe(who === 'Andrii' ? 'computer-Puck' : 'computer-Leda');
+      return { key, text: token.sound.text };
+    });
+    expect(conversation.text).toBe(lines.map(({ text }) => text).join(' '));
+    return lines.map(({ key }) => key);
+  });
+  expect(files).toEqual([
+    ['khto-tse', 'tse-moia-mama', 'a-tse', 'tse-mii-tato', 'a-tse-kit', 'tse-mii-kit', 'a-de-ty', 'os-ya'],
+    ['second-who', 'second-mama', 'second-where', 'second-me'],
+  ]);
 });

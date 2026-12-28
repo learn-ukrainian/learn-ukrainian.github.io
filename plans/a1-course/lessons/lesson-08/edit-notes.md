@@ -33,3 +33,25 @@ The first reading covered the lesson at `09247597350775e53edc9fea08b046f079f19de
 - Exercise 7 stays as it was. Its first gap already plays all that is printed, and the other two are single words.
 - The teacher who read this text (27 December) had no point that must change. The optional idea, play buttons for the four captions in the table above exercise 8, is not taken: the learner reads the captions there and hears each one after the right answer.
 - The line «Це лі́тера? Ні, це алфа́віт.» is out. It repeated lesson 6, and no take had the printed stress. Andrii now runs his finger along the letters to м. Both words stay in the word list: лі́тера with the recording of lesson 6, алфа́віт in print only.
+
+## Edition 1.1
+
+`plan.md` keeps its text. Where it names an older line, this table holds.
+
+| Place | Edition 1.0 | Edition 1.1 |
+| --- | --- | --- |
+| At the café table, before the conversation | “Andrii points first to the woman, then to the man. Mariia is the child on the far right.” | “Andrii points from one face to the next.” Four directions inside the table say who is shown, each just before its line. |
+| The conversation, lines 5 to 8 | «А де ти?» “And where are you?” «А це я!» “And that’s me!” «А кіт?» “And the cat?” «Це мій кіт!» | «А це?» “And this one?” «Це мій кіт!» «А де ти?» “And where are you?” «Ось я!» “Here I am!” |
+| After the conversation | “Andrii points to the next person and asks А це? (“And this one?”).” | “Andrii asks А це? (“And this one?”) about her dad and then about the cat.” New at the end: “Ось я! means “Here I am!”” |
+| Exercise 1, question 3 (it was question 4) | “What does Andrii ask about last?” «А кіт?» means “And the cat?” | “Andrii asks А це? again. What is he pointing to?” Mariia answers «Це мій кіт!» The questions follow the new order of the conversation. |
+| Exercise 1, question 4 (it was question 3) | «А це я!» means “And that’s me!” | «Ось я!» means “Here I am!” |
+| Reading handwriting | «Як писа́ти сло́во?» “How do you write a word?” | «Як писа́ти сло́во «мі́сто»?» “How do you write the word ‘city’?” The English “(city)” at the end of the paragraph is gone, because the question now says it. |
+| A name and a place, the small я | «А це я!» | «Ось я!» |
+| Exercise 9, question 4 | «А це ___!» | «Ось ___!» |
+| After exercise 9 | — | The whole second conversation in a table: «Хто це?» «Це моя́ ма́ма.» «А де ти?» «Ось я!» |
+| Three tables with “my” | Two buttons side by side, one for each word | One button for the whole phrase, such as «моя́ ма́ма» |
+
+- Each of the two conversations has the button “Play the conversation”. Its lines come from the same take.
+- Every Ukrainian word and phrase of the page has a recording. «Ки́їв — столи́ця.», «столи́ця» and «алфа́віт» no longer stand in print only, and exercise 8, question 6 plays the whole line after the answer.
+- «мо́ре» is now read by Halia Raptova. The older recording was the second word of a longer one. «сло́во» and «Украї́на» come from lessons 3 and 1, where each was recorded alone.
+- «ось» moves from lesson 25 to this lesson in the word table. The learner meets it in the phrase «Ось я!» with its meaning.

@@ -2,10 +2,18 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-08",
   "selected": {
-    "version": "0.9",
-    "date": "2026-12-27",
-    "change": "First edition of this lesson.",
-    "sha256": "e55265b4424ba38e21f84d648f04f33ce9bd1cfc3e3ecaec417e4c79363d7748"
+    "version": "draft of 1.1",
+    "date": "2026-12-28",
+    "change": "Every word on the page now has its own button, and each conversation plays from start to finish.",
+    "sha256": "ee32e754db86d3f4ecfd00035fe9a38e1613d4d4e077a6b8592d38ae2c4ea833"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "First edition of this lesson.",
+      "sha256": "e55265b4424ba38e21f84d648f04f33ce9bd1cfc3e3ecaec417e4c79363d7748",
+      "state": "former"
+    }
+  ]
 }
