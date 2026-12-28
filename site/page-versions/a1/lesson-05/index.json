@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-05",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-27",
     "change": "Mariia and the editor each have a voice of their own, and you can hear every line of their conversation.",
-    "sha256": "ab43e28da493b7c7f1a673c61d8a683e8674303e8c4398f431c512dd3ec146f3"
+    "sha256": "ab43e28da493b7c7f1a673c61d8a683e8674303e8c4398f431c512dd3ec146f3",
+    "proof": {
+      "head": "bcbdf3b1d9d1d88495bfd731143fc620e45f39de",
+      "sha256": "682bfc4fda90244192b67ee199295793a2be871d333fc9bf0e760f01510d1a6b",
+      "inputs_sha256": "9d7ac2844bc44d9cff87ce69cd509bfb2d9434c4fe5a110eacd5244b0cbc6d7c"
+    }
   },
   "kept": [
     {

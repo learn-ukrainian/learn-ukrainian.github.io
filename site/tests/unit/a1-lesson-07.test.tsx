@@ -24,7 +24,7 @@ test('a swapped door picture cannot send the learner through the exit or contrad
     const side = signs.indexOf(target);
     expect(labels.filter(label => label === 'A' || label === 'B')).toEqual(['A', 'B']);
     expect(correct(item.options)).toEqual([['Door A', 'Door B'][side]]);
-    expect(item.sounds).toBeUndefined();
+    expect(item.sounds?.[0].text).toBe(target === 'ВХІД' ? 'Це вхід.' : 'Це ви́хід.');
     paths.add(`${target}-${side}`);
   }
   expect(paths.size).toBe(4);
@@ -37,7 +37,8 @@ test('moving the speaker around the corner reverses both location answers and th
   expect(items.map(item => Object.values(lesson.sounds).find(s => s.url === item.host?.url)?.text)).toEqual(sources);
   items.forEach((item, index) => {
     expect(item.question).toContain(`${index + 1} · ${index % 2 ? 'ВХІД' : 'ВИХІД'}`);
-    expect(item.sounds?.[0].url).toBe(item.host?.url);
+    const line = item.question.split(' · ')[1].replace('___', sources[index]);
+    expect(item.sounds?.[0].text.replaceAll('́', '')).toBe(line);
   });
 });
 
@@ -45,20 +46,21 @@ test('the three contexts distinguish final marks without presenting isolated wor
   const items = exercise(6, 'quiz').questions!;
   const targets = ['Кафе́ відчи́нено?', 'Кафе́ відчи́нено!', 'Кафе́ відчи́нено.'];
   expect(items).toHaveLength(targets.length);
+  expect(new Set(items.map(item => item.sounds?.[0].url)).size).toBe(3);
   for (const [index, item] of items.entries()) {
-    expect(item.sounds).toBeUndefined();
+    expect(item.sounds?.[0].text).toBe(targets[index]);
     expect(item.host).toBeUndefined();
     expect(item.options.map(o => o.text).sort()).toEqual([...targets].sort());
     expect(correct(item.options)).toEqual([targets[index]]);
   }
 });
 
-test('door spelling rejects a swapped door and keeps the spliced exit sentence out of dictation', () => {
+test('door spelling rejects a swapped door and plays the matching whole sentence for both doors', () => {
   const items = exercise(11, 'type').items;
   const [entry, exit] = items;
-  expect(exit.sound).toBeUndefined();
+  expect(exit.sound?.text).toBe('Це ви́хід.');
   expect(typingReply('це вихід', exit.answers)).toBe('');
-  for (const item of [entry, ...items.slice(2)]) {
+  for (const item of items) {
     expect(item.sound).toBeDefined();
     expect(typingReply(item.sound!.text.replaceAll('́', ''), item.answers)).toBe('');
   }

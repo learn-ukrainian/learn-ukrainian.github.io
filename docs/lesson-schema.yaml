@@ -2798,6 +2798,18 @@ components:
         type: string
         description: Spoken label for a button without text, in English.
         ukrainian_text: 'false'
+      - name: inline
+        type: boolean
+        description: A small button inside a text or beside a choice of an answer.
+        ukrainian_text: 'false'
+      - name: italic
+        type: boolean
+        description: Prints the text in italics, for a word that shows the shapes of italic letters.
+        ukrainian_text: 'false'
+      - name: waiting
+        type: boolean
+        description: Prints the text in the room of its button, without a button that would give the answer away.
+        ukrainian_text: 'false'
     nested_types: {}
     example:
       url: Приклад
@@ -3024,6 +3036,43 @@ components:
       title: Приклад
       sourceText: Приклад
       instruction: Приклад
+    deprecated: false
+    deprecation_reason: null
+  Spoken:
+    tab: lesson
+    level_scope: *id001
+    activity_type: null
+    placement: n/a
+    props:
+      required:
+      - name: text
+        type: string
+        description: A text of an exercise.
+        ukrainian_text: 'true'
+      optional:
+      - name: marks
+        type: boolean
+        description: Set when the text has `**bold**` print.
+        ukrainian_text: 'false'
+      - name: touch
+        type: Touch
+        description: What stands directly beside the text, such as the gap of a sentence.
+        ukrainian_text: 'false'
+      - name: choices
+        type: string[]
+        description: The answers to choose from. Before the learner has answered, none of them can be heard in this text.
+        ukrainian_text: 'true'
+      - name: answered
+        type: boolean
+        description: Whether the learner has answered. Leave it out for an instruction, which stays the same.
+        ukrainian_text: 'false'
+      - name: wait
+        type: boolean
+        description: Every phrase waits for the answer, for example when the choices are recordings.
+        ukrainian_text: 'false'
+    nested_types: {}
+    example:
+      text: Приклад
     deprecated: false
     deprecation_reason: null
   StressWords:

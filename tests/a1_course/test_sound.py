@@ -181,6 +181,15 @@ def test_good_recordings_pass(tmp_path: Path, folder: Path, monkeypatch: pytest.
     assert faults(tmp_path, monkeypatch, f'{play} aria-label="Play the word">▶</button> {play}>сир</button>') == ""
 
 
+@pytest.mark.parametrize("bad", [{"loudness": -180.0}, {"seconds": 0.1, "loudness": -35.0}])
+def test_silent_or_short_recording_does_not_make_its_neighbour_too_loud(
+    bad: dict[str, float], tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    found = faults(tmp_path, monkeypatch, **bad)
+    assert "kava.mp3: is silent or empty" in found
+    assert "voda.mp3:" not in found
+
+
 @pytest.mark.parametrize(
     ("change", "reason"),
     [

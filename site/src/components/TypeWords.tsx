@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from 'react';
 import activity from './Activities.module.css';
 import { stripStress } from './graphemes';
+import { Spoken, withRecordings } from './Spoken';
 import SayWord, { AnswerSound, playSound, type ItemSound } from './SayWord';
 import styles from './Writing.module.css';
 
@@ -82,7 +83,7 @@ export function typingReply(value: string, answers: string[]): string {
 }
 
 /** Typing with a small keyboard that has only the letters taught so far. */
-export default function TypeWords({ items, rows, instruction }: TypeWordsProps) {
+function TypeWords({ items, rows, instruction }: TypeWordsProps) {
   const [index, setIndex] = useState(0);
   const [value, setValue] = useState('');
   const [reply, setReply] = useState('');
@@ -118,7 +119,7 @@ export default function TypeWords({ items, rows, instruction }: TypeWordsProps) 
         <span className={activity.activityIcon}>⌨️</span>
         <span>Type</span>
       </div>
-      {instruction && <p className={activity.instruction}><strong>{instruction}</strong></p>}
+      {instruction && <p className={activity.instruction}><strong><Spoken text={instruction} choices={items.flatMap(({ answers }) => answers)} /></strong></p>}
       <form onSubmit={(event) => { event.preventDefault(); if (!right) check(); else if (!last) go(index + 1); }}>
         <p className={styles.count}>{index + 1} of {items.length}</p>
         <label className={styles.prompt}>
@@ -168,3 +169,5 @@ export default function TypeWords({ items, rows, instruction }: TypeWordsProps) 
     </div>
   );
 }
+
+export default withRecordings(TypeWords);
