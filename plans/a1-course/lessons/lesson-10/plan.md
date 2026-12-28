@@ -1,121 +1,52 @@
-# A1 lesson 10: What is your name?
+# Lesson 10 · What is your name?
 
-Afterwards the learner can ask a stranger or a friend for a name, fill in two name fields and introduce a third person.
+A learner can ask for a name politely or informally, answer with a first name and a surname, fill in both fields and tell someone the names of two people in a photograph.
 
-## Situation
+## The meeting
 
-After the first conversation in lesson 9, Nina arrives at an evening course with her friend Olena. Two people on the list have the same first name. Andrii at the desk needs the surname to find the right badge. Olena knows him. Nina has never met him. Tomorrow the group will add home towns to the badges.
+At a Kyiv library club, Olha has just arrived and Nazar has the guest list. They have never met. Two entries begin with the same first name. Only a surname can settle which one to tick.
 
-Page and text: [`lesson.ts`](../../../../site/src/data/a1/lessons/lesson-10/lesson.ts). [`edit-notes.md`](edit-notes.md) keeps the changes and their reasons.
+| Speaker | At the desk |
+| --- | --- |
+| Назар | До́брий ве́чір! Як вас зва́ти? |
+| Ольга | До́брий ве́чір! Мене́ зва́ти О́льга. |
+| Назар | А прі́звище? |
+| Ольга | Ме́льник. |
+| Назар | О́льга Ме́льник? Я теж Ме́льник! Мене́ зва́ти Наза́р. |
+| Ольга | Ду́же приє́мно! |
 
-## Order
+Nazar checks the full name aloud. The surname they share gives him a reason to introduce himself. They are unrelated. Both use polite address throughout. The closing smile at the door shows that he remembers her.
 
-| Part | What the learner gets | Exercises | Minutes |
+## Lesson order
+
+The [page](../../../../site/src/data/a1/lessons/lesson-10/lesson.ts) uses English explanations and directions. The first section is the main passage. A learner can play each turn and see the English before playing the whole exchange.
+
+| Part | Teaching and practice | Exercise | Items |
 | --- | --- | --- | ---: |
-| 1 On the way in | five names, six known words on posters, столиця | 1 | 5 |
-| 2 At the desk | Добрий вечір!, прізвище and його, then the desk and the whisper | – | 6 |
-| 3 Two ways to ask | the coffee machine, ти and ви, тебе and вас | 2, 3 | 8 |
-| 4 Hello and goodbye | three greetings, the chat at the fence, two goodbyes, Добраніч! | 4 | 7 |
-| 5 First name and surname | the two fields, А ще?, the second Nina, a badge by hand | 5 | 8 |
-| 6 Who’s in the photograph? | naming somebody else, друг and знайомий, знайома, радий | 6 | 6 |
-| 7 Back at the desk | the first four lines of the desk again, three words by ear | 7, 8 | 5 |
-| 8 Words from the evening | the dictionary and a goodbye at the door | 9 | 3 |
+| 1 | A shared first name on the list, a shared surname at the desk. Match five turns to what each speaker does and repeat the surprise. | 1 · Match | 5 |
+| 2 | A partner needs a name for a place card. This table uses informal address. Give a name, then ask for hers. Choose the word for “you” with one adult, one partner, two friends and one friend. | 2 · Quiz | 4 |
+| 3 | Help with a photograph caption. Give each person’s first name. Choose the missing word for the partner, the host, a self-introduction and two introductions of other people. | 3 · Fill in | 5 |
+| 4 | Greet someone at three times of day. Ask how a friend is. Sort greetings and farewells. | 4 · Sort | 6 |
+| 5 | Read both fields on two badges in opposite orders, then write one by hand. | 5 · Quiz | 4 |
+| 6 | Recognise an acquaintance, distinguish a friend and recognise a man saying he is glad. Match each recording to what it tells you. | 6 · Match | 4 |
+| 7 | Rebuild the first four turns. Answer twice using your own details, then switch roles. Type the words for evening, polite “you” and morning by ear. | 7 · Order and 8 · Type | 4 + 3 |
+| 8 | Review the words, choose a bookmark and say goodbye to one friend or an adult you address politely. | 9 · Quiz | 2 |
 
-48 minutes together. This is an estimate; nobody has timed a learner. English explanations and directions. As in lessons 1 to 9, the page has no folded teacher section.
+## Language
 
-## Conversations
+The one new grammar point is the choice between **ти** and **ви**. The second also addresses several people. The situation comes first. The two questions then stand side by side. Keep Як тебе́ зва́ти? and Як вас зва́ти? whole. The reply starts with Мене́ зва́ти … in both cases. In the photo task, teach Її́ зва́ти О́льга. and Його́ зва́ти Наза́р. as whole lines. Possession comes later.
 
-The desk and the whisper are the `main-text` (19 and 6 Ukrainian words).
+The two fields are ім’я́ and прі́звище. A surname alone answers the follow-up at the desk. Моє́ прі́звище — Ме́льник. gives the learner a full model. No new letters. The italic names precede joined handwriting, using the same letter strokes as lesson 8.
 
-At the desk:
+- To use — ви, прі́звище, ра́нок, ве́чір, бува́й, приє́мно, теж, норма́льно.
+- To recognise — знайо́мий, знайо́ма, ра́дий.
+- From the [word table](../../words.tsv), the name question and the greetings bring back приві́т, як, дя́кувати, зва́ти, день and добра́ніч. The badge brings back що, ім’я́ and ще. The photo and the acquaintances bring back жі́нка, чолові́к and мій. Five library bookmarks bring back столи́ця, Украї́на, метро́, рестора́н and мо́ре.
 
-| Who | Line |
-| --- | --- |
-| Andrii | Добрий вечір! Як вас звати? |
-| Nina | Добрий вечір! Мене́ звати Ніна. |
-| Andrii | А прізвище? |
-| Nina | Моє прізвище — Коваленко. |
-| Andrii, holding out her badge | Ніна Коваленко? |
-| Nina, taking it | Так, дякую! |
+## Pictures and voices
 
-Aside:
+The [drawings](../../../../site/src/data/a1/lessons/lesson-10/pictures.ts) show the same notebook, list and people at the desk and in the photograph. The two entries on the cover show the first names. The badges have an arrow and a text alternative identifying the line it points to. The morning clock and its credit come from the art register.
 
-| Who | Line |
-| --- | --- |
-| Nina | А хто це? |
-| Olena | Його́ звати Андрій. |
-
-By the coffee machine. The two have agreed to use ти:
-
-| Who | Line |
-| --- | --- |
-| Woman with round glasses | Привіт! Як тебе́ звати? |
-| Andrii | Мене́ звати Андрій. |
-| Woman | Дуже приємно! Мене́ звати Ніна. |
-
-At the fence:
-
-| Who | Line |
-| --- | --- |
-| Friend | Привіт! Як справи? |
-| Olena | Привіт! Нормально, дякую! А ти як? |
-| Friend | Добре! Бувай! |
-| Olena | Бувай! |
-
-At the photograph. Nina tells a visitor the two names, Її́ звати Олена. and Його́ звати Андрій. Then:
-
-| Who | Line |
-| --- | --- |
-| Olena, pointing to Andrii in the picture | Це мій знайомий. |
-| Andrii, pointing to Olena | Це моя знайома. |
-
-Olena introduces Nina to Andrii:
-
-| Who | Line |
-| --- | --- |
-| Nina | Дуже приємно! |
-| Andrii | Я дуже радий! |
-
-**First the pieces, then the whole.** Each line stands in a table with its own button and its English meaning. The button for the whole conversation stands below the table. A word that is new in a conversation is explained in English before it. That holds for Добрий вечір!, прізвище, його, нормально, знайома and радий.
-
-The two questions at the desk and by the coffee machine set the polite and the informal side next to each other. With a friend use ти. With one unfamiliar adult, or with several people, use ви. The two questions take тебе́ and вас respectively. Keep the question and its reply мене́ звати together. There is no table of pronouns. Possession comes in lesson 19.
-
-## Words
-
-Show these names with their English labels before use — Ніна (Nina), Олена (Olena), Андрій (Andrii), Коваленко (Kovalenko) and Мельник (Melnyk).
-
-**To use** — ви, прі́звище, ра́нок, ве́чір, бува́й, приє́мно, теж, норма́льно.
-
-**To understand** — знайо́мий (знайо́ма), ра́дий.
-
-**Returns** — приві́т, як, дя́кувати, зва́ти, день, Украї́на, жі́нка, чолові́к, що, ім'я́, ще, добра́ніч, метро́, рестора́н, мій, столи́ця, мо́ре.
-
-Use жінка and чоловік for the two people in the photograph. Україна and море stand on the posters, столиця on the poster of Kyiv. Contrast ім'я and прізвище in the form. After giving her first name, a visitor sees the second blank field and asks **А ще?** Andrii points to the surname field. Bring back **Добраніч!** as a farewell. The visitor asks Що це? over a blank badge. Мій returns in Це мій друг. The second Nina says Я теж Ніна! For recognition, Olena introduces Andrii with **Це мій знайомий**. Only Andrii says **радий**, and the page explains that a man says it about himself. The same words about Olena bring знайома.
-
-## Exercises
-
-| No. | Type | Aim | Items |
-| --- | --- | --- | ---: |
-| 1 | MatchUpAloud | Match метро, ресторан, чоловік, жінка, Україна and море to the letters under six pictures | 6 |
-| 2 | Quiz | Choose ти or ви for a friend, a stranger, two friends together and the desk attendant | 4 |
-| 3 | FillIn | Complete the name question from the relationship and the reply from the speaker | 4 |
-| 4 | GroupSort | Separate four greetings, Привіт! among them, from Бувай! and До побачення! | 6 |
-| 5 | Quiz | Pick the field for a given name or surname on two different badges | 4 |
-| 6 | MatchUpAloud | Connect the two introductions and two recognition captions to descriptions | 4 |
-| 7 | Order | Arrange the first four desk turns, ending with the surname | 4 |
-| 8 | TypeWords | Hear and type ранок, вечір and ви in a new order | 3 |
-| 9 | Quiz | Pick a farewell for a friend and for an unfamiliar adult | 2 |
-
-Give a reason for each choice after the attempt. Use one `words` section for the dictionary, with stress where verified, meaning and sound. No new letters. Keep the joined writing from lesson 8 and show the model in italics before the learner writes.
-
-## Pictures
-
-Reuse `meeting-at-the-fence` for the friendly greeting and `morning-clock` for the early arrival. Take both colour versions and their credits from `site/src/trail-post/art/register.json`.
-New drawings, each for day and night: the cover with the entrance desk, two badges with the same first name and different surnames, the coffee machine and a small photograph of Olena and Andrii. Six posters carry only a letter: the metro, a restaurant, the man, the woman, Ukraine and the sea. A seventh shows Kyiv. Keep badge lettering in the page so it can be hidden for recall.
-
-## Sound
-
-A learner hears only Anna Ohoiko and computer takes of 28 December 2026 or later. [`recordings.tsv`](recordings.tsv) has one row for each computer take, and [`voices.tsv`](voices.tsv) gives the reason for each single word in a computer voice.
+The guest list has one complete recording and six cuts from it. Olha is Gacrux. The constant `nazarVoice` in the page controls all three of Nazar’s turns, the whole take and the credit. Sulafat supplies the partner’s prompts. The learner supplies a name between the question and the response. Leda and Puck read the other examples. [Recording details](recordings.tsv) belong to the installed files and [word notes](voices.tsv) explain single words in computer voices.
 
 Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn.me/wp-content/uploads/`.
 
@@ -134,24 +65,8 @@ Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn.me/wp-conten
 
 The quiet at both ends of жінка and Що це? is shorter, and the level is that of her other words.
 
-| Voice | Who |
-| --- | --- |
-| Gacrux | Nina |
-| Puck | Andrii, the friend at the fence |
-| Leda | Olena; the other single words, the visitor’s А ще?, Це мій друг., Добраніч! and Nina’s badge |
-| Sulafat | the woman with round glasses, who is Ніна Мельник |
+## References
 
-Each of the six conversations is one take, and its lines are cut from it. Nina’s two lines at the photograph are one take too, without a button for the whole, because only Nina speaks. No button plays several files.
+The [Unit 2 sources](../../sources/unit-02.md) include [Ukrainian Lessons Podcast 3](https://www.ukrainianlessons.com/episode3/) for paired questions and replies and [ПодорожіUA](https://podorozhiua.com), station 1.2, for the choice of address and space to speak. The separate fields follow Большакова and Пристінська, Українська мова, grade 2, part 2 (2019), p. 22. Naming someone after a first meeting follows Захарійчук, Українська мова. Буквар, grade 1, part 1 (2025), p. 65.
 
-The listening choices ти / ви and ранок / вечір are Anna’s alone. In exercise 3 the completed line plays after the choice. Exercise 7 plays the four lines of the desk.
-
-## Language checks
-
-References — [Unit 2, lesson 10](../../sources/unit-02.md) and its [open findings](../../sources/unit-02-open-findings.md). Use the two fields from Bolshakova and Prystinska, class 2, part 2, p. 22, and the introductions in [ULP 3](https://www.ukrainianlessons.com/episode3/).
-Use the [word table](../../words.tsv) for first use and returns. VESUM supplies forms, ULIF the stress unless flagged below.
-
-## Open
-
-- The dialogues of the course are being designed anew. This edition changes no spoken line.
-- Outline unchanged. The shared first name gives the surname a purpose.
-- <!-- VERIFY --> The stress tool gives його́ and її́ in these introductions. The ULIF pronoun records lack usable paradigms.
+ULIF gives О́льга (147448), Наза́р (125630, first name), Ме́льник (117371, surname) and the two forms знайо́мий and знайо́ма (86708). ВЕСУМ lists the surname for both people. The local ULIF records for the third-person pronouns lack readable paradigms. The СУМ-20 mirror entries for він and вона and Правопис 2019 §108 give його́ and її́. The ВТС entries for знайомий and бувати support the noun and the farewell. The PULS headword бувати is A2. Lesson 10 uses only the farewell in the A1 word table.

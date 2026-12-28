@@ -2,57 +2,47 @@ import type { FillInQuestionProps } from '../../../../components/FillIn';
 import type { ItemSound } from '../../../../components/SayWord';
 import { scene } from '../../../../trail-post/art/scenes';
 import type { Lesson, LessonPicture } from '../../../../trail-post/lesson/lesson';
-import { coffee, couple, cover, fields, handwritten, ninas, pair, tiles } from './pictures';
+import { clubPhoto, cover, fields, handwritten, tiles } from './pictures';
 
 const anna = 'https://www.ukrainianlessons.com/';
 const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
-type Computer = 'Gacrux' | 'Leda' | 'Puck' | 'Sulafat';
+const nazarVoice = 'Achird';
+type Computer = typeof nazarVoice | 'Gacrux' | 'Leda' | 'Puck' | 'Sulafat';
 /** `lesson` is the folder of the MP3. Only recordings by Anna Ohoiko that are public already come from other lessons. */
 interface Recording { uk: string; en: string; voice: 'anna' | `computer-${Computer}`; source: string; lesson: string }
 const ohoiko = (uk: string, en: string, page = 'ph-essential/', lesson = '10'): Recording => ({ uk, en, voice: 'anna', source: anna + page, lesson });
 const line = (name: Computer, uk: string, en: string): Recording => ({ uk, en, voice: `computer-${name}`, source: gemini, lesson: '10' });
 
-// Where two people say the same words, the page plays the first one of this list outside their conversations.
 const lines = {
-  // At the desk
-  'evening-yak-vas': line('Puck', 'До́брий ве́чір! Як вас зва́ти?', 'Good evening! What’s your name?'),
-  'evening-nina': line('Gacrux', 'До́брий ве́чір! Мене́ зва́ти Ні́на.', 'Good evening! My name is Nina.'),
-  'a-prizvyshche': line('Puck', 'А прі́звище?', 'And your surname?'),
-  'moie-prizvyshche': line('Gacrux', 'Моє́ прі́звище — Ковале́нко.', 'My surname is Kovalenko.'),
-  'nina-kovalenko': line('Puck', 'Ні́на Ковале́нко?', 'Nina Kovalenko?'),
-  'tak-diakuiu': line('Gacrux', 'Так, дя́кую!', 'Yes, thank you!'),
-  'a-khto-tse': line('Gacrux', 'А хто це?', 'And who’s that?'),
-  'yoho-andrii': line('Leda', 'Його́ зва́ти Андрі́й.', 'His name is Andrii.'),
-  // At the fence
-  'pryvit-leda': line('Leda', 'Приві́т!', 'Hi!'),
+  // In print and italics the surname plays the word alone. The table and exercises name Olha’s cut explicitly.
+  melnyk: line('Leda', 'Ме́льник', 'Melnyk'),
+  // One cut for each turn at the desk.
+  'library-welcome': line(nazarVoice, 'До́брий ве́чір! Як вас зва́ти?', 'Good evening! What’s your name?'),
+  'library-olha': line('Gacrux', 'До́брий ве́чір! Мене́ зва́ти О́льга.', 'Good evening! My name is Olha.'),
+  'library-surname': line(nazarVoice, 'А прі́звище?', 'And your surname?'),
+  'library-melnyk': line('Gacrux', 'Ме́льник.', 'Melnyk.'),
+  'library-nazar': line(nazarVoice, 'О́льга Ме́льник? Я теж Ме́льник! Мене́ зва́ти Наза́р.', 'Olha Melnyk? I’m a Melnyk too! My name is Nazar.'),
+  'library-nice': line('Gacrux', 'Ду́же приє́мно!', 'Nice to meet you!'),
+  // Independent readings for the list, the surname field and the photograph.
+  olha: line('Leda', 'О́льга', 'Olha'),
+  nazar: line('Leda', 'Наза́р', 'Nazar'),
+  'surname-melnyk': line('Leda', 'Моє́ прі́звище — Ме́льник.', 'My surname is Melnyk.'),
+  'yii-olha': line('Leda', 'Її́ зва́ти О́льга.', 'Her name is Olha.'),
+  'yoho-nazar': line('Leda', 'Його́ зва́ти Наза́р.', 'His name is Nazar.'),
+  // Practice prompts and examples.
   'normalno-diakuiu': line('Leda', 'Норма́льно, дя́кую!', 'Fine, thank you!'),
-  'olena-and-you': line('Leda', 'А ти як?', 'And you?'),
   'buvai-leda': line('Leda', 'Бува́й!', 'Bye!'),
-  'pryvit-puck': line('Puck', 'Приві́т!', 'Hi!'),
   'yak-spravy-puck': line('Puck', 'Як спра́ви?', 'How are you?'),
-  'friend-dobre': line('Puck', 'До́бре!', 'Fine!'),
-  'buvai-puck': line('Puck', 'Бува́й!', 'Bye!'),
-  // In front of the photograph
-  'yii-olena': line('Gacrux', 'Її́ зва́ти Оле́на.', 'Her name is Olena.'),
-  'yoho-andrii-nina': line('Gacrux', 'Його́ зва́ти Андрі́й.', 'His name is Andrii.'),
   'tse-mii-druh': line('Leda', 'Це мій друг.', 'This is my friend.'),
   'tse-mii-znaiomyi': line('Leda', 'Це мій знайо́мий.', 'This is a man I know.'),
   'tse-moia-znaioma': line('Puck', 'Це моя́ знайо́ма.', 'This is a woman I know.'),
-  'duzhe-pryiemno-zephyr': line('Gacrux', 'Ду́же приє́мно!', 'Nice to meet you!'),
   'ya-radyi': line('Puck', 'Я ду́же ра́дий!', 'I’m very glad!'),
-  // By the coffee machine
   'woman-hi': line('Sulafat', 'Приві́т!', 'Hi!'),
   'woman-yak-tebe': line('Sulafat', 'Як тебе́ зва́ти?', 'What’s your name?'),
-  'mene-andrii': line('Puck', 'Мене́ зва́ти Андрі́й.', 'My name is Andrii.'),
   'woman-nice': line('Sulafat', 'Ду́же приє́мно!', 'Nice to meet you!'),
-  'woman-name': line('Sulafat', 'Мене́ зва́ти Ні́на.', 'My name is Nina.'),
-  // One line at a time
   'yak-vas-zvaty': ohoiko('Як вас зва́ти?', 'What’s your name?', 'ph-essential/', '01'),
   'shcho-tse': ohoiko('Що це?', 'What’s this?', 'useful-ukrainian-questions/'),
   'a-shche': line('Leda', 'А ще?', 'And what else?'),
-  'tezh-nina-sulafat': line('Sulafat', 'Я теж Ні́на!', 'I’m Nina too!'),
-  'nina-melnyk-sulafat': line('Sulafat', 'Ні́на Ме́льник.', 'Nina Melnyk.'),
-  'nina-kovalenko-badge': line('Leda', 'Ні́на Ковале́нко', 'Nina Kovalenko'),
   dobranich: line('Leda', 'Добра́ніч!', 'Good night!'),
   diakuiu: ohoiko('Дя́кую!', 'Thank you!'),
   'dobroho-ranku': ohoiko('До́брого ра́нку!', 'Good morning!'),
@@ -60,7 +50,6 @@ const lines = {
   'dobryi-vechir': ohoiko('До́брий ве́чір!', 'Good evening!'),
   'do-pobachennia': ohoiko('До поба́чення!', 'Goodbye!'),
   'mene-zvaty': ohoiko('Мене́ зва́ти …', 'My name is …', 'ph-essential/', '01'),
-  // Single words
   ty: ohoiko('ти', 'you (one friend)'),
   vy: ohoiko('ви', 'you (politely, or more than one person)'),
   tebe: line('Leda', 'тебе́', 'you, your (one friend)'),
@@ -78,17 +67,12 @@ const lines = {
   normalno: line('Leda', 'норма́льно', 'fine'),
   imia: ohoiko('ім’я́', 'first name', 'plural-of-ukrainian-nouns-special-forms/'),
   prizvyshche: line('Leda', 'прі́звище', 'surname'),
-  nina: line('Leda', 'Ні́на', 'Nina'),
-  olena: line('Leda', 'Оле́на', 'Olena'),
-  andrii: line('Leda', 'Андрі́й', 'Andrii'),
-  kovalenko: line('Leda', 'Ковале́нко', 'Kovalenko'),
-  melnyk: line('Leda', 'Ме́льник', 'Melnyk'),
   tezh: line('Leda', 'теж', 'too'),
   zhinka: ohoiko('жі́нка', 'woman', 'ph-legal/'),
   cholovik: ohoiko('чолові́к', 'man'),
   znaiomyi: line('Leda', 'знайо́мий', 'a man you know'),
   znaioma: line('Leda', 'знайо́ма', 'a woman you know'),
-  radyi: ohoiko('ра́дий', 'glad (a man speaking)', 'ph-feelings/'),
+  radyi: ohoiko('ра́дий', 'glad', 'ph-feelings/'),
   'metro-word': line('Leda', 'метро́', 'metro'),
   restoran: ohoiko('рестора́н', 'restaurant', 'ph-places/', '01'),
   ukraina: line('Leda', 'Украї́на', 'Ukraine'),
@@ -102,53 +86,31 @@ const cards = (...keys: Key[]) => keys.map(key => ({ ...sound(key), en: lines[ke
 const urls = (keys: Key[]) => Object.fromEntries(keys.map(key => [lines[key].uk, url(key)]));
 const sounds = Object.fromEntries((Object.keys(lines) as Key[]).map(key => [key, sound(key)]));
 
-/** Each conversation is one recording, and each of its lines is cut from it. The third text is a stage direction. */
-type Turn = [speaker: string, key: Key, direction?: string];
-const conversations = {
-  desk: [
-    ['Andrii', 'evening-yak-vas'], ['Nina', 'evening-nina'], ['Andrii', 'a-prizvyshche'], ['Nina', 'moie-prizvyshche'],
-    ['Andrii', 'nina-kovalenko', 'He holds out her badge.'], ['Nina', 'tak-diakuiu', 'She takes it.'],
-  ],
-  whisper: [['Nina', 'a-khto-tse'], ['Olena', 'yoho-andrii']],
-  coffee: [['Woman', 'woman-hi'], ['Woman', 'woman-yak-tebe'], ['Andrii', 'mene-andrii'], ['Woman', 'woman-nice'], ['Woman', 'woman-name']],
-  fence: [
-    ['Friend', 'pryvit-puck'], ['Friend', 'yak-spravy-puck'], ['Olena', 'pryvit-leda'], ['Olena', 'normalno-diakuiu'], ['Olena', 'olena-and-you'],
-    ['Friend', 'friend-dobre'], ['Friend', 'buvai-puck', 'He waves and hurries off.'], ['Olena', 'buvai-leda'],
-  ],
-  'people-you-know': [
-    ['Olena', 'tse-mii-znaiomyi', 'She points to Andrii in the picture.'], ['Andrii', 'tse-moia-znaioma', 'He points to Olena.'],
-  ],
-  glad: [['Nina', 'duzhe-pryiemno-zephyr'], ['Andrii', 'ya-radyi']],
-} satisfies Record<string, Turn[]>;
-type Name = keyof typeof conversations;
-const file = (name: Name) => `conversation-lesson-10-${name}`;
-const spoken = (name: Name) => conversations[name].map(([, key]) => lines[key as Key].uk).join(' ');
-const rows = (turns: Turn[]) => turns.map(([speaker, key, direction]) => (
-  [speaker, `{${key}}`, direction ? `${lines[key].en} (${direction})` : lines[key].en]
-));
-const talk = (name: Name) => ({
-  conversation: { url: `/audio/a1/lesson-10/${file(name)}.mp3`, text: spoken(name) }, table: rows(conversations[name]),
-});
-/** The lines and words, and each conversation as a whole with its voices in the order in which they speak. */
+const library = [
+  ['Nazar', 'library-welcome'],
+  ['Olha', 'library-olha'],
+  ['Nazar', 'library-surname'],
+  ['Olha', 'library-melnyk'],
+  ['Nazar', 'library-nazar'],
+  ['Olha', 'library-nice'],
+] as const;
+const whole = 'conversation-lesson-10-library';
+const spoken = library.map(([, key]) => lines[key].uk).join(' ');
+const row = (speaker: string, key: Key) => [speaker, `{${key}}`, lines[key].en];
 export const recordings: Record<Key, Recording> & Record<string, { uk: string; voice: string; source: string }> = {
   ...lines,
-  ...Object.fromEntries((Object.keys(conversations) as Name[]).map(name => [file(name), {
-    uk: spoken(name), voice: [...new Set(conversations[name].map(([, key]) => lines[key as Key].voice))].join(' and '), source: gemini,
-  }])),
+  [whole]: { uk: spoken, voice: `computer-${nazarVoice} and computer-Gacrux`, source: gemini },
 };
 
-/* ---------- Exercises, in the order of the page ---------- */
-const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
-const posters = [tiles.sea, tiles.man, tiles.metro, tiles.country, tiles.woman, tiles.restaurant];
-const known = ([
-  ['metro-word', 'C', 'The green М marks the way down to the trains.'],
-  ['restoran', 'F', 'The plate is on a table in a restaurant.'],
-  ['cholovik', 'B', 'Andrii is the man on the poster.'],
-  ['zhinka', 'E', 'Olena is the woman on the poster.'],
-  ['ukraina', 'D', 'That’s the blue and yellow flag of Ukraine.'],
-  ['more', 'A', 'The boat is out at sea.'],
-] as [Key, string, string][]);
-const matched = (pairs: [Key, string, string][]) => ({
+type Pair = [Key, string, string];
+const welcome: Pair[] = [
+  ['library-welcome', 'greets a guest and asks for a name', 'Nazar greets the guest and asks what she’s called.'],
+  ['library-olha', 'gives her first name', 'Olha returns the greeting and introduces herself.'],
+  ['library-surname', 'asks for a surname', 'The word прі́звище tells you which part of the name is missing.'],
+  ['library-melnyk', 'gives her surname', 'Melnyk is the name that lets Nazar tick the right line.'],
+  ['library-nice', 'is pleased to meet someone', 'Olha says this when she learns Nazar’s name.'],
+];
+const matched = (pairs: Pair[]) => ({
   pairs: pairs.map(([key, right, why]) => ({ left: lines[key].uk, right, why })), sounds: urls(pairs.map(([key]) => key)),
 });
 
@@ -162,54 +124,69 @@ function ask(question: string, key: Key, right: Choice, others: Choice[], image?
   };
 }
 const who = [
-  ask('A man you’ve never met sits down next to you. Which “you” do you use?', 'vy', ['ви', 'You don’t know him, so be polite.'], [['ти', 'That’s too familiar for an adult you’ve just met.']]),
-  ask('Olena is a good friend. You ask her how she is.', 'ty', ['ти', 'She’s one person and a friend.'], [['ви', 'With a good friend that sounds distant.']]),
-  ask('You have a question for Andrii at the desk. It’s your first evening here.', 'vy', ['ви', 'Andrii is an adult you’ve only just met.'], [['ти', 'That’s informal, and you and Andrii haven’t agreed on that.']]),
-  ask('You ask Olena and Nina a question together. Both are your friends.', 'vy', ['ви', 'There are two of them, so it’s ви even between friends.'], [['ти', 'This word is for one person only.']]),
+  ask('You meet the librarian for the first time and want to be polite.', 'vy',
+    ['ви', 'This is the polite way to address one adult.'], [['ти', 'That would be informal. You’ve just met.']]),
+  ask('You and your partner have agreed to be informal. You ask her name.', 'ty',
+    ['ти', 'You’re speaking informally to one person.'], [['ви', 'That would keep the question formal.']]),
+  ask('You ask two close friends a question together.', 'vy',
+    ['ви', 'Even with friends, you need the plural for two people.'], [['ти', 'That would address just one friend.']]),
+  ask('You turn to just one of those friends for a chat. You always speak informally.', 'ty',
+    ['ти', 'Now you’re talking to one friend.'], [['ви', 'You’re no longer talking to both of them.']]),
 ];
 function gap(sentence: string, key: Key, answer: string, reasons: Record<string, string>): FillInQuestionProps {
   return { sentence, answer, sound: sound(key), options: Object.keys(reasons), optionWhy: Object.values(reasons), mode: 'form-choice' };
 }
 const moments = [
-  gap('Як ___ зва́ти?', 'woman-yak-tebe', 'тебе́', { 'тебе́': 'She’s speaking informally to one person.', 'вас': 'That’s for a polite question or for several people. These two have agreed to be informal.' }),
-  gap('Як ___ зва́ти?', 'yak-vas-zvaty', 'вас', { 'тебе́': 'The visitor is an adult and a stranger.', 'вас': 'This is how to ask a stranger politely.' }),
-  gap('До́брий ве́чір! ___ зва́ти Ні́на.', 'evening-nina', 'Мене́', { 'Мене́': 'Nina is giving her own name.', 'Тебе́': 'That would mean “Your name is Nina.”', 'Його́': 'That would mean “His name is Nina.”' }),
-  gap('___ зва́ти Андрі́й.', 'yoho-andrii', 'Його́', { 'Мене́': 'That would mean “My name is Andrii.” Here Olena is giving the man’s name.', 'Його́': 'Olena is telling Nina his name.', 'Вас': 'That would mean “Your name is Andrii.”' }),
+  gap('Як ___ зва́ти?', 'woman-yak-tebe', 'тебе́', {
+    'тебе́': 'Your partner uses the informal question for one person.', 'вас': 'This would be polite or plural. You two agreed to be informal.',
+  }),
+  gap('Як ___ зва́ти?', 'yak-vas-zvaty', 'вас', {
+    'тебе́': 'That’s the informal question. Nazar has just met this guest.', 'вас': 'He’s asking a stranger politely.',
+  }),
+  gap('До́брий ве́чір! ___ зва́ти О́льга.', 'library-olha', 'Мене́', {
+    'Її́': 'That would mean “Her name is Olha.”', 'Мене́': 'Olha gives her own name.', 'Тебе́': 'That would mean “Your name is Olha.”',
+  }),
+  gap('___ зва́ти Наза́р.', 'yoho-nazar', 'Його́', {
+    'Мене́': 'You’d be giving your own name.', 'Його́': 'You’re telling someone the man’s name, Nazar.', 'Вас': 'That would tell the listener their own name.',
+  }),
+  gap('___ зва́ти О́льга.', 'yii-olha', 'Її́', {
+    'Мене́': 'That would introduce you as Olha.', 'Вас': 'That would tell the listener their own name.', 'Її́': 'You’re giving the name of the woman in the picture.',
+  }),
 ];
 const door = {
   groups: {
     Arriving: [
       { text: lines['dobroho-ranku'].uk, why: 'This greeting is for the morning.' },
       { text: lines['dobryi-den'].uk, why: 'This is a polite hello during the day.' },
-      { text: lines['dobryi-vechir'].uk, why: 'Andrii says this when Nina comes in.' },
-      { text: lines['pryvit-leda'].uk, why: 'This is how friends say hello.' },
+      { text: lines['dobryi-vechir'].uk, why: 'Nazar says this when Olha comes in.' },
+      { text: lines['woman-hi'].uk, why: 'This is how friends say hello.' },
     ],
     Leaving: [
       { text: lines['buvai-leda'].uk, why: 'You say this to a friend on the way out.' },
       { text: lines['do-pobachennia'].uk, why: 'This is a polite goodbye.' },
     ],
   },
-  sounds: urls(['dobroho-ranku', 'dobryi-den', 'dobryi-vechir', 'pryvit-leda', 'buvai-leda', 'do-pobachennia']),
+  sounds: urls(['dobroho-ranku', 'dobryi-den', 'dobryi-vechir', 'woman-hi', 'buvai-leda', 'do-pobachennia']),
 };
 const field = (question: string, key: 'imia' | 'prizvyshche', right: string, wrong: string, image: LessonPicture) =>
   ask(question, key, [lines[key].uk, right], [[lines[key === 'imia' ? 'prizvyshche' : 'imia'].uk, wrong]], image);
 const badges = [
-  field('What’s on the bottom line of this badge?', 'prizvyshche', 'Ковале́нко is the surname from Andrii’s list.', 'The first name is on the line above.', fields.nameFirst(1)),
-  field('This sample badge has a different layout. What’s on its bottom line?', 'imia', 'Оле́на is a first name. It comes second here.', 'The surname is on the line above.', fields.surnameFirst(1)),
-  field('What’s on the top line of the sample badge?', 'prizvyshche', 'Ме́льник is the surname. Here it comes first.', 'The first name is on the line below.', fields.surnameFirst(0)),
-  field('Back to the first badge. What’s on its top line?', 'imia', 'Ні́на is a first name, and two people here share it.', 'Look one line down for the surname.', fields.nameFirst(0)),
+  field('Which field does the arrow mark on Olha’s badge?', 'prizvyshche', 'Ме́льник is her surname.', 'Her first name is on the line above.', fields.nameFirst(1)),
+  field('What’s on the bottom line of Nazar’s badge?', 'imia', 'Наза́р is a first name. It comes second here.', 'The surname is on the line above.', fields.surnameFirst(1)),
+  field('Which field comes first on Nazar’s badge?', 'prizvyshche', 'Ме́льник is his surname too.', 'His first name is on the line below.', fields.surnameFirst(0)),
+  field('What’s on the top line of Olha’s badge?', 'imia', 'О́льга is her first name.', 'Her surname comes second here.', fields.nameFirst(0)),
 ];
-const captions = ([
-  ['yii-olena', 'the woman’s name', 'Її́ goes with a woman.'],
-  ['yoho-andrii-nina', 'the man’s name', 'Його́ goes with a man.'],
-  ['tse-mii-znaiomyi', 'that Olena knows the man', 'Знайо́мий is a man you know.'],
-  ['ya-radyi', 'how a man feels', 'He’s glad. A man says ра́дий about himself.'],
-] as [Key, string, string][]);
-const turns = ['a-prizvyshche', 'evening-yak-vas', 'moie-prizvyshche', 'evening-nina'] as const;
+const captions: Pair[] = [
+  ['yii-olha', 'the woman’s first name', 'Її́ introduces her name, Olha.'],
+  ['yoho-nazar', 'the man’s first name', 'Його́ introduces his name, Nazar.'],
+  ['tse-mii-znaiomyi', 'that the speaker knows a man', 'Знайо́мий tells you he’s an acquaintance.'],
+  ['ya-radyi', 'how the speaker feels', 'The man says he’s glad.'],
+];
+const turns = ['library-surname', 'library-welcome', 'library-melnyk', 'library-olha'] as const;
 const desk = {
   items: turns.map(key => lines[key].uk),
   correct_order: [1, 3, 0, 2],
-  explanation: 'Andrii asks for a name, and Nina gives her first name. Then he asks for her surname, and now he can find the right badge.',
+  explanation: 'Nazar asks for a name. Olha gives her first name. Two entries begin that way, so he asks for her surname and she supplies it.',
   sounds: urls([...turns]),
 };
 export const keyboard = [['й', 'у', 'е', 'н', 'р', 'ч'], ['і', 'в', 'а', 'о', 'л', 'к'], ['я', 'м', 'и', 'т', 'ь', 'б']];
@@ -217,14 +194,16 @@ const typed = (['vechir', 'vy', 'ranok'] as const).map(key => ({
   prompt: { vechir: 'Evening', vy: '“You” for a stranger', ranok: 'Morning' }[key], answers: [lines[key].uk.replace('́', '')], sound: sound(key),
 }));
 const goodbye = [
-  ask('Olena is your friend. What do you say as you leave?', 'buvai-leda', [lines['buvai-leda'].uk, 'It’s short and friendly, and it’s for one person.'], [
-    [lines['yak-spravy-puck'].uk, 'That’s a question for the start of a chat.'], [lines['pryvit-leda'].uk, 'That’s hello, and you’re on your way out.'],
+  ask('You’re leaving. Which farewell can you say to one friend?', 'buvai-leda', [lines['buvai-leda'].uk, 'It’s short and friendly, and it’s for one person.'], [
+    [lines['yak-spravy-puck'].uk, 'That’s a question for the start of a chat.'], [lines['woman-hi'].uk, 'That’s hello, and you’re on your way out.'],
   ]),
-  ask('You met Andrii tonight. You say goodbye politely.', 'do-pobachennia', [lines['do-pobachennia'].uk, 'It’s polite and works at any time of day.'], [
-    [lines['dobryi-vechir'].uk, 'That’s a greeting. You’re on your way out.'], [lines['buvai-leda'].uk, 'That’s for one friend, and you’ve only just met Andrii.'],
+  ask('You met Nazar tonight. You say goodbye politely.', 'do-pobachennia', [lines['do-pobachennia'].uk, 'It’s polite and works at any time of day.'], [
+    [lines['dobryi-vechir'].uk, 'That’s a greeting. You’re on your way out.'], [lines['buvai-leda'].uk, 'That’s for one friend, and you’ve only just met Nazar.'],
   ]),
 ];
-export const exercises = { known, who, moments, door, badges, captions: matched(captions), desk, typed, goodbye };
+export const exercises = { welcome: matched(welcome), who, moments, door, badges, captions: matched(captions), desk, typed, goodbye };
+
+const bookmark = (image: LessonPicture, key: Key) => ({ ...image, caption: `{${key}} — ${lines[key].en}` });
 
 const listed = new Intl.ListFormat('en-GB');
 /** Anna Ohoiko’s pages, by the last part of their address. */
@@ -240,125 +219,133 @@ const annaReads = listed.format(Object.entries(annaPages).map(([page, name]) => 
 export const lesson: Lesson = {
   number: 10,
   title: 'What is your name?',
-  subtitle: 'An evening course, a list and two people called Nina',
+  subtitle: 'Two names on a guest list',
   everyWordAloud: true,
   linesFirst: true,
-  description: 'Ask a stranger or a friend for a name, give your first name and surname, and introduce somebody else in Ukrainian.',
+  description: 'Ask for a name politely or informally, give your first name and surname, and tell someone who’s in a photograph.',
   sounds,
   cover: {
     scene: cover,
-    lead: 'At the door, Andrii is handing out name badges.',
+    lead: 'It’s evening at a library in Kyiv. Olha has come to her first club meeting.',
     text: [
-      'After their talk in the last lesson, Ні́на goes to an evening course with her friend Оле́на. Olena already knows Андрі́й, the man with the badges. Nina has never met him.',
-      'By the end you’ll be able to give your name at a desk like this one, ask other people for theirs and say who somebody is.',
+      'Nazar is at the desk with the guest list. He and Olha have never met. As she walks in, he picks up his pencil.',
+      'Tonight you’ll learn to ask for a name, give your own and introduce somebody else.',
     ],
   },
   parts: [
     {
-      id: 'way-in', title: 'On the way in',
+      id: 'main-text', title: 'At the library desk',
       blocks: [
-        { p: 'Five names come up this evening. Three are first names and two are surnames.' },
-        { table: [
-          ['**Ні́на**', 'Nina', 'first name'], ['**Оле́на**', 'Olena', 'first name'], ['**Андрі́й**', 'Andrii', 'first name'],
-          ['**Ковале́нко**', 'Kovalenko', 'surname'], ['**Ме́льник**', 'Melnyk', 'surname'],
-        ] },
-        { p: 'Nina and Olena are early. Posters from earlier courses hang along the corridor. You’ve met all these words before.' },
-        { pictures: posters.map((poster, i) => ({ ...poster, caption: `Poster ${letters[i]}` })) },
-        { exercise: { kind: 'match', name: 'Six posters', instruction: 'Tap a word to hear it, then tap the letter of its poster.', ...matched(known) } },
-        { p: 'There’s one more poster by the door, a view of Kyiv. It’s the capital city, **столи́ця**.' },
-        { pictures: [{ ...tiles.capital, caption: '**столи́ця** — capital city' }] },
+        { p: 'Two entries begin with **О́льга** (Olha). Which one should **Наза́р** (Nazar) tick?' },
+        { p: 'His greeting is До́брий ве́чір! (“Good evening!”). To tell the two guests apart he needs a **прі́звище** (“surname”). **Теж** means “too”.' },
+        { p: 'When you meet someone, Ду́же приє́мно! means “Nice to meet you!”' },
+        {
+          table: library.map(([speaker, key]) => row(speaker, key)),
+          conversation: { url: `/audio/a1/lesson-10/${whole}.mp3`, text: spoken },
+        },
+        { p: 'Nazar ticks the line with {melnyk} (Melnyk). It’s his surname too, though the two aren’t related.' },
+        { exercise: { kind: 'match', name: 'What did you hear?', instruction: 'Match each line to what the speaker does. Then play Nazar’s last turn. Say the part that means “I’m a Melnyk too!”', ...exercises.welcome } },
       ],
     },
     {
-      id: 'main-text', title: 'At the desk',
+      id: 'two-questions', title: 'A place at the table',
       blocks: [
-        { scene: pair },
-        { p: 'People greet each other with До́брий ве́чір! (“Good evening!”). Andrii also asks for the **прі́звище** (“surname”).' },
-        { p: 'Two badges are waiting beside Andrii’s list. Which one is for Olena’s friend?' },
-        talk('desk'),
-        { p: 'Both badges start with the same first name, so Andrii needs the surname to hand over the right one. Nina pins it on. Then she quietly asks Olena about the man at the desk. In Olena’s answer, **його́** (“him”) refers to Andrii.' },
-        talk('whisper'),
+        { p: 'At the desk, Olha and Nazar are strangers. At your table, everyone has agreed to be informal.' },
+        { p: 'Your partner folds a place card in half. She needs a name to write on it. The third line is yours.' },
+        { table: [
+          row('Partner', 'woman-hi'),
+          row('Partner', 'woman-yak-tebe'),
+          ['You', 'Мене́ зва́ти …', 'My name is …'],
+          row('Partner', 'woman-nice'),
+        ] },
+        { p: 'Now it’s your turn to fill in her card. Which question will you ask?' },
+        { table: [
+          ['Як вас зва́ти?', 'Nazar asks Olha politely at the desk.'],
+          ['Як тебе́ зва́ти?', 'You ask your partner informally at the table.'],
+        ] },
+        { p: 'Ukrainian has two words for “you”. In the name question, **ви** becomes **вас** and **ти** becomes **тебе́**. Your answer starts the same way in both cases. In Мене́ зва́ти … the first word, **мене́**, means “me”. You don’t need a word for “is”.' },
+        { table: [
+          ['**ти**', 'one person you speak to informally, such as a close friend'],
+          ['**ви**', 'one person you address politely, or two or more people, even friends'],
+        ] },
+        { exercise: { kind: 'quiz', name: 'Which “you”?', instruction: 'Choose the word for “you” in each situation. Then ask for your partner’s name aloud and give your own.', questions: who } },
       ],
     },
     {
-      id: 'two-questions', title: 'Two ways to ask',
+      id: 'photograph', title: 'Two Melnyks in one picture',
       blocks: [
-        { p: 'By the coffee machine, a woman with round glasses starts talking to Andrii. The two of them quickly agree to use ти, the informal word for “you”.' },
-        { pictures: [coffee] },
-        talk('coffee'),
-        { p: 'Nina and Andrii both start their answers with Мене́ зва́ти …, but they were asked in different ways.' },
+        { p: 'Someone at the club took a picture at the desk. A member is writing a caption. So far all she has is “Melnyk and Melnyk”. You can help her with the first names.' },
+        { pictures: [clubPhoto] },
+        { p: 'The woman, **жі́нка**, has a green notebook. The man, **чолові́к**, has the list. Here **її́** refers to her and **його́** to him.' },
         { table: [
-          ['Як вас зва́ти?', 'At the desk Andrii asks a stranger, so he’s polite.'],
-          ['Як тебе́ зва́ти?', 'By the coffee machine the woman and Andrii have agreed to be informal.'],
+          ['Її́ зва́ти О́льга.', 'Her name is Olha.'],
+          ['Його́ зва́ти Наза́р.', 'His name is Nazar.'],
         ] },
-        { p: 'In English, “you” works for one person or several, for friends and strangers. In Ukrainian you choose between two words.' },
+        { p: 'Can you give both names without looking?' },
+        { heading: 'Whose name?' },
         { table: [
-          ['**ти**', 'one person you speak to informally, such as a friend, a child or someone in your family'],
-          ['**ви**', 'one person you address politely, such as an adult you don’t know well, or any two or more people'],
+          ['1', 'Your partner asks your name at the table where you’ve agreed to be informal.'],
+          ['2', 'Nazar asks a guest’s name politely.'],
+          ['3', 'Olha introduces herself.'],
+          ['4', 'You name the man in the photo.'],
+          ['5', 'You name the woman in the photo.'],
         ] },
-        { exercise: { kind: 'quiz', name: 'Which word for “you”?', instruction: 'Choose the word for “you” in each situation.', questions: who } },
-        { p: 'In the questions about names, **ти** turns into **тебе́** and **ви** turns into **вас**. With **мене́** you give your own name, and with **його́** you give a man’s. It’s easiest to remember each line whole. Here are four short scenes from the evening.' },
-        { table: [
-          ['1', 'By the coffee machine, the woman with the glasses asks Andrii his name. They’ve agreed to be informal.'],
-          ['2', 'Andrii asks the next visitor in the queue, an adult he’s never seen before.'],
-          ['3', 'Nina says who she is.'],
-          ['4', 'Olena tells Nina who the man at the desk is.'],
-        ] },
-        { exercise: { kind: 'fill-in', name: 'Four short scenes', instruction: 'The four lines follow scenes 1 to 4 above. Choose the missing word in each one. Then listen to the whole line and say it aloud.', items: moments } },
+        { exercise: { kind: 'fill-in', name: 'Five lines from the club', instruction: 'Follow situations 1 to 5 above. Choose the missing word, then listen to the complete line and say it aloud.', items: moments } },
       ],
     },
     {
-      id: 'greetings', title: 'Hello and goodbye',
+      id: 'greetings', title: 'Coming and going',
       blocks: [
+        { p: 'If you came to the library earlier, what would change in Nazar’s greeting?' },
         { scene: scene('morning-clock') },
-        { p: 'The course meets in the evening, but on Saturdays it starts early. Then Andrii greets people with До́брого ра́нку! (“Good morning!”). During the day it’s До́брий день! (“Hello! Good afternoon!”), and in the evening До́брий ве́чір! (“Good evening!”).' },
+        { table: [
+          ['До́брого ра́нку!', 'Good morning!'],
+          ['До́брий день!', 'Hello! Good afternoon!'],
+          ['До́брий ве́чір!', 'Good evening!'],
+        ] },
         { words: cards('ranok', 'vechir') },
-        { p: 'In the morning greeting both words look different. **До́брий** becomes **до́брого**, and **ра́нок** becomes **ра́нку**. It’s easiest to learn it whole. All three greetings are polite, and friends can use them too.' },
-        { scene: scene('meeting-at-the-fence') },
-        { p: 'Olena meets a friend outside. They stop for a quick chat before she goes in. Olena’s answer to “How are you?” is **норма́льно** (“fine”).' },
-        talk('fence'),
-        { p: 'You can say Бува́й! to one friend. До поба́чення! (“Goodbye!”) works with everyone, so it’s the right one at the desk or for several people. Late at night, when everyone is off to bed, it’s Добра́ніч! (“Good night!”).' },
-        { exercise: { kind: 'sort', name: 'At the door', instruction: 'Listen to each phrase. Put it under “Arriving” if it’s a greeting and under “Leaving” if it’s a goodbye.', ...door } },
+        { p: 'In the morning greeting, both words change. **До́брий** becomes **до́брого** and **ра́нок** becomes **ра́нку**. It helps to learn the greeting as one phrase.' },
+        { p: 'A friend might greet you with Приві́т! (“Hi!”) and ask Як спра́ви? (“How are you?”). Here **норма́льно** means “fine”. A short answer is Норма́льно, дя́кую! (“Fine, thank you!”).' },
+        { p: 'On the way out, Бува́й! (“Bye!”) is for one person you call **ти**. До поба́чення! (“Goodbye!”) works for anyone, including a whole group. When it’s time for bed, there’s Добра́ніч! (“Good night!”).' },
+        { exercise: { kind: 'sort', name: 'At the door', instruction: 'Listen to each phrase. Sort the greetings under “Arriving” and the goodbyes under “Leaving”.', ...door } },
       ],
     },
     {
       id: 'badges', title: 'First name and surname',
       blocks: [
-        { p: 'A blank badge lies on the desk. A visitor asks, Що це? (“What’s this?”). Andrii explains that it’s for people who aren’t on the list. The badge has two empty lines.' },
-        { table: [['**ім’я́**', 'first name'], ['**прі́звище**', 'surname']] },
-        { p: 'The visitor writes a first name, stops and asks, А ще? (“And what else?”). Andrii points to the second line, the one for the surname.' },
-        { p: 'Then the woman with the round glasses reads Nina’s badge and laughs. Я теж Ні́на! (“I’m Nina too!”). She picks up the other badge from the desk, Ні́на Ме́льник. Now the two Ninas have met. The word теж means “too”.' },
-        { pictures: [ninas] },
-        { heading: 'A badge by hand' },
-        { p: 'Handwriting and italics share some letter shapes. In print Nina’s badge says **Ні́на Ковале́нко**. In italics that’s *Ніна Коваленко*. By hand it looks like this.' },
-        { scene: handwritten },
-        { p: 'Badges and forms don’t all look the same. Some start with the first name, others with the surname.' },
-        { exercise: { kind: 'quiz', name: 'Two kinds of badge', instruction: 'Take a piece of paper and make your own badge by hand, with your first name on the top line and your surname below. You can copy Nina’s if you like. Then look at the line each arrow points to. Is it a first name or a surname?', questions: badges } },
-      ],
-    },
-    {
-      id: 'photograph', title: 'Who’s in the photograph?',
-      blocks: [
-        { p: 'A photograph from last year’s course hangs behind the desk. It shows a woman, жі́нка, and a man, чолові́к. A new visitor asks who they are, and Nina already knows both names.' },
-        { pictures: [couple] },
-        { table: rows([['Nina', 'yii-olena'], ['Nina', 'yoho-andrii-nina']]) },
-        { p: 'Is Andrii a friend of Olena’s? She could give one of two answers.' },
+        { p: 'A guest picks up a blank card and asks Що це? (“What’s this?”). It’s a name badge. She writes her first name, then asks А ще? (“And what else?”). The second line is for her surname.' },
         { table: [
-          ['Це мій друг.', lines['tse-mii-druh'].en],
-          ['Це мій знайо́мий.', lines['tse-mii-znaiomyi'].en],
+          ['**ім’я́**', 'first name, e.g. **О́льга**'],
+          ['**прі́звище**', 'surname, e.g. {melnyk}'],
         ] },
-        { p: 'Olena chooses the second, because she only knows Andrii from the course. Then he says the same about her. Two words change when he talks about a woman. **Мій** becomes **моя́**, and **знайо́мий** becomes **знайо́ма** (“a woman you know”).' },
-        talk('people-you-know'),
-        { p: 'There was no time to chat at the desk, so Olena now introduces Nina to Andrii. When a man says he’s glad, the word is **ра́дий**.' },
-        talk('glad'),
-        { exercise: { kind: 'match', name: 'People in the photograph', instruction: 'Tap a line, then tap what it tells you.', ...matched(captions) } },
+        { p: 'At the desk, Olha gave just her surname. You can also give a full answer.' },
+        { table: [['Моє́ прі́звище — Ме́льник.', 'My surname is Melnyk.']] },
+        { heading: 'A badge by hand' },
+        { p: 'In print the two lines read **О́льга** and **Ме́льник**. In italics, *Ольга* and *Мельник* share some letter shapes with handwriting. Both names have a soft sign after the same letter.' },
+        { scene: handwritten },
+        { p: 'On a form, either **ім’я́** or **прі́звище** can come first. The same goes for badges.' },
+        { exercise: { kind: 'quiz', name: 'Two layouts', instruction: 'Choose the label for the line marked by the arrow. Then write your own badge by hand, first name above surname. You can copy Olha’s to practise.', questions: badges } },
       ],
     },
     {
-      id: 'desk-again', title: 'Back at the desk',
+      id: 'people', title: 'Someone you know',
       blocks: [
-        { p: 'The next visitor could be you. It’s the same short conversation that Nina had at the desk.' },
-        { exercise: { kind: 'order', name: 'Your turn at the desk', instruction: 'Put the four lines in order. Then look away and answer Andrii’s two questions aloud, first as Nina and then with your own names. At the end, change sides and ask the questions yourself.', ...desk } },
+        { p: 'A friend asks about the man in the picture. Is he a friend of yours or just an acquaintance? For a man you know, the word is **знайо́мий**. For a woman, it’s **знайо́ма**.' },
+        { table: [
+          ['Це мій друг.', 'This is my friend.'],
+          ['Це мій знайо́мий.', 'This is a man I know.'],
+          ['Це моя́ знайо́ма.', 'This is a woman I know.'],
+        ] },
+        { p: 'The word for “my” changes too, from **мій** to **моя́**.' },
+        { p: 'A man can use **ра́дий** to say he’s glad to meet you. Я ду́же ра́дий! means “I’m very glad!”' },
+        { exercise: { kind: 'match', name: 'What does the speaker tell you?', instruction: 'Listen to each line and match it to the information it gives you.', ...exercises.captions } },
+      ],
+    },
+    {
+      id: 'desk-again', title: 'Your turn at the desk',
+      blocks: [
+        { p: 'This time you’re the next guest on the list. Nazar has his pencil ready.' },
+        { exercise: { kind: 'order', name: 'Two questions, two answers', instruction: 'Rebuild the first four turns at the desk. Then answer both questions aloud with your own first name and surname. Change sides and ask a new guest politely.', ...desk } },
         { exercise: { kind: 'type', name: 'Three words by ear', instruction: 'Play each recording and type the word you hear. Leave out the stress mark.', items: typed, rows: keyboard } },
       ],
     },
@@ -368,25 +355,29 @@ export const lesson: Lesson = {
         { heading: 'Words to use' },
         { list: [
           ...cards('vy', 'prizvyshche', 'ranok', 'vechir'), { ...sound('buvai-leda'), en: 'Bye (to one friend)' },
-          ...cards('tezh', 'normalno', 'duzhe-pryiemno-zephyr'),
+          ...cards('tezh', 'normalno', 'library-nice'),
         ] },
         { heading: 'Words to understand' },
         { list: cards('znaiomyi', 'znaioma', 'radyi') },
         { heading: 'Words you’ve met again' },
-        { list: cards('ty', 'imia', 'zhinka', 'cholovik', 'metro-word', 'restoran', 'more', 'ukraina', 'pryvit-leda', 'dobryi-den', 'do-pobachennia', 'yak-spravy-puck', 'diakuiu') },
-        { table: [['**столи́ця**', 'capital city'], ['**Добра́ніч!**', 'Good night!']] },
-        { heading: 'Time to go home' },
-        { p: 'Tonight’s class is over. The two Ninas put on their coats and leave together. At the next class a third line goes on every badge, the name of a home town.' },
-        { exercise: { kind: 'quiz', name: 'Two goodbyes', instruction: 'Choose the best thing to say to each person at the door.', questions: goodbye } },
+        { list: cards('ty', 'imia', 'zhinka', 'cholovik', 'woman-hi', 'dobryi-den', 'do-pobachennia', 'yak-spravy-puck', 'diakuiu', 'dobranich') },
+        { heading: 'A bookmark for the notebook' },
+        { p: 'The library has a tray of illustrated bookmarks. Olha slips the one with the boat into her green notebook.' },
+        { pictures: [
+          bookmark(tiles.capital, 'stolytsia'), bookmark(tiles.country, 'ukraina'), bookmark(tiles.metro, 'metro-word'),
+          bookmark(tiles.restaurant, 'restoran'), bookmark(tiles.sea, 'more'),
+        ] },
+        { p: 'On her way out, Olha stops at the desk to say goodbye. This time Nazar looks up and smiles without checking the list.' },
+        { exercise: { kind: 'quiz', name: 'Two goodbyes', instruction: 'Choose a farewell for each person. Then say goodbye to Nazar as Olha would.', questions: goodbye } },
       ],
     },
   ],
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads some of the words and set phrases. They come from her pages on ${annaReads}.`,
-      `Four computer-made voices from [Google Gemini](${gemini}) read the conversations and everything else. Gacrux is Nina, Puck is Andrii and the friend outside, and Sulafat is the woman with the round glasses. Leda is Olena, and she also reads the other words and lines, such as Nina’s badge.`,
-      'Learn Ukrainian drew the pictures and the handwriting. We based the two people at the fence on [a painting](https://honchar.org.ua/collections/detail/2359) by Mariian Pryimak from Podillia. We based the rooster beside the clock on [a watercolour](https://honchar.org.ua/collections/detail/2952) by Nadiia Bilokin from Petrykivka. Both originals are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).',
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and phrases from her pages on ${annaReads}.`,
+      `The five computer-made voices are from [Google Gemini](${gemini}). Gacrux plays Olha, ${nazarVoice} plays Nazar and Sulafat is your partner at the table. Leda and Puck read the other examples and practice lines.`,
+      'Learn Ukrainian drew the pictures and the handwriting. The rooster by the clock is based on [a watercolour](https://honchar.org.ua/collections/detail/2952) by Nadiia Bilokin from Petrykivka in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).',
     ],
   },
 };
