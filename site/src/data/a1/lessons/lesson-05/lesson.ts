@@ -122,9 +122,8 @@ const table = (start: number, end?: number) => turns.slice(start, end).map(([spe
   return [speaker, repeated ? `{${key}}` : uk, en];
 });
 const sceneRecording = (keys: Key[]) => ({
-  // The editor opens both scenes. Keep the two roles alongside the opening voice.
-  ...gacrux(keys.map(key => lines[key].uk).join(' '), 'Play the conversation'),
-  speakers: { Editor: 'computer-Gacrux', Mariia: 'computer-Leda' },
+  // The editor opens both scenes, so her voice comes first.
+  ...by('computer-Gacrux and computer-Leda', google)(keys.map(key => lines[key].uk).join(' '), 'Play the conversation'),
 });
 const scenes = {
   'conversation-lesson-05-table': sceneRecording(turns.map(([, key]) => key)),
