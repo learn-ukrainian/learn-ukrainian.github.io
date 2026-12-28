@@ -29,6 +29,7 @@ from scripts.a1_course.ukrainian import APOSTROPHE, WHOLE_WORD, page_words, word
 
 RATE = 16_000
 GAP_RATE = 24_000
+FRAME_MS = 5
 JOIN_MS = 20
 MAX_PAUSE_MS = 700
 LONGEST_WAIT = 0.35  # seconds before the word starts
@@ -254,7 +255,7 @@ def gaps(samples: Any) -> list[tuple[int, int]]:
     """Start and length in ms of each run of silent 5 ms frames strictly inside the speech."""
     import numpy
 
-    size = GAP_RATE // 200
+    size = GAP_RATE * FRAME_MS // 1000
     if len(samples) < size:
         return []
     frames = samples[: len(samples) // size * size].reshape(-1, size)
@@ -264,7 +265,7 @@ def gaps(samples: Any) -> list[tuple[int, int]]:
         return []
     quiet = level[active[0] : active[-1]] < 3e-6
     cuts = numpy.flatnonzero(numpy.diff(numpy.r_[False, quiet, False]))
-    return [(5 * int(active[0] + start), 5 * int(end - start)) for start, end in cuts.reshape(-1, 2)]
+    return [(FRAME_MS * int(active[0] + start), FRAME_MS * int(end - start)) for start, end in cuts.reshape(-1, 2)]
 
 
 def _gap_ms(samples: Any) -> int:
@@ -291,7 +292,7 @@ def conversation_raw(address: str, digest: str, row: dict[str, str]) -> str | No
 
 
 def _proven_pauses(path: Path, proof: Any, raw: str) -> bool:
-    """MP3 encoding can shorten digital silence. Every run must still straddle its cut inside the raw zeros."""
+    """MP3 encoding can shorten silence or extend either edge by one frame. Each run must still straddle its cut."""
     if not isinstance(proof, dict) or proof.get("raw_sha256") != raw:
         return False
     trim, pauses = proof.get("trim_ms"), proof.get("pauses")
@@ -309,7 +310,7 @@ def _proven_pauses(path: Path, proof: Any, raw: str) -> bool:
         spans.append((first, cut, first + duration))
     runs = [(start + trim, length) for start, length in gaps(_samples(path, GAP_RATE)[0]) if length >= JOIN_MS]
     return bool(runs) and all(
-        any(first <= start <= cut < start + length <= end for first, cut, end in spans)
+        any(first - FRAME_MS <= start <= cut < start + length <= end + FRAME_MS for first, cut, end in spans)
         for start, length in runs
     )
 
