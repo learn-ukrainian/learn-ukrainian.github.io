@@ -24,7 +24,6 @@ TODAY = "2026-12-27"
 # have. The next edition repairs them; a repaired lesson passes with a note to take it off. No other lesson may stand here.
 KNOWN_FAULTS: dict[int, tuple[str, str, dict[str, int]]] = {
     1: (TODAY, "Anna reads both sides of the lines to put in order", {"shared": 1}),
-    2: (TODAY, "recorded before the course chose its voices", {"voice": 16, "shared": 1}),
     3: (TODAY, "most lines of the photo scene were never recorded", {"silent": 17, "glued": 2, "voice": 5, "shared": 1}),
     4: (TODAY, "the greeting waits for a take; Andrii begins low and ends high", {"silent": 1, "pitch": 2}),
     5: ("2026-12-28", "the editor still speaks with Zephyr; two lines have a recording for each sentence",

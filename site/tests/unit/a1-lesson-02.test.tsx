@@ -16,7 +16,8 @@ import StressWords from '@site/src/components/StressWords';
 import TypeWords from '@site/src/components/TypeWords';
 import { alphabet as firstAlphabet, exercises as firstExercises } from '@site/src/data/a1/lessons/lesson-01/lesson';
 import * as data from '@site/src/data/a1/lessons/lesson-02/lesson';
-import { numberExercises, parseProse, type ProseToken } from '@site/src/trail-post/lesson/lesson';
+import { numberExercises, parseProse, soundsForEveryText, type ProseToken } from '@site/src/trail-post/lesson/lesson';
+import { silentTexts, soundsForBlock } from '@site/src/trail-post/lesson/texts';
 
 const play = vi.hoisted(() => vi.fn<(clip: { url: string }) => { ok: boolean; token: number }>(() => ({ ok: true, token: 1 })));
 vi.mock('@site/src/lib/audio/clip-playback', async (original) => ({
@@ -33,12 +34,41 @@ const file = (url: string) => url.split('/').pop();
 const blocks = lesson.parts.flatMap((part) => part.blocks);
 const cells = blocks.flatMap((block) => ('table' in block ? block.table.flat() : []));
 const prose = [lesson.cover.lead, ...lesson.cover.text, ...blocks.flatMap((block) => ('p' in block ? [block.p] : [])), ...cells];
-const buttons = prose.flatMap((text) => parseProse(text, lesson.sounds)).filter((token): token is Extract<ProseToken, { type: 'sound' }> => token.type === 'sound');
+const buttons = prose.flatMap((text) => parseProse(text, lesson.sounds, soundsForEveryText(lesson))).filter((token): token is Extract<ProseToken, { type: 'sound' }> => token.type === 'sound');
 
 beforeEach(() => { document.documentElement.dataset.chromeLocale = 'en'; play.mockClear(); });
 afterEach(cleanup);
 
 describe('A1 lesson 2: words and voices', () => {
+  test('defect class: a printed phrase has no whole recording or the page leaves it silent', () => {
+    expect(silentTexts(lesson)).toEqual([]);
+    const example = buttons.find(({ sound }) => sound.text === 'Ма́ма тут');
+    expect(example?.sound.url).toBe('/audio/a1/lesson-02/mum-here-whole.mp3');
+  });
+
+  test('defect class: the replay skips a turn or the evening plays the earlier conversation', () => {
+    const scenes = blocks.flatMap((block) => {
+      if ('table' in block && !block.head && block.table[0][1].startsWith('{')) {
+        return [{ whole: block.conversation, lines: block.table.map(([, line]) => lesson.sounds[line.slice(1, -1)]) }];
+      }
+      if ('exercise' in block && block.exercise.kind === 'talk') {
+        return [{ whole: block.exercise.conversation, lines: (block.exercise.exchanges ?? []).map(({ audioUrl, text }) => ({ url: audioUrl, text })) }];
+      }
+      return [];
+    });
+    expect(scenes).toHaveLength(8);
+    const used = new Set<string>();
+    for (const { whole, lines } of scenes) {
+      expect(whole?.text).toBe(lines.map(({ text }) => text).join(' '));
+      expect(whole?.url).toMatch(/lesson-02\/conversation-lesson-02-[\w-]+\.mp3$/);
+      for (const { url } of [whole!, ...lines]) {
+        expect(url).toBeDefined();
+        expect(used.has(url!), url).toBe(false);
+        used.add(url!);
+      }
+    }
+  });
+
   test('defect class: a Ukrainian word has no recording', () => {
     const heard = new Set(Object.values(recordings).flatMap(({ uk }) => plain(uk).match(/[\p{Script=Cyrillic}’]+/gu) ?? []));
     // The rows of letters, the tiles and the words with a gap are not words yet.
@@ -58,19 +88,19 @@ describe('A1 lesson 2: words and voices', () => {
 
   test('defect class: a button in a sentence plays another word than it shows', () => {
     expect(buttons.length).toBeGreaterThan(20);
-    // A line in the middle of an English sentence stands without its full stop.
-    const line = (text: string) => text.replace(/\.$/, '');
+    // The automatic button keeps the capital and the punctuation of the printed example.
+    const line = (text: string) => plain(text).replace(/[.!]$/, '');
     for (const { sound } of buttons) expect(line(recordings[file(sound.url)!.replace('.mp3', '') as data.Key].uk), sound.url).toBe(line(sound.text));
   });
 
   test('defect class: a line of a conversation is said in the voice of another person, or has no English beside it', () => {
     const rows = blocks.flatMap((block) => ('table' in block && !block.head ? block.table : [])).filter(([, said]) => said.startsWith('{'));
     expect(rows.length).toBeGreaterThan(10);
-    const cast: Record<string, string> = { Olena: 'Leda', Nina: 'Zephyr', Dad: 'Puck' };
+    const cast: Record<string, string> = { Olena: 'Leda', Nina: 'Gacrux', Dad: 'Puck', Someone: 'Puck', You: 'Gacrux' };
     for (const [speaker, said, english] of rows) {
       const recording = recordings[said.slice(1, -1) as data.Key];
       expect(recording.voice, said).toBe(`computer-${cast[speaker]}`);
-      if (english !== undefined) expect(english).toBe(recording.en);
+      if (english !== undefined) expect(english).toContain(recording.en);
     }
   });
 
@@ -86,8 +116,10 @@ describe('A1 lesson 2: words and voices', () => {
 
   test('defect class: a recording is missing, never played, or without the credit its licence asks for', () => {
     const files = readdirSync(resolve(__dirname, '../../public/audio/a1/lesson-02')).sort();
-    expect(Object.keys(own).map((key) => `${key}.mp3`).sort()).toEqual(files);
-    const used = new Set([...strings(blocks), ...buttons.map(({ sound }) => sound.url)]);
+    const takes = Object.keys(recordings).filter((key) => key.startsWith('conversation-'));
+    expect([...Object.keys(own), ...takes].map((key) => `${key}.mp3`).sort()).toEqual(files);
+    const automatic = blocks.flatMap((block) => 'exercise' in block ? soundsForBlock(block, soundsForEveryText(lesson)!) : []);
+    const used = new Set([...strings(blocks), ...buttons.map(({ sound }) => sound.url), ...automatic.map(({ url }) => url)]);
     expect(files.filter((name) => !used.has(`/audio/a1/lesson-02/${name}`))).toEqual([]);
     const names = { anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', podorozhi: 'Alla Nedashkivska and Olena Sivachenko', computer: 'computer-made voice' };
     const licences = { halia: 'licenses/by/3.0/us/', zhenia: 'licenses/by/3.0/us/', podorozhi: 'licenses/by-nc-nd/4.0/' };
@@ -249,7 +281,7 @@ describe('A1 lesson 2: every exercise can be solved, explains a mistake and play
     item.options.forEach((option, index) => {
       const { container, unmount } = render(
         <QuizQuestion question={item.question} options={item.options.map(({ text }) => text)} correctIndex={correctIndex} optionWhy={item.optionWhy}
-          optionMedia={item.option_media} image={item.image} host={item.host} sounds={item.sounds} />,
+          image={item.image} host={item.host} sounds={item.sounds} />,
       );
       const bank = within(container.querySelector('[data-activity="quiz-options"]') as HTMLElement);
       play.mockClear();
@@ -278,7 +310,7 @@ describe('A1 lesson 2: every exercise can be solved, explains a mistake and play
     expect(exercises.talk.map(({ audioUrl }) => file(audioUrl)!.replace('.mp3', ''))).toEqual(read);
     for (const { speaker, text, audioUrl } of exercises.talk) {
       const { voice, uk } = recordings[file(audioUrl)!.replace('.mp3', '') as data.Key];
-      expect(voice, text).toBe(speaker === 'Olena' ? 'computer-Leda' : 'computer-Zephyr');
+      expect(voice, text).toBe(speaker === 'Olena' ? 'computer-Leda' : 'computer-Gacrux');
       expect(uk).toBe(text);
     }
     expect(exercises.talk.filter(({ speaker }) => speaker === 'You')).toHaveLength(3); // “your three lines”

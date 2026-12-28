@@ -162,3 +162,39 @@ Lines of `plan.md` that this makes out of date, as under “Corrections to the p
 - Order, part 6: two uses of будь ласка, not three.
 - Sound: the first recording of Будь ласка! stands for “please” only.
 - Language checks: the note about “Here you are” no longer applies. “Please”: Ukrainian Lessons Podcast, lesson 12, «Яблучний сік, будь ласка». “You’re welcome”: Ukrainian Lessons Podcast, lesson 54, and Захарійчук, grade 4, 2021, page 9.
+
+## Edition 1.1: whole conversations
+
+Each replay uses the same take as its individual lines. Nina speaks with Gacrux, including the learner’s part at Olena’s table. The other speaker is Leda there and Puck at the door. The two introductions and the two lines about the cat stay in their original order. The new page gives the printed examples and the choices their own recordings.
+
+| Before | Now |
+| --- | --- |
+| — | Play the conversation Це ма́ма, а це та́то. Ма́ма тут, а та́то там. |
+| \| Olena \| Це ма́ма, а це та́то. \| This is Mum, and this is Dad. \| | \| Olena \| Це ма́ма, а це та́то. \| (introducing her parents) This is Mum, and this is Dad. \| |
+| — | Play the conversation Це Окса́на? Ні, це не Окса́на. Це Ні́на. |
+| — | Play the conversation Це сік? Так, це сік. |
+| At the table, Nina has a question. | At the table, Nina looks at the glass in front of her. |
+| \| Nina \| Це сік? \| Is this juice? \| | \| Nina \| Це сік? \| (looking at the glass) Is this juice? \| |
+| — | Play the conversation Це село́. А це? Це мак. |
+| \| Olena \| Це село́. \| This is a village. \| | \| Olena \| Це село́. \| (pointing at the village) This is a village. \| |
+| \| Nina \| А це? \| And this? \| | \| Nina \| А це? \| (pointing at a flower) And this? \| |
+| — | Play the conversation Це кіт? Ні, це не кіт. |
+| Nina asks Це кіт? Which answer is right? | Nina jokes Це кіт? What does Olena say? |
+| — | Nina and Olena have a joke about the poppy in the third picture. |
+| — | \| Nina \| Це кіт? \| (pointing at the poppy) Is this a cat? \| |
+| — | \| Olena \| Ні, це не кіт. \| No, this isn’t a cat. \| |
+| — | Play the conversation Це сік? Так, це сік. А це? Це не сік. Це кіт! |
+| \| Nina \| Is this juice? \| | \| Nina \| (pointing at the glass) Is this juice? \| |
+| \| Nina \| And this? \| | \| Nina \| (pointing at the cat) And this? \| |
+| Nina’s back at Olena’s another evening. Olena says Приві́т! and Nina answers Приві́т! Olena points at a jug of juice and asks Сік? (“Juice?”). Nina says Так, будь ла́ска! (“Yes, please!”). She takes the glass and says Дя́кую! (“Thank you!”). Olena replies Будь ла́ска! (“You’re welcome!”). | Nina’s back at Olena’s another evening. Olena says Приві́т! and Nina answers Приві́т! Olena points at a jug of juice and asks Сік? (“Juice?”). Nina says Так, будь ла́ска! (“Yes, please!”). Olena pours the juice and hands her the glass. Nina takes it and says Дя́кую! (“Thank you!”). Olena replies Будь ла́ска! (“You’re welcome!”). |
+| So будь ла́ска is “please” after an offer. It’s “please” in an order too. At a café, Сік, будь ла́ска. (“Juice, please”) is all you need. After a thank you, будь ла́ска is “you’re welcome”. | After an offer, Будь ла́ска! means “please”. It’s “please” in an order too. At a café, Сік, будь ла́ска. (“Juice, please”) is all you need. After a thank you, Будь ла́ска! means “you’re welcome”. |
+| Instruction: Listen and choose what you’d say in each situation. | Instruction: Choose what you’d say in each situation. Then listen to the answers. |
+| - Olena: Сік? (Juice?) | - Olena: Сік? ((pointing at the jug) Juice?) |
+| At Olena’s table Play dialogue | At Olena’s table Play the conversation |
+| You’ve helped someone, and they say Дя́кую! How would you reply? | You hold the door for a man with heavy bags. He says Дя́кую! How would you reply? |
+| — | Here’s how the last exchange sounds at the door. |
+| — | Play the conversation Дя́кую! Будь ла́ска! |
+| — | \| Someone \| Дя́кую! \| Thank you! \| |
+| — | \| You \| Будь ла́ска! \| You’re welcome! \| |
+| People read the single words and the phrases in the word list. Anna Ohoiko of Ukrainian Lessons reads most of them. They come from her pages about essential words and phrases (“Thank you!”, “Please”, “You’re welcome!”, “yes”, “Hi!”), places (“there”, village, “here”, metro, bank), food (juice), language (“this”), family (mum, dad), the seasons (summer) and animals (cat). The letter videos are hers too. | People read the words and phrases in the word list. Anna Ohoiko of Ukrainian Lessons reads most of them. They come from her pages about essential words and phrases (“Thank you!”, “Please”, “You’re welcome!”, “yes”, “Hi!”), places (“there”, village, “here”, bank), food (juice), language (“this”), family (mum, dad), the seasons (summer) and animals (cat). The letter videos are hers too. |
+| Some of the sentences are read by three computer-made voices from Google Gemini, called Leda, Zephyr and Puck. | The conversations use computer-made voices from Google Gemini. Leda speaks for Olena and tells the story. Gacrux is Nina and reads your lines. Puck is Dad and the man at the door. Zephyr reads the café order. Leda also reads the word for the metro. |

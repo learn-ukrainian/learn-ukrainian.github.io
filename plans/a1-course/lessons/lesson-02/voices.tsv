@@ -1,19 +1,39 @@
 file	text	speaker	original	same	another word
-olena-hi	Приві́т!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-guest-hi	Приві́т!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-guest-thanks	Дя́кую!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-olena-offer	Будь ла́ска!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-olena-juice	Сік?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-you-yes-please	Так, будь ла́ска!	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 juice	Це сік.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-is-this-cat	Це кіт?	computer-Zephyr	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-no-not-cat	Ні, це не кіт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 not-juice	Це не сік.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 no-nina	Ні, це Ні́на.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 dad-not-here	Та́то не тут.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 no-cat-there	Ні, кіт там.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-mum-here	Ма́ма тут.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 the-cat	Це кіт!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
 not-cat	Це не кіт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-this-mum	Це ма́ма	no recording	The Leda take ends during the final vowel. The family photo example stays in print until the new take.	—	—
 dad-there	Та́то там.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+is-this-oksana	Це Окса́на?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+no-this-is-nina	Ні, це не Окса́на. Це Ні́на.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+is-this-juice	Це сік?	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+yes-juice	Так, це сік.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+a-village	Це село́.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+and-this	А це?	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+a-poppy	Це мак.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+is-this-cat	Це кіт?	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+no-not-cat	Ні, це не кіт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+evening-is-this-juice	Це сік?	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+evening-yes-juice	Так, це сік.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+evening-and-this	А це?	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+not-juice-cat	Це не сік. Це кіт!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+olena-hi	Приві́т!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+guest-hi	Приві́т!	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+olena-juice	Сік?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+you-yes-please	Так, будь ла́ска!	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+guest-thanks	Дя́кую!	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+olena-offer	Будь ла́ска!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+welcome-thanks	Дя́кую!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+welcome-reply	Будь ла́ска!	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+olena-this-is-mum	Це ма́ма, а це та́то.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+olena-mum-is-here	Ма́ма тут, а та́то там.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+not-oksana	не Окса́на	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+mum-photo	Це ма́ма.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+yes-cat	Так, це кіт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+no-not-poppy	Ні, це не мак.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+a-cinema	Це кіно́.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+no-a-cat	Ні, це кіт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
+mum-here-whole	ма́ма тут	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
