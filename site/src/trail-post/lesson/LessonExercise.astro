@@ -21,7 +21,7 @@ import WatchAndRepeat from '../../components/WatchAndRepeat';
 import type { LessonExercise } from './lesson';
 import Prose from './Prose.astro';
 import SpokenTrueFalse from './SpokenTrueFalse.astro';
-import { soundsForBlock } from './texts';
+import { soundsForBlock, statementsWait } from './texts';
 
 interface Props { exercise: LessonExercise; number: number; aloud?: ItemSound[] }
 const { exercise: task, number, aloud } = Astro.props;
@@ -55,7 +55,7 @@ const own = <T extends LessonExercise>({ kind: _kind, name: _name, ...props }: T
   {task.kind === 'order' && <Order client:visible isUkrainian={false} {...own(task)} {...itsSounds} />}
   {task.kind === 'talk' && <>
     <p class="task">{aloud ? <Prose text={task.instruction} aloud={aloud} /> : task.instruction}</p>
-    <DialogueBox client:visible isUkrainian={false} exchanges={task.exchanges} title={task.title} />
+    <DialogueBox client:visible isUkrainian={false} exchanges={task.exchanges} title={task.title} {...(task.conversation && { conversation: task.conversation })} />
   </>}
   {task.kind === 'sort' && <GroupSort client:visible englishOnly {...own(task)} {...itsSounds} />}
   {/* These two do not play a recording themselves: the script below shows and plays the word from the template. */}
@@ -64,7 +64,7 @@ const own = <T extends LessonExercise>({ kind: _kind, name: _name, ...props }: T
     {task.items.map((item) => (
       <div class="find" data-aloud>
         <img src={item.image.src} alt={item.image.alt} width="400" height="240" />
-        {itsSounds ? <SpokenTrueFalse {...item} {...itsSounds} /> : <TrueFalseQuestion client:visible {...item} isUkrainian={false} />}
+        {itsSounds ? <SpokenTrueFalse {...item} {...itsSounds} wait={statementsWait(task, aloud!)} /> : <TrueFalseQuestion client:visible {...item} isUkrainian={false} />}
         <p class="aloud"></p><template><SayWord url={item.sound.url} text={item.sound.text} /></template>
       </div>
     ))}

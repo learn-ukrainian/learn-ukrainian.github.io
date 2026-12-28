@@ -114,11 +114,12 @@ class Turn:
     cell: Tag | None = None
 
 
-def conversations(page: Page) -> Iterator[tuple[str, list[Turn]]]:
+def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[str, list[Turn]]]:
     """Each conversation and its place: a DialogueBox, or rows of speaker, Ukrainian and English in the tables of an
     exercise or of a whole part of the lesson, whose smaller headings only divide the scene. A row may lack the English
     when its speaker is known or has it elsewhere on the page. “Nina reads” in the place of a name is Nina. A table with
-    a head compares words."""
+    a head compares words. The take check uses ``by_playback`` to keep each table with its own whole recording
+    separate and skip a speaking exercise that explicitly opts out."""
 
     def english(cell: Tag) -> bool:
         return bool(re.search("[A-Za-z]", cell.get_text())) and not CYRILLIC.search(cell.get_text())
@@ -127,7 +128,7 @@ def conversations(page: Page) -> Iterator[tuple[str, list[Turn]]]:
         return READS.sub("", " ".join(speaker.split()))
 
     for part in page.components:
-        if part.name == "DialogueBox":
+        if part.name == "DialogueBox" and not (by_playback and part.props.get("conversation") is False):
             lines = part.props.get("exchanges") or []
             yield (
                 part.place,
@@ -152,6 +153,11 @@ def conversations(page: Page) -> Iterator[tuple[str, list[Turn]]]:
             if (who := name(c[0].get_text())) in speakers
         ]
         heading = table.find_previous(HEADINGS)
+        if by_playback and turns:
+            preceding = table.find_previous_sibling()
+            if preceding and preceding.css.match("div.row") and preceding.select_one("button[data-whole][data-say]"):
+                yield " ".join(heading.get_text().split()) if heading else "top of the page", turns
+                continue
         if heading and not EXERCISE.match(" ".join(heading.get_text().split())):
             heading = table.find_previous("h2") or heading
         place = " ".join(heading.get_text().split()) if heading else "top of the page"

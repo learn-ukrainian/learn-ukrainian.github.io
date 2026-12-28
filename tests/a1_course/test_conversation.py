@@ -80,6 +80,68 @@ def test_the_whole_conversation_uses_one_take_and_repeats_its_file(tmp_path: Pat
     assert check() == ["repeat"]
 
 
+def playback_table(name: str, *rows: str) -> str:
+    sound = play(name, f"{ASKS} {SAYS}")
+    whole = f'<button data-whole data-say="{sound["url"]}">Play the conversation</button>'
+    return f'<div class="row">{island("WholeConversation", sound, whole)}</div>{table(*rows)}'
+
+
+def take_faults(tmp_path: Path, body: str, takes: str) -> list[str]:
+    about = {
+        name: said(text, voice, source=GEMINI)
+        for name, text, voice in zip("abcd", (ASKS, SAYS, ASKS, SAYS), (LEDA, PUCK, LEDA, PUCK), strict=True)
+    }
+    register = {
+        play(name, "")["url"][1:]: {"way": "conversation", "raw_sha256": take * 64}
+        for name, take in zip("abcd", takes, strict=True)
+    }
+    return [
+        why for rule, _, why in conversation.all_faults(built(tmp_path, body), about, tmp_path, register) if rule == "take"
+    ]
+
+
+def test_two_playback_tables_in_one_part_can_use_separate_takes(tmp_path: Path) -> None:
+    """A playback button limits the take check to its table, even when both tables are in one part."""
+    first = (row("Olena", "a", ASKS), row("Andrii", "b", SAYS))
+    second = (row("Olena", "c", ASKS), row("Andrii", "d", SAYS))
+    body = "<h2>At the door</h2>" + playback_table("first", *first) + playback_table("second", *second)
+    assert take_faults(tmp_path, body, "aabb") == []
+    assert take_faults(tmp_path, body, "aaaa") == []
+
+    other_playback = island("DialogueBox", {}, '<button data-whole data-say="/other.mp3"></button>')
+    without_playback = "<h2>At the door</h2>" + other_playback + table(*first) + table(*second)
+    assert len(take_faults(tmp_path, without_playback, "aabb")) == 1
+
+
+def test_a_playback_table_cannot_mix_takes(tmp_path: Path) -> None:
+    """A conversation with a playback button still fails when its rows come from different takes."""
+    body = playback_table("first", row("Olena", "a", ASKS), row("Andrii", "b", SAYS))
+    assert len(take_faults(tmp_path, body, "abbb")) == 1
+
+
+def test_a_talk_can_explicitly_opt_out_of_the_take_check(tmp_path: Path) -> None:
+    """A speak-your-own-lines exercise may use independent prompts with no whole conversation."""
+    exchanges = [
+        {"speaker": "Olena", "text": ASKS, "audioUrl": play("a", ASKS)["url"]},
+        {"speaker": "You", "text": SAYS},
+        {"speaker": "Olena", "text": ASKS, "audioUrl": play("c", ASKS)["url"]},
+    ]
+    assert len(take_faults(tmp_path, island("DialogueBox", {"exchanges": exchanges}), "aabb")) == 1
+    body = island("DialogueBox", {"exchanges": exchanges, "conversation": False})
+    assert take_faults(tmp_path, body, "aabb") == []
+
+
+def test_an_order_with_whole_playback_checks_takes_without_a_question(tmp_path: Path) -> None:
+    """Explicit playback defines a conversation even when the exchange has no question mark."""
+    props = {
+        "items": [SAYS, ASKS.replace("?", "!")],
+        "sounds": {SAYS: play("b", SAYS)["url"], ASKS.replace("?", "!"): play("a", ASKS)["url"]},
+    }
+    assert take_faults(tmp_path, island("Order", props), "abbb") == []
+    body = island("Order", {**props, "conversation": play("whole", " ".join(props["items"]))})
+    assert len(take_faults(tmp_path, body, "abbb")) == 1
+
+
 @pytest.mark.parametrize("speaker", ["Olena", "You"])
 def test_a_glued_line_is_caught(speaker: str, tmp_path: Path) -> None:
     """Defect class: a learner hears a line put together from words or from sentences, in two files or in one."""

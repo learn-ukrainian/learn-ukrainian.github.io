@@ -37,7 +37,8 @@ from scripts.a1_course.sound import (
 
 TICKET = "#14872"
 TODAY = "2026-12-28"
-# Day, reason, counts by rule, and the edition printed in the page footer. Remove the whole row with the next edition.
+# Each entry gives the day, reason, counts by rule and edition printed in the page footer.
+# Remove the lesson's entry with the next edition.
 KNOWN_FAULTS: dict[int, tuple[str, str, dict[str, int], str]] = {
     1: (TODAY, "Anna reads both sides and the guest speaks in separate takes",
         {"shared": 1, "take": 3, "repeat": 2}, "1.1"),
@@ -45,14 +46,14 @@ KNOWN_FAULTS: dict[int, tuple[str, str, dict[str, int], str]] = {
         {"voice": 16, "shared": 1, "take": 13, "repeat": 1, "join": 2}, "1.0"),
     3: (TODAY, "the photo scene lacks recordings and four files have internal silence",
         {"silent": 17, "glued": 2, "voice": 5, "shared": 1, "join": 4}, "1.0"),
-    4: (TODAY, "the shop voices read the lines separately and Andrii begins low and ends high",
-        {"silent": 1, "pitch": 2, "take": 17, "repeat": 5}, "draft of 1.1"),
+    4: (TODAY, "the restored shop scene has joined lines, mixed voices and a repeated line with another recording",
+        {"glued": 9, "voice": 13, "pitch": 2, "row": 6, "repeat": 1, "join": 4}, "1.0"),
     5: (TODAY, "the editor speaks with Zephyr and the scene uses separate takes",
         {"glued": 2, "voice": 4, "take": 14, "repeat": 5}, "1.1"),
     6: (TODAY, "the questions and answers play word by word",
         {"glued": 10, "part": 1, "silent": 1, "voice": 8, "row": 3}, "1.0"),
-    7: (TODAY, "the printed question is silent and the lines were recorded separately",
-        {"silent": 1, "take": 11}, "draft of 1.1"),
+    7: (TODAY, "the street conversation and two exercises in the restored edition wait for whole takes",
+        {"silent": 12}, "1.0"),
     8: (TODAY, "the family phrases play word by word and the voices jump in pitch",
         {"pitch": 2, "row": 7, "take": 8}, "1.0"),
     9: (TODAY, "Nina speaks with Zephyr and the scene uses separate takes",
@@ -95,10 +96,10 @@ def _is_line(text: str) -> bool:
     return bool(_sentence(text) or ONE_WORD_LINE.search(text))
 
 
-def _ordered_lines(props: dict[str, Any]) -> list[Turn]:
-    """The lines that an exercise asks to put in order. Without a question among them they are captions or a story."""
+def _ordered_lines(props: dict[str, Any], *, whole: bool = False) -> list[Turn]:
+    """Lines to put in order. Without a question or explicit playback they are captions or a story."""
     lines = props.get("items") or []
-    if not all(map(_is_line, lines)) or not any("?" in line for line in lines):
+    if not whole and (not all(map(_is_line, lines)) or not any("?" in line for line in lines)):
         return []
     return [Turn("", line, ((props.get("sounds") or {}).get(line, ""),)) for line in lines]
 
@@ -322,8 +323,14 @@ def all_faults(page: Page, about: About, dist: Path, register: About | None = No
     """Every fault with its rule, also those of the lessons in ``KNOWN_FAULTS``."""
     talks = [*conversations(page)]
     ordered = [(p.place, lines) for p in page.components if p.name == "Order" and (lines := _ordered_lines(p.props))]
+    ordered_takes = [
+        (p.place, _ordered_lines(p.props, whole=bool(p.props.get("conversation"))))
+        for p in page.components
+        if p.name == "Order"
+    ]
     printed = [(p.place, lines) for p in page.components for lines in _printed_exchanges(p.props, about)]
-    everywhere = [*talks, *ordered, *printed, *_nameless_table(page)]
+    nameless = [*_nameless_table(page)]
+    everywhere = [*talks, *ordered, *printed, *nameless]
     return [
         *((why[0], place, why[1]) for place, talk in everywhere for turn in talk if (why := _line_fault(turn, about))),
         *_voice_faults(talks, about),
@@ -331,7 +338,7 @@ def all_faults(page: Page, about: About, dist: Path, register: About | None = No
         *(fault for place, lines in ordered for fault in _one_voice(place, lines, about)),
         *_pitch_faults(talks, about, dist),
         *_phrase_rows(page, everywhere),
-        *_take_faults(everywhere, about, register or {}),
+        *_take_faults([*conversations(page, by_playback=True), *ordered_takes, *printed, *nameless], about, register or {}),
         *_repeat_faults(page, everywhere),
     ]
 

@@ -76,8 +76,8 @@ export type LessonBlock =
   | { words: LessonWord[] }
   | { list: LessonWord[]; columns?: 2 }
   | { letters: string[] }
-  /** Rows of short texts: a conversation with its English, or a word beside its syllables. */
-  | { table: Prose[][]; head?: string[] }
+  /** Rows of short texts: a conversation with its English and one recording of it all, or a word beside its syllables. */
+  | { table: Prose[][]; head?: string[]; conversation?: ItemSound }
   | { byHand: { letter: string; image: string }[] }
   | { guide: Omit<ComponentProps<typeof HandwritingGuide>, 'aloud'> }
   | { alphabet: ComponentProps<typeof LetterGrid>['letters'] }
@@ -98,7 +98,8 @@ export interface Lesson {
   sounds: Record<string, ItemSound>;
   /**
    * Every Ukrainian word and phrase of the page that has a recording in `sounds` is a play button, without a `{key}`.
-   * Of two recordings with the same words the first one plays. phrases.ts says what counts as the same words.
+   * Of two recordings with the same words, the one with the same final mark plays, otherwise the first one in the list.
+   * phrases.ts says what counts as the same words.
    */
   everyWordAloud?: true;
 }

@@ -55,9 +55,29 @@ describe('a choice of an answer', () => {
     render(kinds['a quiz']);
     expect(document.querySelectorAll('[data-aloud-room]')).toHaveLength(3);
   });
+
+  test.each([
+    ['no tile plays by itself', undefined, 3],
+    ['one tile plays by itself', { кіт: '/own.mp3' }, 3],
+    ['every tile plays by itself', { сік: '/1.mp3', борщ: '/2.mp3', кіт: '/3.mp3' }, 0],
+  ])('defect class: where %s, a sorted tile shows by its room that it has a recording', (_, sounds, rooms) => {
+    render(<GroupSort englishOnly aloud={aloud} sounds={sounds} groups={{ drinks: ['сік'], other: ['борщ', 'кіт'] }} />);
+    for (const word of ['сік', 'борщ', 'кіт']) {
+      fireEvent.click(screen.getByRole('button', { name: word }));
+      fireEvent.click(screen.getByRole('button', { name: 'Move to group "other"' }));
+    }
+    expect(document.querySelectorAll('[data-aloud-room]')).toHaveLength(rooms);
+    expect(buttons()).toEqual([]);
+  });
 });
 
 describe('the other texts of an exercise', () => {
+  test.each(['form-choice', undefined] as const)('defect class: bold print cuts a word out of a sentence with a gap (mode %s)', (mode) => {
+    const sentences = ['Це **сік** ___.', '**Сир** і ___ **суп**', '**Суп.** Це ___. **Сир.**'];
+    render(<FillIn englishOnly aloud={[...aloud, { text: 'це', url: '/це.mp3' }]} items={sentences.map((sentence) => ({ sentence, answer: 'а', options: ['а', 'о'], mode }))} />);
+    expect(buttons()).toEqual(['/суп.mp3', '/сир.mp3']);
+  });
+
   test('defect class: a question or an instruction plays one of its answers before the learner has answered', () => {
     render(<Quiz englishOnly aloud={aloud} instruction="Find сік. A word: суп." questions={[quiz({ question: 'Is сік the same as суп?' })]} />);
     expect(buttons()).toEqual(['/суп.mp3', '/суп.mp3']);
@@ -106,6 +126,23 @@ describe('the other texts of an exercise', () => {
     expect(buttons()).toEqual(['/Це сік?.mp3']);
     fireEvent.click(screen.getByRole('button', { name: 'False' }));
     expect(buttons()).toEqual(['/Це сік?.mp3', '/сир.mp3']);
+  });
+
+  test('defect class: a statement shows by its button that it has a recording, before the learner has answered', () => {
+    const { container } = render(<TrueFalseAloud wait isUkrainian={false} aloud={aloud} statement="**Це сік?**" isTrue={false} />);
+    expect(buttons()).toEqual([]);
+    expect(container.querySelector('[data-waiting]')).toBeNull();
+    expect(screen.getByText('Це сік?')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'True' }));
+    expect(buttons()).toEqual(['/Це сік?.mp3']);
+  });
+
+  test('defect class: a finished matching board leaves out a left tile whose recording only the lesson has', () => {
+    const { container } = render(<MatchUpAloud aloud={aloud} pairs={[{ left: 'сік', right: 'juice' }, { left: 'сир', right: 'суп' }]} sounds={{ сік: '/own.mp3' }} />);
+    for (const index of [0, 1]) for (const side of ['left', 'right']) {
+      fireEvent.click(container.querySelector(`[data-activity="match-${side}-tile"][data-original-index="${index}"]`)!);
+    }
+    expect(buttons()).toEqual(['/own.mp3', '/сир.mp3', '/суп.mp3']);
   });
 
   test('defect class: a finished matching board cannot be heard again, or it starts anew when it is finished', () => {
