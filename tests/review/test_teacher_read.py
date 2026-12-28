@@ -3841,8 +3841,8 @@ def test_round1_f8_placeholder_proofs_and_header_edited_copies_refused(tmp_path:
     assert any("plan.md" in f and "copy" in f for f in faults), faults
 
 
-def _write_a2_dist_page(dist: Path, slug: str, heading: str, body: str) -> Path:
-    page_file = dist / "a2" / slug / "index.html"
+def _write_a2_dist_page(dist: Path, slug: str, heading: str, body: str, *, level: str = "a2") -> Path:
+    page_file = dist / level / slug / "index.html"
     page_file.parent.mkdir(parents=True, exist_ok=True)
     page_file.write_text(
         f"<!doctype html><html><body><main><h1>{heading}</h1><p>{body}</p></main></body></html>\n",
@@ -3851,8 +3851,8 @@ def _write_a2_dist_page(dist: Path, slug: str, heading: str, body: str) -> Path:
     return page_file
 
 
-def _write_a2_mdx(root: Path, slug: str, title: str, *, draft: bool | None = None) -> Path:
-    mdx_file = root / "site/src/content/docs/a2" / f"{slug}.mdx"
+def _write_a2_mdx(root: Path, slug: str, title: str, *, draft: bool | None = None, level: str = "a2") -> Path:
+    mdx_file = root / "site/src/content/docs" / level / f"{slug}.mdx"
     mdx_file.parent.mkdir(parents=True, exist_ok=True)
     draft_line = f"draft: {'true' if draft else 'false'}\n" if draft is not None else ""
     mdx_file.write_text(
@@ -3862,56 +3862,58 @@ def _write_a2_mdx(root: Path, slug: str, title: str, *, draft: bool | None = Non
     return mdx_file
 
 
-def test_existing_public_a2_correction_passes_without_workflow_and_persists_after_graduation(
-    tmp_path: Path,
+@pytest.mark.parametrize("level", ["a2", "b1", "b2"])
+def test_existing_public_old_course_correction_passes_without_workflow_and_persists_after_graduation(
+    level: str, tmp_path: Path,
 ) -> None:
-    """Defect class: correcting an already-public A2 page fails for missing plans/workflow/a2.json before or after graduation."""
+    """Defect class: correcting an already-public A2, B1 or B2 page fails for its missing workflow file before or after graduation."""
+    page = f"{level}/aspect-mastery"
     _init_git_repo(tmp_path)
     dist = tmp_path / "site/dist"
-    _write_a2_mdx(tmp_path, "aspect-mastery", "Вид дієслова")
-    _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Старий текст вправи.")
-    old_fp = tr.extract_page_content("a2/aspect-mastery", root=tmp_path, dist=dist).fingerprint
+    _write_a2_mdx(tmp_path, "aspect-mastery", "Вид дієслова", level=level)
+    _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Старий текст вправи.", level=level)
+    old_fp = tr.extract_page_content(page, root=tmp_path, dist=dist).fingerprint
 
     wpath = tr.waiting_path(tmp_path)
     wpath.parent.mkdir(parents=True, exist_ok=True)
-    wpath.write_text(json.dumps({"a2/aspect-mastery": old_fp}, indent=2) + "\n", encoding="utf-8")
-    _git(tmp_path, "add", "plans/teacher-reads/before-check.json", "site/src/content/docs/a2/aspect-mastery.mdx")
-    _git(tmp_path, "commit", "-m", "base with pre-check a2 page")
+    wpath.write_text(json.dumps({page: old_fp}, indent=2) + "\n", encoding="utf-8")
+    _git(tmp_path, "add", "plans/teacher-reads/before-check.json", f"site/src/content/docs/{page}.mdx")
+    _git(tmp_path, "commit", "-m", "base with pre-check page")
 
     # Correct the page and record a valid Gemini Neon teacher reading (removes it from before-check.json).
-    _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Виправлений текст вправи.")
+    _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Виправлений текст вправи.", level=level)
     reading, rfaults = tr.record_reading(
-        "a2/aspect-mastery",
+        page,
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=_answer(tmp_path, "a2/aspect-mastery"),
+        response=_answer(tmp_path, page),
         root=tmp_path,
         dist=dist,
     )
     assert rfaults == []
-    assert "a2/aspect-mastery" not in json.loads(wpath.read_text(encoding="utf-8"))
+    assert page not in json.loads(wpath.read_text(encoding="utf-8"))
     assert any("writer" in f for f in tr.check_all(root=tmp_path, dist=dist, base_ref="main")[0])
     reading.write_text(json.dumps(json.loads(reading.read_text()) | {"writer": VALID_ROLES["writer"]}))
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
 
-    # After landing on main (no longer in before-check.json, now tracked in plans/teacher-reads/a2/
+    # After landing on main (no longer in before-check.json, now tracked in plans/teacher-reads/<level>/
     # alongside its published MDX source), unchanged checks and subsequent corrections stay accepted.
     _git(tmp_path, "add", "plans/teacher-reads")
-    _git(tmp_path, "commit", "-m", "graduate a2 page to teacher-read record")
+    _git(tmp_path, "commit", "-m", "graduate page to teacher-read record")
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
 
-    _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Друге виправлення вправи.")
+    _write_a2_dist_page(dist, "aspect-mastery", "Вид дієслова", "Друге виправлення вправи.", level=level)
     _, rfaults2 = tr.record_reading(
-        "a2/aspect-mastery",
+        page,
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=_answer(tmp_path, "a2/aspect-mastery"),
+        response=_answer(tmp_path, page),
         root=tmp_path,
         dist=dist,
     )
@@ -3921,31 +3923,59 @@ def test_existing_public_a2_correction_passes_without_workflow_and_persists_afte
     reading.write_text(json.dumps(json.loads(without_writer) | {"writer": VALID_ROLES["writer"]}))
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
 
-    # Once plans/workflow/a2.json exists, it takes over normally for the page itself.
-    _write_workflow(tmp_path, "a2")
+    # Once plans/workflow/<level>.json exists, it takes over normally for the page itself.
+    _write_workflow(tmp_path, level)
     reading.write_text(without_writer)
     wf_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
-    assert any("a2/aspect-mastery:" in f and "missing 'writer'" in f for f in wf_faults), wf_faults
+    assert any(f"{page}:" in f and "missing 'writer'" in f for f in wf_faults), wf_faults
+
+
+@pytest.mark.parametrize("level", ["b1", "b2"])
+def test_new_b_page_with_a_reading_stays_refused_without_workflow(level: str, tmp_path: Path) -> None:
+    """Defect class: the exception for old public B1 and B2 pages lets a brand-new page skip the missing workflow."""
+    _init_git_repo(tmp_path)
+    dist, page = tmp_path / "site/dist", f"{level}/brand-new"
+    tr.waiting_path(tmp_path).parent.mkdir(parents=True, exist_ok=True)
+    tr.waiting_path(tmp_path).write_text("{}\n", encoding="utf-8")
+    _git(tmp_path, "add", "plans/teacher-reads/before-check.json")
+    _git(tmp_path, "commit", "-m", "base without the page")
+    _write_a2_mdx(tmp_path, "brand-new", "Новий урок", level=level)
+    _write_a2_dist_page(dist, "brand-new", "Новий урок", "Новий текст уроку.", level=level)
+    _, rfaults = tr.record_reading(
+        page,
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        response=_answer(tmp_path, page),
+        writer=VALID_ROLES["writer"],
+        root=tmp_path,
+        dist=dist,
+    )
+    assert rfaults == []
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert f"{page}: kind has no workflow file at plans/workflow/{level}.json" in faults
 
 
 def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Path) -> None:
-    """Defect class: a brand-new A2 page, an unread A2 correction, an unbaselined A2 page, or a non-A2 pre-check page bypasses missing workflow."""
+    """Defect class: a brand-new A2 page, an unread A2 correction, an unbaselined A2 page, or a pre-check page outside the old A2, B1 and B2 course bypasses missing workflow."""
     _init_git_repo(tmp_path)
     dist = tmp_path / "site/dist"
     _write_a2_dist_page(dist, "existing-a2", "Існуючий урок", "Початковий текст.")
-    b1_file = dist / "b1/existing-b1/index.html"
-    b1_file.parent.mkdir(parents=True, exist_ok=True)
-    b1_file.write_text(
-        "<!doctype html><html><body><main><h1>B1</h1><p>Старий B1.</p></main></body></html>\n",
+    folk_file = dist / "folk/existing-folk/index.html"
+    folk_file.parent.mkdir(parents=True, exist_ok=True)
+    folk_file.write_text(
+        "<!doctype html><html><body><main><h1>Фольклор</h1><p>Старий текст.</p></main></body></html>\n",
         encoding="utf-8",
     )
     fp_a2 = tr.extract_page_content("a2/existing-a2", root=tmp_path, dist=dist).fingerprint
-    fp_b1 = tr.extract_page_content("b1/existing-b1", root=tmp_path, dist=dist).fingerprint
+    fp_folk = tr.extract_page_content("folk/existing-folk", root=tmp_path, dist=dist).fingerprint
 
     wpath = tr.waiting_path(tmp_path)
     wpath.parent.mkdir(parents=True, exist_ok=True)
     wpath.write_text(
-        json.dumps({"a2/existing-a2": fp_a2, "b1/existing-b1": fp_b1}, indent=2) + "\n",
+        json.dumps({"a2/existing-a2": fp_a2, "folk/existing-folk": fp_folk}, indent=2) + "\n",
         encoding="utf-8",
     )
     _git(tmp_path, "add", "plans/teacher-reads/before-check.json")
@@ -3973,39 +4003,39 @@ def test_new_a2_page_and_other_kinds_stay_refused_without_workflow(tmp_path: Pat
     (dist / "a2/brand-new/index.html").unlink()
     (dist / "a2/brand-new").rmdir()
 
-    # 2. Existing B1 page corrected with a reading MUST still be refused (rule is A2-only).
-    b1_file.write_text(
-        "<!doctype html><html><body><main><h1>B1</h1><p>Новий B1.</p></main></body></html>\n",
+    # 2. A corrected page of any other kind MUST still be refused, even with a reading.
+    folk_file.write_text(
+        "<!doctype html><html><body><main><h1>Фольклор</h1><p>Новий текст.</p></main></body></html>\n",
         encoding="utf-8",
     )
     tr.record_reading(
-        "b1/existing-b1",
+        "folk/existing-folk",
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
         date_str=VALID_DATE,
         could_count=0,
         must=[],
-        response=_answer(tmp_path, "b1/existing-b1"),
+        response=_answer(tmp_path, "folk/existing-folk"),
         root=tmp_path,
         dist=dist,
     )
-    faults_b1, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    faults_folk, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
     assert any(
-        "b1/existing-b1: kind has no workflow file at plans/workflow/b1.json" in f for f in faults_b1
-    ), faults_b1
-    tr.record_path("b1/existing-b1", tmp_path).unlink()
-    b1_file.write_text(
-        "<!doctype html><html><body><main><h1>B1</h1><p>Старий B1.</p></main></body></html>\n",
+        "folk/existing-folk: kind has no workflow file at plans/workflow/folk.json" in f for f in faults_folk
+    ), faults_folk
+    tr.record_path("folk/existing-folk", tmp_path).unlink()
+    folk_file.write_text(
+        "<!doctype html><html><body><main><h1>Фольклор</h1><p>Старий текст.</p></main></body></html>\n",
         encoding="utf-8",
     )
     wpath.write_text(
-        json.dumps({"a2/existing-a2": fp_a2, "b1/existing-b1": fp_b1}, indent=2) + "\n",
+        json.dumps({"a2/existing-a2": fp_a2, "folk/existing-folk": fp_folk}, indent=2) + "\n",
         encoding="utf-8",
     )
 
     # 3. Existing A2 page edited and dropped from before-check.json WITHOUT a reading stays refused.
     _write_a2_dist_page(dist, "existing-a2", "Існуючий урок", "Оновлений текст.")
-    wpath.write_text(json.dumps({"b1/existing-b1": fp_b1}, indent=2) + "\n", encoding="utf-8")
+    wpath.write_text(json.dumps({"folk/existing-folk": fp_folk}, indent=2) + "\n", encoding="utf-8")
     faults_unread, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
     assert any("a2/existing-a2: public page has no teacher-read record" in f for f in faults_unread), (
         faults_unread
