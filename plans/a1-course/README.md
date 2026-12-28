@@ -579,9 +579,9 @@ then stands below its table. When one recording spans several tables, put `conve
 (`scripts/a1_course/pieces.py`) names a line that is not in a table before the button, has no button of its own before it,
 or has no meaning before it. Only the structure of the page gives a meaning: the English cell of the line's row, its card,
 or a quotation directly after its sound button, “…” or (“…”), here or in an earlier lesson. A sentence such as The words
-mean “…” and a stage direction in brackets count for nothing. The recording is compared once from left to right, and what no
-line covers is a missing line. The check also names a word of a conversation that the course explains only after it or
-never. The word lists of the lesson and of earlier lessons, their rows in `words.tsv` and a meaning beside the single word
-before the conversation explain a word. A `talk` exercise follows the same rule, also when its button plays line after line,
-so its lines stand in the lesson before it, and its recording says nothing beyond them. When every lesson has the switch, it
-goes and this order stays.
+mean “…”, a stage direction in brackets and the exercises count for nothing. The recording is compared once from left to
+right, and what no line covers is a missing line. The check also names a word of a conversation that the course explains
+only after it or never. The word lists of the lesson and of earlier lessons, their rows in `words.tsv` and a meaning beside
+the single word before the conversation explain a word. A `talk` exercise follows the same rule, also when its button plays
+line after line, so its lines stand in the lesson before it, and its recording says nothing beyond them. When every lesson
+has the switch, it goes and this order stays.

@@ -34,9 +34,17 @@ def test_a_conversation_after_its_lines_passes(tmp_path: Path) -> None:
     talk = island("DialogueBox", {"conversation": play("whole", f"{ASKS} {SAYS}"), "exchanges": [{"text": ASKS}, {"text": SAYS}]})
     one_row = f"<table>{row('Nina', 'a', ASKS)}{row('Nina', 'c', f'{ASKS} {SAYS}')}</table>"
     card = island("LetterGrid", {"letters": [{"key_word": text, "note": "English"} for text in (ASKS, SAYS)]})
+    again = f"<p>{button('a', ASKS)} “Where’s the juice?” {button('b', SAYS)} “Over there.”</p>"
+    with_word = LINES.replace("there.", "there, <b>там</b>.")
     for body in (
-        LINES + whole(), in_text + bare + whole(), card + bare + whole(), two + whole(), one_row + whole(), LINES + whole() + talk
-    ):  # fmt: skip
+        LINES + whole(),
+        with_word + whole(),
+        in_text + bare + whole(),
+        card + bare + whole() + again,
+        two + whole(),
+        one_row + whole(),
+        LINES + whole() + talk,
+    ):
         assert faults(tmp_path, body) == []
 
 
@@ -58,7 +66,7 @@ def test_a_line_without_its_own_button_is_caught(tmp_path: Path) -> None:
     ]
 
 
-@pytest.mark.parametrize("cell", ["<td></td>", "<td>(She points to the shelf.)</td>", "<td>at the end</td>", "<td></td><td>polite</td>"])
+@pytest.mark.parametrize("cell", ["<td></td>", "<td>(She points to the shelf.)</td>", "<td>at the end</td>", "<td></td><td>polite</td>", "<td>(She greets <b>О́льга</b>.)</td>"])
 def test_a_line_without_a_meaning_is_caught(cell: str, tmp_path: Path) -> None:
     """Defect class: a line has no English before the button: none, only what somebody does, where a letter stands or
     a note, or only later."""
@@ -136,11 +144,21 @@ def test_the_recording_of_a_talk_is_checked_beyond_its_lines(tmp_path: Path, mon
     ]
 
 
-def test_a_talk_does_not_explain_its_own_lines(tmp_path: Path) -> None:
-    """Defect class: a speaking exercise, whose button stands above its lines, is the first place with a line."""
+def test_a_table_of_examples_gives_only_its_own_meanings(tmp_path: Path) -> None:
+    """Defect class: a table compares two examples, and the meaning of the second one hides that the first has none."""
+    bare = LINES.replace("<td>Over there.</td>", "<td></td>")
+    for own, missing in (("", [f"“{SAYS}” has no English meaning before the whole conversation"]), (" “Over there.”", [])):
+        examples = f"<table><tr><td>{button('b', SAYS)}{own}</td><td>{button('d', 'хліб')} bread</td></tr></table>"
+        assert faults(tmp_path, examples + bare + whole()) == missing
+
+
+def test_a_talk_does_not_explain_lines(tmp_path: Path) -> None:
+    """Defect class: a speaking exercise is the first place with a line, its own or one of a later conversation."""
     lines = [{"text": SAYS, "translationEn": "Over there.", "audioUrl": play("b", "")["url"]}]
     talk = island("DialogueBox", {"conversation": play("whole", SAYS), "exchanges": lines})
     assert len(faults(tmp_path, talk)) == 2
+    one = island("DialogueBox", {"exchanges": lines})
+    assert faults(tmp_path, one + talk) == faults(tmp_path, talk)
 
 
 def test_an_earlier_lesson_gives_a_meaning_and_a_later_one_does_not(tmp_path: Path) -> None:
@@ -167,3 +185,5 @@ def test_a_word_explained_later_or_never_is_caught(tmp_path: Path) -> None:
     assert found(lesson=0) == [f"{says} never"]
     assert found(card, lesson=0) == [f"{says} only after it"]
     assert found(f"<div id='words'>{card}</div>", lesson=0) == []
+    asked = f"<p>{button('c', 'Сік?')} “Juice?”</p>"
+    assert faults(tmp_path, card + LINES + whole() + asked, table=[entry for entry in TABLE if entry["word"] != "сік"]) == []

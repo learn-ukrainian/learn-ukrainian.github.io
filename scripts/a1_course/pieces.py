@@ -24,7 +24,8 @@ SWITCH = "[data-lines-first]"
 WHOLE = "WholeConversation"
 BLOCKS = ("p", "li", "figcaption", "tr")
 # Only the structure of the page gives a meaning: the English cell of a row, a card, or a quotation directly after the
-# button in a paragraph, “…” or (“…”). Any other sentence counts for nothing, whatever it says about the line.
+# button, “…” or (“…”). Any other sentence counts for nothing, whatever it says about the line, and so do the exercises:
+# they are not where a learner meets a line first.
 ENGLISH = re.compile("[A-Za-z]")
 QUOTED = re.compile(r"^[^\w“(]*(?:“[^”]*[A-Za-z][^”]*”|\(“[^”]*[A-Za-z][^”]*”\))")
 # In a cell “(She points down the street.)” says what somebody does, and “at the end” on a card where its letter stands.
@@ -61,18 +62,19 @@ def _pieces(block: Tag) -> Iterator[tuple[Tag, str]]:
 
 
 def _means(english: str) -> bool:
-    """Whether the English of a cell or card is a meaning."""
-    return bool(QUOTED.search(english) or ENGLISH.search(NO_MEANING.sub("", english)))
+    """Whether the text of a cell or card is a meaning. In a table that compares examples the next cell starts with another
+    Ukrainian word, and the English after it belongs to that word."""
+    return bool(QUOTED.search(english) or ENGLISH.search(CYRILLIC.split(NO_MEANING.sub("", english))[0]))
 
 
 def _has_meaning(block: Tag, ukrainian: Tag, after: str) -> bool:
-    if block.name in ("p", "figcaption"):
-        return ukrainian.name == "button" and bool(QUOTED.search(after))
-    if block.name == "tr":
-        cell = ukrainian.find_parent(["td", "th"])
-        english = cell.find_next_sibling(["td", "th"]) if cell else None
-        return bool(english and _means(english.get_text()))
-    return _means(after)
+    if block.name == "li":
+        return _means(after)
+    if ukrainian.name == "button" and QUOTED.search(after):
+        return True
+    cell = ukrainian.find_parent("td")
+    english = cell.find_next_sibling("td") if cell else None
+    return bool(english and _means(english.get_text()))
 
 
 def _met(page: Page) -> tuple[Met, dict[int, int]]:
@@ -89,13 +91,10 @@ def _met(page: Page) -> tuple[Met, dict[int, int]]:
             if _has_meaning(block, ukrainian, after):
                 met.meanings.setdefault(_key(ukrainian.get_text()), places[id(block)])
     for part in page.components:
-        for line in part.props.get("exchanges") or [] if part.name == "DialogueBox" else []:
-            if _means(line.get("translationEn") or ""):
-                # The button of a talk stands above its lines, so they come after it.
-                met.meanings.setdefault(_key(line.get("text") or ""), places[id(part.html)] + 1)
         for card in part.props["letters"] if part.name == "LetterGrid" else []:
             if card.get("note"):
-                met.meanings.setdefault(_key(card.get("key_word") or ""), places[id(part.html)])
+                key, at = _key(card.get("key_word") or ""), places[id(part.html)]
+                met.meanings[key] = min(at, met.meanings.get(key, at))
     return met, places
 
 
@@ -190,7 +189,9 @@ def _word_faults(
     for entry in sorted(table, key=lambda entry: -entry["lesson"]):
         taught |= dict.fromkeys(_words(" ".join([entry["word"], entry["also"], entry["lemma"]])), entry["lesson"])
     known = {form for text in [*listed, *_word_list(page)] for word in _words(text) for form in forms(word)}
-    alone = {form: at for (text, _), at in met.meanings.items() if " " not in text for form in forms(text)}
+    alone: dict[str, int] = {}
+    for (text, _), at in sorted(met.meanings.items(), key=lambda item: -item[1]):  # the first place of a word stays
+        alone |= dict.fromkeys(forms(text) if " " not in text else (), at)
     small = {plain(word) for word in page_words(page) if word[0].islower()}
     for whole in _wholes(page):
         at = places[id(whole.html)]
