@@ -237,8 +237,8 @@ const route = [
   ask('One of these doors has just been painted, so there’s a warning on it. Which door is it?', 'uvaha', [
     ['Door A', 'Ува́га! tells her to watch out.'], ['Door B', 'Відчи́нено only tells her that the door is open.'],
   ], { image: doors('УВАГА!', 'ВІДЧИНЕНО') }),
-  ask('A visitor waves and says “До поба́чення!” Which door is he looking for?', 'visitor-goodbye', [
-    ['Door B', 'He’s saying goodbye, so he needs ви́хід, the way out.'], ['Door A', 'Вхід is the way in, and he’s leaving.'],
+  ask('A visitor waves and says “До поба́чення!” Which door is she looking for?', 'mariia-goodbye', [
+    ['Door B', 'She’s saying goodbye, so she needs ви́хід, the way out.'], ['Door A', 'Вхід is the way in, and she’s leaving.'],
   ], { image: doors('ВХІД', 'ВИХІД') }),
 ];
 

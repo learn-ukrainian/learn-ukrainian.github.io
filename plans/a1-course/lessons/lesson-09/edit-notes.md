@@ -137,6 +137,7 @@ Nina is Gacrux. Mariia, the girl, and the reader of words and phrases are Leda. 
 
 | Before | Now |
 | --- | --- |
+| Exercise 2, question 4: Which door is he looking for? (feedback: He’s saying goodbye, so he needs ви́хід, the way out. / Вхід is the way in, and he’s leaving.) | Which door is she looking for? (feedback: She’s saying goodbye, so she needs ви́хід, the way out. / Вхід is the way in, and she’s leaving.) The goodbye in the question and the one after the answer now have the same woman’s voice. |
 | — | [Picture] Two prints on the wall. The card under print 3, an orange drink, reads кіт. Print 5, a ginger animal with whiskers, has no card. |
 | — (the boy’s mistake about the cat) | Nina points to print 5. |
 | Що це? Це фо́то. “What’s this? It’s a photo.” He’s got plenty more questions. | [Picture of the soup] The boy points to the bowl. &#124; Boy &#124; Що це? &#124; What’s this? &#124; Nina &#124; Це борщ. &#124; It’s beetroot soup. He’s got plenty more questions. |
