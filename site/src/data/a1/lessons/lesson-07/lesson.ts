@@ -252,7 +252,6 @@ export const lesson: Lesson = {
       { conversation: conversation('conversation-lesson-07-wrong-door'), table: [
         ['Mariia', '**Це вхід?**', 'Is this the entrance?'],
         ['', '*The man shakes his head and points round the corner.*', ''],
-        ['', '*The man shakes his head and points round the corner.*', ''],
         ['Staff', '{door-wrong-door}', 'No, this is the exit. The entrance is over there.'],
       ] },
       { p: 'The signs are easy to mix up. In **ВХІД** the **х** comes straight after **в**. In **ВИХІД** there’s an extra **и** between them, and it carries the stress. One syllable on the way in, two on the way out.' },
@@ -341,7 +340,7 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      'Anna Ohoiko of [Ukrainian Lessons](https://www.ukrainianlessons.com/) reads the words for [places](https://www.ukrainianlessons.com/ph-places/) (restaurant, here and there), [basic needs](https://www.ukrainianlessons.com/ph-needs/) (phone and toilet), [language](https://www.ukrainianlessons.com/ph-language/) (this), [national symbols](https://www.ukrainianlessons.com/ukrainian-national-symbols/) (borshch) and [essential phrases](https://www.ukrainianlessons.com/ph-essential/) (hello, yes, no, I, what, where, day and thank you). Her recordings retain their original terms. Her recordings retain their original terms. She also reads [open and closed](https://www.ukrainianlessons.com/fmu18/) and [exit](https://www.ukrainianlessons.com/fmu43/).',
+      'Anna Ohoiko of [Ukrainian Lessons](https://www.ukrainianlessons.com/) reads the words for [places](https://www.ukrainianlessons.com/ph-places/) (restaurant, here and there), [basic needs](https://www.ukrainianlessons.com/ph-needs/) (phone and toilet), [language](https://www.ukrainianlessons.com/ph-language/) (this), [national symbols](https://www.ukrainianlessons.com/ukrainian-national-symbols/) (borshch) and [essential phrases](https://www.ukrainianlessons.com/ph-essential/) (hello, yes, no, I, what, where, day and thank you). She also reads [open and closed](https://www.ukrainianlessons.com/fmu18/) and [exit](https://www.ukrainianlessons.com/fmu43/).',
       `Halia Raptova reads [café](${encodeURI(recordings.kafe.source)}), [still](${encodeURI(recordings.shche.source)}), [attention](${encodeURI(recordings.uvaha.source)}), [entrance](${encodeURI(recordings.vkhid.source)}), [not](${encodeURI(recordings.ne.source)}) and [very](${encodeURI(recordings.duzhe.source)}). Nicolas Vion recorded her for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). The recordings were trimmed and their volume adjusted.`,
       `The conversations and some words and sentences use two computer-made voices from [Google Gemini](${gemini}), called Leda and Puck.`,
       'The fish sign follows [a decorated egg from the Ivano-Frankivsk region](https://honchar.org.ua/collections/detail/1357) and the bowl [a glazed bowl from Opishnia](https://honchar.org.ua/collections/detail/2264), both in the Ivan Honchar Museum. Learn Ukrainian made the drawings ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).',
