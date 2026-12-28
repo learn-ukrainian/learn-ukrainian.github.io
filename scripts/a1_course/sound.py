@@ -30,6 +30,7 @@ from scripts.a1_course.ukrainian import APOSTROPHE, WHOLE_WORD, page_words, word
 RATE = 16_000
 GAP_RATE = 24_000
 JOIN_MS = 20
+MAX_PAUSE_MS = 700
 LONGEST_WAIT = 0.35  # seconds before the word starts
 LOUDER = 5.0  # dB from the middle of the lesson
 CUT = -25.0  # dB: a whole recording begins and ends much quieter than its loudest moment
@@ -249,21 +250,25 @@ def _samples(path: Path, *rates: int) -> list[Any]:
     return [numpy.concatenate(parts) if parts else numpy.zeros(0) for parts in blocks]
 
 
-def _gap_ms(samples: Any) -> int:
-    """The audit's --sound rule: successive 5 ms frames of digital silence strictly inside the speech."""
+def gaps(samples: Any) -> list[tuple[int, int]]:
+    """Start and length in ms of each run of silent 5 ms frames strictly inside the speech."""
     import numpy
 
     size = GAP_RATE // 200
     if len(samples) < size:
-        return 0
+        return []
     frames = samples[: len(samples) // size * size].reshape(-1, size)
     level = numpy.sqrt(numpy.mean(frames**2, axis=1))
     active = numpy.flatnonzero(level > numpy.max(numpy.abs(samples)) * 0.0126)
     if len(active) < 2:
-        return 0
+        return []
     quiet = level[active[0] : active[-1]] < 3e-6
     cuts = numpy.flatnonzero(numpy.diff(numpy.r_[False, quiet, False]))
-    return 5 * int(numpy.max(cuts[1::2] - cuts[::2], initial=0))
+    return [(5 * int(active[0] + start), 5 * int(end - start)) for start, end in cuts.reshape(-1, 2)]
+
+
+def _gap_ms(samples: Any) -> int:
+    return max((length for _, length in gaps(samples)), default=0)
 
 
 @lru_cache(maxsize=512)
@@ -272,7 +277,46 @@ def _old_gap(path: Path, digest: str) -> int:
     return _gap_ms(_samples(path, GAP_RATE)[0])
 
 
-def join_faults(page: Page, dist: Path, facts: dict[str, Any]) -> list[Fault]:
+def conversation_raw(address: str, digest: str, row: dict[str, str]) -> str | None:
+    """The individual lines have way 'conversation' too. Only the whole take can have a pause."""
+    raw = row.get("raw_sha256", "")
+    if (
+        Path(address).stem.startswith("conversation-")
+        and row.get("way") == "conversation"
+        and row.get("sha256") == digest
+        and re.fullmatch("[0-9a-f]{64}", raw)
+    ):
+        return raw
+    return None
+
+
+def _proven_pauses(path: Path, proof: Any, raw: str) -> bool:
+    """MP3 encoding can shorten digital silence. Every run must still straddle its cut inside the raw zeros."""
+    if not isinstance(proof, dict) or proof.get("raw_sha256") != raw:
+        return False
+    trim, pauses = proof.get("trim_ms"), proof.get("pauses")
+    if type(trim) is not int or trim < 0 or not isinstance(pauses, list):
+        return False
+    spans = []
+    for pause in pauses:
+        if not isinstance(pause, dict):
+            return False
+        first, duration, cut = (pause.get(key) for key in ("start_ms", "length_ms", "cut_ms"))
+        if type(first) is not int or type(duration) is not int or type(cut) is not int:
+            return False
+        if first < 0 or not JOIN_MS <= duration <= MAX_PAUSE_MS or not first <= cut < first + duration:
+            return False
+        spans.append((first, cut, first + duration))
+    runs = [(start + trim, length) for start, length in gaps(_samples(path, GAP_RATE)[0]) if length >= JOIN_MS]
+    return bool(runs) and all(
+        any(first <= start <= cut < start + length <= end for first, cut, end in spans)
+        for start, length in runs
+    )
+
+
+def join_faults(
+    page: Page, dist: Path, facts: dict[str, Any], register: dict[str, dict[str, str]] | None = None
+) -> list[Fault]:
     """A signed fact belongs only to its own bytes. Missing files and stale receipts fail in sound_faults."""
     faults = []
     for address in recordings(page):
@@ -285,6 +329,11 @@ def join_faults(page: Page, dist: Path, facts: dict[str, Any]) -> list[Fault]:
         if fact.get("sha256") != digest or type(gap) is not int or gap < 0:
             gap = _old_gap(path, digest)
         if gap >= JOIN_MS:
+            row = (register or {}).get(address.removeprefix("/"), {})
+            raw = conversation_raw(address, digest, row)
+            proof = fact.get("raw_pauses")
+            if raw and fact.get("sha256") == digest and gap <= MAX_PAUSE_MS and _proven_pauses(path, proof, raw):
+                continue
             faults.append(Fault(page.lesson, address, f"has {gap} ms of digital silence inside, so replace it with one unbroken take"))
     return faults
 
