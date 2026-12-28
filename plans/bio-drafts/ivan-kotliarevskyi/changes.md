@@ -2,6 +2,9 @@
 
 First version: GPT-6.3 Astra (`codex/cto-text1-kotliarevskyi`, commit `ae0254c80bfa` on PR #14614). Source pack: `agy/cto-ny-src-kotliarevskyi` (repaired at `605a20b3e524` and expanded at `d44b9ab88374`). Second editor and hidden page: Gemini Neon (`agy/cto-text2-kotliarevskyi`).
 
+Writer: gpt-6.3-astra
+Editor: gemini-4-neon
+
 ## Share of the first version kept
 
 | Measure | Result |
