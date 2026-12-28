@@ -199,3 +199,27 @@ Questions for the owner: none
 | Lingua Libre credit | — | UnconcernedCape recorded “you (informal)” and “you (polite)” for Lingua Libre (CC0 1.0). |
 
 The shop and street tables, the shop practice and the replay after the quiz each offer one recording of the whole conversation. Each individual turn has its own button and comes from the same take. The automatic play buttons use whole recordings of the printed words and phrases.
+
+## Rework of 28 December around two new conversations
+
+The owner decided the new conversations. The lesson was reworked as one whole, so this table names what changed and why; the old text stands in the history of `lesson.ts`.
+
+| Where | Before | After | Why |
+| --- | --- | --- | --- |
+| Opening | A loaf of bread; “On his way home he runs into a friend.” | Bread and juice; Mariia is looking for their friend Olha. | Follows from the scenes. |
+| In the shop | «Хліб, будь ла́ска.» — «Ось, будь ла́ска.» | «Це все?» — «І сік.» — «Ось хліб, а ось сік.» | The new conversation. |
+| In the shop, on the street, “How are you?” | The whole conversation first, notes after it | Every line in the story with its button and meaning, then the whole conversation | First the pieces, then the whole. |
+| Tables of the conversations | Line and English | Line and what the person does | The English stands beside each line just before; exercise 9 has it too. |
+| **і** | “If Andrii wants juice too, he can say …” | Taught where Andrii says «І сік.», with **ма́ма і та́то** | Lesson 2 promised the word for “Mum and Dad” in lesson 4. |
+| **ось** | Not explained | Taught with «Ось хліб, а ось сік.» and in the list to recognise | A new word of the scene. |
+| On the street | Mariia smells the bread and asks for the shop | Mariia looks for Olha | The new conversation. |
+| “How are you?” after exercise 15 | A conversation after the last exercise | In part 6, before the street | It prepares the street scene. |
+| Part 7 | — | “The whole conversation” | The main text stands alone, after its pieces. |
+| Friends, the passage | «Це Андрі́й, а це Марі́я. … Де Андрі́й? Він там, де магази́н. А де хліб? Хліб тут!» | «Андрі́й і Марі́я — дру́зі. Андрі́й тут. Хліб і сік тут. А Марі́я і О́льга там, де банк.» | The end of the day; і joins, а sets apart. |
+| Exercise 10 | Five phrases | «Це все?» is the sixth | A question the learner hears in shops. |
+| Exercise 11 | How is Mariia? What’s near the shop? | Who is Mariia looking for? Where’s Olha? | The new conversation. |
+| Exercise 12 | Where’s Andrii? Where’s the bread? | What does Andrii have with him? Where are Mariia and Olha? | The new passage. |
+| Exercise 13 | «Де хліб і сік?» | «Ось хліб, а ось сік.» | A line of the shop. |
+| Exercise 15 | Seven questions; Будь ла́ска! as “here you are” | Eight, with «Це все?»; Будь ла́ска! as “please” or “you’re welcome” | The new scene; the meanings that lesson 2 teaches. |
+| Words | «Ось, будь ла́ска.» | «Це все?» and **ось** to recognise | The new conversation. |
+| Voices | Five people, Leda and Puck | Anna Ohoiko, Leda and Puck | One set of voices. |

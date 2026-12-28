@@ -62,7 +62,7 @@ describe('A1 lesson 4: recordings', () => {
       }
       expect(Object.values(lesson.sounds)).toContainEqual(sound);
     }
-    const names = { anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', tohaomg: 'Tohaomg', unconcernedcape: 'UnconcernedCape' };
+    const names = { anna: 'Anna Ohoiko' };
     for (const { voice } of Object.values(recordings)) {
       const readers = voice.startsWith('computer-') ? voice.split(' and ').map((part) => part.replace('computer-', '')) : [names[voice as keyof typeof names]];
       for (const reader of readers) expect(lesson.credits.text.join(' ')).toContain(reader);
@@ -83,7 +83,27 @@ describe('A1 lesson 4: recordings', () => {
       const line = parseProse(row[1], lesson.sounds)[0];
       return line.type === 'sound' ? line.sound : undefined;
     })).toEqual(practice.exercise.exchanges?.map(({ audioUrl, text }) => ({ url: audioUrl, text })));
-    expect(practice.exercise.exchanges?.[3]).toMatchObject({ speaker: 'Shop assistant', text: 'Ось, будь ла́ска.' });
+  });
+
+  test('defect class: a whole conversation can be played before each of its lines had its own button and its meaning', () => {
+    const talks = blocks.flatMap((block, at) => ('table' in block && block.conversation ? [{ block, at }] : []));
+    expect(talks).toHaveLength(3);
+    const aloud = soundsForEveryText(lesson) || undefined;
+    for (const { block, at } of talks) {
+      const before = blocks.slice(0, at).flatMap((earlier) => ('p' in earlier ? [parseProse(earlier.p, lesson.sounds, aloud)] : []));
+      for (const row of block.table) {
+        const line = parseProse(row[1], lesson.sounds)[0];
+        if (line.type !== 'sound') throw new Error(`${row[1]} is no recording`);
+        const places = before.flatMap((tokens) => tokens.flatMap((token, index) => (
+          token.type === 'sound' && token.sound.url === line.sound.url ? [tokens[index + 1]] : [])));
+        expect(places, line.sound.text).not.toHaveLength(0);
+        const known = [recordings['dobryi-den'], recordings['do-pobachennia']].some(({ uk }) => uk === line.sound.text);
+        const explained = places.some((next) => next?.type === 'text' && /^\s(?:means )?“[^”]+[.?!]”/.test(next.text));
+        expect(known || explained, `${line.sound.text} has no meaning beside it`).toBe(true);
+      }
+      const exercise = blocks.findIndex((other) => 'exercise' in other && other.exercise.kind === 'talk' && other.exercise.conversation === block.conversation);
+      if (exercise >= 0) expect(exercise).toBeGreaterThan(at);
+    }
   });
 
   test('defect class: a mark in the text, a table or a caption is shown raw', () => {
