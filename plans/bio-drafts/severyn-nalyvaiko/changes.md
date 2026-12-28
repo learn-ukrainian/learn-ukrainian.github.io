@@ -187,3 +187,7 @@ Gemini 4 Neon compared the 10 statements around the two conjunctions with their 
 | 31 | uciekaią | ucziekaią | [Letters of Żółkiewski, p. 59](https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=71). |
 | 53 | Bojaźń Bożą | Bojaźń Bozą | [The same edition, p. 66](https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=78). |
 | 9 | senes erat | senex erat | Hrushevsky VII, 1909, p. 218, as read by checks 2.3 and 12.24. The linked page has the misreading “senes”. The source list already had “senex”. |
+
+## Four runs recorded on their own, 28 December 2026
+
+Checks 12 and 13 were put together from several runs, so the publication proof cannot tie them to one run. They stay, because check 13 covers the whole page. Four of their runs now also have their own entries: hist12-nal3 (check 16), hist13-nal5 (check 17), hist14-read-nal1 (check 18) and hist14-read-nal2 (check 19). The answers are the same, not a second reading.

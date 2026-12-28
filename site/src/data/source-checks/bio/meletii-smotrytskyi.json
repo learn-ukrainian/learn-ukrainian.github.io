@@ -1396,6 +1396,28 @@
       "text": "8e5c5439",
       "ids": "26d6470e c21de958 cbd767d7 677ec901 e7d72551 3c1c162f b1300767 7ef99412 0884d427 9a6a4e61 9c5c7e8b 7024e449",
       "faults": []
+    },
+    {
+      "page": "bio/meletii-smotrytskyi",
+      "date": "2026-12-28",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 154,
+      "of": 1185,
+      "text": "e799728f",
+      "ids": "3395e0c6 705c690e f18cfd18 dc2b4c88 034389df 698db16f 838d5581 1778f357 4085a34f c9b31e50 6f6ae790 6ec72b91 1afb69dc 0cb8110b 377d9c59 b7eadd08 83b4d964 b7a316af 3275f4be 47a2531f 7f581de7 4c9342b7 88a30f8f 38fd1146 c7c15683 8cbf6259 56095c0d 5cf451be 8cecb09d e187b299 7a8baf69 5ba2434a 3c82e83a 15c430f8 5aefa058 43967191 b614b2ae b7c979c6 fb2eabde e7770fa8 98870cea 236b3309 e4a5d41e 54187cae 1d071c2c 72484b25 59decb09 22f0246e d7ef6411 cba22ba5 b299fe21 7ccb6341 81ac67c5 ac2e2c53 a3246b84 2c3e33eb 0b7d3f0c 518363da 4c0af5b0 9c4c4929 48ec8989 827a2779 5d36e438 bc0dfb77 e70265df 20d0f3c0 7b5b59b8 7e3fbd98 1f18dc91 47efdb0e 591dbbdd e49560a2 50d5039d c6d326f8 488c84fb 308db116 a08a75ae 5db92c5f 89bdd2c2 2e8a6190 8e97b532 a6886944 5f40170a 2ac273ea dc6859c8 2901c854 0df4032f 0a969bc2 d8a2ec29 f6b9c1cb 2ae1953e bbb4c35e a281dc73 32b4a05c 28be89dc 6a56224a 9c9a185d ab8982a0 5fe28242 5bfc0015 ed073ece bb6739da ddd50bac 3aa89661 9b339656 006f66e4 61574745 6c15e7c1 e16aabd4 a6e512b2 a0613dae 90470026 5d61cdbe 48fe0a6d d6df9b20 220bf189 45adb2ba 7ed83977 a4d77426 2f8bd307 b8e5a532 84ac6b3f bd27c16a 057b5acf dcdef414 bb6ac9c5 25c2463e 2963194f fc5c805c d6bb159c a2ece5c4 8c9b9abb 51c54b10 72c35411 12303c67 379f3fbb 18619fd3 51c2cdbd d2204f71 16e0570e 493a135d 11725cf6 aab7cffe acd0db33 5c0d7ca9 d3728fa2 758a81b4 561aa1b1 c912af09 25e1b8fa 7a7a4300 50e4be70 4108a083 006f99a4",
+      "faults": [
+        {
+          "words": "959d8d86",
+          "kind": "stronger",
+          "said": "1621. Під Хотином польське військо здобуло перемогу над турками завдяки козакам.",
+          "why": "На названій у списку джерел с. 122 Кралюк не згадує турків («над турками») і не пише «польське військо» — сказано лише про «Хотинську битву, яку поляки виграли завдяки козакам» (про відвернуту турецьку загрозу йдеться лише на с. 130, на яку тут немає посилання).",
+          "settled": "kept: Kraliuk, p. 122: «Хотинської битви, яку поляки виграли завдяки козакам». The Encyclopedia of Ukraine, «Khotyn, Battle of», is now named beside it for the Turks: «joint Cossack and Polish forces defeated their Turkish enemy»."
+        }
+      ]
     }
   ],
   "sentences": {

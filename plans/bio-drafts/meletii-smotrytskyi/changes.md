@@ -254,3 +254,7 @@ This answer is not in the teacher record, because its order did not name the pag
 ## The calendar marks read again, 28 December 2026
 
 For the next edition, from the teacher reading of the calendar marks (run hist16-teach14780-smo, 08:26:37 to 08:32:35 UTC, no required point): in “Як читати посилання” the date 27 December 1633 stands right after the Kyiv council and joined to it by «й». «А також 27 грудня 1633 року» would keep the two events apart.
+
+## One run recorded on its own, 28 December 2026
+
+Check 15 was put together from the newest answers of several runs, so the publication proof cannot tie it to one run. It stays, because it covers the whole page. The run hist14-read-smot1 (154 statements, 03:41 to 04:00 UTC) now also has its own entry, check 18. Its answers are the same as in check 15, not a second reading.
