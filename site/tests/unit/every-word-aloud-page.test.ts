@@ -24,7 +24,7 @@ export const lesson = {
     { heading: 'Сир' },
     { letters: ['С', 'К'] },
     { pictures: [{ ...image, caption: 'This is **сир**.' }] },
-    { table: [['Olena', '**Приві́т! Як спра́ви?**', 'Hi! How are you?'], ['Nina', '**Це сік?**', 'Is this juice?']] },
+    { conversation: { text: 'Приві́т! Як спра́ви? Це сік?', url: '/audio/whole.mp3' }, table: [['Olena', '**Приві́т! Як спра́ви?**', 'Hi! How are you?'], ['Nina', '**Це сік?**', 'Is this juice?']] },
     { exercise: { kind: 'quiz', name: 'Дім', instruction: 'Look at the word суп first.', questions: [
       { question: 'Which one is it, or is it суп?', options, optionWhy: ['Yes, сік.', 'No, сир is cheese.', 'No.'] },
     ] } },
@@ -131,6 +131,23 @@ test('defect class: a choice is heard before the answer, moves when its button c
     expect((await words(page, '[data-activity="quiz-options"]')).sort()).toEqual(['Play сир', 'Play сік'].sort());
     expect(await page.locator('button button').count()).toBe(0);
     await quiz.getByText(/Incorrect/).waitFor();
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
+test('defect class: the button of a whole conversation starts it again instead of stopping it, or plays on beside a line', async () => {
+  const page = await open('/on/');
+  try {
+    const whole = page.getByRole('button', { name: 'Play the conversation' });
+    const pressed = () => whole.getAttribute('aria-pressed');
+    await whole.click();
+    expect([await pressed(), await heard(page)]).toEqual(['true', ['/audio/whole.mp3']]);
+    await whole.click();
+    expect([await pressed(), await heard(page)]).toEqual(['false', ['/audio/whole.mp3']]);
+    await whole.click();
+    await page.locator('table button[data-say]').first().click();
+    expect([await pressed(), (await heard(page)).at(-1)]).toEqual(['false', '/audio/word-6.mp3']);
   } finally {
     await page.close();
   }

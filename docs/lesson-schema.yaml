@@ -636,6 +636,10 @@ components:
     props:
       required: []
       optional:
+      - name: conversation
+        type: ItemSound
+        description: One recording of the whole dialogue. Its button takes the place of the one that plays line after line.
+        ukrainian_text: 'true'
       - name: exchanges
         type: DialogueExchange[]
         description: Exchanges value consumed by this component.
@@ -1928,6 +1932,10 @@ components:
         description: Zero-based order indices for the correct sequence.
         ukrainian_text: 'false'
       optional:
+      - name: conversation
+        type: ItemSound
+        description: One recording of all lines in the right order; its button comes when the learner has that order.
+        ukrainian_text: 'true'
       - name: sounds
         type: Record<string, string>
         description: Recordings by line; a line plays when it is tapped.

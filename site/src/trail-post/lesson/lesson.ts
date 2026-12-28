@@ -76,8 +76,8 @@ export type LessonBlock =
   | { words: LessonWord[] }
   | { list: LessonWord[]; columns?: 2 }
   | { letters: string[] }
-  /** Rows of short texts: a conversation with its English, or a word beside its syllables. */
-  | { table: Prose[][]; head?: string[] }
+  /** Rows of short texts: a conversation with its English and one recording of it all, or a word beside its syllables. */
+  | { table: Prose[][]; head?: string[]; conversation?: ItemSound }
   | { byHand: { letter: string; image: string }[] }
   | { guide: Omit<ComponentProps<typeof HandwritingGuide>, 'aloud'> }
   | { alphabet: ComponentProps<typeof LetterGrid>['letters'] }

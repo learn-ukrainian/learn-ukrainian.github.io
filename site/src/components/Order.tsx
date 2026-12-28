@@ -3,10 +3,15 @@ import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import { Choice, Spoken, withRecordings } from './Spoken';
-import { AnswerSound, playSound } from './SayWord';
+import { AnswerSound, playSound, WholeConversation, type ItemSound } from './SayWord';
 import { shuffleNotCorrect } from './utils';
 
 interface OrderProps {
+  /**
+   * @schemaDescription One recording of all lines in the right order; its button comes when the learner has that order.
+   * @ukrainianText true
+   */
+  conversation?: ItemSound;
   /**
    * @schemaDescription Recordings by line; a line plays when it is tapped.
    * @ukrainianText false
@@ -41,7 +46,7 @@ interface OrderProps {
   isUkrainian?: boolean;
 }
 
-function Order({ items, correct_order, explanation, instruction, isUkrainian: bakedIsUkrainian, sounds }: OrderProps) {
+function Order({ items, correct_order, explanation, instruction, isUkrainian: bakedIsUkrainian, sounds, conversation }: OrderProps) {
   const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian);
   const correctSequence = useMemo(() => correct_order.map(i => items[i]), [items, correct_order]);
 
@@ -177,6 +182,7 @@ function Order({ items, correct_order, explanation, instruction, isUkrainian: ba
             {explanation && (
               <p className={styles.explanation} data-activity="order-explanation"><Spoken text={explanation} /></p>
             )}
+            {conversation && isCorrect && <div><WholeConversation {...conversation} /></div>}
             {sounds && <AnswerSound sounds={correct_order.map((index) => ({ url: sounds[items[index]], text: items[index] }))} />}
           </div>
         )}

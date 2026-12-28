@@ -484,3 +484,7 @@ recording in `sounds` has exactly the same words; a question and a statement are
 from words. If two recordings have the same words, the one with the same final mark plays, otherwise the first one in `sounds`.
 A choice of an answer gets its button only after the learner has answered. To see which texts still have no recording, run
 `.venv/bin/python -m scripts.a1_course.aloud 3`; with `--json` it prints the same list as data.
+
+A table with speakers, a `talk` exercise and an `order` exercise can also name one recording of the whole conversation:
+`conversation: { url, text }`, where `text` is all of its lines. The page then shows the button “Play the conversation” above the
+lines; in an `order` exercise it comes only after the learner has found the right order.
