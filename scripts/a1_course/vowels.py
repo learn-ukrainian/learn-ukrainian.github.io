@@ -23,6 +23,8 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
+from scripts.a1_course import measured
+
 ACUTE = "\u0301"
 VOWELS = "аеиіоуяюєї"
 RATE = 16_000
@@ -437,8 +439,16 @@ def misheard_sound(word: str, fact: dict[str, Any]) -> bool:
     return known and (fact["by"] > UNSURE or fact["away"] > ODD) and not sure(fact)
 
 
+def fast_end(text: str, fact: dict[str, Any], computer: bool) -> bool:
+    """Older receipts without a fade measurement keep their original verdict."""
+    ending = letters(text).rstrip("ь")[-1:]
+    whole = computer and fact.get("rest_ms", 0) >= REST
+    return bool("fall_ms" in fact and fact["fall_ms"] <= FAST and not whole and ending and ending in VOWELS + "вйлмнр")
+
+
 def judge(
-    text: str, fact: dict[str, Any], centre: Centre | list[Centre] | None, computer: bool = False, *, speaker: str | None = None
+    text: str, fact: dict[str, Any], centre: Centre | list[Centre] | None, computer: bool = False, *,
+    speaker: str | None = None, raw: str | None = None, notes: list[str] | None = None,
 ) -> tuple[list[str], list[str]]:
     """What is wrong with a recording, and what a person must listen to. ``MISHEARD`` settles a doubt about the stress,
     ``MISHEARD_SOUND`` one about a sound, ``NEAR_Y`` one about an “и” beside “й”. A ``computer`` voice often ends fast,
@@ -446,11 +456,12 @@ def judge(
     word, strong = letters(text), stressed(text)
     wrong: list[str] = []
     doubtful: list[str] = []
-    # Finished lessons keep their signed sound facts from before the fade was measured.
-    ending = word.rstrip("ь")[-1:]
-    whole = computer and fact.get("rest_ms", 0) >= REST
-    if "fall_ms" in fact and fact["fall_ms"] <= FAST and not whole and ending and ending in VOWELS + "вйлмнр":
-        doubtful.append(f"the end of “{word}” may be cut off (fades in {fact['fall_ms']} ms)")
+    if fast_end(text, fact, computer):
+        proof = measured.end_note(fact.get("raw_end"), raw) if computer else None
+        if not proof:
+            doubtful.append(f"the end of “{word}” may be cut off (fades in {fact['fall_ms']} ms)")
+        elif notes is not None:
+            notes.append(f"“{word}” fades in {fact['fall_ms']} ms, but {proof}")
     if not fact["said"]:
         wrong.append(f"says nothing, not “{word}”")
     elif (fact["by"] > UNSURE or fact["away"] > ODD) and not misheard_sound(word, fact):

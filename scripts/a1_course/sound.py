@@ -278,11 +278,11 @@ def _old_gap(path: Path, digest: str) -> int:
     return _gap_ms(_samples(path, GAP_RATE)[0])
 
 
-def conversation_raw(address: str, digest: str, row: dict[str, str]) -> str | None:
-    """The individual lines have way 'conversation' too. Only the whole take can have a pause."""
+def conversation_raw(address: str, digest: str, row: dict[str, str], *, line: bool = False) -> str | None:
+    """Only a whole take can prove a pause, only a line cut from it can prove a quiet tail."""
     raw = row.get("raw_sha256", "")
     if (
-        Path(address).stem.startswith("conversation-")
+        Path(address).stem.startswith("conversation-") != line
         and row.get("way") == "conversation"
         and row.get("sha256") == digest
         and re.fullmatch("[0-9a-f]{64}", raw)
@@ -504,7 +504,8 @@ def stress_notes(facts: dict[str, Any]) -> list[tuple[str, str]]:
 
 
 def sound_verdicts(
-    page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]]
+    page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]],
+    register: dict[str, dict[str, str]] | None = None, notes: list[tuple[str, str]] | None = None,
 ) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
     """Recordings that say something else, and recordings a person must listen to: (address, reason). The person sets
     "listened": true and names the "listener" in the receipt; that settles a doubt, not a recording that is wrong."""
@@ -516,10 +517,15 @@ def sound_verdicts(
     middle = vowels.centres(said.values())
     results: list[tuple[tuple[str, ...], tuple[list[str], list[str]]]]
     computer = {a for a in said if about.get(Path(a).stem, {}).get("source") in COMPUTER_SOURCES}
-    results = [
-        ((a,), vowels.judge(word, fact, middle.get(voice), a in computer, speaker=voice))
-        for a, (voice, word, fact) in said.items()
-    ]
+    results = []
+    for a, (voice, word, fact) in said.items():
+        row = (register or {}).get(a.removeprefix("/"), {})
+        raw = conversation_raw(a, fact.get("sha256", ""), row, line=True)
+        settled: list[str] = []
+        verdict = vowels.judge(word, fact, middle.get(voice), a in computer, speaker=voice, raw=raw, notes=settled)
+        results.append(((a,), verdict))
+        if notes is not None and not verdict[0]:
+            notes.extend((a, reason) for reason in settled)
     pairs = compared(page, {address: word for address, (_, word, _) in said.items()})
     results += [((a, b), vowels.judge_pair(said[a], said[b])) for a, b in pairs]
     results += [((a,), ([], ["nothing says which words it has"])) for a in facts if a not in said]
@@ -534,13 +540,15 @@ def sound_verdicts(
     return wrong, doubtful
 
 
-def said_faults(page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]]) -> list[Fault]:
+def said_faults(
+    page: Page, facts: dict[str, Any], about: dict[str, dict[str, str]], register: dict[str, dict[str, str]] | None = None
+) -> list[Fault]:
     """Recordings that say something else, that a person must listen to, or that nobody has heard: a receipt from
     before this check holds no sounds, and does not count as passed. ``about`` comes from ``sources``."""
     now = {address: facts[address] for address in recordings(page) if address in facts}
     word = {address: _word(address, fact["text"], about) for address, fact in now.items()}
     old = [a for a, fact in now.items() if not _heard(fact, word[a]) and (fact["seconds"] or "word" in fact)]
-    wrong, doubtful = sound_verdicts(page, {a: fact for a, fact in now.items() if a not in old}, about)
+    wrong, doubtful = sound_verdicts(page, {a: fact for a, fact in now.items() if a not in old}, about, register)
     found = [*wrong, *((a, f'a person must listen, then set "listened" and name the "listener" in the receipt: {why}') for a, why in doubtful)]
     if old:
         some = f"{len(old)} of {len(now)}, such as {old[0]}"

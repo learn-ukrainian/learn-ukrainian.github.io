@@ -287,6 +287,13 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
 | Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
 
+**New recordings.** A lesson checked by number, revised or given a new receipt may play only Anna Ohoiko’s
+recordings from her site or takes dated 28 December 2026 or later. This includes borrowed sounds and first-line
+cards. In the file’s own `recordings.tsv`, name the model, voice, date, method, instruction and raw take, and
+match the published file’s SHA-256. For up to seven words or phrases in one voice, `recordings add` registers
+each line’s `targets` such as `lesson-04/hello.mp3`. Use `--lesson 04` to limit the writes. One button plays one
+unbroken recording. CI keeps the earlier rule only for an unchanged lesson with the same receipt.
+
 **One take.** In a conversation of two or more turns, each computer line comes from the same raw take.
 Cut at the pauses between turns. A button that repeats a line uses its file. If only computer voices say the
 line in the conversations of the page, the button may also play a recording by a person. A human recording needs
@@ -367,6 +374,22 @@ does so too. A computer voice often ends that fast by itself. Its recording coun
 room follow the very last sound, also a weak one after a pause. Silence that was added later does not count: it is
 digital zero. In 60 Google recordings for lessons 5, 8 and 9, 17 had such a fast end: 16 of them had 180 ms or more, and one
 had 120 ms and needs a listener. Six takes that were really cut had 0 to 50 ms, and with 200 ms of silence added 20 to 70 ms.
+
+For a line cut from a computer conversation, `--receipts --raw-dir FOLDER` can also prove a fast end.
+The cutter must reproduce the registered MP3 from the registered WAV. At least 150 ms before the cut and 20 ms
+after it must be continuously quiet in that take (10 ms frames, 40 dB below its loudest frame). The note gives
+both lengths and the cut time. CI checks the signed times and both checksums. We set the rules on lessons 1, 4,
+6 and 8 and tested them on other recordings from lessons 2, 3, 5, 7, 9 and 10, including Anna Ohoiko, Commons
+and computer voices. Each trial compares two readings of real speech or cuts a line short. Only the last rule
+settled at least half the right examples and let no wrong one through. The other three still need a listener
+unless a row below already settles them. A wrong verdict always stands.
+
+| Measurement tried | Right examples settled | Wrong examples let through | Use it? |
+| --- | ---: | ---: | --- |
+| Loudness, pitch and length of the first two vowels of «дя́кую», tested against words stressed on the second vowel | 9 of 17 | 2 of 131 | No |
+| Voice before and during the closure of final т, tested against д | 34 of 42 | 2 of 12 | No |
+| Resonances of weak final о against the speaker’s own о and а, tested against weak а | 7 of 36 | 1 of 63 | No |
+| Quiet in the raw take around a fast end, tested against cuts inside speech | 5 of 10 | 0 of 94 | Yes |
 
 The second model hears the stress. A stress on another syllable is only ever doubtful, because the model also knows many
 words: of 322 single words by Anna Ohoiko and on Commons with the right stress, it doubts 16, such as «таксі́» and
