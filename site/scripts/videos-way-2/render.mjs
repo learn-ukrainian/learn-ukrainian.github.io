@@ -1,6 +1,9 @@
-import { spawn } from 'node:child_process';
+import { Buffer } from 'node:buffer';
+import console from 'node:console';
+import process from 'node:process';
+import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { parseArgs } from 'node:util';
@@ -16,6 +19,7 @@ node render.mjs [--scene scenes/sofia.json] [--format wide|upright] [options]
   --out DIR      output directory (default current directory, replaces same names)
   --pages N      simultaneous capture pages, 1–6 (default 4)
   --sheet        contact sheet at changes and cue midpoints instead of a movie
+  --score        add the scene's music to both full MP4s in --out by stream copy
   --at SEC       single PNG at a time such as 12.5 instead of a movie
   --from SEC     first second of movie (default 0, nearest frame)
   --to SEC       exclusive end (default film duration, nearest frame)
@@ -24,10 +28,12 @@ node render.mjs [--scene scenes/sofia.json] [--format wide|upright] [options]
 node render.mjs --sheet --format upright
 node render.mjs --at 12.5
 node render.mjs --from 35 --to 45 --out previews
+node render.mjs --score --out films
 
 Outputs: NAME-FORMAT.mp4 or NAME-FORMAT-sheet.jpg or NAME-FORMAT-SEC.png,
-and NAME.uk.vtt for the full timeline. Asset paths refer to art/ and sound/
-beside the script. See scenes/sofia.json and SOURCES.md.
+NAME.uk.vtt and cues.md. Music lives in --out (optional for a render,
+required for --score, which writes NAME-FORMAT-scored.mp4). Drawings and
+recordings live in art/ and sound/ beside the script. See SOURCES.md.
 Exit codes: 0 success, 1 invalid input or render failure.`;
 
 const root = import.meta.dirname;
@@ -74,9 +80,28 @@ function vtt(cues) {
   );
 }
 
+function cueSheet(film) {
+  return [
+    '# The walls of Saint Sophia',
+    '',
+    `One stereo file \`${film.music}\` from 0 to ${film.duration} seconds. ${fps} fps. No voice.`,
+    'The picture already carries the stylus at ' +
+      film.sound.map((c) => `${c.at}–${(c.at + c.duration).toFixed(2)} s`).join(' and ') +
+      '.',
+    '',
+    '| Seconds | Picture | Music |',
+    '| --- | --- | --- |',
+    ...film.score.map(
+      ([start, picture, music], i) =>
+        `| ${start}–${film.score[i + 1]?.[0] ?? film.duration} | ${picture} | ${music} |`,
+    ),
+    '',
+  ].join('\n');
+}
+
 // Share each recording between its trims. Mix on the full timeline before
 // trimming, so that excerpts retain the same fades, offsets and loudness.
-function audio(film, start, end) {
+function audio(film, start, end, music) {
   const inputs = [],
     filters = [],
     mixes = [];
@@ -113,6 +138,14 @@ function audio(film, start, end) {
         trims.join(''),
     );
   }
+  if (music) {
+    const index = inputs.length / 2 + 1;
+    inputs.push('-i', music);
+    filters.push(
+      `[${index}:a:0]aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS[score]`,
+    );
+    mixes.push('[score]');
+  }
   filters.push(`anullsrc=r=48000:cl=stereo:d=${film.duration}[bed]`);
   filters.push(
     `[bed]${mixes.join('')}amix=inputs=${1 + mixes.length}:duration=first:normalize=0,` +
@@ -132,7 +165,49 @@ function audio(film, start, end) {
   ];
 }
 
-async function movie(pages, film, first, last, file) {
+const encodeAudio = ['-movflags', '+faststart', '-c:a', 'aac', '-b:a', '128k', '-ac', '2'];
+
+// Always mix from the scene recordings, so replacing music never layers
+// two scores. Reject preview excerpts before writing either scored file.
+function scoreBoth(stem, film, music) {
+  const films = [
+    ['wide', 1920, 1080],
+    ['upright', 1080, 1920],
+  ];
+  for (const [format, w, h] of films) {
+    const probe = execFileSync('ffprobe', [
+      '-v',
+      'error',
+      '-select_streams',
+      'v:0',
+      '-show_entries',
+      'stream=width,height,duration',
+      '-of',
+      'json',
+      stem + '-' + format + '.mp4',
+    ]);
+    const [v] = JSON.parse(probe).streams;
+    if (v?.width !== w || v.height !== h || Number(v.duration) !== film.duration)
+      throw Error('Expected a full ' + format + ' film');
+  }
+  for (const [format] of films) {
+    const name = stem + '-' + format;
+    execFileSync('ffmpeg', [
+      '-v',
+      'error',
+      '-y',
+      '-i',
+      name + '.mp4',
+      ...audio(film, 0, film.duration, music),
+      '-c:v',
+      'copy',
+      ...encodeAudio,
+      name + '-scored.mp4',
+    ]);
+  }
+}
+
+async function movie(pages, film, first, last, file, music) {
   const proc = spawn(
     'ffmpeg',
     [
@@ -150,7 +225,7 @@ async function movie(pages, film, first, last, file) {
       'mjpeg',
       '-i',
       'pipe:0',
-      ...audio(film, first / fps, last / fps),
+      ...audio(film, first / fps, last / fps, music),
       '-c:v',
       'libx264',
       '-threads',
@@ -173,14 +248,7 @@ async function movie(pages, film, first, last, file) {
       'bt709',
       '-vf',
       'scale=out_color_matrix=bt709:out_range=tv',
-      '-movflags',
-      '+faststart',
-      '-c:a',
-      'aac',
-      '-b:a',
-      '128k',
-      '-ac',
-      '2',
+      ...encodeAudio,
       file,
     ],
     { stdio: ['pipe', 'ignore', 'inherit'] },
@@ -190,7 +258,7 @@ async function movie(pages, film, first, last, file) {
       const frames = await Promise.all(
         pages
           .slice(0, last - n)
-          .map((page, j) => page.evaluate((t) => window.frame(t), (n + j) / fps)),
+          .map((page, j) => page.evaluate((t) => globalThis.frame(t), (n + j) / fps)),
       );
       for (const frame of frames) yield Buffer.from(frame, 'base64');
       if ((n - first) % (pages.length * 50) === 0) console.log(n + '/' + last);
@@ -209,7 +277,12 @@ async function main() {
     ['scene', 'out', 'from', 'to', 'at', 'format', 'pages'].map((k) => [k, { type: 'string' }]),
   );
   const { values: opt } = parseArgs({
-    options: { ...options, help: { type: 'boolean' }, sheet: { type: 'boolean' } },
+    options: {
+      ...options,
+      help: { type: 'boolean' },
+      sheet: { type: 'boolean' },
+      score: { type: 'boolean' },
+    },
   });
   if (opt.help) return console.log(help);
   const scene = opt.scene ?? join(root, 'scenes/sofia.json');
@@ -229,12 +302,28 @@ async function main() {
     count > 6 ||
     !(0 <= first && first < last && last <= film.duration * fps) ||
     (still && (!(+opt.at >= 0 && +opt.at < film.duration) || opt.sheet)) ||
-    ((still || opt.sheet) && (opt.from != null || opt.to != null))
+    ((still || opt.sheet || opt.score) && (opt.from != null || opt.to != null)) ||
+    (opt.score && (still || opt.sheet || opt.format || opt.pages))
   )
     throw Error('Invalid options. See --help');
   const out = resolve(opt.out ?? '.'),
-    stem = join(out, basename(scene, '.json'));
+    stem = join(out, basename(film.name ?? scene, '.json'));
   const name = stem + '-' + format;
+  let music;
+  if (film.music && !still && !opt.sheet) {
+    music = join(out, film.music);
+    try {
+      await stat(music);
+    } catch (e) {
+      if (e.code !== 'ENOENT') throw e;
+      if (!opt.score) console.log('No music file. Rendering recordings only.');
+      music = undefined;
+    }
+  }
+  if (opt.score) {
+    if (!music) throw Error('Missing music for --score');
+    return scoreBoth(stem, film, music);
+  }
   const bundle = await resources(film);
   const browser = await launchHardenedChromium();
   try {
@@ -248,24 +337,25 @@ async function main() {
     const page = await prepare(format);
     await mkdir(out, { recursive: true });
     await writeFile(stem + '.uk.vtt', vtt(film.cues));
+    if (film.score) await writeFile(join(out, 'cues.md'), cueSheet(film));
     if (opt.sheet) {
       const times = [
         ...new Set([...film.changes, ...film.cues.map((c) => (c.start + c.end) / 2)]),
       ].sort((a, b) => a - b);
       await writeFile(
         name + '-sheet.jpg',
-        await page.evaluate((ts) => window.sheet(ts), times),
+        await page.evaluate((ts) => globalThis.sheet(ts), times),
         'base64',
       );
     } else if (still) {
       await writeFile(
         name + '-' + Number(opt.at) + '.png',
-        await page.evaluate((t) => window.frame(t, 'png'), +opt.at),
+        await page.evaluate((t) => globalThis.frame(t, 'png'), +opt.at),
         'base64',
       );
     } else {
       const extra = await Promise.all(Array.from({ length: count - 1 }, () => prepare(format)));
-      await movie([page, ...extra], film, first, last, name + '.mp4');
+      await movie([page, ...extra], film, first, last, name + '.mp4', music);
     }
   } finally {
     await browser.close();

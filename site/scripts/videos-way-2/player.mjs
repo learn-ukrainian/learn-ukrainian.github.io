@@ -2,6 +2,7 @@
 // A track is either a constant vector, or [second, ...values] keyframes.
 // Coordinates are screen pixels unless inside a camera (centre x/y, field width).
 export async function makePlayer({ film, art, fonts, format }) {
+  const { document, FontFace, Image, DOMParser, Path2D, XMLSerializer } = globalThis;
   const cream = '#fff1cf',
     gold = '#f5cc7e';
   const upright = format === 'upright';
@@ -110,10 +111,7 @@ export async function makePlayer({ film, art, fonts, format }) {
     const svg = src.startsWith('data:')
       ? null
       : new DOMParser().parseFromString(src, 'image/svg+xml').documentElement;
-    let x = 0,
-      y = 0,
-      w,
-      h;
+    let x, y, w, h;
     if (svg) {
       if (svg.localName !== 'svg') throw Error('Invalid SVG ' + o.art);
       [x, y, w, h] = svg.getAttribute('viewBox').split(/\s+/).map(Number);
@@ -128,6 +126,7 @@ export async function makePlayer({ film, art, fonts, format }) {
         document.body.append(svg);
         const paths = [...svg.querySelectorAll(o.trace || 'path')].map((n) => ({
           path: new Path2D(n.getAttribute('d')),
+          guide: o.tool && o.pen ? n : null,
           length: n.getTotalLength(),
           bounds: n.getBBox(),
           tag: n.getAttribute('class'),
@@ -230,8 +229,27 @@ export async function makePlayer({ film, art, fonts, format }) {
       }
       if (o.pen) {
         ctx.lineWidth = o.pen;
-        if (amount < 1) ctx.setLineDash([p.length * ease(amount), p.length + 1]);
-        ctx.strokeStyle = cream;
+        // Lift the stylus between cuts. Sample the same arc length for the
+        // tip and the visible stroke, including curves and the crossbars.
+        const next = data.paths[i + 1];
+        const cut = p.guide && next ? 0.75 : 1;
+        const distance = p.length * ease(amount / cut);
+        if (amount < cut) ctx.setLineDash([distance, p.length + 1]);
+        if (p.guide) {
+          const point = p.guide.getPointAtLength(distance);
+          const lift = next ? ramp(amount, cut, 1) : 0;
+          const to = next ? next.guide.getPointAtLength(0) : point;
+          tip = [
+            point.x + (to.x - point.x) * lift,
+            point.y + (to.y - point.y) * lift - 32 * Math.sin(Math.PI * lift),
+          ];
+          ctx.save();
+          ctx.translate(2, 4);
+          ctx.strokeStyle = '#100e0b';
+          ctx.stroke(p.path);
+          ctx.restore();
+        }
+        ctx.strokeStyle = p.guide ? gold : cream;
         ctx.stroke(p.path);
       } else {
         if (amount <= 1) {
@@ -352,7 +370,7 @@ export async function makePlayer({ film, art, fonts, format }) {
     const rise = ramp(t, c.start, c.start + fade);
     ctx.save();
     if (c.follow) ctx.transform(...camera(sample(c.follow, t, true)));
-    ctx.globalAlpha = rise * (1 - ramp(t, c.end - fade, c.end));
+    ctx.globalAlpha = c.end === film.duration ? rise : rise * (1 - ramp(t, c.end - fade, c.end));
     if (c.shade) {
       const g = ctx.createLinearGradient(0, c.y - 260, 0, upright ? H : c.y + 100);
       g.addColorStop(0, '#100e0b00');
@@ -434,11 +452,11 @@ export async function makePlayer({ film, art, fonts, format }) {
     captions.forEach((c) => caption(c, t));
     return screen.canvas;
   }
-  window.frame = (t, type = 'jpeg') =>
+  globalThis.frame = (t, type = 'jpeg') =>
     draw(t)
       .toDataURL('image/' + type, 0.95)
       .split(',')[1];
-  window.sheet = (times) => {
+  globalThis.sheet = (times) => {
     const cols = upright ? 6 : 4;
     const w = upright ? 288 : 480,
       h = (w * H) / W;

@@ -1,9 +1,11 @@
 # Sources and licences · «Стіни Софії говорять»
 
-Every sentence on the screen is copied from the approved lesson,
-[`plans/history-drafts/sofia-walls-team/draft.md`](../../../plans/history-drafts/sofia-walls-team/draft.md).
-The lesson carries the sources of each statement. One is the first half of a longer sentence:
-«Вдова Ярославича померла 1111 року».
+The [public lesson](https://learn-ukrainian.github.io/hist/sofia-walls/) supplies the story,
+including the clause «Вдова Ярославича померла 1111 року» up to its comma.
+The last sentence and the example name Анна come from the [name search](https://learn-ukrainian.github.io/sophia-names/).
+`verify-public.mjs` checks the captions against those pages, including punctuation, after
+collapsing whitespace. It also checks the labels, wall words, artist's name and destination.
+Licence symbols and the OpenStreetMap credit come from the attributions below.
 
 ## Drawings (`art/`)
 
@@ -11,7 +13,9 @@ Drawn by Claude Opus 5.6 for this film, 2026, [CC BY-SA 4.0](../../../LICENSE-CO
 exceptions in the table. They are interpretations, never evidence. The cathedral is an imagined view
 of the 11th-century building with thirteen domes. The princes and the princess are shapes without
 faces: nobody knows their faces, and we show no invented portrait of a real person. The writing in
-`chronicle.svg` imitates letters and says nothing.
+`chronicle.svg` imitates letters and says nothing. The new `initials.svg` (GPT-6.3 Astra, Codex,
+CC BY-SA 4.0) begins the example name on an illustrated wall. It is an invitation to search,
+not a claim about a historical inscription.
 
 | File | What is not ours | Licence |
 | --- | --- | --- |
@@ -26,7 +30,8 @@ The place where Rostyslav drowned is not known exactly, so the map has no mark f
 
 ## Sound (`sound/`)
 
-All recordings are CC0 (public domain dedication), cut and re-encoded.
+All recordings are CC0 (public domain dedication), cut and re-encoded. The current cut uses only
+two short excerpts from `scratch.ogg`. The other recordings belong to the original pilot.
 
 | File | Recording |
 | --- | --- |

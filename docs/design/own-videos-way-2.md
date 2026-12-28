@@ -1,8 +1,41 @@
 # Our own videos, way 2: a director and a builder
 
-Status: pilot, 2026-12-24 (#14429). Two ways of making a film for a lesson are being compared; this page is about the second one.
-The film is «Стіни Софії говорять», 90 seconds, for the history lesson about the walls of Saint Sophia in Kyiv. Script, scene file, drawings, sounds and
-[sources](../../site/scripts/videos-way-2/SOURCES.md) are in `site/scripts/videos-way-2/`; the finished films are not kept in the repository.
+The second pilot (#14429, #14452) now ends at the [name search](https://learn-ukrainian.github.io/sophia-names/) (#14927).
+«Стіни Софії говорять» runs for 90 seconds. The film and the music stay outside the repository.
+The [source notes](../../site/scripts/videos-way-2/SOURCES.md) identify the drawings, photographs, recordings and fonts.
+
+## Watch and score the film
+
+Use the site's Node dependencies, system Chrome, FreeSerif, FFmpeg and ffprobe.
+From the repository root, set `FILMS` to a separate output directory. With no music file, these commands
+produce the two pictures with just the recorded scratch at the beginning and the end.
+
+```bash
+node site/scripts/videos-way-2/render.mjs --format wide --out "$FILMS"
+node site/scripts/videos-way-2/render.mjs --format upright --out "$FILMS"
+```
+
+Give the composer `cues.md` and either film. Both use the same zero point and run at 30 fps.
+The timings and musical directions come from `score` in [the scene file](../../site/scripts/videos-way-2/scenes/sofia.json).
+The shield sinks at the musical high point. Leave the unread name almost silent.
+
+Put the finished 90-second stereo recording beside `sophia-wide.mp4` and `sophia-upright.mp4` as
+`sophia.wav`, or change just the `music` filename in the scene file. Run this once for both formats.
+
+```bash
+node site/scripts/videos-way-2/render.mjs --score --out "$FILMS"
+```
+
+This copies the picture streams, mixes the original scratches with the new recording and writes
+`sophia-wide-scored.mp4` and `sophia-upright-scored.mp4`. The originals stay intact.
+Short audio ends in silence and longer audio stops at 90 seconds. A missing recording stops
+`--score`. An ordinary render includes the recording when present. Keep preview excerpts in
+another directory because they use the same filenames. Use the same cut for both inputs.
+
+To compare the captions with the current public pages, run
+`node site/scripts/videos-way-2/verify-public.mjs` online. Run the offline tests with
+`node --test site/scripts/videos-way-2/*.test.mjs`. The renderer also writes `sophia.uk.vtt`.
+Use `--help` for stills and contact sheets. The site does not load the film.
 
 ## What research says, and what we did with it
 
@@ -14,16 +47,10 @@ The film is «Стіни Софії говорять», 90 seconds, for the hist
   [one experiment](https://doi.org/10.1371/journal.pone.0199331) coped even with 20 characters a second, but [another](https://doi.org/10.1017/S0142716421000503) shows that understanding falls as speed rises. Those were fluent or
   advanced readers. For B1–C1 we took 12 characters a second, and after the first version 10. The renderer refuses a faster sentence.
 
-## How the two of us worked
+## How the two of us made the original pilot
 
 Claude Opus 5.6 was director and artist: the idea, the story in 14 scenes, every drawing, the choice of sounds, two rounds of corrections. GPT-6.3 Astra was builder and editor: the renderer, all movement, the cut, the sound mix,
-the subtitles. Gemini 4 Neon checked the Ukrainian and the facts. Every sentence is taken word for word from the lesson, one of them cut at a comma.
-
-One scene file holds sentences, times, pictures, camera, light and sound for both formats. One command renders one format; `--help` lists the other options, such as single pictures and contact sheets:
-
-```bash
-node site/scripts/videos-way-2/render.mjs --format wide --out /tmp/film
-```
+the subtitles. Gemini 4 Neon checked the pilot's Ukrainian and facts. The current cut follows the revised public lesson and the invitation on the name page.
 
 Each sentence has a `voice` field, empty for now. A real speaker can be added there; no machine voice is used.
 
