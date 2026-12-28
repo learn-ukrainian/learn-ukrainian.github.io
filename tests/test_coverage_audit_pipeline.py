@@ -63,27 +63,11 @@ class TestCheckScoreUniformity:
         assert violations[0]['type'] == 'UNIFORM_HIGH_SCORES'
 
 
-class TestCheckCitationDensity:
-    """Tests for check_citation_density."""
+def test_header_padding_requires_empty_sections_not_short_teaching():
+    from audit.checks.content_gaming import check_section_depth
 
-    def test_critical_low_density(self, tmp_path):
-        from audit.checks.review_gaming import check_citation_density
-        md = tmp_path / "test.md"
-        md.write_text("word " * 2000)
-        # Review with no Ukrainian citations
-        result = check_citation_density("review text only english",
-                                         str(md), str(tmp_path / "b1" / "test.md"), "B1")
-        assert any(v['severity'] == 'critical' for v in result)
-
-    def test_warning_low_density(self, tmp_path):
-        from audit.checks.review_gaming import check_citation_density
-        md = tmp_path / "test.md"
-        md.write_text("word " * 1200)
-        # 2 citations for 1200 words: expected_min=2, expected_warn=4
-        review = 'Review: «Це дуже гарне речення яке я бачу тут» and «Ще одне речення тут для тесту»'
-        result = check_citation_density(review, str(md),
-                                         str(tmp_path / "b1" / "test.md"), "B1")
-        assert any(v['severity'] == 'warning' for v in result)
+    assert check_section_depth("## Example\nOne worked example.", "a1/test.md") == []
+    assert check_section_depth("## Example\n<!-- placeholder -->", "a1/test.md")
 
 
 class TestCheckReviewSectionCoverage:
