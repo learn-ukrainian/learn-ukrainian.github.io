@@ -1,0 +1,70 @@
+# Oleksa Dovbush: what the second editor changed
+
+First version: GPT-6.3 Astra (PR #14520, commit `c8ccfbaf99`). Second editor and page builder: Claude Opus 5.6.
+Paragraph numbers are those of the second edition, in `draft.md` and on the page. `fact-check.md` and `scenes.md` are
+Astra's and belong to the first version. `additions.md` checks the second one.
+
+## What stayed
+
+The thread of the first text: what people give, withhold and ask for, from the bottle and two loaves in the shepherds'
+hut to the pail of milk in Kosmach. Also all nine parts with their titles, the opening scene, the closing question and
+most of the quotations.
+
+| Measure | First edition | Second edition |
+| --- | ---: | ---: |
+| Paragraphs | 82 | 81 |
+| Words | 2,888 | 3,300 |
+| Words of the second text that were already in the first | | 70 % |
+| The same, in the same order | | 47 % |
+
+## What changed everywhere
+
+- **A reader who knows nothing.** Who the opryshky were and which three countries met in these mountains (2), what
+  «у комірному» means (7), who the «смоляки» were (23), who Potocki and Beno were (36, 51).
+- **Cause before effect.** Why Vasyl was asked about a wife (13), why he saw nothing of the Armenians (14–15), how
+  Karpiński's father knew what was coming (19), how the otaman got into the house (29), how a man who fell ten steps
+  from the door was found in the forest (66).
+- **People get an end.** Vasyl in Mykulychyn (16), Semen in his borrowed shirt (35), Lavriv and Pylypiak (40–41),
+  Stepan, the otaman's son (46, 50), the people of Kosmach in the prison at Kuty (52), the cross (76).
+- **Quotations are introduced with a colon**, and the frame «as X said» stands only where the reader needs to know who
+  says it. The first edition often put a full stop before a quotation, so that it hung in the air.
+
+## Scenes brought in
+
+The monk in the forest and the bowl for the Skyt (24). The hired men under the bench, the horses that were «in the
+stable» all the time, the word for the otaman's son (29, 33–34). The wait near Zelena (46). The cross that turned out
+to come from the plundered treasury (76). The special bullet of the legend and its twelve grains of wheat beside the
+nine real ones (71).
+
+## Facts corrected
+
+| Paragraph | First edition | Now | Why |
+| --- | --- | --- | --- |
+| 15 | Vasyl Paliichuk | Fedir Paliichuk | The prisoner gave his name as Fedir. Vasyl is his father (Hrabovetskyi, p. 232). |
+| 16 | Vasyl tied the woman | Someone else tied her | The Polish record says «another tied her». The translation turns it round. Checked on the page image, p. 225. |
+| 10 | «someone else» was cut | a companion was cut | The Polish record has *kolega*. The translation lost the word (p. 218). |
+| 9 | Tverdiuk told the father to have his sons give up robbery | a commissioner said it, the hired man reports it | Two witnesses had run together. |
+| 38 | forty-three men met «in three days» after the order of 21 August | in the three days Pylypiak was led about | The words sounded like a date. |
+| 42 | the summons speaks to Zlotnytskyi alone | to him and the standard-bearer Vishovatyi | «Ви» in the summons is two people. |
+| 52 | Suskyi complained of his guides | of the people of Kosmach | So says his letter, p. 258. |
+
+## The weak places
+
+1. **The fight at Easter (10–11; claims 20, 22, 145).** The witness says only that they cut one another. The text says
+   that he named neither brother, and gives the names, the lameness and the death to Hrabovetskyi. It adds that the
+   testimony has none of this.
+2. **Borshchiv (42–44; claims 75–78).** The record says «two miles from Buchach». No village today can be fixed from
+   that. The map card has the date and «Місце приблизне», but there is no point on the map, and the dispute stands
+   under «Де розходяться свідчення».
+3. **The wounded man's way (66–67, 75; claims 119, 126–128).** Three accounts of the wound and three of the companions
+   stand side by side. Dzvinchuk's «took him with them» is given from the Polish text, because the translation lost
+   it. The steward's own words that he came too late stand beside Dzvinchuk's that he came in time.
+
+## The page
+
+Twelve stops on two maps, 21 dates, 54 word cards, eight pictures, 17 disputes and four conversations after the story.
+
+- The first list of pictures had a stamp of 2000. On a phone its lettering was cut off, and the only file was too small.
+  A plaque in Bohorodchany took its place. It honours his «stay» in the town in August 1744.
+- The first list of stops had Markivka, Runhury, Liuchky and Nadvirna. In their place are Borshchiv, Chornohora,
+  Pechenizhyn a second time and Kolomyia. The map now moves only where a scene takes place.

@@ -14,11 +14,16 @@ import io
 import json
 import re
 import sys
+import tempfile
 from collections import Counter
 from collections.abc import Iterable
+from functools import cache
 from pathlib import Path
 from typing import Any
 
+from lu_machinery.common.scratch import ensure_scratch_root
+
+from scripts.a1_course import sound, takes
 from scripts.a1_course.course import COURSE
 from scripts.a1_course.page import Fault, Page
 from scripts.a1_course.sound import COMPUTER_SOURCES, GEMINI, google_voices, voice_rows
@@ -171,6 +176,71 @@ def _raw_digest(raw: str) -> str:
         encoded = base64.urlsafe_b64encode(bytes.fromhex(raw)).decode("ascii").rstrip("=")
         return "sha256-b64:" + encoded
     return raw
+
+
+def _pause_proof(folder: Path, address: str, digest: str, raw: str, hear: takes.Hear) -> dict[str, Any]:
+    """Replay the cutter on the registered bytes. A cut report alone does not identify those bytes."""
+    with (folder / "recorded.jsonl").open(encoding="utf-8") as file:
+        jobs = (json.loads(line) for line in file if line.strip())
+        job = next((job for job in jobs if job.get("sha256") == raw), None)
+    if not job or not (match := TAKE_FILE.fullmatch(job["file"])):
+        raise ValueError("recorded.jsonl has no named take with the registered checksum")
+    name = job.get("name", match[1])
+    if (
+        address != f"/audio/a1/{match[2]}/conversation-{name}.mp3"
+        or job["way"] != "one take"
+        or len(job["lines"]) < 2
+        or not all(takes.letters(line["text"]) for line in job["lines"])
+    ):
+        raise ValueError("recorded.jsonl does not name this whole conversation")
+    data = (folder / job["file"]).read_bytes()
+    if hashlib.sha256(data).hexdigest() != raw:
+        raise ValueError(f"{job['file']} does not match the raw checksum in recordings.tsv")
+    with tempfile.TemporaryDirectory(dir=ensure_scratch_root()) as made:
+        work = Path(made)
+        path = work / job["file"]
+        take = takes.Take(job, int(path.stem.rsplit("-", 1)[1]), path)
+        take.path.write_bytes(data)
+        takes.listen(take, hear)
+        if take.answers:
+            takes.find_lines(take, work)
+        if take.faults or not take.cuts:
+            raise ValueError(f"the cutter could not verify the lines of {job['file']}")
+        whole, _ = takes.pieces(take)
+        takes.encode(whole, work / "whole.mp3")
+        if _sha256(work / "whole.mp3") != digest:
+            raise ValueError(f"the whole recording does not come from {job['file']}")
+        trim = max(0, round(1000 * (take.bounds[0][0] - takes.LEAD)))
+        cuts = [round(1000 * point) for point in take.cuts]
+        pauses = [
+            {"start_ms": start, "length_ms": length, "cut_ms": cut}
+            for start, length in sound.gaps(take.samples)
+            for cut in cuts
+            if sound.JOIN_MS <= length <= sound.MAX_PAUSE_MS and start <= cut < start + length
+        ]
+        return {"raw_sha256": raw, "trim_ms": trim, "pauses": pauses}
+
+
+def prove_pauses(page: Page, facts: dict[str, Any], register: dict[str, Row], raw_dir: Path | None) -> list[Fault]:
+    """A receipt run must check the raw file again, even for an unchanged MP3."""
+    model = cache(takes.model)
+    faults = []
+    for address, fact in facts.items():
+        fact.pop("raw_pauses", None)
+        row = register.get(address.removeprefix("/"), {})
+        raw = sound.conversation_raw(address, fact["sha256"], row)
+        if not raw or not sound.JOIN_MS <= fact.get("gap_ms", 0) <= sound.MAX_PAUSE_MS:
+            continue
+        try:
+            if raw_dir is None:
+                raise ValueError("give --raw-dir with recorded.jsonl and the raw WAV")
+            fact["raw_pauses"] = _pause_proof(raw_dir, address, fact["sha256"], raw, lambda samples: model()(samples))
+        except OSError as error:
+            name = Path(error.filename).name if error.filename else "the raw take or letter model"
+            faults.append(Fault(page.lesson, address, f"cannot read {name} to verify the pause"))
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
+            faults.append(Fault(page.lesson, address, f"cannot verify the raw take: {error}"))
+    return faults
 
 
 def take_rows(take: dict[str, Any], public: Path) -> tuple[list[Row], list[str]]:
