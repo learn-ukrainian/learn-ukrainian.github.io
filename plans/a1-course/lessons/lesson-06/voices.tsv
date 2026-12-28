@@ -1,36 +1,49 @@
-file	text	speaker	original	same	another word	reason
-	в	no recording	Heard in the caption and in the phrase for “in Kyiv”.	—	—	—
-	й	no recording	The sound is heard in the name on the label and in the photographer’s name.	—	—	—
-yevro-word	є́вро	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	none exists
-mariia-repeat	Повторі́ть, будь ла́ска.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-mariia-city	Я живу́ в Ки́єві.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-mariia-thanks	Ду́же дя́кую!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-povtorit	Повторі́ть	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	none exists
-kyievi	Ки́єві	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	none exists
-v-kyievi	в Ки́єві	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-patch-what	Що це?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-patch-borshch	Це борщ.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-patch-who	А хто це?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-patch-me	Це я!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-conversation-lesson-06-red-patch	Що це? Це борщ. А хто це? Це я!	computer-Puck and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-what-this	Що це?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-this-borshch	Це борщ.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-who-this	А хто це?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-this-me	Це я!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-where-phone	Де телефо́н?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-here	Тут.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-conversation-lesson-06-two-photos	Що це? Це борщ. А хто це? Це я! Де телефо́н? Тут.	computer-Puck and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-print-what-this	Що це?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-this-photo	Це фо́то.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-conversation-lesson-06-print	Що це? Це фо́то.	computer-Puck and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-still-there	Ти ще тут?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-yes-goodnight	Так. Добра́ніч!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-goodnight-andrii	Добра́ніч!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-conversation-lesson-06-call	Ти ще тут? Так. Добра́ніч! Добра́ніч!	computer-Puck and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-this-jam	Це джем.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-this-cafe	Це кафе́.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-this-andrii	Це Андрі́й.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-foto	фо́то	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	none exists
-alfavit-word	алфа́віт	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	wrong stress
-zhyty	жи́ти	UnconcernedCape, Lingua Libre	https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-UnconcernedCape-%D0%B6%D0%B8%D1%82%D0%B8.wav	—	—	—
-dvi	дві	Halia Raptova (Галя Раптова), recorded by Nicolas Vion, Shtooka	https://commons.wikimedia.org/wiki/File:Uk-%D0%B4%D0%B2%D1%96.ogg	—	—	—
+file	text	speaker	reason	original
+	в	no recording		Heard in the caption and in the phrase for “in Kyiv”.
+	й	no recording		The sound is heard in the name on the label and in the photographer’s name.
+red-patch-andrii-patch	Що це?	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+red-patch-mariia-borshch	Це борщ.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+red-patch-andrii-girl	А це хто?	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+red-patch-mariia-me	Це я!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+print-what-this	Що це?	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+this-photo	Це фо́то.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+phone-andrii-phone	Де телефо́н?	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+phone-mariia-found	Ось тут.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+phone-andrii-thanks	Дя́кую!	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+still-there	Ти ще тут?	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+yes-goodnight	Так. Добра́ніч!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+goodnight-andrii	Добра́ніч!	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+this-jam	Це джем.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+this-cafe	Це кафе́.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+this-andrii	Це Андрі́й.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+mariia-city	Я живу́ в Ки́єві.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+mariia-repeat	Повторі́ть, будь ла́ска.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+mariia-thanks	Ду́же дя́кую!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+shcho	що	Anna Ohoiko		https://www.ukrainianlessons.com/ph-essential/
+telefon	телефо́н	Anna Ohoiko		https://www.ukrainianlessons.com/ph-language/
+imia	ім’я́	Anna Ohoiko		https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2018/09/11_imja.mp3
+zhinka	жі́нка	Anna Ohoiko		https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_zhinka.mp3
+os	ось	Anna Ohoiko		https://www.ukrainianlessons.com/ph-needs/
+foto	фо́то	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+shche	ще	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+kafe	кафе́	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+dzhem	джем	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+gudzyk	ґу́дзик	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+alfavit-word	алфа́віт	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+abetka	абе́тка	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+litera	лі́тера	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+zvuk	звук	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+dvi	дві	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+yevro-word	є́вро	computer-Leda	none exists	Anna Ohoiko’s word was cut from running speech.
+andrii	Андрі́й	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+mariia	Марі́я	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+kyiv	Ки́їв	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+kyievi	Ки́єві	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+v-kyievi	в Ки́єві	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+vowel-u	у	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+zhyty	жи́ти	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+povtorit	Повторі́ть	computer-Leda	none exists	Anna Ohoiko says it only in the whole request.
+conversation-lesson-06-red-patch	Що це? Це борщ. А це хто? Це я!	computer-Puck and computer-Leda		One take by Andrii and Mariia.
+conversation-lesson-06-print	Що це? Це фо́то.	computer-Puck and computer-Leda		One take by Andrii and Mariia.
+conversation-lesson-06-phone	Де телефо́н? Ось тут. Дя́кую!	computer-Puck and computer-Leda		One take by Andrii and Mariia.
+conversation-lesson-06-call	Ти ще тут? Так. Добра́ніч! Добра́ніч!	computer-Puck and computer-Leda		One take by Andrii and Mariia.

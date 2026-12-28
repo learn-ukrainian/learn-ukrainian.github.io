@@ -62,9 +62,9 @@ describe('The magazine picture index', () => {
   test('a conversation plays extra, missing or reordered turns, or plays a line from another take', () => {
     const tables = blocks.flatMap(block => 'table' in block && block.conversation ? [block] : []);
     const takes = [
-      ['red-patch', ['patch-what', 'patch-borshch', 'patch-who', 'patch-me']],
+      ['red-patch', ['red-patch-andrii-patch', 'red-patch-mariia-borshch', 'red-patch-andrii-girl', 'red-patch-mariia-me']],
       ['print', ['print-what-this', 'this-photo']],
-      ['two-photos', ['what-this', 'this-borshch', 'who-this', 'this-me', 'where-phone', 'here']],
+      ['phone', ['phone-andrii-phone', 'phone-mariia-found', 'phone-andrii-thanks']],
       ['call', ['still-there', 'yes-goodnight', 'goodnight-andrii']],
     ] as const;
     expect(tables).toHaveLength(takes.length);
@@ -72,14 +72,14 @@ describe('The magazine picture index', () => {
     expect(all).toBeDefined();
     for (const [index, { table, conversation }] of tables.entries()) {
       const [take, files] = takes[index];
-      const lines = table.map(row => {
-        const [speaker, line] = row.length === 3 ? row : [undefined, row[0]];
+      // A row without a speaker says what happens. The recording leaves it out.
+      const lines = table.filter(([speaker]) => speaker).map(([speaker, line]) => {
         const tokens = parseProse(line, lesson.sounds, all);
         expect(tokens).toHaveLength(1);
         const [token] = tokens;
         if (token.type !== 'sound') throw new Error('Silent turn');
         const key = token.sound.url.split('/').at(-1)!.replace('.mp3', '') as keyof typeof recordings;
-        if (speaker) expect(recordings[key].voice).toBe(speaker === 'Andrii' ? 'computer-Puck' : 'computer-Leda');
+        expect(recordings[key].voice).toBe(speaker === 'Andrii' ? 'computer-Puck' : 'computer-Leda');
         return token.sound;
       });
       expect(conversation?.text).toBe(lines.map(line => line.text).join(' '));
@@ -98,10 +98,10 @@ describe('The magazine picture index', () => {
     const [dish, person] = exercise.questions!;
     const file = (sound: { url: string } | undefined) => sound?.url.split('/').at(-1);
     expect([dish, person].map(q => file(findPhrases(q.question, sounds)[0]?.sound)))
-      .toEqual(['patch-what.mp3', 'patch-who.mp3']);
-    expect([dish, person].map(q => file(q.sounds?.[0]))).toEqual(['patch-borshch.mp3', 'patch-me.mp3']);
+      .toEqual(['red-patch-andrii-patch.mp3', 'red-patch-andrii-girl.mp3']);
+    expect([dish, person].map(q => file(q.sounds?.[0]))).toEqual(['red-patch-mariia-borshch.mp3', 'red-patch-mariia-me.mp3']);
     expect(person.options.map(option => file(recordingOf(option.text, sounds))))
-      .toEqual(['patch-me.mp3', 'this-andrii.mp3', 'patch-borshch.mp3']);
+      .toEqual(['red-patch-mariia-me.mp3', 'this-andrii.mp3', 'red-patch-mariia-borshch.mp3']);
   });
 
   test('a counter quiz choice introduced only in the later phone call leaves a beginner guessing', () => {

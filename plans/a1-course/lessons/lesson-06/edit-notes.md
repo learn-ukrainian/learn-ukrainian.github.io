@@ -82,3 +82,26 @@ The cover question, the first table and exercise 1, “Two views”, use the fou
 | Ки́єві | The separate human take has an unclear ending, as recorded in lesson 5’s voice list. |
 | фо́то | The available clip contains only the start of the word. The lesson plan calls for a complete standalone take. |
 | алфа́віт | The Commons take uses a different stress from the one taught in the lesson. |
+
+## Edition 1.1, the approved scenes and new sounds
+
+This section wins over the ones above. The owner of the course chose the scenes of the red patch and of the missing phone. `plan.md` has them with their models.
+
+| Place | Before | Now | Why |
+| --- | --- | --- | --- |
+| Opening | Andrii brings two photos on his phone. | The school archive has sent Mariia an old photo. It’s on her phone. | Mariia knows the answers, and Andrii has a reason to ask. |
+| The red patch | «А хто це?» A woman serves lunch last year. | «А це хто?» A little girl serves soup many years ago. | The scene as approved. One sentence explains why the question word comes last. |
+| Exercise 1 | The reasons spoke of the woman. | They speak of the girl. | The picture has changed. The answers stay the same. |
+| фо́то | First met in the reply «Це фо́то.» | Stands before the envelope with its meaning. | First the word, then the conversation. |
+| The label | Андрі́й stood on the photographer’s line at once. | The line stays empty. Андрі́й comes with the second photo, which he takes himself. | He can’t have taken a picture of Mariia as a child. |
+| Exercise 6 | “On the back of a print” | “On a spare label” | There’s one print of the old photo. |
+| The two photos | A table with the first scene again, then «Де телефо́н?» «Тут.» | «Де телефо́н?» «Ось тут.» «Дя́кую!» ось and тут stand before it. | The scene as approved. |
+| The second photo | Described in one sentence | A picture: the bowl, the striped awning, the corner of Mariia’s phone | Exercise 13 shows its corner, and lesson 7 looks for the awning and the bowl. |
+| A late call | ще and Добра́ніч! were explained after it. | Their meanings stand before it. | First the words, then the conversation. |
+| Exercise 13, question 1 | “The bowl was in the other picture.” | “The bowl is further along the table.” | Both photos have a bowl now. |
+| Word list | фо́то and алфа́віт stood apart. | They stand in the lists. | They have sounds like the other words. |
+| Buttons for a whole conversation | Above the lines | Below the lines | The learner hears each line alone first. |
+| Voices | Anna Ohoiko, five other people and a computer voice | Anna Ohoiko and the computer voices Leda and Puck | ім’я́ and жі́нка are Anna Ohoiko’s now. |
+
+- «А це хто?» and exercise 10 (Хто це?) show two orders of the same words. The page says when Andrii uses the first one. No rule beyond that.
+- The sounds of the two new scenes are recorded separately and come with the next change of this lesson.
