@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 50">
+<g transform="translate(80 25) scale(1.0)">
+<path fill="none" stroke="#74471d" stroke-width="2" opacity="0.74" d="M-76 0A76 22 0 0 1 72 -7M-68 9A76 22 0 0 0 69 9"/>
+<path fill="none" stroke="#fffdf3" stroke-width="1.8" opacity="0.99" d="M-75 -1A76 22 0 0 1 45 -19M-62 13A76 22 0 0 0 73 7"/>
+</g>
+<g transform="translate(80 25) scale(0.62)">
+<path fill="none" stroke="#74471d" stroke-width="2" opacity="0.74" d="M-76 0A76 22 0 0 1 72 -7M-68 9A76 22 0 0 0 69 9"/>
+<path fill="none" stroke="#fffdf3" stroke-width="1.8" opacity="0.99" d="M-75 -1A76 22 0 0 1 45 -19M-62 13A76 22 0 0 0 73 7"/>
+</g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 420">
+<linearGradient id="handle" x2="0" y2="1"><stop offset="0.000" stop-color="#622e22"/><stop offset="0.333" stop-color="#432218"/><stop offset="0.667" stop-color="#915127"/><stop offset="1.000" stop-color="#422217"/></linearGradient>
+<filter id="bark" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".09 .17" numOctaves="3" seed="41"/><feColorMatrix values="0 0 0 0 .11 0 0 0 0 .04 0 0 0 0 .03 1.05 0 0 0 -0.36"/><feComposite in2="SourceGraphic" operator="in" result="grain"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="grain"/></feMerge></filter>
+<path fill="#251216" d="M2 32L140 19Q197 20 207 64L221 212L173 325L54 410H9V292Q119 254 140 154Q162 91 89 92L4 130Z"/>
+<path fill="url(#handle)" d="M0 16L142 5Q184 6 195 56L211 204L162 314L45 398H0V273Q105 244 124 156Q134 95 87 86L0 113Z" filter="url(#bark)"/>
+<path fill="#cc8443" d="M0 16L142 5L167 14L86 29L0 38Z"/>
+<path fill="#b4774280" d="M143 5Q184 6 195 56L211 204L186 183L175 53Z"/>
+<path fill="#ffa949" d="M10 275Q104 254 126 145Q119 240 39 280Z"/>
+<path fill="none" stroke="#1d0c0d" stroke-width="1" opacity="0.44" d="M142 15l20 165 -35 93 -76 86"/>
+<path fill="none" stroke="#1d0c0d" stroke-width="1" opacity="0.44" d="M145 17l20 165 -35 93 -76 86"/>
+<path fill="none" stroke="#1d0c0d" stroke-width="1" opacity="0.44" d="M148 19l20 165 -35 93 -76 86"/>
+<path fill="none" stroke="#1d0c0d" stroke-width="1" opacity="0.44" d="M151 21l20 165 -35 93 -76 86"/>
+<path fill="none" stroke="#1d0c0d" stroke-width="1" opacity="0.44" d="M154 23l20 165 -35 93 -76 86"/>
+<path fill="none" stroke="#1d0c0d" stroke-width="1" opacity="0.44" d="M157 25l20 165 -35 93 -76 86"/>
+<path fill="none" stroke="#1d0c0d" stroke-width="1" opacity="0.44" d="M160 27l20 165 -35 93 -76 86"/>
+<path fill="none" stroke="#1d0c0d" stroke-width="1" opacity="0.44" d="M163 29l20 165 -35 93 -76 86"/>
+<path fill="none" stroke="#1d0c0d" stroke-width="1" opacity="0.44" d="M166 31l20 165 -35 93 -76 86"/>
+<path fill="none" stroke="#1d0c0d" stroke-width="1" opacity="0.44" d="M169 33l20 165 -35 93 -76 86"/>
+<path fill="none" stroke="#1d0c0d" stroke-width="1" opacity="0.44" d="M172 35l20 165 -35 93 -76 86"/>
+<path fill="none" stroke="#1d0c0d" stroke-width="1" opacity="0.44" d="M175 37l20 165 -35 93 -76 86"/>
+<path fill="none" stroke="#1d0c0d" stroke-width="1" opacity="0.44" d="M178 39l20 165 -35 93 -76 86"/>
+<path fill="none" stroke="#1d0c0d" stroke-width="1" opacity="0.44" d="M181 41l20 165 -35 93 -76 86"/>
+</svg>

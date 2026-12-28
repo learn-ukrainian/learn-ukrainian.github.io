@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 48">
+<radialGradient id="drop" cx=".36" cy=".72" r=".75"><stop offset="0.000" stop-color="#fffdee"/><stop offset="0.200" stop-color="#fffbdb"/><stop offset="0.400" stop-color="#ffffee"/><stop offset="0.600" stop-color="#fff5d3"/><stop offset="0.800" stop-color="#b6a680"/><stop offset="1.000" stop-color="#6f695e"/></radialGradient>
+<path fill="url(#drop)" d="M15 1C13 13 3 21 3 32C3 52 28 51 27 32Q26 23 15 1"/>
+<path fill="#fffffc" d="M6 32Q7 24 14 17L10 28L9 35Z"/>
+</svg>
