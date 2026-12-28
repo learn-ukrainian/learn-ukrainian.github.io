@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { letterImage } from '../../src/components/letterStrokes';
-import { numberExercises, parseProse } from '../../src/trail-post/lesson/lesson';
+import { numberExercises, parseProse, soundsForEveryText } from '../../src/trail-post/lesson/lesson';
 import { lesson, recordings } from '../../src/data/a1/lessons/lesson-05/lesson';
 
 const exercises = [...numberExercises(lesson).keys()].flatMap(block => 'exercise' in block ? [block.exercise] : []);
@@ -60,7 +60,8 @@ describe('At the magazine table', () => {
       expect(letters.filter(ch => ch === letter)).toHaveLength(1);
       if (letter === 'є') {
         expect(letters.join('')).toBe('Києві');
-        expect(row.sound).toBeUndefined();
+        expect(row.sound?.text).toBe('Ки́єві');
+        expect(row.sound?.url).toMatch(/lesson-05\/kyievi\.mp3$/);
       } else expect(letters.join('')).toBe(row.sound!.text.replaceAll('́', '').replace('!', ''));
       const hand = pen.items!.find(item => item.answer === letter)!;
       expect(hand.emoji).toBe(letterImage(letter));
@@ -80,21 +81,22 @@ describe('At the magazine table', () => {
     }
   });
 
-  it('plays the name exchange in conversational order without repeating the interrupted question', () => {
+  it('uses the quieter take for the ordered lines and the whole meeting', () => {
     const task = exercises[9];
     if (task.kind !== 'order') throw new Error('Missing conversation');
     const lines = task.correct_order.map(index => task.items[index]);
-    expect(lines).toEqual(['До́брий день!', 'Як вас зва́ти?', 'Мене́ зва́ти Марі́я.', 'До поба́чення!']);
-    for (const line of lines) expect(Object.values(lesson.sounds).filter(s => s.text === line).map(s => s.url)).toContain(task.sounds?.[line]);
+    expect(lines).toEqual(['До́брий день!', 'Як вас зва́ти?', 'Мене́ зва́ти Марі́я.', 'Ду́же приє́мно!']);
+    expect(task.conversation).toEqual({ url: '/audio/a1/lesson-05/conversation-lesson-05-quieter.mp3', text: lines.join(' ') });
+    expect(lines.map(line => task.sounds?.[line])).toEqual(['hello', 'question', 'name', 'nice'].map(key => '/audio/a1/lesson-05/quiet-' + key + '.mp3'));
   });
 
   it('cannot leave a line of the conversation silent, or give the editor and Mariia the same voice', () => {
-    const voices: Record<string, string> = { Editor: 'computer-Zephyr', Mariia: 'computer-Leda' };
+    const voices: Record<string, string> = { Editor: 'computer-Gacrux', Mariia: 'computer-Leda' };
     const rows = lesson.parts.find(part => part.id === 'main-text')!.blocks.flatMap(block => 'table' in block ? block.table : []);
-    expect(rows).toHaveLength(8);
+    expect(rows).toHaveLength(13);
     for (const [speaker, line] of rows) {
-      const tokens = parseProse(line, lesson.sounds).filter(token => token.type !== 'text' || token.text.trim());
-      expect(tokens.length).toBeGreaterThan(0);
+      const tokens = parseProse(line, lesson.sounds, soundsForEveryText(lesson)).filter(token => token.type !== 'text' || token.text.trim());
+      expect(tokens).toHaveLength(1);
       for (const token of tokens) {
         if (token.type !== 'sound') throw new Error(`Nobody says “${line}”`);
         const key = token.sound.url.split('/').at(-1)!.replace('.mp3', '') as keyof typeof recordings;
@@ -106,20 +108,31 @@ describe('At the magazine table', () => {
   it('plays the short form у beside its own spelling, never beside в', () => {
     const rows = lesson.parts.find(part => part.id === 'words')!.blocks.flatMap(block => 'table' in block ? block.table : []);
     const [entry] = rows.find(([, meaning]) => meaning === 'in')!;
-    const parts = parseProse(entry, lesson.sounds);
+    const parts = parseProse(entry, lesson.sounds, soundsForEveryText(lesson));
     expect(parts.flatMap(part => part.type === 'uk' ? [part.text] : [])).toEqual(['в']);
     expect(parts.flatMap(part => part.type === 'sound' ? [part.sound] : [])).toEqual([
       { text: 'у', url: '/audio/a1/lesson-01/vowel-u.mp3' },
     ]);
   });
 
-  it('gives both speakers their own reason for saying thanks before the farewell', () => {
+  it('plays one continuous scene with the handover and Mariia’s farewell in order', () => {
     const blocks = lesson.parts.find(part => part.id === 'main-text')!.blocks;
     const turns = blocks.flatMap(block => 'table' in block ? block.table : []);
-    const spoken = turns.map(([speaker, line]) => [speaker, parseProse(line, lesson.sounds)
-      .flatMap(token => token.type === 'sound' ? [token.sound.text] : []).join(' ')]);
-    expect(spoken.slice(-3)).toEqual([
-      ['Editor', 'Дя́кую!'], ['Mariia', 'Ду́же дя́кую!'], ['Editor', 'Будь ла́ска. До поба́чення!'],
+    const spoken = turns.map(([speaker, line]) => {
+      const [token] = parseProse(line, lesson.sounds, soundsForEveryText(lesson));
+      if (token.type !== 'sound') throw new Error('Silent turn');
+      return [speaker, token.sound.text, token.sound.url];
+    });
+    expect(spoken.slice(0, 3).map(([speaker, text]) => [speaker, text])).toEqual([
+      ['Editor', 'До́брий день!'], ['Editor', 'Як вас зва́ти?'], ['Mariia', 'До́брий день!'],
+    ]);
+    expect(spoken.slice(-6).map(([speaker, text]) => [speaker, text])).toEqual([
+      ['Editor', 'Дя́кую!'], ['Editor', 'Ось, будь ла́ска.'], ['Mariia', 'Ду́же дя́кую!'],
+      ['Mariia', 'До поба́чення!'], ['Editor', 'Будь ла́ска.'], ['Editor', 'До поба́чення!'],
+    ]);
+    expect(new Set(spoken.map(([, , url]) => url)).size).toBe(spoken.length);
+    expect(blocks.flatMap(block => 'table' in block && block.conversation ? [block.conversation] : [])).toEqual([
+      { url: '/audio/a1/lesson-05/conversation-lesson-05-table.mp3', text: spoken.map(([, text]) => text).join(' ') },
     ]);
   });
 });

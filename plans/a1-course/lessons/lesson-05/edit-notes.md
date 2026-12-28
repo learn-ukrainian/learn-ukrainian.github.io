@@ -21,4 +21,28 @@ The first reading identified two points for the planner. The letter note could m
 - The card for Є keeps the single word Ки́єві without a sound. The word can be heard in Mariia’s line.
 - The teacher who read this text (27 December) had no point that must change. Four optional ideas are not taken. Exercise 1 stays a reading exercise, so the request sounds after the answer. Ки́єві has no clean take of its own. The two gaps of exercise 7 and the order of the credits stay as they are.
 
-Questions for the owner: none
+## Draft of 1.2 (#14793)
+
+The whole scene plays from the first table. The other tables keep the directions beside the actions. Each line plays its own part of the same take. The quieter meeting has its own recording. Its button appears after the learner puts the lines in order.
+
+The word list uses the earliest course recordings where the same words recur. The new takes for the editor and Mariia are listed in voices.tsv. The two short forms в and й are heard in context.
+
+| Before | Now |
+| --- | --- |
+| The editor waits, pencil in hand. How can Mariia ask to hear the question again? | Mariia greets the editor in return. The editor waits, pencil in hand. How can Mariia ask to hear the question again? |
+| The editor’s name (feedback: A question about a name would begin with Як.) | The editor’s name (feedback: The editor asks for a name with Як вас зва́ти?) |
+| Thank you! [correct] (feedback: Дя́кую! is the editor’s way of thanking Mariia.) | Thank you! [correct] (feedback: The editor thanks Mariia for the details.) |
+| The editor wants to know where each contributor lives. On the wall is a map of Украї́на, Ukraine. Mariia finds Ки́їв, Kyiv. | The editor wants to know where each contributor lives. On the wall is a map of Украї́на, Ukraine. Mariia finds Ки́їв, Kyiv, in the north of the country. |
+| [MarkTheWordsActivity] letters &#124; К и є в і &#124; є | [MarkTheWordsActivity] letters &#124; К и є в і &#124; є &#124; Ки́єві |
+| Print and pen, є | Print and pen, є with Ки́єві |
+| Handwriting guide | Handwriting guide with audio for шко́ла, чолові́к and ї́жа |
+| Three words, copy їжа | Three words, copy їжа with audio for ї́жа |
+| &#124; 2. Mariia’s answer &#124; Я живу́ в ___. &#124; | &#124; 2. Mariia’s answer &#124; Я живу́ в … &#124; |
+| The dash stands where English has “are”. Here’s how the conversation went.<br>&#124; Editor &#124; До́брий день! Як вас зва́ти? &#124; Hello! What’s your name? &#124; | The dash stands where English has “are”. At the table, a tram passes just as the editor asks Mariia’s name.<br>[WholeConversation] До́брий день! Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Як вас зва́ти? Мене́ зва́ти Марі́я. Я живу́ в Ки́єві. Дя́кую! Ось, будь ла́ска. Ду́же дя́кую! До поба́чення! Будь ла́ска. До поба́чення!<br>&#124; Editor &#124; До́брий день! &#124; Hello! &#124;<br>&#124; Editor &#124; Як вас зва́ти? &#124; What’s your name? &#124;<br>&#124; Mariia &#124; До́брий день! &#124; Hello! &#124; |
+| The editor writes down her name and points to the map. | The editor writes down Mariia’s name and points to the map. |
+| — | &#124; Editor &#124; Ось, будь ла́ска. &#124; Here you are. &#124; |
+| &#124; Editor &#124; Будь ла́ска. До поба́чення! &#124; You’re welcome. Goodbye! &#124;<br>The editor thanks Mariia for the details. Mariia adds ду́же, “very”, to thank the editor for the gift. Будь ла́ска appears twice. In the request it means “please”. After a thank you it means “you’re welcome”. | &#124; Mariia &#124; До поба́чення! &#124; Goodbye! &#124;<br>&#124; Editor &#124; Будь ла́ска. &#124; You’re welcome. &#124;<br>&#124; Editor &#124; До поба́чення! &#124; Goodbye! &#124;<br>The editor thanks Mariia for the details. Mariia adds ду́же, “very”, to thank the editor for the gift.<br>In Mariia’s request, будь ла́ска means “please”. The editor uses it as she hands over the copy. After a thank you it means “you’re welcome”. |
+| Put in order: До́брий день! → Як вас зва́ти? → Мене́ зва́ти Марі́я. → До поба́чення! (feedback: The greeting comes first, then the question, the name and the goodbye.) | Put in order: До́брий день! → Як вас зва́ти? → Мене́ зва́ти Марі́я. → Ду́же приє́мно! (feedback: The editor greets Mariia and asks her name. Mariia answers. The editor says she’s pleased to meet her.) |
+| &#124; Повторі́ть, будь ла́ска. &#124; Could you say that again, please? &#124;<br>&#124; Я живу́ в Ки́єві. &#124; I live in Kyiv. &#124; | Повторі́ть, будь ла́ска. Could you say that again, please?<br>Я живу́ в Ки́єві. I live in Kyiv.<br>Ось, будь ла́ска. Here you are.<br>Ду́же приє́мно! Nice to meet you! |
+| &#124; жи́ти &#124; to live &#124;<br>&#124; повтори́ти &#124; to repeat &#124;<br>&#124; дя́кувати &#124; to thank &#124; | жи́ти to live<br>повтори́ти to repeat<br>дя́кувати to thank |
+| Anna Ohoiko of Ukrainian Lessons reads the greetings, the name exchange, “man” and thanks, to repeat, school and friends, food, bread, village, “I live” and Ukraine. The alphabet videos are hers too.<br>For the Shtooka Project, Halia Raptova reads у, woman and magazine. Zhenia Muzyka reads Mariia. Nicolas Vion recorded them. CC BY 3.0 US.<br>Some of the sentences are read by two computer-made voices from Google Gemini, called Leda and Zephyr. | Anna Ohoiko of Ukrainian Lessons reads the greetings, the name exchange, “man” and thanks, to repeat, friends, food, bread and school and village. © Ukrainian Lessons. The alphabet videos are hers too.<br>For the Shtooka Project, Halia Raptova reads у, і, woman, magazine, very and to thank. Zhenia Muzyka reads Andrii, Mariia and Ukraine. Nicolas Vion recorded them. CC BY 3.0 US.<br>For Lingua Libre, UnconcernedCape reads to live ( CC0 1.0).<br>The editor speaks with Gacrux and Mariia with Leda. Leda also reads the examples. Both are computer-made voices from Google Gemini. |
