@@ -91,12 +91,31 @@ test('the opening signs agree in both directions, from sign to action and from a
   expect(items[1].question).toContain('ВІДЧИНЕНО');
 });
 
+test('the times on the hanging sign agree with the questions about it, so no old opening time is left', () => {
+  const scenes = lesson.parts.flatMap(part => part.blocks).flatMap(block => 'scene' in block && 'svg' in block.scene ? [block.scene] : []);
+  const sign = scenes.find(scene => scene.alt.includes('hanging sign'))!;
+  const drawn = Array.from(new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${sign.svg}</svg>`, 'image/svg+xml').querySelectorAll('text'), el => el.textContent);
+  expect(drawn).toEqual(['ЗАЧИНЕНО', 'ВІДЧИНЕНО', '10:50', '11:00']);
+  expect(sign.alt.match(/\d\d:\d\d/g)).toEqual(['10:50', '11:00']);
+  const [before, after] = exercise(5, 'quiz').questions!;
+  expect(before.question).toMatch(/10:50.*ЗАЧИНЕНО/);
+  expect(after.question).toMatch(/eleven.*ВІДЧИНЕНО/);
+});
+
+test('the learner says the lines of the first visit, and every wrong choice explains itself', () => {
+  const items = exercise(10, 'quiz').questions!;
+  expect(items.map(item => correct(item.options))).toEqual([['вхід'], ['ви́хід'], ['зачи́нено'], ['Дя́кую!']]);
+  const cafe = lesson.parts.flatMap(part => part.blocks).flatMap(block => 'table' in block && block.conversation?.url.endsWith('cafe.mp3') ? [block.conversation.text] : [])[0];
+  for (const item of items) {
+    expect(cafe.toLowerCase()).toContain(item.sounds![0].text.toLowerCase());
+    expect(item.optionWhy).toHaveLength(item.options.length);
+  }
+});
+
 test('each whole conversation and its printed turns link to cuts from the same take', () => {
   const expected = new Map([
-    ['lesson-07-wrong-door', ['is-entry', 'door-wrong-door']],
-    ['lesson-07-cafe', ['hello-door', 'wrong-door', 'thanks-open', 'yes-open', 'where-toilet', 'over-there', 'many-thanks']],
-    ['lesson-07-two-doors', ['entry-ask', 'no-exit', 'door-there', 'doors-cafe-open', 'doors-yes-open']],
-    ['lesson-07-photo', ['photo-what', 'photo-this']],
+    ['lesson-07-cafe', ['cafe-mariia-entrance', 'cafe-staff-directions', 'cafe-mariia-directions-thanks', 'cafe-staff-invite', 'cafe-mariia-door-thanks']],
+    ['lesson-07-two-doors', ['two-doors-mariia-here', 'two-doors-staff-exit', 'two-doors-mariia-open', 'two-doors-staff-open', 'two-doors-mariia-thanks']],
   ]);
   const aloud = soundsForEveryText(lesson);
   expect(aloud).toBeTruthy();

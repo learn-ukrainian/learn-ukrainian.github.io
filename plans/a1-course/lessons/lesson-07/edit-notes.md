@@ -29,17 +29,28 @@ The first reading covered the walk from the metro to the café, the conversation
 
 The exit and opening signs each have one word card in Anna Ohoiko’s voice. The two smoking verbs stay in print. The door questions use the pictures because the entrance and exit lack a matched pair in one voice. The three café sentences use punctuation alone because isolated words cannot model sentence intonation. The greeting button plays only the greeting. The typing task gives English prompts and leaves the exit sentence in print because there is no continuous take of it.
 
-## Draft of 1.1
+## Edition 1.1
 
-| Place | Last-read draft | Revised draft |
-| --- | --- | --- |
-| Which door? | “A man in an apron comes out. Mariia catches the door and asks … He shakes his head.” The two turns were in that paragraph. | “A man in an apron comes out. Mariia catches the door.” In the table Mariia asks «Це вхід?». The man shakes his head and points round the corner before he answers «Ні, це ви́хід. Вхід там.» The learner can play both turns together. |
-| Opening time | «Ще зачи́нено.» was printed beside “Still closed.” | The same printed sentence has its own recording. |
-| From the street to the table | “At the exit”, “At the entrance” and “Inside” introduced three tables. There was no direction beside either act of helping. | One table follows the seven turns in order. “At the entrance the man opens the door for her.” comes before «Дя́кую! Кафе́ відчи́нено?». “He turns the sign.” comes before «Так, відчи́нено.». “The man points to the door at the back.” comes before «Там.». |
-| Two doors, last question | “The sign has just turned to ВІДЧИНЕНО. **Кафе́ відчи́нено? — ___, відчи́нено.**” | “She asks if the café is open. The sign has just turned to ВІДЧИНЕНО. **___, відчи́нено.**” The table after the quiz prints the complete five turns and plays them together. |
-| Your turn at the café, door 2 | “At door 2, ask if the café is open. Which word comes after кафе́?” Feedback: «Кафе́ відчи́нено?» asks if it’s open. | “At door 2, thank the man for opening the door, then ask if the café is open. Which word comes after кафе́?” Feedback: «Дя́кую! Кафе́ відчи́нено?» means “Thank you! Is the café open?” The button repeats Mariia’s whole turn. |
-| Your turn at the café, inside | “The man points it out. Thank him warmly. Which word follows ду́же?” | “The man points to the door at the back. Thank him warmly. Which word follows ду́же?” |
-| Word list | One speaker played «Що це? Це фо́то.» as a single line. «кури́ти», «пали́ти», «вхід» and «фо́то» were print entries. | Mariia asks «Що це?» and Andrii answers «Це фо́то.». Each turn and the whole exchange can play. The four words have their own buttons. |
-| Voices and pictures | Anna Ohoiko was credited for the metro, shop, “not” and “very much”. Halia Raptova was credited for café, “still” and “attention”. | Halia Raptova also reads «вхід», «не» and «ду́же». The new stand-alone metro and shop words use Leda. The credit names Leda and Puck for the conversations and other computer recordings. |
+The owner of the course chose the two conversations and the caption. `plan.md` has them with their models.
 
-The questions «Що це?» and «Кафе́ відчи́нено?» and the direction «Вхід там.» use their conversation takes wherever those lines recur. The stand-alone «а» and «в» are heard in context. The lesson keeps the three different ways to end the café sentence, including the question, statement and exclamation.
+| Place | Edition 1.0 | Edition 1.1 | Why |
+| --- | --- | --- | --- |
+| Opening | Andrii is already inside, and Mariia is early. | The café opens at eleven. Andrii goes in early with the van that brings the pictures. | Now it is clear why he is inside a closed café. |
+| Which door? | A man comes out and the conversation begins at once. | вхід and ви́хід have cards with sound, and «Ще зачи́нено.» is explained. Then come exercise 3 and the first three turns. | First the pieces, then the talk. |
+| The man’s answer | «Ні, це ви́хід. Вхід там.» | «До́брий день! Ні, це ви́хід. Вхід там. Ще зачи́нено.» | He returns the greeting and saves her a wasted trip. |
+| Times | 08:50 and nine, breakfast | 10:50 and eleven, coffee | The café opens at eleven in the new scene. The shop still closes at six. |
+| Opening time | The man holds the door for a driver, and Mariia asks «Кафе́ відчи́нено?». | A van is unloading at the entrance. The man turns the sign at eleven. The question stands apart, for someone who can’t see the sign. | Mariia no longer asks it in this visit. |
+| The whole conversation | It ended with «А де тут туале́т?», «Там.» and «Ду́же дя́кую!». | He turns the sign and opens the door: «Будь ла́ска!» «Дя́кую!» | The owner’s scene. ТУАЛЕТ stays as a sign in part 1 and in the word list. |
+| «Будь ла́ска!» | — | Explained as an invitation before the conversation | The learner knows it as “please” and “you’re welcome”. |
+| «Тут вхід?» | “Is the entrance here?” | “Is this the entrance?”, with one paragraph on both ways of asking | That is what an English speaker says. |
+| Exercise 9 | The two reach the entrance. | Mariia arrives just after eleven and stays at the side door. She can’t see the sign and asks. The table ends with «Дя́кую!». | The question is a real one. |
+| Exercise 9, question 2 | The whole line played. | Only ви́хід plays. | The man’s answer is one recording now and would give away question 3. |
+| Exercise 10 | Four cues, two of them about the toilet | вхід, ви́хід, зачи́нено, «Дя́кую!» | Three of the old actions are gone. |
+| End of part 5 | “It still needs a caption.” | “A proper caption can wait.” | The photograph in part 6 has the word фо́то under it. |
+| Part 6 | «Що це?» «Це фо́то.» as a conversation | A photograph of the bowl with фо́то under it | Nobody asks what a photograph is. |
+| а in the word list | “and… (starting a new question)”, print only | “and”, with a button | The question that it began is gone. |
+| Buttons for a whole conversation | Above the lines | Below the lines | The learner hears each line alone first. |
+| Voices | Anna Ohoiko, Halia Raptova and a computer voice | Anna Ohoiko and the computer voices Leda and Puck | магази́н and «Що це?» are Anna Ohoiko’s now. |
+
+- «Що це?» and «Це борщ.» about the bowl in part 1 stay.
+- «Це вхід?» in the paragraph on both ways of asking and «Вхід там.» in exercises 4 and 9 have a recording of their own.
