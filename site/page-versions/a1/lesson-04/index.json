@@ -2,10 +2,18 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-04",
   "selected": {
-    "version": "0.9",
-    "date": "2026-12-27",
-    "change": "First version of the lesson.",
-    "sha256": "27a0d2ee36b97cbbb0e43572fe8c5ec9ce3089920b8ca47a5eaee24934864dda"
+    "version": "draft of 1.1",
+    "date": "2026-12-28",
+    "change": "Hear the full conversations and every word on the page.",
+    "sha256": "2ef55b8d7fff7c13bc63741cac5d1873d1c0c43e860b9f5f856cbe13a1d13bed"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "First version of the lesson.",
+      "sha256": "27a0d2ee36b97cbbb0e43572fe8c5ec9ce3089920b8ca47a5eaee24934864dda",
+      "state": "former"
+    }
+  ]
 }
