@@ -2,17 +2,21 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { expect, test } from 'vitest';
+import EnglishPage from '../../src/pages/sophia-names/en.astro';
 import Page from '../../src/pages/sophia-names/index.astro';
 import TrailPostShell from '../../src/trail-post/shell/TrailPostShell.astro';
 import { loadNews } from '../../src/trail-post/news';
 import {
   dates, dative, inscriptions, isUkrainian, isUnsure, languageTag, otherForms, pick, place, queries, tidy, type Inscription,
 } from '../../src/pages/sophia-names/_names';
+import { fromLatin, names, romanise } from '../../src/pages/sophia-names/_latin';
+import { TEXT } from '../../src/pages/sophia-names/_text';
 
 // Made-up records: the portal's texts must not be stored in this repository.
 let id = 0;
 const made = (translation: string, more: Partial<Inscription> = {}): Inscription => ({
   id: ++id, title: '0', first: 1100, last: 1200, panel: '0', genres: [], authors: '', reading: '', translation,
+  english: { translation: '', authors: '' },
   language: 'und', photo: '', ...more,
 });
 const finds = (name: string, translation: string) => pick([made(translation)], tidy(name)).found.length === 1;
@@ -31,6 +35,50 @@ test('defect class: case, stress mark, apostrophe, surname or stray symbols in a
 test('defect class: the portal is asked for a name that is not in Ukrainian letters', () => {
   expect(['Марко', 'Дем’ян', 'Єва', 'Ґава'].every(isUkrainian)).toBe(true);
   expect(['Mark', 'Мaрко', 'Элла', 'Крым', 'О', '', '--', 'О-', '’’'].some(isUkrainian)).toBe(false);
+});
+
+test('defect class: an English name leads to another name, or a name without a Ukrainian form gets a guess', () => {
+  // The 20 most common names of men and of women in the USA, 1917–2016 (Social Security Administration).
+  const pairs = {
+    James: 'Яків', John: 'Іван', Robert: 'Роберт', Michael: 'Михайло', William: 'Вільгельм', David: 'Давид', Richard: null,
+    Joseph: 'Йосип', Thomas: 'Хома', Charles: 'Карл', Christopher: 'Христофор', Daniel: 'Данило', Matthew: 'Матвій',
+    Anthony: 'Антон', Donald: null, Mark: 'Марко', Paul: 'Павло', Steven: 'Степан', Andrew: 'Андрій', Kenneth: null,
+    Mary: 'Марія', Patricia: 'Патриція', Jennifer: null, Elizabeth: 'Єлизавета', Linda: null, Barbara: 'Варвара',
+    Susan: 'Сусанна', Jessica: null, Margaret: 'Маргарита', Sarah: 'Сара', Karen: 'Катерина', Nancy: 'Анна',
+    Betty: 'Єлизавета', Lisa: 'Єлизавета', Dorothy: null, Sandra: 'Олександра', Ashley: null, Kimberly: null, Donna: null,
+    Carol: null,
+  };
+  expect(Object.keys(pairs)).toHaveLength(40);
+  expect(Object.fromEntries(Object.keys(pairs).map((typed) => [typed, fromLatin(tidy(typed))?.name ?? null]))).toEqual(pairs);
+  // A letter outside a–z, a name in Ukrainian letters or a word of the language itself is no name in Latin letters.
+  expect(['Jörg', 'Іван', 'Constructor', '', '-'].map(fromLatin)).toEqual([null, null, null, null, null]);
+});
+
+test('defect class: a Ukrainian name in Latin letters is not understood in a usual spelling', () => {
+  const pairs = {
+    Olena: 'Олена', Mykola: 'Микола', Ivan: 'Іван', Oksana: 'Оксана', Taras: 'Тарас', Andriy: 'Андрій', Serhiy: 'Сергій',
+    Yuriy: 'Юрій', Volodymyr: 'Володимир', Bohdan: 'Богдан', Oleksandr: 'Олександр', Dmytro: 'Дмитро', Igor: 'Ігор',
+    Iryna: 'Ірина', Nataliya: 'Наталія', Tetyana: 'Тетяна', Kateryna: 'Катерина', Yevhen: 'Євген', Olga: 'Ольга', Yaroslav: 'Ярослав',
+  };
+  expect(Object.keys(pairs)).toHaveLength(20);
+  expect(Object.fromEntries(Object.keys(pairs).map((typed) => [typed, fromLatin(tidy(typed))?.name]))).toEqual(pairs);
+  // Two names with one key would send a visitor to the wrong one.
+  expect(names.filter((name) => fromLatin(romanise(name))?.name !== name)).toEqual([]);
+  expect(names.every(isUkrainian)).toBe(true);
+  expect(['Євген', 'Юлія', 'Згурський', 'Дем’ян', 'Марія-Юлія'].map(romanise)).toEqual([
+    'Yevhen', 'Yuliia', 'Zghurskyi', 'Demian', 'Mariia-Yuliia',
+  ]);
+});
+
+test('defect class: the page hides that it looks for another name than the one typed', () => {
+  expect(['John', 'Betty', 'Olena'].map((typed) => TEXT.en.pair(fromLatin(typed)!))).toEqual([
+    'John is Іван (Ivan) in Ukrainian.',
+    'Betty comes from Elizabeth, and Elizabeth is Єлизавета (Yelyzaveta) in Ukrainian.',
+    'Olena is Олена in Ukrainian letters.',
+  ]);
+  expect(['John', 'Betty'].map((typed) => TEXT.uk.pair(fromLatin(typed)!))).toEqual([
+    '«John» українською: Іван', '«Betty» (від Elizabeth) українською: Єлизавета',
+  ]);
 });
 
 test('defect class: a name in another case form is not found', () => {
@@ -117,11 +165,13 @@ test('defect class: a double answer, a wrong order or a missing year breaks the 
 });
 
 test('defect class: counts, dates and doubtful readings are misreported', () => {
-  expect([1, 2, 5, 11, 21, 138].map(inscriptions)).toEqual([
+  expect([1, 2, 5, 11, 21, 138].map((count) => inscriptions(count))).toEqual([
     '1 напис', '2 написи', '5 написів', '11 написів', '21 напис', '138 написів',
   ]);
   expect([[1019, 1019], [1175, 1315], [1025, null], [1300, 13015], [1600, 1597], [null, null]].map(([first, last]) =>
     dates({ first, last }))).toEqual(['1019', '1175–1315', 'від 1025', 'від 1300', 'від 1600', 'невідомо']);
+  expect([1, 2].map((count) => inscriptions(count, 'en'))).toEqual(['1 inscription', '2 inscriptions']);
+  expect([dates({ first: 1025, last: null }, 'en'), dates({ first: null, last: null }, 'en')]).toEqual(['from 1025', 'unknown']);
   expect(['Валентин (?)', 'Станіслав/Стефан', 'Марко'].map(isUnsure)).toEqual([true, true, false]);
   expect([languageTag('https://iso639-3.sil.org/code/chu'), languageTag(null)]).toEqual(['cu', 'und']);
 });
@@ -152,6 +202,14 @@ test('defect class: a copy of the portal’s data comes into the repository or t
   ]) {
     expect(page).toContain(credit);
   }
+});
+
+test('defect class: a visitor who reads only English meets a Ukrainian sentence, or no credit', async () => {
+  const page = await (await AstroContainer.create()).renderToString(EnglishPage);
+  const main = page.match(/<main[^>]*>([\s\S]*)<\/main>/)![1].replace(/<(script|style)[\s\S]*?<\/\1>/g, '');
+  expect(page).toContain('<html lang="en"');
+  expect(main).not.toMatch(/[\u0400-\u04ff]/);
+  for (const credit of ['Viacheslav Korniienko', 'CC BY-NC', 'University of Gothenburg', 'AI']) expect(main).toContain(credit);
 });
 
 test('defect class: the lesson about Saint Sophia does not lead to the page', () => {
