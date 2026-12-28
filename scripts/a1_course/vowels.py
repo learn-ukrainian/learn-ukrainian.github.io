@@ -160,6 +160,9 @@ MISHEARD = {
     "f7d2098a970ed408f24ce61a37bedd47ff2a0ff9e0fc22cfe1b171b36e77ec0f": ("дя́кую", "дяку́ю"),
     "6051e01077d13b3a683b0a434de810516957ecb270e171e5657b8d97a817b705": ("дя́кую", "дяку́ю"),
     "c8b355e2227e4e5932c34c8fa559daebfec4b96a55cfa9a59cef510592b5eed2": ("ні́на", "ніна́"),
+    "bb9d90952b87780af3c01f2eac4fff5a4e8d6c3eed3ab6f74c8567895eefb0e7": ("дя́кую", "дяку́ю"),
+    "5226d96c10e1278e1c77bc1e3e4179ac5b8be07831b78774bdc589b5f16bcdf9": ("дя́кую", "дяку́ю"),
+    "4b67e5ae504ca0fca19bcf1e212fc7f5cccba912b9e158f790dcda2cc1089113": ("ім'я́", "і́м'я"),
 }
 # Recordings that are right although the letter model hears another sound in them: SHA-256 of the file, all its words
 # as printed, the same as heard. The proof of each stands in the table “Recordings the letter model mishears” there.
@@ -222,6 +225,14 @@ MISHEARD_SOUND = {
         "дуже приємно я дуже радий",
         "дуже приємна я дуже радий",
     ),
+    "37536e6d39609949d87448dddd5298ab5a58f1b01d9538dbd3031ca4c63c47f6": (
+        "привіт добре а ти як",
+        "привід добре а ти як",
+    ),
+    "5226d96c10e1278e1c77bc1e3e4179ac5b8be07831b78774bdc589b5f16bcdf9": (
+        "привіт як справи привіт добре а ти як добре а де віра вона там де банк дякую",
+        "привід як справи привіт добре а ти як добре а де віра вона там де банк дякую",
+    ),
 }
 # Recordings that are right although an “и” beside “й” measures near “і”: SHA-256 of the file and all its words. The
 # proof stands below the same table.
@@ -269,6 +280,11 @@ MISHEARD_VOWEL = {
     ),
     ("e21e22d59bd054761006d7adb85f93b70e7f6679e2a8c74258e6dbebaa0077cb", "мене звати ніна", 9),
     ("93a07a1220e91aeb528d5d4f0bd47a7c10521dd5a76b2bc12107dfb52b4a79b0", "мене звати ніна", 9),
+    (
+        "6f7d460a6d2a76471dc5cf5352ef1806b5f3e8950b9d8b8e27279d55e92fe303",
+        "привіт як тебе звати мене звати андрій дуже приємно мене звати ніна",
+        2,
+    ),
 }
 # Each confirmed ending is bound to the SHA-256, all the words and the measured fade in ms.
 WHOLE_ENDS = {
