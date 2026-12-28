@@ -136,3 +136,7 @@ in an exercise is a nominative. The whole story was read once more for old and h
 **Left as they are.** These optional points of the reader wait for the next edition: an explanation of «руський і литовський полон» (6);
 cards at the second use of «бранці», «султан», «комісар»; the entry for 2011; «з Черніговом» and «з чим»; the short dashes inside quotations;
 «Сас, с. 181» without a year.
+
+**After the repairs.** Gemini 4 Neon compared the 37 changed and neighbouring sentences (hist16-src-sah8): 34 right, 3 without a claim, no fault. The same teacher
+read the three passages and the 18 cards again (hist16-teach-sah2, 12:13 to 12:21 UTC): no required point. Two optional ones wait for the next
+edition: a word on «шинок» in the card «шинкарка»; the stress of the plural («міща́ни») in the card «міщанин».
