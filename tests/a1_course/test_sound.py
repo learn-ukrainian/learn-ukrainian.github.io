@@ -192,24 +192,34 @@ def test_silent_or_short_recording_does_not_make_its_neighbour_too_loud(
     assert "voda.mp3:" not in found
 
 
-def test_a_computer_word_needs_a_reason_and_measured_vowels(
-    tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+@pytest.mark.parametrize(("word", "needs_measurement"), [("ка́ва", False), ("сир", True), ("кіт", True)])
+def test_a_computer_word_requires_its_receipt_and_measures_i_or_y(
+    word: str, needs_measurement: bool, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """A computer word with a reason for rejecting the human take passes only with its own sound measurements."""
+    """A missing open-vowel measurement alone cannot stop a word whose exact sound receipt is otherwise valid."""
     path = tmp_path / "voices.tsv"
-    path.write_text(VOICES + "kava\tка́ва\tcomputer-Leda\twrong stress\t—\t—\n", encoding="utf-8")
-    about = {"kava": {"source": GEMINI, "voice": "computer-Leda", "uk": "ка́ва"}}
+    path.write_text(VOICES + f"kava\t{word}\tcomputer-Leda\twrong stress\t—\t—\n", encoding="utf-8")
+    about = {"kava": {"source": GEMINI, "voice": "computer-Leda", "uk": word}}
     reasons = sound.word_reasons(path, about)
-    page = read(tmp_path, PAGE.format(more=GEMINI_CREDIT))
-    monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (says(text) for _, text in rows))
+    page = read(tmp_path, PAGE.format(more=GEMINI_CREDIT).replace("ка́ва", word))
+    monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (says(sound.vowels.letters(text)) for _, text in rows))
     facts = sound.listen(page, tmp_path, {}, about)
     address = "/audio/a1/lesson-01/kava.mp3"
-    assert any(f.place == address for f in sound.sound_faults(page, tmp_path, facts, about, [], reasons=reasons))
-    facts[address]["vowels"] = [[1, 5.0, 10.0]]
-    assert not any(f.place == address for f in sound.sound_faults(page, tmp_path, facts, about, [], reasons=reasons))
+
+    def rejected() -> bool:
+        return any(f.place == address for f in sound.sound_faults(page, tmp_path, facts, about, [], reasons=reasons))
+
+    assert rejected() is needs_measurement
+    facts[address]["vowels"] = [[1, 4.1, 12.0]]
+    assert not rejected()
+    facts[address]["word"] = "вода́"
+    assert rejected()
+    facts[address]["word"] = word
+    facts[address].update(said="мама", instead="мама", by=8.0)
+    assert any(f.place == address for f in sound.said_faults(page, facts, about))
     path.write_text(VOICES + "kava\tвода́\tcomputer-Leda\twrong stress\t—\t—\n", encoding="utf-8")
     reasons = sound.word_reasons(path, about)
-    assert any(f.place == address for f in sound.sound_faults(page, tmp_path, facts, about, [], reasons=reasons))
+    assert rejected()
 
 
 def conversation_take(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, pause: int = 400, inside: int = 0):
@@ -264,6 +274,8 @@ def test_pause_at_the_cut_survives_a_receipt_round_trip(tmp_path: Path, monkeypa
     path.write_text(json.dumps({"ukrainian": {**facts(page.path), "phrases": []}}))
     course = SimpleNamespace(table={"lessons.tsv": [ROW], "words.tsv": TABLE}.__getitem__, LETTERS=[])
     monkeypatch.setattr(check, "tables", lambda: course)
+    about = {Path(address).stem: {"source": sound.GEMINI, "voice": row["voice"], "uk": sound.recordings(page)[address]}}
+    monkeypatch.setattr(check, "sources", lambda *_: about)
     monkeypatch.setenv("LEARN_UKRAINIAN_SERVER_ROLE", "main-server")
     root = str(tmp_path)
     args = ["1", "--dist", root, "--data", root, "--receipt-dir", root]
@@ -278,6 +290,19 @@ def test_pause_at_the_cut_survives_a_receipt_round_trip(tmp_path: Path, monkeypa
     assert sound.join_faults(page, tmp_path, receipt, register) == []
     proof["pauses"][0]["start_ms"] += pause
     assert sound.join_faults(page, tmp_path, receipt, register)
+
+
+@pytest.mark.parametrize(("early", "late", "allowed"), [(5, 5, True), (10, 0, False), (0, 10, False)])
+def test_a_proven_pause_may_extend_one_frame_at_each_edge(
+    monkeypatch: pytest.MonkeyPatch, early: int, late: int, allowed: bool
+) -> None:
+    # After 50 ms of trimming, the raw pause from 150 to 550 ms falls at 100 to 500 ms in the MP3.
+    samples = numpy.ones(sound.GAP_RATE)
+    samples[(100 - early) * 24 : (500 + late) * 24] = 0
+    monkeypatch.setattr(sound, "_samples", lambda path, rate: [samples])
+    pause = {"start_ms": 150, "length_ms": 400, "cut_ms": 350}
+    proof = {"raw_sha256": "raw", "trim_ms": 50, "pauses": [pause]}
+    assert sound._proven_pauses(Path("conversation.mp3"), proof, "raw") is allowed
 
 
 @pytest.mark.parametrize(("pause", "inside"), [(800, 0), (400, 200)], ids=["too-long", "also-inside-line"])
@@ -483,6 +508,22 @@ def test_a_recording_that_may_not_be_changed_must_still_be_whole_and_credited(
     tone(folder / "kava.mp3", **change)
     publish(monkeypatch, folder / "kava.mp3")
     assert f"kava.mp3: {reason}" in faults(tmp_path, monkeypatch, more, COURSE)
+
+
+def test_either_voice_saying_i_for_y_stops_a_conversation(tmp_path: Path) -> None:
+    """A clear exchange needs no listener, but either voice saying і for и must stop the lesson."""
+    address, text = "/conversation.mp3", "Ми. Ви."
+    page = read(tmp_path, f'<button data-say="{address}">{text}</button>')
+    about = {"conversation": {"source": GEMINI, "voice": "computer-Leda and computer-Puck"}}
+    # Two и from conversation-lesson-03-your-name, then stressed і from no-this-is-nina and andrii-hi.
+    for first, last, faults in [
+        ((4.40, 13.74), (4.10, 12.09), 0),
+        ((2.89, 16.14), (4.10, 12.09), 1),
+        ((4.40, 13.74), (2.94, 14.03), 1),
+        ((2.89, 16.14), (2.94, 14.03), 2),
+    ]:
+        heard = says(sound.vowels.letters(text), word=text, vowels=[[1, *first], [4, *last]]) | {"text": text}
+        assert len(sound.said_faults(page, {address: heard}, about)) == faults
 
 
 def test_credits_for_a_whole_conversation_name_both_voices(tmp_path: Path) -> None:
@@ -962,7 +1003,7 @@ def test_each_recording_a_model_mishears_has_its_proof(model: str, table: str) -
     text = (check.COURSE / "README.md").read_text(encoding="utf-8")
     text = text.partition(f"Recordings the {model} model mishears:")[2]
     rows = [[cell.strip(" `") for cell in line.split("|")[1:-1]] for line in text.strip().split("\n\n")[0].splitlines()]
-    assert {row[1]: (row[2], row[3]) for row in rows[2:]} == {
+    assert {row[1]: (row[2], "" if row[3] == "∅" else row[3]) for row in rows[2:]} == {
         digest[:12]: words for digest, words in getattr(sound.vowels, table).items()
     }
     assert all(len(row) == 6 and all(row) for row in rows)
@@ -1068,7 +1109,7 @@ def test_a_waiting_lesson_fails_as_soon_as_it_changes(
     fault = Fault(1, "kava.mp3", "says “каза”, not “кава”")
     rows = {"lessons.tsv": [{"lesson": 1, "unit": 1}], "words.tsv": []}
     monkeypatch.setattr(check, "tables", lambda: SimpleNamespace(table=rows.__getitem__, LETTERS=[]))
-    monkeypatch.setattr(check, "sources", lambda *_: {})
+    monkeypatch.setattr(check, "sources", lambda *_: {"kava": {"source": ANNA}, "voda": {"source": ANNA}})
     monkeypatch.setattr(check, "said_faults", lambda *_: [fault])
     for other in ("course_faults", "text_faults", "exercise_faults", "ukrainian_faults", "sound_faults", "lesson_faults",
                   "link_faults"):  # fmt: skip
