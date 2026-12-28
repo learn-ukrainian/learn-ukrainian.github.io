@@ -711,3 +711,172 @@ def test_check_all_accepts_clean_lesson_without_reread_and_rejects_changed_text(
     html_path.write_text(original_html.replace("</main>", "<p>Нове речення.</p></main>", 1), encoding="utf-8")
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     assert any("text changed" in f or "fingerprint" in f for f in faults), faults
+
+
+# ---------- 5. Round 2 hardening: strict check-reply (F7/F10) and multi-workflow check-step (F8/F9) ----------
+
+
+def test_check_reply_rejects_mismatched_heard_non_yes_verdicts_missing_right_and_duplicates(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """F7 defect class: check-reply marks a clip heard on wrong heard text, non-'yes' verdict, missing right, or duplicate rows."""
+    clips = {
+        "/audio/a1/lesson-04/c_wrong_word.mp3": _good_fact("Андрі́й,", sha256=_sha("c1")),
+        "/audio/a1/lesson-04/c_bool_false.mp3": _good_fact("хліб", sha256=_sha("c2")),
+        "/audio/a1/lesson-04/c_cap_no.mp3": _good_fact("сік", sha256=_sha("c3")),
+        "/audio/a1/lesson-04/c_stress_wrong.mp3": _good_fact("до́брий", sha256=_sha("c4")),
+        "/audio/a1/lesson-04/c_verdict_fail.mp3": _good_fact("день", sha256=_sha("c5")),
+        "/audio/a1/lesson-04/c_faults_list.mp3": _good_fact("банк", sha256=_sha("c6")),
+        "/audio/a1/lesson-04/c_error_field.mp3": _good_fact("ліс", sha256=_sha("c7")),
+        "/audio/a1/lesson-04/c_unintelligible.mp3": _good_fact("зуб", sha256=_sha("c8")),
+        "/audio/a1/lesson-04/c_missing_right.mp3": _good_fact("де", sha256=_sha("c9")),
+        "/audio/a1/lesson-04/c_dup_override.mp3": _good_fact("тут", sha256=_sha("c10")),
+        "/audio/a1/lesson-04/c_clean.mp3": _good_fact("там", sha256=_sha("c11")),
+    }
+    receipt = _write_receipt(tmp_path / "f7-receipt.json", clips)
+    plan_file = tmp_path / "f7-plan.json"
+    heard_file = tmp_path / "f7-heard.json"
+    assert _run_sound_cli(["plan", str(receipt), "--out", str(plan_file)], capsys)[0] == 0
+
+    rows = [
+        {"name": "c_wrong_word", "heard": "зовсім інше", "right": "yes", "fault": ""},
+        {"name": "c_bool_false", "heard": "хліб", "right": False, "fault": ""},
+        {"name": "c_cap_no", "heard": "сік", "right": "No", "fault": ""},
+        {"name": "c_stress_wrong", "heard": "добрий", "right": "yes", "stress": "wrong"},
+        {"name": "c_verdict_fail", "heard": "день", "right": "yes", "verdict": "FAIL"},
+        {"name": "c_faults_list", "heard": "банк", "right": "yes", "faults": ["cut end"]},
+        {"name": "c_error_field", "heard": "ліс", "right": "yes", "error": "clip cut"},
+        {"name": "c_unintelligible", "heard": "[unintelligible]", "right": "yes", "fault": ""},
+        {"name": "c_missing_right", "heard": "де"},
+        {"name": "c_dup_override", "heard": "тут", "right": "no", "fault": "clipped"},
+        {"name": "c_dup_override", "heard": "тут", "right": "yes", "fault": ""},
+        {"name": "c_clean", "heard": "там", "right": "yes", "fault": ""},
+    ]
+    reply_file = tmp_path / "f7-reply.jsonl"
+    reply_file.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows), encoding="utf-8")
+
+    rc, res = _run_sound_cli(["check-reply", str(plan_file), str(reply_file), "--heard", str(heard_file)], capsys)
+    assert rc == 1
+    assert res["newly_heard"] == [[_sha("c11"), "там"]]
+    assert res["unheard"] == ["c_missing_right"]
+    assert {f["name"] for f in res["faults"]} == {
+        "c_wrong_word",
+        "c_bool_false",
+        "c_cap_no",
+        "c_stress_wrong",
+        "c_verdict_fail",
+        "c_faults_list",
+        "c_error_field",
+        "c_unintelligible",
+        "c_dup_override",
+    }
+
+
+def test_check_reply_supports_batch_selection_on_multi_batch_lesson_9_plan(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """F10 defect class: check-reply cannot validate a single batch of a multi-batch plan (such as Lesson 9's 2 batches)."""
+    plan_file = tmp_path / "l09-plan.json"
+    heard_file = tmp_path / "l09-heard.json"
+    l09_receipt = ROOT / "plans/a1-course/lessons/lesson-09/receipt.json"
+    rc, plan_data = _run_sound_cli(["plan", str(l09_receipt), "--out", str(plan_file)], capsys)
+    assert rc == 0 and len(plan_data["batches"]) == 2
+
+    for batch_num, batch in enumerate(plan_data["batches"], start=1):
+        reply_file = tmp_path / f"l09-b{batch_num}.jsonl"
+        reply_file.write_text(
+            "\n".join(
+                json.dumps({"name": e["name"], "heard": e["word"], "right": "yes", "fault": ""}, ensure_ascii=False)
+                for f in batch["files"]
+                for e in f
+            ),
+            encoding="utf-8",
+        )
+        rc_b, res_b = _run_sound_cli(
+            ["check-reply", str(plan_file), str(reply_file), "--heard", str(heard_file), "--batch", str(batch_num)],
+            capsys,
+        )
+        assert rc_b == 0 and not res_b["aborted"] and res_b["runs"] == 1 and res_b["faults"] == [] and res_b["unheard"] == []
+
+    rc_after, plan_after = _run_sound_cli(["plan", str(l09_receipt), "--heard", str(heard_file)], capsys)
+    assert rc_after == 0 and plan_after["batches"] == []
+
+    # Out-of-range --batch exits 2 cleanly.
+    assert sound.main(["check-reply", str(plan_file), str(tmp_path / "l09-b1.jsonl"), "--batch", "3"]) == 2
+    capsys.readouterr()
+
+
+def test_check_step_uses_page_workflow_for_bio_hist_and_refuses_unknown_or_premature_steps(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """F8 / F9 defect class: check-step demands ukrainian_check on bio/hist pages, allows unknown/premature steps, or skips reread when before_fingerprint is set."""
+    from tests.review.test_teacher_read import _real_a1_lesson, _settle_lesson
+
+    # F8: bio and hist workflows have no ukrainian_check; settled teacher_reread unlocks final_read.
+    bio_rec = json.loads((ROOT / "plans/teacher-reads/bio/petro-sahaidachnyi.json").read_text(encoding="utf-8"))
+    bio_fp = bio_rec["fingerprint"]
+    d_bio_ready = tr.step_decision(
+        "final_read",
+        page="bio/petro-sahaidachnyi",
+        fingerprint=bio_fp,
+        completed={"teacher_reread": (bio_fp, None)},
+    )
+    assert d_bio_ready.action == "run"
+    d_bio_wait = tr.step_decision(
+        "final_read",
+        page="bio/petro-sahaidachnyi",
+        fingerprint=bio_fp,
+        completed={},
+    )
+    assert d_bio_wait.action == "wait" and d_bio_wait.missing == ("teacher_reread",)
+
+    hist_rec = json.loads((ROOT / "plans/teacher-reads/hist/vistula-1947.json").read_text(encoding="utf-8"))
+    hist_fp = hist_rec["fingerprint"]
+    d_hist_ready = tr.step_decision(
+        "final_read",
+        page="hist/vistula-1947",
+        fingerprint=hist_fp,
+        completed={"teacher_reread": (hist_fp, None)},
+    )
+    assert d_hist_ready.action == "run"
+
+    # Also test `check-step` CLI directly on a built bio page fixture.
+    bio_root = tmp_path / "bio_repo"
+    (bio_root / "plans/workflow").mkdir(parents=True)
+    (bio_root / "plans/workflow/life.json").write_text((ROOT / "plans/workflow/life.json").read_text(encoding="utf-8"), encoding="utf-8")
+    bio_dist = bio_root / "site/dist"
+    bio_html = bio_dist / "bio/test-life/index.html"
+    bio_html.parent.mkdir(parents=True)
+    bio_html.write_text("<main><h1>Тест</h1><p>Біографічний текст.</p></main>", encoding="utf-8")
+    life_fp = tr.extract_page_content("bio/test-life", root=bio_root, dist=bio_dist).fingerprint
+    bio_rec_path = tr.record_path("bio/test-life", bio_root)
+    bio_rec_path.parent.mkdir(parents=True, exist_ok=True)
+    bio_rec_path.write_text(
+        json.dumps({"page": "bio/test-life", "fingerprint": life_fp, "step_timestamps": {"teacher_reread": "2026-12-28T10:00:00Z"}}),
+        encoding="utf-8",
+    )
+    rc_bf, res_bf = _run_step_cli(["check-step", "bio/test-life", "--step", "final_read", "--dist", str(bio_dist)], bio_root, capsys)
+    assert rc_bf == 0 and res_bf["action"] == "run"
+
+    # F9: empty A1 lesson refuses publish, teacher_repairs, owner_read as wait (exit 1) and unknown step as exit 2.
+    a1_root = tmp_path / "a1_empty"
+    a1_root.mkdir()
+    a1_dist = _real_a1_lesson(a1_root, number=4)
+    for step_name, expected_missing in (
+        ("publish", "final_read"),
+        ("teacher_repairs", "teacher_read"),
+        ("owner_read", "publish"),
+    ):
+        rc_s, res_s = _run_step_cli(["check-step", "a1/lesson-04", "--step", step_name, "--dist", str(a1_dist)], a1_root, capsys)
+        assert rc_s == 1 and res_s["action"] == "wait" and expected_missing in res_s["missing"]
+    assert tr.main(["check-step", "a1/lesson-04", "--step", "final_raed", "--dist", str(a1_dist)], root=a1_root) == 2
+    capsys.readouterr()
+
+    # F9: a record with must=[] AND before_fingerprint set MUST NOT skip teacher_reread.
+    rec_path = _settle_lesson(a1_root, 4, 11)
+    rec = json.loads(rec_path.read_text(encoding="utf-8"))
+    rec["before_fingerprint"] = "0" * 64
+    rec["step_timestamps"].pop("teacher_reread")
+    rec_path.write_text(json.dumps(rec), encoding="utf-8")
+    rc_rr, res_rr = _run_step_cli(["check-step", "a1/lesson-04", "--step", "teacher_reread", "--dist", str(a1_dist)], a1_root, capsys)
+    assert rc_rr == 0 and res_rr["action"] == "run"

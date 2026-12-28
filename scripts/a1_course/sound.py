@@ -987,12 +987,50 @@ def listener_got_no_sound(reply: str) -> bool:
     return False
 
 
-def _row_has_fault(row: dict[str, Any]) -> bool:
-    if row.get("fault"):
-        return True
-    if row.get("answer") == "neither":
-        return True
-    return any(row.get(k) == "no" for k in ("right", "words", "stress", "persons", "melody", "clean", "whole"))
+KNOWN_VERDICT_FIELDS = ("words", "stress", "persons", "melody", "clean", "whole")
+CLEAN_VERDICT_VALUES = frozenset({"yes", "pass", "ok", "clean"})
+
+
+def _non_empty_fault(value: Any) -> bool:
+    if value is None or value is False:
+        return False
+    if isinstance(value, str):
+        return bool(value.strip())
+    if isinstance(value, (list, tuple, set, dict)):
+        return any(_non_empty_fault(v) for v in (value.values() if isinstance(value, dict) else value))
+    return bool(value)
+
+
+def _row_fault_reasons(row: dict[str, Any], expected_word: str) -> list[str]:
+    """Return every fault reason in a listener verdict row; empty list means no fault detected."""
+    reasons: list[str] = []
+    heard = row.get("heard")
+    if isinstance(heard, str) and heard.strip():
+        expected_letters = vowels.letters(expected_word)
+        heard_letters = vowels.letters(heard)
+        if vowels.sayable(expected_word) and heard_letters != expected_letters:
+            reasons.append(f"heard {heard!r} does not match expected {expected_word!r}")
+        elif expected_letters and not heard_letters:
+            reasons.append(f"heard {heard!r} contains no Ukrainian letters for {expected_word!r}")
+    for key in ("fault", "faults", "error"):
+        if _non_empty_fault(row.get(key)):
+            reasons.append(f"{key}={row.get(key)!r}")
+    ans = row.get("answer")
+    if ans is not None and ans != "" and (
+        not isinstance(ans, str) or ans.strip().lower() in ("neither", "no", "fail", "wrong")
+    ):
+        reasons.append(f"answer={ans!r}")
+    verdict = row.get("verdict")
+    if verdict is not None and verdict != "" and (
+        not isinstance(verdict, str) or verdict.strip().lower() not in CLEAN_VERDICT_VALUES
+    ):
+        reasons.append(f"verdict={verdict!r}")
+    if "right" in row and row.get("right") is not None and row.get("right") != "yes":
+        reasons.append(f"right={row.get('right')!r} (must be 'yes')")
+    for key in KNOWN_VERDICT_FIELDS:
+        if key in row and row.get(key) is not None and row.get(key) != "yes":
+            reasons.append(f"{key}={row.get(key)!r} (must be 'yes')")
+    return reasons
 
 
 def parse_listening_reply(
@@ -1000,10 +1038,11 @@ def parse_listening_reply(
 ) -> tuple[list[ListeningItem], list[tuple[str, dict[str, Any]]], list[str]]:
     """Classify every clip in ``batch`` from a structured JSON-lines reply: ``(clean, faults, unheard)``.
 
-    Fails closed: a clip is marked clean-heard only when the reply contains a JSON object for its exact
-    ``name`` with non-empty string ``heard`` text and no reported fault.
+    Fails closed: a clip is marked clean-heard only when the reply contains a single JSON object for
+    its exact ``name`` with non-empty matching ``heard`` text, explicit ``right == "yes"``, every
+    other known verdict field absent or ``"yes"``, and no fault/error field set.
     """
-    by_name: dict[str, dict[str, Any]] = {}
+    rows_by_name: dict[str, list[dict[str, Any]]] = {}
     for raw_line in reply.split("\n"):
         line = raw_line.strip()
         if not (line.startswith("{") and line.endswith("}")):
@@ -1013,17 +1052,39 @@ def parse_listening_reply(
         except ValueError:
             continue
         if isinstance(parsed, dict) and isinstance(parsed.get("name"), str) and parsed["name"].strip():
-            by_name[parsed["name"].strip()] = parsed
+            rows_by_name.setdefault(parsed["name"].strip(), []).append(parsed)
 
     clean: list[ListeningItem] = []
     faults: list[tuple[str, dict[str, Any]]] = []
     unheard: list[str] = []
     for item in batch.items:
-        row = by_name.get(item.name)
-        if row is None or not isinstance(row.get("heard"), str) or not row["heard"].strip():
+        rows = rows_by_name.get(item.name, [])
+        if not rows:
             unheard.append(item.name)
-        elif _row_has_fault(row):
-            faults.append((item.name, row))
+            continue
+        if len(rows) > 1:
+            faults.append(
+                (
+                    item.name,
+                    {
+                        "name": item.name,
+                        "expected": item.word,
+                        "duplicate_rows": rows,
+                        "reasons": [f"duplicate verdict rows ({len(rows)}) for clip {item.name!r}"],
+                    },
+                )
+            )
+            continue
+        row = rows[0]
+        reasons = _row_fault_reasons(row, item.word)
+        if reasons:
+            faults.append((item.name, {**row, "expected": item.word, "reasons": reasons}))
+        elif (
+            not isinstance(row.get("heard"), str)
+            or not row["heard"].strip()
+            or row.get("right") != "yes"
+        ):
+            unheard.append(item.name)
         else:
             clean.append(item)
     return clean, faults, unheard
@@ -1164,6 +1225,12 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("plan_file", type=Path, help="Plan JSON written by `sound plan --out`")
     p_check.add_argument("reply_file", type=Path, help="Listener reply file (JSON lines)")
     p_check.add_argument("--heard", type=Path, default=None, help="JSON file of heard [sha256, word] pairs to update")
+    p_check.add_argument(
+        "--batch",
+        type=int,
+        default=None,
+        help="1-based batch number from the plan to validate (default: all batches)",
+    )
 
     args = parser.parse_args(argv)
     if args.command == "plan":
@@ -1192,7 +1259,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2 if plan.missing_audio else 0
 
     raw_plan = json.loads(args.plan_file.read_text(encoding="utf-8"))
-    batches = tuple(
+    all_batches = tuple(
         ListeningBatch(
             files=tuple(
                 tuple(
@@ -1204,6 +1271,14 @@ def main(argv: list[str] | None = None) -> int:
         )
         for batch in raw_plan.get("batches", [])
     )
+    batches: tuple[ListeningBatch, ...]
+    if args.batch is not None:
+        if args.batch < 1 or args.batch > len(all_batches):
+            print(f"sound: --batch must be between 1 and {len(all_batches)}, got {args.batch}", file=sys.stderr)
+            return 2
+        batches = (all_batches[args.batch - 1],)
+    else:
+        batches = all_batches
     loaded_plan = ListeningPlan(skipped=(), rejected=(), missing_audio=(), batches=batches)
     reply_text = args.reply_file.read_text(encoding="utf-8")
     heard = load_heard_digests(args.heard)

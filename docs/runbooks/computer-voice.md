@@ -101,12 +101,14 @@ model listens, and short sounds are packed into shared requests:
   --heard "$out/heard-digests.json" --audio-root site/public --out "$out/listen-plan.json"
 ```
 
-Ask the listener for one JSON line per clip naming `name` and non-empty `heard` text, then validate the reply before
-recording any clip as heard (a listener that received no sound aborts at the start and marks nothing heard):
+Ask the listener for one JSON line per clip naming `name`, `heard`, `right` (`"yes"` or `"no"`), and `fault`
+(empty when clean), then validate the reply before recording any clip as heard (a listener that received no sound,
+mismatched text, or a missing/negative verdict marks nothing heard). When a plan has several batches, pass the
+1-based `--batch N` for each batch reply:
 
 ```sh
 .venv/bin/python -m scripts.a1_course.sound check-reply "$out/listen-plan.json" "$out/reply.jsonl" \
-  --heard "$out/heard-digests.json"
+  --heard "$out/heard-digests.json" --batch 1
 ```
 
 Have a fluent speaker listen for natural rhythm and clear questions. Request a fresh take

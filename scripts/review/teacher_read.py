@@ -2486,14 +2486,31 @@ def step_decision(
     sound_sha256: str | None = None,
     completed: Mapping[str, tuple[str | None, str | None]] | None = None,
     teacher_must_count: int | None = None,
+    nothing_repaired: bool | None = None,
+    workflow: dict[str, Any] | None = None,
+    root: Path = ROOT,
 ) -> StepDecision:
     """Decide whether ``step_id`` must run, already settled for this digest, or was ordered too early.
 
+    Prerequisites come from the page's workflow file (``plans/workflow/{a1,life,history}.json``), plus
+    ``review_of_record`` (which requires ``final_read``). Unknown step IDs raise ``ValueError``.
     ``completed`` maps settled step ids to ``(page_fingerprint, sound_sha256)``.
     A changed text fingerprint invalidates text readings and closing steps; a changed sound digest
-    invalidates ``sound``, ``final_read``, and ``review_of_record``. On an A1 lesson, a clean
-    ``teacher_read`` (``teacher_must_count == 0``) on the same digest counts as ``teacher_reread``.
+    invalidates ``sound``, ``final_read``, ``review_of_record``, and ``publish`` on A1 lessons.
+    On an A1 lesson, a clean ``teacher_read`` (``nothing_repaired=True`` or ``teacher_must_count == 0``
+    when no prior repair occurred) on the same digest counts as ``teacher_reread`` and ``teacher_repairs``.
     """
+    if workflow is None:
+        wf_path = workflow_path_for_page(page, root)
+        wf_data, err = _load_json_dict(wf_path, str(wf_path))
+        if err is not None or wf_data is None:
+            raise ValueError(err or f"{page}: cannot load workflow file {wf_path}")
+        workflow = wf_data
+    by_id = _workflow_step_map(workflow)
+    if step_id not in by_id and step_id != "review_of_record":
+        valid = ", ".join([*by_id, "review_of_record"])
+        raise ValueError(f"{page}: unknown workflow step {step_id!r} (valid: {valid})")
+
     fp = normalize_fingerprint(fingerprint) or fingerprint.strip()
     snd = (normalize_fingerprint(sound_sha256) or sound_sha256.strip()) if isinstance(sound_sha256, str) and sound_sha256.strip() else None
     is_a1 = re.fullmatch(r"a1/lesson-\d+", page) is not None
@@ -2504,22 +2521,23 @@ def step_decision(
         norm_snd = (normalize_fingerprint(dsnd) or dsnd.strip()) if isinstance(dsnd, str) and dsnd.strip() else None
         done[sid] = (norm_fp, norm_snd)
 
+    sound_bound = {"final_read", "review_of_record", "publish", "owner_read"}
+
     def _settled(sid: str) -> bool:
         if sid not in done:
             return False
         dfp, dsnd = done[sid]
         if sid == "sound":
             return snd is not None and dsnd == snd
-        if sid in ("teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread"):
-            return dfp == fp
-        if sid in ("final_read", "review_of_record"):
+        if is_a1 and sid in sound_bound:
             return dfp == fp and (snd is None or dsnd == snd)
-        return dfp == fp and (snd is None or dsnd == snd)
+        return dfp == fp
 
     if _settled(step_id):
         return StepDecision("skip", f"{page}: step {step_id!r} already settled for this digest")
 
-    clean_first = is_a1 and teacher_must_count == 0 and _settled("teacher_read")
+    clean_ok = (nothing_repaired is True) if nothing_repaired is not None else (teacher_must_count == 0)
+    clean_first = is_a1 and clean_ok and _settled("teacher_read")
     if clean_first and step_id in ("teacher_repairs", "teacher_reread"):
         return StepDecision(
             "skip",
@@ -2527,23 +2545,42 @@ def step_decision(
         )
 
     missing: list[str] = []
-    if step_id == "teacher_reread":
-        if "teacher_read" not in done or (teacher_must_count == 0 and not _settled("teacher_read")):
+    if step_id == "teacher_repairs":
+        if "teacher_read" not in done:
             missing.append("teacher_read")
-        if teacher_must_count != 0 and not _settled("teacher_repairs"):
+    elif step_id == "teacher_reread":
+        if "teacher_read" not in done or (clean_ok and not _settled("teacher_read")):
+            missing.append("teacher_read")
+        if not clean_ok and not _settled("teacher_repairs"):
             missing.append("teacher_repairs")
     elif step_id == "final_read":
+        raw_needs = by_id[step_id].get("needs")
+        wf_needs = [d for d in raw_needs if isinstance(d, str)] if isinstance(raw_needs, list) else []
         if is_a1 and not _settled("sound"):
             missing.append("sound")
-        if not _settled("ukrainian_check"):
+        if "ukrainian_check" in by_id and not _settled("ukrainian_check"):
             missing.append("ukrainian_check")
-        if not (clean_first or _settled("teacher_reread")):
-            if not _settled("teacher_read") and teacher_must_count in (None, 0):
-                missing.append("teacher_read")
-            else:
-                missing.append("teacher_reread")
-    elif step_id == "review_of_record" and not _settled("final_read"):
-        missing.append("final_read")
+        for dep in wf_needs:
+            if dep == "teacher_reread":
+                if not (clean_first or _settled("teacher_reread")):
+                    if is_a1 and not _settled("teacher_read") and nothing_repaired is not False and teacher_must_count in (None, 0):
+                        missing.append("teacher_read")
+                    else:
+                        missing.append("teacher_reread")
+            elif dep not in missing and not _settled(dep):
+                missing.append(dep)
+    elif step_id == "review_of_record":
+        if not _settled("final_read"):
+            missing.append("final_read")
+    elif is_a1 and step_id in ("sound", "teacher_read", "ukrainian_check"):
+        # On A1, sound, teacher_read, and ukrainian_check may run in any order once the built page exists.
+        pass
+    else:
+        raw_needs = by_id[step_id].get("needs")
+        wf_needs = [d for d in raw_needs if isinstance(d, str)] if isinstance(raw_needs, list) else []
+        for dep in wf_needs:
+            if not _settled(dep):
+                missing.append(dep)
 
     if missing:
         return StepDecision(
@@ -5855,6 +5892,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
             sound_sha = _a1_sound_sha_for_page(args.page, root)
             completed: dict[str, tuple[str | None, str | None]] = {}
             must_count = args.teacher_must_count
+            nothing_repaired_flag: bool | None = None
             if sound_sha is not None:
                 completed["sound"] = (content.fingerprint, sound_sha)
             rec_file = record_path(args.page, root)
@@ -5868,13 +5906,17 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                     if rec_fp is not None:
                         if "teacher_read" in sts or rec_data.get("recorded_at"):
                             completed["teacher_read"] = (rec_fp, None)
-                        for sid in ("ukrainian_check", "teacher_repairs", "teacher_reread"):
-                            if sid in sts:
+                        for sid in sts:
+                            if sid in ("final_read", "publish", "owner_read", "review_of_record"):
+                                completed[sid] = (rec_fp, rec_snd)
+                            elif sid != "sound":
                                 completed[sid] = (rec_fp, None)
-                        if "final_read" in sts:
-                            completed["final_read"] = (rec_fp, rec_snd)
-                    if must_count is None and isinstance(rec_data.get("must"), list):
-                        must_count = len(rec_data["must"])
+                    if args.teacher_must_count is None:
+                        nothing_repaired_flag = _nothing_repaired(args.page, rec_data)
+                        if isinstance(rec_data.get("must"), list):
+                            must_count = len(rec_data["must"])
+                    elif "before_fingerprint" in rec_data:
+                        nothing_repaired_flag = False
             extra = _load_cli_json_object(args.completed_json, "--completed-json")
             if extra is not None:
                 for sid, pair in extra.items():
@@ -5890,6 +5932,8 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 sound_sha256=sound_sha,
                 completed=completed,
                 teacher_must_count=must_count,
+                nothing_repaired=nothing_repaired_flag,
+                root=root,
             )
             print(
                 json.dumps(
