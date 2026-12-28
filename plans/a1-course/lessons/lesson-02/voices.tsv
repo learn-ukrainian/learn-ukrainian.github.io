@@ -1,48 +1,64 @@
-file	text	speaker	original	same	another word	reason	note
-juice	Це сік.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-not-juice	Це не сік.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-no-nina	Ні, це Ні́на.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-dad-not-here	Та́то не тут.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-no-cat-there	Ні, кіт там.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-the-cat	Це кіт!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-not-cat	Це не кіт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-dad-there	Та́то там.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-is-this-oksana	Це Окса́на?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-no-this-is-nina	Ні, це не Окса́на. Це Ні́на.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-is-this-juice	Це сік?	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-yes-juice	Так, це сік.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-a-village	Це село́.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-and-this	А це?	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-a-poppy	Це мак.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-is-this-cat	Це кіт?	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-no-not-cat	Ні, це не кіт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-evening-is-this-juice	Це сік?	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-evening-yes-juice	Так, це сік.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-evening-and-this	А це?	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-not-juice-cat	Це не сік. Це кіт!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-olena-hi	Приві́т!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-guest-hi	Приві́т!	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-olena-juice	Сік?	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-you-yes-please	Так, будь ла́ска!	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-guest-thanks	Дя́кую!	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-olena-offer	Будь ла́ска!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-welcome-thanks	Дя́кую!	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-welcome-reply	Будь ла́ска!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-olena-this-is-mum	Це ма́ма, а це та́то.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-olena-mum-is-here	Ма́ма тут, а та́то там.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-not-oksana	не Окса́на	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-mum-photo	Це ма́ма.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-yes-cat	Так, це кіт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-no-not-poppy	Ні, це не мак.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-a-cinema	Це кіно́.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-no-a-cat	Ні, це кіт.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-mum-here-whole	ма́ма тут	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-conversation-lesson-02-dad-asks	Це Окса́на? Ні, це не Окса́на. Це Ні́на.	computer-Puck and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-conversation-lesson-02-is-this-juice	Це сік? Так, це сік.	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-conversation-lesson-02-picture	Це село́. А це? Це мак.	computer-Leda and computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-conversation-lesson-02-not-a-cat	Це кіт? Ні, це не кіт.	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-conversation-lesson-02-evening	Це сік? Так, це сік. А це? Це не сік. Це кіт!	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-conversation-lesson-02-glass-of-juice	Приві́т! Приві́т! Сік? Так, будь ла́ска! Дя́кую! Будь ла́ска!	computer-Leda and computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-conversation-lesson-02-welcome	Дя́кую! Будь ла́ска!	computer-Puck and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-conversation-lesson-02-olena-parents	Це ма́ма, а це та́то. Ма́ма тут, а та́то там.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—
-metro-word	метро́	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	none exists	Lesson 1 owns the file. Anna Ohoiko’s word was clipped from running speech. The Commons take failed the listening check.
+file	text	speaker	reason	original
+ne	не	computer-Leda	none exists	No free recording of Anna Ohoiko says it alone, and one voice must say не and ні, because two exercises tell them apart by ear.
+ni	ні	computer-Leda	none exists	One voice must say не and ні, because two exercises tell them apart by ear.
+mak	мак	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+kino	кіно́	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+tsina	ціна́	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+nina	Ні́на	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+olena	Оле́на	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+oksana	Окса́на	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+a	а	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+metro-word	метро́	computer-Leda	none exists	Anna Ohoiko’s word was cut from running speech and is clipped.
+hall-nina-voice	Це ма́ма?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
+hall-olena-confirm	Так, це ма́ма.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+guest-dad-guess	Це Окса́на?	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+guest-olena-correct	Ні, це не Окса́на. Це Ні́на.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+juice-nina-juice	Це сік?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
+juice-olena-juice	Так, це сік.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+poppy-nina-first-parcel	Тут мак?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
+poppy-olena-village	Ні, тут село́.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+poppy-nina-next-parcel	А тут?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
+poppy-olena-poppy	Так, тут мак!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+back-door-nina-noise	Це кіт?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
+back-door-olena-dad	Ні, це не кіт. Це та́то!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+cat-nina-find-cat	А кіт тут?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
+cat-olena-window	Ні, там.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+olena-hi	Приві́т!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+guest-hi	Приві́т!	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
+olena-juice	Сік?	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+you-yes-please	Так, будь ла́ска!	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
+guest-thanks	Дя́кую!	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
+olena-offer	Будь ла́ска!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+welcome-thanks	Дя́кую!	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+welcome-reply	Будь ла́ска!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+olena-this-is-mum	Це ма́ма, а це та́то.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+olena-mum-is-here	Ма́ма тут, а та́то там.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+olena-and-nina	Це Оле́на, а це Ні́на.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+this-is-oksana	Це Окса́на.	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+not-oksana	не Окса́на	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+mum-photo	Це ма́ма.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+mum-here-whole	ма́ма тут	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+dad-there	Та́то там.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+cat	Це кіт.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+juice	Це сік.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+a-poppy	Це мак.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+a-village	Це село́.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+a-cinema	Це кіно́.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+yes-cat	Так, це кіт.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+no-not-cat	Ні, це не кіт.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+no-not-poppy	Ні, це не мак.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+not-juice	Це не сік.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+no-nina	Ні, це Ні́на.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+dad-not-here	Та́то не тут.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+no-cat-there	Ні, кіт там.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+no-a-cat	Ні, це кіт.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+not-cat	Це не кіт.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+juice-please	Сік, будь ла́ска.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+conversation-lesson-02-hall	Це ма́ма? Так, це ма́ма.	computer-Gacrux and computer-Leda		One take of the whole conversation. Its lines are cut from it.
+conversation-lesson-02-guest	Це Окса́на? Ні, це не Окса́на. Це Ні́на.	computer-Puck and computer-Leda		One take of the whole conversation. Its lines are cut from it.
+conversation-lesson-02-juice	Це сік? Так, це сік.	computer-Gacrux and computer-Leda		One take of the whole conversation. Its lines are cut from it.
+conversation-lesson-02-poppy	Тут мак? Ні, тут село́. А тут? Так, тут мак!	computer-Gacrux and computer-Leda		One take of the whole conversation. Its lines are cut from it.
+conversation-lesson-02-back-door	Це кіт? Ні, це не кіт. Це та́то!	computer-Gacrux and computer-Leda		One take of the whole conversation. Its lines are cut from it.
+conversation-lesson-02-cat	А кіт тут? Ні, там.	computer-Gacrux and computer-Leda		One take of the whole conversation. Its lines are cut from it.
+conversation-lesson-02-glass-of-juice	Приві́т! Приві́т! Сік? Так, будь ла́ска! Дя́кую! Будь ла́ска!	computer-Leda and computer-Gacrux		One take of the whole conversation. Its lines are cut from it.
+conversation-lesson-02-welcome	Дя́кую! Будь ла́ска!	computer-Puck and computer-Leda		One take of the whole conversation. Its lines are cut from it.

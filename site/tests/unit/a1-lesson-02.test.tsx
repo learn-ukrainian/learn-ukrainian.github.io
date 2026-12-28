@@ -33,7 +33,7 @@ const played = () => play.mock.calls.map(([clip]) => clip.url.split('/').pop());
 const file = (url: string) => url.split('/').pop();
 const blocks = lesson.parts.flatMap((part) => part.blocks);
 const cells = blocks.flatMap((block) => ('table' in block ? block.table.flat() : []));
-const prose = [lesson.cover.lead, ...lesson.cover.text, ...blocks.flatMap((block) => ('p' in block ? [block.p] : [])), ...cells];
+const prose = [lesson.cover.lead, ...lesson.cover.text, ...blocks.flatMap((block) => ('p' in block ? [block.p] : 'pictures' in block ? block.pictures.flatMap(({ caption }) => caption ?? []) : [])), ...cells];
 const buttons = prose.flatMap((text) => parseProse(text, lesson.sounds, soundsForEveryText(lesson))).filter((token): token is Extract<ProseToken, { type: 'sound' }> => token.type === 'sound');
 
 beforeEach(() => { document.documentElement.dataset.chromeLocale = 'en'; play.mockClear(); });
@@ -46,16 +46,21 @@ describe('A1 lesson 2: words and voices', () => {
     expect(example?.sound.url).toBe('/audio/a1/lesson-02/mum-here-whole.mp3');
   });
 
-  test('defect class: the replay skips a turn or the evening plays the earlier conversation', () => {
+  test('defect class: the replay skips a turn or plays another conversation', () => {
+    // A picture may stand between two tables of one conversation. Then the replay belongs to the last table.
+    let before: string[][] = [];
     const scenes = blocks.flatMap((block) => {
       if ('table' in block && !block.head && block.table[0][1].startsWith('{')) {
-        return [{ whole: block.conversation, lines: block.table.map(([, line]) => lesson.sounds[line.slice(1, -1)]) }];
+        const rows = [...before, ...block.table];
+        before = block.conversation ? [] : rows;
+        return block.conversation ? [{ whole: block.conversation, lines: rows.map(([, line]) => lesson.sounds[line.slice(1, -1)]) }] : [];
       }
       if ('exercise' in block && block.exercise.kind === 'talk') {
         return [{ whole: block.exercise.conversation, lines: (block.exercise.exchanges ?? []).map(({ audioUrl, text }) => ({ url: audioUrl, text })) }];
       }
       return [];
     });
+    expect(before).toEqual([]);
     expect(scenes).toHaveLength(8);
     const used = new Set<string>();
     for (const { whole, lines } of scenes) {
@@ -121,8 +126,7 @@ describe('A1 lesson 2: words and voices', () => {
     const automatic = blocks.flatMap((block) => 'exercise' in block ? soundsForBlock(block, soundsForEveryText(lesson)!) : []);
     const used = new Set([...strings(blocks), ...buttons.map(({ sound }) => sound.url), ...automatic.map(({ url }) => url)]);
     expect(files.filter((name) => !used.has(`/audio/a1/lesson-02/${name}`))).toEqual([]);
-    const names = { anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', podorozhi: 'Alla Nedashkivska and Olena Sivachenko', computer: 'computer-made voice' };
-    const licences = { halia: 'licenses/by/3.0/us/', zhenia: 'licenses/by/3.0/us/', podorozhi: 'licenses/by-nc-nd/4.0/' };
+    const names = { anna: 'Anna Ohoiko', podorozhi: 'Alla Nedashkivska and Olena Sivachenko', computer: 'computer-made voice' };
     for (const { voice: speaker, source } of Object.values(recordings)) {
       const voice = speaker.split('-')[0] as keyof typeof names;
       const credit = lesson.credits.text.find((text) => text.includes(names[voice]));
@@ -133,7 +137,7 @@ describe('A1 lesson 2: words and voices', () => {
           expect(source).toBe('https://ai.google.dev/gemini-api/docs/speech-generation');
           for (const name of speaker.split(' and ')) expect(credit, speaker).toContain(name.slice('computer-'.length));
         } else {
-          expect(credit, source).toContain(licences[voice]);
+          expect(credit, source).toContain('licenses/by-nc-nd/4.0/');
         }
       }
     }
@@ -400,9 +404,14 @@ describe('A1 lesson 2: every exercise can be solved, explains a mistake and play
   });
 });
 
-test('defect class: at night the picture on the wall loses the red flowers the text speaks of', () => {
-  const [wall] = blocks.flatMap((block) => ('scene' in block && 'night' in block.scene ? [block.scene] : []));
-  expect(wall.day.alt).toContain('poppies');
-  expect(wall.night.alt).toContain('poppies');
-  expect(wall.night.src).toBe(wall.day.src);
+test('defect class: a picture gives the answer away before the learner has met the line that says it', () => {
+  const place = (part: (block: (typeof blocks)[number]) => boolean) => blocks.findIndex(part);
+  const shows = (what: RegExp) => place((block) => 'pictures' in block && block.pictures.some(({ alt }) => what.test(alt)));
+  const says = (key: data.Key) => place((block) => 'table' in block && block.table.some(([, line]) => line === `{${key}}`));
+  for (const [key, picture] of [
+    ['poppy-olena-village', /windmill/], ['poppy-olena-poppy', /red poppy/], ['back-door-olena-dad', /brushing a boot/], ['cat-olena-window', /asleep/],
+  ] as const) {
+    expect(says(key), key).toBeGreaterThan(-1);
+    expect(shows(picture), key).toBeGreaterThan(says(key));
+  }
 });

@@ -198,3 +198,27 @@ Each replay uses the same take as its individual lines. Nina speaks with Gacrux,
 | — | \| You \| Будь ла́ска! \| You’re welcome! \| |
 | People read the single words and the phrases in the word list. Anna Ohoiko of Ukrainian Lessons reads most of them. They come from her pages about essential words and phrases (“Thank you!”, “Please”, “You’re welcome!”, “yes”, “Hi!”), places (“there”, village, “here”, metro, bank), food (juice), language (“this”), family (mum, dad), the seasons (summer) and animals (cat). The letter videos are hers too. | People read the words and phrases in the word list. Anna Ohoiko of Ukrainian Lessons reads most of them. They come from her pages about essential words and phrases (“Thank you!”, “Please”, “You’re welcome!”, “yes”, “Hi!”), places (“there”, village, “here”, bank), food (juice), language (“this”), family (mum, dad), the seasons (summer) and animals (cat). The letter videos are hers too. |
 | Some of the sentences are read by three computer-made voices from Google Gemini, called Leda, Zephyr and Puck. | The conversations use computer-made voices from Google Gemini. Leda speaks for Olena, tells the story and reads your reply at the door. Gacrux is Nina and reads your lines at Olena’s table. Puck is Dad and the man at the door. Zephyr reads the café order. Leda also reads the word for the metro. |
+
+## Edition 1.1: the scenes that the owner chose
+
+The owner of the course chose the six scenes of the first visit. `plan.md` has them with their models and now says the same as the page, so the two lists of corrections above are settled.
+
+| Place | Before | Now | Why |
+| --- | --- | --- | --- |
+| Before the first scene | це, а, тут and там were explained after the lines | The four words stand first, це also as “that” and “it” | First the pieces, then the whole. The English of the scenes says “that” and “it”. |
+| 1, the hall | Both parents stood in the hall, and Olena introduced them. | A photograph with its line, a voice from the next room, and a picture of the house | Nina asks about something she doesn’t know. |
+| 4, Dad | He asked in front of Nina. | He asks Olena alone, then goes in to say hello. | Nobody asks about a guest in her presence. |
+| 4, the comparison | “Is this Oksana?”, “This is Oksana.” | “Is that Oksana?”, “That’s Oksana.” | The question is Dad’s, and the pair stays parallel. |
+| 4, the glass | Nina looked at a glass of juice. | A dark jug | She can’t see what is in it. |
+| 4, the picture on the wall | «Це село́. А це? Це мак.» | Three wrapped paintings: «Тут мак?» «Ні, тут село́.» «А тут?» «Так, тут мак!» | Both saw the picture on the wall. Only Olena knows the ribbons. |
+| 4, «Це не сік» | “if they mistake your coffee for juice” | Dad’s wrong name and Olena’s correction | The learner has just heard it. |
+| Exercise 8, question 3 | A joke about a poppy | A noise at the back door. The answer «Ні, це не кіт.» stays. | Now the question is real. All three reasons are new. |
+| After exercise 8 | «Це кіт?» «Ні, це не кіт.» | «Це та́то!» follows, and the picture shows Dad with his boot. | The learner finds out who it was. |
+| 5, the evening | Four lines about juice and a cat beside the glass | Pictures with captions, then «А кіт тут?» «Ні, там.» | The old lines repeated part 4. |
+| Exercise 11 | Questions about Olena’s first answer and the thing named last | Questions about the house, the drink and the sleeper outside. The answers ма́ма, сік and кіт stay. | Those lines are gone. |
+| Buttons for a whole conversation | Above the lines | Below the lines | The learner hears each line alone first. |
+| Voices | Anna Ohoiko, two people of the Shtooka Project and four computer voices | Anna Ohoiko, Leda, Gacrux and Puck | All other recordings were older ones. |
+
+- The two captions have a sound button, because every Ukrainian phrase on the page has one. Leda reads them. They belong to no conversation.
+- The print of the windmill is gone with the picture on the wall. Its poppies would have fitted «Тут мак?» as well. The small village painting has a windmill after the same decorated egg and no poppies.
+- `make_lines.py` is gone. It made lines that no lesson plays any more.
