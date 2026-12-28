@@ -56,6 +56,12 @@ def test_a_person_needs_no_row_and_a_right_row_passes(site: Path) -> None:
     assert faults(site) == []
 
 
+def test_a_declared_join_fails_even_without_digital_silence(site: Path) -> None:
+    """A crossfade can hide a join from the waveform check, but the register still names it."""
+    recordings.write_register(site / "recordings.tsv", [row(HELLO, HELLO.encode(), way="joined")])
+    assert any(HELLO in fault for fault in faults(site))
+
+
 def test_a_computer_recording_without_a_row_is_refused(site: Path) -> None:
     recordings.write_register(site / "recordings.tsv", [])
     (found,) = faults(site)
@@ -70,7 +76,7 @@ def test_a_new_recording_under_an_old_name_is_refused(site: Path) -> None:
     assert HELLO in found and "is not the recording" in found
 
 
-@pytest.mark.parametrize("model", ["unknown", "", " "])
+@pytest.mark.parametrize("model", ["unknown", " Unknown ", "", " "])
 def test_a_recording_whose_model_is_not_known_is_refused(site: Path, model: str) -> None:
     recordings.write_register(site / "recordings.tsv", [row(HELLO, HELLO.encode(), model=model)])
     (found,) = faults(site)

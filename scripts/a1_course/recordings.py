@@ -60,27 +60,36 @@ def write_register(path: Path, rows: Iterable[Row]) -> None:
 
 
 def register_faults(page: Page, about: dict[str, dict[str, str]], dist: Path, register: Path) -> list[Fault]:
+    return checked_register(page, about, dist, register)[1]
+
+
+def checked_register(
+    page: Page, about: dict[str, dict[str, str]], dist: Path, register: Path
+) -> tuple[dict[str, Row], list[Fault]]:
     """``about`` comes from ``sound.sources``. Checks the computer recordings that the page plays and every row of the
     lesson's own folder. Recordings by people need no row."""
     try:
         rows = read_register(register)
-    except ValueError as error:
-        return [Fault(page.lesson, register.name, str(error))]
+    except (OSError, ValueError) as error:
+        return {}, [Fault(page.lesson, register.name, f"cannot read the register, so repair {register.name} ({error})")]
     files = [address.removeprefix("/") for address in played(page)]
     computer = {file for file in files if str(about.get(Path(file).stem, {}).get("source")) in COMPUTER_SOURCES}
     faults = [
-        Fault(page.lesson, f"/{file}", f"is in a computer-made voice and has no row in {register.name}")
+        Fault(page.lesson, f"/{file}", f"is in a computer-made voice and has no row in {register.name}, so add its recording details")
         for file in sorted(computer - rows.keys())
     ]
     own = {file for file in rows if file.startswith(f"audio/a1/lesson-{page.lesson:02d}/")}
     for file in sorted(own | computer & rows.keys()):
-        if rows[file]["model"].strip() in ("", UNKNOWN):
-            faults.append(Fault(page.lesson, f"/{file}", f"its row in {register.name} names no model"))
+        row = rows[file]
+        if row["model"].strip().lower() in ("", UNKNOWN):
+            faults.append(Fault(page.lesson, f"/{file}", f"its row in {register.name} names no model, so identify the model or replace the take"))
+        if row["way"].strip() not in {"list", "phrase", "conversation"}:
+            faults.append(Fault(page.lesson, f"/{file}", f"the register gives way “{row['way']}”, so use one unbroken take and enter its way"))
         if not (dist / file).is_file():
-            faults.append(Fault(page.lesson, f"/{file}", f"has a row in {register.name}, but the file is gone"))
+            faults.append(Fault(page.lesson, f"/{file}", f"has a row in {register.name}, but the file is gone, so restore it or remove the obsolete row"))
         elif rows[file]["sha256"] != _sha256(dist / file):
-            faults.append(Fault(page.lesson, f"/{file}", f"is not the recording of its row in {register.name}"))
-    return faults
+            faults.append(Fault(page.lesson, f"/{file}", f"is not the recording of its row in {register.name}, so restore the take or register the replacement"))
+    return rows, faults
 
 
 def take_rows(take: dict[str, Any], public: Path) -> tuple[list[Row], list[str]]:

@@ -159,7 +159,7 @@ def run(
     course = SimpleNamespace(table={"lessons.tsv": [row], "words.tsv": table}.__getitem__, LETTERS=["маотук"])
     places = ["--dist", str(tmp_path / "dist"), "--data", str(tmp_path / "data"), "--receipt-dir", str(tmp_path)]
     names = [] if whole else ["sound_faults", "lesson_faults", "conversation_faults", "link_faults"]  # they have own tests
-    elsewhere = {name: lambda *_: [] for name in names}
+    elsewhere = {name: lambda *_, **_options: [] for name in names}
     with patch.multiple(check, tables=lambda: course, **elsewhere):
         code = check.main(places)
     return code, capsys.readouterr().out
@@ -436,6 +436,37 @@ def test_the_command_refuses_a_computer_recording_of_an_unnamed_model(
         code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS))
     assert code == 1
     assert f"{SOUND}: is in a computer-made voice and has no row" in out
+
+
+@pytest.mark.site_toolchain
+def test_every_word_aloud_checks_phrases_and_only_excuses_named_words(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The same words heard elsewhere cannot excuse a silent phrase, even with a print-only sentence in voices.tsv."""
+    data = tmp_path / "data/lesson-01"
+    source = data / "lesson.ts"
+    lesson_data = """
+        export const lesson = {
+          number: 1, everyWordAloud: true, sounds: {},
+          cover: { lead: 'Це сік.', text: ['мак'] }, parts: []
+        };
+    """
+
+    def prepare(receipt: dict) -> None:
+        source.write_text(lesson_data, encoding="utf-8")
+        (tmp_path / "lesson-01/voices.tsv").write_text(
+            "file\ttext\tspeaker\toriginal\n\tмак\tno recording\twrong stress\n\tЦе сік.\tno recording\tno take\n",
+            encoding="utf-8",
+        )
+
+    code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS), change=prepare)
+    assert code == 1 and "Це сік." in out and "cover" in out
+    assert "1 fault(s)" in out and "cover, text: “мак”" not in out
+    source.write_text(lesson_data.replace("everyWordAloud: true", "everyWordAloud: false"), encoding="utf-8")
+    page = read_page(tmp_path / "dist/preview/a1-lesson-01/index.html", 1)
+    silent: list[dict] = []
+    sound.sources(page, source, check.SITE, silent)
+    assert not silent
 
 
 def test_the_command_checks_sound_and_links(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

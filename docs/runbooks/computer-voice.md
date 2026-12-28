@@ -3,20 +3,26 @@
 ## 1. When to use a computer voice
 
 Keep the human recordings. Try Anna Ohoiko’s recordings first, then Wikimedia Commons.
-Use a computer voice only for a whole line with no suitable recording by a person.
-For a missing single word, follow the [course rules](../../plans/a1-course/README.md)
-for words left in print. The site plays static MP3s.
+Use a computer voice for a whole line or phrase when no suitable human recording is available.
+For a single word, put its file stem, exact stressed text and computer speaker in the lesson’s
+`voices.tsv`. Give the reason in `original` or `reason` using `none exists`, `wrong stress` or
+`unclear vowel`. The word needs the same sound run as a line and measured vowels in its receipt.
+The [course rules](../../plans/a1-course/README.md) cover words left in print.
 
-## 2. Order the lines together
+## 2. Order a whole conversation
 
 Use [Google Gemini speech generation](https://ai.google.dev/gemini-api/docs/speech-generation)
-with `gemini-3.8-flash-lite-tts`. The [A1 cast and style instructions](../../plans/a1-course/README.md#computer-voices)
+with `gemini-3.8-flash-tts` for two speakers in one take. Use `gemini-3.8-flash-lite-tts`
+for a standalone phrase or word. The two older preview models retire on 30 January 2027.
+Use the current models for every new order. The [A1 cast and style instructions](../../plans/a1-course/README.md#computer-voices)
 apply across lessons. Keep each person’s voice even when two people say the same words.
 Never use HolosTTS for A1. The old lesson 2 generator reproduces a previous edition only.
 Have the owner hear a sample before adding a new voice to the cast.
 
-Read the lesson’s exported `recordings`. Send the recording coordinator one UTF-8
-`lines.json` array with one object per destination. Use these six fields.
+Read the lesson’s exported `recordings`. Send the coordinator each conversation as one
+ordered scene, with both speakers and their voices. Keep every turn in the same request.
+For standalone recordings send a UTF-8 `lines.json` array with one object per destination.
+Use these six fields for each line.
 
 | Field | What to send |
 | --- | --- |
@@ -28,13 +34,13 @@ Read the lesson’s exported `recordings`. Send the recording coordinator one UT
 | `text` | Exact `uk` value, including combining acute accents, apostrophes and punctuation |
 
 Check every destination against its play button. Keep the existing file names.
-A question and its answer on one button stay together. For identical text, voice and
-style, request one take and list every destination. Ask the coordinator to keep completed
+A question and its answer on one button stay together. A button that repeats a turn uses
+the same file as that turn. Ask the coordinator to keep completed
 takes when resuming an order. Check the first take for the right words, accent and
 expression before spending the rest of the batch. Stop if the voice reads the instructions.
 
-Use one continuous take for the whole line. You can cut a line from a longer recording.
-Never join separate recordings to make a sentence. For a reading exercise, play the
+Cut each line from the same raw take at the pauses between turns. Keep each phrase
+in a single file. Never join separate recordings to make a sentence. For a reading exercise, play the
 complete answer after the learner responds so the recording cannot give it away.
 
 ## 3. Prepare the files and credits
@@ -43,6 +49,21 @@ Match the existing mono MP3 settings and the median speech level in each lesson.
 Use `ffprobe` for the format and `scripts.a1_course.sound.measure` for the level, wait,
 length and edges. Keep quiet space at both ends so the first and last sounds survive.
 Put the files in `site/public/audio/a1/lesson-NN/`.
+
+Fill `plans/a1-course/recordings.tsv` after installing the MP3s. For a conversation, use
+the coordinator’s `recorded.jsonl` with the raw take’s name, model, date (`at`), SHA-256,
+`way` set to `one take`, voices, scene and lines. Each line gives its file stem, speaker
+and style. Select the take you used, for example
+
+```sh
+.venv/bin/python -m scripts.a1_course.recordings add recorded.jsonl --take lesson-04-shop-1.wav
+```
+
+The command records `conversation` and the same raw checksum on every line of that take.
+For each standalone file add the site-relative path, MP3 SHA-256, model, voice, date,
+`phrase` or `list`, instruction and raw SHA-256 in the register’s column order.
+Replace the row when you replace the file. Check the names with
+`.venv/bin/python -m scripts.a1_course.recordings list`.
 
 In `lesson.ts`, set `voice` to `computer-` followed by the voice name and `source` to
 `https://ai.google.dev/gemini-api/docs/speech-generation`. Update any matching

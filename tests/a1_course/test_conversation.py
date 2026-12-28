@@ -10,7 +10,7 @@ import pytest
 
 from scripts.a1_course import conversation
 from scripts.a1_course.page import Page
-from scripts.a1_course.sound import RATE
+from scripts.a1_course.sound import GEMINI, RATE
 from tests.a1_course.test_check import island
 from tests.a1_course.test_lesson import NEW, built, button, play, row
 
@@ -45,6 +45,39 @@ def test_a_whole_conversation_passes(tmp_path: Path) -> None:
     about = {"a": said(ASKS), "b": said(SAYS, GACRUX), "c": said("Мене́ зва́ти …", PUCK)}
     body = table(row("Olena", "a", ASKS), row("Nina", "b", SAYS)) + box(("Olena", "a", ASKS), ("You", "c", "Мене́ зва́ти …"))
     assert rules(tmp_path, body, **about) == []
+
+
+def test_a_phrase_cannot_play_as_separate_words(tmp_path: Path) -> None:
+    """Two word buttons in prose or a translation cell cannot stand in for one phrase."""
+    phrase = f"{button('a', 'Хто')} {button('b', 'там?')}"
+    body = f"<p>{phrase}</p><table><tr><td>{phrase}</td><td>Who?</td></tr></table>"
+    body += f"<p class='row'>{phrase}</p><p>{button('a', 'Хто')}! {button('b', 'там')}!</p>"
+    body += f"<p>{button('a', 'Хто')}, {button('b', 'там')}</p>"
+    assert [rule for rule, _ in rules(tmp_path, body)] == ["row", "row"]
+
+
+def test_the_whole_conversation_uses_one_take_and_repeats_its_file(tmp_path: Path) -> None:
+    """A list, a lone phrase, a different take or a different file on a repeat button must fail."""
+    about = {"a": said(ASKS, source=GEMINI), "b": said(SAYS, PUCK, source=GEMINI), "c": said(ASKS, source=GEMINI)}
+    body = box(("Olena", "a", ASKS), ("You", "b", SAYS))
+    page = built(tmp_path, body + button("a", ASKS))
+    take = {"way": "conversation", "raw_sha256": "a" * 64}
+    a, b = [play(name, "")["url"][1:] for name in "ab"]
+    register = {a: take, b: take}
+
+    def check() -> list[str]:
+        return [rule for rule, _, _ in conversation.all_faults(page, about, tmp_path, register)]
+
+    assert check() == []
+    for way in ("list", "phrase"):
+        register[b] = {**take, "way": way}
+        assert check() == ["take"]
+    register[b] = {**take, "raw_sha256": "b" * 64}
+    assert check() == ["take"]
+    about["b"]["source"] = "human"
+    assert check() == []
+    page = built(tmp_path, body + button("c", ASKS))
+    assert check() == ["repeat"]
 
 
 @pytest.mark.parametrize("speaker", ["Olena", "You"])
@@ -116,6 +149,17 @@ def test_the_learner_and_the_partner_have_two_voices(tmp_path: Path) -> None:
     assert rules(tmp_path, body, a=said(ASKS), b=said(SAYS, ZEPHYR)) == []
     found = rules(tmp_path, body, a=said(ASKS), b=said(SAYS))
     assert found == [("shared", "You and Olena speak with the same voice: computer-Leda")]
+
+
+def test_repeating_a_partner_does_not_change_the_learners_pitch(tmp_path: Path) -> None:
+    """A partner's high voice must not count as a jump in the learner's own low voice."""
+    for name, hz in (("a", 300), ("b", 120), ("c", 135)):
+        tone(tmp_path / play(name, "")["url"][1:], hz)
+    body = box(("Olena", "a", ASKS), ("You", "a", ASKS), ("You", "b", SAYS), ("You", "c", "Ти де?"))
+    about = {"a": said(ASKS), "b": said(SAYS, PUCK), "c": said("Ти де?", PUCK)}
+    assert rules(tmp_path, body, **about) == []
+    tone(tmp_path / play("c", "")["url"][1:], 300)
+    assert [rule for rule, _ in rules(tmp_path, body, **about)] == ["pitch"]
 
 
 def order(*lines: tuple[str, str]) -> str:
@@ -218,10 +262,10 @@ def test_known_faults_are_printed_until_there_are_more_or_none(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Defect class: a fault of today turns main red, one more hides behind it, or a repaired lesson stays on the list."""
-    monkeypatch.setattr(conversation, "KNOWN_FAULTS", {3: ("2026-12-27", "waits for a take", {"silent": 2})})
+    monkeypatch.setattr(conversation, "KNOWN_FAULTS", {3: ("2026-12-27", "waits for a take", {"silent": 2}, "1.0")})
 
-    def check(*rows: str, number: int = 3) -> tuple[int, str]:
-        page: Page = built(tmp_path, table(*rows), number)
+    def check(*rows: str, number: int = 3, version: str = "1.0") -> tuple[int, str]:
+        page: Page = built(tmp_path, table(*rows) + f"<small data-page-version><span>Version {version} ·</span></small>", number)
         faults = conversation.conversation_faults(page, {"a": said(ASKS)}, tmp_path)
         return len(faults), capsys.readouterr().out
 
@@ -233,6 +277,7 @@ def test_known_faults_are_printed_until_there_are_more_or_none(
     count, out = check(row("Olena", "a", ASKS))
     assert count == 0 and "lesson 3 has no such faults any more: take it off KNOWN_FAULTS" in out
     assert check(one, number=NEW) == (1, "")
+    assert check(one, version="1.1")[0] == 1
 
 
 def test_the_list_of_known_faults_gets_no_new_lesson() -> None:

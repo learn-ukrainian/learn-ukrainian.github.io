@@ -190,6 +190,50 @@ def test_silent_or_short_recording_does_not_make_its_neighbour_too_loud(
     assert "voda.mp3:" not in found
 
 
+def test_a_computer_word_needs_a_reason_and_measured_vowels(
+    tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A computer word with a reason for rejecting the human take passes only with its own sound measurements."""
+    path = tmp_path / "voices.tsv"
+    path.write_text(VOICES + "kava\tка́ва\tcomputer-Leda\twrong stress\t—\t—\n", encoding="utf-8")
+    about = {"kava": {"source": GEMINI, "voice": "computer-Leda", "uk": "ка́ва"}}
+    reasons = sound.word_reasons(path, about)
+    page = read(tmp_path, PAGE.format(more=GEMINI_CREDIT))
+    monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (says(text) for _, text in rows))
+    facts = sound.listen(page, tmp_path, {}, about)
+    address = "/audio/a1/lesson-01/kava.mp3"
+    assert any(f.place == address for f in sound.sound_faults(page, tmp_path, facts, about, [], reasons=reasons))
+    facts[address]["vowels"] = [[1, 5.0, 10.0]]
+    assert not any(f.place == address for f in sound.sound_faults(page, tmp_path, facts, about, [], reasons=reasons))
+    path.write_text(VOICES + "kava\tвода́\tcomputer-Leda\twrong stress\t—\t—\n", encoding="utf-8")
+    reasons = sound.word_reasons(path, about)
+    assert any(f.place == address for f in sound.sound_faults(page, tmp_path, facts, about, [], reasons=reasons))
+
+
+def test_internal_silence_is_measured_once_per_file(
+    tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A join inside a file must fail even when the file has the same name as a previously checked whole take."""
+    page = read(tmp_path, PAGE.format(more=""))
+    monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (says(text) for _, text in rows))
+    facts = sound.listen(page, tmp_path, {}, {})
+    address = "/audio/a1/lesson-01/kava.mp3"
+    assert facts[address]["gap_ms"] == 0
+    with monkeypatch.context() as patch:
+        patch.setattr(sound, "measure", lambda path: pytest.fail("decoded the same recording again"))
+        assert sound.listen(page, tmp_path, facts, {}) == facts
+    path = folder / "kava.mp3"
+    with wave.open(str(path), "rb") as source:
+        samples = source.readframes(source.getnframes())
+        params = source.getparams()
+    with wave.open(str(path), "wb") as target:
+        target.setparams(params)
+        target.writeframes(samples + samples)
+    renewed = sound.listen(page, tmp_path, facts, {})
+    assert renewed[address]["gap_ms"] >= 20
+    assert any(f.place == address and "silence" in f.reason for f in sound.join_faults(page, tmp_path, renewed))
+
+
 @pytest.mark.parametrize(
     ("change", "reason"),
     [
@@ -881,7 +925,7 @@ def test_a_waiting_lesson_fails_as_soon_as_it_changes(
     monkeypatch.setattr(check, "said_faults", lambda *_: [fault])
     for other in ("course_faults", "text_faults", "exercise_faults", "ukrainian_faults", "sound_faults", "lesson_faults",
                   "link_faults"):  # fmt: skip
-        monkeypatch.setattr(check, other, lambda *_: [])
+        monkeypatch.setattr(check, other, lambda *_, **_options: [])
     now = check.fingerprint(1, tmp_path, tmp_path / "data", tmp_path)
     monkeypatch.setattr(check, "WAITING", {1: ("#1", now, {"voda.mp3": "says “вада”"})})
     if changed:

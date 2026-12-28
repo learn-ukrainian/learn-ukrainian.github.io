@@ -123,6 +123,12 @@ def test_silence_is_wrong() -> None:
     assert judge("кит", fact("", "кит"), None) == (["says nothing, not “кит”"], [])
 
 
+def test_a_single_word_without_y_or_i_still_gets_vowel_measurements() -> None:
+    """The computer-word receipt needs measured vowels even when the word has neither и nor і."""
+    measured = hear(answers("кава"), vowel(600, 1500), "ка́ва", VOCABULARY, BLANK)
+    assert [position for position, *_ in measured["vowels"]] == [1, 3]
+
+
 def test_an_unclear_sound_goes_to_a_person() -> None:
     """Defect class: a recording between two words stops the lesson, or nobody hears of it."""
     unclear = hear(answers("лист", {1: ("і", 0.7)}), numpy.zeros(16000), "лист", VOCABULARY, BLANK) | {"stress": []}

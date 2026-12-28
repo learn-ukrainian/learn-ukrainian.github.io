@@ -56,10 +56,10 @@ def _voices(page: Page, about: dict[str, dict[str, str]]) -> Iterator[tuple[str,
             yield name, f"“{item.get('voice')}” is no voice of the course ({', '.join(GOOGLE_VOICES)})"
 
 
-def lesson_faults(page: Page, about: dict[str, dict[str, str]]) -> list[Fault]:
+def lesson_faults(page: Page, about: dict[str, dict[str, str]], *, allow_known: bool = True) -> list[Fault]:
     """With ``about`` from ``sound.sources``, print notes for allowed gaps and repaired entries and return excess gaps."""
     found = {"joined": [*_joined(about)], "voice": [*_voices(page, about)]}
-    known, faults = KNOWN_GAPS.get(page.lesson, {}), []
+    known, faults = (KNOWN_GAPS.get(page.lesson, {}) if allow_known else {}), []
     for rule, gaps in found.items():
         rows = [Fault(page.lesson, place, reason) for place, reason in gaps]
         if len(rows) > known.get(rule, 0):
@@ -67,6 +67,8 @@ def lesson_faults(page: Page, about: dict[str, dict[str, str]]) -> list[Fault]:
         else:
             for row in rows:
                 print(f"known gap, waits for {TICKET}: {row}")
+            if any(found.values()) and len(rows) < known.get(rule, 0):
+                print(f"lesson {page.lesson}: lower KNOWN_GAPS for {rule} to {len(rows)}, {TICKET}")
     if known and not any(found.values()):
         print(f"lesson {page.lesson} has no gaps any more: take it off KNOWN_GAPS, {TICKET}")
     return faults
