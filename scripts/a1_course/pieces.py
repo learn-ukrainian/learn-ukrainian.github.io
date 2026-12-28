@@ -9,27 +9,43 @@ the lines. When every lesson has the switch, delete ``SWITCH`` and check them al
 from __future__ import annotations
 
 import re
+from collections import Counter
 from collections.abc import Iterator
+from functools import cache
+from typing import Any
 
 from scripts.a1_course.page import CYRILLIC, Component, Fault, Page
-from scripts.a1_course.sound import _letters, _said
+from scripts.a1_course.sound import _letters
 
 SWITCH = "[data-lines-first]"
 WHOLE = "WholeConversation"
-Key = tuple[str, bool]
+Sentences = tuple[tuple[str, bool], ...]  # the words of each sentence, and whether it asks
 
 
-def _key(text: str) -> Key:
-    """The same words. A question and a statement are two lines."""
-    return _said(text), "?" in text
+def _split(text: str) -> list[str]:
+    return [part for part in re.split(r"(?<=[.!?…])\s+", text) if CYRILLIC.search(part)]
 
 
-def _buttons(page: Page, places: dict[int, int]) -> dict[Key, float]:
-    """The first sound button of each line, in the text or in an exercise. A talk has those of its lines below its own."""
+def _key(text: str) -> Sentences:
+    """The same line has the same words in the same sentences, and the same ones ask."""
+    return tuple((_letters(sentence), "?" in sentence) for sentence in _split(text))
+
+
+def _shown(props: dict[str, Any]) -> list[str]:
+    """The lines that an exercise shows and plays: those of a talk, and the tiles for matching, ordering and sorting."""
+    lines = [line.get("text") or "" for line in props.get("exchanges") or [] if line.get("audioUrl")]
+    sounds = props.get("sounds")
+    if not isinstance(sounds, dict):
+        return lines
+    tiles = [pair["left"] for pair in props.get("pairs") or []] + (props.get("items") or [])
+    tiles += [word["text"] for group in (props.get("groups") or {}).values() for word in group]
+    return lines + [tile for tile in tiles if isinstance(tile, str) and sounds.get(tile)]
+
+
+def _buttons(page: Page, places: dict[int, int]) -> dict[Sentences, float]:
+    """The first place of each line with a sound button. The lines of a talk stand below its own button."""
     found = [(float(places[id(button)]), button.get_text()) for button in page.soup.select("main button[data-say]")]
-    for part in page.components:
-        lines = part.props.get("exchanges") or [] if part.name == "DialogueBox" else []
-        found += [(places[id(part.html)] + 0.5, str(line.get("text") or "")) for line in lines if line.get("audioUrl")]
+    found += [(places[id(part.html)] + 0.5, line) for part in page.components for line in _shown(part.props)]
     return {_key(text): at for at, text in sorted(found, reverse=True)}
 
 
@@ -47,35 +63,32 @@ def _talk(part: Component) -> list[str]:
     return [str(line.get("text") or "") for line in lines if part.props.get("conversation") or line.get("audioUrl")]
 
 
-def _sentences(text: str) -> list[str]:
-    return [sentence for sentence in re.split(r"(?<=[.!?…])\s+", text) if _said(sentence)]
-
-
-def _tokens(sentences: list[str]) -> list[Key]:
-    return [(word, "?" in sentence) for sentence in sentences for word in _letters(sentence).split()]
-
-
-def _lines(whole: Component, before: list[str]) -> Iterator[tuple[str, bool]]:
+def _lines(whole: Component, before: list[str]) -> list[tuple[str, bool]]:
     """Each line of a whole conversation, and whether it stands before the button: in a table, or for a talk among the lines
     of the exercise. The recording is read once from left to right. A line is one or more whole sentences of it and is used
-    up when it matches, so “Де сік?” does not stand for a later “Сік.”. What is left over is a missing line."""
+    once, so “Де сік?” does not stand for a later “Сік.”. What no choice of lines covers is a missing line."""
     recording = whole.props if whole.name == WHOLE else whole.props.get("conversation") or {}
     lines = before if whole.name == WHOLE else _talk(whole)
-    said = [str(recording["text"])] if recording.get("text") else _talk(whole)
-    left = [sentence for text in said for sentence in _sentences(text)]
-    rows = [(line, _tokens(_sentences(line))) for line in lines]
-    rows.sort(key=lambda row: -len(row[1]))
-    while left:
-        for row in rows:
-            size = next((n for n in range(1, len(left) + 1) if _tokens(left[:n]) == row[1]), 0)
-            if size:
-                rows.remove(row)
-                yield row[0], True
-                break
-        else:
-            size = 1
-            yield left[0], False
-        left = left[size:]
+    said = [part for text in ([str(recording["text"])] if recording.get("text") else _talk(whole)) for part in _split(text)]
+    spoken = _key("\n".join(said))
+    texts = {_key(line): line for line in lines}
+    keys = list(texts)
+    count = Counter(map(_key, lines))
+
+    @cache
+    def read(at: int, left: tuple[int, ...]) -> tuple[int, tuple[tuple[str, bool], ...]]:
+        """How many sentences from here on have a line, and the lines."""
+        if at == len(spoken):
+            return 0, ()
+        covered, rest = read(at + 1, left)
+        best = covered, ((said[at], False), *rest)
+        for n, key in enumerate(keys):
+            if key and left[n] and spoken[at : at + len(key)] == key:
+                covered, rest = read(at + len(key), (*left[:n], left[n] - 1, *left[n + 1 :]))
+                best = max(best, (covered + len(key), ((texts[key], True), *rest)), key=lambda found: found[0])
+        return best
+
+    return list(read(0, tuple(count[key] for key in keys))[1])
 
 
 def _faults(page: Page) -> Iterator[tuple[str, str]]:
@@ -95,7 +108,7 @@ def _faults(page: Page) -> Iterator[tuple[str, str]]:
             if not stands:
                 yield whole.place, f"“{line}” is not {where}"
             # A line has one button for all of it, or one for each of its sentences.
-            elif any(buttons.get(_key(line), at) >= at and buttons.get(_key(part), at) >= at for part in _sentences(line)):
+            elif any(buttons.get(_key(line), at) >= at and buttons.get(_key(part), at) >= at for part in _split(line)):
                 yield whole.place, f"“{line}” has no sound button of its own before the whole conversation"
 
 

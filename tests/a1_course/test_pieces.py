@@ -40,6 +40,7 @@ def test_a_conversation_after_its_lines_passes(tmp_path: Path) -> None:
     said_in_talk = talk(ASKS, SAYS, conversation=play("whole", f"{ASKS} {SAYS}"))
     for body in (
         table(ASKS, SAYS) + whole() + said_in_talk,
+        table("Приві́т!", "Як спра́ви? До́бре.", "Приві́т! Як спра́ви?") + whole("Приві́т! Як спра́ви? До́бре. Приві́т! Як спра́ви?"),
         table(ASKS) + "<p>She points.</p>" + table(SAYS) + whole(),
         table(ASKS, SAYS) + whole() + table(SAYS, ASKS) + whole(f"{SAYS} {ASKS}"),
         table(ASKS, f"{ASKS} {SAYS}") + whole(),
@@ -69,6 +70,34 @@ def test_a_line_with_the_same_word_does_not_hide_a_late_line(first: str, then: s
         assert faults(tmp_path, table(first) + words + whole(text) + table(then)) == late
         assert faults(tmp_path, table(first, then) + whole(f"{text} {then}")) == late
         assert faults(tmp_path, table(first, then, then) + whole(f"{text} {then}")) == []
+
+
+def test_two_short_sentences_are_not_one_long_one(tmp_path: Path) -> None:
+    """Defect class: the words of a line are those of two lines, or another of its sentences asks."""
+    for text, line in ((f"{ASKS} Сік. Там.", "Там."), (f"{ASKS} Сік, там?", "Сік, там?")):
+        assert f"“{line}” {LATE}" in faults(tmp_path, table(ASKS, SAYS) + whole(text) + table(line))
+        said = faults(tmp_path, table(ASKS, SAYS, line) + talk(ASKS, SAYS, conversation=play("whole", text)))
+        assert f"“{line}” is not among the lines of the exercise that plays it" in said
+    asked = f"<p>{button('b', 'Сік? Там.')}</p>"
+    assert faults(tmp_path, table(ASKS) + asked + talk(ASKS, "Сік. Там?", recorded=(ASKS, "Сік. Там?"))) == [f"“Сік. Там?” {SILENT}"]
+
+
+def test_a_tile_that_shows_and_plays_a_line_is_a_button(tmp_path: Path) -> None:
+    """Defect class: the learner has played a line on a tile of an earlier exercise, and the check asks for its button. A
+    silent tile, a sound without a tile and a tile in a later exercise do not count."""
+    sound, exercise = {SAYS: play("b", "")["url"]}, table(ASKS) + talk(ASKS, SAYS, conversation=play("whole", f"{ASKS} {SAYS}"))
+    for name, tiles in (
+        ("MatchUpAloud", {"pairs": [{"left": SAYS, "right": "Over there."}]}),
+        ("Order", {"items": [SAYS]}),
+        ("GroupSort", {"groups": {"Answers": [{"text": SAYS}]}}),
+    ):
+        assert faults(tmp_path, island(name, {**tiles, "sounds": sound}) + exercise) == []
+        for body in (
+            island(name, {**tiles, "sounds": {}}) + exercise,
+            island(name, {"sounds": sound}) + exercise,
+            exercise + island(name, {**tiles, "sounds": sound}),
+        ):
+            assert faults(tmp_path, body) == [f"“{SAYS}” {SILENT}"]
 
 
 def test_a_line_without_its_own_button_is_caught(tmp_path: Path) -> None:
