@@ -234,7 +234,7 @@ def one_sound_away(word: str, strong: set[int]) -> list[str]:
 
 
 def _formants(samples: Any, start: float, end: float) -> tuple[float, float] | None:
-    """The two resonances that make a vowel, in Bark, for “и” or “і” between two moments; None when it is unclear."""
+    """The two resonances that make a vowel, in Bark, between two moments; None when it is unclear."""
     import numpy
     from scipy.signal import resample_poly
 
@@ -279,7 +279,8 @@ def _formants(samples: Any, start: float, end: float) -> tuple[float, float] | N
 
 def hear(answers: Any, samples: Any, text: str, vocabulary: dict[str, int], blank: int) -> dict[str, Any]:
     """The facts about one recording: what the model writes, which wrong spelling comes nearest and by how much
-    (above zero it fits better than the word), and the measured “и” and “і” with their places in the word."""
+    (above zero it fits better than the word), and the measured vowels with their places in the word.
+    For a phrase only “и” and “і” are measured."""
     word, strong = letters(text), stressed(text)
 
     def fit(spelling: str) -> float:
@@ -296,7 +297,7 @@ def hear(answers: Any, samples: Any, text: str, vocabulary: dict[str, int], blan
     when = _places(answers, [vocabulary["|" if letter == " " else letter] for letter in word], blank)
     vowels = []
     for i, letter in enumerate(word):
-        if when and letter in "иі":
+        if when and (letter in "иі" or (" " not in word and letter in VOWELS)):
             start = max(when[i] - 0.08, when[i - 1] + STEP if i else 0, 0)
             end = min(when[i] + 0.14, when[i + 1] if i + 1 < len(word) else 1e9)
             if measured := _formants(samples, start, end):
