@@ -287,6 +287,10 @@ RECORD_ALLOWED_KEYS = RECORD_REQUIRED_KEYS | RECORD_OPTIONAL_KEYS
 # reading plays the recordings and names the run, so it still follows.
 BESIDE_SOUND = frozenset({"teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread"})
 BESIDE_EDIT = frozenset({"sound", "teacher_read", "ukrainian_check"})
+# Writing steps that land together in one commit share its time; judging, repair and publication steps must still follow.
+WRITING_STEPS = frozenset(
+    {"sources", "scenes", "draft", "fact_check", "edit", "additions", "render", "hidden_page"}
+)
 OWNER_READ_REQUIRED_KEYS = frozenset({"page", "fingerprint", "approved_by", "recorded_at", "source"})
 OWNER_READ_OPTIONAL_KEYS = frozenset({"note", "sound_sha256"})
 OWNER_READ_ALLOWED_KEYS = OWNER_READ_REQUIRED_KEYS | OWNER_READ_OPTIONAL_KEYS
@@ -2426,7 +2430,12 @@ def validate_step_order(
                         f"earlier needed step {dep!r} has no recorded UTC timestamp"
                     )
                 continue
-            if parsed[step_id] <= parsed[dep] and not (
+            too_early = (
+                parsed[step_id] < parsed[dep]
+                if step_id in WRITING_STEPS and dep in WRITING_STEPS
+                else parsed[step_id] <= parsed[dep]
+            )
+            if too_early and not (
                 text_repaired and _repeated_after_repair(steps, step_id, dep, parsed)
             ):
                 relation = "before" if parsed[step_id] < parsed[dep] else "at the same time as"
