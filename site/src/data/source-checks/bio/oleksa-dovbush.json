@@ -1061,6 +1061,20 @@
           "settled": "corrected"
         }
       ]
+    },
+    {
+      "page": "bio/oleksa-dovbush",
+      "date": "2026-12-28",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 1103,
+      "text": "5ed1da2b",
+      "ids": "3ab5328f",
+      "faults": []
     }
   ],
   "sentences": {
@@ -1068,7 +1082,7 @@
     "title": "37ee157b",
     "role": "e1ce7152",
     "period": "cc115ad2",
-    "opening": "819c7196 cb28a6cd 101a5bb8 37dce986",
+    "opening": "819c7196 cb28a6cd 101a5bb8 3ab5328f 37dce986",
     "chapters 1": "9216705c ee9b88b0 b714208f 2b8be5a1 edb6f9d4 680449bf 2a49e155 b0f8a239 fcfda059 763bd3cf bfedde04 55fcf920 568c4921 f04f889f 9bcdf47e 92700cf4 135a2c97 c59ceb82 3319172a 0dcdb573 2f1291cd 35b06b64 d1986b96 360ec54c 2faef609 a89b6920 39f71264 8cebe4f3 f17ec8a2 fd6dded0 89b97b98 9a2e9699 4be145e2 e2470927 58bcdd29 5f53c37d c724a87f 83852472 43a03835 ea05ad9a e8bc44a1 5351b239 263f3132 a3cf35c6 88c0f8b1 89f9cb63 1eac0852 24164425 88a77479 f3137c27 707f959e 375513f8 888181ef 908709bc 2db2902c 9c4e54f4 4ab27d09 b46b1c6a 58a896c1 57a7de51 4e0e8294 1debb5e3 8c4dd45c c32c4c7a e080601c 359af81b 15e930db eeb26fac d2c5eb8b 72caa8ff 47edb7f7 3a88159b 1b244167 2d4f2cc9",
     "chapters 2": "a4e10ba1 896017da e374bea6 87c3d09d 54328d33 7cfe38f5 94866ad7 daf1a06b adc14268 747879e8 52cec8d9 ec45f053 97bfae4f 2c5a1522 00530533 77102a73 48bb28ac 94a7c904 23955590 5489b120 03448184 ccb41988 4a8a140d 2f33bcd6 4154b2ae f6f95106 222fd361 597b07d4 5f68c4ac a14fd365 73410de8 42f142f6 c737a733 e2380db0 afcc2a03 255aeed5 2ddfeb6c 9994c066 c932c915 e5fe9e37 60abebe7",
     "chapters 3": "d7283dd4 48a3a118 696c46b6 392fa56c 954413b4 62b3f327 0653ffe3 c8bcef15 b9084736 731e27a9 c6eab52a c45369eb a4c0194a 9bd9b003 db02a5a5 fa8fecae 30b0b859 7b2d6bb5 73fe0ebd 440e0c52 d64f9a31 09daab30 7bd281f6 72250537 e87171f8 961a92b4 a88d4aa8 d3a03449 bfb5059d a2ab26a9 eb7c4e85 3ec2ad9a 53b54738 f06d7cd6 641aa2a0 c7cc0e39 9e671e6a 93c5ef06 ddfefff4 98b71efd 4ef01adf 382be4df 1a06e775 e409ce3e",
