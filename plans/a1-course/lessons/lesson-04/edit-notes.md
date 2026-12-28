@@ -256,7 +256,7 @@ The owner decided the new conversations. The lesson was reworked as one whole, s
 
 ### For the next edition
 
-The teacher read the finished text on 28 December and asked for no repair. These wishes are a matter of taste and wait for the next edition.
+The teacher read the finished text twice on 28 December and asked for no repair. These wishes are a matter of taste and wait for the next edition.
 
 | Where | Wish |
 | --- | --- |
@@ -264,5 +264,7 @@ The teacher read the finished text on 28 December and asked for no repair. These
 | Part 8 | “Friends together are дру́зі” instead of “The plural is дру́зі”, because по́друга has a plural of its own. |
 | Part 9 | лі́тера as “letter of the alphabet”, as in the plan. пліт is also a wattle fence, its more usual meaning. |
 | Exercise 8 | The label “Word to copy” stands above two words. It belongs to the shared page. |
+| Part 8 | «Як вас зва́ти?» “to an adult stranger”, because a child is asked with тебе́ even as a stranger. |
+| лось | “elk” is British; an American learner says “moose”. |
 | Plan, exercises 4 and 15 | The pairs differ in a vowel or a first letter too; only exercise 5 isolates the soft consonant. |
 | Plan, word lists | рис stands both under the words from earlier lessons and under those to recognise. |
