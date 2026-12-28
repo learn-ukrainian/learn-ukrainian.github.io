@@ -41,3 +41,26 @@ The first reading covered the two magazine photos, all thirteen exercises and th
 - Mariia’s standalone farewell in the word list uses the Leda take from lesson 8. In the late call each friend says the farewell in their own voice.
 - The exchange about the alphabet is gone. Nobody looks at a row of 33 letters and asks if it’s a letter. One English sentence introduces the row and the two words for “alphabet”.
 - In the second photo exchange Mariia holds a closed envelope. Andrii can’t see the photo, so his question Що це? is a real one.
+
+## Edition 1.1 conversation and word buttons
+
+The red patch repeats the first four turns of the scene with the two photos. The envelope has its own question. Exercise 12 plays the question twice, then the two replies. The word cards for the photo and the alphabet now have buttons. The single letters в and й remain in print.
+
+| Before | Now |
+| --- | --- |
+| The photo shows lunch at the school last year. Mariia is the one serving the soup. | The photo shows lunch at the school last year. Mariia is the one serving the soup. Here are the first four lines of their conversation. |
+| — | [WholeConversation] Що це? Це борщ. А хто це? Це я! Де телефо́н? Тут. |
+| — | [WholeConversation] Що це? Це фо́то. |
+| — | Mariia slides the print out of the envelope and shows it to Andrii. |
+| [HandwritingGuide] … \| що \| фото \| ґудзик | [HandwritingGuide] … \| що \| фото \| ґудзик \| ґу́дзик \| фо́то \| що |
+| [Handwriting] Щ щ \| Ф ф \| Ґ ґ \| що \| ґудзик \| фото \| фото \| guided=true \| Trace the letters and words, then copy the last word on a fresh line. | [Handwriting] Щ щ \| Ф ф \| Ґ ґ \| що \| ґудзик \| фото \| фото \| guided=true \| Trace the letters and words, then copy the last word on a fresh line. \| фо́то |
+| The friends have the first photo in front of them. Andrii needs his phone for the second one. | The friends have the first photo in front of them. Andrii pats the table for his phone. He needs it for the second photo. |
+| — | [WholeConversation] Що це? Це борщ. А хто це? Це я! Де телефо́н? Тут. |
+| The phone is under the print. The second photo shows the café table. How many photos do they have now? два, “two”. Pictures 1 and 2 below show a жі́нка, a woman, and a чолові́к, a man. | Mariia lifts the print and hands Andrii his phone. The second photo shows the café table. How many photos do they have now? два, “two”. Pictures 1 and 2 below show a жі́нка, a woman, and a чолові́к, a man. |
+| — | The caption says “ Я живу́ в Ки́єві. ” Which name will you look for on the map? |
+| — | [WholeConversation] Ти ще тут? Так. Добра́ніч! Добра́ніч! |
+| Instruction: Read the call with a partner or take both parts yourself. Then answer from memory. | Instruction: Listen to the call above. Read it with a partner or take both parts yourself. Then answer from memory. |
+| Anna Ohoiko of Ukrainian Lessons reads words and phrases from her pages on essential phrases (що, чолові́к, будь ла́ска, дя́кую, Ду́же дя́кую!, ти, день, хто, так), language (це, телефо́н, повтори́ти), food (ї́жа), numbers (два, дві, є́вро), places (шко́ла, готе́ль, тут) and national symbols (борщ). Her alphabet videos show the three letters. | Anna Ohoiko of Ukrainian Lessons reads words and phrases from her pages on essential phrases (день, хто, де, так, будь ла́ска, дя́кую, ти, чолові́к, Ду́же дя́кую!, що), language (це, повтори́ти, телефо́н), numbers (два), daily needs (ї́жа), places (шко́ла, готе́ль, тут) and national symbols (борщ). Her alphabet videos show the three letters. |
+| For the Shtooka Project, Nicolas Vion recorded Halia Raptova reading “I, me”, “café”, “still”, “jam”, “sound”, “letter of the alphabet”, “woman”, “button”, “alphabet” and “in” and recorded Zhenia Muzyka reading “Mariia” and “Andrii” ( CC BY 3.0 US). | For the Shtooka Project, Nicolas Vion recorded Halia Raptova reading “button”, “alphabet”, “in”, “letter of the alphabet”, “sound”, “woman”, “café”, “still”, “jam” and “two (as in two letters)” and recorded Zhenia Muzyka reading “Andrii” and “Mariia” ( CC BY 3.0 US). |
+| — | UnconcernedCape reads “to live” for Lingua Libre ( CC0 1.0). |
+| Leda reads Mariia’s lines and Puck reads Andrii’s. Both are computer-made voices from Google Gemini. | Leda reads Mariia’s lines and the words for “photo”, “alphabet”, “euro”, “Kyiv” after “in”, “in Kyiv” and “say that again”. Puck reads Andrii’s lines. Both are computer-made voices from Google Gemini. |

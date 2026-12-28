@@ -29,7 +29,6 @@ KNOWN_FAULTS: dict[int, tuple[str, str, dict[str, int]]] = {
     4: (TODAY, "the greeting waits for a take; Andrii begins low and ends high", {"silent": 1, "pitch": 2}),
     5: ("2026-12-28", "the editor still speaks with Zephyr; two lines have a recording for each sentence",
         {"glued": 2, "voice": 4}),
-    6: (TODAY, "the lines are put together from single words", {"glued": 10, "part": 1, "silent": 1, "voice": 8}),
     7: (TODAY, "the printed question before the answer has no recording", {"silent": 1}),
     8: (TODAY, "one line of each person was read much higher", {"pitch": 2}),
     9: ("2026-12-28", "Nina still speaks with Zephyr; two lines wait for a take, two are in parts, one of the boy is much higher",
