@@ -1,8 +1,47 @@
 # Lesson 9 edit notes
 
-`plan.md` stays as approved. This file lists where the lesson differs from it and why.
+The first section is the edition that goes online next, 1.1. The sections after it are the history of edition 1.0; scenes, voices and exercise lines that they name may be gone.
 
-## Where the lesson differs from the plan
+## Edition 1.1: the approved scenes and new sounds (#14793)
+
+The owner approved the scenes on 28 December 2026. The lesson was reworked around them as one whole, so this table names what changed and why. The old text stands in the history of `lesson.ts`.
+
+| Where | Before | After | Why |
+| --- | --- | --- | --- |
+| Every conversation | The button for the whole above the lines | Below them | First the lines, then the whole. |
+| Part 2, opening | – | Андрі́й still straightens the frames, and Nina has offered to help with the cards | The scenes need both: why Andrii is in the room, and why Nina goes to the desk. |
+| The boy at the wall | He hangs the caption of the cat under the juice: Це кіт! / Ні, це не кіт. Це сік. / А де кіт? / Кіт там. | He holds a postcard of the cat and asks: А де кіт? / Він там! | The approved scene. Він answers for кіт. |
+| Its picture | Two prints with the wrong caption, then a reader with a cat | The boy with the postcard, print 5 behind other visitors, Nina pointing | He can’t see the print, and she can. |
+| The next picture | A bowl on a table | A red circle with a white swirl. The whole bowl comes after the answer | Now he has a reason to ask. |
+| Борщ | “beetroot soup” | “borshch” | The word of the scene and of lesson 1. |
+| Exercise 5 | Print 1 to print 4 | Picture A to picture D | The prints on the wall already have the numbers 1 to 8. |
+| Part 3 | Two prints | The city is on the front of a closed, folded sheet. “And who could Марі́я be?” | The two friends are inside. Nina knows the name only from the card. |
+| A friend at the desk | Приві́т! Як спра́ви? / До́бре, дя́кую! А ти як? / До́бре! | Як спра́ви? / До́бре! А ти як? and a thumbs-up | They have been in one room all morning, so nobody says hello. |
+| The visitor and exercise 9 | He picks up a pen, buys a postcard and catches a train | He brings the postcards from the printer and needs a name for his slip | Each line now has a reason. In question 4 the visitor speaks. |
+| Exercise 9, exercise 12, first meeting | Feedback about the pen, the purchase, the train, the back of the print and Nina’s thanks | Feedback about the parcel, the open picture and Mariia’s thanks | It follows the scenes. |
+| Exercise 10 | “There are postcards on the desk.” | Mariia opens the parcel and sorts the postcards into piles | The postcards come from the visitor. |
+| The first meeting | Mariia says her name twice as a whole line and turns the print over. Nina says goodbye | Nina introduces herself first. Mariia breaks off when the door bangs, then says only Марі́я. She opens the sheet and thanks Nina for the help | The approved scene. Nobody leaves, so nobody says goodbye. |
+| After it | “The card goes under the city.” | The card goes beside the open picture, with a drawing | One sees where it belongs. |
+| Я живу́ в Ки́єві. | A line of Mariia’s | A handwritten card in the word list | The scene no longer has it. |
+| Word list | – | Як вас зва́ти? and Ду́же приє́мно! | The learner says both in the last task. |
+| Exercise 14 | You greet, give a name, ask again, say yes, name the person and say goodbye | You also ask for the visitor’s name, say you’re pleased and confirm the city. A guest book, a river and a bus | The approved scene. The self-check names every turn. |
+| The family photo | A family on a hill | The same people beside the river in Kyiv | Nina asks about the river. |
+| Voices | Six people and three computer voices. The boy was Puck | Anna Ohoiko and four computer voices. The boy is Sulafat | One set of voices. A child doesn’t sound like the visitor. |
+| Words by Halia Raptova, Zhenia Muzyka, Svitlana Churak and Tohaomg | Their recordings | Anna Ohoiko where she has the word, otherwise Leda | The same. |
+| Computer sounds of other lessons | Played from the folders of those lessons | Files of this lesson | The lesson stands alone. |
+
+### Exercises that the scenes would have broken
+
+| Where | What was wrong | Repair |
+| --- | --- | --- |
+| Exercise 9, question 4 | The visitor’s whole line ends with До поба́чення!, the answer to question 5 | Anna Ohoiko says only Будь ла́ска! after the answer |
+| Exercise 12, question 1 | Nina’s whole line has Мене́ зва́ти, the answer to question 3 | Anna Ohoiko says only До́брий день! after the answer |
+| Exercise 11, question 2 | “She says that near the end” about Ду́же дя́кую! | “Mariia says that near the end.” |
+| Exercise 5 | Що це? is now a line of the scene | It plays that line, and Хто це? is a new take of the same boy |
+| Exercise 11, question 4 | “The visitor” could be the man with the parcel | “the woman with the loose card” |
+
+
+## Edition 1.0: where the lesson differed from its plan
 
 | Place | Plan | Lesson | Why |
 | --- | --- | --- | --- |
@@ -128,32 +167,3 @@ The teacher, the dictionary check and the second closing reading found nothing m
 - The teacher who read this text (27 December) had no point that must change. Two optional ideas are not taken. Exercise 2, question 4 cannot play ви́хід, because the word has no recording that can be used. Exercise 11, question 1 keeps Мене́ зва́ти Марі́я., the line that the answer is about.
 
 Questions for the owner: none
-
-## Draft of 1.1 (#14793)
-
-Every conversation is one recording, played by the button “Play the conversation”. Each line under it plays its own part of the same recording. What somebody shows, gives or does stands between the lines. The visitor in exercise 9 and the family photo in exercise 14 now have their conversations printed after the exercise. Every Ukrainian word and phrase on the page can be played.
-
-Nina is Gacrux. Mariia, the girl, and the reader of words and phrases are Leda. Andrii, the boy and the visitor are Puck. Anna Ohoiko, Halia Raptova, Zhenia Muzyka, Svitlana Churak and Tohaomg read the words of the lists. Одна́, одне́, два and дві are now all read by Halia Raptova, so that the learner hears the ending change and not the person.
-
-| Before | Now |
-| --- | --- |
-| Exercise 2, question 4: Which door is he looking for? (feedback: He’s saying goodbye, so he needs ви́хід, the way out. / Вхід is the way in, and he’s leaving.) | Which door is she looking for? (feedback: She’s saying goodbye, so she needs ви́хід, the way out. / Вхід is the way in, and she’s leaving.) The goodbye in the question and the one after the answer now have the same woman’s voice. |
-| — | [Picture] Two prints on the wall. The card under print 3, an orange drink, reads кіт. Print 5, a ginger animal with whiskers, has no card. |
-| — (the boy’s mistake about the cat) | Nina points to print 5. |
-| Що це? Це фо́то. “What’s this? It’s a photo.” He’s got plenty more questions. | [Picture of the soup] The boy points to the bowl. &#124; Boy &#124; Що це? &#124; What’s this? &#124; Nina &#124; Це борщ. &#124; It’s beetroot soup. He’s got plenty more questions. |
-| Exercise 5, print 1 is the soup (feedback: борщ means “beetroot soup”.) | Exercise 5, print 1 is a loaf (feedback: хліб means “bread”.) The new line above would have given the first answer away. |
-| She can’t see her parents. | She can’t see her parents in the crowd. Nina has just seen both of them wave. |
-| — (between the girl’s questions) | Nina points across the room. / Her mum comes up behind her. |
-| One shows a мі́сто and the other the мо́ре. | One shows a city, мі́сто, and the other the sea, мо́ре. |
-| — (after До́бре, дя́кую! А ти як?) | &#124; Andrii &#124; До́бре! &#124; Fine! |
-| He’s off to catch his train. What does Mariia say? | He’s off to catch his train, and he says goodbye. What does Mariia answer? |
-| — (after exercise 9) | Here’s the whole visit. До́брий день! До́брий день! Мене́ зва́ти Марі́я. (Mariia drops her pen, and he picks it up.) Ду́же дя́кую! Будь ла́ска. (He buys a postcard, and Mariia hands it to him.) Дя́кую! Будь ла́ска. (He turns to go.) До поба́чення! До поба́чення! |
-| The front door bangs just as the woman says her name. | The exhibition has prints of several cities, so she isn’t sure which one this is. In the conversation: The front door bangs. / Nina holds up the print of the city. |
-| Mariia: До́брий день! Мене́ зва́ти Марі́я. | Mariia: До́брий день! / Mariia: Мене́ зва́ти Марі́я. |
-| Nina: Мене́ зва́ти Ні́на. Це Ки́їв? | Nina: Мене́ зва́ти Ні́на. / Nina: Це Ки́їв? |
-| Nina: Ду́же дя́кую! / Mariia: Будь ла́ска. До поба́чення! | Nina: Ду́же дя́кую! / Nina: До поба́чення! / Mariia: Будь ла́ска. / Mariia: До поба́чення! |
-| Exercise 12: Say a warm thank you. | Exercise 12: Say a warm thank you and goodbye. |
-| The word for “photo” is фо́то, as in Що це? Це фо́то. | The word for “photo” is фо́то, as in Це фо́то. |
-| — (after exercise 14) | Here’s that conversation from start to finish. До́брий день! Мене́ зва́ти Марі́я. До́брий день! Мене́ зва́ти … (A phone rings over her name.) Повторі́ть, будь ла́ска. Мене́ зва́ти Ні́на. (Nina points to the woman in red.) А хто це? Це моя́ ма́ма. |
-| Credits: Leda, Zephyr and Puck read some of the sentences. The word for “sea” is the end of a two-word recording. | Credits: Leda reads Mariia, the girl and the words and phrases. Gacrux reads Nina. Puck reads Andrii, the boy and the visitor. |
-| Credits: Anna Ohoiko reads день, До́брий день, ду́же, Дя́кую, Ду́же дя́кую, Будь ла́ска, До поба́чення, метро́, не, магази́н, одна́, одне́, два, дві, Украї́на, Як спра́ви, живу́ and Повторі́ть, будь ла́ска. Tohaomg reads мо́ре. | Credits: Anna Ohoiko also reads відчи́нено, зачи́нено and ви́хід. Halia Raptova also reads не, ду́же, дві, мо́ре, одна́, одне́ and два. Zhenia Muzyka also reads Украї́на. |

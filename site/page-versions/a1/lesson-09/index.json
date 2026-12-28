@@ -4,8 +4,8 @@
   "selected": {
     "version": "draft of 1.1",
     "date": "2026-12-28",
-    "change": "Hear every conversation as one recording, and play every Ukrainian word on the page.",
-    "sha256": "34197806cdaf8b2c4667c6dd6c9424c0ef586c9cace30c5aac334eb05866b821"
+    "change": "New conversations, and every line has its own sound before the whole is played.",
+    "sha256": "9334f35649b92c330ada7137c67414931bc52e413669f3f585a39be4bd898e30"
   },
   "kept": [
     {
