@@ -11,7 +11,7 @@ from itertools import combinations
 from pathlib import Path
 
 from scripts.a1_course.page import Fault, Page
-from scripts.a1_course.sound import GEMINI, MEN, WOMEN, conversations
+from scripts.a1_course.sound import GEMINI, GOOGLE_VOICES, MEN, WOMEN, conversations, google_voices
 
 TICKET = "#14882"
 # Older lessons may have the gaps listed here, and a lesson with no gaps left passes with a note to remove its entry.
@@ -23,9 +23,8 @@ KNOWN_GAPS: dict[int, dict[str, int]] = {
 
 # Who speaks in our recordings. A person or a voice without an entry is not judged.
 MEN_VOICES = {"computer-Puck", "computer-dad"}
-WOMEN_VOICES = {"computer-Gacrux", "computer-Leda", "computer-Zephyr", "computer-olena", "computer-nina", "anna",
+WOMEN_VOICES = {"computer-Gacrux", "computer-Leda", "computer-Sulafat", "computer-Zephyr", "computer-olena", "computer-nina", "anna",
                 "halia", "svitlana", "andriana", "female-mezzo-senior-warm"}  # fmt: skip
-GOOGLE_VOICES = ("computer-Gacrux", "computer-Leda", "computer-Puck", "computer-Zephyr")
 
 
 def _joined(about: dict[str, dict[str, str]]) -> Iterator[tuple[str, str]]:
@@ -52,8 +51,12 @@ def _voices(page: Page, about: dict[str, dict[str, str]]) -> Iterator[tuple[str,
             if both := voices[one].keys() & voices[other].keys():
                 yield place, f"{one} and {other} speak with the same voice: {min(both)}"
     for name, item in about.items():
-        if item.get("source") == GEMINI and item.get("voice") not in GOOGLE_VOICES:
-            yield name, f"“{item.get('voice')}” is no voice of the course ({', '.join(GOOGLE_VOICES)})"
+        if item.get("source") == GEMINI and not google_voices(voice := item.get("voice", "")):
+            yield (
+                name,
+                f"“{voice}” is no voice of the course ({', '.join(GOOGLE_VOICES)}). "
+                "For two voices use computer-Leda and computer-Puck, first speaker first.",
+            )
 
 
 def lesson_faults(page: Page, about: dict[str, dict[str, str]], *, allow_known: bool = True) -> list[Fault]:

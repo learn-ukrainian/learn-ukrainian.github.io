@@ -345,6 +345,13 @@ def test_a_recording_that_may_not_be_changed_must_still_be_whole_and_credited(
     assert f"kava.mp3: {reason}" in faults(tmp_path, monkeypatch, more, COURSE)
 
 
+def test_credits_for_a_whole_conversation_name_both_voices(tmp_path: Path) -> None:
+    voice = "computer-Leda and computer-Puck"
+    start = f'<p>A computer-made voice from <a href="{sound.GEMINI}">Google Gemini</a>'
+    assert sound._credited(read(tmp_path, f"{start}, Leda and Puck.</p>"), sound.GEMINI, voice)
+    assert not sound._credited(read(tmp_path, f"{start}, Leda.</p>"), sound.GEMINI, voice)
+
+
 def test_a_copy_cut_in_a_pause_is_caught(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Defect class: a copy that ends in a pause, with lines missing after it, passes once the receipts are renewed."""
     path = folder / "kava.mp3"

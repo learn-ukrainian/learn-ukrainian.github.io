@@ -146,12 +146,11 @@ Follow the [recording instructions](../../docs/runbooks/computer-voice.md) to pr
 credit the voices and check the returned MP3s. Keep the lesson’s spelling, stress marks and punctuation
 in a separate text field. For a question and its answer on one button, one reader says both with a short pause.
 
-Every computer recording has a row in [`recordings.tsv`](recordings.tsv): its model, voice, day, way and instruction, and
-the checksums of the published file and of the raw recording. What nobody can prove any more is `unknown` there, but
-the check refuses a recording without a row, with another checksum or without a known model.
-Add the rows of a conversation from its raw take with `.venv/bin/python -m scripts.a1_course.recordings add recorded.jsonl`.
-Each line has way `conversation` and the same raw SHA-256. For a standalone file fill the row with
-way `phrase` or `list` as described in the runbook. Find the recordings of one model with `list --model NAME`.
+Keep a `recordings.tsv` beside `voices.tsv` in the plan folder for the lesson that owns the MP3.
+After installing the files, run `.venv/bin/python -m scripts.a1_course.recordings add recorded.jsonl --take TAKE.wav`
+for each chosen take. It registers standalone phrases, whole conversations and their cut lines.
+Write a two-speaker credit as `computer-Leda and computer-Puck`, in speaking order, in the lesson data and any matching
+`voices.tsv` row. Find the recordings of one model with `list --model NAME`.
 Before ordering, read the learner’s part aloud. Does it use the words the title and picture
 promise and the lesson just taught? A greeting and thanks alone won’t practise asking for a drink.
 
