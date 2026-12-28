@@ -51,7 +51,9 @@ PODOROZHI_WHOLE = {
 COMPUTER = "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0"
 GEMINI = "https://ai.google.dev/gemini-api/docs/speech-generation"
 COMPUTER_SOURCES = (COMPUTER, GEMINI)
-GOOGLE_VOICES = tuple(f"computer-{name}" for name in ("Gacrux", "Leda", "Puck", "Sulafat", "Zephyr"))
+GOOGLE_VOICES = tuple(
+    f"computer-{name}" for name in ("Achird", "Gacrux", "Leda", "Puck", "Sulafat", "Umbriel", "Zephyr")
+)
 NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
 MOST_SILENT = 5  # such words in one lesson
 ONE_WORD_LINE = re.compile(rf"[\u0400-\u04ff{ACUTE}][»”\"’']*[.!?]")  # “Добра́ніч!” is a whole line, “ка́ва” is a word
@@ -102,8 +104,9 @@ def _labels(page: Page) -> Iterator[tuple[str, str]]:
 
 
 # The people of the course.
-MEN = {"Andrii", "Dad", "Ivan", "Pavlo", "Dmytro", "Marko", "Denys", "Man"}
-WOMEN = {"Olena", "Mariia", "Nina", "Mum", "Vira", "Oksana", "Anna", "Girl", "Woman", "Editor"}
+MEN = {"Andrii", "Dad", "Ivan", "Pavlo", "Dmytro", "Marko", "Denys", "Man", "Nazar"}
+WOMEN = {"Olena", "Mariia", "Nina", "Mum", "Vira", "Oksana", "Anna", "Girl", "Woman", "Editor", "Olha"}
+SPEAKER_NAMES = {"Назар": "Nazar", "Ольга": "Olha"}
 LEARNER = "You"
 READS = re.compile(r" (?:reads|says|asks|answers|writes)$")
 
@@ -136,11 +139,13 @@ def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[st
     a head compares words. The take check uses ``by_playback`` to keep each table with its own whole recording, above it
     or with ``linesFirst`` below it, separate and skip a speaking exercise that explicitly opts out."""
 
-    def english(cell: Tag) -> bool:
-        return bool(re.search("[A-Za-z]", cell.get_text())) and not CYRILLIC.search(cell.get_text())
-
     def name(speaker: str) -> str:
-        return READS.sub("", " ".join(speaker.split()))
+        label = READS.sub("", " ".join(speaker.split()))
+        return SPEAKER_NAMES.get(label, label)
+
+    def speaker_cell(cell: Tag) -> bool:
+        label = name(cell.get_text())
+        return bool(re.search("[A-Za-z]", label)) and not CYRILLIC.search(label)
 
     for part in page.components:
         if part.name == "DialogueBox" and not (by_playback and part.props.get("conversation") is False):
@@ -157,7 +162,7 @@ def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[st
         if not table.find("th")
     ]
     tables = [
-        (table, [c for c in rows if english(c[0]) and CYRILLIC.search(c[1].get_text())]) for table, rows in tables
+        (table, [c for c in rows if speaker_cell(c[0]) and CYRILLIC.search(c[1].get_text())]) for table, rows in tables
     ]
     speakers = MEN | WOMEN | {"Boy"} | {
         name(c[0].get_text()) for _, rows in tables for c in rows if len(c) == 3 and c[2].get_text().strip()
