@@ -382,3 +382,5 @@ Done on 28 December 2026. The comparison `hist16-src-dash5` and the first teache
 The second teacher reading `hist16-teach-dash2` and the comparison `hist16-src-dash6` read commit `ead53c9cd1`. After them every quotation from the scanned books was read once letter by letter on the image of its page, not in the machine text: АЗР II, АЮЗР II, Архив ЮЗР VII and VIII, Bielski, Stryjkowski and Herberstein. Two words differed; both are in the last two rows.
 
 The third teacher reading `hist16-teach-dash3` and the comparison `hist16-src-dash7` read commit `b6573ad4f7`. Neither found a fault.
+
+The review of pull request #14997 found one word in note 37: «і утекли» is now «і втекли» (Правопис 2019, § 23). The teacher reading `hist16-teach-dash4` and the comparison `hist16-src-dash8` read it in commit `067070512e` and found no fault.
