@@ -296,6 +296,12 @@ silence inside the sound. At 24 kHz, four consecutive 5 ms frames below 0.000003
 frames fail. An active frame exceeds 1.26% of the peak sample. The sound receipt stores `gap_ms`
 for the exact file. A plain check measures older files whose receipts lack that field.
 
+For a whole conversation, run `python -m scripts.a1_course.check N --receipts --raw-dir FOLDER` with
+the original WAV and `recorded.jsonl` in that folder. The check repeats the cuts and allows up to 700 ms
+of digital silence only where the raw take has the same pause at a cut between lines. It records the
+position, length and raw checksum in the receipt. CI checks the pauses against the MP3 and both
+checksums against `recordings.tsv`. The 20 ms rule still applies inside lines and in every other file.
+
 **The pitch** is the middle of all voiced moments of a line. A question or an exclamation may lie two semitones higher than
 a statement, which is about how much higher Leda, Puck and Zephyr read questions. What is left may be six semitones. This
 was set on 27 December 2026 with lessons 1 to 10, where a person says two or more whole lines in one conversation 31 times:

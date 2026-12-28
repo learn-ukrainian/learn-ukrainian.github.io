@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import wave
 from collections.abc import Callable
@@ -13,7 +14,7 @@ import numpy
 import pytest
 from lu_machinery.ops import page_state
 
-from scripts.a1_course import check, sound
+from scripts.a1_course import check, recordings, sound, takes
 from scripts.a1_course.page import Fault, Page, read_page
 from tests.a1_course.test_check import island
 
@@ -209,6 +210,122 @@ def test_a_computer_word_needs_a_reason_and_measured_vowels(
     path.write_text(VOICES + "kava\tвода́\tcomputer-Leda\twrong stress\t—\t—\n", encoding="utf-8")
     reasons = sound.word_reasons(path, about)
     assert any(f.place == address for f in sound.sound_faults(page, tmp_path, facts, about, [], reasons=reasons))
+
+
+def conversation_take(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, pause: int = 400, inside: int = 0):
+    """Cut a real MP3 from synthetic speech with exact zeros at the indicated positions."""
+    from tests.a1_course.test_takes import ASKS, LETTER, SAYS, WOMAN, Studio, job
+
+    studio = Studio(tmp_path / "raw")
+    name = "lesson-01-door"
+    reply = [("До́бре.", WOMAN), inside / 1000, ("А ти як?", WOMAN)] if inside else [(SAYS, WOMAN)]
+    studio.record(name + "-1", (ASKS, WOMAN), pause / 1000, *reply)
+    raw = studio.folder / f"{name}-1.wav"
+    samples = sound._samples(raw, takes.RATE)[0]
+    start = round(1000 * (0.3 + LETTER * len(takes.letters(ASKS))))
+    per_ms = takes.RATE // 1000
+    for offset, length in [(start, pause), (start + pause + 350, inside)]:
+        samples[per_ms * offset : per_ms * (offset + length)] = 0
+    with wave.open(str(raw), "wb") as out:
+        out.setparams((1, 2, takes.RATE, 0, "NONE", ""))
+        out.writeframes((samples * 32767).astype("<i2").tobytes())
+    take = job(name, ("Nina", ASKS), ("Olena", SAYS)) | {
+        "lesson": "01", "file": raw.name, "sha256": hashlib.sha256(raw.read_bytes()).hexdigest(),
+        "model": "voice", "way": "one take", "at": "2026-12-28",
+    }
+    (studio.folder / "recorded.jsonl").write_text(json.dumps(take) + "\n")
+    monkeypatch.setattr(takes, "model", lambda: studio.hear)
+    monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (says(text) for _, text in rows))
+    audio = tmp_path / "audio/a1"
+    [chosen] = takes.run([take], studio.folder, audio, studio.hear, {name: 1})
+    assert chosen.chosen, chosen.faults
+    rows, absent = recordings.take_rows(take, tmp_path)
+    assert not absent
+    whole = rows[-1]
+    address = "/" + whole["file"]
+    page = read(tmp_path, f'<button data-say="{address}">{ASKS} {SAYS}</button>')
+    facts = sound.listen(page, tmp_path, {}, {})
+    assert facts[address]["gap_ms"] >= 20
+    return page, facts, address, whole, raw
+
+
+@pytest.mark.parametrize("pause", [400, 700])
+def test_pause_at_the_cut_survives_a_receipt_round_trip(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, pause: int) -> None:
+    from tests.a1_course.test_check import ROW, TABLE, facts
+
+    page, _, address, row, raw = conversation_take(tmp_path, monkeypatch, pause)
+    folder = tmp_path / "lesson-01"
+    folder.mkdir()
+    public = tmp_path / "a1/lesson-01"
+    public.mkdir(parents=True)
+    (public / "index.html").write_bytes(page.path.read_bytes())
+    (folder / recordings.REGISTER).write_bytes(recordings.register_bytes([row]))
+    path = folder / "receipt.json"
+    path.write_text(json.dumps({"ukrainian": {**facts(page.path), "phrases": []}}))
+    course = SimpleNamespace(table={"lessons.tsv": [ROW], "words.tsv": TABLE}.__getitem__, LETTERS=[])
+    monkeypatch.setattr(check, "tables", lambda: course)
+    monkeypatch.setenv("LEARN_UKRAINIAN_SERVER_ROLE", "main-server")
+    root = str(tmp_path)
+    args = ["1", "--dist", root, "--data", root, "--receipt-dir", root]
+    check.main([*args, "--receipts", "--raw-dir", str(raw.parent)])
+    saved = json.loads(path.read_text())
+    assert check._has_valid_sound_check_run(1, saved)
+    register = {row["file"]: row}
+    receipt = saved["sound"]
+    proof = receipt[address]["raw_pauses"]
+    assert proof["raw_sha256"] == hashlib.sha256(raw.read_bytes()).hexdigest()
+    assert proof["pauses"][0]["length_ms"] == pause
+    assert sound.join_faults(page, tmp_path, receipt, register) == []
+    proof["pauses"][0]["start_ms"] += pause
+    assert sound.join_faults(page, tmp_path, receipt, register)
+
+
+@pytest.mark.parametrize(("pause", "inside"), [(800, 0), (400, 200)], ids=["too-long", "also-inside-line"])
+def test_a_cut_cannot_excuse_other_zeros(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, pause: int, inside: int) -> None:
+    page, facts, _, row, raw = conversation_take(tmp_path, monkeypatch, pause, inside)
+    register = {row["file"]: row}
+    recordings.prove_pauses(page, facts, register, raw.parent)
+    assert sound.join_faults(page, tmp_path, facts, register)
+
+
+@pytest.mark.parametrize("fault", ["absent", "wrong-checksum", "no-zeros"])
+def test_renewal_must_reread_the_registered_raw_take(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fault: str) -> None:
+    page, facts, address, row, raw = conversation_take(tmp_path, monkeypatch)
+    register = {row["file"]: row}
+    assert recordings.prove_pauses(page, facts, register, raw.parent) == []
+    if fault == "absent":
+        raw.rename(raw.with_suffix(".missing"))
+    elif fault == "wrong-checksum":
+        raw.write_bytes(raw.read_bytes() + b"extra")  # same audio, different bytes
+    else:
+        samples = numpy.frombuffer(raw.read_bytes(), dtype="<i2", offset=44).copy()
+        samples[samples == 0] = 4
+        raw.write_bytes(raw.read_bytes()[:44] + samples.tobytes())
+        recorded = raw.parent / "recorded.jsonl"
+        job = json.loads(recorded.read_text())
+        row["raw_sha256"] = job["sha256"] = hashlib.sha256(raw.read_bytes()).hexdigest()
+        recorded.write_text(json.dumps(job) + "\n")
+    assert recordings.prove_pauses(page, facts, register, raw.parent)
+    assert "raw_pauses" not in facts[address]
+    assert sound.join_faults(page, tmp_path, facts, register)
+
+
+@pytest.mark.parametrize("fault", ["no-row", "phrase", "other-raw", "other-mp3", "no-proof"])
+def test_ci_requires_both_checksums_and_a_whole_conversation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fault: str) -> None:
+    page, facts, address, row, raw = conversation_take(tmp_path, monkeypatch)
+    register = {row["file"]: row}
+    assert recordings.prove_pauses(page, facts, register, raw.parent) == []
+    if fault == "no-row":
+        register.clear()
+    elif fault == "phrase":
+        row["way"] = "phrase"
+    elif fault == "other-raw":
+        row["raw_sha256"] = "c" * 64
+    elif fault == "other-mp3":
+        row["sha256"] = "d" * 64
+    else:
+        del facts[address]["raw_pauses"]
+    assert sound.join_faults(page, tmp_path, facts, register)
 
 
 def test_internal_silence_is_measured_once_per_file(
