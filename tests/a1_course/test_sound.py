@@ -280,6 +280,19 @@ def test_pause_at_the_cut_survives_a_receipt_round_trip(tmp_path: Path, monkeypa
     assert sound.join_faults(page, tmp_path, receipt, register)
 
 
+@pytest.mark.parametrize(("early", "late", "allowed"), [(5, 5, True), (10, 0, False), (0, 10, False)])
+def test_a_proven_pause_may_extend_one_frame_at_each_edge(
+    monkeypatch: pytest.MonkeyPatch, early: int, late: int, allowed: bool
+) -> None:
+    # After 50 ms of trimming, the raw pause from 150 to 550 ms falls at 100 to 500 ms in the MP3.
+    samples = numpy.ones(sound.GAP_RATE)
+    samples[(100 - early) * 24 : (500 + late) * 24] = 0
+    monkeypatch.setattr(sound, "_samples", lambda path, rate: [samples])
+    pause = {"start_ms": 150, "length_ms": 400, "cut_ms": 350}
+    proof = {"raw_sha256": "raw", "trim_ms": 50, "pauses": [pause]}
+    assert sound._proven_pauses(Path("conversation.mp3"), proof, "raw") is allowed
+
+
 @pytest.mark.parametrize(("pause", "inside"), [(800, 0), (400, 200)], ids=["too-long", "also-inside-line"])
 def test_a_cut_cannot_excuse_other_zeros(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, pause: int, inside: int) -> None:
     page, facts, _, row, raw = conversation_take(tmp_path, monkeypatch, pause, inside)
@@ -483,6 +496,22 @@ def test_a_recording_that_may_not_be_changed_must_still_be_whole_and_credited(
     tone(folder / "kava.mp3", **change)
     publish(monkeypatch, folder / "kava.mp3")
     assert f"kava.mp3: {reason}" in faults(tmp_path, monkeypatch, more, COURSE)
+
+
+def test_either_voice_saying_i_for_y_stops_a_conversation(tmp_path: Path) -> None:
+    """A clear exchange needs no listener, but either voice saying і for и must stop the lesson."""
+    address, text = "/conversation.mp3", "Ми. Ви."
+    page = read(tmp_path, f'<button data-say="{address}">{text}</button>')
+    about = {"conversation": {"source": GEMINI, "voice": "computer-Leda and computer-Puck"}}
+    # Two и from conversation-lesson-03-your-name, then stressed і from no-this-is-nina and andrii-hi.
+    for first, last, faults in [
+        ((4.40, 13.74), (4.10, 12.09), 0),
+        ((2.89, 16.14), (4.10, 12.09), 1),
+        ((4.40, 13.74), (2.94, 14.03), 1),
+        ((2.89, 16.14), (2.94, 14.03), 2),
+    ]:
+        heard = says(sound.vowels.letters(text), word=text, vowels=[[1, *first], [4, *last]]) | {"text": text}
+        assert len(sound.said_faults(page, {address: heard}, about)) == faults
 
 
 def test_credits_for_a_whole_conversation_name_both_voices(tmp_path: Path) -> None:

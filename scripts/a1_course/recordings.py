@@ -178,6 +178,27 @@ def _raw_digest(raw: str) -> str:
     return raw
 
 
+def _raw_pauses(samples: Any, cuts: list[int]) -> list[dict[str, int]]:
+    """Join raw zero runs across samples of at most two 16-bit PCM units, then limit the whole pause."""
+    import numpy
+
+    per_ms = sound.GAP_RATE // 1000
+    spans: list[tuple[int, int]] = []
+    for start, length in sound.gaps(samples):
+        if length < sound.JOIN_MS:
+            continue
+        first = start
+        if spans and numpy.all(numpy.abs(samples[spans[-1][1] * per_ms : start * per_ms]) <= 2 / 32768):
+            first, _ = spans.pop()
+        spans.append((first, start + length))
+    return [
+        {"start_ms": start, "length_ms": end - start, "cut_ms": cut}
+        for start, end in spans
+        for cut in cuts
+        if end - start <= sound.MAX_PAUSE_MS and start <= cut < end
+    ]
+
+
 def _pause_proof(folder: Path, address: str, digest: str, raw: str, hear: takes.Hear) -> dict[str, Any]:
     """Replay the cutter on the registered bytes. A cut report alone does not identify those bytes."""
     with (folder / "recorded.jsonl").open(encoding="utf-8") as file:
@@ -212,12 +233,7 @@ def _pause_proof(folder: Path, address: str, digest: str, raw: str, hear: takes.
             raise ValueError(f"the whole recording does not come from {job['file']}")
         trim = max(0, round(1000 * (take.bounds[0][0] - takes.LEAD)))
         cuts = [round(1000 * point) for point in take.cuts]
-        pauses = [
-            {"start_ms": start, "length_ms": length, "cut_ms": cut}
-            for start, length in sound.gaps(take.samples)
-            for cut in cuts
-            if sound.JOIN_MS <= length <= sound.MAX_PAUSE_MS and start <= cut < start + length
-        ]
+        pauses = _raw_pauses(take.samples, cuts)
         return {"raw_sha256": raw, "trim_ms": trim, "pauses": pauses}
 
 
