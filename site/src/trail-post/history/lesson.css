@@ -466,31 +466,43 @@
   font: 700 1rem var(--sans);
   text-decoration: none;
 }
-[data-trail-post] :is(.l-back, .l-here) {
-  position: fixed;
-  bottom: 1rem;
+/* The buttons that lead to the map stand on a bar of their own, so they never cover a part of a
+   line. The bar keeps its place in the page: at the end of the lesson it stops above the footer. */
+[data-trail-post] .l-dock {
+  position: sticky;
+  bottom: 0;
   z-index: 4;
-  max-width: calc(50vw - 1.5rem);
+  display: flex;
+  flex-flow: row-reverse wrap;
+  gap: 0.5rem;
+  padding: 0.5rem max(0.5rem, 50% - 540px);
+  background: var(--bg);
+  border-top: 1px solid var(--rule);
+}
+[data-trail-post] .l-dock:not(:has(> :not([hidden]))) {
+  display: none;
+}
+/* A link that takes the focus stops above the bar, also when the bar has two rows. */
+[data-trail-post]:has(.l-dock > :not([hidden])) {
+  scroll-padding-bottom: 9rem;
+}
+[data-trail-post] :is(.l-back, .l-here) {
   min-height: 44px;
-  padding: 0.6rem 1rem;
+  padding: 0.5rem 0.75rem;
   border-radius: 0.45rem;
-  box-shadow: 0 0.2rem 0.9rem var(--tp-shadow);
   font: 700 0.98rem/1.4 var(--sans);
-  text-decoration: none;
 }
 [data-trail-post] .l-back {
-  right: 1rem;
   background: var(--primary);
   color: var(--lu-on-primary);
 }
 [data-trail-post] .l-here {
-  left: 1rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  margin-right: auto;
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
+  text-align: left;
+  text-wrap: balance;
 }
 [data-trail-post] .l-zoom {
   width: 100vw;
@@ -606,7 +618,7 @@
   }
 }
 @media print {
-  [data-trail-post] :is(.l-back, .l-here, .l-card, .l-views) {
+  [data-trail-post] :is(.l-dock, .l-card, .l-views) {
     display: none;
   }
 }

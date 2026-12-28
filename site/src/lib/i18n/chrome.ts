@@ -131,7 +131,7 @@ const en = {
   'home.availableNow': 'Available Now',
   'home.cardA1Desc':
     'A new edition of 60-minute lessons is in preparation. Start learning with the available A1 course.',
-  'home.cardA1PublishedDesc': '60-minute lessons. The opening module is available; check the course map for further lessons.',
+  'home.cardA1PublishedDesc': 'Start with Lesson 1 of the new course; further lessons open as they are finished.',
   'home.cardA2Desc':
     '69 modules take learners from the A2 bridge through everyday situations, cases, aspect, and the A2 finale.',
   'home.cardB1Desc':
@@ -551,7 +551,7 @@ const uk: Record<ChromeKey, string> = {
   'home.availableNow': 'Доступно зараз',
   'home.cardA1Desc':
     'Нова версія з 60-хвилинними уроками готується. Почніть навчання з доступного курсу A1.',
-  'home.cardA1PublishedDesc': '60-хвилинні уроки. Перший модуль доступний; наступні уроки дивіться на карті курсу.',
+  'home.cardA1PublishedDesc': 'Почніть із першого уроку нового курсу; наступні уроки відкриватимуться поступово.',
   'home.cardA2Desc':
     '69 модулів ведуть учнів від містка A2 через повсякденні ситуації, відмінки, вид і фінал A2.',
   'home.cardB1Desc':

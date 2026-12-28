@@ -4,7 +4,9 @@ import { parseMarkdown, useShuffledChoices, useShuffledLists } from './utils';
 import ActivityHelp from './ActivityHelp';
 import { pickChipColor } from './chipColors';
 import { stripStress } from './graphemes';
-import SayWord, { AnswerSound, type ItemSound } from './SayWord';
+import type { Touch } from './phrases';
+import { Choice, FeedbackSound, Spoken, withRecordings } from './Spoken';
+import SayWord, { type ItemSound } from './SayWord';
 import {
   chromeFacingBilingual,
   isA1ActivityPage,
@@ -14,14 +16,16 @@ import {
 
 /**
  * An option or answer may be the empty string: nothing is inserted into the
- * blank. It renders as a blank clickable slot (no text, no gloss) and grades by
- * comparing the selected value to `answer` like any other choice.
+ * blank. Chips show a blank slot, but native menus need visible option text.
+ * Both grade the original value against `answer` like any other choice.
  */
 const BLANK_SLOT = '\u00A0';
 /** <option value> stand-in for "" so it stays distinct from the unset placeholder. */
 const EMPTY_OPTION_VALUE = '__empty__';
 
 export interface FillInQuestionProps {
+  /** One-based letter to cover in the completed spelling, counting the gap but ignoring accents. */
+  maskLetter?: number;
   /**
    * @schemaDescription Recording to listen to before answering; it plays again after the answer.
    * @ukrainianText false
@@ -70,6 +74,7 @@ export interface FillInQuestionProps {
 
 export function FillInQuestion({
   sentence,
+  maskLetter,
   answer,
   options = [],
   explanation,
@@ -169,15 +174,30 @@ export function FillInQuestion({
 
   if (mode === 'form-choice' || mode === 'orthography') {
     const modeParts = sentence.split(/_{3,}|\[blank\]/);
+    // Keep a neighbouring gap's answer out of both the question and its replay label.
+    let replay = sound;
+    if (mode === 'orthography' && maskLetter !== undefined) {
+      let position = 0;
+      const cover = (text: string) => text.replace(/\p{L}\p{M}*/gu, letter =>
+        ++position === maskLetter ? '•' : letter);
+      modeParts[0] = cover(modeParts[0]);
+      position += answer.match(/\p{L}/gu)?.length ?? 0;
+      modeParts[1] = cover(modeParts[1] ?? '');
+      position = 0;
+      if (sound) replay = { ...sound, text: cover(sound.text) };
+    }
     const slotClass =
       mode === 'orthography'
         ? styles.orthographySlot
         : `${styles.modeBlank} ${showResult ? (isCorrect ? styles.correct : styles.incorrect) : ''}`;
+    // A spelling exercise prints parts of words, which nobody has recorded.
+    const print = (part: string, touch: Touch) => mode === 'orthography' ? parseMarkdown(part)
+      : <Spoken marks text={part} touch={touch} choices={options} answered={showResult} />;
     return (
       <div className={styles.fillInQuestion} data-activity="fillin-question" data-mode={mode}>
         {sound && <SayWord url={sound.url} label="the word with the gap" />}
         <p className={styles.sentenceWithBlank}>
-          {parseMarkdown(modeParts[0] || '')}
+          {print(modeParts[0] || '', { after: 'gap' })}
           <span
             className={slotClass}
             data-activity="fillin-blank"
@@ -185,13 +205,13 @@ export function FillInQuestion({
           >
             {selected !== null ? selected || BLANK_SLOT : BLANK_SLOT}
           </span>
-          {parseMarkdown(modeParts[1] || '')}
+          {print(modeParts[1] || '', { before: 'gap' })}
         </p>
         {options.length > 0 && (
           <div className={styles.optionChips} data-activity="fillin-chips">
             {coloredOptions.map((option, index) => (
+              <Choice key={index} text={option.text} among={mode === 'orthography' ? [] : options} answered={showResult}>
               <button
-                key={index}
                 type="button"
                 className={styles.chip}
                 aria-pressed={selected === option.text}
@@ -201,6 +221,7 @@ export function FillInQuestion({
               >
                 {option.text || BLANK_SLOT}
               </button>
+              </Choice>
             ))}
           </div>
         )}
@@ -218,24 +239,24 @@ export function FillInQuestion({
             data-correct={isCorrect ? 'true' : 'false'}
             {...(optionWhy ? { role: 'status' as const, 'aria-live': 'polite' as const } : {})}
           >
-            {isCorrect ? correctLabel : `${answerLabel} ${answer || emptyAnswerLabel}`}
+            {isCorrect ? correctLabel : <Spoken text={`${answerLabel} ${answer || emptyAnswerLabel}`} />}
             {optionWhy ? (
               <>
                 {chosenWhy && (
-                  <p className={styles.explanation} data-activity="fillin-option-why">{chosenWhy}</p>
+                  <p className={styles.explanation} data-activity="fillin-option-why"><Spoken text={chosenWhy} /></p>
                 )}
                 {!isCorrect && correctWhy && (
-                  <p className={styles.explanation} data-activity="fillin-correct-why">{correctWhy}</p>
+                  <p className={styles.explanation} data-activity="fillin-correct-why"><Spoken text={correctWhy} /></p>
                 )}
               </>
             ) : (
               explanation && (
                 <p className={styles.explanation} data-activity="fillin-explanation">
-                  {explanation}
+                  <Spoken text={explanation} />
                 </p>
               )
             )}
-            <AnswerSound sounds={sound} />
+            <FeedbackSound sounds={replay} above={[!isCorrect && `${answerLabel} ${answer}`, ...(optionWhy ? [chosenWhy, !isCorrect && correctWhy] : [explanation])]} />
           </div>
         )}
       </div>
@@ -291,6 +312,7 @@ export function FillInQuestion({
               }}
               draggable
               onDragStart={(e) => handleDragStart(e, option.text)}
+              onDragEnd={() => setDraggedOption(null)}
               onClick={() => handleSelect(option.text)}
               aria-label={option.text === '' ? emptyChoiceLabel : undefined}
               disabled={disabled}
@@ -327,7 +349,7 @@ export function FillInQuestion({
           data-activity="fillin-feedback"
           data-correct={isCorrect ? 'true' : 'false'}
         >
-          {isCorrect ? correctLabel : `${answerLabel} ${answer || emptyAnswerLabel}`}
+          {isCorrect ? correctLabel : <Spoken text={`${answerLabel} ${answer || emptyAnswerLabel}`} />}
           {explanation && <p>{parseMarkdown(explanation)}</p>}
         </div>
       )}
@@ -336,6 +358,11 @@ export function FillInQuestion({
 }
 
 interface FillInItem {
+  /**
+   * @schemaDescription One-based letter to cover in the completed spelling, counting the gap but ignoring accents.
+   * @ukrainianText false
+   */
+  maskLetter?: number;
   /**
    * @schemaDescription Recording to listen to before answering; it plays again after the answer.
    * @ukrainianText false
@@ -395,7 +422,7 @@ interface FillInProps {
   isUkrainian?: boolean;
 }
 
-export default function FillIn({ items, instruction, isUkrainian: bakedIsUkrainian, englishOnly = false }: FillInProps) {
+function FillIn({ items, instruction, isUkrainian: bakedIsUkrainian, englishOnly = false }: FillInProps) {
   const followsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
   const siteLocale = useChromeLocale();
   const isUkrainian = followsUkrainian && !englishOnly;
@@ -407,15 +434,25 @@ export default function FillIn({ items, instruction, isUkrainian: bakedIsUkraini
   const { lists: shuffledOptionLists, reshuffle: reshuffleBlanks } = useShuffledLists(
     items.map((item) => item.options || []),
   );
-  const batchCount = items.filter((item) => item.mode !== 'form-choice' && item.mode !== 'orthography').length;
-  const showBatchControls = items.length === 0 || batchCount > 0;
+  const batchItems = items.filter((item) => item.mode !== 'form-choice' && item.mode !== 'orthography');
+  const emptyChoiceLabel = isUkrainian ? 'Порожньо' : 'empty';
 
   const handleSelect = (index: number, value: string) => {
     if (value === '') return; // the unset placeholder is not an answer
     setAnswers({ ...answers, [index]: value === EMPTY_OPTION_VALUE ? '' : value });
   };
 
-  const allAnswered = Object.keys(answers).length === batchCount;
+  const allAnswered = Object.keys(answers).length === batchItems.length;
+  const wrong = items.flatMap((item, index) =>
+    index in answers && answers[index] !== item.answer ? [index] : [],
+  );
+  const retry = () => {
+    const kept = wrong.length ? { ...answers } : {};
+    for (const index of wrong) delete kept[index];
+    setAnswers(kept);
+    setShowResults(false);
+    reshuffleBlanks();
+  };
   const headerLabel = isUkrainian ? 'Заповніть пропуски' : 'Fill in the Blank';
   const checkBtnLabel = isUkrainian ? 'Перевірити' : 'Check Answers';
   const retryBtnLabel = isUkrainian ? 'Спробувати знову' : 'Try Again';
@@ -429,7 +466,12 @@ export default function FillIn({ items, instruction, isUkrainian: bakedIsUkraini
       </div>
       {chromeFacingBilingual(instruction, locale) && (
         <p className={styles.instruction}>
-          <strong>{chromeFacingBilingual(instruction, locale)}</strong>
+          <strong><Spoken text={chromeFacingBilingual(instruction, locale)!} choices={items.flatMap(({ answer, options = [] }) => [answer, ...options])} /></strong>
+        </p>
+      )}
+      {batchItems.some(item => item.options?.includes('')) && (
+        <p className={styles.instruction}>
+          {emptyChoiceLabel} {isUkrainian ? '(нічого не вставляємо)' : '(nothing goes here)'}
         </p>
       )}
       <div className={styles.activityContent}>
@@ -439,6 +481,7 @@ export default function FillIn({ items, instruction, isUkrainian: bakedIsUkraini
               <FillInQuestion
                 key={index}
                 sentence={item.sentence}
+                maskLetter={item.maskLetter}
                 answer={item.answer}
                 options={item.options}
                 explanation={item.explanation}
@@ -450,17 +493,20 @@ export default function FillIn({ items, instruction, isUkrainian: bakedIsUkraini
             );
           }
           const parts = item.sentence.split(/_{3,}/); // Match 3+ underscores
-          const isCorrect = index in answers && answers[index] === item.answer;
+          const incorrect = showResults && wrong.includes(index);
 
           return (
             <div key={index} className={styles.fillInRow} data-activity="fillin-row">
               <span className={styles.fillInText}>
-                {parseMarkdown(parts[0])}
+                <Spoken marks text={parts[0]} touch={{ after: 'gap' }} choices={item.options} answered={showResults} />
                 <select
                   aria-label={isUkrainian ? `Пропуск ${index + 1} з ${items.length}` : `Blank ${index + 1} of ${items.length}`}
-                  className={`${styles.fillInSelect} ${
-                    showResults ? (isCorrect ? styles.correct : styles.incorrect) : ''
-                  }`}
+                  aria-invalid={incorrect}
+                  style={{
+                    minHeight: 44, maxWidth: '100%', fontSize: '1rem', paddingInline: '0.5rem',
+                    borderRadius: 6, opacity: 1,
+                  }}
+                  className={showResults ? (incorrect ? styles.feedbackIncorrect : styles.feedbackCorrect) : undefined}
                   value={index in answers ? answers[index] || EMPTY_OPTION_VALUE : ''}
                   onChange={(e) => handleSelect(index, e.target.value)}
                   disabled={showResults}
@@ -468,45 +514,47 @@ export default function FillIn({ items, instruction, isUkrainian: bakedIsUkraini
                   <option value="" disabled>{isUkrainian ? '— оберіть —' : '— choose —'}</option>
                   {shuffledOptionLists[index].map((opt, i) => (
                     <option key={i} value={opt === '' ? EMPTY_OPTION_VALUE : opt}>
-                      {opt || BLANK_SLOT}
+                      {opt || emptyChoiceLabel}
                     </option>
                   ))}
                 </select>
-                {parseMarkdown(parts[1])}
+                <Spoken marks text={parts[1]} touch={{ before: 'gap' }} choices={item.options} answered={showResults} />
               </span>
-              {showResults && item.explanation && <p className={styles.feedback}>{parseMarkdown(item.explanation)}</p>}
-              {showResults && !isCorrect && (
-                <span className={styles.correctHint}>
-                  {isUkrainian ? 'Правильно:' : 'Correct:'} {item.answer || (isUkrainian ? '(нічого не вставляємо)' : '(nothing goes here)')}
+              {showResults && item.explanation && <p className={styles.feedback}><Spoken marks text={item.explanation} /></p>}
+              {incorrect && (
+                <span className={`${styles.feedback} ${styles.feedbackIncorrect}`}>
+                  {isUkrainian ? 'Правильна відповідь:' : 'The answer is:'} <Spoken text={item.answer || emptyChoiceLabel} />
                 </span>
               )}
             </div>
           );
         })}
 
-        {showBatchControls && <div className={styles.controls}>
-          {!showResults ? (
-            <button
-              className={styles.checkButton}
-              onClick={() => setShowResults(true)}
-              disabled={!allAnswered}
-            >
-              {checkBtnLabel}
-            </button>
-          ) : (
-            <button
-              className={styles.retryButton}
-              onClick={() => {
-                reshuffleBlanks();
-                setShowResults(false);
-                setAnswers({});
-              }}
-            >
-              {retryBtnLabel}
-            </button>
-          )}
-        </div>}
+        {batchItems.length > 0 && (
+          <div>
+            <div role="status" aria-live="polite">
+              {showResults && (
+                <div className={`${styles.feedback} ${wrong.length ? styles.feedbackIncorrect : styles.feedbackCorrect}`}>
+                  {wrong.length
+                    ? `✗ ${isUkrainian ? 'Неправильно' : 'Incorrect'}: ${wrong.map(i => i + 1).join(', ')}`
+                    : isUkrainian ? '✓ Правильно!' : '✓ Correct!'}
+                </div>
+              )}
+            </div>
+            <div className={styles.controls}>
+              {showResults ? (
+                <button className={styles.retryButton} onClick={retry}>{retryBtnLabel}</button>
+              ) : (
+                <button className={styles.checkButton} onClick={() => setShowResults(true)} disabled={!allAnswered}>
+                  {checkBtnLabel}
+                </button>
+              )}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
 }
+
+export default withRecordings(FillIn);

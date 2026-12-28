@@ -15,7 +15,7 @@ pytestmark = pytest.mark.repo_invariant
 
 ROOT = Path(__file__).resolve().parents[1]
 CI = ROOT / ".github/workflows/ci.yml"
-STEP = "Build, drift check, unit and built-output tests"
+STEP = "Build, drift check and dictionary export"
 def frontend_jobs_steps() -> list[dict]:
     return yaml.safe_load(CI.read_text(encoding="utf-8"))["jobs"]["frontend"]["steps"]
 

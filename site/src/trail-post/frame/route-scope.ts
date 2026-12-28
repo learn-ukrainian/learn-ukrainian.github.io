@@ -2,7 +2,7 @@
  * A1 preview route classification and navigation shared with TrailPostShell.
  */
 
-import { a1PrimaryEdition, a1SecondaryEdition } from '../../lib/a1-entry';
+import { a1PrimaryEdition, a1PrimaryHref, a1SecondaryEdition } from '../../lib/a1-entry';
 import { CHROME_STRINGS, chromeBoth } from '../../lib/i18n/chrome';
 import { PUBLIC_CORE_TRACK_IDS, isPublicTrack } from '../../lib/public-tracks';
 import { TRAIL_POST_STRINGS } from '../strings';
@@ -57,12 +57,13 @@ function isDestinationActive(href: string, canonicalPath: string): boolean {
  */
 export function buildTrailPostHeaderLinks(currentPath = '/'): TrailPostNavDestination[] {
   const canonical = normalizeTrailPostPath(currentPath);
+  const courseMapHref = isTrailPostA1Path(canonical) ? '/a1-v1/' : a1PrimaryHref;
   return [
     {
-      href: '/a1-v1/',
+      href: courseMapHref,
       uk: TRAIL_POST_STRINGS.map.uk,
       en: TRAIL_POST_STRINGS.map.en,
-      active: canonical === '/a1-v1/',
+      active: canonical === courseMapHref,
     },
     {
       href: '/practice/',
@@ -181,6 +182,7 @@ export function buildTrailPostMenuDestinations(currentPath = '/'): TrailPostNavD
 
 export function buildTrailPostFooterLinks(currentPath = '/'): TrailPostNavDestination[] {
   const canonical = normalizeTrailPostPath(currentPath);
+  const courseMapHref = isTrailPostA1Path(canonical) ? '/a1-v1/' : a1PrimaryHref;
   return [
     ...newsLinks(canonical),
     ...(canonical === newsPath && isPublicTrack('bio')
@@ -193,10 +195,10 @@ export function buildTrailPostFooterLinks(currentPath = '/'): TrailPostNavDestin
       active: canonical === '/',
     },
     {
-      href: '/a1-v1/',
+      href: courseMapHref,
       uk: TRAIL_POST_STRINGS.map.uk,
       en: TRAIL_POST_STRINGS.map.en,
-      active: canonical === '/a1-v1/',
+      active: canonical === courseMapHref,
     },
     {
       href: '/practice/',

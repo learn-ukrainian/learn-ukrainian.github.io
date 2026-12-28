@@ -1,0 +1,48 @@
+{
+  "page": "a1/lesson-07",
+  "fingerprint": "sha256-v2-b64:Qt6TamSUzmNpMZ3HWffZHqzbfkDVXCOnwrMhYTCx9FY",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "e99774ae0b5e942990cd2597615d8141e0546f7b53fdc32ee721959d85ee0bc3",
+  "model": "gemini-4-neon",
+  "date": "2026-12-27",
+  "recordings_checked": false,
+  "could_count": 3,
+  "about_plan": [
+    "With Leda now recording all three intonation deliveries (\"Кафе́ відчи́нено?\", \"Кафе́ відчи́нено.\", \"Кафе́ відчи́нено!\"), a later edition could optionally revisit Exercise 6 to add the plan’s listening-first intonation check without visible punctuation."
+  ],
+  "must": [],
+  "sound_sha256": "sha256-b64:Vi8-5Ppx7jENuUNEJwGAdidCJtxHDKqTIU4DO-Llohg",
+  "sound_check_run": {
+    "run_id": "442eff3bef794fd0b66325e64f20595f",
+    "runner": "lead2-fin07"
+  },
+  "response": "{\"fingerprint\": \"sha256-v2-b64:hSUpel7kpRXP80nHx9MBgYR93U1OjgS4C5G1lnPPERU\", \"plan_sha256\": \"e99774ae0b5e942990cd2597615d8141e0546f7b53fdc32ee721959d85ee0bc3\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"In Words you’ve met before, photo (\\\"Що це? Це фо́то.\\\") has Puck reading both question and answer in one recording; splitting the two turns between Leda and Puck (or using Leda as in Section 1) would make the Q&A voice pattern even more consistent, though one voice on a glossary example is clear.\", \"In Exercise 3 (and similarly Exercise 6), when a learner picks a wrong option, the written feedback explains the wrong door (\\\"Ви́хід is the exit...\\\" / \\\"Вхід is the entrance...\\\") while automatic playback reads the right door (\\\"Це вхід.\\\" / \\\"Це ви́хід.\\\"); noting that the replay gives the correct answer could prevent brief confusion while sorting вхід from ви́хід.\", \"Recordings were compared with their words by a sound run; I cannot hear them, so this reading checks text, speaker assignments, and item-to-recording mappings only.\"], \"about_plan\": [\"With Leda now recording all three intonation deliveries (\\\"Кафе́ відчи́нено?\\\", \\\"Кафе́ відчи́нено.\\\", \\\"Кафе́ відчи́нено!\\\"), a later edition could optionally revisit Exercise 6 to add the plan’s listening-first intonation check without visible punctuation.\"]}\n{\"fingerprint\": \"sha256-v2-b64:Qt6TamSUzmNpMZ3HWffZHqzbfkDVXCOnwrMhYTCx9FY\", \"plan_sha256\": \"e99774ae0b5e942990cd2597615d8141e0546f7b53fdc32ee721959d85ee0bc3\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}\n",
+  "response_sha256": "a1c22ebdd898d46c419b6ca0111b91c7fb3ad520498cabd2959954fa8bc6f4ec",
+  "verdicts": {
+    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14824#issuecomment-8131200514",
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14824#issuecomment-8132042202"
+  },
+  "must_count": 0,
+  "before_fingerprint": "sha256-v2-b64:hSUpel7kpRXP80nHx9MBgYR93U1OjgS4C5G1lnPPERU",
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "reviewer": "gemini-4-neon",
+  "recorded_at": "2026-12-27T22:28:22Z",
+  "step_timestamps": {
+    "sources": "2026-12-24T23:38:03Z",
+    "plan": "2026-12-27T00:38:56Z",
+    "write": "2026-12-27T01:59:42Z",
+    "edit": "2026-12-27T03:38:30Z",
+    "teacher_read": "2026-12-27T18:27:17Z",
+    "teacher_repairs": "2026-12-27T21:30:31Z",
+    "teacher_reread": "2026-12-27T21:38:36Z",
+    "auto_checks": "2026-12-27T22:21:35Z",
+    "ukrainian_check": "2026-12-27T21:44:02Z",
+    "final_read": "2026-12-27T22:28:00Z",
+    "publish": "2026-12-27T22:28:22Z"
+  },
+  "task": [
+    "lead2-reread07c-a1-lesson-07",
+    "lead2-reread07d-a1-lesson-07"
+  ]
+}

@@ -47,6 +47,7 @@ import scripts  # noqa: F401  (binds the product roots for the installed release
 try:
     from lu_machinery.lib.readonly_sqlite import SQLiteConnection
     from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
+    from lu_machinery.storage.topology import StoreId, StoreRefusal, resolve_store
 except ModuleNotFoundError as exc:
     # Script execution puts the script directory on sys.path, so the
     # top-level package is absent (exc.name == "scripts"). Any other
@@ -61,6 +62,7 @@ except ModuleNotFoundError as exc:
         sys.path.insert(0, str(_scripts_dir))
     from lu_machinery.lib.readonly_sqlite import SQLiteConnection  # type: ignore[no-redef]
     from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly  # type: ignore[no-redef]
+    from lu_machinery.storage.topology import StoreId, StoreRefusal, resolve_store  # type: ignore[no-redef]
 
 # Trigger patterns that identify deliberate pedagogical error prompts/tables
 ERROR_CONTEXT_PATTERNS = [
@@ -1243,10 +1245,22 @@ def _write_json(path: Path, payload: dict[str, Any]) -> None:
         f.write("\n")
 
 
+def _resolve_store_path(store: StoreId, explicit: Path | None, parser: argparse.ArgumentParser) -> Path:
+    """Return an explicit CLI path, or resolve the store through the shared topology."""
+    if explicit is not None:
+        return explicit
+    resolved = resolve_store(store, _REPO_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        parser.error(f"{store} database unavailable ({resolved.reason})")
+    return resolved.path
+
+
 def main():
     parser = argparse.ArgumentParser(description="Extract error-correction drills from textbooks and style guide.")
-    parser.add_argument("--db", type=Path, default=Path("data/sources.db"), help="Path to sources.db")
-    parser.add_argument("--vesum-db", type=Path, default=Path("data/vesum.db"), help="Path to vesum.db")
+    parser.add_argument("--db", type=Path, default=None, help="Path to sources.db (default: resolved sources store)")
+    parser.add_argument(
+        "--vesum-db", type=Path, default=None, help="Path to vesum.db (default: resolved vesum store)"
+    )
     parser.add_argument(
         "--export-json",
         type=Path,
@@ -1274,16 +1288,23 @@ def main():
         print(f"Is intentional error context: {flag}")
         return
 
-    if not args.vesum_db.exists():
-        parser.error(f"VESUM database not found: {args.vesum_db} (required to corroborate single-word claims)")
+    vesum_db = _resolve_store_path("vesum", args.vesum_db, parser)
+    if not vesum_db.exists():
+        parser.error(f"VESUM database not found: {vesum_db} (required to corroborate single-word claims)")
+    sources_db = _resolve_store_path("sources", args.db, parser)
+    if not sources_db.exists():
+        parser.error(f"Sources database not found: {sources_db}")
 
-    conn = _open_readonly(args.db)
-    withheld: list[dict[str, Any]] = []
-    deck = extract_error_correction_deck(
-        conn, VesumLookup(args.vesum_db), withheld, reviewed=load_reviewed_withholds(args.reviewed_withheld)
-    )
-    print(f"Withheld {len(withheld)} source rows.")
-    evidence = build_evidence_snapshot(deck, conn)
+    conn = _open_readonly(sources_db)
+    try:
+        withheld: list[dict[str, Any]] = []
+        deck = extract_error_correction_deck(
+            conn, VesumLookup(vesum_db), withheld, reviewed=load_reviewed_withholds(args.reviewed_withheld)
+        )
+        print(f"Withheld {len(withheld)} source rows.")
+        evidence = build_evidence_snapshot(deck, conn)
+    finally:
+        conn.close()
 
     for path in args.export_json:
         _write_json(path, deck)

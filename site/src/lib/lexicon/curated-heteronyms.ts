@@ -22204,7 +22204,8 @@ export const CURATED_HETERONYMS: Record<string, LexiconEntry[]> = {
 export function getEffectiveHeteronyms(
   record: EntryRecord | null | undefined,
 ): LexiconEntry[] | null {
-  if (record?.entry?.heteronyms && record.entry.heteronyms.length > 1) {
+  // An explicit empty list also owns the route. Only legacy absence uses the bundle.
+  if (Array.isArray(record?.entry?.heteronyms)) {
     return record.entry.heteronyms;
   }
   const slug = (record?.slug || record?.entry?.lemma || "").toLowerCase().trim();

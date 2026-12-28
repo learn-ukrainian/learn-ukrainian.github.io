@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/dmytro-vyshnevetskyi",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "b05c255e3e93bbd8eb39cd1811419a492ac3ef0ef3d69930a5bc03f6700c861b"
+  },
+  "kept": []
+}

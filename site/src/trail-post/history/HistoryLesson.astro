@@ -1,5 +1,7 @@
 ---
 import TrailPostShell from '../shell/TrailPostShell.astro';
+import NextPage from '../NextPage.astro';
+import { storyNeighbours } from '../next-page';
 import Band from '../shell/Band.astro';
 import portrait from '../shell/portrait.svg?raw';
 import { TRAIL_POST_STRINGS as labels } from '../strings';
@@ -12,11 +14,16 @@ import './lesson.css';
 
 interface Props { lesson: Lesson }
 const { lesson } = Astro.props;
+const pages = lesson.published && storyNeighbours('event', lesson.href);
 const { cover, next, sections } = lesson;
 const minutes = '≈ ' + readingMinutes(lesson) + ' хв читання';
 const titled = sections.filter(part => part.title);
 const nextTitle = next && 'Далі — ' + next.title;
 const tall = cover && cover.height > cover.width;
+// The importer never enlarges a picture. At 760px or less both files are identical.
+const coverSrcset = cover && cover.width > 760
+  ? `${cover.file}.webp 760w, ${cover.file}@2x.webp ${Math.min(cover.width, 1600)}w`
+  : undefined;
 const letters = lesson.letters &&
   `/* FreeSerif, GNU GPL 3 with an exception for documents: /licenses/gnu-freefont.txt */` +
   `@font-face{font-family:Davnia;src:url(${LETTERS}) format('woff2');font-display:swap}`;
@@ -28,6 +35,7 @@ const letters = lesson.letters &&
     {lesson.nav.slice(0, 3).map(item => <a href={'#' + item.to}>{item.label}</a>)}
   </Fragment>
   <div slot="progress" id="progress"></div>
+  {pages && <div class="wrap"><NextPage pages={pages} entrance={section} compact /></div>}
   <div class="story l-cover" data-era={lesson.era}>
     <div class="cover">
       <div class:list={['wrap', 'title', { 'l-plain': !cover }]}>
@@ -46,8 +54,13 @@ const letters = lesson.letters &&
         {cover && <figure class:list={['front', { 'l-wide': !tall, 'l-borrowed': cover.borrowed }]}>
           <div class="plate">
             {tall && <Fragment set:html={portrait} />}
-            <img src={cover.file + '.webp'} srcset={cover.file + '.webp 1x, ' + cover.file + '@2x.webp 2x'}
-              width={cover.width} height={cover.height} alt={cover.alt} />
+            <picture>
+              {cover.width > 360 && <source media={tall ? '(max-width: 760px) and (max-resolution: 2dppx)' : '(max-width: 760px) and (max-resolution: 1dppx)'}
+                srcset={'/covers' + lesson.href.slice(0, -1) + '.webp'} />}
+              <img src={cover.file + '.webp'} srcset={coverSrcset} fetchpriority="high"
+                sizes={coverSrcset && '(max-width: 760px) 360px, 486px'}
+                width={cover.width} height={cover.height} alt={cover.alt} />
+            </picture>
           </div>
           {cover.caption && <figcaption set:html={cover.caption} />}
         </figure>}
@@ -86,10 +99,12 @@ const letters = lesson.letters &&
         </li>)}</ul>;
       })}
     </section>)}
-    {next && <p class="l-next"><a href={next.href}>{nextTitle}</a></p>}
+    {pages && <NextPage pages={pages} entrance={section} />}
   </article>
-  <button type="button" id="back" class="l-back" hidden>Назад до карти</button>
-  <button type="button" id="here" class="l-here" hidden></button>
+  <div class="l-dock">
+    <button type="button" id="back" class="l-back" hidden>Назад до карти</button>
+    <button type="button" id="here" class="l-here" hidden></button>
+  </div>
   <div class="story" data-era={lesson.era}>
     <dialog id="index" aria-label="Зміст">
       <div class="dtop">Зміст<button type="button" aria-label="Закрити">×</button></div>

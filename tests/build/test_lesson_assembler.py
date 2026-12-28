@@ -206,14 +206,12 @@ const body = compiled.replace(/^const sidebar\b/m, prelude + '\nconst sidebar');
     result = json.loads(subprocess.check_output(["node", "-e", probe], input=json.dumps(docs), text=True, timeout=30))
     kinds = {route["params"]["slug"]: route["kind"] for route in result["routes"]}
     assert {
-        "a1-v1", "a1-v1/things-have-gender", "a1", "a1/things-have-gender",
+        "a1-v1", "a1-v1/things-have-gender", "a1/things-have-gender",
         "a1/things-have-gender/1", "a1/things-have-gender/2", "a1/things-have-gender/3",
     } <= kinds.keys()
-    assert kinds["a1"] == "landingDoc"
-    # `[...slug].astro` picks ArcLanding / ArcModule from `props.entry.data.arc_kind` (line ~456), and the
-    # branch runs in the page body, not in getStaticPaths; so assert the props the branch reads.
+    # `site/src/pages/a1/index.astro` owns `/a1/`; `[...slug].astro` keeps `/a1/<module>/` docs reachable.
+    assert "a1" not in kinds
     arc = {route["params"]["slug"]: route["arc"] for route in result["routes"]}
-    assert (arc["a1"]["arc_kind"], arc["a1"]["arc_level"]) == ("landing", "a1")
     for slug in active_slugs | retired_slugs:
         assert kinds[f"a1/{slug}"] == "doc"
     _assert_a1_module_route_metadata(arc)

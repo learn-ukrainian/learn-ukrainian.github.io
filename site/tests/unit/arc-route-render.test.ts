@@ -11,8 +11,6 @@ import { describe, expect, it, vi } from 'vitest';
 import Route from '../../src/pages/[...slug].astro';
 import arc from '../../src/data/arc-a1.json';
 import { levelEntryHref } from '../../src/lib/a1-entry';
-import unpublished from '../fixtures/arc-a1/unpublished.json';
-import openingPublished from '../fixtures/arc-a1/opening-published.json';
 
 // Only collection I/O is synthetic. Route guards, generated JSON and HTML are production code.
 vi.mock('astro:content', () => ({
@@ -55,23 +53,11 @@ describe('production arc route rendering', () => {
     preserveRender(slug, html);
   });
 
-  it('points the retired notice at the primary A1 entry for the publication state', async () => {
-    const hrefs: Record<string, string> = {};
-    for (const [state, data] of [['unpublished', unpublished], ['opening-published', openingPublished]] as const) {
-      vi.resetModules();
-      vi.doMock('../../src/data/arc-a1.json', () => ({ default: data }));
-      try {
-        const { default: StateRoute } = await import('../../src/pages/[...slug].astro');
-        const html = await renderPage('retired', 'special-signs', StateRoute);
-        const doc = new Window().document;
-        doc.write(html);
-        hrefs[state] = doc.querySelector('[data-arc-state="retired"] a')!.getAttribute('href')!;
-      } finally {
-        vi.doUnmock('../../src/data/arc-a1.json');
-        vi.resetModules();
-      }
-    }
-    expect(hrefs).toEqual({ unpublished: '/a1-v1/', 'opening-published': '/a1/' });
+  it('points the retired notice at the primary A1 entry (/a1/)', async () => {
+    const html = await renderPage('retired', 'special-signs');
+    const doc = new Window().document;
+    doc.write(html);
+    expect(doc.querySelector('[data-arc-state="retired"] a')!.getAttribute('href')).toBe('/a1/');
   });
 
   it('refuses an unrecorded retired slug instead of rendering a notice', async () => {

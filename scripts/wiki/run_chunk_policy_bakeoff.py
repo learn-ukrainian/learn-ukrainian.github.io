@@ -96,6 +96,8 @@ sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 
 # These imports follow sys.path manipulation above; ruff's import-order
 # autofix would break them, so they live below the sys.path.insert call.
+from lu_machinery.storage.topology import StoreRefusal, resolve_store
+
 from rag.benchmark_embeddings import (
     LITERARY_SOURCE_FILES,
     SAMPLE_SEED,
@@ -112,7 +114,6 @@ from wiki.chunking import (
     chunk_text,
 )
 
-SOURCES_DB_PATH = PROJECT_ROOT / "data" / "sources.db"
 DEFAULT_OUTPUT = (
     PROJECT_ROOT
     / "docs"
@@ -268,12 +269,13 @@ def policy_for_period(period: str, cell: CellConfig) -> ChunkingPolicy:
 
 
 def get_db_connection() -> SQLiteConnection:
-    if not SOURCES_DB_PATH.exists():
+    resolved = resolve_store("sources", PROJECT_ROOT)
+    if isinstance(resolved, StoreRefusal):
         raise FileNotFoundError(
-            f"Sources database not found at {SOURCES_DB_PATH}. "
+            f"Sources database unavailable ({resolved.reason}). "
             "Run: .venv/bin/python scripts/wiki/build_sources_db.py"
         )
-    conn = _open_readonly(str(SOURCES_DB_PATH))
+    conn = _open_readonly(str(resolved.path))
     conn.row_factory = sqlite3.Row
     return conn
 

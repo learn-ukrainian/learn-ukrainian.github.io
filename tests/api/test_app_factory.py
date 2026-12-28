@@ -37,20 +37,25 @@ def test_factory_snapshot_preserves_middleware_and_exception_handlers() -> None:
     # The metrics middleware is registered as its bound ``wrap`` hook, which owns the snapshot the app serves.
     assert app.user_middleware[0].cls is api_main.MonitorResponseHeadersMiddleware
     assert (app.user_middleware[0].args, app.user_middleware[0].kwargs) == ((), {})
-    metrics_wrap = app.user_middleware[1].cls
+    # Monitor releases place the browser guard second or fifth. Every other layer keeps its place.
+    layers = list(app.user_middleware)
+    guard_at = [entry.cls for entry in layers].index(api_main.MonitorBrowserRequestMiddleware)
+    assert guard_at in (1, 4)
+    guard = layers.pop(guard_at)
+    assert (guard.args, guard.kwargs) == ((), {})
+    metrics_wrap = layers[1].cls
     assert metrics_wrap.__func__ is api_main.PrometheusMetricsMiddleware.wrap
     assert isinstance(metrics_wrap.__self__, api_main.PrometheusMetricsMiddleware)
     assert metrics_wrap.__self__.snapshot is app.state.metrics_snapshot
-    assert (app.user_middleware[1].args, app.user_middleware[1].kwargs) == ((), {})
-    assert [(entry.cls, entry.args) for entry in app.user_middleware[2:]] == [
+    assert (layers[1].args, layers[1].kwargs) == ((), {})
+    assert [(entry.cls, entry.args) for entry in layers[2:]] == [
         (BaseHTTPMiddleware, ()),
         (BaseHTTPMiddleware, ()),
-        (api_main.MonitorBrowserRequestMiddleware, ()),
         (api_main.MonitorRequestBodyLimitMiddleware, ()),
     ]
-    assert app.user_middleware[2].kwargs["dispatch"] is opsec_path_sanitizer_middleware
-    assert app.user_middleware[3].kwargs["dispatch"] is resilience_middleware
-    assert app.user_middleware[4].kwargs == app.user_middleware[5].kwargs == {}
+    assert layers[2].kwargs["dispatch"] is opsec_path_sanitizer_middleware
+    assert layers[3].kwargs["dispatch"] is resilience_middleware
+    assert layers[4].kwargs == {}
 
     assert set(app.exception_handlers) == {
         api_main.StarletteHTTPException,

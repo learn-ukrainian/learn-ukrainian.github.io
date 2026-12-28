@@ -129,13 +129,14 @@ test("a supported source link and each book credit survive when one term appears
   expect(doc.querySelector(".en-term a")?.getAttribute("rel")).toBe("noopener noreferrer");
 });
 
-test("heteronym panels preserve their own quotation provenance while inheriting base translations", () => {
+test("heteronym panels credit their own quotations and never inherit the parent's translations", () => {
   const base = { lemma: "fixture", url_slug: "fixture", gloss: "base" };
+  const terms = [["first sense", "first alternate"], ["second sense", "second alternate"]];
   const props = articleProps({ ...base, enrichment: publicInput, heteronyms: [
-    { ...base, headword: "first", enrichment: { examples: [
+    { ...base, headword: "first", enrichment: { translation: { ...publicInput.translation, en: terms[0] }, examples: [
       { uk: "first quoted text", en: "first translation", source: "Anna Ohoiko", source_file: "anna-ohoiko-500-verbs", locator: "entry 1" },
     ] } },
-    { ...base, headword: "second", examples: [
+    { ...base, headword: "second", enrichment: { translation: { ...publicInput.translation, en: terms[1] } }, examples: [
       { uk: "second quoted text", en: "second translation", source: "Anna Ohoiko", source_file: "anna-ohoiko-1000-words-2nd-ed", locator: "entry 2" },
     ] },
   ] });
@@ -149,7 +150,8 @@ test("heteronym panels preserve their own quotation provenance while inheriting 
     const panel = panels[index];
     expect(panel.querySelector("blockquote .example-uk")?.textContent).toBe(text);
     expect(panel.querySelector(".example-item cite")?.textContent).toBe(title);
-    expect(Array.from(panel.querySelectorAll(".en-term q")).map((term) => term.textContent)).toEqual(publicInput.translation?.en);
+    expect(Array.from(panel.querySelectorAll(".en-term q")).map((term) => term.textContent)).toEqual(terms[index]);
+    for (const inherited of publicInput.translation!.en) expect(panel.textContent).not.toContain(inherited);
     expect(panel.querySelector(".en-side cite")).toBeNull();
     expect(panel.querySelector(".en-side")?.textContent).toContain("Джерело: невідоме · Книга невідома");
   }

@@ -326,6 +326,8 @@
 .story img {
   flex: none;
   object-fit: cover;
+  /* A tall picture keeps its upper part, where the face is. */
+  object-position: 50% 15%;
   border-radius: 0.35rem;
   background: var(--muted);
 }
@@ -335,8 +337,8 @@
   min-width: 0;
 }
 .story a {
-  /* A name of 12 letters stays whole beside the picture on a phone with large text. */
-  font: 700 min(1.22rem, 7.1vw) / 1.25 var(--serif);
+  /* A name of 13 letters stays whole beside the picture on a phone with large text. */
+  font: 700 min(1.22rem, 6.4vw) / 1.25 var(--serif);
   color: var(--text);
   text-decoration-thickness: 1px;
 }
@@ -495,7 +497,7 @@
     margin-bottom: 1rem;
   }
   .start b {
-    font-size: 1.35rem;
+    font-size: min(1.35rem, 7vw);
   }
   /* A long era shows three stories here and leads to the rest. */
   .some li:nth-child(n + 4) {

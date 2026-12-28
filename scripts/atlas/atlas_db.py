@@ -38,6 +38,7 @@ from scripts.atlas.word_card_certification import (
     certified_inventory,
     guard_card_inventory,
 )
+from scripts.lexicon.source_heteronyms import stage_a_inventory, validate_named_definitions, validate_projection
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY_ROOT = ROOT / "registry"
@@ -313,6 +314,7 @@ def _relation_targets_by_lemma(cur: sqlite3.Cursor) -> dict[str, tuple[str, ...]
 def _insert_verified_synonym_relations(
     cur: sqlite3.Cursor,
     verdicts_path: Path,
+    projected: set[str],
 ) -> dict[str, int]:
     """Insert deterministic symmetric edges from approved synonym verdicts."""
     pairs, self_pairs_skipped = _load_verified_synonym_pairs(verdicts_path)
@@ -333,6 +335,8 @@ def _insert_verified_synonym_relations(
                 rows.add((a_slug, b_slug, "synonym", "verified"))
                 rows.add((b_slug, a_slug, "synonym", "verified"))
 
+    # The pair list names lemmas, not the selected reading. Preserve the other direction.
+    rows = {row for row in rows if row[0] not in projected}
     cur.executemany(
         """INSERT INTO related_entries(slug, related_slug, relation, provenance)
            VALUES (?, ?, ?, ?)""",
@@ -374,7 +378,7 @@ def is_public_route_payload(entry: dict[str, Any]) -> bool:
 
 
 def _insert_manifest_metadata(cur: sqlite3.Cursor, manifest: dict[str, Any]) -> None:
-    for key in ("version", "generated_at"):
+    for key in ("version", "generated_at", "stage_a_descriptions", "stage_a_projection"):
         value = manifest.get(key)
         if value is not None:
             cur.execute(
@@ -405,14 +409,29 @@ def migrate_manifest(
              "enrichment": {"cefr": {"level": card_field(card, "cefr")}}}
             for card in cards
         ]}
-    entries = []
+    entries: list[dict[str, Any]] = []
     withholding: dict[str, Any] = {
         "stage": "migrate", "entries_touched": 0, "citations_withheld": 0, "by_section": {},
         "clauses_withheld": 0, "items_withheld": 0, "items_kept": 0, "gate_notes_removed": 0,
         "relation_sections_touched": 0,
     }
+    # Legacy search uses ID-only evidence for browse flags and parent checks.
+    # Keep it in the index, never in the payload either article adapter reads.
+    search_cards: dict[int, list[Any]] = {}
     for entry in manifest.get("entries", []):
         projected, report = withhold_legacy_soviet_citations(entry)
+        if "stage_a_descriptions" not in manifest:
+            block = projected.get("enrichment") or {}
+            cards = block.get("definition_cards") or []
+            visible = [
+                card for card in cards
+                if not (isinstance(card, dict) and set(card) == {"id", "definitions"}
+                        and card["id"] not in {"ulif-short", "sum20-official"})
+            ]
+            if len(visible) != len(cards):
+                search_cards[len(entries)] = cards
+                projected = {**projected, "enrichment": {**block, "definition_cards": visible}}
+        validate_named_definitions(projected, manifest.get("stage_a_descriptions"))
         entries.append(projected)
         withholding["entries_touched"] += report["entries_touched"]
         withholding["citations_withheld"] += report["citations_withheld"]
@@ -422,6 +441,17 @@ def migrate_manifest(
         for section, count in report["by_section"].items():
             by_section = withholding["by_section"]
             by_section[section] = by_section.get(section, 0) + count
+    seals = stage_a_inventory(manifest)
+    remaining = set(seals)
+    for entry in entries:
+        slug = entry.get("url_slug", "")
+        if slug in seals:
+            validate_projection(slug, entry, seals)
+            if slug not in remaining or not is_public_route_payload(entry):
+                raise ValueError("invalid Stage A public route")
+            remaining.remove(slug)
+    if remaining:
+        raise ValueError("missing Stage A public route")
     if db_path.exists():
         db_path.unlink()
     db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -552,6 +582,8 @@ def migrate_manifest(
             for sec, payload in enrichment.items():
                 if sec in ENRICHMENT_SECTIONS and payload:
                     buckets[sec] = payload
+        if route_order in search_cards:
+            buckets["definition_cards"] = search_cards[route_order]
         for sec, payload in (e.get("sections") or {}).items():
             if sec in ENRICHMENT_SECTIONS and payload:
                 buckets[sec] = payload
@@ -570,7 +602,7 @@ def migrate_manifest(
             counts["enrichment"] += 1
 
     if not originals:
-        counts.update(_insert_verified_synonym_relations(cur, synonym_verdicts_path))
+        counts.update(_insert_verified_synonym_relations(cur, synonym_verdicts_path, set(seals)))
 
     # Curated aliases and spelling variants
     curated_alias_rows = _load_curated_aliases(curated_aliases_path) if not originals else []

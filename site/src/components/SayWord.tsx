@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { getPageClipPlayer, type ClipPlaybackState } from '../lib/audio/clip-playback';
+import type { ClipPlaybackState } from '../lib/audio/clip-playback';
+import { playSound } from './playSound';
 import styles from './SayWord.module.css';
 import { ukrainianLang } from './utils';
+
+export { playSound };
 
 /** One recording. Exercises play it after an answer; exercises by ear also play it before. */
 export interface ItemSound {
@@ -9,14 +12,6 @@ export interface ItemSound {
   url: string;
   /** The Ukrainian word or phrase that is heard. */
   text: string;
-}
-
-/** Plays one recording through the page's shared player, so only one voice speaks at a time. */
-export function playSound(url: string | undefined, onChange: (state: ClipPlaybackState) => void = () => {}): number | null {
-  if (!url) return null;
-  const result = getPageClipPlayer().play({ url }, { onStateChange: onChange });
-  if (!result.ok) onChange('error');
-  return result.ok ? result.token : null;
 }
 
 export interface SayWordProps {
@@ -40,43 +35,75 @@ export interface SayWordProps {
    * @ukrainianText false
    */
   label?: string;
+  /**
+   * @schemaDescription A small button inside a text or beside a choice of an answer.
+   * @ukrainianText false
+   */
+  inline?: boolean;
+  /**
+   * @schemaDescription Prints the text in italics, for a word that shows the shapes of italic letters.
+   * @ukrainianText false
+   */
+  italic?: boolean;
+  /**
+   * @schemaDescription Prints the text in the room of its button, without a button that would give the answer away.
+   * @ukrainianText false
+   */
+  waiting?: boolean;
 }
 
 /**
  * A word that is its own play button. Without hydration it is plain HTML:
  * the page's script then plays every `[data-say]` button.
  */
-export default function SayWord({ url, text, mark, label }: SayWordProps) {
+export default function SayWord({ url, text, mark, label, inline, italic, waiting }: SayWordProps) {
   const [state, setState] = useState<ClipPlaybackState>('idle');
   const at = text && mark ? text.indexOf(mark) : -1;
+  // The mark of a small button comes from lesson.css, so a sentence with buttons still reads as its own text.
+  const content = (
+    <>
+      <span className={styles.icon} aria-hidden="true">{inline ? null : '▶'}</span>
+      {text && (
+        <span className={styles.text} lang={ukrainianLang(text)}>
+          {italic ? <i>{text}</i> : at < 0 ? text : <>{text.slice(0, at)}<b>{mark}</b>{text.slice(at + mark!.length)}</>}
+        </span>
+      )}
+    </>
+  );
+  if (waiting) return <span className={styles.say} data-inline="" data-waiting="">{content}</span>;
   return (
     <button
       type="button"
       className={styles.say}
       data-say={url}
       data-state={state}
+      data-inline={inline ? '' : undefined}
       aria-label={text ? undefined : `Play ${label ?? 'the recording'}`}
       onClick={() => { playSound(url, setState); }}
     >
-      <span className={styles.icon} aria-hidden="true">▶</span>
-      {text && (
-        <span className={styles.text} lang={ukrainianLang(text)}>
-          {at < 0 ? text : <>{text.slice(0, at)}<b>{mark}</b>{text.slice(at + mark!.length)}</>}
-        </span>
-      )}
+      {content}
     </button>
   );
 }
 
-/** Shown with the feedback: the first recording plays at once, and each one can be heard again. */
-export function AnswerSound({ sounds }: { sounds?: ItemSound | ItemSound[] }) {
-  const list = sounds ? [sounds].flat() : [];
-  const first = useRef(list[0]?.url);
+/**
+ * Shown with the feedback: the first recording plays at once, and each one can be heard again. `shown` names the
+ * recordings that already have a button in the text of the feedback.
+ */
+export function AnswerSound({ sounds, shown = [] }: { sounds?: ItemSound | ItemSound[]; shown?: string[] }) {
+  const all = sounds ? [sounds].flat() : [];
+  const list = all.filter(({ url }) => !shown.includes(url));
+  const first = useRef(all[0]?.url);
   useEffect(() => { playSound(first.current); }, []);
-  if (!list.length) return null;
+  return <WordRow sounds={list} />;
+}
+
+/** Recordings side by side; nothing plays before the learner taps one. */
+export function WordRow({ sounds }: { sounds: ItemSound[] }) {
+  if (!sounds.length) return null;
   return (
     <div className={styles.answer} data-activity="answer-sound">
-      {list.map(({ url, text }) => <SayWord key={url} url={url} text={text} />)}
+      {sounds.map(({ url, text }) => <SayWord key={url} url={url} text={text} />)}
     </div>
   );
 }

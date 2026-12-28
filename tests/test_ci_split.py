@@ -322,7 +322,7 @@ def test_pytest_is_skipped_only_on_pull_requests() -> None:
         assert jobs[name]["if"] == "${{ !cancelled() && (github.event_name != 'pull_request' || needs.pr-scope.outputs.full-suite == 'true') }}"
     assert jobs["frontend"]["if"] == "${{ !cancelled() }}"
     refresh = jobs["refresh-pytest-durations"]
-    assert all("if" not in step for step in refresh["steps"])
+    assert all("if" not in step for step in refresh["steps"] if step.get("name") != "Second try at the checkout")
     collection = next(step for step in jobs["checks"]["steps"] if step.get("name") == "Collect pytest for PR admission")
     assert collection["if"] == "github.event_name == 'pull_request'"
     assert "pytest tests --collect-only --strict-markers" in collection["run"]
@@ -377,7 +377,8 @@ def test_every_checkout_drops_credentials_and_every_action_is_sha_pinned() -> No
         (job_id, step)
         for job_id, job in _jobs_of_ci().items()
         for step in job.get("steps", [])
-        if "continue-on-error" in step
+        # The first try at a checkout has a second one (tests/test_ci_checkout_retry.py).
+        if "continue-on-error" in step and not str(step.get("uses", "")).startswith("actions/checkout@")
     ]
     # A hung JUnit upload times out after the path check. continue-on-error is
     # on only when a shard path matches, so an empty path still fails the job.

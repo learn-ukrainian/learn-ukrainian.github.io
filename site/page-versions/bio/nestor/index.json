@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/nestor",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "2b9d2ca6d8fe9c4956535e46790b0b46589115413f72038f8be1d0a9d94e0305"
+  },
+  "kept": []
+}

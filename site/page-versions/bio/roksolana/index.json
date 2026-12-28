@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/roksolana",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "4d44f7b8448cbddd6b8b34bf22c1f03ff96b387d7efa67a4564cf3a2e601a68e"
+  },
+  "kept": []
+}

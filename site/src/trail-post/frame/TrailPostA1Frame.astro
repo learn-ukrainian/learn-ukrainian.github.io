@@ -1,4 +1,6 @@
 ---
+import { activityRetryScript } from '../../lib/activity-retry';
+import PageVersion from '../PageVersion.astro';
 import '../../styles/course.css';
 import './trail-post-a1.css';
 import '../place/place.css';
@@ -39,6 +41,7 @@ const {
 } = Astro.props;
 
 const canonicalPath = normalizeTrailPostPath(currentPath);
+const coursePage = isCourse && canonicalPath.match(/^\/(a1\/lesson-\d+)\/$/)?.[1];
 const uiCue = isCourse ? 'en' : resolveA1RouteUiCue(canonicalPath).cue;
 const useEnglishLessonChrome = isLesson && uiCue === 'paired';
 const inEnglish = useEnglishLessonChrome || isCourse;
@@ -63,7 +66,7 @@ const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix.uk}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="robots" content="noindex, nofollow" />
+    {(!isCourse || canonicalPath.startsWith('/preview/')) && <meta name="robots" content="noindex, nofollow" />}
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://learn-ukrainian.goatcounter.com https://img.youtube.com; font-src 'self' data:; connect-src 'self' https://learn-ukrainian.goatcounter.com https://accounts.google.com https://www.googleapis.com; frame-src https://accounts.google.com https://www.youtube.com https://www.youtube-nocookie.com; media-src 'self' https://www.buzzsprout.com https://audio.buzzsprout.com https://storage.buzzsprout.com https://e786f826.delivery.rocketcdn.me; object-src 'none'; base-uri 'self';"
@@ -85,6 +88,7 @@ const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix.uk}`;
     {description && <meta name="description" content={description} />}
     <link rel="icon" href="/favicon.svg" />
     <slot name="head" />
+    <script is:inline data-activity-retry set:html={activityRetryScript} />
     <script is:inline>
       (() => {
         const query = window.matchMedia('(prefers-color-scheme: dark)');
@@ -387,6 +391,7 @@ const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix.uk}`;
               </a>
             ))}
           </nav>
+          {coursePage && <PageVersion page={coursePage} />}
         </div>
       </footer>
     </div>
