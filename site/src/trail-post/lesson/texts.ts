@@ -1,4 +1,4 @@
-import { findPhrases, recordingOf, sameWords, touching, type Touch } from '../../components/phrases';
+import { findPhrases, printedParts, recordingOf, sameWords, touching, type Touch } from '../../components/phrases';
 import type { ItemSound } from '../../components/SayWord';
 import { numberExercises, parseProse, type Lesson, type LessonBlock, type LessonExercise } from './lesson';
 
@@ -15,6 +15,10 @@ interface LessonText {
 }
 
 const some = (place: string, ...texts: (string | undefined)[]): LessonText[] => texts.flatMap((text) => (text ? [{ place, text }] : []));
+/** A text with `**bold**` print, cut into the same parts as on the page. */
+const marked = (place: string, text = '', beside?: Touch): LessonText[] => (
+  printedParts(text, beside).map((part) => ({ place, text: part.text, touch: part.touch }))
+);
 const each = (place: string, texts: string[], sounds?: Record<string, string>): LessonText[] => (
   texts.map((text) => ({ place, text, isOne: true, plays: Boolean(sounds?.[text]) }))
 );
@@ -29,7 +33,7 @@ function textsOfExercise(task: LessonExercise): LessonText[] {
   const instruction = some('instruction', typeof task.instruction === 'string' ? task.instruction : undefined);
   switch (task.kind) {
     case 'quiz': return [...instruction, ...(task.questions ?? []).flatMap(({ question, options, explanation, optionWhy = [] }) => [
-      ...some('question', question.replaceAll('**', '')),
+      ...marked('question', question),
       ...each('choice', options.map(({ text }) => text)),
       ...some('explanation', ...(optionWhy.length ? optionWhy : [explanation])),
     ])];
@@ -38,10 +42,15 @@ function textsOfExercise(task: LessonExercise): LessonText[] {
       ...each('choice', [answer, ...distractors]),
       ...some('explanation', ...optionWhy, note, explanation),
     ])];
-    case 'fill-in': return [...instruction, ...task.items.flatMap(({ sentence, options = [], explanation, optionWhy = [], mode }) => [
-      ...(mode === 'orthography' ? [] : [...some('question', sentence.replaceAll('**', '')), ...each('choice', options)]),
-      ...some('explanation', ...(optionWhy.length ? optionWhy : [explanation])),
-    ])];
+    case 'fill-in': return [...instruction, ...task.items.flatMap(({ sentence, options = [], explanation, optionWhy = [], mode }) => {
+      const [before, after] = sentence.split(/_{3,}|\[blank\]/);
+      return [
+        ...(mode === 'orthography' ? [] : [
+          ...marked('question', before, { after: 'gap' }), ...marked('question', after, { before: 'gap' }), ...each('choice', options),
+        ]),
+        ...some('explanation', ...(optionWhy.length ? optionWhy : [explanation])),
+      ];
+    })];
     case 'handwriting': return [...instruction, ...some('word to copy', task.copy)];
     case 'watch': return [...instruction, ...task.items.flatMap(({ word, note, explanation }) => [
       ...some('word beside a video', word), ...some('explanation', note, explanation),
@@ -59,7 +68,7 @@ function textsOfExercise(task: LessonExercise): LessonText[] {
       typeof item === 'string' ? each('tile', [item], task.sounds) : [...each('tile', [item.text], task.sounds), ...some('explanation', item.why)]
     ))];
     case 'true-false': return [...instruction, ...task.items.flatMap(({ statement, explanation, optionWhy = [] }) => [
-      ...some('question', statement.replaceAll('**', '')), ...some('explanation', ...(optionWhy.length ? optionWhy : [explanation])),
+      ...marked('question', statement), ...some('explanation', ...(optionWhy.length ? optionWhy : [explanation])),
     ])];
     case 'unjumble': return [...instruction, ...task.items.flatMap(({ hint, explanation }) => [...some('hint', hint), ...some('explanation', explanation)])];
     case 'find': case 'stress': case 'type': return instruction;
@@ -90,6 +99,15 @@ export function soundsForBlock(block: LessonBlock, recordings: ItemSound[]): Ite
   const whole = 'exercise' in block && block.exercise.kind === 'match' ? Object.values(block.exercise.whole ?? {}) : [];
   return recordings.filter((sound) => used.has(sound) || whole.includes(sound.url));
 }
+
+/**
+ * True when not every statement of a true-or-false exercise has a recording. A button that stood there from the start could
+ * then tell which statements are true.
+ */
+export const statementsWait = (task: LessonExercise, recordings: ItemSound[]) => task.kind === 'true-false' && !task.items.every(({ statement }) => {
+  const found = marked('question', statement).flatMap((text) => phrasesOf(text, recordings).map(({ sound }) => sound));
+  return found.length > 0 && found.every(Boolean);
+});
 
 export interface SilentText { lesson: number; section: string; exercise: number | null; place: string; text: string }
 

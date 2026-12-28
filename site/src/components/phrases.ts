@@ -10,6 +10,7 @@ import type { ItemSound } from './SayWord';
  *   the question mark do not count. A missing stress mark does not count either; two different stresses are two words.
  * - Of several recordings with the same words, the one with the same final mark is taken, else the first in the list.
  * - A letter by itself and a word taken apart into letters or syllables are not phrases, nor is a sentence with a gap to fill.
+ * - “Мене́ зва́ти …” is a phrase if a recording ends with “…” too. Without one, the “…” is a gap like any other.
  */
 export interface Phrase { start: number; end: number; text: string; sound?: ItemSound }
 /** What stands directly before or after a text and belongs to its sentence. */
@@ -24,8 +25,12 @@ const GAP = '_{2,}|(?<=^|[\\s“«(])…';
 const UNIT = `(?:${WORD}|${GAP})+`;
 /** Only spaces, commas, dashes and the points between syllables hold the words of a sentence together. */
 const SENTENCE = new RegExp(`${UNIT}(?:[\\s,–—·-]+${UNIT})*[?!.…]*`, 'gu');
-/** A sentence with a gap, or a word in syllables (“во · да́”), is not a phrase that anyone says. */
-const NOT_WHOLE = /_{2}|(?:^|\s)…|·/;
+/** What holds the words of a sentence together, and nothing else. */
+const HOLDS = /^[\s,–—·-]*$/;
+/** A sentence with a gap inside, or a word in syllables (“во · да́”), is not a phrase that anyone says. */
+const NOT_WHOLE = /_{2}|(?:^|\s)…(?![?!.…]*$)|·/;
+/** “Це …” with nothing after it is either a gap to fill or a phrase that the speaker leaves open. */
+const LEFT_OPEN = /\s…[?!.…]*$/;
 /** The question mark of “Which word comes after кафе́?” belongs to the English question. */
 const ASKED_IN_ENGLISH = /(?:^|[.!?:…]\s+)(?:which|what|where|who|when|why|how|is|are|do|does|did|can|could|will|would)\b[^.!?…]*[A-Za-z,]\s+$/i;
 /** The answer to such a question can be heard in the word it asks about. */
@@ -68,22 +73,27 @@ export function findPhrases(text: string, sounds: ItemSound[], touch: Touch = {}
     own = own.replace(LETTER_AFTER_COMMA, '');
     return { start, end: start + own.length };
   });
+  const soundOf = (phrase: string) => {
+    const sound = recordingOf(phrase, sounds);
+    return LEFT_OPEN.test(phrase) && !/…[?!.…]*$/.test(sound?.text ?? '') ? undefined : sound;
+  };
   const found: Phrase[] = [];
   for (let first = 0; first < sentences.length;) {
     const { start } = sentences[first];
     /** What a phrase that ends with this sentence goes on with: nothing, if it is whole. */
     const goesOn = (last: number) => {
       const { end } = sentences[last];
-      if (NOT_WHOLE.test(text.slice(start, end))) return 'gap';
-      return (!text.slice(0, start).trim() && touch.before)
-        || (!text.slice(end).trim() && !/[?!.…]$/.test(text.slice(start, end)) && touch.after) || undefined;
+      const phrase = text.slice(start, end);
+      if (NOT_WHOLE.test(phrase) || (LEFT_OPEN.test(phrase) && !soundOf(phrase))) return 'gap';
+      return (HOLDS.test(text.slice(0, start)) && touch.before)
+        || (HOLDS.test(text.slice(end)) && !/[?!.…]$/.test(phrase) && touch.after) || undefined;
     };
     let last = first;
     while (last + 1 < sentences.length && /^[\s–—-]+$/.test(text.slice(sentences[last].end, sentences[last + 1].start))) last += 1;
     let sound: ItemSound | undefined;
     // The longest run of whole sentences that one recording says.
     for (; ; last -= 1) {
-      sound = goesOn(last) ? undefined : recordingOf(text.slice(start, sentences[last].end), sounds);
+      sound = goesOn(last) ? undefined : soundOf(text.slice(start, sentences[last].end));
       if (sound || last === first) break;
     }
     const { end } = sentences[last];
@@ -118,6 +128,18 @@ export function touching(parts: string[]): Touch[] {
 /** The parts of a text with `**bold**` print, as `parseMarkdown` prints them. */
 export const boldParts = (text: string) => text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean)
   .map((part) => (part.startsWith('**') && part.endsWith('**') ? { text: part.slice(2, -2), bold: true } : { text: part, bold: false }));
+
+/** The same parts, each with what stands beside it. `touch` is what stands beside the whole text, such as a gap. */
+export function printedParts(text: string, touch: Touch = {}) {
+  const parts = boldParts(text);
+  const joins = touching(parts.map((part) => part.text));
+  const first = parts.findIndex((part) => !HOLDS.test(part.text));
+  const last = parts.findLastIndex((part) => !HOLDS.test(part.text));
+  return parts.map((part, at) => ({
+    ...part,
+    touch: { before: at === first ? touch.before : joins[at].before, after: at === last ? touch.after : joins[at].after },
+  }));
+}
 
 /** True when a button would tell the learner the answer: the phrase is one of the choices, or the question asks for its sound. */
 export const givesAway = (phrase: string, choices: string[], question = '') =>
