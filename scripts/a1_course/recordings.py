@@ -33,8 +33,8 @@ UNKNOWN = "unknown"  # nobody can prove it any more; never allowed for the model
 LESSON = re.compile(r"lesson-[0-9]{2}")
 AUDIO_FILE = re.compile(r"audio/a1/(lesson-[0-9]{2})/[^/\t\r\n]+\.mp3")
 TAKE_FILE = re.compile(r"((lesson-[0-9]{2})-[\w-]+)-[0-9]+\.wav")
-# TruffleHog's Phrase access-token detector also matches nearby hexadecimal SHA-256 checksums.
-PHRASE_CHECKSUM = re.compile(rb"phrase.{0,40}[0-9a-f]{64}", re.IGNORECASE | re.DOTALL)
+# TruffleHog's Phrase detector counts characters between its keyword and a hexadecimal token.
+PHRASE_CHECKSUM = re.compile(r"phrase.{0,40}[0-9a-f]{64}", re.IGNORECASE | re.DOTALL)
 Row = dict[str, str]
 
 
@@ -42,9 +42,9 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _check_scan(path: Path, data: bytes) -> None:
-    if match := PHRASE_CHECKSUM.search(data):
-        line = data.count(b"\n", 0, match.start()) + 1
+def _check_scan(path: Path, text: str) -> None:
+    if match := PHRASE_CHECKSUM.search(text):
+        line = text.count("\n", 0, match.start()) + 1
         raise ValueError(
             f"{path.parent.name}/{path.name}, line {line}: ‘phrase’ is too close to a hexadecimal checksum for the "
             "secret scan. Use recordings add for a phrase's raw checksum or reword the instruction if it says ‘phrase’."
@@ -54,11 +54,11 @@ def _check_scan(path: Path, data: bytes) -> None:
 def read_register(path: Path) -> dict[str, Row]:
     """The rows by file. A register that does not exist has no rows, so every computer recording is refused."""
     try:
-        data = path.read_bytes()
+        text = path.read_text(encoding="utf-8", newline="")
     except FileNotFoundError:
         return {}
-    _check_scan(path, data)
-    reader = csv.DictReader(io.StringIO(data.decode("utf-8"), newline=""), delimiter="\t")
+    _check_scan(path, text)
+    reader = csv.DictReader(io.StringIO(text, newline=""), delimiter="\t")
     label = f"{path.parent.name}/{path.name}"
     if tuple(reader.fieldnames or ()) != COLUMNS:
         raise ValueError(f"{label}: the columns must be {', '.join(COLUMNS)}")
@@ -259,7 +259,7 @@ def add(recorded: Path, chosen: list[str], public: Path, lessons: Path) -> int:
             ):
                 raise ValueError(f"{name} is still the recording of its old row; publish the new one first")
         data = register_bytes((rows | additions).values())
-        _check_scan(register, data)
+        _check_scan(register, data.decode("utf-8"))
         writes[register] = data
     for register, data in writes.items():
         atomic_write(register, data)

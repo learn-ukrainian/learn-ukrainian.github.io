@@ -214,8 +214,12 @@ def test_add_routes_rows_to_their_own_lesson_and_leaves_other_registers_alone(si
     assert any("move" in fault and clip in fault for fault in faults(site))
 
 
-def test_the_register_refuses_a_hex_checksum_next_to_a_short_phrase_instruction(site: Path) -> None:
-    write_lesson_register(site, [row(HELLO, HELLO.encode(), way="phrase", instruction="Smile.")])
+@pytest.mark.parametrize(
+    ("way", "instruction"),
+    [("phrase", "Smile."), ("conversation", "Say the phrase «Добрий день, Олено» warmly.")],
+)
+def test_the_register_refuses_a_hex_checksum_near_a_phrase_cue(site: Path, way: str, instruction: str) -> None:
+    write_lesson_register(site, [row(HELLO, HELLO.encode(), way=way, instruction=instruction)])
     (fault,) = faults(site)
     assert "secret scan" in fault and "recordings add" in fault
 

@@ -85,10 +85,11 @@ def unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 
 def read_index(raw: bytes, page: str) -> dict[str, Any]:
+    text = raw.decode("utf-8")
     # TruffleHog can mistake the change sentence beside a page fingerprint for a Phrase access token.
-    if page.startswith("a1/") and re.search(rb"phrase.{0,40}[0-9a-f]{64}", raw, re.IGNORECASE | re.DOTALL):
+    if page.startswith("a1/") and re.search(r"phrase.{0,40}[0-9a-f]{64}", text, re.IGNORECASE | re.DOTALL):
         raise ValueError("reword the change sentence to avoid ‘phrase’ near the checksum, for example use ‘examples’")
-    record = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields)
+    record = json.loads(text, object_pairs_hook=unique_fields)
     if not isinstance(record, dict) or set(record) != {"schema", "page", "selected", "kept"}:
         raise ValueError("invalid version record fields")
     if record["schema"] != "page-versions.v1" or record["page"] != page:
