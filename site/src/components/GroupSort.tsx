@@ -103,6 +103,9 @@ function GroupSort({ groups, instruction, isUkrainian: bakedIsUkrainian, sounds,
   // focus next so it never falls back to document.body.
   const [pendingFocusId, setPendingFocusId] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  // A tile with a recording of its own plays when it is tapped, also after the check. If another tile needs a button beside
+  // it, every tile gets the same room, so the room tells nothing.
+  const withoutOwnSound = allItems.map(({ word }) => word).filter((word) => !sounds?.[word]);
   const hasAnyWhy = allItems.some((item) => item.why);
 
   useEffect(() => {
@@ -389,9 +392,8 @@ function GroupSort({ groups, instruction, isUkrainian: bakedIsUkrainian, sounds,
                 {sorted[groupName].map((item) => {
                   const isCorrect = item.correctGroup === groupName;
                   const isSelected = selectedItemId === item.id;
-                  // A tile with a recording of its own plays when it is tapped, also after the check.
                   const tile = (
-                    <Choice text={item.word} among={sounds?.[item.word] ? [] : [item.word]} answered={showResult}>
+                    <Choice text={item.word} among={withoutOwnSound} answered={showResult}>
                     <button
                       className={`${styles.wordTile} ${
                         showResult ? (isCorrect ? styles.correct : styles.incorrect) : (isSelected ? styles.selectedWord : '')

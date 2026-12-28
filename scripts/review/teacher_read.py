@@ -1773,6 +1773,21 @@ def _changed_page(path: str) -> str | None:
     return None
 
 
+def _was_on_main(path: Path, root: Path) -> bool:
+    """Tell whether main once held exactly these bytes at this path. An unreadable history proves nothing."""
+    # The queue keeper passes the record of the reviewed head as a pure path that has only read_text.
+    raw = path.read_bytes() if isinstance(path, Path) else path.read_text(encoding="utf-8").encode()
+    # The full name: a tag or local branch called origin/main must not stand in for main.
+    log = ["git", "log", "--first-parent", "--format=", "--raw", "--no-abbrev", "--no-renames",
+           "refs/remotes/origin/main", "--", path.relative_to(root).as_posix()]
+    try:
+        blob = subprocess.check_output(["git", "hash-object", "--stdin"], input=raw, cwd=root, timeout=30).decode().strip()
+        rows = subprocess.check_output(log, cwd=root, timeout=30).decode().splitlines()
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+    return any(row.split()[3] == blob for row in rows if row.startswith(":"))
+
+
 def check_linked_tickets(pr: dict[str, Any], *, closing_only: bool = False, root: Path = ROOT) -> list[str]:
     """Require a page ticket for each changed page, without inheriting an epic's backlog."""
     from lu_machinery.ci.pr_issue_link import ISSUE_LINK_RE, markdown_prose
@@ -1826,7 +1841,10 @@ def check_linked_tickets(pr: dict[str, Any], *, closing_only: bool = False, root
                 continue  # The record check requires verdicts according to the page workflow.
             for step, url in verdicts.items():
                 parsed = _parse_github_comment_url(url)
-                if not parsed or (int(parsed[3]) not in numbers and int(parsed[3]) != pr.get("number")):
+                if not parsed or (
+                    int(parsed[3]) not in numbers and int(parsed[3]) != pr.get("number")
+                    and not _was_on_main(path, root)  # A page that goes back to an edition of main keeps its proofs.
+                ):
                     faults.append(f"{page}: {step} verdict must be on this PR or its page ticket")
     return faults
 

@@ -36,7 +36,7 @@ function MatchUpAloud({ sounds, whole, pairs, instruction }: MatchUpAloudProps) 
   const again = recordings && done ? pairs.flatMap(({ left, right }) => {
     const url = whole?.[right];
     return [
-      { url: sounds[left], text: left },
+      sounds[left] ? { url: sounds[left], text: left } : recordingOf(left, recordings),
       url ? recordings.find((sound) => sound.url === url) : recordingOf(right, recordings),
     ].filter((sound) => sound?.url) as ItemSound[];
   }).filter((sound, index, all) => all.findIndex(({ url }) => url === sound.url) === index) : [];
