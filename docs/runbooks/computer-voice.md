@@ -51,6 +51,7 @@ length and edges. Keep quiet space at both ends so the first and last sounds sur
 Put the files in `site/public/audio/a1/lesson-NN/`.
 
 After installing the MP3s, register the chosen takes from the coordinator’s `recorded.jsonl`.
+Each lesson worker receives a `recorded.jsonl` containing the chosen takes for their own lesson.
 Repeat `--take` for each chosen WAV in the batch.
 
 ```sh
