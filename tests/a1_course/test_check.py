@@ -484,6 +484,13 @@ def test_the_command_checks_the_conversations(tmp_path: Path, capsys: pytest.Cap
     assert (code, "DialogueBox: “До́брий день!” has no recording" in out) == (1, True), out
 
 
+def test_the_command_checks_the_order_of_a_conversation(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: the rules about lines before the whole exist, but the command does not run them."""
+    text = f"<div data-lines-first>{island('WholeConversation', said('До́брий день!'))}</div>"
+    code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS, text=text))
+    assert code == 1 and "“До́брий день!” is not in a table before the button of its whole conversation" in out
+
+
 def test_the_command_prints_each_word_without_a_recording(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Defect class: a word stays without its sound, and the command asks for it all the same, also in an exercise or on a
     letter card, or says nothing."""

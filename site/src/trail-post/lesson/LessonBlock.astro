@@ -8,8 +8,8 @@ import Scene from './Scene.astro';
 import type { Lesson, LessonBlock } from './lesson';
 import { soundsForBlock } from './texts';
 
-interface Props { block: LessonBlock; sounds: Lesson['sounds']; aloud?: ItemSound[]; number?: number }
-const { block, sounds, aloud, number } = Astro.props;
+interface Props { block: LessonBlock; sounds: Lesson['sounds']; aloud?: ItemSound[]; number?: number; linesFirst?: true }
+const { block, sounds, aloud, number, linesFirst } = Astro.props;
 ---
 {'p' in block && <p><Prose text={block.p} sounds={sounds} aloud={aloud} /></p>}
 {'heading' in block && <h3>{block.heading}</h3>}
@@ -26,10 +26,10 @@ const { block, sounds, aloud, number } = Astro.props;
   <li>{image && <img loading="lazy" src={image} alt="" width="120" height="120" />}<SayWord url={url} text={text} mark={mark} /> <span>{aloud ? <Prose text={place ?? en} aloud={aloud} /> : place ?? en}</span></li>
 ))}</ul>}
 {'list' in block && <ul class:list={['dictionary', { two: block.columns === 2 }]}>{block.list.map(({ url, text, en }) => <li><SayWord url={url} text={text} /><span>{aloud ? <Prose text={en} aloud={aloud} /> : en}</span></li>)}</ul>}
-{'table' in block && <>{block.conversation && <div class="row"><WholeConversation client:visible {...block.conversation} /></div>}<table>
+{'table' in block && <>{!linesFirst && block.conversation && <div class="row"><WholeConversation client:visible {...block.conversation} /></div>}<table>
   {block.head && <thead><tr>{block.head.map((name) => <th scope="col">{name}</th>)}</tr></thead>}
   <tbody>{block.table.map((row) => <tr>{row.map((cell) => <td><Prose text={cell} sounds={sounds} aloud={aloud} /></td>)}</tr>)}</tbody>
-</table></>}
+</table>{linesFirst && block.conversation && <div class="row" style="margin: -0.7rem 0 1.5rem"><WholeConversation client:visible {...block.conversation} /></div>}</>}
 {'byHand' in block && <ul class="hands">{block.byHand.map(({ letter, image }) => <li><b lang="uk">{letter}</b><img loading="lazy" src={image} alt={`${letter} by hand`} height="80" /></li>)}</ul>}
 {'guide' in block && <HandwritingGuide client:visible {...block.guide} {...(aloud && { aloud: soundsForBlock(block, aloud) })} />}
 {'alphabet' in block && <LetterGrid client:visible letters={block.alphabet} />}
