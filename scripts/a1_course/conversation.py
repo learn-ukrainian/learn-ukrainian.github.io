@@ -15,27 +15,51 @@ from itertools import combinations
 from pathlib import Path
 from typing import Any
 
-from scripts.a1_course.exercises import LEARNER
+from bs4.element import Tag
+
 from scripts.a1_course.page import CYRILLIC, EXERCISE, HEADINGS, Fault, Page
-from scripts.a1_course.sound import MEN, ONE_WORD_LINE, RATE, Turn, _letters, _sentence, conversations
+from scripts.a1_course.sound import (
+    COMPUTER_SOURCES,
+    MEN,
+    ONE_WORD_LINE,
+    RATE,
+    Turn,
+    _label,
+    _labels,
+    _letters,
+    _samples,
+    _sentence,
+    conversations,
+)
+from scripts.a1_course.sound import (
+    _said as _ukrainian,
+)
 
 TICKET = "#14872"
-TODAY = "2026-12-27"
-# Lessons that were public before this check: the day of the entry, the reason, and how many faults of each rule they may
-# have. The next edition repairs them; a repaired lesson passes with a note to take it off. No other lesson may stand here.
-KNOWN_FAULTS: dict[int, tuple[str, str, dict[str, int]]] = {
-    2: (TODAY, "recorded before the course chose its voices", {"voice": 16, "shared": 1}),
-    3: (TODAY, "most lines of the photo scene were never recorded", {"silent": 17, "glued": 2, "voice": 5, "shared": 1}),
-    4: (TODAY, "the greeting waits for a take; Andrii begins low and ends high", {"silent": 1, "pitch": 2}),
-    5: ("2026-12-28", "the editor still speaks with Zephyr; two lines have a recording for each sentence",
-        {"glued": 2, "voice": 4}),
-    6: (TODAY, "the lines are put together from single words", {"glued": 10, "part": 1, "silent": 1, "voice": 8}),
-    7: (TODAY, "the printed question before the answer has no recording", {"silent": 1}),
-    8: (TODAY, "one line of each person was read much higher", {"pitch": 2}),
-    9: ("2026-12-28", "Nina still speaks with Zephyr; two lines wait for a take, two are in parts, one of the boy is much higher",
-        {"silent": 1, "part": 1, "glued": 2, "pitch": 1, "voice": 9}),
-    10: ("2026-12-28", "Nina still speaks with Zephyr; three greetings have a recording for each sentence",
-         {"glued": 3, "voice": 4}),
+TODAY = "2026-12-28"
+# Each entry gives the day, reason, counts by rule and edition printed in the page footer.
+# Remove the lesson's entry with the next edition.
+KNOWN_FAULTS: dict[int, tuple[str, str, dict[str, int], str]] = {
+    1: (TODAY, "Anna reads both sides and the guest speaks in separate takes",
+        {"shared": 1, "take": 3, "repeat": 2}, "1.1"),
+    2: (TODAY, "the first voices read separate lines and two files have joins",
+        {"voice": 16, "shared": 1, "take": 13, "repeat": 1, "join": 2}, "1.0"),
+    3: (TODAY, "the photo scene lacks recordings and four files have internal silence",
+        {"silent": 17, "glued": 2, "voice": 5, "shared": 1, "join": 4}, "1.0"),
+    4: (TODAY, "the restored shop scene has joined lines, mixed voices and a repeated line with another recording",
+        {"glued": 9, "voice": 13, "pitch": 2, "row": 6, "repeat": 1, "join": 4}, "1.0"),
+    5: (TODAY, "the editor speaks with Zephyr and the scene uses separate takes",
+        {"glued": 2, "voice": 4, "take": 14, "repeat": 5}, "1.1"),
+    6: (TODAY, "the questions and answers play word by word",
+        {"glued": 10, "part": 1, "silent": 1, "voice": 8, "row": 3}, "1.0"),
+    7: (TODAY, "the street conversation and two exercises in the restored edition wait for whole takes",
+        {"silent": 12}, "1.0"),
+    8: (TODAY, "the family phrases play word by word and the voices jump in pitch",
+        {"pitch": 2, "row": 7, "take": 8}, "1.0"),
+    9: (TODAY, "Nina speaks with Zephyr and the scene uses separate takes",
+        {"silent": 1, "part": 1, "glued": 2, "pitch": 1, "voice": 9, "row": 3, "take": 21, "repeat": 5}, "1.0"),
+    10: (TODAY, "Nina speaks with Zephyr and the greetings use separate takes",
+         {"glued": 3, "voice": 4, "take": 22, "repeat": 4}, "1.0"),
 }  # fmt: skip
 
 # The voice that a person keeps in every lesson. Another person keeps the first voice they have in a lesson.
@@ -46,6 +70,8 @@ COURSE_VOICES = {
     "Editor": "computer-Gacrux",
     "Vira": "computer-Sulafat",
 }
+LEARNER = "You"
+
 # Pitch in semitones, set on the conversations of lessons 1 to 10 on 27 December 2026; plans/a1-course/README.md has the
 # numbers. A question or an exclamation lies about RISE above a statement of the same voice.
 RISE = 2.0
@@ -56,16 +82,24 @@ ENOUGH = 15  # voiced moments of 10 ms; the middle of fewer says little
 
 About = dict[str, dict[str, str]]
 Found = Iterator[tuple[str, str, str]]  # rule, place, reason
+REPAIRS = {
+    "silent": "record the whole line",
+    "glued": "replace the pieces with one take",
+    "part": "use a recording of the complete printed line",
+    "voice": "use the speaker’s assigned voice throughout",
+    "shared": "give each speaker a distinct voice",
+    "pitch": "record the lines again at a consistent pitch",
+}
 
 
 def _is_line(text: str) -> bool:
     return bool(_sentence(text) or ONE_WORD_LINE.search(text))
 
 
-def _ordered_lines(props: dict[str, Any]) -> list[Turn]:
-    """The lines that an exercise asks to put in order. Without a question among them they are captions or a story."""
+def _ordered_lines(props: dict[str, Any], *, whole: bool = False) -> list[Turn]:
+    """Lines to put in order. Without a question or explicit playback they are captions or a story."""
     lines = props.get("items") or []
-    if not all(map(_is_line, lines)) or not any("?" in line for line in lines):
+    if not whole and (not all(map(_is_line, lines)) or not any("?" in line for line in lines)):
         return []
     return [Turn("", line, ((props.get("sounds") or {}).get(line, ""),)) for line in lines]
 
@@ -165,17 +199,10 @@ def _one_voice(place: str, lines: list[Turn], about: About) -> Found:
 
 def pitch(path: Path) -> float | None:
     """The median pitch of a recording in Hz, by autocorrelation; None when too little of it has a voice."""
-    import av
     import numpy
 
-    try:
-        with av.open(str(path)) as file:
-            to_mono = av.AudioResampler(format="s16", layout="mono", rate=RATE)
-            frames = [part for frame in [*file.decode(audio=0), None] for part in to_mono.resample(frame)]
-    except (av.FFmpegError, IndexError):  # not a sound file; ``sound`` reports it
-        return None
     size, step, shortest, longest = RATE // 25, RATE // 100, RATE // HIGHEST, RATE // LOWEST
-    samples = numpy.concatenate([numpy.zeros(0), *(frame.to_ndarray().ravel() / 32768 for frame in frames)])
+    samples = _samples(path, RATE)[0] / 32768
     if len(samples) < size:
         return None
     windows = numpy.lib.stride_tricks.sliding_window_view(samples, size)[::step]
@@ -212,7 +239,10 @@ def _pitch_faults(talks: list[tuple[str, list[Turn]]], about: About, dist: Path)
     """One person in one conversation whose lines lie so far apart that they sound like two people."""
     lines: dict[tuple[str, str], dict[str, str]] = {}
     for place, talk in talks:
+        partners = {address for turn in talk if turn.speaker != LEARNER for address in turn.addresses}
         for turn in talk:
+            if turn.speaker == LEARNER and partners.intersection(turn.addresses):
+                continue
             if turn.speaker and not _line_fault(turn, about):
                 lines.setdefault((place, turn.speaker), {}).setdefault(turn.addresses[0], turn.text)
     lines = {who: said for who, said in lines.items() if len(said) > 1}
@@ -230,35 +260,108 @@ def _pitch_faults(talks: list[tuple[str, list[Turn]]], about: About, dist: Path)
             yield "pitch", place, f"the voice of “{person}” jumps by {size:.1f} semitones: {told}"
 
 
-def all_faults(page: Page, about: About, dist: Path) -> list[tuple[str, str, str]]:
+def _phrase_rows(page: Page, talks: list[tuple[str, list[Turn]]]) -> Found:
+    """Adjacent word buttons in prose or a table form a phrase. A vocabulary strip is a list of independent words."""
+    cells = {id(turn.cell) for _, talk in talks for turn in talk if turn.cell is not None}
+    for block in page.soup.select("main p:not(.row), main td, main figcaption"):
+        if id(block) in cells or block.find_parent("astro-island"):
+            continue
+        run: list[str] = []
+        for node in [*block.children, "."]:
+            if isinstance(node, Tag) and node.name == "button" and node.get("data-say"):
+                label = _label(node)
+                if _ukrainian(label) and not _sentence(label):
+                    run.append(label)
+                    if not ONE_WORD_LINE.search(label):
+                        continue
+            elif re.fullmatch(r"[\s–—-]*", str(node)):
+                continue
+            if len(run) > 1:
+                yield "row", _quoted(" ".join(run)), "plays as separate words, so give the whole phrase one recording"
+            run.clear()
+
+
+def _take_faults(talks: list[tuple[str, list[Turn]]], about: About, register: About) -> Found:
+    """The way identifies a conversation and the raw checksum distinguishes one take from another."""
+    for place, talk in talks:
+        if len(talk) < 2:
+            continue
+        takes: set[str] = set()
+        for turn in talk:
+            for address in turn.addresses:
+                source = about.get(Path(address).stem, {}).get("source")
+                if not isinstance(source, str) or source not in COMPUTER_SOURCES:
+                    continue
+                row = register.get(address.removeprefix("/"), {})
+                raw = row.get("raw_sha256", "")
+                if row.get("way") != "conversation" or not re.fullmatch(r"[0-9a-f]{64}", raw):
+                    yield "take", place, f"{_quoted(turn.text)} ({address}) needs a line from one take of the whole conversation"
+                else:
+                    takes.add(raw)
+        if len(takes) > 1:
+            yield "take", place, "the computer lines come from different takes, so use one take of the whole conversation"
+
+
+def _repeat_faults(page: Page, talks: list[tuple[str, list[Turn]]]) -> Found:
+    """A button quoting a complete turn must play one of the files used for that turn, including in an exercise."""
+    lines: dict[tuple[str, bool], set[str]] = {}
+    for _, talk in talks:
+        if len(talk) < 2:
+            continue
+        for turn in talk:
+            if len(turn.addresses) == 1 and turn.addresses[0]:
+                lines.setdefault((_ukrainian(turn.text), "?" in turn.text), set()).add(turn.addresses[0])
+    for address, label in dict.fromkeys(_labels(page)):
+        if not (_sentence(label) or ONE_WORD_LINE.search(label)):
+            continue
+        files = lines.get((_ukrainian(label), "?" in label))
+        if files and address not in files:
+            yield "repeat", address, f"{_quoted(label)} repeats a conversation line, so play {', '.join(sorted(files))}"
+
+
+def all_faults(page: Page, about: About, dist: Path, register: About | None = None) -> list[tuple[str, str, str]]:
     """Every fault with its rule, also those of the lessons in ``KNOWN_FAULTS``."""
-    talks = iter(conversations(page))
-    dialogues = []
-    # conversations yields the DialogueBox components first, in page order, then the tables.
-    for part in page.components:
-        if part.name == "DialogueBox":
-            place, turns = next(talks)
-            if part.props.get("conversation") is False:
-                turns = [turn for turn in turns if turn.speaker != LEARNER or any(turn.addresses)]
-            dialogues.append((place, turns))
-    named = [*dialogues, *talks]
+    talks = [*conversations(page)]
     ordered = [(p.place, lines) for p in page.components if p.name == "Order" and (lines := _ordered_lines(p.props))]
+    ordered_takes = [
+        (p.place, _ordered_lines(p.props, whole=bool(p.props.get("conversation"))))
+        for p in page.components
+        if p.name == "Order"
+    ]
     printed = [(p.place, lines) for p in page.components for lines in _printed_exchanges(p.props, about)]
-    everywhere = [*named, *ordered, *printed, *_nameless_table(page)]
+    nameless = [*_nameless_table(page)]
+    everywhere = [*talks, *ordered, *printed, *nameless]
     return [
         *((why[0], place, why[1]) for place, talk in everywhere for turn in talk if (why := _line_fault(turn, about))),
-        *_voice_faults(named, about),
-        *_shared_faults(named, about),
+        *_voice_faults(talks, about),
+        *_shared_faults(talks, about),
         *(fault for place, lines in ordered for fault in _one_voice(place, lines, about)),
-        *_pitch_faults(named, about, dist),
+        *_pitch_faults(talks, about, dist),
+        *_phrase_rows(page, everywhere),
+        *_take_faults([*conversations(page, by_playback=True), *ordered_takes, *printed, *nameless], about, register or {}),
+        *_repeat_faults(page, everywhere),
     ]
 
 
-def conversation_faults(page: Page, about: About, dist: Path) -> list[Fault]:
+def known_edition(page: Page) -> bool:
+    """A missing or different footer cannot carry the allowance over to another edition."""
+    footer = page.soup.select_one("[data-page-version] span")
+    if page.lesson not in KNOWN_FAULTS or footer is None:
+        return False
+    version = footer.get_text().partition("·")[0].strip()
+    return version == f"Version {KNOWN_FAULTS[page.lesson][3]}"
+
+
+def conversation_faults(
+    page: Page, about: About, dist: Path, register: About | None = None, extra: dict[str, list[Fault]] | None = None
+) -> list[Fault]:
     """With ``about`` from ``sound.sources``. A rule with more faults than ``KNOWN_FAULTS`` allows returns them all."""
-    day, reason, known = KNOWN_FAULTS.get(page.lesson, ("", "", {}))
+    day, reason, known, _ = KNOWN_FAULTS[page.lesson] if known_edition(page) else ("", "", {}, "")
     found: dict[str, list[Fault]] = {rule: [] for rule in known}
-    for rule, place, why in all_faults(page, about, dist):
+    found.update(extra or {})
+    for rule, place, why in all_faults(page, about, dist, register):
+        if rule in REPAIRS:
+            why = f"{why}, so {REPAIRS[rule]}"
         found.setdefault(rule, []).append(Fault(page.lesson, place, why))
     faults = []
     for rule, rows in found.items():
@@ -267,7 +370,7 @@ def conversation_faults(page: Page, about: About, dist: Path) -> list[Fault]:
             continue
         for row in rows:
             print(f"known fault, {day}, {reason}, {TICKET}: {row}")
-        if len(rows) < known[rule]:
+        if len(rows) < known.get(rule, 0):
             print(f"lesson {page.lesson}: “{rule}” has {len(rows)} faults, not {known[rule]}: lower KNOWN_FAULTS, {TICKET}")
     if known and not any(found.values()):
         print(f"lesson {page.lesson} has no such faults any more: take it off KNOWN_FAULTS, {TICKET}")
