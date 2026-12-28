@@ -53,6 +53,7 @@ export const own = {
   vas: line('Leda', 'вас', 'you (polite)'),
   andrii: line('Leda', 'Андрі́й', 'Andrii'),
   olha: line('Leda', 'О́льга', 'Olha'),
+  vira: line('Leda', 'Ві́ра', 'Vira'),
   // Words that the exercises tell apart by ear. One voice says both words of a pair.
   lis: line('Leda', 'ліс', 'forest'),
   los: line('Leda', 'лось', 'elk'),
@@ -83,9 +84,8 @@ export const own = {
   'assistant-goodbye': line('Leda', 'До поба́чення!', 'Goodbye!'),
   'mariia-hi': line('Leda', 'Приві́т! Як спра́ви?', 'Hi! How are you?'),
   'andrii-hi': line('Puck', 'Приві́т! До́бре. А ти як?', 'Hi! Fine. And you?'),
-  'mariia-olha': line('Leda', 'До́бре! А де О́льга?', 'Fine! And where’s Olha?'),
-  'mariia-bye': line('Leda', 'Дя́кую! Бува́й!', 'Thanks! Bye!'),
-  'andrii-bye': line('Puck', 'Бува́й!', 'Bye!'),
+  'mariia-vira': line('Leda', 'До́бре! А де Ві́ра?', 'Fine! And where’s Vira?'),
+  'mariia-thanks': line('Leda', 'Дя́кую!', 'Thanks!'),
   'khlib-bud-laska': line('Puck', 'Хліб, будь ла́ска.', 'Bread, please.'),
   'andrii-and-juice': line('Puck', 'І сік.', 'And juice.'),
   'diakuiu-do-pobachennia': line('Puck', 'Дя́кую! До поба́чення!', 'Thank you! Goodbye!'),
@@ -93,12 +93,12 @@ export const own = {
   'andrii-i-mariia': line('Leda', 'Андрі́й і Марі́я — дру́зі.', 'Andrii and Mariia are friends.'),
   'andrii-tut': line('Leda', 'Андрі́й тут.', 'Andrii is here.'),
   'khlib-i-sik-tut': line('Leda', 'Хліб і сік тут.', 'The bread and the juice are here.'),
-  'mariia-i-olha': line('Leda', 'А Марі́я і О́льга там, де банк.', 'And Mariia and Olha are over there, by the bank.'),
+  'mariia-i-vira': line('Leda', 'А Марі́я і Ві́ра там, де банк.', 'And Mariia and Vira are over there, by the bank.'),
   'tse-mahazyn-a-ne-bank': line('Leda', 'Це магази́н, а не банк.', 'This is a shop, not a bank.'),
 } satisfies Record<string, Recording>;
 
 const reused = ['pryvit', 'yak-vas-zvaty', 'ya', 'den', 'syn', 'bank', 'hotel', 'muzei', 'sik', 'kit',
-  'mama', 'tato', 'tut'] as const;
+  'tut'] as const;
 type Reused = (typeof reused)[number];
 
 /** All recordings of the page: its own, and those of Anna Ohoiko in lesson 1 that come back. */
@@ -131,10 +131,9 @@ const shop = [
 const onTheStreet = [
   ['Mariia', 'mariia-hi'],
   ['Andrii', 'andrii-hi'],
-  ['Mariia', 'mariia-olha'],
+  ['Mariia', 'mariia-vira'],
   ['Andrii', 'vona-tam-de-bank', 'He points down the street.'],
-  ['Mariia', 'mariia-bye'],
-  ['Andrii', 'andrii-bye'],
+  ['Mariia', 'mariia-thanks'],
 ] satisfies Turn[];
 type Turn = [speaker: string, key: Key, direction?: string];
 const translation = (key: Key, direction?: string) => direction ? `${clips[key].en} (${direction})` : clips[key].en;
@@ -259,7 +258,6 @@ export const exercises = {
     const pairs = ([
       ['dobryi-den', 'hello to a shop assistant', 'До́брий день! is a polite greeting.'],
       ['do-pobachennia', 'goodbye to a shop assistant', 'До поба́чення! is a polite goodbye.'],
-      ['andrii-bye', 'goodbye to a friend', 'Бува́й! is an informal goodbye to one person.'],
       ['assistant-is-that-all', 'Is that all?', 'Це все? asks if you’d like anything else.'],
       ['yak-spravy', 'How are you?', 'Як спра́ви? asks how things are going.'],
       ['dobre', 'Fine!', 'До́бре! tells the other person you’re well.', 'До́бре!'],
@@ -276,15 +274,15 @@ export const exercises = {
   ] as [Key, string, string, string][]).map(([key, words, hint, explanation]) => ({ words, wordsAreJumbled: true, answer: recordings[key].uk, hint, explanation, sound: sound(key) })),
   onTheStreet: [
     ask('Who is Mariia looking for?', [
-      ['Андрі́й', false, 'Андрі́й is the friend she’s talking to.'], ['О́льга', true, 'Mariia says До́бре! А де О́льга? “Fine! And where’s Olha?”'],
-    ], said('olha')),
-    ask('Where’s Olha?', [
+      ['Андрі́й', false, 'Андрі́й is the friend she’s talking to.'], ['Ві́ра', true, 'Mariia says До́бре! А де Ві́ра? “Fine! And where’s Vira?”'],
+    ], said('vira')),
+    ask('Where’s Vira?', [
       ['by a hotel', false, 'Andrii doesn’t mention a hotel.'], ['by the bank', true, 'Вона́ там, де банк. “She’s over there, by the bank.”'],
       ['in the shop', false, 'The shop is where Andrii bought his bread and juice.'],
     ], said('vona-tam-de-bank', 'bank')),
-    ask('How does Mariia say goodbye?', [
-      ['До поба́чення!', false, 'До поба́чення! is the polite goodbye from the shop.'], ['Бува́й!', true, 'Бува́й! is an informal goodbye to one person.'],
-    ], said('andrii-bye')),
+    ask('How does Mariia thank Andrii?', [
+      ['Будь ла́ска!', false, 'Будь ла́ска! is “please” or “you’re welcome”.'], ['Дя́кую!', true, 'Дя́кую! is “Thanks!”'],
+    ], said('mariia-thanks')),
   ],
   passage: [
     ask('Who are Andrii and Mariia?', [
@@ -293,9 +291,9 @@ export const exercises = {
     ask('What does Andrii have with him?', [
       ['bread and salt', false, 'The word for “salt” is сіль. The passage has сік, “juice”.'], ['bread and juice', true, 'Хліб і сік тут. “The bread and the juice are here.”'],
     ], said('khlib-i-sik-tut')),
-    ask('Where are Mariia and Olha?', [
-      ['with Andrii', false, 'Andrii is тут, “here”. Mariia and Olha are там, “over there”.'], ['by the bank', true, 'А Марі́я і О́льга там, де банк. “And Mariia and Olha are over there, by the bank.”'],
-    ], said('mariia-i-olha')),
+    ask('Where are Mariia and Vira?', [
+      ['with Andrii', false, 'Andrii is тут, “here”. Mariia and Vira are там, “over there”.'], ['by the bank', true, 'А Марі́я і Ві́ра там, де банк. “And Mariia and Vira are over there, by the bank.”'],
+    ], said('mariia-i-vira')),
   ],
   type: (['den', 'khlib', 'druh', 'dobryi', 'mahazyn-leda', 'muzei'] as const).map((key, index): TypeWordsItem =>
     ({ prompt: `Word ${index + 1}`, answers: [recordings[key].uk.replace('\u0301', '')], sound: sound(key) })),
@@ -332,7 +330,7 @@ export const words = {
   recognise: cards('yak', 'os', 'podruha', 'druzi', 'litera', 'zvuk', 'bank', 'hotel', 'muzei', 'yohurt', 'sup', 'sil', 'zub', 'syn',
     'rys', 'holub', 'kin', 'los', 'lis', 'pan', 'holod', 'kholod', 'plid', 'plit'),
   // Phrases need the wide column of a list on its own.
-  recognisePhrases: [say('assistant-is-that-all'), say('yak-spravy'), { ...say('a-ty-yak'), en: 'And you? (informal)' }, { ...say('andrii-bye'), en: 'Bye! (informal)' },
+  recognisePhrases: [say('assistant-is-that-all'), say('yak-spravy'), { ...say('a-ty-yak'), en: 'And you? (informal)' },
     { ...say('yak-tebe-zvaty'), en: 'What’s your name? (informal)' }, { ...say('yak-vas-zvaty'), en: 'What’s your name? (polite)' }, say('mene-zvaty-anna')],
 };
 
@@ -365,7 +363,7 @@ export const lesson: Lesson = {
     lead: '**До́брий день!** Hello!',
     text: [
       'You first heard this greeting in lesson 1. With three more letters, **б**, **й** and **ь**, you can read it too.',
-      'Andrii buys bread and juice in a small shop. Later, on the street, he runs into his friend Mariia. She’s looking for their friend Olha.',
+      'Andrii buys bread and juice in a small shop. Later, on the street, he runs into his friend Mariia. She’s looking for their friend Vira.',
     ],
   },
   parts: [
@@ -457,14 +455,13 @@ export const lesson: Lesson = {
         { scene: street },
         { heading: 'How are you?' },
         { p: '**Як** means “how”. When friends meet, they often ask **Як спра́ви?** “How are you?” Here **спра́ви** refers to what’s going on in your life. A simple reply is **До́бре!** “Fine!”' },
-        { heading: 'Where’s Olha?' },
-        { p: 'On the street, away from the shop, Andrii runs into Mariia. She’s looking for their friend Olha, and he saw Olha a minute ago.' },
+        { heading: 'Where’s Vira?' },
+        { p: 'On the street, away from the shop, Andrii runs into Mariia. She’s looking for their friend Vira, and he saw Vira a minute ago.' },
         { p: 'Mariia is happy to see him. {mariia-hi} “Hi! How are you?”' },
         { p: 'Andrii is fine, and he asks her the same. {andrii-hi} “Hi! Fine. And you?”' },
-        { p: 'Mariia is fine too. Then she asks about Olha. {mariia-olha} “Fine! And where’s Olha?”' },
+        { p: 'Mariia is fine too. Then she asks about Vira. {mariia-vira} “Fine! And where’s Vira?”' },
         { p: 'Andrii points down the street. {vona-tam-de-bank} “She’s over there, by the bank.” The last three words literally mean “there, where the bank is”. It’s a simple way to say where someone or something is.' },
-        { p: 'Mariia thanks him and hurries off. {mariia-bye} “Thanks! Bye!” Andrii calls after her. {andrii-bye} “Bye!”' },
-        { p: '**Бува́й!** is how you say goodbye to one friend. It goes with **Приві́т!** In the shop, **До поба́чення!** goes with **До́брий день!**' },
+        { p: 'Mariia thanks him and hurries off. {mariia-thanks} “Thanks!”' },
         { heading: 'Exercises' },
         { exercise: { kind: 'match', name: 'Phrases and meanings', instruction: 'Tap each phrase to hear it, then tap its meaning.', ...exercises.phrases } },
       ],
@@ -493,9 +490,9 @@ export const lesson: Lesson = {
         { p: 'In these questions **тебе́** is the informal “you” for one person, and **вас** is the polite “you”. The answer is the same for both. Each question begins with **як**, “how”, where English has “what”.' },
         { heading: 'Friends' },
         { p: 'A male friend is a **друг** and a female friend is a **по́друга**. The plural is **дру́зі**, “friends”.' },
-        { p: 'Andrii is still on the street with his shopping, and Mariia has just joined Olha down by the bank. The first sentence about them has a dash. Between two nouns Ukrainian writes a dash where English says “is” or “are”.' },
-        { p: '**Андрі́й і Марі́я — дру́зі.** **Андрі́й тут.** **Хліб і сік тут.** **А Марі́я і О́льга там, де банк.**' },
-        { p: 'Andrii and Mariia are friends. Andrii is here. The bread and the juice are here. And Mariia and Olha are over there, by the bank.' },
+        { p: 'Andrii is still on the street with his shopping, and Mariia has just joined Vira down by the bank. The first sentence about them has a dash. Between two nouns Ukrainian writes a dash where English says “is” or “are”.' },
+        { p: '**Андрі́й і Марі́я — дру́зі.** **Андрі́й тут.** **Хліб і сік тут.** **А Марі́я і Ві́ра там, де банк.**' },
+        { p: 'Andrii and Mariia are friends. Andrii is here. The bread and the juice are here. And Mariia and Vira are over there, by the bank.' },
         { p: 'Together with **не**, the word **а** says “this, not that”, as in **Це магази́н, а не банк.** “This is a shop, not a bank.”' },
         { heading: 'Exercises' },
         { exercise: { kind: 'quiz', name: 'Who is where?', instruction: 'Read the short passage again and answer the questions.', questions: exercises.passage } },

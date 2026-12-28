@@ -21,24 +21,23 @@ In the shop, at noon. Андрій asks for bread, the shop assistant asks if th
 | Андрій | Дя́кую! До поба́чення! |
 | Shop assistant | До поба́чення! |
 
-On the street, away from the shop. Марія is looking for their friend Ольга; Андрій saw her a minute ago.
+On the street, away from the shop. Марія is looking for their friend Віра, whom the learner knows from lesson 3; Андрій saw her a minute ago.
 
 | Who | Line |
 | --- | --- |
 | Марія | Приві́т! Як спра́ви? |
 | Андрій | Приві́т! До́бре. А ти як? |
-| Марія | До́бре! А де О́льга? |
+| Марія | До́бре! А де Ві́ра? |
 | Андрій | Вона там, де банк. |
-| Марія | Дя́кую! Бува́й! |
-| Андрій | Бува́й! |
+| Марія | Дя́кую! |
 
-The two talks set the polite and the friendly side of Ukrainian next to each other: До́брий день! and До поба́чення! in the shop, Приві́т! and Бува́й! on the street.
+The two talks set the polite and the friendly side of Ukrainian next to each other: До́брий день! and До поба́чення! in the shop, Приві́т! on the street.
 До́брий день! has been known by ear since lesson 1. Here it becomes readable, and the last words copied by hand are those two. The page translates it as “Hello!”, as lesson 1 does; the literal meaning, “good day”, stands once, in part 5. The title of the lesson keeps “Good day!”.
-The short passage in part 8 goes on from there, on the same street: Андрій still stands there with the bread and the juice, and Марія has just joined Ольга by the bank. So тут and там are true. It has no new word.
+The short passage in part 8 goes on from there, on the same street: Андрій still stands there with the bread and the juice, and Марія has just joined Віра by the bank. So тут and там are true. It has no new word.
 
 **First the pieces, then the whole.** Each line stands in the story with its own button and its English meaning; after that the whole conversation is played as a normal conversation. This holds for the shop and for the street. “Як справи?” and “Добре!” are explained as two phrases before the street. До́брий день! and the second До поба́чення! need only their buttons. The table of a whole conversation has the lines and what people do, not the English again. The unit test checks this order.
 
-The talk on the street is the main text of the lesson (18 Ukrainian words).
+The talk on the street is the main text of the lesson (17 Ukrainian words).
 
 ## Order
 
@@ -49,7 +48,7 @@ The talk on the street is the main text of the lesson (18 Ukrainian words).
 | 3 Voiced and voiceless | what voiced and voiceless mean, four pairs of consonants, two pairs of words, the voiced end of a word | 6, 7 | 6 |
 | 4 By hand | the shapes in italics, the six letters explained one by one, then traced; words with joins | 8 | 11 |
 | 5 In the shop | the lines one by one with до́брий, і, ось and а; the whole conversation; bread and salt | 9 | 7 |
-| 6 A friend on the street | як, Як спра́ви? with its reply; the lines of the street one by one; the two ways to say goodbye | 10 | 6 |
+| 6 A friend on the street | як, Як спра́ви? with its reply; the lines of the street one by one | 10 | 6 |
 | 7 The whole conversation | the main text | 11 | 3 |
 | 8 Names and friends | the name phrases in print, друг, по́друга, дру́зі, the dash between two nouns, a short passage, а не | 12, 13 | 6 |
 | 9 Words from this lesson | to use, to recognise | 14 | 4 |
@@ -70,8 +69,8 @@ The talk on the street is the main text of the lesson (18 Ukrainian words).
 | 7 Which one is it? | Quiz | the pairs by ear, each word once | 4 |
 | 8 Letters and words by hand | Handwriting | the six letters, joins, two words without help | 12 |
 | 9 Your turn in the shop | DialogueBox | saying one’s own lines | 8 |
-| 10 Phrases and meanings | MatchUp | six phrases of the two scenes | 6 |
-| 11 On the street | Quiz | understanding the main text: who looks for whom, and where Ольга is | 3 |
+| 10 Phrases and meanings | MatchUp | five phrases of the two scenes | 5 |
+| 11 On the street | Quiz | understanding the main text: who looks for whom, where Віра is, and how one says thanks | 3 |
 | 12 Who is where? | Quiz | understanding the short passage | 3 |
 | 13 Sentences | Unjumble | word order | 5 |
 | 14 Spelling | TypeWords | spelling by ear on Ukrainian keys | 6 |
@@ -85,12 +84,12 @@ Exercise 13 gives the English sentence with each item, because Ось сік, а
 ## Words
 
 All words that `words.tsv` gives lesson 4 are in the text, with добре and справа as PR #14267 moves them.
-Back from earlier lessons: Ольга, це, не, а, там, тут, сік, кіт, рис, мама, тато, Дякую!, Будь ласка!, Привіт!, Як вас звати?, and from lesson 3 де, він, ти, Мене звати … and Як тебе звати?
-To recognise only, because the letters or the pairs need them: син and суп (lessons 18 and 29 teach them for use), банк, готель, музей, йогурт, сіль, зуб, рис, голуб, ліс, лось, пан, кінь, голод, холод, плід, пліт, подруга, друзі, Бувай! (lesson 10 teaches it for use), ось (lesson 25 teaches it for use), як (lesson 7 teaches it for use) and the question Це все? (lesson 32 teaches весь).
+Back from earlier lessons: Віра, Ольга (only as an example for ь), це, не, а, там, тут, сік, кіт, рис, мама, тато, Дякую!, Будь ласка!, Привіт!, Як вас звати?, and from lesson 3 де, він, ти, Мене звати … and Як тебе звати?
+To recognise only, because the letters or the pairs need them: син and суп (lessons 18 and 29 teach them for use), банк, готель, музей, йогурт, сіль, зуб, рис, голуб, ліс, лось, пан, кінь, голод, холод, плід, пліт, подруга, друзі, ось (lesson 25 teaches it for use), як (lesson 7 teaches it for use) and the question Це все? (lesson 32 teaches весь).
 Printed Ukrainian uses only the letters of lessons 1 to 4. The two exceptions are Дякую! (ю) and До побачення! (ч), which the learner hears; the text says so.
 магазин is a shop here; журнал comes in lesson 5. The text doesn’t say that магазин can never be anything else, because ULIF has a second noun.
 
-Agreed with the writers of lessons 2 and 3: the people (Андрій, Марія and Ольга here; Ніна, Олена and Оксана in lesson 2; Олена, Віра, Павло, Іван and Дмитро in lesson 3), the exercise types, and that lesson 4 is the first to mention the soft sign. Lesson 5 has no branch yet. It gets from here: я, день, друг, і, хліб, добрий, до побачення.
+Agreed with the writers of lessons 2 and 3: the people (Андрій, Марія and Віра here; Ніна, Олена and Оксана in lesson 2; Олена, Віра, Павло, Іван and Дмитро in lesson 3), the exercise types, and that lesson 4 is the first to mention the soft sign. Lesson 5 has no branch yet. It gets from here: я, день, друг, і, хліб, добрий, до побачення.
 
 ## Handwriting
 
@@ -125,12 +124,12 @@ Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn.me/wp-conten
 | голуб, рис, хліб, йогурт, зуб | Anna Ohoiko | `2020/09/47.holub_.mp3`, `2022/05/38_rys.mp3`, `22_khlib.mp3`, `45_yohurt.mp3`, `58_zub.mp3` |
 | там, це | Anna Ohoiko | her pages on places and on language |
 | ось | Anna Ohoiko | `2022/04/39_os.mp3`, from her page on basic needs; the quiet at both ends is shorter and the level is that of her other words |
-| я, день, син, банк, готель, музей, сік, кіт, мама, тато, тут, Добрий день!, Привіт!, Як вас звати? | Anna Ohoiko | lesson 1 |
+| я, день, син, банк, готель, музей, сік, кіт, тут, Добрий день!, Привіт!, Як вас звати? | Anna Ohoiko | lesson 1 |
 | суп | Anna Ohoiko | `2022/05/42_sup.mp3`, from her page on food |
 | добрий, добре | Anna Ohoiko | `2018/09/3_dobryj.mp3`, `4_dobre.mp3`, from her page on adjectives and adverbs |
 | магазин | Anna Ohoiko | `2016/10/5_magazyn.mp3`, from her page on the town; the quiet before the word is shorter |
 | Будь ласка! | Anna Ohoiko | the file `you-are-welcome.mp3` of lesson 2, kept here too |
-| Андрій, Ольга, вас, не, і | Leda | files of this lesson, so that it can go online before lessons 1 and 2 |
+| Андрій, Віра, Ольга, вас, не, і | Leda | files of this lesson, so that it can go online before lessons 1 and 2 |
 | the shop, the street | Leda and Puck | one take of each whole conversation; every line is cut from it |
 | the other words and sentences | Leda | [`voices.tsv`](voices.tsv) gives the reason for each single word |
 | Letter videos | Anna Ohoiko | YouTube: Б `V1hxBE_JbGg`, З `BhASNxitC1A`, Г `gVnclpSI0DU`, Й `aq0cjB90s3w`, Я `yhSAf41LX8I`, Ь `cJlal8XKBxo` |

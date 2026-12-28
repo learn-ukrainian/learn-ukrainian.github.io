@@ -248,3 +248,8 @@ The owner decided the new conversations. The lesson was reworked as one whole, s
 | Sounds of lessons 1 and 2 | Six files played from there | Files of this lesson | The lesson goes online first. |
 | Part 5, the last line | «До поба́чення!» without its English | “Goodbye!” directly after it | Every line has its meaning beside its button. |
 | Part 5 | “… so до́брий друг is a good friend.” | The sentence ends after “good, kind” | No take kept the last г voiced, and part 3 teaches that it stays voiced. |
+| The street, its story, exercise 11 | Mariia looks for Olha | She looks for Vira | The learner knows Vira from lesson 3. О́льга stays in part 2 as the example for ь between two consonants. |
+| The end of the street | «Дя́кую! Бува́й!» «Бува́й!» | «Дя́кую!» | The owner's change. Бува́й! leaves the lesson: the note after the story, a pair of exercise 10, the list to recognise. |
+| Exercise 11, last question | How does Mariia say goodbye? | How does Mariia thank Andrii? Дя́кую! or Будь ла́ска! | She says no goodbye any more. |
+| Part 8, the passage and exercise 12 | А Марі́я і О́льга там, де банк. | А Марі́я і Ві́ра там, де банк. | The same friend. |
+| Credits | “mum”, “dad” | Gone | The page plays neither word alone. |
