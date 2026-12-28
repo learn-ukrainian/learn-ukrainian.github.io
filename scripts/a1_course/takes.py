@@ -44,7 +44,7 @@ FRAME = 0.01  # seconds
 LOUDNESS = -19.0  # dB, the middle of the recordings of lessons 1 to 10 as ``sound.measure`` gives it
 PEAK = 0.97
 SILENT = -40.0  # dB below the loudest moment of the take
-SHORTEST_PAUSE, SAFE_PAUSE = 0.10, 0.25  # seconds of quiet between two lines: no less, and enough to be sure
+SHORTEST_PAUSE, SAFE_PAUSE = 10, 0.25  # quiet between two lines: no fewer frames, and seconds enough to be sure
 LEAD, TAIL, MARGIN = 0.06, 0.20, 0.02  # seconds of the take's own quiet kept around a line; never up to the next sound
 
 # How well a text explains the sound is the logarithm of its probability. Set on 47 drafts of 27 December 2026; the numbers
@@ -53,10 +53,15 @@ BETTER = 8.0  # the text with one word more, or one line or word less, explains 
 UNLIKE = -3.0  # for each letter: this is another text
 ODD = -0.5  # for each letter: a listener should hear this line
 FASTEST, SLOWEST = 0.035, 0.30  # seconds for each letter of a line
-OTHER_VOICE = -9.0  # how much nearer the colour of a line is to the voice of the other person than to its own
-OTHER_PITCH, APART = -2.0, 5.0  # the same when the pitch says so too; semitones between a man's and a woman's voice
-FEWEST, ENOUGH = 5, 40  # lines of one voice, and of all voices, that show how a voice sounds
 CHILDREN = {"Boy", "Girl"}  # a man who plays a boy sounds like a woman, so only a listener can tell
+MEN, WOMEN = {"Puck"}, {"Leda", "Zephyr", "Sulafat", "Gacrux", "Aoede", "Autonoe", "Despina"}  # the voices it was tried on
+# Weights of the pitch and of the 20 numbers of ``colour``: above zero a man speaks, below it a woman. Found by linear
+# discriminant analysis of 268 lines of those voices. A line must lie this far on the wrong side to be refused.
+MANLY = (
+    -1.555, 0.074, -1.308, 0.316, 0.787, -1.136, 0.014, -0.345, -1.466, 0.142, 1.212,
+    1.438, -4.246, 2.749, 0.926, -0.160, 0.796, 0.314, -4.467, 5.270, 0.101,
+)  # fmt: skip
+MANLY_START, WRONG_SIDE = 14.35, 4.0
 
 LONGEST_FILE, MOST_FILES, BETWEEN = 9, 7, 2.0  # conversations in a file, files in a pack, seconds between conversations
 ROWS = 10  # conversations on one picture
@@ -259,7 +264,7 @@ def listen(take: Take, hear: Hear) -> None:
 
 
 def find_lines(take: Take, work: Path) -> None:
-    """Find the lines in a take and say what is wrong with them. Voices are compared later, over all takes."""
+    """Find the lines in a take and say what is wrong with them."""
     samples, (answers, signs, blank) = take.sound, take.answers
     texts, count = take.texts, len(take.job["lines"])
     when = _places(answers, [signs["|" if letter == " " else letter] for letter in " ".join(texts)], blank)
@@ -293,7 +298,7 @@ def find_lines(take: Take, work: Path) -> None:
         if fit < ODD and not found:
             take.doubts.append(f"line {i + 1}: the model hears «{said}»")
     for i, (start, end) in enumerate(take.pauses, 1):
-        if end - start < SHORTEST_PAUSE:
+        if round((end - start) / FRAME) < SHORTEST_PAUSE:
             take.faults.append(f"no real quiet between lines {i} and {i + 1}: {1000 * (end - start):.0f} ms")
     for i, (start, end) in enumerate(take.bounds):
         if end - start >= FRAME * 5:
@@ -304,6 +309,7 @@ def find_lines(take: Take, work: Path) -> None:
             take.pitches.append(None)
             take.colours.append(None)
             take.faults.append(f"line {i + 1} has no sound")
+    check_voices(take)
 
 
 # ---------- Voices ----------
@@ -335,53 +341,20 @@ def colour(samples: Any) -> Any:
     return dct(numpy.log(spectrum @ bank.T + 1e-10), norm="ortho", axis=1)[:, 1:21].mean(axis=0)
 
 
-def compare_voices(takes: list[Take]) -> None:
-    """A line in the voice of the other person. Each voice is known from its lines in the other conversations."""
-    import numpy
+def manly(hertz: float, colour: Any) -> float:
+    return MANLY_START + float(sum(w * x for w, x in zip(MANLY, (12 * math.log2(hertz / 100), *colour), strict=True)))
 
-    lines = [
-        (take, i, take.job["voices"].get(line["speaker"], ""))
-        for take in takes
-        for i, line in enumerate(take.job["lines"])
-        if i < len(take.colours) and take.colours[i] is not None
-    ]
-    for name in dict.fromkeys(take.job["name"] for take in takes):
-        own = [(take, i, voice) for take, i, voice in lines if take.job["name"] == name]
-        others: dict[str, list[Any]] = {}
-        heights: dict[str, list[float]] = {}
-        for take, i, voice in lines:
-            if take.job["name"] != name:
-                others.setdefault(voice, []).append(take.colours[i])
-                if hz := take.pitches[i]:
-                    heights.setdefault(voice, []).append(12 * math.log2(hz))
-        known = {voice: numpy.array(rows) for voice, rows in others.items() if len(rows) >= FEWEST}
-        here = {voice for *_, voice in own}
-        if len(here) < 2:
-            continue
-        if len(here & known.keys()) < 2 or sum(map(len, known.values())) < ENOUGH:
-            for take in {id(take): take for take, *_ in own}.values():
-                take.doubts.append("the voices were not compared: too few lines of them in this run")
-            continue
-        middle = {voice: numpy.median(rows, axis=0) for voice, rows in known.items()}
-        rest = numpy.concatenate([rows - middle[voice] for voice, rows in known.items()])
-        spread = rest.T @ rest / len(rest)
-        weight = numpy.linalg.inv(spread + numpy.eye(len(spread)) * numpy.trace(spread) / len(spread) * 0.1)
-        height = {voice: float(numpy.median(rows)) for voice, rows in heights.items()}
 
-        def far(voice: str, take: Take, i: int, middle: Any = middle, weight: Any = weight) -> float:
-            away = take.colours[i] - middle[voice]
-            return float(away @ weight @ away)
-
-        for take, i, voice in own:
-            for other in sorted(here & known.keys() - {voice}) if voice in known else ():
-                nearer, hz = far(other, take, i) - far(voice, take, i), take.pitches[i]
-                pitch_too = False
-                if hz and voice in height and other in height and abs(height[voice] - height[other]) > APART:
-                    pitch_too = abs(12 * math.log2(hz) - height[other]) < abs(12 * math.log2(hz) - height[voice])
-                if nearer < OTHER_VOICE or (pitch_too and nearer < OTHER_PITCH):
-                    line = take.job["lines"][i]
-                    where = take.doubts if line["speaker"] in CHILDREN else take.faults
-                    where.append(f"line {i + 1} of {line['speaker']} ({voice}) sounds like {other}")
+def check_voices(take: Take) -> None:
+    """A line of a man that a woman says, or the reverse. It needs no other take."""
+    for i, (line, hertz, tone) in enumerate(zip(take.job["lines"], take.pitches, take.colours, strict=True), 1):
+        voice = take.job["voices"].get(line["speaker"], "")
+        who = f"line {i} of {line['speaker']} ({voice})"
+        if voice not in MEN | WOMEN or not hertz:
+            take.doubts.append(f"{who}: nobody checked whether a man or a woman speaks")
+        elif (manly(hertz, tone) if voice in MEN else -manly(hertz, tone)) < -WRONG_SIDE:
+            where = take.doubts if line["speaker"] in CHILDREN else take.faults
+            where.append(f"{who} sounds like a {'woman' if voice in MEN else 'man'}")
 
 
 # ---------- Choosing ----------
@@ -605,7 +578,6 @@ def run(jobs: list[dict[str, Any]], folder: Path, out: Path, hear: Hear, by_hand
         # First only the model: between its steps it would wait for the Python of the other work.
         list(pool.map(lambda take: listen(take, hear), [take for take in takes if not take.faults]))
         list(pool.map(lambda take: find_lines(take, work), [take for take in takes if take.answers]))
-        compare_voices(takes)
         groups = [[take for take in takes if take.job is job] for job in jobs]
 
         def finish(group: list[Take]) -> None:

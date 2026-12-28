@@ -65,7 +65,10 @@ class Studio:
 
 
 @pytest.fixture
-def studio(tmp_path: Path) -> Studio:
+def studio(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Studio:
+    # A buzz has no voice, so here the pitch alone tells the man; the real weights have their own test.
+    monkeypatch.setattr(takes, "MANLY", (-2.0, *[0.0] * 20))
+    monkeypatch.setattr(takes, "MANLY_START", 16.0)
     return Studio(tmp_path / "takes")
 
 
@@ -79,10 +82,14 @@ def cut(studio: Studio, out: Path, *jobs: dict[str, Any], **by_hand: int) -> lis
     return takes.run([*(jobs or [job()])], studio.folder, out, studio.hear, by_hand)
 
 
-def seconds(path: Path) -> float:
+def sound(path: Path) -> Any:
     from faster_whisper import decode_audio
 
-    return len(decode_audio(str(path), sampling_rate=RATE)) / RATE
+    return decode_audio(str(path), sampling_rate=RATE)
+
+
+def seconds(path: Path) -> float:
+    return len(sound(path)) / RATE
 
 
 def test_the_cut_lies_between_the_lines_and_not_in_the_longer_pause_inside_one(studio: Studio, tmp_path: Path) -> None:
@@ -107,6 +114,31 @@ def test_each_file_is_one_unbroken_piece_with_the_same_gain(studio: Studio, tmp_
     steps = numpy.concatenate([numpy.diff(part) for part in (whole, *lines)])
     assert len(lines) == 2
     assert numpy.allclose(steps, steps[0], rtol=1e-3)
+
+
+def test_each_file_on_disk_is_one_stretch_of_the_take(studio: Studio, tmp_path: Path) -> None:
+    """Defect class: a published file, also that of the whole conversation, is joined from parts or lacks some of a pause."""
+    studio.record("talk-1", (ASKS, MAN), 0.3, (SAYS, WOMAN))
+    cut(studio, tmp_path)
+    take = sound(studio.folder / "talk-1.wav")
+    first, second = LETTER * len(letters(ASKS)), LETTER * len(letters(SAYS))
+    # Where each file begins in the take, and how long it is: 60 ms before the first sound and 200 ms after the last.
+    files = {"conversation-talk": (0.24, first + 0.3 + second), "talk-1": (0.24, first), "talk-2": (0.54 + first, second)}
+    for name, (start, length) in files.items():
+        heard = sound(tmp_path / f"lesson-04/{name}.mp3")
+        assert len(heard) / RATE == pytest.approx(length + 0.26, abs=0.03), name
+        alike = []
+        for shift in range(-480, 481):  # the edges lie on frames of 10 ms, and an mp3 may move the sound a little
+            part = take[round(start * RATE) + shift :][: len(heard)]
+            alike.append(numpy.corrcoef(part, heard[: len(part)])[0, 1])
+        assert max(alike) > 0.99, name
+
+
+def test_the_shortest_allowed_pause_is_allowed(studio: Studio, tmp_path: Path) -> None:
+    """Defect class: ten frames of quiet count as fewer, because 1.03 − 0.93 seconds is a little less than 0.1."""
+    studio.record("talk-1", (ASKS, MAN), 0.10, (SAYS, WOMAN))
+    [take] = cut(studio, tmp_path)
+    assert (take.report()["pauses_ms"], take.faults) == ([100], [])
 
 
 TWICE, LOST = "is there twice", "is missing"
@@ -154,23 +186,35 @@ def test_a_line_that_takes_far_too_long_is_refused(studio: Studio, tmp_path: Pat
     assert [fault.split(":")[0] for fault in take.faults] == ["line 1 is much too long", "line 2 is much too long"]
 
 
-@pytest.mark.parametrize("speaker", ["Andrii", "Boy"])
-def test_a_line_in_the_voice_of_the_other_person_is_found(
-    studio: Studio, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, speaker: str
-) -> None:
-    """Defect class: the woman says the man's line. A man who plays a boy may sound so; that is for the listener."""
-    monkeypatch.setattr(takes, "write", lambda *_: None)  # the files are not the question here
-    lines = [("Andrii", ASKS), ("Olena", SAYS)] * 2
-    jobs = [job(f"talk{n}", *lines) for n in range(11)]
-    for n in range(11):
-        man, woman = ((base + n, fade) for base, fade in (MAN, WOMAN))
-        studio.record(f"talk{n}-1", (ASKS, man), 0.3, (SAYS, woman), 0.3, (ASKS, man), 0.3, (SAYS, woman))
-    jobs.append(job("wrong", (speaker, ASKS), ("Olena", SAYS)))
-    studio.record("wrong-1", (ASKS, WOMAN), 0.3, (SAYS, WOMAN))
-    *right, wrong = cut(studio, tmp_path, *jobs)
-    assert [(take.faults, take.doubts) for take in right] == [([], [])] * 11
-    said = [f"line 1 of {speaker} (Puck) sounds like Leda"]
-    assert (wrong.faults, wrong.doubts) == ((said, []) if speaker == "Andrii" else ([], said))
+@pytest.mark.parametrize("by_hand", [{}, {"talk": 1}])
+def test_a_line_in_the_voice_of_the_other_person_is_refused(studio: Studio, tmp_path: Path, by_hand: dict[str, int]) -> None:
+    """Defect class: a woman says the man's line, and the only take of the only conversation is used without a check."""
+    studio.record("talk-1", (ASKS, WOMAN), 0.3, (SAYS, WOMAN))
+    [take] = cut(studio, tmp_path, **by_hand)
+    assert (take.faults, take.chosen) == (["line 1 of Andrii (Puck) sounds like a woman"], False)
+    assert not [*tmp_path.glob("lesson-04/*")]
+
+
+def test_a_man_who_plays_a_boy_is_left_to_the_listener(studio: Studio, tmp_path: Path) -> None:
+    """Defect class: every take with the boy is refused, because he sounds like a woman; or nobody hears of the doubt."""
+    studio.record("talk-1", (ASKS, WOMAN), 0.3, (SAYS, WOMAN))
+    [take] = cut(studio, tmp_path, job("talk", ("Boy", ASKS), ("Olena", SAYS)))
+    assert (take.faults, take.doubts) == ([], ["line 1 of Boy (Puck) sounds like a woman"])
+
+
+@pytest.mark.parametrize(
+    ("hertz", "colour", "man"),
+    [
+        (107, "8.7 2.3 -2.7 1.6 -0.2 1.9 0.2 1.2 -1.0 0.1 0.3 -1.5 0.0 -0.1 -0.8 -0.7 0.3 -0.9 -0.3 -0.3", True),
+        (200, "11.7 4.5 2.0 1.3 -1.1 2.3 -1.3 0.5 -1.0 -1.6 -1.1 -0.1 -0.5 -1.5 -0.1 -1.3 -1.0 -0.5 -0.7 0.0", False),
+        (233, "10.6 1.7 -1.1 -0.1 0.2 1.4 -0.6 0.8 -0.9 -1.1 -0.3 0.8 -0.9 -0.5 -0.4 -1.1 -1.6 -0.4 -1.2 -0.7", False),
+    ],
+    ids=["Puck", "Leda", "a woman in the place of Puck"],
+)
+def test_real_voices_are_told_apart(hertz: float, colour: str, man: bool) -> None:
+    """Defect class: weights in a wrong order or with a wrong sign let a woman pass for a man. The numbers were measured on three drafts."""
+    side = takes.manly(hertz, map(float, colour.split()))
+    assert (side > takes.WRONG_SIDE, side < -takes.WRONG_SIDE) == (man, not man)
 
 
 def test_a_take_with_an_old_text_or_voice_is_refused(studio: Studio, tmp_path: Path) -> None:

@@ -154,7 +154,7 @@ promise and the lesson just taught? A greeting and thanks alone won’t practise
 7. Of two good takes the one with fewer doubts and surer cuts is used; `--take NAME=2` chooses by hand, but never a refused take.
 8. `--listen DIR` packs the takes in use for a listener, up to seven files in a pack, with `lines.md`. `--check-cuts` draws `OUT/cuts-1.png` and so on: look at them once.
 9. The program cannot tell two women apart, nor a man who plays a boy from a woman. It does not judge the tune. The listener does.
-10. The limits were set on 47 drafts of 27 December 2026: it refused the 7 that a listener had found wrong and no other. In copies of the 40 good ones it found every line taken out (40 of 40) and every line said twice (40 of 40), but only 58 of 78 lines of a man and a woman that were exchanged.
+10. The limits were set on 47 drafts of 27 December 2026: it refused the 7 that a listener had found wrong and no other. In copies of the 40 good ones it found every line taken out (40 of 40) and every line said twice (40 of 40). Of 120 lines in talks of a man and a woman it would find 113 if the other person said them, and it accused none of 268 right lines; each talk was judged by weights that were found without it.
 
 ## How a lesson is made
 
