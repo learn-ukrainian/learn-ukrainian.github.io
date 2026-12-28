@@ -17,10 +17,7 @@
   "writer": "gpt-6.3-astra",
   "editor": "gemini-4-neon",
   "reviewer": "claude-opus-5-6",
-  "recorded_at": "2026-12-28T17:27:39Z",
-  "step_timestamps": {
-    "teacher_reread": "2026-12-28T17:30:47Z"
-  },
+  "recorded_at": "2026-12-28T17:30:47Z",
   "task": [
     "cto-coverteach1"
   ]
