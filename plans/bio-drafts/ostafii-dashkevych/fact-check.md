@@ -149,8 +149,8 @@
 | 1529 | Турецьке військо взяло в облогу Відень. Місто вистояло. | Ладиченко, «Всесвітня історія» (8 клас, 2025), с. 112. |
 | 1530 | Помер князь Костянтин Острозький, переможець під Оршею та на Ольшаниці. | [«Internet Encyclopedia of Ukraine», «Ostrozky»](https://www.encyclopediaofukraine.com/pages/O/S/OstrozkyKostiantyn.htm). |
 | 1532 | У квітні султан Сулейман рушив на Австрію. | [Валерій Ластовський, 2021, с. 195](https://web.archive.org/web/2023/https://chtyvo.org.ua/authors/Lastovskyi_Valerii/Do_pytannia_pro_oblohu_Cherkas_u_1532_rotsi_rosiiskyi_pohliad_na_ukrainsku_podiiu.pdf#page=2). |
-| 1533 | У грудні помер московський князь Василій III. | [«Енциклопедія історії України», «Литовсько-московська війна 1534–1537»](https://www.history.org.ua/?termin=Litovsko_moskovska_viyna_1534_1537). |
-| 1534–1537 | Велике князівство Литовське воювало з Московією. | [«Енциклопедія історії України», «Литовсько-московська війна 1534–1537»](https://www.history.org.ua/?termin=Litovsko_moskovska_viyna_1534_1537). |
+| 1533 | У грудні помер московський князь Василій III. | [«Енциклопедія історії України», «Литовсько-московська війна 1534–1537»](https://history.org.ua/?termin=Litovsko_moskovska_viyna_1534_1537). |
+| 1534–1537 | Велике князівство Литовське воювало з Московією. | [«Енциклопедія історії України», «Литовсько-московська війна 1534–1537»](https://history.org.ua/?termin=Litovsko_moskovska_viyna_1534_1537). |
 
 ## Зображення
 
