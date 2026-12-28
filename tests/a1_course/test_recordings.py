@@ -115,6 +115,13 @@ def test_add_replaces_the_row_of_a_new_recording(site: Path) -> None:
                       instruction="At the door. Glad to see her.", raw_sha256="e" * 64)  # fmt: skip
 
 
+def test_add_reads_a_take_with_a_line_separator_in_its_text(site: Path) -> None:
+    """U+2028 may stand in a JSON string; it does not end the line of recorded.jsonl."""
+    (site / HELLO).write_bytes(b"another take")
+    assert command(site, "add", recorded(site, {**TAKE, "scene": "At the door.\u2028Evening."})) == 0
+    assert faults(site) == []
+
+
 def test_add_never_gives_an_old_recording_the_new_model(site: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """The take exists, but the lesson still has the old file."""
     before = (site / "recordings.tsv").read_bytes()

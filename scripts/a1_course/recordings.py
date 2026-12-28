@@ -117,7 +117,8 @@ def take_rows(take: dict[str, Any], public: Path) -> tuple[list[Row], list[str]]
 
 def add(recorded: Path, chosen: list[str], public: Path, register: Path) -> int:
     """Write the rows of the takes in ``recorded``; nothing is written when one of them is refused."""
-    takes = [json.loads(line) for line in recorded.read_text(encoding="utf-8").splitlines() if line.strip()]
+    with recorded.open(encoding="utf-8") as file:
+        takes = [json.loads(line) for line in file if line.strip()]
     if missing := set(chosen) - {take["file"] for take in takes}:
         raise ValueError(f"{recorded.name} has no take {', '.join(sorted(missing))}")
     rows = read_register(register)
@@ -126,15 +127,15 @@ def add(recorded: Path, chosen: list[str], public: Path, register: Path) -> int:
         if chosen and take["file"] not in chosen:
             continue
         found, absent = take_rows(take, public)
-        for file in absent:
-            print(f"{take['file']}: {file} is not published, no row")
+        for name in absent:
+            print(f"{take['file']}: {name} is not published, no row")
         for row in found:
-            file, old = row["file"], rows.get(row["file"])
-            if file in new:
-                raise ValueError(f"two takes have {file}; name the one that is published with --take")
+            name, old = row["file"], rows.get(row["file"])
+            if name in new:
+                raise ValueError(f"two takes have {name}; name the one that is published with --take")
             if old and old["sha256"] == row["sha256"] and old["raw_sha256"] != row["raw_sha256"]:
-                raise ValueError(f"{file} is still the recording of its old row; publish the new one first")
-            new[file] = row
+                raise ValueError(f"{name} is still the recording of its old row; publish the new one first")
+            new[name] = row
     write_register(register, (rows | new).values())
     print(f"{len(new)} row(s) written to {register.name}")
     return 0
