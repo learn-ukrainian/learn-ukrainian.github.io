@@ -162,7 +162,7 @@ describe('A1 lesson 1: what the learner reads', () => {
       expect(from, key).toMatch(voice === 'anna' ? /^https:\/\/www\.ukrainianlessons\.com\/[a-z0-9-]+\/$/ : /^https:\/\/commons\.wikimedia\.org\/wiki\/File:.+\.(ogg|wav)$/);
     }
     const credits = lesson.credits.text.join(' ');
-    const names = { 'computer-Gacrux': 'Gacrux', 'computer-Puck': 'Puck', 'computer-Leda': 'Leda', anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', unconcerned: 'UnconcernedCape', tohaomg: 'Tohaomg', andriana: 'Andriana' };
+    const names = { 'computer-Puck': 'Puck', 'computer-Leda': 'Leda', anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', unconcerned: 'UnconcernedCape', tohaomg: 'Tohaomg', andriana: 'Andriana' };
     for (const [key, { voice, source: from }] of Object.entries(recordings)) {
       if (key in forOtherLessons) continue;
       for (const one of voice.split(' and ')) expect(credits, one).toContain(names[one as keyof typeof names]);

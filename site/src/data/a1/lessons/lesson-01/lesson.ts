@@ -17,12 +17,12 @@ const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
 const honchar = 'https://honchar.org.ua/collections/detail/';
 type Voice = 'anna' | 'halia' | 'zhenia' | 'svitlana' | 'unconcerned' | 'tohaomg' | 'andriana'
-  | 'computer-Gacrux' | 'computer-Puck' | 'computer-Leda';
+  | 'computer-Puck' | 'computer-Leda';
 interface Recording { uk: string; en: string; voice: Voice; source: string }
 const by = (voice: Voice, base: string) => (uk: string, en: string, source: string): Recording =>
   ({ uk, en, voice, source: base + source });
 const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
-const guest = by('computer-Gacrux', gemini);
+const guest = by('computer-Leda', gemini);
 const stranger = by('computer-Puck', gemini);
 const narrator = by('computer-Leda', gemini);
 const ohoiko = by('anna', anna);
@@ -121,7 +121,7 @@ const reply = ['reply-question', 'reply-name'] as const;
 const conversation = (keys: readonly Key[], voice: string) => ({
   uk: keys.map((key) => wordsAndLines[key].uk).join(' '),
   en: keys.map((key) => wordsAndLines[key].en).join(' '),
-  source: gemini, voice, voices: { You: 'Gacrux', Stranger: 'Puck' },
+  source: gemini, voice, voices: { You: 'Leda', Stranger: 'Puck' },
 });
 /** This page plays none of these. Lessons 2, 3, 7, 9 and 10 play metro, lesson 6 yevro and lesson 4 you-dobryi-den.
  * Each one goes, with its file, when the last of its lessons has another recording. */
@@ -132,8 +132,8 @@ export const forOtherLessons = {
 } satisfies Record<string, Recording>;
 export const recordings = {
   ...wordsAndLines,
-  'conversation-lesson-01-order': conversation(meeting, 'computer-Gacrux and computer-Puck'),
-  'conversation-lesson-01-reply': conversation(reply, 'computer-Puck and computer-Gacrux'),
+  'conversation-lesson-01-order': conversation(meeting, 'computer-Leda and computer-Puck'),
+  'conversation-lesson-01-reply': conversation(reply, 'computer-Puck and computer-Leda'),
   ...forOtherLessons,
 };
 
@@ -466,7 +466,7 @@ export const lesson: Lesson = {
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads most of the words. They come from her pages about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
       `Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Nicolas Vion made these recordings with them for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
       `Three people recorded words for Lingua Libre. Tohaomg reads ${reads('tohaomg')} ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Andriana reads ${reads('andriana')} and UnconcernedCape reads ${reads('unconcerned')} ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).`,
-      `The conversations use a computer-made voice from [Google Gemini](${gemini}) for your lines (Gacrux) and for the stranger’s lines (Puck). Leda reads the words for “metro” and “euro”.`,
+      `The conversations use a computer-made voice from [Google Gemini](${gemini}) for your lines (Leda) and for the stranger’s lines (Puck). Leda reads the words for “metro” and “euro”.`,
       'Learn Ukrainian provided the illustrations and handwriting.',
       `The birds follow [a toy whistle](${honchar}1121) by Yurii Iliuk from Kosiv, the ram [a vessel](${honchar}2977) from Pistyn, and the reader’s sleeve [a shirt](${honchar}3275) from Berezna. All three objects are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
     ],
