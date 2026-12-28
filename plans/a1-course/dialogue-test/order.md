@@ -1,6 +1,9 @@
 # Read the conversations
 
-Use only [the scenes](scenes.md). Read each one independently, including the situation and any actions.
+Read [Dialogues](../../../docs/best-practices/dialogues.md) first.
+Whoever prepares the order must include the full text of that page here.
+
+Then read [the scenes](scenes.md) independently, including each situation and any actions.
 For each whole scene, answer one question in English.
 
 **Would these people say this, here, now, and why?**

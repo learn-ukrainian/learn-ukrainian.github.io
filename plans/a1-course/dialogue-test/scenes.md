@@ -261,12 +261,12 @@ Nina arrives in the hall where Olena stands beside her mother, a few steps from 
 
 ## 22
 
-Olena introduces Nina to Andrii after the rush at the registration desk.
+A photograph of Olena and Andrii from last year’s course hangs behind the desk. Olena shows it to her friend Nina.
 
 | Speaker | Ukrainian | English |
 | --- | --- | --- |
-| Nina | Ду́же приє́мно! | Nice to meet you! |
-| Andrii | Я ду́же ра́дий! | I’m very glad! |
+| Olena | Її́ зва́ти Оле́на. | Her name is Olena. |
+| Olena | Його́ зва́ти Андрі́й. | His name is Andrii. |
 
 ## 23
 
