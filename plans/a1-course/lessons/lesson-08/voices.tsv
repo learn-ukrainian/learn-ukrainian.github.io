@@ -1,36 +1,57 @@
-file	text	speaker	original	same	another word	reason
-vykhid	ви́хід	Anna Ohoiko	https://www.buzzsprout.com/1370695/episodes/8050345-fmu-1-43-how-to-describe-your-house-apartment-in-ukrainian-5-minute-ukrainian.mp3 (242.5–243.6 s)	—	—	—
-vidchyneno	відчи́нено	Anna Ohoiko	https://www.buzzsprout.com/1370695/episodes/6459307-fmu-1-18-vocabulary-booster-shopping-vocabulary-in-ukrainian-5-minute-ukrainian.mp3 (39.2–40.8 s)	—	—	—
-zachyneno	зачи́нено	Anna Ohoiko	https://www.buzzsprout.com/1370695/episodes/6459307-fmu-1-18-vocabulary-booster-shopping-vocabulary-in-ukrainian-5-minute-ukrainian.mp3 (49.8–51.0 s)	—	—	—
-khto-tse	Хто це?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-tse-moia-mama	Це моя́ ма́ма.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-a-tse	А це?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-tse-mii-tato	Це мій та́то.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-a-tse-kit	А це?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-tse-mii-kit	Це мій кіт!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-a-de-ty	А де ти?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-os-ya	Ось я!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-conversation-lesson-08-family	Хто це? Це моя́ ма́ма. А це? Це мій та́то. А це? Це мій кіт! А де ти? Ось я!	computer-Puck and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-second-who	Хто це?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-second-mama	Це моя́ ма́ма.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-second-where	А де ти?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-second-me	Ось я!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-conversation-lesson-08-second-photo	Хто це? Це моя́ ма́ма. А де ти? Ось я!	computer-Puck and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-yak-pysaty-misto	Як писа́ти сло́во «мі́сто»?	computer-Puck	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-mene-zvaty-mariia	Мене́ зва́ти Марі́я.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-moie-misto-kyiv	Моє́ мі́сто — Ки́їв.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-dobranich	Добра́ніч!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-a-tse-andrii	А це Андрі́й.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-tse-ukraina	Це Украї́на.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-kyiv-stolytsia	Ки́їв — столи́ця.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-mii-kit	мій кіт	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-mii-tato	мій та́то	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-moia-mama	моя́ ма́ма	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-moie-misto	моє́ мі́сто	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-moi-druzi	мої́ дру́зі	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-harnyi-kit	га́рний кіт	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-malenkyi-kit	мале́нький кіт	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-velykyi-mahazyn	вели́кий магази́н	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—	—	—
-stolytsia	столи́ця	computer-Leda	The only free recording (Halia Raptova, Commons) says a vowel too close to і in place of the stressed и.	—	—	unclear vowel
-mahazyn-leda	магази́н	computer-Leda	The only free recording (Halia Raptova, Commons) says a vowel too close to і in place of the stressed и.	—	—	unclear vowel
-alfavit-word	алфа́віт	computer-Leda	The free recording (Commons) says алфаві́т, which is also correct. The course teaches алфа́віт.	—	—	wrong stress
+file	text	speaker	reason	original
+vidchyneno	відчи́нено	Anna Ohoiko		https://www.buzzsprout.com/1370695/episodes/6459307-fmu-1-18-vocabulary-booster-shopping-vocabulary-in-ukrainian-5-minute-ukrainian.mp3 (39.2–40.8 s)
+zachyneno	зачи́нено	Anna Ohoiko		https://www.buzzsprout.com/1370695/episodes/6459307-fmu-1-18-vocabulary-booster-shopping-vocabulary-in-ukrainian-5-minute-ukrainian.mp3 (49.8–51.0 s)
+vykhid	ви́хід	Anna Ohoiko		https://www.buzzsprout.com/1370695/episodes/8050345-fmu-1-43-how-to-describe-your-house-apartment-in-ukrainian-5-minute-ukrainian.mp3 (242.5–243.6 s)
+mahazyn	магази́н	Anna Ohoiko		https://www.ukrainianlessons.com/vocabulary-town/
+imia	ім’я́	Anna Ohoiko		https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2018/09/11_imja.mp3
+pysaty	писа́ти	Anna Ohoiko		https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/10/14_pysaty.mp3 (0.53–1.62 s)
+khto-tse	Хто це?	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+tse-moia-mama	Це моя́ ма́ма.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+a-tse	А це?	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+tse-mii-tato	Це мій та́то.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+a-de-ty	А де ти?	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+os-ya-mii-kit	Ось я! А це мій кіт!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+yak-pysaty-misto	Як писа́ти сло́во «мі́сто»?	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+os-tak	Ось так.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+second-who	А це хто?	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+second-mama	Це моя́ ма́ма.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+second-where	А де ти?	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+second-me	Ось я!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+mene-zvaty-mariia	Мене́ зва́ти Марі́я.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+moie-misto-kyiv	Моє́ мі́сто — Ки́їв.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+dobranich	Добра́ніч!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+a-tse-andrii	А це Андрі́й.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+tse-ukraina	Це Украї́на.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+kyiv-stolytsia	Ки́їв — столи́ця.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+mii-kit	мій кіт	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+mii-tato	мій та́то	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+moia-mama	моя́ ма́ма	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+moie-misto	моє́ мі́сто	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+moi-druzi	мої́ дру́зі	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+harnyi-kit	га́рний кіт	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+malenkyi-kit	мале́нький кіт	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+velykyi-mahazyn	вели́кий магази́н	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+a	а	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+alfavit	алфа́віт	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+andrii	Андрі́й	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+kafe	кафе́	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+kyiv	Ки́їв	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+litera	лі́тера	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+malenkyi	мале́нький	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+mariia	Марі́я	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+mene	мене́	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+moi	мої́	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+moia	моя́	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+moie	моє́	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+more	мо́ре	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+rechennia	ре́чення	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+slovo	сло́во	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+stolytsia	столи́ця	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+tekst	текст	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+ukraina	Украї́на	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+vkhid	вхід	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+zhurnal	журна́л	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+zvaty	зва́ти	computer-Leda	none exists	Anna Ohoiko has no recording of this word alone on the pages the course uses.
+conversation-lesson-08-family	Хто це? Це моя́ ма́ма. А це? Це мій та́то. А де ти? Ось я! А це мій кіт!	computer-Puck and computer-Leda		One take by Andrii and Mariia.
+conversation-lesson-08-caption	Як писа́ти сло́во «мі́сто»? Ось так.	computer-Puck and computer-Leda		One take by the learner and Mariia.
+conversation-lesson-08-second-photo	А це хто? Це моя́ ма́ма. А де ти? Ось я!	computer-Puck and computer-Leda		One take by Andrii and Mariia.

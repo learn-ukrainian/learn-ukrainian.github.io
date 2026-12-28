@@ -94,11 +94,11 @@ test('all six spoken clues match the correct printed sign or message', () => {
   }
 });
 
-test('the first word of the question cannot teach a lower-case sentence opening, even on a wrong choice', () => {
+test('a gap at the end of the question cannot offer a word with a sentence capital, even on a wrong choice', () => {
   const opening = activity(9, 'quiz').questions![0];
-  expect(opening.question).toMatch(/^___/);
-  for (const option of opening.options) expect(option.text).toMatch(/^\p{Lu}/u);
-  expect(opening.sounds?.[0].text).toBe('Хто це?');
+  expect(opening.question).toMatch(/^А це ___\?/);
+  for (const option of opening.options) expect(option.text).toMatch(/^\p{Ll}/u);
+  expect(opening.sounds?.[0].text).toBe('А це хто?');
 });
 
 test('the dictionary keeps each form of my with its own model noun', () => {
@@ -131,7 +131,7 @@ test('ordinary spelling items leave the entire prompt and replay visible without
   expect(container.querySelector('[data-activity="answer-sound"]')?.textContent).toContain('Мене́ зва́ти …');
 });
 
-test('Andrii or Mariia cannot change voice, speak a silent line or play a line from the other conversation', () => {
+test('the learner, Andrii or Mariia cannot change voice, speak a silent line or play a line from the other conversation', () => {
   const talks = blocks.flatMap(block => 'table' in block && block.conversation ? [{ ...block, conversation: block.conversation }] : []);
   const files = talks.map(({ table, conversation }) => {
     const lines = table.filter(([who]) => who).map(([who, line]) => {
@@ -140,14 +140,15 @@ test('Andrii or Mariia cannot change voice, speak a silent line or play a line f
       const [token] = tokens;
       if (token.type !== 'sound') throw new Error(`${line} is silent`);
       const key = /([^/]+)\.mp3$/.exec(token.sound.url)![1] as keyof typeof recordings;
-      expect(recordings[key].voice).toBe(who === 'Andrii' ? 'computer-Puck' : 'computer-Leda');
+      expect(recordings[key].voice).toBe({ You: 'computer-Puck', Andrii: 'computer-Puck', Mariia: 'computer-Leda' }[who]);
       return { key, text: token.sound.text };
     });
     expect(conversation.text).toBe(lines.map(({ text }) => text).join(' '));
     return lines.map(({ key }) => key);
   });
   expect(files).toEqual([
-    ['khto-tse', 'tse-moia-mama', 'a-tse', 'tse-mii-tato', 'a-tse-kit', 'tse-mii-kit', 'a-de-ty', 'os-ya'],
+    ['khto-tse', 'tse-moia-mama', 'a-tse', 'tse-mii-tato', 'a-de-ty', 'os-ya-mii-kit'],
+    ['yak-pysaty-misto', 'os-tak'],
     ['second-who', 'second-mama', 'second-where', 'second-me'],
   ]);
 });

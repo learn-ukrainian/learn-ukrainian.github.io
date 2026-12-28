@@ -8,15 +8,12 @@ import { recordings as first } from '../lesson-01/lesson';
 import { card, cover, doors, pointed, prints, written } from './pictures';
 
 const anna = 'https://www.ukrainianlessons.com/';
-const commons = 'https://commons.wikimedia.org/wiki/File:';
-const ohoiko = (uk: string, en: string, page: string) => ({ uk, en, voice: 'anna', source: anna + page });
-const halia = (uk: string, en: string) => ({
-  uk, en, voice: 'halia', source: commons + 'Uk-' + uk.replaceAll('́', '').replace('’', "'") + '.ogg',
-});
 const google = 'https://ai.google.dev/gemini-api/docs/speech-generation';
-const computer = (name: string) => (uk: string, en: string) => ({ uk, en, voice: 'computer-' + name, source: google });
+const ohoiko = (uk: string, en: string, page: string) => ({ uk, en, voice: 'anna', source: anna + page });
+const computer = (name: 'Leda' | 'Puck') => (uk: string, en: string) => ({ uk, en, voice: `computer-${name}`, source: google });
 const leda = computer('Leda');
 const puck = computer('Puck');
+/** The key is the file name in site/public/audio/a1/lesson-08. */
 const own = {
   tse: ohoiko('це', 'this, this is', 'ph-language/'),
   ty: ohoiko('ти', 'you (one friend)', 'ph-essential/'),
@@ -25,49 +22,35 @@ const own = {
   misto: ohoiko('мі́сто', 'city', 'ph-places/'),
   velykyi: ohoiko('вели́кий', 'big', 'ph-essential/'),
   harnyi: ohoiko('га́рний', 'beautiful, nice', 'ph-essential/'),
-  pysaty: halia('писа́ти', 'to write'),
-  litera: halia('лі́тера', 'letter'),
+  pysaty: ohoiko('писа́ти', 'to write', 'vocabulary-verbs/'),
   druzi: ohoiko('дру́зі', 'friends', 'ph-education/'),
   tualet: ohoiko('туале́т', 'toilet', 'ph-needs/'),
-  moia: halia('моя́', 'my'),
-  moie: halia('моє́', 'my'),
-  moi: halia('мої́', 'my'),
-  malenkyi: halia('мале́нький', 'small'),
-  more: halia('мо́ре', 'sea'),
-  mene: { uk: 'мене́', en: 'me', voice: 'UnconcernedCape', source: commons + 'LL-Q8798_(ukr)-UnconcernedCape-мене.wav' },
-  rechennia: halia('ре́чення', 'sentence'),
-  tekst: halia('текст', 'text'),
-  zvaty: halia('зва́ти', 'to call'),
-  imia: { uk: 'ім’я́', en: 'first name', voice: 'svitlana', source: commons + 'Uk-ім’я.ogg' },
-  kafe: halia('кафе́', 'café'),
-  vkhid: halia('вхід', 'entrance'),
+  imia: ohoiko('ім’я́', 'first name', 'plural-of-ukrainian-nouns-special-forms/'),
+  mahazyn: ohoiko('магази́н', 'shop', 'vocabulary-town/'),
   vidchyneno: ohoiko('відчи́нено', 'open', 'fmu18/'),
   zachyneno: ohoiko('зачи́нено', 'closed', 'fmu18/'),
   vykhid: ohoiko('ви́хід', 'exit', 'fmu43/'),
-  mariia: { uk: 'Марі́я', en: 'Mariia', voice: 'zhenia', source: commons + 'Uk-Марія.ogg' },
-  // Andrii (Puck) and Mariia (Leda) keep their voices from the first line to the last. The lines of a conversation come
-  // from one take. Where a line returns, the first recording in this list plays.
+  // Andrii (Puck) and Mariia (Leda) keep their voices from the first line to the last, and Puck reads the learner’s part.
+  // The lines of a conversation come from one take. Where a line returns, the first recording in this list plays.
   'khto-tse': puck('Хто це?', 'Who’s this?'),
-  'tse-moia-mama': leda('Це моя́ ма́ма.', 'This is my mum.'),
+  'tse-moia-mama': leda('Це моя́ ма́ма.', 'That’s my mum.'),
   'a-tse': puck('А це?', 'And this one?'),
-  'tse-mii-tato': leda('Це мій та́то.', 'This is my dad.'),
-  'a-tse-kit': puck('А це?', 'And this one?'),
-  'tse-mii-kit': leda('Це мій кіт!', 'That’s my cat!'),
+  'tse-mii-tato': leda('Це мій та́то.', 'That’s my dad.'),
   'a-de-ty': puck('А де ти?', 'And where are you?'),
-  'os-ya': leda('Ось я!', 'Here I am!'),
-  'second-who': puck('Хто це?', 'Who’s this?'),
-  'second-mama': leda('Це моя́ ма́ма.', 'This is my mum.'),
+  'os-ya-mii-kit': leda('Ось я! А це мій кіт!', 'Here I am! And that’s my cat!'),
+  'yak-pysaty-misto': puck('Як писа́ти сло́во «мі́сто»?', 'How do you write “city”?'),
+  'os-tak': leda('Ось так.', 'Like this.'),
+  'second-who': puck('А це хто?', 'And who’s this?'),
+  'second-mama': leda('Це моя́ ма́ма.', 'That’s my mum.'),
   'second-where': puck('А де ти?', 'And where are you?'),
   'second-me': leda('Ось я!', 'Here I am!'),
-  'yak-pysaty-misto': puck('Як писа́ти сло́во «мі́сто»?', 'How do you write the word “city”?'),
   'mene-zvaty-mariia': leda('Мене́ зва́ти Марі́я.', 'My name is Mariia.'),
   'moie-misto-kyiv': leda('Моє́ мі́сто — Ки́їв.', 'My city is Kyiv.'),
   dobranich: leda('Добра́ніч!', 'Good night!'),
-  // Leda also reads the captions and the words that no person has recorded well.
+  // Leda also reads the captions and the words that Anna Ohoiko has not recorded alone.
   'a-tse-andrii': leda('А це Андрі́й.', 'And this is Andrii.'),
   'tse-ukraina': leda('Це Украї́на.', 'This is Ukraine.'),
   'kyiv-stolytsia': leda('Ки́їв — столи́ця.', 'Kyiv is the capital.'),
-  stolytsia: leda('столи́ця', 'capital city'),
   'mii-kit': leda('мій кіт', 'my cat'),
   'mii-tato': leda('мій та́то', 'my dad'),
   'moia-mama': leda('моя́ ма́ма', 'my mum'),
@@ -76,30 +59,43 @@ const own = {
   'harnyi-kit': leda('га́рний кіт', 'a beautiful cat'),
   'malenkyi-kit': leda('мале́нький кіт', 'a small cat'),
   'velykyi-mahazyn': leda('вели́кий магази́н', 'a big shop'),
+  a: leda('а', 'and, what about…?'),
+  alfavit: leda('алфа́віт', 'alphabet'),
+  andrii: leda('Андрі́й', 'Andrii'),
+  kafe: leda('кафе́', 'café'),
+  kyiv: leda('Ки́їв', 'Kyiv'),
+  litera: leda('лі́тера', 'letter'),
+  malenkyi: leda('мале́нький', 'small'),
+  mariia: leda('Марі́я', 'Mariia'),
+  mene: leda('мене́', 'me'),
+  moi: leda('мої́', 'my'),
+  moia: leda('моя́', 'my'),
+  moie: leda('моє́', 'my'),
+  more: leda('мо́ре', 'sea'),
+  rechennia: leda('ре́чення', 'sentence'),
+  slovo: leda('сло́во', 'word'),
+  stolytsia: leda('столи́ця', 'capital city'),
+  tekst: leda('текст', 'text'),
+  ukraina: leda('Украї́на', 'Ukraine'),
+  vkhid: leda('вхід', 'entrance'),
+  zhurnal: leda('журна́л', 'magazine'),
+  zvaty: leda('зва́ти', 'to call'),
 };
+/** Recordings of Anna Ohoiko in lesson 1 that come back. */
 const again = {
   mama: first.mama, tato: first.tato, kit: first.kit, ya: first.ya, khto: first.khto, de: first.de,
-  'vowel-a': { ...first['vowel-a'], en: 'and, what about…?' }, 'mene-zvaty': first['mene-zvaty'],
-  zhurnal: first.zhurnal, shkola: first.shkola, andrii: first.andrii, kyiv: first.kyiv, ukraina: first.ukraina,
+  'mene-zvaty': first['mene-zvaty'], shkola: first.shkola,
 };
-/** Recordings that other lessons keep, with the number of the lesson. */
-const shared = {
-  slovo: { ...halia('сло́во', 'word'), lesson: '03' },
-  'mahazyn-leda': { ...leda('магази́н', 'shop'), lesson: '04' },
-  'alfavit-word': { ...leda('алфа́віт', 'alphabet'), lesson: '06' },
-};
-const clips = { ...again, ...shared, ...own };
+const clips = { ...again, ...own };
 type Key = keyof typeof clips;
-const url = (key: Key) => {
-  const lesson = key in again ? '01' : key in shared ? shared[key as keyof typeof shared].lesson : '08';
-  return `/audio/a1/lesson-${lesson}/${key}.mp3`;
-};
+const url = (key: Key) => `/audio/a1/lesson-${key in own ? '08' : '01'}/${key}.mp3`;
 const sound = (key: Key): ItemSound => ({ text: clips[key].uk, url: url(key) });
 const cards = (...keys: Key[]) => keys.map(key => ({ ...sound(key), en: clips[key].en }));
 const sounds = Object.fromEntries((Object.keys(clips) as Key[]).map(key => [key, sound(key)]));
 
 const turns = {
-  'conversation-lesson-08-family': ['khto-tse', 'tse-moia-mama', 'a-tse', 'tse-mii-tato', 'a-tse-kit', 'tse-mii-kit', 'a-de-ty', 'os-ya'],
+  'conversation-lesson-08-family': ['khto-tse', 'tse-moia-mama', 'a-tse', 'tse-mii-tato', 'a-de-ty', 'os-ya-mii-kit'],
+  'conversation-lesson-08-caption': ['yak-pysaty-misto', 'os-tak'],
   'conversation-lesson-08-second-photo': ['second-who', 'second-mama', 'second-where', 'second-me'],
 } as const satisfies Record<string, readonly Key[]>;
 type Take = keyof typeof turns;
@@ -127,17 +123,17 @@ const cue = (question: string, key: Key, why: string, others: [Key, string][], i
 
 const photo = [
   cue('Who is wearing red?', 'mama', 'Mariia says моя́ ма́ма about the woman on the left.', [
-    ['tato', 'The man in green is her dad.'], ['kit', 'The cat is beside the child.'],
-  ], pointed(46, 8, 'An arrow points to the woman in red.')),
+    ['tato', 'The man in green is her dad.'], ['kit', 'The kitten is in Mariia’s arms.'],
+  ], pointed(44, 8, 'An arrow points to the woman in red.')),
   cue('Who has a beard?', 'tato', 'Мій та́то is how Mariia introduces her dad.', [
-    ['mama', 'Her mum is on the left.'], ['kit', 'The cat has whiskers. The arrow points to the man.'],
-  ], pointed(124, 9, 'An arrow points to the man in green.')),
-  cue('Andrii asks А це? again. What is he pointing to?', 'kit', 'Mariia answers Це мій кіт! It means “That’s my cat!”', [
-    ['tato', 'He has just asked about her dad.'], ['mama', 'Her mum comes first.'],
-  ], pointed(187, 66, 'An arrow points to the animal on the table.')),
-  cue('Which word does Mariia use for herself?', 'ya', 'The child at the edge is Mariia. Ось я! means “Here I am!”', [
+    ['mama', 'Her mum is on the left.'], ['kit', 'The kitten has whiskers. The arrow points to the man.'],
+  ], pointed(114, 9, 'An arrow points to the man in green.')),
+  cue('Who is Mariia holding?', 'kit', 'Mariia says Ось я! А це мій кіт! It means “Here I am! And that’s my cat!”', [
+    ['tato', 'Her dad has a beard. He is standing beside her mum.'], ['mama', 'Her mum is the woman in red on the left.'],
+  ], pointed(262, 166, 'An arrow points to the animal in the arms of the child in blue.', 180)),
+  cue('Which word does Mariia use for herself?', 'ya', 'The child in blue is Mariia. Ось я! means “Here I am!”', [
     ['ty', 'Andrii uses ти when he asks her a question.'], ['mama', 'Her mum is at the other end of the picture.'],
-  ], pointed(246, 42, 'An arrow points to the child in yellow.')),
+  ], pointed(262, 42, 'An arrow points to the child in blue on the far right.')),
 ];
 function letter(answer: string, key: Key, alt: string, why: string, others: Choice[]) {
   return {
@@ -209,17 +205,17 @@ const wall = [
 /** The answer fills a gap, so the learner hears the whole line. */
 const whole = (line: Key, question: ReturnType<typeof ask>) => ({ ...question, sounds: [sound(line)] });
 const talk = [
-  ask('___ це? You want to know who the woman is.', 'second-who', ['Хто', 'Хто це? asks “Who’s this?”'], [
-    ['Де', 'Де asks about a place.'], ['Як', 'Як means “how”.'],
+  ask('А це ___? You want to know who the woman is.', 'second-who', ['хто', 'А це хто? asks “And who’s this?” Here the question word comes last.'], [
+    ['де', 'де asks about a place, as in А де ти?'], ['як', 'як means “how”.'],
   ]),
   whole('second-mama', cue('Це моя́ ___. Mariia points to the woman.', 'mama', 'She is Mariia’s mum.', [
-    ['tato', 'Her dad is on the right.'], ['kit', 'The cat is between the child and the woman.'],
+    ['tato', 'That means “dad”. Mariia calls him мій та́то.'], ['kit', 'That means “cat”. Mariia calls him мій кіт.'],
   ])),
   whole('second-where', cue('А ___ ти? Andrii wants to find Mariia in the picture.', 'de', 'А де ти? asks where she is.', [
     ['khto', 'He already knows who she is.'], ['yak', 'He wants to know where, not how.'],
   ])),
   whole('second-me', cue('Ось ___! Mariia points to the child on the left.', 'ya', 'She’s pointing to herself, so she says я.', [
-    ['ty', 'That would mean she’s pointing to Andrii.'], ['kit', 'The cat is next to the child.'],
+    ['ty', 'That would mean she’s pointing to Andrii.'], ['kit', 'That means “cat”. Mariia is pointing to herself.'],
   ])),
 ];
 const sample = [
@@ -237,31 +233,28 @@ const groups = {
   'вхід': [{ text: clips.mariia.uk, why: 'Mariia comes in through the entrance.' }],
   'ви́хід': [{ text: clips.andrii.uk, why: 'Andrii leaves through the exit.' }],
   'туале́т': [{ text: clips.tato.uk, why: 'Her dad is looking for the toilet.' }],
-  'відчи́нено': [{ text: clips['mahazyn-leda'].uk, why: 'The shop is still open.' }],
+  'відчи́нено': [{ text: clips.mahazyn.uk, why: 'The shop is still open.' }],
   'зачи́нено': [{ text: clips.kafe.uk, why: 'The café has closed for the night.' }],
   'Добра́ніч!': [{ text: clips.druzi.uk, why: 'Her friends get the goodnight message.' }],
 };
-const signSounds = Object.fromEntries(cards('mariia', 'andrii', 'tato', 'mahazyn-leda', 'kafe', 'druzi').map(({ text, url }) => [text, url]));
+const signSounds = Object.fromEntries(cards('mariia', 'andrii', 'tato', 'mahazyn', 'kafe', 'druzi').map(({ text, url }) => [text, url]));
 
 export const exercises = { photo, shapes, slips, names, stress, gaps, wall, talk, sample, groups };
 
-const listed = new Intl.ListFormat('en-GB');
-function reads(voice: string) {
-  return listed.format(Object.values(clips).filter(r => r.voice === voice)
-    .map(r => `[${r.uk}](${encodeURI(r.source)})`));
-}
-const pages = [
-  ['fmu18/', 'shopping'], ['fmu43/', 'describing a home'],
-  ['ph-essential/', 'essential words'], ['ph-places/', 'places'], ['ph-education/', 'education'],
-  ['ph-language/', 'language'], ['ph-needs/', 'basic needs'], ['vocabulary-family/', 'family'],
-  ['animals-in-ukrainian-with-audio/', 'animals'],
-];
-const fromAnna = listed.format(pages.map(([page, name]) =>
+/** Anna Ohoiko’s pages, by the last part of their address. */
+const pages = {
+  'fmu18/': 'shopping', 'fmu43/': 'describing a home', 'ph-essential/': 'essential words', 'ph-places/': 'places',
+  'ph-education/': 'education', 'ph-language/': 'language', 'ph-needs/': 'basic needs', 'vocabulary-family/': 'family',
+  'vocabulary-town/': 'the town', 'vocabulary-verbs/': 'verbs', 'animals-in-ukrainian-with-audio/': 'animals',
+  'plural-of-ukrainian-nouns-special-forms/': 'nouns with special plurals',
+};
+const fromAnna = new Intl.ListFormat('en-GB').format(Object.entries(pages).map(([page, name]) =>
   `[${name}](${anna}${page}) (${Object.values(clips).filter(r => r.source === anna + page).map(r => r.uk).join(', ')})`));
 
 export const lesson: Lesson = {
   number: 8,
   everyWordAloud: true,
+  linesFirst: true,
   title: 'My name by hand',
   subtitle: 'A card for a photo exhibition',
   description: 'Read joined Ukrainian handwriting and write a first name and a city on your own exhibition card.',
@@ -270,7 +263,7 @@ export const lesson: Lesson = {
     scene: cover,
     lead: 'One photograph has no names on the back.',
     text: [
-      'At a café table, **Марі́я** and **Андрі́й** are sorting prints for a school exhibition. The school, **шко́ла**, has a magazine, **журна́л**. The magazine wants a handwritten card beside each group of photos.',
+      'At a café table, **Марі́я** and **Андрі́й** are sorting prints for an exhibition. Their school, **шко́ла**, is helping a magazine, **журна́л**, that collects pictures from all over Ukraine. The magazine wants a handwritten card beside each group of photos.',
       'Tomorrow a visitor will be able to read a name and start a conversation. For your own card you’ll need a pen and a piece of paper.',
     ],
   },
@@ -279,27 +272,23 @@ export const lesson: Lesson = {
       id: 'main-text', title: 'At the café table',
       blocks: [
         { scene: scene('family-photo') },
-        { p: 'The first picture is a family portrait in a frame. Under it lies a loose snapshot from Mariia’s childhood. Andrii recognises the cat straight away. Who did it belong to? And where’s Mariia?' },
+        { p: 'The first picture is a family portrait in a frame. Under it lies a loose snapshot from a party when Mariia was little.' },
         { pictures: [prints.family] },
-        { p: 'Andrii points from one face to the next.' },
-        { conversation: conversation('conversation-lesson-08-family'), table: [
-          ['', '*Andrii points to the woman.*', ''],
-          ['Andrii', '**Хто це?**', 'Who’s this?'],
-          ['Mariia', '**Це моя́ ма́ма.**', 'This is my mum.'],
-          ['', '*He points to the man.*', ''],
-          ['Andrii', '**А це?**', 'And this one?'],
-          ['Mariia', '**Це мій та́то.**', 'This is my dad.'],
-          ['', '*He points to the cat.*', ''],
-          ['Andrii', '{a-tse-kit}', 'And this one?'],
-          ['Mariia', '**Це мій кіт!**', 'That’s my cat!'],
-          ['Andrii', '**А де ти?**', 'And where are you?'],
-          ['', '*Mariia points to the child on the far right.*', ''],
-          ['Mariia', '**Ось я!**', 'Here I am!'],
-        ] },
-        { p: 'Andrii asks **А це?** (“And this one?”) about her dad and then about the cat. The little word {vowel-a} means “and” here. **Ось я!** means “Here I am!”' },
-        { row: [sound('khto'), sound('tse'), sound('de'), sound('ty'), sound('ya')] },
-        { p: 'Mariia uses three pairs of words for her family. The first word in each pair means “my”. It’s easiest to learn the two words together.' },
+        { p: 'When Mariia shows who is who, she’ll need three pairs of words. The first word in each pair means “my”. It’s easiest to learn the two words together.' },
         { table: [['**моя́ ма́ма**', 'my mum'], ['**мій та́то**', 'my dad'], ['**мій кіт**', 'my cat']] },
+        { p: 'To point herself out in the photo, she’ll say **Ось я!** “Here I am!”' },
+        { row: [sound('khto'), sound('tse'), sound('de'), sound('ty'), sound('ya')] },
+        { p: 'Andrii knows how to ask who and where. Moving on to the next person, he only needs **А це?** “And this one?” The little word {a} means “and” here.' },
+        { p: 'Andrii has never seen Mariia’s parents. In the photograph there are several children, all wearing paper crowns. Mariia is the one holding a kitten.' },
+        { p: 'Andrii points to the woman in red, then to the man beside her. Then he looks along the row of children.' },
+        { conversation: conversation('conversation-lesson-08-family'), table: [
+          ['Andrii', '{khto-tse}', 'Who’s this?'],
+          ['Mariia', '{tse-moia-mama}', 'That’s my mum.'],
+          ['Andrii', '{a-tse}', 'And this one?'],
+          ['Mariia', '{tse-mii-tato}', 'That’s my dad.'],
+          ['Andrii', '{a-de-ty}', 'And where are you?'],
+          ['Mariia', '{os-ya-mii-kit}', 'Here I am! And that’s my cat!'],
+        ] },
         { exercise: { kind: 'quiz', name: 'Who’s in the picture?', instruction: 'Read Mariia’s lines in the conversation aloud. Then look at the arrow in each picture and choose the right word.', questions: photo } },
       ],
     },
@@ -308,13 +297,24 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'The magazine’s printed label says **ім’я́** for “first name”. Mariia copies the word by hand onto a slip of paper. The apostrophe between **м** and **я** stays in handwriting too.' },
         { pictures: [{ src: written('ім’я'), alt: 'The word for first name in joined handwriting', caption: 'The apostrophe sits above the line.' }] },
-        { p: 'Beside the family picture is a view across the river. Andrii pauses with his pencil in the air. {yak-pysaty-misto} “How do you write the word ‘city’?” Mariia opens the magazine and finds the row with all the letters. Andrii runs his finger along it until he reaches **м**. She shows him how to join the letters of **мі́сто**.' },
-        { list: cards('yak', 'pysaty', 'slovo') },
-        { p: 'Some small letters in italics look much like handwriting. The **т** in *місто* has two round arches. The **и** in *писати* is open at the top.' },
+        { p: 'Beside the family picture lies a view of **Ки́їв** across the river. It needs a caption too.' },
+        { pictures: [prints.city] },
+        { p: 'Four words help you ask about it.' },
+        { list: cards('yak', 'pysaty', 'slovo', 'misto') },
+        { p: 'Anyone who shows you how to do something can say {os-tak} “Like this.”' },
+        { p: 'You’re making a card for the photograph of Kyiv. You know the letters, but you’re unsure how to join them.' },
+        { conversation: conversation('conversation-lesson-08-caption'), table: [
+          ['You', '{yak-pysaty-misto}', 'How do you write “city”?'],
+          ['', '*Mariia writes місто on a spare piece of paper.*', ''],
+          ['Mariia', '{os-tak}', 'Like this.'],
+        ] },
+        { pictures: [{ src: written('місто'), alt: 'The word for city in joined handwriting', caption: 'мі́сто — city' }] },
+        { p: 'You can try the joins of **мі́сто** on a piece of paper too. The accent mark in print only shows the stress, so Mariia leaves it out.' },
+        { p: 'Every letter, **лі́тера**, of the alphabet, **алфа́віт**, has its own shape in handwriting. Some small letters in italics look much like it. The **т** in *місто* has two round arches. The **и** in *писати* is open at the top.' },
         { p: 'Two more prints show two friends, **дру́зі**, and the cat. Mariia has written **га́рний кіт**, “a beautiful cat”. In *гарний* the **г** looks like a short wave. On Mariia’s slip below, the handwritten **д** has a loop below the line.' },
         { pictures: [{ src: written('друзі'), alt: 'Joined handwriting with a loop below the line on the first letter, д', caption: 'дру́зі — friends' }] },
         { byHand: ['т', 'и', 'д', 'г'].map(letter => ({ letter, image: letterImage(letter) })) },
-        { words: cards('misto', 'pysaty', 'druzi', 'harnyi') },
+        { words: cards('druzi', 'harnyi') },
         { exercise: { kind: 'picture-to-letter', name: 'By hand', title: 'Which letter is it?', instruction: 'Choose the matching letter in print. Then listen for it in a word.', items: shapes } },
         { exercise: { kind: 'quiz', name: 'Two versions', instruction: 'Read the word aloud, then choose the matching word in print.', questions: slips } },
       ],
@@ -346,7 +346,7 @@ export const lesson: Lesson = {
           { ...prints.small, caption: '**мале́нький кіт** — a small cat' },
           { ...prints.cat, caption: '**га́рний кіт** — a beautiful cat' },
         ] },
-        { words: cards('velykyi', 'mahazyn-leda', 'malenkyi', 'harnyi') },
+        { words: cards('velykyi', 'mahazyn', 'malenkyi', 'harnyi') },
         { p: 'There’s room for one more picture, a sailing boat at sea. Its caption is a single word. **мо́ре** means “sea”.' },
         { pictures: [prints.sea] },
         { exercise: { kind: 'stress', name: 'Hear and see', instruction: 'Listen and choose the stressed vowel. Then say the word aloud.', sounds: stress } },
@@ -373,16 +373,14 @@ export const lesson: Lesson = {
         ] },
         { exercise: { kind: 'quiz', name: 'On the wall', instruction: 'Choose the right caption for each picture, then read it aloud.', questions: wall } },
         { heading: 'Another family photo' },
-        { p: 'Here’s another photo of Mariia’s family. This time they’ve all changed places.' },
+        { p: 'In a snapshot from the same party, a woman with her back to the camera is leading a line of children round the garden. Andrii turns the print towards Mariia.' },
         { pictures: [prints.other] },
-        { exercise: { kind: 'quiz', name: 'A second photograph', instruction: 'Look at the new photo. Ask who the woman is and where Mariia is. Answer aloud as Mariia, then choose the missing words.', questions: talk } },
+        { exercise: { kind: 'quiz', name: 'A second photograph', instruction: 'Look at the second photo. Ask who the woman is and where Mariia is. Answer aloud as Mariia, then choose the missing words.', questions: talk } },
         { p: 'Here’s the whole conversation about the second photo.' },
         { conversation: conversation('conversation-lesson-08-second-photo'), table: [
-          ['', '*Andrii points to the woman.*', ''],
-          ['Andrii', '{second-who}', 'Who’s this?'],
-          ['Mariia', '{second-mama}', 'This is my mum.'],
+          ['Andrii', '{second-who}', 'And who’s this?'],
+          ['Mariia', '{second-mama}', 'That’s my mum.'],
           ['Andrii', '{second-where}', 'And where are you?'],
-          ['', '*Mariia points to the child on the left.*', ''],
           ['Mariia', '{second-me}', 'Here I am!'],
         ] },
         { heading: 'Two cards' },
@@ -401,17 +399,16 @@ export const lesson: Lesson = {
           { ...sound('moie'), en: 'my · моє́ мі́сто (my city)' },
           { ...sound('moi'), en: 'my · мої́ дру́зі (my friends)' },
         ], columns: 2 },
-        { list: cards('misto', 'velykyi', 'malenkyi', 'harnyi', 'more', 'pysaty'), columns: 2 },
+        { list: cards('misto', 'velykyi', 'malenkyi', 'harnyi', 'more', 'pysaty', 'second-me', 'os-tak'), columns: 2 },
         { table: [['**столи́ця**', 'capital city'], ['**Ки́їв — столи́ця.**', 'Kyiv is the capital.']] },
         { heading: 'More words from this lesson' },
-        { list: cards('rechennia', 'tekst', 'imia', 'mene-zvaty', 'slovo', 'zhurnal', 'shkola'), columns: 2 },
-        { table: [['**лі́тера**', 'letter'], ['**алфа́віт**', 'alphabet']] },
+        { list: cards('rechennia', 'tekst', 'imia', 'mene-zvaty', 'slovo', 'litera', 'alfavit', 'zhurnal', 'shkola'), columns: 2 },
         { heading: 'After hours' },
         { scene: doors },
         { p: 'On the left, **вхід** marks the entrance. The sign in the window turns from **відчи́нено** (it’s open) to **зачи́нено** (it’s closed). The arrow on the middle door marks the exit, **ви́хід**. On the right, **туале́т** means “toilet”.' },
         { p: 'Just before closing time, Mariia comes in for her coat. Andrii goes out with the empty frames. Mariia’s dad is looking for the toilet.' },
         { p: 'A few minutes later the lights go out in the café. The shop next door is still open. On the way home Mariia sends her friends one last message. “**Добра́ніч!**” (Good night!)' },
-        { row: [sound('kafe'), sound('mahazyn-leda'), sound('druzi')] },
+        { row: [sound('kafe'), sound('mahazyn'), sound('druzi')] },
         { exercise: { kind: 'sort', name: 'After hours', instruction: 'Match each person or place to one of the five signs or the message. Use each heading once. Which doors do Mariia and Andrii use?', groups, sounds: signSounds } },
       ],
     },
@@ -419,10 +416,8 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and a phrase from her lessons on ${fromAnna}.`,
-      `Halia Raptova reads ${reads('halia')}. Zhenia Muzyka reads ${reads('zhenia')}. Svitlana Churak reads ${reads('svitlana')}. Nicolas Vion recorded the first two speakers for the Shtooka Project, which also supplies the third recording ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)).`,
-      `Two people recorded words for Lingua Libre. Tohaomg reads ${reads('tohaomg')} ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). UnconcernedCape reads ${reads('UnconcernedCape')} ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)). The recordings were trimmed and adjusted for volume.`,
-      `The conversations and some words, captions and sentences are read by two computer-made voices from [Google Gemini](${google}), called Leda and Puck.`,
+      `The conversations, the sentences, the captions and some of the words are read by two computer-made voices from [Google Gemini](${google}), called Leda and Puck. Leda reads Mariia, the captions and some of the single words. Puck reads Andrii and your part.`,
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the other words and the phrase Мене́ зва́ти …. They come from her free recordings on ${fromAnna}, used with credit.`,
       'Learn Ukrainian drew the illustrations and handwriting. The framed portrait draws on [The Family of Pavlo Petrenko](https://honchar.org.ua/collections/detail/1180) by Panas Yarmolenko. The birds beside the letter come from [a woven towel](https://honchar.org.ua/collections/detail/2314) from Makyshyn. Both originals are in the Ivan Honchar Museum in Kyiv. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],
   },
