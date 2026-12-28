@@ -16,7 +16,7 @@ import { birds, reader, shelf, street } from './scenes';
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
 const honchar = 'https://honchar.org.ua/collections/detail/';
-type Voice = 'anna' | 'halia' | 'zhenia' | 'unconcerned' | 'tohaomg' | 'andriana'
+type Voice = 'anna' | 'halia' | 'zhenia' | 'svitlana' | 'unconcerned' | 'tohaomg' | 'andriana'
   | 'computer-Gacrux' | 'computer-Puck' | 'computer-Leda';
 interface Recording { uk: string; en: string; voice: Voice; source: string }
 const by = (voice: Voice, base: string) => (uk: string, en: string, source: string): Recording =>
@@ -117,18 +117,24 @@ export type Key = keyof typeof wordsAndLines;
 
 const meeting = ['order-hello', 'order-question', 'order-name', 'order-nice'] as const;
 const reply = ['reply-question', 'reply-name'] as const;
-const conversation = (keys: readonly Key[], first: 'computer-Gacrux' | 'computer-Puck') => ({
+/** Both voices of one take, the first speaker first, as in voices.tsv and recordings.tsv. */
+const conversation = (keys: readonly Key[], voice: string) => ({
   uk: keys.map((key) => wordsAndLines[key].uk).join(' '),
   en: keys.map((key) => wordsAndLines[key].en).join(' '),
-  source: gemini, voice: first, voices: { You: 'Gacrux', Stranger: 'Puck' },
+  source: gemini, voice, voices: { You: 'Gacrux', Stranger: 'Puck' },
 });
+/** This page plays none of these. Lessons 2, 3, 7, 9 and 10 play metro, lesson 6 yevro and lesson 4 you-dobryi-den.
+ * Each one goes, with its file, when the last of its lessons has another recording. */
+export const forOtherLessons = {
+  metro: ohoiko('метро́', 'metro', 'ph-places/'),
+  yevro: ohoiko('є́вро', 'euro', 'ph-numbers/'),
+  'you-dobryi-den': by('svitlana', `${commons}Uk-`)('До́брий день!', 'Hello!', 'добрий_день.ogg'),
+} satisfies Record<string, Recording>;
 export const recordings = {
   ...wordsAndLines,
-  'conversation-lesson-01-order': conversation(meeting, 'computer-Gacrux'),
-  'conversation-lesson-01-reply': conversation(reply, 'computer-Puck'),
-  // The other lessons also look up these words by their original keys.
-  metro: wordsAndLines['metro-word'],
-  yevro: wordsAndLines['yevro-word'],
+  'conversation-lesson-01-order': conversation(meeting, 'computer-Gacrux and computer-Puck'),
+  'conversation-lesson-01-reply': conversation(reply, 'computer-Puck and computer-Gacrux'),
+  ...forOtherLessons,
 };
 
 const url = (key: keyof typeof recordings) => `/audio/a1/lesson-01/${key}.mp3`;
@@ -316,7 +322,7 @@ const annaPages: Record<string, string> = {
   'ukrainian-national-symbols/': 'national symbols', 'support-ukrainian-military/': 'words of support', 'episode3/': 'introducing yourself',
 };
 const annaReads = listed.format(Object.entries(annaPages).map(([page, name]) =>
-  `[${name}](${anna}${page}) (${(Object.values(recordings) as Recording[]).filter(({ source }) => source === anna + page).map(({ en }) => en.replace(/^I$/, '“I”')).join(', ')})`));
+  `[${name}](${anna}${page}) (${(Object.values(wordsAndLines) as Recording[]).filter(({ source }) => source === anna + page).map(({ en }) => en.replace(/^I$/, '“I”')).join(', ')})`));
 
 /* ---------- The lesson, in the order of the page ---------- */
 export const lesson: Lesson = {

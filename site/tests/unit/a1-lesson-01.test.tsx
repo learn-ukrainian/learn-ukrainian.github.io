@@ -31,7 +31,7 @@ vi.mock('@site/src/lib/audio/clip-playback', async (original) => ({
   getPageClipPlayer: () => ({ play, stop: () => {}, stopToken: () => {}, pause: () => {}, subscribe: () => () => {} }),
 }));
 
-const { alphabet, exercises, keyboard, lesson, recordings } = data;
+const { alphabet, exercises, forOtherLessons, keyboard, lesson, recordings } = data;
 const source = (path: string) => readFileSync(resolve(__dirname, '../../src', path), 'utf8');
 const template = ['LessonPage', 'LessonBlock', 'LessonExercise', 'Prose', 'Scene'].map((name) => source(`trail-post/lesson/${name}.astro`)).join('\n');
 const strings = (value: unknown): string[] =>
@@ -149,7 +149,11 @@ describe('A1 lesson 1: what the learner reads', () => {
     expect(used).toEqual(new Set(Object.values(lesson.sounds).map(({ url }) => url).concat(
       exercises.order.conversation.url, '/audio/a1/lesson-01/conversation-lesson-01-reply.mp3',
     )));
-    expect([...used].map((url) => url.split('/').pop()).sort()).toEqual(files);
+    // Files that other lessons still play stay in the folder, and this page must not play them.
+    const kept = Object.keys(forOtherLessons).map((key) => `${key}.mp3`);
+    const own = [...used].map((url) => url.split('/').pop()!);
+    expect(own.filter((file) => kept.includes(file))).toEqual([]);
+    expect([...own, ...kept].sort()).toEqual(files);
     for (const [key, { source: from, voice }] of Object.entries(recordings)) {
       if (voice.startsWith('computer-')) {
         expect(from).toBe('https://ai.google.dev/gemini-api/docs/speech-generation');
@@ -159,8 +163,9 @@ describe('A1 lesson 1: what the learner reads', () => {
     }
     const credits = lesson.credits.text.join(' ');
     const names = { 'computer-Gacrux': 'Gacrux', 'computer-Puck': 'Puck', 'computer-Leda': 'Leda', anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', unconcerned: 'UnconcernedCape', tohaomg: 'Tohaomg', andriana: 'Andriana' };
-    for (const { voice, source: from } of Object.values(recordings)) {
-      expect(credits, voice).toContain(names[voice]);
+    for (const [key, { voice, source: from }] of Object.entries(recordings)) {
+      if (key in forOtherLessons) continue;
+      for (const one of voice.split(' and ')) expect(credits, one).toContain(names[one as keyof typeof names]);
       if (voice !== 'anna') expect(credits, from).toContain(encodeURI(from));
     }
     expect(credits).toContain('UnconcernedCape reads [you]');
