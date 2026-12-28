@@ -20,6 +20,7 @@ from bs4.element import Tag
 from scripts.a1_course.page import CYRILLIC, EXERCISE, HEADINGS, Fault, Page
 from scripts.a1_course.sound import (
     COMPUTER_SOURCES,
+    LEARNER,
     MEN,
     ONE_WORD_LINE,
     RATE,
@@ -70,7 +71,6 @@ COURSE_VOICES = {
     "Editor": "computer-Gacrux",
     "Vira": "computer-Sulafat",
 }
-LEARNER = "You"
 
 # Pitch in semitones, set on the conversations of lessons 1 to 10 on 27 December 2026; plans/a1-course/README.md has the
 # numbers. A question or an exclamation lies about RISE above a statement of the same voice.
@@ -302,8 +302,13 @@ def _take_faults(talks: list[tuple[str, list[Turn]]], about: About, register: Ab
             yield "take", place, "the computer lines come from different takes, so use one take of the whole conversation"
 
 
-def _repeat_faults(page: Page, talks: list[tuple[str, list[Turn]]]) -> Found:
-    """A button quoting a complete turn must play one of the files used for that turn, including in an exercise."""
+def _repeat_faults(page: Page, talks: list[tuple[str, list[Turn]]], about: About) -> Found:
+    """A button quoting a complete turn must play one of the files used for that turn, including in an exercise. A
+    person may also say a phrase that only computer voices say in the conversations."""
+
+    def source(address: str) -> str:
+        return about.get(Path(address).stem, {}).get("source", "")
+
     lines: dict[tuple[str, bool], set[str]] = {}
     for _, talk in talks:
         if len(talk) < 2:
@@ -315,7 +320,10 @@ def _repeat_faults(page: Page, talks: list[tuple[str, list[Turn]]]) -> Found:
         if not (_sentence(label) or ONE_WORD_LINE.search(label)):
             continue
         files = lines.get((_ukrainian(label), "?" in label))
-        if files and address not in files:
+        if not files or address in files:
+            continue
+        person = source(address) and source(address) not in COMPUTER_SOURCES
+        if not person or any(source(file) not in COMPUTER_SOURCES for file in files):
             yield "repeat", address, f"{_quoted(label)} repeats a conversation line, so play {', '.join(sorted(files))}"
 
 
@@ -332,14 +340,19 @@ def all_faults(page: Page, about: About, dist: Path, register: About | None = No
     nameless = [*_nameless_table(page)]
     everywhere = [*talks, *ordered, *printed, *nameless]
     return [
-        *((why[0], place, why[1]) for place, talk in everywhere for turn in talk if (why := _line_fault(turn, about))),
+        *(
+            (why[0], place, why[1])
+            for place, talk in everywhere
+            for turn in talk
+            if not (turn.own and not any(turn.addresses)) and (why := _line_fault(turn, about))
+        ),
         *_voice_faults(talks, about),
         *_shared_faults(talks, about),
         *(fault for place, lines in ordered for fault in _one_voice(place, lines, about)),
         *_pitch_faults(talks, about, dist),
         *_phrase_rows(page, everywhere),
         *_take_faults([*conversations(page, by_playback=True), *ordered_takes, *printed, *nameless], about, register or {}),
-        *_repeat_faults(page, everywhere),
+        *_repeat_faults(page, everywhere, about),
     ]
 
 
