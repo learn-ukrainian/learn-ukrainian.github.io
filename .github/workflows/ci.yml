@@ -129,7 +129,7 @@ jobs:
       # producing ghcr.io/trufflesecurity/trufflehog@sha256:<digest>.
       # For a new release, update both digest pins together and re-scan
       # with scripts/audit/secret_scan_local.py tree.
-      - uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71 # action v3.100.1
+      - uses: trufflesecurity/trufflehog@1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821 # action v3.100.2
         with:
           image: ghcr.io/trufflesecurity/trufflehog@sha256
           version: "9c7a8325d43a4af2960d3f21d61a08981d8a1bf0542e007efa2e47097e386452"
@@ -242,7 +242,7 @@ jobs:
           fi
       - run: python3 scripts/audit/check_no_internal_ids.py --changed-vs-base origin/main
       # Same TruffleHog digest as the queue-metadata job.
-      - uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71 # action v3.100.1
+      - uses: trufflesecurity/trufflehog@1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821 # action v3.100.2
         with:
           image: ghcr.io/trufflesecurity/trufflehog@sha256
           version: "9c7a8325d43a4af2960d3f21d61a08981d8a1bf0542e007efa2e47097e386452"

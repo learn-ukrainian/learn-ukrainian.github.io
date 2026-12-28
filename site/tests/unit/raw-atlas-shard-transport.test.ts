@@ -1,5 +1,6 @@
 // @vitest-environment node
 
+import { execFileSync } from 'node:child_process';
 import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { get as getHttp } from 'node:http';
 import { createServer as createTcpServer } from 'node:net';
@@ -144,6 +145,17 @@ afterEach(async () => {
 });
 
 describe('raw Atlas shard transport', () => {
+  test('rejects an unverified Astro patch even within a supported minor release', () => {
+    // Isolate both the package metadata and the adapter's import-time check.
+    execFileSync(process.execPath, ['--input-type=module', '-e', `
+      import assert from 'node:assert/strict';
+      import { createRequire } from 'node:module';
+      const require = createRequire(import.meta.url);
+      require('./node_modules/astro/package.json').version = '7.5.999';
+      await assert.rejects(import('./plugins/astro-raw-atlas-preview.mjs'), /Unsupported Astro 7[.]5[.]999/);
+    `], { cwd: new URL('../../', import.meta.url) });
+  });
+
   test('logs EADDRINUSE through the single-argument integration logger API', async () => {
     const root = await mkdtemp(join(tmpdir(), 'raw-atlas-shard-transport-'));
     temporaryRoots.push(root);

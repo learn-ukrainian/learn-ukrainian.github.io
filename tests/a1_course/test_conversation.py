@@ -153,6 +153,23 @@ def test_two_playback_tables_in_one_part_can_use_separate_takes(tmp_path: Path) 
     assert len(take_faults(tmp_path, without_playback, "aabb")) == 1
 
 
+def test_a_button_below_its_table_limits_the_take_check_too(tmp_path: Path) -> None:
+    """With ``linesFirst`` two conversations of one part are taken for one, or two tables of one recording for two."""
+    first, second = (table(row("Olena", a, ASKS), row("Andrii", b, SAYS)) for a, b in ("ab", "cd"))
+
+    def below(name: str) -> str:
+        return playback_table(name).removesuffix(table())
+
+    apart = f"{first}{below('first')}<p>Later.</p>{second}{below('second')}"
+    shared = f"{first}<p>Then.</p>{second}{below('first')}"
+
+    def takes(body: str, letters: str) -> int:
+        return len(take_faults(tmp_path, f"<div data-lines-first><h2>At the door</h2>{body}</div>", letters))
+
+    assert [takes(apart, "aabb"), takes(apart, "abbb")] == [0, 1]
+    assert [takes(shared, "aaaa"), takes(shared, "aabb")] == [0, 1]
+
+
 def test_a_playback_table_cannot_mix_takes(tmp_path: Path) -> None:
     """A conversation with a playback button still fails when its rows come from different takes."""
     body = playback_table("first", row("Olena", "a", ASKS), row("Andrii", "b", SAYS))
