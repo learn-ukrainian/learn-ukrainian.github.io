@@ -2138,6 +2138,58 @@ def test_step_ordering_refuses_step_done_before_earlier_needed_step(tmp_path: Pa
     assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
 
 
+def test_step_ordering_refuses_judging_or_repair_step_at_same_time_as_needed_step() -> None:
+    """Defect class: a reading, check, repair or publication step at the same time as the text or step it needs passes."""
+    workflow = {
+        "steps": [
+            {"id": "sources", "title": "Sources", "required_for_publish": True, "needs": [], "proof": {"kind": "file"}},
+            {"id": "edit", "title": "Edit", "required_for_publish": True, "needs": ["sources"], "proof": {"kind": "file"}},
+            {"id": "teacher_read", "title": "Teacher read", "required_for_publish": True, "needs": ["edit"], "proof": {"kind": "teacher_read"}},
+            {"id": "review_of_record", "title": "Review", "required_for_publish": True, "needs": ["teacher_read"], "proof": {"kind": "github_verdict"}},
+            {"id": "publish", "title": "Publish", "required_for_publish": True, "needs": ["review_of_record"], "proof": {"kind": "json_field"}},
+        ]
+    }
+    base = {
+        "sources": "2026-12-26T01:00:00Z",
+        "edit": "2026-12-26T01:00:00Z",
+        "teacher_read": "2026-12-26T02:00:00Z",
+        "review_of_record": "2026-12-26T03:00:00Z",
+        "publish": "2026-12-26T04:00:00Z",
+    }
+    assert tr.validate_step_order(workflow, base, page="bio/story") == []
+
+    # A teacher reading at the same time as the edit fails, as do review_of_record and publish.
+    for step_id, dep in (("teacher_read", "edit"), ("review_of_record", "teacher_read"), ("publish", "review_of_record")):
+        faults = tr.validate_step_order(workflow, {**base, step_id: base[dep]}, page="bio/story")
+        assert any(
+            f"step '{step_id}'" in f and f"at the same time as earlier needed step '{dep}'" in f for f in faults
+        ), (step_id, dep, faults)
+
+    # Every A1 judging, repair, publication and owner-reading step still refuses an equal timestamp.
+    a1_workflow = json.loads(tr.workflow_path_for_page("a1/lesson-01").read_text())
+    a1_times = {step["id"]: f"2026-12-26T{hour:02d}:00:00Z" for hour, step in enumerate(a1_workflow["steps"])}
+    assert tr.validate_step_order(a1_workflow, a1_times, page="a1/lesson-01", needs_owner=True) == []
+    for step_id, dep in (
+        ("sound", "write"),
+        ("teacher_read", "write"),
+        ("ukrainian_check", "teacher_read"),
+        ("teacher_repairs", "ukrainian_check"),
+        ("teacher_repairs", "edit"),
+        ("teacher_reread", "teacher_repairs"),
+        ("teacher_reread", "edit"),
+        ("final_read", "teacher_reread"),
+        ("final_read", "sound"),
+        ("publish", "final_read"),
+        ("owner_read", "publish"),
+    ):
+        faults = tr.validate_step_order(
+            a1_workflow, {**a1_times, step_id: a1_times[dep]}, page="a1/lesson-01", needs_owner=True
+        )
+        assert any(
+            f"step '{step_id}'" in f and f"at the same time as earlier needed step '{dep}'" in f for f in faults
+        ), (step_id, dep, faults)
+
+
 def test_prepare_page_txt_includes_all_paginated_exercise_items(tmp_path: Path) -> None:
     """Defect class: page.txt given to the teacher shows only item 1 of a paginated exercise and hides later items."""
     repo = tmp_path / "repo"

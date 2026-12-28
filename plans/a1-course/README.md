@@ -280,8 +280,12 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
 
 **One take.** In a conversation of two or more turns, each computer line comes from the same raw take.
-Cut at the pauses between turns. A button that repeats a line uses its file. A human recording needs
+Cut at the pauses between turns. A button that repeats a line uses its file. If only computer voices say the
+line in the conversations of the page, the button may also play a recording by a person. A human recording needs
 no row in the register. A learner repeating the partner’s file keeps the partner’s pitch.
+
+**A file that nothing plays.** Each file in a lesson’s sound folder is played by that lesson or by the built page of
+another one, so check after a build of the whole site.
 
 **Older editions.** Each row of `KNOWN_FAULTS` in `scripts/a1_course/conversation.py` gives the day,
 reason, counts by rule and edition printed in the footer. The check prints each fault. One more stops
@@ -532,4 +536,5 @@ lines; in an `order` exercise it comes only after the learner has found the righ
 The single-take check follows that button. Two tables in one part can use separate takes or share one.
 Without whole-conversation playback, the check groups table lines by part as before.
 For a speaking exercise, #14959 passes the lesson's `conversation` setting through to the rendered
-`DialogueBox`. The single-take check skips a talk when that rendered setting is `false`.
+`DialogueBox`. The single-take check skips a talk when that rendered setting is `false`. The lines of the speaker
+“You” may be silent there, because the learner says them. Every other line still needs its recording.
