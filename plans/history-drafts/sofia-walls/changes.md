@@ -76,3 +76,7 @@ Notes 29–62 are now 28–61, because one note left the text. The table uses th
 From the same sweep, «і» between a vowel and a consonant became «й» in four places (§ 24, point 2.2): «Андрійовича й дочка», «мармуру й кістяк», «в суді й два», «абетками й птах». The map's caption no longer says that all twelve places are in the story.
 
 Browser check of the changed page, Chromium, one-file build, 1440 and 390 px: no sideways scrolling, 18 of 18 pictures loaded, no outside request, no error, no axe violation. All 20 map stops open their cards, and 14 lead back to the story. Stop 4 was also opened from the keyboard. The changed parts were looked at in both widths.
+
+## Cover replacement (28 December 2026, #15047)
+
+Replaced the borrowed Saint Onuphrius cover with a photograph of Saint Sophia’s Cathedral in Kyiv (`cover.jpg`, 1600×1000, cropped 16:10 from top and scaled from Rbrechko’s 4800×3603 CC BY-SA 4.0 photograph on Wikimedia Commons). Saint Onuphrius remains in section «Золотавий пустельник» where his fresco and inscription 88 are explained. No reader text outside the cover, alternative text, caption and version line changed.
