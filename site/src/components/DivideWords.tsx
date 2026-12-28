@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { isA1ActivityPage, useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import { toGraphemes } from './graphemes';
-import SayWord, { AnswerSound, type ItemSound } from './SayWord';
+import { FeedbackSound, Spoken, withRecordings } from './Spoken';
+import SayWord, { type ItemSound } from './SayWord';
 
 /** Characters treated as a syllable break inside an `answer` string. */
 const SPLIT_MARKER = /^[-\s·]$/;
@@ -58,7 +59,7 @@ interface DivideWordsProps {
  * Learner taps between letters to insert hyphens, then checks.
  * Ukrainian textbook exercise pattern (МійКлас Grade 5).
  */
-export default function DivideWords({ instruction, items, isUkrainian: bakedIsUkrainian }: DivideWordsProps) {
+function DivideWords({ instruction, items, isUkrainian: bakedIsUkrainian }: DivideWordsProps) {
   const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian, true);
   const headerLabel = isUkrainian ? 'Поділи на склади' : 'Divide into Syllables';
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -163,7 +164,7 @@ export default function DivideWords({ instruction, items, isUkrainian: bakedIsUk
 
       {instruction && (
         <div className={styles.instruction}>
-          <p>{instruction}</p>
+          <p><Spoken text={instruction} choices={items.map(({ word }) => word)} /></p>
         </div>
       )}
 
@@ -248,12 +249,12 @@ export default function DivideWords({ instruction, items, isUkrainian: bakedIsUk
               : `❌ ${isUkrainian ? 'Правильно:' : 'Correct answer:'} ${current.answer}`}
           </p>
           {current.hint && (
-            <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem' }}>{current.hint}</p>
+            <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem' }}><Spoken text={current.hint} /></p>
           )}
           {current.explanation && (
-            <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem' }}>{current.explanation}</p>
+            <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem' }}><Spoken text={current.explanation} /></p>
           )}
-          <AnswerSound sounds={current.sound} />
+          <FeedbackSound sounds={current.sound} above={[current.explanation]} />
         </div>
       )}
 
@@ -274,3 +275,5 @@ export default function DivideWords({ instruction, items, isUkrainian: bakedIsUk
     </div>
   );
 }
+
+export default withRecordings(DivideWords);

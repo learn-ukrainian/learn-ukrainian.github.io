@@ -28,6 +28,7 @@ CARD = {"upper": "К", "lower": "к", "key_word": "ка́ва", "note": "coffee"
 def _made_up_pages_have_no_known_gaps(monkeypatch: pytest.MonkeyPatch) -> None:
     """The pages here carry the number of a real lesson, but not its gaps."""
     monkeypatch.setattr("scripts.a1_course.lesson.KNOWN_GAPS", {})
+    monkeypatch.setattr("scripts.a1_course.conversation.KNOWN_FAULTS", {})
 
 
 def said(text: str) -> dict:
@@ -157,7 +158,7 @@ def run(
         (tmp_path / "lesson-01/receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
     course = SimpleNamespace(table={"lessons.tsv": [row], "words.tsv": table}.__getitem__, LETTERS=["маотук"])
     places = ["--dist", str(tmp_path / "dist"), "--data", str(tmp_path / "data"), "--receipt-dir", str(tmp_path)]
-    names = [] if whole else ["sound_faults", "lesson_faults", "link_faults"]  # they have own tests
+    names = [] if whole else ["sound_faults", "lesson_faults", "conversation_faults", "link_faults"]  # they have own tests
     elsewhere = {name: lambda *_: [] for name in names}
     with patch.multiple(check, tables=lambda: course, **elsewhere):
         code = check.main(places)
@@ -434,6 +435,13 @@ def test_the_command_checks_sound_and_links(tmp_path: Path, capsys: pytest.Captu
     assert code == 1
     assert f"{SOUND}: the file is not on the site" in out
     assert "nobody has opened https://www.youtube.com/watch?v=hvB3VpcR3ZE" in out
+
+
+def test_the_command_checks_the_conversations(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: the check of the conversations exists, but the command does not use it."""
+    silent = {"DialogueBox": {**PARTS["DialogueBox"], "exchanges": [{"text": "До́брий день!", "translationEn": "Hello!"}]}}
+    code, out = run(tmp_path, capsys, lesson(PARTS | silent, letters=ALL_LETTERS), whole=True)
+    assert (code, "DialogueBox: “До́брий день!” has no recording" in out) == (1, True), out
 
 
 def test_the_command_prints_each_word_without_a_recording(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

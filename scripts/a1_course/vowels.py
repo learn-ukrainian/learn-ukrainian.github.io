@@ -46,7 +46,7 @@ OTHER_WORD, ODD = 3.0, 0.7  # the same for quite another word, for each letter
 OTHER_STRESS = 2.0  # the same for the word with its stress on another vowel; never sure enough to stop a lesson
 SAME, CLOSE = 0.6, 1.0  # Bark: “и” within the speaker's own “і”, and so near that a learner may take it for “і”
 # The middle of the stressed “і” of the people whose recordings the course uses: 28, 44, 8, 4, 8 and 4 words. Then the
-# three Google voices of the course, from their recordings for lessons 10 to 14: 24, 18 and 16 words.
+# three Google voices measured in lessons 10 to 14: 24, 18 and 16 words. For a new voice, use its own recordings in centres.
 VOICES = {
     "halia": (3.02, 15.02),
     "anna": (3.36, 14.64),
@@ -420,7 +420,7 @@ def misheard_sound(word: str, fact: dict[str, Any]) -> bool:
 
 
 def judge(
-    text: str, fact: dict[str, Any], centre: tuple[float, float] | None, computer: bool = False
+    text: str, fact: dict[str, Any], centre: tuple[float, float] | None, computer: bool = False, *, speaker: str | None = None
 ) -> tuple[list[str], list[str]]:
     """What is wrong with a recording, and what a person must listen to. ``MISHEARD`` settles a doubt about the stress,
     ``MISHEARD_SOUND`` one about a sound, ``NEAR_Y`` one about an “и” beside “й”. A ``computer`` voice often ends fast,
@@ -438,7 +438,7 @@ def judge(
     elif (fact["by"] > UNSURE or fact["away"] > ODD) and not misheard_sound(word, fact):
         (wrong if sure(fact) else doubtful).append(f"says “{sounds_like(fact)}”, not “{word}”")
     if centre is None and not wrong and not doubtful and "и" in word:
-        doubtful.append(f"no measured і for the speaker of “{word}”")
+        doubtful.append(f"no measured і for {speaker or 'the speaker'} of “{word}”")
     for i, *vowel in fact["vowels"] if centre else []:
         if word[i] != "и" or (distance := _distance(vowel, centre or vowel)) >= CLOSE:
             continue
@@ -521,7 +521,7 @@ def _rank(source: str) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    from scripts.a1_course.sound import COMPUTER_SOURCES, measure, recording_faults
+    from scripts.a1_course.sound import COMPUTER_SOURCES, measure, median_loudness, recording_faults
 
     parser = argparse.ArgumentParser(
         description="Listen to a plain list of recordings and say which do not clearly say their word.",
@@ -566,11 +566,11 @@ def main(argv: list[str] | None = None) -> int:
                 out.write(json.dumps({"key": key, **fact}, ensure_ascii=False) + "\n")
     # The cache holds model answers. Measure even cached takes so older lists get today's checks.
     facts = [known[key] | measure(path) for key, (path, *_) in zip(keys, rows, strict=True)]
-    loudness = statistics.median([fact["loudness"] for fact in facts] or [0])
+    loudness = median_loudness(facts)
     middle = centres((speaker, text, fact) for (_, text, speaker, _), fact in zip(rows, facts, strict=True))
     results = []
     for (path, text, speaker, source), fact in zip(rows, facts, strict=True):
-        wrong, doubtful = judge(text, fact, middle.get(speaker), source in COMPUTER_SOURCES)
+        wrong, doubtful = judge(text, fact, middle.get(speaker), source in COMPUTER_SOURCES, speaker=speaker)
         wrong.extend(recording_faults(fact, loudness))
         results.append((2 if wrong else 1 if doubtful else 0, _rank(source), path, text, "; ".join(wrong + doubtful)))
     best: dict[str, tuple[int, int, Path, str, str]] = {}

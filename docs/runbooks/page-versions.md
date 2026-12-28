@@ -88,6 +88,10 @@ discards the draft without listing it as a former public edition.
 .venv/bin/python -m scripts.review.teacher_read check --no-dist --base-ref origin/main
 ```
 
+For an A1 lesson, restore both `plans/a1-course/lessons/lesson-NN/voices.tsv`
+and `site/tests/unit/a1-lesson-NN.test.tsx` from the commit before the edition
+you are withdrawing in the same pull request.
+
 Stop on any error. Never restore withdrawn audio or add an entry to
 `before-check.json`. For a public life or history lesson whose pre-check
 entry has retired, the teacher check uses the former 0.9 on the base branch.
