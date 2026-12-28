@@ -20,5 +20,11 @@
   "recorded_at": "2026-12-28T17:30:47Z",
   "task": [
     "cto-coverteach1"
-  ]
+  ],
+  "step_timestamps": {
+    "final_read": "2026-12-28T19:14:22Z"
+  },
+  "verdicts": {
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/15047#issuecomment-8161407315"
+  }
 }
