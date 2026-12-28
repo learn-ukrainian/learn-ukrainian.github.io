@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 2400" stroke-linecap="round" stroke-linejoin="round">
+<rect width="2400" height="2400" fill="#8cc6c4"/><path d="M0 760Q700 660 1350 760T2400 700V2400H0Z" fill="#bcd9bd"/><path d="M0 1080Q800 960 1500 1070T2400 1010V2400H0Z" fill="#f5dfa3"/><path d="M0 1420Q900 1310 1500 1400T2400 1350V2400H0Z" fill="#f2bd76"/>
+<g id="sun"><circle cx="640" cy="1080" r="230" fill="#ffe9b0" opacity=".55"/><circle cx="640" cy="1080" r="140" fill="#fff1cf"/></g>
+<g id="clouds" fill="#fff1cf"><path d="M1500 620Q1720 560 1880 600T2240 560Q2060 680 1500 650ZM150 520Q360 450 520 500T860 470Q700 590 150 560Z"/></g>
+</svg>
