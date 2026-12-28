@@ -10,7 +10,7 @@ import pytest
 
 from scripts.a1_course import conversation
 from scripts.a1_course.page import Page
-from scripts.a1_course.sound import GEMINI, RATE
+from scripts.a1_course.sound import ANNA, COMMONS, GEMINI, RATE
 from tests.a1_course.test_check import island
 from tests.a1_course.test_lesson import NEW, built, button, play, row
 
@@ -80,6 +80,26 @@ def test_the_whole_conversation_uses_one_take_and_repeats_its_file(tmp_path: Pat
     assert check() == ["repeat"]
 
 
+@pytest.mark.parametrize(
+    ("in_talk", "beside", "repeats"),
+    [
+        (GEMINI, ANNA, False),
+        (GEMINI, GEMINI, True),
+        (GEMINI, "", True),  # nobody knows who speaks
+        (ANNA, COMMONS, True),
+        (ANNA, GEMINI, True),
+    ],
+)
+def test_a_person_may_say_a_phrase_that_only_a_computer_says_in_the_talk(
+    in_talk: str, beside: str, repeats: bool, tmp_path: Path
+) -> None:
+    """Defect class: a good recording by a person is refused beside a computer conversation, or a phrase has two computer
+    recordings or the voices of two people."""
+    body = table(row("Staff", "a", ASKS), row("Guest", "b", SAYS)) + button("c", ASKS)
+    about = {"a": said(ASKS, "one", source=in_talk), "b": said(SAYS, "two", source=ANNA), "c": said(ASKS, "three", source=beside)}
+    assert ("repeat" in [rule for rule, _ in rules(tmp_path, body, **about)]) is repeats
+
+
 def playback_table(name: str, *rows: str) -> str:
     sound = play(name, f"{ASKS} {SAYS}")
     whole = f'<button data-whole data-say="{sound["url"]}">Play the conversation</button>'
@@ -113,6 +133,23 @@ def test_two_playback_tables_in_one_part_can_use_separate_takes(tmp_path: Path) 
     assert len(take_faults(tmp_path, without_playback, "aabb")) == 1
 
 
+def test_a_button_below_its_table_limits_the_take_check_too(tmp_path: Path) -> None:
+    """With ``linesFirst`` two conversations of one part are taken for one, or two tables of one recording for two."""
+    first, second = (table(row("Olena", a, ASKS), row("Andrii", b, SAYS)) for a, b in ("ab", "cd"))
+
+    def below(name: str) -> str:
+        return playback_table(name).removesuffix(table())
+
+    apart = f"{first}{below('first')}<p>Later.</p>{second}{below('second')}"
+    shared = f"{first}<p>Then.</p>{second}{below('first')}"
+
+    def takes(body: str, letters: str) -> int:
+        return len(take_faults(tmp_path, f"<div data-lines-first><h2>At the door</h2>{body}</div>", letters))
+
+    assert [takes(apart, "aabb"), takes(apart, "abbb")] == [0, 1]
+    assert [takes(shared, "aaaa"), takes(shared, "aabb")] == [0, 1]
+
+
 def test_a_playback_table_cannot_mix_takes(tmp_path: Path) -> None:
     """A conversation with a playback button still fails when its rows come from different takes."""
     body = playback_table("first", row("Olena", "a", ASKS), row("Andrii", "b", SAYS))
@@ -129,6 +166,30 @@ def test_a_talk_can_explicitly_opt_out_of_the_take_check(tmp_path: Path) -> None
     assert len(take_faults(tmp_path, island("DialogueBox", {"exchanges": exchanges}), "aabb")) == 1
     body = island("DialogueBox", {"exchanges": exchanges, "conversation": False})
     assert take_faults(tmp_path, body, "aabb") == []
+
+
+def role_play(*lines: tuple[str, str, str], **props: bool) -> str:
+    exchanges = [{"speaker": who, "text": text, "audioUrl": play(name, "")["url"] if name else ""} for who, name, text in lines]
+    return island("DialogueBox", {"exchanges": exchanges, **props})
+
+
+def test_the_learner_says_their_own_lines_in_a_role_play(tmp_path: Path) -> None:
+    """Defect class: a role-play is refused because nobody recorded the line that the learner says."""
+    lines = (("Olena", "a", ASKS), ("You", "", SAYS))
+    assert rules(tmp_path, role_play(*lines, conversation=False), a=said(ASKS)) == []
+
+
+def test_every_other_line_needs_its_recording(tmp_path: Path) -> None:
+    """Defect class: the allowance for a role-play hides a silent partner, a wrong recording of the learner's line, or a
+    silent line of the learner in another conversation under the same heading."""
+    silent_line = [("silent", "“Це я!” has no recording")]
+    partner = role_play(("You", "a", ASKS), ("Olena", "", SAYS), conversation=False)
+    assert rules(tmp_path, partner, a=said(ASKS)) == silent_line
+    half = role_play(("Olena", "a", ASKS), ("You", "b", SAYS), conversation=False)
+    assert [rule for rule, _ in rules(tmp_path, half, a=said(ASKS), b=said("Це", PUCK))] == ["part"]
+    lines = (("Olena", "a", ASKS), ("You", "", SAYS))
+    both = f"<h3>Exercise 1. Talk</h3>{role_play(*lines, conversation=False)}{role_play(*lines)}"
+    assert rules(tmp_path, both, a=said(ASKS)) == silent_line
 
 
 def test_an_order_with_whole_playback_checks_takes_without_a_question(tmp_path: Path) -> None:

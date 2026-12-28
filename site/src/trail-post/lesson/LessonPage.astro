@@ -26,7 +26,7 @@ const parts = lesson.parts.map((part, index) => ({ ...part, mark: part.mark ?? A
 const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId(mark)}`;
 ---
 <TrailPostA1Frame title={lesson.title} description={lesson.description} currentPath={path} isCourse spriteOrnaments={parts.map(({ mark }) => mark)}>
-  <div class="tp-lesson" data-a1-lesson={lesson.number} data-every-word-aloud={aloud && ''}>
+  <div class="tp-lesson" data-a1-lesson={lesson.number} data-every-word-aloud={aloud && ''} data-lines-first={lesson.linesFirst && ''}>
     <div class="tp-wrap"><NextPage pages={pages} entrance={entrance} compact /></div>
     <header class="cover">
       <div class="tp-wrap cover-in">
@@ -72,7 +72,7 @@ const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId
           <section id={id}>
             <div class="part" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 64 64"><use href={symbol(mark)} /></svg></span></div>
             <h2><span>{index + 1}.</span> {title}</h2>
-            {blocks.map((block) => <LessonBlock block={block} sounds={sounds} aloud={aloud} number={numbers.get(block)} />)}
+            {blocks.map((block) => <LessonBlock block={block} sounds={sounds} aloud={aloud} number={numbers.get(block)} linesFirst={lesson.linesFirst} />)}
           </section>
         ))}
         <NextPage pages={pages} entrance={entrance}>

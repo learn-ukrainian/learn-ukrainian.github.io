@@ -212,16 +212,57 @@ def test_each_speaker_is_judged_by_their_own_voice() -> None:
     assert not {"Olia", None} & middle.keys()  # one word is too little to know a voice
 
 
+def test_a_listener_can_settle_only_the_vowel_they_confirmed() -> None:
+    text = "Три, два, оди́н! А де кіт? Він там!"
+    reference = centres([("computer-Leda and computer-Gacrux", text, {"vowels": []})])
+    middle = reference["computer-Leda and computer-Gacrux"]
+    heard = says(
+        letters(text),
+        sha256="d0e4cdb45417818fbbb4ecc823f7c07f0f30ea5296c159cdf883aa5718132024",
+        vowels=[[2, 3.88, 15.24], [10, 4.28, 13.32]],
+    )
+    notes: list[str] = []
+    assert judge(text, heard, middle, computer=True, notes=notes) == ([], [])
+    assert len(notes) == 1
+    assert judge(text, heard | {"sha256": "0" * 64}, middle, computer=True)[1]
+    assert judge(text, heard | {"vowels": [[2, 3.88, 15.24], [10, 3.88, 15.24]]}, middle, computer=True)[1]
+
+
+def test_an_unwritten_vowel_still_needs_its_own_listening_proof(monkeypatch: pytest.MonkeyPatch) -> None:
+    recording = "1" * 64
+    monkeypatch.setitem(vowels.MISHEARD_SOUND, recording, ("и", ""))
+    heard = says("", sha256=recording, vowels=[[0, 4.03, 12.57]])
+    assert judge("и", heard, HALIA) == ([], [])
+    assert judge("и", heard | {"sha256": "2" * 64}, HALIA)[0]
+    assert judge("и", heard | {"said": "і", "instead": "і", "by": 8.0}, HALIA)[0]
+
+
+def test_a_whole_end_proof_belongs_to_the_file_and_its_fade(monkeypatch: pytest.MonkeyPatch) -> None:
+    recording = "1" * 64
+    monkeypatch.setattr(vowels, "WHOLE_ENDS", {recording: ("о", 40)}, raising=False)
+    heard = says("о", sha256=recording, fall_ms=40, rest_ms=140)
+    notes: list[str] = []
+    assert judge("о", heard, HALIA, computer=True, notes=notes) == ([], [])
+    assert len(notes) == 1
+    assert judge("о", heard | {"sha256": "2" * 64}, HALIA, computer=True)[1]
+    assert judge("о", heard | {"fall_ms": 20}, HALIA, computer=True)[1]
+    assert judge("о", heard | {"said": "е", "instead": "е", "by": 8.0}, HALIA, computer=True)[0]
+
+
 def test_each_google_voice_of_the_course_is_known_without_words_of_its_own() -> None:
     """Defect class: a lesson with few lines of a Google voice sends each of its sentences with “и” to a person."""
-    assert {"computer-Leda", "computer-Zephyr", "computer-Puck"} <= centres([]).keys()
+    assert {"computer-Leda", "computer-Zephyr", "computer-Puck", "computer-Gacrux", "computer-Sulafat"} <= centres([]).keys()
 
 
 def test_an_unmeasured_voice_is_named_in_the_doubt_about_a_vowel() -> None:
     """Defect class: a listener cannot tell whose vowel needs measuring, or a new voice borrows another's values."""
-    speaker = "computer-Gacrux"
-    wrong, doubtful = judge("дим", fact("дим", "дим"), centres([]).get(speaker), computer=True, speaker=speaker)
-    assert not wrong and len(doubtful) == 1 and speaker in doubtful[0]
+    for speaker in ("computer-Kore", "computer-Leda and computer-Puck and computer-Kore"):
+        # Even three stressed і in mixed audio cannot establish whose і they are.
+        text = "Ні. Ні. Ні. Ми."
+        heard = fact(letters(text), text, vowels=[[1, 3.2, 15.6], [4, 3.1, 15.7], [7, 3.0, 15.2], [10, 4.4, 13.74]])
+        middle = centres([(speaker, text, heard)] if " and " in speaker else [])
+        wrong, doubtful = judge(text, heard, middle.get(speaker), computer=True, speaker=speaker)
+        assert not wrong and len(doubtful) == 1 and speaker in doubtful[0]
 
 
 def test_only_words_that_differ_in_a_near_sound_are_a_pair() -> None:
