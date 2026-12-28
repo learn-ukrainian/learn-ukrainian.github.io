@@ -25,9 +25,10 @@ The approved plan stays as it is. These are the decisions made while writing the
 
 ## Sound
 
-One word stays without a recording, столи́ця. The reason is in `voices.tsv`. A better recording by a person would be welcome, and the lesson works without it.
-One line stands in print until a new take is there, Її́ зва́ти Оле́на. The computer voice puts the stress of Оле́на on the first syllable. The line is in the table under the photograph and in exercise 6. The instruction of that exercise no longer promises a sound for each line, so it is true with the recording and without it.
-Whole lines that no person has recorded are read by three voices of Google Gemini. Leda is Olena, Mariia and the storyteller, Zephyr is Nina and a second woman, and Puck is Andrii and the other men. No recording is joined from two.
+Every Ukrainian word and phrase on the page has one whole recording. The six conversations are recorded in one take each, and the lines are cut from that take.
+People read most single words. Five words are read by a computer voice, and `voices.tsv` gives the reason for each.
+Leda is Olena and also reads single words. Gacrux is Nina, Puck is Andrii and the friend outside, Sulafat is the woman with the round glasses, and Zephyr is the visitor with the blank badge.
+Nina’s two lines at the photograph are one take. They have no button “Play the conversation”, because only Nina speaks.
 
 ## Decisions after the readings
 
@@ -61,5 +62,30 @@ The final reading asked for one change and named three matters of taste.
 | До́брого ра́нку! and До́брий ве́чір! could stand among the words to use. | Declined. The plan lists ра́нок and ве́чір, and part 4 teaches both greetings. |
 | “(“This is a woman I know.”).” ends with two full stops. | Left for the next edition. The first belongs to the quoted sentence. |
 | The lines of exercise 3 could carry the numbers 1 to 4. | Left for the next edition. The instruction says that they follow scenes 1 to 4. |
+
+## Draft of 1.1
+
+| Where | Before | After |
+| --- | --- | --- |
+| At the desk, first table | «Ні́на Ковале́нко?» — Nina Kovalenko? | «Ні́на Ковале́нко?» — Nina Kovalenko? (He holds out her badge.) |
+| At the desk, first table | «Так, дя́кую!» — Yes, thank you! | «Так, дя́кую!» — Yes, thank you! (She takes it.) |
+| Two ways to ask, first table | One row of the woman: «Приві́т!» «Як тебе́ зва́ти?» — Hi! What’s your name? | Two rows of the woman: «Приві́т!» — Hi! and «Як тебе́ зва́ти?» — What’s your name? |
+| Two ways to ask, first table | The table ends with «Ду́же приє́мно!» — Nice to meet you! | One more line of the woman follows: «Мене́ зва́ти Ні́на.» — My name is Nina. |
+| Hello and goodbye, table | One row of the friend: «Приві́т!» «Як спра́ви?» — Hi! How are you? | Two rows of the friend: «Приві́т!» — Hi! and «Як спра́ви?» — How are you? |
+| Hello and goodbye, table | One row of Olena: «Приві́т!» «Норма́льно, дя́кую!» — Hi! Fine, thank you! Then the friend says goodbye. | Three rows of Olena: «Приві́т!» — Hi!, «Норма́льно, дя́кую!» — Fine, thank you! and «А ти як?» — And you? The friend answers «До́бре!» — Fine! |
+| Hello and goodbye, table | «Бува́й!» — Bye! | «Бува́й!» — Bye! (He waves and hurries off.) |
+| Who’s in the photograph?, first table | «Її́ зва́ти Оле́на.» stands in print, «Його́ зва́ти Андрі́й.» has a button. Nobody is named as the speaker. | Both lines have a button, and Nina is named as the speaker. |
+| Who’s in the photograph? | Olena chooses the second, because she only knows Andrii from the course. Then he points to her in the picture. «Це моя́ знайо́ма.» (“This is a woman I know.”). Two words change when he talks about a woman. | Olena chooses the second, because she only knows Andrii from the course. Then he says the same about her. A table follows. Olena: «Це мій знайо́мий.» — This is a man I know. (She points to Andrii in the picture.) Andrii: «Це моя́ знайо́ма.» — This is a woman I know. (He points to Olena.) After it: Two words change when he talks about a woman. |
+| Who’s in the photograph? | «Ду́же приє́мно!» (“Nice to meet you!”) says Nina. «Я ду́же ра́дий!» (“I’m very glad!”) answers Andrii. | A table. Nina: «Ду́же приє́мно!» — Nice to meet you! Andrii: «Я ду́же ра́дий!» — I’m very glad! |
+| Who’s in the photograph? | Ра́дий means “glad” when a man says it about himself. | When a man says he’s glad, the word is ра́дий. (The dictionary now holds the word itself, and one word has one English meaning on a page.) |
+| Words to understand | «Це мій знайо́мий.» — знайо́мий — a man you know | «знайо́мий» — a man you know |
+| Words to understand | «Це моя́ знайо́ма.» — знайо́ма — a woman you know | «знайо́ма» — a woman you know |
+| Words to understand | «Я ду́же ра́дий!» — ра́дий — glad (a man speaking) | «ра́дий» — glad (a man speaking) |
+| Six conversations | Each line had its own button. | The button “Play the conversation” stands above each table as well. |
+| Every text, also in the answers | A word had a button where the writer put one. | Each Ukrainian word and phrase has one. An answer gets it after the learner has chosen. |
+| Credits | Tohaomg reads мо́ре. Three computer-made voices, called Leda, Zephyr and Puck, read some of the sentences. | UnconcernedCape reads вас, тебе́ and мене́, and Andriana reads Ковале́нко. Five computer-made voices read the conversations and some of the words and sentences. The page says who is who. |
+
+The woman with the round glasses now gives her name by the coffee machine. So the learner knows that she is a Nina before she reads the other Nina’s badge.
+The friend at the fence is asked back, and his answer closes the talk before the goodbye.
 
 Questions for the owner: none

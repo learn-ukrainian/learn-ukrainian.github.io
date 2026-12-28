@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import FillIn from '@site/src/components/FillIn';
@@ -90,38 +92,45 @@ test('a goodbye that fits everyone cannot be marked wrong for a friend', () => {
   expect(toFriend.filter(option => goodbyes.includes(option.text)).map(option => option.correct)).toEqual([true]);
 });
 
-test('a computer-made voice reads whole sentences, never a loose word', () => {
-  const lines = Object.values(recordings).filter(({ voice }) => voice.startsWith('computer-'));
-  expect(lines.length).toBeGreaterThan(0);
-  for (const { uk } of lines) expect(uk).toMatch(/^\p{Lu}.*[.?!]$/u);
+test('a computer-made voice reads no loose word without a reason in voices.tsv', () => {
+  const reasons = readFileSync(resolve(__dirname, '../../../plans/a1-course/lessons/lesson-10/voices.tsv'), 'utf8').split('\n').map(row => row.split('\t')[0]);
+  const loose = Object.entries(recordings).filter(([, { uk, voice }]) => voice.startsWith('computer-') && !/\s|[.?!]$/.test(uk)).map(([key]) => key);
+  expect(loose.length).toBeGreaterThan(0);
+  for (const key of loose) expect(reasons).toContain(key);
 });
 
-test('in a conversation nobody changes the voice and two people never share one', () => {
-  let conversations = 0;
-  for (const block of lesson.parts.flatMap(part => part.blocks)) {
-    if (!('table' in block)) continue;
-    const voices = new Map<string, Set<string>>();
-    let speaker = '';
-    for (const [name, line] of block.table) {
-      speaker = name || speaker;
-      if (!/^(Nina|Olena|Andrii|Mariia|Woman|Friend|Visitor)$/.test(speaker)) continue;
-      for (const [, key] of line.matchAll(/\{([\w-]+)\}/g)) {
-        voices.set(speaker, (voices.get(speaker) ?? new Set()).add(recordings[key as keyof typeof recordings].voice));
-      }
-    }
-    if (voices.size > 1) conversations += 1;
-    const all = [...voices.values()].flatMap(set => [...set]);
-    expect(all).toHaveLength(voices.size);
-    expect(new Set(all).size).toBe(voices.size);
-    for (const name of ['Andrii', 'Friend']) if (voices.has(name)) expect([...voices.get(name)!]).toEqual(['computer-Puck']);
+/** The rows of a table in which somebody speaks, each with the one recording that its button plays. */
+const turns = (table: string[][]) => table.flatMap(([speaker, cell]) => {
+  const spoken = /^\{([\w-]+)\}$/.exec(cell);
+  return spoken ? [{ speaker, ...recordings[spoken[1]] }] : [];
+});
+const tables = blocks.flatMap(block => 'table' in block ? [block] : []);
+
+test('in the whole lesson nobody changes the voice, and two people of one conversation never share one', () => {
+  const cast: Record<string, string> = { Nina: 'Gacrux', Olena: 'Leda', Andrii: 'Puck', Friend: 'Puck', Woman: 'Sulafat' };
+  const talks = tables.map(({ table }) => turns(table)).filter(talk => talk.length);
+  expect(talks).toHaveLength(7);
+  for (const talk of talks) {
+    for (const { speaker, voice } of talk) expect(voice, speaker).toBe(`computer-${cast[speaker]}`);
+    expect(new Set(talk.map(({ voice }) => voice)).size).toBe(new Set(talk.map(({ speaker }) => speaker)).size);
   }
-  expect(conversations).toBeGreaterThan(0);
 });
 
-test('a matching exercise cannot promise a sound for a line that stands in print', () => {
+test('the button of a conversation cannot promise other lines or voices than its table shows', () => {
+  const played = tables.filter(({ conversation }) => conversation);
+  expect(played).toHaveLength(6);
+  for (const { conversation, table } of played) {
+    const talk = turns(table);
+    expect(talk).toHaveLength(table.length);
+    expect(conversation!.text).toBe(talk.map(({ uk }) => uk).join(' '));
+    const take = recordings[/([\w-]+)\.mp3$/.exec(conversation!.url)![1]];
+    expect(take.uk).toBe(conversation!.text);
+    expect(take.voice).toBe([...new Set(talk.map(({ voice }) => voice))].join(' and '));
+  }
+});
+
+test('a tile to tap cannot stay silent', () => {
   const matches = tasks.flatMap(task => task.kind === 'match' ? [task] : []);
   expect(matches).toHaveLength(2);
-  const silent = matches.map(task => task.pairs.filter(pair => !task.sounds[pair.left]).map(pair => pair.left));
-  expect(silent).toEqual([[], ['Її́ зва́ти Оле́на.']]);
-  for (const [i, task] of matches.entries()) if (silent[i].length) expect(task.instruction).not.toMatch(/hear|listen/i);
+  for (const { pairs, sounds } of matches) expect(pairs.filter(({ left }) => !sounds?.[left])).toEqual([]);
 });

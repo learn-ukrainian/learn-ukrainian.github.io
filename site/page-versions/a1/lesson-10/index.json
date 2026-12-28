@@ -2,10 +2,18 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-10",
   "selected": {
-    "version": "0.9",
-    "date": "2026-12-27",
-    "change": "First edition of this lesson.",
-    "sha256": "7d227c14d999e31dcb5abd14dd6200b125e5c3f594d9e3b0276d55fa8b9b3dac"
+    "version": "draft of 1.1",
+    "date": "2026-12-28",
+    "change": "You hear whole conversations, every word has a button, and each person keeps one voice.",
+    "sha256": "73daac115d8addb3a036fb3d22ef1aacaa33b835bb2a17ae626f5a270157b8c4"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "First edition of this lesson.",
+      "sha256": "7d227c14d999e31dcb5abd14dd6200b125e5c3f594d9e3b0276d55fa8b9b3dac",
+      "state": "former"
+    }
+  ]
 }
