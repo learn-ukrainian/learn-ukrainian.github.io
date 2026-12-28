@@ -227,6 +227,15 @@ For the next edition:
 - The paragraph after note 34 says «старослов’янських граматиках» after Kraliuk, two paragraphs after «церковнослов’янської мови». A word in note 35 could connect the two terms.
 - The map note «Береги й річки можна порівняти з картами Natural Earth» sounds like advice to the reader and not like a source.
 
+## Answers on the repaired text, 28 December 2026
+
+Commit `0f202299669a` made the three required repairs above. Gemini 4 Neon then compared the 12 changed statements with their sources (run hist16-src-smot, nonce `37bc8fe41a064235abe2db41bdfc0f17`, 07:29:54 to 07:36:07 UTC, check 17). It found 11 right and 1 without a fact, no fault. The teacher reading of the five changed passages (run hist16-teach-smot2, nonce `56fa99ca4acd4eeab4126b011a0d9ee0`, 07:34:19 to 07:39:38 UTC) has no required point. The text did not change after either answer.
+
+Two optional points of this reading, for the next edition:
+
+- Card «архімандрит»: brackets would set the explanation of «ігумен» apart from the second half: «Титул ігумена (настоятеля монастиря) і той, хто має цей титул.»
+- Third exercise, second card: the noun could be repeated before the quoted form: «а від слова „магістрат“ (орган міського самоврядування) — „магістратський“».
+
 ## Evidence kept from the pull request
 
 - The old records of this life and of Nalyvaiko grouped sentences with semicolons. At commit `920d134e66` the word hashes matched 1,175 of 1,186 sentences here and 1,063 of 1,065 there. Only matching sentences were indexed again by context. The rest went to an independent comparison.
