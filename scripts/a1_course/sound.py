@@ -119,12 +119,22 @@ class Turn:
     own: bool = False  # the learner's own line in a role-play, which may be silent
 
 
+def _whole_below(page: Page, table: Tag, turns: list[Turn]) -> str | None:
+    """The recording whose button is the next one below this table in the same part of the lesson, if it says all of these
+    lines. Tables of one recording share the button below the last of them."""
+    below, part = {id(tag) for tag in table.find_all_next("astro-island")}, table.find_parent("section")
+    whole = next((c for c in page.components
+                  if c.name == "WholeConversation" and id(c.html) in below and c.html.find_parent("section") is part), None)  # fmt: skip
+    said = f" {_letters(str(whole.props.get('text') or ''))} " if whole else ""
+    return str(whole.props["url"]) if whole and all(f" {_letters(turn.text)} " in said for turn in turns) else None
+
+
 def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[str, list[Turn]]]:
     """Each conversation and its place: a DialogueBox, or rows of speaker, Ukrainian and English in the tables of an
     exercise or of a whole part of the lesson, whose smaller headings only divide the scene. A row may lack the English
     when its speaker is known or has it elsewhere on the page. “Nina reads” in the place of a name is Nina. A table with
-    a head compares words. The take check uses ``by_playback`` to keep each table with its own whole recording
-    separate and skip a speaking exercise that explicitly opts out."""
+    a head compares words. The take check uses ``by_playback`` to keep each table with its own whole recording, above it
+    or with ``linesFirst`` below it, separate and skip a speaking exercise that explicitly opts out."""
 
     def english(cell: Tag) -> bool:
         return bool(re.search("[A-Za-z]", cell.get_text())) and not CYRILLIC.search(cell.get_text())
@@ -153,6 +163,8 @@ def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[st
         name(c[0].get_text()) for _, rows in tables for c in rows if len(c) == 3 and c[2].get_text().strip()
     }
     scenes: dict[str, list[Turn]] = {}
+    takes: dict[str, tuple[str, list[Turn]]] = {}  # by the recording below the tables
+    lines_first = page.soup.select_one("[data-lines-first]") is not None
     for table, rows in tables:
         turns = [
             Turn(who, c[1].get_text(), tuple(str(b["data-say"]) for b in c[1].select("button[data-say]")), c[1])
@@ -160,7 +172,11 @@ def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[st
             if (who := name(c[0].get_text())) in speakers
         ]
         heading = table.find_previous(HEADINGS)
-        if by_playback and turns:
+        if by_playback and turns and lines_first and (whole := _whole_below(page, table, turns)):
+            place = " ".join(heading.get_text().split()) if heading else "top of the page"
+            takes.setdefault(whole, (place, []))[1].extend(turns)
+            continue
+        if by_playback and turns and not lines_first:
             preceding = table.find_previous_sibling()
             if preceding and preceding.css.match("div.row") and preceding.select_one("button[data-whole][data-say]"):
                 yield " ".join(heading.get_text().split()) if heading else "top of the page", turns
@@ -169,6 +185,7 @@ def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[st
             heading = table.find_previous("h2") or heading
         place = " ".join(heading.get_text().split()) if heading else "top of the page"
         scenes.setdefault(place, []).extend(turns)
+    yield from takes.values()
     yield from ((place, turns) for place, turns in scenes.items() if turns)
 
 
@@ -487,7 +504,7 @@ def named_listener(value: object) -> bool:
 
 def stress_notes(facts: dict[str, Any]) -> list[tuple[str, str]]:
     """Known mistakes of the models, said once so that nobody loses them: (address, reason)."""
-    return [
+    notes = [
         (address, reason)
         for address, fact in facts.items()
         for printed, heard, reason in (vowels.stress_doubts(fact["word"], fact) if "word" in fact else [])
@@ -496,11 +513,13 @@ def stress_notes(facts: dict[str, Any]) -> list[tuple[str, str]]:
         (address, f"the и of “{fact['word']}” comes near і because й follows it")
         for address, fact in facts.items()
         if "word" in fact and vowels.known_near_y(vowels.letters(fact["word"]), fact)
-    ] + [
-        (address, f"the letter model hears “{vowels.sounds_like(fact)}”, not “{vowels.letters(fact['word'])}”")
-        for address, fact in facts.items()
-        if "word" in fact and vowels.misheard_sound(vowels.letters(fact["word"]), fact)
     ]
+    for address, fact in facts.items():
+        if "word" in fact and vowels.misheard_sound(word := vowels.letters(fact["word"]), fact):
+            heard = vowels.sounds_like(fact)
+            what = f"“{heard}”" if heard else "nothing"
+            notes.append((address, f"the letter model hears {what}, not “{word}”"))
+    return notes
 
 
 def sound_verdicts(
@@ -740,7 +759,10 @@ def sound_faults(
         if source in COMPUTER_SOURCES and (address in lone or not whole):
             if Path(address).stem not in (reasons or set()):
                 found.append((address, "is a single word in a computer-made voice, so use a human take or give the reason in voices.tsv"))
-            elif not fact or not fact.get("vowels") or not _heard(fact, recording["uk"]):
+            # The measurement is used to distinguish и and і. Every word still needs its own sound receipt.
+            elif not fact or not _heard(fact, recording["uk"]) or (
+                not fact.get("vowels") and any(letter in vowels.letters(recording["uk"]) for letter in "иі")
+            ):
                 found.append((address, "has no measured vowels for this computer word, so renew its sound receipt with --receipts"))
         if not source.startswith((ANNA, COMMONS, PODOROZHI)) and source not in COMPUTER_SOURCES:
             found.append((address, f"has no source we may use: “{source}”"))
