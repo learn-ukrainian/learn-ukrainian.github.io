@@ -2,6 +2,9 @@
 
 First version: GPT-6.3 Astra (PR #14564). Source pack: PR #14551. Second editor and page: Claude Opus 5.6.
 
+Writer: gpt-6.3-astra
+Editor: claude-opus-5-6
+
 `draft.md` and the page are generated from the same text, so they say the same. Every changed fact stands beside the exact words of its source in `additions.md`. `scenes.md` and `fact-check.md` are unchanged.
 
 ## Share of the first version kept

@@ -2,6 +2,9 @@
 
 GPT-6.3 Astra wrote the first text (draft PR #14566) from the source pack in PR #14549. Claude Opus 5.6 wrote this second edition. The order of the story, its chapter titles (one now has a longer name) and most of its scenes are Astra's. `scenes.md` and `fact-check.md` are unchanged and describe the first text.
 
+Writer: gpt-6.3-astra
+Editor: claude-opus-5-6
+
 `draft.md` and the page are generated from the same text, so they say the same. `additions.md` sets every sentence that states a fact beside the exact words of its source.
 
 ## The weak places
