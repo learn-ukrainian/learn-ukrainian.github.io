@@ -8,7 +8,7 @@
 
 **How the passages were checked.** A script compared each one with the text of the opened source; the two school books were searched in the text collection of this project. АЗР, АЮЗР, Архив ЮЗР, Бєльський and Герберштейн are scans with machine-read text. Their passages are given in clean letters, so a single letter may differ from the print. Every passage, those of the pack too, was found again in its opened source on that day.
 
-**Result.** 253 rows for the story, 78 for the page. Two sentences said more than their passage: 19a and 56d. Both now use the words of the source. The column «Речення» shows them as they were, the last column as they are.
+**Result.** 253 rows for the story, 78 for the page. Two sentences said more than their passage: 19a and 56d. Both now use the words of the source. The column «Речення» shows them as they were, the last column as they are. After the check, «й» became «і» in nine places after й, я, ю, є, ї (Правопис 2019, § 24, п. 4). No fact changed, and the rows keep the old letter.
 
 The column «Чи каже більше?» asks whether the sentence says more than its passage: who, how many, when, where, who says it, how sure he is.
 
