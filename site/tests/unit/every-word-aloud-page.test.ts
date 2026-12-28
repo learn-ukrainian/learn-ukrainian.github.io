@@ -153,7 +153,7 @@ test('defect class: at 360 px something runs over the edge, a word pushes the li
       return { height: second - first, line: parseFloat(getComputedStyle(item).lineHeight) };
     });
     expect(height).toBeLessThan(line * 1.2);
-    const tall = (where: string) => page.locator(`${where} button[data-say]`).first().evaluate((item) => item.offsetHeight);
+    const tall = (where: string) => page.locator(`${where} button[data-say]`).first().evaluate((item) => item.getBoundingClientRect().height);
     expect(await tall('[data-activity="handwriting-guide"]')).toBe(await tall('section > p'));
   } finally {
     await page.close();
