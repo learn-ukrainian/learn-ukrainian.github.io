@@ -81,3 +81,19 @@ shows a man holding an axe inside an oval. Its [description and licensing notice
 give a private collection, no author or date, a Public Domain Mark and a request for a separate US tag.
 The file name by itself cannot establish a photographic likeness. The two WebPs use the full frame
 of the 326 × 400 GIF (SHA-256 `6b1c536a08869949bed00d0a61e0d64c05b28c0addc7b715a8deaba2d8591f03`).
+
+### What the page says about the picture, 28 December 2026
+
+- Shamenkov prints the same composition as fig. 1b on [p. 43](https://html.striy.org.ua/archive/4_2022/Striy04_opryshky.pdf#page=6).
+  On [p. 44](https://html.striy.org.ua/archive/4_2022/Striy04_opryshky.pdf#page=7) he says it was found in the
+  Lviv Museum of Fine Arts in 1959 and had no expert examination. He sees no likeness to the 1746 drawing, points to the
+  very end of the 18th or the 19th century and considers it an imagined portrait made much later than Dovbush lived.
+  The caption and the discussion of the accounts now say so. The match between the Commons file and fig. 1b is our own
+  comparison: figure, clothes, axe, birds, trees and the name at the lower left.
+- “Private collection” is only what the Commons description says, so the credit names that description and gives
+  Shamenkov’s statement about the museum beside it.
+- The description of 1850 was read directly in the scan of Hrabovetskyi 1994, printed p. 75 (scan page 76 of 274, file
+  SHA-256 `0800a42508692fa68d6793d4db87d0ecc051fcd6e713365cee0bbd9bf4d2091c`). The quoted words stand there. Shamenkov, p. 42,
+  quotes the same passage and names p. 75.
+- Scene 87 of the plan keeps the 1746 drawing among the illustrations. The opening picture now departs from it. The plan
+  is unchanged and the decision belongs to the lead.
