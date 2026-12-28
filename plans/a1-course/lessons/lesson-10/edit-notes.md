@@ -94,9 +94,10 @@ The friend at the fence is asked back, and his answer closes the talk before the
 | --- | --- | --- | --- |
 | Tables of the six conversations | The button for the whole stands above the lines. | It stands below them. | First the lines, then the whole. |
 | At the desk | До́брий ве́чір! and прі́звище are explained in parts 4 and 5. | One sentence before the desk gives both meanings. | The conversation uses them first. |
-| Before the whisper | — | “In Olena’s answer, його́ (“him, his”) refers to Andrii.” | The word was explained only in part 3. |
-| Before the chat at the fence | норма́льно stands in the dictionary only. | “Olena’s answer to “How are you?” is норма́льно (“fine, all right”).” | The conversation uses it first. |
-| Who’s in the photograph? | The sentences about моя́, знайо́ма and ра́дий follow the conversations. | They stand before them, знайо́ма and ра́дий with their meanings. | The same. |
+| Before the whisper | — | “In Olena’s answer, його́ (“him”) refers to Andrii.” | The word was explained only in part 3. |
+| Before the chat at the fence | норма́льно stands in the dictionary only. | “Olena’s answer to “How are you?” is норма́льно (“fine”).” The dictionary says “fine” too. | The conversation uses it first, and one word has one English meaning on a page. |
+| Who’s in the photograph? | The sentences about моя́, знайо́ма and ра́дий follow the conversations. | They stand before them, and знайо́ма has its meaning beside it. | The same. |
+| Exercise 5, the feedback | The four names have no stress marks. | They have them. | The dictionary check asked for it. |
 | Exercise 3, line 2 | «Як вас зва́ти?» by Puck | Anna Ohoiko | Her recordings come first. |
 | до́брий, ім’я́, жі́нка, Що це? | Other people or a computer voice | Anna Ohoiko | The same. |
 | The visitor’s А ще? | Zephyr | Leda | A new take. |

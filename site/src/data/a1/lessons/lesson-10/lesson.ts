@@ -75,7 +75,7 @@ const lines = {
   vechir: ohoiko('ве́чір', 'evening'),
   dobryi: ohoiko('до́брий', 'good', 'adjectives-and-adverbs/'),
   dobroho: line('Leda', 'до́брого', 'good (in the morning greeting)'),
-  normalno: line('Leda', 'норма́льно', 'fine, all right'),
+  normalno: line('Leda', 'норма́льно', 'fine'),
   imia: ohoiko('ім’я́', 'first name', 'plural-of-ukrainian-nouns-special-forms/'),
   prizvyshche: line('Leda', 'прі́звище', 'surname'),
   nina: line('Leda', 'Ні́на', 'Nina'),
@@ -194,10 +194,10 @@ const door = {
 const field = (question: string, key: 'imia' | 'prizvyshche', right: string, wrong: string, image: LessonPicture) =>
   ask(question, key, [lines[key].uk, right], [[lines[key === 'imia' ? 'prizvyshche' : 'imia'].uk, wrong]], image);
 const badges = [
-  field('What’s on the bottom line of this badge?', 'prizvyshche', 'Коваленко is the surname from Andrii’s list.', 'The first name is on the line above.', fields.nameFirst(1)),
-  field('This sample badge has a different layout. What’s on its bottom line?', 'imia', 'Олена is a first name. It comes second here.', 'The surname is on the line above.', fields.surnameFirst(1)),
-  field('What’s on the top line of the sample badge?', 'prizvyshche', 'Мельник is the surname. Here it comes first.', 'The first name is on the line below.', fields.surnameFirst(0)),
-  field('Back to the first badge. What’s on its top line?', 'imia', 'Ніна is a first name, and two people here share it.', 'Look one line down for the surname.', fields.nameFirst(0)),
+  field('What’s on the bottom line of this badge?', 'prizvyshche', 'Ковале́нко is the surname from Andrii’s list.', 'The first name is on the line above.', fields.nameFirst(1)),
+  field('This sample badge has a different layout. What’s on its bottom line?', 'imia', 'Оле́на is a first name. It comes second here.', 'The surname is on the line above.', fields.surnameFirst(1)),
+  field('What’s on the top line of the sample badge?', 'prizvyshche', 'Ме́льник is the surname. Here it comes first.', 'The first name is on the line below.', fields.surnameFirst(0)),
+  field('Back to the first badge. What’s on its top line?', 'imia', 'Ні́на is a first name, and two people here share it.', 'Look one line down for the surname.', fields.nameFirst(0)),
 ];
 const captions = ([
   ['yii-olena', 'the woman’s name', 'Її́ goes with a woman.'],
@@ -276,7 +276,7 @@ export const lesson: Lesson = {
         { p: 'People greet each other with До́брий ве́чір! (“Good evening!”). Andrii also asks for the **прі́звище** (“surname”).' },
         { p: 'Two badges are waiting beside Andrii’s list. Which one is for Olena’s friend?' },
         talk('desk'),
-        { p: 'Both badges start with the same first name, so Andrii needs the surname to hand over the right one. Nina pins it on. Then she quietly asks Olena about the man at the desk. In Olena’s answer, **його́** (“him, his”) refers to Andrii.' },
+        { p: 'Both badges start with the same first name, so Andrii needs the surname to hand over the right one. Nina pins it on. Then she quietly asks Olena about the man at the desk. In Olena’s answer, **його́** (“him”) refers to Andrii.' },
         talk('whisper'),
       ],
     },
@@ -315,7 +315,7 @@ export const lesson: Lesson = {
         { words: cards('ranok', 'vechir') },
         { p: 'In the morning greeting both words look different. **До́брий** becomes **до́брого**, and **ра́нок** becomes **ра́нку**. It’s easiest to learn it whole. All three greetings are polite, and friends can use them too.' },
         { scene: scene('meeting-at-the-fence') },
-        { p: 'Olena meets a friend outside. They stop for a quick chat before she goes in. Olena’s answer to “How are you?” is **норма́льно** (“fine, all right”).' },
+        { p: 'Olena meets a friend outside. They stop for a quick chat before she goes in. Olena’s answer to “How are you?” is **норма́льно** (“fine”).' },
         talk('fence'),
         { p: 'You can say Бува́й! to one friend. До поба́чення! (“Goodbye!”) works with everyone, so it’s the right one at the desk or for several people. Late at night, when everyone is off to bed, it’s Добра́ніч! (“Good night!”).' },
         { exercise: { kind: 'sort', name: 'At the door', instruction: 'Listen to each phrase. Put it under “Arriving” if it’s a greeting and under “Leaving” if it’s a goodbye.', ...door } },
@@ -349,7 +349,7 @@ export const lesson: Lesson = {
         ] },
         { p: 'Olena chooses the second, because she only knows Andrii from the course. Then he says the same about her. Two words change when he talks about a woman. **Мій** becomes **моя́**, and **знайо́мий** becomes **знайо́ма** (“a woman you know”).' },
         talk('people-you-know'),
-        { p: 'There was no time to chat at the desk, so Olena now introduces Nina to Andrii. When a man says he’s glad, the word is **ра́дий** (“glad”).' },
+        { p: 'There was no time to chat at the desk, so Olena now introduces Nina to Andrii. When a man says he’s glad, the word is **ра́дий**.' },
         talk('glad'),
         { exercise: { kind: 'match', name: 'People in the photograph', instruction: 'Tap a line, then tap what it tells you.', ...matched(captions) } },
       ],
