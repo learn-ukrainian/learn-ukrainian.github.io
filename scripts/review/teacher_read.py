@@ -35,7 +35,7 @@ import threading
 import unicodedata
 import urllib.error
 import urllib.request
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, TypeGuard
@@ -2296,7 +2296,9 @@ def validate_step_order(
     """Require every applicable publish step (timestamp and file proof) and refuse out-of-order steps.
 
     ``approval_counts``: the owner reading may be older than the final reading and the sound check.
-    ``nothing_repaired``: the repairs need not wait for the Ukrainian check, nor the last reading for the repairs.
+    ``nothing_repaired``: the first teacher reading raised no MUST on the same page digest, so it counts as
+    ``teacher_reread`` (and ``teacher_repairs`` if omitted or equal), and an unchanged-digest ``ukrainian_check``
+    need not be repeated after ``teacher_read``. ``final_read`` still strictly follows every earlier step.
     ``text_repaired``: the Ukrainian check may follow the repairs; ``_check_verdicts`` then wants its approval of the
     repaired text. The final reading still follows it.
     """
@@ -2314,6 +2316,15 @@ def validate_step_order(
     steps = workflow_data.get("steps")
     if not isinstance(steps, list):
         return faults
+    # When the first teacher reading raised no MUST and the page digest is unchanged,
+    # that reading satisfies teacher_reread (and teacher_repairs when omitted).
+    effective_parsed = dict(parsed)
+    effective_raw = dict(step_timestamps)
+    if nothing_repaired and "teacher_read" in parsed:
+        for clean_step in ("teacher_repairs", "teacher_reread"):
+            if clean_step not in step_timestamps:
+                effective_parsed[clean_step] = parsed["teacher_read"]
+                effective_raw[clean_step] = step_timestamps["teacher_read"]
     # One replacement word invalidates sound and all later A1 steps, even with
     # identical learner text. The new receipt renews only sound. Compare each
     # downstream proof with it, since the old proofs can still be in order.
@@ -2360,7 +2371,7 @@ def validate_step_order(
                                     faults.append(
                                         f"{page}: empty file proof for required step '{step_id}' at {rel_proof}"
                                     )
-        if step_id not in parsed:
+        if step_id not in effective_parsed:
             if step_id not in step_timestamps and is_required:
                 if step_id == "teacher_read" and "sound" in needs:
                     faults.append(
@@ -2386,13 +2397,13 @@ def validate_step_order(
             # The first reading still precedes both, and the final reading follows them and the Ukrainian check.
             still = {
                 "teacher_repairs": ("teacher_read",), "teacher_reread": ("teacher_read",),
-                "final_read": ("ukrainian_check", "teacher_repairs"),
+                "final_read": ("ukrainian_check", "teacher_repairs", "teacher_read"),
             }.get(step_id, ())
-            needs = [*needs, *(dep for dep in still if dep in parsed and dep not in needs)]
+            needs = [*needs, *(dep for dep in still if dep in effective_parsed and dep not in needs)]
         elif text_repaired:
             # The check may follow the repairs. So the repairs name the first reading, and the final reading the check.
             earlier = {"teacher_repairs": "teacher_read", "final_read": "ukrainian_check"}.get(step_id)
-            if earlier in parsed and earlier not in needs:
+            if earlier in effective_parsed and earlier not in needs:
                 needs = [*needs, earlier]
         if re.fullmatch(r"a1/lesson-\d+", page):
             # The English edit may stand beside the sound run and the first readings, and the automatic checks run again
@@ -2401,7 +2412,7 @@ def validate_step_order(
             # and the last automatic checks still follow the edit.
             after = by_id.get("edit" if step_id in BESIDE_EDIT else "auto_checks", {}).get("needs")
             after = after if isinstance(after, list) else []
-            if step_id in BESIDE_SOUND and "sound" in needs and "sound" in parsed:
+            if step_id in BESIDE_SOUND and "sound" in needs and "sound" in effective_parsed:
                 needs = [dep for dep in needs if dep != "sound"] + after
             elif step_id == "sound":
                 needs = [dep for dep in needs if dep != "auto_checks"] + after
@@ -2410,15 +2421,17 @@ def validate_step_order(
         for dep in needs:
             if not isinstance(dep, str):
                 continue
-            if text_repaired and dep in parsed and (step_id, dep) == ("teacher_repairs", "ukrainian_check"):
+            if text_repaired and dep in effective_parsed and (step_id, dep) == ("teacher_repairs", "ukrainian_check"):
                 continue
-            if approval_counts and step_id == "owner_read" and dep in ("final_read", "sound") and dep in parsed:
+            if approval_counts and step_id == "owner_read" and dep in ("final_read", "sound") and dep in effective_parsed:
                 continue
-            if nothing_repaired and dep in parsed and (step_id, dep) in (
-                ("teacher_repairs", "ukrainian_check"), ("teacher_reread", "teacher_repairs"),
+            if nothing_repaired and dep in effective_parsed and (step_id, dep) in (
+                ("ukrainian_check", "teacher_read"),
+                ("teacher_repairs", "ukrainian_check"),
+                ("teacher_reread", "teacher_repairs"),
             ):
                 continue
-            if dep not in parsed:
+            if dep not in effective_parsed:
                 dep_step = by_id.get(dep, {})
                 dep_required = dep_step.get("required_for_publish") is True and not (
                     dep == "owner_read" and not needs_owner
@@ -2428,24 +2441,117 @@ def validate_step_order(
                     "teacher_reread", "final_read", "review_of_record", "owner_read",
                 ):
                     faults.append(
-                        f"{page}: step {step_id!r} ({step_timestamps[step_id]}) cannot count because "
+                        f"{page}: step {step_id!r} ({effective_raw[step_id]}) cannot count because "
                         f"earlier needed step {dep!r} has no recorded UTC timestamp"
                     )
                 continue
+            same_allowed = (
+                (step_id in WRITING_STEPS and dep in WRITING_STEPS)
+                or (
+                    nothing_repaired
+                    and dep == "teacher_read"
+                    and step_id in ("teacher_repairs", "teacher_reread")
+                )
+            )
             too_early = (
-                parsed[step_id] < parsed[dep]
-                if step_id in WRITING_STEPS and dep in WRITING_STEPS
-                else parsed[step_id] <= parsed[dep]
+                effective_parsed[step_id] < effective_parsed[dep]
+                if same_allowed
+                else effective_parsed[step_id] <= effective_parsed[dep]
             )
             if too_early and not (
-                text_repaired and _repeated_after_repair(steps, step_id, dep, parsed)
+                text_repaired and _repeated_after_repair(steps, step_id, dep, effective_parsed)
             ):
-                relation = "before" if parsed[step_id] < parsed[dep] else "at the same time as"
+                relation = "before" if effective_parsed[step_id] < effective_parsed[dep] else "at the same time as"
                 faults.append(
-                    f"{page}: step {step_id!r} ({step_timestamps[step_id]}) was done {relation} earlier "
-                    f"needed step {dep!r} ({step_timestamps[dep]}) and does not count"
+                    f"{page}: step {step_id!r} ({effective_raw[step_id]}) was done {relation} earlier "
+                    f"needed step {dep!r} ({effective_raw[dep]}) and does not count"
                 )
     return faults
+
+
+@dataclass(frozen=True)
+class StepDecision:
+    """Whether a page step should run, be skipped on an unchanged digest, or wait for prerequisites."""
+
+    action: str  # "run", "skip", or "wait"
+    reason: str
+    missing: tuple[str, ...] = ()
+
+
+def step_decision(
+    step_id: str,
+    *,
+    page: str,
+    fingerprint: str,
+    sound_sha256: str | None = None,
+    completed: Mapping[str, tuple[str | None, str | None]] | None = None,
+    teacher_must_count: int | None = None,
+) -> StepDecision:
+    """Decide whether ``step_id`` must run, already settled for this digest, or was ordered too early.
+
+    ``completed`` maps settled step ids to ``(page_fingerprint, sound_sha256)``.
+    A changed text fingerprint invalidates text readings and closing steps; a changed sound digest
+    invalidates ``sound``, ``final_read``, and ``review_of_record``. On an A1 lesson, a clean
+    ``teacher_read`` (``teacher_must_count == 0``) on the same digest counts as ``teacher_reread``.
+    """
+    fp = normalize_fingerprint(fingerprint) or fingerprint.strip()
+    snd = (normalize_fingerprint(sound_sha256) or sound_sha256.strip()) if isinstance(sound_sha256, str) and sound_sha256.strip() else None
+    is_a1 = re.fullmatch(r"a1/lesson-\d+", page) is not None
+    done: dict[str, tuple[str | None, str | None]] = {}
+    for sid, pair in (completed or {}).items():
+        dfp, dsnd = pair
+        norm_fp = (normalize_fingerprint(dfp) or dfp.strip()) if isinstance(dfp, str) and dfp.strip() else None
+        norm_snd = (normalize_fingerprint(dsnd) or dsnd.strip()) if isinstance(dsnd, str) and dsnd.strip() else None
+        done[sid] = (norm_fp, norm_snd)
+
+    def _settled(sid: str) -> bool:
+        if sid not in done:
+            return False
+        dfp, dsnd = done[sid]
+        if sid == "sound":
+            return snd is not None and dsnd == snd
+        if sid in ("teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread"):
+            return dfp == fp
+        if sid in ("final_read", "review_of_record"):
+            return dfp == fp and (snd is None or dsnd == snd)
+        return dfp == fp and (snd is None or dsnd == snd)
+
+    if _settled(step_id):
+        return StepDecision("skip", f"{page}: step {step_id!r} already settled for this digest")
+
+    clean_first = is_a1 and teacher_must_count == 0 and _settled("teacher_read")
+    if clean_first and step_id in ("teacher_repairs", "teacher_reread"):
+        return StepDecision(
+            "skip",
+            f"{page}: first teacher reading had no MUST on the same digest and counts as {step_id!r}",
+        )
+
+    missing: list[str] = []
+    if step_id == "teacher_reread":
+        if "teacher_read" not in done:
+            missing.append("teacher_read")
+        if teacher_must_count != 0 and "teacher_repairs" not in done:
+            missing.append("teacher_repairs")
+    elif step_id == "final_read":
+        if is_a1 and snd is not None and not _settled("sound"):
+            missing.append("sound")
+        if not _settled("ukrainian_check"):
+            missing.append("ukrainian_check")
+        if not (clean_first or _settled("teacher_reread")):
+            if not _settled("teacher_read") and teacher_must_count in (None, 0):
+                missing.append("teacher_read")
+            else:
+                missing.append("teacher_reread")
+    elif step_id == "review_of_record" and not _settled("final_read"):
+        missing.append("final_read")
+
+    if missing:
+        return StepDecision(
+            "wait",
+            f"{page}: step {step_id!r} ordered too early; waiting for {', '.join(missing)}",
+            missing=tuple(missing),
+        )
+    return StepDecision("run", f"{page}: step {step_id!r} needed for current digest")
 
 
 # ---------------------------------------------------------------- Workflow file checks (Points 1 & 3)

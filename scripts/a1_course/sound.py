@@ -12,7 +12,7 @@ import re
 import statistics
 import subprocess
 from collections import Counter
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
 from functools import lru_cache
 from itertools import combinations
@@ -460,16 +460,32 @@ def _sha256(path: Path) -> str:
 
 
 def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[str, str]]) -> dict[str, Any]:
-    """Facts about each recording. ``known`` is the receipt so far; a recording already heard is not heard again.
+    """Facts about each recording. ``known`` is the receipt so far; a recording already heard (at the same
+    address or under another address with the same file digest, text and word) is not heard again.
     ``about`` comes from ``sources``."""
     found = {address: text for address, text in recordings(page).items() if (dist / address[1:]).is_file()}
-    same = {
+    digests = {address: _sha256(dist / address[1:]) for address in found}
+    word = {address: _word(address, text, about) for address, text in found.items()}
+    by_digest = {
+        (fact["sha256"], fact["text"], fact.get("word", "")): fact
+        for fact in known.values()
+        if isinstance(fact, dict) and isinstance(fact.get("sha256"), str) and isinstance(fact.get("text"), str)
+    }
+    same_at_address = {
         address
         for address, text in found.items()
-        if known.get(address, {}).get("sha256") == _sha256(dist / address[1:]) and known[address]["text"] == text
+        if known.get(address, {}).get("sha256") == digests[address] and known[address].get("text") == text
     }
-    word = {address: _word(address, text, about) for address, text in found.items()}
-    new = [a for a in found if a not in same or not _heard(known[a], word[a])]
+    reused: dict[str, dict[str, Any]] = {}
+    for address, text in found.items():
+        if address in same_at_address and _heard(known[address], word[address]):
+            reused[address] = known[address]
+        elif (
+            (prior := by_digest.get((digests[address], text, word[address]))) is not None
+            and _heard(prior, word[address])
+        ):
+            reused[address] = prior
+    new = [address for address in found if address not in reused]
     measured = {address: measure(dist / address[1:]) for address in new}
     spoken = [address for address in new if vowels.sayable(word[address]) and measured[address]["seconds"]]
     listened = vowels.hear_all((dist / address[1:], word[address]) for address in spoken) if spoken else []
@@ -478,14 +494,13 @@ def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[
     for address, text in sorted(found.items()):
         if address in new:
             # A person who listened to a word on the page need not do so again; for a new hidden word they must.
-            settled = address in same and "word" not in known[address] and vowels.sayable(text)
+            settled = address in same_at_address and "word" not in known[address] and vowels.sayable(text)
             kept = {k: known[address][k] for k in ("listened", "listener") if settled and k in known[address]}
-            digest = _sha256(dist / address[1:])
-            facts[address] = {"text": text, "sha256": digest, **measured[address], **kept}
+            facts[address] = {"text": text, "sha256": digests[address], **measured[address], **kept}
             if address in heard:
                 facts[address] |= {"word": word[address], **heard[address]}
         else:
-            facts[address] = dict(known[address])
+            facts[address] = dict(reused[address])
         gap = facts[address].get("gap_ms")
         if type(gap) is not int or gap < 0:
             facts[address]["gap_ms"] = _old_gap(dist / address[1:], facts[address]["sha256"])
@@ -774,3 +789,253 @@ def sound_faults(
     unused -= _played_elsewhere(page, dist, unused)
     found += [(address, "is on the site, but no lesson plays it") for address in sorted(unused)]
     return [Fault(page.lesson, place, reason) for place, reason in found]
+
+
+# ---------- Model listening: digest cache, pre-screen, batching and fail-fast ----------
+
+LISTEN_MAX_FILES = 7  # leaves 1 of 8 model input slots for lines.md
+LISTEN_MAX_CLIPS_PER_FILE = 12
+LISTEN_MAX_FILE_SECONDS = 90.0
+NO_SOUND_REPLY_RE = re.compile(
+    r"(?:returned\s+(?:a\s+|only\s+a\s+)?(?:timestamped\s+)?(?:plain-text\s+)?(?:text\s+)?transcripts?\s+instead\s+of\s+(?:actual\s+)?(?:sound|audio)"
+    r"|received\s+(?:a\s+|only\s+)?(?:timestamped\s+)?(?:plain-text\s+)?(?:text\s+transcripts?|text|transcripts?)\s+(?:rather\s+than|instead\s+of)\s+(?:actual\s+)?(?:sound|audio)"
+    r"|cannot\s+(?:hear|listen\s+to)\s+\S+"
+    r"|no\s+(?:audio|sound)\s+(?:received|delivered|returned|available)"
+    r'|"(?:error|reason)"\s*:\s*"no_sound"'
+    r'|"(?:heard)"\s*:\s*null\b)',
+    re.IGNORECASE,
+)
+
+
+def listen_digest_key(sha256: str, word: str) -> tuple[str, str]:
+    """Canonical listening key: file SHA-256 plus normalised expected text."""
+    return sha256.strip().lower(), vowels.letters(word)
+
+
+def prescreen_faults(
+    fact: dict[str, Any],
+    middle: float,
+    *,
+    word: str = "",
+    voice: str | None = None,
+    computer: bool = False,
+    unchanged: bool = False,
+    max_pause_ms: int = JOIN_MS,
+) -> list[str]:
+    """Programmatic checks run before any model listens: loudness, pauses, cut ends and missing/wrong words."""
+    faults = recording_faults(fact, middle, unchanged=unchanged)
+    if (
+        isinstance(fact.get("gap_ms"), int)
+        and fact["gap_ms"] >= max_pause_ms
+        and not fact.get("raw_pauses")
+    ):
+        faults.append(f"has {fact['gap_ms']} ms of silence inside")
+    fall_ms = fact.get("fall_ms")
+    rest_ms = fact.get("rest_ms")
+    if (
+        isinstance(fall_ms, int | float)
+        and isinstance(rest_ms, int | float)
+        and fall_ms <= vowels.FAST
+        and rest_ms < vowels.REST
+        and not any("cut" in f for f in faults)
+        and vowels.WHOLE_ENDS.get(str(fact.get("sha256") or "")) != (vowels.letters(word), fall_ms)
+    ):
+        faults.append(f"ends abruptly ({int(fall_ms)} ms fade with {int(rest_ms)} ms quiet tail)")
+    if word and vowels.sayable(word) and isinstance(fact.get("said"), str):
+        centre = vowels.VOICES.get(voice) if voice else None
+        stops, _ = vowels.judge(word, fact, centre, computer, speaker=voice)
+        faults.extend(stops)
+        expected_words = vowels.letters(word).split()
+        heard_words = vowels.letters(fact["said"]).split()
+        if (
+            len(expected_words) >= 2
+            and len(heard_words) < len(expected_words)
+            and not vowels.misheard_sound(vowels.letters(word), fact)
+            and not stops
+        ):
+            faults.append(
+                f"is missing word(s): expected {len(expected_words)} ({' '.join(expected_words)}), "
+                f"heard {len(heard_words)} ({' '.join(heard_words)})"
+            )
+    return faults
+
+
+@dataclass(frozen=True)
+class ListeningItem:
+    """One recording candidate for model listening."""
+
+    name: str
+    sha256: str
+    word: str
+    fact: dict[str, Any]
+    voice: str | None = None
+    computer: bool = False
+    unchanged: bool = False
+    path: Path | None = None
+
+
+@dataclass(frozen=True)
+class ListeningBatch:
+    """One model request holding up to ``LISTEN_MAX_FILES`` packed audio files."""
+
+    files: tuple[tuple[ListeningItem, ...], ...]
+
+    @property
+    def items(self) -> tuple[ListeningItem, ...]:
+        return tuple(item for packed in self.files for item in packed)
+
+
+@dataclass(frozen=True)
+class ListeningPlan:
+    """Result of filtering and packing recordings before calling any model listener."""
+
+    skipped: tuple[ListeningItem, ...]
+    rejected: tuple[tuple[ListeningItem, tuple[str, ...]], ...]
+    missing_audio: tuple[ListeningItem, ...]
+    batches: tuple[ListeningBatch, ...]
+
+
+def plan_listening(
+    items: Iterable[ListeningItem],
+    *,
+    heard_digests: frozenset[tuple[str, str]] | set[tuple[str, str]] = frozenset(),
+    middle: float | None = None,
+    max_files: int = LISTEN_MAX_FILES,
+    max_clips_per_file: int = LISTEN_MAX_CLIPS_PER_FILE,
+    max_file_seconds: float = LISTEN_MAX_FILE_SECONDS,
+) -> ListeningPlan:
+    """Plan model listening: skip already-heard digests, reject programmatic faults, pack short sounds."""
+    ordered = list(items)
+    ref_middle = median_loudness(item.fact for item in ordered) if middle is None else middle
+    skipped: list[ListeningItem] = []
+    rejected: list[tuple[ListeningItem, tuple[str, ...]]] = []
+    missing_audio: list[ListeningItem] = []
+    to_send: list[ListeningItem] = []
+    seen: set[tuple[str, str]] = set()
+    for item in ordered:
+        key = listen_digest_key(item.sha256, item.word)
+        if key in heard_digests or key in seen:
+            skipped.append(item)
+            continue
+        if item.path is not None and (not item.path.is_file() or item.path.stat().st_size == 0):
+            missing_audio.append(item)
+            continue
+        faults = prescreen_faults(
+            item.fact,
+            ref_middle,
+            word=item.word,
+            voice=item.voice,
+            computer=item.computer,
+            unchanged=item.unchanged,
+        )
+        if faults:
+            rejected.append((item, tuple(faults)))
+            continue
+        seen.add(key)
+        to_send.append(item)
+
+    packed_files: list[tuple[ListeningItem, ...]] = []
+    current_file: list[ListeningItem] = []
+    current_seconds = 0.0
+    for item in to_send:
+        dur = float(item.fact.get("seconds") or 0.0)
+        if current_file and (
+            len(current_file) >= max_clips_per_file or current_seconds + dur > max_file_seconds
+        ):
+            packed_files.append(tuple(current_file))
+            current_file = []
+            current_seconds = 0.0
+        current_file.append(item)
+        current_seconds += dur
+    if current_file:
+        packed_files.append(tuple(current_file))
+
+    batches = tuple(
+        ListeningBatch(files=tuple(packed_files[i : i + max_files]))
+        for i in range(0, len(packed_files), max_files)
+    )
+    return ListeningPlan(
+        skipped=tuple(skipped),
+        rejected=tuple(rejected),
+        missing_audio=tuple(missing_audio),
+        batches=batches,
+    )
+
+
+def listener_got_no_sound(reply: str) -> bool:
+    """Return True when a listener reply shows it received no audio (e.g. only a text transcript)."""
+    stripped = reply.strip()
+    if not stripped:
+        return True
+    if NO_SOUND_REPLY_RE.search(stripped):
+        return True
+    for line in stripped.splitlines():
+        line = line.strip()
+        if line.startswith("{") and line.endswith("}"):
+            try:
+                parsed = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(parsed, dict) and (
+                (parsed.get("heard") is None and any(k in parsed for k in ("error", "name", "words")))
+                or str(parsed.get("error") or "").lower().startswith("no_sound")
+            ):
+                return True
+    return False
+
+
+@dataclass(frozen=True)
+class ListeningRunResult:
+    """Outcome of running a ``ListeningPlan`` with fail-fast on missing sound."""
+
+    runs: int
+    aborted: bool
+    reason: str
+    replies: tuple[str, ...]
+    newly_heard: frozenset[tuple[str, str]]
+    skipped_batches: int
+
+
+def run_listening_plan(
+    plan: ListeningPlan,
+    invoke: Callable[[ListeningBatch], str],
+    *,
+    heard_digests: set[tuple[str, str]] | None = None,
+) -> ListeningRunResult:
+    """Execute listening batches, failing immediately if inputs lack audio or a listener gets no sound."""
+    if plan.missing_audio:
+        return ListeningRunResult(
+            runs=0,
+            aborted=True,
+            reason="missing_audio",
+            replies=(),
+            newly_heard=frozenset(),
+            skipped_batches=len(plan.batches),
+        )
+    replies: list[str] = []
+    newly_heard: set[tuple[str, str]] = set()
+    for idx, batch in enumerate(plan.batches):
+        reply = invoke(batch)
+        if listener_got_no_sound(reply):
+            return ListeningRunResult(
+                runs=idx + 1,
+                aborted=True,
+                reason="listener_got_no_sound",
+                replies=tuple(replies),
+                newly_heard=frozenset(newly_heard),
+                skipped_batches=len(plan.batches) - (idx + 1),
+            )
+        replies.append(reply)
+        for item in batch.items:
+            key = listen_digest_key(item.sha256, item.word)
+            newly_heard.add(key)
+            if heard_digests is not None:
+                heard_digests.add(key)
+    return ListeningRunResult(
+        runs=len(plan.batches),
+        aborted=False,
+        reason="ok",
+        replies=tuple(replies),
+        newly_heard=frozenset(newly_heard),
+        skipped_batches=0,
+    )
