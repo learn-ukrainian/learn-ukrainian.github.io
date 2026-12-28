@@ -13,6 +13,7 @@ import type { MarkTheWordsActivityProps } from '../../components/MarkTheWords';
 import type MatchUpAloud from '../../components/MatchUpAloud';
 import type Order from '../../components/Order';
 import type Quiz from '../../components/Quiz';
+import { cutAloud, touching } from '../../components/phrases';
 import type { ItemSound } from '../../components/SayWord';
 import type StressWords from '../../components/StressWords';
 import type { TrueFalseQuestionProps } from '../../components/TrueFalse';
@@ -45,7 +46,7 @@ export interface LessonWord extends ItemSound {
   image?: string;
 }
 
-type Task<Kind extends string, Props> = { kind: Kind; name: string } & Omit<Props, 'isUkrainian' | 'englishOnly' | 'children'>;
+type Task<Kind extends string, Props> = { kind: Kind; name: string } & Omit<Props, 'aloud' | 'isUkrainian' | 'englishOnly' | 'children'>;
 /** One exercise. The page numbers them in order and keeps their directions and answers in English. */
 export type LessonExercise =
   | Task<'quiz', ComponentProps<typeof Quiz>>
@@ -78,7 +79,7 @@ export type LessonBlock =
   /** Rows of short texts: a conversation with its English, or a word beside its syllables. */
   | { table: Prose[][]; head?: string[] }
   | { byHand: { letter: string; image: string }[] }
-  | { guide: ComponentProps<typeof HandwritingGuide> }
+  | { guide: Omit<ComponentProps<typeof HandwritingGuide>, 'aloud'> }
   | { alphabet: ComponentProps<typeof LetterGrid>['letters'] }
   | { vowels: { letter: string; alone: LessonWord; words: LessonWord[] }[] }
   | { exercise: LessonExercise };
@@ -95,18 +96,27 @@ export interface Lesson {
   credits: { title: string; text: Prose[] };
   /** Every recording that `{key}` can name in the text. */
   sounds: Record<string, ItemSound>;
+  /**
+   * Every Ukrainian word and phrase of the page that has a recording in `sounds` is a play button, without a `{key}`.
+   * Of two recordings with the same words the first one plays. phrases.ts says what counts as the same words.
+   */
+  everyWordAloud?: true;
 }
+
+/** The recordings that a lesson gives to all its texts, or nothing without the switch. */
+export const soundsForEveryText = (lesson: Lesson) => lesson.everyWordAloud && Object.values(lesson.sounds);
 
 export type ProseToken =
   | { type: 'text' | 'uk' | 'em'; text: string }
-  | { type: 'sound'; sound: ItemSound }
+  | { type: 'sound'; sound: ItemSound; found?: 'text' | 'uk' | 'em' }
   | { type: 'link'; text: string; href: string };
 
 // An address may hold a pair of brackets, as many file names on Commons do.
 const PROSE_MARK = /(\{[^}]+\}|\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\(https:\/\/(?:[^()\s]|\([^()\s]*\))+\))/;
 
-export function parseProse(prose: Prose, sounds: Lesson['sounds'] = {}): ProseToken[] {
-  return prose.split(PROSE_MARK).filter(Boolean).map((part): ProseToken => {
+/** With `recordings`, a phrase that one of them says becomes a sound too, printed as the text has it. */
+export function parseProse(prose: Prose, sounds: Lesson['sounds'] = {}, recordings?: ItemSound[]): ProseToken[] {
+  const tokens = prose.split(PROSE_MARK).filter(Boolean).map((part): ProseToken => {
     if (part.startsWith('{')) {
       const sound = sounds[part.slice(1, -1)];
       if (!sound) throw new Error(`The lesson text names a recording that does not exist: ${part}`);
@@ -117,6 +127,11 @@ export function parseProse(prose: Prose, sounds: Lesson['sounds'] = {}): ProseTo
     const link = /^\[([^\]]+)\]\((https:\/\/.+)\)$/.exec(part);
     return link ? { type: 'link', text: link[1], href: link[2] } : { type: 'text', text: part };
   });
+  if (!recordings) return tokens;
+  const touches = touching(tokens.map((token) => (token.type === 'sound' ? token.sound.text : token.text)));
+  return tokens.flatMap((token, at): ProseToken[] => token.type === 'sound' || token.type === 'link' ? [token]
+    : cutAloud(token.text, recordings, touches[at]).map(({ text, sound }) => (
+      sound ? { type: 'sound', sound: { url: sound.url, text }, found: token.type } : { type: token.type, text })));
 }
 
 /** The number of each exercise, counted through the whole lesson. */
