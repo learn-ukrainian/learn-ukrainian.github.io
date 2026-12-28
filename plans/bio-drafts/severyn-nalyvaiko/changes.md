@@ -212,3 +212,7 @@ Gemini 4 Neon compared 153 statements again whose older answers no run proved (r
 | --- | --- | --- |
 | Рідні й близькі | Ще один брат. Простий хлібороб. Пізній острозький переказ згадує його без імені. | Ще один брат (за переказом). Пізній острозький переказ називає його простим хліборобом, але імені не подає. |
 | Sources, “До рідних і близьких” | Ще один брат. | Ще один брат (за переказом). The quotation links to the print. |
+
+## The last changes read again, 28 December 2026
+
+Gemini 4 Neon compared the 10 changed statements with their sources (run hist16-src-b-nal3, 11:00 to 11:07 UTC, check 22) and found no fault. The teacher reading of the six changed passages (run hist16-teach15005-nal, 11:19 to 11:24 UTC) has no required point.

@@ -272,3 +272,5 @@ Gemini 4 Neon compared 334 statements again whose older answers no run proved (r
 | Sources of the chronicle, December 1633 | День спірний. | (removed) |
 
 «День спірний» stays at autumn 1620, the day of the consecration: Hrushevsky (VII, chapter VII, part 6, note 37) sets the dates of the Hustyn chronicle against the words of Smotrytskyi himself.
+
+Gemini 4 Neon compared the 5 changed statements with their sources (run hist16-src-b-nal3, 11:00 to 11:07 UTC, check 21) and found no fault. The teacher reading of both places (run hist16-teach15005-smo, 11:18 to 11:23 UTC) has no required point. For the next edition it suggests a mark «[так у тексті]» in the quotation from Nimchuk, because his “old style” stands beside the later of the two dates.
