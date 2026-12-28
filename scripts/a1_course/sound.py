@@ -14,6 +14,7 @@ import subprocess
 from collections import Counter
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
+from functools import lru_cache
 from itertools import combinations
 from pathlib import Path
 from typing import Any
@@ -27,6 +28,8 @@ from scripts.a1_course.page import ACUTE, CYRILLIC, EXERCISE, HEADINGS, Fault, P
 from scripts.a1_course.ukrainian import APOSTROPHE, WHOLE_WORD, page_words, words
 
 RATE = 16_000
+GAP_RATE = 24_000
+JOIN_MS = 20
 LONGEST_WAIT = 0.35  # seconds before the word starts
 LOUDER = 5.0  # dB from the middle of the lesson
 CUT = -25.0  # dB: a whole recording begins and ends much quieter than its loudest moment
@@ -46,6 +49,7 @@ PODOROZHI_WHOLE = {
 COMPUTER = "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0"
 GEMINI = "https://ai.google.dev/gemini-api/docs/speech-generation"
 COMPUTER_SOURCES = (COMPUTER, GEMINI)
+GOOGLE_VOICES = tuple(f"computer-{name}" for name in ("Gacrux", "Leda", "Puck", "Sulafat", "Zephyr"))
 NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
 MOST_SILENT = 5  # such words in one lesson
 ONE_WORD_LINE = re.compile(rf"[\u0400-\u04ff{ACUTE}][»”\"’']*[.!?]")  # “Добра́ніч!” is a whole line, “ка́ва” is a word
@@ -111,11 +115,12 @@ class Turn:
     cell: Tag | None = None
 
 
-def conversations(page: Page) -> Iterator[tuple[str, list[Turn]]]:
+def conversations(page: Page, *, by_playback: bool = False) -> Iterator[tuple[str, list[Turn]]]:
     """Each conversation and its place: a DialogueBox, or rows of speaker, Ukrainian and English in the tables of an
     exercise or of a whole part of the lesson, whose smaller headings only divide the scene. A row may lack the English
     when its speaker is known or has it elsewhere on the page. “Nina reads” in the place of a name is Nina. A table with
-    a head compares words."""
+    a head compares words. The take check uses ``by_playback`` to keep each table with its own whole recording
+    separate and skip a speaking exercise that explicitly opts out."""
 
     def english(cell: Tag) -> bool:
         return bool(re.search("[A-Za-z]", cell.get_text())) and not CYRILLIC.search(cell.get_text())
@@ -124,7 +129,7 @@ def conversations(page: Page) -> Iterator[tuple[str, list[Turn]]]:
         return READS.sub("", " ".join(speaker.split()))
 
     for part in page.components:
-        if part.name == "DialogueBox":
+        if part.name == "DialogueBox" and not (by_playback and part.props.get("conversation") is False):
             lines = part.props.get("exchanges") or []
             yield (
                 part.place,
@@ -149,6 +154,11 @@ def conversations(page: Page) -> Iterator[tuple[str, list[Turn]]]:
             if (who := name(c[0].get_text())) in speakers
         ]
         heading = table.find_previous(HEADINGS)
+        if by_playback and turns:
+            preceding = table.find_previous_sibling()
+            if preceding and preceding.css.match("div.row") and preceding.select_one("button[data-whole][data-say]"):
+                yield " ".join(heading.get_text().split()) if heading else "top of the page", turns
+                continue
         if heading and not EXERCISE.match(" ".join(heading.get_text().split())):
             heading = table.find_previous("h2") or heading
         place = " ".join(heading.get_text().split()) if heading else "top of the page"
@@ -200,17 +210,75 @@ def compared(page: Page, word: dict[str, str]) -> list[tuple[str, str]]:
     return [*found]
 
 
+def _samples(path: Path, *rates: int) -> list[Any]:
+    """Decode once, keeping the sound check's 16 kHz samples and the audit's 24 kHz float samples."""
+    import av
+    import numpy
+
+    readers = [av.AudioResampler(format="s16" if rate == RATE else "flt", layout="mono", rate=rate) for rate in rates]
+    blocks: list[list[Any]] = [[] for _ in rates]
+    try:
+        with av.open(str(path)) as file:
+            for frame in [*file.decode(audio=0), None]:
+                # PyAV can consume a frame when it pushes it into a filter graph.
+                for index, (reader, parts) in enumerate(zip(readers, blocks, strict=True)):
+                    sample = frame
+                    if frame is not None and index < len(readers) - 1:
+                        sample = av.AudioFrame.from_ndarray(frame.to_ndarray(), format=frame.format.name, layout=frame.layout.name)
+                        sample.sample_rate = frame.sample_rate
+                    parts.extend(chunk.to_ndarray().ravel() for chunk in reader.resample(sample))
+    except (av.FFmpegError, IndexError):
+        return [numpy.zeros(0) for _ in rates]
+    return [numpy.concatenate(parts) if parts else numpy.zeros(0) for parts in blocks]
+
+
+def _gap_ms(samples: Any) -> int:
+    """The audit's --sound rule: successive 5 ms frames of digital silence strictly inside the speech."""
+    import numpy
+
+    size = GAP_RATE // 200
+    if len(samples) < size:
+        return 0
+    frames = samples[: len(samples) // size * size].reshape(-1, size)
+    level = numpy.sqrt(numpy.mean(frames**2, axis=1))
+    active = numpy.flatnonzero(level > numpy.max(numpy.abs(samples)) * 0.0126)
+    if len(active) < 2:
+        return 0
+    quiet = level[active[0] : active[-1]] < 3e-6
+    cuts = numpy.flatnonzero(numpy.diff(numpy.r_[False, quiet, False]))
+    return 5 * int(numpy.max(cuts[1::2] - cuts[::2], initial=0))
+
+
+@lru_cache(maxsize=512)
+def _old_gap(path: Path, digest: str) -> int:
+    """Receipts from before the gap check need a measurement, even on a read-only run."""
+    return _gap_ms(_samples(path, GAP_RATE)[0])
+
+
+def join_faults(page: Page, dist: Path, facts: dict[str, Any]) -> list[Fault]:
+    """A signed fact belongs only to its own bytes. Missing files and stale receipts fail in sound_faults."""
+    faults = []
+    for address in recordings(page):
+        path = dist / address[1:]
+        if not path.is_file():
+            continue
+        fact = facts.get(address, {})
+        digest = _sha256(path)
+        gap = fact.get("gap_ms")
+        if fact.get("sha256") != digest or type(gap) is not int or gap < 0:
+            gap = _old_gap(path, digest)
+        if gap >= JOIN_MS:
+            faults.append(Fault(page.lesson, address, f"has {gap} ms of digital silence inside, so replace it with one unbroken take"))
+    return faults
+
+
 def measure(path: Path) -> dict[str, float]:
     """Length, initial silence, speech loudness, level at the edges, duration of the final fade and of the quiet room
     after it."""
     import numpy
-    from av import FFmpegError
-    from faster_whisper import decode_audio
 
-    try:
-        samples = numpy.asarray(decode_audio(str(path), sampling_rate=RATE))
-    except FFmpegError:  # not a sound file
-        samples = numpy.zeros(0)
+    raw, audit = _samples(path, RATE, GAP_RATE)
+    samples = raw.astype(numpy.float32) / 32768
     if len(samples) < RATE / 100:
         return {"seconds": 0.0, "wait": 0.0, "loudness": -180.0, "edge": -180.0, "fall_ms": 0, "rest_ms": 0}
     frames = samples[: len(samples) // 160 * 160].reshape(-1, 160)  # 10 ms each
@@ -222,6 +290,7 @@ def measure(path: Path) -> dict[str, float]:
     quiet = numpy.flatnonzero(level[last:] < peak - 45)
     fall = int(quiet[0] if len(quiet) else len(level) - last)
     return {
+        "gap_ms": _gap_ms(audit),
         "seconds": round(len(samples) / RATE, 2),
         "wait": round(float(speech[0]) / 100, 2),
         "loudness": round(float(10 * numpy.log10((10 ** (level[speech] / 10)).mean())), 1),
@@ -258,17 +327,22 @@ def recording_faults(fact: dict[str, Any], middle: float, unchanged: bool = Fals
     return faults
 
 
-def sources(page: Page, lesson_data: Path, site: Path) -> dict[str, dict[str, str]]:
+def sources(page: Page, lesson_data: Path, site: Path, missing: list[dict] | None = None) -> dict[str, dict[str, str]]:
     """What the lesson's data says of each recording, by file name: its ``source``, who speaks (``voice``) and what
     (``uk``), and whether it is ``joined`` from parts. It is the export ``recordings``, read at every run, in CI too, so
-    a changed source needs no receipt."""
-    if not recordings(page) or not lesson_data.is_file():
+    a changed source needs no receipt. When checking a lesson, collect the same silent texts as aloud.py in this
+    pass, including for a page on which no button plays."""
+    if not lesson_data.is_file() or (missing is None and not recordings(page)):
         return {}
-    ask = f"""import * as lesson from {json.dumps(str(lesson_data.resolve()))};
+    walker = json.dumps(str((site / "src/trail-post/lesson/texts.ts").resolve()))
+    ask = f"""import {{ silentTexts }} from {walker};
+        import * as lesson from {json.dumps(str(lesson_data.resolve()))};
         const all = Object.entries(lesson.recordings ?? {{}}).map(([name, item]) => [name, Object(item)]);
         const known = all.filter(([, item]) => typeof item.source === "string" || Object.hasOwn(item, "parts"));
-        console.log(JSON.stringify(known.map(([name, item]) => [name, {{source: item.source ?? "",
-          voice: item.voice ?? "", uk: item.uk ?? "", ...(Object.hasOwn(item, "parts") && {{joined: "yes"}})}}])));"""
+        const sources = known.map(([name, item]) => [name, {{source: item.source ?? "",
+          voice: item.voice ?? "", uk: item.uk ?? "", ...(Object.hasOwn(item, "parts") && {{joined: "yes"}})}}]);
+        const silent = lesson.lesson?.everyWordAloud === true ? silentTexts(lesson.lesson) : [];
+        console.log(JSON.stringify([sources, silent]));"""
     bundle = [
         str(site / "node_modules/.bin/esbuild"),
         "--bundle",
@@ -281,7 +355,10 @@ def sources(page: Page, lesson_data: Path, site: Path) -> dict[str, dict[str, st
     code = subprocess.run(bundle, input=ask, capture_output=True, check=True, timeout=60, text=True).stdout
     node = ["node", "--input-type=module", "-"]
     answer = subprocess.run(node, input=code, capture_output=True, check=True, timeout=60, text=True).stdout
-    return dict(json.loads(answer))
+    sources, silent = json.loads(answer)
+    if missing is not None:
+        missing.extend(silent)
+    return dict(sources)
 
 
 def _word(address: str, text: str, about: dict[str, dict[str, str]]) -> str:
@@ -325,6 +402,9 @@ def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[
                 facts[address] |= {"word": word[address], **heard[address]}
         else:
             facts[address] = dict(known[address])
+        gap = facts[address].get("gap_ms")
+        if type(gap) is not int or gap < 0:
+            facts[address]["gap_ms"] = _old_gap(dist / address[1:], facts[address]["sha256"])
     return facts
 
 
@@ -401,6 +481,14 @@ def said_faults(page: Page, facts: dict[str, Any], about: dict[str, dict[str, st
     return [Fault(page.lesson, place, reason) for place, reason in found]
 
 
+def google_voices(voice: str) -> list[str]:
+    """The known Google voices of a recording, in the order they first speak."""
+    names = voice.split(" and ")
+    if len(names) <= 2 and len(set(names)) == len(names) and all(name in GOOGLE_VOICES for name in names):
+        return names
+    return []
+
+
 def _credited(page: Page, source: str, voice: str) -> bool:
     """A paragraph may credit several recordings at once, but the licence of a picture elsewhere does not count."""
     if source.startswith(ANNA):
@@ -417,13 +505,13 @@ def _credited(page: Page, source: str, voice: str) -> bool:
             and (source != COMPUTER or "computer-made voice" in " ".join(credit.get_text().split()))
             for credit in credits
         )
-    if not voice.startswith("computer-"):
+    if not (voices := google_voices(voice)):
         return False
-    name = voice.removeprefix("computer-")
+    names = {name.removeprefix("computer-") for name in voices}
     for credit in credits:
         if credit:
             paragraph = " ".join(credit.get_text().split())
-            if "computer-made voice" in paragraph and name in re.findall(r"\w+", paragraph):
+            if "computer-made voice" in paragraph and names.issubset(re.findall(r"\w+", paragraph)):
                 return True
     return False
 
@@ -433,15 +521,40 @@ def _sentence(text: str) -> bool:
     return len(WHOLE_WORD.findall(APOSTROPHE.sub("'", plain(text)))) >= 2
 
 
-def without_recording(voices: Path) -> list[tuple[str, str]]:
-    """Words and whole lines with no good recording. Only older word rows may name a file."""
+def voice_rows(voices: Path) -> list[dict[str, str]]:
     if not voices.is_file():
         return []
     with voices.open(encoding="utf-8", newline="") as file:
-        rows = [*csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE)]
+        return list(csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE))
+
+
+def word_reasons(voices: Path, about: dict[str, dict[str, str]]) -> set[str]:
+    """A reason for a computer word belongs to one file, form and voice, never to the other uses of the word."""
+    allowed = set()
+    rows = voice_rows(voices)
+    counts = Counter(row.get("file") for row in rows)
+    for row in rows:
+        name = (row.get("file") or "").strip()
+        item = about.get(name, {})
+        reason = (row.get("reason") or row.get("original") or "").strip().lower()
+        if (
+            counts[name] == 1
+            and item.get("source") in COMPUTER_SOURCES
+            and row.get("speaker") == item.get("voice")
+            and row.get("text") == item.get("uk")
+            and bool(_said(item["uk"]))
+            and not _sentence(item["uk"])
+            and reason in {"none exists", "wrong stress", "unclear vowel"}
+        ):
+            allowed.add(name)
+    return allowed
+
+
+def without_recording(voices: Path) -> list[tuple[str, str]]:
+    """Words and whole lines with no good recording. Only older word rows may name a file."""
     return [
         ((row.get("text") or "").strip(), (row.get("original") or "").strip())
-        for row in rows
+        for row in voice_rows(voices)
         if (row.get("speaker") or "").strip() == NO_RECORDING
         and (not (row.get("file") or "").strip() or not _sentence(row.get("text") or ""))
     ]
@@ -505,6 +618,8 @@ def sound_faults(
     about: dict[str, dict[str, str]],
     table: list[dict],
     silent: list[tuple[str, str]] | None = None,
+    *,
+    reasons: set[str] | None = None,
 ) -> list[Fault]:
     """``about`` comes from ``sources``, ``table`` is words.tsv, ``silent`` comes from ``without_recording``."""
     found = _silent_faults(page, silent or [], about)
@@ -548,7 +663,10 @@ def sound_faults(
         hidden = "" if _said(on_page[address]) else recording.get("uk", "")  # the page does not show what it says
         whole = _said(on_page[address]) or _sentence(hidden) or ONE_WORD_LINE.search(hidden)
         if source in COMPUTER_SOURCES and (address in lone or not whole):
-            found.append((address, "is a single word in a computer-made voice; take a recording by a person"))
+            if Path(address).stem not in (reasons or set()):
+                found.append((address, "is a single word in a computer-made voice, so use a human take or give the reason in voices.tsv"))
+            elif not fact or not fact.get("vowels") or not _heard(fact, recording["uk"]):
+                found.append((address, "has no measured vowels for this computer word, so renew its sound receipt with --receipts"))
         if not source.startswith((ANNA, COMMONS, PODOROZHI)) and source not in COMPUTER_SOURCES:
             found.append((address, f"has no source we may use: “{source}”"))
         elif not _credited(page, source, recording.get("voice", "")):
