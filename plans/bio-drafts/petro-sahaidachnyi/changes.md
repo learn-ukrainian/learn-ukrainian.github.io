@@ -114,3 +114,25 @@ Claude Opus 5.6. The source of each fault was opened again on that day, except N
 **The same kinds of fault elsewhere.** All places with «історики», «дослідники», «найбільш-», «невідомо», «не знаємо», «ніхто», «двох», «поруч» were read again.
 «Історики називають королівські обіцянки ухильними» (57) stays: Sas writes «ухильні обіцянки», Hrushevskyi «ухильчиво». «Невідомо» in 13 and 75
 rests on Sas, who says so himself. The links to Hrushevskyi in the source list open a page of the chapter they name.
+
+## 28 December 2026: the first full teacher reading
+
+Gemini 4 Neon read the whole page and the plan (hist16-teach-sah, 11:07 to 11:18 UTC) and named four points that must be repaired and four
+that could be. Editor: Claude Opus 5.6.
+
+| No. | Place | What the dictionaries say | What was done |
+| --- | --- | --- | --- |
+| 1 | 69: «такого кінця … не запобіг» | «Запобігти» takes the dative in УМІФ and ВТС. Sas writes «Такому фіналу не запобіг». | «гетьман такому кінцю «не запобіг, а радше сприяв»». |
+| 2 | 22: «з острога» | УМІФ and ВЕСУМ: genitive «острогу»; «острога» is a spur. | «з острогу», with a card. The same words in `fact-check.md`. |
+| 3 | 81: «говорили вбік» | УМІФ and СУМ-20: «вбік» is a direction of movement. | «говорили, відійшовши вбік», as in paragraph 38. |
+| 4 | 25, 30, 42, 91: hard words without a card | СУМ-20 has «піддячий», «корогва», «низ», «лементувати»; Hrinchenko has «ляментувати». | A stressed card for each. The verse of Sakovych keeps its letters. |
+
+**The same kind elsewhere.** The page, the exercises, the chronicle, the notes and the drafts have no other «запобігти» or «вбік» with this fault. «Острог» in note 25 and
+in an exercise is a nominative. The whole story was read once more for old and historical words without a card. Thirteen more have one now:
+хан (6), архімандрит (3), шинкарка (14), рада and міщанин (34), владика (48), пастир (49), кіш (64), виправити (67, here «to send»),
+старшина (70), мушкет (76), злотий (78), старожитній (82). With the five of the table (острог, піддячий, корогва, Низ, лементувати) that makes
+18 new cards, 71 in all. Each stands at the first use of the word. New cards stand at the end of the list, so the numbers of the old ones did not move.
+
+**Left as they are.** These optional points of the reader wait for the next edition: an explanation of «руський і литовський полон» (6);
+cards at the second use of «бранці», «султан», «комісар»; the entry for 2011; «з Черніговом» and «з чим»; the short dashes inside quotations;
+«Сас, с. 181» without a year.
