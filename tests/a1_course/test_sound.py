@@ -15,6 +15,7 @@ from lu_machinery.ops import page_state
 
 from scripts.a1_course import check, sound
 from scripts.a1_course.page import Fault, Page, read_page
+from tests.a1_course.test_check import island
 
 SITE = Path(__file__).resolve().parents[2] / "site"
 ANNA = "https://www.ukrainianlessons.com/ph-places/"
@@ -263,7 +264,7 @@ def test_a_bad_recording_is_caught(
             "kava.mp3: is silent or empty",
         ),
         (lambda folder: (folder / "kava.mp3").unlink(), "", "kava.mp3: the file is not on the site"),
-        (lambda folder: tone(folder / "chai.mp3"), "", "chai.mp3: is on the site, but nothing on the page plays it"),
+        (lambda folder: tone(folder / "chai.mp3"), "", "chai.mp3: is on the site, but no lesson plays it"),
         (lambda _: None, "сир", "“сир” has no recording"),
         (lambda _: None, OTHER_WORD, "voda.mp3: one recording for different words: “вода́ | ка́ва”"),
         (lambda _: None, OTHER_FILE, "/audio/chai.ogg: the file is not on the site"),
@@ -280,6 +281,28 @@ def test_a_missing_recording_is_caught(
     """Defect class: a word without a sound, or a sound without a word."""
     change(folder)
     assert reason in faults(tmp_path, monkeypatch, more)
+
+
+@pytest.mark.parametrize(
+    ("use", "played"),
+    [
+        ('<button data-say="{}">чай</button>', True),
+        (island("Quiz", {"sound": {"url": "{}", "text": "чай"}}), True),
+        ('<a href="{}">чай</a>', False),
+        ('<button data-say="{}.mp3">чай</button>', False),
+    ],
+)
+def test_a_recording_that_another_lesson_plays_is_in_use(
+    use: str, played: bool, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a lesson is refused because a later one uses its recording, or a file that no lesson plays stays
+    on the site because another page names it."""
+    tone(folder / "chai.mp3")
+    other = tmp_path / "a1/lesson-04/index.html"
+    other.parent.mkdir(parents=True)
+    body = use.replace("{}", "/audio/a1/lesson-01/chai.mp3")
+    other.write_text(f"<main><h1>In the shop</h1>{body}</main>", encoding="utf-8")
+    assert ("lesson-01/chai.mp3" not in faults(tmp_path, monkeypatch)) is played
 
 
 @pytest.mark.parametrize(
