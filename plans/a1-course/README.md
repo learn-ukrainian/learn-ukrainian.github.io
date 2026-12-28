@@ -142,6 +142,12 @@ or “Ask with a hint of surprise.” Finish with the shared instruction below.
 Follow the [recording instructions](../../docs/runbooks/computer-voice.md) to prepare `lines.json`,
 credit the voices and check the returned MP3s. Keep the lesson’s spelling, stress marks and punctuation
 in a separate text field. For a question and its answer on one button, one reader says both with a short pause.
+
+Every computer recording has a row in [`recordings.tsv`](recordings.tsv): its model, voice, day, way and instruction, and
+the checksums of the published file and of the raw recording. What nobody can prove any more is `unknown` there, but
+the check refuses a recording without a row, with another checksum or without a known model.
+Add the rows of a conversation with `.venv/bin/python -m scripts.a1_course.recordings add recorded.jsonl`, and find
+the recordings of one model with `list --model NAME`.
 Before ordering, read the learner’s part aloud. Does it use the words the title and picture
 promise and the lesson just taught? A greeting and thanks alone won’t practise asking for a drink.
 

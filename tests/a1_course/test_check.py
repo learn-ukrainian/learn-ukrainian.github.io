@@ -429,6 +429,15 @@ def test_a_missing_build_or_lesson_is_an_error(tmp_path: Path) -> None:
     assert check.main(["7", "--dist", str(tmp_path), "--data", str(tmp_path)]) == 2
 
 
+def test_the_command_refuses_a_computer_recording_of_an_unnamed_model(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with patch.object(check, "sources", lambda *_: {"x": {"source": sound.GEMINI}}):
+        code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS))
+    assert code == 1
+    assert f"{SOUND}: is in a computer-made voice and has no row" in out
+
+
 def test_the_command_checks_sound_and_links(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Defect class: the checks of sound and links exist, but the command does not use them."""
     code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS), whole=True)

@@ -26,6 +26,7 @@ from scripts.a1_course.exercises import exercise_faults
 from scripts.a1_course.lesson import lesson_faults
 from scripts.a1_course.links import ask_links, link_faults
 from scripts.a1_course.page import Fault, read_page
+from scripts.a1_course.recordings import register_faults
 from scripts.a1_course.sound import (
     listen,
     printed_only,
@@ -376,6 +377,7 @@ def check_lesson(
         *stamp_faults,
         *_sound_check_run_faults(number, receipt, lesson_fp),
         *_said_faults(number, said_faults(page, receipt.get("sound", {}), about), lesson_fp),
+        *register_faults(page, about, dist, receipts.parent / "recordings.tsv"),
         *link_faults(page, dist, receipt.get("links", {})),
     ]
 
