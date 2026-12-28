@@ -98,7 +98,6 @@ export const own = {
   'tse-dmytro': line('Leda', 'Це Дмитро́.', 'That’s Dmytro.'),
   'pryvit-leda': line('Leda', 'Приві́т!', 'Hi!'),
   'ty-de': line('Leda', 'Ти де?', 'Where are you?'),
-  'tse-kit': line('Leda', 'Це кіт.', 'It’s a cat.'),
 } satisfies Record<string, Recording>;
 
 const reused = ['khto', 'de', 'voda', 'kava', 'moloko', 'syr', 'sup', 'restoran', 'teatr', 'kit', 'kyt',
@@ -108,6 +107,8 @@ type Reused = (typeof reused)[number];
 /** All recordings of the page: the new ones, and those of lesson 1 that come back. */
 const lineRecordings = {
   ...own,
+  // Exercise 13 prints the line of the photo scene without its exclamation mark and plays the same recording.
+  'tse-kit': line('Leda', 'Це кіт.', 'It’s a cat.'),
   ...(Object.fromEntries(reused.map((key) => [key, first[key]])) as Record<Reused, Recording>),
   pryvit: { ...first.pryvit, uk: 'приві́т', en: 'hi' } as Recording,
   ne: second.ne,
@@ -115,7 +116,8 @@ const lineRecordings = {
 };
 export type Key = keyof typeof lineRecordings;
 
-const url = (key: Key) => `/audio/a1/lesson-0${key in own ? 3 : key === 'ne' ? 2 : 1}/${key}.mp3`;
+const url = (key: Key): string => key === 'tse-kit' ? url('tse-kit-cat')
+  : `/audio/a1/lesson-0${key in own ? 3 : key === 'ne' ? 2 : 1}/${key}.mp3`;
 const sound = (key: Key): ItemSound => ({ url: url(key), text: lineRecordings[key].uk });
 const said = (...keys: Key[]) => keys.map(sound);
 const say = (key: Key) => ({ ...sound(key), en: lineRecordings[key].en });
