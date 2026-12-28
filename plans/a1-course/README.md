@@ -482,7 +482,10 @@ What the check needs: the lesson stands in `<main>` with its title as the `h1`; 
 With `everyWordAloud: true` in the lesson's data, each Ukrainian word or phrase on the page gets a play button by itself if a
 recording in `sounds` has exactly the same words; a question and a statement are different, and a sentence is never put together
 from words. If two recordings have the same words, the one with the same final mark plays, otherwise the first one in `sounds`.
-A choice of an answer gets its button only after the learner has answered. To see which texts still have no recording, run
+A phrase that the speaker leaves open, such as «Мене́ зва́ти …», gets its button if the recording's text ends with “…” too;
+otherwise the page takes the “…” for a gap to fill, and the list below does not name it.
+A choice of an answer gets its button only after the learner has answered. So does every statement of a `true-false` exercise
+in which not all statements have a recording: otherwise the button could tell which ones are true. To see which texts still have no recording, run
 `.venv/bin/python -m scripts.a1_course.aloud 3`; with `--json` it prints the same list as data.
 
 A table with speakers, a `talk` exercise and an `order` exercise can also name one recording of the whole conversation:

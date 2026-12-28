@@ -48,6 +48,20 @@ describe('which words of a text are a phrase', () => {
     expect(heard('The letter а, the ending -ти, ліс___ and Це … сік.', 'а', 'ти', 'ліс', 'це', 'сік')).toEqual([]);
   });
 
+  test('defect class: a phrase that the speaker leaves open stays silent, or a gap to fill plays the words around it', () => {
+    expect(heard('Your name goes after Мене́ зва́ти …', 'Мене́ зва́ти …')).toEqual(['Мене́ зва́ти …']);
+    expect(heard('Приві́т! Мене́ зва́ти …', 'Приві́т!', 'Мене́ зва́ти …')).toEqual(['Приві́т!', 'Мене́ зва́ти …']);
+    expect(heard('Це … сік.', 'Це … сік.', 'Це сік.', 'Це …')).toEqual([]);
+    expect(findPhrases('Це …', [sound('це')])).toEqual([]);
+  });
+
+  test('defect class: a word beside a gap is whole because a comma stands between them', () => {
+    const cut = (text: string, touch: object) => findPhrases(text, [sound('Так'), sound('Це сік.')], touch).map((phrase) => phrase.text);
+    expect(cut(', це сік.', { before: 'gap' })).toEqual([]);
+    expect(cut('Так, ', { after: 'gap' })).toEqual([]);
+    expect(cut('. Це сік.', { before: 'gap' })).toEqual(['Це сік.']);
+  });
+
   test('defect class: a word between bold and plain print is cut out of its sentence', () => {
     const parts = ['Це ', 'сік', ' means “This is juice”.'];
     const recordings = [sound('це'), sound('сік')];

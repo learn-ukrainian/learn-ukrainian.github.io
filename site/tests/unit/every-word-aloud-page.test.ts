@@ -12,7 +12,7 @@ const site = resolve(__dirname, '../..');
 /** A lesson of our own, so the published ones stay as they are. It is built once with the switch and once without. */
 const LESSON = `
 import { letterGuides } from '../components/letterGuides';
-const words = ['сік', 'сир', 'суп', 'кіт', 'дім', 'Це сік?', 'Приві́т! Як спра́ви?'];
+const words = ['сік', 'сир', 'суп', 'кіт', 'дім', 'Це сік?', 'Приві́т! Як спра́ви?', 'Мене́ зва́ти …'];
 const sound = (text) => ({ text, url: '/audio/word-' + words.indexOf(text) + '.mp3' });
 const image = { src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"/>', alt: 'a glass' };
 const options = [{ text: 'сік', correct: true }, { text: 'сир', correct: false }, { text: 'борщ', correct: false }];
@@ -31,6 +31,10 @@ export const lesson = {
     { exercise: { kind: 'true-false', name: 'Кіт', instruction: 'True or false?', items: [
       { statement: 'Це сік?', isTrue: true, explanation: 'It is сік.', image, sound: sound('сік') },
     ] } },
+    { exercise: { kind: 'true-false', name: 'Дім', instruction: 'True or false?', items: ['Це сік?', 'Це дім.'].map((statement, at) => (
+      { statement, isTrue: !at, image, sound: sound('сік') }
+    )) } },
+    { exercise: { kind: 'quiz', name: 'Кіт', questions: [{ question: 'How does she finish **Мене́ зва́ти …**?', options }] } },
     { guide: { letters: letterGuides('К').map((guide) => ({ ...guide, joinText: 'In кіт, the letters join.' })), words: ['кіт'] } },
   ] }],
   credits: { title: 'Сік', text: ['сік'] },
@@ -131,6 +135,19 @@ test('defect class: a choice is heard before the answer, moves when its button c
     expect((await words(page, '[data-activity="quiz-options"]')).sort()).toEqual(['Play сир', 'Play сік'].sort());
     expect(await page.locator('button button').count()).toBe(0);
     await quiz.getByText(/Incorrect/).waitFor();
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
+test('defect class: the page keeps back a recording that a text needs, or a statement tells by its button that it is true', async () => {
+  const page = await open('/on/');
+  try {
+    expect(await words(page, '[data-exercise="2"]')).toEqual(['Це сік?']);
+    expect(await words(page, '[data-exercise="3"]')).toEqual([]);
+    await page.locator('[data-exercise="3"]').getByRole('button', { name: 'False', exact: true }).first().click();
+    await page.locator('[data-exercise="3"]').getByRole('button', { name: 'Це сік?' }).waitFor();
+    expect(await words(page, '[data-exercise="4"]')).toEqual(['Мене́ зва́ти …']);
   } finally {
     await page.close();
   }

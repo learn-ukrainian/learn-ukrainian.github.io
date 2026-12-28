@@ -98,7 +98,8 @@ export interface Lesson {
   sounds: Record<string, ItemSound>;
   /**
    * Every Ukrainian word and phrase of the page that has a recording in `sounds` is a play button, without a `{key}`.
-   * Of two recordings with the same words the first one plays. phrases.ts says what counts as the same words.
+   * Of two recordings with the same words, the one with the same final mark plays, otherwise the first one in the list.
+   * phrases.ts says what counts as the same words.
    */
   everyWordAloud?: true;
 }

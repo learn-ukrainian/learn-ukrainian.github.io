@@ -21,7 +21,7 @@ import WatchAndRepeat from '../../components/WatchAndRepeat';
 import type { LessonExercise } from './lesson';
 import Prose from './Prose.astro';
 import SpokenTrueFalse from './SpokenTrueFalse.astro';
-import { soundsForBlock } from './texts';
+import { soundsForBlock, statementsWait } from './texts';
 
 interface Props { exercise: LessonExercise; number: number; aloud?: ItemSound[] }
 const { exercise: task, number, aloud } = Astro.props;
@@ -64,7 +64,7 @@ const own = <T extends LessonExercise>({ kind: _kind, name: _name, ...props }: T
     {task.items.map((item) => (
       <div class="find" data-aloud>
         <img src={item.image.src} alt={item.image.alt} width="400" height="240" />
-        {itsSounds ? <SpokenTrueFalse {...item} {...itsSounds} /> : <TrueFalseQuestion client:visible {...item} isUkrainian={false} />}
+        {itsSounds ? <SpokenTrueFalse {...item} {...itsSounds} wait={statementsWait(task, aloud!)} /> : <TrueFalseQuestion client:visible {...item} isUkrainian={false} />}
         <p class="aloud"></p><template><SayWord url={item.sound.url} text={item.sound.text} /></template>
       </div>
     ))}
