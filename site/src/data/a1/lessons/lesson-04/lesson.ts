@@ -36,7 +36,9 @@ export const own = {
   druzi: ohoiko('дру́зі', 'friends', 'ph-education/'),
   rys: ohoiko('рис', 'rice', 'ph-food/'),
   os: ohoiko('ось', 'here is, here are', 'ph-needs/'),
+  yak: ohoiko('як', 'how', 'ph-essential/'),
   // Whole phrases with quiet on either side in their original recordings.
+  'yak-spravy': ohoiko('Як спра́ви?', 'How are you?', 'episode1/'),
   'a-ty-yak': ohoiko('А ти як?', 'And you?', 'episode1/'),
   'mene-zvaty-anna': ohoiko('Мене́ зва́ти А́нна.', 'My name is Anna.', 'episode3/'),
   dobryi: line('Leda', 'до́брий', 'good, kind'),
@@ -68,8 +70,8 @@ export const own = {
   'khlib-i-sil': line('Leda', 'хліб і сіль', 'bread and salt'),
   spravy: line('Leda', 'спра́ви', 'affairs'),
   'mama-i-tato': line('Leda', 'ма́ма і та́то', 'mum and dad'),
-  'andrii-day': line('Puck', 'До́брий день!', 'Good day!'),
-  'assistant-day': line('Leda', 'До́брий день!', 'Good day!'),
+  'andrii-day': line('Puck', 'До́брий день!', 'Hello!'),
+  'assistant-day': line('Leda', 'До́брий день!', 'Hello!'),
   'assistant-is-that-all': line('Leda', 'Це все?', 'Is that all?'),
   'assistant-here': line('Leda', 'Ось хліб, а ось сік.', 'Here’s the bread, and here’s the juice.'),
   'assistant-goodbye': line('Leda', 'До поба́чення!', 'Goodbye!'),
@@ -78,8 +80,6 @@ export const own = {
   'mariia-olha': line('Leda', 'До́бре! А де О́льга?', 'Fine! And where’s Olha?'),
   'mariia-bye': line('Leda', 'Дя́кую! Бува́й!', 'Thanks! Bye!'),
   'andrii-bye': line('Puck', 'Бува́й!', 'Bye!'),
-  'friend-how-are-you': line('Leda', 'Як спра́ви?', 'How are you?'),
-  'you-fine': line('Puck', 'До́бре!', 'Fine!'),
   'khlib-bud-laska': line('Puck', 'Хліб, будь ла́ска.', 'Bread, please.'),
   'andrii-and-juice': line('Puck', 'І сік.', 'And juice.'),
   'diakuiu-do-pobachennia': line('Puck', 'Дя́кую! До поба́чення!', 'Thank you! Goodbye!'),
@@ -99,7 +99,7 @@ type Reused = (typeof reused)[number];
 const clips = {
   ...own,
   ...(Object.fromEntries(reused.map((key) => [key, first[key]])) as Record<Reused, Recording>),
-  'dobryi-den': { ...first['dobryi-den'], en: 'Good day!' } as Recording,
+  'dobryi-den': { ...first['dobryi-den'], en: 'Hello!' } as Recording,
   'yak-vas-zvaty': { ...first['yak-vas-zvaty'], en: 'What’s your name?' } as Recording,
   // The new recordings of these words come with lessons 1 and 2, so this lesson goes online after them.
   sup: ohoiko('суп', 'soup', 'ph-food/'),
@@ -140,10 +140,6 @@ const onTheStreet = [
   ['Mariia', 'mariia-bye'],
   ['Andrii', 'andrii-bye'],
 ] satisfies Turn[];
-const howAreYou = [
-  ['Friend', 'friend-how-are-you', 'Your friend waves to you.'],
-  ['You', 'you-fine', 'You wave back.'],
-] satisfies Turn[];
 type Turn = [speaker: string, key: Key, direction?: string];
 const translation = (key: Key, direction?: string) => direction ? `${clips[key].en} (${direction})` : clips[key].en;
 const conversation = (name: string, turns: Turn[]): ItemSound => ({
@@ -152,11 +148,10 @@ const conversation = (name: string, turns: Turn[]): ItemSound => ({
 });
 const shopConversation = conversation('lesson-04-shop', shop);
 const streetConversation = conversation('lesson-04-street', onTheStreet);
-const howAreYouConversation = conversation('lesson-04-how-are-you', howAreYou);
 /** Includes whole takes for the course sound checker, separately from the inline recordings. */
 export const recordings = {
   ...clips,
-  ...Object.fromEntries([shopConversation, streetConversation, howAreYouConversation].map(({ url, text }) => [
+  ...Object.fromEntries([shopConversation, streetConversation].map(({ url, text }) => [
     url.split('/').at(-1)!.replace(/\.mp3$/, ''), { uk: text, voice: 'computer-Leda and computer-Puck', source: google },
   ])),
 };
@@ -270,14 +265,14 @@ export const exercises = {
       ['do-pobachennia', 'goodbye to a shop assistant', 'До поба́чення! is a polite goodbye.'],
       ['andrii-bye', 'goodbye to a friend', 'Бува́й! is an informal goodbye to one person.'],
       ['assistant-is-that-all', 'Is that all?', 'Це все? asks if you’d like anything else.'],
-      ['friend-how-are-you', 'How are you?', 'Як спра́ви? asks how things are going.'],
-      ['you-fine', 'Fine!', 'До́бре! tells the other person you’re well.'],
-    ] as [Key, string, string][]).map(([key, right, why]) => ({ key, left: recordings[key].uk, right, why }));
+      ['yak-spravy', 'How are you?', 'Як спра́ви? asks how things are going.'],
+      ['dobre', 'Fine!', 'До́бре! tells the other person you’re well.', 'До́бре!'],
+    ] as [Key, string, string, string?][]).map(([key, right, why, printed]) => ({ key, left: printed ?? recordings[key].uk, right, why }));
     return { pairs: pairs.map(({ left, right, why }) => ({ left, right, why })), sounds: Object.fromEntries(pairs.map(({ key, left }) => [left, url(key)])) };
   })(),
   /** Each tile keeps its punctuation. The tiles stand here in a mixed order, and the exercise shows them so. */
   sentences: ([
-    ['friend-how-are-you', 'спра́ви? / Як', 'How are you?', '“How” comes first in this question.'],
+    ['yak-spravy', 'спра́ви? / Як', 'How are you?', '“How” comes first in this question.'],
     ['mene-zvaty-anna', 'зва́ти / А́нна. / Мене́', 'My name is Anna.', 'The name comes last.'],
     ['assistant-here', 'сік. / ось / хліб, / Ось / а', 'Here’s the bread, and here’s the juice.', 'ось goes before each thing, and а moves on from the first to the second.'],
     ['tse-mahazyn-a-ne-bank', 'а / Це / банк. / не / магази́н,', 'This is a shop, not a bank.', 'не goes just before the word for “bank”.'],
@@ -323,7 +318,7 @@ export const exercises = {
     ], said('mahazyn-leda', 'tse-mahazyn', 'tse')),
     ask('A friend asks **Як спра́ви?** How do you reply?', [
       ['Будь ла́ска!', false, 'Будь ла́ска! is “please” or “you’re welcome”.'], ['До́бре!', true, 'До́бре! is “fine”.'], ['До́брий день!', false, 'До́брий день! is a greeting.'],
-    ], said('you-fine')),
+    ], said('dobre')),
     ask('You’ve asked for bread. The shop assistant says **Це все?** You’d like juice too. What do you say?', [
       ['І сік.', true, 'І сік. is “And juice.”'], ['До поба́чення!', false, 'До поба́чення! is “Goodbye!” You still want your juice.'], ['Приві́т!', false, 'Приві́т! is a greeting between friends.'],
     ], said('andrii-and-juice')),
@@ -338,10 +333,10 @@ export const keyboard = [['й', 'у', 'е', 'н', 'г', 'з'], ['х', 'і', 'а'
 export const words = {
   use: cards('ya', 'i', 'den', 'dobryi', 'khlib', 'dobre', 'mahazyn-leda', 'druh'),
   usePhrases: cards('dobryi-den', 'do-pobachennia'),
-  recognise: cards('os', 'podruha', 'druzi', 'litera', 'zvuk', 'bank', 'hotel', 'muzei', 'yohurt', 'sup', 'sil', 'zub', 'syn',
+  recognise: cards('yak', 'os', 'podruha', 'druzi', 'litera', 'zvuk', 'bank', 'hotel', 'muzei', 'yohurt', 'sup', 'sil', 'zub', 'syn',
     'rys', 'holub', 'kin', 'los', 'lis', 'pan', 'holod', 'kholod', 'plid', 'plit'),
   // Phrases need the wide column of a list on its own.
-  recognisePhrases: [say('assistant-is-that-all'), say('friend-how-are-you'), { ...say('a-ty-yak'), en: 'And you? (informal)' }, { ...say('andrii-bye'), en: 'Bye! (informal)' },
+  recognisePhrases: [say('assistant-is-that-all'), say('yak-spravy'), { ...say('a-ty-yak'), en: 'And you? (informal)' }, { ...say('andrii-bye'), en: 'Bye! (informal)' },
     { ...say('yak-tebe-zvaty'), en: 'What’s your name? (informal)' }, { ...say('yak-vas-zvaty'), en: 'What’s your name? (polite)' }, say('mene-zvaty-anna')],
 };
 
@@ -369,7 +364,7 @@ export const lesson: Lesson = {
   description: 'Six more Ukrainian letters, the soft sign, and what to say in a shop and to a friend on the street.',
   cover: {
     scene: jug,
-    lead: '**До́брий день!** Good day!',
+    lead: '**До́брий день!** Hello!',
     text: [
       'You first heard this greeting in lesson 1. With three more letters, **б**, **й** and **ь**, you can read it too.',
       'Andrii buys bread and juice in a small shop. Later, on the street, he runs into his friend Mariia. She’s looking for their friend Olha.',
@@ -384,7 +379,7 @@ export const lesson: Lesson = {
         { alphabet },
         { p: 'Here is one more word with each letter.' },
         { words: sixLetters.map(([upper, , key]) => ({ ...say(key), mark: upper.toLowerCase() })) },
-        { p: 'A **магази́н** is a shop. You’ll meet the Ukrainian word for “magazine” in the next lesson.' },
+        { p: 'A **магази́н** is a shop, not a magazine. You’ll meet the Ukrainian word for “magazine” in the next lesson.' },
         { heading: 'Й and Я' },
         { p: '**Й** looks like **и** with a small curved mark on top. **И** is a vowel. **Й** is a consonant, so it doesn’t add a syllable. The two vowels in **музе́й** give it two syllables.' },
         { p: '**Я** has two jobs. At the start of a word and after a vowel it stands for two sounds, **й** and **а**, as in **я** and **Марі́я**. After a consonant it stands for just one sound, **а**, and shows that the consonant is soft, as in the name **Ната́ля**, Natalia.' },
@@ -417,7 +412,7 @@ export const lesson: Lesson = {
       title: 'Voiced and voiceless',
       blocks: [
         { scene: pots },
-        { p: 'Many Ukrainian consonants come in pairs, like **б** and **п**. **Б** is voiced and **п** is voiceless. English *b* is voiced too, and *p* is voiceless.' },
+        { p: 'Many Ukrainian consonants come in pairs, like **б** and **п**. **Б** is voiced, which means that your throat hums as you say it, and **п** is voiceless, which means that it doesn’t. English *b* and *p* are the same kind of pair.' },
         { table: [['Voiced', '**б**', '**д**', '**з**', '**г**'], ['Voiceless', '**п**', '**т**', '**с**', '**х**']] },
         { p: '**Г** and **х** may surprise you. Ukrainian **г** isn’t the sound of English *g*. You’ll meet the letter for that sound in lesson 6. The voiceless partner of **г** is **х**.' },
         { p: 'In each pair of words below, only one consonant changes.' },
@@ -443,7 +438,7 @@ export const lesson: Lesson = {
       title: 'In the shop',
       blocks: [
         { p: 'It’s noon, and the shop smells of fresh bread. The shop assistant greets Andrii with {assistant-day} He answers {andrii-day}' },
-        { p: '**до́брий** describes people and things. **До́брий день!** is “good day”, and **до́брий друг** is a good friend.' },
+        { p: '**До́брий день!** means “Hello!” (literally “good day”). **до́брий** means “good, kind”, so **до́брий друг** is a good friend.' },
         { p: 'Andrii asks for bread. {khlib-bud-laska} “Bread, please.”' },
         { p: 'The shop assistant wants to know if he’d like anything else. {assistant-is-that-all} “Is that all?”' },
         { p: 'Andrii remembers the juice. {andrii-and-juice} “And juice.” **і** means “and”. It adds one thing to another, as in **ма́ма і та́то**, “mum and dad”.' },
@@ -463,9 +458,7 @@ export const lesson: Lesson = {
       blocks: [
         { scene: street },
         { heading: 'How are you?' },
-        { p: '**Як спра́ви?** means “How are you?” Here **спра́ви** refers to what’s going on in your life. A simple reply is **До́бре!** “Fine!”' },
-        { p: 'Here are the question and the reply together.' },
-        { table: dialogue(howAreYou), conversation: howAreYouConversation },
+        { p: '**Як** means “how”. When friends meet, they often ask **Як спра́ви?** “How are you?” Here **спра́ви** refers to what’s going on in your life. A simple reply is **До́бре!** “Fine!”' },
         { heading: 'Where’s Olha?' },
         { p: 'On the street, away from the shop, Andrii runs into Mariia. She’s looking for their friend Olha, and he saw Olha a minute ago.' },
         { p: 'Mariia is happy to see him. {mariia-hi} “Hi! How are you?”' },
@@ -484,7 +477,7 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'You know every line now. This is how the conversation sounds when Andrii and Mariia meet.' },
         { table: dialogue(onTheStreet), conversation: streetConversation },
-        { p: 'Mariia heads for the bank, and Andrii takes the bread and juice home.' },
+        { p: 'Mariia heads for the bank. Andrii stays where he is for a moment with his bread and juice.' },
         { heading: 'Exercises' },
         { exercise: { kind: 'quiz', name: 'On the street', instruction: 'Read the conversation again and answer the questions.', questions: exercises.onTheStreet } },
       ],
@@ -499,12 +492,13 @@ export const lesson: Lesson = {
           ['**Як вас зва́ти?**', 'What’s your name? (to a stranger)'],
           ['**Мене́ зва́ти А́нна.**', 'My name is Anna.'],
         ] },
-        { p: 'In these questions **тебе́** is the informal “you” for one person, and **вас** is the polite “you”. The answer is the same for both.' },
+        { p: 'In these questions **тебе́** is the informal “you” for one person, and **вас** is the polite “you”. The answer is the same for both. Each question begins with **як**, “how”, where English has “what”.' },
         { heading: 'Friends' },
         { p: 'A male friend is a **друг** and a female friend is a **по́друга**. The plural is **дру́зі**, “friends”.' },
-        { p: 'Andrii is at home now, and the shopping is on the table.' },
+        { p: 'Andrii is still on the street with his shopping, and Mariia has just joined Olha down by the bank. The first sentence about them has a dash. Between two nouns Ukrainian writes a dash where English says “is” or “are”.' },
         { p: '**Андрі́й і Марі́я — дру́зі.** **Андрі́й тут.** **Хліб і сік тут.** **А Марі́я і О́льга там, де банк.**' },
         { p: 'Andrii and Mariia are friends. Andrii is here. The bread and the juice are here. And Mariia and Olha are over there, by the bank.' },
+        { p: 'Together with **не**, the word **а** says “this, not that”, as in **Це магази́н, а не банк.** “This is a shop, not a bank.”' },
         { heading: 'Exercises' },
         { exercise: { kind: 'quiz', name: 'Who is where?', instruction: 'Read the short passage again and answer the questions.', questions: exercises.passage } },
         { exercise: { kind: 'unjumble', name: 'Sentences', instruction: 'Put the words in order to match the English.', items: exercises.sentences } },
@@ -537,7 +531,7 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `The conversations, the sentences and some of the words use the computer-made voices Leda and Puck from [Google Gemini](${google}). Leda reads the shop assistant, Mariia, the friend and the single words and sentences. Puck reads Andrii and your part.`,
+      `The conversations, the sentences and some of the words use the computer-made voices Leda and Puck from [Google Gemini](${google}). Leda reads the shop assistant, Mariia and the single words and sentences. Puck reads Andrii and your part.`,
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads many of the words. They come from her free recordings about ${annaReads}, used with credit. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
       'Learn Ukrainian provided the illustrations and handwriting.',
       `The drawings of the milk jug and the twin pots are based on [a jug](${honchar}1128) from Malyi Rozhyn and [two joined pots](${honchar}519) made by Vasyl Shostopalets in Sokal in 1872. The patterned fish on the market street comes from [a decorated egg](${honchar}1357) from the Ivano-Frankivsk region. All three are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,

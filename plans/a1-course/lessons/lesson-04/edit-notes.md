@@ -223,3 +223,17 @@ The owner decided the new conversations. The lesson was reworked as one whole, s
 | Exercise 15 | Seven questions; Будь ла́ска! as “here you are” | Eight, with «Це все?»; Будь ла́ска! as “please” or “you’re welcome” | The new scene; the meanings that lesson 2 teaches. |
 | Words | «Ось, будь ла́ска.» | «Це все?» and **ось** to recognise | The new conversation. |
 | Voices | Five people, Leda and Puck | Anna Ohoiko, Leda and Puck | One set of voices. |
+
+### After the first reading of the new text
+
+| Where | Before | After | Why |
+| --- | --- | --- | --- |
+| Opening, part 5, exercise 9, word list | До́брий день! is “Good day!” | “Hello!”; the literal meaning stands once, in part 5 | Lesson 1 says “Hello!”, and so does an English speaker in a shop. |
+| Part 1 | “A магази́н is a shop.” | “… is a shop, not a magazine.” | The false friend is clear at once. |
+| Part 3 | voiced and voiceless without an explanation | With б the throat hums, with п it doesn’t | The words are new to most learners. |
+| Part 6 | A small conversation of two people who wave: «Як спра́ви?» — «До́бре!» | The two phrases, explained one by one | Nobody opens with this question without a greeting. |
+| Part 6, part 8, word list | як without a meaning | “how”, before the first question with it | It stands in four questions of the lesson. |
+| End of part 7, part 8 | Andrii goes home; the passage is set at his table | He stays on the street for a moment; Mariia has joined Olha by the bank | тут and там are true for the reader. |
+| Part 8 | The dash in «Андрі́й і Марі́я — дру́зі.» without a word | One sentence explains it | Lessons 1 to 3 have no such dash. |
+| Part 8, before exercise 13 | — | а не is “this, not that” | The exercise uses it. |
+| Sounds | «Як спра́ви?» from the small conversation | Anna Ohoiko’s recording, as in edition 1.0; як is hers too | Her recordings come first. |

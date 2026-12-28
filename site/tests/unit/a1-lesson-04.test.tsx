@@ -87,7 +87,7 @@ describe('A1 lesson 4: recordings', () => {
 
   test('defect class: a whole conversation can be played before each of its lines had its own button and its meaning', () => {
     const talks = blocks.flatMap((block, at) => ('table' in block && block.conversation ? [{ block, at }] : []));
-    expect(talks).toHaveLength(3);
+    expect(talks).toHaveLength(2);
     const aloud = soundsForEveryText(lesson) || undefined;
     for (const { block, at } of talks) {
       const before = blocks.slice(0, at).flatMap((earlier) => ('p' in earlier ? [parseProse(earlier.p, lesson.sounds, aloud)] : []));
