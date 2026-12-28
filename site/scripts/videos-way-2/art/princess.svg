@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1200" stroke-linecap="round" stroke-linejoin="round">
+<g id="princess">
+<path d="M380 60Q236 66 214 236Q204 372 150 470Q76 700 54 1180H706Q690 700 612 470Q556 372 546 236Q524 66 380 60Z" fill="#1c4a48"/>
+<path d="M380 60Q524 66 546 236Q556 372 612 470Q690 700 706 1180H520Q520 760 470 540Q440 420 452 300Q462 150 380 60Z" fill="#12353a"/>
+<path id="princess-face" d="M380 132Q288 138 290 262Q300 376 380 420Q460 376 470 262Q472 138 380 132Z" fill="#0b2226"/>
+<path d="M380 118Q268 124 272 266Q284 400 380 446Q476 400 488 266Q492 124 380 118Z" fill="none" stroke="#e3a63d" stroke-width="15"/><path d="M380 118Q268 124 272 266Q284 400 380 446Q476 400 488 266Q492 124 380 118Z" fill="none" stroke="#472a23" stroke-width="5" stroke-dasharray="2 17"/>
+<path d="M380 446Q352 700 344 1180M380 446Q408 700 416 1180" fill="none" stroke="#e3a63d" stroke-width="9"/><path d="M380 520V1180" stroke="#a1341c" stroke-width="30" stroke-dasharray="4 58"/>
+<path d="M232 470Q180 780 170 1180M286 560Q250 860 252 1180M528 470Q580 780 590 1180M476 560Q512 860 508 1180" fill="none" stroke="#2f6a66" stroke-width="8"/>
+<path d="M58 1140Q380 1178 702 1140" fill="none" stroke="#e3a63d" stroke-width="16"/>
+</g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1200" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#fff1cf" stroke-width="8">
+<g id="voice-dog" transform="translate(330 300) rotate(-3) scale(1.5)"><path d="M0 60Q10 20 46 24Q90 40 150 34Q176 10 168-20Q190-44 214-28L250-14L216 0Q206 40 190 60L196 130M178 70L170 128M46 60L40 130M20 56L10 126M40 62Q110 78 184 62M0 60Q-40 40-34 4Q-14-22 8-4Q20 18-2 24M206-24a4 4 0 1 0 8 0a4 4 0 1 0-8 0M176-30L166-58L192-40" stroke-width="8"/></g>
+<g id="voice-duck" transform="translate(1480 860) rotate(4) scale(1.5)"><path d="M0 0Q6-34 40-32Q70-22 62 14Q60 40 90 48Q170 30 236 60L280 40Q270 110 200 126Q90 146 50 96Q20 60 18 24L-26 20L0 4M34-8a5 5 0 1 0 10 0a5 5 0 1 0-10 0M110 74Q160 62 210 82M108 94Q150 88 190 100" stroke-width="8"/></g>
+<g id="voice-palm" transform="translate(1720 260) rotate(8) scale(1.35)"><path d="M0 200Q-34 130-30 80L-64 36Q-70 14-48 22L-22 52L-30-40Q-24-66-10-42L4 34L8-66Q20-88 32-64L30 36L52-48Q68-66 74-44L56 46L88-12Q104-24 106-4L76 84Q74 150 58 200Z" stroke-width="8"/></g>
+<g id="voice-cross-1" transform="translate(980 190) rotate(0) scale(1.2)"><path d="M0-60V90M-44-14H44M-16-60H16M-16 90H16M-44-30V2M44-30V2" stroke-width="8"/></g>
+<g id="voice-cross-2" transform="translate(210 960) rotate(-6) scale(1.1)"><path d="M0-60V90M-44-14H44M-16-60H16M-16 90H16M-44-30V2M44-30V2" stroke-width="8"/></g>
+</g>
+<text id="voice-petro" x="1010" y="1010" font-size="86" letter-spacing="9" transform="rotate(3 1010 1010)" font-family="FreeSerif" fill="#fff1cf">петро</text>
+<text id="voice-tat" x="560" y="820" font-size="84" letter-spacing="9" transform="rotate(-4 560 820)" font-family="FreeSerif" fill="#fff1cf">тать</text>
+<text id="voice-amin" x="1010" y="560" font-size="96" letter-spacing="9" transform="rotate(2 1010 560)" font-family="FreeSerif" fill="#fff1cf">амин</text>
+<text id="voice-kral" x="420" y="1090" font-size="78" letter-spacing="9" transform="rotate(3 420 1090)" font-family="FreeSerif" fill="#fff1cf">кралъ</text>
+</svg>
