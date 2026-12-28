@@ -492,6 +492,9 @@ Recordings the stress model mishears:
 | Lesson 10, `conversation-lesson-10-desk.mp3` | `f7d2098a970e` | дя́кую | дяку́ю | 20.0 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
 | Lesson 10, `conversation-lesson-10-fence.mp3` | `6051e01077d1` | дя́кую | дяку́ю | 20.6 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
 | Lesson 10, `nina-melnyk-sulafat.mp3` | `c8b355e2227e` | ні́на | ніна́ | 2.9 | A blind listener heard «ні́на». ULIF entry 137993 gives ні́на here. |
+| Lesson 4, `mariia-thanks.mp3` | `bb9d90952b87` | дя́кую | дяку́ю | 23.6 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. The loudest 50 ms windows for я and у start at 178 and 368 ms and measure −15.2 and −19.8 dBFS, 184 and 190 Hz. |
+| Lesson 4, `conversation-lesson-04-street.mp3` | `5226d96c10e1` | дя́кую | дяку́ю | 18.1 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. The loudest 50 ms windows for я and у start at 8818 and 9008 ms and measure −15.2 and −19.8 dBFS, 184 and 190 Hz. |
+| Lesson 10, `imia.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/plural-of-ukrainian-nouns-special-forms/) | `4b67e5ae504c` | ім'я́ | і́м'я | 3.0 | A blind listener heard «ім’я́». ULIF entry 89864 gives only ім’я́. |
 
 ULIF entry 87918 gives only зо́шит. For this word the measurements use 50 ms windows starting at 220 and 470 ms in
 lesson 15 and at 190 and 440 ms in lesson 17.
@@ -568,6 +571,7 @@ Near vowels confirmed by listening:
 | Lesson 9, `is-this-kyiv.mp3` | `a1d3613b87a4` | Це Ки́їв? | 5 | 0.47 Bark from і. A blind listener heard и. |
 | Lesson 9, `mene-zvaty-nina.mp3` | `93a07a1220e9` | Мене́ зва́ти Ні́на. | 10 | 0.41 Bark from і. A blind listener heard и. |
 | Lesson 10, `conversation-lesson-10-fence.mp3` | `6051e01077d1` | Приві́т! Як спра́ви? Приві́т! Норма́льно, дя́кую! А ти як? До́бре! Бува́й! Бува́й! | 44 | 0.63 Bark from і. A blind listener heard и. |
+| Lesson 10, `conversation-lesson-10-coffee.mp3` | `6f7d460a6d2a` | Приві́т! Як тебе́ зва́ти? Мене́ зва́ти Андрі́й. Ду́же приє́мно! Мене́ зва́ти Ні́на. | 3 | 0.596 Bark from і. A blind listener heard и. |
 
 In the five files of lessons 15 to 17 with a computer voice the first vowel is louder and longer, measured over 25 ms. A vowel lasts here
 while it stays within 10 dB of its loudest moment. In `eitherOne.mp3` the voice rises before «або́», so the pitch says nothing about the stress there.
@@ -617,6 +621,8 @@ Recordings the letter model mishears:
 | Lesson 9, `ni-tse-ne-kit.mp3` | `f9954db28b85` | ні це не кіт це сік | ні це не кід це сік | 0.1 | A blind listener heard «Ні́, це не кі́т, це сі́к.». By 0.1, away 0.01. |
 | Lesson 10, `conversation-lesson-10-fence.mp3` | `6051e01077d1` | привіт як справи привіт нормально дякую а ти як добре бувай бувай | привіт як справи привід нормально дякую а ти як добре бувай бувай | 1.0 | A blind listener heard «Приві́т! Як спра́ви? Приві́т! Норма́льно, дя́кую. А ти́ як? До́бре. Бува́й! Бува́й!». By 1.0, away 0.02. |
 | Lesson 10, `conversation-lesson-10-glad.mp3` | `83f9493f997d` | дуже приємно я дуже радий | дуже приємна я дуже радий | 3.2 | A blind listener heard «Ду́же приє́мно. Я ду́же ра́дий.». By 3.2, away 0.29. |
+| Lesson 4, `andrii-hi.mp3` | `37536e6d3960` | привіт добре а ти як | привід добре а ти як | 0.3 | A blind listener heard «Приві́т! До́бре. А ти́ я́к?». By 0.3, away 0.03. |
+| Lesson 4, `conversation-lesson-04-street.mp3` | `5226d96c10e1` | привіт як справи привіт добре а ти як добре а де віра вона там де банк дякую | привід як справи привіт добре а ти як добре а де віра вона там де банк дякую | 0.3 | A blind listener heard both greetings as «Приві́т!». By 0.3, away 0.01. |
 
 A «д» keeps the voice while the mouth is closed. Before this «т» the sound falls to silence, so the consonant is «т».
 In the table, ∅ means that the model wrote no letters.
