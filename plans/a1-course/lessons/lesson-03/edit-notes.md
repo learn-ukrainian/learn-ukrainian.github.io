@@ -136,3 +136,16 @@ Every conversation is heard in whole lines: Olena is Leda, Nina is Zephyr, Vira 
 | Three computer-made voices in the credits | Four, with Sulafat | Vira has her own voice. |
 
 Questions for the owner: none
+
+### Whole conversations and playback
+
+| Before | After |
+| --- | --- |
+| Olena has one row with «Ні, це не Дмитро́.» and «Це Іва́н.» | Each line has its own row and recording. Olena points to Ivan between them. |
+| Olena’s message shows both sentences in one row | «Приві́т!» and «Ти де?» each have a row and keep their original whole recordings. |
+| The two name exercises offer «Мене́ зва́ти» | They offer «Мене́ зва́ти …», with the name left open. |
+| The tables play each turn separately, and the learner’s dialogue plays its lines in sequence | The photo, tail, selfie, knock, names and learner dialogues each have a button that plays the whole conversation. |
+| The quizzes play just the correct reply after a choice | Exercises 10, 13 and 16 play the whole exchange in the feedback. The prompt and reply also have their own clips from the same take. |
+| Nina is Zephyr and Vira shares the same clips between her scene and the learner’s dialogue | Nina is Gacrux. Vira stays Sulafat and uses the clips from each scene’s own take. Olena and the friend are Leda, and the learner is Puck. |
+| Some printed phrases and quiz choices have no button | The page finds the whole recordings for its printed text. The standalone «а» is explained in the voice table and is heard in the questions that use it. |
+| «метро́» reuses an extract and «не» reuses a local cut | «метро́» uses the whole word for lesson 1, and «не» uses Halia Raptova’s whole word from lesson 2. |

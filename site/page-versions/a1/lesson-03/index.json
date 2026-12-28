@@ -3,9 +3,9 @@
   "page": "a1/lesson-03",
   "selected": {
     "version": "draft of 1.1",
-    "date": "2026-12-27",
-    "change": "You can hear whole lines in the photo conversations, with a different voice for each person.",
-    "sha256": "921f139328fd062e595c7499eb72f024f0327d6e68e377853ec3ef2a52054e8c"
+    "date": "2026-12-28",
+    "change": "Hear each whole conversation and replay its lines one at a time.",
+    "sha256": "4c207aa08719c0cf3960c521d280fc4f2b6a38019b8d924a8d8a76f163236416"
   },
   "kept": [
     {
