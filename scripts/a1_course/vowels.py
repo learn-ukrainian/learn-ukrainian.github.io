@@ -194,10 +194,12 @@ MISHEARD = {
     "e64e798ded6eb086bacbf97e88398ff82189277e45badf6b50828ac87a0f9939": ("дя́кую", "дяку́ю"),
     "3acb7daedf48b4680d683e3bf05b88ce9ff2d3096a22cf39f9f7ad29f2582c62": ("дя́кую", "дяку́ю"),
     "9f8b776b105f786c6aebb629c227f47c689216b1a4ae7b40978cc8a9b7f847fe": ("ки́їв", "киї́в"),
+    "e763a560ad88f70ec6930344ae87f160c2b29d511da656fc1e46eaf90782f341": ("ки́їв", "киї́в"),
 }
 # A second stress that the model mishears in a recording of the table above, with its own row in the same README table.
 MISHEARD_ALSO = {
     ("b4bb7f8e88e0c6c7b2fb8ee9386e7f46de22823e3f6459205880f6d7f94c810f", "живете́", "живе́те"),
+    ("3acb7daedf48b4680d683e3bf05b88ce9ff2d3096a22cf39f9f7ad29f2582c62", "ки́їв", "киї́в"),
 }
 # Recordings that are right although the letter model hears another sound in them: SHA-256 of the file, all its words
 # as printed, the same as heard. The proof of each stands in the table “Recordings the letter model mishears” there.
