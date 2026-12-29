@@ -587,12 +587,37 @@ def test_later_optional_owner_read_cannot_invalidate_a_released_edition(tmp_path
     assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
 
 
+def _catalog(root: Path) -> None:
+    """Story is second. Its next link and passage skip the unpublished third entry."""
+    bio = root / "site/src/data/bio"
+    people = []
+    for i, name in enumerate(("Before", "Story", "Hidden", "After", "Last"), 1):
+        people.append({"n": i, "name": name})
+        folder = bio / "entries" / name.lower()
+        entry = {"published": i != 3, "person": i, "title": name, "opening": {"file": "portrait"}}
+        _write(folder / "entry.json", json.dumps(entry))
+        _write(folder / "portrait.webp", "Portrait")
+    _write(bio / "people.json", json.dumps(people))
+    dates = [
+        {"n": i, "years": "1600", "stage": "princes", "source": "https://example.org/", "checked": True}
+        for i in range(1, 6)
+    ]
+    _write(bio / "timeline.json", json.dumps({"dates": dates}))
+    _write(
+        bio / "series.json",
+        '{"order":[1,2,3,4,5],"passages":[{"from":2,"to":4,"body":["Link"]},{"from":1,"to":2,"body":["Incoming"]}]}',
+    )
+    _write(root / "site/src/trail-post/shell/StoryReader.astro", "Reader")
+
+
 def _proved_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, list[str | None]]:
     """A public story with a file and a time for each file step, and the publisher's real kind of result."""
     from lu_machinery.api import page_history
 
     page = "bio/story"
     _public_story(root)
+    _catalog(root)
+    _record(root, page)
     _write(versions.teacher.waiting_path(root), "{}")
     source = versions.teacher.workflow_path_for_page(page, root)
     workflow = json.loads(source.read_bytes())
@@ -615,6 +640,72 @@ def _proved_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, li
     monkeypatch.setattr(versions.teacher, "check_all", check_all)
     monkeypatch.setattr(page_history, "read", lambda *_: {"publication": result})
     return source, bases
+
+
+def test_release_keeps_proof_when_another_lifes_timeline_source_changes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _proved_story(tmp_path, monkeypatch)
+    timeline = tmp_path / "site/src/data/bio/timeline.json"
+    data = json.loads(timeline.read_bytes())
+    data["dates"][0]["source"] = "https://example.org/new"
+    _write(timeline, json.dumps(data))
+    versions.prepare(tmp_path, "bio/story", "correction", "First reading.")
+    assert versions._index(tmp_path, "bio/story")["selected"]["version"] == "1.0"
+    saved, _ = versions._snapshot(tmp_path, "bio/story", "HEAD")
+    current, _ = versions._snapshot(tmp_path, "bio/story")
+    assert saved["shared"] != current["shared"]
+
+
+@pytest.mark.parametrize(
+    ("file", "before", "after"),
+    [
+        ("people.json", "Before", "New name"),
+        ("series.json", "1,2,3,4,5", "1,3,2,4,5"),
+        ("series.json", "Incoming", "Unshown"),
+    ],
+)
+def test_release_ignores_unshown_catalog_changes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, file: str, before: str, after: str
+) -> None:
+    _proved_story(tmp_path, monkeypatch)
+    path = tmp_path / "site/src/data/bio" / file
+    assert before in path.read_text()
+    _write(path, path.read_text().replace(before, after))
+    assert versions._release(tmp_path, "bio/story")
+
+
+@pytest.mark.parametrize(
+    ("file", "before", "after"),
+    [
+        ("timeline.json", '"n": 2, "years": "1600"', '"n": 2, "years": "1601"'),
+        ("people.json", "Story", "Other"),
+        ("timeline.json", '"n": 2', '"n": 6'),
+        ("timeline.json", '"n": 1', '"n": 2'),
+        ("timeline.json", '"dates"', 'broken'),
+        ("people.json", '"n": 2', '"n": 6'),
+        ("series.json", "1,2,3,4,5", "5,2,3,4,1"),
+        ("series.json", "1,2,3,4,5", "1,2,3,5,4"),
+        ("series.json", "1,2,3,4,5", "5,1,2,3,4"),
+        ("series.json", "1,2,3,4,5", "1,2,2,3,4,5"),
+        ("series.json", "Link", "New passage"),
+        ("series.json", '"from":1,"to":2', '"from":2,"to":4'),
+        ("entries/before/entry.json", "Before", "New title"),
+        ("entries/after/entry.json", "After", "New title"),
+        ("entries/after/portrait.webp", "Portrait", "New portrait"),
+        ("entries/hidden/entry.json", "false", "true"),
+        ("../../trail-post/shell/StoryReader.astro", "Reader", "Revised"),
+    ],
+)
+def test_release_refuses_changed_or_ambiguous_life_inputs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, file: str, before: str, after: str
+) -> None:
+    _proved_story(tmp_path, monkeypatch)
+    path = tmp_path / "site/src/data/bio" / file
+    assert before in path.read_text()
+    _write(path, path.read_text().replace(before, after))
+    with pytest.raises(ValueError):
+        versions._release(tmp_path, "bio/story")
 
 
 def test_release_checks_the_site_against_main_as_ci_does(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
