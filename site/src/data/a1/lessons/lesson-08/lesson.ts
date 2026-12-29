@@ -63,7 +63,6 @@ const own = {
   alfavit: leda('алфа́віт', 'alphabet'),
   andrii: leda('Андрі́й', 'Andrii'),
   kafe: leda('кафе́', 'café'),
-  kyiv: leda('Ки́їв', 'Kyiv'),
   litera: leda('лі́тера', 'letter'),
   malenkyi: leda('мале́нький', 'small'),
   mariia: leda('Марі́я', 'Mariia'),
@@ -81,10 +80,10 @@ const own = {
   zhurnal: leda('журна́л', 'magazine'),
   zvaty: leda('зва́ти', 'to call'),
 };
-/** Recordings of Anna Ohoiko in lesson 1 that come back. */
+/** Recordings of Anna Ohoiko and Tohaomg in lesson 1 that come back. */
 const again = {
   mama: first.mama, tato: first.tato, kit: first.kit, ya: first.ya, khto: first.khto, de: first.de,
-  'mene-zvaty': first['mene-zvaty'], shkola: first.shkola,
+  'mene-zvaty': first['mene-zvaty'], shkola: first.shkola, kyiv: first.kyiv,
 };
 const clips = { ...again, ...own };
 type Key = keyof typeof clips;
@@ -417,6 +416,7 @@ export const lesson: Lesson = {
     title: 'Voices and pictures',
     text: [
       `The conversations, the sentences, the captions and some of the words are read by two computer-made voices from [Google Gemini](${google}), called Leda and Puck. Leda reads Mariia, the captions and some of the single words. Puck reads Andrii and your part.`,
+      `Tohaomg reads ${clips.kyiv.uk} for Lingua Libre ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The recording was trimmed and its volume adjusted.`,
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the other words and the phrase Мене́ зва́ти …. They come from her free recordings on ${fromAnna}, used with credit.`,
       'Learn Ukrainian drew the illustrations and handwriting. The framed portrait draws on [The Family of Pavlo Petrenko](https://honchar.org.ua/collections/detail/1180) by Panas Yarmolenko. The birds beside the letter come from [a woven towel](https://honchar.org.ua/collections/detail/2314) from Makyshyn. Both originals are in the Ivan Honchar Museum in Kyiv. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],

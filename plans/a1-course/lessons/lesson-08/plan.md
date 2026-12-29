@@ -120,7 +120,7 @@ Give both palettes the same readable contrast. Letter shapes and answers belong 
 
 ## Sound
 
-Two kinds of recordings: Anna Ohoiko’s, and the computer voices Leda and Puck. Recordings by other people are no longer used. Leda reads Mariia, the captions and some of the single words. Puck reads Andrii and the learner’s part.
+Three kinds of recordings: Anna Ohoiko’s, one by Tohaomg, and the computer voices Leda and Puck. Leda reads Mariia, the captions and some of the single words. Puck reads Andrii and the learner’s part.
 
 | Word | Voice | Where it comes from |
 | --- | --- | --- |
@@ -132,6 +132,7 @@ Two kinds of recordings: Anna Ohoiko’s, and the computer voices Leda and Puck.
 | магазин | Anna Ohoiko | her page on the town, the same cut as in lesson 4 |
 | відчинено, зачинено, вихід | Anna Ohoiko | Five Minute Ukrainian 1-18 and 1-43 |
 | мама, тато, кіт, я, хто, де, школа, Мене звати … | Anna Ohoiko | files of lesson 1, public already |
+| Київ | Tohaomg, Lingua Libre | a file of lesson 1, public already |
 | the three conversations | Puck and Leda | one take of each whole conversation; every line is cut from it |
 | the other words, captions and sentences | Leda | takes of 28 December 2026, files of this lesson; [`voices.tsv`](voices.tsv) gives the reason for each single word |
 
