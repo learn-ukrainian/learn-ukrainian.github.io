@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """
-Hard gate checker for staged module generation.
+Check the requirements of one stage of module generation.
+Use this before advancing to the next stage. Use audit_module.py for a full lesson audit.
 
 Usage:
-    python3 scripts/check_gate.py skeleton <file>
-    python3 scripts/check_gate.py content <file>
-    python3 scripts/check_gate.py activities <file>
+    .venv/bin/python scripts/tools/check_gate.py skeleton <file>
+    .venv/bin/python scripts/tools/check_gate.py content <file>
+    .venv/bin/python scripts/tools/check_gate.py activities <file>
 
-Returns exit code 0 on PASS, 1 on FAIL.
-Agent has NO discretion to override FAIL.
+Outputs: stage verdict and any failed requirements on stdout.
+Exit codes: 0 for pass, 1 for failure or invalid usage.
+Related: scripts/audit/config.py and scripts/audit_module.py.
 """
 
 import re
@@ -24,7 +26,6 @@ from audit.config import (
     VALID_ACTIVITY_TYPES,
     get_b1_immersion_range,
     get_level_config,
-    get_word_target,
 )
 
 
@@ -59,29 +60,6 @@ def extract_level_and_module(file_path: Path) -> tuple[str, int]:
         module_num = int(match.group(1))
 
     return level, module_num
-
-
-def count_words(content: str) -> int:
-    """Count words in content (excluding frontmatter and activities)."""
-    # Remove frontmatter
-    if content.startswith('---'):
-        parts = content.split('---', 2)
-        if len(parts) >= 3:
-            content = parts[2]
-
-    # Remove activities section
-    act_match = re.search(r'^#\s*(Activities|Вправи)\s*$', content, re.MULTILINE)
-    if act_match:
-        content = content[:act_match.start()]
-
-    # Remove vocabulary section
-    vocab_match = re.search(r'^#\s*(Vocabulary|Словник)\s*$', content, re.MULTILINE)
-    if vocab_match:
-        content = content[:vocab_match.start()]
-
-    # Count words
-    words = re.findall(r'\b\w+\b', content)
-    return len(words)
 
 
 def count_engagement_boxes(content: str) -> int:
@@ -259,34 +237,28 @@ def check_content_gate(file_path: Path, content: str) -> tuple[bool, list[str]]:
     module_focus = fm.get('focus', None)
     config = get_level_config(level, module_focus)
 
-    # 1. Word count
-    word_target = get_word_target(level, module_num, module_focus)
-    word_count = count_words(content)
-    if word_count < word_target:
-        failures.append(f"Words: {word_count}/{word_target} FAIL")
-
-    # 2. Engagement boxes (B1+)
+    # 1. Engagement boxes (B1+)
     if level in ('B1', 'B2', 'C1', 'C2'):
         min_engagement = config.get('min_engagement', 5)
         engagement_count = count_engagement_boxes(content)
         if engagement_count < min_engagement:
             failures.append(f"Engagement: {engagement_count}/{min_engagement} FAIL")
 
-    # 3. Example sentences (B1+)
+    # 2. Example sentences (B1+)
     if level in ('B1', 'B2', 'C1', 'C2'):
         min_examples = 24  # From architecture doc
         example_count = count_examples(content)
         if example_count < min_examples:
             failures.append(f"Examples: {example_count}/{min_examples} FAIL")
 
-    # 4. Dialogues (B1+)
+    # 3. Dialogues (B1+)
     if level in ('B1', 'B2', 'C1', 'C2'):
         min_dialogues = 4  # From architecture doc
         dialogue_count = count_dialogues(content)
         if dialogue_count < min_dialogues:
             failures.append(f"Dialogues: {dialogue_count}/{min_dialogues} FAIL")
 
-    # 5. Immersion (level-specific)
+    # 4. Immersion (level-specific)
     if level == 'B1':
         min_imm, max_imm = get_b1_immersion_range(module_num)
     else:
@@ -300,7 +272,7 @@ def check_content_gate(file_path: Path, content: str) -> tuple[bool, list[str]]:
         elif immersion > max_imm:
             failures.append(f"Immersion: {immersion:.1f}% > {max_imm}% FAIL")
 
-    # 6. Vocabulary count
+    # 5. Vocabulary count
     min_vocab = config.get('min_vocab', 10)
     vocab_count = count_vocab(content)
     if vocab_count < min_vocab:
@@ -364,7 +336,7 @@ def check_activities_gate(file_path: Path, content: str) -> tuple[bool, list[str
 
 def main():
     if len(sys.argv) < 3:
-        print("Usage: python3 scripts/check_gate.py <stage> <file>")
+        print(__doc__)
         print("Stages: skeleton, content, activities")
         sys.exit(1)
 

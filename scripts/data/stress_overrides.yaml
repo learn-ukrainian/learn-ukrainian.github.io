@@ -29,8 +29,6 @@
 # Reasons record the 2026-09-27 verify_stresses + cached ULIF/СУМ-20 checks.
 # A pending form must bypass both the trie and the site annotator's stressifier.
 stress_pending:
-  йому: "trie not_found; ULIF він/воно has no paradigm; СУМ-20 has no ingested entry"
-  Йому: "trie not_found; ULIF він/воно has no paradigm; СУМ-20 has no ingested entry"
   нього: "trie not_found; ULIF він/воно has no paradigm; СУМ-20 has no ingested entry"
   переді: "trie пе́ре́ді packed; ULIF переді not_found; СУМ-20 not ingested"
   піді: "trie not_found; ULIF піді not_found; СУМ-20 not ingested"
@@ -81,7 +79,7 @@ scoped_overrides:
     sources: *khto_sources
   # Source readings for pronoun його / Його (W-003 він, W-005 воно, W-232 possessive його;
   # A1 Lesson 12, #13982; grant C-11403). Scoped to pronoun lemmas only so noun йога vocative
-  # singular (W-358) keeps ULIF first-syllable йо́го, and нього / йому / post-preposition forms
+  # singular (W-358) keeps ULIF first-syllable йо́го, and нього / post-preposition forms
   # remain untouched in stress_pending.
   - form: його
     lemma: він
@@ -116,6 +114,20 @@ scoped_overrides:
     required_tags: [upos=PRON, Poss=Yes]
     stressed_form: його́
     sources: *yoho_sources
+  # Dative of він and воно (A1 lesson 21). ULIF has no paradigm for these pronouns; the orthography prints the stress.
+  - form: йому
+    lemma: він
+    required_tags: [upos=PRON, Case=Dat]
+    stressed_form: йому́
+    sources: &yomu_sources
+      - dictionary: Український правопис (Наукова думка, 2019), § 108, с. 141
+        url: https://www.ulif.org.ua/system/files/pravopus-new.pdf
+        evidence: "Д. йому́"
+  - form: йому
+    lemma: воно
+    required_tags: [upos=PRON, Case=Dat]
+    stressed_form: йому́
+    sources: *yomu_sources
   # Accusative singular of вода (вода#1, #13883): ULIF's own live page at
   # lcorp.ulif.org.ua/dictua/ (and our stored row id=689866) prints воду́,
   # contradicting ULIF's own phraseology (ні за холо́дну во́ду) and СУМ-20

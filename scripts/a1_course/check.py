@@ -20,11 +20,29 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
+from scripts.a1_course import newsounds
+from scripts.a1_course.conversation import conversation_faults, known_edition
 from scripts.a1_course.course import COURSE, course_faults, tables
 from scripts.a1_course.exercises import exercise_faults
+from scripts.a1_course.lesson import lesson_faults
 from scripts.a1_course.links import ask_links, link_faults
 from scripts.a1_course.page import Fault, read_page
-from scripts.a1_course.sound import listen, said_faults, sound_faults, sound_verdicts, sources
+from scripts.a1_course.pieces import piece_faults
+from scripts.a1_course.recordings import checked_register, prove_pauses
+from scripts.a1_course.sound import (
+    _said,
+    _sentence,
+    join_faults,
+    listen,
+    printed_only,
+    said_faults,
+    sound_faults,
+    sound_verdicts,
+    sources,
+    stress_notes,
+    without_recording,
+    word_reasons,
+)
 from scripts.a1_course.text import text_faults
 from scripts.a1_course.ukrainian import ask_dictionaries, digest, doubts, ukrainian_faults
 from scripts.a1_course.vowels import MODEL as SOUND_MODEL
@@ -218,6 +236,20 @@ def _has_valid_sound_check_run(number: int, receipt: dict[str, Any]) -> bool:
     return not (isinstance(sound_ts, str) and sound_ts.strip() and recorded_at.strip() != sound_ts.strip())
 
 
+def aloud_faults(missing: list[dict], number: int, silent: list[tuple[str, str]]) -> list[Fault]:
+    """Only an individual word with a reason may stay in print in an everyWordAloud lesson."""
+    words = {_said(text) for text, reason in silent if reason and not _sentence(text)}
+    faults = []
+    for item in missing:
+        text = str(item["text"])
+        if not _sentence(text) and _said(text) in words:
+            continue
+        exercise = f", exercise {item['exercise']}" if item["exercise"] else ""
+        place = f"{item['section']}{exercise}, {item['place']}"
+        faults.append(Fault(number, place, f"“{text}” has no sound, so give it a recording of its own"))
+    return faults
+
+
 def check_lesson(
     number: int,
     pages: list[Path],
@@ -231,6 +263,8 @@ def check_lesson(
     runner: str | None = None,
     run_id: str | None = None,
     host: str | None = None,
+    raw_dir: Path | None = None,
+    bulk_root: Path | None = None,
 ) -> list[Fault]:
     """The faults of one lesson. ``to_hear`` collects the recordings a person must listen to: word, file, reason."""
     row = next((row for row in course.table("lessons.tsv") if row["lesson"] == number), None)
@@ -240,9 +274,27 @@ def check_lesson(
         return [Fault(number, "page", f"the site has {len(pages)} pages for lesson-{number:02d}, not 1")]
     page, table, path = read_page(pages[0], number), course.table("words.tsv"), receipts / RECEIPT.format(number)
     receipt = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-    about = sources(page, data / f"lesson-{number:02d}/lesson.ts", SITE)
+    lesson_data = data / f"lesson-{number:02d}/lesson.ts"
+    missing: list[dict] = []
+    about = sources(page, lesson_data, SITE, missing)
+    register, register_faults = checked_register(page, about, dist, receipts)
+    recording_faults = newsounds.check(
+        page, about, register, dist, path, receipt.get("sound", {}), bulk_root=bulk_root, data=data, site=SITE
+    )
+    if write and recording_faults:
+        return [*register_faults, *recording_faults]
+    voices = path.with_name("voices.tsv")
+    silent = without_recording(voices)
+    quiet = printed_only(silent)
+    for text, reason in silent:
+        note = "stays in print" if text in quiet.sentences else "has no recording"
+        print(f"lesson {number}: note, “{text}” {note}: {reason}")
     stamp_faults: list[Fault] = []
     if write:
+        if quiet.sentences:
+            receipt["in_print"] = {text: reason for text, reason in silent if text in quiet.sentences}
+        else:
+            receipt.pop("in_print", None)
         known = receipt.get("ukrainian", {})
         if known.get("sha256") != digest(page) or "phrases" not in known:
             receipt["ukrainian"] = ask_dictionaries(page)
@@ -252,6 +304,9 @@ def check_lesson(
         # main-server sound_check_run provenance; hand-typed sound facts must be re-measured and re-heard.
         known_sound = prior_sound if prior_valid else {}
         sound = listen(page, dist, known_sound, about)
+        if pause_faults := prove_pauses(page, sound, register, raw_dir):
+            # Missing raw material must not overwrite an existing verified receipt.
+            return [*register_faults, *pause_faults]
         if not prior_valid and isinstance(prior_sound, dict):
             # Re-hearing discards untrusted model measurements, but a person's "listened"
             # settlement stays valid for any recording whose file hash, text and word did not change.
@@ -266,6 +321,8 @@ def check_lesson(
                     and prev.get("word") == fact.get("word")
                 ):
                     fact["listened"] = True
+                    if "listener" in prev:
+                        fact["listener"] = prev["listener"]
         if prior_valid and sound == prior_sound:
             # Reusing verified unchanged measurements must not rotate run_id or sound_recorded_at.
             receipt["sound"] = sound
@@ -332,7 +389,12 @@ def check_lesson(
         text = json.dumps(receipt, ensure_ascii=False, indent=1)
         text = re.sub(r"\{[^{}]*\}", lambda row: re.sub(r"\s*\n\s*", " ", row[0]), text)  # one line for each word
         path.write_text(text + "\n", encoding="utf-8")
-        unclear = sound_verdicts(page, receipt["sound"], about)[1]
+    verified = register if _has_valid_sound_check_run(number, receipt) else None
+    if write:
+        notes = stress_notes(receipt["sound"])
+        unclear = sound_verdicts(page, receipt["sound"], about, verified, notes)[1]
+        for place, reason in notes:
+            print(f"lesson {number}: note, this doubt is settled: {place}: {reason}")
         for doubt in doubts(page, receipt["ukrainian"], table):
             print(f"lesson {number}: for a person: {doubt}")
         if to_hear is not None:
@@ -340,16 +402,23 @@ def check_lesson(
                 (receipt["sound"][place].get("word", ""), dist / place[1:], reason) for place, reason in unclear
             ]
     lesson_fp = fingerprint(number, dist, data, receipts)
+    joins = join_faults(page, dist, receipt.get("sound", {}), verified)
     return [
-        *course_faults(page, row, table, course.LETTERS),
+        *course_faults(page, row, table, course.LETTERS, quiet.missing_word),
         *text_faults(page, row["unit"]),
-        *exercise_faults(page, row["unit"], page.meanings),
+        *exercise_faults(page, row["unit"], page.meanings, quiet),
         *ukrainian_faults(page, receipt.get("ukrainian"), row, table),
-        *sound_faults(page, dist, receipt.get("sound", {}), about, table),
+        *sound_faults(page, dist, receipt.get("sound", {}), about, table, silent, reasons=word_reasons(voices, about)),
+        *aloud_faults(missing, number, silent),
+        *lesson_faults(page, about, allow_known=known_edition(page)),
+        *register_faults,
+        *recording_faults,
+        *conversation_faults(page, about, dist, register, {"join": joins}),
+        *piece_faults(page),
         *_bad_recording_faults(number, dist, receipt.get("sound", {}), lesson_fp),
         *stamp_faults,
         *_sound_check_run_faults(number, receipt, lesson_fp),
-        *_said_faults(number, said_faults(page, receipt.get("sound", {}), about), lesson_fp),
+        *_said_faults(number, said_faults(page, receipt.get("sound", {}), about, verified), lesson_fp),
         *link_faults(page, dist, receipt.get("links", {})),
     ]
 
@@ -361,14 +430,17 @@ def main(argv: list[str] | None = None) -> int:
         epilog="Examples:\n"
         "  .venv/bin/python -m scripts.a1_course.check\n"
         "  .venv/bin/python -m scripts.a1_course.check 1 2 --dist site/dist\n"
-        "  .venv/bin/python -m scripts.a1_course.check 1 --receipts --page doubts.html\n"
+        "  .venv/bin/python -m scripts.a1_course.check 1 --receipts --raw-dir takes --page doubts.html\n"
         "Outputs: one line for each fault on stdout (lesson, place, reason). With --receipts it also asks the\n"
         "local dictionaries about new or changed Ukrainian, measures and listens to new recordings on this machine and\n"
         "opens every link; it writes lesson-NN/receipt.json in plans/a1-course/lessons.\n"
         "Exit codes: 0 no fault, 1 at least one fault, 2 wrong use or no built site.\n"
         "Related: plans/a1-course/README.md, issue #14360",
     )
-    parser.add_argument("lesson", nargs="*", type=int, help="lesson numbers; without one, every lesson is checked")
+    parser.add_argument(
+        "lesson", nargs="*", type=int,
+        help="lesson numbers (e.g. 1 2); by default check every lesson, keeping the rule of unchanged receipts",
+    )
     parser.add_argument("--dist", type=Path, default=ROOT / "site/dist", help="the built site (default: site/dist)")
     parser.add_argument("--data", type=Path, default=ROOT / "site/src/data/a1/lessons", help=argparse.SUPPRESS)
     parser.add_argument(
@@ -377,12 +449,17 @@ def main(argv: list[str] | None = None) -> int:
         help="renew missing and old receipts (needs the dictionaries, the network and time)",
     )
     parser.add_argument(
+        "--raw-dir", type=Path, help="with --receipts: folder with recorded.jsonl and raw WAVs for pauses and fast ends (default: none)"
+    )
+    parser.add_argument(
         "--page", type=Path, help="with --receipts: write a page that plays each recording a person must listen to"
     )
     parser.add_argument("--runner", default=None, help="with --receipts: reviewer identity recorded in sound_check_run")
     parser.add_argument("--run-id", default=None, help="with --receipts: explicit run identifier recorded in sound_check_run")
     parser.add_argument("--receipt-dir", type=Path, default=COURSE / "lessons", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    if args.raw_dir and not args.receipts:
+        parser.error("--raw-dir requires --receipts")
     if not (args.dist / "index.html").is_file():
         print(f"check: no built site in {args.dist}; run `npm run build:shell` in site/ first", file=sys.stderr)
         return 2
@@ -407,6 +484,8 @@ def main(argv: list[str] | None = None) -> int:
             to_hear,
             runner=args.runner,
             run_id=args.run_id,
+            raw_dir=args.raw_dir,
+            bulk_root=ROOT if not args.lesson and not args.receipts else None,
         )
     ]
     if args.page:

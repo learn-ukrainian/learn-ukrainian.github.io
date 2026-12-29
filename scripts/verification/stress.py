@@ -632,13 +632,25 @@ def _readings_unresolvable_by_tags(candidates: list[dict[str, Any]]) -> bool:
     return any(len(positions) > 1 for positions in seen.values())
 
 
-def verify_stress(
-    word: str, pos: str | None = None, tags: str | list[str] | None = None, lemma: str | None = None
-) -> dict[str, Any]:
-    """Return source-attested stress; optional lemma, POS and UD/VESUM tags narrow readings.
+def _is_valid_homonym(homonym: object) -> bool:
+    return isinstance(homonym, int) and not isinstance(homonym, bool) and homonym >= 1
 
-    A stressed lemma can distinguish same-spelling lexical homographs. Bare
-    lemmas, POS and tags never choose between indistinguishable meanings.
+
+def verify_stress(
+    word: str,
+    pos: str | None = None,
+    tags: str | list[str] | None = None,
+    lemma: str | None = None,
+    homonym: int | None = None,
+) -> dict[str, Any]:
+    """Return source-attested stress; optional lemma, POS, tags and bound ULIF homonym narrow readings.
+
+    A stressed lemma or a bound ULIF ``homonym`` (>= 1) can distinguish
+    same-spelling lexical homographs. Bare lemmas, POS and tags never choose
+    between indistinguishable meanings. When ``homonym`` is supplied, only
+    checked ULIF readings for that homonym (and ULIF-correction overrides for
+    those positively matched analyses) are admitted; invalid or unmatched
+    homonyms fail closed without widening to other homonyms or the trie.
     The source envelope is retained for existing receipts; selected authority
     is in ``stress_source`` and each match's ``source``.
     """
@@ -653,6 +665,7 @@ def verify_stress(
             pos=pos,
             tags=tags,
             lemma=lemma,
+            homonym=homonym,
             analysis_features=analysis_features,
             compatible=compatible,
             select_analyses=select_analyses,
@@ -670,6 +683,7 @@ def _verify_stress_pinned(
     pos: str | None,
     tags: str | list[str] | None,
     lemma: str | None,
+    homonym: int | None = None,
     analysis_features: Any,
     compatible: Any,
     select_analyses: Any,
@@ -698,8 +712,17 @@ def _verify_stress_pinned(
     if invalid is not None:
         result.update(status="invalid_input", error=invalid, stress_source=None)
         return result
-    exact_overrides = snapshot_exact if _load_overrides is _DEFAULT_LOAD_OVERRIDES else _load_overrides()
-    override = exact_overrides.get(lookup_key.translate(str.maketrans("’ʼ", "''")))
+    if homonym is not None and not _is_valid_homonym(homonym):
+        result.update(
+            status="invalid_input",
+            error="homonym must be a positive integer (>= 1)",
+            stress_source=None,
+        )
+        return result
+    override: str | None = None
+    if homonym is None:
+        exact_overrides = snapshot_exact if _load_overrides is _DEFAULT_LOAD_OVERRIDES else _load_overrides()
+        override = exact_overrides.get(lookup_key.translate(str.maketrans("’ʼ", "''")))
     if override:
         base, indices = _stress_positions_in_marked_string(override)
         if "’" in lookup_key or "ʼ" in lookup_key:
@@ -730,10 +753,26 @@ def _verify_stress_pinned(
         if not vesum and _has_scoped_override(lookup_key, override_data=snapshot_data):
             result["reason"] = "VESUM morphology unavailable to verify scoped stress override"
             return result
-        matches = _scoped_override_readings(lookup_key, selected, override_data=snapshot_data)
-        matches += _verb_override_readings(lookup_key, selected, override_data=snapshot_data)
-        remaining = [v for v in selected if not any(v in m["vesum_analyses"] for m in matches)]
-        for match in ulif_readings(lookup_key, supplied=supplied, lemma=lemma, vesum=remaining):
+        if homonym is not None:
+            ulif_bound = ulif_readings(lookup_key, supplied=supplied, lemma=lemma, vesum=selected, homonym=homonym)
+            if not ulif_bound:
+                result["reason"] = "no checked ULIF reading matches supplied homonym"
+                return result
+            matched_vesum = [v for v in selected if any(v in m["vesum_analyses"] for m in ulif_bound)]
+            matches = _scoped_override_readings(lookup_key, matched_vesum, override_data=snapshot_data)
+            if matches:
+                remaining = [v for v in matched_vesum if not any(v in m["vesum_analyses"] for m in matches)]
+                ulif_bound = (
+                    ulif_readings(lookup_key, supplied=supplied, lemma=lemma, vesum=remaining, homonym=homonym)
+                    if remaining
+                    else []
+                )
+        else:
+            matches = _scoped_override_readings(lookup_key, selected, override_data=snapshot_data)
+            matches += _verb_override_readings(lookup_key, selected, override_data=snapshot_data)
+            remaining = [v for v in selected if not any(v in m["vesum_analyses"] for m in matches)]
+            ulif_bound = ulif_readings(lookup_key, supplied=supplied, lemma=lemma, vesum=remaining)
+        for match in ulif_bound:
             agreeing = next((m for m in matches if m["vowel_indices"] == match["vowel_indices"]), None)
             if agreeing is not None:
                 # One stress choice can cover separate dictionary and scoped
@@ -748,7 +787,11 @@ def _verify_stress_pinned(
                 matches.remove(agreeing)
             matches.append(match)
         uncovered = [v for v in selected if not any(v in m["vesum_analyses"] for m in matches)]
-        if uncovered or not selected:
+        if homonym is not None:
+            if uncovered:
+                result["reason"] = "uncovered VESUM analysis does not match supplied homonym"
+                result["uncovered_vesum_analyses"] = uncovered
+        elif uncovered or not selected:
             value = _trie_value(_load_trie(), lookup_key)
             for required, positions in _parse_dictionary_value(value) if value is not None else []:
                 if not positions or not compatible(set(required), supplied):
@@ -863,13 +906,18 @@ def _compact_stress_reading(match: dict[str, Any]) -> dict[str, Any]:
 
 
 def verify_stresses(
-    words: list[str], pos: str | None = None, tags: str | list[str] | None = None, lemma: str | None = None
+    words: list[str],
+    pos: str | None = None,
+    tags: str | list[str] | None = None,
+    lemma: str | None = None,
+    homonym: int | None = None,
 ) -> dict[str, Any]:
     """Batch stress lookup. One compact record per word; source envelope once.
 
     Processes at most ``STRESS_BATCH_CAP`` words. A longer list is truncated
     and the response carries the same style of note as ``vet_vocabulary``.
-    ``pos``, when set, is applied to every word in the batch.
+    ``pos``, ``tags``, ``lemma``, and ``homonym``, when set, are applied to
+    every word in the batch.
     """
     if not isinstance(words, list) or not all(isinstance(word, str) for word in words):
         raise TypeError("words must be a list of strings")
@@ -901,6 +949,7 @@ def verify_stresses(
                     pos=pos,
                     tags=tags,
                     lemma=lemma,
+                    homonym=homonym,
                     analysis_features=analysis_features,
                     compatible=compatible,
                     select_analyses=select_analyses,
@@ -908,6 +957,10 @@ def verify_stresses(
                     override_snapshot=override_snapshot,
                     precomputed_source=source,
                 )
+            elif homonym is not None:
+                result = verify_stress(word, pos=pos, tags=tags, lemma=lemma, homonym=homonym)
+                if source is None:
+                    source = result.get("source")
             else:
                 result = verify_stress(word, pos=pos, tags=tags, lemma=lemma)
                 if source is None:
