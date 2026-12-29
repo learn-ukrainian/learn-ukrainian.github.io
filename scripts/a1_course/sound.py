@@ -57,7 +57,7 @@ COMPUTER = "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0"
 GEMINI = "https://ai.google.dev/gemini-api/docs/speech-generation"
 COMPUTER_SOURCES = (COMPUTER, GEMINI)
 GOOGLE_VOICES = tuple(
-    f"computer-{name}" for name in ("Achird", "Gacrux", "Leda", "Puck", "Sulafat", "Umbriel", "Zephyr")
+    f"computer-{name}" for name in ("Achernar", "Achird", "Gacrux", "Laomedeia", "Leda", "Puck", "Sulafat", "Umbriel", "Zephyr")
 )
 NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
 MOST_SILENT = 5  # such words in one lesson

@@ -206,6 +206,17 @@ def test_a_woman_saying_nazars_line_is_caught(studio: Studio, tmp_path: Path, vo
     assert not take.chosen
 
 
+@pytest.mark.parametrize("voice", ["Achernar", "Laomedeia"])
+def test_a_man_saying_a_line_of_a_lighter_voice_is_caught(studio: Studio, tmp_path: Path, voice: str) -> None:
+    """Defect class: a new woman's voice disables the check for a man speaking her line."""
+    talk = job("talk", ("Andrii", ASKS), ("Olena", SAYS))
+    talk["voices"]["Olena"] = voice
+    studio.record("talk-1", (ASKS, MAN), 0.3, (SAYS, MAN))
+    [take] = cut(studio, tmp_path, talk)
+    assert take.faults == [f"line 2 of Olena ({voice}) sounds like a man"]
+    assert not take.chosen
+
+
 def test_an_unclear_voice_is_used_only_when_a_person_chose_the_take(
     studio: Studio, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

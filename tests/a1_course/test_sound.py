@@ -557,9 +557,9 @@ def test_either_voice_saying_i_for_y_stops_a_conversation(tmp_path: Path) -> Non
         assert len(sound.said_faults(page, {address: heard}, about)) == faults
 
 
-@pytest.mark.parametrize("name", ["Achird", "Umbriel"])
-def test_nazars_credited_voice_needs_a_listener_without_a_reference_for_i(tmp_path: Path, name: str) -> None:
-    """Defect class: the course rejects the two credited voices or silently clears и without the man's і."""
+@pytest.mark.parametrize("name", ["Achird", "Umbriel", "Achernar", "Laomedeia"])
+def test_a_credited_new_voice_needs_a_listener_without_a_reference_for_i(tmp_path: Path, name: str) -> None:
+    """Defect class: the course rejects the two credited voices or silently clears и without the і of the new one."""
     address, text = "/conversation.mp3", "Ми. Ви."
     voice = f"computer-{name} and computer-Gacrux"
     body = f'<button data-say="{address}">{text}</button>'
@@ -570,6 +570,7 @@ def test_nazars_credited_voice_needs_a_listener_without_a_reference_for_i(tmp_pa
     assert sound._credited(page, GEMINI, voice)
     wrong, doubtful = sound.sound_verdicts(page, {address: heard}, about)
     assert not wrong and len(doubtful) == 1 and voice in doubtful[0][1]
+    assert f"to measure computer-{name}, " in doubtful[0][1] and sound.vowels.MEASURE in doubtful[0][1]
     assert sound.said_faults(page, {address: heard | {"listened": True, "listener": "Olena"}}, about) == []
 
 

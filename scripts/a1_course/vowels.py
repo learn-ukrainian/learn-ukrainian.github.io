@@ -68,6 +68,7 @@ VOICES = {
 CONVERSATION_VOICES = {"computer-Leda": (3.29, 15.43), "computer-Puck": (3.03, 14.03)}
 FAST, REST = 40, 150  # ms: the last sound ends as fast as a cut one; the quiet room after it that shows it is whole
 ENOUGH = 3  # words with a stressed “і” that tell how another speaker says it
+MEASURE = "python -m scripts.a1_course.vowels LIST.tsv --centres"  # prints the line of a new voice for VOICES
 # Recordings that are right although the stress model hears another stress: SHA-256 of the file, the word as printed, the
 # word as heard. A new cut of the same recording is another file and needs its own line. The proof of each stands in the
 # table “Recordings the stress model mishears” of `plans/a1-course/README.md`.
@@ -620,6 +621,29 @@ def _strong_i(text: str, fact: dict[str, Any]) -> list[list[float]]:
     return [vowel for i, *vowel in fact["vowels"] if word[i] == "і" and i in strong]
 
 
+def _middle(vowels: list[list[float]]) -> Centre:
+    return statistics.median(v[0] for v in vowels), statistics.median(v[1] for v in vowels)
+
+
+def unmeasured(speaker: str) -> list[str]:
+    """The Google voices of a recording that have no і in ``VOICES`` yet."""
+    return [name for name in speaker.split(" and ") if name.startswith("computer-") and name not in VOICES]
+
+
+def centre_rows(heard: Iterable[tuple[str | None, str, dict[str, Any]]]) -> Iterator[str]:
+    """For each single speaker of a list the line that belongs in ``VOICES``, or why there is none."""
+    found: dict[str, list[list[float]]] = {}
+    for speaker, text, fact in heard:
+        if speaker and " and " not in speaker:
+            found.setdefault(speaker, []).extend(_strong_i(text, fact))
+    for speaker, vowels in sorted(found.items()):
+        if len(vowels) < ENOUGH:
+            yield f"{speaker}: {len(vowels)} stressed і measured, at least {ENOUGH} are needed"
+            continue
+        first, second = _middle(vowels)
+        yield f'    "{speaker}": ({first:.2f}, {second:.2f}),  # {len(vowels)} stressed і'
+
+
 def centres(heard: Iterable[tuple[str | None, str, dict[str, Any]]]) -> dict[str | None, Centre | list[Centre]]:
     """Learn stressed і only from individual voices. A conversation needs a reference for every speaker."""
     found: dict[str, list[list[float]]] = {}
@@ -629,11 +653,7 @@ def centres(heard: Iterable[tuple[str | None, str, dict[str, Any]]]) -> dict[str
             conversations.add(speaker)
         elif speaker:
             found.setdefault(speaker, []).extend(_strong_i(text, fact))
-    own = {
-        speaker: (statistics.median(v[0] for v in vowels), statistics.median(v[1] for v in vowels))
-        for speaker, vowels in found.items()
-        if len(vowels) >= ENOUGH
-    }
+    own = {speaker: _middle(vowels) for speaker, vowels in found.items() if len(vowels) >= ENOUGH}
     single = own | VOICES
     result: dict[str | None, Centre | list[Centre]] = {name: point for name, point in single.items()}
     for group in conversations:
@@ -723,7 +743,10 @@ def judge(
     elif (fact["by"] > UNSURE or fact["away"] > ODD) and not misheard_sound(word, fact):
         (wrong if sure(fact) else doubtful).append(f"says “{sounds_like(fact)}”, not “{word}”")
     if centre is None and not wrong and not doubtful and "и" in word:
-        doubtful.append(f"no measured і for {speaker or 'the speaker'} of “{word}”")
+        reason = f"no measured і for {speaker or 'the speaker'} of “{word}”"
+        if new := unmeasured(speaker or ""):
+            reason += f"; to measure {' and '.join(new)}, list its single lines with a stressed і and run: {MEASURE}"
+        doubtful.append(reason)
     references = [centre] if isinstance(centre, tuple) else centre or []
     for i, *vowel in fact["vowels"] if references else []:
         if word[i] != "и" or (distance := min(_distance(vowel, ref) for ref in references)) >= CLOSE:
@@ -818,10 +841,13 @@ def main(argv: list[str] | None = None) -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="Examples:\n"
         "  .venv/bin/python -m scripts.a1_course.vowels words.tsv --facts heard.jsonl --page doubts.html\n"
+        "  .venv/bin/python -m scripts.a1_course.vowels new-voice.tsv --centres\n"
         "The list has one recording on a line, with tabs: file, word with its stress mark, speaker, source address.\n"
         "Speaker and source may be empty. Without a measured “і” for that speaker, “и” needs a listener.\n"
         "Outputs: for each recording “good”, “doubtful” or “wrong”, the word, the file and the reason. “use” marks the\n"
         "recording to take for a word: the best result, then Anna Ohoiko before Wikimedia Commons before others.\n"
+        "With --centres the output ends with the middle of the stressed “і” of each speaker, as a line for VOICES in this\n"
+        "file. It counts single lines only, never a whole conversation. Nothing is written into the file.\n"
         "With --facts a run that was stopped goes on where it was: a file that did not change is not heard again.\n"
         "Exit codes: 0 nothing wrong, 1 at least one wrong recording, 2 wrong use.\n"
         "Related: scripts/a1_course/check.py (whole lessons), plans/a1-course/README.md",
@@ -829,6 +855,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("list", type=Path, help="the list; files are looked up beside it")
     parser.add_argument("--facts", type=Path, help="keep what was heard in this file, one JSON object on a line")
     parser.add_argument("--page", type=Path, help="write a page that plays each doubtful recording")
+    parser.add_argument("--centres", action="store_true", help="also print the measured “і” of each speaker for VOICES")
     args = parser.parse_args(argv)
     if not args.list.is_file():
         print(f"vowels: no list {args.list}", file=sys.stderr)
@@ -870,6 +897,8 @@ def main(argv: list[str] | None = None) -> int:
         state, _, path, text, reason = result
         use = "use" if state < 2 and best[text] is result else ""
         print("\t".join((("good", "doubtful", "wrong")[state], text, str(path), use, reason)))
+    if args.centres:
+        print(*centre_rows((speaker, text, fact) for (_, text, speaker, _), fact in zip(rows, facts, strict=True)), sep="\n")
     if args.page:
         args.page.write_text(listening_page((r[3], r[2], r[4]) for r in results if r[0] == 1), encoding="utf-8")
     return 1 if any(result[0] == 2 for result in results) else 0
