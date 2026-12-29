@@ -97,8 +97,24 @@ The story and its numbered notes in [draft.md](draft.md) follow these changes. T
 
 ### Earlier findings revisited
 
-- F1, F2 and F3 remain resolved. See the entry «відкривати», sense 3 (СУМ-20 mirror), the exchange on p. 412 of Skylitzes, and both excerpts from Yakovenko, p. 41, at ledger row 66. The statement about steppe nobility stands. Her qualification concerns the other features.
+- F1, F2 and F3 remain resolved. See the entry «відкривати», sense 3 (СУМ-20 mirror), the exchange on p. 412 of Skylitzes, and both excerpts from Yakovenko, printed p. 39 (PDF p. 41), at ledger row 66. The statement about steppe nobility stands. Her qualification concerns the other features.
 - F4 and the two [collection findings](../sviatoslav-sources/open-findings.md) remain resolved. The sculptor and year are in the ЕСУ entry on Пергаменщик. Radio Liberty describes the 2011 find separately from the five older finds. Leo, p. 199, gives the gold armour to the emperor. This also settles F6c.
 - F5, F6a and F6b stand. See rows 36–40, the family entry under 977 and the two meanings of «дружина». The proposed Otto episode still lacks support beyond a school account in the collection.
 - F6d and F6e stand. ВЕСУМ accepts «Іпатіївським». The Itil attribution in Khlibovska, p. 31, belongs with popular beliefs. The account in paragraphs 17–18 follows Hrushevskyi's report of Ibn Hawqal.
 - The remark on naming historians in 6 and 8 still requires no cut. Fylypchuk and Voitovych differ on the date, while Voitovych and Hordiienko explain the difficulty with Nemogard. The supporting passages are given in rows 6 and 8.
+
+## Corrections after the first whole reading of 0.9
+
+The spelling of the patronymic follows § 32.11 and § 143 of the 2019 orthography. Earlier titles and quoted spellings retain their letters. Paragraph 2 explains the military meaning of «дружино» and opens the same card as paragraph 10. The reminder in paragraph 11 still identifies whom the next sentence calls «ними». For the family note, the online 1990 transcription prints «Ђ» in small type. The note now quotes the same passage in Makhnovets, p. 45, with its own address. No original letter was reconstructed.
+
+| Optional point | Decision and reason |
+| --- | --- |
+| 1 | Taken. The card for «Погребши» selects the burial sense of «погребти» in Olga’s words. |
+| 2 | Taken. The first «грекам» links to the chronicle’s name for the Byzantines. The reader can follow the change in terminology at the point it occurs. |
+| 3 | Taken. Cards explain «боярами», «оружжя», «угри» and «бранця». The same check found «сього», «сей» and «глупої ночі». The new cards distinguish archaic senses and the language note identifies their sources. |
+| 4 | Taken. Applied § 25.2 in paragraphs 8, 66, 71, the illustration description and exercises, and § 24.2 in 59 and the travel advice. § 23 required no further change. The particles listed above and words of direct quotations stay. |
+| 5 | Taken. In 61 the recipients receive grain. The adjacent pronouns could refer to different people or things. Leo, p. 199, says “the men who received the grain”. |
+| 6 | Taken. Named Raev and Aristov, identified the report of Raev’s view in note 63 and restored the question mark in Fylypchuk’s title. Supplied given names for Hrushevskyi and Makhnovets in the narrative, Tatyshchev, Makhnovets and Plakhonin in the notes, and the three abbreviated authors in the encyclopedia list. |
+| 7 | Declined. The repeated verbs introduce distinct scholars. Both numbers in 48 already have their groups, and the exercise already presents stereotypes as a possibility. The Khortytsia note dates a past closure to June 2023 and asks travellers to check access. It makes no claim about present opening hours. |
+
+Yakovenko’s two passages are on printed p. 39 (PDF 41), Khlibovska’s speech on p. 34 (PDF 18). The links still reach those pages. The original Chernivtsi DOCX preserves both the title and Fylypchuk’s doubt about the identification of the commander. C108 now reflects that doubt. The five previously unreadable items have extracts for the next comparison.

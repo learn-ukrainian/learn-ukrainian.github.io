@@ -1,4 +1,4 @@
-# Святослав Ігорович. Звірка з добіркою джерел
+# Святослав Ігорьович. Звірка з добіркою джерел
 
 Єдина основа — [добірка до життєпису](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/2c44de688e0c03336418f33d91acecc9f8ae9655/plans/bio-drafts/sviatoslav-sources/sources.md). Номери C відповідають її §2. Номер абзацу збігається з номером примітки в [тексті](draft.md) і на сторінці.
 
