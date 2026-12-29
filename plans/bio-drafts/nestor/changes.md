@@ -71,3 +71,24 @@ Each finding was checked against the source pack, the cited pages and the dictio
 | F3, paragraph 10: the strangers | Fixed, in another way. The text itself now says that the encyclopedia gives no date. The strangers moved up, so the monks' rule leads to the voice of the youth. The proposed «у різні часи» was refused: the encyclopedia does not say it. The cards «половці» and «устав» changed places. |
 | F4, paragraph 50: a question that sounds like an answer | Fixed. A new sentence says when a pupil, too, could have asked the elders. It is our own reasoning, and the note says so. |
 | F4, paragraph 59: the date in figures | Fixed: «Одинадцятого лютого». No other paragraph begins a date with figures. The timeline keeps figures, as in every life. |
+
+## Preparation for the first full teacher reading · 29 December 2026
+
+I wrote [additions.md](additions.md) retrospectively, after 0.9 was already public. I compared the first draft at the commit above with the page, including its notes, captions and cards. The earlier retention figures describe the second edit. This pass repairs the following places in the public version of 26 December. The draft repeats the story and afterword edits.
+
+| Place | Reason and limit |
+| --- | --- |
+| 23 | In the opening of the «Читання» the owner promises the same pay for good work. The passage stops before payment. |
+| 31 | The Life, §48, quotes words about Abel and Cain (T161). It does not tell us how much of the letter survives or that Nestor quoted only one line. |
+| 37 | The Life, §51, says the judge sent word to return everything. It does not describe the widow receiving it. |
+| 42, 63, reading list 4 and card 52 | Changed the conjunction after «вмістилися», «традиції», «житія» and «келії» to «і» under Правопис 2019, §24, item 4. In 42 it also forms the pair «і … і». The follow-up §23 check gave «Котляр уважає» in afterword 2 (УМІФ and ВЕСУМ, уважати). Kept the two quotations and the emphatic particles in «Є й інший», «є й такі», «з’являється й саме» and «немає й слова». |
+| 68 and afterword 2 | Both Lives give the author's name. Kotliar calls the attribution certain (T045). Removed the claim of universal agreement and the inference about its cause. In Makhnovets the brackets are in the passage about Yan (T080, p. 161). The title on p. 1 prints the name without brackets (T088). |
+| Afterword introduction and item 8 | Removed the claim about school and the ranking by frequency. Attributed the name day to Isichenko (T116) and limited the uncertainty to what we know (T114–T118). |
+| Family, first entry | Limited the gap about kinship to our sources. Replaced the estimate «майже всі» with examples of the two groups attested in the Life, §§27 and 54. |
+| 1638 in the chronology | Danilova and colleagues, p. 4, and Krainia, p. 96, attest the printed notice and the venerated burial. The identification remains uncertain. |
+| First disagreement about authorship | Separated Tolochko's single edition (T094) from Aristov's assessment of the hypothesis (T095). |
+| Reading list 5 | The journal dates Kraliuk's paper to 29 January 2026. Removed the unsupported superlative. |
+| Cards 27, 32 and 49 | СУМ-20 gives «звичайно» for «чутка» and specifies the thousand for «тисяцький». The driver takes the man for someone poor in §26 of the Life. ВТС gives this second sense of «жебрак» without requiring that he beg. |
+| Links and edition line | Updated 25 destinations throughout the notes, sources and visits. Five EIU articles timed out and now use readable Internet Archive copies, including Aristov's article on Sylvester. The old caves link led to the home page and now opens the reserve's caves page. Link labels are unchanged. The version tool kept 0.9, dated the correction 29 December and supplied the new change line. |
+
+Rechecked all nine decisions above. F1 stands on T075, T079 and T080 (pp. 141, 153 and 161). F2 and the repeated reference in 71 stand on the 1982 article, pp. 3, 5 and 15. F3 stands on T021–T022, which give no date for the foreigners. F4 remains an inference in 50 (T005, T034 and T072), and 59 keeps the date in words from T084. The exclusions above still stand. This preparation records no new independent verdict or reading.
