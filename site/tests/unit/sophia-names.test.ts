@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { existsSync, readFileSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { Window } from 'happy-dom';
 import { expect, test } from 'vitest';
 import EnglishPage from '../../src/pages/sophia-names/en.astro';
 import Page from '../../src/pages/sophia-names/index.astro';
@@ -209,10 +210,19 @@ test('defect class: a copy of the portal’s data comes into the repository or t
 
 test('defect class: a visitor who reads only English meets a Ukrainian sentence, or no credit', async () => {
   const page = await (await AstroContainer.create()).renderToString(EnglishPage);
-  const main = page.match(/<main[^>]*>([\s\S]*)<\/main>/)![1].replace(/<(script|style)[\s\S]*?<\/\1>/g, '');
-  expect(page).toContain('<html lang="en"');
-  expect(main).not.toMatch(/[\u0400-\u04ff]/);
-  for (const credit of ['Viacheslav Korniienko', 'CC BY-NC', 'University of Gothenburg', 'AI']) expect(main).toContain(credit);
+  const parser = new Window();
+  try {
+    const doc = new parser.DOMParser().parseFromString(page, 'text/html');
+    const mainEl = doc.querySelector('main');
+    expect(mainEl).not.toBeNull();
+    for (const el of mainEl!.querySelectorAll('script, style')) el.remove();
+    const main = mainEl!.innerHTML;
+    expect(doc.documentElement.getAttribute('lang')).toBe('en');
+    expect(main).not.toMatch(/[\u0400-\u04ff]/);
+    for (const credit of ['Viacheslav Korniienko', 'CC BY-NC', 'University of Gothenburg', 'AI']) expect(main).toContain(credit);
+  } finally {
+    await parser.happyDOM.abort();
+  }
 });
 
 test('defect class: the lesson about Saint Sophia does not lead to the page', () => {
