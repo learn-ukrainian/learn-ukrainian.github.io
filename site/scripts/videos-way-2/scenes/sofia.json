@@ -670,34 +670,52 @@
           "pos": [
             [39.2, 330, 660, 1560],
             [42.4, 350, 690, 1440],
-            [43.45, 484, 856, 36]
+            [43.45, 484, 856, 940]
           ],
           "up": [
             [39.2, 350, 700, 800],
             [42.4, 370, 740, 760],
-            [43.45, 484, 856, 20]
+            [43.45, 484, 856, 570]
           ],
           "layers": [
             {
               "art": "map.svg",
               "pos": [-300, -100, 1400],
               "up": null,
-              "omit": "#stuhna-flood,#retreat,#dnipro",
+              "omit": "#stuhna-flood,#stuhna-banks,#stuhna,#retreat,#dnipro",
               "bleed": 700
             },
             {
               "art": "map.svg",
-              "pos": [-300, -100, 1400],
+              "pos": [
+                [40.7, -300, 285, 1400, 840],
+                [42.2, -300, -100, 1400, 1400]
+              ],
               "up": null,
-              "trace": "#stuhna-flood",
-              "draw": [39.8, 42.2],
-              "grow": true
+              "only": "#stuhna-flood",
+              "alpha": [
+                [40.7, 0],
+                [42.2, 1]
+              ]
+            },
+            {
+              "art": "map.svg",
+              "pos": [
+                [39.8, -300, 382, 1400, 700],
+                [41.3, -300, -100, 1400, 1400]
+              ],
+              "up": null,
+              "only": "#stuhna-banks",
+              "alpha": [
+                [39.8, 0],
+                [41.3, 1]
+              ]
             },
             {
               "art": "map.svg",
               "pos": [-300, -100, 1400],
               "up": null,
-              "only": "#dnipro",
+              "only": "#stuhna,#dnipro",
               "bleed": 700
             },
             { "art": "cathedral.svg", "pos": [212, 344, 186], "up": null, "omit": "#yard" },
@@ -715,7 +733,6 @@
     },
     {
       "at": 43.4,
-      "fade": 0.5,
       "layers": [
         { "art": "sky-storm.svg", "pos": [-480, -974, 2840], "up": [-674, -534, 2440] },
         {
