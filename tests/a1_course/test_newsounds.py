@@ -81,6 +81,36 @@ def test_a_commons_credit_cannot_borrow_annas_name(course, capsys):
     assert all(value in out for value in (FILE, WORDS, "Anna Ohoiko", source, "unknown", "replace"))
 
 
+PAGE, LICENCE = sound.COMMONS + "Uk-день.ogg", "https://creativecommons.org/licenses/by/3.0/us/"
+
+
+@pytest.mark.parametrize(
+    ("original", "speaker", "licence", "passes"),
+    [
+        (PAGE, "Halia Raptova", LICENCE, True),
+        (sound.COMMONS + "Uk-%D0%B4%D0%B5%D0%BD%D1%8C.ogg", "Halia Raptova", LICENCE, True),
+        (PAGE, "", LICENCE, False),
+        (PAGE, "Somebody else", LICENCE, False),
+        (PAGE, "Halia Raptova", "", False),
+        (sound.COMMONS + "Uk-ніч.ogg", "Halia Raptova", LICENCE, False),
+    ],
+)
+def test_a_commons_recording_needs_its_page_speaker_and_licence(course, capsys, original, speaker, licence, passes):
+    course.about["hello"].update(source=PAGE, voice="Halia Raptova")
+    (course.plans / "lesson-01/voices.tsv").write_text(
+        f"file\ttext\tspeaker\toriginal\tlicence\nhello\t{WORDS}\t{speaker}\t{original}\t{licence}\n", encoding="utf-8"
+    )
+    assert ("replace with" not in issues(capsys, "1")) is passes
+
+
+def test_a_computer_voice_cannot_pass_as_a_person_on_commons(course, capsys):
+    course.about["hello"]["source"] = PAGE
+    (course.plans / "lesson-01/voices.tsv").write_text(
+        f"file\ttext\tspeaker\toriginal\tlicence\nhello\t{WORDS}\tcomputer-Leda\t{PAGE}\t{LICENCE}\n", encoding="utf-8"
+    )
+    assert "replace with" in issues(capsys, "1")
+
+
 def test_a_new_computer_row_cannot_relabel_a_commons_recording(course, capsys):
     register(course)
     course.about["hello"]["source"] = sound.COMMONS + "hello.ogg"
