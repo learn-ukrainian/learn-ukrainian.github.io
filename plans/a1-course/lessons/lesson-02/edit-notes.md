@@ -217,6 +217,9 @@ The owner of the course chose the six scenes of the first visit. `plan.md` has t
 | 5, the evening | Four lines about juice and a cat beside the glass | Pictures with captions, then «А кіт тут?» «Ні, там.» | The old lines repeated part 4. |
 | Exercise 11 | Questions about Olena’s first answer and the thing named last | Questions about the house, the drink and the sleeper outside. The answers ма́ма, сік and кіт stay. | Those lines are gone. |
 | Exercise 16, question 5, and the door | A man with heavy bags, spoken by Puck; Leda said the learner’s reply | A woman with heavy bags, spoken by Leda; Gacrux says the reply | The learner has one voice in the whole lesson. |
+| Exercise 12, and question 5 of exercise 16 | “Choose what you’d say in each situation. Then listen to the answers.” | “Play the three answers. Then choose what you’d say in each situation.” Each answer has a player. | The learner knows the phrases by ear. Nine of their letters are not taught yet. |
+| Exercise 10, question 1 | “Which place do you hear after це in the first line?” | “Which place comes after це in the first line?” | The old wording left a wide blank before це on a phone. |
+| 2, the note about italics | село | село́ | Every other село́ in print has its stress mark. |
 | Buttons for a whole conversation | Above the lines | Below the lines | The learner hears each line alone first. |
 | Voices | Anna Ohoiko, two people of the Shtooka Project and four computer voices | Anna Ohoiko, Leda, Gacrux and Puck | All other recordings were older ones. |
 

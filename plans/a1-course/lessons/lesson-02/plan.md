@@ -80,7 +80,7 @@ Two more conversations keep their lines: the glass of juice on another evening (
 | 9 Ні or не? | Quiz | the two words in a sentence | 4 |
 | 10 Around the city | Quiz | це and a name in real, longer speech | 3 |
 | 11 About the evening | Quiz | the pictures and lines of part 5 | 3 |
-| 12 What do you say? | Quiz | the right word for a situation | 3 |
+| 12 What do you say? | Quiz | the right word for a situation; the learner can play each answer before choosing | 3 |
 | 13 A glass of juice | DialogueBox | saying one’s own lines | 6 |
 | 14 Letters and words by hand | Handwriting | the six pairs of letters, joins, one word copied | 12 |
 | 15 Spelling | TypeWords | spelling by ear on Ukrainian keys | 6 |

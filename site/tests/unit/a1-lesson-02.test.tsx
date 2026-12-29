@@ -285,7 +285,7 @@ describe('A1 lesson 2: every exercise can be solved, explains a mistake and play
     item.options.forEach((option, index) => {
       const { container, unmount } = render(
         <QuizQuestion question={item.question} options={item.options.map(({ text }) => text)} correctIndex={correctIndex} optionWhy={item.optionWhy}
-          image={item.image} host={item.host} sounds={item.sounds} />,
+          image={item.image} host={item.host} optionMedia={item.option_media} sounds={item.sounds} />,
       );
       const bank = within(container.querySelector('[data-activity="quiz-options"]') as HTMLElement);
       play.mockClear();
@@ -296,6 +296,23 @@ describe('A1 lesson 2: every exercise can be solved, explains a mistake and play
       expect(played()).toEqual([file(item.sounds[0].url)]);
       unmount();
     });
+  });
+
+  test('defect class: an answer with a letter that is not taught yet cannot be heard before the choice', () => {
+    const taught = new Set([...exercises.writeGuide.letters, ...firstExercises.writeGuide.letters].map(({ small }) => small));
+    const byEar = quizzes.filter(([, { options }]) => options.some(({ text }) => [...plain(text).matchAll(/\p{Script=Cyrillic}/gu)].some(([letter]) => !taught.has(letter))));
+    expect(byEar.length).toBeGreaterThan(0);
+    const line = (text: string) => plain(text).replace(/[.!]$/, ''); // «Ні.» plays «ні»
+    for (const [name, { question, options, option_media }] of byEar) {
+      const { unmount } = render(<QuizQuestion question={question} options={options.map(({ text }) => text)} correctIndex={0} optionMedia={option_media} />);
+      options.forEach(({ text }, index) => {
+        const media = option_media?.[index];
+        const said = media ? recordings[file(media.src)!.replace('.mp3', '') as data.Key].uk : 'no recording';
+        expect(line(said), `${name}: ${text}`).toBe(line(text));
+      });
+      expect(screen.getAllByRole('button').length, name).toBeGreaterThanOrEqual(2 * options.length); // a player and a choice each
+      unmount();
+    }
   });
 
   test('a picture or negative answer plays only one word or a different sentence', () => {

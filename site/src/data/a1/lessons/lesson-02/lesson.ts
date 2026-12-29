@@ -166,7 +166,7 @@ export const alphabet = ([
 
 /* ---------- Exercises ---------- */
 type Option = [text: string, correct: boolean, why: string];
-type Extra = { host?: { kind: 'audio'; url: string; label: string }; image?: { src: string; alt: string } };
+type Extra = { host?: { kind: 'audio'; url: string; label: string }; image?: { src: string; alt: string }; option_media?: { kind: 'audio'; src: string }[] };
 const ask = (question: string, options: Option[], sounds: ItemSound[], extra: Extra = {}) => ({
   question, options: options.map(([option, correct]) => ({ text: option, correct })), optionWhy: options.map(([, , why]) => why), sounds, ...extra,
 });
@@ -182,9 +182,11 @@ const fits = (src: string, alt: string, key: Key, options: Option[]) =>
 /** One recording answers all three questions. The names of the two places have letters that come later, so they are only heard. */
 const inTheCity = (question: string, key: Key, options: Option[], hidden = false) =>
   ask(question, options, [hidden ? { ...sound(key), text: '' } : sound(key)], hear('podorozhi', 'five short lines'));
-/** The page lets the learner hear every choice after answering. */
+/** The learner knows these phrases by ear and can’t read all their letters yet, so each choice has its own player. */
 const reply = (question: string, options: [Key, string, boolean, string][], extra: Extra = {}) =>
-  ask(question, options.map(([, text, correct, why]) => [text, correct, why]), said(options.find(([, , correct]) => correct)![0]), extra);
+  ask(question, options.map(([, text, correct, why]) => [text, correct, why]), said(options.find(([, , correct]) => correct)![0]), {
+    ...extra, option_media: options.map(([key]) => ({ kind: 'audio', src: url(key) })),
+  });
 const NOTE = { thanks: 'Дя́кую! is “Thank you!”', hi: 'Приві́т! is “Hi!”' };
 
 export const exercises = {
@@ -265,7 +267,7 @@ export const exercises = {
     ], said('kit')),
   ],
   city: [
-    inTheCity('Which place do you hear after **це** in the first line?', 'metro-word', [
+    inTheCity('Which place comes after **це** in the first line?', 'metro-word', [
       ['the metro', true, 'The first line names the metro.'], ['a museum', false, 'You heard the name of the underground railway.'], ['a theatre', false, 'The speaker names a way to travel round the city.'],
     ], true),
     inTheCity('What’s the woman’s name in the second line?', 'oksana', [
@@ -375,7 +377,7 @@ export const lesson: Lesson = {
         { p: 'You saw **Н**, **І**, **Е** and **С** in lesson 1. Two of these letters can be misleading. **Н** is the N in Nina, and **С** is the S in Oksana. **І** is the first vowel in **Ні́на**.' },
         { p: 'The other two letters are **Л** and **Ц**. **Л** is the L in Olena, and **Е** comes just after it in **Оле́на**. **Ц** begins the word **це** and has a small tail at the bottom right.' },
         { alphabet },
-        { p: 'In italics, *н*, *і*, *е* and *с* lean but keep their printed shapes. *ц* becomes round and *л* often gets a pointed top, much like their handwritten forms: *це*, *село*.' },
+        { p: 'In italics, *н*, *і*, *е* and *с* lean but keep their printed shapes. *ц* becomes round and *л* often gets a pointed top, much like their handwritten forms: *це*, *село́*.' },
         { heading: 'Five words to read' },
         { p: 'With these six letters and the ones in **ма́ма**, **та́то**, **тут** and **так**, you can read all five words below.' },
         { words: cards('sik', 'kit', 'mak', 'selo', 'kino') },
@@ -466,7 +468,7 @@ export const lesson: Lesson = {
         { p: 'You can learn both phrases by ear before you know all the letters.' },
         { list: cards('diakuiu', 'bud-laska', 'you-are-welcome') },
         { heading: 'Exercises' },
-        { exercise: { kind: 'quiz', name: 'What do you say?', instruction: 'Choose what you’d say in each situation. Then listen to the answers.', questions: exercises.situations } },
+        { exercise: { kind: 'quiz', name: 'What do you say?', instruction: 'Play the three answers. Then choose what you’d say in each situation.', questions: exercises.situations } },
         { exercise: { kind: 'talk', name: 'A glass of juice', instruction: 'Olena greets you, then points at a jug of juice. Listen to her and say your three lines aloud.', title: 'At Olena’s table', exchanges: exercises.talk, conversation: glass.conversation } },
       ],
     },
