@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-04",
   "selected": {
-    "version": "draft of 1.2",
+    "version": "1.2",
     "date": "2026-12-29",
     "change": "In both conversations each person now has one steady voice.",
-    "sha256": "5c4da8966441dec2377665795719d6c9baf5bb48282c31b103aedc5d05f3a40c"
+    "sha256": "5c4da8966441dec2377665795719d6c9baf5bb48282c31b103aedc5d05f3a40c",
+    "proof": {
+      "head": "4213b34feed5beb5ee493508cfd1d24e80048525",
+      "sha256": "f888fbf00ec1634b75078d141caca222b928419696f1f6c57c93f8d198fe4e96",
+      "inputs_sha256": "de02e786d2bebe930852085b0c3b8a3e69d6c19a5bd98766d6f624acf6052af3"
+    }
   },
   "kept": [
     {
