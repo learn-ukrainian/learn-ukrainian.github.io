@@ -214,3 +214,13 @@ The teacher reading of 29 December, on the version of 28 December, asked for the
 | --- | --- | --- |
 | Примітка 85 | Бульвінський, с. 474–475 | «на початку липня у місті царила» (с. 474), «паніка» (с. 475), добірка 108 |
 | Бра́тчик | Член братства — товариства людей зі спільною метою і правилами. | УМІФ, «братство» № 1, «товариство, громада». СУМ-20 (копія slovnyk.me), «братчик» 2, «Член братства», «братство» 1, «об’єднаних спільною діяльністю і метою» |
+
+## Changes after the whole reading, 29 December 2026
+
+These rows supersede the corresponding passages above. The links to the editions remain in the paragraph notes or source pack. ІУР denotes «Історія України-Руси» and ІУЛ denotes «Історія української літератури». СУМ-20 quotations are from the slovnyk.me mirror. Ellipses separate excerpts.
+
+| Place | New words or change | Source and locator | Source words |
+| --- | --- | --- | --- |
+| 36, 1653 | Полковники відрадили гетьмана. | Мицик 2004, с. 21 | «Від цього наміру гетьмана відмовили полковники» |
+| Visit | Мицик гадає, що саме тут, у Великому Скиті, поховали гетьмана. | Мицик 2004, с. 56–57 і 66, прим. 156 | «у Великому Скиті … вважав, що його поховали в Руді … Скиту Манявського» |
+| Exercise 5 | 1664 року, уже після страти Виговського | Герасимчук, с. 211, прим. 2 | «Confessatos Dmitra Sulimki … 1664 Augusti d. 3» |

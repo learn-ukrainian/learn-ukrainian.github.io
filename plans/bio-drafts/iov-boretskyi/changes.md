@@ -115,3 +115,20 @@ The Commons file pages confirm the credits and the date in the photograph’s de
 ## Source recheck of 29 December 2026
 
 The «братство» card now confines itself to the dictionary definition. The revisions to paragraph 60 and the last world event are included above.
+
+## Reading of 29 December 2026
+
+Earlier entries describe the previous text. R numbers refer to required points and O numbers to optional points.
+
+- **R1 · Taken** (31). The speaker means the post of metropolitan. The royal government in 41 is different.
+- **R2 · Taken** (49 and 51). The narrator now uses the same verb family as 49. The source spelling stays in source excerpts.
+- **R3 · Taken** (75 and note 75). The gloss identifies the person threatened and explains his father’s title without inventing a modern headword.
+- **R4 · Taken** (43, featured line and exercise 4). Boretskyi includes himself among the people in peril. The gloss stays outside the quotation.
+- **O1 · Taken** (Witnesses). One example signals the edition’s spelling, including in material translated from Polish.
+- **O2 · Taken** (20 and 76). Reused the same card on the first occurrence and retained it at the later address.
+- **O3 · Taken** (41, 51, 60, 66, 74, 86 and exercise 3). Kept the old wording. The context now explains the insults, standing, argument, remedy, penance, division and place. Replaced an unfamiliar word in the question with what the escort did.
+- **O4 · Taken** (10 and birth question). Used the attested nominative. The quoted locative and the two competing identifications remain.
+- **O5 · Taken** (Sources and note 38). Listed the book separately from the encyclopedia entry. The link goes to the same page as note 38.
+- **M O2 · Taken** (4, 6, card 4 and dictionary notes). Used the same headdress as in Mohyla 75. The earlier card relied on a secondary dictionary for its church meaning.
+- **§25 · Taken** (13, father and exercise 5). Removed consonant clashes before ж, с and ц.
+- **§53 · Taken** (87). Capitalized the dedication within the church name.

@@ -96,3 +96,13 @@ No paragraph was added or removed, so every paragraph number stands.
 ## Source recheck of 29 December 2026
 
 Note 85 now covers both pages of Bulvinskyi. The word card for «братчик» explains membership without specifying the members’ estates or confession.
+
+## Reading of 29 December 2026
+
+Earlier entries describe the previous text. R numbers refer to required points and O numbers to optional points.
+
+- **R1 · Taken** (36 and 1653). The colonels dissuaded Khmelnytskyi. The old word order could make them his colonels refusing an order.
+- **O1 · Not taken** (98). The prisoner has just been named. The clause about Vyhovskyi’s death excludes him as the man testifying.
+- **O2 · Taken** (Манявський скит). The visit note must leave the burial site in doubt, as the source note and the alternative sites do.
+- **O3 · Not taken** (Earlier repairs). This was a confirmation of the earlier repairs. It requests no change.
+- **§23 · Taken** (Exercise 5). The comma marks a pause before уже.

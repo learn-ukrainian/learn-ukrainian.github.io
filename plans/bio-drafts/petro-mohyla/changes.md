@@ -110,3 +110,21 @@ The other notes changed nothing: the checker could not open the page of «Іст
 ## Source recheck of 29 December 2026
 
 The «братство» card gives the dictionary meaning. The «осетер» card explains what the fish is valued for and drops the unsupported quantity of the catch.
+
+## Reading of 29 December 2026
+
+Earlier entries describe the previous text. R numbers refer to required points and O numbers to optional points.
+
+- **R1 · Taken** (26). The quoted instrumental now depends directly on the verb.
+- **R2 · Taken** (73). A declarative quotation is followed by the narrator’s reporting words.
+- **R3 · Taken** (First map stop and notes). The neuter referent is now explicit. The list includes the village. Neither SVG contains a pin for it.
+- **R4 · Taken** (Education and brothers). Both authors govern the plural verbs. The publication details sit in parentheses.
+- **R5 · Taken** (Notes 40, 49, 51–53). Restored the end of the inner quotation and distinguished the three inset words. Note 40 already reads «(там само, Могила й Копинський)» in the HTML text. The link boundary only adds spacing in an extraction.
+- **O1 · Taken** (Unresolved patriarchate). The condition is explicitly hypothetical.
+- **O2 · Taken** (45, 51, 71, 75 and note 51). Distinguished a witness from a service book. Gave the two men’s names, retained the historian’s reservation about the servant and supplied four cards. The headdress is also in Boretskyi 4 and 6.
+- **O3 · Taken** (41). Kept the explanation with the choice of Lviv. Its previous position suggested a reason for wearing the vestments.
+- **O4 · Taken** (36, note and source pack 76). The ordinary meaning differs from the historian’s translation of the pun. Both have a named source.
+- **O5 · Taken** (Witnesses, 49–50 and exercise 5). Hrushevskyi reports detention until signature in his own voice. Yerlych still supplies the story about the horse.
+- **O6 · Not taken** (37 and 61). Paragraph 5 introduces Ihor. The wordplay now also names him in 36 and the notes identify his study. Repeating the name in 37 and 61 adds no new identification.
+- **O7 · Taken** (Witnesses, 12, 23, 73 and images 4–5). Applied the rule at all three pauses and checked adjacent consonants, including both copies of the fresco caption.
+- **O8 · Not taken** (First picture). The portrait is tall. Its two proportional files preserve the full textile and the inscription. The shared viewer determines available width. No caption or factual error.
