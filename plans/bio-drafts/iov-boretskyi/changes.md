@@ -98,16 +98,20 @@ The comparison made 61 notes on this page: 15 about what a sentence says and 46 
 - **41:** королівський уряд прибиває по містах накази. Тепер сказано, хто прибиває накази.
 - **43, підпис до слів, вправа 4, сцена 7:** 24 серпня 1624 року. Стилю Грушевський тут не назвав.
 - **57, роки:** скликати собор і там подивитися; зустрівся в Городку. Згоди п’ятеро ще не вирішували, лише думали шукати її на соборі.
-- **60:** при своєму писанні стоїть цілком; отцям прикро читати про деякі хиби. Сторінка казала більше, ніж він поступився.
+- **60.** Смотрицький цілком обстоює догмати віри, які виклав у своїй книжці. Про опис хиб церкви він говорив окремо.
 - **65:** завжди прихильно говорив про згоду Русі з католицькою церквою. Слова тепер ті самі, що в джерелі.
 - **70:** православним у Києві, уніатам у Володимирі, а потім спільний у Львові. Соборів було призначено три.
 - **Рідня:** Матері джерела цієї сторінки не називають. Порфирій: «Це чернече ім’я». «Невідомо» джерела не кажуть.
-- **Світ, 1632:** Митрополитом став Петро Могила. Це джерело про вибори не говорить.
+- **Світ, 1632.** 10 листопада Владислав затвердив кандидатуру Петра Могили. На митрополита його висвятили у Львові 28 квітня 1633 року.
 - **Світ, 1620, примітка 26:** Додано Затилюка, с. 78. Речення не мало джерела.
 - **Куди можна піти:** Академія веде свій родовід від братської школи, де Йов був першим ректором. «Стоїть на місці Братського монастиря» не мало джерела.
 - **Джерела:** Додано статтю IEU про Михайлівський собор; день смерті — «2/12 березня преставився». Дві дати не мали названого джерела.
 - **Картка:** мітра. Слово не мало пояснення.
 
-The other notes changed nothing. Most ask for the author, year and licence of a picture; the file pages on Commons were read and agree with the page. Three things stay open and are named in the record: the sites st-sophia.org.ua and naturalearthdata.com refuse automated readers, and «Київ під російськими обстрілами» has no source on the page.
+The Commons file pages confirm the credits and the date in the photograph’s description. Natural Earth describes the river data and their public domain status. The link to st-sophia.org.ua still needs a browser check.
 
 `additions.md` is new: every added or changed fact stands there beside its passage. No paragraph was added or removed, so every paragraph number stands.
+
+## Source recheck of 29 December 2026
+
+The «братство» card now confines itself to the dictionary definition. The revisions to paragraph 60 and the last world event are included above.

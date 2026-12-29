@@ -106,3 +106,7 @@ The comparison made 35 notes on this page. Each was settled with the source open
 The other notes changed nothing: the checker could not open the page of «Історія української літератури» at its address, and the same words were found in the web edition. The reason for each stands in the source-check record.
 
 `additions.md` is new: every added or changed fact stands there beside its passage. No paragraph was added or removed, so every paragraph number stands.
+
+## Source recheck of 29 December 2026
+
+The «братство» card gives the dictionary meaning. The «осетер» card explains what the fish is valued for and drops the unsupported quantity of the catch.

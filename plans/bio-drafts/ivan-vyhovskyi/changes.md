@@ -92,3 +92,7 @@ The comparison of the whole page with its sources found no fault. The teacher re
 - **Plan:** `scenes.md` is now version 2 of the plan, dated 29 December 2026; rows 52 and 69 changed. The source pack has the same corrections in claims 96 and 128 and in scene 10.
 
 No paragraph was added or removed, so every paragraph number stands.
+
+## Source recheck of 29 December 2026
+
+Note 85 now covers both pages of Bulvinskyi. The word card for «братчик» explains membership without specifying the members’ estates or confession.

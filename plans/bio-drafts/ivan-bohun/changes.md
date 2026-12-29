@@ -111,3 +111,7 @@ Left as they are:
 | «у нас все», paragraph 73 | a quotation keeps its words |
 
 No paragraph was added or removed, so every paragraph number stands.
+
+## Source recheck of 29 December 2026
+
+The card for «допіро» now gives the dialect label. Note 90 and the timeline citation include the end of the king’s name on the following page. Note 23 and its timeline copy now use Ukrainian inner quotation marks around „якийсь полковник Богун“. The source pack keeps the print typography.
