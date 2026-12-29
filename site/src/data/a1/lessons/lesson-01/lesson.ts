@@ -124,8 +124,6 @@ const conversation = (keys: readonly Key[], partner: string) => ({
  * Each one goes, with its file and its row in voices.tsv, when the last of its lessons has another recording. */
 export const forOtherLessons = {
   metro: ohoiko('метро́', 'metro', 'ph-places/'),
-  yevro: ohoiko('є́вро', 'euro', 'ph-numbers/'),
-  abetka: halia('абе́тка', 'alphabet', 'абетка.ogg'),
   andrii: zhenia('Андрі́й', 'Andrii', 'Андрій.ogg'),
   gudzyk: halia('ґу́дзик', 'button', 'ґудзик.ogg'),
   ivan: zhenia('Іва́н', 'Ivan', 'Іван.ogg'),
