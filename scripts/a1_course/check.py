@@ -22,7 +22,7 @@ from typing import Any
 
 from scripts.a1_course import newsounds
 from scripts.a1_course.conversation import conversation_faults, known_edition
-from scripts.a1_course.course import COURSE, course_faults, tables
+from scripts.a1_course.course import COURSE, course_faults, tables, teaching
 from scripts.a1_course.exercises import exercise_faults
 from scripts.a1_course.lesson import lesson_faults
 from scripts.a1_course.links import ask_links, link_faults
@@ -42,6 +42,7 @@ from scripts.a1_course.sound import (
     stress_notes,
     without_recording,
     word_reasons,
+    words_with_meaning,
 )
 from scripts.a1_course.text import text_faults
 from scripts.a1_course.ukrainian import ask_dictionaries, digest, doubts, ukrainian_faults
@@ -250,6 +251,14 @@ def aloud_faults(missing: list[dict], number: int, silent: list[tuple[str, str]]
     return faults
 
 
+def _met_before(number: int, course: ModuleType, dist: Path, data: Path) -> set[str]:
+    """The single words that earlier lessons with new letters gave with their meaning."""
+    before = [row for row in course.table("lessons.tsv") if row["lesson"] < number]
+    letters = {row["lesson"] for row in before if "letters" in teaching(row)}
+    built = [data / f"lesson-{n:02d}/lesson.ts" for n, pages in find_lessons(dist, data).items() if n in letters and pages]
+    return words_with_meaning([path for path in built if path.is_file()], SITE)
+
+
 def check_lesson(
     number: int,
     pages: list[Path],
@@ -407,7 +416,7 @@ def check_lesson(
         *course_faults(page, row, table, course.LETTERS, quiet.missing_word),
         *text_faults(page, row["unit"]),
         *exercise_faults(page, row["unit"], page.meanings, quiet),
-        *ukrainian_faults(page, receipt.get("ukrainian"), row, table),
+        *ukrainian_faults(page, receipt.get("ukrainian"), row, table, _met_before(number, course, dist, data)),
         *sound_faults(page, dist, receipt.get("sound", {}), about, table, silent, reasons=word_reasons(voices, about)),
         *aloud_faults(missing, number, silent),
         *lesson_faults(page, about, allow_known=known_edition(page)),

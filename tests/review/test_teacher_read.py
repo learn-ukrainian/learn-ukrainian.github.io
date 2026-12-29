@@ -1991,6 +1991,16 @@ def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) 
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     assert any("empty 'said'" in f for f in faults)
 
+    # A proof row settles it for this very file and word only.
+    from scripts.a1_course import vowels
+
+    digest, (letter, _) = next(row for row in vowels.MISHEARD_SOUND.items() if row[1][1] == "")
+    for word, sha256, settled in ((letter, digest, True), ("о", digest, False), (letter, "0" * 64, False)):
+        fact = {"text": word, "word": word, "said": "", "instead": "е", "by": -2.0, "away": 0.0, "vowels": [], "stress": [], "sha256": sha256}
+        _write_a1_receipt(tmp_path, number=1, sound={"/audio/a1/lesson-01/vowel.mp3": fact})
+        faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+        assert any("empty 'said'" in f for f in faults) is not settled
+
     # Non-string 'instead' (null) fails closed (per #14577: always a string).
     _write_a1_receipt(
         tmp_path,
