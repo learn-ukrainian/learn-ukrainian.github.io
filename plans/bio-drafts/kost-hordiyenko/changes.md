@@ -1,0 +1,443 @@
+# Kost Hordiienko · author’s corrections to 0.9
+
+On 2026-12-29 GPT-6.3 Astra (OpenAI, Codex) reconstructed these working files after publication from the public entry, the corrections below and the sources opened for this check. The original source collection dated 23 December survives above the new index. The reconstructed scenes and draft record the corrected public text. No earlier drafting session, independent comparison or teacher reading is claimed.
+
+## Scope of the check
+
+The original order had 923 rows. The new order has 937 rows and 936 distinct IDs. The two placements of 7f9e9591 have identical wording. The [story and notes](fact-check.md) and [other parts](additions.md) give the passage for each factual row. The 82 rows without external passages are headings, directions and questions, including pointers back to paragraphs. The evidence for a picture includes the image itself. The playback lengths come from the two audio files.
+
+I counted each repaired row once at its principal fault. There are 20 overstatements, 9 wrong statements and 14 errors of place or reference. Thirteen further rows identify a person, add evidence or explain a term. Two unchanged clauses now start their own rows. Link destinations and the placement of existing cards are recorded separately below.
+
+## What the sources leave open
+
+The sources support a rumour about disbanding the army and the hopes of some colonels. They do not establish the wider abolition, pressure or motives formerly attributed to them. I removed the inference about why the appeals to the Polish king mattered. I kept the question about the Swedish king’s intentions as reported by Matskiv. The letter mentions the tsar’s people, without specifying garrisons. Reluctance to leave one’s country differs from inability to leave.
+
+The account of the Cossacks’ position does not locate the individual otaman. I limited that observation to Chukhlib’s account of Krman. I attributed the date at Kamianka to Horobets and the meeting at Budyshcha to Matskiv. I kept the alternative accounts of the return and of Hordiienko’s office separate. The cited excerpts give only Stefanenko’s surname.
+
+At the Prut the intermediary and the truce matter. The demand for a levy does not show payment. Permission to settle was unofficial. The instruction came through Apostol. Dispatch of the 1733 document does not establish its arrival. For Chortomlyk I kept the historical site and dropped the claim about surviving remains. The excavation report locates the finds on the Konka and describes fragments. No historical assertion was retained solely on the authority of the earlier page.
+
+## Visible wording
+
+The numbers below follow the new order. For each change, the old wording precedes the new wording. Each K link opens the supporting passage in the [index](../kost-hordiyenko-sources/sources.md#k001).
+
+### 53 · chapters 1 6
+
+New evidence, identification or word card · 08e8f81c — Олександер Оглоблин, «Гетьман Іван Мазепа та його доба», розділ IX.
+
+[K023](../kost-hordiyenko-sources/sources.md#k023)
+
+### 84–85 · chapters 2 12
+
+Before — Поміж старшиною, козацькими провідниками, пішла чутка, що цар хоче й зовсім скасувати козацький устрій.
+
+Before — Полковники напосідали на Мазепу, щоб шукав, хто б їх оборонив.
+
+Too strong · b8e0e9b9 — Поміж старшиною, козацькими провідниками, пішла чутка, що козацьке військо розформують.
+
+[K048](../kost-hordiyenko-sources/sources.md#k048)
+
+Too strong · 148e347c — Деякі полковники покладали надію на Мазепу.
+
+[K049](../kost-hordiyenko-sources/sources.md#k049), [K050](../kost-hordiyenko-sources/sources.md#k050)
+
+### 99 · chapters 2 14
+
+Before — Із Січі написали Мазепі, спитали, що він надумав.
+
+Wrong · 061257e9 — Із Січі написали Мазепі, спитали, з яким наміром шведський король наблизився до українських кордонів.
+
+[K061](../kost-hordiyenko-sources/sources.md#k061)
+
+### 103 · chapters 2 15
+
+Before — Цар, писав він, хоче розставити по містах свої залоги й заволодіти цілим краєм.
+
+Too strong · 6ed7fd98 — Цар, писав він, хоче розставити по містах своїх людей і заволодіти цілим краєм.
+
+[K065](../kost-hordiyenko-sources/sources.md#k065), [K064](../kost-hordiyenko-sources/sources.md#k064)
+
+### 137 · chapters 2 20
+
+Before — Там, де Ворскла впадає в Дніпро, запорожці мали фортецю та перевіз.
+
+Wrong place or reference · d1288d30 — Нижче від місця, де Ворскла впадає в Дніпро, запорожці мали фортецю та перевіз.
+
+[K002](../kost-hordiyenko-sources/sources.md#k002), [K010](../kost-hordiyenko-sources/sources.md#k010)
+
+### 144 · chapters 2 20
+
+New evidence, identification or word card · 62eef4d4 — Наталя Яковенко, «Нарис історії середньовічної та ранньомодерної України», с. 416.
+
+[K002](../kost-hordiyenko-sources/sources.md#k002)
+
+### 154 · chapters 2 22
+
+Before — Та покинути батьківщину не може.
+
+Too strong · 3e3eec45 — Та покидати батьківщину він не хотів.
+
+[K099](../kost-hordiyenko-sources/sources.md#k099)
+
+### 162 · chapters 2 23
+
+Before — Від імені короля відповів державний секретар Гермелін.
+
+New evidence, identification or word card · 99497471 — Від імені короля відповів державний секретар Олаф Гермелін.
+
+[K104](../kost-hordiyenko-sources/sources.md#k104), [K105](../kost-hordiyenko-sources/sources.md#k105)
+
+### 166–167 · chapters 2 23
+
+Before — Теодор Мацьків, «Гетьман Іван Мазепа в західньоевропейських джерелах 1687–1709», с. 153–155.
+
+Wrong place or reference · ff4d6905 — Теодор Мацьків, «Гетьман Іван Мазепа в західньоевропейських джерелах 1687–1709», с. 153–156.
+
+[K103](../kost-hordiyenko-sources/sources.md#k103), [K105](../kost-hordiyenko-sources/sources.md#k105)
+
+New evidence, identification or word card · 45355206 — Олександер Оглоблин, «Гетьман Іван Мазепа та його доба», розділ IX.
+
+[K102](../kost-hordiyenko-sources/sources.md#k102)
+
+### 181 · chapters 2 26
+
+Before — Їх непокоїло, що Гордієнко так часто звертається до польського короля.
+
+Too strong · 82766f3b — Гордієнко ж кілька разів кликав польського короля в Україну.
+
+[K112](../kost-hordiyenko-sources/sources.md#k112)
+
+### 213 · chapters 3 31
+
+Before — Наталя Яковенко, «Нарис історії середньовічної та ранньомодерної України», с. 415–416.
+
+Wrong place or reference · 25cc8d97 — Наталя Яковенко, «Нарис історії середньовічної та ранньомодерної України», с. 414–416.
+
+[K124](../kost-hordiyenko-sources/sources.md#k124), [K127](../kost-hordiyenko-sources/sources.md#k127)
+
+### 222 · chapters 3 32
+
+New evidence, identification or word card · 0c7f751b — Імені його в цих уривках немає.
+
+[K134](../kost-hordiyenko-sources/sources.md#k134), [K136](../kost-hordiyenko-sources/sources.md#k136)
+
+### 230 · chapters 3 34
+
+Before — Гордієнко з козаками був при Мазепі.
+
+Too strong · d2208d45 — Гордієнко з козаками тримав бік Мазепи.
+
+[K139](../kost-hordiyenko-sources/sources.md#k139), [K107](../kost-hordiyenko-sources/sources.md#k107)
+
+### 235–236 · chapters 3 34
+
+Before — Де стояв сам Гордієнко, у щоденнику не сказано.
+
+Before — Щоденник Даніеля Крмана цитує Чухліб.
+
+Too strong · 3678eff5 — Де стояв сам Гордієнко, з переказу цього запису не видно.
+
+[K143](../kost-hordiyenko-sources/sources.md#k143), [K144](../kost-hordiyenko-sources/sources.md#k144)
+
+Wrong · c9e7fa26 — Про розташування запорожців за щоденником Даніеля Крмана пише Чухліб.
+
+[K143](../kost-hordiyenko-sources/sources.md#k143), [K144](../kost-hordiyenko-sources/sources.md#k144)
+
+### 266 · chapters 4 39
+
+Before — Того ж року над Дніпром запорожці вже закладали іншу Січ. Нижче від Чортомлика впадає в Дніпро невелика річка Кам’янка.
+
+Too strong · 81799ca8 — За Віктором Горобцем, того ж року над Дніпром запорожці вже закладали іншу Січ. Нижче від Чортомлика впадає в Дніпро невелика річка Кам’янка.
+
+[K159](../kost-hordiyenko-sources/sources.md#k159), [K160](../kost-hordiyenko-sources/sources.md#k160), [K161](../kost-hordiyenko-sources/sources.md#k161)
+
+### 312–314 · chapters 5 46
+
+Before — Військо османського султана оточило його разом з армією.
+
+Before — Щоб вибратися звідти, цар мусив укласти мир. Тепер від переговорів із султаном залежало, з яких українських земель Петро виведе військо.
+
+Wrong · a57337a2 — Османське військо із союзниками оточило його разом з армією.
+
+[K188](../kost-hordiyenko-sources/sources.md#k188)
+
+Wrong · 773f2955 — Щоб вибратися звідти, цар уклав перемир’я з великим візиром.
+
+[K189](../kost-hordiyenko-sources/sources.md#k189)
+
+Same words after a sentence boundary moved · b85f04f0 — Тепер від переговорів із султаном залежало, з яких українських земель Петро виведе військо.
+
+[K190](../kost-hordiyenko-sources/sources.md#k190), [K191](../kost-hordiyenko-sources/sources.md#k191)
+
+### 341 · chapters 5 50
+
+Before — За право ловити рибу з них брали високе мито.
+
+Too strong · 76ec8f3f — Від рибалок вимагали високого мита.
+
+[K208](../kost-hordiyenko-sources/sources.md#k208)
+
+### 344 · chapters 5 50
+
+Before — Наталя Яковенко, «Нарис історії середньовічної та ранньомодерної України», с. 521–522.
+
+Wrong place or reference · 4133a6a3 — Наталя Яковенко, «Нарис історії середньовічної та ранньомодерної України», с. 522.
+
+[K207](../kost-hordiyenko-sources/sources.md#k207)
+
+### 349 · chapters 5 51
+
+Before — Їх прийняли під Глуховом і Конотопом.
+
+Too strong · 47f2fcd5 — Їм неофіційно дозволили осісти під Глуховом і Конотопом.
+
+[K211](../kost-hordiyenko-sources/sources.md#k211), [K212](../kost-hordiyenko-sources/sources.md#k212)
+
+### 359 · chapters 5 53
+
+Before — Просили поклопотатися в Петербурзі, щоб дозволили всім перейти на стару Січ. Апостол радив чекати.
+
+Wrong · 533b0654 — Просили поклопотатися в Петербурзі, щоб дозволили всім перейти на стару Січ. Через Апостола запорожцям наказали поки що залишатися в Олешках.
+
+[K217](../kost-hordiyenko-sources/sources.md#k217), [K219](../kost-hordiyenko-sources/sources.md#k219), [K220](../kost-hordiyenko-sources/sources.md#k220)
+
+### 374–375 · chapters 5 54
+
+Before — Олександр Гуржій, «Олешківська Січ», с. 146–148.
+
+Wrong place or reference · f49f692c — Олександр Гуржій, «Олешківська Січ», с. 147–148.
+
+[K221](../kost-hordiyenko-sources/sources.md#k221), [K222](../kost-hordiyenko-sources/sources.md#k222)
+
+New evidence, identification or word card · 55218bfc — Наталя Яковенко, «Нарис історії середньовічної та ранньомодерної України», с. 522.
+
+[K225](../kost-hordiyenko-sources/sources.md#k225)
+
+### 400 · chapters 5 57
+
+Before — Віктор Горобець, «Кам’янська Січ», с. 126–127.
+
+Wrong place or reference · ff5528a1 — Віктор Горобець, «Кам’янська Січ», с. 127.
+
+[K231](../kost-hordiyenko-sources/sources.md#k231), [K234](../kost-hordiyenko-sources/sources.md#k234)
+
+### 409 · chapters 5 59
+
+Before — Наталя Яковенко пише, що там його знову вибрали кошовим.
+
+Too strong · 425ca0d4 — Наталя Яковенко пише, що там він знову став кошовим.
+
+[K239](../kost-hordiyenko-sources/sources.md#k239)
+
+### 422 · chapters 5 61
+
+Before — Того літа з Петербурга нарешті прийшов дозвіл повернутися.
+
+Too strong · 607115a9 — Того літа з Петербурга нарешті надіслали дозвіл повернутися.
+
+[K242](../kost-hordiyenko-sources/sources.md#k242), [K243](../kost-hordiyenko-sources/sources.md#k243)
+
+### 427 · chapters 5 61
+
+Before — У серпні 1733 року надійшла грамота з дозволом повернутися.
+
+Too strong · 31b0f696 — У серпні 1733 року надіслано грамоту з дозволом повернутися.
+
+[K242](../kost-hordiyenko-sources/sources.md#k242)
+
+### 430 · chapters 5 61
+
+Before — Наталя Яковенко, «Нарис історії середньовічної та ранньомодерної України», с. 522–523.
+
+Wrong place or reference · 1c17b55f — Наталя Яковенко, «Нарис історії середньовічної та ранньомодерної України», с. 522.
+
+[K246](../kost-hordiyenko-sources/sources.md#k246), [K247](../kost-hordiyenko-sources/sources.md#k247)
+
+### 489 · glossary 19
+
+Before — мито: Збір, який тут запорожці платили за право ловити рибу. УМІФ · СУМ-20 (копія slovnyk.me) · О. Гуржій, «Олешківська Січ»
+
+Too strong · a419ffc5 — мито: Збір, якого тут вимагали від запорозьких рибалок. УМІФ · СУМ-20 (копія slovnyk.me) · О. Гуржій, «Олешківська Січ»
+
+[K266](../kost-hordiyenko-sources/sources.md#k266), [K208](../kost-hordiyenko-sources/sources.md#k208)
+
+### 493–497 · glossary 23
+
+New evidence, identification or word card · c952231f — тростина: Тонка довга палиця. На раді така палиця була знаком влади. УМІФ · СУМ-20 (копія slovnyk.me), «Тростина», значення 3 · Т. Чухліб, с. 476
+
+[K270](../kost-hordiyenko-sources/sources.md#k270), [K073](../kost-hordiyenko-sources/sources.md#k073)
+
+New evidence, identification or word card · 661f9f1e — ченець: Те саме, що чернець, монах. УМІФ · СУМ-20 (копія slovnyk.me), «Ченець»
+
+[K271](../kost-hordiyenko-sources/sources.md#k271)
+
+New evidence, identification or word card · beb75d74 — генеральний писар: Серед козацької старшини той, хто очолював військову канцелярію. УМІФ · СУМ-20 (копія slovnyk.me), «Писар»
+
+[K165](../kost-hordiyenko-sources/sources.md#k165)
+
+New evidence, identification or word card · 2d7a3968 — хоругва: Військовий прапор. УМІФ · СУМ-20 (копія slovnyk.me), «Хоругва», «Корогва»
+
+[K272](../kost-hordiyenko-sources/sources.md#k272), [K273](../kost-hordiyenko-sources/sources.md#k273)
+
+New evidence, identification or word card · 8165afaa — великий візир: Очільник уряду в Османській імперії. УМІФ · СУМ-20 (копія slovnyk.me), «Візир²»
+
+[K274](../kost-hordiyenko-sources/sources.md#k274), [K189](../kost-hordiyenko-sources/sources.md#k189)
+
+### 552–553 · world 2
+
+Before — 1711. Після боїв на Пруті султан і цар уклали мир. Гетьман Орлик намагався домогтися через султана, щоб цар вивів військо з обох берегів Дніпра. 9
+
+Wrong · ab30afc3 — 1711. Після боїв на Пруті цар уклав перемир’я з великим візиром.
+
+[K188](../kost-hordiyenko-sources/sources.md#k188), [K189](../kost-hordiyenko-sources/sources.md#k189)
+
+Same words after a sentence boundary moved · 6e35efa8 — Гетьман Орлик намагався домогтися через султана, щоб цар вивів військо з обох берегів Дніпра. 9
+
+[K191](../kost-hordiyenko-sources/sources.md#k191)
+
+### 569 · witness 3
+
+Before — У нього гетьман зустрів Гордієнка в Будищах.
+
+Wrong · bbd8635a — Теодор Мацьків називає місцем зустрічі Будища.
+
+[K101](../kost-hordiyenko-sources/sources.md#k101)
+
+### 573 · witness 4
+
+Before — А Гордієнко був тоді при Мазепі.
+
+Too strong · 8fcd7c5e — А Гордієнко тоді тримав бік Мазепи.
+
+[K139](../kost-hordiyenko-sources/sources.md#k139), [K107](../kost-hordiyenko-sources/sources.md#k107)
+
+### 603 · unknown
+
+Before — Де саме стояв тієї ночі кошовий, він не каже.
+
+Too strong · 70f4aa77 — Де саме стояв тієї ночі кошовий, з переказу Чухліба не видно.
+
+[K143](../kost-hordiyenko-sources/sources.md#k143)
+
+### 614 · unknown
+
+Before — Яковенко пише про його обрання, а Станіславський — що від 1729 року він уже не брав участі в політичній боротьбі.
+
+Too strong · 99f9f1ec — Яковенко пише, що він знову став кошовим, а Станіславський — що від 1729 року він уже не брав участі в політичній боротьбі.
+
+[K239](../kost-hordiyenko-sources/sources.md#k239), [K240](../kost-hordiyenko-sources/sources.md#k240)
+
+### 637 · sources 1 body 6
+
+Before — Мюнхен, Український вільний університет, 1988, с. 152–155.
+
+Wrong place or reference · c70e5c0e — Мюнхен, Український вільний університет, 1988, с. 152–156.
+
+[K291](../kost-hordiyenko-sources/sources.md#k291), [K105](../kost-hordiyenko-sources/sources.md#k105)
+
+### 640 · sources 1 body 7
+
+Before — Третє видання, с. 409–418.
+
+Wrong place or reference · 4e48f603 — Третє видання, с. 409–418, 522.
+
+[K292](../kost-hordiyenko-sources/sources.md#k292), [K246](../kost-hordiyenko-sources/sources.md#k246)
+
+### 643 · sources 1 body 8
+
+Before — Мюнхен, Дніпрова хвиля, 1956, с. 20–34.
+
+Wrong place or reference · 68cf24b1 — Мюнхен, Дніпрова хвиля, 1956, с. 20–34, 61.
+
+[K293](../kost-hordiyenko-sources/sources.md#k293), [K218](../kost-hordiyenko-sources/sources.md#k218)
+
+### 647 · sources 1 body 9
+
+Before — Львів, Світ, 2011, с. 277–289.
+
+Wrong place or reference · 665b2b8e — Львів, Світ, 2011, с. 95, 117, 277–289.
+
+[K294](../kost-hordiyenko-sources/sources.md#k294), [K295](../kost-hordiyenko-sources/sources.md#k295), [K176](../kost-hordiyenko-sources/sources.md#k176), [K282](../kost-hordiyenko-sources/sources.md#k282), [K169](../kost-hordiyenko-sources/sources.md#k169)
+
+### 714 · sources 3 body 15
+
+Before — Наталя Яковенко, «Нарис історії середньовічної та ранньомодерної України», с. 522–523.
+
+Wrong place or reference · 81488f29 — Наталя Яковенко, «Нарис історії середньовічної та ранньомодерної України», с. 522.
+
+[K246](../kost-hordiyenko-sources/sources.md#k246), [K247](../kost-hordiyenko-sources/sources.md#k247)
+
+### 726 · sources 3 body 20
+
+Before — Тарас Чухліб, «Запорозька Січ отамана Костя Гордієнка проти Московської держави», с. 476–477.
+
+Wrong place or reference · 7475ec30 — Тарас Чухліб, «Запорозька Січ отамана Костя Гордієнка проти Московської держави», с. 480.
+
+[K116](../kost-hordiyenko-sources/sources.md#k116)
+
+### 752–753 · sources 3 body 28
+
+New evidence, identification or word card · 3bb9abbf — Тарас Чухліб, «Август III Саксонський».
+
+[K306](../kost-hordiyenko-sources/sources.md#k306), [K279](../kost-hordiyenko-sources/sources.md#k279)
+
+New evidence, identification or word card · 57d61634 — Енциклопедія історії України, том 1.
+
+[K306](../kost-hordiyenko-sources/sources.md#k306), [K279](../kost-hordiyenko-sources/sources.md#k279)
+
+### 801 · pictures 1 alt
+
+Before — Аркуш рукопису з латинським заголовком і першими пунктами угоди.
+
+Wrong · 0cf83f21 — Аркуш рукопису з латинським заголовком і початком першого пункту угоди.
+
+[K314](../kost-hordiyenko-sources/sources.md#k314)
+
+### 814 · visit 2
+
+Before — Рештки Січі лежать біля села Капулівки на Нікопольщині.
+
+Too strong · 2605a7e0 — Січ стояла біля села Капулівки на Нікопольщині.
+
+[K019](../kost-hordiyenko-sources/sources.md#k019), [K021](../kost-hordiyenko-sources/sources.md#k021)
+
+### 817–818 · visit 2
+
+Before — На лівому березі Дніпра на Херсонщині археологи знайшли сліди січового поселення.
+
+Before — Серед знахідок були підкови від чобіт і кінська підкова, наконечники стріл, глиняний і скляний посуд. 14
+
+Wrong place or reference · 0277f96a — На лівому березі Конки, рукава Дніпра на Херсонщині, археологи знайшли сліди січового поселення.
+
+[K203](../kost-hordiyenko-sources/sources.md#k203)
+
+Wrong · 604b3eef — Серед знахідок були підкови від чобіт і кінська підкова, наконечники стріл, уламки керамічного та скляного посуду. 14
+
+[K320](../kost-hordiyenko-sources/sources.md#k320), [K321](../kost-hordiyenko-sources/sources.md#k321)
+
+### 881 · exercises 4
+
+Before — Гордієнко Був при Мазепі.
+
+Too strong · a781b9f8 — Гордієнко Тримав бік Мазепи.
+
+[K139](../kost-hordiyenko-sources/sources.md#k139), [K107](../kost-hordiyenko-sources/sources.md#k107)
+
+### 905 · exercises 5
+
+Before — А за рік під Бендерами вже домовлялися, кому належатиме переправа.
+
+Too strong · f3917e93 — А наступної весни під Бендерами вже домовлялися, кому належатиме переправа.
+
+[K176](../kost-hordiyenko-sources/sources.md#k176), [K169](../kost-hordiyenko-sources/sources.md#k169)
+
+## Word cards and spelling
+
+The card for полко́вник moved from §28 to the first occurrence in §12. The card for зало́га moved from §15 to §13. The form мита in §50 follows вимагали. New first occurrences with explanations are трости́на (§16), чене́ць (§32), генера́льний пи́сар (§40), вели́кий візи́р (§46) and хоругва́ (§54). Stress and inflection were checked against [ULIF](https://lcorp.ulif.org.ua/dictua) and forms against ВЕСУМ. The dictionary passages for the senses appear under glossary in additions.md. The checks under §§23–24 of the 2019 spelling rules required no change to a conjunction. The historical quotations retain their forms.
+
+## Destinations and edition
+
+I replaced the inaccessible PDF addresses with the same editions. Yakovenko, Chukhlib and the pacts use opened Internet Archive copies. Matskiv uses Diasporiana, Krupnytskyi uses Kobzar. Links to the encyclopedia now use the article addresses for Hordiienko and Krman and the indexed spelling for Oleshky. I read the encyclopedia text via the web reader. Direct requests to the Institute timed out. The source index gives the addresses used for this edition.
+
+The PDF leaves for Yakovenko are 418 in §20, 416 in §31 and 524 in §§50 and 61. Kozatski sichi opens at 148 in §54 and 128 in §57. Sorochyntsi opens at 8 in Chukhlib. The manuscript link in §43 opens at 95 and the printed edition at 265. The citation for Augustus III is in note 11.
+
+The page version tool preserved the previous 0.9 and renewed the selection dated 29 December. Its public change note reads «Уточнили зміст листів і перебіг переговорів, виправили посилання й доповнили словник.» The language receipt and the biography test digest follow the corrected text.
