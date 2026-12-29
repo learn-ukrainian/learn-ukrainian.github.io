@@ -3,9 +3,17 @@
   "page": "bio/olha-kyivska",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "f3935d29b5ee0572d258a32743592375a6f3e2aa01a6f97e34badde6d8c2f23d"
+    "date": "2026-12-29",
+    "change": "Уточнили розповідь про переговори й додали пояснення слів.",
+    "sha256": "93446a0730dfc6b9e54dc55e434a4595e45b102f36939502bcb2b1a0dacba67d"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "f3935d29b5ee0572d258a32743592375a6f3e2aa01a6f97e34badde6d8c2f23d",
+      "state": "former"
+    }
+  ]
 }
