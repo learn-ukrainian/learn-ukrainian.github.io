@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/kryshtof-kosynskyi",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-29",
+    "change": "Оновили посилання на Шевченківський заповідник.",
+    "sha256": "b1546d34bc8efb1068bbf54c5e5a8a8abba34d96c9ee3e255c02006a64afbabb"
+  },
+  "kept": []
+}

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { isA1ActivityPage, useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import directStyles from './Direct.module.css';
+import { Spoken, withRecordings } from './Spoken';
 import YouTubeVideo from './YouTubeVideo';
 
 interface WatchAndRepeatItem {
@@ -70,7 +71,7 @@ function extractVideoId(url: string): string | null {
   return match ? match[1] : null;
 }
 
-export default function WatchAndRepeat({
+function WatchAndRepeat({
   items,
   title,
   instruction,
@@ -112,7 +113,7 @@ export default function WatchAndRepeat({
         <span>{headerLabel}</span>
       </div>
       {instruction && (
-        <p className={styles.instruction}><strong>{instruction}</strong></p>
+        <p className={styles.instruction}><strong><Spoken text={instruction} /></strong></p>
       )}
 
       <div className={directStyles.warProgress} data-activity="war-progress">
@@ -135,7 +136,7 @@ export default function WatchAndRepeat({
           <div className={directStyles.warSoundDisplay}>{item.sound}</div>
         )}
         {item.word && (
-          <div className={directStyles.warWordDisplay}>{item.word}</div>
+          <div className={directStyles.warWordDisplay}><Spoken text={item.word} /></div>
         )}
 
         {videoId && onClickOnly ? (
@@ -177,10 +178,10 @@ export default function WatchAndRepeat({
         {!onClickOnly && <div className={directStyles.warRepeatPrompt}>{repeatLabel}</div>}
 
         {item.note && (
-          <p className={directStyles.warNote}>{item.note}</p>
+          <p className={directStyles.warNote}><Spoken text={item.note} /></p>
         )}
         {item.explanation && (
-          <p className={directStyles.warNote}>{item.explanation}</p>
+          <p className={directStyles.warNote}><Spoken text={item.explanation} /></p>
         )}
       </div>
 
@@ -205,3 +206,5 @@ export default function WatchAndRepeat({
     </div>
   );
 }
+
+export default withRecordings(WatchAndRepeat);

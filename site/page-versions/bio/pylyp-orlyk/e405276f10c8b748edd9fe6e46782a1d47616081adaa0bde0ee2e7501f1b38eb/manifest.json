@@ -1,0 +1,41 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "bio/pylyp-orlyk",
+  "sha256": "e405276f10c8b748edd9fe6e46782a1d47616081adaa0bde0ee2e7501f1b38eb",
+  "files": {
+    "plans/bio-drafts/pylyp-orlyk/additions.md": "de337295980bedbdb8876ae3d8425cc1f257d03873e68159fe4274b997fa2853",
+    "plans/bio-drafts/pylyp-orlyk/changes.md": "de427af6d3c8eb3f5a8a8daa299041fac0962fa8b71da467510f9902f569de45",
+    "plans/bio-drafts/pylyp-orlyk/draft.md": "72f232a7aa76a35cd180d2b300db0e70d79c46da8d5199d8f42f45d7ecdc229d",
+    "plans/bio-drafts/pylyp-orlyk/fact-check.md": "1932c13c97c5cec0f2a7e3efb26a6532d155f020c6c4b7b4b09585724a3f696d",
+    "plans/bio-drafts/pylyp-orlyk/scenes.md": "b737679782aec780c0b36f3c62de022cdb53b9aee5f8f4f4d5953fee976a9747",
+    "plans/bio-drafts/pylyp-orlyk-sources/sources.md": "2e0eb7e3f3af102b42ddcd6d884f4512009d50e4a74b61645e8d21dd5a31096c",
+    "site/src/data/bio/entries/pylyp-orlyk/dahlstrom.webp": "53a56f15cef4fe735fbe990f60dc0ed80fec5a4f4d1c883151929a022c30c431",
+    "site/src/data/bio/entries/pylyp-orlyk/dahlstrom@2x.webp": "192d14480a149b0574689b7ce8dc3e6b45968e276221877ee6b3b3c767cce125",
+    "site/src/data/bio/entries/pylyp-orlyk/entry.json": "b74da8f6be8dcab4ea2fe1d9eb95f11b15c1cdebfff72ead6de5399216e28bed",
+    "site/src/data/bio/entries/pylyp-orlyk/kahlia.webp": "6273f589ecc1477ed2a10bbeca3b091c0a2b1722cd9987664ca35ac544cc5bee",
+    "site/src/data/bio/entries/pylyp-orlyk/kahlia@2x.webp": "981f3ed6cfed1d48f8c33322f831df04f0a67e5841b86497a26aad3a94ef4618",
+    "site/src/data/bio/entries/pylyp-orlyk/konst.webp": "ffd9630e6bcc1568722f376e98f020e552bc6cef65e602b4228eeead3b68a5c0",
+    "site/src/data/bio/entries/pylyp-orlyk/konst@2x.webp": "c6824f982905bf82aa81c814e065090788c9b17992a3383ea599d65c22994e56",
+    "site/src/data/bio/entries/pylyp-orlyk/kristianstad.webp": "54d07b8f3a393a4ac63f8bde48b9c32f505c8049ac84d7fe325328b5e922ed9e",
+    "site/src/data/bio/entries/pylyp-orlyk/kristianstad@2x.webp": "2267557023e1cda4a62a80eabb0d38cdd77c95337c80f4ad008d582e916b535d",
+    "site/src/data/bio/entries/pylyp-orlyk/morner.webp": "f90763a59d3a401b4124b1b705ad3d62e1b8e6d9ce1ee37a61dff1c8a5a5cd4e",
+    "site/src/data/bio/entries/pylyp-orlyk/morner@2x.webp": "3b231a6260f477ba3621b31e93680d2f82b49a3cf39580462eda6e1c32b17e50",
+    "site/src/data/bio/entries/pylyp-orlyk/pechatka.webp": "95361e004a50f578e657275a62dbd3f2a7404babaf3c8d5031505052a88cdad1",
+    "site/src/data/bio/entries/pylyp-orlyk/pechatka@2x.webp": "20928e9f6107ee248461e72d3ed73eca087f242a2be75d1573c85c920439cac0",
+    "site/src/data/bio/entries/pylyp-orlyk/pidpys.webp": "ed92ec16c27cf6b39650a3e20cd871f48520a3c3aa2c2f8837e705a65398fe8d",
+    "site/src/data/bio/entries/pylyp-orlyk/pidpys@2x.webp": "10869a4b48365c5e9172a5bb0bbdab57e85c0a362b80e1485b7ff2020889661f",
+    "site/src/data/bio/entries/pylyp-orlyk/pohid.webp": "8d3f0fff66e5c4037a382f757545052c56cab76c13e09f84334e05e492a82ee0",
+    "site/src/data/bio/entries/pylyp-orlyk/pohid@2x.webp": "48d46d7aa6e23a918de98f851b23f4cf3764d77242587437107fa30fa4c5cc40",
+    "site/src/data/language-checks/bio/pylyp-orlyk.json": "c2b9577a3531861ed9483c60c07d2f85dbf3ea6fda9ce723b226063e741bf474",
+    "site/src/data/source-checks/bio/pylyp-orlyk.json": "9e5d38aa4fa38b369d63faa95b3aa8c9b1b66dd1d4576cca4e2af9b0be69d82f"
+  },
+  "shared": {
+    "plans/workflow/life.json": "98e3561d19a63e56945c2b6e8e88f10205618fbae0cf6eb626964db66cc171aa",
+    "site/src/data/bio/people.json": "c71dffaea85a848416f6623947b3118ac3d7791fe8cebc9bbde065144314df45",
+    "site/src/data/bio/series.json": "7eeea22b6d0cb4a0f6b4a851d2d68197df4aa7a29a10d7cb7c2a01135beee41a",
+    "site/src/data/bio/timeline.json": "a54fa638d97bbfc8118fea60fd0dfb8b917b5effd49314a9b22520d687dcb229",
+    "site/src/trail-post/shell/StoryReader.astro": "4991d262d8f64eaf009ef0e65f064f9c5ba4e9a74816999434c584c08914f4bf",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": "sha256-v2-b64:548igUV-v3cIafmxje9zzBMGX4ZSNRGEVIot-iDywWM"
+}

@@ -36,6 +36,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -73,6 +74,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -112,6 +114,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -147,6 +150,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -181,6 +185,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -216,6 +221,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -237,7 +243,7 @@
     },
     {
       "id": "teacher_read",
-      "title": "Teacher reading by Gemini Neon in parts plus whole (tutor text, finished page and tiled pictures, plan and standing decisions; flags headings or English explanations that could be taken for a grammar term or mislead a beginner; does not judge recordings)",
+      "title": "Teacher reading by Gemini Neon, section by section (tutor text, finished page and tiled pictures, plan and standing decisions; flags headings or English explanations that could be taken for a grammar term or mislead a beginner; does not judge recordings)",
       "required_for_publish": true,
       "required_since": "2026-12-25",
       "needs": ["sound"],
@@ -250,6 +256,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -285,6 +292,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -317,6 +325,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -346,6 +355,7 @@
           "final_read",
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -375,6 +385,7 @@
         "invalidates": [
           "owner_read",
           "publish",
+          "version",
           "live_check"
         ]
       },
@@ -394,46 +405,15 @@
       }
     },
     {
-      "id": "owner_read",
-      "title": "The owner reads lessons 1–4, 10, 27, 56, 84 and 108 and any lesson with an open question",
-      "required_for_publish": true,
-      "required_since": "2026-12-25",
-      "needs": ["final_read"],
-      "applies_to": {
-        "lessons": [1, 2, 3, 4, 10, 27, 56, 84, 108],
-        "when_open_question": true
-      },
-      "redo": {
-        "role": "owner",
-        "invalidates": [
-          "publish",
-          "live_check"
-        ]
-      },
-      "prompt": {
-        "path": "plans/a1-course/README.md",
-        "name": "Owner reading gate",
-        "private": false
-      },
-      "inputs": [
-        "site/dist/a1/{slug}/index.html"
-      ],
-      "proof": {
-        "kind": "owner_read",
-        "path": "plans/teacher-reads/owner-reads/a1/{slug}.json",
-        "reject_agents": true,
-        "allowed_identities": ["owner", "site-owner", "operator"]
-      }
-    },
-    {
       "id": "publish",
       "title": "Publication (all prior records present, zero open ticket conditions or review points, CI green)",
       "required_for_publish": true,
       "required_since": "2026-12-25",
-      "needs": ["owner_read"],
+      "needs": ["final_read"],
       "redo": {
         "role": "publisher",
         "invalidates": [
+          "version",
           "live_check"
         ]
       },
@@ -453,11 +433,34 @@
       }
     },
     {
+      "id": "version",
+      "title": "Keep the previous edition and calculate the version from the publication proofs",
+      "required_for_publish": false,
+      "required_since": "2026-12-26",
+      "needs": ["publish"],
+      "redo": {
+        "role": "publisher",
+        "invalidates": ["live_check"]
+      },
+      "prompt": {
+        "path": "docs/runbooks/page-versions.md",
+        "name": "Page versions",
+        "private": false
+      },
+      "inputs": [
+        "plans/teacher-reads/a1/{slug}.json"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "site/page-versions/a1/{slug}/index.json"
+      }
+    },
+    {
       "id": "live_check",
       "title": "A look at the public page after publication",
       "required_for_publish": false,
       "required_since": "2026-12-25",
-      "needs": ["publish"],
+      "needs": ["publish", "version"],
       "redo": {
         "role": "teacher-reader",
         "invalidates": []
@@ -475,7 +478,41 @@
         "path": "plans/teacher-reads/live-checks/a1/{slug}.json",
         "required_fields": ["page", "url", "checked_at", "fingerprint"]
       }
+    },
+    {
+      "id": "owner_read",
+      "title": "The owner reads the public lesson",
+      "required_for_publish": false,
+      "required_since": "2026-12-25",
+      "needs": ["publish"],
+      "redo": {
+        "role": "owner",
+        "invalidates": []
+      },
+      "prompt": {
+        "path": "plans/a1-course/README.md",
+        "name": "Owner reading after publication",
+        "private": false
+      },
+      "inputs": [
+        "site/dist/a1/{slug}/index.html"
+      ],
+      "proof": {
+        "kind": "owner_read",
+        "path": "plans/teacher-reads/owner-reads/a1/{slug}.json",
+        "reject_agents": true,
+        "allowed_identities": ["owner", "site-owner", "operator"]
+      }
     }
   ],
-  "removed_steps": []
+  "removed_steps": [
+    {
+      "id": "owner_read",
+      "owner_decision": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14753#issuecomment-8114698197"
+    },
+    {
+      "id": "publish",
+      "owner_decision": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14753#issuecomment-8114698197"
+    }
+  ]
 }

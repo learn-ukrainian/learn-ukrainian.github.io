@@ -1,9 +1,9 @@
 """Tests for pipeline_lib helper functions.
 
-Covers: _parse_section, _build_section_budget_table, _check_archive_fits_outline,
+Covers: _parse_section, _check_archive_fits_outline,
 get_level_constraints, get_activity_config, get_item_minimums_table,
 bilingualify_section_titles, get_pedagogical_constraints,
-get_structural_rules, get_h3_word_range, get_expansion_method, get_track_skill,
+get_structural_rules, get_expansion_method, get_track_skill,
 get_immersion_rule, get_level_label, track_to_level_focus, load_state,
 v5 phase terminology (no legacy Phase 2: labels), SELF_AUDIT_SNIPPET CONTENT_PATH resolution.
 
@@ -28,13 +28,27 @@ class FakeContext:
     archive_dir: Path | None = None
 
 
+def test_section_instructions_ignore_metadata_but_keep_outline_points():
+    from pipeline_lib import _build_exact_section_titles
+
+    ctx = FakeContext(content_outline=[{"section": "Intro", "points": ["Show the pattern"]}])
+    prompt = _build_exact_section_titles(ctx)
+    ctx.content_outline[0]["words"] = 4500
+    assert _build_exact_section_titles(ctx) == prompt
+    assert "Show the pattern" in prompt
+
+
+def test_content_gate_requires_vocabulary_even_for_short_lessons():
+    from tools.check_gate import check_content_gate
+
+    path = Path("a1/01-test.md")
+    text = "# Topic\nExample.\n## Vocabulary\n| Word |\n| --- |\n" + "| item |\n" * 50
+    assert check_content_gate(path, text) == (True, [])
+    assert not check_content_gate(path, "# Topic\nExample.")[0]
+
+
 # ============================================================================
 # _parse_section
-# ============================================================================
-
-
-# ============================================================================
-# _build_section_budget_table
 # ============================================================================
 
 
@@ -101,21 +115,13 @@ class TestCheckArchiveFitsOutline:
         assert len(matched) == 7
         assert len(missing) == 3
 
-    def test_no_outline_uses_word_threshold(self, tmp_path):
-        from pipeline_lib import ARCHIVE_WORD_THRESHOLD, _check_archive_fits_outline
+    def test_short_archive_without_outline_is_eligible(self, tmp_path):
+        from pipeline_lib import _check_archive_fits_outline
         archive_file = tmp_path / "test-module.md"
-        archive_file.write_text("word " * (ARCHIVE_WORD_THRESHOLD + 100))
+        archive_file.write_text("short text")
         ctx = FakeContext(slug="test-module", archive_dir=tmp_path, content_outline=[])
         fits, _, _ = _check_archive_fits_outline(ctx)
         assert fits is True
-
-    def test_no_outline_below_threshold(self, tmp_path):
-        from pipeline_lib import _check_archive_fits_outline
-        archive_file = tmp_path / "test-module.md"
-        archive_file.write_text("short text")  # ~2 words
-        ctx = FakeContext(slug="test-module", archive_dir=tmp_path, content_outline=[])
-        fits, _, _ = _check_archive_fits_outline(ctx)
-        assert fits is False
 
 
 # ============================================================================
@@ -148,11 +154,6 @@ class TestCheckArchiveFitsOutline:
 
 # ============================================================================
 # _clean_textbook_text (#841)
-# ============================================================================
-
-
-# ============================================================================
-# get_h3_word_range
 # ============================================================================
 
 

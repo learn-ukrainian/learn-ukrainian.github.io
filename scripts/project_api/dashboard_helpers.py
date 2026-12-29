@@ -4,12 +4,10 @@ Contains functions for scanning tracks, building module info and computing
 track stats.
 """
 
-import contextlib
 import sys
 import time
-from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 import yaml
 from lu_machinery.api.monitor_context import MonitorContext
@@ -19,46 +17,26 @@ from .config import SEMINAR_TRACK_IDS
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lu_machinery.api.state_helpers import ctx_cache_scope
-from lu_machinery.research.research_quality import assess_research_compat, find_research_path, get_rubric
+from lu_machinery.research.research_quality import get_rubric
 
 from .curriculum_state import (
     detect_pipeline_version,
     get_plan_slugs,
     monitor_surface,
-    read_v2_state,
     safe_join_or_none,
 )
-from .review_parsing import extract_plan_verdict, extract_review_score, extract_review_verdict
+from .review_parsing import extract_plan_verdict
 
 # Names stay on this module so existing tests can patch them. The functions
 # are the product ones, reached through the wrapper state_helpers loads once.
 get_source_paths: Any = monitor_surface.get_source_paths
 read_status: Any = monitor_surface.read_status
 
-# Simple TTL cache for scan_track results — keyed by context scope + track_id (#7494)
-_track_cache: dict[str, tuple[float, dict]] = {}
-_TRACK_CACHE_TTL = 30.0  # seconds
 _YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
 def _track_cache_key(track_id: str, ctx: MonitorContext) -> str:
     return f"{ctx_cache_scope(ctx)}:{track_id}"
-
-
-def scan_track_cached(
-    track_id: str,
-    track_path: str,
-    manifest_modules: list,
-    ctx: MonitorContext,
-) -> dict:
-    """Cached wrapper around scan_track."""
-    key = _track_cache_key(track_id, ctx)
-    entry = _track_cache.get(key)
-    if entry and (time.time() - entry[0]) < _TRACK_CACHE_TTL:
-        return entry[1]
-    result = scan_track(track_id, track_path, manifest_modules, ctx=ctx)
-    _track_cache[key] = (time.time(), result)
-    return result
 
 
 def load_manifest(ctx: MonitorContext) -> dict:
@@ -77,61 +55,11 @@ def parse_slug(entry) -> str:
     return str(entry)
 
 
-def read_yaml_file(path: Path) -> dict | None:
-    """Safely read and parse a YAML file, returning None on any error."""
-    if not path.exists():
-        return None
-    try:
-        with open(path) as f:
-            return cast("dict[Any, Any] | None", yaml.load(f, Loader=_YAML_LOADER))
-    except Exception:
-        return None
-
-
-def default_research_info(track_id: str) -> dict:
-    """Return a default (empty) research info dict for a track."""
-    return {
-        "exists": False,
-        "words": 0,
-        "quality": None,
-        "score": None,
-        "markers": None,
-        "profile": get_rubric(track_id),
-        "dimensions": None,
-        "gaps": None,
-    }
-
-
-def extract_word_count_from_status(result) -> tuple[int, int, int, str | None]:
-    """Parse word count, target, deferred count, and last audit from status data."""
-    if not result or not result.data:
-        return 0, 0, 0, None
-
-    overall = result.data.get("overall", {})
-    gates = result.data.get("gates", {})
-    deferred_count = overall.get("deferred_count", 0)
-    last_audit = result.data.get("timestamp")
-
-    word_count = 0
-    word_target = 0
-    lesson_msg = gates.get("lesson", {}).get("message", "")
-    if "/" in str(lesson_msg):
-        parts = str(lesson_msg).split("/")
-        with contextlib.suppress(ValueError, IndexError):
-            word_count = int(parts[0].strip().split()[-1]) if parts[0].strip() else 0
-        with contextlib.suppress(ValueError, IndexError):
-            word_target = int(parts[1].strip().split()[0]) if len(parts) > 1 else 0
-
-    return word_count, word_target, deferred_count, last_audit
-
-
 def extract_review_info(track_dir: Path, slug: str) -> dict:
-    """Extract review score, verdict, and plan review info for a module."""
+    """Check for content reviews and read the plan review verdict."""
     info: dict = {
         "has_review": False,
         "has_final_review": False,
-        "review_score": None,
-        "review_verdict": None,
         "has_plan_review": False,
         "plan_review_verdict": None,
     }
@@ -140,14 +68,6 @@ def extract_review_info(track_dir: Path, slug: str) -> dict:
     final_review_file = safe_join_or_none(track_dir, "review", f"{slug}-final-review.md")
     info["has_review"] = bool(review_file and review_file.exists())
     info["has_final_review"] = bool(final_review_file and final_review_file.exists())
-
-    if review_file and review_file.exists():
-        try:
-            text = review_file.read_text(errors="replace")
-            info["review_score"] = extract_review_score(text)
-            info["review_verdict"] = extract_review_verdict(text)
-        except Exception:
-            pass
 
     plan_review_file = safe_join_or_none(track_dir, "audit", f"{slug}-plan-review.md")
     info["has_plan_review"] = bool(plan_review_file and plan_review_file.exists())
@@ -159,109 +79,6 @@ def extract_review_info(track_dir: Path, slug: str) -> dict:
             pass
 
     return info
-
-
-def friction_counts(friction_path: Path | None) -> tuple[int, int]:
-    """Count the active and resolved entries of a module's ``friction.yaml``.
-
-    Only ``friction.yaml`` counts, not every friction-named file. The caller
-    joins the path, so it keeps its own refusal for an unsafe one. An absent
-    file is ``(0, 0)``; an unreadable or malformed one keeps the counts made
-    before the error.
-    """
-    active = 0
-    resolved = 0
-    if friction_path and friction_path.exists():
-        try:
-            fdata = yaml.safe_load(friction_path.read_text("utf-8"))
-            for f in fdata.get("frictions", []) if fdata else []:
-                if f.get("status") == "active":
-                    active += 1
-                elif f.get("status") == "resolved":
-                    resolved += 1
-        except Exception:
-            pass
-    return active, resolved
-
-
-def build_module_info(track_dir, plans_dir, track_id, slug, idx) -> dict:
-    """Build the info dict for a single module in a track scan."""
-    num = idx + 1
-
-    sp = get_source_paths(track_dir, slug) if track_dir.exists() else {}
-    has_md = sp.get("md") and sp["md"].exists() if sp else False
-    has_meta = sp.get("meta") and sp["meta"].exists() if sp else False
-    has_activities = sp.get("activities") and sp["activities"].exists() if sp else False
-    has_vocab = sp.get("vocabulary") and sp["vocabulary"].exists() if sp else False
-    plan_file = safe_join_or_none(plans_dir, f"{slug}.yaml")
-    has_plan = bool(plan_file and plan_file.exists())
-
-    content_path = sp.get("md") if sp else None
-    rp = find_research_path(track_dir, slug)
-    research_info = assess_research_compat(rp, track_id, content_path) if rp else None
-    if research_info is None:
-        research_info = default_research_info(track_id)
-
-    status_file = safe_join_or_none(track_dir, "status", f"{slug}.json")
-    result = read_status(status_file, source_paths=sp) if status_file and status_file.exists() else None
-
-    overall_status = "missing"
-    gates = {}
-    word_count, word_target, deferred_count, last_audit = extract_word_count_from_status(result)
-
-    if result and result.data:
-        overall_status = result.data.get("overall", {}).get("status", "fail")
-        gates = result.data.get("gates", {})
-    elif has_md:
-        overall_status = "unaudited"
-        md_content = sp["md"].read_text() if sp.get("md") else ""
-        word_count = len(md_content.split())
-
-    if word_target == 0 and plan_file and plan_file.exists():
-        plan_data = read_yaml_file(plan_file)
-        word_target = plan_data.get("word_target", 0) if plan_data else 0
-
-    orch_dir = safe_join_or_none(track_dir, "orchestration", slug)
-    orch_exists = bool(orch_dir and orch_dir.exists())
-    pipeline_version = detect_pipeline_version(cast(Path, orch_dir)) if orch_exists else "unbuilt"
-    review_info = extract_review_info(track_dir, slug)
-    # Active count from friction.yaml only, not a glob of all friction files.
-    friction_path = safe_join_or_none(cast(Path, orch_dir), "friction.yaml") if orch_exists else None
-    friction_active, friction_resolved = friction_counts(friction_path)
-
-    return {
-        "slug": slug,
-        "num": num,
-        "pipeline_version": pipeline_version,
-        "needs_rebuild": pipeline_version != "v6",
-        "status": overall_status,
-        "word_count": word_count,
-        "word_target": word_target,
-        "deferred_count": deferred_count,
-        "gates": gates,
-        "files": {
-            "plan": has_plan,
-            "meta": has_meta,
-            "lesson": has_md,
-            "activities": has_activities,
-            "vocabulary": has_vocab,
-            "review": review_info["has_review"],
-            "final_review": review_info["has_final_review"],
-            "plan_review": review_info["has_plan_review"],
-        },
-        "has_review": review_info["has_review"],
-        "has_final_review": review_info["has_final_review"],
-        "review_score": review_info["review_score"],
-        "review_verdict": review_info["review_verdict"],
-        "has_plan_review": review_info["has_plan_review"],
-        "plan_review_verdict": review_info["plan_review_verdict"],
-        "friction_active": friction_active,
-        "friction_resolved": friction_resolved,
-        "friction_count": friction_active,  # backward compat — now means active only
-        "last_audit": last_audit,
-        "is_fresh": result.is_fresh if result else False,
-        "research": research_info,
-    }
 
 
 def present_module_count(
@@ -359,37 +176,7 @@ def compute_track_stats(modules: list, track_id: str) -> dict:
     return stats
 
 
-def get_orchestration_info(orch_dir: Path) -> dict:
-    """Collect orchestration phase listing, friction count, and pipeline version."""
-    if not orch_dir.exists():
-        return {"orchestration": [], "friction_count": 0, "pipeline_version": "unbuilt", "needs_rebuild": True}
-
-    phases = []
-    for f in sorted(orch_dir.iterdir(), key=lambda x: x.stat().st_mtime):
-        if f.is_file():
-            st = f.stat()
-            phases.append(
-                {
-                    "file": f.name,
-                    "size": st.st_size,
-                    "timestamp": datetime.fromtimestamp(st.st_mtime, tz=UTC).isoformat(),
-                }
-            )
-
-    version = detect_pipeline_version(orch_dir)
-    info: dict = {
-        "orchestration": phases,
-        "friction_count": sum(1 for _ in orch_dir.glob("*friction*")),
-        "pipeline_version": version,
-        "needs_rebuild": version != "v6",
-    }
-    if version == "v5":
-        v5 = read_v2_state(orch_dir)
-        info["v5_phases"] = v5.get("phases", {})
-    return info
-
-
-def build_module_summary(track_dir: Path, plans_dir: Path, track_id: str, slug: str, idx: int) -> dict:
+def build_module_summary(track_dir: Path, slug: str, idx: int) -> dict:
     """Build a lightweight summary for a module — no research, no plan data, no gates detail."""
     num = idx + 1
 
@@ -450,8 +237,7 @@ def scan_track_summary(
     """Lightweight track scan — only status/badges per module, no research or full detail."""
     curriculum_root = ctx.roots.curriculum_root
     track_dir = safe_join_or_none(curriculum_root, track_path)
-    plans_dir = safe_join_or_none(curriculum_root, "plans", track_id)
-    if not track_dir or not plans_dir:
+    if not track_dir:
         return {
             "track_id": track_id,
             "track_path": track_path,
@@ -467,7 +253,7 @@ def scan_track_summary(
         )
     ]
     modules = [
-        build_module_summary(track_dir, plans_dir, track_id, parse_slug(m_entry), idx)
+        build_module_summary(track_dir, parse_slug(m_entry), idx)
         for idx, m_entry in enumerate(module_entries)
     ]
 
@@ -476,46 +262,5 @@ def scan_track_summary(
         "track_path": track_path,
         "is_seminar": track_id in SEMINAR_TRACK_IDS,
         "module_count": len(modules),
-        "modules": modules,
-    }
-
-
-def scan_track(
-    track_id: str,
-    track_path: str,
-    manifest_modules: list,
-    ctx: MonitorContext,
-) -> dict:
-    """Scan a single track and return module-level detail."""
-    curriculum_root = ctx.roots.curriculum_root
-    track_dir = safe_join_or_none(curriculum_root, track_path)
-    plans_dir = safe_join_or_none(curriculum_root, "plans", track_id)
-    if not track_dir or not plans_dir:
-        return {
-            "track_id": track_id,
-            "track_path": track_path,
-            "module_count": 0,
-            "is_seminar": track_id in SEMINAR_TRACK_IDS,
-            "stats": compute_track_stats([], track_id),
-            "modules": [],
-        }
-
-    module_entries = manifest_modules or [
-        slug
-        for _num, slug in get_plan_slugs(
-            track_id, curriculum_root=curriculum_root, plans_root=curriculum_root / "plans"
-        )
-    ]
-    modules = [
-        build_module_info(track_dir, plans_dir, track_id, parse_slug(m_entry), idx)
-        for idx, m_entry in enumerate(module_entries)
-    ]
-
-    return {
-        "track_id": track_id,
-        "track_path": track_path,
-        "module_count": len(modules),
-        "is_seminar": track_id in SEMINAR_TRACK_IDS,
-        "stats": compute_track_stats(modules, track_id),
         "modules": modules,
     }

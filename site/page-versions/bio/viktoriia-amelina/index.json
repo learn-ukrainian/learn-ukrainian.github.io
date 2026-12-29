@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/viktoriia-amelina",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "f1b81e6870c90f1a0d81c82f2e77a25bd4d03a8cbfcf5718692226363ce74e0f"
+  },
+  "kept": []
+}

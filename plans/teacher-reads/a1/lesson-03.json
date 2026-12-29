@@ -1,0 +1,41 @@
+{
+  "page": "a1/lesson-03",
+  "fingerprint": "sha256-v2-b64:GeVf5HrVD25llsGphwZPuoMOpZ5tznBxDci557OURXk",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "a0ad3ca8737bef55a1a4223fd731f9e80ac877710c59cff9d952977a6d5a51a1",
+  "model": "gemini-4-neon",
+  "date": "2026-12-27",
+  "recordings_checked": false,
+  "could_count": 5,
+  "about_plan": [],
+  "must": [],
+  "sound_sha256": "sha256-b64:JEsHjvcgAbC8eDJ4C2nwWmAmQmGwCxFOVePRU-RLLt0",
+  "sound_check_run": {
+    "run_id": "27048837b7c548709c409bbf2ec68008",
+    "runner": "cto-snd03c"
+  },
+  "response": "{\"fingerprint\": \"sha256-v2-b64:GeVf5HrVD25llsGphwZPuoMOpZ5tznBxDci557OURXk\", \"plan_sha256\": \"a0ad3ca8737bef55a1a4223fd731f9e80ac877710c59cff9d952977a6d5a51a1\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Part 1, How these six letters are written — И и (A usual mistake)\", \"issue\": \"The red example keeps the second downstroke after the sharp corner, so it looks closer to an angular printed и than a bare English v, though the contrast with the rounded u-shaped turn on the right is still clear.\", \"quote\": \"A sharp corner on the writing line makes и look like an English v. The turn is round, as in a handwritten u.\"}], \"about_plan\": []}\n{\"fingerprint\": \"sha256-v2-b64:GeVf5HrVD25llsGphwZPuoMOpZ5tznBxDci557OURXk\", \"plan_sha256\": \"a0ad3ca8737bef55a1a4223fd731f9e80ac877710c59cff9d952977a6d5a51a1\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Section 1, Exercise 2 (question 3) and Section 2, Exercise 8\", \"issue\": \"Вона́ appears as a listening item before Section 3 introduces it in context and Section 4 explains its meaning (unlike the other words in Exercise 2, which were already glossed earlier). A beginner can still solve the sound-to-letter task and gets the meaning in feedback, so this is not an error, but introducing вона́ briefly alongside він under 'И or і' would make the order smoother.\", \"quote\": \"вона́ [correct] (feedback: “She”. The third letter is н.)\"}, {\"place\": \"Section 1, How these six letters are written (В в, A usual mistake)\", \"issue\": \"The red mistake illustration looks like a handwritten English l (which is also a tall cursive e); comparing it to a handwritten English l would match what most English-speaking learners recognise first.\", \"quote\": \"Without the turn back to the left, в looks like a tall English e.\"}, {\"place\": \"Section 2, Exercise 7 (Syllable by syllable)\", \"issue\": \"The widget sub-prompt repeats the main instruction and switches from 'Tap' to 'Click' in the phone view.\", \"quote\": \"1 / 5 — Click between letters to divide the word into syllables\"}, {\"place\": \"Section 7, Words from this lesson (Words you can now read)\", \"issue\": \"Молоко́ contains only letters from lessons 1 and 2 (м, о, л, к), none of lesson 3's six new letters; while the learner can read it here, placing it under 'Words you can now read' alongside the nine words unlocked by П, Р, И, В and Д may make an attentive learner wonder which new letter it uses.\", \"quote\": \"молоко́ milk\"}], \"about_plan\": []}",
+  "response_sha256": "1f861ee4cc9da5d0a9dd228dce071cee48dca2c83df8914b5678d6edcb639c1b",
+  "verdicts": {
+    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14567#issuecomment-8114770966",
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14567#issuecomment-8115069151"
+  },
+  "must_count": 0,
+  "writer": "claude-opus-5-6",
+  "editor": "gpt-6.3-astra",
+  "reviewer": "gemini-4-neon",
+  "recorded_at": "2026-12-27T02:28:50Z",
+  "step_timestamps": {
+    "sources": "2026-12-24T23:38:03Z",
+    "plan": "2026-12-25T09:52:36Z",
+    "write": "2026-12-27T00:18:49Z",
+    "edit": "2026-12-27T00:39:23Z",
+    "auto_checks": "2026-12-27T00:45:48Z",
+    "teacher_read": "2026-12-27T02:28:50Z",
+    "teacher_repairs": "2026-12-27T02:36:13Z",
+    "teacher_reread": "2026-12-27T07:25:18Z",
+    "ukrainian_check": "2026-12-27T07:23:30Z",
+    "final_read": "2026-12-27T07:41:11Z",
+    "publish": "2026-12-27T07:41:24Z"
+  }
+}

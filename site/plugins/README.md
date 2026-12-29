@@ -37,3 +37,18 @@ Opt out for one table with an adjacent MDX comment:
 | --- | --- | --- |
 | кава |  | coffee |
 ```
+
+## `mdx-compile-cache.mjs`
+
+The Markdown processor of the site (`markdown.processor` in `astro.config.mjs`) and an
+optional cache of the MDX lessons it compiled. Set `LU_MDX_CACHE_DIR` to use the cache;
+the build then prints how many lessons it compiled and how many it reused. The Frontend
+job in `ci.yml` sets it. `deploy-pages.yml` must not: the public site is always compiled
+in full.
+
+An entry is reused only when the lesson, its path, the compiler options, Node, the
+installed packages and every file in `CACHE_INPUTS` are the same. A damaged entry is
+compiled again. The cache may be deleted at any time.
+
+When a Markdown plugin reads or imports another file, add that file to `CACHE_INPUTS`
+and to the two `mdx-compile-v1` keys in `ci.yml`. The unit test fails until both are done.

@@ -391,10 +391,11 @@ function parseLogFromRaw(raw: string | null, clientId: string): ReviewEventLog {
   }
 }
 
-function parseLogFromUnknown(raw: unknown, clientId: string): ReviewEventLog | null {
-  if (!raw || typeof raw !== 'object') return null;
+async function readDurableLog(driver: ReviewEventIdbDriver, clientId: string): Promise<ReviewEventLog | null> {
+  const raw = await driver.getRaw();
+  if (raw === null) return null;
   const source = raw as Record<string, unknown>;
-  if (!Array.isArray(source.events)) return null;
+  if (!Array.isArray(source?.events)) throw new Error('Invalid review event snapshot');
   const events: ReviewEvent[] = [];
   for (const item of source.events) {
     const event = normalizeReviewEvent(item);
@@ -574,9 +575,12 @@ async function hydrateDurableLog(storage: ReviewEventStorageLike): Promise<void>
     const driver = resolveIdbDriver();
     let idbLog: ReviewEventLog | null;
     try {
-      idbLog = parseLogFromUnknown(await driver.getRaw(), clientId);
+      idbLog = await readDurableLog(driver, clientId);
     } catch {
-      idbLog = null;
+      // An unreadable snapshot is not an empty database. Keep pending ratings
+      // in memory and retry on the next readiness request or write.
+      durableMemoryLog ??= loadLogFromStorageLike(storage);
+      return;
     }
     const legacy = loadLogFromStorageLike(storage);
     const pending = durableMemoryLog;
@@ -617,11 +621,57 @@ function scheduleDurablePersist(storage: ReviewEventStorageLike): void {
   durablePersistChain = durablePersistChain
     .then(async () => {
       await hydrateDurableLog(storage);
-      await persistDurableSnapshot(storage, resolveIdbDriver());
+      if (durableHydrated) await persistDurableSnapshot(storage, resolveIdbDriver());
     })
     .catch(() => {
       // Event-log writes stay best-effort; derived SRS state is separate.
     });
+}
+
+/**
+ * Check for missing reviews against the durable log, including answers made
+ * while it was loading. A miss in an already hydrated tab can mean another
+ * tab recorded the answer, so refresh only on that path.
+ */
+export function backfillReviewEventLog(
+  storage: ReviewEventStorageLike,
+  collect: (events: readonly ReviewEvent[]) => { incoming: ReviewEvent[]; skippedExisting: number },
+): { added: number; skippedExisting: number } {
+  const deferred = { added: 0, skippedExisting: 0 };
+  if (!usesDurableIdb(storage)) {
+    // When IDB is temporarily unavailable after migration, localStorage holds
+    // only new ratings. Reconstruct older ones when IDB becomes readable.
+    if (isBrowserLocalStorage(storage) && storage.getItem(REVIEW_EVENTS_IDB_MIGRATED_KEY) === '1') {
+      return deferred;
+    }
+    const { incoming, skippedExisting } = collect(loadReviewEventLog(storage).events);
+    const added = incoming.length ? upsertReviewEvents(incoming, storage).added : 0;
+    return { added, skippedExisting };
+  }
+
+  const refresh = durableHydrated;
+  if (refresh && durableMemoryLog) {
+    const { incoming, skippedExisting } = collect(durableMemoryLog.events);
+    if (!incoming.length) return { added: 0, skippedExisting };
+  }
+  durablePersistChain = durablePersistChain
+    .then(async () => {
+      await hydrateDurableLog(storage);
+      if (!durableHydrated || !durableMemoryLog) return;
+      const driver = resolveIdbDriver();
+      if (refresh) {
+        const latest = await readDurableLog(driver, durableMemoryLog.clientId);
+        if (latest) durableMemoryLog = unionLogs(latest, durableMemoryLog);
+      }
+      const { incoming } = collect(durableMemoryLog.events);
+      if (incoming.length && appendNewEvents(durableMemoryLog, incoming)) {
+        await persistDurableSnapshot(storage, driver);
+      }
+    })
+    .catch(() => {
+      // As with rating writes, the SRS store remains available for a later retry.
+    });
+  return deferred;
 }
 
 /**
@@ -656,9 +706,9 @@ export async function migrateReviewEventsLocalStorageToIdb(
   const legacy = loadLogFromStorageLike(storage);
   let idbLog: ReviewEventLog | null;
   try {
-    idbLog = parseLogFromUnknown(await driver.getRaw(), clientId);
+    idbLog = await readDurableLog(driver, clientId);
   } catch {
-    idbLog = null;
+    return { migrated: 0, log: legacy };
   }
 
   let merged: ReviewEventLog;
@@ -727,6 +777,12 @@ export function upsertReviewEvents(
   storage: ReviewEventStorageLike = resolveStorage(),
 ): { added: number; log: ReviewEventLog } {
   const log = loadReviewEventLog(storage);
+  const added = appendNewEvents(log, incoming);
+  persistLog(log, storage);
+  return { added, log };
+}
+
+function appendNewEvents(log: ReviewEventLog, incoming: readonly ReviewEvent[]): number {
   const seen = new Set(log.events.map((event) => event.eventId));
   let added = 0;
   for (const raw of incoming) {
@@ -736,8 +792,7 @@ export function upsertReviewEvents(
     seen.add(event.eventId);
     added += 1;
   }
-  persistLog(log, storage);
-  return { added, log };
+  return added;
 }
 
 export function appendReviewEvent(

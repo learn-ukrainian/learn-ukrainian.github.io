@@ -92,11 +92,6 @@
       "count": 1
     }
   },
-  "site/tests/unit/review-event-backfill.test.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
   "site/tests/unit/useChromeLocale.test.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
