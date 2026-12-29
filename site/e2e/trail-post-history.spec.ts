@@ -8,6 +8,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { axeViolations } from './support/axe';
 import { expect, test } from './support/hardened-browser.mjs';
 import { buildFixture } from '../src/trail-post/history/build-fixture.ts';
+import type { LessonData } from '../src/trail-post/history/lesson.ts';
 
 const LESSONS = 'src/data/history/lessons';
 const read = (file: string) => readFileSync(file, 'utf8');
@@ -20,8 +21,18 @@ const decode = (text: string) =>
     .replaceAll('&amp;', '&');
 const lessons = readdirSync(LESSONS).map((slug) => {
   const text = read(join(LESSONS, slug, 'lesson.json'));
+  const blocks = JSON.parse(text).sections.flatMap(
+    (part: LessonData['sections'][0]) => part.blocks,
+  );
+  const stops = blocks.flatMap((block: { stops?: { mark: string; name: string }[] }) =>
+    (block.stops ?? []).map(({ mark, name }) => [mark, name]),
+  );
   // Some stories move over their map step by step.
-  return { slug, steps: text.includes('"at": {') };
+  return {
+    slug,
+    steps: text.includes('"at": {'),
+    stops: Object.fromEntries(stops) as Record<string, string>,
+  };
 });
 
 /** Traces of the unpublished lessons of `folder` in a built site. */
@@ -185,6 +196,58 @@ test.describe('test build with every lesson published', () => {
         expect(errors).toEqual([]);
       });
 
+  // A lesson and a life share one bar; the course pages have their own.
+  for (const width of [320, 360, 390])
+    test(`the top bar keeps its words whole and its buttons apart at ${width} (defect class: top_bar_breaks_word_or_shrinks_button)`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 700 });
+      for (const path of [`/hist/${lessons[0].slug}/`, '/bio/bohdan-khmelnytskyi/', '/a2/']) {
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        const { buttons, faults } = await page.getByRole('banner').evaluate((bar) => {
+          const faults: string[] = [];
+          const name = (el: Element) => el.id || el.localName;
+          const seen = (el: Element) =>
+            el.checkVisibility() && !el.closest('nav') && el.getBoundingClientRect().width > 1;
+          const texts = document.createTreeWalker(bar, NodeFilter.SHOW_TEXT);
+          while (texts.nextNode()) {
+            const text = texts.currentNode as Text;
+            if (!seen(text.parentElement!)) continue;
+            for (const word of text.data.matchAll(/\p{L}+/gu)) {
+              const range = document.createRange();
+              range.setStart(text, word.index);
+              range.setEnd(text, word.index + word[0].length);
+              if (range.getClientRects().length > 1) faults.push('broken: ' + word[0]);
+            }
+          }
+          for (const el of bar.querySelectorAll('*'))
+            if (
+              seen(el) &&
+              getComputedStyle(el).overflowX !== 'visible' &&
+              el.scrollWidth > el.clientWidth
+            )
+              faults.push('cut: ' + el.textContent!.trim());
+          const controls = [...bar.querySelectorAll('a, button, summary')].filter(seen);
+          const buttons = controls.filter((el) => !el.matches('a'));
+          for (const el of buttons)
+            if (el.getBoundingClientRect().height < 44) faults.push('low: ' + name(el));
+          controls.forEach((el, i) => {
+            const a = el.getBoundingClientRect();
+            if (a.left < 0 || a.right > innerWidth) faults.push('outside: ' + name(el));
+            for (const other of controls.slice(i + 1)) {
+              const b = other.getBoundingClientRect();
+              if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)
+                faults.push('overlap: ' + name(el) + ' and ' + name(other));
+            }
+          });
+          return { buttons: buttons.length, faults };
+        });
+        expect(buttons, path).toBe(3);
+        expect(faults, path).toEqual([]);
+      }
+    });
+
   test('a reader without a mouse opens a word, a stop, a picture and the contents', async ({
     page,
   }) => {
@@ -220,6 +283,129 @@ test.describe('test build with every lesson published', () => {
     const target = (await link.getAttribute('href'))!;
     await link.press('Enter');
     await expect(page.locator(target)).toBeFocused();
+  });
+
+  for (const [width, font] of [
+    [390, 16],
+    [390, 32],
+    [1280, 16],
+  ])
+    test(`the map button names only the place of the text at the reading line and hides no line at ${width} with letters of ${font} (defect class: map_button_names_no_stop_or_stays_or_covers_text)`, async ({
+      page,
+    }) => {
+      test.setTimeout(30_000 + lessons.length * 15_000);
+      await page.setViewportSize({ width, height: 700 });
+      const session = await page.context().newCDPSession(page);
+      await session.send('Page.setFontSizes', { fontSizes: { standard: font } });
+      for (const { slug, steps, stops } of lessons) {
+        await page.goto('/hist/' + slug + '/');
+        const { labels, faults } = await page.evaluate(async (stops) => {
+          const root = document.documentElement;
+          // A phone without Arial shows Noto Sans, which is wider.
+          root.style.setProperty('--tp-sans', "'Noto Sans'");
+          await document.fonts.load("700 16px 'Noto Sans'", 'На карті');
+          await document.fonts.ready;
+          const here = document.getElementById('here')!;
+          const dock = here.parentElement!;
+          const map = document.querySelector('.l-map')!;
+          const names = new Set(Object.values(stops).map((name) => 'На карті: ' + name));
+          const line = parseFloat(getComputedStyle(root).scrollPaddingTop) + 1;
+          const box = (el: Element) => el.getBoundingClientRect();
+          const nav = box(document.querySelector('header')!).bottom;
+          // The smallest blocks of the lesson: a row, a heading, a map, a list.
+          const blocks = [
+            ...document.querySelectorAll<HTMLElement>(
+              '.lesson > :not(.l-part), .l-part > :not(.l-beside, .l-aside), .l-aside > h3, .l-row',
+            ),
+          ];
+          const unseen = new Set<{ top: number; bottom: number; text: string }>();
+          const texts = document.createTreeWalker(
+            document.querySelector('.lesson')!,
+            NodeFilter.SHOW_TEXT,
+          );
+          while (texts.nextNode()) {
+            const { data, parentElement } = texts.currentNode as Text;
+            if (!data.trim() || parentElement!.closest('svg') || !parentElement!.checkVisibility())
+              continue;
+            const range = document.createRange();
+            range.selectNodeContents(texts.currentNode);
+            for (const { top, bottom } of range.getClientRects())
+              unseen.add({ top: top + scrollY, bottom: bottom + scrollY, text: data.trim() });
+          }
+          // The button can change where a block begins. Every screen between is read too.
+          const places = blocks.flatMap((block) => {
+            const top = box(block).top + scrollY - line;
+            const steps = Math.ceil(box(block).height / 300);
+            return [top - 2, ...Array.from({ length: steps }, (_, i) => top + 2 + i * 300)];
+          });
+          // The page answers a scroll in its next frame. Here that frame comes at once, so that
+          // thousands of places take seconds. The other tests wait for the real frames.
+          window.requestAnimationFrame = (draw) => {
+            queueMicrotask(() => draw(0));
+            return 0;
+          };
+          const labels = new Set<string>();
+          const faults = new Set<string>();
+          for (const place of places) {
+            scrollTo(0, place);
+            dispatchEvent(new Event('scroll'));
+            await Promise.resolve();
+            const label = here.hidden ? '' : here.textContent!;
+            const read = blocks.filter((el) => box(el).top <= line && box(el).bottom > line);
+            const own = read.map(({ dataset: { at } }) => (at ? 'На карті: ' + stops[at] : ''));
+            const about = label + ' over: ' + read.map((el) => el.textContent!.trim().slice(0, 40));
+            if (label) {
+              labels.add(label);
+              if (!names.has(label)) faults.add('not on the map: ' + label);
+              if (own.length && !own.includes(label))
+                faults.add('not the place of the text: ' + about);
+              if ((here.ariaLabel ?? label) !== label) faults.add('spoken: ' + here.ariaLabel);
+              if (here.scrollWidth > here.clientWidth) faults.add('cut: ' + label);
+              // Text beside the button means that the button hides the rest of that line.
+              const { top, height } = box(here);
+              for (let x = 1; x < innerWidth; x += 4)
+                if (document.elementFromPoint(x, top + height / 2)?.closest('.lesson'))
+                  faults.add('line beside: ' + label);
+            } else if (own.length && own.every(Boolean) && box(map).top >= innerHeight)
+              faults.add('missing: ' + own + about);
+            const end = dock.checkVisibility() ? box(dock).top : innerHeight;
+            for (const text of unseen)
+              if (text.top - scrollY >= nav && text.bottom - scrollY <= end) unseen.delete(text);
+          }
+          for (const { text } of unseen) faults.add('never seen whole: ' + text);
+          return { labels: [...labels], faults: [...faults] };
+        }, stops);
+        expect(faults, slug).toEqual([]);
+        expect(labels.length > 0, slug).toBe(steps);
+      }
+    });
+
+  test('the bar of the map buttons hides neither a focused link nor the end of the page (defect class: map_bar_hides_focus_or_footer)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/hist/trypillia/');
+    // A stop that leads to a row with a place: a chapter heading has none, so its bar is lower.
+    await page.locator('.l-stops a[href^="#p"]').last().press('Enter');
+    await expect(page.locator('#back')).toBeVisible();
+    await expect(page.locator('#here')).toBeVisible();
+    const hidden = (selector: string) =>
+      page.locator(selector).evaluateAll((links) =>
+        links
+          .filter((link) => {
+            const { left, top, height } = link.getClientRects()[0];
+            const above = document.elementFromPoint(left + 2, top + height / 2);
+            return !link.contains(above);
+          })
+          .map((link) => link.textContent),
+      );
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.press('Tab');
+      expect(await hidden('.lesson a:focus')).toEqual([]);
+    }
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await expect(page.locator('#back')).toBeVisible();
+    expect(await hidden('.site-footer a')).toEqual([]);
   });
 
   for (const { slug } of lessons.filter(({ steps }) => steps))

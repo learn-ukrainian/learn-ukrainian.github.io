@@ -1,0 +1,8 @@
+---
+/** Keeps the name TrueFalseQuestion on the page: scripts/a1_course knows an exercise by the name of its component. */
+import type { ComponentProps } from 'react';
+import TrueFalseQuestion from './TrueFalseAloud';
+
+type Props = ComponentProps<typeof TrueFalseQuestion>;
+---
+<TrueFalseQuestion client:visible isUkrainian={false} {...Astro.props} />

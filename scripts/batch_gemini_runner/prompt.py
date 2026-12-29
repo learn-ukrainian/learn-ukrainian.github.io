@@ -7,6 +7,7 @@ import re
 
 import yaml
 
+from audit.loaders import plan_for_prompt
 from batch_gemini_config import PROJECT_ROOT, num_for_slug
 from slug_utils import review_path as _review_path
 
@@ -56,14 +57,13 @@ def generate_prompt(runner, phase, slug, paths, error_msg=None):
     review_file = _review_path(paths["md"].parent, slug)
     review_content = _read_file_safe(review_file)
 
-    # Parse plan for WORD_TARGET
-    word_target = 3000
     topic_title = slug
     if paths["plan"].exists():
         try:
             plan_data = yaml.safe_load(plan_content)
-            word_target = plan_data.get("word_target", 3000)
-            topic_title = plan_data.get("title", slug)
+            if isinstance(plan_data, dict):
+                topic_title = plan_data.get("title", slug)
+                plan_content = yaml.safe_dump(plan_for_prompt(plan_data), allow_unicode=True, sort_keys=False)
         except yaml.YAMLError as e:
             log.warning(f"Failed to parse plan YAML for {slug}: {e}")
 
@@ -115,7 +115,6 @@ def generate_prompt(runner, phase, slug, paths, error_msg=None):
 
     # Compute audit metrics (useful for review phase)
     audit_word_count = len(content_content.split()) if content_content else 0
-    word_percent = round(audit_word_count / word_target * 100) if word_target > 0 else 0
 
     activity_count = 0
     if activities_content:
@@ -165,8 +164,6 @@ def generate_prompt(runner, phase, slug, paths, error_msg=None):
         "{VOCAB_PATH}": vocabulary_content,
         "{SCHEMA_PATH}": filtered_schema,
         "{REVIEW_PATH}": review_content,
-        "{WORD_TARGET}": str(word_target),
-        "{OVERSHOOT_TARGET}": str(word_target if level.upper().startswith(('A1', 'A2')) else int(word_target * 1.5)),
         "{TOPIC_TITLE}": topic_title,
         "{TRACK}": runner.track,
         "{LEVEL}": level,
@@ -179,7 +176,6 @@ def generate_prompt(runner, phase, slug, paths, error_msg=None):
         "{ACTIVITY_COUNT_TARGET}": activity_count_target,
         "{VOCAB_COUNT_TARGET}": vocab_count_target,
         "{AUDIT_WORD_COUNT}": str(audit_word_count),
-        "{WORD_PERCENT}": str(word_percent),
         "{ACTIVITY_COUNT}": str(activity_count),
         "{VOCAB_COUNT}": str(vocab_count),
         "{ENGAGEMENT_COUNT}": str(engagement_count),

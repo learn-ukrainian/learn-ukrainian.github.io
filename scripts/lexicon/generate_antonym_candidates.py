@@ -22,6 +22,7 @@ import scripts  # noqa: F401  (binds the product roots for the installed release
 # isort: split
 
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
+from lu_machinery.storage.topology import StoreRefusal, resolve_store
 
 DEFAULT_OUTPUT = ROOT / "data" / "lexicon" / "cache" / "morphological_antonym_candidates.json"
 PREFIXES = ("не", "без", "анти", "проти")
@@ -109,10 +110,19 @@ def generate(*, vesum_db: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--vesum-db", type=Path, default=ROOT / "data" / "vesum.db")
+    parser.add_argument("--vesum-db", type=Path, default=None, help="Path to vesum.db (default: resolved vesum store)")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
-    rows, summary = generate(vesum_db=args.vesum_db)
+    if args.vesum_db is not None:
+        vesum_db = args.vesum_db
+    else:
+        resolved = resolve_store("vesum", ROOT)
+        if isinstance(resolved, StoreRefusal):
+            parser.error(f"vesum database unavailable ({resolved.reason})")
+        vesum_db = resolved.path
+    if not vesum_db.is_file():
+        parser.error(f"VESUM database not found: {vesum_db}")
+    rows, summary = generate(vesum_db=vesum_db)
     payload = {"schema_version": 1, "relations": rows, "summary": summary}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

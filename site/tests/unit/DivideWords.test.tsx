@@ -1,7 +1,10 @@
-import { describe, test, expect } from 'vitest';
+import { afterEach, beforeEach, describe, test, expect, vi } from 'vitest';
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import DivideWords from '@site/src/components/DivideWords';
+
+const play = vi.hoisted(() => vi.fn((_clip: { url: string }) => ({ ok: true, token: 1 })));
+vi.mock('@site/src/lib/audio/clip-playback', async (original) => ({ ...(await original<object>()), getPageClipPlayer: () => ({ play }) }));
 
 // DivideWords renders one clickable "split" button between each grapheme of
 // current.word, and compares the tapped split positions against the correct
@@ -112,5 +115,32 @@ describe('DivideWords — grapheme-aware splitting', () => {
     );
     await user.click(submitBtn(container));
     expect(feedbackText(container)).toContain('Один склад.');
+  });
+});
+
+describe('DivideWords — with a recording, in an English lesson', () => {
+  const sound = { url: '/audio/ruka.mp3', text: 'рука́' };
+  const locale = document.documentElement.dataset.chromeLocale;
+  beforeEach(() => { document.documentElement.dataset.chromeLocale = 'uk'; play.mockClear(); });
+  afterEach(() => { if (locale) document.documentElement.dataset.chromeLocale = locale; else delete document.documentElement.dataset.chromeLocale; });
+
+  test('defect class: the word cannot be heard before the answer, or the answer is silent', async () => {
+    const user = userEvent.setup();
+    const { container, getByRole } = render(<DivideWords isUkrainian={false} items={[{ word: 'рука́', answer: 'ру·ка́', sound }]} />);
+    await user.click(getByRole('button', { name: 'Play the word' }));
+    expect(play.mock.calls.map(([clip]) => clip.url)).toEqual([sound.url]);
+    await user.click(splitButtonAfter(container, 2));
+    await user.click(getByRole('button', { name: 'Check' }));
+    expect(feedbackText(container)).toContain('Correct!');
+    expect(play.mock.calls.map(([clip]) => clip.url)).toEqual([sound.url, sound.url]);
+  });
+
+  test('defect class: with a Ukrainian site the labels of an English lesson turn Ukrainian', async () => {
+    const user = userEvent.setup();
+    const { container, getByRole } = render(<DivideWords isUkrainian={false} items={[{ word: 'a', answer: 'a' }]} />);
+    await user.click(getByRole('button', { name: 'Check' }));
+    expect(container.outerHTML).not.toMatch(/\p{Script=Cyrillic}/u);
+    const site = render(<DivideWords items={[{ word: 'a', answer: 'a' }]} />);
+    expect(site.container.outerHTML).toMatch(/\p{Script=Cyrillic}/u); // the check does see a Ukrainian label
   });
 });

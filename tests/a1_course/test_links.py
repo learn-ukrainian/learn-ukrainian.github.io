@@ -113,3 +113,27 @@ def test_the_video_of_another_letter_is_caught(page: Page, monkeypatch: pytest.M
     """Defect class: two letter cards have changed videos."""
     fault = "letter card А: its video is called “How to say Б”"
     test_a_lost_address_is_caught("nothing", None, fault, page, monkeypatch, "How to say Б")
+
+
+def test_link_check_sends_project_identity_and_stops_on_refusal_without_browser_fallback(
+    page: Page,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Defect class: link checker impersonates a browser or retries a 403 refusal with a browser User-Agent."""
+    from scripts.lib.request_identity import PROJECT_CONTACT_URL, contains_browser_token
+
+    seen_headers: list[str] = []
+
+    def refuse(request: Any, timeout: int) -> io.BytesIO:
+        seen_headers.append(request.get_header("User-agent") or "")
+        raise HTTPError(request.full_url, 403, "Forbidden", {}, None)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(links, "urlopen", refuse)
+    facts = links.ask_links(page, {VIDEO: OPEN})
+    assert facts[SOURCE] == {"status": 403}
+    assert len(seen_headers) == 1
+    assert PROJECT_CONTACT_URL in seen_headers[0]
+    assert contains_browser_token(seen_headers[0]) is None
+    assert "@" not in seen_headers[0]
+    faults = "\n".join(map(str, links.link_faults(page, page.path.parent, facts)))
+    assert "does not open (403)" in faults

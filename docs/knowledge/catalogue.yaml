@@ -136,7 +136,6 @@ entries:
       - docs/RUNBOOK-BUILD.md
       - docs/SCRIPTS.md
       - docs/WORKSTREAMS.md
-      - docs/agent-bridge-setup-guide.md
       - docs/agent-runtime-guide.md
       - docs/review-protocol.md
     purpose: Maintained top-level references for scripts and commands, workstreams, the agent runtime, the review protocol, activity YAML and the dictionary pipeline status.
@@ -406,9 +405,22 @@ entries:
       - {path: docs/best-practices/word-atlas-design.md, lifecycle: draft, evidence: "Own front-matter status: DRAFT (2026-05-23), owner line asks for operator sign-off."}
       - {path: docs/best-practices/api-ui-improvements-proposal.md, lifecycle: draft, evidence: "Own status line: v1 proposal (2026-05-18); no acceptance recorded."}
 
+  - id: onboarding
+    kind: doc_family
+    paths: [docs/onboarding/**]
+    purpose: Short role-specific onboarding pages delivered at task start so an unfamiliar agent can begin safely without searching the repository.
+    keywords: [onboarding, writer onboarding, first page, cold start, new writer, sources, runbook map]
+    lifecycle: active
+    owner: docs-knowledge
+    entrypoints:
+      - {topic: "writer onboarding: sources, prohibitions, runbooks, and whom to ask", path: docs/onboarding/writer.md}
+    query:
+      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/onboarding"}
+    content_searchable: true
+
   - id: runbooks
     kind: doc_family
-    paths: [docs/runbooks/*, docs/ci/data-tier-selection.md]
+    paths: [docs/runbooks/*, docs/ci/data-tier-selection.md, docs/workflow/tutor.sha256]
     purpose: Operating procedures for driver seats, harnesses, review isolation, sessions, handoffs, CI, storage, backup, worktree cleanup, module gates and builds.
     keywords: [runbook, procedure, driver seat, formal review isolation, worktree cleanup, storage topology, storage layout, data layout, where data lives, CI gate, session supervisor, recovery]
     lifecycle: active
@@ -421,6 +433,8 @@ entries:
       - {topic: agent seat onboarding, path: docs/runbooks/agent-seat-onboarding.md}
       - {topic: "learner signals: visits, half read, read to the end, exercises finished, went on", path: docs/runbooks/learner-signals.md}
       - {topic: "one page, one pull request: single branch and PR lifecycle for biographies and history lessons", path: docs/runbooks/one-page-one-pull-request.md}
+      - {topic: "new page runbook: build and publish an A1 lesson, biography, or history lesson", path: docs/runbooks/new-page.md}
+      - {topic: "repair a public page runbook: fix a reported fault on a public A1 lesson, biography, or history lesson", path: docs/runbooks/repair-page.md}
     query:
       - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/runbooks"}
     content_searchable: true
@@ -1675,7 +1689,7 @@ entries:
     owner: curriculum-upgrade
     query:
       - {surface: cli, how: ".venv/bin/python -m scripts.build.fresh.cli --help"}
-      - {surface: api, how: "GET /api/dashboard/module/{track}/{slug}"}
+      - {surface: cli, how: ".venv/bin/python -m scripts.build.verify_shippable <track> <slug>"}
       - {surface: git_grep, how: "git grep -n -F '<word>' -- curriculum/l2-uk-en/evidence/a1"}
     content_searchable: true
 
@@ -1693,7 +1707,6 @@ entries:
       - {topic: what is in sources.db, path: docs/corpus-inventory.md}
     query:
       - {surface: mcp, how: "sources MCP search_sources / search_text / search_literary / query_sum20 / search_esum"}
-      - {surface: api, how: "GET /api/sources/search_text?q=<term>"}
       - {surface: sqlite, how: "read-only SQL on data/sources.db (table list via sources MCP collection_stats)"}
     content_searchable: true
 
@@ -2102,8 +2115,8 @@ entries:
   - id: data-telemetry
     kind: data_store
     store: [data/telemetry/]
-    producer: [scripts/project_api/module_builds.py]
-    producer_note: Integrity-watch events come from the installed lu-machinery release (lu_machinery.hygiene.check_primary_integrity).
+    producer: []
+    producer_note: The installed lu-machinery release writes tool timings and integrity-watch events.
     local_only: true
     purpose: Runtime telemetry - tool timings, legacy comms route usage and integrity-watch events.
     keywords: [telemetry, tool timings, integrity watch]
@@ -2642,14 +2655,15 @@ store_registry:
       activity: not_created
       presence: declared_absent
       catalogue_entry: data-telemetry
-      absent_reason: Default in scripts/project_api/module_builds.py; created on the first module build event.
-      writers: [scripts/project_api/module_builds.py:_init_module_build_db]
+      absent_reason: The retired module-build endpoint no longer creates this database.
+      writers: []
+      writer_note: The product Monitor no longer writes module-build telemetry.
       journal: unknown
       busy_ms: 5000
       busy_source: default
       protection: disposable
       backup: none
-      retention: Build telemetry; regenerated by use.
+      retention: Historical module-build telemetry.
     - path: data/telemetry/llm_qg.db
       owner: core-quality
       kind: operational

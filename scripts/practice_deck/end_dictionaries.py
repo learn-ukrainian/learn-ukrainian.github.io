@@ -58,6 +58,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 from lu_machinery.storage.artifacts import write_artifact
+from lu_machinery.storage.topology import StoreRefusal, resolve_store, unavailable_store_path
 
 DEFAULT_OUT_DIR = PROJECT_ROOT / "data" / "lexicon" / "textbook-end-dictionaries"
 SCHEMA = "atlas-end-dictionary-inventory"
@@ -213,14 +214,13 @@ class EndDictionaryEntry:
 
 
 def resolve_sources_db(explicit: Path | None = None) -> Path:
-    """Resolve sources.db from the worktree or a parent checkout."""
+    """Return the explicit path, or resolve sources.db through the shared storage topology."""
     if explicit is not None:
         return explicit
-    for parent in (PROJECT_ROOT, *PROJECT_ROOT.parents):
-        candidate = parent / "data" / "sources.db"
-        if candidate.is_file():
-            return candidate
-    return PROJECT_ROOT / "data" / "sources.db"
+    resolved = resolve_store("sources", PROJECT_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        return unavailable_store_path("sources")
+    return resolved.path
 
 
 def normalize_surface(text: str) -> str:
@@ -982,7 +982,7 @@ def main(argv: list[str] | None = None) -> int:
         "--sources-db",
         type=Path,
         default=None,
-        help="Input sources.db; default searches this checkout and its parents.",
+        help="Input sources.db (default: the resolved sources store).",
     )
     parser.add_argument(
         "--out-dir",
@@ -991,9 +991,15 @@ def main(argv: list[str] | None = None) -> int:
         help=f"Inventory output directory (default: {DEFAULT_OUT_DIR}).",
     )
     args = parser.parse_args(argv)
-    sources_db = resolve_sources_db(args.sources_db)
-    if not sources_db.is_file():
-        raise SystemExit(f"sources.db not found: {sources_db}")
+    if args.sources_db is not None:
+        sources_db = args.sources_db
+        if not sources_db.is_file():
+            raise SystemExit(f"sources.db not found: {sources_db}")
+    else:
+        resolved = resolve_store("sources", PROJECT_ROOT)
+        if isinstance(resolved, StoreRefusal):
+            raise SystemExit(f"sources.db unavailable ({resolved.reason})")
+        sources_db = resolved.path
     conn = _open_readonly(sources_db)
     try:
         sections, entries = extract_all(conn)

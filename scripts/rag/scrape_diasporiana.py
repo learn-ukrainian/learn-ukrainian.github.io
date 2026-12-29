@@ -46,8 +46,15 @@ from urllib.parse import urljoin, urlparse
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+try:
+    import scripts  # binds the product roots for the installed release
+except ModuleNotFoundError:  # run by path: put the repository root on sys.path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    import scripts  # noqa: F401  (binds the product roots for the installed release)
+
 from rag.config import CHUNK_MAX_TOKENS, LITERARY_DIR
 from rag.scrape_wikisource import _DEFAULT_CYRILLIC_MIN, _cyrillic_ratio
+from scripts.lib.request_identity import ACCESS_REFUSED_STATUS_CODES, AccessRefusedError, build_user_agent
 
 ALLOWED_HOSTS = {"diasporiana.org.ua", "www.diasporiana.org.ua", "elib.nlu.org.ua"}
 REQUEST_TIMEOUT_S = 60
@@ -56,10 +63,7 @@ RATE_LIMIT_MAX_S = 3.0
 TEXT_LAYER_MIN_CYRILLIC_PER_PAGE = 500
 OCR_LANG = "ukr+rus"
 OCR_DPI = 250
-USER_AGENT = (
-    "LearnUkrainianBot/1.0 "
-    "(https://learn-ukrainian.github.io; educational project)"
-)
+USER_AGENT = build_user_agent("LearnUkrainianBot", "1.0", "educational project")
 GENRE = "scholarly"
 LANGUAGE_PERIOD = "modern"
 
@@ -192,8 +196,12 @@ def _request(
         pacer.wait()
         try:
             response = SESSION.get(url, timeout=REQUEST_TIMEOUT_S, stream=stream)
+            if response.status_code in ACCESS_REFUSED_STATUS_CODES:
+                raise AccessRefusedError(url, response.status_code)
             response.raise_for_status()
             return response
+        except AccessRefusedError:
+            raise
         except requests.RequestException as exc:
             last_error = exc
             if attempt == max_retries - 1:

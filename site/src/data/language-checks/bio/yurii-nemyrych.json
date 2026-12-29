@@ -1,12 +1,12 @@
 {
- "sha256": "02bab44f1725a21d5eaec1653695a1c1118685397c5bf37101c4b253825f481d",
+ "sha256": "f43d97fcbfafe826623082ac59a09bc25b60d46df7b4c95c0358b80cb0e0ffc8",
  "not in VESUM": {
   "аріан": { "ULIF": true, "marked wrong": false },
   "аріанами": { "ULIF": true, "marked wrong": false },
   "аріанин": { "ULIF": true, "marked wrong": false },
   "аріанина": { "ULIF": true, "marked wrong": false },
-  "государську": { "ULIF": false, "marked wrong": true },
   "перекабатив": { "ULIF": false, "marked wrong": false },
+  "перекабатити": { "ULIF": false, "marked wrong": false },
   "розд": { "ULIF": false, "marked wrong": false },
   "стор": { "ULIF": false, "marked wrong": false }
  },
@@ -36,6 +36,7 @@
   "наїзд": [ "на́ї́зд" ],
   "невільник": [ "неві́льник" ],
   "одновірець": [ "однові́рець" ],
+  "перекабатити": [],
   "перстень": [ "пе́рстень" ],
   "печатка": [ "печа́тка" ],
   "письмо": [ "письмо́" ],

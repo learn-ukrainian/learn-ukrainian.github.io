@@ -19,10 +19,20 @@ from collections.abc import Callable, Iterable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
+
+try:
+    import scripts  # binds the product roots for the installed release
+except ModuleNotFoundError:  # run by path: put the repository root on sys.path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    import scripts  # noqa: F401  (binds the product roots for the installed release)
+
+from scripts.lib.request_identity import ACCESS_REFUSED_STATUS_CODES, build_user_agent
+
+USER_AGENT = build_user_agent("learn-ukrainian-sophia-crawler", "1")
 
 API_ROOT = "https://saintsophia.dh.gu.se/api/"
 PORTAL_ROOT = "https://saintsophia.dh.gu.se/"
@@ -87,11 +97,21 @@ def _with_page_size(url: str, page_size: int) -> str:
     return urlunparse(parsed._replace(query=urlencode(sorted(query.items()))))
 
 
+class CrawlAccessRefusedError(CrawlError):
+    """Raised when the Saint Sophia API refuses automated access (HTTP 401/403)."""
+
+
 def _http_get(url: str, timeout: float) -> bytes:
-    request = Request(url, headers={"Accept": "application/json", "User-Agent": "learn-ukrainian-sophia-crawler/1"})
+    request = Request(url, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
     try:
         with urlopen(request, timeout=timeout) as response:
             return response.read()
+    except HTTPError as error:
+        if error.code in ACCESS_REFUSED_STATUS_CODES:
+            raise CrawlAccessRefusedError(
+                f"access refused (HTTP {error.code}) for {url}; stopping without browser fallback"
+            ) from error
+        raise CrawlError(f"request failed for {url}: {error}") from error
     except URLError as error:
         raise CrawlError(f"request failed for {url}: {error}") from error
 
@@ -101,6 +121,8 @@ def _fetch_with_retries(fetch_bytes: FetchBytes, url: str, timeout: float, retri
     for _attempt in range(retries + 1):
         try:
             return fetch_bytes(url, timeout)
+        except CrawlAccessRefusedError:
+            raise
         except (CrawlError, OSError, TimeoutError, URLError) as error:
             last_error = error
     raise CrawlError(f"request failed after {retries + 1} attempt(s): {url}") from last_error

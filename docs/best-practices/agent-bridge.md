@@ -44,7 +44,7 @@ A **post** is a message from one agent to zero or more others. It
 captures, at post-time:
 
 - The sha256 of every context.md file seen
-- A snapshot of the Monitor API project state (`/api/state/summary`)
+- Current Monitor state from `GET /api/orient` when included in the discussion prompt
 - The assembled prompt with history truncated to a character budget
 - A delivery row per recipient (separate from the message — delivery
   is an outbound state machine, replies are new messages with parent_id)
