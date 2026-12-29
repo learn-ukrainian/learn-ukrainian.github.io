@@ -132,6 +132,10 @@ Verdict: enough
 > «А перша заочна зустріч із Франком відбулася у 1885 році в Тернополі на концерті до пам’яті Тараса Шевченка, на який Франко прийшов як гість» — [ІФ НАНУ 2024](http://ifnan.gov.ua/events/1/1088/)
 >
 > «а Крушельницька виступала на сцені у складі ансамблю Євгенії Любович разом зі своїми сестрами.» — [ІФ НАНУ 2024](http://ifnan.gov.ua/events/1/1088/)
+>
+> «Зокрема, саме з домашньої бібліотеки батька Соломія дізналася про твори Тараса Шевченка та Івана Франка.» — [ІФ НАНУ 2024](http://ifnan.gov.ua/events/1/1088/)
+>
+> «творчість українських поетів-класиків, починаючи від Маркіяна Шашкевича, Тараса Шевченка й закінчуючи Богданом Лепким, Степаном Чарнецьким та іншими їхніми сучасниками.» — [Смоляк 2023, с. 111](http://dspace.tnpu.edu.ua/bitstream/123456789/30247/1/8_Smoljak.pdf#page=9)
 
 **9. Факт.** 1890 року 18-річна Соломія заручилася із семінаристом Зеноном Гутковським, сином приятеля батька, отця Амвросія. Зенон казав, що після весілля їй бракуватиме часу на спів; після розмови з батьком заручини розірвали. За спогадами сестри Олени Охримович, після цього родину почали обмовляти, і богослови перестали приїздити женихатися до Білої.
 
@@ -196,6 +200,8 @@ Verdict: enough
 > «Осипа, Марія, Володимир та Ганна співали у Тернопільському та Львівському «Боянах», Емілія була співачкою та диригентом Тернопільського і Львівського «Боянів»» — [Зубеляк (Боян) 2008, с. 68](https://elartu.tntu.edu.ua/bitstream/123456789/14405/2/tom_4_NTSH_right_pages.pdf#page=68)
 >
 > «Антін – диригентом Львівського.» — [Зубеляк (Боян) 2008, с. 68](https://elartu.tntu.edu.ua/bitstream/123456789/14405/2/tom_4_NTSH_right_pages.pdf#page=68)
+>
+> «Мистецька діяльність Соломії Крушельницької тісно пов’язана із музично-співацьким товариством «Боян» із самого початку його існування.» — [Зубеляк (Боян) 2008, с. 68](https://elartu.tntu.edu.ua/bitstream/123456789/14405/2/tom_4_NTSH_right_pages.pdf#page=68)
 
 **16. Факт.** Про її виступ на концерті «Львівського Бояна» 27 лютого 1892 року газета «Діло» написала, що спів Крушельницької став окрасою вечора, а оплескам не було кінця.
 
@@ -653,6 +659,8 @@ Verdict: enough
 >
 > «Тоді С. Крушельницька сіла за фортепіано і під власний акомпанемент виконала свої улюблені народні пісні» — [Зубеляк (Боян) 2008, с. 76](https://elartu.tntu.edu.ua/bitstream/123456789/14405/2/tom_4_NTSH_right_pages.pdf#page=76)
 >
+> ««Ой у лузі калина», «А хто іде? Кум до куми», «Ой там в полі», «Зажурилася бідна удовонька»» — [Зубеляк (Боян) 2008, с. 76](https://elartu.tntu.edu.ua/bitstream/123456789/14405/2/tom_4_NTSH_right_pages.pdf#page=76)
+>
 > ««Співала так, – писав у відгуку на концерт С. Чарнецький, – як лишень Крушельницька вміє співати українську пісню» — [Зубеляк (Боян) 2008, с. 76](https://elartu.tntu.edu.ua/bitstream/123456789/14405/2/tom_4_NTSH_right_pages.pdf#page=76)
 >
 > «Голос п-ні Крушельницької все свіжий, з незвичайно шляхотним полиском, а про спів не дасть ся властиво писати.» — [Зубеляк (Боян) 2008, с. 76](https://elartu.tntu.edu.ua/bitstream/123456789/14405/2/tom_4_NTSH_right_pages.pdf#page=76)
@@ -832,6 +840,8 @@ Verdict: enough
 > «Вона прийшла попрощатися – зліва у нас була кімната бабусі, праворуч – мамина.» — [Савицький 2012 (РС)](https://www.radiosvoboda.org/a/24748860.html)
 >
 > «Та Соломія не слухала цих слів, вона говорила, що хоче побачити сестер, тож свого рішення не змінить.» — [Савицький 2012 (РС)](https://www.radiosvoboda.org/a/24748860.html)
+>
+> «В Італію вона більше не повернулася. Ви пригадуєте останню зустріч із Крушельницькою?» — [Савицький 2012 (РС)](https://www.radiosvoboda.org/a/24748860.html)
 
 **76. Факт.** Вийшовши з потяга дорогою до Львова, Крушельницька приїхала в карпатське село Дубина, де розбудила рідних співом «Ой прийшов я до хати…»; там її застав початок Другої світової війни. Племінниця Марія Вачкова не називає року, коли згадує, як у Дубині співачка дотримувалася режиму дня з ранковою гімнастикою й купіллю, а вечорами грала в бридж і розповідала гумористичні приповідки.
 
@@ -951,13 +961,17 @@ Verdict: enough
 >
 > «розповідає дослідниця життя і творчості Соломії Крушельницької Галина Тихобаєва.» — [Терещук 2022 (РС)](https://www.radiosvoboda.org/a/natsionalizatsiya-viyna-krushel%CA%B9nytska-sovyety/32047552.html)
 
-**85. Факт.** За свідченням Карла Чезаріні, після війни до їхньої родини у Віареджо прийшов адвокат із Рима від радянського посольства й заявив, що Крушельницька хоче продати віллу. Його мати відрізала, що без доручення з особистим підписом Соломії вони віллу не продадуть; згодом, за словами Чезаріні, надійшов короткий лист за її підписом і його батьки продали дім, а про особисте листування він згадує тільки один лист, майже весь покреслений цензурою. Чи йдеться про два різні листи, він прямо не уточнює.
+**85. Факт.** За свідченням Карла Чезаріні, після війни до їхньої родини прийшов адвокат із Рима від радянського посольства й заявив, що Крушельницька хоче продати віллу. Його мати відрізала, що без доручення з особистим підписом Соломії вони віллу не продадуть; згодом, за словами Чезаріні, надійшов короткий лист за її підписом і його батьки продали дім, а про особисте листування він згадує тільки один лист, майже весь покреслений цензурою. Чи йдеться про два різні листи, він прямо не уточнює.
 
 > «Вже після війни до нас прийшов один адвокат із Рима, який представляв посольство Радянського Союзу.» — [Савицький 2012 (РС)](https://www.radiosvoboda.org/a/24748860.html)
 >
 > «Він сказав, що мадам Крушельницька хоче продати свою віллу.» — [Савицький 2012 (РС)](https://www.radiosvoboda.org/a/24748860.html)
 >
 > «Та моя мати відрізала: «Без доручення Соломії з її особистим підписом ми віллу не продамо».» — [Савицький 2012 (РС)](https://www.radiosvoboda.org/a/24748860.html)
+>
+> «Мама запитала цього адвоката: «Ви знаєте, хто така Крушельницька?» Той відповів: «Так, вона співачка».» — [Савицький 2012 (РС)](https://www.radiosvoboda.org/a/24748860.html)
+>
+> «На що мати сказала: «Ні, вона велика співачка, яку знають в усьому світі, особливо в Італії».» — [Савицький 2012 (РС)](https://www.radiosvoboda.org/a/24748860.html)
 >
 > «Через якийсь час такий коротенький лист за підписом Крушельницької прийшов, тож мої батьки продали її дім.» — [Савицький 2012 (РС)](https://www.radiosvoboda.org/a/24748860.html)
 >
@@ -1248,16 +1262,16 @@ Verdict: enough
 
 | Рік | Що діялося | Джерело |
 | --- | --- | --- |
-| 1873 | У Львові засновано Товариство імені Шевченка (згодом НТШ). | [IEU, Shevchenko Scientific Society](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CS%5CH%5CShevchenkoScientificSociety.htm) |
-| 1876 | Російський цар Олександр II підписав Емський акт, який обмежив друк українською мовою й заборонив українські сценічні виступи в Російській імперії. | [IEU, Ems Ukase](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CE%5CM%5CEmsUkase.htm) |
-| 1891 | У Львові засновано співацьке товариство «Боян»; того ж листопада його дійсною членкинею стала Соломія Крушельницька (№ 15). | [IEU, Boian](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CB%5CO%5CBoian.htm) |
-| 1900 | У Львові споруджено будівлю Міського театру, де згодом розмістився театр опери та балету (№ 95). | [IEU, Lviv National Academic Theater of Opera and Ballet](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CL%5CV%5CLvivNationalAcademicTheaterofOperaandBallet.htm) |
+| 1873 | У Львові засновано Товариство імені Шевченка (згодом НТШ). | [IEU, Shevchenko Scientific Society](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CS%5CH%5CShevchenkoScientificSociety.htm) «It was founded on 11 December 1873 in Austrian-ruled Lviv as the Shevchenko Society» |
+| 1876 | Російський цар Олександр II підписав Емський акт, який обмежив друк українською мовою й заборонив українські сценічні виступи в Російській імперії. | [IEU, Ems Ukase](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CE%5CM%5CEmsUkase.htm) «It also forbade the importation from abroad of Ukrainian-language publications, the staging of plays and public readings in Ukrainian» «A secret decree issued on 30 May 1876 by the Russian tsar Alexander II» |
+| 1891 | У Львові засновано співацьке товариство «Боян»; того ж листопада його дійсною членкинею стала Соломія Крушельницька (№ 15). | [IEU, Boian](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CB%5CO%5CBoian.htm) «The first Boian society was established in 1891 in Lviv» |
+| 1900 | У Львові споруджено будівлю Міського театру, де згодом розмістився театр опери та балету (№ 95). | [IEU, Lviv National Academic Theater of Opera and Ballet](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CL%5CV%5CLvivNationalAcademicTheaterofOperaandBallet.htm) «in the former Lviv Municipal Theater built in 1900» |
 | 1912 | Помер Микола Лисенко, який присвятив співачці три твори (№ 45). | [IEU, Lysenko, Mykola](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CL%5CY%5CLysenkoMykola.htm) |
-| 1914–1918 | Перша світова війна; 20 березня 1915 року Крушельницька співає на прем’єрі «Федри» в Мілані (№ 61). | [IEU, First World War](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CF%5CI%5CFirstWorldWar.htm) |
-| 1916 | У Львові помер Іван Франко; за нього наприкінці життя дбав чоловік старшої сестри Соломії — Карло Бандрівський (№ 26). | [IEU, Franko, Ivan](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CF%5CR%5CFrankoIvan.htm) |
-| 1918–1919 | Проголошення Західноукраїнської Народної Республіки (ЗУНР) і українсько-польська війна, після якої Галичина опинилася під владою Другої Речі Посполитої. | [IEU, Western Ukrainian National Republic](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CW%5CE%5CWesternUkrainianNationalRepublic.htm) |
-| 1939–1945 | Початок Другої світової війни, радянська окупація Західної України (вересень 1939), нацистська окупація Львова (1941–1944) і повернення радянського режиму (№ 75–80). | [IEU, Second World War](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CS%5CE%5CSecondWorldWar.htm) |
-| 1948 | Радянські репресії проти галицької інтелігенції: арешт і засудження до десяти років ув’язнення композитора Василя Барвінського, який 1944 року запросив Крушельницьку до консерваторії (№ 82, 83). | [IEU, Barvinsky, Vasyl](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CB%5CA%5CBarvinskyVasyl.htm) |
+| 1914–1918 | Перша світова війна; 20 березня 1915 року Крушельницька співає на прем’єрі «Федри» в Мілані (№ 61). | [IEU, First World War](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CF%5CI%5CFirstWorldWar.htm) «When war finally broke out in the east in August 1914» |
+| 1916 | У Львові помер Іван Франко; за нього наприкінці життя дбав чоловік старшої сестри Соломії — Карло Бандрівський (№ 26). | [IEU, Franko, Ivan](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CF%5CR%5CFrankoIvan.htm) «d 28 May 1916 in Lviv» |
+| 1918–1919 | Проголошення Західноукраїнської Народної Республіки (ЗУНР) і українсько-польська війна, після якої Галичина опинилася під владою Другої Речі Посполитої. | [IEU, Western Ukrainian National Republic](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CW%5CE%5CWesternUkrainianNationalRepublic.htm) «A Ukrainian government took power on 1 November 1918 in Galicia» |
+| 1939–1945 | Початок Другої світової війни, радянська окупація Західної України (вересень 1939), нацистська окупація Львова (1941–1944) і повернення радянського режиму (№ 75–80). | [IEU, Second World War](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CS%5CE%5CSecondWorldWar.htm) «the start of the Second World War, was the German invasion of Poland on 1 September 1939» «Soon thereafter, on 17 September, the Soviet Union occupied Galicia» |
+| 1948 | Радянські репресії проти галицької інтелігенції: арешт і засудження до десяти років ув’язнення композитора Василя Барвінського, який 1944 року запросив Крушельницьку до консерваторії (№ 82, 83). | [IEU, Barvinsky, Vasyl](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CB%5CA%5CBarvinskyVasyl.htm) «In 1948 he was sentenced by the Soviet authorities to ten years' imprisonment.» «Released in 1958, he spent most of his remaining years trying to reconstruct his works» |
 
 ## Pictures
 
