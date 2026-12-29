@@ -92,3 +92,5 @@ The last comparison found that the caption of the view of Sedniv called both off
 ## 29 December 2026
 
 The first mentions of «волості» and «страти» open their cards in paragraphs 33 and 72. Paragraph 4 distinguishes the collective noun from the plural. Three new cards explain social status and money. The card for «піддячий» stands on its own. The story and dates are unchanged.
+
+GPT-6.2 Sol compared the five new or changed cards with their sources (hist19-src-mnsa, 02:29:37–02:38:56 UTC). All five held. Gemini 4 Neon High read the changed passages (hist19-teach-mnoh, 02:47:44–02:54:36 UTC). It raised no required points and three optional ones, on the cards for «старшина», «міщанин» and «золотий». The history lead kept the text as it stands. The record pairs the first reading and its plan with this one.

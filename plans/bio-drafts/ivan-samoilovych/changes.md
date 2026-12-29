@@ -66,3 +66,5 @@ The first draft was hidden. The publication branch includes it in `series.json`.
 ## 29 December 2026
 
 Paragraphs 21 and 32 now open word cards. The quoted «протопоп» appears only in the family list, so its card opens there. The two city names are linked in paragraph 56. The notes on the carts and the steppe explain the chronicler’s words. The date of the accusation follows paragraph 69.
+
+GPT-6.2 Sol compared the sixteen new, changed or moved sentences with their sources (hist19-src-mnsa, 02:29:37–02:38:56 UTC). Twelve held and three state no fact to compare. For «возников» it found no explanation. Claude Opus 5.6 then opened p. 145 of the [Eyewitness Chronicle](http://litopys.org.ua/samovyd/sam04.htm). The word stands there without an explanation, and note 4 says that Bodianskyi’s edition and the Sudiienko copy lack it. The page therefore still calls the meaning probable. Gemini 4 Neon High read the changed passages (hist19-teach-samo, 03:03:30–03:10:47 UTC) and raised no points. The record pairs the first reading and its plan with this one.
