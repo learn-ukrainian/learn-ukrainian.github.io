@@ -18,18 +18,26 @@ from scripts.a1_course.page import ACUTE, CYRILLIC, Fault, Page, plain
 
 APOSTROPHE = re.compile("[’ʼ]")  # the word table and VESUM write '
 WORD = re.compile("[А-Яа-яЄєІіЇїҐґЁё\u0301'-]+")
-WHOLE_WORD = re.compile("[А-Яа-яЄєІіЇїҐґЁё\u0301]+(?:['-][А-Яа-яЄєІіЇїҐґЁё\u0301]+)*")  # without a quotation mark at its end
+WHOLE_WORD = re.compile("[А-Яа-яЄєІіЇїҐґЁё\u0301]+(?:['’ʼ-][А-Яа-яЄєІіЇїҐґЁё\u0301]+)*")  # no trailing quotation mark
 VOWEL = re.compile("[аеєиіїоуюя]", re.I)
 GAP = re.compile(r"\S*(?:_|\[blank\])\S*")  # a word with a gap is not a word yet
+DIVIDED = re.compile(rf"{WHOLE_WORD.pattern}(?:\s*·\s*{WHOLE_WORD.pattern})+")
 FOREIGN = re.compile("[A-Za-zÀ-ž“”]+")  # Russian letters stay: a word with them is a fault
 COUNTED = re.compile(r"(?<![а-яіїєґ])(?<![а-яіїєґ]')(?:два|дві|три|чотири)[\s-]+[а-яіїєґ]")  # a numeral can move the stress of its noun
 
 
+def _join_syllables(match: re.Match[str]) -> str:
+    """A middle dot also separates job titles. Join only a chain of single syllables."""
+    parts = [part.strip() for part in match[0].split("·")]
+    return "".join(parts) if all(len(VOWEL.findall(part)) == 1 for part in parts) else match[0]
+
+
 def phrases(page: Page) -> list[tuple[str, str]]:
-    """Each piece of Ukrainian on the page with its place, without English around it and without gaps."""
+    """Each piece of Ukrainian on the page with its place, without English around it and without gaps. A word shown in
+    syllables is the whole word, so it needs a dictionary form, a stress and a recording like any other."""
     found: dict[str, str] = {}
     for line in page.lines:
-        for piece in FOREIGN.split(GAP.sub(" ", line.text)):
+        for piece in FOREIGN.split(GAP.sub(" ", DIVIDED.sub(_join_syllables, line.text))):
             if CYRILLIC.search(piece):
                 found.setdefault(piece.strip(), line.place)
     return list(found.items())
@@ -184,13 +192,14 @@ def _table_faults(
     topics = teaching(row)
     # Alphabet examples are introduced with a meaning before the vocabulary lesson.
     presented = {lemma for text in shown for lemma in lemmas(text)} if "letters" in topics else set()
+    known_forms = {plain(word) for word in words(topics.get("known phrases", ""))}
     small = {plain(word) for word in places if word[0].islower()}
     for word, place in places.items():
         fact, known = facts["words"][plain(word)], lemmas(word)
         lesson = min((taught[lemma] for lemma in known if lemma in taught), default=None)
         # “Роман” is a man, “роман” is a novel
         is_name = plain(word) not in small and (fact.get("name") == "always" or (lesson is None and "name" in fact))
-        if not fact["lemmas"] or is_name or known & presented:
+        if not fact["lemmas"] or is_name or known & presented or plain(word) in known_forms:
             continue
         if "review" in topics and lesson == page.lesson:
             yield place, f"“{plain(word)}” is new in a review"

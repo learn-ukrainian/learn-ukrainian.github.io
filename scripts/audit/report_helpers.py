@@ -24,8 +24,8 @@ DRYNESS_FLAG_FIXES = {
 >
 > [Practical scenario where this grammar is used]''',
 
-    'WALL_OF_TEXT': 'Break paragraphs > 500 words. Insert headers (##), bullet lists, or callout boxes every 200-300 words.',
 
+    'WALL_OF_TEXT': 'Separate distinct teaching steps and show a worked example where a learner needs one.',
     'REPETITIVE_STARTERS': 'Vary sentence starters. Instead of repeating "Доконаний вид...", use: "Коли...", "Якщо...", "Зверніть увагу:", "Порівняйте:", questions, examples.',
 
     'NO_DIALOGUE': '''Add 4+ mini-dialogues. The detector counts lines in blockquotes with bold speaker names.
@@ -113,7 +113,7 @@ Example: «Зібравши троянців в остатки / І швидше
 
 **Зразок [style type]:**
 
-> «[Extended quote showing the style, 50+ words]»
+> «[Quote showing the style]»
 > — *[Source]*''',
 
     'NO_REGISTER_ANALYSIS': 'Add 3+ register analysis notes explaining when to use formal vs informal, written vs spoken variants.',

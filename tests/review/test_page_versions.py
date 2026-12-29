@@ -1,0 +1,1208 @@
+"""Publication checks for the three route families that display a version."""
+
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from scripts.review import page_versions as versions
+
+FINAL_LINK = "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/42#issuecomment-1"
+
+
+def _write(path: Path, text: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def _record(root: Path, page: str) -> Path:
+    edition = {
+        "version": "0.9",
+        "date": "2025-01-03",
+        "change": "We added the version number.",
+        "sha256": versions.fingerprint(root, page),
+    }
+    data = {"schema": "page-versions.v1", "page": page, "selected": edition, "kept": []}
+    return _write(root / versions.INDEX / page / "index.json", json.dumps(data))
+
+
+def test_missing_record_refuses_only_the_public_page_even_with_hidden_and_index_pages(tmp_path: Path) -> None:
+    _write(tmp_path / "site/src/data/bio/entries/hidden/entry.json", '{"published":false}')
+    _write(tmp_path / "site/src/data/bio/entries/story/entry.json", '{"published":true}')
+    _write(tmp_path / "site/src/data/history/lessons/battle/lesson.json", '{"published":true}')
+    _write(tmp_path / "site/src/pages/a1/index.astro", "Welcome")
+    _write(tmp_path / "site/src/data/a1/lessons/lesson-01/lesson.ts", "Hello")
+    _record(tmp_path, "bio/story")
+    _record(tmp_path, "a1/lesson-01")
+    errors, count = versions.check(tmp_path)
+    assert count == 3
+    assert len(errors) == 1
+    assert "hist/battle/index.json" in errors[0]
+    _record(tmp_path, "hist/battle")
+    assert versions.check(tmp_path) == ([], 3)
+
+
+@pytest.mark.parametrize("file", ["src/data/a1/lessons/lesson-01/lesson.ts", "public/audio/a1/lesson-01/greeting.mp3"])
+def test_changed_lesson_or_recording_invalidates_the_edition(tmp_path: Path, file: str) -> None:
+    _write(tmp_path / "site/src/data/a1/lessons/lesson-01/lesson.ts", "Hello")
+    _write(tmp_path / "site/public/audio/a1/lesson-01/greeting.mp3", "Audio")
+    _record(tmp_path, "a1/lesson-01")
+    _write(tmp_path / "site" / file, "Changed")
+    errors, _ = versions.check(tmp_path)
+    assert len(errors) == 1 and "a1/lesson-01" in errors[0]
+
+
+@pytest.mark.parametrize("note", ["We corrected the phrases on the page.", "We corrected the phrase «Добрий день»."])
+def test_draft_refuses_an_edition_note_that_triggers_the_secret_scan(tmp_path: Path, note: str) -> None:
+    _write(tmp_path / "site/src/data/a1/lessons/lesson-01/lesson.ts", "Hello")
+    page = "a1/lesson-01"
+    with pytest.raises(ValueError, match=r"change sentence.*‘phrase’"):
+        versions.draft(tmp_path, page, note)
+    assert json.loads(versions.draft(tmp_path, page, "We corrected the examples on the page."))["page"] == page
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("page", "bio/other"),
+        ("schema", "old"),
+        ("approval", True),
+        ("kept", [{}]),
+        ("selected.version", "1.0"),
+        ("selected.date", "2025-02-29"),
+        ("selected.change", "One. Two."),
+        ("selected.change", "Wrong\u202edirection."),
+        ("selected.change", "<script>unsafe</script>."),
+        ("selected.proof", True),
+    ],
+)
+def test_foreign_malformed_or_self_certified_records_cannot_publish(tmp_path: Path, field: str, value: object) -> None:
+    _write(tmp_path / "site/src/data/bio/entries/story/entry.json", '{"published":true}')
+    file = _record(tmp_path, "bio/story")
+    data = json.loads(file.read_text())
+    target = data["selected"] if field.startswith("selected.") else data
+    target[field.split(".")[-1]] = value
+    _write(file, json.dumps(data))
+    assert versions.check(tmp_path)[0]
+
+
+def test_rehashing_a_replaced_picture_requires_a_new_change_note_and_date(tmp_path: Path) -> None:
+    _write(tmp_path / "site/src/data/bio/entries/story/entry.json", '{"published":true}')
+    picture = _write(tmp_path / "site/src/data/bio/entries/story/map@2x.webp", "Original")
+    file = _record(tmp_path, "bio/story")
+    for args in (
+        ["init", "-q"],
+        ["add", "site"],
+        ["-c", "user.name=ci", "-c", "user.email=ci@example.org", "commit", "-qm", "Original"],
+    ):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, timeout=30)
+    _write(picture, "Revised")
+    assert versions.check(tmp_path)[0]
+    _record(tmp_path, "bio/story")
+    assert versions.check(tmp_path, "HEAD")[0]
+    data = json.loads(file.read_text())
+    data["selected"]["change"] = "We corrected the map."
+    _write(file, json.dumps(data))
+    assert versions.check(tmp_path, "HEAD")[0]
+    data["selected"]["date"] = "2025-01-04"
+    _write(file, json.dumps(data))
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+
+
+def _commit(root: Path, message: str, day: str = "2025-01-03") -> str:
+    import os
+
+    env = {**os.environ, "GIT_AUTHOR_DATE": f"{day}T23:59:00Z", "GIT_COMMITTER_DATE": f"{day}T23:59:00Z"}
+    for args in (
+        ["init", "-q"],
+        ["add", "."],
+        ["-c", "user.name=ci", "-c", "user.email=ci@example.org", "commit", "-qm", message],
+    ):
+        subprocess.run(["git", *args], cwd=root, env=env, check=True, timeout=30)
+    return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True, timeout=30).strip()
+
+
+def test_ignored_scratch_does_not_change_digest_but_untracked_picture_does(tmp_path: Path) -> None:
+    directory = tmp_path / "site/src/data/bio/entries/story"
+    _write(directory / "entry.json", '{"published":true}')
+    _write(tmp_path / ".gitignore", "*.tmp\n")
+    _record(tmp_path, "bio/story")
+    _commit(tmp_path, "Page")
+    _write(directory / "draft.tmp", "local")
+    assert versions.check(tmp_path) == ([], 1)
+    _write(directory / "cover.webp", "new")
+    assert versions.check(tmp_path)[0]
+
+
+def test_note_with_abbreviation_decimal_and_nonbreaking_space_survives_utc_rollover(tmp_path: Path) -> None:
+    source = _write(tmp_path / "site/src/data/bio/entries/story/entry.json", '{"published":true}')
+    index = _record(tmp_path, "bio/story")
+    base = _commit(tmp_path, "Initial")
+    _write(source, '{"published":true,"title":"revised"}')
+    data = json.loads(_record(tmp_path, "bio/story").read_text())
+    data["selected"]["change"] = "Dr. Jones corrected the scale to 1.5\u00a0km."
+    _write(index, json.dumps(data))
+    _commit(tmp_path, "Correction")
+    assert versions.check(tmp_path, base) == ([], 1)
+
+
+def test_orphan_record_cannot_masquerade_as_a_public_edition(tmp_path: Path) -> None:
+    _write(tmp_path / "site/src/data/bio/entries/story/entry.json", '{"published":true}')
+    _record(tmp_path, "bio/story")
+    _write(tmp_path / versions.INDEX / "bio/removed/index.json", "{}")
+    errors, count = versions.check(tmp_path)
+    assert count == 1 and len(errors) == 1 and "bio/removed" in errors[0]
+
+
+@pytest.mark.parametrize(("kind", "route"), [("life", "bio"), ("history", "hist"), ("a1", "a1")])
+def test_version_reads_the_published_page_without_becoming_its_own_prerequisite(kind: str, route: str) -> None:
+    workflow = json.loads((versions.ROOT / f"plans/workflow/{kind}.json").read_bytes())
+    steps = {step["id"]: step for step in workflow["steps"]}
+    version = steps["version"]
+    assert version["needs"] == ["publish"] and version["required_for_publish"] is False
+    assert version["proof"] == {"kind": "file", "path": f"site/page-versions/{route}/{{slug}}/index.json"}
+    for step in steps.values():
+        if step["required_for_publish"]:
+            assert "version" not in step["needs"]
+            assert "version" in step["redo"]["invalidates"]
+
+
+def test_waiting_edition_cannot_be_selected_or_pass_as_previously_public(tmp_path: Path) -> None:
+    _write(tmp_path / "site/src/data/bio/entries/story/entry.json", '{"published":true}')
+    file = _record(tmp_path, "bio/story")
+    data = json.loads(file.read_text())
+    row = {**data["selected"], "state": "waiting", "sha256": "f" * 64}
+    data["kept"].append(row)
+    _write(file, json.dumps(data))
+    assert versions.check(tmp_path) == ([], 1)
+    for invalid in ({"state": "current"}, {"sha256": data["selected"]["sha256"]}, {"approved": True}):
+        data["kept"] = [{**row, **invalid}]
+        _write(file, json.dumps(data))
+        assert versions.check(tmp_path)[0]
+
+
+def test_numbers_follow_the_last_proved_edition_even_after_rollback() -> None:
+    assert versions.next_version([], "rewrite") == "1.0"
+    assert versions.next_version(["0.9", "1.0"], "correction") == "1.1"
+    assert versions.next_version(["1.1", "1.0"], "rewrite") == "2.0"
+    assert versions.next_version(["1.9", "1.10"], "correction") == "1.11"
+    with pytest.raises(ValueError):
+        versions.next_version(["1.0"], "2.0")
+
+
+def _public_story(root: Path) -> Path:
+    source = _write(root / "site/src/data/bio/entries/story/entry.json", '{"published":true,"title":"First"}')
+    _write(root / "site/src/data/bio/entries/story/map.webp", "Map")
+    _write(root / "site/src/data/language-checks/bio/story.json", '{"sha256":"old"}')
+    _write(root / "plans/workflow/life.json", (versions.ROOT / "plans/workflow/life.json").read_text())
+    baseline = versions.teacher.extract_page_content("bio/story", root=root).fingerprint
+    _write(versions.teacher.waiting_path(root), json.dumps({"bio/story": baseline}))
+    _record(root, "bio/story")
+    _commit(root, "First")
+    return source
+
+
+def test_teacher_accepts_only_the_exact_public_archive_after_retiring_its_baseline(tmp_path: Path) -> None:
+    page = "bio/story"
+    source = _public_story(tmp_path)
+    waiting = versions.teacher.waiting_path(tmp_path)
+    # Like Franko, the original baseline predates the announcement.
+    _write(source, '{"published":true,"title":"First","whats_new":{"en":"News"}}')
+    _record(tmp_path, page)
+    original = _commit(tmp_path, "Public with announcement")
+    digest = versions.fingerprint(tmp_path, page)
+    _write(source, '{"published":true,"title":"Rewrite"}')
+    _write(waiting, "{}")
+    _write(versions.teacher.record_path(page, tmp_path), '{"page":"bio/story"}')
+    versions.prepare(tmp_path, page, "draft-rewrite", "Revised the page.")
+    rewritten = _commit(tmp_path, "Rewrite retires baseline")
+    versions.switch(tmp_path, page, digest)
+
+    def check(ref: str | None = rewritten) -> list[str]:
+        return versions.teacher.check_all(root=tmp_path, no_dist=True, base_ref=ref)[0]
+
+    assert not check()
+    assert json.loads(waiting.read_bytes()) == {}
+    assert check(None)
+    assert check(original)  # Only the PR has an archive.
+    manifest = tmp_path / versions._manifest(page, digest)
+    blob = tmp_path / versions.INDEX / "blobs" / versions._sha(source.read_bytes())
+    for file in (manifest, blob, source, source.with_name("map.webp")):
+        saved = file.read_bytes()
+        file.write_bytes(saved + b" ")  # Same text fingerprint, different bytes.
+        assert check(), file
+        file.write_bytes(saved)
+    restored = _commit(tmp_path, "Restore")
+    assert not check(restored)  # The next PR sees it selected, no longer in kept.
+    _write(source, '{"published":true,"title":"Unread"}')
+    assert check(restored)
+
+
+@pytest.mark.parametrize("case", ["hidden", "foreign", "waiting", "no baseline", "PR manifest", "PR blob"])
+def test_teacher_refuses_untrusted_restoration_even_with_matching_page_bytes(tmp_path: Path, case: str) -> None:
+    page = "bio/story"
+    source = _public_story(tmp_path)
+    digest = versions.fingerprint(tmp_path, page)
+    _write(source, '{"published":true,"title":"Rewrite"}')
+    _write(versions.teacher.waiting_path(tmp_path), "{}")
+    versions.prepare(tmp_path, page, "draft", "Revised the page.")
+    _commit(tmp_path, "Rewrite")
+    versions.switch(tmp_path, page, digest)
+    good = _commit(tmp_path, "Restore")
+    assert versions.teacher.check_all(root=tmp_path, no_dist=True, base_ref="HEAD^") == ([], 1)
+    subprocess.run(["git", "checkout", "-q", "HEAD^"], cwd=tmp_path, check=True, timeout=30)
+    manifest = tmp_path / versions._manifest(page, digest)
+    if case == "hidden":
+        _write(source, '{"published":false}')
+    elif case == "waiting":
+        index = tmp_path / versions.INDEX / page / "index.json"
+        data = json.loads(index.read_bytes())
+        data["kept"][0]["state"] = "waiting"
+        _write(index, json.dumps(data))
+    elif case == "PR manifest":
+        manifest.unlink()
+    elif case == "PR blob":
+        (tmp_path / versions.INDEX / "blobs" / versions._sha(b"Map")).unlink()
+    else:
+        data = json.loads(manifest.read_bytes())
+        data.update({"page": "bio/other"} if case == "foreign" else {"baseline": None})
+        _write(manifest, json.dumps(data))
+    base = _commit(tmp_path, "Untrusted history")
+    subprocess.run(["git", "checkout", "-q", good], cwd=tmp_path, check=True, timeout=30)
+    if case in ("foreign", "no baseline"):
+        _write(manifest, json.dumps(data))
+    assert versions.teacher.check_all(root=tmp_path, no_dist=True, base_ref=base)[0]
+
+
+def test_switch_restores_exact_sources_and_receipts_both_ways_without_reusing_a_changed_proof(tmp_path: Path) -> None:
+    source = _public_story(tmp_path)
+    page = "bio/story"
+    receipt = tmp_path / "site/src/data/language-checks/bio/story.json"
+    old = versions.fingerprint(tmp_path, page)
+    _write(source, '{ "published": true, "title": "First" }')
+    _write(receipt, '{"sha256":"new"}')
+    new = versions.fingerprint(tmp_path, page)
+    versions.prepare(tmp_path, page, "draft", "Revised the page.")
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+    _commit(tmp_path, "Second")
+    for digest, expected in [(old, "old"), (new, "new")]:
+        versions.switch(tmp_path, page, digest)
+        assert versions.fingerprint(tmp_path, page) == digest
+        assert json.loads(receipt.read_bytes())["sha256"] == expected
+        assert versions.check(tmp_path, "HEAD") == ([], 1)
+        _write(receipt, "{}")
+        assert versions.check(tmp_path, "HEAD")[0]
+        _write(receipt, json.dumps({"sha256": expected}, separators=(",", ":")))
+        _commit(tmp_path, "Switch")
+    assert len(list((tmp_path / versions.INDEX / "blobs").glob("*"))) == 5
+
+
+def test_damaged_archive_and_dropped_history_block_publication_before_any_switch_write(tmp_path: Path) -> None:
+    source = _public_story(tmp_path)
+    old = versions.fingerprint(tmp_path, "bio/story")
+    _write(source, '{"published":true,"title":"Second"}')
+    versions.prepare(tmp_path, "bio/story", "draft", "Revised the page.")
+    _commit(tmp_path, "Second")
+    index = tmp_path / versions.INDEX / "bio/story/index.json"
+    saved = index.read_bytes()
+    _write(index, json.dumps({**json.loads(saved), "kept": []}))
+    assert versions.check(tmp_path, "HEAD")[0]
+    index.write_bytes(saved)
+    blob = next((tmp_path / versions.INDEX / "blobs").iterdir())
+    _write(blob, "tampered")
+    assert versions.check(tmp_path, "HEAD")[0]
+    with pytest.raises(ValueError):
+        versions.switch(tmp_path, "bio/story", old)
+    assert "Second" in source.read_text() and index.read_bytes() == saved
+
+
+def test_unproved_publication_cannot_be_requested_by_editing_the_number_or_a_receipt(tmp_path: Path) -> None:
+    _public_story(tmp_path)
+    _write(tmp_path / "plans/teacher-reads/bio/story.json", '{"page":"bio/story","verdicts":{"final_read":"invented"}}')
+    index = tmp_path / versions.INDEX / "bio/story/index.json"
+    data = json.loads(index.read_bytes())
+    data["selected"]["version"] = "1.0"
+    _write(index, json.dumps(data))
+    assert versions.check(tmp_path, "HEAD")[0]
+
+
+def test_changed_shared_layout_and_replaced_archive_proof_cannot_be_switched(tmp_path: Path) -> None:
+    source = _public_story(tmp_path)
+    page = "bio/story"
+    old = versions.fingerprint(tmp_path, page)
+    _write(source, '{"published":true,"title":"Second"}')
+    versions.prepare(tmp_path, page, "draft", "Revised the page.")
+    _commit(tmp_path, "Second")
+    manifest = tmp_path / versions._manifest(page, old)
+    data = json.loads(manifest.read_bytes())
+    data["baseline"] = "0" * 64
+    _write(manifest, json.dumps(data))
+    assert versions.check(tmp_path, "HEAD")[0]
+    _write(tmp_path / "site/src/trail-post/shell/StoryReader.astro", "changed layout")
+    _commit(tmp_path, "Layout")
+    with pytest.raises(ValueError, match="shared"):
+        versions.switch(tmp_path, page, old)
+    assert "Second" in source.read_text()
+
+
+def test_original_lesson_is_preserved_but_withdrawn_audio_cannot_return() -> None:
+    page = "a1/lesson-01"
+    index = versions._index(versions.ROOT, page)
+    original = next(row for row in index["kept"] if row["state"] == "waiting")
+    meta, files = versions._load(versions.ROOT, page, original["sha256"])
+    assert len(files) == 76
+    assert set(versions.teacher.BAD_RECORDING_HASHES) <= set(meta["files"].values())
+    with pytest.raises(ValueError, match="withdrawn"):
+        versions._restorable(meta)
+
+
+def _published(workflow: dict, head: str = "b" * 40) -> tuple[dict, set[str]]:
+    """The publisher records readings, verdicts and approvals. The site itself holds the files of the other steps."""
+    required = {s["id"]: s["proof"]["kind"] for s in workflow["steps"] if s["required_for_publish"]}
+    filed = {sid for sid, kind in required.items() if kind in versions.SITE_PROOFS}
+    steps = {sid: "proved" for sid in required if sid not in filed}
+    return {"head": head, "steps": steps, "verdict": "proved"}, filed
+
+
+@pytest.mark.parametrize("published", ["original", "2026-12-25T23:00:00-01:00", "2026-12-27T00:00:00Z", None, "invalid"])
+def test_orsha_needs_a_reread_only_from_the_workflow_cutoff(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, published: str | None
+) -> None:
+    """Only the original announcement predates the requirement, even though the teacher record does not."""
+    from lu_machinery.api import page_history
+
+    page = "hist/orsha-1514"
+    for path in (
+        versions.story_source_path(page),
+        versions.teacher.record_path(page),
+        versions.teacher.workflow_path_for_page(page),
+    ):
+        _write(tmp_path / path.relative_to(versions.ROOT), path.read_text())
+    if published != "original":
+        source = versions.story_source_path(page, tmp_path)
+        story = json.loads(source.read_bytes())
+        story["whats_new"]["published"] = published
+        _write(source, json.dumps(story))
+    index = _record(tmp_path, page)
+    # Original publisher steps at 59080fc4581c, bound to the fixture commit.
+    result = {
+        "head": _commit(tmp_path, "Orsha"),
+        "steps": dict.fromkeys(
+            (
+                "teacher_read", "teacher_repairs", "final_read", "source_check", "sources", "scenes", "draft",
+                "fact_check", "edit", "additions", "render", "hidden_page", "language_check", "publish",
+                "ukrainian_review", "version",
+            ),
+            "proved",
+        ),
+        "verdict": "proved",
+    }
+    monkeypatch.setattr(page_history, "read", lambda *_: {"publication": result})
+    monkeypatch.setattr(versions.teacher, "check_all", lambda **_: ([], 1))
+    if published != "original":
+        with pytest.raises(ValueError, match="no proof for teacher_reread"):
+            versions.prepare(tmp_path, page, "correction", "First release.")
+        return
+    versions.prepare(tmp_path, page, "correction", "First release.")
+    selected = json.loads(index.read_bytes())["selected"]
+    assert selected["version"] == "1.0"
+    assert selected["proof"]["head"] == result["head"]
+
+
+# The publisher's stored result for the first lesson, as it was on 27 December 2026.
+LESSON_1: dict = {
+    "head": "93c5505f06a88a1115bff6eaaed298303765d35a",
+    "steps": dict.fromkeys(
+        (
+            "teacher_read",
+            "teacher_reread",
+            "teacher_repairs",
+            "ukrainian_check",
+            "final_read",
+            "sound",
+            "owner_read",
+            "ukrainian_review",
+        ),
+        "proved",
+    ),
+    "verdict": "proved",
+}
+
+
+def _lesson_1() -> tuple[dict, dict]:
+    page = "a1/lesson-01"
+    workflow = json.loads(versions.teacher.workflow_path_for_page(page, versions.ROOT).read_bytes())
+    return workflow, json.loads(versions.teacher.record_path(page, versions.ROOT).read_bytes())
+
+
+def test_the_real_result_of_lesson_1_and_the_files_of_the_site_prove_every_step_together() -> None:
+    """A promotion that expects file steps from the publisher can never succeed."""
+    page = "a1/lesson-01"
+    workflow, rec = _lesson_1()
+    site = versions.site_steps(versions.ROOT, page, workflow, rec)
+    proof = versions.publication_proof(LESSON_1, workflow, page, rec, {"page": page}, site)
+    assert proof["head"] == LESSON_1["head"]
+
+
+@pytest.mark.parametrize("step", ["teacher_read", "ukrainian_check", "sound", "owner_read"])
+def test_the_site_cannot_vouch_for_a_step_that_only_the_publisher_proves(step: str) -> None:
+    """A time typed into the page record must not replace a reading, verdict, sound run or approval."""
+    page = "a1/lesson-01"
+    workflow, rec = _lesson_1()
+    if step == "owner_read":
+        # A workflow that still requires owner approval needs the publisher's evidence.
+        next(s for s in workflow["steps"] if s["id"] == step)["required_for_publish"] = True
+    rec["step_timestamps"][step] = "2026-12-26T22:45:57Z"
+    result = {**LESSON_1, "steps": {k: v for k, v in LESSON_1["steps"].items() if k != step}}
+    site = versions.site_steps(versions.ROOT, page, workflow, rec)
+    for claimed in (site, site | {step}):
+        with pytest.raises(ValueError, match=f"no proof for {step}$"):
+            versions.publication_proof(result, workflow, page, rec, {"page": page}, claimed)
+
+
+@pytest.mark.parametrize("step", ["sources", "auto_checks", "publish"])
+def test_a_file_step_of_lesson_1_without_a_recorded_time_still_refuses(step: str) -> None:
+    """A file alone does not show that the step was done."""
+    page = "a1/lesson-01"
+    workflow, rec = _lesson_1()
+    del rec["step_timestamps"][step]
+    site = versions.site_steps(versions.ROOT, page, workflow, rec)
+    with pytest.raises(ValueError, match=f"no proof for {step}$"):
+        versions.publication_proof(LESSON_1, workflow, page, rec, {"page": page}, site)
+
+
+def test_publication_requires_exact_publisher_result_and_every_required_step(tmp_path: Path) -> None:
+    page = "bio/story"
+    _public_story(tmp_path)
+    workflow = json.loads((tmp_path / "plans/workflow/life.json").read_bytes())
+    result, site = _published(workflow)
+    proof = versions.publication_proof(result, workflow, page, {}, {"page": page}, site)
+    assert proof["head"] == result["head"]
+    mutation: dict
+    for mutation in (
+        {"steps": {}},
+        {"head": "b"},
+        {"verdict": "unknown"},
+        {"unknown": True},
+        {"steps": {**result["steps"], "teacher_read": "missing"}},
+    ):
+        with pytest.raises(ValueError):
+            versions.publication_proof({**result, **mutation}, workflow, page, {}, {"page": page}, site)
+    refused = {**result, "steps": {**result["steps"], "teacher_read": "missing"}, "verdict": "missing"}
+    with pytest.raises(ValueError, match=r"has not proved teacher_read$"):
+        versions.publication_proof(refused, workflow, page, {}, {"page": page}, site)
+    assert "source_check" in result["steps"]
+    for step in result["steps"]:
+        rest = {k: v for k, v in result["steps"].items() if k != step}
+        with pytest.raises(ValueError):
+            versions.publication_proof({**result, "steps": rest}, workflow, page, {}, {"page": page}, site | {step})
+
+
+def test_ci_requires_result_binding_and_rejects_later_receipt_edits(tmp_path: Path) -> None:
+    page = "bio/story"
+    _public_story(tmp_path)
+    index = tmp_path / versions.INDEX / page / "index.json"
+    rec = _write(
+        tmp_path / "plans/teacher-reads/bio/story.json",
+        json.dumps(
+            {
+                "page": page,
+                "verdicts": {"final_read": FINAL_LINK},
+                "fingerprint": versions.teacher.extract_page_content(page, root=tmp_path).fingerprint,
+            }
+        ),
+    )
+    _write(versions.teacher.waiting_path(tmp_path), "{}")
+    row = json.loads(index.read_bytes())
+    row["selected"]["version"] = "1.0"
+    _write(index, json.dumps(row))
+    assert versions.check(tmp_path, "HEAD")[0]
+    bundle, _ = versions._snapshot(tmp_path, page)
+    row["selected"]["proof"] = {
+        "head": "b" * 40,
+        "sha256": "a" * 64,
+        "inputs_sha256": versions._canonical_sha({**bundle, "shared": {}}),
+    }
+    _write(index, json.dumps(row))
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+    _write(rec, rec.read_text() + "\n")
+    assert versions.check(tmp_path, "HEAD")[0]
+
+
+def test_later_live_check_cannot_invalidate_earlier_publication_result(tmp_path: Path) -> None:
+    _public_story(tmp_path)
+    page = "bio/story"
+    workflow = json.loads((tmp_path / "plans/workflow/life.json").read_bytes())
+    result, site = _published(workflow)
+    before, _ = versions._snapshot(tmp_path, page)
+    _write(versions.teacher.live_check_path(page, tmp_path), '{"page":"bio/story"}')
+    after, _ = versions._snapshot(tmp_path, page)
+    assert versions.publication_proof(result, workflow, page, {}, before, site) == versions.publication_proof(
+        result, workflow, page, {}, after, site
+    )
+
+
+def test_existing_release_keeps_its_required_owner_receipt_when_the_workflow_changes(tmp_path: Path) -> None:
+    """Dropping the receipt from the snapshot invalidates the first published edition."""
+    from tests.review.test_teacher_read import _real_a1_lesson, _settle_lesson
+
+    page = "a1/lesson-01"
+    _real_a1_lesson(tmp_path, legacy_owner_gate=True)
+    _settle_lesson(tmp_path, 1, 11, owner_approved=True)
+    index = _record(tmp_path, page)
+    _commit(tmp_path, "Read before publication")
+    version = json.loads(index.read_bytes())
+    version["selected"].update(version="1.0", proof=_publisher(tmp_path, page))
+    _write(index, json.dumps(version))
+    _commit(tmp_path, "Release under the old workflow")
+    versions.teacher.workflow_path_for_page(page, tmp_path).write_bytes(versions.teacher.workflow_path_for_page(page).read_bytes())
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    owner = versions.teacher.owner_read_path(page, tmp_path)
+    owner.write_text(owner.read_text() + "\n")
+    errors, _ = versions.check(tmp_path, "HEAD", publication=True)
+    assert any("changed release inputs" in error for error in errors)
+
+
+def test_later_optional_owner_read_cannot_invalidate_a_released_edition(tmp_path: Path) -> None:
+    """A new post-publication receipt must not change the inputs of a promoted release."""
+    from tests.review.test_teacher_read import VALID_OWNER_COMMENT_URL, _real_a1_lesson, _settle_lesson
+
+    page = "a1/lesson-02"
+    dist = _real_a1_lesson(tmp_path, 2)
+    _settle_lesson(tmp_path, 2, 11)
+    _record(tmp_path, page)
+    _commit(tmp_path, "Release the lesson")
+    proof = _publisher(tmp_path, page)
+    index = tmp_path / versions.INDEX / page / "index.json"
+    version = json.loads(index.read_bytes())
+    version["selected"].update(version="1.0", proof=proof)
+    _write(index, json.dumps(version))
+    _commit(tmp_path, "Record version 1.0")
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+
+    _, faults = versions.teacher.record_owner_read(
+        page, approved_by="owner", recorded_at="2026-12-25T18:00:00Z",
+        source=VALID_OWNER_COMMENT_URL, root=tmp_path, dist=dist,
+    )
+    assert not faults, faults
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+
+
+def _catalog(root: Path) -> None:
+    """Story is second. Its next link and passage skip the unpublished third entry."""
+    bio = root / "site/src/data/bio"
+    people = []
+    for i, name in enumerate(("Before", "Story", "Hidden", "After", "Last"), 1):
+        people.append({"n": i, "name": name})
+        folder = bio / "entries" / name.lower()
+        entry = {"published": i != 3, "person": i, "title": name, "opening": {"file": "portrait"}}
+        _write(folder / "entry.json", json.dumps(entry))
+        _write(folder / "portrait.webp", "Portrait")
+    _write(bio / "people.json", json.dumps(people))
+    dates = [
+        {"n": i, "years": "1600", "stage": "princes", "source": "https://example.org/", "checked": True}
+        for i in range(1, 6)
+    ]
+    _write(bio / "timeline.json", json.dumps({"dates": dates}))
+    _write(
+        bio / "series.json",
+        '{"order":[1,2,3,4,5],"passages":[{"from":2,"to":4,"body":["Link"]},{"from":1,"to":2,"body":["Incoming"]}]}',
+    )
+    _write(root / "site/src/trail-post/shell/StoryReader.astro", "Reader")
+
+
+def _proved_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, list[str | None]]:
+    """A public story with a file and a time for each file step, and the publisher's real kind of result."""
+    from lu_machinery.api import page_history
+
+    page = "bio/story"
+    _public_story(root)
+    _catalog(root)
+    _record(root, page)
+    _write(versions.teacher.waiting_path(root), "{}")
+    source = versions.teacher.workflow_path_for_page(page, root)
+    workflow = json.loads(source.read_bytes())
+    _, filed = _published(workflow)
+    for step in workflow["steps"]:
+        if step["id"] in filed:
+            file = root / step["proof"]["path"].replace("{slug}", "story")
+            if not file.exists():
+                _write(file, step["id"])
+    rec = {"page": page, "step_timestamps": dict.fromkeys(filed, "2026-12-26T12:00:00Z")}
+    _write(versions.teacher.record_path(page, root), json.dumps(rec))
+    result, _ = _published(workflow, _commit(root, "Proved"))
+    bases: list[str | None] = []
+
+    def check_all(*, base_ref: str | None, **_: object) -> tuple[list[str], int]:
+        bases.append(base_ref)
+        return ([] if base_ref == "origin/main" else ["fault without a trusted base"]), 1
+
+    monkeypatch.setattr(versions.teacher, "validate_record_data", lambda *_: [])
+    monkeypatch.setattr(versions.teacher, "check_all", check_all)
+    monkeypatch.setattr(page_history, "read", lambda *_: {"publication": result})
+    return source, bases
+
+
+def test_release_keeps_proof_when_another_lifes_timeline_source_changes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _proved_story(tmp_path, monkeypatch)
+    timeline = tmp_path / "site/src/data/bio/timeline.json"
+    data = json.loads(timeline.read_bytes())
+    data["dates"][0]["source"] = "https://example.org/new"
+    _write(timeline, json.dumps(data))
+    versions.prepare(tmp_path, "bio/story", "correction", "First reading.")
+    assert versions._index(tmp_path, "bio/story")["selected"]["version"] == "1.0"
+    saved, _ = versions._snapshot(tmp_path, "bio/story", "HEAD")
+    current, _ = versions._snapshot(tmp_path, "bio/story")
+    assert saved["shared"] != current["shared"]
+
+
+@pytest.mark.parametrize(
+    ("file", "before", "after"),
+    [
+        ("people.json", "Before", "New name"),
+        ("series.json", "1,2,3,4,5", "1,3,2,4,5"),
+        ("series.json", "Incoming", "Unshown"),
+    ],
+)
+def test_release_ignores_unshown_catalog_changes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, file: str, before: str, after: str
+) -> None:
+    _proved_story(tmp_path, monkeypatch)
+    path = tmp_path / "site/src/data/bio" / file
+    assert before in path.read_text()
+    _write(path, path.read_text().replace(before, after))
+    assert versions._release(tmp_path, "bio/story")
+
+
+@pytest.mark.parametrize(
+    ("file", "before", "after"),
+    [
+        ("timeline.json", '"n": 2, "years": "1600"', '"n": 2, "years": "1601"'),
+        ("people.json", "Story", "Other"),
+        ("timeline.json", '"n": 2', '"n": 6'),
+        ("timeline.json", '"n": 1', '"n": 2'),
+        ("timeline.json", '"dates"', 'broken'),
+        ("people.json", '"n": 2', '"n": 6'),
+        ("series.json", "1,2,3,4,5", "5,2,3,4,1"),
+        ("series.json", "1,2,3,4,5", "1,2,3,5,4"),
+        ("series.json", "1,2,3,4,5", "5,1,2,3,4"),
+        ("series.json", "1,2,3,4,5", "1,2,2,3,4,5"),
+        ("series.json", "Link", "New passage"),
+        ("series.json", '"from":1,"to":2', '"from":2,"to":4'),
+        ("entries/before/entry.json", "Before", "New title"),
+        ("entries/after/entry.json", "After", "New title"),
+        ("entries/after/portrait.webp", "Portrait", "New portrait"),
+        ("entries/hidden/entry.json", "false", "true"),
+        ("../../trail-post/shell/StoryReader.astro", "Reader", "Revised"),
+    ],
+)
+def test_release_refuses_changed_or_ambiguous_life_inputs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, file: str, before: str, after: str
+) -> None:
+    _proved_story(tmp_path, monkeypatch)
+    path = tmp_path / "site/src/data/bio" / file
+    assert before in path.read_text()
+    _write(path, path.read_text().replace(before, after))
+    with pytest.raises(ValueError):
+        versions._release(tmp_path, "bio/story")
+
+
+def test_release_checks_the_site_against_main_as_ci_does(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Without a base the teacher check reports faults that main does not have."""
+    _, bases = _proved_story(tmp_path, monkeypatch)
+    assert versions._release(tmp_path, "bio/story")["head"] == versions._git(tmp_path, "rev-parse", "HEAD").decode().strip()
+    assert bases == ["origin/main"]
+
+
+@pytest.mark.parametrize("step", ["sources", "language_check", "publish"])
+def test_release_refuses_an_empty_file_or_missing_time_of_a_file_step(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, step: str
+) -> None:
+    """One step of each kind that a life proves with a file: file, language_check and json_field."""
+    source, _ = _proved_story(tmp_path, monkeypatch)
+    workflow = json.loads(source.read_bytes())
+    path = next(s["proof"]["path"] for s in workflow["steps"] if s["id"] == step).replace("{slug}", "story")
+    file, saved = tmp_path / path, (tmp_path / path).read_bytes()
+    file.write_bytes(b"\n")
+    with pytest.raises(ValueError, match=rf"no proof for .*\b{step}\b"):
+        versions._release(tmp_path, "bio/story")
+    file.write_bytes(saved)
+    record = versions.teacher.record_path("bio/story", tmp_path)
+    rec = json.loads(record.read_bytes())
+    del rec["step_timestamps"][step]
+    _write(record, json.dumps(rec))
+    with pytest.raises(ValueError, match=f"no proof for {step}$"):
+        versions._release(tmp_path, "bio/story")
+
+
+def test_optional_step_keeps_a_proof_but_a_changed_requirement_voids_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Adding the version step to the workflow must not void a reading. A new demand must."""
+    source, _ = _proved_story(tmp_path, monkeypatch)
+    proved = json.loads(source.read_bytes())
+    optional = json.loads(source.read_bytes())
+    optional["steps"].append({**optional["steps"][-1], "id": "later", "needs": ["publish"]})
+    for step in optional["steps"][:-1]:
+        if step["required_for_publish"]:
+            step["redo"]["invalidates"].append("later")
+    # The teacher check demands this entry for a changed optional step and accepts an omitted empty list.
+    optional["removed_steps"] = [{"id": "live_check", "owner_decision": "https://github.com/unit/public/issues/1"}]
+    assert optional["steps"][0].pop("needs") == []
+    _write(source, json.dumps(optional))
+    assert versions._release(tmp_path, "bio/story")
+    proved["steps"][0]["proof"]["path"] = "plans/bio-drafts/{slug}/draft.md"
+    _write(source, json.dumps(proved))
+    with pytest.raises(ValueError, match="different page or proof set"):
+        versions._release(tmp_path, "bio/story")
+    proved["steps"][1]["needs"] = [{"id": "sources"}]
+    _write(source, json.dumps(proved))
+    with pytest.raises(ValueError, match="'needs' must be a list of step ids"):
+        versions._release(tmp_path, "bio/story")
+
+
+def _publisher(root: Path, page: str) -> dict[str, str]:
+    """Supply an isolated publisher at the committed main tip for the transition tests."""
+    workflow = json.loads(versions.teacher.workflow_path_for_page(page, root).read_bytes())
+    head = versions._git(root, "rev-parse", "HEAD").decode().strip()
+    result, site = _published(workflow, head)
+    bundle, _ = versions._snapshot(root, page, head)
+    return versions.publication_proof(result, workflow, page, {}, bundle, site)
+
+
+def _story_with_head_review(root: Path, page: str, receipt: dict) -> Path:
+    _write(versions.story_source_path(page, root), '{"published":true}')
+    _write(versions.teacher.workflow_path_for_page(page, root), versions.teacher.workflow_path_for_page(page).read_text())
+    _write(versions.teacher.waiting_path(root), "{}")
+    _write(versions.teacher.record_path(page, root), json.dumps(receipt))
+    index = _record(root, page)
+    _commit(root, "Reviewed edition")
+    record = versions._index(root, page)
+    record["selected"].update(version="1.0", proof=_publisher(root, page))
+    return _write(index, json.dumps(record))
+
+
+@pytest.mark.parametrize("page", ["bio/story", "hist/battle"])
+def test_head_review_needs_a_complete_proof_bound_to_the_current_page(tmp_path: Path, page: str) -> None:
+    index = _story_with_head_review(tmp_path, page, {"page": page})
+    record = versions._index(tmp_path, page)
+    proof = record["selected"].pop("proof")
+    for base in ("HEAD", None):
+        assert versions.check(tmp_path, base, publication=True) == ([], 1)
+    _write(index, json.dumps(record))
+    assert versions.check(tmp_path)[0]
+    for field in proof:
+        record["selected"]["proof"] = {k: v for k, v in proof.items() if k != field}
+        _write(index, json.dumps(record))
+        assert versions.check(tmp_path)[0]
+    record["selected"]["proof"] = proof
+    _write(index, json.dumps(record))
+    receipt = versions.teacher.record_path(page, tmp_path)
+    _write(receipt, receipt.read_text() + "\n")
+    for base in ("HEAD", None):
+        assert versions.check(tmp_path, base, publication=True)[0]
+
+
+@pytest.mark.parametrize(
+    "claim",
+    [
+        {"step_timestamps": {"final_read": "2026-12-26T12:00:00Z"}},
+        {"verdicts": {"final_read": ""}},
+        {"verdicts": {"final_read": "broken"}},
+        {"verdicts": None},
+        {"step_timestamps": None},
+        {"page": "bio/other"},
+    ],
+)
+def test_bound_proof_cannot_rescue_a_partial_or_damaged_final_read(tmp_path: Path, claim: dict) -> None:
+    _story_with_head_review(tmp_path, "bio/story", {"page": "bio/story", **claim})
+    assert versions.check(tmp_path, "HEAD", publication=True)[0]
+
+
+def test_a1_still_needs_a_final_verdict_even_with_bound_proof(tmp_path: Path) -> None:
+    page = "a1/lesson-98"
+    _first_lesson(tmp_path)
+    _write(versions.teacher.record_path(page, tmp_path), json.dumps({"page": page}))
+    _commit(tmp_path, "No final verdict")
+    record = versions._index(tmp_path, page)
+    record["selected"].update(version="1.0", proof=_publisher(tmp_path, page))
+    _write(tmp_path / versions.INDEX / page / "index.json", json.dumps(record))
+    assert versions.check(tmp_path, "HEAD", publication=True)[0]
+
+
+def _released_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    source = _public_story(root)
+    _promote_story(root, monkeypatch)
+    return source
+
+
+def _promote_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    page = "bio/story"
+    _write(versions.teacher.waiting_path(root), "{}")
+    verdict = {"final_read": FINAL_LINK}
+    _write(versions.teacher.record_path(page, root), json.dumps({"page": page, "verdicts": verdict}))
+    _commit(root, "Read first edition")
+    monkeypatch.setattr(versions, "_release", _publisher)
+    versions.prepare(root, page, "correction", "First reading.")
+    assert versions.check(root, "HEAD") == ([], 1)
+    _commit(root, "First release")
+
+
+def test_main_can_receive_changed_text_before_the_proof_for_a_correction_and_rewrite(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = _released_story(tmp_path, monkeypatch)
+    page = "bio/story"
+    for prior, kind, expected in [("1.0", "correction", "1.1"), ("1.1", "rewrite", "2.0")]:
+        with pytest.raises(ValueError):
+            versions.prepare(tmp_path, page, "draft", "Same bytes.")
+        _write(source, json.dumps({"published": True, "title": kind}))
+        versions.prepare(tmp_path, page, "draft" if kind == "correction" else "draft-rewrite", "New text.")
+        assert versions.check(tmp_path, "HEAD") == ([], 1)
+        record = versions._index(tmp_path, page)
+        assert record["selected"]["version"] == f"draft of {expected}"
+        assert versions.check(tmp_path, "HEAD", publication=True)[0]
+        assert record["kept"][-1]["version"] == prior
+        head = _commit(tmp_path, "Publish the changed page")
+        versions.prepare(tmp_path, page, kind, "Read the revision.")
+        row = versions._index(tmp_path, page)["selected"]
+        assert row["version"] == expected and row["proof"]["head"] == head
+        assert versions.check(tmp_path, "HEAD") == ([], 1)
+        assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+        _commit(tmp_path, "Record the release")
+
+
+def test_catalog_growth_preserves_release(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _released_story(tmp_path, monkeypatch)
+    _write(tmp_path / "site/src/data/bio/people.json", '[{"name":"Someone else"}]')
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+
+
+def test_another_catalog_entry_landing_during_review_preserves_the_base_edition(tmp_path: Path) -> None:
+    source = _public_story(tmp_path)
+    _write(source, '{"published":true,"title":"Changed"}')
+    versions.prepare(tmp_path, "bio/story", "draft", "Updated title.")
+    catalog = _write(tmp_path / "site/src/data/bio/people.json", "[]")
+    versions._git(tmp_path, "add", str(catalog))
+    base = versions._git(tmp_path, "write-tree").decode().strip()
+    assert versions.check(tmp_path, base) == ([], 1)
+
+
+def test_post_switch_live_check_survives_the_return_trip_without_replacing_saved_proof(tmp_path: Path) -> None:
+    source = _public_story(tmp_path)
+    page = "bio/story"
+    old = versions.fingerprint(tmp_path, page)
+    _write(source, '{"published":true,"title":"Other"}')
+    new = versions.fingerprint(tmp_path, page)
+    versions.prepare(tmp_path, page, "draft", "Updated title.")
+    _commit(tmp_path, "Second")
+    frozen = tmp_path / versions._manifest(page, old)
+    original = frozen.read_bytes()
+    versions.switch(tmp_path, page, old)
+    _commit(tmp_path, "Restore")
+    live, faults = versions.teacher.record_live_check(
+        page, url="https://learn-ukrainian.github.io/bio/story/", checked_at="2026-12-25T12:30:00Z", root=tmp_path
+    )
+    assert not faults
+    confirmation = live.read_bytes()
+    _commit(tmp_path, "Record the live check")
+    versions.switch(tmp_path, page, new)
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+    assert not live.exists() and frozen.read_bytes() == original
+    _commit(tmp_path, "Return")
+    versions.switch(tmp_path, page, old)
+    assert live.read_bytes() == confirmation
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+
+
+def test_alternate_history_sources_are_bound_and_restored(tmp_path: Path) -> None:
+    page = "hist/battle"
+    source = _write(tmp_path / "site/src/data/history/lessons/battle/lesson.json", '{"published":true}')
+    _write(tmp_path / "plans/workflow/history.json", (versions.ROOT / "plans/workflow/history.json").read_text())
+    _write(versions.teacher.waiting_path(tmp_path), json.dumps({page: "a" * 64}))
+    sources = _write(tmp_path / "plans/history-drafts/battle/sources.md", "Original evidence")
+    _record(tmp_path, page)
+    _commit(tmp_path, "History")
+    original, _ = versions._snapshot(tmp_path, page)
+    _write(sources, "Changed evidence")
+    edited, _ = versions._snapshot(tmp_path, page)
+    assert versions._binding(original) != versions._binding(edited)
+    _write(source, '{"published":true,"title":"Other"}')
+    versions.prepare(tmp_path, page, "draft", "Updated title.")
+    _commit(tmp_path, "Update")
+    versions.switch(tmp_path, page, original["sha256"])
+    assert sources.read_text() == "Original evidence"
+
+
+def test_withdrawn_draft_unblocks_deployment_without_becoming_a_former_edition(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    page = "bio/story"
+    source = _released_story(tmp_path, monkeypatch)
+    original = versions._index(tmp_path, page)
+    _write(source, '{"published":true,"title":"Rejected"}')
+    versions.prepare(tmp_path, page, "draft", "Changed the title.")
+    _commit(tmp_path, "Pending correction")
+    assert versions.check(tmp_path, "HEAD", publication=True)[0]
+    versions.switch(tmp_path, page, original["selected"]["sha256"])
+    assert versions._index(tmp_path, page) == original
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+
+
+def test_rollback_to_pre_release_does_not_allow_a_new_unproved_public_revision(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    page = "bio/story"
+    source = _public_story(tmp_path)
+    old = versions.fingerprint(tmp_path, page)
+    _write(source, '{"published":true,"title":"New"}')
+    versions.prepare(tmp_path, page, "draft", "Added a title.")
+    _commit(tmp_path, "Second edition")
+    _promote_story(tmp_path, monkeypatch)
+    versions.switch(tmp_path, page, old)
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    _commit(tmp_path, "Back to original")
+    _write(source, '{"published":true,"title":"Unproved"}')
+    versions.prepare(tmp_path, page, "draft", "Added another title.")
+    record = versions._index(tmp_path, page)
+    assert record["selected"]["version"] == "draft of 1.1"
+    record["selected"]["version"] = "0.9"
+    _write(tmp_path / versions.INDEX / page / "index.json", json.dumps(record))
+    assert versions.check(tmp_path, "HEAD")[0]
+    assert versions.check(tmp_path, "HEAD", publication=True)[0]
+
+
+def _first_lesson(root: Path, *, public: bool = True) -> Path:
+    page = "a1/lesson-98"
+    if public:
+        _write(root / versions._live(page), json.dumps({"page": page}))
+    source = _write(root / "site/src/data/a1/lessons/lesson-98/lesson.ts", "First")
+    _write(root / "site/public/audio/a1/lesson-98/hello.mp3", "Audio")
+    for name in ("plans/workflow/a1.json", "plans/a1-course/lessons.tsv"):
+        _write(root / name, (versions.ROOT / name).read_text())
+    _write(versions.teacher.waiting_path(root), "{}")
+    verdict = {"final_read": "https://github.com/unit/public/pull/42#issuecomment-1"}
+    _write(versions.teacher.record_path(page, root), json.dumps({"page": page, "verdicts": verdict}))
+    _record(root, page)
+    _commit(root, "First edition")
+    return source
+
+
+def _numbers(root: Path) -> tuple[str, str, list[str]]:
+    record = versions._index(root, "a1/lesson-98")
+    shown = versions.public_edition("a1/lesson-98", record)["version"]
+    return shown, record["selected"]["version"], [row["version"] for row in record["kept"]]
+
+
+@pytest.mark.parametrize(
+    ("draft", "kind", "expected"), [("draft", "correction", "1.1"), ("draft-rewrite", "rewrite", "2.0")]
+)
+def test_first_public_lesson_counts_as_1_0_in_its_next_edition_and_after_a_rollback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, draft: str, kind: str, expected: str
+) -> None:
+    """A second 1.0, or a return to 0.9, tells readers something else than the footer told them before."""
+    page = "a1/lesson-98"
+    source = _first_lesson(tmp_path)
+    first = versions._index(tmp_path, page)
+    monkeypatch.setattr(versions, "_release", _publisher)
+    assert _numbers(tmp_path) == ("1.0", "0.9", [])
+    _write(source, "Second")
+    versions.prepare(tmp_path, page, draft, "We corrected the lesson.")
+    assert _numbers(tmp_path) == (f"draft of {expected}", f"draft of {expected}", ["1.0"])
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+    assert versions.check(tmp_path, "HEAD", publication=True)[0]
+    _commit(tmp_path, "Draft")
+
+    versions.switch(tmp_path, page, first["selected"]["sha256"])
+    assert versions._index(tmp_path, page) == first
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    versions._git(tmp_path, "checkout", "-q", "--", ".")
+
+    versions.prepare(tmp_path, page, kind, "We checked the correction.")
+    assert _numbers(tmp_path) == (expected, expected, ["1.0"])
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    second = versions.fingerprint(tmp_path, page)
+    _commit(tmp_path, "Release")
+
+    versions.switch(tmp_path, page, first["selected"]["sha256"])
+    assert source.read_text() == "First"
+    assert _numbers(tmp_path) == ("1.0", "0.9", [expected])
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    _commit(tmp_path, "Rollback")
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    versions.switch(tmp_path, page, second)
+    assert _numbers(tmp_path) == (expected, expected, ["1.0"])
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    versions._git(tmp_path, "checkout", "-q", "--", ".")
+    versions._git(tmp_path, "clean", "-fdq")
+    _write(source, "Third")
+    versions.prepare(tmp_path, page, "draft", "We corrected the lesson again.")
+    assert _numbers(tmp_path)[0] == f"draft of {versions.next_version([expected], 'correction')}"
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+
+
+@pytest.mark.parametrize("fault", ["former 0.9", "second 0.9", "both 0.9", "typed 1.0", "typed 1.1"])
+def test_a_lesson_number_that_nobody_proved_is_refused(tmp_path: Path, fault: str) -> None:
+    """Each fault is one way to hide the public 1.0 or to claim a number without the publisher."""
+    page = "a1/lesson-98"
+    source = _first_lesson(tmp_path)
+    index = tmp_path / versions.INDEX / page / "index.json"
+    if not fault.startswith("typed"):
+        _write(source, "Second")
+        versions.prepare(tmp_path, page, "draft", "We corrected the lesson.")
+        assert versions.check(tmp_path, "HEAD") == ([], 1)
+    record = json.loads(index.read_bytes())
+    if fault in ("former 0.9", "both 0.9"):  # Before this rule the program wrote both as 0.9.
+        record["kept"][0]["version"] = "0.9"
+    if fault != "former 0.9":
+        record["selected"]["version"] = fault.split()[1]
+    _write(index, json.dumps(record))
+    assert versions.check(tmp_path, "HEAD")[0]
+
+
+def test_a_lesson_corrected_before_its_first_publication_stays_the_first_edition(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Otherwise its first public text is 1.1 and the list names a 1.0 that no reader saw."""
+    page = "a1/lesson-98"
+    source = _first_lesson(tmp_path, public=False)
+    index = tmp_path / versions.INDEX / page / "index.json"
+    before = index.read_bytes()
+    with pytest.raises(ValueError, match="never public"):
+        versions.prepare(tmp_path, page, "first", "Nothing changed.")
+    _write(source, "Second")
+    with pytest.raises(ValueError, match="live check"):
+        versions.prepare(tmp_path, page, "draft", "We corrected the lesson.")
+    assert index.read_bytes() == before
+    versions.prepare(tmp_path, page, "first", "We corrected the lesson.")
+    assert _numbers(tmp_path) == ("1.0", "0.9", [])
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+
+    index.write_bytes(before)
+    with monkeypatch.context() as patch:
+        patch.setattr(versions, "_was_public", lambda *_: True)
+        versions.prepare(tmp_path, page, "draft", "We corrected the lesson.")
+    assert _numbers(tmp_path)[2] == ["1.0"]
+    assert versions.check(tmp_path, "HEAD")[0]
+
+
+def test_a_public_lesson_cannot_be_replaced_as_if_nobody_had_seen_it(tmp_path: Path) -> None:
+    """Two different public texts would both be 1.0, and the first one would be lost."""
+    page = "a1/lesson-98"
+    source = _first_lesson(tmp_path)
+    _write(source, "Second")
+    with pytest.raises(ValueError, match="never public"):
+        versions.prepare(tmp_path, page, "first", "We corrected the lesson.")
+    record = versions._index(tmp_path, page)
+    record["selected"].update(change="We corrected the lesson.", sha256=versions.fingerprint(tmp_path, page))
+    _write(tmp_path / versions.INDEX / page / "index.json", json.dumps(record))
+    assert versions.check(tmp_path, "HEAD")[0]
+
+
+def test_an_edition_that_was_never_public_cannot_be_listed_as_1_0_without_a_proof(tmp_path: Path) -> None:
+    """Only a former first edition was accepted by the publisher. A waiting text was not."""
+    page = "a1/lesson-98"
+    source = _first_lesson(tmp_path)
+    _write(source, "Waiting")
+    manifest, blobs = versions._snapshot(tmp_path, page)
+    _write(source, "First")
+    versions._apply(
+        tmp_path,
+        {
+            versions._manifest(page, manifest["sha256"]): versions._encode(manifest),
+            **{versions.INDEX / "blobs" / key: data for key, data in blobs.items()},
+        },
+        set(),
+    )
+    record = versions._index(tmp_path, page)
+    for version, accepted in (("0.9", True), ("1.0", False)):
+        waiting = {**record["selected"], "version": version, "sha256": manifest["sha256"], "state": "waiting"}
+        _write(tmp_path / versions.INDEX / page / "index.json", json.dumps({**record, "kept": [waiting]}))
+        assert (versions.check(tmp_path, "HEAD") == ([], 1)) is accepted
+
+
+def test_a_first_edition_promoted_with_its_own_proof_keeps_that_entry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Lessons 1 to 7 carry 1.0 with a proof. Their archive must keep it, and nobody may remove it."""
+    page = "a1/lesson-98"
+    source = _first_lesson(tmp_path)
+    monkeypatch.setattr(versions, "_release", _publisher)
+    versions.prepare(tmp_path, page, "correction", "We checked the complete lesson.")
+    promoted = versions._index(tmp_path, page)["selected"]
+    assert promoted["version"] == "1.0" and promoted["proof"]
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+    _commit(tmp_path, "Version 1.0")
+    _write(source, "Second")
+    versions.prepare(tmp_path, page, "draft", "We corrected the lesson.")
+    record = versions._index(tmp_path, page)
+    assert record["selected"]["version"] == "draft of 1.1"
+    assert versions._selected(record["kept"][0]) == promoted
+    assert versions.check(tmp_path, "HEAD") == ([], 1)
+    _commit(tmp_path, "Draft")
+    versions.switch(tmp_path, page, promoted["sha256"])
+    assert versions._index(tmp_path, page)["selected"] == promoted
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    versions._git(tmp_path, "checkout", "-q", "--", ".")
+    del record["kept"][0]["proof"]
+    _write(tmp_path / versions.INDEX / page / "index.json", json.dumps(record))
+    assert versions.check(tmp_path, "HEAD")[0]
+
+
+def test_lives_and_history_pages_with_open_steps_stay_at_0_9() -> None:
+    """Many of them went public before the full proof was required, so being public proves nothing."""
+    for page in versions.pages(versions.ROOT):
+        if not page.startswith("a1/"):
+            record = versions._index(versions.ROOT, page)
+            assert versions.public_edition(page, record) == record["selected"], page
+
+
+@pytest.mark.parametrize("fault", ["missing", "foreign", "refused"])
+def test_the_publisher_refuses_a_first_lesson_without_its_own_accepted_proof(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fault: str
+) -> None:
+    """The footer says 1.0 only because of this refusal. A release of the machinery that drops it must fail here."""
+    import base64
+
+    from lu_machinery.api import page_history
+    from lu_machinery.ops import page_proof
+
+    page = "a1/lesson-98"
+    _first_lesson(tmp_path)
+    record = versions.teacher.record_path(page, tmp_path)
+    if fault == "missing":
+        record.unlink()
+    elif fault == "foreign":
+        _write(record, json.dumps({"page": "a1/lesson-97", "fingerprint": "a" * 64}))
+    else:  # The record names readings that no finished run gave.
+        _write(record, json.dumps({"page": page, "fingerprint": "a" * 64}))
+    base, head = "a" * 40, "b" * 40
+    lesson = "site/src/data/a1/lessons/lesson-98/lesson.ts"
+    answers = {
+        "commits/main": {"sha": head},
+        "deployments?environment=github-pages&per_page=100": [{"id": 1, "sha": base}],
+        "deployments/1/statuses?per_page=100": [{"state": "success"}],
+        f"compare/{base}...{head}?per_page=1": {"status": "ahead", "files": [{"filename": lesson, "status": "added"}]},
+    }
+
+    def get(endpoint: str) -> object:
+        if endpoint.startswith("contents/"):
+            path, _, ref = endpoint.removeprefix("contents/").partition("?ref=")
+            file = tmp_path / path
+            if ref != head or not file.is_file():
+                return None
+            data = file.read_bytes()
+            return {"encoding": "base64", "size": len(data), "content": base64.b64encode(data).decode()}
+        return answers[endpoint]
+
+    saved = []
+    monkeypatch.setattr(page_proof, "github", lambda *_: get)
+    monkeypatch.setattr(page_proof, "batch_state_dir", lambda: tmp_path / "state")
+    monkeypatch.setattr(page_history, "add", lambda *_, publication=None, **__: saved.append(publication))
+    proved, refusal = page_proof.publication(None, tmp_path, {})
+    assert proved is None and refusal and refusal.startswith(page), refusal
+    assert [result["verdict"] for result in saved] != ["proved"]

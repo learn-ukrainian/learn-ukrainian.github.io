@@ -1,0 +1,24 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/meletii-smotrytskyi",
+  "selected": {
+    "version": "1.0",
+    "date": "2026-12-28",
+    "change": "Уточнили текст і примітки до джерел.",
+    "sha256": "ce819390c759e2eeaccbfea4d2285a3af53e6d50f113ca54546e266dcbd5ae52",
+    "proof": {
+      "head": "c58e033bcfc975c896644dff63e060512c13b41a",
+      "sha256": "aeaadca5d8332baef1fcda981c9cea220ccd125bebcd4854250beb22c61d5920",
+      "inputs_sha256": "aee4f37e6ed429e0a6046f0cd7fa02ececf2eb2c2f3507862b3a60fbb66b809f"
+    }
+  },
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "5dc3b9cfe1c95b14d44ca281f412f6d5a4a23e09d1b7229095e31ee4b1022aaa",
+      "state": "former"
+    }
+  ]
+}

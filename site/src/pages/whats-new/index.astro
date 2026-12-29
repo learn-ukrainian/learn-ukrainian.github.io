@@ -11,6 +11,8 @@ const news = loadNews();
 const section = { name: chrome.uk['nav.whatsNew'], href: newsPath };
 const languages = ['uk', 'en'] as const;
 const categories = {
+  a1: { uk: 'A1', en: 'A1' },
+  history: { uk: chrome.uk['level.hist.name'], en: chrome.en['level.hist.name'] },
   biography: { uk: 'Життєпис', en: 'Biography' },
   collection: { uk: 'Збірка', en: 'Collection' },
   section: { uk: 'Розділ курсу', en: 'Course section' },
@@ -24,6 +26,17 @@ const dates = {
 function displayDate(instant: string, lang: keyof typeof dates) {
   return dates[lang].formatToParts(Date.parse(instant))
     .filter(part => part.type !== 'literal').map(part => part.value).join(' ');
+}
+// Keep Atom order, even when a life or a correction falls between lesson releases.
+const groups: (typeof news)[] = [];
+for (const item of news) {
+  const last = groups.at(-1);
+  if ((item.kind === 'a1' || item.kind === 'history') && last?.[0].kind === item.kind &&
+      displayDate(last[0].published, 'uk') === displayDate(item.published, 'uk')) {
+    last.push(item);
+  } else {
+    groups.push([item]);
+  }
 }
 ---
 <TrailPostShell title={section.name} section={section}>
@@ -41,8 +54,9 @@ function displayDate(instant: string, lang: keyof typeof dates) {
       <span lang="en"><small>English</small>{chrome.en['nav.whatsNew']}</span>
     </h1>
     <ol role="list">
-      {news.map(item => (
-        <li>
+      {groups.map(group => (
+        <li class:list={{ batch: group.length > 1 }}>
+          {group.map(item => (
           <article id={item.id} data-era={item.era} aria-labelledby={item.id + '-uk ' + item.id + '-en'}>
             {languages.map(lang => (
               <div lang={lang}>
@@ -52,22 +66,23 @@ function displayDate(instant: string, lang: keyof typeof dates) {
                       <time datetime={item.published}>{displayDate(item.published, lang)}</time>
                     </a>
                     <b aria-hidden="true">·</b>
-                    <span>{categories[item.kind][lang]} {lang === 'en' && <i>in Ukrainian</i>}</span>
+                    <span>{categories[item.kind][lang]} {lang === 'en' && item.kind !== 'a1' && <i>in Ukrainian</i>}</span>
                   </div>
                   <h2 id={item.id + '-' + lang}>
-                    <a href={item.href} hreflang="uk">{lang === 'uk' ? item.uk_title : item.en_title}<span aria-hidden="true">&nbsp;→</span></a>
+                    <a href={item.href} hreflang={item.kind === 'a1' ? 'en' : 'uk'}>{lang === 'uk' ? item.uk_title : item.en_title}<span aria-hidden="true">&nbsp;→</span></a>
                   </h2>
                 </div>
                 <p>{item[lang]}</p>
               </div>
             ))}
-            {item.opening && <img class="portrait" alt="" src={item.href + item.opening.file + '.webp'}
-              srcset={item.href + item.opening.file + '@2x.webp 2x'} />}
+            {item.opening && <img class="portrait" alt="" src={newsPath + 'portrait/' + item.id + '.webp'}
+              width="240" height="300" loading="lazy" />}
             {item.id === 'collection-bio' && <>
               <img class="portrait book day" src={day} alt="" />
               <img class="portrait book night" src={night} alt="" />
             </>}
           </article>
+          ))}
         </li>
       ))}
     </ol>
@@ -105,7 +120,13 @@ function displayDate(instant: string, lang: keyof typeof dates) {
   .meta a:hover,h2 a:hover {text-decoration:underline}
   h2 span {font:400 .76em/1 var(--sans);white-space:nowrap}
   article p {margin:0;text-wrap:pretty}
-  .portrait {grid-area:1/2;width:80%;max-width:7rem;aspect-ratio:4/5;object-fit:cover;object-position:50% 24%;border-radius:50% 50% .4rem .4rem / 33% 33% .4rem .4rem;outline:1px solid var(--rule);outline-offset:4px;justify-self:center}
+  .batch {padding:.65rem 0;border-bottom:1px solid var(--rule)}
+  .batch article {grid-template-columns:minmax(0,2fr) minmax(0,3fr);border:0;padding:.58rem 0;align-items:start}
+  .batch article>div[lang=en] {grid-column:2}
+  .batch h2 {font-size:1.32rem;margin:.15rem 0}
+  .batch p {font-size:.96rem;line-height:1.45}
+  .batch article+article:not(:focus-within,:target) .meta {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .portrait {grid-area:1/2;width:80%;max-width:7rem;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 24%;border-radius:50% 50% .4rem .4rem / 33% 33% .4rem .4rem;outline:1px solid var(--rule);outline-offset:4px;justify-self:center}
   .book {width:100%;aspect-ratio:3/2;border-radius:50% 50% .45rem .45rem / 16% 16% .45rem .45rem}
   .night,:global([data-theme=dark]) .day {display:none}
   :global([data-theme=dark]) .night {display:block}
@@ -133,6 +154,14 @@ function displayDate(instant: string, lang: keyof typeof dates) {
     h2 {font-size:min(clamp(1.55rem,5.6vw,1.9rem),11.5cqi);margin:.3rem 0}
     .meta {gap:.15rem .45rem;font-size:.8rem}
     .meta span {font-size:.69rem}
+    .batch article {display:block;padding:.85rem 0}
+    .batch article+article {border-top:1px dotted var(--rule)}
+    .batch article>div[lang=uk] {display:block}
+    .batch article>div[lang=uk] p {margin:0}
+    .batch article>div[lang=en] {margin-top:.55rem;padding-left:.75rem}
+    .batch article>div[lang=en] .meta span {flex-basis:auto}
+    .batch article>div[lang=en] .meta b {display:inline}
+    .batch h2 {font-size:1.18rem}
   }
   @media(max-width:350px) {
     .wrap {width:calc(100% - 1.8rem)}

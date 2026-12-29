@@ -1,0 +1,24 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-04",
+  "selected": {
+    "version": "1.1",
+    "date": "2026-12-28",
+    "change": "Two new conversations, and every line has its own sound before the whole is played.",
+    "sha256": "e2e98f8be8bc7d2ae96afaf90eac2600b44dd635bbff96b624774c076cb7c86c",
+    "proof": {
+      "head": "ce84ab937324837188e1341f6a7a0a574de78074",
+      "sha256": "76989292a6bbb8b831d5810ff96da4141ccd231b0f0302578b1e13c6d2231749",
+      "inputs_sha256": "95c686a127f939b0a37459d8219c71f314206a6b83bb43d013d795cc1832ec3d"
+    }
+  },
+  "kept": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "First version of the lesson.",
+      "sha256": "27a0d2ee36b97cbbb0e43572fe8c5ec9ce3089920b8ca47a5eaee24934864dda",
+      "state": "former"
+    }
+  ]
+}

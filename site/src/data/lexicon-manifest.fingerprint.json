@@ -327,7 +327,7 @@
       },
       {
         "path": "scripts/lexicon/source_attribution.py",
-        "sha256": "da55a1adc1c9eaa3d0826ec6317824216d4bb6774cc42ae9b5ee4b4df24bc14f"
+        "sha256": "9cc0786a884b0c0f5f05354e9e7b3f2753fa57caf860bfc1fe93359c3a48dfda"
       },
       {
         "path": "scripts/lexicon/source_heteronyms.py",

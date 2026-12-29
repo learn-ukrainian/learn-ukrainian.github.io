@@ -82,6 +82,10 @@ def plain(text: str) -> str:
     return text.replace(ACUTE, "").lower()
 
 
+def letter_cards(page: Page) -> list[dict[str, Any]]:
+    return [card for part in page.components if part.name == "LetterGrid" for card in part.props["letters"]]
+
+
 def _decode(value: Any) -> Any:
     """Astro writes each property as [type, value]; 0 is a plain value or an object, 1 is a list."""
     kind, content = value[0], value[1] if len(value) > 1 else None
@@ -134,7 +138,8 @@ def read_page(path: Path, lesson: int) -> Page:
         page.passage = []
     place, exercise, level = "top of the page", None, 0
     for tag in main.find_all(True):
-        if tag.find_parent("astro-island"):
+        # Match teacher_read's lesson boundary, but keep the navigation in page.soup for link checks.
+        if tag.find_parent("astro-island") or tag.css.match("nav.lesson-next-prev, nav.lesson-next-prev *"):
             continue
         if tag.name in HEADINGS:
             place = _clean(tag.get_text())

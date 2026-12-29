@@ -34,9 +34,9 @@ which order and with which proof, stands in [`life.json`](../../plans/workflow/l
    pack*. Each claim in it has a number, the exact words of its source (at most 25 words per excerpt), the page and a
    link, and is marked as fact, dispute, guess or legend. The collector opens the single draft pull request with the
    first ten claims and pushes after each part. Page numbers, names and titles are looked up here, once, in the opened
-   source. A mistake found later is corrected everywhere at the same time. The collector then goes back to 30 random
-   claims. Another model reads the pack too, but not always: by 2026-12-24 it had read 16 of 26 packs, and
-   not yet the newest ones. (Example: [#14294](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14294).)
+   source. Until the page is public, a mistake found later is corrected everywhere at the same time. The collector then
+   goes back to 30 random claims. Another model reads the pack too, but not always: by 2026-12-24 it had read 16 of 26
+   packs, and not yet the newest ones. (Example: [#14294](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14294).)
 2. **Scenes and first text.** The first writer lists every scene in the pack that could carry the story, at least
    20, and decides which come in. Then this writer tells the life and compares each sentence with the pack in a
    table. (Example: [#14400](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14400), 55 scenes and 303 sentences.)
@@ -70,8 +70,27 @@ which order and with which proof, stands in [`life.json`](../../plans/workflow/l
 10. **Publication.** The pull request of the page itself sets `published` and puts the person into `series.json`, before the
     review of step 9. A page that already landed hidden gets one small publication pull request with a fresh review. The
     records of step 6 and step 8 come with it, and CI refuses a public page or a changed learner text without them. The
-    project's coordinating model publishes it and looks at the live page. A correction of a public life goes through steps 6 to 9 for what changed, and keeps its date and its place in the series. A real
-    fault holds back its own page, not the others.
+    project's coordinating model publishes it and looks at the live page. After that, the page
+    [stays as it is](#an-accepted-biography-stays-as-it-is). A real fault holds back its own page, not the others.
+
+### An accepted biography stays as it is
+
+A biography is accepted when it has passed step 9 and is public. The outside reader review is the teacher reading of
+step 8. It runs once, before acceptance. Reading again what was repaired in that step is part of it.
+
+After that, a change to the biography needs the operator's decision, and so does another review of it. The same holds for
+every accepted page. A reported error, even a proven one, does not permit the change by itself.
+
+- **A decision already given counts.** Now this is [#14751](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14751)
+  for the 57 pages on the news list. Link the decision in the pull request.
+- **A reviewed fix is then published** without a second approval.
+- **A page that is technically broken** (a dead button, a page that does not load) may be repaired at once by the lead of
+  the area, who reports it.
+
+The repair changes nothing else, and the page keeps its date and its place in the series.
+[Repair a Public Page](../runbooks/repair-page.md#3-repeat-what-the-repair-made-old) lists the records that CI needs. If
+a new teacher reading is among them, do not start it on your own: stop and ask the coordinator, unless the decision
+already allows it. Whatever a checker names elsewhere on the page is a new change and needs a decision too.
 
 ### What both writers keep to
 
@@ -148,8 +167,9 @@ Newest first.
 
 | Date | What changed | Why | Pull request |
 | --- | --- | --- | --- |
+| 2026-12-28 | The outside reader review runs once, before a biography is accepted; an [accepted biography stays as it is](#an-accepted-biography-stays-as-it-is) unless the operator decides a change. This ends the reading of public pages from 2026-12-21 | Every correction started the next review. Two biographies took about 60 tasks that way | [#14216](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14216) |
 | 2026-12-25 | One branch and one pull request per page from the collector's first ten claims to publication ([One Page, One Pull Request](../runbooks/one-page-one-pull-request.md)); excerpts capped at 25 words | Opening separate PRs for the source pack, first text, and finished page tripled the open-PR pile, and a 40-minute collector run without incremental pushes lost its work when stopped by the provider | [#14271](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14271) |
-| 2026-12-24 | Each life or lesson gets its own rhythm; the model page sets only the parts and the depth | On each of the 25 public lives a sentence has on average about 8 to 12 words. One life reads well, but ten in a row may sound like one voice. In all 16 lives of which we compared both texts, the second edit had made the sentences shorter, by about one word on average | [#14454](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14454) |
+| 2026-12-24 | Each life or lesson gets its own rhythm; the model page sets only the parts and the depth | On each of the 25 public lives a sentence has on average about 8 to 12 words. One life reads well, but ten in a row may sound like one voice. In 15 of the 16 lives of which we compared both texts, the second edit had made the sentences shorter, by about one word on average | [#14454](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14454) |
 | 2026-12-24 | The second writer records the source of every added or changed fact before building the page, and both orders stand in the repository | In six pages with 90 faults, the second edit brought 47: 2.4 per 1,000 new words, against 0.4 in the first text. Its order asked for more scenes, but not for a recorded check | [#14439](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14439), [#14454](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14454) |
 | 2026-12-24 | Two models from different companies compare every statement, not one | One model alone misses about a quarter of the faults | [#14439](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14439) |
 | 2026-12-24 | Page numbers, names and titles are looked up once, when the source is collected | 28 of the 90 faults were wrong pages or references | [#14439](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14439) |

@@ -458,14 +458,19 @@ test.describe('isolated static rendering of the same routes with published recor
             const images = page.locator('main img');
             await expect(images).toHaveCount(first ? 4 : 2);
             for (const image of await images.all()) {
-              await expect(image).toHaveAttribute('loading', 'lazy');
+              const cover = await image.evaluate((img) => !!img.closest('.front'));
+              await expect(image).toHaveAttribute('loading', cover ? 'eager' : 'lazy');
+              if (cover) await expect(image).toHaveAttribute('fetchpriority', 'high');
               await expect(image).toHaveAttribute('srcset', /\.webp 1x, .+@2x\.webp 2x/);
               await image.scrollIntoViewIfNeeded();
               await image.evaluate((img: HTMLImageElement) => img.decode());
               expect(
-                await image.evaluate(
-                  (img: HTMLImageElement) => img.naturalWidth === Number(img.getAttribute('width')),
-                ),
+                await image.evaluate((img: HTMLImageElement) => {
+                  const original = Number(img.getAttribute('width'));
+                  const small = !!img.closest('.front') && innerWidth <= 760 && original > 360;
+                  const expected = small ? '/covers' + location.pathname.slice(0, -1) + '.webp' : new URL(img.src).pathname;
+                  return new URL(img.currentSrc).pathname === expected && img.naturalWidth === (small ? 360 : original);
+                }),
               ).toBe(true);
             }
             await page.locator('#remember').check();
