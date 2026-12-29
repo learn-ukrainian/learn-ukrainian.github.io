@@ -169,7 +169,8 @@ def _nameless_table(page: Page) -> Iterator[tuple[str, list[Turn]]]:
         texts = [cell.get_text() for cell in lines]
         if table.find("th") or not EXERCISE.match(place) or not all(map(_is_line, texts)):
             continue
-        if len({"?" in text for text in texts}) == 2:
+        same_words = len({_letters(text) for text in texts}) == 1  # one sentence with different final marks
+        if not same_words and len({"?" in text for text in texts}) == 2:
             yield place, [Turn("", c.get_text(), tuple(str(b["data-say"]) for b in c.select("button[data-say]")), c) for c in lines]
 
 
