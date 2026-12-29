@@ -57,7 +57,8 @@ COMPUTER = "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0"
 GEMINI = "https://ai.google.dev/gemini-api/docs/speech-generation"
 COMPUTER_SOURCES = (COMPUTER, GEMINI)
 GOOGLE_VOICES = tuple(
-    f"computer-{name}" for name in ("Achird", "Gacrux", "Leda", "Puck", "Sulafat", "Umbriel", "Zephyr")
+    f"computer-{name}"
+    for name in ("Achernar", "Achird", "Aoede", "Autonoe", "Gacrux", "Laomedeia", "Leda", "Puck", "Sulafat", "Umbriel", "Zephyr")
 )
 NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
 MOST_SILENT = 5  # such words in one lesson
@@ -881,6 +882,27 @@ def listen_digest_key(sha256: str, word: str) -> tuple[str, str]:
     return sha256.strip().lower(), normalized
 
 
+def edits(one: str, two: str) -> int:
+    """How many letters must be changed, added or taken away to make ``two`` out of ``one``."""
+    row = list(range(len(two) + 1))
+    for i, x in enumerate(one, 1):
+        before, row[0] = row[0], i
+        for j, y in enumerate(two, 1):
+            before, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, before + (x != y))
+    return row[-1]
+
+
+def missing_words(expected: list[str], heard: str) -> list[str]:
+    """Words without which the text fits better to what was heard. Two words that run together, or one swallowed
+    letter, are no missing word: ``vowels.judge`` weighs the letters."""
+    whole = edits("".join(expected), heard)
+    return [
+        word
+        for i, word in enumerate(expected)
+        if len(word) >= 2 and edits("".join(expected[:i] + expected[i + 1 :]), heard) < whole
+    ]
+
+
 def prescreen_faults(
     fact: dict[str, Any],
     middle: float,
@@ -912,12 +934,15 @@ def prescreen_faults(
         heard_words = vowels.letters(fact["said"]).split()
         heard_joined = "".join(heard_words)
         already_settled = fact.get("listened") is True and named_listener(fact.get("listener"))
+        # Here a row counts whatever its numbers are: they weigh letters, not whole words.
+        proven = vowels.MISHEARD_SOUND.get(str(fact.get("sha256"))) == (" ".join(expected_words), " ".join(heard_words))
         if (
             len(expected_words) >= 2
             and len(heard_words) < len(expected_words)
-            and any(token not in heard_joined for token in expected_words if len(token) >= 2)
+            and missing_words(expected_words, heard_joined)
             and not vowels.misheard_sound(vowels.letters(word), fact)
             and not already_settled
+            and not proven
             and not stops
         ):
             faults.append(
