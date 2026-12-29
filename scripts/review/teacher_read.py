@@ -5906,6 +5906,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
             completed: dict[str, tuple[str | None, str | None]] = {}
             must_count = args.teacher_must_count
             story = _is_story_page(args.page)
+            stale_story_read = False
             nothing_repaired_flag: bool | None = False if story else None
             if sound_sha is not None:
                 completed["sound"] = (content.fingerprint, sound_sha)
@@ -5927,8 +5928,9 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                                 completed[sid] = (rec_fp, None)
                     if story:
                         # A count alone cannot prove who read the page or whether every named part answered.
+                        stale_story_read = rec_fp != content.fingerprint
                         nothing_repaired_flag = (
-                            must_count in (None, 0) and _nothing_repaired(args.page, rec_data)
+                            not stale_story_read and must_count in (None, 0) and _nothing_repaired(args.page, rec_data)
                             and "writer" in rec_data and "editor" in rec_data
                             and not validate_record_data(args.page, rec_data)
                             and not _check_stand_in_teacher(args.page, rec_data, root)
@@ -5948,6 +5950,11 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                             str(pair[0]) if pair[0] is not None else None,
                             str(pair[1]) if pair[1] is not None else None,
                         )
+            # Repairs check for the presence of a reading, so discard stale evidence after merging completions.
+            if story and "teacher_read" in completed and (
+                stale_story_read or normalize_fingerprint(completed["teacher_read"][0]) != content.fingerprint
+            ):
+                del completed["teacher_read"]
             decision = step_decision(
                 args.step,
                 page=args.page,
@@ -5958,13 +5965,16 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 nothing_repaired=nothing_repaired_flag,
                 root=root,
             )
+            reason = decision.reason
+            if stale_story_read and {"teacher_read", "teacher_reread"}.intersection(decision.missing):
+                reason = f"{args.page} needs a teacher reading of the revised text."
             print(
                 json.dumps(
                     {
                         "page": args.page,
                         "step": args.step,
                         "action": decision.action,
-                        "reason": decision.reason,
+                        "reason": reason,
                         "missing": list(decision.missing),
                         "fingerprint": content.fingerprint,
                         "sound_sha256": sound_sha,

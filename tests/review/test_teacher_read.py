@@ -614,6 +614,21 @@ def _settle_lesson(root: Path, number: int, hour: int, *, owner_approved: bool =
     return path
 
 
+def test_a1_still_accepts_a_current_completion_after_a_text_change(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Applying the story record check to A1 would discard a newly completed teacher reading."""
+    page = "a1/lesson-04"
+    dist = _real_a1_lesson(tmp_path, 4)
+    _settle_lesson(tmp_path, 4, 11)
+    _write_a1_lesson(tmp_path, dist, 4, heading="Revised heading")
+    current = tr.extract_page_content(page, root=tmp_path).fingerprint
+    completed = tmp_path / "completed.json"
+    completed.write_text(json.dumps({"teacher_read": [current, None]}))
+    code = tr.main(["check-step", page, "--step", "teacher_read", "--completed-json", str(completed)], root=tmp_path)
+    assert code == 0 and json.loads(capsys.readouterr().out)["action"] == "skip"
+
+
 def test_a1_workflow_cannot_omit_an_agreed_step_or_its_prerequisite() -> None:
     """A missing step or disconnected dependency lets an incomplete lesson reach publication."""
     steps = json.loads(tr.workflow_path_for_page("a1/lesson-01").read_text())["steps"]

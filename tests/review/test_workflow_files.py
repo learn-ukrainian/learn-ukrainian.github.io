@@ -284,6 +284,52 @@ def test_only_a_clean_first_teacher_reading_counts_as_the_rereading(
             assert code == 0 and decision["action"] == action
 
 
+@pytest.mark.parametrize(("step", "missing"), [
+    ("teacher_read", "source_check"),
+    ("teacher_repairs", "teacher_read"),
+    ("teacher_reread", "teacher_read"),
+    ("final_read", "teacher_reread"),
+])
+def test_completed_json_cannot_transfer_a_clean_reading_to_revised_text(
+    tmp_path: Path, route: str, step: str, missing: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A claimed current digest can make an old clean reading unlock the revised page."""
+    page = f"{route}/story"
+    published = "2026-12-26T04:00:00Z"
+    _base(tmp_path, page, published=published)
+    _record(tmp_path, page, **VALID_ROLES, step_timestamps={"teacher_read": "2026-12-26T05:00:00Z"})
+    # Changing a history title also changes the plan, masking a stale text fingerprint.
+    source = tr.story_source_path(page, tmp_path)
+    source.write_text(json.dumps({**json.loads(source.read_text()), "text": "Another sentence."}))
+    current = tr.extract_page_content(page, root=tmp_path).fingerprint
+    completed = tmp_path / "completed.json"
+    completed.write_text(json.dumps({"teacher_read": [current, None]}))
+    code = tr.main(["check-step", page, "--step", step, "--completed-json", str(completed)], root=tmp_path)
+    decision = json.loads(capsys.readouterr().out)
+    assert (code, decision["action"]) == (1, "wait")
+    assert missing in decision["missing"]
+
+
+@pytest.mark.parametrize("source", ["record", "completed-json"])
+def test_repairs_cannot_start_from_a_stale_reading(
+    tmp_path: Path, route: str, source: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Checking only for the presence of teacher_read lets repairs run on unread text."""
+    page = f"{route}/story"
+    published = "2026-12-26T04:00:00Z"
+    _base(tmp_path, page, published=published)
+    args = ["check-step", page, "--step", "teacher_repairs"]
+    if source == "record":
+        _record(tmp_path, page, **VALID_ROLES, step_timestamps={"teacher_read": "2026-12-26T05:00:00Z"})
+    else:
+        completed = tmp_path / "completed.json"
+        completed.write_text(json.dumps({"teacher_read": [tr.extract_page_content(page, root=tmp_path).fingerprint, None]}))
+        args.extend(["--completed-json", str(completed)])
+    _page(tmp_path, page, title="Revised story", published=published)
+    code = tr.main(args, root=tmp_path)
+    assert code == 1 and "teacher_read" in json.loads(capsys.readouterr().out)["missing"]
+
+
 @pytest.mark.parametrize("count", [0, 1])
 def test_must_count_cannot_replace_or_contradict_the_reading(
     tmp_path: Path, route: str, count: int, capsys: pytest.CaptureFixture[str]
