@@ -58,7 +58,7 @@ The pipeline no longer auto-creates GH issues for review passes. Review artifact
 
 ### Track health
 ```bash
-.venv/bin/python scripts/manifest_utils.py level a1
+.venv/bin/python scripts/manifest_utils.py level a2
 ```
 
 ---
