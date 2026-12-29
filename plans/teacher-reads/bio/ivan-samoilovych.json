@@ -31,5 +31,6 @@
   },
   "task": [
     "hist14-teach-samoilovych"
-  ]
+  ],
+  "reviewer": "gemini-4-neon"
 }

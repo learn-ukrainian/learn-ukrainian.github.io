@@ -5,7 +5,7 @@ First version: GPT-6.3 Astra (PR #14564). Source pack: PR #14551. Second editor 
 Writer: gpt-6.3-astra
 Editor: claude-opus-5-6
 
-`draft.md` and the page are generated from the same text, so they say the same. Every changed fact stands beside the exact words of its source in `additions.md`. `scenes.md` and `fact-check.md` are unchanged.
+`draft.md` and the page are generated from the same text, so they say the same. Every changed fact stands beside the exact words of its source in `additions.md`. The scene list is unchanged. The new word notes follow the original check in `fact-check.md`.
 
 ## Share of the first version kept
 
@@ -61,4 +61,8 @@ Three names of the conspirators of 1672 that never come back, the three blows of
 
 Nine chapters, 86 paragraphs, 3,299 words, 24 map stops on three maps, 55 word cards, 27 dates, 9 pictures with the cover, 6 events in the world, 11 disputed points and 6 open questions. There are more than twelve stops because the army went to Chyhyryn five times, and because the road ends in Tobolsk.
 
-The entry has `"published": false` and is not in `series.json`.
+The first draft was hidden. The publication branch includes it in `series.json`.
+
+## 29 December 2026
+
+Paragraphs 21 and 32 now open word cards. The quoted «протопоп» appears only in the family list, so its card opens there. The two city names are linked in paragraph 56. The notes on the carts and the steppe explain the chronicler’s words. The date of the accusation follows paragraph 69.

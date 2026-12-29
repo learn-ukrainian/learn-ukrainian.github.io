@@ -1,6 +1,6 @@
 # Demian Mnohohrishnyi: what the second edition changed
 
-GPT-6.3 Astra wrote the first text (draft PR #14566) from the source pack in PR #14549. Claude Opus 5.6 wrote this second edition. The order of the story, its chapter titles (one now has a longer name) and most of its scenes are Astra's. `scenes.md` and `fact-check.md` are unchanged and describe the first text.
+GPT-6.3 Astra wrote the first text (draft PR #14566) from the source pack in PR #14549. Claude Opus 5.6 wrote this second edition. The order of the story, its chapter titles (one now has a longer name) and most of its scenes are Astra's. `scenes.md` describes the first text. The new word notes follow the original check in `fact-check.md`.
 
 Writer: gpt-6.3-astra
 Editor: claude-opus-5-6
@@ -88,3 +88,7 @@ The next comparison caught a superscript note number inside Velychko’s words a
 The scene list preserves decisions made before the full texts were opened. In scene 46 the excerpt left the speaker uncertain. The full page of Borysenko, p. 343, attributes both accusations to the officers. In scene 52 the cart and carriage belong to different sources and the story now names both. The family names and the title of the priest in scenes 12, 35 and 39 follow the encyclopedia and Dzyra in the narrative. Historical variants remain in attributed quotations.
 
 The last comparison found that the caption of the view of Sedniv called both officers colonels, though Hvyntivka was a former one. The caption now names them. In paragraph 11 the chronicler’s words follow a verb that fits their case.
+
+## 29 December 2026
+
+The first mentions of «волості» and «страти» open their cards in paragraphs 33 and 72. Paragraph 4 distinguishes the collective noun from the plural. Three new cards explain social status and money. The card for «піддячий» stands on its own. The story and dates are unchanged.

@@ -31,5 +31,6 @@
   },
   "task": [
     "hist14-teach-mnohohrishnyi"
-  ]
+  ],
+  "reviewer": "gemini-4-neon"
 }
