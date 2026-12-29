@@ -1,6 +1,6 @@
 # Кирило Розумовський: source pack
 
-Це не життєпис, а матеріал для нього. Тут 135 пронумерованих тверджень: фактів — 110, легенд — 6, суперечок — 11, здогадів істориків — 8. Кожне має уривок, сторінку (якщо видання має сторінки) й посилання.
+Це не життєпис, а матеріал для нього. Тут 135 пронумерованих тверджень: фактів — 111, легенд — 6, суперечок — 10, здогадів істориків — 8. Кожне має уривок, сторінку (якщо видання має сторінки) й посилання.
 
 **Як позначено твердження**
 
@@ -30,6 +30,8 @@
 | Ковальов 2026 | Євген Ковальов, «Причинок до історії університету, проєктованого для Батурина за часів гетьманування Кирила Розумовського: привілей 1762 року», «Київські історичні студії», № 1 (22), 2026, с. 95–102. [Ковальов 2026](https://www.istorstudio.kubg.edu.ua/index.php/journal/article/download/461/590/1222) | Історик. Надрукував чернетку привілею на університет, якої Путро й Дзюба не знали. |
 | Фурсова 2022 | Юлія Фурсова, «До питання про гастрономічні уподобання гетьмана Кирила Розумовського», «Ніжинська старовина», вип. 30 (33), 2022, с. 164–169. [Фурсова 2022](https://file.lib.in.ua/pdf/fursova-yuliia-do-pytannia-pro-hastronomichni-upodobannia-hetmana-kyryla-rozumovskoho.pdf) | Дослідниця з Батурина. Кухня й платня за рахунками двору. |
 
+У другій редакції до тверджень додано короткі уривки з тих самих праць. Номери збережено. Звірка наприкінці стосується першої редакції.
+
 ## Claims
 
 ### Birth and family
@@ -41,6 +43,12 @@
 > «народився, імовірно, 18 березня 1728 р. (за іншими даними 1724 р.)» — [Дзюба 2010, с. 62](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=1)
 >
 > «29(18).03.1728, за ін. даними, у 1724» — [ЕІУ, Розумовський](https://history.org.ua/?termin=Rozumovskyj_K)
+>
+> «Як засвідчує власноручна записка Кирила Розумовського» — [Путро 2008, с. 43](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=43)
+>
+> «Григорович (29(18).03.1728, за ін. даними, у 1724 – 15(03).01.1803) – останній гетьман України (1750 –64)» — [ЕІУ, Розумовський](https://history.org.ua/?termin=Rozumovskyj_K)
+>
+> «Путро Олексій Іванович ГЕТЬМАН КИРИЛО РОЗУМОВСЬКИЙ ТА ЙОГО ДОБА» — [Путро 2008, с. 240](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=240)
 
 **2. Здогад історика.** Чому біографи пишуть 1728 рік, Путро пояснює так: вони повірили напису на могильному камені в Батурині. Сам напис він уважає помилковим.
 
@@ -77,6 +85,10 @@
 > «Цей міф ніким не сприймався всерйоз, з нього підсміювалися й самі графи — Олексій та його молодший брат Кирило» — [Дзюба 2010, с. 62](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=1)
 >
 > «походження Р. було широко відоме та й ніколи не приховувалося самими представниками роду» — [ЕІУ, Розумовські](https://history.org.ua/?termin=Rozumovski_rid)
+>
+> «Мануїл Козачинський. Він видав у 1745 р. твір під назвою “Філософія Аристотелева”» — [Дзюба 2010, с. 62](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=1)
+>
+> «Козачинський мусив виводити походження їх від давніх і славних предків, якими стали князі Рожинські» — [Дзюба 2010, с. 62](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=1)
 
 ### Brother Oleksii
 
@@ -91,6 +103,10 @@
 > «Вишневський запросив його до Петербурга співати в придворному хорі» — [Путро 2008, с. 31](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=31)
 >
 > «рятуючись від гніву (за читання книг) завжди підпитого батька – лемешівського козака Грицька Розума, Олексій остаточно втік з дому» — [Путро 2008, с. 31](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=31)
+>
+> «Олексій потрапив до придворного хору в Петербурзі, куди привіз його полковник Федір Вишневський. Останній, повертаючись з Угорщини» — [Путро 2008, с. 31](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=31)
+>
+> «Олексій одразу ж зголосився» — [Путро 2008, с. 31](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=31)
 
 **10. Факт.** Олексій став фаворитом цесарівни Єлизавети. Утративши голос, він був деякий час бандуристом, а потім управителем її маєтків.
 
@@ -103,10 +119,14 @@
 > «це документально не підтверджено» — [Дзюба 2010, с. 63](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2)
 >
 > «із 1742 – морганатичний чоловік рос. імп. Єлизавети Петрівни» — [ЕІУ, Розумовські](https://history.org.ua/?termin=Rozumovski_rid)
+>
+> «ходили чутки, що 1742 року імператриця Єлизавета й О. Розумовський таємно обвінчалися, але це документально не підтверджено» — [Дзюба 2010, с. 63](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2)
 
 **12. Легенда.** За переказами, Олексій відповів на чин фельдмаршала жартом: царицина ласка не зробить з нього навіть порядного полковника.
 
 > «ти можеш назвати мене фельдмаршалом, але ніколи не зробиш з мене навіть порядного полковника. Сміх, та й годі!» — [Путро 2008, с. 36](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=36)
+>
+> «За переказами, сам О. Розумовський досить іронічно поставився до такого царського подарунка, промовивши начебто такі слова» — [Путро 2008, с. 36](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=36)
 
 ### Down from the tree
 
@@ -117,16 +137,26 @@
 > «Но Кирилла, будучи уже взрослым» — [Путро 2008, с. 43](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=43)
 >
 > «Так как его образование началось с 18ти летнего возраста» — [Путро 2008, с. 43](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=43)
+>
+> «близького знайомого Кирила Розумовського – графа Федора Головкіна, що міститься в його спогадах» — [Путро 2008, с. 43](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=43)
+>
+> «Я от него (К. Розумовського – О.П.) лично узнал нижеследующие подробности» — [Путро 2008, с. 43](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=43)
+>
+> «послал к нему офицера который должен был его привезти с собой» — [Путро 2008, с. 43](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=43)
 
 **14. Факт.** 1742 року, після вступу Єлизавети на престол, брат наказав привезти Кирила до столиці. Там його навчали кращі тогочасні педагоги.
 
 > «за розпорядженням його старшого брата, був відвезений до російської столиці. Тут він під керівництвом кращих тогочасних педагогів і вихователів вдосконалював свою освіту» — [Путро 2008, с. 44](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=44)
+>
+> «Тільки в 1742 році, після вступу на престол Єлизавети Петрівни, 18-річний Кирило, за розпорядженням його старшого брата» — [Путро 2008, с. 44](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=44)
 
 **15. Факт.** Головкін змалював його дорослим: майже сажень на зріст, чудово збудований, риси радше приємні, ніж гарні, щось дике в манерах і щось східне в поставі.
 
 > «почти саженного роста и великолепно сложен, с чертами лица более приятными, чем красивыми» — [Путро 2008, с. 45](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=45)
 >
 > «В его манерах было нечто дикое, а в его осанке – нечто восточное» — [Путро 2008, с. 45](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=45)
+>
+> «Зберігся цікавий опис його зовнішності вже вищезгаданим графом Ф. Головкіним» — [Путро 2008, с. 45](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=45)
 
 ### Studies abroad
 
@@ -185,6 +215,8 @@
 > «Кирило Розумовський був призначений президентом Російської Академії наук» — [Путро 2008, с. 46](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=46)
 >
 > «президент Петерб. АН (1745–65)» — [ЕІУ, Розумовський](https://history.org.ua/?termin=Rozumovskyj_K)
+>
+> «одруженням у 1746 році із родичкою цариці Катериною Наришкіною. Того ж року, маючи від роду 22» — [Путро 2008, с. 45](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=45)
 
 **26. Факт.** Через молодість і недосвідченість президента установою насправді керував його вихователь Теплов. Перші чотири президенти були німецького походження, а перед Розумовським місце п’ять років стояло порожнє.
 
@@ -199,6 +231,8 @@
 > «слава академії не може бути великою і шляхетною, якщо вона не поєднується з користю» — [Путро 2008, с. 46](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=46)
 >
 > «зажадав, аби академія мала не тільки науковий напрям у своїй діяльності, а й навчальний» — [Путро 2008, с. 46](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=46)
+>
+> «Перший виступ президента Розумовського перед професурою у червні 1746 р.» — [Путро 2008, с. 46](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=46)
 
 **28. Факт.** 1749 року академія дала стипендії двом вихованцям Київської академії, Григорієві Козицькому та Миколі Мотонісу, які вчилися в Лейпцигу. Умовою була довічна служба академії. Декого з українців він узяв до академії сам: згодом писав, що їх прийнято за його власним рішенням. У цьому ряду Дзюба називає Семена Дівовича й Опанаса Лобисевича.
 
@@ -211,6 +245,8 @@
 > «престижним одруженням у 1746 році із родичкою цариці Катериною Наришкіною» — [Путро 2008, с. 45](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=45)
 >
 > «одержавши за нею величезний посаг» — [Дзюба 2010, с. 63](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2)
+>
+> «від шлюбу із троюрідною сестрою імп. Єлизавети Петрівни – Катериною Іванівною Наришкіною (1729–71)» — [ЕІУ, Розумовські](https://history.org.ua/?termin=Rozumovski_rid)
 
 ### The hetmanate is given back
 
@@ -223,30 +259,62 @@
 > «Лише 5 травня 1747 р. вийшов указ Сенату про відновлення гетьманства в Україні» — [Путро 2008, с. 30](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=30)
 >
 > «але саме обрання відкладалося» — [Дзюба 2010, с. 63](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2)
+>
+> «7 серпня 1743 р. подала через О. Розумовського» — [Дзюба 2010, с. 63](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2)
+>
+> «до приїзду імператриці на Лівобережну Україну влітку 1744 р. старшина підготувала петицію» — [Дзюба 2010, с. 63](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2)
+>
+> «депутація від України, яка приїхала на коронування імператриці Єлизавети, як записав у своєму щоденнику Я. Маркович» — [Дзюба 2010, с. 63](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2)
+>
+> «й передала її у Глухові при зустрічі імператриці» — [Дзюба 2010, с. 63](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2)
 
 **31. Факт.** Граф Гендриков прибув до Глухова в січні 1750 року й одразу дав зрозуміти старшині: вибори — формальність, гетьмана вже призначено в Петербурзі.
 
 > «процедуру виборів буде здійснено лише формально, а фактично гетьманом вже призначено в Петербурзі молодшого брата фаворита» — [Путро 2008, с. 37](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=37)
 >
 > «16 січ. 1750 за наказом імп. Єлизавети Петрівни в м. Глухів прибув ген.-майор граф І.Гендриков» — [ЕІУ, Глухівські ради](https://history.org.ua/?termin=Glukhivski_rady)
+>
+> «Прибувши у січні 1750р. до Глухова граф Гендриков одразу ж дав зрозуміти українській старшинській верхівці» — [Путро 2008, с. 37](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=37)
+>
+> «із жалуваною грамотою і вимогою до верхівки старшини підписати "Прошення" про обрання гетьманом К.Розумовського» — [ЕІУ, Глухівські ради](https://history.org.ua/?termin=Glukhivski_rady)
 
 ### Election of an absent man
 
 **32. Факт.** 22 лютого 1750 року в Глухові зранку пролунали гарматні постріли. На площі зібрався великий натовп, навколо стали козацькі полки.
 
 > «З самого ранку за гарматними пострілами, що пролунали як сигнал, на міській площі зібрався великий натовп» — [Путро 2008, с. 38](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38)
+>
+> «22 лютого 1750 року мешканці Глухова стали свідками урочистої події» — [Путро 2008, с. 38](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38)
+>
+> «Сюди ж прибули й розташувалися навколо площі та на прилеглих до неї вулицях усі десять козацьких полків» — [Путро 2008, с. 38](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38)
+>
+> «Урочисте обрання (елекція) відбулося 22 лют.» — [ЕІУ, Глухівські ради](https://history.org.ua/?termin=Glukhivski_rady)
 
-**33. Суперечка.** Скільки козаків було на виборах, свідчення розходяться. За відомостями полкових канцелярій, прибуло 5318 старшин і козаків. Яків Маркович записав у щоденнику, що рядових козаків не було; Дзюба пише про близько тисячу людей.
+**33. Факт.** Два різні зібрання. Близько тисячі людей і зауваження Марковича про відсутність рядових козаків у Дзюби стосуються 18 лютого. Путро наводить дані полкових канцелярій про прибулих на вибори 22 лютого.
 
 > «Усього – 5318 гол.» — [Путро 2008, с. 38](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38)
 >
 > «зібралася козацька старшина, духовенство, близько тисячі чоловік. Але, як писав Маркович у своєму щоденнику, рядових козаків при цьому не було» — [Дзюба 2010, с. 63](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2)
+>
+> «з усіх 10-ти полкових канцелярій на обрання гетьмана до м. Глухова прибула наступна кількість старшини (“військових чинів”) і рядових козаків» — [Путро 2008, с. 38](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38)
+>
+> «18 лютого 1750 р. в Глухові зібралася козацька старшина, духовенство, близько тисячі чоловік» — [Дзюба 2010, с. 63](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2)
+
+> «22 лютого без присутності самого Розумовського відбулася пишна церемонія обрання гетьмана» — [Дзюба 2010, с. 63](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2) і [Дзюба 2010, с. 64](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3)
 
 **34. Факт.** О дев’ятій ранку з двору Гендрикова виїхала карета. Секретар Писарев тримав у ній срібну позолочену тарілку з царською грамотою. За каретою старшина несла булаву, бунчук і печатку. На площі їх поклали на два столи, вкриті червоним крамом.
 
 > «тримав в руках велику срібну з позолотою тарілку, на якій лежала царська жалувана грамота» — [Путро 2008, с. 38](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38)
 >
 > «царська грамота і гетьманські клейноди були покладені на два столи, вкриті червоним крамом» — [Путро 2008, с. 39](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39)
+>
+> «О 9-й годині ранку розпочалася безпосередньо сама церемонія обрання гетьмана» — [Путро 2008, с. 38](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38)
+>
+> «виїхала багато споряджена карета, в якій знаходилися граф Гендріков із своїми асистентами та секретар Колегії закордонних справ Степан Писарев» — [Путро 2008, с. 38](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38)
+>
+> «гетьманські клейноди: булаву, бунчук, печатку» — [Путро 2008, с. 39](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39)
+>
+> «Степан Писарев. Останній тримав в руках велику срібну з позолотою тарілку» — [Путро 2008, с. 38](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38)
 
 **35. Факт.** Гендриков кілька разів питав, кого люди бажають у гетьмани. Відповідь була готова заздалегідь: «Графа Кирила Григоровича Розумовського!». Найголосніше гукали старшина й духовенство. Після вигуків стріляли зі 101 гармати й козацьких рушниць. Клейноди занесли до Миколаївської церкви.
 
@@ -255,6 +323,20 @@
 > «Відповідь, що вже давно була підготовлена й перебувала в усіх на вустах, була одностайною» — [Путро 2008, с. 39](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39)
 >
 > «Після святкової канонади з 101 гармати й пострілів з козацьких рушниць» — [Путро 2008, с. 39](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39)
+>
+> «Вслід той же Гендріков, продовжуючи розігрувати відведену йому в Петербурзі роль, повертаючись на всі боки, голосно кілька разів запитав присутніх» — [Путро 2008, с. 39](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39)
+>
+> «була одностайною – “Графа Кирила Григоровича Розумовського!”» — [Путро 2008, с. 39](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39)
+>
+> «особливо голосно вигукували ім’я молодшого Розумовського найобізнаніші щодо всіх деталей цієї церемонії – старшина й духовенство» — [Путро 2008, с. 39](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39)
+>
+> «За стародавнім козацьким звичаєм усі присутні тричі підтвердили свою згоду на обрання гетьманом К. Розумовського» — [Путро 2008, с. 39](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39)
+>
+> «царська жалувана грамота й гетьманські клейноди були занесені до Миколаївської церкви» — [Путро 2008, с. 39](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39)
+>
+> «Коли Гендриков прочитав грамоту імператриці і запитав: “Кого хочете в гетьмани?”» — [Дзюба 2010, с. 64](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3)
+>
+> «тричі дружно відповіли: “Кирила Розумовського”» — [Дзюба 2010, с. 64](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3)
 
 **36. Факт.** Самого Розумовського на площі не було, а більшість людей його ніколи не бачила. Путро порівнює ту раду з добре організованою виставою.
 
@@ -267,6 +349,20 @@
 > «Решти грошей сумою в 3 тис. 525 крб.» — [Путро 2008, с. 40](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=40)
 >
 > «грамота імператриці Катерини II від 31 липня 1764 року (через 14 років!» — [Путро 2008, с. 40](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=40)
+>
+> «Потім у резиденції Гендрікова відбувся великий бенкет, під час якого особисто господарю генеральна старшина подарувала» — [Путро 2008, с. 39](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39)
+>
+> «Загальна сума цих витрат становила 525 крб.» — [Путро 2008, с. 39](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=39)
+>
+> «Решти грошей сумою в 3 тис. 525 крб. (для свити Гендрікова і на оплату всього свята – О.П.)» — [Путро 2008, с. 40](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=40)
+>
+> «через спеціального уповноваженого, глухівського міського отамана Івана Яновича, 3 тис. 525 крб., за умови як найшвидшого повернення цієї суми» — [Путро 2008, с. 40](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=40)
+>
+> «готівкою вистачило лише на “презент” графу І. Гендрікову» — [Путро 2008, с. 40](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=40)
+>
+> «за постановою Сенату» — [Путро 2008, с. 40](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=40)
+>
+> «грамота імператриці Катерини II від 31 липня 1764 року (через 14 років! – О.П.) до гетьмана К. Розумовського» — [Путро 2008, с. 40](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=40)
 
 **38. Факт.** 5 червня 1750 року царський указ затвердив обрання, а в жовтні під владу гетьмана передали й Запорозьку Січ. На гетьманський уряд і в його володіння дали міста, замки й волості, усього 10 107 дворів.
 
@@ -281,6 +377,8 @@
 > «виданий 28 червня 1750 р. в Санкт-Петербурзі, де ще перебував К. Розумовський» — [Путро 2008, с. 48](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=48)
 >
 > «молебного пенія, с пушечною палбою публикованы» — [Путро 2008, с. 49](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=49)
+>
+> «Невдовзі з’являється перший універсал нового українського гетьмана. Він був виданий 28 червня 1750 р. в Санкт-Петербурзі» — [Путро 2008, с. 48](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=48)
 
 ### Arrival in Hlukhiv
 
@@ -289,6 +387,8 @@
 > «доброму и верному Е.И.В. рабу и подданному благопристойно есть и подлежит» — [Путро 2008, с. 50](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=50)
 >
 > «ніяких договірних статей при цьому не було укладено» — [Путро 2008, с. 50](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=50)
+>
+> «13 березня 1751 р. К. Розумовський присягнув на вірність імператриці» — [Путро 2008, с. 50](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=50)
 
 **41. Факт.** Гетьманський обоз складався з 19 візків і 12 кибиток, запряжених 198 кіньми.
 
@@ -299,6 +399,8 @@
 > «30 червня 1751 р. гетьман у супроводі усіх українських козацьких полків урочисто прибув до Глухова» — [Путро 2008, с. 50](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=50)
 >
 > «29 Червня того ж року мав він урочистий в'їзд свій до міста Глухова» — [Історія Русів](https://web.archive.org/web/2023/http://litopys.org.ua/istrus/rusiv8.htm)
+>
+> «Гетьман Граф Розумовський року 1751-го на уряд свій одержав височайшу грамоту в тих самих висловах, як дано було Скоропадському» — [Історія Русів](https://web.archive.org/web/2023/http://litopys.org.ua/istrus/rusiv8.htm)
 
 **43. Факт.** Біля міської брами на нього чекала старшина, а архімандрит у церкві окропив його святою водою. Через два тижні, 13 липня, грамоту на гетьманство прилюдно прочитав у церкві Святого Миколая Григорій Теплов.
 
@@ -307,6 +409,8 @@
 > «архімандрит виголосив предику і окропив гетьмана святою водою» — [Путро 2008, с. 50](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=50)
 >
 > «прилюдно прочитав вищезгадану “жалувану грамоту” що, разом з гетьманськими клейнодами, була урочисто привезена до церкви» — [Путро 2008, с. 50](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=50)
+>
+> «За два тижні по тому (13 липня) в глухівський церкві Св. Миколая, після закінчення обідні, радник гетьмана Г. Теплов» — [Путро 2008, с. 50](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=50)
 
 ### A small Petersburg in Hlukhiv
 
@@ -325,6 +429,8 @@
 > «капітан-поручик Василій Суворов (батько майбутнього російського полководця Олександра Суворова» — [Путро 2008, с. 51](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=51)
 >
 > «Сегодня торжество было, обедали в гетманском дворце; ввечеру был бал и фейерверк» — [Путро 2008, с. 51](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=51)
+>
+> «генеральний підскарбій Я. Маркович. Ось лише деякі з щоденникових записів за 1752 рік» — [Путро 2008, с. 51](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=51)
 
 **46. Факт.** При дворі грало й співало понад тридцять музикантів. Трубачів гетьман виписав із Відня, але вони коштували 1308 карбованців на рік, і Теплов запропонував навчити своїх співаків. Гетьманський двір обслуговувала 261 людина, і це забирало понад 60 тисяч карбованців на рік.
 
@@ -346,9 +452,21 @@
 >
 > «ночью зъ Скоропадскимъ у гетмана съ поздравленіемъ о рожденномъ сину и тамъ вечеряли» — [Ханенко, щоденник 1752, с. 472](https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm)
 >
-> «Воспріемниками были синъ его-жъ старшій Алексій и матушка Наталія Демяновна» — [Ханенко, щоденник 1752, с. 473](https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm)
+> «Воспріемниками были синъ его-жъ старшій Алексій и матушка Наталія Демяновна» — [Ханенко, щоденник 1752, с. 473](https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm) і [Ханенко, щоденник 1752, с. 474](https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm)
 >
 > «Послѣ обѣда музика играла по италіанску» — [Ханенко, щоденник 1752, с. 474](https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm)
+>
+> «22. Синъ гетману родилъся Андрей во 2-мъ часу по полдни» — [Ханенко, щоденник 1752, с. 472](https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm)
+>
+> «Ноябрь. 1.» — [Ханенко, щоденник 1752, с. 473](https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm)
+>
+> «какъ прибыли въ домъ гетманскій, то было крещеніе сину его новорожденному Андрею» — [Ханенко, щоденник 1752, с. 473](https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm)
+>
+> «1752-й годъ. Дневник генеральнаго хоружаго Николая Ханенко» — [Ханенко, щоденник 1752, заголовок](https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm)
+>
+> «генеральний хорунжий Микола Ханенко» — [Путро 2008, с. 38](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=38)
+>
+> «1752-й ГОДЪ. Октябрь.» — [Ханенко, щоденник 1752, початок жовтня](https://web.archive.org/web/2023/http://litopys.org.ua/khanenko/khan14.htm)
 
 **49. Факт.** За тиждень після хрестин Ханенко записав, що гетьман поїхав стріляти тетеруків.
 
@@ -367,6 +485,8 @@
 **51. Факт.** Борщовар при гетьманському дворі діставав 192 рублі на рік. Це вдвічі більше, ніж місцевий головний кухар, якому платили 96.
 
 > «місцевий отримував усього 96 руб.; повари отримували по 48 руб. на рік, а ось борщовар – 192 руб.» — [Фурсова 2022, с. 166](https://file.lib.in.ua/pdf/fursova-yuliia-do-pytannia-pro-hastronomichni-upodobannia-hetmana-kyryla-rozumovskoho.pdf#page=3)
+>
+> «Той факт, що майстер із приготування борщу, перебуваючи на службі у гетьмана» — [Фурсова 2022, с. 166](https://file.lib.in.ua/pdf/fursova-yuliia-do-pytannia-pro-hastronomichni-upodobannia-hetmana-kyryla-rozumovskoho.pdf#page=3)
 
 **52. Здогад історика.** З цієї платні Фурсова робить висновок, що гетьман любив борщ.
 
@@ -375,6 +495,10 @@
 **53. Факт.** 1759 року Теплов питав у запорожців, чи не можна привезти до гетьманового столу устриць від моря або з Царгорода.
 
 > «для вживання до столу в домі ясновельможного гетьмана стридій (устриць» — [Фурсова 2022, с. 165](https://file.lib.in.ua/pdf/fursova-yuliia-do-pytannia-pro-hastronomichni-upodobannia-hetmana-kyryla-rozumovskoho.pdf#page=2)
+>
+> «в 1759 р. Григорій Теплов звертався до запорізьких козаків» — [Фурсова 2022, с. 165](https://file.lib.in.ua/pdf/fursova-yuliia-do-pytannia-pro-hastronomichni-upodobannia-hetmana-kyryla-rozumovskoho.pdf#page=2)
+>
+> «чи не можна з тих приморських місць, а за можливості й із Царгорода зробити вивіз, під осінь» — [Фурсова 2022, с. 165](https://file.lib.in.ua/pdf/fursova-yuliia-do-pytannia-pro-hastronomichni-upodobannia-hetmana-kyryla-rozumovskoho.pdf#page=2)
 
 ### He tries to rule
 
@@ -389,12 +513,18 @@
 > «За наполяганням Р. 13 січня 1752 вийшов царський указ про заборону поширення холопства на українців» — [ЕІУ, Розумовський](https://history.org.ua/?termin=Rozumovskyj_K)
 >
 > «почав роздавати їм у володіння не лише окремі маєтності, але й цілі сотенні містечка з вільним населенням» — [Путро 2008, с. 58](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=58)
+>
+> «Виконуючи прохання чисельних родичів, гетьман своїми універсалами (без царських указів – О.П.) почав роздавати їм у володіння» — [Путро 2008, с. 58](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=58)
 
 **56. Факт.** Він сам призначав полковників, хоча від часів Петра I це вважали справою царського уряду. З Петербурга запитали, за яким правом. У березні 1754 року імператриця заборонила йому самому призначати полковників. Він міг лише добирати кандидатів.
 
 > «нічого не відомо “о таких правах и прежних обикновеніях, по которим би гетьману позволялось» — [Путро 2008, с. 59](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=59)
 >
 > «імператриця спеціальним указом заборонила гетьману самостійно призначати полковників до українських козацьких полків» — [Путро 2008, с. 67](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=67)
+>
+> «вже у березні 1754 р., перебуваючи на той час у Москві, імператриця спеціальним указом заборонила гетьману самостійно призначати полковників» — [Путро 2008, с. 67](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=67)
+>
+> «залишивши за ним лише право його попередників – добирати кандидатів на цю посаду» — [Путро 2008, с. 67](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=67)
 
 **57. Факт.** Наприкінці грудня 1752 року він на запрошення імператриці виїхав до Москви. Повернувся він до Глухова лише 2 березня 1757 року. Ханенко записав від’їзд: 24 грудня, між дев’ятою й десятою ранку, під гарматну стрілянину. За весь час свого гетьманування Розумовський прожив в Україні лише п’ять років. Так підрахувала Дзюба.
 
@@ -415,6 +545,10 @@
 > «ніяких особливо цінних відомостей вони не здобули, натомість дуже ретельно й детально інформували про усі свої дорожні витрати» — [Путро 2008, с. 61](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=61)
 >
 > «кава – 80 коп., хліб – 12 коп., риба – 20 коп.» — [Путро 2008, с. 61](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=61)
+>
+> «Андрій Гегела повідомляв, що за час перебування в місті Очакові з 21 липня по 24 серпня 1753 р. витратив власних грошей» — [Путро 2008, с. 61](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=61)
+>
+> «разом з його земляком козаком Андрієм Гегелою, був знову відправлений за гетьманським орденом в розвідку до Криму» — [Путро 2008, с. 61](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=61)
 
 **59. Факт.** Того самого року від гетьмана зажадали докладних звітів про всі гроші й скасували внутрішні мита, з яких жив військовий скарб. Гетьманові за це призначили 50 тисяч на рік. Коли Колегія іноземних справ зажадала звіту про ці гроші, він відмовився.
 
@@ -423,18 +557,32 @@
 > «Внаслідок цього військовий скарб втрачав близько 50 тис. руб.» — [Дзюба 2010, с. 64](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3)
 >
 > «зажадала звіту про використання цих фондів, гетьман відмовився підкоритися» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
+>
+> «Указ 1754 р. вимагав, щоб гетьман надсилав до Санкт-Петербурга докладні звіти щодо всіх прибутків і видатків» — [Путро 2008, с. 68](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=68)
+>
+> «К. Розумовський просив звільнити його від подібного звітування, однак канцлер Воронцов повідомив, що імператриця категорично відхилила це клопотання» — [Путро 2008, с. 68](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=68)
 
 **60. Факт.** 26 липня 1755 року він написав імператриці про неврожай і сарану та просив звільнити край від годування російських військ. За ту зиму в самому Полтавському полку, повідомляв гетьман, загинуло майже 150 тисяч голів худоби.
 
 > «про великий (“крайний”) неврожай в Україні в 1754 році і нашестя сарани 1755 р.» — [Путро 2008, с. 68](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=68)
 >
 > «через нестачу корму, тільки в одному Полтавському полку загинуло 149725 голів різної домашньої худоби» — [Путро 2008, с. 68](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=68)
+>
+> «26 липня 1755 р. гетьман К. Розумовський повідомляв царицю Єлизавету Петрівну про великий (“крайний”) неврожай» — [Путро 2008, с. 68](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=68)
+>
+> «Водночас К. Розумовський інформував Петербург, що за зиму 1754 – 1755 років, через нестачу корму» — [Путро 2008, с. 68](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=68)
 
-**61. Факт.** На початку 1756 року всі справи Гетьманщини передали з Колегії іноземних справ до Сенату. Формально цього бажав сам гетьман, але його престижу це зашкодило.
+**61. Факт.** На тлі Семилітньої війни царський указ визначив чисельність загону з Гетьманщини у вісім тисяч селян. На початку 1756 року всі справи Гетьманщини передали з Колегії іноземних справ до Сенату. Формально цього бажав сам гетьман, але його престижу це зашкодило.
 
 > «це офіційно відбулося за бажанням самого К. Розумовського» — [Путро 2008, с. 68](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=68)
 >
 > «факт безпосередньої підлеглості гетьмана вищій російській державній установі відтоді негативно впливав на його престиж» — [Путро 2008, с. 69](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=69)
+>
+> «втягуванням Російської імперії у Семилітню війну в Європі 1756 – 1763 рр.» — [Путро 2008, с. 66](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=66)
+>
+> «в розпорядження командування російської армії допоміжний військовий загін з українських селян» — [Путро 2008, с. 66](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=66)
+>
+> «ще одним царським указом встановлювалася кількість цього загону: 8 тис. селян безпосередньо з України-Гетьманщини» — [Путро 2008, с. 66](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=66)
 
 **62. Факт.** У вересні 1760 року гетьман сам писав до Сенату, що козаки Гадяцького полку в поході голодують. 1759 року він заборонив використовувати козаків на форпостах для приватних робіт. Наказ не допоміг.
 
@@ -443,12 +591,16 @@
 > «спеціальним ордером 1759 р. заборонив використовувати козаків на форпостах для приватних робіт» — [Путро 2008, с. 154](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=154)
 >
 > «цей гетьманський ордер не приніс бажаних наслідків» — [Путро 2008, с. 154](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=154)
+>
+> «У вересні 1760 р. вже сам гетьман Розумовський доносив у Сенат про тяжке становище у поході козаків Гадяцького полку» — [Путро 2008, с. 153](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=153)
 
 **63. Факт.** 1760 року гетьман заборонив селянам забирати своє майно й переселятися без письмового дозволу володаря. Це прискорило закріпачення.
 
 > «заборонивши селянам переселятися на нові місця, а також забирати при цьому своє майно без письмового дозволу володаря» — [ЕІУ, Розумовський](https://history.org.ua/?termin=Rozumovskyj_K)
 >
 > «Це прискорило процес закріпачення укр. селянства» — [ЕІУ, Розумовський](https://history.org.ua/?termin=Rozumovskyj_K)
+>
+> «1760 гетьман пішов назустріч устремлінням правлячої старшинської верхівки, заборонивши селянам переселятися на нові місця» — [ЕІУ, Розумовський](https://history.org.ua/?termin=Rozumovskyj_K)
 
 **64. Факт.** 6 липня 1761 року він обмежив винокуріння. В універсалі сказано, що люди занедбали поле й худобу, дорого купують хліб на горілку й зводять свій ліс.
 
@@ -461,6 +613,18 @@
 > «Наступного, 1758 року, в Криму один за одним померли Ф. Мирович і Ф. Нахимовський» — [Путро 2008, с. 123](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=123)
 >
 > «зовсім переродилася, і зовсім не те правління, не такі правителі, не ті вважай люди» — [Путро 2008, с. 123](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=123)
+>
+> «“місію” Федора Мировича і Федора Нахимовського до Криму» — [Путро 2008, с. 119](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=119)
+>
+> «в листі від 12 квітня 1757 р. до вже нового канцлера графа М.Л. Воронцова пропонує вдатися» — [Путро 2008, с. 123](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=123)
+>
+> «або до викрадення, або до фізичного знищення Ф. Мировича і Ф. Нахимовського» — [Путро 2008, с. 123](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=123)
+>
+> «К. Розумовський просить відповідної санкції з Санкт-Петербургу» — [Путро 2008, с. 123](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=123)
+>
+> «У листі – відповіді від 5 травня 1757 р. канцлер, своєю чергою, уникав брати на себе відповідальність» — [Путро 2008, с. 123](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=123)
+>
+> «остаточне припинення діяльності українських політичних емігрантів – останніх “мазепинців”» — [Путро 2008, с. 123](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=123)
 
 ### Baturyn is built again
 
@@ -471,6 +635,8 @@
 > «учинил потребныя учреждения для построения вновь здешняго города» — [Герасько 2015, с. 27](https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=1)
 >
 > «город Батурин после бывшего его розоренія (військом О. Меншикова в 1708 р.), донині стоит впусту» — [Дзюба 2010, с. 64](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3)
+>
+> «К. Розумовський вперше відвідав Батурин 14 вересня 1751 року. Через три дні» — [Герасько 2015, с. 27](https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=1)
 
 **67. Факт.** Дерев’яний дім із садом для гетьмана будував італієць Антоніо Рінальді. У листі 2 листопада 1752 року він писав, що сам живе в дерев’яному домі й дуже боїться пожеж. Навпроти палацу стояв вал з гарматами.
 
@@ -479,6 +645,12 @@
 > «особливо боюсь пожаров, кои нередки здесь» — [Герасько 2015, с. 28](https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=2)
 >
 > «вал з гарматами навпроти палацу» — [Герасько 2015, с. 29](https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=3)
+>
+> «У 1752–1753 рр. А. Рінальді зосередився на будівництві гетьманського будинку» — [Герасько 2015, с. 28](https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=2)
+>
+> «У листі з України до Л. Вівантеллі від 2 листопада 1752 р. архітектор писав» — [Герасько 2015, с. 28](https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=2)
+>
+> «Я живу в деревянном доме, в трех горницах и особливо боюсь пожаров» — [Герасько 2015, с. 28](https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=2)
 
 **68. Факт.** Цеглу для Батурина робили 400 робітників під орудою італійця Карла Пеллі, близько двох з половиною мільйонів цеглин на рік. 1754 року засланий до Батурина вбивця Григорій Ляшков, колишній сотенний писар, пообіцяв робити вдвічі більше цегли. За це він просив дострокової волі. Гетьман погодився: угоду з Пеллі розірвали, а Ляшкова на рік поставили майстром. Про волю мали говорити після того, як він покаже роботу.
 
@@ -489,10 +661,24 @@
 > «засудженого за вбивство і засланого на десять років на виправні роботи до Батурина» — [Путро 2008, с. 55](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=55)
 >
 > «контракт з Карло Пеллі було розірвано, а Г. Ляшкова призначено майстром Батуринського цегельного заводу» — [Путро 2008, с. 56](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=56)
+>
+> «вже у березні 1754 року у майстра Карла Пеллі» — [Путро 2008, с. 55](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=55)
+>
+> «з’явився серйозний суперник в особі колишнього роменського сотенного писаря, Григорія Ляшкова» — [Путро 2008, с. 55](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=55)
+>
+> «колишній роменський сотенний писар просив його дострокового звільнення» — [Путро 2008, с. 55](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=55)
+>
+> «на всіх його умовах, терміном на один рік. Питання щодо його дострокового звільнення відкладалося гетьманом до отримання конкретних результатів роботи заводу» — [Путро 2008, с. 56](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=56)
 
 **69. Факт.** У квітні 1755 року скарб спорожнів. З трьохсот робітників на цеглі лишили сотню, решту відпустили додому.
 
 > «в Батурині залишалося лише сто чоловік, а решта (двісті робітників) відпускалася додому» — [Путро 2008, с. 56](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=56)
+>
+> «роботи по будівництву Батурина невдовзі довелося різко скоротити, в зв’язку з нестачею грошей в державній скарбниці» — [Путро 2008, с. 56](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=56)
+>
+> «Семен Кочубей в донесенні від 19 квітня 1755 року» — [Путро 2008, с. 56](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=56)
+>
+> «В зв’язку з цим, довелося різко зменшити кількість робітників, які виробляли цеглу» — [Путро 2008, с. 56](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=56)
 
 **70. Факт.** 1757 року гетьман пояснив Воронцову, чому тікає з Глухова: дім там сирий, стоїть на болоті, збудований поганими теслями й шкодить його здоров’ю. 30 травня 1759 року він універсалом переніс резиденцію з Глухова до Батурина. У березні 1760-го цегляний дім був здебільшого готовий.
 
@@ -520,11 +706,15 @@
 >
 > «Розглядалася навіть можливість запровадження особливого податку з циган» — [Ковальов 2026, с. 98](https://www.istorstudio.kubg.edu.ua/index.php/journal/article/download/461/590/1222#page=4)
 
-**72. Факт.** 1762 року, за Петра III, написали чернетку царської грамоти: чотири факультети, гетьман — засновник і протектор. Її так і не підписали.
+**72. Факт.** 1762 року, за Петра III, написали чернетку царської грамоти: чотири факультети, гетьман — засновник і протектор. Ковальов припускає, що гетьман навіть не встиг подати її на підпис.
 
 > «учредить в Малой России в вашем городе Батурине университет, состоящий из четырех факультетов» — [Ковальов 2026, с. 100](https://www.istorstudio.kubg.edu.ua/index.php/journal/article/download/461/590/1222#page=6)
 >
 > «Це чернетка, написана доволі акуратним писарським почерком другої половини XVIII ст., з правками й вставками» — [Ковальов 2026, с. 97](https://www.istorstudio.kubg.edu.ua/index.php/journal/article/download/461/590/1222#page=3)
+>
+> «нездійсненому проєкту заснування університету в Батурині 1762 р. за часів гетьманування Кирила Розумовського» — [Ковальов 2026, с. 95](https://www.istorstudio.kubg.edu.ua/index.php/journal/article/download/461/590/1222#page=1)
+>
+> «Розумовський не знайшов слушної нагоди чи не встиг подати його на підпис імператорові» — [Ковальов 2026, с. 99](https://www.istorstudio.kubg.edu.ua/index.php/journal/article/download/461/590/1222#page=5)
 
 **73. Здогад історика.** Ковальов гадає, що звання протектора мало показати: гетьман рівний монархові, адже протектором Московського університету була сама імператриця.
 
@@ -535,6 +725,8 @@
 **74. Факт.** Як президент академії, 29 травня 1759 року він підписав наказ надрукувати «Повість минулих літ» за Кенігсберзьким списком.
 
 > «29 травня 1759 р. президент Академії наук К. Розумовський підписав наказ про видрук літопису» — [Путро 2008, с. 75](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=75)
+>
+> «надрукування літопису “Повість минулих літ” за Кенігсберзьким (Радзивілівським) списком» — [Путро 2008, с. 75](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=75)
 
 **75. Факт.** 6 березня 1763 року він створив посаду генерального архіваріуса й дав її поетові Семенові Дівовичу, авторові «Разговору Великороссіи съ Малороссіей». Без письмового дозволу архіваріус не смів не лише видавати папери, а й розповідати, що в них.
 
@@ -561,6 +753,18 @@
 > «делал таким образом ежедневно около 40 или 50 вёрст» — [Путро 2008, с. 73](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=73)
 >
 > «На этот вопрос, ни минуту не задумавшись, он отвечал: я был влюблён» — [Путро 2008, с. 73](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=73)
+>
+> «Згадуючи ті роки імператриця Катерина ІІ в своїх спогадах писала наступне» — [Путро 2008, с. 72](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=72)
+>
+> «начал ежедневно приезжать Гетман граф Разумовский, младший брат фаворита» — [Путро 2008, с. 72](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=72)
+>
+> «Лет двадцать спустя, однажды мне вздумалось спросить его, что ему была за охота, приезжать к нам в Раево» — [Путро 2008, с. 73](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=73)
+>
+> «В кого? – сказал он, в Вас» — [Путро 2008, с. 73](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=73)
+>
+> «Его любезности не прекращались всё» — [Путро 2008, с. 72](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=72)
+>
+> «лето, и мы всегда с большим удовольствием встречали его» — [Путро 2008, с. 73](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=73)
 
 **78. Здогад історика.** Когут іде далі: гетьман, напевно, мав з Катериною роман. Сама вона пише, що про його любов і не підозрювала.
 
@@ -571,28 +775,68 @@
 **79. Факт.** У серпні 1756 року він пообіцяв Катерині захист, якщо на неї нападуть. Так вона переказала розмову англійському послові.
 
 > «мы вас защитим и положим свою жизнь, не сомневайтесь в том, ваши друзья в силе и в большом числе» — [Путро 2008, с. 71](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=71)
+>
+> «в листі від 19 серпня 1756 року Катерина Олексіївна, описуючи свою чергову зустріч з Кирилом Розумовським» — [Путро 2008, с. 71](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=71)
 
 **80. Факт.** За Петра III гетьман мусив прилюдно виконувати нову прусську муштру, якої не схвалював. Когут пише, що це його принижувало. При дворі пліткували, що гетьманом замість нього стане Андрій Гудович, улюбленець Петра III.
 
 > «його постійно принижував Петро III, примушуючи публічно виконувати нові прусські правила муштри, яких Розумовський не схвалював» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
 >
 > «двір переповнювався плітками, що він має заступити Розумовського на посаді гетьмана» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
+>
+> «спосіб скинути Петра III з престолу» — [Путро 2008, с. 88](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=88)
 
 **81. Факт.** Маніфест Катерини таємно надрукували в академічній друкарні. Директор Тауберт злякався, а Розумовський сказав йому, що той уже знає надто багато й ідеться про голови їх обох.
 
 > «Ви знаєте вже надто багато, справа торкається моєї і вашої голови, якщо що-небудь стане відомим» — [Путро 2008, с. 89](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89)
+>
+> «За його розпорядженням, як президента Російської Академії, в друкарні останньої вже заздалегідь було надруковано маніфест про сходження на престол Катерини II» — [Путро 2008, с. 89](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89)
+>
+> «Текст маніфесту склала близька до гетьмана людина – Григорій Теплов» — [Путро 2008, с. 89](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89)
+>
+> «переляканий директор друкарні, ад’юнкт Академії Тауберт спробував було відмовитись від участі в такій надто небезпечній справі» — [Путро 2008, с. 89](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89)
+>
+> «К. Розумовський, різко його обірвав й рішуче заявив» — [Путро 2008, с. 89](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89)
+>
+> «у здійсненні двірцевого перевороту на користь Катерини зіграв-таки український гетьман К. Розумовський» — [Путро 2008, с. 89](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89)
 
 **82. Факт.** Напередодні перевороту до гетьмана вночі прийшов Олексій Орлов і вмовляв приєднатися. Гетьман порадив пошукати когось розумнішого й побажав на добраніч.
 
 > «порадив йому їхати на таку нараду до когось іншого, за його виразом, “розумнішого за нас” і побажав гостю на добраніч» — [Путро 2008, с. 89](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89)
+>
+> «Олексій Орлов напередодні вирішальних подій, з’явившись до гетьмана вночі, “переконував” його негайно приєднатися до прихильників Катерини» — [Путро 2008, с. 89](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89)
+>
+> «Спокійно вислухавши збудженого Орлова, К. Розумовський порадив йому їхати на таку нараду до когось іншого» — [Путро 2008, с. 89](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89)
 
 **83. Факт.** 28 червня 1762 року, о шостій ранку, Ізмайлівський полк на чолі з Розумовським чекав на Катерину готовий до бою. Про це писали англійські дипломати.
 
 > «о шостій годині ранку прибули в розташування Ізмайлівського гвардійського полку, який, на чолі зі своїм командиром К. Розумовським перебував в повній бойовій готовності» — [Путро 2008, с. 89](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89)
+>
+> «Участь гетьмана в двірцевому перевороті 28 червня 1762 року» — [Путро 2008, с. 87](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=87)
+>
+> «в переписці англійських дипломатів Роберта Кейта і Г. Гренвіля на початку липня 1762 р» — [Путро 2008, с. 89](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89)
+>
+> «в день перевороту Григорій Орлов і майбутня імператриця Катерина ІІ о шостій годині ранку прибули в розташування Ізмайлівського гвардійського полку» — [Путро 2008, с. 89](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=89)
+>
+> «1763 К.Розумовський після участі в двірському перевороті у Санкт-Петербурзі (1762) прибув до Глухова» — [ЕІУ, Глухівські ради](https://history.org.ua/?termin=Glukhivski_rady)
+>
+> «30 червня, до Петергофа з Оранієнбаума прибув уже колишній імператор Петро III, який покірливо підписав акт зречення від престолу, складений Григорієм Тепловим» — [Путро 2008, с. 90](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=90)
 
-**84. Факт.** За обідом Григорій Орлов похвалився, що за місяць міг би скинути й саму Катерину. Усі мовчали. Розумовський відповів: за два тижні ми б тебе повісили.
+**84. Факт.** Незадовго до коронації за обідом Григорій Орлов похвалився, що за місяць міг би скинути й саму Катерину. Усі мовчали. Розумовський відповів: за два тижні ми б тебе повісили.
 
 > «Можливо, але, друже, не чекаючи місяця, ми вже через два тижні тебе б повісили» — [Путро 2008, с. 93](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=93)
+>
+> «випадок, що стався незадовго до офіційної коронації Катерини II в Москві» — [Путро 2008, с. 92](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=92)
+>
+> «Під час обіду у вузькому колі, за участю Катерини II, Григорій Орлов» — [Путро 2008, с. 92](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=92)
+>
+> «раптом заявив, звертаючись до імператриці, що, якби він захотів, міг би через якийсь місяць скинути з престолу і її, Катерину» — [Путро 2008, с. 92](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=92)
+>
+> «Усі присутні на обіді збентежено мовчали, в тому числі й Катерина II» — [Путро 2008, с. 92](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=92)
+>
+> «І лише Кирило Розумовський, розряджаючи напружену мовчанку» — [Путро 2008, с. 92](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=92)
+>
+> «чітко сказав, звертаючись до Г. Орлова» — [Путро 2008, с. 93](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=93)
 
 **85. Факт.** На коронації в Москві він підносив Катерині корону на золотій подушці, а на балу відкривав полонез. Його недруги Орлови тоді стали графами. Сам він дістав місце сенатора й п’ять тисяч карбованців на рік довічно.
 
@@ -601,6 +845,10 @@
 > «його недоброзичливці брати Орлови були удостоєні графського титулу» — [Путро 2008, с. 93](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=93)
 >
 > «сенатором з пожиттєвим грошовим окладом в 5 тис. крб. на рік» — [Путро 2008, с. 93](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=93)
+>
+> «К. Розумовський, ще продовжуючи певний час купатися в промінях своєї гучної слави улюбленця імператриці і гетьмана української автономної держави» — [Путро 2008, с. 93](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=93)
+>
+> «таку ж посаду одержав і сам К. Розумовський, ставши при цьому, ще й сенатором з пожиттєвим грошовим окладом в 5 тис. крб.» — [Путро 2008, с. 93](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=93)
 
 **86. Факт.** Улітку 1763 року, посварившись з Григорієм Орловим, він виїхав в Україну.
 
@@ -613,6 +861,8 @@
 > «на усій території України – Гетьманщини було утворено 20 повітів, де й розташувалися вищезгадані судові установи» — [Путро 2008, с. 96](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=96)
 >
 > «Формально утворена універсалом гетьмана від 19 листопада 1763 р. відновлена судова система складалася з трьох типів судів» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
+>
+> «відновлена судова система складалася з трьох типів судів: земського, підкоморського і гродського» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
 
 **88. Факт.** У вересні 1763 року в Глухові зібралася рада старшини. Спершу говорили про суди, а тоді — про права всього краю. Невідомий промовець, за переказом Когута, нарікав, що українці самі втратили свободу, бо поставили власну вигоду вище за спільну справу. Когут уважає, що сміливіше в Гетьманщині прилюдно не говорили від часів Мазепи.
 
@@ -621,12 +871,20 @@
 > «звинуватив українців у тому, що вони втратили свою свободу, поставивши особисті інтереси вище громадянської відповідальності» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
 >
 > «найбільш «незалежницькими» з усіх публічно висловлених в Гетьманщині з часів Мазепи» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
+>
+> «У вересні 1763 р. для обговорення широкого кола питань щодо реформ Розумовський скликав Генеральну раду старшин у Глухові» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
+>
+> «згідно з гетьманським універсалом — рада збиралася тільки для розгляду судових реформ» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
+>
+> «Програма, накреслена анонімним оратором, стала підставою для резолюції» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
 
 **89. Факт.** Просили повернути вільні вибори гетьмана, щороку скликати раду або сейм, звільнити козаків від податків на російські полки, відкрити два університети.
 
 > «скликання генеральної ради або сейму один раз на рік» — [Дзюба 2010, с. 66](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5)
 >
 > «питання відкриття в Гетьманщині двох університетів та гімназій, а також друкарень» — [Дзюба 2010, с. 66](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5)
+>
+> «Мова йшла про повернення права вільного обрання гетьмана, скликання генеральної ради або сейму один раз на рік» — [Дзюба 2010, с. 66](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5)
 
 **90. Факт.** Окреме прохання було про спадкове гетьманство в роді Розумовських. Лубенський полк у своїй чолобитній навів приклад: після Богдана Хмельницького гетьманом обрали його сина Юрія. З проханням таємно послали до Києва Туманського. Митрополит Арсеній Могилянський і лаврський архімандрит Зосима Валькевич відмовилися підписати. Архімандрит ще й зробив копію, і вона потрапила до російської влади.
 
@@ -637,6 +895,14 @@
 > «архімандрит Валькевич, знявши копію чолобитної, поспішив відправити її, разом з відповідною доповідною, київському обер-коменданту Чичерину» — [Путро 2008, с. 107](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=107)
 >
 > «архімандрит зробив копію прохання й передав російському генерал губернатору» — [Дзюба 2010, с. 66](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5)
+>
+> «К. Розумовський відправив до Києва довірену особу – старшого канцеляриста Туманського – на таємні переговори з київським митрополитом Арсенієм Могилянським» — [Путро 2008, с. 107](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=107)
+>
+> «й архімандритом Києво-Печерської Лаври Зосимою Валькевичем. Проте останні відмовилися підтримати гетьмана в задуманій ним політичній акції» — [Путро 2008, с. 107](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=107)
+>
+> «зробив копію прохання й передав російському генерал губернатору Ф. Воєйкову» — [Дзюба 2010, с. 66](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5)
+>
+> «на ім’я імператриці чолобитної з проханням дати дозвіл на встановлення спадкоємного гетьманства в роді Розумовських» — [Путро 2008, с. 107](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=107)
 
 **91. Суперечка.** Хто підписав прохання в Глухові, історики пишуть по-різному. Путро: більшість, зокрема суддя Дублянський і підскарбій Гудович. Когут: саме ці двоє відмовилися, а полковники підписали під певним тиском.
 
@@ -649,18 +915,26 @@
 > «державне утворення, а саме – монархічного типу» — [Путро 2008, с. 108](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=108)
 >
 > «гетьман намагався використати раду для створення бази міцної регіональної влади» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
+>
+> «прагнення української старшини створити в Україні, бодай у майбутньому, державне утворення, а саме – монархічного типу» — [Путро 2008, с. 108](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=108)
 
 ### The end of the hetmanate
 
-**93. Факт.** Теплов тим часом написав для Катерини записку «О непорядкахъ въ Малороссіи». Когут пише, що він відвернувся від колишнього благодійника.
+**93. Факт.** Теплов написав недатовану записку про справи Гетьманщини. Когут пише, що він відвернувся від колишнього благодійника.
 
 > «Теплов відвернувся від свого колишнього благодійника і написав горезвісний меморандум» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
+>
+> «Сам меморандум не датований» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
 
 **94. Факт.** 9 січня 1764 року гетьман виїхав з Глухова на виклик імператриці. Про її гнів він не здогадувався. У Петербурзі його зустріли холодно й заборонили з’являтися при дворі, поки сам не попросить відставки.
 
 > «не підозрюючи про монаршу неласку, виїхав з Глухова» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
 >
 > «К. Розумовському було заборонено взагалі з’являтися до двору, поки він не подасть прохання про своє звільнення від гетьманства» — [Путро 2008, с. 109](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=109)
+>
+> «Розумовський 9 січня 1764 р., не підозрюючи про монаршу неласку, виїхав з Глухова» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
+>
+> «Гетьман Розумовський, який щойно відправив підписану старшиною чолобитну Катерині II, був викликаний до Петербурга» — [Путро 2008, с. 109](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=109)
 
 **95. Факт.** Він довго не погоджувався. Микита Панін, його давній приятель, теж відкладав справу з тижня на тиждень. Пруський посол Сольмс писав навесні 1764 року, що імператриця була вже готова віддати гетьмана під суд.
 
@@ -669,20 +943,46 @@
 > «Панін продовжував відкладати процедуру відставки з тижня на тиждень, сподіваючись, що пристрасті вгамуються» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
 >
 > «императрица уже готова была предать его суду» — [Путро 2008, с. 109](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=109)
+>
+> «пруський посол в Росії граф Сольмс у листі від 17 (28) квітня 1764 р. до свого короля Фрідріха ІІ писав» — [Путро 2008, с. 109](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=109)
+>
+> «Микита Панін став головним керманичем закордонних справ» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
 
-**96. Факт.** Бідний офіцер Василь Мирович, українець, кілька разів приходив до гетьмана й просив допомогти повернути родинні маєтки. Гетьман відмовив і порадив самому хапати долю за чуба. Ці слова Мирович повторив на слідстві. У липні Мирович спробував звільнити з фортеці Івана VI, скинутого ще немовлям. В’язня вбила охорона, а Мирович сказав на суді, що думку йому підкинув гетьман.
+**96. Факт.** Офіцер Василь Мирович просив гетьмана допомогти повернути родинні маєтки. Гетьман відмовив і порадив самому хапати долю за чуба. Ці слова Мирович повторив на слідстві. У липні Мирович спробував звільнити з фортеці Івана VI, скинутого ще немовлям. В’язня вбила охорона, а Мирович сказав на суді, що думку йому підкинув гетьман.
 
 > «Мертве з труни не повертають, ти – молода людина: сам собі прокладай дорогу» — [Путро 2008, с. 124](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=124)
 >
 > «намагайся схопити фортуну за чуба, і будеш таким же паном, як і інші» — [Путро 2008, с. 124](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=124)
 >
 > «На суді Мирович твердив, що ідею перевороту йому підкинув гетьман» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
+>
+> «К. Розумовський розумів усю безперспективність намагань молодого Мировича повернути маєтки, що колись належали його батькам» — [Путро 2008, с. 124](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=124)
+>
+> «він перед тим звернувся до Розумовського з проханням підтримувати його справу, гетьман відповів йому, що це поза його можливостями» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
+>
+> «В. Мирович повторив після свого арешту під час слідства» — [Путро 2008, с. 124](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=124)
+>
+> «Ось ця знаменита фраза К. Розумовського, звернена до В. Мировича під час їхньої останньої бесіди» — [Путро 2008, с. 124](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=124)
+>
+> «Намагайся вподоблятися іншим, намагайся схопити фортуну за чуба, і будеш таким же паном, як і інші» — [Путро 2008, с. 124](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=124)
+>
+> «У липні 1764 р. Василь Мирович» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
+>
+> «здійснив спробу перевороту з метою скинути Катерину і посадити на престол ув’язненого Івана VI» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
+>
+> «молодшого офіцера Шліссельбурзької фортеці — там тримали Івана VI — Василь Мирович і здійснив спробу перевороту, яка зазнала невдачі» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
+>
+> «Іван VI був убитий своїми охоронцями, а Мировича віддали до суду» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
 
 **97. Факт.** Гетьман сам сидів серед 48 суддів Мировича. 15 вересня 1764 року Мировичу відтяли голову.
 
 > «Серед них, зокрема, були К. Розумовський, М. і П. Паніни» — [Путро 2008, с. 127](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=127)
 >
 > «Вирок було виконано вранці 15 вересня 1764 року» — [Путро 2008, с. 128](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=128)
+>
+> «Верховного суду над Мировичем. До його складу увійшло 48 вищих сановників імперії» — [Путро 2008, с. 127](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=127)
+>
+> «Мировичу відрубати голову» — [Путро 2008, с. 128](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=128)
 
 **98. Здогад історика.** Путро припускає, що гетьман належав до кола, яке використало Мировича для змови. Доказів цього він не наводить, а Когут вважає, що гетьмана втягли у справу мимоволі.
 
@@ -690,13 +990,21 @@
 >
 > «Мимоволі в цю справу був втягнутий Кирило Розумовський» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
 
-**99. Факт.** 10 листопада 1764 року Катерина підписала маніфест про його відставку. Гетьманський уряд скасували, а край віддали Малоросійській колегії на чолі з Петром Румянцевим. У проханні про відставку гетьманство названо тяжкою й небезпечною посадою.
+**99. Факт.** 10 листопада 1764 року Катерина підписала маніфест про його відставку. Гетьманський уряд скасували, а край віддали Малоросійській колегії на чолі з Петром Рум’янцевим. У проханні про відставку гетьманство названо тяжкою й небезпечною посадою.
 
 > «Царським маніфестом від 10 листопада 1764 і сенатським указом від 17 листопада 1764 Р. був усунутий від гетьманства» — [ЕІУ, Розумовський](https://history.org.ua/?termin=Rozumovskyj_K)
 >
 > «створювалася так звана Малоросійська колегія на чолі з графом П. Рум’янцевим» — [Путро 2008, с. 129](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=129)
 >
 > «“такої тяжкої та небезпечної посади”» — [Путро 2008, с. 129](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=129)
+>
+> «К. Розумовський під тиском Катерини II, все ж змушений був подати “прошення” на звільнення від “такої тяжкої та небезпечної посади”» — [Путро 2008, с. 129](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=129)
+>
+> «саме гетьманство в Україні остаточно ліквідовано» — [Путро 2008, с. 129](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=129)
+>
+> «За царським маніфестом від 10 листопада й сенатським указом від 17 листопада 1764 р., К. Розумовського було звільнено» — [Путро 2008, с. 129](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=129)
+>
+> «на чолі з графом П. Рум’янцевим. Останньому була підпорядкована й Запорозька Січ» — [Путро 2008, с. 129](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=129)
 
 **100. Факт.** Катерина писала генерал-прокуророві, що треба домогтися, аби зникли і час, і сама назва гетьманів.
 
@@ -705,6 +1013,8 @@
 **101. Факт.** За втрату він дістав десять тисяч карбованців щороку, місто Гадяч і Биківську волость.
 
 > «відшкодовуючи йому втрати пенсією в розмірі 10 тис. карбованців щорічно» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
+>
+> «Перший оголошував про відставку гетьмана, підтверджуючи його права на все майно, набуте під час царювання Єлизавети» — [Когут 1996](https://web.archive.org/web/2023/http://litopys.org.ua/coss5/koh05.htm)
 
 **102. Легенда.** «Історія Русів» розказує, як після відставки Теплов у палаці кинувся цілувати колишнього гетьмана, а граф Орлов у дверях сказав євангельські слова про Юду: «І лобза, його же предаде».
 
@@ -733,6 +1043,8 @@
 > «“Вергилиевих пастухов, мною в малороссийский кобеняк переодетих”» — [Дзюба 2010, с. 66](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5)
 >
 > «я для себе маленьку провізію дьяволіків взяв» — [Фурсова 2022, с. 168](https://file.lib.in.ua/pdf/fursova-yuliia-do-pytannia-pro-hastronomichni-upodobannia-hetmana-kyryla-rozumovskoho.pdf#page=5)
+>
+> «Відомо, що під час подорожі Європою він купував неаполітанські цукерки Diavolini» — [Фурсова 2022, с. 168](https://file.lib.in.ua/pdf/fursova-yuliia-do-pytannia-pro-hastronomichni-upodobannia-hetmana-kyryla-rozumovskoho.pdf#page=5)
 
 **106. Суперечка.** Коли він повернувся, пишуть по-різному: Дзюба — 1768 року, Когут — наприкінці літа 1767-го.
 
@@ -745,6 +1057,10 @@
 > «він запрошував майстрів з України, щоб можна було з ними говорити своєю мовою» — [Дзюба 2010, с. 67](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6)
 >
 > «Його оркестр славився виконанням рогової музики» — [Дзюба 2010, с. 67](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6)
+>
+> «маєток у Петровському, спадщині його дружини, що одержав назву Петровське Розумовське» — [Дзюба 2010, с. 67](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6)
+>
+> «Сюди, як писав біограф родини Розумовських, його правнук О. Васильчиков, він запрошував майстрів» — [Дзюба 2010, с. 67](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6)
 
 **108. Факт.** Дружина Катерина Наришкіна померла 1771 року, того самого року, що й брат Олексій.
 
@@ -775,26 +1091,56 @@
 **112. Факт.** Граф Завадовський, який бачив його в Почепі, писав, що той приїхав поховати кістки у своїй землі.
 
 > «Він поїхав туди, щоб в своїй землі поховати кістки» — [Грабовець 2022, с. 397](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=2)
+>
+> «З листа Петра Завадовського до Олександра Воронцова від 30 червня 1795 р.» — [Грабовець 2022, с. 397](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=2)
+>
+> «В Почепі бачив я графа Кирила Григоровича» — [Грабовець 2022, с. 397](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=2)
 
 **113. Факт.** 23 липня 1795 року він писав синові Андрієві, що дім занепав, а сам він слабкий і хворий.
 
 > «Дім мій став, я теж слабкий і хворий, дрова діставати важко» — [Грабовець 2022, с. 397](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=2)
+>
+> «Далі мова йде про повсякденні турботи та про занепад будинку за відсутності господаря» — [Грабовець 2022, с. 397](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=2)
+>
+> «Кирило Розумовський відтоді проживав у Батурині в дерев’яному будинку, збудованому на початку гетьманства» — [Грабовець 2022, с. 397](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=2)
 
-**114. Факт.** Племінниця Софія Апраксіна склала два списки слуг: потрібних і зайвих. Він підписав перший, а про зайвих сказав: спитай спершу, чи я їм потрібен. Оповідь записав історик у 1840 році.
+**114. Факт.** Племінниця Софія Апраксіна склала два списки слуг: потрібних і зайвих. Він підписав перший, а про зайвих сказав: спитай спершу, чи я їм потрібен. Грабовець посилається на видання 1840 року. Коли записано оповідь, із цього не видно.
 
 > «Я погоджуюся з тобою, що ці люди мені не потрібні. Та все ж спочатку запитай у них» — [Грабовець 2022, с. 398](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3)
 >
 > «Чи потрібен їм я? Якщо вони відмовляться від мене, то і я, звісно, зможу без них» — [Грабовець 2022, с. 398](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3)
+>
+> «Разом з гетьманом в Батурині у той час постійно проживали племінниця Софія Апраксіна» — [Грабовець 2022, с. 398](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3)
+>
+> «Софія Апраксіна, яка у той час завідувала всіма господарськими справами гетьмана склала два списки з переліком необхідних і зайвих домашніх робітників» — [Грабовець 2022, с. 398](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3)
+>
+> «Кирило Розумовський підписав перший перелік, а інший відклав у бік, промовивши» — [Грабовець 2022, с. 398](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3)
+>
+> «Якщо вони відмовляться від мене, то і я, звісно, зможу без них!» [8]» — [Грабовець 2022, с. 398](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3)
 
 **115. Факт.** 1799 року імператор Павло I забрав у нього почесну варту й ад’ютантів. Старий гетьман написав, що лишився сам.
 
 > «по волі його Величності штат і ординарці від мене відпущені і залишився я один» — [Грабовець 2022, с. 398](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3)
+>
+> «у 1799 р. згідно розпорядження імператора Павла І військові штати при фельдмаршалах розформували» — [Грабовець 2022, с. 398](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3)
+>
+> «до князя Безбородька» — [Грабовець 2022, с. 398](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3)
+>
+> «ординарці, почесна варта, гайдуки, єгері і гусари залишили Батурин» — [Грабовець 2022, с. 398](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3)
 
 **116. Факт.** Син Андрій описав батьків день у 1800 році: о другій обід на двадцять осіб, о п’ятій чай і картярська гра бостон, о десятій вечеря.
 
 > «О другій годині був обід, за яким збиралося 20 осіб» — [Грабовець 2022, с. 399](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4)
 >
 > «О п’ятій годині відбувалося чаювання, гра в бостон» — [Грабовець 2022, с. 399](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4)
+>
+> «цілий рік (з грудня 1799 р. до січня 1801 р.) разом з батьком проживав улюблений син Андрій» — [Грабовець 2022, с. 399](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4)
+>
+> «Перебуваючи в Батурині Андрій Розумовський вів активне листування зі своєю дружиною Єлизаветою Тун» — [Грабовець 2022, с. 399](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4)
+>
+> «Завдяки ньому дізнаємося про буденне життя гетьмана. О сьомій ранку Андрій прокидався і першим йшов до батька» — [Грабовець 2022, с. 399](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4)
+>
+> «О десятій - вечеря і об одинадцятій всі розходилися» — [Грабовець 2022, с. 399](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4)
 
 **117. Факт.** Під час їжі грав оркестр і лунали українські пісні, які він любив.
 
@@ -805,6 +1151,10 @@
 > «Петро Дорошенко, Іван Мазепа, Пилип Орлик, Павло Полуботок, Семен Палій» — [Грабовець 2022, с. 399](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4)
 >
 > ««Лондонський кур’єр» (новини), «Журнал Франкфурта» (новини)» — [Грабовець 2022, с. 399](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4)
+>
+> «батуринська картинна галерея з промовистим портретним рядом політичної еліти Гетьманщини» — [Грабовець 2022, с. 399](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4)
+>
+> «Про це засвідчує періодична преса, яка надходила до Батурина» — [Грабовець 2022, с. 399](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=4)
 
 **119. Легенда.** За переказом, він любив сидіти на дубовому пні в саду Кочубеїв.
 
@@ -815,6 +1165,10 @@
 > «здесь все дышит разрушением и упадком» — [Герасько 2015, с. 30](https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=4)
 >
 > «страшный ураган и не знаешь, куда от него укрыться в картонном здешнем доме» — [Герасько 2015, с. 30](https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=4)
+>
+> «А. Розумовський також повідомляв, що «... Общий вид дома вселяет глубокую тоску» — [Герасько 2015, с. 30](https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=4)
+>
+> «В листі за квітень 1800 р. А. Розумовський повідомляв дружині, що вже декілька днів в Батурині лютує» — [Герасько 2015, с. 30](https://ethnic.history.knu.ua/data/2015/45/articles/5.pdf#page=4)
 
 **121. Факт.** Старого возили до домової церкви кріслом, по галереї. Крісло було позолочене. У 1801 році в нього загострилися хвороби суглобів.
 
@@ -827,12 +1181,20 @@
 **122. Факт.** 20 січня 1801 року він писав Андрієві, що тяжко навіть підписати лист.
 
 > «із мого підпису ви побачите, як мені тяжко підписувати лист своєю тремтячою рукою» — [Грабовець 2022, с. 400](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=5)
+>
+> «у листі від 20 січня 1801 р. до Андрія зазначено» — [Грабовець 2022, с. 400](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=5)
 
 **123. Факт.** Для подорожі на лікування в Карлсбад у Лондоні зробили карету. 1802 року її привезли до Батурина, але вона виявилася завеликою.
 
 > «у Лондоні була виготовлена спеціальна карета, котру в 1802 р. доставили до Батурина» — [Грабовець 2022, с. 400](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=5)
 >
 > «Як виявилося вона була громіздкою та непридатною для поїздки» — [Грабовець 2022, с. 400](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=5)
+>
+> «Діти, а особливо син Андрій, вмовляли батька поїхати на лікування в Європу» — [Грабовець 2022, с. 400](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=5)
+>
+> «планував здійснити лікувальну мандрівку в Карлсбад» — [Грабовець 2022, с. 400](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=5)
+>
+> «Для здійснення цієї подорожі, на замовлення Андрія Розумовського у Лондоні була виготовлена спеціальна карета» — [Грабовець 2022, с. 400](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=5)
 
 **124. Факт.** 12 листопада 1802 року в домовій церкві вінчалася його онука Варвара з князем Миколою Рєпніним.
 
@@ -855,6 +1217,10 @@
 > «помер у Батурині 9 січня 1803 року о другій годині після полудня» — [Грабовець 2022, с. 400](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=5)
 >
 > «Надгробок із білого мармуру на замовлення сина Андрія виконав відомий скульптор, син ічнянського сотенного отамана І.П. Мартос» — [Дзюба 2010, с. 67](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6)
+>
+> «Воскресенську церкву, яка є усипальницею гетьмана» — [Грабовець 2022, с. 397](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=2)
+>
+> «графа Кирила Григоровича Розумовського, який народився 18 березня 1728 року і помер у Батурині 9 січня 1803 року о другій годині після полудня» — [Грабовець 2022, с. 400](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=5)
 
 **128. Суперечка.** Енциклопедія історії України дає іншу дату смерті: 3 січня за старим стилем, 15-те за новим. Дзюба й напис на надгробку — 9 січня.
 
@@ -865,6 +1231,8 @@
 **129. Факт.** Лікар Отто фон Гун, що проїздив Україною 1805 року, записав: старі й малі, дворяни й прості люди називають часи покійного гетьмана золотими.
 
 > «прославляють його пам'ять і називають ті часи, в котрі він жив, золотими» — [Грабовець 2022, с. 398](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3)
+>
+> «лікар та мандрівник Отто фон Гун, який у 1805 р. здійснив подорож Україною» — [Грабовець 2022, с. 398](https://archive.journal-grail.science/index.php/2710-3056/article/download/564/574#page=3)
 
 **130. Факт.** Над могилою батька в Лемешах Олексій Розумовський 1760 року поставив Трьохсвятительську церкву. Путро писав 2008 року, що вона й нині стоїть. На місці батьківської хати в 1909–1910 роках спорудили земську школу. Гроші дав нащадок гетьмана Каміл Розумовський.
 
@@ -873,6 +1241,10 @@
 > «На тому місці, де колись стояла хата козака Розума» — [Путро 2008, с. 208](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=208)
 >
 > «на кошти нащадка гетьмана Каміла Розумовського ще у 1909 – 1910 роках було споруджено земську школу» — [Путро 2008, с. 208](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=208)
+>
+> «В с. Лемеші (Козелецький р-н Чернігівської обл.) й нині стоїть Трьохсвятительська церква» — [Путро 2008, с. 208](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=208)
+>
+> «На тому місці, де колись стояла хата козака Розума, в якій народилися Олексій і Кирило Розумовські» — [Путро 2008, с. 208](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=208)
 
 **131. Факт.** У Козельці на гроші Розумовських звели собор Різдва Богородиці. Дзюба датує будівництво 1752–1764 роками. У приділі собору 1762 року поховали гетьманову матір.
 
@@ -881,10 +1253,18 @@
 > «на кошти Наталії Дем’янівни Розумовської (Розумихи) – матері Олексія і Кирила» — [Путро 2008, с. 208](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=208)
 >
 > «в приділі якої була похована в 1762 р. мати Розумовських Наталія Дем'янівна» — [Дзюба 2010, с. 64](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=3)
+>
+> «мешканцям м. Козелець величний собор Різдва Богородиці» — [Путро 2008, с. 208](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=208)
 
-**132. Факт.** 1927 року завідувач Конотопського музею Поплавський без дозволу розкопав і зруйнував могилу. За це його звільнили.
+**132. Факт.** За розпорядженням про звільнення від жовтня 1927 року, завідувач Конотопського музею Поплавський без дозволу розкопав і зруйнував могилу. У документі вимагають звільнити його з посади.
 
 > «розкопав і розруйнував видатну пам’ятку минулого України – могилу гетьмана К. Розумовського у Батурині» — [Путро 2008, с. 203](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=203)
+>
+> «Розпорядження Народного комісаріату освіти УРСР про звільнення О.Ц. Поплавського з посади завідуючого Конотопським окружним музеєм жовтень 1927 р.» — [Путро 2008, с. 203](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=203)
+>
+> «Поплавський, завідувач Конотопським музеєм, без дозволу НКО УСРР, без погодження з Археологічним комітетом УАН» — [Путро 2008, с. 203](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=203)
+>
+> «негайно після одержання цього розпорядження звільнити гром. Поплавського з посади завідувача Конотопським окрмузеєм» — [Путро 2008, с. 203](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=203)
 
 **133. Факт.** Палац після його смерті перейшов до казни. Наприкінці XIX століття він був уже напіврозвалений і потерпав від військових маневрів. Після відбудови палац відкрили 22 серпня 2009 року. 22 січня того самого року в Батурині поставили пам’ятник гетьманам.
 
@@ -901,6 +1281,8 @@
 > «6 синів та 5 дочок» — [ЕІУ, Розумовські](https://history.org.ua/?termin=Rozumovski_rid)
 >
 > «п'ять синів та шість дочок, одна з них померла в дитинстві» — [Дзюба 2010, с. 67](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6)
+>
+> «К. Розумовський мав велику родину, п'ять синів та шість дочок» — [Дзюба 2010, с. 67](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=6)
 
 **135. Факт.** Син Андрій став послом у Відні. Йому Бетховен присвятив три квартети, які звуть Квартетами Розумовського; в них використано українські мелодії. Старший син Олексій став міністром освіти. Нотну збірку, яка дісталася йому від батька, бережуть у Національній бібліотеці імені Вернадського.
 
@@ -945,11 +1327,11 @@
 20. **Мирович просить поради.** Гетьман: мертве з труни не повертають. Згодом він сам сидить серед суддів цього офіцера. (96, 97)
 21. **Поцілунок Теплова.** Легенда з «Історії Русів», яка робить із Теплова Юду. (102)
 22. **Цукерки з Неаполя.** Подорож Європою після відставки. Поруч Лобисевич, який перекладав Вергілія своєю мовою. (105)
-23. **Зайві слуги.** Апраксіна приносить два списки. Він питає: а чи потрібен їм я? Оповідь записано лише 1840 року. (114)
+23. **Зайві слуги.** Апраксіна приносить два списки. Він питає: а чи потрібен їм я? У статті Грабовець є посилання на видання 1840 року. (114)
 24. **Один день у Батурині, 1800 рік.** Обід на двадцять осіб, чай, карти, пісні. Того квітня лютував буревій, від якого в старому домі не сховаєшся. (116, 117, 120)
 25. **Карета з Лондона.** Син замовив її, щоб відвезти батька лікуватися. Вона виявилася завеликою. (123)
 26. **Весілля Варвари.** 12 листопада 1802 року, домова церква. Менш ніж за два місяці гетьман помре. (124, 127)
-27. **Склеп, 1927 рік.** Завідувач музею розкопує могилу без дозволу і втрачає посаду. (132)
+27. **Розпорядження, 1927 рік.** Завідувач музею розкопав могилу без дозволу. Його вимагають звільнити. (132)
 
 **Голоси для сцен.** Дослівні слова, які можна цитувати:
 
@@ -996,7 +1378,7 @@
 | 1799 | Початок нового палацу | (125) |
 | 12 листопада 1802 | Весілля онуки Варвари | (124) |
 | 9 січня 1803 | Смерть (в Енциклопедії — 3 січня) | (127, 128) |
-| 1927 | Розкопано могилу | (132) |
+| жовтень 1927 | Розпорядження про звільнення за розкопування могили | (132) |
 | 22 серпня 2009 | Відкрито відбудований палац | (133) |
 
 ## Places
@@ -1077,7 +1459,7 @@
 - **«Академію очолив вісімнадцятирічний хлопець».** Так виходить, якщо він народився 1728 року. Путро рахує 22 роки. (1, 25)
 - **«Його обрала козацька рада».** Рада відбулася, але рішення привезли з Петербурга, а самого кандидата на площі не було. (31, 36)
 - **«Він керував академією сам».** Через молодість президента справи вів Теплов. (26)
-- **«Він відкрив у Батурині університет».** Був проєкт і чернетка грамоти. Її не підписали. (71, 72)
+- **«Він відкрив у Батурині університет».** Був проєкт і чернетка грамоти. Університет не постав. (71, 72)
 - **«Він жив у великому палаці, який тепер бачать туристи».** Палац почали 1799 року, і закінчити його він не встиг. Листи Андрія 1800 року описують старий дім. (120, 125)
 - **«Вихор зірвав стрічку, і всі зрозуміли, що гетьманству кінець».** Це оповідь «Історії Русів», написаної пізніше. (50)
 - **«Теплов поцілував його, як Юда».** Джерело те саме. Зате про ворожу записку Теплова пише історик Когут. (93, 102)
@@ -1099,7 +1481,7 @@
 1. **Багато стоїть на Путрові.** Його книжка дає найбільше сцен. Він прихильний до гетьмана й любить припущення, особливо про масонів і про змову Мировича. Такі місця позначено як здогад. (20, 98)
 2. **Другої частини книжки Путра я не знайшов.** Відкрито лише першу.
 3. **Листи й мемуари наведено через істориків.** Багато з них ідуть від праці Васильчикова 1880-х років. Її самої я не відкривав, бо це російська праця. Книжки Марії Розумовської німецькою теж не відкривав.
-4. **Окремі сцени мають одного свідка.** Дерево — Головкін, який переказує самого гетьмана. Закоханість — Катерина. Зайві слуги — запис 1840 року. (13, 77, 114)
+4. **Окремі сцени мають одного свідка.** Дерево — Головкін, який переказує самого гетьмана. Закоханість — Катерина. Зайві слуги — переказ у виданні 1840 року. (13, 77, 114)
 5. **«Історія Русів» — не документ.** З неї взято чотири місця: стрічку, пораду матері, поцілунок і дату в’їзду. Перші три позначено як легенду. (42, 50, 102)
 6. **Слова в перекладі.** Репліки Орлову, Таубертові й Мировичу Путро подає українською. Це переклад, а не запис слово в слово.
 7. **Когут, Ханенко й «Історія Русів» прочитані в мережі.** У Когута й «Історії Русів» у цій копії немає сторінок. Посилання ведуть до Вебархіву, бо сам сайт не має захищеного з’єднання.
