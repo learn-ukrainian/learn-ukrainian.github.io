@@ -793,7 +793,7 @@
           "kind": "reference",
           "said": "повісивши мачуху з батьківського наказу Грушевський, т. IX, кн. 1 ⟨http://litopys.org.ua/hrushrus/iur90220.htm⟩ с. 254",
           "why": "Друкована форма «батьківского» подана на картці й у списку цитат із доданим м’яким знаком.",
-          "settled": "corrected"
+          "settled": "kept: У цитованому виданні Грушевського, т. IX, кн. 1, с. 254 (http://litopys.org.ua/hrushrus/iur90220.htm), саме «повісивши мачуху з батьківського наказу»."
         },
         {
           "words": "9c9a8dbd",
@@ -1331,42 +1331,216 @@
           "settled": "corrected"
         }
       ]
+    },
+    {
+      "page": "bio/bohdan-khmelnytskyi",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 94,
+      "of": 1199,
+      "text": "5c91df18",
+      "ids": "bf33f1ee 8dfe421e 35bd3776 22920492 6e9c3e5d 3b69c233 c0fd6594 920f2327 d7f19ddf 2413b04b 90ce4314 c609a93b bd76fe91 a965b701 c0c79494 bc362946 d5e725ce a8bc9714 367bf9c6 0cb5c570 ae5a1831 ce6a79d5 7c451c94 e5233a7e 23739880 da1e3014 f21eee13 73067743 b2078fcc 4233c752 064081fc 3c19d6d3 54203166 6b7137be 2e3b72d2 45275d8b 03f830ed a922055f 2917d207 b2e7ca61 925dddf5 368d907a a1d31183 500cfc61 4bfe53b0 4a94a882 b8825ac8 f898a0f2 274cd2f9 44afa379 a48b039f 92ba5a27 b297203d edc00c17 f9f71dc9 5d13cdd1 22d35961 7ae15304 bca57383 88e80927 abf10162 150221e9 90fb967f caa6236d c834e979 f1ec6502 f20a542f 99e2eda7 b5a7b67f ec90e92d b9790cc7 99aec136 3f0ee325 e408382a 43b959b7 8b069024 014a0926 559b1762 a060ac66 105cd651 52825214 aef591a0 eb074885 81d459ac e869a128 06b56aa1 8f7524e8 3cc69cbb 6d5b7145 39bc15d9 82fadce9 d190eef6 0e4a9d82 66d62b0b",
+      "faults": [
+        {
+          "words": "0fa71972",
+          "kind": "uncheckable",
+          "said": "Він любив каву, а гостям за його столом подавали рибу в череп’яних мисках.",
+          "why": "У hist20-rc-bkh.txt за адресою https://archive.org/details/terra_cosaccorum збережено лише HTML-сторінку каталогу Internet Archive без тексту книжки; пошук у сервері sources (search_sources, search_literary, get_full_text) книжки Павла Халебського не виявив.",
+          "settled": "kept: Повторна звірка 10, 8dfe421e. Халебський 2009, с. 102, 107."
+        },
+        {
+          "words": "5f85c9c9",
+          "kind": "uncheckable",
+          "said": "A few years later the envoys of a king and a tsar came to talk to him. He loved coffee, and at his table guests were served fish in clay bowls.",
+          "why": "Перше речення (королівські й московські посли) підтверджується Грушевським (iur81304.htm, iur90702.htm), але друге речення про каву та рибу в череп’яних мисках спирається на Халебського (https://archive.org/details/terra_cosaccorum), тексту якого немає ані в hist20-rc-bkh.txt (лише сторінка каталогу Archive.org), ані в сервері sources.",
+          "settled": "kept: Повторна звірка 10, 35bd3776. Смолій, Степанков 1995, с. 200–201, 434."
+        },
+        {
+          "words": "186cfc31",
+          "kind": "uncheckable",
+          "said": "Смолій, Степанков, с. 147–148 ⟨https://archive.org/details/xmelnycky1995⟩: «який справді діяв часто всупереч його волі», «наказав прикувати до гармат Кривоно…",
+          "why": "У hist20-rc-bkh.txt за адресою https://archive.org/details/xmelnycky1995 збережено лише сторінку каталогу Archive.org без тексту книжки; у сервері sources є лише видання 1993 року (wave13-smolii-stepankov-bohdan-khmelnytskyi-1993, 527c7d8c_c0241, с. 116), яке має іншу пагінацію й інший текст («який діяв начебто всупереч його волі» замість «який справді діяв часто всупереч його волі»), тож видання 1995 р. і с. 147–148 не відкрилися.",
+          "settled": "kept: Повторна звірка 10, 920f2327. Смолій, Степанков 1995, с. 147–148."
+        },
+        {
+          "words": "bae0c018",
+          "kind": "uncheckable",
+          "said": "Смолій, Степанков, с. 167 ⟨https://archive.org/details/xmelnycky1995⟩: «Впізнав у ньому свого вчителя, дякував за науку, був привітним».",
+          "why": "У hist20-rc-bkh.txt за адресою https://archive.org/details/xmelnycky1995 лише сторінка каталогу Archive.org; у сервері sources цитата є у виданні 1993 р. (527c7d8c_c0278, с. 133), але видання 1995 р. і його с. 167 не відкрилися.",
+          "settled": "kept: Повторна звірка 10, 90ce4314. Смолій, Степанков 1995, с. 167."
+        },
+        {
+          "words": "96b8aebf",
+          "kind": "uncheckable",
+          "said": "Смолій, Степанков, с. 234 ⟨https://archive.org/details/xmelnycky1995⟩: «Одержавши відповідь короля, хан розпорядився припинити наступ», «змушений був із цим …",
+          "why": "У hist20-rc-bkh.txt за адресою https://archive.org/details/xmelnycky1995 збережено лише сторінку каталогу Archive.org; у сервері sources є лише видання 1993 р. (527c7d8c_c0398, с. 186), де є перші дві цитати на іншій сторінці, але видання 1995 р. і с. 234 не відкрилися.",
+          "settled": "kept: Повторна звірка 10, f21eee13. Смолій, Степанков 1995, с. 234."
+        },
+        {
+          "words": "98a79eec",
+          "kind": "uncheckable",
+          "said": "На ньому був білий дощовик»",
+          "why": "У hist20-rc-bkh.txt за адресою https://archive.org/details/terra_cosaccorum лише сторінка каталогу Archive.org без тексту книжки; у сервері sources цієї книжки немає.",
+          "settled": "kept: Повторна звірка 10, 4bfe53b0. Халебський 2009, с. 107."
+        },
+        {
+          "words": "8446e829",
+          "kind": "uncheckable",
+          "said": "Ще один хлопчик.",
+          "why": "У hist20-rc-bkh.txt за адресою https://archive.org/details/xmelnycky1995 лише сторінка каталогу Archive.org; у виданні 1993 р. в сервері sources (527c7d8c_c0101) ідеться про Юрія як наймолодшу дитину («та сином Юрієм, який народився у 1640 чи 1642 р. та став, вочевидь, наймолодшою дитиною в сім'ї»), без «ще одного хлопчика», тож текст видання 1995 р. не відкрився.",
+          "settled": "kept: Повторна звірка 10, edc00c17. Смолій, Степанков 1995, с. 69."
+        },
+        {
+          "words": "5bec1fc7",
+          "kind": "uncheckable",
+          "said": "Смолій і Степанков пишуть, що він був, вочевидь, наймолодшою дитиною.",
+          "why": "У hist20-rc-bkh.txt за адресою https://archive.org/details/xmelnycky1995 лише сторінка каталогу Archive.org; у виданні 1993 р. в сервері sources (527c7d8c_c0101) «наймолодшою дитиною» названо Юрія, а видання 1995 р. (с. 69) не відкрилося.",
+          "settled": "kept: Повторна звірка 10, f9f71dc9. Смолій, Степанков 1995, с. 69."
+        },
+        {
+          "words": "391a6c6c",
+          "kind": "uncheckable",
+          "said": "Імені вони не називають.",
+          "why": "Видання Смолія і Степанкова 1995 р. (https://archive.org/details/xmelnycky1995, с. 69) не відкрилося: у hist20-rc-bkh.txt лише сторінка каталогу Archive.org, а в сервері sources є лише видання 1993 р. (527c7d8c_c0101), де цього додаткового неназваного хлопчика немає.",
+          "settled": "kept: Повторна звірка 10, 5d13cdd1. Смолій, Степанков 1995, с. 69."
+        },
+        {
+          "words": "3d00a561",
+          "kind": "uncheckable",
+          "said": "1647. У Південній Італії та Сицилії розгорнулася боротьба проти іспанської влади.",
+          "why": "У hist20-rc-bkh.txt за адресою https://archive.org/details/xmelnycky1995 лише сторінка каталогу Archive.org без тексту книжки; пошук у сервері sources (search_literary, search_sources) у виданні 1993 р. цього фрагмента не знайшов.",
+          "settled": "kept: Повторна звірка 10, 22d35961. Смолій, Степанков 1995, с. 84."
+        },
+        {
+          "words": "1be72710",
+          "kind": "uncheckable",
+          "said": "Павло Халебський приїхав у гості разом із батьком-патріархом, і гетьман повів патріарха до фортеці зі сльозами на очах.",
+          "why": "У hist20-rc-bkh.txt за адресою https://archive.org/details/terra_cosaccorum лише сторінка каталогу Archive.org без тексту книжки; у сервері sources щоденника Павла Халебського немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "b5aec7d2",
+          "kind": "uncheckable",
+          "said": "Смолій, Степанков, с. 107 ⟨https://archive.org/details/xmelnycky1995⟩: «лише гарною легендою, котра виникла в другій половині XVII ст».",
+          "why": "У hist20-rc-bkh.txt за адресою https://archive.org/details/xmelnycky1995 лише сторінка каталогу Archive.org; у сервері sources є лише видання 1993 р. (527c7d8c_c0166, с. 82) з іншою пагінацією та OCR «котра виникла в другій половині ХУПІ ст.», тож с. 107 і точне формулювання видання 1995 р. не відкрилися.",
+          "settled": "kept: Повторна звірка 10, f20a542f. Смолій, Степанков 1995, с. 107."
+        },
+        {
+          "words": "5fb3fb39",
+          "kind": "uncheckable",
+          "said": "Смолій, Степанков, с. 77 ⟨https://archive.org/details/xmelnycky1995⟩: «десь у березні — квітні 1647 р. чигиринський підстароста організував напад на Суботів».",
+          "why": "У hist20-rc-bkh.txt за адресою https://archive.org/details/xmelnycky1995 лише сторінка каталогу Archive.org; у сервері sources є лише видання 1993 р. (527c7d8c_c0114, с. 58), тож с. 77 видання 1995 р. не відкрилася.",
+          "settled": "kept: Повторна звірка 10, b9790cc7. Смолій, Степанков 1995, с. 77."
+        },
+        {
+          "words": "b2ccfa95",
+          "kind": "uncheckable",
+          "said": "Смолій, Степанков, с. 83 ⟨https://archive.org/details/xmelnycky1995⟩: «через кумівство відпустив на поруки Хмельницького».",
+          "why": "У hist20-rc-bkh.txt за адресою https://archive.org/details/xmelnycky1995 лише сторінка каталогу Archive.org; у сервері sources цитата є у виданні 1993 р. (527c7d8c_c0127, с. 63), але с. 83 видання 1995 р. не відкрилася.",
+          "settled": "kept: Повторна звірка 10, 3f0ee325. Смолій, Степанков 1995, с. 83."
+        },
+        {
+          "words": "1c7f603a",
+          "kind": "uncheckable",
+          "said": "Ще один хлопчик.",
+          "why": "Посилається на видання Смолія і Степанкова 1995 р. (https://archive.org/details/xmelnycky1995, с. 69), яке не відкрилося (у hist20-rc-bkh.txt лише сторінка каталогу Archive.org, а в сервері sources є лише видання 1993 р. 527c7d8c_c0101, де цього додаткового хлопчика немає).",
+          "settled": "kept: Повторна звірка 10, 014a0926. Смолій, Степанков 1995, с. 69."
+        },
+        {
+          "words": "de6b9528",
+          "kind": "uncheckable",
+          "said": "Смолій, Степанков, с. 69 ⟨https://archive.org/details/xmelnycky1995⟩: «ще одним хлопчиком, котрий став, вочевидь, наймолодшою».",
+          "why": "У hist20-rc-bkh.txt за адресою https://archive.org/details/xmelnycky1995 лише сторінка каталогу Archive.org; у сервері sources є лише видання 1993 р. (527c7d8c_c0101), де сказано «та сином Юрієм, який народився у 1640 чи 1642 р. та став, вочевидь, наймолодшою дитиною в сім'ї», тож видання 1995 р. і с. 69 не відкрилися.",
+          "settled": "kept: Повторна звірка 10, 559b1762. Смолій, Степанков 1995, с. 69."
+        },
+        {
+          "words": "5f394d9b",
+          "kind": "uncheckable",
+          "said": "Координати — з Вікіданих ⟨https://www.wikidata.org/⟩, для міст це центр теперішнього міста.",
+          "why": "У hist20-rc-bkh.txt за адресою https://www.wikidata.org/ збережено лише головну сторінку Вікіданих без сторінок конкретних елементів і координат міст; доступу до мережі немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "1078ff67",
+          "kind": "stronger",
+          "said": "Літописець Самовидецькозак «Хмелницкій того не зичил» Тобто Хмельницький того не бажав: гетьман не хотів, щоб християнський король потрапив у неволю до мусул…",
+          "why": "Цитата й переказ відповідають с. 58 Літопису Самовидця, але підпис картки «козак» подає спірну гіпотезу про суспільний стан анонімного літописця як установлений факт: у передмові до того самого видання 1971 р. зазначено, що авторство дискусійне й частина дослідників заперечує належність Самовидця до козаків.",
+          "settled": "corrected"
+        }
+      ],
+      "started_at": "2026-12-29T06:53:11Z",
+      "finished_at": "2026-12-29T07:06:56Z"
+    },
+    {
+      "page": "bio/bohdan-khmelnytskyi",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 17,
+      "of": 1199,
+      "text": "5c91df18",
+      "ids": "8dfe421e 35bd3776 920f2327 90ce4314 f21eee13 4bfe53b0 edc00c17 f9f71dc9 5d13cdd1 22d35961 88e80927 f20a542f b9790cc7 3f0ee325 014a0926 559b1762 105cd651",
+      "faults": [
+        {
+          "words": "1be72710",
+          "kind": "wrong",
+          "said": "Павло Халебський приїхав у гості разом із батьком-патріархом, і гетьман повів патріарха до фортеці зі сльозами на очах.",
+          "why": "Друга частина (що гетьман повів патріарха до фортеці зі сльозами на очах) відповідає джерелу (с. 101), але «приїхав у гості» суперечить джерелу: у передмові Павло Халебський прямо заперечує, що патріарх Макарій III подорожував «в личині гостя», і пояснює, що вони їхали через Україну до Москви з необхідності, аби зібрати милостиню для сплати боргів Антиохійського престолу (с. 18–19; див. також с. 107).",
+          "settled": "corrected"
+        },
+        {
+          "words": "5f394d9b",
+          "kind": "uncheckable",
+          "said": "Координати — з Вікіданих ⟨https://www.wikidata.org/⟩, для міст це центр теперішнього міста.",
+          "why": "У вхідному файлі за адресою https://www.wikidata.org/ міститься лише головна сторінка Вікіданих (Wikidata:Main_Page) без окремих елементів міст чи координат; у entry.json немає ані Q-ідентифікаторів Вікіданих, ані самих географічних координат (лише SVG-карти), а в пісочниці немає доступу до вебу для перевірки відповідних записів Вікіданих.",
+          "settled": "corrected"
+        }
+      ],
+      "started_at": "2026-12-29T07:13:52Z",
+      "finished_at": "2026-12-29T07:19:05Z"
     }
   ],
   "sentences": {
-    "whats_new": "01338fd2 5ae1d182 0d5a5804",
+    "whats_new": "01338fd2 5ae1d182 bf33f1ee 8dfe421e 0d5a5804 35bd3776",
     "title": "f1aac42e",
     "role": "fc3790aa",
     "period": "4629d10d",
     "opening": "3626f062 1e0cd642 dae46b87 9326edf8 1b3afbfc",
     "chapters 1": "9216705c 446af66d 9f969f41 363fc701 421eb77f d3d2f4cf a4feec0b 4779d494 f9ec053b 18ac98da af74bb0a 79076469 2c4af44a 7fbed2dd d2809226 81d0cf88 566f7eb7 97aa8aaa 5843723f 42002c3a 06b136e7 d6f8f7e1 c31a8da5 d3d11cc1 a8da6636 47f89b3c 39fd8bbe 46c5b2c6 caa6d820 ab2fa6e3 abf8b9cf 971197f3 390a9fdd f0a3fa46 19ebcd2b 0052e1d0 bafeaae3 0b111b7d f3e3a511",
-    "chapters 2": "a4e10ba1 2d28376e 706df619 89c06e21 5b49a8fa 771f33cb 40a63cab 071c76ab 55f84d14 93b84538 6415be96 b75f8a49 8b00afab 7e13a56c c54a7a59 5a8a55d9 8fd802dd e8af21f5 9bf2522a c3b20d9a 74cf1940 b29436e5 d9ec03b3 13304f1d 7398c056 74829e76 65d22f90 309500d8 2d54cf66 f3a3a935 4b382bad c96c1984 667de549 38216b53 6f18cf07 ef6a9b38 e880f326 bb8501aa f5c7171d 5e6d2f45",
+    "chapters 2": "a4e10ba1 2d28376e 706df619 89c06e21 5b49a8fa 771f33cb 40a63cab 071c76ab 55f84d14 93b84538 6415be96 b75f8a49 8b00afab 7e13a56c c54a7a59 5a8a55d9 8fd802dd e8af21f5 9bf2522a c3b20d9a 74cf1940 b29436e5 d9ec03b3 13304f1d 7398c056 74829e76 65d22f90 309500d8 2d54cf66 f3a3a935 4b382bad c96c1984 667de549 38216b53 6f18cf07 ef6a9b38 e880f326 bb8501aa f5c7171d 5e6d2f45 22920492 6e9c3e5d",
     "chapters 3": "d7283dd4 7bbcb3c0 21e73ba4 4b2a1c14 da1a91d3 daa870f6 405ea890 8d03cb4b 6c1abcad a0b9b5b9 3bda8cb2 ad5a1359 d1ca6583 c6d4b3bd 8f961687 caad32c1 3221ac65 3210ae42 27e782ec 1274e8f5 5349dfb0 db985ce7 22b223b2 d7740418 3f58d810 de731fae 301b55b2 10f9cfcc 993c6008 31906dd7 8d8d9d92 64bd932b 647cb6da 70be3519 d84606cd 216e9644 35729c04 9bff9d52 270cb076 680fa3af f6c68bf0 38985557 433d1b75",
-    "chapters 4": "ef4d869f 2cb59ecb a0603956 f2cab65f e272f15a 965eb536 206a1dca 3ea714a4 a65f5d10 1a1d8f63 308d12f1 5b6f3938 b9773388 623f1dfe 7afe4126 fa14eb4f fbb51ec7 f8940fcb 07afa429 b6e9675a 8b4b49ba 134d0f49 7abb11de be74b7f8 3fedac37 80c53cb4 7736465f 9420fceb bde93665 37381180 9b09914c f787b917 53a94de4 d6a5f0ec 6e03f0b7 0c5998c8 75965ac7 b7afa07a 9e5523ef fa5d3924 ed88bf91 98141f94 224b6c67 1cfee175 16f68df9 7b637180",
-    "chapters 5": "c44ee264 baa930fe 2cc2e188 029fd1ab 926e1bce 1e1b19b9 2a2079bf 57a7d651 dd50f13b a53e67d7 9bbcc29f 0d43430c 9898dbbd 928d087b 8138625b 232aafd9 914bbfdc c11778f6 4ad90d81 17511058 95008511 5c179e4a 4bebdb22 5d3547ed 74f4b0d2 4d1f5736 47ff3037 ccbfd3e2 e3480fdb d932ab02 86fcb9d1 2d8b2e88 90a4bf10 d72c2690 d6d9b495 9c957852 ae0b9e30 38423c2d 35b9a734 3d83aae6 15dd0827 e46648b1 b3d48bdd 6afe6468 2b01f79f c679bdc9 02792df9",
-    "chapters 6": "c7e4ddc5 98f9c682 29f36321 12108d15 f8413fe7 790101eb a6b8f744 b03e9873 eef55457 46e25d03 083a545e c62ab5b5 3fe9510b 2a650687 97d1c547 d7d13e47 ee1c4ba3 9540507e 86373241 cc5bde25 65ffcb47 0a51b132 5255e310 fccc9284 fed1858c 6752e54d 4feaccec aa4f4ec6 9c5badb0 055a96cb d8204fba 182b1d1a 2129c3ba 61022a95 9f193374 e9c67d58 f076d3d8 0632dfed 27c79efd ad4ca99e 6e51d08f 29a9967d c2d55481 2cac285d 1ce39749 c928b23a bb25ecc0 7f3ad3d4 5b81227e ad2033bd 48f57907 76cb2046 b0ad4467 3a10ac81 b2cf4fb9",
-    "chapters 7": "1b257e9b ec6752dd e7b44cca 1aa112c6 0726afcf ca09026c fc0bb75b bfecabff e31fa5a2 55bfc858 bcb8719d c0bb588d c5a488f5 1712041d 3cbf9e64 373f20ab 558faa7f 2add559b 603d2f7a 4db5c726 a6e173db 9d8a4d88 89232798",
-    "chapters 8": "e6296652 f14582da f5338353 a940d30b c4942029 b26092be 91420ca1 f4bf9e45 2cd76252 565e92e1 40d427e5 3d55eb22 6fad3972 76a44deb 69ffde4c 45e63594 747f5e7b 0f2b6043 f0b1b31a c2a2a6be cdb3c058 b9be60f0 b259bece 42741499 93c1973b 4c7f45f7 50363d66 0d926ce6 341ada22 3e30e380 a07c258b 79728c12 72ccbdf6 86be3483 5594f94a f2e77ddf cb012428 c4190fb3 7d65f560 c21740ce 8462456f 5381c0f8 6312f3a1 b9d0de0f 5f7b84cb 3bb1d737 c6c92b94 68587ecf 2242858b 1f5e2fac ff1a8405 54e6374a 12a5f474 258e99e1 368a91d4 e38549a2 db5e64f5 aa427b9e 6f5f21d2 881607ae 407ffb6a b1775f54 3ac1c951 91d4d46c 68eee3d2 46bf4ef4 58b68855 bc912d62 9396028c b8ea502d 6747dffe a55e67fe 7c1e9694",
-    "chapters 9": "13e30861 d01e088d 2c8a1b15 2806b2ef e79bc47f 5240f355 5ba644c6 542e65ee eee05fa4 201d9190 ad25f2cf 9712d915 e79bfceb 1c3d6e5e 0e845c11 73b89960 9cdf56e6 f4ef5219 e6baad8e 9dd1c4bb 73024148 f5690774 b37995af 17fd7913 4cd6d7e6 79197577 b36177a3 20d41cc5 53e5c14e 8c4750f4",
+    "chapters 4": "ef4d869f a0603956 f2cab65f e272f15a 965eb536 206a1dca 3ea714a4 a65f5d10 1a1d8f63 308d12f1 5b6f3938 b9773388 623f1dfe 7afe4126 fa14eb4f fbb51ec7 f8940fcb 07afa429 134d0f49 7abb11de be74b7f8 3fedac37 80c53cb4 7736465f 9420fceb bde93665 37381180 9b09914c f787b917 53a94de4 d6a5f0ec 6e03f0b7 0c5998c8 75965ac7 b7afa07a 9e5523ef fa5d3924 ed88bf91 98141f94 224b6c67 1cfee175 16f68df9 7b637180",
+    "chapters 5": "c44ee264 3b69c233 baa930fe 2cc2e188 029fd1ab 926e1bce 1e1b19b9 2a2079bf 57a7d651 dd50f13b a53e67d7 9bbcc29f 0d43430c 9898dbbd 928d087b 8138625b 232aafd9 914bbfdc c11778f6 4ad90d81 17511058 95008511 5c179e4a 4bebdb22 5d3547ed 74f4b0d2 4d1f5736 47ff3037 ccbfd3e2 e3480fdb c0fd6594 920f2327 d932ab02 86fcb9d1 2d8b2e88 90a4bf10 d72c2690 d6d9b495 9c957852 ae0b9e30 38423c2d 35b9a734 d7f19ddf 2413b04b 90ce4314 c609a93b bd76fe91 3d83aae6 15dd0827 e46648b1 b3d48bdd 6afe6468 2b01f79f c679bdc9 02792df9",
+    "chapters 6": "c7e4ddc5 a965b701 98f9c682 29f36321 12108d15 f8413fe7 790101eb c0c79494 bc362946 d5e725ce a8bc9714 367bf9c6 a6b8f744 b03e9873 eef55457 46e25d03 083a545e c62ab5b5 3fe9510b 2a650687 97d1c547 d7d13e47 ee1c4ba3 9540507e 86373241 cc5bde25 65ffcb47 0a51b132 5255e310 fccc9284 fed1858c 6752e54d 4feaccec aa4f4ec6 9c5badb0 055a96cb d8204fba 182b1d1a 2129c3ba 61022a95 9f193374 e9c67d58 f076d3d8 0632dfed 27c79efd ad4ca99e 6e51d08f 0cb5c570 29a9967d c2d55481 2cac285d 1ce39749 c928b23a bb25ecc0 7f3ad3d4 5b81227e ad2033bd 48f57907 76cb2046 b0ad4467 3a10ac81 b2cf4fb9 ae5a1831 ce6a79d5",
+    "chapters 7": "1b257e9b 7c451c94 ec6752dd e7b44cca 1aa112c6 0726afcf ca09026c fc0bb75b bfecabff e31fa5a2 55bfc858 bcb8719d e5233a7e 23739880 da1e3014 f21eee13 73067743 b2078fcc c0bb588d c5a488f5 1712041d 3cbf9e64 373f20ab 558faa7f 2add559b 603d2f7a 4db5c726 a6e173db 9d8a4d88 89232798",
+    "chapters 8": "e6296652 4233c752 f14582da f5338353 a940d30b c4942029 b26092be 91420ca1 f4bf9e45 2cd76252 565e92e1 40d427e5 3d55eb22 6fad3972 76a44deb 69ffde4c 064081fc 3c19d6d3 45e63594 747f5e7b 0f2b6043 f0b1b31a c2a2a6be cdb3c058 b9be60f0 b259bece 42741499 93c1973b 4c7f45f7 50363d66 0d926ce6 341ada22 3e30e380 a07c258b 79728c12 72ccbdf6 86be3483 5594f94a f2e77ddf cb012428 c4190fb3 7d65f560 c21740ce 54203166 6b7137be 8462456f 5381c0f8 6312f3a1 b9d0de0f 5f7b84cb 3bb1d737 c6c92b94 68587ecf 2242858b 1f5e2fac ff1a8405 54e6374a 12a5f474 258e99e1 368a91d4 e38549a2 db5e64f5 aa427b9e 6f5f21d2 881607ae 407ffb6a b1775f54 3ac1c951 91d4d46c 68eee3d2 46bf4ef4 58b68855 bc912d62 9396028c b8ea502d 6747dffe a55e67fe 7c1e9694",
+    "chapters 9": "13e30861 2e3b72d2 d01e088d 2c8a1b15 45275d8b 03f830ed a922055f 2806b2ef e79bc47f 5240f355 5ba644c6 542e65ee eee05fa4 201d9190 2917d207 b2e7ca61 925dddf5 368d907a a1d31183 500cfc61 ad25f2cf 9712d915 e79bfceb 1c3d6e5e 0e845c11 73b89960 9cdf56e6 f4ef5219 e6baad8e 9dd1c4bb 73024148 f5690774 b37995af 17fd7913 4cd6d7e6 79197577 b36177a3 20d41cc5 53e5c14e 8c4750f4",
     "chapters 10": "0aeff75f 7f56e077 26811f18 697e019e d28e70c8 f8e02617 9c4ed7e0 0338ba62 780f0a73 d225c920 7a1ebd40 2d4d35bc 756dc37e ae5f7300 ab16c7da 53d6de46 34953c12 5059d4dd 4a0a5543 71f653e7 31432b19 0d610582 bf2db967 b7aba75d 77a57b5c 2afa5227 3705ce77 3d2ba9e3 6c424123 eb408890 7ce06db2 28056068 01565107 bad3c33d 9d3b1219 ae27508e 7fe1db6c 4fd55d31 39b661e5 abed50ef 440fa889 81773390 b6565950 68d289b1 703733d3 59423ca9 f251f845 193cb852 4cf07305 eee1623f c31ac9c5 960d39ea 092fcf06 72dd6f87 a35f0e07 297bb667 eb33f361",
-    "chapters 11": "bf35c1fb ee53c107 6389a69c 89210999 0c4bcbe0 3aad7a4c f5623fa7 2dcfc700 de2a696c a014a57d 5ca3a225 a0e7fe9f a9f1bff6 54071cba 65d79439 a3f27c6b 0626239c 8ca5fbba 76a6f5b1 c142d119 c320ab42 02a75db9 b90a0289 c38dd444 c8604847 0e513d5e 68b7ae18 6c959650",
+    "chapters 11": "bf35c1fb ee53c107 6389a69c 89210999 0c4bcbe0 3aad7a4c f5623fa7 2dcfc700 de2a696c a014a57d 5ca3a225 a0e7fe9f a9f1bff6 54071cba 65d79439 a3f27c6b 0626239c 8ca5fbba 76a6f5b1 c142d119 c320ab42 02a75db9 b90a0289 4bfe53b0 c38dd444 c8604847 0e513d5e 68b7ae18 6c959650",
     "chapters 12": "1a175696 8677f612 46b51054 68cca890 257f698a 6495248b 955790de 7fea0d0b 8cc49257 b223b760 29be3cdf 3b4b913b d509648e 69f21c87 4efbe9bb 3cecd21e cb821cd5 8b91b5cf a5559cc3 e1c49aef bf7e24c6 75ee885c 2dd70381 f91b3eed 5e5e0f54 881d5ee8 7ec9f26f 8ab2f685 c29a4aa4 a83e5145 8cfaeb50 9afe638d 2d94488c 3df50c91 9b9e7181",
     "chapters 13": "ac0d2d07 ad40c160 f2f2fafb ed495e00 7d198281 59ecf002 bbc28742 bcd0705e 5f2050c0 b9d2ac4d f427c45b c59c4a1f a5949b55 7a044c7e 0ca4b960 2687b76e 0f1af15b 490aa9e5 8502ee8e 16c74d45 98dc432f 337f840c d5223c8b f1bbbc9d ee6c6c8b 34159409 5f62e7ff 1a52856c",
     "maps": "86d1925e 4cb67151",
-    "stops": "c8b4eea4 3419ee7e 5afe1e5c 25994e5b 01dad837 cfea91da 572fc825 99c9e771 607bf17e e4ecf535 bab7862f",
-    "glossary": "63dcea2d 3e745f8e 78189f11 1f73f6b1 43c1240f 79baa6a5 162c0cc9 2291cd2a 72affd91 d82c3803 e7b68596 eb8f413f 9f8aaea9 29b3a54c e7c035f7 6caaa9a5 91cc944b 6a46dd56 06767a4f 2ee0165e 5c549927 4dd8fb1d b756dd91 c1885310 df36a71d 147b4cf1 149cee6c ae669c4c fd99d2f6 969027f4 add90807 f3ddffad 208077f3 43ef76f6 ac7de006 8eb00edb c2d86112 9c985a9a 2401e971 ce5e65f3 180fff7f beb3cb03 d2ee4983 c39305c8 44c21a1d cc1a6c70 41ece8b6 acba2975 27c6fa59 11661472",
-    "years": "2f779504 fc730644 7daa398a 0dfc7d4f 4315d9e4 fd87645d 29b68e21 9f402beb ba0909d5 7e93c486 72548c8c b49a7cc4 6c10f3ce 4a521f88 712dddc3 328e7d25 e6cf7259 3cdde7b1 4e32fe3c a4a6b238 9010a0c7 9f6957ea e3ce2144 b6083588 1c943957 f1e6f205 59545fee 7916339c 47b81fc4 434e35e0 b9f3289f 292a9f4f 5b8ee059 adceefa6 98cb08d1 27c480f1 d792a215 3fbb2d3d 46175a1d 320252aa b53fd95c 10e26e02 ba334d10 e82780f2 f1734730 3a91acb5",
-    "family": "d6645a76 b4d461fd 1345d797 c18ad705 69c0ffaf 9f81d9be 59a690dd 726799bc 9d7428d3 282ae074 90adf21a e8402dfe d99a64e6 c9680e92 664cb3eb 6f964442 66158a42 47487815 b96ddcc0 5be56960 49763af5 3daf0383 3735d3eb f9f55d9a 78c6a644 d2273f09 cd20218a f52a9c49",
-    "world": "b5ec9730 791ce5c8 1bcf16ee f9339e9a 1536f161 09557d3a ceeb4be9",
-    "witness": "b3650909 097f9bf1 e8df3c6d d6d9d3da fe57e8f3 24ee5a59 bed2e985 e6332dff 4b8dd247 a4300652",
+    "stops": "c8b4eea4 3419ee7e 5afe1e5c 25994e5b 4a94a882 01dad837 cfea91da 572fc825 99c9e771 607bf17e e4ecf535 bab7862f",
+    "glossary": "63dcea2d b8825ac8 3e745f8e 78189f11 1f73f6b1 43c1240f 79baa6a5 162c0cc9 2291cd2a 72affd91 d82c3803 e7b68596 eb8f413f 9f8aaea9 29b3a54c e7c035f7 6caaa9a5 91cc944b 6a46dd56 06767a4f 2ee0165e 5c549927 4dd8fb1d b756dd91 c1885310 df36a71d 147b4cf1 149cee6c ae669c4c fd99d2f6 969027f4 add90807 f3ddffad 208077f3 43ef76f6 ac7de006 8eb00edb c2d86112 9c985a9a 2401e971 ce5e65f3 180fff7f beb3cb03 d2ee4983 c39305c8 44c21a1d cc1a6c70 41ece8b6 acba2975 27c6fa59 11661472",
+    "years": "2f779504 fc730644 7daa398a 0dfc7d4f 4315d9e4 fd87645d 29b68e21 9f402beb ba0909d5 f898a0f2 274cd2f9 44afa379 a48b039f 7e93c486 72548c8c b49a7cc4 6c10f3ce 4a521f88 712dddc3 328e7d25 e6cf7259 3cdde7b1 4e32fe3c a4a6b238 9010a0c7 9f6957ea e3ce2144 b6083588 1c943957 f1e6f205 92ba5a27 b297203d 59545fee 7916339c 47b81fc4 434e35e0 b9f3289f 292a9f4f 5b8ee059 adceefa6 98cb08d1 27c480f1 d792a215 3fbb2d3d 46175a1d 320252aa b53fd95c 10e26e02 ba334d10 e82780f2 f1734730 3a91acb5",
+    "family": "d6645a76 b4d461fd 1345d797 c18ad705 69c0ffaf 9f81d9be 59a690dd 726799bc 9d7428d3 282ae074 90adf21a e8402dfe d99a64e6 c9680e92 664cb3eb 6f964442 66158a42 47487815 b96ddcc0 edc00c17 f9f71dc9 5d13cdd1 5be56960 49763af5 3daf0383 3735d3eb f9f55d9a 78c6a644 d2273f09 cd20218a f52a9c49",
+    "world": "b5ec9730 791ce5c8 22d35961 1bcf16ee f9339e9a 1536f161 09557d3a ceeb4be9",
+    "witness": "7ae15304 bca57383 b3650909 097f9bf1 e8df3c6d 24ee5a59 bed2e985 e6332dff 4b8dd247 a4300652",
     "unknown": "2963194f b8346b52 e88ecd70 6a6f782d ff218c10 dd1991d1 78ea8ba8 72c8dcdc 0bb18e72 2c3f2ad2 8d36b3b9 f6e4d655 a010aa3a a86b8e71 db6bd715 9eb591f2 f36a10ee 9dc78397 2075916e c53e2639 ecb90706 925c3e56 bb2c8ce7 3bd2666a",
-    "sourceIntro": "25e1b8fa 7a7a4300 b27bd12e 8164e0d1 f263dc1b 33732daf 0c65c401",
-    "sources": "a37d3e23 5f981bc6 d362d3f7 b2fe02e0 821fd357 d532664a de753768 9405f6ac 69c10f29 3b75e6e7 fc1ff8df b6dbd3b7 33490c6c d00d1733 f2cb07ab ec5741b4 3caf78eb 1137fbca ae69bd51 83ed635e 3667e005 be7dbf8e c598699c 94e73646 9fab8561 00d0a0bc cd276bb8 a6a5f0b6 2307f12e 3e2970fa 3c93483b 6be8809a bd8bdaff f2e6cce0 22c8b445 bedcadef 4f274ed6 80feaa42 bd85f499 13691848 27aff270 ce527a58 1df273e2 4c0756ee 5f53351b 3464dcb3 405acfff b3a1d344 8dadb226 ef8a34c4 c6ef1060 a6ce558a 423f169f 726f1f9d 222acb3a 1b73f863 1392cdb9 319bbc07 d5110061 782447f2 0e8a0b96 f21d12db 0740cb38 d707dabf e6a54126 dec2ae68 5a0a1d17 ed56ff10 92efc5dd 512602e2 d98da1cc d883a4f1 905d4497 86836575 b427f73e 1757a956 e7117049 02514754 eef12b9c d260c908 4032f787 7f85c413 a4404b83 31f21055 8484cfd8 5664fc9c d7a031eb d2455374 0df3e21e d8128c9a 4c1f0229 eab2a0d8 58b0eca2 54eeb383 cce91d51 5d69903c f1b0c1d6 83481662 9859ba37 1f8a8146 bcca54e4 98878cbb ca4d9ff7 0d8a153a 13a6598b 86885347 69e43d39 46a2853f 47c4b041 db003ab5 dd8886bb 0f9679c0 7fadca2b ee42ba85 24fdba09 1f3de860 393a8f5d 961396b4 b5749322 221d140c 9e2aa807 8818b3f6 e6ed4f66 55bfdd76 aa1a8946 ad1b9c31 c752dfaf c6256ddf 6a3f5e96 a8024391 523c9eb3 d2a38efb 9ece9f7a 89c4221b 04b9d379 4c20da6e 4a203b31 61130aba 3c1bd9a2 025ad68d 97bb1b33 88549032 3de1c30d 08c9ea0a 43972196 701a0267 1c23a75a f54ffb14 5450397f 05bc887b 9ab74ae0 9ac59d98 9ba89057 f1c68ac2 50d54626 09e820b2 8f5c9c00 857e04a9 1c145496 7fdc4316 5b4d2430 43fe1df8 fc056e06 bed67187 6d83a503 c8e88f64 dfd419a2 fbf7384c 135e9ec9 7ca9623b af4b4c19 371cd394 4c5acb20 478530f1 3bbbd247 5f34f4b8 b8619331 2cd377b0 b9c5ca93 a3ed4fa5 58a75a6f 6403197d a4ddb373 9e5267f8 8aade9e3 7d33e86d 2435e9ba b2da9c8a 03df28dd 296922fc 90662504 d0fab757 9db7c739 8c2e01b3 ee8b4a5f 2ffdfebc 0c2d0d9f 7c0bc8d1 fb6919d1 13f44c41 d8f4d4fc a37fea1d 5b6d2045 4c3f58fe 5f3b5a91 3581270a 5b85d0c2 0303bc53 37d1cd1a 8c559486 7df182cc a3421f96 319ec52d a955ce89 007ea8ff fd58fd2b e31aad1b 31131a93 17e113fb ffae4a80 d3df4f15 416877c6 80e89333 e5cf22c2 f221432c fa6c91c2 bf4ace35 3ff92bb5 b25181f9 5a5a3b30 2d9549f5 488eecb6 68b888c8 292f57e9 1d22e365 4314ee38 c688f965 f6273121 8b470e92 1276d2a4 1128ada3 0444f691 420d81b8 dabb88c6 195b5755 0d5e270e edd347b2 7880922f e917b4f9 102e0854 8b6622d7 245b408c d032e71d d69644b0 1b481cd1 3cfd0fa4",
+    "sourceIntro": "25e1b8fa 7a7a4300 b27bd12e 8164e0d1 abf10162 150221e9 f263dc1b 33732daf 0c65c401",
+    "sources": "a37d3e23 5f981bc6 d362d3f7 b2fe02e0 821fd357 d532664a de753768 9405f6ac 69c10f29 3b75e6e7 fc1ff8df b6dbd3b7 33490c6c d00d1733 f2cb07ab ec5741b4 3caf78eb 90fb967f 1137fbca ae69bd51 83ed635e 3667e005 be7dbf8e c598699c 94e73646 9fab8561 00d0a0bc cd276bb8 a6a5f0b6 2307f12e caa6236d c834e979 3e2970fa 3c93483b 6be8809a bd8bdaff f2e6cce0 22c8b445 bedcadef 4f274ed6 80feaa42 bd85f499 13691848 27aff270 ce527a58 1df273e2 4c0756ee 5f53351b 3464dcb3 405acfff b3a1d344 8dadb226 ef8a34c4 c6ef1060 a6ce558a 423f169f 726f1f9d 222acb3a 1b73f863 1392cdb9 f1ec6502 f20a542f 99e2eda7 319bbc07 d5110061 782447f2 0e8a0b96 f21d12db 0740cb38 d707dabf e6a54126 dec2ae68 5a0a1d17 ed56ff10 92efc5dd 512602e2 d98da1cc d883a4f1 905d4497 86836575 b427f73e 1757a956 e7117049 02514754 eef12b9c d260c908 4032f787 7f85c413 a4404b83 31f21055 8484cfd8 5664fc9c d7a031eb d2455374 0df3e21e d8128c9a 4c1f0229 eab2a0d8 58b0eca2 54eeb383 cce91d51 5d69903c f1b0c1d6 83481662 9859ba37 1f8a8146 bcca54e4 98878cbb ca4d9ff7 0d8a153a 13a6598b 86885347 69e43d39 46a2853f 47c4b041 db003ab5 dd8886bb 0f9679c0 7fadca2b ee42ba85 24fdba09 1f3de860 393a8f5d 961396b4 b5749322 b5a7b67f 221d140c 9e2aa807 8818b3f6 e6ed4f66 55bfdd76 aa1a8946 ad1b9c31 c752dfaf c6256ddf 6a3f5e96 a8024391 523c9eb3 d2a38efb 9ece9f7a ec90e92d b9790cc7 89c4221b 99aec136 3f0ee325 04b9d379 4c20da6e 4a203b31 61130aba 3c1bd9a2 025ad68d 97bb1b33 88549032 e408382a 43b959b7 3de1c30d 08c9ea0a 43972196 701a0267 1c23a75a f54ffb14 5450397f 05bc887b 9ab74ae0 9ac59d98 9ba89057 f1c68ac2 50d54626 09e820b2 8f5c9c00 857e04a9 1c145496 7fdc4316 5b4d2430 43fe1df8 fc056e06 bed67187 6d83a503 c8e88f64 dfd419a2 fbf7384c 135e9ec9 7ca9623b af4b4c19 371cd394 4c5acb20 478530f1 3bbbd247 5f34f4b8 b8619331 2cd377b0 b9c5ca93 a3ed4fa5 58a75a6f 6403197d a4ddb373 9e5267f8 8aade9e3 7d33e86d 2435e9ba b2da9c8a 03df28dd 296922fc 8b069024 90662504 d0fab757 9db7c739 8c2e01b3 ee8b4a5f 2ffdfebc 0c2d0d9f 7c0bc8d1 fb6919d1 13f44c41 d8f4d4fc a37fea1d 5b6d2045 4c3f58fe 5f3b5a91 014a0926 559b1762 3581270a 5b85d0c2 0303bc53 37d1cd1a 8c559486 7df182cc a3421f96 319ec52d a955ce89 007ea8ff fd58fd2b e31aad1b 31131a93 17e113fb ffae4a80 d3df4f15 416877c6 80e89333 aef591a0 e5cf22c2 f221432c bf4ace35 3ff92bb5 b25181f9 5a5a3b30 2d9549f5 488eecb6 68b888c8 292f57e9 1d22e365 4314ee38 c688f965 f6273121 8b470e92 1276d2a4 1128ada3 0444f691 420d81b8 dabb88c6 195b5755 0d5e270e edd347b2 7880922f e917b4f9 102e0854 eb074885 8b6622d7 245b408c d032e71d 81d459ac e869a128 06b56aa1 d69644b0 1b481cd1 3cfd0fa4",
     "pictures": "f53f9d0a 393553d6 f18ca9eb 704d3044 60808cd0 ea77f978 2182e8e1 d7e51332 8ee3a968 c0c7a1f6 2f79fec7 d3739083 8fb3ee97 9a4c9436 a1e12c2d 3367f82d 981ecccc 4305ea52 172da9c5 fd91eba9 ddb46384 2367b1df dd033fdd 1a8cdbb9 8790a8ce 7b37b725 a454cc41 e2d82048 3396d276 e82e0caf cd373379 da52ddf7 bc812694 f926e37d 845a1f72 66d93bea 8e729ca8 bc54a23f f0bc26fb",
     "visit": "00928414 37d58029 b16d324b e28af07b 6c35c5ac 51da4e53 2d55741a 7dc2c5b6 a78aa460 3ab67db9 441d2073 d919adea 76cdea7c e1ff5cf2",
     "reading": "d709647e 96b0638b dadc45ae bc319f24 767046d9 87f46af4",
     "sentence": "ed7c50ed",
     "attribution": "e7df707d",
-    "exercises": "fb2b52de e6d9ef3a 0feee3e5 5170de24 c5cbe582 ea92102e 93b9e54a b6aa283c d7bb86c5 9b416319 bccea8e5 06c25712 43ad79c7 a075ee39 0dda0919 fb4e5a61 ed7bc41e 32d6ec8c 70c5e346 51498ed5 8c30bb23 c44af463 3ba4a55c 85d189bd 63df03f3 8a5dafc0 1c11dab0 53f2610d f295bd15 10d79196 20fc634f 8de323e2 39d46b40 07c4f26d 0d2fc829 0522e114 3d5551d9 c15fb115 b2c9a3fb 9640cbee c907a88d 83c8181c e318dd83 200e5f26 0167c241 686b1ad0 20baf6b3 1adda279 60ffd070 7ffe6f96"
+    "exercises": "fb2b52de e6d9ef3a 0feee3e5 5170de24 c5cbe582 ea92102e 93b9e54a b6aa283c d7bb86c5 9b416319 bccea8e5 06c25712 43ad79c7 8f7524e8 3cc69cbb a075ee39 0dda0919 fb4e5a61 ed7bc41e 32d6ec8c 70c5e346 51498ed5 8c30bb23 6d5b7145 39bc15d9 85d189bd 63df03f3 8a5dafc0 1c11dab0 82fadce9 f295bd15 10d79196 20fc634f 8de323e2 39d46b40 07c4f26d 0d2fc829 0522e114 3d5551d9 c15fb115 0e4a9d82 66d62b0b b2c9a3fb 9640cbee c907a88d 83c8181c e318dd83 200e5f26 0167c241 686b1ad0 20baf6b3 1adda279 60ffd070 7ffe6f96"
   }
 }
