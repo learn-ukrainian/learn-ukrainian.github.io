@@ -162,6 +162,19 @@ def test_anna_needs_no_row_or_voice_label(course, capsys):
     assert "replace" not in issues(capsys, "1")
 
 
+def test_a_dialogue_of_podorozhi_passes_only_as_the_publishers_own_file(course, capsys, monkeypatch):
+    """Defect class: a whole dialogue by people needs a computer's row, or a changed copy of it passes."""
+    course.about["hello"].update(source=sound.PODOROZHI + "1-0/1-3m/", voice="")
+    assert FILE in issues(capsys, "1") and "replace" in issues(capsys, "1")
+    monkeypatch.setattr(sound, "PODOROZHI_WHOLE", {TAKE["sha256"]})
+    assert "replace" not in issues(capsys, "1")
+    course.about["hello"]["source"] = sound.COMMONS + "hello.ogg"
+    assert "replace" in issues(capsys, "1")
+    course.about["hello"]["source"] = sound.PODOROZHI + "1-0/1-3m/"
+    course.audio.write_bytes(b"a louder copy")  # the receipt still names the right file
+    assert "replace" in issues(capsys, "1")
+
+
 def test_the_first_day_and_a_line_cut_from_one_take_pass(course, capsys):
     register(course, way="conversation")
     assert "replace" not in issues(capsys, "1")
@@ -210,11 +223,13 @@ def test_one_button_cannot_chain_two_lines(course, capsys):
     course.about["hello"].update(source=sound.ANNA)
     course.about["again"] = course.about["hello"]
     other = FILE.replace("hello", "again")
-    course.page.write_text(lesson({}, text=island("DialogueBox", {"exchanges": [
-        {"audioUrl": FILE, "text": WORDS}, {"audioUrl": other, "text": WORDS},
-    ]})), encoding="utf-8")
+    lines = {"exchanges": [{"audioUrl": FILE, "text": WORDS}, {"audioUrl": other, "text": WORDS}]}
+    course.page.write_text(lesson({}, text=island("DialogueBox", lines)), encoding="utf-8")
     out = issues(capsys, "1")
     assert FILE in out and other in out and "one take" in out
+    # With ``conversation: false`` the page shows no button for the whole talk, so nothing plays in sequence.
+    course.page.write_text(lesson({}, text=island("DialogueBox", {**lines, "conversation": False})), encoding="utf-8")
+    assert "in sequence" not in issues(capsys, "1")
 
 
 def test_a_receipt_cannot_hide_an_old_sound_without_the_mp3(course, capsys):
