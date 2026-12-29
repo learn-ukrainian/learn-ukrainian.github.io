@@ -300,6 +300,30 @@ def test_an_unmeasured_voice_is_named_in_the_doubt_about_a_vowel() -> None:
         assert not wrong and len(doubtful) == 1 and speaker in doubtful[0]
 
 
+def test_the_command_of_the_doubt_measures_a_new_voice_from_its_single_lines(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: the doubt names no way out, or a whole conversation or two words give a voice its values."""
+    pair, new = "computer-Gacrux and computer-Achernar", "computer-Achernar"
+    [doubt] = judge("ми", says("ми"), None, computer=True, speaker=pair)[1]
+    assert f"to measure {new}, " in doubt and doubt.endswith(f"run: {vowels.MEASURE}")
+    assert "to measure" not in judge("ми", says("ми"), None, speaker="Olha of Commons")[1][0]
+
+    lines = [("ні", new, 3.2), ("сік", new, 3.0), ("кіт", new, 3.6), ("дім", pair, 9.0), ("ліс", "computer-Laomedeia", 3.1)]
+    for text, *_ in lines:
+        (tmp_path / f"{text}.mp3").write_bytes(text.encode())
+    table = tmp_path / "list.tsv"
+    table.write_text("".join(f"{text}.mp3\t{text}\t{speaker}\t\n" for text, speaker, _ in lines), encoding="utf-8")
+    monkeypatch.setattr(vowels, "hear_all", lambda rows: (
+        says(text, vowels=[[1, first, 15.5]]) for (_, text), (*_, first) in zip(rows, lines, strict=True)))
+    monkeypatch.setattr("scripts.a1_course.sound.measure", lambda path: {"wait": 0.1, "edge": -40.0, "loudness": -20.0, "seconds": 1.0})
+    main([str(table), "--centres"])
+    assert capsys.readouterr().out.splitlines()[-2:] == [
+        f'    "{new}": (3.20, 15.50),  # 3 stressed і',
+        "computer-Laomedeia: 1 stressed і measured, at least 3 are needed",
+    ]
+
+
 def test_only_words_that_differ_in_a_near_sound_are_a_pair() -> None:
     """Defect class: any two short words count as a pair, or a real one such as “рис” and “рись” is missed."""
     pairs = [("дім", "дим"), ("Рис", "рись"), ("гриб", "грип"), ("коза́", "коса́"), ("не", "ні"), ("го́ри", "хо́ри")]
