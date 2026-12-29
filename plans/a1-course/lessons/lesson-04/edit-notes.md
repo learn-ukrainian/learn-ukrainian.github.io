@@ -277,3 +277,25 @@ No word of the text changes. Only the sounds of the two conversations are new: 1
 | --- | --- | --- | --- |
 | In the shop | Eight lines and the whole, in which Andrii sounds like two men | A new take | The owner heard it on the public page. Each person now keeps one voice from the first line to the last. |
 | On the street | Five lines and the whole | A new take | The same reason. |
+
+## Draft of 1.3
+
+The Х of the computer voice in «хо́лод» was too weak to hear on a phone. Anna Ohoiko now says both words for Г and Х.
+
+| Where | Before | After | Why |
+| --- | --- | --- | --- |
+| Part 3, the sentence before the table | In each pair of words below, only one consonant changes. | Your throat hums at the start of **го́луб** and stays silent at the start of **хо́лодно**. In **плід** and **пліт**, only the last consonant changes. | го́луб and хо́лодно end differently. The sentence says what to feel. |
+| Part 3, the table | го́лод hunger, хо́лод cold | го́луб pigeon, хо́лодно it’s cold | Two whole recordings by Anna Ohoiko. |
+| Exercise 6 | хо́лод, “cold”, ends in a voiced д. | плід, “fruit”, ends in a voiced д. | плід stands in the table above and pairs with пліт. |
+| Exercise 7, words 1 and 3 | Which word do you hear? го́лод or хо́лод | Which letter does the word begin with? Г or Х | Only the first sound can give the answer. |
+| Exercise 7, instruction | Listen and choose the word you hear. | Listen and choose the letter or the word. | It has both kinds of question. |
+| To recognise | го́лод, хо́лод | хо́лодно | го́луб is in the list already. |
+
+Settled: «хо́лод» from Anna Ohoiko’s podcast (ULP 6-208) stays out, because with a clean start its Х is too short to tell it safely from «го́лод».
+
+The teacher reading of this draft asked for two repairs, both in the guide to handwriting:
+
+| Where | Before | After | Why |
+| --- | --- | --- | --- |
+| Part 4, Г г, how га is joined | The end of the wave runs up to the top of а. | The end of the wave runs up to the top of а. The oval then goes back to the left. | The drawn stroke does both, as after м, л and н. In the picture it touches the oval low on the left, so the first half alone seemed to contradict it. |
+| Part 4, Й й, how йо is joined | The turn to the right at the writing line runs up to the top of о. The curved mark still comes last. | The turn to the right at the writing line runs up to the top of о. The oval then goes back to the left. The curved mark still comes last. | The same reason. |
