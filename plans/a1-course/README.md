@@ -473,6 +473,11 @@ Recordings the stress model mishears:
 | Lesson 5, `zhyvu-leda.mp3` | `9127cbd7df52` | живу́ | жи́ву | 14.3 | A blind listener heard «живу́». ULIF entry 70870 gives живу́ here. Peak measurements for the two vowels in the order printed and misheard are -18.4 and -15.0 dB, 215 and 145 ms, 182 and 340 Hz. |
 | Lesson 2, `conversation-lesson-02-welcome.mp3` | `7e210d7d881f` | дя́кую | дяку́ю | 20.2 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -13.3 and -18.8 dB, 175 and 95 ms, 176 and 95 Hz. |
 | Lesson 4, `conversation-lesson-04-shop.mp3` | `34e83cc20634` | дя́кую | дяку́ю | 25.4 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -15.4 and -16.2 dB, 105 and 65 ms. |
+| Lesson 4, `conversation-lesson-04-shop.mp3` | `8b0e926d9b91` | дя́кую | дяку́ю | 19.9 | Its line `diakuiu-do-pobachennia.mp3` comes from the same take. A listening model heard «дя́кую» there in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 4, `diakuiu-do-pobachennia.mp3` | `f824aef5e5f9` | дя́кую | дяку́ю | 20.9 | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 4, `mariia-thanks.mp3` | `7c8c6d1bcdbc` | дя́кую | дяку́ю | 23.7 | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 4, `conversation-lesson-04-street.mp3` | `46608b617e61` | дя́кую | дяку́ю | 19.6 | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 4, `assistant-day.mp3` | `b5e65092bfa5` | до́брий | добри́й | 6.2 | This row rests on measurements; no listening answer confirms it. In `conversation-lesson-04-shop.mp3`, from the same take, the stress model hears this word right by 12.6. The loudest 50 ms windows for о and и start at 150 and 270 ms and measure −14.5 and −17.1 dBFS; the pitch rises from 239 to 296 Hz only after them, towards «день». A person heard the whole conversation and named no fault. ULIF entry 10 gives до́брий here. |
 | Lesson 6, `conversation-lesson-06-call.mp3` | `f099c84ee9cf` | добра́ніч | добрані́ч | 8.1 | A blind listener heard «добра́ніч». Peak measurements for the two vowels in the order printed and misheard are -14.9 and -45.2 dB, 85 and 95 ms. |
 | Lesson 9, `conversation-lesson-09-visitor.mp3` | `e6d9f9a3d04c` | дя́кую | дяку́ю | 18.3 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
 | Lesson 9, `dobre-a-ty-yak.mp3` | `cecbf0a76558` | дя́кую | дяку́ю | 21.0 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
@@ -563,6 +568,7 @@ Near vowels confirmed by listening:
 | Lesson 3, `conversation-lesson-03-names.mp3` | `5f66f240e811` | Як тебе́ зва́ти? Мене́ зва́ти Ні́на. Ду́же приє́мно! | 24 | 0.52 Bark from і. A blind listener heard и. |
 | Lesson 3, `conversation-lesson-03-selfie.mp3` | `d0e4cdb45417` | Три, два, оди́н! А де кіт? Він там! | 3 | 0.62 Bark from і. A blind listener heard и. |
 | Lesson 3, `mene-zvaty-nina.mp3` | `0867d3c46d7f` | Мене́ зва́ти Ні́на. | 10 | 0.50 Bark from і. A blind listener heard и. |
+| Lesson 4, `conversation-lesson-04-street.mp3` | `46608b617e61` | Приві́т! Як спра́ви? Приві́т! До́бре. А ти як? До́бре! А де Ві́ра? Вона́ там, де банк. Дя́кую! | 34 | 0.4 Bark from і. Each line alone, cut from the same take, raises no doubt about its и. |
 | Lesson 5, `kyievi.mp3` | `975808aaabbb` | Ки́єві | 2 | 0.59 Bark from і. A blind listener heard и. |
 | Lesson 7, `conversation-lesson-07-wrong-door.mp3` | `fde64fd3b7c2` | Це вхід? Ні, це ви́хід. Вхід там. | 16 | 0.54 Bark from і. A blind listener heard и. |
 | Lesson 8, `kyiv-stolytsia.mp3` | `bde9894fb446` | Ки́їв — столи́ця. | 2 | 0.20 Bark from і. A blind listener heard и. |
@@ -637,6 +643,8 @@ Fast endings confirmed by listening:
 | File | SHA-256 begins | Printed | Fade | Proof |
 | --- | --- | --- | ---: | --- |
 | Lesson 1, `vowel-o.mp3` | `50ce9dc43a04` | о | 40 ms | A blind listener heard the whole end of «О́». |
+| Lesson 4, `assistant-goodbye.mp3` | `bab0ebc0a45c` | До поба́чення! | 40 ms | The raw take has the same end: it falls below −50 dBFS and stays there for its last 90 ms, and the file keeps all of it. |
+| Lesson 4, `conversation-lesson-04-shop.mp3` | `8b0e926d9b91` | До́брий день! До́брий день! Хліб, будь ла́ска. Це все? І сік. Ось хліб, а ось сік. Дя́кую! До поба́чення! До поба́чення! | 40 ms | The raw take has the same end: it falls below −50 dBFS and stays there for its last 90 ms, and the file keeps all of it. |
 | Lesson 5, `conversation-lesson-05-table.mp3` | `b5db7bdde879` | До́брий день! Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Як вас зва́ти? Мене́ зва́ти Марі́я. Я живу́ в Ки́єві. Дя́кую! Ось, будь ла́ска. Ду́же дя́кую! До поба́чення! Будь ла́ска. До поба́чення! | 40 ms | A blind listener heard the whole end of «До́брий де́нь! Як ва́с зва́ти? До́брий де́нь! Повторі́ть, будь ла́ска. Як ва́с зва́ти? Мене́ зва́ти Марі́я. Я живу́ в Ки́єві. Дя́кую! О́сь, будь ла́ска. Ду́же дя́кую! До поба́чення! Будь ла́ска. До поба́чення!». |
 | Lesson 5, `ya-zhyvu-v.mp3` | `6fa268c23ee0` | Я живу́ в … | 20 ms | A blind listener heard the whole end of «Я живу́ в». |
 | Lesson 5, `zhyvu-leda.mp3` | `9127cbd7df52` | живу́ | 30 ms | A blind listener heard the whole end of «Живу́.». |

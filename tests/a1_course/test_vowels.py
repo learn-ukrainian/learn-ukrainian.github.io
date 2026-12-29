@@ -249,6 +249,35 @@ def test_a_whole_end_proof_belongs_to_the_file_and_its_fade(monkeypatch: pytest.
     assert judge("о", heard | {"said": "е", "instead": "е", "by": 8.0}, HALIA, computer=True)[0]
 
 
+SHOP_LINES = "До́брий день! До́брий день! Хліб, будь ла́ска. Це все? І сік. Ось хліб, а ось сік. Дя́кую! До поба́чення! До поба́чення!"
+STREET_LINES = "Приві́т! Як спра́ви? Приві́т! До́бре. А ти як? До́бре! А де Ві́ра? Вона́ там, де банк. Дя́кую!"
+
+
+@pytest.mark.parametrize(
+    ("text", "recording", "measured"),
+    [
+        ("До́брий день!", "b5e65092bfa5afc7e96434b09a0dd5b1b7c3353dd6a9719d9e6586b7a53610de", {"stress": [[1, 4, 6.2]]}),
+        (
+            "Дя́кую! До поба́чення!",
+            "f824aef5e5f9477be8710e598fc52bbca5f239942851929c3ffea30806c8df04",
+            {"stress": [[1, 3, 20.9]]},
+        ),
+        ("Дя́кую!", "7c8c6d1bcdbc9d0441d38f30c08fc3a1d473bb05c9422fdf56390ecd6baba346", {"stress": [[1, 3, 23.7]]}),
+        (SHOP_LINES, "8b0e926d9b91290d9d551c4be0a4b6d0eeb383b601e691769e811f444a0c5533", {"stress": [[73, 75, 19.9]]}),
+        (STREET_LINES, "46608b617e61b4f75bec4c656d850b9b0cd097435a8dbd0e1bd916e900da1587", {"stress": [[72, 74, 19.6]]}),
+        (STREET_LINES, "46608b617e61b4f75bec4c656d850b9b0cd097435a8dbd0e1bd916e900da1587", {"vowels": [[33, 3.01, 13.65]]}),
+        ("До поба́чення!", "bab0ebc0a45c03f5a55d203477ca0799b1fab08f6875e7f3cacff8afd7975f82", {"fall_ms": 40, "rest_ms": 80}),
+        (SHOP_LINES, "8b0e926d9b91290d9d551c4be0a4b6d0eeb383b601e691769e811f444a0c5533", {"fall_ms": 40, "rest_ms": 80}),
+    ],
+)
+def test_a_proof_for_lesson_4_settles_one_doubt_of_one_file(text: str, recording: str, measured: dict[str, Any]) -> None:
+    near = (3.0, 14.0)  # an і close to the и of «ти» in the street conversation
+    heard = says(letters(text), sha256=recording, **measured)
+    assert judge(text, heard, near, computer=True) == ([], [])
+    wrong, doubtful = judge(text, heard | {"sha256": "0" * 64}, near, computer=True)
+    assert not wrong and len(doubtful) == 1
+
+
 def test_each_google_voice_of_the_course_is_known_without_words_of_its_own() -> None:
     """Defect class: a lesson with few lines of a Google voice sends each of its sentences with “и” to a person."""
     assert {"computer-Leda", "computer-Zephyr", "computer-Puck", "computer-Gacrux", "computer-Sulafat"} <= centres([]).keys()
