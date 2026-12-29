@@ -5,8 +5,8 @@ The gate lives in ``scripts/ci/bio_preparation_gate.py`` and runs from
 defended here:
 
 * the validator is reachable from the one required gate (``ci-gate``) and
-  nothing can skip it (no job-level or step-level ``if:``, and checks.sh runs
-  every check unconditionally);
+  only cancellation or a failed PR record prerequisite can skip its job,
+  and checks.sh runs every check unconditionally;
 * its change detection is intact (rename decomposition + registry-entry tracking);
 * the path classifier deciding *which* BIO files it validates still recognises
   every capsule surface, exercised directly.
@@ -20,6 +20,7 @@ import pytest
 import yaml
 
 from scripts.ci.bio_preparation_gate import is_bio_preparation_path
+from tests.test_ci_pr_triggers import assert_pr_record_prerequisite
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CI_WORKFLOW = REPO_ROOT / ".github/workflows/ci.yml"
@@ -63,8 +64,7 @@ def test_bio_preparation_validator_is_reachable_from_the_required_gate() -> None
 
 def test_nothing_can_skip_the_bio_preparation_validator() -> None:
     _, job = _checks_job()
-    # Checks, including BIO validation, run on every non-cancelled event tier.
-    assert job.get("if") == "${{ !cancelled() }}", "event routing must not skip BIO validation"
+    assert_pr_record_prerequisite(job)
     assert "reuse" not in job.get("needs", [])
     assert "if" not in job["_step"], "the checks.sh step carries an `if:` and could be skipped"
     # checks.sh runs every check at top level, never inside a condition.

@@ -26,6 +26,7 @@ from lu_machinery.ci import pytest_report
 from lu_machinery.ci.split_tests import assign, read_list
 
 from tests.conftest import LU_PYTEST_SHARD_FILES_ENV_VAR, _load_shard_allowlist, pytest_ignore_collect
+from tests.test_ci_pr_triggers import assert_pr_record_prerequisite
 
 pytestmark = pytest.mark.usefixtures("_clear_allowlist_cache")
 
@@ -320,7 +321,7 @@ def test_pytest_is_skipped_only_on_pull_requests() -> None:
     # A PR runs them only when pr-scope reports that it changes pytest infrastructure.
     for name in ("pytest", "refresh-pytest-durations"):
         assert jobs[name]["if"] == "${{ !cancelled() && (github.event_name != 'pull_request' || needs.pr-scope.outputs.full-suite == 'true') }}"
-    assert jobs["frontend"]["if"] == "${{ !cancelled() }}"
+    assert_pr_record_prerequisite(jobs["frontend"])
     refresh = jobs["refresh-pytest-durations"]
     assert all("if" not in step for step in refresh["steps"] if step.get("name") != "Second try at the checkout")
     collection = next(step for step in jobs["checks"]["steps"] if step.get("name") == "Collect pytest for PR admission")
