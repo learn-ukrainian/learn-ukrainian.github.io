@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import subprocess
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
@@ -621,3 +622,18 @@ def test_metrics_endpoint_counts_requests_and_5xx_errors(tmp_path: Path, monkeyp
             assert pinned.status_code == 200
             assert pinned.headers["content-type"] == pinned_type
             assert "# EOF" not in pinned.text
+
+
+def test_release_app_task_reads_stay_in_the_isolated_batch_state() -> None:
+    """Defect class: a release-app test reading the live primary task store.
+
+    The shared ``_isolate_dispatch_task_store`` fixture in ``tests/conftest.py``
+    must retarget the installed ``lu_machinery.api.main.app``'s batch state as
+    well as ``delegate_router._tasks_dir()`` to the per-test ``LU_TASKS_DIR``;
+    otherwise Monitor API tests read the live primary checkout's task store.
+    """
+    from lu_machinery.api import delegate_router
+
+    isolated = Path(os.environ["LU_TASKS_DIR"])
+    assert Path(api_main.app.state.ctx.roots.batch_state_dir) == isolated.parent
+    assert delegate_router._tasks_dir() == isolated

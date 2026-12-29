@@ -190,7 +190,7 @@ def _get_seminar_activity_examples(track: str) -> str:
 - type: reading
   id: {slug}-reading-1
   title: "Читання першоджерела"
-  text: "Lengthy primary source text in Ukrainian. This should be a substantial passage (200-500 words) that provides rich material for analysis. Include historical context, key arguments, and specific details that students can engage with critically..."
+  text: "Lengthy primary source text in Ukrainian. This should be a substantial passage that provides rich material for analysis. Include historical context, key arguments, and specific details that students can engage with critically..."
   questions:
     - question: "Яка основна ідея тексту?"
       answer: "Model answer explaining the main idea with evidence from the text..."
@@ -201,7 +201,7 @@ def _get_seminar_activity_examples(track: str) -> str:
   title: "Критичний аналіз"
   source_reading: "{slug}-reading-1"
   prompt: "Проаналізуйте, як автор використовує..."
-  model_answer: "Detailed analysis in Ukrainian (150-300 words)..."
+  model_answer: "Detailed analysis in Ukrainian..."
   rubric:
     - criteria: "Аргументація"
       description: "Логічність та обґрунтованість аргументів"
@@ -214,7 +214,7 @@ def _get_seminar_activity_examples(track: str) -> str:
   title: "Аналітичне есе"
   source_reading: "{slug}-reading-1"
   prompt: "Напишіть есе про значення..."
-  model_answer: "Detailed model answer in Ukrainian (250-400 words)..."
+  model_answer: "Detailed model answer in Ukrainian..."
   rubric:
     - criteria: "Тезисність"
       description: "Чіткість тези та висновків"

@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/oleksa-dovbush",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-28",
     "change": "Ми уточнили, хто свідчив у суді й хто скаржився на полковника, замінили портрет на початку сторінки й пояснили, що про нього відомо.",
-    "sha256": "f929a3eb6d507d91078106b13c168df89fe49e4b37ca4467ec02f2b8f7d17345"
+    "sha256": "f929a3eb6d507d91078106b13c168df89fe49e4b37ca4467ec02f2b8f7d17345",
+    "proof": {
+      "head": "6b9b02b701b43a8b2b152a593dd316eccfdba6e0",
+      "sha256": "fc0f77f6dbab1f3aba87cdd831eeb07f98ef75760f5e8ac3c1718da7be94d845",
+      "inputs_sha256": "206585af5bdf573e2762f90c69d7bb556db64bd7c08d674a5e51f25ca963aff1"
+    }
   },
   "kept": [
     {
