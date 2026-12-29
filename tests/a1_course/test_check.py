@@ -858,6 +858,56 @@ def test_the_words_follow_the_word_table(
     assert (code, reason in out) == (1 if reason else 0, True), out
 
 
+WORD_CARD = "{ words: [{ url: '', text: 'до́брий', en: 'good'%s }] }"
+
+
+@pytest.mark.site_toolchain
+@pytest.mark.parametrize(
+    ("teaches", "block", "word", "met"),
+    [
+        ("letters", "{ list: [{ url: '', text: 'до́брий', en: 'good' }] }", "до́брий", True),
+        ("letters", WORD_CARD % "", "до́брий", True),
+        ("letters", "{ vowels: [{ letter: 'и', words: [{ url: '', text: 'до́брий', en: 'good' }] }] }", "до́брий", True),
+        ("letters", "{ alphabet: [{ key_word: 'до́брий', note: 'good' }] }", "до́брий", True),
+        ("letters", "{ list: [{ url: '', text: 'До́брий!', en: 'Good!' }] }", "до́брий", True),
+        ("letters", "{ list: [{ url: '', text: 'ім’я́', en: 'name' }] }", "ім’я́", True),
+        ("letters", "{ list: [{ url: '', text: 'До́брий день!', en: 'Good day!' }] }", "до́брий", False),
+        ("letters", "{ list: [{ url: '', text: 'Я до́брий.', en: 'I am kind.' }] }", "до́брий", False),
+        ("letters", "{ alphabet: [{ key_word: 'до́брий' }] }", "до́брий", False),
+        ("letters", WORD_CARD % ", place: 'at the end'", "до́брий", False),
+        ("letters", "{ p: 'до́брий' }", "до́брий", False),
+        ("conversation", WORD_CARD % "", "до́брий", False),
+        ("letters", WORD_CARD % "", "до́бре", False),  # the course has them in two rows
+    ],
+)  # fmt: skip
+def test_a_word_of_an_earlier_letters_lesson_is_met(
+    teaches: str, block: str, word: str, met: bool, tmp_path: Path
+) -> None:
+    """Defect class: a lesson is refused for a word that a letters lesson gave with its meaning, or a word passes that
+    was only printed there, stood beside a position or is another word of the same family."""
+    for number in (1, 2):
+        (tmp_path / f"data/lesson-{number:02d}").mkdir(parents=True)
+        path = tmp_path / f"a1/lesson-{number:02d}/index.html"
+        path.parent.mkdir(parents=True)
+        # what the page prints for a position looks like a meaning
+        shown = f"<p>{word}</p>" if number == 2 else "<ul><li><button>до́брий</button> <span>at the end</span></li></ul>"
+        path.write_text(lesson(PARTS, letters=ALL_LETTERS, text=shown), encoding="utf-8")
+    source = f"export const lesson = {{ parts: [{{ blocks: [{block}] }}] }};"
+    (tmp_path / "data/lesson-01/lesson.ts").write_text(source, encoding="utf-8")
+    receipt = facts(path)
+    # the dictionary's answer in the receipt of lesson 4
+    form = plain(word).replace("’", "'")
+    receipt["words"][form]["lemmas"] = {"добре": ["добре", "добрий"], "добрий": ["добрий", "добрити"]}.get(form, [form])
+    (tmp_path / "lesson-02").mkdir()
+    (tmp_path / "lesson-02/receipt.json").write_text(json.dumps({"ukrainian": receipt}), encoding="utf-8")
+    rows = [{**ROW, "teaches": teaches}, {**ROW, "lesson": 2, "teaches": "conversation"}]
+    words = [row for row in TABLE if row["word"] != "добрий"]
+    table = {"lessons.tsv": rows, "words.tsv": [*words, entry("до́брий", 4), entry("до́бре", 4), entry("ім'я́", 4)]}
+    course = SimpleNamespace(table=table.__getitem__, LETTERS=["маотук"])
+    found = check.check_lesson(2, [path], course, tmp_path, tmp_path / "data", tmp_path)
+    assert any(f"“{form}” comes in lesson 4" in fault.reason for fault in found) is not met
+
+
 def test_middle_dots_join_syllables_without_fusing_paired_job_titles(tmp_path: Path) -> None:
     path = tmp_path / "index.html"
     path.write_text("<main><p>мо · ло · ко́, журналі́ст · журналі́стка, сім’я́ · кіт</p></main>", encoding="utf-8")

@@ -55,7 +55,7 @@ const own = <T extends LessonExercise>({ kind: _kind, name: _name, ...props }: T
   {task.kind === 'order' && <Order client:visible isUkrainian={false} {...own(task)} {...itsSounds} />}
   {task.kind === 'talk' && <>
     <p class="task">{aloud ? <Prose text={task.instruction} aloud={aloud} /> : task.instruction}</p>
-    <DialogueBox client:visible isUkrainian={false} exchanges={task.exchanges} title={task.title} {...(task.conversation && { conversation: task.conversation })} />
+    <DialogueBox client:visible isUkrainian={false} exchanges={task.exchanges} title={task.title} conversation={task.conversation} />
   </>}
   {task.kind === 'sort' && <GroupSort client:visible englishOnly {...own(task)} {...itsSounds} />}
   {/* These two do not play a recording themselves: the script below shows and plays the word from the template. */}
