@@ -40,10 +40,11 @@
     "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14940#issuecomment-8186895966"
   },
   "must_count": 2,
+  "before_fingerprint": "sha256-v2-b64:SaqRgSWd2dvJ9hokeFP0A8saqFMMjKT_sNOVqPp6BMc",
   "writer": "gpt-6.3-astra",
   "editor": "claude-opus-5-6",
   "reviewer": "gemini-4-neon",
-  "recorded_at": "2026-12-29T13:21:53Z",
+  "recorded_at": "2026-12-29T14:09:33Z",
   "step_timestamps": {
     "sources": "2026-12-24T23:38:03Z",
     "plan": "2026-12-27T00:38:56Z",
@@ -55,8 +56,8 @@
     "teacher_reread": "2026-12-29T10:38:00Z",
     "sound": "2026-12-29T13:12:57Z",
     "final_read": "2026-12-29T13:21:33Z",
-    "auto_checks": "2026-12-29T13:21:52Z",
-    "publish": "2026-12-29T13:21:53Z"
+    "auto_checks": "2026-12-29T14:09:32Z",
+    "publish": "2026-12-29T14:09:33Z"
   },
   "task": [
     "lead9-teach-l06",
