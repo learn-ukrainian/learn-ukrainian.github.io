@@ -165,7 +165,7 @@ Project-side:
   1. `curl -s /api/state/manifest` (tiny hashes → decide fetches; supports ETag/304)
   2. Conditional: `/api/rules?format=markdown`, `/api/session/current?agent=orchestrator`
   3. `/api/orient` (git, issues, delegate, runtime, health, pipeline) or `?fresh=true`
-- Key status: `/api/state/summary` (tracks: total/published_mdx/audit_passing/etc.), `/api/dashboard/track/{track}`, `/api/orient`, `/api/delegate/active`, `/api/runtime/agents`, `/api/health`
+- Key status: `/api/orient`, `/api/delegate/active`, `/api/runtime/agents`, `/api/health`. For curriculum files use `.venv/bin/python scripts/manifest_utils.py level <track>` and `.venv/bin/python -m scripts.build.verify_shippable <track> <slug>`.
 - Full contract: `/openapi.json` (narrative: `docs/MONITOR-API.md`)
 
 **gh + MCP:** `gh` CLI installed and ready (pr list/view/diff/comment/merge). Also github MCP (search_tool first for schema, then use_tool github__*).

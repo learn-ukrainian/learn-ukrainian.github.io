@@ -1,8 +1,7 @@
 # Module Build Token Telemetry Runbook
 
 This runbook is the source of truth for token telemetry on module-build work.
-Every module-build PR should persist one telemetry record through the local
-Monitor API and include the same summary in the PR body or merge note.
+Record one token telemetry summary per module build in the PR body or merge note.
 
 ## Required Fields
 
@@ -26,60 +25,7 @@ Every record should also include:
 Token fields may be actual or estimated, but the `token_source` field must say
 which. Use `unavailable` rather than inventing numbers when no telemetry exists.
 
-## API
-
-Persist telemetry with:
-
-```bash
-curl -s -X POST http://localhost:8765/api/telemetry/module-builds \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "run_id": "b1-m13-pr3148",
-    "level": "b1",
-    "slug": "alternation-consonants-verbs",
-    "branch": "codex/b1-m13-alternation-verbs",
-    "commit_sha": "7066d5f506",
-    "pr_number": 3148,
-    "pr_url": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/3148",
-    "status": "merged",
-    "swarm_used": true,
-    "swarm_label": "thin",
-    "swarm_note": "Used bounded reviewers and validation runner.",
-    "wall_clock_minutes": 30.5,
-    "source": "codex-final",
-    "participants": [
-      {
-        "role": "main",
-        "agent": "codex",
-        "model": "gpt-5.5",
-        "effort": "xhigh",
-        "label": "integration",
-        "prompt_tokens": 120000,
-        "response_tokens": 18000,
-        "token_source": "estimated"
-      },
-      {
-        "role": "helper",
-        "agent": "gemini",
-        "model": "gemini-3.1-pro-preview",
-        "label": "independent review",
-        "total_tokens": 42000,
-        "token_source": "estimated"
-      }
-    ]
-  }'
-```
-
-Read recent records:
-
-```bash
-curl -s 'http://localhost:8765/api/telemetry/module-builds?level=b1'
-curl -s 'http://localhost:8765/api/telemetry/module-builds/b1/alternation-consonants-verbs'
-curl -s 'http://localhost:8765/api/telemetry/module-builds?swarm_used=false'
-```
-
-The SQLite store lives under `data/telemetry/` and is local runtime state. Do
-not add the database file to PRs.
+Keep historical SQLite files in local runtime storage.
 
 ## PR Summary Format
 
