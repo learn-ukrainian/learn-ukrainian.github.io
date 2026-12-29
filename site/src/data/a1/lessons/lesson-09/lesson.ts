@@ -15,6 +15,8 @@ const sulafat = computer('Sulafat');
 
 /** The key is the file name in site/public/audio/a1/lesson-09. */
 const own = {
+  repeat: ohoiko('Повторі́ть, будь ла́ска.', 'Could you say that again, please?', 'episode11/'),
+  warm: ohoiko('Ду́же дя́кую!', 'Thank you very much!', 'ph-essential/'),
   tse: ohoiko('це', 'this is, these are', 'ph-language/'),
   shcho: ohoiko('що', 'what', 'ph-essential/'),
   ty: ohoiko('ти', 'you (one friend)', 'ph-essential/'),
@@ -104,8 +106,6 @@ const shared = {
   'you-are-welcome': from('02', ohoiko('Будь ла́ска!', 'You’re welcome!', 'ph-essential/')),
   'do-pobachennia': from('04', ohoiko('До поба́чення!', 'Goodbye!', 'ph-essential/')),
   'yak-spravy': from('04', ohoiko('Як спра́ви?', 'How are you?', 'episode1/')),
-  repeat: from('06', ohoiko('Повторі́ть, будь ла́ска.', 'Could you say that again, please?', 'episode11/')),
-  warm: from('06', ohoiko('Ду́же дя́кую!', 'Thank you very much!', 'ph-essential/')),
   vykhid: from('07', ohoiko('ви́хід', 'exit', 'fmu43/')),
   vidchyneno: from('07', ohoiko('відчи́нено', 'it’s open', 'fmu18/')),
   zachyneno: from('07', ohoiko('зачи́нено', 'it’s closed', 'fmu18/')),

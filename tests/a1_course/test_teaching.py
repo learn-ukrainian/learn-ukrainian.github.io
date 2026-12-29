@@ -46,6 +46,17 @@ def test_teacher_gets_only_applicable_questions_and_the_whole_review_unit() -> N
     assert lesson(50)["closed_set"] in course.teacher_questions(lesson(50), rows)
 
 
+def test_a_known_phrase_of_one_lesson_cannot_make_the_plans_of_its_neighbours_stale() -> None:
+    def plans(phrases: str) -> dict[int, str]:
+        rows = [{**row, "teaches": "review; conversation" + phrases} if row["lesson"] == 9 else row
+                for row in course.tables().table("lessons.tsv")]  # fmt: skip
+        return {row["lesson"]: course.teacher_questions(row, rows) for row in rows[:10]}
+
+    before, after = plans(""), plans("; known phrases: Ось, Ду́же приє́мно!")
+    assert "Ось, Ду́же приє́мно!" in after.pop(9) and "Ось" not in before.pop(9)
+    assert after == before
+
+
 def page_at(tmp_path: Path, number: int, body: str) -> Page:
     path = tmp_path / "lesson.html"
     path.write_text(f"<main><h1>Title</h1>{body}</main>", encoding="utf-8")

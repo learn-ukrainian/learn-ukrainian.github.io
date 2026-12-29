@@ -164,6 +164,11 @@ def teacher_questions(row: dict, lessons: list[dict]) -> str:
     )
     questions.append(
         "Unit sequence\n"
-        + "\n".join(f"- {r['lesson']}. {r['title']} — {r['teaches']}" for r in lessons if r["unit"] == row["unit"])
+        + "\n".join(
+            # A phrase that one lesson knows must not change the plan, and so the readings, of its neighbours.
+            f"- {r['lesson']}. {r['title']} — {'; '.join(x for x in r['teaches'].split('; ') if not x.startswith('known phrases: '))}"
+            for r in lessons
+            if r["unit"] == row["unit"]
+        )
     )
     return "\n\n".join(questions)

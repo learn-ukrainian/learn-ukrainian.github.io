@@ -61,8 +61,6 @@ KNOWN_FAULTS: dict[int, tuple[str, str, dict[str, int], str]] = {
         {"silent": 12}, "1.0"),
     8: (TODAY, "the family phrases play word by word and the voices jump in pitch on the reader's model",
         {"pitch": 2, "row": 7, "take": 8, "model": 9}, "1.0"),
-    9: (TODAY, "the scene uses separate takes on the reader's model",
-        {"silent": 1, "part": 1, "glued": 2, "pitch": 1, "row": 3, "take": 21, "repeat": 2, "model": 24}, "1.0"),  # Remove with #14972.
     10: (TODAY, "Nina speaks with Zephyr, the greetings use separate takes and Friend speaks on two forbidden models",
          {"glued": 3, "voice": 4, "take": 22, "repeat": 2, "model": 25, "mixed": 1}, "1.0"),
 }  # fmt: skip
