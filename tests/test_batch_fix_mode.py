@@ -160,6 +160,17 @@ class TestDiagnoseModule:
             "gates": gates,
         }
 
+    def test_fix_mode_audits_short_lessons(self, monkeypatch):
+        from scripts.batch_gemini_runner import processing
+
+        self.md_file.write_text("# Test\nA worked example.")
+        self.paths["plan"].write_text("title: Test")
+        status = self._make_status({"lesson": "pass"}, overall_status="pass")
+        monkeypatch.setattr(processing, "get_module_paths", lambda track, slug: self.paths)
+        monkeypatch.setattr(processing, "run_audit", lambda path: {"passed": True})
+        monkeypatch.setattr(processing, "_read_status_json", lambda paths, slug: status)
+        assert self.runner.process_module_fix("test-slug")
+
     def test_done_when_all_pass(self):
         status = self._make_status(
             {"meta": "pass", "lesson": "pass", "activities": "pass",
@@ -391,6 +402,29 @@ class TestFilterSchemaForTrack:
 
 class TestActivityExamples:
     """Test _get_seminar_activity_examples and _get_core_activity_examples."""
+
+    def test_legacy_plan_and_template_cannot_steer_lesson_length(self, tmp_path, monkeypatch):
+        from scripts.batch_gemini_runner import prompt
+
+        monkeypatch.setattr(prompt, "num_for_slug", lambda track, slug: 1)
+        template = tmp_path / "content.md"
+        template.write_text("{TOPIC_TITLE}\n{PLAN_PATH}\n{WORD_TARGET} {OVERSHOOT_TARGET} {WORD_PERCENT}")
+        runner = BatchRunner.__new__(BatchRunner)
+        runner.track = "b1"
+        runner.config = {"templates": {2: template}}
+        paths = {key: tmp_path / key for key in ("plan", "research", "meta", "md", "activities", "vocabulary")}
+        paths["plan"].write_text("title: Topic\nword_target: 8000\ncontent_outline:\n- section: Examples\n  words: 7000\n")
+        rendered = runner._generate_prompt(2, "topic", paths)
+        assert "Topic" in rendered and "Examples" in rendered
+        assert "8000" not in rendered and "7000" not in rendered and "12000" not in rendered
+
+    def test_seminar_examples_ask_for_evidence_without_passage_or_answer_quotas(self):
+        from scripts.batch_gemini_runner import _get_seminar_activity_examples
+
+        examples = _get_seminar_activity_examples("hist")
+        assert "primary source" in examples
+        assert "model_answer" in examples
+        assert " words)" not in examples
 
     def test_seminar_examples_have_delimiters(self):
         """Activity examples must include the standard delimiters."""
