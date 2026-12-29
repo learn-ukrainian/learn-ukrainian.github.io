@@ -132,3 +132,9 @@ Earlier entries describe the previous text. R numbers refer to required points a
 - **M O2 · Taken** (4, 6, card 4 and dictionary notes). Used the same headdress as in Mohyla 75. The earlier card relied on a secondary dictionary for its church meaning.
 - **§25 · Taken** (13, father and exercise 5). Removed consonant clashes before ж, с and ц.
 - **§53 · Taken** (87). Capitalized the dedication within the church name.
+
+## Follow-up to the whole reading, 29 December 2026
+
+- **Optional 1 · Not taken** (75). The next sentence identifies Petro Mohyla and explains his father's title immediately after «господарчикови та й Борецькому». Repeating the epithet in a different case adds no identification.
+- **Optional 2 · Taken** (Witnesses). In «стогнемо всї ми» and «присягали всї», the vowel precedes в. Comparing «всї» with «всі» isolates the letter that belongs to the edition.
+- **3e443bf8 · Taken** (41, note and draft). The pamphlet carries the year alone. Only the reply carries the date 7 August 1621.

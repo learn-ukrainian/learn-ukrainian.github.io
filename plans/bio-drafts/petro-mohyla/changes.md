@@ -128,3 +128,9 @@ Earlier entries describe the previous text. R numbers refer to required points a
 - **O6 · Not taken** (37 and 61). Paragraph 5 introduces Ihor. The wordplay now also names him in 36 and the notes identify his study. Repeating the name in 37 and 61 adds no new identification.
 - **O7 · Taken** (Witnesses, 12, 23, 73 and images 4–5). Applied the rule at all three pauses and checked adjacent consonants, including both copies of the fresco caption.
 - **O8 · Not taken** (First picture). The portrait is tall. Its two proportional files preserve the full textile and the inscription. The shared viewer determines available width. No caption or factual error.
+
+## Follow-up to the whole reading, 29 December 2026
+
+- **Optional 1 · Taken** (Sources, Де він учився). After «називають», «учителів» follows Правопис § 23.1.1, «Наш учитель».
+- **Optional 2 · Taken** (Berestove, alternative text). «каменю та цегли» follows the specific rule for a conjunction after ю in § 24.4.
+- **f3984d34 · Taken** (45, card 56). Removed the credit for the animate noun. The СУМ-20 mirror gives both the stress and the meaning of the adverb.
