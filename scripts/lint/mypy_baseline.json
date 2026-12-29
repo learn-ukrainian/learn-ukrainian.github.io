@@ -1058,16 +1058,6 @@
       "message": "Value of type \"None | tuple[str, float]\" is not indexable"
     },
     {
-      "path": "scripts/audit/bakeoff_aggregate.py",
-      "code": "index",
-      "message": "Value of type \"None | tuple[str, float]\" is not indexable"
-    },
-    {
-      "path": "scripts/audit/bakeoff_aggregate.py",
-      "code": "index",
-      "message": "Value of type \"None | tuple[str, float]\" is not indexable"
-    },
-    {
       "path": "scripts/audit/bakeoff_run.py",
       "code": "no-any-return",
       "message": "Returning Any from function declared to return \"str\""
@@ -4021,11 +4011,6 @@
       "path": "scripts/audit/review_plan.py",
       "code": "no-any-return",
       "message": "Returning Any from function declared to return \"None | dict[Any, Any]\""
-    },
-    {
-      "path": "scripts/audit/review_plan.py",
-      "code": "no-any-return",
-      "message": "Returning Any from function declared to return \"dict[Any, Any]\""
     },
     {
       "path": "scripts/audit/review_plan.py",

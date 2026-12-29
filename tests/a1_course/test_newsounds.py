@@ -162,6 +162,19 @@ def test_anna_needs_no_row_or_voice_label(course, capsys):
     assert "replace" not in issues(capsys, "1")
 
 
+def test_a_dialogue_of_podorozhi_passes_only_as_the_publishers_own_file(course, capsys, monkeypatch):
+    """Defect class: a whole dialogue by people needs a computer's row, or a changed copy of it passes."""
+    course.about["hello"].update(source=sound.PODOROZHI + "1-0/1-3m/", voice="")
+    assert FILE in issues(capsys, "1") and "replace" in issues(capsys, "1")
+    monkeypatch.setattr(sound, "PODOROZHI_WHOLE", {TAKE["sha256"]})
+    assert "replace" not in issues(capsys, "1")
+    course.about["hello"]["source"] = sound.COMMONS + "hello.ogg"
+    assert "replace" in issues(capsys, "1")
+    course.about["hello"]["source"] = sound.PODOROZHI + "1-0/1-3m/"
+    course.audio.write_bytes(b"a louder copy")  # the receipt still names the right file
+    assert "replace" in issues(capsys, "1")
+
+
 def test_the_first_day_and_a_line_cut_from_one_take_pass(course, capsys):
     register(course, way="conversation")
     assert "replace" not in issues(capsys, "1")
