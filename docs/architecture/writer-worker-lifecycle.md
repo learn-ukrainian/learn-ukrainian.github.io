@@ -889,7 +889,7 @@ Owned test paths:
 - `tests/orchestration/test_integration_sweep.py`
 - `tests/orchestration/test_merge_queue_keeper.py`
 - `tests/api/test_delegate_active.py`
-- `tests/api/test_fleet_workers.py`
+- agentic-machinery/machinery `tests/api/test_fleet_workers.py`
 - `tests/api/test_lane_health.py`
 - `tests/api/test_occupancy.py`
 - `tests/build/test_fresh_writer.py`

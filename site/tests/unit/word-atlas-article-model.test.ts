@@ -1,11 +1,10 @@
 import { describe, expect, test } from "vitest";
-import type { Browser } from "@playwright/test";
+import { Window } from "happy-dom";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { CHROME_STRINGS } from "@site/src/lib/i18n/chrome";
 import { formatOrigin } from "@site/src/lib/lexicon/format-origin";
 import wordAtlasCss from "@site/src/styles/word-atlas.css?raw";
-import { launchHardenedChromium } from "../../e2e/support/hardened-browser.mjs";
 import {
   articleAttribution,
   atlasLinkLookupKeys,
@@ -128,7 +127,57 @@ describe("counted stress in Atlas teaching examples", () => {
     expect(example.querySelector("cite a")?.getAttribute("href")).toBe(bookUrl);
   });
 
+  // Defect class: counted-stress correction or book attribution is hidden by CSS or missing from
+  // the complete learner article at phone (390px) or desktop (1440px) widths. Evaluated in happy-dom
+  // with the real word-atlas.css stylesheet instead of cold-launching Chrome in a unit worker.
   test("the complete learner article shows the correction and attribution at phone and desktop widths", async () => {
+    type WindowElement = NonNullable<ReturnType<Window["document"]["querySelector"]>>;
+    type WindowNode = WindowElement["childNodes"][number];
+
+    function isElementHidden(win: Window, el: WindowElement): boolean {
+      if (el.hasAttribute("hidden") || el.getAttribute("aria-hidden") === "true") return true;
+      const style = win.getComputedStyle(el);
+      if (style.display === "none") return true;
+      if (style.visibility === "hidden" || style.visibility === "collapse") return true;
+      if (style.opacity !== "" && Number(style.opacity) === 0) return true;
+      if (style.fontSize === "0px") return true;
+      if (
+        /^rect\(\s*0(?:px)?\s*,\s*0(?:px)?\s*,\s*0(?:px)?\s*,\s*0(?:px)?\s*\)$/i.test(style.clip)
+        || style.clipPath === "inset(50%)"
+      ) {
+        return true;
+      }
+      if ((style.width === "0px" || style.height === "0px") && style.overflow === "hidden") return true;
+      return false;
+    }
+
+    function visibleText(win: Window, root: WindowElement | null): string {
+      if (!root) return "";
+      const parts: string[] = [];
+      const visit = (node: WindowNode) => {
+        if (node.nodeType === 3) {
+          if (node.textContent) parts.push(node.textContent);
+          return;
+        }
+        if (node.nodeType !== 1) return;
+        const el = node as unknown as WindowElement;
+        const tag = el.tagName.toUpperCase();
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEMPLATE") return;
+        if (isElementHidden(win, el)) return;
+        for (const child of Array.from(el.childNodes)) visit(child);
+      };
+      visit(root);
+      return parts.join("").replace(/\s+/g, " ").trim();
+    }
+
+    function isVisibleInWindow(win: Window, el: WindowElement | null): boolean {
+      if (!el || !el.isConnected) return false;
+      for (let current: WindowElement | null = el; current; current = current.parentElement) {
+        if (isElementHidden(win, current)) return false;
+      }
+      return visibleText(win, el).length > 0;
+    }
+
     const replays = archivedExamples.map(({ lemma, original, corrected }) => ({
       url: `http://localhost/lexicon/${encodeURIComponent(lemma)}/`,
       html: `<!doctype html><html lang="uk"><head><meta charset="utf-8">
@@ -137,35 +186,54 @@ describe("counted stress in Atlas teaching examples", () => {
       original,
       corrected,
     }));
-    const browser: Browser = await launchHardenedChromium();
-    try {
-      for (const device of [
-        { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
-        { viewport: { width: 1440, height: 900 } },
-      ]) {
-        const page = await browser.newPage(device);
-        await page.route("**/*", (route) => {
-          const replay = replays.find(({ url }) => url === route.request().url());
-          return replay ? route.fulfill({ contentType: "text/html; charset=utf-8", body: replay.html }) : route.abort();
+
+    for (const viewport of [
+      { width: 390, height: 844 },
+      { width: 1440, height: 900 },
+    ]) {
+      for (const { url, html, original, corrected } of replays) {
+        const win = new Window({
+          url,
+          width: viewport.width,
+          height: viewport.height,
+          settings: {
+            disableCSSFileLoading: true,
+            disableJavaScriptFileLoading: true,
+            disableIframePageLoading: true,
+          },
         });
-        for (const { url, original, corrected } of replays) {
-          await page.goto(url);
-          const example = page.locator("[data-word-atlas] .example-item");
-          expect(await example.count()).toBe(1);
-          expect(await example.locator(".example-uk").isVisible()).toBe(true);
-          expect(await example.locator(".example-uk").innerText()).toBe(corrected);
-          expect(await example.locator(".example-en").innerText()).toBe(original.en);
-          expect(await example.getByText("Наголос виправлено", { exact: false }).isVisible()).toBe(true);
-          expect(await example.getByRole("link", { name: "1000 Most Useful Ukrainian Words" }).isVisible()).toBe(true);
-          expect(await example.innerText()).toContain(original.locator);
-          expect(await example.innerText()).not.toContain(original.uk);
+        try {
+          win.document.write(html);
+          win.document.close();
+          expect(win.matchMedia("(max-width: 720px)").matches).toBe(viewport.width <= 720);
+          const examples = win.document.querySelectorAll("[data-word-atlas] .example-item");
+          expect(examples).toHaveLength(1);
+          const example = examples[0];
+          const exampleUk = example.querySelector(".example-uk");
+          const exampleEn = example.querySelector(".example-en");
+          expect(isVisibleInWindow(win, exampleUk)).toBe(true);
+          expect(visibleText(win, exampleUk)).toBe(corrected);
+          expect(visibleText(win, exampleEn)).toBe(original.en);
+          const correctionNote = Array.from(example.querySelectorAll("*")).find(
+            (el) =>
+              visibleText(win, el).includes("Наголос виправлено")
+              && !Array.from(el.children).some((child) => visibleText(win, child).includes("Наголос виправлено")),
+          ) ?? null;
+          expect(isVisibleInWindow(win, correctionNote)).toBe(true);
+          const bookLinks = Array.from(example.querySelectorAll('a[href], [role="link"]')).filter(
+            (el) => (el.getAttribute("aria-label") ?? visibleText(win, el)).trim() === "1000 Most Useful Ukrainian Words",
+          );
+          expect(bookLinks).toHaveLength(1);
+          expect(isVisibleInWindow(win, bookLinks[0])).toBe(true);
+          const exampleText = visibleText(win, example);
+          expect(exampleText).toContain(original.locator);
+          expect(exampleText).not.toContain(original.uk);
+        } finally {
+          await win.happyDOM.close();
         }
-        await page.close();
       }
-    } finally {
-      await browser.close();
     }
-  }, 30_000);
+  });
 });
 
 describe("formatPos", () => {
