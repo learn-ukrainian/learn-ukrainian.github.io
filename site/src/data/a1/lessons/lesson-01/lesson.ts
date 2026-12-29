@@ -16,7 +16,7 @@ import { birds, reader, shelf, street } from './scenes';
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
 const honchar = 'https://honchar.org.ua/collections/detail/';
-type Voice = 'anna' | 'halia' | 'zhenia' | 'svitlana' | 'tohaomg' | 'computer-Puck' | 'computer-Leda';
+type Voice = 'anna' | 'halia' | 'zhenia' | 'tohaomg' | 'computer-Puck' | 'computer-Leda';
 interface Recording { uk: string; en: string; voice: Voice; source: string }
 const by = (voice: Voice, base: string) => (uk: string, en: string, source: string): Recording =>
   ({ uk, en, voice, source: base + source });
@@ -125,7 +125,6 @@ const conversation = (keys: readonly Key[], partner: string) => ({
 export const forOtherLessons = {
   metro: ohoiko('метро́', 'metro', 'ph-places/'),
   yevro: ohoiko('є́вро', 'euro', 'ph-numbers/'),
-  'you-dobryi-den': by('svitlana', `${commons}Uk-`)('До́брий день!', 'Hello!', 'добрий_день.ogg'),
   abetka: halia('абе́тка', 'alphabet', 'абетка.ogg'),
   andrii: zhenia('Андрі́й', 'Andrii', 'Андрій.ogg'),
   gudzyk: halia('ґу́дзик', 'button', 'ґудзик.ogg'),
@@ -133,7 +132,6 @@ export const forOtherLessons = {
   kyiv: tohaomg('Ки́їв', 'Kyiv', 'Київ.wav'),
   oksana: zhenia('Окса́на', 'Oksana', 'Оксана.ogg'),
   olena: zhenia('Оле́на', 'Olena', 'Олена.ogg'),
-  olha: zhenia('О́льга', 'Olha', 'Ольга.ogg'),
   teatr: halia('теа́тр', 'theatre', 'театр.ogg'),
   zhurnal: halia('журна́л', 'magazine', 'журнал.ogg'),
   kava: halia('ка́ва', 'coffee', 'кава.ogg'),
@@ -141,7 +139,6 @@ export const forOtherLessons = {
   sup: halia('суп', 'soup', 'суп.ogg'),
   'vowel-a': halia('а', 'the vowel А', 'а.ogg'),
   'vowel-i': halia('і', 'the vowel І', 'і.ogg'),
-  'vowel-o': tohaomg('о', 'the vowel О', 'О.wav'),
   'vowel-u': halia('у', 'the vowel У', 'у.ogg'),
 } satisfies Record<string, Recording>;
 export const recordings = {

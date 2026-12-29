@@ -153,7 +153,7 @@ Each conversation is one take, and every line is cut from it. [`recordings.tsv`]
 `anna-hello` is one take, the opening of her podcast episode 1-03.
 Her чай, ка́ва, молоко́ and суп are her whole files, only louder.
 
-**Files for other lessons.** The public editions of lessons 2 to 10 still play 20 older files of this folder: `abetka`, `andrii`, `gudzyk`, `ivan`, `kava`, `kyiv`, `metro`, `moloko`, `oksana`, `olena`, `olha`, `sup`, `teatr`, `vowel-a`, `vowel-i`, `vowel-o`, `vowel-u`, `yevro`, `you-dobryi-den` and `zhurnal`. This page plays none of them. They keep their names, their rows in `voices.tsv` and their speakers in `forOtherLessons` in `lesson.ts`, and the takes of this page have names such as `ivan-leda`. An older file goes when the last of its lessons has another recording.
+**Files for other lessons.** The public editions of lessons 2, 3 and 5 to 10 still play 17 older files of this folder: `abetka`, `andrii`, `gudzyk`, `ivan`, `kava`, `kyiv`, `metro`, `moloko`, `oksana`, `olena`, `sup`, `teatr`, `vowel-a`, `vowel-i`, `vowel-u`, `yevro` and `zhurnal`. This page plays none of them. They keep their names, their rows in `voices.tsv` and their speakers in `forOtherLessons` in `lesson.ts`, and the takes of this page have names such as `ivan-leda`. An older file goes when the last of its lessons has another recording.
 
 ## Art
 
