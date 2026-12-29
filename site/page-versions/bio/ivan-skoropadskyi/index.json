@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/ivan-skoropadskyi",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-29",
     "change": "Опублікували життєпис Івана Скоропадського.",
-    "sha256": "df8f38672eb5deda473137d05970b4039acc195ba4bdbefb674f657b7198046d"
+    "sha256": "df8f38672eb5deda473137d05970b4039acc195ba4bdbefb674f657b7198046d",
+    "proof": {
+      "head": "411f5e971a2f5dec84acdfa6a512a77ae7d3044e",
+      "sha256": "21ecc652a62125d7d4878059c40c542852cb48851a5c6c92efe1709641e6fed6",
+      "inputs_sha256": "1232528c6f2c93a1b8c034fa670b266eb2ad183c9b5d257e8e95c9706bfd7863"
+    }
   },
   "kept": []
 }
