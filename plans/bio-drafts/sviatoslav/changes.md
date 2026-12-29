@@ -69,3 +69,36 @@ The review read head `41228d0e58b36483f15a94a00a0a246f3dee9a03` and asked for ch
 | F6d. «Іпатським» | Fixed: «Іпатіївським», as in the pack and VESUM. |
 | F6e. The textbook line in 18 | Fixed: cut. The textbook reference moved to the note on Itil under «Що про нього розповідають». |
 | Remark: historians in 6 and 8 | No change. The review lists it as a small seam, not a finding. They are three people, not four, and each one carries a disputed date or place. |
+
+## Preparation for the first full teacher reading of 0.9
+
+I wrote [scenes.md](scenes.md) and [additions.md](additions.md) **after publication**, from the public 0.9 story, the first draft at `fa72771fc70854a72c59898abd98f5a821884064`, the numbered collection and the sources themselves. Neither file existed at the original planning or editing stage. The first table above measures the second editor's work at that time. The ledger now includes the changes below. The earlier reading and author check remain historical records. No teacher verdict has been entered.
+
+### Visible differences from the published text
+
+| Place | Reason and extent |
+| --- | --- |
+| Notes 9, 13 and 44 | The lesson text audit caught English inner quotation marks. Used „Книгою церемоній“, „Хочу на вас іти“ and „Єсть нас двадцять тисяч“ inside the outer quotations. The wording is unchanged. |
+| 13, the first popular belief and its source note | The chronicle gives «Хочу на вас іти». Shchupak and coauthors, p. 37, give a classroom example of the short form. Removed the claim that everyone knows it and added the textbook link. |
+| 14 and note | «По шелягу од рала» states how the tribute was counted. It does not identify who handed it over (Makhnovets, p. 38). This replaces the inference recorded in the old author check. |
+| 21 | Leo, pp. 112 and 128–129, gives the amount. Dropped the assertion that he is the only source for the gold. |
+| 40 and note | Limited the statement about a will to what the chronicle says when it assigns the towns (pp. 40–41). |
+| 42, 57, both notes, the explanation of witnesses and the exercise «Перед боєм і після» | Leo's editors describe a convention and leave the degree of invention open (introduction, p. 16). The speeches may be composed. The exercise compares the wording with Leo, pp. 194–195. The witness section limits the comparison of conversations to Leo and Skylitzes. This supersedes the categorical wording in the earlier notes on 57. |
+| 57 and the note on the speech under popular beliefs | Khlibovska and coauthors, p. 35, place the words before the battle at Dorostolon. Replaced the claim about frequent attribution to the council with this particular example and linked it. The literary comparison remains. |
+| Notes 50 and 65 | Added p. 181 for Holy Thursday, 13 April (Leo, note 36). Named the actual second description of the eyes and nose (Makhnovets, p. 41, note 2) alongside Leo, p. 199. |
+| 69 and the disagreement about the commander | Aristov favours a mistake by Leo. Fylypchuk questions the identification in his article on the treaty. He does not choose between the two possibilities there. |
+| Note 71 | Kept the author's inference separate from the request and refusal in Skylitzes, p. 412. Removed the word «тільки», since the passage also gives other terms. |
+| Birth date and world event for 968 | The estimate around 938 is Voitovych's. His other examples give other years. Leo, pp. 122–123, says where he studied at the time of the eclipse. The entry no longer claims he saw it. |
+| Family notes on Sviatoslav and Yaropolk's mother | The list of envoys, p. 26, names Volodyslav and Predslava without specifying kinship. Voitovych's passage about two possible siblings concerns Hlib and Predslava. The Hungarian and Czech marriage suggestions in Voitovych and Hordiienko do not establish maternity. |
+| Seal note and both credits for the Preslav gate | Added Komar, p. 28, for the lost seal. Commons explicitly marks the photographer's attribution as assumed. |
+| Joining letters | §24.4 of the 2019 spelling rules gives «ключицю і повалив» (59, across the word card), «прохання і відмову» (note 71), «Грецькою і латиною» and «Грецькою і англійською» (sources), «волосся і сережкою» (portrait exercise). No adjacent у/в needed changing under §23. In 36, 43 (twice), 48, 58, 60 and 71 the particle adds emphasis or means “also”. The words in note 17 belong to Hrushevskyi. |
+
+The story and its numbered notes in [draft.md](draft.md) follow these changes. The other address changes have no visible wording change. Eight encyclopedia entries and Yakovenko timed out. The journal article returned HTTP 500. The links now open the same entries or pages in Internet Archive copies, including p. 41 in the full journal issue. The Khortytsia reserve returned an automated-access challenge (403). Its link stays unverified. The dated statement about the reserve is sourced separately to ZAXID.NET, 12 June 2023.
+
+### Earlier findings revisited
+
+- F1, F2 and F3 remain resolved. See the entry «відкривати», sense 3 (СУМ-20 mirror), the exchange on p. 412 of Skylitzes, and both excerpts from Yakovenko, p. 41, at ledger row 66. The statement about steppe nobility stands. Her qualification concerns the other features.
+- F4 and the two [collection findings](../sviatoslav-sources/open-findings.md) remain resolved. The sculptor and year are in the ЕСУ entry on Пергаменщик. Radio Liberty describes the 2011 find separately from the five older finds. Leo, p. 199, gives the gold armour to the emperor. This also settles F6c.
+- F5, F6a and F6b stand. See rows 36–40, the family entry under 977 and the two meanings of «дружина». The proposed Otto episode still lacks support beyond a school account in the collection.
+- F6d and F6e stand. ВЕСУМ accepts «Іпатіївським». The Itil attribution in Khlibovska, p. 31, belongs with popular beliefs. The account in paragraphs 17–18 follows Hrushevskyi's report of Ibn Hawqal.
+- The remark on naming historians in 6 and 8 still requires no cut. Fylypchuk and Voitovych differ on the date, while Voitovych and Hordiienko explain the difficulty with Nemogard. The supporting passages are given in rows 6 and 8.

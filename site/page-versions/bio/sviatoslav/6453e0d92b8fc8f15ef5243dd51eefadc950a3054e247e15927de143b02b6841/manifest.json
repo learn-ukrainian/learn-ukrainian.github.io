@@ -1,0 +1,41 @@
+{
+  "schema": "page-bundle.v1",
+  "page": "bio/sviatoslav",
+  "sha256": "6453e0d92b8fc8f15ef5243dd51eefadc950a3054e247e15927de143b02b6841",
+  "files": {
+    "plans/bio-drafts/sviatoslav/changes.md": "22248337fff71aa9f55da5225fed6ef6ad9e847d1b38fdcb0bf41fb4add37676",
+    "plans/bio-drafts/sviatoslav/draft.md": "5c8c5b47f9c6fff5c6141ca97f69ac1910b49c781b0a7b60f9e96c6d2d2b7226",
+    "plans/bio-drafts/sviatoslav/fact-check.md": "6e1240778842bc25e27ebad9c60c83dcd0d7d8a18443804dcbeb5f998beff47d",
+    "plans/bio-drafts/sviatoslav-sources/sources.md": "b8beed5af9d1717ab772520b469085e89dae70cef940ab691c3aa0256bc15fa1",
+    "site/src/data/bio/entries/sviatoslav/brama.webp": "8ff20322fbce8e7a67159b0fe8ac93a4cd1734f76e6d1260af17c5f11cfafa9d",
+    "site/src/data/bio/entries/sviatoslav/brama@2x.webp": "7f77c4794250cbf32194de38832366400b365a656f1e9b2275d0728250a1f6d3",
+    "site/src/data/bio/entries/sviatoslav/dorostol.webp": "42846549f169e7effd194c448752366f1313b3f85247f8f57054859952dbf709",
+    "site/src/data/bio/entries/sviatoslav/dorostol@2x.webp": "f4047d74f125e9e26280112eec7ac00e4d562ef19a95f38b504d2e5e9c8889ec",
+    "site/src/data/bio/entries/sviatoslav/entry.json": "41328b393741135de73f72d712482213119758ebbdb59f9de6ef29ac87018041",
+    "site/src/data/bio/entries/sviatoslav/mury.webp": "7402cde8ab99728a020d3107cc87277a67315b3cc657674a612109f56921476f",
+    "site/src/data/bio/entries/sviatoslav/mury@2x.webp": "de0f7b596170e152aa423ca45b69b0f2782c5517383bc8bad353ccc0d2c53bc7",
+    "site/src/data/bio/entries/sviatoslav/pechenihy.webp": "9454c7793158a49d4b3e05d85e60e26a1c9b72ee0a5687d1abb08f6427d96d6f",
+    "site/src/data/bio/entries/sviatoslav/pechenihy@2x.webp": "3d66a6765fe50ccf9816378e307fd248f14a7912abfdba8355769ebcdf0a5e9d",
+    "site/src/data/bio/entries/sviatoslav/porohy.webp": "2b5091ddbad3531b5bf888de4a68dc665b238e8940e62a18d19ef169cd49321c",
+    "site/src/data/bio/entries/sviatoslav/porohy@2x.webp": "a273ee31c19e3fc0ac2b2d9856f3433edc0c252d7ff0cc150ff6511e161f33d0",
+    "site/src/data/bio/entries/sviatoslav/preslav.webp": "708494b86c0d0595c31bbddcaae61fe3c9620c7d448b1284d0cbce08da692990",
+    "site/src/data/bio/entries/sviatoslav/preslav@2x.webp": "0298e41121dae1411176c82ebb255fdb2dcc88dc0ead62ad5f1ec28e52bdd9c6",
+    "site/src/data/bio/entries/sviatoslav/sviatoslav.webp": "aa26f36a72de194e690fc5edf01e48105835ea16a4dad25c777eceaffdf4ff83",
+    "site/src/data/bio/entries/sviatoslav/sviatoslav@2x.webp": "45df786b6e274ee7c460554bbcd0f01a95374a4f5c05550805bf316fe9bce984",
+    "site/src/data/bio/entries/sviatoslav/znak.webp": "568cdf699cb075481374977829583b5ea3a7dcd41b9d65f0da465699824dbdc7",
+    "site/src/data/bio/entries/sviatoslav/znak@2x.webp": "82a61b9dda42d1108862f19f1e0dc1e18f998d15e6071e0c7200fd06d027451a",
+    "site/src/data/bio/entries/sviatoslav/zustrich.webp": "7585baed5f2f211ae7de19b60e4cff09523a2006ac5b1b2c88c667307aae117e",
+    "site/src/data/bio/entries/sviatoslav/zustrich@2x.webp": "44d45f333bd586e395ab872245da1fefc51e7c316d3e9e2254b369377af312a9",
+    "site/src/data/language-checks/bio/sviatoslav.json": "32e47bf549a9da106aa4a22179916a3f5d5b9bfae3b612808a0c4d57abc788bb",
+    "site/src/data/source-checks/bio/sviatoslav.json": "da51d025911b02f8c7127e80e2075eb644492c5337f8f6f93a77f0afa9080921"
+  },
+  "shared": {
+    "plans/workflow/life.json": "20d3db917c88dabf17f421aad197208382daf276b685747bbae1947d263ba5cd",
+    "site/src/data/bio/people.json": "c71dffaea85a848416f6623947b3118ac3d7791fe8cebc9bbde065144314df45",
+    "site/src/data/bio/series.json": "ed8ca1d066c1becd89fa2ff970a432f4bb6d3f5a2d90085f5b12238566531792",
+    "site/src/data/bio/timeline.json": "4816f12987673b65c603d91591feaa47aab4a16ff58bbb72297b4c42bdc147c6",
+    "site/src/trail-post/shell/StoryReader.astro": "72f78c415da5c23dd2d39a84fb4d6c9fc7a0467a403518c3d878fac61d5b404f",
+    "site/src/trail-post/shell/TrailPostShell.astro": "083cff04152cb65adb8c14ff9265ecbae74e07e006c5453bbb554f49b91b71da"
+  },
+  "baseline": "sha256-v2-b64:myirNpdNN3_xTpIHliCgigQBxes9gLGP51AJZJNeaU8"
+}
