@@ -146,3 +146,16 @@ The reader can now identify Vasylko in paragraph 46 and Yurii in the godfather e
 Voitovych allows for a forced tonsure arising from rivalry (p. 321). Paragraph 62 and the source notes stop there. Paragraph 78 limits the statement about the burial to the two cited accounts. The story about the church is now a question about Lev. The account of the legend and the location of the cathedral have separate sources. The travel note makes no claim about the hill’s namesake.
 
 Spelling was checked across the page against §§ 23–25 and 53 of the 2019 Правопис. Historical quotations keep the source’s own connective words. Paired і … і, contrasts and emphatic particles retain their functions. The 87 paragraph numbers, map positions and dates are unchanged. The selected draft stays at 0.9 and the earlier public edition remains in the archive.
+
+## Second reading and source comparison of 0.9
+
+- Required 1. Restored «Слова у квадратних дужках» in the introduction to the witnesses. The open list in § 23.1.5 and the exception in § 23.2.6 cover the consonant group кв-. The translator uses «У квадратних дужках» on p. VIII.
+- Optional 1. Taken. In note 13 «Борти» ends in a vowel before г without a pause (§ 23.2.6). Note 39 keeps «у» after the final consonant of «Мельник» (§ 23.1.1).
+- Optional 2. Declined the joint gloss «ти є». ULIF 30318 and the СУМ-20 mirror give «єси́» for the second person. Page 442 gives «єсь» in context only. The card now distinguishes the dictionary form from a reading exercise.
+- Optional 3. Declined a spelling change. ULIF 200190 lists the plural accusative «ри́царів». ВЕСУМ recognizes the form and the СУМ-20 mirror gives «Те саме, що ли́цар».
+- 15be663f. Removed «тут» from 46. The reply locates the grave in Volodymyr, without placing the speaker there (p. 442).
+- dedbd958. Note 49 identifies the year in the margin and cites the September reckoning in note 18 on p. 444. Source item 63 now gives the translator’s words.
+- 3d577c9d. Removed the unsupported gloss from note 38 and card 60. The card asks readers to read the three passages on p. 442 without the quoted words. Its links in 38, 46 and 47 still open the same card.
+- 4820d8d0. Used Холмська гора in the visit and the corresponding notes. The geographic index under «Холм» and the basilica’s own name for the hill agree.
+
+Checked у/в, і/й and з/із/зі across the page against §§ 23–25. The source quotations, paired conjunctions, emphatic particles, and the 87 paragraph numbers and their references stay in place. The selected edition remains 0.9.
