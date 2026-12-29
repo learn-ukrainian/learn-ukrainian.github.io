@@ -125,3 +125,20 @@ Only the destinations changed for Tolochko, Kotliar, Holovko and the two article
 - The plaque credit still applies to the [photograph](https://commons.wikimedia.org/wiki/File:Commemorative_plaque_to_Roman_I_of_Galicia-Volhynia.jpg). The earlier caveat about the artwork stands. No licence determination or independent reading was made in this pass.
 
 The same story, note and exercise edits are in `draft.md`. The verification table now cites the scan at ¶¶10 and 84 and drops the superseded explanations at ¶¶45, 59 and 61. The original scene list, source pack and earlier comparison record remain historical evidence.
+
+## Corrections after the full reading
+
+The journal PDFs now open at the Academy of Sciences. The complete copies match the server lengths for Holovko (422,266 bytes, 21 pages), Kotliar (242,775 bytes, 12 pages) and Tolochko (908,118 bytes, 15 pages). Holovko prints «отъеха» on p. 31 and «XXX marcas» on p. 30. The note keeps Voitovych’s different sum. The explanation on p. 23 of Kotliar names both the prince’s authority and his military strength. The reading suggestion no longer promises every surviving account.
+
+The 1989 scan (67,037,803 bytes) places note 2 on printed p. 369, including the common great-grandfather and Anna’s chapel. Note 8 about Vladyslav belongs on p. 370. The cross-references now include ¶100 for Anna and point to ¶38 for the chronicler. The oath in ¶¶76 and 94 includes the last clause of the envoy’s words and Holovko’s account of the two rulers. The text distinguishes the title of a church from the names of the saints in ¶83. The names of books and manuscripts follow §§ 53 and 55 of the 2019 spelling rules. The outer quotation in note 55 follows § 164. The letters inside it are Hrushevskyi’s.
+
+### Optional points
+
+1. Taken in ¶84. «Брат Отрока» identifies the sender before the reader reaches the pronoun. The chronicle names the musician Ор and addresses Отрок as «брате».
+2. Taken as a card in ¶29. The familiar equivalent «мотузка» explains the less common word used by the translator.
+3. Taken in ¶¶13, 40, 77 and 79, the accounts of the sack, the references and the Krylos picture. The names identify particular chronicles (§ 55.3, note 2). Adjectives describing a prince or a town remain lowercase.
+4. Taken for «сват» and «данина». Both have competing meanings. The prisoners recur as «полонені», the strongholds shelter the people under attack, and the place and object descriptions identify what is pictured. No extra cards for these five words.
+5. Taken in the bees exercise. Naming Данило removes the possible reading that Микула was speaking to his own son.
+6. Taken in ¶¶73 and 82. The region has a proper name (§ 50.1), and the comma precedes a consonant (§ 24.1.2). Hrushevskyi’s own spelling remains in the note.
+
+The final sweep covered the entire page. The other changes under §§ 23–25 are in ¶¶23, 29, 37, 60 and 99, the entry for 1203 or 1204, the introductory sentence about the stories and the visit instructions. The words of direct quotations have not been modernized. The old and new reader builds contain 1,893 and 1,909 text and alternative-text items. All 268 local links resolve in each. The five new buttons open the corresponding entries in the dictionary. The existing public archive remains intact. The edition stays at 0.9.
