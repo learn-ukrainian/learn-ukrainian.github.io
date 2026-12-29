@@ -6,6 +6,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 from itertools import pairwise
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -1989,6 +1990,16 @@ def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) 
     )
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     assert any("empty 'said'" in f for f in faults)
+
+    # A proof row settles it for this very file and word only.
+    from scripts.a1_course import vowels
+
+    digest, (letter, _) = next(row for row in vowels.MISHEARD_SOUND.items() if row[1][1] == "")
+    for word, sha256, settled in ((letter, digest, True), ("о", digest, False), (letter, "0" * 64, False)):
+        fact = {"text": word, "word": word, "said": "", "instead": "е", "by": -2.0, "away": 0.0, "vowels": [], "stress": [], "sha256": sha256}
+        _write_a1_receipt(tmp_path, number=1, sound={"/audio/a1/lesson-01/vowel.mp3": fact})
+        faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+        assert any("empty 'said'" in f for f in faults) is not settled
 
     # Non-string 'instead' (null) fails closed (per #14577: always a string).
     _write_a1_receipt(
@@ -5131,7 +5142,7 @@ def test_ci_tells_the_record_check_which_pull_request_publishes(
 ) -> None:
     """Defect class: the merge group checks a publication without its number and refuses every new page."""
     workflow = yaml.safe_load((tr.ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
-    step = next(s for s in workflow["jobs"]["checks"]["steps"] if s.get("name") == "Teacher read records")
+    step = next(s for s in workflow["jobs"]["pr-scope"]["steps"] if s.get("name") == "Teacher read records")
     python = tmp_path / ".venv/bin/python"
     python.parent.mkdir(parents=True)
     python.write_text('#!/usr/bin/env bash\necho "$*"\n')
@@ -5140,6 +5151,248 @@ def test_ci_tells_the_record_check_which_pull_request_publishes(
     out = subprocess.run(["bash", "-e", "-c", step["run"]], cwd=tmp_path, env=env, capture_output=True, text=True,
                          check=True, timeout=30).stdout.strip()
     assert out.partition("--base-ref origin/main")[2].strip() == given
+
+
+def _eval_ci_expr(expr: str, ctx: dict[str, str]) -> str:
+    inner = expr.strip()
+    assert inner.startswith("${{") and inner.endswith("}}"), expr
+    for part in inner[3:-2].split("||"):
+        value = ctx.get(part.strip(), "")
+        if value:
+            return value
+    return ""
+
+
+def _run_ci_record_steps(
+    repo: Path,
+    *,
+    event: str,
+    pr_base: str = "",
+    mg_base: str = "",
+    pr_number: str = "",
+    queue_ref: str = "",
+) -> tuple[subprocess.CompletedProcess[str] | None, str, subprocess.CompletedProcess[str] | None, subprocess.CompletedProcess[str] | None]:
+    workflow = yaml.safe_load((tr.ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
+    steps = workflow["jobs"]["pr-scope"]["steps"]
+    checkouts = [s for s in steps if str(s.get("uses", "")).startswith("actions/checkout@")]
+    assert len(checkouts) == 2 and all("ref" not in s.get("with", {}) for s in checkouts)
+
+    page_idx, page_step = next((i, s) for i, s in enumerate(steps) if s.get("name") == "Page version records")
+    teacher_idx, teacher_step = next((i, s) for i, s in enumerate(steps) if s.get("name") == "Teacher read records")
+    assert not workflow["jobs"]["pr-scope"].get("continue-on-error")
+    for step in (page_step, teacher_step):
+        assert "if" not in step and not step.get("continue-on-error")
+    assert page_step["env"]["BASE_SHA"] == teacher_step["env"]["BASE_SHA"]
+
+    ctx = {
+        "github.event_name": event,
+        "github.event.pull_request.base.sha": pr_base,
+        "github.event.merge_group.base_sha": mg_base,
+    }
+    base_result: subprocess.CompletedProcess[str] | None = None
+    output_text = ""
+    match = re.fullmatch(r"\$\{\{\s*steps\.([A-Za-z0-9_-]+)\.outputs\.([A-Za-z0-9_-]+)\s*\}\}", page_step["env"]["BASE_SHA"].strip())
+    if match:
+        step_id = match.group(1)
+        base_idx, base_step = next((i, s) for i, s in enumerate(steps) if s.get("id") == step_id)
+        assert base_idx < page_idx and base_idx < teacher_idx
+        assert "if" not in base_step and not base_step.get("continue-on-error")
+        out_file = repo.parent / "github-output.txt"
+        out_file.write_text("", encoding="utf-8")
+        base_env = {**os.environ, "GITHUB_OUTPUT": str(out_file)}
+        for key, expr in base_step.get("env", {}).items():
+            base_env[key] = _eval_ci_expr(str(expr), ctx)
+        base_result = subprocess.run(
+            ["bash", "-e", "-c", base_step["run"]], cwd=repo, env=base_env, capture_output=True, text=True, check=False, timeout=30,
+        )
+        output_text = out_file.read_text(encoding="utf-8")
+        if base_result.returncode != 0:
+            return base_result, output_text, None, None
+        for line in output_text.splitlines():
+            k, _, v = line.partition("=")
+            ctx[f"steps.{step_id}.outputs.{k}"] = v
+
+    base_sha = _eval_ci_expr(page_step["env"]["BASE_SHA"], ctx)
+    page_result = subprocess.run(
+        ["bash", "-e", "-c", page_step["run"]],
+        cwd=repo,
+        env={**os.environ, "BASE_SHA": base_sha},
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    teacher_result = subprocess.run(
+        ["bash", "-e", "-c", teacher_step["run"]],
+        cwd=repo,
+        env={**os.environ, "BASE_SHA": base_sha, "PR_NUMBER": pr_number, "QUEUE_REF": queue_ref, "GH_TOKEN": ""},
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    return base_result, output_text, page_result, teacher_result
+
+
+def _install_checker_shim(repo: Path, comments_file: Path) -> None:
+    wrapper = repo / ".venv/bin/python"
+    wrapper.parent.mkdir(parents=True, exist_ok=True)
+    runner = repo.parent / "run_check.py"
+    runner.write_text(
+        "import json, sys\n"
+        "from pathlib import Path\n"
+        f"sys.path.insert(0, {str(tr.ROOT)!r})\n"
+        "from scripts.review import page_versions as pv, teacher_read as tr\n"
+        f"comments = json.loads(Path({str(comments_file)!r}).read_text(encoding='utf-8'))\n"
+        "tr.ROOT = pv.ROOT = Path.cwd()\n"
+        "tr.fetch_github_comment = comments.__getitem__\n"
+        "assert sys.argv[1] == '-m'\n"
+        "mod, rest = sys.argv[2], sys.argv[3:]\n"
+        "if mod == 'scripts.review.page_versions':\n"
+        "    sys.argv = ['page_versions', *rest]\n"
+        "    raise SystemExit(pv.main())\n"
+        "if mod == 'scripts.review.teacher_read':\n"
+        "    raise SystemExit(tr.main(rest, root=Path.cwd()))\n"
+        "raise SystemExit(2)\n",
+        encoding="utf-8",
+    )
+    wrapper.write_text(f'#!/usr/bin/env bash\nexec "{sys.executable}" "{runner}" "$@"\n', encoding="utf-8")
+    wrapper.chmod(0o755)
+
+
+def _publish_life_with_records(repo: Path, slug: str, *, pr_number: int, comments: dict[str, dict[str, str]]) -> None:
+    _write_bio(repo, slug, published=True)
+    page = f"bio/{slug}"
+    verdict_url = f"https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/{pr_number}#issuecomment-80000{pr_number}"
+    verdicts = {"final_read": verdict_url}
+    times = {"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z", "final_read": "2026-12-25T11:00:00Z"}
+    path, faults = tr.record_reading(
+        page,
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        response=_answer(repo, page),
+        verdicts=verdicts,
+        **VALID_ROLES,
+        step_timestamps=times,
+        root=repo,
+    )
+    assert faults == [], faults
+    data = json.loads(path.read_text(encoding="utf-8"))
+    comments[verdict_url] = {"body": _verdict("final_read", data), "created_at": times["final_read"]}
+    ver_path = repo / versions.INDEX / page / "index.json"
+    ver_path.parent.mkdir(parents=True, exist_ok=True)
+    ver_path.write_text(versions.draft(repo, page, "First public edition.") + "\n", encoding="utf-8")
+
+
+@pytest.mark.parametrize("case", [
+    "main-moved",
+    "main-not-moved",
+    "merge-commit-missing",
+    "pr-publishes-without-record-when-main-moved",
+])
+def test_ci_record_steps_use_tested_merge_base_on_pull_requests(tmp_path: Path, case: str) -> None:
+    """Defect class: a pull request is blamed for a life main made public because CI compares against stale base.sha."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _init_git_repo(repo)
+    _write_workflow(
+        repo,
+        "life",
+        steps=[
+            {"id": "plan", "title": "Plan", "required_for_publish": True, "needs": [], "proof": {"kind": "file"}},
+            {"id": "teacher_read", "title": "Teacher read", "required_for_publish": True, "needs": ["plan"], "proof": {"kind": "teacher_read"}},
+            {"id": "final_read", "title": "Final read", "required_for_publish": True, "needs": ["teacher_read"], "proof": {"kind": "github_verdict", "profile": "ukrainian"}},
+        ],
+    )
+    comments: dict[str, dict[str, str]] = {}
+    _publish_life_with_records(repo, "existing", pr_number=14150, comments=comments)
+    _write_bio(repo, "on-main", published=False)
+    _write_bio(repo, "by-pr", published=False)
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-m", "initial main")
+    base_before = _git(repo, "rev-parse", "HEAD")
+
+    _git(repo, "checkout", "-q", "-b", "pr-branch")
+    if case == "pr-publishes-without-record-when-main-moved":
+        _write_bio(repo, "by-pr", published=True)
+    else:
+        (repo / "README.md").write_text("unrelated change\n", encoding="utf-8")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-m", "pr change")
+
+    _git(repo, "checkout", "-q", "main")
+    if case in ("main-moved", "pr-publishes-without-record-when-main-moved"):
+        _publish_life_with_records(repo, "on-main", pr_number=14998, comments=comments)
+        _git(repo, "add", ".")
+        _git(repo, "commit", "-m", "main publishes on-main (#14998)")
+
+    comments_file = tmp_path / "comments.json"
+    comments_file.write_text(json.dumps(comments), encoding="utf-8")
+    _install_checker_shim(repo, comments_file)
+
+    if case == "merge-commit-missing":
+        # Linear single-parent commit (no second parent) and root commit (unreadable HEAD^1) must both fail loudly.
+        _git(repo, "checkout", "-q", "pr-branch")
+        for label in ("no-second-parent", "no-first-parent"):
+            if label == "no-first-parent":
+                _git(repo, "checkout", "-q", "--orphan", "root-only")
+                _git(repo, "commit", "-q", "-m", "root commit")
+            base_res, out_text, page_res, teacher_res = _run_ci_record_steps(
+                repo, event="pull_request", pr_base=base_before, pr_number="15064",
+            )
+            assert base_res is not None and base_res.returncode != 0, label
+            assert "::error::" in (base_res.stdout + base_res.stderr), label
+            assert out_text.strip() == "" and page_res is None and teacher_res is None, label
+        return
+
+    _git(repo, "checkout", "-q", "--detach", "main")
+    _git(repo, "merge", "-q", "--no-ff", "-m", "Merge pull request #15064", "pr-branch")
+    base_res, _, page_res, teacher_res = _run_ci_record_steps(
+        repo, event="pull_request", pr_base=base_before, pr_number="15064",
+    )
+    assert page_res is not None and teacher_res is not None
+    if base_res is not None:
+        assert base_res.returncode == 0, base_res.stderr
+    if case in ("main-moved", "main-not-moved"):
+        assert page_res.returncode == 0, page_res.stdout + page_res.stderr
+        assert teacher_res.returncode == 0, teacher_res.stdout + teacher_res.stderr
+    else:
+        page_out = page_res.stdout + page_res.stderr
+        teacher_out = teacher_res.stdout + teacher_res.stderr
+        assert page_res.returncode != 0 and "bio/by-pr" in page_out and "bio/on-main" not in page_out, page_out
+        assert teacher_res.returncode != 0 and "bio/by-pr: public page has no teacher-read record" in teacher_out, teacher_out
+        assert "bio/on-main" not in teacher_out, teacher_out
+
+
+@pytest.mark.parametrize(("event", "mg_base", "queue_ref", "expected_base"), [
+    ("merge_group", "a" * 40, f"refs/heads/gh-readonly-queue/main/pr-78-{'b' * 40}", "a" * 40),
+    ("workflow_dispatch", "", "", "origin/main"),
+], ids=["merge-group", "workflow-dispatch"])
+def test_ci_record_steps_keep_merge_queue_and_manual_bases(
+    tmp_path: Path, event: str, mg_base: str, queue_ref: str, expected_base: str,
+) -> None:
+    """Defect class: merge_group or manual workflow_dispatch loses its base or fails without a PR merge commit."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _init_git_repo(repo)
+    (repo / "README.md").write_text("hi\n", encoding="utf-8")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-m", "linear commit")
+    python = repo / ".venv/bin/python"
+    python.parent.mkdir(parents=True)
+    python.write_text('#!/usr/bin/env bash\necho "$*"\n', encoding="utf-8")
+    python.chmod(0o755)
+    base_res, _, page_res, teacher_res = _run_ci_record_steps(
+        repo, event=event, mg_base=mg_base, queue_ref=queue_ref,
+    )
+    assert base_res is None or base_res.returncode == 0
+    assert page_res is not None and page_res.returncode == 0, page_res and page_res.stderr
+    assert teacher_res is not None and teacher_res.returncode == 0, teacher_res and teacher_res.stderr
+    assert f"--base-ref {expected_base}" in page_res.stdout
+    assert f"--base-ref {expected_base}" in teacher_res.stdout
 
 
 def test_n07_unrelated_verdict_thread_cannot_approve_page(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

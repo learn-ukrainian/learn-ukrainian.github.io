@@ -26,7 +26,15 @@ let document: Document;
 beforeAll(async () => {
   html = await (await AstroContainer.create()).renderToString(AtlasFullIndex as AstroComponentFactory);
   const source = readFileSync(resolve(directory, "AtlasFullIndex.astro"), "utf8");
-  const contents = source.match(/<script>([\s\S]*?)<\/script>/)![1]!;
+  const parser = new Window();
+  let contents: string;
+  try {
+    const scriptNode = new parser.DOMParser().parseFromString(source, "text/html").querySelector("script");
+    if (!scriptNode?.textContent) throw new Error("Missing <script> block in AtlasFullIndex.astro");
+    contents = scriptNode.textContent;
+  } finally {
+    await parser.happyDOM.abort();
+  }
   const bundle = await build({
     stdin: { contents, resolveDir: directory, loader: "ts" },
     bundle: true,

@@ -13,12 +13,10 @@ INJECT_ACTIVITY_RE = re.compile(r"<!--\s*INJECT_ACTIVITY:\s*([A-Za-z0-9_-]+)\s*-
 RAW_CALLOUT_RE = re.compile(r"\[![A-Za-z][\w-]*\]")
 ACCEPTED_CALLOUT_RE = re.compile(r"^\s*>\s*\[![A-Za-z][\w-]*\]")
 TABLE_SEPARATOR_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$")
-H2_RE = re.compile(r"^##\s+(.+?)\s*$", re.MULTILINE)
 
 B2_REBUILD_EXEMPTION_KEY = "b2_rebuild_contract_exemption"
 B2_INLINE_MIN = 4
 B2_INLINE_SOFT_MAX = 6
-B2_SECTION_PRACTICE_WORD_LIMIT = 900
 
 CONTRAST_KEYWORDS = (
     "aspect",
@@ -55,15 +53,6 @@ DECISION_RULE_PATTERNS = (
     re.compile(r"^#{2,4}\s+.*(?:алгоритм|правило вибору|як вибрати|коли обрати)", re.IGNORECASE | re.MULTILINE),
     re.compile(r"(?im)^\s*(?:якщо|коли)\b.{12,120}\b(?:то|обирайте|уживайте)\b"),
 )
-
-NON_CONCEPT_SECTION_RE = re.compile(
-    r"\b("
-    r"summary|recap|resources|vocabulary|workbook|answer key|"
-    r"підсумок|словник|зошит|ресурси|самоперевірка|рубрика"
-    r")\b",
-    re.IGNORECASE,
-)
-
 
 def check_b2_rebuild_contract(
     module_text: str,
@@ -115,7 +104,6 @@ def check_b2_rebuild_contract(
         findings.extend(_check_inline_bucket(activities_data, inline_activities))
 
     findings.extend(_check_injection_markers(module_text, inline_activities, workbook_activities))
-    findings.extend(_check_section_practice_spacing(module_text))
     findings.extend(_check_structured_contrast(module_text, meta_data, plan_data, module_focus))
     findings.extend(_check_callout_syntax(module_text))
     return findings
@@ -244,53 +232,6 @@ def _check_injection_markers(
 
 def _ids(activities: list[dict[str, Any]]) -> set[str]:
     return {str(activity.get("id")).strip() for activity in activities if activity.get("id")}
-
-
-def _check_section_practice_spacing(module_text: str) -> list[dict[str, Any]]:
-    findings: list[dict[str, Any]] = []
-    for title, section_text in _h2_sections(_strip_frontmatter(module_text)):
-        if _is_non_concept_section(title):
-            continue
-        first_marker = section_text.find("INJECT_ACTIVITY")
-        measured_text = section_text if first_marker < 0 else section_text[:first_marker]
-        words_before_practice = _word_count(measured_text)
-        if words_before_practice > B2_SECTION_PRACTICE_WORD_LIMIT:
-            issue = (
-                f"Section '{title}' has {words_before_practice} words before lesson practice; "
-                f"limit is {B2_SECTION_PRACTICE_WORD_LIMIT}."
-            )
-            findings.append(
-                _finding(
-                    "B2_LONG_EXPOSITION_BEFORE_PRACTICE",
-                    issue,
-                    "Split the concept or add an inline practice marker earlier in the section.",
-                )
-            )
-    return findings
-
-
-def _strip_frontmatter(text: str) -> str:
-    return re.sub(r"\A---\s*\n.*?\n---\s*\n", "", text, flags=re.DOTALL)
-
-
-def _h2_sections(text: str) -> list[tuple[str, str]]:
-    matches = list(H2_RE.finditer(text))
-    sections: list[tuple[str, str]] = []
-    for index, match in enumerate(matches):
-        start = match.start()
-        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
-        sections.append((match.group(1).strip(), text[start:end]))
-    return sections
-
-
-def _is_non_concept_section(title: str) -> bool:
-    return bool(NON_CONCEPT_SECTION_RE.search(title))
-
-
-def _word_count(text: str) -> int:
-    text = re.sub(r"<!--.*?-->", " ", text, flags=re.DOTALL)
-    text = re.sub(r"`[^`]*`", " ", text)
-    return len(re.findall(r"[A-Za-zА-Яа-яІіЇїЄєҐґ0-9]+", text))
 
 
 def _check_structured_contrast(

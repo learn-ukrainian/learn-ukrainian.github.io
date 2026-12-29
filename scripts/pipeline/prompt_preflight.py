@@ -3,7 +3,7 @@
 One LLM call to the writer agent before content generation. Checks:
 1. Prompt feasibility (contradictions, impossible targets, missing instructions)
 2. Semantic false friends (Russianisms in vocabulary/content)
-3. Plan-prompt coherence (section coverage, word target, vocabulary — when plan available)
+3. Plan-prompt coherence (section coverage, objectives, vocabulary — when plan available)
 
 Returns structured PreflightResult with auto-fixable issues.
 """
@@ -72,7 +72,6 @@ def build_audit_context(track: str, module_num: int) -> str:
         "## Audit Gates (your content will be checked against these)",
         "",
         f"Level: {base}",
-        f"Word target (MINIMUM): {cfg.get('target_words', '?')}",
         f"Min activities: {cfg.get('min_activities', '?')}",
         f"Min engagement boxes: {cfg.get('min_engagement', '?')}",
         f"Min activity types: {cfg.get('min_types_unique', '?')}",
@@ -111,7 +110,7 @@ def build_dimension_context(track: str, module_num: int) -> str:
         return """## Scoring Dimensions (7 — Beginner Tier)
 Your content will be scored on these dimensions (9-10 = PASS):
 1. Language Quality — no Russianisms, correct Ukrainian, natural phrasing
-2. Engagement — would the learner continue reading? Hook in first 50 words
+2. Engagement — would the learner continue reading? Open with a relevant example
 3. Writing Quality — clarity, pacing, no word salad, logical flow
 4. Immersion — % Ukrainian must hit target range (tables = ZERO)
 5. Structure — lesson arc: WELCOME → PREVIEW → PRESENT → PRACTICE → CELEBRATE
@@ -139,7 +138,7 @@ Your content will be scored on these dimensions (9-10 = PASS):
 5. Immersion — 98-100% Ukrainian
 6. Research & Primary Sources — 3+ cited sources, 5+ dated events, 2+ primary quotes
 7. Patriotic Content — Ukrainian pride, resistance framing
-8. Pacing — max 200 words continuous exposition before break
+8. Pacing — break up exposition with examples and practice
 9. Narrative Arc — HOOK → TENSION → JOURNEY → CLIMAX → RESOLUTION → CALL TO ACTION
 10. Emotional Journey — curiosity, surprise, pride, empowerment
 11. Weak Moment Detection — dead intros, walls of facts, energy drops
@@ -186,7 +185,7 @@ Only report if:
 - A target is **mathematically impossible** to reach given the constraints
 - A required gate has **zero guidance** in the prompt (literally missing, not "could be clearer")
 
-**Gate names**: Words, Activities, Density, Unique_types, Engagement, Vocab, Structure, Pedagogy, Immersion.
+**Gate names**: Activities, Density, Unique_types, Engagement, Vocab, Structure, Pedagogy, Immersion.
 
 ## Check 2: Semantic False Friends (Russianisms)
 
@@ -207,7 +206,7 @@ These Ukrainian words exist in BOTH Ukrainian and Russian but have DIFFERENT mea
 prompt_preflight:
   status: PASS  # or ISSUES_FOUND
   issues:
-    - type: CONTRADICTION  # MISSING_INSTRUCTION, IMPOSSIBLE_TARGET, RUSSICISM, MISSING_PLAN_SECTION, PLAN_CONTRADICTION, WORD_TARGET_MISMATCH
+    - type: CONTRADICTION  # MISSING_INSTRUCTION, IMPOSSIBLE_TARGET, RUSSICISM, MISSING_PLAN_SECTION, PLAN_CONTRADICTION
       location: "where in the prompt"
       problem: "what's wrong"
       suggested_fix: "how to fix it"
@@ -223,11 +222,10 @@ _COHERENCE_SECTION = """## Check 3: Plan-Prompt Coherence
 
 Compare the plan (above) to the rendered prompt. Check:
 1. **Section coverage**: Every plan `content_outline` section has a matching section in the prompt
-2. **Word target**: Plan's `word_target` matches the prompt's word budget
-3. **Vocabulary**: All `vocabulary_hints.required` items appear in the prompt
-4. **Objectives**: The prompt's instructions would achieve all plan `objectives`
+2. **Vocabulary**: All `vocabulary_hints.required` items appear in the prompt
+3. **Objectives**: The prompt's instructions would achieve all plan `objectives`
 
-Only flag if a plan section is **completely missing**, the word target **differs**, or required vocabulary is **absent**. Do NOT flag rewordings or extra scaffolding."""
+Only flag if a plan section is **completely missing**, an objective is **unsupported**, or required vocabulary is **absent**. Do NOT flag rewordings or extra scaffolding."""
 
 
 def _build_false_friends_table() -> str:
@@ -266,6 +264,11 @@ def build_preflight_prompt(
     ff_table = _build_false_friends_table()
 
     if plan_yaml:
+        from audit.loaders import plan_for_prompt
+
+        plan = yaml.safe_load(plan_yaml)
+        if isinstance(plan, dict):
+            plan_yaml = yaml.safe_dump(plan_for_prompt(plan), allow_unicode=True, sort_keys=False)
         if len(plan_yaml) > 10000:
             plan_yaml = plan_yaml[:10000] + "\n\n... (plan truncated) ..."
         plan_section = f"## The Plan\n\n<plan>\n{plan_yaml}\n</plan>"

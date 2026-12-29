@@ -168,28 +168,6 @@ class TestBatchFixReviewCountEngagement:
         assert count_engagement(p) == 2
 
 
-class TestBatchFixReviewGetWordTarget:
-    """Tests for get_word_target."""
-
-    def _import(self):
-        from batch.batch_fix_review import get_word_target
-        return get_word_target
-
-    def test_reads_word_target(self, tmp_path):
-        get_word_target = self._import()
-        p = tmp_path / "plan.yaml"
-        p.write_text("title: Test\nword_target: 4000\nobjectives:\n  - learn\n")
-        files = {"plan": p}
-        assert get_word_target(files) == 4000
-
-    def test_invalid_value(self, tmp_path):
-        get_word_target = self._import()
-        p = tmp_path / "plan.yaml"
-        p.write_text("word_target: not_a_number\n")
-        files = {"plan": p}
-        assert get_word_target(files) == 0
-
-
 class TestBatchFixReviewGetAuditMetrics:
     """Tests for get_audit_metrics."""
 
@@ -197,11 +175,15 @@ class TestBatchFixReviewGetAuditMetrics:
         from batch.batch_fix_review import get_audit_metrics
         return get_audit_metrics
 
-    def test_parses_status(self, tmp_path):
+    @pytest.mark.parametrize("message", [
+        "1200/1000 (raw: 1500)",
+        "1200 words (informational only) (raw: 1500)",
+    ])
+    def test_reports_actual_count_and_status_without_length_target(self, tmp_path, message):
         get_audit_metrics = self._import()
         status = {
             "gates": {
-                "lesson": {"message": "1200/1000 (raw: 1500)", "status": "pass"},
+                "lesson": {"message": message, "status": "pass"},
                 "activities": {"message": "5/4", "status": "pass"},
             },
             "overall": {"status": "PASS"},
@@ -211,7 +193,8 @@ class TestBatchFixReviewGetAuditMetrics:
         files = {"status": p}
         m = get_audit_metrics(files)
         assert m["audit_words"] == 1200
-        assert m["word_target"] == 1000
+        assert "word_target" not in m and "word_percent" not in m
+        assert m["activity_count"] == "5"
         assert m["overall_status"] == "PASS"
 
 

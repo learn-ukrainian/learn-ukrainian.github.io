@@ -254,10 +254,9 @@ def test_suspicious_zero_calls_with_citations_flagged(tmp_path: Path) -> None:
     report = _run_report(bakeoff_dir)
 
     assert "writer cites tools but emitted zero calls - suspect cross-contamination/theatre: bad." in report
-    assert "| verify_words density (calls per 100 words) | 0 (0 calls; cites tool names) |" in report
 
 
-def test_winner_ranking_section_present(tmp_path: Path) -> None:
+def test_winner_ranking_uses_teaching_scores_even_with_more_tool_calls(tmp_path: Path) -> None:
     bakeoff_dir = _fixture(
         tmp_path,
         {
@@ -265,15 +264,14 @@ def test_winner_ranking_section_present(tmp_path: Path) -> None:
             "good": _writer_events("good", calls=2),
         },
         {
-            "bad": [8, 8, 8, 8, 8, 8],
+            "bad": [9, 9, 9, 9, 9, 9],
             "good": [8, 8, 8, 8, 8, 8],
         },
     )
 
     report = _run_report(bakeoff_dir)
 
-    assert "## Winner ranking by tool-call density" in report
-    assert "| writer | density | theatre violations | min_dim | verdict |" in report
+    assert "Candidate winner: bad" in report
 
 
 def test_summary_tool_call_total_drift_warns_and_summary_wins(tmp_path: Path) -> None:
