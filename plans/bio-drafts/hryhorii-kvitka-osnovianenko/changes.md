@@ -3,7 +3,7 @@
 Writer: gpt-6.3-astra
 Editor: gemini-4-neon
 
-## First publication
+## First publication at `2f410893fef9`
 
 The writer and editor are recorded in [#14612](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14612). The first draft, scenes and fact check share the time of `14faa21296ba`. The source pack was repaired in `34aa252d06dd`. The edit, additions and hidden page share `3618e7127de7`. The later language and teacher repairs are in `01db3e3711b6`, the last source check in `a2de213aece2`. The [earlier review](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14612#issuecomment-8094871137) applies to that hidden version. The December 26 readings remain historical records.
 
@@ -30,7 +30,22 @@ Commit `2f410893fef9` (01:41:20 UTC) contains the five substitutions above, the 
 
 GPT-6.2 Sol compared all 25 outstanding rows with the sources (`hist19-src-kvit`, 01:50:24–01:56:42 UTC). The answer marked 19 as supported, four as making no factual claim and two as uncheckable after HTTP 403 responses. Both cited pages returned HTTP 200 on a separate check. For `9a4f3aeb`, the contents identify the 1937 edition and link to Радзикевич’s chapter 11. For `a9047ce6`, paragraph 5 on «Сватання на Гончарівці» falls on page 361 of Чижевський’s history. Both references stand.
 
-Claude Opus 5.6 read the whole page (`hist19-teach-kvit`, 02:03:43–02:06:58 UTC). The teacher required no changes. The lead left all six optional suggestions unapplied. The signature image alone does not distinguish «…енка» from «…енко». This reading supersedes the [26 December record](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/2f410893fef958c3440b31ded69b79a19bc8f0f9/plans/teacher-reads/bio/hryhorii-kvitka-osnovianenko.json).
+Claude Opus 5.6 read the whole page (`hist19-teach-kvit`, 02:03:43–02:06:58 UTC). The teacher required no changes. All six optional suggestions were still open at `c23c61e9b279`. The signature image alone does not distinguish «…енка» from «…енко». This reading supersedes the [26 December record](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/2f410893fef958c3440b31ded69b79a19bc8f0f9/plans/teacher-reads/bio/hryhorii-kvitka-osnovianenko.json).
+
+## Six repairs after the reading on 29 December 2026
+
+GPT-6.3 Astra made these changes to edition 0.9 at 09:33:41 UTC. The teacher record preserves the first answer and its fingerprint. The changes still need comparison and rereading.
+
+| Place | Change | Source |
+| --- | --- | --- |
+| Sisters and note 19 | Identified Єлизавета’s husband as М. С. Смирнитський. The letter’s «Саввича» is a patronymic. | [Note to the letter of 14 November 1808](https://www.myslenedrevo.com.ua/ru/Lit/K/KvitkaOsnovjanenko/Corresp/1801-30/1808-11-14.html), vol. 7, pp. 167–169, «Єлизавета – з М. С. Смирнитським». The genitive follows §142 of the 2019 orthography. |
+| §60 and its note | Explained the connection between «Пустолобов» and the novel about Stolbykov. | The [letter of 28 April 1839](https://www.myslenedrevo.com.ua/ru/Lit/K/KvitkaOsnovjanenko/Corresp/1839/1839-04-28.html) links «Пустолобове» to [excerpts from the second redaction](https://www.myslenedrevo.com.ua/ru/Lit/K/KvitkaOsnovjanenko/MiscelWorks/Stolbikov2.html), vol. 5, pp. 435–469. Chapter 1 names the Pustolobov family. |
+| Eight of the fifteen reflection cards | Added «переклад з російської» beside the date, as on Kotliarevskyi’s cards. The quotations and source lists stay intact. | [Letters linked in the exercises](draft.md#прочитайте-й-подумайте), vol. 7, to Краєвський (1 January 1843), Коні (24 July 1843), Плетньов (15 March 1839, 26 April 1839 twice, 8 February 1841, 1 May 1843) and Максимович (13 August 1840). |
+| §7 | Identified Kvitka’s own letter to Shevchenko as the one signed with two names. | [23 October 1840](https://www.myslenedrevo.com.ua/ru/Lit/K/KvitkaOsnovjanenko/Corresp/1840/1840-10-23.html), vol. 7, pp. 266–268, «Григорій Квітка, або Основ’яненко». |
+| §71 | Linked «навиліт» to a card explaining «наскрізь» in context. The quotation is intact. | ULIF 123665 supplies «нави́літ» but no gloss. VESUM lists both adverbs. [СУМ-20 mirror](https://slovnyk.me/dict/newsum/навиліт) and [ВТС](https://slovnyk.me/dict/vts/навиліт) give the literal sense. The figurative reading comes from [Shevchenko’s preceding words](https://www.t-shevchenko.name/uk/Corresp/1839-43/1841-02-19.html) and ULIF’s «бачити наскрізь». |
+| Signature alt text | Stopped the transcription before the uncertain final letter and described the uncertainty. | [Full 1040 × 166 image](../../../site/src/data/bio/entries/hryhorii-kvitka-osnovianenko/pidpys@2x.webp). The filename alone cannot resolve the last stroke. |
+
+Compared with `c23c61e9b279`, 721 of 735 teacher lines match in order. Lines 27, 54, 141–142, 545, 626, 665, 667, 678, 680, 682, 710, 712 and 727 changed. The new card adds lines 482–484. Both builds kept the same 91 paragraphs in order, with prose edits only in §§7 and 60. The two notes, family entry, card labels, glossary, signature description and edition footer account for the remaining reader changes. The first draft’s scene list and fact check still document that draft.
 
 ## Editorial record from the hidden draft
 
