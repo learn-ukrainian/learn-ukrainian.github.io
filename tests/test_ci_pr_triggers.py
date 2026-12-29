@@ -701,6 +701,74 @@ def test_pytest_runs_after_lint_failure(failed_job: str) -> None:
     assert results["pytest"] == "success"
 
 
+@pytest.mark.parametrize(("job", "name"), [
+    ("checks", "Verify flake quarantine admissions"),
+    ("checks", "Lint and content contracts"),
+    ("frontend", "Teacher reads"),
+    ("ci-gate", "Check large files guard"),
+], ids=["quarantine", "word-atlas", "teacher-reads", "large-files"])
+def test_ci_record_steps_exclude_changes_already_on_main(tmp_path: Path, job: str, name: str) -> None:
+    """The base handed to each checker must exclude a README change made after the PR opened."""
+    from tests.review.test_teacher_read import _git, _init_git_repo
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _init_git_repo(repo)
+    _git(repo, "commit", "--allow-empty", "-m", "initial main")
+    stale = _git(repo, "rev-parse", "HEAD")
+    _git(repo, "checkout", "-qb", "pr")
+    (repo / "exercise.json").write_text("{}")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-m", "repair exercise")
+    _git(repo, "checkout", "-q", "main")
+    (repo / "README.md").write_text("new on main")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-m", "main advances")
+    _git(repo, "checkout", "-q", "--detach", "main")
+    _git(repo, "merge", "-q", "--no-ff", "-m", "tested merge", "pr")
+
+    # Capture the actual command-line base, including the argument built inside checks.sh.
+    python = repo / ".venv/bin/python"
+    python.parent.mkdir(parents=True)
+    python.write_text('#!/bin/bash\nwhile (($#)); do\n'
+                      '  case "$1" in --base-ref|--changed-vs-base) echo "$2" ;; esac\n  shift\ndone\n')
+    python.chmod(0o755)
+    ctx = {
+        "github": {"event_name": "pull_request", "event": {"pull_request": {"base": {"sha": stale}}}},
+        "steps": {"setup-python-gate": {"outputs": {"python-path": str(python)}}},
+    }
+    steps = _load("ci.yml")["jobs"][job]["steps"]
+    target = next(step for step in steps if step.get("name") == name)
+    output = tmp_path / "outputs"
+
+    def run(step: dict) -> str:
+        env = {k: _interpolate(v, ctx) for k, v in step["env"].items()}
+        return subprocess.run(
+            ["bash", "-e", "-c", step["run"]], cwd=repo, text=True, capture_output=True, check=True, timeout=30,
+            env={**os.environ, **env, "GITHUB_OUTPUT": str(output), "PATH": f"{python.parent}:{os.environ['PATH']}"},
+        ).stdout
+
+    if job == "checks":
+        resolver = next(step for step in steps if step.get("id") == "record-base")
+        if steps.index(resolver) < steps.index(target):
+            run(resolver)
+            ctx["steps"][resolver["id"]] = {"outputs": dict(line.split("=", 1) for line in output.read_text().splitlines())}
+    if name == "Lint and content contracts":
+        # Run just the real Word Atlas function, without installing packages or running unrelated checks.
+        npm = python.with_name("npm")
+        npm.write_text("#!/bin/bash\nexit 0\n")
+        npm.chmod(0o755)
+        checks = repo / "scripts/ci/checks.sh"
+        checks.parent.mkdir(parents=True)
+        source = (_REPO_ROOT / "scripts/ci/checks.sh").read_text()
+        start = source.index("word_atlas_ratchet() {")
+        checks.write_text(source[start:source.index("\n}", start) + 2] + "\nword_atlas_ratchet\n")
+
+    base = run(target).splitlines()[-1]
+    assert _git(repo, "diff", "--name-only", f"{base}...HEAD") == "exercise.json"
+    assert base == _git(repo, "rev-parse", "HEAD^1")
+
+
 def test_ci_gate_guard_step_order_and_event_conditions() -> None:
     steps = _ci_gate_job()["steps"]
     step_names = [step.get("name") for step in steps]
@@ -765,26 +833,33 @@ def test_ci_gate_guard_step_order_and_event_conditions() -> None:
     # Evaluate guard base SHA binding
     guard_step = steps[guard_idx]
     base_template = guard_step["env"]["BASE_SHA"]
-    assert _interpolate(base_template, pr_ctx) == "pr_base_sha_abc"
+    assert _interpolate(base_template, pr_ctx) == ""  # The guard resolves the checked-out merge instead.
     assert _interpolate(base_template, mg_ctx) == "mg_base_sha_123"
 
 
-def test_ci_gate_guard_step_missing_sha_fails() -> None:
+def test_ci_gate_guard_step_missing_sha_fails(tmp_path: Path) -> None:
     steps = _ci_gate_job()["steps"]
     guard_step = next(s for s in steps if s.get("name") == "Check large files guard")
     script = guard_step["run"]
 
-    # In PR event with missing BASE_SHA:
+    # A linear checkout has no tested PR base, even if the event supplies a stale SHA.
+    from tests.review.test_teacher_read import _git, _init_git_repo
+
+    _init_git_repo(tmp_path)
+    _git(tmp_path, "commit", "--allow-empty", "-m", "linear checkout")
+    stale = _git(tmp_path, "rev-parse", "HEAD")
     res_pr = subprocess.run(
         ["bash", "-e", "-c", script],
         capture_output=True,
         text=True,
-        env={**os.environ, "EVENT_NAME": "pull_request", "BASE_SHA": ""},
+        cwd=tmp_path,
+        env={**os.environ, "EVENT_NAME": "pull_request", "BASE_SHA": stale, "PYTHON_BIN": "true",
+             "RESOLVE_BASE": guard_step["env"].get("RESOLVE_BASE", "")},
         check=False,
         timeout=30,
     )
     assert res_pr.returncode != 0
-    assert "Missing base SHA" in (res_pr.stdout + res_pr.stderr)
+    assert "::error::" in res_pr.stderr
 
     # In merge_group event with missing HEAD_SHA:
     res_mg = subprocess.run(

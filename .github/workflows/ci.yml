@@ -490,13 +490,40 @@ jobs:
         run: >-
           .venv/bin/python -m pytest tests --collect-only --strict-markers
           --override-ini addopts=-qq --override-ini 'norecursedirs=.* node_modules'
+      # These checks compare the tested tree with its base. Frontend and CI Gate
+      # run the same resolver in their own full-history checkouts.
+      - name: Resolve tested base
+        id: record-base
+        env: &tested-base-env
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          RESOLVE_BASE: &resolve-base |
+            set -euo pipefail
+            if [ "$EVENT_NAME" = pull_request ]; then
+              if ! git rev-parse --verify --quiet 'HEAD^2^{commit}' >/dev/null \
+                || ! BASE_SHA="$(git rev-parse --verify --quiet 'HEAD^1^{commit}')"; then
+                echo "::error::Pull request checkout HEAD must be a merge commit with a readable first parent." >&2
+                exit 1
+              fi
+            else
+              if [ "$EVENT_NAME" != merge_group ]; then BASE_SHA=origin/main; fi
+              if [ -z "$BASE_SHA" ] \
+                || ! git rev-parse --verify --quiet --end-of-options "${BASE_SHA}^{commit}" >/dev/null; then
+                echo "::error::Missing or unreadable base for $EVENT_NAME" >&2
+                exit 1
+              fi
+            fi
+            printf '%s\n' "$BASE_SHA"
+        run: |
+          base="$(bash -c "${RESOLVE_BASE:?}")"
+          printf 'sha=%s\n' "${base:?}" >> "$GITHUB_OUTPUT"
       - name: Verify flake quarantine admissions
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || 'origin/main' }}
+          BASE_SHA: ${{ steps.record-base.outputs.sha }}
           LU_PRODUCT_ROOT: ${{ github.workspace }}
           LEARN_UKRAINIAN_PRIMARY_REPO_ROOT: ${{ github.workspace }}
-        run: .venv/bin/python -m lu_machinery.common.flake_quarantine --base-ref "$BASE_SHA"
+        run: .venv/bin/python -m lu_machinery.common.flake_quarantine --base-ref "${BASE_SHA:?}"
       - name: Verify npm install-script policy
         run: |
           set -euo pipefail
@@ -569,33 +596,19 @@ jobs:
       - name: Lint and content contracts
         env:
           EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          BASE_SHA: ${{ steps.record-base.outputs.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
         run: |
+          : "${BASE_SHA:?Missing tested base}"
           npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
           npm rebuild --ignore-scripts=false
           git diff --exit-code HEAD -- package-lock.json
           echo "package-lock.json matches HEAD after npm ci."
           PATH="$PWD/.venv/bin:$PATH" bash scripts/ci/checks.sh
-      - name: Record check base
-        id: record-base
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.merge_group.base_sha }}
-        run: |
-          set -euo pipefail
-          if [ "$EVENT_NAME" = pull_request ]; then
-            if ! git rev-parse --verify --quiet 'HEAD^2^{commit}' >/dev/null \
-              || ! BASE_SHA="$(git rev-parse --verify --quiet 'HEAD^1^{commit}')"; then
-              echo "::error::Pull request checkout HEAD must be a merge commit with a readable first parent." >&2
-              exit 1
-            fi
-          fi
-          printf 'sha=%s\n' "${BASE_SHA:-origin/main}" >> "$GITHUB_OUTPUT"
       - name: Page version records
         env:
           BASE_SHA: ${{ steps.record-base.outputs.sha }}
-        run: .venv/bin/python -m scripts.review.page_versions --base-ref "${BASE_SHA:-origin/main}"
+        run: .venv/bin/python -m scripts.review.page_versions --base-ref "${BASE_SHA:?}"
       - name: Teacher read records
         env:
           BASE_SHA: ${{ steps.record-base.outputs.sha }}
@@ -605,7 +618,7 @@ jobs:
         run: |
           if [[ "$QUEUE_REF" =~ /pr-([0-9]+)-[0-9a-f]+$ ]]; then PR_NUMBER="${BASH_REMATCH[1]}"; fi
           .venv/bin/python -m scripts.review.teacher_read check --no-dist --verify-github-comments \
-            --base-ref "${BASE_SHA:-origin/main}" ${PR_NUMBER:+--pull-request "$PR_NUMBER"}
+            --base-ref "${BASE_SHA:?}" ${PR_NUMBER:+--pull-request "$PR_NUMBER"}
       # A pull request still waits for its last review, so it only gets the report. The merge group blocks.
       - name: Teacher read open conditions
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
@@ -899,9 +912,10 @@ jobs:
       # Every public learner page with Ukrainian text has a teacher reading for its exact text (#14150).
       - if: steps.scope.outputs.run == 'true'
         name: Teacher reads
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
-        run: .venv/bin/python -m scripts.review.teacher_read check --base-ref "${BASE_SHA:-origin/main}"
+        env: *tested-base-env
+        run: |
+          base="$(bash -c "${RESOLVE_BASE:?}")"
+          .venv/bin/python -m scripts.review.teacher_read check --base-ref "${base:?}"
 
       # dist/, its record and every hydrated input the record binds: files Git does not
       # track or that differ from the commit. frontend-tests unpacks them over its checkout.
@@ -1806,7 +1820,8 @@ jobs:
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         env:
           EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event_name == 'merge_group' && github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          RESOLVE_BASE: *resolve-base
           HEAD_SHA: ${{ github.event_name == 'merge_group' && github.event.merge_group.head_sha || '' }}
           PYTHON_BIN: ${{ steps.setup-python-gate.outputs.python-path }}
           LU_PRODUCT_ROOT: ${{ github.workspace }}
@@ -1816,6 +1831,7 @@ jobs:
             echo "::error::Missing merge_group head_sha"
             exit 1
           fi
+          BASE_SHA="$(bash -c "${RESOLVE_BASE:?}")"
           if [ -z "$BASE_SHA" ]; then
             echo "::error::Missing base SHA for large file guard in $EVENT_NAME"
             exit 1

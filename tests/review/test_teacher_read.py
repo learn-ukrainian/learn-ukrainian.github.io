@@ -5137,9 +5137,10 @@ def test_ci_tells_the_record_check_which_pull_request_publishes(
     python.parent.mkdir(parents=True)
     python.write_text('#!/usr/bin/env bash\necho "$*"\n')
     python.chmod(0o755)
-    env = {**os.environ, "PR_NUMBER": number, "QUEUE_REF": ref, "BASE_SHA": ""}
+    env = {**os.environ, "PR_NUMBER": number, "QUEUE_REF": ref, "BASE_SHA": "origin/main"}
     out = subprocess.run(["bash", "-e", "-c", step["run"]], cwd=tmp_path, env=env, capture_output=True, text=True,
                          check=True, timeout=30).stdout.strip()
+    assert "--base-ref origin/main" in out
     assert out.partition("--base-ref origin/main")[2].strip() == given
 
 
@@ -5188,7 +5189,7 @@ def _run_ci_record_steps(
         out_file.write_text("", encoding="utf-8")
         base_env = {**os.environ, "GITHUB_OUTPUT": str(out_file)}
         for key, expr in base_step.get("env", {}).items():
-            base_env[key] = _eval_ci_expr(str(expr), ctx)
+            base_env[key] = _eval_ci_expr(expr, ctx) if expr.startswith("${{") else expr
         base_result = subprocess.run(
             ["bash", "-e", "-c", base_step["run"]], cwd=repo, env=base_env, capture_output=True, text=True, check=False, timeout=30,
         )
@@ -5354,20 +5355,21 @@ def test_ci_record_steps_use_tested_merge_base_on_pull_requests(tmp_path: Path, 
         assert "bio/on-main" not in teacher_out, teacher_out
 
 
-@pytest.mark.parametrize(("event", "mg_base", "queue_ref", "expected_base"), [
-    ("merge_group", "a" * 40, f"refs/heads/gh-readonly-queue/main/pr-78-{'b' * 40}", "a" * 40),
-    ("workflow_dispatch", "", "", "origin/main"),
-], ids=["merge-group", "workflow-dispatch"])
-def test_ci_record_steps_keep_merge_queue_and_manual_bases(
-    tmp_path: Path, event: str, mg_base: str, queue_ref: str, expected_base: str,
-) -> None:
-    """Defect class: merge_group or manual workflow_dispatch loses its base or fails without a PR merge commit."""
+@pytest.mark.parametrize("event", ["merge_group", "workflow_dispatch", "schedule"])
+def test_ci_record_steps_keep_merge_queue_and_manual_bases(tmp_path: Path, event: str) -> None:
+    """A non-PR run must use the queue base or origin/main without requiring a merge commit."""
     repo = tmp_path / "repo"
     repo.mkdir()
     _init_git_repo(repo)
     (repo / "README.md").write_text("hi\n", encoding="utf-8")
     _git(repo, "add", ".")
     _git(repo, "commit", "-m", "linear commit")
+    mg_base = _git(repo, "rev-parse", "HEAD") if event == "merge_group" else ""
+    queue_ref = f"refs/heads/gh-readonly-queue/main/pr-78-{'b' * 40}" if mg_base else ""
+    expected_base = mg_base or "origin/main"
+    if not mg_base:
+        _git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+    _git(repo, "commit", "--allow-empty", "-m", "candidate")
     python = repo / ".venv/bin/python"
     python.parent.mkdir(parents=True)
     python.write_text('#!/usr/bin/env bash\necho "$*"\n', encoding="utf-8")
@@ -5380,6 +5382,23 @@ def test_ci_record_steps_keep_merge_queue_and_manual_bases(
     assert teacher_res is not None and teacher_res.returncode == 0, teacher_res and teacher_res.stderr
     assert f"--base-ref {expected_base}" in page_res.stdout
     assert f"--base-ref {expected_base}" in teacher_res.stdout
+
+
+@pytest.mark.parametrize(("event", "mg_base"), [
+    ("merge_group", ""), ("merge_group", "a" * 40), ("workflow_dispatch", ""), ("schedule", ""),
+])
+def test_ci_record_steps_stop_on_unavailable_base(tmp_path: Path, event: str, mg_base: str) -> None:
+    """A missing queue base must not fall through to origin/main, and every ref must be readable."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _init_git_repo(repo)
+    _git(repo, "commit", "--allow-empty", "-m", "linear commit")
+    if event == "merge_group":
+        _git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+    result, output, page, teacher = _run_ci_record_steps(repo, event=event, mg_base=mg_base)
+    assert result is not None and result.returncode != 0
+    assert "::error::" in result.stderr
+    assert not output and page is None and teacher is None
 
 
 def test_n07_unrelated_verdict_thread_cannot_approve_page(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
