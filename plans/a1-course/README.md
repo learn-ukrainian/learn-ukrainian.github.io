@@ -117,7 +117,7 @@ In lessons 1–9, give each person one voice and one model for the whole lesson.
 From lesson 10 on, keep the same voice and model whenever a person returns. Record the choice in [persons.tsv](persons.tsv) with the first lesson it applies to and a sample file under `site/public`. Leave a choice open until the listening test settles it.
 Never use `gemini-3.8-flash-lite-tts` or `gemini-3.1-flash-tts-preview` for a person in the story. The reader says single words and phrases in Leda’s voice on `gemini-3.1-flash-tts-preview`.
 The storyteller uses Leda. A person must check Leda’s lines in the text, where the check cannot tell the reader from someone in the story.
-Try Achird or Umbriel for Nazar until the listening test settles his voice. Gacrux sounds like a man on the 3.8 models.
+Nazar is Achird and Olha has a voice made for this course, both on `gemini-3.8-flash-tts`. The credit of such a voice says “made for this course”; the registers carry its identifier. Gacrux sounds like a man on the 3.8 models.
 Order each whole conversation in one take. With one speaker, `gemini-2.5-flash-preview-tts` sometimes reads the directions aloud. Order two takes of a single line on that model.
 Gacrux usually sounds like a man beside Puck, as in lessons 1, 2 and 9. She sounds right beside Leda or Sulafat.
 In a scene with Gacrux, use Leda or Sulafat for an unnamed “You”, visitor or child. Use Leda for an unnamed “You” speaking to Puck.
@@ -348,7 +348,7 @@ minute and a half. The first knows letters and no words. It compares the recordi
 that is one sound away. For и and і the vowel is also measured, and compared with the і of the same speaker.
 In a conversation the check compares each и with the measured і of every voice named for the recording
 and uses the shortest distance. If any voice lacks a measured і, a person must listen to the recording with и.
-Achird and Umbriel have no stored reference for і. The check can learn the median of the two resonances
+Achird, Umbriel and Olha’s voice have no stored reference for і. The check can learn the median of the two resonances
 from at least three measured stressed і in that voice’s individual recordings. A whole conversation
 cannot supply those measurements. Until then, a line or conversation with и needs a listener.
 There are two results:
@@ -752,6 +752,14 @@ Fast endings confirmed by listening or by the raw take:
 | Lesson 7, `cafe-mariia-door-thanks.mp3` | `1ba763bfb58c` | Дя́кую! | 30 ms | In the raw take the last sound falls by 9, 16, 27, 40 and 47 dB below the loudest moment in steps of 10 ms. Then 140 ms of quiet follow and the take ends, so the cutter removed no sound. |
 | Lesson 7, `conversation-lesson-07-cafe.mp3` | `d595e6540ca3` | До́брий день! Це вхід? До́брий день! Ні, це ви́хід. Вхід там. Ще зачи́нено. Дя́кую! Будь ла́ска! Дя́кую! | 30 ms | It ends with the line of the row above, from the same take. In the raw take the last sound falls by 9, 16, 27, 40 and 47 dB below the loudest moment in steps of 10 ms. Then 140 ms of quiet follow and the take ends, so the cutter removed no sound. |
 | Lesson 6, `this-cafe.mp3` | `8f192523b146` | Це кафе́. | 40 ms | In the raw take the last е falls to the noise of the room. About 200 ms of that noise follow, then about half a second of digital silence. |
+
+A recording whose raw take begins with its first sound. `WHOLE_STARTS` in `scripts/a1_course/sound.py` names each file by its
+SHA-256, so a new cut or another file is refused again. Every other check still applies.
+
+| File | SHA-256 begins | First words | Edge | Proof |
+| --- | --- | --- | ---: | --- |
+| Lesson 10, `library-welcome.mp3` | `fbb9065b4d05` | До́брий ве́чір! | −22.4 dB | The raw take already sounds at its first sample, so the cutter removed nothing. The voiced hold of the first [д] lasts 55 ms. In 29 other takes of this scene it lasts between 35 and 220 ms. |
+| Lesson 10, `conversation-lesson-10-library.mp3` | `5e894c0f1bb3` | До́брий ве́чір! | −23.4 dB | The whole take. It begins with the line of the row above. |
 
 A computer word needs a row in the lesson’s `voices.tsv` with the file stem, exact text, speaker
 and a reason in `original` or `reason` (`none exists`, `wrong stress` or `unclear vowel`).

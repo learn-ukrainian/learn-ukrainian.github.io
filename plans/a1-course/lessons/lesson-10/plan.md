@@ -46,7 +46,7 @@ The two fields are ім’я́ and прі́звище. A surname alone answers t
 
 The [drawings](../../../../site/src/data/a1/lessons/lesson-10/pictures.ts) show the same notebook, list and people at the desk and in the photograph. The two entries on the cover show the first names. The badges have an arrow and a text alternative identifying the line it points to. The morning clock and its credit come from the art register.
 
-The guest list has one complete recording and six cuts from it. Olha is Gacrux. The constant `nazarVoice` in the page controls all three of Nazar’s turns, the whole take and the credit. Sulafat supplies the partner’s prompts. The learner supplies a name between the question and the response. Leda and Puck read the other examples. [Recording details](recordings.tsv) belong to the installed files and [word notes](voices.tsv) explain single words in computer voices.
+The guest list has one complete recording and six cuts from it. Nazar is Achird, and Olha has a voice made for this course. The constants `nazarVoice` and `olhaVoice` in the page set their turns and the whole take. Anna Ohoiko is the partner at the table, in recordings the course already has. Puck reads the learner’s line there and stops before the name. Leda and Puck read the other examples. [Recording details](recordings.tsv) belong to the installed files and [word notes](voices.tsv) explain single words in computer voices.
 
 Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn.me/wp-content/uploads/`.
 
@@ -54,7 +54,8 @@ Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn.me/wp-conten
 | --- | --- | --- |
 | Дякую!, Доброго ранку!, Добрий вечір!, До побачення! | [essential words and phrases](https://www.ukrainianlessons.com/ph-essential/) | `2022/04/9_diakuiu.mp3`, `3_dobroho_ranku.mp3`, `4_dobryi_vechir.mp3`, `23_do_pobachennia.mp3` |
 | ти, ви, його, її, ранок, вечір, чоловік | the same page | `2022/04/49_ty.mp3`, `54_vy.mp3`, `61_yoho.mp3`, `60_yii.mp3`, `90_ranok.mp3`, `91_vechir.mp3`, `67_cholovik.mp3` |
-| Добрий день!, Як вас звати?, Мене звати … | the same page | files of lesson 1, public already |
+| Добрий день!, Як вас звати?, Мене звати …, Привіт!, Дуже приємно! | the same page | files of lesson 1, public already |
+| Як тебе звати? | [introducing yourself](https://www.ukrainianlessons.com/episode3/) | file of lesson 4, public already |
 | мій | the same page | file of lesson 8, public already |
 | ресторан | [places](https://www.ukrainianlessons.com/ph-places/) | file of lesson 1, public already |
 | добрий | [adjectives and adverbs](https://www.ukrainianlessons.com/adjectives-and-adverbs/) | `2018/09/3_dobryj.mp3` |

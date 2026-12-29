@@ -7,7 +7,8 @@ import { clubPhoto, cover, fields, handwritten, tiles } from './pictures';
 const anna = 'https://www.ukrainianlessons.com/';
 const gemini = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 const nazarVoice = 'Achird';
-type Computer = typeof nazarVoice | 'Gacrux' | 'Leda' | 'Puck' | 'Sulafat';
+const olhaVoice = 'voice_h5mqoljvmpq9';
+type Computer = typeof nazarVoice | typeof olhaVoice | 'Leda' | 'Puck';
 /** `lesson` is the folder of the MP3. Only recordings by Anna Ohoiko that are public already come from other lessons. */
 interface Recording { uk: string; en: string; voice: 'anna' | `computer-${Computer}`; source: string; lesson: string }
 const ohoiko = (uk: string, en: string, page = 'ph-essential/', lesson = '10'): Recording => ({ uk, en, voice: 'anna', source: anna + page, lesson });
@@ -16,13 +17,15 @@ const line = (name: Computer, uk: string, en: string): Recording => ({ uk, en, v
 const lines = {
   // In print and italics the surname plays the word alone. The table and exercises name Olha’s cut explicitly.
   melnyk: line('Leda', 'Ме́льник', 'Melnyk'),
+  // In print the learner hears Anna Ohoiko say it. The table at the desk names Olha’s cut.
+  'duzhe-pryiemno': ohoiko('Ду́же приє́мно!', 'Nice to meet you!', 'ph-essential/', '01'),
   // One cut for each turn at the desk.
   'library-welcome': line(nazarVoice, 'До́брий ве́чір! Як вас зва́ти?', 'Good evening! What’s your name?'),
-  'library-olha': line('Gacrux', 'До́брий ве́чір! Мене́ зва́ти О́льга.', 'Good evening! My name is Olha.'),
+  'library-olha': line(olhaVoice, 'До́брий ве́чір! Мене́ зва́ти О́льга.', 'Good evening! My name is Olha.'),
   'library-surname': line(nazarVoice, 'А прі́звище?', 'And your surname?'),
-  'library-melnyk': line('Gacrux', 'Ме́льник.', 'Melnyk.'),
+  'library-melnyk': line(olhaVoice, 'Ме́льник.', 'Melnyk.'),
   'library-nazar': line(nazarVoice, 'О́льга Ме́льник? Я теж Ме́льник! Мене́ зва́ти Наза́р.', 'Olha Melnyk? I’m a Melnyk too! My name is Nazar.'),
-  'library-nice': line('Gacrux', 'Ду́же приє́мно!', 'Nice to meet you!'),
+  'library-nice': line(olhaVoice, 'Ду́же приє́мно!', 'Nice to meet you!'),
   // Independent readings for the list, the surname field and the photograph.
   olha: line('Leda', 'О́льга', 'Olha'),
   nazar: line('Leda', 'Наза́р', 'Nazar'),
@@ -37,9 +40,8 @@ const lines = {
   'tse-mii-znaiomyi': line('Leda', 'Це мій знайо́мий.', 'This is a man I know.'),
   'tse-moia-znaioma': line('Puck', 'Це моя́ знайо́ма.', 'This is a woman I know.'),
   'ya-radyi': line('Puck', 'Я ду́же ра́дий!', 'I’m very glad!'),
-  'woman-hi': line('Sulafat', 'Приві́т!', 'Hi!'),
-  'woman-yak-tebe': line('Sulafat', 'Як тебе́ зва́ти?', 'What’s your name?'),
-  'woman-nice': line('Sulafat', 'Ду́же приє́мно!', 'Nice to meet you!'),
+  pryvit: ohoiko('Приві́т!', 'Hi!', 'ph-essential/', '01'),
+  'yak-tebe-zvaty': ohoiko('Як тебе́ зва́ти?', 'What’s your name?', 'episode3/', '04'),
   'yak-vas-zvaty': ohoiko('Як вас зва́ти?', 'What’s your name?', 'ph-essential/', '01'),
   'shcho-tse': ohoiko('Що це?', 'What’s this?', 'useful-ukrainian-questions/'),
   'a-shche': line('Leda', 'А ще?', 'And what else?'),
@@ -50,6 +52,8 @@ const lines = {
   'dobryi-vechir': ohoiko('До́брий ве́чір!', 'Good evening!'),
   'do-pobachennia': ohoiko('До поба́чення!', 'Goodbye!'),
   'mene-zvaty': ohoiko('Мене́ зва́ти …', 'My name is …', 'ph-essential/', '01'),
+  // The learner’s line at the table. Anna Ohoiko is the partner there.
+  'you-give-name': line('Puck', 'Мене́ зва́ти …', 'My name is …'),
   ty: ohoiko('ти', 'you (one friend)'),
   vy: ohoiko('ви', 'you (politely, or more than one person)'),
   tebe: line('Leda', 'тебе́', 'you, your (one friend)'),
@@ -99,7 +103,7 @@ const spoken = library.map(([, key]) => lines[key].uk).join(' ');
 const row = (speaker: string, key: Key) => [speaker, `{${key}}`, lines[key].en];
 export const recordings: Record<Key, Recording> & Record<string, { uk: string; voice: string; source: string }> = {
   ...lines,
-  [whole]: { uk: spoken, voice: `computer-${nazarVoice} and computer-Gacrux`, source: gemini },
+  [whole]: { uk: spoken, voice: `computer-${nazarVoice} and computer-${olhaVoice}`, source: gemini },
 };
 
 type Pair = [Key, string, string];
@@ -137,10 +141,10 @@ function gap(sentence: string, key: Key, answer: string, reasons: Record<string,
   return { sentence, answer, sound: sound(key), options: Object.keys(reasons), optionWhy: Object.values(reasons), mode: 'form-choice' };
 }
 const moments = [
-  gap('Як ___ зва́ти?', 'woman-yak-tebe', 'тебе́', {
+  gap('Як ___ зва́ти?', 'yak-tebe-zvaty', 'тебе́', {
     'тебе́': 'Your partner uses the informal question for one person.', 'вас': 'This would be polite or plural. You two agreed to be informal.',
   }),
-  gap('Як ___ зва́ти?', 'yak-vas-zvaty', 'вас', {
+  gap('До́брий ве́чір! Як ___ зва́ти?', 'library-welcome', 'вас', {
     'тебе́': 'That’s the informal question. Nazar has just met this guest.', 'вас': 'He’s asking a stranger politely.',
   }),
   gap('До́брий ве́чір! ___ зва́ти О́льга.', 'library-olha', 'Мене́', {
@@ -159,14 +163,14 @@ const door = {
       { text: lines['dobroho-ranku'].uk, why: 'This greeting is for the morning.' },
       { text: lines['dobryi-den'].uk, why: 'This is a polite hello during the day.' },
       { text: lines['dobryi-vechir'].uk, why: 'Nazar says this when Olha comes in.' },
-      { text: lines['woman-hi'].uk, why: 'This is how friends say hello.' },
+      { text: lines.pryvit.uk, why: 'This is how friends say hello.' },
     ],
     Leaving: [
       { text: lines['buvai-leda'].uk, why: 'You say this to a friend on the way out.' },
       { text: lines['do-pobachennia'].uk, why: 'This is a polite goodbye.' },
     ],
   },
-  sounds: urls(['dobroho-ranku', 'dobryi-den', 'dobryi-vechir', 'woman-hi', 'buvai-leda', 'do-pobachennia']),
+  sounds: urls(['dobroho-ranku', 'dobryi-den', 'dobryi-vechir', 'pryvit', 'buvai-leda', 'do-pobachennia']),
 };
 const field = (question: string, key: 'imia' | 'prizvyshche', right: string, wrong: string, image: LessonPicture) =>
   ask(question, key, [lines[key].uk, right], [[lines[key === 'imia' ? 'prizvyshche' : 'imia'].uk, wrong]], image);
@@ -195,7 +199,7 @@ const typed = (['vechir', 'vy', 'ranok'] as const).map(key => ({
 }));
 const goodbye = [
   ask('You’re leaving. Which farewell can you say to one friend?', 'buvai-leda', [lines['buvai-leda'].uk, 'It’s short and friendly, and it’s for one person.'], [
-    [lines['yak-spravy-puck'].uk, 'That’s a question for the start of a chat.'], [lines['woman-hi'].uk, 'That’s hello, and you’re on your way out.'],
+    [lines['yak-spravy-puck'].uk, 'That’s a question for the start of a chat.'], [lines.pryvit.uk, 'That’s hello, and you’re on your way out.'],
   ]),
   ask('You met Nazar tonight. You say goodbye politely.', 'do-pobachennia', [lines['do-pobachennia'].uk, 'It’s polite and works at any time of day.'], [
     [lines['dobryi-vechir'].uk, 'That’s a greeting. You’re on your way out.'], [lines['buvai-leda'].uk, 'That’s for one friend, and you’ve only just met Nazar.'],
@@ -210,6 +214,7 @@ const listed = new Intl.ListFormat('en-GB');
 const annaPages: Record<string, string> = {
   'ph-essential/': 'essential words and phrases', 'ph-places/': 'places', 'ph-legal/': 'personal details', 'ph-feelings/': 'feelings',
   'adjectives-and-adverbs/': 'adjectives and adverbs', 'plural-of-ukrainian-nouns-special-forms/': 'plural nouns', 'useful-ukrainian-questions/': 'useful questions',
+  'episode3/': 'introducing yourself',
 };
 const annaReads = listed.format(Object.entries(annaPages).map(([page, name]) => {
   const words = Object.values<Recording>(lines).filter(({ source }) => source === anna + page).map(({ en }) => `“${en.replace(/ \(.*\)$/, '').replace(/\.$/, '')}”`);
@@ -253,10 +258,10 @@ export const lesson: Lesson = {
         { p: 'At the desk, Olha and Nazar are strangers. At your table, everyone has agreed to be informal.' },
         { p: 'Your partner folds a place card in half. She needs a name to write on it. The third line is yours.' },
         { table: [
-          row('Partner', 'woman-hi'),
-          row('Partner', 'woman-yak-tebe'),
-          ['You', 'Мене́ зва́ти …', 'My name is …'],
-          row('Partner', 'woman-nice'),
+          row('Partner', 'pryvit'),
+          row('Partner', 'yak-tebe-zvaty'),
+          row('You', 'you-give-name'),
+          row('Partner', 'duzhe-pryiemno'),
         ] },
         { p: 'Now it’s your turn to fill in her card. Which question will you ask?' },
         { table: [
@@ -355,12 +360,12 @@ export const lesson: Lesson = {
         { heading: 'Words to use' },
         { list: [
           ...cards('vy', 'prizvyshche', 'ranok', 'vechir'), { ...sound('buvai-leda'), en: 'Bye (to one friend)' },
-          ...cards('tezh', 'normalno', 'library-nice'),
+          ...cards('tezh', 'normalno', 'duzhe-pryiemno'),
         ] },
         { heading: 'Words to understand' },
         { list: cards('znaiomyi', 'znaioma', 'radyi') },
         { heading: 'Words you’ve met again' },
-        { list: cards('ty', 'imia', 'zhinka', 'cholovik', 'woman-hi', 'dobryi-den', 'do-pobachennia', 'yak-spravy-puck', 'diakuiu', 'dobranich') },
+        { list: cards('ty', 'imia', 'zhinka', 'cholovik', 'pryvit', 'dobryi-den', 'do-pobachennia', 'yak-spravy-puck', 'diakuiu', 'dobranich') },
         { heading: 'A bookmark for the notebook' },
         { p: 'The library has a tray of illustrated bookmarks. Olha slips the one with the boat into her green notebook.' },
         { pictures: [
@@ -375,8 +380,8 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and phrases from her pages on ${annaReads}.`,
-      `The five computer-made voices are from [Google Gemini](${gemini}). Gacrux plays Olha, ${nazarVoice} plays Nazar and Sulafat is your partner at the table. Leda and Puck read the other examples and practice lines.`,
+      `Anna Ohoiko of [Ukrainian Lessons](${anna}) is your partner at the table. She also reads words and phrases from her pages on ${annaReads}.`,
+      `The four computer-made voices are from [Google Gemini](${gemini}). ${nazarVoice} plays Nazar, and Olha has a voice made for this course. Leda and Puck read the other examples and practice lines.`,
       'Learn Ukrainian drew the pictures and the handwriting. The rooster by the clock is based on [a watercolour](https://honchar.org.ua/collections/detail/2952) by Nadiia Bilokin from Petrykivka in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).',
     ],
   },

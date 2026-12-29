@@ -38,7 +38,7 @@ test('matching a desk line replays the right turn and distinguishes a first name
   }
 });
 
-test('the two identical questions cannot swap places and give an informal partner the polite form', () => {
+test('each of the five lines asks for the word that its situation needs, and plays that whole line', () => {
   const scenes = before(3, block => 'table' in block);
   if (!('table' in scenes)) throw new Error('No scenes before exercise 3');
   const { items } = activity(3, 'fill-in');
@@ -53,7 +53,6 @@ test('the two identical questions cannot swap places and give an informal partne
     expect(items[i].answer).toBe(answer);
     expect(items[i].sentence.replace('___', answer)).toBe(items[i].sound?.text);
   });
-  expect(items[0].sentence).toBe(items[1].sentence);
 });
 
 test('a wrong pronoun gets its own reason first and then the reason for the right one', () => {
@@ -129,7 +128,7 @@ const turns = (table: string[][]) => table.flatMap(([speaker, cell]) => {
 const tables = blocks.flatMap(block => 'table' in block ? [block] : []);
 
 test('in the whole lesson nobody changes the voice, and two people of one conversation never share one', () => {
-  const cast: Record<string, RegExp> = { Olha: /^computer-Gacrux$/, Nazar: /^computer-(Achird|Umbriel)$/, Partner: /^computer-Sulafat$/ };
+  const cast: Record<string, RegExp> = { Olha: /^computer-voice_h5mqoljvmpq9$/, Nazar: /^computer-Achird$/, Partner: /^anna$/, You: /^computer-Puck$/ };
   const talks = tables.map(({ table }) => turns(table)).filter(talk => talk.length);
   expect(new Set(talks.flat().map(turn => turn.speaker))).toEqual(new Set(Object.keys(cast)));
   for (const [name, allowed] of Object.entries(cast)) {
@@ -155,6 +154,13 @@ test('the button of a conversation cannot promise other lines or voices than its
     expect(take.uk).toBe(conversation!.text);
     expect(take.voice).toBe([...new Set(talk.map(({ voice }) => voice))].join(' and '));
   }
+});
+
+test('in the exercise on the five lines Nazar asks in his own voice, not in that of the partner', () => {
+  const heard = activity(3, 'fill-in').items.map(({ sound }) => recordings[/([\w-]+)\.mp3$/.exec(sound!.url)![1]].voice);
+  const [partner, nazar] = heard;
+  const own = (name: string) => tables.flatMap(({ table }) => turns(table)).find(({ speaker }) => speaker === name)!.voice;
+  expect([partner, nazar]).toEqual([own('Partner'), own('Nazar')]);
 });
 
 test('a tile to tap cannot stay silent', () => {
