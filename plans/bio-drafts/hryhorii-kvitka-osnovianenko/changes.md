@@ -24,6 +24,14 @@ The teacher tool’s `_walk_story_json` yields 735 lines for each entry. Only li
 
 In §39 «Маруся й слова не промовила» means she did not say even a word. The particle stays. There is no joining conjunction to replace under §24(4) of the 2019 spelling rules, hence no adjacent change under §23.
 
+## Checks on 29 December 2026
+
+Commit `2f410893fef9` (01:41:20 UTC) contains the five substitutions above, the updated additions and the dictionary check. The following checks apply to that text.
+
+GPT-6.2 Sol compared all 25 outstanding rows with the sources (`hist19-src-kvit`, 01:50:24–01:56:42 UTC). The answer marked 19 as supported, four as making no factual claim and two as uncheckable after HTTP 403 responses. Both cited pages returned HTTP 200 on a separate check. For `9a4f3aeb`, the contents identify the 1937 edition and link to Радзикевич’s chapter 11. For `a9047ce6`, paragraph 5 on «Сватання на Гончарівці» falls on page 361 of Чижевський’s history. Both references stand.
+
+Claude Opus 5.6 read the whole page (`hist19-teach-kvit`, 02:03:43–02:06:58 UTC). The teacher required no changes. The lead left all six optional suggestions unapplied. The signature image alone does not distinguish «…енка» from «…енко». This reading supersedes the [26 December record](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/2f410893fef958c3440b31ded69b79a19bc8f0f9/plans/teacher-reads/bio/hryhorii-kvitka-osnovianenko.json).
+
 ## Editorial record from the hidden draft
 
 The notes below describe the editor’s intermediate text. Later repairs and the current counts are documented above and in [additions.md](additions.md).
