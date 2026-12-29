@@ -403,7 +403,30 @@ words: of 322 single words by Anna Ohoiko and on Commons with the right stress, 
 only guess was tried with 60 pairs of syllables that make no word: the same letters, once with the first and once with
 the second stressed. Its answer moved the right way in 58 pairs. It hears a stress only where the page marks one.
 
-Its doubt is only a note, which `--receipts` prints, and nobody has to listen when the file is in this table and, by its
+**Which check may order a recording.** A doubt of any check orders nothing. `scripts/a1_course/hearing.py` holds a test set
+with known answers in `scripts/a1_course/hearing/` and works out from it how often each way of checking is right:
+
+```bash
+.venv/bin/python -m scripts.a1_course.hearing table              # missed faults and false alarms of each way
+.venv/bin/python -m scripts.a1_course.hearing order LIST.json    # refuse a request list with an unproven line
+```
+
+A way may say “wrong” only when it gives at most 2 false alarms in 100 right words and finds at least 95 of 100 wrong ones.
+**No way reaches this** (29 December 2026, 443 clips), so no check may order a recording and the owner’s ear decides:
+
+| Way | Right stress called wrong | Wrong stress found | Right «о» called «а» | «а» for «о» found |
+| --- | --- | --- | --- | --- |
+| Listening model, four equal answers | 5 of 156 | 93 of 137 | 6 of 34 | 27 of 27 |
+| Length, loudness and pitch | 24 of 151 | 120 of 135 | – | – |
+| Stress or letter model of today | 6 of 148 | 109 of 148 | 1 of 34 | 19 of 27 |
+| Listening model and today’s model together | 1 of 157 | 79 of 157 | 1 of 29 | 14 of 22 |
+
+Four times “right” from the listening model is no full proof either: it said so about 11 of the 137 words with a wrong stress.
+“Not sure” never orders a recording. It goes on a list for the owner’s ear. Run `order` on each request list before it is
+passed on. Each line names the recording, what is wrong and the proof, or says that it was never recorded. The program also
+counts the lines recorded again for each lesson.
+
+The doubt of the stress model is only a note, which `--receipts` prints, and nobody has to listen when the file is in this table and, by its
 SHA-256, in `MISHEARD` in `scripts/a1_course/vowels.py`, and the model hears exactly the stress that the table names. If the
 model mishears a second stress in the same file, that one stands in `MISHEARD_ALSO` and has its own row here. A new
 cut of the same recording is another file and needs its own row.
