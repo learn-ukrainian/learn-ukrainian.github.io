@@ -54,7 +54,7 @@ The owner of the course chose the three conversations. `plan.md` has them with t
 | The small я | «А це я!» | «Ось я!» | The line has changed. |
 | Tables with “my” | Two buttons side by side, one for each word | One button for the whole phrase | Nothing is joined from pieces. |
 | Buttons for a whole conversation | — | Below the lines | The learner hears each line alone first. |
-| Voices | Anna Ohoiko, five other people and a computer voice | Anna Ohoiko, Tohaomg and the computer voices Leda and Puck | писа́ти, ім’я́ and магази́н are Anna Ohoiko’s now. |
+| Voices | Anna Ohoiko, five other people and a computer voice | Anna Ohoiko and the computer voices Leda and Puck | писа́ти, ім’я́ and магази́н are Anna Ohoiko’s now. |
 
 - «Ки́їв — столи́ця.», «столи́ця» and «алфа́віт» no longer stand in print only, and exercise 8, question 6 plays the whole line after the answer.
 - «ось» stands here only in the phrases «Ось я!» and «Ось так.». In the word table it stays a word of lesson 25.
