@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/petro-kalnyshevskyi",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-27",
     "change": "Ми уточнили, скільки років могло бути кошовому під час походу й скільки грошей давали на його утримання.",
-    "sha256": "a5c869176b638fa119c26225a54c4aa5e0e3d82c616a6a1dbf7a1842b20dc3a8"
+    "sha256": "a5c869176b638fa119c26225a54c4aa5e0e3d82c616a6a1dbf7a1842b20dc3a8",
+    "proof": {
+      "head": "6b9b02b701b43a8b2b152a593dd316eccfdba6e0",
+      "sha256": "fc0f77f6dbab1f3aba87cdd831eeb07f98ef75760f5e8ac3c1718da7be94d845",
+      "inputs_sha256": "f66a55a6fd613dce5ae78a205210e89d1f9f2fe2a50c76f8edceb3cf229b304c"
+    }
   },
   "kept": [
     {

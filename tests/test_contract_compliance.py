@@ -89,10 +89,10 @@ def test_contract_compliance_flags_missing_teaching_beat_terms() -> None:
     assert any("літера" in v["message"] for v in violations if v["type"] == "TEACHING_BEATS")
 
 
-def test_contract_compliance_treats_budget_as_minimum_only() -> None:
+def test_contract_compliance_ignores_legacy_minimum_and_maximum() -> None:
     contract = _sample_contract()
     contract["section_word_budgets"] = {
-        "Intro": {"min": 5, "max": 10},
+        "Intro": {"min": 500, "max": 1000},
         "Practice": {"min": 5, "max": 10},
     }
     content = """## Intro
