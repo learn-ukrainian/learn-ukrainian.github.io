@@ -42,7 +42,7 @@
 | [Тесленко 2024](https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf) | І. Тесленко, «У переддень першого повстання», *Наукові записки НаУКМА. Історичні науки*, 7, 2024, с. 111–122 | Найновіше: травневий лист князя і рання дата початку. |
 | Грушевський VII: [стор. 1](http://litopys.org.ua/hrushrus/iur70401.htm), [стор. 2](http://litopys.org.ua/hrushrus/iur70402.htm) | М. Грушевський, *Історія України-Руси*, т. VII (1909), розд. IV, с. 180–195 видання 1909 року; у мережі без номерів сторінок | Відділив правду від легенди. |
 | [Lepyavko 2019](https://wbc.poznan.pl//Content/487591/575219.pdf) | S. Lepyavko, стаття про грамоту Годунова, *Pamiętnik Biblioteki Kórnickiej*, 36, 2019, с. 63–69 | Походження, служба, лист до Москви. |
-| [Вирський 2016](https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/) | Д. Вирський, *Війни українні*, Київ 2016 (архівна копія «Чтиво»; у PDF номер сторінки той самий) | Козлов 1589, шлюб із Ружинською. |
+| [Вирський 2016](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st.pdf) | Д. Вирський, *Війни українні*, Київ 2016 (архівна копія «Чтиво»; у PDF номер сторінки той самий) | Козлов 1589, шлюб із Ружинською. |
 | [Щербак 2009](https://ekmair.ukma.edu.ua/server/api/core/bitstreams/a77e1a51-5439-45a9-bf24-9dd517e7e358/content) | В. Щербак, «Становлення ідеї козацької автономії», *Наукові записки НаУКМА*, 91, 2009, с. 4–8 | Козацьке самоврядування. |
 | [Ярмошик](https://eprints.zu.edu.ua/21968/1/%D0%86%D0%B2%D0%B0%D0%BD_%D0%AF%D1%80%D0%BC%D0%BE%D1%88%D0%B8%D0%BA_%D0%A7%D1%83%D0%B4%D0%BD%D1%96%D0%B2_-16.PDF) | І. Ярмошик, «Чуднівський регіон в історії козацьких рухів кінця XVI століття»; сторінки за PDF | Огляд істориків; сперечається з Леп’явком. |
 | [Кралюк 2016](https://eprints.oa.edu.ua/5712/1/62.pdf) | П. Кралюк, «Образ козацтва в поемі Симона Пекаліда», *Наукові записки НУ «Острозька академія». Філологічна*, 61, 2016, с. 156–160 | Як читати поему. |
@@ -69,7 +69,7 @@
 
 ### Who he was
 
-**1. Факт.** Він був родом із Підляшшя. Так писали хроніст Бєльський і Пясочинський, на яких посилається Грушевський (прим. 7). Леп’явко додає, що там жили й інші Косинські.
+**1. Факт.** Він був родом із Підляшшя. Сучасне розташування — [ЕСУ, «Підляшшя»](https://esu.com.ua/article-884035). Так писали хроніст Бєльський і Пясочинський, на яких посилається Грушевський (прим. 7). Леп’явко додає, що там жили й інші Косинські.
   - «Сучасник каже, що він був з Підляша родом» — [Грушевський VII, розд. IV, стор. 1](http://litopys.org.ua/hrushrus/iur70401.htm)
   - «відомо тільки, що він родом з Підляшшя» — [Леп’явко 1994, № 4, с. 125](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=6)
 
@@ -118,15 +118,15 @@
   - «Bohdan Mikoszynskiy, Hetman Wojska Zaporozskoho» — [Listy 1868, примітка видавця, с. 34](https://archive.org/details/listystanislawa00lubogoog/page/n45)
 
 **12. Факт.** На мапі Великого князівства Литовського, яку пов’язують із Миколаєм Радзивіллом (1613), є запис: Косинський пограбував і спустошив Козлов, місто турецького султана (тепер Євпаторія). Малював її Т. Маковський, імовірно, ще 1596 року. Текст і переклад наводить Вирський.
-  - «Kosinscio Kozlovum, Turcarum Imperatoris civitates, depraedati et depopulati sunt» — [Вирський 2016, с. 125, прим. 16](https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/)
+  - «Kosinscio Kozlovum, Turcarum Imperatoris civitates, depraedati et depopulati sunt» — [Вирський 2016, с. 125, прим. 16](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st.pdf)
 
-**13. Думка історика.** Коли це було, мапа не каже. Вирський пише «ймовірно»: це той самий напад 1589 року, про який оповідає тодішня реляція і який уславив Косинського як ватажка.
-  - «Ймовірно, що це був той самий напад на Козлов, який уславив як козацького ватажка Кшиштофа Косинського» — [Вирський 2016, с. 125, прим. 16](https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/)
+**13. Думка історика.** У наведеному уривку дати нападу немає. Вирський пише «ймовірно»: це той самий напад 1589 року, про який оповідає тодішня реляція і який уславив Косинського як ватажка.
+  - «Ймовірно, що це був той самий напад на Козлов, який уславив як козацького ватажка Кшиштофа Косинського» — [Вирський 2016, с. 125, прим. 16](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st.pdf)
 
 **14. Суперечка.** Коли козаки напали на Козлов 1589 року? Реляція: під кінець великого ярмарку, у липні. Але вже в донесенні австрійського дипломата від 21 червня йдеться про напад і 80 чайок. Вирський припускає два напади — у березні та на межі червня й липня. Про загибель отамана Кулаги він переказує повідомлення Соловйова. У наведених ним звістках 1589 року Косинського не названо; його ім’я стоїть на мапі.
-  - «похід приурочено до кінця великого ярмарку в місті» — [Вирський 2016, с. 126](https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/)
-  - «козаки йшли на 80 чайках» — [Вирський 2016, с. 126, прим. 19](https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/)
-  - «йдеться про два різних напади» — [Вирський 2016, с. 126, прим. 18](https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/)
+  - «похід приурочено до кінця великого ярмарку в місті» — [Вирський 2016, с. 126](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st.pdf)
+  - «козаки йшли на 80 чайках» — [Вирський 2016, с. 126, прим. 19](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st.pdf)
+  - «йдеться про два різних напади» — [Вирський 2016, с. 126, прим. 18](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st.pdf)
 
 **15. Факт.** 25 квітня 1590 року король нагадав козакам, що вже писав до них через двох посланців — Загоровського й Косинського. Леп’явко вважає, що їх послали з наказом іти до князя Збаразького боронити Поділля.
   - «через посланців наших Загоровського і Косинського раніше … до вас писали» — [Леп’явко 1994, № 4, с. 124](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=5)
@@ -168,8 +168,8 @@
   - «Історія, як бачимо, досить нагадує пізнїйшу історію з Хмельницьким.» — [Грушевський VII, розд. IV, стор. 1](http://litopys.org.ua/hrushrus/iur70401.htm)
 
 **25. Факт.** Дружина — Маруша, дочка князя Остафія Ружинського, козацького отамана, та Богдани Олізарівни-Волчківни. Так подає ЕІУ; документа там не названо. Вирський теж пише про сестру Ружинських, але без імені.
-  - «Михайла, Богдана, Кирика, Миколая, Ганну та Марушу (дружину гетьмана Війська Запорозького К.Косинського» — [ЕІУ, «Ружинські»](https://history.org.ua/?termin=Ruzhynski_rid)
-  - «на їх сестрі був одружений герой взяття Козлова-Євпаторії 1589 р. – Кшиштоф Косинський» — [Вирський 2016, с. 135](https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/)
+  - «Михайла, Богдана, Кирика, Миколая, Ганну та Марушу» — [ЕІУ, «Ружинські»](https://history.org.ua/?termin=Ruzhynski_rid)
+  - «на їх сестрі був одружений герой взяття Козлова-Євпаторії 1589 р. – Кшиштоф Косинський» — [Вирський 2016, с. 135](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st.pdf)
 
 **26. Факт.** Отже, Михайло, Богдан, Кирик і Миколай Ружинські — брати його дружини. Усіх чотирьох ЕІУ називає козацькими гетьманами або отаманами. Водночас їхній батько й Михайло служили підвоєводами в князя Острозького.
   - «Пізніше був київ. підвоєводою кн. В.-К.Острозького (1575–81).» — [ЕІУ, «Ружинські»](https://history.org.ua/?termin=Ruzhynski_rid)
