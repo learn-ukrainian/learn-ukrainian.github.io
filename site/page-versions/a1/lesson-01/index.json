@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-01",
   "selected": {
-    "version": "draft of 1.2",
+    "version": "1.2",
     "date": "2026-12-29",
     "change": "You meet Ivan at a language class, and each line has its own sound before you play the whole conversation.",
-    "sha256": "30ebdf4cc3a23ad8281e29d2ae6d24b90b20f3bdacd5a6b8226ab46d9da0540c"
+    "sha256": "30ebdf4cc3a23ad8281e29d2ae6d24b90b20f3bdacd5a6b8226ab46d9da0540c",
+    "proof": {
+      "head": "e4e176fc2f1f4d206dbf923064430f7ee0d23a2d",
+      "sha256": "bb3f38c8f59ee421225792415017eca65fcde755f7b91632994633adfba2b618",
+      "inputs_sha256": "4e7d694c0660d7975c31d2769a39048511957d1440bf4a7367564063309ea240"
+    }
   },
   "kept": [
     {
