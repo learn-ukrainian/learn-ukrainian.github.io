@@ -6,6 +6,7 @@ import copy
 import hashlib
 import html
 import json
+import re
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -14,13 +15,24 @@ from unittest.mock import patch
 
 import pytest
 
-from scripts.a1_course import check, course, text, ukrainian
-from scripts.a1_course.exercises import RULES
-from scripts.a1_course.page import ACUTE, Line, Page, plain, read_page
+from scripts.a1_course import check, course, sound, text, ukrainian
+from scripts.a1_course.exercises import RULES, exercise_faults
+from scripts.a1_course.page import ACUTE, Fault, Line, Page, plain, read_page
 
 SOUND = "/audio/a1/lesson-01/x.mp3"
+ATTRIBUTION = {
+    "x": {"source": sound.ANNA, "uk": "До́брий день!"},
+    "ok": {"source": sound.ANNA + "a", "voice": "anna", "uk": "кіт"},
+}
 CARD = {"upper": "К", "lower": "к", "key_word": "ка́ва", "note": "coffee", "sound": SOUND, "video": "J7sGEI4-xJo",
         "handwriting": "data:image/svg+xml,x"}  # fmt: skip
+
+
+@pytest.fixture(autouse=True)
+def _made_up_pages_have_no_known_gaps(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The pages here carry the number of a real lesson, but not its gaps."""
+    monkeypatch.setattr("scripts.a1_course.lesson.KNOWN_GAPS", {})
+    monkeypatch.setattr("scripts.a1_course.conversation.KNOWN_FAULTS", {})
 
 
 def said(text: str) -> dict:
@@ -41,6 +53,8 @@ PARTS: dict[str, dict] = {
     "ImageToLetter": {"isUkrainian": False, "items": [
         {"answer": "т", "distractors": ["м"], "optionWhy": ["Two arches.", "Two peaks."], "sound": said("та́то")}]},
     "CountSyllables": {"isUkrainian": False, "items": [{"word": "ка́ва", "correct": 2, "sound": said("ка́ва")}]},
+    "DivideWords": {"isUkrainian": False, "items": [
+        {"word": "ка́ва", "answer": "ка́·ва", "explanation": "Both end in а.", "sound": said("ка́ва")}]},
     "StressWords": {"sounds": [said("вода́")]},
     "Anagram": {"isUkrainian": False, "items": [{"scrambled": "т і к", "answer": "кіт", "sound": said("кіт")}]},
     "Order": {"isUkrainian": False, "items": ["Мене́ зва́ти …", "До́брий день!"], "correct_order": [1, 0],
@@ -54,6 +68,10 @@ PARTS: dict[str, dict] = {
     "DialogueBox": {"isUkrainian": False, "exchanges": [{"text": "До́брий день!", "translationEn": "Hello!", "audioUrl": SOUND}]},
     "WatchAndRepeat": {"isUkrainian": False, "items": [{"video": "https://www.youtube.com/watch?v=hvB3VpcR3ZE", "letter": "А"}]},
     "Handwriting": {"guided": True, "lines": ["К к", "мама", "так"], "copy": "так"},
+    "TrueFalseQuestion": {"isUkrainian": False, "statement": "Я кіт.", "isTrue": True, "explanation": "It is a cat.", "sound": said("кіт"),
+                          "image": {"src": "data:image/svg+xml,x", "alt": "An animal with whiskers"}},
+    "UnjumbleQuestion": {"isUkrainian": False, "words": "кіт. / Я", "answer": "Я кіт.", "hint": "I am a cat.",
+                         "explanation": "The animal comes last.", "sound": said("Я кіт.")},
 }  # fmt: skip
 TAUGHT_LETTERS = {
     "letters": [{"capital": "К", "small": "к", "next": "а", "joinText": "It runs up to а."}],
@@ -99,7 +117,7 @@ TABLE = [
     for word in TAUGHT.split()
 ]
 TABLE += [{**TABLE[0], "lesson": 0, "word": plain(word), "lemma": plain(word), "stressed": word}
-          for word in ("ба́чу", "дім", "сір", "Ки́їв", "молоко́", "алфа́ві́т", "вай-фай", "за́мок", "замо́к")]  # fmt: skip
+          for word in ("ба́чу", "дім", "не", "сір", "Ки́їв", "молоко́", "алфа́ві́т", "вай-фай", "за́мок", "замо́к")]  # fmt: skip
 
 
 BOTH = {"алфавіт": ["алфа́ві́т"]}  # so ULIF writes that either stress is right
@@ -139,15 +157,36 @@ def run(
         path = tmp_path / "dist/preview" / folder / "index.html"
         path.write_text(page, encoding="utf-8")
         receipt = {"ukrainian": facts(path)}
-        change(receipt)
         (tmp_path / "lesson-01").mkdir()
+        change(receipt)
         (tmp_path / "lesson-01/receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
     course = SimpleNamespace(table={"lessons.tsv": [row], "words.tsv": table}.__getitem__, LETTERS=["маотук"])
     places = ["--dist", str(tmp_path / "dist"), "--data", str(tmp_path / "data"), "--receipt-dir", str(tmp_path)]
-    elsewhere = {} if whole else {"sound_faults": lambda *_: [], "link_faults": lambda *_: []}  # they have own tests
+    names = [] if whole else ["sound_faults", "lesson_faults", "conversation_faults", "link_faults"]  # they have own tests
+    elsewhere = {name: lambda *_, **_options: [] for name in names}
+    # The exercise fixtures all use the same stand-in URL. Keep any credit supplied by the test.
+    read_sources = check.sources
+    elsewhere["sources"] = lambda *args: ATTRIBUTION | read_sources(*args)
     with patch.multiple(check, tables=lambda: course, **elsewhere):
         code = check.main(places)
     return code, capsys.readouterr().out
+
+
+def test_neighbour_labels_cannot_change_lesson_receipts_or_hide_broken_links(tmp_path: Path) -> None:
+    path = tmp_path / "index.html"
+    content = "<p>Lesson 1</p><nav>Parts</nav><h3>Exercise 1. Read</h3><p>урок</p>"
+    path.write_text(f"<main>{content}</main>", encoding="utf-8")
+    original = read_page(path, 1)
+    top = '<nav class="lesson-next-prev" aria-label="урок">Lesson 2</nav>'
+    end = '<nav class="lesson-next-prev"><a href="/missing/"><span>Далі</span></a></nav>'
+    path.write_text(f"<main>{top}{content}{end}</main>", encoding="utf-8")
+    page = read_page(path, 1)
+
+    assert page.lines == original.lines
+    assert ukrainian.digest(page) == ukrainian.digest(original)
+    assert page.exercises[0].text == ["урок"]
+    assert any(line.text == "Parts" for line in page.lines)
+    assert any("/missing/" in fault.reason for fault in check.link_faults(page, tmp_path, {}))
 
 
 def test_a_good_lesson_passes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -182,10 +221,10 @@ PAGE_FAULTS = [
     ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [{**CARD, "sound": ""}]})}, "letter card К: has no sound"),
     ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [CARD, CARD]})}, "has the video of another letter"),
     ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [{**CARD, "lower": "л"}]})}, "are not one letter"),
-    ({"after": "<h3>Exercise 15. Empty</h3><p>Choose.</p>"}, "Exercise 15. Empty: a heading without an exercise"),
-    ({"after": f"<h3>Exercise 20. Late</h3>{island('StressWords', PARTS['StressWords'])}"}, "must be numbered 1 to 15"),
-    ({"after": f"<h3>Exercise 15. Mute</h3>{island('StressWords', PARTS['StressWords'])}"}, "is not told what to do"),
-    ({"after": f"<h3>Exercise 15. New</h3>{island('Crossword', {})}"}, "the exercise type Crossword has no rule yet"),
+    ({"after": "<h3>Exercise 18. Empty</h3><p>Choose.</p>"}, "Exercise 18. Empty: a heading without an exercise"),
+    ({"after": f"<h3>Exercise 26. Late</h3>{island('StressWords', PARTS['StressWords'])}"}, "must be numbered 1 to 18"),
+    ({"after": f"<h3>Exercise 18. Mute</h3>{island('StressWords', PARTS['StressWords'])}"}, "is not told what to do"),
+    ({"after": f"<h3>Exercise 18. New</h3>{island('Crossword', {})}"}, "the exercise type Crossword has no rule yet"),
     ({"after": f"<h2>More</h2>{island('Quiz', PARTS['Quiz'])}"}, "stands outside an exercise"),
     ({"text": "<p>That greeting has two beats.</p>"}, "calls a syllable a beat, “two beats”"),
     ({"text": "<p>Each beat in a word has a vowel.</p>"}, "calls a syllable a beat"),
@@ -232,6 +271,12 @@ KEY_FAULTS = [
     ("CountSyllables", "items.0.correct", 3, "2 syllables, but the key says 3"),
     ("CountSyllables", "items.0.sound", said("вода́"), "the recording says “вода”"),
     ("CountSyllables", "maxCount", 1, "there is no button 2"),
+    ("DivideWords", "items.0.answer", "ка́·в", "the parts ка́ в do not make the word"),
+    ("DivideWords", "items.0.answer", "к·а́ва", "“к” is not a syllable"),
+    ("DivideWords", "items.0.answer", "ка́ва", "“ка́ва” is not a syllable"),
+    ("DivideWords", "items.0.explanation", "", "no feedback"),
+    ("DivideWords", "items.0.sound", said("вода́"), "the recording says “вода”"),
+    ("DivideWords", "isUkrainian", None, "can turn Ukrainian"),
     ("StressWords", "sounds.0.text", "вода", "exactly one stress"),
     ("StressWords", "sounds.0.text", "вод\u0301а", "on a vowel"),
     ("StressWords", "sounds.0.text", "\u0301вода\u0301", "exactly one stress"),
@@ -255,9 +300,24 @@ KEY_FAULTS = [
     ("DialogueBox", "exchanges.0.translationEn", "Sorry, I cannot help with that.", "AI refusal text"),
     ("WatchAndRepeat", "items.0.video", "https://example.org/", "no video"),
     ("Handwriting", "copy", "тато", "was not traced before"),
+    ("TrueFalseQuestion", "isTrue", False, "the key must be True"),
+    ("TrueFalseQuestion", "statement", "Я не кіт.", "the key must be False"),
+    ("TrueFalseQuestion", "sound", said("сир"), "the picture shows “сир”, so the key must be False"),
+    ("TrueFalseQuestion", "image", None, "no picture"),
+    ("TrueFalseQuestion", "image.alt", "", "no words for a learner who does not see it"),
+    ("TrueFalseQuestion", "explanation", "", "no feedback"),
+    ("TrueFalseQuestion", "isUkrainian", None, "can turn Ukrainian"),
+    ("UnjumbleQuestion", "words", "кит. / Я", "do not make the sentence"),
+    ("UnjumbleQuestion", "words", "кіт, / Я", "do not make the sentence"),
+    ("UnjumbleQuestion", "words", "Я / кіт.", "already stand in the right order"),
+    ("UnjumbleQuestion", "hint", "", "does not see the English"),
+    ("UnjumbleQuestion", "explanation", "", "no feedback"),
+    ("UnjumbleQuestion", "sound", said("кіт"), "the recording says “кіт”"),
+    ("UnjumbleQuestion", "isUkrainian", None, "can turn Ukrainian"),
     *((name, place, "", "no recording") for name, place in [
-        ("FillIn", "items.0.sound.url"), ("CountSyllables", "items.0.sound.url"), ("StressWords", "sounds.0.url"),
-        ("Anagram", "items.0.sound.url"), ("TypeWords", "items.0.sound.url")]),
+        ("FillIn", "items.0.sound.url"), ("CountSyllables", "items.0.sound.url"), ("DivideWords", "items.0.sound.url"), ("StressWords", "sounds.0.url"),
+        ("Anagram", "items.0.sound.url"), ("TypeWords", "items.0.sound.url"),
+        ("TrueFalseQuestion", "sound.url"), ("UnjumbleQuestion", "sound.url")]),
 ]  # fmt: skip
 
 
@@ -274,6 +334,14 @@ def test_a_wrong_key_is_caught(
     target[last] = value  # type: ignore[index]
     code, out = run(tmp_path, capsys, lesson(parts, letters=ALL_LETTERS))
     assert (code, f". {name}: " in out, reason in out) == (1, True, True), out
+
+
+def test_a_sentence_tile_without_its_comma_is_caught(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: the learner builds a sentence whose comma is missing, although the answer beside it has one."""
+    parts = copy.deepcopy(PARTS)
+    parts["UnjumbleQuestion"] |= {"wordsAreJumbled": True, "words": "кіт. / Я", "answer": "Я, кіт."}
+    code, out = run(tmp_path, capsys, lesson(parts, letters=ALL_LETTERS))
+    assert (code, "a tile has other punctuation than the sentence" in out) == (1, True), out
 
 
 @pytest.mark.parametrize(
@@ -304,6 +372,9 @@ def test_a_lesson_is_found_by_itself(
         ("MatchUpAloud", {"pairs": [{**pair, "right": "a short word"} for pair in PARTS["MatchUpAloud"]["pairs"]]}),
         ("Anagram", {"items": [{"scrambled": "и ї в К", "answer": "Ки́їв", "sound": said("Ки́їв")}]}),
         ("WatchAndRepeat", {"items": [{"video": "https://youtu.be/hvB3VpcR3ZE?t=3", "letter": "А"}]}),
+        ("TrueFalseQuestion", {"statement": "Я не кіт.", "isTrue": False}),
+        ("TrueFalseQuestion", {"statement": "Я не кит.", "isTrue": True}),
+        ("UnjumbleQuestion", {"wordsAreJumbled": True, "words": "кіт. / Я,", "answer": "Я, кіт."}),
     ],
 )  # fmt: skip
 def test_what_an_exercise_accepts_passes(
@@ -365,12 +436,354 @@ def test_a_missing_build_or_lesson_is_an_error(tmp_path: Path) -> None:
     assert check.main(["7", "--dist", str(tmp_path), "--data", str(tmp_path)]) == 2
 
 
+def test_the_command_refuses_a_computer_recording_of_an_unnamed_model(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with patch.object(check, "sources", lambda *_: {"x": {"source": sound.GEMINI}}):
+        code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS))
+    assert code == 1
+    assert f"{SOUND}: is in a computer-made voice and has no row" in out
+
+
+@pytest.mark.site_toolchain
+def test_every_word_aloud_checks_phrases_and_only_excuses_named_words(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The same words heard elsewhere cannot excuse a silent phrase, even with a print-only sentence in voices.tsv."""
+    data = tmp_path / "data/lesson-01"
+    source = data / "lesson.ts"
+    lesson_data = """
+        export const lesson = {
+          number: 1, everyWordAloud: true, sounds: {},
+          cover: { lead: 'Це сік.', text: ['мак'] }, parts: []
+        };
+    """
+
+    def prepare(receipt: dict) -> None:
+        source.write_text(lesson_data, encoding="utf-8")
+        (tmp_path / "lesson-01/voices.tsv").write_text(
+            "file\ttext\tspeaker\toriginal\n\tмак\tno recording\twrong stress\n\tЦе сік.\tno recording\tno take\n",
+            encoding="utf-8",
+        )
+
+    code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS), change=prepare)
+    assert code == 1 and "Це сік." in out and "cover" in out
+    assert "1 fault(s)" in out and "cover, text: “мак”" not in out
+    source.write_text(lesson_data.replace("everyWordAloud: true", "everyWordAloud: false"), encoding="utf-8")
+    page = read_page(tmp_path / "dist/preview/a1-lesson-01/index.html", 1)
+    silent: list[dict] = []
+    sound.sources(page, source, check.SITE, silent)
+    assert not silent
+
+
 def test_the_command_checks_sound_and_links(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Defect class: the checks of sound and links exist, but the command does not use them."""
     code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS), whole=True)
     assert code == 1
     assert f"{SOUND}: the file is not on the site" in out
     assert "nobody has opened https://www.youtube.com/watch?v=hvB3VpcR3ZE" in out
+
+
+def test_the_command_checks_the_conversations(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: the check of the conversations exists, but the command does not use it."""
+    silent = {"DialogueBox": {**PARTS["DialogueBox"], "exchanges": [{"text": "До́брий день!", "translationEn": "Hello!"}]}}
+    code, out = run(tmp_path, capsys, lesson(PARTS | silent, letters=ALL_LETTERS), whole=True)
+    assert (code, "DialogueBox: “До́брий день!” has no recording" in out) == (1, True), out
+
+
+def test_the_command_checks_the_order_of_a_conversation(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: the rules about lines before the whole exist, but the command does not run them."""
+    text = f"<div data-lines-first>{island('WholeConversation', said('До́брий день!'))}</div>"
+    code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS, text=text))
+    assert code == 1 and "“До́брий день!” is not in a table before the button of its whole conversation" in out
+
+
+def test_the_command_prints_each_word_without_a_recording(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: a word stays without its sound, and the command asks for it all the same, also in an exercise or on a
+    letter card, or says nothing."""
+
+    def voices(_: dict) -> None:
+        rows = "file\ttext\tspeaker\toriginal\n\tви́хід\tno recording\tthe и sounds like і\n\tка́ва\tno recording\tnoisy\n"
+        (tmp_path / "lesson-01/voices.tsv").write_text(rows, encoding="utf-8")
+
+    silent = {"CountSyllables": {**copy.deepcopy(PARTS["CountSyllables"]), "items": [{"word": "ви́хід", "correct": 2}]}}
+    card = island("LetterGrid", {"letters": [{**CARD, "sound": None}]})
+    page = lesson(PARTS | silent, letters=card, text="<p>Ви́хід, вхід</p>")
+    (tmp_path / "before").mkdir()
+    _, before = run(tmp_path / "before", capsys, page, whole=True)
+    assert "has no sound" in before and "“ви́хід”: no recording plays" in before
+    _, out = run(tmp_path, capsys, page, change=voices, whole=True)
+    assert "has no sound" not in out and "“ви́хід”: no recording plays" not in out
+    assert "lesson 1: note, “ви́хід” has no recording: the и sounds like і" in out
+    assert "“вхід” has no recording" in out and "“вихід” has no recording" not in out
+
+
+SILENT = [  # an item of each type, with a line that has a word without a recording
+    ("Quiz", {"questions": [{"question": "**ВИХІД**", "options": [option("Exit", True), option("Entrance")],
+                             "optionWhy": ["Ви́хід is the way out.", "That is вхід."], "sounds": None}]}, "questions.0.question", "What do you hear? ВИХІД"),
+    ("Quiz", {"questions": [{"question": "Which door has ВИХІД?", "options": [option("Door B", True), option("Door A")],
+                             "optionWhy": ["Ви́хід is the way out.", "That is the way in."]}]}, "questions.0.question", "Listen. Which door has ВИХІД?"),
+    ("Quiz", {"questions": [{"question": "Ask if it is the exit.", "options": [option("Це ви́хід?", True), option("Це ви́хід.")],
+                             "optionWhy": ["You ask.", "You tell."], "sounds": []}]}, "questions.0.question", "Press play."),
+    ("FillIn", {"items": [{"sentence": "Це ___.", "answer": "ви́хід", "options": ["вхід", "ви́хід"], "explanation": "Out."}]},
+     "items.0.sentence", "(Play the recording) Це ___."),
+    ("MarkTheWordsActivity", {"text": "в и х і д", "unit": "letters", "correctWords": ["х"], "sound": None}, "", ""),
+    ("ImageToLetter", {"items": [{"answer": "к", "distractors": ["м"], "optionWhy": ["Two arms.", "Two peaks."], "sound": None}]},
+     "items.0.alt", "The letter you hear"),
+    ("CountSyllables", {"items": [{"word": "ви́хід", "correct": 2}]}, "", ""),
+    ("DivideWords", {"items": [{"word": "ви́хід", "answer": "ви́·хід", "explanation": "Both have и or і."}]}, "", ""),
+    ("Anagram", {"items": [{"scrambled": "д и х і в", "answer": "ви́хід", "sound": None}]}, "", ""),
+    ("Order", {"items": ["Це ви́хід.", "До́брий день!"], "sounds": {"До́брий день!": SOUND}}, "", ""),
+    ("MatchUpAloud", {"pairs": [{"left": "ви́хід", "right": "exit", "why": "The way out."}], "sounds": {}}, "", ""),
+    ("GroupSort", {"groups": {"Doors": [{"text": "ви́хід", "why": "The way out."}]}, "sounds": {}}, "", ""),
+    ("TypeWords", {"rows": [[*"вихідце"]], "items": [{"prompt": "This is the exit.", "answers": ["Це ви́хід"]}]},
+     "items.0.prompt", "Listen and type."),
+    ("TypeWords", {"rows": [[*"вихідце"]], "items": [{"prompt": "This is the exit.", "answers": ["Це ви́хід"]}]}, "items.0.prompt", "Word 3"),
+    ("DialogueBox", {"exchanges": [{"text": "Це ви́хід?", "translationEn": "Is it the exit?", "audioUrl": None}]}, "", ""),
+]  # fmt: skip
+
+
+def _print_faults(tmp_path: Path, parts: dict[str, dict], *lines: str) -> list[Fault]:
+    path = tmp_path / "index.html"
+    path.write_text(lesson(parts), encoding="utf-8")
+    page = read_page(path, 1)
+    silent = [(line, "no whole take") for line in lines]
+    return [
+        *exercise_faults(page, 1, {}, sound.printed_only(silent)),
+        *(Fault(1, place, reason) for place, reason in sound._silent_faults(page, silent, {})),
+    ]
+
+
+def test_each_final_mark_needs_its_own_row_but_the_quiz_counts_once(tmp_path: Path) -> None:
+    lines = ["Кафе́ відчи́нено?", "Кафе́ відчи́нено!", "Кафе́ відчи́нено."]
+    questions = [
+        {
+            "question": prompt,
+            "options": [option(line, line == answer) for line in lines],
+            "optionWhy": ["Ask.", "Call out.", "Tell."],
+        }
+        for answer, prompt in zip(lines, ["Ask.", "Call out.", "Tell."], strict=True)
+    ]
+    quiz = {"englishOnly": True, "questions": questions}
+    parts = {"Quiz": quiz, "StressWords": PARTS["StressWords"], "Anagram": PARTS["Anagram"]}
+    assert _print_faults(tmp_path, parts, *lines) == []
+    for missing in lines:
+        faults = _print_faults(tmp_path, parts, *(line for line in lines if line != missing))
+        assert [fault.place for fault in faults] == ["Exercise 1. Quiz"]
+    quiz["instruction"] = "Listen and choose."
+    assert _print_faults(tmp_path, parts, *lines)
+
+
+def test_door_labels_in_the_other_order_need_another_row(tmp_path: Path) -> None:
+    lines = ["ВХІД ВИХІД", "ВИХІД ВХІД"]
+    questions = [
+        {
+            "question": "Which door?",
+            "options": [option("A", True), option("B")],
+            "optionWhy": ["Yes.", "No."],
+            "image": {"alt": f"Door A on the left reads {left}. Door B on the right reads {right}."},
+        }
+        for left, right in (line.split() for line in lines)
+    ]
+    parts = {
+        "Quiz": {"englishOnly": True, "questions": questions},
+        "Anagram": PARTS["Anagram"],
+        "StressWords": PARTS["StressWords"],
+    }
+    assert _print_faults(tmp_path, parts, *lines) == []
+    assert [f.place for f in _print_faults(tmp_path, parts, lines[0])] == ["Exercise 1. Quiz"]
+
+
+def test_a_printed_answer_needs_its_exact_completed_sentence(tmp_path: Path) -> None:
+    line = "Це ви́хід."
+    fill = {
+        "englishOnly": True,
+        "items": [{"sentence": "Це ___.", "answer": "ви́хід", "options": ["ви́хід", "вхід"], "explanation": "Out."}],
+    }
+    typed = {"rows": [[*"вихідце"]], "items": [{"prompt": "This is the exit.", "answers": [line]}]}
+    for name, props in (("FillIn", fill), ("TypeWords", typed)):
+        parts = {name: props, "StressWords": PARTS["StressWords"], "Anagram": PARTS["Anagram"]}
+        assert _print_faults(tmp_path, parts, line) == []
+        for rows in ([], ["Це ви́хід?"], ["це вихід."]):
+            assert any(f.place == f"Exercise 1. {name}" for f in _print_faults(tmp_path, parts, *rows))
+
+
+def test_video_and_handwriting_cannot_raise_the_third_allowed_in_print(tmp_path: Path) -> None:
+    line = "Це ви́хід."
+    parts = {
+        "TypeWords": {"rows": [[*"вихідце"]], "items": [{"prompt": "This is the exit.", "answers": [line]}]},
+        "Anagram": PARTS["Anagram"],
+        "WatchAndRepeat": PARTS["WatchAndRepeat"],
+        "Handwriting": PARTS["Handwriting"],
+    }
+    assert [f.place for f in _print_faults(tmp_path, parts, line)] == ["exercises"]
+    assert _print_faults(tmp_path, {**parts, "StressWords": PARTS["StressWords"]}, line) == []
+
+
+def _item_faults(tmp_path: Path, name: str, props: dict, *silent: str) -> list[str]:
+    """The faults of one exercise when these words have no recording."""
+    cards = island("LetterGrid", {"letters": [{**CARD, "key_word": "ви́хід"}]})
+    path = tmp_path / "index.html"
+    path.write_text(lesson({name: {**copy.deepcopy(PARTS[name]), **props}}, letters=cards), encoding="utf-8")
+    quiet = sound.printed_only([(word, "no good take") for word in silent])
+    return [fault.reason for fault in exercise_faults(read_page(path, 1), 1, {}, quiet)]
+
+
+CAPITALS = ("Це украї́нська мо́ва.", "Це Украї́нська мо́ва.", "Це англі́йська мо́ва.")
+MARKS = ("Кафе́ відчи́нено.", "Кафе́ відчи́нено?", "Кафе́ відчи́нено!")
+
+
+@pytest.mark.parametrize(
+    ("texts", "plays", "fits"),
+    [
+        (CAPITALS, "Це украї́нська мо́ва.", True),
+        (CAPITALS, "Це украї́нська мо́ва", True),
+        (CAPITALS, "Це англі́йська мо́ва.", False),
+        (MARKS, "Кафе́ відчи́нено.", True),
+        (MARKS, "Кафе́ відчи́нено?", False),
+        (MARKS[::-1], "Кафе́ відчи́нено.", False),
+    ],
+)
+def test_a_recording_fits_options_that_sound_like_it(texts: tuple[str, ...], plays: str, fits: bool, tmp_path: Path) -> None:
+    """Defect class: nobody can hear a capital letter, but the check calls the right key wrong; or it misses that the
+    recording says a wrong option, such as the question for the statement. The first option is right."""
+    options = [option(text, n == 0) for n, text in enumerate(texts)]
+    question = {"question": "Which is right?", "options": options, "optionWhy": ["a", "b", "c"], "sounds": [said(plays)]}
+    found = _item_faults(tmp_path, "Quiz", {"questions": [question]})
+    assert any("but the recording says" in reason for reason in found) != fits, found
+
+
+@pytest.mark.parametrize(("name", "props", "place", "asks"), SILENT)
+def test_an_item_without_a_recording_must_be_solvable_from_print(
+    name: str, props: dict, place: str, asks: str, tmp_path: Path
+) -> None:
+    """Defect class: a word that nobody has recorded well stops its exercise; or any item may lose its recording; or the
+    learner is sent to a recording that is not there."""
+    assert _item_faults(tmp_path, name, props, "ви́хід") == []
+    assert _item_faults(tmp_path, name, props)  # without the row it is a fault, as before
+    assert _item_faults(tmp_path, name, props, "вхід", "ви́ходу")
+    told = _item_faults(tmp_path, name, {**props, "instruction": "Listen and choose."}, "ви́хід")
+    assert len(told) == 1 and "has no recording, but the exercise says “Listen”" in told[0]
+    if place:
+        changed = copy.deepcopy(props)
+        *path, last = [int(step) if step.isdigit() else step for step in place.split(".")]
+        target: object = changed
+        for step in path:
+            target = target[step]  # type: ignore[index]
+        target[last] = asks  # type: ignore[index]
+        found = _item_faults(tmp_path, name, changed, "ви́хід")
+        assert len(found) == 1 and re.search("has no recording, but the exercise says|does not tell the learner what to write", found[0]), found
+
+
+@pytest.mark.parametrize(
+    ("name", "place"),
+    [
+        *(("Quiz", place) for place in ("heading", "task", "title", "question", "image", "host", "options", "optionWhy")),
+        ("FillIn", "sentence"),
+        *(("ImageToLetter", place) for place in ("question", "alt", "note", "cue_image")),
+        ("CountSyllables", "translation"),
+        ("Anagram", "hint"),
+        ("TypeWords", "prompt"),
+        ("DialogueBox", "title"),
+        ("GroupSort", "groups"),
+    ],
+)
+def test_no_text_of_an_exercise_with_a_silent_item_says_listen(name: str, place: str, tmp_path: Path) -> None:
+    """Defect class: one of the texts of an exercise sends the learner to a recording that is not there, and the check reads
+    only another; or it reads a text that stands outside the exercise."""
+    props = {"instruction": "Choose one.", **copy.deepcopy(PARTS[name]), **copy.deepcopy(next(p for kind, p, *_ in SILENT if kind == name))}
+    said = "Listen to the word."
+
+    def found(told: dict[str, str]) -> list[str]:
+        path = tmp_path / "index.html"
+        path.write_text(
+            f"<main><p>{said}</p><div data-exercise='1'><h3>Exercise 1. {told.get('heading', 'Doors')}</h3>"
+            f"<p class='task'>{told.get('task', 'Read.')}</p>{island(name, props)}</div><p>{said}</p></main>",
+            encoding="utf-8",
+        )
+        return [fault.reason for fault in exercise_faults(read_page(path, 1), 1, {}, sound.printed_only([("ви́хід", "no good take")]))]
+
+    if name == "ImageToLetter":
+        props["items"][0]["answer"] = "ви́хід"  # this page has no letter cards
+    before = found({})
+    assert not [reason for reason in before if "but the exercise says" in reason]
+    item = (props.get("questions") or props.get("items") or [props])[0]
+    match place:
+        case "title":
+            props["title"] = said
+        case "groups":
+            props["groups"][said] = props["groups"].pop("Doors")
+        case "options" | "optionWhy":
+            item[place] = [*item[place][:-1], {"text": said, "correct": False} if name == "Quiz" and place == "options" else said]
+        case "image" | "cue_image" | "host":
+            item[place] = {"label" if place == "host" else "alt": said}
+        case "heading" | "task":
+            pass
+        case _:
+            item[place] = f"{item.get(place) or ''} {said}"
+    after = [reason for reason in found({place: said}) if reason not in before]
+    assert len(after) == 1 and "has no recording, but the exercise says “Listen”" in after[0], after
+
+
+@pytest.mark.parametrize(
+    ("name", "key", "empty"),
+    [
+        ("Quiz", "questions", []),
+        *((name, "items", []) for name in ("FillIn", "ImageToLetter", "CountSyllables", "Anagram", "TypeWords", "WatchAndRepeat")),
+        ("StressWords", "sounds", []),
+        ("Order", "items", []),
+        ("MatchUpAloud", "pairs", []),
+        ("GroupSort", "groups", {}),
+        ("GroupSort", "groups", {"Doors": []}),
+        ("DialogueBox", "exchanges", []),
+        ("Handwriting", "lines", []),
+    ],
+)
+def test_an_exercise_without_items_is_refused(name: str, key: str, empty: object, tmp_path: Path) -> None:
+    """Defect class: the last question is removed, and the learner reads “Listen and choose.” above nothing."""
+    found = _item_faults(tmp_path, name, {key: empty, "instruction": "Listen and choose."})
+    assert f"{name}: its “{key}” are empty, so the learner has nothing to do" in found
+
+
+def test_a_silent_question_has_its_word_before_the_answer(tmp_path: Path) -> None:
+    """Defect class: the word that nobody can hear stands only in the feedback, so the learner has to guess."""
+    question = {"question": "Which door?", "options": [option("Door B", True), option("Door A")], "optionWhy": ["Ви́хід.", "Вхід."]}
+    found = _item_faults(tmp_path, "Quiz", {"questions": [question]}, "ви́хід")
+    assert found == ["question 1: no recording plays after the answer"]
+    seen = {**question, "image": {"url": "/door.webp", "alt": "A door with the sign ВИХІД"}}
+    assert _item_faults(tmp_path, "Quiz", {"questions": [seen]}, "ви́хід") == []
+
+
+def test_a_silent_question_beside_others_that_play_is_not_for_listening(tmp_path: Path) -> None:
+    """Defect class: “Listen” above the exercise is true for one question and sends the learner to nothing in another."""
+    silent = {"question": "**ВИХІД**", "options": [option("Exit", True), option("Entrance")], "optionWhy": ["Yes.", "No."]}
+    questions = [*copy.deepcopy(PARTS["Quiz"]["questions"]), silent]
+    assert _item_faults(tmp_path, "Quiz", {"questions": questions, "instruction": "Read and choose."}, "ви́хід") == []
+    found = _item_faults(tmp_path, "Quiz", {"questions": questions, "instruction": "Listen and choose."}, "ви́хід")
+    assert found == ["“**ВИХІД**” has no recording, but the exercise says “Listen”; no text in it may tell the learner to listen"]
+
+
+def test_an_exercise_about_stress_needs_its_recordings(tmp_path: Path) -> None:
+    """Defect class: the learner must find a stress that nobody pronounces and that the page may not show."""
+    found = _item_faults(tmp_path, "StressWords", {"sounds": [{"text": "ви́хід", "url": None}]}, "ви́хід")
+    assert found == ["“ви́хід”: no recording plays after the answer"]
+
+
+def test_a_recorded_answer_beside_a_silent_word_keeps_its_recording(tmp_path: Path) -> None:
+    """Defect class: one silent word in a question excuses the missing recording of another answer."""
+    question = {"question": "Це **ВИХІД**. Is it?", "options": [option("Так", True), option("Ні")], "optionWhy": ["Yes.", "No."]}
+    found = _item_faults(tmp_path, "Quiz", {"questions": [question]}, "ви́хід")
+    assert found == ["question 1: no recording plays after the answer"]
+
+
+def test_a_letter_card_with_a_silent_word_needs_no_sound(tmp_path: Path) -> None:
+    """Defect class: the card of a letter waits for a recording that nobody has made; or any card may lose its sound."""
+    path = tmp_path / "index.html"
+    path.write_text(lesson(PARTS, letters=island("LetterGrid", {"letters": [{**CARD, "sound": None}]})), encoding="utf-8")
+    page = read_page(path, 1)
+    for silent, count in (([("ка́ва", "no good take")], 0), ([("ка́ву", "no good take")], 1), ([], 1)):
+        found = course.course_faults(page, ROW, TABLE, [], sound.printed_only(silent))
+        assert sum("has no sound" in fault.reason for fault in found) == count
 
 
 def fact(word: str, **values: object) -> Callable[[dict], object]:
@@ -428,6 +841,8 @@ OTHER_STRESS = [{**row, "stressed": row["stressed"].replace("ка́ва", "ка�
         ("<p>мол[blank]ко</p>", TABLE, "lesson", ""),  # a gap to fill in
         ("<p>алфа́віт алфаві́т</p>", TABLE, "lesson", ""),  # both stresses are right
         ("<p>за́мок замо́к</p>", TABLE, "lesson", ""),  # a castle and a lock
+        ("<p>ка́ · ва</p>", TABLE, "lesson", ""),  # a word shown in syllables is the word itself
+        ("<p>ка · ва́</p>", TABLE, "lesson", "“кава́” is “ка́ва” in the table"),
         ("<p>вай-фай</p>", TABLE, "lesson", ""),  # no source has its stress
         ("", [*TABLE, entry("з")], "lesson", ""),  # one letter is not looked for
         ("<svg><text>кіт</text><text>кит</text></svg>", TABLE, "lesson", ""),  # two signs in a drawing
@@ -441,6 +856,78 @@ def test_the_words_follow_the_word_table(
     row = {**ROW, "kind": kind, "teaches": "review" if kind == "review" else "letters"}
     code, out = run(tmp_path, capsys, page, table=table, row=row)
     assert (code, reason in out) == (1 if reason else 0, True), out
+
+
+WORD_CARD = "{ words: [{ url: '', text: 'до́брий', en: 'good'%s }] }"
+
+
+@pytest.mark.site_toolchain
+@pytest.mark.parametrize(
+    ("teaches", "block", "word", "met"),
+    [
+        ("letters", "{ list: [{ url: '', text: 'до́брий', en: 'good' }] }", "до́брий", True),
+        ("letters", WORD_CARD % "", "до́брий", True),
+        ("letters", "{ vowels: [{ letter: 'и', words: [{ url: '', text: 'до́брий', en: 'good' }] }] }", "до́брий", True),
+        ("letters", "{ alphabet: [{ key_word: 'до́брий', note: 'good' }] }", "до́брий", True),
+        ("letters", "{ list: [{ url: '', text: 'До́брий!', en: 'Good!' }] }", "до́брий", True),
+        ("letters", "{ list: [{ url: '', text: 'ім’я́', en: 'name' }] }", "ім’я́", True),
+        ("letters", "{ list: [{ url: '', text: 'До́брий день!', en: 'Good day!' }] }", "до́брий", False),
+        ("letters", "{ list: [{ url: '', text: 'Я до́брий.', en: 'I am kind.' }] }", "до́брий", False),
+        ("letters", "{ alphabet: [{ key_word: 'до́брий' }] }", "до́брий", False),
+        ("letters", WORD_CARD % ", place: 'at the end'", "до́брий", False),
+        ("letters", "{ p: 'до́брий' }", "до́брий", False),
+        ("conversation", WORD_CARD % "", "до́брий", False),
+        ("letters", WORD_CARD % "", "до́бре", False),  # the course has them in two rows
+    ],
+)  # fmt: skip
+def test_a_word_of_an_earlier_letters_lesson_is_met(
+    teaches: str, block: str, word: str, met: bool, tmp_path: Path
+) -> None:
+    """Defect class: a lesson is refused for a word that a letters lesson gave with its meaning, or a word passes that
+    was only printed there, stood beside a position or is another word of the same family."""
+    for number in (1, 2):
+        (tmp_path / f"data/lesson-{number:02d}").mkdir(parents=True)
+        path = tmp_path / f"a1/lesson-{number:02d}/index.html"
+        path.parent.mkdir(parents=True)
+        # what the page prints for a position looks like a meaning
+        shown = f"<p>{word}</p>" if number == 2 else "<ul><li><button>до́брий</button> <span>at the end</span></li></ul>"
+        path.write_text(lesson(PARTS, letters=ALL_LETTERS, text=shown), encoding="utf-8")
+    source = f"export const lesson = {{ parts: [{{ blocks: [{block}] }}] }};"
+    (tmp_path / "data/lesson-01/lesson.ts").write_text(source, encoding="utf-8")
+    receipt = facts(path)
+    # the dictionary's answer in the receipt of lesson 4
+    form = plain(word).replace("’", "'")
+    receipt["words"][form]["lemmas"] = {"добре": ["добре", "добрий"], "добрий": ["добрий", "добрити"]}.get(form, [form])
+    (tmp_path / "lesson-02").mkdir()
+    (tmp_path / "lesson-02/receipt.json").write_text(json.dumps({"ukrainian": receipt}), encoding="utf-8")
+    rows = [{**ROW, "teaches": teaches}, {**ROW, "lesson": 2, "teaches": "conversation"}]
+    words = [row for row in TABLE if row["word"] != "добрий"]
+    table = {"lessons.tsv": rows, "words.tsv": [*words, entry("до́брий", 4), entry("до́бре", 4), entry("ім'я́", 4)]}
+    course = SimpleNamespace(table=table.__getitem__, LETTERS=["маотук"])
+    found = check.check_lesson(2, [path], course, tmp_path, tmp_path / "data", tmp_path)
+    assert any(f"“{form}” comes in lesson 4" in fault.reason for fault in found) is not met
+
+
+def test_middle_dots_join_syllables_without_fusing_paired_job_titles(tmp_path: Path) -> None:
+    path = tmp_path / "index.html"
+    path.write_text("<main><p>мо · ло · ко́, журналі́ст · журналі́стка, сім’я́ · кіт</p></main>", encoding="utf-8")
+    assert set(ukrainian.page_words(read_page(path, 14))) == {"молоко́", "журналі́ст", "журналі́стка", "сім'я́", "кіт"}
+
+
+def test_the_receipt_lists_printed_sentences_and_drops_stale_ones(tmp_path: Path) -> None:
+    folder = tmp_path / "lesson-01"
+    folder.mkdir()
+    path = tmp_path / "index.html"
+    line = "Це ви́хід."
+    path.write_text(lesson({}, text=f"<p>{line}</p>"), encoding="utf-8")
+    receipt = folder / "receipt.json"
+    receipt.write_text(json.dumps({"ukrainian": {**facts(path), "phrases": []}}), encoding="utf-8")
+    course_data = SimpleNamespace(table={"lessons.tsv": [ROW], "words.tsv": TABLE}.__getitem__, LETTERS=[])
+    header = "file\ttext\tspeaker\toriginal\n"
+    for rows, expected in [(f"\t{line}\tno recording\tjoined\n", {line: "joined"}), ("", {})]:
+        (folder / "voices.tsv").write_text(header + rows, encoding="utf-8")
+        check.check_lesson(1, [path], course_data, tmp_path, tmp_path, tmp_path, write=True)
+        assert json.loads(receipt.read_text()).get("in_print", {}) == expected
 
 
 def test_receipts_renew_sound_time_only_when_recording_changes(tmp_path: Path) -> None:
@@ -611,6 +1098,7 @@ def test_case_3a_receipts_writes_sound_check_run_and_hand_typed_receipt_refused(
     # 2. Running check_lesson(..., write=True) writes valid sound_check_run provenance matching sound_sha256.
     with (
         patch.object(check, "listen", return_value=sound),
+        patch.object(check, "sources", return_value=ATTRIBUTION),
         patch.object(check, "ask_links", return_value={}),
         patch.object(check, "link_faults", return_value=[]),
         patch.object(check, "sound_verdicts", return_value=([], [])),
@@ -649,7 +1137,7 @@ def test_round1_f3_f7_receipts_rehears_hand_typed_refuses_non_main_and_preserves
     folder = tmp_path / "lesson-04"
     folder.mkdir()
     (folder / "lesson.ts").write_text(
-        'export const recordings = { ok: { source: "https://ukrainianlessons.com/a", voice: "anna", uk: "кіт" } };',
+        'export const recordings = { ok: { source: "https://www.ukrainianlessons.com/a", voice: "anna", uk: "кіт" } };',
         encoding="utf-8",
     )
     page = tmp_path / "dist/a1/lesson-04/index.html"
@@ -704,7 +1192,7 @@ def test_round1_f3_f7_receipts_rehears_hand_typed_refuses_non_main_and_preserves
     with (
         patch.object(sound_mod, "measure", return_value={"seconds": 0.6, "wait": 0.05, "loudness": -18.0, "edge": -50.0}),
         patch.object(vowels_mod, "hear_all", side_effect=_fake_hear_all),
-        patch.object(check, "sources", return_value={"ok": {"source": "https://ukrainianlessons.com/a", "voice": "anna", "uk": "кіт"}}),
+        patch.object(check, "sources", return_value=ATTRIBUTION),
         patch.object(check, "ask_links", return_value={}),
         patch.object(check, "link_faults", return_value=[]),
         patch.object(check, "sound_verdicts", return_value=([], [])),
@@ -726,7 +1214,7 @@ def test_round1_f3_f7_receipts_rehears_hand_typed_refuses_non_main_and_preserves
     with (
         patch.object(sound_mod, "measure", side_effect=AssertionError("should not re-measure unchanged valid receipt")),
         patch.object(vowels_mod, "hear_all", side_effect=AssertionError("should not re-hear unchanged valid receipt")),
-        patch.object(check, "sources", return_value={"ok": {"source": "https://ukrainianlessons.com/a", "voice": "anna", "uk": "кіт"}}),
+        patch.object(check, "sources", return_value=ATTRIBUTION),
         patch.object(check, "ask_links", return_value={}),
         patch.object(check, "link_faults", return_value=[]),
         patch.object(check, "sound_verdicts", return_value=([], [])),
@@ -751,7 +1239,7 @@ def test_round1_f3_f7_receipts_rehears_hand_typed_refuses_non_main_and_preserves
     with (
         patch.object(sound_mod, "measure", return_value={"seconds": 0.6, "wait": 0.05, "loudness": -18.0, "edge": -50.0}),
         patch.object(vowels_mod, "hear_all", side_effect=_fake_hear_all),
-        patch.object(check, "sources", return_value={"ok": {"source": "https://ukrainianlessons.com/a", "voice": "anna", "uk": "кіт"}}),
+        patch.object(check, "sources", return_value=ATTRIBUTION),
         patch.object(check, "ask_links", return_value={}),
         patch.object(check, "link_faults", return_value=[]),
         patch.object(check, "sound_verdicts", return_value=([], [])),
@@ -775,7 +1263,7 @@ def test_round1_f3_f7_receipts_rehears_hand_typed_refuses_non_main_and_preserves
     with (
         patch.object(sound_mod, "measure", return_value={"seconds": 0.0, "wait": 0.0, "loudness": -180.0, "edge": -180.0}),
         patch.object(vowels_mod, "hear_all", side_effect=AssertionError("empty audio has no spoken items")),
-        patch.object(check, "sources", return_value={"ok": {"source": "https://ukrainianlessons.com/a", "voice": "anna", "uk": "кіт"}}),
+        patch.object(check, "sources", return_value=ATTRIBUTION),
         patch.object(check, "ask_links", return_value={}),
         patch.object(check, "link_faults", return_value=[]),
         patch.object(check, "sound_verdicts", return_value=([], [])),
@@ -829,7 +1317,7 @@ def test_round2_r2_1_receipts_preserves_listened_mark_on_doubtful_recording(
     with (
         patch.object(sound_mod, "measure", return_value={"seconds": 0.6, "wait": 0.05, "loudness": -18.0, "edge": -50.0}),
         patch.object(vowels_mod, "hear_all", side_effect=_fake_hear_all),
-        patch.object(check, "sources", return_value={"ok": {"source": "https://ukrainianlessons.com/a", "voice": "anna", "uk": "кіт"}}),
+        patch.object(check, "sources", return_value=ATTRIBUTION),
         patch.object(check, "ask_links", return_value={}),
         patch.object(check, "link_faults", return_value=[]),
         patch.object(check, "doubts", return_value=[]),
@@ -844,7 +1332,7 @@ def test_round2_r2_1_receipts_preserves_listened_mark_on_doubtful_recording(
 
         # 2. Person listens and adds "listened": true to receipt.json (invalidating sound_sha256).
         rdata = json.loads(receipt.read_text(encoding="utf-8"))
-        rdata["sound"]["/audio/a1/lesson-04/ok.mp3"]["listened"] = True
+        rdata["sound"]["/audio/a1/lesson-04/ok.mp3"].update(listened=True, listener="listener-A")
         receipt.write_text(json.dumps(rdata, ensure_ascii=False, indent=2), encoding="utf-8")
 
         # 3. Re-running --receipts re-hears the recording, preserves listened=True, and renews sound_check_run.
@@ -860,6 +1348,7 @@ def test_round2_r2_1_receipts_preserves_listened_mark_on_doubtful_recording(
         faults3 = check.check_lesson(4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path)
         assert faults3 == [], faults3
 
+        assert updated["sound"]["/audio/a1/lesson-04/ok.mp3"]["listener"] == "listener-A"
         # 5. Replacing the audio file drops "listened" so the new recording must be listened to again.
         audio.write_bytes(b"replaced-audio-bytes")
         faults4 = check.check_lesson(

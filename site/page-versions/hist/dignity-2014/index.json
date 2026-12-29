@@ -1,0 +1,24 @@
+{
+  "schema": "page-versions.v1",
+  "page": "hist/dignity-2014",
+  "selected": {
+    "version": "1.0",
+    "date": "2026-12-27",
+    "change": "Зіставили спогади про Майдан і уточнили, коли дзвонарі спустилися на площу.",
+    "sha256": "3e3ff4382dd59d8994375bf8a7d7f5ad638b995f30d8677228908b43fd86e60f",
+    "proof": {
+      "head": "23ebe402b78b4f519ea58b30035be47a972e3179",
+      "sha256": "addc04cdd3ec4ea9871f3ac5b14127d3a0677eabe93d6505d26d484d8f827455",
+      "inputs_sha256": "82060a5751dd47587883dba7fb2ac2cc3971ae993cbe153a4d419d928ebf377f"
+    }
+  },
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "61029cc08cefde2a509d25041191704055c101b7d5ae37088e0438bf6eae6e64",
+      "state": "former"
+    }
+  ]
+}

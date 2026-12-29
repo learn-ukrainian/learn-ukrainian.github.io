@@ -12,6 +12,7 @@ import errno
 import hashlib
 import json
 import os
+import secrets
 import subprocess
 import sys
 import tempfile
@@ -26,6 +27,8 @@ from jsonschema import Draft202012Validator
 from jsonschema.exceptions import best_match
 from lu_machinery.common.jsonl import jsonl_lines
 from lu_machinery.common.repo_root import machinery_path, machinery_root, resolve_path
+from lu_machinery.common.scratch import ensure_scratch_root
+from lu_machinery.common.task_log_io import read_task_log_bytes
 
 from scripts.atlas import word_card_golden_set as gold
 
@@ -668,9 +671,20 @@ def _producer_evidence(producer: dict, transcript_ref: dict, result_ref: dict, b
                  and task.get("resolved_model_known") is True
                  and task.get("resolved_model_source") == agy.MODEL_SOURCE
                  and task.get("resolved_model") == producer["model"], code + "_untrusted_producer")
-    transcript = gold.reference(transcript_ref, base)
-    log = reviews._hot_or_archived(task_root, "logs/" + producer["task_id"] + ".stdout.log")
-    gold.require(transcript == log.read_bytes(), code + "_transcript_not_runner_bound")
+    relative = Path("logs") / (producer["task_id"] + ".stdout.log")
+    log = task_root / relative
+    try:
+        runner, _ = read_task_log_bytes(log)
+    except FileNotFoundError:
+        runner, _ = read_task_log_bytes(task_root / reviews.ARCHIVE_DIR_NAME / relative)
+    # A receipt can pin the runner log itself, whose original path may now be gone.
+    if base / transcript_ref["path"] == log:
+        gold.validate(transcript_ref, gold.REF, "reference")
+        gold.require(gold.sha(runner) == transcript_ref["sha256"], "Referenced evidence digest mismatch")
+        transcript = runner
+    else:
+        transcript = gold.reference(transcript_ref, base)
+        gold.require(transcript == runner, code + "_transcript_not_runner_bound")
     result = gold.reference(result_ref, base)
     gold.require(gold.sha(result) == task["result_sha256"] and gold.decode(result) == json.loads(reply),
                  code + "_result_not_task_bound")
@@ -1072,7 +1086,8 @@ def _evaluate_selection(spec_path: Path, spec_sha256: str, spec: dict) -> dict:
     stores = {name: base / path for name, path in spec["stores"].items()}
     with ExitStack() as stack:
         # The A1 path opens no atlas store and writes no scratch extract; a non-A1 manifest was refused above.
-        scratch = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix="word-card-certification-")))
+        scratch = Path(stack.enter_context(
+            tempfile.TemporaryDirectory(prefix="word-card-certification-", dir=ensure_scratch_root())))
         inputs = assembly.load_inputs(base / refs["selection"]["path"], base / refs["registry"]["path"],
                                       PERMISSIONS_REGISTER_PATH, stores["sources"], stores["vesum"], None, stack,
                                       scratch, grac_db=stores["grac"], judgments_path=base / refs["judgments"]["path"])
@@ -1508,8 +1523,9 @@ Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1
                 return 2
             raw = gold.canonical(evaluate_certification(args.spec, args.spec_sha256, None, None))
             # A fresh exclusive file: no existing entry, link or concurrent run's file is written or removed.
-            descriptor, name = tempfile.mkstemp(dir=directory, prefix="." + args.output.name + ".", suffix=".pending")
-            pending = Path(name)
+            candidate = directory / f".{args.output.name}.{secrets.token_hex(16)}.pending"
+            descriptor = os.open(candidate, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+            pending = candidate  # Cleanup owns the file only after exclusive creation succeeds.
             with os.fdopen(descriptor, "wb") as staged:
                 staged.write(raw)
             summary = certification_summary({"path": pending.name, "sha256": gold.sha(raw)}, base)

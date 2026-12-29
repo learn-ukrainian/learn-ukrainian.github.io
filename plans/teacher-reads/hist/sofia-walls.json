@@ -1,0 +1,30 @@
+{
+  "page": "hist/sofia-walls",
+  "fingerprint": "sha256-v2-b64:8_10XsZgaEh3bvL4JRjAyE6lxwsZk5ecPnUcX_GawTE",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "5580102d132dd5ec35d71f0f2f47d911070b1c8f2bd60c578e628687887f88c0",
+  "model": "claude-opus-5-6",
+  "date": "2026-12-28",
+  "recordings_checked": false,
+  "could_count": 4,
+  "about_plan": [
+    "The plan does not state the learner level or list what the reader already knows from earlier history lessons. I could therefore judge clarity and accuracy, but not whether the amount of new vocabulary suits this point in the course."
+  ],
+  "must": [],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:8_10XsZgaEh3bvL4JRjAyE6lxwsZk5ecPnUcX_GawTE\", \"plan_sha256\": \"5580102d132dd5ec35d71f0f2f47d911070b1c8f2bd60c578e628687887f88c0\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Де кінчається рядок; Скільки це — сімдесят гривень?\", \"issue\": \"The seller, «княгиня Боянова», is also a princess known only by a name formed from Боян, but the page never says so. A reader may be unsure how «княгині Боянової» relates to the singer Боян in the side story. One short sentence would help and would also fit the theme of the lesson.\", \"quote\": \"купила землю княгині Боянової всю\"}, {\"place\": \"Куди піти сьогодні, Кирилівська церква\", \"issue\": \"The reserve's page credits the founding to Всеволод Ольгович, so the sentence has a source. However, Махновець's translation of the chronicle for 1179, which the lesson already cites, says of his widow: «у [церкві] святого Кирила, що її сама була спорудила». Mentioning both accounts would suit a lesson about women left out of the record.\", \"quote\": \"Її заснував Всеволод Ольгович.\"}, {\"place\": \"Слова зі стіни й один міф, «послух»\", \"issue\": \"The gloss is right: ULIF has «свідок на суді - у давній Русі». ULIF also lists a separate word with the same spelling and stress, glossed «покора», which learners are more likely to meet today. A brief note could prevent confusion.\", \"quote\": \"у давній Русі свідок\"}, {\"place\": \"Після облоги\", \"issue\": \"The inscriptions about Петро and Захарія are both in the central nave, but on different surfaces (112-30 and 112-11 on the lesson's own map). «Під цією стіною» could suggest one and the same wall; «у цій наві» would be more exact.\", \"quote\": \"хтось знову стояв під цією стіною і виводив ім’я померлого\"}], \"about_plan\": [\"The plan does not state the learner level or list what the reader already knows from earlier history lessons. I could therefore judge clarity and accuracy, but not whether the amount of new vocabulary suits this point in the course.\"]}\n",
+  "response_sha256": "125cc3bddf73e17145e88a0b8611e1c1d7a649d7b0f18ccdfb5c90f9b1e5b4ca",
+  "must_count": 0,
+  "writer": "gpt-6.3-astra",
+  "editor": "gemini-4-neon",
+  "reviewer": "claude-opus-5-6",
+  "recorded_at": "2026-12-28T17:30:47Z",
+  "task": [
+    "cto-coverteach1"
+  ],
+  "step_timestamps": {
+    "final_read": "2026-12-28T19:14:22Z"
+  },
+  "verdicts": {
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/15047#issuecomment-8161407315"
+  }
+}

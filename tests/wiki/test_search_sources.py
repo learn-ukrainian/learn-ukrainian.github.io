@@ -4,6 +4,7 @@ import os
 import sqlite3
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -609,3 +610,97 @@ def test_candidate_pieces_keep_whole_unit_without_tokenizer():
 
     assert [(piece.chunk_index, piece.text, piece.extra_metadata) for piece in pieces] == [(0, "Ціла стаття.", {})]
     assert sources_db._candidate_pieces("", corpus="wikipedia", tokenizer=None) == []
+
+
+_NEW_LOOKUP_INDEXES = ("idx_literary_source_file", "idx_literary_chunk_id", "idx_textbooks_chunk_id")
+
+
+def _published_literary_store(tmp_path: Path, monkeypatch, *, without: tuple[str, ...] = ()) -> None:
+    """Publish a store with the builder's schema, minus the indexes an older store lacks."""
+    from wiki.build_sources_db import SCHEMA
+
+    path = tmp_path / sources_db.GENERATIONS_DIRNAME / "literary.db"
+    path.parent.mkdir()
+    conn = sqlite3.connect(path)
+    conn.executescript(SCHEMA)
+    for index in without:
+        conn.execute(f"DROP INDEX IF EXISTS {index}")
+    rows = [
+        # (chunk, source file, work): "shared" is a work of one file and the name of another file.
+        *[(f"a{n}", "book-a", "work_a") for n in range(4)],
+        ("s0", "book-s", "shared"),
+        *[(f"b{n}", "book-b", "work_b") for n in range(3)],
+        ("s1", "shared", "work_c"),
+        ("s2", "book-s", "shared"),
+    ]
+    conn.executemany(
+        "INSERT INTO literary_texts (chunk_id, text, source_file, work_id, language_period) VALUES (?, ?, ?, ?, 'modern')",
+        [(chunk, f"text {chunk}", source, work) for chunk, source, work in rows],
+    )
+    conn.commit()
+    conn.close()
+    path.chmod(0o444)
+    monkeypatch.setattr(sources_db, "SOURCES_DB_PATH", path)
+    monkeypatch.setattr(sources_db, "_conn", None)
+    monkeypatch.setattr(sources_db, "_thread_readers", threading.local())
+
+
+def _neighbour_keys(parent_key: str, chunk_id: str) -> list[str]:
+    hit = {"corpus": "modern_literary", "parent_key": parent_key, "chunk_id": chunk_id, "full_text": ""}
+    return [key.removeprefix("modern_literary:") for key in sources_db._expand_literary_neighbors(hit)["context_unit_keys"]]
+
+
+def _table_scans(conn: sqlite3.Connection, statements: list[str]) -> list[str]:
+    return [
+        statement
+        for statement in statements
+        if statement.lstrip().startswith("SELECT")
+        for step in conn.execute(f"EXPLAIN QUERY PLAN {statement}").fetchall()
+        if step[3] == "SCAN literary_texts"
+    ]
+
+
+def test_literary_hits_do_not_each_scan_a_store_without_the_source_file_index(tmp_path, monkeypatch):
+    """Defect: every literary hit read the whole table, because source_file has no index."""
+    _published_literary_store(tmp_path, monkeypatch, without=_NEW_LOOKUP_INDEXES)
+    conn = sources_db._get_conn()
+    statements: list[str] = []
+    conn.set_trace_callback(statements.append)
+    try:
+        found = [_neighbour_keys("work_a", "a1"), _neighbour_keys("work_b", "b0"), _neighbour_keys("work_a", "a3")]
+    finally:
+        conn.set_trace_callback(None)
+
+    assert found == [["a0", "a1", "a2"], ["b0", "b1"], ["a2", "a3"]]
+    # One listing of the source file names per generation, whatever the number of hits.
+    assert len(_table_scans(conn, statements)) == 1
+
+
+@pytest.mark.parametrize("without", [(), _NEW_LOOKUP_INDEXES], ids=["new store", "older store"])
+def test_neighbours_of_a_key_that_is_a_work_and_a_source_file_come_from_both(tmp_path, monkeypatch, without):
+    """Defect: a lookup by work_id alone loses the rows whose source_file is the key."""
+    _published_literary_store(tmp_path, monkeypatch, without=without)
+
+    assert _neighbour_keys("shared", "s1") == ["s0", "s1", "s2"]
+
+
+@pytest.mark.parametrize("maker", ["build", "restore"])
+def test_a_new_store_answers_source_file_and_chunk_lookups_from_an_index(maker):
+    """Defect: a rebuilt or restored store lacks an index and scans the table for each lookup."""
+    from wiki import build_sources_db, restore_literary_metadata
+
+    conn = sqlite3.connect(":memory:")
+    conn.executescript(build_sources_db.SCHEMA)
+    tables = ["literary_texts", "textbooks"]
+    if maker == "restore":
+        tables = ["literary_texts"]
+        for name, in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'index' AND tbl_name = 'literary_texts'"
+        ).fetchall():
+            conn.execute(f"DROP INDEX {name}")
+        restore_literary_metadata._ensure_columns_and_indexes(conn)
+
+    lookups = [f"SELECT * FROM {table} WHERE chunk_id = 'x'" for table in tables]
+    lookups.append("SELECT id FROM literary_texts WHERE (work_id = 'x' OR source_file = 'x') ORDER BY id")
+    plans = {sql: [row[3] for row in conn.execute(f"EXPLAIN QUERY PLAN {sql}")] for sql in lookups}
+    assert [sql for sql, plan in plans.items() if any(step.startswith("SCAN") for step in plan)] == []

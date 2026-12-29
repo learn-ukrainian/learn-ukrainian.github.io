@@ -58,6 +58,7 @@ class Exercise:
     number: int
     title: str
     parts: list[Component] = field(default_factory=list)
+    recordings: set[str] = field(default_factory=set)
     text: list[str] = field(default_factory=list)
 
 
@@ -79,6 +80,10 @@ class Page:
 def plain(text: str) -> str:
     """A Ukrainian text without stress marks, in small letters."""
     return text.replace(ACUTE, "").lower()
+
+
+def letter_cards(page: Page) -> list[dict[str, Any]]:
+    return [card for part in page.components if part.name == "LetterGrid" for card in part.props["letters"]]
 
 
 def _decode(value: Any) -> Any:
@@ -133,7 +138,8 @@ def read_page(path: Path, lesson: int) -> Page:
         page.passage = []
     place, exercise, level = "top of the page", None, 0
     for tag in main.find_all(True):
-        if tag.find_parent("astro-island"):
+        # Match teacher_read's lesson boundary, but keep the navigation in page.soup for link checks.
+        if tag.find_parent("astro-island") or tag.css.match("nav.lesson-next-prev, nav.lesson-next-prev *"):
             continue
         if tag.name in HEADINGS:
             place = _clean(tag.get_text())
@@ -146,6 +152,8 @@ def read_page(path: Path, lesson: int) -> Page:
                 exercise = None
         elif tag.name == "footer" or (exercise and tag.name == "section"):
             exercise = None
+        if exercise and tag.name == "button" and tag.get("data-say"):
+            exercise.recordings.add(str(tag["data-say"]))
         inside = exercise is not None
         in_passage = passage is not None and (tag is passage or any(parent is passage for parent in tag.parents))
         for name in LABELS:

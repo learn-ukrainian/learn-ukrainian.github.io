@@ -1,0 +1,26 @@
+{
+  "page": "hist/orsha-1514",
+  "fingerprint": "sha256-v2-b64:ruQcRu7KdcvN7SkC51ZuUijc_X25sXVITSOaPBTOTF0",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "5e52d5d42ac0bdb2aa25c7bf907bf8a05dd667376516bb08804c76578876e6e6",
+  "model": "gemini-4-neon",
+  "date": "2026-12-26",
+  "recordings_checked": false,
+  "could_count": 5,
+  "about_plan": [],
+  "must": [],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:ruQcRu7KdcvN7SkC51ZuUijc_X25sXVITSOaPBTOTF0\", \"plan_sha256\": \"5e52d5d42ac0bdb2aa25c7bf907bf8a05dd667376516bb08804c76578876e6e6\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Чоловік, який привіз мир\", \"issue\": \"Zero-subject «неохоче п’є» right after «його „наказали кинути в річку“» can leave a learner unsure whether Piso or the servant is the subject and miss the dark metaphor turning the river into a «келих» (glossed as «посудина для вина на ніжці»). Adding an explicit subject («сам» or clarifying the river-as-cup joke) would make the humor immediately clear.\", \"quote\": \"Пробує пожартувати, що неохоче п’є з такого великого келиха, і зразу додає, що справа «справді серйозна».\"}, {\"place\": \"Міст із діжок\", \"issue\": \"Herberstein enters the main text here without stating whose ambassador he was (Habsburg / imperial envoy to Moscow; his first name appears only in note 15). Briefly naming him «імператорський посол Сигізмунд Герберштейн» would immediately show why he could visit prisoners in Vilnius on his way to Moscow.\", \"quote\": \"Посол Герберштейн переказує відповідь головного воєводи Івана Челядніна.\"}, {\"place\": \"Стрічка часу (1515)\", \"issue\": \"The lesson never explains the conflict between the Jagiellonian kings and Emperor Maximilian I, so «Королі й імператор… помирилися» is cryptic without naming who reconciled; similarly, «У Кракові надрукували дереворит із битвою» is placed under «В Україні та Литві», though Kraków is in Poland.\", \"quote\": \"Королі й імператор з’їхалися до Відня і помирилися.\"}, {\"place\": \"Слова\", \"issue\": \"Adding «тут:» before the gloss for «схизма́тик» (matching «ге́тьман» and «спові́дник») would keep learners from concluding the word only ever meant Catholic-about-Orthodox rather than «розкольник» in general; for «єпи́скоп», «старший священник» is accessible, though «вищий церковний очільник» is ecclesiastically more exact.\", \"quote\": \"схизма́тик — так католики називали православних. Слово образливе.\"}, {\"place\": \"Ілюстрації (page-1.png–page-5.png)\", \"issue\": \"In the phone screenshots provided, 10 of 13 figure frames (all except «Битва під Оршею», «Переправа на картині», and «Після переправи») appear as empty placeholders above captions pointing to visual details inside them, likely because lazy-loaded images had not decoded during capture; those 10 pictures could not be visually verified here.\", \"quote\": \"Таким уявили Василія III в Парижі 1584 року… / Гармати в засідці… / «Libertacio Johannis Baschta»…\"}]}",
+  "response_sha256": "e4cb74ad203932140332401cb2ead91bdda269f2f6148d1fab3a6457672b099d",
+  "must_count": 0,
+  "recorded_at": "2026-12-26T23:52:09Z",
+  "step_timestamps": {
+    "teacher_read": "2026-12-26T23:52:09Z",
+    "final_read": "2026-12-27T03:23:38Z"
+  },
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "reviewer": "gemini-4-neon",
+  "verdicts": {
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14757#issuecomment-8110759607"
+  }
+}

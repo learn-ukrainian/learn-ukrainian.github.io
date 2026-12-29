@@ -2,6 +2,7 @@ import { describe, test, expect, beforeEach, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import FillIn, { FillInQuestion } from '@site/src/components/FillIn';
+import KitFillIn, { FillInQuestion as KitFillInQuestion } from '../../../packages/activity-kit/src/components/FillIn';
 
 // Components are instrumented with data-activity attributes; tests
 // use them for stable element selection rather than CSS class
@@ -257,7 +258,28 @@ describe('FillIn wrapper', () => {
     expect(checkButton(container)).toBeEnabled();
   });
 
-  test('Check Answers reveals correct-hint on wrong answers only', async () => {
+  test.each([
+    ['en', false, 'Correct!'],
+    ['uk', false, 'Правильно!'],
+    ['uk', true, 'Correct!'],
+  ] as const)('announces success in %s (englishOnly=%s) instead of only offering retry', async (locale, englishOnly, message) => {
+    document.documentElement.dataset.chromeLocale = locale;
+    const user = userEvent.setup();
+    const { container } = render(<FillIn items={items} englishOnly={englishOnly} />);
+    const status = screen.getByRole('status');
+    expect(status).toBeEmptyDOMElement();
+    const selects = screen.getAllByRole('combobox');
+    await user.selectOptions(selects[0], 'yellow');
+    await user.selectOptions(selects[1], 'wet');
+    await user.click(checkButton(container)!);
+
+    expect(status).toHaveTextContent(message);
+    expect(status).toBeVisible();
+    await user.click(tryAgainBtn(container)!);
+    expect(status).toBeEmptyDOMElement();
+  });
+
+  test('identifies only wrong blanks and keeps correct answers through the next attempt', async () => {
     const user = userEvent.setup();
     const { container } = render(<FillIn items={items} />);
 
@@ -266,10 +288,21 @@ describe('FillIn wrapper', () => {
     await user.selectOptions(selects[1], 'dry'); // wrong
     await user.click(checkButton(container)!);
 
-    const hints = container.querySelectorAll('[class*="correctHint"]');
-    // Only the incorrect row should render a hint
-    expect(hints.length).toBe(1);
-    expect(hints[0].textContent).toContain('wet');
+    expect(screen.getByRole('status')).toHaveTextContent(/Incorrect.*2/);
+    expect(selects[0]).not.toBeInvalid();
+    expect(selects[1]).toBeInvalid();
+    expect(screen.getByText(/The answer is: wet/)).toBeVisible();
+    expect(screen.queryByText(/The answer is: yellow/)).toBeNull();
+
+    await user.click(tryAgainBtn(container)!);
+    expect(selects[0]).toHaveValue('yellow');
+    expect(selects[1]).toHaveValue('');
+    expect(selects[1]).not.toBeInvalid();
+    expect(screen.queryByText(/The answer is: wet/)).toBeNull();
+    expect(checkButton(container)).toBeDisabled();
+    await user.selectOptions(selects[1], 'wet');
+    await user.click(checkButton(container)!);
+    expect(screen.getByRole('status')).toHaveTextContent('Correct!');
   });
 
   test('Try Again resets selections and hides feedback', async () => {
@@ -318,7 +351,7 @@ describe('empty-string fill-in choice', () => {
     );
     const chips = chipsIn(container);
     expect(chips).toHaveLength(2);
-    const blank = chips.find((c) => c.textContent?.replace(/ /g, '') === '');
+    const blank = chips.find((c) => c.textContent?.replace(/\u00a0/g, '') === '');
     expect(blank).toBeDefined();
     expect(blank!.textContent).not.toMatch(/[A-Za-zА-Яа-яІіЇїЄєҐґ—]/);
   });
@@ -328,11 +361,11 @@ describe('empty-string fill-in choice', () => {
     const { container } = render(
       <FillInQuestion sentence="ден___ь" answer="" options={['ь', '']} />,
     );
-    const blank = chipsIn(container).find((c) => c.textContent?.replace(/ /g, '') === '')!;
+    const blank = chipsIn(container).find((c) => c.textContent?.replace(/\u00a0/g, '') === '')!;
     await user.click(blank);
 
     expect(feedback(container)!.getAttribute('data-correct')).toBe('true');
-    expect(blankZone(container)!.textContent?.replace(/ /g, '')).toBe('');
+    expect(blankZone(container)!.textContent?.replace(/\u00a0/g, '')).toBe('');
   });
 
   test('chip: choosing a letter is wrong when answer is the empty string', async () => {
@@ -362,19 +395,31 @@ describe('empty-string fill-in choice', () => {
     expect(checkButton(container)).toBeDisabled();
   });
 
-  test('list: picking the blank option grades against the empty answer', async () => {
+  test('list: an empty answer is visible, named and retained separately from an unanswered blank', async () => {
     const user = userEvent.setup();
     const { container } = render(
-      <FillIn items={[{ sentence: 'ден___ь', answer: '', options: ['ь', ''] }]} />,
+      <FillIn items={[
+        { sentence: 'ден___ь', answer: '', options: ['ь', ''] },
+        { sentence: '___', answer: 'x', options: ['x', ''] },
+      ]} />,
     );
-    const select = container.querySelector<HTMLSelectElement>('select')!;
-    const blankOption = [...select.options].find(
-      (o) => o.value !== '' && o.textContent?.replace(/ /g, '') === '',
-    )!;
-    await user.selectOptions(select, blankOption);
+    expect(screen.getByText(/empty.*nothing goes here/i)).toBeVisible();
+    const [first, second] = screen.getAllByRole('combobox');
+    for (const select of [first, second]) {
+      const empty = within(select).getByRole('option', { name: /empty/i });
+      expect(empty).toHaveTextContent(/empty/i);
+      await user.selectOptions(select, empty);
+    }
     await user.click(checkButton(container)!);
-
-    expect(container.querySelectorAll('[class*="correctHint"]')).toHaveLength(0);
+    expect(first).not.toBeInvalid();
+    expect(second).toBeInvalid();
+    await user.click(tryAgainBtn(container)!);
+    expect(first).toHaveDisplayValue(/empty/i);
+    expect(second).toHaveValue('');
+    await user.selectOptions(second, 'x');
+    await user.click(checkButton(container)!);
+    expect(screen.getByRole('status')).toHaveTextContent('Correct!');
+    expect(screen.queryByText(/The answer is:/)).toBeNull();
   });
 });
 
@@ -553,3 +598,115 @@ describe('FillInQuestion optionWhy (form-choice / orthography)', () => {
     expect(fb).not.toHaveAttribute('aria-live');
   });
 });
+
+// ── several gaps in one sentence (#15022) ────────────────────────────────────
+// Sentences and answers are copied from public B1 and B2 lessons.
+
+describe('a sentence with two gaps', () => {
+  const dates = {
+    sentence: 'Реєстрація триває з ____ до ____ липня.',
+    answer: "першого; п'ятнадцятого",
+    options: ["першого; п'ятнадцятого", "перше; п'ятнадцяте"],
+  };
+  const gapsIn = (container: HTMLElement) => [...container.querySelectorAll('[data-activity="fillin-blank"]')];
+  /** The sentence as it is read: plain spaces, and no menu, which is no part of it. */
+  const read = (element: Element) => {
+    const copy = element.cloneNode(true) as Element;
+    copy.querySelectorAll('select').forEach((menu) => menu.remove());
+    return copy.textContent!.replace(/\s+/g, ' ').trim();
+  };
+  const sentenceIn = (container: HTMLElement) => read(gapsIn(container)[0].parentElement!);
+
+  beforeEach(() => {
+    document.documentElement.dataset.chromeLocale = 'en';
+  });
+
+  test.each([['site', FillInQuestion], ['activity kit', KitFillInQuestion]] as const)(
+    'plain question (%s): the text after the second gap is shown and each gap gets its part of the answer',
+    async (_, Question) => {
+      const user = userEvent.setup();
+      const { container } = render(<Question {...dates} />);
+      expect(gapsIn(container)).toHaveLength(2);
+      expect(sentenceIn(container)).toBe('Реєстрація триває з drag here до drag here липня.');
+
+      await user.click(chipByText(container, dates.answer));
+      expect(sentenceIn(container)).toBe("Реєстрація триває з першого до п'ятнадцятого липня.");
+      expect(feedback(container)).toHaveAttribute('data-correct', 'true');
+    },
+  );
+
+  test.each(['form-choice', 'orthography'] as const)(
+    'mode %s: the text after the second gap is shown and each gap gets its part of the answer',
+    async (mode) => {
+      const user = userEvent.setup();
+      const { container } = render(<FillInQuestion {...dates} mode={mode} />);
+      expect(gapsIn(container)).toHaveLength(2);
+      expect(sentenceIn(container)).toBe('Реєстрація триває з до липня.');
+
+      await user.click(chipByText(container, dates.answer));
+      expect(sentenceIn(container)).toBe("Реєстрація триває з першого до п'ятнадцятого липня.");
+    },
+  );
+
+  test.each([['site', FillIn], ['activity kit', KitFillIn]] as const)(
+    'list (%s): the text after the second gap is shown and one menu fills both gaps',
+    async (_, List) => {
+      const user = userEvent.setup();
+      const { container } = render(<List items={[dates]} />);
+      const row = container.querySelector('[data-activity="fillin-row"]')!;
+      expect(read(row)).toBe('Реєстрація триває з до липня.');
+      expect(gapsIn(container)).toHaveLength(2);
+
+      await user.selectOptions(screen.getByRole('combobox'), dates.answer);
+      expect(read(row)).toBe("Реєстрація триває з першого до п'ятнадцятого липня.");
+      await user.click(checkButton(container)!);
+      expect(read(row)).toBe("Реєстрація триває з першого до п'ятнадцятого липня.");
+    },
+  );
+
+  test.each([
+    ['Я ____ машину, але ти її не ____.', 'воджу / водиш', 'Я воджу машину, але ти її не водиш.'],
+    ['Команда ____ зібрала дані, ____ пояснила ризики.', 'не тільки... а й', 'Команда не тільки зібрала дані, а й пояснила ризики.'],
+    ['____ чіткіше сформульовано правило, ____ менше помилок у заявках.', 'Чим, тим', 'Чим чіткіше сформульовано правило, тим менше помилок у заявках.'],
+    ['Він ____ ____ листа, але не надіслав його.', 'написав був', 'Він написав був листа, але не надіслав його.'],
+    // One word for both gaps, which no lesson has yet.
+    ['a ____ b ____ c', 'x', 'a x b x c'],
+  ])('%s is finished by “%s”', async (sentence, answer, finished) => {
+    const user = userEvent.setup();
+    const { container } = render(<FillInQuestion sentence={sentence} answer={answer} options={[answer]} />);
+    await user.click(chipByText(container, answer));
+    expect(sentenceIn(container)).toBe(finished);
+  });
+
+  test('one gap keeps an answer with a comma whole', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<FillIn items={[{ sentence: 'Сонце вийшло____ туман розвіявся.', answer: ', і', options: [', і', 'і'], mode: 'form-choice' }]} />);
+    await user.click(chipByText(container, ', і'));
+    expect(gapsIn(container).map((gap) => gap.textContent)).toEqual([', і']);
+  });
+
+  test('the covered letter is counted across both gaps', () => {
+    const { container } = render(
+      <FillInQuestion mode="orthography" maskLetter={5} sentence="a___c___e" answer="b / d" options={['b / d', 'd / b']} />,
+    );
+    expect(sentenceIn(container)).toMatch(/^a\s*c\s*•$/);
+  });
+
+  test('a question without choices has one field, for the whole answer', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<FillInQuestion sentence="Архів працює щодня ____ дев'ятої ____ сімнадцятої." answer="з; до" />);
+    await user.type(screen.getByRole('textbox'), 'з; до{Enter}');
+    expect(sentenceIn(container)).toBe("Архів працює щодня з дев'ятої до сімнадцятої.");
+    expect(feedback(container)).toHaveAttribute('data-correct', 'true');
+  });
+});
+
+test.each([['site', FillInQuestion], ['activity kit', KitFillInQuestion]] as const)(
+  'plain question (%s): a long gap leaves no stray underscore, and [blank] is a gap',
+  (_, Question) => {
+    const { container } = render(<><Question sentence="a ____ b" answer="x" options={['x']} /><Question sentence="c [blank] d" answer="x" options={['x']} /></>);
+    const [long, named] = container.querySelectorAll('[data-activity="fillin-blank"]');
+    expect(long.parentElement).toHaveTextContent(/^a drag here b$/);
+    expect(named.parentElement).toHaveTextContent(/^c drag here d$/);
+  },
+);

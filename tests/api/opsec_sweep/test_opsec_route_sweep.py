@@ -920,6 +920,13 @@ def test_every_mutation_has_a_recipe_or_a_cited_skip() -> None:
     report = mutations["POST /api/fleet/projects/v1/report"]
     assert report.expected_statuses == (200,)
     assert [refusal.expected_statuses for refusal in registry.refusal_records(report)] == [(400,)]
+    page_key = f"POST {mutation_recipes.PAGE_REQUESTS}"
+    page_routes = {record.method: record for record in records if record.path_template == mutation_recipes.PAGE_REQUESTS}
+    if page_routes:
+        assert set(page_routes) == {"GET", "POST"}
+        assert page_routes["GET"].classification == "read" and page_routes["GET"].expected_statuses == (200,)
+        assert mutations[page_key].expected_statuses == (200,)
+        assert [r.expected_statuses for r in registry.refusal_records(mutations[page_key])] == [(403,), (422,), (429,)]
 
 
 def test_registry_refuses_a_mutation_without_a_recipe(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -1414,15 +1421,25 @@ def test_opsec_route_sweep_isolated_and_bounded(
 
         path = _path_for_record(record)
         body = record.body()
-        response = client.request(
-            record.method,
-            path,
-            params=dict(record.query),
-            headers=dict(record.headers),
-            json=body if record.body_factory is not None else None,
-        )
+        with monkeypatch.context() as read_patch:
+            if record.setup is not None:
+                record.setup(MutationEnv(root=isolated_fixture.root, ctx=api_main.app.state.ctx, monkeypatch=read_patch))
+            reader = client
+            if record.loopback:
+                reader = TestClient(
+                    api_main.app, base_url=LOOPBACK_BASE_URL, client=LOOPBACK_CLIENT, raise_server_exceptions=False
+                )
+            response = reader.request(
+                record.method,
+                path,
+                params=dict(record.query),
+                headers=dict(record.headers),
+                json=body if record.body_factory is not None else None,
+            )
         if record.expected_statuses and response.status_code not in record.expected_statuses:
             failures.append(f"{record.key} status={response.status_code}")
+        if record.key == f"GET {mutation_recipes.PAGE_REQUESTS}":
+            assert response.json() == {"schema_version": "page-requests.v1", "orders": []}
         if record.expected_detail is not None:
             payload = _response_payload(response)
             detail = payload.get("detail") if isinstance(payload, dict) else None

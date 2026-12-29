@@ -13,8 +13,8 @@ from scripts.verification.stress import STRESS_OVERRIDES_PATH, pending_stress_re
 def test_ipa_loader_uses_both_scripts_data_files(monkeypatch):
     assert STRESS_OVERRIDES_PATH.parent == ipa_module.DATA_DIR
     assert ipa_module._load_overrides("stress_overrides.yaml")["любов"] == "любо́в"
-    assert "йому" not in ipa_module._load_overrides("stress_overrides.yaml")
-    assert pending_stress_reason("йому")
+    assert "нього" not in ipa_module._load_overrides("stress_overrides.yaml")
+    assert pending_stress_reason("нього")
     assert isinstance(ipa_module._load_overrides("ipa_overrides.yaml"), dict)
 
     monkeypatch.setattr(ipa_module, "_ipa_overrides", None)
@@ -26,7 +26,7 @@ def test_ipa_loader_uses_both_scripts_data_files(monkeypatch):
     assert received == ["любо́в"]
 
 
-@pytest.mark.parametrize("form", ["йому", "Йому", "нього", "переді", "піді"])
+@pytest.mark.parametrize("form", ["нього", "переді", "піді"])
 def test_pending_form_never_reaches_ipa_or_stressifier(form, monkeypatch):
     monkeypatch.setattr(ipa_module, "_ipa_overrides", {form: "[invalid]"})
     monkeypatch.setitem(sys.modules, "ipa_uk", SimpleNamespace(ipa=lambda _: pytest.fail("pending reached ipa_uk")))
@@ -40,7 +40,7 @@ def test_missing_ipa_override_file_is_an_error(monkeypatch, tmp_path):
         ipa_module._load_overrides("stress_overrides.yaml")
 
 
-@pytest.mark.parametrize("form", ["його", "Його", "кому", "Кому", "кого", "Кого"])
+@pytest.mark.parametrize("form", ["його", "Його", "йому", "Йому", "кому", "Кому", "кого", "Кого"])
 @pytest.mark.usefixtures("empty_vesum_db")
 def test_scoped_override_stays_pending_without_vesum_across_oracle_ipa_and_annotator(form, monkeypatch):
     """Defect class: scoped stress override falls through to unscoped trie when VESUM morphology is unavailable."""

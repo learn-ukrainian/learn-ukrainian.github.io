@@ -2,7 +2,7 @@
 
 The title is the one in `plans/a1-course/lessons.tsv`. “The alphabet and the vowels” stands under it.
 
-Page: `/preview/a1-lesson-01/` (unlisted, not indexed). Content: `site/src/data/a1/lessons/lesson-01/lesson.ts`.
+Page: `/a1/lesson-01/`, public since 25 December 2026. Content: `site/src/data/a1/lessons/lesson-01/lesson.ts`.
 Design: Trail Post. The page is the template every A1 lesson uses, `site/src/trail-post/lesson/`; `site/src/trail-post/shell/design.md` says how to add a lesson.
 Text: `plans/a1-course/lessons/lesson-01-text/lesson.md` at 59c53cd132 (PR #14336), with the changes below.
 Afterwards the learner has met all 33 letters, hears the six vowels and the stress of a word, and can say hello and give a name.
@@ -39,7 +39,7 @@ These three are prints by GPT-6.3 Astra (OpenAI Codex, 14 December 2026) in `sit
 | 6 Six vowels with Anna | WatchAndRepeat | saying each vowel after a teacher | 6 |
 | 7 The first vowel | Quiz | hearing the first vowel of a name | 5 |
 | 8 The missing vowel | FillIn | і and и by ear | 6 |
-| 9 Listen and look | Quiz | сік, сир, суп and дім, дим by ear | 5 |
+| 9 Listen and look | Quiz | сік, сир, суп and кіт, кит by ear | 5 |
 | 10 Syllables | CountSyllables | a word has as many syllables as vowels | 5 |
 | 11 Word stress | PracticeStress | hearing the stress | 6 |
 | 12 Build the word | Anagram | word and spelling | 5 |
@@ -47,11 +47,11 @@ These three are prints by GPT-6.3 Astra (OpenAI Codex, 14 December 2026) in `sit
 | 14 Five phrases | MatchUp | what each phrase means | 5 |
 | 15 What do you say? | Quiz | the right phrase for a situation | 4 |
 | 16 Put the talk in order | Order | the course of a first meeting | 4 |
-| 17 Talk with Anna | DialogueBox | saying one's own lines | 6 |
+| 17 Talk with Anna | DialogueBox | saying one's own lines | 5 |
 | 18 Family, food, places | GroupSort | the meaning of twelve words | 12 |
 | 19 Five questions | Quiz | a look back at the whole lesson | 5 |
 
-Nineteen exercises, fourteen types, 108 items. All types are the site's own.
+Nineteen exercises, fourteen types, 107 items. All types are the site's own.
 Two small wrappers are not new types. `StressWords` runs `PracticeStress` through a list, because that component shows one word and waits for a parent.
 `MatchUpAloud` adds sound and English labels to `MatchUp`, which itself must keep the settings of the shared activity kit.
 No exercise asks which consonant makes which sound. Letters of later lessons are only recognised by shape, or stand inside a whole word that is heard.
@@ -92,10 +92,11 @@ text, 8 for cards and words, 7 for the new part, 7 for tracing and 24 for the ot
 
 - Left out: the column with English sound comparisons, the names of the consonants with their hints, "Twenty new letters", the minutes and the note about the play sign.
 - Each letter now has a card: print, handwriting, one recorded word or name, and Anna Ohoiko's video, which opens inside the card.
-- The six vowels are heard alone, then in three words each. сік, сир, суп and дім, дим are compared by ear, with pictures.
+- The six vowels are heard alone, then in three words each. кіт, кит and сік, сир, суп are compared by ear, with pictures.
 - "Ukrainian has no articles", with one example.
+- те́ма stands beside ма́ма, та́то, кіт and так, because Е was in none of the four. Exercise 10 counts суперма́ркет, not Украї́на: Ї is a letter of a later lesson.
 - Added: "A word has as many syllables as it has vowels", because exercise 10 needs it.
-- Added words, one for each letter that had none: банк, готель, ґудзик, екзамен, євро, журнал, зоопарк, Київ, лимон, меню, футбол, центр, чай, школа, борщ. They stand on the cards only and are not in the word list.
+- Added words, one for each letter that had none: банк, готель, ґудзик, екзамен, євро, журнал, зебра, Київ, лимон, меню, футбол, центр, чай, школа, борщ. They stand on the cards only and are not in the word list.
 - Outside the exercises nothing tells the reader what to do. Credits are at the end.
 
 `site/tests/unit/a1-lesson-01.test.tsx` fails when a production note, a description of a sound or an order outside an exercise comes back.
@@ -107,33 +108,36 @@ All other forms and stress marks are those of the reviewed text.
 
 ## Sound
 
-69 recordings in `site/public/audio/a1/lesson-01/`; each word, phrase and exercise item has one. No synthetic voice, nothing from a paid page.
+71 recordings in `site/public/audio/a1/lesson-01/`; each word, phrase and exercise item has one. No synthetic voice, nothing from a paid page.
 
 | Voice | Recordings | Licence or source |
 | --- | ---: | --- |
-| Anna Ohoiko | 35 | free pages of ukrainianlessons.com |
-| Halia Raptova, Shtooka | 21 | CC BY 3.0 US |
-| Zhenia Muzyka, Shtooka | 8 | CC BY 3.0 US |
+| Anna Ohoiko | 42 | free pages of ukrainianlessons.com |
+| Halia Raptova, Shtooka | 16 | CC BY 3.0 US |
+| Zhenia Muzyka, Shtooka | 7 | CC BY 3.0 US |
 | Svitlana Churak, Shtooka | 2 | CC BY 3.0 US |
-| Tohaomg, Lingua Libre | 1 (the vowel О) | CC BY-SA 4.0 |
-| Andriana, Lingua Libre | 2 (the vowels Е, И) | CC0 |
+| Tohaomg, Lingua Libre | 3 (the vowels О and Е, Київ) | CC BY-SA 4.0 |
+| Andriana, Lingua Libre | 1 (the vowel И) | CC0 |
 
 Changes: silence cut, one loudness, saved as MP3. The address of every original is in `lesson.ts`.
 `metro` and `yevro` are the last word of Anna Ohoiko's «станція метро» (`74_stantsiia_metro.mp3` from 0.775 s, with 0.03 s of fade-in) and «одне євро» (`64_odne_yevro.mp3` from 0.64 s). The Shtooka files sounded like «метру» and «євру».
-The Shtooka file for кит says кіт, and no other free recording of the word was found, so дім and дим took the place of the pair кіт and кит. `words.tsv` teaches дім in lesson 37; дим is not in it. Here both stand with their meaning.
+кіт and кит are Anna Ohoiko’s `1.kit_.mp3` (0.080 to 0.630 s) and `63.kyt_.mp3` (0.150 to 0.710 s) from her page about animals. Halia Raptova’s і and и lie close together: her кит says кіт, and her дім was heard as дим. The vowels of nine pairs were measured on 25 December 2026, and Anna Ohoiko’s pair is the furthest apart (F1 293 and 392 Hz, F2 2475 and 2017 Hz). кит is not in `words.tsv`; here it stands with its meaning. сік and сир are Anna Ohoiko’s too, because Halia Raptova’s сир has the same narrow и.
+`anna-hello` has one speaker, Anna Ohoiko, and one join: «Добрий день! Мене звати Анна.» is one take, the opening of her podcast episode 1-03 (30.42 to 32.82 s), and after 0.35 s comes «Як вас звати?» from her phrase page. No free recording was found that has all three sentences together.
+Anna Ohoiko’s recordings come first, then Wikimedia Commons. No free recording of тема or Київ alone was found on her site. Київ is Tohaomg’s (0.28 to 0.86 s), because the end of the word was missing in Zhenia Muzyka’s.
+зебра is Anna Ohoiko’s `36.zebra_.mp3` (0.29 to 0.98 s), and the vowel е is Tohaomg’s `Е.wav` (0.205 to 0.72 s). `tut` was made again from Anna Ohoiko’s `33_tut.mp3`, whole and only louder, because the earlier file could not be matched with its original beyond doubt.
+`ya-tut` starts 0.48 s into Anna Ohoiko’s `Я-тут.wav`: before that a trace of «м» is heard.
 In the browser each file loads, belongs to the word on its button, starts within 0.2 seconds and is equally loud within about 3 dB.
 Consonants have no recording of their own: the free ones add a vowel, which would teach a wrong habit. A consonant is heard inside its word.
 
 ## Art
 
 - Cover: a street in Kyiv with the signs РЕСТОРАН, КАВА and the metro М, and two people who greet each other. It is drawn for this lesson and has a day and a night (`scenes.ts`). The prints of parts 2, 4 and 5 come from the art register, `scene('bird-whistles')` and so on.
-- Signs, food, house and smoke: drawn for this lesson (`pictures.ts`).
+- Signs, food, cat and whale: drawn for this lesson (`pictures.ts`).
 - One photo, the metro sign: [Kiev metro - metro sign.jpg](https://commons.wikimedia.org/wiki/File:Kiev_metro_-_metro_sign.jpg), Roland Geider, public domain, cropped.
 - The ornaments come from the register of the design.
 
 ## Open
 
-- No person has listened to all 69 files in this page yet. On 24 December 2026 Gemini Neon wrote down 68 of them without knowing the word, and every word was right, and so was the stress of every single word.
+- `receipt.json` holds the result of the sound check for each file, and the name of the person who listened where the check was in doubt.
 - The videos load from YouTube's privacy address. That they play could not be proven on the build machine, because YouTube asks it to sign in.
-- The vowels alone come from three voices.
 - The handwriting is drawn for this lesson. A teacher should look at the letters named under “Handwriting”.

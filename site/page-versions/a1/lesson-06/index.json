@@ -1,0 +1,19 @@
+{
+  "schema": "page-versions.v1",
+  "page": "a1/lesson-06",
+  "selected": {
+    "version": "draft of 1.1",
+    "date": "2026-12-29",
+    "change": "Andrii finds Mariia in an old school photo, and every line has its own sound before the whole is played.",
+    "sha256": "d8633929b57a45a93c22a21cca8eb7e9adf26651a32fdbbaf9395a3d603d1785"
+  },
+  "kept": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "First edition of the lesson on the whole alphabet.",
+      "sha256": "dc00b5ca677c84c01952b39419d396f9fd2badc733fcd4e6b1c2e4748c7138fc",
+      "state": "former"
+    }
+  ]
+}

@@ -47,14 +47,13 @@ if str(PROJECT_ROOT) not in sys.path:
 from lu_machinery.lib.readonly_sqlite import SQLiteConnection
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
 from lu_machinery.storage.artifacts import write_artifact
+from lu_machinery.storage.topology import StoreId, StoreRefusal, resolve_store
 
 from scripts.audit.generate_practice_deck import _plain, read_atlas_db
 from scripts.audit.lexeme_filter import is_practice_eligible
 from scripts.verification.vesum import verify_words as _vesum_verify_words
 
-DEFAULT_SOURCES_DB = PROJECT_ROOT / "data" / "sources.db"
 DEFAULT_ATLAS_DB = PROJECT_ROOT / "data" / "atlas.db"
-DEFAULT_VESUM_DB = PROJECT_ROOT / "data" / "vesum.db"
 DEFAULT_HERITAGE_PAIRS = PROJECT_ROOT / "registry" / "lexicon" / "heritage_pairs.yaml"
 DEFAULT_OVERLAY_OUT = PROJECT_ROOT / "registry" / "lexicon" / "heritage_pairs.wave1-calque.yaml"
 DEFAULT_RESIDUAL_JSON = PROJECT_ROOT / "data" / "lexicon" / "heritage_pairs.wave1-calque.residual.json"
@@ -721,11 +720,21 @@ def write_residual_report(path: Path, stats: WaveStats) -> None:
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
+def _resolve_store_path(store: StoreId, explicit: Path | None) -> Path | None:
+    if explicit is not None:
+        return explicit
+    resolved = resolve_store(store, PROJECT_ROOT)
+    if isinstance(resolved, StoreRefusal):
+        print(f"ERROR: {store} database unavailable ({resolved.reason})", file=sys.stderr)
+        return None
+    return resolved.path
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sources-db", type=Path, default=DEFAULT_SOURCES_DB)
+    parser.add_argument("--sources-db", type=Path, default=None, help="Path to sources.db (default: resolved sources store)")
     parser.add_argument("--atlas-db", type=Path, default=DEFAULT_ATLAS_DB)
-    parser.add_argument("--vesum-db", type=Path, default=DEFAULT_VESUM_DB)
+    parser.add_argument("--vesum-db", type=Path, default=None, help="Path to vesum.db (default: resolved vesum store)")
     parser.add_argument("--heritage-pairs", type=Path, default=DEFAULT_HERITAGE_PAIRS)
     parser.add_argument("--out", type=Path, default=DEFAULT_OVERLAY_OUT)
     parser.add_argument("--residual-json", type=Path, default=DEFAULT_RESIDUAL_JSON)
@@ -736,20 +745,27 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="Compute and report; do not write output files.")
     args = parser.parse_args(argv)
 
+    sources_db = _resolve_store_path("sources", args.sources_db)
+    if sources_db is None:
+        return 1
+    vesum_db = _resolve_store_path("vesum", args.vesum_db)
+    if vesum_db is None:
+        return 1
+
     if not args.atlas_db.exists():
         print(f"ERROR: {args.atlas_db} not found; pass --atlas-db explicitly", file=sys.stderr)
         return 1
-    if not args.sources_db.exists():
-        print(f"ERROR: {args.sources_db} not found; pass --sources-db explicitly", file=sys.stderr)
+    if not sources_db.exists():
+        print(f"ERROR: {sources_db} not found; pass --sources-db explicitly", file=sys.stderr)
         return 1
-    if not args.vesum_db.exists():
-        print(f"ERROR: {args.vesum_db} not found; pass --vesum-db explicitly", file=sys.stderr)
+    if not vesum_db.exists():
+        print(f"ERROR: {vesum_db} not found; pass --vesum-db explicitly", file=sys.stderr)
         return 1
 
     overlay_pairs, stats = run_wave(
-        sources_db=args.sources_db,
+        sources_db=sources_db,
         atlas_db=args.atlas_db,
-        vesum_db=args.vesum_db,
+        vesum_db=vesum_db,
         heritage_pairs_path=args.heritage_pairs,
         max_frames_per_existing_pair=args.max_frames_per_existing_pair,
         max_frames_per_new_pair=args.max_frames_per_new_pair,

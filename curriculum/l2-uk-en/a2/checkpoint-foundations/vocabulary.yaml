@@ -5,10 +5,10 @@
 - word: перевірка
   translation: check, test
   pos: noun
-  example: "Сьогодні перевірка A2.1."
+  example: "Сьогодні перевірка знань."
 - word: контрольна точка
   translation: checkpoint
-  pos: noun
+  pos: phrase
   example: "Контрольна точка допомагає повторити тему."
 - word: завдання
   translation: task
@@ -27,17 +27,17 @@
   pos: noun
   example: "Дайте коротку відповідь."
 - word: розпізнавати
-  translation: to recognize
+  translation: to recognize (imperfective)
   pos: verb
   example: "Учень розпізнає вид дієслова."
-- word: трансформація
-  translation: transformation
+- word: зміна
+  translation: change
   pos: noun
-  example: "Трансформація змінює речення."
+  example: "Зміна планів! Ми їдемо завтра."
 - word: видова пара
   translation: aspect pair
-  pos: noun
-  example: "Писати / написати - видова пара."
+  pos: phrase
+  example: "«Писати» й «написати» — видова пара."
 - word: правильний
   translation: correct
   pos: adjective
@@ -47,11 +47,11 @@
   pos: noun
   example: "Є два варіанти."
 - word: обрати
-  translation: to choose
+  translation: to choose (perfective)
   pos: verb
   example: "Оберіть форму дієслова."
 - word: написати
-  translation: to write
+  translation: to write (perfective)
   pos: verb
   example: "Напишіть коротку відповідь."
 - word: самооцінка
