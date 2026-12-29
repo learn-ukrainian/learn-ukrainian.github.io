@@ -188,7 +188,7 @@
 
 > «Є підстави гадати, що під час навчання в Берліні він вступив до масонської ложі» — [Путро 2008, с. 45](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=45)
 
-**21. Факт.** З Берліна вони поїхали до Гетінгена, побували у Франції та Італії й повернулися 1745 року.
+**21. Факт.** З Берліна вони поїхали до Геттінгена, побували у Франції та Італії і повернулися 1745 року.
 
 > «З Берліна поїхали в Гетінген, побували у Франції та Італії» — [Дзюба 2010, с. 63](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=2)
 >
@@ -894,13 +894,13 @@
 >
 > «архімандрит Валькевич, знявши копію чолобитної, поспішив відправити її, разом з відповідною доповідною, київському обер-коменданту Чичерину» — [Путро 2008, с. 107](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=107)
 >
-> «архімандрит зробив копію прохання й передав російському генерал губернатору» — [Дзюба 2010, с. 66](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5)
+> «архімандрит зробив копію прохання й передав російському генерал-губернатору» — [Дзюба 2010, с. 66](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5)
 >
 > «К. Розумовський відправив до Києва довірену особу – старшого канцеляриста Туманського – на таємні переговори з київським митрополитом Арсенієм Могилянським» — [Путро 2008, с. 107](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=107)
 >
 > «й архімандритом Києво-Печерської Лаври Зосимою Валькевичем. Проте останні відмовилися підтримати гетьмана в задуманій ним політичній акції» — [Путро 2008, с. 107](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=107)
 >
-> «зробив копію прохання й передав російському генерал губернатору Ф. Воєйкову» — [Дзюба 2010, с. 66](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5)
+> «зробив копію прохання й передав російському генерал-губернатору Ф. Воєйкову» — [Дзюба 2010, с. 66](https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=5)
 >
 > «на ім’я імператриці чолобитної з проханням дати дозвіл на встановлення спадкоємного гетьманства в роді Розумовських» — [Путро 2008, с. 107](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=107)
 
@@ -1389,7 +1389,7 @@
 | Козелець | Собор, збудований коштом Розумовських; там поховано матір | (131) |
 | Чемер | Олексій співав у церкві | (9) |
 | Петербург | Академія, двір, відставка | (25, 94) |
-| Кенігсберг, Берлін, Гетінген | Навчання | (17, 19, 21) |
+| Кенігсберг, Берлін, Геттінген | Навчання | (17, 19, 21) |
 | Глухів | Обрання, двір, рада 1763 року | (32, 44, 88) |
 | Чернігів | Легенда про стрічку | (50) |
 | Батурин | Дерев’яний дім, цегельня, палац, могила | (67, 68, 125, 127) |
@@ -1423,7 +1423,7 @@
 | --- | --- | --- | --- | --- |
 | 1 | [Kirill Razumovsky Tokke.jpg](https://commons.wikimedia.org/wiki/File:Kirill_Razumovsky_Tokke.jpg) | Луї Токе, 1758 | Суспільне надбання | **Обкладинка.** Гетьман у червоному, з блакитною стрічкою через плече й булавою в руці. 916 × 1192. |
 | 2 | [HetmanRazumovskyPalaceBaturyn.jpg](https://commons.wikimedia.org/wiki/File:HetmanRazumovskyPalaceBaturyn.jpg) | К. С. Павляк, 2009 | CC BY-SA 2.5 | **Запасна обкладинка.** Відбудований батуринський палац, вигляд з боку Сейму. 1534 × 909. (133) |
-| 3 | [Baturyn Place.JPG](https://commons.wikimedia.org/wiki/File:Baturyn_Place.JPG) | Сергій Клименко, вересень 2006 | CC BY-SA 3.0 | Той самий палац за три роки до відкриття: облуплені колони, купа щебеню. Добра пара до № 2. (125, 133) |
+| 3 | [Baturyn Place.JPG](https://commons.wikimedia.org/wiki/File:Baturyn_Place.JPG) | Сергій Клименко | CC BY-SA 3.0 | Той самий палац: облуплені колони, купа щебеню. Добра пара до № 2. (125, 133) |
 | 4 | [Portrait of Grigory Teplov.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Grigory_Teplov.jpg) | Давид Людерс, XVIII століття | Суспільне надбання | Теплов за письмовим столом. 1352 × 1718. (26, 93) |
 | 5 | [RusPortraits v2-053 Le Comte Alexis Grigoriewitch Razoumowsky.jpg](https://commons.wikimedia.org/wiki/File:RusPortraits_v2-053_Le_Comte_Alexis_Grigoriewitch_Razoumowsky.jpg) | Невідомий; відбиток до 1906 року | Суспільне надбання | Старший брат Олексій. Чорно-білий відбиток. (10) |
 | 6 | [Alexander Roslin 028.jpg](https://commons.wikimedia.org/wiki/File:Alexander_Roslin_028.jpg) | Александр Рослін, 1776 | Суспільне надбання | Син Андрій у молодості. 553 × 664. (135) |
