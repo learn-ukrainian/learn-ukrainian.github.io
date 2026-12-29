@@ -10,13 +10,17 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 from scripts.a1_course import recordings, sound
 from scripts.a1_course.page import Fault, Page
 
 FIRST_DAY = date(2026, 12, 28)
 REPLACE = "replace with Anna Ohoiko, a credited Commons recording or a new single take"
+# The licences of Commons for recordings, with an optional country and the short page (deed) in a language.
+LICENCE_PATH = re.compile(
+    r"/(?:licenses/(?:by|by-sa)/[1-4]\.\d(?:/[a-z]{2,3})?|publicdomain/(?:zero|mark)/1\.0)(?:/(?:deed(?:\.[a-z-]+)?)?)?", re.I
+)
 # A 32-byte digest has 43 unpadded base64url characters, with two zero bits in the last one.
 RAW = re.compile(r"[0-9a-f]{64}|sha256-b64:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]")
 
@@ -111,16 +115,34 @@ def _whole_podorozhi(source: str, mp3: Path, fact: dict[str, Any]) -> bool:
     return source.startswith(sound.PODOROZHI) and digest in sound.PODOROZHI_WHOLE
 
 
+def _file_page(address: str) -> str:
+    """The name in the address of one Commons file page, or nothing if it is any other address."""
+    name = unquote(address.removeprefix(sound.COMMONS))
+    whole = address.startswith(sound.COMMONS) and not re.search(r"[?#\s]", address)
+    return name if whole and name.isprintable() and not re.search(r"[/\\]|\.\.", name) else ""
+
+
+def _licence(address: str) -> bool:
+    """The address is a Creative Commons licence or public domain page and nothing else."""
+    if not re.fullmatch(r"[!-~]+", address) or "?" in address or "#" in address:
+        return False
+    try:
+        parts = urlsplit(address)
+    except ValueError:
+        return False
+    return parts.scheme == "https" and parts.netloc == "creativecommons.org" and bool(LICENCE_PATH.fullmatch(parts.path))
+
+
 def _credited_commons(source: str, voice: str, row: dict[str, str]) -> bool:
     """A person's recording on Wikimedia Commons: voices.tsv names its file page, its speaker and its licence."""
     speaker = (row.get("speaker") or "").strip()
     return (
-        source.startswith(sound.COMMONS)
-        and unquote((row.get("original") or "").strip()) == unquote(source)
+        bool(_file_page(source))
+        and _file_page((row.get("original") or "").strip()) == _file_page(source)
         and bool(speaker)
         and not speaker.startswith("computer-")
         and speaker == voice
-        and bool(sound.LICENCE.search(row.get("licence") or ""))
+        and _licence((row.get("licence") or "").strip())
     )
 
 
