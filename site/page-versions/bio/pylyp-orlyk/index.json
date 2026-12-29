@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/pylyp-orlyk",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-28",
     "change": "Ми пояснили, чому в записах про смерть Якова та роковини його смерті стоять різні дати.",
-    "sha256": "284fa32371537eac75f1102dbb59a05daa51b5d9c4587b24d047d717d9d80551"
+    "sha256": "284fa32371537eac75f1102dbb59a05daa51b5d9c4587b24d047d717d9d80551",
+    "proof": {
+      "head": "6b9b02b701b43a8b2b152a593dd316eccfdba6e0",
+      "sha256": "fc0f77f6dbab1f3aba87cdd831eeb07f98ef75760f5e8ac3c1718da7be94d845",
+      "inputs_sha256": "0cb5948213626a5b3f6a017f444161d706dbc3d1f08ec7ae367e5c64a4b963ec"
+    }
   },
   "kept": [
     {
