@@ -93,3 +93,31 @@ The review read head `b4b263875ae95b63844a7ef83d32e53cebfcd4cf` and asked for ch
 | F5. The note on the uncles links pages 437–438 to the earlier chronicle file | Refused. Those pages are in that file: it ends within p. 439. The links that were wrong were the other ones, in notes 40 and 41 and in the date for December 1287. They are corrected, and the page ranges now meet at p. 439 in all three lists. |
 
 Found on the way: 27 said that our sources do not tell what became of the first wife. Voitovych does, on the page that note 27 already cites: she died about 1286. The paragraph, its note and the open question now say so.
+
+## Preparation for the first full teacher reading of edition 0.9
+
+I wrote [additions.md](additions.md) and [scenes.md](scenes.md) retrospectively, after publication of 0.9 and after the reviews above. The scene list describes what the page actually tells. The additions table follows the current paragraph numbers through the rearrangement of the first draft. It includes the unchanged context, the exact passages behind the additions and the references for repeated facts. These two files record preparation only. No teacher verdict or independent source answers were entered.
+
+### Changes to the story and its copies
+
+The following 12 paragraphs account for 21 changed or new story sentences when compared with the published text. The Markdown draft carries the same changes and the six changed paragraph notes. Numbers below point to the passages and links in [additions.md](additions.md).
+
+| Paragraphs | Change and ground |
+| --- | --- |
+| 2 | Capitalized Великодній тиждень and the dedication Святого Михайла under Правопис 2019, § 53. The map now gives the week too. The chronicle on p. 427 gives «на святій неділі», with a range in the margin. |
+| 19, 28, 36 | The promise says tomorrow, the account of the campaign gives no day for Tiuima’s command (p. 433). The inspection has no explicit agent (p. 435). The townspeople mock Yurii without a stated vantage point (p. 441). Removed those three inferences. |
+| 51, 52 | Identify the other Yurii at once (p. 449). The age calculation now starts with an explicit assumption, the latest suggested birth year in 7, and allows for a birthday after the events of spring 1289. |
+| 62 and note | Voitovych, *Lev Danylovych*, p. 92, suggests concern for the state after Nogai’s defeat. The claim that Lev fled the khan’s revenge went further. The competing suggestion in *Etudes*, p. 321, remains. |
+| 69–70 | Revisited the question about Petro. Hrushevskyi, III, chapter III, note 35, describes the two candidates and says the circumstances are unclear. Moroz, pp. 21–23, supplies the year and destination but finds no direct answer about Yurii’s reaction. The page now marks both limits. |
+| 72 | Name Wenceslaus II and Vladyslav Loketek. Dropped the assertion of priority among refugees. The link between aid and the loss of Lublin now belongs to Voitovych, p. 322. Hrushevskyi, III, chapter I, note 10, allows the possibility. This qualifies the earlier F5 decision. Paragraph 64 keeps the separate dating question. |
+| 75 | Changed «ім’я й» to «ім’я і» under § 24. Removed the restriction «лише» from Otto’s request. Checked the printed lines on pp. 1154–1155 of Ottokar against the page images. The source list now distinguishes that edition from the passages quoted through Hrushevskyi. No letters in an old quotation were changed. |
+| 78 | Voitovych leans toward 1308. Korduba suggested 1315 and Isaievych cited the first record calling the sons independent rulers. The record does not date the start of their rule. Applied the same limits in the list of disagreements (*Etudes*, pp. 324–325). |
+
+### Other visible changes and earlier questions
+
+- Notes 7, 8, 20, 66 and 80 give first names for the cited scholars. The introduction to the witnesses identifies Jan Długosz and Metropolitan Kyprian. The heading about the sons’ mother has «Андрія і Лева» (§ 24, item 4). The readings of «й» as «також» in note 7, paragraph 44 and paragraph 76 stay. No adjacent у/в change is needed under § 23.
+- The 1287 world event includes Telebuha’s brother (p. 435, note 1). The first exercise distinguishes the invitation from the later admission (pp. 427, 435). Dropped the unsupported superlative in the reading suggestion for Voitovych.
+- Capitalized Святого Юра in the belief and visit sections (§ 53). The name of the church supplies no evidence for the story about its founder. The old reserve address served unrelated news. The visit link now opens the national reserve at [Давній Галич](https://davniyhalych.com/).
+- Added cards at the first story occurrences in 14 (сим), 17 (господине), 23 (руських), 34 (города), 36 (ляхів), 38 (єсмь), 41 (синівця), 42 (лжею), 43 (животті), 47 (пак), 57 (коромолу) and 71 (лиху). ULIF distinguishes го́род from горо́д. The historical forms in 17 and 38 are explained through пан and бу́ти, with their original contexts on pp. 432 and 442. ВТС gives the sense of живо́ття. The dictionary note adds the СУМ-20 mirror for коромо́ла, absent from the ULIF stress receipt. ВЕСУМ recognizes the archaism. The other language flag, добжинського, is the geographical adjective in Voitovych’s entry 47.
+- Retained the earlier F1 distinction on coronation (*Etudes*, p. 320), F2 indeclinable Брно (ULIF, ВЕСУМ and *Etudes*, p. 321), F3–F4 captions (the Commons descriptions identify the subjects), and F5 caution on the wives, datings and church (21, 27, 63, 78 and the afterword). The chapter heading and removed forward reference raise no further factual claim. Pages 437–438 are in the first chronicle file, which reaches p. 439. The proposed link change remains declined. In 35 the author’s attribution separates the two quoted turns (§ 167, item 6). The lower-case words within historical quotations stay as printed. The short reference to the pope in 84 is not the full title.
+- The edition tool retained the earlier 0.9 and selected the renewed 0.9 with its dated change note. No timeline, series, teacher record or source verdict changed.
