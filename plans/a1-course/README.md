@@ -469,6 +469,7 @@ Recordings the stress model mishears:
 | Lesson 3, `ni-tse-ne-dmytro.mp3` | `b9c346e17ce3` | дмитро́ | дми́тро | 4.9 | A blind listener heard «дмитро́». ULIF entry 61948 gives дмитро́ here. Peak measurements for the two vowels in the order printed and misheard are -21.0 and -21.0 dB, 115 and 65 ms, 150 and 167 Hz. |
 | Lesson 3, `tse-dmytro.mp3` | `043219986a67` | дмитро́ | дми́тро | 11.7 | A blind listener heard «дмитро́». ULIF entry 61948 gives дмитро́ here. Peak measurements for the two vowels in the order printed and misheard are -19.1 and -16.1 dB, 165 and 105 ms, 190 and 271 Hz. |
 | Lesson 3, `tse-pavlo-question.mp3` | `3784ec150ca3` | павло́ | па́вло | 3.6 | A blind listener heard «павло́». ULIF entry 152208 gives павло́ here. Peak measurements for the two vowels in the order printed and misheard are -17.2 and -16.5 dB, 185 and 75 ms, 113 and 129 Hz. |
+| Lesson 3, `conversation-lesson-03-vira.mp3` | `da088966a67f` | павло́ | па́вло | 4.8 | A person heard this recording on 29 December 2026 and accepted it. ULIF entry 152208 gives павло́ here. The model does not doubt the stress in the line `vira-vira-pavlo.mp3`, which comes from the same take. |
 | Lesson 4, `diakuiu-do-pobachennia.mp3` | `a5b6b8e777e0` | дя́кую | дяку́ю | 24.5 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -15.3 and -16.2 dB, 95 and 65 ms. |
 | Lesson 5, `conversation-lesson-05-table.mp3` | `b5db7bdde879` | дя́кую | дяку́ю | 19.4 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -14.0 and -15.6 dB, 115 and 75 ms, 246 and 208 Hz. |
 | Lesson 5, `diakuvaty.mp3` | `7a6d04e2dbc9` | дя́кувати | дякува́ти | 20.0 | A blind listener heard «дя́кувати». ULIF entry 66678 gives дя́кувати here. Peak measurements for the two vowels in the order printed and misheard are -11.9 and -18.9 dB, 145 and 80 ms, 333 and 163 Hz. |
@@ -610,6 +611,8 @@ Near vowels confirmed by listening:
 | Lesson 8, `moie-misto-kyiv.mp3` | `802c4da4e641` | Моє́ мі́сто — Ки́їв. | 12 | 0.2 Bark from і. A listening model heard «и» in 4 of 4 answers; its controls were right. |
 | Lesson 8, `kyiv-stolytsia.mp3` | `21bf3a3893cc` | Ки́їв — столи́ця. | 2 | 0.7 Bark from і. A listening model heard «и» in 4 of 4 answers; its controls were right. |
 | Lesson 3, `door-nina-name.mp3` | `0164ebe4cfcb` | Мене́ зва́ти Ні́на. | 10 | 0.36 Bark from і. A listening model heard «и» in «зва́ти» in 4 of 4 answers; its controls were right. |
+| Lesson 3, `conversation-lesson-03-vira.mp3` | `da088966a67f` | Приві́т! Мене́ зва́ти Ві́ра. Як тебе́ зва́ти? Приві́т! Мене́ зва́ти … Ду́же приє́мно! Хто це? Це Павло́. А це Дмитро́? Так, це він. | 17 | 0.58 Bark from і, in the first «зва́ти». A person heard this recording on 29 December 2026 and accepted it. |
+| Lesson 3, `conversation-lesson-03-vira.mp3` | `da088966a67f` | Приві́т! Мене́ зва́ти Ві́ра. Як тебе́ зва́ти? Приві́т! Мене́ зва́ти … Ду́же приє́мно! Хто це? Це Павло́. А це Дмитро́? Так, це він. | 40 | 0.34 Bark from і, in the second «Приві́т». A person heard this recording on 29 December 2026 and accepted it. |
 | Lesson 8, `conversation-lesson-08-family.mp3` | `0506d2e78fb9` | Хто це? Це моя́ ма́ма. А це? Це мій та́то. А де ти? Ось я! А це мій кіт! | 43 | 0.7 Bark from і. Each line alone, cut from the same take, raises no doubt about its и. |
 | Lesson 1, `conversation-lesson-01-strangers.mp3` | `db9750a31f29` | До́брий день! До́брий день! Мене́ зва́ти Оле́на. Як вас зва́ти? Мене́ зва́ти Іва́н. Ду́же приє́мно! | 64 | 0.29 Bark from і. Its line `strangers-ivan-name.mp3` comes from the same take. A listening model heard «и» in «зва́ти» there in 4 of 4 answers; its controls were right. |
 | Lesson 3, `conversation-lesson-03-door.mp3` | `145cc0d2383a` | Хто там? Це Ві́ра! Приві́т! Приві́т! Як тебе́ зва́ти? Мене́ зва́ти Ні́на. Ду́же приє́мно! | 54 | 0.22 Bark from і. Its line `door-nina-name.mp3` comes from the same take. A listening model heard «и» in «зва́ти» there in 4 of 4 answers; its controls were right. |
@@ -621,7 +624,8 @@ The first model, which knows letters, sometimes hears another sound in a right r
 table and in `MISHEARD_SOUND` in `scripts/a1_course/vowels.py`, and the model is not sure, its doubt is only a note. A sure
 verdict still stops the lesson, except for the two files of its own table below. A new row needs one
 proof that the file has the sound of the page: a measurement, a controlled listening as described below the table, or, for a
-whole conversation, its line from the same take that is proven so or raises no such doubt.
+whole conversation, its line from the same take that is proven so or raises no such doubt, or a person has heard this exact
+file and accepted it.
 
 Recordings the letter model mishears:
 
@@ -646,6 +650,7 @@ Recordings the letter model mishears:
 | Lesson 2, `olena-mum-is-here.mp3` | `b7e313960ba3` | мама тут а тато там | мама тут а тата там | 3.9 | A blind listener heard «Ма́ма тут, а та́то там.». By 3.9, away 0.25. |
 | Lesson 3, `pryvit-leda.mp3` | `ff4777adcaae` | привіт | привід | 2.2 | A blind listener heard «Приві́т». By 2.2, away 0.36. |
 | Lesson 3, `pryvit-leda.mp3` | `5c1d8b26331b` | привіт | привід | 1.9 | A listening model heard a voiceless [т] in 4 of 4 answers; its controls were right. |
+| Lesson 3, `vira-you-name.mp3` | `616089a8633b` | привіт мене звати | прівіт мене звати | 1.6 | A person heard this recording on 29 December 2026 and accepted it. By 1.6, away 0.11. |
 | Lesson 3, `vira-nice.mp3` | `8f96fa4859f0` | дуже приємно | дуже приємна | 1.0 | A blind listener heard «Ду́же приє́мно». By 1.0, away 0.08. |
 | Lesson 5, `quiet-nice.mp3` | `3903a76b0d34` | дуже приємно | дуже приємна | 1.4 | A blind listener heard «Ду́же приє́мно». By 1.4, away 0.12. |
 | Lesson 1, `vowel-y.mp3` | `46bc19d38511` | и | ∅ | -2.0 | A blind listener heard «И́». By -2.0, away 0.00. |
@@ -720,6 +725,7 @@ Fast endings confirmed by listening or by the raw take:
 | Lesson 5, `editor-goodbye.mp3` | `f8ed20b26730` | До поба́чення! | 40 ms | A blind listener heard the whole end of «До поба́чення.». |
 | Lesson 3, `conversation-lesson-03-door.mp3` | `145cc0d2383a` | Хто там? Це Ві́ра! Приві́т! Приві́т! Як тебе́ зва́ти? Мене́ зва́ти Ні́на. Ду́же приє́мно! | 40 ms | The raw take is quiet for about 490 ms after the last word, from 10,240 to 10,730 ms. The same end passes in the line `door-vira-pleased.mp3`. |
 | Lesson 3, `vira-vira-him.mp3` | `cc4a4eb473be` | Так, це він. | 40 ms | A listening model heard the whole [н] in 4 of 4 answers. It named both clips with a cut end each time. |
+| Lesson 3, `conversation-lesson-03-vira.mp3` | `da088966a67f` | Приві́т! Мене́ зва́ти Ві́ра. Як тебе́ зва́ти? Приві́т! Мене́ зва́ти … Ду́же приє́мно! Хто це? Це Павло́. А це Дмитро́? Так, це він. | 40 ms | A person heard this recording on 29 December 2026 and accepted it. It ends with the line of the row above, from the same take. |
 | Lesson 7, `cafe-mariia-door-thanks.mp3` | `1ba763bfb58c` | Дя́кую! | 30 ms | In the raw take the last sound falls by 9, 16, 27, 40 and 47 dB below the loudest moment in steps of 10 ms. Then 140 ms of quiet follow and the take ends, so the cutter removed no sound. |
 | Lesson 7, `conversation-lesson-07-cafe.mp3` | `d595e6540ca3` | До́брий день! Це вхід? До́брий день! Ні, це ви́хід. Вхід там. Ще зачи́нено. Дя́кую! Будь ла́ска! Дя́кую! | 30 ms | It ends with the line of the row above, from the same take. In the raw take the last sound falls by 9, 16, 27, 40 and 47 dB below the loudest moment in steps of 10 ms. Then 140 ms of quiet follow and the take ends, so the cutter removed no sound. |
 | Lesson 6, `this-cafe.mp3` | `8f192523b146` | Це кафе́. | 40 ms | In the raw take the last е falls to the noise of the room. About 200 ms of that noise follow, then about half a second of digital silence. |

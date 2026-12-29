@@ -165,3 +165,5 @@ This section wins over the ones above. The owner of the course chose the scene a
 | Buttons for a whole conversation | Above the lines | Below the lines | The learner hears each line alone first. |
 | Voices | Anna Ohoiko, three other people and computer voices | Anna Ohoiko and the computer voices Gacrux, Leda, Puck and Sulafat | ка́ва, молоко́, суп and the question Як тебе́ зва́ти? are Anna Ohoiko’s now. |
 | Credits | Nina, Olena, the friend, Vira and three other people | The same four computer voices, and Anna Ohoiko | They name exactly who is heard. |
+
+29 December 2026: the owner of the course heard the talk with Vira (exercise 14) and accepted its recordings. What the owner has heard and accepted is not judged again by a listening model. The five doubts of the sound check on this scene are settled by rows in `scripts/a1_course/vowels.py` and the course README, each bound to the full checksum of its file. A row never covers another recording. settled: the scene stays with these recordings.
