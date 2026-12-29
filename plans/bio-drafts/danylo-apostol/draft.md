@@ -190,7 +190,7 @@
 
 [^3]: [В. М. Горобець, «Апостол Данило Павлович»](https://history.org.ua/?termin=Apostol_D). [Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 5](https://files.diasporiana.org.ua/books/1503/file.pdf#page=7). [Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 73](https://files.diasporiana.org.ua/books/1503/file.pdf#page=75). [Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 74](https://files.diasporiana.org.ua/books/1503/file.pdf#page=76).
 
-[^4]: [Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 3](https://files.diasporiana.org.ua/books/1503/file.pdf#page=5). [Н. О. Герасименко, «Данило Апостол — гетьман Лівобережної України», с. 97](https://archive.org/download/uizhur/1992_3_text.pdf#page=99). [Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 8](https://files.diasporiana.org.ua/books/1503/file.pdf#page=10).
+[^4]: [Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 3](https://files.diasporiana.org.ua/books/1503/file.pdf#page=5). [Н. О. Герасименко, «Данило Апостол — гетьман Лівобережної України», с. 97](https://archive.org/download/uizhur/1992_3_text.pdf#page=99).
 
 [^5]: [Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 4](https://files.diasporiana.org.ua/books/1503/file.pdf#page=6). [Б. Крупницький, «Гетьман Данило Апостол і його доба», с. 74](https://files.diasporiana.org.ua/books/1503/file.pdf#page=76).
 
