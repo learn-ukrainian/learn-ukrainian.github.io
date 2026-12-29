@@ -44,6 +44,7 @@ import yaml
 from bs4 import BeautifulSoup
 from bs4.element import Tag
 
+from scripts.a1_course import vowels
 from scripts.a1_course.course import teacher_questions, teaching
 from scripts.a1_course.sound import named_listener
 
@@ -2023,7 +2024,8 @@ def validate_a1_sound_section(
         if not isinstance(said, str):
             faults.append(f"{label}: sound entry {addr} field 'said' must be a string")
             continue
-        if not said.strip():
+        if not said.strip() and vowels.MISHEARD_SOUND.get(fact.get("sha256", "")) != (vowels.letters(word), ""):
+            # Only a row in the course README proves a recording in which the letter model hears nothing.
             empty_said.append(addr)
             continue
         if not isinstance(instead, str):

@@ -218,8 +218,31 @@ def test_a_computer_word_requires_its_receipt_and_measures_i_or_y(
         return any(f.place == address for f in sound.sound_faults(page, tmp_path, facts, about, [], reasons=reasons))
 
     assert rejected() is needs_measurement
+    monkeypatch.setitem(sound.vowels.UNMEASURED, facts[address]["sha256"], sound.vowels.letters(word))
+    assert not rejected()  # proven for exactly this file and word
+    monkeypatch.setitem(sound.vowels.UNMEASURED, facts[address]["sha256"], "вода")
+    assert rejected() is needs_measurement
+    monkeypatch.delitem(sound.vowels.UNMEASURED, facts[address]["sha256"])
     facts[address]["vowels"] = [[1, 4.1, 12.0]]
     assert not rejected()
+    facts[address]["word"] = word + "."  # the button has the full stop, the lesson's data has none
+    assert not rejected()
+    facts[address]["word"] = word.capitalize() + "!"
+    assert not rejected()
+    for other in ("?", "…", "..", "!!", "?!", "…."):
+        facts[address]["word"] = word + other  # a question is not a statement
+        assert rejected()
+    facts[address]["word"] = word
+    about["kava"]["uk"] = word.capitalize() + "!"  # the other way round
+    assert not rejected()
+    about["kava"]["uk"] = word + "?"  # the button still shows the statement
+    assert rejected()
+    facts[address]["word"] = word + "?!"  # one mark less would make them equal
+    assert rejected()
+    facts[address]["word"] = word
+    about["kava"]["uk"] = word
+    facts[address]["word"] = sound.vowels.letters(word) + ", " + word
+    assert rejected()
     facts[address]["word"] = "вода́"
     assert rejected()
     facts[address]["word"] = word
@@ -534,9 +557,9 @@ def test_either_voice_saying_i_for_y_stops_a_conversation(tmp_path: Path) -> Non
         assert len(sound.said_faults(page, {address: heard}, about)) == faults
 
 
-@pytest.mark.parametrize("name", ["Achird", "Umbriel"])
-def test_nazars_credited_voice_needs_a_listener_without_a_reference_for_i(tmp_path: Path, name: str) -> None:
-    """Defect class: the course rejects the two credited voices or silently clears и without the man's і."""
+@pytest.mark.parametrize("name", ["Achird", "Umbriel", "Achernar", "Laomedeia", "Autonoe", "Aoede"])
+def test_a_credited_new_voice_needs_a_listener_without_a_reference_for_i(tmp_path: Path, name: str) -> None:
+    """Defect class: the course rejects the two credited voices or silently clears и without the і of the new one."""
     address, text = "/conversation.mp3", "Ми. Ви."
     voice = f"computer-{name} and computer-Gacrux"
     body = f'<button data-say="{address}">{text}</button>'
@@ -547,6 +570,7 @@ def test_nazars_credited_voice_needs_a_listener_without_a_reference_for_i(tmp_pa
     assert sound._credited(page, GEMINI, voice)
     wrong, doubtful = sound.sound_verdicts(page, {address: heard}, about)
     assert not wrong and len(doubtful) == 1 and voice in doubtful[0][1]
+    assert f"to measure computer-{name}, " in doubtful[0][1] and sound.vowels.MEASURE in doubtful[0][1]
     assert sound.said_faults(page, {address: heard | {"listened": True, "listener": "Olena"}}, about) == []
 
 
@@ -555,6 +579,23 @@ def test_credits_for_a_whole_conversation_name_both_voices(tmp_path: Path) -> No
     start = f'<p>A computer-made voice from <a href="{sound.GEMINI}">Google Gemini</a>'
     assert sound._credited(read(tmp_path, f"{start}, Leda and Puck.</p>"), sound.GEMINI, voice)
     assert not sound._credited(read(tmp_path, f"{start}, Leda.</p>"), sound.GEMINI, voice)
+
+
+def test_only_the_proven_file_may_begin_with_its_first_sound(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: a proof for one whole take lets another file, or a new cut of it, begin in the middle of a word."""
+    monkeypatch.setattr(sound, "WHOLE_STARTS", {"a" * 64: -22.4})
+    fact = {"seconds": 2.0, "wait": 0.0, "loudness": -19.0, "edge": -22.4, "sha256": "a" * 64}
+    assert sound.recording_faults(fact, -19.0) == []
+    for other in ({"sha256": "b" * 64}, {"edge": -12.0}):
+        assert sound.recording_faults(fact | other, -19.0) == ["is cut: it begins or ends in the middle of the sound"]
+
+
+def test_a_voice_made_for_the_course_is_credited_as_such(tmp_path: Path) -> None:
+    """Defect class: a voice without a name passes with no credit, or the page has to print its identifier."""
+    voice = "computer-Achird and computer-voice_h5mqoljvmpq9"
+    start = f'<p>The computer-made voices are from <a href="{sound.GEMINI}">Google Gemini</a>. Achird plays Nazar.'
+    assert not sound._credited(read(tmp_path, f"{start}</p>"), sound.GEMINI, voice)
+    assert sound._credited(read(tmp_path, f"{start} Olha has a voice made for this course.</p>"), sound.GEMINI, voice)
 
 
 def test_a_copy_cut_in_a_pause_is_caught(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -1021,15 +1062,16 @@ def test_only_the_known_sound_in_a_known_recording_needs_no_person(
     assert all(f"“{heard}”" in reason for _, reason in notes)
 
 
-@pytest.mark.parametrize(("model", "table"), [("stress", "MISHEARD"), ("letter", "MISHEARD_SOUND")])
+@pytest.mark.parametrize(("model", "table"), [("stress", "MISHEARD"), ("letter", "MISHEARD_SOUND"), ("sure letter", "MISHEARD_SURE")])
 def test_each_recording_a_model_mishears_has_its_proof(model: str, table: str) -> None:
     """Defect class: a recording is excused from the check of its stress or sounds, and nobody can see why."""
     text = (check.COURSE / "README.md").read_text(encoding="utf-8")
     text = text.partition(f"Recordings the {model} model mishears:")[2]
     rows = [[cell.strip(" `") for cell in line.split("|")[1:-1]] for line in text.strip().split("\n\n")[0].splitlines()]
-    assert {row[1]: (row[2], "" if row[3] == "∅" else row[3]) for row in rows[2:]} == {
-        digest[:12]: words for digest, words in getattr(sound.vowels, table).items()
-    }
+    excused = {(digest[:12], *words) for digest, words in getattr(sound.vowels, table).items()}
+    if model == "stress":
+        excused |= {(digest[:12], *words) for digest, *words in sound.vowels.MISHEARD_ALSO}
+    assert sorted((row[1], row[2], "" if row[3] == "∅" else row[3]) for row in rows[2:]) == sorted(excused)
     assert all(len(row) == 6 and all(row) for row in rows)
 
 
@@ -1072,6 +1114,63 @@ def test_a_word_hidden_on_the_page_is_heard_too(tmp_path: Path, folder: Path, mo
     assert facts[address]["word"] == "ка́ва"
     facts = sound.listen(page, tmp_path, {}, {})
     assert (address, "nothing says which words it has") in sound.sound_verdicts(page, facts, {})[1]
+
+
+@pytest.mark.parametrize(
+    ("label", "letter", "accepted"),
+    [("А", "а", True), ("А", "о", False), ("И", "и", True), ("И", "і", False), ("І", "и", False)],
+)
+def test_the_label_of_a_vowel_button_stands_for_its_letter(
+    label: str, letter: str, accepted: bool, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a measured vowel counts as not measured because the receipt has the label of its button, or the
+    recording of one vowel stands for another."""
+    path = tmp_path / "voices.tsv"
+    path.write_text(VOICES + f"kava\t{letter}\tcomputer-Leda\tnone exists\t—\t—\n", encoding="utf-8")
+    about = {"kava": {"source": GEMINI, "voice": "computer-Leda", "uk": letter}}
+    page = read(tmp_path, PAGE.format(more=GEMINI_CREDIT).replace(">ка́ва</button>", f' aria-label="Play the vowel {label}"></button>'))
+    heard = lambda rows: (says(sound.vowels.letters(text)) | {"vowels": [[0, 4.1, 12.0]]} for _, text in rows)  # noqa: E731
+    monkeypatch.setattr(sound.vowels, "hear_all", heard)
+    facts = sound.listen(page, tmp_path, {}, about)
+    address = "/audio/a1/lesson-01/kava.mp3"
+    assert facts[address]["word"] == f"Play the vowel {label}"
+    found = sound.sound_faults(page, tmp_path, facts, about, [], reasons=sound.word_reasons(path, about))
+    assert any(f.place == address and "no measured vowels" in f.reason for f in found) is not accepted
+
+
+def test_a_full_stop_in_the_data_of_a_hidden_word_keeps_its_receipt(
+    tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a full stop taken out of the lesson's data makes a valid receipt old, or a new question mark does
+    not."""
+    page = read(tmp_path, PAGE.format(more=GEMINI_CREDIT).replace(">ка́ва</button>", ">Play</button>"))
+    address, heard = "/audio/a1/lesson-01/kava.mp3", []
+    monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (heard.append(t) or says(t) for _, t in rows))
+    voices = tmp_path / "voices.tsv"
+
+    def about(uk: str) -> dict[str, dict[str, str]]:
+        voices.write_text(VOICES + f"kava\t{uk}\tcomputer-Leda\twrong stress\t—\t—\n", encoding="utf-8")
+        return {"kava": {"source": GEMINI, "voice": "computer-Leda", "uk": uk}}
+
+    def old(uk: str) -> list[str]:
+        known = about(uk)
+        reasons = sound.word_reasons(voices, known)
+        found = sound.sound_faults(page, tmp_path, facts, known, [], reasons=reasons) + sound.said_faults(page, facts, known)
+        return [f.reason for f in found if "renew its sound receipt" in f.reason or "nobody has heard" in f.reason]
+
+    facts = sound.listen(page, tmp_path, {}, about("ка́ва."))
+    assert facts[address]["word"] == "ка́ва."
+    assert old("ка́ва.") == old("ка́ва") == []
+    assert old("ка́ва?")
+    for before, after in (("ка́ва.", "ка́ва"), ("ка́ва", "ка́ва."), ("Ка́ва!", "ка́ва"), ("ка́ва", "Ка́ва!")):
+        facts = sound.listen(page, tmp_path, {}, about(before))
+        moved = {f"/audio/a1/lesson-01/old-{n}.mp3": fact for n, fact in enumerate(facts.values())}
+        heard.clear()
+        assert sound.listen(page, tmp_path, facts, about(after)) == facts  # the stored facts stay as they are
+        assert sound.listen(page, tmp_path, moved, about(after)) == facts
+        assert after not in heard
+    sound.listen(page, tmp_path, facts, about("ка́ва?"))
+    assert "ка́ва?" in heard
 
 
 def test_a_new_hidden_word_needs_a_person_again(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
