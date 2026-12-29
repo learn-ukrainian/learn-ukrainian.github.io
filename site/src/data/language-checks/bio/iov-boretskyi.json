@@ -1,7 +1,8 @@
 {
- "sha256": "79c80224dd9bca2cc5f0be2645dbd3ad7ae471c24201feb38d35d661241f1b15",
+ "sha256": "04f609fb18b6cba075a552437f56b60014ee1c6bba3e21a3cad6a44d6dddf542",
  "not in VESUM": {
-  "печатав": { "ULIF": true, "marked wrong": true }
+  "печатав": { "ULIF": true, "marked wrong": true },
+  "розд": { "ULIF": false, "marked wrong": false }
  },
  "stress": {
   "амвон": [ "амво́н" ],

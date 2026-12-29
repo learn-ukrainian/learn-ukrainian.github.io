@@ -89,3 +89,20 @@ Left as they are:
 | «відписую й записую шість тисяч» | a quotation keeps its letters |
 
 **Teacher reading of 25 December.** Neither these notes nor #14553 hold a point of it on this life. Correction 110 on this life was applied with #14553 on 25 December.
+
+## 29 December 2026: the first whole source comparison
+
+The comparison made 35 notes on this page. Each was settled with the source open. The changes:
+
+- **6:** Господарями звалися володарі двох князівств, Молдавії і Валахії. Слово пояснено там, де читач бачить його вперше.
+- **34, сцени, пакет:** Тієї ж зими угоду підписало духовенство, а з ним і митрополит Ісая. Місяця Грушевський не назвав. Сторінка його називала.
+- **Примітки 7, 14, 34:** Додано слова, на які спирається абзац. У примітках бракувало саме цих слів.
+- **Примітка 66:** Додано с. 52 Мілевського з посиланням. Місто, день і хто вінчав мали джерело, але примітка його не називала.
+- **Невідоме, карта у fact-check:** Де саме воно лежало, у записках не сказано. «Невідомо» джерела не кажуть.
+- **Джерела, карта:** Це сучасні обриси. Про обриси XVII століття це джерело нічого не каже.
+- **Вправа 6:** У цих словах чути гостей. Що подумала Марія, вони не кажуть. Сторінка говорила про весь опис, а відкрито тільки його уривок.
+- **Картки:** архімандрит, урядник, горностаєвий. Три слова не мали пояснення.
+
+The other notes changed nothing: the checker could not open the page of «Історія української літератури» at its address, and the same words were found in the web edition. The reason for each stands in the source-check record.
+
+`additions.md` is new: every added or changed fact stands there beside its passage. No paragraph was added or removed, so every paragraph number stands.

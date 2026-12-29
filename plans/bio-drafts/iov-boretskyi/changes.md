@@ -57,7 +57,7 @@ A script compares the two texts in order and counts runs of three words or more.
 
 - 88 source notes, one for each paragraph, with links and exact quotations. **†** marks what only one side tells, **‡** a legend.
 - Two maps drawn on real coastlines and rivers, with 12 stops.
-- 52 word cards with stress, checked in ULIF. «Мі́тра» is from ВТС and «шва́гер» from СУМ-20.
+- Word cards with stress, checked in ULIF. The meaning of «мі́тра» is from the dictionary of the works of Ivan Franko (copy on slovnyk.me) and that of «шва́гер» from СУМ-20.
 - 19 dates, seven events elsewhere in the world, the relatives, open questions, places to visit and a reading list.
 - Eleven pictures from Commons, the cover included. Nine are Astra's choice. The woodcut of Sahaidachnyi from Sakovych's book of 1622 and the portrait of King Sigismund III are new, because both men act in the story.
 - The cover is the rebuilt cathedral of Saint Michael's Monastery. The caption says that it is rebuilt and that no portrait of Yov from life is known.
@@ -88,3 +88,26 @@ Left as they are:
 | «ся гадка не зміцнила ся й рішучої умови» | a quotation keeps its letters |
 
 **Teacher reading of 25 December.** Neither these notes nor #14553 hold a point of it on this life. Correction 122 on this life was applied with #14553 on 25 December.
+
+## 29 December 2026: the first whole source comparison
+
+The comparison made 61 notes on this page: 15 about what a sentence says and 46 about sources that the checker could not open. Each was settled with the source open where it opens. The changes:
+
+- **9:** пішов через непорозуміння з братчиками в справі платні. «Посварився» — сильніше за «непорозуміння».
+- **14:** Іван Огієнко розуміє це так: багато чого й переклав. «Істолкував» сторінка сама пояснила як «пояснив», без джерела.
+- **41:** королівський уряд прибиває по містах накази. Тепер сказано, хто прибиває накази.
+- **43, підпис до слів, вправа 4, сцена 7:** 24 серпня 1624 року. Стилю Грушевський тут не назвав.
+- **57, роки:** скликати собор і там подивитися; зустрівся в Городку. Згоди п’ятеро ще не вирішували, лише думали шукати її на соборі.
+- **60:** при своєму писанні стоїть цілком; отцям прикро читати про деякі хиби. Сторінка казала більше, ніж він поступився.
+- **65:** завжди прихильно говорив про згоду Русі з католицькою церквою. Слова тепер ті самі, що в джерелі.
+- **70:** православним у Києві, уніатам у Володимирі, а потім спільний у Львові. Соборів було призначено три.
+- **Рідня:** Матері джерела цієї сторінки не називають. Порфирій: «Це чернече ім’я». «Невідомо» джерела не кажуть.
+- **Світ, 1632:** Митрополитом став Петро Могила. Це джерело про вибори не говорить.
+- **Світ, 1620, примітка 26:** Додано Затилюка, с. 78. Речення не мало джерела.
+- **Куди можна піти:** Академія веде свій родовід від братської школи, де Йов був першим ректором. «Стоїть на місці Братського монастиря» не мало джерела.
+- **Джерела:** Додано статтю IEU про Михайлівський собор; день смерті — «2/12 березня преставився». Дві дати не мали названого джерела.
+- **Картка:** мітра. Слово не мало пояснення.
+
+The other notes changed nothing. Most ask for the author, year and licence of a picture; the file pages on Commons were read and agree with the page. Three things stay open and are named in the record: the sites st-sophia.org.ua and naturalearthdata.com refuse automated readers, and «Київ під російськими обстрілами» has no source on the page.
+
+`additions.md` is new: every added or changed fact stands there beside its passage. No paragraph was added or removed, so every paragraph number stands.

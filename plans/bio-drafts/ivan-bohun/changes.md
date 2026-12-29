@@ -61,7 +61,7 @@ Nine, all from Wikimedia Commons under a free licence, with author and licence o
 
 ## Language
 
-Word forms were checked in VESUM. It lacks only surnames, one place name and old words inside quotations («Коморовим», «фіґа», «їлисьте», «зросши»). Stress marks are from ULIF; «очерет» has none there, so its stress is from СУМ-20. Meanings are from СУМ-20 in the copy on slovnyk.me, and from ВТС where the card says so. Old spelling is modernised in the story and kept in the notes. No Russian-language source was used, and no СУМ-11.
+Word forms were checked in VESUM. It lacks only surnames, one place name and old words inside quotations («Коморовим», «їлисьте», «зросши»). Stress marks are from ULIF; «очерет» has none there, so its stress is from СУМ-20. Meanings are from СУМ-20 in the copy on slovnyk.me, and from ВТС where the card says so. Old spelling is modernised in the story and kept in the notes. No Russian-language source was used, and no СУМ-11.
 
 ## 28 December 2026: made ready for the first full teacher reading
 
@@ -83,3 +83,31 @@ Left as they are:
 | «сміливою й сильною людиною», twice | a quotation keeps its letters |
 
 **Teacher reading of 25 December.** Neither these notes nor #14553 hold a point of it on this life.
+
+## 29 December 2026: the first whole source comparison and the teacher reading
+
+The comparison of the whole page with its sources found no fault. The teacher reading asked for the changes below; the table with the passages stands in `additions.md`.
+
+- **3:** Двоє поляків, яких дали козакам за провідників, увійшли до монастиря і тепер їдять із Богуном. Було незрозуміло, чиї це провідники і де вони.
+- **14:** Польський уряд збудував цю фортецю, щоб відрізати Запорозьку Січ від українських земель, що належали Польщі. «Польська влада» і «польською владою» стояли в одному реченні.
+- **19, «Кодак чи Донець»:** на річці Донець. Сучасна назва річки — Донець.
+- **26:** Ополонки взялися тонкою кригою. «Вони» могло означати козаків.
+- **28:** за лінію не переходжу. Стара форма лишилася в примітці 28 і рядках цієї таблиці.
+- **29:** «такої ваги, як фіга». Сучасний правопис.
+- **66:** бувши вашим товаришем. Сучасний правопис.
+- **67:** Ні ми, ні діти наші. Бракувало коми.
+- **72, примітка 72:** московський вістун Юдін. Читач тепер знає, хто це переказав.
+- **94:** «Тут спочиває полковник — наказний гетьман Іван Богун». Тире таке, як на всій сторінці.
+- **96, роки:** але Господь покарав його інакше. Сучасний правопис.
+- **Хто це розповів:** Без Чернишова. Його було названо серед тих, хто записав слова Богуна.
+- **Картки:** допі́ро, роз’ї́зд, держа́к, лях, вісту́н, сейм, па́ля. Сім слів не мали пояснення.
+- **Notes:** a quotation that keeps the letters of the edition stands in the note; note 28 says that the edition prints «перехожу», and its inner quotation marks are now „…“.
+
+Left as they are:
+
+| Words | Why |
+| --- | --- |
+| «мокрим», paragraph 71 | taste: the word is right and clear |
+| «у нас все», paragraph 73 | a quotation keeps its words |
+
+No paragraph was added or removed, so every paragraph number stands.
