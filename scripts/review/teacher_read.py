@@ -105,7 +105,7 @@ TUTOR_ENV = "LU_TEACHER_TUTOR_PATH"
 STARTER_ENV = "LU_TEACHER_STARTER_PATH"
 
 TEACHER_MODEL = "gemini-4-neon"
-# Reads as the teacher only when TEACHER_MODEL wrote or edited the page.
+# Reads only when the writer or editor belongs to TEACHER_MODEL's family.
 STAND_IN_TEACHER_MODEL = "claude-opus-5-6"
 KNOWN_MODELS = frozenset({TEACHER_MODEL, STAND_IN_TEACHER_MODEL})
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -4242,11 +4242,12 @@ def validate_record_data(
     writer_val = raw_writer if isinstance(raw_writer, str) else ""
     editor_val = raw_editor if isinstance(raw_editor, str) else ""
     reviewer_val = raw_reviewer if isinstance(raw_reviewer, str) else ""
+    authors = (("writer", writer_val), ("editor", editor_val))
     if reviewer_val in models:
         reviewer = models[reviewer_val]
         if reviewer["lifecycle"] != "active" or "ukrainian_review" not in reviewer["roles"]:
             faults.append(f"{page}: reviewer {reviewer_val!r} is not active for Ukrainian review")
-        for role, actor in (("writer", writer_val), ("editor", editor_val)):
+        for role, actor in authors:
             if actor in models and models[actor]["family"] == reviewer["family"]:
                 faults.append(f"{page}: reviewer {reviewer_val!r} belongs to the {role}'s family")
 
@@ -4288,22 +4289,21 @@ def validate_record_data(
         faults.append(
             f"{page}: 'model' must be one of {', '.join(sorted(KNOWN_MODELS))}, got {model!r}"
         )
+    elif model not in models or TEACHER_MODEL not in models:
+        faults.append(f"{page}: cannot verify teacher independence without the teacher models in the catalogue")
     else:
         if model == STAND_IN_TEACHER_MODEL and not any(
-            _actor_matches(TEACHER_MODEL, actor) for actor in (writer_val, editor_val)
+            actor in models and models[actor]["family"] == models[TEACHER_MODEL]["family"] for _, actor in authors
         ):
             faults.append(
-                f"{page}: {model!r} may read as the teacher only when {TEACHER_MODEL!r} "
-                "is the recorded writer or editor"
+                f"{page}: {model!r} may read as the teacher only when the writer or editor "
+                f"belongs to {TEACHER_MODEL!r}'s family"
             )
-        if writer_val.strip() and _actor_matches(model, writer_val):
-            faults.append(
-                f"{page}: teacher reader model {model!r} cannot also be the writer ({writer_val!r})"
-            )
-        if editor_val.strip() and _actor_matches(model, editor_val):
-            faults.append(
-                f"{page}: teacher reader model {model!r} cannot also be the editor ({editor_val!r})"
-            )
+        for role, actor in authors:
+            if _actor_matches(model, actor):
+                faults.append(f"{page}: teacher reader model {model!r} cannot also be the {role} ({actor!r})")
+            elif actor in models and models[actor]["family"] == models[model]["family"]:
+                faults.append(f"{page}: teacher reader model {model!r} belongs to the {role}'s family ({actor!r})")
 
     date_val = data.get("date")
     if not isinstance(date_val, str) or not DATE_RE.fullmatch(date_val):
@@ -5710,7 +5710,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_rec = sub.add_parser("record", help="Write a settled teacher-read record under plans/teacher-reads/.")
     p_rec.add_argument("page", help="Canonical page name")
-    p_rec.add_argument("--model", required=True, help="Teacher model name: gemini-4-neon-high, or claude-opus-5-6 when Neon wrote or edited the page")
+    p_rec.add_argument(
+        "--model", required=True,
+        help=f"Use {TEACHER_MODEL}-high, or {STAND_IN_TEACHER_MODEL} when a Google model wrote or edited the page. "
+             "The teacher must be outside both authors' model families.",
+    )
     p_rec.add_argument(
         "--read-fingerprint",
         required=True,

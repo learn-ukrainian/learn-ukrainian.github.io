@@ -103,7 +103,8 @@ the build, and do not commit it before publication.
 
 ## Teacher reading
 
-Gemini Neon reads the finished page as a teacher. When Neon wrote or edited the page, `claude-opus-5-6` gives all its
+The teacher must come from a different model family than both the writer and the editor.
+Gemini Neon normally reads the finished page. When any Google model wrote or edited it, `claude-opus-5-6` gives all its
 teacher readings instead, with the same tutor text and the same briefs
 ([decision](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14800#issuecomment-8111687284)). Opus must
 not have written, edited or committed the page. `changes.md` (A1: `edit-notes.md`) must then name both on lines of their
@@ -118,7 +119,12 @@ Pages still on the pre-check list keep their exemption while unchanged.
 Use the page's checked-in plan for publication. An experimental plan passed with `--plan` must produce the
 same reading packet before you can publish.
 
-**When one reading is enough.** For an A1 lesson, a life or a history lesson, the first teacher reading also counts
+**When one reading is enough.** For a life or history lesson, the publisher still requires a second reading,
+so order and record it before `final_read` even if `check-step` says `skip`. Use the rule below for these pages only when
+`.venv/bin/python -I -m lu_machinery.ops.page_proof --page bio/<slug>` (or `hist/<slug>`) no longer reports
+`teacher_reread` missing for a single clean run.
+
+For an A1 lesson, a life or a history lesson, the first teacher reading also counts
 as the rereading if the assigned teacher read the whole page, every part has an answer for the current text,
 no answer raised a `MUST` and the text has stayed the same. Keep the first reading and its time. You may omit
 `teacher_repairs` and `teacher_reread`. The independent final review still follows the teacher reading.
@@ -134,7 +140,9 @@ the two page versions but does not show which passages the teacher reread.
    ```
 
 2. **Read.** The coordinator gives the briefs to Gemini Neon, which changes no files. For an A1 lesson only the briefs of
-   the parts are used, not the one for the whole page.
+   the parts are used, not the one for the whole page. Before counting a first reading, match the answers to
+   the whole-page brief or to every part that `prepare` produced. The answer alone cannot show whether the teacher read
+   the whole page, one part or only the changes.
 3. **Settle every `MUST`,** a point that is wrong or misleads a learner. Repair it, or decline it with proof; if Neon does not
    accept the proof, ask the coordinator. `COULD` is a matter of taste, and you choose. After a repair, build and prepare
    again, and Neon reads what changed, until nothing wrong is left. Tell the coordinator about each doubt on the plan and
