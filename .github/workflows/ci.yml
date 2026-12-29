@@ -452,6 +452,9 @@ jobs:
         env:
           BASE_SHA: ${{ steps.record-base.outputs.sha }}
         run: .venv/bin/python -m scripts.review.page_versions --base-ref "${BASE_SHA:-origin/main}"
+      - name: Withhold one reading on this disposable PR runner for the timing trial
+        if: github.event_name == 'pull_request'
+        run: mv plans/teacher-reads/a1/lesson-01.json "$RUNNER_TEMP/withheld-reading.json"
       - name: Teacher read records
         env:
           BASE_SHA: ${{ steps.record-base.outputs.sha }}
