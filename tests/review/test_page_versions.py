@@ -1873,3 +1873,587 @@ def test_unclaimed_1_0_without_receipt_refuses_changed_outside_address(tmp_path:
     _commit(tmp_path, "Unreceipted address edit on unclaimed 1.0", "2026-12-27")
     assert versions.check(tmp_path, "HEAD", publication=True)[0]
     assert versions.check(tmp_path, None, publication=True)[0]
+
+
+def _orsha_1_0_fixture(root: Path, *, day: str = "2026-12-27") -> tuple[Path, Path, str, dict[str, str], str]:
+    """Copy real hist/orsha-1514 inputs and promote to a bound 1.0 edition at `day`."""
+    page = "hist/orsha-1514"
+    source_rel = versions.story_source_path(page).relative_to(versions.ROOT)
+    for rel in (
+        source_rel,
+        versions.teacher.record_path(page).relative_to(versions.ROOT),
+        versions.teacher.workflow_path_for_page(page).relative_to(versions.ROOT),
+        Path("site/src/data/source-checks/hist/orsha-1514.json"),
+        Path("site/src/data/language-checks/hist/orsha-1514.json"),
+    ):
+        src = versions.ROOT / rel
+        if src.is_file():
+            _write(root / rel, src.read_text(encoding="utf-8"))
+    for shared in (
+        "site/src/trail-post/shell/TrailPostShell.astro",
+        "site/src/trail-post/shell/StoryReader.astro",
+        "site/src/data/history/eras.json",
+    ):
+        _write(root / shared, "{}")
+    _write(versions.teacher.waiting_path(root), "{}")
+    base_sha = versions.fingerprint(root, page)
+    base_bundle, _ = versions._snapshot(root, page)
+    idx_file = root / versions.INDEX / page / "index.json"
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": page,
+            "selected": {
+                "version": "0.9",
+                "date": "2026-12-26",
+                "change": "Додали дату й номер версії.",
+                "sha256": base_sha,
+            },
+            "kept": [],
+        }),
+    )
+    proof_head = _commit(root, "Initial Orsha 0.9", "2026-12-26")
+    proof_block = {
+        "head": proof_head,
+        "sha256": "b" * 64,
+        "inputs_sha256": versions._binding(base_bundle),
+    }
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": page,
+            "selected": {
+                "version": "1.0",
+                "date": day,
+                "change": "Уточнили опис засідки й додали посилання на джерела про місце битви.",
+                "sha256": base_sha,
+                "proof": proof_block,
+            },
+            "kept": [],
+        }),
+    )
+    v1_commit = _commit(root, "Promote Orsha 1.0", day)
+    return root / source_rel, idx_file, base_sha, proof_block, v1_commit
+
+
+def _monomakh_0_9_fixture(
+    root: Path, *, day: str = "2026-12-26", mutate_source: object = None
+) -> tuple[Path, Path, str, str]:
+    """Copy real bio/monomakh inputs into an isolated 0.9 git fixture."""
+    page = "bio/monomakh"
+    source_rel = versions.story_source_path(page).relative_to(versions.ROOT)
+    for rel in (
+        source_rel,
+        versions.teacher.record_path(page).relative_to(versions.ROOT),
+        versions.teacher.workflow_path_for_page(page).relative_to(versions.ROOT),
+        Path("site/src/data/source-checks/bio/monomakh.json"),
+        Path("site/src/data/language-checks/bio/monomakh.json"),
+        Path("plans/bio-drafts/monomakh/draft.md"),
+    ):
+        src = versions.ROOT / rel
+        if src.is_file():
+            _write(root / rel, src.read_text(encoding="utf-8"))
+    for shared in (
+        "site/src/trail-post/shell/TrailPostShell.astro",
+        "site/src/trail-post/shell/StoryReader.astro",
+        "site/src/data/bio/series.json",
+        "site/src/data/bio/people.json",
+        "site/src/data/bio/timeline.json",
+    ):
+        _write(root / shared, "{}")
+    source_file = root / source_rel
+    if callable(mutate_source):
+        mutate_source(source_file)
+    base_sha = versions.fingerprint(root, page)
+    idx_file = root / versions.INDEX / page / "index.json"
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": page,
+            "selected": {
+                "version": "0.9",
+                "date": day,
+                "change": "Додали дату й номер версії.",
+                "sha256": base_sha,
+            },
+            "kept": [],
+        }),
+    )
+    base_commit = _commit(root, "Initial Monomakh 0.9", day)
+    return source_file, idx_file, base_sha, base_commit
+
+
+def test_link_repair_refuses_invented_receipt_prefix_with_or_without_base(tmp_path: Path) -> None:
+    """Finding receipt-prefix: prepending a fictitious entry before base_sha must fail CI and standalone binding."""
+    page = "hist/orsha-1514"
+    old_url = "https://nmiu.org/events/online/460"
+    new_url = "https://web.archive.org/web/20250501000000/https://nmiu.org/events/online/460"
+    source_file, idx_file, base_sha, proof_block, v1_commit = _orsha_1_0_fixture(tmp_path)
+
+    raw = source_file.read_text(encoding="utf-8")
+    assert old_url in raw
+    _write(source_file, raw.replace(old_url, new_url))
+    new_sha = versions.fingerprint(tmp_path, page)
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": page,
+            "selected": {
+                "version": "1.0",
+                "date": "2026-12-28",
+                "change": "Замінили посилання на музей архівною копією.",
+                "sha256": new_sha,
+                "proof": proof_block,
+            },
+            "kept": [],
+        }),
+    )
+    _write(
+        tmp_path / versions.LINK_REPAIRS / f"{page}.json",
+        json.dumps({
+            "schema": "link-repairs.v1",
+            "page": page,
+            "repairs": [
+                {
+                    "date": "2026-12-27",
+                    "before_sha256": "a" * 64,
+                    "after_sha256": base_sha,
+                    "links": [
+                        {
+                            "old": "https://example.org/unrelated",
+                            "new": "https://web.archive.org/web/20250501000000/https://example.org/unrelated",
+                            "reason": "Fictitious prefix.",
+                        }
+                    ],
+                },
+                {
+                    "date": "2026-12-28",
+                    "before_sha256": base_sha,
+                    "after_sha256": new_sha,
+                    "links": [{"old": old_url, "new": new_url, "reason": "Archived museum link."}],
+                },
+            ],
+        }),
+    )
+    assert versions.check(tmp_path, v1_commit)[0]
+    assert versions.check(tmp_path, None)[0]
+
+
+def test_link_repair_refuses_invented_intermediate_digest_with_and_without_base(tmp_path: Path) -> None:
+    """Finding intermediate-digest: a two-entry chain with an unverified a...a intermediate digest must fail."""
+    page = "hist/orsha-1514"
+    old_url = "https://nmiu.org/events/online/460"
+    may2_url = "https://web.archive.org/web/20250502000000/https://nmiu.org/events/online/460"
+    may1_url = "https://web.archive.org/web/20250501000000/https://nmiu.org/events/online/460"
+    source_file, idx_file, base_sha, proof_block, v1_commit = _orsha_1_0_fixture(tmp_path)
+
+    raw = source_file.read_text(encoding="utf-8")
+    assert old_url in raw
+    _write(source_file, raw.replace(old_url, may1_url))
+    new_sha = versions.fingerprint(tmp_path, page)
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": page,
+            "selected": {
+                "version": "1.0",
+                "date": "2026-12-28",
+                "change": "Замінили посилання на музей архівною копією.",
+                "sha256": new_sha,
+                "proof": proof_block,
+            },
+            "kept": [],
+        }),
+    )
+    _write(
+        tmp_path / versions.LINK_REPAIRS / f"{page}.json",
+        json.dumps({
+            "schema": "link-repairs.v1",
+            "page": page,
+            "repairs": [
+                {
+                    "date": "2026-12-28",
+                    "before_sha256": base_sha,
+                    "after_sha256": "a" * 64,
+                    "links": [{"old": old_url, "new": may2_url, "reason": "May 2 archive copy."}],
+                },
+                {
+                    "date": "2026-12-28",
+                    "before_sha256": "a" * 64,
+                    "after_sha256": new_sha,
+                    "links": [{"old": may2_url, "new": may1_url, "reason": "May 1 archive copy."}],
+                },
+            ],
+        }),
+    )
+    assert versions.check(tmp_path, v1_commit)[0]
+    assert versions.check(tmp_path, None)[0]
+
+
+def test_link_repair_refuses_markdown_shaped_visible_anchor_label_in_story_json(tmp_path: Path) -> None:
+    """Finding visible-link-label: StoryReader renders [source](URL) literally, so editing it is visible text."""
+    page = "bio/monomakh"
+    old_url = "http://litopys.org.ua/litop/lit12.htm"
+    new_url = "https://web.archive.org/web/20250501000000/http://litopys.org.ua/litop/lit12.htm"
+    literal_old = f'<a href="{old_url}">[source]({old_url})</a>'
+    literal_both_changed = f'<a href="{new_url}">[source]({new_url})</a>'
+    literal_href_only = f'<a href="{new_url}">[source]({old_url})</a>'
+
+    def inject_literal_label(path: Path) -> None:
+        entry = json.loads(path.read_text(encoding="utf-8"))
+        needle = f'<a href="{old_url}">Махновець</a>'
+        evidence = entry["chapters"][0]["paragraphs"][0]["evidence"]
+        assert needle in evidence
+        entry["chapters"][0]["paragraphs"][0]["evidence"] = evidence.replace(needle, literal_old, 1)
+        _write(path, json.dumps(entry, ensure_ascii=False, indent=2) + "\n")
+
+    source_file, idx_file, base_sha, base_commit = _monomakh_0_9_fixture(tmp_path, mutate_source=inject_literal_label)
+
+    # Replacing both href and the visible [source](URL) label must be refused.
+    entry = json.loads(source_file.read_text(encoding="utf-8"))
+    evidence_orig = entry["chapters"][0]["paragraphs"][0]["evidence"]
+    entry["chapters"][0]["paragraphs"][0]["evidence"] = evidence_orig.replace(literal_old, literal_both_changed, 1)
+    _write(source_file, json.dumps(entry, ensure_ascii=False, indent=2) + "\n")
+    after_both_sha = versions.fingerprint(tmp_path, page)
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": page,
+            "selected": {
+                "version": "0.9",
+                "date": "2026-12-28",
+                "change": "Замінили посилання на літопис архівною копією.",
+                "sha256": after_both_sha,
+            },
+            "kept": [],
+        }),
+    )
+    receipt_file = tmp_path / versions.LINK_REPAIRS / f"{page}.json"
+    _write(
+        receipt_file,
+        json.dumps({
+            "schema": "link-repairs.v1",
+            "page": page,
+            "repairs": [
+                {
+                    "date": "2026-12-28",
+                    "before_sha256": base_sha,
+                    "after_sha256": after_both_sha,
+                    "links": [{"old": old_url, "new": new_url, "reason": "Archived chronicle link."}],
+                }
+            ],
+        }),
+    )
+    assert versions.check(tmp_path, base_commit)[0]
+
+    # Replacing only the href while keeping the visible [source](old_url) text intact passes.
+    entry["chapters"][0]["paragraphs"][0]["evidence"] = evidence_orig.replace(literal_old, literal_href_only, 1)
+    _write(source_file, json.dumps(entry, ensure_ascii=False, indent=2) + "\n")
+    after_href_sha = versions.fingerprint(tmp_path, page)
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": page,
+            "selected": {
+                "version": "0.9",
+                "date": "2026-12-28",
+                "change": "Замінили посилання на літопис архівною копією.",
+                "sha256": after_href_sha,
+            },
+            "kept": [],
+        }),
+    )
+    _write(
+        receipt_file,
+        json.dumps({
+            "schema": "link-repairs.v1",
+            "page": page,
+            "repairs": [
+                {
+                    "date": "2026-12-28",
+                    "before_sha256": base_sha,
+                    "after_sha256": after_href_sha,
+                    "links": [{"old": old_url, "new": new_url, "reason": "Archived chronicle link."}],
+                }
+            ],
+        }),
+    )
+    assert versions.check(tmp_path, base_commit) == ([], 1)
+
+
+@pytest.mark.parametrize(
+    "tampered_rel",
+    [
+        "plans/teacher-reads/bio/monomakh.json",
+        "site/src/data/source-checks/bio/monomakh.json",
+        "site/src/data/language-checks/bio/monomakh.json",
+        "plans/bio-drafts/monomakh/draft.md",
+        "plans/teacher-reads/owner-reads/bio/monomakh.json",
+    ],
+)
+def test_link_repair_at_0_9_refuses_any_changed_protected_proof_record(tmp_path: Path, tampered_rel: str) -> None:
+    """Finding changed-proof-record: altering any publisher-protected record alongside a 0.9 link repair must fail."""
+    page = "bio/monomakh"
+    old_url = "http://litopys.org.ua/litop/lit12.htm"
+    new_url = "https://web.archive.org/web/20250501000000/http://litopys.org.ua/litop/lit12.htm"
+    source_file, idx_file, base_sha, base_commit = _monomakh_0_9_fixture(tmp_path)
+
+    raw = source_file.read_text(encoding="utf-8")
+    assert old_url in raw
+    _write(source_file, raw.replace(old_url, new_url))
+    new_sha = versions.fingerprint(tmp_path, page)
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": page,
+            "selected": {
+                "version": "0.9",
+                "date": "2026-12-28",
+                "change": "Замінили посилання на літопис архівною копією.",
+                "sha256": new_sha,
+            },
+            "kept": [],
+        }),
+    )
+    _write(
+        tmp_path / versions.LINK_REPAIRS / f"{page}.json",
+        json.dumps({
+            "schema": "link-repairs.v1",
+            "page": page,
+            "repairs": [
+                {
+                    "date": "2026-12-28",
+                    "before_sha256": base_sha,
+                    "after_sha256": new_sha,
+                    "links": [{"old": old_url, "new": new_url, "reason": "Archived chronicle link."}],
+                }
+            ],
+        }),
+    )
+    _write(tmp_path / tampered_rel, "{}")
+    assert versions.check(tmp_path, base_commit)[0]
+
+
+def test_link_repair_accepts_receipt_date_and_unchanged_note_without_ordinary_correction_gate(
+    tmp_path: Path,
+) -> None:
+    """Finding repair-date: a verified repair uses its receipt date and bypasses ordinary correction date/note gates."""
+    # Case 1 (Orsha 1.0): equal edition date 2026-12-27 checked on a later day (2026-12-29) with a fresh note.
+    orsha_root = tmp_path / "orsha"
+    page = "hist/orsha-1514"
+    old_url = "https://nmiu.org/events/online/460"
+    new_url = "https://web.archive.org/web/20250501000000/https://nmiu.org/events/online/460"
+    source_file, idx_file, base_sha, proof_block, v1_commit = _orsha_1_0_fixture(orsha_root, day="2026-12-27")
+
+    _write(source_file, source_file.read_text(encoding="utf-8").replace(old_url, new_url))
+    new_sha = versions.fingerprint(orsha_root, page)
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": page,
+            "selected": {
+                "version": "1.0",
+                "date": "2026-12-27",
+                "change": "Замінили посилання на музей архівною копією.",
+                "sha256": new_sha,
+                "proof": proof_block,
+            },
+            "kept": [],
+        }),
+    )
+    receipt_file = orsha_root / versions.LINK_REPAIRS / f"{page}.json"
+    _write(
+        receipt_file,
+        json.dumps({
+            "schema": "link-repairs.v1",
+            "page": page,
+            "repairs": [
+                {
+                    "date": "2026-12-27",
+                    "before_sha256": base_sha,
+                    "after_sha256": new_sha,
+                    "links": [{"old": old_url, "new": new_url, "reason": "Archived museum link."}],
+                }
+            ],
+        }),
+    )
+    _commit(orsha_root, "Repair Orsha link on later commit day", "2026-12-29")
+    assert versions.check(orsha_root, v1_commit) == ([], 1)
+    assert versions.is_restored_edition(orsha_root, page, v1_commit) is False
+
+    # Case 2 (Monomakh 0.9): later repair date keeping the original change sentence.
+    mono_root = tmp_path / "monomakh"
+    mono_page = "bio/monomakh"
+    mono_old = "http://litopys.org.ua/litop/lit12.htm"
+    mono_new = "https://web.archive.org/web/20250501000000/http://litopys.org.ua/litop/lit12.htm"
+    m_source, m_idx, m_base_sha, m_base_commit = _monomakh_0_9_fixture(mono_root, day="2026-12-26")
+    _write(m_source, m_source.read_text(encoding="utf-8").replace(mono_old, mono_new))
+    m_new_sha = versions.fingerprint(mono_root, mono_page)
+    _write(
+        m_idx,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": mono_page,
+            "selected": {
+                "version": "0.9",
+                "date": "2026-12-28",
+                "change": "Додали дату й номер версії.",
+                "sha256": m_new_sha,
+            },
+            "kept": [],
+        }),
+    )
+    m_receipt = mono_root / versions.LINK_REPAIRS / f"{mono_page}.json"
+    _write(
+        m_receipt,
+        json.dumps({
+            "schema": "link-repairs.v1",
+            "page": mono_page,
+            "repairs": [
+                {
+                    "date": "2026-12-28",
+                    "before_sha256": m_base_sha,
+                    "after_sha256": m_new_sha,
+                    "links": [{"old": mono_old, "new": mono_new, "reason": "Archived chronicle link."}],
+                }
+            ],
+        }),
+    )
+    assert versions.check(mono_root, m_base_commit) == ([], 1)
+
+    # Bounds still hold: date earlier than prior edition date or mismatched with receipt must fail.
+    for bad_date, bad_receipt_date in (("2026-12-25", "2026-12-25"), ("2026-12-27", "2026-12-28")):
+        _write(
+            m_idx,
+            json.dumps({
+                "schema": "page-versions.v1",
+                "page": mono_page,
+                "selected": {
+                    "version": "0.9",
+                    "date": bad_date,
+                    "change": "Замінили посилання на літопис архівною копією.",
+                    "sha256": m_new_sha,
+                },
+                "kept": [],
+            }),
+        )
+        _write(
+            m_receipt,
+            json.dumps({
+                "schema": "link-repairs.v1",
+                "page": mono_page,
+                "repairs": [
+                    {
+                        "date": bad_receipt_date,
+                        "before_sha256": m_base_sha,
+                        "after_sha256": m_new_sha,
+                        "links": [{"old": mono_old, "new": mono_new, "reason": "Archived chronicle link."}],
+                    }
+                ],
+            }),
+        )
+        assert versions.check(mono_root, m_base_commit)[0]
+
+
+def test_link_repair_allows_multi_link_entry_sequential_landed_chain_address_field_and_a1_markdown(
+    tmp_path: Path,
+) -> None:
+    """Positive contract: one entry may repair multiple URLs, sequential landed repairs pass without a base,
+    story JSON permits address-by-name fields (not bare Markdown), and A1 lesson.ts permits Markdown links."""
+    # 1) Sequential two-PR landed link repairs on Orsha 1.0 pass with base and without base,
+    #    and a single entry may list two addresses.
+    orsha_root = tmp_path / "orsha"
+    page = "hist/orsha-1514"
+    url_1 = "https://nmiu.org/events/online/460"
+    new_1 = "https://web.archive.org/web/20250501000000/https://nmiu.org/events/online/460"
+    url_2 = "https://cyfrowe.mnw.pl/pl/zbiory/454411"
+    new_2 = "https://web.archive.org/web/20250501000000/https://cyfrowe.mnw.pl/pl/zbiory/454411"
+    source_file, idx_file, sha_0, proof_block, commit_0 = _orsha_1_0_fixture(orsha_root)
+
+    _write(source_file, source_file.read_text(encoding="utf-8").replace(url_1, new_1))
+    sha_1 = versions.fingerprint(orsha_root, page)
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": page,
+            "selected": {
+                "version": "1.0",
+                "date": "2026-12-27",
+                "change": "First link repair.",
+                "sha256": sha_1,
+                "proof": proof_block,
+            },
+            "kept": [],
+        }),
+    )
+    e1 = {
+        "date": "2026-12-27",
+        "before_sha256": sha_0,
+        "after_sha256": sha_1,
+        "links": [{"old": url_1, "new": new_1, "reason": "Archived museum link."}],
+    }
+    receipt_file = orsha_root / versions.LINK_REPAIRS / f"{page}.json"
+    _write(receipt_file, json.dumps({"schema": "link-repairs.v1", "page": page, "repairs": [e1]}))
+    assert versions.check(orsha_root, commit_0) == ([], 1)
+    commit_1 = _commit(orsha_root, "First landed link repair", "2026-12-27")
+
+    _write(source_file, source_file.read_text(encoding="utf-8").replace(url_2, new_2))
+    sha_2 = versions.fingerprint(orsha_root, page)
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": page,
+            "selected": {
+                "version": "1.0",
+                "date": "2026-12-28",
+                "change": "Second link repair.",
+                "sha256": sha_2,
+                "proof": proof_block,
+            },
+            "kept": [],
+        }),
+    )
+    e2 = {
+        "date": "2026-12-28",
+        "before_sha256": sha_1,
+        "after_sha256": sha_2,
+        "links": [{"old": url_2, "new": new_2, "reason": "Archived second museum link."}],
+    }
+    _write(receipt_file, json.dumps({"schema": "link-repairs.v1", "page": page, "repairs": [e1, e2]}))
+    assert versions.check(orsha_root, commit_1) == ([], 1)
+    assert versions.check(orsha_root, None) == ([], 1)
+    _commit(orsha_root, "Second landed link repair", "2026-12-28")
+    assert versions.check(orsha_root, "HEAD") == ([], 1)
+    assert versions.check(orsha_root, None) == ([], 1)
+
+    # 2) Story JSON allows address-by-name fields ("url") and refuses bare Markdown in non-address fields.
+    old_a, new_a = "https://example.org/a", "https://web.archive.org/web/20250501000000/https://example.org/a"
+    old_b, new_b = "https://example.org/b", "https://web.archive.org/web/20250501000000/https://example.org/b"
+    entry_both = {
+        "links": [
+            {"old": old_a, "new": new_a, "reason": "Dead."},
+            {"old": old_b, "new": new_b, "reason": "Dead."},
+        ]
+    }
+    prior_json = json.dumps({"published": True, "url": old_a, "sources": [{"body": [f'<a href="{old_b}">B</a>']}]}).encode()
+    good_json = json.dumps({"published": True, "url": new_a, "sources": [{"body": [f'<a href="{new_b}">B</a>']}]}).encode()
+    assert versions._link_repair_content_only("bio/story", prior_json, good_json, entry_both) is True
+    md_prior = json.dumps({"published": True, "sources": [{"body": [f"[label]({old_a})"]}]}).encode()
+    md_after = json.dumps({"published": True, "sources": [{"body": [f"[label]({new_a})"]}]}).encode()
+    assert versions._link_repair_content_only("bio/story", md_prior, md_after, {"links": [entry_both["links"][0]]}) is False
+
+    # 3) A1 lesson.ts renders Markdown links, so replacing [text](URL) in lesson.ts succeeds.
+    ts_before = f"export const p = 'See [museum]({old_a}).';\n".encode()
+    ts_after = f"export const p = 'See [museum]({new_a}).';\n".encode()
+    assert versions._link_repair_content_only("a1/lesson-01", ts_before, ts_after, {"links": [entry_both["links"][0]]}) is True
