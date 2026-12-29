@@ -651,6 +651,7 @@ Recordings the letter model mishears:
 | Lesson 3, `pryvit-leda.mp3` | `ff4777adcaae` | привіт | привід | 2.2 | A blind listener heard «Приві́т». By 2.2, away 0.36. |
 | Lesson 3, `pryvit-leda.mp3` | `5c1d8b26331b` | привіт | привід | 1.9 | A listening model heard a voiceless [т] in 4 of 4 answers; its controls were right. |
 | Lesson 3, `vira-you-name.mp3` | `616089a8633b` | привіт мене звати | прівіт мене звати | 1.6 | A person heard this recording on 29 December 2026 and accepted it. By 1.6, away 0.11. |
+| Lesson 3, `conversation-lesson-03-photo.mp3` | `27857d50e822` | хто це це віра а це хто це павло а це дмитро ні це не дмитро це іван а де дмитро він там а оксана вона тут | хто це це віра а це хто це павло а е дмир ні це недмитро івн а де дмито він там а оксана вона тут | −2.2 | The model skips letters, but no word is missing. The lines `a-tse-dmytro.mp3`, `ni-tse-ne-dmytro.mp3` and `tse-ivan.mp3` come from the same take, and there it writes «це» each time. The whole file has the same sound, sample for sample: «ц» with 80 to 90 ms of hiss and the vowel after it. |
 | Lesson 3, `vira-nice.mp3` | `8f96fa4859f0` | дуже приємно | дуже приємна | 1.0 | A blind listener heard «Ду́же приє́мно». By 1.0, away 0.08. |
 | Lesson 5, `quiet-nice.mp3` | `3903a76b0d34` | дуже приємно | дуже приємна | 1.4 | A blind listener heard «Ду́же приє́мно». By 1.4, away 0.12. |
 | Lesson 1, `vowel-y.mp3` | `46bc19d38511` | и | ∅ | -2.0 | A blind listener heard «И́». By -2.0, away 0.00. |
