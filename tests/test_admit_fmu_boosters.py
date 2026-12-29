@@ -227,7 +227,8 @@ def test_release_publication_freezes_binary_and_scans_text(tmp_path, synthetic_o
     monkeypatch.setattr(subprocess, "run", send)
     _publish_asset(asset)
     assert calls == [archive]
-    asset.write_text(TOKEN)
-    with pytest.raises(prepublish.PublishBlocked):
-        _publish_asset(asset)
+    text_asset = tmp_path / "unit.txt"
+    text_asset.write_text(TOKEN)
+    with pytest.raises(prepublish.PublishBlocked, match="rule=synthetic-rule"):
+        _publish_asset(text_asset)
     assert calls == [archive]
