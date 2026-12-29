@@ -2548,7 +2548,7 @@ def test_link_repair_refuses_reserialized_story_json(tmp_path: Path, compact: bo
 
 
 def test_link_repair_refuses_escaped_html_address_and_accepts_plain_address(tmp_path: Path) -> None:
-    """Round 3 escaped-html-address: &amp; in story HTML href fails naming the address; a plain address passes."""
+    """Escaped &amp; in story HTML href is refused with the new-version explanation; a plain address passes."""
     page = "hist/kyiv-1240"
     amp_old = (
         "https://resource.history.org.ua/cgi-bin/eiu/history.exe"
@@ -2601,7 +2601,11 @@ def test_link_repair_refuses_escaped_html_address_and_accepts_plain_address(tmp_
     amp_base = apply_repair(amp_root, amp_old, amp_new, 8)
     for base in (amp_base, None):
         errors, count = versions.check(amp_root, base)
-        assert count == 1 and len(errors) == 1 and amp_old in errors[0]
+        assert count == 1 and len(errors) == 1
+        assert amp_old in errors[0]
+        assert "&amp;" in errors[0]
+        assert "new version of the page" in errors[0]
+        assert "publisher" in errors[0]
 
     plain_root = tmp_path / "kyiv_plain"
     plain_base = apply_repair(plain_root, plain_old, plain_new, 3)

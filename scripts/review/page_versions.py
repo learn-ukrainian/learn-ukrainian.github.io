@@ -893,6 +893,11 @@ def _link_only_source(
             if explain_mismatch and (missing := sorted(expected - observed)):
                 seen_olds = {old for old, _ in observed}
                 urls = ", ".join(old if old not in seen_olds else new for old, new in missing)
+                if any("&amp;" in old or "&amp;" in new for old, new in missing):
+                    raise _LinkRepairMismatch(
+                        "an address with &amp; in story HTML needs a new version of the page "
+                        f"until the publisher supports it: {urls}"
+                    )
                 raise _LinkRepairMismatch(f"built HTML link does not match receipt: {urls}")
             return False
     elif not all(_A1_LINK_URL.fullmatch(old) and _A1_LINK_URL.fullmatch(new) for old, new in expected):
