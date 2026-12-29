@@ -470,10 +470,9 @@ def _build_exact_section_titles(ctx) -> str:
     has_summary = False
     for section in ctx.content_outline:
         name = section.get("section") or section.get("title", "")
-        words = section.get("words", 0)
         points = section.get("points", [])
         if name:
-            entry = f"- `## {name}` (~{words} words)"
+            entry = f"- `## {name}`"
             if points:
                 entry += "\n" + "\n".join(f"  - {p}" for p in points)
             titles.append(entry)
@@ -489,7 +488,7 @@ def _build_exact_section_titles(ctx) -> str:
             else "Підсумок — Summary" if (ctx.track.startswith("a1") and ctx.module_num <= 14)
             else "Підсумок"
         )
-        titles.append(f"- `## {summary_heading}` (~150 words) — recap + 3-4 self-check questions")
+        titles.append(f"- `## {summary_heading}` — recap + 3-4 self-check questions")
 
     return (
         "## REQUIRED H2 Sections and Points (MANDATORY)\n\n"
@@ -572,22 +571,21 @@ def _get_writing_tone(track: str, module_num: int) -> str:
     if base == "a1" and module_num <= 4:
         return (
             "Be concise — students know nothing yet. Short, clear explanations. "
-            "Every H3 gets {H3_WORD_RANGE} words. The activities do the teaching, not the prose. "
+            "Explain each point and give learners a chance to practice. "
             "Do NOT pad with adjectives, motivational filler, or over-explained phonetics."
         )
     if base == "a1":
         return (
-            "Keep explanations clear and direct. Every H3 gets {H3_WORD_RANGE} words. "
+            "Keep explanations clear and direct. "
             "Avoid verbose prose — students are beginners. Focus on practical examples over theory."
         )
     if base == "a2":
         return (
-            "Write clear, practical prose. Every H3 gets {H3_WORD_RANGE} words. "
+            "Write clear, practical prose. "
             "Focus on examples and usage patterns. Avoid unnecessary theory or padding."
         )
     return (
-        "Every concept gets dedicated depth. Every H3 gets {H3_WORD_RANGE} words. "
-        "This is how you hit the target."
+        "Explain each concept with worked examples and aligned practice."
     )
 
 
@@ -677,8 +675,7 @@ def _get_writing_style(ctx) -> str:
 def get_structural_rules(track: str, module_num: int) -> str:
     """Return level-appropriate content structure rules for content phase.
 
-    Early A1 cannot meet B1+ structural depth expectations (80-100 words per H3,
-    4-part concept blocks, 5+ format variety). This function returns rules
+    The level determines how much scaffolding the learner needs. These rules are
     calibrated to the student's level.
     """
     base = track.split("-")[0]
@@ -694,9 +691,8 @@ def get_structural_rules(track: str, module_num: int) -> str:
             "1. **Introduce** the letter/concept (1-2 sentences)\n"
             "2. **Show** it in words and context (examples, video embed)\n"
             "3. **Practice tip** (what to listen for, what to try)\n\n"
-            "Minimum **30-50 words per H3 block**. Quality over quantity at this stage.\n\n"
             "### Rule 3: Presentation Consistency\n\n"
-            "All letters in a group: SAME format, SAME depth (±30%), SAME example count (±1).\n\n"
+            "All letters in a group: SAME format, comparable explanation, SAME example count (±1).\n\n"
             "### Rule 4: Example Variety\n\n"
             "No minimum format variety requirement for M1-M4 (letter-focused modules). "
             "Use whatever format best teaches the letter: word lists, audio examples, "
@@ -712,9 +708,8 @@ def get_structural_rules(track: str, module_num: int) -> str:
             "1. **Introduction/explanation** (1-2 sentences)\n"
             "2. **2+ example words or phrases** in context\n"
             "3. **Practice tip** — how to remember or use this\n\n"
-            "Minimum **40-60 words per H3 block**.\n\n"
             "### Rule 3: Presentation Consistency\n\n"
-            "All items in a category: SAME format, SAME depth (±25%), SAME example count (±1).\n\n"
+            "All items in a category: SAME format, comparable explanation, SAME example count (±1).\n\n"
             "### Rule 4: Example Variety\n\n"
             "Use at least **3 different formats** across the module: "
             "word lists, tables, inline examples, callout boxes."
@@ -730,9 +725,8 @@ def get_structural_rules(track: str, module_num: int) -> str:
             "2. **How it works** (formation rules, patterns)\n"
             "3. **2+ example sentences** in context\n"
             "4. **Usage note** — when/why a speaker uses this form\n\n"
-            "Minimum **60-80 words per H3 block**.\n\n"
             "### Rule 3: Presentation Consistency\n\n"
-            "All items in a category: SAME format, SAME depth (±20%), SAME example count (±1).\n\n"
+            "All items in a category: SAME format, comparable explanation, SAME example count (±1).\n\n"
             "### Rule 4: Example Variety\n\n"
             "FORBIDDEN: 5+ consecutive examples in the same format. "
             "Use at least **3 different formats**: standalone examples, comparison tables, "
@@ -749,9 +743,8 @@ def get_structural_rules(track: str, module_num: int) -> str:
             "2. **How it works** (formation rules, patterns, grammatical function)\n"
             "3. **2+ example sentences** in context (not isolated words)\n"
             "4. **Usage note** — when/why a speaker uses this form\n\n"
-            "Minimum **60-80 words per H3 block**. A 20-word table row is NOT a lesson.\n\n"
             "### Rule 3: Presentation Consistency\n\n"
-            "All items in a category: SAME format, SAME depth (±20%), SAME example count (±1).\n\n"
+            "All items in a category: SAME format, comparable explanation, SAME example count (±1).\n\n"
             "### Rule 4: Example Variety\n\n"
             "FORBIDDEN: 5+ consecutive examples in the same format. Mix at least **4 different formats** "
             "across sections: standalone examples, comparison tables, inline examples, "
@@ -760,23 +753,21 @@ def get_structural_rules(track: str, module_num: int) -> str:
     else:
         # B1+ — full structural rules (moved from hardcoded template)
         return (
-            "### Rule 1: Every Concept Gets Dedicated Depth (CRITICAL — #1 word count lever)\n\n"
+            "### Rule 1: Every Concept Gets Dedicated Depth\n\n"
             "When an H2 section teaches multiple items in a category, each item (or logical group "
             "of closely related items) MUST get its own `### H3` subsection with dedicated depth.\n\n"
             "**Grouping rule:** Closely related items that form a single system (e.g., "
             "masculine/feminine/neuter endings of the same paradigm) MAY share one H3 — but that "
             "H3 must then cover ALL items with equal depth. Independent concepts MUST get separate H3s.\n\n"
-            "**Count the items from the plan/outline.** Each concept without dedicated depth = ~100 missing words.\n\n"
+            "**Count the items from the plan/outline.** Teach every item with a clear explanation and an example.\n\n"
             "### Rule 2: Depth Over Compression\n\n"
             "Each H3 concept block MUST contain ALL of these:\n\n"
             "1. **Definition/explanation** (2+ sentences)\n"
             "2. **How it works** (formation rules, patterns, grammatical function)\n"
             "3. **2+ example sentences** in context (not isolated words)\n"
             "4. **Usage note** — when/why a speaker uses this form\n\n"
-            "Minimum **80-100 words per H3 block**. A 20-word table row is NOT a lesson.\n\n"
             "### Rule 3: Presentation Consistency\n\n"
-            "All items in a category: SAME format, SAME depth (±20%), SAME example count (±1).\n\n"
-            "❌ Item A gets 150 words, Item B gets 40 words for equal-weight concepts\n"
+            "All items in a category: SAME format, comparable explanation, SAME example count (±1).\n\n"
             "✅ All items follow identical pattern: definition → formation → examples → usage note\n\n"
             "### Rule 4: Example Variety\n\n"
             "FORBIDDEN: 5+ consecutive examples in the same format (bullet lists, `_Приклад:_` blocks, "
@@ -792,19 +783,6 @@ def get_structural_rules(track: str, module_num: int) -> str:
         )
 
 
-def get_h3_word_range(track: str, module_num: int) -> str:
-    """Return the H3 word range string for the content template."""
-    base = track.split("-")[0]
-    if base == "a1" and module_num <= 3:
-        return "30-50"
-    elif base == "a1" and module_num <= 14:
-        return "40-60"
-    elif base == "a1" or base == "a2":
-        return "60-80"
-    else:
-        return "80-100+"
-
-
 def get_expansion_method(track: str, module_num: int) -> str:
     """Return level-appropriate expansion guidance for content phase."""
     base = track.split("-")[0]
@@ -815,7 +793,7 @@ def get_expansion_method(track: str, module_num: int) -> str:
             "2. **Give 2-3 example words** the student can decode\n"
             "3. **Add a practice tip** (what to listen for, mouth position)\n"
             "4. **Connect to something familiar** (English sound comparison)\n\n"
-            "**If a section is still under target:** Add more example words, "
+            "**If a learner needs more explanation:** Add more example words, "
             "a `[!tip]` with pronunciation advice, or a comparison between similar-sounding letters."
         )
     elif base == "a1" and module_num <= 14:
@@ -825,7 +803,7 @@ def get_expansion_method(track: str, module_num: int) -> str:
             "2. **Give 2+ examples** with English translations\n"
             "3. **Add a practice tip** or memory aid\n"
             "4. **Connect to real life** (when would a learner encounter this?)\n\n"
-            "**If a section is still under target:** Add a `[!tip]` with a common mistake, "
+            "**If a learner needs more explanation:** Add a `[!tip]` with a common mistake, "
             "a comparison table, or more example words with translations."
         )
     elif base in ("a1", "a2"):
@@ -836,7 +814,7 @@ def get_expansion_method(track: str, module_num: int) -> str:
             "3. **Give 2+ examples** in full sentences with context\n"
             "4. **Add a comparison** (table, before/after, correct vs incorrect)\n"
             "5. **Connect to real life** (when would a Ukrainian speaker use this?)\n\n"
-            "**If a section is still under target:** Add a `[!warning]` with a common mistake, "
+            "**If a learner needs more explanation:** Add a `[!warning]` with a common mistake, "
             "a `[!culture]` connecting to Ukrainian culture, or a mini-dialogue."
         )
     else:
@@ -848,14 +826,11 @@ def get_expansion_method(track: str, module_num: int) -> str:
             "3. **Give 2+ examples** in full sentences with context\n"
             "4. **Add a comparison** (table, before/after, correct vs incorrect)\n"
             "5. **Connect to real life** (when would a Ukrainian speaker use this?)\n\n"
-            "**If a section is still under its Write Minimum after this, add:**\n"
+            "**When a teaching point needs clarification, choose a relevant example:**\n"
             "- A `[!warning]` with a common mistake and correct alternative\n"
             "- A `[!culture]` or `[!quote]` connecting to Ukrainian culture\n"
             "- A mini-dialogue showing the concept in conversation\n"
             "- A comparison table or mermaid flowchart\n\n"
-            "**The math:** If your H2 teaches 5 concepts × 100 words each = 500 words. "
-            "Add an intro paragraph (50w) + 2 callouts (60w each) + a comparison table (80w) "
-            "= **750 words** for that section. This is how you hit big targets."
         )
 
 
@@ -902,7 +877,7 @@ WORKBOOK_ONLY_TYPES: set[str] = {
 ACTIVITY_CONFIGS: dict[str, dict[str, str]] = {
     # =====================================================================
     # A1 — Decoding + Recognition (10 total: 4 inline + 6 workbook)
-    # 1200-word modules, alphabet + first words + basic phrases
+    # alphabet + first words + basic phrases
     # =====================================================================
     "a1": {
         "TOTAL_TARGET": "10",
@@ -942,7 +917,7 @@ ACTIVITY_CONFIGS: dict[str, dict[str, str]] = {
     },
     # =====================================================================
     # A2 — Transformation + Basic Production (12 total: 4 inline + 8 workbook)
-    # 2000-word modules, case drills, verb conjugation, basic dialogues
+    # case drills, verb conjugation, basic dialogues
     # =====================================================================
     "a2": {
         "TOTAL_TARGET": "12",
@@ -982,7 +957,7 @@ ACTIVITY_CONFIGS: dict[str, dict[str, str]] = {
     },
     # =====================================================================
     # B1 — Production + Analysis (16 total: 5 inline + 11 workbook)
-    # 4000-word modules, full case system, aspect, motion verbs
+    # full case system, aspect, motion verbs
     # =====================================================================
     "b1-core": {
         "TOTAL_TARGET": "16",
@@ -1002,7 +977,7 @@ ACTIVITY_CONFIGS: dict[str, dict[str, str]] = {
     },
     # =====================================================================
     # B2 — Register + Translation (16 total: 5 inline + 11 workbook)
-    # 4000-word modules, stylistic awareness, formal/informal
+    # stylistic awareness, formal/informal
     # =====================================================================
     "b2": {
         "TOTAL_TARGET": "16",
@@ -1022,7 +997,7 @@ ACTIVITY_CONFIGS: dict[str, dict[str, str]] = {
     },
     # =====================================================================
     # C1 — Stylistics + Sophisticated Production (16 total: 5 inline + 11 workbook)
-    # 4000-word modules, academic register, literary features, morphology
+    # academic register, literary features, morphology
     # =====================================================================
     "c1-core": {
         "TOTAL_TARGET": "16",
@@ -1042,7 +1017,7 @@ ACTIVITY_CONFIGS: dict[str, dict[str, str]] = {
     },
     # =====================================================================
     # C2 — Mastery: Language-analytical (12 total: 4 inline + 8 workbook)
-    # 5000-word modules, near-native mastery, rare constructions
+    # near-native mastery, rare constructions
     # Seminar-like but still about LANGUAGE mastery.
     # =====================================================================
     "c2": {
@@ -1063,7 +1038,7 @@ ACTIVITY_CONFIGS: dict[str, dict[str, str]] = {
     },
     # =====================================================================
     # SEMINAR TRACKS (HIST, BIO, LIT, ISTORIO) — 10 total: 3 inline + 7 workbook
-    # 5000-word modules, primary source engagement, scholarly discourse
+    # primary source engagement, scholarly discourse
     # Content-focused. Language is a tool, not the subject.
     # =====================================================================
     "hist": {
