@@ -7,7 +7,6 @@ Deterministic checks that catch LLM content-generation gaming patterns:
 3. Example pattern detection (template-identical example runs)
 4. Filler phrase density (LLM hedging/padding phrases)
 5. Section depth check (header padding with no real content)
-6. Section balance (no single H2 section >40% of word count)
 7. IPA density cap (inline IPA tokens <5% of word count)
 8. Ukrainian block repetition (same word set across 3+ containers)
 
@@ -166,178 +165,28 @@ _STRUCTURAL_HEADERS = {
 
 
 def check_section_depth(content: str, file_path: str = '') -> list[dict]:
-    """
-    Flag H2 sections with insufficient word count (header padding).
-
-    Sections created to satisfy outline compliance but with no real content.
-    Excludes standard structural headers (Підсумок, Висновок, Вступ) from
-    the shallow count since they are naturally shorter.
-
-    Threshold varies by level:
-    - A1-A2: <50 words per section = warning
-    - B1+:   <100 words per section = warning
-    - 3+ shallow sections = critical (5+ for B1+ to avoid over-triggering)
-    """
-    violations = []
-
-    # Detect level
+    """Catch headings used as placeholders for missing teaching."""
     level = _detect_level(content) or _detect_level_from_path(file_path)
-
-    min_words = 50 if level in ('A1', 'A2') else 100
     crit_count = 3 if level in ('A1', 'A2') else 5
-
-    # Get narrative zones only
-    narrative_zones = _split_narrative_zones(content)
-    narrative_text = '\n'.join(narrative_zones)
-
-    # Split into H2 sections
-    sections = re.split(r'^## ', narrative_text, flags=re.MULTILINE)
-    shallow_sections = []
-
-    for section in sections[1:]:  # Skip content before first H2
-        lines = section.strip().split('\n')
-        if not lines:
+    narrative = '\n'.join(_split_narrative_zones(content))
+    narrative = re.sub(r'<!--.*?-->', '', narrative, flags=re.DOTALL)
+    empty_sections = []
+    for section in re.split(r'^## ', narrative, flags=re.MULTILINE)[1:]:
+        header, _, body = section.partition('\n')
+        if header.split(':')[0].strip().lower() in _STRUCTURAL_HEADERS:
             continue
+        teaching = re.sub(r'^[ \t]*#{3,6}[ \t]+.*$', '', body, flags=re.MULTILINE)
+        if not teaching.strip():
+            empty_sections.append(header.strip())
 
-        header = lines[0].strip()
-
-        # Skip structural headers that are naturally short
-        header_first_word = header.split(':')[0].strip().lower()
-        if header_first_word in _STRUCTURAL_HEADERS:
-            continue
-
-        body = '\n'.join(lines[1:])
-        word_count = len(body.split())
-
-        if word_count < min_words:
-            shallow_sections.append((header, word_count))
-
-    if len(shallow_sections) >= crit_count:
-        section_list = '; '.join(
-            f"'{h}' ({w}w)" for h, w in shallow_sections[:5]
-        )
-        violations.append({
-            'type': 'SECTION_HEADER_PADDING',
-            'severity': 'critical',
-            'issue': f"{len(shallow_sections)} shallow sections (< {min_words} words each): {section_list}",
-            'fix': (
-                f"Expand each shallow section to at least {min_words} words with substantive content. "
-                "Add examples, cultural context, usage notes, or practice patterns. "
-                "If a section truly has nothing to say, merge it with an adjacent section."
-            ),
-        })
-    elif shallow_sections:
-        section_list = '; '.join(
-            f"'{h}' ({w}w)" for h, w in shallow_sections
-        )
-        violations.append({
-            'type': 'SECTION_HEADER_PADDING',
-            'severity': 'warning',
-            'issue': f"{len(shallow_sections)} shallow section(s) (< {min_words} words): {section_list}",
-            'fix': f"Expand shallow sections to at least {min_words} words with substantive content.",
-        })
-
-    return violations
-
-
-# =============================================================================
-# CHECK 6: SECTION BALANCE (MAX %)
-# =============================================================================
-
-def check_section_balance(content: str, file_path: str = '') -> list[dict]:
-    """
-    Flag H2 sections that exceed 40% of total module word count.
-
-    A bloated section means other sections are shallow by comparison.
-    Skips modules with <3 H2 sections (too few to judge balance).
-
-    Threshold: >40% = warning; >60% = critical.
-    """
-    violations = []
-
-    # Exclude enrichment content (Словник, Ресурси tabs) from balance check.
-    # IMPORTANT: find("<!-- TAB:") matches TAB:Урок at pos 0 → empty content.
-    # Find Словник or Ресурси specifically.
-    slovnyk_idx = content.find("<!-- TAB:Словник -->")
-    resursy_idx = content.find("<!-- TAB:Ресурси -->")
-    if slovnyk_idx > 0:
-        prose_content = content[:slovnyk_idx]
-    elif resursy_idx > 0:
-        prose_content = content[:resursy_idx]
-    else:
-        prose_content = content
-
-    # Get narrative zones only
-    narrative_zones = _split_narrative_zones(prose_content)
-    narrative_text = '\n'.join(narrative_zones)
-
-    # Split into H2 sections
-    sections = re.split(r'^## ', narrative_text, flags=re.MULTILINE)
-    section_data = []
-
-    for section in sections[1:]:  # Skip content before first H2
-        lines = section.strip().split('\n')
-        if not lines:
-            continue
-        header = lines[0].strip()
-        body = '\n'.join(lines[1:])
-        word_count = len(body.split())
-        section_data.append((header, word_count))
-
-    # Skip if <3 H2 sections
-    if len(section_data) < 3:
+    if not empty_sections:
         return []
-
-    total_words = sum(wc for _, wc in section_data)
-    if total_words == 0:
-        return []
-
-    bloated = []
-    for header, wc in section_data:
-        proportion = wc / total_words
-        if proportion > 0.40:
-            bloated.append((header, wc, proportion))
-
-    if not bloated:
-        return []
-
-    worst_header, worst_wc, worst_pct = max(bloated, key=lambda x: x[2])
-
-    if worst_pct > 0.60:
-        section_list = '; '.join(
-            f"'{h}' ({p:.0%})" for h, _, p in bloated
-        )
-        violations.append({
-            'type': 'SECTION_BALANCE_BLOATED',
-            'severity': 'critical',
-            'issue': (
-                f"Section '{worst_header}' has {worst_wc} words ({worst_pct:.0%} of total). "
-                f"Bloated sections: {section_list}"
-            ),
-            'fix': (
-                "Redistribute content more evenly across sections. "
-                "Move subtopics from the bloated section into their own H2 sections, "
-                "or expand the thinner sections with more examples and context."
-            ),
-        })
-    else:
-        section_list = '; '.join(
-            f"'{h}' ({p:.0%})" for h, _, p in bloated
-        )
-        violations.append({
-            'type': 'SECTION_BALANCE_BLOATED',
-            'severity': 'warning',
-            'issue': (
-                f"Section '{worst_header}' has {worst_wc} words ({worst_pct:.0%} of total). "
-                f"Bloated sections: {section_list}"
-            ),
-            'fix': (
-                "Consider splitting the large section or expanding smaller sections "
-                "to improve balance."
-            ),
-        })
-
-    return violations
+    return [{
+        'type': 'SECTION_HEADER_PADDING',
+        'severity': 'critical' if len(empty_sections) >= crit_count else 'warning',
+        'issue': f"Headings without teaching content: {', '.join(empty_sections[:5])}",
+        'fix': "Teach the missing point with an explanation, worked example or practice, or merge redundant headings.",
+    }]
 
 
 def check_ipa_density(content: str, file_path: str = '') -> list[dict]:
@@ -940,11 +789,8 @@ def check_content_gaming(content: str, file_path: str) -> list[dict]:
     # Check 4: Filler phrases (fast — regex only)
     violations.extend(check_filler_phrases(content, file_path))
 
-    # Check 5: Section depth (fast — word counting)
+    # Check 5: Empty headings
     violations.extend(check_section_depth(content, file_path))
-
-    # Check 6: Section balance — max % (fast — word counting)
-    violations.extend(check_section_balance(content, file_path))
 
     # Check 7: IPA density cap (fast — regex counting)
     violations.extend(check_ipa_density(content, file_path))

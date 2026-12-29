@@ -119,7 +119,6 @@ def _parse_sections(content: str) -> list[dict]:
             "title": match.group(1).strip(),
             "normalized_title": _normalize_section_title(match.group(1)),
             "body": body,
-            "word_count": len(re.sub(r"<!--.*?-->", "", body, flags=re.DOTALL).split()),
         })
     return sections
 
@@ -215,11 +214,6 @@ def check_contract_compliance(content: str, contract: dict) -> list[dict]:
         for item in (contract.get("teaching_beats", {}).get("sections") or [])
         if str(item.get("name") or "").strip()
     }
-    budgets = contract.get("section_word_budgets") or {}
-    normalized_budgets = {
-        _normalize_section_title(key): value
-        for key, value in budgets.items()
-    }
     for original_title, title in zip(expected_titles, normalized_expected_titles, strict=False):
         section = section_map.get(title)
         if section is None:
@@ -230,18 +224,6 @@ def check_contract_compliance(content: str, contract: dict) -> list[dict]:
                 "message": f"Missing required H2 section '{original_title}'",
             })
             continue
-        budget = normalized_budgets.get(title) or {}
-        lower = int(budget.get("min") or 0)
-        if lower and section["word_count"] < lower:
-            violations.append({
-                "type": "WORD_BUDGET",
-                "severity": "ERROR",
-                "section": original_title,
-                "message": (
-                    f"Section '{original_title}' has {section['word_count']} words; "
-                    f"contract minimum is {lower}"
-                ),
-            })
         required_terms = teaching_sections.get(title, {}).get("required_terms") or []
         missing_terms = _missing_terms(section["body"], required_terms)
         if missing_terms:

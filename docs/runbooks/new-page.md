@@ -193,8 +193,16 @@ The final review must name the current one. The model in its title is exactly th
 effort; the Ukrainian check is by any model of the catalogue but the writer. The repairs always follow the first reading. Use each comment's GitHub creation time for its step. CI opens both links.
 Use exact catalogue IDs. The reviewer must be active for Ukrainian review and from a different family than
 both writer and editor. Each checking, repair, publication or owner-reading step must be later than its prerequisites, even within the same minute.
-When no reading of an A1 lesson raised a `MUST` and all were for the current text, `teacher_repairs` and `teacher_reread` keep
-their real times and need not follow the Ukrainian check. Both still follow the first reading and precede the final review.
+When no reading of an A1 lesson raised a `MUST` and all were for the current text, that first reading counts as
+`teacher_reread`: `teacher_repairs` and `teacher_reread` may be omitted (or kept at their real times, not earlier than
+`teacher_read` and before `final_read`), and `ukrainian_check` may precede `teacher_read`. Before ordering a reading or
+closing step, check whether it is needed, already settled for this digest, or ordered too early:
+
+```bash
+.venv/bin/python -m scripts.review.teacher_read check-step <page> --step <step>
+```
+
+The command returns `0` for `run` or `skip` and `1` for `wait` (missing prerequisites).
 
 For A1 recordings, run `.venv/bin/python -m scripts.a1_course.check N --receipts` on the main server.
 The run may come before, between or after the readings of the text, once the final text and the final files exist. It counts
@@ -216,6 +224,13 @@ are listed in `site/scripts/source-check.mjs` and stay valid.
 **A correction of a life or history lesson** owes only the steps that were in force when the page was published
 (`required_since`). For a page published before 26 December 2026 the reading alone is enough: no other times, models or links.
 The dictionary and source checks have their own records and stay necessary.
+
+**Repairing an outside link on a public page** keeps the page's version number and existing proofs when only the
+target address changes (no other text, formatting or proof files change), `site/page-versions/<page>/index.json`
+updates the digest and matches the repair date, and `plans/link-repairs/<page>.json` (`schema: "link-repairs.v1"`)
+appends a receipt entry listing `date`, `before_sha256`, `after_sha256` and `links` (`old`, `new` and `reason`)
+without changing earlier entries. One exception: an address written with `&amp;` in the HTML text of a life or
+history lesson needs a new version of the page until the publisher supports it.
 
 Prepare another reading after changing either size of a picture or the announcement on a life or history lesson.
 The reader sees the scenes, course outline and unit sources when present. The packet includes the A1 plan

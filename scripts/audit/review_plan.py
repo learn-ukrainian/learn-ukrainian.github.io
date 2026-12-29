@@ -34,18 +34,6 @@ GEMINI_MODEL = "gemini-3.1-pro-preview"
 GEMINI_TIMEOUT = 120  # seconds
 
 
-# ---------------------------------------------------------------------------
-# Level config loader
-# ---------------------------------------------------------------------------
-
-def get_level_config(level: str) -> dict:
-    """Load level configuration from audit config."""
-    from audit.config import LEVEL_CONFIG
-    key = level.upper()
-    if key in LEVEL_CONFIG:
-        return LEVEL_CONFIG[key]
-    return {"target_words": 0}
-
 
 # ---------------------------------------------------------------------------
 # Plan loader
@@ -81,7 +69,6 @@ dialogue scenarios, grammar scope creep, and content outline issues.
 
 The following deterministic checks ALREADY run (do NOT duplicate them):
 - Missing required YAML fields
-- Section word budgets summing to < word_target
 - Stress marks (U+0301) in plan text
 - Known Russicism word list
 - Missing apostrophes (м'яч, п'ять, etc.)
@@ -119,8 +106,7 @@ would not say (e.g., "приймати душ" instead of "брати душ")
 
 ## 5. Content Outline
 - Sections that overlap or repeat
-- Word budget distribution that is unreasonable (e.g., 50 words for a \
-complex grammar topic)
+- Objectives without enough explanation, worked examples or aligned practice
 - Missing essential subtopics for the module's theme
 - Points that are vague filler vs. concrete teaching content
 
@@ -128,7 +114,6 @@ complex grammar topic)
 
 ## Level Configuration
 - Level: {level}
-- Word target: {target_words}
 - Phase: {phase}
 
 ## Plan YAML
@@ -165,11 +150,11 @@ Verdict rules:
 
 def build_review_prompt(plan: dict, level: str) -> str:
     """Build the full review prompt for a plan."""
-    level_config = get_level_config(level)
-    plan_yaml = yaml.dump(plan, allow_unicode=True, default_flow_style=False)
+    from audit.loaders import plan_for_prompt
+
+    plan_yaml = yaml.safe_dump(plan_for_prompt(plan), allow_unicode=True, default_flow_style=False)
     return REVIEW_PROMPT_TEMPLATE.format(
         level=level.upper(),
-        target_words=level_config.get("target_words", "unknown"),
         phase=plan.get("phase", "unknown"),
         plan_yaml=plan_yaml,
     )

@@ -182,3 +182,120 @@ These points stay as they were:
 | Final reading: the button of question 6 in the last exercise is called “question 7” for a screen reader | True, but it stops nothing: the right phrase plays. The name is part of the approved text, so it changes with the next edition of the lesson (“question 6” in `lesson.ts`). |
 
 Questions for the owner: none
+
+## Draft of 1.1
+
+| Where | Before | After |
+| --- | --- | --- |
+| In the shop | Andrii: «До́брий день!» then Shop assistant: «До́брий день!» | Shop assistant: «До́брий день!» then Andrii: «До́брий день!» |
+| In the shop and exercise 9 | Shop assistant: «Будь ла́ска.» — Here you are. | Shop assistant: «Ось, будь ла́ска.» — Here you are. (She hands him the bread.) |
+| A friend on the street, before the table | Outside, Andrii meets Mariia. She can smell the bread too. | Just outside the shop, Andrii runs into Mariia. She can smell the bread too. |
+| A friend on the street, after the table | — | Mariia heads towards the bank, and Andrii carries the bread home. |
+| A friend on the street, directions | Там, де банк is literally “there, where the bank is”. | “Там, де банк.” literally means “there, where the bank is”. |
+| Words from this lesson, To use | — | «Ось, будь ла́ска.» — Here you are. |
+| After exercise 15 | — | Friend: «Як спра́ви?» — How are you? You: «До́бре!» — Fine! |
+| Voice credits | Some of the sentences are read by two computer-made voices from Google Gemini, called Leda and Puck. | The conversations and some words and sentences use the computer-made voices Leda and Puck from Google Gemini. Leda reads the shop assistant, Mariia, the friend and the story. Puck reads Andrii and your part. |
+| Anna Ohoiko credit | They come from her pages about … | They come from her free recordings about …, used with credit. |
+| Lingua Libre credit | — | UnconcernedCape recorded “you (informal)” and “you (polite)” for Lingua Libre (CC0 1.0). |
+
+The shop and street tables, the shop practice and the replay after the quiz each offer one recording of the whole conversation. Each individual turn has its own button and comes from the same take. The automatic play buttons use whole recordings of the printed words and phrases.
+
+## Rework of 28 December around two new conversations
+
+The owner decided the new conversations. The lesson was reworked as one whole, so this table names what changed and why; the old text stands in the history of `lesson.ts`.
+
+| Where | Before | After | Why |
+| --- | --- | --- | --- |
+| Opening | A loaf of bread; “On his way home he runs into a friend.” | Bread and juice; Mariia is looking for their friend Olha. | Follows from the scenes. |
+| In the shop | «Хліб, будь ла́ска.» — «Ось, будь ла́ска.» | «Це все?» — «І сік.» — «Ось хліб, а ось сік.» | The new conversation. |
+| In the shop, on the street, “How are you?” | The whole conversation first, notes after it | Every line in the story with its button and meaning, then the whole conversation | First the pieces, then the whole. |
+| Tables of the conversations | Line and English | Line and what the person does | The English stands beside each line just before; exercise 9 has it too. |
+| **і** | “If Andrii wants juice too, he can say …” | Taught where Andrii says «І сік.», with **ма́ма і та́то** | Lesson 2 promised the word for “Mum and Dad” in lesson 4. |
+| **ось** | Not explained | Taught with «Ось хліб, а ось сік.» and in the list to recognise | A new word of the scene. |
+| On the street | Mariia smells the bread and asks for the shop | Mariia looks for Olha | The new conversation. |
+| “How are you?” after exercise 15 | A conversation after the last exercise | In part 6, before the street | It prepares the street scene. |
+| Part 7 | — | “The whole conversation” | The main text stands alone, after its pieces. |
+| Friends, the passage | «Це Андрі́й, а це Марі́я. … Де Андрі́й? Він там, де магази́н. А де хліб? Хліб тут!» | «Андрі́й і Марі́я — дру́зі. Андрі́й тут. Хліб і сік тут. А Марі́я і О́льга там, де банк.» | The end of the day; і joins, а sets apart. |
+| Exercise 10 | Five phrases | «Це все?» is the sixth | A question the learner hears in shops. |
+| Exercise 11 | How is Mariia? What’s near the shop? | Who is Mariia looking for? Where’s Olha? | The new conversation. |
+| Exercise 12 | Where’s Andrii? Where’s the bread? | What does Andrii have with him? Where are Mariia and Olha? | The new passage. |
+| Exercise 13 | «Де хліб і сік?» | «Ось хліб, а ось сік.» | A line of the shop. |
+| Exercise 15 | Seven questions; Будь ла́ска! as “here you are” | Eight, with «Це все?»; Будь ла́ска! as “please” or “you’re welcome” | The new scene; the meanings that lesson 2 teaches. |
+| Words | «Ось, будь ла́ска.» | «Це все?» and **ось** to recognise | The new conversation. |
+| Voices | Five people, Leda and Puck | Anna Ohoiko, Leda and Puck | One set of voices. |
+
+### After the first reading of the new text
+
+| Where | Before | After | Why |
+| --- | --- | --- | --- |
+| Opening, part 5, exercise 9, word list | До́брий день! is “Good day!” | “Hello!”; the literal meaning stands once, in part 5 | Lesson 1 says “Hello!”, and so does an English speaker in a shop. |
+| Part 1 | “A магази́н is a shop.” | “… is a shop, not a magazine.” | The false friend is clear at once. |
+| Part 3 | voiced and voiceless without an explanation | With б the throat hums, with п it doesn’t | The words are new to most learners. |
+| Part 6 | A small conversation of two people who wave: «Як спра́ви?» — «До́бре!» | The two phrases, explained one by one | Nobody opens with this question without a greeting. |
+| Part 6, part 8, word list | як without a meaning | “how”, before the first question with it | It stands in four questions of the lesson. |
+| End of part 7, part 8 | Andrii goes home; the passage is set at his table | He stays on the street for a moment; Mariia has joined Olha by the bank | тут and там are true for the reader. |
+| Part 8 | The dash in «Андрі́й і Марі́я — дру́зі.» without a word | One sentence explains it | Lessons 1 to 3 have no such dash. |
+| Part 8, before exercise 13 | — | а не is “this, not that” | The exercise uses it. |
+| Sounds | «Як спра́ви?» from the small conversation | Anna Ohoiko’s recording, as in edition 1.0; як is hers too | Her recordings come first. |
+
+### Before the sounds went in
+
+| Where | Before | After | Why |
+| --- | --- | --- | --- |
+| The street, exercise 11 | «Там, де банк.» “Over there, by the bank.” | «Вона́ там, де банк.» “She’s over there, by the bank.” | A full answer to «А де О́льга?»; вона́ is known from lesson 3. The note says “the last three words”. |
+| Tables of the conversations | The button for the whole stands above the lines | It stands below them | First the lines, then the whole. |
+| до́брий, до́бре, магази́н, Будь ла́ска!, суп | Computer voice, or another person | Anna Ohoiko | Her recordings come first. |
+| Sounds of lessons 1 and 2 | Six files played from there | Files of this lesson | The lesson goes online first. |
+| Part 5, the last line | «До поба́чення!» without its English | “Goodbye!” directly after it | Every line has its meaning beside its button. |
+| Part 5 | “… so до́брий друг is a good friend.” | The sentence ends after “good, kind” | No take kept the last г voiced, and part 3 teaches that it stays voiced. |
+| The street, its story, exercise 11 | Mariia looks for Olha | She looks for Vira | The learner knows Vira from lesson 3. О́льга stays in part 2 as the example for ь between two consonants. |
+| The end of the street | «Дя́кую! Бува́й!» «Бува́й!» | «Дя́кую!» | The owner's change. Бува́й! leaves the lesson: the note after the story, a pair of exercise 10, the list to recognise. |
+| Exercise 11, last question | How does Mariia say goodbye? | How does Mariia thank Andrii? Дя́кую! or Будь ла́ска! | She says no goodbye any more. |
+| Part 8, the passage and exercise 12 | А Марі́я і О́льга там, де банк. | А Марі́я і Ві́ра там, де банк. | The same friend. |
+| Credits | “mum”, “dad” | Gone | The page plays neither word alone. |
+
+### For the next edition
+
+The teacher read the finished text twice on 28 December and asked for no repair. These wishes are a matter of taste and wait for the next edition.
+
+| Where | Wish |
+| --- | --- |
+| Part 3 | Colour the consonant that changes in го́лод and хо́лод, плід and пліт, as part 1 colours the new letters. Then it is clear why хо́лод stands under “voiceless” there and under “voiced” in exercise 6. |
+| Part 8 | “Friends together are дру́зі” instead of “The plural is дру́зі”, because по́друга has a plural of its own. |
+| Part 9 | лі́тера as “letter of the alphabet”, as in the plan. пліт is also a wattle fence, its more usual meaning. |
+| Exercise 8 | The label “Word to copy” stands above two words. It belongs to the shared page. |
+| Part 8 | «Як вас зва́ти?» “to an adult stranger”, because a child is asked with тебе́ even as a stranger. |
+| лось | “elk” is British; an American learner says “moose”. |
+| Plan, exercises 4 and 15 | The pairs differ in a vowel or a first letter too; only exercise 5 isolates the soft consonant. |
+| Plan, word lists | рис stands both under the words from earlier lessons and under those to recognise. |
+
+## Draft of 1.2
+
+No word of the text changes. Only the sounds of the two conversations are new: 13 lines and the two whole conversations, each scene recorded in one take.
+
+| Where | Before | After | Why |
+| --- | --- | --- | --- |
+| In the shop | Eight lines and the whole, in which Andrii sounds like two men | A new take | The owner heard it on the public page. Each person now keeps one voice from the first line to the last. |
+| On the street | Five lines and the whole | A new take | The same reason. |
+
+## Draft of 1.3
+
+The Х of the computer voice in «хо́лод» was too weak to hear on a phone. Anna Ohoiko now says both words for Г and Х.
+
+| Where | Before | After | Why |
+| --- | --- | --- | --- |
+| Part 3, the sentence before the table | In each pair of words below, only one consonant changes. | Your throat hums at the start of **го́луб** and stays silent at the start of **хо́лодно**. In **плід** and **пліт**, only the last consonant changes. | го́луб and хо́лодно end differently. The sentence says what to feel. |
+| Part 3, the table | го́лод hunger, хо́лод cold | го́луб pigeon, хо́лодно it’s cold | Two whole recordings by Anna Ohoiko. |
+| Exercise 6 | хо́лод, “cold”, ends in a voiced д. | плід, “fruit”, ends in a voiced д. | плід stands in the table above and pairs with пліт. |
+| Exercise 7, words 1 and 3 | Which word do you hear? го́лод or хо́лод | Which letter does the word begin with? Г or Х | Only the first sound can give the answer. |
+| Exercise 7, instruction | Listen and choose the word you hear. | Listen and choose the letter or the word. | It has both kinds of question. |
+| To recognise | го́лод, хо́лод | хо́лодно | го́луб is in the list already. |
+
+Settled: «хо́лод» from Anna Ohoiko’s podcast (ULP 6-208) stays out, because with a clean start its Х is too short to tell it safely from «го́лод».
+
+The teacher reading of this draft asked for two repairs, both in the guide to handwriting:
+
+| Where | Before | After | Why |
+| --- | --- | --- | --- |
+| Part 4, Г г, how га is joined | The end of the wave runs up to the top of а. | The end of the wave runs up to the top of а. The oval then goes back to the left. | The drawn stroke does both, as after м, л and н. In the picture it touches the oval low on the left, so the first half alone seemed to contradict it. |
+| Part 4, Й й, how йо is joined | The turn to the right at the writing line runs up to the top of о. The curved mark still comes last. | The turn to the right at the writing line runs up to the top of о. The oval then goes back to the left. The curved mark still comes last. | The same reason. |

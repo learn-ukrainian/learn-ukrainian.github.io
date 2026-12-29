@@ -2,6 +2,9 @@
 
 First version: GPT-6.3 Astra (this pull request, #14565). Source pack: PR #14543. Second editor and page: Claude Opus 5.6.
 
+Writer: gpt-6.3-astra
+Editor: claude-opus-5-6
+
 ## Share of the first version kept
 
 | Measure | Result |
@@ -43,4 +46,12 @@ A script compared the two texts in order. The plan of the story is Astra's: the 
 - «Де розходяться свідчення»: twelve points on which the sources part, mostly dates.
 - The page: 3 maps with 27 stops at 15 places, 19 dates, 51 word cards, a list of relatives, a portrait as the cover and 8 more pictures.
 - Two pictures carried the wrong name in the source pack. «Skoropadsky 1721.jpg» is no universal. It is a record of a gift for the Dormition Cathedral of the Kyiv Cave Monastery, with the hetman's own signature. «Корпус келій 2.jpg» shows gravestones inside the warm church, not the building with the cells. The captions say what is in the pictures.
-- `whats_new.published` in the entry is a provisional date. The publishing step sets the real one.
+- The announcement now carries the time the three pages were frozen for review.
+
+## 29 December 2026
+
+The [eight readings of 26 December](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/96f47e873170fea327c7e019ffad6540a8d171d3/plans/teacher-reads/bio/ivan-skoropadskyi.json#L24-L208) document all 30 decisions. The editor made 23 repairs and gave reasons for declining seven suggestions. In order, the readings raised 11, 3, 0, 0, 1, 11, 4 and 0 required points. Commit `aebc39d3ca` settled the last four at 09:17:39 UTC on 26 December. It corrected two definitions, the purpose of the journey to Moscow and the punctuation of three quotations.
+
+The current record pairs the first answer and its 11 decisions with the reading of the frozen page. The earlier plan covered the scenes. The new one also identifies the fact check by its digest. Only the original page fingerprint can use the earlier plan in this record. The linked edition preserves the intermediate readings and the other 19 decisions.
+
+On 28 December, Gemini 4 Neon High compared the five new cards with their sources (hist16-src-skor, 09:38:35–09:42:43 UTC). All five held. The same model read the changed passages (hist16-teach-skor, 10:07:29–10:13:15 UTC). It raised two optional points and no required points. The packet SHA-256 was `045528fd842497771f355fbdde05eadd44e0ca74685bd36f53b696998ba87b97`. The words of the page have stayed the same since that reading.

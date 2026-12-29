@@ -17,14 +17,13 @@ TICKET = "#14882"
 # Older lessons may have the gaps listed here, and a lesson with no gaps left passes with a note to remove its entry.
 KNOWN_GAPS: dict[int, dict[str, int]] = {
     3: {"joined": 5, "voice": 2},
-    4: {"joined": 4, "voice": 7},
     6: {"voice": 3},
 }
 
 # Who speaks in our recordings. A person or a voice without an entry is not judged.
-MEN_VOICES = {"computer-Puck", "computer-dad"}
-WOMEN_VOICES = {"computer-Gacrux", "computer-Leda", "computer-Sulafat", "computer-Zephyr", "computer-olena", "computer-nina", "anna",
-                "halia", "svitlana", "andriana", "female-mezzo-senior-warm"}  # fmt: skip
+MEN_VOICES = {"computer-Achird", "computer-Puck", "computer-Umbriel", "computer-dad"}
+WOMEN_VOICES = {"computer-Achernar", "computer-Aoede", "computer-Autonoe", "computer-Gacrux", "computer-Laomedeia",
+                "computer-Leda", "computer-Sulafat", "computer-Zephyr", "computer-olena", "computer-nina", "anna", "halia", "svitlana", "andriana", "female-mezzo-senior-warm"}  # fmt: skip
 
 
 def _joined(about: dict[str, dict[str, str]]) -> Iterator[tuple[str, str]]:

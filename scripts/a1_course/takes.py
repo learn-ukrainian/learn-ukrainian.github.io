@@ -56,7 +56,8 @@ UNLIKE = -3.0  # for each letter: this is another text
 ODD = -0.5  # for each letter: a listener should hear this line
 FASTEST, SLOWEST = 0.035, 0.30  # seconds for each letter of a line
 CHILDREN = {"Boy", "Girl"}  # a man who plays a boy sounds like a woman, so only a listener can tell
-MEN, WOMEN = {"Puck"}, {"Leda", "Zephyr", "Sulafat", "Gacrux", "Aoede", "Autonoe", "Despina"}  # the voices it was tried on
+MEN = {"Puck", "Achird", "Umbriel"}
+WOMEN = {"Achernar", "Laomedeia", "Leda", "Zephyr", "Sulafat", "Gacrux", "Aoede", "Autonoe", "Despina"}
 # Weights of the pitch and of the 20 numbers of ``colour``: above zero a man speaks, below it a woman. Found by linear
 # discriminant analysis of 407 lines, 139 of them from the lessons, where Puck often reads as high as a woman.
 MANLY = (

@@ -10,7 +10,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from scripts.review import teacher_read as teacher
 from scripts.review.teacher_read import A1_LESSONS_DIR_REL, ROOT, public_pages, story_source_path
@@ -223,7 +223,100 @@ def _proofs(root: Path, page: str) -> tuple[set[Path], set[Path]]:
     return proofs, shared
 
 
-def _snapshot(root: Path, page: str, ref: str | None = None) -> tuple[dict[str, Any], dict[str, bytes]]:
+def _person(value: Any) -> int:
+    if type(value) is not int or value <= 0:
+        raise ValueError("invalid biography person")
+    return value
+
+
+def _life_navigation(root: Path, ref: str | None, person: int, series: dict[str, Any]) -> dict[str, Any]:
+    """Mirror loadPublished and storyNeighbours: only published entries count towards page numbers."""
+    entries = teacher.BIO_DIR_REL
+    if ref:
+        names = _git(root, "ls-tree", "-z", "--name-only", "--end-of-options", ref, "--", f"{entries}/")
+        folders = [Path(name.decode()) for name in names.split(b"\0") if name]
+    else:
+        folders = [path.relative_to(root) for path in _path(root, entries).iterdir()]
+
+    def read(path: Path) -> bytes:
+        return _git(root, "show", f"{ref}:{path}") if ref else _path(root, path).read_bytes()
+
+    published = {}
+    for folder in folders:
+        story = _json(read(folder / "entry.json"))
+        if story.get("published") is False:
+            continue
+        if story.get("published") is not True:
+            raise ValueError("unknown biography publication state")
+        n = _person(story.get("person"))
+        if n in published or not isinstance(story.get("title"), str) or not story["title"].strip():
+            raise ValueError("ambiguous biography entry")
+        published[n] = (folder.name, story)
+
+    order = series.get("order")
+    if not isinstance(order, list) or len({_person(n) for n in order}) != len(order):
+        raise ValueError("invalid biography order")
+    if person not in published or published.keys() - set(order):
+        raise ValueError("missing biography in series")
+    visible = [n for n in order if n in published]
+    i = visible.index(person)
+    neighbours = [(n, published[n][0], published[n][1]["title"]) for n in visible[max(0, i - 1) : i + 2]]
+    after = visible[i + 1] if i + 1 < len(visible) else None
+    navigation: dict[str, Any] = {"number": i + 1, "neighbours": neighbours}
+    if after is not None:
+        # NextPage also shows a thumbnail made from the next life's opening picture.
+        slug, story = published[after]
+        opening = story.get("opening")
+        file = opening.get("file") if isinstance(opening, dict) else None
+        if not isinstance(file, str) or not re.fullmatch("[a-z0-9-]+", file):
+            raise ValueError("missing biography thumbnail source")
+        navigation["thumbnail"] = _sha(read(entries / slug / f"{file}.webp"))
+
+    passages = series.get("passages", [])
+    if not isinstance(passages, list):
+        raise ValueError("invalid biography passages")
+    for passage in passages:
+        if not isinstance(passage, dict):
+            raise ValueError("invalid biography passage")
+        if (_person(passage.get("from")), _person(passage.get("to"))) == (person, after):
+            body = passage.get("body")
+            if "body" in navigation or not isinstance(body, list) or not body or not all(
+                isinstance(s, str) and s for s in body
+            ):
+                raise ValueError("ambiguous biography passage")
+            navigation["body"] = body
+    return navigation
+
+
+def _life_shared(root: Path, page: str, ref: str | None, data: dict[Path, bytes]) -> dict[str, str]:
+    """Only promotion compares the rows for one life. Archives keep their whole-file hashes."""
+    bio = teacher.BIO_DIR_REL.parent
+    people, timeline, series = (bio / name for name in ("people.json", "timeline.json", "series.json"))
+    if not {people, timeline, series} <= data.keys():
+        raise ValueError("missing biography catalog")
+    raw = data.get(story_source_path(page, root).relative_to(root))
+    if not raw or not raw.strip():
+        raise ValueError("no proof for publish")
+    person = _person(_json(raw).get("person"))
+
+    def row_digest(rows: Any) -> str:
+        if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+            raise ValueError("invalid biography rows")
+        matches = [r for r in rows if _person(r.get("n")) == person]
+        if len(matches) != 1:
+            raise ValueError("expected one biography row")
+        return _canonical_sha(matches[0])
+
+    return {
+        str(people): row_digest(json.loads(data[people].decode(), object_pairs_hook=unique_fields)),
+        str(timeline): row_digest(_json(data[timeline]).get("dates")),
+        str(series): _canonical_sha(_life_navigation(root, ref, person, _json(data[series]))),
+    }
+
+
+def _snapshot(
+    root: Path, page: str, ref: str | None = None, *, promotion: bool = False
+) -> tuple[dict[str, Any], dict[str, bytes]]:
     """Read the whole page and its workflow proofs together, including files since removed."""
     proofs, shared = _proofs(root, page)
     roots = directories(root, page)
@@ -245,6 +338,8 @@ def _snapshot(root: Path, page: str, ref: str | None = None) -> tuple[dict[str, 
     own = {p: h for p, h in hashes.items() if any(folder in Path(p).parents for folder in roots)}
     if not own:
         raise ValueError("empty edition")
+    if promotion and page.startswith("bio/"):
+        hashes.update(_life_shared(root, page, ref, data))
     digest = _sha(json.dumps([page, own], separators=(",", ":")).encode())
     manifest = {
         "schema": "page-bundle.v1",
@@ -598,7 +693,7 @@ def _release(root: Path, page: str) -> dict[str, str]:
         publication = page_history.read(batch_state_dir(), page).get("publication", {})
     except page_history.HistoryError as exc:
         raise ValueError("publication proof unavailable") from exc
-    actual, blobs = _snapshot(root, page)
+    actual, blobs = _snapshot(root, page, promotion=True)
     published = None
     if page.startswith(("bio/", "hist/")):
         story = story_source_path(page, root).relative_to(root).as_posix()
@@ -611,7 +706,7 @@ def _release(root: Path, page: str) -> dict[str, str]:
     proof = publication_proof(
         publication, workflow, page, rec, actual, site_steps(root, page, workflow, rec), published=published
     )
-    proved, _ = _snapshot(root, page, proof["head"])
+    proved, _ = _snapshot(root, page, proof["head"], promotion=True)
     # A later optional step changes the bytes of the workflow, not what this page had to prove.
     name = str(source.relative_to(root))
     if _requirements(source.read_bytes()) == _requirements(_git(root, "show", f"{proof['head']}:{name}")):
@@ -677,6 +772,271 @@ def _check_restored_inputs(root: Path, page: str, former: dict[str, Any], ref: s
     return meta
 
 
+LINK_REPAIRS = Path("plans/link-repairs")
+_A1_LINK_URL = re.compile(r"https://(?:[^()\s]|\([^()\s]*\))+")
+
+
+def _link_repair_content_path(page: str) -> str:
+    if not PAGE.fullmatch(page):
+        raise ValueError(f"unsupported link repair page {page!r}")
+    kind, slug = page.split("/")
+    if kind in ("bio", "hist"):
+        return story_source_path(page, ROOT).relative_to(ROOT).as_posix()
+    if kind == "a1":
+        return f"{A1_LESSONS_DIR_REL}/{slug}/lesson.ts"
+    raise ValueError(f"unsupported link repair page {page!r}")
+
+
+def _reader(root: Path, ref: str | None = None) -> Any:
+    from lu_machinery.ops import page_proof
+
+    def raw(rel: str) -> bytes | None:
+        if ref:
+            listed = _git(root, "ls-tree", "--end-of-options", ref, "--", rel)
+            if not listed:
+                return None
+            if not listed.startswith(b"100644 blob "):
+                raise ValueError(f"unsupported file {rel}")
+            return _git(root, "show", f"{ref}:{rel}")
+        target = _path(root, Path(rel))
+        return target.read_bytes() if target.is_file() else None
+
+    return page_proof.Reader(raw, ref)
+
+
+def _repairs(page: str, reader: Any) -> list[dict[str, Any]]:
+    from lu_machinery.ops import page_proof
+
+    kind, slug = page.split("/")
+    return page_proof.parse_link_repairs(page, reader.raw(page_proof.LINK_REPAIRS.format(kind=kind, slug=slug))) or []
+
+
+def _untouched_proof_paths(page: str) -> tuple[str, ...]:
+    from lu_machinery.ops import page_proof
+
+    kind, slug = page.split("/")
+    paths = (
+        page_proof.RECORD.format(kind=kind, slug=slug),
+        f"plans/teacher-reads/owner-reads/{page}.json",
+        page_proof.SOURCES.format(kind=kind, slug=slug),
+        f"site/src/data/language-checks/{page}.json",
+    )
+    return (*paths, f"plans/a1-course/lessons/{slug}/receipt.json") if kind == "a1" else paths
+
+
+class _LinkRepairMismatch(ValueError):
+    """Parsed HTML link attributes differ from the literal receipt strings."""
+
+
+def _diff_story_html_links(old_val: Any, new_val: Any, changed: list[tuple[str, str]]) -> bool:
+    """Compare differing story JSON strings with page_proof's HTML parser and DOM differ."""
+    from lu_machinery.ops import page_proof, page_state
+
+    if old_val == new_val:
+        return True
+    if type(old_val) is not type(new_val):
+        return False
+    if isinstance(old_val, dict):
+        return old_val.keys() == new_val.keys() and all(
+            _diff_story_html_links(old_val[k], new_val[k], changed) for k in old_val
+        )
+    if isinstance(old_val, list):
+        return len(old_val) == len(new_val) and all(
+            _diff_story_html_links(a, b, changed) for a, b in zip(old_val, new_val, strict=True)
+        )
+    if not isinstance(old_val, str):
+        return False
+    try:
+        page_proof._diff_dom(page_proof._parse_built_html(old_val), page_proof._parse_built_html(new_val), changed)
+    except page_state.Invalid:
+        return False
+    return True
+
+
+def _link_only_source(
+    page: str,
+    prior_raw: bytes,
+    cur_raw: bytes,
+    expected: set[tuple[str, str]],
+    *,
+    explain_mismatch: bool = False,
+) -> bool:
+    """Apply the publisher's raw source diff plus the site's per-kind link grammar."""
+    from lu_machinery.ops import page_proof
+
+    prior_text, cur_text = prior_raw.decode("utf-8"), cur_raw.decode("utf-8")
+    if page_proof.diff_listed_outside_links(prior_text, cur_text, expected) != expected:
+        return False
+    old_toks, new_toks = page_proof._split_source_urls(prior_text), page_proof._split_source_urls(cur_text)
+    for idx in range(1, len(old_toks), 2):
+        if old_toks[idx] == new_toks[idx]:
+            continue
+        before, after = old_toks[idx - 1], old_toks[idx + 1]
+        if page.startswith("a1/"):
+            if not (before.endswith("](") and after.startswith(")")):
+                return False
+        elif not (page_proof._HTML_HREF_CONTEXT_RE.search(before) and after.startswith(('"', "'", '\\"', "\\'"))):
+            return False
+    if page.startswith(("bio/", "hist/")):
+        old_obj, new_obj = _json(prior_raw), _json(cur_raw)
+        if (
+            old_obj.get("published") is not True
+            or new_obj.get("published") is not True
+            or old_obj.get("whats_new") != new_obj.get("whats_new")
+        ):
+            return False
+        changed: list[tuple[str, str]] = []
+        if not _diff_story_html_links(old_obj, new_obj, changed):
+            return False
+        observed = set(changed)
+        if observed != expected:
+            if explain_mismatch and (missing := sorted(expected - observed)):
+                seen_olds = {old for old, _ in observed}
+                urls = ", ".join(old if old not in seen_olds else new for old, new in missing)
+                if any("&amp;" in old or "&amp;" in new for old, new in missing):
+                    raise _LinkRepairMismatch(
+                        "an address with &amp; in story HTML needs a new version of the page "
+                        f"until the publisher supports it: {urls}"
+                    )
+                raise _LinkRepairMismatch(f"built HTML link does not match receipt: {urls}")
+            return False
+    elif not all(_A1_LINK_URL.fullmatch(old) and _A1_LINK_URL.fullmatch(new) for old, new in expected):
+        return False
+    return True
+
+
+def _link_repair_ok(
+    root: Path,
+    page: str,
+    before_ref: str,
+    row: dict[str, Any],
+    cur_meta: dict[str, Any],
+    cur_blobs: dict[str, bytes],
+    *,
+    strict_files: bool,
+    before_sha: str | None = None,
+) -> bool:
+    """Verify a receipt-backed outside-link repair from before_ref to cur_meta using page_proof."""
+    from lu_machinery.ops import page_proof
+
+    content_rel = _link_repair_content_path(page)
+    prior_read, cur_read = _reader(root, before_ref), _reader(root)
+    prior_repairs, cur_repairs = _repairs(page, prior_read), _repairs(page, cur_read)
+    if len(cur_repairs) <= len(prior_repairs) or cur_repairs[: len(prior_repairs)] != prior_repairs:
+        return False
+    added = cur_repairs[len(prior_repairs) :]
+    before_meta, before_blobs = _snapshot(root, page, before_ref)
+    if (
+        (before_sha is not None and before_meta["sha256"] != before_sha)
+        or before_meta["sha256"] == cur_meta["sha256"]
+        or added[0]["before_sha256"] != before_meta["sha256"]
+        or added[-1]["after_sha256"] != cur_meta["sha256"]
+        or row["date"] != added[-1]["date"]
+        or content_rel not in before_meta["files"]
+        or content_rel not in cur_meta["files"]
+    ):
+        return False
+    if strict_files:
+        if (
+            before_meta["baseline"] != cur_meta["baseline"]
+            or {p: h for p, h in before_meta["files"].items() if p != content_rel}
+            != {p: h for p, h in cur_meta["files"].items() if p != content_rel}
+            or any(prior_read.raw(rel) != cur_read.raw(rel) for rel in _untouched_proof_paths(page))
+        ):
+            return False
+    else:
+        restored = {
+            **cur_meta,
+            "sha256": before_meta["sha256"],
+            "files": {**cur_meta["files"], content_rel: before_meta["files"][content_rel]},
+        }
+        if (
+            before_meta["baseline"] is not None
+            or not _bound(root, row, before_meta)
+            or not _bound(root, row, restored)
+        ):
+            return False
+    expected = page_proof._composed_link_changes(added)
+    if not expected:
+        return False
+    prior_raw = before_blobs[before_meta["files"][content_rel]]
+    cur_raw = cur_blobs[cur_meta["files"][content_rel]]
+    return _sha(cur_raw) == cur_meta["files"][content_rel] and _link_only_source(
+        page, prior_raw, cur_raw, expected, explain_mismatch=True
+    )
+
+
+def _is_link_repair_transition(
+    root: Path, page: str, record: dict[str, Any], old: dict[str, Any] | None, ref: str
+) -> bool:
+    if old is None:
+        return False
+    row, before = record["selected"], old["selected"]
+    if (
+        row["sha256"] == before["sha256"]
+        or row["version"] != before["version"]
+        or row["version"].startswith("draft of ")
+        or row.get("proof") != before.get("proof")
+        or record["kept"] != old["kept"]
+        or row["date"] < before["date"]
+    ):
+        return False
+    try:
+        cur_meta, cur_blobs = _snapshot(root, page)
+        return cur_meta["sha256"] == row["sha256"] and _link_repair_ok(
+            root, page, ref, row, cur_meta, cur_blobs, strict_files=True, before_sha=before["sha256"]
+        )
+    except _LinkRepairMismatch:
+        raise
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+
+
+def _bound_after_link_repair(
+    root: Path,
+    row: dict[str, Any],
+    bundle: dict[str, Any],
+    blobs: dict[str, bytes] | None = None,
+) -> bool:
+    head = row.get("proof", {}).get("head")
+    if not isinstance(head, str) or not re.fullmatch(r"[a-f0-9]{40}", head) or bundle.get("baseline") is not None:
+        return False
+    page = bundle["page"]
+    try:
+        content_rel = _link_repair_content_path(page)
+        if content_rel not in bundle["files"]:
+            return False
+        if blobs is None:
+            blobs = {bundle["files"][content_rel]: _path(root, Path(content_rel)).read_bytes()}
+        return _link_repair_ok(root, page, head, row, bundle, blobs, strict_files=False)
+    except _LinkRepairMismatch:
+        raise
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+
+
+def _check_link_receipt(
+    root: Path, page: str, record: dict[str, Any], base_ref: str | None, *, prior_exists: bool, is_link_repair: bool
+) -> None:
+    """Validate any present or prior link-repair receipt, including on 0.9 and unchanged pages."""
+    cur_read = _reader(root)
+    if cur_read.raw(f"{LINK_REPAIRS}/{page}.json") is None and not prior_exists:
+        return
+    cur_repairs = _repairs(page, cur_read)
+    if base_ref is not None:
+        prior_repairs = _repairs(page, _reader(root, base_ref)) if prior_exists else []
+        if cur_repairs[: len(prior_repairs)] != prior_repairs:
+            raise ValueError("link repair receipt changed or removed earlier entries")
+        if not is_link_repair and len(cur_repairs) != len(prior_repairs):
+            raise ValueError("link repair receipt changed without a valid link repair")
+    if cur_repairs:
+        known = {record["selected"]["sha256"]} | {
+            row["sha256"] for row in record["kept"] if row["state"] == "former"
+        }
+        if cur_repairs[-1]["after_sha256"] not in known:
+            raise ValueError("link repair receipt does not match the current or a former edition")
+
+
 def _bound(root: Path, row: dict[str, Any], bundle: dict[str, Any]) -> bool:
     """Older releases bound the owner receipt. Keep checking those exact bytes after a workflow change."""
     expected = row.get("proof", {}).get("inputs_sha256")
@@ -688,8 +1048,35 @@ def _bound(root: Path, row: dict[str, Any], bundle: dict[str, Any]) -> bool:
     return expected == _binding(bundle, workflow)
 
 
-def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, Any] | None, ref: str) -> bool:
-    """Check history against the trusted tree and return whether this is an exact restoration."""
+def _check_binding(root: Path, page: str, row: dict[str, Any]) -> None:
+    bundle, blobs = _snapshot(root, page)
+    if bundle["baseline"] is not None or (
+        not _bound(root, row, bundle) and not _bound_after_link_repair(root, row, bundle, blobs)
+    ):
+        raise ValueError("missing proof or changed release inputs")
+
+
+def _valid_final_read_record(page: str, receipt: dict[str, Any]) -> bool:
+    """A valid link or an unclaimed story reading. The edition must still pass _check_binding."""
+    if receipt.get("page") != page:
+        return False
+    verdicts = receipt.get("verdicts", {})
+    if not isinstance(verdicts, dict):
+        return False
+    if not page.startswith(("bio/", "hist/")):
+        return bool(verdicts.get("final_read"))
+    if "final_read" in verdicts:
+        return teacher._parse_github_comment_url(verdicts["final_read"]) is not None
+    # As in page_proof.final_on_head, the publisher can use the review of this
+    # very head only when the teacher record makes no claim of its own.
+    times = receipt.get("step_timestamps", {})
+    return isinstance(times, dict) and "final_read" not in times
+
+
+def _transition(
+    root: Path, page: str, record: dict[str, Any], old: dict[str, Any] | None, ref: str
+) -> Literal["restore", "link_repair", "normal"]:
+    """Check history against the trusted tree and classify the transition kind."""
     row = record["selected"]
     before: dict[str, Any] = old["selected"] if old else {}
     kept = old["kept"].copy() if old else []
@@ -698,9 +1085,9 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
     pending = row["version"].startswith("draft of ")
     was_pending = before.get("version", "").startswith("draft of ")
     if not pending and row["version"] != "0.9":
-        bundle, _ = _snapshot(root, page)
-        if not _bound(root, row, bundle) or bundle["baseline"] is not None:
-            raise ValueError("missing proof or changed release inputs")
+        _check_binding(root, page, row)
+    if changed and _is_link_repair_transition(root, page, record, old, ref):
+        return "link_repair"
     if restore:
         if restore["state"] != "former" or _selected(restore) != (
             public_edition(page, record) if _first_lesson(page, restore) else row
@@ -729,13 +1116,18 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
     if record["kept"][: len(kept)] != kept or any(r["state"] != "waiting" for r in record["kept"][len(kept) :]):
         raise ValueError("history changed without an exact exchange")
     for item in record["kept"]:
-        meta, _ = _load(root, page, item["sha256"], item.get("bundle_sha256"))
-        proved = _live(page) in meta["files"] if _first_lesson(page, item) else _bound(root, item, meta)
+        meta, content = _load(root, page, item["sha256"], item.get("bundle_sha256"))
+        blobs = {meta["files"][str(path)]: data for path, data in content.items()}
+        proved = (
+            _live(page) in meta["files"]
+            if _first_lesson(page, item)
+            else (_bound(root, item, meta) or _bound_after_link_repair(root, item, meta, blobs))
+        )
         if item["version"] != "0.9" and not proved:
             raise ValueError("unbound proof on kept release")
     if restore:
         _check_restored_inputs(root, page, restore, ref)
-        return True
+        return "restore"
     if before != row:
         previous = [r["version"] for r in kept if r["state"] == "former"]
         targets = {next_version(previous, kind) for kind in ("correction", "rewrite")}
@@ -748,13 +1140,13 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
                 raise ValueError("missing draft or skipped release")
         elif before and (before["version"] != "0.9" or "1.0" not in targets):
             raise ValueError("cannot demote a release")
-    return False
+    return "normal"
 
 
 def is_restored_edition(root: Path, page: str, ref: str) -> bool:
     """Only an exact exchange with a former edition on the base can reuse its proofs."""
     try:
-        return _transition(root, page, _index(root, page), _index(root, page, ref), ref)
+        return _transition(root, page, _index(root, page), _index(root, page, ref), ref) == "restore"
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
         return False
 
@@ -767,7 +1159,7 @@ def check(root: Path, base_ref: str | None = None, *, publication: bool = False)
     previous = set()
     if base_ref:
         tree = subprocess.check_output(
-            ["git", "ls-tree", "-r", "--name-only", "--end-of-options", base_ref, "--", str(INDEX)],
+            ["git", "ls-tree", "-r", "--name-only", "--end-of-options", base_ref, "--", str(INDEX), str(LINK_REPAIRS)],
             cwd=root,
             timeout=30,
             text=True,
@@ -813,22 +1205,27 @@ def check(root: Path, base_ref: str | None = None, *, publication: bool = False)
                 if publication:
                     raise ValueError("unpromoted draft, keep the live edition")
             elif edition["version"] != "0.9":
-                receipt = json.loads(teacher.record_path(page, root).read_bytes(), object_pairs_hook=unique_fields)
-                if (
-                    not isinstance(receipt, dict)
-                    or receipt.get("page") != page
-                    or not isinstance(receipt.get("verdicts"), dict)
-                    or not receipt["verdicts"].get("final_read")
-                ):
+                receipt = _json(teacher.record_path(page, root).read_bytes())
+                if not _valid_final_read_record(page, receipt):
                     raise ValueError("missing final reading for this page")
-            if base_ref:
-                prior = _index(root, page, base_ref) if path.as_posix() in previous else None
-                if (
-                    teacher.workflow_path_for_page(page, root).exists() or record["kept"] or edition["version"] != "0.9"
-                ) and _transition(root, page, record, prior, base_ref):
-                    continue
-                if not prior:
-                    continue
+                if not base_ref:
+                    _check_binding(root, page, edition)  # With a base, _transition checks this.
+            prior = _index(root, page, base_ref) if base_ref and path.as_posix() in previous else None
+            kind = (
+                _transition(root, page, record, prior, base_ref)
+                if base_ref
+                and (teacher.workflow_path_for_page(page, root).exists() or record["kept"] or edition["version"] != "0.9")
+                else "normal"
+            )
+            _check_link_receipt(
+                root,
+                page,
+                record,
+                base_ref,
+                prior_exists=f"{LINK_REPAIRS}/{page}.json" in previous,
+                is_link_repair=kind == "link_repair",
+            )
+            if base_ref and kind not in ("restore", "link_repair") and prior:
                 old = prior["selected"]
                 if old["sha256"] != edition["sha256"] and (
                     old["date"] > edition["date"]

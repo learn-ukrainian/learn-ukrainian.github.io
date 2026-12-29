@@ -79,8 +79,7 @@ them as bad, but the law and PULS use `поліцейський`, so the learner
 - **A letter is taught in the form of the Ukrainian school.** Compare it with a Ukrainian copybook, name the copybook in the
   plan of the lesson, and draw the letter yourself. Then `letterStrokes.ts` gets the form and `letterGuides.ts` the arrows and
   the texts; the lesson only names its letters: `letterGuides('П', 'Р')`.
-- **Conversations.** Each line answers what was just said or seen. A stage direction stands where something is handed
-  over, shown or done. Nobody asks a name and ignores the answer. Nobody says goodbye in the middle.
+- **Conversations.** Follow [Dialogues](../../docs/best-practices/dialogues.md). Mark actions where they happen.
 
 ## What is checked in each lesson
 
@@ -94,7 +93,7 @@ seven teach letters or handwriting.
 | --- | --- |
 | All lessons | Can a beginner solve each exercise with the words and forms taught so far? Check the key, feedback, spelling, stress, dictionary forms and possible Russianisms. Check the language and length against the unit. The word table schedules later practice. |
 | Grammar | Show one new point in a situation before explaining it. Have learners use it in sentences. Look for forms taught too early. |
-| Conversation | Would people say this? Keep the right form of address. Give the learner a turn. |
+| Conversation | Read the [whole scene](../../docs/best-practices/dialogues.md). Keep the right form of address. Give the learner a turn. |
 | A closed set | Include every member and practise each by ear and in writing, including those met earlier. |
 | Letters or handwriting | Check example words, handwriting, italics and the letters needed for each exercise. |
 | Review | Introduce no words or grammar. Bring back the unit's words and grammar. Finish with the task the unit promised. |
@@ -114,35 +113,36 @@ the unit sequence, and the grammar and words taught earlier.
 
 Keep recordings by people. Look first for Anna Ohoiko, then on Wikimedia Commons.
 When no suitable human recording serves, use [Google Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation).
-Order one take of each whole conversation with `gemini-2.5-flash-preview-tts`. Gacrux sounds like a man on the 3.8 models.
-Use `gemini-3.8-flash-tts` for standalone words and phrases by Leda, Puck or Sulafat. With one speaker, the 2.5 model sometimes reads the directions aloud.
-For a standalone Gacrux word or phrase, use `gemini-2.5-flash-preview-tts` and order two takes.
+In lessons 1–9, give each person one voice and one model for the whole lesson. Use both for every conversation and single line, including the part marked “You”.
+From lesson 10 on, keep the same voice and model whenever a person returns. Record the choice in [persons.tsv](persons.tsv) with the first lesson it applies to and a sample file under `site/public`. Leave a choice open until the listening test settles it.
+Never use `gemini-3.8-flash-lite-tts` or `gemini-3.1-flash-tts-preview` for a person in the story. The reader says single words and phrases in Leda’s voice on `gemini-3.1-flash-tts-preview`.
+The storyteller uses Leda. A person must check Leda’s lines in the text, where the check cannot tell the reader from someone in the story.
+Try Achird or Umbriel for Nazar until the listening test settles his voice. Gacrux sounds like a man on the 3.8 models.
+Order each whole conversation in one take. With one speaker, `gemini-2.5-flash-preview-tts` sometimes reads the directions aloud. Order two takes of a single line on that model.
 Gacrux usually sounds like a man beside Puck, as in lessons 1, 2 and 9. She sounds right beside Leda or Sulafat.
 In a scene with Gacrux, use Leda or Sulafat for an unnamed “You”, visitor or child. Use Leda for an unnamed “You” speaking to Puck.
 When Nina must speak with Andrii, order three whole takes and have the listener choose.
 [Google lists 30 January 2027](https://aistudio.google.com/docs/deprecations#audio-preview-models) as the earliest shutdown for the 2.5 preview TTS models.
-Record lessons 1–17 before then. Look for a new voice for Nina in January for later lessons.
 
-Keep the same voice for each person throughout A1.
 To tell two people in a scene apart with your eyes closed, choose voices at least three semitones
 apart or a man and a woman. Gacrux is 6.5 semitones below Leda. Zephyr and Leda have the same pitch.
-Use a new voice only after the course owner has heard a sample. Add the choice to the table
+Use a new voice only after the course owner has heard a sample. Add the choice to `persons.tsv`
 before ordering a batch. Each line should sound warm and alive. Request another take if it
 sounds sad or flat, even if the words and stress pass. Never use HolosTTS for A1.
 
-| Person | Voice | Start the style instruction with this sentence |
-| --- | --- | --- |
-| Storyteller | Leda | Tell a warm, lively story, pointing out a small discovery to a friend. |
-| Olena | Leda | Speak with a bright, playful smile as you show a friend what you see. |
-| Nina | Gacrux | Sound curious and eager, as if exploring a picture with a friend. |
-| Dad | Puck | Speak with a warm, gently amused smile as you look at a family photo together. |
-| Mariia | Leda | Sound friendly and interested as you work something out with a classmate. |
-| Andrii | Puck | Sound cheerful and encouraging as you share a discovery with a classmate. |
-| Mum | Leda | Speak warmly as you help someone in the family. |
-| Exercises | Leda | Speak clearly and encouragingly to a beginner. |
-| Magazine editor | Gacrux | Speak with warm interest as you meet someone new. |
-| Other named men | Puck | Speak warmly and clearly in keeping with the scene. |
-| Vira, Nina Melnyk | Sulafat | Speak with friendly interest as you get to know someone. |
+| Person | Start the style instruction with this sentence |
+| --- | --- |
+| Storyteller | Tell a warm, lively story, pointing out a small discovery to a friend. |
+| Olena | Speak with a bright, playful smile as you show a friend what you see. |
+| Nina | Sound curious and eager, as if exploring a picture with a friend. |
+| Dad | Speak with a warm, gently amused smile as you look at a family photo together. |
+| Mariia | Sound friendly and interested as you work something out with a classmate. |
+| Andrii | Sound cheerful and encouraging as you share a discovery with a classmate. |
+| Mum | Speak warmly as you help someone in the family. |
+| Exercises | Speak clearly and encouragingly to a beginner. |
+| Magazine editor, Olha | Speak with warm interest as you meet someone new. |
+| Nazar, other named men | Speak warmly and clearly in keeping with the scene. |
+| Vira, Nina Melnyk | Speak with friendly interest as you get to know someone. |
 
 Read the scene to identify the speaker. If the line needs a particular delivery, add a
 short cue after the opening sentence, such as “Greet a friend you’re delighted to see”
@@ -283,12 +283,13 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Links | each link and video opens (outside addresses are asked once, with `--receipts`); a letter card has the video of its own letter |
 | Sound | credit the source and licence on the page and name computer voices; each phrase plays one unbroken file; no file is silent, cut, joined, late or much louder than its neighbours; up to five words may stay in print with a reason in `voices.tsv` |
 | Sounds | each recording clearly says its word: no і for и, no и for і or е, no а for a weak о, no hard ґ for г, no soft consonant before е or и, no missing end; two words that an exercise asks to tell apart by ear differ clearly and are said by one speaker |
-| Conversations | each line has one recording that holds the whole line, so none is glued from several and none stays only in print; a person keeps one voice through the lesson, and the people of the course the same voice in every lesson; two people of one conversation have two voices, the learner’s part too; the pitch of one person does not jump by more than six semitones. A conversation has a speaker in the first cell, is a `talk` exercise, or stands without names in an exercise as a question and an answer |
-| Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
+| Conversations | each line has one recording that holds the whole line, so none is glued from several and none stays only in print. The check reads the speaker on the page and the model in the file’s `recordings.tsv`. Each person keeps one voice and model in the lesson and follows `persons.tsv` from lesson 10. Two people of one conversation have two voices, the learner’s part too. The pitch of one person does not jump by more than six semitones. A conversation has a speaker in the first cell, is a `talk` exercise, or stands without names in an exercise as a question and an answer |
+| Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one, unless an earlier lesson with new letters gave exactly that form with its meaning on a letter card, a word card or in a word list; a position such as “at the end” is no meaning |
 | Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
 
 **New recordings.** A lesson checked by number, revised or given a new receipt may play only Anna Ohoiko’s
-recordings from her site or takes dated 28 December 2026 or later. This includes borrowed sounds and first-line
+recordings from her site, the publisher’s own unchanged PodorozhiUA files listed by SHA-256 in `PODOROZHI_WHOLE`
+(`scripts/a1_course/sound.py`), or takes dated 28 December 2026 or later. This includes borrowed sounds and first-line
 cards. In the file’s own `recordings.tsv`, name the model, voice, date, method, instruction and raw take, and
 match the published file’s SHA-256. For up to seven words or phrases in one voice, `recordings add` registers
 each line’s `targets` such as `lesson-04/hello.mp3`. Use `--lesson 04` to limit the writes. One button plays one
@@ -316,8 +317,10 @@ the original WAV and `recorded.jsonl` in that folder. The check repeats the cuts
 of digital silence only where the raw take has the same pause at a cut between lines. It records the
 position, length and raw checksum in the receipt. CI checks the pauses against the MP3 and both
 checksums against `recordings.tsv`. The 20 ms rule still applies inside lines and in every other file.
-The check joins raw runs of at least 20 ms across samples of magnitude at most 2 in 16-bit audio,
-limits the whole pause to 700 ms and allows the MP3 one extra 5 ms frame at either edge.
+The check joins raw runs of any length across samples of magnitude at most 2 in 16-bit audio,
+limits the whole pause to 20–700 ms and allows the MP3 one extra 5 ms frame at either edge. It also joins them across at
+most 20 ms whose samples have a magnitude of at most 16: a few tiny samples split the silence of some raw takes.
+The cutter’s point lies in the pause or at most 50 ms beside it.
 
 **The pitch** is the middle of all voiced moments of a line. A question or an exclamation may lie two semitones higher than
 a statement, which is about how much higher Leda, Puck and Zephyr read questions. What is left may be six semitones. This
@@ -345,6 +348,9 @@ minute and a half. The first knows letters and no words. It compares the recordi
 that is one sound away. For и and і the vowel is also measured, and compared with the і of the same speaker.
 In a conversation the check compares each и with the measured і of every voice named for the recording
 and uses the shortest distance. If any voice lacks a measured і, a person must listen to the recording with и.
+Achird and Umbriel have no stored reference for і. The check can learn the median of the two resonances
+from at least three measured stressed і in that voice’s individual recordings. A whole conversation
+cannot supply those measurements. Until then, a line or conversation with и needs a listener.
 There are two results:
 
 - **Wrong** stops the lesson: the fault names the file, the word and what was heard. Take another recording.
@@ -382,7 +388,7 @@ both lengths and the cut time. CI checks the signed times and both checksums. We
 6 and 8 and tested them on other recordings from lessons 2, 3, 5, 7, 9 and 10, including Anna Ohoiko, Commons
 and computer voices. Each trial compares two readings of real speech or cuts a line short. Only the last rule
 settled at least half the right examples and let no wrong one through. The other three still need a listener
-unless a row below already settles them. A wrong verdict always stands.
+unless a row below already settles them. A wrong verdict stands, except for the two files in `MISHEARD_SURE`.
 
 | Measurement tried | Right examples settled | Wrong examples let through | Use it? |
 | --- | ---: | ---: | --- |
@@ -397,8 +403,32 @@ words: of 322 single words by Anna Ohoiko and on Commons with the right stress, 
 only guess was tried with 60 pairs of syllables that make no word: the same letters, once with the first and once with
 the second stressed. Its answer moved the right way in 58 pairs. It hears a stress only where the page marks one.
 
-Its doubt is only a note, which `--receipts` prints, and nobody has to listen when the file is in this table and, by its
-SHA-256, in `MISHEARD` in `scripts/a1_course/vowels.py`, and the model hears exactly the stress that the table names. A new
+**Which check may order a recording.** A doubt of any check orders nothing. `scripts/a1_course/hearing.py` holds a test set
+with known answers in `scripts/a1_course/hearing/` and works out from it how often each way of checking is right:
+
+```bash
+.venv/bin/python -m scripts.a1_course.hearing table              # missed faults and false alarms of each way
+.venv/bin/python -m scripts.a1_course.hearing order LIST.json    # refuse a request list with an unproven line
+```
+
+A way may say “wrong” only when it gives at most 2 false alarms in 100 right words and finds at least 95 of 100 wrong ones.
+**No way reaches this** (29 December 2026, 443 clips), so no check may order a recording and the owner’s ear decides:
+
+| Way | Right stress called wrong | Wrong stress found | Right «о» called «а» | «а» for «о» found |
+| --- | --- | --- | --- | --- |
+| Listening model, four equal answers | 5 of 156 | 93 of 137 | 6 of 34 | 27 of 27 |
+| Length, loudness and pitch | 24 of 151 | 120 of 135 | – | – |
+| Stress or letter model of today | 6 of 148 | 109 of 148 | 1 of 34 | 19 of 27 |
+| Listening model and today’s model together | 1 of 157 | 79 of 157 | 1 of 29 | 14 of 22 |
+
+Four times “right” from the listening model is no full proof either: it said so about 11 of the 137 words with a wrong stress.
+“Not sure” never orders a recording. It goes on a list for the owner’s ear. Run `order` on each request list before it is
+passed on. Each line names the recording, what is wrong and the proof, or says that it was never recorded. The program also
+counts the lines recorded again for each lesson.
+
+The doubt of the stress model is only a note, which `--receipts` prints, and nobody has to listen when the file is in this table and, by its
+SHA-256, in `MISHEARD` in `scripts/a1_course/vowels.py`, and the model hears exactly the stress that the table names. If the
+model mishears a second stress in the same file, that one stands in `MISHEARD_ALSO` and has its own row here. A new
 cut of the same recording is another file and needs its own row.
 
 Recordings the stress model mishears:
@@ -470,6 +500,11 @@ Recordings the stress model mishears:
 | Lesson 5, `zhyvu-leda.mp3` | `9127cbd7df52` | живу́ | жи́ву | 14.3 | A blind listener heard «живу́». ULIF entry 70870 gives живу́ here. Peak measurements for the two vowels in the order printed and misheard are -18.4 and -15.0 dB, 215 and 145 ms, 182 and 340 Hz. |
 | Lesson 2, `conversation-lesson-02-welcome.mp3` | `7e210d7d881f` | дя́кую | дяку́ю | 20.2 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -13.3 and -18.8 dB, 175 and 95 ms, 176 and 95 Hz. |
 | Lesson 4, `conversation-lesson-04-shop.mp3` | `34e83cc20634` | дя́кую | дяку́ю | 25.4 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -15.4 and -16.2 dB, 105 and 65 ms. |
+| Lesson 4, `conversation-lesson-04-shop.mp3` | `8b0e926d9b91` | дя́кую | дяку́ю | 19.9 | Its line `diakuiu-do-pobachennia.mp3` comes from the same take. A listening model heard «дя́кую» there in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 4, `diakuiu-do-pobachennia.mp3` | `f824aef5e5f9` | дя́кую | дяку́ю | 20.9 | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 4, `mariia-thanks.mp3` | `7c8c6d1bcdbc` | дя́кую | дяку́ю | 23.7 | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 4, `conversation-lesson-04-street.mp3` | `46608b617e61` | дя́кую | дяку́ю | 19.6 | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 4, `assistant-day.mp3` | `b5e65092bfa5` | до́брий | добри́й | 6.2 | This row rests on measurements; no listening answer confirms it. In `conversation-lesson-04-shop.mp3`, from the same take, the stress model hears this word right by 12.6. The loudest 50 ms windows for о and и start at 150 and 270 ms and measure −14.5 and −17.1 dBFS; the pitch rises from 239 to 296 Hz only after them, towards «день». A person heard the whole conversation and named no fault. ULIF entry 10 gives до́брий here. |
 | Lesson 6, `conversation-lesson-06-call.mp3` | `f099c84ee9cf` | добра́ніч | добрані́ч | 8.1 | A blind listener heard «добра́ніч». Peak measurements for the two vowels in the order printed and misheard are -14.9 and -45.2 dB, 85 and 95 ms. |
 | Lesson 9, `conversation-lesson-09-visitor.mp3` | `e6d9f9a3d04c` | дя́кую | дяку́ю | 18.3 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
 | Lesson 9, `dobre-a-ty-yak.mp3` | `cecbf0a76558` | дя́кую | дяку́ю | 21.0 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
@@ -495,6 +530,28 @@ Recordings the stress model mishears:
 | Lesson 4, `mariia-thanks.mp3` | `bb9d90952b87` | дя́кую | дяку́ю | 23.6 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. The loudest 50 ms windows for я and у start at 178 and 368 ms and measure −15.2 and −19.8 dBFS, 184 and 190 Hz. |
 | Lesson 4, `conversation-lesson-04-street.mp3` | `5226d96c10e1` | дя́кую | дяку́ю | 18.1 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. The loudest 50 ms windows for я and у start at 8818 and 9008 ms and measure −15.2 and −19.8 dBFS, 184 and 190 Hz. |
 | Lesson 10, `imia.mp3`, [Anna Ohoiko](https://www.ukrainianlessons.com/plural-of-ukrainian-nouns-special-forms/) | `4b67e5ae504c` | ім'я́ | і́м'я | 3.0 | A blind listener heard «ім’я́». ULIF entry 89864 gives only ім’я́. |
+| Lesson 1, `strangers-you-introduce.mp3` | `0717c6f2c114` | оле́на | о́лена | — | A listening model heard «Оле́на» in 4 of 4 answers; its controls were right. ULIF entry 147206 gives оле́на here. |
+| Lesson 1, `conversation-lesson-01-strangers.mp3` | `db9750a31f29` | оле́на | о́лена | — | Its line `strangers-you-introduce.mp3` comes from the same take. A listening model heard «Оле́на» there in 4 of 4 answers; its controls were right. ULIF entry 147206 gives оле́на here. |
+| Lesson 2, `welcome-thanks.mp3` | `568840c72433` | дя́кую | дяку́ю | — | A listening model heard «дя́кую» in 8 of 8 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 2, `conversation-lesson-02-welcome.mp3` | `264965679fc2` | дя́кую | дяку́ю | — | Its line `welcome-thanks.mp3` comes from the same take. A listening model heard «дя́кую» there in 8 of 8 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 5, `magazine-editor-magazine.mp3` | `b763f5dcc4aa` | дя́кую | дяку́ю | — | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 5, `magazine-mariia-leave.mp3` | `6d4a14341281` | дя́кую | дяку́ю | — | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 5, `conversation-lesson-05-magazine.mp3` | `b4bb7f8e88e0` | дя́кую | дяку́ю | — | Its lines `magazine-editor-magazine.mp3` and `magazine-mariia-leave.mp3` come from the same take. A listening model heard «дя́кую» in 4 of 4 answers for each; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 5, `conversation-lesson-05-magazine.mp3` | `b4bb7f8e88e0` | живете́ | живе́те | — | Its line `magazine-editor-home.mp3` comes from the same take and alone raises no doubt about this stress. ULIF entry 70870 gives живете́ here. |
+| Lesson 6, `yes-goodnight.mp3` | `93e549dc083c` | добра́ніч | до́браніч | — | A listening model heard «добра́ніч» in 4 of 4 answers; its controls were right. ULIF entry 62121 gives добра́ніч here. |
+| Lesson 6, `goodnight-andrii.mp3` | `6d61fe90d559` | добра́ніч | добрані́ч | — | A listening model heard «добра́ніч» in 4 of 4 answers; its controls were right. ULIF entry 62121 gives добра́ніч here. |
+| Lesson 6, `conversation-lesson-06-call.mp3` | `61ff32d89b02` | добра́ніч | добрані́ч | — | Its lines `yes-goodnight.mp3` and `goodnight-andrii.mp3` come from the same take. A listening model heard «добра́ніч» in 4 of 4 answers for each; its controls were right. ULIF entry 62121 gives добра́ніч here. |
+| Lesson 6, `phone-andrii-thanks.mp3` | `92ac5672099c` | дя́кую | дяку́ю | — | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 6, `conversation-lesson-06-phone.mp3` | `780e57f4b4a0` | дя́кую | дяку́ю | — | Its line `phone-andrii-thanks.mp3` comes from the same take. A listening model heard «дя́кую» there in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 7, `cafe-mariia-directions-thanks.mp3` | `963d2632ad86` | дя́кую | дяку́ю | — | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 7, `cafe-mariia-door-thanks.mp3` | `1ba763bfb58c` | дя́кую | дяку́ю | — | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 7, `conversation-lesson-07-cafe.mp3` | `d595e6540ca3` | дя́кую | дяку́ю | — | Its lines `cafe-mariia-directions-thanks.mp3` and `cafe-mariia-door-thanks.mp3` come from the same take. A listening model heard «дя́кую» in 4 of 4 answers for each; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 7, `two-doors-mariia-thanks.mp3` | `0697bbcac685` | дя́кую | дяку́ю | — | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 7, `conversation-lesson-07-two-doors.mp3` | `103d3266a0da` | дя́кую | дяку́ю | — | Its line `two-doors-mariia-thanks.mp3` comes from the same take. A listening model heard «дя́кую» there in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 8, `dobranich.mp3` | `7888d35f3f6b` | добра́ніч | добрані́ч | — | A listening model heard «добра́ніч» in 4 of 4 answers; its controls were right. ULIF entry 62121 gives добра́ніч here. |
+| Lesson 8, `moie-misto-kyiv.mp3` | `802c4da4e641` | ки́їв | киї́в | — | A listening model heard «Ки́їв» in 4 of 4 answers; its controls were right. ULIF entry 13603 gives ки́їв here. |
+| Lesson 8, `kyiv-stolytsia.mp3` | `21bf3a3893cc` | ки́їв | киї́в | — | A listening model heard «Ки́їв» in 12 of 12 answers; its controls were right. ULIF entry 13603 gives ки́їв here. |
+| Lessons 6 and 8, `imia.mp3`, Anna Ohoiko | `bada96635a30` | ім'я́ | і́м'я | 2.4 | A recording of a person, the teacher Anna Ohoiko. ULIF entry 89864 gives only ім'я́. |
 
 ULIF entry 87918 gives only зо́шит. For this word the measurements use 50 ms windows starting at 220 and 470 ms in
 lesson 15 and at 190 and 440 ms in lesson 17.
@@ -531,7 +588,9 @@ in `mariia-bye.mp3` the second is 1.2 dB louder, but the first is more than four
 In «дя́кую» the first vowel is louder and higher, so the stress is on it. In «яка́» the second is much longer, in the first
 file also higher and louder, and ULIF gives яка́ as the only stress. The model makes the same mistake in one more right
 recording: `Uk-дякую.ogg` by Halia Raptova on Commons (−14 and −21 dB, 193 and 174 Hz). In ULIF дя́кую is “thank you”; дяку́ю belongs to another verb, дякува́ти “to be a church
-cantor”. A new row needs the same proof: the measured loudness and pitch of the file, and ULIF. For a recording by Anna
+cantor”. A new row needs ULIF and one proof from the sound: the measured loudness and pitch of the file, a controlled
+listening as described below the table of the letter model, or, for a whole conversation, its line from the same take that is
+proven so or raises no doubt about this stress. For a recording by Anna
 Ohoiko the link to her page and the only stress that ULIF gives are enough, because the course trusts her stress.
 If ULIF gives two entries with different stresses, the English meaning beside the recording on Anna Ohoiko’s own page
 must match exactly one of them for that entry’s stress to count as “the only stress” here.
@@ -560,6 +619,7 @@ Near vowels confirmed by listening:
 | Lesson 3, `conversation-lesson-03-names.mp3` | `5f66f240e811` | Як тебе́ зва́ти? Мене́ зва́ти Ні́на. Ду́же приє́мно! | 24 | 0.52 Bark from і. A blind listener heard и. |
 | Lesson 3, `conversation-lesson-03-selfie.mp3` | `d0e4cdb45417` | Три, два, оди́н! А де кіт? Він там! | 3 | 0.62 Bark from і. A blind listener heard и. |
 | Lesson 3, `mene-zvaty-nina.mp3` | `0867d3c46d7f` | Мене́ зва́ти Ні́на. | 10 | 0.50 Bark from і. A blind listener heard и. |
+| Lesson 4, `conversation-lesson-04-street.mp3` | `46608b617e61` | Приві́т! Як спра́ви? Приві́т! До́бре. А ти як? До́бре! А де Ві́ра? Вона́ там, де банк. Дя́кую! | 34 | 0.4 Bark from і. Each line alone, cut from the same take, raises no doubt about its и. |
 | Lesson 5, `kyievi.mp3` | `975808aaabbb` | Ки́єві | 2 | 0.59 Bark from і. A blind listener heard и. |
 | Lesson 7, `conversation-lesson-07-wrong-door.mp3` | `fde64fd3b7c2` | Це вхід? Ні, це ви́хід. Вхід там. | 16 | 0.54 Bark from і. A blind listener heard и. |
 | Lesson 8, `kyiv-stolytsia.mp3` | `bde9894fb446` | Ки́їв — столи́ця. | 2 | 0.20 Bark from і. A blind listener heard и. |
@@ -572,13 +632,24 @@ Near vowels confirmed by listening:
 | Lesson 9, `mene-zvaty-nina.mp3` | `93a07a1220e9` | Мене́ зва́ти Ні́на. | 10 | 0.41 Bark from і. A blind listener heard и. |
 | Lesson 10, `conversation-lesson-10-fence.mp3` | `6051e01077d1` | Приві́т! Як спра́ви? Приві́т! Норма́льно, дя́кую! А ти як? До́бре! Бува́й! Бува́й! | 44 | 0.63 Bark from і. A blind listener heard и. |
 | Lesson 10, `conversation-lesson-10-coffee.mp3` | `6f7d460a6d2a` | Приві́т! Як тебе́ зва́ти? Мене́ зва́ти Андрі́й. Ду́же приє́мно! Мене́ зва́ти Ні́на. | 3 | 0.596 Bark from і. A blind listener heard и. |
+| Lesson 5, `kyievi.mp3` | `8f40b4bc0bdb` | Ки́єві | 2 | 0.3 Bark from і. A listening model heard «и» in 4 of 4 answers; its controls were right. |
+| Lesson 5, `magazine-mariia-kyiv.mp3` | `e2ba8a87c850` | Я живу́ в Ки́єві. | 11 | 0.6 Bark from і. A listening model heard «и» in 4 of 4 answers; its controls were right. |
+| Lesson 5, `conversation-lesson-05-magazine.mp3` | `b4bb7f8e88e0` | До́брий день! Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Як вас зва́ти? Мене́ зва́ти Марі́я. Де ви живете́? Я живу́ в Ки́єві. Дя́кую! Ось журна́л. Ду́же дя́кую! До поба́чення! До поба́чення! | 112 | 0.1 Bark from і. Its line `magazine-mariia-kyiv.mp3` comes from the same take. A listening model heard «и» there in 4 of 4 answers; its controls were right. |
+| Lesson 8, `moie-misto-kyiv.mp3` | `802c4da4e641` | Моє́ мі́сто — Ки́їв. | 12 | 0.2 Bark from і. A listening model heard «и» in 4 of 4 answers; its controls were right. |
+| Lesson 8, `kyiv-stolytsia.mp3` | `21bf3a3893cc` | Ки́їв — столи́ця. | 2 | 0.7 Bark from і. A listening model heard «и» in 4 of 4 answers; its controls were right. |
+| Lesson 3, `door-nina-name.mp3` | `0164ebe4cfcb` | Мене́ зва́ти Ні́на. | 10 | 0.36 Bark from і. A listening model heard «и» in «зва́ти» in 4 of 4 answers; its controls were right. |
+| Lesson 8, `conversation-lesson-08-family.mp3` | `0506d2e78fb9` | Хто це? Це моя́ ма́ма. А це? Це мій та́то. А де ти? Ось я! А це мій кіт! | 43 | 0.7 Bark from і. Each line alone, cut from the same take, raises no doubt about its и. |
+| Lesson 1, `conversation-lesson-01-strangers.mp3` | `db9750a31f29` | До́брий день! До́брий день! Мене́ зва́ти Оле́на. Як вас зва́ти? Мене́ зва́ти Іва́н. Ду́же приє́мно! | 64 | 0.29 Bark from і. Its line `strangers-ivan-name.mp3` comes from the same take. A listening model heard «и» in «зва́ти» there in 4 of 4 answers; its controls were right. |
+| Lesson 3, `conversation-lesson-03-door.mp3` | `145cc0d2383a` | Хто там? Це Ві́ра! Приві́т! Приві́т! Як тебе́ зва́ти? Мене́ зва́ти Ні́на. Ду́же приє́мно! | 54 | 0.22 Bark from і. Its line `door-nina-name.mp3` comes from the same take. A listening model heard «и» in «зва́ти» there in 4 of 4 answers; its controls were right. |
 
 In the five files of lessons 15 to 17 with a computer voice the first vowel is louder and longer, measured over 25 ms. A vowel lasts here
 while it stays within 10 dB of its loudest moment. In `eitherOne.mp3` the voice rises before «або́», so the pitch says nothing about the stress there.
 
 The first model, which knows letters, sometimes hears another sound in a right recording. If the recording is in the next
 table and in `MISHEARD_SOUND` in `scripts/a1_course/vowels.py`, and the model is not sure, its doubt is only a note. A sure
-verdict still stops the lesson. A new row needs a measurement that shows the sound of the page.
+verdict still stops the lesson, except for the two files of its own table below. A new row needs one
+proof that the file has the sound of the page: a measurement, a controlled listening as described below the table, or, for a
+whole conversation, its line from the same take that is proven so or raises no such doubt.
 
 Recordings the letter model mishears:
 
@@ -623,27 +694,71 @@ Recordings the letter model mishears:
 | Lesson 10, `conversation-lesson-10-glad.mp3` | `83f9493f997d` | дуже приємно я дуже радий | дуже приємна я дуже радий | 3.2 | A blind listener heard «Ду́же приє́мно. Я ду́же ра́дий.». By 3.2, away 0.29. |
 | Lesson 4, `andrii-hi.mp3` | `37536e6d3960` | привіт добре а ти як | привід добре а ти як | 0.3 | A blind listener heard «Приві́т! До́бре. А ти́ я́к?». By 0.3, away 0.03. |
 | Lesson 4, `conversation-lesson-04-street.mp3` | `5226d96c10e1` | привіт як справи привіт добре а ти як добре а де віра вона там де банк дякую | привід як справи привіт добре а ти як добре а де віра вона там де банк дякую | 0.3 | A blind listener heard both greetings as «Приві́т!». By 0.3, away 0.01. |
+| Lesson 3, `vira-vira-pavlo.mp3` | `f2c93b737702` | це павло | це павла | — | A listening model heard «Павло́» in 4 of 4 answers; its controls were right. |
+| Lesson 3, `door-vira-pleased.mp3` | `3dd60f89d684` | дуже приємно | дуже приємна | — | A listening model heard «приє́мно» in 4 of 4 answers; its controls were right. |
+| Lesson 5, `magazine-editor-home.mp3` | `2e724f0c7803` | де ви живете | де ви живети | — | A listening model heard «живете́» in 4 of 4 answers; its controls were right. |
+| Lesson 7, `two-doors-mariia-open.mp3` | `6444732d03b3` | кафе відчинено | кафе відчинена | — | A listening model heard «відчи́нено» in 4 of 4 answers; its controls were right. |
+| Lesson 8, `conversation-lesson-08-family.mp3` | `0506d2e78fb9` | хто це це моя мама а це це мій тато а де ти ось я а це мій кіт | хто це це моя мама а це це мій тато а де ти ось я а це мій кід | — | Each line alone, cut from the same take, is heard with the right sounds. |
+| Lesson 3, `door-nina-welcome.mp3` | `a0505b980cb5` | привіт | привід | — | A listening model heard a voiceless [т], and the «и» too, in 4 of 4 answers; its controls were right. |
+| Lesson 3, `conversation-lesson-03-door.mp3` | `145cc0d2383a` | хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно | хто там це віра привід привіт як тебе звати мене звати ніна дуже приємно | — | Its line `door-nina-welcome.mp3` comes from the same take. A listening model heard a voiceless [т] there in 4 of 4 answers; its controls were right. |
+| Lesson 6, `red-patch-mariia-borshch.mp3` | `928cb4f63fe4` | це борщ | це боршть | — | A listening model heard «борщ», not «борт», in 4 of 4 answers; its controls were right. |
 
 A «д» keeps the voice while the mouth is closed. Before this «т» the sound falls to silence, so the consonant is «т».
-In the table, ∅ means that the model wrote no letters.
+In the table, ∅ means that the model wrote no letters. In both tables “—” under “By” means that the listening result came
+without that number.
 In `yak-vas-puck.mp3` no spelling with one other sound fits better than the printed one, so “By” is below zero. The doubt comes from the extra «і» that
 the model writes: 0.71 for each letter, just over the limit of 0.7.
 
-Fast endings confirmed by listening:
+The listening model of these rows hears one clip at a time and answers a closed question four times or more, with the
+answers in another order each time. It never sees the expected answer. Recordings that were wrong on purpose are its
+controls. This is a controlled listening. A row may also rest on a blind listener, as the older rows do. A row for a whole
+conversation rests on its line, which is cut from the same take.
+
+Recordings the sure letter model mishears:
+
+| File | SHA-256 begins | Printed | It hears | By | What the sound shows |
+| --- | --- | --- | --- | ---: | --- |
+| Lesson 3, `vira-vira-pleased.mp3` | `a190e16d81bf` | дуже приємно | дуже приємна | — | A listening model heard [о] in «приє́мно» in 4 of 4 answers; its controls were right. |
+| Lesson 5, `iryna-editor-pleased.mp3` | `1a1c1f7f5bb2` | дуже приємно | дуже приємна | — | A listening model heard [о] in «приє́мно» in 4 of 4 answers; its controls were right. |
+
+The letter model calls «приє́мно» of two computer voices «приємна» and is sure. A listening model that doesn’t know the
+expected word heard the [о] every time, and heard [а] in every «приємна» that was wrong on purpose. `MISHEARD_SURE` in
+`scripts/a1_course/vowels.py` names exactly these two files. A sure verdict on any other file stands.
+
+Words whose vowels cannot be measured:
+
+| File | SHA-256 begins | Printed | Proof |
+| --- | --- | --- | --- |
+| Lesson 3, `nina.mp3`, also in lesson 9 | `7d40b344423c` | Ні́на | The letter model finds «ніна» e⁵·⁸ times likelier than any spelling one sound away. No resonance can be measured, so nothing else speaks for or against its vowels. |
+
+A computer word with «и» or «і» otherwise needs a measured vowel. `UNMEASURED` in `scripts/a1_course/vowels.py` names this
+file by its SHA-256. The letters and the stress of the file are still checked.
+
+Fast endings confirmed by listening or by the raw take:
 
 | File | SHA-256 begins | Printed | Fade | Proof |
 | --- | --- | --- | ---: | --- |
 | Lesson 1, `vowel-o.mp3` | `50ce9dc43a04` | о | 40 ms | A blind listener heard the whole end of «О́». |
+| Lesson 4, `assistant-goodbye.mp3` | `bab0ebc0a45c` | До поба́чення! | 40 ms | The raw take has the same end: it falls below −50 dBFS and stays there for its last 90 ms, and the file keeps all of it. |
+| Lesson 4, `conversation-lesson-04-shop.mp3` | `8b0e926d9b91` | До́брий день! До́брий день! Хліб, будь ла́ска. Це все? І сік. Ось хліб, а ось сік. Дя́кую! До поба́чення! До поба́чення! | 40 ms | The raw take has the same end: it falls below −50 dBFS and stays there for its last 90 ms, and the file keeps all of it. |
 | Lesson 5, `conversation-lesson-05-table.mp3` | `b5db7bdde879` | До́брий день! Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Як вас зва́ти? Мене́ зва́ти Марі́я. Я живу́ в Ки́єві. Дя́кую! Ось, будь ла́ска. Ду́же дя́кую! До поба́чення! Будь ла́ска. До поба́чення! | 40 ms | A blind listener heard the whole end of «До́брий де́нь! Як ва́с зва́ти? До́брий де́нь! Повторі́ть, будь ла́ска. Як ва́с зва́ти? Мене́ зва́ти Марі́я. Я живу́ в Ки́єві. Дя́кую! О́сь, будь ла́ска. Ду́же дя́кую! До поба́чення! Будь ла́ска. До поба́чення!». |
 | Lesson 5, `ya-zhyvu-v.mp3` | `6fa268c23ee0` | Я живу́ в … | 20 ms | A blind listener heard the whole end of «Я живу́ в». |
 | Lesson 5, `zhyvu-leda.mp3` | `9127cbd7df52` | живу́ | 30 ms | A blind listener heard the whole end of «Живу́.». |
 | Lesson 1, `vowel-u.mp3` | `95512a3f2b3c` | у | 40 ms | A blind listener heard the whole end of «У́». |
 | Lesson 3, `conversation-lesson-03-next-vira.mp3` | `36a2938cb57b` | А де Ві́ра? Вона́ там. | 40 ms | A blind listener heard the whole end of «А де́ Ві́ра? Вона́ та́м.». |
 | Lesson 5, `editor-goodbye.mp3` | `f8ed20b26730` | До поба́чення! | 40 ms | A blind listener heard the whole end of «До поба́чення.». |
+| Lesson 3, `conversation-lesson-03-door.mp3` | `145cc0d2383a` | Хто там? Це Ві́ра! Приві́т! Приві́т! Як тебе́ зва́ти? Мене́ зва́ти Ні́на. Ду́же приє́мно! | 40 ms | The raw take is quiet for about 490 ms after the last word, from 10,240 to 10,730 ms. The same end passes in the line `door-vira-pleased.mp3`. |
+| Lesson 3, `vira-vira-him.mp3` | `cc4a4eb473be` | Так, це він. | 40 ms | A listening model heard the whole [н] in 4 of 4 answers. It named both clips with a cut end each time. |
+| Lesson 7, `cafe-mariia-door-thanks.mp3` | `1ba763bfb58c` | Дя́кую! | 30 ms | In the raw take the last sound falls by 9, 16, 27, 40 and 47 dB below the loudest moment in steps of 10 ms. Then 140 ms of quiet follow and the take ends, so the cutter removed no sound. |
+| Lesson 7, `conversation-lesson-07-cafe.mp3` | `d595e6540ca3` | До́брий день! Це вхід? До́брий день! Ні, це ви́хід. Вхід там. Ще зачи́нено. Дя́кую! Будь ла́ска! Дя́кую! | 30 ms | It ends with the line of the row above, from the same take. In the raw take the last sound falls by 9, 16, 27, 40 and 47 dB below the loudest moment in steps of 10 ms. Then 140 ms of quiet follow and the take ends, so the cutter removed no sound. |
+| Lesson 6, `this-cafe.mp3` | `8f192523b146` | Це кафе́. | 40 ms | In the raw take the last е falls to the noise of the room. About 200 ms of that noise follow, then about half a second of digital silence. |
 
 A computer word needs a row in the lesson’s `voices.tsv` with the file stem, exact text, speaker
 and a reason in `original` or `reason` (`none exists`, `wrong stress` or `unclear vowel`).
-The sound reviewer must run `--receipts` for the word. The receipt must contain measured vowels when the word contains «и» or «і».
+The sound reviewer must run `--receipts` for the word. The receipt must contain measured vowels when the word contains «и» or «і»,
+unless `UNMEASURED` names this very file by its SHA-256 together with the word. The word in the receipt may differ from the
+word in the lesson data by capitals and by one closing full stop or exclamation mark. For a bare vowel it may be the label of
+the button, “Play the vowel А”. A question mark, “…” or repeated marks make another text.
 
 A word left in print gets a row in the lesson's `voices.tsv`: the word in the column `text`, `no recording`
 in the column `speaker`, the reason in the column `original`. The check then doesn't ask for its sound and prints the word and

@@ -228,6 +228,41 @@ def test_a_listener_can_settle_only_the_vowel_they_confirmed() -> None:
     assert judge(text, heard | {"vowels": [[2, 3.88, 15.24], [10, 3.88, 15.24]]}, middle, computer=True)[1]
 
 
+def test_two_misheard_stresses_of_one_conversation_are_settled_and_a_third_is_not() -> None:
+    """Defect class: a right conversation waits for a person because one file can have only one row, or its rows excuse
+    another stress or another file."""
+    text = (
+        "До́брий день! Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Як вас зва́ти? Мене́ зва́ти Марі́я. "
+        "Де ви живете́? Я живу́ в Ки́єві. Дя́кую! Ось журна́л. Ду́же дя́кую! До поба́чення! До поба́чення!"
+    )
+    word = letters(text)
+    live, first, second = word.index("живете"), word.index("дякую"), word.rindex("дякую")
+    middle = centres([("computer-Leda and computer-Gacrux", text, {"vowels": []})])["computer-Leda and computer-Gacrux"]
+    heard = says(
+        word,
+        sha256="b4bb7f8e88e0c6c7b2fb8ee9386e7f46de22823e3f6459205880f6d7f94c810f",
+        stress=[[live + 5, live + 3, 9.0], [first + 1, first + 3, 20.0], [second + 1, second + 3, 20.0]],
+        vowels=[[word.index("києві") + 1, *middle[0]]],
+    )
+    assert judge(text, heard, middle, computer=True) == ([], [])
+    assert len(judge(text, heard | {"sha256": "0" * 64}, middle, computer=True)[1]) == 4
+    other = heard["stress"] + [[word.index("журнал") + 4, word.index("журнал") + 1, 9.0]]
+    assert len(judge(text, heard | {"stress": other}, middle, computer=True)[1]) == 1
+
+
+def test_a_sure_verdict_is_settled_only_for_its_own_file_and_mistake() -> None:
+    """Defect class: a recording that a listener heard as right stays refused, or a sure verdict on another file passes."""
+    text = "Ду́же приє́мно!"
+    for recording in vowels.MISHEARD_SURE:
+        heard = says(letters(text), sha256=recording, instead="дуже приємна", by=5.0)
+        assert judge(text, heard, HALIA) == ([], [])
+        assert judge(text, heard | {"sha256": "0" * 64}, HALIA)[0]
+        assert judge(text, heard | {"instead": "дуже приємне"}, HALIA)[0]
+    ordinary = "8f96fa4859f0ce6de134163cadee0d42586895951b35e84ff76896f70d0cc4e5"  # settled only while the model is unsure
+    assert judge(text, heard | {"sha256": ordinary, "by": 1.0}, HALIA) == ([], [])
+    assert judge(text, heard | {"sha256": ordinary}, HALIA)[0]
+
+
 def test_an_unwritten_vowel_still_needs_its_own_listening_proof(monkeypatch: pytest.MonkeyPatch) -> None:
     recording = "1" * 64
     monkeypatch.setitem(vowels.MISHEARD_SOUND, recording, ("и", ""))
@@ -263,6 +298,30 @@ def test_an_unmeasured_voice_is_named_in_the_doubt_about_a_vowel() -> None:
         middle = centres([(speaker, text, heard)] if " and " in speaker else [])
         wrong, doubtful = judge(text, heard, middle.get(speaker), computer=True, speaker=speaker)
         assert not wrong and len(doubtful) == 1 and speaker in doubtful[0]
+
+
+def test_the_command_of_the_doubt_measures_a_new_voice_from_its_single_lines(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: the doubt names no way out, or a whole conversation or two words give a voice its values."""
+    pair, new = "computer-Gacrux and computer-Achernar", "computer-Achernar"
+    [doubt] = judge("ми", says("ми"), None, computer=True, speaker=pair)[1]
+    assert f"to measure {new}, " in doubt and doubt.endswith(f"run: {vowels.MEASURE}")
+    assert "to measure" not in judge("ми", says("ми"), None, speaker="Olha of Commons")[1][0]
+
+    lines = [("ні", new, 3.2), ("сік", new, 3.0), ("кіт", new, 3.6), ("дім", pair, 9.0), ("ліс", "computer-Laomedeia", 3.1)]
+    for text, *_ in lines:
+        (tmp_path / f"{text}.mp3").write_bytes(text.encode())
+    table = tmp_path / "list.tsv"
+    table.write_text("".join(f"{text}.mp3\t{text}\t{speaker}\t\n" for text, speaker, _ in lines), encoding="utf-8")
+    monkeypatch.setattr(vowels, "hear_all", lambda rows: (
+        says(text, vowels=[[1, first, 15.5]]) for (_, text), (*_, first) in zip(rows, lines, strict=True)))
+    monkeypatch.setattr("scripts.a1_course.sound.measure", lambda path: {"wait": 0.1, "edge": -40.0, "loudness": -20.0, "seconds": 1.0})
+    main([str(table), "--centres"])
+    assert capsys.readouterr().out.splitlines()[-2:] == [
+        f'    "{new}": (3.20, 15.50),  # 3 stressed і',
+        "computer-Laomedeia: 1 stressed і measured, at least 3 are needed",
+    ]
 
 
 def test_only_words_that_differ_in_a_near_sound_are_a_pair() -> None:
