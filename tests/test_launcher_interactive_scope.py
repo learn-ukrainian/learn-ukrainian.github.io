@@ -304,8 +304,8 @@ case "${{1:-}}:${{2:-}}" in
     if [ "${{3:-}}" = resolve-cto-designation ]; then exec {python} "${{argv[@]}}"; fi
     lu_test_event "lease-${{3:-}}"
     if [ "${{3:-}}" = open ]; then
-      cat <<'JSON'
-{{"identity":{{"lease":{{"session_id":"session-test","lease_id":"lease-test","generation":1,"fencing_token":1,"expires_at":"2026-07-23T00:00:00Z"}}}}}}
+      cat <<JSON
+{{"identity":{{"lease":{{"session_id":"session-test","lease_id":"lease-test","generation":1,"fencing_token":1,"expires_at":"$(date -u -d '+15 minutes' +%FT%TZ)"}}}}}}
 JSON
     fi
     exit 0
@@ -1521,7 +1521,7 @@ def test_driver_keyboard_interrupt_reaches_the_provider_exactly_once(tmp_path: P
     core = root / MACHINERY / "lib/launcher_core.sh"
     body = core.read_text()
     before_forward = '    if [ "$signal" != INT ] || ! launcher_driver_child_in_foreground "$LC_DRIVER_CHILD_PID"; then\n'
-    after_forward = '    wait "$LC_DRIVER_CHILD_PID" 2>/dev/null || true\n'
+    after_forward = '      kill -s "$signal" "$LC_DRIVER_CHILD_PID" 2>/dev/null || true\n    fi\n'
     assert body.count(before_forward) == body.count(after_forward) == 1
     # Hold the supervisor before its actual decision until the provider has
     # consumed the terminal INT. Standard signals can coalesce while pending.
@@ -1529,7 +1529,7 @@ def test_driver_keyboard_interrupt_reaches_the_provider_exactly_once(tmp_path: P
         before_forward,
         f'    IFS= read -r -t {DEADLINE_S} _ < "$TEST_FORWARD_GATE" || return 98\n' + before_forward,
     )
-    body = body.replace(after_forward, '    : > "$TEST_FORWARD_DECISION"\n' + after_forward)
+    body = body.replace(after_forward, after_forward + '    : > "$TEST_FORWARD_DECISION"\n')
     _write(core, body)
 
     provider = _write(root / "signal-provider.py", r"""
