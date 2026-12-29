@@ -76,7 +76,7 @@ export type LessonBlock =
   | { words: LessonWord[] }
   | { list: LessonWord[]; columns?: 2 }
   | { letters: string[] }
-  /** Rows of short texts: a conversation with its English and one recording of it all, or a word beside its syllables. */
+  /** Rows of short texts: a conversation with its English and one recording of it all (see `linesFirst`), or a word beside its syllables. */
   | { table: Prose[][]; head?: string[]; conversation?: ItemSound }
   | { byHand: { letter: string; image: string }[] }
   | { guide: Omit<ComponentProps<typeof HandwritingGuide>, 'aloud'> }
@@ -102,6 +102,13 @@ export interface Lesson {
    * phrases.ts says what counts as the same words.
    */
   everyWordAloud?: true;
+  /**
+   * The button that plays a whole conversation stands below its table, so the learner meets each line alone first. When one
+   * recording spans several tables, `conversation` belongs to the last of them. scripts/a1_course/pieces.py checks the order.
+   * The switch is for the time in which the lessons are reworked one by one: when every lesson has it, delete it here, in
+   * LessonBlock, LessonPage, pieces.py and sound.py, and keep the button below the table.
+   */
+  linesFirst?: true;
 }
 
 /** The recordings that a lesson gives to all its texts, or nothing without the switch. */

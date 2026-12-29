@@ -111,6 +111,13 @@ class TestParsePreflightResponse:
 
 
 class TestRunPromptPreflight:
+    def test_preflight_has_no_lesson_length_requirement(self):
+        from pipeline.prompt_preflight import build_audit_context
+
+        gates = build_audit_context("a1", 1)
+        assert "Word target" not in gates
+        assert "Min activities" in gates
+
     def test_pass_result(self, tmp_path):
         prompt_path = tmp_path / "prompt.md"
         prompt_path.write_text("test prompt content")

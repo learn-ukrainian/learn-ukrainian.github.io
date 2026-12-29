@@ -58,6 +58,20 @@ def load_yaml_meta(md_file_path: str) -> dict | None:
         return None
 
 
+def plan_for_prompt(plan: dict) -> dict:
+    """Project legacy plans onto teaching content without editing stored data."""
+    result = {key: value for key, value in plan.items()
+              if key not in {"word_target", "word_tolerance", "size_policy"}}
+    for key in ("content_outline", "lessons"):
+        if isinstance(result.get(key), list):
+            result[key] = [
+                {name: value for name, value in section.items() if name not in {"words", "word_target"}}
+                if isinstance(section, dict) else section
+                for section in result[key]
+            ]
+    return result
+
+
 def load_yaml_plan(md_file_path: str) -> dict | None:
     """Load plan data from plans directory if exists (Split Architecture)."""
     md_path = Path(md_file_path)

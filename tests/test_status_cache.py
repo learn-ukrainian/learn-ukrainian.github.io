@@ -24,11 +24,30 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from scripts.audit.report import save_status_cache
 from scripts.audit.status_cache import StatusResult, get_source_paths, read_status
-from scripts.generate_level_status import get_json_cache
+from scripts.generate_mdx import generate_level_status
+from scripts.generate_mdx.generate_level_status import get_json_cache
 
 # =============================================================================
 # Fix 1: Plan path uses track directory, not level_code
 # =============================================================================
+
+def test_status_finds_current_module_layout(tmp_path, monkeypatch):
+    monkeypatch.setattr(generate_level_status, "ROOT", tmp_path)
+    module = tmp_path / "curriculum/l2-uk-en/a2/topic/module.md"
+    module.parent.mkdir(parents=True)
+    module.write_text("# Topic")
+    assert generate_level_status.find_md_file("a2", "topic") == module
+    status_file = module.parent / "status/module.json"
+    status_file.parent.mkdir()
+    status_file.write_text(json.dumps({
+        "overall": {"status": "pass"},
+        "gates": {"lesson": {"message": "12 words (informational only)"}},
+    }))
+    result = get_json_cache("a2", "topic", module)
+    assert result is not None
+    assert result["status"] == "✅ PASS"
+    assert result["actual_words"] == 12
+
 
 class TestPlanMtimePopulated:
     """Verify plan mtime is populated for seminar-like track paths."""
@@ -189,6 +208,40 @@ class TestMultiFileFreshness:
         result = get_json_cache("b1", "06-test-module", self.md_file)
         assert result is not None
         assert result["cached"] is True
+
+    @pytest.mark.parametrize(("message", "overall", "expected"), [
+        ("12/3000", "pass", "✅ PASS"),
+        ("12 words (informational only)", "content-complete", "🔄 PROSE"),
+        ("", "fail", "❌ FAIL"),
+    ])
+    def test_short_or_missing_counts_cannot_override_cached_verdict(self, message, overall, expected):
+        data = json.loads(self.cache_file.read_text())
+        data["gates"]["lesson"]["message"] = message
+        data["overall"]["status"] = overall
+        self.cache_file.write_text(json.dumps(data))
+
+        result = get_json_cache("b1", "06-test-module", self.md_file)
+        assert result["status"] == expected
+
+    def test_length_failure_in_old_cache_requires_current_audit(self):
+        data = json.loads(self.cache_file.read_text())
+        data["gates"]["lesson"].update(status="fail", message="12/3000")
+        data["overall"].update(status="fail", blocking_issues=["Word count too low"])
+        self.cache_file.write_text(json.dumps(data))
+        assert get_json_cache("b1", "06-test-module", self.md_file) is None
+
+    @pytest.mark.parametrize(("output", "expected", "issues"), [
+        ("✅ AUDIT PASSED\nWords ℹ️ 15 words (informational only)", "✅ PASS", ["-"]),
+        ("✅ AUDIT PASSED\nWords ✅ 300/3000", "✅ PASS", ["-"]),
+        ("Missing required activity types", "❌ FAIL", ["activities"]),
+    ])
+    def test_uncached_audit_keeps_verdict_and_practice_issues(self, monkeypatch, output, expected, issues):
+        self.cache_file.unlink()
+        completed = generate_level_status.subprocess.CompletedProcess([], 0, output, "")
+        monkeypatch.setattr(generate_level_status.subprocess, "run", lambda *args, **kwargs: completed)
+        row = generate_level_status.audit_module(self.md_file)
+        assert row["status"] == expected
+        assert row["issues"] == issues
 
     def test_cache_stale_when_md_is_newer(self):
         """Cache should be stale when .md file is newer than last_audit."""

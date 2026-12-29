@@ -21,6 +21,26 @@ TAKE = {
 }  # fmt: skip
 
 
+@pytest.mark.parametrize(("peak", "end", "allowed"), [(2, 1970, True), (3, 1970, False), (2, 2095, False)])
+def test_only_quiet_samples_join_the_zero_runs_at_a_cut(
+    monkeypatch: pytest.MonkeyPatch, peak: int, end: int, allowed: bool
+) -> None:
+    """Lesson 6 has four MP3 gaps in one pause. A louder sample or a total over 700 ms breaks the proof."""
+    import numpy
+
+    raw = numpy.ones(24 * 2200)
+    raw[24 * 1390 : 24 * end] = 0
+    for at in (1510, 1675, 1755):
+        raw[24 * at] = -peak / 32768 if at == 1675 else 2 / 32768
+    mp3 = numpy.ones_like(raw)
+    for start, length in [(1390, 120), (1515, 155), (1680, 75), (1760, 210)]:
+        mp3[24 * start : 24 * (start + length)] = 0
+    monkeypatch.setattr(sound, "_samples", lambda path, rate: [mp3])
+    pauses = recordings._raw_pauses(raw, [1605])
+    proof = {"raw_sha256": "raw", "trim_ms": 0, "pauses": pauses}
+    assert sound._proven_pauses(Path("conversation.mp3"), proof, "raw") is allowed
+
+
 def row(file: str, content: bytes, **changed: str) -> dict[str, str]:
     values = (file, hashlib.sha256(content).hexdigest(), "model-old", "Leda", "2026-12-27", "list", "Smile.", "a" * 64)
     return dict(zip(recordings.COLUMNS, values, strict=True)) | changed
