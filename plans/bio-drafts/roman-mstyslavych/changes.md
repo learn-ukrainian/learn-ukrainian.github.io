@@ -142,3 +142,5 @@ The 1989 scan (67,037,803 bytes) places note 2 on printed p. 369, including the 
 6. Taken in ¶¶73 and 82. The region has a proper name (§ 50.1), and the comma precedes a consonant (§ 24.1.2). Hrushevskyi’s own spelling remains in the note.
 
 The final sweep covered the entire page. The other changes under §§ 23–25 are in ¶¶23, 29, 37, 60 and 99, the entry for 1203 or 1204, the introductory sentence about the stories and the visit instructions. The words of direct quotations have not been modernized. The old and new reader builds contain 1,893 and 1,909 text and alternative-text items. All 268 local links resolve in each. The five new buttons open the corresponding entries in the dictionary. The existing public archive remains intact. The edition stays at 0.9.
+
+The edition of the poem names Олексій Коваленко in both the heading and the closing note. Note 16, the bibliography and the reading list now use «Олексія Коваленка», as does the source list.
