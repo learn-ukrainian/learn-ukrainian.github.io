@@ -206,8 +206,61 @@ def test_new_page_is_refused_without_any_one_approved_step(tmp_path: Path, route
     assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 1)
     for step in _steps(page):
         _finish(tmp_path, page, without=step["id"])
+        # After a text change, both teacher steps still need their own proof.
+        if step["id"] in ("teacher_repairs", "teacher_reread"):
+            record = tr.record_path(page, tmp_path)
+            data = json.loads(record.read_text())
+            data["before_fingerprint"] = "0" * 64
+            record.write_text(json.dumps(data))
         faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref="main")
         assert any(f"missing required step '{step['id']}'" in fault for fault in faults), step["id"]
+
+
+@pytest.mark.parametrize("fault", [None, "letter", "must", "other-text", "reader", "missing-part", "before"])
+def test_only_a_clean_first_teacher_reading_counts_as_the_rereading(
+    tmp_path: Path, route: str, fault: str | None, capsys: pytest.CaptureFixture[str]
+) -> None:
+    page = f"{route}/story"
+    published = "2026-12-26T04:00:00Z"
+    _base(tmp_path, page, published=published, public=False)
+    _page(tmp_path, page, title="Story", published=published)
+    _finish(tmp_path, page)
+    path = tr.record_path(page, tmp_path)
+    record = json.loads(path.read_text())
+    times = record["step_timestamps"]
+    del times["teacher_repairs"], times["teacher_reread"]
+    other = tr._fingerprint_payload(page, ["Other text"])
+    if fault == "letter":
+        _page(tmp_path, page, title="Store", published=published)
+    elif fault == "must":
+        point = {"place": "title", "issue": "typo", "quote": "Story"}
+        record.update(response=_answer(tmp_path, page, [point]), must_count=1,
+                      must=[{"place": "title", "issue": "typo", "status": "declined", "proof": "Title matches sources.md:4"}])
+    elif fault == "other-text":
+        record["response"] = _answer(tmp_path, page, fingerprint=other) + "\n" + record["response"]
+    elif fault == "reader":
+        record["model"] = "gpt-6.2-sol"
+    elif fault == "missing-part":
+        record["task"] = ["part-1", "part-2"]
+    elif fault == "before":
+        record["before_fingerprint"] = other
+    record["response_sha256"] = tr.sha256_bytes(record["response"].encode())
+    path.write_text(json.dumps(record))
+    assert tr.main(["check", "--no-dist", "--base-ref", "main"], root=tmp_path) == (1 if fault else 0)
+    capsys.readouterr()
+
+    # Ask before ordering the final reading.
+    del times["final_read"], times["publish"]
+    path.write_text(json.dumps(record))
+    for step, action in (("teacher_repairs", "skip"), ("teacher_reread", "skip"), ("final_read", "run")):
+        code = tr.main(["check-step", page, "--step", step], root=tmp_path)
+        decision = json.loads(capsys.readouterr().out)
+        if fault:
+            assert decision["action"] != "skip"
+            if step == "final_read":
+                assert code == 1 and "teacher_reread" in decision["missing"]
+        else:
+            assert code == 0 and decision["action"] == action
 
 
 def _publish(root: Path, page: str, *, pull_request: int | None, body: str = "", posted: str = "2026-12-26T06:00:00Z",

@@ -2140,9 +2140,16 @@ def _changed_after_reading(record: dict[str, Any]) -> bool:
     return any(fingerprint not in (None, read[-1]) for fingerprint in read)
 
 
+def _is_story_page(page: str) -> bool:
+    return (
+        page.startswith(("bio/", "hist/")) and page.count("/") == 1
+        and not _is_entrance_page(page) and bool(PAGE_RE.fullmatch(page))
+    )
+
+
 def _nothing_repaired(page: str, record: dict[str, Any]) -> bool:
-    """The reader's own answers for an A1 lesson prove it: all are for the recorded text and none holds a MUST."""
-    if re.fullmatch(r"a1/lesson-\d+", page) is None:
+    """All answers for this lesson or life are for the recorded text and none holds a MUST."""
+    if not (_is_story_page(page) or re.fullmatch(r"a1/lesson-\d+", page)):
         return False
     try:
         answers = _read_answers(str(record.get("response") or ""))
@@ -2425,12 +2432,14 @@ def validate_step_order(
                 continue
             if approval_counts and step_id == "owner_read" and dep in ("final_read", "sound") and dep in effective_parsed:
                 continue
-            if nothing_repaired and dep in effective_parsed and (step_id, dep) in (
-                ("ukrainian_check", "teacher_read"),
-                ("teacher_repairs", "ukrainian_check"),
-                ("teacher_reread", "teacher_repairs"),
-            ):
-                continue
+            if nothing_repaired and dep in effective_parsed:
+                if (step_id, dep) in (("ukrainian_check", "teacher_read"), ("teacher_repairs", "ukrainian_check")):
+                    continue
+                # Keep the order of two explicit story steps. A substituted time dates only the first reading.
+                if (step_id, dep) == ("teacher_reread", "teacher_repairs") and (
+                    not _is_story_page(page) or step_id not in parsed or dep not in parsed
+                ):
+                    continue
             if dep not in effective_parsed:
                 dep_step = by_id.get(dep, {})
                 dep_required = dep_step.get("required_for_publish") is True and not (
@@ -2497,7 +2506,7 @@ def step_decision(
     ``completed`` maps settled step ids to ``(page_fingerprint, sound_sha256)``.
     A changed text fingerprint invalidates text readings and closing steps; a changed sound digest
     invalidates ``sound``, ``final_read``, ``review_of_record``, and ``publish`` on A1 lessons.
-    On an A1 lesson, a clean ``teacher_read`` (``nothing_repaired=True`` or ``teacher_must_count == 0``
+    On an A1 lesson, life or history lesson, a clean ``teacher_read`` (``nothing_repaired=True`` or ``teacher_must_count == 0``
     when no prior repair occurred) on the same digest counts as ``teacher_reread`` and ``teacher_repairs``.
     """
     if workflow is None:
@@ -2537,7 +2546,7 @@ def step_decision(
         return StepDecision("skip", f"{page}: step {step_id!r} already settled for this digest")
 
     clean_ok = (nothing_repaired is True) if nothing_repaired is not None else (teacher_must_count == 0)
-    clean_first = is_a1 and clean_ok and _settled("teacher_read")
+    clean_first = (is_a1 or _is_story_page(page)) and clean_ok and _settled("teacher_read")
     if clean_first and step_id in ("teacher_repairs", "teacher_reread"):
         return StepDecision(
             "skip",
@@ -5892,7 +5901,8 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
             sound_sha = _a1_sound_sha_for_page(args.page, root)
             completed: dict[str, tuple[str | None, str | None]] = {}
             must_count = args.teacher_must_count
-            nothing_repaired_flag: bool | None = None
+            story = _is_story_page(args.page)
+            nothing_repaired_flag: bool | None = False if story else None
             if sound_sha is not None:
                 completed["sound"] = (content.fingerprint, sound_sha)
             rec_file = record_path(args.page, root)
@@ -5911,7 +5921,16 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                                 completed[sid] = (rec_fp, rec_snd)
                             elif sid != "sound":
                                 completed[sid] = (rec_fp, None)
-                    if args.teacher_must_count is None:
+                    if story:
+                        # A count alone cannot prove who read the page or whether every named part answered.
+                        nothing_repaired_flag = (
+                            must_count in (None, 0) and _nothing_repaired(args.page, rec_data)
+                            and "writer" in rec_data and "editor" in rec_data
+                            and not validate_record_data(args.page, rec_data)
+                            and not _check_stand_in_teacher(args.page, rec_data, root)
+                            and not _check_answers(args.page, rec_data, root, content)
+                        )
+                    elif args.teacher_must_count is None:
                         nothing_repaired_flag = _nothing_repaired(args.page, rec_data)
                         if isinstance(rec_data.get("must"), list):
                             must_count = len(rec_data["must"])
