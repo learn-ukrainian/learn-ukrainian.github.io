@@ -9,11 +9,13 @@ import {
   addCheck,
   loadPage,
   loadRecord,
+  loadRepairs,
   modelName,
   order,
   problems,
   publicPages,
   readerText,
+  uncompared,
   waits,
 } from '../../scripts/source-check.mjs';
 
@@ -24,8 +26,9 @@ describe('public pages', () => {
     expect(pages).toContain('hist/orsha-1514');
   });
   it.each(pages)('%s was compared, or waits for its record from before the check', (name) => {
-    const [page, record] = [loadPage(name), loadRecord(name)];
-    if (!waits(name, page, record)) expect(problems(name, page, record).join('\n')).toBe('');
+    const [page, record, repairs] = [loadPage(name), loadRecord(name), loadRepairs(name)];
+    if (!waits(name, page, record))
+      expect(problems(name, page, record, repairs).join('\n')).toBe('');
   });
 });
 
@@ -544,5 +547,160 @@ describe('the record', () => {
       '(stops 1) 1527 · Канів',
     ]);
     expect(text).toContain('Прибув гонець від царевича.');
+  });
+});
+
+describe('link repairs', () => {
+  const receipt = (
+    repairs: Array<{ links: Array<{ old: string; new: string }> }>,
+    overrides: Record<string, unknown> = {},
+  ) => ({
+    schema: 'link-repairs.v1',
+    page: 'bio/x',
+    repairs,
+    ...overrides,
+  });
+
+  // Defect class: a repaired outside link forces a new comparison even when listed in the page receipt.
+  it('accepts a changed outside address listed in the page receipt, including neighbours and titles', () => {
+    const repaired = changed('https://example.org/a#1', 'https://example.org/a-repaired');
+    const links = receipt([
+      { links: [{ old: 'https://example.org/a#1', new: 'https://example.org/a-repaired' }] },
+    ]);
+    expect(uncompared(repaired, compared, links)).toEqual([]);
+    expect(problems('bio/x', repaired, compared, links)).toEqual([]);
+    expect(order('bio/x', repaired, compared, 'RULES', [], links)).not.toMatch(/^- \[/m);
+    // addCheck still writes only what a checker actually answered.
+    const untouched = check(compared, sol, { page: repaired, answers: [] });
+    expect(uncompared(repaired, untouched)).toHaveLength(1);
+
+    // A link in a passage with a following sentence and section title beside it also passes.
+    const withSourceLink = structuredClone(page) as any;
+    withSourceLink.sources[1].body = [
+      '<p><strong>961.</strong> <a href="https://example.org/old">Лев Диякон</a>. Він писав про князя.</p>',
+    ];
+    const answers = readerText(withSourceLink).map(({ id }) => ({ ...ok, id }));
+    const record = check(check(undefined, sol, { page: withSourceLink, answers }), neon, {
+      page: withSourceLink,
+      answers,
+    });
+    const fixedSource = JSON.parse(
+      JSON.stringify(withSourceLink).replace('https://example.org/old', 'https://example.org/new'),
+    );
+    const sourceLinks = receipt([
+      { links: [{ old: 'https://example.org/old', new: 'https://example.org/new' }] },
+    ]);
+    expect(uncompared(fixedSource, record, sourceLinks)).toEqual([]);
+    expect(problems('bio/x', fixedSource, record, sourceLinks)).toEqual([]);
+    expect(order('bio/x', fixedSource, record, 'RULES', [], sourceLinks)).not.toMatch(/^- \[/m);
+  });
+
+  // Defect class: a link-repair receipt masks an extra word change or a visible-text edit.
+  it('fails when one more word or visible link text changes alongside a listed link repair', () => {
+    const edited = JSON.parse(
+      JSON.stringify(page)
+        .replace('https://example.org/a#1', 'https://example.org/a-repaired')
+        .replace('с. 190', 'с. 191'),
+    );
+    const links = receipt([
+      { links: [{ old: 'https://example.org/a#1', new: 'https://example.org/a-repaired' }] },
+    ]);
+    expect(uncompared(edited, compared, links)).toHaveLength(1);
+    expect(problems('bio/x', edited, compared, links).join('\n')).toContain('1 sentence(s)');
+    expect(order('bio/x', edited, compared, 'RULES', [], links)).toMatch(/^- \[\w+\]/m);
+
+    // Only the href attribute of an outside link is reverted, never visible words matching the URL.
+    const visibleUrl = structuredClone(page) as any;
+    visibleUrl.chapters[0].paragraphs[0].evidence =
+      '<strong>1. <a href="https://example.org/old">https://example.org/old</a>.</strong>';
+    const answers = readerText(visibleUrl).map(({ id }) => ({ ...ok, id }));
+    const record = check(check(undefined, sol, { page: visibleUrl, answers }), neon, {
+      page: visibleUrl,
+      answers,
+    });
+    const bothChanged = JSON.parse(
+      JSON.stringify(visibleUrl).replaceAll('https://example.org/old', 'https://example.org/new'),
+    );
+    const urlLinks = receipt([
+      { links: [{ old: 'https://example.org/old', new: 'https://example.org/new' }] },
+    ]);
+    expect(uncompared(bothChanged, record, urlLinks)).toHaveLength(1);
+    expect(problems('bio/x', bothChanged, record, urlLinks).join('\n')).toContain('1 sentence(s)');
+  });
+
+  // Defect class: an unlisted outside address or reversed link passes under an unrelated receipt.
+  it('fails when the changed outside address is not listed in the receipt', () => {
+    const unlisted = changed('https://example.org/a#1', 'https://example.org/other');
+    const links = receipt([
+      { links: [{ old: 'https://example.org/a#1', new: 'https://example.org/a-repaired' }] },
+    ]);
+    expect(uncompared(unlisted, compared, links)).toHaveLength(1);
+    expect(problems('bio/x', unlisted, compared, links).join('\n')).toContain('1 sentence(s)');
+    expect(order('bio/x', unlisted, compared, 'RULES', [], links)).toMatch(/^- \[\w+\]/m);
+
+    // Reversing a listed repair (new -> old) is never accepted.
+    const reversed = changed('https://example.org/b', 'https://example.org/a#1');
+    const forwardLinks = receipt([
+      { links: [{ old: 'https://example.org/a#1', new: 'https://example.org/b' }] },
+    ]);
+    expect(uncompared(reversed, compared, forwardLinks)).toHaveLength(1);
+    expect(problems('bio/x', reversed, compared, forwardLinks).join('\n')).toContain('1 sentence(s)');
+  });
+
+  // Defect class: a receipt for another page, another schema, or unreadable input grants a pass or hides its error.
+  it('refuses a receipt for another page, another schema, or unreadable input with one plain line', () => {
+    const repaired = changed('https://example.org/a#1', 'https://example.org/a-repaired');
+    const pair = [{ links: [{ old: 'https://example.org/a#1', new: 'https://example.org/a-repaired' }] }];
+
+    const cases: Array<[string, unknown, string]> = [
+      ['another page', receipt(pair, { page: 'bio/y' }), 'bio/x: link-repair receipt is for bio/y'],
+      ['another schema', receipt(pair, { schema: 'link-repairs.v2' }), 'schema'],
+      ['unreadable error', new Error('Unexpected token'), 'unreadable'],
+      ['malformed repairs', receipt(pair, { repairs: 'bad' }), 'unreadable'],
+    ];
+    for (const [, badReceipt, expectedText] of cases) {
+      expect(uncompared(repaired, compared, badReceipt as any)).toHaveLength(1);
+      expect(order('bio/x', repaired, compared, 'RULES', [], badReceipt as any)).toMatch(/^- \[\w+\]/m);
+      const found = problems('bio/x', repaired, compared, badReceipt as any);
+      expect(found.length).toBeGreaterThanOrEqual(2);
+      expect(found[0]).toContain(expectedText);
+      expect(found[0]).not.toContain('\n');
+    }
+  });
+
+  // Defect class: chained link repairs (old -> middle -> new) fail to trace back to the compared address.
+  it('accepts a chained link repair across multiple receipt entries', () => {
+    const chained = changed('https://example.org/a#1', 'https://example.org/final');
+    const links = receipt([
+      { links: [{ old: 'https://example.org/a#1', new: 'https://example.org/middle' }] },
+      { links: [{ old: 'https://example.org/middle', new: 'https://example.org/final' }] },
+    ]);
+    expect(uncompared(chained, compared, links)).toEqual([]);
+    expect(problems('bio/x', chained, compared, links)).toEqual([]);
+    expect(order('bio/x', chained, compared, 'RULES', [], links)).not.toMatch(/^- \[/m);
+
+    // Changing one word alongside a chained repair still fails.
+    const tampered = JSON.parse(JSON.stringify(chained).replace('с. 190', 'с. 191'));
+    expect(uncompared(tampered, compared, links)).toHaveLength(1);
+  });
+
+  // Defect class: reverting all occurrences of new->old breaks a sentence that already had the new address before.
+  it('keeps a sentence that already had the new address before the repair compared', () => {
+    // Paragraph 1 originally had https://example.org/a#1; paragraph 2 already had https://example.org/b.
+    const merged = changed('https://example.org/a#1', 'https://example.org/b');
+    const links = receipt([
+      { links: [{ old: 'https://example.org/a#1', new: 'https://example.org/b' }] },
+    ]);
+    expect(uncompared(merged, compared, links)).toEqual([]);
+    expect(problems('bio/x', merged, compared, links)).toEqual([]);
+    expect(order('bio/x', merged, compared, 'RULES', [], links)).not.toMatch(/^- \[/m);
+
+    // Adding an extra uncompared copy of paragraph 2 still fails count accounting.
+    const duplicated = structuredClone(merged) as any;
+    duplicated.chapters[0].paragraphs.push({
+      ...duplicated.chapters[0].paragraphs[1],
+      n: 9,
+    });
+    expect(uncompared(duplicated, compared, links).length).toBeGreaterThan(0);
   });
 });

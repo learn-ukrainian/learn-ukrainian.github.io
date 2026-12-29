@@ -3,12 +3,21 @@
 // The rules for the checker and the steps: docs/bio-epic/source-check.md.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const RECORDS = join(repo, 'site/src/data/source-checks');
+const LINK_REPAIRS_SCHEMA = 'link-repairs.v1';
+const OUTSIDE_URL = /^https?:\/\/[^\s"<>]+$/;
 const RULES = 'docs/bio-epic/source-check.md';
 const KINDS = {
   bio: { folder: 'site/src/data/bio/entries', file: 'entry.json' },
@@ -100,15 +109,17 @@ const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
  * The text between the tags of a piece of HTML, read once from start to end. A block ends its line,
  * the address of an outside link stays, and two elements that touch get a space between them.
  */
-function plain(html) {
+function plain(html, revert) {
   const pieces = html.match(/<[^>]*>|[^<]+|</g) ?? [];
   let text = '';
   let address = '';
   pieces.forEach((piece, i) => {
     const next = pieces[i + 1] ?? '';
     if (!/^<[^>]*>$/.test(piece)) text += piece;
-    else if (OUTSIDE_LINK.test(piece)) address = piece.match(OUTSIDE_LINK)[1];
-    else if (piece === '</a>' && address) {
+    else if (OUTSIDE_LINK.test(piece)) {
+      const raw = piece.match(OUTSIDE_LINK)[1];
+      address = revert?.get(raw) ?? raw;
+    } else if (piece === '</a>' && address) {
       text += ` ⟨${address}⟩`;
       address = '';
     } else if (BLOCK_END.test(piece)) text += '\n';
@@ -118,8 +129,8 @@ function plain(html) {
 }
 
 /** The words of a piece of HTML, one block to a line. */
-function words(html) {
-  return plain(html)
+function words(html, revert) {
+  return plain(html, revert)
     .replace(/&(?:#(\d+)|(\w+));/g, (all, code, name) =>
       code ? String.fromCodePoint(Number(code)) : (ENTITIES[name] ?? all),
     )
@@ -142,9 +153,9 @@ function sentences(line) {
   return found;
 }
 
-const lettering = (svg) =>
+const lettering = (svg, revert) =>
   [...svg.matchAll(/<(text|title|desc)\b[^>]*>([\s\S]*?)<\/\1>/g)]
-    .map(([, , inner]) => words(inner).join(' '))
+    .map(([, , inner]) => words(inner, revert).join(' '))
     .filter(Boolean)
     .sort();
 
@@ -156,18 +167,13 @@ const unnumbered = (html) =>
     .replace(/(\bid="e[^"]+"[^>]*>(?:<[^>]+>)*)(?:Абзаци?\s)?\d[\d,–\s]*\p{L}?\.\s*/gu, '$1');
 const unnumberedNote = (html) =>
   html.replace(/^((?:<[^>]+>)*)\d+\p{L}?\.((?:<\/\w+>)*)\s/u, '$1$2');
-const first = (html) => sentences(words(html)[0] ?? '')[0] ?? '';
+const first = (html, revert) => sentences(words(html, revert)[0] ?? '')[0] ?? '';
 
 const fingerprint = (text) => createHash('sha256').update(text).digest('hex').slice(0, 8);
 
-/**
- * Every sentence of a page in reading order: `{ id, words, place, text }`. `words` is a fingerprint
- * of the sentence alone. `id` is one of the sentence as it stands: after the sentence before it, and
- * for a note, label, title or caption beside its passage, picture or view. Nothing is guessed: with
- * another neighbour it is another statement.
- */
-export function readerText(page) {
+function readPage(page, revert) {
   const found = [];
+  const toWords = (html) => words(html, revert);
   // The notes that paragraphs name by number. The number itself is layout.
   const texts = new Map(
     (page.sources ?? [])
@@ -178,12 +184,12 @@ export function readerText(page) {
       .map(([, , id, note]) => [id, note]),
   );
   // A note is named by its first sentence, or by all its words when another note begins alike.
-  const openings = [...texts.values()].map(first);
+  const openings = [...texts.values()].map((note) => first(note, revert));
   const named = (id) => {
     const note = texts.get(id);
     if (note === undefined) return id;
-    const start = first(note);
-    return openings.filter((one) => one === start).length > 1 ? words(note).join(' ') : start;
+    const start = first(note, revert);
+    return openings.filter((one) => one === start).length > 1 ? toWords(note).join(' ') : start;
   };
   // A stop of the journey names its paragraph by number.
   const numbered = new Map();
@@ -204,12 +210,12 @@ export function readerText(page) {
   // `row` stands before every sentence.
   const say = (at, html, row = '') => {
     if (html.startsWith('<svg')) {
-      const names = lettering(html);
+      const names = lettering(html, revert);
       if (names.length) add(at, 'Написи на карті: ' + [...new Set(names)].join(', '));
     } else
       add(
         at,
-        ...words(unnumbered(html))
+        ...toWords(unnumbered(html))
           .flatMap(sentences)
           .map((sentence) => row + sentence),
       );
@@ -224,7 +230,7 @@ export function readerText(page) {
         // A view without a label has no button.
         for (const { label, name, to } of value.filter((one) => one.label))
           add({ ...at, owner: [[name ?? to]] }, `Напис на кнопці: ${label}`);
-      else if (/^(?:cells|heads?)$/.test(key)) add(at, value.flatMap(words).join(' | '));
+      else if (/^(?:cells|heads?)$/.test(key)) add(at, value.flatMap(toWords).join(' | '));
       else
         value.forEach((item, i) =>
           walk(
@@ -236,14 +242,14 @@ export function readerText(page) {
     } else if (value && typeof value === 'object') {
       const head = ROW.filter((name) => typeof value[name] === 'string');
       const row =
-        head.map((name) => words(value[name]).join(' ')).join(' · ') +
+        head.map((name) => toWords(value[name]).join(' ')).join(' · ') +
         (value.approx ? ' · Місце приблизне' : '');
       const rest = Object.entries(value).filter(
         ([name, item]) => !NOT_READ.has(name) && !head.includes(name) && item !== null,
       );
       if (typeof value.word === 'string' && rest.length) {
         // A word of the dictionary with its meaning and source is one statement.
-        add(at, row + ': ' + rest.flatMap(([, item]) => words(item)).join(' '));
+        add(at, row + ': ' + rest.flatMap(([, item]) => toWords(item)).join(' '));
         return;
       }
       const before = found.length;
@@ -283,6 +289,14 @@ export function readerText(page) {
     text,
   }));
 }
+
+/**
+ * Every sentence of a page in reading order: `{ id, words, place, text }`. `words` is a fingerprint
+ * of the sentence alone. `id` is one of the sentence as it stands: after the sentence before it, and
+ * for a note, label, title or caption beside its passage, picture or view. Nothing is guessed: with
+ * another neighbour it is another statement.
+ */
+export const readerText = (page) => readPage(page);
 
 // ---------------------------------------------------------------- what is still open
 
@@ -331,29 +345,175 @@ function compared(record) {
   return count(listed.filter((id) => answered.has(id)));
 }
 
-/** Divide sentences into those that `known` covers and the rest. A second copy needs a second count. */
-function divide(lines, known) {
-  const left = new Map(known);
-  const [done, open] = [[], []];
-  for (const line of lines) {
-    const n = left.get(line.id) ?? 0;
-    left.set(line.id, n - 1);
-    (n > 0 ? done : open).push(line);
+const oneLine = (text) => String(text).replace(/\s+/g, ' ').trim();
+const isOutsideUrl = (value) =>
+  typeof value === 'string' && OUTSIDE_URL.test(value) && !/\p{Cc}/u.test(value);
+
+/** Compose link-repair entries in order into net (old, new) pairs, matching page_proof. */
+function composedChanges(entries) {
+  let pairs = [];
+  for (const entry of entries) {
+    const stepLinks = entry.links
+      .filter(({ old, new: next }) => old !== next)
+      .map(({ old, new: next }) => [old, next]);
+    const used = new Set();
+    const nextPairs = [];
+    const seen = new Set();
+    const push = (old, next) => {
+      if (old === next) return;
+      const key = old + '\0' + next;
+      if (!seen.has(key)) {
+        seen.add(key);
+        nextPairs.push([old, next]);
+      }
+    };
+    for (const [orig, cur] of pairs) {
+      const advanced = stepLinks.filter(([old]) => old === cur).map(([, next]) => next);
+      if (advanced.length) {
+        for (const next of advanced) {
+          used.add(cur + '\0' + next);
+          push(orig, next);
+        }
+      } else push(orig, cur);
+    }
+    for (const [old, next] of stepLinks) if (!used.has(old + '\0' + next)) push(old, next);
+    pairs = nextPairs;
   }
+  return pairs;
+}
+
+/**
+ * Reverse maps (new -> old) for each suffix of `repairs` (newest first).
+ * Handles chained repairs, intermediate comparisons, and multiple old addresses replaced by one new.
+ */
+function reverseMaps(repairs) {
+  const maps = [];
+  const seenMaps = new Set();
+  for (let i = repairs.length - 1; i >= 0; i -= 1) {
+    const pairs = composedChanges(repairs.slice(i));
+    const byNew = new Map();
+    for (const [old, next] of pairs) {
+      const list = byNew.get(next) ?? [];
+      if (!list.includes(old)) list.push(old);
+      byNew.set(next, list);
+    }
+    const layers = Math.max(0, ...[...byNew.values()].map((list) => list.length));
+    for (let layer = 0; layer < layers; layer += 1) {
+      const step = new Map();
+      for (const [next, list] of byNew) step.set(next, list[Math.min(layer, list.length - 1)]);
+      const resolved = new Map();
+      for (const start of step.keys()) {
+        const visited = new Set();
+        let cur = start;
+        while (step.has(cur) && !visited.has(cur)) {
+          visited.add(cur);
+          cur = step.get(cur);
+        }
+        if (cur !== start) resolved.set(start, cur);
+      }
+      const key = JSON.stringify([...resolved.entries()].sort());
+      if (resolved.size && !seenMaps.has(key)) {
+        seenMaps.add(key);
+        maps.push(resolved);
+      }
+    }
+  }
+  return maps;
+}
+
+function parseRepairs(name, receipt) {
+  if (receipt === undefined) return { ok: true, maps: [] };
+  if (receipt instanceof Error)
+    return {
+      ok: false,
+      error: `${name}: link-repair receipt is unreadable (${oneLine(receipt.message)})`,
+      maps: [],
+    };
+  if (!receipt || typeof receipt !== 'object' || Array.isArray(receipt))
+    return { ok: false, error: `${name}: link-repair receipt is unreadable`, maps: [] };
+  if (receipt.schema !== LINK_REPAIRS_SCHEMA)
+    return {
+      ok: false,
+      error: `${name}: link-repair receipt has schema ${oneLine(JSON.stringify(receipt.schema))}, expected "${LINK_REPAIRS_SCHEMA}"`,
+      maps: [],
+    };
+  if (receipt.page !== name) {
+    const named =
+      typeof receipt.page === 'string' && receipt.page.trim()
+        ? oneLine(receipt.page)
+        : '(missing page)';
+    return { ok: false, error: `${name}: link-repair receipt is for ${named}`, maps: [] };
+  }
+  if (
+    !Array.isArray(receipt.repairs) ||
+    !receipt.repairs.every(
+      (entry) =>
+        entry &&
+        typeof entry === 'object' &&
+        !Array.isArray(entry) &&
+        Array.isArray(entry.links) &&
+        entry.links.every(
+          (link) =>
+            link &&
+            typeof link === 'object' &&
+            !Array.isArray(link) &&
+            isOutsideUrl(link.old) &&
+            isOutsideUrl(link.new),
+        ),
+    )
+  )
+    return { ok: false, error: `${name}: link-repair receipt is unreadable`, maps: [] };
+  return { ok: true, maps: reverseMaps(receipt.repairs) };
+}
+
+/** Divide sentences into those that `known` covers and the rest. A second copy needs a second count. */
+function divide(lines, known, copies = []) {
+  const left = new Map(known);
+  const matched = new Array(lines.length).fill(false);
+  const options = lines.map((line, i) => {
+    const ids = [line.id];
+    for (const copy of copies)
+      if (copy.length === lines.length && copy[i].place === line.place && !ids.includes(copy[i].id))
+        ids.push(copy[i].id);
+    return ids;
+  });
+  for (const pass of [1, 2])
+    for (const [i, ids] of options.entries()) {
+      if (matched[i] || (pass === 1) !== (ids.length === 1)) continue;
+      const hit = ids.find((id) => (left.get(id) ?? 0) > 0);
+      if (hit !== undefined) {
+        left.set(hit, left.get(hit) - 1);
+        matched[i] = true;
+      }
+    }
+  const [done, open] = [[], []];
+  lines.forEach((line, i) => (matched[i] ? done : open).push(line));
   return { done, open };
 }
 
 /** The sentences that nobody has compared as they stand on the page now. */
-export const uncompared = (page, record) => divide(readerText(page), compared(record)).open;
+export function uncompared(page, record, repairs) {
+  const lines = readerText(page);
+  const parsed = record?.page ? parseRepairs(record.page, repairs) : { ok: false, maps: [] };
+  const copies = parsed.ok ? parsed.maps.map((map) => readPage(page, map)) : [];
+  return divide(lines, compared(record), copies).open;
+}
 
 /**
  * Whether a check read all of this page. It must name the page, its sentences must give the
  * fingerprint of the text it names, and most of the page must still stand as it was read.
  */
-function whole(page, record, check) {
+function whole(page, record, check, copies = [], lines = readerText(page)) {
   const { read, of, text, ids = '' } = check;
   if (!(of > 0) || read !== of) return false;
-  const now = [...new Set(idsOf(readerText(page)))];
+  const groups = new Map();
+  lines.forEach((line, i) => {
+    const set = groups.get(line.id) ?? new Set([line.id]);
+    for (const copy of copies)
+      if (copy.length === lines.length && copy[i].place === line.place) set.add(copy[i].id);
+    groups.set(line.id, set);
+  });
+  const now = [...groups.values()];
   const most = (stands) => now.filter(stands).length * 2 > now.length;
   if (readBefore(record, text)) {
     // Which sentences it read was not kept. Those that a later correction compared were not among them.
@@ -361,22 +521,22 @@ function whole(page, record, check) {
       record,
       record.checks.filter((one) => one.read < one.of),
     );
-    return most((id) => !corrected.has(id));
+    return most((set) => [...set].every((id) => !corrected.has(id)));
   }
   const known = new Set(ids.split(' '));
   return (
     check.page === record.page &&
     known.size === of &&
     fingerprint(ids) === text &&
-    most((id) => known.has(id))
+    most((set) => [...set].some((id) => known.has(id)))
   );
 }
 
 /** How many companies read the whole page. Two count together only when both read the same text. */
-function readings(page, record) {
+function readings(page, record, copies = [], lines = readerText(page)) {
   const readers = new Map();
   for (const check of record?.checks ?? [])
-    if (whole(page, record, check))
+    if (whole(page, record, check, copies, lines))
       readers.set(check.text, new Set(readers.get(check.text)).add(MODELS.get(check.checker)));
   return Math.max(0, ...[...readers.values()].map(({ size }) => size));
 }
@@ -394,7 +554,7 @@ export const waits = (name, page, record) =>
   );
 
 /** Why this page may not be public. Empty means it may. */
-export function problems(name, page, record) {
+export function problems(name, page, record, repairs) {
   if (!record)
     return [
       `${name}: nobody has compared this page with its sources. ` +
@@ -402,7 +562,12 @@ export function problems(name, page, record) {
     ];
   const out = [];
   if (record.page !== name) out.push(`${name}: this is the record of ${record.page}`);
-  const open = uncompared(page, record);
+  const parsed = parseRepairs(name, repairs);
+  if (!parsed.ok) out.push(parsed.error);
+  const lines = readerText(page);
+  const copies =
+    parsed.ok && record.page === name ? parsed.maps.map((map) => readPage(page, map)) : [];
+  const open = divide(lines, compared(record), copies).open;
   if (open.length)
     out.push(
       [
@@ -412,7 +577,7 @@ export function problems(name, page, record) {
         `Only these need comparing. Run: npm run --silent source:order -- ${name} > order.md (steps: ${RULES})`,
       ].join('\n'),
     );
-  const present = new Set(readerText(page).map(({ words }) => words));
+  const present = new Set(lines.map(({ words }) => words));
   record.checks.forEach(({ checker, wrote, date, faults }, at) => {
     if (
       ![checker, ...wrote].every((model) => MODELS.has(model)) ||
@@ -430,7 +595,7 @@ export function problems(name, page, record) {
         );
     }
   });
-  if (readings(page, record) < wanted(page))
+  if (readings(page, record, copies, lines) < wanted(page))
     out.push(
       wanted(page) === 1
         ? `${name}: a model must read the whole page`
@@ -456,6 +621,47 @@ export const loadPage = (name, commit) =>
 const recordFile = (name) => join(RECORDS, name + '.json');
 export const loadRecord = (name) =>
   existsSync(recordFile(name)) ? JSON.parse(readFileSync(recordFile(name), 'utf8')) : undefined;
+const repairsFile = (name) => {
+  pageFile(name);
+  return `plans/link-repairs/${name}.json`;
+};
+export function loadRepairs(name, commit) {
+  const rel = repairsFile(name);
+  let raw;
+  if (commit) {
+    try {
+      execFileSync('git', ['cat-file', '-e', `${commit}:${rel}`], { cwd: repo, stdio: 'ignore' });
+    } catch {
+      return undefined;
+    }
+    try {
+      raw = execFileSync('git', ['show', `${commit}:${rel}`], {
+        cwd: repo,
+        maxBuffer: 1e7,
+      }).toString('utf8');
+    } catch (error) {
+      return error instanceof Error ? error : new Error(String(error));
+    }
+  } else {
+    const file = join(repo, rel);
+    try {
+      lstatSync(file);
+    } catch (error) {
+      if (error?.code === 'ENOENT') return undefined;
+      return error instanceof Error ? error : new Error(String(error));
+    }
+    try {
+      raw = readFileSync(file, 'utf8');
+    } catch (error) {
+      return error instanceof Error ? error : new Error(String(error));
+    }
+  }
+  try {
+    return JSON.parse(raw);
+  } catch (error) {
+    return error instanceof Error ? error : new Error(String(error));
+  }
+}
 export const publicPages = () =>
   Object.entries(KINDS).flatMap(([kind, { folder }]) =>
     readdirSync(join(repo, folder))
@@ -467,10 +673,14 @@ export const publicPages = () =>
 // ---------------------------------------------------------------- the two commands
 
 /** The text to give to the checker: the rules, then the sentences that need an answer. */
-export function order(name, page, record, rules, answers = []) {
+export function order(name, page, record, rules, answers = [], repairs) {
   const text = readerText(page);
+  const parsed = record?.page === name ? parseRepairs(name, repairs) : { ok: false, maps: [] };
+  const copies = parsed.ok ? parsed.maps.map((map) => readPage(page, map)) : [];
   const done = new Set(answers.flatMap(({ id = '' }) => id.split(/[\s,]+/)));
-  const open = new Set(divide(text, compared(record)).open.filter(({ id }) => !done.has(id)));
+  const open = new Set(
+    divide(text, compared(record), copies).open.filter(({ id }) => !done.has(id)),
+  );
   const places = new Set([...open].map(({ place }) => place));
   const listed = text.filter(({ place }) => places.has(place));
   return [
@@ -622,7 +832,10 @@ function main([command, name, ...rest]) {
     const rules = guide.split('<!-- order -->')[1];
     if (!rules) throw new Error(`${RULES} has lost its <!-- order --> marks`);
     const record = options.all ? undefined : loadRecord(name);
-    process.stdout.write(order(name, loadPage(name, options.at), record, rules, answers));
+    const repairs = options.all ? undefined : loadRepairs(name, options.at);
+    const parsed = parseRepairs(name, repairs);
+    if (!parsed.ok) console.error(parsed.error);
+    process.stdout.write(order(name, loadPage(name, options.at), record, rules, answers, repairs));
   } else if (command === 'record' && name) {
     if (!answers.length && !loadRecord(name)) throw new Error('No answer to record');
     const page = loadPage(name);
@@ -637,13 +850,15 @@ function main([command, name, ...rest]) {
     });
     mkdirSync(dirname(recordFile(name)), { recursive: true });
     writeFileSync(recordFile(name), JSON.stringify(record, null, 2) + '\n');
-    console.log(problems(name, page, record).join('\n') || `${name}: may be public`);
+    console.log(
+      problems(name, page, record, loadRepairs(name)).join('\n') || `${name}: may be public`,
+    );
   } else if (command === 'status') {
     const open = publicPages().flatMap((name) => {
-      const [page, record] = [loadPage(name), loadRecord(name)];
+      const [page, record, repairs] = [loadPage(name), loadRecord(name), loadRepairs(name)];
       return waits(name, page, record)
         ? [`${name}: public before this check existed, record still to come`]
-        : problems(name, page, record);
+        : problems(name, page, record, repairs);
     });
     console.log(open.join('\n') || 'Every public page was compared with its sources');
     process.exitCode = open.length ? 1 : 0;

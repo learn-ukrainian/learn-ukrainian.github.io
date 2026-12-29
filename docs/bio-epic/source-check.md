@@ -44,6 +44,7 @@ setting, because beside other words it says something else. The setting is exact
 So one changed sentence in a story asks for about five lines: itself, the next sentence, the notes of the paragraph,
 the title of the chapter. A page has about a thousand. Taking a sentence out asks for the same without the sentence.
 Another date in the timeline asks for its whole row, and another address of a source for the sentence that links to it.
+When a dead or hijacked outside address is replaced with a receipt in `plans/link-repairs/<page>.json` and nothing else changes, the comparison record stays untouched.
 
 A picture size, a position on a map, a stress mark or the new number of a paragraph or note needs nothing. A whole
 paragraph that moves asks only for the title of its chapter; a second copy of it is compared like a new one.
