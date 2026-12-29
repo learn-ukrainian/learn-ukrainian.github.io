@@ -70,7 +70,7 @@ def test_nazar_and_olha_have_distinct_voices_without_translations(tmp_path: Path
     assert any("does not fit Olha" in reason for reason in reasons)
 
 
-@pytest.mark.parametrize("voice", ["computer-Achernar", "computer-Laomedeia"])
+@pytest.mark.parametrize("voice", ["computer-Achernar", "computer-Laomedeia", "computer-Autonoe", "computer-Aoede"])
 def test_the_lighter_voices_fit_a_woman_and_no_man(tmp_path: Path, voice: str) -> None:
     """Defect class: a new woman's voice is refused, passes for a man, or opens the door to a voice nobody approved."""
     def talk(voice: str, who: str = "Mariia") -> list[str]:

@@ -206,7 +206,7 @@ def test_a_woman_saying_nazars_line_is_caught(studio: Studio, tmp_path: Path, vo
     assert not take.chosen
 
 
-@pytest.mark.parametrize("voice", ["Achernar", "Laomedeia"])
+@pytest.mark.parametrize("voice", ["Achernar", "Laomedeia", "Autonoe", "Aoede"])
 def test_a_man_saying_a_line_of_a_lighter_voice_is_caught(studio: Studio, tmp_path: Path, voice: str) -> None:
     """Defect class: a new woman's voice disables the check for a man speaking her line."""
     talk = job("talk", ("Andrii", ASKS), ("Olena", SAYS))
