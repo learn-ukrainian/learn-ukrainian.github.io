@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "hist/orsha-1514",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-27",
     "change": "Уточнили опис засідки й додали посилання на джерела про місце битви.",
-    "sha256": "00b9e2a1b10c34994ea56ff0096428127619d74bf3bf7b3aa5704100d56cb661"
+    "sha256": "00b9e2a1b10c34994ea56ff0096428127619d74bf3bf7b3aa5704100d56cb661",
+    "proof": {
+      "head": "59080fc4581ce9d7507f5a30007aaed4214e344e",
+      "sha256": "83b715a4339ea54baaa1c1f49028696edc9d4faa584560142f38a96922f8f652",
+      "inputs_sha256": "775e226cfdf9d1df598c4606b19c0eb15ab3bb1e177129bebf6ba4014f62fb6e"
+    }
   },
   "kept": [
     {

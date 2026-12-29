@@ -8,6 +8,8 @@ import pytest
 
 from scripts.review import page_versions as versions
 
+FINAL_LINK = "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/42#issuecomment-1"
+
 
 def _write(path: Path, text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -410,7 +412,7 @@ def test_orsha_needs_a_reread_only_from_the_workflow_cutoff(
 
 
 # The publisher's stored result for the first lesson, as it was on 27 December 2026.
-LESSON_1 = {
+LESSON_1: dict = {
     "head": "93c5505f06a88a1115bff6eaaed298303765d35a",
     "steps": dict.fromkeys(
         (
@@ -478,6 +480,7 @@ def test_publication_requires_exact_publisher_result_and_every_required_step(tmp
     result, site = _published(workflow)
     proof = versions.publication_proof(result, workflow, page, {}, {"page": page}, site)
     assert proof["head"] == result["head"]
+    mutation: dict
     for mutation in (
         {"steps": {}},
         {"head": "b"},
@@ -506,7 +509,7 @@ def test_ci_requires_result_binding_and_rejects_later_receipt_edits(tmp_path: Pa
         json.dumps(
             {
                 "page": page,
-                "verdicts": {"final_read": "https://github.com/unit/public/pull/42#issuecomment-1"},
+                "verdicts": {"final_read": FINAL_LINK},
                 "fingerprint": versions.teacher.extract_page_content(page, root=tmp_path).fingerprint,
             }
         ),
@@ -771,6 +774,66 @@ def _publisher(root: Path, page: str) -> dict[str, str]:
     return versions.publication_proof(result, workflow, page, {}, bundle, site)
 
 
+def _story_with_head_review(root: Path, page: str, receipt: dict) -> Path:
+    _write(versions.story_source_path(page, root), '{"published":true}')
+    _write(versions.teacher.workflow_path_for_page(page, root), versions.teacher.workflow_path_for_page(page).read_text())
+    _write(versions.teacher.waiting_path(root), "{}")
+    _write(versions.teacher.record_path(page, root), json.dumps(receipt))
+    index = _record(root, page)
+    _commit(root, "Reviewed edition")
+    record = versions._index(root, page)
+    record["selected"].update(version="1.0", proof=_publisher(root, page))
+    return _write(index, json.dumps(record))
+
+
+@pytest.mark.parametrize("page", ["bio/story", "hist/battle"])
+def test_head_review_needs_a_complete_proof_bound_to_the_current_page(tmp_path: Path, page: str) -> None:
+    index = _story_with_head_review(tmp_path, page, {"page": page})
+    record = versions._index(tmp_path, page)
+    proof = record["selected"].pop("proof")
+    for base in ("HEAD", None):
+        assert versions.check(tmp_path, base, publication=True) == ([], 1)
+    _write(index, json.dumps(record))
+    assert versions.check(tmp_path)[0]
+    for field in proof:
+        record["selected"]["proof"] = {k: v for k, v in proof.items() if k != field}
+        _write(index, json.dumps(record))
+        assert versions.check(tmp_path)[0]
+    record["selected"]["proof"] = proof
+    _write(index, json.dumps(record))
+    receipt = versions.teacher.record_path(page, tmp_path)
+    _write(receipt, receipt.read_text() + "\n")
+    for base in ("HEAD", None):
+        assert versions.check(tmp_path, base, publication=True)[0]
+
+
+@pytest.mark.parametrize(
+    "claim",
+    [
+        {"step_timestamps": {"final_read": "2026-12-26T12:00:00Z"}},
+        {"verdicts": {"final_read": ""}},
+        {"verdicts": {"final_read": "broken"}},
+        {"verdicts": None},
+        {"step_timestamps": None},
+        {"page": "bio/other"},
+    ],
+)
+def test_bound_proof_cannot_rescue_a_partial_or_damaged_final_read(tmp_path: Path, claim: dict) -> None:
+    _story_with_head_review(tmp_path, "bio/story", {"page": "bio/story", **claim})
+    assert versions.check(tmp_path, "HEAD", publication=True)[0]
+
+
+def test_a1_still_needs_a_final_verdict_even_with_bound_proof(tmp_path: Path) -> None:
+    page = "a1/lesson-98"
+    _first_lesson(tmp_path)
+    _write(versions.teacher.record_path(page, tmp_path), json.dumps({"page": page}))
+    _commit(tmp_path, "No final verdict")
+    record = versions._index(tmp_path, page)
+    record["selected"].update(version="1.0", proof=_publisher(tmp_path, page))
+    _write(tmp_path / versions.INDEX / page / "index.json", json.dumps(record))
+    assert versions.check(tmp_path, "HEAD", publication=True)[0]
+
+
 def _released_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     source = _public_story(root)
     _promote_story(root, monkeypatch)
@@ -780,7 +843,7 @@ def _released_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 def _promote_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     page = "bio/story"
     _write(versions.teacher.waiting_path(root), "{}")
-    verdict = {"final_read": "https://github.com/unit/public/pull/42#issuecomment-1"}
+    verdict = {"final_read": FINAL_LINK}
     _write(versions.teacher.record_path(page, root), json.dumps({"page": page, "verdicts": verdict}))
     _commit(root, "Read first edition")
     monkeypatch.setattr(versions, "_release", _publisher)
@@ -1166,7 +1229,7 @@ def _link_repair_fixture(tmp_path: Path) -> tuple[Path, Path, str, dict[str, str
     )
     _write(
         tmp_path / "plans/teacher-reads/bio/story.json",
-        json.dumps({"page": "bio/story", "verdicts": {"final_read": "https://github.com/o/r/pull/1#issuecomment-1"}}),
+        json.dumps({"page": "bio/story", "verdicts": {"final_read": FINAL_LINK}}),
     )
     for shared in (
         "site/src/trail-post/shell/TrailPostShell.astro",
@@ -1299,7 +1362,7 @@ def test_outside_link_repair_keeps_version_without_draft_on_0_9_and_1_0(tmp_path
     # 2) Promote to 1.0, then repair a second outside link: keeps 1.0 and proof without draft of 1.1.
     _write(
         tmp_path / "plans/teacher-reads/bio/story.json",
-        json.dumps({"page": "bio/story", "verdicts": {"final_read": "https://github.com/o/r/pull/1#issuecomment-1"}}),
+        json.dumps({"page": "bio/story", "verdicts": {"final_read": FINAL_LINK}}),
     )
     v1_bundle, _ = versions._snapshot(tmp_path, "bio/story")
     proof_commit = _commit(tmp_path, "Record final reading", "2026-12-27")
@@ -1384,7 +1447,7 @@ def test_outside_link_repair_refuses_text_inside_link_chain_and_proof_tampering(
     if fault == "tampered_proof":
         _write(
             tmp_path / "plans/teacher-reads/bio/story.json",
-            json.dumps({"page": "bio/story", "verdicts": {"final_read": "https://github.com/o/r/pull/9#issuecomment-9"}}),
+            json.dumps({"page": "bio/story", "verdicts": {"final_read": FINAL_LINK.replace("-1", "-9")}}),
         )
     after_sha = versions.fingerprint(tmp_path, "bio/story")
     _write(
@@ -1430,7 +1493,7 @@ def test_outside_link_repair_refuses_text_inside_link_chain_and_proof_tampering(
     _write(receipt_path, json.dumps({"schema": "link-repairs.v1", "page": "bio/story", "repairs": repairs}))
     assert versions.check(tmp_path, v1_commit)[0]
     if fault == "changed_inside_link":
-        repairs[0]["links"].append({"old": inside_old, "new": inside_new, "reason": "Changed internal link."})
+        links.append({"old": inside_old, "new": inside_new, "reason": "Changed internal link."})
         _write(receipt_path, json.dumps({"schema": "link-repairs.v1", "page": "bio/story", "repairs": repairs}))
         assert versions.check(tmp_path, v1_commit)[0]
     if fault == "tampered_proof":
@@ -1452,7 +1515,7 @@ def test_outside_link_repair_and_promotion_do_not_disturb_each_other(
     _proved_story(tmp_path, monkeypatch)
     rec_path = versions.teacher.record_path(page, tmp_path)
     rec_data = json.loads(rec_path.read_bytes())
-    rec_data["verdicts"] = {"final_read": "https://github.com/unit/public/pull/42#issuecomment-1"}
+    rec_data["verdicts"] = {"final_read": FINAL_LINK}
     _write(rec_path, json.dumps(rec_data))
     entry_path = tmp_path / "site/src/data/bio/entries/story/entry.json"
     entry = json.loads(entry_path.read_bytes())
@@ -1561,15 +1624,19 @@ def test_outside_link_repair_refuses_unsupported_page_kinds_without_crashing_oth
         "selected": {"version": "1.0", "date": "2026-12-26", "change": "Initial.", "sha256": before_sha, "proof": proof_block},
         "kept": [],
     }
-    fake_new = {
-        "selected": {"version": "1.0", "date": "2026-12-28", "change": "Repaired link.", "sha256": "e" * 64, "proof": proof_block},
-        "kept": [],
+    fake_selected: dict[str, object] = {
+        "version": "1.0",
+        "date": "2026-12-28",
+        "change": "Repaired link.",
+        "sha256": "e" * 64,
+        "proof": proof_block,
     }
+    fake_new = {"selected": fake_selected, "kept": []}
     assert versions._is_link_repair_transition(tmp_path, unsupported, fake_new, fake_old, v1_commit) is False
     assert (
         versions._bound_after_link_repair(
             tmp_path,
-            fake_new["selected"],
+            fake_selected,
             {"page": unsupported, "sha256": "e" * 64, "files": {}, "shared": {}, "baseline": None},
         )
         is False
@@ -1643,3 +1710,166 @@ def test_outside_link_repair_refuses_unsupported_page_kinds_without_crashing_oth
     errors, count = versions.check(tmp_path, widened_base)
     assert count == 2
     assert len(errors) == 1 and errors[0].startswith(f"{unsupported}:")
+
+
+def _unclaimed_link_repair_story(
+    root: Path, page: str = "bio/story", *, other_page: str | None = None
+) -> tuple[Path, Path, str, dict[str, str], str]:
+    """Promote an unclaimed 1.0 story with a bound proof (or another page's proof) and an outside link."""
+    old_url = "https://pmu.in.ua/old-museum"
+    body = json.dumps({"published": True, "sources": [{"body": [f'Про музей: <a href="{old_url}">Коврай</a>.']}]})
+    pages = [page, *([other_page] if other_page else [])]
+    _write(versions.teacher.waiting_path(root), "{}")
+    for p in pages:
+        _write(versions.story_source_path(p, root), body)
+        _write(versions.teacher.workflow_path_for_page(p, root), versions.teacher.workflow_path_for_page(p).read_text())
+        _write(versions.teacher.record_path(p, root), json.dumps({"page": p}))
+        _record(root, p)
+    _commit(root, "Reviewed unclaimed edition", "2026-12-26")
+
+    proofs = {p: _publisher(root, p) for p in pages}
+    before_sha = versions.fingerprint(root, page)
+    for p in pages:
+        selected_proof = proofs[other_page] if (p == page and other_page) else proofs[p]
+        _write(
+            root / versions.INDEX / p / "index.json",
+            json.dumps({
+                "schema": "page-versions.v1",
+                "page": p,
+                "selected": {
+                    "version": "1.0",
+                    "date": "2026-12-26",
+                    "change": "First release.",
+                    "sha256": versions.fingerprint(root, p),
+                    "proof": selected_proof,
+                },
+                "kept": [],
+            }),
+        )
+    v1_commit = _commit(root, "Promote unclaimed 1.0", "2026-12-26")
+    return (
+        versions.story_source_path(page, root),
+        root / versions.INDEX / page / "index.json",
+        before_sha,
+        proofs[other_page] if other_page else proofs[page],
+        v1_commit,
+    )
+
+
+def _apply_outside_link_repair(
+    root: Path,
+    page: str,
+    source_path: Path,
+    idx_file: Path,
+    before_sha: str,
+    proof_block: dict[str, str],
+    body_text: str,
+    *,
+    write_receipt: bool = True,
+) -> None:
+    old_url = "https://pmu.in.ua/old-museum"
+    new_url = "https://web.archive.org/web/20240501120000/https://pmu.in.ua/old-museum"
+    _write(source_path, json.dumps({"published": True, "sources": [{"body": [body_text]}]}))
+    after_sha = versions.fingerprint(root, page)
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": page,
+            "selected": {
+                "version": "1.0",
+                "date": "2026-12-27",
+                "change": "Replaced hijacked link.",
+                "sha256": after_sha,
+                "proof": proof_block,
+            },
+            "kept": [],
+        }),
+    )
+    if write_receipt:
+        _write(
+            root / versions.LINK_REPAIRS / f"{page}.json",
+            json.dumps({
+                "schema": "link-repairs.v1",
+                "page": page,
+                "repairs": [
+                    {
+                        "date": "2026-12-27",
+                        "before_sha256": before_sha,
+                        "after_sha256": after_sha,
+                        "links": [{"old": old_url, "new": new_url, "reason": "Hijacked by spam."}],
+                    }
+                ],
+            }),
+        )
+
+
+@pytest.mark.parametrize("page", ["bio/story", "hist/battle"])
+def test_unclaimed_1_0_accepts_receipt_backed_outside_link_repair(tmp_path: Path, page: str) -> None:
+    """An unclaimed 1.0 page with a bound proof passes after a receipt-backed link repair with or without a base."""
+    new_url = "https://web.archive.org/web/20240501120000/https://pmu.in.ua/old-museum"
+    source_path, idx_file, before_sha, proof_block, v1_commit = _unclaimed_link_repair_story(tmp_path, page)
+    _apply_outside_link_repair(
+        tmp_path, page, source_path, idx_file, before_sha, proof_block, f'Про музей: <a href="{new_url}">Коврай</a>.'
+    )
+    assert versions.check(tmp_path, v1_commit) == ([], 1)
+    assert versions.check(tmp_path, None, publication=True) == ([], 1)
+    _commit(tmp_path, "Repair outside link on unclaimed 1.0", "2026-12-27")
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+    assert versions.check(tmp_path, None, publication=True) == ([], 1)
+
+
+def test_unclaimed_1_0_link_repair_refuses_one_changed_letter(tmp_path: Path) -> None:
+    """Defect class: a text edit piggybacking on a link repair must fail binding on an unclaimed 1.0 page."""
+    page = "bio/story"
+    new_url = "https://web.archive.org/web/20240501120000/https://pmu.in.ua/old-museum"
+    source_path, idx_file, before_sha, proof_block, v1_commit = _unclaimed_link_repair_story(tmp_path, page)
+    _apply_outside_link_repair(
+        tmp_path, page, source_path, idx_file, before_sha, proof_block, f'Про музєй: <a href="{new_url}">Коврай</a>.'
+    )
+    assert versions.check(tmp_path, v1_commit)[0]
+    assert versions.check(tmp_path, None, publication=True)[0]
+    _commit(tmp_path, "Text change under link repair", "2026-12-27")
+    assert versions.check(tmp_path, "HEAD", publication=True)[0]
+    assert versions.check(tmp_path, None, publication=True)[0]
+
+
+def test_unclaimed_1_0_link_repair_refuses_proof_of_another_page(tmp_path: Path) -> None:
+    """Defect class: a link repair receipt cannot validate an unclaimed 1.0 page carrying another page's proof."""
+    page = "bio/story"
+    new_url = "https://web.archive.org/web/20240501120000/https://pmu.in.ua/old-museum"
+    source_path, idx_file, before_sha, other_proof, v1_commit = _unclaimed_link_repair_story(
+        tmp_path, page, other_page="bio/other"
+    )
+    _apply_outside_link_repair(
+        tmp_path, page, source_path, idx_file, before_sha, other_proof, f'Про музей: <a href="{new_url}">Коврай</a>.'
+    )
+    for base in (v1_commit, None):
+        errors, count = versions.check(tmp_path, base, publication=True)
+        assert count == 2 and len(errors) == 1 and errors[0].startswith(f"{page}:")
+    _commit(tmp_path, "Link repair with foreign proof", "2026-12-27")
+    for base in ("HEAD", None):
+        errors, count = versions.check(tmp_path, base, publication=True)
+        assert count == 2 and len(errors) == 1 and errors[0].startswith(f"{page}:")
+
+
+def test_unclaimed_1_0_without_receipt_refuses_changed_outside_address(tmp_path: Path) -> None:
+    """Defect class: an unclaimed 1.0 page cannot bypass proof binding with an unreceipted address change."""
+    page = "bio/story"
+    new_url = "https://web.archive.org/web/20240501120000/https://pmu.in.ua/old-museum"
+    source_path, idx_file, before_sha, proof_block, v1_commit = _unclaimed_link_repair_story(tmp_path, page)
+    _apply_outside_link_repair(
+        tmp_path,
+        page,
+        source_path,
+        idx_file,
+        before_sha,
+        proof_block,
+        f'Про музей: <a href="{new_url}">Коврай</a>.',
+        write_receipt=False,
+    )
+    assert versions.check(tmp_path, v1_commit)[0]
+    assert versions.check(tmp_path, None, publication=True)[0]
+    _commit(tmp_path, "Unreceipted address edit on unclaimed 1.0", "2026-12-27")
+    assert versions.check(tmp_path, "HEAD", publication=True)[0]
+    assert versions.check(tmp_path, None, publication=True)[0]

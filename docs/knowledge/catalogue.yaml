@@ -136,7 +136,6 @@ entries:
       - docs/RUNBOOK-BUILD.md
       - docs/SCRIPTS.md
       - docs/WORKSTREAMS.md
-      - docs/agent-bridge-setup-guide.md
       - docs/agent-runtime-guide.md
       - docs/review-protocol.md
     purpose: Maintained top-level references for scripts and commands, workstreams, the agent runtime, the review protocol, activity YAML and the dictionary pipeline status.
