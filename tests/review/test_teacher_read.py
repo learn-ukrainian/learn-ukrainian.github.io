@@ -5132,7 +5132,7 @@ def test_ci_tells_the_record_check_which_pull_request_publishes(
 ) -> None:
     """Defect class: the merge group checks a publication without its number and refuses every new page."""
     workflow = yaml.safe_load((tr.ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
-    step = next(s for s in workflow["jobs"]["checks"]["steps"] if s.get("name") == "Teacher read records")
+    step = next(s for s in workflow["jobs"]["records"]["steps"] if s.get("name") == "Teacher read records")
     python = tmp_path / ".venv/bin/python"
     python.parent.mkdir(parents=True)
     python.write_text('#!/usr/bin/env bash\necho "$*"\n')
@@ -5163,12 +5163,15 @@ def _run_ci_record_steps(
     queue_ref: str = "",
 ) -> tuple[subprocess.CompletedProcess[str] | None, str, subprocess.CompletedProcess[str] | None, subprocess.CompletedProcess[str] | None]:
     workflow = yaml.safe_load((tr.ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
-    steps = workflow["jobs"]["checks"]["steps"]
+    steps = workflow["jobs"]["records"]["steps"]
     checkouts = [s for s in steps if str(s.get("uses", "")).startswith("actions/checkout@")]
     assert len(checkouts) == 2 and all("ref" not in s.get("with", {}) for s in checkouts)
 
     page_idx, page_step = next((i, s) for i, s in enumerate(steps) if s.get("name") == "Page version records")
     teacher_idx, teacher_step = next((i, s) for i, s in enumerate(steps) if s.get("name") == "Teacher read records")
+    assert not workflow["jobs"]["records"].get("continue-on-error")
+    for step in (page_step, teacher_step):
+        assert "if" not in step and not step.get("continue-on-error")
     assert page_step["env"]["BASE_SHA"] == teacher_step["env"]["BASE_SHA"]
 
     ctx = {

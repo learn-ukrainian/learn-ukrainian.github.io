@@ -403,10 +403,71 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  # Run beside hydration. The record checks read the candidate, its history and
+  # GitHub comments. Sound contrasts and full teacher reads need the built site.
+  records:
+    name: Reading records
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          fetch-depth: 0  # origin/main merge-base diffs
+          filter: blob:none  # git fetches the few old blobs the checks read
+      - name: Second try at the checkout
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+      - uses: ./.github/actions/python-ci-env
+        with:
+          hydrate-manifest: 'false'
+      - name: Record check base
+        id: record-base
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = pull_request ]; then
+            if ! git rev-parse --verify --quiet 'HEAD^2^{commit}' >/dev/null \
+              || ! BASE_SHA="$(git rev-parse --verify --quiet 'HEAD^1^{commit}')"; then
+              echo "::error::Pull request checkout HEAD must be a merge commit with a readable first parent." >&2
+              exit 1
+            fi
+          fi
+          printf 'sha=%s\n' "${BASE_SHA:-origin/main}" >> "$GITHUB_OUTPUT"
+      - name: Page version records
+        env:
+          BASE_SHA: ${{ steps.record-base.outputs.sha }}
+        run: .venv/bin/python -m scripts.review.page_versions --base-ref "${BASE_SHA:-origin/main}"
+      - name: Teacher read records
+        env:
+          BASE_SHA: ${{ steps.record-base.outputs.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          QUEUE_REF: ${{ github.event.merge_group.head_ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$QUEUE_REF" =~ /pr-([0-9]+)-[0-9a-f]+$ ]]; then PR_NUMBER="${BASH_REMATCH[1]}"; fi
+          .venv/bin/python -m scripts.review.teacher_read check --no-dist --verify-github-comments \
+            --base-ref "${BASE_SHA:-origin/main}" ${PR_NUMBER:+--pull-request "$PR_NUMBER"}
+
+  # Only PRs stop early. Full runs still exercise every check after a record failure.
   checks:
     name: Checks
-    needs: [hydrate-release-assets]
-    if: ${{ !cancelled() }}
+    needs: [hydrate-release-assets, records]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.records.result == 'success') }}
     permissions:
       contents: read
       actions: read
@@ -577,35 +638,6 @@ jobs:
           git diff --exit-code HEAD -- package-lock.json
           echo "package-lock.json matches HEAD after npm ci."
           PATH="$PWD/.venv/bin:$PATH" bash scripts/ci/checks.sh
-      - name: Record check base
-        id: record-base
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.merge_group.base_sha }}
-        run: |
-          set -euo pipefail
-          if [ "$EVENT_NAME" = pull_request ]; then
-            if ! git rev-parse --verify --quiet 'HEAD^2^{commit}' >/dev/null \
-              || ! BASE_SHA="$(git rev-parse --verify --quiet 'HEAD^1^{commit}')"; then
-              echo "::error::Pull request checkout HEAD must be a merge commit with a readable first parent." >&2
-              exit 1
-            fi
-          fi
-          printf 'sha=%s\n' "${BASE_SHA:-origin/main}" >> "$GITHUB_OUTPUT"
-      - name: Page version records
-        env:
-          BASE_SHA: ${{ steps.record-base.outputs.sha }}
-        run: .venv/bin/python -m scripts.review.page_versions --base-ref "${BASE_SHA:-origin/main}"
-      - name: Teacher read records
-        env:
-          BASE_SHA: ${{ steps.record-base.outputs.sha }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          QUEUE_REF: ${{ github.event.merge_group.head_ref }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [[ "$QUEUE_REF" =~ /pr-([0-9]+)-[0-9a-f]+$ ]]; then PR_NUMBER="${BASH_REMATCH[1]}"; fi
-          .venv/bin/python -m scripts.review.teacher_read check --no-dist --verify-github-comments \
-            --base-ref "${BASE_SHA:-origin/main}" ${PR_NUMBER:+--pull-request "$PR_NUMBER"}
       # A pull request still waits for its last review, so it only gets the report. The merge group blocks.
       - name: Teacher read open conditions
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
@@ -680,8 +712,8 @@ jobs:
     # Runs beside Frontend, which spent three minutes on these tests before its build.
     # Same checkout, assets and toolchain as Frontend; CI Gate requires it on every event.
     name: MDX compiler checks
-    needs: [hydrate-release-assets]
-    if: ${{ !cancelled() }}
+    needs: [hydrate-release-assets, records]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.records.result == 'success') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
@@ -751,8 +783,8 @@ jobs:
     # (site/ plus the backend inputs hydrate reads) or the base is unknown.
     # The unit and browser tests of this build run in parallel in frontend-tests.
     name: Frontend
-    needs: [hydrate-release-assets]
-    if: ${{ !cancelled() }}
+    needs: [hydrate-release-assets, records]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.records.result == 'success') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     outputs:
@@ -929,7 +961,8 @@ jobs:
   frontend-tests:
     name: Frontend tests (${{ matrix.part }})
     needs: [frontend]
-    if: needs.frontend.outputs.run == 'true'
+    # A full run can build successfully even when its records ancestor failed.
+    if: ${{ !cancelled() && needs.frontend.result == 'success' && needs.frontend.outputs.run == 'true' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 25
     strategy:
@@ -1016,6 +1049,8 @@ jobs:
   # the full pytest shards; the installed gate reads this job's output and requires them.
   pr-scope:
     name: PR pytest scope
+    # Without a successful scope job no PR can start the full pytest matrix.
+    needs: [records]
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-26.04
     timeout-minutes: 5
@@ -1444,8 +1479,8 @@ jobs:
 
   pr-affected:
     name: PR changed tests and guards
-    needs: [hydrate-release-assets]
-    if: ${{ !cancelled() }}
+    needs: [hydrate-release-assets, records]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.records.result == 'success') }}
     runs-on: ubuntu-26.04
     # PR #11922 measured supported selection at 402s/567s and a 660s superset
     # with two workers. Invariants run independently in pr-invariants.
@@ -1524,8 +1559,8 @@ jobs:
 
   pr-invariants:
     name: PR repository invariants
-    needs: [hydrate-release-assets]
-    if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+    needs: [hydrate-release-assets, records]
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.records.result == 'success' }}
     runs-on: ubuntu-26.04
     # The 1,500s invariant subprocess ceiling and setup fit this job budget.
     timeout-minutes: 40
@@ -1597,6 +1632,8 @@ jobs:
 
   fleet-security:
     name: Fleet security
+    needs: [records]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.records.result == 'success') }}
     uses: agentic-machinery/machinery/.github/workflows/fleet-security.yml@16b60914b42fca8e649fe2f35552e5fb00c1c7e2
     permissions:
       contents: read
@@ -1727,7 +1764,7 @@ jobs:
     # always(): a skipped required check would count as passing on GitHub.
     if: always()
     # Every dependency must finish with the result required by its event tier.
-    needs: [queue-metadata-scan, secret-scan, hydrate-release-assets, checks, mdx-compiler, frontend, frontend-tests, fleet-security, dependency-audit, pr-affected, pr-invariants, pr-scope, refresh-pytest-durations, pytest, pytest-report]
+    needs: [queue-metadata-scan, secret-scan, hydrate-release-assets, records, checks, mdx-compiler, frontend, frontend-tests, fleet-security, dependency-audit, pr-affected, pr-invariants, pr-scope, refresh-pytest-durations, pytest, pytest-report]
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
@@ -1837,7 +1874,7 @@ jobs:
           import sys
 
           needs = json.loads(os.environ["NEEDS_JSON"])
-          for job in ("fleet-security", "mdx-compiler"):
+          for job in ("records", "fleet-security", "mdx-compiler"):
               job_result = needs.pop(job, {}).get("result")
               print(f"{job}: {job_result}, expected success", file=sys.stderr)
               if job_result != "success":

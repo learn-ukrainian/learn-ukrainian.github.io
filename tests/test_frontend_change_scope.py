@@ -12,6 +12,8 @@ import pytest
 import yaml
 from lu_machinery.ci import frontend_change_scope as scope
 
+from tests.test_ci_pr_triggers import _condition, assert_pr_record_prerequisite
+
 pytestmark = pytest.mark.repo_invariant
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -283,8 +285,8 @@ def test_ci_yml_frontend_job_runs_only_through_the_scope_step() -> None:
     jobs = workflow["jobs"]
     assert "frontend-e2e" not in jobs
     frontend = jobs["frontend"]
-    # Every event runs frontend, so a PR head is built before review.
-    assert frontend["if"] == "${{ !cancelled() }}"
+    # Every eligible PR and all full tiers must reach the scope decision.
+    assert_pr_record_prerequisite(frontend)
     assert "reuse" not in frontend.get("needs", [])
     assert "frontend" in jobs["ci-gate"]["needs"]
     steps = frontend["steps"]
@@ -299,7 +301,10 @@ def test_ci_yml_frontend_job_runs_only_through_the_scope_step() -> None:
     # The unit and browser tests of the build run by that same decision.
     assert frontend["outputs"] == {"run": "${{ steps.scope.outputs.run }}"}
     assert jobs["frontend-tests"]["needs"] == ["frontend"]
-    assert jobs["frontend-tests"]["if"] == "needs.frontend.outputs.run == 'true'"
+    for result in ("success", "failure", "skipped", "cancelled"):
+        for built in ("true", "false", ""):
+            context = {"needs": {"frontend": {"result": result, "outputs": {"run": built}}}}
+            assert _condition(jobs["frontend-tests"]["if"], context) == (result == "success" and built == "true")
 
 
 def _declared_selector_graph(manifest: dict) -> dict:

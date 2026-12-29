@@ -414,6 +414,32 @@ def test_merge_queue_always_executes_full_suite() -> None:
     assert "reuse" not in results
 
 
+def assert_pr_record_prerequisite(job: dict) -> None:
+    """Only cancellation or unsuccessful PR records may suppress this job."""
+    assert "records" in job["needs"]
+    for event in ("opened", "merge_group", "schedule", "workflow_dispatch"):
+        for result in ("success", "failure", "cancelled", "skipped", ""):
+            context = {"github": _EVENTS[event], "needs": {"records": {"result": result}}}
+            assert _condition(job["if"], context) == (event != "opened" or result == "success")
+            assert not _condition(job["if"], {**context, "job": {"status": "cancelled"}})
+
+
+def test_record_failure_stops_expensive_pr_jobs_but_keeps_queue_coverage() -> None:
+    """A missing record must neither spend a full PR run nor suppress a queue check."""
+    pr, _ = _simulate(_EVENTS["synchronize"], failures={"records"}, full_suite="true")
+    for job in ("checks", "mdx-compiler", "frontend", "frontend-tests", "pr-invariants",
+                "pr-affected", "fleet-security", "pytest", "pytest-report"):
+        assert pr[job] == "skipped", job
+    assert pr["ci-gate"] == pr["secret-scan"] == "success"  # simulator reports whether they ran
+    jobs = _load("ci.yml")["jobs"]
+    for name in ("fleet-security", "mdx-compiler", "pr-affected"):
+        assert_pr_record_prerequisite(jobs[name])
+    for event in ("merge_group", "schedule", "workflow_dispatch"):
+        green, _ = _simulate(_EVENTS[event])
+        failed, _ = _simulate(_EVENTS[event], failures={"records"})
+        assert failed == {**green, "records": "failure"}
+
+
 def test_pr_runs_share_one_group_per_pr_number() -> None:
     # A push cancels the in-flight run for the previous SHA of the PR.
     groups = {_concurrency_group(_EVENTS[name]) for name in ("opened", "synchronize", "reopened")}
@@ -461,6 +487,7 @@ _GREEN = {
     "SECRET_SCAN": "success",
     "HYDRATE": "success",
     "CHECKS": "success",
+    "RECORDS": "success",
     "PR_AFFECTED": "success",
     "REPO_INVARIANTS": "success",
     "FRONTEND": "success",
@@ -521,6 +548,7 @@ def _run_gate(
             "SECRET_SCAN": "secret-scan",
             "HYDRATE": "hydrate-release-assets",
             "CHECKS": "checks",
+            "RECORDS": "records",
             "FRONTEND": "frontend",
             "FRONTEND_TESTS": "frontend-tests",
             "MDX_COMPILER": "mdx-compiler",
@@ -570,6 +598,16 @@ def test_gate_passes_a_green_pull_request_run(action: str) -> None:
 def test_gate_fails_a_pull_request_run_missing_any_job(overrides: dict[str, str]) -> None:
     result = _run_gate("pull_request", **overrides)
     assert result.returncode != 0, result.stdout
+
+
+@pytest.mark.parametrize("event", ["pull_request", "merge_group"])
+def test_gate_refuses_skipped_or_cancelled_record_checks_and_dependents(event: str) -> None:
+    """A skipped required check counts as green on GitHub unless the gate refuses it."""
+    for job in ("RECORDS", "CHECKS", "FRONTEND"):
+        for status in ("skipped", "cancelled", "failure"):
+            result = _run_gate(event, **{job: status})
+            assert result.returncode != 0, (job, status, result.stdout)
+    assert _run_gate(event).returncode == 0
 
 
 def test_gate_requires_the_shards_when_pr_scope_reports_full_suite() -> None:
@@ -657,7 +695,10 @@ def test_gate_requires_real_event_and_candidate_identity() -> None:
             fleet = _run_gate(event, FLEET_SECURITY=status)
             assert fleet.returncode != 0
             assert f"fleet-security: {status}, expected success" in fleet.stderr
-        missing_fleet = _run_gate(event, NEEDS_JSON="{}")
+        missing_records = _run_gate(event, NEEDS_JSON="{}")
+        assert missing_records.returncode != 0
+        assert "records: None, expected success" in missing_records.stderr
+        missing_fleet = _run_gate(event, NEEDS_JSON='{"records":{"result":"success"}}')
         assert missing_fleet.returncode != 0
         assert "fleet-security: None, expected success" in missing_fleet.stderr
         for key in ("SECRET_SCAN", "CHECKS", "DEPENDENCY_AUDIT", "PYTEST", "PYTEST_REPORT", "REFRESH", "FRONTEND", "REPO_INVARIANTS"):
@@ -848,7 +889,7 @@ def test_pr_affected_checks_are_required_and_defer_truthfully() -> None:
     """Missing or non-success changed-test proof must never admit a PR."""
     job = _load('ci.yml')['jobs']['pr-affected']
     assert job['timeout-minutes'] == 40
-    assert job['needs'] == ['hydrate-release-assets']
+    assert job['needs'] == ['hydrate-release-assets', 'records']
     assert 'continue-on-error' not in job
     assert 'pr-affected' in _ci_gate_job()['needs']
     checkout = next(s for s in job['steps'] if str(s.get('uses', '')).startswith('actions/checkout@'))
@@ -873,7 +914,8 @@ def test_pr_affected_checks_are_required_and_defer_truthfully() -> None:
     assert not any(s.get('name') == 'Run repository invariants' for s in job['steps'])
     for event, status, expected in [('pull_request', 'success', True), ('pull_request', 'failure', True),
                                     ('pull_request', 'cancelled', False), ('merge_group', 'success', False)]:
-        assert _condition(invariant_job['if'], {'github': {'event_name': event}, 'job': {'status': status}}) is expected
+        context = {'github': {'event_name': event}, 'job': {'status': status}, 'needs': {'records': {'result': 'success'}}}
+        assert _condition(invariant_job['if'], context) is expected
         assert _condition(invariants['if'], {'github': {'event_name': event}, 'job': {'status': status}}) is expected
     assert not invariants.get('continue-on-error', False)
     for status in ('failure', 'skipped', 'cancelled', '', 'unknown'):
