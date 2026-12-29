@@ -491,3 +491,34 @@ def test_unmeasured_speaker_cannot_pass_when_the_vowel_itself_is_missing() -> No
     heard = fact("дим", "дим", vowels=[])
     wrong, doubtful = judge("дим", heard, None)
     assert not wrong and doubtful
+
+
+@pytest.mark.parametrize("file", [
+    "library-welcome", "library-olha", "library-surname", "library-melnyk",
+    "library-nazar", "conversation-lesson-10-library", "library-nice",
+])
+def test_library_evidence_only_settles_the_recorded_doubt(file: str) -> None:
+    """Changing the file, words or sound must reopen the decision for that line."""
+    course = Path(__file__).resolve().parents[2] / "plans/a1-course"
+    receipt = json.loads((course / "lessons/lesson-10/receipt.json").read_text(encoding="utf-8"))
+    heard = receipt["sound"][f"/audio/a1/lesson-10/{file}.mp3"]
+    text = heard["word"]
+    notes: list[str] = []
+    assert judge(text, heard, None, computer=True, notes=notes) == ([], [])
+    assert judge(text, heard | {"sha256": "0" * 64}, None, computer=True)[1]
+    assert judge(text + " " + text, heard, None, computer=True)[1]
+    assert judge(text, heard | {"by": 9.0}, None, computer=True)[0]
+
+    assert any("no measured і" in note for note in notes)
+    proof = (course / "README.md").read_text(encoding="utf-8").partition("Recordings without a measured і:")[2]
+    assert f"`{file}.mp3` | `{heard['sha256'][:12]}` | {text} |" in proof.partition("There are two results:")[0]
+
+    if file == "library-nice":
+        # The и before є has its own rule. Another misheard sound is still a doubt.
+        assert judge(text, heard | {"instead": "мельник"}, None, computer=True)[1]
+    else:
+        # Supply a close reference for an и away from the letters that pull it towards і.
+        word = letters(text)
+        position = next(i for i, letter in enumerate(word) if letter == "и" and word[i + 1:i + 2] not in ("й", "є"))
+        close = heard | {"vowels": [[position, 3.2, 15.7]]}
+        assert judge(text, close, (3.2, 15.7), computer=True)[1]

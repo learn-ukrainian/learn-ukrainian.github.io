@@ -278,12 +278,24 @@ MISHEARD_SOUND = {
         "хто там це віра привід привіт як тебе звати мене звати ніна дуже приємно",
     ),
     "928cb4f63fe4aad6e438bc1d5a6fe90d2e475fe2c7a761b814d0177859c8ad62": ("це борщ", "це боршть"),
+    "7788cbe4986a55d9253ba0346517f49c97fb55af8b00f5e7ecd0d0f1bc7b1bd0": ("дуже приємно", "дуже приємна"),
 }
 # The same for two files in which the letter model is sure of its mistake. Only these settle a sure verdict; the proof
 # stands in the README table “Recordings the sure letter model mishears”.
 MISHEARD_SURE = {
     "a190e16d81bf44ef3d1b0848f9dbc18da155e735ba0a9a1034348e0f696bdb77": ("дуже приємно", "дуже приємна"),
     "1a1c1f7f5bb2f308c82c5aaf8bcc5fc280442c83c66a77a063603a9d9f0d909e": ("дуже приємно", "дуже приємна"),
+}
+# A person accepted the whole take. Only the missing і reference is settled, by file and words.
+# See “Recordings without a measured і” in the course README.
+ACCEPTED_WITHOUT_I = {
+    "fbb9065b4d05db546fca6d7914796a26ed6b3ce8a8d1c6a7f6c2671df5714012": "добрий вечір як вас звати",
+    "299eb58747410dce79593844de52dc60fd3d631bdfb23bb10c48a2b1fc658699": "добрий вечір мене звати ольга",
+    "9c3ba16a508804c81c17ee771c4eba35659a8166c5f40acf9106b1f5084ebeeb": "а прізвище",
+    "473fd970b02e0428683add6d98a5ee54ed2a4f6c37549197cd1c155f9ba98469": "мельник",
+    "0295015cd801bb8dd7f28966fc6585b6a9c80b445fec987c857a1c84fac85b85": "ольга мельник я теж мельник мене звати назар",
+    "5e894c0f1bb373515fef011fb9ba94d4889a29632ddc71962cc7b197cdbc9cb0": "добрий вечір як вас звати добрий вечір мене звати ольга а прізвище мельник ольга мельник я теж мельник мене звати назар дуже приємно",
+    "7788cbe4986a55d9253ba0346517f49c97fb55af8b00f5e7ecd0d0f1bc7b1bd0": "дуже приємно",
 }
 # Recordings that are right although an “и” beside “й” measures near “і”: SHA-256 of the file and all its words. The
 # proof stands below the same table.
@@ -746,7 +758,10 @@ def judge(
         reason = f"no measured і for {speaker or 'the speaker'} of “{word}”"
         if new := unmeasured(speaker or ""):
             reason += f"; to measure {' and '.join(new)}, list its single lines with a stressed і and run: {MEASURE}"
-        doubtful.append(reason)
+        if ACCEPTED_WITHOUT_I.get(fact.get("sha256", "")) != word:
+            doubtful.append(reason)
+        elif notes is not None:
+            notes.append(f"{reason}; a person accepted the whole take")
     references = [centre] if isinstance(centre, tuple) else centre or []
     for i, *vowel in fact["vowels"] if references else []:
         if word[i] != "и" or (distance := min(_distance(vowel, ref) for ref in references)) >= CLOSE:

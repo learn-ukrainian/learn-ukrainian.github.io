@@ -581,6 +581,23 @@ def test_credits_for_a_whole_conversation_name_both_voices(tmp_path: Path) -> No
     assert not sound._credited(read(tmp_path, f"{start}, Leda.</p>"), sound.GEMINI, voice)
 
 
+def test_only_the_proven_file_may_begin_with_its_first_sound(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: a proof for one whole take lets another file, or a new cut of it, begin in the middle of a word."""
+    monkeypatch.setattr(sound, "WHOLE_STARTS", {"a" * 64: -22.4})
+    fact = {"seconds": 2.0, "wait": 0.0, "loudness": -19.0, "edge": -22.4, "sha256": "a" * 64}
+    assert sound.recording_faults(fact, -19.0) == []
+    for other in ({"sha256": "b" * 64}, {"edge": -12.0}):
+        assert sound.recording_faults(fact | other, -19.0) == ["is cut: it begins or ends in the middle of the sound"]
+
+
+def test_a_voice_made_for_the_course_is_credited_as_such(tmp_path: Path) -> None:
+    """Defect class: a voice without a name passes with no credit, or the page has to print its identifier."""
+    voice = "computer-Achird and computer-voice_h5mqoljvmpq9"
+    start = f'<p>The computer-made voices are from <a href="{sound.GEMINI}">Google Gemini</a>. Achird plays Nazar.'
+    assert not sound._credited(read(tmp_path, f"{start}</p>"), sound.GEMINI, voice)
+    assert sound._credited(read(tmp_path, f"{start} Olha has a voice made for this course.</p>"), sound.GEMINI, voice)
+
+
 def test_a_copy_cut_in_a_pause_is_caught(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Defect class: a copy that ends in a pause, with lines missing after it, passes once the receipts are renewed."""
     path = folder / "kava.mp3"

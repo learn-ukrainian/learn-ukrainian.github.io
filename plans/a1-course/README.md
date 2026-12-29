@@ -117,7 +117,7 @@ In lessons 1–9, give each person one voice and one model for the whole lesson.
 From lesson 10 on, keep the same voice and model whenever a person returns. Record the choice in [persons.tsv](persons.tsv) with the first lesson it applies to and a sample file under `site/public`. Leave a choice open until the listening test settles it.
 Never use `gemini-3.8-flash-lite-tts` or `gemini-3.1-flash-tts-preview` for a person in the story. The reader says single words and phrases in Leda’s voice on `gemini-3.1-flash-tts-preview`.
 The storyteller uses Leda. A person must check Leda’s lines in the text, where the check cannot tell the reader from someone in the story.
-Try Achird or Umbriel for Nazar until the listening test settles his voice. Gacrux sounds like a man on the 3.8 models.
+Nazar is Achird and Olha has a voice made for this course, both on `gemini-3.8-flash-tts`. The credit of such a voice says “made for this course”; the registers carry its identifier. Gacrux sounds like a man on the 3.8 models.
 Order each whole conversation in one take. With one speaker, `gemini-2.5-flash-preview-tts` sometimes reads the directions aloud. Order two takes of a single line on that model.
 Gacrux usually sounds like a man beside Puck, as in lessons 1, 2 and 9. She sounds right beside Leda or Sulafat.
 In a scene with Gacrux, use Leda or Sulafat for an unnamed “You”, visitor or child. Use Leda for an unnamed “You” speaking to Puck.
@@ -349,9 +349,27 @@ minute and a half. The first knows letters and no words. It compares the recordi
 that is one sound away. For и and і the vowel is also measured, and compared with the і of the same speaker.
 In a conversation the check compares each и with the measured і of every voice named for the recording
 and uses the shortest distance. If any voice lacks a measured і, a person must listen to the recording with и.
-Achird and Umbriel have no stored reference for і. The check can learn the median of the two resonances
+Achird, Umbriel and Olha’s voice have no stored reference for і. The check can learn the median of the two resonances
 from at least three measured stressed і in that voice’s individual recordings. A whole conversation
 cannot supply those measurements. Until then, a line or conversation with и needs a listener.
+Recordings without a measured і:
+
+A row in `ACCEPTED_WITHOUT_I` in `scripts/a1_course/vowels.py` requires a person to listen to the whole take and accept it.
+The row covers the exact file and words. Remove it as soon as the voice has a measured і. For a conversation, remove it
+once all its voices have a measured і. The two values in each pair are the vowel resonances in Bark, at the indicated
+position in the words without punctuation or stress marks, counting spaces from 1. The raw take starts with SHA-256
+`979f83bcb30`. The six lines and the conversation match the encoded samples of that take.
+
+| File | SHA-256 begins | Printed | Position and resonances | Proof |
+| --- | --- | --- | --- | --- |
+| Lesson 10, `library-welcome.mp3` | `fbb9065b4d05` | До́брий ве́чір! Як вас зва́ти? | 11 і (4.15, 11.33), 25 и (4.64, 11.63) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `library-olha.mp3` | `299eb5874741` | До́брий ве́чір! Мене́ зва́ти О́льга. | 5 и (4.55, 12.38), 11 і (4.37, 12.44), 23 и (4.92, 12.42) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `library-surname.mp3` | `9c3ba16a5088` | А прі́звище? | 5 і (3.45, 13.00) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `library-melnyk.mp3` | `473fd970b02e` | Ме́льник. | 2 е (5.73, 13.69), 6 и (3.88, 13.04) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `library-nazar.mp3` | `0295015cd801` | О́льга Ме́льник? Я теж Ме́льник! Мене́ зва́ти Наза́р. | 12 и (4.30, 12.40), 26 и (3.90, 11.73), 38 и (4.04, 10.80) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `library-nice.mp3` | `7788cbe4986a` | Ду́же приє́мно! | 8 и (3.42, 14.48) | Before є, и comes near і as in `NEAR_Y`. The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `conversation-lesson-10-library.mp3` | `5e894c0f1bb3` | До́брий ве́чір! Як вас зва́ти? До́брий ве́чір! Мене́ зва́ти О́льга. А прі́звище? Ме́льник. О́льга Ме́льник? Я теж Ме́льник! Мене́ зва́ти Наза́р. Ду́же приє́мно! | 11 і (4.15, 11.33), 25 и (4.64, 11.63), 31 и (4.61, 12.48), 49 и (4.94, 12.41), 61 і (3.45, 13.02), 73 и (3.92, 13.03), 87 и (4.37, 12.49), 101 и (3.92, 11.82), 113 и (3.96, 10.93), 128 и (3.50, 14.44) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+
 There are two results:
 
 - **Wrong** stops the lesson: the fault names the file, the word and what was heard. Take another recording.
@@ -703,6 +721,7 @@ Recordings the letter model mishears:
 | Lesson 3, `door-nina-welcome.mp3` | `a0505b980cb5` | привіт | привід | — | A listening model heard a voiceless [т], and the «и» too, in 4 of 4 answers; its controls were right. |
 | Lesson 3, `conversation-lesson-03-door.mp3` | `145cc0d2383a` | хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно | хто там це віра привід привіт як тебе звати мене звати ніна дуже приємно | — | Its line `door-nina-welcome.mp3` comes from the same take. A listening model heard a voiceless [т] there in 4 of 4 answers; its controls were right. |
 | Lesson 6, `red-patch-mariia-borshch.mp3` | `928cb4f63fe4` | це борщ | це боршть | — | A listening model heard «борщ», not «борт», in 4 of 4 answers; its controls were right. |
+| Lesson 10, `library-nice.mp3` | `7788cbe4986a` | дуже приємно | дуже приємна | 0.6 | Distance 0.05. The same words in the whole conversation are recognised as printed, and a person listened to the whole take and accepted it, 29 December 2026. |
 
 A «д» keeps the voice while the mouth is closed. Before this «т» the sound falls to silence, so the consonant is «т».
 In the table, ∅ means that the model wrote no letters. In both tables “—” under “By” means that the listening result came
@@ -753,6 +772,14 @@ Fast endings confirmed by listening or by the raw take:
 | Lesson 7, `cafe-mariia-door-thanks.mp3` | `1ba763bfb58c` | Дя́кую! | 30 ms | In the raw take the last sound falls by 9, 16, 27, 40 and 47 dB below the loudest moment in steps of 10 ms. Then 140 ms of quiet follow and the take ends, so the cutter removed no sound. |
 | Lesson 7, `conversation-lesson-07-cafe.mp3` | `d595e6540ca3` | До́брий день! Це вхід? До́брий день! Ні, це ви́хід. Вхід там. Ще зачи́нено. Дя́кую! Будь ла́ска! Дя́кую! | 30 ms | It ends with the line of the row above, from the same take. In the raw take the last sound falls by 9, 16, 27, 40 and 47 dB below the loudest moment in steps of 10 ms. Then 140 ms of quiet follow and the take ends, so the cutter removed no sound. |
 | Lesson 6, `this-cafe.mp3` | `8f192523b146` | Це кафе́. | 40 ms | In the raw take the last е falls to the noise of the room. About 200 ms of that noise follow, then about half a second of digital silence. |
+
+A recording whose raw take begins with its first sound. `WHOLE_STARTS` in `scripts/a1_course/sound.py` names each file by its
+SHA-256, so a new cut or another file is refused again. Every other check still applies.
+
+| File | SHA-256 begins | First words | Edge | Proof |
+| --- | --- | --- | ---: | --- |
+| Lesson 10, `library-welcome.mp3` | `fbb9065b4d05` | До́брий ве́чір! | −22.4 dB | The raw take already sounds at its first sample, so the cutter removed nothing. The voiced hold of the first [д] lasts 55 ms. In 29 other takes of this scene it lasts between 35 and 220 ms. |
+| Lesson 10, `conversation-lesson-10-library.mp3` | `5e894c0f1bb3` | До́брий ве́чір! | −23.4 dB | The whole take. It begins with the line of the row above. |
 
 A computer word needs a row in the lesson’s `voices.tsv` with the file stem, exact text, speaker
 and a reason in `original` or `reason` (`none exists`, `wrong stress` or `unclear vowel`).
