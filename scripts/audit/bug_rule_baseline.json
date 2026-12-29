@@ -4443,13 +4443,6 @@
       "line_fingerprint": "e9dc52bf3963abece45b9567d74508b27fc0844ba1a939f0900885876f6115bf",
       "occurrence": 0,
       "path": "scripts/pipeline/core.py",
-      "scope": "preflight_v2"
-    },
-    {
-      "code": "BLE001",
-      "line_fingerprint": "e9dc52bf3963abece45b9567d74508b27fc0844ba1a939f0900885876f6115bf",
-      "occurrence": 0,
-      "path": "scripts/pipeline/core.py",
       "scope": "write_completion_report_v2"
     },
     {

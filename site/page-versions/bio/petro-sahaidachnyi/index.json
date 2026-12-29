@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/petro-sahaidachnyi",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-28",
     "change": "Уточнили кілька речень за джерелами, виправили мовні помилки й додали пояснення вісімнадцяти давніх слів.",
-    "sha256": "799800a57fd04b7220d4d0940517358047f55c86ffd2dff80a27bfa8f10ede4e"
+    "sha256": "799800a57fd04b7220d4d0940517358047f55c86ffd2dff80a27bfa8f10ede4e",
+    "proof": {
+      "head": "7f2e779dec4e2dd5ab6b1d87d2232c4e379e03b0",
+      "sha256": "7ebbe523ba12c30a94eb0916fd13bdcba0af5e14df44ffa2033c1e1dc7696d3e",
+      "inputs_sha256": "362c26f7ba08249ad45a724be274540a45be4e106967177ebed46046eabc7d77"
+    }
   },
   "kept": [
     {

@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/severyn-nalyvaiko",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-28",
     "change": "Уточнили текст і примітки до джерел.",
-    "sha256": "4034100f5ed37c0963cb42b1822d321b6f9ca93f46c8bba411695ee97130705d"
+    "sha256": "4034100f5ed37c0963cb42b1822d321b6f9ca93f46c8bba411695ee97130705d",
+    "proof": {
+      "head": "c58e033bcfc975c896644dff63e060512c13b41a",
+      "sha256": "aeaadca5d8332baef1fcda981c9cea220ccd125bebcd4854250beb22c61d5920",
+      "inputs_sha256": "9a5e78b3c5074887f5376c9e97b61f83d659edf6f487d270719ba4885e56f0c6"
+    }
   },
   "kept": [
     {

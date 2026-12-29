@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/yurii-nemyrych",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-27",
     "change": "Уточнили текст і примітки до джерел.",
-    "sha256": "f9b769474ff6a30d2874f1f6d15fc2782ebe6864a1f186bcbc2c8f6c0462cde8"
+    "sha256": "f9b769474ff6a30d2874f1f6d15fc2782ebe6864a1f186bcbc2c8f6c0462cde8",
+    "proof": {
+      "head": "c58e033bcfc975c896644dff63e060512c13b41a",
+      "sha256": "aeaadca5d8332baef1fcda981c9cea220ccd125bebcd4854250beb22c61d5920",
+      "inputs_sha256": "fb9859049638bcc38daac9d133a13930adfc765bcdc1a6e41c68db482065b1c9"
+    }
   },
   "kept": [
     {

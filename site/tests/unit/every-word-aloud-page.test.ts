@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Page } from '@playwright/test';
+import { Window } from 'happy-dom';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { launchHardenedChromium } from '../../e2e/support/hardened-browser.mjs';
 import { createGhPages404Server } from '../../scripts/serve-gh-pages-404.mjs';
@@ -92,10 +93,20 @@ async function open(path: string): Promise<Page> {
 const heard = async (page: Page): Promise<string[]> => (await page.waitForFunction(() => (window as any).heard.length && (window as any).heard)).jsonValue();
 const words = (page: Page, where: string) => page.locator(`${where} button[data-say]`).evaluateAll((all) => all.map((item) => item.textContent || item.getAttribute('aria-label')));
 
-test('defect class: a page without the switch changes', () => {
-  const html = readFileSync(join(root, 'dist/off/index.html'), 'utf8').replace(/<style[\s\S]*?<\/style>/g, '');
-  expect(html).toContain('data-exercise="2"');
-  expect(html.match(/data-(?:inline|waiting|every-word-aloud|aloud-)|&quot;aloud&quot;/)).toBeNull();
+test('defect class: a page without the switch changes', async () => {
+  const parser = new Window();
+  try {
+    const doc = new parser.DOMParser().parseFromString(
+      readFileSync(join(root, 'dist/off/index.html'), 'utf8'),
+      'text/html',
+    );
+    for (const style of doc.querySelectorAll('style')) style.remove();
+    const html = doc.documentElement.outerHTML;
+    expect(html).toContain('data-exercise="2"');
+    expect(html.match(/data-(?:inline|waiting|every-word-aloud|aloud-)|&quot;aloud&quot;/)).toBeNull();
+  } finally {
+    await parser.happyDOM.abort();
+  }
 });
 
 test('defect class: a place stays silent, or a title, a letter or a statement gets the button of another text', async () => {

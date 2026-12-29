@@ -1,4 +1,4 @@
-import React, { useRef, useState, useMemo } from 'react';
+import React, { Fragment, useRef, useState, useMemo } from 'react';
 import styles from './Activities.module.css';
 import { parseMarkdown, useShuffledChoices, useShuffledLists } from './utils';
 import ActivityHelp from './ActivityHelp';
@@ -22,6 +22,26 @@ import {
 const BLANK_SLOT = '\u00A0';
 /** <option value> stand-in for "" so it stays distinct from the unset placeholder. */
 const EMPTY_OPTION_VALUE = '__empty__';
+
+/** The texts around the gaps (`___` or longer, `[blank]`). A sentence without a mark has its gap at the end. */
+function splitAtGaps(sentence: string): string[] {
+  const parts = sentence.split(/_{3,}|\[blank\]/);
+  return parts.length > 1 ? parts : [sentence, ''];
+}
+
+/**
+ * What an answer puts into each gap. For several gaps it holds one text each, as in “з; до”, “або... або”
+ * or “написав був”. An answer that cannot be divided that way goes into every gap.
+ */
+function textsForGaps(answer: string, gaps: number): string[] {
+  if (gaps > 1) {
+    for (const divider of [/\s*(?:[/;,…]|\.{3})+\s*/, /\s+/]) {
+      const texts = answer.trim().split(divider);
+      if (texts.length === gaps && texts.every(Boolean)) return texts;
+    }
+  }
+  return Array<string>(gaps).fill(answer);
+}
 
 export interface FillInQuestionProps {
   /** One-based letter to cover in the completed spelling, counting the gap but ignoring accents. */
@@ -161,8 +181,9 @@ export function FillInQuestion({
   const chosenWhy = selectedOrigIndex !== undefined ? optionWhy?.[selectedOrigIndex] : undefined;
   const correctWhy = correctOrigIndex >= 0 ? optionWhy?.[correctOrigIndex] : undefined;
 
-  // Parse sentence - look for ___ or [blank]
-  const parts = sentence.split(/___|\\[blank\\]/);
+  const parts = splitAtGaps(sentence);
+  const gaps = parts.length - 1;
+  const chosenTexts = selected !== null ? textsForGaps(selected, gaps) : [];
   const selectedColor = coloredOptions.find((o) => o.text === selected)?.color;
   const dragHereLabel = isUkrainian ? 'перетягніть сюди' : 'drag here';
   const retryLabel = isUkrainian ? 'Спробувати знову' : 'Try Again';
@@ -173,16 +194,18 @@ export function FillInQuestion({
   const emptyChoiceLabel = isUkrainian && isA1ActivityPage() ? 'Порожньо' : 'empty';
 
   if (mode === 'form-choice' || mode === 'orthography') {
-    const modeParts = sentence.split(/_{3,}|\[blank\]/);
+    let modeParts = parts;
     // Keep a neighbouring gap's answer out of both the question and its replay label.
     let replay = sound;
     if (mode === 'orthography' && maskLetter !== undefined) {
       let position = 0;
       const cover = (text: string) => text.replace(/\p{L}\p{M}*/gu, letter =>
         ++position === maskLetter ? '•' : letter);
-      modeParts[0] = cover(modeParts[0]);
-      position += answer.match(/\p{L}/gu)?.length ?? 0;
-      modeParts[1] = cover(modeParts[1] ?? '');
+      const answerTexts = textsForGaps(answer, gaps);
+      modeParts = parts.map((part, at) => {
+        if (at > 0) position += answerTexts[at - 1].match(/\p{L}/gu)?.length ?? 0;
+        return cover(part);
+      });
       position = 0;
       if (sound) replay = { ...sound, text: cover(sound.text) };
     }
@@ -197,15 +220,20 @@ export function FillInQuestion({
       <div className={styles.fillInQuestion} data-activity="fillin-question" data-mode={mode}>
         {sound && <SayWord url={sound.url} label="the word with the gap" />}
         <p className={styles.sentenceWithBlank}>
-          {print(modeParts[0] || '', { after: 'gap' })}
-          <span
-            className={slotClass}
-            data-activity="fillin-blank"
-            {...(mode === 'orthography' ? { 'data-orthography-slot': 'true' } : {})}
-          >
-            {selected !== null ? selected || BLANK_SLOT : BLANK_SLOT}
-          </span>
-          {print(modeParts[1] || '', { before: 'gap' })}
+          {modeParts.map((part, at) => (
+            <Fragment key={at}>
+              {at > 0 && (
+                <span
+                  className={slotClass}
+                  data-activity="fillin-blank"
+                  {...(mode === 'orthography' ? { 'data-orthography-slot': 'true' } : {})}
+                >
+                  {chosenTexts[at - 1] || BLANK_SLOT}
+                </span>
+              )}
+              {print(part, { before: at > 0 ? 'gap' : undefined, after: at < gaps ? 'gap' : undefined })}
+            </Fragment>
+          ))}
         </p>
         {options.length > 0 && (
           <div className={styles.optionChips} data-activity="fillin-chips">
@@ -266,38 +294,46 @@ export function FillInQuestion({
   return (
     <div className={styles.fillInQuestion} data-activity="fillin-question">
       <p className={styles.sentenceWithBlank}>
-        {parseMarkdown(parts[0])}
-        <span
-          className={`${styles.blankDropZone} ${showResult ? (isCorrect ? styles.correct : styles.incorrect) : ''}`}
-          data-activity="fillin-blank"
-          onDragOver={handleDragOver}
-          onDrop={handleDrop}
-          style={
-            selected !== null && selectedColor
-              ? {
-                  backgroundColor: selectedColor,
-                  color: 'white',
-                  borderStyle: 'solid',
+        {parts.map((part, at) => (
+          <Fragment key={at}>
+            {at > 0 && (
+              <span
+                className={`${styles.blankDropZone} ${showResult ? (isCorrect ? styles.correct : styles.incorrect) : ''}`}
+                data-activity="fillin-blank"
+                onDragOver={handleDragOver}
+                onDrop={handleDrop}
+                style={
+                  selected !== null && selectedColor
+                    ? {
+                        backgroundColor: selectedColor,
+                        color: 'white',
+                        borderStyle: 'solid',
+                      }
+                    : undefined
                 }
-              : undefined
-          }
-        >
-          {options.length === 0 && !showResult ? (
-            <input
-              aria-label={isUkrainian ? 'Ваша відповідь' : 'Your answer'}
-              className={styles.fillInSelect}
-              value={typedAnswer}
-              onChange={(event) => setTypedAnswer(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' && typedAnswer.trim()) complete(typedAnswer.trim());
-              }}
-              disabled={disabled}
-            />
-          ) : (
-            selected !== null ? selected || BLANK_SLOT : dragHereLabel
-          )}
-        </span>
-        {parseMarkdown(parts[1] || '')}
+              >
+                {options.length === 0 && !showResult ? (
+                  // One field takes the whole answer; a further gap waits empty for its part.
+                  at > 1 ? BLANK_SLOT : (
+                    <input
+                      aria-label={isUkrainian ? 'Ваша відповідь' : 'Your answer'}
+                      className={styles.fillInSelect}
+                      value={typedAnswer}
+                      onChange={(event) => setTypedAnswer(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' && typedAnswer.trim()) complete(typedAnswer.trim());
+                      }}
+                      disabled={disabled}
+                    />
+                  )
+                ) : (
+                  selected !== null ? chosenTexts[at - 1] || BLANK_SLOT : dragHereLabel
+                )}
+              </span>
+            )}
+            {parseMarkdown(part)}
+          </Fragment>
+        ))}
       </p>
 
       {options.length > 0 && !showResult && (
@@ -492,33 +528,56 @@ function FillIn({ items, instruction, isUkrainian: bakedIsUkrainian, englishOnly
               />
             );
           }
-          const parts = item.sentence.split(/_{3,}/); // Match 3+ underscores
+          const parts = splitAtGaps(item.sentence);
+          const gaps = parts.length - 1;
+          const chosenTexts = index in answers ? textsForGaps(answers[index], gaps) : [];
           const incorrect = showResults && wrong.includes(index);
+          const menu = (
+            <select
+              aria-label={isUkrainian ? `Пропуск ${index + 1} з ${items.length}` : `Blank ${index + 1} of ${items.length}`}
+              aria-invalid={incorrect}
+              style={{
+                minHeight: 44, maxWidth: '100%', fontSize: '1rem', paddingInline: '0.5rem',
+                borderRadius: 6, opacity: 1,
+              }}
+              className={showResults ? (incorrect ? styles.feedbackIncorrect : styles.feedbackCorrect) : undefined}
+              value={index in answers ? answers[index] || EMPTY_OPTION_VALUE : ''}
+              onChange={(e) => handleSelect(index, e.target.value)}
+              disabled={showResults}
+            >
+              <option value="" disabled>{isUkrainian ? '— оберіть —' : '— choose —'}</option>
+              {shuffledOptionLists[index].map((opt, i) => (
+                <option key={i} value={opt === '' ? EMPTY_OPTION_VALUE : opt}>
+                  {opt || emptyChoiceLabel}
+                </option>
+              ))}
+            </select>
+          );
 
           return (
             <div key={index} className={styles.fillInRow} data-activity="fillin-row">
               <span className={styles.fillInText}>
-                <Spoken marks text={parts[0]} touch={{ after: 'gap' }} choices={item.options} answered={showResults} />
-                <select
-                  aria-label={isUkrainian ? `Пропуск ${index + 1} з ${items.length}` : `Blank ${index + 1} of ${items.length}`}
-                  aria-invalid={incorrect}
-                  style={{
-                    minHeight: 44, maxWidth: '100%', fontSize: '1rem', paddingInline: '0.5rem',
-                    borderRadius: 6, opacity: 1,
-                  }}
-                  className={showResults ? (incorrect ? styles.feedbackIncorrect : styles.feedbackCorrect) : undefined}
-                  value={index in answers ? answers[index] || EMPTY_OPTION_VALUE : ''}
-                  onChange={(e) => handleSelect(index, e.target.value)}
-                  disabled={showResults}
-                >
-                  <option value="" disabled>{isUkrainian ? '— оберіть —' : '— choose —'}</option>
-                  {shuffledOptionLists[index].map((opt, i) => (
-                    <option key={i} value={opt === '' ? EMPTY_OPTION_VALUE : opt}>
-                      {opt || emptyChoiceLabel}
-                    </option>
-                  ))}
-                </select>
-                <Spoken marks text={parts[1]} touch={{ before: 'gap' }} choices={item.options} answered={showResults} />
+                {parts.map((part, at) => (
+                  <Fragment key={at}>
+                    {at > 0 && (gaps === 1 ? menu : (
+                      <span
+                        className={`${styles.blank} ${showResults ? (incorrect ? styles.incorrect : styles.correct) : ''}`}
+                        data-activity="fillin-blank"
+                      >
+                        {chosenTexts[at - 1] || BLANK_SLOT}
+                      </span>
+                    ))}
+                    <Spoken
+                      marks
+                      text={part}
+                      touch={{ before: at > 0 ? 'gap' : undefined, after: at < gaps ? 'gap' : undefined }}
+                      choices={item.options}
+                      answered={showResults}
+                    />
+                  </Fragment>
+                ))}
+                {/* One choice fills all the gaps, so its menu stands after the sentence and not in a gap. */}
+                {gaps > 1 && <> {menu}</>}
               </span>
               {showResults && item.explanation && <p className={styles.feedback}><Spoken marks text={item.explanation} /></p>}
               {incorrect && (
