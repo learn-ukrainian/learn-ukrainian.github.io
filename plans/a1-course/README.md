@@ -606,6 +606,7 @@ Recordings the letter model mishears:
 | Lesson 2, `olena-hi.mp3` | `f85d178c55c4` | привіт | привід | 3.6 | A blind listener heard «Приві́т». By 3.6, away 0.61. |
 | Lesson 2, `olena-mum-is-here.mp3` | `b7e313960ba3` | мама тут а тато там | мама тут а тата там | 3.9 | A blind listener heard «Ма́ма тут, а та́то там.». By 3.9, away 0.25. |
 | Lesson 3, `pryvit-leda.mp3` | `ff4777adcaae` | привіт | привід | 2.2 | A blind listener heard «Приві́т». By 2.2, away 0.36. |
+| Lesson 3, `pryvit-leda.mp3` | `5c1d8b26331b` | привіт | привід | 1.9 | A listening model heard a voiceless [т] in 4 of 4 answers; its controls were right. |
 | Lesson 3, `vira-nice.mp3` | `8f96fa4859f0` | дуже приємно | дуже приємна | 1.0 | A blind listener heard «Ду́же приє́мно». By 1.0, away 0.08. |
 | Lesson 5, `quiet-nice.mp3` | `3903a76b0d34` | дуже приємно | дуже приємна | 1.4 | A blind listener heard «Ду́же приє́мно». By 1.4, away 0.12. |
 | Lesson 1, `vowel-y.mp3` | `46bc19d38511` | и | ∅ | -2.0 | A blind listener heard «И́». By -2.0, away 0.00. |
