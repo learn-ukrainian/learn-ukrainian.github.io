@@ -914,6 +914,7 @@ jobs:
 
       - if: steps.scope.outputs.run == 'true'
         name: Phone performance on the built site
+        background: true
         working-directory: site
         run: |
           node --test tests/performance/budget.test.mjs
