@@ -121,3 +121,28 @@ The following 12 paragraphs account for 21 changed or new story sentences when c
 - Added cards at the first story occurrences in 14 (сим), 17 (господине), 23 (руських), 34 (города), 36 (ляхів), 38 (єсмь), 41 (синівця), 42 (лжею), 43 (животті), 47 (пак), 57 (коромолу) and 71 (лиху). ULIF distinguishes го́род from горо́д. The historical forms in 17 and 38 are explained through пан and бу́ти, with their original contexts on pp. 432 and 442. ВТС gives the sense of живо́ття. The dictionary note adds the СУМ-20 mirror for коромо́ла, absent from the ULIF stress receipt. ВЕСУМ recognizes the archaism. The other language flag, добжинського, is the geographical adjective in Voitovych’s entry 47.
 - Retained the earlier F1 distinction on coronation (*Etudes*, p. 320), F2 indeclinable Брно (ULIF, ВЕСУМ and *Etudes*, p. 321), F3–F4 captions (the Commons descriptions identify the subjects), and F5 caution on the wives, datings and church (21, 27, 63, 78 and the afterword). The chapter heading and removed forward reference raise no further factual claim. Pages 437–438 are in the first chronicle file, which reaches p. 439. The proposed link change remains declined. In 35 the author’s attribution separates the two quoted turns (§ 167, item 6). The lower-case words within historical quotations stay as printed. The short reference to the pope in 84 is not the full title.
 - The edition tool retained the earlier 0.9 and selected the renewed 0.9 with its dated change note. No timeline, series, teacher record or source verdict changed.
+
+## After the whole reading of 0.9
+
+The reader can now identify Vasylko in paragraph 46 and Yurii in the godfather exercise. Paragraph 36 and the February 1280 timeline use і before Ю. Paragraph 40 has у after the comma. Note 37 quotes the next complete sentence on p. 441. The electronic text and the reflowed PDF both have «хліба’». Neither establishes the type in the 1989 printing. The source table preserves that electronic reading.
+
+### Optional points
+
+1. Taken. The card for «Мов» distinguishes an imperative from a comparison. The stressed headword is мо́вити.
+2. Taken. The geographic index lists both names for the town on the Bug and another Мельниця elsewhere. Paragraph 39 identifies the town.
+3. Taken. The aside in 13 identifies the people of Bartia. Note 13 links both index entries.
+4. Taken. «Захоплять» gives the territorial sense of ВТС, «загортати», 5. The quotation about the shield is unchanged.
+5. Taken in part. Cards explain виснував and необорний. The linked бу́ти card now explains єсь and єси in their phrases. Note 51 locates Поросся. Небожеві already opens не́біж in 23.
+6. Taken. «Стиснули» ties 34 to the covert signal on p. 433.
+7. Declined. УМІФ gives ри́цар and СУМ-20 (slovnyk.me mirror) equates it with лицар. The spelling also matches the historian.
+8. Taken. Naming Галич makes all six sees in the list on p. 324 countable.
+9. Taken. The traveller and the chronicler could both be the foreigner in 75. Naming Ottokar identifies who wrote «kunic Geörg».
+10. Taken. Naming Volodymyr distinguishes the speaker from the bishop and the messenger on the paired cards.
+11. Declined. The destination in the reply and the later identification of the bride’s father establish neither the wedding place nor the route. Note 21 gives the competing identification.
+12. Taken. Холм (Хелм) connects the travel stop to the narrative and the map. Both names appear in the geographic index.
+
+### Sources and parallel text
+
+Voitovych allows for a forced tonsure arising from rivalry (p. 321). Paragraph 62 and the source notes stop there. Paragraph 78 limits the statement about the burial to the two cited accounts. The story about the church is now a question about Lev. The account of the legend and the location of the cathedral have separate sources. The travel note makes no claim about the hill’s namesake.
+
+Spelling was checked across the page against §§ 23–25 and 53 of the 2019 Правопис. Historical quotations keep the source’s own connective words. Paired і … і, contrasts and emphatic particles retain their functions. The 87 paragraph numbers, map positions and dates are unchanged. The selected draft stays at 0.9 and the earlier public edition remains in the archive.
