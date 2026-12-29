@@ -157,7 +157,6 @@ This page is written by `check_words.py --page` from `words.tsv`. Change the tab
 - **га́рний** — beautiful; nice · adjective · 9 11 23 90
 - **мо́ре** — sea · noun n · 9 10 30 77
 - **писа́ти** — to write · verb impf · 9 12 15 58
-- **ось** — here is; look, here · particle · 25 26 27 28 86
 
 **To understand**
 
@@ -485,6 +484,7 @@ No new words.
 - **пан** — Mr; sir · noun m · 26 27 37 47
 - **па́ні** — Mrs, Ms; madam · noun f · 26 27 37 47
 - **сусі́д** (сусідка) — neighbour · noun m · 26 27 37 47
+- **ось** — here is; look, here · particle · 26 27 28 86
 - **сюди́** — here (to this place) · adverb · 26 27 40 45
 - **вдо́ма** (удома) — at home · adverb · 26 27 40 53
 - **шви́дко** — quickly · adverb · 26 27 44

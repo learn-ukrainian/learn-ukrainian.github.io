@@ -79,7 +79,6 @@ lesson	word	lemma	stressed	also	pos	english	status	first_met	returns	puls	grac_p
 8	писати	писати	писа́ти		verb impf	to write	use	read	9 12 15 58	A1	393.0		писати#1		SUM-20	ULIF
 8	речення	речення	ре́чення		noun n	sentence	understand	read	15	A1	18.7		речення#1	цілісна мовна одиниця, яка є основним засобом формування та вираження думки	ULIF	ULIF
 8	текст	текст	текст		noun m	text	understand	read	15	A1	122.9		текст#1		SUM-20	ULIF
-8	ось	ось	ось		particle	here is; look, here	use	read	25 26 27 28 86	A1	249.1		ось#1		SUM-20	ULIF
 10	ви	ви	ви		pronoun	you (polite, or several people)	use	read	11 17 25 77	A1	1452.3				SUM-20	one syllable
 10	прізвище	прізвище	прі́звище		noun n	surname	use	read	11 17 25 35	A1	57.9		прізвище#1		SUM-20	ULIF
 10	ранок	ранок	ра́нок		noun m	morning	use	read	11 17 21 34	A1	103.0		ранок#1		SUM-20	ULIF
@@ -246,6 +245,7 @@ lesson	word	lemma	stressed	also	pos	english	status	first_met	returns	puls	grac_p
 25	пан	пан	пан		noun m	Mr; sir	use	read	26 27 37 47	A1	212.1		пан#1		SUM-20	ULIF
 25	пані	пані	па́ні		noun f	Mrs, Ms; madam	use	read	26 27 37 47	A1	74.4		пані#1		SUM-20	ULIF
 25	сусід	сусід	сусі́д	сусідка	noun m	neighbour	use	read	26 27 37 47	A1	57.9		сусід#1		SUM-20	ULIF
+25	ось	ось	ось		particle	here is; look, here	use	read	26 27 28 86	A1	249.1		ось#1		SUM-20	ULIF
 25	сюди	сюди	сюди́		adverb	here (to this place)	use	read	26 27 40 45	A1	81.7		сюди#1		SUM-20	ULIF
 25	вдома	вдома	вдо́ма	удома	adverb	at home	use	read	26 27 40 53	A1	62.4		вдома#1		SUM-20	ULIF
 25	швидко	швидко	шви́дко		adverb	quickly	use	read	26 27 44	A1	125.9		швидко#1		SUM-20	ULIF
