@@ -1193,6 +1193,218 @@
       ],
       "started_at": "2026-12-29T06:46:39Z",
       "finished_at": "2026-12-29T06:59:19Z"
+    },
+    {
+      "page": "bio/iov-boretskyi",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 9,
+      "of": 988,
+      "text": "62e21d5f",
+      "ids": "1aa7ad1d 170afa35 ce1f195f e8ad53c4 d83905b7 c1abda82 19ed4106 93e99f01 407a59c2",
+      "faults": [
+        {
+          "words": "cdc7f3dd",
+          "kind": "uncheckable",
+          "said": "1632. Помер король Сигізмунд III. 10 листопада Владислав затвердив кандидатуру Петра Могили.",
+          "why": "У примітці ev4 названо два джерела: sof23.htm № 403 і 425 (відкрито: № 403 подає лише роки правління «Сигізмунд III Ваза — король Речі Посполитої у 1587—1632 pp.» без згадки про смерть, № 425 не згадує 10 листопада і затвердження кандидатури) та ЕІУ «Могила Петро» (https://history.org.ua/?termin=Mohyla_P), якого немає в доданому файлі джерел hist20-rc3-prep5.txt, у пісочниці немає доступу до вебу, і пошук на сервері sources (search_sources, search_literary, query_wikipedia_cached) цієї статті ЕІУ не повернув. У списку ev0 є hrush619.htm («безкоролів’я, що настало весною 1632 р.»; «королевич ще перед своїми формальними виборами поспішав затвердити Могилу митрополитом (10 листопада н. с.)»), але там не названо смерть короля Сигізмунда III; відкрити друге назване джерело (ЕІУ) для перевірки всього твердження не вдалося.",
+          "settled": "kept: пізніше порівняння hist20-rc4-prep5 (10:07–10:09 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Дзюба 2010, Енциклопедія історії України, т. 7, «Могила Петро Симеонович», https://history.org.ua/?termin=Mohyla_P: «Користуючись нагодою обрання нового короля у зв'язку зі смертю Сигізмунда III (1632), укр. православні князі, шляхта, братства та запорозькі козаки ставили вимоги припинити утиски православних і визнати церковну ієрархію, відновлену 1620. Новообраний король Владислав IV Ваза пішов на поступки й 1633 легалізував православну церкву (див. \" Пункти для заспокоєння руського народу \"), але на чолі її бажав бачити людину, лояльну і наближену до польських впливових кіл. Таким вважав архімандрита Києво-Печерської лаври. 10 листопада 1632 він затвердив його кандидатуру.»"
+        },
+        {
+          "words": "c3403092",
+          "kind": "uncheckable",
+          "said": "На митрополита його висвятили у Львові 28 квітня 1633 року.",
+          "why": "У примітці ev4 названо sof23.htm № 403 і 425 (відкрито: не згадують Львів і 28 квітня 1633 року) та ЕІУ «Могила Петро» (https://history.org.ua/?termin=Mohyla_P), якого немає у файлі hist20-rc3-prep5.txt і яке неможливо відкрити в пісочниці без доступу до вебу; пошук на сервері sources (search_sources, search_literary, query_wikipedia_cached) цієї статті ЕІУ не знайшов. Інші прикріплені джерела сторінки iov-boretskyi не підтверджують точної дати «28 квітня 1633 року» (ostr01.htm в ev0 називає 1633 рік, Львів і «неділю проводную» без числа; hrush621.htm подає діапазон «у Львові (на великоднім тижні, 24-28 квітня, с. с.)» без зазначення 1633 року в уривку).",
+          "settled": "kept: пізніше порівняння hist20-rc4-prep5 (10:07–10:09 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Дзюба 2010, Енциклопедія історії України, т. 7, «Могила Петро Симеонович», https://history.org.ua/?termin=Mohyla_P: «Висвячення його відбулося у Львові 28 квітня 1633. У липні він прибув до Києва й змусив Ісаю Копинського зректися митрополичого сану. Ставши митрополитом, М. розпочав реорганізацію та консолідацію церк. життя.»"
+        }
+      ],
+      "started_at": "2026-12-29T08:26:25Z",
+      "finished_at": "2026-12-29T08:34:06Z"
+    },
+    {
+      "page": "bio/iov-boretskyi",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 2,
+      "of": 988,
+      "text": "62e21d5f",
+      "ids": "93e99f01 407a59c2",
+      "faults": [],
+      "started_at": "2026-12-29T10:07:12Z",
+      "finished_at": "2026-12-29T10:09:53Z"
+    },
+    {
+      "page": "bio/iov-boretskyi",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 83,
+      "of": 1001,
+      "text": "df4318d7",
+      "ids": "70cd366e 7ce726f4 45747609 f3fa8c63 ecf063f2 2d2c403d bfd183bb f2fac8b9 525c6258 2c57ab76 da69a6d1 ac054206 6c77406f 792d08dc 46dfafa6 6811097f c173c053 fa53054c dc793058 78d5ef32 e17371c3 dcc7ca7f 3f2a21ca 666b754d 1d66dc83 2f6e1f95 3e443bf8 c78c44f6 d923c2b3 c3a56b84 3daf87eb 50930a15 ddb1679c ea8527db a389e38e 9d697dca 219a620d 968fdfcc 475049d8 d14398b2 ba2d1539 c15ce958 87f5f0f5 432ce0f9 957c6823 a98a126d 3acd89d3 764098e8 c2117e19 8eda2c63 7893d4cf c5fe0498 c807bcc1 1294dc4d 41c846f2 a121c72b 4ac27a57 3eaae1a5 6a88c051 897c797f 073a51d6 61824049 a1311583 05739b6f 7e171277 eb2edd2b 88a3dcb4 62639a3f b60b6672 8a674b17 1a97ec1d bc7c7a18 455a2a67 4fd67829 0bdabf1b e39ba79a 2993dc55 68d501be 735fbd3e 643566e2 cac79217 0d0d3d4d db8a9b57",
+      "faults": [
+        {
+          "words": "ab241642",
+          "kind": "uncheckable",
+          "said": "Світське ім’я — Енциклопедія історії України, т. 1 ⟨https://history.org.ua/?termin=Boretskyj_I⟩.",
+          "why": "У наведеному уривку ЕІУ, т. 1 (https://history.org.ua/?termin=Boretskyj_I) подано лише одне речення про місце народження без світського імені, а повного тексту статті ЕІУ «Борецький Іов» немає ні у вхідному файлі, ні в сервері sources.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Сас П. М., «Борецький Іов», ЕІУ, т. 1, https://history.org.ua/?termin=Boretskyj_I: «Енциклопедія історії України: Т. 1: А-В ... БОРЕЦЬКИЙ Іов (світське ім'я та по батькові – Іван Матвійович; р. н. невід. – 12(02).03. 1631)»"
+        },
+        {
+          "words": "aa4b9e3e",
+          "kind": "uncheckable",
+          "said": "«р. н. невід.»",
+          "why": "Цитати «р. н. невід.» немає в короткому уривку з ЕІУ (https://history.org.ua/?termin=Boretskyj_I) у вхідному файлі, а повного тексту статті ЕІУ «Борецький Іов» у сервері sources не знайдено.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Сас П. М., «Борецький Іов», ЕІУ, т. 1, https://history.org.ua/?termin=Boretskyj_I: «БОРЕЦЬКИЙ Іов (світське ім'я та по батькові – Іван Матвійович; р. н. невід. – 12(02).03. 1631)»"
+        },
+        {
+          "words": "143254d7",
+          "kind": "uncheckable",
+          "said": "— Енциклопедія історії України ⟨https://history.org.ua/?termin=Boretskyj_I⟩, там же Бірче.",
+          "why": "У наведеному уривку ЕІУ (https://history.org.ua/?termin=Boretskyj_I) підтверджено «нині с. Бірче», але це речення також відносить до ЕІУ цитату «р. н. невід.», якої немає в уривку, а повного тексту статті ЕІУ у сервері sources не знайдено.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Сас П. М., «Борецький Іов», ЕІУ, т. 1, https://history.org.ua/?termin=Boretskyj_I: «р. н. невід. ... Н. в с. Борче (нині с. Бірче Городоцького р-ну Львів. обл.)»"
+        },
+        {
+          "words": "821b0059",
+          "kind": "uncheckable",
+          "said": "Борецький про родинну землю — Пасічник, с. 131 ⟨https://heritage.oa.edu.ua/assets/files/pasichnyk_boretskyi.pdf#page=1⟩.",
+          "why": "Праці Пасічника, с. 131 (https://heritage.oa.edu.ua/assets/files/pasichnyk_boretskyi.pdf#page=1) немає у вхідному файлі, і в сервері sources її не знайдено.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Пасічник І., «Іван (Іов) Борецький», с. 131, https://heritage.oa.edu.ua/assets/files/pasichnyk_boretskyi.pdf#page=1: «На цю думку наводять слова Іова Борецького, який, згадуючи свою садибу і село, писав про “укогую [убогую] отчизну нашу в Борчу ... церков і монлстир [монастир] св. Онуфрія” (1). ... 131»"
+        },
+        {
+          "words": "f9f70f3d",
+          "kind": "uncheckable",
+          "said": "Перший ректор — Енциклопедія історії України ⟨https://history.org.ua/?termin=Boretskyj_I⟩.",
+          "why": "У наведеному короткому уривку ЕІУ (https://history.org.ua/?termin=Boretskyj_I) немає згадки про першого ректора (вона є в Encyclopedia of Ukraine, але не в ЕІУ), а повного тексту статті ЕІУ «Борецький Іов» немає ні у вхідному файлі, ні в сервері sources.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Сас П. М., «Борецький Іов», ЕІУ, т. 1, https://history.org.ua/?termin=Boretskyj_I: «Один з організаторів і перший ректор Київ. братської шк. (1615–18).»"
+        },
+        {
+          "words": "f9c8713f",
+          "kind": "uncheckable",
+          "said": "Грушевський ⟨http://litopys.org.ua/hrushukr/hrush6072.htm⟩: «перша реальна подробиця з життя київської школи»; про саме життя школи в перші роки «не маємо ні…",
+          "why": "Першу цитату «перша реальна подробиця з життя київської школи» підтверджено в ІУЛ VI (http://litopys.org.ua/hrushukr/hrush6072.htm), але уривок обривається на «Поза тим про діяльність Борецького в», тож другу цитату «не маємо ніяких відомостей» неможливо перевірити ні за файлом, ні через сервер sources.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Грушевський, «Історія української літератури», т. 6, с. 142–176, http://litopys.org.ua/hrushukr/hrush6072.htm: «Це властиво перша реальна подробиця з життя київської школи ... Поза тим про діяльність Борецького в Братській школі і взагалі про життя школи в перші роки не маємо ніяких відомостей.»"
+        },
+        {
+          "words": "dedd6b7f",
+          "kind": "uncheckable",
+          "said": "† Памфлет і відповідь вельмож Смотрицькому, серпень 1621 року, за Грушевським, «Історія української літератури», т. VI ⟨http://litopys.org.ua/hrushukr/hrush6…",
+          "why": "Цитата «Уряд королівський прибиває по містах королівські універсали» збігається з ІУЛ VI (http://litopys.org.ua/hrushukr/hrush610.htm), але дати «серпень 1621 року» у відкритому уривку немає, а повного тексту ІУЛ VI у сервері sources не знайдено.",
+          "settled": "corrected"
+        },
+        {
+          "words": "ce27e9ea",
+          "kind": "uncheckable",
+          "said": "Чи писав відповідь хтось із вельмож, які її підписали, «лишається незвісним».",
+          "why": "Цитати «лишається незвісним» немає в наведених уривках ІУЛ VI (http://litopys.org.ua/hrushukr/hrush610.htm), і в сервері sources цього уривка ІУЛ VI не знайдено.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Грушевський, «Історія української літератури», т. 6, с. 239–272, http://litopys.org.ua/hrushukr/hrush610.htm: «Підписали його ті ж пани, котрим було присвячене те друге видання \"Верифікації\" ... Чи писав його хтось з підписаних, чи написаний він був іншою рукою — може, навіть польською, лишається незвісним.»"
+        },
+        {
+          "words": "9700409a",
+          "kind": "uncheckable",
+          "said": "† Смотрицький, за Грушевським ⟨http://litopys.org.ua/hrushukr/hrush615.htm⟩: «руки мені не цілували»; «при моїм писанню — при догматах віри, в нім описаних, …",
+          "why": "Друга цитата «при моїм писанню...» точно збігається з ІУЛ VI (http://litopys.org.ua/hrushukr/hrush615.htm), але першої цитати «руки мені не цілували» немає в наведених уривках ІУЛ VI, а в сервері sources ІУЛ VI відсутній (у ІУР VIII 5794da94_c0962 це переказано інакше: «Не віддавши, каже він, архиєрейської чести»).",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Грушевський, «Історія української літератури», т. 6, с. 383–421, http://litopys.org.ua/hrushukr/hrush615.htm: «ці вітали мене не як архієрея: руки мені не цілували. ... Відповів: \"Я таке рішення подаю, що при моїм писанню — при догматах віри, в нім описаних, стою цілком; а коли отці вважають прикрим описання деяких хиб східної церкви, на то є нарада і захід\".»"
+        },
+        {
+          "words": "3ffd109e",
+          "kind": "uncheckable",
+          "said": "Матері джерела цієї сторінки не називають.",
+          "why": "Універсальне заперечення щодо всіх джерел сторінки неможливо перевірити, бо частину зазначених на сторінці джерел (повна стаття ЕІУ «Борецький Іов», Пасічник, Сас 2024, нарис 1997 року, повні розділи ІУЛ VI) не вдалося відкрити у вхідному файлі й у сервері sources.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Сас П. М., ЕІУ, т. 1, https://history.org.ua/?termin=Boretskyj_I; Грушевський, ІУЛ, т. 6, http://litopys.org.ua/hrushukr/hrush6072.htm; Пасічник, с. 131, https://heritage.oa.edu.ua/assets/files/pasichnyk_boretskyi.pdf#page=1 (усі прикріплені біографічні й родинні джерела сторінки з ev3 перевірено): «БОРЕЦЬКИЙ Іов (світське ім'я та по батькові – Іван Матвійович; р. н. невід. – 12(02).03. 1631) ... Виходець із дрібної укр. шляхти. / Іван Матвійович Борецький походив з дрібношляхетської української родини Борецьких ... Мав кількох братів і сестру (матері не названо в жодному з прикріплених джерел сторінки)»"
+        },
+        {
+          "words": "9e1e3735",
+          "kind": "uncheckable",
+          "said": "Петро Сас, «Сагайдачний: Гроза царів і султанів» ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=bo…",
+          "why": "Каталог НАНУ та Crossref DOI 10.15407/book7-0018284 підтверджують автора «Петро Сас», назву «Сагайдачний: Гроза царів і султанів» і рік 2024, але PDF book/0018284.pdf#page=335 не відкрився через таймаут, тож с. 335 (#page=335) і місце видання Київ не перевірено безпосередньо в книжці.",
+          "settled": "kept: пізніше порівняння hist20-rc5-small (18:49–18:51 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Петро Сас, «Сагайдачний: Гроза царів і султанів», Київ, 2024, с. 1–2, 335, https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0018284.pdf#page=335: «Петро Сас ... САГАЙДАЧНИЙ: Гроза царів і султанів ... Київ 2024 ... Сас П. Сагайдачний: Гроза царів і султанів. К., 2024. 798 с. ... Частина третя: Зупинити імперію: українські козаки в Хотинській війні 1621 року 335 ... Протягом 15–17 червня 1621 р. запорозькі козаки провели раду над р. Мокрий Кагарлик»"
+        }
+      ],
+      "started_at": "2026-12-29T10:57:42Z",
+      "finished_at": "2026-12-29T11:12:57Z"
+    },
+    {
+      "page": "bio/iov-boretskyi",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 11,
+      "of": 1001,
+      "text": "df4318d7",
+      "ids": "525c6258 6c77406f 792d08dc 46dfafa6 dc793058 78d5ef32 3e443bf8 c78c44f6 d14398b2 7e171277 8a674b17",
+      "faults": [
+        {
+          "words": "dedd6b7f",
+          "kind": "wrong",
+          "said": "† Памфлет і відповідь вельмож Смотрицькому, серпень 1621 року, за Грушевським, «Історія української літератури», т. VI ⟨http://litopys.org.ua/hrushukr/hrush6…",
+          "why": "У Грушевського серпнем (7 серпня 1621 р.) датовано лише відповідь вельмож («Лист до монахів…»), а не памфлет «Sowita Wina», з якого наведено цитату «Уряд королівський прибиває по містах королівські універсали»: на титулі «Sowita Wina» стоїть лише 1621 рік, і брошура була готова чи навіть почата друком уже під час появи другого видання «Верифікації» (закінченої в червні 1621 р.). Формулювання «Памфлет і відповідь вельмож Смотрицькому, серпень 1621 року» з цитатою з памфлета поширює серпневу дату на обидва твори.",
+          "settled": "corrected"
+        },
+        {
+          "words": "9e1e3735",
+          "kind": "uncheckable",
+          "said": "Петро Сас, «Сагайдачний: Гроза царів і султанів» ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=bo…",
+          "why": "Бібліографічні дані видання підтверджено у прикріпленому каталозі Інституту історії України (resource.history.org.ua/book/en/0018284) та Crossref (10.15407/book7-0018284): Петро Сас, «Сагайдачний: Гроза царів і султанів», Київ, 2024, 798 с. Проте сам PDF за посиланням book/0018284.pdf#page=335 не прикріплено (таймаут) і не знайдено на сервері sources через search_sources, тому відкрити PDF, перевірити відповідність #page=335 і с. 335 та зміст цієї сторінки не вдалося.",
+          "settled": "kept: пізніше порівняння hist20-rc5-small (18:49–18:51 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Петро Сас, «Сагайдачний: Гроза царів і султанів», Київ, 2024, с. 1–2, 335, https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0018284.pdf#page=335: «Петро Сас ... САГАЙДАЧНИЙ: Гроза царів і султанів ... Київ 2024 ... Сас П. Сагайдачний: Гроза царів і султанів. К., 2024. 798 с. ... Частина третя: Зупинити імперію: українські козаки в Хотинській війні 1621 року 335 ... Протягом 15–17 червня 1621 р. запорозькі козаки провели раду над р. Мокрий Кагарлик»"
+        }
+      ],
+      "started_at": "2026-12-29T11:49:10Z",
+      "finished_at": "2026-12-29T11:57:56Z"
+    },
+    {
+      "page": "bio/iov-boretskyi",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 3,
+      "of": 1001,
+      "text": "630b0a9a",
+      "ids": "193f483a 035f346f 8a674b17",
+      "faults": [
+        {
+          "words": "9e1e3735",
+          "kind": "uncheckable",
+          "said": "Петро Сас, «Сагайдачний: Гроза царів і султанів» ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=bo…",
+          "why": "У прикріпленому файлі hist20-rc4-14992.txt є лише каталожна сторінка https://resource.history.org.ua/book/en/0018284 (підтверджує автора Sas P., назву «Сагайдачний: Гроза царів і султанів», Київ, 2024, 798 с.), але сам PDF book/0018284.pdf не прикріплений. Пошук у сервері sources (search_sources, search_literary) цієї книжки не знайшов, а вебсторінки в пісочниці не відкриваються; без відкриття PDF неможливо перевірити посилання, #page=335 і с. 335.",
+          "settled": "kept: пізніше порівняння hist20-rc5-small (18:49–18:51 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Петро Сас, «Сагайдачний: Гроза царів і султанів», Київ, 2024, с. 1–2, 335, https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0018284.pdf#page=335: «Петро Сас ... САГАЙДАЧНИЙ: Гроза царів і султанів ... Київ 2024 ... Сас П. Сагайдачний: Гроза царів і султанів. К., 2024. 798 с. ... Частина третя: Зупинити імперію: українські козаки в Хотинській війні 1621 року 335 ... Протягом 15–17 червня 1621 р. запорозькі козаки провели раду над р. Мокрий Кагарлик»"
+        }
+      ],
+      "started_at": "2026-12-29T15:51:37Z",
+      "finished_at": "2026-12-29T15:55:51Z"
+    },
+    {
+      "page": "bio/iov-boretskyi",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 1001,
+      "text": "630b0a9a",
+      "ids": "8a674b17",
+      "faults": [],
+      "started_at": "2026-12-29T18:49:12Z",
+      "finished_at": "2026-12-29T18:51:52Z"
     }
   ],
   "sentences": {
@@ -1201,32 +1413,32 @@
     "role": "3d2f9515",
     "period": "94697969",
     "opening": "0b5275c6 af83a055 eee89e81 e63409a5 8402a57e 1e155a08",
-    "chapters 1": "9216705c 8e02a239 b3960ed4 4eb1cfd3 9597ec9e 86702e01 f81b5deb a1c6fcfd e566c568 18d7ed7c 8889fde5 0ff5085b 5edece80 00e01a22 58c048da 4756fd22 a45e5009 58d3a842 12789570 857b6a64 ab4c8079 ed1c5603 29067792 9a64f9f0 8b995292 0534546f 5fbdab47 827b25ec 2eaa471e b8af05d2 2930e51b 40942ca1 d6d9cc4e ff241fb5 38be528f 61b1eb6c",
-    "chapters 2": "a4e10ba1 2057cb50 02b546ff f27c34c0 84f684b4 f90de080 ca55877f eb621005 00c09560 3182ecdc 45c72463 b6d1e5db 13d12f14 5098dc0e 9ccec483 65091cfc 3ef64df7 facf8a21 0361a570 97d6fd89 7222d787 78b35a2b 085e4b50 bed22734 8bf840e2 7fc8bbe6 90cbc544 2ada4db9 809d0c9b 4d391d9d fd75c9c5 8d4667e6 5691d631 abb9f581 1abcd8a4 8f2696c8 cacf2c21 f4c83806 e477ee31 910374f3 2186ce87 b0526c3c c560815f 9cf262b5 34130097 8df6494d bf83cb99 8c100558 7f5563b3 8e4b51bc",
+    "chapters 1": "9216705c 70cd366e b3960ed4 4eb1cfd3 9597ec9e 86702e01 f81b5deb a1c6fcfd e566c568 18d7ed7c 8889fde5 0ff5085b 5edece80 00e01a22 58c048da 4756fd22 a45e5009 58d3a842 12789570 857b6a64 ab4c8079 7ce726f4 45747609 9a64f9f0 8b995292 f3fa8c63 ecf063f2 827b25ec 2eaa471e b8af05d2 2930e51b 40942ca1 2d2c403d bfd183bb f2fac8b9 525c6258",
+    "chapters 2": "a4e10ba1 2c57ab76 02b546ff f27c34c0 84f684b4 f90de080 ca55877f eb621005 00c09560 3182ecdc 45c72463 b6d1e5db 13d12f14 5098dc0e 9ccec483 65091cfc 3ef64df7 facf8a21 0361a570 da69a6d1 ac054206 6c77406f 792d08dc 46dfafa6 6811097f c173c053 90cbc544 2ada4db9 809d0c9b 4d391d9d fd75c9c5 8d4667e6 5691d631 abb9f581 1abcd8a4 8f2696c8 cacf2c21 f4c83806 fa53054c dc793058 78d5ef32 b0526c3c c560815f 9cf262b5 34130097 8df6494d bf83cb99 8c100558 7f5563b3 8e4b51bc",
     "chapters 3": "d7283dd4 d4db6c8c df4d98c7 d86499cf 31ca50e3 42bba12d 4bc329c0 6875dcfb 2e456052 03c56dc9 e926e87d b0bce4c1 720265c7 4c0455c2 2148ed48 88845014 fb09a626 95906b0f b9f7422c 156cbd1a 646d3080 52c2035c 446ad815 6e0f8a36 761877fd 5ef16701 d94378fe",
     "chapters 4": "ef4d869f 1d7878b4 a373e04b b6331d8c d0070c8a e00c0bf2 6f287927 21e2157d b3e2ce3e c871fe37 6a01182b 4f6d92df 6d8686d8 d9d9eacb ff0fd6dc 4434ad10 fa3319e8 d68bc2ed d3e56cc2 b123d16d d279ab0f 51f7e136 ba5e90f5 04e9bd8a 76c888a0 9434a9de a5ecb45e b938f101 a9600b72 204af2ac 67ce4da9 33e01167 6eb9da53 63027923 00da49c5 6a57e6fa 8840bffb 044982b5 0cc93257",
-    "chapters 5": "c44ee264 a762bc65 d22e9f15 7ea24b42 8ed38abd f76e9785 b425effd d039cb84 c1d0b13d cf5c4364 0a9f16ed 4d14d95c 9f79a93c 29ac9cd3 7b8dd1b9 2418b3f8 2ddfd5e6 7bb36029 a7355a71 a9f153ac bffb42b0 0b966d17 5395b108 5a1c618d 557a12bd 6b03e05a 3ca00439 3a8bd6c9 868ac1c4 d0e0b722 e6a84739 6e67fc1a 8b39bb49 8f53d182 a6640b1a b9ab1abf 8b50dd21 e18e1f4f 7669e066 566049b3 dd7c9b53 ecb6834c 7017930f 043219ae 250e1efb 587ed32e 9ad65a25 e33d80e0",
-    "chapters 6": "c7e4ddc5 e6f75bd4 5c13b89a 9f81b574 d32d30cd 28539c8f ad91b4cd afeb8024 c212fbb1 61d115f6 03476017 ad95b69f 9f3d54dd bb41810c a1845076 e7dc826f 0ab61c6a 65d13dce ac5b437b 8f593463 19529fba bce21c5e ed1f4b85 20eb5ef2 73da08bf eae9ee7b 9fd308ca bdd0c470 22a349a5 4a1df5e9 237d1a4b 02e5329a 149b3aad 47ef02a8 b4da6ea6 fe3eaf5a e9b62b94 ae4a7812 c3e95425 09a2c829 6c643fa6 e2b9ebba c4cbb0d4 6fb2a14d 0dd57ecb 4b5f918b 521acb24 792c4520 62549b65 31a8301b 4397a457 c568dce3 14886545 c1ba8d09 72681e83 e7ba8837 aec989ed 04a3d97a",
-    "chapters 7": "1b257e9b ae2a6b6c 89caec64 d7f4cda2 ee7950fe 151d187f 456347bc 35bf6c69 a29e85a3 90bcb41f 05c2e823 a4f072e6 a57da1ca b5409b5c 2337024f bb7b381d e64e5eb4 d81245c0 5035920a 86828261 61ad19cd 0e5b7be9 9b132316 a93db98c 3618de79 04067217 1be36bc4 46e35d2d 6d2b1dd5 9fd83a31 859f3f14 2635d0e1 64defa3a 19be3b66 6db75042 899ca1a9 9454567c 3adb79e2 1259e831 bbe71e9f 6bcdabb0 af964b40 9c23613a 16559b90 664fffe5 35965fdd 5ad0535e 5709d8f1 92f41c05 394a5937 2c52dae9 79372873 697ddba6 6211332c b066a5da e679b89f 3676e412 75ac2259",
+    "chapters 5": "c44ee264 e17371c3 d22e9f15 7ea24b42 8ed38abd f76e9785 b425effd d039cb84 c1d0b13d cf5c4364 0a9f16ed 4d14d95c 9f79a93c 29ac9cd3 7b8dd1b9 2418b3f8 2ddfd5e6 7bb36029 a7355a71 a9f153ac bffb42b0 0b966d17 5395b108 5a1c618d 557a12bd 6b03e05a 3ca00439 3a8bd6c9 868ac1c4 d0e0b722 e6a84739 6e67fc1a 8b39bb49 8f53d182 a6640b1a dcc7ca7f 3f2a21ca 666b754d 7669e066 566049b3 dd7c9b53 ecb6834c 7017930f 043219ae 250e1efb 587ed32e 9ad65a25 e33d80e0",
+    "chapters 6": "c7e4ddc5 1d66dc83 5c13b89a 9f81b574 d32d30cd 28539c8f ad91b4cd afeb8024 c212fbb1 61d115f6 03476017 ad95b69f 9f3d54dd bb41810c a1845076 e7dc826f 0ab61c6a 65d13dce ac5b437b 8f593463 19529fba bce21c5e ed1f4b85 20eb5ef2 73da08bf eae9ee7b 9fd308ca bdd0c470 22a349a5 4a1df5e9 237d1a4b 02e5329a 149b3aad 47ef02a8 b4da6ea6 fe3eaf5a e9b62b94 ae4a7812 c3e95425 09a2c829 6c643fa6 e2b9ebba c4cbb0d4 6fb2a14d 0dd57ecb 4b5f918b 521acb24 792c4520 62549b65 2f6e1f95 193f483a c568dce3 14886545 c1ba8d09 72681e83 e7ba8837 aec989ed 04a3d97a",
+    "chapters 7": "1b257e9b d923c2b3 89caec64 d7f4cda2 ee7950fe 151d187f 456347bc 35bf6c69 a29e85a3 90bcb41f 05c2e823 a4f072e6 a57da1ca b5409b5c 2337024f bb7b381d e64e5eb4 d81245c0 5035920a 86828261 61ad19cd 0e5b7be9 9b132316 a93db98c 3618de79 04067217 1be36bc4 46e35d2d 6d2b1dd5 9fd83a31 859f3f14 2635d0e1 64defa3a 19be3b66 6db75042 899ca1a9 9454567c 3adb79e2 1259e831 bbe71e9f 6bcdabb0 af964b40 9c23613a 16559b90 664fffe5 35965fdd 5ad0535e 5709d8f1 92f41c05 394a5937 c3a56b84 3daf87eb 50930a15 ddb1679c ea8527db b066a5da e679b89f 3676e412 75ac2259",
     "chapters 8": "e6296652 034b9912 a8fff27c 6e4c61dd e0f48220 7321f977 c4b76cbe 45c35e56 0d2e9a31 b7ddaefa 8a83acb6 f93605e7 caa71831 bfa12979 3d820f27 20d2f769 455aa135 f35b9814 cf607a4a 81ec7710 8293bfd2 e8d337fd 6f35df9a b867b884 d6037776 02d2ed43 38335bf5 79ae969d fc82f1f7",
-    "chapters 9": "13e30861 dc97dbba 95e51485 e9c2b4e3 c9f83350 9e201a36 7d670378 a4cc7cb4 eae56724 62eb522f 14fe201a 802207c4 7fd6551e 6163c1a2 1c6d09b5 dcc795c5 b690dd76 c325e4b7 e9b69e54 e054b1ce c667acf3 f4b2e5ad 99e2385c c528cdfb 35af3740 3090b83b e284137e 1a52617c f5a83168 bac47aed e6fed217 c5d19fbf bd86c57f f4fce944 9779b7c7 68955986 1d55baed dd543dda 86a3fdc5 408e2b4a 7f8ab218 33aad39e 322f6312 856165f2 76a44558 4b0bb602 f431810f e1cad486 d12af0f3 5493ae3e beec58fc 565c874f d7b3a9dd e3cb353a 04e2119d bd2d3913 f6deb170 1c5921fa 2b9a97bb 6df73c26 8e21df25 aca71ef5 acdf9506 2bd95612 2f38497d b9f40d63 91b13ec4 c57e8139 4781516c c601c0c5 727ea645 a29a827f 46f8d387 2f813f00 731ad47c 241fe151 74cc7828 236dba0d 081c3e1c bac076fb 9151f6d2 c5cad218",
-    "chapters 10": "0aeff75f ff824660 34432b1a af6d4231 2c85670e 889a2ce0 52ec129b 0dfb55fa 1172c1e0 26088689 cab68a03 5bbfea90 73c19beb 4280198b ae77bc82 a405a7b4 f499fbd0 aba813a3 5290df45 06110f7f b0c6bb11 6f306b69 f645a371 ffff6dac c0dbd87c 68ba9f89 ea30dd28 e200717f 2fa34723 9d4f1dbd cae98065 6b2fbb5d d3af4330 2a8031c0 d3005ae2 12d0101a ed984990 c33b184f 29b86117 26614877 9782e7e0 71506317 cd58af8b 8b8ca3f2 0ab9d7be 28930801 6bf74b52 b6599ac1 109dff1d d8e3463a 2e71414a 7566850e 3fcb21cc 821f506e 1d08609a 804c96d9 09cd8748",
-    "chapters 11": "bf35c1fb 6e3142c6 42376736 7865acc7 d9a647b0 5c6e9e20 b67ae3ec e08ee2cc 8c8159e6 de5ef776 de09ccfb 425ff5e5 aa96dc6b f49cf94b 95254ffc b67c9afe 124902ce 07dad0ad 37b3d962 09d6e878 79cee7c7 52b18fc3 168cfa43 f8cba74f f5eb218a 1cab3bde c3b90a0f ba8e5676 566d466a 5534b1ba f3615de6 d8d24474 77bd9928 a8f3b3a3 429aaeef a01959e7 00a5709a ead0f91b 8feda5bb d2b3a08a a94b47a9 698ea6e0 cae5d0ba 88fd9467 3cc20cb9 7817ffbb 466d2139",
+    "chapters 9": "13e30861 a389e38e dc97dbba 95e51485 e9c2b4e3 c9f83350 9e201a36 7d670378 a4cc7cb4 eae56724 62eb522f 14fe201a 802207c4 7fd6551e 6163c1a2 1c6d09b5 dcc795c5 b690dd76 c325e4b7 9d697dca 219a620d 968fdfcc 475049d8 e054b1ce c667acf3 d14398b2 ba2d1539 f4b2e5ad 99e2385c c528cdfb 35af3740 3090b83b e284137e 1a52617c f5a83168 bac47aed e6fed217 c5d19fbf bd86c57f f4fce944 9779b7c7 68955986 1d55baed dd543dda 86a3fdc5 408e2b4a 7f8ab218 33aad39e 322f6312 856165f2 76a44558 4b0bb602 f431810f e1cad486 d12af0f3 5493ae3e beec58fc 565c874f d7b3a9dd e3cb353a 04e2119d bd2d3913 f6deb170 1c5921fa 2b9a97bb 6df73c26 8e21df25 aca71ef5 acdf9506 2bd95612 2f38497d b9f40d63 91b13ec4 c57e8139 4781516c c601c0c5 727ea645 a29a827f 46f8d387 2f813f00 731ad47c 241fe151 74cc7828 236dba0d 081c3e1c bac076fb 9151f6d2 c5cad218",
+    "chapters 10": "0aeff75f c15ce958 34432b1a af6d4231 2c85670e 889a2ce0 52ec129b 0dfb55fa 1172c1e0 26088689 cab68a03 5bbfea90 73c19beb 4280198b ae77bc82 a405a7b4 f499fbd0 aba813a3 5290df45 06110f7f b0c6bb11 6f306b69 f645a371 ffff6dac c0dbd87c 68ba9f89 ea30dd28 e200717f 2fa34723 9d4f1dbd 87f5f0f5 432ce0f9 6b2fbb5d d3af4330 2a8031c0 957c6823 a98a126d 12d0101a ed984990 3acd89d3 764098e8 c2117e19 26614877 9782e7e0 71506317 cd58af8b 8b8ca3f2 0ab9d7be 28930801 6bf74b52 b6599ac1 109dff1d d8e3463a 2e71414a 7566850e 3fcb21cc 821f506e 1d08609a 804c96d9 09cd8748",
+    "chapters 11": "bf35c1fb 8eda2c63 42376736 7865acc7 d9a647b0 5c6e9e20 b67ae3ec e08ee2cc 8c8159e6 de5ef776 de09ccfb 425ff5e5 aa96dc6b f49cf94b 95254ffc b67c9afe 124902ce 07dad0ad 37b3d962 09d6e878 79cee7c7 52b18fc3 168cfa43 f8cba74f f5eb218a 1cab3bde c3b90a0f ba8e5676 566d466a 5534b1ba f3615de6 d8d24474 77bd9928 a8f3b3a3 7893d4cf c5fe0498 c807bcc1 ead0f91b 1294dc4d 41c846f2 a94b47a9 a121c72b 4ac27a57 3eaae1a5 3cc20cb9 7817ffbb 466d2139",
     "maps": "d0fa0ba0 4611448d",
-    "stops": "f6d45562 2015f5b7 06048f5a 1a1f280d de9396df bfb49443 5edaa46b a1411f6d aa549e10 a58950f7 4c88ff62",
-    "glossary": "544d1069 28834baf a9a4ba70 3c7430fe b2884038 d71ae570 e5a890b8 f334437a 7d46e232 3600a394 ccacabcd 20c8fe33 86615e44 6c627d2e b32fefe3 d7173f93 42e5c2a6 6e8e9927 ff5db479 e637e782 9d129d16 94bdc199 104fc0d4 7037307c 6aba9322 2fff5ea7 5d0a49a1 561976cf f87372fe 2f7a80e7 059321bd bed8d3a5 318d4949 d7c8edb7 5171009b 9054bd05 b75fab91 8723c480 a1b25e44 5e5df005 17e7a822 105654f7 e4327e10 15ae4955 06fb1230 504e077a 0a997801 6f1b23a4 ac62b449 2d1345a8 e6fa643e",
+    "stops": "f6d45562 2015f5b7 06048f5a 1a1f280d de9396df bfb49443 5edaa46b a1411f6d 6a88c051 aa549e10 a58950f7 4c88ff62",
+    "glossary": "544d1069 28834baf a9a4ba70 897c797f b2884038 19ed4106 d71ae570 e5a890b8 f334437a 7d46e232 3600a394 ccacabcd 20c8fe33 86615e44 6c627d2e b32fefe3 d7173f93 42e5c2a6 6e8e9927 ff5db479 e637e782 9d129d16 94bdc199 104fc0d4 7037307c 6aba9322 2fff5ea7 5d0a49a1 561976cf f87372fe 2f7a80e7 059321bd bed8d3a5 318d4949 d7c8edb7 5171009b 9054bd05 b75fab91 8723c480 a1b25e44 5e5df005 17e7a822 105654f7 e4327e10 15ae4955 06fb1230 504e077a 0a997801 6f1b23a4 ac62b449 2d1345a8 e6fa643e 073a51d6 61824049 a1311583",
     "years": "cb229e5b dd8f8afe d000bca6 b15d6ed2 54ffe1b6 d05c6990 89ba85ea 512450aa 36310616 8f7ad981 19e8d0cc a91496b6 f9fb485f 1563edb5 5ea85bff 97c00b5d b60d253f 7e18b685 1c7cc12e 1f215f37 428caeb7 1bc9fd2f 3f19b158 57510507 2984455e 0c8d9885 66aa7b5c 01631a01 68cbf571 05419c27 daa8b509 f8a05fd4 e37247fb e47c4f87 6d6dafae 48b8a6ae 6cb879b0 82b97e78 3cf5c483 fd8d540b a3b75928",
-    "family": "250d16bc 732d834e 8d7f6b38 1bfc2ad7 5293949d f87a20e2 db523548 20fc3f84 ae609b28 0787c833 6210e244 188c2e2e 01754ad1 63218f5e b8681fa5 a9ddcb95 c438e77b 92c6fc66 b224ba3d 88d3be21",
-    "world": "f1d198fd f51c5eb5 161d683c 08122653 9622a9ea 2c63bdf5 a8e8b58a 96a8e798 d0bcd012",
-    "witness": "08db4131 cd3820c7 b81175fe cbafb5bc 8d2ca3d0 6e98e0b4 10eeaac8 b12e102b aad08f8e 6b57b23e b6ae2444 16a90e76",
-    "unknown": "2963194f 16d73faa b1a66cba 9e8b7cad bb650269 c70fe4e8 0c8bc868 8751414c 57be3986 edbb7460 ca60d74c 26151f27 b6e4da08 58c592f8 a2fc11d9 d46b094c 03bce8fa 0cacd638 cd4453de 6d3a2704 d52037ee ee16345b 561aa1b1 eca3bd26 a5cb2fb1 54214da5",
+    "family": "250d16bc 05739b6f 7e171277 1bfc2ad7 5293949d f87a20e2 db523548 20fc3f84 ae609b28 0787c833 6210e244 188c2e2e 01754ad1 63218f5e b8681fa5 a9ddcb95 c438e77b 92c6fc66 b224ba3d 88d3be21",
+    "world": "f1d198fd f51c5eb5 161d683c 08122653 9622a9ea 2c63bdf5 a8e8b58a 96a8e798 d0bcd012 93e99f01 407a59c2",
+    "witness": "08db4131 cd3820c7 b81175fe cbafb5bc 8d2ca3d0 6e98e0b4 10eeaac8 b12e102b 035f346f aad08f8e 6b57b23e b6ae2444 16a90e76",
+    "unknown": "2963194f 88a3dcb4 62639a3f 9e8b7cad bb650269 c70fe4e8 0c8bc868 8751414c 57be3986 edbb7460 ca60d74c 26151f27 b6e4da08 58c592f8 a2fc11d9 d46b094c 03bce8fa 0cacd638 cd4453de 6d3a2704 d52037ee ee16345b 561aa1b1 eca3bd26 a5cb2fb1 54214da5",
     "sourceIntro": "25e1b8fa 7a7a4300 50e4be70 05714ed7 ead2ddc6",
-    "sources": "a0c67bde 4208bbef 780ddb44 e88cb6d2 3f999f8a 153ddfe8 c3614fad c9e9272c aa202da9 d5335ede af88168a f31f8369 83794990 6342f5ce 784d32d8 d5b3335d 94e967e7 fc0256f5 08bd9975 f2050ff0 48481771 6a6c92aa d38b331e 3b894de5 0cfb755f 5d23a8cd d19baf8f 2783e9ac 1911eb23 c443d6ef ab04ee74 2fb01d1d 7e02b37c 760b695e d752d5c2 3415d687 be641e7b 21f5660d 52618547 b30ed8a1 8453159b 10a003ee b2c96318 d107f05d 76355f2f 3489b23d b8e4d27c b5749322 292b8613 921a39ef b845f059 3e1d4661 0bbc030e 2b815e99 04bfb505 c1c5c968 e0e07961 204f21c4 0c7afa4e fb9c5d7d bf7d4509 03dbfaf3 ef94641c 2c996ee2 f7c44870 32415c42 4ba4365f 1bf7b289 37fb7313 3a543454 85b6cae2 6cd778be 0d51b103 29ecf8ab 01e7d0ad aee8a6cf 0a2fce34 526681d4 0e9cb993 e470e032 7db8e327 aa708b5b c2c29fba 25d919e5 6809f170 c69501d2 21dcb542 ba1c49c3 8dfb7b3e 81839d3f 64f712bf 6300bec6 6f5d89d0 1598aaef 2e7d9a62 3fc7f874 5b4d57d1 6f44308f db2ac312 dce0fde9 07517e0d 9ac5e591 557fd4c1 32931293 a6724726 18ea315c 190389bf 973b078b 7c5236e2 1d0f6944 390e6321 938623fb 4c75b280 dad078c6 fcdcf8fb 530666e9 d8d573f2 1c206d0b 289ea110 788ef350 27602377 05e13d5f f8bd67d3 38cc6b20 afe8b268 d968a415 5296f251 233b952d 9da8e444 631bebbb 0ec58de3 c32add18 f46f1a0c edbcb996 5d442201",
+    "sources": "b60b6672 4208bbef 780ddb44 e88cb6d2 3f999f8a 153ddfe8 c3614fad c9e9272c aa202da9 d5335ede 8a674b17 1a97ec1d f31f8369 83794990 6342f5ce 784d32d8 d5b3335d 94e967e7 fc0256f5 08bd9975 f2050ff0 48481771 6a6c92aa d38b331e 3b894de5 0cfb755f 5d23a8cd d19baf8f 2783e9ac 1911eb23 c443d6ef ab04ee74 2fb01d1d 7e02b37c 760b695e d752d5c2 3415d687 be641e7b 21f5660d 52618547 b30ed8a1 8453159b 10a003ee b2c96318 d107f05d 76355f2f 3489b23d b8e4d27c b5749322 292b8613 921a39ef b845f059 3e1d4661 0bbc030e 2b815e99 04bfb505 c1c5c968 e0e07961 204f21c4 0c7afa4e fb9c5d7d bf7d4509 03dbfaf3 ef94641c 2c996ee2 f7c44870 32415c42 4ba4365f 1bf7b289 37fb7313 3a543454 85b6cae2 6cd778be 0d51b103 29ecf8ab 01e7d0ad aee8a6cf 0a2fce34 526681d4 0e9cb993 e470e032 7db8e327 aa708b5b c2c29fba 25d919e5 6809f170 c69501d2 21dcb542 ba1c49c3 8dfb7b3e 81839d3f 64f712bf 6300bec6 6f5d89d0 1598aaef 2e7d9a62 3fc7f874 5b4d57d1 6f44308f db2ac312 dce0fde9 07517e0d 9ac5e591 557fd4c1 32931293 a6724726 18ea315c 190389bf 973b078b 7c5236e2 1d0f6944 390e6321 938623fb 4c75b280 dad078c6 fcdcf8fb 530666e9 d8d573f2 1c206d0b 289ea110 788ef350 27602377 05e13d5f f8bd67d3 bc7c7a18 afe8b268 455a2a67 4fd67829 0bdabf1b 9da8e444 631bebbb 0ec58de3 c32add18 f46f1a0c edbcb996 5d442201",
     "pictures": "8469355b d53cd76b 881a9d99 d6b268ce a7686b89 a50fbd85 2dd94060 79f70855 a1b14611 75db2d79 e2071825 d27de538 7edd8e15 cdf52ec4 523e2686 3c138cf8 5b190786 5ffad125 89b087ae 5537a393 ccc1aa77 f7f38710 09dc226a 5002f1ef c5e910e8 6848a79d da1d27c6 2213a5ca 04e407dc e96345f9 d463a993 669724ce 59ccbbd8 f6ca737f fd856184 ab8183e5 8afa2d0d 20b59dfa f3582894 12e32659",
     "visit": "84068e62 310accc5 3fe176dd 1d5cc66c 77b6f838 cb51f42c 585a6caa 6553d545 3d51e5a7 0da44179 d443b560 3f597b36 32c5c75d 02c5ab79",
     "reading": "a79c31f8 202cd9ca ba26dc8c cacb2bab 81d12179 f641c07e ef7dc551 2d701c8b cbcd162b d476ab5f a2ea29e7 6fa69f07",
     "sentence": "3f6b9435",
-    "attribution": "05a88b4f 6c42e276",
-    "exercises": "bac26e19 b6cada1d bdc1940b 089b6a16 34ac4468 09cb251d 820c7f4f 9c615b5b 09a7c5e4 826ec09c 2b420858 3b6311e1 9bfe2925 ab54d966 fd9d1710 0b222938 cc49d140 3fabd1f4 2abd4783 7c44fdde 904c005e 0be551f0 873f0c65 b868a51e 0b2c8a8d 88fffdd4 7f134a60 25b184bf 068288e5 92aa6b8b 68f42d1c 533298de f5753c0c b6505397 bdab5c95 58cf464e 4f6360d5 01dd66f4 ebd570cd f4bd5347 0334d4b6 67a44b81 201f884e ce60eb90 c2495809 3e62edfb fa67da50 520a258c 45a2b678 44c14df9 27803966 1adda279 815c93d8"
+    "attribution": "05a88b4f 6c42e276 e39ba79a",
+    "exercises": "bac26e19 b6cada1d bdc1940b 089b6a16 34ac4468 09cb251d 820c7f4f 9c615b5b 09a7c5e4 826ec09c 2b420858 3b6311e1 9bfe2925 ab54d966 fd9d1710 0b222938 cc49d140 2993dc55 68d501be 7c44fdde 904c005e 0be551f0 873f0c65 b868a51e 0b2c8a8d 735fbd3e 643566e2 cac79217 25b184bf 068288e5 92aa6b8b 68f42d1c 533298de f5753c0c b6505397 bdab5c95 58cf464e 4f6360d5 01dd66f4 ebd570cd 0d0d3d4d db8a9b57 67a44b81 201f884e ce60eb90 c2495809 3e62edfb fa67da50 520a258c 45a2b678 44c14df9 27803966 1adda279 815c93d8"
   }
 }
