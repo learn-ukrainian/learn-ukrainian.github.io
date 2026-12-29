@@ -8,6 +8,8 @@ import pytest
 
 from scripts.review import page_versions as versions
 
+FINAL_LINK = "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/42#issuecomment-1"
+
 
 def _write(path: Path, text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -410,7 +412,7 @@ def test_orsha_needs_a_reread_only_from_the_workflow_cutoff(
 
 
 # The publisher's stored result for the first lesson, as it was on 27 December 2026.
-LESSON_1 = {
+LESSON_1: dict = {
     "head": "93c5505f06a88a1115bff6eaaed298303765d35a",
     "steps": dict.fromkeys(
         (
@@ -478,6 +480,7 @@ def test_publication_requires_exact_publisher_result_and_every_required_step(tmp
     result, site = _published(workflow)
     proof = versions.publication_proof(result, workflow, page, {}, {"page": page}, site)
     assert proof["head"] == result["head"]
+    mutation: dict
     for mutation in (
         {"steps": {}},
         {"head": "b"},
@@ -506,7 +509,7 @@ def test_ci_requires_result_binding_and_rejects_later_receipt_edits(tmp_path: Pa
         json.dumps(
             {
                 "page": page,
-                "verdicts": {"final_read": "https://github.com/unit/public/pull/42#issuecomment-1"},
+                "verdicts": {"final_read": FINAL_LINK},
                 "fingerprint": versions.teacher.extract_page_content(page, root=tmp_path).fingerprint,
             }
         ),
@@ -771,6 +774,66 @@ def _publisher(root: Path, page: str) -> dict[str, str]:
     return versions.publication_proof(result, workflow, page, {}, bundle, site)
 
 
+def _story_with_head_review(root: Path, page: str, receipt: dict) -> Path:
+    _write(versions.story_source_path(page, root), '{"published":true}')
+    _write(versions.teacher.workflow_path_for_page(page, root), versions.teacher.workflow_path_for_page(page).read_text())
+    _write(versions.teacher.waiting_path(root), "{}")
+    _write(versions.teacher.record_path(page, root), json.dumps(receipt))
+    index = _record(root, page)
+    _commit(root, "Reviewed edition")
+    record = versions._index(root, page)
+    record["selected"].update(version="1.0", proof=_publisher(root, page))
+    return _write(index, json.dumps(record))
+
+
+@pytest.mark.parametrize("page", ["bio/story", "hist/battle"])
+def test_head_review_needs_a_complete_proof_bound_to_the_current_page(tmp_path: Path, page: str) -> None:
+    index = _story_with_head_review(tmp_path, page, {"page": page})
+    record = versions._index(tmp_path, page)
+    proof = record["selected"].pop("proof")
+    for base in ("HEAD", None):
+        assert versions.check(tmp_path, base, publication=True) == ([], 1)
+    _write(index, json.dumps(record))
+    assert versions.check(tmp_path)[0]
+    for field in proof:
+        record["selected"]["proof"] = {k: v for k, v in proof.items() if k != field}
+        _write(index, json.dumps(record))
+        assert versions.check(tmp_path)[0]
+    record["selected"]["proof"] = proof
+    _write(index, json.dumps(record))
+    receipt = versions.teacher.record_path(page, tmp_path)
+    _write(receipt, receipt.read_text() + "\n")
+    for base in ("HEAD", None):
+        assert versions.check(tmp_path, base, publication=True)[0]
+
+
+@pytest.mark.parametrize(
+    "claim",
+    [
+        {"step_timestamps": {"final_read": "2026-12-26T12:00:00Z"}},
+        {"verdicts": {"final_read": ""}},
+        {"verdicts": {"final_read": "broken"}},
+        {"verdicts": None},
+        {"step_timestamps": None},
+        {"page": "bio/other"},
+    ],
+)
+def test_bound_proof_cannot_rescue_a_partial_or_damaged_final_read(tmp_path: Path, claim: dict) -> None:
+    _story_with_head_review(tmp_path, "bio/story", {"page": "bio/story", **claim})
+    assert versions.check(tmp_path, "HEAD", publication=True)[0]
+
+
+def test_a1_still_needs_a_final_verdict_even_with_bound_proof(tmp_path: Path) -> None:
+    page = "a1/lesson-98"
+    _first_lesson(tmp_path)
+    _write(versions.teacher.record_path(page, tmp_path), json.dumps({"page": page}))
+    _commit(tmp_path, "No final verdict")
+    record = versions._index(tmp_path, page)
+    record["selected"].update(version="1.0", proof=_publisher(tmp_path, page))
+    _write(tmp_path / versions.INDEX / page / "index.json", json.dumps(record))
+    assert versions.check(tmp_path, "HEAD", publication=True)[0]
+
+
 def _released_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     source = _public_story(root)
     _promote_story(root, monkeypatch)
@@ -780,7 +843,7 @@ def _released_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 def _promote_story(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     page = "bio/story"
     _write(versions.teacher.waiting_path(root), "{}")
-    verdict = {"final_read": "https://github.com/unit/public/pull/42#issuecomment-1"}
+    verdict = {"final_read": FINAL_LINK}
     _write(versions.teacher.record_path(page, root), json.dumps({"page": page, "verdicts": verdict}))
     _commit(root, "Read first edition")
     monkeypatch.setattr(versions, "_release", _publisher)
