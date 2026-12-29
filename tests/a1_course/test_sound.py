@@ -227,6 +227,13 @@ def test_a_computer_word_requires_its_receipt_and_measures_i_or_y(
     assert not rejected()
     facts[address]["word"] = word + "."  # the button has the full stop, the lesson's data has none
     assert not rejected()
+    for other in ("?", "!", "…", ".."):
+        facts[address]["word"] = word + other  # a question is not a statement
+        assert rejected()
+    facts[address]["word"] = word
+    about["kava"]["uk"] = word + "?"  # the button still shows the statement
+    assert rejected()
+    about["kava"]["uk"] = word
     facts[address]["word"] = sound.vowels.letters(word) + ", " + word
     assert rejected()
     facts[address]["word"] = "вода́"
@@ -1082,6 +1089,41 @@ def test_a_word_hidden_on_the_page_is_heard_too(tmp_path: Path, folder: Path, mo
     assert facts[address]["word"] == "ка́ва"
     facts = sound.listen(page, tmp_path, {}, {})
     assert (address, "nothing says which words it has") in sound.sound_verdicts(page, facts, {})[1]
+
+
+def test_a_full_stop_in_the_data_of_a_hidden_word_keeps_its_receipt(
+    tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a full stop taken out of the lesson's data makes a valid receipt old, or a new question mark does
+    not."""
+    page = read(tmp_path, PAGE.format(more=GEMINI_CREDIT).replace(">ка́ва</button>", ">Play</button>"))
+    address, heard = "/audio/a1/lesson-01/kava.mp3", []
+    monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (heard.append(t) or says(t) for _, t in rows))
+    voices = tmp_path / "voices.tsv"
+
+    def about(uk: str) -> dict[str, dict[str, str]]:
+        voices.write_text(VOICES + f"kava\t{uk}\tcomputer-Leda\twrong stress\t—\t—\n", encoding="utf-8")
+        return {"kava": {"source": GEMINI, "voice": "computer-Leda", "uk": uk}}
+
+    def old(uk: str) -> list[str]:
+        known = about(uk)
+        reasons = sound.word_reasons(voices, known)
+        found = sound.sound_faults(page, tmp_path, facts, known, [], reasons=reasons) + sound.said_faults(page, facts, known)
+        return [f.reason for f in found if "renew its sound receipt" in f.reason or "nobody has heard" in f.reason]
+
+    facts = sound.listen(page, tmp_path, {}, about("ка́ва."))
+    assert facts[address]["word"] == "ка́ва."
+    assert old("ка́ва.") == old("ка́ва") == []
+    assert old("ка́ва?")
+    for before, after in (("ка́ва.", "ка́ва"), ("ка́ва", "ка́ва.")):
+        facts = sound.listen(page, tmp_path, {}, about(before))
+        moved = {f"/audio/a1/lesson-01/old-{n}.mp3": fact for n, fact in enumerate(facts.values())}
+        heard.clear()
+        assert sound.listen(page, tmp_path, facts, about(after)) == facts  # the stored facts stay as they are
+        assert sound.listen(page, tmp_path, moved, about(after)) == facts
+        assert after not in heard
+    sound.listen(page, tmp_path, facts, about("ка́ва?"))
+    assert "ка́ва?" in heard
 
 
 def test_a_new_hidden_word_needs_a_person_again(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:

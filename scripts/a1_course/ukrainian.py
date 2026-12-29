@@ -200,7 +200,7 @@ def _table_faults(
         lesson = min((taught[lemma] for lemma in known if lemma in taught), default=None)
         # “Роман” is a man, “роман” is a novel
         is_name = plain(word) not in small and (fact.get("name") == "always" or (lesson is None and "name" in fact))
-        if not fact["lemmas"] or is_name or known & (presented | met) or plain(word) in known_forms:
+        if not fact["lemmas"] or is_name or known & presented or plain(word) in known_forms | met:
             continue
         if "review" in topics and lesson == page.lesson:
             yield place, f"“{plain(word)}” is new in a review"
@@ -259,7 +259,8 @@ def ukrainian_faults(
     page: Page, facts: dict[str, Any] | None, row: dict, table: list[dict], met: Set[str] = frozenset()
 ) -> list[Fault]:
     """``row`` is the lesson in lessons.tsv, ``table`` the rows of words.tsv. ``met`` has the words that an earlier
-    lesson with new letters gave with their meaning, before their lesson in the table."""
+    lesson with new letters gave with their meaning, before their lesson in the table. Only that very form counts:
+    “до́брий” does not teach “до́бре”."""
     if not facts or facts["sha256"] != digest(page):
         state = "is old: the Ukrainian changed after it" if facts else "is missing"
         return [Fault(page.lesson, "receipt", f"the dictionary receipt {state}; run the check with --receipts")]

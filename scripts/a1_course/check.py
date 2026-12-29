@@ -22,7 +22,7 @@ from typing import Any
 
 from scripts.a1_course import newsounds
 from scripts.a1_course.conversation import conversation_faults, known_edition
-from scripts.a1_course.course import COURSE, course_faults, plain, tables, teaching
+from scripts.a1_course.course import COURSE, course_faults, tables, teaching
 from scripts.a1_course.exercises import exercise_faults
 from scripts.a1_course.lesson import lesson_faults
 from scripts.a1_course.links import ask_links, link_faults
@@ -42,6 +42,7 @@ from scripts.a1_course.sound import (
     stress_notes,
     without_recording,
     word_reasons,
+    words_with_meaning,
 )
 from scripts.a1_course.text import text_faults
 from scripts.a1_course.ukrainian import ask_dictionaries, digest, doubts, ukrainian_faults
@@ -254,13 +255,8 @@ def _met_before(number: int, course: ModuleType, dist: Path, data: Path) -> set[
     """The single words that earlier lessons with new letters gave with their meaning."""
     before = [row for row in course.table("lessons.tsv") if row["lesson"] < number]
     letters = {row["lesson"] for row in before if "letters" in teaching(row)}
-    return {
-        plain(word)
-        for earlier, pages in find_lessons(dist, data).items()
-        if earlier in letters
-        for path in pages
-        for word in read_page(path, earlier).meanings
-    }
+    built = [data / f"lesson-{n:02d}/lesson.ts" for n, pages in find_lessons(dist, data).items() if n in letters and pages]
+    return words_with_meaning([path for path in built if path.is_file()], SITE)
 
 
 def check_lesson(

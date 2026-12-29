@@ -284,7 +284,7 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Sound | credit the source and licence on the page and name computer voices; each phrase plays one unbroken file; no file is silent, cut, joined, late or much louder than its neighbours; up to five words may stay in print with a reason in `voices.tsv` |
 | Sounds | each recording clearly says its word: no і for и, no и for і or е, no а for a weak о, no hard ґ for г, no soft consonant before е or и, no missing end; two words that an exercise asks to tell apart by ear differ clearly and are said by one speaker |
 | Conversations | each line has one recording that holds the whole line, so none is glued from several and none stays only in print. The check reads the speaker on the page and the model in the file’s `recordings.tsv`. Each person keeps one voice and model in the lesson and follows `persons.tsv` from lesson 10. Two people of one conversation have two voices, the learner’s part too. The pitch of one person does not jump by more than six semitones. A conversation has a speaker in the first cell, is a `talk` exercise, or stands without names in an exercise as a question and an answer |
-| Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one, unless an earlier lesson with new letters gave the word with its meaning |
+| Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one, unless an earlier lesson with new letters gave exactly that form with its meaning on a letter card, a word card or in a word list; a position such as “at the end” is no meaning |
 | Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
 
 **New recordings.** A lesson checked by number, revised or given a new receipt may play only Anna Ohoiko’s
@@ -404,7 +404,8 @@ only guess was tried with 60 pairs of syllables that make no word: the same lett
 the second stressed. Its answer moved the right way in 58 pairs. It hears a stress only where the page marks one.
 
 Its doubt is only a note, which `--receipts` prints, and nobody has to listen when the file is in this table and, by its
-SHA-256, in `MISHEARD` in `scripts/a1_course/vowels.py`, and the model hears exactly the stress that the table names. A new
+SHA-256, in `MISHEARD` in `scripts/a1_course/vowels.py`, and the model hears exactly the stress that the table names. If the
+model mishears a second stress in the same file, that one stands in `MISHEARD_ALSO` and has its own row here. A new
 cut of the same recording is another file and needs its own row.
 
 Recordings the stress model mishears:
@@ -559,7 +560,9 @@ in `mariia-bye.mp3` the second is 1.2 dB louder, but the first is more than four
 In «дя́кую» the first vowel is louder and higher, so the stress is on it. In «яка́» the second is much longer, in the first
 file also higher and louder, and ULIF gives яка́ as the only stress. The model makes the same mistake in one more right
 recording: `Uk-дякую.ogg` by Halia Raptova on Commons (−14 and −21 dB, 193 and 174 Hz). In ULIF дя́кую is “thank you”; дяку́ю belongs to another verb, дякува́ти “to be a church
-cantor”. A new row needs the same proof: the measured loudness and pitch of the file, and ULIF. For a recording by Anna
+cantor”. A new row needs ULIF and one proof from the sound: the measured loudness and pitch of the file, a controlled
+listening as described below the table of the letter model, or, for a whole conversation, its line from the same take that is
+proven so or raises no doubt about this stress. For a recording by Anna
 Ohoiko the link to her page and the only stress that ULIF gives are enough, because the course trusts her stress.
 If ULIF gives two entries with different stresses, the English meaning beside the recording on Anna Ohoiko’s own page
 must match exactly one of them for that entry’s stress to count as “the only stress” here.
@@ -615,7 +618,9 @@ while it stays within 10 dB of its loudest moment. In `eitherOne.mp3` the voice 
 
 The first model, which knows letters, sometimes hears another sound in a right recording. If the recording is in the next
 table and in `MISHEARD_SOUND` in `scripts/a1_course/vowels.py`, and the model is not sure, its doubt is only a note. A sure
-verdict still stops the lesson, except for the two files of its own table below. A new row needs a measurement that shows the sound of the page.
+verdict still stops the lesson, except for the two files of its own table below. A new row needs one
+proof that the file has the sound of the page: a measurement, a controlled listening as described below the table, or, for a
+whole conversation, its line from the same take that is proven so or raises no such doubt.
 
 Recordings the letter model mishears:
 
@@ -676,7 +681,8 @@ the model writes: 0.71 for each letter, just over the limit of 0.7.
 
 The listening model of these rows hears one clip at a time and answers a closed question four times or more, with the
 answers in another order each time. It never sees the expected answer. Recordings that were wrong on purpose are its
-controls. A row for a whole conversation rests on its line, which is cut from the same take.
+controls. This is a controlled listening. A row may also rest on a blind listener, as the older rows do. A row for a whole
+conversation rests on its line, which is cut from the same take.
 
 Recordings the sure letter model mishears:
 
@@ -714,7 +720,8 @@ Fast endings confirmed by listening:
 
 A computer word needs a row in the lesson’s `voices.tsv` with the file stem, exact text, speaker
 and a reason in `original` or `reason` (`none exists`, `wrong stress` or `unclear vowel`).
-The sound reviewer must run `--receipts` for the word. The receipt must contain measured vowels when the word contains «и» or «і».
+The sound reviewer must run `--receipts` for the word. The receipt must contain measured vowels when the word contains «и» or «і»,
+unless `UNMEASURED` names this very file by its SHA-256 together with the word.
 
 A word left in print gets a row in the lesson's `voices.tsv`: the word in the column `text`, `no recording`
 in the column `speaker`, the reason in the column `original`. The check then doesn't ask for its sound and prints the word and
