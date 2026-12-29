@@ -176,7 +176,8 @@ def read_take(path: Path, jobs: list[dict[str, Any]], out: Path) -> list[Line]:
     """The lines of a raw take, cut where ``takes`` cut it."""
     name, _, number = path.stem.rpartition("-")
     job = next((job for job in jobs if job["name"] == name), None)
-    rows = [json.loads(row) for row in (out / "takes.jsonl").read_text(encoding="utf-8").splitlines()]
+    with (out / "takes.jsonl").open(encoding="utf-8") as stream:
+        rows = [json.loads(row) for row in stream if row.strip()]
     row = next((row for row in rows if row["name"] == name and str(row["take"]) == number), None)
     if job is None or row is None or row["result"] == "refused" or len(row["cuts"]) != len(job["lines"]) - 1:
         raise ValueError("the cutter has no lines of this take, or refused it")
