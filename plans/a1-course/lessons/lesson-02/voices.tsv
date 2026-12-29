@@ -29,8 +29,8 @@ olena-juice	Сік?	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-
 you-yes-please	Так, будь ла́ска!	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
 guest-thanks	Дя́кую!	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
 olena-offer	Будь ла́ска!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
-welcome-thanks	Дя́кую!	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
-welcome-reply	Будь ла́ска!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+welcome-thanks	Дя́кую!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+welcome-reply	Будь ла́ска!	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
 olena-this-is-mum	Це ма́ма, а це та́то.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
 olena-mum-is-here	Ма́ма тут, а та́то там.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
 olena-and-nina	Це Оле́на, а це Ні́на.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
@@ -61,4 +61,4 @@ conversation-lesson-02-poppy	Тут мак? Ні, тут село́. А тут? 
 conversation-lesson-02-back-door	Це кіт? Ні, це не кіт. Це та́то!	computer-Gacrux and computer-Leda		One take of the whole conversation. Its lines are cut from it.
 conversation-lesson-02-cat	А кіт тут? Ні, там.	computer-Gacrux and computer-Leda		One take of the whole conversation. Its lines are cut from it.
 conversation-lesson-02-glass-of-juice	Приві́т! Приві́т! Сік? Так, будь ла́ска! Дя́кую! Будь ла́ска!	computer-Leda and computer-Gacrux		One take of the whole conversation. Its lines are cut from it.
-conversation-lesson-02-welcome	Дя́кую! Будь ла́ска!	computer-Puck and computer-Leda		One take of the whole conversation. Its lines are cut from it.
+conversation-lesson-02-welcome	Дя́кую! Будь ла́ска!	computer-Leda and computer-Gacrux		One take of the whole conversation. Its lines are cut from it.

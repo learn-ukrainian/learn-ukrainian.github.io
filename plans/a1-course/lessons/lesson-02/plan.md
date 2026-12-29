@@ -50,7 +50,7 @@ Why each person asks:
 
 A picture that shows an answer stands after the line that says it. Two captions belong to pictures and to no conversation: «Це ма́ма, а це та́то.» under the photograph and «Ма́ма тут, а та́то там.» under the house. The second returns in part 5 with «Це Оле́на, а це Ні́на.» and «сік».
 
-Two more conversations stay as they were: the glass of juice on another evening (part 6 and exercise 13) and the thank-you at the door (after exercise 16).
+Two more conversations keep their lines: the glass of juice on another evening (part 6 and exercise 13) and the thank-you at the door (after exercise 16).
 
 ### Models
 
@@ -117,9 +117,9 @@ Addresses of Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn
 
 | Computer voice | Who |
 | --- | --- |
-| Leda | Olena, the captions, the sentences of explanations and exercises, the café order, the learner’s reply at the door |
-| Gacrux | Nina, also when the learner speaks her part in exercise 13 |
-| Puck | Dad, the man at the door |
+| Leda | Olena, the woman at the door, the captions, the sentences of explanations and exercises, the café order |
+| Gacrux | Nina and the learner: her part in exercise 13 and the reply at the door |
+| Puck | Dad |
 
 - Each conversation is one take, and every line is cut from it. [`recordings.tsv`](recordings.tsv) names the model and the take of each file.
 - не and ні are told apart by ear in exercises 7 and 16. One voice says both, in one take.
@@ -160,5 +160,4 @@ The alphabet of lesson 1 was approved with the former drawings of these letters 
 
 ## Open
 
-- Six conversations and the word Ніна wait for their takes. The sound run and the readings follow.
 - The owner reads the page before it goes public.

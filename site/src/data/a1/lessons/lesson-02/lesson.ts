@@ -70,9 +70,9 @@ export const own = {
   'you-yes-please': nina('Так, будь ла́ска!', 'Yes, please!'),
   'guest-thanks': nina('Дя́кую!', 'Thank you!'),
   'olena-offer': leda('Будь ла́ска!', 'You’re welcome!'),
-  'welcome-thanks': dad('Дя́кую!', 'Thank you!'),
-  // Beside a man, Gacrux came out as a man, so Leda says the learner’s reply at the door.
-  'welcome-reply': leda('Будь ла́ска!', 'You’re welcome!'),
+  // At the door Leda is a woman with heavy bags. Gacrux is the learner, as at Olena’s table.
+  'welcome-thanks': leda('Дя́кую!', 'Thank you!'),
+  'welcome-reply': nina('Будь ла́ска!', 'You’re welcome!'),
   // The captions of the pictures, and the sentences of the explanations and the exercises.
   'olena-this-is-mum': leda('Це ма́ма, а це та́то.', 'This is Mum, and this is Dad.'),
   'olena-mum-is-here': leda('Ма́ма тут, а та́то там.', 'Mum’s here and Dad’s over there.'),
@@ -303,7 +303,7 @@ export const exercises = {
     ask('Which word do you hear?', [
       ['не', true, 'The vowel is е, so the first consonant is hard.'], ['ні', false, 'With і the first consonant would be soft. You heard the hard one.'],
     ], said('ne'), hear('ne', 'question 4')),
-    reply('You hold the door for a man with heavy bags. He says **Дя́кую!** How would you reply?', [
+    reply('You hold the door for a woman with heavy bags. She says **Дя́кую!** How would you reply?', [
       ['pryvit', 'Приві́т!', false, NOTE.hi], ['welcome-reply', 'Будь ла́ска!', true, 'Будь ла́ска! is “You’re welcome!”'],
       ['diakuiu', 'Дя́кую!', false, 'You’d be saying “thank you” back. They’ve just thanked you.'],
     ], hear('welcome-thanks', 'question 5')),
@@ -507,7 +507,7 @@ export const lesson: Lesson = {
     title: 'Voices and pictures',
     text: [
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the words and phrases from her pages about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
-      `Everything else outside exercise 10 is read by three computer-made voices from [Google Gemini](${gemini}). Leda speaks for Olena, reads the lines under the pictures, the sentences in the exercises, the café order and your reply at the door. She also reads the words for ${listed.format(ledaWords.map((key) => named(recordings[key].en)))}. Gacrux is Nina and reads your lines at Olena’s table. Puck is Dad and the man at the door.`,
+      `Everything else outside exercise 10 is read by three computer-made voices from [Google Gemini](${gemini}). Leda speaks for Olena and the woman at the door. She reads the lines under the pictures, the sentences in the exercises and the café order. She also reads the words for ${listed.format(ledaWords.map((key) => named(recordings[key].en)))}. Gacrux is Nina and reads your lines. Puck is Dad.`,
       `The five lines in exercise 10 are the unchanged recording from [PodorozhiUA](${recordings.podorozhi.source}) by Alla Nedashkivska and Olena Sivachenko ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)).`,
       `The cat sits on [a painted chest](${honchar}2964) used in the Chernivtsi region. The windmill in the painting of the village follows [a decorated egg](${honchar}1083) from Novyi Dorohyn. Both are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
     ],
