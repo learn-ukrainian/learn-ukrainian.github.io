@@ -25,6 +25,7 @@ DRYNESS_FLAG_FIXES = {
 > [Practical scenario where this grammar is used]''',
 
 
+    'WALL_OF_TEXT': 'Separate distinct teaching steps and show a worked example where a learner needs one.',
     'REPETITIVE_STARTERS': 'Vary sentence starters. Instead of repeating "Доконаний вид...", use: "Коли...", "Якщо...", "Зверніть увагу:", "Порівняйте:", questions, examples.',
 
     'NO_DIALOGUE': '''Add 4+ mini-dialogues. The detector counts lines in blockquotes with bold speaker names.

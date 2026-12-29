@@ -175,7 +175,8 @@ def check_section_depth(content: str, file_path: str = '') -> list[dict]:
         header, _, body = section.partition('\n')
         if header.split(':')[0].strip().lower() in _STRUCTURAL_HEADERS:
             continue
-        if not body.strip():
+        teaching = re.sub(r'^[ \t]*#{3,6}[ \t]+.*$', '', body, flags=re.MULTILINE)
+        if not teaching.strip():
             empty_sections.append(header.strip())
 
     if not empty_sections:

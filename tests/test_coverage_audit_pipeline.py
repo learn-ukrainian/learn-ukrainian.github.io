@@ -70,6 +70,15 @@ def test_header_padding_requires_empty_sections_not_short_teaching():
     assert check_section_depth("## Example\n<!-- placeholder -->", "a1/test.md")
 
 
+def test_header_padding_blocks_unfilled_subheadings():
+    from audit.checks.content_gaming import check_section_depth
+
+    draft = "## Form\n### Pattern\n## Meaning\n### Usage\n## Practice\n### Example\n"
+    findings = check_section_depth(draft, "curriculum/l2-uk-en/a1/test.md")
+    assert any(v["type"] == "SECTION_HEADER_PADDING" and v["severity"] == "critical" for v in findings)
+    assert check_section_depth("## Form\n### Pattern\nA worked example.", "a1/test.md") == []
+
+
 class TestCheckReviewSectionCoverage:
     """Tests for check_review_section_coverage."""
 
