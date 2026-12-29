@@ -6,11 +6,11 @@ First version: GPT-6.3 Astra (`codex/cto-text1-puliui`, commit `7530f19f478b` on
 
 | Measure | Result |
 | --- | ---: |
-| Astra's words kept, in order | 94.4 % of 2,879 |
-| Astra's words as a share of the new story | 85.2 % of 3,193 |
+| Astra's words kept, in order | 94.7 % of 2,879 |
+| Astra's words as a share of the new story | 85.1 % of 3,202 |
 | Paragraphs that stand unchanged | 46 of 95 |
 | Paragraphs | 95 in 11 parts (unchanged from 95 in 11) |
-| Average sentence length | 13.03 words (was 11.12) |
+| Average sentence length | 13.07 words (was 11.12) |
 
 Words are counted without numerals or standalone punctuation using an in-order sequence match. The 11-part arc, the opening with the double-bottomed pastry box to Orzhytsia, and the closing on daughter Mariia's 1973 letter about her father's Cossack stories remain Astra's. Three generic chapter titles that also occur as ordinary phrases on public site pages were made scene-specific (`II. Після обіду` → `II. Після обіду в гімназії`, `VII. Записки` → `VII. Записки у Штайрі`, `VIII. Газета` → `VIII. Газета в ліжку`) to avoid draft-leak false positives while naming each scene more clearly. Sentences were never shortened without a stated reason; pairs of choppy fragments that belonged to one breath or cause were joined while preserving short sentences for turning points (such as «Всі» and «Вклонився й вийшов»).
 
