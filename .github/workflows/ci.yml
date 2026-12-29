@@ -577,13 +577,28 @@ jobs:
           git diff --exit-code HEAD -- package-lock.json
           echo "package-lock.json matches HEAD after npm ci."
           PATH="$PWD/.venv/bin:$PATH" bash scripts/ci/checks.sh
+      - name: Record check base
+        id: record-base
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = pull_request ]; then
+            if ! git rev-parse --verify --quiet 'HEAD^2^{commit}' >/dev/null \
+              || ! BASE_SHA="$(git rev-parse --verify --quiet 'HEAD^1^{commit}')"; then
+              echo "::error::Pull request checkout HEAD must be a merge commit with a readable first parent." >&2
+              exit 1
+            fi
+          fi
+          printf 'sha=%s\n' "${BASE_SHA:-origin/main}" >> "$GITHUB_OUTPUT"
       - name: Page version records
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          BASE_SHA: ${{ steps.record-base.outputs.sha }}
         run: .venv/bin/python -m scripts.review.page_versions --base-ref "${BASE_SHA:-origin/main}"
       - name: Teacher read records
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          BASE_SHA: ${{ steps.record-base.outputs.sha }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           QUEUE_REF: ${{ github.event.merge_group.head_ref }}
           GH_TOKEN: ${{ github.token }}
