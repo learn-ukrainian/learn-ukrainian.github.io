@@ -289,7 +289,8 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 
 **New recordings.** A lesson checked by number, revised or given a new receipt may play only Anna Ohoiko’s
 recordings from her site, the publisher’s own unchanged PodorozhiUA files listed by SHA-256 in `PODOROZHI_WHOLE`
-(`scripts/a1_course/sound.py`), or takes dated 28 December 2026 or later. This includes borrowed sounds and first-line
+(`scripts/a1_course/sound.py`), a person’s recording on Wikimedia Commons whose row in `voices.tsv` gives the file page
+(`original`), the `speaker` and the address of the `licence`, or takes dated 28 December 2026 or later. This includes borrowed sounds and first-line
 cards. In the file’s own `recordings.tsv`, name the model, voice, date, method, instruction and raw take, and
 match the published file’s SHA-256. For up to seven words or phrases in one voice, `recordings add` registers
 each line’s `targets` such as `lesson-04/hello.mp3`. Use `--lesson 04` to limit the writes. One button plays one
@@ -351,6 +352,24 @@ and uses the shortest distance. If any voice lacks a measured і, a person must 
 Achird, Umbriel and Olha’s voice have no stored reference for і. The check can learn the median of the two resonances
 from at least three measured stressed і in that voice’s individual recordings. A whole conversation
 cannot supply those measurements. Until then, a line or conversation with и needs a listener.
+Recordings without a measured і:
+
+A row in `ACCEPTED_WITHOUT_I` in `scripts/a1_course/vowels.py` requires a person to listen to the whole take and accept it.
+The row covers the exact file and words. Remove it as soon as the voice has a measured і. For a conversation, remove it
+once all its voices have a measured і. The two values in each pair are the vowel resonances in Bark, at the indicated
+position in the words without punctuation or stress marks, counting spaces from 1. The raw take starts with SHA-256
+`979f83bcb30`. The six lines and the conversation match the encoded samples of that take.
+
+| File | SHA-256 begins | Printed | Position and resonances | Proof |
+| --- | --- | --- | --- | --- |
+| Lesson 10, `library-welcome.mp3` | `fbb9065b4d05` | До́брий ве́чір! Як вас зва́ти? | 11 і (4.15, 11.33), 25 и (4.64, 11.63) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `library-olha.mp3` | `299eb5874741` | До́брий ве́чір! Мене́ зва́ти О́льга. | 5 и (4.55, 12.38), 11 і (4.37, 12.44), 23 и (4.92, 12.42) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `library-surname.mp3` | `9c3ba16a5088` | А прі́звище? | 5 і (3.45, 13.00) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `library-melnyk.mp3` | `473fd970b02e` | Ме́льник. | 2 е (5.73, 13.69), 6 и (3.88, 13.04) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `library-nazar.mp3` | `0295015cd801` | О́льга Ме́льник? Я теж Ме́льник! Мене́ зва́ти Наза́р. | 12 и (4.30, 12.40), 26 и (3.90, 11.73), 38 и (4.04, 10.80) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `library-nice.mp3` | `7788cbe4986a` | Ду́же приє́мно! | 8 и (3.42, 14.48) | Before є, и comes near і as in `NEAR_Y`. The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `conversation-lesson-10-library.mp3` | `5e894c0f1bb3` | До́брий ве́чір! Як вас зва́ти? До́брий ве́чір! Мене́ зва́ти О́льга. А прі́звище? Ме́льник. О́льга Ме́льник? Я теж Ме́льник! Мене́ зва́ти Наза́р. Ду́же приє́мно! | 11 і (4.15, 11.33), 25 и (4.64, 11.63), 31 и (4.61, 12.48), 49 и (4.94, 12.41), 61 і (3.45, 13.02), 73 и (3.92, 13.03), 87 и (4.37, 12.49), 101 и (3.92, 11.82), 113 и (3.96, 10.93), 128 и (3.50, 14.44) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+
 There are two results:
 
 - **Wrong** stops the lesson: the fault names the file, the word and what was heard. Take another recording.
@@ -702,6 +721,7 @@ Recordings the letter model mishears:
 | Lesson 3, `door-nina-welcome.mp3` | `a0505b980cb5` | привіт | привід | — | A listening model heard a voiceless [т], and the «и» too, in 4 of 4 answers; its controls were right. |
 | Lesson 3, `conversation-lesson-03-door.mp3` | `145cc0d2383a` | хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно | хто там це віра привід привіт як тебе звати мене звати ніна дуже приємно | — | Its line `door-nina-welcome.mp3` comes from the same take. A listening model heard a voiceless [т] there in 4 of 4 answers; its controls were right. |
 | Lesson 6, `red-patch-mariia-borshch.mp3` | `928cb4f63fe4` | це борщ | це боршть | — | A listening model heard «борщ», not «борт», in 4 of 4 answers; its controls were right. |
+| Lesson 10, `library-nice.mp3` | `7788cbe4986a` | дуже приємно | дуже приємна | 0.6 | Distance 0.05. The same words in the whole conversation are recognised as printed, and a person listened to the whole take and accepted it, 29 December 2026. |
 
 A «д» keeps the voice while the mouth is closed. Before this «т» the sound falls to silence, so the consonant is «т».
 In the table, ∅ means that the model wrote no letters. In both tables “—” under “By” means that the listening result came

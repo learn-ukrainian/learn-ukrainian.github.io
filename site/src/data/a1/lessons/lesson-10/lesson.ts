@@ -76,7 +76,7 @@ const lines = {
   cholovik: ohoiko('чолові́к', 'man'),
   znaiomyi: line('Leda', 'знайо́мий', 'a man you know'),
   znaioma: line('Leda', 'знайо́ма', 'a woman you know'),
-  radyi: ohoiko('ра́дий', 'glad', 'ph-feelings/'),
+  radyi: ohoiko('ра́дий', 'glad (said by a man)', 'ph-feelings/'),
   'metro-word': line('Leda', 'метро́', 'metro'),
   restoran: ohoiko('рестора́н', 'restaurant', 'ph-places/', '01'),
   ukraina: line('Leda', 'Украї́на', 'Ukraine'),
@@ -268,7 +268,7 @@ export const lesson: Lesson = {
           ['Як вас зва́ти?', 'Nazar asks Olha politely at the desk.'],
           ['Як тебе́ зва́ти?', 'You ask your partner informally at the table.'],
         ] },
-        { p: 'Ukrainian has two words for “you”. In the name question, **ви** becomes **вас** and **ти** becomes **тебе́**. Your answer starts the same way in both cases. In Мене́ зва́ти … the first word, **мене́**, means “me”. You don’t need a word for “is”.' },
+        { p: 'Ukrainian has two words for “you”. In the name question, **ви** becomes **вас** and **ти** becomes **тебе́**. Your answer starts the same in both situations. In Мене́ зва́ти … the first word, **мене́**, means “me”. You don’t need a word for “is”.' },
         { table: [
           ['**ти**', 'one person you speak to informally, such as a close friend'],
           ['**ви**', 'one person you address politely, or two or more people, even friends'],
@@ -312,7 +312,7 @@ export const lesson: Lesson = {
         { p: 'In the morning greeting, both words change. **До́брий** becomes **до́брого** and **ра́нок** becomes **ра́нку**. It helps to learn the greeting as one phrase.' },
         { p: 'A friend might greet you with Приві́т! (“Hi!”) and ask Як спра́ви? (“How are you?”). Here **норма́льно** means “fine”. A short answer is Норма́льно, дя́кую! (“Fine, thank you!”).' },
         { p: 'On the way out, Бува́й! (“Bye!”) is for one person you call **ти**. До поба́чення! (“Goodbye!”) works for anyone, including a whole group. When it’s time for bed, there’s Добра́ніч! (“Good night!”).' },
-        { exercise: { kind: 'sort', name: 'At the door', instruction: 'Listen to each phrase. Sort the greetings under “Arriving” and the goodbyes under “Leaving”.', ...door } },
+        { exercise: { kind: 'sort', name: 'At the door', instruction: 'Tap each phrase to hear it, then choose its group. Sort the greetings under “Arriving” and the goodbyes under “Leaving”.', ...door } },
       ],
     },
     {
@@ -343,7 +343,7 @@ export const lesson: Lesson = {
         ] },
         { p: 'The word for “my” changes too, from **мій** to **моя́**.' },
         { p: 'A man can use **ра́дий** to say he’s glad to meet you. Я ду́же ра́дий! means “I’m very glad!”' },
-        { exercise: { kind: 'match', name: 'What does the speaker tell you?', instruction: 'Listen to each line and match it to the information it gives you.', ...exercises.captions } },
+        { exercise: { kind: 'match', name: 'What does the speaker tell you?', instruction: 'Tap each line to hear it, then match it to the information it gives you.', ...exercises.captions } },
       ],
     },
     {
