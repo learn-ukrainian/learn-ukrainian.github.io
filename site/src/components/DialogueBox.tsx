@@ -71,10 +71,10 @@ interface DialogueExchange {
 
 interface DialogueBoxProps {
   /**
-   * @schemaDescription One recording of the whole dialogue. Its button takes the place of the one that plays line after line.
+   * @schemaDescription One recording of the whole dialogue, or false to show only individual line buttons. If omitted, recorded lines can play in sequence.
    * @ukrainianText true
    */
-  conversation?: ItemSound;
+  conversation?: ItemSound | false;
   /**
    * @schemaDescription Exchanges value consumed by this component.
    * @ukrainianText true
@@ -310,7 +310,7 @@ export default function DialogueBox({
   return (
     <div className={directStyles.dialogueContainer}>
       {!usesLegacyLine &&
-        (conversation || hasAnyAudio ? (
+        (conversation !== false && (conversation || hasAnyAudio) ? (
           <div className={directStyles.dialogueHeader}>
             <h3 className={directStyles.dialogueTitle}>{headerLabel}</h3>
             {conversation ? <WholeConversation {...conversation} /> : <button

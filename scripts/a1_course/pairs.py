@@ -27,7 +27,8 @@ from scripts.a1_course.conversation import JUMP, jump, pitch
 from scripts.a1_course.page import Fault, Page
 
 # The three directions in ``takes.colour`` in which voices differ most, measured by how much one voice varies from line to
-# line. Learnt on 29 December 2026 from 1627 lines of nine women, without the scenes of the test. No voice needs a row.
+# line. These axes were fitted on 29 December 2026 from 1,627 lines by nine women, excluding the test scenes.
+# The fitting calculation is outside this repository.
 AXES = (
     (-0.11, 0.15, -0.06, 0.06, -0.08, 0.38, 0.03, 0.37, -0.29, -0.36, -0.42, -0.19, -0.30, 0.50, 0.33, -0.71, 0.09, 0.51, -0.45, -0.38),
     (0.01, 0.01, -0.03, 0.18, -0.20, 0.47, -0.01, -0.14, -0.04, 0.33, -0.54, 0.14, 0.81, 0.09, -0.08, -0.34, -0.51, 0.20, 0.01, 0.48),
@@ -136,7 +137,7 @@ def _colour(samples: Any) -> Any:
 
 
 def page_faults(page: Page, about: dict[str, dict[str, str]], dist: Path) -> list[Fault]:
-    """Each two people of a conversation on the page who sound like one."""
+    """Report a pair that sounds like one person or cannot be measured."""
     talks = [*sound.conversations(page, by_playback=True)]
     played = {address for _, talk in talks for turn in talk for address in turn.addresses if address}
     talks += [scene for scene in sound.conversations(page) if not played & {a for turn in scene[1] for a in turn.addresses}]
@@ -161,13 +162,19 @@ def page_faults(page: Page, about: dict[str, dict[str, str]], dist: Path) -> lis
         ]
         number = hashlib.sha256(b"".join(hashlib.sha256(file.read_bytes()).digest() for file in files)).hexdigest()[:16]
         for pair in compare(lines):
-            if not pair.like_one():
+            if pair.like_one():
+                why = f"two people sound like one, {pair}, so record the conversation again (scene {number})"
+            elif pair.apart is None and (pair.lines < ENOUGH or pair.voices is None):
+                why = f"could not measure whether the two voices differ, {pair} (scene {number})"
+                if pair.voices is not None:
+                    print(f"lesson {page.lesson}: note, {place}: {why}")
+                    continue
+            else:
                 continue
             heard = HEARD.get(number, "")
             if BY_THE_OWNER.match(heard) or number in OLD_SCENES:
                 print(f"lesson {page.lesson}: {heard or 'known fault until the next edition'}: {place}: {pair}")
                 continue
-            why = f"two people sound like one, {pair}, so record the conversation again (scene {number})"
             faults.append(Fault(page.lesson, place, why))
     return faults
 

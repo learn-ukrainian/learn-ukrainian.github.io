@@ -2,14 +2,14 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-04",
   "selected": {
-    "version": "1.2",
+    "version": "1.3",
     "date": "2026-12-29",
-    "change": "In both conversations each person now has one steady voice.",
-    "sha256": "5c4da8966441dec2377665795719d6c9baf5bb48282c31b103aedc5d05f3a40c",
+    "change": "You now hear Г and Х at the start of two words said by Anna Ohoiko: го́луб and хо́лодно.",
+    "sha256": "d5cce07e553279dd087c682653418da7a646e8f6859371be8efd3cac3daa7776",
     "proof": {
-      "head": "4213b34feed5beb5ee493508cfd1d24e80048525",
-      "sha256": "f888fbf00ec1634b75078d141caca222b928419696f1f6c57c93f8d198fe4e96",
-      "inputs_sha256": "de02e786d2bebe930852085b0c3b8a3e69d6c19a5bd98766d6f624acf6052af3"
+      "head": "e4e176fc2f1f4d206dbf923064430f7ee0d23a2d",
+      "sha256": "bb3f38c8f59ee421225792415017eca65fcde755f7b91632994633adfba2b618",
+      "inputs_sha256": "9095b7feb38a132aba5d31b0ac152e06ccfe866d9c0232b376cf227133dd53d9"
     }
   },
   "kept": [
@@ -29,6 +29,18 @@
         "head": "ce84ab937324837188e1341f6a7a0a574de78074",
         "sha256": "76989292a6bbb8b831d5810ff96da4141ccd231b0f0302578b1e13c6d2231749",
         "inputs_sha256": "95c686a127f939b0a37459d8219c71f314206a6b83bb43d013d795cc1832ec3d"
+      },
+      "state": "former"
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-29",
+      "change": "In both conversations each person now has one steady voice.",
+      "sha256": "5c4da8966441dec2377665795719d6c9baf5bb48282c31b103aedc5d05f3a40c",
+      "proof": {
+        "head": "4213b34feed5beb5ee493508cfd1d24e80048525",
+        "sha256": "f888fbf00ec1634b75078d141caca222b928419696f1f6c57c93f8d198fe4e96",
+        "inputs_sha256": "de02e786d2bebe930852085b0c3b8a3e69d6c19a5bd98766d6f624acf6052af3"
       },
       "state": "former"
     }

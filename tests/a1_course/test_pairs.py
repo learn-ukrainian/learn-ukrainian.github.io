@@ -50,7 +50,25 @@ SCENES = {
         (13.10, -1.63, -1.89, -2.19, 1.63, -0.24, -1.86, 1.50, -3.31, -1.60, -2.18, -2.54, -1.25, -1.78, -1.39, -0.64, 0.23, -0.62, -1.03, -0.86),
     ),
 }  # fmt: skip
-GUEST_BOOK = "M206 N181 M174 N188 M185 N133 M209 N179 M223 N137 M181"
+# Lesson 9 edition 1.1 at 329e6f5e7b0a. Each pitch below is followed by the MP3 stem suffix and its SHA-256.
+# Measured with the same pitch and colour readers as pairs.page_faults.
+GUEST_BOOK = (
+    "M205.74489 "  # mariia-introduce e58b35dfdea48ab4b694f26e653d469a4e82bc9aec61522233f5a5e03c7befb3
+    "N181.04455 "  # nina-first-answer 153e437ced9776a81ff12b85b0c3b5a7aac625ad00bf7454ee10302c60d2e6e5
+    "M174.33518 "  # mariia-repeat b2f86ec8a303680fe61cbb5dd4ffd77eb9a9f9c2f9f925889e290a518b8a4d17
+    "N187.96750 "  # nina-second-answer 3579c4927f537a369c07dec4cbd653b55171d0c920bceb1b8ca50fdb20f4df23
+    "M185.22478 "  # mariia-pleased 6e5e11652fedab63d644c18f5a8af5911a0f775b6263f69fb36b9d3f5bcc7464
+    "N133.41984 "  # nina-kyiv 9f8b776b105f786c6aebb629c227f47c689216b1a4ae7b40978cc8a9b7f847fe
+    "M209.26459 "  # mariia-kyiv e763a560ad88f70ec6930344ae87f160c2b29d511da656fc1e46eaf90782f341
+    "N179.07775 "  # nina-woman e3bf258d55f78454c63a73693b4adb4893b38c89819e3b966cd525efce12e083
+    "M223.24053 "  # mariia-mum 6d37abd6a9bfaffac872bf558d9955acd537fa8b0a1e5ea029dfaa8910dd1eff
+    "N136.90608 "  # nina-bus e64e798ded6eb086bacbf97e88398ff82189277e45badf6b50828ac87a0f9939
+    "M181.24869"  # mariia-goodbye cfa0b4b33d44fc5a1bd40828d316056a6d22dc07a9c6b873ba580fc90d9224ed
+)
+GUEST_BOOK_COLOUR = (
+    (10.97633937, 5.29507111, 2.69483549, 2.16659536, -1.44997728, 1.29132614, -0.99603001, 0.52847814, -0.57133955, 0.12184111, -0.53493860, 0.50694354, 0.07940021, -0.79764933, -0.36666107, -0.52238501, -0.33120425, 0.25082565, -0.54489802, -0.05311210),
+    (10.06788235, 3.94645860, 2.48486799, 1.13799107, -0.48067570, 1.30125161, -1.17778047, 0.84046739, -1.07277355, -0.67588389, -0.60715607, 0.24116220, -0.18303336, -0.91195862, -0.69254179, -0.96839640, -0.41821734, 0.24287172, -0.89103711, -0.14865526),
+)  # fmt: skip
 OLD, OTHER = "Gacrux", "Leda"
 
 
@@ -78,11 +96,13 @@ def test_the_scenes_that_the_owner_heard(name: str, semitones: float, voices: fl
 
 
 def test_the_accepted_guest_book_is_a_good_take() -> None:
-    """Defect class: the limits for a new take refuse what the owner accepted."""
-    pair = next(pairs.compare(scene(GUEST_BOOK)))
-    assert pair.apart is not None and pair.apart >= pairs.CLOSE_IN_A_TAKE
-    assert pairs.ALIKE_IN_A_TAKE <= 0.368, "the distance of its voices, measured on the files"
-    faults, hints = pairs.take_faults(scene(GUEST_BOOK, *SCENES["girl"][1:]))
+    """Defect class: either check refuses the scene the owner accepted on its own measurements."""
+    lines = scene(GUEST_BOOK, *GUEST_BOOK_COLOUR)
+    [pair] = pairs.compare(lines)
+    assert pair.apart == pytest.approx(1.518, abs=0.001)
+    assert pair.voices == pytest.approx(0.368, abs=0.001)
+    assert not pair.like_one()
+    faults, hints = pairs.take_faults(lines)
     assert faults == [] and any("“Nina”, the lower voice, speaks higher" in hint for hint in hints)
 
 
@@ -118,6 +138,26 @@ def buzz(hertz: float, fade: float, seconds: float = 0.6) -> numpy.ndarray:
     return numpy.concatenate([0.5 * sound / abs(sound).max(), numpy.zeros(RATE // 5)])
 
 
+def test_a_small_measured_voice_distance_passes_only_the_course_check() -> None:
+    """Lowering the new-take voice limit must not let voices this similar pass on pitch alone."""
+    lines = scene("N180 M205 N180 M205", pairs._colour(buzz(180, 0.8)), pairs._colour(buzz(205, 0.665)))
+    [pair] = pairs.compare(lines)
+    assert pair.apart == pytest.approx(2.25, abs=0.01)
+    assert pair.voices == pytest.approx(0.174, abs=0.001)
+    assert not pair.like_one()
+    faults, _ = pairs.take_faults(lines)
+    assert len(faults) == 1
+
+
+def test_voice_distance_at_the_new_take_limit_fails(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A take at the published limit already fails, even with ample pitch separation."""
+    monkeypatch.setattr(pairs, "_distance", lambda one, other: 0.3)
+    lines = scene("N180 M205 N180 M205")
+    assert not next(pairs.compare(lines)).like_one()
+    faults, _ = pairs.take_faults(lines)
+    assert len(faults) == 1
+
+
 def save(path: Path, *sounds: numpy.ndarray) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(path), "wb") as out:
@@ -130,6 +170,25 @@ ABOUT = {
     "b": {"source": GEMINI, "voice": "computer-Gacrux", "uk": "Це я!"},
 }
 TALK = f"<table>{row('Olena', 'a', 'Хто там?')}{row('Nina', 'b', 'Це я!')}</table>"
+
+
+@pytest.mark.parametrize("measured_colour", [True, False])
+def test_the_course_reports_a_pair_when_its_only_deciding_pitch_is_missing(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], measured_colour: bool
+) -> None:
+    """Missing pitch needs a notice for a weak colour reading and a fault when both measures are missing."""
+    a, b = [tmp_path / play(name, "")["url"][1:] for name in "ab"]
+    short = buzz(200, 0.8, seconds=0.1)
+    save(a, short if measured_colour else numpy.zeros_like(short))
+    save(b, buzz(200, 0.8))
+
+    faults = pairs.page_faults(built(tmp_path, TALK), ABOUT, tmp_path)
+    if measured_colour:
+        assert faults == []
+        assert "no measured pitch" in capsys.readouterr().out
+    else:
+        [fault] = faults
+        assert "no measured pitch" in fault.reason
 
 
 def test_only_the_owners_ear_allows_a_scene_and_only_these_files(

@@ -56,8 +56,12 @@ PODOROZHI_WHOLE = {
 COMPUTER = "https://huggingface.co/datasets/Morkon/holos-voices-uk-cc0"
 GEMINI = "https://ai.google.dev/gemini-api/docs/speech-generation"
 COMPUTER_SOURCES = (COMPUTER, GEMINI)
+# Olha. A voice made for the course has no name to print, so its credit says MADE instead.
+MADE_VOICES = {"voice_h5mqoljvmpq9"}
+MADE = "made for this course"
 GOOGLE_VOICES = tuple(
-    f"computer-{name}" for name in ("Achird", "Gacrux", "Leda", "Puck", "Sulafat", "Umbriel", "Zephyr")
+    f"computer-{name}"
+    for name in ("Achernar", "Achird", "Aoede", "Autonoe", "Gacrux", "Laomedeia", "Leda", "Puck", "Sulafat", "Umbriel", "Zephyr", *MADE_VOICES)
 )
 NO_RECORDING = "no recording"  # the speaker, in a lesson's voices.tsv, of a word that nobody has recorded well
 MOST_SILENT = 5  # such words in one lesson
@@ -429,6 +433,14 @@ def median_loudness(facts: Iterable[dict[str, Any]]) -> float:
     return statistics.median(levels) if levels else 0.0
 
 
+# Recordings whose raw take begins with the first sound, so no quiet stands before it: SHA-256 and the measured edge. The
+# course README proves that nothing is missing.
+WHOLE_STARTS = {
+    "fbb9065b4d05db546fca6d7914796a26ed6b3ce8a8d1c6a7f6c2671df5714012": -22.4,
+    "5e894c0f1bb373515fef011fb9ba94d4889a29632ddc71962cc7b197cdbc9cb0": -23.4,
+}
+
+
 def recording_faults(fact: dict[str, Any], middle: float, unchanged: bool = False) -> list[str]:
     """Hard failures for a lesson or a list of replacement recordings. A file that nobody may change (``unchanged``)
     keeps its loudness and its first pause."""
@@ -439,7 +451,7 @@ def recording_faults(fact: dict[str, Any], middle: float, unchanged: bool = Fals
         faults.append(f"is {fact['loudness'] - middle:+.0f} dB beside the other recordings")
     if fact["wait"] > LONGEST_WAIT and not unchanged:
         faults.append(f"starts with {fact['wait']} seconds of silence")
-    if fact["edge"] > CUT:
+    if fact["edge"] > CUT and WHOLE_STARTS.get(fact.get("sha256", "")) != fact["edge"]:
         faults.append("is cut: it begins or ends in the middle of the sound")
     return faults
 
@@ -686,7 +698,8 @@ def _credited(page: Page, source: str, voice: str) -> bool:
     for credit in credits:
         if credit:
             paragraph = " ".join(credit.get_text().split())
-            if "computer-made voice" in paragraph and names.issubset(re.findall(r"\w+", paragraph)):
+            named = (names - MADE_VOICES).issubset(re.findall(r"\w+", paragraph))
+            if "computer-made voice" in paragraph and named and (not names & MADE_VOICES or MADE in paragraph):
                 return True
     return False
 

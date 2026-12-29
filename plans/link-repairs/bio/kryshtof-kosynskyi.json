@@ -1,0 +1,18 @@
+{
+  "schema": "link-repairs.v1",
+  "page": "bio/kryshtof-kosynskyi",
+  "repairs": [
+    {
+      "date": "2026-12-29",
+      "before_sha256": "b785910a8559ff74d28abd33a0eaff756905abfca949df88eadf8ef525a88bf7",
+      "after_sha256": "b1546d34bc8efb1068bbf54c5e5a8a8abba34d96c9ee3e255c02006a64afbabb",
+      "links": [
+        {
+          "old": "https://shevchenko-museum.com.ua/",
+          "new": "https://web.archive.org/web/20240616230407/https://shevchenko-museum.com.ua/",
+          "reason": "The live domain shevchenko-museum.com.ua was taken over and shows casino text; replaced with the clean 2024-06-16 Wayback Machine snapshot of the Shevchenko National Reserve in Kaniv."
+        }
+      ]
+    }
+  ]
+}
