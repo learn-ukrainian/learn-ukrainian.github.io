@@ -178,7 +178,6 @@ from pipeline.config_tables import (
     bilingualify_section_titles,
     get_activity_config,
     get_expansion_method,
-    get_h3_word_range,
     get_immersion_rule,  # noqa: F401
     get_item_minimums_table,
     get_level_constraints,
@@ -186,7 +185,7 @@ from pipeline.config_tables import (
     get_pedagogical_constraints,
     get_structural_rules,
     get_track_skill,
-    track_to_level_focus,
+    track_to_level_focus,  # noqa: F401
 )
 
 # ============================================================================
@@ -239,12 +238,6 @@ def check_prompt_health(
             imm_rule = getattr(ctx, "immersion_rule", "")
             if not imm_rule or len(imm_rule.strip()) < 20:
                 issues.append("WARNING: IMMERSION_RULE is empty/trivial — immersion targets will be missed")
-
-        if "{SECTION_BUDGET_TABLE}" in prompt_text:
-            issues.append("ERROR: SECTION_BUDGET_TABLE placeholder unfilled — word targets won't be communicated")
-
-        if "{WORD_TARGET}" in prompt_text:
-            issues.append("ERROR: WORD_TARGET placeholder unfilled")
 
     # 3. Activities-phase checks
     if phase_name == "activities" and "{REQUIRED_TYPES}" in prompt_text:
@@ -433,14 +426,11 @@ def run_verify_prose_only(content_path: Path) -> tuple[bool, str]:
 # 12. Fix Prompt Helpers
 # ============================================================================
 
-def _parse_section(section: Any) -> tuple[str, int]:
-    """Parse a content_outline section entry. Returns (title, words)."""
+def _parse_section(section: Any) -> str:
+    """Return the outline heading, ignoring optional sizing metadata."""
     if isinstance(section, dict):
-        title = section.get("section", section.get("title", "Untitled"))
-        words = section.get("words", 0)
-        return str(title), int(words)
-    return str(section), 0
-
+        return str(section.get("section", section.get("title", "Untitled")))
+    return str(section)
 
 
 # Fix-prompt helpers moved to pipeline_v5.py — the only consumer.
@@ -663,6 +653,8 @@ def build_placeholders(ctx: ModuleContext) -> None:
         log("Placeholders: Using existing (in-memory)")
         return
 
+    from audit.loaders import plan_for_prompt
+
     level_label = get_level_label(ctx.track)
     quick_ref_path = ctx.track_config.get("quick_ref", "")
     placeholders = {
@@ -672,7 +664,9 @@ def build_placeholders(ctx: ModuleContext) -> None:
         "TOPIC_TITLE": ctx.topic_title,
         "MODULE_NUM": str(ctx.module_num),
         "PLAN_PATH": str(ctx.paths["plan"]),
-        "PLAN_CONTENT": ctx.paths["plan"].read_text(encoding="utf-8") if ctx.paths["plan"].exists() else "",
+        "PLAN_CONTENT": yaml.safe_dump(
+            plan_for_prompt(ctx.plan), allow_unicode=True, sort_keys=False
+        ) if ctx.plan else "",
         "CONTENT_PATH": str(ctx.paths["md"]),
         "ACTIVITIES_PATH": str(ctx.paths["activities"]),
         "VOCAB_PATH": str(ctx.paths["vocabulary"]),
@@ -681,8 +675,6 @@ def build_placeholders(ctx: ModuleContext) -> None:
         "QUICK_REF_PATH": str(quick_ref_path) if quick_ref_path else "",
         "QUICK_REF_CONTENT": quick_ref_path.read_text(encoding="utf-8") if quick_ref_path and quick_ref_path.exists() else "",
         "SCHEMA_PATH": f"schemas/activities-{ctx.track}.schema.json",
-        "WORD_TARGET": str(ctx.word_target),
-        "WORD_CEILING": str(int(ctx.word_target * 1.5)),
         "SKILL_IDENTITY": ctx.skill_identity,
         "PERSONA_FLAVOR": ctx.persona_flavor,
         "PERSONA_VOICE": ctx.plan.get("persona", {}).get("voice", ""),
@@ -693,7 +685,6 @@ def build_placeholders(ctx: ModuleContext) -> None:
         "DECODABLE_VOCABULARY": "",  # Decodable system removed (#841) — plan vocabulary_hints is source of truth
         "LEARNER_STATE": _build_learner_state(ctx),
         "STRUCTURAL_RULES": get_structural_rules(ctx.track, ctx.module_num),
-        "H3_WORD_RANGE": get_h3_word_range(ctx.track, ctx.module_num),
         "EXPANSION_METHOD": get_expansion_method(ctx.track, ctx.module_num),
         "WRITING_TONE_INSTRUCTION": _get_writing_tone(ctx.track, ctx.module_num),
         "WRITING_STYLE": _get_writing_style(ctx),
@@ -900,7 +891,6 @@ def build_placeholders(ctx: ModuleContext) -> None:
 # ============================================================================
 
 ARCHIVE_DIR = PROJECT_ROOT / "_archive"
-ARCHIVE_WORD_THRESHOLD = 2000
 ARCHIVE_GIT_REF = os.environ.get("ARCHIVE_GIT_REF", "944f3524a^")
 ARCHIVE_SKIP_TRACKS: set[str] = {"bio", "istorio", "lit"}
 
@@ -918,10 +908,9 @@ def detect_archived_prose(track: str, slug: str) -> tuple[bool, str, Path | None
         for ts_dir in ts_dirs:
             md_path = ts_dir / f"{slug}.md"
             if md_path.exists():
-                word_count = len(md_path.read_text(encoding="utf-8").split())
-                if word_count >= ARCHIVE_WORD_THRESHOLD:
-                    return True, f"filesystem: {ts_dir.name} ({word_count}w)", ts_dir
-                log(f"  Archive: found {md_path.name} but only {word_count}w (need {ARCHIVE_WORD_THRESHOLD})")
+                content = md_path.read_text(encoding="utf-8")
+                if content.strip():
+                    return True, f"filesystem: {ts_dir.name}", ts_dir
     if not track_archive.is_dir():
         try:
             git_path = f"curriculum/l2-uk-en/{track}/{slug}.md"
@@ -930,10 +919,8 @@ def detect_archived_prose(track: str, slug: str) -> tuple[bool, str, Path | None
                 capture_output=True, text=True, timeout=10,
                 cwd=str(PROJECT_ROOT),
             )
-            if result.returncode == 0 and result.stdout:
-                word_count = len(result.stdout.split())
-                if word_count >= ARCHIVE_WORD_THRESHOLD:
-                    return True, f"git:{ARCHIVE_GIT_REF} ({word_count}w)", None
+            if result.returncode == 0 and result.stdout.strip():
+                return True, f"git:{ARCHIVE_GIT_REF}", None
         except (subprocess.TimeoutExpired, OSError):
             pass
     return False, "", None
@@ -946,7 +933,7 @@ def restore_from_archive(ctx: ModuleContext, archive_dir: Path | None) -> bool:
     content_path.parent.mkdir(parents=True, exist_ok=True)
     if archive_dir is not None:
         src_md = archive_dir / f"{slug}.md"
-        if not src_md.exists():
+        if not src_md.exists() or not src_md.read_text(encoding="utf-8").strip():
             log(f"  Restore: {src_md} not found")
             return False
         shutil.copy2(src_md, content_path)
@@ -958,17 +945,12 @@ def restore_from_archive(ctx: ModuleContext, archive_dir: Path | None) -> bool:
             capture_output=True, text=True, timeout=10,
             cwd=str(PROJECT_ROOT),
         )
-        if result.returncode != 0 or not result.stdout:
+        if result.returncode != 0 or not result.stdout.strip():
             log("  Restore: git extraction failed")
             return False
         content_path.write_text(result.stdout, encoding="utf-8")
         log(f"  Restore: git:{ARCHIVE_GIT_REF}:{git_path} → {content_path.name}")
     if not content_path.exists():
-        return False
-    word_count = len(content_path.read_text(encoding="utf-8").split())
-    if word_count < ARCHIVE_WORD_THRESHOLD:
-        log(f"  Restore: REJECTED — only {word_count}w (need {ARCHIVE_WORD_THRESHOLD})")
-        content_path.unlink()
         return False
     for sub, dest_key in [("activities", "activities"), ("vocabulary", "vocabulary")]:
         if archive_dir is not None:
@@ -988,8 +970,6 @@ def restore_from_archive(ctx: ModuleContext, archive_dir: Path | None) -> bool:
                 ctx.paths[dest_key].parent.mkdir(parents=True, exist_ok=True)
                 ctx.paths[dest_key].write_text(r.stdout, encoding="utf-8")
                 log(f"  Restore: git {sub}/{slug}.yaml")
-    pct = word_count * 100 // max(ctx.word_target, 1)
-    log(f"  Restore: {word_count} words ({pct}% of {ctx.word_target} target)")
     return True
 
 
@@ -1015,12 +995,11 @@ def _check_archive_fits_outline(ctx: ModuleContext) -> tuple[bool, list[str], li
     archive_h2s = {h.strip().lower() for h in re.findall(r"^## (.+)$", content, re.MULTILINE)}
     outline = ctx.content_outline
     if not outline:
-        word_count = len(content.split())
-        return word_count >= ARCHIVE_WORD_THRESHOLD, [], []
+        return bool(content.strip()), [], []
     matched = []
     missing = []
     for section in outline:
-        title, _ = _parse_section(section)
+        title = _parse_section(section)
         if title.strip().lower() in archive_h2s:
             matched.append(title)
         else:
@@ -1075,87 +1054,6 @@ def _load_friction_constraints(ctx: ModuleContext) -> str:
         "FRICTION CONSTRAINTS (from past build reviews — DO NOT repeat these errors):\n"
     )
     return header + "\n".join(constraints)
-
-
-def _build_section_budget_table(sections: list, word_target: int) -> str:
-    """Build a markdown table of section word budgets."""
-    rows = ["| Section | Minimum |", "|---------|---------|"]
-    for section in sections:
-        title, words = _parse_section(section)
-        if words <= 0:
-            words = word_target // max(len(sections), 1)
-        rows.append(f"| {title} | {words}+ |")
-    rows.append(f"| **Total** | **{word_target}+ (aim for ~{int(word_target * 1.2)})** |")
-    return "\n".join(rows)
-
-
-def _build_phase2_expansion_prompt(
-    ctx: ModuleContext, current_text: str, current_words: int,
-    deficit: int, had_truncation: bool = False,
-) -> str:
-    """Build a prompt telling Gemini to expand thin content to meet word target."""
-    sections: list[tuple[str, int]] = []
-    current_section = ""
-    section_text: list[str] = []
-    for line in current_text.split("\n"):
-        h2_match = re.match(r'^##\s+(.+)', line)
-        if h2_match:
-            if current_section and section_text:
-                wc = len(" ".join(section_text).split())
-                sections.append((current_section, wc))
-            current_section = h2_match.group(1)
-            section_text = []
-        else:
-            section_text.append(line)
-    if current_section and section_text:
-        wc = len(" ".join(section_text).split())
-        sections.append((current_section, wc))
-    section_report = "\n".join(f"- **{name}**: {wc} words" for name, wc in sections)
-    research_path = ctx.paths.get("research", "")
-    base_level = ctx.track.split('-')[0].upper() if ctx.track else ''
-    # A1/A2: 1.2x overshoot to safely clear minimum. B1+: 1.5x.
-    overshoot = int(ctx.word_target * 1.2) if base_level in ('A1', 'A2') or had_truncation else int(ctx.word_target * 1.5)
-    return f"""# content: EXPAND — Content is {current_words} words, need {ctx.word_target}+
-
-> **Persona reminder:** You are {ctx.skill_identity}. Write in the voice of {ctx.persona_flavor}. Maintain your voice throughout.
-
-## Problem
-
-Your previous output was **{current_words} words** — below the **{ctx.word_target} word minimum**.
-You need to add approximately **{deficit} more words** of substantive content.
-
-### Current section word counts:
-{section_report}
-
-## Your Task
-
-Read the current content file at `{ctx.paths["md"]}` and the original prompt at `{ctx.orch_dir / "content-prompt.md"}`.
-
-**Rewrite the ENTIRE module** with expanded content. Every H3 subsection needs:
-- Substantive explanatory prose (not just headings and bullet points)
-- Example sentences in context
-- Callout boxes where appropriate
-
-**DO NOT add filler or padding.** Expand with real pedagogical content only.
-
-## Critical Rules
-- Write at least **{overshoot} words**
-- Use research file: `{research_path}`
-- Immersion: {ctx.immersion_rule}
-- Output between `===CONTENT_START===` and `===CONTENT_END===` delimiters
-
-## Output Format
-
-===CONTENT_START===
-{{entire rewritten module with dramatically expanded content}}
-===CONTENT_END===
-
-===WORD_COUNTS_START===
-Section "{{name}}": {{count}} words
-...
-Total: {{total}} words
-===WORD_COUNTS_END===
-"""
 
 
 def _prefetch_sources_for_phase_B(ctx: ModuleContext) -> str:
@@ -1602,10 +1500,7 @@ def phase_2_content(ctx: ModuleContext) -> bool:
         _cfg_engagement = 3
     engagement_min = _cfg_engagement
     example_min = 8
-    base_level = ctx.track.split('-')[0].upper() if ctx.track else ''
-    overshoot = int(ctx.word_target * 1.2) if base_level in ('A1', 'A2') else int(ctx.word_target * 1.5)
-
-    log(f"  content: Whole-module generation ({num_sections} sections, target: {ctx.word_target}w, overshoot: {overshoot}w)")
+    log(f"  content: Whole-module generation ({num_sections} sections)")
 
     # Tier-based content prompt dispatch
     content_template_name = _get_content_template(
@@ -1628,7 +1523,6 @@ def phase_2_content(ctx: ModuleContext) -> bool:
         log(f"  content: Using tier template: {content_template_name}")
     prompt_file = ctx.orch_dir / "content-prompt.md"
 
-    word_target_tokens = ctx.word_target * 2 // 1000
     primary_sources = _prefetch_sources_for_phase_B(ctx)
 
     # Fix 12: Extract research-identified errors and surface them to content prompt
@@ -1658,11 +1552,9 @@ def phase_2_content(ctx: ModuleContext) -> bool:
             pass
 
     overrides = {
-        "OVERSHOOT_TARGET": str(overshoot),
         "ENGAGEMENT_MIN": str(engagement_min),
         "EXAMPLE_MIN": str(example_min),
-        "SECTION_BUDGET_TABLE": _build_section_budget_table(sections, ctx.word_target),
-        "WORD_TARGET_TOKENS": str(word_target_tokens),
+        "SECTION_BUDGET_TABLE": _build_exact_section_titles(ctx),
         "PRIMARY_SOURCE_EXCERPTS": primary_sources or "(No primary source excerpts available from RAG)",
         "RESEARCH_ERRORS": (
             f"RESEARCH-IDENTIFIED ERRORS (avoid these in content):\n{research_errors}"
@@ -2021,13 +1913,6 @@ def preflight_v2(args: argparse.Namespace) -> ModuleContext:
     activity_config = get_activity_config(track, num, slug=slug)
     track_config = get_track_config(track)
 
-    # config.py is the source of truth for word targets
-    try:
-        from audit.config import get_word_target as _get_wt
-        level_code, module_focus = track_to_level_focus(track)
-        word_target = _get_wt(level_code, num, module_focus)
-    except Exception:
-        word_target = plan.get("word_target", 0)
     topic_title = plan.get("title", slug.replace("-", " ").title())
     content_outline = plan.get("content_outline", [])
 
@@ -2035,7 +1920,7 @@ def preflight_v2(args: argparse.Namespace) -> ModuleContext:
         track=track, module_num=num, slug=slug, mode="e2e",
         paths=paths, orch_dir=orch_dir,
         plan=plan,
-        word_target=word_target, topic_title=topic_title,
+        topic_title=topic_title,
         content_outline=content_outline,
         skill_name=skill_name, skill_identity=skill_identity,
         persona_flavor=persona_flavor,
@@ -2130,7 +2015,7 @@ def write_completion_report_v2(ctx: ModuleContext, passed: bool) -> None:
           Module:   {ctx.slug}
           Track:    {ctx.track}
           Mode:     {ctx.mode}
-          Words:    {word_count} (target: {ctx.word_target})
+          Words:    {word_count}
           Sections: {sections_done}/{sections_total}
           Archive:  {'yes — ' + getattr(ctx, 'archive_source', '') if is_archived else 'no'}
           Verdict:  {verdict}

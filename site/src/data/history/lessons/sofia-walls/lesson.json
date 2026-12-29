@@ -2,7 +2,7 @@
   "published": true,
   "approved": {
     "page": "plans/history-drafts/sofia-walls/render/draft.html",
-    "sha256": "cc68be38cd531443132315a51c81be5d8736f4d27b32160864cc2018eb08b11b"
+    "sha256": "43b2a1e810e82abe0de8eced6f065bc6666e9f95aa1934411c451a061858ad62"
   },
   "year": 1054,
   "era": "ochre",
@@ -17,12 +17,11 @@
   "period": "Софійський собор у Києві · Київська Русь, XI–XIII століття, і пізніші голоси",
   "letters": true,
   "cover": {
-    "file": "onuph",
-    "width": 900,
-    "height": 1930,
-    "alt": "Святий Онуфрій на весь зріст: золотаве тіло, довге волосся, розкриті долоні. Праворуч унизу, за стовбуром деревця, видно рядки літер.",
-    "caption": "<a href=\"https://commons.wikimedia.org/wiki/File:St._Onuphrius_-_Google_Art_Project.jpg\">Святий Онуфрій, фреска Софійського собору</a> · Знімок Google Art Project, суспільне надбання",
-    "borrowed": true
+    "file": "cover",
+    "width": 1600,
+    "height": 1000,
+    "alt": "Софійський собор у Києві: білі стіни, зелені й золоті бані з хрестами під хмарним небом, навколо — осінні дерева.",
+    "caption": "Софійський собор у Києві сьогодні: теперішнього зовнішнього вигляду храм набув уже після доби Київської Русі, <a href=\"https://sofiia-kyivska.ua/audioguide/ukr/4/\">під час пізніших перебудов</a>. Фото: <a href=\"https://commons.wikimedia.org/wiki/File:80-391-0151_Kyiv_St.Sophia%27s_Cathedral_RB_18_2_(cropped).jpg\">Rbrechko</a>, жовтень 2017 року, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>, обрізано й зменшено."
   },
   "nav": [
     {

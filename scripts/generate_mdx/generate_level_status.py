@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """
-Generate level status index files showing module completion overview.
+Generate an audit status table for one level or all levels.
+Use it to inspect lesson gates and refresh stale results, including selected modules.
 
 Usage:
-    python scripts/generate_level_status.py hist          # Full level
-    python scripts/generate_level_status.py a2 5             # Single module
-    python scripts/generate_level_status.py a2 1-4,6-10      # Module ranges
-    python scripts/generate_level_status.py all              # All levels
+    .venv/bin/python scripts/generate_level_status.py a2
+    .venv/bin/python scripts/generate_level_status.py a2 1-4,6-10
+    .venv/bin/python scripts/generate_level_status.py all
+
+Outputs: docs/<LEVEL>-STATUS.md and console rows. Uncached audits may write reports and status caches.
+Exit codes: 0 when the command completes, including lessons with failing gates. 1 for invalid usage.
+Related: scripts/audit_module.py and scripts/audit/status_cache.py.
 """
 
 import re
@@ -52,10 +56,18 @@ def load_curriculum_yaml():
 def find_md_file(level: str, slug: str) -> Path | None:
     """Find markdown file for given level and slug."""
     level_dir = ROOT / "curriculum" / "l2-uk-en" / level
-    slug_only = level_dir / f"{slug}.md"
-    if slug_only.exists():
-        return slug_only
+    for path in (level_dir / slug / "module.md", level_dir / f"{slug}.md"):
+        if path.is_file():
+            return path
     return None
+
+
+def _word_counts(message: str) -> tuple[int, int]:
+    """Read the informational count and the optional target from older reports."""
+    match = re.match(r"(\d+)(?:/(\d+)|\s+words\b)", message.strip())
+    if not match:
+        return 0, 0
+    return int(match.group(1)), int(match.group(2) or 0)
 
 
 def get_json_cache(level: str, slug: str, md_file: Path) -> dict | None:
@@ -65,11 +77,16 @@ def get_json_cache(level: str, slug: str, md_file: Path) -> dict | None:
     freshness detection via relative mtime comparison (#561).
     """
     status_dir = md_file.parent / "status"
-    cache_file = status_dir / f"{slug}.json"
+    cache_file = status_dir / f"{md_file.stem}.json"
 
     # Build source paths for freshness check
-    track_dir = md_file.parent
-    source_paths = get_source_paths(track_dir, md_file.stem)
+    folder_layout = md_file.name == "module.md"
+    track_dir = md_file.parent.parent if folder_layout else md_file.parent
+    source_paths = get_source_paths(track_dir, slug)
+    if folder_layout:
+        source_paths["md"] = md_file
+        for key in ("meta", "activities", "vocabulary", "resources"):
+            source_paths[key] = md_file.parent / f"{key}.yaml"
 
     result = read_status(cache_file, source_paths=source_paths)
     if result is None or not result.is_fresh:
@@ -88,15 +105,13 @@ def get_json_cache(level: str, slug: str, md_file: Path) -> dict | None:
         else:
             status = "❌ FAIL"
 
-        # Word counts
-        lesson_msg = gates.get('lesson', {}).get('message', '')
-        word_match = re.search(r'(\d+)/(\d+)', lesson_msg)
-        actual_words = int(word_match.group(1)) if word_match else 0
-        target_words = int(word_match.group(2)) if word_match else 0
-
-        if actual_words < 100:
-            status = "📝 STUB"
-
+        lesson = gates.get('lesson', {})
+        message = lesson.get('message', '')
+        # Older failed lesson gates could combine a length check with real failures.
+        # Re-audit rather than inferring the other gates from the old ratio.
+        if lesson.get('status') == 'fail' and re.match(r"\d+/\d+", message):
+            return None
+        actual_words, target_words = _word_counts(message)
         issues = overall.get('blocking_issues', [])
 
         return {
@@ -112,8 +127,10 @@ def get_json_cache(level: str, slug: str, md_file: Path) -> dict | None:
 
 def audit_module(md_file: Path) -> dict:
     """Run audit or read from cache."""
-    level = md_file.parent.name
-    slug = md_file.stem
+    if md_file.name == "module.md":
+        level, slug = md_file.parent.parent.name, md_file.parent.name
+    else:
+        level, slug = md_file.parent.name, md_file.stem
 
     # Try cache first
     cached = get_json_cache(level, slug, md_file)
@@ -123,7 +140,7 @@ def audit_module(md_file: Path) -> dict:
     # Fallback to subprocess (Slow)
     try:
         result = subprocess.run(
-            [".venv/bin/python", "scripts/audit_module.py", str(md_file)],
+            [sys.executable, "scripts/audit_module.py", str(md_file)],
             capture_output=True,
             text=True,
             timeout=30,
@@ -131,20 +148,12 @@ def audit_module(md_file: Path) -> dict:
         )
         output = result.stdout + result.stderr
         status = "✅ PASS" if "✅ AUDIT PASSED" in output else "❌ FAIL"
-        word_match = re.search(r'Words\s+\S+\s+(\d+)/(\d+)', output)
-        actual_words = int(word_match.group(1)) if word_match else 0
-        target_words = int(word_match.group(2)) if word_match else 0
+        word_line = re.search(r'^\s*Words\s+\S+\s+(.+)$', output, re.MULTILINE)
+        actual_words, target_words = _word_counts(word_line.group(1) if word_line else "")
         issues = []
-        if "HYDRATION ERROR" in output:
-            issues.append("hydration")
-        if actual_words < 100:
-            issues.append("empty")
-            status = "📝 STUB"
-        elif actual_words < target_words * 0.95:
-            issues.append("word_count")
         if "Missing required activity types" in output:
             issues.append("activities")
-        if "Structure" in output and "❌" in output:
+        if re.search(r"^Structure\s+❌", output, re.MULTILINE) or "Structure check failed" in output:
             issues.append("structure")
         return {
             "status": status,
@@ -172,6 +181,9 @@ def _parse_existing_status(status_file: Path) -> dict[int, dict]:
                 if len(parts) >= 5:
                     try:
                         num = int(parts[0])
+                        issues = parts[4].split(", ")
+                        if "STUB" in parts[2] or {"word_count", "empty", "hydration"}.intersection(issues):
+                            continue
                         words_parts = parts[3].split('/')
                         rows[num] = {
                             "num": num,
@@ -179,7 +191,7 @@ def _parse_existing_status(status_file: Path) -> dict[int, dict]:
                             "status": parts[2],
                             "actual_words": int(words_parts[0]) if words_parts[0].isdigit() else 0,
                             "target_words": int(words_parts[1]) if len(words_parts) > 1 and words_parts[1].isdigit() else 0,
-                            "issues": [parts[4]] if parts[4] != "-" else ["-"]
+                            "issues": issues
                         }
                     except (ValueError, IndexError):
                         continue
@@ -208,7 +220,7 @@ def generate_status_for_level(level: str, module_filter: set[int] | None = None)
     if module_filter and output_file.exists():
         existing_rows = _parse_existing_status(output_file)
     module_rows = []
-    stats = {"pass": 0, "prose": 0, "fail": 0, "stub": 0, "error": 0}
+    stats = {"pass": 0, "prose": 0, "fail": 0, "error": 0}
     for i, slug in enumerate(modules, 1):
         if module_filter and i not in modules_to_audit:
             if i in existing_rows:
@@ -218,8 +230,6 @@ def generate_status_for_level(level: str, module_filter: set[int] | None = None)
                     stats["pass"] += 1
                 elif row["status"] == "🔄 PROSE":
                     stats["prose"] += 1
-                elif row["status"] == "📝 STUB":
-                    stats["stub"] += 1
                 elif row["status"] == "❌ FAIL":
                     stats["fail"] += 1
                 else:
@@ -235,8 +245,6 @@ def generate_status_for_level(level: str, module_filter: set[int] | None = None)
             stats["pass"] += 1
         elif audit_result["status"] == "🔄 PROSE":
             stats["prose"] += 1
-        elif audit_result["status"] == "📝 STUB":
-            stats["stub"] += 1
         elif audit_result["status"] == "❌ FAIL":
             stats["fail"] += 1
         else:
@@ -250,7 +258,7 @@ def generate_status_for_level(level: str, module_filter: set[int] | None = None)
         parts = [f"{stats['pass']} passing"]
         if stats['prose'] > 0:
             parts.append(f"{stats['prose']} prose-only")
-        parts.extend([f"{stats['fail']} failing", f"{stats['stub']} stubs"])
+        parts.append(f"{stats['fail']} failing")
         if stats['error'] > 0:
             parts.append(f"{stats['error']} errors")
         f.write(f"**Status:** {', '.join(parts)}\n\n")
@@ -259,7 +267,6 @@ def generate_status_for_level(level: str, module_filter: set[int] | None = None)
         if stats['prose'] > 0:
             f.write(f"- 🔄 **Prose-Only (awaiting enrichment):** {stats['prose']}/{len(modules)}\n")
         f.write(f"- ❌ **Failing:** {stats['fail']}/{len(modules)}\n")
-        f.write(f"- 📝 **Stubs:** {stats['stub']}/{len(modules)}\n")
         if stats['error'] > 0:
             f.write(f"- ⚠️ **Errors:** {stats['error']}/{len(modules)}\n")
         f.write("\n## Module Details\n\n")
@@ -267,10 +274,10 @@ def generate_status_for_level(level: str, module_filter: set[int] | None = None)
         f.write("|---|------|--------|-------|--------|\n")
         for row in module_rows:
             issues_str = ", ".join(row["issues"])
-            words_str = f"{row['actual_words']}/{row['target_words']}"
+            words_str = str(row["actual_words"])
             f.write(f"| {row['num']:03d} | {row['slug']} | {row['status']} | {words_str} | {issues_str} |\n")
-        f.write("\n---\n\n**Legend:**\n- ✅ PASS: All audit gates pass\n- 🔄 PROSE: Content gates pass; activities deferred (awaiting /hetman enrichment)\n- ❌ FAIL: Some audit gates fail\n- 📝 STUB: Empty or < 100 words\n- ⚠️ ERROR/MISSING: File not found or audit error\n\n")
-        f.write("**Issue codes:**\n- `hydration`: Meta content_outline doesn't sum to word_target\n- `word_count`: Content < 95% of target\n- `empty`: < 100 words (stub)\n- `activities`: Missing required activity types\n- `structure`: Missing required sections\n- `-`: No issues\n\n*Auto-generated by `scripts/generate_level_status.py` - Re-run anytime to update*\n")
+        f.write("\n---\n\n**Legend:**\n- ✅ PASS: All audit gates pass\n- 🔄 PROSE: Content gates pass; activities deferred (awaiting /hetman enrichment)\n- ❌ FAIL: Some audit gates fail\n- ⚠️ ERROR/MISSING: File not found or audit error\n\n")
+        f.write("**Issue codes:**\n- `activities`: Missing required activity types\n- `structure`: Missing required sections\n- `-`: No issues\n\n*Auto-generated by `scripts/generate_level_status.py` - Re-run anytime to update*\n")
     # Print summary to console
     print(f"\n  {level_upper} — {len(modules)} modules: ", end="")
     print(", ".join(parts))
@@ -281,7 +288,7 @@ def generate_status_for_level(level: str, module_filter: set[int] | None = None)
     print(f"  {'#':>3}  {'Slug':<{max_slug}}  {'Status':<10}  {'Words':>11}  Issues")
     print(f"  {'---':>3}  {'-' * max_slug}  {'-' * 10}  {'-' * 11}  ------")
     for row in module_rows:
-        words_str = f"{row['actual_words']}/{row['target_words']}"
+        words_str = str(row["actual_words"])
         issues_str = ", ".join(row["issues"])
         print(f"  {row['num']:3d}  {row['slug']:<{max_slug}}  {row['status']:<10}  {words_str:>11}  {issues_str}")
     print(f"\n  ✅ Saved: {output_file}")
@@ -289,10 +296,10 @@ def generate_status_for_level(level: str, module_filter: set[int] | None = None)
 
 def main():
     if len(sys.argv) > 1 and sys.argv[1] in {"-h", "--help"}:
-        print("Usage: python scripts/generate_level_status.py {level|all} [module_filter]")
+        print(__doc__)
         sys.exit(0)
     if len(sys.argv) < 2:
-        print("Usage: python scripts/generate_level_status.py {level|all} [module_filter]")
+        print(__doc__)
         sys.exit(1)
     level_arg = sys.argv[1].lower()
     module_filter = None

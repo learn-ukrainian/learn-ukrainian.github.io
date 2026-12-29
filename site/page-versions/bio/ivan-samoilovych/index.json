@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/ivan-samoilovych",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-29",
+    "change": "Опублікували життєпис Івана Самойловича.",
+    "sha256": "7eb04328c657f84ed002a9301dedddef25d24c3922ead3badad398d8367c70f4"
+  },
+  "kept": []
+}

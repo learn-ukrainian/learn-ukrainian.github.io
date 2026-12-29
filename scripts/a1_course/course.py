@@ -95,6 +95,7 @@ def teaching(row: dict) -> dict[str, str]:
         "grammar",
         "conversation",
         "closed set",
+        "known phrases",
         "review",
         "reading",
         "listening",
@@ -104,7 +105,7 @@ def teaching(row: dict) -> dict[str, str]:
     topics: dict[str, str] = {}
     for item in (row.get("teaches") or "").split("; "):
         name, sep, detail = item.partition(": ")
-        needs_detail = name in {"grammar", "closed set"}
+        needs_detail = name in {"grammar", "closed set", "known phrases"}
         if name in topics or name not in kinds or bool(sep) != needs_detail or (sep and not detail.strip()):
             raise ValueError(f"lessons.tsv lesson {row['lesson']}: invalid teaching point {item!r}")
         topics[name] = detail
