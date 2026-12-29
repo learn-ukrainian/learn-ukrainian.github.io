@@ -2,15 +2,10 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-01",
   "selected": {
-    "version": "1.1",
-    "date": "2026-12-27",
-    "change": "The learner's lines in the first conversation have a voice of their own.",
-    "sha256": "d919a2a64eb285d95131043491f0e725864604c67a531aff42e4bf9338e22e9a",
-    "proof": {
-      "head": "dc7da5499b8305a79c9b47fcdb404b541bc95605",
-      "sha256": "588e0908546d7a0362d463b809cedfd9d74bd42f9f8369e7cdb76f25f7dae4b7",
-      "inputs_sha256": "74f2241166c5ee24cb205c5be415cd3ab1e813c4e8ab43a2a4be4e9045a9e7ff"
-    }
+    "version": "draft of 1.2",
+    "date": "2026-12-29",
+    "change": "You meet Ivan at a language class, and each line has its own sound before you play the whole conversation.",
+    "sha256": "30ebdf4cc3a23ad8281e29d2ae6d24b90b20f3bdacd5a6b8226ab46d9da0540c"
   },
   "kept": [
     {
@@ -29,6 +24,18 @@
         "head": "93c5505f06a88a1115bff6eaaed298303765d35a",
         "sha256": "e0e6ac40506c43beda698b37a42705576a38f120e9c9d1afac7711d676b1373c",
         "inputs_sha256": "04047d7967aa9a4677575b131fb0204463478d8040753a083d5481e8824227f3"
+      },
+      "state": "former"
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-27",
+      "change": "The learner's lines in the first conversation have a voice of their own.",
+      "sha256": "d919a2a64eb285d95131043491f0e725864604c67a531aff42e4bf9338e22e9a",
+      "proof": {
+        "head": "dc7da5499b8305a79c9b47fcdb404b541bc95605",
+        "sha256": "588e0908546d7a0362d463b809cedfd9d74bd42f9f8369e7cdb76f25f7dae4b7",
+        "inputs_sha256": "74f2241166c5ee24cb205c5be415cd3ab1e813c4e8ab43a2a4be4e9045a9e7ff"
       },
       "state": "former"
     }
