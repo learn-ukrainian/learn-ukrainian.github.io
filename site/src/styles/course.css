@@ -1449,3 +1449,23 @@ body {
     width: 100%;
   }
 }
+
+/* The button of a sorting exercise and its answer stay on the screen while the exercise is there, so the focus can go
+   from “Check” to “Try again” without a scroll (components/GroupSort.tsx). */
+[data-activity='group-sort-result']:has(button) {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: 0.5rem;
+  padding-block: 0.5rem;
+  background: var(--lu-surface-raised);
+}
+
+.exercise [data-activity='group-sort-result'] {
+  background: var(--lu-surface);
+}
+
+/* A word that gets the focus stops below the bar at the top of the page and above that button, not behind them. */
+:is([data-activity='group-sort-pool'], [data-activity='group-sort-buckets']) button {
+  scroll-margin-block: 5rem 9rem;
+}
