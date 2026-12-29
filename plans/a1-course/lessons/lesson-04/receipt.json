@@ -1,6 +1,6 @@
 {
  "ukrainian": {
-  "sha256": "00705848a6fdae2dff717d24ad3d3abe7ea83369e804948c14a88f209645de0c",
+  "sha256": "006f8d4e7e42053edb4f542827735ad15788e4b83f2cf3ede7b44306bb86d247",
   "words": {
    "андрій": { "lemmas": [ "Андрій" ], "stress": [ "андрі́й" ], "name": "always" },
    "анна": { "lemmas": [ "Анна" ], "stress": [ "а́нна" ], "name": "always" },
@@ -10,7 +10,6 @@
    "вона": { "lemmas": [ "Вон", "вона" ], "stress": [ "вона́" ], "name": "perhaps" },
    "все": { "lemmas": [ "ввесь", "весь", "все" ], "stress": [] },
    "віра": { "lemmas": [ "Віра", "віра" ], "stress": [ "ві́ра" ], "name": "always" },
-   "голод": { "lemmas": [ "Голод", "голод" ], "stress": [ "го́лод" ], "name": "perhaps" },
    "голуб": { "lemmas": [ "Голуб", "голуб", "голубити" ], "stress": [ "го́луб", "голу́б" ], "name": "perhaps" },
    "готель": { "lemmas": [ "готель" ], "stress": [ "готе́ль" ] },
    "де": { "lemmas": [ "де" ], "stress": [] },
@@ -58,7 +57,7 @@
    "ти": { "lemmas": [ "ти" ], "stress": [] },
    "тут": { "lemmas": [ "тут" ], "stress": [] },
    "хліб": { "lemmas": [ "хліб" ], "stress": [] },
-   "холод": { "lemmas": [ "Холод", "холод" ], "stress": [ "хо́лод" ], "name": "perhaps" },
+   "холодно": { "lemmas": [ "холодно" ], "stress": [ "хо́лодно" ] },
    "це": { "lemmas": [ "це", "цей" ], "stress": [] },
    "як": { "lemmas": [ "як" ], "stress": [] }
   },
@@ -196,14 +195,13 @@
   "/audio/a1/lesson-04/dobryi.mp3": { "text": "до́брий", "sha256": "04ba3eec2fa1e54a9836eb52d79b21c3c495fdbd961460f080956fe2206835b5", "gap_ms": 0, "seconds": 0.63, "wait": 0.04, "loudness": -19.2, "edge": -54.4, "fall_ms": 100, "rest_ms": 40, "word": "до́брий", "said": "добрий", "instead": "добрій", "by": -7.4, "away": 0.0, "vowels": [ [ 1, 5.39, 14.97 ], [ 4, 4.41, 12.77 ] ], "stress": [ [ 1, 4, -34.4 ] ] },
   "/audio/a1/lesson-04/druh.mp3": { "text": "друг", "sha256": "261d7054ec06a579432cc504adddbc404f6e29d3c1f5750cf580f8acfb11ae2e", "gap_ms": 0, "seconds": 0.92, "wait": 0.07, "loudness": -18.4, "edge": -167.6, "fall_ms": 60, "rest_ms": 110, "word": "друг", "said": "друг", "instead": "друх", "by": -5.0, "away": 0.0, "vowels": [ [ 2, 3.2, 14.88 ] ], "stress": [] },
   "/audio/a1/lesson-04/druzi.mp3": { "text": "дру́зі", "sha256": "9df85da57876dc4804f11c492db525a097633491fc26c5ddabfb1ec0e5b5b839", "gap_ms": 0, "seconds": 0.84, "wait": 0.09, "loudness": -18.5, "edge": -169.1, "fall_ms": 60, "rest_ms": 80, "word": "дру́зі", "said": "друзі", "instead": "друсі", "by": -9.2, "away": 0.0, "vowels": [], "stress": [ [ 2, 4, -31.4 ] ] },
-  "/audio/a1/lesson-04/holod.mp3": { "text": "го́лод", "sha256": "f067f0b887aea50db2494cbad8c3677eb971ba480f0e5feb804cf30faee04b51", "gap_ms": 0, "seconds": 1.06, "wait": 0.09, "loudness": -19.5, "edge": -57.7, "fall_ms": 90, "rest_ms": 180, "word": "го́лод", "said": "голод", "instead": "холод", "by": -6.7, "away": 0.0, "vowels": [ [ 1, 5.48, 12.61 ] ], "stress": [ [ 1, 3, -16.5 ] ] },
   "/audio/a1/lesson-04/holub.mp3": { "text": "го́луб", "sha256": "e056c9dfbd2ed75b6a72d6496bd4d3dd7f9833e620512165a900ee6dc6daabac", "gap_ms": 0, "seconds": 1.03, "wait": 0.08, "loudness": -18.4, "edge": -167.1, "fall_ms": 160, "rest_ms": 20, "word": "го́луб", "said": "голуб", "instead": "голуп", "by": -1.9, "away": 0.0, "vowels": [ [ 1, 4.83, 15.45 ], [ 3, 4.12, 15.87 ] ], "stress": [ [ 1, 3, -34.0 ] ] },
   "/audio/a1/lesson-04/i.mp3": { "text": "і", "sha256": "01e4c4ab1f4884cdfcc6a33efcc4af35cd5eda3ff794d4b6420f8297a9cd459e", "gap_ms": 0, "seconds": 0.88, "wait": 0.06, "loudness": -18.8, "edge": -55.6, "fall_ms": 60, "rest_ms": 120, "word": "і", "said": "іі", "instead": "и", "by": -5.0, "away": 1.01, "vowels": [ [ 0, 3.02, 15.83 ] ], "stress": [] },
   "/audio/a1/lesson-04/khlib-bud-laska.mp3": { "text": "Хліб, будь ла́ска.", "sha256": "4b4b78f32041549b7bb1a0a8831a7104d515c8d7451aac9a67149bce10090b4e", "gap_ms": 0, "seconds": 1.25, "wait": 0.09, "loudness": -20.9, "edge": -164.8, "fall_ms": 60, "rest_ms": 20, "word": "Хліб, будь ла́ска.", "said": "хліб будь ласка", "instead": "хліб будь ласк", "by": -7.2, "away": 0.0, "vowels": [ [ 2, 3.13, 13.58 ] ], "stress": [ [ 11, 14, -31.3 ] ] },
   "/audio/a1/lesson-04/khlib-i-sik-tut.mp3": { "text": "Хліб і сік тут.", "sha256": "41481921deb6a1318eb46ca137be339cebd5e5817e11ce20fc504d932b476e82", "gap_ms": 0, "seconds": 2.23, "wait": 0.18, "loudness": -20.0, "edge": -57.1, "fall_ms": 80, "rest_ms": 190, "word": "Хліб і сік тут.", "said": "хліб і сік тут", "instead": "хліб і сік туд", "by": -1.4, "away": 0.0, "vowels": [ [ 2, 3.31, 15.21 ], [ 5, 3.33, 15.64 ], [ 8, 3.84, 15.41 ] ], "stress": [] },
   "/audio/a1/lesson-04/khlib-i-sil.mp3": { "text": "хліб і сіль", "sha256": "0dbb0ea7fbf327c4b941ce9e5a1d688077a04a286b7e44a262ee135dc7aafac5", "gap_ms": 0, "seconds": 1.51, "wait": 0.07, "loudness": -20.8, "edge": -57.8, "fall_ms": 40, "rest_ms": 200, "word": "хліб і сіль", "said": "хліб і сіль", "instead": "хліб и сіль", "by": -6.7, "away": 0.0, "vowels": [ [ 2, 3.4, 15.49 ], [ 5, 3.54, 15.62 ], [ 8, 3.52, 15.66 ] ], "stress": [] },
   "/audio/a1/lesson-04/khlib.mp3": { "text": "хліб", "sha256": "204ac4d7df854d614c1ec2ecc9ce8ce02de7c388e493be6163c694bfd1c85bce", "gap_ms": 0, "seconds": 0.71, "wait": 0.1, "loudness": -18.5, "edge": -167.4, "fall_ms": 40, "rest_ms": 50, "word": "хліб", "said": "хліб", "instead": "хліп", "by": -4.4, "away": 0.0, "vowels": [ [ 2, 3.36, 14.77 ] ], "stress": [] },
-  "/audio/a1/lesson-04/kholod.mp3": { "text": "хо́лод", "sha256": "cf4a20f9fcb95b33c10fdfc66313df643d3d55d44b2abcfe5749facdba726e95", "gap_ms": 0, "seconds": 1.13, "wait": 0.12, "loudness": -20.0, "edge": -68.7, "fall_ms": 60, "rest_ms": 190, "word": "хо́лод", "said": "холод", "instead": "холот", "by": -7.7, "away": 0.0, "vowels": [ [ 1, 5.36, 12.23 ] ], "stress": [ [ 1, 3, -31.6 ] ] },
+  "/audio/a1/lesson-04/kholodno.mp3": { "text": "хо́лодно", "sha256": "97d8a3e423bf903177ac880ed22e57dd7cb8fdf0716ecd56e99aaebcdc956345", "gap_ms": 0, "seconds": 0.85, "wait": 0.09, "loudness": -19.7, "edge": -46.7, "fall_ms": 80, "rest_ms": 10, "word": "хо́лодно", "said": "холодно", "instead": "холодна", "by": -6.1, "away": 0.0, "vowels": [ [ 1, 6.3, 15.38 ], [ 3, 5.78, 15.95 ] ], "stress": [ [ 1, 6, -26.0 ] ] },
   "/audio/a1/lesson-04/kin.mp3": { "text": "кінь", "sha256": "a2481c8bd42a7f24bd059a0b14ec501b30eaac74bff6e022b6ed490a88643a3a", "gap_ms": 0, "seconds": 0.63, "wait": 0.06, "loudness": -18.1, "edge": -70.2, "fall_ms": 60, "rest_ms": 190, "word": "кінь", "said": "кінь", "instead": "кинь", "by": -6.4, "away": 0.0, "vowels": [ [ 1, 3.06, 16.25 ] ], "stress": [] },
   "/audio/a1/lesson-04/lis.mp3": { "text": "ліс", "sha256": "5dfdfeb560593aaefd68a49a04a03c6344c602e8c3d05339a7e8f81a1801d746", "gap_ms": 0, "seconds": 0.9, "wait": 0.07, "loudness": -19.4, "edge": -53.9, "fall_ms": 110, "rest_ms": 180, "word": "ліс", "said": "ліс", "instead": "ліз", "by": -5.2, "away": 0.0, "vowels": [ [ 1, 2.81, 15.3 ] ], "stress": [] },
   "/audio/a1/lesson-04/litera.mp3": { "text": "лі́тера", "sha256": "1ab85a03dbcb000fe584305c4b30ff4d1615d4d823ea74ec5834aac70eb86cf8", "gap_ms": 0, "seconds": 1.05, "wait": 0.06, "loudness": -18.7, "edge": -59.1, "fall_ms": 90, "rest_ms": 180, "word": "лі́тера", "said": "літера", "instead": "ітера", "by": -7.2, "away": 0.0, "vowels": [ [ 1, 2.84, 15.78 ], [ 3, 5.9, 13.37 ] ], "stress": [ [ 1, 5, -25.4 ] ] },
@@ -276,6 +274,6 @@
   "https://www.youtube.com/watch?v=gVnclpSI0DU": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Г in Ukrainian" },
   "https://www.youtube.com/watch?v=yhSAf41LX8I": { "status": 200, "title": "Ukrainian Alphabet: How to pronounce Я in Ukrainian" }
  },
- "sound_recorded_at": "2026-12-29T12:09:19+00:00",
- "sound_check_run": { "run_id": "9ef9302c5e5e47e58f339aa3eedc5ef7", "runner": "lead9-s04", "host": "main-server", "recorded_at": "2026-12-29T12:09:19+00:00", "sound_sha256": "sha256-b64:E8JnuWsRWaGyT-HC7DFJJpGgvKSi-K-KmBoCrBc0IHk", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
+ "sound_recorded_at": "2026-12-29T17:21:54+00:00",
+ "sound_check_run": { "run_id": "eb2419700f234bd7a881df19b22a891f", "runner": "lead10-kh1", "host": "main-server", "recorded_at": "2026-12-29T17:21:54+00:00", "sound_sha256": "sha256-b64:DMzta-NkJ8YjVW67z-SxOt4kTW4jKutNB-vpQRVOEVc", "models": [ "Yehor/w2v-xls-r-uk", "mouseyy/uk_wav2vec2_with_stress_mark" ] }
 }
