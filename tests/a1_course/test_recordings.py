@@ -80,16 +80,16 @@ def test_only_a_tiny_rest_joins_two_zero_runs(
 
 
 def test_a_very_short_zero_run_between_two_tiny_rests_does_not_break_the_pause(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Defect class: a 5 ms zero run is dropped before the runs are joined, so two tiny rests count as one hole of 15 ms
+    """Defect class: a 5 ms zero run is dropped before the runs are joined, so two tiny rests count as one hole of 35 ms
     and the silence of the raw take is called a join."""
     import numpy
 
     raw = numpy.ones(24 * 2200)
     raw[24 * 1120 : 24 * 1620] = 0
     mp3 = raw.copy()
-    raw[24 * 1212], raw[24 * 1222] = 4 / 32768, 12 / 32768
+    raw[24 * 1200 : 24 * 1215], raw[24 * 1220 : 24 * 1235] = 4 / 32768, 12 / 32768
     assert proven(monkeypatch, raw, mp3, 1400)
-    raw[24 * 1222] = 40 / 32768
+    raw[24 * 1220 : 24 * 1235] = 40 / 32768
     assert not proven(monkeypatch, raw, mp3, 1400)
 
 

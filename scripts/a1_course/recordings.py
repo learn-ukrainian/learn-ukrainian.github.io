@@ -41,7 +41,7 @@ AUDIO_FILE = re.compile(rf"audio/a1/({LESSON.pattern})/[^/\t\r\n]+\.mp3")
 TAKE_FILE = re.compile(rf"(({LESSON.pattern})-[\w-]+)-[0-9]+\.wav")
 # TruffleHog's Phrase detector counts characters between its keyword and a hexadecimal token.
 PHRASE_CHECKSUM = re.compile(r"phrase.{0,40}[0-9a-f]{64}", re.IGNORECASE | re.DOTALL)
-# A lone sample this quiet (of 32768) for one frame splits the digital silence of a raw take, and nobody can hear it.
+# Samples this quiet (of 32768) for at most 20 ms split the digital silence of a raw take, and nobody can hear them.
 REST_PEAK = 16
 Row = dict[str, str]
 
