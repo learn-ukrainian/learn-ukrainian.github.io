@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/vasyl-stus",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "e4316f47cf80116843c8777d7adf4ec9e94ede477f8e4e9778de25fa95d4fe98"
+  },
+  "kept": []
+}

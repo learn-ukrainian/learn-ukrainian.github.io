@@ -108,6 +108,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # lu_machinery.common is on the rules-workflow allowlist; scripts.lib is not.
 from lu_machinery.common.flake_quarantine import TIMEOUT_PATTERN, load_registry, rerun_node_ids
 from lu_machinery.common.repo_root import main_checkout_root
+from lu_machinery.common.scratch import ensure_scratch_root
 
 from tests import sparse_trees
 from tests.helpers.monitor import UNREACHABLE_MONITOR_URL, UNREACHABLE_TOOL_TIMING_URL
@@ -3138,10 +3139,22 @@ def pytest_configure(config: pytest.Config) -> None:
 
     host_env = pytest.MonkeyPatch()
     config.add_cleanup(host_env.undo)
-    host_binding_dir = tempfile.TemporaryDirectory(prefix="host-binding-")
+    host_binding_dir = tempfile.TemporaryDirectory(prefix="host-binding-", dir=ensure_scratch_root())
     config.add_cleanup(host_binding_dir.cleanup)
     host_env.delenv(host_context.CONTEXT_ENV, raising=False)
     host_env.setattr(host_context, "DEFAULT_PATH", Path(host_binding_dir.name) / "host.v1.json")
+    # The Monitor accepts requests on its own numeric loopback address and port. TestClient's
+    # default is http://testserver, and some clients are built at collection time, before any
+    # fixture runs. Only the Monitor app gets the default; an explicit base_url wins.
+    from fastapi import testclient
+
+    class MonitorTestClient(testclient.TestClient):
+        def __init__(self, app: Any, *args: Any, **kwargs: Any) -> None:
+            if not args and hasattr(getattr(app, "state", None), "metrics_snapshot"):
+                kwargs.setdefault("base_url", "http://127.0.0.1:8765")
+            super().__init__(app, *args, **kwargs)
+
+    host_env.setattr(testclient, "TestClient", MonitorTestClient)
     anchor = (os.environ.get("LU_PRIMARY_REPO_ROOT") or os.environ.get("LEARN_UKRAINIAN_PRIMARY_REPO_ROOT") or "").strip()
     if not os.environ.get("LU_STATE_ROOT", "").strip() and anchor:
         host_env.setenv("LU_STATE_ROOT", anchor)

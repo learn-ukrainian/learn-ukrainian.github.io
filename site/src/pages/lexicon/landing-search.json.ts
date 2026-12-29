@@ -5,7 +5,8 @@ import { withholdUnsourcedDescription } from "../../lib/lexicon/unsourced-descri
 
 export const prerender = true;
 
-export const GET: APIRoute = () => {
+/** Every row of the landing search, in the order the ranking uses to settle ties. */
+export function landingEntries(): LandingEntry[] {
   const read = (name: string) => readSelectedArtifactJson(name, process.cwd());
   const rows = read("lexicon-search-index.json");
   const { total, discoveryExclusions } = read("lexicon-browse-meta.json");
@@ -31,5 +32,7 @@ export const GET: APIRoute = () => {
     if (row.s !== row.l) entry.push(row.s);
     entries.push(entry);
   }
-  return Response.json(entries);
-};
+  return entries;
+}
+
+export const GET: APIRoute = () => Response.json(landingEntries());

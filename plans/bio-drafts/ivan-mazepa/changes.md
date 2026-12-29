@@ -69,3 +69,39 @@ The pack writes «бідной Украйны», «отчизни» and «зна
 - The night talks. They rest on Orlyk alone, and the notes mark them.
 - Who first told of the delirium and the downpour at Bendery (82). The text says «кажуть».
 - The bell and the embroidery: their dates come from the descriptions of the pictures.
+
+## Teacher reading, 25 December 2026
+
+The numbers follow the reading. Pack numbers refer to the numbered evidence in [sources.md](../ivan-mazepa-sources/sources.md). Dictionary entries from СУМ-20 use the slovnyk.me mirror.
+
+| MUST | Verdict | Evidence | Page change |
+| --- | --- | --- | --- |
+| 1 | true | Pack 105 and «Україна 1708–1709 років» pp. 179, 221 give 4,000 in Cederhielm’s letter and 1,000 in Ziltman’s diary on arrival. The 4,000–5,000 on p. 204 concerns crossing the Desna. | Ask about arrival and compare the same two reports in 61, the open question and the source comparison. |
+| 2 | true | Pack 39, 41 and Ohloblyn II put the council on 25 July and associate the Pryluky violence with the unrest reported on 31 July. | Separate the rush to elect from the later killing in 22. |
+| 3 | true | Pavlenko 2019 p. 136 gives two ranges. Note 69 contrasts their sum with Whitworth and records Yatsenko’s objection. | State the disagreement in the open question. |
+| 4 | true | The procession in 62 and the diary on p. 221 put the staff ahead of the mace. СУМ-20 посох, патериця 2. | Define the ceremonial sense. |
+| 5 | true | Note 3 and Ohloblyn I identify the family’s estate. СУМ-20 шляхта includes Ukraine and Lithuania. | Include the Ukrainian lands of the Commonwealth. |
+| 6 | true | СУМ-20 чому and GRAC examples of мав чому with радіти and вчитися distinguish a dative complement from a motive. | Name Orlyk’s motive with мав підстави. |
+| 7 | true | СУМ-20 важитися 2 takes an infinitive. Orlyk’s account in 41 concerns action against the tsar. | Supply the action explicitly. |
+| 8 | true | Paragraph 57 describes the king’s direction, in the narrator’s voice. Compare 51 and the usage in Hlazova, grade 11, §16. | Use у бік України for direction. |
+| 9 | true | The pack’s 1699 row cites Ohloblyn III, which retains the older singular. GRAC records у Карловицях for the treaty of 26 January. Правопис §152 gives the plural locative. | Use the plural in the modern timeline. |
+| 10 | true | Ohloblyn I spells the niece’s name Маріянна. ULIF 115544 and VESUM give Маріанна. | Modernize the family label. |
+| 11 | true | Pack 156 and Seheda retain Миколає. VESUM attests indeclinable Ніколае for the Romanian given name. | Normalize both references outside quotation marks. |
+
+## Teacher reading, 27 December 2026
+
+| MUST | Verdict | Evidence | Page change |
+| --- | --- | --- | --- |
+| 1. Arrival estimate | true | Pack 104–105 and [Ohloblyn IX, note 18](http://litopys.org.ua/coss3/ohl14.htm) count the troops who came to the Swedes. The crossing is a separate event on 25 October. | Attribute the estimate to Ohloblyn and identify the arrival in the account and the source heading. |
+| 2. Paragraph 61 and open question | true | Pack 105 and «Україна 1708–1709 років», pp. 179 and 221, identify the letter from Cederhielm to his brother and Ziltman’s diary. Adlerfeld describes the soldiers’ expectations. | Name both witnesses in the story, note and question, as in the comparison. |
+| 3. Word card in 79 | true | Pack 144 and Ohloblyn IX describe crossing the Dnipro. ULIF 159353 gives перепра́витися. СУМ-20, переправлятися 1 (slovnyk.me mirror), includes crossing water. | Link the reflexive verb to its infinitive and explain the crossing. |
+| 4. Word card in 51 | true | «Доба гетьмана Івана Мазепи в документах», p. 356, preserves the spelling in Orlyk’s account. ULIF 269043 and VESUM give the modern instrumental я́струбом. | Give the modern instrumental on the card and preserve the historical spelling in the letter. |
+| Reread 1–3. Paragraph 61, note 61 and open question | true | The [Swedish manuscript catalogue](https://manuscripta.kb.se/person/101466) and [Nationalencyklopedin](https://www.ne.se/uppslagsverk/skola/article/josias-cederhielm) identify Josias Cederhielm. | Use the surname throughout, including the bibliography and the comparison of estimates. Keep the letter and diary references distinct. |
+
+## The conjunction after й, я, ю, є, ї, 28 December 2026
+
+Правопис 2019, § 24, item 4 (pp. 28–29): «Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та». It applies to the passages that this correction changed. Quotations, titles and «й» in the sense of “also” stay.
+
+| Place | Before | Now |
+| --- | --- | --- |
+| Світ, 1699 | Австрія й Польща | Австрія і Польща |

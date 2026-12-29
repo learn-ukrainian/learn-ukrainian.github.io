@@ -73,9 +73,8 @@ def process_module_fix(runner, slug):
         return False
 
     content = _read_file_safe(paths["md"])
-    word_count = len(content.split())
-    if word_count < 200:
-        log.error(f"  Content too thin for fix mode ({word_count} words). Use build mode.")
+    if not content.strip():
+        log.error("  Fix mode requires readable, nonempty content.")
         return False
 
     if not paths["meta"].exists():

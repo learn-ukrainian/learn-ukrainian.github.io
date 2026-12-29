@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/kryshtof-kosynskyi",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "b785910a8559ff74d28abd33a0eaff756905abfca949df88eadf8ef525a88bf7"
+  },
+  "kept": []
+}

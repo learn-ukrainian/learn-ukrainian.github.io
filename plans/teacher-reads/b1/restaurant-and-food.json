@@ -1,0 +1,23 @@
+{
+  "page": "b1/restaurant-and-food",
+  "fingerprint": "sha256-v2-b64:svmuJi2Agmf6UXylFT705XAlWE9jmmmSKue_qUCuR7s",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "2097a803b07ea95056551a629bde15f80543ce5e1d5d8c79de18869647765a52",
+  "model": "gemini-4-neon",
+  "date": "2026-12-28",
+  "recordings_checked": false,
+  "could_count": 3,
+  "about_plan": [
+    "content_outline (Відмінки в контексті їжі): lists «хліба» inside the -у/-ю substance-noun series («борщу..., узвару, хліба, меду, сиру») without noting that «хліб → хліба» is an -а exception (ULIF: хлі́ба).",
+    "connects_to: references «b1-018 (Підкласи іменників жіночого роду...)» from within module b1-018 itself."
+  ],
+  "must": [],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:svmuJi2Agmf6UXylFT705XAlWE9jmmmSKue_qUCuR7s\", \"plan_sha256\": \"2097a803b07ea95056551a629bde15f80543ce5e1d5d8c79de18869647765a52\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Позначте частковий родовий (wb-10): removing «до чаю» cleanly fixes the duplicate-token ambiguity so all 12 quantitative/partitive genitives are unique, VESUM/ULIF-attested, and unambiguous; as polish, «ложку меду» alongside «порцію вареників, кілька пампушок» feels slightly abrupt before «чашку чаю» in the next sentence, «хліба і трохи» / «цукру і шматок» could use «й» per Правопис 2019 § 24.2.2, and «які мають родовий...» would read more naturally as «які вжито в родовому...».\", \"Відмінок у замовленні (item 3): the newly surfaced explanation «У замовленні маємо прямий додаток: вареники.» omits naming «знахідний відмінок» (unlike the other items) and does not note that colloquial verbless ordering can also use partitive «вареників»; also ASCII hyphens «-» in items 1–10 and 12 could be dashes «—».\", \"Родовий частковий (item 20): «У нас немає свіжої риби.» and its newly surfaced explanation «Після немає потрібен родовий відмінок.» are accurate, though this tests genitive of negation rather than partitive/quantitative genitive.\"], \"about_plan\": [\"content_outline (Відмінки в контексті їжі): lists «хліба» inside the -у/-ю substance-noun series («борщу..., узвару, хліба, меду, сиру») without noting that «хліб → хліба» is an -а exception (ULIF: хлі́ба).\", \"connects_to: references «b1-018 (Підкласи іменників жіночого роду...)» from within module b1-018 itself.\"]}\n",
+  "response_sha256": "43dafacce521f5dcfebff09f7341bcbe5c2d766e08fb417f54ed98bf003267e0",
+  "must_count": 0,
+  "writer": "claude-opus-5-6",
+  "recorded_at": "2026-12-28T08:59:25Z",
+  "task": [
+    "debt28-keyread-rest"
+  ]
+}

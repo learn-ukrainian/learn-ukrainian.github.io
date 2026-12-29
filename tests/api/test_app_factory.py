@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import subprocess
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
@@ -37,20 +38,25 @@ def test_factory_snapshot_preserves_middleware_and_exception_handlers() -> None:
     # The metrics middleware is registered as its bound ``wrap`` hook, which owns the snapshot the app serves.
     assert app.user_middleware[0].cls is api_main.MonitorResponseHeadersMiddleware
     assert (app.user_middleware[0].args, app.user_middleware[0].kwargs) == ((), {})
-    metrics_wrap = app.user_middleware[1].cls
+    # Monitor releases place the browser guard second or fifth. Every other layer keeps its place.
+    layers = list(app.user_middleware)
+    guard_at = [entry.cls for entry in layers].index(api_main.MonitorBrowserRequestMiddleware)
+    assert guard_at in (1, 4)
+    guard = layers.pop(guard_at)
+    assert (guard.args, guard.kwargs) == ((), {})
+    metrics_wrap = layers[1].cls
     assert metrics_wrap.__func__ is api_main.PrometheusMetricsMiddleware.wrap
     assert isinstance(metrics_wrap.__self__, api_main.PrometheusMetricsMiddleware)
     assert metrics_wrap.__self__.snapshot is app.state.metrics_snapshot
-    assert (app.user_middleware[1].args, app.user_middleware[1].kwargs) == ((), {})
-    assert [(entry.cls, entry.args) for entry in app.user_middleware[2:]] == [
+    assert (layers[1].args, layers[1].kwargs) == ((), {})
+    assert [(entry.cls, entry.args) for entry in layers[2:]] == [
         (BaseHTTPMiddleware, ()),
         (BaseHTTPMiddleware, ()),
-        (api_main.MonitorBrowserRequestMiddleware, ()),
         (api_main.MonitorRequestBodyLimitMiddleware, ()),
     ]
-    assert app.user_middleware[2].kwargs["dispatch"] is opsec_path_sanitizer_middleware
-    assert app.user_middleware[3].kwargs["dispatch"] is resilience_middleware
-    assert app.user_middleware[4].kwargs == app.user_middleware[5].kwargs == {}
+    assert layers[2].kwargs["dispatch"] is opsec_path_sanitizer_middleware
+    assert layers[3].kwargs["dispatch"] is resilience_middleware
+    assert layers[4].kwargs == {}
 
     assert set(app.exception_handlers) == {
         api_main.StarletteHTTPException,
@@ -616,3 +622,18 @@ def test_metrics_endpoint_counts_requests_and_5xx_errors(tmp_path: Path, monkeyp
             assert pinned.status_code == 200
             assert pinned.headers["content-type"] == pinned_type
             assert "# EOF" not in pinned.text
+
+
+def test_release_app_task_reads_stay_in_the_isolated_batch_state() -> None:
+    """Defect class: a release-app test reading the live primary task store.
+
+    The shared ``_isolate_dispatch_task_store`` fixture in ``tests/conftest.py``
+    must retarget the installed ``lu_machinery.api.main.app``'s batch state as
+    well as ``delegate_router._tasks_dir()`` to the per-test ``LU_TASKS_DIR``;
+    otherwise Monitor API tests read the live primary checkout's task store.
+    """
+    from lu_machinery.api import delegate_router
+
+    isolated = Path(os.environ["LU_TASKS_DIR"])
+    assert Path(api_main.app.state.ctx.roots.batch_state_dir) == isolated.parent
+    assert delegate_router._tasks_dir() == isolated

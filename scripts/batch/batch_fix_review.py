@@ -126,31 +126,16 @@ def get_audit_metrics(files: dict) -> dict:
     data = json.loads(status_path.read_text())
     gates = data.get("gates", {})
 
-    # Parse word count from lesson gate message like "1135/1019 (raw: 1507)"
+    # Accept both the current informational count and older audit messages.
     lesson_msg = gates.get("lesson", {}).get("message", "")
-    match = re.match(r"(\d+)/(\d+)", lesson_msg)
+    match = re.match(r"(\d+)(?:/\d+|\s+words\b)", lesson_msg)
     audit_words = int(match.group(1)) if match else 0
-    word_target = int(match.group(2)) if match else 0
 
     return {
         "audit_words": audit_words,
-        "word_target": word_target,
-        "word_percent": f"{(audit_words / word_target * 100):.0f}%" if word_target else "?",
         "activity_count": gates.get("activities", {}).get("message", "0/0").split("/")[0],
         "overall_status": data.get("overall", {}).get("status", "unknown"),
     }
-
-
-def get_word_target(files: dict) -> int:
-    """Get word_target from plan YAML."""
-    if files["plan"].exists():
-        for line in files["plan"].read_text().split('\n'):
-            if line.startswith('word_target:'):
-                try:
-                    return int(line.split(':')[1].strip())
-                except ValueError:
-                    pass
-    return 0
 
 
 def count_items(path: Path, key: str = "items") -> int:
@@ -227,7 +212,6 @@ def assemble_review_prompt(files: dict, level: str) -> Path:
     vocab_count = count_items(files["vocabulary"], "items")
     activity_count = count_items(files["activities"], "activities_root")
     engagement = count_engagement(files["content"])
-    word_target = metrics.get("word_target", 0) or get_word_target(files)
     title = get_module_title(files)
 
     # Determine immersion target based on module number
@@ -248,8 +232,6 @@ def assemble_review_prompt(files: dict, level: str) -> Path:
         "{RESEARCH_PATH}": str(files["research"]),
         "{OUTPUT_PATH}": str(files["orchestration"] / "phase-5-re-review.md"),
         "{AUDIT_WORD_COUNT}": str(metrics.get("audit_words", "?")),
-        "{WORD_TARGET}": str(word_target),
-        "{WORD_PERCENT}": metrics.get("word_percent", "?"),
         "{ACTIVITY_COUNT}": str(activity_count),
         "{VOCAB_COUNT}": str(vocab_count),
         "{ENGAGEMENT_COUNT}": str(engagement),

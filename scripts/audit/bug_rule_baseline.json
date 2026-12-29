@@ -4443,13 +4443,6 @@
       "line_fingerprint": "e9dc52bf3963abece45b9567d74508b27fc0844ba1a939f0900885876f6115bf",
       "occurrence": 0,
       "path": "scripts/pipeline/core.py",
-      "scope": "preflight_v2"
-    },
-    {
-      "code": "BLE001",
-      "line_fingerprint": "e9dc52bf3963abece45b9567d74508b27fc0844ba1a939f0900885876f6115bf",
-      "occurrence": 0,
-      "path": "scripts/pipeline/core.py",
       "scope": "write_completion_report_v2"
     },
     {
@@ -5452,20 +5445,6 @@
       "occurrence": 0,
       "path": "scripts/projects/open_model_data/phase3_vspu_db_cutover.py",
       "scope": "reconcile"
-    },
-    {
-      "code": "BLE001",
-      "line_fingerprint": "2dc4ea7abb3d4f70630c42ee24d731ed2917f96feeb3d9e1a251a0b9e5b7a249",
-      "occurrence": 0,
-      "path": "scripts/projects/open_model_data/pilot_canary_gemma3_4b_colab.ipynb",
-      "scope": "<module>"
-    },
-    {
-      "code": "BLE001",
-      "line_fingerprint": "1ff559878edf3a60594fa3e905621cf40d4aa59242ebeedbc270be74c895cb40",
-      "occurrence": 0,
-      "path": "scripts/projects/open_model_data/production_train_gemma3_4b_colab.ipynb",
-      "scope": "<module>"
     },
     {
       "code": "BLE001",
