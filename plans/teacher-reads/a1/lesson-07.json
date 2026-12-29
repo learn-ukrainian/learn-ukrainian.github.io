@@ -1,262 +1,79 @@
 {
   "page": "a1/lesson-07",
-  "fingerprint": "sha256-v2-b64:EJdMEgA47inDc_nCEKcqbQOExzEtZA3WM1zO7IG5SA0",
+  "fingerprint": "sha256-v2-b64:8yBHMIPhmCBFeoTkcgffaRat-XnheJpi1goXvDTRWSI",
   "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
-  "plan_sha256": "e99774ae0b5e942990cd2597615d8141e0546f7b53fdc32ee721959d85ee0bc3",
+  "plan_sha256": "4dda8a8682ba2253783e0b5c8fa2cdbe1608d302524064ce77fbe7f932fe070e",
   "model": "gemini-4-neon",
-  "date": "2026-12-27",
+  "date": "2026-12-29",
   "recordings_checked": false,
-  "could_count": 8,
+  "could_count": 4,
   "about_plan": [
-    "plan.md specifies the heading \"6 The voice\" and \"The voice and final mark\" rather than the plain adult term \"intonation\", which conflicts with the A1 standing decision to use plain, real grammar terms.",
-    "plan.md states \"On the door Відчи́нено stands alone.\" in One point, seeding the same misleading sign-only restriction into Section 3 even though Exercise 6 immediately uses standalone Відчи́нено in speech.",
-    "plan.md specifies the heading \"10 Ask inside\" even though Q1–Q2 take place outside at doors 1 and 2 and only Q3–Q4 happen inside.",
-    "plan.md notes that Exercise 6 requires three spoken takes of Відчи́нено and leaves sound open until they pass, yet the published page dropped audio and turned Exercise 6 into an English-only pragmatics quiz.",
-    "plan.md (unchanged SHA-256 e99774ae0b5e942990cd2597615d8141e0546f7b53fdc32ee721959d85ee0bc3) still specifies the pre-repair design and has not been synced with the revised page: Exercise 3 (Door A/B vs Left/Right), Exercise 4 (Quiz items vs FillIn), Section 3 (standalone Відчи́нено in speech as well as on a door), Exercise 6 (Which final mark? punctuation quiz vs audio-only The voice), Exercise 10 (Your turn at the café with one floor plan vs Ask inside), and Exercise 11 (two Це sentences and two signs vs four single-word dictations).",
-    "The lesson plan still requires three distinct same-speaker takes (Відчи́нено. / Відчи́нено? / Відчи́нено!) verified without text by a listener for Exercise 6 and warns against reusing one recording across the three intentions; those takes remain missing, so Exercise 6 should stay without word-button audio until real intonation takes pass the sound run.",
-    "Exercises 3, 6 and 11 adapt the plan's listening and dictation tasks to pictures, final marks and English prompts while matched single-voice and continuous takes are unavailable; single-sign recordings were checked by the sound run and cannot be heard here."
+    "{\"place\": \"Exercise 2 (Where is the stress?)\", \"issue\": \"The plan schedules only four final-stressed international words (телефон, ресторан, метро, туалет) immediately after Section 1 states that all five words in the list take final-syllable stress; omitting 'фо́то' (first-syllable stress) lets a learner pick the last vowel on every item without listening.\"}",
+    "{\"place\": \"Words section of plan.md\", \"issue\": \"The plan schedules 'де', 'а', and 'ду́же' to return in Lesson 7 without using any of them in the texts, dialogues, or exercises (noting this only for 'ду́же' and 'а', not 'де'), and omits 'будь ла́ска' from the Words section even though Section 5 introduces its new invitation use ('Come on in!').\"}"
   ],
   "must": [
     {
-      "place": "Part 1, point 1",
-      "issue": "Section 1 (1. Across the street) — \"Street signs usually leave the stress mark off.\"",
+      "place": "Section 5, Exercise 10 (Your turn at the café), Question 3 (page-4.png)",
+      "issue": "In page-4.png, a 42-pixel blank gap appears before 'ще' and a 10-pixel gap before the comma (the empty footprint of a missing inline audio pill, unlike the rendered play pills in Exercises 5 and 8), and no play button appears on the question before answering. Paired with 'which word do you hear?' (when the line only plays in feedback after answering), a beginner is led to think a word or audio button is missing or failed to load right before 'ще'.",
       "status": "repaired",
-      "proof": "The paragraph explains added stress marks and ordinary writing, following Ukrainian orthography (2019), § 65.",
+      "proof": "The question reads “He points to the entrance and says they’re still closed. Which word did he use for “closed”?” now. It has no Ukrainian word any more, so no hidden play button leaves a gap.",
       "before_count": [
         1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Part 1, point 2",
-      "issue": "Section 2 (Exercise 3. Through the right door, Q1 & Q3) — Spatially inverted [ Right ] / [ Left ] buttons beneath left/right door images",
-      "status": "repaired",
-      "proof": "The door letters stay on the drawing. The answer follows the letter on the pictured sign even when quiz buttons move.",
-      "before_count": [
-        2,
         2
       ],
       "correct_before": 0
     },
     {
-      "place": "Part 1, point 3",
-      "issue": "Section 2 (Exercise 4. Directions) — Four identical unnumbered, unlabelled blanks ([▶] ______) disconnected from the numbered floor plans",
+      "place": "Section 5, Exercise 9 (Two doors), Question 4",
+      "issue": "The prompt omits the speaker transition ('He answers:' / 'The man replies:') between 'She asks if the café is open.' and the gapped reply '___, відчи́нено.'. Because Question 1 uses the same pattern for Mariia's own line ('Mariia asks if this is the entrance. Тут ___?'), this attributes the staff member's answer to Mariia's question and can mislead a beginner into concluding that 'Так, відчи́нено.' is how Mariia asks whether the café is open.",
       "status": "repaired",
-      "proof": "Each gap shows its number and printed sign, with a matching one-word answer and replay.",
+      "proof": "The question names the speaker now: “She asks if the café is open. He answers: ___, відчи́нено.”",
       "before_count": [
         1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Part 2, point 2",
-      "issue": "Exercise 6 (The voice) does not test Ukrainian as published, gives away Q2, contradicts its own spoken premise in Q3, and risks English intonation transfer.",
-      "status": "repaired",
-      "proof": "Three contexts require a final mark for the Ukrainian sentence. The learner says the lines aloud. No recording is needed.",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Part 2, point 3",
-      "issue": "Section 3’s \"On a door, Відчи́нено can stand alone.\" misleads the learner into thinking standalone Відчи́нено is limited to door signs.",
-      "status": "repaired",
-      "proof": "The explanation gives both speech and door signs as places where the short form works.",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Part 2, point 4",
-      "issue": "Section 4’s \"The little word не in front of them tells you what you mustn’t do.\" misleads a beginner about both не and не + infinitive.",
-      "status": "repaired",
-      "proof": "The particle means “not”. The whole notice expresses a public rule, and the text distinguishes this from speaking to a friend.",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Part 3, point 1",
-      "issue": "Exercise 9, Q4 — lowercase так / ні at the start of a new dialogue turn/sentence",
-      "status": "repaired",
-      "proof": "Both possible replies begin with a capital in this new turn, as in the model and Ukrainian orthography (2019), § 45.",
-      "before_count": [
-        0,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Part 3, point 2",
-      "issue": "Section 5 explanation — glossing ду́же solely as “very much”",
-      "status": "repaired",
-      "proof": "The explanation gives the general sense “very” before the example of thanks, in line with lesson 5 and the ВТС entry for the adverb.",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Part 3, point 3",
-      "issue": "Section 5 intro — location and timeline directly contradict the dialogue below",
-      "status": "repaired",
-      "proof": "The introduction signals a recap. Separate headings identify the exit, entrance and inside of the café.",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Part 3, point 5",
-      "issue": "Exercise 10, Q1 feedback — omits the full Ukrainian model sentence, breaking the self-check",
-      "status": "repaired",
-      "proof": "The first role-play answer now includes the full greeting and question with the English meaning.",
-      "before_count": [
-        0,
         2
       ],
       "correct_before": 0
     },
     {
-      "place": "Part 4, point 1",
-      "issue": "Words you’ve met before: а | and misleads beginners into treating а as general \"and\"",
-      "status": "repaired",
-      "proof": "The gloss limits the English equivalent to the new question, the use illustrated in the conversation.",
-      "before_count": [
-        0,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Part 4, point 2",
-      "issue": "On the notice board: пали́ти | to smoke, here on a sign creates a false sign-only split with кури́ти and hides the primary meaning \"to burn\"",
-      "status": "repaired",
-      "proof": "Both verbs refer to smoking in these notices. ULIF entry 152881 also gives the fire sense, now in the word list.",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "Part 4, point 3",
-      "issue": "Words you’ve met before: ду́же | very much narrows a core adverb to one collocation and clashes with Lesson 5 and Lesson 8",
-      "status": "repaired",
-      "proof": "The general gloss “very” is now used in the list. The conversation shows what it means with thanks.",
-      "before_count": [
-        1,
-        1
-      ],
-      "correct_before": 0
-    },
-    {
-      "place": "3. Opening time > Exercise 6. Which final mark?",
-      "issue": "Pairing all three contrasting sentence-intonation answers with the same two separate single-word buttons (auto-playing only the first word, in two different voices) gives no sentence intonation model for question, exclamation or statement and misleads a beginner told to say the line aloud; remove those two word buttons until three distinct same-speaker takes pass the sound run and a listener.",
-      "status": "repaired",
-      "proof": "The punctuation questions now give written options without either word button.",
-      "excerpt_counts": [
-        [
-          1,
-          1
-        ],
-        [
-          11,
-          12
-        ],
-        [
-          8,
-          5
-        ],
-        [
-          40,
-          35
-        ]
-      ]
-    },
-    {
-      "place": "5. From the street to the table > Exercise 10. Your turn at the café (question 1)",
-      "issue": "Removing the cue that the recording plays only the greeting leaves a misleading pairing: the learner chooses вхід as the final word, reads Try saying the whole line., and immediately hears only До́брий день! instead of the answer word or full line; tell the learner explicitly that the button plays the greeting.",
-      "status": "repaired",
-      "proof": "Feedback names the greeting as the only part the button plays.",
-      "excerpt_counts": [
-        [
-          1,
-          1
-        ],
-        [
-          5,
-          4
-        ]
-      ]
-    },
-    {
-      "place": "6. Words for the next street > Signs to use",
-      "issue": "Adding audio word cards for ви́хід, відчи́нено and зачи́нено while leaving them in the plain table directly above duplicates all three signs back-to-back, first without audio (it’s open, it’s closed) and immediately again with audio (open, closed); keep only вхід in the plain table (since its audio card is the full sentence Це вхід.) and list the three newly recorded signs once as audio cards with consistent glosses.",
-      "status": "repaired",
-      "proof": "The table retains only the entrance. Each of the other three signs has one word card and one gloss.",
-      "excerpt_counts": [
-        [
-          14,
-          10
-        ],
-        [
-          40,
-          35
-        ],
-        [
-          4,
-          4
-        ],
-        [
-          9,
-          5
-        ],
-        [
-          2,
-          2
-        ]
-      ]
+      "place": "Section 6, Words you’ve met before",
+      "issue": "СУМ-20 (slovnyk.me mirror, А² senses I–II) defines the standard Ukrainian conjunction 'а' as contrastive/adversative ('але, проте, тоді як', i.e. 'and / whereas / but'), whereas plain additive use equal to 'і' (sense V) is marked dialectal. Because 'а' never appears in a sentence in Lesson 7 and 'і' is absent from the list, glossing 'а' solely as 'and' misleads a beginner into concluding that 'а' is interchangeable with 'і' for plain additive 'and'.",
+      "status": "declined",
+      "proof": "The list recalls words from earlier lessons and does not teach а. Lesson 2 teaches it as “usually “and”, sometimes “but”” and says there that “Mum and Dad” needs a different word. Lesson 4 teaches і for that and adds а with не: «Це магази́н, а не банк.»"
     }
   ],
-  "sound_sha256": "sha256-b64:Mt3cHgnB18bEdRS2pnSGfVawdeI5GVMyaqK5GrPKmaU",
+  "sound_sha256": "sha256-b64:HoWJWY3oYuZ2ISUMabCO90AgAWEWeypxb2uliKBaFiY",
   "sound_check_run": {
-    "run_id": "9a72a569f7ab47ccadc1ec132b00ce04",
-    "runner": "lead1-snd07c"
+    "run_id": "4810119dfa7b410bbb6ad1ad7193ff47",
+    "runner": "lead9-s07"
   },
-  "response": "{\"fingerprint\": \"sha256-v2-b64:1_aK4M_Z1HlG95M8KezAgXOaFsIPWqY98Ei4cs-OTI4\", \"plan_sha256\": \"e99774ae0b5e942990cd2597615d8141e0546f7b53fdc32ee721959d85ee0bc3\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Part 1, point 1\", \"issue\": \"Section 1 (1. Across the street) — \\\"Street signs usually leave the stress mark off.\\\"\", \"quote\": \"Street signs usually leave the stress mark off.\"}, {\"place\": \"Part 1, point 2\", \"issue\": \"Section 2 (Exercise 3. Through the right door, Q1 & Q3) — Spatially inverted [ Right ] / [ Left ] buttons beneath left/right door images\", \"quote\": \"You’re outside. Which door takes you in?\"}, {\"place\": \"Part 1, point 3\", \"issue\": \"Section 2 (Exercise 4. Directions) — Four identical unnumbered, unlabelled blanks ([▶] ______) disconnected from the numbered floor plans\", \"quote\": \"Take the doors in order, 1 and 2 on the top plan, then 3 and 4 below.\"}, {\"place\": \"Part 2, point 2\", \"issue\": \"Exercise 6 (The voice) does not test Ukrainian as published, gives away Q2, contradicts its own spoken premise in Q3, and risks English intonation transfer.\", \"quote\": \"You can’t see the sign from the queue.\"}, {\"place\": \"Part 2, point 3\", \"issue\": \"Section 3’s \\\"On a door, Відчи́нено can stand alone.\\\" misleads the learner into thinking standalone Відчи́нено is limited to door signs.\", \"quote\": \"On a door, Відчи́нено can stand alone.\"}, {\"place\": \"Part 2, point 4\", \"issue\": \"Section 4’s \\\"The little word не in front of them tells you what you mustn’t do.\\\" misleads a beginner about both не and не + infinitive.\", \"quote\": \"The little word не in front of them tells you what you mustn’t do.\"}, {\"place\": \"Part 3, point 1\", \"issue\": \"Exercise 9, Q4 — lowercase так / ні at the start of a new dialogue turn/sentence\", \"quote\": \"так [correct] (feedback: Так confirms that the café is open.)\"}, {\"place\": \"Part 3, point 2\", \"issue\": \"Section 5 explanation — glossing ду́же solely as “very much”\", \"quote\": \"With ду́же (“very much”), a simple Дя́кую!\"}, {\"place\": \"Part 3, point 3\", \"issue\": \"Section 5 intro — location and timeline directly contradict the dialogue below\", \"quote\": \"The man in the apron walks round to the entrance.\"}, {\"place\": \"Part 3, point 5\", \"issue\": \"Exercise 10, Q1 feedback — omits the full Ukrainian model sentence, breaking the self-check\", \"quote\": \"вхід [correct] (feedback: Вхід is the way in.)\"}, {\"place\": \"Part 4, point 1\", \"issue\": \"Words you’ve met before: а | and misleads beginners into treating а as general \\\"and\\\"\", \"quote\": \"| а | and |\"}, {\"place\": \"Part 4, point 2\", \"issue\": \"On the notice board: пали́ти | to smoke, here on a sign creates a false sign-only split with кури́ти and hides the primary meaning \\\"to burn\\\"\", \"quote\": \"to smoke, here on a sign\"}, {\"place\": \"Part 4, point 3\", \"issue\": \"Words you’ve met before: ду́же | very much narrows a core adverb to one collocation and clashes with Lesson 5 and Lesson 8\", \"quote\": \"ду́же very much\"}], \"could\": [{\"place\": \"Part 2, point 1\", \"issue\": \"Disagree on MUST severity (downgrade to COULD): \\\"Your voice tells the listener whether you’re asking a question, making a statement or exclaiming.\\\" is clear plain English in context and teaches no wrong Ukrainian; only the standalone heading \\\"Exercise 6. The voice\\\" is awkward and collides weakly with linguistic \\\"voice\\\" (active/passive; voiced/voiceless from Lesson 4), so renaming it to \\\"Intonation\\\" or \\\"Tone of voice\\\" is a useful polish.\", \"quote\": \"Exercise 6. The voice\"}, {\"place\": \"Part 3, point 4\", \"issue\": \"Disagree on MUST severity (downgrade to COULD): the heading \\\"Exercise 10. Ask inside\\\" is inaccurate for Q1–Q2 (which occur outside at doors 1 and 2) and reads ambiguously in English like \\\"inquire within\\\", but each question explicitly states its location (\\\"At door 1\\\", \\\"At door 2\\\", \\\"Inside\\\") and no Ukrainian is mistaught, so this is a clarity polish rather than a blocking defect.\", \"quote\": \"Exercise 10. Ask inside\"}], \"about_plan\": [\"plan.md specifies the heading \\\"6 The voice\\\" and \\\"The voice and final mark\\\" rather than the plain adult term \\\"intonation\\\", which conflicts with the A1 standing decision to use plain, real grammar terms.\", \"plan.md states \\\"On the door Відчи́нено stands alone.\\\" in One point, seeding the same misleading sign-only restriction into Section 3 even though Exercise 6 immediately uses standalone Відчи́нено in speech.\", \"plan.md specifies the heading \\\"10 Ask inside\\\" even though Q1–Q2 take place outside at doors 1 and 2 and only Q3–Q4 happen inside.\", \"plan.md notes that Exercise 6 requires three spoken takes of Відчи́нено and leaves sound open until they pass, yet the published page dropped audio and turned Exercise 6 into an English-only pragmatics quiz.\"]}\n{\"fingerprint\": \"sha256-v2-b64:62nLgSgJAx1QGE5sEHdJnM4j_SLgB5oUmE-pPu2cu2M\", \"plan_sha256\": \"e99774ae0b5e942990cd2597615d8141e0546f7b53fdc32ee721959d85ee0bc3\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Part 4, Exercise 11 (A second street)\", \"issue\": \"The instruction tells learners to leave out stress marks and full stops for the two sentences (Це вхід., Це ви́хід.), while the on-screen keyboard on page-5.png also provides only lowercase keys (ц, к, е, н, х, і, в, а, р, о, д, с, м, и, т) with no capital Ц. Lowercase input is accepted by TypeWords, so the task works as intended, but also mentioning capitals would prevent beginners from looking for a capital Ц key.\", \"quote\": \"Leave out stress marks and full stops.\"}, {\"place\": \"Part 4, Section 6 (Signs to use)\", \"issue\": \"The spoken sentence Це вхід. (This is the entrance.) sits directly inside the Signs to use list alongside door and street signs; separating it as a spoken example or adjusting the subheading would match the list more accurately.\", \"quote\": \"- Це вхід. This is the entrance.\"}], \"about_plan\": [\"plan.md (unchanged SHA-256 e99774ae0b5e942990cd2597615d8141e0546f7b53fdc32ee721959d85ee0bc3) still specifies the pre-repair design and has not been synced with the revised page: Exercise 3 (Door A/B vs Left/Right), Exercise 4 (Quiz items vs FillIn), Section 3 (standalone Відчи́нено in speech as well as on a door), Exercise 6 (Which final mark? punctuation quiz vs audio-only The voice), Exercise 10 (Your turn at the café with one floor plan vs Ask inside), and Exercise 11 (two Це sentences and two signs vs four single-word dictations).\"]}\n{\"fingerprint\": \"sha256-v2-b64:tGMLjk9tf90DsPy2Ft7hW9oShfFxnUGfSgvfvQWagzE\", \"plan_sha256\": \"e99774ae0b5e942990cd2597615d8141e0546f7b53fdc32ee721959d85ee0bc3\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"3. Opening time > Exercise 6. Which final mark?\", \"issue\": \"Pairing all three contrasting sentence-intonation answers with the same two separate single-word buttons (auto-playing only the first word, in two different voices) gives no sentence intonation model for question, exclamation or statement and misleads a beginner told to say the line aloud; remove those two word buttons until three distinct same-speaker takes pass the sound run and a listener.\", \"quote\": \"Look at the final mark. Choose the line that fits each situation and say it aloud. / Кафе́ відчи́нено? / кафе́ / відчи́нено\"}, {\"place\": \"5. From the street to the table > Exercise 10. Your turn at the café (question 1)\", \"issue\": \"Removing the cue that the recording plays only the greeting leaves a misleading pairing: the learner chooses вхід as the final word, reads Try saying the whole line., and immediately hears only До́брий день! instead of the answer word or full line; tell the learner explicitly that the button plays the greeting.\", \"quote\": \"До́брий день! Це вхід? means “Hello! Is this the entrance?” Try saying the whole line. / До́брий день!\"}, {\"place\": \"6. Words for the next street > Signs to use\", \"issue\": \"Adding audio word cards for ви́хід, відчи́нено and зачи́нено while leaving them in the plain table directly above duplicates all three signs back-to-back, first without audio (it’s open, it’s closed) and immediately again with audio (open, closed); keep only вхід in the plain table (since its audio card is the full sentence Це вхід.) and list the three newly recorded signs once as audio cards with consistent glosses.\", \"quote\": \"ви́хід / відчи́нено / it’s open / зачи́нено / it’s closed\"}], \"could\": [\"6. Words for the next street > Exercise 11. A second street: now that all four dictation items have recordings (including Це ви́хід.), “Use the English prompts.” could say “Use the English prompts or play the recording.” so beginners know every item can be heard as well as read.\", \"2. Which door? > Exercise 3. Choose the door: entrance items play a full sentence in the computer-made voice (Це вхід.) while exit items now play a single word (ви́хід) in a human voice; the button labels accurately reflect what plays, though matching single-word sign recordings in one voice when available would make the door contrast more parallel.\", \"Voices and pictures & sound evidence: the credits clearly name the new source pages and state that two recordings were joined for “This is the exit.”; the four new recordings still await the sound run and a listener (especially stressed и in ви́хід, відчи́нено and зачи́нено and the join in Це ви́хід.), and this delta review checked the diff against the lesson source because no built HTML page was attached.\"], \"about_plan\": [\"The lesson plan still requires three distinct same-speaker takes (Відчи́нено. / Відчи́нено? / Відчи́нено!) verified without text by a listener for Exercise 6 and warns against reusing one recording across the three intentions; those takes remain missing, so Exercise 6 should stay without word-button audio until real intonation takes pass the sound run.\"]}\n{\"fingerprint\": \"sha256-v2-b64:EJdMEgA47inDc_nCEKcqbQOExzEtZA3WM1zO7IG5SA0\", \"plan_sha256\": \"e99774ae0b5e942990cd2597615d8141e0546f7b53fdc32ee721959d85ee0bc3\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Exercise 10, item 1: naming До́брий день! after \\\"just the greeting\\\" would make it even clearer to a beginner which part of the line plays.\"], \"about_plan\": [\"Exercises 3, 6 and 11 adapt the plan's listening and dictation tasks to pictures, final marks and English prompts while matched single-voice and continuous takes are unavailable; single-sign recordings were checked by the sound run and cannot be heard here.\"]}\n",
-  "response_sha256": "8cfc954b1d4c63926ce6d344b0ec42599409c8e9ccd4f78a56372b316077c94b",
+  "response": "{\"fingerprint\": \"sha256-v2-b64:I5qcZZuEYLQEuhs7pMUgC1LCcrLSW0_MWF3Rg8cnPr8\", \"plan_sha256\": \"4dda8a8682ba2253783e0b5c8fa2cdbe1608d302524064ce77fbe7f932fe070e\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Section 5, Exercise 10 (Your turn at the café), Question 3 (page-4.png)\", \"issue\": \"In page-4.png, a 42-pixel blank gap appears before 'ще' and a 10-pixel gap before the comma (the empty footprint of a missing inline audio pill, unlike the rendered play pills in Exercises 5 and 8), and no play button appears on the question before answering. Paired with 'which word do you hear?' (when the line only plays in feedback after answering), a beginner is led to think a word or audio button is missing or failed to load right before 'ще'.\", \"quote\": \"He points to the entrance and says they’re still closed. After ще, which word do you hear?\"}, {\"place\": \"Section 5, Exercise 9 (Two doors), Question 4\", \"issue\": \"The prompt omits the speaker transition ('He answers:' / 'The man replies:') between 'She asks if the café is open.' and the gapped reply '___, відчи́нено.'. Because Question 1 uses the same pattern for Mariia's own line ('Mariia asks if this is the entrance. Тут ___?'), this attributes the staff member's answer to Mariia's question and can mislead a beginner into concluding that 'Так, відчи́нено.' is how Mariia asks whether the café is open.\", \"quote\": \"The man has already turned the sign round the corner. Mariia can’t see it. She asks if the café is open. ___, відчи́нено.\"}, {\"place\": \"Section 6, Words you’ve met before\", \"issue\": \"СУМ-20 (slovnyk.me mirror, А² senses I–II) defines the standard Ukrainian conjunction 'а' as contrastive/adversative ('але, проте, тоді як', i.e. 'and / whereas / but'), whereas plain additive use equal to 'і' (sense V) is marked dialectal. Because 'а' never appears in a sentence in Lesson 7 and 'і' is absent from the list, glossing 'а' solely as 'and' misleads a beginner into concluding that 'а' is interchangeable with 'і' for plain additive 'and'.\", \"quote\": \"а and\"}], \"could\": [{\"place\": \"Section 6, Words you’ve met before\", \"issue\": \"'Будь ла́ска!' is taught with a new invitation sense ('Come on in!') in Section 5, used in the main conversation, and tested in Exercise 10 Question 4, yet it is omitted from Section 6's vocabulary list; meanwhile 'де', 'а', and 'ду́же' appear in the word list without occurring anywhere in the lesson.\", \"quote\": \"Words you’ve met before\"}, {\"place\": \"Section 2, Exercise 4 (Here or there?) (page-2.png)\", \"issue\": \"The red play buttons appear beside the 'тут' and 'там' options before the learner chooses; although the instruction warns that 'The play button gives the answer', revealing the audio only after answering would prevent accidental spoilers.\", \"quote\": \"Say “here” or “there” in Ukrainian, then fill the gap. The play button gives the answer.\"}, {\"place\": \"Section 4, Inside the café\", \"issue\": \"To ask a friend to stop smoking, Ukrainian uses a different form of the same verb ('Не кури!' / 'Не куріть!'), so 'a different form' or 'different phrasing' would be more accurate than 'different words' without adding grammar jargon.\", \"quote\": \"You’d use different words to ask a friend to stop.\"}, {\"place\": \"Section 6, Words you’ve met before\", \"issue\": \"Glossing 'це' as 'this (this is / it is)' would match how learners actively use it in Lesson 7's sentences ('Це борщ.', 'Це вхід.', Exercise 11) as well as 'Що це?'.\", \"quote\": \"це this\"}], \"about_plan\": [{\"place\": \"Exercise 2 (Where is the stress?)\", \"issue\": \"The plan schedules only four final-stressed international words (телефон, ресторан, метро, туалет) immediately after Section 1 states that all five words in the list take final-syllable stress; omitting 'фо́то' (first-syllable stress) lets a learner pick the last vowel on every item without listening.\"}, {\"place\": \"Words section of plan.md\", \"issue\": \"The plan schedules 'де', 'а', and 'ду́же' to return in Lesson 7 without using any of them in the texts, dialogues, or exercises (noting this only for 'ду́же' and 'а', not 'де'), and omits 'будь ла́ска' from the Words section even though Section 5 introduces its new invitation use ('Come on in!').\"}]}\n{\"fingerprint\": \"sha256-v2-b64:8yBHMIPhmCBFeoTkcgffaRat-XnheJpi1goXvDTRWSI\", \"plan_sha256\": \"4dda8a8682ba2253783e0b5c8fa2cdbe1608d302524064ce77fbe7f932fe070e\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}",
+  "response_sha256": "bd207aa87c31321f439d3ea235149c163362923bb747109625aa46d5f33dfd42",
   "verdicts": {
-    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14797#issuecomment-8117737125",
-    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14797#issuecomment-8119346186"
+    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14987#issuecomment-8185233496",
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14987#issuecomment-8186031266"
   },
-  "must_count": 16,
-  "before_fingerprint": "sha256-v2-b64:1_aK4M_Z1HlG95M8KezAgXOaFsIPWqY98Ei4cs-OTI4",
+  "must_count": 3,
+  "before_fingerprint": "sha256-v2-b64:I5qcZZuEYLQEuhs7pMUgC1LCcrLSW0_MWF3Rg8cnPr8",
   "writer": "gpt-6.3-astra",
   "editor": "claude-opus-5-6",
   "reviewer": "gemini-4-neon",
-  "recorded_at": "2026-12-27T11:36:56Z",
+  "recorded_at": "2026-12-29T14:04:46Z",
   "step_timestamps": {
     "sources": "2026-12-24T23:38:03Z",
     "plan": "2026-12-27T00:38:56Z",
-    "write": "2026-12-27T01:59:42Z",
-    "edit": "2026-12-27T03:38:30Z",
-    "teacher_read": "2026-12-27T03:49:32Z",
-    "teacher_repairs": "2026-12-27T08:50:50Z",
-    "teacher_reread": "2026-12-27T10:13:07Z",
-    "auto_checks": "2026-12-27T11:34:29Z",
-    "ukrainian_check": "2026-12-27T10:12:35Z",
-    "final_read": "2026-12-27T11:35:44Z",
-    "publish": "2026-12-27T11:36:56Z"
-  }
+    "write": "2026-12-28T07:06:52Z",
+    "edit": "2026-12-28T16:37:10Z",
+    "ukrainian_check": "2026-12-29T12:19:04Z",
+    "teacher_read": "2026-12-29T12:06:09Z",
+    "teacher_repairs": "2026-12-29T12:13:27Z",
+    "teacher_reread": "2026-12-29T12:18:06Z",
+    "final_read": "2026-12-29T12:49:53Z",
+    "sound": "2026-12-29T12:39:27Z",
+    "auto_checks": "2026-12-29T14:04:45Z",
+    "publish": "2026-12-29T14:04:46Z"
+  },
+  "task": [
+    "lead9-teach-l07",
+    "lead9-teach-l07b"
+  ]
 }
