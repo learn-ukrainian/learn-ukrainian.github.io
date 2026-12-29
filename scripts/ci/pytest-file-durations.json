@@ -39,7 +39,6 @@
   "tests/api/test_empty_host_alarm.py": 1.091,
   "tests/api/test_epics_registry_seed.py": 2.385,
   "tests/api/test_epics_router.py": 6.172,
-  "tests/api/test_fleet_workers.py": 4.972,
   "tests/api/test_fleet_workers_unmocked.py": 0.441,
   "tests/api/test_hramatka_cache.py": 0.274,
   "tests/api/test_hramatka_generator.py": 0.454,
