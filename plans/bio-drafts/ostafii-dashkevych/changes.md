@@ -93,3 +93,7 @@ Gemini compared each statement of the page with its cited source. Claude Opus 5.
 Remarks about how the page was made are gone from the page.
 
 Gemini's review of the page added spelling: the chronicler is «Бельський» (Правопис 2019, § 144), and «пів сотні» is two words (§ 36). The English news note now names Dashkevych.
+
+## One link replaced, 28 December 2026
+
+- «Куди поїхати», Канів: the site of the Shevchenko reserve now advertises casinos. The link leads to its archived copy of 16 June 2024. No word of the page changed.

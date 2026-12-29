@@ -61,9 +61,9 @@ that authored a commit on the branch.
 Because the fleet has three frontier families (Anthropic, OpenAI, Google), plan the branch's authors before dispatching
 the collector:
 
-1. **Cap write commits on the branch at two families.** Collector, first writer, second writer, and any repair editor
-   together must use **at most two** model families so that the third family stays completely clean for the independent
-   review of record.
+1. **Cap write commits on the branch at two families.** Collector, first writer, second writer, any repair editor or
+   page worker, and whoever makes the publication commit (`"published": true` and `series.json`) together must use
+   **at most two** model families so that the third family stays completely clean for the independent review of record.
 2. **Keep the two writers in different families.** As [How One Biography Is Made](../bio-epic/how-history-and-biographies-were-made.md#how-one-biography-is-made)
    requires, the first writer and second writer come from different families.
 3. **Never add a commit from the third family before review.** If all three families commit on the branch, no independent
@@ -77,6 +77,7 @@ Example family plan for one page:
 | First writer (commits) | Family B | `gpt-6.3-astra` |
 | Second writer (commits) | Family A | `claude-opus-5-6` |
 | Repair editor (commits) | Family A or B | `claude-opus-5-6` or `gpt-6.2-sol` |
+| Page worker and publication commit (commits) | Family A or B | `claude-opus-5-6` or `gpt-6.2-sol` |
 | Ukrainian reviewer of record (read-only) | Family C | `gemini-4-neon-high` |
 
 The two independent source-claim checkers of `source_check` are read-only (they make no commits) and follow
