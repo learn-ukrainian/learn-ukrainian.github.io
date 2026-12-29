@@ -105,3 +105,13 @@ This section wins over the ones above. The owner of the course chose the scenes 
 
 - «А це хто?» and exercise 10 (Хто це?) show two orders of the same words. The page says when Andrii uses the first one. No rule beyond that.
 - The sounds of the two new scenes are recorded separately and come with the next change of this lesson.
+
+### After the first readings of edition 1.1
+
+| Place | Before | Now | Why |
+| --- | --- | --- | --- |
+| Section 3, “Where the pen leaves the paper” | Print and italics stood “beside the handwritten forms below”. | “The cards below show how to write them by hand.” | The cards have the printed pair only. The italics stand in the sentence itself. |
+
+- The join of ф and о stays, words and drawing. The drawn line lifts off, starts at the foot of the right oval, meets о above the middle of its left side and runs on over the top.
+- The rows of exercise 10 stay without numbers. A number in the row would be read as part of the question, and its recording says only «хто» or «що». The instruction names the pictures 1 to 4 in order.
+- ось stays under “Words you’ve met before”. Lesson 4 teaches it.

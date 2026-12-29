@@ -345,7 +345,7 @@ export const lesson: Lesson = {
         { heading: 'Where the pen leaves the paper' },
         { scene: nameLabel },
         { p: 'In **ім’я** the pen comes off the paper after **м**. The apostrophe is a short mark above the middle line. The **я** starts afresh. On an ordinary label there’s no stress mark.' },
-        { p: 'Here are the same three pairs in print (**Щ щ**, **Ф ф**, **Ґ ґ**) and italics (*Щ щ*, *Ф ф*, *Ґ ґ*) beside the handwritten forms below. In **що**, **фото** and **ґудзик** the red ring shows where the first letter joins the next one. The ring stays off the label.' },
+        { p: 'Here are the same three pairs in print (**Щ щ**, **Ф ф**, **Ґ ґ**) and italics (*Щ щ*, *Ф ф*, *Ґ ґ*). The cards below show how to write them by hand. In **що**, **фото** and **ґудзик** the red ring shows where the first letter joins the next one. The ring stays off the label.' },
         { guide: { letters: letterGuides('Щ', 'Ф', 'Ґ'), words: ['що', 'фото', 'ґудзик'] } },
         { exercise: { kind: 'handwriting', name: 'On a spare label', guided: true, instruction: 'Trace the letters and words, then copy the last word on a fresh line.',
           lines: ['Щ щ', 'Ф ф', 'Ґ ґ', 'що', 'ґудзик', 'фото'], copy: 'фото', sounds: [sound('shcho'), sound('gudzyk')] } },
