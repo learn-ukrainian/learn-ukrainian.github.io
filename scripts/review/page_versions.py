@@ -772,6 +772,154 @@ def _check_restored_inputs(root: Path, page: str, former: dict[str, Any], ref: s
     return meta
 
 
+LINK_REPAIRS = Path("plans/link-repairs")
+
+
+def _link_repair_content_path(page: str) -> str:
+    if not PAGE.fullmatch(page):
+        raise ValueError(f"unsupported link repair page {page!r}")
+    kind, slug = page.split("/")
+    if kind == "bio":
+        return f"site/src/data/bio/entries/{slug}/entry.json"
+    if kind == "hist":
+        return f"site/src/data/history/lessons/{slug}/lesson.json"
+    if kind == "a1":
+        return f"site/src/data/a1/lessons/{slug}/lesson.ts"
+    raise ValueError(f"unsupported link repair page {page!r}")
+
+
+def _link_repair_only_between(
+    root: Path,
+    page: str,
+    prior_ref: str,
+    prior_sha: str,
+    current_sha: str,
+    repairs: list[dict[str, Any]],
+    *,
+    current: tuple[dict[str, Any], dict[str, bytes]] | None = None,
+) -> bool:
+    """True only when every change from prior_ref to current is a receipt-matched outside-link repair."""
+    from lu_machinery.api import page_life
+    from lu_machinery.ops import page_proof
+
+    if not repairs or repairs[-1]["after_sha256"] != current_sha or prior_sha == current_sha:
+        return False
+    start_idx = next((i for i, r in enumerate(repairs) if r["before_sha256"] == prior_sha), None)
+    if start_idx is None:
+        return False
+    expected = page_proof._composed_link_changes(repairs[start_idx:])
+    if not expected:
+        return False
+    content_rel = _link_repair_content_path(page)
+    prior_meta, prior_blobs = _snapshot(root, page, prior_ref)
+    if prior_meta["sha256"] != prior_sha:
+        return False
+    cur_meta, cur_blobs = _snapshot(root, page) if current is None else current
+    if cur_meta["sha256"] != current_sha:
+        return False
+    roots = directories(root, page)
+    prior_own = {p: h for p, h in prior_meta["files"].items() if any(f in Path(p).parents for f in roots)}
+    cur_own = {p: h for p, h in cur_meta["files"].items() if any(f in Path(p).parents for f in roots)}
+    if {p: h for p, h in prior_own.items() if p != content_rel} != {
+        p: h for p, h in cur_own.items() if p != content_rel
+    }:
+        return False
+    if content_rel not in prior_own or content_rel not in cur_own:
+        return False
+    prior_raw = prior_blobs[prior_own[content_rel]]
+    cur_raw = cur_blobs[cur_own[content_rel]]
+    return page_life._only_listed_outside_links_changed(
+        prior_raw.decode("utf-8"), cur_raw.decode("utf-8"), expected
+    )
+
+
+def _read_link_repairs(root: Path, page: str, ref: str | None = None) -> list[dict[str, Any]]:
+    from lu_machinery.ops import page_proof
+
+    if not PAGE.fullmatch(page):
+        raise ValueError(f"unsupported link repair page {page!r}")
+    rel = LINK_REPAIRS / f"{page}.json"
+    if ref:
+        listed = _git(root, "ls-tree", "--end-of-options", ref, "--", str(rel))
+        if not listed:
+            return []
+        if not listed.startswith(b"100644 blob "):
+            raise ValueError("unsupported link repair receipt")
+        raw = _git(root, "show", f"{ref}:{rel}")
+    else:
+        target = _path(root, rel)
+        if not target.is_file():
+            return []
+        raw = target.read_bytes()
+    return page_proof.parse_link_repairs(page, raw) or []
+
+
+def _is_link_repair_transition(
+    root: Path, page: str, record: dict[str, Any], old: dict[str, Any] | None, ref: str
+) -> bool:
+    if old is None:
+        return False
+    row, before = record["selected"], old["selected"]
+    if (
+        row["sha256"] == before["sha256"]
+        or row["version"] != before["version"]
+        or row["version"].startswith("draft of ")
+        or row.get("proof") != before.get("proof")
+        or record["kept"] != old["kept"]
+    ):
+        return False
+    try:
+        prior_repairs = _read_link_repairs(root, page, ref)
+        cur_repairs = _read_link_repairs(root, page)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+    if len(cur_repairs) <= len(prior_repairs) or cur_repairs[: len(prior_repairs)] != prior_repairs:
+        return False
+    if row["date"] != cur_repairs[-1]["date"] or row["date"] < before["date"]:
+        return False
+    try:
+        return _link_repair_only_between(root, page, ref, before["sha256"], row["sha256"], cur_repairs)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+
+
+def _bound_after_link_repair(
+    root: Path,
+    row: dict[str, Any],
+    bundle: dict[str, Any],
+    blobs: dict[str, bytes] | None = None,
+) -> bool:
+    head = row.get("proof", {}).get("head")
+    if not isinstance(head, str) or not re.fullmatch(r"[a-f0-9]{40}", head) or bundle.get("baseline") is not None:
+        return False
+    page = bundle["page"]
+    try:
+        content_rel = _link_repair_content_path(page)
+        repairs = _read_link_repairs(root, page)
+        if not repairs:
+            return False
+        proved, _ = _snapshot(root, page, head)
+        if not _bound(root, row, proved) or proved["baseline"] is not None:
+            return False
+        if bundle["sha256"] == proved["sha256"]:
+            return False
+        if content_rel not in proved["files"] or content_rel not in bundle["files"]:
+            return False
+        restored = {
+            **bundle,
+            "sha256": proved["sha256"],
+            "files": {**bundle["files"], content_rel: proved["files"][content_rel]},
+        }
+        if not _bound(root, row, restored):
+            return False
+        current = None if blobs is None else (bundle, blobs)
+        return _link_repair_only_between(
+            root, page, head, proved["sha256"], bundle["sha256"], repairs, current=current
+        )
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+
+
 def _bound(root: Path, row: dict[str, Any], bundle: dict[str, Any]) -> bool:
     """Older releases bound the owner receipt. Keep checking those exact bytes after a workflow change."""
     expected = row.get("proof", {}).get("inputs_sha256")
@@ -793,9 +941,13 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
     pending = row["version"].startswith("draft of ")
     was_pending = before.get("version", "").startswith("draft of ")
     if not pending and row["version"] != "0.9":
-        bundle, _ = _snapshot(root, page)
-        if not _bound(root, row, bundle) or bundle["baseline"] is not None:
+        bundle, blobs = _snapshot(root, page)
+        if bundle["baseline"] is not None or (
+            not _bound(root, row, bundle) and not _bound_after_link_repair(root, row, bundle, blobs)
+        ):
             raise ValueError("missing proof or changed release inputs")
+    if changed and _is_link_repair_transition(root, page, record, old, ref):
+        return False
     if restore:
         if restore["state"] != "former" or _selected(restore) != (
             public_edition(page, record) if _first_lesson(page, restore) else row
@@ -824,8 +976,13 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
     if record["kept"][: len(kept)] != kept or any(r["state"] != "waiting" for r in record["kept"][len(kept) :]):
         raise ValueError("history changed without an exact exchange")
     for item in record["kept"]:
-        meta, _ = _load(root, page, item["sha256"], item.get("bundle_sha256"))
-        proved = _live(page) in meta["files"] if _first_lesson(page, item) else _bound(root, item, meta)
+        meta, content = _load(root, page, item["sha256"], item.get("bundle_sha256"))
+        blobs = {meta["files"][str(path)]: data for path, data in content.items()}
+        proved = (
+            _live(page) in meta["files"]
+            if _first_lesson(page, item)
+            else (_bound(root, item, meta) or _bound_after_link_repair(root, item, meta, blobs))
+        )
         if item["version"] != "0.9" and not proved:
             raise ValueError("unbound proof on kept release")
     if restore:

@@ -1143,3 +1143,503 @@ def test_the_publisher_refuses_a_first_lesson_without_its_own_accepted_proof(
     proved, refusal = page_proof.publication(None, tmp_path, {})
     assert proved is None and refusal and refusal.startswith(page), refusal
     assert [result["verdict"] for result in saved] != ["proved"]
+
+
+def _link_repair_fixture(tmp_path: Path) -> tuple[Path, Path, str, dict[str, str], str]:
+    """Create a promoted bio/story page with an outside link, an inside link and a bound final reading."""
+    old_url = "https://pmu.in.ua/old-museum"
+    _write(tmp_path / "plans/workflow/life.json", (versions.ROOT / "plans/workflow/life.json").read_text())
+    entry_path = tmp_path / "site/src/data/bio/entries/story/entry.json"
+    _write(
+        entry_path,
+        json.dumps({
+            "published": True,
+            "sources": [
+                {
+                    "body": [
+                        f'Про музей: <a href="{old_url}">Коврай</a> та '
+                        '<a href="https://learn-ukrainian.github.io/bio/before/">Попередній</a>.'
+                    ]
+                }
+            ],
+        }),
+    )
+    _write(
+        tmp_path / "plans/teacher-reads/bio/story.json",
+        json.dumps({"page": "bio/story", "verdicts": {"final_read": "https://github.com/o/r/pull/1#issuecomment-1"}}),
+    )
+    for shared in (
+        "site/src/trail-post/shell/TrailPostShell.astro",
+        "site/src/trail-post/shell/StoryReader.astro",
+        "site/src/data/bio/series.json",
+        "site/src/data/bio/people.json",
+        "site/src/data/bio/timeline.json",
+    ):
+        _write(tmp_path / shared, "{}")
+    before_sha = versions.fingerprint(tmp_path, "bio/story")
+    base_bundle, _ = versions._snapshot(tmp_path, "bio/story")
+    _record(tmp_path, "bio/story")
+    base_commit = _commit(tmp_path, "Initial 0.9", "2026-12-26")
+
+    idx_file = tmp_path / versions.INDEX / "bio/story/index.json"
+    proof_block = {
+        "head": base_commit,
+        "sha256": "b" * 64,
+        "inputs_sha256": versions._binding(base_bundle),
+    }
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": "bio/story",
+            "selected": {
+                "version": "1.0",
+                "date": "2026-12-26",
+                "change": "First release.",
+                "sha256": before_sha,
+                "proof": proof_block,
+            },
+            "kept": [],
+        }),
+    )
+    v1_commit = _commit(tmp_path, "Promote 1.0", "2026-12-26")
+    return entry_path, idx_file, before_sha, proof_block, v1_commit
+
+
+def test_outside_link_repair_keeps_version_without_draft_on_0_9_and_1_0(tmp_path: Path) -> None:
+    """An outside-link repair with a valid receipt keeps 0.9 or 1.0 without archiving or creating a draft."""
+    old_url_1 = "https://pmu.in.ua/old-museum"
+    new_url_1 = "https://web.archive.org/web/20240501120000/https://pmu.in.ua/old-museum"
+    old_url_2 = "https://museum.example.org/second"
+    new_url_2 = "https://web.archive.org/web/20240601120000/https://museum.example.org/second"
+    _write(
+        tmp_path / "plans/workflow/life.json",
+        json.dumps({
+            "schema": "page-workflow.v1",
+            "kind": "life",
+            "title": "Lives",
+            "url_template": "/bio/{slug}/",
+            "pages": {
+                "page_file": "site/src/data/bio/entries/{slug}/entry.json",
+                "title_field": "title",
+                "published_field": "published",
+                "discovery": ["site/src/data/bio/entries/{slug}/entry.json"],
+            },
+            "steps": [
+                {
+                    "id": "publish",
+                    "title": "Publish",
+                    "required_for_publish": True,
+                    "needs": [],
+                    "proof": {
+                        "kind": "json_field",
+                        "path": "site/src/data/bio/entries/{slug}/entry.json",
+                        "field": "published",
+                        "equals": True,
+                    },
+                }
+            ],
+        }),
+    )
+    entry_path = tmp_path / "site/src/data/bio/entries/story/entry.json"
+    _write(
+        entry_path,
+        json.dumps({
+            "published": True,
+            "sources": [{"body": [f'<a href="{old_url_1}">Коврай</a> і <a href="{old_url_2}">Архів</a>.']}],
+        }),
+    )
+    for shared in (
+        "site/src/trail-post/shell/TrailPostShell.astro",
+        "site/src/trail-post/shell/StoryReader.astro",
+        "site/src/data/bio/series.json",
+        "site/src/data/bio/people.json",
+        "site/src/data/bio/timeline.json",
+    ):
+        _write(tmp_path / shared, "{}")
+    sha_0 = versions.fingerprint(tmp_path, "bio/story")
+    idx_file = _record(tmp_path, "bio/story")
+    base_commit = _commit(tmp_path, "Initial 0.9", "2026-12-26")
+
+    # 1) Outside-link repair on 0.9 keeps 0.9 without archiving or becoming a draft.
+    _write(
+        entry_path,
+        json.dumps({
+            "published": True,
+            "sources": [{"body": [f'<a href="{new_url_1}">Коврай</a> і <a href="{old_url_2}">Архів</a>.']}],
+        }),
+    )
+    sha_1 = versions.fingerprint(tmp_path, "bio/story")
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": "bio/story",
+            "selected": {
+                "version": "0.9",
+                "date": "2026-12-27",
+                "change": "Replaced first hijacked link.",
+                "sha256": sha_1,
+            },
+            "kept": [],
+        }),
+    )
+    repair_1 = {
+        "date": "2026-12-27",
+        "before_sha256": sha_0,
+        "after_sha256": sha_1,
+        "links": [{"old": old_url_1, "new": new_url_1, "reason": "Hijacked by spam."}],
+    }
+    receipt_file = tmp_path / "plans/link-repairs/bio/story.json"
+    _write(receipt_file, json.dumps({"schema": "link-repairs.v1", "page": "bio/story", "repairs": [repair_1]}))
+    assert versions.check(tmp_path, base_commit) == ([], 1)
+    repaired_09_commit = _commit(tmp_path, "Repair outside link on 0.9", "2026-12-27")
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+
+    # 2) Promote to 1.0, then repair a second outside link: keeps 1.0 and proof without draft of 1.1.
+    _write(
+        tmp_path / "plans/teacher-reads/bio/story.json",
+        json.dumps({"page": "bio/story", "verdicts": {"final_read": "https://github.com/o/r/pull/1#issuecomment-1"}}),
+    )
+    v1_bundle, _ = versions._snapshot(tmp_path, "bio/story")
+    proof_commit = _commit(tmp_path, "Record final reading", "2026-12-27")
+    proof_block = {
+        "head": proof_commit,
+        "sha256": "b" * 64,
+        "inputs_sha256": versions._binding(v1_bundle),
+    }
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": "bio/story",
+            "selected": {
+                "version": "1.0",
+                "date": "2026-12-27",
+                "change": "First release.",
+                "sha256": sha_1,
+                "proof": proof_block,
+            },
+            "kept": [],
+        }),
+    )
+    v1_commit = _commit(tmp_path, "Promote 1.0", "2026-12-27")
+    assert versions.check(tmp_path, repaired_09_commit, publication=True) == ([], 1)
+
+    _write(
+        entry_path,
+        json.dumps({
+            "published": True,
+            "sources": [{"body": [f'<a href="{new_url_1}">Коврай</a> і <a href="{new_url_2}">Архів</a>.']}],
+        }),
+    )
+    sha_2 = versions.fingerprint(tmp_path, "bio/story")
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": "bio/story",
+            "selected": {
+                "version": "1.0",
+                "date": "2026-12-28",
+                "change": "Replaced second dead link.",
+                "sha256": sha_2,
+                "proof": proof_block,
+            },
+            "kept": [],
+        }),
+    )
+    repair_2 = {
+        "date": "2026-12-28",
+        "before_sha256": sha_1,
+        "after_sha256": sha_2,
+        "links": [{"old": old_url_2, "new": new_url_2, "reason": "Returned 404."}],
+    }
+    _write(receipt_file, json.dumps({"schema": "link-repairs.v1", "page": "bio/story", "repairs": [repair_1, repair_2]}))
+    assert versions.check(tmp_path, v1_commit) == ([], 1)
+    _commit(tmp_path, "Repair outside link on 1.0", "2026-12-28")
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 1)
+
+
+@pytest.mark.parametrize(
+    "fault",
+    ["changed_letter", "changed_link_text", "changed_inside_link", "broken_receipt_chain", "tampered_proof"],
+)
+def test_outside_link_repair_refuses_text_inside_link_chain_and_proof_tampering(tmp_path: Path, fault: str) -> None:
+    """Loosening the link-repair check must fail for text edits, inside links, broken chains and proof edits."""
+    old_url = "https://pmu.in.ua/old-museum"
+    new_url = "https://web.archive.org/web/20240501120000/https://pmu.in.ua/old-museum"
+    inside_old = "https://learn-ukrainian.github.io/bio/before/"
+    inside_new = "https://learn-ukrainian.github.io/bio/other/"
+    entry_path, idx_file, before_sha, proof_block, v1_commit = _link_repair_fixture(tmp_path)
+
+    body = f'Про музей: <a href="{new_url}">Коврай</a> та <a href="{inside_old}">Попередній</a>.'
+    if fault == "changed_letter":
+        body = f'Про музєй: <a href="{new_url}">Коврай</a> та <a href="{inside_old}">Попередній</a>.'
+    elif fault == "changed_link_text":
+        body = f'Про музей: <a href="{new_url}">Коврай!</a> та <a href="{inside_old}">Попередній</a>.'
+    elif fault == "changed_inside_link":
+        body = f'Про музей: <a href="{new_url}">Коврай</a> та <a href="{inside_new}">Попередній</a>.'
+    _write(entry_path, json.dumps({"published": True, "sources": [{"body": [body]}]}))
+    if fault == "tampered_proof":
+        _write(
+            tmp_path / "plans/teacher-reads/bio/story.json",
+            json.dumps({"page": "bio/story", "verdicts": {"final_read": "https://github.com/o/r/pull/9#issuecomment-9"}}),
+        )
+    after_sha = versions.fingerprint(tmp_path, "bio/story")
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": "bio/story",
+            "selected": {
+                "version": "1.0",
+                "date": "2026-12-28",
+                "change": "Replaced hijacked link.",
+                "sha256": after_sha,
+                "proof": proof_block,
+            },
+            "kept": [],
+        }),
+    )
+    links = [{"old": old_url, "new": new_url, "reason": "Hijacked by spam."}]
+    repairs = [
+        {
+            "date": "2026-12-28",
+            "before_sha256": before_sha,
+            "after_sha256": after_sha,
+            "links": links,
+        }
+    ]
+    if fault == "broken_receipt_chain":
+        repairs = [
+            {
+                "date": "2026-12-27",
+                "before_sha256": before_sha,
+                "after_sha256": "c" * 64,
+                "links": links,
+            },
+            {
+                "date": "2026-12-28",
+                "before_sha256": "d" * 64,
+                "after_sha256": after_sha,
+                "links": links,
+            },
+        ]
+    receipt_path = tmp_path / "plans/link-repairs/bio/story.json"
+    _write(receipt_path, json.dumps({"schema": "link-repairs.v1", "page": "bio/story", "repairs": repairs}))
+    assert versions.check(tmp_path, v1_commit)[0]
+    if fault == "changed_inside_link":
+        repairs[0]["links"].append({"old": inside_old, "new": inside_new, "reason": "Changed internal link."})
+        _write(receipt_path, json.dumps({"schema": "link-repairs.v1", "page": "bio/story", "repairs": repairs}))
+        assert versions.check(tmp_path, v1_commit)[0]
+    if fault == "tampered_proof":
+        _commit(tmp_path, "Tampered proof with link repair", "2026-12-28")
+        assert versions.check(tmp_path, "HEAD", publication=True)[0]
+
+
+def test_outside_link_repair_and_promotion_do_not_disturb_each_other(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A link repair and a #15060 promotion across unrelated catalog edits must not disturb each other."""
+    from lu_machinery.api import page_history
+
+    old_url_1 = "https://pmu.in.ua/old-museum"
+    new_url_1 = "https://web.archive.org/web/20240501120000/https://pmu.in.ua/old-museum"
+    old_url_2 = "https://museum.example.org/second"
+    new_url_2 = "https://web.archive.org/web/20240601120000/https://museum.example.org/second"
+    page = "bio/story"
+    _proved_story(tmp_path, monkeypatch)
+    rec_path = versions.teacher.record_path(page, tmp_path)
+    rec_data = json.loads(rec_path.read_bytes())
+    rec_data["verdicts"] = {"final_read": "https://github.com/unit/public/pull/42#issuecomment-1"}
+    _write(rec_path, json.dumps(rec_data))
+    entry_path = tmp_path / "site/src/data/bio/entries/story/entry.json"
+    entry = json.loads(entry_path.read_bytes())
+    entry["sources"] = [{"body": [f'<a href="{old_url_1}">Коврай</a> і <a href="{old_url_2}">Архів</a>.']}]
+    _write(entry_path, json.dumps(entry))
+    sha_0 = versions.fingerprint(tmp_path, page)
+    for other in ("bio/before", "bio/after", "bio/last"):
+        _record(tmp_path, other)
+    idx_file = _record(tmp_path, page)
+    base_commit = _commit(tmp_path, "Initial 0.9 with links", "2026-12-26")
+
+    # 1) Repair outside link 1 while at 0.9.
+    entry["sources"] = [{"body": [f'<a href="{new_url_1}">Коврай</a> і <a href="{old_url_2}">Архів</a>.']}]
+    _write(entry_path, json.dumps(entry))
+    sha_1 = versions.fingerprint(tmp_path, page)
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": page,
+            "selected": {
+                "version": "0.9",
+                "date": "2026-12-27",
+                "change": "Replaced first hijacked link.",
+                "sha256": sha_1,
+            },
+            "kept": [],
+        }),
+    )
+    repair_1 = {
+        "date": "2026-12-27",
+        "before_sha256": sha_0,
+        "after_sha256": sha_1,
+        "links": [{"old": old_url_1, "new": new_url_1, "reason": "Hijacked by spam."}],
+    }
+    receipt_file = tmp_path / "plans/link-repairs/bio/story.json"
+    _write(receipt_file, json.dumps({"schema": "link-repairs.v1", "page": page, "repairs": [repair_1]}))
+    assert versions.check(tmp_path, base_commit) == ([], 4)
+    repaired_09 = _commit(tmp_path, "Repair first link on 0.9", "2026-12-27")
+
+    # 2) Promote to 1.0 across an unrelated life's timeline edit (#15060).
+    workflow = json.loads((tmp_path / "plans/workflow/life.json").read_bytes())
+    result, _ = _published(workflow, repaired_09)
+    monkeypatch.setattr(page_history, "read", lambda *_: {"publication": result})
+    timeline = tmp_path / "site/src/data/bio/timeline.json"
+    timeline_data = json.loads(timeline.read_bytes())
+    timeline_data["dates"][0]["source"] = "https://example.org/other-life-updated"
+    _write(timeline, json.dumps(timeline_data))
+    versions.prepare(tmp_path, page, "correction", "First reading.")
+    promoted = versions._index(tmp_path, page)["selected"]
+    assert promoted["version"] == "1.0" and promoted["proof"]["head"] == repaired_09
+    assert versions.check(tmp_path, repaired_09, publication=True) == ([], 4)
+    v1_commit = _commit(tmp_path, "Promote 1.0 across unrelated catalog edit", promoted["date"])
+
+    # 3) Repair outside link 2 after promotion: keeps 1.0 and proof without draft of 1.1.
+    repair_day = promoted["date"]
+    entry["sources"] = [{"body": [f'<a href="{new_url_1}">Коврай</a> і <a href="{new_url_2}">Архів</a>.']}]
+    _write(entry_path, json.dumps(entry))
+    sha_2 = versions.fingerprint(tmp_path, page)
+    _write(
+        idx_file,
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": page,
+            "selected": {
+                "version": "1.0",
+                "date": repair_day,
+                "change": "Replaced second dead link.",
+                "sha256": sha_2,
+                "proof": promoted["proof"],
+            },
+            "kept": [],
+        }),
+    )
+    repair_2 = {
+        "date": repair_day,
+        "before_sha256": sha_1,
+        "after_sha256": sha_2,
+        "links": [{"old": old_url_2, "new": new_url_2, "reason": "Returned 404."}],
+    }
+    _write(receipt_file, json.dumps({"schema": "link-repairs.v1", "page": page, "repairs": [repair_1, repair_2]}))
+    assert versions.check(tmp_path, v1_commit) == ([], 4)
+    _commit(tmp_path, "Repair second link on 1.0", repair_day)
+    assert versions.check(tmp_path, "HEAD", publication=True) == ([], 4)
+
+    # 4) A subsequent real edit archives the link-repaired 1.0 cleanly into kept.
+    entry["title"] = "Story revised"
+    _write(entry_path, json.dumps(entry))
+    versions.prepare(tmp_path, page, "draft", "Expanded the story.")
+    record = versions._index(tmp_path, page)
+    assert record["selected"]["version"] == "draft of 1.1"
+    assert record["kept"][0]["version"] == "1.0"
+    assert versions.check(tmp_path, "HEAD") == ([], 4)
+
+
+@pytest.mark.parametrize("unsupported", ["a2/lesson-01", "b1/lesson-01"])
+def test_outside_link_repair_refuses_unsupported_page_kinds_without_crashing_other_pages(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, unsupported: str
+) -> None:
+    """Pages outside bio, hist and a1 are refused by link repair without crashing checks for valid pages."""
+    with pytest.raises(ValueError, match="unsupported link repair page"):
+        versions._link_repair_content_path(unsupported)
+
+    _, _, before_sha, proof_block, v1_commit = _link_repair_fixture(tmp_path)
+    fake_old = {
+        "selected": {"version": "1.0", "date": "2026-12-26", "change": "Initial.", "sha256": before_sha, "proof": proof_block},
+        "kept": [],
+    }
+    fake_new = {
+        "selected": {"version": "1.0", "date": "2026-12-28", "change": "Repaired link.", "sha256": "e" * 64, "proof": proof_block},
+        "kept": [],
+    }
+    assert versions._is_link_repair_transition(tmp_path, unsupported, fake_new, fake_old, v1_commit) is False
+    assert (
+        versions._bound_after_link_repair(
+            tmp_path,
+            fake_new["selected"],
+            {"page": unsupported, "sha256": "e" * 64, "files": {}, "shared": {}, "baseline": None},
+        )
+        is False
+    )
+
+    # Even when check() encounters an A2/B1 page alongside a valid bio page, only the unsupported page fails.
+    monkeypatch.setattr(versions, "pages", lambda _root: [unsupported, "bio/story"])
+    errors, count = versions.check(tmp_path, v1_commit)
+    assert count == 2
+    assert len(errors) == 1 and errors[0].startswith(f"{unsupported}:")
+
+    # Even if PAGE and directories were widened to admit the kind, link repair refuses it without crashing bio/story.
+    kind, slug = unsupported.split("/")
+    other_file = tmp_path / f"site/src/data/{kind}/lessons/{slug}/lesson.ts"
+    old_url = "https://pmu.in.ua/old-museum"
+    new_url = "https://web.archive.org/web/20240501120000/https://pmu.in.ua/old-museum"
+    _write(other_file, f'<a href="{old_url}">Link</a>')
+    _write(
+        tmp_path / f"plans/workflow/{kind}.json",
+        json.dumps({
+            "schema": "page-workflow.v1",
+            "kind": kind,
+            "title": kind.upper(),
+            "url_template": f"/{kind}/{{slug}}/",
+            "pages": {"discovery": [f"site/src/data/{kind}/lessons/{{slug}}/lesson.ts"]},
+            "steps": [],
+        }),
+    )
+    orig_page = versions.PAGE
+    orig_dirs = versions.directories
+    monkeypatch.setattr(versions, "PAGE", versions.re.compile(r"(?:(?:bio|hist)/[a-z0-9-]+|(?:a1|a2|b1)/lesson-[0-9]{2,})"))
+    monkeypatch.setattr(
+        versions,
+        "directories",
+        lambda root, page: [Path(f"site/src/data/{kind}/lessons/{slug}")] if page == unsupported else orig_dirs(root, page),
+    )
+    other_before = versions.fingerprint(tmp_path, unsupported)
+    _record(tmp_path, unsupported)
+    widened_base = _commit(tmp_path, f"Add {unsupported}", "2026-12-26")
+
+    _write(other_file, f'<a href="{new_url}">Link</a>')
+    other_after = versions.fingerprint(tmp_path, unsupported)
+    _write(
+        tmp_path / versions.INDEX / unsupported / "index.json",
+        json.dumps({
+            "schema": "page-versions.v1",
+            "page": unsupported,
+            "selected": {
+                "version": "0.9",
+                "date": "2026-12-28",
+                "change": "Replaced link.",
+                "sha256": other_after,
+            },
+            "kept": [],
+        }),
+    )
+    _write(
+        tmp_path / f"plans/link-repairs/{unsupported}.json",
+        json.dumps({
+            "schema": "link-repairs.v1",
+            "page": unsupported,
+            "repairs": [{
+                "date": "2026-12-28",
+                "before_sha256": other_before,
+                "after_sha256": other_after,
+                "links": [{"old": old_url, "new": new_url, "reason": "Dead link."}],
+            }],
+        }),
+    )
+    assert orig_page.fullmatch(unsupported) is None
+    errors, count = versions.check(tmp_path, widened_base)
+    assert count == 2
+    assert len(errors) == 1 and errors[0].startswith(f"{unsupported}:")
