@@ -40,7 +40,7 @@ The owner of the course chose the two conversations and the caption. `plan.md` h
 | The man’s answer | «Ні, це ви́хід. Вхід там.» | «До́брий день! Ні, це ви́хід. Вхід там. Ще зачи́нено.» | He returns the greeting and saves her a wasted trip. |
 | Times | 08:50 and nine, breakfast | 10:50 and eleven, coffee | The café opens at eleven in the new scene. The shop still closes at six. |
 | Opening time | The man holds the door for a driver, and Mariia asks «Кафе́ відчи́нено?». | A van is unloading at the entrance. The man turns the sign at eleven. The question stands apart, for someone who can’t see the sign. | Mariia no longer asks it in this visit. |
-| The whole conversation | It ended with «А де тут туале́т?», «Там.» and «Ду́же дя́кую!». | He turns the sign and opens the door: «Будь ла́ска!» «Дя́кую!» | The owner’s scene. ТУАЛЕТ stays as a sign in part 1 and in the word list. |
+| The whole conversation | It ended with «А де тут туале́т?», «Там.» and «Ду́же дя́кую!». | He turns the sign and opens the door: «Будь ла́ска!» «Дя́кую!» | The approved scene. ТУАЛЕТ stays as a sign in part 1 and in the word list. |
 | «Будь ла́ска!» | — | Explained as an invitation before the conversation | The learner knows it as “please” and “you’re welcome”. |
 | «Тут вхід?» | “Is the entrance here?” | “Is this the entrance?”, with one paragraph on both ways of asking | That is what an English speaker says. |
 | Exercise 9 | The two reach the entrance. | Mariia arrives just after eleven and stays at the side door. She can’t see the sign and asks. The table ends with «Дя́кую!». | The question is a real one. |
@@ -54,3 +54,5 @@ The owner of the course chose the two conversations and the caption. `plan.md` h
 
 - «Що це?» and «Це борщ.» about the bowl in part 1 stay.
 - «Це вхід?» in the paragraph on both ways of asking and «Вхід там.» in exercises 4 and 9 have a recording of their own.
+
+Questions for the owner: none
