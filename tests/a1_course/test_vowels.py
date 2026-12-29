@@ -228,6 +228,41 @@ def test_a_listener_can_settle_only_the_vowel_they_confirmed() -> None:
     assert judge(text, heard | {"vowels": [[2, 3.88, 15.24], [10, 3.88, 15.24]]}, middle, computer=True)[1]
 
 
+def test_two_misheard_stresses_of_one_conversation_are_settled_and_a_third_is_not() -> None:
+    """Defect class: a right conversation waits for a person because one file can have only one row, or its rows excuse
+    another stress or another file."""
+    text = (
+        "До́брий день! Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Як вас зва́ти? Мене́ зва́ти Марі́я. "
+        "Де ви живете́? Я живу́ в Ки́єві. Дя́кую! Ось журна́л. Ду́же дя́кую! До поба́чення! До поба́чення!"
+    )
+    word = letters(text)
+    live, first, second = word.index("живете"), word.index("дякую"), word.rindex("дякую")
+    middle = centres([("computer-Leda and computer-Gacrux", text, {"vowels": []})])["computer-Leda and computer-Gacrux"]
+    heard = says(
+        word,
+        sha256="b4bb7f8e88e0c6c7b2fb8ee9386e7f46de22823e3f6459205880f6d7f94c810f",
+        stress=[[live + 5, live + 3, 9.0], [first + 1, first + 3, 20.0], [second + 1, second + 3, 20.0]],
+        vowels=[[word.index("києві") + 1, *middle[0]]],
+    )
+    assert judge(text, heard, middle, computer=True) == ([], [])
+    assert len(judge(text, heard | {"sha256": "0" * 64}, middle, computer=True)[1]) == 4
+    other = heard["stress"] + [[word.index("журнал") + 4, word.index("журнал") + 1, 9.0]]
+    assert len(judge(text, heard | {"stress": other}, middle, computer=True)[1]) == 1
+
+
+def test_a_sure_verdict_is_settled_only_for_its_own_file_and_mistake() -> None:
+    """Defect class: a recording that a listener heard as right stays refused, or a sure verdict on another file passes."""
+    text = "Ду́же приє́мно!"
+    for recording in vowels.MISHEARD_SURE:
+        heard = says(letters(text), sha256=recording, instead="дуже приємна", by=5.0)
+        assert judge(text, heard, HALIA) == ([], [])
+        assert judge(text, heard | {"sha256": "0" * 64}, HALIA)[0]
+        assert judge(text, heard | {"instead": "дуже приємне"}, HALIA)[0]
+    ordinary = "8f96fa4859f0ce6de134163cadee0d42586895951b35e84ff76896f70d0cc4e5"  # settled only while the model is unsure
+    assert judge(text, heard | {"sha256": ordinary, "by": 1.0}, HALIA) == ([], [])
+    assert judge(text, heard | {"sha256": ordinary}, HALIA)[0]
+
+
 def test_an_unwritten_vowel_still_needs_its_own_listening_proof(monkeypatch: pytest.MonkeyPatch) -> None:
     recording = "1" * 64
     monkeypatch.setitem(vowels.MISHEARD_SOUND, recording, ("и", ""))

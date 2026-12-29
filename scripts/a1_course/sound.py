@@ -35,6 +35,8 @@ GAP_RATE = 24_000
 FRAME_MS = 5
 JOIN_MS = 20
 MAX_PAUSE_MS = 700
+VOWEL_LABEL = "Play the vowel "  # the button of a bare vowel; the page shows the letter alone
+CUT_SLACK_MS = 50  # the cutter's point may lie this far beside the digital silence of the raw take
 LONGEST_WAIT = 0.35  # seconds before the word starts
 LOUDER = 5.0  # dB from the middle of the lesson
 CUT = -25.0  # dB: a whole recording begins and ends much quieter than its loudest moment
@@ -334,8 +336,13 @@ def conversation_raw(address: str, digest: str, row: dict[str, str], *, line: bo
     return None
 
 
+def at_cut(start: int, end: int, cut: int) -> bool:
+    """Whether a raw pause belongs to this cut between two lines."""
+    return start - CUT_SLACK_MS <= cut <= end + CUT_SLACK_MS
+
+
 def _proven_pauses(path: Path, proof: Any, raw: str) -> bool:
-    """Every MP3 run must fit a raw pause containing a cut, allowing one frame at either edge."""
+    """Every MP3 run must fit a raw pause at a cut, allowing one frame at either edge."""
     if not isinstance(proof, dict) or proof.get("raw_sha256") != raw:
         return False
     trim, pauses = proof.get("trim_ms"), proof.get("pauses")
@@ -348,7 +355,7 @@ def _proven_pauses(path: Path, proof: Any, raw: str) -> bool:
         first, duration, cut = (pause.get(key) for key in ("start_ms", "length_ms", "cut_ms"))
         if type(first) is not int or type(duration) is not int or type(cut) is not int:
             return False
-        if first < 0 or not JOIN_MS <= duration <= MAX_PAUSE_MS or not first <= cut < first + duration:
+        if first < 0 or not JOIN_MS <= duration <= MAX_PAUSE_MS or not at_cut(first, first + duration, cut):
             return False
         spans.append((first, first + duration))
     runs = [(start + trim, length) for start, length in gaps(_samples(path, GAP_RATE)[0]) if length >= JOIN_MS]
@@ -437,6 +444,43 @@ def recording_faults(fact: dict[str, Any], middle: float, unchanged: bool = Fals
     return faults
 
 
+def _ask_lessons(ask: str, site: Path) -> Any:
+    """What a small program that imports lesson data prints as JSON."""
+    bundle = [
+        str(site / "node_modules/.bin/esbuild"),
+        "--bundle",
+        "--format=esm",
+        "--log-level=error",
+        # Only Vite knows `import.meta.glob`, which the art register uses; here every drawing gets a stand-in address.
+        '--banner:js=import.meta.glob = () => new Proxy({}, { get: () => "drawing" });',
+        *(f"--loader:.{kind}=empty" for kind in ("webp", "png", "jpg", "svg")),
+    ]
+    code = subprocess.run(bundle, input=ask, capture_output=True, check=True, timeout=60, text=True).stdout
+    node = ["node", "--input-type=module", "-"]
+    answer = subprocess.run(node, input=code, capture_output=True, check=True, timeout=60, text=True).stdout
+    return json.loads(answer)
+
+
+def words_with_meaning(lessons: list[Path], site: Path) -> set[str]:
+    """Each single word that these lessons show with its English: on a letter card, a word card or in a word list. The built
+    page prints a position such as “at the end” where the English stands, so only the lesson's data tells them apart."""
+    if not lessons:
+        return set()
+    imports = "\n".join(f"import * as l{n} from {json.dumps(str(path.resolve()))};" for n, path in enumerate(lessons))
+    ask = f"""{imports}
+        const all = [{", ".join(f"l{n}" for n in range(len(lessons)))}];
+        const blocks = all.flatMap((data) => data.lesson?.parts ?? []).flatMap((part) => part.blocks);
+        const given = blocks.flatMap((block) => [
+          ...(block.words ?? []).filter((word) => word.place == null),
+          ...(block.list ?? []),
+          ...(block.vowels ?? []).flatMap((vowel) => vowel.words),
+          ...(block.alphabet ?? []).map((card) => ({{text: card.key_word, en: card.note}})),
+        ]);
+        console.log(JSON.stringify(given.filter((word) => word.en).map((word) => word.text)));"""
+    given = [text for text in _ask_lessons(ask, site) if len(WHOLE_WORD.findall(text)) == 1]  # “Я з Ки́єва” is no word
+    return {plain(word) for text in given for word in words(text)}
+
+
 def sources(page: Page, lesson_data: Path, site: Path, missing: list[dict] | None = None) -> dict[str, dict[str, str]]:
     """What the lesson's data says of each recording, by file name: its ``source``, who speaks (``voice``) and what
     (``uk``), and whether it is ``joined`` from parts. It is the export ``recordings``, read at every run, in CI too, so
@@ -453,19 +497,7 @@ def sources(page: Page, lesson_data: Path, site: Path, missing: list[dict] | Non
           voice: item.voice ?? "", uk: item.uk ?? "", ...(Object.hasOwn(item, "parts") && {{joined: "yes"}})}}]);
         const silent = lesson.lesson?.everyWordAloud === true ? silentTexts(lesson.lesson) : [];
         console.log(JSON.stringify([sources, silent]));"""
-    bundle = [
-        str(site / "node_modules/.bin/esbuild"),
-        "--bundle",
-        "--format=esm",
-        "--log-level=error",
-        # Only Vite knows `import.meta.glob`, which the art register uses; here every drawing gets a stand-in address.
-        '--banner:js=import.meta.glob = () => new Proxy({}, { get: () => "drawing" });',
-        *(f"--loader:.{kind}=empty" for kind in ("webp", "png", "jpg", "svg")),
-    ]
-    code = subprocess.run(bundle, input=ask, capture_output=True, check=True, timeout=60, text=True).stdout
-    node = ["node", "--input-type=module", "-"]
-    answer = subprocess.run(node, input=code, capture_output=True, check=True, timeout=60, text=True).stdout
-    sources, silent = json.loads(answer)
+    sources, silent = _ask_lessons(ask, site)
     if missing is not None:
         missing.extend(silent)
     return dict(sources)
@@ -476,9 +508,17 @@ def _word(address: str, text: str, about: dict[str, dict[str, str]]) -> str:
     return text if vowels.sayable(text) else about.get(Path(address).stem, {}).get("uk", "")
 
 
+def _spoken(word: str) -> str:
+    """What a receipt and the lesson must agree on. “Ува́га!” is “ува́га”: a capital and one closing full stop or
+    exclamation mark do not count. “Play the vowel А” is “а”. A question is another text."""
+    return re.sub(r"(?<![.!?…])[.!]$", "", word.removeprefix(VOWEL_LABEL)).lower()
+
+
 def _heard(fact: dict[str, Any], word: str) -> bool:
     """Whether the receipt has the sounds and the stress of this recording for this word, or rightly has none."""
-    return fact.get("word") == word and "stress" in fact if vowels.sayable(word) else "word" not in fact
+    if not vowels.sayable(word):
+        return "word" not in fact
+    return "stress" in fact and _spoken(fact.get("word", "")) == _spoken(word)
 
 
 def _sha256(path: Path) -> str:
@@ -493,7 +533,7 @@ def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[
     digests = {address: _sha256(dist / address[1:]) for address in found}
     word = {address: _word(address, text, about) for address, text in found.items()}
     by_digest = {
-        (fact["sha256"], fact["text"], fact.get("word", "")): fact
+        (fact["sha256"], fact["text"], _spoken(fact.get("word", ""))): fact
         for fact in known.values()
         if isinstance(fact, dict) and isinstance(fact.get("sha256"), str) and isinstance(fact.get("text"), str)
     }
@@ -507,7 +547,7 @@ def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[
         if address in same_at_address and _heard(known[address], word[address]):
             reused[address] = known[address]
         elif (
-            (prior := by_digest.get((digests[address], text, word[address]))) is not None
+            (prior := by_digest.get((digests[address], text, _spoken(word[address])))) is not None
             and _heard(prior, word[address])
         ):
             reused[address] = prior
@@ -549,7 +589,7 @@ def stress_notes(facts: dict[str, Any]) -> list[tuple[str, str]]:
         (address, reason)
         for address, fact in facts.items()
         for printed, heard, reason in (vowels.stress_doubts(fact["word"], fact) if "word" in fact else [])
-        if vowels.MISHEARD.get(fact.get("sha256", "")) == (printed, heard)
+        if vowels.misheard_stress(fact, printed, heard)
     ] + [
         (address, f"the и of “{fact['word']}” comes near і because й follows it")
         for address, fact in facts.items()
@@ -803,6 +843,7 @@ def sound_faults(
             # The measurement is used to distinguish и and і. Every word still needs its own sound receipt.
             elif not fact or not _heard(fact, recording["uk"]) or (
                 not fact.get("vowels") and any(letter in vowels.letters(recording["uk"]) for letter in "иі")
+                and not vowels.known_unmeasured(vowels.letters(recording["uk"]), fact)
             ):
                 found.append((address, "has no measured vowels for this computer word, so renew its sound receipt with --receipts"))
         if not source.startswith((ANNA, COMMONS, PODOROZHI)) and source not in COMPUTER_SOURCES:
