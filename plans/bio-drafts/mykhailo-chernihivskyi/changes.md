@@ -118,3 +118,29 @@ One finding was blocking and two were remarks. The source notes carry all three,
 | 31 | «заперечує, що в літописі все на місці» says the opposite of Kelembet's view | «заперечує: у літописі все на місці». Note 31 quotes his view as «цілком правильним». |
 | 78 | The boyars offer to take the penance, not the sin | «узяти покуту на себе». Note 78 has «вси за тя приимемъ опитимью». |
 | 32 | The peace was made with Volodymyr too | «з Володимиром і Данилом», and «військо спокійно відійшло до Києва». Note 32 names both princes and has them come to Kyiv «з миром». |
+
+## Preparation for the first full teacher reading, 29 December 2026
+
+I wrote [additions.md](additions.md) and [scenes.md](scenes.md) **after** the page had appeared at 0.9. The first is a retrospective check against the first draft, the source pack and the published life, including the material around the story. The second records what the story actually tells or leaves out. The earlier list in the source pack describes candidates. Neither new file is a record of an earlier reading. The edited passages, note 31 and the afterword in draft.md now match the page. The source extracts and links below are indexed by paragraph or feature in additions.md.
+
+### Changes to the reader's text
+
+- 2 and the Ukrainian and English announcements. The Novgorod chronicler (p. 68) reports a proposal to draw lots. He does not credit Mykhailo with inventing the practice.
+- 4, 5 and 11. Novgorod, pp. 70 and 64, gives no warrant for «всій» in either place. The looters attacked the posadnyk's yard and many others. The passage does not call their owners his friends.
+- 11 and 21. «Юрія і повернув» and «повернутися і п’ять» follow Правопис 2019, § 24.4. No adjacent у/в change follows under § 23. The quotation in 5 is unchanged. In 52 and 78 «й» adds another place or account.
+- 30 and note 31. Makhnovets, p. 391, describes one stone. Removed «кожен». The note and bibliography now link to Kelembet's own article, pp. 22–23, for his reading of the siege. The account of his view of the relics still goes through Zharkykh.
+- 52, date 19 and map stop 9. December dates the fall of Kyiv. Zharkykh, p. 114, allows early 1241 for the flight. The stop is approximate. The note on disagreements now names the place plotted.
+- 55–56, date 20 and world events 3. Makhnovets, p. 395, says Mykhailo fell short of his destination and the Tatars had already come to fight. It does not say he had nowhere farther west to go. The return is dated to 1241. The spring dating beside p. 398 competes with Zharkykh's tentative summer on p. 115. The comparison with events in April now specifies only the year.
+- 58, date 21 and map stop 10. Restored the alternative of early winter at Bakota from Makhnovets, p. 399. All three amended date labels also appear in the table of chronology sources.
+- 72, 74–75. Carpini, pp. 47–48, leaves the soldier unnamed. The blow and the knife occur in the same account. The contrast is between stabbing and beheading (Makhnovets, pp. 401 and 406, Life, p. 302). Zharkykh, p. 109, says «Я навіть думаю». Removed the attribution of certainty.
+- Afterword, replies to legends and picture 8, both caption and credit. Rostyslav fled to Hungary and held the offices described in ЕІУ, vol. 9, pp. 339–340. The Chernihiv reserve dates the first mention of the cathedral to 1036. That supports neither a personal visit nor the precise age difference. Removed the unsupported ranking of the stories by frequency. Picture 1 now gives the catalogue's approximate date in both copies.
+- Updated the Halych reserve address in visits and sources, the two ЕІУ entries in notes and sources and Yakovenko's p. 105 in the Lyon discussion. The latter three now open at the same pages in scanned volumes or a saved copy. The edition footer reflects the new record for 0.9. The publication timestamp is unchanged.
+
+### Disposition of the earlier questions
+
+- Keep 32 without a motive. Makhnovets, p. 391, reports Mstyslav's arrival and the peace with both princes. Keep both readings of Sereda. The chronicle places it in the Wrocław region, Zharkykh, p. 84, supports Środa Śląska, and Makhnovets's geographical index gives Sieradz.
+- Keep «ціле літо» in 23. Novgorod, p. 68, says «дьрьжа послы все лЂто». Claim 31 cannot extend this to winter.
+- Retain the translations with the originals in the notes (Novgorod, pp. 64, 68 and 70, Carpini, pp. 47–48, Life, pp. 301–302). The scan of Carpini, p. 48, reads «Esto robustos». No old letters have been emended from web transcriptions, including the date in note 26. The independent reading of the translations remains due.
+- Kelembet's own p. 22 confirms the sense of the earlier correction to 31. Retain the corrections to 32 and 78 as well (Makhnovets, p. 391, Life, p. 301, «вси за тя приимемъ опитимью»).
+- Leave the two sequences in 64 and 77 open. Claims 80 and 84 juxtapose accounts that do not establish which journey preceded the battle or which prince went to Batu first.
+- Retain the Commons photograph of Novgorod's St Sophia dated about 1900 (picture 2). It depicts the church in the story. Neither the Kyiv cathedral nor Béla requires a substitute illustration. The Kyiv reserve's website refused automated access, so its address remains unverified.
