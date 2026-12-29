@@ -33,7 +33,7 @@ def test_ci_checks_job_enforces_admission_with_read_only_evidence_permissions():
     checks = workflow["jobs"]["checks"]
     step = next(step for step in checks["steps"] if step.get("name") == "Verify flake quarantine admissions")
     assert step["run"] == '.venv/bin/python -m lu_machinery.common.flake_quarantine --base-ref "${BASE_SHA:?}"'
-    records = next(s for s in checks["steps"] if s.get("name") == "Page version records")
+    records = next(s for s in workflow["jobs"]["pr-scope"]["steps"] if s.get("name") == "Page version records")
     assert step["env"]["BASE_SHA"] == records["env"]["BASE_SHA"]
     assert step["env"]["GH_TOKEN"] == "${{ github.token }}"
     assert not step.get("continue-on-error") and not step.get("if")

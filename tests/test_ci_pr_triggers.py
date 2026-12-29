@@ -398,7 +398,7 @@ def test_every_event_runs_every_job(event: str, full_suite: str) -> None:
         if full_suite == "false":
             expected |= {"refresh-pytest-durations", "pytest", "pytest-report"}
     else:
-        expected |= {"pr-invariants", "pr-scope"}
+        expected.add("pr-invariants")
     assert skipped == expected
     assert names["ci-gate"] == "CI Gate"
     # Only the site's own tests go when the diff cannot reach the site.
@@ -409,9 +409,40 @@ def test_every_event_runs_every_job(event: str, full_suite: str) -> None:
 def test_merge_queue_always_executes_full_suite() -> None:
     results, _ = _simulate(_EVENTS["merge_group"])
     assert results.pop("pr-invariants") == "skipped"
-    assert results.pop("pr-scope") == "skipped"
+    assert results["pr-scope"] == "success"
     assert all(result == "success" for result in results.values())
     assert "reuse" not in results
+
+
+def assert_pr_record_prerequisite(job: dict) -> None:
+    """Only cancellation or unsuccessful PR records may suppress this job."""
+    assert "pr-scope" in job["needs"]
+    for event in ("opened", "merge_group", "schedule", "workflow_dispatch"):
+        for result in ("success", "failure", "cancelled", "skipped", ""):
+            context = {"github": _EVENTS[event], "needs": {"pr-scope": {"result": result}}}
+            assert _condition(job["if"], context) == (event != "opened" or result == "success")
+            assert not _condition(job["if"], {**context, "job": {"status": "cancelled"}})
+
+
+def test_record_failure_stops_expensive_pr_jobs_but_keeps_queue_coverage() -> None:
+    """A missing record must neither spend a full PR run nor suppress a queue check."""
+    pr, _ = _simulate(_EVENTS["synchronize"], failures={"pr-scope"}, full_suite="true")
+    for job in ("checks", "mdx-compiler", "frontend", "frontend-tests", "pr-invariants",
+                "pr-affected", "fleet-security", "pytest", "pytest-report"):
+        assert pr[job] == "skipped", job
+    assert pr["ci-gate"] == pr["secret-scan"] == "success"  # simulator reports whether they ran
+    jobs = _load("ci.yml")["jobs"]
+    scope = jobs["pr-scope"]
+    decision = next(step for step in scope["steps"] if "--pr-scope" in step.get("run", ""))
+    assert scope["outputs"]["full-suite"] == "${{ steps." + decision["id"] + ".outputs.full-suite }}"
+    for event in ("opened", "merge_group", "schedule", "workflow_dispatch"):
+        assert _condition(decision["if"], {"github": _EVENTS[event]}) == (event == "opened")
+    for name in ("fleet-security", "mdx-compiler", "pr-affected"):
+        assert_pr_record_prerequisite(jobs[name])
+    for event in ("merge_group", "schedule", "workflow_dispatch"):
+        green, _ = _simulate(_EVENTS[event])
+        failed, _ = _simulate(_EVENTS[event], failures={"pr-scope"})
+        assert failed == {**green, "pr-scope": "failure"}
 
 
 def test_pr_runs_share_one_group_per_pr_number() -> None:
@@ -461,6 +492,7 @@ _GREEN = {
     "SECRET_SCAN": "success",
     "HYDRATE": "success",
     "CHECKS": "success",
+    "PR_SCOPE": "success",
     "PR_AFFECTED": "success",
     "REPO_INVARIANTS": "success",
     "FRONTEND": "success",
@@ -506,14 +538,14 @@ def _run_gate(
             payload["ref"] = "refs/heads/main"
         jobs = {**_GREEN, "REFRESH": "success", "METADATA_SCAN": "success" if event == "merge_group" else "skipped"}
         if event == "pull_request":
-            jobs["PR_SCOPE"] = "success"
             if full_suite != "true":
                 jobs.update({name: "skipped" for name in ("REFRESH", "PYTEST", "PYTEST_REPORT")})
         else:
-            jobs.update(REPO_INVARIANTS="skipped", PR_SCOPE="skipped")
+            jobs.update(REPO_INVARIANTS="skipped")
         # Existing test bodies can corrupt the real entry-point event and candidate.
         overrides = {key: results.pop(key) for key in list(results) if key.startswith("GITHUB_") or key == "NEEDS_JSON"}
         raw_payload = overrides.pop("GITHUB_EVENT_JSON", json.dumps(payload))
+        extra_scope = results.pop("SCOPE_OUTPUT", None)
         jobs.update(results)
         mapping = {
             "REPO_INVARIANTS": "pr-invariants",
@@ -533,8 +565,10 @@ def _run_gate(
             "PR_SCOPE": "pr-scope",
         }
         needs = {mapping.get(name, name): {"result": value} for name, value in jobs.items()}
-        if needs["pr-scope"]["result"] == "success":
+        if event == "pull_request" and needs["pr-scope"]["result"] == "success":
             needs["pr-scope"]["outputs"] = {"full-suite": full_suite}
+        elif extra_scope is not None:
+            needs["pr-scope"]["outputs"] = {"full-suite": extra_scope}
         needs["frontend"]["outputs"] = {} if site_built is None else {"run": site_built}
         event_path = Path(directory) / "event.json"
         event_path.write_text(raw_payload)
@@ -570,6 +604,16 @@ def test_gate_passes_a_green_pull_request_run(action: str) -> None:
 def test_gate_fails_a_pull_request_run_missing_any_job(overrides: dict[str, str]) -> None:
     result = _run_gate("pull_request", **overrides)
     assert result.returncode != 0, result.stdout
+
+
+@pytest.mark.parametrize("event", ["pull_request", "merge_group"])
+def test_gate_refuses_skipped_or_cancelled_record_checks_and_dependents(event: str) -> None:
+    """A skipped required check counts as green on GitHub unless the gate refuses it."""
+    for job in ("PR_SCOPE", "CHECKS", "FRONTEND"):
+        for status in ("skipped", "cancelled", "failure"):
+            result = _run_gate(event, **{job: status})
+            assert result.returncode != 0, (job, status, result.stdout)
+    assert _run_gate(event).returncode == 0
 
 
 def test_gate_requires_the_shards_when_pr_scope_reports_full_suite() -> None:
@@ -657,7 +701,10 @@ def test_gate_requires_real_event_and_candidate_identity() -> None:
             fleet = _run_gate(event, FLEET_SECURITY=status)
             assert fleet.returncode != 0
             assert f"fleet-security: {status}, expected success" in fleet.stderr
-        missing_fleet = _run_gate(event, NEEDS_JSON="{}")
+        missing_records = _run_gate(event, NEEDS_JSON="{}")
+        assert missing_records.returncode != 0
+        assert "Reading records: None, expected success" in missing_records.stderr
+        missing_fleet = _run_gate(event, NEEDS_JSON='{"pr-scope":{"result":"success"}}')
         assert missing_fleet.returncode != 0
         assert "fleet-security: None, expected success" in missing_fleet.stderr
         for key in ("SECRET_SCAN", "CHECKS", "DEPENDENCY_AUDIT", "PYTEST", "PYTEST_REPORT", "REFRESH", "FRONTEND", "REPO_INVARIANTS"):
@@ -681,7 +728,7 @@ def test_gate_requires_real_event_and_candidate_identity() -> None:
         {"SECRET_SCAN": "cancelled"}, {"FRONTEND": "skipped"}, {"PYTEST": ""},
         {"REFRESH": "failure"}, {"REFRESH": "cancelled"}, {"REFRESH": "skipped"},
         {"METADATA_SCAN": "skipped"}, {"METADATA_SCAN": "failure"}, {"METADATA_SCAN": "cancelled"},
-        {"PR_SCOPE": "success"},
+        {"SCOPE_OUTPUT": "true"},
     ],
 )
 def test_gate_fails_closed_in_the_merge_queue(overrides: dict[str, str]) -> None:
@@ -702,11 +749,13 @@ def test_pytest_runs_after_lint_failure(failed_job: str) -> None:
 
 
 @pytest.mark.parametrize(("job", "name"), [
+    ("pr-scope", "Page version records"),
+    ("pr-scope", "Teacher read records"),
     ("checks", "Verify flake quarantine admissions"),
     ("checks", "Lint and content contracts"),
     ("frontend", "Teacher reads"),
     ("ci-gate", "Check large files guard"),
-], ids=["quarantine", "word-atlas", "teacher-reads", "large-files"])
+], ids=["page-versions", "teacher-records", "quarantine", "word-atlas", "teacher-reads", "large-files"])
 def test_ci_record_steps_exclude_changes_already_on_main(tmp_path: Path, job: str, name: str) -> None:
     """The base handed to each checker must exclude a README change made after the PR opened."""
     from tests.review.test_teacher_read import _git, _init_git_repo
@@ -933,7 +982,7 @@ def test_pr_affected_checks_are_required_and_defer_truthfully() -> None:
     """Missing or non-success changed-test proof must never admit a PR."""
     job = _load('ci.yml')['jobs']['pr-affected']
     assert job['timeout-minutes'] == 40
-    assert job['needs'] == ['hydrate-release-assets']
+    assert job['needs'] == ['hydrate-release-assets', 'pr-scope']
     assert 'continue-on-error' not in job
     assert 'pr-affected' in _ci_gate_job()['needs']
     checkout = next(s for s in job['steps'] if str(s.get('uses', '')).startswith('actions/checkout@'))
@@ -958,7 +1007,8 @@ def test_pr_affected_checks_are_required_and_defer_truthfully() -> None:
     assert not any(s.get('name') == 'Run repository invariants' for s in job['steps'])
     for event, status, expected in [('pull_request', 'success', True), ('pull_request', 'failure', True),
                                     ('pull_request', 'cancelled', False), ('merge_group', 'success', False)]:
-        assert _condition(invariant_job['if'], {'github': {'event_name': event}, 'job': {'status': status}}) is expected
+        context = {'github': {'event_name': event}, 'job': {'status': status}, 'needs': {'pr-scope': {'result': 'success'}}}
+        assert _condition(invariant_job['if'], context) is expected
         assert _condition(invariants['if'], {'github': {'event_name': event}, 'job': {'status': status}}) is expected
     assert not invariants.get('continue-on-error', False)
     for status in ('failure', 'skipped', 'cancelled', '', 'unknown'):
