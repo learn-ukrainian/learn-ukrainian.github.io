@@ -858,6 +858,26 @@ def test_the_words_follow_the_word_table(
     assert (code, reason in out) == (1 if reason else 0, True), out
 
 
+@pytest.mark.parametrize(
+    ("teaches", "shown", "met"), [("letters", SHOWN, True), ("conversation", SHOWN, False), ("letters", "<p>стіл</p>", False)]
+)
+def test_a_word_of_an_earlier_letters_lesson_is_met(teaches: str, shown: str, met: bool, tmp_path: Path) -> None:
+    """Defect class: a lesson is refused for a word that a letters lesson gave with its meaning, or a word passes that
+    was only printed there."""
+    for number, words in ((1, shown), (2, "<p>стіл</p>")):
+        (tmp_path / f"data/lesson-{number:02d}").mkdir(parents=True)
+        path = tmp_path / f"a1/lesson-{number:02d}/index.html"
+        path.parent.mkdir(parents=True)
+        path.write_text(lesson(PARTS, letters=ALL_LETTERS, text=words), encoding="utf-8")
+    (tmp_path / "lesson-02").mkdir()
+    (tmp_path / "lesson-02/receipt.json").write_text(json.dumps({"ukrainian": facts(path)}), encoding="utf-8")
+    rows = [{**ROW, "teaches": teaches}, {**ROW, "lesson": 2, "teaches": "conversation"}]
+    table = {"lessons.tsv": rows, "words.tsv": [*TABLE, entry("стіл", 38)]}
+    course = SimpleNamespace(table=table.__getitem__, LETTERS=["маотук"])
+    found = check.check_lesson(2, [path], course, tmp_path, tmp_path / "data", tmp_path)
+    assert any("“стіл” comes in lesson 38" in fault.reason for fault in found) is not met
+
+
 def test_middle_dots_join_syllables_without_fusing_paired_job_titles(tmp_path: Path) -> None:
     path = tmp_path / "index.html"
     path.write_text("<main><p>мо · ло · ко́, журналі́ст · журналі́стка, сім’я́ · кіт</p></main>", encoding="utf-8")

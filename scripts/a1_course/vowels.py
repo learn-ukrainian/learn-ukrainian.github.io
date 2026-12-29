@@ -163,6 +163,31 @@ MISHEARD = {
     "bb9d90952b87780af3c01f2eac4fff5a4e8d6c3eed3ab6f74c8567895eefb0e7": ("дя́кую", "дяку́ю"),
     "5226d96c10e1278e1c77bc1e3e4179ac5b8be07831b78774bdc589b5f16bcdf9": ("дя́кую", "дяку́ю"),
     "4b67e5ae504ca0fca19bcf1e212fc7f5cccba912b9e158f790dcda2cc1089113": ("ім'я́", "і́м'я"),
+    "0717c6f2c1141c24f61255cd24aff37c73fff6487d2c70e1f9fa2f5bdc2cbd6d": ("оле́на", "о́лена"),
+    "db9750a31f29130d4e523cd7105534c8a9bbf2d1034d04ac9ad40d185ce67de3": ("оле́на", "о́лена"),
+    "568840c72433c296a4fe1803f4d4d9abae72fc50c2e0aacd1e6b1522f8d5f3f8": ("дя́кую", "дяку́ю"),
+    "264965679fc2edc471558f42a94858fbf07cf4a617b98f78caf555b8155b7496": ("дя́кую", "дяку́ю"),
+    "b763f5dcc4aac8866d3d80ca86ea3d13e265beb9219ca21d914799f8de4fe3a1": ("дя́кую", "дяку́ю"),
+    "6d4a143412815105efe60c2203bb8e5cb6ed9e8588621e9d7d86add092d7484e": ("дя́кую", "дяку́ю"),
+    "b4bb7f8e88e0c6c7b2fb8ee9386e7f46de22823e3f6459205880f6d7f94c810f": ("дя́кую", "дяку́ю"),
+    "93e549dc083c5986604ca0b3e9432752650decdb7620b8ff9e3be5a4bf2ad712": ("добра́ніч", "до́браніч"),
+    "6d61fe90d5590f19a8aeef1e0980177df3a487d485afe0806569318ad0a3e331": ("добра́ніч", "добрані́ч"),
+    "61ff32d89b028fd8923e3238952ea130f8f8c440800075ec96befb9d1da3f0e6": ("добра́ніч", "добрані́ч"),
+    "92ac5672099c0d844b2e10f094752c936f6ebe4e683b4a32240803c092bdccb5": ("дя́кую", "дяку́ю"),
+    "780e57f4b4a0f2455f54e5b00cd3eb2475736c7461943ea0185e9f6eb0aa07b5": ("дя́кую", "дяку́ю"),
+    "963d2632ad86a15aa6fc6e8aa06c445755e1f4cb19b7c9ea136b0d301cf42d1e": ("дя́кую", "дяку́ю"),
+    "1ba763bfb58c8c01f6193e0488fe7130ec60f1e968390ddb7ed8da0f1956decb": ("дя́кую", "дяку́ю"),
+    "d595e6540ca3bf2862c5128ddc1acbaf449eecbceb06ba7c37239c35e95584d6": ("дя́кую", "дяку́ю"),
+    "0697bbcac685bec175d1413b1d920aa46b77d468cb3dc8957c61560ca2308b2a": ("дя́кую", "дяку́ю"),
+    "103d3266a0da63d3955db068099eefd0aef616c4a159c7fcd45f4629fa2d9899": ("дя́кую", "дяку́ю"),
+    "7888d35f3f6b016d6df632b5be75a44c6b3842ea200a41924fbc0430c7343dee": ("добра́ніч", "добрані́ч"),
+    "802c4da4e641cb2b53a404640e320771c131321854a63b4ca7deb13cf30c654c": ("ки́їв", "киї́в"),
+    "21bf3a3893cc41f2f86341cfc1db2af36811a5293fe670ef3654b847c3fb3404": ("ки́їв", "киї́в"),
+    "bada96635a30df5f2d2799e6ca003edfdfeaf3ac5651f3231fcdc807c00ccc52": ("ім'я́", "і́м'я"),
+}
+# A second stress that the model mishears in a recording of the table above, with its own row in the same README table.
+MISHEARD_ALSO = {
+    ("b4bb7f8e88e0c6c7b2fb8ee9386e7f46de22823e3f6459205880f6d7f94c810f", "живете́", "живе́те"),
 }
 # Recordings that are right although the letter model hears another sound in them: SHA-256 of the file, all its words
 # as printed, the same as heard. The proof of each stands in the table “Recordings the letter model mishears” there.
@@ -233,6 +258,25 @@ MISHEARD_SOUND = {
         "привіт як справи привіт добре а ти як добре а де віра вона там де банк дякую",
         "привід як справи привіт добре а ти як добре а де віра вона там де банк дякую",
     ),
+    "f2c93b7377028deef58922e1cdff8462f0da7c2ccd4a21f779b274b303eaad90": ("це павло", "це павла"),
+    "3dd60f89d68470dfce4c01f083ac818f7186a1164ce9b3bc5ac23b5ab480e87d": ("дуже приємно", "дуже приємна"),
+    "2e724f0c78030194e76dd5263cbc55d5becb4bdc5f23b1ffa037faca8c7f32e2": ("де ви живете", "де ви живети"),
+    "6444732d03b3a74d58412f65a3d6b4c84621736118256f6627044b5b431a2fe8": ("кафе відчинено", "кафе відчинена"),
+    "0506d2e78fb9696f0dea587c87b6607e984b2dd4e488ce871172d83eb0c9cbb2": (
+        "хто це це моя мама а це це мій тато а де ти ось я а це мій кіт",
+        "хто це це моя мама а це це мій тато а де ти ось я а це мій кід",
+    ),
+    "a0505b980cb5c76e724e90edc46d7fbf7986e90f2bba598f382011a309ec1799": ("привіт", "привід"),
+    "145cc0d2383adda1b1f5e758175a309ac3306cee5f0194594809ddae0977e492": (
+        "хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно",
+        "хто там це віра привід привіт як тебе звати мене звати ніна дуже приємно",
+    ),
+}
+# The same for two files in which the letter model is sure of its mistake. Only these settle a sure verdict; the proof
+# stands in the README table “Recordings the sure letter model mishears”.
+MISHEARD_SURE = {
+    "a190e16d81bf44ef3d1b0848f9dbc18da155e735ba0a9a1034348e0f696bdb77": ("дуже приємно", "дуже приємна"),
+    "1a1c1f7f5bb2f308c82c5aaf8bcc5fc280442c83c66a77a063603a9d9f0d909e": ("дуже приємно", "дуже приємна"),
 }
 # Recordings that are right although an “и” beside “й” measures near “і”: SHA-256 of the file and all its words. The
 # proof stands below the same table.
@@ -250,6 +294,11 @@ NEAR_Y = {
     "b2b609096d64dbdce2bd57ef8c346e2aae58e8232169bfe80163153ea564d863": "моє місто київ",
     "a1d3613b87a4b84b2e110888750f13e3523e293d70a87de1316a2b1397225571": "це київ",
     "6051e01077d13b3a683b0a434de810516957ecb270e171e5657b8d97a817b705": "привіт як справи привіт нормально дякую а ти як добре бувай бувай",
+    "8f40b4bc0bdb24c2ac1031c0220f61567f036020e511a803e382cfc86bbc3449": "києві",
+    "e2ba8a87c85048c7b1b621c8c4e306ad8839b414c5b7bf803b097830fbbe06d4": "я живу в києві",
+    "b4bb7f8e88e0c6c7b2fb8ee9386e7f46de22823e3f6459205880f6d7f94c810f": "добрий день як вас звати добрий день повторіть будь ласка як вас звати мене звати марія де ви живете я живу в києві дякую ось журнал дуже дякую до побачення до побачення",
+    "802c4da4e641cb2b53a404640e320771c131321854a63b4ca7deb13cf30c654c": "моє місто київ",
+    "21bf3a3893cc41f2f86341cfc1db2af36811a5293fe670ef3654b847c3fb3404": "київ столиця",
 }
 # Each listener-confirmed и is bound to the SHA-256, all the words and the zero-based place in letters(text).
 # Each row's proof stands below “Near vowels confirmed by listening” in the course README.
@@ -285,6 +334,27 @@ MISHEARD_VOWEL = {
         "привіт як тебе звати мене звати андрій дуже приємно мене звати ніна",
         2,
     ),
+    ("0164ebe4cfcb4ea75cc45863b4c3a3b4d7aaaa759b53f6dbe4e0f40dc681a4b3", "мене звати ніна", 9),
+    (
+        "0506d2e78fb9696f0dea587c87b6607e984b2dd4e488ce871172d83eb0c9cbb2",
+        "хто це це моя мама а це це мій тато а де ти ось я а це мій кіт",
+        42,
+    ),
+    (
+        "db9750a31f29130d4e523cd7105534c8a9bbf2d1034d04ac9ad40d185ce67de3",
+        "добрий день добрий день мене звати олена як вас звати мене звати іван дуже приємно",
+        63,
+    ),
+    (
+        "145cc0d2383adda1b1f5e758175a309ac3306cee5f0194594809ddae0977e492",
+        "хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно",
+        53,
+    ),
+}
+# Recordings that clearly say their word although no resonance of a vowel can be measured: SHA-256 of the file and all
+# its words. The proof stands below “Words whose vowels cannot be measured” in the course README.
+UNMEASURED = {
+    "7d40b344423c50e91834f3759b97c4238ad08c06145c7b7b06286dd9062401d5": "ніна",
 }
 # Each confirmed ending is bound to the SHA-256, all the words and the measured fade in ms.
 WHOLE_ENDS = {
@@ -295,6 +365,8 @@ WHOLE_ENDS = {
     "95512a3f2b3c345f04eadfa5acd37cfe870bb08fec55699421ebf3b209f7a1b5": ("у", 40),
     "36a2938cb57ba854408b131489fd9c4242c18f565c045618a029c92d1dea0840": ("а де віра вона там", 40),
     "f8ed20b26730351212a9af1a819e974711cd9945d8672aee3612b2210464490a": ("до побачення", 40),
+    "145cc0d2383adda1b1f5e758175a309ac3306cee5f0194594809ddae0977e492": ("хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно", 40),
+    "cc4a4eb473be1c2c6f0dcf657988cce3ce7d0ce0d93147e03ee42e3e8cbe8e58": ("так це він", 40),
 }
 
 
@@ -570,6 +642,16 @@ def stress_doubts(text: str, fact: dict[str, Any]) -> list[tuple[str, str, str]]
     return found
 
 
+def misheard_stress(fact: dict[str, Any], printed: str, heard: str) -> bool:
+    """Whether the doubt is the proven mistake of the stress model in this very file."""
+    digest = fact.get("sha256", "")
+    return MISHEARD.get(digest) == (printed, heard) or (digest, printed, heard) in MISHEARD_ALSO
+
+
+def known_unmeasured(word: str, fact: dict[str, Any]) -> bool:
+    return UNMEASURED.get(fact.get("sha256", "")) == word
+
+
 def known_near_y(word: str, fact: dict[str, Any]) -> bool:
     return NEAR_Y.get(fact.get("sha256", "")) == word
 
@@ -587,9 +669,10 @@ def sure(fact: dict[str, Any]) -> bool:
 
 def misheard_sound(word: str, fact: dict[str, Any]) -> bool:
     """Whether the only doubt about the sounds is the proven mistake of the letter model in this very file. A verdict
-    that is sure, or another sound, still counts."""
-    known = MISHEARD_SOUND.get(fact.get("sha256", "")) == (word, sounds_like(fact))
-    return known and (not fact["said"] or fact["by"] > UNSURE or fact["away"] > ODD) and not sure(fact)
+    that is sure still counts, except in ``MISHEARD_SURE``, and so does another sound."""
+    table = MISHEARD_SURE if sure(fact) else MISHEARD_SOUND
+    known = table.get(fact.get("sha256", "")) == (word, sounds_like(fact))
+    return known and (not fact["said"] or fact["by"] > UNSURE or fact["away"] > ODD)
 
 
 def fast_end(text: str, fact: dict[str, Any], computer: bool) -> bool:
@@ -613,7 +696,7 @@ def judge(
     if fast_end(text, fact, computer):
         proof = measured.end_note(fact.get("raw_end"), raw) if computer else None
         if computer and not proof and WHOLE_ENDS.get(fact.get("sha256", "")) == (word, fact["fall_ms"]):
-            proof = "the listener heard the whole end"
+            proof = "the course README proves the whole end"
         if not proof:
             doubtful.append(f"the end of “{word}” may be cut off (fades in {fact['fall_ms']} ms)")
         elif notes is not None:
@@ -642,7 +725,7 @@ def judge(
     doubtful += [
         reason
         for printed, heard, reason in stress_doubts(text, fact)
-        if MISHEARD.get(fact.get("sha256", "")) != (printed, heard)
+        if not misheard_stress(fact, printed, heard)
     ]
     return wrong, doubtful
 

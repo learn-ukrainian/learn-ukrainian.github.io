@@ -218,8 +218,17 @@ def test_a_computer_word_requires_its_receipt_and_measures_i_or_y(
         return any(f.place == address for f in sound.sound_faults(page, tmp_path, facts, about, [], reasons=reasons))
 
     assert rejected() is needs_measurement
+    monkeypatch.setitem(sound.vowels.UNMEASURED, facts[address]["sha256"], sound.vowels.letters(word))
+    assert not rejected()  # proven for exactly this file and word
+    monkeypatch.setitem(sound.vowels.UNMEASURED, facts[address]["sha256"], "вода")
+    assert rejected() is needs_measurement
+    monkeypatch.delitem(sound.vowels.UNMEASURED, facts[address]["sha256"])
     facts[address]["vowels"] = [[1, 4.1, 12.0]]
     assert not rejected()
+    facts[address]["word"] = word + "."  # the button has the full stop, the lesson's data has none
+    assert not rejected()
+    facts[address]["word"] = sound.vowels.letters(word) + ", " + word
+    assert rejected()
     facts[address]["word"] = "вода́"
     assert rejected()
     facts[address]["word"] = word
@@ -1021,15 +1030,16 @@ def test_only_the_known_sound_in_a_known_recording_needs_no_person(
     assert all(f"“{heard}”" in reason for _, reason in notes)
 
 
-@pytest.mark.parametrize(("model", "table"), [("stress", "MISHEARD"), ("letter", "MISHEARD_SOUND")])
+@pytest.mark.parametrize(("model", "table"), [("stress", "MISHEARD"), ("letter", "MISHEARD_SOUND"), ("sure letter", "MISHEARD_SURE")])
 def test_each_recording_a_model_mishears_has_its_proof(model: str, table: str) -> None:
     """Defect class: a recording is excused from the check of its stress or sounds, and nobody can see why."""
     text = (check.COURSE / "README.md").read_text(encoding="utf-8")
     text = text.partition(f"Recordings the {model} model mishears:")[2]
     rows = [[cell.strip(" `") for cell in line.split("|")[1:-1]] for line in text.strip().split("\n\n")[0].splitlines()]
-    assert {row[1]: (row[2], "" if row[3] == "∅" else row[3]) for row in rows[2:]} == {
-        digest[:12]: words for digest, words in getattr(sound.vowels, table).items()
-    }
+    excused = {(digest[:12], *words) for digest, words in getattr(sound.vowels, table).items()}
+    if model == "stress":
+        excused |= {(digest[:12], *words) for digest, *words in sound.vowels.MISHEARD_ALSO}
+    assert sorted((row[1], row[2], "" if row[3] == "∅" else row[3]) for row in rows[2:]) == sorted(excused)
     assert all(len(row) == 6 and all(row) for row in rows)
 
 

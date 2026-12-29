@@ -35,6 +35,7 @@ GAP_RATE = 24_000
 FRAME_MS = 5
 JOIN_MS = 20
 MAX_PAUSE_MS = 700
+CUT_SLACK_MS = 50  # the cutter's point may lie this far beside the digital silence of the raw take
 LONGEST_WAIT = 0.35  # seconds before the word starts
 LOUDER = 5.0  # dB from the middle of the lesson
 CUT = -25.0  # dB: a whole recording begins and ends much quieter than its loudest moment
@@ -334,8 +335,13 @@ def conversation_raw(address: str, digest: str, row: dict[str, str], *, line: bo
     return None
 
 
+def at_cut(start: int, end: int, cut: int) -> bool:
+    """Whether a raw pause belongs to this cut between two lines."""
+    return start - CUT_SLACK_MS <= cut <= end + CUT_SLACK_MS
+
+
 def _proven_pauses(path: Path, proof: Any, raw: str) -> bool:
-    """Every MP3 run must fit a raw pause containing a cut, allowing one frame at either edge."""
+    """Every MP3 run must fit a raw pause at a cut, allowing one frame at either edge."""
     if not isinstance(proof, dict) or proof.get("raw_sha256") != raw:
         return False
     trim, pauses = proof.get("trim_ms"), proof.get("pauses")
@@ -348,7 +354,7 @@ def _proven_pauses(path: Path, proof: Any, raw: str) -> bool:
         first, duration, cut = (pause.get(key) for key in ("start_ms", "length_ms", "cut_ms"))
         if type(first) is not int or type(duration) is not int or type(cut) is not int:
             return False
-        if first < 0 or not JOIN_MS <= duration <= MAX_PAUSE_MS or not first <= cut < first + duration:
+        if first < 0 or not JOIN_MS <= duration <= MAX_PAUSE_MS or not at_cut(first, first + duration, cut):
             return False
         spans.append((first, first + duration))
     runs = [(start + trim, length) for start, length in gaps(_samples(path, GAP_RATE)[0]) if length >= JOIN_MS]
@@ -476,6 +482,12 @@ def _word(address: str, text: str, about: dict[str, dict[str, str]]) -> str:
     return text if vowels.sayable(text) else about.get(Path(address).stem, {}).get("uk", "")
 
 
+def _as_heard(fact: dict[str, Any], word: str) -> str:
+    """The word as the receipt has it, if only the closing punctuation differs: “Марі́я.” is “Марі́я”."""
+    heard = fact.get("word", word)
+    return heard if heard.rstrip(" .!?…") == word.rstrip(" .!?…") else word
+
+
 def _heard(fact: dict[str, Any], word: str) -> bool:
     """Whether the receipt has the sounds and the stress of this recording for this word, or rightly has none."""
     return fact.get("word") == word and "stress" in fact if vowels.sayable(word) else "word" not in fact
@@ -549,7 +561,7 @@ def stress_notes(facts: dict[str, Any]) -> list[tuple[str, str]]:
         (address, reason)
         for address, fact in facts.items()
         for printed, heard, reason in (vowels.stress_doubts(fact["word"], fact) if "word" in fact else [])
-        if vowels.MISHEARD.get(fact.get("sha256", "")) == (printed, heard)
+        if vowels.misheard_stress(fact, printed, heard)
     ] + [
         (address, f"the и of “{fact['word']}” comes near і because й follows it")
         for address, fact in facts.items()
@@ -801,8 +813,9 @@ def sound_faults(
             if Path(address).stem not in (reasons or set()):
                 found.append((address, "is a single word in a computer-made voice, so use a human take or give the reason in voices.tsv"))
             # The measurement is used to distinguish и and і. Every word still needs its own sound receipt.
-            elif not fact or not _heard(fact, recording["uk"]) or (
+            elif not fact or not _heard(fact, _as_heard(fact, recording["uk"])) or (
                 not fact.get("vowels") and any(letter in vowels.letters(recording["uk"]) for letter in "иі")
+                and not vowels.known_unmeasured(vowels.letters(recording["uk"]), fact)
             ):
                 found.append((address, "has no measured vowels for this computer word, so renew its sound receipt with --receipts"))
         if not source.startswith((ANNA, COMMONS, PODOROZHI)) and source not in COMPUTER_SOURCES:

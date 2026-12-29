@@ -41,6 +41,8 @@ AUDIO_FILE = re.compile(rf"audio/a1/({LESSON.pattern})/[^/\t\r\n]+\.mp3")
 TAKE_FILE = re.compile(rf"(({LESSON.pattern})-[\w-]+)-[0-9]+\.wav")
 # TruffleHog's Phrase detector counts characters between its keyword and a hexadecimal token.
 PHRASE_CHECKSUM = re.compile(r"phrase.{0,40}[0-9a-f]{64}", re.IGNORECASE | re.DOTALL)
+# A lone sample this quiet (of 32768) for one frame splits the digital silence of a raw take, and nobody can hear it.
+REST_PEAK = 16
 Row = dict[str, str]
 
 
@@ -238,7 +240,8 @@ def _raw_digest(raw: str) -> str:
 
 
 def _raw_pauses(samples: Any, cuts: list[int]) -> list[dict[str, int]]:
-    """Join raw zero runs across samples of at most two 16-bit PCM units, then limit the whole pause."""
+    """Join raw zero runs across samples of at most two 16-bit PCM units, or across one frame of at most sixteen, then
+    limit the whole pause. The cut lies in it or at most ``CUT_SLACK_MS`` beside it."""
     import numpy
 
     per_ms = sound.GAP_RATE // 1000
@@ -247,14 +250,17 @@ def _raw_pauses(samples: Any, cuts: list[int]) -> list[dict[str, int]]:
         if length < sound.JOIN_MS:
             continue
         first = start
-        if spans and numpy.all(numpy.abs(samples[spans[-1][1] * per_ms : start * per_ms]) <= 2 / 32768):
-            first, _ = spans.pop()
+        if spans:
+            end = spans[-1][1]
+            limit = REST_PEAK if start - end <= sound.FRAME_MS else 2
+            if numpy.all(numpy.abs(samples[end * per_ms : start * per_ms]) <= limit / 32768):
+                first, _ = spans.pop()
         spans.append((first, start + length))
     return [
         {"start_ms": start, "length_ms": end - start, "cut_ms": cut}
         for start, end in spans
         for cut in cuts
-        if end - start <= sound.MAX_PAUSE_MS and start <= cut < end
+        if end - start <= sound.MAX_PAUSE_MS and sound.at_cut(start, end, cut)
     ]
 
 

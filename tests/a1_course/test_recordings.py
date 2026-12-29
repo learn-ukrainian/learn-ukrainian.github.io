@@ -6,6 +6,7 @@ import base64
 import hashlib
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -21,7 +22,7 @@ TAKE = {
 }  # fmt: skip
 
 
-@pytest.mark.parametrize(("peak", "end", "allowed"), [(2, 1970, True), (3, 1970, False), (2, 2095, False)])
+@pytest.mark.parametrize(("peak", "end", "allowed"), [(2, 1970, True), (17, 1970, False), (2, 2095, False)])
 def test_only_quiet_samples_join_the_zero_runs_at_a_cut(
     monkeypatch: pytest.MonkeyPatch, peak: int, end: int, allowed: bool
 ) -> None:
@@ -39,6 +40,43 @@ def test_only_quiet_samples_join_the_zero_runs_at_a_cut(
     pauses = recordings._raw_pauses(raw, [1605])
     proof = {"raw_sha256": "raw", "trim_ms": 0, "pauses": pauses}
     assert sound._proven_pauses(Path("conversation.mp3"), proof, "raw") is allowed
+
+
+def proven(monkeypatch: pytest.MonkeyPatch, raw: Any, mp3: Any, cut: int) -> bool:
+    monkeypatch.setattr(sound, "_samples", lambda path, rate: [mp3])
+    proof = {"raw_sha256": "raw", "trim_ms": 0, "pauses": recordings._raw_pauses(raw, [cut])}
+    return sound._proven_pauses(Path("conversation.mp3"), proof, "raw")
+
+
+@pytest.mark.parametrize(("cut", "allowed"), [(1380, True), (1330, False), (1610, True), (1660, False)])
+def test_the_cut_may_lie_a_little_beside_the_zeros_of_the_raw_take(
+    monkeypatch: pytest.MonkeyPatch, cut: int, allowed: bool
+) -> None:
+    """Defect class: silence of the raw take is called a join because the cut is 30 ms beside it, or any silence passes."""
+    import numpy
+
+    raw = numpy.ones(24 * 2200)
+    raw[24 * 1410 : 24 * 1580] = 0
+    assert proven(monkeypatch, raw, raw, cut) is allowed
+    joined = raw.copy()
+    joined[24 * 1700 : 24 * 1800] = 0  # silence that the raw take does not have
+    assert not proven(monkeypatch, raw, joined, cut)
+
+
+@pytest.mark.parametrize(("size", "rest", "allowed"), [(12, 1 / 24, True), (16, 5, True), (40, 1 / 24, False), (12, 20, False)])
+def test_only_a_tiny_rest_joins_two_zero_runs(
+    monkeypatch: pytest.MonkeyPatch, size: int, rest: float, allowed: bool
+) -> None:
+    """Defect class: lone samples of size 4 and 12 split the silence of a raw take, and the part without the cut counts
+    as a join; or a louder or longer sound is taken for silence."""
+    import numpy
+
+    raw = numpy.ones(24 * 2200)
+    raw[24 * 1400 : 24 * 1870] = 0
+    mp3 = raw.copy()
+    raw[24 * 1500 : 24 * 1500 + round(24 * rest)] = size / 32768
+    raw[24 * 1750] = 4 / 32768
+    assert proven(monkeypatch, raw, mp3, 1600) is allowed
 
 
 def row(file: str, content: bytes, **changed: str) -> dict[str, str]:
