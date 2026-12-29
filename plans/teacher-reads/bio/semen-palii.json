@@ -1,0 +1,54 @@
+{
+  "page": "bio/semen-palii",
+  "fingerprint": "sha256-v2-b64:ca_yoKcuB99DZOmEBqQxv7SrOJKlk_XhnHVHJ1mxI_8",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "c48ae3bf9f64c8143d5a53e4044546dc96ab3906bb5bd8808868d78c526b4bcf",
+  "model": "gemini-4-neon",
+  "date": "2026-12-27",
+  "recordings_checked": false,
+  "could_count": 9,
+  "about_plan": [
+    "scenes.md still carries several earlier «Пропуск» or narrow-excerpt cautions (scene 14 «не домислювати побиття конкретного судді», scenes 21–22 omitting тулумбаси and the executed captive on the Kodyma, scene 43 «смолоскип хлопської війни», scene 52 «відтяти ліве вухо») that have since been superseded by verbatim primary/academic citations in the finished page; updating scenes.md would keep the plan aligned with the verified sources.",
+    "scenes.md row 43 still marks Feliks Potocki's 1701 «смолоскип хлопської війни» quote as «Пропуск», whereas the page includes it at L127 (where it works well as a bridge from Part 7 into the 1702 uprising in Part 8)."
+  ],
+  "must": [
+    {
+      "place": "Частина 7. Хто має право порядкувати (абзац 54)",
+      "issue": "Unglossed archaic derogatory word «хлопської» (СУМ-20: хло́пський, заст., зневажл. — селянський, від «хлоп») has neither a word card nor an inline gloss, even though adjacent «смолоскип» has a word card. A learner of modern Ukrainian knows «хлопець» (boy) and will misread «хлопської війни» as «boys’ war» instead of «peasant/serf war».",
+      "status": "repaired",
+      "proof": "Paragraph 54 explains хлопської війни immediately after the quotation. The СУМ-20 mirror on slovnyk.me marks хлопський as archaic and derogatory and points to хлоп I.1, a peasant or serf. The original quotation occurs once in each view at 679f6a8432. Neither view contains the added words.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0,
+      "added": "Так він зневажливо назвав селянську війну.",
+      "added_before": [
+        0,
+        0
+      ]
+    },
+    {
+      "place": "Звідки ми це знаємо (абзац 4)",
+      "issue": "Unglossed archaic word «конечні» (СУМ-20: коне́чний, заст. — конче потрібний, обов’язковий, неодмінний) has neither a word card nor an inline gloss. Because of modern Ukrainian «кінець» (end) and false-friend interference, a learner will misread «були конечні» as «were final» instead of «were necessary / unavoidable».",
+      "status": "repaired",
+      "proof": "СУМ-20 mirror, конечний, gives the archaic sense конче потрібний. The author explains it immediately after the quotation.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    }
+  ],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:oVG_E-R6Uo5pF5cedGymOb_zjBAUv6a920gJZkRmlEE\", \"plan_sha256\": \"c48ae3bf9f64c8143d5a53e4044546dc96ab3906bb5bd8808868d78c526b4bcf\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Частина 7. Хто має право порядкувати (абзац 54)\", \"issue\": \"Unglossed archaic derogatory word «хлопської» (СУМ-20: хло́пський, заст., зневажл. — селянський, від «хлоп») has neither a word card nor an inline gloss, even though adjacent «смолоскип» has a word card. A learner of modern Ukrainian knows «хлопець» (boy) and will misread «хлопської війни» as «boys’ war» instead of «peasant/serf war».\", \"quote\": \"Тепер, писав 1701 року польський гетьман Фелікс Потоцький, Палій «намагається йти по слідах Хмельницького, що запалив смолоскип хлопської війни».\"}, {\"place\": \"Звідки ми це знаємо (абзац 4)\", \"issue\": \"Unglossed archaic word «конечні» (СУМ-20: коне́чний, заст. — конче потрібний, обов’язковий, неодмінний) has neither a word card nor an inline gloss. Because of modern Ukrainian «кінець» (end) and false-friend interference, a learner will misread «були конечні» as «were final» instead of «were necessary / unavoidable».\", \"quote\": \"Іван Крип’якевич вважав, що з погляду держави гетьманові гострі заходи «були конечні».\"}], \"could\": [\"Частина 9. Гість (абзац 66): «пересправах» («Час минав у пересправах, бесідах та бенкетах...») is an archaic/regional word absent from ULIF, СУМ-20, and ВТС (attested in Bukovinian regional usage as перегляд/обговорення справ); a brief inline gloss or word card would help learners who try to look it up.\", \"Частина 4. Де взяти коня (абзаци 24–25, 28): paragraph 24 names 1689, paragraph 25 says «Навесні він уже був на волі» without printing 1690, and paragraph 28 begins «Наступного року» (meaning 1691); adding «1690 року» in paragraph 25 or «1691 року» in paragraph 28 avoids reading «Наступного року» as 1690.\", \"Частина 7 (абзац 50) і Словник («черне́ць»): explaining «мурза» inline with «татарський вельможа» relies on a C1/bookish word («вельможа»), whereas the glossary card uses clearer «татарської знаті»; in the glossary card for «черне́ць», «прийняв постриг» could be glossed more plainly for learners.\", \"Частина 2 (абзац 12), Частина 5 (абзац 30), Частина 8 (абзац 65), Частина 9 (абзац 72) і Джерела («Як читати посилання»): archaic forms in quotes («займив ся полумінью», «бусурманські», «уздрим») could take brief glosses; also mentioning in «Як читати посилання» that mid-20th-century diaspora historians keep their original spelling would prevent learners from mistaking «хібащо» (абзац 65) for a modern spelling or typo.\", \"Словник («не́біж»): ULIF lists dual stress «не́бі́ж» (both не́біж and небі́ж); noting the accepted second stress variant is optional.\", \"Що залишилося сьогодні (Покровська церква у Фастові): the caption accurately avoids attributing the 1779–1781 building to Palii, but adding why the church appears on his page (if the source supports the local tradition linking the earlier church to him) would make the connection clear to readers.\"], \"about_plan\": [\"scenes.md still carries several earlier «Пропуск» or narrow-excerpt cautions (scene 14 «не домислювати побиття конкретного судді», scenes 21–22 omitting тулумбаси and the executed captive on the Kodyma, scene 43 «смолоскип хлопської війни», scene 52 «відтяти ліве вухо») that have since been superseded by verbatim primary/academic citations in the finished page; updating scenes.md would keep the plan aligned with the verified sources.\"]}\n{\"fingerprint\": \"sha256-v2-b64:ca_yoKcuB99DZOmEBqQxv7SrOJKlk_XhnHVHJ1mxI_8\", \"plan_sha256\": \"c48ae3bf9f64c8143d5a53e4044546dc96ab3906bb5bd8808868d78c526b4bcf\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Звідки ми це знаємо · L281\", \"issue\": \"Glossing archaic «конечні» as «конче потрібні» is dictionary-accurate (СУМ-20 defines конечний as «конче потрібний»), and «потрібні» already prevents a false-friend reading («final»), but a learner who does not know «конечні» may not know the cognate adverb «конче» either; a plainer gloss such as «необхідні» or «дуже потрібні» would be immediately clear.\", \"quote\": \"Іван Крип’якевич вважав, що з погляду держави гетьманові гострі заходи «були конечні», тобто конче потрібні.\"}, {\"place\": \"Звідки ми це знаємо · L281\", \"issue\": \"«гетьманові» is grammatical here as the plural possessive adjective («гетьма́нові», the hetman's), but because the homograph «гетьманові» appears five times earlier on the page as the dative singular noun («ге́тьманові»), a learner can momentarily misparse it; «гострі заходи Мазепи» (or «гострі заходи гетьмана») removes that garden path.\", \"quote\": \"з погляду держави гетьманові гострі заходи «були конечні»\"}, {\"place\": \"Частина 7. Хто має право порядкувати · L127\", \"issue\": \"Clear in context, though naming the glossed word and speaker explicitly (e.g., ««Хлопською» Потоцький зневажливо назвав селянську війну.») would avoid any momentary hesitation over whether «він» refers to Potocki or Khmelnytsky and confirm that «хлопської» (not «смолоскип») is the contemptuous label.\", \"quote\": \"Так він зневажливо назвав селянську війну.\"}], \"about_plan\": [\"scenes.md row 43 still marks Feliks Potocki's 1701 «смолоскип хлопської війни» quote as «Пропуск», whereas the page includes it at L127 (where it works well as a bridge from Part 7 into the 1702 uprising in Part 8).\"]}",
+  "response_sha256": "cbdd514e2c6e1fe81b0e244ef3c00dead8c51d06bd4618bdc18f21c735f7847e",
+  "must_count": 2,
+  "before_fingerprint": "sha256-v2-b64:oVG_E-R6Uo5pF5cedGymOb_zjBAUv6a920gJZkRmlEE",
+  "recorded_at": "2026-12-27T01:34:54Z",
+  "step_timestamps": {
+    "teacher_read": "2026-12-27T01:34:54Z",
+    "teacher_reread": "2026-12-27T02:46:03Z"
+  },
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6"
+}

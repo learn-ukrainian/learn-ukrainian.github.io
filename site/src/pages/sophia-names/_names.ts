@@ -11,6 +11,8 @@ export interface Inscription {
   authors: string;
   reading: string;
   translation: string;
+  /** The portal's own English side. AI made its translations from the Ukrainian ones. */
+  english: { translation: string; authors: string };
   language: string;
   photo: string;
   drawing?: { url: string; year: number | null };
@@ -141,14 +143,15 @@ export function pick(answer: Inscription[], name: string): { found: Inscription[
   return { found, unclear: found.length < named.length };
 }
 
-export function dates({ first, last }: Pick<Inscription, 'first' | 'last'>): string {
-  if (first === null) return 'невідомо';
+export function dates({ first, last }: Pick<Inscription, 'first' | 'last'>, lang: 'uk' | 'en' = 'uk'): string {
+  if (first === null) return lang === 'en' ? 'unknown' : 'невідомо';
   // One record on the portal ends in the year 13015.
-  if (last === null || last < first || last > 2100) return `від ${first}`;
+  if (last === null || last < first || last > 2100) return `${lang === 'en' ? 'from' : 'від'} ${first}`;
   return first === last ? `${first}` : `${first}–${last}`;
 }
 
-export function inscriptions(count: number): string {
+export function inscriptions(count: number, lang: 'uk' | 'en' = 'uk'): string {
+  if (lang === 'en') return `${count} inscription${count === 1 ? '' : 's'}`;
   const word = { one: 'напис', few: 'написи' }[new Intl.PluralRules('uk').select(count) as 'one' | 'few'];
   return `${count} ${word ?? 'написів'}`;
 }

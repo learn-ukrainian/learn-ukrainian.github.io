@@ -1,0 +1,45 @@
+{
+  "page": "bio/petro-doroshenko",
+  "fingerprint": "sha256-v2-b64:FNPAYc3NoMDEM3PLRriCdoKOxxlxFVVf63NTa8WcEB0",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "db08f9a87d9bb0fe78d8debcb021d328ba40c2fcc82e1ef072b269d199c0c8b8",
+  "model": "gemini-4-neon",
+  "date": "2026-12-28",
+  "recordings_checked": false,
+  "could_count": 8,
+  "about_plan": [
+    "scenes.md, рядок 44 · Row 44 dates Polkhovskyi’s visit to «вечір у червні 1673», whereas the page follows Smolii & Stepankov’s July date («липневого вечора 1673 року» in 54 and «липень 1673 року» in «Одне речення») and documents Chukhlib’s June date in note 54.",
+    "scenes.md, рядок 59 · Leaving the March 1676 farewell letter to Sirko out of the narrative («Залишити для читача після розповіді») while keeping the 1675 letter to Sirko in row 3 / paragraph 6 requires explicitly qualifying the 1676 letter whenever it is referenced in backmatter such as «Що залишилося невідомим».",
+    "In scenes.md, the header sets «Дати за новим стилем», while row 59 keeps the Old Style date printed on the letter in літопис Величка («21 березня 1676», corresponding to 31 March 1676 New Style); marking it «за старим стилем» or aligning calendar style would keep the plan consistent."
+  ],
+  "must": [
+    {
+      "place": "Що залишилося невідомим",
+      "issue": "Wrong conclusion of the learner: the only letter to Sirko mentioned in the narrative is the 1675 letter in paragraph 6 (about his father and the Shahin-Giray war, cited from Dmytro Doroshenko), whereas the disputed March 1676 farewell letter from Velychko’s chronicle (explained in «Де розходяться свідчення» under paragraph 74) never appears in the narrative. Calling it simply «Лист до Сірка» and asking «Чи справді його написав Дорошенко?» leads a reader to think the 1675 letter in paragraph 6 is the unverified Velychko letter; name it explicitly as the March 1676 farewell letter in Velychko.",
+      "status": "repaired",
+      "proof": "The question and its source label now identify the farewell letter of 21 March 1676 in Velychko II, chapter 17, note 709. Paragraph 6 describes a different letter.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    }
+  ],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:4xnDLiJb_1Vpbq1RQFqidzIwCba42jVZ_phoHXoaOgY\", \"plan_sha256\": \"db08f9a87d9bb0fe78d8debcb021d328ba40c2fcc82e1ef072b269d199c0c8b8\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Що залишилося невідомим\", \"issue\": \"Wrong conclusion of the learner: the only letter to Sirko mentioned in the narrative is the 1675 letter in paragraph 6 (about his father and the Shahin-Giray war, cited from Dmytro Doroshenko), whereas the disputed March 1676 farewell letter from Velychko’s chronicle (explained in «Де розходяться свідчення» under paragraph 74) never appears in the narrative. Calling it simply «Лист до Сірка» and asking «Чи справді його написав Дорошенко?» leads a reader to think the 1675 letter in paragraph 6 is the unverified Velychko letter; name it explicitly as the March 1676 farewell letter in Velychko.\", \"quote\": \"Лист до Сірка. Чи справді його написав Дорошенко? Видавці Величка не мають певності.\"}], \"could\": [{\"place\": \"Після розповіді — Кому дати останнє слово?\", \"issue\": \"«смерти» is a normative genitive singular variant under Правопис 2019 § 95 (Примітка 1), but the narrator’s own prose elsewhere uses «смерті» («До трьохсотих роковин смерті» in «Куди можна поїхати»). Using «смерті» consistently avoids puzzling an intermediate learner.\", \"quote\": \"Після смерти про Дорошенка заговорили по-різному.\"}, {\"place\": \"Частина XII, абзац 79; Рідні й близькі\", \"issue\": \"«схима» is a specialized monastic term that appears twice without a word card or inline gloss (similarly «холопом» in 84 and «стольника» in «Рідні й близькі»); adding a stressed word card or short gloss would help learners.\", \"quote\": \"У чернецтві вона звалася Митродорою, у схимі Марією.\"}, {\"place\": \"Після розповіді — Що означав помах руки?\", \"issue\": \"Naming «при Брюховецькому» instead of «при гетьмані» removes brief ambiguity between the two hetmans on this card (matching paragraph 32), and a short parenthetical gloss connecting «серденята» to «сердюки» would make the historical variant immediately transparent.\", \"quote\": \"Яган Гульц (полковник на царській службі, служив у Гадячі при гетьмані) — «спробував утекти, але його схопили серденята й убили»\"}, {\"place\": \"Словник — осаву́л\", \"issue\": \"ULIF and СУМ-20 classify «осавул» as an animate noun (the officer holding the post, «виборна службова особа»); defining it first as a person («Виборний старшина / посадовець...») rather than «Виборна посада» better matches its grammatical animacy.\", \"quote\": \"осаву́л — Виборна посада в козацькому війську. Генеральний осавул належав до найвищої старшини.\"}, {\"place\": \"Частина III, абзац 16; Частина VI, абзац 42\", \"issue\": \"In the phone view, «бранців» is first linked to the glossary in paragraph 20 rather than on its first occurrence in paragraph 16, and paragraph 42 links the verb «присягати» to the noun card «прися́га» even though the noun «Присягу» appears in the very next sentence.\", \"quote\": \"для бранців сто возів / а присягати султанові відмовилася\"}], \"about_plan\": [{\"place\": \"scenes.md, рядок 44\", \"issue\": \"Row 44 dates Polkhovskyi’s visit to «вечір у червні 1673», whereas the page follows Smolii & Stepankov’s July date («липневого вечора 1673 року» in 54 and «липень 1673 року» in «Одне речення») and documents Chukhlib’s June date in note 54.\"}, {\"place\": \"scenes.md, рядок 59\", \"issue\": \"Leaving the March 1676 farewell letter to Sirko out of the narrative («Залишити для читача після розповіді») while keeping the 1675 letter to Sirko in row 3 / paragraph 6 requires explicitly qualifying the 1676 letter whenever it is referenced in backmatter such as «Що залишилося невідомим».\"}]}\n{\"fingerprint\": \"sha256-v2-b64:2OoIsZipydMfXnLKOrsjZ0BEUCsYgVh2QY_j80TnXxM\", \"plan_sha256\": \"db08f9a87d9bb0fe78d8debcb021d328ba40c2fcc82e1ef072b269d199c0c8b8\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Passage 2 («Чи справжній лист до Сірка.»): if the page literally uses a period rather than a heading separator, a question mark («Чи справжній лист до Сірка?») fits a direct interrogative better (Український правопис 2019, § 156).\", \"Passage 2 («перевірити його не можна»): «перевірити його справжність не можна» would name what cannot be verified before the verbatim quote.\", \"Passage 3 («Перевірити автентичність листа немає змоги»): adding an ellipsis («Перевірити автентичність листа немає змоги…») would signal that the sentence in примітка 709 continues.\"], \"about_plan\": [\"In scenes.md, the header sets «Дати за новим стилем», while row 59 keeps the Old Style date printed on the letter in літопис Величка («21 березня 1676», corresponding to 31 March 1676 New Style); marking it «за старим стилем» or aligning calendar style would keep the plan consistent.\"]}\n{\"fingerprint\": \"sha256-v2-b64:FNPAYc3NoMDEM3PLRriCdoKOxxlxFVVf63NTa8WcEB0\", \"plan_sha256\": \"db08f9a87d9bb0fe78d8debcb021d328ba40c2fcc82e1ef072b269d199c0c8b8\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}",
+  "response_sha256": "3ff52e97a66249fef2ecce95d530d066308711131f91f7231f283a27fdb02bac",
+  "must_count": 1,
+  "before_fingerprint": "sha256-v2-b64:4xnDLiJb_1Vpbq1RQFqidzIwCba42jVZ_phoHXoaOgY",
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "reviewer": "gemini-4-neon",
+  "recorded_at": "2026-12-28T08:36:35Z",
+  "step_timestamps": {
+    "teacher_read": "2026-12-27T03:23:50Z",
+    "teacher_reread": "2026-12-28T08:28:57Z"
+  },
+  "task": [
+    "cto-lifefix2-wh-petro-doroshenko",
+    "cto-lifefix5-re-petro-doroshenko",
+    "hist16-teach14780-dor"
+  ]
+}
