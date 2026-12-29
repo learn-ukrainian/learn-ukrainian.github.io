@@ -48,7 +48,7 @@ The editor writes down the name before she asks about the city, and she marks th
 | Марія | Мене́ зва́ти Марі́я. |
 | Editor | Ду́же приє́мно! |
 
-The page gives the editor’s greeting before the exercise. The learner orders the four lines after it, so no two cards are the same. Іри́на is known from lesson 1.
+The page gives the editor’s greeting before the exercise. The learner orders the four lines after it, so no two cards are the same. The instruction says that Mariia speaks next and that the two take turns, so only one order is right. Іри́на and Ду́же приє́мно! are known from lesson 1, and the instruction repeats the meaning, “Nice to meet you!”
 
 ### Models
 

@@ -175,7 +175,7 @@ export const lesson: Lesson = {
       blocks: [
         { p: 'Mariia catches the greeting, {iryna-editor-hello} The rest gets lost in the noise.' },
         { p: 'Mariia greets the editor in return. The editor waits, pencil in hand. How can Mariia ask to hear the question again?' },
-        { exercise: { kind: 'quiz', name: 'Three lines at the table', instruction: 'Read Mariia’s request. Choose what each of the three lines means.', questions: [
+        { exercise: { kind: 'quiz', name: 'Three lines at the table', instruction: 'Read Mariia’s request, then listen to the other two lines. Choose what each of the three lines means.', questions: [
           interpret('mariia-repeat', 'What does Mariia ask for after the tram goes by?',
             ['The question again', '“Повторі́ть, будь ла́ска.” means “Could you say that again, please?”'],
             ['The editor’s name', 'The editor asks for a name with Як вас зва́ти?'],
@@ -287,7 +287,7 @@ export const lesson: Lesson = {
         { p: 'The editor’s Дя́кую! is for the details. Mariia’s warmer thanks are for the gift.' },
         { p: 'On a quiet day the same meeting goes differently. The editor has time to introduce herself. This is how she begins.' },
         { table: [['Editor', '{iryna-editor-hello}', lines['iryna-editor-hello'].en]] },
-        { exercise: { kind: 'order', name: 'A quieter moment', instruction: 'This time there’s no tram. The editor has greeted Mariia. Put the next four lines in order. You’ll hear each line as you tap it.', items: cards.map(key => lines[key].uk), correct_order: order,
+        { exercise: { kind: 'order', name: 'A quieter moment', instruction: 'This time there’s no tram. The editor has greeted Mariia. Mariia speaks next, and the two take turns. Put the next four lines in order. You’ll hear each line as you tap it. Ду́же приє́мно! from lesson 1 means “Nice to meet you!”', items: cards.map(key => lines[key].uk), correct_order: order,
           explanation: 'The editor greets Mariia. Mariia greets her back. The editor gives her own name and asks Mariia’s. Mariia answers, and the editor says she’s pleased to meet her.',
           sounds: byText(cards), conversation: conversation('conversation-lesson-05-iryna') } },
         { exercise: { kind: 'quiz', name: 'Your turn at the table', instruction: 'Say each reply aloud, using your own name. Then choose the words Mariia used in the same situation.', questions: [

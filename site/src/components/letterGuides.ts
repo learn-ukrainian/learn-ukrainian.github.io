@@ -269,7 +269,7 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     capitalText: 'The left curve starts just below the top line and turns back to the left at the writing line. A straight stroke runs down the centre. A sloping stroke crosses it. The right curve starts at the top right and opens to the right.',
     smallText: 'The curves and the centre stroke all fit between the middle line and the writing line. The sloping stroke joins the curves across the centre.',
     next: 'а',
-    joinText: 'The right curve runs into the top of а at the end of їжа.',
+    joinText: 'The right curve turns on the writing line and leads up to the oval of а at the end of їжа.',
     mistakeText: 'Both curves are separate from the centre stroke. Draw the sloping stroke across the centre to join them.',
   },
   Щ: {

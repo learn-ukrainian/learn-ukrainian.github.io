@@ -62,6 +62,9 @@ This section wins over the ones above. The owner of the course chose both scenes
 | After the conversation | Three uses of будь ла́ска | “please” in Mariia’s request | The editor no longer says it. |
 | The caption about the two friends | Before the conversation | Beside the words for friends in the last part | The main passage has room for 40 Ukrainian words. The caption has no part in the scene. |
 | Exercise 10 | Four cards from the editor’s greeting on | The page gives the editor’s greeting as the first line. Four cards follow, with Іри́на. | The scene as approved. Two cards with «До́брий день!» could not be told apart. |
+| Exercise 10, instruction | The editor has greeted Mariia. Put the next four lines in order. | It also says that Mariia speaks next, that the two take turns, and what Ду́же приє́мно! means. | The teacher (29 December): a second order was natural, and the meaning came only later. Lesson 1 teaches the line. |
+| Exercise 1, instruction | Read Mariia’s request. | Read Mariia’s request, then listen to the other two lines. | Two of the three lines can only be heard. |
+| Handwriting, the join of ж and а | The right curve runs into the top of а. | The right curve turns on the writing line and leads up to the oval of а. | The teacher (29 December): the drawing joins the letters at the writing line. |
 | Exercise 11 | The short phrases sounded after the answer. “The editor points to the map.” | Mariia’s whole lines from the scene. “The editor asks Де ви живете́?” | The question comes from the conversation. |
 | Word list | — | «Де ви живете́?» and «Дя́кую! Ось журна́л.» | Two new lines to use. «Ось, будь ла́ска.» stays for lesson 9. |
 | Last page | “a picture of their own” | “pictures of their own” | In lesson 6 the magazine wants two. |
