@@ -144,3 +144,20 @@ I wrote [additions.md](additions.md) and [scenes.md](scenes.md) **after** the pa
 - Kelembet's own p. 22 confirms the sense of the earlier correction to 31. Retain the corrections to 32 and 78 as well (Makhnovets, p. 391, Life, p. 301, «вси за тя приимемъ опитимью»).
 - Leave the two sequences in 64 and 77 open. Claims 80 and 84 juxtapose accounts that do not establish which journey preceded the battle or which prince went to Batu first.
 - Retain the Commons photograph of Novgorod's St Sophia dated about 1900 (picture 2). It depicts the church in the story. Neither the Kyiv cathedral nor Béla requires a substitute illustration. The Kyiv reserve's website refused automated access, so its address remains unverified.
+
+## Corrections after the whole reading, 29 December 2026
+
+The 24 events and their 24 citations now run from spring 1223 to September 1246. The narrative keeps its flashbacks. Paragraph 39 uses the chronicle’s Володимир. The map still says Середа. The caption and note give Zharkykh’s Середа-Шльонська, retain the competing identification and keep the Polish spelling in the travel link.
+
+The 1989 page images decide the letters. On p. 384 the italic conjunction is «і». On p. 401 the vertical line after «з ним» marks a division in the manuscript. Both occurrences of lowercase «бог» in the printed quotations now open a card explaining § 53. The speaker in 62 means finding his opponents. The card gives the obsolete sense.
+
+The full Yakovenko download has 587 pages. Printed p. 105 is PDF p. 107. Both Sophia links now go to the reserve’s current home. The two quotations from the encyclopedia have separate page links and the title on p. 340 retains its inner quotation marks. Both copies of the miniature credit omit the unsupported place of origin.
+
+### Optional points
+
+1. Taken in 77. The chronicle describes leading visitors around the bush on p. 405. It does not identify the bush as an idol.
+2. Taken where readers lacked help. Cards explain Чермний and покута. The text explains Многократ, цар and мощі. Данини already opens the card дани́на. The existing cards for легенда and плащ still work.
+3. Taken in 34. The previous lines on p. 391 and Zharkykh on p. 78 identify the captured princes. The quotation stays intact.
+4. Taken in 40, 44 and further reading. The same spelling rules apply to the author’s prose, translations, questions, cards, years, notes and exercises. Printed quotations retain the source wording.
+5. Taken for the translator in 47, whose name distinguishes his addition from the chronicler’s words. No new identification in 2. The chronicle gives «Грьцина» and note 2 already explains the uncertainty.
+6. Declined. The photograph shows the arches, column and light named in the alternative text. The angle is a framing preference.
