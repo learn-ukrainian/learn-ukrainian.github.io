@@ -69,3 +69,36 @@ The review read head `9746da22aea978716bdac8c7d926df355bc6446f` and asked for ch
 | F7. Paragraph 67 goes back in time | Fixed. It now says «ще раніше». |
 | F7. The line about the portrait stands three times | Fixed. It is gone from the picture credits. It stays under the cover and in 46. |
 | F7. Questions in parts IV and VII (41, 48, 54, 76) | Not changed. They stand far apart, and each is answered at once. |
+
+## Preparation for the first full teacher reading, 29 December 2026
+
+The earlier counts and decisions above describe the earlier edit. After publication, GPT-6 Codex reconstructed [scenes.md](scenes.md) from the finished story and wrote [additions.md](additions.md) by comparing the first draft at `494e6e16a1` with the page. Neither file existed at the time of writing the story. The table gives passages, locations and links for the changes below. Numbers with № refer to the [source collection](../yaroslav-sources/sources.md#2-claims).
+
+### Changes a reader can see since the preceding 0.9
+
+| Place | Change and evidence |
+| --- | --- |
+| 12 | Removed «і вертатися стало нічим». Mahnovets, p. 82 (№ 38), says the men pushed the boats away. It does not say they had no way back. |
+| 15, 50 and the fourth witness paragraph | «пізнє і неясне», «з грецької і переписувати», «Софії і написи» under Правопис 2019, § 24. Checked the neighbouring sounds under § 23, including «Грушевський уважав» in 42. The four remaining matches in 6, 60 and the card дружина add emphasis or mean “also”. No title or quotation changed. |
+| 38 and the 1036 event | Mstyslav outlived his only son. Kotliar names him and Mahnovets records his death in 1033 on p. 87. The two manuscript dates remain. Named Hrushevskyi and Kotliar for 1036 and attributed the event date to Kotliar (№ 79, 81 and the passages in row 38). |
+| 42 | Replaced the claim about a majority with Hrushevskyi's own preference for 1036 (vol. II, ch. I, web page 4, note 19). This further narrows F1 above. The distinction between the siege and the foundation in 42–43 remains (№ 87, 110, 112). |
+| 46 and picture 2, both caption and credit | Removed the inference that Westerveld supplied details himself. Zharkykh describes a partially surviving portrait (№ 120). The images show different numbers of figures. |
+| 71 | Limited the silence about the daughters' thoughts to the sources cited here, as in the note (№ 156, 182). |
+| Note 77 | Removed one sentence conflating the March thunder or lightning inscription in «Історія української культури», ch. 4, with the February inscription discussed by Korniienko (№ 192–193). The older [findings sheet](../yaroslav-sources/open-findings.md) F1 missed the sentence in the note. The body already identifies the modern translation in the press and leaves the interpretation open (first review F2). |
+| Cards гривня, шкандиба and успіння | Distinguished the silver ingot from the neck ornament гривна (УЛІФ forms, ВТС under both headwords and Hrushevskyi's verse). Restricted mockery to the voivode's speech (СУМ-20, шкандиба and шкандибайло, Mahnovets p. 82). Dropped a frequency claim about the Mother of God (ВТС, успіння). |
+| «Що про нього розповідають», item 10 | Limited both sentences on the New York remains to what the reserve reports (№ 177, slides 47–48). Slide 32 concerns the Kyiv examination. |
+| Picture 8, both caption and credit | The Commons description places the protection of the monument during the invasion in May 2022. Removed the specific claim about shelling. |
+| Places to visit, Sigillum | Distinguished the two visible tridents from the researchers' attribution to Sudyslav and made the last sentence conditional (№ 84). |
+| Edition history | Renewed 0.9 with the note «Уточнили свідчення про Ярослава та його братів і виправили сполучники.» The previous 0.9 is preserved. |
+
+The draft and fact-check table carry the same corrections where they repeat these statements. The language check flagged two stresses for inspection. УЛІФ confirms успі́ння. The automatic stress lookup for Ора́нта remains pending, and ВТС gives ора́нта. Both readings stay.
+
+### Earlier findings retained after checking
+
+- F3 and F4. Note 74 points to 39, 79 and 80 for Sudyslav (№ 82–83), and the wives note includes 28. The question about Ilarion names the Novgorod record of Yefrem in 1055 (№ 136 and Mahnovets, p. 95, note to 1051).
+- F5. Keep 14–17 separate. The chronicle, Halushka's reading of the saga and Kotliar's argument from the name give different grounds for the accounts (№ 25–34, Kotliar 1989, pp. 120–121). The opening of 17 already limits the agreement to the saga.
+- F6. Keep «один одного» for the brothers and «одне за одним» for the family group in 46 (26, № 120).
+- F7. The envoys in 68, the earlier exchange marked «ще раніше» in 67 and the shorter sequence of questions remain (№ 159, 93 and the passages in rows 67–69). The portrait line is absent from the credits (№ 120). Keep the questions in 41, 48, 54 and 76. The answers immediately address the site of the battle, the name of the gate, the law and the calendar respectively (№ 119, 108–109, 129–132, 170).
+- Source collection F2. Paragraph 45 counts only the domes over the central rooms, exactly the area Zharkykh specifies (№ 117).
+- Source collection F3. Keep the disclosed English translation of Laing in the saga notes (28–29, 58–60). The relevant passages are in the linked Heimskringla, including the Ladoga episode in chapter 95 of the saga of Olaf. The ‡ marker identifies saga testimony. The older request for an original or Ukrainian text remains a limitation of that collection.
+- Source collection F4. Keep Edmund's sons out. Hrushevskyi treats the stay as a possibility (№ 160).
