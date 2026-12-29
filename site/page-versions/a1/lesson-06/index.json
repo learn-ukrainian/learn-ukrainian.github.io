@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-06",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-29",
     "change": "Andrii finds Mariia in an old school photo, and every line has its own sound before the whole is played.",
-    "sha256": "d8633929b57a45a93c22a21cca8eb7e9adf26651a32fdbbaf9395a3d603d1785"
+    "sha256": "d8633929b57a45a93c22a21cca8eb7e9adf26651a32fdbbaf9395a3d603d1785",
+    "proof": {
+      "head": "4213b34feed5beb5ee493508cfd1d24e80048525",
+      "sha256": "f888fbf00ec1634b75078d141caca222b928419696f1f6c57c93f8d198fe4e96",
+      "inputs_sha256": "eb947c883ab8ab6798c45d95d591b394b786f53b0f37b5829d6c67804c31a619"
+    }
   },
   "kept": [
     {

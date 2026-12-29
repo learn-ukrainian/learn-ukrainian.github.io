@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-07",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-29",
     "change": "Two new conversations at the café doors, and every line has its own sound before the whole is played.",
-    "sha256": "a52664322fd0fa506faf7bc582c4d0baadc370148de31c25eeb9d6f0eb9feae1"
+    "sha256": "a52664322fd0fa506faf7bc582c4d0baadc370148de31c25eeb9d6f0eb9feae1",
+    "proof": {
+      "head": "4213b34feed5beb5ee493508cfd1d24e80048525",
+      "sha256": "f888fbf00ec1634b75078d141caca222b928419696f1f6c57c93f8d198fe4e96",
+      "inputs_sha256": "ef86b5fc480906734363c4845ce72b8009f09669f4400bc596d1c5e134904e3f"
+    }
   },
   "kept": [
     {
