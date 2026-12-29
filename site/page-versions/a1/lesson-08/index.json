@@ -2,10 +2,18 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-08",
   "selected": {
-    "version": "0.9",
-    "date": "2026-12-27",
-    "change": "First edition of this lesson.",
-    "sha256": "e55265b4424ba38e21f84d648f04f33ce9bd1cfc3e3ecaec417e4c79363d7748"
+    "version": "draft of 1.1",
+    "date": "2026-12-29",
+    "change": "Three new conversations, and every line has its own sound before the whole is played.",
+    "sha256": "71b8b3d0269de449d89b26d77efb281ca3b79883310fead05b494811984a5319"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "First edition of this lesson.",
+      "sha256": "e55265b4424ba38e21f84d648f04f33ce9bd1cfc3e3ecaec417e4c79363d7748",
+      "state": "former"
+    }
+  ]
 }
