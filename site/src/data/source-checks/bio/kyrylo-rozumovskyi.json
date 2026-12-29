@@ -387,6 +387,211 @@
           "settled": "corrected"
         }
       ]
+    },
+    {
+      "page": "bio/kyrylo-rozumovskyi",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 117,
+      "of": 883,
+      "text": "3f37394e",
+      "ids": "5aed977c c4fa290c 5f526414 9b6d7455 585f3ea9 a3a25ccd 56d3e980 b5bdb4c1 89ee1590 333b97f6 6dd007e9 9ce425b4 cea300fa 842dc320 6f34a37e 90a8083a 8cdb89e9 50c2e6bb 3a010bb7 b9f06772 b304fb88 1ab8dff7 0a4e890a 30c60539 903997ac 1bf10b08 9e5e3d50 5c69ce9f 949bbaa6 c9fab98c f25945aa a87a4490 5450c35e 03d737dd 7ecf148c a305e798 26d7291b 788a6c80 ac8e972f 8495c2b3 3487ed6c 0fed850b f1569327 5be03f69 727aa456 7912a776 5362139d 3ecbfb56 5d68469f 6eff3b3b bfa1846e dbdc7bbd 57db8e2a 7a872224 dbc534ba 9f8c5056 c9f9e014 7a87fc9b bb9b2c71 949e2ba9 62e58fc8 650a18e9 819ed921 18f3837e c59dd0c8 1f9ac76e dcb606a7 70078817 c3c6ac90 b96cc594 16fd9ce6 8c63153d f828b589 8a273093 391f89d6 68746541 258e0461 c449c378 f9ed0592 3f94cac2 bb10f2c6 60810a70 b1293e82 f8bd1bc5 be1040f6 fe74fcea 3104df9d 7fbf4332 d320c8d9 c60379c8 8665f46c fff8cf79 aa690ebb 2b6c18c0 81da78b1 3eee17ed 2e43d889 824c6ab1 9972c496 7107307c 6f045a8e 0ce75bf0 23c99abc 1bdfd8ef 1ea4aa2b da5f0bd8 f734766b 6bd0faaa 785b0b54 c0fe243b b206df11 91fd86d5 4d6c923e 612ade81 03da7459 666cdbb2 c7f97017",
+      "faults": [
+        {
+          "words": "c21102a3",
+          "kind": "uncheckable",
+          "said": "О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 62 ⟨https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf…",
+          "why": "Джерело О. Дзюба, «Останній гетьман України Кирило Розумовський» (https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf#page=1) відсутнє в завантаженому файлі джерел (/agy-inputs/0) і не знайдено на сервері sources (перевірено search_sources, get_full_text), а вебдоступ у пісочниці вимкнено.",
+          "settled": "kept: Check 4 confirmed a3a25ccd against О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 62."
+        },
+        {
+          "words": "d34edfa7",
+          "kind": "uncheckable",
+          "said": "За переказами, він пас сільське стадо й ходив на науку до дячка в сусіднє село Чемер.",
+          "why": "У відкритому джерелі О. Путро, ч. I, с. 31 є лише згадка про втечу Олексія з дому та поселення в Чемері у місцевого дячка, без згадки про «перекази», випасання сільського стада чи ходіння на науку до дячка (перевірено grep по всьому тексту Путра в /agy-inputs/0); інше зазначене для абзацу 5 джерело — О. Дзюба, с. 62 (svit-2010-22-2-62-dziuba.pdf) — відсутнє в /agy-inputs/0 та на сервері sources і не може бути відкрите.",
+          "settled": "kept: Check 4 confirmed b5bdb4c1 against О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 62."
+        },
+        {
+          "words": "c21102a3",
+          "kind": "uncheckable",
+          "said": "О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 62 ⟨https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf…",
+          "why": "Джерело О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 62 (svit-2010-22-2-62-dziuba.pdf#page=1) відсутнє в /agy-inputs/0 і не знайдено на сервері sources (search_sources, get_full_text), вебдоступ вимкнено.",
+          "settled": "kept: Check 4 confirmed 89ee1590 against О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 62."
+        },
+        {
+          "words": "c21102a3",
+          "kind": "uncheckable",
+          "said": "О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 62 ⟨https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf…",
+          "why": "Джерело О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 62 (svit-2010-22-2-62-dziuba.pdf#page=1) відсутнє в /agy-inputs/0 і на сервері sources (search_sources, get_full_text), вебдоступ вимкнено.",
+          "settled": "kept: Check 4 confirmed cea300fa against О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 62."
+        },
+        {
+          "words": "47c27b8a",
+          "kind": "uncheckable",
+          "said": "О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 64 ⟨https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf…",
+          "why": "Джерело О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 64 (svit-2010-22-2-62-dziuba.pdf#page=3) відсутнє в /agy-inputs/0 і на сервері sources (search_sources, get_full_text), вебдоступ вимкнено.",
+          "settled": "kept: Check 4 confirmed b304fb88 against О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 64."
+        },
+        {
+          "words": "ffa914a3",
+          "kind": "uncheckable",
+          "said": "Ханенко називає бабусю Наталією Дем’янівною, а в статті про рід Розумовських вона Кирилівна.",
+          "why": "Першу частину підтверджено за щоденником М. Ханенка на сервері sources (wave6-khanenko-shchodennyk, chunk c07247b6_c0536, с. 474: «матушка Наталія Демяновна»), але стаття О. Путра і В. Томазова «Розумовські» в ЕІУ (https://history.org.ua/?termin=Rozumovski_rid) відсутня в /agy-inputs/0 і не знайдена на сервері sources (search_sources, search_literary, get_full_text), тож згадку про «Кирилівну» перевірити неможливо.",
+          "settled": "kept: Check 4 confirmed 1ab8dff7 against М. Ханенко, «Щоденник», 1752, с. 473–474 and О. Путро, В. Томазов, «Розумовські», ЕІУ."
+        },
+        {
+          "words": "47c27b8a",
+          "kind": "uncheckable",
+          "said": "О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 64 ⟨https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf…",
+          "why": "Джерело О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 64 (svit-2010-22-2-62-dziuba.pdf#page=3) відсутнє в /agy-inputs/0 і на сервері sources (search_sources, get_full_text), вебдоступ вимкнено.",
+          "settled": "kept: Check 4 confirmed 5c69ce9f against О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 64."
+        },
+        {
+          "words": "652374b0",
+          "kind": "reference",
+          "said": "О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. 68 ⟨https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyry…",
+          "why": "Сторінки 68 і 153 справді містять усі факти абзацу 37, але сторінка 154 зайва: згадка про донесення у вересні 1760 р. повністю завершується на с. 153, а на с. 154 ідеться лише про використання козаків на приватних роботах на Українській лінії, втечі з форпостів 1757 р. та зубожіння козаків, чого немає в абзаці 37.",
+          "settled": "corrected"
+        },
+        {
+          "words": "6a79263b",
+          "kind": "uncheckable",
+          "said": "О. Путро, «Розумовський Кирило Григорович», ЕІУ ⟨https://history.org.ua/?termin=Rozumovskyj_K⟩.",
+          "why": "Стаття О. Путра «Розумовський Кирило Григорович» в ЕІУ (https://history.org.ua/?termin=Rozumovskyj_K) відсутня в /agy-inputs/0 і не знайдена на сервері sources (перевірено search_sources, search_literary, get_full_text), вебдоступ вимкнено.",
+          "settled": "kept: Check 4 confirmed 7a872224 against О. Путро, «Розумовський Кирило Григорович», ЕІУ."
+        },
+        {
+          "words": "9500ec74",
+          "kind": "uncheckable",
+          "said": "Його правнук, біограф родини Васильчиков, писав, що гетьман запрошував до свого маєтку майстрів з України, щоб можна було говорити з ними своєю мовою.",
+          "why": "Обидва зазначені для абзацу 71 джерела — стаття О. Путра в ЕІУ (https://history.org.ua/?termin=Rozumovskyj_K) та стаття О. Дзюби, с. 67 (svit-2010-22-2-62-dziuba.pdf#page=6) — відсутні в /agy-inputs/0 і не знайдені на сервері sources (перевірено grep по /agy-inputs/0 та search_sources, get_full_text), вебдоступ вимкнено.",
+          "settled": "kept: Check 4 confirmed 7a87fc9b against О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 67."
+        },
+        {
+          "words": "6a79263b",
+          "kind": "uncheckable",
+          "said": "О. Путро, «Розумовський Кирило Григорович», ЕІУ ⟨https://history.org.ua/?termin=Rozumovskyj_K⟩.",
+          "why": "Стаття О. Путра «Розумовський Кирило Григорович» в ЕІУ (https://history.org.ua/?termin=Rozumovskyj_K) відсутня в /agy-inputs/0 і не знайдена на сервері sources (search_sources, search_literary, get_full_text), вебдоступ вимкнено.",
+          "settled": "kept: Check 4 confirmed bb9b2c71 against О. Путро, «Розумовський Кирило Григорович», ЕІУ."
+        },
+        {
+          "words": "e6107adc",
+          "kind": "uncheckable",
+          "said": "О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 67 ⟨https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf…",
+          "why": "Джерело О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 67 (svit-2010-22-2-62-dziuba.pdf#page=6) відсутнє в /agy-inputs/0 і на сервері sources (search_sources, get_full_text), вебдоступ вимкнено.",
+          "settled": "kept: Check 4 confirmed 949e2ba9 against О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 67."
+        },
+        {
+          "words": "6a79263b",
+          "kind": "uncheckable",
+          "said": "О. Путро, «Розумовський Кирило Григорович», ЕІУ ⟨https://history.org.ua/?termin=Rozumovskyj_K⟩.",
+          "why": "Стаття О. Путра «Розумовський Кирило Григорович» в ЕІУ (https://history.org.ua/?termin=Rozumovskyj_K) відсутня в /agy-inputs/0 і не знайдена на сервері sources (search_sources, search_literary, get_full_text), вебдоступ вимкнено.",
+          "settled": "kept: Check 4 confirmed 819ed921 against О. Путро, «Розумовський Кирило Григорович», ЕІУ."
+        },
+        {
+          "words": "e6107adc",
+          "kind": "uncheckable",
+          "said": "О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 67 ⟨https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf…",
+          "why": "Джерело О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 67 (svit-2010-22-2-62-dziuba.pdf#page=6) відсутнє в /agy-inputs/0 і на сервері sources (search_sources, get_full_text), вебдоступ вимкнено.",
+          "settled": "kept: Check 4 confirmed 258e0461 against О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 67."
+        },
+        {
+          "words": "bb2086fe",
+          "kind": "uncheckable",
+          "said": "О. Путро, «Розумовський Кирило Григорович», ЕІУ ⟨https://history.org.ua/?termin=Rozumovskyj_K⟩. 9 січня називають Дзюба й напис на надгробку, який наводить Г…",
+          "why": "Напис на надгробку з датою «9 січня 1803 року» підтверджено в А. Грабовець, с. 400, але ані статтю О. Путра в ЕІУ (https://history.org.ua/?termin=Rozumovskyj_K), ані статтю О. Дзюби (svit-2010-22-2-62-dziuba.pdf) не вдалося відкрити: обох немає в /agy-inputs/0 та на сервері sources (search_sources, search_literary, get_full_text).",
+          "settled": "kept: Check 4 confirmed c449c378 against О. Путро, «Розумовський Кирило Григорович», ЕІУ and О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 67 and А. Грабовець, «Батуринський період життя Кирила Розумовського», с. 400."
+        },
+        {
+          "words": "d01cc9dc",
+          "kind": "uncheckable",
+          "said": "В Енциклопедії стоїть 3 січня за старим стилем і 15 січня за новим.",
+          "why": "Стаття О. Путра «Розумовський Кирило Григорович» в ЕІУ (https://history.org.ua/?termin=Rozumovskyj_K) відсутня в /agy-inputs/0 і не знайдена на сервері sources (search_sources, search_literary, get_full_text), тож дати «3 січня за старим стилем і 15 січня за новим» саме в ЕІУ перевірити неможливо.",
+          "settled": "kept: Check 4 confirmed f9ed0592 against О. Путро, «Розумовський Кирило Григорович», ЕІУ."
+        },
+        {
+          "words": "6fb7bf8e",
+          "kind": "uncheckable",
+          "said": "О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 65 ⟨https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf…",
+          "why": "Джерело О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 65, 67 (svit-2010-22-2-62-dziuba.pdf#page=4, #page=6) відсутнє в /agy-inputs/0 і на сервері sources (search_sources, get_full_text), вебдоступ вимкнено.",
+          "settled": "kept: Check 4 confirmed 3f94cac2 against О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 65 and с. 67."
+        },
+        {
+          "words": "9946c8f2",
+          "kind": "uncheckable",
+          "said": "У Козельці в соборі Різдва Богородиці поховали Розумиху, а в Лемешах над батьковою могилою син Олексій поставив церкву.",
+          "why": "О. Путро, ч. I, с. 208 підтверджує другу частину (у Лемешах «Трьохсвятительська церква, що її ще 1760 р. на власні кошти збудував над могилою свого батька Григорія Розума граф Олексій Розумовський»), але щодо собору Різдва Богородиці в Козельці каже лише, що його зведено на кошти Наталії Розумовської (Розумихи), і не згадує її поховання там (перевірено grep по всьому /agy-inputs/0). Друге зазначене для абзацу 86 джерело — О. Дзюба, с. 64 (svit-2010-22-2-62-dziuba.pdf#page=3) — відсутнє в /agy-inputs/0 та на сервері sources і не може бути відкрите.",
+          "settled": "kept: Check 4 confirmed 60810a70 against О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 64 and О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. 208."
+        },
+        {
+          "words": "47c27b8a",
+          "kind": "uncheckable",
+          "said": "О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 64 ⟨https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf…",
+          "why": "Джерело О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 64 (svit-2010-22-2-62-dziuba.pdf#page=3) відсутнє в /agy-inputs/0 і на сервері sources (search_sources, get_full_text), вебдоступ вимкнено.",
+          "settled": "kept: Check 4 confirmed be1040f6 against О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 64."
+        },
+        {
+          "words": "b5464285",
+          "kind": "uncheckable",
+          "said": "О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 63 ⟨https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf…",
+          "why": "Джерело О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 63, 66, 67 (svit-2010-22-2-62-dziuba.pdf#page=2, #page=5, #page=6) відсутнє в /agy-inputs/0 і на сервері sources (search_sources, get_full_text), вебдоступ вимкнено.",
+          "settled": "kept: Check 4 confirmed 824c6ab1 against О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 63, с. 66, с. 67."
+        },
+        {
+          "words": "49b4488e",
+          "kind": "uncheckable",
+          "said": "О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 65 ⟨https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf…",
+          "why": "Джерело О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 65, 67 (svit-2010-22-2-62-dziuba.pdf#page=4, #page=6) відсутнє в /agy-inputs/0 і на сервері sources (search_sources, get_full_text), вебдоступ вимкнено.",
+          "settled": "kept: Check 4 confirmed 0ce75bf0 against О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 65, с. 67."
+        },
+        {
+          "words": "7a2049c9",
+          "kind": "uncheckable",
+          "said": "О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 62 ⟨https://www.mao.kiev.ua/biblio/jscans/svitogliad/svit-2010-22-2/svit-2010-22-2-62-dziuba.pdf…",
+          "why": "Джерело О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 62 (svit-2010-22-2-62-dziuba.pdf#page=1) відсутнє в /agy-inputs/0 і на сервері sources (search_sources, get_full_text), вебдоступ вимкнено.",
+          "settled": "kept: Check 4 confirmed da5f0bd8 against О. Дзюба, «Останній гетьман України Кирило Розумовський», с. 62."
+        },
+        {
+          "words": "5c0b12ab",
+          "kind": "uncheckable",
+          "said": "На стінах видно цеглуСергій Клименко, вересень 2006 ⟨https://commons.wikimedia.org/wiki/File:Baturyn_Place.JPG⟩ · CC BY-SA 3.0 ⟨https://creativecommons.org/l…",
+          "why": "Перевірено локальне зображення site/src/data/bio/entries/kyrylo-rozumovskyi/kolony.webp — на стінах палацу справді видно оголену цеглу; проте файл не містить EXIF/XMP-метаданих, а сторінки Вікісховища https://commons.wikimedia.org/wiki/File:Baturyn_Place.JPG немає в /agy-inputs/0 і її неможливо відкрити без вебдоступу, щоб перевірити авторство (Сергій Клименко), дату (вересень 2006), адресу файлу та ліцензію CC BY-SA 3.0.",
+          "settled": "kept: See check 4, finding 4.1 for the Commons credit, licence and conflicting dates."
+        },
+        {
+          "words": "fcba3836",
+          "kind": "uncheckable",
+          "said": "Один указ про українців вийшов за наполяганням гетьмана.",
+          "why": "У відкритому джерелі О. Путро, ч. I, с. 58 написано «Під впливом гетьмана в Україні-Гетьманщині з’явився царський указ від 13 січня 1752 р.», а не «за наполяганням гетьмана»; формулювання «За наполяганням Р.» у вправі приписане статті в ЕІУ (https://history.org.ua/?termin=Rozumovskyj_K), якої немає в /agy-inputs/0 та на сервері sources і яку неможливо відкрити.",
+          "settled": "kept: Check 4 confirmed 4d6c923e against О. Путро, «Розумовський Кирило Григорович», ЕІУ."
+        }
+      ]
+    },
+    {
+      "page": "bio/kyrylo-rozumovskyi",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 23,
+      "of": 883,
+      "text": "3f37394e",
+      "ids": "a3a25ccd b5bdb4c1 89ee1590 cea300fa b304fb88 1ab8dff7 5c69ce9f 7a872224 7a87fc9b bb9b2c71 949e2ba9 819ed921 258e0461 c449c378 f9ed0592 3f94cac2 60810a70 be1040f6 824c6ab1 0ce75bf0 da5f0bd8 c0fe243b 4d6c923e",
+      "faults": [
+        {
+          "words": "5c0b12ab",
+          "kind": "uncheckable",
+          "said": "На стінах видно цеглуСергій Клименко, вересень 2006 ⟨https://commons.wikimedia.org/wiki/File:Baturyn_Place.JPG⟩ · CC BY-SA 3.0 ⟨https://creativecommons.org/l…",
+          "why": "На зображенні kolony.webp видно цеглу на стінах палацу, але файл не містить EXIF/XMP-метаданих про автора, дату чи ліцензію. Сторінка https://commons.wikimedia.org/wiki/File:Baturyn_Place.JPG відсутня серед 12 завантажених джерел у hist19-rc-roz2.txt та на сервері sources (перевірено через grep і search_sources), а пісочниця не має доступу до мережі, тому автора (Сергій Клименко), дату (вересень 2006), адресу файлу й ліцензію (CC BY-SA 3.0) відкрити та перевірити не вдалося.",
+          "settled": "kept: Commons File:Baturyn Place.JPG (revision 1117629669) credits Sergiy Klymenko and links CC BY-SA 3.0 Unported. Its Date field reads September 2006, as in the caption. The capture date is uncertain. EXIF reads 27 June 2004 and the first upload was 29 May 2006. Exposed brick is visible in kolony.webp. https://commons.wikimedia.org/w/index.php?title=File:Baturyn_Place.JPG&oldid=1117629669"
+        }
+      ]
     }
   ],
   "sentences": {
@@ -395,30 +600,30 @@
     "role": "ed9abeb8",
     "period": "fa13b95f",
     "opening": "b9a86987 46a74348 c63c6b29 067610ec",
-    "chapters 1": "9216705c 0fa8599f 8dd08201 62653af7 417745a8 04528490 30341cad d1e86a3d 086cbcce 70f00faf 5ee50049 5983d18f a34b0f59 d5d2d4ac aae40276 bb5d75b0 87b588c2 6fd0db7c 0a025684 fa008750 316bfa1f c2ba02a3 1c195b4f 931e5579 b4120133 fe3c6574 9c61988f 33b8fd7f 33009268 494a4164 ee1db11b a9857d25 856c0e70 e36bd61c b9a575b3 1d08f1d9 a4779073 c2a19942 466c2e6d",
-    "chapters 2": "a4e10ba1 f475d946 f5234edf 80ad0300 8ea24a6e 788913f7 f66afa2f 974b7b33 162720d3 5c1eeb1c 1527d3be d2512334 d3a8abd0 875db683 4ba1932c 74f4eed0 f69e6c30 0359efe6 3abbb21f 81e7624a 22e94161 125a4b7a 45c8816a 32ba1c65 b277a043 b10dfe55 655e880b 661c6f01 a769c9e1 f4d4be5a 99acbe7b 409d3dfd add6f1df",
+    "chapters 1": "9216705c 5aed977c 0fa8599f 8dd08201 c4fa290c 5f526414 9b6d7455 62653af7 417745a8 04528490 30341cad d1e86a3d 086cbcce 70f00faf 5ee50049 5983d18f a34b0f59 d5d2d4ac aae40276 bb5d75b0 87b588c2 6fd0db7c 0a025684 fa008750 585f3ea9 a3a25ccd 316bfa1f c2ba02a3 56d3e980 b5bdb4c1 1c195b4f 931e5579 89ee1590 333b97f6 b4120133 fe3c6574 9c61988f 33b8fd7f 33009268 494a4164 ee1db11b a9857d25 856c0e70 e36bd61c b9a575b3 1d08f1d9 a4779073 c2a19942 466c2e6d",
+    "chapters 2": "a4e10ba1 6dd007e9 f475d946 f5234edf 80ad0300 8ea24a6e 788913f7 f66afa2f 974b7b33 162720d3 5c1eeb1c 1527d3be d2512334 d3a8abd0 875db683 4ba1932c 74f4eed0 f69e6c30 0359efe6 3abbb21f 81e7624a 22e94161 125a4b7a 45c8816a 32ba1c65 b277a043 b10dfe55 655e880b 661c6f01 a769c9e1 f4d4be5a 9ce425b4 cea300fa 99acbe7b 409d3dfd add6f1df 842dc320 6f34a37e 90a8083a",
     "chapters 3": "d7283dd4 79f5ef74 953eba1d c0e08922 c2a957ff 2880b6ba 80e13051 a9319738 62ea7215 e1dcc266 04a7665b 00c9140b e5309ffa cc227276 2a8f1944 8ef4c297 2fd14cb5 6e184aa5 9fd8046f edbb2015 913a021f a9f2d135 e954d804 36ffddba 5984515e 1b8e7414 7d45e746 fa38ee08 a76cd0d6 c7a77bde 995e27b6 c086b7dc 9ea336b9 2f2beefa 0184a928 bffde67c c9267524 3ac3dbbd 86c93869 f502b8be 9dafe6ed 36d9c9c3 38233000 3ccc45bd 7a03b174 ae6799b5 1c33c1b8 18c6952a 51eb4871 27fe2af9 667b1703 ded5072a",
-    "chapters 4": "ef4d869f ac631c62 d25d4003 b034f29c 7793bfd5 eed483e2 edf01d4b 2be3ca61 30edc310 617c15b1 d8f6dae1 ef6e4012 8ad89dab abd26845 3e9039a4 c300ee12 1a8ac748 7d1b760d a81c41f6 4b6c33d4 d819ff96 f35fa30e e83aab00 4ef551da 8ffe42f1 ae711bc1 fbf5378d 4fecccb7 c48f511f 58422a13 704bc733 e765459c f8012ae7 8cf7185a 6dad3220 5a53a3fb 0c315b85 1a97d9bf c1125acb fa1ac481 1968966b c046ea5c",
-    "chapters 5": "c44ee264 f811d116 b19a1bb2 8e90678e 178ecc67 bb92df8b 1d5ce2ee e39a2bcd fc55fee5 5ac0fcd2 f6a6dc46 4237b8df 41e2451c a723f2ce b0df2797 68c4329c ad95d8c4 5933124d 11cb6bc5 97851cce 599fd476 978e833b 8e369905 cc2b0635 0298cad7 70f6f9cb 4aea5cdd f232486f e923e8a6 4a13a33d ee6e8158 8c232295 5278658b 82e915b2 6d868a2b 1dd718e8 a0d3b791 34a6f95d cbdd2047 c3dbbd8a 960e0262 97e03575 bb3de8f8 9e0a7a69 9ab0bb79 5193efe1 428b5084 a3956f36 570fc5b6 0b4bc9ee ddc72ff0 5be5e1a0 56c96892 09d6fa07 bb63ca96",
-    "chapters 6": "c7e4ddc5 788f2bc6 6c58cfa9 6cbb1ef0 866fc975 dc09f7ae f23bdb7a 56809da2 6b1adb9f 55400e40 7a973e91 67e3b345 e0b12921 aee2a1c3 ec1859f6 425c45e6 0fbb7026 477be45c addf62ae ac658a59 c13b99f9 4305d3a8 fdd6bf4b 3cb77cac 2b3915f9 11fff6ed b8e68df4 f62d55ef 4b3b1b5f b6eb2ad4 8da209cb 3851048a b69a6e04 0a133cf5 20be9588 ebdedffd 78ebfd81 83769ab4 191df9be 21fa0726 062a14e3 e9c9030b a569c8cb",
-    "chapters 7": "1b257e9b 128c2f81 d8d90155 7e395f72 a3be67e2 1b13094d 0805bc77 3e422ad5 e614a6e4 e31cb1e4 cb5a269e 930248e9 e2d7fce3 87df8a49 7dd9aadc 1cd869ce d18370ae 6c94d3af 7bbe78fd 3e199e3a 4c7808ad c25b1a88 a23f792e b0442a8f 6016ce64 186de644 cae04f95 1703e401 75a7dbce a9ae59d4 e264fa82 b702b6d6 3bc5b5da f18560f6 b8a25257 1db66650 badf3a40 1e156b45 94be7907 bd9815f2 bc207545 bd9e6f9b 3ffb03eb 6199a0fa 70cd15bb ee802780 8e8ef79e f628c967 3ee3e876 d5f31404 78103c2d 978f0e2f 393c6822 f3446eeb 1fa28ff4 21b89439 e4cf19f3 7f25eea0 d2ba0f93",
-    "chapters 8": "e6296652 3808e087 f41aced2 d96415d8 387f5219 67e8f294 bffeb6c8 ff12dee4 c5010590 4be98d30 227de9b2 5302e8ec 8a7ba7be 56f764ed 27e82132 37115b97 f87347ff e6276757 1ebd3d00 da66f283 3b76ac78 ae6524d5 b3099c71 d4b4e436 a1295d5a",
-    "chapters 9": "13e30861 a39dfd9d 10664945 e49c49c3 4010b89d f825dd55 ea80717f 1a2c33db 2096b603 5a3a6c82 a35723f2 8e9a0d68 7abc5cff 8a61a87c 76bb8def d33ef3d2 68302d70 9975fce3 cda71073 421907f7 4fe40146 04ab1514 5ec00852 437f7aef 015fa8a3 e6352614 50da95c1 d358b763 bded4539 d0b86f83 942577ba 4a5be501 a8764554 d5fad71c d3b36946 bfc2a141 e0c8a437 0f848115 40ff8fa0 e7cdadc1 753dff7e 6032c2f2 d3012db2 168cc38f 21d900ad bd80e6e0 f9b0b9e5 75b5d8c4 590e67c8 38ca281b 2776683b ead4092c 6692e231",
+    "chapters 4": "ef4d869f 8cdb89e9 ac631c62 d25d4003 b034f29c 7793bfd5 eed483e2 edf01d4b 2be3ca61 30edc310 617c15b1 d8f6dae1 ef6e4012 8ad89dab abd26845 3e9039a4 c300ee12 50c2e6bb 3a010bb7 b9f06772 b304fb88 1a8ac748 7d1b760d a81c41f6 4b6c33d4 d819ff96 f35fa30e e83aab00 4ef551da 8ffe42f1 ae711bc1 fbf5378d 4fecccb7 c48f511f 58422a13 704bc733 e765459c f8012ae7 8cf7185a 1ab8dff7 6dad3220 5a53a3fb 0c315b85 1a97d9bf c1125acb fa1ac481 1968966b c046ea5c",
+    "chapters 5": "c44ee264 0a4e890a f811d116 b19a1bb2 8e90678e 178ecc67 30c60539 903997ac 1bf10b08 bb92df8b 1d5ce2ee 9e5e3d50 5c69ce9f 949bbaa6 e39a2bcd fc55fee5 5ac0fcd2 f6a6dc46 4237b8df c9fab98c f25945aa 41e2451c a723f2ce b0df2797 68c4329c ad95d8c4 5933124d 11cb6bc5 97851cce 599fd476 978e833b 8e369905 cc2b0635 0298cad7 70f6f9cb 4aea5cdd f232486f e923e8a6 4a13a33d ee6e8158 8c232295 5278658b 82e915b2 6d868a2b 1dd718e8 a0d3b791 34a6f95d cbdd2047 c3dbbd8a 960e0262 97e03575 bb3de8f8 9e0a7a69 9ab0bb79 5193efe1 428b5084 a3956f36 570fc5b6 5450c35e 0b4bc9ee ddc72ff0 5be5e1a0 56c96892 09d6fa07 bb63ca96 03d737dd",
+    "chapters 6": "c7e4ddc5 788f2bc6 6c58cfa9 6cbb1ef0 866fc975 dc09f7ae f23bdb7a 7ecf148c a305e798 56809da2 6b1adb9f 55400e40 7a973e91 67e3b345 e0b12921 aee2a1c3 ec1859f6 425c45e6 0fbb7026 477be45c addf62ae ac658a59 c13b99f9 4305d3a8 fdd6bf4b 3cb77cac 2b3915f9 11fff6ed b8e68df4 f62d55ef 4b3b1b5f b6eb2ad4 8da209cb 3851048a b69a6e04 0a133cf5 20be9588 ebdedffd 78ebfd81 83769ab4 191df9be 21fa0726 062a14e3 e9c9030b a569c8cb",
+    "chapters 7": "1b257e9b 26d7291b 128c2f81 d8d90155 7e395f72 788a6c80 ac8e972f 8495c2b3 a3be67e2 1b13094d 0805bc77 3e422ad5 e614a6e4 e31cb1e4 cb5a269e 930248e9 e2d7fce3 87df8a49 7dd9aadc 1cd869ce d18370ae 6c94d3af 7bbe78fd 3e199e3a 4c7808ad c25b1a88 a23f792e b0442a8f 6016ce64 186de644 cae04f95 1703e401 75a7dbce a9ae59d4 e264fa82 b702b6d6 3bc5b5da f18560f6 b8a25257 3487ed6c 0fed850b f1569327 1db66650 badf3a40 1e156b45 94be7907 bd9815f2 bc207545 bd9e6f9b 3ffb03eb 6199a0fa 70cd15bb ee802780 8e8ef79e f628c967 3ee3e876 5be03f69 727aa456 d5f31404 7912a776 5362139d 3ecbfb56 78103c2d 978f0e2f 393c6822 5d68469f 6eff3b3b bfa1846e dbdc7bbd 57db8e2a 7a872224 dbc534ba 9f8c5056 f3446eeb 1fa28ff4 21b89439 e4cf19f3 7f25eea0 d2ba0f93",
+    "chapters 8": "e6296652 c9f9e014 3808e087 f41aced2 d96415d8 387f5219 67e8f294 bffeb6c8 ff12dee4 c5010590 4be98d30 227de9b2 5302e8ec 8a7ba7be 56f764ed 27e82132 37115b97 f87347ff e6276757 7a87fc9b bb9b2c71 949e2ba9 1ebd3d00 da66f283 3b76ac78 ae6524d5 b3099c71 d4b4e436 a1295d5a 62e58fc8 650a18e9 819ed921 18f3837e",
+    "chapters 9": "13e30861 c59dd0c8 a39dfd9d 10664945 e49c49c3 4010b89d f825dd55 ea80717f 1a2c33db 2096b603 5a3a6c82 a35723f2 8e9a0d68 7abc5cff 8a61a87c 76bb8def d33ef3d2 68302d70 9975fce3 cda71073 421907f7 1f9ac76e dcb606a7 4fe40146 70078817 c3c6ac90 04ab1514 b96cc594 16fd9ce6 5ec00852 437f7aef 015fa8a3 e6352614 50da95c1 d358b763 bded4539 d0b86f83 8c63153d f828b589 8a273093 391f89d6 942577ba 4a5be501 a8764554 d5fad71c d3b36946 bfc2a141 e0c8a437 0f848115 40ff8fa0 e7cdadc1 753dff7e 6032c2f2 68746541 258e0461 c449c378 f9ed0592 d3012db2 168cc38f 21d900ad bd80e6e0 f9b0b9e5 75b5d8c4 590e67c8 38ca281b 2776683b ead4092c 6692e231 3f94cac2 bb10f2c6 60810a70 b1293e82 f8bd1bc5 be1040f6",
     "maps": "5906a018 83620fdc",
-    "stops": "25fefeee ec9f852e 5fe2f9be 12442d31 d23a13aa ab70d4c9 7a6a64a3 2c130e13 24f1d3c9 82ba4fc1 01c448b3 4dda861c b1327473 fdb7e14f 9d93a14b 684d5f64",
-    "glossary": "4227b1ba 76f6b297 ef43cc57 d53396c2 659f066e 8fd40fbd 831f5d82 4487ac2f 80c6a9e4 6fc3aae1 8ac936bc 715e9099 2b243252 4dd8fb1d 8b1a716e 00414ceb 48836102 f89c4bf6 40925ab5 491664f8 226855c2 709d7816 7cd16d8c 28b0373c e9644ba0 aae59d5d 4551ad5e 88c18c65 0ea31f8a c428abca 86c88ea8 66739467 28d19002 6ffe4ed8 98f94ed0 b3d99331 d2530441 78d62bd0 a4ce4bc2 3dc9f0b7 863e08fb 93a607f2 3f12a02c 94332a35 6f3da88e dd6307c4 b26712cd e1c43c18 dc598d63",
-    "years": "427952a2 44234261 9e588090 a99b947d 0a2908ae a491eb28 8ab01d1b 6e92329b bf0d1678 e462f7e2 31187f60 27a1ca11 b7f66c11 d592abbc bcc062b6 5381cf0b 56aa5740 c6ad7e55 3bcd3d36 a2f9d53c 78d41d71 b612d256 5ef14da8 4d29ec64 1e78cdf1 411cf510 757b22a6 79c66cc8 11667ec0 bc0fdcb2 da189301 d7c4fd8e f681c3c1 87fe1237 b6cf971f 535e3c41 c94f4559 035171ea 33865ee6 90d57135 d4787d4a 248a03ae 6aa18c40 1a2c17a0 c56ed899 4f3e3097 c84a4b9b 38505153 7d321ae4 3f3cb368 4d82bd1f 20e7d99d cbc8897b 0d4b8aeb 52c1c1f7 82d65484 1fc9f81d c4b1057a 3a79bb56 ac37c1b1 cd309fd5 3ed8556f 0d865faf 16059333 5cf8ead6 334edae6 ea6adc95 bf5308f3 3d778c69",
+    "stops": "fe74fcea 25fefeee ec9f852e 5fe2f9be 12442d31 d23a13aa ab70d4c9 7a6a64a3 2c130e13 24f1d3c9 82ba4fc1 01c448b3 4dda861c b1327473 fdb7e14f 9d93a14b 684d5f64 3104df9d 7fbf4332",
+    "glossary": "4227b1ba 76f6b297 ef43cc57 d53396c2 659f066e 8fd40fbd 831f5d82 4487ac2f 80c6a9e4 6fc3aae1 8ac936bc 715e9099 2b243252 4dd8fb1d 8b1a716e 00414ceb 48836102 f89c4bf6 40925ab5 491664f8 226855c2 709d7816 7cd16d8c 28b0373c e9644ba0 aae59d5d 4551ad5e 88c18c65 0ea31f8a c428abca 86c88ea8 66739467 d320c8d9 28d19002 6ffe4ed8 98f94ed0 b3d99331 d2530441 78d62bd0 a4ce4bc2 3dc9f0b7 863e08fb 93a607f2 3f12a02c 94332a35 6f3da88e dd6307c4 b26712cd e1c43c18 dc598d63",
+    "years": "427952a2 44234261 9e588090 a99b947d 0a2908ae a491eb28 8ab01d1b 6e92329b bf0d1678 e462f7e2 31187f60 27a1ca11 b7f66c11 d592abbc bcc062b6 5381cf0b 56aa5740 c6ad7e55 3bcd3d36 a2f9d53c 78d41d71 b612d256 5ef14da8 4d29ec64 c60379c8 8665f46c 1e78cdf1 411cf510 757b22a6 79c66cc8 11667ec0 bc0fdcb2 da189301 d7c4fd8e f681c3c1 87fe1237 b6cf971f 535e3c41 c94f4559 035171ea 33865ee6 90d57135 d4787d4a 248a03ae 6aa18c40 1a2c17a0 c56ed899 4f3e3097 c84a4b9b 38505153 7d321ae4 3f3cb368 4d82bd1f 20e7d99d cbc8897b 0d4b8aeb 52c1c1f7 82d65484 1fc9f81d c4b1057a 3a79bb56 ac37c1b1 cd309fd5 3ed8556f 0d865faf 16059333 5cf8ead6 334edae6 ea6adc95 bf5308f3 3d778c69",
     "family": "78b1961f 9edaeef5 ece44d09 d25c4c74 ffb73a51 a538709b d4ad1db3 847f67d8 126e868a 7fbeaaf3 2303b17d 1ef9bd65 fd340f5b a3154d68 f2fe7d3b 4423d1c6 e209816b e8823f6f b2a0bdfd",
     "world": "e223f601 703b58d0 ecd3c780 3fa5f3d5 a5f761c2",
-    "witness": "b9b668df e814b6ec c5463a03 f181ab58 9cb06cca 3b2122b1",
+    "witness": "b9b668df e814b6ec fff8cf79 aa690ebb c5463a03 f181ab58 9cb06cca 3b2122b1",
     "unknown": "67984322 f4cac03e 9e4f2957 46fb782a 128258a2 c020fb5f 66632223",
-    "sourceIntro": "c9f25f9d 8264d2cf 865bec5f",
-    "sources": "4fbd6894 08b037ba c1f5b5a5 10f7fc65 2d7a9487 63255a6e a5906acd 16a8f4cb fec898b9 53ee17b5 f9caf082 abbf69c7 91a4ebdc b5749322 23a763f3 7d07086b 1f93e929 78cb6343 466ebd2f 2026ad1a bb6dfa8d cdb294ff 26a670b9 bffb5ee8 debebb7b 515f5e52 ddfa17b5 269d8581 4ffe2bef 7d1dc7db 6917e565 f7185cf6 6974b5ef d05c3eea 24e27651 2e886612 0007a42d cc100e12 ac5e72f2 515189a6 a63cf39b 625e98cc b2a1a8ba 32a21d65 3e1a90b5 c74de9ca 6124d97d f4fe6e93 27f06315 4ae126b0 7df954c8 fc281369 498be06b f94e091b 3e694a20 426d92c2 4f7fe772 907f1e92 40cc7312 5ba8cce2 42f66b5d 4b29f676 0da4da1d 3cdd1fb8 b134f39d 9eefa2c4",
-    "pictures": "ed7ca532 18e03df3 027f8cbd 6368a515 b68a1ccc c3e194ab e11dc4d2 45925fa4 bd1530f9 300554d7 fc3e650a 95acb80b 986f1cf8 baa8dfe5 6757fe9b 84057fe1 aaabbb30 1d1d500a f49deec9 70bf6070 ce9acff9 9d607fc3 f9d5ad1d 68e0a368 7ec136c2 1c0e43e3 1f39e9de 52e874e9 52fd7094 86470a01 ecaef938 cc0d0afb acec3f07 c725b620 cf317721 421d6a4f a26340fa 766b4093 b74f3e51",
+    "sourceIntro": "c9f25f9d 8264d2cf 2b6c18c0 81da78b1 865bec5f",
+    "sources": "4fbd6894 08b037ba c1f5b5a5 10f7fc65 2d7a9487 63255a6e a5906acd 16a8f4cb fec898b9 53ee17b5 f9caf082 abbf69c7 91a4ebdc b5749322 23a763f3 7d07086b 1f93e929 78cb6343 466ebd2f 3eee17ed 2026ad1a bb6dfa8d cdb294ff 26a670b9 bffb5ee8 debebb7b 2e43d889 824c6ab1 515f5e52 ddfa17b5 269d8581 4ffe2bef 7d1dc7db 6917e565 9972c496 f7185cf6 6974b5ef d05c3eea 7107307c 24e27651 2e886612 0007a42d 6f045a8e cc100e12 ac5e72f2 515189a6 a63cf39b 625e98cc b2a1a8ba 32a21d65 3e1a90b5 0ce75bf0 23c99abc 1bdfd8ef c74de9ca 1ea4aa2b da5f0bd8 6124d97d f4fe6e93 27f06315 f734766b 4ae126b0 7df954c8 fc281369 498be06b f94e091b 3e694a20 426d92c2 4f7fe772 907f1e92 40cc7312 5ba8cce2 42f66b5d 4b29f676 0da4da1d 3cdd1fb8 b134f39d 9eefa2c4",
+    "pictures": "6bd0faaa ed7ca532 18e03df3 027f8cbd 6368a515 785b0b54 b68a1ccc c3e194ab e11dc4d2 45925fa4 bd1530f9 300554d7 fc3e650a 95acb80b 986f1cf8 baa8dfe5 6757fe9b 84057fe1 aaabbb30 1d1d500a f49deec9 70bf6070 ce9acff9 c0fe243b 9d607fc3 f9d5ad1d 68e0a368 7ec136c2 1c0e43e3 1f39e9de 52e874e9 52fd7094 86470a01 ecaef938 cc0d0afb acec3f07 c725b620 cf317721 421d6a4f a26340fa 766b4093 b74f3e51",
     "visit": "22f38884 a9b6df5d e3e931df ce217725 17542003 b8051455 245c2adb 78b44b96 6c789b4c ad6f38dd 757f801a e442d3a7 a74c0dc9 4a868559",
     "reading": "beffa462 aa22be6f 90a29975 ab2613e2 e73de41b 2eade9dc",
     "sentence": "4d4c5a81",
     "attribution": "2297e0f9 b1eb8174",
-    "exercises": "016bfae7 846523ab b9506633 2191d820 725a9cda c6023928 4e2e7335 0741954b 8a959e94 ab5bd043 2412aee0 a9501b95 297eb1c1 1b9b4eda 8f897d22 72d73c75 c1e38c49 9884fc37 c0ede3d1 d032f64b 74634630 5449d689 e6b3653e 65a9881c b2a0c638 3dc38e50 e4ea9320 2b9dc7d3 5e70f983 1bb98b1f 751f7527 cea8bcdf cdb4c38b 8545788b fc4b0bc8 085661d4 719ac870 39fccc15 e84037fa 11c726cc 7fe8521d cf4d9d20 929f3877 12e5e7d6 e502e6c1 248af835 c6474850"
+    "exercises": "016bfae7 846523ab b9506633 2191d820 725a9cda c6023928 4e2e7335 0741954b 8a959e94 ab5bd043 2412aee0 b206df11 91fd86d5 a9501b95 4d6c923e 612ade81 297eb1c1 1b9b4eda 8f897d22 72d73c75 c1e38c49 9884fc37 c0ede3d1 d032f64b 74634630 5449d689 e6b3653e 65a9881c b2a0c638 3dc38e50 e4ea9320 2b9dc7d3 5e70f983 1bb98b1f 751f7527 cea8bcdf cdb4c38b 8545788b fc4b0bc8 085661d4 719ac870 39fccc15 e84037fa 03da7459 666cdbb2 c7f97017 11c726cc 7fe8521d cf4d9d20 929f3877 12e5e7d6 e502e6c1 248af835 c6474850"
   }
 }

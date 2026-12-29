@@ -268,7 +268,7 @@
 
 [^36]: О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. [61](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=61).
 
-[^37]: О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. [68](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=68), [153](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=153), [154](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=154).
+[^37]: О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. [68](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=68), [153](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=153).
 
 [^38]: [О. Путро, «Розумовський Кирило Григорович», ЕІУ](https://history.org.ua/?termin=Rozumovskyj_K). О. Путро, «Гетьман Кирило Розумовський та його доба», ч. I, с. [58](https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Putro_Oleksii/Hetman_Kyrylo_Rozumovskyi_ta_ioho_doba_z_istorii_ukrainskoho_derzhavotvorennia_XVIII_st_Chastyna_1.pdf#page=58).
 
