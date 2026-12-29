@@ -107,6 +107,19 @@
       "text": "409cbb71",
       "ids": "8c188403 84598091 e6d1caf9 94a49dd7 a1560d8c 109b35b7 962d5263 4613213f d3626977",
       "faults": []
+    },
+    {
+      "page": "hist/sofia-walls",
+      "date": "2026-12-28",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gemini-4-neon"
+      ],
+      "read": 3,
+      "of": 577,
+      "text": "5daa0a82",
+      "ids": "73d1bdb1 b476d656 7fe79763",
+      "faults": []
     }
   ],
   "sentences": {
@@ -115,7 +128,7 @@
     "title": "a833df37",
     "label": "75d84cc9",
     "period": "347bf2c0",
-    "cover": "fb5604b8 b9a6be01 566d8bc3",
+    "cover": "73d1bdb1 b476d656 7fe79763",
     "nav": "1a28b8a8 a1f671b4 b6ac9205 96e4a85b adab11ce",
     "sections 1": "9412af39 93107e07 aaa79ad9 d8272800 b0a07f52 cc9aadda 185db990 ba863bc2 eb21910c 11065b61 41b9a590 053a41e6 0fe96f43",
     "sections 2": "dcddaad2 c7efc006 00da530d 74410c21 a48a1218 fe53d1ad a456fde9 4485b652 8d51a6d1 9e2ecce1 06aa652b 7fbd040c da09f159 5de64067 aa0e56a6 f207471f f316ae35 a820cdb2 c45e9c53 582c71e2",

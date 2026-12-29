@@ -10,11 +10,11 @@ const record = (id: number, translation: string, more = {}) => ({
   max_year: 1200,
   panel: { title: '000-00' },
   genre: [{ text: 'Prayer' }],
-  author: [{ firstname_ukr: 'Вигаданий', lastname_ukr: 'Дослідник' }],
+  author: [{ firstname_ukr: 'Вигаданий', lastname_ukr: 'Дослідник', firstname: 'Made-up', lastname: 'Researcher' }],
   interpretative_edition: '<p>прикладъ рабоу своемоу Ма[рк]ови</p>',
   transcription: null,
   translation_ukr: `<p>${translation}</p>`,
-  translation_eng: '<p>A machine translation that the page must not show.</p>',
+  translation_eng: `<p>Made-up English text ${id}.</p>`,
   language: null,
   inscription_iiif_url: 'https://img.dh.gu.se/test/',
   korniienko_image: [
@@ -31,6 +31,7 @@ const answers: Record<string, unknown[]> = {
   ],
   Йоан: [record(4, 'Вигаданий приклад для Йоанна.')],
   Богдан: [record(5, 'Приклад для Богдана.'), record(6, 'Богдан.')],
+  Іван: [record(9, 'Приклад про Івана.', { translation_eng: '' }), record(10, 'Приклад для Івана.')],
   Роман: [record(7, 'Приклад для Романа.'), record(8, 'Приклад із Романою.')],
 };
 const image = '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400"><path d="M50 200h800" stroke="#fff"/></svg>';
@@ -77,7 +78,7 @@ for (const width of [1440, 390]) {
       await expect(page.locator('#translation mark')).toHaveText('Маркови');
       await expect(page.locator('#translation')).toBeInViewport();
       await expect(page.locator('#photo img')).toBeVisible();
-      await expect(page.locator('main')).not.toContainText('machine translation');
+      await expect(page.locator('main')).not.toContainText('English text');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       const small = await page.locator('main button:visible, main input:visible').evaluateAll((targets) =>
         targets.filter((target) => target.getBoundingClientRect().height < 44).map((target) => target.textContent),
@@ -127,12 +128,12 @@ test('defect class: a missing name, a doubtful name, another form or foreign let
   await type(page, 'Романа');
   await expect(page.locator('#found h2')).toHaveText('Романа: 1 напис');
   await expect(page.locator('#left-out')).toBeVisible();
-  await type(page, 'Іван');
-  await expect(page.locator('#missing')).toBeVisible();
+  await type(page, 'Іоанн');
+  await expect(page.locator('#others').getByRole('button', { name: 'Йоан' })).toBeVisible();
   await page.locator('#others').getByRole('button', { name: 'Йоан' }).click();
   await expect(page.locator('#translation')).toHaveText('Вигаданий приклад для Йоанна.');
   const before = seen.asked.length;
-  for (const typed of ['Mark', 'О', '???']) {
+  for (const typed of ['Kimberly', 'О', '???']) {
     await type(page, typed);
     await expect(page.locator('#letters')).toBeVisible();
   }
@@ -218,7 +219,7 @@ test('defect class: a stopped request turns a remembered answer or a message int
   await expect(page.locator('#found h2')).toHaveText('Олена: 1 напис');
   await type(page, 'Марко');
   await expect(page.locator('#wait')).toBeVisible();
-  await type(page, 'Mark');
+  await type(page, 'Kimberly');
   await page.waitForTimeout(100);
   await expect(page.locator('#letters')).toBeVisible();
 });
@@ -265,4 +266,115 @@ test('defect class: a slow portal looks like a broken page', async ({ page }) =>
   await expect(page.locator('#slow a')).toBeVisible();
   await page.clock.fastForward(20_000);
   await expect(page.locator('#down')).toBeVisible();
+});
+
+test('defect class: a name in Latin letters is not understood in the Ukrainian view, or the change is silent', async ({ page }) => {
+  await portal(page);
+  await page.goto('/sophia-names/');
+  await type(page, 'Mark');
+  await expect(page.locator('#pair')).toHaveText('«Mark» українською: Марко');
+  await expect(page.locator('#found h2')).toHaveText('Марко: 2 написи');
+  await page.reload();
+  await expect(page.locator('#pair')).toHaveText('«Mark» українською: Марко');
+  await expect(page.locator('#found h2')).toHaveText('Марко: 2 написи');
+  await type(page, 'Олена');
+  await expect(page.locator('#found h2')).toHaveText('Олена: 1 напис');
+  await expect(page.locator('#pair')).toBeHidden();
+});
+
+test('defect class: without room in the browser a reload loses the line that says which name John is', async ({ page }) => {
+  await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; });
+  await portal(page);
+  let release = () => {};
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route('https://saintsophia.dh.gu.se/**', async (route) => { await held; await route.fallback(); });
+  await page.goto('/sophia-names/en/');
+  await page.locator('.entrance').getByRole('button', { name: 'John' }).click();
+  await expect(page.locator('#wait')).toBeVisible();
+  // The skip link, before the portal answers.
+  await page.evaluate(() => { location.hash = 'main'; });
+  release();
+  await expect(page.locator('#found h2')).toHaveText('Іван (Ivan): 2 inscriptions');
+  await page.reload();
+  await expect(page.locator('#found h2')).toHaveText('Іван (Ivan): 2 inscriptions');
+  await expect(page.locator('#pair')).toHaveText('John is Іван (Ivan) in Ukrainian.');
+});
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`defect class: on a phone the film’s address needs more than one step to an inscription in English (${theme})`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await portal(page);
+    await page.goto(`/sophia-names/en/?theme=${theme}`);
+    const john = page.locator('.entrance').getByRole('button', { name: 'John' });
+    await expect(john).toBeInViewport({ ratio: 1 });
+    await john.click();
+    await expect(page.locator('#pair')).toHaveText('John is Іван (Ivan) in Ukrainian.');
+    await expect(page.locator('#found h2')).toHaveText('Іван (Ivan): 2 inscriptions');
+    // The inscription with an English translation comes first, though the other one is older.
+    await expect(page.locator('#english')).toHaveText('Made-up English text 10.');
+    for (const id of ['#pair', '#english']) await expect(page.locator(id)).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#by-ai')).toBeVisible();
+    await expect(page.locator('#translation mark')).toHaveText('Івана');
+    await expect(page.locator('#who')).toHaveText('Made-up Researcher');
+    await expect(page.locator('#drawing figcaption')).toHaveText('Drawing: Viacheslav Korniienko, 2018, CC BY-NC');
+    await expect(page.locator('#photo img')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)])).toEqual([]);
+    await page.getByRole('button', { name: 'Next inscription' }).click();
+    await expect(page.locator('#no-english')).toBeVisible();
+    for (const id of ['#english', '#by-ai']) await expect(page.locator(id)).toBeHidden();
+  });
+}
+
+test('defect class: a name that is not on the walls is a dead end in the English view', async ({ page }) => {
+  const seen = await portal(page);
+  await page.goto('/sophia-names/en/');
+  const find = async (name: string) => {
+    await page.getByLabel('Your name').fill(name);
+    await page.getByRole('button', { name: 'Find' }).click();
+  };
+  await find('Kimberly');
+  await expect(page.locator('#letters')).toBeVisible();
+  expect(seen.asked).toEqual([]);
+  await page.locator('#letters').getByRole('button', { name: 'John' }).click();
+  await expect(page.locator('#found h2')).toHaveText('Іван (Ivan): 2 inscriptions');
+  await find('Betty');
+  await expect(page.locator('#missing h2')).toHaveText('We did not find the name Єлизавета (Yelyzaveta)');
+  await page.locator('#missing').getByRole('button', { name: 'John' }).click();
+  await expect(page.locator('#found h2')).toHaveText('Іван (Ivan): 2 inscriptions');
+});
+
+test('defect class: with the portal away the English view offers nothing, or forgets the name', async ({ page }) => {
+  await portal(page, 'down');
+  await page.goto('/sophia-names/en/');
+  await page.locator('.entrance').getByRole('button', { name: 'John' }).click();
+  await expect(page.locator('#down')).toContainText('The portal is not answering right now');
+  await expect(page.locator('#down a[href="/hist/sofia-walls/"]')).toBeVisible();
+  await page.unroute('https://saintsophia.dh.gu.se/**');
+  await portal(page);
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.locator('#pair')).toHaveText('John is Іван (Ivan) in Ukrainian.');
+  await expect(page.locator('#english')).toBeVisible();
+});
+
+test('defect class: an answer that a tab kept before the page had English texts breaks the English view, or is lost to the Ukrainian one', async ({ page }) => {
+  const seen = await portal(page);
+  await page.goto('/sophia-names/');
+  await type(page, 'Марко');
+  await expect(page.locator('#found h2')).toHaveText('Марко: 2 написи');
+  await page.evaluate(() => {
+    const key = 'sophia-names:Марко';
+    const answer = JSON.parse(sessionStorage.getItem(key)!);
+    for (const one of answer.found) delete one.english;
+    sessionStorage.setItem(key, JSON.stringify(answer));
+  });
+  const before = seen.asked.length;
+  await page.reload();
+  await expect(page.locator('#found h2')).toHaveText('Марко: 2 написи');
+  expect(seen.asked).toHaveLength(before);
+  await page.goto('/sophia-names/en/');
+  await page.getByLabel('Your name').fill('Mark');
+  await page.getByLabel('Your name').press('Enter');
+  await expect(page.locator('#english')).toHaveText('Made-up English text 2.');
 });

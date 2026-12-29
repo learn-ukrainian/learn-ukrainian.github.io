@@ -167,7 +167,7 @@ same reading packet before you can publish.
    Add `--about-plan "<doubt>"` for each doubt on the plan. For an open question about lesson content, follow the
    [A1 course guide](../../plans/a1-course/README.md#how-a-lesson-is-made). Each run writes the whole record again, so give every option again.
 
-**The record of a new page also needs the time of every other required step,** one `--step-ts <step>=<time>` for each. In A1
+**The record of a new page also needs the time of every other required step,** one `--step-ts <step>=<time>` for each. For the writing steps (`sources`, `scenes`, `draft`, `fact_check`, `edit`, `additions`, `render`, `hidden_page`), use the time of the commit that first held the file; equal times are right. In A1
 the `sound` time comes from the receipt. If a repair repeated the dictionary or
 the source check, give the time of the repeated check. `teacher_read` keeps the time of the first reading.
 Add `final_read` (when the final review ended) and `publish` (when you freeze the page for landing) at the end. That
@@ -192,9 +192,17 @@ repairs: then it must approve the repaired text, and it still precedes the final
 The final review must name the current one. The model in its title is exactly the recorded reviewer, with or without the
 effort; the Ukrainian check is by any model of the catalogue but the writer. The repairs always follow the first reading. Use each comment's GitHub creation time for its step. CI opens both links.
 Use exact catalogue IDs. The reviewer must be active for Ukrainian review and from a different family than
-both writer and editor. Each required step must be later than its prerequisites, even within the same minute.
-When no reading of an A1 lesson raised a `MUST` and all were for the current text, `teacher_repairs` and `teacher_reread` keep
-their real times and need not follow the Ukrainian check. Both still follow the first reading and precede the final review.
+both writer and editor. Each checking, repair, publication or owner-reading step must be later than its prerequisites, even within the same minute.
+When no reading of an A1 lesson raised a `MUST` and all were for the current text, that first reading counts as
+`teacher_reread`: `teacher_repairs` and `teacher_reread` may be omitted (or kept at their real times, not earlier than
+`teacher_read` and before `final_read`), and `ukrainian_check` may precede `teacher_read`. Before ordering a reading or
+closing step, check whether it is needed, already settled for this digest, or ordered too early:
+
+```bash
+.venv/bin/python -m scripts.review.teacher_read check-step <page> --step <step>
+```
+
+The command returns `0` for `run` or `skip` and `1` for `wait` (missing prerequisites).
 
 For A1 recordings, run `.venv/bin/python -m scripts.a1_course.check N --receipts` on the main server.
 The run may come before, between or after the readings of the text, once the final text and the final files exist. It counts

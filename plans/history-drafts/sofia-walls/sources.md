@@ -32,7 +32,7 @@ Note numbers refer to the source notes in [the lesson](draft.md). The record num
 | Map stop 4, 37, 41, 42, 46, 47, 61 | [Viacheslav Korniienko, «Людські долі на стінах Святої Софії»](https://localhistory.org.ua/texts/statti/liudski-doli-na-stinakh-sviatoyi-sofiyi/) | Olena and the needle, Abraham's sacrifice, the bird snare, Foma and his dog, the speech of Polissia |
 | 4 | [Rostyslav Zabashta on Saint Onuphrius, 2019, pp. 14, 19](https://www.sm.etnolog.org.ua/zmist/2019/2/14.pdf) | The saint and his fresco in the cathedral |
 | 13 | [Nataliia Polonska-Vasylenko, History of Ukraine, vol. 1, p. 145](https://spadok.org.ua/books/natalia-polonska-istoriya-tom1.pdf#page=148) | The princess's name as Hanna |
-| 28, 30, 31, 58, places | National Conservation Area Saint Sophia of Kyiv: [audio guide 8](https://sofiia-kyivska.ua/audioguide/ukr/8/) · [audio guide 9](https://sofiia-kyivska.ua/audioguide/ukr/9/) · [St Cyril's Church](https://sofiia-kyivska.ua/mus/4/) | The death notice of the «цар», the tomb, its weight and datings, the two skeletons, Mariia's burial |
+| cover, 28, 30, 31, 58, places | National Conservation Area Saint Sophia of Kyiv: [audio guide 4](https://sofiia-kyivska.ua/audioguide/ukr/4/) · [audio guide 8](https://sofiia-kyivska.ua/audioguide/ukr/8/) · [audio guide 9](https://sofiia-kyivska.ua/audioguide/ukr/9/) · [St Cyril's Church](https://sofiia-kyivska.ua/mus/4/) | The later exterior rebuildings, the death notice of the «цар», the tomb, its weight and datings, the two skeletons, Mariia's burial |
 | «подьяк» | [Korniienko, part III, p. 344](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&IMAGE_FILE_DOWNLOAD=0&Image_file_name=book%2F0015191.pdf&P21DBN=ELIB#page=344) · [Glossary of church ranks, p. 795](https://history.org.ua/LiberUA/978-966-8256-91-2/978-966-8256-91-2.pdf#page=795) | Petro was a cleric of the cathedral. The rank of «іподиякон» stands below «диякон» |
 | 61 | [Hryhorii Pivtorak](http://izbornyk.org.ua/pivtorak/pivt10.htm) · [Encyclopedia of Modern Ukraine](https://esu.com.ua/article-23350) | Church Slavonic was understood but not native. Old East Slavic was not uniform |
 
@@ -61,6 +61,7 @@ The lesson marks each of these as ours.
 
 | Picture | Author and licence | What we did |
 | --- | --- | --- |
+| `cover.jpg` | Rbrechko, 7 October 2017, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:80-391-0151_Kyiv_St.Sophia%27s_Cathedral_RB_18_2_(cropped).jpg) | Cropped (16:10, top preserved) and scaled to 1600×1000 |
 | `onuph.jpg` | Google Art Project, [public domain](https://commons.wikimedia.org/wiki/File:St._Onuphrius_-_Google_Art_Project.jpg) | Scaled |
 | `r282.jpg` | Radziwiłł Chronicle, 15th century, [public domain](https://commons.wikimedia.org/wiki/File:Radzivill_chronicle_282.jpg) | Cropped to the picture and the lines below it, scaled |
 | `tomb.jpg` | Stas-Adolf, 2019, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Sarcophagus_of_Yaroslav_the_Wise.jpg) | Scaled |

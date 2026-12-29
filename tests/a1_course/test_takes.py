@@ -18,7 +18,7 @@ from scripts.a1_course.vowels import _score
 SIGNS = {sign: i for i, sign in enumerate(["[PAD]", "|", "'", "-", *"абвгґдеєжзиіїйклмнопрстуфхцчшщьюя"])}
 LETTER = 0.07  # seconds
 MAN, WOMAN = (110, 0.75), (220, 0.93)  # pitch, and how slowly the overtones fade: the colour of the voice
-VOICES = {"Andrii": "Puck", "Olena": "Leda", "Nina": "Zephyr", "Boy": "Puck"}
+VOICES = {"Andrii": "Puck", "Olena": "Leda", "Nina": "Zephyr", "Boy": "Puck", "Nazar": "Achird", "Olha": "Gacrux"}
 ASKS, SAYS = "Як спра́ви?", "До́бре. А ти як?"
 
 Said = tuple[str, tuple[int, float]]
@@ -193,6 +193,17 @@ def test_a_line_in_the_voice_of_the_other_person_is_refused(studio: Studio, tmp_
     [take] = cut(studio, tmp_path, **by_hand)
     assert (take.faults, take.chosen) == (["line 1 of Andrii (Puck) sounds like a woman"], False)
     assert not [*tmp_path.glob("lesson-04/*")]
+
+
+@pytest.mark.parametrize("voice", ["Achird", "Umbriel"])
+def test_a_woman_saying_nazars_line_is_caught(studio: Studio, tmp_path: Path, voice: str) -> None:
+    """Defect class: a new male voice disables the check for a woman speaking his line."""
+    talk = job("talk", ("Nazar", ASKS), ("Olha", SAYS))
+    talk["voices"]["Nazar"] = voice
+    studio.record("talk-1", (ASKS, WOMAN), 0.3, (SAYS, WOMAN))
+    [take] = cut(studio, tmp_path, talk)
+    assert take.faults == [f"line 1 of Nazar ({voice}) sounds like a woman"]
+    assert not take.chosen
 
 
 def test_an_unclear_voice_is_used_only_when_a_person_chose_the_take(
