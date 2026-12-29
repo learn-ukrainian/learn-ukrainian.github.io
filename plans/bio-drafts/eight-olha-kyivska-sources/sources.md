@@ -7,12 +7,17 @@ Verdict: бракує незалежних свідчень про прийом�
 |---|---|---|
 | Д | Посли Русі та візантійська сторона. Договір за Ігоря, X ст., у «Повісті временних літ» під 6453 р. [Іпатіївський літопис, т. II, вид. 1908, стб. 35–42](http://litopys.org.ua/ipatlet/ipat03.htm#r945) | У переліку послів можна знайти княгиню ще за життя чоловіка. До нас текст дійшов у складі літопису. Підпису Ольги тут немає. |
 | І | Київські літописці. «Повість временних літ», початок XII ст., Іпатіївський список, вид. 1908, т. II, [стб. 21](http://litopys.org.ua/ipatlet/ipat01.htm#st21) та [42–56](http://litopys.org.ua/ipatlet/ipat03.htm#st42) | Імена близьких, розповіді про данину і смерть. Між подіями й укладанням оповіді минуло кілька поколінь. Пряму мову створив оповідач. |
+| В | Константин VII Багрянородний і його двір. *De cerimoniis aulae Byzantinae*, X ст., кн. II, розд. 15. [Бонн, 1829, т. I, с. 594–598](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=654), вид. Й. Я. Райске | Грецький текст угорі, цитати з паралельного латинського перекладу внизу. У PDF до номера сторінки додати 60. Двір рахує гроші й фіксує жести. Не вказано року, змісту розмови чи обряду хрещення. |
+| А | Продовжувач Регінона Прюмського, ймовірно Адальберт. *Continuatio Reginonis*, X ст., вид. Ф. Курце, Ганновер, 1890, MGH SS rer. Germ. 50, [с. 169](https://www.dmgh.de/mgh_ss_rer_germ_50/img/150/mgh_ss_rer_germ_50_00188.jpg), [170](https://www.dmgh.de/mgh_ss_rer_germ_50/img/150/mgh_ss_rer_germ_50_00189.jpg), [171](https://www.dmgh.de/mgh_ss_rer_germ_50/img/150/mgh_ss_rer_germ_50_00190.jpg), [172](https://www.dmgh.de/mgh_ss_rer_germ_50/img/150/mgh_ss_rer_germ_50_00191.jpg) | Посли й доля місії очима постраждалої сторони. Записи за 959 і 962 рр. починаються на попередніх сторінках. Закид у нещирості зроблено вже по невдачі. |
+| Г | Михайло Грушевський. *Історія України-Руси*, т. I, вид. 3, 1913, розд. VIII, [стор. 2](http://litopys.org.ua/hrushrus/iur10802.htm) і [стор. 3](http://litopys.org.ua/hrushrus/iur10803.htm) за нумерацією електронного видання | Розбирає нашарування переказів і зіставляє свідків. Його дати й висновки про наміри Ольги потребують зіставлення з новішими працями. |
+| К | Микола Котляр. [«Ольга»](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Olha&Z21ID=), *Енциклопедія історії України*, 2010, т. 7, окрема вебсторінка без пагінації | Стислий орієнтир щодо дат і культу. Аргументацію окремих датувань у гаслі не розгорнуто. |
+| Го | Дмитро Гордієнко. «Княгиня Ольга. Дискусія навколо хрещення» у збірнику *Софія Київська. Візантія. Русь. Україна*, Київ, 2011, [с. 44](https://history.org.ua/LiberUA/978-966-02-6215-7/978-966-02-6215-7.pdf#page=44) | Пропонує пояснення послідовності трапез за церковною практикою. День обряду реконструює сам дослідник. |
 
 ## Claims
 
 ### Чиє ім’я стоїть у договорі
 
-**1. Суперечка.** Літопис каже, що Ігореві привели дружину Ольгу з Плескова.
+**1. Факт.** Літопис каже, що Ігореві привели дружину Ольгу з Плескова.
 
 > «єму жену ѿ Плескова . именемь Ѡльгу» — [І, стб. 21](http://litopys.org.ua/ipatlet/ipat01.htm#st21)
 
@@ -199,3 +204,135 @@ Verdict: бракує незалежних свідчень про прийом�
 **45. Факт.** До переліку місць, пов’язаних із княгинею, літописець додає її село Ольжичі.
 
 > «и єсть село єӕ Ѡльжичи и до сего дн҃и» — [І, стб. 49](http://litopys.org.ua/ipatlet/ipat03.htm#st49)
+
+### Звідки взялися дати
+
+**46. Здогад історика.** Микола Котляр відносить народження Ольги приблизно до 910 року.
+
+> «бл. 910 – 969» — [К, т. 7, вебсторінка «Ольга»](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Olha&Z21ID=)
+
+**47. Суперечка.** Котляр припускає шлюб близько 930 року, що розходиться з літописною датою.
+
+> «Імовірно, побралася з Ігорем бл. 930.» — [К, т. 7, вебсторінка «Ольга»](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Olha&Z21ID=)
+
+**48. Легенда.** У пізній легенді, переказаній Грушевським, Ольга перевозить Ігоря через річку.
+
+> «Перевозником в тім човнї була Ольга -селянська дївчина» — [Г, VIII, вебсторінка 2](http://litopys.org.ua/hrushrus/iur10802.htm)
+
+**49. Здогад історика.** Грушевський припускає, що Ольга могла бути дочкою псковського князя.
+
+> «може донькою псковського „світлого і великого князя“» — [Г, VIII, вебсторінка 2](http://litopys.org.ua/hrushrus/iur10802.htm)
+
+**50. Суперечка.** За хронологією «Повісті», яку наводить Грушевський, Святослав народився 942 року.
+
+> «Святослав родив ся по хронольоґії Повісти 942 р.» — [Г, VIII, вебсторінка 2](http://litopys.org.ua/hrushrus/iur10802.htm)
+
+**51. Суперечка.** У Котляра Ігор загинув восени 944 року.
+
+> «по загибелі якого (осінь 944)» — [К, т. 7, вебсторінка «Ольга»](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Olha&Z21ID=)
+
+**52. Суперечка.** Грушевський розглядав можливість, що Ігор прожив до 947–948 років.
+
+> «ми повинні продовжити Ігореве життє до 947-8 р.» — [Г, VIII, вебсторінка 2](http://litopys.org.ua/hrushrus/iur10802.htm)
+
+**53. Факт.** За Грушевським, після Ігоря Ольга перебрала управління землями, безпосередньо залежними від Києва.
+
+> «Управу земель, що стояли в безпосереднїй власти київського стола обняла по Ігорі його жинка Ольга.» — [Г, VIII, вебсторінка 3](http://litopys.org.ua/hrushrus/iur10803.htm)
+
+**54. Здогад історика.** Грушевський припускає, що окремий платіж для Ольги міг бути відшкодуванням за вбивство чоловіка.
+
+> «мала бути якась контрибуція на Ольгу саму, може як „годовщина“ за вбитого чоловіка» — [Г, VIII, вебсторінка 3](http://litopys.org.ua/hrushrus/iur10803.htm)
+
+**55. Здогад історика.** Сватання Мала історик вважає деталлю, яку оповідач додав задля комічного ефекту.
+
+> «Сама по собі ся подробиця дуже неймовірна, введена більше для комізму.» — [Г, VIII, вебсторінка 3](http://litopys.org.ua/hrushrus/iur10803.htm)
+
+### Палац очима двору
+
+**56. Суперечка.** Літопис ставить поїздку Ольги до Царгорода під 6463 роком, тобто 955-м за таблицею видання.
+
+> «[6463 (955)] ❙ Иде Ѡлга въ Грѣкы . и придє к Цс̑рюграду» — [І, стб. 49](http://litopys.org.ua/ipatlet/ipat03.htm#st49)
+
+**57. Суперечка.** Котляр дає два можливі роки візиту.
+
+> «946 або 957» — [К, т. 7, вебсторінка «Ольга»](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Olha&Z21ID=)
+
+**58. Суперечка.** Грушевський датує першу аудієнцію 9 вересня 957 року.
+
+> «перша авдіенція відбула ся 9 вересня 957 р.» — [Г, VIII, вебсторінка 3](http://litopys.org.ua/hrushrus/iur10803.htm)
+
+**59. Факт.** За палацовим записом, прийом відбувся в середу 9 вересня.
+
+> «Mensis Septembris die nono, feria quarta, fiebat receptio» — [В, II.15, с. 594](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=654)
+
+**60. Факт.** Латинський переклад називає гостю Ельгою, правителькою Русі.
+
+> «Elgae, archontissae vel principissae Rosiae vel Russiae» — [В, II.15, с. 594](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=654)
+
+**61. Факт.** Княгиня йшла першою, інші жінки за нею одна по одній.
+
+> «Prima ducebat chorum ipsa archontissa; reliquae sequebantur in ordine, una post alteram.» — [В, II.15, с. 594](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=654)
+
+**62. Факт.** За княгинею ввійшли посли князів Русі та купці.
+
+> «Pone eam intrabant principum Russiae apocrisiarii et negotiatores» — [В, II.15, с. 595](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=655)
+
+**63. Факт.** У залі другого прийому біля трону імператора Теофіла стояло золоте крісло.
+
+> «magnus thronus Theophili Imperatoris et a latere aurea sella imperialis» — [В, II.15, с. 595](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=655)
+
+**64. Факт.** Препозит передав княгині на вухо слова від імені імператриці.
+
+> «Praepositus tum nuntiabat aliquid archontissae, clam in aurem dicens, nomine Imperatricis» — [В, II.15, с. 596](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=656)
+
+**65. Факт.** На зустрічі у внутрішніх покоях імператор сів з імператрицею і дітьми.
+
+> «Imperator in coetonem et considebat ibi cum Augusta liberisque» — [В, II.15, с. 596](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=656)
+
+**66. Факт.** На запрошення імператора Ольга сіла й говорила з ним про що хотіла.
+
+> «iussuque Imperatoris considebat, et colloquebatur ipsi, quae tandem volebat.» — [В, II.15, с. 596](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=656)
+
+**67. Факт.** На початку урочистого обіду княгиня стояла збоку.
+
+> «Archontissa primum adstabat ex obliquo» — [В, II.15, с. 596](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=656)
+
+**68. Факт.** Вітаючи імператрицю, Ольга трохи схилила голову.
+
+> «archontissa, capitis aliquali inclinatione» — [В, II.15, с. 597](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=657)
+
+**69. Факт.** Княгиня сіла за стіл із придворними дамами на певній відстані від імператорського столу.
+
+> «ad mensam ad aliqualem ab imperiali distantiam positam una cum zostis» — [В, II.15, с. 597](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=657)
+
+**70. Факт.** Одночасно в Хрисотрикліні частували послів руських князів.
+
+> «Fiebat eodem tempore in chrysotriclinio aliud convivium, quo excipiebantur omnes apocrisiarii principum Russiae» — [В, II.15, с. 597](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=657)
+
+**71. Факт.** У переліку дарів священнику Григорію належало вісім монет, а двом перекладачам по дванадцять.
+
+> «papas Gregorius accipiebat octo; ambo interpretes duodena» — [В, II.15, с. 597](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=657)
+
+**72. Факт.** Перекладача княгині записали окремо з виплатою у п’ятнадцять міліарисіїв.
+
+> «interpres archontissae tandem quindecim accipiebat miliaresia» — [В, II.15, с. 597](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=657)
+
+**73. Факт.** Солодощі подали на малому золотому столі.
+
+> «placentae et bellaria in pransorio super ibi posita parva aurea mensa» — [В, II.15, с. 597](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=657)
+
+**74. Факт.** Ользі піднесли п’ятсот міліарисіїв на золотому блюді з коштовним камінням.
+
+> «Huic pro munere dabantur in aurea gemmata scutella miliaresia quingenta.» — [В, II.15, с. 598](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=658)
+
+**75. Факт.** Наступний обід у записі припав на неділю 18 жовтня.
+
+> «Mensis Octobris die decimo et octavo eodemque dominico fiebat aliud convivium» — [В, II.15, с. 598](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=658)
+
+**76. Факт.** У жовтні княгиня отримала в дар двісті міліарисіїв.
+
+> «Accipiebat archontissa tum in munus ducenta miliaresia» — [В, II.15, с. 598](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=658)
+
+**77. Факт.** У жовтневому списку двадцять два посли одержують по дванадцять, а сорок чотири купці по шість.
+
+> «viginti duo apocrisiarii duodena; quadraginta quatuor negotiatores sena» — [В, II.15, с. 598](https://archive.org/download/decerimoniisaul02consgoog/decerimoniisaul02consgoog.pdf#page=658)
