@@ -388,7 +388,7 @@ both lengths and the cut time. CI checks the signed times and both checksums. We
 6 and 8 and tested them on other recordings from lessons 2, 3, 5, 7, 9 and 10, including Anna Ohoiko, Commons
 and computer voices. Each trial compares two readings of real speech or cuts a line short. Only the last rule
 settled at least half the right examples and let no wrong one through. The other three still need a listener
-unless a row below already settles them. A wrong verdict stands, except for the two files in `MISHEARD_SURE`.
+unless a row below already settles them. A wrong verdict stands, except for the files in `MISHEARD_SURE`.
 
 | Measurement tried | Right examples settled | Wrong examples let through | Use it? |
 | --- | ---: | ---: | --- |
@@ -529,6 +529,11 @@ Recordings the stress model mishears:
 | Lesson 8, `moie-misto-kyiv.mp3` | `802c4da4e641` | ки́їв | киї́в | — | A listening model heard «Ки́їв» in 4 of 4 answers; its controls were right. ULIF entry 13603 gives ки́їв here. |
 | Lesson 8, `kyiv-stolytsia.mp3` | `21bf3a3893cc` | ки́їв | киї́в | — | A listening model heard «Ки́їв» in 12 of 12 answers; its controls were right. ULIF entry 13603 gives ки́їв here. |
 | Lessons 6 and 8, `imia.mp3`, Anna Ohoiko | `bada96635a30` | ім'я́ | і́м'я | 2.4 | A recording of a person, the teacher Anna Ohoiko. ULIF entry 89864 gives only ім'я́. |
+| Lesson 9, `delivery-mariia-thanks.mp3` | `cda5ac692921` | дя́кую | дяку́ю | 19.9 | This row rests on measurements; no listening answer confirms it. The loudest 25 ms of я and у measure −17.2 and −21.7 dBFS, 173 and 174 Hz; 140 and 110 ms. The first is louder and longer, at the same pitch. ULIF entry 66678 gives дя́кую here. |
+| Lesson 9, `conversation-lesson-09-delivery.mp3` | `1ecf96435d3e` | дя́кую | дяку́ю | 17.9 | Its line `delivery-mariia-thanks.mp3` comes from the same take and is proven above. ULIF entry 66678 gives дя́кую here. |
+| Lesson 9, `guest-book-nina-bus.mp3` | `e64e798ded6e` | дя́кую | дяку́ю | 22.1 | This row rests on measurements; no listening answer confirms it. The loudest 25 ms of я and у measure −14.9 and −20.1 dBFS, 134 and 128 Hz; 115 and 90 ms. The first is louder, longer and a little higher. ULIF entry 66678 gives дя́кую here. |
+| Lesson 9, `conversation-lesson-09-guest-book.mp3` | `3acb7daedf48` | дя́кую | дяку́ю | 19.7 | Its line `guest-book-nina-bus.mp3` comes from the same take and is proven above. ULIF entry 66678 gives дя́кую here. |
+| Lesson 9, `guest-book-nina-kyiv.mp3` | `9f8b776b105f` | ки́їв | киї́в | 23.5 | The owner of the course listened and accepted it. ULIF entry 13603 gives ки́їв here. |
 
 ULIF entry 87918 gives only зо́шит. For this word the measurements use 50 ms windows starting at 220 and 470 ms in
 lesson 15 and at 190 and 440 ms in lesson 17.
@@ -618,13 +623,20 @@ Near vowels confirmed by listening:
 | Lesson 8, `conversation-lesson-08-family.mp3` | `0506d2e78fb9` | Хто це? Це моя́ ма́ма. А це? Це мій та́то. А де ти? Ось я! А це мій кіт! | 43 | 0.7 Bark from і. Each line alone, cut from the same take, raises no doubt about its и. |
 | Lesson 1, `conversation-lesson-01-strangers.mp3` | `db9750a31f29` | До́брий день! До́брий день! Мене́ зва́ти Оле́на. Як вас зва́ти? Мене́ зва́ти Іва́н. Ду́же приє́мно! | 64 | 0.29 Bark from і. Its line `strangers-ivan-name.mp3` comes from the same take. A listening model heard «и» in «зва́ти» there in 4 of 4 answers; its controls were right. |
 | Lesson 3, `conversation-lesson-03-door.mp3` | `145cc0d2383a` | Хто там? Це Ві́ра! Приві́т! Приві́т! Як тебе́ зва́ти? Мене́ зва́ти Ні́на. Ду́же приє́мно! | 54 | 0.22 Bark from і. Its line `door-nina-name.mp3` comes from the same take. A listening model heard «и» in «зва́ти» there in 4 of 4 answers; its controls were right. |
+| Lesson 9, `guest-book-nina-second-answer.mp3` | `3579c4927f53` | Мене́ зва́ти Ні́на. | 10 | 0.2 Bark from і. This row rests on a measurement; no listening answer confirms it. The letter model finds и here e⁸·⁰ times likelier than і. |
+| Lesson 9, `guest-book-nina-kyiv.mp3` | `9f8b776b105f` | Це Ки́їв? | 5 | 0.1 Bark from і. The owner of the course listened and accepted it. |
+| Lesson 9, `guest-book-mariia-kyiv.mp3` | `e763a560ad88` | Так, це Ки́їв. | 9 | 1.0 Bark from і. This row rests on a measurement; no listening answer confirms it. The letter model finds и here e⁸·² times likelier than і. |
+| Lesson 9, `conversation-lesson-09-guest-book.mp3` | `3acb7daedf48` | До́брий день! Мене́ зва́ти Марі́я. Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Мене́ зва́ти Ні́на. Ду́же приє́мно! Це Ки́їв? Так, це Ки́їв. А хто це? Це моя́ ма́ма. Дя́кую! До поба́чення! До поба́чення! | 85 | 0.2 Bark from і. Its line `guest-book-nina-second-answer.mp3` comes from the same take and is proven above. |
+| Lesson 9, `conversation-lesson-09-guest-book.mp3` | `3acb7daedf48` | До́брий день! Мене́ зва́ти Марі́я. Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Мене́ зва́ти Ні́на. Ду́же приє́мно! Це Ки́їв? Так, це Ки́їв. А хто це? Це моя́ ма́ма. Дя́кую! До поба́чення! До поба́чення! | 109 | 0.1 Bark from і. Its line `guest-book-nina-kyiv.mp3` comes from the same take and is proven above. |
+| Lesson 9, `conversation-lesson-09-guest-book.mp3` | `3acb7daedf48` | До́брий день! Мене́ зва́ти Марі́я. Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Мене́ зва́ти Ні́на. Ду́же приє́мно! Це Ки́їв? Так, це Ки́їв. А хто це? Це моя́ ма́ма. Дя́кую! До поба́чення! До поба́чення! | 121 | 0.6 Bark from і. Its line `guest-book-mariia-kyiv.mp3` comes from the same take and is proven above. |
+| Lesson 9, `conversation-lesson-09-desk.mp3` | `7639e234aea4` | Як спра́ви? До́бре! А ти як? | 20 | 0.6 Bark from і. Its line `desk-mariia-return.mp3` comes from the same take and alone raises no doubt about its и. |
 
 In the five files of lessons 15 to 17 with a computer voice the first vowel is louder and longer, measured over 25 ms. A vowel lasts here
 while it stays within 10 dB of its loudest moment. In `eitherOne.mp3` the voice rises before «або́», so the pitch says nothing about the stress there.
 
 The first model, which knows letters, sometimes hears another sound in a right recording. If the recording is in the next
 table and in `MISHEARD_SOUND` in `scripts/a1_course/vowels.py`, and the model is not sure, its doubt is only a note. A sure
-verdict still stops the lesson, except for the two files of its own table below. A new row needs one
+verdict still stops the lesson, except for the files of its own table below. A new row needs one
 proof that the file has the sound of the page: a measurement, a controlled listening as described below the table, or, for a
 whole conversation, its line from the same take that is proven so or raises no such doubt.
 
@@ -679,6 +691,8 @@ Recordings the letter model mishears:
 | Lesson 3, `door-nina-welcome.mp3` | `a0505b980cb5` | привіт | привід | — | A listening model heard a voiceless [т], and the «и» too, in 4 of 4 answers; its controls were right. |
 | Lesson 3, `conversation-lesson-03-door.mp3` | `145cc0d2383a` | хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно | хто там це віра привід привіт як тебе звати мене звати ніна дуже приємно | — | Its line `door-nina-welcome.mp3` comes from the same take. A listening model heard a voiceless [т] there in 4 of 4 answers; its controls were right. |
 | Lesson 6, `red-patch-mariia-borshch.mp3` | `928cb4f63fe4` | це борщ | це боршть | — | A listening model heard «борщ», not «борт», in 4 of 4 answers; its controls were right. |
+| Lesson 9, `bowl-nina-borshch.mp3` | `949388e67c70` | це борщ | це борть | -2.1 | By -2.1, away 1.12. This row rests on a measurement; no listening answer confirms it. The voice stops at 760 ms. From 820 to 920 ms follows a loud voiceless [ш], −31 to −21 dBFS above 2 kHz and −46 dBFS or less below 450 Hz. Then come a closure of about 70 ms and the noise of [ч]. «Борть» has no [ш]. Anna Ohoiko’s `borshch.mp3` of lesson 1 shows the same three steps. |
+| Lesson 9, `conversation-lesson-09-guest-book.mp3` | `3acb7daedf48` | добрий день мене звати марія як вас звати добрий день повторіть будь ласка мене звати ніна дуже приємно це київ так це київ а хто це це моя мама дякую до побачення до побачення | добрий день мене звати марія як вас звати добрий день повторіть будь ласка мене звати ніна дуже приємна це київ так це київ а хто це це моя мама дякую до побачення до побачення | 3.6 | Its line `guest-book-mariia-pleased.mp3` comes from the same take. The owner of the course listened and accepted it. |
 
 A «д» keeps the voice while the mouth is closed. Before this «т» the sound falls to silence, so the consonant is «т».
 In the table, ∅ means that the model wrote no letters. In both tables “—” under “By” means that the listening result came
@@ -697,10 +711,11 @@ Recordings the sure letter model mishears:
 | --- | --- | --- | --- | ---: | --- |
 | Lesson 3, `vira-vira-pleased.mp3` | `a190e16d81bf` | дуже приємно | дуже приємна | — | A listening model heard [о] in «приє́мно» in 4 of 4 answers; its controls were right. |
 | Lesson 5, `iryna-editor-pleased.mp3` | `1a1c1f7f5bb2` | дуже приємно | дуже приємна | — | A listening model heard [о] in «приє́мно» in 4 of 4 answers; its controls were right. |
+| Lesson 9, `guest-book-mariia-pleased.mp3` | `6e5e11652fed` | дуже приємно | дуже приємна | 5.6 | The owner of the course listened and accepted it. |
 
-The letter model calls «приє́мно» of two computer voices «приємна» and is sure. A listening model that doesn’t know the
+The letter model calls «приє́мно» in these recordings of computer voices «приємна» and is sure. For the first two a listening model that doesn’t know the
 expected word heard the [о] every time, and heard [а] in every «приємна» that was wrong on purpose. `MISHEARD_SURE` in
-`scripts/a1_course/vowels.py` names exactly these two files. A sure verdict on any other file stands.
+`scripts/a1_course/vowels.py` names exactly these files. A sure verdict on any other file stands.
 
 Words whose vowels cannot be measured:
 

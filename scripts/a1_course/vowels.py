@@ -189,6 +189,11 @@ MISHEARD = {
     "802c4da4e641cb2b53a404640e320771c131321854a63b4ca7deb13cf30c654c": ("ки́їв", "киї́в"),
     "21bf3a3893cc41f2f86341cfc1db2af36811a5293fe670ef3654b847c3fb3404": ("ки́їв", "киї́в"),
     "bada96635a30df5f2d2799e6ca003edfdfeaf3ac5651f3231fcdc807c00ccc52": ("ім'я́", "і́м'я"),
+    "cda5ac692921149ccaa6ba8b4f1583cb7459af303af3b2740ce799f621dd46e8": ("дя́кую", "дяку́ю"),
+    "1ecf96435d3eae1c3bd7735c70b8fe6d47549110fb10ad0366369d5237163aa5": ("дя́кую", "дяку́ю"),
+    "e64e798ded6eb086bacbf97e88398ff82189277e45badf6b50828ac87a0f9939": ("дя́кую", "дяку́ю"),
+    "3acb7daedf48b4680d683e3bf05b88ce9ff2d3096a22cf39f9f7ad29f2582c62": ("дя́кую", "дяку́ю"),
+    "9f8b776b105f786c6aebb629c227f47c689216b1a4ae7b40978cc8a9b7f847fe": ("ки́їв", "киї́в"),
 }
 # A second stress that the model mishears in a recording of the table above, with its own row in the same README table.
 MISHEARD_ALSO = {
@@ -277,12 +282,18 @@ MISHEARD_SOUND = {
         "хто там це віра привід привіт як тебе звати мене звати ніна дуже приємно",
     ),
     "928cb4f63fe4aad6e438bc1d5a6fe90d2e475fe2c7a761b814d0177859c8ad62": ("це борщ", "це боршть"),
+    "949388e67c709aba094c33de1521d62e38fb8b8c3ef4dfd3a23d37fe62e30513": ("це борщ", "це борть"),
+    "3acb7daedf48b4680d683e3bf05b88ce9ff2d3096a22cf39f9f7ad29f2582c62": (
+        "добрий день мене звати марія як вас звати добрий день повторіть будь ласка мене звати ніна дуже приємно це київ так це київ а хто це це моя мама дякую до побачення до побачення",
+        "добрий день мене звати марія як вас звати добрий день повторіть будь ласка мене звати ніна дуже приємна це київ так це київ а хто це це моя мама дякую до побачення до побачення",
+    ),
 }
-# The same for two files in which the letter model is sure of its mistake. Only these settle a sure verdict; the proof
+# The same for the files in which the letter model is sure of its mistake. Only these settle a sure verdict; the proof
 # stands in the README table “Recordings the sure letter model mishears”.
 MISHEARD_SURE = {
     "a190e16d81bf44ef3d1b0848f9dbc18da155e735ba0a9a1034348e0f696bdb77": ("дуже приємно", "дуже приємна"),
     "1a1c1f7f5bb2f308c82c5aaf8bcc5fc280442c83c66a77a063603a9d9f0d909e": ("дуже приємно", "дуже приємна"),
+    "6e5e11652fedab63d644c18f5a8af5911a0f775b6263f69fb36b9d3f5bcc7464": ("дуже приємно", "дуже приємна"),
 }
 # Recordings that are right although an “и” beside “й” measures near “і”: SHA-256 of the file and all its words. The
 # proof stands below the same table.
@@ -361,6 +372,25 @@ MISHEARD_VOWEL = {
         "хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно",
         53,
     ),
+    ("3579c4927f537a369c07dec4cbd653b55171d0c920bceb1b8ca50fdb20f4df23", "мене звати ніна", 9),
+    ("9f8b776b105f786c6aebb629c227f47c689216b1a4ae7b40978cc8a9b7f847fe", "це київ", 4),
+    ("e763a560ad88f70ec6930344ae87f160c2b29d511da656fc1e46eaf90782f341", "так це київ", 8),
+    (
+        "3acb7daedf48b4680d683e3bf05b88ce9ff2d3096a22cf39f9f7ad29f2582c62",
+        "добрий день мене звати марія як вас звати добрий день повторіть будь ласка мене звати ніна дуже приємно це київ так це київ а хто це це моя мама дякую до побачення до побачення",
+        84,
+    ),
+    (
+        "3acb7daedf48b4680d683e3bf05b88ce9ff2d3096a22cf39f9f7ad29f2582c62",
+        "добрий день мене звати марія як вас звати добрий день повторіть будь ласка мене звати ніна дуже приємно це київ так це київ а хто це це моя мама дякую до побачення до побачення",
+        108,
+    ),
+    (
+        "3acb7daedf48b4680d683e3bf05b88ce9ff2d3096a22cf39f9f7ad29f2582c62",
+        "добрий день мене звати марія як вас звати добрий день повторіть будь ласка мене звати ніна дуже приємно це київ так це київ а хто це це моя мама дякую до побачення до побачення",
+        120,
+    ),
+    ("7639e234aea4931a291a395aed7bde5a41efa5cde8dc70dbab6ac20fe448d3a9", "як справи добре а ти як", 19),
 }
 # Recordings that clearly say their word although no resonance of a vowel can be measured: SHA-256 of the file and all
 # its words. The proof stands below “Words whose vowels cannot be measured” in the course README.
@@ -737,7 +767,7 @@ def judge(
             if (fact.get("sha256"), word, i) not in MISHEARD_VOWEL:
                 doubtful.append(reason)
             elif notes is not None:
-                notes.append(f"{reason}, but the listener heard и")
+                notes.append(f"{reason}, but the course README proves the и")
     doubtful += [
         reason
         for printed, heard, reason in stress_doubts(text, fact)
