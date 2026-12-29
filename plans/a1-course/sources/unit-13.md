@@ -6,7 +6,7 @@ This pack tells the writer how Ukrainian teachers introduce each point, and give
 
 ## How to read it
 
-- **A** means the sentence stands in the source word for word. **B** means it was built for this pack on a pattern in the source, with words the course has already taught. A source next to a B sentence proves the pattern, not the sentence.
+- **A** means the sentence stands in the source word for word (permitting stress marks, apostrophe normalization and closing `.` or `!` in place of a source list semicolon). **B** means it was built for this pack on a pattern in the source, with words the course has already taught. A source next to a B sentence proves the pattern, not the sentence.
 - **GRAC «…»** names the words I searched for in the big corpus of Ukrainian texts (GRAC). Each of these searches found real use, sometimes with another ending of the same words. A few found only one to three lines.
 - Every word in the sentences belongs to this lesson or an earlier one in the course word list, except names of people and places. Where a form comes early or is taught as a ready phrase, “Take care” says so.
 - In units 13–14, the outline sets the main text at 150 to 200 words, mostly in Ukrainian with English support for new words and hard points. Nobody needs all the sentences below.
@@ -20,20 +20,23 @@ This pack tells the writer how Ukrainian teachers introduce each point, and give
 | Short name | Source | Rights |
 | --- | --- | --- |
 | Standard | State Standard of Ukrainian as a foreign language, 2024, our text file `docs/l2-uk-en/UKRAINIAN-STATE-STANDARD-2024.txt` (A1 wishes 350–351, 462–463, holidays topic 553–556; A2 greetings and invitations 1039–1041, 1059) | public document |
-| Правопис 2019 | Український правопис, Наукова думка, 2019, § 52 (p. 81, holiday capitalization) | public norm |
+| Правопис 2019 | Український правопис, Наукова думка, 2019, § 52 (p. 81, state and public holidays) and § 53, point 3 (p. 82, religious holidays) | public norm |
 | Буквар 1, 2 | М. Захарійчук, Буквар, class 1, 2025, parts 1 and 2 | school textbook, method and single lines |
+| Грущинська 2 | І. В. Грущинська, З. М. Хитра, Я досліджую світ, class 2, 2019, part 1 | school textbook, cultural facts |
 | Вашуленко 2 | М. С. Вашуленко, С. Г. Дубовик, Українська мова та читання, class 2, 2019, part 1 | school textbook, method |
 | Большакова 2 | І. Большакова, М. Пристінська, Українська мова та читання, class 2, 2019, part 2 | school textbook, method |
 | Жаркова 3 | І. Жаркова, Л. Мечник, Л. Роговська, Л. Пономарьова, О. Антонов, Я досліджую світ, class 3, 2020, part 2 | school textbook, method |
 | Захарійчук 4 | М. Захарійчук, Українська мова та читання, class 4, 2021, part 1 | school textbook, method |
 | Голуб 5 | Н. Б. Голуб, О. М. Горошкіна, Українська мова, class 5, 2022 | school textbook, method |
 | Авраменко 5 | О. Авраменко, Українська мова, class 5, 2022 | school textbook, method |
+| Заболотний 5 | О. В. Заболотний, В. В. Заболотний, Українська мова, class 5, 2022 | school textbook, method |
 | Рубля 5 | Т. Рубля, І. Мед, Т. Наземнова, Т. Щеглова, Мистецтво, class 5, 2022 | school textbook, cultural facts |
 | Літвінова 6 | І. М. Літвінова, Українська мова, class 6, 2023 | school textbook, method |
 | Мартинюк 6 | О. Мартинюк, О. Гісем, Етика, class 6, 2023 | school textbook, method |
 | Масол 7 | Л. Масол, О. Калініченко, Мистецтво, class 7, 2024 | school textbook, cultural facts |
 | Заболотний 8 | О. В. Заболотний, В. В. Заболотний, Українська мова, class 8, 2025 | school textbook, method |
 | Авраменко 8 | О. Авраменко, З. Тищенко, Українська мова, class 8, 2025 | school textbook, method |
+| Караман 10 | С. О. Караман, О. М. Горошкіна, О. В. Караман, Л. О. Попова, Українська мова (профільний рівень), class 10, 2018 | school textbook, method |
 | PodorozhiUA | Alla Nedashkivska and Olena Sivachenko, University of Alberta, <https://podorozhiua.com/course-map/> | CC BY-NC-ND 4.0: use whole and unchanged, with credit |
 | ULP, FMU | Ukrainian Lessons Podcast and Five-Minute Ukrainian, Anna Ohoiko | ©, free to hear; link to it as Anna’s, put nothing from the paid notes on a page |
 | Commons | Wikimedia Commons Ukrainian audio recordings | open licences named per row |
@@ -55,10 +58,10 @@ Lengths of ULP episodes come from the public Buzzsprout RSS feed; FMU 1-27 comes
 
 ### 1. How teachers introduce it
 
-1. **Буквар 1 (pp. 5, 81) and Буквар 2 (pp. 7, 34–35).** Holidays are grouped by season on calendar pages (осінні свята, 25 грудня Різдво Христове, 1 січня Новий рік, весняні свята, Великдень), pairing short verses with dates and holiday symbols (кутя, ялинка, колядки, паска, писанки). On p. 7 of part 2, a short family story about Christmas precedes personal questions: *Як святкують Різдво у твоїй сім’ї? Які колядки ти знаєш?* *Typical task:* learn a short carol or poem and draw a picture for relatives and friends.
-2. **Жаркова 3, part 2, pp. 114–115.** Opens with a personal question (*Які свята відзначають у твоїй сім’ї та школі?*), then divides Ukrainian holidays into state and folk (*державні та народні*). Lists concrete state holidays with dates and how people observe them (28 червня День Конституції України, 24 серпня День Незалежності України, concerts, festivals, flowers). *Typical task:* identify more state holidays from pictures and say which signs gave them away; prepare a short presentation on one holiday. (Note: this 2020 edition gives pre-2023 dates on pp. 116–117 for folk/religious days; follow the 2025 primer for current dates.)
-3. **Літвінова 6, pp. 118 and 133.** Uses holiday nouns inside grammar tasks: pairing singular and plural (*свято — свята, колядка — колядки, традиція — …, Різдво — …*) so learners notice that *Різдво* has no plural, and showing a photograph of a Ukrainian Christmas tradition for learners to name what they see.
-4. **PodorozhiUA 11.3 (<https://podorozhiua.com/11-3/>).** Introduces five holiday verbs with pictures (*святкувати, прикрашати ялинку, вітати, дарувати подарунки, ходити у гості*), then sentence completion (*На Різдво мені подобається…*), then a pre-listening prediction checklist before a dialogue about how a Ukrainian family celebrates.
+1. **Буквар 1 (pp. 5, 81) and Буквар 2 (pp. 7, 34–35).** Holidays are grouped by season on calendar pages (осінні свята, 25 грудня Різдво Христове, 1 січня Новий рік, весняні свята, Великдень), pairing short verses with dates and holiday symbols (кутя, ялинка, колядки, паска, писанки). On part 1, p. 81, a project asks learners to learn carols, poems and songs and draw pictures for relatives and friends (*Проєкт*). On part 2, p. 7, a short family story about Christmas (credited *за Юлією Смаль*) precedes personal questions: *Як святкують Різдво у твоїй сім’ї? Які колядки ти знаєш?*
+2. **Жаркова 3, part 2, pp. 114–115.** Opens with a personal question (*Які свята відзначають у твоїй сім’ї та школі?*), then divides Ukrainian holidays into state and folk (*державні та народні*). Lists concrete state holidays with dates and how people observe them (28 червня День Конституції України, 24 серпня День Незалежності України, concerts, festivals, laying flowers). *Typical task:* identify more state holidays from pictures and say which signs gave them away; prepare a short presentation on one state holiday. (Note: this 2020 edition gives pre-2023 dates on p. 117 for folk/religious days; follow the 2025 primer for current dates.)
+3. **Літвінова 6, pp. 118 and 133.** On p. 118, learners read a short text on national customs, traditions and holidays and pick out nouns from word families (*свято, святкувати, святковий*; *звичай, звичайний, зазвичай*). On p. 133, Вправа 270 pairs singular and plural holiday nouns (*Свято — свята, колядка — колядки, традиція — …, … — пісні, Різдво — …, … — канікули*) so learners notice that *Різдво* has no plural and *канікули* has no singular; Вправа 271 shows a photograph by Маргарита Марушевська and asks *Яку українську традицію на ній зображено?* alongside six singular nouns to put in the plural. (Open: the corpus holds the text of Літвінова 6, p. 133, not the photograph, so which specific tradition the photo depicts must be checked on the printed page.)
+4. **PodorozhiUA 11.3 (<https://podorozhiua.com/11-3/>).** Introduces six numbered picture prompts (*1. подобатися, 2. святкувати, 3. прикрашати ялинку, 4. вітати, 5. дарувати подарунки, отримувати подарунки, 6. ходити у гості*), then sentence completion (*На Різдво мені подобається…*, *На Новий рік мені подобається…*), then a pre-listening prediction checklist before a dialogue in which Tamara describes New Year’s celebrations in Ukraine.
 5. **ULP 2-61 and 3-116.** Introduces holiday traditions through a scene rather than an encyclopaedia entry: a mother’s voice message about Christmas Eve dishes (2-61) and a roommate explaining Easter customs to a newcomer (3-116).
 
 **For our lesson:** four holiday cards on a year timeline (Різдво, Новий рік, Великдень, День Незалежності), each with two objects and one action sentence. Then a short dialogue comparing how two friends celebrate at home. *Picture idea:* four seasonal tiles — a decorated tree and kutia, a blue-and-yellow flag on a city square, paska and pysanky on an embroidered cloth, and friends singing carols.
@@ -75,7 +78,7 @@ Lengths of ULP episodes come from the public Buzzsprout RSS feed; FMU 1-27 comes
 | На Різдво́ бабу́ся готу́є кутю́. | B | GRAC «готує кутю» |
 | Навесні́ ми святку́ємо Вели́кдень. | B | GRAC «святкуємо Великдень» |
 | На Вели́кдень на столі́ па́ска і писанки́. | B | Буквар 2, p. 35; GRAC «паска і писанки» |
-| Пи́санка — це си́мвол весни́ й життя́. | B | GRAC «символ України» |
+| Пи́санка — це си́мвол весни́ й життя́. | B | GRAC «символ України» (pattern); С. Боян, *Науковий часопис НПУ імені М. П. Драгоманова*, сер. 6, с. 283, 288 (<https://enpuirb.udu.edu.ua/server/api/core/bitstreams/000ee158-c064-4e8a-9856-b42be8742905/content#page=6>) |
 | Два́дцять четве́рте се́рпня — День Незале́жності Украї́ни. | B | Жаркова 3, part 2, p. 114 |
 | Це головне́ держа́вне свя́то. | B | GRAC «державне свято» |
 | У на́шій краї́ні є держа́вні й релігі́йні свята́. | B | Standard, line 554; GRAC «релігійні свята» |
@@ -96,7 +99,7 @@ Lengths of ULP episodes come from the public Buzzsprout RSS feed; FMU 1-27 comes
 — А що ви ро́бите на Різдво́?  
 — Бабу́ся готу́є кутю́, ми прикраша́ємо яли́нку й співа́ємо коля́дки.  
 — А подару́нки?  
-— Звича́йно! Ді́ти ду́же лю́блять подару́нки.  
+— Звича́йно! Ми дару́ємо подару́нки.
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
@@ -106,7 +109,7 @@ Lengths of ULP episodes come from the public Buzzsprout RSS feed; FMU 1-27 comes
 — У мі́сті на пло́щі виси́ть вели́кий украї́нський пра́пор, і лю́ди йдуть на конце́рт.  
 — Га́рна тради́ція!  
 
-**Take care:** *На Різдво* and *на Великдень* take the accusative with *на* (no separate grammar rule needed yet — treat them as ready time phrases alongside *на вихідних*). *Двадцять четверте серпня* (nominative, naming the date) vs *двадцять четвертого серпня* (genitive, “on 24 August”) was taught in lesson 71. *Усі/уся* is a form of *весь* (lesson 32). Capitalization follows Правопис 2019, § 52: every word of a Ukrainian state holiday is capitalized (*День Незалежності України*), whereas *Новий рік* capitalizes only the first word, and *Різдво* and *Великдень* take a capital letter.
+**Take care:** *На Різдво* and *на Великдень* take the accusative with *на* (no separate grammar rule needed yet — treat them as ready time phrases alongside *на вихідних*). *Двадцять четверте серпня* (nominative, naming the date) vs *двадцять четвертого серпня* (genitive, “on 24 August”) was taught in lesson 71. *Усі/уся* is a form of *весь* (lesson 32). In ULIF, *висіти* has dual stress in the 3rd person singular (*ви́сить / виси́ть*). Capitalization follows Правопис 2019: § 52 (Примітка 1 and п. 1) capitalizes every word of a Ukrainian state holiday (*День Незалежності України*) and only the first word of *Новий рік*, while § 53, point 3 capitalizes religious holidays (*Різдво*, *Великдень*).
 
 ### 3. New words
 
@@ -131,17 +134,17 @@ Lengths of ULP episodes come from the public Buzzsprout RSS feed; FMU 1-27 comes
 | си́мвол | | symbol | understand | СУМ-20 (copy) | ULIF |
 
 **Doubtful:**
-- **свя́то / свята́:** the plural shifts stress to the ending (*свята́*, “holidays”), whereas *свя́та* is genitive singular (“of the holiday”). ULIF also has the adverb *свя́то* (“sacredly”).
+- **свя́то / свя́та́:** ULIF marks dual stress in the plural (*свя́та* or *свята́*, “holidays”), whereas genitive singular (“of the holiday”) is only *свя́та*. ULIF also has the adverb *свя́то* (“sacredly”).
 - **пра́пор / прапори́:** the plural shifts stress to the ending (*прапори́*).
-- **зви́чай:** the СУМ-20 copy only redirects *звича́й → зви́чай* without the article text, so the meaning comes from ВТС. Both ULIF and ВТС mark *зви́чай* as the primary stress (ВТС notes *звича́й* as rare); genitive plural is *зви́чаїв*.
+- **зви́чай:** the СУМ-20 copy only redirects *звича́й → зви́чай* without the article text, so the meaning comes from ВТС. ULIF gives only *зви́чай* (genitive plural *зви́чаїв*); ВТС lists *зви́чай* and notes a rare variant (without a printed accent in the snippet), while the rare stress *звича́й* is attested in the СУМ-20 copy redirect.
 - **яли́нка:** strictly, *яли́на* is spruce (*смерека*, СУМ-20 copy), though everyday English calls a holiday *яли́нка* a Christmas tree or fir tree.
 - **па́ска:** ULIF has two entries — *па́ска* (sweet Easter bread) and *Па́ска* (Easter). This course teaches *Вели́кдень* for the holiday and *па́ска* for the bread.
-- **кутя́:** СУМ-20 copy notes it is a ritual grain dish made of wheat or barley with a sweet dressing (poppy seeds, honey, nuts) eaten on Christmas Eve.
+- **кутя́:** СУМ-20 (copy) defines it as a ritual grain dish of barley or wheat with a sweet dressing eaten on the eve of Christmas or Epiphany (*напередодні Різдва чи Водохреща*); Буквар 2, p. 7 lists typical ingredients (honey, raisins, poppy seeds, nuts).
 - **пи́санка / писанки́:** ULIF has two entries (*Пи́санка* as a place name and *пи́санка* as the Easter egg). In the plural, stress shifts to the ending (*писанки́*), whereas *пи́санки* is genitive singular.
 
 ### 4. What English speakers get wrong
 
-- **“On Christmas” / “At Easter”.** Teacher: “Use *на* for a holiday: *на Різдво*, *на Великдень*. No *у* here.”
+- **“On Christmas” / “At Easter”.** Teacher: “Use *на* for the holiday phrases we practise here: *на Різдво*, *на Великдень*.”
 - **Calling a holiday *канікули* or *відпустка*.** Teacher: “*Свято* is a celebration day like Christmas or Independence Day; *відпустка* is time off work, and *канікули* is a school break.”
 - **Capital letters in holiday names.** Teacher: “Write all words of a Ukrainian state holiday with a capital (*День Незалежності України*), but *Новий рік* has a small *р*.”
 - **Pronouncing *Великдень* in other forms.** Teacher: “The *к* stays, the *е* drops: *на Великдень*, *з Великоднем*.”
@@ -163,8 +166,8 @@ Lengths of ULP episodes come from the public Buzzsprout RSS feed; FMU 1-27 comes
 
 ### 6. One fact of Ukrainian life
 
-In Kolomyia (Ivano-Frankivsk region) stands the **Музей писанкового розпису («Писанка»)**, built in the shape of a 13.5-metre pysanka and holding more than 12,000 pysanky from Ukrainian regions and abroad. In December 2024, UNESCO inscribed *Pysanka, Ukrainian tradition and art of decorating eggs* on the Representative List of the Intangible Cultural Heritage of Humanity (joint nomination by Ukraine and Estonia). Easter (*Великдень*) is a movable feast whose date changes every year in spring.
-Source: Масол 7, p. 105; UNESCO Decision 19.COM 7.b.14, <https://ich.unesco.org/en/RL/pysanka-ukrainian-tradition-and-art-of-decorating-eggs-02134>.
+In Kolomyia (Ivano-Frankivsk region) stands the **Музей писанкового розпису («Писанка»)**, whose architecture incorporates a 13.5-metre pysanka monument; its collection holds more than 12,000 pysanky and decorative eggs from Ukrainian regions and abroad (figure reported in Масол 7, 2024 edition). In December 2024, UNESCO inscribed *Pysanka, Ukrainian tradition and art of decorating eggs* on the Representative List of the Intangible Cultural Heritage of Humanity (joint nomination by Ukraine and Estonia). Easter (*Великдень*) is a movable spring feast always falling on a Sunday, whose date changes each year and can differ across Christian denominations.
+Source: Масол 7, p. 105 (2024); UNESCO Decision 19.COM 7.B.14 (<https://ich.unesco.org/en/decisions/19.COM/7.B.14>, <https://ich.unesco.org/en/RL/pysanka-ukrainian-tradition-and-art-of-decorating-eggs-02134>); Грущинська 2, p. 117; Irpin City Council (<https://imr.gov.ua/informuyemo-pro-vymogy-do-organizatsiyi-svyatkuvannya-velykodnih-svyat-v-umovah-voyennogo-stanu/>). (Open: Kolomyia’s municipal museum page returned HTTP 403 here, so the exact municipal wording on monument vs building remains to be verified directly.)
 
 ## Lesson 109. Birthday and wedding
 
@@ -172,10 +175,10 @@ Source: Масол 7, p. 105; UNESCO Decision 19.COM 7.b.14, <https://ich.unesco
 
 ### 1. How teachers introduce it
 
-1. **Голуб 5, § 75, pp. 209–211.** Opens by asking students whom they first congratulated and which family events call for greetings. Defines *привітання*, then gives a practical table of advice: write sincerely, match the address to the person (*Моя дорогенька бабусю* vs *Шановна Олено Іванівно*), and say *вітаю / бажаю* directly rather than *я б хотів привітати*. Next comes a dialogue about choosing a birthday gift for a friend (Polina), followed by writing birthday wishes for three different recipients (grandmother, friend, teacher) and comparing the tone.
-2. **Вашуленко 2, part 1, pp. 85 and 135.** Page 85 shows a short model greeting card (*Любий друже! Вітаю тебе з Новим роком! Бажаю…*) and asks children to write their own card and read it aloud. Page 135 pairs a birthday picture with four guiding questions (*У кого день народження? Що приготувала мама? Хто прийшов на свято? Як минуло святкування дня народження?*) to build a short story.
-3. **ULP 2-63 and 3-111.** Episode 2-63 introduces holiday greetings in two parallel tables: *Свято → Вітання* (*день народження → З днем народження!*, *Різдво → З Різдвом!*, *Великдень → З Великоднем!*) and *Іменник → Побажання* (*щастя → Бажаю щастя!*, *радість → Бажаю радості!*, *мир → Бажаю миру!*), followed by filling in a real greeting message. Episode 3-111 opens with a birthday morning dialogue about presents and wishes.
-4. **Standard (A1 lines 350–351, 462–463; A2 lines 1039–1041).** Gives the shortest real formulas first: *Вітаю. Бажаю здоров’я, щастя. Бажаю успіху. Щасти.*, then expands to *Вітаю з днем народження! З Різдвом Христовим! Із Великоднем! З Новим роком!*
+1. **Голуб 5, § 75, pp. 209–211.** Opens by asking students whom they first congratulated and which family events call for greetings. Defines *привітання*, then gives a practical table of advice: write sincerely, match the address to the person (*Моя дорогенька бабусю* vs *Шановна Олено Іванівно*), and say *вітаю / бажаю* directly rather than *я б хотів привітати*. Next comes a dialogue (credited *за Дз. Матіяш*) about choosing a birthday gift for a friend (Polina), followed by writing birthday wishes for three different recipients (grandmother, friend, teacher) and comparing the tone.
+2. **Вашуленко 2, part 1, pp. 85 and 135.** Page 85 shows a short model greeting card (*Любий друже! / Люба подружко! Вітаю тебе з Новим роком! Бажаю…*) and asks children to write their own card and read it aloud. Page 135 pairs a birthday picture with four guiding questions (*У кого день народження? Що приготувала мама? Хто прийшов на свято? Як минуло святкування дня народження?*) to build a short story.
+3. **ULP 2-63 and 3-111.** Episode 2-63 pairs two short pattern exercises (turning holiday names into *з* + instrumental greeting formulas, and turning abstract nouns into *Бажаю* + genitive wish formulas), followed by a fill-in-the-blank greeting message (exercises described only; do not reproduce tables from the paid notes). Episode 3-111 opens with a birthday morning dialogue about presents and wishes.
+4. **Standard (A1 lines 350–351, 462–463; A2 lines 1039–1041).** Gives short A1 formulas across two lists — *Вітаю.* / *Бажаю успіху.* / *Щасти.* (lines 350–351) and *Вітаю;* / *Бажаю здоров’я, щастя;* (lines 462–463) — then lists A2 holiday greetings at lines 1039–1040: *Вітаю з днем народження!*, *З Різдвом Христовим!*, *Із Великоднем!*, *З Новим роком;*.
 
 **For our lesson:** two mini-scenes side by side — a birthday message to a friend and a toast at a wedding. Show the two building blocks in one clean pair: *Вітаю з…* (what we celebrate) and *Бажаю…* (what we wish). *Picture idea:* a birthday card on a phone screen beside a wedding bouquet and two glasses raised for a toast.
 
@@ -183,16 +186,16 @@ Source: Масол 7, p. 105; UNESCO Decision 19.COM 7.b.14, <https://ich.unesco
 
 | Sentence | A/B | Source |
 | --- | --- | --- |
-| Віта́ю! | A | Standard, line 462 |
-| Бажа́ю здоро́в'я, ща́стя. | A | Standard, line 463 |
+| Віта́ю! | A | Standard, line 462 (prints `Вітаю;`) |
+| Бажа́ю здоро́в'я, ща́стя. | A | Standard, line 463 (prints `Бажаю здоров’я, щастя;`) |
 | Бажа́ю у́спіху. | A | Standard, line 350 |
-| Щасти́! | A | Standard, line 351 |
+| Щасти́! | A | Караман 10, p. 222; Standard, line 351 (prints `Щасти.`) |
 | Віта́ю з днем наро́дження! | A | Standard A2, line 1039 |
-| Зі свя́том! | A | ULP 2-63 |
-| З Нови́м ро́ком! | A | Standard A2, line 1040 |
+| Зі свя́том! | B | Standard, line 349 (`привітання зі святом`); Заболотний 5, p. 189 (`вітаю зі святом`); GRAC «Зі святом» (standalone `Зі святом!`) |
+| З Нови́м ро́ком! | A | Standard A2, line 1040 (prints `З Новим роком;`) |
 | Із Вели́коднем! | A | Standard A2, lines 1039–1040 |
-| З Різдво́м! | B | Standard A2, line 1039; ULP 2-63 |
-| Бажа́ю вам ми́ру, ра́дості й любо́ві! | B | ULP 2-63; GRAC «бажаю миру» |
+| З Різдво́м! | B | Standard A2, line 1039 (`З Різдвом Христовим!`); GRAC «З Різдвом» |
+| Бажа́ю вам ми́ру, ра́дості й любо́ві! | B | Standard, line 463 (pattern); GRAC «бажаю миру» |
 | Щи́ро віта́ю вас із весі́ллям! | B | GRAC «вітаю з весіллям» |
 | Нарече́ний і нарече́на ду́же щасли́ві. | B | GRAC «наречений і наречена» |
 | Усі́ бажа́ють молодя́там коха́ння і ща́стя. | B | GRAC «бажають молодятам» |
@@ -223,14 +226,14 @@ Source: Масол 7, p. 105; UNESCO Decision 19.COM 7.b.14, <https://ich.unesco
 — А хто каза́в тост?  
 — Батьки́ й дру́зі! Усі́ бажа́ли молодя́там коха́ння і ща́стя.  
 
-**Take care:** *Вітаю з* + instrumental (*з днем народження, з весіллям, з Різдвом, із Великоднем, зі святом*) and *Бажаю* + genitive (*здоров'я, щастя, успіху, миру, радості, любові, кохання*) are taught here as ready patterns — do not introduce full instrumental or genitive declension tables. Notice *день народження* is lowercase in normal sentences (Правопис 2019, § 52). *Щасти!* is an imperative greeting (“Good luck!”) paired with *мені щастить* (“I am lucky”).
+**Take care:** *Вітаю з* + instrumental (*з днем народження, з весіллям, з Різдвом, із Великоднем, зі святом*) and *Бажаю* + genitive (*здоров'я, щастя, успіху, миру, радості, любові, кохання*) are taught here as ready patterns — do not introduce full instrumental or genitive declension tables. Notice *день народження* is lowercase in normal sentences (as in Standard A2, line 1039). Teach *Щасти!* (“Good luck!”) as a **set wish** (Standard, line 351; Караман 10, p. 222) alongside impersonal *мені щастить* (“I am lucky”, ULIF `щастити#1`) — do not ask learners to derive *Щасти!* from impersonal *мені щастить*. In ULIF, genitive plural *років* has dual stress (*ро́ків / рокі́в*).
 
 ### 3. New words
 
 | Word | Also | English | Use or understand | Meaning checked in | Stress checked in |
 | --- | --- | --- | --- | --- | --- |
-| віта́ти | | to congratulate; to greet; Вітаю! = Congratulations! | use | СУМ-20 (copy) | ULIF |
-| бажа́ти | | to wish; Бажаю здоров'я! = I wish you good health! | use | СУМ-20 (official) | ULIF |
+| віта́ти | | to congratulate; to greet; Вітаю! = Congratulations! | use | СУМ-20 (copy); Standard, line 462 (Вітаю) | ULIF |
+| бажа́ти | | to wish; Бажаю здоров'я! = I wish you good health! | use | СУМ-20 (official); Standard, line 463 (Бажаю здоров’я, щастя) | ULIF |
 | ща́стя | | happiness; luck | use | СУМ-20 (copy) | ULIF |
 | у́спіх | | success | use | СУМ-20 (copy) | ULIF |
 | весі́лля | | wedding | use | ULIF | ULIF |
@@ -238,7 +241,7 @@ Source: Масол 7, p. 105; UNESCO Decision 19.COM 7.b.14, <https://ich.unesco
 | мир | | peace | use | ULIF | ULIF |
 | ра́дість | | joy | use | СУМ-20 (copy) | ULIF |
 | нарече́ний | нарече́на | bridegroom; bride | use | ULIF | ULIF |
-| щасти́ти | | to be lucky; Щасти! = Good luck! | use | ULIF | ULIF |
+| щасти́ти | | to be lucky; Щасти! = Good luck! | use | ULIF (щастити#1, to be lucky); Standard, line 351 & Караман 10, p. 222 (Щасти!) | ULIF (щасти́ти; Щасти́ under щастити#2) |
 | привіта́ти | | to congratulate; to greet | use | СУМ-20 (copy), under вітати | ULIF |
 | коха́ння | | love (between partners) | understand | СУМ-20 (copy) | ULIF |
 | ювіле́й | | milestone anniversary (10, 50 years) | understand | СУМ-20 (copy) | ULIF |
@@ -247,9 +250,10 @@ Source: Масол 7, p. 105; UNESCO Decision 19.COM 7.b.14, <https://ich.unesco
 | побажа́ння | | wish (words) | understand | СУМ-20 (copy) | ULIF |
 
 **Doubtful:**
+- **щасти́ти / Щасти́!:** ULIF `щастити#1` (“to be lucky”, *мені щастить*) lists only third-person and impersonal finite forms; the imperative *Щасти́* is verified in ULIF under `щастити#2` (“to make happy”) and in ВЕСУМ (`verb:imperf:impr:s:2`). Teach *Щасти!* as a set wish (Standard, line 351; Караман 10, p. 222), not as a productive imperative of impersonal *мені щастить*.
 - **нарече́ний / наре́чений:** the noun “bridegroom” is stressed *нарече́ний* (matching *нарече́на*, “bride”). ULIF also lists the adjective/participle *наре́чений* / *наре́че́ний* (“named”).
 - **любо́в vs коха́ння:** *любо́в* covers love for family, friends, country and partners; *коха́ння* in sense 1 is romantic love between partners (СУМ-20 copy also notes a wider sense 2).
-- **тост:** СУМ-20 copy has two homonyms — *тост¹* (toasted bread, genitive *то́ста*) and *тост²* (a short speech with a wish at table, genitive *то́сту*). Only the second belongs here.
+- **тост:** СУМ-20 (copy) has two homonyms — *тост¹* (toasted bread, genitive *то́ста*) and *тост²* (a short speech with a wish at table, genitive *то́сту*); ULIF lists only *то́сту*. Only the speech sense belongs here.
 - **мир** and **тост** have one syllable and take no stress mark.
 - **молодя́та** is plural only (*молодя́т*, *молодя́там*).
 - **віта́ти / привіта́ти:** means both “to greet” and “to congratulate”; *Віта́ю!* alone is a normal greeting or congratulation.
@@ -284,11 +288,11 @@ Source: Рубля 5, p. 67.
 
 ### 1. How teachers introduce it
 
-1. **Большакова 2, part 2, p. 69.** «Розвиток мовлення. Запрошення» breaks an invitation card into five clear parts side by side with examples: title (*Запрошення*), address (*Оленко і Андрійку!*, *Любі друзі!*), the invitation line (*Запрошую на свято / концерт / день народження*), time and place (*Свято відбудеться о 10:00…*), and signature. *Typical task:* invite a relative to a class book exhibition.
+1. **Большакова 2, part 2, p. 69.** «Розвиток мовлення. Запрошення» breaks an invitation card into five clear parts side by side with examples: title (*Запрошення*), address (*Оленко і Андрійку!*, *Любі друзі!*), the invitation line (*Запрошую на свято / концерт / змагання / день народження*), time and place (*Свято відбудеться о 10:00…*), and signature. *Typical task:* invite a relative to a favourite-books exhibition organised with friends.
 2. **Захарійчук 4, part 1, p. 24.** Shows a complete model invitation to grandparents (*Дорогі бабусю та дідусю! Запрошую вас на святкування… яке відбудеться… за адресою…*), defines *запрошення* as a note addressed to a specific person proposing to take part in an event, and contrasts polite openings (*шановний / шановна*) with close ones (*дорогий / дорога*).
 3. **Голуб 5, p. 202.** Turns the invitation into a two-sided exchange: learners split into host and guest and act out an invitation plus a reply, using two banks of polite formulas — accepting (*Дякую за запрошення, мені приємно. Обов’язково прийду.*) and declining (*Мені шкода, але я не зможу бути.*).
-4. **Заболотний 8, Тема 19, pp. 273–274** (and **Авраменко 8, § 67, p. 142**). Distinguishes personal from formal invitation letters (*Шановний пане Богдане!*, *Запрошую взяти участь…*, *Захід відбудеться…*, *З повагою*) and lists the five required elements: date, recipient, text, sender and signature.
-5. **ULP 2-58.** A phone call inviting a friend to a party, with two comprehension questions printed before the dialogue (*Коли буде вечірка? Що можна принести на вечірку?*), followed by accusative pronouns (*тебе, вас, їх*).
+4. **Заболотний 8, Тема 19, pp. 273–274** and **Авраменко 8, § 67, p. 142.** Заболотний 8 distinguishes personal from formal letters, gives the sample address *Шановний пане Богдане*, key invitation phrases (*Запрошую взяти участь…*, *З повагою*), and lists five usual elements (*Лист зазвичай має такі елементи*): date, recipient, text, sender and signature. Авраменко 8 (§ 67, p. 142) gives a five-part invitation-letter structure including a heading (recipient details, heading, main body, date, sender’s signature) and a model letter using *Захід відбудеться…*.
+5. **ULP 2-58.** A phone call inviting a friend to a party, preceded by two comprehension questions about when the party will be and what a guest can bring, followed by practice on accusative personal pronouns (*тебе, вас, їх*) (exercises described only; do not copy questions or tables from the paid notes).
 
 **For our lesson:** two invitation cards side by side — a short informal message to a friend and a polite card opening with *Шановний пане / Шановна пані* — followed by two short replies (yes, and a polite no). *Picture idea:* a printed invitation card beside a chat bubble on a phone.
 
@@ -297,7 +301,7 @@ Source: Рубля 5, p. 67.
 | Sentence | A/B | Source |
 | --- | --- | --- |
 | Запро́шую тебе́ на день наро́дження! | B | outline; GRAC «запрошую тебе» |
-| Дя́кую за запро́шення! | A | Голуб 5, p. 202; GRAC «дякую за запрошення» |
+| Дя́кую за запро́шення! | B | GRAC «дякую за запрошення» (standalone); Голуб 5, pp. 202–203 (pattern) |
 | Ми хо́чемо запроси́ти вас на весі́лля. | B | GRAC «запросити на весілля» |
 | Свя́то відбу́деться в субо́ту о шо́стій годи́ні. | B | Большакова 2, p. 69; GRAC «свято відбудеться» |
 | Коли́ і де відбу́деться свя́то? | B | GRAC «свято відбудеться» |
@@ -335,7 +339,7 @@ Source: Рубля 5, p. 67.
 — У неді́лю я бу́ду у відря́дженні у Льво́ві.  
 — Зрозумі́ло. Тоді́ до зу́стрічі насту́пного ти́жня!  
 
-**Take care:** *Відбудеться* is a perfective future form (matching lesson 88’s pattern) used here in the 3rd person (*свято відбудеться*, *подія відбудеться*). *Взяти участь* (not *приймати участь*) is the standard collocation. *З радістю* and *смачним тортом* use instrumental forms as ready phrases.
+**Take care:** *Відбудеться* is a perfective future form (matching lesson 88’s pattern) used here in the 3rd person (*свято відбудеться*, *подія відбудеться*). *Взяти участь* (not *приймати участь*) is the standard collocation. *З радістю*, *смачним тортом*, *до п’ятниці*, *наступного тижня*, *кімнату (жовтими й синіми) кульками* and *з подякою* use oblique-case forms as ready phrases.
 
 ### 3. New words
 
@@ -364,7 +368,7 @@ Source: Рубля 5, p. 67.
 - **відбу́тися:** ULIF gives a short gloss only for a secondary meaning (“to get off lightly”). The meaning “to take place” is in СУМ-20 (copy), under *відбуватися* (sense 1).
 - **запроси́ти vs запро́шувати:** *запро́шувати* (imperfective, lesson 61) has stress on *-про́-* (*Запро́шую!*); *запроси́ти* (perfective, here) stresses *-си́-*.
 - **у́часть:** teach the fixed pair *бра́ти / взя́ти у́часть*, never *\*прийма́ти у́часть*.
-- **телефонува́ти:** pairs with *дзвони́ти / подзвони́ти* (lesson 62); both are standard, with *телефонува́ти* slightly more neutral/formal.
+- **телефонува́ти:** pairs with *дзвони́ти* (lesson 59) / *подзвони́ти* (lesson 62); both are standard, with *телефонува́ти* slightly more neutral/formal.
 
 ### 4. What English speakers get wrong
 
@@ -385,8 +389,8 @@ Source: Рубля 5, p. 67.
 
 ### 6. One fact of Ukrainian life
 
-Every year on the **third Thursday of May**, Ukrainians celebrate **День вишива́нки**, wearing embroidered shirts (*вишива́нки*) to school, work and city gatherings. Because it follows the weekday rather than a calendar number, its date changes each year.
-Source: Рубля 5, p. 204.
+Every year on the **third Thursday of May**, Ukrainians celebrate **День виши́ва́нки**, wearing embroidered shirts (*виши́ва́нки*, ULIF dual stress *виши́ванки / вишива́нки*) to school, work and walks or city gatherings. Because it follows the weekday rather than a calendar number, its calendar date can vary from year to year.
+Source: Рубля 5, p. 204 (third Thursday of May); Department of Education and Science of Zakarpattia Regional State Administration (<https://deponms.carpathia.gov.ua/news/vihovna-godina-do-dnia-vishivanki-iak-organizuvati-tsikave-ta-originalne-sviatkuvannia>, wearing embroidered shirts to work, school and walks).
 
 ## Lesson 111. Review: we plan a party
 
@@ -394,8 +398,8 @@ Source: Рубля 5, p. 204.
 
 ### 1. How teachers introduce it
 
-1. **Авраменко 5, p. 12.** Introduces the communication situation (formal vs informal setting, listener, purpose, topic — naming *день народження брата* and *пікнік зі своєю родиною*), then asks pairs to build a five-turn dialogue agreeing on how to divide roles and tasks, and fill in a short summary card afterwards.
-2. **Мартинюк 6, p. 98.** Discusses teamwork and fair sharing of tasks (*розподіл обов’язків*) in a family or team: whoever is able takes on what is needed. *Typical task:* work in pairs to give concrete examples of sharing preparation.
+1. **Авраменко 5, p. 12.** Introduces the communication situation (formal vs informal setting, listener, purpose, topic — naming *день народження брата* and *пікнік зі своєю родиною*), then asks pairs to build an oral dialogue of at least five turns per speaker agreeing on how to divide roles and tasks, and fill in a short summary card afterwards.
+2. **Мартинюк 6, p. 98.** Discusses teamwork and fair sharing of tasks (*розподіл обов’язків*) in a family or team: whoever is able takes on what is needed. *Typical task:* work in pairs to give one example each of mutual respect, support and sharing of duties in a family or team.
 3. **ULP 2-58 and 3-117.** Two-person planning talks: confirming when the gathering happens, who is coming and what each person can bring (2-58: party by phone; 3-117: planning a May picnic together).
 4. **Вашуленко 2, part 1, p. 135.** Uses a four-question frame to organize a short account of a birthday celebration from preparation to how it went.
 
@@ -444,7 +448,7 @@ Source: Рубля 5, p. 204.
 — Нову́ кни́жку про Украї́ну.  
 — Чудо́во! Тоді́ до зу́стрічі в п'я́тницю о сьо́мій!  
 
-**Take care:** No new words appear in this review. Recycle future with *буду* + infinitive (*будемо веселитися, буду телефонувати*), single-action perfective future (*приготую, куплю, напишу, прийду*), imperatives (*Принеси, будь ласка!*), and Unit 13’s greeting and invitation formulas.
+**Take care:** No new words appear in this review. Recycle future with *буду* + infinitive (*будемо веселитися, буду телефонувати*), single-action perfective future (*приготую, куплю, напишу, прийду*), imperatives (*Принеси, будь ласка!*), and Unit 13’s greeting and invitation formulas. Treat *кімнату кульками* and *з (теплими) побажаннями* as ready phrases, matching lesson 110. In ULIF, *та́нці* has dual stress (*та́нці / танці́*).
 
 ### 3. New words
 
@@ -467,22 +471,22 @@ None. The review uses only words from lessons 1 to 110.
 ### 6. One fact of Ukrainian life
 
 One of the world’s best-known holiday melodies began as a Ukrainian New Year’s folk song (*щедрі́вка*): **«Ще́дрик»**, arranged for choir by **Мико́ла Леонто́вич**. The Ukrainian National Chorus under **Олекса́ндр Ко́шиць** performed and recorded it in New York in 1922, and its four-note motif later became famous in English as *Carol of the Bells*.
-Source: Масол 7, p. 7; Wikimedia Commons archival recording (`File:Shchedryk's "Carol of the Bells" (1922).oga`, recorded 1922).
+Source: Велика українська енциклопедія, «Щедрик» (<https://vue.gov.ua/Щедрик>, *щедрівка* and Leontovych’s choral arrangement); Масол 7, pp. 5, 7 (calls it a *колядка*, notes the four-note motif and *Carol of the Bells*); Wikimedia Commons archival recording metadata (`File:Shchedryk's "Carol of the Bells" (1922).oga`, Ukrainian National Chorus under Oleksandr Koshyts, New York, recorded September–October 1922).
 
 ## How this pack was checked
 
 - **Forms:** every Ukrainian word form in this file went through `verify_words` (ВЕСУМ). Every sentence and dialogue word form passed; the only misses in the whole document are author surnames, the acronym УМІФ, the dictionary abbreviation ВЕСУМ, and single letters discussed in Part 4 (*и*, *к*, *р*). Capitalized holiday words (*Різдво, Великдень, День, Незалежності, Конституції, Новим*) were verified in lowercase in ВЕСУМ.
-- **Words of the lessons:** all 50 new words come from `plans/a1-course/words.tsv`, with its stress and English gloss. Their forms were checked in ВЕСУМ and their stress in ULIF and `verify_stresses`.
-- **Meanings of the words:** every cited dictionary entry was opened and read. For 6 of the 50 words the meaning comes from ULIF, for 1 from official СУМ-20 (*бажати*), for 39 from an unofficial copy of СУМ-20 (including 6 checked under the entry it points to), for 3 from ВТС (*державний*, *звичай*, *запрошення*), and for 1 (*кулька*) from СУМ-20 (copy) for “small ball” and GRAC for “balloon”.
-- **Stress in sentences:** every stressed word form was checked with `verify_stresses` and ULIF paradigm forms. Plural shifts (*свя́то / свята́*, *пра́пор / прапори́*, *пи́санка / писанки́*, *сві́чка / свічки́*, *пі́сня / пісні́*) and preposition stress on pronouns (*тебе́*, but *для те́бе*) were checked in sentence context. Where a form has two readings by grammar or meaning (*свя́та* vs *свята́*, *нарече́ний* vs *наре́чений*, *ку́лька* vs *кулька́*), the context reading is used and noted under “Doubtful”.
-- **Sentences:** 81 single sentences (12 marked A, 69 marked B) and 8 dialogues. The B sentences and the dialogues were written for this pack, and no independent reader has checked them yet.
+- **Words of the lessons:** all 50 new words come from `plans/a1-course/words.tsv`, with its stress and English gloss. Their forms were checked in ВЕСУМ and their stress in ULIF and `verify_stresses` (with *Щасти́* verified under ULIF `щастити#2`).
+- **Meanings of the words:** every cited dictionary entry was opened and read. For 6 of the 50 words the meaning comes from ULIF (*щастити* uses ULIF `щастити#1` for “to be lucky”, while the set wish *Щасти!* is credited to the Standard and Караман 10), for 1 from official СУМ-20 (*бажати*, with the wish formula credited to the Standard), for 39 from an unofficial copy of СУМ-20 (including 6 checked under the entry it points to, and *вітати* with standalone *Вітаю* credited to the Standard), for 3 from ВТС (*державний*, *звичай*, *запрошення*), and for 1 (*кулька*) from СУМ-20 (copy) for “small ball” and GRAC for “balloon”.
+- **Stress in sentences:** every stressed word form was checked with `verify_stresses` and ULIF paradigms. Plural shifts (*пра́пор / прапори́*, *пи́санка / писанки́*, *сві́чка / свічки́*, *пі́сня / пісні́*) were checked in sentence context. Five forms carry ULIF dual stress (*свя́та / свята́*, *ви́сить / виси́ть*, *ро́ків / рокі́в*, *та́нці / танці́*, *виши́ванки / вишива́нки*), noted where they appear per `plans/a1-course/README.md`. Prepositional pronoun stress (*тебе́*, but *для те́бе*) follows Ukrainian morphology (Волкова–Масло 2012, p. 104), as ULIF lacks prepositional forms for *ти*. ULIF has no surname entry for *Ко́шиць* (only the Slovak city *Ко́шиці*); its stress comes from the project stress trie (open for an orthoepic/encyclopaedia check). Where a form has two readings by grammar or meaning (*свя́та* vs *свята́*, *нарече́ний* vs *наре́чений*, *ку́лька* vs *кулька́*), the context reading is used and noted under “Doubtful”.
+- **Sentences:** 81 single sentences (10 marked A, 71 marked B) and 8 dialogues. The B sentences and the dialogues were written for this pack, and no independent reader has checked them yet.
 - **Order of the course:** every word in the sentences and dialogues was checked by ВЕСУМ lemma against `plans/a1-course/words.tsv` (`lesson <= current lesson`). Early grammar or ready formulas are named under “Take care”.
 - **Part 4** is the writer’s own teaching judgement, grounded where cited in Ukrainian textbooks (Голуб 5, Захарійчук 4) and Правопис 2019.
 - **Not used:** СУМ-11 and sources in Russian.
 
 ## Open questions
 
-1. **Ready holiday formulas with instrumental and genitive (lesson 109).** *З днем народження*, *З Різдвом*, *Із Великоднем*, *Зі святом* (instrumental) and *Бажаю здоров’я, щастя, миру, радості, любові, успіху* (genitive) are essential at A1+ and appear in the State Standard, though full instrumental/genitive tables belong to A2. Keep all of them as ready formulas?
+1. **Ready holiday formulas with instrumental and genitive (lesson 109).** The State Standard places short wishes (*Вітаю*, *Бажаю здоров’я, щастя*, *Бажаю успіху*, *Щасти*, lines 350–351, 462–463) at A1, and holiday greetings (*Вітаю з днем народження!*, *З Різдвом Христовим!*, *Із Великоднем!*, *З Новим роком*, lines 1039–1040) at A2, alongside full instrumental and genitive tables. Keep all of them in A1+ lesson 109 as ready formulas?
 2. **«Давай» and «іменинник / іменинниця» (lesson 111).** Neither *давай* nor *іменинник* is in `words.tsv`, though *давай* is the most natural way to propose planning a party together. Keep lesson 111 without them, or add *давай*?
 3. **«Повітряна кулька» (lesson 110).** `words.tsv` has *кулька* (“balloon; small ball”), but *повітряний* is not in the course word list. Is bare *кульки* (*прикрашати кімнату кульками*) clear enough with a picture?
 4. **Missing Commons single-word recordings.** Wikimedia Commons has no `File:Uk-*.ogg` file for *Великдень*, *колядка*, *писанка*, *паска*, *кутя*, *ювілей* or *молодята*. Plan in-house or Anna Ohoiko recordings for these seven words (and check the Shtooka *и*-words by ear).
