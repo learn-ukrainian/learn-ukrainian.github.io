@@ -405,8 +405,10 @@ jobs:
 
   # Run beside hydration. The record checks read the candidate, its history and
   # GitHub comments. Sound contrasts and full teacher reads need the built site.
-  records:
-    name: Reading records
+  pr-scope:
+    name: Reading records and PR pytest scope
+    outputs:
+      full-suite: ${{ steps.scope.outputs.full-suite }}
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
@@ -466,11 +468,22 @@ jobs:
           .venv/bin/python -m scripts.review.teacher_read check --no-dist --verify-github-comments \
             --base-ref "${BASE_SHA:-origin/main}" ${PR_NUMBER:+--pull-request "$PR_NUMBER"}
 
+      # Share the checkout and runner. A failed record check leaves the PR
+      # without a full-suite decision, so the pytest matrix cannot start.
+      - name: Decide the PR pytest scope
+        id: scope
+        if: github.event_name == 'pull_request'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          LU_PRODUCT_ROOT: ${{ github.workspace }}
+          LEARN_UKRAINIAN_PRIMARY_REPO_ROOT: ${{ github.workspace }}
+        run: .venv/bin/python -I -m lu_machinery.ci.gate --pr-scope
+
   # Only PRs stop early. Full runs still exercise every check after a record failure.
   checks:
     name: Checks
-    needs: [hydrate-release-assets, records]
-    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.records.result == 'success') }}
+    needs: [hydrate-release-assets, pr-scope]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.pr-scope.result == 'success') }}
     permissions:
       contents: read
       actions: read
@@ -715,8 +728,8 @@ jobs:
     # Runs beside Frontend, which spent three minutes on these tests before its build.
     # Same checkout, assets and toolchain as Frontend; CI Gate requires it on every event.
     name: MDX compiler checks
-    needs: [hydrate-release-assets, records]
-    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.records.result == 'success') }}
+    needs: [hydrate-release-assets, pr-scope]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.pr-scope.result == 'success') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
@@ -786,8 +799,8 @@ jobs:
     # (site/ plus the backend inputs hydrate reads) or the base is unknown.
     # The unit and browser tests of this build run in parallel in frontend-tests.
     name: Frontend
-    needs: [hydrate-release-assets, records]
-    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.records.result == 'success') }}
+    needs: [hydrate-release-assets, pr-scope]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.pr-scope.result == 'success') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     outputs:
@@ -1047,71 +1060,6 @@ jobs:
           PART: ${{ matrix.part }}
           PWTEST_SHARD_WEIGHTS: '24:130:160:371'
         run: ./node_modules/.bin/playwright test --workers=2 --forbid-only --shard="$PART"
-
-  # A PR that changes pytest infrastructure runs guards only in pr-affected, so it runs
-  # the full pytest shards; the installed gate reads this job's output and requires them.
-  pr-scope:
-    name: PR pytest scope
-    # Without a successful scope job no PR can start the full pytest matrix.
-    needs: [records]
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
-    outputs:
-      full-suite: ${{ steps.scope.outputs.full-suite }}
-    steps:
-      # The test merge and both parents; sparse implies blob:none, and the diff reads trees only.
-      - id: checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        timeout-minutes: 3
-        continue-on-error: true
-        with:
-          persist-credentials: false
-          fetch-depth: 2
-          sparse-checkout: |
-            scripts/
-            uv.lock
-            .github/actions/python-ci-env/action.yml
-            .python-version
-          sparse-checkout-cone-mode: false
-      - name: Second try at the checkout
-        if: steps.checkout.outcome == 'failure'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        timeout-minutes: 3
-        with:
-          persist-credentials: false
-          fetch-depth: 2
-          sparse-checkout: |
-            scripts/
-            uv.lock
-            .github/actions/python-ci-env/action.yml
-            .python-version
-          sparse-checkout-cone-mode: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: '.python-version'
-      - name: Fetch the locked lu-machinery wheel
-        id: machinery-wheel
-        uses: ./.github/actions/python-ci-env
-        with:
-          machinery-wheel-only: 'true'
-      # The locked lu-machinery wheel alone (no dependencies); the lock's hash decides which bytes install.
-      - name: Install the locked lu-machinery release
-        env:
-          MACHINERY_WHEELHOUSE: ${{ steps.machinery-wheel.outputs.machinery-wheelhouse }}
-          MACHINERY_REQUIREMENT: ${{ steps.machinery-wheel.outputs.machinery-requirement }}
-        run: |
-          set -euo pipefail
-          wheelhouse="${MACHINERY_WHEELHOUSE}"
-          python3 -m pip install --disable-pip-version-check --quiet --no-index --no-deps --require-hashes \
-            --find-links "$wheelhouse" -r "${MACHINERY_REQUIREMENT}"
-      - name: Decide the PR pytest scope
-        id: scope
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          LU_PRODUCT_ROOT: ${{ github.workspace }}
-          LEARN_UKRAINIAN_PRIMARY_REPO_ROOT: ${{ github.workspace }}
-        run: python3 -m lu_machinery.ci.gate --pr-scope
 
   # One snapshot per run, then every shard downloads that same artifact (#11040).
   # Lookup failure keeps the committed weights and exits 0; it must not fail CI.
@@ -1482,8 +1430,8 @@ jobs:
 
   pr-affected:
     name: PR changed tests and guards
-    needs: [hydrate-release-assets, records]
-    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.records.result == 'success') }}
+    needs: [hydrate-release-assets, pr-scope]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.pr-scope.result == 'success') }}
     runs-on: ubuntu-26.04
     # PR #11922 measured supported selection at 402s/567s and a 660s superset
     # with two workers. Invariants run independently in pr-invariants.
@@ -1562,8 +1510,8 @@ jobs:
 
   pr-invariants:
     name: PR repository invariants
-    needs: [hydrate-release-assets, records]
-    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.records.result == 'success' }}
+    needs: [hydrate-release-assets, pr-scope]
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.pr-scope.result == 'success' }}
     runs-on: ubuntu-26.04
     # The 1,500s invariant subprocess ceiling and setup fit this job budget.
     timeout-minutes: 40
@@ -1635,8 +1583,8 @@ jobs:
 
   fleet-security:
     name: Fleet security
-    needs: [records]
-    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.records.result == 'success') }}
+    needs: [pr-scope]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.pr-scope.result == 'success') }}
     uses: agentic-machinery/machinery/.github/workflows/fleet-security.yml@16b60914b42fca8e649fe2f35552e5fb00c1c7e2
     permissions:
       contents: read
@@ -1767,7 +1715,7 @@ jobs:
     # always(): a skipped required check would count as passing on GitHub.
     if: always()
     # Every dependency must finish with the result required by its event tier.
-    needs: [queue-metadata-scan, secret-scan, hydrate-release-assets, records, checks, mdx-compiler, frontend, frontend-tests, fleet-security, dependency-audit, pr-affected, pr-invariants, pr-scope, refresh-pytest-durations, pytest, pytest-report]
+    needs: [queue-metadata-scan, secret-scan, hydrate-release-assets, checks, mdx-compiler, frontend, frontend-tests, fleet-security, dependency-audit, pr-affected, pr-invariants, pr-scope, refresh-pytest-durations, pytest, pytest-report]
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
@@ -1877,7 +1825,17 @@ jobs:
           import sys
 
           needs = json.loads(os.environ["NEEDS_JSON"])
-          for job in ("records", "fleet-security", "mdx-compiler"):
+          # The locked gate reads pr-scope on PRs only. Require its record
+          # checks on every event before handing off the PR decision.
+          scope = needs.get("pr-scope", {})
+          if scope.get("result") != "success":
+              sys.exit(f"Reading records: {scope.get('result')}, expected success")
+          if os.environ["EVENT_NAME"] != "pull_request":
+              if scope.get("outputs", {}).get("full-suite"):
+                  sys.exit("Unexpected PR scope on a full run")
+              needs.pop("pr-scope")
+
+          for job in ("fleet-security", "mdx-compiler"):
               job_result = needs.pop(job, {}).get("result")
               print(f"{job}: {job_result}, expected success", file=sys.stderr)
               if job_result != "success":
