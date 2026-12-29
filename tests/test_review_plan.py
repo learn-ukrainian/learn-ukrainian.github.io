@@ -24,6 +24,7 @@ pytestmark = pytest.mark.reads_content
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from audit.review_plan import (
+    build_review_prompt,
     parse_review_response,
     review_plan,
     save_report,
@@ -171,6 +172,13 @@ class TestSaveReport:
 
 
 class TestReviewPlan:
+    def test_review_prompt_ignores_stored_size_metadata(self):
+        plan = dict(SAMPLE_PLAN, word_target=8751)
+        prompt = build_review_prompt(plan, "a1")
+        assert "8751" not in prompt
+        assert "Point A" in prompt
+        assert "word_target" not in prompt
+
     @patch("audit.review_plan.call_gemini")
     def test_review_pass(self, mock_gemini, monkeypatch, tmp_path):
         monkeypatch.setattr(
