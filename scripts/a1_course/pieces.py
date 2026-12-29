@@ -1,9 +1,10 @@
 """In a lesson with ``linesFirst`` the button that plays a whole conversation stands after the last line of its recording,
 and each line has a sound button of its own before it.
 
-It looks at the buttons below tables and at ``talk`` exercises, whose button plays one recording or line after line. An
-``order`` exercise shows its button only after the learner has put the lines in order. It says nothing about the English of
-the lines. When every lesson has the switch, delete ``SWITCH`` and check them all.
+It looks at the buttons below tables and at ``talk`` exercises, whose button plays one recording or line after line. A talk
+with ``conversation: false`` has no such button. An ``order`` exercise shows its button only after the learner has put the
+lines in order. It says nothing about the English of the lines. When every lesson has the switch, delete ``SWITCH`` and
+check them all.
 """
 
 from __future__ import annotations
@@ -100,7 +101,9 @@ def _faults(page: Page) -> Iterator[tuple[str, str]]:
         if whole.name == WHOLE:
             before, where = _rows_before(whole, places, start), "in a table before the button of its whole conversation"
             start = at
-        elif whole.name == "DialogueBox" and (whole.props.get("conversation") or len(_talk(whole)) > 1):
+        elif whole.name == "DialogueBox" and whole.props.get("conversation") is not False and (
+            whole.props.get("conversation") or len(_talk(whole)) > 1
+        ):
             before, where = [], "among the lines of the exercise that plays it"
         else:
             continue
