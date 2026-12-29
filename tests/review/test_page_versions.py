@@ -1701,16 +1701,18 @@ def test_unclaimed_1_0_link_repair_refuses_text_foreign_proof_and_missing_receip
         assert count == expected_count and len(errors) == 1 and errors[0].startswith(f"{page}:")
 
 
-def _orsha_1_0_fixture(root: Path, *, day: str = "2026-12-27") -> tuple[Path, Path, str, dict[str, str], str]:
-    """Copy real hist/orsha-1514 inputs and promote to a bound 1.0 edition at `day`."""
-    page = "hist/orsha-1514"
+def _hist_1_0_fixture(
+    root: Path, slug: str, *, day: str = "2026-12-27"
+) -> tuple[Path, Path, str, dict[str, str], str]:
+    """Copy real hist/<slug> inputs and promote to a bound 1.0 edition at `day`."""
+    page = f"hist/{slug}"
     source_rel = versions.story_source_path(page).relative_to(versions.ROOT)
     for rel in (
         source_rel,
         versions.teacher.record_path(page).relative_to(versions.ROOT),
         versions.teacher.workflow_path_for_page(page).relative_to(versions.ROOT),
-        Path("site/src/data/source-checks/hist/orsha-1514.json"),
-        Path("site/src/data/language-checks/hist/orsha-1514.json"),
+        Path(f"site/src/data/source-checks/hist/{slug}.json"),
+        Path(f"site/src/data/language-checks/hist/{slug}.json"),
     ):
         src = versions.ROOT / rel
         if src.is_file():
@@ -1739,7 +1741,7 @@ def _orsha_1_0_fixture(root: Path, *, day: str = "2026-12-27") -> tuple[Path, Pa
             "kept": [],
         }),
     )
-    proof_head = _commit(root, "Initial Orsha 0.9", "2026-12-26")
+    proof_head = _commit(root, f"Initial {slug} 0.9", "2026-12-26")
     proof_block = {
         "head": proof_head,
         "sha256": "b" * 64,
@@ -1753,15 +1755,20 @@ def _orsha_1_0_fixture(root: Path, *, day: str = "2026-12-27") -> tuple[Path, Pa
             "selected": {
                 "version": "1.0",
                 "date": day,
-                "change": "Уточнили опис засідки й додали посилання на джерела про місце битви.",
+                "change": "Уточнили опис і додали посилання на джерела.",
                 "sha256": base_sha,
                 "proof": proof_block,
             },
             "kept": [],
         }),
     )
-    v1_commit = _commit(root, "Promote Orsha 1.0", day)
+    v1_commit = _commit(root, f"Promote {slug} 1.0", day)
     return root / source_rel, idx_file, base_sha, proof_block, v1_commit
+
+
+def _orsha_1_0_fixture(root: Path, *, day: str = "2026-12-27") -> tuple[Path, Path, str, dict[str, str], str]:
+    """Copy real hist/orsha-1514 inputs and promote to a bound 1.0 edition at `day`."""
+    return _hist_1_0_fixture(root, "orsha-1514", day=day)
 
 
 def _monomakh_0_9_fixture(
@@ -2540,6 +2547,68 @@ def test_link_repair_refuses_reserialized_story_json(tmp_path: Path, compact: bo
     assert versions.check(tmp_path, base_commit)[0]
 
 
+def test_link_repair_refuses_escaped_html_address_and_accepts_plain_address(tmp_path: Path) -> None:
+    """Round 3 escaped-html-address: &amp; in story HTML href fails naming the address; a plain address passes."""
+    page = "hist/kyiv-1240"
+    amp_old = (
+        "https://resource.history.org.ua/cgi-bin/eiu/history.exe"
+        "?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20"
+        "&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0"
+        "&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1"
+        "&amp;S21STR=kyjiv_shturm_batyjem_1240&amp;Z21ID="
+    )
+    amp_new = f"https://web.archive.org/web/20250501000000/{amp_old}"
+    plain_old = "https://mdch.kyiv.ua/node/705"
+    plain_new = f"https://web.archive.org/web/20250501000000/{plain_old}"
+
+    def apply_repair(root: Path, old_url: str, new_url: str, expected_count: int) -> str:
+        source_file, idx_file, base_sha, proof_block, v1_commit = _hist_1_0_fixture(root, "kyiv-1240")
+        raw = source_file.read_text(encoding="utf-8")
+        assert raw.count(old_url) == expected_count
+        _write(source_file, raw.replace(old_url, new_url))
+        new_sha = versions.fingerprint(root, page)
+        _write(
+            idx_file,
+            json.dumps({
+                "schema": "page-versions.v1",
+                "page": page,
+                "selected": {
+                    "version": "1.0",
+                    "date": "2026-12-29",
+                    "change": "Уточнили опис і додали посилання на джерела.",
+                    "sha256": new_sha,
+                    "proof": proof_block,
+                },
+                "kept": [],
+            }),
+        )
+        _write(
+            root / versions.LINK_REPAIRS / f"{page}.json",
+            json.dumps({
+                "schema": "link-repairs.v1",
+                "page": page,
+                "repairs": [{
+                    "date": "2026-12-29",
+                    "before_sha256": base_sha,
+                    "after_sha256": new_sha,
+                    "links": [{"old": old_url, "new": new_url, "reason": "Archived history link."}],
+                }],
+            }),
+        )
+        return v1_commit
+
+    amp_root = tmp_path / "kyiv_amp"
+    amp_base = apply_repair(amp_root, amp_old, amp_new, 8)
+    for base in (amp_base, None):
+        errors, count = versions.check(amp_root, base)
+        assert count == 1 and len(errors) == 1 and amp_old in errors[0]
+
+    plain_root = tmp_path / "kyiv_plain"
+    plain_base = apply_repair(plain_root, plain_old, plain_new, 3)
+    assert versions.check(plain_root, plain_base) == ([], 1)
+    assert versions.check(plain_root, None) == ([], 1)
+
+
 def test_link_repair_agrees_with_publisher_source_functions_for_every_case(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -2548,30 +2617,66 @@ def test_link_repair_agrees_with_publisher_source_functions_for_every_case(
 
     from lu_machinery.ops import page_proof, page_state
 
+    def _story_html_strings(obj: object) -> list[str]:
+        if isinstance(obj, dict):
+            return [s for v in obj.values() for s in _story_html_strings(v)]
+        if isinstance(obj, list):
+            return [s for v in obj for s in _story_html_strings(v)]
+        return [obj] if isinstance(obj, str) and "<a " in obj else []
+
     @contextmanager
     def fake_build(*_args: object, **_kwargs: object):
         yield tmp_path, tmp_path
 
-    def publisher_source_ok(root: Path, page: str, base_ref: str) -> bool:
+    @contextmanager
+    def story_html_build(built_page: str, base_r: object, cur_r: object, _get: object, _head: object):
+        content_rel = versions._link_repair_content_path(built_page)
+        pub_dist, new_dist = tmp_path / "built_pub" / built_page.replace("/", "_"), tmp_path / "built_new" / built_page.replace("/", "_")
+        for dist, reader in ((pub_dist, base_r), (new_dist, cur_r)):
+            raw = reader.raw(content_rel)  # type: ignore[attr-defined]
+            assert raw is not None
+            body = "".join(_story_html_strings(json.loads(raw.decode("utf-8"))))
+            _write(dist / built_page / "index.html", f"<!doctype html><html><head><title>{built_page}</title></head><body><main>{body}</main></body></html>")
+        yield pub_dist, new_dist
+
+    def real_extract_in_process(
+        built_page: str, public_dist: Path, new_dist: Path
+    ) -> tuple[tuple[list[str], list[list[str]]], tuple[list[str], list[list[str]]]]:
+        out = [
+            versions.teacher._extract_html_main(
+                versions.teacher.built_html_path(built_page, d),
+                d,
+                normalize_a1_index=(built_page == "a1/index"),
+                force_dom=True,
+            )
+            for d in (public_dist, new_dist)
+        ]
+        return (list(out[0][0]), [list(r) for r in out[0][1]]), (list(out[1][0]), [list(r) for r in out[1][1]])
+
+    def publisher_source_ok(root: Path, page: str, base_ref: str, *, real_built_compare: bool = False) -> bool:
         expected_pairs: list[tuple[str, str]] = []
         base_read, cur_read = versions._reader(root, base_ref), versions._reader(root)
         with monkeypatch.context() as mp:
             mp.setattr(page_proof, "product_root", lambda: root)
-            mp.setattr(page_proof, "_build_page_pair", fake_build)
             mp.setattr(page_proof, "_check_link_answers", lambda _url: (True, "HTTP 200"))
+            if real_built_compare:
+                mp.setattr(page_proof, "_build_page_pair", story_html_build)
+                mp.setattr(page_proof, "_extract_built_pages", real_extract_in_process)
+            else:
+                mp.setattr(page_proof, "_build_page_pair", fake_build)
 
-            def capture_compare(_page: str, _pub: Path, _new: Path) -> list[tuple[str, str]]:
-                return list(expected_pairs)
+                def capture_compare(_page: str, _pub: Path, _new: Path) -> list[tuple[str, str]]:
+                    return list(expected_pairs)
 
-            orig_compose = page_proof._composed_link_changes
+                orig_compose = page_proof._composed_link_changes
 
-            def track_compose(entries: list[dict[str, object]]) -> set[tuple[str, str]]:
-                pairs = orig_compose(entries)
-                expected_pairs[:] = sorted(pairs)
-                return pairs
+                def track_compose(entries: list[dict[str, object]]) -> set[tuple[str, str]]:
+                    pairs = orig_compose(entries)
+                    expected_pairs[:] = sorted(pairs)
+                    return pairs
 
-            mp.setattr(page_proof, "_composed_link_changes", track_compose)
-            mp.setattr(page_proof, "compare_built_pages", capture_compare)
+                mp.setattr(page_proof, "_composed_link_changes", track_compose)
+                mp.setattr(page_proof, "compare_built_pages", capture_compare)
             try:
                 rows = page_proof.link_only_repair(page, cur_read, base_read, None, None)
             except page_state.Invalid:
@@ -2706,6 +2811,39 @@ def test_link_repair_agrees_with_publisher_source_functions_for_every_case(
     for name, case_root, page, base_ref, expected_ok in cases:
         pv_ok = not versions.check(case_root, base_ref)[0]
         pub_ok = publisher_source_ok(case_root, page, base_ref)
+        assert pv_ok is expected_ok, f"{name}: page_versions got {pv_ok}, expected {expected_ok}"
+        assert pub_ok is expected_ok, f"{name}: page_proof got {pub_ok}, expected {expected_ok}"
+
+    # Real built-page link comparison cases on hist/kyiv-1240: &amp; refused by both, plain URL accepted by both.
+    kyiv_amp_old = (
+        "https://resource.history.org.ua/cgi-bin/eiu/history.exe"
+        "?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20"
+        "&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0"
+        "&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1"
+        "&amp;S21STR=kyjiv_shturm_batyjem_1240&amp;Z21ID="
+    )
+    kyiv_plain_old = "https://mdch.kyiv.ua/node/705"
+    for name, old_url, expected_ok in (
+        ("refuse_kyiv_escaped_amp", kyiv_amp_old, False),
+        ("accept_kyiv_plain_url", kyiv_plain_old, True),
+    ):
+        new_url = f"https://web.archive.org/web/20250501000000/{old_url}"
+        r = tmp_path / name
+        src, idx, sha0, proof, base = _hist_1_0_fixture(r, "kyiv-1240")
+        _write(src, src.read_text("utf-8").replace(old_url, new_url))
+        sha1 = versions.fingerprint(r, "hist/kyiv-1240")
+        write_state(
+            r,
+            "hist/kyiv-1240",
+            idx,
+            "1.0",
+            "2026-12-29",
+            sha1,
+            [{"date": "2026-12-29", "before_sha256": sha0, "after_sha256": sha1, "links": [{"old": old_url, "new": new_url, "reason": "Archived."}]}],
+            proof=proof,
+        )
+        pv_ok = not versions.check(r, base)[0]
+        pub_ok = publisher_source_ok(r, "hist/kyiv-1240", base, real_built_compare=True)
         assert pv_ok is expected_ok, f"{name}: page_versions got {pv_ok}, expected {expected_ok}"
         assert pub_ok is expected_ok, f"{name}: page_proof got {pub_ok}, expected {expected_ok}"
 

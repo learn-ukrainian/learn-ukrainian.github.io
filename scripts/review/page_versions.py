@@ -824,22 +824,48 @@ def _untouched_proof_paths(page: str) -> tuple[str, ...]:
     return (*paths, f"plans/a1-course/lessons/{slug}/receipt.json") if kind == "a1" else paths
 
 
-def _link_only_source(page: str, prior_raw: bytes, cur_raw: bytes, expected: set[tuple[str, str]]) -> bool:
+class _LinkRepairMismatch(ValueError):
+    """Parsed HTML link attributes differ from the literal receipt strings."""
+
+
+def _diff_story_html_links(old_val: Any, new_val: Any, changed: list[tuple[str, str]]) -> bool:
+    """Compare differing story JSON strings with page_proof's HTML parser and DOM differ."""
+    from lu_machinery.ops import page_proof, page_state
+
+    if old_val == new_val:
+        return True
+    if type(old_val) is not type(new_val):
+        return False
+    if isinstance(old_val, dict):
+        return old_val.keys() == new_val.keys() and all(
+            _diff_story_html_links(old_val[k], new_val[k], changed) for k in old_val
+        )
+    if isinstance(old_val, list):
+        return len(old_val) == len(new_val) and all(
+            _diff_story_html_links(a, b, changed) for a, b in zip(old_val, new_val, strict=True)
+        )
+    if not isinstance(old_val, str):
+        return False
+    try:
+        page_proof._diff_dom(page_proof._parse_built_html(old_val), page_proof._parse_built_html(new_val), changed)
+    except page_state.Invalid:
+        return False
+    return True
+
+
+def _link_only_source(
+    page: str,
+    prior_raw: bytes,
+    cur_raw: bytes,
+    expected: set[tuple[str, str]],
+    *,
+    explain_mismatch: bool = False,
+) -> bool:
     """Apply the publisher's raw source diff plus the site's per-kind link grammar."""
     from lu_machinery.ops import page_proof
 
     prior_text, cur_text = prior_raw.decode("utf-8"), cur_raw.decode("utf-8")
     if page_proof.diff_listed_outside_links(prior_text, cur_text, expected) != expected:
-        return False
-    if page.startswith(("bio/", "hist/")):
-        old_obj, new_obj = _json(prior_raw), _json(cur_raw)
-        if (
-            old_obj.get("published") is not True
-            or new_obj.get("published") is not True
-            or old_obj.get("whats_new") != new_obj.get("whats_new")
-        ):
-            return False
-    elif not all(_A1_LINK_URL.fullmatch(old) and _A1_LINK_URL.fullmatch(new) for old, new in expected):
         return False
     old_toks, new_toks = page_proof._split_source_urls(prior_text), page_proof._split_source_urls(cur_text)
     for idx in range(1, len(old_toks), 2):
@@ -851,6 +877,26 @@ def _link_only_source(page: str, prior_raw: bytes, cur_raw: bytes, expected: set
                 return False
         elif not (page_proof._HTML_HREF_CONTEXT_RE.search(before) and after.startswith(('"', "'", '\\"', "\\'"))):
             return False
+    if page.startswith(("bio/", "hist/")):
+        old_obj, new_obj = _json(prior_raw), _json(cur_raw)
+        if (
+            old_obj.get("published") is not True
+            or new_obj.get("published") is not True
+            or old_obj.get("whats_new") != new_obj.get("whats_new")
+        ):
+            return False
+        changed: list[tuple[str, str]] = []
+        if not _diff_story_html_links(old_obj, new_obj, changed):
+            return False
+        observed = set(changed)
+        if observed != expected:
+            if explain_mismatch and (missing := sorted(expected - observed)):
+                seen_olds = {old for old, _ in observed}
+                urls = ", ".join(old if old not in seen_olds else new for old, new in missing)
+                raise _LinkRepairMismatch(f"built HTML link does not match receipt: {urls}")
+            return False
+    elif not all(_A1_LINK_URL.fullmatch(old) and _A1_LINK_URL.fullmatch(new) for old, new in expected):
+        return False
     return True
 
 
@@ -910,7 +956,9 @@ def _link_repair_ok(
         return False
     prior_raw = before_blobs[before_meta["files"][content_rel]]
     cur_raw = cur_blobs[cur_meta["files"][content_rel]]
-    return _sha(cur_raw) == cur_meta["files"][content_rel] and _link_only_source(page, prior_raw, cur_raw, expected)
+    return _sha(cur_raw) == cur_meta["files"][content_rel] and _link_only_source(
+        page, prior_raw, cur_raw, expected, explain_mismatch=True
+    )
 
 
 def _is_link_repair_transition(
@@ -933,6 +981,8 @@ def _is_link_repair_transition(
         return cur_meta["sha256"] == row["sha256"] and _link_repair_ok(
             root, page, ref, row, cur_meta, cur_blobs, strict_files=True, before_sha=before["sha256"]
         )
+    except _LinkRepairMismatch:
+        raise
     except (OSError, ValueError, subprocess.SubprocessError):
         return False
 
@@ -954,6 +1004,8 @@ def _bound_after_link_repair(
         if blobs is None:
             blobs = {bundle["files"][content_rel]: _path(root, Path(content_rel)).read_bytes()}
         return _link_repair_ok(root, page, head, row, bundle, blobs, strict_files=False)
+    except _LinkRepairMismatch:
+        raise
     except (OSError, ValueError, subprocess.SubprocessError):
         return False
 
