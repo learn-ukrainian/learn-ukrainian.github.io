@@ -43,6 +43,14 @@ def read(tmp_path: Path, body: str) -> Page:
     return read_page(tmp_path / "index.html", 1)
 
 
+def test_speaker_aliases_survive_a_colon_and_missing_translation(tmp_path: Path) -> None:
+    """The same person in Cyrillic and Latin labels must not split into two speakers or disappear."""
+    body = '<table><tr><td>Ніна:</td><td>Хто там?</td></tr><tr><td>Ніна Мельник</td><td>Це я!</td></tr></table>'
+    body += island("DialogueBox", {"exchanges": [{"speaker": "Nina:", "text": "Хто там?"}]})
+    talks = sound.conversations(read(tmp_path, body))
+    assert [turn.speaker for _, lines in talks for turn in lines] == ["Nina", "Nina", "Nina Melnyk"]
+
+
 def says(text: str, **change: object) -> dict[str, object]:
     """What the model finds in a recording that clearly says ``text``."""
     return {"said": text, "instead": "", "by": -9.0, "away": 0.0, "vowels": [], "stress": [], **change}
@@ -524,6 +532,22 @@ def test_either_voice_saying_i_for_y_stops_a_conversation(tmp_path: Path) -> Non
     ]:
         heard = says(sound.vowels.letters(text), word=text, vowels=[[1, *first], [4, *last]]) | {"text": text}
         assert len(sound.said_faults(page, {address: heard}, about)) == faults
+
+
+@pytest.mark.parametrize("name", ["Achird", "Umbriel"])
+def test_nazars_credited_voice_needs_a_listener_without_a_reference_for_i(tmp_path: Path, name: str) -> None:
+    """Defect class: the course rejects the two credited voices or silently clears и without the man's і."""
+    address, text = "/conversation.mp3", "Ми. Ви."
+    voice = f"computer-{name} and computer-Gacrux"
+    body = f'<button data-say="{address}">{text}</button>'
+    body += f'<p>A computer-made voice from <a href="{GEMINI}">Google Gemini</a>, {name} and Gacrux.</p>'
+    page = read(tmp_path, body)
+    about = {"conversation": {"source": GEMINI, "voice": voice}}
+    heard = says(sound.vowels.letters(text), word=text, vowels=[[1, 4.40, 13.74], [4, 4.10, 12.09]]) | {"text": text}
+    assert sound._credited(page, GEMINI, voice)
+    wrong, doubtful = sound.sound_verdicts(page, {address: heard}, about)
+    assert not wrong and len(doubtful) == 1 and voice in doubtful[0][1]
+    assert sound.said_faults(page, {address: heard | {"listened": True, "listener": "Olena"}}, about) == []
 
 
 def test_credits_for_a_whole_conversation_name_both_voices(tmp_path: Path) -> None:

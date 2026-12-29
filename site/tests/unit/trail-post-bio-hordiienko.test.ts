@@ -34,7 +34,7 @@ function checkReaderText(text: string) {
 test('person 49 cannot drop out between Mazepa and Orlyk or lose either route in llms.txt', async () => {
   expect(original.published).toBe(true);
   const pos = series.order.indexOf(49);
-  expect(series.order.slice(pos - 1, pos + 2)).toEqual([47, 49, 50]);
+  expect(series.order.slice(pos - 1, pos + 2)).toEqual([48, 49, 50]);
   const { entries } = catalog();
   expect(entries[pos - 1].next?.href).toBe('/bio/kost-hordiyenko/');
   expect(entries[pos]).toMatchObject({

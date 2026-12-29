@@ -223,7 +223,100 @@ def _proofs(root: Path, page: str) -> tuple[set[Path], set[Path]]:
     return proofs, shared
 
 
-def _snapshot(root: Path, page: str, ref: str | None = None) -> tuple[dict[str, Any], dict[str, bytes]]:
+def _person(value: Any) -> int:
+    if type(value) is not int or value <= 0:
+        raise ValueError("invalid biography person")
+    return value
+
+
+def _life_navigation(root: Path, ref: str | None, person: int, series: dict[str, Any]) -> dict[str, Any]:
+    """Mirror loadPublished and storyNeighbours: only published entries count towards page numbers."""
+    entries = teacher.BIO_DIR_REL
+    if ref:
+        names = _git(root, "ls-tree", "-z", "--name-only", "--end-of-options", ref, "--", f"{entries}/")
+        folders = [Path(name.decode()) for name in names.split(b"\0") if name]
+    else:
+        folders = [path.relative_to(root) for path in _path(root, entries).iterdir()]
+
+    def read(path: Path) -> bytes:
+        return _git(root, "show", f"{ref}:{path}") if ref else _path(root, path).read_bytes()
+
+    published = {}
+    for folder in folders:
+        story = _json(read(folder / "entry.json"))
+        if story.get("published") is False:
+            continue
+        if story.get("published") is not True:
+            raise ValueError("unknown biography publication state")
+        n = _person(story.get("person"))
+        if n in published or not isinstance(story.get("title"), str) or not story["title"].strip():
+            raise ValueError("ambiguous biography entry")
+        published[n] = (folder.name, story)
+
+    order = series.get("order")
+    if not isinstance(order, list) or len({_person(n) for n in order}) != len(order):
+        raise ValueError("invalid biography order")
+    if person not in published or published.keys() - set(order):
+        raise ValueError("missing biography in series")
+    visible = [n for n in order if n in published]
+    i = visible.index(person)
+    neighbours = [(n, published[n][0], published[n][1]["title"]) for n in visible[max(0, i - 1) : i + 2]]
+    after = visible[i + 1] if i + 1 < len(visible) else None
+    navigation: dict[str, Any] = {"number": i + 1, "neighbours": neighbours}
+    if after is not None:
+        # NextPage also shows a thumbnail made from the next life's opening picture.
+        slug, story = published[after]
+        opening = story.get("opening")
+        file = opening.get("file") if isinstance(opening, dict) else None
+        if not isinstance(file, str) or not re.fullmatch("[a-z0-9-]+", file):
+            raise ValueError("missing biography thumbnail source")
+        navigation["thumbnail"] = _sha(read(entries / slug / f"{file}.webp"))
+
+    passages = series.get("passages", [])
+    if not isinstance(passages, list):
+        raise ValueError("invalid biography passages")
+    for passage in passages:
+        if not isinstance(passage, dict):
+            raise ValueError("invalid biography passage")
+        if (_person(passage.get("from")), _person(passage.get("to"))) == (person, after):
+            body = passage.get("body")
+            if "body" in navigation or not isinstance(body, list) or not body or not all(
+                isinstance(s, str) and s for s in body
+            ):
+                raise ValueError("ambiguous biography passage")
+            navigation["body"] = body
+    return navigation
+
+
+def _life_shared(root: Path, page: str, ref: str | None, data: dict[Path, bytes]) -> dict[str, str]:
+    """Only promotion compares the rows for one life. Archives keep their whole-file hashes."""
+    bio = teacher.BIO_DIR_REL.parent
+    people, timeline, series = (bio / name for name in ("people.json", "timeline.json", "series.json"))
+    if not {people, timeline, series} <= data.keys():
+        raise ValueError("missing biography catalog")
+    raw = data.get(story_source_path(page, root).relative_to(root))
+    if not raw or not raw.strip():
+        raise ValueError("no proof for publish")
+    person = _person(_json(raw).get("person"))
+
+    def row_digest(rows: Any) -> str:
+        if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+            raise ValueError("invalid biography rows")
+        matches = [r for r in rows if _person(r.get("n")) == person]
+        if len(matches) != 1:
+            raise ValueError("expected one biography row")
+        return _canonical_sha(matches[0])
+
+    return {
+        str(people): row_digest(json.loads(data[people].decode(), object_pairs_hook=unique_fields)),
+        str(timeline): row_digest(_json(data[timeline]).get("dates")),
+        str(series): _canonical_sha(_life_navigation(root, ref, person, _json(data[series]))),
+    }
+
+
+def _snapshot(
+    root: Path, page: str, ref: str | None = None, *, promotion: bool = False
+) -> tuple[dict[str, Any], dict[str, bytes]]:
     """Read the whole page and its workflow proofs together, including files since removed."""
     proofs, shared = _proofs(root, page)
     roots = directories(root, page)
@@ -245,6 +338,8 @@ def _snapshot(root: Path, page: str, ref: str | None = None) -> tuple[dict[str, 
     own = {p: h for p, h in hashes.items() if any(folder in Path(p).parents for folder in roots)}
     if not own:
         raise ValueError("empty edition")
+    if promotion and page.startswith("bio/"):
+        hashes.update(_life_shared(root, page, ref, data))
     digest = _sha(json.dumps([page, own], separators=(",", ":")).encode())
     manifest = {
         "schema": "page-bundle.v1",
@@ -598,7 +693,7 @@ def _release(root: Path, page: str) -> dict[str, str]:
         publication = page_history.read(batch_state_dir(), page).get("publication", {})
     except page_history.HistoryError as exc:
         raise ValueError("publication proof unavailable") from exc
-    actual, blobs = _snapshot(root, page)
+    actual, blobs = _snapshot(root, page, promotion=True)
     published = None
     if page.startswith(("bio/", "hist/")):
         story = story_source_path(page, root).relative_to(root).as_posix()
@@ -611,7 +706,7 @@ def _release(root: Path, page: str) -> dict[str, str]:
     proof = publication_proof(
         publication, workflow, page, rec, actual, site_steps(root, page, workflow, rec), published=published
     )
-    proved, _ = _snapshot(root, page, proof["head"])
+    proved, _ = _snapshot(root, page, proof["head"], promotion=True)
     # A later optional step changes the bytes of the workflow, not what this page had to prove.
     name = str(source.relative_to(root))
     if _requirements(source.read_bytes()) == _requirements(_git(root, "show", f"{proof['head']}:{name}")):
@@ -688,6 +783,29 @@ def _bound(root: Path, row: dict[str, Any], bundle: dict[str, Any]) -> bool:
     return expected == _binding(bundle, workflow)
 
 
+def _check_binding(root: Path, page: str, row: dict[str, Any]) -> None:
+    bundle, _ = _snapshot(root, page)
+    if not _bound(root, row, bundle) or bundle["baseline"] is not None:
+        raise ValueError("missing proof or changed release inputs")
+
+
+def _valid_final_read_record(page: str, receipt: dict[str, Any]) -> bool:
+    """A valid link or an unclaimed story reading. The edition must still pass _check_binding."""
+    if receipt.get("page") != page:
+        return False
+    verdicts = receipt.get("verdicts", {})
+    if not isinstance(verdicts, dict):
+        return False
+    if not page.startswith(("bio/", "hist/")):
+        return bool(verdicts.get("final_read"))
+    if "final_read" in verdicts:
+        return teacher._parse_github_comment_url(verdicts["final_read"]) is not None
+    # As in page_proof.final_on_head, the publisher can use the review of this
+    # very head only when the teacher record makes no claim of its own.
+    times = receipt.get("step_timestamps", {})
+    return isinstance(times, dict) and "final_read" not in times
+
+
 def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, Any] | None, ref: str) -> bool:
     """Check history against the trusted tree and return whether this is an exact restoration."""
     row = record["selected"]
@@ -698,9 +816,7 @@ def _transition(root: Path, page: str, record: dict[str, Any], old: dict[str, An
     pending = row["version"].startswith("draft of ")
     was_pending = before.get("version", "").startswith("draft of ")
     if not pending and row["version"] != "0.9":
-        bundle, _ = _snapshot(root, page)
-        if not _bound(root, row, bundle) or bundle["baseline"] is not None:
-            raise ValueError("missing proof or changed release inputs")
+        _check_binding(root, page, row)
     if restore:
         if restore["state"] != "former" or _selected(restore) != (
             public_edition(page, record) if _first_lesson(page, restore) else row
@@ -813,14 +929,11 @@ def check(root: Path, base_ref: str | None = None, *, publication: bool = False)
                 if publication:
                     raise ValueError("unpromoted draft, keep the live edition")
             elif edition["version"] != "0.9":
-                receipt = json.loads(teacher.record_path(page, root).read_bytes(), object_pairs_hook=unique_fields)
-                if (
-                    not isinstance(receipt, dict)
-                    or receipt.get("page") != page
-                    or not isinstance(receipt.get("verdicts"), dict)
-                    or not receipt["verdicts"].get("final_read")
-                ):
+                receipt = _json(teacher.record_path(page, root).read_bytes())
+                if not _valid_final_read_record(page, receipt):
                     raise ValueError("missing final reading for this page")
+                if not base_ref and page.startswith(("bio/", "hist/")):
+                    _check_binding(root, page, edition)  # With a base, _transition checks this.
             if base_ref:
                 prior = _index(root, page, base_ref) if path.as_posix() in previous else None
                 if (
