@@ -733,7 +733,7 @@ def test_ci_record_steps_exclude_changes_already_on_main(tmp_path: Path, job: st
     python.write_text('#!/bin/bash\nwhile (($#)); do\n'
                       '  case "$1" in --base-ref|--changed-vs-base) echo "$2" ;; esac\n  shift\ndone\n')
     python.chmod(0o755)
-    ctx = {
+    ctx: dict[str, Any] = {
         "github": {"event_name": "pull_request", "event": {"pull_request": {"base": {"sha": stale}}}},
         "steps": {"setup-python-gate": {"outputs": {"python-path": str(python)}}},
     }
@@ -748,11 +748,9 @@ def test_ci_record_steps_exclude_changes_already_on_main(tmp_path: Path, job: st
             env={**os.environ, **env, "GITHUB_OUTPUT": str(output), "PATH": f"{python.parent}:{os.environ['PATH']}"},
         ).stdout
 
-    if job == "checks":
-        resolver = next(step for step in steps if step.get("id") == "record-base")
-        if steps.index(resolver) < steps.index(target):
-            run(resolver)
-            ctx["steps"][resolver["id"]] = {"outputs": dict(line.split("=", 1) for line in output.read_text().splitlines())}
+    resolver = next(step for step in steps[:steps.index(target)] if step.get("id") == "record-base")
+    run(resolver)
+    ctx["steps"][resolver["id"]] = {"outputs": dict(line.split("=", 1) for line in output.read_text().splitlines())}
     if name == "Lint and content contracts":
         # Run just the real Word Atlas function, without installing packages or running unrelated checks.
         npm = python.with_name("npm")
@@ -782,7 +780,9 @@ def test_ci_gate_guard_step_order_and_event_conditions() -> None:
     # Record tested commit runs first on pull_request before checkout/guard; checkout, setup and release install run for every event.
     # Step 2 is the second try at the checkout.
     guard_steps = steps[:aggregation_idx]
-    assert len(guard_steps) == 7
+    assert len(guard_steps) == 8
+    assert guard_steps[6].get("id") == "record-base"
+    assert guard_idx == 7
     record_step = guard_steps[0]
     assert record_step.get("name") == "Record tested commit"
     record_cond = record_step.get("if")
@@ -830,17 +830,19 @@ def test_ci_gate_guard_step_order_and_event_conditions() -> None:
     assert _interpolate(ref_template, pr_ctx) == ""
     assert _interpolate(ref_template, mg_ctx) == "mg_head_sha_def"
 
-    # Evaluate guard base SHA binding
-    guard_step = steps[guard_idx]
-    base_template = guard_step["env"]["BASE_SHA"]
-    assert _interpolate(base_template, pr_ctx) == ""  # The guard resolves the checked-out merge instead.
+    # Only the resolver reads the event base. The guard must use its output for both events.
+    base_template = guard_steps[6]["env"]["BASE_SHA"]
+    assert _interpolate(base_template, pr_ctx) == ""
     assert _interpolate(base_template, mg_ctx) == "mg_base_sha_123"
+    outputs = {"record-base": {"outputs": {"sha": "tested_base"}}}
+    for ctx in (pr_ctx, mg_ctx):
+        assert _interpolate(steps[guard_idx]["env"]["BASE_SHA"], {**ctx, "steps": outputs}) == "tested_base"
 
 
 def test_ci_gate_guard_step_missing_sha_fails(tmp_path: Path) -> None:
     steps = _ci_gate_job()["steps"]
     guard_step = next(s for s in steps if s.get("name") == "Check large files guard")
-    script = guard_step["run"]
+    resolver = next(s for s in steps if s.get("id") == "record-base")
 
     # A linear checkout has no tested PR base, even if the event supplies a stale SHA.
     from tests.review.test_teacher_read import _git, _init_git_repo
@@ -849,21 +851,29 @@ def test_ci_gate_guard_step_missing_sha_fails(tmp_path: Path) -> None:
     _git(tmp_path, "commit", "--allow-empty", "-m", "linear checkout")
     stale = _git(tmp_path, "rev-parse", "HEAD")
     res_pr = subprocess.run(
-        ["bash", "-e", "-c", script],
+        ["bash", "-e", "-c", resolver["run"]],
         capture_output=True,
         text=True,
         cwd=tmp_path,
-        env={**os.environ, "EVENT_NAME": "pull_request", "BASE_SHA": stale, "PYTHON_BIN": "true",
-             "RESOLVE_BASE": guard_step["env"].get("RESOLVE_BASE", "")},
+        env={**os.environ, "EVENT_NAME": "pull_request", "BASE_SHA": stale, "GITHUB_OUTPUT": str(tmp_path / "output")},
         check=False,
         timeout=30,
     )
     assert res_pr.returncode != 0
     assert "::error::" in res_pr.stderr
 
+    # A missing resolver output must not turn into a different comparison.
+    missing_base = subprocess.run(
+        ["bash", "-e", "-c", guard_step["run"]],
+        capture_output=True, text=True, check=False, timeout=30,
+        env={**os.environ, "EVENT_NAME": "pull_request", "BASE_SHA": "", "PYTHON_BIN": "true"},
+    )
+    assert missing_base.returncode != 0
+    assert "::error::" in missing_base.stdout + missing_base.stderr
+
     # In merge_group event with missing HEAD_SHA:
     res_mg = subprocess.run(
-        ["bash", "-e", "-c", script],
+        ["bash", "-e", "-c", guard_step["run"]],
         capture_output=True,
         text=True,
         env={
@@ -884,7 +894,7 @@ def test_ci_gate_guard_steps_lack_continue_on_error() -> None:
     step_names = [step.get("name") for step in steps]
     aggregation_idx = step_names.index("Require every job")
     guard_steps = steps[:aggregation_idx]
-    assert len(guard_steps) == 7
+    assert len(guard_steps) == 8
     # Only the first try at the checkout may fail (tests/test_ci_checkout_retry.py).
     for step in (guard_steps[0], *guard_steps[2:]):
         assert "continue-on-error" not in step or not step["continue-on-error"], (

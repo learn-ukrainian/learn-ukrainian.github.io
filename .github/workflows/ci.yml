@@ -497,26 +497,23 @@ jobs:
         env: &tested-base-env
           EVENT_NAME: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.merge_group.base_sha }}
-          RESOLVE_BASE: &resolve-base |
-            set -euo pipefail
-            if [ "$EVENT_NAME" = pull_request ]; then
-              if ! git rev-parse --verify --quiet 'HEAD^2^{commit}' >/dev/null \
-                || ! BASE_SHA="$(git rev-parse --verify --quiet 'HEAD^1^{commit}')"; then
-                echo "::error::Pull request checkout HEAD must be a merge commit with a readable first parent." >&2
-                exit 1
-              fi
-            else
-              if [ "$EVENT_NAME" != merge_group ]; then BASE_SHA=origin/main; fi
-              if [ -z "$BASE_SHA" ] \
-                || ! git rev-parse --verify --quiet --end-of-options "${BASE_SHA}^{commit}" >/dev/null; then
-                echo "::error::Missing or unreadable base for $EVENT_NAME" >&2
-                exit 1
-              fi
+        run: &resolve-base |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = pull_request ]; then
+            if ! git rev-parse --verify --quiet 'HEAD^2^{commit}' >/dev/null \
+              || ! BASE_SHA="$(git rev-parse --verify --quiet 'HEAD^1^{commit}')"; then
+              echo "::error::Pull request checkout HEAD must be a merge commit with a readable first parent." >&2
+              exit 1
             fi
-            printf '%s\n' "$BASE_SHA"
-        run: |
-          base="$(bash -c "${RESOLVE_BASE:?}")"
-          printf 'sha=%s\n' "${base:?}" >> "$GITHUB_OUTPUT"
+          else
+            if [ "$EVENT_NAME" != merge_group ]; then BASE_SHA=origin/main; fi
+            if [ -z "$BASE_SHA" ] \
+              || ! git rev-parse --verify --quiet --end-of-options "${BASE_SHA}^{commit}" >/dev/null; then
+              echo "::error::Missing or unreadable base for $EVENT_NAME" >&2
+              exit 1
+            fi
+          fi
+          printf 'sha=%s\n' "${BASE_SHA:?}" >> "$GITHUB_OUTPUT"
       - name: Verify flake quarantine admissions
         env:
           GH_TOKEN: ${{ github.token }}
@@ -911,11 +908,15 @@ jobs:
 
       # Every public learner page with Ukrainian text has a teacher reading for its exact text (#14150).
       - if: steps.scope.outputs.run == 'true'
-        name: Teacher reads
+        name: Resolve tested base
+        id: record-base
         env: *tested-base-env
-        run: |
-          base="$(bash -c "${RESOLVE_BASE:?}")"
-          .venv/bin/python -m scripts.review.teacher_read check --base-ref "${base:?}"
+        run: *resolve-base
+      - if: steps.scope.outputs.run == 'true'
+        name: Teacher reads
+        env:
+          BASE_SHA: ${{ steps.record-base.outputs.sha }}
+        run: .venv/bin/python -m scripts.review.teacher_read check --base-ref "${BASE_SHA:?}"
 
       # dist/, its record and every hydrated input the record binds: files Git does not
       # track or that differ from the commit. frontend-tests unpacks them over its checkout.
@@ -1816,12 +1817,16 @@ jobs:
           wheelhouse="${MACHINERY_WHEELHOUSE}"
           "$PYTHON_BIN" -m pip install --disable-pip-version-check --quiet --no-index --no-deps --require-hashes \
             --find-links "$wheelhouse" -r "${MACHINERY_REQUIREMENT}"
+      - name: Resolve tested base
+        id: record-base
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        env: *tested-base-env
+        run: *resolve-base
       - name: Check large files guard
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
         env:
           EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.merge_group.base_sha }}
-          RESOLVE_BASE: *resolve-base
+          BASE_SHA: ${{ steps.record-base.outputs.sha }}
           HEAD_SHA: ${{ github.event_name == 'merge_group' && github.event.merge_group.head_sha || '' }}
           PYTHON_BIN: ${{ steps.setup-python-gate.outputs.python-path }}
           LU_PRODUCT_ROOT: ${{ github.workspace }}
@@ -1831,7 +1836,6 @@ jobs:
             echo "::error::Missing merge_group head_sha"
             exit 1
           fi
-          BASE_SHA="$(bash -c "${RESOLVE_BASE:?}")"
           if [ -z "$BASE_SHA" ]; then
             echo "::error::Missing base SHA for large file guard in $EVENT_NAME"
             exit 1
