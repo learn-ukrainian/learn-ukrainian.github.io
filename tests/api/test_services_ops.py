@@ -1183,7 +1183,7 @@ def _run_ab_monitor_env_defaults(env_overrides: dict) -> tuple:
 
 
 def test_ab_monitor_default_is_a_base_for_release_clients() -> None:
-    """Fleet clients append their own API paths to the configured default."""
+    """Defect class: a default URL with an API path sends Fleet reads to the wrong address."""
     origin = "http://examplehost:9999"
     urls, url = _run_ab_monitor_env_defaults(
         {"AB_MONITOR_URL": None, "AB_MONITOR_URLS": f"{origin}/,http://backuphost:9999"}
