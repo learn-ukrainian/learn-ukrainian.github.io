@@ -103,6 +103,12 @@ def _recipe(row: recordings.Row, cast: str, declared: str, words: str, count: in
     return ""
 
 
+def _whole_podorozhi(source: str, mp3: Path, fact: dict[str, Any]) -> bool:
+    """A person's dialogue that nobody may change: only the publisher's own file counts, never a copy of it."""
+    digest = recordings._sha256(mp3) if mp3.is_file() else fact.get("sha256")
+    return source.startswith(sound.PODOROZHI) and digest in sound.PODOROZHI_WHOLE
+
+
 def _sequences(page: Page) -> list[Fault]:
     """DialogueBox plays its exchanges in order when it has no whole recording, even in a role-play."""
     faults = []
@@ -174,7 +180,7 @@ def check(
             reason = "cannot read the cast in voices.tsv"
         elif item.get("joined"):
             reason = "joined from parts"
-        elif not row and source.startswith(sound.ANNA):
+        elif not row and (source.startswith(sound.ANNA) or _whole_podorozhi(source, dist / file, fact)):
             continue
         elif not row:
             reason = "no recording row in the file's recordings.tsv"
