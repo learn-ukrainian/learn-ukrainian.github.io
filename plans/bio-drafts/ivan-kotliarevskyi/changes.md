@@ -72,3 +72,15 @@ The draft and the page keep the same 95 paragraphs, titles and timeline. The tim
 | Six more links and the language notes | 8 диякони́ха (Ніколашина p. 140, Волошин pp. 31, 47 and ВТС), 32 пі́льга (poem p. 86 and СУМ-20), 42 ра́тище (letter p. 278 and ВТС), 67 опочива́льня (Денис and Стороха 2022), 70 була́ний (Стороха pp. 101–102), 75 кошови́й (letter p. 285). See the УМІФ and СУМ-20 entries in additions.md. |
 
 УМІФ, ВЕСУМ, СУМ-20 and ВТС gave no headword stress for «дякониця» or «льгота». The original inflections remain clickable in the quotations. Each card quotes the old spelling in its explanation and stresses the attested equivalent in its heading. The historical stresses remain unknown. The fact table and draft reflect the new readings. The dictionary receipt and initial 0.9 digest follow the page. No reading or release event was added.
+
+## Three sentences after the source comparison · #14792
+
+| Paragraph | What changed | Passage checked |
+| --- | --- | --- |
+| 23 | «вважав він» keeps the judgment about the 24-page dictionary with Шльоцер. | Ільницька, 2017, p. 67, final sentence of the translated review. |
+| 34 | «вбачають» leaves the identification of «мацапура» with Парпура open to interpretation. | Котляревський, 1982, p. 296, note 73, «Як твердять деякі біографи». |
+| 62 | «строк на сім років» ties the comparison to the proposed term of the sale. | Letter to Гнєдич, 27 December 1821, Котляревський, 1982, p. 281. |
+
+The draft, fact table, additions and scenes follow the story. The notes already give these qualifications. The cards and exercises contain no parallel assertion.
+
+On 29 December 2026 Claude Opus 5.6 read the full text of `7067f3dbbee3` from 01:50:43 to 01:54:10 UTC. Commit `ef230db7245b` recorded the two repairs and the dictionary receipt at 06:34:47 UTC. Gemini 4 Neon High compared 102 items at that commit from 06:59:33 to 07:07:56 UTC. Claude Opus 5.6 reread the repaired passages from 07:38:47 to 07:40:28 UTC. The three sentences above changed afterwards.
