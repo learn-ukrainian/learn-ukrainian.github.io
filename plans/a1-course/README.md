@@ -317,8 +317,8 @@ the original WAV and `recorded.jsonl` in that folder. The check repeats the cuts
 of digital silence only where the raw take has the same pause at a cut between lines. It records the
 position, length and raw checksum in the receipt. CI checks the pauses against the MP3 and both
 checksums against `recordings.tsv`. The 20 ms rule still applies inside lines and in every other file.
-The check joins raw runs of at least 20 ms across samples of magnitude at most 2 in 16-bit audio,
-limits the whole pause to 700 ms and allows the MP3 one extra 5 ms frame at either edge. It also joins them across a
+The check joins raw runs of any length across samples of magnitude at most 2 in 16-bit audio,
+limits the whole pause to 20–700 ms and allows the MP3 one extra 5 ms frame at either edge. It also joins them across a
 single 5 ms frame whose samples have a magnitude of at most 16: a lone tiny sample splits the silence of some raw takes.
 The cutter’s point lies in the pause or at most 50 ms beside it.
 

@@ -247,8 +247,6 @@ def _raw_pauses(samples: Any, cuts: list[int]) -> list[dict[str, int]]:
     per_ms = sound.GAP_RATE // 1000
     spans: list[tuple[int, int]] = []
     for start, length in sound.gaps(samples):
-        if length < sound.JOIN_MS:
-            continue
         first = start
         if spans:
             end = spans[-1][1]
@@ -260,7 +258,7 @@ def _raw_pauses(samples: Any, cuts: list[int]) -> list[dict[str, int]]:
         {"start_ms": start, "length_ms": end - start, "cut_ms": cut}
         for start, end in spans
         for cut in cuts
-        if end - start <= sound.MAX_PAUSE_MS and sound.at_cut(start, end, cut)
+        if sound.JOIN_MS <= end - start <= sound.MAX_PAUSE_MS and sound.at_cut(start, end, cut)
     ]
 
 
