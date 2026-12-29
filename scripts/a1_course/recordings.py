@@ -240,7 +240,7 @@ def _raw_digest(raw: str) -> str:
 
 
 def _raw_pauses(samples: Any, cuts: list[int]) -> list[dict[str, int]]:
-    """Join raw zero runs across samples of at most two 16-bit PCM units, or across one frame of at most sixteen, then
+    """Join raw zero runs across samples of at most two 16-bit PCM units, or across ``JOIN_MS`` of at most sixteen, then
     limit the whole pause. The cut lies in it or at most ``CUT_SLACK_MS`` beside it."""
     import numpy
 
@@ -250,7 +250,7 @@ def _raw_pauses(samples: Any, cuts: list[int]) -> list[dict[str, int]]:
         first = start
         if spans:
             end = spans[-1][1]
-            limit = REST_PEAK if start - end <= sound.FRAME_MS else 2
+            limit = REST_PEAK if start - end <= sound.JOIN_MS else 2
             if numpy.all(numpy.abs(samples[end * per_ms : start * per_ms]) <= limit / 32768):
                 first, _ = spans.pop()
         spans.append((first, start + length))

@@ -271,6 +271,7 @@ MISHEARD_SOUND = {
         "хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно",
         "хто там це віра привід привіт як тебе звати мене звати ніна дуже приємно",
     ),
+    "928cb4f63fe4aad6e438bc1d5a6fe90d2e475fe2c7a761b814d0177859c8ad62": ("це борщ", "це боршть"),
 }
 # The same for two files in which the letter model is sure of its mistake. Only these settle a sure verdict; the proof
 # stands in the README table “Recordings the sure letter model mishears”.
@@ -367,6 +368,9 @@ WHOLE_ENDS = {
     "f8ed20b26730351212a9af1a819e974711cd9945d8672aee3612b2210464490a": ("до побачення", 40),
     "145cc0d2383adda1b1f5e758175a309ac3306cee5f0194594809ddae0977e492": ("хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно", 40),
     "cc4a4eb473be1c2c6f0dcf657988cce3ce7d0ce0d93147e03ee42e3e8cbe8e58": ("так це він", 40),
+    "1ba763bfb58c8c01f6193e0488fe7130ec60f1e968390ddb7ed8da0f1956decb": ("дякую", 30),
+    "d595e6540ca3bf2862c5128ddc1acbaf449eecbceb06ba7c37239c35e95584d6": ("добрий день це вхід добрий день ні це вихід вхід там ще зачинено дякую будь ласка дякую", 30),
+    "8f192523b146b7537d60e0dfd64c60e0fd531666bc4fd14c230d3cc1c8df1384": ("це кафе", 40),
 }
 
 

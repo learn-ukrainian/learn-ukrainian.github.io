@@ -227,12 +227,19 @@ def test_a_computer_word_requires_its_receipt_and_measures_i_or_y(
     assert not rejected()
     facts[address]["word"] = word + "."  # the button has the full stop, the lesson's data has none
     assert not rejected()
-    for other in ("?", "!", "…", ".."):
+    facts[address]["word"] = word.capitalize() + "!"
+    assert not rejected()
+    for other in ("?", "…", "..", "!!", "?!", "…."):
         facts[address]["word"] = word + other  # a question is not a statement
         assert rejected()
     facts[address]["word"] = word
+    about["kava"]["uk"] = word.capitalize() + "!"  # the other way round
+    assert not rejected()
     about["kava"]["uk"] = word + "?"  # the button still shows the statement
     assert rejected()
+    facts[address]["word"] = word + "?!"  # one mark less would make them equal
+    assert rejected()
+    facts[address]["word"] = word
     about["kava"]["uk"] = word
     facts[address]["word"] = sound.vowels.letters(word) + ", " + word
     assert rejected()
@@ -1091,6 +1098,28 @@ def test_a_word_hidden_on_the_page_is_heard_too(tmp_path: Path, folder: Path, mo
     assert (address, "nothing says which words it has") in sound.sound_verdicts(page, facts, {})[1]
 
 
+@pytest.mark.parametrize(
+    ("label", "letter", "accepted"),
+    [("А", "а", True), ("А", "о", False), ("И", "и", True), ("И", "і", False), ("І", "и", False)],
+)
+def test_the_label_of_a_vowel_button_stands_for_its_letter(
+    label: str, letter: str, accepted: bool, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a measured vowel counts as not measured because the receipt has the label of its button, or the
+    recording of one vowel stands for another."""
+    path = tmp_path / "voices.tsv"
+    path.write_text(VOICES + f"kava\t{letter}\tcomputer-Leda\tnone exists\t—\t—\n", encoding="utf-8")
+    about = {"kava": {"source": GEMINI, "voice": "computer-Leda", "uk": letter}}
+    page = read(tmp_path, PAGE.format(more=GEMINI_CREDIT).replace(">ка́ва</button>", f' aria-label="Play the vowel {label}"></button>'))
+    heard = lambda rows: (says(sound.vowels.letters(text)) | {"vowels": [[0, 4.1, 12.0]]} for _, text in rows)  # noqa: E731
+    monkeypatch.setattr(sound.vowels, "hear_all", heard)
+    facts = sound.listen(page, tmp_path, {}, about)
+    address = "/audio/a1/lesson-01/kava.mp3"
+    assert facts[address]["word"] == f"Play the vowel {label}"
+    found = sound.sound_faults(page, tmp_path, facts, about, [], reasons=sound.word_reasons(path, about))
+    assert any(f.place == address and "no measured vowels" in f.reason for f in found) is not accepted
+
+
 def test_a_full_stop_in_the_data_of_a_hidden_word_keeps_its_receipt(
     tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -1115,7 +1144,7 @@ def test_a_full_stop_in_the_data_of_a_hidden_word_keeps_its_receipt(
     assert facts[address]["word"] == "ка́ва."
     assert old("ка́ва.") == old("ка́ва") == []
     assert old("ка́ва?")
-    for before, after in (("ка́ва.", "ка́ва"), ("ка́ва", "ка́ва.")):
+    for before, after in (("ка́ва.", "ка́ва"), ("ка́ва", "ка́ва."), ("Ка́ва!", "ка́ва"), ("ка́ва", "Ка́ва!")):
         facts = sound.listen(page, tmp_path, {}, about(before))
         moved = {f"/audio/a1/lesson-01/old-{n}.mp3": fact for n, fact in enumerate(facts.values())}
         heard.clear()

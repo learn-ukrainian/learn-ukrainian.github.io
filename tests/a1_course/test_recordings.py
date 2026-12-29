@@ -63,7 +63,7 @@ def test_the_cut_may_lie_a_little_beside_the_zeros_of_the_raw_take(
     assert not proven(monkeypatch, raw, joined, cut)
 
 
-@pytest.mark.parametrize(("size", "rest", "allowed"), [(12, 1 / 24, True), (16, 5, True), (40, 1 / 24, False), (12, 20, False)])
+@pytest.mark.parametrize(("size", "rest", "allowed"), [(12, 1 / 24, True), (3, 15, True), (16, 20, True), (40, 1 / 24, False), (17, 15, False), (12, 25, False)])
 def test_only_a_tiny_rest_joins_two_zero_runs(
     monkeypatch: pytest.MonkeyPatch, size: int, rest: float, allowed: bool
 ) -> None:

@@ -318,8 +318,8 @@ of digital silence only where the raw take has the same pause at a cut between l
 position, length and raw checksum in the receipt. CI checks the pauses against the MP3 and both
 checksums against `recordings.tsv`. The 20 ms rule still applies inside lines and in every other file.
 The check joins raw runs of any length across samples of magnitude at most 2 in 16-bit audio,
-limits the whole pause to 20–700 ms and allows the MP3 one extra 5 ms frame at either edge. It also joins them across a
-single 5 ms frame whose samples have a magnitude of at most 16: a lone tiny sample splits the silence of some raw takes.
+limits the whole pause to 20–700 ms and allows the MP3 one extra 5 ms frame at either edge. It also joins them across at
+most 20 ms whose samples have a magnitude of at most 16: a few tiny samples split the silence of some raw takes.
 The cutter’s point lies in the pause or at most 50 ms beside it.
 
 **The pitch** is the middle of all voiced moments of a line. A question or an exclamation may lie two semitones higher than
@@ -672,6 +672,7 @@ Recordings the letter model mishears:
 | Lesson 8, `conversation-lesson-08-family.mp3` | `0506d2e78fb9` | хто це це моя мама а це це мій тато а де ти ось я а це мій кіт | хто це це моя мама а це це мій тато а де ти ось я а це мій кід | — | Each line alone, cut from the same take, is heard with the right sounds. |
 | Lesson 3, `door-nina-welcome.mp3` | `a0505b980cb5` | привіт | привід | — | A listening model heard a voiceless [т], and the «и» too, in 4 of 4 answers; its controls were right. |
 | Lesson 3, `conversation-lesson-03-door.mp3` | `145cc0d2383a` | хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно | хто там це віра привід привіт як тебе звати мене звати ніна дуже приємно | — | Its line `door-nina-welcome.mp3` comes from the same take. A listening model heard a voiceless [т] there in 4 of 4 answers; its controls were right. |
+| Lesson 6, `red-patch-mariia-borshch.mp3` | `928cb4f63fe4` | це борщ | це боршть | — | A listening model heard «борщ», not «борт», in 4 of 4 answers; its controls were right. |
 
 A «д» keeps the voice while the mouth is closed. Before this «т» the sound falls to silence, so the consonant is «т».
 In the table, ∅ means that the model wrote no letters. In both tables “—” under “By” means that the listening result came
@@ -704,7 +705,7 @@ Words whose vowels cannot be measured:
 A computer word with «и» or «і» otherwise needs a measured vowel. `UNMEASURED` in `scripts/a1_course/vowels.py` names this
 file by its SHA-256. The letters and the stress of the file are still checked.
 
-Fast endings confirmed by listening:
+Fast endings confirmed by listening or by the raw take:
 
 | File | SHA-256 begins | Printed | Fade | Proof |
 | --- | --- | --- | ---: | --- |
@@ -717,11 +718,16 @@ Fast endings confirmed by listening:
 | Lesson 5, `editor-goodbye.mp3` | `f8ed20b26730` | До поба́чення! | 40 ms | A blind listener heard the whole end of «До поба́чення.». |
 | Lesson 3, `conversation-lesson-03-door.mp3` | `145cc0d2383a` | Хто там? Це Ві́ра! Приві́т! Приві́т! Як тебе́ зва́ти? Мене́ зва́ти Ні́на. Ду́же приє́мно! | 40 ms | The raw take is quiet for about 490 ms after the last word, from 10,240 to 10,730 ms. The same end passes in the line `door-vira-pleased.mp3`. |
 | Lesson 3, `vira-vira-him.mp3` | `cc4a4eb473be` | Так, це він. | 40 ms | A listening model heard the whole [н] in 4 of 4 answers. It named both clips with a cut end each time. |
+| Lesson 7, `cafe-mariia-door-thanks.mp3` | `1ba763bfb58c` | Дя́кую! | 30 ms | In the raw take the last sound falls by 9, 16, 27, 40 and 47 dB below the loudest moment in steps of 10 ms. Then 140 ms of quiet follow and the take ends, so the cutter removed no sound. |
+| Lesson 7, `conversation-lesson-07-cafe.mp3` | `d595e6540ca3` | До́брий день! Це вхід? До́брий день! Ні, це ви́хід. Вхід там. Ще зачи́нено. Дя́кую! Будь ла́ска! Дя́кую! | 30 ms | It ends with the line of the row above, from the same take. In the raw take the last sound falls by 9, 16, 27, 40 and 47 dB below the loudest moment in steps of 10 ms. Then 140 ms of quiet follow and the take ends, so the cutter removed no sound. |
+| Lesson 6, `this-cafe.mp3` | `8f192523b146` | Це кафе́. | 40 ms | In the raw take the last е falls to the noise of the room. About 200 ms of that noise follow, then about half a second of digital silence. |
 
 A computer word needs a row in the lesson’s `voices.tsv` with the file stem, exact text, speaker
 and a reason in `original` or `reason` (`none exists`, `wrong stress` or `unclear vowel`).
 The sound reviewer must run `--receipts` for the word. The receipt must contain measured vowels when the word contains «и» or «і»,
-unless `UNMEASURED` names this very file by its SHA-256 together with the word.
+unless `UNMEASURED` names this very file by its SHA-256 together with the word. The word in the receipt may differ from the
+word in the lesson data by capitals and by one closing full stop or exclamation mark. For a bare vowel it may be the label of
+the button, “Play the vowel А”. A question mark, “…” or repeated marks make another text.
 
 A word left in print gets a row in the lesson's `voices.tsv`: the word in the column `text`, `no recording`
 in the column `speaker`, the reason in the column `original`. The check then doesn't ask for its sound and prints the word and

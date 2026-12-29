@@ -35,6 +35,7 @@ GAP_RATE = 24_000
 FRAME_MS = 5
 JOIN_MS = 20
 MAX_PAUSE_MS = 700
+VOWEL_LABEL = "Play the vowel "  # the button of a bare vowel; the page shows the letter alone
 CUT_SLACK_MS = 50  # the cutter's point may lie this far beside the digital silence of the raw take
 LONGEST_WAIT = 0.35  # seconds before the word starts
 LOUDER = 5.0  # dB from the middle of the lesson
@@ -507,16 +508,17 @@ def _word(address: str, text: str, about: dict[str, dict[str, str]]) -> str:
     return text if vowels.sayable(text) else about.get(Path(address).stem, {}).get("uk", "")
 
 
-def _without_stop(word: str) -> str:
-    """“Марі́я.” is “Марі́я”: one closing full stop does not count. A question is another text."""
-    return word.removesuffix(".")
+def _spoken(word: str) -> str:
+    """What a receipt and the lesson must agree on. “Ува́га!” is “ува́га”: a capital and one closing full stop or
+    exclamation mark do not count. “Play the vowel А” is “а”. A question is another text."""
+    return re.sub(r"(?<![.!?…])[.!]$", "", word.removeprefix(VOWEL_LABEL)).lower()
 
 
 def _heard(fact: dict[str, Any], word: str) -> bool:
     """Whether the receipt has the sounds and the stress of this recording for this word, or rightly has none."""
     if not vowels.sayable(word):
         return "word" not in fact
-    return "stress" in fact and _without_stop(fact.get("word", "")) == _without_stop(word)
+    return "stress" in fact and _spoken(fact.get("word", "")) == _spoken(word)
 
 
 def _sha256(path: Path) -> str:
@@ -531,7 +533,7 @@ def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[
     digests = {address: _sha256(dist / address[1:]) for address in found}
     word = {address: _word(address, text, about) for address, text in found.items()}
     by_digest = {
-        (fact["sha256"], fact["text"], _without_stop(fact.get("word", ""))): fact
+        (fact["sha256"], fact["text"], _spoken(fact.get("word", ""))): fact
         for fact in known.values()
         if isinstance(fact, dict) and isinstance(fact.get("sha256"), str) and isinstance(fact.get("text"), str)
     }
@@ -545,7 +547,7 @@ def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[
         if address in same_at_address and _heard(known[address], word[address]):
             reused[address] = known[address]
         elif (
-            (prior := by_digest.get((digests[address], text, _without_stop(word[address])))) is not None
+            (prior := by_digest.get((digests[address], text, _spoken(word[address])))) is not None
             and _heard(prior, word[address])
         ):
             reused[address] = prior
