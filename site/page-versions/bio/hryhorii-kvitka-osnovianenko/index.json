@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/hryhorii-kvitka-osnovianenko",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-29",
+    "change": "Опублікували життєпис Григорія Квітки-Основ’яненка.",
+    "sha256": "d580af18476f9cc0f07ea5f8288152b42057114cd4b63d2ae9f548d26fe6ed10"
+  },
+  "kept": []
+}

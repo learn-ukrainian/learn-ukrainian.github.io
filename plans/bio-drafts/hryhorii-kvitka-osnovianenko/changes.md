@@ -1,4 +1,32 @@
-# Hryhorii Kvitka-Osnovianenko: what the second writer changed, and why
+# Hryhorii Kvitka-Osnovianenko, version 0.9
+
+Writer: gpt-6.3-astra
+Editor: gemini-4-neon
+
+## First publication
+
+The writer and editor are recorded in [#14612](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14612). The first draft, scenes and fact check share the time of `14faa21296ba`. The source pack was repaired in `34aa252d06dd`. The edit, additions and hidden page share `3618e7127de7`. The later language and teacher repairs are in `01db3e3711b6`, the last source check in `a2de213aece2`. The [earlier review](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14612#issuecomment-8094871137) applies to that hidden version. The December 26 readings remain historical records.
+
+In `entry.json`, compared with `d3036c7388c0`, the only changes outside the four paragraphs below are the publication flag and announcement timestamp. The announcement wording, quotations, links, notes, pictures, captions, exercises and all 73 word cards are unchanged. The five substitutions below also reproduce the entire change to `draft.md`. The numbered rows in [additions.md](additions.md) give the passages in full context.
+
+| § | Before | After | Evidence and scope |
+| --- | --- | --- | --- |
+| 9 | п’ятирічним хлопчик тяжко хворів на очі й осліп, мати поїхала з ним | хлопчик тяжко хворів на очі й осліп, а коли йому було п’ять років, мати поїхала з ним | Радзикевич (1937) and «Просвіта» (1911), p. 3, date the pilgrimage and recovery at five. The onset of blindness is undated. |
+| 9 | сам Квітка згадував лише про дитячі хвороби | сам Квітка в листі згадував про дитячі хвороби | In the letter of 15 March 1839 Kvitka also considers other explanations. |
+| 45 | багатого дурня, якого обдурює солдат, влаштовуючи щасливу для героїв розв’язку. | багатого дурня. Там солдат хитрощами влаштовує щасливу для героїв розв’язку. | Чижевський, p. 361, says the soldier deceives «українців». The first draft leaves the target unspecified. |
+| 54 | сидять верхи на товстій вербовій колоді | сидять на товстій вербовій колоді | «Конотопська відьма», ch. 5, says «сидять на ній» and leaves their posture unspecified. |
+| 81 | капелюшок, які дуже сподобалися Анні Григорівні | капелюшок, який дуже сподобався Анні Григорівні | The letter of 1 January 1843 qualifies the hat alone with «очень ей понравившеюся». |
+
+The teacher tool’s `_walk_story_json` yields 735 lines for each entry. Only lines 31, 107, 127 and 187 differ (one-based). Applying the table in order reproduces the new text byte for byte. SHA-256 of the UTF-8 lines joined with LF, without a final LF:
+
+- Hidden — `cf0014499c7566c97e85638fc5020008c3a3830d88db25468eab26640760c003`
+- Publication — `f7fb1dd92698b02f95bb6ca36987cd907a7f5b21049dcb98faaa997a765f4bc6`
+
+In §39 «Маруся й слова не промовила» means she did not say even a word. The particle stays. There is no joining conjunction to replace under §24(4) of the 2019 spelling rules, hence no adjacent change under §23.
+
+## Editorial record from the hidden draft
+
+The notes below describe the editor’s intermediate text. Later repairs and the current counts are documented above and in [additions.md](additions.md).
 
 GPT-6.3 Astra wrote the first text (pull request #14612, commit `14faa21296ba`). Gemini 4 Neon (High) edited it, checked every added and changed sentence against the opened source pages, and built the hidden page. The eight parts, their titles, the opening with the unknown «Перебендя» letter, the «Маруся» and «Конотопська відьма» readings, the correspondence with Shevchenko, and the closing on the Kharkiv gravestone are Astra’s. So are most of the scenes.
 

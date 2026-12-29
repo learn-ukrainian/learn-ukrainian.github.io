@@ -532,7 +532,21 @@
   "must_count": 83,
   "before_fingerprint": "sha256-v2-b64:IOng0USzQCeZDt8jvuKF5PSKNn-drMIKKH39ss-q74c",
   "recorded_at": "2026-12-26T05:37:30Z",
+  "writer": "gpt-6.3-astra",
+  "editor": "gemini-4-neon",
+  "reviewer": "claude-opus-5-6",
   "step_timestamps": {
+    "sources": "2026-12-26T01:35:45Z",
+    "scenes": "2026-12-26T01:52:30Z",
+    "draft": "2026-12-26T01:52:30Z",
+    "fact_check": "2026-12-26T01:52:30Z",
+    "edit": "2026-12-26T02:41:21Z",
+    "additions": "2026-12-26T02:41:21Z",
+    "hidden_page": "2026-12-26T02:41:21Z",
+    "language_check": "2026-12-26T13:20:20Z",
+    "source_check": "2026-12-26T13:39:13Z",
+    "teacher_read": "2026-12-26T05:37:30Z",
+    "teacher_repairs": "2026-12-26T13:20:20Z",
     "teacher_reread": "2026-12-26T13:35:54Z"
   }
 }
