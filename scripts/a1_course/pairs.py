@@ -178,10 +178,14 @@ def read_take(path: Path, jobs: list[dict[str, Any]], out: Path) -> list[Line]:
     job = next((job for job in jobs if job["name"] == name), None)
     with (out / "takes.jsonl").open(encoding="utf-8") as stream:
         rows = [json.loads(row) for row in stream if row.strip()]
-    row = next((row for row in rows if row["name"] == name and str(row["take"]) == number), None)
+    row = next((row for row in rows if row["name"] == name and "take" in row and str(row["take"]) == number), None)
     if job is None or row is None or row["result"] == "refused" or len(row["cuts"]) != len(job["lines"]) - 1:
         raise ValueError("the cutter has no lines of this take, or refused it")
+    if not path.is_file():
+        raise ValueError("the recording is missing")
     samples = sound._samples(path, sound.RATE)[0] / 32768
+    if not samples.any():
+        raise ValueError("no sound: the recording is empty, silent or unreadable")
     edges = [round(cut * sound.RATE) for cut in (0, *row["cuts"], len(samples) / sound.RATE)]
     lines = []
     with tempfile.TemporaryDirectory(prefix="pairs-", dir=ensure_scratch_root()) as work:

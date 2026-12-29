@@ -191,3 +191,59 @@ def test_the_command_judges_raw_takes(tmp_path: Path, capsys: pytest.CaptureFixt
     assert judge(raw[1])[0] == 1
     code, out = judge(raw[2])
     assert code == 1 and "the cutter has no lines of this take, or refused it" in out
+
+
+@pytest.mark.parametrize("speakers", [("Olena",), ("Olena", "Dad")])
+@pytest.mark.parametrize("recording", ["missing", "empty", "not audio", "silent"])
+def test_unheard_take_fails_even_without_a_pair_to_compare(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], speakers: tuple[str, ...], recording: str
+) -> None:
+    """A cutter's earlier approval must never pass a take with no sound to check for pitch jumps."""
+    lines = [{"file": who, "speaker": who, "text": "Так."} for who in speakers]
+    job = {"name": "talk", "lesson": "05", "voices": {"Olena": "Leda", "Dad": "Puck"}, "lines": lines}
+    jobs = tmp_path / "jobs.json"
+    jobs.write_text(json.dumps([job]), encoding="utf-8")
+    report = {"name": "talk", "take": 1, "result": "ok", "cuts": [0.8] if len(lines) == 2 else []}
+    (tmp_path / "takes.jsonl").write_text(json.dumps(report), encoding="utf-8")
+    raw = tmp_path / "talk-1.wav"
+    if recording == "empty":
+        raw.touch()
+    elif recording == "not audio":
+        raw.write_bytes(b"not a recording")
+    elif recording == "silent":
+        save(raw, numpy.zeros(RATE))
+
+    assert pairs.main([str(jobs), str(tmp_path), str(raw)]) == 1
+    out = capsys.readouterr().out
+    assert f"{raw.name}: fails" in out
+    assert ("missing" if recording == "missing" else "no sound") in out
+
+
+def test_a_job_without_a_take_does_not_stop_the_next_judgment(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The cutter's refusal without a take number must not abort the batch with KeyError."""
+    batch = [
+        {
+            "name": name,
+            "lesson": "05",
+            "voices": {"Olena": "Leda"},
+            "lines": [{"file": name, "speaker": "Olena", "text": "Так."}],
+        }
+        for name in ("first", "next")
+    ]
+    jobs = tmp_path / "jobs.json"
+    jobs.write_text(json.dumps(batch), encoding="utf-8")
+    rows = [
+        {"name": "first", "result": "refused", "why": ["there is no take"]},
+        {"name": "next", "take": 1, "result": "ok", "cuts": []},
+    ]
+    (tmp_path / "takes.jsonl").write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+    first, following = tmp_path / "first-1.wav", tmp_path / "next-1.wav"
+    for raw in (first, following):
+        save(raw, buzz(200, 0.8))
+
+    assert pairs.main([str(jobs), str(tmp_path), str(first), str(following)]) == 1
+    out = capsys.readouterr().out
+    assert "first-1.wav: fails" in out and "no lines of this take" in out
+    assert "next-1.wav: good" in out
