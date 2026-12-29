@@ -1103,8 +1103,8 @@ For state queries without builds, use the **Ops API** (`docs/MONITOR-API.md`;
 live explorer `http://127.0.0.1:8765/docs`, schema
 `http://127.0.0.1:8765/openapi.json`):
 ```bash
-curl -s http://localhost:8765/api/dashboard/track/a1       # One track, module by module
-curl -s http://localhost:8765/api/batch/active             # Module builds running now
+.venv/bin/python scripts/manifest_utils.py level a1                       # Modules in manifest order
+curl -fsS http://localhost:8765/api/delegate/active            # Active fleet operations
 ```
 
 ### Validation flow for existing modules
@@ -1671,9 +1671,8 @@ or declared decision ID.
 
 ## Dashboards
 
-The learn-ukrainian pages (home, Curriculum Dashboard, Artifacts) are live pages in
-`scripts/project_api/static/`, served by the Monitor API; there is no build step. See
-`docs/MONITOR-API.md` for the routes they read.
+The installed machinery release serves the Monitor pages. Open `/machinery` for
+the home page. See `docs/MONITOR-API.md` for the API reference.
 
 | Entry | Purpose |
 | --- | --- |
@@ -1866,8 +1865,8 @@ Two event surfaces, split by agent:
 State queries (all agents):
 
 ```bash
-curl -s http://localhost:8765/api/dashboard/track/a1
-curl -s http://localhost:8765/api/batch/active
+.venv/bin/python scripts/manifest_utils.py level a1
+curl -fsS http://localhost:8765/api/delegate/active
 curl -s http://localhost:8765/api/delegate/active
 ```
 

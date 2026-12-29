@@ -183,7 +183,7 @@ The full route and playground consumer inventory lives in
 ## Deprecating An Endpoint
 
 1. Prove the endpoint has no active consumer with `rg` across `dashboards/`,
-   `scripts/` (including the product pages in `scripts/project_api/static/`), and `docs/`.
+   `scripts/` and `docs/`. The installed machinery release supplies the Monitor pages.
 2. Mark the FastAPI route `deprecated=True` and add a response header or docs
    pointer to the replacement when compatibility clients still exist.
 3. Remove or hide the playground consumer first; do not delete a router section

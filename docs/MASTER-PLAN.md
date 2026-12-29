@@ -139,7 +139,7 @@ Analytics already running from Phase 2. Now add deeper quality signals.
 **START of session:**
 1. Read epic #1093
 2. Check which phase/issue is current
-3. `curl -s http://localhost:8765/api/state/summary` for project state
+3. `curl -fsS 'http://localhost:8765/api/orient?sections=pipeline'` for project state
 
 **END of session:**
 1. Update epic #1093 with progress
