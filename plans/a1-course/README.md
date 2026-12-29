@@ -289,7 +289,8 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 
 **New recordings.** A lesson checked by number, revised or given a new receipt may play only Anna Ohoiko’s
 recordings from her site, the publisher’s own unchanged PodorozhiUA files listed by SHA-256 in `PODOROZHI_WHOLE`
-(`scripts/a1_course/sound.py`), or takes dated 28 December 2026 or later. This includes borrowed sounds and first-line
+(`scripts/a1_course/sound.py`), a person’s recording on Wikimedia Commons whose row in `voices.tsv` gives the file page
+(`original`), the `speaker` and the address of the `licence`, or takes dated 28 December 2026 or later. This includes borrowed sounds and first-line
 cards. In the file’s own `recordings.tsv`, name the model, voice, date, method, instruction and raw take, and
 match the published file’s SHA-256. For up to seven words or phrases in one voice, `recordings add` registers
 each line’s `targets` such as `lesson-04/hello.mp3`. Use `--lesson 04` to limit the writes. One button plays one
