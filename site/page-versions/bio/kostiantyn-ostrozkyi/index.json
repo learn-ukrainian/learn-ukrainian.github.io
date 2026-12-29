@@ -3,9 +3,17 @@
   "page": "bio/kostiantyn-ostrozkyi",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "f004174c53ffb5dc3c27ffc8dfdb1c9fdac628e69172ce673707fd64a3877197"
+    "date": "2026-12-29",
+    "change": "Уточнили свідчення, виправили сполучники й оновили посилання на джерела.",
+    "sha256": "585f3f36fefd86ae8a5a60bde92314442c0466b7fef9c78d00e2a3543488c325"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "f004174c53ffb5dc3c27ffc8dfdb1c9fdac628e69172ce673707fd64a3877197",
+      "state": "former"
+    }
+  ]
 }

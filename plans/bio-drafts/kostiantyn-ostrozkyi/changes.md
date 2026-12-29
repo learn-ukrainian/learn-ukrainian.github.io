@@ -99,3 +99,51 @@ The review of `7ec6e84bd1` had one finding.
 | Finding | Answer |
 | --- | --- |
 | «До них обох гетьман біг» sends him to two churches in Vilnius that were not built yet (44) | Corrected, in other words than proposed. The sentence now only says that the tale names the Trinity and Saint Nicholas where it tells of the prayer before the crossing (Ulianovskyi, p. 47). The run stays in 37, in the words of the tale. No other sentence in the 81 paragraphs has a pronoun that points at the wrong place. |
+
+## Preparation for the first full teacher reading, 29 December 2026
+
+Codex (GPT-6.3 Astra) compiled [additions.md](additions.md) today, after publication of 0.9. It reconstructs the
+changes from Astra's first draft at `8b4459d5d9` to the current text. It was absent during the earlier reviews.
+The rows include the sentences around an addition and carry the same evidence through to the shorter
+captions. The independent comparison and the first full teacher reading are still due.
+
+| Where the reader sees a change | What the source supports |
+| --- | --- |
+| 5, witnesses, bibliography, quotation credit, source cards for conversations 2 and 4 | The title page gives the author's name as Василій Ульяновський (p. 1). The inflected form is Василія. |
+| 15 and note 15 | The chronograph may draw on eyewitness accounts. The historian says the horrors served to explain the oath (Ulianovskyi, pp. 24–25). |
+| Note 20 | The privilege for Fedir Yanushevych is dated 23 December. The phrase about eight years belongs to the Dubno privilege (pp. 30–31). |
+| 24 | More than twenty years passed (p. 36). The four brothers were already present in the page text. The check table still said two. |
+| 31 | Decius used testimony from participants. The passage leaves the manner of contact open (p. 43). |
+| 35 | The estate steward cut up the ferry. July dates the king's intervention (p. 55). |
+| 39 and the comparison of army sizes | Halushka and Vortman identify two factors without ranking them. Voitovych sets an upper limit of 30,000 on one side (p. 54). Zatyliuk reports an estimate of 10,000–12,000 per side (p. 285). |
+| 45 | The letter is dated 1561 (Ulianovskyi, p. 54). |
+| Note 48 and the comparison of accounts | Ulianovskyi retells Guagnini (pp. 60–61). The passage establishes a shared story. It does not identify a sole eyewitness. |
+| 58 | The report was probably a source for Decius. The letter was sent on 21 February. Its composition took up to seven or eight days (Vyrskyi, pp. 211, 214). The February wording in conversation 3 stands. |
+| 62–63, note 63, the open questions and conversation 3 | Vyrskyi supplies the explanation about food. His summary gives neither a count of the children nor the name of the person who ordered the killing (p. 213). The direct words of Decius remain distinct from that summary. |
+| 77, note 77, 81, the 1579 entry and both copies of the old photograph caption | Lassota describes marble. The restoration account allows slate as well (Ulianovskyi, pp. 156–157, 162). The material is now attributed to the observer. |
+| Conversation 1 | Kazakov finds the intelligence reliable and says the hetman disbelieved it. He gives no transcript of Herman's warning or verdict on guilt (pp. 58–59). |
+| Conversation 2 | Both promises were made in captivity. Illia's letter records the second. Whether anyone asked for it is unclear (Ulianovskyi, pp. 25–26, 29). |
+| Full painting, alternative text | The image shows horsemen and prisoners. Removed the unsupported count of thousands. |
+| Cards for каштелян and кондиція | СУМ-20, каштелян, supports responsibility for the castle. The contemporary insult is explained by Ulianovskyi on p. 78, linked from note 56. This replaces the general dictionary reference for that sense. |
+| 44, шляхта card and conversation 1 | Правопис 2019, § 24.4 gives «Трійцю і святого», «землю і воювали», «свідчення і вирішив». No adjacent у/в change follows under § 23. |
+| Links throughout the notes, bibliography and family sources | The three ЕІУ articles on Orsha, Ostrozkyi and Sokal now open at archived copies containing the articles. Yakovenko opens in the same book at printed p. 158. The text of the link labels stays the same apart from the author's name above. |
+
+The full scan found eight candidates before editing. Three were conjunctions. The additive particles in
+«згадує й», «звалася й» and «йдеться й» stay (44, 60, 63). «Є й оцінка» was also additive and disappeared
+when the estimate acquired its author's name. The quotation in 73 preserves «утримання й подарунки»
+(Ulianovskyi, p. 148). The version line now describes these corrections and retains 0.9.
+
+### Disposition of earlier points
+
+- The instrumental plural of копа is ко́пами in ULIF. Keep Копами on the card. Keep «якщо правий Казаков»
+  in 3 and 48 under СУМ-20, [правий](https://slovnyk.me/dict/newsum/правий), «Який має рацію у чомусь».
+- Keep the day in 61 open. Vyrskyi's heading gives 27 January, but the account has the army remain in camp
+  that Sunday and attack after the night (pp. 210, 212–213). The map still gives winter 1527.
+- The tale distinguishes the Trinity, Saint Nicholas and the prayer to God (Ulianovskyi, p. 47). Keep the run
+  in 37 and the reference to the tale in 44. The later permission in Vilnius belongs to p. 52.
+- Retain the Latin Roman numeral in Жигимонт I throughout, including 20 and notes 56 and 76. Note 66 uses XIX for the century.
+  The name refers to the same ruler (Voronchuk, ЕІУ). Keep the account of the office actually granted
+  in 52 (Ulianovskyi, p. 46).
+- Keep both versions of Herman's warning (Kazakov, pp. 58–59), both ways the lords travelled (Vyrskyi,
+  p. 213), and the distinction between the widow's allegation and the king's order (Ulianovskyi, p. 149).
+  The earlier suggestions about rhythm and length identified no factual or orthographic fault.
