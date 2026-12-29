@@ -144,3 +144,11 @@ The 1989 scan (67,037,803 bytes) places note 2 on printed p. 369, including the 
 The final sweep covered the entire page. The other changes under §§ 23–25 are in ¶¶23, 29, 37, 60 and 99, the entry for 1203 or 1204, the introductory sentence about the stories and the visit instructions. The words of direct quotations have not been modernized. The old and new reader builds contain 1,893 and 1,909 text and alternative-text items. All 268 local links resolve in each. The five new buttons open the corresponding entries in the dictionary. The existing public archive remains intact. The edition stays at 0.9.
 
 The edition of the poem names Олексій Коваленко in both the heading and the closing note. Note 16, the bibliography and the reading list now use «Олексія Коваленка», as does the source list.
+
+## Corrections after the second reading
+
+The departure in ¶13 and its note now name the encyclopedia that prints the quotation. It gives no chronicle for the words. In ¶84 and its note the destination is Georgia, the identification in note 2 on printed p. 368. The article by O. P. Tolochko needed no change. The full journal scan has the title and issue on p. 22, «доброго порядку» on p. 24 and the pamphlet argument on p. 29.
+
+The spelling check covered the page and its notes. The instruction in ¶99 and the matching explanation in note 98 use «у квадратних» (§ 23.1.5 and § 23.2.6). The modern paraphrase in ¶65 begins «Із чужоземних» (§ 25.2). The note on 14 October uses «стоїть в “Енциклопедії України”» (§ 23.2.3). The historical wording in quotations stands. All paragraph numbers are unchanged.
+
+Optional 1, ¶29 — not taken. The card already explains the translator’s «вірьовку» at first use. ULIF entry 43966 gives «вірьо́вка» and the СУМ-20 mirror on slovnyk.me gives «розм. Те саме, що моту́зка». The reading supplied no further objection.
