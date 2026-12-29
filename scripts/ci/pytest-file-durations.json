@@ -316,7 +316,6 @@
   "tests/eval/test_zno_nmt_proxy.py": 0.29,
   "tests/eval/test_zno_nmt_runner.py": 0.901,
   "tests/fleet_comms/test_pg_schema_ledger.py": 0.801,
-  "tests/hygiene/test_remote_branch_cleanup.py": 56.384,
   "tests/hygiene/test_tracked_symlink_targets.py": 0.87,
   "tests/ingest/test_apply_zno_annotations.py": 1.218,
   "tests/ingest/test_dictionary_ingest.py": 1.98,
