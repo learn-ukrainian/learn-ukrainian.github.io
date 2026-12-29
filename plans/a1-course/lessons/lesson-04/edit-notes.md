@@ -268,3 +268,12 @@ The teacher read the finished text twice on 28 December and asked for no repair.
 | лось | “elk” is British; an American learner says “moose”. |
 | Plan, exercises 4 and 15 | The pairs differ in a vowel or a first letter too; only exercise 5 isolates the soft consonant. |
 | Plan, word lists | рис stands both under the words from earlier lessons and under those to recognise. |
+
+## Draft of 1.2
+
+No word of the text changes. Only the sounds of the two conversations are new: 13 lines and the two whole conversations, each scene recorded in one take.
+
+| Where | Before | After | Why |
+| --- | --- | --- | --- |
+| In the shop | Eight lines and the whole, in which Andrii sounds like two men | A new take | The owner heard it on the public page. Each person now keeps one voice from the first line to the last. |
+| On the street | Five lines and the whole | A new take | The same reason. |
