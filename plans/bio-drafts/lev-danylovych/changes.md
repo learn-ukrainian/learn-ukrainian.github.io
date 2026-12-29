@@ -75,3 +75,32 @@ The cover is the portrait by Luka Dolynskyi, cropped below its Latin title. The 
 - «Думка Ісаєвича в переказі Войтовича» alone would hide half of it. On p. 279 Voitovych himself calls this guess the most balanced one. The notes quote that, and add that he argues for Lev.
 - «Так, за літописом, покликав він кума» repeats «кума» within one line. The cue is «такі слова записав літописець».
 - The other «ми не знаємо» and «Войтович» stay. Each marks a real gap in the sources, or a view that is his alone.
+
+## Before the first full teacher reading, 29 December 2026
+
+I wrote [additions.md](additions.md) retrospectively, after publication of 0.9 and the earlier corrections, using the first draft linked above, the edited text and the sources. The rows group the sentences by paragraph and keep their evidence together. The original source collection, scene choices and first fact check retain their historical wording. The current [draft](draft.md) follows the story and its notes.
+
+### Changes to what the reader sees
+
+| Place | Reason and limit of the change |
+| --- | --- |
+| 23 and its note | The fighters come out of the barricade before Lev dismounts ([chronicle, p. 413](http://litopys.org.ua/litop/lit24.htm)). He fights by it. The word card now opens on «засіки». ULIF gives «ятвя́зької» and «засі́ки» in the genitive singular. |
+| 43 and its note | [Makhnovets, p. 424](http://litopys.org.ua/litop/lit25.htm) puts a question mark after autumn. Retained the year alone and quoted the margin in the note. |
+| 58, 60 and their notes | [P. 429](http://litopys.org.ua/litop/lit25.htm) distinguishes the Tatars’ messengers from the men then sent to investigate. The scout card goes with the latter. The spoken line in 59 stays as printed. |
+| 66 and its note | [Pp. 431–432](http://litopys.org.ua/litop/lit25.htm) say there was no son. [Voitovych, p. 88](https://journals.us.edu.pl/index.php/SPP/article/download/21986/17428/110293#page=31) speaks of heirs. The story no longer rules out every child. |
+| Note 68 | [P. 432](http://litopys.org.ua/litop/lit25.htm) calls the electors «бояри лядські». Kraków is where they seated Leszek. Restored the subject of the excerpt. |
+| 73 and its note | [Voitovych, p. 89](https://journals.us.edu.pl/index.php/SPP/article/download/21986/17428/110293#page=32) says the defences had been rebuilt. He does not name the builder. His explanation for the absence of an assault remains attributed. |
+| 94 and its note | [P. 449](http://litopys.org.ua/litop/lit26.htm) specifies succession after death. «Заповість» preserves that condition. |
+| 97 and its note | [P. 451](http://litopys.org.ua/litop/lit26.htm) names the machines used to defend the castle without placing them on the walls. |
+| 105, its note and the Lavriv visit | [The account of the fire](https://zaxid.net/lavrivskiy_monastir_knyazha_usipalnitsya_n1580730) does not identify the finders. The monks sold the silver to prevent theft and used the proceeds to rebuild. Removed the unsupported purpose and the identification in both places. |
+| World events and the corresponding first source heading | Shchupak et al., p. 261, start the campaign in spring 1241. The [Croatian Encyclopedia](https://www.enciklopedija.hr/clanak/batu-kan) dates the advance to Trogir on the Adriatic to 1242. The heading spans both years. |
+
+[Правопис 2019, § 24.4, pp. 28–29](https://www.ulif.org.ua/system/files/pravopus-new.pdf) changes the conjunction after «Белою» (13), «коня» (23), «поселення» (40), «напився» (48), «хрещення» (56), «зажурився» (57), «дружиною» (69), «Євангеліє» (101), «коронувався» (108), «урядує» (the Magdeburg law card) and «Софія» (siblings). No adjacent у/в needed a change under § 23. The two remaining cases are Hrushevskyi's quotation in note 66 and the particle meaning “even” in «трималися й після того» in the Acre note.
+
+Five source addresses changed throughout the notes, source lists, exercises and visits. The old Halych address now carries unrelated articles. The [reserve](https://davniyhalych.com/) has its own site. Repeated connection timeouts at the Institute of History led to archived copies of the three encyclopedia articles and Dashkevych's book. The links keep the printed page numbers and PDF fragments. See the linked excerpts in additions.md.
+
+### Earlier reading points revisited
+
+- Retain both attributions in 40. [Etudes, p. 279](https://clio.lnu.edu.ua/wp-content/uploads/2014/12/%D0%93%D0%B0%D0%BB%D0%B8%D1%86%D1%8C%D0%BA%D0%BE-%D0%B2%D0%BE%D0%BB%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D1%96-%D0%B5%D1%82%D1%8E%D0%B4%D0%B8.-%E2%80%93-%D0%91%D1%96%D0%BB%D0%B0-%D0%A6%D0%B5%D1%80%D0%BA%D0%B2%D0%B0-2011.pdf#page=279) weighs Isaievych’s conjecture. [Voitovych, p. 64](https://journals.us.edu.pl/index.php/SPP/article/download/21986/17428/110293#page=7) argues for Lev.
+- Keep the attribution to the chronicler in 49 and the reservation about the words. [P. 427](http://litopys.org.ua/litop/lit25.htm) gives the invitation and then says they drank. In 45 «тута» is part of the same printed conversation. The dictionary warning does not license a change to quoted speech.
+- Keep explicit uncertainty and named interpretations. Examples include [the conjectured location in 1241, p. 61](https://journals.us.edu.pl/index.php/SPP/article/download/21986/17428/110293#page=4), [the Latin work quoted on p. 84](https://journals.us.edu.pl/index.php/SPP/article/download/21986/17428/110293#page=27) and [the conflicting death dates on p. 60](https://ojstest.lnu.edu.ua/collections/index.php/snote/article/download/4952/pdf#page=6). No stylistic changes to the remaining repetitions.

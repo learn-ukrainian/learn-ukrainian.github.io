@@ -3,9 +3,17 @@
   "page": "bio/lev-danylovych",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "57aff275b4f4aae3d8b98ca13c4dc9e41c6d7e9323316b0c9ba40e3a908509d8"
+    "date": "2026-12-29",
+    "change": "Виправили посилання й уточнили свідчення літопису.",
+    "sha256": "0f0df6834e1dfeba00b7d0b35bd326965d9bb4cf3337e366fd68c438863e934d"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "57aff275b4f4aae3d8b98ca13c4dc9e41c6d7e9323316b0c9ba40e3a908509d8",
+      "state": "former"
+    }
+  ]
 }
