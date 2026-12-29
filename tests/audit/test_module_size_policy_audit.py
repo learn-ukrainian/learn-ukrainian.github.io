@@ -124,7 +124,7 @@ def test_short_intentional_recap_is_not_actionable_repetition() -> None:
     assert repetition.matches == ()
 
 
-def test_sparse_bio_dossier_counts_are_descriptive_only(
+def test_short_bio_dossier_with_two_sources_has_normal_band(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
@@ -150,9 +150,10 @@ def test_sparse_bio_dossier_counts_are_descriptive_only(
 
     assert len(report) == 1
     row = report[0]
-    assert row["density_band"] == "sparse"
+    assert row["density_band"] == "normal"
+    assert row["metrics"]["source_refs"] == 2
     assert row["effective_min"] is None
-    assert row["advisory_ceiling"] == 5200
+    assert row["plan_floor"] == 5200
     assert row["status"] == "advisory_ok"
     assert row["decision_signals"] == ()
 
@@ -222,7 +223,7 @@ def test_dense_folk_dossier_allows_dense_advisory_ceiling(
     assert row["actual_words"] >= 6100
 
 
-def test_reviewed_size_policy_override_replaces_generic_band_and_keeps_metrics(
+def test_reviewed_size_policy_survives_missing_or_conflicting_target(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
@@ -232,7 +233,6 @@ def test_reviewed_size_policy_override_replaces_generic_band_and_keeps_metrics(
         "bio",
         "reviewed-person",
         {
-            "word_target": 4200,
             "content_outline": [{"section": "Огляд", "words": 4200}],
             "size_policy": {
                 "floor_words": 4200,
@@ -257,8 +257,20 @@ def test_reviewed_size_policy_override_replaces_generic_band_and_keeps_metrics(
     assert "Saturation evidence:" in " ".join(row["notes"])
 
 
+def test_evidence_bands_depend_on_sources_not_word_totals() -> None:
+    plan: dict = {"references": ["one", "two", "three"], "content_outline": [{"section": "Topic"}]}
+    assert audit.classify_core_evidence(plan) == audit.classify_core_evidence({
+        **plan, "word_target": 5000, "content_outline": [{"section": "Topic", "words": 5000}],
+    })
+    evidence = dict(headings=1, source_refs=8, primary_markers=14, contested_markers=0, variant_markers=0)
+    for track in ("folk", "bio", "hist"):
+        short = audit.DensityMetrics(words=100, **evidence)
+        long = audit.DensityMetrics(words=6000, **evidence)
+        assert audit.classify_dossier(track, short) == audit.classify_dossier(track, long)
+
+
 def test_size_policy_override_is_ignored_by_acceptance() -> None:
-    plan = {
+    plan: dict = {
         "word_target": 4200,
         "size_policy": {
             "floor_words": 4000,

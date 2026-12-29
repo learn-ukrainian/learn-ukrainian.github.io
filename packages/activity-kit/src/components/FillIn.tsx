@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { Fragment, useState, useMemo } from 'react';
 import styles from './Activities.module.css';
 import { parseMarkdown, useShuffledChoices, useShuffledLists } from './utils';
 import ActivityHelp from './ActivityHelp';
@@ -18,6 +18,26 @@ const CHIP_COLORS = [
 const BLANK_SLOT = '\u00A0';
 /** <option value> stand-in for "" so it stays distinct from the unset placeholder. */
 const EMPTY_OPTION_VALUE = '__empty__';
+
+/** The texts around the gaps (`___` or longer, `[blank]`). A sentence without a mark has its gap at the end. */
+function splitAtGaps(sentence: string): string[] {
+  const parts = sentence.split(/_{3,}|\[blank\]/);
+  return parts.length > 1 ? parts : [sentence, ''];
+}
+
+/**
+ * What an answer puts into each gap. For several gaps it holds one text each, as in “з; до”, “або... або”
+ * or “написав був”. An answer that cannot be divided that way goes into every gap.
+ */
+function textsForGaps(answer: string, gaps: number): string[] {
+  if (gaps > 1) {
+    for (const divider of [/\s*(?:[/;,…]|\.{3})+\s*/, /\s+/]) {
+      const texts = answer.trim().split(divider);
+      if (texts.length === gaps && texts.every(Boolean)) return texts;
+    }
+  }
+  return Array<string>(gaps).fill(answer);
+}
 
 function getChipColor(text: string, index: number): string {
   const charSum = text.split('').reduce((sum, char) => sum + char.charCodeAt(0), 0);
@@ -91,28 +111,33 @@ export function FillInQuestion({ sentence, answer, options = [] }: FillInQuestio
 
   const isCorrect = selected === answer;
 
-  // Parse sentence - look for ___ or [blank]
-  const parts = sentence.split(/___|\\[blank\\]/);
+  const parts = splitAtGaps(sentence);
+  const chosenTexts = selected !== null ? textsForGaps(selected, parts.length - 1) : [];
   const selectedColor = coloredOptions.find(o => o.text === selected)?.color;
 
   return (
     <div className={styles.fillInQuestion} data-activity="fillin-question">
       <p className={styles.sentenceWithBlank}>
-        {parseMarkdown(parts[0])}
-        <span
-          className={`${styles.blankDropZone} ${showResult ? (isCorrect ? styles.correct : styles.incorrect) : ''}`}
-          data-activity="fillin-blank"
-          onDragOver={handleDragOver}
-          onDrop={handleDrop}
-          style={selected !== null && selectedColor ? {
-            backgroundColor: selectedColor,
-            color: 'white',
-            borderStyle: 'solid'
-          } : undefined}
-        >
-          {selected !== null ? selected || BLANK_SLOT : 'drag here'}
-        </span>
-        {parseMarkdown(parts[1] || '')}
+        {parts.map((part, at) => (
+          <Fragment key={at}>
+            {at > 0 && (
+              <span
+                className={`${styles.blankDropZone} ${showResult ? (isCorrect ? styles.correct : styles.incorrect) : ''}`}
+                data-activity="fillin-blank"
+                onDragOver={handleDragOver}
+                onDrop={handleDrop}
+                style={selected !== null && selectedColor ? {
+                  backgroundColor: selectedColor,
+                  color: 'white',
+                  borderStyle: 'solid'
+                } : undefined}
+              >
+                {selected !== null ? chosenTexts[at - 1] || BLANK_SLOT : 'drag here'}
+              </span>
+            )}
+            {parseMarkdown(part)}
+          </Fragment>
+        ))}
       </p>
 
       {options.length > 0 && !showResult && (
@@ -224,28 +249,45 @@ export default function FillIn({ items, instruction, isUkrainian }: FillInProps)
       )}
       <div className={styles.activityContent}>
         {items.map((item, index) => {
-          const parts = item.sentence.split(/_{3,}/);  // Match 3+ underscores
+          const parts = splitAtGaps(item.sentence);
+          const gaps = parts.length - 1;
+          const chosenTexts = index in answers ? textsForGaps(answers[index], gaps) : [];
           const isCorrect = index in answers && answers[index] === item.answer;
+          const menu = (
+            <select
+              className={`${styles.fillInSelect} ${showResults ? (isCorrect ? styles.correct : styles.incorrect) : ''
+                }`}
+              value={index in answers ? answers[index] || EMPTY_OPTION_VALUE : ''}
+              onChange={(e) => handleSelect(index, e.target.value)}
+              disabled={showResults}
+            >
+              <option value="" disabled>{isUkrainian ? '— оберіть —' : '— choose —'}</option>
+              {shuffledOptionLists[index].map((opt, i) => (
+                <option key={i} value={opt === '' ? EMPTY_OPTION_VALUE : opt}>
+                  {opt || BLANK_SLOT}
+                </option>
+              ))}
+            </select>
+          );
 
           return (
             <div key={index} className={styles.fillInRow} data-activity="fillin-row">
               <span className={styles.fillInText}>
-                {parseMarkdown(parts[0])}
-                <select
-                  className={`${styles.fillInSelect} ${showResults ? (isCorrect ? styles.correct : styles.incorrect) : ''
-                    }`}
-                  value={index in answers ? answers[index] || EMPTY_OPTION_VALUE : ''}
-                  onChange={(e) => handleSelect(index, e.target.value)}
-                  disabled={showResults}
-                >
-                  <option value="" disabled>{isUkrainian ? '— оберіть —' : '— choose —'}</option>
-                  {shuffledOptionLists[index].map((opt, i) => (
-                    <option key={i} value={opt === '' ? EMPTY_OPTION_VALUE : opt}>
-                      {opt || BLANK_SLOT}
-                    </option>
-                  ))}
-                </select>
-                {parseMarkdown(parts[1])}
+                {parts.map((part, at) => (
+                  <Fragment key={at}>
+                    {at > 0 && (gaps === 1 ? menu : (
+                      <span
+                        className={`${styles.blank} ${showResults ? (isCorrect ? styles.correct : styles.incorrect) : ''}`}
+                        data-activity="fillin-blank"
+                      >
+                        {chosenTexts[at - 1] || BLANK_SLOT}
+                      </span>
+                    ))}
+                    {parseMarkdown(part)}
+                  </Fragment>
+                ))}
+                {/* One choice fills all the gaps, so its menu stands after the sentence and not in a gap. */}
+                {gaps > 1 && <> {menu}</>}
               </span>
               {showResults && !isCorrect && (
                 <span className={styles.correctHint}>
