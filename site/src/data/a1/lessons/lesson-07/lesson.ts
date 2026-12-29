@@ -192,14 +192,14 @@ const exchange = [
   // The whole answer would give the next question away.
   ask('The man tells her this door is for leaving. **Ні, це ___.**', exit, [entrance], 'vykhid'),
   ask('He points round the corner. **Вхід ___.**', there, [here], 'door-there'),
-  ask('The man has already turned the sign round the corner. Mariia can’t see it. She asks if the café is open. **___, відчи́нено.**', yes, [no], 'two-doors-staff-open'),
+  ask('The man has already turned the sign round the corner. Mariia can’t see it. She asks if the café is open. He answers: **___, відчи́нено.**', yes, [no], 'two-doors-staff-open'),
 ];
 const speak = [
   ask('Greet the man at door 1 and ask whether this is the entrance. Which word ends your question?',
     ['вхід', 'До́брий день! Це вхід? means “Hello! Is this the entrance?” Try saying the whole line.'], [exit], 'cafe-mariia-entrance'),
   ask('He tells you this is the exit. Which word did he use for the exit?',
     ['ви́хід', 'Це ви́хід. means “This is the exit.”'], [['вхід', 'Вхід is the entrance. That’s round the corner, at door 2.']], 'vykhid'),
-  ask('He points to the entrance and says they’re still closed. After **ще**, which word do you hear?',
+  ask('He points to the entrance and says they’re still closed. Which word did he use for “closed”?',
     ['зачи́нено', 'Ще зачи́нено. means “Still closed.” Listen to everything he tells you.'], [['відчи́нено', 'Відчи́нено means “open”. The café opens at eleven.']], 'cafe-staff-directions'),
   ask('At eleven he holds the door open for you. What do you say as you go in?',
     ['Дя́кую!', 'Дя́кую! thanks him for holding the door.'], [
