@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "a1/lesson-08",
   "selected": {
-    "version": "draft of 1.1",
+    "version": "1.1",
     "date": "2026-12-29",
     "change": "Three new conversations, and every line has its own sound before the whole is played.",
-    "sha256": "71b8b3d0269de449d89b26d77efb281ca3b79883310fead05b494811984a5319"
+    "sha256": "71b8b3d0269de449d89b26d77efb281ca3b79883310fead05b494811984a5319",
+    "proof": {
+      "head": "299d4f23fa16ae10344f9022fc786c0c9f8497bf",
+      "sha256": "e473273ad5ddf8887152785a2b8a593b1967542b7978708c29823f40e26aab10",
+      "inputs_sha256": "e665f7b0b97b73a2fd84fe99841ea15450710211cd639eec44ac6183cee92f2a"
+    }
   },
   "kept": [
     {
