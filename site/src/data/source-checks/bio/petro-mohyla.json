@@ -59,21 +59,21 @@
           "kind": "uncheckable",
           "said": "Акт Київського братства від 30 грудня 1631 року ⟨http://litopys.org.ua/suspil/sus61.htm⟩; Грушевський, «Історія української літератури», т. 6, с. 613–671 ⟨ht…",
           "why": "Сторінка litopys.org.ua/suspil/sus61.htm повертає HTTP 403, web.archive.org заблокований проксі (403), а в базі sources (wave5-suspilna-dumka-xvi-xvii, 004505f2_c0179) є лише коментар без повного тексту перекладу; у Грушевського (ІУЛ, т. 6, с. 625) подано староукраїнський оригінал, тож дослівність наведених цитат сучасного перекладу не перевіряється.",
-          "settled": "kept: The page was opened: the quotation stands in the act of 30 December 1631"
+          "settled": "corrected"
         },
         {
           "id": "e4806742",
           "kind": "stronger",
           "said": "У січні угоду підписало духовенство, а з ним і митрополит Ісая.",
           "why": "У Грушевського на с. 627 у даті пропущено назву місяця («5(15) 1632»), а на с. 629 сказано лише «зимою 1631—2 р.»; інші джерела сторінки також не вказують місяця «січень» для цієї декларації.",
-          "settled": "kept: Hrushevskyi, «Історія української літератури», VI, a later note: «5/15 січня»"
+          "settled": "corrected"
         },
         {
           "id": "5663bd7b",
           "kind": "reference",
           "said": "Грушевський, «Історія України-Руси», т. VIII, вибори 1632 року ⟨http://litopys.org.ua/hrushrus/iur80306.htm⟩; Дзюба, «Могила Петро» ⟨https://history.org.ua/?…",
           "why": "Дата привілею 12 березня 1633 року міститься в наступній частині праці Грушевського (т. VIII, розд. III, с. 8, iur80308.htm), а не у вказаних у цьому абзаці iur80306.htm (с. 6) і статті Дзюби.",
-          "settled": "kept: The note names the next part of the same work for this date, with its own link"
+          "settled": "corrected"
         },
         {
           "id": "d9d92298",
@@ -157,7 +157,7 @@
           "kind": "stronger",
           "said": "урядник: Урядовець. Тут — управитель панського села. УМІФ · СУМ-20 (копія slovnyk.me)",
           "why": "Ані УМІФ, ані СУМ-20 (копія slovnyk.me) не містять значення «управитель панського села».",
-          "settled": "kept: «Тут» marks the meaning in this story; the word is explained by the scene"
+          "settled": "corrected"
         },
         {
           "id": "e0eb92a6",
@@ -171,7 +171,7 @@
           "kind": "stronger",
           "said": "горностаєвий: Із хутра горностая. Таку мантію носили монархи. УМІФ · СУМ-20 (копія slovnyk.me)",
           "why": "Ані УМІФ, ані СУМ-20 (копія slovnyk.me) не пишуть, що «таку мантію носили монархи».",
-          "settled": "kept: The dictionary gives the fur; the second sentence only explains why the word stands in the story"
+          "settled": "corrected"
         },
         {
           "id": "92db1291",
@@ -220,14 +220,14 @@
           "kind": "uncheckable",
           "said": "Це сучасні обриси, у XVII столітті річка текла трохи інакше.",
           "why": "Жодного джерела не названо; перевірено Natural Earth, OpenStreetMap і всі праці зі списку джерел сторінки — відомостей про зміну русла Дніпра з XVII століття там немає.",
-          "settled": "kept: Rivers move; the page only warns the reader that the map shows them as they are today"
+          "settled": "corrected"
         },
         {
           "id": "a993e5e2",
           "kind": "uncheckable",
           "said": "Потім собор відбудували.",
           "why": "Жодного джерела не названо; перевірено статтю Дзюби (ЕІУ, т. 7), головну сторінку kplavra.kyiv.ua та буклет «Церква Спаса на Берестові» — про відбудову Успенського собору там не сказано.",
-          "settled": "kept: The cathedral stands today in the Kyiv Lavra"
+          "settled": "corrected"
         },
         {
           "id": "8b4f9e4d",
@@ -310,7 +310,7 @@
           "kind": "stronger",
           "said": "Єрлич Могилу не любив.",
           "why": "Ісіченко характеризує образ Могили в хроніці. Це свідчення про ворожий виклад, а особисте почуття Єрлича в джерелі не встановлено.",
-          "settled": "kept: Hrushevskyi calls Yerlych «неприхильник» of Mohyla"
+          "settled": "corrected"
         },
         {
           "id": "9d46ceca",
@@ -331,7 +331,7 @@
           "kind": "stronger",
           "said": "Так він назвав Софійський собор, який збудував Ярослав Мудрий.",
           "why": "Грушевський встановлює, про який собор ідеться в листі. Цей пасаж не називає його будівничого. Толочко підтверджує атрибуцію Ярославові в джерелах доби Могили й розглядає суперечку про заснування собору.",
-          "settled": "kept: Hrushevskyi says which cathedral is meant; its builder is known from the chronicle"
+          "settled": "corrected"
         },
         {
           "id": "9360e272",
@@ -387,14 +387,14 @@
           "kind": "stronger",
           "said": "А прихильником Москви не був. Кажуть, коли Андрій Борецький, брат покійного митрополита, натякнув, мабуть, на союз із нею, Могила відповів, що вже за це його…",
           "why": "У Шевченка висновок стосується політичної позиції. Репліку Могили він наводить як переказ, а можливий зміст натяку Борецького подає як припущення.",
-          "settled": "kept: Shevchenko draws this conclusion; the story about Boretskyi is marked as hearsay"
+          "settled": "corrected"
         },
         {
           "id": "27bf337f",
           "kind": "stronger",
           "said": "Хто його написав, сам Могила чи перший ректор його колегії Ісая Трофимович, історики відповідають по-різному.",
           "why": "Різниться атрибуція провідної ролі. Грушевський говорить про роботу київського духовенства, а Шевченко допускає, що Могила був головним співавтором.",
-          "settled": "kept: Hrushevskyi and Shevchenko do answer differently"
+          "settled": "corrected"
         },
         {
           "id": "1c1766c0",
@@ -408,14 +408,14 @@
           "kind": "stronger",
           "said": "Могила говорив до молодих дві години, до князя польською, до Марії румунською.",
           "why": "Дві години віднесено до промови польською. Румунську названо мовою звертання до Марії, без окремого хронометражу.",
-          "settled": "kept: Milewski 2008, p. 54, tells both speeches together"
+          "settled": "corrected"
         },
         {
           "id": "bb25cdf3",
           "kind": "stronger",
           "said": "Святих кальвіністи не закликають.",
           "why": "Мілевський пов’язує кальвінізм нареченого з його реакцією на цю присягу. Цитований матеріал описує Радзивілла, а не формулює загальне правило для всіх кальвіністів.",
-          "settled": "kept: It explains the scene of the oath and is common knowledge about Calvinists"
+          "settled": "corrected"
         },
         {
           "id": "40373c74",
@@ -464,7 +464,7 @@
           "kind": "reference",
           "said": "доглядач, доглядач: Той, хто доглядає, стереже щось. УМІФ · ВТС",
           "why": "Визначення підтверджується. У заголовку глоси той самий реєстровий іменник надруковано двічі.",
-          "settled": "kept: The word has two stresses, and the card shows both"
+          "settled": "corrected"
         },
         {
           "id": "92db1291",
@@ -478,7 +478,7 @@
           "kind": "reference",
           "said": "русин, русин: Давня назва українця, людини з Русі. УМІФ · СУМ-20 (копія slovnyk.me)",
           "why": "Друге значення в СУМ-20 підтверджує історичну назву. У заголовку глоси «русин» повторено двічі, а формула «людина з Русі» ширша за словникове значення.",
-          "settled": "kept: The word has two stresses, and the card shows both"
+          "settled": "corrected"
         },
         {
           "id": "7bc41300",
@@ -492,7 +492,7 @@
           "kind": "stronger",
           "said": "Навіть якщо забути про коня, лишається одне: Ісая підписав папір, коли Могила тримав його в монастирі.",
           "why": "Дзюба підтверджує примус. Обставини утримання до підпису Грушевський викладає слідом за Єрличем.",
-          "settled": "kept: Dziuba also writes that the consent was forced"
+          "settled": "corrected"
         },
         {
           "id": "9d128212",
@@ -513,7 +513,7 @@
           "kind": "stronger",
           "said": "Документів, які б це довели, історики не наводять.",
           "why": "Грушевський говорить про відсутність документальних вказівок щодо Львівської братської школи. Шевченко називає версію про французький університет погано документованою. Ці оцінки не охоплюють однаково всіх чотирьох місць.",
-          "settled": "kept: The two historians quoted there name no document"
+          "settled": "corrected"
         },
         {
           "id": "7b8e038c",
@@ -548,7 +548,7 @@
           "kind": "reference",
           "said": "Олена Дзюба, «Могила Петро» ⟨https://history.org.ua/?termin=Mohyla_P⟩, «Енциклопедія історії України», т. 7, 2010.",
           "why": "Посилання відкриває потрібну статтю 2010 року. В офіційному заголовку є по батькові.",
-          "settled": "kept: The link leads to the right article"
+          "settled": "corrected"
         },
         {
           "id": "04d1fd38",
@@ -562,7 +562,7 @@
           "kind": "stronger",
           "said": "Київські записи рахували дні за старим календарем, а польські документи — за новим, на десять днів уперед.",
           "why": "Десятиденна різниця підтверджується. Київський заповіт містить обидві дати, тож поділ записів і документів за одним календарем для кожної сторони надто загальний.",
-          "settled": "kept: It explains the double dates on the page; the will carries both"
+          "settled": "corrected"
         },
         {
           "id": "038b8003",
@@ -590,42 +590,42 @@
           "kind": "uncheckable",
           "said": "Словоформи — за Великим електронним словником української мови та словниками Українського мовно-інформаційного фонду НАН України (УМІФ).",
           "why": "ВЕСУМ і УМІФ засвідчують перевірені словоформи. Біля карток немає запису, який показував би, за яким із двох ресурсів укладач звіряв кожну словоформу.",
-          "settled": "kept: A note about how the page was made, checked by its editor; it says nothing about the past"
+          "settled": "corrected"
         },
         {
           "id": "d92caf4e",
           "kind": "uncheckable",
           "said": "Наголоси в словнику сторінки — за УМІФ.",
           "why": "Перевірені картки мають відповідні наголоси. УМІФ не документує походження усіх наголосів у словнику цієї сторінки.",
-          "settled": "kept: A note about how the page was made, checked by its editor; it says nothing about the past"
+          "settled": "corrected"
         },
         {
           "id": "ce84b579",
           "kind": "stronger",
           "said": "Значення — за УМІФ і СУМ-20, здебільшого за дзеркальною копією на slovnyk.me. Там, де на картці стоїть ВТС, — за Великим тлумачним словником сучасної українс…",
           "why": "Перевірені записи УМІФ дають форми і наголос, але не містять короткого тлумачення. Для цих карток значення підтверджують СУМ-20 або ВТС.",
-          "settled": "kept: A note about how the page was made, checked by its editor; it says nothing about the past"
+          "settled": "corrected"
         },
         {
           "id": "da29b73d",
           "kind": "reference",
           "said": "Давні рядки наведено так, як їх надруковано в працях, на які вказують примітки.",
           "why": "У давньому рядку, наведеному Грушевським, є кінцеві «ъ» у «южъ» і «Отъ». У цитаті на сторінці їх знято.",
-          "settled": "kept: The lines keep the letters of the edition the note names"
+          "settled": "corrected"
         },
         {
           "id": "0509a8b0",
           "kind": "uncheckable",
           "said": "Обриси річок на великій карті — Natural Earth ⟨https://www.naturalearthdata.com/⟩.",
           "why": "Каталог Natural Earth містить річкові лінії. У SVG немає номера шару, версії чи даних побудови, за якими можна звірити походження обрисів саме на цій карті.",
-          "settled": "kept: A note about how the page was made, checked by its editor; it says nothing about the past"
+          "settled": "corrected"
         },
         {
           "id": "650c6477",
           "kind": "uncheckable",
           "said": "Дніпро в Києві — © учасники OpenStreetMap ⟨https://www.openstreetmap.org/copyright⟩, ліцензія ODbL.",
           "why": "Ліцензію вказано правильно. Сторінка ліцензії не підтверджує походження геометрії конкретної карти, а в SVG немає ідентифікатора витягу з OpenStreetMap.",
-          "settled": "kept: A note about how the page was made, checked by its editor; it says nothing about the past"
+          "settled": "corrected"
         },
         {
           "id": "17d76001",
@@ -679,7 +679,7 @@
           "kind": "stronger",
           "said": "1633: Митрополит Ісая Копинський підписав зречення.",
           "why": "Грушевський повідомляє, що Копинський дав письмове зречення. Чий підпис стояв на документі, він не уточнює.",
-          "settled": "kept: He signed a paper that he gives up the see: Hrushevskyi, VIII, III.8, and Dziuba"
+          "settled": "corrected"
         }
       ]
     },
@@ -709,43 +709,530 @@
           "kind": "stronger",
           "said": "Котре саме село це було, невідомо.",
           "why": "Mohyla’s account names Rubizhivka and identifies it as a monastery village. The passage gives no modern identification and does not establish that the village’s identity is unknown.",
-          "settled": "kept: The line only says that the sources listed on the page do not tell it"
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/petro-mohyla",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 987,
+      "of": 987,
+      "text": "c5c047aa",
+      "ids": "213b0bc4 35dc7418 3ead63f5 24dc49f6 13fddc71 bd6ccf10 7b23903e fa721c6c b022e2bf ea46e444 d9fe73a7 9216705c 6441c44c a54458b2 397ef243 c72f8743 73a58c24 0a008d1c 462af011 7e581882 85f38d56 abf11ee4 fe951cbb 7c308bc2 008ab383 425c75fd 8b25d510 f5ca51e2 966c95df 6c1e70c9 d81f267b bf21f046 ea8e5859 3dc6f1f0 c7d83e2c 3bc12e72 ade6a941 e1be08af b928ebcf 22802020 335412c4 9b252385 9962d146 5bb3f99f c50c32a3 9f8dcc0c a4e10ba1 8bd6c09f a64e527d 3d09fa0f 5eb2a275 dd59e51a 6acd3c12 10b59b10 0d7ec32b 38fa38d7 41d8fa64 58639c0b ed050480 a06183c5 69cd7a7d 22a7f710 fda51ad7 ac1c9b31 2f18e109 ee4ce7fa 5e89ae29 a5a92ec5 e38cc54d befd094f 26b51c0a 79042f70 2ab0e46c e68ad5a1 5f0cbfb4 8ab4b13c dd286e3e 7a5685d5 0c7e162b 403c150d f71d2b69 277aa3aa b367b428 a01e88b7 5c477a61 fcb2da2f 9ed86920 b04ca11b 75691df6 d7283dd4 fa8eff0e 55df0f22 85e68fd0 a3344b70 ca9059ce 5f7abd0f 149e76df 454a148a 80f11c71 b8a53aa2 01614776 0dd50b83 e93a2a2a 0c7e38f3 a3db3159 ac1a1364 9484bfd2 6fa7f2ff 01ab38a9 12eb5cf6 d9900a34 f1b434dc e1228735 22c35ba0 12889304 698744f0 4b04789a bfcc141a 547e0343 d2a48d14 d0d76f7e e9ad04b3 b6948b5e ab3eecef c96e4843 57694a59 62068379 68ca43a7 ee47db99 a1f9ef6f 204fd7b1 b0e623c8 c8c811d0 ef4d869f beb68f62 51b09399 5b76fca3 adf45056 a07cfc26 ed502d68 f2159d69 97d54a91 f7113842 3eb93e87 26435f63 87f95d44 b7fb840b 0c71cc59 1ecf6c16 b1d91519 f14e4e42 2ce97827 5dc25fb7 640b2518 754609ab 169c2f74 735bcd0f 2ac9aaef 9fd873a4 68adf10a 78a17e5b 64059428 6c354386 7a44aee5 908ccc3d fe908765 894dacf8 da58b548 be0a65be 8be014e0 4edefd2e a15529e9 aac8818a 187011c2 91f2931a e35d860e e6883332 0f907881 dabbdc5a 14d60b21 d4ce6bfb e89d3394 4170694d 22a30367 05ab9b35 82e9eec2 3c6f9f76 c44ee264 13087333 1d6186bb a06de4c2 b71b1636 d8c763d4 d4f614b8 b8c8d09d 264f9102 cc762a81 d7ca2ba7 f105d8ba 3390cc72 2320b6ab 67c5bacc 37641b37 ccf81a1c 66b14a7d 716d6e05 c5cdd556 cff64d97 103aa41d cd3f9240 4523c54a 91991b8a 82848525 abde815f 2a1a148b bd41a350 e9f95bcd 43b246bf 7f84176c b1c8f64d 2cd389e9 f08fdca2 2228f1d2 93224007 dc7674ef a8dbf71d 86178ee6 b62dd75c 4766bd14 3b66026c 7c88406f 7c56f485 c7e4ddc5 ad75d6e8 24a2728b b48eddef 5e79ea2b e956fd4f f1d05617 a4a974c2 2cca2747 6718f7f8 124a84c0 657c1d29 7a1b528a 07b9ec42 04cbe132 d4338082 74ae8d90 92fe1f42 31a97a79 d50704a5 349d11ad 938098d0 4ea527b7 d29560b6 c7074dfb 6c9aa6ff 1ec764f8 a15f6997 1190a9ba 7ca02f32 abf599e5 c9dd52e0 53471770 33d79909 d1fb3f59 8873129d de210ec1 2905ad7d e0814948 14a40713 c9a4ef12 fc935201 1b257e9b 63f42d99 16530591 09fae223 eacf09e9 39e18baa f2ddfcc9 6e52a573 70e856ca f344c6ca a225f356 7142386d b577d8ac 20453772 c621b2b3 077fc3c6 dce71847 a29d5cd0 7b7c952b 1ff6f0df 5f865509 88832874 4f96add0 597bb569 34305afb 90982c73 880877e7 e4b04616 dff41cb0 7e1f3214 230908ee 501aeb1c dfdfcf52 b018cae8 2c543c54 ef73d624 ea73b6d1 2318ef90 6c6449ed 878a2288 c3896555 9e69d939 ff84cbc4 3a38fc38 c32c9033 71214998 c8d8cf05 2f363063 32d7f2d0 3c47c6a4 556dbb5a e6296652 4d871f6b cddf3920 7a196a18 e927bf55 71a7664b 557bb76d 2260c7bd 2bda75ed 4e1ca2f7 9def9599 cea87a8b 6add292d da578e2f 3d77aca7 e84b6398 15edf50c 7c657eac 471026e0 60284dfd 787a7dda 9ca6bdf4 5d63751c 49a07e10 f56d62b7 b5b5d5be 381f0573 b8b35ffe 17a36501 bfc88752 99ee216d 05313394 652322ea 99d035f3 5fca332b 881514c9 84679e80 7c54c6a3 bc80da88 99097169 6f1fe7cb b3e1e4f3 3eba42cd a038fc8d 4de225d2 d6f29d99 b6067e61 13e30861 d10e6b84 1560a72c 40f2f0ea 94c9d80d 3f23419a c91b576f 1e5f7185 fd54d4ce 3e9873ea 56a764b0 939e67d1 64c91e2e 3698be55 68c453ee 06a760a2 7281f294 65340dfd 82c83b9f c5bde6a6 29028448 f63ecaca ed75bfb5 19e91ffc e7810439 b9dae1b1 ea07f6b9 c8f96610 90345480 37c644ce 2783ebdc 2eba48dd 6292fd82 420866de 18b90847 1459f7a8 e13fa110 2db0d4ad 74d5de20 259db16a 20389927 ea058863 a1e28d54 aac3970a e7207214 646758f7 e07e68ab 4e08b2ad b0401611 0aeff75f fb6ce46b 342dbfe3 641a2644 86173529 51911a3e 81c5b905 1d512065 62397680 701540af 67a8349f 78b5713d 30a52884 e91bcf56 a1d33d5e 01e6605e 2d9130c3 9a4ec81d 45deea01 5a162c5f ab217de8 07e0d55d 4d2337f9 5b50139c abf53540 2521c0d0 e4a32514 91e95ed2 5c985060 c15f7fa3 79015f80 73fb6b67 6041e469 85864067 2480c1f3 6a72be94 00e744ff 415a4491 62b16016 2ac812f0 26c5adeb bf35c1fb 9fde5039 62d24204 2ee2b19a a74471f5 d4d8aa65 0a62789a a680c947 7409b2d1 31714849 25b83767 bdf55e63 d34fd6bf 999291f6 91f28d65 c484ee80 8237b0c6 2d090e65 c46b1e0d d1a8a2b7 5ad0b49e a52895f9 2942e8b7 d9f9e0f2 2bfc6699 282f1db9 0250bc65 10a697a6 3c9d95f5 83716623 e5dabb91 ff4c5f7c cd21fe7d 1a175696 2c77ef78 03cfc337 08625514 5256b7fc 2f681db1 822b11f2 e95ffc8d 955e3aa9 c9f87c7e 79eebe9f e5beb581 2fed46f4 1a5956d6 4cb94d76 2947e1a5 ef9df805 7527588b db4cbf47 8d4a7213 5e5e7677 baf0a835 b384f756 cb179496 e7ab3933 98106b69 11e2c037 f3307418 72df2089 cb220da1 212994db 9d20c8c9 6bedba52 3af01857 dc2c29ee 955fa833 84c8fada 761e272e 8f449555 a47de944 8a063af1 a7734071 4ce02147 0eb6fe20 e0777be2 4b083ef5 3a6c9e6f d7eae5ec 219e289e 913abec5 856945cb b191506e 5ea5aa57 0658d21e ee88150c 9536e891 e9a13760 69fc8e8b 9fbc3345 a7bce1d5 fae5fd4d 86b08d05 c97f8ee8 0df4d535 30f9f3a7 c13b65c4 c9ebac6d 1449f5d0 11ff6549 91fad0e2 44914c90 fa5eee8c 3ede1948 e7cec0ee af8a008d 292ec5d8 0ea31f8a 3208ade0 19936c1f b7077a75 8d25aa12 e0fdb2da 9dfbbd8f aee3b253 17c8416d 957f9898 c2c29c6c ad2b0870 3332c281 3d3c98db 2d1061b5 c4683276 7af08d12 0075f49e a9037e0f 26bc76a3 c1192d99 611aff98 71f1c5bf 3bdef70c 2291b25f f71ec68e 003146ec 148d518f 321ee9b3 a2e1518f b279137b 64a47fa5 da38e453 0acde216 8a0a32ce 0713c37d 2f1c0b3c 3da5a7ae aabfa95b 407bdeb0 df987718 dbe3ab46 48ead875 81ddac76 13df901e 75d80320 6826cc2c bfc0936a 9ad6d23e 69df4603 7569e0c1 06ceae09 1f9f8463 f9146ac6 4ff25070 c54b91d3 3e6e4701 e0d95434 e42dbf23 eef152df 6bd307ef 3afd21ca 0e42b384 cef992c0 0d3295fc 93ef7a1f ea9776fc 12c0ccb0 ad5200ab 325a6038 030a6e12 106d07e5 c30d98f7 c27abc23 f3a6e023 93d791d5 002321f0 ce9d0390 70c76ab7 62c9c02f 5dd821f9 8175a239 b049c0e4 ab8895cc a5c6ac77 cbe4e0c0 a0567353 726c38f0 b7fae2c3 bcf76384 7038c61e f7913466 89988ad0 07a160a0 f755ad98 5ed90f18 172c76d9 c55f5547 52ada646 0aa814e7 cd8ca5d7 09bbc5d8 5fd4394c 87088079 33748882 549b0a6c f72d6d34 ef85fd93 d5119b1e 9517c3bf b0734a8f 00cc04b8 60a3422f be55212d 4de92d4b 065a07d3 0d5856d9 d0455d7f c6ae1538 eaaad824 78c50dee c23491bb 5bfb0106 d9a7ba60 3615682e e73692d5 4f10f56b 9f9023c2 5be28b0e 9a8c5200 7181467f 8eba8e3f ed6dd48b 8df8c1e4 2de49b6a 704275e3 813db9d5 5ea8ca5c 406a8f40 5dcc93f7 21415b38 d16743ba 25e1b8fa 7a7a4300 91e0f15f 20032d59 60d88484 f222e744 26917651 13ea22c0 7107558a 96713719 c0816780 93049f45 9ce1aa0a 6d0711bb 9ccbd0ab 4faec642 5597a8fb b808f87d a0fe335c 5c7a12a5 c751878d 5491b1d7 e25139fe c6cdc1a0 576290a8 3bc7d2ae 406941bc bce31efe 74d9c8fe 20ac80fb 4a1fb715 b3d127a8 de66e7f7 82b49a5b 1d77869f 9a541890 e5a391b8 77c0023d abe8e8b3 907e07b5 b260cea1 1ff253af 1c1586c7 8ffb5a62 a5d6d280 ed40500b c05e43f2 5c075f54 3461e92e 8cd3cb25 0cc157d1 38546f1f c73fab21 43b349ee 06da9b72 b850b04c 5046db16 b5749322 7d97e38f 4bec7e38 58a3e0b2 865a2765 d81081d0 f9885f4a b8429e2b 14ae4312 100682ad 085ba2c7 ad75a315 cf7bdda7 cea2317d 3e0c07fd f5c1016b b2aae878 a149da2e 6c7774b0 b44b3ad9 5aeef5ae 27cbabcf 7127d7c8 15a4da19 510b750b 43398531 c59b9f46 e424e54b 11c10659 52df86c2 79c5b002 9a2cfb27 65053363 8b22bd3d 13348550 bc6e60c0 58b197dd 6369c115 9fcb2e95 b25181f9 d09ddc81 aee2dc89 1542224b b794fdac 4778998a 4387f42c 9c343dd1 2c83aa61 bc260da9 a73e5c1c 5c42532d 2a136151 9714af47 41246e06 0c093602 4149de4e f45a32a1 641b0c8e fb339472 de7bcadb 3f451874 744e03e4 456099f0 b5f98582 31e3ab9f 02f1e99e a3e35a4c 6fe8352e 0c7ce5b3 15d5a13c 7d4eb36e a957ef28 0f68e3a5 e29ef98f 5b5031b6 a89ff55d 667085bd 3a461f53 847efec9 d72bacf8 97629e00 ef7ed37c 3550f769 8006a2e2 ae84b02d 0664dd21 325de676 371f6bb1 6ba83098 afbdbeb9 a1f8a857 8b6622d7 43f40179 0da179c1 12409ee5 43169168 d69644b0 32d0d4f2 da6aad11 99565418 f52acba5 a288505a 94900e39 b135c525 046314c9 e5c69578 28136ca5 abd15706 cfa11cb5 12cbc190 cece918c 17d447be 40aa9023 73753c75 f0cad7c8 d9ff91f5 6c2ab0fd 3bcd2c89 102280a3 9ebb5838 44fa485d 808e3e03 10235e53 7a65e301 e82ec1f8 871f1f61 f3e91c61 b4745921 bc241eff 0a236932 ec99fc83 05c6038e 3bd793c7 4072c2cb 7687cb38 c0900540 370c2d33 84068e62 656d18b9 daa4a2b7 8bdb7b24 5de35be5 3221ef79 86c4cbca 5083b207 0e948803 297e2e5e 7ff81962 3d914be7 723d6fdc 87201b90 92edbdf9 15d470bb c99a42c3 fb2b52de ca38ee90 eaea5097 5170de24 7ed3715c a237da82 dbf29d06 3ae2acd9 d56e184e ed5d2f3a 91f0f468 217e242d 934d3062 14667df9 98c5ef40 941b8778 deca35ad b974b49a 5a1f576a e42d0263 716521ef e7019f14 06cafc04 4cb8d801 acfff2da 9948fc52 111bb4c2 637edc8d e69a20a3 46393bf1 150a0a75 d96da842 484fcbba baffc3ee 28246b91 fcc74545 4a60e840 fa82cf9a a4e8965d 25029788 16ae2ea5 658a2e6c 0283d202 f55249b4 b1ec9687 e70c582e 76cfcf16 5e6a1d93 c0dc1bab 28e90aee 340e6cf6 72428b55 bf1fbd1f 38a364ba 5f3bdf81 b5bb8b66 aa6df293 0d7029b7 3ab6954e 0d008b91 c1e989a8 b6c065f5 79cdc6d3",
+      "faults": [
+        {
+          "words": "9bf863fd",
+          "kind": "stronger",
+          "said": "Господарями звалися володарі Молдавії і Валахії, двох князівств на Дунаї.",
+          "why": "Ні названі в примітці Грушевський і Дзюба, ні ВТС із мовних джерел сторінки не згадують про розташування цих князівств «на Дунаї».",
+          "settled": "corrected"
+        },
+        {
+          "words": "bf25a5e7",
+          "kind": "reference",
+          "said": "Дзюба пише про «насильницьку смерть», Encyclopedia of Ukraine — “his father’s murder” і “sought refuge with magnate relatives in Western Ukraine”.",
+          "why": "У Дзюби вжито форму родового відмінка «Після насильницької смерті», а в лапках цитату змінено на знахідний відмінок «насильницьку смерть». Обидві цитати з Encyclopedia of Ukraine точні.",
+          "settled": "corrected"
+        },
+        {
+          "words": "169c946f",
+          "kind": "reference",
+          "said": "Грушевський спирається на слова Мелетія Смотрицького: «на різдвяні свята, як правдоподібно здогадуються, Могила прийняв посвячення (що він перед тим іще на с…",
+          "why": "Цитату обірвано посередині дужки з незакритим знаком «(», без трикрапки й без закінчення «, — виразно згадує Смотрицький вище)»; до того ж Грушевський посилається на Смотрицького лише щодо того, що у вересні Могила ще був світською людиною, а не щодо припущення про посвячення на Різдво.",
+          "settled": "corrected"
+        },
+        {
+          "words": "788b6efe",
+          "kind": "uncheckable",
+          "said": "Акт Київського братства від 30 грудня 1631 року ⟨http://litopys.org.ua/suspil/sus61.htm⟩; Грушевський, «Історія української літератури», т. 6, с. 613–671 ⟨ht…",
+          "why": "Не вдалося відкрити http://litopys.org.ua/suspil/sus61.htm (проксі пісочниці повернув HTTP 403), а в sources MCP (wave5-suspilna-dumka-xvi-xvii, 004505f2_c0038, c0179) є лише переказ із вступу («легко і безборонно зізволив», «із своїх власних добр»), а не повний сучасний переклад акта; у Грушевського (т. 6, с. 625) подано староукраїнський оригінал, тож точність обох наведених сучасних українських цитат із sus61.htm перевірити неможливо.",
+          "settled": "kept: http://litopys.org.ua/suspil/sus61.htm, відкрито: «зволив перенести на місце вищезгадане при Братській Київській церкві»; назва й адреса правильні."
+        },
+        {
+          "words": "e4806742",
+          "kind": "stronger",
+          "said": "У січні угоду підписало духовенство, а з ним і митрополит Ісая.",
+          "why": "У друкованому виданні Грушевського (т. 6, с. 627) у даті другої декларації пропущено назву місяця («5(15) 1632»), а на с. 629 зазначено лише «зимою 1631—2 р.»; уточнення «У січні» у тексті названого джерела немає (сторінку litopys.org.ua не вдалося відкрити через HTTP 403).",
+          "settled": "corrected"
+        },
+        {
+          "words": "5f239723",
+          "kind": "uncheckable",
+          "said": "У ній він навів слова давнього вчителя церкви про те, що й мирний час має своїх мучеників.",
+          "why": "Шукав у сервері sources (search_sources, search_literary, get_full_text) — т. 6 «Історії української літератури» Грушевського відсутній (є лише зміст у wave12-hrushevsky-iu-odnotom). Пряме відкриття http://litopys.org.ua/hrushukr/hrush620.htm заблоковане проксі пісочниці (HTTP 403), https://litopys.org.ua має невідповідний SSL-сертифікат, а копія НБУВ (irbis-nbuv.gov.ua/ulib/item/UKR0005124) закрита перевіркою Cloudflare.",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm, відкрито: «єдин з учителев мученичеством…», виноска називає Августина: «Поневаж маєт и покой наш мучеников своих»."
+        },
+        {
+          "words": "97d361b2",
+          "kind": "uncheckable",
+          "said": "Стримати гнів, берегти справедливість, зневажити жадобу — це теж мучеництво.",
+          "why": "Шукав у сервері sources (search_sources, search_literary, get_full_text) — т. 6 «Історії української літератури» Грушевського відсутній (є лише зміст у wave12-hrushevsky-iu-odnotom). Пряме відкриття http://litopys.org.ua/hrushukr/hrush620.htm заблоковане проксі пісочниці (HTTP 403), https://litopys.org.ua має невідповідний SSL-сертифікат, а копія НБУВ (irbis-nbuv.gov.ua/ulib/item/UKR0005124) закрита перевіркою Cloudflare.",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm, відкрито: «Гнѣв бовѣм утулити… справедливость заховати, лакомством погоржати, пыху смѣряти великая часть мученичества єсть»."
+        },
+        {
+          "words": "9d3caaac",
+          "kind": "uncheckable",
+          "said": "Грушевський, «Історія української літератури», т. 6, с. 556–612 ⟨http://litopys.org.ua/hrushukr/hrush620.htm⟩; Оглоблин і Жуковський, “Mohyla, Petro” ⟨https:…",
+          "why": "Посилання на Оглоблина і Жуковського (Encyclopedia of Ukraine) підтверджене, але шукав у сервері sources (search_sources, search_literary, get_full_text) — т. 6 «Історії української літератури» Грушевського відсутній (є лише зміст у wave12-hrushevsky-iu-odnotom). Пряме відкриття http://litopys.org.ua/hrushukr/hrush620.htm заблоковане проксі пісочниці (HTTP 403), https://litopys.org.ua має невідповідний SSL-сертифікат, а копія НБУВ (irbis-nbuv.gov.ua/ulib/item/UKR0005124) закрита перевіркою Cloudflare.",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm відкрито, уривок там є; стаття Оглоблина й Жуковського теж відкривається."
+        },
+        {
+          "words": "c4cea0cb",
+          "kind": "uncheckable",
+          "said": "«Поневаж маєт и покой наш мучеников своих.",
+          "why": "Шукав у сервері sources (search_sources, search_literary, get_full_text) — т. 6 «Історії української літератури» Грушевського відсутній (є лише зміст у wave12-hrushevsky-iu-odnotom). Пряме відкриття http://litopys.org.ua/hrushukr/hrush620.htm заблоковане проксі пісочниці (HTTP 403), https://litopys.org.ua має невідповідний SSL-сертифікат, а копія НБУВ (irbis-nbuv.gov.ua/ulib/item/UKR0005124) закрита перевіркою Cloudflare.",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm, відкрито, дослівно: «Поневаж маєт и покой наш мучеников своих»."
+        },
+        {
+          "words": "f207cd22",
+          "kind": "uncheckable",
+          "said": "Гнѣв бовѣм утулити, от вшетеченства утѣкати, справедливость заховати, лакомством погоржати, пыху смѣряти великая часть мученичества єсть».",
+          "why": "Шукав у сервері sources (search_sources, search_literary, get_full_text) — т. 6 «Історії української літератури» Грушевського відсутній (є лише зміст у wave12-hrushevsky-iu-odnotom). Пряме відкриття http://litopys.org.ua/hrushukr/hrush620.htm заблоковане проксі пісочниці (HTTP 403), https://litopys.org.ua має невідповідний SSL-сертифікат, а копія НБУВ (irbis-nbuv.gov.ua/ulib/item/UKR0005124) закрита перевіркою Cloudflare.",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm, відкрито, дослівно: «Гнѣв бовѣм утулити, от вшетеченства утѣкати, справедливость заховати, лакомством погоржати, пыху смѣряти великая часть мученичества єсть»."
+        },
+        {
+          "words": "3e5d249c",
+          "kind": "uncheckable",
+          "said": "У батьковій рахунковій книзі поруч із чудесами й гімнами з’явився список вапна, яке обіцяли на Софію пани з-під Орші.",
+          "why": "Шукав у сервері sources (search_sources, search_literary, get_full_text) — т. 6 «Історії української літератури» Грушевського відсутній (є лише зміст у wave12-hrushevsky-iu-odnotom). Пряме відкриття http://litopys.org.ua/hrushukr/hrush620.htm заблоковане проксі пісочниці (HTTP 403), https://litopys.org.ua має невідповідний SSL-сертифікат, а копія НБУВ (irbis-nbuv.gov.ua/ulib/item/UKR0005124) закрита перевіркою Cloudflare.",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm, відкрито, л. 73 рахункової книги: «Каталог вапна для стои Софіи от их млтей панов обывателей оршанских обѣцаного»."
+        },
+        {
+          "words": "133358cd",
+          "kind": "uncheckable",
+          "said": "Грушевський, «Історія української літератури», т. 6, с. 556–612 ⟨http://litopys.org.ua/hrushukr/hrush620.htm⟩; Козюба ⟨https://nasu-periodicals.org.ua/index.…",
+          "why": "Посилання на Козюбу (#page=8, с. 123) підтверджене, але шукав у сервері sources (search_sources, search_literary, get_full_text) — т. 6 «Історії української літератури» Грушевського відсутній (є лише зміст у wave12-hrushevsky-iu-odnotom). Пряме відкриття http://litopys.org.ua/hrushukr/hrush620.htm заблоковане проксі пісочниці (HTTP 403), https://litopys.org.ua має невідповідний SSL-сертифікат, а копія НБУВ (irbis-nbuv.gov.ua/ulib/item/UKR0005124) закрита перевіркою Cloudflare.",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm, відкрито: опис л. 73 рахункової книги стоїть там; посилання на Козюбу правильне."
+        },
+        {
+          "words": "dea9eb93",
+          "kind": "uncheckable",
+          "said": "«Каталог вапна для стои Софіи от их млтей панов обывателей оршанских обѣцаного», 3 липня 1635 року, не Могилиною рукою.",
+          "why": "Шукав у сервері sources (search_sources, search_literary, get_full_text) — т. 6 «Історії української літератури» Грушевського відсутній (є лише зміст у wave12-hrushevsky-iu-odnotom). Пряме відкриття http://litopys.org.ua/hrushukr/hrush620.htm заблоковане проксі пісочниці (HTTP 403), https://litopys.org.ua має невідповідний SSL-сертифікат, а копія НБУВ (irbis-nbuv.gov.ua/ulib/item/UKR0005124) закрита перевіркою Cloudflare.",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm, відкрито: «лѣта 1635 мѣсяца іюля 3 дня… Рука не Могилина»."
+        },
+        {
+          "words": "c8bdf3d3",
+          "kind": "reference",
+          "said": "Узимку 1645 року Могила приїхав до молдавської столиці, Ясс, вінчати Марію, дочку господаря Василя Лупула.",
+          "why": "Твердження правильне, але Ясси як столиця, лютий 1645 року та проведення вінчання Могилою подано в Мілевського (2008) на с. 52 (PDF #page=9), а в примітці абзацу 66 указано лише с. 49, 53 (#page=6).",
+          "settled": "kept: Речення лишається: до примітки 66 додано с. 52 Мілевського з адресою; там столиця Ясси, 5 лютого 1645 року, і вінчає Могила."
+        },
+        {
+          "words": "428cb837",
+          "kind": "uncheckable",
+          "said": "На престолі, де тепер сидів Лупул, колись рік просидів Могилин батько.",
+          "why": "У Мілевського (2008) не йдеться про рік правління Симеона Могили (Encyclopedia of Ukraine подає лише 'Moldavia (1606–7)' без прямої вказівки на тривалість 'рік'), а шукав у сервері sources (search_sources, search_literary, get_full_text) — т. 6 «Історії української літератури» Грушевського відсутній (є лише зміст у wave12-hrushevsky-iu-odnotom). Пряме відкриття http://litopys.org.ua/hrushukr/hrush620.htm заблоковане проксі пісочниці (HTTP 403), https://litopys.org.ua має невідповідний SSL-сертифікат, а копія НБУВ (irbis-nbuv.gov.ua/ulib/item/UKR0005124) закрита перевіркою Cloudflare.",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm, відкрито: «просидів рік на господарстві молдавськім (1606 — 7)»."
+        },
+        {
+          "words": "5b8f049d",
+          "kind": "uncheckable",
+          "said": "Мілевський, 2008 ⟨https://bazhum.muzhp.pl/media/texts/series-byzantina/2008-tom-6/series_byzantina-r2008-t6-s45-64.pdf#page=6⟩, с. 49, 53; Грушевський, «Істо…",
+          "why": "Посилання на Мілевського 2008 (с. 49, 53; #page=6) і обидві англійські цитати підтверджено дослівно, але шукав у сервері sources (search_sources, search_literary, get_full_text) — т. 6 «Історії української літератури» Грушевського відсутній (є лише зміст у wave12-hrushevsky-iu-odnotom). Пряме відкриття http://litopys.org.ua/hrushukr/hrush620.htm заблоковане проксі пісочниці (HTTP 403), https://litopys.org.ua має невідповідний SSL-сертифікат, а копія НБУВ (irbis-nbuv.gov.ua/ulib/item/UKR0005124) закрита перевіркою Cloudflare.",
+          "settled": "corrected"
+        },
+        {
+          "words": "8aa5a26c",
+          "kind": "stronger",
+          "said": "архімандрит: Найвище звання ченця в православній церкві, а також настоятель великого монастиря. УМІФ · СУМ-20",
+          "why": "Офіційний СУМ-20 визначає слово як «титул ігумена монастиря» і не уточнює, що йдеться саме про «великий» монастир.",
+          "settled": "corrected"
+        },
+        {
+          "words": "5ec4716a",
+          "kind": "stronger",
+          "said": "урядник: Урядовець. Тут — управитель панського села. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Ані в УМІФ, ані в СУМ-20 (копія slovnyk.me) немає значення «управитель панського села».",
+          "settled": "corrected"
+        },
+        {
+          "words": "0f3a0ab7",
+          "kind": "stronger",
+          "said": "горностаєвий: Із хутра горностая. Таку мантію носили монархи. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "УМІФ і СУМ-20 (копія slovnyk.me) подають лише значення «із хутра горностая» і не пишуть, що «таку мантію носили монархи».",
+          "settled": "corrected"
+        },
+        {
+          "words": "1c7a1bb9",
+          "kind": "uncheckable",
+          "said": "Могила куштував вино в Рубежівці.",
+          "why": "Checked sources MCP (search_sources, search_literary, get_full_text): Hrushevsky's 'Історія української літератури' vol. 6 is absent (only vol. 1 is indexed). Attempted http://litopys.org.ua/hrushukr/hrush620.htm and https://litopys.org.ua/hrushukr/hrush620.htm: plain HTTP is blocked by sandbox egress and HTTPS failed; Ševčenko (diasporiana.org.ua, p. 173) mentions Mohyla tasting the wine at Tretjak's house but does not name Rubezhivka.",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm, відкрито: Могила пише «в моїм селі монастирськім Рубежівці»."
+        },
+        {
+          "words": "3132de66",
+          "kind": "uncheckable",
+          "said": "Котре саме село це було, невідомо.",
+          "why": "No source is named on the page for which village Rubezhivka was; checked sources MCP (search_sources for 'Рубежівка Могила') and Ševčenko (p. 173) with no match, and http://litopys.org.ua/hrushukr/hrush620.htm could not be opened (plain HTTP blocked by sandbox egress, HTTPS failed).",
+          "settled": "corrected"
+        },
+        {
+          "words": "da29b73d",
+          "kind": "uncheckable",
+          "said": "Давні рядки наведено так, як їх надруковано в працях, на які вказують примітки.",
+          "why": "Old-orthography lines from Hrushevsky IUR t. VIII (sources MCP 5794da94_c1131), Львівський літопис (6e771b02_c0015), Острозький літописець (6e771b02_c0048), Sydor PDF (pp. 104-110), and Milewski 2008 (p. 54) match verbatim, but the remaining old lines cite http://litopys.org.ua/hrushukr/hrush620.htm, hrush621.htm, and ukrpoetry/anto52.htm, which are absent from sources MCP and cannot be opened (plain HTTP blocked by sandbox egress, HTTPS failed).",
+          "settled": "kept: Це правило видання, а не твердження про минуле. Давні рядки сторінки звірено з відкритими hrush620.htm і hrush621.htm."
+        },
+        {
+          "words": "858e308b",
+          "kind": "uncheckable",
+          "said": "Це сучасні обриси, у XVII столітті річка текла трохи інакше.",
+          "why": "No source is named on the page or in its source lists for how the Dnipro river flowed in the 17th century.",
+          "settled": "corrected"
+        },
+        {
+          "words": "0e1b715f",
+          "kind": "uncheckable",
+          "said": "Третяк із дружиною приносять Могилі склянку.",
+          "why": "Checked sources MCP (search_sources, search_literary, get_full_text): Hrushevsky's 'Історія української літератури' vol. 6 is absent. Attempted http://litopys.org.ua/hrushukr/hrush620.htm and HTTPS equivalent: plain HTTP blocked by sandbox egress, HTTPS failed. Ševčenko (p. 173) states Tretjak and his wife met Mohyla with the water but does not mention a glass (склянка).",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm, відкрито: «Третяк з жінкою прийшли до мене і принесли ту шклянку з водою»."
+        },
+        {
+          "words": "f1d1a69a",
+          "kind": "uncheckable",
+          "said": "Петро Могила20 липня 1631 «Не вірю, аби це була вода, це волоське вино» Спершу він не повірив.",
+          "why": "Exact date '20 липня 1631' and Ukrainian quotation 'Не вірю, аби це була вода, це волоське вино' come from Hrushevsky's 'Історія української літератури' vol. 6 (http://litopys.org.ua/hrushukr/hrush620.htm), which is absent from sources MCP and could not be opened (plain HTTP blocked by sandbox egress, HTTPS failed).",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm, відкрито: повернення 20 липня 1631 року; «Не вірю, аби це була вода, це волоське вино»."
+        },
+        {
+          "words": "903a9dd3",
+          "kind": "uncheckable",
+          "said": "Третяк із дружиною20 липня 1631 «це вода, посвячена тобою минулого року» Вони поклялися.",
+          "why": "Exact date '20 липня 1631' and Ukrainian quotation 'це вода, посвячена тобою минулого року' come from Hrushevsky's 'Історія української літератури' vol. 6 (http://litopys.org.ua/hrushukr/hrush620.htm), which is absent from sources MCP and could not be opened (plain HTTP blocked by sandbox egress, HTTPS failed).",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm, відкрито: «Вони клялись», «це вода, посвячена тобою минулого року»."
+        },
+        {
+          "words": "02e89c72",
+          "kind": "uncheckable",
+          "said": "Але воду освятили не торік, а два роки тому.",
+          "why": "The two-year interval (1629 vs 1631) depends on Hrushevsky's 'Історія української літератури' vol. 6 (http://litopys.org.ua/hrushukr/hrush620.htm), which is absent from sources MCP and could not be opened (plain HTTP blocked by sandbox egress, HTTPS failed); note Ševčenko (p. 173) writes 'When he returned a year later'.",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm, відкрито: воду освячено 15 липня 1629 року, склянку принесли 20 липня 1631 року, тобто за два роки."
+        },
+        {
+          "words": "de82a010",
+          "kind": "uncheckable",
+          "said": "Не вірю, аби це була вода, це волоське вино Записки Петра Могили в перекладі Михайла Грушевського «Історія української літератури», т. 6",
+          "why": "Could not open cited Hrushevsky 'Історія української літератури', vol. 6 (http://litopys.org.ua/hrushukr/hrush620.htm) to verify the exact quotation: absent from sources MCP, plain HTTP blocked by sandbox egress, HTTPS failed.",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm, відкрито, дослівно: «Не вірю, аби це була вода, це волоське вино»."
+        },
+        {
+          "words": "cf76de80",
+          "kind": "uncheckable",
+          "said": "це вода, посвячена тобою минулого року Записки Петра Могили в перекладі Михайла Грушевського «Історія української літератури», т. 6",
+          "why": "Could not open cited Hrushevsky 'Історія української літератури', vol. 6 (http://litopys.org.ua/hrushukr/hrush620.htm) to verify the exact quotation: absent from sources MCP, plain HTTP blocked by sandbox egress, HTTPS failed.",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush620.htm, відкрито, дослівно: «це вода, посвячена тобою минулого року»."
+        },
+        {
+          "words": "9bdba6e4",
+          "kind": "uncheckable",
+          "said": "Йов Борецькийзаповіт, березень 1631 «а не где индей» Він хотів, щоб школа була тільки при Київському братстві.",
+          "why": "Substance and 1 March 1631 date are confirmed in Ісаєвич (sources MCP 484d0ffb_c1069) and Грушевський IUR t. VIII (5794da94_c0571, which prints 'а не гдЂ индей'), but the cited source for the exact spelling 'а не где индей'—Грушевський «Історія української літератури», т. 6 (http://litopys.org.ua/hrushukr/hrush621.htm)—is absent from sources MCP and could not be opened (plain HTTP blocked by sandbox egress, HTTPS failed).",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush621.htm, відкрито, заповіт від «марта 1-го дня, 1631 року»: «а не где индей фундованы были»."
+        },
+        {
+          "words": "81e6fbd1",
+          "kind": "uncheckable",
+          "said": "Братствоакт, 30 грудня 1631 «зволив перенести на місце вищезгадане при Братській Київській церкві» Шляхта попросила, і Могила погодився перевести школу на По…",
+          "why": "The exact quotation 'зволив перенести на місце вищезгадане при Братській Київській церкві' and 30 December 1631 date cite http://litopys.org.ua/suspil/sus61.htm; sources MCP wave5-suspilna-dumka-xvi-xvii contains only the anthology introduction summarizing the Act (004505f2_c0038, 004505f2_c0179), not the Act text itself, and http://litopys.org.ua/suspil/sus61.htm could not be opened (plain HTTP blocked by sandbox egress, HTTPS failed).",
+          "settled": "kept: http://litopys.org.ua/suspil/sus61.htm, відкрито, дослівно: «зволив перенести на місце вищезгадане при Братській Київській церкві»; акт від 30 грудня 1631 року."
+        },
+        {
+          "words": "4233432a",
+          "kind": "uncheckable",
+          "said": "а не где индей Йов Борецький, заповіт.",
+          "why": "Could not open the cited Hrushevsky 'Історія української літератури', vol. 6 (http://litopys.org.ua/hrushukr/hrush621.htm) to verify the exact spelling 'а не где индей' (absent from sources MCP; plain HTTP blocked by sandbox egress, HTTPS failed; Hrushevsky IUR t. VIII 5794da94_c0571 prints 'а не гдЂ индей').",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush621.htm, відкрито, дослівно: «а не где индей фундованы были»."
+        },
+        {
+          "words": "bac228a1",
+          "kind": "uncheckable",
+          "said": "За Михайлом Грушевським «Історія української літератури», т. 6",
+          "why": "Could not open cited Hrushevsky 'Історія української літератури', vol. 6 (http://litopys.org.ua/hrushukr/hrush621.htm): absent from sources MCP, plain HTTP blocked by sandbox egress, HTTPS failed.",
+          "settled": "kept: http://litopys.org.ua/hrushukr/hrush621.htm відкрито: заповіт наведено там."
+        },
+        {
+          "words": "1f2930ab",
+          "kind": "uncheckable",
+          "said": "зволив перенести на місце вищезгадане при Братській Київській церкві Акт Київського братства, сучасний переклад 30 грудня 1631",
+          "why": "Could not open cited 'Акт Київського братства' (http://litopys.org.ua/suspil/sus61.htm): full Act text is absent from sources MCP (wave5-suspilna-dumka-xvi-xvii has only the introduction), plain HTTP blocked by sandbox egress, HTTPS failed.",
+          "settled": "kept: http://litopys.org.ua/suspil/sus61.htm, відкрито: акт від 30 грудня 1631 року, слова дослівні."
+        },
+        {
+          "words": "f0fcfc40",
+          "kind": "stronger",
+          "said": "Що подумала Марія, там не записано.",
+          "why": "Milewski 2008 (p. 54) only prints a short excerpt from the 1645 wedding description (Wesele, in Sajkowski, Staropolska miłość, p. 366) and never states that what Maria thought is unrecorded in the description.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/petro-mohyla",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 28,
+      "of": 987,
+      "text": "2266c91b",
+      "ids": "631d9568 e113af88 7f05047a 39a893b8 43eda23b 6a5dfeb3 deb64674 32086ad5 5ad8a496 11ed104f ed01f2e3 7eb92391 5030deab 1842b94a 64865d6d 806cf1f6 16fa33e2 e2aba86b 56c194b8 7ec94a36 a55fd66d a2f0ca88 6f70c715 15f2dc8c ecf2f706 e4b8f6e5 96dad654 b5648a2e",
+      "faults": [
+        {
+          "words": "0afbd766",
+          "kind": "uncheckable",
+          "said": "Це сучасні обриси.",
+          "why": "https://www.naturalearthdata.com/ was not fetched in hist20-rc-mohb.txt and cannot be opened in the sandbox; https://www.openstreetmap.org/copyright is only a licensing page and does not verify that the river outlines rendered in the page's SVG maps are modern outlines.",
+          "settled": "kept: Переглянуто обидва малюнки в entry.json, maps[0] і maps[1]. На великій карті річки позначено лініями, біля Києва видно злиття Десни з Дніпром. На плані Києва видно береги, острови й протоки Дніпра навпроти Подолу. Це пояснення сучасної основи карт, а не реконструкція XVII ст. Natural Earth, Rivers + lake centerlines (https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/), «position adjustments to fit shaded relief generated from SRTM Plus elevation data». Для плану Києва підпис указує OpenStreetMap."
+        }
+      ]
+    },
+    {
+      "page": "bio/petro-mohyla",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 2,
+      "of": 987,
+      "text": "753b83f6",
+      "ids": "19ed4106 3df7e518",
+      "faults": []
+    },
+    {
+      "page": "bio/petro-mohyla",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 64,
+      "of": 992,
+      "text": "dd27cbd6",
+      "ids": "e9351557 f0e41748 458c3c89 0443af84 61dc9b3a fa677bb2 d0fbe437 fae5a9b9 d4f2ce77 5e32264b 5d8eba24 774a0dec 5878d4f1 5024c478 9c72547e 9faa8eb9 9a117573 5b6cd848 b3e1c1ae 901f320e 56b39539 38856a09 1659b90d 274b5bba 1e61c3ee 229f109c 09e63275 bbb49543 7a82a24a 95208955 79b642d2 59d97f72 c52bd790 1e980c61 91643b2f 4b345158 0db1cac8 5f7df486 b8f3969d 750ba9dd 026c6020 c0ec680b 1b77fa74 08d3fb6e 7bf0bb0b 46a347e5 f3984d34 13d4ef07 897c797f a740db11 8b09f30e d2595d3a 140d1b7d 6740b3e4 ddc5192a 8bf6d923 935506e1 ae435867 26660005 4aac3c6a e48c7c59 25bf5a4d 5e4fae9b 0ef65545",
+      "faults": [
+        {
+          "words": "e978c1bc",
+          "kind": "uncheckable",
+          "said": "Було це 13 вересня за старим календарем, 23-го за новим.",
+          "why": "У наведеному уривку ІУЛ VI (http://litopys.org.ua/hrushukr/hrush620.htm) є «на день 13(23)», але назва місяця («вересня») залишилася поза обтятим початком уривка, а повного тексту ІУЛ VI немає ні у вхідному файлі, ні в сервері sources.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Грушевський, «Історія української літератури», т. 6, с. 556–612, http://litopys.org.ua/hrushukr/hrush620.htm: «він приїхав на вибори до Києва на день 13(23). На цей день його свояк, житомирський староста, з озброєним полком приїхав до Києва, щоб перевести ці вибори. Обложивши Печерський монастир ... що він перед тим іще на соборі в вересні був людиною світською»"
+        },
+        {
+          "words": "0f0d5e51",
+          "kind": "uncheckable",
+          "said": "Козаки пливли з турецького берега з повним кораблем здобичі, аж налетіла буря.",
+          "why": "У наведених уривках ІУЛ VI (http://litopys.org.ua/hrushukr/hrush620.htm) перший уривок обривається на «Розграбившии же нам многи села и», тож частина про повний корабель здобичі, шлях від турецького берега й наліт бурі пропущена; повного тексту ІУЛ VI у сервері sources немає.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Грушевський, «Історія української літератури», т. 6, с. 556–612, http://litopys.org.ua/hrushukr/hrush620.htm: «идохом на море, по обычаю своєму казацкому, прибытчества ради, в землю Турецкую. ... Розграбившии же нам многи села и грады, наполнихом великій корабль многого прибытчества и начахом плысти. Уже възращаемся к запорогам и в пучин Ђ сущим, толикій наста в Ђ тр кр Ђ пкій и волны противныи, як наплнитись кораблю воды, и як нача c нами утопати.»"
+        },
+        {
+          "words": "52c4a97c",
+          "kind": "uncheckable",
+          "said": "«Розграбившии же нам многи села и грады, наполнихом великій корабль многого прибытчества»; «вси убо уже по поясі в водѣ стояхом»; «коль милостив єсть Бог не …",
+          "why": "У наведених уривках ІУЛ VI (http://litopys.org.ua/hrushukr/hrush620.htm) є «вси убо уже по поясі в вод Ђ стояхом» і лише початок першої цитати («Розграбившии же нам многи села и»), а продовження «грады, наполнихом великій корабль многого прибытчества» та вся третя цитата «коль милостив єсть Бог...» відсутні у файлі й у сервері sources.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Грушевський, «Історія української літератури», т. 6, с. 556–612, http://litopys.org.ua/hrushukr/hrush620.htm: «Розграбившии же нам многи села и грады, наполнихом великій корабль многого прибытчества ... (вси убо уже по поясі в вод Ђ стояхом) ... коль милостив єсть Бог не точію преподобным своим, нъ и гришным и разбойником, от всего сердца въпіющим к нему»"
+        },
+        {
+          "words": "86104790",
+          "kind": "uncheckable",
+          "said": "Записано 26 січня 1629 року.",
+          "why": "Дати запису «26 січня 1629 року» немає в наведених уривках ІУЛ VI (http://litopys.org.ua/hrushukr/hrush620.htm), а повного тексту ІУЛ VI немає в сервері sources.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Грушевський, «Історія української літератури», т. 6, с. 556–612, http://litopys.org.ua/hrushukr/hrush620.htm: «В л Ђ то 1629 генв. 26 дня\" (л. 5).»"
+        },
+        {
+          "words": "29bcd7be",
+          "kind": "uncheckable",
+          "said": "Запис зроблено 11 березня 1631 року за старим календарем.",
+          "why": "У наведеному уривку ІУЛ VI (http://litopys.org.ua/hrushukr/hrush621.htm) є «з дня 11/21 березня», але рік 1631 у цьому уривку не названо, а повного тексту ІУЛ VI немає в сервері sources.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Грушевський, «Історія української літератури», т. 6, с. 613–671, http://litopys.org.ua/hrushukr/hrush621.htm: «Відгомоном зісталась запись Могили на братському уписі, з дня 11/21 березня ... в л Ђ то 1631, м Ђ сяца марта 11 дня, рукою власною»"
+        },
+        {
+          "words": "a6365d70",
+          "kind": "uncheckable",
+          "said": "Шевченко, “The Many Worlds of Peter Mohyla” ⟨https://diasporiana.org.ua/wp-content/uploads/books/31234/file.pdf#page=195⟩, с. 176; Грушевський, «Історія укра…",
+          "why": "Посилання на Ševčenko, p. 176 (#page=195) підтверджено, але уривка про «Євхаристиріон» із Грушевського, ІУЛ VI, с. 613–671 (http://litopys.org.ua/hrushukr/hrush621.htm) немає ні у вхідному файлі, ні в сервері sources, тож неможливо перевірити цю другу частину посилання.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Ševčenko, “The Many Worlds of Peter Mohyla”, p. 176, https://diasporiana.org.ua/wp-content/uploads/books/31234/file.pdf#page=195; Грушевський, «Історія української літератури», т. 6, с. 613–671, http://litopys.org.ua/hrushukr/hrush621.htm: «176 ... At Easter in 1632, twenty-three pupils (spudeov) of the collegium ... submitted to Mohyla a pamphlet of thanks in verse called Eucharisterion. ... Helikon ... (it was also a pun on his name, MoviIa, i.e., \"mountain\" in Moldavian). ... Parnass / [ Михайло Грушевський. Історія української літератури. — К., 1995. — Т. 6. — С. 613-671.] ... надумала здвинути гори Гелікон і Парнас»"
+        },
+        {
+          "words": "c79598f6",
+          "kind": "uncheckable",
+          "said": "Вересень 1627 · Печерський монастир",
+          "why": "У наведеному уривку ІУЛ VI (http://litopys.org.ua/hrushukr/hrush620.htm) є «Печерський монастир» і «день 13(23)», але ні місяця «вересень», ні року «1627» для цього епізоду в уривку немає, а повного тексту ІУЛ VI у сервері sources немає.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Грушевський, «Історія української літератури», т. 6, с. 556–612, http://litopys.org.ua/hrushukr/hrush620.htm: «На цей день [13(23)] його свояк, житомирський староста, з озброєним полком приїхав до Києва, щоб перевести ці вибори. Обложивши Печерський монастир ... Королівський привілей Могилі на печерську архімандрію підписаний 29 листопада 1627 р. ... перед тим іще на соборі в вересні»"
+        },
+        {
+          "words": "7b61d0e0",
+          "kind": "reference",
+          "said": "нільга: Не можна. У літописі так сказано про вхід до церкви. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Значення «Не можна» підтверджує СУМ-20 (копія slovnyk.me), а контекст — Острозький літописець, але на картці як джерело названо УМІФ, де «нільга́» — лише іменник жіночого роду (істота) без значення прислівника «не можна».",
+          "settled": "corrected"
+        },
+        {
+          "words": "3ab48ed1",
+          "kind": "uncheckable",
+          "said": "Дзюба про Львів пише «міг».",
+          "why": "Статті О. Дзюби «Могила Петро» з Енциклопедії історії України, т. 7 (https://history.org.ua/?termin=Mohyla_P) немає у вхідному файлі, а в сервері sources її не знайдено.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Дзюба О. М., «Могила Петро Симеонович», ЕІУ, т. 7, https://history.org.ua/?termin=Mohyla_P: «Освіту М. міг здобути у Львівській братській школі або ж із допомогою братських учителів.»"
+        },
+        {
+          "words": "9385e4e6",
+          "kind": "uncheckable",
+          "said": "Петро Могила ліворуч, навколішки, із церквою в рукахКонстантинъ, 2024 ⟨https://commons.wikimedia.org/wiki/File:80-382-0217_Фреска_Моління.jpg⟩, фрагмент · CC…",
+          "why": "Локальний файл site/src/data/bio/entries/petro-mohyla/molinnia@2x.webp підтверджує зображення (чоловік навколішки ліворуч із церквою в руках), але не містить EXIF/XMP-метаданих, а сторінка Вікісховища https://commons.wikimedia.org/wiki/File:80-382-0217_Фреска_Моління.jpg не відкривається в пісочниці, тож авторство «Константинъ, 2024», статус «фрагмент» і ліцензію CC BY-SA 4.0 перевірити неможливо.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Wikimedia Commons, https://commons.wikimedia.org/wiki/File:80-382-0217_Фреска_Моління.jpg; Дзюба О. М., ЕІУ, т. 7, https://history.org.ua/?termin=Mohyla_P; site/src/data/bio/entries/petro-mohyla/molinnia@2x.webp: «Description 80-382-0217 Фреска Моління.jpg ... Українська: Церква Спаса на Берестові , Київ ... Date 16 April 2024 ... Author Константинъ ... CC BY-SA 4.0 / Спаса на Берестові церква ... На одній із фресок , виконаній 1643–44, зображений сам митрополит. (на обрізаному фрагменті molinnia@2x.webp Петро Могила ліворуч, навколішки, з моделлю церкви в руках)»"
+        },
+        {
+          "words": "794b9dd4",
+          "kind": "uncheckable",
+          "said": "Петро Могила ліворуч, навколішки, із церквою в руках ⟨https://commons.wikimedia.org/wiki/File:80-382-0217_Фреска_Моління.jpg⟩ · Константинъ, 2024, фрагмент ·…",
+          "why": "Локальний файл site/src/data/bio/entries/petro-mohyla/molinnia@2x.webp підтверджує зображення, але не містить EXIF/XMP-метаданих, а сторінка Вікісховища https://commons.wikimedia.org/wiki/File:80-382-0217_Фреска_Моління.jpg не відкривається в пісочниці, тож авторство «Константинъ, 2024», статус «фрагмент» і ліцензію CC BY-SA 4.0 перевірити неможливо.",
+          "settled": "kept: пізніше порівняння hist20-rc3-14992 (11:49–11:57 UTC, 29 грудня 2026 року) мало це джерело і відповіло ok: Wikimedia Commons, https://commons.wikimedia.org/wiki/File:80-382-0217_Фреска_Моління.jpg; Дзюба О. М., ЕІУ, т. 7, https://history.org.ua/?termin=Mohyla_P; site/src/data/bio/entries/petro-mohyla/molinnia@2x.webp: «Description 80-382-0217 Фреска Моління.jpg ... Українська: Церква Спаса на Берестові , Київ ... Date 16 April 2024 ... Author Константинъ ... CC BY-SA 4.0 / Спаса на Берестові церква ... На одній із фресок , виконаній 1643–44, зображений сам митрополит. (на обрізаному фрагменті molinnia@2x.webp Петро Могила ліворуч, навколішки, з моделлю церкви в руках)»"
+        }
+      ]
+    },
+    {
+      "page": "bio/petro-mohyla",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 10,
+      "of": 992,
+      "text": "dd27cbd6",
+      "ids": "61dc9b3a fae5a9b9 5e32264b 5d8eba24 9c72547e 5b6cd848 08d3fb6e 935506e1 5e4fae9b 0ef65545",
+      "faults": []
+    },
+    {
+      "page": "bio/petro-mohyla",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 3,
+      "of": 992,
+      "text": "ee4df0f7",
+      "ids": "3b7e0f28 9e24ba17 749ca5f3",
+      "faults": []
+    },
+    {
+      "page": "bio/petro-mohyla",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 2,
+      "of": 992,
+      "text": "ee4df0f7",
+      "ids": "9312fc58 8858a735",
+      "faults": []
+    },
+    {
+      "page": "bio/petro-mohyla",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 5,
+      "of": 992,
+      "text": "cb5af204",
+      "ids": "fe7f83c8 075a5cff 143c5334 efc08e83 128b9a16",
+      "faults": []
+    },
+    {
+      "page": "bio/petro-mohyla",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 52,
+      "of": 992,
+      "text": "cb5af204",
+      "ids": "e9351557 f0e41748 458c3c89 0443af84 fa677bb2 d0fbe437 d4f2ce77 774a0dec 5878d4f1 5024c478 9faa8eb9 9a117573 b3e1c1ae 901f320e 56b39539 38856a09 1659b90d 274b5bba 1e61c3ee 229f109c 09e63275 bbb49543 7a82a24a 95208955 79b642d2 59d97f72 c52bd790 1e980c61 91643b2f 4b345158 0db1cac8 5f7df486 b8f3969d 750ba9dd 026c6020 c0ec680b 1b77fa74 7bf0bb0b 46a347e5 13d4ef07 897c797f a740db11 8b09f30e d2595d3a 140d1b7d 6740b3e4 9312fc58 8858a735 ae435867 26660005 4aac3c6a e48c7c59",
+      "faults": [
+        {
+          "words": "4c809827",
+          "kind": "uncheckable",
+          "said": "Наприкінці грудня, уже хворий, Могила склав у монастирі заповіт.",
+          "why": "Mr_Sydor_A.pdf PDF p. 103 (printed p. 104) confirms Mohyla was ill when making his will ('будучи хворістю навіщений від Господа Бога... учиняю... останній Заповіт'), and PDF p. 57 states 'За декілька днів до смерті', but the colophon giving the place ('у монастирі') and exact date in late December is on printed p. 110 (PDF p. 109), which is missing from the attached Mr_Sydor_A.pdf extract (only PDF pages 57-61 and 102-108 are present) and was not found in MCP sources.",
+          "settled": "kept: The will, printed p. 110 (PDF p. 109), https://kpba.edu.ua/wp-content/uploads/2019/05/Mr_Sydor_A.pdf#page=109 — «Писано цей заповіт в Манастирі Печерському Року Божого 1646 Грудня двадцять другого відповідно до старого Календаря, а відповідно нового Календадя першого дня) Січня, Року Божого 1647.»"
+        },
+        {
+          "words": "7420e29c",
+          "kind": "uncheckable",
+          "said": "Заповіт Петра Могили, український переклад ⟨https://kpba.edu.ua/wp-content/uploads/2019/05/Mr_Sydor_A.pdf#page=103⟩, с. 104, 110; Шевченко, “The Many Worlds …",
+          "why": "Mr_Sydor_A.pdf#page=103 (printed p. 104) and Ševčenko #page=194 (printed p. 175) are present and verified, but printed p. 110 (PDF p. 109) of Mr_Sydor_A.pdf is missing from the attached file (only PDF pages 57-61 and 102-108 are included) and was not found in MCP sources, so the reference to p. 110 could not be opened.",
+          "settled": "kept: The will, printed p. 110 (PDF p. 109), https://kpba.edu.ua/wp-content/uploads/2019/05/Mr_Sydor_A.pdf#page=109 — «Писано цей заповіт в Манастирі Печерському Року Божого 1646 Грудня двадцять другого відповідно до старого Календаря, а відповідно нового Календадя першого дня) Січня, Року Божого 1647.»"
+        },
+        {
+          "words": "dfe139ee",
+          "kind": "uncheckable",
+          "said": "Датовано 22 грудня 1646 року за старим календарем, 1 січня 1647-го за новим.",
+          "why": "The dating colophon of Petro Mohyla's will ('22 грудня 1646 ... 1 січня 1647') sits on printed p. 110 (PDF p. 109) of Mr_Sydor_A.pdf, which is missing from the attached PDF extract (only PDF pages 57-61 and 102-108 are included) and was not found in MCP sources (search_sources, search_literary).",
+          "settled": "kept: The will, printed p. 110 (PDF p. 109), https://kpba.edu.ua/wp-content/uploads/2019/05/Mr_Sydor_A.pdf#page=109 — «Писано цей заповіт в Манастирі Печерському Року Божого 1646 Грудня двадцять другого відповідно до старого Календаря, а відповідно нового Календадя першого дня) Січня, Року Божого 1647.»"
+        },
+        {
+          "words": "05f30d9a",
+          "kind": "uncheckable",
+          "said": "22 грудня 1646 · Печерський монастир",
+          "why": "The will's date and place ('22 грудня 1646 · Печерський монастир') sit on printed p. 110 (PDF p. 109) of Mr_Sydor_A.pdf, which is missing from the attached PDF extract (only PDF pages 57-61 and 102-108 are present) and was not found in MCP sources.",
+          "settled": "kept: The will, printed p. 110 (PDF p. 109), https://kpba.edu.ua/wp-content/uploads/2019/05/Mr_Sydor_A.pdf#page=109 — «Писано цей заповіт в Манастирі Печерському Року Божого 1646 Грудня двадцять другого відповідно до старого Календаря, а відповідно нового Календадя першого дня) Січня, Року Божого 1647.»"
         }
       ]
     }
   ],
   "sentences": {
-    "whats_new": "d7c2f17b; 4ebaf757 0d8e74b0; 8367dc87 92bd7d44",
-    "title": "25d4dbd7",
-    "role": "1ced2134",
-    "period": "6a20594a",
-    "opening": "9173469f|f26a228f; 0d270601|82f3767c; 35b11a4a|254874a8",
-    "chapters 1": "892f87b5; 9bc33466 3883c9ae 58a8c71f|145c1928; 86009cc0 2d6aa832 15207ecb; b36b91fb 1f7435ed 421a0282|ac3c2251 37082486 e3ea3f7d; 9e86b531 862c977e e9408da5 7c20eafc; 0cc119ff 1b4ffc00 573c18bb|ac3c2251 d4487eac; 72b9a90b 305b01a5 0d67bfe8 71675c9f 352d8e45; 82e2da9d aab23e61 3c9df3f9|ac3c2251 b8bfbb9a 309b0983 5e0465af; 34befaf1 858410d9 0bbbae74; 4310cce0 231b6daf b6086982|ac3c2251 98bcbb66; 2674d02e 4f65eb6e d79331ee f685ced2; d16140a2 268f1622 349e02a6|fab35535 0392f102 455026bf",
-    "chapters 2": "dcd4db5f; d0087ba1 26e9d395 88d6fb33|9ed5ee51; 32a94e8b 8009bfea 90041bf3 cd2f437d 7ea50da8; 081d29a7 cc8514bc 0bfb60b5|c9324331 b7e37c50 bba0ff84; 7fbacea7 efd90e66 d01a90a3 d22297d6 510e02b1; 80ee4215 44af371e 26ac01fc|94d131d0 8cd86089 bf25a5e7 0b14af37; 48dafaaa e43b200f c4da76bd a6afdfe0 372e1f9b; 1041f4bc 74481291 6c14c128|00946b42 7a340e43 b0712c53 ee6c6b3a; d5513591 fba26c88 a2155119 25ce02c9 6fe0dd07; 5a418981 a9f07f9c d72f6e01|aeabfbf8 0986c317 d9fc5644; 079129fd 3c5dc727 b8cb66ad 98e44b3d; 2b6322e5 6c06b232 08f710cc|4b27f0a8 4aec0ae7 16a2b443",
-    "chapters 3": "18dd654b; e6f2196e 39aa3b3b b73d0baf|97c4390f; f838e977 f0bd1d24 57174a55 1923c3c8; 06b25be0 ba6a47ce 012394fb|0e29dd68 361046da ef25866a bba0ff84; 0d17d108 cdf7a864 4936c7ee 18579e44 cb966df3; d39006ec 67cdf6d1 c86b39ad|dfe377c5 ac136089 e978c1bc; 11ff2408 77587463 d8f81c56 b44ac183; 079993b2 7bda98e6 964b1a59|dfe377c5 ac212385 7050a1e7; 5556abbf fb0315bd 8f3e0ae7; 617e8210 3711f2e1 66c0f6b6|4b27f0a8 169c946f 7a08f8e6; 8756c88b c71f87b2 65ec320c b4278c73; 8a16fa93 133d70cd 326df496|dfe377c5 44a40e85; 775ecf00 e27b4bb4 3e0e3085 10c9a04d; f2ac928e 7eb90938 fdb22475|dfe377c5 2d3f63fd edf482e2",
-    "chapters 4": "cf25330d; 7dfcc504 f272b9ef b66e4e20|15b83538; 1950f825 17f836a1 83ca2045 54a2cc56; a4c7d184 f976cf26 a1a7b669|0fbcf8f9 6a0e6261; a68ba71e ae88d5df 1c1a49cd 6718cd22 aa7f6e65 0de51fa5; 00037cbc 23ff43ce 87b040ce|8dff6fae 2340e3cd; a8c3c227 51909dcc 83f5aa5f bec756b7; bc800087 6343e63d 3036606e|8dff6fae f051d5a8; 46b06024 cacb83cf 8ecfa300; 31d4abf4 c048f6d7 9a864f3c|6605b9f0 ffef5c2f ef34098f; 872a54e4 2ddf1f33 08a60558 24eac64c; 227e7d1a 5e2849db ba748023|6f96b6c1 3187c521; ed2d6bbf 09226168 c24a82e1 a20ddab0 12830f12 7cdc5fea 28c051a2 666f6bed; ed729b5e 32acce21 550dacee|8dff6fae 80d627ab 84c2bd84; f6e0ab09 0f0d5e51 0d8b1579 f42cd2df cb7a21a9 2edb57ae; 5c6ff351 1123209e d6b74cf8|ac3c2251 52c4a97c 86104790",
-    "chapters 5": "b30e710e; fa9799be 4c027a1c 2b2739b8|ec2ba515; 3b00cd62 9131e3db 83ee6bdd; a9bdfc54 5fb19661 2c65a832|c96413c0 b8776af2; f77bc9a4 1314c36d bf85073e; 91551aae f1c6ab87 94c8d2b9|9f5a1674; e6b7a693; 4d71d85d|c96413c0 29bcd7be; 9fb6f463 c06c2892 7fab2824 16e38f73; 55f96341 d4000d98 2767f9c3|b6e744ec 28a98305; 35d0f2e3 cb122716; 5032bd63 f22b9de9|cdfca822 adfb86d0; 08113c21 19b4fa41 13c0d709 8fbb5140 cfd442b9; be489d63 9996523a cf0d2256|ebc55769 b42710cd 6db2df86 bc2e01d9; f274405f 6edac59f 9a4eb62a; acef958f 63295e69 de7ad7e4|a988fdae 8c15494e; dad1ff42 4b204f89 f28ea364; 72510951 ce9e1eb8 4dfe0b9f|c96413c0 085d84ec 17dbff12 044aed89",
-    "chapters 6": "8350e607; ba5253e6 467ca6cc 75ed9bdf|fb6ba292; 903b2c27 6ef215c6 343c2d69; 6e69036e 6dc456cd 48fed93d|3705beb7; ebf26d54 7f2cd2d9 885815f2 92a5468a; d35e8713 3840becc 7dc88bc8|788b6efe 689e9b05; e4806742 d37cd3d6 840c70c2 0fb38a43; f2a3c15b 872fce54 41686046|c96413c0 585ffe61 18022d3b; 0f7daba7 e8934073 02d596aa 6962b771; 72f231fc 89415479 d1c9eb9c|6c67d036; 1b56c371 2266f12f b4296f26 c98a7599; 516f50e0 aa6ed3e2 ce400aaf|a6365d70 93e1f92d 4dcc96d2 684910fa; aea454a4 04b475b7; a6ab89b6 ff48d43d|aa270e11; 86a9cbe0 3cbee310 7530cb19 4c0edf76; a20e9c1c 9b939662 8adf42ba|c96413c0 97532161 8c91723b",
-    "chapters 7": "471ab995; 7ccc0014 f0ad9f74 2a04428d|f25c2398; d336d1a1 7732d30e 22a274ca 7eb424a9; cbef4890 09ed8d73 fe2ced97|275fed4d e7534c7a 65321a7b 98ce581b; d46818de 0cc46821; 67ac360e c2b57a89|5663bd7b a3644d20 20885f91; 440b4ed1 6044e709 05344543 9ba78e3a 6eb7199d; 1683b3b2 11f6f63e 351148cb|aa081339 378e92c2; a0c2f4a0 bca4be8b 2f7376d6 2da5840f; 59e4662c d4de8379 56d2050c|86c2015a 93a482c5; 9b806566 c17a6085 c5c04c5f; 9cc924f0 3aef7153 bb148b8d|cc3d5510 cd15a483 20c75415; 921317ff 9f6109d8; 7b2b8b2f c483a723|951372f6 fad32676; bd7cc76e cf24a63f 756c34f9; 6aba1838 f4d81b00 43fc19eb|c771bf44 7ba3b7b6; 3bece584 6d12d649 357d90ef 8e965cec 085bb079; 6b157966 5f3d1707 b05e8f33|80c7121e f17bbf42 8959b0c4",
-    "chapters 8": "19317291; 1a9a02e9 d3e1c6b3 5b527fa1|986e0713; 5e49ade7 f38e4079 c8d0a951 77c0fb28; b9049526 bea66304 2aedcb69|36323364 d96c12a1; d126702d 5f239723 97d361b2; f5fe7206 313dde53 c2c661b4|9d3caaac c4cea0cb f207cd22 c957c56c; 7b1b14cd c2bc1f51 3dbac21e; 2a3dce80 e2a8f70d 1f18d678|0159a09c; 879cebf2 f724562f 17594fd4 6fd7c9a4; fec227d2 87f49282 0a8b2ad0|221861b9 fdf6d874 579282bf; 7fb23ab2 a86d2458 ab7370da f1dcebea; e63e34bc 38644823 5a4f51e3|36323364 b6b4f0ca 7e096c76 b3a6cdd6; 01a135dc ecd35aea 24fbef68 4aaf0f08; 6612e087 3b554fe2 ef460ea9|176a03e7; 6f7bfefe 46bb54fb c8757bce 81211046 96759088 e3746649 081e1149; ff29290b 9c6a2de1 2f47c10f|b3cfc279",
-    "chapters 9": "64da8dae; 55b3f17b 966b038b 5dc30152|32d32b03; 5b264a7c 95f9ee4d fb76c3a1 0e834859; e7d85cde 7d83a1b6 3c154020|437a2f11 28e1543a 9723f9d7; f6f20d85 4fa0cfd5 7c039e6c e792eda9 da3b8e14 140cbeab; 3be1efb0 80192ad7 61539149|27a1b525 b106cad3 86cbe98e; 90ab956c 960837c2 88b39f71 b6b8564e 86bfba2f; 06ba52d5 9ddc451d 380a9f04|dbc1f737 5befbfc9 b26c4769; c6a960ee 3e5d249c e49c2870 7eb9f164 01326683; 5ddb7420 3a0ad10a af5dec61|133358cd dea9eb93 cc8a4942 4f3c3674; 3037022f 743e8348 5853e814 193421d1; 059a392c 4727ec90 f5fe3a58|ed3fdcc2 043f4fd4 e6ebfd69; fdcfc1f0 768eb59d 74957c3e f025422e; d442cc10 382a3c30 62dd5fc7|1dad2f0a 31396d6d 983ab6d0",
-    "chapters 10": "bc8caf6f; 586d79ee 64a4861e 46f8233f|b5d203dc; 4d9d713b 8a1aa4bb 7e08aa33 7bbcc72a; b2ee5342 8e0644ce 83af8047|be48a036 6770ba46 c846aac4; 9ffb4b80 77e392f5 69745ba5 540ead77 d6e3b963 2b0a9b5a; d4ff72bb 1c2160be 0117ef71|04ec227b f175095d c6b4dc20; 792f879b b7540739 0450f812 52b126dd; de39641a d2a4c373 0bf10eb9|6a6f4ab2; 22f42bc9 f1b5fac1 a6385aea 34a3a698 5bfcd7de; 6e960c06 4c15c393 22223a3d|68740897 e905d8e5; 33c3d491 cba98c26 b6d793ec; 81e86ad9 ce204d29 956cdc24|6450d925; f3a45091 27bf337f 682a225d; 351068dc c9fcf004 f50fb99e|80253e0a 54a83692 2c77d7be 259e4df7",
-    "chapters 11": "e2f8f546; 3afda6ba aa2e71b8 ee2ddc32|15e55e6f; c8bdf3d3 428cb837 17c7cb5f c0ae1c88; e2f6962b 52a8a185 45cb4552|5b8f049d; 7d456512 ea480c0a; 8227d4b0 2c9cedfa|2e7fde97; 84721be8 076bc2da 600cad8e; 5cf4913e d86c0837 38acb1a9|70ed886d cbac0841; cea6ab90 bb25cdf3 844c45bf; 8367ee1a 62abd968 427838c7|f2673632 7c30c39d a26d4fc6; 7b7c7c47 6a729c5d d1df1d4b 26356c9b; dd71bd38 6c793859 2021520e|f2673632 f8e142ee a26d4fc6; f31353b8 3eead9c1 b8b945d5; 3d54f9d6 5b308b58 36621882|c135b6a3 b8f2df8d",
-    "chapters 12": "8b67e1dd; b6b676d6 89a1982d ac746d62|63f03bd1; de32771d f62a6028 0d75941d 297e48f6; c99264b7 f1cf437d c9f2a876|ae292283 a6c5d5ed; d7c3a787 4eafd5d4 d7b386ed; 636c8150 e5fe3e40 15548f2e|7420e29c dfe139ee 77695c05; f611ba88 86287b15 f99fb884; 97165fda 9c717516 3f1bbf34|ee26fd0b; 7d51edef c62cc4fa 8c558835; 3dd27196 05e920ba 6e69428f|6139b734 d72c9967 1993193f 31787528; e8eccae1 fa799692 d6f95047; e896d247 fef64d6e 248c7575|2aa6cb62; 20c1ded0 feb79d39 c42d96da; b0b4de33 0ed7cb3d 6e93bdb1|4a938598; 46b80d5b e8218b1d 35aae42b 74ef0b13; 593a9aa6 d5c7fbc1 fd9edfea|3bc84d6a; 3e0d7d53 ed72e8c4; a3a1d27c 44050296|5a62f35b bba0ff84; 31761c71 897fa6bc aa2da2a7; b2cb34eb 9a25cdfc 0c7f04f5|0e7ff69f a4c6402d",
-    "maps": "f79eb3fb; a154e52d",
-    "stops": "ab2e11cc e601120d a742a21f|8652213e; b05b7428 bc1a994e 01099f5f|76f6b4f7; 48ff3d50 28548f9b 8f47bcb8|9efff8f2; 196e63e2 c0ea7188 7a2fbd68|c79598f6; 6563fb58 52086e04 7703b5f3|fc975be9; 0e668a55 f90f809b 2e8cca1d|1cd7bec7; 8ccb9afc 1c6880f7 829c9630|5b6f9232; 12f2bda4 17268c58 d33b1319|361f3291; e582a7b4 2dc1e365 958d8f02|26721a15; 68d25de2 3d4703ba aa7b9092|0ce783ea; 994e203f 4b5a2543 0c995e63|ace9e88b; 563d4afb 06a3d3ae 7df49302|05f30d9a",
-    "glossary": "5b9dca35; 3cbac48c; 8aa5a26c; 0ecc3694; 5530a396; fb01fea0; 8cf79f3d; efae69a5; 6463489c; 263318fa; 17653fb7; 5ec4716a; 3962458a; e8e64b1a; 8d49f6e9; dafe69df; 4907c646; ee945c93; c8d1afa8; 0071a596; ef8959dc; 43ba6ca0; 4b2a6148; ba2822ec; d8314eeb; 513dc6de; 0a2ad714; c92ae147; 0f3a0ab7; d63fa404; 44791d23; eb201cae; 73b75628; 2e17695b; 4b4978ff; 6c9655fc; 51fe3ad4; fc29a1e4; 8edc562c; 6ad8b399; f971940a; ad41953f; d097860f; 660f0fd4; e6eede0f; a5269103; a5347452; 0bf1feff; 382af567; 15c0d0fa; dc4702d1; ad23a895; 15a182a5; c0a18bc5; 2f29474d",
-    "years": "f3d8de1d; e74d5a74|241f5764; 3934177f; a6acd019|241f5764; b4d8083e; 2150bbe7|241f5764; bd8852ee; 9c033f61|55b27107; f84ad1b3; fe9cf225|a18ec792; 60a1f8b6; 440503bd|090c1821; 5d24ef78 ee07e8fb; c5ddcf89 14b6546e|463720ee; 11e7fc9d; 3182aff6|995e0323; 9f8491b0; f2bafda7|995e0323; 1d262240; 4e86dac5|995e0323; 82aa74fa; d213030b|e27d759e; 0dd30bfb 16c183d6; 361b575c f1278ec8|02b5e6c3; 68635aae; db6a81a7|ffb38fc6; 51defea6; 59daa3bf|c1d4b507; 2f6031c8; d96433a2|37ebb3f0; d7fd5892; 85361496|37ebb3f0; 74f2f817 ae71f935; d2184e48 2967d2fe|37ebb3f0",
-    "family": "7d471cb6 ed7430bb 1697c917; 2355f535 0a350a44; fecc75ce 51177434 3480b6bb; 67672b9c 2b888624; d752d213 561bef2a; 59027a64 5eaa823b; 7c8f7c89 568decfd 297b5668; bfd720b4 173f27e8 4f66a832",
-    "world": "f4e7e38f; 60b591c8; d731fc48; fd17b7df; 52cd2a53 2a2b1456; aaa6a9fa; 467ae387; d1dc7eb1; 9321a651",
-    "witness": "b933803b 619f7cb4 d99c6895 ff3f605c; 24f1851d ce8a309c; eb874d51 25154bed a669bb0d 9451ffb0; 20ca0ab9 41151ea4",
-    "unknown": "2762f868 5bb89346 b26a52e1 d30ed3d2 083d89b8 c28bc0b2 3a1d010d 29787a8d 5875dd89 868c3e31 6f18a588 3c6c783e f3653ccb 8767265b f52e15a9 58a33fdc 9eee95f0 6e2d2e97 12c88a38 3a7b79e0 82276529 0c32733f ac06597b",
-    "sourceIntro": "d2fe1393 444d7451 a0074e5c 7406f0aa f7a1c8ff e4f21061",
-    "sources": "e8beb562 85bbd11e 28ae97ff|1270a57c; 4ad53ac4 bf276d16 1d2c90d6 46fbd36a 0a277495 c1028ae9 289811e2 cd4dd188; 15de3335 6b86cfd1 0b64da1c 1ea0d4f4 dd9e534f 1524e1b7 954a3670 9bba7577 08456119 85bbcee9 11fb26e5 bd9c3808 e40a677a; 8ccbd600 7729e1cc 05ae591f|88ddf515; ee88d380 b93bf4e6 fe0a5b33 7e3492db; e5699738 40f72ff7 3ab48ed1 47e80651 26ea154e; a5f769a9 17ef19a5 2ecac29e; c4dbc501 96185b2e 26c507e6 4e3ae630 9753c478; c86c1f80 26e327c5 2636aa9b e416a6ca; 092d7439 e633fdfd 359b5abe 63fb31f8; 2e70f7d9 2c769f8f b54aaf38; 63782edd; 13566a86 0ded991c 9eeecc83|4509083f; 4732d30a dd7aadfc a6c9852c 48ae722e 91bafb45 34502bcf 443f3a10 2898377a 2190bd56 e2783796 b1800ecc ce881cd3 3aea9b3f c1cf5175 98d4b6f2 5ddbbcd5 e2006cae 4e1b44cd 98f72f48 407fd135 ea4a19ec ad613d1c 2181e46f 2afd36f0 a91d6057 ca0a8ae3 86e10904 9a471f16 42a44a8a cfeedaab bd6e85ae 6bd1520b 52df5efb 9e2ea4f9 544c428a c057c9c6; 9f406139 c99d0762 84285df2|d7c50bc0; b9ccfff1 fd95a550 fd03fe9d; 83de3a88 90664e03; ee32f07b 950849c4 41a30107 a47f2c0b; 9f496786 89e57177 288945c7|905cdc94; a9aa7ea4; 0a0ffe42 aebd3048 9335575b; e2bfe098; 9fa64daa; 8b895b6c; 7c7cfead; b893e2a8; 52758ca4 b09548c1 c36e6901|98f2f3a3; 846cdbaa aef7c40e; d79396e5 1c7a1bb9 3132de66 f92e5a8c; 3ca45665 6898cbfb 988215f9; 043f2dca 487df13e a4f4d601|a7d0acf4; b4eed1a3 c295c123 f9b12366 c64ffca4 7a571353 afc112fc 1691d500 ec2cbbf0; 0ffcdb35 3b88bc57 658a7b52 f3753f4b 005ac6dd fd2d217a ba35b575 53462488 4f3cdced ff89e969; e94c7e81 0bce83c3|91cb2e43; c445e43f 34e9a814; fbd53d85 f7533d29 20b17c2f|7e291f5c; 9c6b5879 d92caf4e; ce84b579; da29b73d; ae8b3340 5466e7b2 11b80a8b|0f888301; c8b0080f; 0509a8b0 650c6477 858e308b",
-    "pictures": "e6c0b870|6caa0b38; eb3d97f0|d5d5d9f2 0c13c3c9; eee90182|f9e4c448 3293f920; ebde972f|50e17a00; 50b051a6|58aa3b00 5bb7cf6c; ba2bb30d|6c34ce9e 4113c3d7; 6b175697|d24797c7; 992992ae|738460d9 7ce029d9; ec360472|83fe5dae 3b954595; f59dda39|789d081c; 4a27ecd9|c6471fc7; 4bd79196|c62cfe87; 08412429|3760425e; c99ee7ec|b8442b2d 6cc3e339; 6c679032|a69697f6 b5563775; f7cbbfce|3fbbc3c2; f95ea3d1|45670f39; 03c02742|662ef6fc; 5b894f13|17151f6b; 2a62530c|50cb4a6a 9e84ed97; f4f78b48|46617abc a20bc8a7; c0ae5406|6bae60d8; 1c6b60b7|97b8d24c; af252f49|ad964a43; d9d84928|2913c445; 62a6dbbf|9ccf1650; b8fe1ccf|cb7ab138",
-    "visit": "5e377c14; 2308683b 54c91616 adc3f40c 95f3aac4 03f78c39 49387c5c a993e5e2 b0a5533b f30a10e1 a4fbc84e 43150a65 c5b82f10; f09d6724 367c3077",
-    "sentence": "da0e378d",
-    "attribution": "857396e6",
-    "exercises": "24390f63 61befb8a 6684b9f4 dad98194; 82fea3ba 9e69149e c78063e2 a2b222a6; 24ce8540 e73bbe97 0e1b715f e8654e2b f1d1a69a add035d9 903a9dd3 02e89c72 55ef83e1 1cc1d24c dea6cc09 de82a010 cf76de80; e3e303c9 502e158c b7b620df 63b024f0 9bdba6e4 032dae6e 81e6fbd1 6cc715e8 c53cc568 f3513dd3 dea6cc09 4233432a bac228a1 1f2930ab; f9f2dab5 aa0aa775 3bcc9605 30907de3 3597e28a cc0e7e3f 5c9b8e23 620318e6 3293c323 dea6cc09 9fed61bc fb0197b2 45589162; 72dff476 580ccb32 48555eef 092ff2c0 d7964c61 24323fc7 a9e3f075 42cee46e 4913bdbc f0fcfc40 658029e2 dea6cc09 de60fc73 942405bd; 1a74eaf8"
+    "whats_new": "213b0bc4 35dc7418 3ead63f5 24dc49f6 13fddc71",
+    "title": "bd6ccf10",
+    "role": "7b23903e",
+    "period": "fa721c6c",
+    "opening": "b022e2bf ea46e444 d9fe73a7",
+    "chapters 1": "9216705c 6441c44c a54458b2 397ef243 c72f8743 73a58c24 0a008d1c 462af011 7e581882 85f38d56 abf11ee4 fe951cbb 7c308bc2 008ab383 425c75fd 8b25d510 f5ca51e2 966c95df 6c1e70c9 d81f267b bf21f046 ea8e5859 3dc6f1f0 c7d83e2c 3bc12e72 ade6a941 e1be08af b928ebcf 22802020 335412c4 9b252385 9962d146 5bb3f99f c50c32a3 9f8dcc0c",
+    "chapters 2": "a4e10ba1 631d9568 e113af88 7f05047a 5eb2a275 dd59e51a 6acd3c12 39a893b8 43eda23b 6a5dfeb3 41d8fa64 58639c0b ed050480 a06183c5 69cd7a7d 22a7f710 fda51ad7 deb64674 32086ad5 ee4ce7fa 5e89ae29 a5a92ec5 e38cc54d befd094f 26b51c0a 79042f70 2ab0e46c e68ad5a1 5f0cbfb4 8ab4b13c dd286e3e 7a5685d5 0c7e162b 403c150d f71d2b69 277aa3aa b367b428 a01e88b7 5c477a61 fcb2da2f 9ed86920 b04ca11b 75691df6",
+    "chapters 3": "d7283dd4 e9351557 55df0f22 85e68fd0 a3344b70 ca9059ce 5f7abd0f 149e76df 454a148a 80f11c71 b8a53aa2 01614776 0dd50b83 e93a2a2a f0e41748 458c3c89 0443af84 61dc9b3a 6fa7f2ff 01ab38a9 12eb5cf6 d9900a34 f1b434dc e1228735 22c35ba0 12889304 698744f0 4b04789a bfcc141a 5ad8a496 11ed104f d0d76f7e e9ad04b3 b6948b5e ab3eecef c96e4843 57694a59 62068379 68ca43a7 ee47db99 a1f9ef6f 204fd7b1 b0e623c8 c8c811d0",
+    "chapters 4": "ef4d869f fa677bb2 51b09399 5b76fca3 adf45056 a07cfc26 ed502d68 f2159d69 97d54a91 f7113842 3eb93e87 26435f63 87f95d44 b7fb840b 0c71cc59 1ecf6c16 b1d91519 f14e4e42 2ce97827 5dc25fb7 640b2518 754609ab 169c2f74 735bcd0f 2ac9aaef 9fd873a4 68adf10a 78a17e5b 64059428 6c354386 7a44aee5 908ccc3d fe908765 894dacf8 da58b548 be0a65be 8be014e0 4edefd2e a15529e9 aac8818a 187011c2 91f2931a e35d860e e6883332 0f907881 d0fbe437 fae5a9b9 d4ce6bfb e89d3394 4170694d 22a30367 d4f2ce77 5e32264b 5d8eba24",
+    "chapters 5": "c44ee264 774a0dec 1d6186bb a06de4c2 b71b1636 d8c763d4 d4f614b8 b8c8d09d 264f9102 cc762a81 d7ca2ba7 5878d4f1 5024c478 9c72547e 67c5bacc 37641b37 ccf81a1c 66b14a7d 716d6e05 c5cdd556 cff64d97 103aa41d cd3f9240 4523c54a 91991b8a 82848525 abde815f 2a1a148b bd41a350 e9f95bcd 43b246bf 7f84176c b1c8f64d 2cd389e9 f08fdca2 2228f1d2 93224007 dc7674ef a8dbf71d 86178ee6 b62dd75c 4766bd14 3b66026c 7c88406f 7c56f485",
+    "chapters 6": "c7e4ddc5 9faa8eb9 24a2728b b48eddef 5e79ea2b e956fd4f f1d05617 a4a974c2 2cca2747 6718f7f8 124a84c0 657c1d29 7eb92391 5030deab 04cbe132 d4338082 1842b94a 64865d6d 806cf1f6 d50704a5 349d11ad 938098d0 4ea527b7 d29560b6 c7074dfb 6c9aa6ff 1ec764f8 9a117573 5b6cd848 b3e1c1ae 901f320e 56b39539 38856a09 53471770 33d79909 d1fb3f59 8873129d de210ec1 2905ad7d e0814948 14a40713 c9a4ef12 fc935201",
+    "chapters 7": "1b257e9b 1659b90d 16530591 09fae223 eacf09e9 39e18baa f2ddfcc9 6e52a573 70e856ca f344c6ca a225f356 7142386d b577d8ac 20453772 c621b2b3 077fc3c6 274b5bba 1e61c3ee a29d5cd0 7b7c952b 229f109c 09e63275 4f96add0 597bb569 34305afb 90982c73 880877e7 e4b04616 dff41cb0 7e1f3214 230908ee 501aeb1c dfdfcf52 b018cae8 2c543c54 ef73d624 ea73b6d1 2318ef90 6c6449ed 878a2288 c3896555 9e69d939 ff84cbc4 3a38fc38 c32c9033 71214998 c8d8cf05 2f363063 32d7f2d0 3c47c6a4 556dbb5a",
+    "chapters 8": "e6296652 bbb49543 cddf3920 7a196a18 e927bf55 71a7664b 557bb76d 2260c7bd 2bda75ed 4e1ca2f7 9def9599 cea87a8b 6add292d da578e2f 3d77aca7 e84b6398 15edf50c 7c657eac 7a82a24a 60284dfd 787a7dda 9ca6bdf4 5d63751c 49a07e10 f56d62b7 b5b5d5be 381f0573 b8b35ffe 17a36501 95208955 79b642d2 59d97f72 c52bd790 1e980c61 5fca332b 881514c9 84679e80 7c54c6a3 91643b2f 99097169 6f1fe7cb b3e1e4f3 3eba42cd a038fc8d 4de225d2 d6f29d99 4b345158",
+    "chapters 9": "13e30861 d10e6b84 1560a72c 40f2f0ea 94c9d80d 3f23419a c91b576f 1e5f7185 fd54d4ce 3e9873ea 56a764b0 939e67d1 64c91e2e 3698be55 68c453ee 06a760a2 7281f294 65340dfd 82c83b9f c5bde6a6 29028448 f63ecaca ed75bfb5 19e91ffc e7810439 b9dae1b1 ea07f6b9 c8f96610 90345480 37c644ce 2783ebdc 2eba48dd 6292fd82 420866de 18b90847 1459f7a8 e13fa110 2db0d4ad 74d5de20 259db16a 20389927 ea058863 a1e28d54 aac3970a e7207214 646758f7 e07e68ab 4e08b2ad b0401611",
+    "chapters 10": "0aeff75f fb6ce46b 342dbfe3 641a2644 86173529 51911a3e 81c5b905 1d512065 62397680 701540af 67a8349f 78b5713d 30a52884 e91bcf56 a1d33d5e 01e6605e 2d9130c3 9a4ec81d 45deea01 5a162c5f ab217de8 07e0d55d 4d2337f9 5b50139c abf53540 2521c0d0 e4a32514 91e95ed2 5c985060 c15f7fa3 79015f80 73fb6b67 6041e469 85864067 2480c1f3 6a72be94 00e744ff 415a4491 62b16016 2ac812f0 26c5adeb",
+    "chapters 11": "bf35c1fb 9fde5039 62d24204 2ee2b19a a74471f5 d4d8aa65 16fa33e2 a680c947 7409b2d1 31714849 25b83767 bdf55e63 d34fd6bf 999291f6 91f28d65 c484ee80 8237b0c6 2d090e65 c46b1e0d d1a8a2b7 5ad0b49e a52895f9 2942e8b7 d9f9e0f2 2bfc6699 282f1db9 0250bc65 10a697a6 3c9d95f5 83716623 e5dabb91 ff4c5f7c cd21fe7d",
+    "chapters 12": "1a175696 0db1cac8 03cfc337 08625514 5256b7fc 2f681db1 822b11f2 e95ffc8d 5f7df486 b8f3969d 750ba9dd 026c6020 c0ec680b 1b77fa74 4cb94d76 2947e1a5 ef9df805 7527588b db4cbf47 8d4a7213 5e5e7677 baf0a835 b384f756 cb179496 e7ab3933 98106b69 11e2c037 f3307418 72df2089 cb220da1 212994db 9d20c8c9 6bedba52 3af01857 dc2c29ee 955fa833 84c8fada 761e272e 8f449555 a47de944 8a063af1 a7734071 4ce02147 0eb6fe20 e0777be2 4b083ef5 3a6c9e6f",
+    "maps": "d7eae5ec 219e289e",
+    "stops": "913abec5 856945cb b191506e 08d3fb6e 0658d21e ee88150c 9536e891 7bf0bb0b 69fc8e8b 9fbc3345 a7bce1d5 46a347e5",
+    "glossary": "86b08d05 c97f8ee8 e2aba86b 30f9f3a7 c13b65c4 c9ebac6d 1449f5d0 11ff6549 91fad0e2 44914c90 fa5eee8c 56c194b8 e7cec0ee af8a008d 292ec5d8 0ea31f8a 19ed4106 19936c1f b7077a75 8d25aa12 e0fdb2da 9dfbbd8f aee3b253 17c8416d 3df7e518 c2c29c6c ad2b0870 3332c281 7ec94a36 2d1061b5 c4683276 7af08d12 0075f49e a9037e0f 26bc76a3 c1192d99 611aff98 71f1c5bf 3bdef70c 2291b25f f71ec68e 003146ec 148d518f 321ee9b3 a2e1518f b279137b 64a47fa5 da38e453 0acde216 8a0a32ce 0713c37d 2f1c0b3c 3da5a7ae aabfa95b 407bdeb0 3b7e0f28 13d4ef07 897c797f a740db11",
+    "years": "df987718 dbe3ab46 48ead875 81ddac76 13df901e 75d80320 6826cc2c bfc0936a 9ad6d23e 69df4603 7569e0c1 06ceae09 1f9f8463 f9146ac6 4ff25070 c54b91d3 3e6e4701 e0d95434 e42dbf23 eef152df 6bd307ef 3afd21ca 0e42b384 cef992c0 0d3295fc 93ef7a1f ea9776fc 12c0ccb0 ad5200ab 325a6038 030a6e12 106d07e5 c30d98f7 c27abc23 f3a6e023 93d791d5 002321f0",
+    "family": "ce9d0390 70c76ab7 62c9c02f 5dd821f9 8175a239 b049c0e4 ab8895cc a5c6ac77 cbe4e0c0 a0567353 726c38f0 b7fae2c3 bcf76384 7038c61e f7913466 89988ad0 07a160a0 f755ad98 5ed90f18 172c76d9",
+    "world": "c55f5547 52ada646 0aa814e7 cd8ca5d7 09bbc5d8 5fd4394c 87088079 33748882 549b0a6c f72d6d34",
+    "witness": "ef85fd93 d5119b1e 9517c3bf b0734a8f 8b09f30e d2595d3a be55212d 4de92d4b 065a07d3 0d5856d9 d0455d7f c6ae1538",
+    "unknown": "eaaad824 78c50dee c23491bb 5bfb0106 d9a7ba60 3615682e e73692d5 4f10f56b 9f9023c2 5be28b0e 9a8c5200 7181467f 8eba8e3f ed6dd48b 8df8c1e4 2de49b6a 704275e3 813db9d5 140d1b7d 6740b3e4 5dcc93f7 21415b38 d16743ba",
+    "sourceIntro": "25e1b8fa 7a7a4300 91e0f15f 20032d59 60d88484 f222e744",
+    "sources": "26917651 13ea22c0 7107558a 96713719 c0816780 93049f45 9ce1aa0a 6d0711bb 9ccbd0ab 4faec642 5597a8fb b808f87d a0fe335c 5c7a12a5 c751878d 5491b1d7 e25139fe c6cdc1a0 576290a8 3bc7d2ae 406941bc bce31efe 9312fc58 20ac80fb 4a1fb715 b3d127a8 de66e7f7 82b49a5b 9e24ba17 8858a735 e5a391b8 77c0023d abe8e8b3 907e07b5 ae435867 1ff253af 1c1586c7 8ffb5a62 a5d6d280 ed40500b c05e43f2 5c075f54 3461e92e 8cd3cb25 0cc157d1 38546f1f c73fab21 43b349ee 06da9b72 b850b04c 5046db16 b5749322 7d97e38f 4bec7e38 58a3e0b2 865a2765 d81081d0 f9885f4a b8429e2b 14ae4312 100682ad 085ba2c7 ad75a315 cf7bdda7 cea2317d 3e0c07fd f5c1016b b2aae878 a149da2e 6c7774b0 b44b3ad9 5aeef5ae 27cbabcf 7127d7c8 15a4da19 510b750b 43398531 c59b9f46 e424e54b 11c10659 52df86c2 79c5b002 9a2cfb27 65053363 8b22bd3d 13348550 bc6e60c0 58b197dd 6369c115 9fcb2e95 b25181f9 d09ddc81 aee2dc89 1542224b b794fdac 4778998a 4387f42c 9c343dd1 2c83aa61 bc260da9 a73e5c1c 5c42532d 2a136151 9714af47 41246e06 0c093602 4149de4e f45a32a1 641b0c8e 26660005 de7bcadb 3f451874 744e03e4 456099f0 4aac3c6a e48c7c59 02f1e99e a3e35a4c 6fe8352e fe7f83c8 15d5a13c 7d4eb36e a957ef28 0f68e3a5 e29ef98f 075a5cff 143c5334 667085bd 3a461f53 847efec9 d72bacf8 97629e00 ef7ed37c 3550f769 8006a2e2 ae84b02d 0664dd21 325de676 371f6bb1 6ba83098 afbdbeb9 efc08e83 8b6622d7 128b9a16 0da179c1 12409ee5 15f2dc8c d69644b0 32d0d4f2 da6aad11 ecf2f706",
+    "pictures": "f52acba5 a288505a 94900e39 b135c525 046314c9 e5c69578 28136ca5 abd15706 cfa11cb5 12cbc190 cece918c 17d447be 40aa9023 73753c75 f0cad7c8 749ca5f3 6c2ab0fd 3bcd2c89 102280a3 9ebb5838 5e4fae9b 808e3e03 0ef65545 7a65e301 e82ec1f8 871f1f61 f3e91c61 b4745921 bc241eff 0a236932 ec99fc83 05c6038e 3bd793c7 4072c2cb 7687cb38 c0900540 370c2d33",
+    "visit": "84068e62 656d18b9 daa4a2b7 8bdb7b24 5de35be5 3221ef79 86c4cbca 5083b207 0e948803 297e2e5e 7ff81962 3d914be7 723d6fdc 87201b90 92edbdf9",
+    "sentence": "15d470bb",
+    "attribution": "c99a42c3",
+    "exercises": "fb2b52de ca38ee90 eaea5097 5170de24 7ed3715c a237da82 dbf29d06 3ae2acd9 d56e184e ed5d2f3a 91f0f468 217e242d 934d3062 14667df9 98c5ef40 941b8778 deca35ad b974b49a 5a1f576a e42d0263 716521ef e7019f14 06cafc04 4cb8d801 acfff2da 9948fc52 111bb4c2 637edc8d e69a20a3 46393bf1 150a0a75 d96da842 484fcbba baffc3ee 28246b91 fcc74545 4a60e840 fa82cf9a a4e8965d 25029788 16ae2ea5 658a2e6c 0283d202 f55249b4 b1ec9687 e70c582e 76cfcf16 5e6a1d93 c0dc1bab 28e90aee 340e6cf6 72428b55 bf1fbd1f 38a364ba 5f3bdf81 b5bb8b66 e4b8f6e5 96dad654 b5648a2e 0d008b91 c1e989a8 b6c065f5 79cdc6d3"
   }
 }

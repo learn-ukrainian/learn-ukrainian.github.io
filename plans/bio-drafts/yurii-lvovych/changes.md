@@ -93,3 +93,74 @@ The review read head `b4b263875ae95b63844a7ef83d32e53cebfcd4cf` and asked for ch
 | F5. The note on the uncles links pages 437–438 to the earlier chronicle file | Refused. Those pages are in that file: it ends within p. 439. The links that were wrong were the other ones, in notes 40 and 41 and in the date for December 1287. They are corrected, and the page ranges now meet at p. 439 in all three lists. |
 
 Found on the way: 27 said that our sources do not tell what became of the first wife. Voitovych does, on the page that note 27 already cites: she died about 1286. The paragraph, its note and the open question now say so.
+
+## Preparation for the first full teacher reading of edition 0.9
+
+I wrote [additions.md](additions.md) and [scenes.md](scenes.md) retrospectively, after publication of 0.9 and after the reviews above. The scene list describes what the page actually tells. The additions table follows the current paragraph numbers through the rearrangement of the first draft. It includes the unchanged context, the exact passages behind the additions and the references for repeated facts. These two files record preparation only. No teacher verdict or independent source answers were entered.
+
+### Changes to the story and its copies
+
+The following 12 paragraphs account for 21 changed or new story sentences when compared with the published text. The Markdown draft carries the same changes and the six changed paragraph notes. Numbers below point to the passages and links in [additions.md](additions.md).
+
+| Paragraphs | Change and ground |
+| --- | --- |
+| 2 | Capitalized Великодній тиждень and the dedication Святого Михайла under Правопис 2019, § 53. The map now gives the week too. The chronicle on p. 427 gives «на святій неділі», with a range in the margin. |
+| 19, 28, 36 | The promise says tomorrow, the account of the campaign gives no day for Tiuima’s command (p. 433). The inspection has no explicit agent (p. 435). The townspeople mock Yurii without a stated vantage point (p. 441). Removed those three inferences. |
+| 51, 52 | Identify the other Yurii at once (p. 449). The age calculation now starts with an explicit assumption, the latest suggested birth year in 7, and allows for a birthday after the events of spring 1289. |
+| 62 and note | Voitovych, *Lev Danylovych*, p. 92, suggests concern for the state after Nogai’s defeat. The claim that Lev fled the khan’s revenge went further. The competing suggestion in *Etudes*, p. 321, remains. |
+| 69–70 | Revisited the question about Petro. Hrushevskyi, III, chapter III, note 35, describes the two candidates and says the circumstances are unclear. Moroz, pp. 21–23, supplies the year and destination but finds no direct answer about Yurii’s reaction. The page now marks both limits. |
+| 72 | Name Wenceslaus II and Vladyslav Loketek. Dropped the assertion of priority among refugees. The link between aid and the loss of Lublin now belongs to Voitovych, p. 322. Hrushevskyi, III, chapter I, note 10, allows the possibility. This qualifies the earlier F5 decision. Paragraph 64 keeps the separate dating question. |
+| 75 | Changed «ім’я й» to «ім’я і» under § 24. Removed the restriction «лише» from Otto’s request. Checked the printed lines on pp. 1154–1155 of Ottokar against the page images. The source list now distinguishes that edition from the passages quoted through Hrushevskyi. No letters in an old quotation were changed. |
+| 78 | Voitovych leans toward 1308. Korduba suggested 1315 and Isaievych cited the first record calling the sons independent rulers. The record does not date the start of their rule. Applied the same limits in the list of disagreements (*Etudes*, pp. 324–325). |
+
+### Other visible changes and earlier questions
+
+- Notes 7, 8, 20, 66 and 80 give first names for the cited scholars. The introduction to the witnesses identifies Jan Długosz and Metropolitan Kyprian. The heading about the sons’ mother has «Андрія і Лева» (§ 24, item 4). The readings of «й» as «також» in note 7, paragraph 44 and paragraph 76 stay. No adjacent у/в change is needed under § 23.
+- The 1287 world event includes Telebuha’s brother (p. 435, note 1). The first exercise distinguishes the invitation from the later admission (pp. 427, 435). Dropped the unsupported superlative in the reading suggestion for Voitovych.
+- Capitalized Святого Юра in the belief and visit sections (§ 53). The name of the church supplies no evidence for the story about its founder. The old reserve address served unrelated news. The visit link now opens the national reserve at [Давній Галич](https://davniyhalych.com/).
+- Added cards at the first story occurrences in 14 (сим), 17 (господине), 23 (руських), 34 (города), 36 (ляхів), 38 (єсмь), 41 (синівця), 42 (лжею), 43 (животті), 47 (пак), 57 (коромолу) and 71 (лиху). ULIF distinguishes го́род from горо́д. The historical forms in 17 and 38 are explained through пан and бу́ти, with their original contexts on pp. 432 and 442. ВТС gives the sense of живо́ття. The dictionary note adds the СУМ-20 mirror for коромо́ла, absent from the ULIF stress receipt. ВЕСУМ recognizes the archaism. The other language flag, добжинського, is the geographical adjective in Voitovych’s entry 47.
+- Retained the earlier F1 distinction on coronation (*Etudes*, p. 320), F2 indeclinable Брно (ULIF, ВЕСУМ and *Etudes*, p. 321), F3–F4 captions (the Commons descriptions identify the subjects), and F5 caution on the wives, datings and church (21, 27, 63, 78 and the afterword). The chapter heading and removed forward reference raise no further factual claim. Pages 437–438 are in the first chronicle file, which reaches p. 439. The proposed link change remains declined. In 35 the author’s attribution separates the two quoted turns (§ 167, item 6). The lower-case words within historical quotations stay as printed. The short reference to the pope in 84 is not the full title.
+- The edition tool retained the earlier 0.9 and selected the renewed 0.9 with its dated change note. No timeline, series, teacher record or source verdict changed.
+
+## After the whole reading of 0.9
+
+The reader can now identify Vasylko in paragraph 46 and Yurii in the godfather exercise. Paragraph 36 and the February 1280 timeline use і before Ю. Paragraph 40 has у after the comma. Note 37 quotes the next complete sentence on p. 441. The electronic text and the reflowed PDF both have «хліба’». Neither establishes the type in the 1989 printing. The source table preserves that electronic reading.
+
+### Optional points
+
+1. Taken. The card for «Мов» distinguishes an imperative from a comparison. The stressed headword is мо́вити.
+2. Taken. The geographic index lists both names for the town on the Bug and another Мельниця elsewhere. Paragraph 39 identifies the town.
+3. Taken. The aside in 13 identifies the people of Bartia. Note 13 links both index entries.
+4. Taken. «Захоплять» gives the territorial sense of ВТС, «загортати», 5. The quotation about the shield is unchanged.
+5. Taken in part. Cards explain виснував and необорний. The linked бу́ти card now explains єсь and єси in their phrases. Note 51 locates Поросся. Небожеві already opens не́біж in 23.
+6. Taken. «Стиснули» ties 34 to the covert signal on p. 433.
+7. Declined. УМІФ gives ри́цар and СУМ-20 (slovnyk.me mirror) equates it with лицар. The spelling also matches the historian.
+8. Taken. Naming Галич makes all six sees in the list on p. 324 countable.
+9. Taken. The traveller and the chronicler could both be the foreigner in 75. Naming Ottokar identifies who wrote «kunic Geörg».
+10. Taken. Naming Volodymyr distinguishes the speaker from the bishop and the messenger on the paired cards.
+11. Declined. The destination in the reply and the later identification of the bride’s father establish neither the wedding place nor the route. Note 21 gives the competing identification.
+12. Taken. Холм (Хелм) connects the travel stop to the narrative and the map. Both names appear in the geographic index.
+
+### Sources and parallel text
+
+Voitovych allows for a forced tonsure arising from rivalry (p. 321). Paragraph 62 and the source notes stop there. Paragraph 78 limits the statement about the burial to the two cited accounts. The story about the church is now a question about Lev. The account of the legend and the location of the cathedral have separate sources. The travel note makes no claim about the hill’s namesake.
+
+Spelling was checked across the page against §§ 23–25 and 53 of the 2019 Правопис. Historical quotations keep the source’s own connective words. Paired і … і, contrasts and emphatic particles retain their functions. The 87 paragraph numbers, map positions and dates are unchanged. The selected draft stays at 0.9 and the earlier public edition remains in the archive.
+
+## Second reading and source comparison of 0.9
+
+- Required 1. Restored «Слова у квадратних дужках» in the introduction to the witnesses. The open list in § 23.1.5 and the exception in § 23.2.6 cover the consonant group кв-. The translator uses «У квадратних дужках» on p. VIII.
+- Optional 1. Taken. In note 13 «Борти» ends in a vowel before г without a pause (§ 23.2.6). Note 39 keeps «у» after the final consonant of «Мельник» (§ 23.1.1).
+- Optional 2. Declined the joint gloss «ти є». ULIF 30318 and the СУМ-20 mirror give «єси́» for the second person. Page 442 gives «єсь» in context only. The card now distinguishes the dictionary form from a reading exercise.
+- Optional 3. Declined a spelling change. ULIF 200190 lists the plural accusative «ри́царів». ВЕСУМ recognizes the form and the СУМ-20 mirror gives «Те саме, що ли́цар».
+- 15be663f. Removed «тут» from 46. The reply locates the grave in Volodymyr, without placing the speaker there (p. 442).
+- dedbd958. Note 49 identifies the year in the margin and cites the September reckoning in note 18 on p. 444. Source item 63 now gives the translator’s words.
+- 3d577c9d. Removed the unsupported gloss from note 38 and card 60. The card asks readers to read the three passages on p. 442 without the quoted words. Its links in 38, 46 and 47 still open the same card.
+- 4820d8d0. Used Холмська гора in the visit and the corresponding notes. The geographic index under «Холм» and the basilica’s own name for the hill agree.
+
+Checked у/в, і/й and з/із/зі across the page against §§ 23–25. The source quotations, paired conjunctions, emphatic particles, and the 87 paragraph numbers and their references stay in place. The selected edition remains 0.9.
+
+## Kholm visit, edition 0.9
+
+- ca22d882. Changed «Тут» to «У Холмі» in the visit and aligned the source tables. The chronicle (p. 436) locates the church in the city. The crypts page gives no location for Danylo’s church.
+- Optional note 49. Kept «на полях» for page margins. ULIF gives «на/у поля́х» and «На полях сторінок» under «поле», and the СУМ-20 mirror (slovnyk.me, «поле», sense 7) gives «перев. мн.».
