@@ -26,7 +26,7 @@ The owner approved the scenes on 28 December 2026. The lesson was reworked aroun
 | Word list | – | Як вас зва́ти? and Ду́же приє́мно! | The learner says both in the last task. |
 | Exercise 14 | You greet, give a name, ask again, say yes, name the person and say goodbye | You also ask for the visitor’s name, say you’re pleased and confirm the city. A guest book, a river and a bus | The approved scene. The self-check names every turn. |
 | The family photo | A family on a hill | The same people beside the river in Kyiv | Nina asks about the river. |
-| Voices | Six people and three computer voices. The boy was Puck | Anna Ohoiko and four computer voices. The boy is Sulafat | One set of voices. A child doesn’t sound like the visitor. |
+| Voices | Six people and three computer voices. The boy was Puck | Anna Ohoiko and five computer voices. Mariia is Achernar and the boy is Sulafat | One set of voices. A child doesn’t sound like the visitor, and Mariia doesn’t sound like Nina. |
 | Words by Halia Raptova, Zhenia Muzyka, Svitlana Churak and Tohaomg | Their recordings | Anna Ohoiko where she has the word, otherwise Leda | The same. |
 | Computer sounds of other lessons | Played from the folders of those lessons | Files of this lesson | The lesson stands alone. |
 

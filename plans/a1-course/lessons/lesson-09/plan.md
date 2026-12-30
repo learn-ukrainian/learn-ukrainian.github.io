@@ -101,11 +101,12 @@ The alternative texts never name the answer of an exercise.
 
 ## Sound
 
-Two kinds of recordings: Anna Ohoiko’s, and the computer voices Leda, Gacrux, Puck and Sulafat. The computer takes date from 28 December 2026 or later. Recordings by other people are no longer used. [`recordings.tsv`](recordings.tsv) names the model and the take of each computer recording, and [`voices.tsv`](voices.tsv) the reason for each word that a computer voice reads.
+Two kinds of recordings: Anna Ohoiko’s, and the computer voices Achernar, Leda, Gacrux, Puck and Sulafat. The computer takes date from 28 December 2026 or later. Recordings by other people are no longer used. [`recordings.tsv`](recordings.tsv) names the model and the take of each computer recording, and [`voices.tsv`](voices.tsv) the reason for each word that a computer voice reads.
 
 | Person | Voice |
 | --- | --- |
-| Mariia, the girl, single words and phrases | Leda |
+| Mariia | Achernar |
+| The girl, single words and phrases | Leda |
 | Nina | Gacrux |
 | Andrii, the visitor | Puck |
 | The boy, also in exercise 5 | Sulafat |

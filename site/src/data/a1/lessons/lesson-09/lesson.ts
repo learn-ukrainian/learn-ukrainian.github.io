@@ -8,6 +8,7 @@ const anna = 'https://www.ukrainianlessons.com/';
 const google = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 const ohoiko = (uk: string, en: string, page: string) => ({ uk, en, voice: 'anna', source: anna + page });
 const computer = (name: string) => (uk: string, en: string) => ({ uk, en, voice: 'computer-' + name, source: google });
+const achernar = computer('Achernar');
 const leda = computer('Leda');
 const gacrux = computer('Gacrux');
 const puck = computer('Puck');
@@ -121,36 +122,36 @@ const lines = {
   'a-mama': leda('А ма́ма?', 'And Mum?'),
   'vona-tut': gacrux('Вона́ тут.', 'She’s here.'),
   'desk-andrii-check': puck('Як спра́ви?', 'How’s it going?'),
-  'desk-mariia-return': leda('До́бре! А ти як?', 'Good! How about you?'),
-  'delivery-mariia-hello': leda('До́брий день!', 'Hello!'),
+  'desk-mariia-return': achernar('До́бре! А ти як?', 'Good! How about you?'),
+  'delivery-mariia-hello': achernar('До́брий день!', 'Hello!'),
   'delivery-visitor-name': puck('До́брий день! Як вас зва́ти?', 'Hello! Can I take your name?'),
-  'delivery-mariia-name': leda('Мене́ зва́ти Марі́я.', 'I’m Mariia.'),
+  'delivery-mariia-name': achernar('Мене́ зва́ти Марі́я.', 'I’m Mariia.'),
   'delivery-visitor-parcel': puck('Ось, будь ла́ска.', 'Here you are.'),
-  'delivery-mariia-thanks': leda('Ду́же дя́кую!', 'Thank you very much!'),
+  'delivery-mariia-thanks': achernar('Ду́же дя́кую!', 'Thank you very much!'),
   'delivery-visitor-leave': puck('Будь ла́ска. До поба́чення!', 'You’re welcome. Goodbye!'),
-  'delivery-mariia-goodbye': leda('До поба́чення!', 'Goodbye!'),
+  'delivery-mariia-goodbye': achernar('До поба́чення!', 'Goodbye!'),
   'loose-card-nina-introduce': gacrux('До́брий день! Мене́ зва́ти Ні́на.', 'Hello! I’m Nina.'),
-  'loose-card-mariia-introduce': leda('До́брий день! Мене́ зва́ти …', 'Hello! My name’s …'),
+  'loose-card-mariia-introduce': achernar('До́брий день! Мене́ зва́ти …', 'Hello! My name’s …'),
   'loose-card-nina-repeat': gacrux('Повторі́ть, будь ла́ска.', 'Could you say that again, please?'),
-  'loose-card-mariia-repeat-name': leda('Марі́я.', 'Mariia.'),
+  'loose-card-mariia-repeat-name': achernar('Марі́я.', 'Mariia.'),
   'loose-card-nina-pleased': gacrux('Ду́же приє́мно!', 'Nice to meet you!'),
   'loose-card-nina-city': gacrux('Це Ки́їв?', 'Is this Kyiv?'),
-  'loose-card-mariia-yes': leda('Так.', 'Yes.'),
+  'loose-card-mariia-yes': achernar('Так.', 'Yes.'),
   'loose-card-nina-people': gacrux('А хто це?', 'And who are they?'),
-  'loose-card-mariia-friends': leda('Це мої́ дру́зі.', 'They’re my friends.'),
-  'loose-card-mariia-thanks': leda('Ду́же дя́кую!', 'Thank you very much!'),
+  'loose-card-mariia-friends': achernar('Це мої́ дру́зі.', 'They’re my friends.'),
+  'loose-card-mariia-thanks': achernar('Ду́же дя́кую!', 'Thank you very much!'),
   'loose-card-nina-welcome': gacrux('Будь ла́ска.', 'You’re welcome.'),
-  'guest-book-mariia-introduce': leda('До́брий день! Мене́ зва́ти Марі́я. Як вас зва́ти?', 'Hello! I’m Mariia. What’s your name?'),
+  'guest-book-mariia-introduce': achernar('До́брий день! Мене́ зва́ти Марі́я. Як вас зва́ти?', 'Hello! I’m Mariia. What’s your name?'),
   'guest-book-nina-first-answer': gacrux('До́брий день!', 'Hello!'),
-  'guest-book-mariia-repeat': leda('Повторі́ть, будь ла́ска.', 'Could you say that again, please?'),
+  'guest-book-mariia-repeat': achernar('Повторі́ть, будь ла́ска.', 'Could you say that again, please?'),
   'guest-book-nina-second-answer': gacrux('Мене́ зва́ти Ні́на.', 'I’m Nina.'),
-  'guest-book-mariia-pleased': leda('Ду́же приє́мно!', 'Nice to meet you!'),
+  'guest-book-mariia-pleased': achernar('Ду́же приє́мно!', 'Nice to meet you!'),
   'guest-book-nina-kyiv': gacrux('Це Ки́їв?', 'Is this Kyiv?'),
-  'guest-book-mariia-kyiv': leda('Так, це Ки́їв.', 'Yes, it’s Kyiv.'),
+  'guest-book-mariia-kyiv': achernar('Так, це Ки́їв.', 'Yes, it’s Kyiv.'),
   'guest-book-nina-woman': gacrux('А хто це?', 'And who’s this?'),
-  'guest-book-mariia-mum': leda('Це моя́ ма́ма.', 'That’s my mum.'),
+  'guest-book-mariia-mum': achernar('Це моя́ ма́ма.', 'That’s my mum.'),
   'guest-book-nina-bus': gacrux('Дя́кую! До поба́чення!', 'Thanks! Goodbye!'),
-  'guest-book-mariia-goodbye': leda('До поба́чення!', 'Goodbye!'),
+  'guest-book-mariia-goodbye': achernar('До поба́чення!', 'Goodbye!'),
 };
 const clips = { ...shared, ...own, ...lines };
 type Key = keyof typeof clips;
@@ -560,7 +561,7 @@ export const lesson: Lesson = {
     title: 'Voices and pictures',
     text: [
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads words and phrases from her pages and podcast, ${fromAnna}. Some of her recordings were trimmed and their volume adjusted.`,
-      `The conversations and some words and phrases use four computer-made voices from [Google Gemini](${google}). Leda reads Mariia, the girl and the words and phrases. Gacrux reads Nina. Puck reads Andrii and the visitor. Sulafat reads the boy.`,
+      `The conversations and some words and phrases use five computer-made voices from [Google Gemini](${google}). Achernar reads Mariia. Leda reads the girl and the words and phrases. Gacrux reads Nina. Puck reads Andrii and the visitor. Sulafat reads the boy.`,
       'The illustrations and handwriting are by Learn Ukrainian ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The framed portrait draws on [The Family of Pavlo Petrenko](https://honchar.org.ua/collections/detail/1180) by Panas Yarmolenko in the Ivan Honchar Museum in Kyiv.',
     ],
   },

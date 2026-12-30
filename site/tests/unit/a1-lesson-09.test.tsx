@@ -141,7 +141,7 @@ test('a wrong greeting explains itself and gives the right line to hear', () => 
 
 test('a person in a conversation cannot change voice, or speak with the voice of the partner', () => {
   const voices: Record<string, string> = {
-    Boy: 'computer-Sulafat', Girl: 'computer-Leda', Nina: 'computer-Gacrux', Andrii: 'computer-Puck', Mariia: 'computer-Leda', Visitor: 'computer-Puck',
+    Boy: 'computer-Sulafat', Girl: 'computer-Leda', Nina: 'computer-Gacrux', Andrii: 'computer-Puck', Mariia: 'computer-Achernar', Visitor: 'computer-Puck',
   };
   const spoken = tables.flatMap(({ table }) => table).filter(([who]) => who in voices);
   expect(new Set(spoken.map(([who]) => who))).toEqual(new Set(Object.keys(voices)));
@@ -162,10 +162,10 @@ test('an answer that is a line of a scene cannot play only a part, or play it in
     [text, recordings[stem(url)].voice.replace('computer-', '')]);
   // Two whole lines would give away the answer to a later question, so Anna Ohoiko says the phrase that is asked for.
   expect(heard(exercises.part)).toEqual([
-    ['До́брий день!', 'anna'], ['Повторі́ть, будь ла́ска.', 'Gacrux'], ['До́брий день! Мене́ зва́ти Ні́на.', 'Gacrux'], ['А хто це?', 'Gacrux'], ['Ду́же дя́кую!', 'Leda'],
+    ['До́брий день!', 'anna'], ['Повторі́ть, будь ла́ска.', 'Gacrux'], ['До́брий день! Мене́ зва́ти Ні́на.', 'Gacrux'], ['А хто це?', 'Gacrux'], ['Ду́же дя́кую!', 'Achernar'],
   ]);
   expect(heard(exercises.visit)).toEqual([
-    ['До́брий день!', 'Leda'], ['Мене́ зва́ти Марі́я.', 'Leda'], ['Ду́же дя́кую!', 'Leda'], ['Будь ла́ска!', 'anna'], ['До поба́чення!', 'Leda'],
+    ['До́брий день!', 'Achernar'], ['Мене́ зва́ти Марі́я.', 'Achernar'], ['Ду́же дя́кую!', 'Achernar'], ['Будь ла́ска!', 'anna'], ['До поба́чення!', 'Achernar'],
   ]);
   for (const questions of [exercises.visit, exercises.part]) questions.forEach((question, i) => {
     for (const later of questions.slice(i + 1)) expect(question.sounds[0].text).not.toContain(right(later)[0].replace(' …', ''));
