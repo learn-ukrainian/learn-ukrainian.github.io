@@ -481,7 +481,7 @@ In row 209 (e44d8ae8 → 2e6f0946), «На допомогу Яковлєву п�
 
 ## Teacher readings of edition 0.9
 
-Gemini 4 Neon read four successive texts. The [teacher record](../../teacher-reads/bio/kost-hordiyenko.json) pairs the second reading (the required correction in paragraph 22) with the fourth (before the heading and paragraph 30 note changed). Its earlier plan is the one the teacher received for both of the first two readings. The first and third answers below belong to different text and plan combinations. Neither counts as a reading of the current text.
+Gemini 4 Neon read five successive texts. The [teacher record](../../teacher-reads/bio/kost-hordiyenko.json) pairs the second reading, which required a correction in paragraph 22, with the fifth, which covers the current text. The first two readings shared a plan. The first, third and fourth answers below retain the fingerprints and plan digests of the texts the teacher saw.
 
 | Reading | Text | Finished in UTC | Result |
 | --- | --- | --- | --- |
@@ -489,6 +489,7 @@ Gemini 4 Neon read four successive texts. The [teacher record](../../teacher-rea
 | hist20-teach2-kost | aa3dd326dd | 2026-12-30T04:41:14Z | One required point, corrected in paragraph 22 in 984e82d588. |
 | hist20-teach3-kost | 984e82d588 | 2026-12-30T06:41:51Z | No required points. This reading preceded the correction to paragraph 31. |
 | hist20-teach4-kost | 5afe143358 | 2026-12-30T09:19:32Z | No required points on the text after the correction to paragraph 31. |
+| hist20-teach5-kost | 2a5c67e7d0 | 2026-12-30T11:27:51Z | No required points after the change to «Сучасники» and the note to paragraph 30. |
 
 ### hist20-teach-kost
 
@@ -501,3 +502,34 @@ Gemini 4 Neon read four successive texts. The [teacher record](../../teacher-rea
 ```json
 {"fingerprint": "sha256-v2-b64:NUDsQwHIyZ2lUag8Tqq9RlS4xBiDgFO2gz0pPs5jya0", "plan_sha256": "aa9b7b964036245fb57dcfb74a159d31d065360493f4d670767bd311cd844e80", "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d", "must": []}
 ```
+
+### hist20-teach4-kost
+
+```json
+{"fingerprint": "sha256-v2-b64:iAujeTSiSii36p_DskeeE0Y8DEW6YdfAe6oO9xhGm6I", "plan_sha256": "10e52dad88b3621adc808a92d47f4a7e79c65917921c21db7316deb4fc293ce9", "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d", "must": []}
+```
+
+## Source comparisons for edition 0.9
+
+The [source record](../../../site/src/data/source-checks/bio/kost-hordiyenko.json) groups the six parts and the 11 answers from hist20-rc9-kost into one reading of all 936 distinct statements at 4510c4db95. The table names each run and the IDs found only on earlier texts. A change to a neighbouring sentence can change an ID even when the words stay the same.
+
+| Run | Text | Finished in UTC | Answers | IDs absent from 2a5c67e7d0 |
+| --- | --- | --- | ---: | --- |
+| hist20-rcg-kost | 4510c4db95 | 2026-12-29T15:57:08Z | 8 | f045dd66 1b5b0baa 00928414 |
+| hist20-rc-kostp6 | 4510c4db95 | 2026-12-29T23:55:15Z | 127 | d63631d5 0e94c0d8 ed0dbabe e93c8fb4 b4e65c41 40acd7f3 eb1b2801 0277f96a 4ae3a0fb 67e43509 |
+| hist20-rc-kostp4 | 4510c4db95 | 2026-12-29T23:57:35Z | 168 | 99649dea ab30afc3 6e35efa8 425b892d 7734ef06 15033f2c f54986f3 7a8433f1 eedf3815 03e10011 95fc3d51 |
+| hist20-rc-kostp5 | 4510c4db95 | 2026-12-29T23:58:20Z | 157 | 90960366 d1335de6 689ff200 9d89de57 600bb5da 27886f6e 9cdfd7aa ee9527ad c9e7ba2e 87b79b56 |
+| hist20-rc-kostp2 | 4510c4db95 | 2026-12-30T00:36:11Z | 155 | 96ff023c db28c79a 68b0b4db 9ff750a4 a7acfdd0 3f44b606 023617db 25cc8d97 eb9e6a5a bd92a766 d654e081 e9f0927c 3678eff5 c9e7fa26 1c3648ab 8af4ff81 dfd652c2 9b65f69a 2cd5c83e 3cd5b1b9 dbadf5c1 5c77e0f5 cae308b6 89497092 |
+| hist20-rc-kostb1 | 4510c4db95 | 2026-12-30T00:37:04Z | 158 | 01caf03a 7ef51d4b edc55a5b e5ad40cd fef8ae03 41e9c638 cca55610 ce05e437 4846d2c1 992674ec 31125e09 3ae77e56 aad5e225 b19fa55b 4933708e 0c7a3541 5175843f 8195eac0 a63a8664 ae869d64 d4ce08d2 8f8e626c f2fe78fc |
+| hist20-rc-kostb3 | 4510c4db95 | 2026-12-30T01:12:35Z | 160 | bf3483b5 73b23178 aca873f9 dc2c46cc 1e95eb20 |
+| hist20-rc2-kost2 | aa3dd326dd | 2026-12-30T03:39:54Z | 121 | d6d374a5 faba9835 1cd66b9f f617ed03 303c3640 3c3ab8ef 56f102ec 3a7ea0b6 1d2f5cc5 7e2d0302 db036960 0161e216 abb2700f dd515738 c4e866c9 dc5ba1ce a5911a45 e4fea1bc 68e01a05 7a1e6c62 2a9a5b6e 25d52166 e97aa6bd 096152db c9e7ba2e 1fbebc57 ca7e564b |
+| hist20-rc3-kost | aa3dd326dd | 2026-12-30T04:08:08Z | 49 | faba9835 1cd66b9f f617ed03 db036960 0161e216 abb2700f dd515738 c9e7ba2e |
+| hist20-rc3-kost3 | 984e82d588 | 2026-12-30T06:43:12Z | 8 | — |
+| hist20-rc8-kost | 984e82d588 | 2026-12-30T07:17:24Z | 19 | e44d8ae8 |
+| hist20-rc4-kost6 | 5afe143358 | 2026-12-30T09:14:16Z | 5 | — |
+| hist20-rc9-kost | 4510c4db95 | 2026-12-30T10:09:16Z | 11 | f045dd66 e44d8ae8 1b5b0baa 00928414 |
+| hist20-rc5-kost7 | 2a5c67e7d0 | 2026-12-30T11:22:20Z | 6 | — |
+
+The last comparison covers both placements of 57d61634. It also covers the revised note to paragraph 30 (f045dd66 → fcf9e615) and «Сучасники». The earlier comparison hist20-rc4-kost6 covers the corrected first sentence of paragraph 31 (e44d8ae8 → 2e6f0946).
+
+For 7e5d8d32 and 4e180bb8, the series lead measured the public recordings with ffprobe on 30 December 2026. Rounded to whole seconds, `hr-hh-21-08-17_holovatyi.mp3` runs for 2,193 seconds (36:33) and `hr_rankova-hvylya-17-06-28_alforov.mp3` for 1,418 seconds (23:38). These agree with hist20-rc8-kost. The map credit (f2f64733) reads «Береги й русла річок — Natural Earth.»
