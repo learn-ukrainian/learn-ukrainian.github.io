@@ -164,10 +164,11 @@ def page_faults(page: Page, about: dict[str, dict[str, str]], dist: Path) -> lis
         for pair in compare(lines):
             if pair.like_one():
                 why = f"two people sound like one, {pair}, so record the conversation again (scene {number})"
-            elif pair.apart is None and (pair.lines < ENOUGH or pair.voices is None):
-                why = f"could not measure whether the two voices differ, {pair} (scene {number})"
-                if pair.voices is not None:
-                    print(f"lesson {page.lesson}: note, {place}: {why}")
+            elif pair.apart is None:
+                if pair.voices is None:
+                    why = f"could not measure whether the two voices differ, {pair} (scene {number})"
+                else:
+                    print(f"lesson {page.lesson}: note, {place}: pitch not measured, {pair} (scene {number})")
                     continue
             else:
                 continue
