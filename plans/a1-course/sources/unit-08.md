@@ -39,7 +39,7 @@ This pack tells the writer how Ukrainian teachers introduce each point, and give
 | СУМ-20 (copy) | Словник української мови у 20 томах, read in the copy on slovnyk.me. We do not hold the official text of these words, so the copy was not compared with it | used for checking only |
 | ВТС | Великий тлумачний словник сучасної української мови, read on slovnyk.me | used for checking only |
 
-In the word tables, “under …” names the entry that has the meaning, because the word itself only points there.
+In the word tables, “under …” names the entry that explains the meaning, including when a separate headword points to it.
 
 “p.” is the printed page. “Section p.” is the page number of the scan in our corpus. It can differ from the printed one by two or three pages, so look it up in the book before you cite it.
 
@@ -114,16 +114,16 @@ Lengths of PodorozhiUA files were measured from the files. Lengths of the podcas
 | екску́рсія |  | guided tour; excursion | use | ВТС | ULIF |
 | пляж |  | beach | use | СУМ-20 (copy) | ULIF |
 | клуб |  | club | use | ULIF | ULIF |
-| неда́вно | нещода́вно | recently | use | СУМ-20 (copy), under недавній | ULIF |
+| неда́вно | нещода́вно | recently | use | СУМ-20 (copy), недавно under недавній; нещодавно has its own entry | ULIF |
 | рані́ше |  | earlier; before | use | СУМ-20 (copy) | ULIF |
-| ве́село |  | fun; cheerfully | use | СУМ-20 (copy), under веселий | ULIF |
+| ве́село |  | cheerfully; it is fun | use | СУМ-20 (copy), весело, adverb and predicate | ULIF |
 | чудо́во |  | wonderfully; great | use | СУМ-20 (copy) | ULIF |
 | сам | сама́, саме́, самі́ | alone; by oneself | use | СУМ-20 (copy) | ULIF |
 | ніде́ |  | nowhere | understand | СУМ-20 (copy) | ULIF |
 | відря́дження |  | business trip | understand | СУМ-20 (copy) | ULIF |
 | доро́га |  | road; way | understand | ВТС | ULIF |
 | фестива́ль |  | festival | understand | СУМ-20 (copy) | ULIF |
-| гурт |  | band; group | understand | ВТС | ULIF |
+| гурт |  | band; group | understand | ULIF for “group”; GRAC «музичний гурт» for “band” | ULIF |
 
 **Doubtful:** раніше also means “earlier”; недавно and нещодавно mean the same. ВЕСУМ and ULIF know both. Ніде́ is “nowhere”; ULIF has ні́де as a separate word (“there is no place to…”).
 
@@ -211,7 +211,7 @@ Source: <https://whc.unesco.org/en/list/865>.
 | --- | --- | --- | --- | --- | --- |
 | розповіда́ти |  | to tell (a story) | use | СУМ-20 (copy) | ULIF |
 | ката́тися |  | to ride; to go for a ride | use | СУМ-20 (copy) | ULIF |
-| купа́тися |  | to bathe; to swim | use | СУМ-20 (copy) | ULIF |
+| купа́тися |  | to bathe; to go into the water to cool off | use | СУМ-20 (copy), купатися; GRAC «купалися в морі» | ULIF |
 | носи́ти |  | to wear; to carry | use | СУМ-20 (copy) | ULIF |
 | ви́ставка |  | exhibition | use | СУМ-20 (copy) | ULIF |
 | пі́сля |  | after | use | СУМ-20 (copy) | ULIF |
@@ -225,7 +225,7 @@ Source: <https://whc.unesco.org/en/list/865>.
 | ра́птом |  | suddenly | understand | СУМ-20 (copy) | ULIF |
 | будува́ти |  | to build | understand | СУМ-20 (copy) | ULIF |
 | ліпи́ти |  | to shape by hand (dumplings, a snowman) | understand | СУМ-20 (copy) | ULIF |
-| малю́нок |  | drawing | understand | СУМ-20 (copy) | ULIF |
+| малю́нок |  | drawing | understand | ULIF, малюнок, sense 1; СУМ-20 (copy), sense 1 | ULIF |
 
 **Doubtful:** та́нець: ULIF shows two stresses, the orthoepic dictionary та́нець. The pack keeps та́нець. Кататися needs на: на велосипеді.
 
@@ -347,8 +347,8 @@ I found no free conversation about feelings in the past. The course needs its ow
 
 ### 6. One fact of Ukrainian life
 
-Ukrainian has a special name for a short funny story: **усмішка**, which also means a smile. The writer **Остап Вишня** made this form in the 1920s, and his «Мисливські усмішки» about hunting are in the class 11 textbook of 2019.
-Source: Авраменко, Українська література, class 11, 2019, section pp. 44, 98–101.
+Ukrainian has a special name for a short humorous story: **усмішка**, which also means a smile. The writer **Остап Вишня** developed this form in the 1920s. The class 11 textbook of 2019 discusses his collection «Мисливські усмішки» and the story «Сом».
+Sources: Авраменко, Українська література, class 11, 2019, section pp. 98–101; СУМ-20 (copy), усмішка, for “smile”.
 
 ## Lesson 68. What is the weather like?
 
@@ -419,7 +419,7 @@ Source: Авраменко, Українська література, class 11,
 | ві́тер |  | wind | use | СУМ-20 (copy) | ULIF |
 | те́пло |  | warm; it is warm | use | СУМ-20 (copy) | ULIF |
 | хо́лодно |  | cold; it is cold | use | СУМ-20 (copy) | ULIF |
-| спеко́тно | жа́рко | hot; it is hot | use | ВТС, under спекотний | ВТС |
+| спеко́тно | жа́рко | hot; it is hot | use | ВТС, спекотно → спекотний → спекотливий; GRAC «було спекотно» | ВТС |
 | со́нячно |  | sunny; it is sunny | use | СУМ-20 (copy) | ULIF |
 | хма́ра |  | cloud | use | СУМ-20 (copy) | ULIF |
 | гра́дус |  | degree | use | СУМ-20 (copy) | ULIF |
@@ -427,12 +427,12 @@ Source: Авраменко, Українська література, class 11,
 | моро́з |  | frost | understand | СУМ-20 (copy) | ULIF |
 | тума́н |  | fog | understand | ULIF | ULIF |
 | гроза́ |  | thunderstorm | understand | ВТС | ULIF |
-| хма́рно |  | cloudy; it is cloudy | understand | СУМ-20 (copy), under хмарний | ULIF |
+| хма́рно |  | cloudy; it is cloudy | understand | СУМ-20 (copy), хмарно, predicate use; хмарний, sense 2 | ULIF |
 | мі́нус |  | minus | understand | СУМ-20 (copy) | ULIF |
 | прогно́з |  | forecast | understand | СУМ-20 (copy) | ULIF |
 | плюс |  | plus | understand | ULIF | ULIF |
 
-**Doubtful:** спеко́тно: ULIF has no entry for the adverb, only the adjective спеко́тний with the same stress. Stress and meaning come from ВТС, which explains the adverb through спекотний, and that word through спекотливий, “very hot”. The СУМ-20 copy has the headword without a meaning. Жарко is understood everywhere, but the corpus of corrected texts changes it to спекотно, so teach спекотно. Тепло́ with the other stress is the noun “warmth”.
+**Doubtful:** спеко́тно: ULIF has no entry for the adverb, only the adjective спеко́тний with the same stress. Stress and meaning come from ВТС, which explains the adverb through спекотний, and that word through спекотливий, “very hot”. The СУМ-20 copy has the headword without a meaning. For the weather, teach спекотно as in GRAC «було спекотно». Тепло́ with the other stress is the noun “warmth”.
 
 ### 4. What English speakers get wrong
 
@@ -525,14 +525,14 @@ Source: Жаркова 4, part 2, p. 58. The book gives the old date, 15 Februar
 | пробле́ма |  | problem | use | СУМ-20 (copy) | ULIF |
 | про́сто |  | simply; just | use | СУМ-20 (copy) | ULIF |
 | спра́вді |  | really | use | СУМ-20 (copy) | ULIF |
-| зрозумі́ло |  | clear; I see | use | ВТС | ULIF |
+| зрозумі́ло |  | clear; “I see” in a reply | use | ВТС, sense 2; GRAC «усе зрозуміло»; dialogues above for the reply | ULIF |
 | причи́на |  | reason | understand | СУМ-20 (copy) | ULIF |
 | втоми́тися |  | to get tired | understand | СУМ-20 (copy), under утомлюватися | ULIF |
 | злама́тися |  | to break down | understand | GRAC «машина зламалася», «велосипед зламався» | ULIF |
 | помили́тися |  | to make a mistake | understand | ULIF | ULIF |
-| пропусти́ти |  | to miss (a lesson, a bus) | understand | СУМ-20 (copy), under пропускати; GRAC «пропустила автобус» for a bus | ULIF |
+| пропусти́ти |  | to miss (a lesson, a bus) | understand | СУМ-20 (copy), under пропускати for a lesson; GRAC «пропустила автобус» in the context of arriving late | ULIF |
 
-**Doubtful:** залиши́тися: ULIF allows two stresses, in the past too (зали́ши́лася). The pack keeps залиши́лася. Помили́тися has one stress only: помили́вся. ULIF has поми́литися (поми́лився) as a separate word, “to soap oneself”. Злама́тися: the meaning “to break down”, for a car or a bicycle, rests on GRAC. ВТС has the word but not this meaning; its first one is “to fall to pieces”. The СУМ-20 copy gives a close meaning for a different verb, лама́тися: “to become unusable”, with a machine as its example. Пропусти́ти: the dictionary entry has missing a lesson; missing a bus rests on GRAC. Тому́ here; то́му is another form.
+**Doubtful:** залиши́тися: ULIF allows two stresses, in the past too (зали́ши́лася). The pack keeps залиши́лася. For “to make a mistake” the stress is помили́вся. ULIF has поми́литися (поми́лився) as a separate word, “to soap oneself”. Злама́тися: the meaning “to break down”, for a car or a bicycle, rests on GRAC. ВТС gives “to fall to pieces” as its first sense. The СУМ-20 copy sends the reader to зла́муватися. The separate entry лама́тися, sense 2, gives “to become unusable” with a machine as its example. Пропусти́ти: the dictionary entry has missing a lesson; missing a bus rests on GRAC. Тому́ here; то́му is another form.
 
 ### 4. What English speakers get wrong
 
@@ -628,7 +628,7 @@ Source: Коршевнюк, Пізнаємо природу, class 5, 2022, p. 1
 | се́рпень |  | August | use | СУМ-20 (copy) | ULIF |
 | ве́ресень |  | September | use | СУМ-20 (copy) | ULIF |
 | жо́втень |  | October | use | ВТС | ULIF |
-| листопа́д |  | November | use | СУМ-20 (copy) | ULIF |
+| листопа́д |  | November | use | СУМ-20 (copy), листопад, sense 2 | ULIF |
 | гру́день |  | December | use | ВТС | ULIF |
 | народи́тися |  | to be born | use | СУМ-20 (copy), under народжуватися | ULIF |
 
@@ -826,9 +826,9 @@ Source: Law 3258-IX, <https://zakon.rada.gov.ua/laws/show/3258-20/print>.
 | ви́вчити |  | to learn (and know) | use | СУМ-20 (copy), under вивчати | ULIF |
 | поми́ти |  | to wash (and finish) | use | СУМ-20 (copy) | ULIF |
 | подиви́тися |  | to watch; to have a look | use | СУМ-20 (copy) | ULIF |
-| завда́ння |  | task; exercise | use | ВТС for “task”; ДФ 27.2 for “exercise” | ULIF |
-| намалюва́ти |  | to draw (and finish) | understand | СУМ-20 (copy), under малювати | ULIF |
-| послу́хати |  | to listen (for a while) | understand | СУМ-20 (copy) | ULIF |
+| завда́ння |  | task; homework in дома́шнє завда́ння | use | ВТС for “task”; ДФ 27.2, task 1, for “homework” | ULIF |
+| намалюва́ти |  | to draw (perfective) | understand | СУМ-20 (copy), намалювати → малювати, sense 1 | ULIF |
+| послу́хати |  | to listen (for a while) | understand | СУМ-20 (copy), послухати, sense 2 | ULIF |
 | спи́сок |  | list | understand | СУМ-20 (copy) | ULIF |
 | результа́т |  | result | understand | СУМ-20 (copy) | ULIF |
 | всти́гнути |  | to manage in time | understand | СУМ-20 (copy), under устигати | ULIF |
@@ -851,8 +851,8 @@ Source: Law 3258-IX, <https://zakon.rada.gov.ua/laws/show/3258-20/print>.
 
 ### 6. One fact of Ukrainian life
 
-Every year, around the Day of Ukrainian Writing and Language, people in Ukraine and abroad write the **Радіодиктант національної єдності**: one text is read aloud and everybody writes it down. The date can change: it was 25 October in 2024 and 27 October in 2026. Ukrainian Radio began it in 2000.
-Source: <https://ukrinform.ua/rubric-presshall/4175856-radiodiktant-nacionalnoi-ednosti-2026-v-ukrinformi.html> for 2026 and the year 2000; <https://suspilne.media/culture/894509-ogolosili-rezultati-radiodiktantu-nacionalnoi-ednosti-2024-hto-peremogli/> for 2024.
+Every year, around the Day of Ukrainian Writing and Language, people in Ukraine and abroad write the **Радіодиктант національної єдності**. The date can change: it was 25 October in 2024 and 27 October in 2026. Ukrainian Radio began it in 2000.
+Source: <https://www.ukrinform.ua/rubric-presshall/4175856-radiodiktant-nacionalnoi-ednosti-2026-v-ukrinformi.html> for 2026 and the year 2000; <https://suspilne.media/culture/894509-ogolosili-rezultati-radiodiktantu-nacionalnoi-ednosti-2024-hto-peremogli/> for 2024.
 
 ## Lesson 73. My school years
 
@@ -920,7 +920,7 @@ Source: <https://ukrinform.ua/rubric-presshall/4175856-radiodiktant-nacionalnoi-
 | вступи́ти |  | to enter (a university) | use | СУМ-20 (copy), under вступати | ULIF |
 | дити́нство |  | childhood | use | ВТС | ULIF |
 | одружи́тися |  | to get married | use | СУМ-20 (copy), under одружуватися | ULIF |
-| одру́жений |  | married | use | СУМ-20 (copy), under одружувати | ULIF |
+| одру́жений |  | married | use | СУМ-20 (copy), одружений, adjective use | ULIF |
 | переї́хати |  | to move (to another place) | use | СУМ-20 (copy), under переїжджати | ULIF |
 | ста́ти |  | to become | use | СУМ-20 (copy), under ставати | ULIF |
 | життя́ |  | life | use | ВТС | ULIF |
@@ -941,7 +941,7 @@ Source: <https://ukrinform.ua/rubric-presshall/4175856-radiodiktant-nacionalnoi-
 
 - **“Graduate from”.** Teacher: “No small word: закінчити школу, закінчити університет.”
 - **Student at school.** Студент is only at a university or college. At school say учень or учениця.
-- **Married.** Teacher: “Одружений is for a man.” The usual word for a married woman is not in the course list. See the open questions.
+- **Married.** The lesson uses одружений for a man. The feminine form одру́жена also occurs (ULIF, одружений; СУМ-20 copy, одружений; GRAC «одружена»). See the open questions.
 - **I like math at school.** Teacher: “In the past it is Мені подобалася математика. The verb looks at математика, not at you.”
 
 ### 5. Free recordings
@@ -1036,12 +1036,12 @@ Source: Жаркова 4, part 2, p. 52, and Гільберг, Географі�
 
 - **Forms:** every Ukrainian word form in this file went through `verify_words` (ВЕСУМ). The only misses are surnames of authors, the short name ДФ, the single letter Ч and the endings -ли and -лися.
 - **Words of the lessons:** all 151 words come from the course word list, with its stress and meaning. Their forms were checked again in ВЕСУМ and their stress in the project’s stress tool, which is built on ULIF.
-- **Meanings of the words:** for 6 of the 151 words the meaning comes from ULIF, for 115 from an unofficial copy of СУМ-20, for 28 from ВТС, for one from the Standard and for one from GRAC. Two of these rows name a second source for a second meaning.
+- **Meanings of the words:** the tables name ULIF, the slovnyk.me copy of СУМ-20, ВТС, the Standard and GRAC. Where a phrase has a more specific meaning, the row identifies the context.
 - **Stress in sentences:** taken from the same tool. Where it gave two readings, I chose by meaning; where that choice matters, it stands under “Doubtful”.
 - **Sentences:** 203 single sentences, 12 of them marked A. The B sentences and the dialogues were written for this pack, and no independent reader has checked them yet.
 - **Order of the course:** each sentence was compared with the word list by dictionary form. Early grammar that a word check cannot see is named under “Take care”.
 - **Part 4** is the writer’s own teaching judgement, based on where the sources slow down. It is not a study of learners’ mistakes.
-- **Web pages:** the UNESCO page did not open for my script; I confirmed the year 1998 through a web search that shows the page. The law page opened without its text; its content was confirmed through the search and a news report. The Suspilne page about 2024 refused my script; I read it in the copy at web.archive.org.
+- **Web pages:** the dates of the dictation are from Suspilne for 2024 and Ukrinform for 2026. The UNESCO date for Lviv and the law cited in this pack were checked against search extracts.
 - **Not used:** СУМ-11 and sources in Russian.
 
 ## Open questions
