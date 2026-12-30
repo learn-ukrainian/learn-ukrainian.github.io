@@ -1653,6 +1653,48 @@ def test_the_packet_names_the_words_taught_before_and_no_later_ones() -> None:
     assert "- Lesson 26" not in packet and "- Lesson 27" not in packet
 
 
+def test_lesson_16_packet_applies_the_immersion_step_and_the_closing_questions() -> None:
+    """Defect class: a new packet gives the wrong vocabulary step or puts the reader's questions out of order."""
+    packet = tr.build_plan_packet("a1/lesson-16")
+    decisions = packet.split("## Standing decisions of the owner (A1)")[1]
+    readme = (tr.ROOT / tr.A1_COURSE_DIR_REL / "README.md").read_text(encoding="utf-8")
+    questions = re.findall(r"^\d\. ((?:Does the page|Is there).+\?)$", readme, re.M)
+    assert len(questions) == 3
+    assert questions[0].startswith("Is there Ukrainian, also a title, a heading or a direction")
+    sequence = decisions.index("practise with English")
+    step = decisions.index("Immersion step 13–17 (142 words met before; 35–50% Ukrainian words)")
+    positions = [sequence, step, *(decisions.index(question) for question in questions)]
+    assert positions == sorted(positions)
+    assert "Bring back practised titles and directions" in decisions
+    assert "Directions are in English in units 1–6" not in packet
+    assert "Does the language of explanations and directions suit the unit?" not in packet
+
+
+def test_closing_packet_includes_english_edit_counts(tmp_path: Path) -> None:
+    """Defect class: formatted English edit word counts disappear from the closing packet."""
+    course_dir = tmp_path / tr.A1_COURSE_DIR_REL
+    notes = course_dir / "lessons/lesson-16/edit-notes.md"
+    notes.parent.mkdir(parents=True)
+    for name in ("lessons.tsv", "words.tsv", "immersion.tsv"):
+        (course_dir / name).write_bytes((tr.ROOT / tr.A1_COURSE_DIR_REL / name).read_bytes())
+    notes.write_text("English edit word counts: 1,200 before, 900 after.\n", encoding="utf-8")
+    assert "English edit word counts: 1,200 before, 900 after." in tr.build_plan_packet("a1/lesson-16", root=tmp_path)
+
+
+def test_check_keeps_the_ten_public_readings_bound_to_their_packets(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: the new immersion policy breaks the plan hashes of the ten public readings."""
+    pages = [f"a1/lesson-{number:02d}" for number in range(1, 11)]
+    monkeypatch.setattr(tr, "public_pages", lambda *args, **kwargs: pages)
+    assert all(tr.record_path(page).is_file() for page in pages)
+    tr.main(["check", "--no-dist", "--no-base-compare"])
+    output = capsys.readouterr().out
+    assert "across 10 public page(s)" in output
+    assert "plan_sha256" not in output
+    assert "cannot verify teacher reading" not in output
+
+
 @pytest.mark.parametrize("teaches", ["", "poetry", "grammar", "review", None])
 def test_a_lesson_without_a_known_kind_is_refused(teaches: str | None, tmp_path: Path) -> None:
     """Defect class: an empty or misspelt kind silently drops the checks and the questions of the lesson."""

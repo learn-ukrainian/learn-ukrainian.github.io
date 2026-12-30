@@ -6,13 +6,13 @@ import importlib.util
 import re
 from collections.abc import Callable
 from functools import cache
-from pathlib import Path
 from types import ModuleType
 
-from scripts.a1_course.page import Fault, Page, letter_cards, plain
+from scripts.a1_course.immersion import COURSE as COURSE
+from scripts.a1_course.immersion import LAST_LEGACY_IMMERSION_LESSON
+from scripts.a1_course.page import CYRILLIC, Fault, Page, letter_cards, plain
 from scripts.a1_course.text import unit_faults
 
-COURSE = Path(__file__).resolve().parents[2] / "plans/a1-course"
 ALPHABET = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя"
 WORD = re.compile("[А-Яа-яЄєІіЇїҐґ\u0301’']+")
 
@@ -49,7 +49,8 @@ def course_faults(
     without a recording (``sound.printed_only``): a letter card with such a word has no sound."""
     topics = teaching(row)
     faults = unit_faults(page, row["unit"])
-    if _same(page.title) != _same(row["title"]):
+    localized_title = page.lesson > LAST_LEGACY_IMMERSION_LESSON and CYRILLIC.search(page.title)
+    if not localized_title and _same(page.title) != _same(row["title"]):
         faults.append(Fault(page.lesson, "title", f"is “{page.title}”, but the outline says “{row['title']}”"))
     numbers = [
         int(n) for line in page.lines if not line.in_exercise for n in re.findall(r"\bLesson (\d+)\b", line.text)
@@ -124,14 +125,17 @@ def teacher_questions(row: dict, lessons: list[dict]) -> str:
     topics = teaching(row)
     # The learner reads the first words of the alphabet before their lesson in the word table, with a picture or a gloss.
     glossed = " A word shown with its meaning is not a fault here." if "letters" in topics else ""
+    language_question = ""
+    if int(row["lesson"]) <= LAST_LEGACY_IMMERSION_LESSON:
+        language_question = " Does the language of explanations and directions suit the unit?"
     questions = [
         f"## What this lesson teaches — {row['teaches']}",
         "Answer each of these questions in your reading.",
         "Which word on the page is not in the lists of words taught up to this lesson? Names and other forms of a "
         f"listed word are not new.{glossed} In which exercise could a second answer also be right? "
         "Both are always a MUST.",
-        "Can a beginner solve each task with the forms taught so far? Which form arrives too early? "
-        "Does the language of explanations and directions suit the unit?",
+        "Can a beginner solve each task with the forms taught so far? Which form arrives too early?"
+        + language_question,
     ]
     if point := topics.get("grammar"):
         questions.append(

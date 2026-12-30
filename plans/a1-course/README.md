@@ -91,7 +91,7 @@ seven teach letters or handwriting.
 
 | The lesson teaches | What to check |
 | --- | --- |
-| All lessons | Can a beginner solve each exercise with the words and forms taught so far? Check the key, feedback, spelling, stress, dictionary forms and possible Russianisms. Check the language and length against the unit. The word table schedules later practice. |
+| All lessons | Can a beginner solve each exercise with the words and forms taught so far? Check the key, feedback, spelling, stress, dictionary forms and possible Russianisms. The word table schedules later practice. |
 | Grammar | Show one new point in a situation before explaining it. Have learners use it in sentences. Look for forms taught too early. |
 | Conversation | Read the [whole scene](../../docs/best-practices/dialogues.md). Keep the right form of address. Give the learner a turn. |
 | A closed set | Include every member and practise each by ear and in writing, including those met earlier. |
@@ -99,15 +99,23 @@ seven teach letters or handwriting.
 | Review | Introduce no words or grammar. Bring back the unit's words and grammar. Finish with the task the unit promised. |
 
 Give the main passage the section ID `main-text`. The check counts Ukrainian words in its prose and
-dialogue lines, including one-letter words. Lesson 1 uses its original `hello` section. The five
-length bands come from the outline. The share of Ukrainian letters in the lesson prose is printed
-for guidance. Units 1–6 keep English directions, units 4–6 have bilingual teaching headings and familiar
-instructions switch to Ukrainian from unit 7. The teacher judges the explanations against the unit.
+dialogue lines, including one-letter words. Lesson 1 uses its original `hello` section. The minimum
+length rises with the unit. Published editions keep their original length limits until they are revised.
 
 A `closed set` entry names the members by their `word` in `words.tsv`. A `TypeWords` dictation
 can cover both listening and writing. The check uses the dictionary readings of inflected answers.
 Run the course checker and the teacher’s automatic checks before the reading. The teacher receives the questions for the selected kinds,
 the unit sequence, and the grammar and words taught earlier.
+
+### How much Ukrainian
+
+Use the [immersion policy in the outline](outline.md) and its [step table](immersion.tsv) for what the learner can read at each step.
+Run `.venv/bin/python -m scripts.a1_course.check --immersion` to see the curve for all built lessons, with the step and range from lesson 10.
+The closing reader records a reason when the share falls outside the range. Each yes stops release. Mark the line.
+
+1. Is there Ukrainian, also a title, a heading or a direction, whose words the learner was not taught?
+2. Does the page say something in English that this learner can already understand in Ukrainian?
+3. Is there a Ukrainian line, outside conversations, exercises and word lists, that he could lose without losing a task, a meaning or a teaching point?
 
 ## Computer voices
 
@@ -196,7 +204,7 @@ main server (`LEARN_UKRAINIAN_SERVER_ROLE=main-server`).
 | 1. Gather the sources for the unit in `sources/unit-NN.md`, using its two-digit number | course planner |
 | 2. Plan what the lesson teaches, what learners already know and what comes next | course planner |
 | 3. Write the text and exercises and build the hidden page using the site's exercise types | Claude Opus |
-| 4. Edit the English and tone, propose any Ukrainian changes and record the edits in the lesson's `edit-notes.md` | Astra |
+| 4. Cut and simplify the English without adding an English sentence. Propose Ukrainian changes and record the edits in `edit-notes.md`. For the closing packet, add a line in the form `English edit word counts: 120 before, 90 after.` Send the lesson back if the English word count rises. | Astra |
 | 5. Run every check that fits what this lesson teaches with `scripts/a1_course/check.py` and `scripts/review/teacher_read.py check-a1`, then repair what the checks find | the writer |
 | 6. Try Anna Ohoiko's free recordings first, then Wikimedia Commons, then our own computer voice. Check the sound. A model given only a transcript cannot count as a listener. | sound worker |
 | 7. Read the finished page as a teacher, section by section, using the private tutor instructions, lesson plan and phone images | Gemini Neon |
@@ -280,7 +288,7 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 
 | Checked | Rules |
 | --- | --- |
-| Text | no production notes, no descriptions of sounds, no orders outside an exercise, no Ukrainian directions in units 1-6, no syllable called a beat |
+| Text | no production notes, no descriptions of sounds, no orders outside an exercise, no syllable called a beat |
 | Course | title and number as in `lessons.tsv`; complete letter cards; only letters already met |
 | Exercises | one right answer, a key that agrees with the recording, feedback for each answer, no answer shown before |
 | Handwriting | a teaching part directly before each practice of joined letters, with every letter that is practised alone and two or three words |

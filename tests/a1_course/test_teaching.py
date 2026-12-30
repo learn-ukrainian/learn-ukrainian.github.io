@@ -58,18 +58,27 @@ def page_at(tmp_path: Path, number: int, body: str) -> Page:
 def test_passage_limits_ignore_glosses_headings_and_exercises(tmp_path: Path, unit: int, low: int, high: int) -> None:
     def faults(n: int) -> list:
         body = f'<section id="main-text"><h2>Read / Ми</h2><p>{"я " * n} gloss</p></section><p>Ми</p>'
-        return text.unit_faults(page_at(tmp_path, 26, body), unit)
+        return text.unit_faults(page_at(tmp_path, 10, body), unit)
 
     assert faults(low - 1) and faults(high + 1)
     assert not faults(low) and not faults(high)
-    assert text.unit_faults(page_at(tmp_path, 26, "<p>text</p>"), unit)
+    assert text.unit_faults(page_at(tmp_path, 10, "<p>text</p>"), unit)
 
 
-def test_wrong_language_role_is_not_hidden_by_the_overall_percentage(tmp_path: Path) -> None:
+def test_the_reader_judges_heading_and_instruction_language_in_new_editions(tmp_path: Path) -> None:
     passage = f'<p id="main-text">{"ми " * 70}</p>'
-    for unit, bad in [(4, "<h2>Only English</h2>"), (7, island("Quiz", {"instruction": "Choose one."}))]:
-        assert text.unit_faults(page_at(tmp_path, 29, passage + bad), unit)
-        assert not text.unit_faults(page_at(tmp_path, 29, passage + "<h2>Read / Ми</h2>"), unit)
+    for unit, text_to_read in [(4, "<h2>Only English</h2>"), (7, island("Quiz", {"instruction": "Choose one."}))]:
+        assert not text.unit_faults(page_at(tmp_path, 29, passage + text_to_read), unit)
+
+
+def test_a_new_lesson_can_use_the_ukrainian_title_on_the_page(tmp_path: Path) -> None:
+    """Defect class: the outline's English title prevents a new lesson from using a Ukrainian title."""
+    preview = tmp_path / "lesson-11.html"
+    preview.write_text(
+        f'<main><p>Lesson 11</p><h1>Звідки ти?</h1><p id="main-text">{"ми " * 15}</p></main>',
+        encoding="utf-8",
+    )
+    assert not course.course_faults(read_page(preview, 11), lesson(11), [], [])
 
 
 def test_review_accepts_only_the_words_of_earlier_phrases_named_in_its_plan(tmp_path: Path) -> None:
@@ -142,7 +151,7 @@ def test_command_checks_unit_even_without_dictionary_receipts(
     )
     assert check.main(["29", "--dist", str(tmp_path), "--data", str(tmp_path), "--receipt-dir", str(tmp_path)]) == 1
     output = capsys.readouterr().out
-    assert "40–70" in output and "receipt" in output and "%" in output
+    assert "needs at least 40" in output and "receipt" in output and "% Ukrainian words" in output
 
 
 def test_english_directions_glossary_labels_and_credits_are_not_lesson_headings(tmp_path: Path) -> None:
@@ -152,9 +161,9 @@ def test_english_directions_glossary_labels_and_credits_are_not_lesson_headings(
         '<section id="words"><h2>Words / Ми</h2><h3>Words to use</h3></section>'
         "<footer><h2>Credits</h2></footer>"
     )
-    assert not text.unit_faults(page_at(tmp_path, 29, body), 4)
+    assert not text.unit_faults(page_at(tmp_path, 10, body), 4)
     bad = body.replace("Read / Ми", "Read")
-    assert len(text.unit_faults(page_at(tmp_path, 29, bad), 4)) == 1
+    assert len(text.unit_faults(page_at(tmp_path, 10, bad), 4)) == 1
 
 
 @pytest.mark.parametrize(

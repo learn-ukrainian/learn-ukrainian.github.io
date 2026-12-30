@@ -46,6 +46,7 @@ from bs4.element import Tag
 
 from scripts.a1_course import vowels
 from scripts.a1_course.course import teacher_questions, teaching
+from scripts.a1_course.immersion import CLOSING_QUESTIONS, LAST_LEGACY_IMMERSION_LESSON, immersion_step
 from scripts.a1_course.sound import named_listener
 
 # Recordings proven wrong by ear and by sound check: refused by SHA-256 hash everywhere,
@@ -1283,6 +1284,16 @@ def _story_plan(folder: Path) -> list[str]:
     return sections
 
 
+# These exact words are part of the plan hashes of the published A1 editions.
+LEGACY_A1_OUTLINE_PARAGRAPH = (
+    "In units 1–3, English explains the Ukrainian examples and the main text is 15–40 words. "
+    "In units 4–6, headings are bilingual and texts grow to 40–70 words. "
+    "Familiar instructions become Ukrainian in units 7–9 (70–100 words). "
+    "Units 10–12 use easy Ukrainian explanations with English for new grammar (100–150 words). "
+    "Units 13–14 use Ukrainian with English support for new words and hard points (150–200 words)."
+)
+
+
 def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None = None) -> str:
     """Build a concise plan + prior/next context + standing owner decisions file for the reader."""
     if extra_plan is not None and not re.fullmatch(r"a1/lesson-\d+", page):
@@ -1300,6 +1311,7 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
         course_dir = root / A1_COURSE_DIR_REL
         lessons_rows = _read_tsv(course_dir / "lessons.tsv")
         words_rows = _read_tsv(course_dir / "words.tsv")
+        immersion = ""
         match = re.fullmatch(r"a1/lesson-(\d+)", page)
         if match:
             num = int(match.group(1))
@@ -1338,6 +1350,23 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                     "## Words already taught\n\n"
                     + "\n".join(f"- Lesson {n}: {', '.join(found)}" for n, found in sorted(met.items()))
                 )
+            if num <= LAST_LEGACY_IMMERSION_LESSON:
+                immersion = "- Directions are in English in units 1–6; Ukrainian share rises later.\n"
+            else:
+                if not met:
+                    raise ValueError(f"words.tsv has no prior words for {page}")
+                words_met = sum(len(found) for found in met.values())
+                step = immersion_step(num, words_met, course_dir)
+                questions = "\n".join(f"  {n}. {question}" for n, question in enumerate(CLOSING_QUESTIONS, 1))
+                immersion = (
+                    "- For title words, directions and grammar words, first teach and practise with English. "
+                    "Then use them with English beside them. Finally, use them alone.\n"
+                    f"- Immersion step {step.lessons} ({words_met:,} words met before; {step.share} Ukrainian words). "
+                    f"{step.guidance}\n"
+                    "- The share follows from what the learner has been taught. Record a reason for a share outside the range.\n"
+                    "- Closing reader: each yes stops release. Mark the line.\n"
+                    f"{questions}\n"
+                )
             lesson_words = [r for r in words_rows if r.get("lesson") == str(num)]
             if lesson_words:
                 sections.append(
@@ -1352,13 +1381,32 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                 raw = plan_file.read_bytes()
                 excerpt = raw.decode("utf-8").partition("## Changes to the text")[0].strip()
                 sections.append(f"## Lesson plan\n\n{excerpt}\n\nFull plan SHA-256: {sha256_bytes(raw)}")
+            edit_notes = course_dir / "lessons" / f"lesson-{nn}" / "edit-notes.md"
+            if (
+                num > LAST_LEGACY_IMMERSION_LESSON
+                and edit_notes.is_file()
+                and (counts := re.search(
+                    r"(?m)^English edit word counts: [0-9]+(?:,[0-9]{3})* before, [0-9]+(?:,[0-9]{3})* after\.$",
+                    edit_notes.read_text(encoding="utf-8"),
+                ))
+            ):
+                sections.append("## English edit\n\n" + counts[0])
             inputs = [("Course outline", course_dir / "outline.md")]
             unit = _a1_unit_for_lesson(num, root)
             if unit:
                 inputs.append(("Unit sources", course_dir / f"sources/unit-{unit}.md"))
             for title, path in inputs:
                 if path.is_file():
-                    sections.append(f"## {title}\n\n" + path.read_text(encoding="utf-8"))
+                    content = path.read_text(encoding="utf-8")
+                    if title == "Course outline":
+                        paragraph = LEGACY_A1_OUTLINE_PARAGRAPH + "\n\n" if num <= LAST_LEGACY_IMMERSION_LESSON else ""
+                        content = re.sub(
+                            r"(?ms)^\*\*How much Ukrainian\.\*\* .+?(?=^## )",
+                            paragraph,
+                            content,
+                            count=1,
+                        )
+                    sections.append(f"## {title}\n\n" + content)
         elif page == "a1/index":
             outline_file = course_dir / "outline.md"
             if outline_file.is_file():
@@ -1370,7 +1418,7 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
             "- No English sound approximations for how Ukrainian letters sound: learners hear native recordings.\n"
             "- Handwriting and italics are taught from Lesson 1 in every lesson that brings new letters (never optional), "
             "because printed italics have handwriting shapes (т, и, п, д, г).\n"
-            "- Directions are in English in units 1–6; Ukrainian share rises later.\n"
+            f"{immersion}"
             "- Sound priority: Anna Ohoiko's free recordings first, then Wikimedia Commons, then our own computer voice."
         )
     elif page.startswith("bio/") and page != "bio/index":

@@ -24,6 +24,7 @@ from scripts.a1_course import newsounds
 from scripts.a1_course.conversation import conversation_faults, known_edition
 from scripts.a1_course.course import COURSE, course_faults, tables, teaching
 from scripts.a1_course.exercises import exercise_faults
+from scripts.a1_course.immersion import FIRST_IMMERSION_LESSON, immersion_line
 from scripts.a1_course.lesson import lesson_faults
 from scripts.a1_course.links import ask_links, link_faults
 from scripts.a1_course.page import Fault, read_page
@@ -283,6 +284,8 @@ def check_lesson(
     if len(pages) != 1:
         return [Fault(number, "page", f"the site has {len(pages)} pages for lesson-{number:02d}, not 1")]
     page, table, path = read_page(pages[0], number), course.table("words.tsv"), receipts / RECEIPT.format(number)
+    if number >= FIRST_IMMERSION_LESSON:
+        print(immersion_line(page, table))
     receipt = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     lesson_data = data / f"lesson-{number:02d}/lesson.ts"
     missing: list[dict] = []
@@ -441,8 +444,10 @@ def main(argv: list[str] | None = None) -> int:
         epilog="Examples:\n"
         "  .venv/bin/python -m scripts.a1_course.check\n"
         "  .venv/bin/python -m scripts.a1_course.check 1 2 --dist site/dist\n"
+        "  .venv/bin/python -m scripts.a1_course.check --immersion\n"
         "  .venv/bin/python -m scripts.a1_course.check 1 --receipts --raw-dir takes --page doubts.html\n"
-        "Outputs: one line for each fault on stdout (lesson, place, reason). With --receipts it also asks the\n"
+        "Outputs: one immersion line per built lesson from lesson 10 and one line per fault on stdout.\n"
+        "With --receipts it also asks the\n"
         "local dictionaries about new or changed Ukrainian, measures and listens to new recordings on this machine and\n"
         "opens every link; it writes lesson-NN/receipt.json in plans/a1-course/lessons.\n"
         "Exit codes: 0 no fault, 1 at least one fault, 2 wrong use or no built site.\n"
@@ -453,6 +458,7 @@ def main(argv: list[str] | None = None) -> int:
         help="lesson numbers (e.g. 1 2); by default check every lesson, keeping the rule of unchanged receipts",
     )
     parser.add_argument("--dist", type=Path, default=ROOT / "site/dist", help="the built site (default: site/dist)")
+    parser.add_argument("--immersion", action="store_true", help="print only the immersion curve for built lessons")
     parser.add_argument("--data", type=Path, default=ROOT / "site/src/data/a1/lessons", help=argparse.SUPPRESS)
     parser.add_argument(
         "--receipts",
@@ -469,6 +475,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--run-id", default=None, help="with --receipts: explicit run identifier recorded in sound_check_run")
     parser.add_argument("--receipt-dir", type=Path, default=COURSE / "lessons", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    if args.immersion and (args.receipts or args.page or args.raw_dir):
+        parser.error("--immersion cannot be combined with receipt or listening-page options")
     if args.raw_dir and not args.receipts:
         parser.error("--raw-dir requires --receipts")
     if not (args.dist / "index.html").is_file():
@@ -480,6 +488,15 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     chosen = {number: pages for number, pages in lessons.items() if not args.lesson or number in args.lesson}
     course = tables()
+    if args.immersion:
+        words = course.table("words.tsv")
+        for number, pages in chosen.items():
+            if len(pages) > 1:
+                print(f"check: multiple built pages for lesson {number}", file=sys.stderr)
+                return 2
+            if pages:
+                print(immersion_line(read_page(pages[0], number), words))
+        return 0
     to_hear: list[tuple[str, Path, str]] = []
     faults = [
         fault

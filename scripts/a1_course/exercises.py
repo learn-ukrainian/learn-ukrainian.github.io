@@ -10,6 +10,7 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass, replace
 from typing import Any
 
+from scripts.a1_course.immersion import LAST_LEGACY_IMMERSION_LESSON
 from scripts.a1_course.page import ACUTE, CYRILLIC, Component, Exercise, Fault, Page, letter_cards, plain, strings
 from scripts.a1_course.text import ENGLISH_UNTIL_UNIT
 
@@ -364,7 +365,7 @@ RULES: dict[str, Callable[[Props, dict[str, str], Quiet], Iterator[str]]] = {
 }
 
 
-def _part_faults(part: Component, unit: int, meanings: dict[str, str], quiet: Quiet) -> Iterator[str]:
+def _part_faults(part: Component, legacy_english: bool, meanings: dict[str, str], quiet: Quiet) -> Iterator[str]:
     if part.name not in RULES:
         yield f"the exercise type {part.name} has no rule yet; add it to RULES in scripts/a1_course/exercises.py"
         return
@@ -376,7 +377,7 @@ def _part_faults(part: Component, unit: int, meanings: dict[str, str], quiet: Qu
     except (AttributeError, IndexError, KeyError, TypeError) as error:
         yield f"{part.name}: its data has another shape than the rule expects ({error!r})"
     setting, value = IN_ENGLISH.get(part.name, ("", None))
-    if unit <= ENGLISH_UNTIL_UNIT and setting and part.props.get(setting) is not value:
+    if legacy_english and setting and part.props.get(setting) is not value:
         yield f"{part.name}: without {setting}={value} its buttons and feedback can turn Ukrainian"
     shown = " ".join(part.html.get_text(" ").split())
     for key, text in strings(part.props):
@@ -420,6 +421,7 @@ def _guide_faults(page: Page) -> Iterator[Fault]:
 def exercise_faults(page: Page, unit: int, meanings: dict[str, str], quiet: Quiet = lambda _: False) -> list[Fault]:
     """Check each exercise and count each one using a sentence row once, however many lines it has."""
 
+    legacy_english = page.lesson <= LAST_LEGACY_IMMERSION_LESSON and unit <= ENGLISH_UNTIL_UNIT
     words_of = {card["lower"]: card.get("key_word") or "" for card in letter_cards(page)}
     sentences = quiet.sentences if isinstance(quiet, PrintedOnly) else frozenset()
     in_print = 0
@@ -446,7 +448,7 @@ def exercise_faults(page: Page, unit: int, meanings: dict[str, str], quiet: Quie
         if not exercise.text and not any(part.props.get("instruction") for part in exercise.parts):
             yield "the learner is not told what to do"
         for part in exercise.parts:
-            yield from _part_faults(part, unit, meanings, noted)
+            yield from _part_faults(part, legacy_english, meanings, noted)
         if not sentences.isdisjoint(printed):
             in_print += 1
         if printed and (listens := LISTENS.search(_wrapped(exercise))):
