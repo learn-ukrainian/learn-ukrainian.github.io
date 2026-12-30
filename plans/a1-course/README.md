@@ -482,6 +482,8 @@ Recordings the stress model mishears:
 | File | SHA-256 begins | Printed | It hears | By | What the sound shows |
 | --- | --- | --- | --- | ---: | --- |
 | Lesson 2, `diakuiu.mp3`, Anna Ohoiko; the owner of the course listened | `e4aff973c3c9` | дя́кую | дяку́ю | 24.5 | the recording of the next row, cut a little shorter |
+| Lesson 2, `welcome-thanks.mp3` | `f25ae11437dd` | дя́кую | дяку́ю | 29.8 | Measured in 20 ms windows, я is 6 dB louder than у in ку. |
+| Lesson 2, `conversation-lesson-02-welcome.mp3` | `739154ac184e` | дя́кую | дяку́ю | 27.4 | Its first line is the same take as `welcome-thanks.mp3`, with я 6 dB louder than у in ку. |
 | Lesson 4, `diakuiu.mp3`, Anna Ohoiko | `937cf731e43d` | дя́кую | дяку́ю | 24.4 | −17 and −23 dB, 258 and 165 Hz |
 | Lesson 4, `diakuiu-do-pobachennia.mp3`, Anna Ohoiko, the same recording | `6ade1bd0acae` | дя́кую | дяку́ю | 21.7 | −17 and −23 dB, 258 and 165 Hz |
 | Lesson 5, `thanks.mp3`, Anna Ohoiko, «Ду́же дя́кую!» | `976c5e41883c` | дя́кую | дяку́ю | 22.6 | −17 and −22 dB, 198 and 162 Hz |
@@ -694,6 +696,8 @@ Recordings the letter model mishears:
 
 | File | SHA-256 begins | Printed | It hears | By | What the sound shows |
 | --- | --- | --- | --- | ---: | --- |
+| Lesson 2, `poppy-olena-poppy.mp3` | `7cc5c3b7d695` | так тут мак | дак тут мак | 1.1 | The initial т is short and unaspirated. The model’s away score is 0.39. |
+| Lesson 2, `olena-hi.mp3` | `e112b56b4fba` | привіт | привід | 0.3 | The vowel formants are 3.75 and 14.44 Bark for и and 4.60 and 15.27 Bark for і. The decoder differs at the final stop, with away 0.05. |
 | Lesson 15, `ask.mp3`, computer voice Leda, «Чи це мій зо́шит?» | `178c8f0d6f3b` | чи це мій зошит | чи це мій зошид | 0.6 | −72 dB before the т, −19 dB in the vowel |
 | Lesson 15, `deny.mp3`, computer voice Zephyr, «Ні, це не зо́шит.» | `80c89afe0193` | ні це не зошит | ні це не зошид | 0.1 | −60 dB before the т, −28 dB in the vowel |
 | Lesson 15, `without.mp3`, computer voice Leda, «Це зо́шит?» | `851941cc9903` | це зошит | це зошид | 1.7 | −61 dB before the т, −18 dB in the vowel |

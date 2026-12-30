@@ -76,6 +76,8 @@ MEASURE = "python -m scripts.a1_course.vowels LIST.tsv --centres"  # prints the 
 # word as heard. A new cut of the same recording is another file and needs its own line. The proof of each stands in the
 # table “Recordings the stress model mishears” of `plans/a1-course/README.md`.
 MISHEARD = {
+    "f25ae11437dd72ebdf5ecc8b040ac6521508466db289f09dc3b532c276b5759b": ("дя́кую", "дяку́ю"),
+    "739154ac184e22faaa6a0724cece124af22feeded858680fbf9513c5aac83161": ("дя́кую", "дяку́ю"),
     "e4aff973c3c9b695f5e205d26fc39c6c655629a6d9404c4ca8e7f6e00ab1ae3b": ("дя́кую", "дяку́ю"),
     "937cf731e43d1587e8d2047869899110c61f32b431ed65752f5d406ddbeb05a1": ("дя́кую", "дяку́ю"),
     "6ade1bd0acae85e2a7a570b0f43b453f08734b040168ed5ab1333100be210a08": ("дя́кую", "дяку́ю"),
@@ -195,6 +197,8 @@ MISHEARD_ALSO = {
 # Recordings that are right although the letter model hears another sound in them: SHA-256 of the file, all its words
 # as printed, the same as heard. The proof of each stands in the table “Recordings the letter model mishears” there.
 MISHEARD_SOUND = {
+    "7cc5c3b7d695fbb2a12a8eb92b1cbf3a5aa8da14296521c497e0e2be93a790dd": ("так тут мак", "дак тут мак"),
+    "e112b56b4fba03fd081b441f1794a160a82baccf75d551f926be3ea4795326ab": ("привіт", "привід"),
     "178c8f0d6f3bbe0b708f91c2f944f12b8341ebce9b3d3f5a033b328c8ec461d0": ("чи це мій зошит", "чи це мій зошид"),
     "80c89afe01932a2694027cf27186e221548a81b4d301e3ba3c49064972164f97": ("ні це не зошит", "ні це не зошид"),
     "851941cc9903a4cc0a1938d4fae40b3dd6a4e9343d970d3f1c8066113893c87c": ("це зошит", "це зошид"),
