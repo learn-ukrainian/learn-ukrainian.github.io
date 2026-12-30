@@ -300,6 +300,30 @@ def test_an_unmeasured_voice_is_named_in_the_doubt_about_a_vowel() -> None:
         assert not wrong and len(doubtful) == 1 and speaker in doubtful[0]
 
 
+def test_the_command_of_the_doubt_measures_a_new_voice_from_its_single_lines(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: the doubt names no way out, or a whole conversation or two words give a voice its values."""
+    pair, new = "computer-Gacrux and computer-Achernar", "computer-Achernar"
+    [doubt] = judge("ми", says("ми"), None, computer=True, speaker=pair)[1]
+    assert f"to measure {new}, " in doubt and doubt.endswith(f"run: {vowels.MEASURE}")
+    assert "to measure" not in judge("ми", says("ми"), None, speaker="Olha of Commons")[1][0]
+
+    lines = [("ні", new, 3.2), ("сік", new, 3.0), ("кіт", new, 3.6), ("дім", pair, 9.0), ("ліс", "computer-Laomedeia", 3.1)]
+    for text, *_ in lines:
+        (tmp_path / f"{text}.mp3").write_bytes(text.encode())
+    table = tmp_path / "list.tsv"
+    table.write_text("".join(f"{text}.mp3\t{text}\t{speaker}\t\n" for text, speaker, _ in lines), encoding="utf-8")
+    monkeypatch.setattr(vowels, "hear_all", lambda rows: (
+        says(text, vowels=[[1, first, 15.5]]) for (_, text), (*_, first) in zip(rows, lines, strict=True)))
+    monkeypatch.setattr("scripts.a1_course.sound.measure", lambda path: {"wait": 0.1, "edge": -40.0, "loudness": -20.0, "seconds": 1.0})
+    main([str(table), "--centres"])
+    assert capsys.readouterr().out.splitlines()[-2:] == [
+        f'    "{new}": (3.20, 15.50),  # 3 stressed і',
+        "computer-Laomedeia: 1 stressed і measured, at least 3 are needed",
+    ]
+
+
 def test_only_words_that_differ_in_a_near_sound_are_a_pair() -> None:
     """Defect class: any two short words count as a pair, or a real one such as “рис” and “рись” is missed."""
     pairs = [("дім", "дим"), ("Рис", "рись"), ("гриб", "грип"), ("коза́", "коса́"), ("не", "ні"), ("го́ри", "хо́ри")]
@@ -467,3 +491,34 @@ def test_unmeasured_speaker_cannot_pass_when_the_vowel_itself_is_missing() -> No
     heard = fact("дим", "дим", vowels=[])
     wrong, doubtful = judge("дим", heard, None)
     assert not wrong and doubtful
+
+
+@pytest.mark.parametrize("file", [
+    "library-welcome", "library-olha", "library-surname", "library-melnyk",
+    "library-nazar", "conversation-lesson-10-library", "library-nice",
+])
+def test_library_evidence_only_settles_the_recorded_doubt(file: str) -> None:
+    """Changing the file, words or sound must reopen the decision for that line."""
+    course = Path(__file__).resolve().parents[2] / "plans/a1-course"
+    receipt = json.loads((course / "lessons/lesson-10/receipt.json").read_text(encoding="utf-8"))
+    heard = receipt["sound"][f"/audio/a1/lesson-10/{file}.mp3"]
+    text = heard["word"]
+    notes: list[str] = []
+    assert judge(text, heard, None, computer=True, notes=notes) == ([], [])
+    assert judge(text, heard | {"sha256": "0" * 64}, None, computer=True)[1]
+    assert judge(text + " " + text, heard, None, computer=True)[1]
+    assert judge(text, heard | {"by": 9.0}, None, computer=True)[0]
+
+    assert any("no measured і" in note for note in notes)
+    proof = (course / "README.md").read_text(encoding="utf-8").partition("Recordings without a measured і:")[2]
+    assert f"`{file}.mp3` | `{heard['sha256'][:12]}` | {text} |" in proof.partition("There are two results:")[0]
+
+    if file == "library-nice":
+        # The и before є has its own rule. Another misheard sound is still a doubt.
+        assert judge(text, heard | {"instead": "мельник"}, None, computer=True)[1]
+    else:
+        # Supply a close reference for an и away from the letters that pull it towards і.
+        word = letters(text)
+        position = next(i for i, letter in enumerate(word) if letter == "и" and word[i + 1:i + 2] not in ("й", "є"))
+        close = heard | {"vowels": [[position, 3.2, 15.7]]}
+        assert judge(text, close, (3.2, 15.7), computer=True)[1]

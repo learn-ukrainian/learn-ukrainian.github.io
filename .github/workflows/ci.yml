@@ -784,6 +784,38 @@ jobs:
             exit 1
           fi
           /opt/google/chrome/chrome --version
+      - &site-scope
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+          LU_PRODUCT_ROOT: ${{ github.workspace }}
+          LEARN_UKRAINIAN_PRIMARY_REPO_ROOT: ${{ github.workspace }}
+        run: .venv/bin/python -m lu_machinery.ci.frontend_change_scope --event "$EVENT_NAME" --base "$BASE_SHA" --head "$HEAD_SHA"
+      # These files also check dist when present. Keep them on the verified build,
+      # alongside the two files that test:built-output owns.
+      - name: Unit tests on hydrated sources
+        if: steps.scope.outputs.run == 'true'
+        working-directory: site
+        env:
+          DIST_TESTS: &dist-tests >-
+            tests/unit/atlas-redirects.test.ts
+            tests/unit/noto-sans-self-hosted.test.ts
+            tests/unit/trail-post-bio-amelina.test.ts
+            tests/unit/trail-post-bio-stepaniv.test.ts
+          PYTHON: ${{ github.workspace }}/.venv/bin/python
+        run: |
+          set -euo pipefail
+          sudo -n /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid "$(id -u)" --regid "$(id -g)" --init-groups --no-new-privs \
+            /usr/bin/env PATH="$PATH" HOME="$HOME" CI="$CI" npm run hydrate
+          read -ra built <<< "$DIST_TESTS"
+          exclude=()
+          for file in "${built[@]}"; do exclude+=(--exclude "$file"); done
+          ./node_modules/.bin/vitest run --fileParallelism --maxWorkers=3 "${exclude[@]}" \
+            --exclude tests/unit/build-renders.test.ts --exclude tests/unit/etymology-handler-built-output.test.ts \
+            --reporter=verbose
       # Required even when Frontend skips its build because of the changed-path scope.
       # Include tests/build/, normally excluded by pytest default traversal.
       - name: MDX compiler and Chrome sandbox regressions
@@ -796,6 +828,9 @@ jobs:
     # (site/ plus the backend inputs hydrate reads) or the base is unknown.
     # The unit and browser tests of this build run in parallel in frontend-tests.
     name: Frontend
+    permissions:
+      contents: read
+      actions: read  # elapsed times from successful PR jobs
     needs: [hydrate-release-assets, pr-scope]
     if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.pr-scope.result == 'success') }}
     runs-on: ubuntu-26.04
@@ -847,14 +882,7 @@ jobs:
           npm rebuild --ignore-scripts=false
           git diff --exit-code HEAD -- package-lock.json
           echo "site/package-lock.json matches HEAD after npm ci."
-      - id: scope
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
-          LU_PRODUCT_ROOT: ${{ github.workspace }}
-          LEARN_UKRAINIAN_PRIMARY_REPO_ROOT: ${{ github.workspace }}
-        run: .venv/bin/python -m lu_machinery.ci.frontend_change_scope --event "$EVENT_NAME" --base "$BASE_SHA" --head "$HEAD_SHA"
+      - *site-scope
       # Compiled lessons, so the build compiles only those that changed. The plugin
       # (site/plugins/mdx-compile-cache.mjs) checks every entry against its own exact key;
       # this key only decides when main saves again. deploy-pages.yml never uses the cache.
@@ -866,7 +894,7 @@ jobs:
           path: ${{ runner.temp }}/mdx-compile-cache
           key: mdx-compile-v1-${{ hashFiles('.nvmrc', 'site/package-lock.json', 'site/plugins/mdx-compile-cache.mjs', 'site/plugins/remark-admonitions.mjs', 'site/plugins/vocab-etymology-link.mjs', 'site/src/data/etymology-lemma-index.mjs', 'site/src/data/etymology-manifest.json', 'site/src/data/vesum-vocab-lemmas.json') }}-${{ hashFiles('site/src/**/*.mdx') }}
           restore-keys: mdx-compile-v1-${{ hashFiles('.nvmrc', 'site/package-lock.json', 'site/plugins/mdx-compile-cache.mjs', 'site/plugins/remark-admonitions.mjs', 'site/plugins/vocab-etymology-link.mjs', 'site/src/data/etymology-lemma-index.mjs', 'site/src/data/etymology-manifest.json', 'site/src/data/vesum-vocab-lemmas.json') }}-
-      # Hydrate and build once (#9718). The record binds the build's log, exit code and
+      # Record the one site build (#9718). The record binds the build's log, exit code and
       # dist/ to the hydrated inputs; test:unit:ci and build-renders in frontend-tests
       # fail closed unless that exact build and those inputs are still current.
       # The drift check stays directly after the build (#7673).
@@ -912,13 +940,6 @@ jobs:
           mkdir -p dist/atlas
           cp -a "$ATLAS_RUNTIME/atlas/." dist/atlas/
 
-      - if: steps.scope.outputs.run == 'true'
-        name: Phone performance on the built site
-        working-directory: site
-        run: |
-          node --test tests/performance/budget.test.mjs
-          node tests/performance/phone.mjs
-
       # Only main writes entries shared across refs: the nightly run.
       - if: github.ref == 'refs/heads/main' && steps.scope.outputs.run == 'true' && steps.mdx-cache.outputs.cache-hit != 'true'
         name: Save the compiled lessons
@@ -948,6 +969,22 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         run: .venv/bin/python -m scripts.review.teacher_read check --base-ref "${BASE_SHA:-origin/main}"
 
+      # Collect after the build: lesson specs discover tests from dist. The list
+      # reporter in completed PR runs supplies weights only. All parts read this plan.
+      - if: steps.scope.outputs.run == 'true'
+        name: Collect browser tests on the built site
+        working-directory: site
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/frontend-build/browser.json
+          PYTHON: ${{ github.workspace }}/.venv/bin/python
+          ASTRO_PREVIEW_BACKGROUND: '0'
+        run: ./node_modules/.bin/playwright test --forbid-only --list --reporter=json
+      - if: steps.scope.outputs.run == 'true'
+        name: Balance browser files by elapsed time
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .venv/bin/python tests/ci/frontend_parts.py "$RUNNER_TEMP/frontend-build"
+
       # dist/, its record and every hydrated input the record binds: files Git does not
       # track or that differ from the commit. frontend-tests unpacks them over its checkout.
       - if: steps.scope.outputs.run == 'true'
@@ -968,7 +1005,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # The browser suite in four parts, the first with the unit tests, all on the one build of
+  # The browser suite in four parts, the first with the phone and built-output tests, all on the one build of
   # the frontend job. CI Gate requires every part whenever that job built the site. Four is
   # what the runner-slot budget leaves (lu_machinery.ci.slot_inventory, 58 slots).
   frontend-tests:
@@ -1036,27 +1073,38 @@ jobs:
             exit 1
           fi
           /opt/google/chrome/chrome --version
+      - if: matrix.part == '1/4'
+        name: Phone performance on the built site
+        working-directory: site
+        run: |
+          node --test tests/performance/budget.test.mjs
+          node tests/performance/phone.mjs
       # Each script first verifies that the build and its inputs are the recorded ones.
       - if: matrix.part == '1/4'
-        name: Unit and built-output tests
+        name: Built-output tests
         working-directory: site
         env:
+          DIST_TESTS: *dist-tests
           FRONTEND_BUILD_RECORD: ${{ runner.temp }}/frontend-build/record.json
         run: |
           set -euo pipefail
-          npm run test:unit:ci
+          read -ra built <<< "$DIST_TESTS"
+          npm run test:unit:ci -- "${built[@]}" --reporter=verbose
           node --experimental-strip-types tests/helpers/ci-build-artifact.ts verify --record "$FRONTEND_BUILD_RECORD"
-          npm run test:built-output
-      # Playwright puts every test into exactly one part. The weights are tests per part and
-      # only even out the time: about 140 s each on 2026-12-25, the unit tests in part 1 included.
+          npm run test:built-output -- --reporter=verbose
       - name: Playwright suite against dist
         working-directory: site
         env:
           ASTRO_PREVIEW_BACKGROUND: '0'
           PYTHON: ${{ github.workspace }}/.venv/bin/python
           PART: ${{ matrix.part }}
-          PWTEST_SHARD_WEIGHTS: '24:130:160:371'
-        run: ./node_modules/.bin/playwright test --workers=2 --forbid-only --shard="$PART"
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/result.json
+        run: |
+          set -euo pipefail
+          plan="$RUNNER_TEMP/frontend-build"
+          ./node_modules/.bin/playwright test --workers=2 --forbid-only --reporter=github,list,json \
+            --test-list="$plan/part-${PART%/*}.txt"
+          "$PYTHON" ../tests/ci/frontend_parts.py "$plan" "${PART%/*}" "$PLAYWRIGHT_JSON_OUTPUT_FILE"
 
   # One snapshot per run, then every shard downloads that same artifact (#11040).
   # Lookup failure keeps the committed weights and exits 0; it must not fail CI.

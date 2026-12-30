@@ -72,3 +72,70 @@ brother and to Yarema Vyshnevetskyi, the promise in Lviv in June 1631, Suceava i
 - **Pictures.** Nine, all under a free licence. The seal is left out, because phones crop it.
 - **World events.** The source pack lists few of them. The list on the page adds events from Ukrainian school textbooks and
   one from СУМ-20. The page quotes the words of each.
+
+## 28 December 2026: made ready for the first full teacher reading
+
+Editor: Claude Opus 5.6. The page was public at 0.9. No fact changed.
+
+**Links.** Every address on the page opens.
+
+**«й» after й, я, ю, є, ї.** Правопис 2019, § 24, item 4, asks for «і» or «та» there. 10 places on the page changed, and the same places in `draft.md`: Молдавії і Валахії; Євпраксію і небогу; злякалися і перейшли; висповідався і чекав; водою і піском (word card); волосяницю і коня (disputes); діалектикою і логікою (sources); народження і навчання (sources); каменю і цегли (picture description); із собою і записав (exercise).
+
+Left as they are:
+
+| Words | Why |
+| --- | --- |
+| «озвалася й сама Софія» | «й» means "also" |
+| «відписую й записую шість тисяч» | a quotation keeps its letters |
+
+**Teacher reading of 25 December.** Neither these notes nor #14553 hold a point of it on this life. Correction 110 on this life was applied with #14553 on 25 December.
+
+## 29 December 2026: the first whole source comparison
+
+The comparison made 35 notes on this page. Each was settled with the source open. The changes:
+
+- **6:** Господарями звалися володарі двох князівств, Молдавії і Валахії. Слово пояснено там, де читач бачить його вперше.
+- **34, сцени, пакет:** Тієї ж зими угоду підписало духовенство, а з ним і митрополит Ісая. Місяця Грушевський не назвав. Сторінка його називала.
+- **Примітки 7, 14, 34:** Додано слова, на які спирається абзац. У примітках бракувало саме цих слів.
+- **Примітка 66:** Додано с. 52 Мілевського з посиланням. Місто, день і хто вінчав мали джерело, але примітка його не називала.
+- **Невідоме, карта у fact-check:** Де саме воно лежало, у записках не сказано. «Невідомо» джерела не кажуть.
+- **Джерела, карта:** Це сучасні обриси. Про обриси XVII століття це джерело нічого не каже.
+- **Вправа 6:** У цих словах чути гостей. Що подумала Марія, вони не кажуть. Сторінка говорила про весь опис, а відкрито тільки його уривок.
+- **Картки:** архімандрит, урядник, горностаєвий. Три слова не мали пояснення.
+
+The other notes changed nothing: the checker could not open the page of «Історія української літератури» at its address, and the same words were found in the web edition. The reason for each stands in the source-check record.
+
+`additions.md` is new: every added or changed fact stands there beside its passage. No paragraph was added or removed, so every paragraph number stands.
+
+## Source recheck of 29 December 2026
+
+The «братство» card gives the dictionary meaning. The «осетер» card explains what the fish is valued for and drops the unsupported quantity of the catch.
+
+## Reading of 29 December 2026
+
+Earlier entries describe the previous text. R numbers refer to required points and O numbers to optional points.
+
+- **R1 · Taken** (26). The quoted instrumental now depends directly on the verb.
+- **R2 · Taken** (73). A declarative quotation is followed by the narrator’s reporting words.
+- **R3 · Taken** (First map stop and notes). The neuter referent is now explicit. The list includes the village. Neither SVG contains a pin for it.
+- **R4 · Taken** (Education and brothers). Both authors govern the plural verbs. The publication details sit in parentheses.
+- **R5 · Taken** (Notes 40, 49, 51–53). Restored the end of the inner quotation and distinguished the three inset words. Note 40 already reads «(там само, Могила й Копинський)» in the HTML text. The link boundary only adds spacing in an extraction.
+- **O1 · Taken** (Unresolved patriarchate). The condition is explicitly hypothetical.
+- **O2 · Taken** (45, 51, 71, 75 and note 51). Distinguished a witness from a service book. Gave the two men’s names, retained the historian’s reservation about the servant and supplied four cards. The headdress is also in Boretskyi 4 and 6.
+- **O3 · Taken** (41). Kept the explanation with the choice of Lviv. Its previous position suggested a reason for wearing the vestments.
+- **O4 · Taken** (36, note and source pack 76). The ordinary meaning differs from the historian’s translation of the pun. Both have a named source.
+- **O5 · Taken** (Witnesses, 49–50 and exercise 5). Hrushevskyi reports detention until signature in his own voice. Yerlych still supplies the story about the horse.
+- **O6 · Not taken** (37 and 61). Paragraph 5 introduces Ihor. The wordplay now also names him in 36 and the notes identify his study. Repeating the name in 37 and 61 adds no new identification.
+- **O7 · Taken** (Witnesses, 12, 23, 73 and images 4–5). Applied the rule at all three pauses and checked adjacent consonants, including both copies of the fresco caption.
+- **O8 · Not taken** (First picture). The portrait is tall. Its two proportional files preserve the full textile and the inscription. The shared viewer determines available width. No caption or factual error.
+
+## Follow-up to the whole reading, 29 December 2026
+
+- **Optional 1 · Taken** (Sources, Де він учився). After «називають», «учителів» follows Правопис § 23.1.1, «Наш учитель».
+- **Optional 2 · Taken** (Berestove, alternative text). «каменю та цегли» follows the specific rule for a conjunction after ю in § 24.4.
+- **f3984d34 · Taken** (45, card 56). Removed the credit for the animate noun. The СУМ-20 mirror gives both the stress and the meaning of the adverb.
+
+## Final reading, 30 December 2026
+
+- **F1 · Taken** (Sources, Мовні джерела). The note names СУМ-20 (copy on slovnyk.me) for the stress of «нільга». УМІФ has only the animate noun.
+- **F2 · Taken** (Sources, Чиї це голоси). «Слуга Конєцпольського», the word of paragraph 51 and its note.

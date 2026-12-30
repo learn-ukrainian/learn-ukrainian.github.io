@@ -1,23 +1,17 @@
-"""Dashboard API router -- unified endpoints for the ukraine-ops dashboard suite.
-
-Mounted at /api/dashboard/ in main.py.
-Endpoints: overview, track detail and module deep-dive.
-"""
+"""Curriculum overview used by the local proxy."""
 
 import contextlib
 import copy
 import json
 import logging
 import os
-import sys
 import tempfile
 import threading
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
 
-import yaml
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from lu_machinery.api.monitor_context import MonitorContext, get_ctx, resolve_context
 from lu_machinery.api.state_helpers import (
     cache_get_with_age,
@@ -28,26 +22,15 @@ from lu_machinery.api.state_helpers import (
 )
 
 from .config import LEVELS, SEMINAR_TRACK_IDS
-from .curriculum_state import get_plan_slugs, monitor_surface
+from .curriculum_state import get_plan_slugs
 from .dashboard_helpers import (
     compute_track_stats,
-    default_research_info,
-    extract_review_info,
-    friction_counts,
-    get_orchestration_info,
     load_manifest,
     present_module_count,
-    read_yaml_file,
-    scan_track_cached,
     scan_track_summary_cached,
     stats_from_state_summary,
 )
 from .state_coverage import compute_summary
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from lu_machinery.path_safety import safe_join
-from lu_machinery.research.research_quality import assess_research_compat, find_research_path
 
 router = APIRouter(tags=["dashboard"])
 logger = logging.getLogger(__name__)
@@ -84,7 +67,7 @@ def _overview_cache_key(ctx: MonitorContext | None = None) -> str:
 def _summary_cache_key(ctx: MonitorContext | None = None) -> str:
     """TTL key of the state-summary payload the overview reuses.
 
-    Must be the exact key the ``/api/state/summary`` endpoint writes
+    Must be the exact key the orient summary and its warmup write
     (``state_router._ctx_cache_key(ctx, "summary")``): a warmed summary is
     reused by the overview within the same app context, while the resolved
     project root keeps two app instances isolated (#7494).
@@ -549,98 +532,3 @@ def overview(ctx: MonitorContext = Depends(get_ctx)):
     )
     payload.setdefault("meta", {})["refreshing"] = True
     return payload
-
-
-@router.get("/track/{track_id}")
-def track_detail(track_id: str, ctx: MonitorContext = Depends(get_ctx)):
-    """Per-module detail for one track."""
-    manifest = load_manifest(ctx)
-    level_cfg = next((l for l in LEVELS if l["id"] == track_id), None)
-    if not level_cfg:
-        raise HTTPException(status_code=404, detail=f"Track {track_id} not found")
-
-    track_modules = _track_modules(manifest.get("levels", {}), track_id, ctx)
-    return scan_track_cached(track_id, level_cfg["path"], track_modules, ctx=ctx)
-
-
-@router.get("/module/{track_id}/{slug}")
-def module_detail(track_id: str, slug: str, ctx: MonitorContext = Depends(get_ctx)):
-    """Deep inspection of a single module: plan, meta, gates, orchestration."""
-    level_cfg = next((l for l in LEVELS if l["id"] == track_id), None)
-    if not level_cfg:
-        raise HTTPException(status_code=404, detail=f"Track {track_id} not found")
-
-    curriculum_root = ctx.roots.curriculum_root
-    try:
-        track_dir = safe_join(curriculum_root, level_cfg["path"])
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=f"Invalid track path for {track_id}") from exc
-    result: dict[str, Any] = {"slug": slug, "track": track_id}
-
-    try:
-        result["plan"] = read_yaml_file(safe_join(curriculum_root, "plans", track_id, f"{slug}.yaml"))
-        result["meta"] = read_yaml_file(safe_join(track_dir, "meta", f"{slug}.yaml"))
-    except ValueError as exc:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Invalid track/slug: {track_id}/{slug}",
-        ) from exc
-
-    sp = monitor_surface.get_source_paths(track_dir, slug)
-    try:
-        status_file = safe_join(track_dir, "status", f"{slug}.json")
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=f"Invalid track/slug: {track_id}/{slug}") from exc
-    status_result = monitor_surface.read_status(status_file, source_paths=sp)
-    result["status"] = status_result.data if status_result else None
-    result["status_is_fresh"] = status_result.is_fresh if status_result else None
-    result["status_stale_sources"] = status_result.stale_sources if status_result else []
-    md_path = sp.get("md")
-    if md_path and md_path.exists():
-        content = md_path.read_text()
-        sections = [line.strip() for line in content.splitlines() if line.startswith("## ")]
-        result["lesson"] = {
-            "word_count": len(content.split()),
-            "sections": sections,
-            "last_modified": datetime.fromtimestamp(md_path.stat().st_mtime, tz=UTC).isoformat(),
-        }
-    else:
-        result["lesson"] = None
-
-    act_path = sp.get("activities")
-    if act_path and act_path.exists():
-        try:
-            with open(act_path) as f:
-                activities = yaml.safe_load(f)
-            if isinstance(activities, list):
-                types = [a.get("type", "unknown") for a in activities]
-                result["activities"] = {
-                    "count": len(activities),
-                    "types": types,
-                    "unique_types": list(set(types)),
-                }
-            else:
-                result["activities"] = None
-        except Exception:
-            result["activities"] = None
-    else:
-        result["activities"] = None
-
-    content_path = sp.get("md")
-    rp = find_research_path(track_dir, slug)
-    research_info = assess_research_compat(rp, track_id, content_path) if rp else None
-    result["research"] = research_info or default_research_info(track_id)
-
-    review_info = extract_review_info(track_dir, slug)
-    result["review_score"] = review_info["review_score"]
-    result["review_verdict"] = review_info["review_verdict"]
-    result["plan_review_verdict"] = review_info["plan_review_verdict"]
-
-    # Friction from friction.yaml (#970)
-    orch_dir = safe_join(track_dir, "orchestration", slug)
-    result["friction_active"], result["friction_resolved"] = friction_counts(safe_join(orch_dir, "friction.yaml"))
-
-    orch_info = get_orchestration_info(orch_dir)
-    result.update(orch_info)
-
-    return result

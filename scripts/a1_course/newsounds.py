@@ -10,11 +10,17 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote, urlsplit
 
 from scripts.a1_course import recordings, sound
 from scripts.a1_course.page import Fault, Page
 
 FIRST_DAY = date(2026, 12, 28)
+REPLACE = "replace with Anna Ohoiko, a credited Commons recording or a new single take"
+# The licences of Commons for recordings, with an optional country and the short page (deed) in a language.
+LICENCE_PATH = re.compile(
+    r"/(?:licenses/(?:by|by-sa)/[1-4]\.\d(?:/[a-z]{2,3})?|publicdomain/(?:zero|mark)/1\.0)(?:/(?:deed(?:\.[a-z-]+)?)?)?", re.I
+)
 # A 32-byte digest has 43 unpadded base64url characters, with two zero bits in the last one.
 RAW = re.compile(r"[0-9a-f]{64}|sha256-b64:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]")
 
@@ -109,11 +115,44 @@ def _whole_podorozhi(source: str, mp3: Path, fact: dict[str, Any]) -> bool:
     return source.startswith(sound.PODOROZHI) and digest in sound.PODOROZHI_WHOLE
 
 
+def _file_page(address: str) -> str:
+    """The name in the address of one Commons file page, or nothing if it is any other address."""
+    name = unquote(address.removeprefix(sound.COMMONS))
+    whole = address.startswith(sound.COMMONS) and not re.search(r"[?#\s]", address)
+    return name if whole and name.isprintable() and not re.search(r"[/\\]|\.\.", name) else ""
+
+
+def _licence(address: str) -> bool:
+    """The address is a Creative Commons licence or public domain page and nothing else."""
+    if not re.fullmatch(r"[!-~]+", address) or "?" in address or "#" in address:
+        return False
+    try:
+        parts = urlsplit(address)
+    except ValueError:
+        return False
+    return parts.scheme == "https" and parts.netloc == "creativecommons.org" and bool(LICENCE_PATH.fullmatch(parts.path))
+
+
+def _credited_commons(source: str, voice: str, row: dict[str, str]) -> bool:
+    """A person's recording on Wikimedia Commons: voices.tsv names its file page, its speaker and its licence."""
+    speaker = (row.get("speaker") or "").strip()
+    return (
+        bool(_file_page(source))
+        and _file_page((row.get("original") or "").strip()) == _file_page(source)
+        and bool(speaker)
+        and not speaker.startswith("computer-")
+        and speaker == voice
+        and _licence((row.get("licence") or "").strip())
+    )
+
+
 def _sequences(page: Page) -> list[Fault]:
-    """DialogueBox plays its exchanges in order when it has no whole recording, even in a role-play."""
+    """DialogueBox plays its exchanges in order when it has no whole recording, also in a role-play. Only a talk with
+    ``conversation: false`` shows no button for all of it."""
     faults = []
     for part in page.components:
-        if part.name != "DialogueBox" or part.props.get("conversation"):
+        whole = part.props.get("conversation")
+        if part.name != "DialogueBox" or whole or whole is False:
             continue
         lines = [line["audioUrl"] for line in part.props.get("exchanges") or [] if line.get("audioUrl")]
         if len(lines) > 1:
@@ -140,7 +179,7 @@ def check(
     faults = _sequences(page)
     owners: dict[str, dict[str, recordings.Row]] = {path.parent.name: about}
     stems = Counter(Path(address).stem for address in files)
-    casts: dict[str, dict[str, str]] = {}
+    casts: dict[str, dict[str, dict[str, str]]] = {}
     unreadable: set[str] = set()
     counts = Counter(recordings._raw_digest(row["raw_sha256"]) for row in register.values() if row["way"] == "list")
     for address, label in sorted(files.items()):
@@ -165,11 +204,12 @@ def check(
         if folder not in casts:
             voices = path.parent.parent / folder / "voices.tsv"
             try:
-                casts[folder] = {r["file"]: r.get("speaker", "") for r in sound.voice_rows(voices) if r.get("file")}
+                casts[folder] = {r["file"]: r for r in sound.voice_rows(voices) if r.get("file")}
             except (OSError, ValueError, csv.Error):
                 casts[folder] = {}
                 unreadable.add(folder)
-        cast = casts[folder].get(audio.stem, "")
+        cast_row = casts[folder].get(audio.stem, {})
+        cast = cast_row.get("speaker") or ""
         fact = facts.get(address, {})
         if not isinstance(fact, dict):
             fact = {}
@@ -182,6 +222,10 @@ def check(
             reason = "joined from parts"
         elif not row and (source.startswith(sound.ANNA) or _whole_podorozhi(source, dist / file, fact)):
             continue
+        elif not row and source.startswith(sound.COMMONS):
+            if _credited_commons(source, item.get("voice", ""), cast_row):
+                continue
+            reason = "voices.tsv must name the Commons file page (original), the speaker as in lesson.ts and the licence address"
         elif not row:
             reason = "no recording row in the file's recordings.tsv"
         elif source not in sound.COMPUTER_SOURCES:
@@ -201,5 +245,5 @@ def check(
         speaker = cast or item.get("voice") or (row or {}).get("voice") or "unknown"
         day = (row or {}).get("date") or "unknown"
         detail = f"“{words}”, {speaker}, {source or 'unknown'}, {day}"
-        faults.append(Fault(page.lesson, address, f"{detail} — {reason}; replace with Anna Ohoiko or a new single take"))
+        faults.append(Fault(page.lesson, address, f"{detail} — {reason}; {REPLACE}"))
     return faults

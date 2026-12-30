@@ -25,12 +25,15 @@ import re
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
 import pytest
 import yaml
+
+from tests.ci import frontend_parts
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 _WORKFLOWS = _REPO_ROOT / ".github" / "workflows"
@@ -672,21 +675,43 @@ def test_gate_requires_the_site_tests_of_every_built_site(event: str) -> None:
     assert _run_gate(event, site_built="false", FRONTEND_TESTS="success").returncode != 0
 
 
-def test_site_test_parts_cover_the_whole_browser_suite() -> None:
-    """Defect class: a browser test runs in no part because parts and total disagree."""
-    job = _load("ci.yml")["jobs"]["frontend-tests"]
+def test_site_test_parts_cover_the_whole_browser_suite(tmp_path: Path) -> None:
+    """A missing or repeated file, part or command must not pass the site gate."""
+    jobs = _load("ci.yml")["jobs"]
+    job = jobs["frontend-tests"]
     parts = job["strategy"]["matrix"]["part"]
-    assert parts == [f"{part}/{len(parts)}" for part in range(1, len(parts) + 1)]
+    count = frontend_parts.PARTS
+    assert parts == [f"{part}/{count}" for part in range(1, count + 1)]
     suite = [step for step in job["steps"] if "playwright test" in str(step.get("run", ""))]
     assert len(suite) == 1
     assert "if" not in suite[0]
     assert suite[0]["env"]["PART"] == "${{ matrix.part }}"
-    assert suite[0]["run"].split()[2:] == ["--workers=2", "--forbid-only", '--shard="$PART"']
-    assert len(suite[0]["env"]["PWTEST_SHARD_WEIGHTS"].split(":")) == len(parts)
-    # The unit tests run in exactly one part that exists.
+    command = suite[0]["run"]
+    assert "playwright test --workers=2 --forbid-only" in command
+    assert '--test-list="$plan/part-${PART%/*}.txt"' in command
+    assert 'frontend_parts.py "$plan" "${PART%/*}" "$PLAYWRIGHT_JSON_OUTPUT_FILE"' in command
+    files = [f"file-{i}.spec.ts" for i in range(17)]
+    frontend_parts.write_plan(tmp_path, files, frontend_parts.partition(files, Counter(), 0))
+    assigned = [
+        file for part in parts
+        for file in (tmp_path / f"part-{part.split('/')[0]}.txt").read_text().splitlines()
+    ]
+    assert sorted(assigned) == sorted(files)
+
+    # Source units start beside the build. The same four conditional readers are
+    # excluded there and selected once here, after the artifact verification.
+    early = [step for step in jobs["mdx-compiler"]["steps"] if "vitest run" in step.get("run", "")]
+    assert len(early) == 1 and early[0]["if"] == "steps.scope.outputs.run == 'true'"
+    assert not early[0].get("continue-on-error")
     unit = [step for step in job["steps"] if "test:unit:ci" in str(step.get("run", ""))]
     assert len(unit) == 1
     assert [part for part in parts if unit[0]["if"] == f"matrix.part == '{part}'"] == ["1/4"]
+    assert unit[0]["env"]["DIST_TESTS"] == early[0]["env"]["DIST_TESTS"]
+    assert 'npm run test:unit:ci -- "${built[@]}"' in unit[0]["run"]
+    assert 'exclude+=(--exclude "$file")' in early[0]["run"]
+    assert 'npm run test:built-output' in unit[0]["run"]
+    phone = [step for item in jobs.values() for step in item.get("steps", []) if "tests/performance/phone.mjs" in step.get("run", "")]
+    assert len(phone) == 1 and phone[0] in job["steps"] and phone[0]["if"] == unit[0]["if"]
     # They read origin/main, which only a full-history checkout has.
     checkout = job["steps"][0]["with"]
     assert _interpolate(checkout["fetch-depth"], {"matrix": {"part": "1/4"}}) == "0"
