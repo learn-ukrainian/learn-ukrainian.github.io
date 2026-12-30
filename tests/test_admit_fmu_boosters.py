@@ -1,5 +1,6 @@
 """Regression tests for Anna Ohoiko FMU Vocabulary Booster intake (#7454)."""
 
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -214,7 +215,8 @@ def test_release_publication_freezes_binary_and_scans_text(tmp_path, synthetic_o
     monkeypatch.setattr(prepublish, "catalog", lambda: CATALOG)
     monkeypatch.setenv("GH_REPO", "unit/public")
     asset = tmp_path / "unit.gz"
-    asset.write_bytes(b"\xffunit")
+    archive = gzip.compress(b"unit", mtime=0)
+    asset.write_bytes(archive)
     calls = []
 
     def send(args, **kwargs):
@@ -224,8 +226,9 @@ def test_release_publication_freezes_binary_and_scans_text(tmp_path, synthetic_o
 
     monkeypatch.setattr(subprocess, "run", send)
     _publish_asset(asset)
-    assert calls == [b"\xffunit"]
-    asset.write_text(TOKEN)
-    with pytest.raises(prepublish.PublishBlocked):
-        _publish_asset(asset)
-    assert calls == [b"\xffunit"]
+    assert calls == [archive]
+    text_asset = tmp_path / "unit.txt"
+    text_asset.write_text(TOKEN)
+    with pytest.raises(prepublish.PublishBlocked, match="rule=synthetic-rule"):
+        _publish_asset(text_asset)
+    assert calls == [archive]

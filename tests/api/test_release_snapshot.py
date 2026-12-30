@@ -281,7 +281,7 @@ def test_real_release_serves_live_data_routers_with_logical_paths(
             stderr=subprocess.STDOUT,
         )
         listener.close()
-        curriculum_url = f"http://127.0.0.1:{port}/api/state/summary"
+        curriculum_url = f"http://127.0.0.1:{port}/api/orient?sections=pipeline"
         try:
             def application_started() -> bool:
                 lines = log_path.read_text(encoding="utf-8").splitlines(keepends=True)
@@ -296,8 +296,9 @@ def test_real_release_serves_live_data_routers_with_logical_paths(
             deadline = time.monotonic() + 15
             while True:
                 try:
-                    curriculum_payload = _read_json(curriculum_url)
-                    if curriculum_payload["totals"]["total"]:
+                    pipeline = _read_json(curriculum_url).get("pipeline") or {}
+                    curriculum_payload = pipeline.get("summary") or {}
+                    if curriculum_payload.get("totals", {}).get("total"):
                         break
                 except (urllib.error.URLError, TimeoutError):
                     pass
@@ -309,7 +310,7 @@ def test_real_release_serves_live_data_routers_with_logical_paths(
             # The bounded live-data corpus is the proof this cold read is the
             # small discovery walk: the payload below lists only the two files
             # written above. The socket timeout is a hang guard.
-            artifact_payload = _read_json(f"http://127.0.0.1:{port}/api/artifacts/html", timeout=10)
+            artifact_payload = _read_json(f"http://127.0.0.1:{port}/files/docs/research?format=json", timeout=10)
             docs_text = _read_text(f"http://127.0.0.1:{port}/files/{doc_path}", timeout=10)
         finally:
             process.terminate()
@@ -329,8 +330,8 @@ def test_real_release_serves_live_data_routers_with_logical_paths(
     assert len(authority["primary_checkout"]["head_sha"]) == 40
     assert authority["cwd_role"] == "other"
     assert authority["service_code"]["mode"] == "release"
-    assert {item["path"] for item in artifact_payload["artifacts"]} == {doc_path, html_path}
-    assert all(not item["path"].startswith(str(release_dir)) for item in artifact_payload["artifacts"])
+    assert {item["path"] for item in artifact_payload["items"]} == {doc_path, html_path}
+    assert all(not item["path"].startswith(str(release_dir)) for item in artifact_payload["items"])
     assert docs_text == "# Live release data\n"
 
 
