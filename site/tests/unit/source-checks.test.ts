@@ -14,7 +14,6 @@ import {
   addCheck,
   loadPage,
   loadRecord,
-  loadRepairs,
   modelName,
   order,
   problems,
