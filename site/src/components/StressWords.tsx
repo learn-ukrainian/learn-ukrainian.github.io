@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import styles from './Activities.module.css';
 import { stripStress } from './graphemes';
 import PracticeStress from './PracticeStress';
+import { Spoken, withRecordings } from './Spoken';
 import SayWord, { AnswerSound, type ItemSound } from './SayWord';
 
 const VOWELS = /[аеєиіїоуюя]/i;
@@ -21,7 +22,7 @@ export interface StressWordsProps {
 }
 
 /** Runs the site's stress exercise through a list of recorded words. */
-export default function StressWords({ sounds, instruction }: StressWordsProps) {
+function StressWords({ sounds, instruction }: StressWordsProps) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const sound = sounds[index];
@@ -45,7 +46,7 @@ export default function StressWords({ sounds, instruction }: StressWordsProps) {
         <span className={styles.activityIcon}>🎵</span>
         <span>Stressed vowels</span>
       </div>
-      {instruction && <p className={styles.instruction}><strong>{instruction}</strong></p>}
+      {instruction && <p className={styles.instruction}><strong><Spoken text={instruction} choices={sounds.map(({ text }) => text)} /></strong></p>}
       <p>{index + 1} / {sounds.length}</p>
       <SayWord key={sound.url} url={sound.url} label="the word" />
       <PracticeStress item={item} selectedPosition={picked} answerLocked={answered} onSelect={setPicked} />
@@ -63,3 +64,5 @@ export default function StressWords({ sounds, instruction }: StressWordsProps) {
     </div>
   );
 }
+
+export default withRecordings(StressWords);

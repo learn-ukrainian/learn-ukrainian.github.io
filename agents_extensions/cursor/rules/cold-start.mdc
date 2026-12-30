@@ -31,9 +31,8 @@ The script fetches `/api/rules`. Cursor already has `AGENTS.md` + `CLAUDE.md` as
 | --- | --- |
 | Fleet inbox | `/api/comms/inbox?agent=cursor` |
 | Dispatches | `/api/delegate/active` |
-| Track state | `/api/state/summary` |
-| One track | `/api/dashboard/track/{track}` |
-| One module | `/api/dashboard/module/{track}/{slug}` |
+| Modules in one track | `.venv/bin/python scripts/manifest_utils.py level <track>` |
+| One module's plan, content and gates | `.venv/bin/python -m scripts.build.verify_shippable <track> <slug>` |
 | Open PRs | `gh pr list` |
 | Usage limits | `/api/runtime/agents` |
 | After commit | `/api/orient?fresh=true` |

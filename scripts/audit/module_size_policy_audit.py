@@ -647,30 +647,28 @@ def classify_dossier(track: str, metrics: DensityMetrics) -> str:
     )
 
     if profile == "folk":
-        if metrics.words < 2500 or metrics.source_refs < 4 or evidence_markers < 6:
+        if metrics.source_refs < 4 or evidence_markers < 6:
             return "sparse"
-        if metrics.words >= 5500 and metrics.source_refs >= 8 and evidence_markers >= 14:
+        if metrics.source_refs >= 8 and evidence_markers >= 14:
             return "dense"
         return "normal"
 
     if profile == "bio":
-        if metrics.words < 1200 or metrics.source_refs < 2:
+        if metrics.source_refs < 2:
             return "sparse"
-        if metrics.words >= 2600 and metrics.source_refs >= 8 and evidence_markers >= 8:
+        if metrics.source_refs >= 8 and evidence_markers >= 8:
             return "dense"
         return "normal"
 
-    if metrics.words < 2200 or metrics.source_refs < 3:
+    if metrics.source_refs < 3:
         return "sparse"
-    if metrics.words >= 5200 and metrics.source_refs >= 8 and evidence_markers >= 10:
+    if metrics.source_refs >= 8 and evidence_markers >= 10:
         return "dense"
     return "normal"
 
 
 def classify_core_evidence(plan: dict[str, Any]) -> str:
     """Classify A1-C2 modules by plan/evidence pressure, not dossier size."""
-    target = _as_int(plan.get("word_target"))
-    outline_words = _sum_outline_words(plan.get("content_outline"))
     refs = plan.get("references")
     ref_count = len(refs) if isinstance(refs, list) else 0
     primary_sources = 0
@@ -678,9 +676,7 @@ def classify_core_evidence(plan: dict[str, Any]) -> str:
         if isinstance(section, dict) and isinstance(section.get("primary_sources"), list):
             primary_sources += len(section["primary_sources"])
 
-    if target and target >= 5000 and (ref_count >= 3 or primary_sources >= 2):
-        return "core_research_extended"
-    if outline_words and outline_words > 4500:
+    if ref_count >= 3 or primary_sources >= 2:
         return "core_research_extended"
     return "core_pedagogy_standard"
 
@@ -763,15 +759,6 @@ def _legacy_size_policy_shape_errors(plan: Mapping[str, Any]) -> list[str]:
             errors.append(
                 "size_policy.ceiling_words must be at least size_policy.recommended_range[1]."
             )
-
-    word_target = _as_int(plan.get("word_target"))
-    if not _is_positive_integer(word_target):
-        errors.append("size_policy requires word_target to be a positive integer.")
-    elif _is_positive_integer(floor) and floor != word_target:
-        errors.append(
-            "size_policy.floor_words "
-            f"({floor}) must equal word_target ({word_target})."
-        )
 
     for field in ("basis", "saturation_evidence"):
         value = policy.get(field)

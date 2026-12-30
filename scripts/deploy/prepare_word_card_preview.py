@@ -43,6 +43,10 @@ import scripts  # noqa: F401  (binds the product roots for the installed release
 
 from lu_machinery.common import github_client
 
+from scripts.lib.request_identity import build_user_agent
+
+USER_AGENT = build_user_agent("learn-ukrainian-word-card-preview")
+
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PIN = ROOT / "site" / "src" / "data" / "word-card-preview-release.pointer.json"
 DEFAULT_FIXTURE_ROOT = ROOT / "site" / "tests" / "fixtures" / "word-card-preview"
@@ -158,7 +162,7 @@ def _fetch(url: str) -> bytes:
         url,
         headers={
             "Accept": "application/octet-stream",
-            "User-Agent": "learn-ukrainian-word-card-preview/1.0",
+            "User-Agent": USER_AGENT,
         },
     )
     with github_client.http_open(request, timeout=60, opener=_OPENER.open) as response:

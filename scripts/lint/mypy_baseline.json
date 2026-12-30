@@ -1058,16 +1058,6 @@
       "message": "Value of type \"None | tuple[str, float]\" is not indexable"
     },
     {
-      "path": "scripts/audit/bakeoff_aggregate.py",
-      "code": "index",
-      "message": "Value of type \"None | tuple[str, float]\" is not indexable"
-    },
-    {
-      "path": "scripts/audit/bakeoff_aggregate.py",
-      "code": "index",
-      "message": "Value of type \"None | tuple[str, float]\" is not indexable"
-    },
-    {
       "path": "scripts/audit/bakeoff_run.py",
       "code": "no-any-return",
       "message": "Returning Any from function declared to return \"str\""
@@ -4025,11 +4015,6 @@
     {
       "path": "scripts/audit/review_plan.py",
       "code": "no-any-return",
-      "message": "Returning Any from function declared to return \"dict[Any, Any]\""
-    },
-    {
-      "path": "scripts/audit/review_plan.py",
-      "code": "no-any-return",
       "message": "Returning Any from function declared to return \"list[str]\""
     },
     {
@@ -6184,11 +6169,6 @@
     },
     {
       "path": "scripts/curriculum/evidence/sources.py",
-      "code": "arg-type",
-      "message": "Argument 2 to \"verify_stress\" has incompatible type \"**dict[str, list[str]]\"; expected \"None | str\""
-    },
-    {
-      "path": "scripts/curriculum/evidence/sources.py",
       "code": "assignment",
       "message": "Incompatible types in assignment (expression has type \"Any | None\", variable has type \"str\")"
     },
@@ -6196,11 +6176,6 @@
       "path": "scripts/curriculum/evidence/sources.py",
       "code": "assignment",
       "message": "Incompatible types in assignment (expression has type \"dict[str, Any]\", target has type \"str\")"
-    },
-    {
-      "path": "scripts/curriculum/evidence/sources.py",
-      "code": "assignment",
-      "message": "Incompatible types in assignment (expression has type \"str\", target has type \"list[str]\")"
     },
     {
       "path": "scripts/curriculum/evidence/sources.py",

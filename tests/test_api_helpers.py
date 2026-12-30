@@ -9,42 +9,12 @@ Covers:
 
 import json
 import os
-import time
 
 import pytest
 
 pytestmark = pytest.mark.reads_content
 
 # ==================== review_parsing ====================
-
-
-class TestExtractReviewScore:
-    """extract_review_score parses various score formats."""
-
-    def test_bold_overall_score(self):
-        from scripts.project_api.review_parsing import extract_review_score
-
-        text = "Some text\n**Overall Score:** 8.5/10\nMore text"
-        assert extract_review_score(text) == 8.5
-
-    def test_no_score_returns_none(self):
-        from scripts.project_api.review_parsing import extract_review_score
-
-        assert extract_review_score("No score here") is None
-
-
-class TestExtractReviewVerdict:
-    """extract_review_verdict parses PASS/FAIL."""
-
-    def test_pass_verdict(self):
-        from scripts.project_api.review_parsing import extract_review_verdict
-
-        assert extract_review_verdict("**Status:** PASS") == "PASS"
-
-    def test_no_verdict(self):
-        from scripts.project_api.review_parsing import extract_review_verdict
-
-        assert extract_review_verdict("No verdict here") is None
 
 
 class TestExtractPlanVerdict:
@@ -183,22 +153,6 @@ class TestGetAuditStatus:
 
 
 # ==================== dashboard_helpers ====================
-
-
-class TestScanTrackCached:
-    """scan_track_cached returns cached results within TTL."""
-
-    def test_cache_returns_same_result(self, tmp_path):
-        from lu_machinery.api.monitor_context import fixture_context
-
-        from scripts.project_api.dashboard_helpers import _track_cache, _track_cache_key, scan_track_cached
-
-        ctx = fixture_context(tmp_path)
-        # Pre-populate cache under the ctx-scoped key the lookup uses (#7494)
-        cached_data = {"track_id": "test", "modules": []}
-        _track_cache[_track_cache_key("test_track", ctx)] = (time.time(), cached_data)
-        result = scan_track_cached("test_track", "test_path", [], ctx=ctx)
-        assert result == cached_data
 
 
 class TestLoadCurriculum:

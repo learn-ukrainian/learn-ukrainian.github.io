@@ -1,4 +1,6 @@
 ---
+import { activityRetryScript } from '../../lib/activity-retry';
+import PageVersion from '../PageVersion.astro';
 import '../../styles/course.css';
 import './trail-post-a1.css';
 import '../place/place.css';
@@ -39,6 +41,7 @@ const {
 } = Astro.props;
 
 const canonicalPath = normalizeTrailPostPath(currentPath);
+const coursePage = isCourse && canonicalPath.match(/^\/(a1\/lesson-\d+)\/$/)?.[1];
 const uiCue = isCourse ? 'en' : resolveA1RouteUiCue(canonicalPath).cue;
 const useEnglishLessonChrome = isLesson && uiCue === 'paired';
 const inEnglish = useEnglishLessonChrome || isCourse;
@@ -85,6 +88,7 @@ const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix.uk}`;
     {description && <meta name="description" content={description} />}
     <link rel="icon" href="/favicon.svg" />
     <slot name="head" />
+    <script is:inline data-activity-retry set:html={activityRetryScript} />
     <script is:inline>
       (() => {
         const query = window.matchMedia('(prefers-color-scheme: dark)');
@@ -387,6 +391,7 @@ const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix.uk}`;
               </a>
             ))}
           </nav>
+          {coursePage && <PageVersion page={coursePage} />}
         </div>
       </footer>
     </div>

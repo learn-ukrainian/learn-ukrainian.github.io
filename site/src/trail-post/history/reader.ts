@@ -162,7 +162,8 @@ export function initLesson() {
   const article = document.querySelector('.lesson')!;
   const parts = all('.l-part');
   const remember = initBookmarks(parts);
-  const steps = all('[data-at]');
+  // Every block of the lesson, so that a text without a place ends the place before it.
+  const blocks = all('.lesson > *, .l-part > *, .l-row');
   let queued = false;
   function track() {
     queued = false;
@@ -173,16 +174,15 @@ export function initLesson() {
     byId('progress').style.width = Math.max(0, Math.min(1, progress)) * 100 + '%';
     if (top <= y && bottom >= y) remember(parts.findLast(above) ?? parts[0]);
 
-    // While the story moves from place to place, a small button says where it is now.
-    const step = steps.findLast(above);
-    const place =
-      step && maps.find(({ map }) => map.querySelector(`li[data-stop="${step.dataset.at}"]`));
+    // While the text at the reading line belongs to a place on the map, a small button names it.
+    const at = blocks.findLast(above)?.dataset.at ?? '';
+    const stop = `li[data-stop="${at}"]`;
+    const place = maps.find(({ map }) => map.querySelector(stop));
     here.hidden = !place || place.map.getBoundingClientRect().top < innerHeight;
     if (!place || here.hidden) return;
-    const name = place.map.querySelector(`li[data-stop="${step.dataset.at}"] strong`)!.textContent;
-    here.textContent = 'На карті: ' + (step.dataset.label ?? name);
+    here.textContent = 'На карті: ' + place.map.querySelector(stop + ' strong')!.textContent;
     here.onclick = () => {
-      place.pick(step.dataset.at!);
+      place.pick(at);
       goTo(place.map);
     };
   }

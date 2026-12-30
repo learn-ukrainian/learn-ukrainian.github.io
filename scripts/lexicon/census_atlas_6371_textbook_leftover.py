@@ -37,6 +37,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from lu_machinery.storage.topology import STORE_FILES, StoreRefusal, resolve_store, unavailable_store_path
+
 from scripts.lexicon.build_data_manifest import _lemma_key
 
 ONESHOT_INVENTORY = (
@@ -61,8 +63,6 @@ NAMED_DECISIONS: tuple[Path, ...] = (
 )
 DEFAULT_POINTER = PROJECT_ROOT / "site/src/data/lexicon-manifest.pointer.json"
 DEFAULT_MANIFEST = PROJECT_ROOT / "site/src/data/lexicon-manifest.json"
-DEFAULT_VESUM = PROJECT_ROOT / "data/vesum.db"
-DEFAULT_SOURCES_DB = PROJECT_ROOT / "data/sources.db"
 DEFAULT_REPORT_MD = PROJECT_ROOT / "registry/lexicon/source-inventory/oneshot/textbook-leftover-residual-census-6371.md"
 DEFAULT_REPORT_JSON = (
     PROJECT_ROOT / "registry/lexicon/source-inventory/oneshot/textbook-leftover-residual-census-6371.json"
@@ -478,8 +478,16 @@ def build_census(
         project_root / path.relative_to(PROJECT_ROOT) for path in NAMED_DECISIONS
     )
     pointer_path = pointer_path or (project_root / DEFAULT_POINTER.relative_to(PROJECT_ROOT))
-    vesum_path = vesum_path or (project_root / DEFAULT_VESUM.relative_to(PROJECT_ROOT))
-    sources_path = sources_path or (project_root / DEFAULT_SOURCES_DB.relative_to(PROJECT_ROOT))
+    if vesum_path is None:
+        resolved_vesum = resolve_store("vesum", project_root)
+        vesum_path = (
+            unavailable_store_path("vesum") if isinstance(resolved_vesum, StoreRefusal) else resolved_vesum.path
+        )
+    if sources_path is None:
+        resolved_sources = resolve_store("sources", project_root)
+        sources_path = (
+            unavailable_store_path("sources") if isinstance(resolved_sources, StoreRefusal) else resolved_sources.path
+        )
 
     result = CensusResult()
     result.artifacts["oneshot_inventory"] = _artifact(
@@ -496,16 +504,18 @@ def build_census(
         result.artifacts[f"named_decisions_{index}"] = _artifact(
             path, required_name="named textbook decisions", project_root=project_root
         )
-    result.artifacts["vesum_db"] = _artifact(vesum_path, required_name="data/vesum.db", project_root=project_root)
-    result.artifacts["sources_db"] = _artifact(sources_path, required_name="data/sources.db", project_root=project_root)
+    vesum_label = f"data/{STORE_FILES['vesum'][0]}"
+    sources_label = f"data/{STORE_FILES['sources'][0]}"
+    result.artifacts["vesum_db"] = _artifact(vesum_path, required_name=vesum_label, project_root=project_root)
+    result.artifacts["sources_db"] = _artifact(sources_path, required_name=sources_label, project_root=project_root)
     result.artifacts["pointer"] = _artifact(
         pointer_path, required_name="lexicon-manifest.pointer.json", project_root=project_root
     )
 
     if not result.artifacts["vesum_db"].present:
-        result.blockers.append("data/vesum.db")
+        result.blockers.append(vesum_label)
     if not result.artifacts["sources_db"].present:
-        result.blockers.append("data/sources.db")
+        result.blockers.append(sources_label)
 
     atlas = load_atlas_lemma_keys(
         manifest_path=manifest_path,

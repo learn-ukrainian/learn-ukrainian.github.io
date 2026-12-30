@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/ivan-sirko",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "f2bae4410fcc6933a9135f91836f9e032ebd743fced6beaccd8e95ceb61937cf"
+  },
+  "kept": []
+}
