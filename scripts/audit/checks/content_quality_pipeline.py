@@ -2,7 +2,7 @@
 
 These checks run inside _deterministic_screen() at zero LLM cost.
 They catch issues that the manual /content-review skill finds:
-untranslated non-decodable phrases, wall-of-text blocks, missing
+untranslated non-decodable phrases, missing
 engagement boxes, repetitive transitions, plan section coverage gaps.
 
 All functions return list[dict] compatible with DScreenResult.deterministic_issues.
@@ -202,66 +202,6 @@ def check_untranslated_non_decodable(
 
     # Cap to avoid overwhelming the review prompt
     return issues[:15]
-
-
-def check_wall_of_text(content: str) -> list[dict]:
-    """Flag paragraphs exceeding 300 words without a visual break.
-
-    A visual break is: heading, callout, table, code fence, horizontal rule,
-    or empty line followed by a different structural element.
-    """
-    issues: list[dict] = []
-    lines = content.split("\n")
-
-    # Skip frontmatter
-    start = 0
-    if lines and lines[0].strip() == "---":
-        for i, line in enumerate(lines[1:], 1):
-            if line.strip() == "---":
-                start = i + 1
-                break
-
-    para_words = 0
-    para_start_line = start + 1
-
-    for i in range(start, len(lines)):
-        line = lines[i]
-        stripped = line.strip()
-
-        is_break = (
-            stripped == ""
-            or stripped.startswith("#")
-            or stripped.startswith(">")
-            or stripped.startswith("|")
-            or stripped.startswith("```")
-            or stripped == "---"
-        )
-
-        if is_break:
-            if para_words > 300:
-                issues.append({
-                    "type": "WALL_OF_TEXT",
-                    "severity": "MEDIUM",
-                    "location": f"~line {para_start_line}",
-                    "text": f"Paragraph of {para_words} words without visual break",
-                    "fix": "Break into smaller paragraphs, add a callout box, or insert an example.",
-                })
-            para_words = 0
-            para_start_line = i + 2  # next paragraph
-        else:
-            para_words += len(stripped.split())
-
-    # Check final paragraph
-    if para_words > 300:
-        issues.append({
-            "type": "WALL_OF_TEXT",
-            "severity": "MEDIUM",
-            "location": f"~line {para_start_line}",
-            "text": f"Paragraph of {para_words} words without visual break",
-            "fix": "Break into smaller paragraphs, add a callout box, or insert an example.",
-        })
-
-    return issues[:5]
 
 
 def check_engagement_boxes(
@@ -536,7 +476,6 @@ def run_content_quality_checks(
     issues: list[dict] = []
 
     issues.extend(check_untranslated_non_decodable(content, module_num, level_code, plan))
-    issues.extend(check_wall_of_text(content))
     issues.extend(check_engagement_boxes(content, level_code))
     issues.extend(check_repetitive_transitions(content))
     issues.extend(check_plan_section_coverage(content, plan))

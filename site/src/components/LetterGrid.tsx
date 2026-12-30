@@ -103,7 +103,7 @@ export default function LetterGrid({ letters, title, instruction }: LetterGridPr
           >
             <div className={directStyles.letterCardUpper}>{letter.upper}</div>
             <div className={directStyles.letterCardLower}>{letter.lower}</div>
-            {letter.handwriting && <img src={letter.handwriting} alt={`${letter.upper} ${letter.lower} by hand`} className={directStyles.letterCardHand} />}
+            {letter.handwriting && <img loading="lazy" src={letter.handwriting} alt={`${letter.upper} ${letter.lower} by hand`} className={directStyles.letterCardHand} />}
             {letter.emoji && <div className={directStyles.letterCardEmoji}>{letter.emoji}</div>}
             {letter.key_word && (
               <div className={directStyles.letterCardWord}>

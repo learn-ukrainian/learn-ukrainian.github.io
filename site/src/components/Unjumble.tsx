@@ -1,10 +1,10 @@
 import React, { useRef, useState, useMemo } from 'react';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
+import { Spoken, withRecordings } from './Spoken';
 import { pickChipColor } from './chipColors';
 import {
   chromeFacingBilingual,
-  useActivityIsUkrainian,
   useChromeLocale,
 } from '../lib/i18n/useChromeLocale';
 import { shuffleNotCorrect } from './utils';
@@ -64,7 +64,7 @@ export interface UnjumbleQuestionProps {
   disabled?: boolean;
 }
 
-export function UnjumbleQuestion({
+function Question({
   words,
   answer,
   hint,
@@ -78,7 +78,7 @@ export function UnjumbleQuestion({
   // retaining the legacy separators used by lesson MDX inputs.
   const wordList = useMemo(() => {
     const rawWords = (
-      wordsAreJumbled ? words.split(' / ') : words.split(/[\/|,]\s*/)
+      wordsAreJumbled ? words.split(' / ') : words.split(/[/|,]\s*/)
     ).map(w => w.trim());
     const correctOrder = answer.split(/\s+/);
 
@@ -208,7 +208,7 @@ export function UnjumbleQuestion({
 
   return (
     <div className={styles.unjumbleQuestion} data-activity="unjumble-question">
-      {hint && <p className={styles.hint}>💡 {hint}</p>}
+      {hint && <p className={styles.hint}>💡 <Spoken text={hint} choices={[answer]} answered={showResult} /></p>}
       {/* Sentence Builder Zone */}
       <div
         className={`${styles.sentenceBuilder} ${showResult ? (isCorrect ? styles.correct : styles.incorrect) : ''}`}
@@ -228,6 +228,7 @@ export function UnjumbleQuestion({
               }}
               draggable={!showResult && !disabled}
               onDragStart={(e) => handleDragStart(e, word.id)}
+              onDragEnd={() => setDraggedWord(null)}
               onDragOver={handleDragOver}
               onDrop={(e) => handleDropOnWord(e, index)}
               onClick={() => handleWordClick(word, true)}
@@ -259,6 +260,7 @@ export function UnjumbleQuestion({
             }}
             draggable={!showResult && !disabled}
             onDragStart={(e) => handleDragStart(e, word.id)}
+            onDragEnd={() => setDraggedWord(null)}
             onClick={() => handleWordClick(word, false)}
             disabled={showResult || disabled}
           >
@@ -290,12 +292,14 @@ export function UnjumbleQuestion({
           data-correct={isCorrect ? 'true' : 'false'}
         >
           {isCorrect ? correctLabel : `${incorrectLabel} ${answer}`}
-          {explanation && <p className={styles.explanation} data-activity="explanation">{explanation}</p>}
+          {explanation && <p className={styles.explanation} data-activity="explanation"><Spoken text={explanation} /></p>}
         </div>
       )}
     </div>
   );
 }
+
+export const UnjumbleQuestion = withRecordings(Question);
 
 interface UnjumbleItem {
   /**
@@ -349,8 +353,8 @@ interface UnjumbleProps {
 }
 
 export default function Unjumble({ items, instruction, children, isUkrainian: bakedIsUkrainian }: UnjumbleProps) {
-  const isUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
   const locale = useChromeLocale();
+  const isUkrainian = bakedIsUkrainian || locale === 'uk';
   const wordMode = Boolean(items?.length) && items!.every((item) => isWordUnjumbleAnswer(item.answer));
   const headerLabel = wordMode
     ? (isUkrainian ? 'Складіть слово' : 'Build the Word')

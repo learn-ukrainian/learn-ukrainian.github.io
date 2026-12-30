@@ -1,0 +1,68 @@
+{
+  "page": "hist/konotop-1659",
+  "fingerprint": "sha256-v2-b64:ixpGJ8xg98OuIiJYXEDefHbWYt_vIRhOPaDpj1ujJAo",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "01a37a804b577f6bb3a4cd6680a0702d8b3d01bec07973c91b7ab4341fe81fed",
+  "model": "gemini-4-neon",
+  "date": "2026-12-26",
+  "recordings_checked": false,
+  "could_count": 8,
+  "about_plan": [],
+  "must": [
+    {
+      "place": "«Куди поділася земля з рову» (11), «Хто на кого чекав» (24), «Хто приїхав до Переяслава» (50), «Куди піти» (60, 61) — page-1.png, page-2.png, page-3.png, page-5.png",
+      "issue": "Five illustrations render as blank empty boxes on the finished mobile page (figures 11, 24, 50, 60, and 61), even though their captions direct the learner to inspect visual details on the picture (fortress «III» and «Соснівський тракт» on the Konotop plan, the mace in Yurii Khmelnytskyi’s hand, and the inscription on the Konotop memorial stone).",
+      "status": "declined",
+      "proof": "On the built history page, the 430 × 932 Chrome check scrolled each image into view and awaited decode. All 11 visible images had positive intrinsic dimensions, including plan, yezuch, yurii, sabres and stone. Row.astro loads them lazily. The first automatic tiles captured space reserved before decoding."
+    },
+    {
+      "place": "«Куди піти» (61) — page-5.png",
+      "issue": "Layout bug: the image frame for figure 61 sits at the top of «Куди піти» right below caption 60 without a caption, separated by the warning paragraph and all four bullet items from caption 61 at the bottom of the section. Even once the image loads, the learner sees an uncaptioned second photo under «Шаблі» in Shapovalivka and an orphaned caption («На цьому боці каменя написано…») with no photo beside it.",
+      "status": "repaired",
+      "proof": "The memorial photograph now immediately precedes note 61 in row p65. On the 430-pixel phone rendering the distance from the bottom of the photograph to its note fell from 286 to 20 pixels. The note asks readers to read this side of the stone.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "«Стрічка часу» — 2 липня (page-4.png)",
+      "issue": "Calendar pairing error: Huygens’s event of 28 July (New Style = 18 July Old Style) is placed under the exact-day Old Style heading «2 липня» (= 12 July New Style) — a 16-day gap. Given note 3’s 10-day offset rule («28 червня — 8 липня») and the timeline footer («У колонці «Тут» дати за старим стилем, у колонці «А десь у світі» — за новим»), a learner is misled into thinking 2 July OS equals 28 July NS or that both events happened on the same day. Give Huygens his own row («18 липня за старим стилем», matching «30 серпня за старим стилем») or group under «Липень».",
+      "status": "repaired",
+      "proof": "The July 2 retreat keeps its own row. The July 28 letter in the Huygens edition has a separate row dated July 18 Old Style, applying the ten days specified in note 3.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "«Стрічка часу» — 1659, 21 лютого (page-4.png)",
+      "issue": "Inconsistent calendar on the timeline date spine: every other dated heading on the spine uses Old Style (including the world-only Nanjing entry «30 серпня за старим стилем» paired with «9 вересня» New Style), whereas the Copenhagen heading «1659, 21 лютого» uses an unmarked New Style date and repeats «21 лютого.» on the next line. Reading the spine as Old Style contradicts the very next sentence («Данці живуть за старим стилем, тож у них це 11 лютого»); align the heading as «1659, 11 лютого за старим стилем» (or label it New Style).",
+      "status": "repaired",
+      "proof": "The Copenhagen row now labels February 11 Old Style. The linked Lex account and the world column give the corresponding February 21 New Style.",
+      "before_count": [
+        0,
+        1
+      ],
+      "correct_before": 0
+    }
+  ],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:aY_dO5C0tjG69rlUTWwniejc6vsu22rz0FaheM6Ncjg\", \"plan_sha256\": \"01a37a804b577f6bb3a4cd6680a0702d8b3d01bec07973c91b7ab4341fe81fed\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"«Куди поділася земля з рову» (11), «Хто на кого чекав» (24), «Хто приїхав до Переяслава» (50), «Куди піти» (60, 61) — page-1.png, page-2.png, page-3.png, page-5.png\", \"issue\": \"Five illustrations render as blank empty boxes on the finished mobile page (figures 11, 24, 50, 60, and 61), even though their captions direct the learner to inspect visual details on the picture (fortress «III» and «Соснівський тракт» on the Konotop plan, the mace in Yurii Khmelnytskyi’s hand, and the inscription on the Konotop memorial stone).\", \"quote\": \"11 Конотоп наприкінці XVII — на початку XVIII століття, план-реконструкція · ZomBear, CC BY-SA 4.0. Знайдіть фортецю, позначену римською цифрою III, а тоді — дорогу, підписану «Соснівський тракт».\"}, {\"place\": \"«Куди піти» (61) — page-5.png\", \"issue\": \"Layout bug: the image frame for figure 61 sits at the top of «Куди піти» right below caption 60 without a caption, separated by the warning paragraph and all four bullet items from caption 61 at the bottom of the section. Even once the image loads, the learner sees an uncaptioned second photo under «Шаблі» in Shapovalivka and an orphaned caption («На цьому боці каменя написано…») with no photo beside it.\", \"quote\": \"61 Пам’ятний знак у Конотопі, знімок 2018 року · Kiyanka, CC BY-SA 4.0. На цьому боці каменя написано про перемогу козацького війська.\"}, {\"place\": \"«Стрічка часу» — 2 липня (page-4.png)\", \"issue\": \"Calendar pairing error: Huygens’s event of 28 July (New Style = 18 July Old Style) is placed under the exact-day Old Style heading «2 липня» (= 12 July New Style) — a 16-day gap. Given note 3’s 10-day offset rule («28 червня — 8 липня») and the timeline footer («У колонці «Тут» дати за старим стилем, у колонці «А десь у світі» — за новим»), a learner is misled into thinking 2 July OS equals 28 July NS or that both events happened on the same day. Give Huygens his own row («18 липня за старим стилем», matching «30 серпня за старим стилем») or group under «Липень».\", \"quote\": \"2 липня Тут Трубецький відступає до Путивля. С. 473 А десь у світі 28 липня. Християн Гюйгенс надсилає перші примірники книжки, у якій пояснив, що Сатурн оточений кільцем.\"}, {\"place\": \"«Стрічка часу» — 1659, 21 лютого (page-4.png)\", \"issue\": \"Inconsistent calendar on the timeline date spine: every other dated heading on the spine uses Old Style (including the world-only Nanjing entry «30 серпня за старим стилем» paired with «9 вересня» New Style), whereas the Copenhagen heading «1659, 21 лютого» uses an unmarked New Style date and repeats «21 лютого.» on the next line. Reading the spine as Old Style contradicts the very next sentence («Данці живуть за старим стилем, тож у них це 11 лютого»); align the heading as «1659, 11 лютого за старим стилем» (or label it New Style).\", \"quote\": \"1659, 21 лютого А десь у світі 21 лютого. Копенгаген теж в облозі. Уночі оборонці відбивають штурм шведського війська. Данці живуть за старим стилем, тож у них це 11 лютого.\"}], \"could\": [{\"place\": \"Hero & «Сіли на смерть» (5) — page-1.png\", \"issue\": \"The exact same drawing of Ivan Vyhovskyi from Velychko’s chronicle is displayed twice within one screen height (as the top hero and again as figure 5 right below «Хто з ким»). Moving figure 5’s caveat about the 18th-century likeness into the hero caption would avoid the visual duplication.\", \"quote\": \"5 Іван Виговський, малюнок із літопису Величка · За «Ілюстрованою історією України» Михайла Грушевського, 1921. Суспільне надбання.\"}, {\"place\": \"«Хто на кого чекав»\", \"issue\": \"«мурза́» is glossed, but «султанами» is not; learners who know only the Ottoman Sultan may be confused by Crimean Giray princes being called «султани» under the khan. A brief note would prevent that reading.\", \"quote\": \"Тепер уже хан зі своїми султанами й мурзами складає присягу не покидати козаків.\"}, {\"place\": \"«Жорно за три рублі»\", \"issue\": \"«проїлися» (СУМ-20: spent all one’s money/reserves on food) is accurate, but intermediate learners often misread it as «переїлися» (overeaten). A short footnote or inline gloss would help.\", \"quote\": \"«А ми, брате, проїлися, і запаси наші вийшли».\"}, {\"place\": \"«За переправою» & «Карта» (6)\", \"issue\": \"«версти» is left unglossed (~23 km for 22 versts), while the next paragraph uses modern «сім кілометрів» and note 14 thoughtfully converts Muscovite «гривня» into kopecks.\", \"quote\": \"Останній табір перед боєм союзники поставили біля Тиниці, за двадцять дві версти від Конотопа.\"}, {\"place\": \"«Чужі й свої полонені»\", \"issue\": \"Minor euphony preference: Правопис 2019 § 24 п. 1.2 prefers «і» after a comma pause before a consonant («не штурмували, ішли по селах»), though § 24 notes rhythmic exceptions.\", \"quote\": \"Міст вони не штурмували, йшли по селах.\"}, {\"place\": \"«Карта» (2 Конотоп)\", \"issue\": \"The subtitle says «Квітень — липень 1659 року» (covering the full campaign through 2 July), while the blurb mentions only the siege ending on St. Peter’s Day (29 June); adding a mention of Trubetskoi’s camp/retreat on 2 July would make the span self-evident.\", \"quote\": \"2 Конотоп Квітень — липень 1659 року Місто в облозі від 21 квітня до Петрового дня.\"}, {\"place\": \"«Стрічка часу» — page-4.png\", \"issue\": \"On mobile, the timeline stacks vertically rather than in two columns, so the footer «У колонці «Тут» … у колонці «А десь у світі»» sounds slightly desktop-specific; also «Того ж року» is repeated back-to-back in the final entry.\", \"quote\": \"У колонці «Тут» дати за старим стилем, у колонці «А десь у світі» — за новим.\"}, {\"place\": \"«Хто приїхав до Переяслава» — page-3.png\", \"issue\": \"The floating mobile button «На карті: Конотоп · 29 червня» overlaps the bottom line of prose and still reads «Конотоп · 29 червня» while the text is already in Pereiaslav in September–October (worth checking if live scroll tracking updates there).\", \"quote\": \"На карті: Конотоп · 29 червня\"}]}\n{\"fingerprint\": \"sha256-v2-b64:ixpGJ8xg98OuIiJYXEDefHbWYt_vIRhOPaDpj1ujJAo\", \"plan_sha256\": \"01a37a804b577f6bb3a4cd6680a0702d8b3d01bec07973c91b7ab4341fe81fed\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Стрічка часу (1659, 11 лютого за старим стилем): «Копенгаген теж в облозі» — стоїть на стрічці за два місяці до запису «20–21 квітня» про початок облоги Конотопа; тематичний зв’язок зрозумілий із прочитаної розповіді, але варіант без «теж» або з уточненням «Того ж року в облозі й Копенгаген» уникнув би хвилинного враження одночасності.\", \"Стрічка часу (1659, 11 лютого за старим стилем): у фразі «Данці живуть за старим стилем, тож у них це 11 лютого» історичний теперішній час узгоджений зі стилем усієї стрічки, але додавання «тоді» («Данці тоді живуть / жили за старим стилем») зробило б ще яснішим, що йдеться про XVII століття, а не сучасну Данію.\"]}",
+  "response_sha256": "572bce8ad7cbc46da65eed4dbe47f0625c1e3ed4831c0196f1ca3570dfe0ea9c",
+  "must_count": 4,
+  "before_fingerprint": "sha256-v2-b64:aY_dO5C0tjG69rlUTWwniejc6vsu22rz0FaheM6Ncjg",
+  "recorded_at": "2026-12-26T23:48:14Z",
+  "step_timestamps": {
+    "teacher_read": "2026-12-26T23:48:14Z",
+    "teacher_reread": "2026-12-27T00:47:40Z",
+    "final_read": "2026-12-27T03:23:38Z"
+  },
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "reviewer": "gemini-4-neon",
+  "verdicts": {
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14757#issuecomment-8110759607"
+  }
+}

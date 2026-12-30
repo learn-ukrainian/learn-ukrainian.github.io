@@ -12,6 +12,8 @@ import pytest
 import yaml
 from lu_machinery.ci import frontend_change_scope as scope
 
+from tests.test_ci_pr_triggers import _condition, assert_pr_record_prerequisite
+
 pytestmark = pytest.mark.repo_invariant
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -114,6 +116,16 @@ def test_site_touch_runs_frontend() -> None:
     assert run is True
     assert matched == ["site/src/pages/index.astro"]
     assert "decision=run" in line
+
+
+@pytest.mark.parametrize(
+    "path",
+    ["plans/teacher-reads/a1/lesson-01.json", "plans/workflow/a1.json", "scripts/review/teacher_read.py"],
+)
+def test_teacher_read_change_alone_runs_frontend(path: str) -> None:
+    """A record, workflow or checker change must reach the built-page Teacher reads check."""
+    run, _, matched = scope.decide_from_changed([path], denominator=scope.load_denominator(_DENOMINATOR))
+    assert run and matched == [path]
 
 
 def test_cyrillic_site_path_runs_frontend() -> None:
@@ -273,8 +285,8 @@ def test_ci_yml_frontend_job_runs_only_through_the_scope_step() -> None:
     jobs = workflow["jobs"]
     assert "frontend-e2e" not in jobs
     frontend = jobs["frontend"]
-    # Every event runs frontend, so a PR head is built before review.
-    assert frontend["if"] == "${{ !cancelled() }}"
+    # Every eligible PR and all full tiers must reach the scope decision.
+    assert_pr_record_prerequisite(frontend)
     assert "reuse" not in frontend.get("needs", [])
     assert "frontend" in jobs["ci-gate"]["needs"]
     steps = frontend["steps"]
@@ -282,11 +294,17 @@ def test_ci_yml_frontend_job_runs_only_through_the_scope_step() -> None:
     assert "-m lu_machinery.ci.frontend_change_scope" in steps[scope_index]["run"]
     assert "github.event.merge_group.base_sha" in steps[scope_index]["env"]["BASE_SHA"]
     for step in steps[scope_index + 1 :]:
-        assert step.get("if") == "steps.scope.outputs.run == 'true'", step
+        # A step may add conditions with `&&`, never an alternative or a group that runs without the decision.
+        condition = step.get("if", "")
+        assert "||" not in condition and "(" not in condition, step
+        assert "steps.scope.outputs.run == 'true'" in condition.split(" && "), step
     # The unit and browser tests of the build run by that same decision.
     assert frontend["outputs"] == {"run": "${{ steps.scope.outputs.run }}"}
     assert jobs["frontend-tests"]["needs"] == ["frontend"]
-    assert jobs["frontend-tests"]["if"] == "needs.frontend.outputs.run == 'true'"
+    for result in ("success", "failure", "skipped", "cancelled"):
+        for built in ("true", "false", ""):
+            context = {"needs": {"frontend": {"result": result, "outputs": {"run": built}}}}
+            assert _condition(jobs["frontend-tests"]["if"], context) == (result == "success" and built == "true")
 
 
 def _declared_selector_graph(manifest: dict) -> dict:
@@ -314,3 +332,14 @@ def test_component_ownership_does_not_expand_frontend_cheap_exit() -> None:
     assert set(owned["components"]) == set(components.NODE_IDS)
     run, _, matched = scope.decide_from_changed(["scripts/config.py", "docs/a.md"])
     assert run is False and matched == []
+
+
+def test_teacher_checker_selection_keeps_harness_and_frontend_consumers() -> None:
+    """A harness-only assignment misses the built pages checked by teacher_read."""
+    from lu_machinery.ci import components
+
+    manifest = components.load_manifest(_REPO_ROOT / "scripts/ci/components.json")
+    path = "scripts/review/teacher_read.py"
+    graph = _declared_selector_graph(manifest)
+    assert "harness" in components.affected([path], manifest, graph)["components"]
+    assert not components.parity_gaps([path], manifest, _REPO_ROOT, graph)

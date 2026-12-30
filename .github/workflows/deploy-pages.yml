@@ -9,6 +9,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      sha:
+        description: Full commit proved by the page publisher
+        required: true
+        type: string
 
 # Workflow-level: least privilege. pages/id-token write stay on the deploy job
 # only (zizmor excessive-permissions / code-scanning #358 #359).
@@ -157,6 +162,17 @@ jobs:
       run:
         working-directory: ./site
     steps:
+      - name: Require the commit proved by the page publisher
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: .
+        env:
+          PROVED_SHA: ${{ inputs.sha }}
+        run: |
+          if [[ ! "$PROVED_SHA" =~ ^[0-9a-f]{40}$ || "$GITHUB_SHA" != "$PROVED_SHA" ]]; then
+            echo "::error::Pages dispatch differs from the proved commit. Run publication checks again."
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -428,7 +444,7 @@ jobs:
         run: .venv/bin/python scripts/deploy/verify_pages_deployment_marker.py site/dist --sha "$GITHUB_SHA"
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: './site/dist'
           # Explicit, never the action default: publishes the audited marker.

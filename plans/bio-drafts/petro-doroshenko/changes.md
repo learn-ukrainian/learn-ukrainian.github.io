@@ -68,3 +68,52 @@ Forms and stress were checked in ULIF and VESUM, meanings in SUM-20 and, for the
 - The engraver Lerch's portrait has no exact date; the page says only «XVII століття».
 - Khlynov is certain as his seat only from 1682. The stop is marked as approximate.
 - Most of the story rests on one book, Smolii and Stepankov's portrait of 2011. Where the chronicles or another historian disagree with it, the page says so.
+
+## Teacher reading, 25 December 2026
+
+The numbers follow the reading. Pack numbers refer to the numbered evidence in [sources.md](../petro-doroshenko-sources/sources.md). Dictionary entries from СУМ-20 use the slovnyk.me mirror.
+
+| MUST | Verdict | Evidence | Page change |
+| --- | --- | --- | --- |
+| 1 | true | Smolii and Stepankov pp. 453, 566–567 contrast toil with a threat of captivity. СУМ-20 каторга 2–3 supplies both senses. | Gloss the galley and figurative hardship. |
+| 2 | true | Pack 99 and Smolii and Stepankov p. 409 identify the garrison surrendering on 27 August. | Name Kamianets in 51. |
+| 3 | true | Pack 84 and p. 246 give the academy’s three languages. On p. 215 the authors relate the term to replies in Ukrainian. СУМ-20 руський 2 supports the historical Ukrainian sense. | Explain the term in 45, outside the quotation in the note. |
+| 4 | taste | Антоненко-Давидович, «Як ми говоримо», p. 118 recommends за for a reign. This supports an idiom choice without establishing foreign origin. | Use за with the genitive in the register exercise. |
+| 5 | taste | ULIF закувати and заковувати distinguish a completed act from repeated use. ВТС кайдани 1 describes general use. | Use the habitual form in the definition. |
+| 6 | true | Pack 167–169. Smolii and Stepankov p. 614 place the second appointment in 1682 and cite the 1684 transfer. The Encyclopedia dates Viatka differently. | Attribute 85 and the map to the first account and keep the dispute visible. |
+| 7 | true | Pack 171 and the place list, Bushyn and Hurzhii p. 120, identify the two names of the village. | Connect the names in the caption and visit note. |
+| 8 | true | Pack 57, 78 and notes 44, 61, 64, 84 concern the tsar’s service and prisoners. The issue is consistency across the same offices. | Align period narration and Hultz’s label, retaining quotations and the modern location. |
+
+## Teacher reading, 27 December 2026
+
+| MUST | Verdict | Evidence | Page change |
+| --- | --- | --- | --- |
+| 1. Open question and its source label | true | Pack 6 identifies the reminiscence in paragraph 6. Pack 145 and [Velychko II, ch. 17](http://litopys.org.ua/velichko/vel34.htm), note 709, attach the uncertainty to the farewell letter signed on 21 March 1676. | Name the chronicle and date in both labels so the question cannot point to the earlier letter. |
+| Reread 1. Who doubts the letter | true | [Velychko II.17](http://litopys.org.ua/velichko/vel34.htm) sets the sentence in an editorial note numbered 709, outside the chronicle. | The 1991 edition credits its commentary to V. O. Shevchuk. Name Valerii Shevchuk in the question, comparison and both references to note 709 (source findings 9ac6dc01 and b7112143). |
+| Closing reading. Oath in paragraph 42 | true | VESUM identifies the two forms as a verb and an accusative noun respectively. ULIF entries 188461 and 188459 distinguish them. | Link card 26 to the noun. The sentence is unchanged. |
+| Closing reading. First exercise, card 2 | true | [Smolii and Stepankov, p. 164](https://archive.org/download/petro-doroshenko--politychnyj-portret-2011/Petro%20Doroshenko.pdf#page=167) summarize the testimony in the third person. See note 32 and glossary card 13. ULIF 214010–11 give affectionate senses, while 214054 identifies a soldier. | Identify the historians as the source of the wording and explain the military sense in this passage. |
+
+## Source decisions for the 28 December correction
+
+The four statements de8de1ce, 0d795863, a3e6f9f1 and 8f86ab60 agree with Smolii and Stepankov, pp. 98 and 164. The teacher reply has no required changes. Both replies apply to the unchanged text of this biography.
+
+- hist1-teach14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `f0f3db51f1ee5700271e71a6cf6afb520e4ba2348a898d64365737e0fc47b9df`
+- hist2-src14780 · Gemini 4 Neon High · 2026-12-27 UTC · supplied result SHA-256 `be3213b84240225685df169787b5c78f34b3784ccfb5850d46e0bcaa2a2a0c1f`
+
+## The conjunction after й, я, ю, є, ї, 28 December 2026
+
+Правопис 2019, § 24, item 4 (pp. 28–29): «Після букв й, я, ю, є, ї вживаємо єднальні сполучники і або та». It applies to the passages that this correction changed. Quotations, titles and «й» in the sense of “also” stay.
+
+| Place | Before | Now |
+| --- | --- | --- |
+| Paragraph 45 | латинською й руською | латинською і руською |
+| Paragraph 61 | слугою й писав | слугою і писав |
+| Paragraph 64 | неволю й самі | неволю і самі |
+
+## The reading hist1-teach14780, taken out of the record on 28 December 2026
+
+This answer is not in the teacher record, because its order did not name the page fingerprint and the publication proof can therefore not tie it to this text. The passages it covered were given to a new teacher reading. The answer word for word:
+
+```json
+{"fingerprint": "sha256-v2-b64:FshFAC1H2Soew1PLRTcR0R5IQLEm2Hx-Z5_hv5u9voE", "plan_sha256": "db08f9a87d9bb0fe78d8debcb021d328ba40c2fcc82e1ef072b269d199c0c8b8", "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d", "must": []}
+```

@@ -52,6 +52,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts.lib.request_identity import build_user_agent
 from scripts.practice_deck.markup_integrity import (
     DEFAULT_OVERLAY,
     load_markup_overlay,
@@ -65,7 +66,7 @@ DEFAULT_DB = ROOT / "data" / "sources.db"
 DEFAULT_CATALOGUE = "ukrainian"
 DEFAULT_SCAN_FROM = 200
 DEFAULT_SCAN_TO = 500
-USER_AGENT = "learn-ukrainian-zno-markup-recovery/1.0 (+https://github.com/learn-ukrainian/learn-ukrainian.github.io)"
+USER_AGENT = build_user_agent("learn-ukrainian-zno-markup-recovery")
 REQUEST_PAUSE_S = 0.35
 
 

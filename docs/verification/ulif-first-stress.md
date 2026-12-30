@@ -64,8 +64,8 @@ Ukrainian sentence-context stress shifts that single-word lookup cannot resolve
    false alarms when VESUM or a complete ULIF build is unavailable.
 
 Unmarked words are ignored. Each finding returns `rule`, `word`, `phrase`,
-`expected`, `span`, and `reason`. No lesson checker calls this function yet;
-wiring it into `scripts/a1_course` belongs to successor task `cto-a1kinds`.
+`expected`, `span`, and `reason`. The A1 course checker
+(`scripts/a1_course`) calls it for every piece of Ukrainian in a lesson.
 
 `verb_overrides` in the same file correct the present or simple future of verbs
 whose ULIF table contradicts the entry of the same verb without `-ся`

@@ -149,7 +149,7 @@ def textbook_sections_db(tmp_path, monkeypatch):
     disk_conn.close()
 
     monkeypatch.setattr(sources_db, "_get_conn", lambda: conn)
-    monkeypatch.setattr(source_attribution, "DEFAULT_DB_PATH", db_path)
+    monkeypatch.setenv("LU_SOURCES_DB", str(db_path))
     yield conn
     conn.close()
 

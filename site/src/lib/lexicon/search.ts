@@ -266,6 +266,28 @@ function landingKey(value: string): string {
   return normalize(value).replace(/[’ʼ]/gu, "'").replace(/[.!?…]+$/u, "").trimEnd();
 }
 
+/** Name of the letter file (`/lexicon/landing-search/<name>.json`) for a query or a headword; null for no text. */
+export function landingLetter(value: string): string | null {
+  return landingKey(value).codePointAt(0)?.toString(16) ?? null;
+}
+
+/**
+ * Split the landing rows by first letter. A row is in the file of its headword, its romanization and its
+ * gloss, so that file holds every exact and starts-with match. The row order must stay: it settles ties.
+ */
+export function landingEntriesByLetter(entries: LandingEntry[]): Map<string, LandingEntry[]> {
+  const files = new Map<string, LandingEntry[]>();
+  for (const entry of entries) {
+    for (const letter of new Set([entry[0], entry[1], entry[2] ?? ""].map(landingLetter))) {
+      if (!letter) continue;
+      const file = files.get(letter);
+      if (file) file.push(entry);
+      else files.set(letter, [entry]);
+    }
+  }
+  return files;
+}
+
 /** Normalize the selected population once, outside the per-keystroke scan. */
 export function prepareLandingSearch(data: unknown) {
   if (!Array.isArray(data) || !data.length) throw new Error("Missing Atlas search data");
@@ -282,7 +304,8 @@ export function prepareLandingSearch(data: unknown) {
     return { row, lemma: landingKey(l), romanized: landingKey(r), gloss: landingKey(g ?? "") };
   });
 
-  return (query: string): SearchRow[] => {
+  // `startsOnly` leaves out matches inside words, which a letter file cannot answer completely.
+  return (query: string, startsOnly = false): SearchRow[] => {
     const key = landingKey(query);
     if (!key) return [];
     const latin = LATIN_RE.test(key);
@@ -293,6 +316,7 @@ export function prepareLandingSearch(data: unknown) {
       const tier = lemma === key || (latin && romanized === key) ? 0
         : latin && gloss === key ? 1
         : lemma.startsWith(key) || (latin && romanized.startsWith(key)) ? 2
+        : startsOnly ? null
         : lemma.includes(key) || (latin && romanized.includes(key)) ? 3
         : latin && gloss.includes(key) ? 4 : null;
       if (tier !== null) matches.push({ tier, entry });

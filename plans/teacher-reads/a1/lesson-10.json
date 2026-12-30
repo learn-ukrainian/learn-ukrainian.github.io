@@ -1,0 +1,87 @@
+{
+  "page": "a1/lesson-10",
+  "fingerprint": "sha256-v2-b64:0DPFniwY5a3kW7rY6N0kn5uMvZ6ta2ij9gJjgpa4meI",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "b5f00a4bf3c10b6031c96cbb822cc8e29853634f1461d59565989aba49470938",
+  "model": "gemini-4-neon",
+  "date": "2026-12-29",
+  "recordings_checked": false,
+  "could_count": 4,
+  "about_plan": [],
+  "must": [
+    {
+      "place": "2. A place at the table",
+      "issue": "Directly after showing pronoun case inflection (ви becomes вас, ти becomes тебе́), the phrase \"in both cases\" uses the grammar term \"case\" in its everyday English sense. A beginner who knows Ukrainian has grammatical cases can misread this as referring to two grammatical cases rather than to polite and informal situations; reword to \"either way\" or \"in both situations\".",
+      "status": "repaired",
+      "proof": "Section 2 now says “Your answer starts the same in both situations.”",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Exercise 3. Five lines from the club",
+      "issue": "In page-2.png, this item and the next one (\"До́брий ве́чір! ___ зва́ти О́льга.\") display two separate play buttons: a standalone play button on the line above and a second inline play chip wrapping \"До́брий ве́чір!\". Because the instruction asks the learner to listen to the complete line, the nested greeting button can mislead the learner into playing only the greeting instead of the full sentence and breaks the layout relative to items 1, 4, and 5.",
+      "status": "declined",
+      "proof": "The greeting has its own recording. The everyWordAloud rule in plans/a1-course/README.md gives each recorded phrase its own button. The complete line has a separate player."
+    },
+    {
+      "place": "Exercise 4. At the door",
+      "issue": "The instruction tells the learner to listen to each phrase, but in page-3.png none of the six sortable cards has a play button (unlike every other playable item on the page). A learner has no visible way to play the phrases inside the exercise; either add play buttons to the cards or remove \"Listen to each phrase.\".",
+      "status": "repaired",
+      "proof": "Exercise 4 now asks learners to tap each phrase. The Chromium test tapped all six cards and verified playback before sorting.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Exercise 6. What does the speaker tell you?",
+      "issue": "The instruction tells the learner to listen to each line, but in page-4.png none of the four matching cards has a play button, and two of the four lines (\"Її́ зва́ти О́льга.\" and \"Його́ зва́ти Наза́р.\") do not even appear in Section 6 above. A learner cannot do this as a listening task without play buttons on the cards (or revising the instruction if Match Up does not render audio buttons).",
+      "status": "repaired",
+      "proof": "Exercise 6 now asks learners to tap each line. The Chromium test verified playback before matching each line.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    }
+  ],
+  "sound_sha256": "sha256-b64:DMpd3cLR2k4l-A2gBh8NWGhWItjuJqlRyHcacCLXCts",
+  "sound_check_run": {
+    "run_id": "9ebffac6ec924f3fac92f228b024f212",
+    "runner": "lead11-v10b"
+  },
+  "response": "{\"fingerprint\": \"sha256-v2-b64:ltWGHonOgAjgrdaSfrZ9atDLvRxtdDGVjEe6nlCnQTc\", \"plan_sha256\": \"b5f00a4bf3c10b6031c96cbb822cc8e29853634f1461d59565989aba49470938\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"2. A place at the table\", \"issue\": \"Directly after showing pronoun case inflection (ви becomes вас, ти becomes тебе́), the phrase \\\"in both cases\\\" uses the grammar term \\\"case\\\" in its everyday English sense. A beginner who knows Ukrainian has grammatical cases can misread this as referring to two grammatical cases rather than to polite and informal situations; reword to \\\"either way\\\" or \\\"in both situations\\\".\", \"quote\": \"Your answer starts the same way in both cases.\"}, {\"place\": \"Exercise 3. Five lines from the club\", \"issue\": \"In page-2.png, this item and the next one (\\\"До́брий ве́чір! ___ зва́ти О́льга.\\\") display two separate play buttons: a standalone play button on the line above and a second inline play chip wrapping \\\"До́брий ве́чір!\\\". Because the instruction asks the learner to listen to the complete line, the nested greeting button can mislead the learner into playing only the greeting instead of the full sentence and breaks the layout relative to items 1, 4, and 5.\", \"quote\": \"До́брий ве́чір! Як ___ зва́ти?\"}, {\"place\": \"Exercise 4. At the door\", \"issue\": \"The instruction tells the learner to listen to each phrase, but in page-3.png none of the six sortable cards has a play button (unlike every other playable item on the page). A learner has no visible way to play the phrases inside the exercise; either add play buttons to the cards or remove \\\"Listen to each phrase.\\\".\", \"quote\": \"Listen to each phrase. Sort the greetings under “Arriving” and the goodbyes under “Leaving”.\"}, {\"place\": \"Exercise 6. What does the speaker tell you?\", \"issue\": \"The instruction tells the learner to listen to each line, but in page-4.png none of the four matching cards has a play button, and two of the four lines (\\\"Її́ зва́ти О́льга.\\\" and \\\"Його́ зва́ти Наза́р.\\\") do not even appear in Section 6 above. A learner cannot do this as a listening task without play buttons on the cards (or revising the instruction if Match Up does not render audio buttons).\", \"quote\": \"Listen to each line and match it to the information it gives you.\"}], \"could\": [{\"place\": \"Exercise 3. Five lines from the club\", \"issue\": \"Number the five fill-in-the-blank items 1 to 5 to match the numbered \\\"Whose name?\\\" table above so learners on a phone screen do not lose their place between the situations and the blanks.\", \"quote\": \"Follow situations 1 to 5 above.\"}, {\"place\": \"6. Someone you know\", \"issue\": \"Because \\\"Це мій знайо́мий.\\\" and \\\"Це моя́ знайо́ма.\\\" are glossed as \\\"This is a man I know.\\\" and \\\"This is a woman I know.\\\" without the word \\\"my\\\", the following sentence (\\\"The word for “my” changes too, from мій to моя́.\\\") would be even clearer with a brief literal cue such as \\\"my male/female acquaintance\\\".\", \"quote\": \"The word for “my” changes too, from мій to моя́.\"}, {\"place\": \"8. Words from the evening — Words to understand\", \"issue\": \"Add \\\"(said by a man)\\\" to the gloss for \\\"ра́дий\\\" so the gender restriction taught in Section 6 stays visible during review.\", \"quote\": \"- ра́дий glad\"}, {\"place\": \"8. Words from the evening — Words to use / Words you’ve met again\", \"issue\": \"Glossing \\\"Бува́й!\\\" as \\\"Bye (to one friend)\\\" and \\\"ти\\\" as \\\"you (one friend)\\\" narrows them slightly compared with Sections 2 and 4, since both are also used with family or children; \\\"(informal, one person)\\\" matches the lesson explanation more closely.\", \"quote\": \"- ти you (one friend)\"}], \"about_plan\": [\"In the Unit 2 source pack for Lesson 10, the New words table lists PULS A1 for \\\"бува́й\\\", whereas the Lesson 10 References note (and PULS itself) records the headword \\\"бувати\\\" as A2.\", \"In the Unit 2 source pack for Lesson 10, sentence 18 (\\\"Хто це? — Це моя подруга. Її звати Наталя.\\\") uses \\\"подруга\\\", which is not in the Lesson 1–10 word list (the finished page rightly omitted it).\"]}\n{\"fingerprint\": \"sha256-v2-b64:0DPFniwY5a3kW7rY6N0kn5uMvZ6ta2ij9gJjgpa4meI\", \"plan_sha256\": \"b5f00a4bf3c10b6031c96cbb822cc8e29853634f1461d59565989aba49470938\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}",
+  "response_sha256": "39b1068f29e2aa3a942a03365d6b996ab995c45360164122b27ab9c931d33cca",
+  "verdicts": {
+    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14970#issuecomment-8200346336",
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14970#issuecomment-8200475933"
+  },
+  "must_count": 4,
+  "before_fingerprint": "sha256-v2-b64:ltWGHonOgAjgrdaSfrZ9atDLvRxtdDGVjEe6nlCnQTc",
+  "writer": "claude-opus-5-6",
+  "editor": "gpt-6.2-sol",
+  "reviewer": "gemini-4-neon",
+  "recorded_at": "2026-12-29T21:05:08Z",
+  "step_timestamps": {
+    "sources": "2026-12-24T23:38:03Z",
+    "plan": "2026-12-27T00:40:19Z",
+    "write": "2026-12-28T16:54:39Z",
+    "edit": "2026-12-29T19:46:27Z",
+    "teacher_read": "2026-12-29T21:05:08Z",
+    "teacher_repairs": "2026-12-29T21:18:34Z",
+    "sound": "2026-12-29T21:18:47Z",
+    "teacher_reread": "2026-12-29T21:23:57Z",
+    "ukrainian_check": "2026-12-29T21:24:27Z",
+    "auto_checks": "2026-12-29T21:26:49Z",
+    "final_read": "2026-12-29T21:29:26Z",
+    "publish": "2026-12-29T21:29:57Z"
+  },
+  "task": [
+    "lead11-teach10",
+    "lead11-teach10b"
+  ]
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import subprocess
 from pathlib import Path
 from unittest.mock import patch
@@ -100,7 +101,7 @@ def test_publish_manifest_gh_subprocess_timeouts(tmp_path, synthetic_opsec, publ
 
     monkeypatch.setattr(prepublish, "catalog", lambda: {"public": {"github": "unit/public"}})
     asset = tmp_path / "lexicon-manifest.json.gz"
-    asset.write_bytes(b"\x1f\x8b\xff")
+    asset.write_bytes(gzip.compress(b"{}", mtime=0))
     upload_calls: list[dict] = []
 
     def fake_run(cmd, **kwargs):

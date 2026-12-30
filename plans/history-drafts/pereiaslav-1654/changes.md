@@ -69,3 +69,29 @@
 - У джерельній книзі «автора не названо», а гравюра підписана.
 - У джерельній книзі був тільки опис файлу, не сам напис.
 - У словнику немає сенсу, що пасує до цього списку, тому картка спирається на с. 746.
+
+## Source comparison of 26 December 2026
+
+Original check 6 (text `aef56a0a`) covered the earlier draft. The record counts the finished comparison once, as check 8 (originally 9, text `3b513609`). It contains all 38 finished sentence IDs and all five findings. The two drafts share 33 of 38 IDs. Five IDs changed after correction.
+
+| Earlier draft ID | Finished comparison ID |
+| --- | --- |
+| `952cb465` | `552c3313` |
+| `589ed5b0` | `73a645de` |
+| `6377589e` | `f659eb2b` |
+| `14d438df` | `691e5245` |
+| `3ecd5ed6` | `d40b6898` |
+
+The earlier draft had a separate correction (`09499edc`, stronger). The original finding was
+
+> Грушевський на с. 740 (iur90702.htm) називає лише «миргородський Лісницький» без імені «Григорій», і в примітці чи на сторінці не вказано іншого джерела для цього імені
+
+The passage now gives Lisnytskyi’s surname without the unsupported first name.
+
+| Sentence | Finished comparison | Recorded outcome |
+| --- | --- | --- |
+| d5ef9887 | The encyclopedia title omitted the patronymic. | The citation now gives the full title. |
+| b94c47d6 | The cited passages do not describe Yurii’s age. | The sentence no longer describes his age. |
+| 5afaf182 | The dictionary does not give the political sense of protection. | The editors retained the second sentence as an explanation of this lesson’s context. |
+| 4e3a1a85 | The dictionary describes a mace where the lesson describes a shaft. | The editors retained the distinction and cited the synonyms in section 29783 of ULIF entry 6799. |
+| 1d1001ee | The cited dictionary did not cover both historical offices. | The word card now cites SUM-20. |

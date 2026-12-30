@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/yaroslav",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "2480160064547b77b76b46be812b6380a902b0ca531f6568a90d39bbee65185d"
+  },
+  "kept": []
+}

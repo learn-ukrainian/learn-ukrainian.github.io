@@ -21,7 +21,7 @@ Run the trailer linter before push:
 
 ## Module-Build Telemetry
 
-Persist telemetry through the local Monitor API and include the same summary in the PR body or final orchestration note. The SQLite database under `data/telemetry/` is local runtime state and must not be committed.
+Record telemetry in the PR body or final orchestration note. The SQLite database under `data/telemetry/` is local runtime state and must not be committed.
 
 Required fields include:
 
@@ -39,33 +39,7 @@ Required fields include:
 
 Solo runs still require `swarm_used: false` and a `swarm_note`.
 
-Example API shape. `curl` requires a scheme and host, so set `MONITOR_API_BASE` from the current local runbook or shell context before posting. Do not commit telemetry database files.
-
-```bash
-MONITOR_API_BASE="${MONITOR_API_BASE:?set Monitor API base URL from docs/runbooks/module-build-token-telemetry.md}"
-curl -s -X POST "${MONITOR_API_BASE%/}/api/telemetry/module-builds" \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "run_id": "<level>-<slug>-<task>",
-    "level": "<level>",
-    "slug": "<slug>",
-    "branch": "codex/<task>",
-    "status": "ready",
-    "swarm_used": false,
-    "swarm_label": "none",
-    "swarm_note": "solo run; no swarm used",
-    "source": "codex-final",
-    "participants": [
-      {
-        "role": "main",
-        "agent": "codex",
-        "model": "<model>",
-        "label": "integration",
-        "token_source": "unavailable"
-      }
-    ]
-  }'
-```
+Follow the [module-build telemetry format](../../../runbooks/module-build-token-telemetry.md#pr-summary-format).
 
 ## PR Body Requirements
 

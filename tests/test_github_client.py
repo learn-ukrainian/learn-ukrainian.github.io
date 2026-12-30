@@ -2178,8 +2178,14 @@ def test_queue_reads_use_fresh_typed_rest_facts(tmp_path, monkeypatch, operation
         if operation == "queue-status"
         else {"repository": {"p1": {"isInMergeQueue": False}, "q0": {"url": "queue"}}}
     )
-    replies = [response(row)] if operation == "queue-status" else [response([row]), response(row)]
-    store, calls = client(tmp_path, [*replies, response({"data": data})])
+    calls = []
+
+    def transport(method, endpoint, headers, body, timeout):
+        path = endpoint.split("?")[0]
+        calls.append(path)
+        return response({"data": data} if path == "graphql" else [row] if path.endswith("/pulls") else row)
+
+    store = REAL_CLIENT(cache_dir=tmp_path, transport=transport, clock=lambda: 1000, env={})
     monkeypatch.setattr(gh, "GitHubClient", lambda **kw: store)
 
     def reject(*a, **kw):
@@ -2193,8 +2199,10 @@ def test_queue_reads_use_fresh_typed_rest_facts(tmp_path, monkeypatch, operation
         assert repository["pullRequest"]["merged"] is False
     else:
         assert repository["pullRequests"]["nodes"][0]["id"] == "NODE"
-    expected = ["repos/o/r/pulls/1"] if operation == "queue-status" else ["repos/o/r/pulls", "repos/o/r/pulls/1"]
-    assert [c[1].split("?")[0] for c in calls] == [*expected, "graphql"]
+    listed, single = "repos/o/r/pulls", "repos/o/r/pulls/1"
+    # lu-machinery before agentic-machinery/machinery#3869 also reads each pull request of the snapshot.
+    accepted = [[single, "graphql"]] if operation == "queue-status" else [[listed, single, "graphql"], [listed, "graphql"]]
+    assert calls in accepted
 
 
 def _api_pages():

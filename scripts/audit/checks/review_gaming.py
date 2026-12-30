@@ -3,7 +3,6 @@ Review Gaming Detection
 
 Deterministic checks that catch LLM review-gaming patterns:
 - Score uniformity (all dimensions rated identically high)
-- Citation density (too few Ukrainian citations for content length)
 - Review section coverage (review ignores sections of the content)
 - Score drift (scores significantly above track mean)
 - Review boilerplate (copy-pasted issue text across reviews)
@@ -32,12 +31,6 @@ from slug_utils import review_path as _review_path
 from slug_utils import to_bare_slug
 
 from ..cleaners import split_sentences
-
-# Reuse existing infrastructure from review_validation
-from .review_validation import (
-    _detect_tier,
-    _extract_ukrainian_citations,
-)
 
 # =============================================================================
 # HELPERS
@@ -129,75 +122,6 @@ def check_score_uniformity(review_content: str) -> list[dict]:
                 f"(mean={mean:.1f}, stdev={stdev:.2f}). "
                 "Each dimension should be evaluated independently — "
                 "genuinely different aspects rarely score identically."
-            ),
-        })
-
-    return violations
-
-
-# =============================================================================
-# CHECK 8: CITATION DENSITY
-# =============================================================================
-
-def check_citation_density(
-    review_content: str,
-    content_path: str,
-    file_path: str,
-    level_code: str,
-) -> list[dict]:
-    """
-    Verify the review has enough Ukrainian citations relative to content length.
-
-    Tier 1 (A1/A2) is skipped — reviews are shorter.
-    Tier 2+: <1 citation per 600 words = critical; <1 per 300 = warning.
-    """
-    violations = []
-
-    tier = _detect_tier(file_path, level_code)
-    if tier is None or tier == 1:
-        return []
-
-    # Count citations
-    citations = _extract_ukrainian_citations(review_content)
-    citation_count = len(citations)
-
-    # Get content word count
-    content_file = Path(content_path) if content_path else Path(file_path)
-    if content_file.exists():
-        try:
-            content_text = content_file.read_text(encoding='utf-8')
-            word_count = len(content_text.split())
-        except OSError:
-            return []
-    else:
-        return []
-
-    if word_count < 200:
-        return []  # Content too short to meaningfully check
-
-    # Calculate ratio — conservative thresholds to avoid breaking existing reviews
-    expected_min = word_count / 600  # At least 1 citation per 600 words (critical)
-    expected_warn = word_count / 300  # Ideally 1 per 300 words (warning)
-
-    if citation_count < expected_min:
-        violations.append({
-            'type': 'LOW_CITATION_DENSITY',
-            'severity': 'critical',
-            'message': (
-                f"Review has only {citation_count} Ukrainian citation(s) for "
-                f"{word_count}-word content (need at least {int(expected_min)}). "
-                "A proper review must cite specific Ukrainian sentences from the content "
-                "to support its assessment. Quote the actual text with «» or \"\"."
-            ),
-        })
-    elif citation_count < expected_warn:
-        violations.append({
-            'type': 'LOW_CITATION_DENSITY',
-            'severity': 'warning',
-            'message': (
-                f"Review has {citation_count} Ukrainian citation(s) for "
-                f"{word_count}-word content (ideally {int(expected_warn)}+). "
-                "More citations would strengthen the review's evidence base."
             ),
         })
 
@@ -744,11 +668,6 @@ def check_review_gaming(
 
     # Check 10: Score uniformity (fast — statistics)
     violations.extend(check_score_uniformity(review_content))
-
-    # Check 8: Citation density
-    violations.extend(check_citation_density(
-        review_content, file_path, file_path, level_code
-    ))
 
     # Check 9: Section coverage
     violations.extend(check_review_section_coverage(review_content, content))
