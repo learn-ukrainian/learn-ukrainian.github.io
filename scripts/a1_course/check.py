@@ -285,7 +285,7 @@ def check_lesson(
         return [Fault(number, "page", f"the site has {len(pages)} pages for lesson-{number:02d}, not 1")]
     page, table, path = read_page(pages[0], number), course.table("words.tsv"), receipts / RECEIPT.format(number)
     if number >= FIRST_IMMERSION_LESSON:
-        print(immersion_line(page, table))
+        print(immersion_line(page, table, kind=row["kind"]))
     receipt = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     lesson_data = data / f"lesson-{number:02d}/lesson.ts"
     missing: list[dict] = []
@@ -490,12 +490,16 @@ def main(argv: list[str] | None = None) -> int:
     course = tables()
     if args.immersion:
         words = course.table("words.tsv")
+        kinds = {row["lesson"]: row["kind"] for row in course.table("lessons.tsv")}
         for number, pages in chosen.items():
+            if number not in kinds:
+                print(f"check: lesson {number} is missing from lessons.tsv", file=sys.stderr)
+                return 2
             if len(pages) > 1:
                 print(f"check: multiple built pages for lesson {number}", file=sys.stderr)
                 return 2
             if pages:
-                print(immersion_line(read_page(pages[0], number), words))
+                print(immersion_line(read_page(pages[0], number), words, kind=kinds[number]))
         return 0
     to_hear: list[tuple[str, Path, str]] = []
     faults = [

@@ -1,14 +1,7 @@
 # Only the project owner may lower a range, delay a step or drop a step.
-first_lesson	last_lesson	words_met_before	minimum	maximum	guidance
-10	12	80	25	40	Teach and practise new classroom words with English. Use Ukrainian the learner already knows in dialogue, examples and exercises.
-13	17	110	35	50	Bring back practised titles and directions with their English support. Use familiar lines on their own where the learner is ready.
-18	26	154	40	55	Let familiar headings and directions stand alone after supported practice. Teach any new wording with English.
-27	36	256	50	65	Set a short scene in familiar Ukrainian. Reuse taught directions in related exercises, with English for new wording.
-37	46	401	55	70	Use short passages in familiar Ukrainian throughout the lesson. Give the learner more chances to follow practised directions independently.
-47	55	536	60	75	Show a rule with a pattern. Use grammar words already taught in a short Ukrainian explanation and support new wording with English.
-56	64	657	65	80	Build more explanations from familiar Ukrainian. Keep English beside classroom language that learners are still practising.
-65	74	790	70	85	Use familiar rules, headings and directions in Ukrainian. Support parts of explanations that use newly taught words.
-75	83	941	75	90	Give the main explanation in easy Ukrainian. Keep English beside newly taught course words until the learner has practised them.
-84	93	1073	80	95	Present more tasks entirely in easy Ukrainian. Use English when new classroom vocabulary needs another supported use.
-94	111	1221	90	100	Give the lesson in easy Ukrainian. Explain new words with pictures, examples or easier Ukrainian. Their English meanings are available on tap.
-112	114	1472	100	100	Give the whole lesson in easy Ukrainian. Introduce unfamiliar words with a picture, an example or easier Ukrainian.
+# Approved by the project owner on 2026-12-30.
+first_lesson	last_lesson	words_met_before	minimum	review_minimum	guidance
+10	11	80	47	75	Use Ukrainian for lesson titles, scenes, examples, exercise material, and known labels and commands. Keep Урок, Діалог, Приклад bilingual; keep other headings, exercise instructions, all explanations, lesson topic, and word meanings in English.
+12	17	100	57	75	Use Ukrainian for Урок, Діалог, Приклад and Читайте! Слухайте! from lesson 12, Вправа, Словник, Таблиця, Тема, Завдання from lesson 16, and Повторення from lesson 17. Keep exercise instructions, grammar explanations, lesson topic, word meanings, and mistake reasons in English, with a bilingual self-check in reviews.
+18	26	154	63	75	Use Ukrainian for all main headings and short fixed instructions already practised with English. Keep multi-step or unlearned instructions, Граматика, Вирази, Вимова, grammar explanations, lesson topic, word meanings, and mistake reasons in English, with a bilingual self-check in reviews.
+27	114	256	58	75	Use Ukrainian for Граматика, Вирази, Запам’ятайте! (Вимова from lesson 35), learned table headings, and practised instructions whose words are learned. Keep new grammar explanations brief in English through lesson 114, along with first-time instructions, lesson topic, word meanings, and a bilingual self-check in reviews.

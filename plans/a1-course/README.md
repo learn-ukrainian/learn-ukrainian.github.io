@@ -109,9 +109,9 @@ the unit sequence, and the grammar and words taught earlier.
 
 ### How much Ukrainian
 
-Use the [immersion policy in the outline](outline.md) and its [step table](immersion.tsv) for what the learner can read at each step.
-Run `.venv/bin/python -m scripts.a1_course.check --immersion` to see the curve for all built lessons, with the step and range from lesson 10.
-The closing reader records a reason when the share falls outside the range. Each yes stops release. Mark the line.
+Use the [immersion policy in the outline](outline.md), its [step table](immersion.tsv), and the full plan ([English](immersion-plan.en.md), [Ukrainian](immersion-plan.uk.md)) for what the learner can read at each step. Explanations of new grammar stay in English through lesson 114, and no A1 lesson is wholly in Ukrainian.
+Run `.venv/bin/python -m scripts.a1_course.check --immersion` to see the curve for all built lessons, with the step and lowest limit from lesson 10 (including the 75% review limit, with no upper limit).
+The closing reader records a reason when the share falls below the lowest limit. Each yes stops release. Mark the line.
 
 1. Is there Ukrainian, also a title, a heading or a direction, whose words the learner was not taught?
 2. Does the page say something in English that this learner can already understand in Ukrainian?
