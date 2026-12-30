@@ -6,20 +6,11 @@ The vocabulary target is about 1,500 words. Learners practise using about 1,000 
 
 Each teaching lesson starts with a situation and an example before explaining a new point. Learners recall earlier words, listen, practise, read and write as the letters become familiar, then use the language to talk about themselves. Extra practice and a lesson dictionary with stress, meaning and audio follow. Learner material stays visible, and the audio and videos play on the page.
 
-**How much Ukrainian.** From lesson 10 a page teaches in Ukrainian; it does not talk about Ukrainian in English. How much a learner gets follows from the words he has met. The ranges are for orientation: nobody writes towards a number, the writer is free inside them, and outside them the closing reader decides and writes the reason. No lesson falls below the two courses that are our model, Oho! A1 and season 1 of the Ukrainian Lessons Podcast, at the same stage. Lessons 1 to 9 stay as they are.
+**How much Ukrainian.** Teach the words in titles, directions and grammar explanations before asking learners to use them on their own. Introduce and practise each with English, use it again with English beside it, then use it alone. Fade the support line by line as learners can do more in Ukrainian.
 
-| Lessons | Words met before | Ukrainian on the page | What is in Ukrainian |
-| --- | --- | --- | --- |
-| 10–17 | from 80 | 45–60 % | Titles and headings in Ukrainian. A line the learner can read stands on its own. English is for directions, one short line of a rule, and new words. |
-| 18–26 | from 154 | 55–70 % | Directions in Ukrainian, each with English beside it the first time only. |
-| 27–46 | from 256 | 65–80 % | Directions, buttons and feedback in Ukrainian, with a short Ukrainian text in every part. |
-| 47–64 | from 536 | 75–90 % | An example shows the rule, and one easy Ukrainian line explains it. English may follow as help. |
-| 65–83 | from 790 | 85–95 % | Rules in easy Ukrainian. English gives the meanings of new words. |
-| 84–114 | from 1,073 | 100 % | Everything in easy Ukrainian. Explain new words with a picture, an example or an easier word. English meanings in the word list are available on tap. A2 starts this way. |
+The share follows from what learners have been taught. It rises gradually from lesson 10 toward the level of Oho! A1 and season 1 of the Ukrainian Lessons Podcast during unit 2. Writers choose language the learner can understand. The [immersion table](immersion.tsv) gives advisory ranges. When the checker reports a share outside its range, the closing reader records the reason and decides whether the page needs changes.
 
-Last lessons with English in each role are 9 for titles and lines the learner can already read, 26 for directions, and 64 for rules.
-
-By the end of A1, learners can follow a lesson entirely in easy Ukrainian using the classroom language introduced as needed and then reused throughout the course, as planned in `lesson-words.tsv`.
+From lesson 94, English appears only on tap to give a new word's meaning. The last unit and the beginning of A2 are entirely in easy Ukrainian. The tables `lesson-words.tsv` and `instructions.tsv` give the sequence for teaching the words and directions used in lessons.
 
 ## Unit 1. Letters and first conversations (1–9)
 

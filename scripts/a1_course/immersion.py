@@ -37,8 +37,8 @@ class ImmersionStep:
 
 
 CLOSING_QUESTIONS = (
+    "Is there Ukrainian, also a title, a heading or a direction, whose words the learner was not taught?",
     "Does the page say something in English that this learner can already understand in Ukrainian?",
-    "Is there Ukrainian that he cannot understand yet and gets no help with?",
     "Is there a Ukrainian line, outside conversations, exercises and word lists, that he could lose without losing "
     "a task, a meaning or a teaching point?",
 )

@@ -1359,8 +1359,11 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                 step = immersion_step(num, words_met, course_dir)
                 questions = "\n".join(f"  {n}. {question}" for n, question in enumerate(CLOSING_QUESTIONS, 1))
                 immersion = (
+                    "- For title words, directions and grammar words, first teach and practise with English. "
+                    "Then use them with English beside them. Finally, use them alone.\n"
                     f"- Immersion step {step.lessons} ({words_met:,} words met before; {step.share} Ukrainian words). "
                     f"{step.guidance}\n"
+                    "- The share follows from what the learner has been taught. Record a reason for a share outside the range.\n"
                     "- Closing reader: each yes stops release. Mark the line.\n"
                     f"{questions}\n"
                 )
@@ -1395,10 +1398,11 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
             for title, path in inputs:
                 if path.is_file():
                     content = path.read_text(encoding="utf-8")
-                    if title == "Course outline" and num <= LAST_LEGACY_IMMERSION_LESSON:
+                    if title == "Course outline":
+                        paragraph = LEGACY_A1_OUTLINE_PARAGRAPH + "\n\n" if num <= LAST_LEGACY_IMMERSION_LESSON else ""
                         content = re.sub(
                             r"(?ms)^\*\*How much Ukrainian\.\*\* .+?(?=^## )",
-                            LEGACY_A1_OUTLINE_PARAGRAPH + "\n\n",
+                            paragraph,
                             content,
                             count=1,
                         )

@@ -1659,10 +1659,12 @@ def test_lesson_16_packet_applies_the_immersion_step_and_the_closing_questions()
     readme = (tr.ROOT / tr.A1_COURSE_DIR_REL / "README.md").read_text(encoding="utf-8")
     questions = re.findall(r"^\d\. ((?:Does the page|Is there).+\?)$", readme, re.M)
     assert len(questions) == 3
-    for question in questions:
-        assert question in decisions
-    assert "142 words met before" in decisions and "45–60%" in decisions
-    assert "Titles and headings in Ukrainian" in decisions
+    assert questions[0].startswith("Is there Ukrainian, also a title, a heading or a direction")
+    sequence = decisions.index("practise with English")
+    step = decisions.index("Immersion step 13–17 (142 words met before; 35–50% Ukrainian words)")
+    positions = [sequence, step, *(decisions.index(question) for question in questions)]
+    assert positions == sorted(positions)
+    assert "Bring back practised titles and directions" in decisions
     assert "Directions are in English in units 1–6" not in packet
     assert "Does the language of explanations and directions suit the unit?" not in packet
 

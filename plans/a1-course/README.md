@@ -109,12 +109,12 @@ the unit sequence, and the grammar and words taught earlier.
 
 ### How much Ukrainian
 
-Use the [immersion table in the outline](outline.md) for what the learner can read at each step.
+Use the [immersion policy in the outline](outline.md) and its [step table](immersion.tsv) for what the learner can read at each step.
 Run `.venv/bin/python -m scripts.a1_course.check --immersion` to see the curve for all built lessons, with the step and range from lesson 10.
 The closing reader records a reason when the share falls outside the range. Each yes stops release. Mark the line.
 
-1. Does the page say something in English that this learner can already understand in Ukrainian?
-2. Is there Ukrainian that he cannot understand yet and gets no help with?
+1. Is there Ukrainian, also a title, a heading or a direction, whose words the learner was not taught?
+2. Does the page say something in English that this learner can already understand in Ukrainian?
 3. Is there a Ukrainian line, outside conversations, exercises and word lists, that he could lose without losing a task, a meaning or a teaching point?
 
 ## Computer voices

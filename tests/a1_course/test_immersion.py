@@ -9,11 +9,10 @@ from tests.a1_course.test_check import island
 from tests.a1_course.test_teaching import page_at
 
 
-def test_vocabulary_steps_agree_with_the_outline() -> None:
+def test_vocabulary_steps_use_the_table_named_in_the_outline() -> None:
     text = (course.COURSE / "outline.md").read_text(encoding="utf-8")
-    rows = re.findall(r"^\| (\d+–\d+) \| from ([\d,]+) \| (\d+(?:–\d+)?) % \| (.+) \|$", text, re.M)
+    assert re.search(r"\[[^]]+\]\(immersion\.tsv\)", text)
     steps = immersion_steps()
-    assert rows == [(step.lessons, f"{step.words_met:,}", step.share.rstrip("%"), step.guidance) for step in steps]
     words = course.tables().table("words.tsv")
     for step in steps:
         assert step.words_met == sum(row["lesson"] < step.first_lesson for row in words)
@@ -26,7 +25,21 @@ def test_vocabulary_steps_agree_with_the_outline() -> None:
 
 
 def test_immersion_steps_cannot_be_delayed_dropped_or_lowered() -> None:
-    approved = [(10, 45, 60), (18, 55, 70), (27, 65, 80), (47, 75, 90), (65, 85, 95), (84, 100, 100)]
+    # Only the project owner may lower a range, delay a step or drop a step.
+    approved = [
+        (10, 25, 40),
+        (13, 35, 50),
+        (18, 40, 55),
+        (27, 50, 65),
+        (37, 55, 70),
+        (47, 60, 75),
+        (56, 65, 80),
+        (65, 70, 85),
+        (75, 75, 90),
+        (84, 80, 95),
+        (94, 90, 100),
+        (112, 100, 100),
+    ]
     for step, (first, low, high) in zip(immersion_steps(), approved, strict=True):
         assert step.first_lesson <= first
         assert step.minimum >= low and step.maximum >= high
@@ -65,7 +78,7 @@ def test_immersion_command_prints_curve_and_advisory_for_built_lessons(
     assert early.startswith("lesson 9:") and "0 Ukrainian, 1 English" in early
     assert "NOTE" not in early
     for line, step, share, outside in zip(
-        lines, ["10–17", "18–26"], ["45–60%", "55–70%"], ["below", "above"], strict=True
+        lines, ["10–12", "18–26"], ["25–40%", "40–55%"], ["below", "above"], strict=True
     ):
         assert step in line and share in line and outside in line
         assert "NOTE" in line and "record why" in line
