@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/yurii-lvovych",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-29",
     "change": "Уточнили рік смерті Володимира, назву гори в Холмі й пояснення давніх слів.",
-    "sha256": "53000c9094a21856f9f748b422c9b320656cd14b9bd7d67cc1ceb10f7c69007d"
+    "sha256": "53000c9094a21856f9f748b422c9b320656cd14b9bd7d67cc1ceb10f7c69007d",
+    "proof": {
+      "head": "b1cfaf8962dc0abd708a13c7ea26107fbda0d6dd",
+      "sha256": "2367b4991c6aeb3e95e4476a899e2e0a6c752c985d1828880c1024564bbf5cdf",
+      "inputs_sha256": "250a534e0fcad7a3debf949933837ed2828374b9d77f000561fcd9c0d10f00fd"
+    }
   },
   "kept": [
     {

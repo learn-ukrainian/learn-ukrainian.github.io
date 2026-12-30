@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/volodymyr",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-29",
     "change": "Відновили слова літопису, уточнили джерела й додали пояснення до шести слів.",
-    "sha256": "bbe4aac2ebcc6b1da6e0c5538d0fc02ee35301041631c2a74055397324966f40"
+    "sha256": "bbe4aac2ebcc6b1da6e0c5538d0fc02ee35301041631c2a74055397324966f40",
+    "proof": {
+      "head": "0db1bde4e9222f5f7b865c1898d15917343eec87",
+      "sha256": "66547079309be296ae4f989bca18de673c4accdcf4365284fd339317273e3351",
+      "inputs_sha256": "0f9aab97e07daa661df04bbef898e4301e211bf45640d834e06943f77c9af4bc"
+    }
   },
   "kept": [
     {

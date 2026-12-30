@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/ivan-bohun",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-30",
     "change": "Уточнили перекази свідчень, пояснили давні форми й додали картки слів.",
-    "sha256": "d8af637065c807229cd60d64d0774d31127d58265a06924dc0830299c7d063dd"
+    "sha256": "d8af637065c807229cd60d64d0774d31127d58265a06924dc0830299c7d063dd",
+    "proof": {
+      "head": "0db1bde4e9222f5f7b865c1898d15917343eec87",
+      "sha256": "66547079309be296ae4f989bca18de673c4accdcf4365284fd339317273e3351",
+      "inputs_sha256": "08e81005f8f68e957b7bb47baa7497a5e79db0c6e426e71ac25b7092ccf5939c"
+    }
   },
   "kept": [
     {

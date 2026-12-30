@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/sviatoslav",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-30",
     "change": "Уточнили тлумачення договору й посилання на джерела, прибрали здогад про печенігів.",
-    "sha256": "1a946ca800fd2d36ad83cf7a74545b1a7c7f3abe6d9091ad61c46849b007d9fc"
+    "sha256": "1a946ca800fd2d36ad83cf7a74545b1a7c7f3abe6d9091ad61c46849b007d9fc",
+    "proof": {
+      "head": "0db1bde4e9222f5f7b865c1898d15917343eec87",
+      "sha256": "66547079309be296ae4f989bca18de673c4accdcf4365284fd339317273e3351",
+      "inputs_sha256": "d3d04962160a7cc9683efef8283f247a5f5245473493be74b0694b3a2958d072"
+    }
   },
   "kept": [
     {

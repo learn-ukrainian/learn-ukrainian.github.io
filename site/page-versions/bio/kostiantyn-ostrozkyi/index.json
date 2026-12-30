@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/kostiantyn-ostrozkyi",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-30",
     "change": "Уточнили свідчення про битви, виправили цитати й додали пояснення слів.",
-    "sha256": "f1ec6bf3be21d4ac74b298b6795bb4163e372daba09acd9f2f8078d468181f3b"
+    "sha256": "f1ec6bf3be21d4ac74b298b6795bb4163e372daba09acd9f2f8078d468181f3b",
+    "proof": {
+      "head": "0db1bde4e9222f5f7b865c1898d15917343eec87",
+      "sha256": "66547079309be296ae4f989bca18de673c4accdcf4365284fd339317273e3351",
+      "inputs_sha256": "f84645ad94a6a3b852f0b3702da6c67eecac6315f54f2479196c6daa380acbc6"
+    }
   },
   "kept": [
     {
