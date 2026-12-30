@@ -15,22 +15,21 @@ At a Kyiv library club, Olha has just arrived and Nazar has the guest list. They
 | Назар | О́льга Ме́льник? Я теж Ме́льник! Мене́ зва́ти Наза́р. |
 | Ольга | Ду́же приє́мно! |
 
-Nazar checks the full name aloud. The surname they share gives him a reason to introduce himself. They are unrelated. Both use polite address throughout. The closing smile at the door shows that he remembers her.
+Nazar checks the full name aloud. The surname they share gives him a reason to introduce himself. They are unrelated. Both use polite address throughout.
 
 ## Lesson order
 
-The [page](../../../../site/src/data/a1/lessons/lesson-10/lesson.ts) uses English explanations and directions. The first section is the main passage. A learner can play each turn and see the English before playing the whole exchange.
+The [page](../../../../site/src/data/a1/lessons/lesson-10/lesson.ts) opens with the English question and its Ukrainian recording underneath. Lesson 4 has already paired the polite and friendly questions. Use familiar words as table labels and keep English beside new headings. The learner can play each turn at the desk before hearing the whole exchange.
 
 | Part | Teaching and practice | Exercise | Items |
 | --- | --- | --- | ---: |
-| 1 | A shared first name on the list, a shared surname at the desk. Match five turns to what each speaker does and repeat the surprise. | 1 · Match | 5 |
-| 2 | A partner needs a name for a place card. This table uses informal address. Give a name, then ask for hers. Choose the word for “you” with one adult, one partner, two friends and one friend. | 2 · Quiz | 4 |
-| 3 | Help with a photograph caption. Give each person’s first name. Choose the missing word for the partner, the host, a self-introduction and two introductions of other people. | 3 · Fill in | 5 |
-| 4 | Greet someone at three times of day. Ask how a friend is. Sort greetings and farewells. | 4 · Sort | 6 |
-| 5 | Read both fields on two badges in opposite orders, then write one by hand. | 5 · Quiz | 4 |
-| 6 | Recognise an acquaintance, distinguish a friend and recognise a man saying he is glad. Match each recording to what it tells you. | 6 · Match | 4 |
-| 7 | Rebuild the first four turns. Answer twice using your own details, then switch roles. Type the words for evening, polite “you” and morning by ear. | 7 · Order and 8 · Type | 4 + 3 |
-| 8 | Review the words, choose a bookmark and say goodbye to one friend or an adult you address politely. | 9 · Quiz | 2 |
+| 1 | Match five turns at the desk to what the speakers do. | 1 · Match | 5 |
+| 2 | Choose how to address each person or group. Listen for the word before зва́ти. | 2 · Quiz and 3 · Fill in | 4 + 4 |
+| 3 | Name the two people in the photograph, then choose the missing word in three more situations. | 4 · Fill in | 5 |
+| 4 | Identify the two fields on each badge, then write one by hand. | 5 · Quiz | 4 |
+| 5 | Sort the phrases you say as you arrive or leave. | 6 · Sort | 6 |
+| 6 | Rebuild the first four turns, type three words by ear and ask a stranger’s name. Pair “repeat” with Повторі́ть! from lesson 5. | 7 · Order, 8 · Type and 9 · Quiz | 4 + 3 + 4 |
+| 7 | Review the new words and those met before. | | |
 
 ## Language
 
@@ -39,12 +38,11 @@ The one new grammar point is the choice between **ти** and **ви**. The secon
 The two fields are ім’я́ and прі́звище. A surname alone answers the follow-up at the desk. Моє́ прі́звище — Ме́льник. gives the learner a full model. No new letters. The italic names precede joined handwriting, using the same letter strokes as lesson 8.
 
 - To use — ви, прі́звище, ра́нок, ве́чір, бува́й, приє́мно, теж, норма́льно.
-- To recognise — знайо́мий, знайо́ма, ра́дий.
-- From the [word table](../../words.tsv), the name question and the greetings bring back приві́т, як, дя́кувати, зва́ти, день and добра́ніч. The badge brings back що, ім’я́ and ще. The photo and the acquaintances bring back жі́нка, чолові́к and мій. Five library bookmarks bring back столи́ця, Украї́на, метро́, рестора́н and мо́ре.
+- From the [word table](../../words.tsv), the labels reuse сло́во and хто from lesson 3. The photo prompts combine це from lesson 2 with жі́нка and чолові́к from lesson 5. The badge brings back ім’я́ from lesson 6.
 
 ## Pictures and voices
 
-The [drawings](../../../../site/src/data/a1/lessons/lesson-10/pictures.ts) show the same notebook, list and people at the desk and in the photograph. The two entries on the cover show the first names. The badges have an arrow and a text alternative identifying the line it points to. The morning clock and its credit come from the art register.
+The [drawings](../../../../site/src/data/a1/lessons/lesson-10/pictures.ts) show the same notebook, list and people at the desk and in the photograph. The two entries on the cover show the first names. The badges have an arrow and a text alternative identifying the line it points to. The cover question reuses Anna’s recording from lesson 1. The repeat cue plays the existing clip from lesson 6.
 
 The guest list has one complete recording and six cuts from it. Nazar is Achird, and Olha has a voice made for this course. The constants `nazarVoice` and `olhaVoice` in the page set their turns and the whole take. Anna Ohoiko is the partner at the table, in recordings the course already has. Puck reads the learner’s line there and stops before the name. Leda and Puck read the other examples. [Recording details](recordings.tsv) belong to the installed files and [word notes](voices.tsv) explain single words in computer voices.
 

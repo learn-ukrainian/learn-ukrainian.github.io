@@ -161,10 +161,10 @@ const byEar = [
   }, 'yak-vas-zvaty'),
 ];
 const whose = [
-  gap('The woman (жі́нка) — ___ зва́ти О́льга.', 'Її́', {
+  gap('Це жі́нка. — ___ зва́ти О́льга.', 'Її́', {
     'Її́': 'You’re giving her name.', 'Його́': 'That would give his name.', 'Мене́': 'That would give your own name.',
   }),
-  gap('The man (чолові́к) — ___ зва́ти Наза́р.', 'Його́', {
+  gap('Це чолові́к. — ___ зва́ти Наза́р.', 'Його́', {
     'Мене́': 'That would give your own name.', 'Його́': 'You’re giving his name.', 'Її́': 'That would give her name.',
   }),
   gap('Olha introduces herself — До́брий ве́чір! ___ зва́ти О́льга.', 'Мене́', {
@@ -179,13 +179,13 @@ const whose = [
 ];
 const door = {
   groups: {
-    Arriving: [
+    'Приві́т! · Arriving': [
       { text: lines['dobroho-ranku'].uk, why: 'This greeting is for the morning.' },
       { text: lines['dobryi-den'].uk, why: 'This is a polite hello during the day.' },
       { text: lines['dobryi-vechir'].uk, why: 'Nazar says this when Olha comes in.' },
       { text: lines.pryvit.uk, why: 'This is how friends say hello.' },
     ],
-    Leaving: [
+    'До поба́чення! · Leaving': [
       { text: lines['buvai-leda'].uk, why: 'You say this to a friend on the way out.' },
       { text: lines['do-pobachennia'].uk, why: 'This is a polite goodbye.' },
     ],
@@ -235,14 +235,17 @@ const goal = 'After this lesson you can ask for a first name and a surname, choo
 
 export const lesson: Lesson = {
   number: 10,
-  title: 'What is your name? · Як вас зва́ти?',
+  title: 'What is your name?',
   everyWordAloud: true,
   linesFirst: true,
   description: goal,
-  sounds,
+  sounds: {
+    ...sounds,
+    povtorit: { text: 'Повторі́ть', url: '/audio/a1/lesson-06/povtorit.mp3' },
+  },
   cover: {
     scene: cover,
-    lead: '{dobryi-vechir} Good evening!',
+    lead: '{yak-vas-zvaty}',
     text: [goal],
   },
   parts: [
@@ -254,15 +257,15 @@ export const lesson: Lesson = {
           table: library.map(([speaker, key]) => row(speaker, key)),
           conversation: { url: `/audio/a1/lesson-10/${whole}.mp3`, text: spoken },
         },
-        { p: '**Прі́звище** means “surname”. Put **А** in front and you have a question.' },
+        { p: '**Прі́звище** means “surname”. Put **А** in front to ask a follow-up question.' },
         { p: '**Теж** means “too”. Here the surname {melnyk} is the same for a woman and a man.' },
         { exercise: { kind: 'match', name: 'What did you hear?', instruction: 'Match each line to what the speaker does.', ...exercises.welcome } },
       ],
     },
     {
-      id: 'two-questions', title: 'Two words for “you”',
+      id: 'two-questions', title: 'Ти · ви — Two words for “you”',
       blocks: [
-        { head: ['Word', 'To say “you”', 'To ask for a name'], table: [
+        { head: ['Сло́во', 'To say “you”', 'Як … зва́ти?'], table: [
           ['**ти**', 'to one friend, a child or someone in the family', '{yak-tebe-zvaty}'],
           ['**ви**', 'to one person politely, or to two or more people', '{yak-vas-zvaty}'],
         ] },
@@ -274,12 +277,12 @@ export const lesson: Lesson = {
           row('You', 'you-give-name'),
           row('Anna', 'duzhe-pryiemno'),
         ] },
-        { exercise: { kind: 'quiz', name: 'Ти or ви?', instruction: 'Who are you talking to? Choose ти or ви.', questions: who } },
-        { exercise: { kind: 'fill-in', name: 'Listen for “you” and “me”', instruction: 'Listen and choose the missing word.', items: byEar } },
+        { exercise: { kind: 'quiz', name: 'Ти / ви?', instruction: 'Choose the word for “you” in each situation.', questions: who } },
+        { exercise: { kind: 'fill-in', name: 'Тебе́ · вас · мене́ — Listen for “you” and “me”', instruction: 'Listen and choose the missing word.', items: byEar } },
       ],
     },
     {
-      id: 'photograph', title: 'His name, her name',
+      id: 'photograph', title: 'Його́ зва́ти…, її́ зва́ти… — His name, her name',
       blocks: [
         { pictures: [clubPhoto] },
         { head: ['Listen', 'English'], table: [
@@ -287,14 +290,14 @@ export const lesson: Lesson = {
           ['{yoho-nazar}', 'His name is Nazar.'],
         ] },
         { p: 'The first word tells you whose name comes next. Here are all five forms.' },
-        { head: ['Who?', '… зва́ти'], table: [
+        { head: ['Хто?', '… зва́ти'], table: [
           ['{ya}', '**мене́**'], ['{ty}', '**тебе́**'], ['{vin}', '**його́**'], ['{vona}', '**її́**'], ['{vy}', '**вас**'],
         ] },
         { exercise: { kind: 'fill-in', name: 'Whose name?', instruction: 'Look at the picture or the person named and choose the missing word.', items: whose } },
       ],
     },
     {
-      id: 'badges', title: 'First name and surname',
+      id: 'badges', title: 'Ім’я́ · прі́звище — First name and surname',
       blocks: [
         { head: ['Ukrainian', 'English'], table: [
           ['**ім’я́**', 'first name, like **О́льга**'],
@@ -309,7 +312,7 @@ export const lesson: Lesson = {
       ],
     },
     {
-      id: 'greetings', title: 'From morning to night',
+      id: 'greetings', title: 'Ра́нок · день · ве́чір — From morning to night',
       blocks: [
         { head: ['Listen', 'English'], table: [
           ['{dobroho-ranku}', 'Good morning! (**ра́нок** means “morning”)'],
@@ -321,7 +324,7 @@ export const lesson: Lesson = {
           ['{dobranich}', 'Good night! (at bedtime)'],
         ] },
         { p: 'Learn До́брого ра́нку! as one phrase. Both words have a different ending here.' },
-        { exercise: { kind: 'sort', name: 'Hello or goodbye?', instruction: 'Listen to each phrase and choose its group, “Arriving” or “Leaving”.', ...door } },
+        { exercise: { kind: 'sort', name: 'Приві́т! / До поба́чення!', instruction: 'Listen to each phrase. Would you say it as you arrive or as you leave?', ...door } },
       ],
     },
     {
@@ -329,7 +332,7 @@ export const lesson: Lesson = {
       blocks: [
         { exercise: { kind: 'order', name: 'Put it in order', instruction: 'Tap the first four lines of the conversation in order.', ...desk } },
         { exercise: { kind: 'type', name: 'Three words by ear', instruction: 'Type the word you hear without the stress mark.', items: typed, rows: keyboard } },
-        { exercise: { kind: 'quiz', name: 'What do you say?', instruction: 'Read the situation and choose. Say each Ukrainian answer aloud, then play it and compare.', questions: atTheDesk } },
+        { exercise: { kind: 'quiz', name: 'What do you say?', instruction: 'Read the situation and choose. Say each Ukrainian answer aloud, play it, and repeat (Повторі́ть!).', questions: atTheDesk } },
       ],
     },
     {
