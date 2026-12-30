@@ -147,3 +147,26 @@ when the estimate acquired its author's name. The quotation in 73 preserves «у
 - Keep both versions of Herman's warning (Kazakov, pp. 58–59), both ways the lords travelled (Vyrskyi,
   p. 213), and the distinction between the widow's allegation and the king's order (Ulianovskyi, p. 149).
   The earlier suggestions about rhythm and length identified no factual or orthographic fault.
+
+## Held draft, 30 December 2026
+
+The paragraph numbers still run from 1 to 81. The three required corrections follow the 2019 Правопис.
+Only the name of the church in 44 takes Святого (§ 53.2, note 1 and § 53.7). The dative pairs in 16,
+the timeline and 45 end in Василію and Івану (§ 83.1, note). The pauses in 24, 25, 51 and 54 take
+у or у- (§ 23.1.6).
+
+| Optional point | Decision |
+| --- | --- |
+| 1 · 70 | Taken. «Знаємо й ім’я того» identifies the person, avoiding a possible inference from his name. |
+| 2 · 48 | Declined. «Який має рацію у чомусь» is the relevant sense of правий in СУМ-20 (slovnyk.me copy). The conditional remains clear. |
+| 3 · cards | Taken for seven words. The cards distinguish a book of arms, an office, a deputy, sealed barrels, an uncovered head, the family relationship and the right hand. PULS lists мачуха at B2. It helps identify the parties in the complaint. The card for підканцлер gives the officeholder and his part in the painting from Русина, p. 148. The first clickable правицю is in 81. The heading is plain text. The print on p. 79 confirms бездокірне, but no dictionary consulted supplied a stressed headword for a card. |
+| 4 · 60, 63 and the widow’s complaint | Taken for «із цього» and parallel clusters in 8, учта, the force estimates and the Dubno description (§ 25.2). Retained additive й meaning «також» in 44, 60 and 63. § 24.4 specifies coordinating conjunctions. The letter quoted in 73 keeps its wording. |
+| 5 · quotations | Taken. § 167.II.1–2 links the introductory words to the excerpts in 28 and 56. Restored the end of the king’s sentence in 45 and the dash before the attribution in 59. Distinguished nested quotation marks throughout (§ 164.3). |
+| 6 · 18, 52 and 73 | Declined. The HTML has no space between the opening parenthesis and the link text. The same applies before the closing mark after кожухами in 60. |
+
+The Sokal note now covers pp. 60–61. The accounts distinguish Ulianovskyi’s source for the mockery
+from the two chroniclers named by Kulakovskyi. Notes 37 and 58 retain Rusyna’s reservations about the dating of the account and the authenticity of the song.
+The witnesses distinguish royal grants from letters. The first bare mentions of Ulianovskyi, Firlei
+and Herberstein now identify them (3 and 59). The шляхта card no longer requires land or military
+service. The painting description follows the visible crossing. The family tree names Prince Ivan
+Bielskyi (Бєльський), a different person from the chronicler Marcin Bielski (Бельський).
