@@ -224,7 +224,7 @@ Ukrainian is the state language of Ukraine. Article 10 of the Constitution says 
 | Авраменко, «Українська мова», 6 клас, 2023, p. 10 | One plain sentence about waking up is taken apart by questions | Ask a question to each word | An alarm clock |
 | Anna Ohoiko, FMU 1-58 | A man tells his whole day in a short talk, then the words and the forms are explained | Tell your own morning in the same order | Pictures of one morning in order |
 
-**For the lesson:** tell one morning in order: прокида́юся, встаю́, вмива́юся, одяга́юся, сні́даю. Then show one line: я вмива́юся, ти вмива́єшся, він вмива́ється. Let the learner hear the sound before reading it.
+**For the lesson:** tell one morning in order: прокида́юся, встаю́, вмива́юся, одяга́юся, сні́даю. Then show one line: я вмива́юся, ти вмива́єшся, він умива́ється. Let the learner hear the sound before reading it.
 
 ### 2. Sentences and dialogues
 
@@ -291,13 +291,13 @@ Patterns: FMU 1-58 (a day in order), «Добра форма» 23.2 (*Що ти 
 
 - *Душ* is a "use" word, but its verb is not in the first 49 lessons. The natural phrase is прийма́ти душ: Воронцова, «Здоров'я», 6 клас, 2023, p. 74, and GRAC *приймаю душ*. *Приймати* comes in lesson 103. Teach Я прийма́ю душ as a ready phrase or leave *душ* for later.
 - *Чистити* goes with зу́би, which comes in lesson 96. Use a picture.
-- After a consonant write *у*: він умива́ється. After a vowel write *в*: я вмива́юся.
+- In this pair use *у-* between consonants (*він умива́ється*) and *в-* after a vowel (*я вмива́юся*). See *Український правопис* 2019, § 23, and Захарійчук, 4 клас, 2021, part 1, p. 120.
 
 ### 4. What English speakers get wrong
 
 - They look for "myself" and say *я вмиваю себе*. **Teacher:** "The little *-ся* at the end does that work. *Я вмиваюся*: nothing more is needed."
 - They put *-ся* in the wrong place: *вмиваюсяш*. **Teacher:** "Ending first, *-ся* last, always: *вмиваю-ся, вмиваєш-ся*."
-- They forget *-ть-* and say *він вмиваєся*. **Teacher:** "Without *-ся* it is *він читає*. With *-ся* it is *він вмивається*. Only *він, вона, воно* does this."
+- They forget *-ть-* in the third person singular. **Teacher:** "Look at the ending in *він умивається*. With *ти* it is *вмиваєшся*." See Захарійчук, 4 клас, 2021, part 1, p. 120.
 - They read *-шся* and *-ться* letter by letter. **Teacher:** "Say a long soft *с* in *вмиваєшся* and a long soft *ц* in *вмивається*. Listen and repeat."
 - They say *я спю* and *я дивюся*. **Teacher:** "Put in *л*: *сплю, дивлюся*. The same *л* comes back with *вони*: *сплять, дивляться*."
 
@@ -861,7 +861,7 @@ Patterns: ULP 2-60 (my week), FMU 1-58 (my day). The night worker is ours.
 
 ### 3. New words
 
-None. All words come from lessons 47–54. Check these forms once more: працю́ю (47), гово́риш, сиджу́ (48), вмива́єшся, вмива́ється, сплю, дивлю́ся (49), у се́реду, у неді́лю (50), тре́тя годи́на (51), об одина́дцятій, пів на тре́тю (52), ніко́ли не (53), хо́чеш, мені́ тре́ба (54).
+None. All words come from lessons 47–54. Check these forms once more: працю́ю (47), гово́риш, сиджу́ (48), вмива́єшся, умива́ється, сплю, дивлю́ся (49), у се́реду, у неді́лю (50), тре́тя годи́на (51), об одина́дцятій, пів на тре́тю (52), ніко́ли не (53), хо́чеш, мені́ тре́ба (54).
 
 ### 4. What English speakers get wrong
 

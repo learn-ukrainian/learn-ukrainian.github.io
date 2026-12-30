@@ -1467,5 +1467,5 @@ body {
 
 /* A word that gets the focus stops below the bar at the top of the page and above that button, not behind them. */
 :is([data-activity='group-sort-pool'], [data-activity='group-sort-buckets']) button {
-  scroll-margin-block: 5rem 9rem;
+  scroll-margin-block: 5rem 12rem;
 }
