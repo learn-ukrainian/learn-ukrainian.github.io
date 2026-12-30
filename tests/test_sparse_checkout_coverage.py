@@ -33,7 +33,6 @@ UNPROVEN = {
     "cache-hygiene.yml: prune": {RELEASE},
     "ci.yml: ci-gate": {RELEASE},
     "ci.yml: hydrate-release-assets": {OTHER},
-    "ci.yml: pr-scope": {RELEASE},
     "ci.yml: pytest-report": {RELEASE},
     "ci.yml: queue-metadata-scan": {RELEASE},
     "ci.yml: refresh-pytest-durations": {RELEASE},

@@ -68,6 +68,7 @@ VOICES = {
 CONVERSATION_VOICES = {"computer-Leda": (3.29, 15.43), "computer-Puck": (3.03, 14.03)}
 FAST, REST = 40, 150  # ms: the last sound ends as fast as a cut one; the quiet room after it that shows it is whole
 ENOUGH = 3  # words with a stressed “і” that tell how another speaker says it
+MEASURE = "python -m scripts.a1_course.vowels LIST.tsv --centres"  # prints the line of a new voice for VOICES
 # Recordings that are right although the stress model hears another stress: SHA-256 of the file, the word as printed, the
 # word as heard. A new cut of the same recording is another file and needs its own line. The proof of each stands in the
 # table “Recordings the stress model mishears” of `plans/a1-course/README.md`.
@@ -139,6 +140,11 @@ MISHEARD = {
     "9127cbd7df522c74d0cb7d7f1c3b240cbe1827d89ecd3df1f4fedb66620c6dee": ("живу́", "жи́ву"),
     "7e210d7d881fca59855b9d5431ad797b83ebc9fd7f055678a6d87f3fd430f25c": ("дя́кую", "дяку́ю"),
     "34e83cc20634a9d8b0c10e18b3c3f8ec6b75267899d9477f2dc18d957afd1f65": ("дя́кую", "дяку́ю"),
+    "8b0e926d9b91290d9d551c4be0a4b6d0eeb383b601e691769e811f444a0c5533": ("дя́кую", "дяку́ю"),
+    "f824aef5e5f9477be8710e598fc52bbca5f239942851929c3ffea30806c8df04": ("дя́кую", "дяку́ю"),
+    "7c8c6d1bcdbc9d0441d38f30c08fc3a1d473bb05c9422fdf56390ecd6baba346": ("дя́кую", "дяку́ю"),
+    "46608b617e61b4f75bec4c656d850b9b0cd097435a8dbd0e1bd916e900da1587": ("дя́кую", "дяку́ю"),
+    "b5e65092bfa5afc7e96434b09a0dd5b1b7c3353dd6a9719d9e6586b7a53610de": ("до́брий", "добри́й"),
     "f099c84ee9cf696de0b80a798951fa4889f667df23442669fe994a90f9f35575": ("добра́ніч", "добрані́ч"),
     "e6d9f9a3d04cde04a9ec6ab63bb1494270d15de2b71a543d47fd08ec614ed948": ("дя́кую", "дяку́ю"),
     "cecbf0a76558d8904ade6b31f4fd39bb1c8cdf25699c5b55f0b64bfc41482787": ("дя́кую", "дяку́ю"),
@@ -279,12 +285,24 @@ MISHEARD_SOUND = {
         "хто там це віра привід привіт як тебе звати мене звати ніна дуже приємно",
     ),
     "928cb4f63fe4aad6e438bc1d5a6fe90d2e475fe2c7a761b814d0177859c8ad62": ("це борщ", "це боршть"),
+    "7788cbe4986a55d9253ba0346517f49c97fb55af8b00f5e7ecd0d0f1bc7b1bd0": ("дуже приємно", "дуже приємна"),
 }
 # The same for two files in which the letter model is sure of its mistake. Only these settle a sure verdict; the proof
 # stands in the README table “Recordings the sure letter model mishears”.
 MISHEARD_SURE = {
     "a190e16d81bf44ef3d1b0848f9dbc18da155e735ba0a9a1034348e0f696bdb77": ("дуже приємно", "дуже приємна"),
     "1a1c1f7f5bb2f308c82c5aaf8bcc5fc280442c83c66a77a063603a9d9f0d909e": ("дуже приємно", "дуже приємна"),
+}
+# A person accepted the whole take. Only the missing і reference is settled, by file and words.
+# See “Recordings without a measured і” in the course README.
+ACCEPTED_WITHOUT_I = {
+    "fbb9065b4d05db546fca6d7914796a26ed6b3ce8a8d1c6a7f6c2671df5714012": "добрий вечір як вас звати",
+    "299eb58747410dce79593844de52dc60fd3d631bdfb23bb10c48a2b1fc658699": "добрий вечір мене звати ольга",
+    "9c3ba16a508804c81c17ee771c4eba35659a8166c5f40acf9106b1f5084ebeeb": "а прізвище",
+    "473fd970b02e0428683add6d98a5ee54ed2a4f6c37549197cd1c155f9ba98469": "мельник",
+    "0295015cd801bb8dd7f28966fc6585b6a9c80b445fec987c857a1c84fac85b85": "ольга мельник я теж мельник мене звати назар",
+    "5e894c0f1bb373515fef011fb9ba94d4889a29632ddc71962cc7b197cdbc9cb0": "добрий вечір як вас звати добрий вечір мене звати ольга а прізвище мельник ольга мельник я теж мельник мене звати назар дуже приємно",
+    "7788cbe4986a55d9253ba0346517f49c97fb55af8b00f5e7ecd0d0f1bc7b1bd0": "дуже приємно",
 }
 # Recordings that are right although an “и” beside “й” measures near “і”: SHA-256 of the file and all its words. The
 # proof stands below the same table.
@@ -323,6 +341,11 @@ MISHEARD_VOWEL = {
         23,
     ),
     ("0867d3c46d7f95694ca99d1699d7b2a136c3382fc586358c94556512e0077fb5", "мене звати ніна", 9),
+    (
+        "46608b617e61b4f75bec4c656d850b9b0cd097435a8dbd0e1bd916e900da1587",
+        "привіт як справи привіт добре а ти як добре а де віра вона там де банк дякую",
+        33,
+    ),
     ("fde64fd3b7c29e23d294f815b8b6c8a3025429171a2a3122728741a8f64f0cfa", "це вхід ні це вихід вхід там", 15),
     ("bde9894fb4461eec444539f4aa665c158a35487e18faf94f0ea7f47117127e59", "київ столиця", 9),
     (
@@ -377,6 +400,8 @@ UNMEASURED = {
 # Each confirmed ending is bound to the SHA-256, all the words and the measured fade in ms.
 WHOLE_ENDS = {
     "50ce9dc43a04ffb2d2a1bb63939747e9e6e93a308719020f3bf63c293f0b61b6": ("о", 40),
+    "bab0ebc0a45c03f5a55d203477ca0799b1fab08f6875e7f3cacff8afd7975f82": ("до побачення", 40),
+    "8b0e926d9b91290d9d551c4be0a4b6d0eeb383b601e691769e811f444a0c5533": ("добрий день добрий день хліб будь ласка це все і сік ось хліб а ось сік дякую до побачення до побачення", 40),
     "b5db7bdde879ac03110e119e23c530e7c4255e4c4eda7b863d7014135cb836fd": ("добрий день як вас звати добрий день повторіть будь ласка як вас звати мене звати марія я живу в києві дякую ось будь ласка дуже дякую до побачення будь ласка до побачення", 40),
     "6fa268c23ee0cc29ccaa0ef63f73885a016068fe5b4b47c8039fc6190da3540a": ("я живу в", 20),
     "9127cbd7df522c74d0cb7d7f1c3b240cbe1827d89ecd3df1f4fedb66620c6dee": ("живу", 30),
@@ -626,6 +651,29 @@ def _strong_i(text: str, fact: dict[str, Any]) -> list[list[float]]:
     return [vowel for i, *vowel in fact["vowels"] if word[i] == "і" and i in strong]
 
 
+def _middle(vowels: list[list[float]]) -> Centre:
+    return statistics.median(v[0] for v in vowels), statistics.median(v[1] for v in vowels)
+
+
+def unmeasured(speaker: str) -> list[str]:
+    """The Google voices of a recording that have no і in ``VOICES`` yet."""
+    return [name for name in speaker.split(" and ") if name.startswith("computer-") and name not in VOICES]
+
+
+def centre_rows(heard: Iterable[tuple[str | None, str, dict[str, Any]]]) -> Iterator[str]:
+    """For each single speaker of a list the line that belongs in ``VOICES``, or why there is none."""
+    found: dict[str, list[list[float]]] = {}
+    for speaker, text, fact in heard:
+        if speaker and " and " not in speaker:
+            found.setdefault(speaker, []).extend(_strong_i(text, fact))
+    for speaker, vowels in sorted(found.items()):
+        if len(vowels) < ENOUGH:
+            yield f"{speaker}: {len(vowels)} stressed і measured, at least {ENOUGH} are needed"
+            continue
+        first, second = _middle(vowels)
+        yield f'    "{speaker}": ({first:.2f}, {second:.2f}),  # {len(vowels)} stressed і'
+
+
 def centres(heard: Iterable[tuple[str | None, str, dict[str, Any]]]) -> dict[str | None, Centre | list[Centre]]:
     """Learn stressed і only from individual voices. A conversation needs a reference for every speaker."""
     found: dict[str, list[list[float]]] = {}
@@ -635,11 +683,7 @@ def centres(heard: Iterable[tuple[str | None, str, dict[str, Any]]]) -> dict[str
             conversations.add(speaker)
         elif speaker:
             found.setdefault(speaker, []).extend(_strong_i(text, fact))
-    own = {
-        speaker: (statistics.median(v[0] for v in vowels), statistics.median(v[1] for v in vowels))
-        for speaker, vowels in found.items()
-        if len(vowels) >= ENOUGH
-    }
+    own = {speaker: _middle(vowels) for speaker, vowels in found.items() if len(vowels) >= ENOUGH}
     single = own | VOICES
     result: dict[str | None, Centre | list[Centre]] = {name: point for name, point in single.items()}
     for group in conversations:
@@ -729,7 +773,13 @@ def judge(
     elif (fact["by"] > UNSURE or fact["away"] > ODD) and not misheard_sound(word, fact):
         (wrong if sure(fact) else doubtful).append(f"says “{sounds_like(fact)}”, not “{word}”")
     if centre is None and not wrong and not doubtful and "и" in word:
-        doubtful.append(f"no measured і for {speaker or 'the speaker'} of “{word}”")
+        reason = f"no measured і for {speaker or 'the speaker'} of “{word}”"
+        if new := unmeasured(speaker or ""):
+            reason += f"; to measure {' and '.join(new)}, list its single lines with a stressed і and run: {MEASURE}"
+        if ACCEPTED_WITHOUT_I.get(fact.get("sha256", "")) != word:
+            doubtful.append(reason)
+        elif notes is not None:
+            notes.append(f"{reason}; a person accepted the whole take")
     references = [centre] if isinstance(centre, tuple) else centre or []
     for i, *vowel in fact["vowels"] if references else []:
         if word[i] != "и" or (distance := min(_distance(vowel, ref) for ref in references)) >= CLOSE:
@@ -824,10 +874,13 @@ def main(argv: list[str] | None = None) -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="Examples:\n"
         "  .venv/bin/python -m scripts.a1_course.vowels words.tsv --facts heard.jsonl --page doubts.html\n"
+        "  .venv/bin/python -m scripts.a1_course.vowels new-voice.tsv --centres\n"
         "The list has one recording on a line, with tabs: file, word with its stress mark, speaker, source address.\n"
         "Speaker and source may be empty. Without a measured “і” for that speaker, “и” needs a listener.\n"
         "Outputs: for each recording “good”, “doubtful” or “wrong”, the word, the file and the reason. “use” marks the\n"
         "recording to take for a word: the best result, then Anna Ohoiko before Wikimedia Commons before others.\n"
+        "With --centres the output ends with the middle of the stressed “і” of each speaker, as a line for VOICES in this\n"
+        "file. It counts single lines only, never a whole conversation. Nothing is written into the file.\n"
         "With --facts a run that was stopped goes on where it was: a file that did not change is not heard again.\n"
         "Exit codes: 0 nothing wrong, 1 at least one wrong recording, 2 wrong use.\n"
         "Related: scripts/a1_course/check.py (whole lessons), plans/a1-course/README.md",
@@ -835,6 +888,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("list", type=Path, help="the list; files are looked up beside it")
     parser.add_argument("--facts", type=Path, help="keep what was heard in this file, one JSON object on a line")
     parser.add_argument("--page", type=Path, help="write a page that plays each doubtful recording")
+    parser.add_argument("--centres", action="store_true", help="also print the measured “і” of each speaker for VOICES")
     args = parser.parse_args(argv)
     if not args.list.is_file():
         print(f"vowels: no list {args.list}", file=sys.stderr)
@@ -876,6 +930,8 @@ def main(argv: list[str] | None = None) -> int:
         state, _, path, text, reason = result
         use = "use" if state < 2 and best[text] is result else ""
         print("\t".join((("good", "doubtful", "wrong")[state], text, str(path), use, reason)))
+    if args.centres:
+        print(*centre_rows((speaker, text, fact) for (_, text, speaker, _), fact in zip(rows, facts, strict=True)), sep="\n")
     if args.page:
         args.page.write_text(listening_page((r[3], r[2], r[4]) for r in results if r[0] == 1), encoding="utf-8")
     return 1 if any(result[0] == 2 for result in results) else 0

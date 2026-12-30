@@ -16,8 +16,8 @@ import sys
 import time
 from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
-from urllib.error import URLError
-from urllib.request import ProxyHandler, build_opener
+from urllib.error import HTTPError, URLError
+from urllib.request import ProxyHandler, Request, build_opener
 
 import pytest
 
@@ -29,13 +29,25 @@ ROUTES = {
     "/api/fleet/health": ("lu_machinery.api.fleet_router", {"observer": str, "read_only": bool}),
     "/api/delegate/tasks": ("lu_machinery.api.delegate_router", {"tasks": list}),
     "/api/rules": ("lu_machinery.api.rules_router", {}),
-    "/api/state/summary": ("scripts.project_api.state_router", {"tracks": dict, "totals": dict}),
     "/api/dashboard/overview": ("scripts.project_api.dashboard_router", {"tracks": list, "totals": dict}),
 }
 
 # Machinery 752 unmounts this GET. The installed release still serves it, so the
 # child reports absence from the live route table instead of failing the pin.
 UNMOUNTED_BY_MACHINERY_752 = frozenset({"/api/comms/health"})
+
+RETIRED_ROUTES = (
+    ("GET", "/api/artifacts/html"),
+    ("GET", "/api/batch/active"),
+    ("GET", "/api/dashboard/track/a1"),
+    ("GET", "/api/dashboard/module/a1/hello"),
+    ("GET", "/api/telemetry/module-builds"),
+    ("GET", "/api/telemetry/module-builds/a1/hello"),
+    ("POST", "/api/telemetry/module-builds"),
+    ("GET", "/api/site/deployments"),
+    ("GET", "/api/sources/search_text?q=hello"),
+    ("GET", "/api/state/summary"),
+)
 
 _CHILD = """
 import inspect
@@ -44,10 +56,16 @@ import sys
 from pathlib import Path
 
 import uvicorn
+from lu_machinery import host_context
+
+# The subprocess must resolve its fixture roots without loading a host binding.
+host_context.DEFAULT_PATH = Path(sys.argv[1]) / "absent-host-context.json"
+
 from lu_machinery.api.main import app
 from lu_machinery.api.monitor_context import fixture_context
 
-app.state.ctx = fixture_context(Path(sys.argv[1]))
+ctx = fixture_context(Path(sys.argv[1]))
+app.state.ctx = ctx.with_roots(dashboards_dir=app.state.ctx.roots.dashboards_dir)
 paths = json.loads(sys.argv[4])
 optional = set(json.loads(sys.argv[5]))
 # FastAPI wraps each include_router in an included router whose own entry has
@@ -176,6 +194,28 @@ def test_installed_monitor_does_not_drop_or_shadow_drill_routes(tmp_path: Path, 
                     assert body["read_only"] is True
                 for key, expected_type in shape.items():
                     assert key in body and isinstance(body[key], expected_type), (path, key, body)
+
+            for method, path in RETIRED_ROUTES:
+                # The empty POST is invalid on the legacy route and cannot create a record.
+                data = b"{}" if method == "POST" else None
+                headers = {"Content-Type": "application/json"} if data else {}
+                request = Request(f"http://127.0.0.1:{port}{path}", data=data, headers=headers, method=method)
+                try:
+                    with opener.open(request, timeout=20) as response:
+                        status = response.status
+                except HTTPError as exc:
+                    status = exc.code
+                    exc.close()
+                assert status == 404, (method, path, status)
+                record_property(f"retired:{method}:{path}", status)
+
+            pages = {}
+            for path in ("/", "/machinery", "/api/health"):
+                with opener.open(f"http://127.0.0.1:{port}{path}", timeout=20) as response:
+                    assert response.status == 200, path
+                    pages[path] = response.read()
+                record_property(f"live:{path}", 200)
+            assert pages["/"] == pages["/machinery"]
         finally:
             child.terminate()
             try:

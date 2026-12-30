@@ -1,21 +1,13 @@
-"""Product roots and stores the curriculum half of the Monitor attaches to a MonitorContext.
-
-The machinery :class:`~lu_machinery.api.monitor_context.MonitorContext` owns
-generic roots and fleet stores. The sources database belongs to product
-routes, so it is built here, lazily, on the context's runtime holder
-(Monitor split, C-4687).
-"""
+"""Product paths used by Monitor health and orient."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, cast
+from typing import cast
 
-from lu_machinery.api.monitor_context import DatabaseHandle, MonitorContext, resolve_context
-from lu_machinery.api.resilience import connect_sqlite
+from lu_machinery.api.monitor_context import MonitorContext, resolve_context
 from lu_machinery.storage.topology import (
-    StoreBinding,
     StoreRefusal,
     resolve_active_sources_db,
     resolve_store,
@@ -23,7 +15,6 @@ from lu_machinery.storage.topology import (
 )
 
 _ROOTS_KEY = "project_api.roots"
-_SOURCES_DB_KEY = "project_api.sources_db"
 
 
 @dataclass(frozen=True)
@@ -33,23 +24,13 @@ class ProductRoots:
     sources_db_path: Path
 
 
-def _sources_store_path(project_root: Path, path: Path | None = None, *, required: bool = False) -> Path:
-    """Resolve the sources store at use time; a refusal never names a local store."""
-    binding = None if path is None else StoreBinding("sources", Path(path))
-    result = resolve_store("sources", project_root, binding=binding)
-    if isinstance(result, StoreRefusal):
-        if required:
-            raise FileNotFoundError(result.reason) from None
-        return unavailable_store_path("sources")
-    return result.path
-
-
 def _default_roots(ctx: MonitorContext) -> ProductRoots:
     project_root = ctx.roots.project_root
     if ctx.root is not None:
         sources_db_path = resolve_active_sources_db(project_root, env={}).path
     else:
-        sources_db_path = _sources_store_path(project_root)
+        store = resolve_store("sources", project_root)
+        sources_db_path = unavailable_store_path("sources") if isinstance(store, StoreRefusal) else store.path
     return ProductRoots(sources_db_path=sources_db_path)
 
 
@@ -57,23 +38,3 @@ def product_roots(ctx: MonitorContext | None = None) -> ProductRoots:
     """The product roots of ``ctx``, computed once per context."""
     resolved = resolve_context(ctx)
     return cast(ProductRoots, resolved.runtime.get_or_create_derived(_ROOTS_KEY, lambda: _default_roots(resolved)))
-
-
-def _open_sources_db(ctx: MonitorContext, database: Path, *, read_only: bool = True) -> Any:
-    path = _sources_store_path(ctx.roots.project_root, ctx.resolve_db_path(database), required=True)
-    return connect_sqlite(path.as_uri() + "?mode=ro", uri=True)
-
-
-def sources_db(ctx: MonitorContext | None = None) -> DatabaseHandle:
-    """Read-only handle to the sources database of ``ctx``."""
-    resolved = resolve_context(ctx)
-    return cast(
-        DatabaseHandle,
-        resolved.runtime.get_or_create_derived(
-            _SOURCES_DB_KEY,
-            lambda: DatabaseHandle(
-                product_roots(resolved).sources_db_path,
-                lambda database, read_only=True: _open_sources_db(resolved, database, read_only=read_only),
-            ),
-        ),
-    )

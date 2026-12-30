@@ -117,7 +117,7 @@ In lessons 1–9, give each person one voice and one model for the whole lesson.
 From lesson 10 on, keep the same voice and model whenever a person returns. Record the choice in [persons.tsv](persons.tsv) with the first lesson it applies to and a sample file under `site/public`. Leave a choice open until the listening test settles it.
 Never use `gemini-3.8-flash-lite-tts` or `gemini-3.1-flash-tts-preview` for a person in the story. The reader says single words and phrases in Leda’s voice on `gemini-3.1-flash-tts-preview`.
 The storyteller uses Leda. A person must check Leda’s lines in the text, where the check cannot tell the reader from someone in the story.
-Try Achird or Umbriel for Nazar until the listening test settles his voice. Gacrux sounds like a man on the 3.8 models.
+Nazar is Achird and Olha has a voice made for this course, both on `gemini-3.8-flash-tts`. The credit of such a voice says “made for this course”; the registers carry its identifier. Gacrux sounds like a man on the 3.8 models.
 Order each whole conversation in one take. With one speaker, `gemini-2.5-flash-preview-tts` sometimes reads the directions aloud. Order two takes of a single line on that model.
 Gacrux usually sounds like a man beside Puck, as in lessons 1, 2 and 9. She sounds right beside Leda or Sulafat.
 In a scene with Gacrux, use Leda or Sulafat for an unnamed “You”, visitor or child. Use Leda for an unnamed “You” speaking to Puck.
@@ -172,7 +172,7 @@ promise and the lesson just taught? A greeting and thanks alone won’t practise
 6. `OUT/takes.jsonl` says for each take: ok, refused or unclear, why, the cuts, how sure each cut is (0 to 1), the middle pitch of each line, and in `listen` what a person should hear again.
 7. Prefer the good take with fewer doubts and surer cuts unless the ordering rules call for the listener to choose. Use `--take NAME=2` to choose by hand. Refused takes are never used. An unclear take needs a listener’s approval and manual selection.
 8. `--listen DIR` packs the takes in use for a listener, up to seven files in a pack, with `lines.md`, which also names the doubts. `--check-cuts` draws `OUT/cuts-1.png` and so on: look at them once.
-9. The program cannot tell two women apart, and it does not judge the tune. A man who plays a boy sounds like a woman: it only names such lines for the listener.
+9. The program cannot tell two women apart, and it does not judge the tune. Before anybody listens, run `.venv/bin/python -m scripts.a1_course.pairs JOBS.json OUT TAKE.wav`: it says whether two women or two men sound different enough. A man who plays a boy sounds like a woman: it only names such lines for the listener.
 10. The limits were set on 47 drafts of 27 December 2026: it refused the 7 that a listener had found wrong, called 1 unclear and passed 39. In copies of the good ones it found every line taken out (40 of 40) and every line said twice (40 of 40). Of 120 lines in talks of a man and a woman it called 2 unclear and refused none; said by the other person it would refuse 107 of them, call 12 unclear and miss 1. Each talk was judged by weights found without it.
 
 ## How a lesson is made
@@ -283,13 +283,14 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Links | each link and video opens (outside addresses are asked once, with `--receipts`); a letter card has the video of its own letter |
 | Sound | credit the source and licence on the page and name computer voices; each phrase plays one unbroken file; no file is silent, cut, joined, late or much louder than its neighbours; up to five words may stay in print with a reason in `voices.tsv` |
 | Sounds | each recording clearly says its word: no і for и, no и for і or е, no а for a weak о, no hard ґ for г, no soft consonant before е or и, no missing end; two words that an exercise asks to tell apart by ear differ clearly and are said by one speaker |
-| Conversations | each line has one recording that holds the whole line, so none is glued from several and none stays only in print. The check reads the speaker on the page and the model in the file’s `recordings.tsv`. Each person keeps one voice and model in the lesson and follows `persons.tsv` from lesson 10. Two people of one conversation have two voices, the learner’s part too. The pitch of one person does not jump by more than six semitones. A conversation has a speaker in the first cell, is a `talk` exercise, or stands without names in an exercise as a question and an answer |
+| Conversations | each line has one recording that holds the whole line, so none is glued from several and none stays only in print. The check reads the speaker on the page and the model in the file’s `recordings.tsv`. Each person keeps one voice and model in the lesson and follows `persons.tsv` from lesson 10. Two people of one conversation have two voices, the learner’s part too, and two of the same sex must also sound different. The pitch of one person does not jump by more than six semitones. A conversation has a speaker in the first cell, is a `talk` exercise, or stands without names in an exercise as a question and an answer |
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one, unless an earlier lesson with new letters gave exactly that form with its meaning on a letter card, a word card or in a word list; a position such as “at the end” is no meaning |
 | Stress in a sentence | the stress the phrase asks for: `у ме́не` but `мене́ зва́ти`, `два бра́ти` but `брати́`. Where the phrase moves the stress, the lesson prints the mark at least once |
 
 **New recordings.** A lesson checked by number, revised or given a new receipt may play only Anna Ohoiko’s
 recordings from her site, the publisher’s own unchanged PodorozhiUA files listed by SHA-256 in `PODOROZHI_WHOLE`
-(`scripts/a1_course/sound.py`), or takes dated 28 December 2026 or later. This includes borrowed sounds and first-line
+(`scripts/a1_course/sound.py`), a person’s recording on Wikimedia Commons whose row in `voices.tsv` gives the file page
+(`original`), the `speaker` and the address of the `licence`, or takes dated 28 December 2026 or later. This includes borrowed sounds and first-line
 cards. In the file’s own `recordings.tsv`, name the model, voice, date, method, instruction and raw take, and
 match the published file’s SHA-256. For up to seven words or phrases in one voice, `recordings add` registers
 each line’s `targets` such as `lesson-04/hello.mp3`. Use `--lesson 04` to limit the writes. One button plays one
@@ -340,6 +341,29 @@ was set on 27 December 2026 with lessons 1 to 10, where a person says two or mor
 A line with less than 0.15 seconds of voice is not measured. The check hears a jump, not whether a voice is pleasant or
 fits the scene.
 
+**Two people, two voices.** For two computer voices of the same sex in one conversation the check compares the middle
+pitches and the colour of the voices (`scripts/a1_course/pairs.py`). The voices number is 0 when the two differ no more than one voice
+does from line to line. The three colour axes were fitted from 1,627 lines by nine women, excluding the test scenes, and the
+fitting calculation lives outside this repository. The limits follow four scenes that the owner of the course heard on
+29 December 2026:
+
+| Scene | Semitones apart | Voices | The owner heard |
+| --- | ---: | ---: | --- |
+| Lesson 9, guest book | 1.5 | 0.37 | two women |
+| Lesson 9, loose card | 1.1 | −0.8 | one woman |
+| Lesson 3, photo | 0.4 | −0.8 | one woman |
+| Lesson 5, magazine | 0.0 | −0.6 | one woman |
+
+The course check refuses less than 1 semitone or a voices number of 0 or less. A new take needs at least 1.5 semitones and a
+voices number above 0.3, with no jump of more than six semitones within one person. Where a person says only one line, only
+the pitch decides. Without a pitch difference, the course check prints a notice when there is only a single-line colour
+comparison and reports a fault when colour is missing too. A good result never replaces the listener.
+
+`OLD_SCENES` lists two previously published scenes by the checksum of their line files. The check prints a notice for
+lesson 5’s “A copy to take home” (`074c17e7dd349544`) and lesson 9’s “The boy’s questions” (`a3eef5fe0720bcc9`). Each exception applies
+to those exact files until the next edition of its lesson. Other failing scenes can pass when `HEARD` records the date
+the owner heard those exact files.
+
 CI has no dictionaries. So the writer runs the check with `--receipts`: it asks VESUM and the stress sources and
 writes their answers to `lessons/lesson-NN/receipt.json`, which is committed with the lesson. When the Ukrainian on
 the page changes, the receipt is old and the check fails until it is renewed.
@@ -349,9 +373,27 @@ minute and a half. The first knows letters and no words. It compares the recordi
 that is one sound away. For и and і the vowel is also measured, and compared with the і of the same speaker.
 In a conversation the check compares each и with the measured і of every voice named for the recording
 and uses the shortest distance. If any voice lacks a measured і, a person must listen to the recording with и.
-Achird and Umbriel have no stored reference for і. The check can learn the median of the two resonances
+Achird, Umbriel and Olha’s voice have no stored reference for і. The check can learn the median of the two resonances
 from at least three measured stressed і in that voice’s individual recordings. A whole conversation
 cannot supply those measurements. Until then, a line or conversation with и needs a listener.
+Recordings without a measured і:
+
+A row in `ACCEPTED_WITHOUT_I` in `scripts/a1_course/vowels.py` requires a person to listen to the whole take and accept it.
+The row covers the exact file and words. Remove it as soon as the voice has a measured і. For a conversation, remove it
+once all its voices have a measured і. The two values in each pair are the vowel resonances in Bark, at the indicated
+position in the words without punctuation or stress marks, counting spaces from 1. The raw take starts with SHA-256
+`979f83bcb30`. The six lines and the conversation match the encoded samples of that take.
+
+| File | SHA-256 begins | Printed | Position and resonances | Proof |
+| --- | --- | --- | --- | --- |
+| Lesson 10, `library-welcome.mp3` | `fbb9065b4d05` | До́брий ве́чір! Як вас зва́ти? | 11 і (4.15, 11.33), 25 и (4.64, 11.63) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `library-olha.mp3` | `299eb5874741` | До́брий ве́чір! Мене́ зва́ти О́льга. | 5 и (4.55, 12.38), 11 і (4.37, 12.44), 23 и (4.92, 12.42) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `library-surname.mp3` | `9c3ba16a5088` | А прі́звище? | 5 і (3.45, 13.00) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `library-melnyk.mp3` | `473fd970b02e` | Ме́льник. | 2 е (5.73, 13.69), 6 и (3.88, 13.04) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `library-nazar.mp3` | `0295015cd801` | О́льга Ме́льник? Я теж Ме́льник! Мене́ зва́ти Наза́р. | 12 и (4.30, 12.40), 26 и (3.90, 11.73), 38 и (4.04, 10.80) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `library-nice.mp3` | `7788cbe4986a` | Ду́же приє́мно! | 8 и (3.42, 14.48) | Before є, и comes near і as in `NEAR_Y`. The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+| Lesson 10, `conversation-lesson-10-library.mp3` | `5e894c0f1bb3` | До́брий ве́чір! Як вас зва́ти? До́брий ве́чір! Мене́ зва́ти О́льга. А прі́звище? Ме́льник. О́льга Ме́льник? Я теж Ме́льник! Мене́ зва́ти Наза́р. Ду́же приє́мно! | 11 і (4.15, 11.33), 25 и (4.64, 11.63), 31 и (4.61, 12.48), 49 и (4.94, 12.41), 61 і (3.45, 13.02), 73 и (3.92, 13.03), 87 и (4.37, 12.49), 101 и (3.92, 11.82), 113 и (3.96, 10.93), 128 и (3.50, 14.44) | The raw take matches byte for byte after encoding, and a person listened to the whole take and accepted it, 29 December 2026. |
+
 There are two results:
 
 - **Wrong** stops the lesson: the fault names the file, the word and what was heard. Take another recording.
@@ -404,7 +446,30 @@ words: of 322 single words by Anna Ohoiko and on Commons with the right stress, 
 only guess was tried with 60 pairs of syllables that make no word: the same letters, once with the first and once with
 the second stressed. Its answer moved the right way in 58 pairs. It hears a stress only where the page marks one.
 
-Its doubt is only a note, which `--receipts` prints, and nobody has to listen when the file is in this table and, by its
+**Which check may order a recording.** A doubt of any check orders nothing. `scripts/a1_course/hearing.py` holds a test set
+with known answers in `scripts/a1_course/hearing/` and works out from it how often each way of checking is right:
+
+```bash
+.venv/bin/python -m scripts.a1_course.hearing table              # missed faults and false alarms of each way
+.venv/bin/python -m scripts.a1_course.hearing order LIST.json    # refuse a request list with an unproven line
+```
+
+A way may say “wrong” only when it gives at most 2 false alarms in 100 right words and finds at least 95 of 100 wrong ones.
+**No way reaches this** (29 December 2026, 443 clips), so no check may order a recording and the owner’s ear decides:
+
+| Way | Right stress called wrong | Wrong stress found | Right «о» called «а» | «а» for «о» found |
+| --- | --- | --- | --- | --- |
+| Listening model, four equal answers | 5 of 156 | 93 of 137 | 6 of 34 | 27 of 27 |
+| Length, loudness and pitch | 24 of 151 | 120 of 135 | – | – |
+| Stress or letter model of today | 6 of 148 | 109 of 148 | 1 of 34 | 19 of 27 |
+| Listening model and today’s model together | 1 of 157 | 79 of 157 | 1 of 29 | 14 of 22 |
+
+Four times “right” from the listening model is no full proof either: it said so about 11 of the 137 words with a wrong stress.
+“Not sure” never orders a recording. It goes on a list for the owner’s ear. Run `order` on each request list before it is
+passed on. Each line names the recording, what is wrong and the proof, or says that it was never recorded. The program also
+counts the lines recorded again for each lesson.
+
+The doubt of the stress model is only a note, which `--receipts` prints, and nobody has to listen when the file is in this table and, by its
 SHA-256, in `MISHEARD` in `scripts/a1_course/vowels.py`, and the model hears exactly the stress that the table names. If the
 model mishears a second stress in the same file, that one stands in `MISHEARD_ALSO` and has its own row here. A new
 cut of the same recording is another file and needs its own row.
@@ -479,6 +544,11 @@ Recordings the stress model mishears:
 | Lesson 5, `zhyvu-leda.mp3` | `9127cbd7df52` | живу́ | жи́ву | 14.3 | A blind listener heard «живу́». ULIF entry 70870 gives живу́ here. Peak measurements for the two vowels in the order printed and misheard are -18.4 and -15.0 dB, 215 and 145 ms, 182 and 340 Hz. |
 | Lesson 2, `conversation-lesson-02-welcome.mp3` | `7e210d7d881f` | дя́кую | дяку́ю | 20.2 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -13.3 and -18.8 dB, 175 and 95 ms, 176 and 95 Hz. |
 | Lesson 4, `conversation-lesson-04-shop.mp3` | `34e83cc20634` | дя́кую | дяку́ю | 25.4 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. Peak measurements for the two vowels in the order printed and misheard are -15.4 and -16.2 dB, 105 and 65 ms. |
+| Lesson 4, `conversation-lesson-04-shop.mp3` | `8b0e926d9b91` | дя́кую | дяку́ю | 19.9 | Its line `diakuiu-do-pobachennia.mp3` comes from the same take. A listening model heard «дя́кую» there in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 4, `diakuiu-do-pobachennia.mp3` | `f824aef5e5f9` | дя́кую | дяку́ю | 20.9 | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 4, `mariia-thanks.mp3` | `7c8c6d1bcdbc` | дя́кую | дяку́ю | 23.7 | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 4, `conversation-lesson-04-street.mp3` | `46608b617e61` | дя́кую | дяку́ю | 19.6 | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
+| Lesson 4, `assistant-day.mp3` | `b5e65092bfa5` | до́брий | добри́й | 6.2 | This row rests on measurements; no listening answer confirms it. In `conversation-lesson-04-shop.mp3`, from the same take, the stress model hears this word right by 12.6. The loudest 50 ms windows for о and и start at 150 and 270 ms and measure −14.5 and −17.1 dBFS; the pitch rises from 239 to 296 Hz only after them, towards «день». A person heard the whole conversation and named no fault. ULIF entry 10 gives до́брий here. |
 | Lesson 6, `conversation-lesson-06-call.mp3` | `f099c84ee9cf` | добра́ніч | добрані́ч | 8.1 | A blind listener heard «добра́ніч». Peak measurements for the two vowels in the order printed and misheard are -14.9 and -45.2 dB, 85 and 95 ms. |
 | Lesson 9, `conversation-lesson-09-visitor.mp3` | `e6d9f9a3d04c` | дя́кую | дяку́ю | 18.3 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
 | Lesson 9, `dobre-a-ty-yak.mp3` | `cecbf0a76558` | дя́кую | дяку́ю | 21.0 | A blind listener heard «дя́кую». ULIF entry 66678 gives дя́кую here. |
@@ -593,6 +663,7 @@ Near vowels confirmed by listening:
 | Lesson 3, `conversation-lesson-03-names.mp3` | `5f66f240e811` | Як тебе́ зва́ти? Мене́ зва́ти Ні́на. Ду́же приє́мно! | 24 | 0.52 Bark from і. A blind listener heard и. |
 | Lesson 3, `conversation-lesson-03-selfie.mp3` | `d0e4cdb45417` | Три, два, оди́н! А де кіт? Він там! | 3 | 0.62 Bark from і. A blind listener heard и. |
 | Lesson 3, `mene-zvaty-nina.mp3` | `0867d3c46d7f` | Мене́ зва́ти Ні́на. | 10 | 0.50 Bark from і. A blind listener heard и. |
+| Lesson 4, `conversation-lesson-04-street.mp3` | `46608b617e61` | Приві́т! Як спра́ви? Приві́т! До́бре. А ти як? До́бре! А де Ві́ра? Вона́ там, де банк. Дя́кую! | 34 | 0.4 Bark from і. Each line alone, cut from the same take, raises no doubt about its и. |
 | Lesson 5, `kyievi.mp3` | `975808aaabbb` | Ки́єві | 2 | 0.59 Bark from і. A blind listener heard и. |
 | Lesson 7, `conversation-lesson-07-wrong-door.mp3` | `fde64fd3b7c2` | Це вхід? Ні, це ви́хід. Вхід там. | 16 | 0.54 Bark from і. A blind listener heard и. |
 | Lesson 8, `kyiv-stolytsia.mp3` | `bde9894fb446` | Ки́їв — столи́ця. | 2 | 0.20 Bark from і. A blind listener heard и. |
@@ -681,6 +752,7 @@ Recordings the letter model mishears:
 | Lesson 3, `door-nina-welcome.mp3` | `a0505b980cb5` | привіт | привід | — | A listening model heard a voiceless [т], and the «и» too, in 4 of 4 answers; its controls were right. |
 | Lesson 3, `conversation-lesson-03-door.mp3` | `145cc0d2383a` | хто там це віра привіт привіт як тебе звати мене звати ніна дуже приємно | хто там це віра привід привіт як тебе звати мене звати ніна дуже приємно | — | Its line `door-nina-welcome.mp3` comes from the same take. A listening model heard a voiceless [т] there in 4 of 4 answers; its controls were right. |
 | Lesson 6, `red-patch-mariia-borshch.mp3` | `928cb4f63fe4` | це борщ | це боршть | — | A listening model heard «борщ», not «борт», in 4 of 4 answers; its controls were right. |
+| Lesson 10, `library-nice.mp3` | `7788cbe4986a` | дуже приємно | дуже приємна | 0.6 | Distance 0.05. The same words in the whole conversation are recognised as printed, and a person listened to the whole take and accepted it, 29 December 2026. |
 
 A «д» keeps the voice while the mouth is closed. Before this «т» the sound falls to silence, so the consonant is «т».
 In the table, ∅ means that the model wrote no letters. In both tables “—” under “By” means that the listening result came
@@ -718,6 +790,8 @@ Fast endings confirmed by listening or by the raw take:
 | File | SHA-256 begins | Printed | Fade | Proof |
 | --- | --- | --- | ---: | --- |
 | Lesson 1, `vowel-o.mp3` | `50ce9dc43a04` | о | 40 ms | A blind listener heard the whole end of «О́». |
+| Lesson 4, `assistant-goodbye.mp3` | `bab0ebc0a45c` | До поба́чення! | 40 ms | The raw take has the same end: it falls below −50 dBFS and stays there for its last 90 ms, and the file keeps all of it. |
+| Lesson 4, `conversation-lesson-04-shop.mp3` | `8b0e926d9b91` | До́брий день! До́брий день! Хліб, будь ла́ска. Це все? І сік. Ось хліб, а ось сік. Дя́кую! До поба́чення! До поба́чення! | 40 ms | The raw take has the same end: it falls below −50 dBFS and stays there for its last 90 ms, and the file keeps all of it. |
 | Lesson 5, `conversation-lesson-05-table.mp3` | `b5db7bdde879` | До́брий день! Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Як вас зва́ти? Мене́ зва́ти Марі́я. Я живу́ в Ки́єві. Дя́кую! Ось, будь ла́ска. Ду́же дя́кую! До поба́чення! Будь ла́ска. До поба́чення! | 40 ms | A blind listener heard the whole end of «До́брий де́нь! Як ва́с зва́ти? До́брий де́нь! Повторі́ть, будь ла́ска. Як ва́с зва́ти? Мене́ зва́ти Марі́я. Я живу́ в Ки́єві. Дя́кую! О́сь, будь ла́ска. Ду́же дя́кую! До поба́чення! Будь ла́ска. До поба́чення!». |
 | Lesson 5, `ya-zhyvu-v.mp3` | `6fa268c23ee0` | Я живу́ в … | 20 ms | A blind listener heard the whole end of «Я живу́ в». |
 | Lesson 5, `zhyvu-leda.mp3` | `9127cbd7df52` | живу́ | 30 ms | A blind listener heard the whole end of «Живу́.». |
@@ -730,6 +804,14 @@ Fast endings confirmed by listening or by the raw take:
 | Lesson 7, `cafe-mariia-door-thanks.mp3` | `1ba763bfb58c` | Дя́кую! | 30 ms | In the raw take the last sound falls by 9, 16, 27, 40 and 47 dB below the loudest moment in steps of 10 ms. Then 140 ms of quiet follow and the take ends, so the cutter removed no sound. |
 | Lesson 7, `conversation-lesson-07-cafe.mp3` | `d595e6540ca3` | До́брий день! Це вхід? До́брий день! Ні, це ви́хід. Вхід там. Ще зачи́нено. Дя́кую! Будь ла́ска! Дя́кую! | 30 ms | It ends with the line of the row above, from the same take. In the raw take the last sound falls by 9, 16, 27, 40 and 47 dB below the loudest moment in steps of 10 ms. Then 140 ms of quiet follow and the take ends, so the cutter removed no sound. |
 | Lesson 6, `this-cafe.mp3` | `8f192523b146` | Це кафе́. | 40 ms | In the raw take the last е falls to the noise of the room. About 200 ms of that noise follow, then about half a second of digital silence. |
+
+A recording whose raw take begins with its first sound. `WHOLE_STARTS` in `scripts/a1_course/sound.py` names each file by its
+SHA-256, so a new cut or another file is refused again. Every other check still applies.
+
+| File | SHA-256 begins | First words | Edge | Proof |
+| --- | --- | --- | ---: | --- |
+| Lesson 10, `library-welcome.mp3` | `fbb9065b4d05` | До́брий ве́чір! | −22.4 dB | The raw take already sounds at its first sample, so the cutter removed nothing. The voiced hold of the first [д] lasts 55 ms. In 29 other takes of this scene it lasts between 35 and 220 ms. |
+| Lesson 10, `conversation-lesson-10-library.mp3` | `5e894c0f1bb3` | До́брий ве́чір! | −23.4 dB | The whole take. It begins with the line of the row above. |
 
 A computer word needs a row in the lesson’s `voices.tsv` with the file stem, exact text, speaker
 and a reason in `original` or `reason` (`none exists`, `wrong stress` or `unclear vowel`).

@@ -1,0 +1,105 @@
+{
+  "page": "bio/nestor",
+  "fingerprint": "sha256-v2-b64:eYJoCGfTdpKH7c_psbR6gciy5_nCzC3CUe6xo7vOcK4",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "5bae795c7fad33e7805f796c5c324327d54f8edd7be96dcc8847ad4f44c4ecf2",
+  "model": "gemini-4-neon",
+  "date": "2026-12-30",
+  "recordings_checked": false,
+  "could_count": 8,
+  "about_plan": [
+    "Packet typo only: the Material section under Afterword 1 prints «в літопису» in both Before and After, whereas commit a4a939a1a006fcb8fc3289b2b348034e24f4683e (site/src/data/bio/entries/nestor/entry.json and plans/bio-drafts/nestor/draft.md) genuinely has «в літописі» (УМІФ loc. sg. на/у літо́писі), matching decision row O6.",
+    "Verified all changed passages, word cards (боя́рин, чорнори́зець, побі́да, мир), links, and every decision row (R1–R6, O1–O6, and the three Ісіченко p. 140 scan items) against commit a4a939a1a006fcb8fc3289b2b348034e24f4683e, Passage.astro, and Sources (УМІФ, ВЕСУМ, СУМ-20, ВТС, Правопис 2019 §§23, 24, 25, 144, verify_stress, query_cefr_level, check_russian_shadow); all repairs hold and all declines are justified."
+  ],
+  "must": [
+    {
+      "place": "Джерела — Абзаци оповіді (абзаци 49 і 62)",
+      "issue": "Corrupted Unicode encoding in Old East Slavic quotations: Serbian capital letter Ђ (U+0402) appears instead of Old Cyrillic yat ѣ (U+0463) in «грЂшныи», «лЂтописаніе» (note 49) and «ЛЂтописець», «надЂяся» (note 62: «Игуменъ Силивестръ святаго Михаила написахъ книгы си ЛЂтописець, надЂяся отъ бога милость прияти»), whereas note 75 uses proper Unicode ѣ («невѣденіє»); note 49 also has «ь» instead of «ъ» in «Азь», «писахь», «вземь». A learner sees a foreign Serbian capital letter inside lowercase Old East Slavic words and cannot read the primary quotation accurately.",
+      "status": "repaired",
+      "proof": "Corrected the seven letters in notes 49 and 62 against the page images of the 1989 edition, pp. 128 n. 1 and VII. Both notes and the parallel quotations now link to the scans. https://github.com/learn-ukrainian/learn-ukrainian.github.io/commit/3e64d0ba0371e72a98dc2e593748dc33f73894e6",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Частина VII «Чи не вбік копаємо» (абзац 46) і Частина VIII «Ім’я у квадратних дужках» (абзац 52)",
+      "issue": "Punctuation/markup error visible in both the learner text and the rendered mobile view: a stray space precedes the closing guillemet «» after the word-card terms «било» (paragraph 46) and «хори» (paragraph 52: «Ми тоді стали утікати задвірками монастиря, а другі вибігли на хори ».). Ukrainian punctuation places no space before closing guillemets, so learners see malformed quotation punctuation.",
+      "status": "declined",
+      "proof": "Declined. In the original build the Markdown and HTML read «било», and «хори». Chromium at widths 390 and 1280 measured zero pixels between each word and its closing mark. Both match Махновець, pp. 128 and 141. https://github.com/learn-ukrainian/learn-ukrainian.github.io/commit/3e64d0ba0371e72a98dc2e593748dc33f73894e6"
+    },
+    {
+      "place": "Звідки ми це знаємо — Що залишилося невідомим",
+      "issue": "Contradicts the section heading «Що залишилося невідомим» and misleads the learner: both this item («Що про це кажуть дослідники?») and the «Повість минулих літ» item («Що кажуть різні джерела?») present what scholars and sources say as unknown, even though the page itself reports those views in paragraphs 20, 54, 62–68 and «Де розходяться свідчення». Remove the two meta-questions so only genuine historical unknowns remain.",
+      "status": "repaired",
+      "proof": "Removed both questions about researchers from the list of unknowns. The two remaining historical questions link to the same discussions at paragraph 20 and the conflicting accounts. https://github.com/learn-ukrainian/learn-ukrainian.github.io/commit/3e64d0ba0371e72a98dc2e593748dc33f73894e6",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Читати далі",
+      "issue": "Misleading Ukrainian syntax: placing «2026 року» directly after «традиції» makes the date modify «традиції» («against the 2026 tradition») rather than «Виступ». A learner can wrongly conclude that the tradition dates to 2026 instead of Kraliuk's 2026 article; reorder to «Виступ 2026 року проти традиції.» or «Стаття 2026 року проти традиції.».",
+      "status": "repaired",
+      "proof": "Dated the article itself in reading 5. The journal dates it 29 January 2026 and Кралюк calls the attribution a myth on p. 6. https://github.com/learn-ukrainian/learn-ukrainian.github.io/commit/3e64d0ba0371e72a98dc2e593748dc33f73894e6",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    },
+    {
+      "place": "Частина IX «Два імені на одну книжку» (абзац 59)",
+      "issue": "Unglossed archaic false friend in the main text: ULIF distinguishes modern «мир» («відсутність ворожнечі, війни») from archaic «мир» («світ; громада; життя мирян»). Because «Мир тут — люди» is hidden in collapsed endnote 59 with no inline gloss or word card, a learner either misreads the sentence as «the whole peace saw it» or wrongly concludes that modern Ukrainian «мир» means «world» (a Russian-interference trap).",
+      "status": "repaired",
+      "proof": "Explained «мир» beside the quotation in 59 and on card 57. УМІФ 118628 gives «громада». https://github.com/learn-ukrainian/learn-ukrainian.github.io/commit/3e64d0ba0371e72a98dc2e593748dc33f73894e6",
+      "added": "«Мир» тут — люди, громада.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0,
+      "added_before": [
+        0,
+        0
+      ]
+    },
+    {
+      "place": "Частина IX «Два імені на одну книжку» (абзац 64)",
+      "issue": "Unglossed meaning shift contradicting what the page teaches: the page title («Нестор Літописець») and paragraph 6 («А Літописцем ми звемо його...», with a word card) teach «літописець» as a person (chronicler), whereas here «Літописець» means the book (chronicle). Because «Літописець тут — назва книжки, літопису» appears only in collapsed endnote 64 with no inline hint in paragraph 64, a learner easily misreads the quote as «Nestor, who wrote the Chronicler».",
+      "status": "repaired",
+      "proof": "Moved the book sense of «Літописець» to 64. Жиленко explicitly discusses Полікарп's use of the chronicle in her introduction. Card 6 remains the person in 6. https://github.com/learn-ukrainian/learn-ukrainian.github.io/commit/3e64d0ba0371e72a98dc2e593748dc33f73894e6",
+      "added": "«Літописець» тут — назва книжки, літопису.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0,
+      "added_before": [
+        0,
+        0
+      ]
+    }
+  ],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:GwRIH-U6GimRJFQ_K5fJvBF-AhjCvKt-WBAR-HIyzlc\", \"plan_sha256\": \"5bae795c7fad33e7805f796c5c324327d54f8edd7be96dcc8847ad4f44c4ecf2\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Джерела — Абзаци оповіді (абзаци 49 і 62)\", \"issue\": \"Corrupted Unicode encoding in Old East Slavic quotations: Serbian capital letter Ђ (U+0402) appears instead of Old Cyrillic yat ѣ (U+0463) in «грЂшныи», «лЂтописаніе» (note 49) and «ЛЂтописець», «надЂяся» (note 62: «Игуменъ Силивестръ святаго Михаила написахъ книгы си ЛЂтописець, надЂяся отъ бога милость прияти»), whereas note 75 uses proper Unicode ѣ («невѣденіє»); note 49 also has «ь» instead of «ъ» in «Азь», «писахь», «вземь». A learner sees a foreign Serbian capital letter inside lowercase Old East Slavic words and cannot read the primary quotation accurately.\", \"quote\": \"«Азь же грЂшныи, иже и лЂтописаніе се въ то время писахь, вземь мотыку начахъ прилежно копати»\"}, {\"place\": \"Частина VII «Чи не вбік копаємо» (абзац 46) і Частина VIII «Ім’я у квадратних дужках» (абзац 52)\", \"issue\": \"Punctuation/markup error visible in both the learner text and the rendered mobile view: a stray space precedes the closing guillemet «» after the word-card terms «било» (paragraph 46) and «хори» (paragraph 52: «Ми тоді стали утікати задвірками монастиря, а другі вибігли на хори ».). Ukrainian punctuation places no space before closing guillemets, so learners see malformed quotation punctuation.\", \"quote\": \"«Ударили в било », — сказав той.\"}, {\"place\": \"Звідки ми це знаємо — Що залишилося невідомим\", \"issue\": \"Contradicts the section heading «Що залишилося невідомим» and misleads the learner: both this item («Що про це кажуть дослідники?») and the «Повість минулих літ» item («Що кажуть різні джерела?») present what scholars and sources say as unknown, even though the page itself reports those views in paragraphs 20, 54, 62–68 and «Де розходяться свідчення». Remove the two meta-questions so only genuine historical unknowns remain.\", \"quote\": \"Грецька мова. Чи читав він нею? Що про це кажуть дослідники?\"}, {\"place\": \"Читати далі\", \"issue\": \"Misleading Ukrainian syntax: placing «2026 року» directly after «традиції» makes the date modify «традиції» («against the 2026 tradition») rather than «Виступ». A learner can wrongly conclude that the tradition dates to 2026 instead of Kraliuk's 2026 article; reorder to «Виступ 2026 року проти традиції.» or «Стаття 2026 року проти традиції.».\", \"quote\": \"Петро Кралюк, «Літописець Нестор: міф і реалії». Виступ проти традиції 2026 року.\"}, {\"place\": \"Частина IX «Два імені на одну книжку» (абзац 59)\", \"issue\": \"Unglossed archaic false friend in the main text: ULIF distinguishes modern «мир» («відсутність ворожнечі, війни») from archaic «мир» («світ; громада; життя мирян»). Because «Мир тут — люди» is hidden in collapsed endnote 59 with no inline gloss or word card, a learner either misreads the sentence as «the whole peace saw it» or wrongly concludes that modern Ukrainian «мир» means «world» (a Russian-interference trap).\", \"quote\": \"Цього разу, пише літописець, його «весь мир бачив».\"}, {\"place\": \"Частина IX «Два імені на одну книжку» (абзац 64)\", \"issue\": \"Unglossed meaning shift contradicting what the page teaches: the page title («Нестор Літописець») and paragraph 6 («А Літописцем ми звемо його...», with a word card) teach «літописець» as a person (chronicler), whereas here «Літописець» means the book (chronicle). Because «Літописець тут — назва книжки, літопису» appears only in collapsed endnote 64 with no inline hint in paragraph 64, a learner easily misreads the quote as «Nestor, who wrote the Chronicler».\", \"quote\": \"В оповіді про те, як старці прийшли рятувати Микиту Затворника, серед них названий і «Нестор, який написав Літописець».\"}], \"could\": [{\"place\": \"Частина II «Сімнадцять літ» (абзац 9) і Частина III «Двоє в келії» (абзац 15)\", \"issue\": \"Two word cards appear on the second mention instead of the first: «бояри» is carded in paragraph 36 rather than its first occurrence in paragraph 9, and «чорноризці» is carded in paragraph 18 rather than «чорноризець» in paragraph 15. Moving both cards to first mention would match how «половці» is placed in paragraph 10.\"}, {\"place\": \"Частина VIII «Ім’я у квадратних дужках» (абзац 53)\", \"issue\": \"In narrator prose, «від’їхав од війська» uses archaic/colloquial «од» (attested in VESUM, echoing Makhnovets's wording in note 53), whereas the rest of the narrator's prose uses «від». In the same paragraph, a short note that «побіда» in the quote «Побіда нам є над уграми завтра» is archaic (modern Ukrainian: «перемога») would help learners avoid adopting «побіда» in modern speech.\"}, {\"place\": \"Частина IV «Кого покликали останнім» (абзац 22)\", \"issue\": \"«Грушевський відносив до 1080-х років» is attested in ULIF («зараховувати кого-, що-небудь до когось, чогось»), though UA-GEC (doc 0595, F/Calque) flags «відносити» -> «зараховувати» and paragraph 65 uses «зараховують»; «датував 1080-ми роками» or «зараховував до 1080-х років» reads even more naturally.\"}, {\"place\": \"Частина I «Жінка, що сіла поруч» (абзац 2)\", \"issue\": \"Square brackets around translator insertions first appear in paragraph 2 («сидячи [біля мене]») and paragraph 15 («[таке]»), while the inline explanation only arrives in paragraph 56 (and collapsed note 2). A brief inline hint at the first bracketed quote would help learners earlier.\"}, {\"place\": \"Після розповіді — Кого згадати першим; Джерела (абзаци 24 і 34)\", \"issue\": \"Three quotations from Zhylenko's translation retain a spaced hyphen « - » instead of an em-dash «—» («але найперше - христолюбця», «Це - другий Костянтин»).\"}, {\"place\": \"Що про нього розповідають (пункт 1); Джерела — До свідчень і нерозв’язаних питань\", \"issue\": \"Minor internal consistency: bullet 1 uses «в літопису» (attested in VESUM as v_mis, though ULIF lists only «на/у літо́писі»), while paragraphs 40, 45, 48 and 49 use «у літописі»; and «До свідчень і нерозв’язаних питань» refers to the section «Що залишилося невідомим» as «Чого ніхто не знає».\"}]}\n{\"fingerprint\": \"sha256-v2-b64:LnHM40kEGi0ybzTcGfCn7axaB7b4pr2fkdNjYwtxf8w\", \"plan_sha256\": \"5bae795c7fad33e7805f796c5c324327d54f8edd7be96dcc8847ad4f44c4ecf2\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"Notes 24, 34 and Кого згадати першим (O5)\", \"note\": \"The spaced ASCII hyphen in «Це - другий Костянтин у Русі з’явився» and «найперше - христолюбця» is a plain-text transcription convention of litopys.org.ua rather than wording; keeping it verbatim is defensible, though normalizing it to an em-dash later would match the surrounding typography.\"}, {\"place\": \"Paragraph 53 (O2)\", \"note\": \"«від’їхав од війська» is attested (УМІФ, ВЕСУМ, СУМ-20 «од див. від») and echoes Махновець p. 153, so keeping it is valid; in neutral modern narration outside quotation marks, «від війська» is slightly more transparent for intermediate learners.\"}], \"about_plan\": [\"Packet typo only: the Material section under Afterword 1 prints «в літопису» in both Before and After, whereas commit a4a939a1a006fcb8fc3289b2b348034e24f4683e (site/src/data/bio/entries/nestor/entry.json and plans/bio-drafts/nestor/draft.md) genuinely has «в літописі» (УМІФ loc. sg. на/у літо́писі), matching decision row O6.\", \"Verified all changed passages, word cards (боя́рин, чорнори́зець, побі́да, мир), links, and every decision row (R1–R6, O1–O6, and the three Ісіченко p. 140 scan items) against commit a4a939a1a006fcb8fc3289b2b348034e24f4683e, Passage.astro, and Sources (УМІФ, ВЕСУМ, СУМ-20, ВТС, Правопис 2019 §§23, 24, 25, 144, verify_stress, query_cefr_level, check_russian_shadow); all repairs hold and all declines are justified.\"]}\n{\"fingerprint\": \"sha256-v2-b64:eYJoCGfTdpKH7c_psbR6gciy5_nCzC3CUe6xo7vOcK4\", \"plan_sha256\": \"5bae795c7fad33e7805f796c5c324327d54f8edd7be96dcc8847ad4f44c4ecf2\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": []}",
+  "response_sha256": "6ed6422222efda2872a76cc2612a7df8a72a51df3f346f4831bd15738e921f29",
+  "must_count": 6,
+  "before_fingerprint": "sha256-v2-b64:GwRIH-U6GimRJFQ_K5fJvBF-AhjCvKt-WBAR-HIyzlc",
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "recorded_at": "2026-12-29T13:03:55Z",
+  "step_timestamps": {
+    "teacher_read": "2026-12-29T13:03:55Z",
+    "teacher_repairs": "2026-12-30T02:50:31Z",
+    "teacher_reread": "2026-12-30T06:26:33Z",
+    "source_check": "2026-12-30T07:12:50Z"
+  },
+  "task": [
+    "hist20-teach-nestor",
+    "hist20-teach2-nestor",
+    "hist20-teach3-nestor"
+  ]
+}
