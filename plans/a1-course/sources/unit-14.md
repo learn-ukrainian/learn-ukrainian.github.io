@@ -13,7 +13,7 @@ This pack tells the writer how Ukrainian teachers introduce each point, and give
 - I read the podcast episodes (ULP, FMU) through the lesson notes and transcripts in our corpus, and Anna Ohoiko sells those notes. Never copy a conversation, letter or table from them.
 - Under “How teachers introduce it”, order and tasks are what the page or the course does. A line that starts with *Picture idea* or **For our lesson** is my suggestion.
 - Names in the sentences are examples. The outline does not name the people of the course.
-- In the sentences and word tables, every word of two or more syllables carries a stress mark, except the entry names after “under”. Sentence-level pronoun stress after prepositions (*у ме́не*, *про се́бе*, *у цьо́му*) follows Авраменко 6, § 102, p. 200.
+- In the sentences and word tables, every word of two or more syllables carries a stress mark, except the entry names after “under”. Sentence-level pronoun stress after prepositions (*у ме́не*, *у цьо́му*, and this pack’s choice *про се́бе* — see Open questions) follows Авраменко 6, § 102, p. 200.
 
 ## Sources and short names
 
@@ -40,6 +40,7 @@ This pack tells the writer how Ukrainian teachers introduce each point, and give
 | СУМ-20 | Словник української мови у 20 томах, official online edition (sum20ua.com) | used for checking only |
 | СУМ-20 (copy) | Словник української мови у 20 томах, read in the copy on slovnyk.me; not compared with the official edition | used for checking only |
 | ВТС | Великий тлумачний словник сучасної української мови, read on slovnyk.me | used for checking only |
+| Орфоепічний словник | Орфоепічний словник української мови, read on slovnyk.me | used for checking only |
 
 In the word tables, “under …” names the entry that holds the definition when the headword itself only points there.
 
@@ -53,9 +54,9 @@ Lengths of ULP and FMU episodes come from Anna Ohoiko’s public Buzzsprout feed
 
 ### 1. How teachers introduce it
 
-1. **Жаркова 3, part 2, p. 110, and Жаркова 4, part 2, p. 104.** Opens with a poem and a direct question (“What does the word *Батьківщина* mean to you?”), then moves from the whole country (state, territory, capital, state language, symbols) to the pupil’s own town or village (*рідний край — мала батьківщина*). *Typical task:* find the capital, major cities and your own region on the map, and name one landmark of your home place.
+1. **Жаркова 3, part 2, p. 110, and Жаркова 4, part 2, p. 104.** Жаркова 3 (p. 110) opens with lines from Микола Сингаївський’s poem *«Мати-Україно!»* and two questions on the poem and homeland, then introduces the whole country (independent state, territory, capital, state language, state symbols, Constitution); *task:* find and show on the map of Ukraine its capital, largest cities and your own oblast. Жаркова 4 (p. 104) opens directly with *«Як ти розумієш значення слова „Батьківщина“?»* (“What does the word *Батьківщина* mean to you?”), moves from the whole country to the pupil’s own town or village (*рідний край — мала батьківщина*), and discusses local museums and landmarks (monuments, historical, natural and architectural sights).
 2. **Большакова 2, part 2, p. 32.** Starts with a four-sentence model text (*Україна — моя Батьківщина. Столиця України — місто Київ. Київ розташований на берегах річки Дніпро. Центральна вулиця Києва — Хрещатик.*) and a short poem full of Ukrainian city names. *Typical task:* write the name of your own town, learn where its name comes from, write a sentence with it, and say which city you dream of visiting.
-3. **Пономарьова 4, part 1, pp. 63 and 126.** Introduces country descriptions through short travel notes by book characters (Spain on p. 63, Egypt on p. 126): name of the state, capital and largest city (defining *мегаполіс* as a city of over a million population), territory, river and climate. *Typical task:* read the note, find the country on a map and compose three sentences of different kinds about it.
+3. **Пономарьова 4, part 1, pp. 63 and 126.** Introduces country descriptions through short travel notes by book characters: Spain on p. 63 (official name, capital and largest city, defining *мегаполіс* as a large city of over a million population, and climate) and Egypt on p. 126 (history, desert territory, capital, official language and the Nile). *Tasks by country:* for Spain (p. 63), read the note, find Spain on a map, copy the text filling in missing letters and underline the adjectives; for Egypt (p. 126), read the note and compose and write three sentences of different kinds with the word *Єгипет*.
 4. **Заболотний 8, p. 270 (section p. 274).** Sets out an explicit three-part plan for describing a town (*Будова твору-опису місцевості*): I. Opening (name and where it is situated), II. Main part (what is in the centre and around it: streets, parks, river, theatre, monuments), III. Closing (personal impression and whether you would advise someone to visit). *Typical task:* read a short piece on Odesa, find its three parts and write *Моє місто (село)*.
 5. **PodorozhiUA 7.5 and ULP 1-20.** PodorozhiUA 7.5 opens with a column builder (*живу у великому місті / великій країні / столиці / невеликому селі*) and a pair text about Canada with *Звідки?* and *Де саме?* questions. ULP 1-20 models a first-person monologue about a favourite city (Kyiv) followed by seven comprehension questions.
 
@@ -104,7 +105,7 @@ Lengths of ULP and FMU episodes come from Anna Ohoiko’s public Buzzsprout feed
 — Що там тре́ба поба́чити?  
 — Напри́клад, на́ші озе́ра й го́ри. Я вважа́ю, що приро́да в нас чудо́ва!  
 
-**Take care:** Ready-made A1+ patterns used here that get full grammar treatment at A2: *пишатися* + instrumental (*своєю країною*), *кілька* + genitive plural (*кілька парків, кілька мільйонів*), *схожий на* + accusative, *відрізнятися від* + genitive (*від столиці*), *розташований* + locative (*на березі, біля річки*). Every word belongs to lessons 1–112 of the course word list.
+**Take care:** Ready-made A1+ patterns used here that get full grammar treatment at A2: *пишатися* + instrumental (*своєю країною*), *кілька* + genitive plural (*кілька парків, кілька мільйонів*), *схожий на* + accusative, *відрізнятися від* + genitive (*від столиці*), *розташований на* + locative (*на березі*), and *біля* + genitive (*біля річки*). Every word belongs to lessons 1–112 of the course word list.
 
 ### 3. New words
 
@@ -126,13 +127,13 @@ Lengths of ULP and FMU episodes come from Anna Ohoiko’s public Buzzsprout feed
 | клі́мат |  | climate | understand | СУМ-20 (copy) | ULIF |
 | розташо́ваний |  | situated | understand | СУМ-20 (copy), under розташовуватися | ULIF |
 | відрізня́тися |  | to differ | understand | СУМ-20 (copy) | ULIF |
-| вважа́ти |  | to consider; to think | understand | СУМ-20 (copy), under уважати | ULIF |
+| вважа́ти |  | to consider; to think | understand | ULIF, under уважати; СУМ-20 (copy), under уважати | ULIF |
 
 **Doubtful:**
-- **батьківщи́на:** ULIF has four entries: `#2 Батьківщи́на` (“вітчизна”, single stress on *и́*), `#3 ба́тьківщи́на` (“країна, місце походження”, dual stress), `#4 ба́тьківщина` (“спадщина”, inheritance, stress on *а́*), and `#1 Ба́тьківщина` (place name). The orthoepic dictionary keeps the stress split clear: *батьківщи́на* for homeland vs *ба́тьківщина* for inheritance. Правопис 2019 (§ 60, p. 90) writes *Батьківщина* with a capital letter when highlighting its elevated sense, and lowercase *батьківщина* as a common noun (as in *мала батьківщина*). Teach **батьківщи́на**.
-- **держа́ва:** ULIF `#2 держа́ва` (“апарат влади; країна”) has one stress; `#1 де́ржа́ва` is a separate archaic entry (“маєток, влада”). Teach **держа́ва**.
-- **кі́лька:** ULIF `#2 кі́лька` is the numeral “several” (empty gloss in ULIF; full definition in СУМ-20 (copy) under `КІ́ЛЬКА²`); `#1 кі́лька` is the fish (sprat).
-- **схо́жий:** ULIF `#1 схо́жий` (“подібний”) is the word taught here; `#2 схо́жий` is an agricultural term (“able to sprout”).
+- **батьківщи́на:** ULIF has four entries: `#2 Батьківщи́на` («(вітчизна)», single stress on *и́*), `#3 ба́тьківщи́на` («(країна, місце походження)», dual stress), `#4 ба́тьківщина` («(спадщина)», inheritance, stress on *а́*), and `#1 Ба́тьківщина` («(населений пункт в Україні)», place name). The orthoepic dictionary keeps the stress split clear: *батьківщи́на* for homeland vs *ба́тьківщина* for inheritance. Правопис 2019 (§ 60, pp. 89–90) writes *Ба́тьківщи́на* with a capital letter when highlighting its elevated sense, and lowercase *батьківщина* as a common noun (as in *мала батьківщина*). Teach **батьківщи́на**.
+- **держа́ва:** ULIF `#2 держа́ва` («(апарат влади; країна; у назвах країн Держава: Держа́ва Бахре́йн)») has one stress; `#1 де́ржа́ва` is a separate entry («(маєток, володіння; міцність; влада)»). Teach **держа́ва**.
+- **кі́лька:** ULIF `#2 кі́лька` is the numeral “several” (empty gloss in ULIF; full definition in СУМ-20 (copy) under `КІ́ЛЬКА²`); `#1 кі́лька` («(риба)») is the fish (sprat).
+- **схо́жий:** ULIF `#1 схо́жий` («(подібний)») is the word taught here; `#2 схо́жий` («(здатний до проростання)») is an agricultural term (able to sprout).
 
 ### 4. What English speakers get wrong
 
@@ -173,8 +174,8 @@ Sixteen of the seventeen new words of lesson 112 have single-word recordings on 
 
 ### 6. One fact of Ukrainian life
 
-**Украї́на** is the largest country wholly inside Europe, with an area of **603,628 km²** (school geography textbooks round this to 603.5 or 603.7 thousand km²; 46th largest in the world). Under the Constitution of Ukraine, the country consists of **24 oblasts**, the **Autonomous Republic of Crimea**, and **two cities with special status** — **Ки́їв** and **Севасто́поль**.
-Source: Гільберг, Географія, class 8, 2025, section p. 17 and § 56, section p. 239; Бойко, Географія, class 10, 2018, p. 14; Тарасенкова, Алгебра, class 8, 2025, p. 17.
+**Украї́на** is the largest country wholly inside Europe (Бойко 10, p. 14). School textbooks give slightly different area figures: **603,628 km²** and **46th** in the world (Тарасенкова 8, p. 17), **603.5 thousand km²** and **46th** in the world (Гільберг 8, p. 13), and **603.7 thousand km²** (Бойко 10, p. 14). Under the Constitution of Ukraine, the country consists of **24 oblasts**, the **Autonomous Republic of Crimea**, and **two cities with special status** — **Ки́їв** and **Севасто́поль**.
+Source: Гільберг, Географія, class 8, 2025, p. 13 (section p. 17) and § 56, p. 235 (section p. 239); Бойко, Географія, class 10, 2018, p. 14; Тарасенкова, Алгебра, class 8, 2025, p. 17 (section p. 19).
 
 ## Lesson 113. A letter to a friend
 
@@ -182,11 +183,11 @@ Source: Гільберг, Географія, class 8, 2025, section p. 17 and �
 
 ### 1. How teachers introduce it
 
-1. **Авраменко 5, pp. 176–177.** Contrasts official and private letters (*приватний лист*), then sets out a four-part plan for a private letter: (1) greeting and vocative address, (2) main body, (3) questions to the recipient about health and everyday news, (4) sender’s name and date. Shows one short letter from a boy at camp (*Дорогі мамо і тату!*). *Typical task:* write a letter to a family member using vocative forms and parenthetical words.
-2. **Караман 10, pp. 246–247 («Мистецтво писати листи»).** Walks through the elements of a Ukrainian personal letter: date, greeting with epithet and vocative (*Дорогий друже!*, *Дорогий мій друже!*), polite capital *Ви* when addressing one person formally, then the classic body sequence: own life and health → asking what is new → closing wishes and greetings to family.
-3. **Заболотний 8, p. 273 (section p. 277).** Distinguishes personal letters (*особисті листи*) from business letters (*ділові листи*) and lists the five standard parts of any letter (date, recipient, body, sender, signature) with matching opening/closing pairs.
+1. **Авраменко 5, pp. 176–177.** Contrasts official and private letters (*приватний лист*), then sets out a four-part plan for a private letter: (1) greeting and vocative address, (2) main body, (3) questions to the recipient about health and everyday news, (4) sender’s first name, surname and date. Shows one short letter from a boy at camp (*Дорогі мамо і тату!*). *Typical task:* write a letter to a family member using vocative forms and parenthetical words.
+2. **Караман 10, pp. 246–247 («Мистецтво писати листи»).** Walks through the elements of a Ukrainian personal letter: date, greeting with epithet and vocative («Дорогий мій друже!» or «Мій дорогий друже!»), polite capital *Ви* when addressing one person formally, then the classic body sequence: own life and health → asking what is new → closing wishes and greetings to family.
+3. **Заболотний 8, p. 273 (section p. 277).** Distinguishes personal letters (*особисті листи*) from business letters (*ділові листи*), lists the five usual elements (*реквізити*) of a letter (date, recipient, body, sender, signature), and gives opening and closing examples for business letters (*«Шановний пане Богдане»*, *«З повагою»*, etc.).
 4. **ULP 2-70 (`Електронний лист`).** Places an informal letter to a friend directly beside a formal email, so the learner compares greeting, vocative, body and sign-off in two registers side by side.
-5. **Standard, A2, lines 913–923.** Sets the exact target of this lesson: write a simple private letter to a friend (up to 50 words) sharing news, impressions or thanks, and keep up written correspondence by email or messages.
+5. **Standard, A2, lines 912–916 and 923–924.** Sets two writing objectives combined in this lesson: writing a simple private letter sharing thanks, impressions or thoughts and keeping up correspondence with a friend by email or messages (lines 912–916), and composing a short text of up to 50 words for a communicative purpose (lines 923–924) — 50 words is this lesson’s target.
 
 **For our lesson:** show one ~50-word model letter with its four blocks marked (greeting → news → question → sign-off and date), highlight the vocative (*Дороги́й дру́же!* / *Дорога́ Оле́но!*) and linkers (*по-пе́рше, на́віть, лише́, о́тже*), then have the learner write a 50-word letter to a real or imagined friend. *Picture idea:* a clean email / letter card with four colour-coded margin tags (Зверта́ння · Нови́ни · Запита́ння · Пі́дпис).
 
@@ -194,7 +195,7 @@ Source: Гільберг, Географія, class 8, 2025, section p. 17 and �
 
 | Sentence | A/B | Source |
 | --- | --- | --- |
-| Дороги́й дру́же! | A | Караман 10, p. 247; outline |
+| Дороги́й дру́же! | B | outline; Караман 10, pp. 246–247 (pattern) |
 | Пишу́ тобі́ зі Льво́ва. | B | Standard, line 351; GRAC «пишу тобі» |
 | Хо́чу розказа́ти тобі́ про своє́ життя́. | B | GRAC «хочу розказати» |
 | Тепе́р я живу́ й працю́ю в Ки́єві. | B | GRAC «тепер я живу», «живу і працюю» |
@@ -233,7 +234,7 @@ Source: Гільберг, Географія, class 8, 2025, section p. 17 and �
 — Як ти почина́єш лист?  
 — «Дороги́й дру́же!» А в кінці́ пишу́: «Обійма́ю й чека́ю на ві́дповідь».  
 
-**Take care:** Ready-made A1+ patterns here: *ділитися* + instrumental (*новинами, досвідом*), *сумувати за* + instrumental (*за тобою*), *вірити в* + accusative (*в тебе*). Notice the pronoun stress without a preposition (*підтри́муєш мене́*, *цього́ ро́ку*) versus after a preposition (*у ме́не*, *для ме́не*, *до те́бе*, *про се́бе*). To assemble a 50-word model letter for the lesson, combine 6–8 of the sentences above (greeting + 3–4 news lines + 1–2 questions + sign-off and date).
+**Take care:** Ready-made A1+ patterns here: *ділитися* + instrumental (*новинами, досвідом*), *сумувати за* + instrumental (*за тобою*), *вірити в* + accusative (*в тебе*). Notice the pronoun stress without a preposition (*підтри́муєш мене́*, *цього́ ро́ку*) versus after a preposition (*у ме́не*, *для ме́не*, *до те́бе*, and this pack’s choice *про се́бе* under Авраменко 6 § 102; see Doubtful and Open questions). To assemble a 50-word model letter for the lesson, combine 6–8 of the sentences above (greeting + 3–4 news lines + 1–2 questions + sign-off and date).
 
 ### 3. New words
 
@@ -257,7 +258,7 @@ Source: Гільберг, Географія, class 8, 2025, section p. 17 and �
 | по-пе́рше |  | firstly | understand | СУМ-20 (copy) | ULIF |
 
 **Doubtful:**
-- **себе́ / се́бе:** Without a preposition, ULIF and the orthoepic dictionary give **себе́** (*бачу себе́, себе́ не зна́ти*). After a preposition, stress shifts to the first syllable: *до се́бе* (orthoepic dictionary), *на се́бе* (ULIF), *у се́бе, від се́бе, в се́бе* (СУМ-20 (copy)), and Авраменко 6 (§ 102, p. 200) states this as a general rule for *мене, тебе, себе* with prepositions. In *про себе*, СУМ-20 (copy) marks *про се́бе* for “silently / to oneself” and *нагада́ти про себе́* for “about oneself”, while in everyday speech both *про се́бе* and *про себе́* occur in *Розкажи про себе*; this pack follows the preposition rule (*про се́бе*), and an open question below asks whether to standardize *про се́бе* or *про себе́* for the learner audio.
+- **себе́ / се́бе:** Without a preposition, ULIF and the orthoepic dictionary give **себе́**. After a preposition, stress shifts to the first syllable in *до се́бе* (orthoepic dictionary), *на се́бе* (ULIF), and *у се́бе, від се́бе, в се́бе* (СУМ-20 (copy)), and Авраменко 6 (§ 102, p. 200) gives the general pattern «до мене — мене, до тебе — тебе, на себе — себе». In *про себе*, СУМ-20 (copy) distinguishes *Про се́бе* (“silently / to oneself”) from *Нага́дувати / нагада́ти про себе́*. Open: no source consulted resolves whether *Розкажи́ про себе* takes *про се́бе* or *про себе́*; this pack uses *про се́бе* under Авраменко 6 § 102 (see Open questions). <!-- VERIFY -->
 - **дру́жба:** ULIF `#2 дру́жба` gives only the disambiguating gloss `(стосунки)` (against `#1 Дру́жба`, a town, and `#3 дру́жба`, a wedding best man); the full meaning “friendship” comes from ВТС (`дру́жба I`).
 - **лише́** and **о́тже:** Both have two entries in ULIF and СУМ-20 (copy) (conjunction and particle), with the same stress.
 - **по-пе́рше:** Appears in lesson 113 without *по-друге* in the course word list (see open questions).
@@ -269,7 +270,7 @@ Source: Гільберг, Географія, class 8, 2025, section p. 17 and �
 - **Polite *Ви* in letters.** Teacher: “When writing to one person formally, capitalize *Ви* and *Ваш* (Правопис 2019, § 60); informal *ти* stays lowercase.”
 - **Stress of *себе́* after prepositions.** Teacher: “Alone it is *себе́*, but after a short preposition like *до, у, на* the stress jumps forward: *до се́бе, на се́бе*.”
 - **Commas with *по-пе́рше* and *о́тже*.** Teacher: “Put a comma after *по-пе́рше* and after *о́тже* when it sums up a thought.”
-- **Exchanging letters.** Teacher: “In Ukrainian you *листува́тися з дру́гом* (write back and forth), not *перепи́суватися* (Авраменко 7, p. 169).” (*Листуватися* is for the teacher’s note; at A1+ the learner uses *писа́ти листи́*.)
+- **Exchanging letters.** Авраменко 7 (p. 169, ex. 4) recommends *листува́тися з дру́гом* as the preferred classroom phrasing (СУМ-20 (copy) lists *перепи́суватися* in this sense as *рідко*, “rare”). Teacher: “Prefer *листува́тися з дру́гом* rather than *перепи́суватися*.” (*Листуватися* is for the teacher’s note; at A1+ the learner uses *писа́ти листи́*.)
 
 ### 5. Free recordings
 
@@ -301,7 +302,7 @@ Fifteen of the sixteen new words of lesson 113 have single-word recordings on Wi
 
 ### 6. One fact of Ukrainian life
 
-In **1932 in Kharkiv**, a letter-sorting system using postal codes (**пошто́вий і́ндекс**) was introduced — first with digits from 1 to 10, then in a digit-letter-digit format. The Second World War cut the system short, but postal codes later spread across the world. On a Ukrainian envelope today, the sender’s address goes on the left, the recipient’s on the right, with a five-digit postcode (for example, `01001` for Kyiv).
+In **1932 in Kharkiv**, a letter-sorting system using postal codes (**пошто́вий і́ндекс**) was introduced — first with digits from 1 to 10, then in a **number–letter–number** (*число-буква-число*) format. The Second World War cut the system short, but postal codes later spread across the world. On a Ukrainian envelope or parcel form today, the sender’s address goes on the left and the recipient’s on the right, with a five-digit postcode (as in Авраменко 7’s sample sender address, *м. Київ, 01001*).
 Source: Літвінова, Українська мова, class 6, 2023, p. 106, ex. 211; Авраменко, Українська мова, class 7, 2024, § 78, p. 168 (section p. 171).
 
 ## Lesson 114. Review: my story
@@ -310,12 +311,12 @@ Source: Літвінова, Українська мова, class 6, 2023, p. 106
 
 ### 1. How teachers introduce it
 
-1. **Голуб 5, p. 172, ex. 403.** Opens directly with the prompt *«Розкажіть про себе»* and notes why it often makes people freeze. Gives three plain rules: keep it short and clear (3–5 minutes), give the main facts first, and start from a brief list of points rather than trying to say everything. *Typical task:* read the advice, write 2–3 questions for a classmate, then listen to a short self-introduction by a Ukrainian poet.
-2. **Авраменко 6, § 3, p. 8.** Models everyday dialogue building (*Складання діалогів відповідно до ситуації спілкування*) with an explicit bank of etiquette formulas grouped by role (greeting, introduction, asking how someone is, parting). *Typical task:* in pairs, act out a 5–6 turn dialogue for a real-life meeting.
-3. **Заболотний 8, p. 232 (section p. 236).** Guides pupils to build a short 5–6 sentence personal narrative (*«Мої вподобання»*) from a quick plan with an opening, ordered middle and closing.
+1. **Голуб 5, p. 172, ex. 403 and 405.** Exercise 403 opens directly with the prompt *«Розкажіть про себе»* and notes why it often makes people freeze; it advises keeping the story interesting and concise (3–5 minutes), giving the main facts clearly and concisely, being sincere, and notes that a speaker who does not know where to start can list their strengths (*«для початку можна просто скласти список своїх переваг»*). *Tasks:* read the text and formulate 2–3 questions for classmates (ex. 403), and listen to a self-introduction by the Ukrainian poet Василь Симоненко in the electronic supplement (ex. 405).
+2. **Авраменко 6, § 3, p. 8.** Models everyday dialogue building (*Складання діалогів відповідно до ситуації спілкування*) with an explicit bank of etiquette formulas grouped under greeting, introduction and offering help (*вітання, знайомство, допомога*). *Tasks:* in three groups, compose and act out a 5–6 turn dialogue using the etiquette formulas (ex. 1 — sports club, summer camp, helping an elderly person); separately, in pairs, act out a communication-safety scenario (ex. 2).
+3. **Заболотний 8, p. 232 (section p. 236).** Guides pupils to write a 5–6 sentence personal narrative on *«Мої вподобання»* or *«Світ моїх захоплень»*, thinking through the sequence of ideas (optionally from a plan, *«можна скласти план»*) with an engaging opening and closing.
 4. **ULP 1-10 and ULP 1-36–1-39.** Combines two capstone formats: first a personal monologue with seven questions (ULP 1-10), then four real interviews (two informal *ти*, two formal *ви*) built on one recurring question frame — name, home city, study or work, family, free time, travel, languages — with the questions shown *before* listening so the learner knows what to listen for.
 5. **PodorozhiUA 14.1 and 14.5.** Opens with personal sentence starters (*Привіт! Мене звати… Я люблю… Я не люблю…*), then a gap-fill dialogue where friends introduce a newcomer (country, city, university, job, plans) and check it by ear, followed by asking and answering personal-information questions.
-6. **Standard, A1 lines 421–435; A2 lines 971–1003.** Sets the capstone speaking outcome: tell a short story about yourself, your family, hobby, work or study, home, city and country, and carry a simple conversation of 4–6 turns (A1) up to 8–10 turns (A2).
+6. **Standard, A1 lines 422–435; A2 lines 972–1002.** Sets the capstone speaking outcome: tell a short story about yourself, your family, hobby, work or study, home, city and country, and carry a simple conversation of 4–6 turns (A1) up to 8–10 turns (A2).
 
 **For our lesson:** a six-part “story frame” (name & origin · country & city · family & friends · work/study & day · one past memory · plans & why I learn Ukrainian). First the learner hears a short interview that covers all six parts, answers six gist questions, and then builds their own spoken and written story using the same six prompts. *Picture idea:* six small photo cards laid out like a passport-and-diary desk spread, one icon per topic.
 
@@ -398,27 +399,27 @@ First Anna Ohoiko’s free podcast episodes, then Wikimedia Commons single-word 
 | PodorozhiUA 14.1: friends introducing a newcomer (country, city, study, job, cinema) | <https://podorozhiua.com/14-1/> | CC BY-NC-ND 4.0 | 0:56 |
 | PodorozhiUA 14.5: personal information dialogue | <https://podorozhiua.com/14-5/> | CC BY-NC-ND 4.0 | 1:33 |
 
-Wikimedia Commons holds single words only; there is no open-licence A1+ biographical conversation there.
+My search on Wikimedia Commons turned up no open-licence A1+ biographical conversation (the four files above are single-word Shtooka recordings).
 
 ### 6. One fact of Ukrainian life
 
-People of Ukrainian origin live in communities around the world — by different estimates, **from 10 to over 20 million** outside Ukraine, with large historic communities in the United States, Canada, Poland, Brazil, Germany and other countries. The **Світови́й конгре́с украї́нців** (Ukrainian World Congress) unites Ukrainian communities in more than 80 countries.
-Source: Бойко, Географія, class 9, 2026, section p. 33 (printed pp. 30–31).
+People of Ukrainian origin live in communities around the world — by different estimates, **from 10 to over 20 million** outside Ukraine, with the largest western diaspora communities in the United States, Canada, Brazil, Poland and other European countries (Бойко 9, 2026). That 2026 textbook writes that the **Світови́й конгре́с украї́нців** (Ukrainian World Congress) unites Ukrainian communities in more than 80 countries; the Congress’s own site currently reports a network of Ukrainian communities in 85 countries, including member organizations in 52.
+Source: Бойко, Географія, class 9, 2026, p. 31 (section p. 33); Ukrainian World Congress (<https://www.ukrainianworldcongress.org/ua/>).
 
 ## How this pack was checked
 
-- **Forms:** all 457 unique Ukrainian word forms in this file went through `verify_words` (ВЕСУМ). 453 matched directly; the only 4 misses are two textbook author surnames (*Гільберг*, *Тарасенкова*), the single vowel letter *и* cited in a pronunciation note, and the hyphenated textbook compound *твору-опису* (both parts are attested in ВЕСУМ).
-- **Words of the lessons:** all 33 new words (17 in lesson 112, 16 in lesson 113; none in review lesson 114) match `plans/a1-course/words.tsv` and were re-checked in ВЕСУМ, PULS, Russian-shadow suspicion (`vet_vocabulary` — 0 flags), ULIF (`query_ulif_records`) and `verify_stresses`.
-- **Meanings of the words:** every cited dictionary entry was opened directly. Across the 33 new words: 1 definition comes from the official СУМ-20 (`бага́тий`), 1 from ULIF alone (`держа́ва`), 2 from ULIF confirmed in СУМ-20 (copy) (`батьківщи́на`, `схо́жий`), 1 from ULIF short gloss + ВТС (`дру́жба`), 24 from the slovnyk.me copy of СУМ-20 (four of them via the cross-referenced entry: *розташовуватися*, *уважати*, *розказувати*, *успішний*), and 4 from ВТС (one via the cross-referenced entry *змінюватися*).
-- **Stress in sentences:** every multi-syllable word in all 60 sentences and 6 dialogues was checked with `verify_stresses` and ULIF paradigm tables (`query_ulif_records`), with sentence-level pronoun stress after prepositions (*у ме́не, для ме́не, до те́бе, в те́бе, про се́бе*) versus standalone (*підтри́муєш мене́, цього́ ро́ку*) checked against Авраменко 6 (§ 102, p. 200) and the orthoepic dictionary (*місяці́в, до се́бе, батьківщи́на*).
-- **Sentences and dialogues:** 60 single sentences (4 marked A, 56 marked B) and 6 dialogues (731 Ukrainian word tokens total) passed `check_text` (VESUM, Russian-shadow, UA-GEC) with zero problems. Every word in every sentence and dialogue belongs to lessons 1–113 of `words.tsv` (and ≤ the lesson’s own number), except names of people and places. The B sentences and dialogues were written for this pack and have not yet had an independent Ukrainian review.
+- **Forms:** all 494 unique normalized Ukrainian word forms in this file went through `verify_words` (ВЕСУМ). Normalization stripped combining stress marks, normalized apostrophes and in-word hyphens, lowercased non-proper sentence/heading-initial words, kept proper nouns as written, and excluded URLs, `File:Uk-*.ogg` filenames and dictionary acronyms (`ВЕСУМ`, `ВТС`, `СУМ`). Raw result: 487/494 matched directly; the 7 raw misses are three surnames (*Гільберг*, *Тарасенкова*, *Раптова*), the single vowel letter *и* cited in a pronunciation note, and three hyphenated compounds (*твору-опису*, *Мати-Україно*, *число-буква-число*), every constituent part of which matched in a follow-up `verify_words` check.
+- **Words of the lessons:** all 33 new words (17 in lesson 112, 16 in lesson 113; none in review lesson 114) match `plans/a1-course/words.tsv` and were checked in ВЕСУМ, PULS, Russian-shadow suspicion (`vet_vocabulary` — 0 flags), ULIF (`query_ulif_records`) and `verify_stresses`.
+- **Meanings of the words:** every cited dictionary entry was opened directly. Across the 33 new words: 1 definition comes from the official СУМ-20 (`бага́тий`), 1 from ULIF alone (`держа́ва`), 3 from ULIF confirmed in СУМ-20 (copy) (`батьківщи́на`, `схо́жий`, and `вважа́ти` via cross-referenced *уважати*), 1 from ULIF short gloss + ВТС (`дру́жба`), 23 from the slovnyk.me copy of СУМ-20 (three of them via cross-referenced entries: *розташовуватися*, *розказувати*, *успішний*), and 4 from ВТС (one via cross-referenced *змінюватися*).
+- **Stress in sentences:** every multi-syllable word in all 60 sentences and 6 dialogues was checked with `verify_stresses` and ULIF paradigm tables (`query_ulif_records`), with sentence-level pronoun stress after prepositions (*у ме́не, для ме́не, до те́бе, в те́бе*, and this pack’s choice *про се́бе* — kept open below) versus standalone (*підтри́муєш мене́, цього́ ро́ку*) checked against Авраменко 6 (§ 102, p. 200) and the orthoepic dictionary (*місяці́в, до се́бе, батьківщи́на*).
+- **Sentences and dialogues:** 60 single sentences (3 marked A, 57 marked B) and 6 dialogues (100 unaccented sample rows, 731 Ukrainian word tokens, 368 unique forms) went through `check_text` (ВЕСУМ, stress, Russian-shadow, UA-GEC). Raw result: 1 ВЕСУМ miss for sentence-initial capitalized *Обіймаю* (resolved: lowercase *обіймаю* matched ВЕСУМ and ULIF gives *обійма́ю*), 0 Russian-shadow problems, 0 UA-GEC errors (3 single-context suspicions on *велике*, *отримала*, *час*, none applicable in context), and 33 multi-reading stress forms resolved in context via ULIF paradigm tables. Every word in every sentence and dialogue belongs to lessons 1–113 of `words.tsv` (and ≤ the lesson’s own number), except names of people and places. The B sentences and dialogues were written for this pack and were checked in review.
 - **Recordings:** ULP and FMU titles, addresses and lengths come from Anna Ohoiko’s public Buzzsprout RSS feeds; Wikimedia Commons titles, addresses, licences and lengths come from the Commons API; PodorozhiUA `.ogg` lengths were measured with `ffprobe`. No audio file was listened to.
 - **Part 4** is the pack author’s teaching judgement, informed by the sources cited (including Правопис 2019 § 60, Авраменко 6 § 102, and Авраменко 7 p. 169).
 - **Not used:** СУМ-11 and sources in Russian; no comparison with Russian.
 
 ## Open questions
 
-1. **Stress of *про себе* in lesson 113 and 114.** After prepositions, Авраменко 6 (§ 102, p. 200) puts stress on the first syllable (*до се́бе, на се́бе*), while in *про себе* ("about oneself") speakers use both *про се́бе* and *про себе́* (СУМ-20 copy marks *про се́бе* for "silently / to oneself" and *нагада́ти про себе́* for "about oneself"). Confirm which stress the course wants in *Розкажи́ про се́бе / себе́*.
+1. **Stress of *про себе* in lessons 113 and 114.** Open: no source consulted resolves whether *Розкажи́ про себе* takes *про се́бе* or *про себе́* (Авраменко 6 § 102 p. 200 gives «до мене — мене, до тебе — тебе, на себе — себе», while СУМ-20 (copy) distinguishes *Про се́бе* “silently / to oneself” from *Нага́дувати / нагада́ти про себе́*); this pack uses *про се́бе* under § 102 pending a course decision. <!-- VERIFY -->
 2. **Missing pair *по-друге*.** Lesson 113 introduces *по-пе́рше* ("firstly") to understand, but *по-друге* is not in `words.tsv`. Add *по-друге* to understand, or pair *по-пе́рше* with *а по́тім* / *а ще*?
 3. **Ready-made A2 constructions in Unit 14.** *Пиша́тися* + instrumental, *діли́тися* + instrumental, *кі́лька* + genitive plural, *відрізня́тися від* + genitive, and *сумува́ти за* + instrumental appear naturally with Unit 14’s vocabulary. Keep them as set phrases here with full paradigms deferred to A2?
 4. **Missing Commons word audio and Shtooka *и* check.** Two of the 33 new words (*розташо́ваний*, *успі́шно*) have no Wikimedia Commons audio, and the other 31 are Shtooka recordings by Галя Раптова, whose stressed *и* needs checking with `scripts/a1_course/vowels.py` (preferring Anna Ohoiko or our own voice where it fails).
