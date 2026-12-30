@@ -481,7 +481,7 @@ In row 209 (e44d8ae8 → 2e6f0946), «На допомогу Яковлєву п�
 
 ## Teacher readings of edition 0.9
 
-Gemini 4 Neon read five successive texts. The [teacher record](../../teacher-reads/bio/kost-hordiyenko.json) pairs the second reading, which required a correction in paragraph 22, with the fifth, which covers the current text. The first two readings shared a plan. The first, third and fourth answers below retain the fingerprints and plan digests of the texts the teacher saw.
+Gemini 4 Neon read six successive texts. The [teacher record](../../teacher-reads/bio/kost-hordiyenko.json) keeps the second reading, which required a correction in paragraph 22, and the fifth and sixth readings. The sixth covers the current text. The first two readings shared a plan. The first, third and fourth answers below retain the fingerprints and plan digests of the texts the teacher saw.
 
 | Reading | Text | Finished in UTC | Result |
 | --- | --- | --- | --- |
@@ -490,6 +490,7 @@ Gemini 4 Neon read five successive texts. The [teacher record](../../teacher-rea
 | hist20-teach3-kost | 984e82d588 | 2026-12-30T06:41:51Z | No required points. This reading preceded the correction to paragraph 31. |
 | hist20-teach4-kost | 5afe143358 | 2026-12-30T09:19:32Z | No required points on the text after the correction to paragraph 31. |
 | hist20-teach5-kost | 2a5c67e7d0 | 2026-12-30T11:27:51Z | No required points after the change to «Сучасники» and the note to paragraph 30. |
+| hist20-teach6-kost | 575aeb9105 | 2026-12-30T12:58:38Z | No required points after the change to the nested quotation marks in the collection title. |
 
 ### hist20-teach-kost
 
@@ -511,7 +512,7 @@ Gemini 4 Neon read five successive texts. The [teacher record](../../teacher-rea
 
 ## Source comparisons for edition 0.9
 
-The [source record](../../../site/src/data/source-checks/bio/kost-hordiyenko.json) groups the six parts and the 11 answers from hist20-rc9-kost into one reading of all 936 distinct statements at 4510c4db95. The table names each run and the IDs found only on earlier texts. A change to a neighbouring sentence can change an ID even when the words stay the same.
+The [source record](../../../site/src/data/source-checks/bio/kost-hordiyenko.json) groups the six parts and the 11 answers from hist20-rc9-kost into one reading of all 936 distinct statements at 4510c4db95. The table lists the IDs already absent at 2a5c67e7d0. The three IDs replaced since then are listed below. A change to a neighbouring sentence can change an ID even when the words stay the same.
 
 | Run | Text | Finished in UTC | Answers | IDs absent from 2a5c67e7d0 |
 | --- | --- | --- | ---: | --- |
@@ -529,7 +530,10 @@ The [source record](../../../site/src/data/source-checks/bio/kost-hordiyenko.jso
 | hist20-rc4-kost6 | 5afe143358 | 2026-12-30T09:14:16Z | 5 | — |
 | hist20-rc9-kost | 4510c4db95 | 2026-12-30T10:09:16Z | 11 | f045dd66 e44d8ae8 1b5b0baa 00928414 |
 | hist20-rc5-kost7 | 2a5c67e7d0 | 2026-12-30T11:22:20Z | 6 | — |
+| hist20-rc6-kost8 | 575aeb9105 | 2026-12-30T12:45:00Z | 3 | — |
 
-The last comparison covers both placements of 57d61634. It also covers the revised note to paragraph 30 (f045dd66 → fcf9e615) and «Сучасники». The earlier comparison hist20-rc4-kost6 covers the corrected first sentence of paragraph 31 (e44d8ae8 → 2e6f0946).
+At 575aeb9105, hist20-rc6-kost8 found no claim in the heading (2e6192cb → 9ce47f55) and confirmed the collection title (5edb05c9 → 9a1db586) and editors (75735df4 → f7dd0404).
+
+The comparison hist20-rc5-kost7 covers both placements of 57d61634. It also covers the revised note to paragraph 30 (f045dd66 → fcf9e615) and «Сучасники». The earlier comparison hist20-rc4-kost6 covers the corrected first sentence of paragraph 31 (e44d8ae8 → 2e6f0946).
 
 For 7e5d8d32 and 4e180bb8, the series lead measured the public recordings with ffprobe on 30 December 2026. Rounded to whole seconds, `hr-hh-21-08-17_holovatyi.mp3` runs for 2,193 seconds (36:33) and `hr_rankova-hvylya-17-06-28_alforov.mp3` for 1,418 seconds (23:38). These agree with hist20-rc8-kost. The map credit (f2f64733) reads «Береги й русла річок — Natural Earth.»
