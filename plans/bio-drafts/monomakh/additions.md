@@ -335,3 +335,11 @@
 | Нерозв’язані питання | Міст через Дніпро. Де він стояв? | [Махновець, с. 175](http://litopys.org.ua/litop/lit13.htm) «Того ж року Володимир спорудив міст через Дніпро». |
 | Двоє в річці | НПЛ — Новгородський перший літопис. | [Вілкул, с. 53–54](https://nasu-periodicals.org.ua/index.php/uhj/article/download/24627/21552/42327) «Новгородський Перший Літопис (далі НПЛ)», «НПЛ взагалі не згадує Володимира серед учасників битви». |
 | Карти | Дані для карт. Річки показано схематично. Русел XI століття ми не відтворюємо. | [Natural Earth, Rivers + lake centerlines, About](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) «All rivers received manual smoothing and position adjustments». [OpenStreetMap, Copyright and License](https://www.openstreetmap.org/copyright) «OpenStreetMap is open data, licensed under the Open Data Commons Open Database License (ODbL)». Межі реконструкції стосуються чотирьох карт цієї сторінки. |
+
+## Автори енциклопедичних статей, 30 грудня 2026 року
+
+Цей рядок замінює слова про «Берестове» і «Спаса на Берестові церква» в рядку «sources 1 body 1» вище.
+
+| Місце | Слова на сторінці | Джерело й уривок |
+| --- | --- | --- |
+| Джерела, перелік статей; «До місць», Берестове | Івакін, «Берестове» (т. 1, с. 235–236). | [ЕІУ, т. 1, 2003, с. 235](https://archive.org/details/eiu01/page/n234/mode/1up) «БЕРЕСТОВЕ — князівське село, позаміська резиденція вел. князів київ.», [с. 236](https://archive.org/details/eiu01/page/n235/mode/1up), підпис під статтею: «Г.Ю. Івакін.» [ЕІУ, т. 9, 2012, с. 741](https://archive.org/details/9_2012/page/n740/mode/1up) «СПАСА НА БЕРЕСТОВІ ЦЕРКВА — див. Берестове.» |
