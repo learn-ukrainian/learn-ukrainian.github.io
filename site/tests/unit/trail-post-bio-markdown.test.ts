@@ -2,7 +2,11 @@
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import { Window } from 'happy-dom';
 import { expect, test } from 'vitest';
+import PersonPage from '../../src/pages/bio/[person].astro';
 import { loadPublished } from '../../src/trail-post/bio/catalog';
 import {
   SITE_ORIGIN,
@@ -33,6 +37,72 @@ function readAllEntries() {
 function joinPassages(parts: (string | { word: number; label: string })[]) {
   return parts.map((part) => (typeof part === 'string' ? part : part.label)).join('');
 }
+
+test.each(['Люди в цій історії', undefined])(
+  'the people list and navigation use heading %s while HTML and Markdown preserve authored sources',
+  async (heading) => {
+    const expected = heading ?? 'Рідні й близькі';
+    const sourceTitle = 'Рідні й близькі';
+    const sourceLink = 'Люди · Рідні й близькі';
+    const citation = '«Рідні й близькі», п. 3';
+    const entry = JSON.parse(
+      readFileSync(join(ENTRIES_DIR, 'danylo-romanovych/entry.json'), 'utf8'),
+    );
+    const story = storySchema.parse({
+      ...entry,
+      family: { list: ['Іван Мазепа'], ...(heading && { heading }) },
+      sources: [
+        ...entry.sources,
+        {
+          id: 'people',
+          title: sourceTitle,
+          body: [
+            `<h3><a href="#family">${sourceLink}</a></h3>`,
+            `<h4>${sourceTitle}</h4>`,
+            `<p>${citation}</p>`,
+          ],
+        },
+      ],
+    });
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(PersonPage as AstroComponentFactory, {
+      props: { story },
+    });
+    const md = renderBiographyMarkdown(story, 'example');
+    const window = new Window();
+    try {
+      const doc = window.document;
+      doc.write(html);
+      for (const [selector, label] of [
+        ['#family > summary', expected],
+        ['header a[href="#family"]', expected],
+        ['#index a[href="#family"]', expected],
+        ['#sources #people > summary', sourceTitle],
+        ['#sources #people a[href="#family"]', sourceLink],
+      ]) {
+        const element = doc.querySelector(selector);
+        expect(element?.textContent, selector).toBe(label);
+        expect(element, selector).toHaveAccessibleName(label);
+      }
+      expect(doc.querySelector('#people h4')?.textContent).toBe(sourceTitle);
+      expect(doc.querySelector('#people p')?.textContent).toBe(citation);
+      expect(md).toContain(`\n## ${expected}\n`);
+      expect(md).toContain(`\n### ${sourceTitle}\n`);
+      expect(md).toContain(`\n##### ${sourceLink}\n`);
+      expect(md).toContain(`\n###### ${sourceTitle}\n`);
+      expect(md).toContain(citation);
+    } finally {
+      await window.close();
+    }
+  },
+);
+
+test.each([
+  { list: ['Іван Мазепа'], heading: '  ' },
+  { beside: [{ name: 'Іван Мазепа', note: '' }], heading: 'Люди' },
+])('rejects a blank or listless heading in %j', (family) => {
+  expect(storySchema.shape.family.safeParse(family).success).toBe(false);
+});
 
 test('published biography markdown twins match entry.json across story, glossary, and sources without raw HTML leaks (defect class: published_bio_markdown_drops_story_glossary_sources_or_leaks_html)', async () => {
   const published = loadPublished();
