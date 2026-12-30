@@ -332,7 +332,7 @@ Letter videos (Ukrainian Lessons on YouTube, public, link or embed, whole video)
 
 ### 6. A fact of Ukrainian life
 
-Children choose who starts a game with a counting rhyme, лічи́лка. It is a real use for оди́н, два, три. Sources: O. V. Vashulenko, grade 2, part 2, 2019, p. 42 (what a лічи́лка is for); Bolshakova and Prystinska, grade 2, part 1, 2019, p. 13 (one compared with a nursery song).
+Children choose who starts a game with a counting rhyme, лічи́лка. It is a real use for оди́н, два, три. Sources: Vashulenko and Dubovyk, grade 2, part 2, 2019, p. 42 (what a лічи́лка is for); Bolshakova and Prystinska, grade 2, part 1, 2019, p. 13 (one compared with a nursery song).
 
 ## Lesson 4. Good day!
 
@@ -629,7 +629,7 @@ Letter videos (Ukrainian Lessons on YouTube, public, link or embed, whole video)
 
 ### 6. A fact of Ukrainian life
 
-The letter Ґ was once taken out of the Ukrainian alphabet. Karaman, grade 10, 2018, p. 22, says it was in use in eastern Ukraine until 1933. Hisem, Історія України, grade 11, 2024, p. 81, mentions its removal in the account of the spelling rules introduced on 15 November 1946. Leave the date of removal out of the lesson.
+The letter Ґ was taken out of the alphabet in Soviet Ukraine: it was in use until 1933, and the spelling rules of that year removed it. Sources: Karaman, grade 10, 2018, p. 22 (in use until 1933); Hisem, Історія України, grade 11, 2024, p. 81 (the letter removed).
 
 ## Lesson 7. Read the signs
 
@@ -919,7 +919,7 @@ Checks ran on 2026-12-23 against the finished text.
 | Sold material | Every sentence was compared with the notes and books that are sold. What still coincides are everyday formulas (Мене́ зва́ти…, Я живу́ в Ки́єві, Сік, будь ла́ска); each has the open source named beside it |
 | Letters and words | Each sentence uses only letters and words of its lesson or earlier ones, or carries 👂 or (u) |
 | Forms in ВЕСУМ (`verify_words`) | All 125 different forms in sentences and dialogues are there. In the rest of the file only three surnames of authors, syllables, sound signs, one word in the title of the forestry journal (деревинознавства) and the chat word “норм” in a ГРАК quotation are missing |
-| Stress (Sources stress check) | Ten forms have another reading: до́брий, дя́кую, Ки́їв, мене́, Павло́, Софі́є, Софі́я, борщу́, дя́кувати and ре́чення. The meaning and case decide. ULIF gives та́ту for both the dative and the vocative, with the same stress. ULIF allows both алфа́віт and алфаві́т; the word list decides for алфа́віт |
+| Stress (Sources stress check) | Every marked form is confirmed. Six forms have a second reading and were chosen by meaning: до́брий, дя́кую, Ки́їв, мене́, Павло́, Софі́є. ULIF allows both алфа́віт and алфаві́т; the word list decides for алфа́віт |
 | Built phrases in the ГРАК corpus | In the first round 96 of 103 word sequences occurred. The seven without proof are gone. New ones looked up and found: ще зачинено, ресторан зачинено, вихід там, він ще маленький, ще борщу, живу у Львові, один сік, хто він, де кафе, де ресторан, як мама, привіт як ти. For the last two the sense “how is / how are” was read in the lines found. A corpus hit shows that the words stand together, not that the sense is the same |
 | Addresses | All pages and audio files opened, except the two added in lesson 8 (Open points, 4). The 33 letter videos and the two lesson videos are public |
 

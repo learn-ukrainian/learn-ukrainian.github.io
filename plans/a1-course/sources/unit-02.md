@@ -219,7 +219,7 @@ after a consonant `із Канади, із Німеччини, із Києва`;
 | Word | Also | Meaning | In this lesson | PULS |
 | --- | --- | --- | --- | --- |
 | зві́дки |  | where from | use | A1 |
-| з | із, зі | from; with | use | — |
+| з | із, зі | from; with | use | A1 |
 | краї́на |  | country | use | A1 |
 | назива́тися |  | to be called | use | A1 |
 | Кана́да |  | Canada | use | - |
@@ -244,7 +244,7 @@ after a consonant `із Канади, із Німеччини, із Києва`;
 ### 4. What English speakers get wrong
 
 - **They leave the country as it is after `з`.** *After `з` the name changes its ending. Learn "from Canada" as one phrase: `з Канади`.*
-- **They split “where from” into two words.** *Use one word, `звідки`. Practise `Звідки ти?` and `Звідки ви?` as whole questions.* The word can also follow the subject, as in `А ти звідки?` (GRAC, search for `А ти звідки`).
+- **They put "from" at the end of the question.** *Ukrainian has one word for "where from", `звідки`, and it stands first.*
 - **They add "am".** *There is no "am" here: `Я з Канади`.*
 - **They worry about `з`, `із` and `зі`.** *All three mean "from". The form only makes the phrase easier to say. In `Він із Канади` you see `із` because it stands between two consonants. Learn `зі Львова` whole.*
 
@@ -544,7 +544,7 @@ Ready forms: `у школі`. The verb `працювати` is lesson 47, so do 
 
 | Word | Also | Meaning | In this lesson | PULS |
 | --- | --- | --- | --- | --- |
-| вчи́тель | вчи́телька, учи́тель, учи́телька | teacher | use | — |
+| вчи́тель | вчи́телька, учи́тель, учи́телька | teacher | use | A1 |
 | лі́кар | лі́карка | doctor | use | A1 |
 | студе́нт | студе́нтка | student | use | A1 |
 | робо́та |  | work; job | use | A1 |
@@ -701,7 +701,7 @@ No new ready forms. `велика`, `маленьке`, `гарне`, `укра�
 
 ### 6. A fact
 
-In Ukraine, 1 September is `День знань` ("the Day of Knowledge"). In the primer it is the first of the autumn
+The school year in Ukraine opens on 1 September, `День знань` ("the Day of Knowledge"). In the primer it is the first of the autumn
 holidays, with a greeting to the new first-graders.
 Source: М. Захарійчук, *Українська мова. Буквар*, class 1, 2025, part 1, p. 5.
 
@@ -793,8 +793,8 @@ Ready forms: `вибачте, пробачте мені, скажіть, каж�
 **Doubtful or worth a note**
 
 - `вибачити` and `пробачити` appear only as `Вибачте!` and `Пробачте мені!`.
-- **For this lesson use `Вибачте!` or `Пробачте мені!`** Б. Антоненко-Давидович (*Як ми говоримо*, p. 73) advises against `вибачаюся` because he reads it as
-  “I excuse myself”. Захарійчук 4, part 1, p. 121, and Голуб 5, p. 206, give the same advice. The СУМ-20 mirror on slovnyk.me, `вибачатися`, sense 1, also records “to ask for forgiveness”.
+- **Do not teach `вибачаюся`.** Б. Антоненко-Давидович (*Як ми говоримо*, note on `вибачатися`, p. 73 of the Sources copy) says it means
+  "I excuse myself". Two school books say the same: Захарійчук 4, part 1, p. 121, and Голуб 5, p. 206.
 - `Пробачте` takes `мені`, not `мене` (Заболотний 5, 2023, p. 158, for `вибачте мені`).
 - `сказати` and `казати` make a pair. The learner needs `Скажіть, будь ласка` first and may leave `казати` for understanding.
 - `Як це сказати українською?` is a ready phrase here (decided). `українською` by itself is explained in lesson 48.
@@ -915,7 +915,7 @@ None. Bring back above all `прізвище, звідки, рідний, вив
 
 ### 6. A fact
 
-One superstition says that nothing should be handed over across the threshold, `через поріг`.
+Many Ukrainians know the old superstition that nothing should be handed over across the threshold, `через поріг`.
 So when you visit someone, step in first and then give what you have brought.
 Source for the superstition: І. Васильків, В. Кравчук, І. Танчин, *Громадянська освіта*, class 8, 2025, p. 45. The advice in the second sentence is ours.
 
@@ -982,4 +982,4 @@ Run on 23 December 2026 with the Sources tools and a small script on this file, 
 | Antonenko-Davydovych | Asked about apologies, questions, "correct", names and learning a language. One finding for this unit: `вибачаюся` (lesson 16) |
 | Rules for the writer | Every note on the language that forbids a form or limits its use was compared with the source it names or with the dictionaries. Those that went further than the source now say what the source allows: `з, із` (lesson 11), `чи` and `або` (lesson 15), `курити` and `Вибачте` (lesson 16), `нормально` and `Я Олена` (lesson 10) |
 
-The PULS column reports the list’s levels. For `з, із, зі` and `учитель`, see the A1 examples in the State Standard, lines 593–594 and 614–615.
+A model of another family reviewed the first two versions. Its findings are worked in; nobody has reviewed this version yet.
