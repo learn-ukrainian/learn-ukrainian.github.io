@@ -6,7 +6,7 @@ Use these notes to write unit 4. Each lesson has the same six parts: how Ukraini
 
 - **Pages.** School books are cited by the page of the PDF. The printed page follows in square brackets where it differs. PDF pages are those of the project's library copy and can shift by one in another copy (they do in the copy of «Буквар», part 2, on e-gramota.com.ua), so go by the printed page.
 - **Method.** Part 1 describes what a book or teacher does. No exercise is copied. For school books the "typical task" is the book's own. For the podcast and «Добра форма» it is our suggestion, because they were read as text. The picture ideas are suggestions too.
-- **Sentences.** The last column shows what each sentence rests on. "GRAC" means that the pattern was found in the General Regionally Annotated Corpus of Ukrainian (ГРАК). The sentence itself is ours, built on that pattern. All 190 patterns were searched again on 23 December 2026 and all were found. The search shows short extracts without the title of the text, so "GRAC" proves that people use the pattern, not who wrote it. "Standard" is the State Standard 2024, level A1. "ULP" is Ukrainian Lessons Podcast and "FMU" is 5 Minute Ukrainian, both by Anna Ohoiko.
+- **Sentences.** The last column shows what each sentence rests on. "GRAC" means that the pattern was found in the General Regionally Annotated Corpus of Ukrainian (ГРАК). Unless a quotation is credited, the sentence is ours, built on that pattern. 190 numbered rows cite GRAC. The search terms are given beside the sentences. The search shows short extracts without the title of the text, so "GRAC" proves that people use the pattern, not who wrote it. "Standard" is the State Standard 2024, level A1. "ULP" is Ukrainian Lessons Podcast and "FMU" is 5 Minute Ukrainian, both by Anna Ohoiko.
 - **Stress.** In the sentences, dialogues and word lists every word of two or more syllables carries its stress mark. The source is ULIF (Словники України).
 - **Words.** The word lists come from the A1 course word list. "Use" means the learner says the word. "Understand" means the learner only recognises it. "Level" is the level in the PULS vocabulary list.
 - **Meaning.** The column "Meaning from" names the dictionary: ULIF where it gives a short meaning, then СУМ-20 (read in the slovnyk.me copy), then ВТС (Великий тлумачний словник).
@@ -25,7 +25,7 @@ Use these notes to write unit 4. Each lesson has the same six parts: how Ukraini
 | --- | --- | --- | --- |
 | Anna Ohoiko, ULP 1-11 | A whole café dialogue comes first, and the lesson notes ask for at least two listenings before the transcript. Then come *з молоком* and *без молока* as ready phrases, then the gender of each drink, then *кава → каву*. | Order one drink, then the same drink with a change | A counter with four drinks |
 | Anna Ohoiko, FMU 1-11 | One short dialogue from greeting to "Гарного вам дня!", with the barista's questions in their real order | Answer the barista's questions | A barista and a guest |
-| О. Wallo, «Добра форма», 2022, chapter 7.2 | The chapter opens with *біля* in text messages. *Без* comes late: in task 7 two friends talk over coffee (*Чорну. Без молока і без цукру.*), and the learner answers questions about the dialogue | Say how you take your coffee | Two cups, one with milk and one without |
+| О. Wallo, «Добра форма», 2022, chapter 7.2 | The chapter opens with *біля* in text messages. *Без* comes late: in task 7 two speakers talk over coffee (*Чо́рну. Без молока́ і без цу́кру.*), and the learner answers questions about the dialogue | Say how you take your coffee | Two cups, one with milk and one without |
 | Жаркова, «Я досліджую світ», 1 клас, 2024, part 1, p. 26 [23] | Polite words sorted by purpose (asking, saying goodbye), then which of them the child already knows, then use | Ask your neighbour politely for a ruler, then act out scenes from pictures | Children asking for something |
 
 **For the lesson:** dialogue first, then the polite request, then swap the drink. Keep *каву* and *воду* as ready phrases. The learner orders now and learns the rule in lesson 29.
@@ -123,7 +123,7 @@ Coffee has a long history in Ukraine. Anna Ohoiko says that historical documents
 | --- | --- | --- | --- |
 | Захарійчук, «Буквар», 1 клас, 2025, part 2, p. 74 [72] | A short tale: a hedgehog meets a sea hedgehog and is asked what it loves most. It names milk and says that it is sweet. | Read the text | Two hedgehogs, one of them from the sea |
 | Большакова, «Українська мова», 2 клас, 2019, part 1, p. 56 | First say what the children in the picture love doing, then write what you love, then add a reason | Write your own *Я люблю…* | Children with their hobbies |
-| О. Wallo, «Добра форма», 2022, chapter 15.1 | *Мені, йому, їй, тобі* first, in sentences about age. *Подобається* comes in task 4, a dialogue in which two friends disagree about film actors | Agree or disagree with *А мені…* | Two faces, one happy and one not |
+| О. Wallo, «Добра форма», 2022, chapter 15.1 | *Мені, йому, їй, тобі* first, in sentences about age. *Подобається* comes in task 4, a dialogue in which two speakers disagree about film actors | Agree or disagree with *А мені…* | Two faces, one happy and one not |
 | Anna Ohoiko, ULP 1-14 | The question *Тобі подобається…?* and its short answer, then *улюблений*, then *Я люблю* beside it | Ask and answer about favourites | A table of sweets |
 | Савченко, «Українська мова та читання», 4 клас, 2021, part 2, pp. 19 and 125 | A story first, then a choice of side with two openers, *Мені подобається…* and *Мені не подобається…* | Choose a side and give a reason | Two signs, one for each side |
 
@@ -138,7 +138,7 @@ Coffee has a long history in Ukraine. Anna Ohoiko says that historical documents
 | 3 | Я люблю́ чай, але́ не люблю́ ка́ву. | GRAC *але не люблю* |
 | 4 | Ти лю́биш шокола́д? | GRAC *любиш шоколад* |
 | 5 | Ма́ма лю́бить моро́зиво. | GRAC *любить морозиво* |
-| 6 | Та́то ду́же лю́бить соло́дке. | GRAC *любить солодке* |
+| 6 | Та́то ду́же лю́бить соло́дке. | «Добра форма», 7.2, task 5, CC BY-NC 4.0 |
 | 7 | Ді́ти лю́блять цуке́рки. | GRAC *діти люблять цукерки*, 1 example |
 | 8 | Мені́ подо́бається ваш торт. | GRAC *мені подобається ваш* |
 | 9 | Мені́ подо́бається твій торт. | GRAC *мені подобається твій* |
@@ -190,12 +190,12 @@ Patterns: ULP 1-14 (*Тобі подобається…? Так, дуже под
 | зо́всім | adverb | completely; зовсім не = not at all | understand | A2 | ВТС |
 | смак | noun m | taste | understand | A2 | СУМ-20 |
 
-**Watch:** *солодке* on its own means "sweet things": *Тато дуже любить солодке* (this sentence is from «Добра форма», chapter 7.2, task 5, CC BY-NC 4.0).
+**Watch:** *солодке* on its own means "sweet things": *Та́то ду́же лю́бить соло́дке* (this sentence is from «Добра форма», chapter 7.2, task 5, CC BY-NC 4.0).
 
 ### 4. What English speakers get wrong
 
 - They say *Я подобаюся торт*. **Teacher:** "The cake does the work: *Мені подобається торт* is word for word 'to me the cake is pleasing'. That is why it is *мені*, and why *торт* does not change."
-- They mix the two verbs. **Teacher:** "Both say what you like. In *Я люблю каву* you are the subject. In *Мені подобається кава* the coffee is the subject, so it stays *кава*." The State Standard lists both under one intention, saying what you like. "Always" against "this cup, now" is only one possible reading of such a pair, so do not teach it as a rule.
+- They mix the two verbs. **Teacher:** "Both say what you like. In *Я люблю каву* you are the subject. In *Мені подобається кава* the coffee is the subject, so it stays *кава*." The State Standard (2024, lines 472–473) lists both under one intention, saying what you like. "Always" against "this cup, now" is only one possible reading of such a pair, so do not teach it as a rule.
 - They put *не* at the end or add a helper verb. **Teacher:** "Put *не* right before the verb: *не люблю*, *не подобається*."
 
 ### 5. Free recordings
@@ -274,7 +274,7 @@ Patterns: ULP 1-14 (*Тобі подобається…? Так, дуже под
 — А ку́рку?\
 — Так, ку́рку їмо́.
 
-Patterns: ULP 2-48, Авраменко 2022, p. 49, FMU 1-15 (*піцу, воду* but *борщ*).
+Patterns: ULP 2-48 (*воду*) and FMU 1-15 (*піцу, воду*). For the endings see *Український правопис* 2019, §§ 71 and 84, and the ULIF forms of *піца, вода, борщ*.
 
 ### 3. New words
 
@@ -300,7 +300,7 @@ Patterns: ULP 2-48, Авраменко 2022, p. 49, FMU 1-15 (*піцу, вод�
 
 ### 4. What English speakers get wrong
 
-- They leave the food in the dictionary form: *Я їм риба*. **Teacher:** "One thing, a *вона* word in *-а* or *-я*, changes: *риба → рибу*, *картопля → картоплю*." The ending alone is not enough: the plurals *яблука* and *яйця* also end in *-а* and *-я* but stay the same (*Я їм яйця*).
+- They leave the food in the dictionary form: *Я їм риба*. **Teacher:** "One thing, a *вона* word in *-а* or *-я*, changes: *риба → рибу*, *картопля → картоплю*." See *Український правопис* 2019, § 71. The ending alone is not enough: the plurals *яблука* and *яйця* also end in *-а* and *-я* but stay the same (ULIF, accusative plural of *яблуко* and *яйце*).
 - They guess *я їсть* or *я їю*. **Teacher:** "*Їсти* is one of the few irregular verbs. Learn it by heart: *я їм, ти їси, він їсть*."
 - They look for "am eating" and "eat". **Teacher:** "One form does both jobs: *Я їм рибу* is 'I eat fish' and 'I am eating fish'."
 - They say *картоплі* for "potatoes" as a dish. **Teacher:** "*Картопля* is singular in Ukrainian: *Я люблю картоплю*."
@@ -408,7 +408,7 @@ Patterns: Захарійчук 2025, part 2, p. 82 (naming in the garden), Stand
 ### 4. What English speakers get wrong
 
 - They want a plural for onions, carrots, potatoes and grapes. **Teacher:** "Ukrainian sees these as one mass, like 'rice' in English: *цибуля, морква, картопля, виноград*."
-- They add *-и* to everything. **Teacher:** "Look at the last letter: *помідор – помідори*, *груша – груші*, *яблуко – яблука*." *Овоч* needs its own line: it ends in a consonant like *помідор*, but its plural is *овочі*.
+- They add *-и* to everything. **Teacher:** "Look at the last letter: *помідор – помідори*, *груша – груші*, *яблуко – яблука*." *Овоч* needs its own line: it ends in a consonant like *помідор*, but its plural is *овочі*. See the nominative plurals in ULIF.
 
 ### 5. Free recordings
 
@@ -509,7 +509,7 @@ Patterns: Істер 2025, p. 43 (*Скільки коштує…?*), FMU 1-11 a
 
 ### 4. What English speakers get wrong
 
-- They say *п'ять гривні*. **Teacher:** "One is *гривня*, two to four *гривні*, five to twenty *гривень*. Round prices take *гривень*." In a longer number the last word decides: *двадцять одна гривня, двадцять дві гривні, двадцять п'ять гривень* (rule: Авраменко, «Українська мова», 6 клас, 2023, p. 170). All the prices in this lesson take *гривень*.
+- They say *п'ять гривні*. **Teacher:** "One is *гривня*, two to four *гривні*, five to twenty *гривень*. Round prices take *гривень*." In a compound numeral the last part decides: *двадцять одна гривня, двадцять дві гривні, двадцять п'ять гривень* (rule: Авраменко, «Українська мова», 6 клас, 2023, p. 170; forms of *гривня* in ULIF). All the prices in this lesson take *гривень*.
 - They say *два гривні*. **Teacher:** "*Гривня* is a *вона* word, so it is *дві гривні*. With *кілограм*, a *він* word, it is *два кілограми*."
 - They get lost in the hundreds. **Teacher:** "Say *двісті*, *п'ятсот* and *тисяча*. When you hear another one, listen to the first part: *триста* has *три* in it, *сімсот* has *сім*."
 - They read every letter in *шістдесят*. **Teacher:** "In *шістдесят* and *п'ятдесят* the middle *т* is silent." The sources agree on that but write the rest differently: [ш′ісдес′а́т], [пйад:ес′а́т] in the lesson notes of ULP 1-09, [ш′іздес′а́т], [пйадес′а́т] in Караман, «Українська мова», 10 клас, 2018, p. 49. Let the learner copy a recording and show no transcription.
@@ -524,7 +524,7 @@ Patterns: Істер 2025, p. 43 (*Скільки коштує…?*), FMU 1-11 a
 
 ### 6. A fact of Ukrainian life
 
-The *гривня* has been the money of Ukraine since 1996. One hryvnia has 100 *копійок*, the sign is ₴ and the code is UAH. The name is old: in Kyivan Rus' a *гривня* was a bar of silver, and there were several types. The six-sided one is the Kyiv type and weighed about 160 grams. Do not write 200 grams for it. Жаркова's school book (p. 111) does, but the National Bank gives about 160 grams in its city guide and an average of 161–164 grams in its journal, where the types run from 160 to 205 grams. Sources: Жаркова, «Я досліджую світ», 4 клас, 2021, part 2, p. 111, for 1996, the sign and the code; National Bank of Ukraine, «Історія гривні вулицями Києва», p. 5; «Вісник НБУ», 1996, no. 2, pp. 78–79 (PDF p. 41); uk.wikipedia.org, «Гривня», for the 100 *копійок*.
+The *гривня* has been the money of Ukraine since 1996. One hryvnia has 100 *копійок*, the sign is ₴ and the code is UAH. The name is old: in Kyivan Rus' a *гривня* was a bar of silver, and there were several types. The six-sided Kyiv type averaged 161–164 grams according to the National Bank’s journal. Its range of 160 to 205 grams covers several types. Жаркова’s school book gives about 200 grams for the six-sided bar. Sources: Жаркова, «Я досліджую світ», 4 клас, 2021, part 2, p. 111, for 1996, the sign and the code; «Вісник НБУ», 1996, no. 2, pp. 78–79 (PDF p. 41); National Bank of Ukraine, [Talan, p. 9](https://talan.bank.gov.ua/uploads/navchalni_materialy/1_%D0%9F%D0%BE%D1%87%D0%A8%D0%BA_%D0%9A%D0%BE%D0%BD%D1%81%D0%BF%D0%B5%D0%BA%D1%82.pdf#page=9), for the 100 *копійок*.
 
 ## Lesson 32. At the market
 
@@ -700,12 +700,12 @@ Patterns: ULP 2-46 (*У вас є молоко? Це все? Ваша решта
 | пля́шка | noun f | bottle | use | A2 | СУМ-20 |
 | яйце́ | noun n | egg | use | A1 | СУМ-20 |
 | м'я́со | noun n | meat | use | A1 | ВТС |
-| сир | noun m | cheese; curd cheese | use | A1 | СУМ-20 |
-| ма́сло | noun n | butter | use | A1 | СУМ-20 |
+| сир | noun m | cheese; curd cheese | use | A1 | СУМ-20, senses 1–2 |
+| ма́сло | noun n | butter | use | A1 | СУМ-20, sense 1 |
 | смета́на | noun f | sour cream | use | A1 | СУМ-20 |
 | ковбаса́ | noun f | sausage | use | A1 | СУМ-20 |
 | літр | noun m | litre | use | A1 | СУМ-20 |
-| чек | noun m | receipt | use | A2 | ULIF |
+| чек | noun m | receipt | use | A2 | СУМ-20, *чек¹*, sense 2 |
 | ко́шик | noun m | basket | understand | A2 | СУМ-20 |
 | ка́са | noun f | cash desk; ticket office | understand | A1 | СУМ-20 |
 | олі́я | noun f | vegetable oil | understand | A2 | СУМ-20 |
@@ -713,12 +713,12 @@ Patterns: ULP 2-46 (*У вас є молоко? Це все? Ваша решта
 | проду́кт | noun m | food product | understand | A1 | СУМ-20 |
 | моло́чний | adjective | milk; dairy | understand | A2 | СУМ-20 |
 
-**Watch:** *сир* is both hard cheese and curd cheese, and its form after an amount is *си́ру*. *Пакет* is a carrier bag at the till and a carton of milk on the shelf. In a shop *масло* normally means butter, and liquid vegetable oil is *олія*. *Масло* has other senses too: ВТС also gives solid plant fats (coconut, cocoa) and mineral oils. The learner needs only butter.
+**Watch:** *сир* is both hard cheese and curd cheese (СУМ-20, senses 1–2). Its form after an amount is *си́ру* (ULIF). *Пакет* can be a bag at the till or a pack of milk (GRAC, *пакет потрібен*, *пакет молока*). Here *масло* means butter and *олія* means vegetable oil (СУМ-20, sense 1 of each). ВТС also lists solid plant fats such as coconut and cocoa butter under *масло*. СУМ-20, sense 2, gives mineral oils.
 
 ### 4. What English speakers get wrong
 
-- They say *пляшка вода*. **Teacher:** "After a pack or an amount the product changes: *пляшка води*, *літр молока*. Learn the two words together." Of the food and drink words in this unit only *какао* keeps its form.
-- They use *масло* for oil. **Teacher:** "In the shop *масло* is butter and *олія* is vegetable oil."
+- They say *пляшка вода*. **Teacher:** "After a pack or an amount the product changes: *пляшка води*, *літр молока*. Learn the two words together." *Какао* keeps its form (ULIF, genitive singular).
+- They use *масло* for oil. **Teacher:** "For these groceries use *масло* for butter and *олія* for vegetable oil." See СУМ-20, sense 1 of each.
 - They hear *решта* as "rest". **Teacher:** "At the till *решта* is your change."
 
 ### 5. Free recordings
@@ -730,7 +730,7 @@ Patterns: ULP 2-46 (*У вас є молоко? Це все? Ваша решта
 
 ### 6. A fact of Ukrainian life
 
-Eggs are often bought by the ten. The word is *десяток*. In FMU 1-49 the customer at the market says *Давайте один десяток*, and Anna Ohoiko explains that the word is very common for eggs. This is one teacher's account, not a rule for every shop. Source: FMU 1-49 (transcript). The learner needs only *десять яєць* in this lesson.
+In the FMU 1-49 market dialogue the customer asks the price of eggs and orders ten. The episode’s vocabulary list gives *десяток яєць* for ten eggs. The phrase also occurs in GRAC. Teach *десять яєць* here.
 
 ## Lesson 34. Breakfast, lunch, dinner
 
@@ -830,7 +830,7 @@ Patterns: ULP 1-13 (*Що на обід? Дуже смачно*), Большак
 
 ### 6. A fact of Ukrainian life
 
-*Сирники* are small pancakes made of curd cheese, flour and eggs and fried in a pan. They are eaten with sour cream, honey or jam, for breakfast or as a dessert. The name comes from *сир*. Sources: uk.wikipedia.org, «Сирники»; ULP 2-49, where Anna Ohoiko says that she often makes them for breakfast.
+*Сирники* are small pancakes made of curd cheese, flour and eggs and fried in a pan. They are eaten with sour cream, honey or jam, for breakfast or as a dessert. The name comes from *сир*. Sources: uk.wikipedia.org, «Сирники»; ULP 2-49, whose episode outline describes them as a breakfast dish and a dessert.
 
 ## Lesson 35. In a café
 
@@ -933,7 +933,7 @@ Patterns: FMU 1-16 and 1-17 (order and bill), ULP 1-12 (*Можна заплат
 
 ### 6. A fact of Ukrainian life
 
-Since 16 January 2021 cafés, shops and other services must serve customers in Ukrainian, and menus and price tags must be in Ukrainian too. Staff may serve a customer in another language only if the customer asks and the language suits both sides. Menus and price tags may repeat the information in other languages. So the learner can expect to be greeted in Ukrainian. Source: Cabinet of Ministers of Ukraine, kmu.gov.ua, «Тарас Кремінь пояснив, яких сфер стосується перехід на українську з 16 січня 2021 року» (Article 30 of the law on the state language).
+Since 16 January 2021 cafés, shops and other services must serve customers in Ukrainian, and menus and price tags must be in Ukrainian too. Staff may serve a customer in another language only if the customer asks and the language suits both sides. Menus and price tags may repeat the information in other languages. Source: Cabinet of Ministers of Ukraine, kmu.gov.ua, «Тарас Кремінь пояснив, яких сфер стосується перехід на українську з 16 січня 2021 року» (Article 30 of the law on the state language).
 
 ## Lesson 36. Review: lunch with friends
 
@@ -993,7 +993,7 @@ None. All words come from lessons 1–35. Check these forms once more: *каву
 
 ### 4. What English speakers get wrong
 
-- They forget the *-у* when the order gets long. **Teacher:** "On your order each single *вона* word in *-а* or *-я* changes: *каву, піцу, воду*. Check each one." *Сіль* is also a *вона* word, but it has no *-а* or *-я* and stays *сіль* (lesson 34).
+- They forget the *-у* when the order gets long. **Teacher:** "On your order the singular *вона* words in *-а* or *-я* change: *каву, піцу, воду*. Check each one." *Сіль* is also a *вона* word, but it has no *-а* or *-я* and stays *сіль* (lesson 34). See *Український правопис* 2019, §§ 71 and 95, and ULIF, accusative singular.
 - They count dishes with the singular. **Teacher:** "Two soups are *два борщі*: after *два, три, чотири* use the plural."
 
 ### 5. Free recordings
@@ -1011,9 +1011,9 @@ On 1 July 2022 UNESCO put the culture of cooking Ukrainian borscht on its List o
 ## What to check before you use this
 
 - **Numbers in lesson 31.** The accepted outline teaches 60–100, then 200, 500 and 1,000. The word list marks all the hundreds as "use". The notes follow the outline, so the status of 300, 400, 600, 700, 800 and 900 in the word list needs a decision.
-- **Recordings.** Nobody has listened to them, and no time marks inside an episode are given.
-- **Podcast method.** The podcast rows rest on transcripts and lesson notes, not on listening. The transcripts were made by a machine and contain mistakes.
+- **Recordings.** Open question: which passages should the writer use after listening?
+- **Podcast method.** The descriptions draw on transcripts, lesson notes and the publishers’ episode outlines.
 - **Corpus.** GRAC shows that a pattern is used. It does not show that the pattern suits a beginner. A pattern marked "1 example" is thinly attested. No text titles were recorded, so do not name an author for a pattern.
-- **Facts told by one source.** The hetmans' coffee (lesson 27) and the ten eggs (lesson 33) rest on the podcast alone.
+- **Coffee.** The account of the hetmans’ gifts and their taste for coffee in lesson 27 comes from ULP 5-184.
 - **Cutlery.** See the doubtful phrase in lesson 35.
 - **Name.** ULIF gives the stress *Марко́*. Use the same stress in every unit.
