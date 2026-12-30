@@ -46,6 +46,7 @@ export const own = {
   'mene-zvaty-anna': ohoiko('Мене́ зва́ти А́нна.', 'My name is Anna.', 'episode3/'),
   dobryi: ohoiko('до́брий', 'good, kind', 'adjectives-and-adverbs/'),
   dobre: ohoiko('до́бре', 'well, fine', 'adjectives-and-adverbs/'),
+  kholodno: ohoiko('хо́лодно', 'it’s cold', 'adjectives-and-adverbs/'),
   litera: line('Leda', 'лі́тера', 'letter'),
   zvuk: line('Leda', 'звук', 'sound'),
   i: line('Leda', 'і', 'and'),
@@ -59,8 +60,6 @@ export const own = {
   los: line('Leda', 'лось', 'elk'),
   pan: line('Leda', 'пан', 'gentleman'),
   kin: line('Leda', 'кінь', 'horse'),
-  holod: line('Leda', 'го́лод', 'hunger'),
-  kholod: line('Leda', 'хо́лод', 'cold'),
   plid: line('Leda', 'плід', 'fruit'),
   plit: line('Leda', 'пліт', 'raft'),
   mariia: line('Leda', 'Марі́я', 'Mariia'),
@@ -186,11 +185,14 @@ const pair = (key: Pictured, options: Pictured[], extra: Extra, question: string
   });
 const whichPicture = (n: number, key: Pictured, ...options: Pictured[]) => pair(key, options, hear(key, `word ${n}`), 'Which picture matches the word?');
 const WHY: Partial<Record<Key, string>> = {
-  holod: 'го́лод, “hunger”, begins with a voiced г.', kholod: 'хо́лод, “cold”, begins with a voiceless х.',
+  holub: 'го́луб, “pigeon”, begins with a voiced г.', kholodno: 'хо́лодно, “it’s cold”, begins with a voiceless х.',
   plid: 'плід, “fruit”, ends in a voiced д.', plit: 'пліт, “raft”, ends in a voiceless т.',
 };
 const whichWord = (n: number, key: Key, ...options: Key[]) =>
   ask('Which word do you hear?', options.map((option) => [recordings[option].uk, option === key, WHY[option]!]), said(key), hear(key, `word ${n}`));
+// Two words that begin with Г and Х and end differently: only the first letter is a fair question.
+const whichLetter = (n: number, key: 'holub' | 'kholodno') =>
+  ask('Which letter does the word begin with?', [['Г', 'holub'], ['Х', 'kholodno']].map(([letter, word]) => [letter, word === key, WHY[key]!]), said(key), hear(key, `word ${n}`));
 const last = (sentence: string, answer: 'ь' | '–', key: Key, letter: string): FillInQuestionProps => ({
   sentence, answer, options: ['ь', '–'], mode: 'orthography', sound: sound(key),
   explanation: `${recordings[key].uk}, “${recordings[key].en}”, ends in a ${answer === 'ь' ? 'soft' : 'hard'} ${letter}.`,
@@ -230,7 +232,7 @@ export const exercises = {
   lastSound: (() => {
     const groups: Record<string, [Key, string][]> = {
       Voiced: [['khlib', 'хліб, “bread”, ends in a voiced б.'], ['zub', 'зуб, “tooth”, ends in a voiced б.'],
-        ['druh', 'друг, “friend”, ends in a voiced г.'], ['kholod', 'хо́лод, “cold”, ends in a voiced д.']],
+        ['druh', 'друг, “friend”, ends in a voiced г.'], ['plid', 'плід, “fruit”, ends in a voiced д.']],
       Voiceless: [['sup', 'суп, “soup”, ends in a voiceless п.'], ['kit', 'кіт, “cat”, ends in a voiceless т.'],
         ['rys', 'рис, “rice”, ends in a voiceless с.'], ['plit', 'пліт, “raft”, ends in a voiceless т.']],
     };
@@ -240,8 +242,8 @@ export const exercises = {
     };
   })(),
   whichOne: [
-    whichWord(1, 'kholod', 'holod', 'kholod'), whichWord(2, 'plid', 'plid', 'plit'),
-    whichWord(3, 'holod', 'holod', 'kholod'), whichWord(4, 'plit', 'plid', 'plit'),
+    whichLetter(1, 'kholodno'), whichWord(2, 'plid', 'plid', 'plit'),
+    whichLetter(3, 'holub'), whichWord(4, 'plit', 'plid', 'plit'),
   ],
   writeGuide: { letters: letterGuides('Г', 'З', 'Б', 'Й', 'Я', 'Ь'), words: ['хліб', 'магазин', 'добрий'] },
   write: {
@@ -328,7 +330,7 @@ export const words = {
   use: cards('ya', 'i', 'den', 'dobryi', 'khlib', 'dobre', 'mahazyn-leda', 'druh'),
   usePhrases: cards('dobryi-den', 'do-pobachennia'),
   recognise: cards('yak', 'os', 'podruha', 'druzi', 'litera', 'zvuk', 'bank', 'hotel', 'muzei', 'yohurt', 'sup', 'sil', 'zub', 'syn',
-    'rys', 'holub', 'kin', 'los', 'lis', 'pan', 'holod', 'kholod', 'plid', 'plit'),
+    'rys', 'holub', 'kin', 'los', 'lis', 'pan', 'kholodno', 'plid', 'plit'),
   // Phrases need the wide column of a list on its own.
   recognisePhrases: [say('assistant-is-that-all'), say('yak-spravy'), { ...say('a-ty-yak'), en: 'And you? (informal)' },
     { ...say('yak-tebe-zvaty'), en: 'What’s your name? (informal)' }, { ...say('yak-vas-zvaty'), en: 'What’s your name? (polite)' }, say('mene-zvaty-anna')],
@@ -411,12 +413,12 @@ export const lesson: Lesson = {
         { p: 'Many Ukrainian consonants come in pairs, like **б** and **п**. **Б** is voiced, which means that your throat hums as you say it, and **п** is voiceless, which means that it doesn’t. English *b* and *p* are the same kind of pair.' },
         { table: [['Voiced', '**б**', '**д**', '**з**', '**г**'], ['Voiceless', '**п**', '**т**', '**с**', '**х**']] },
         { p: '**Г** and **х** may surprise you. Ukrainian **г** isn’t the sound of English *g*. You’ll meet the letter for that sound in lesson 6. The voiceless partner of **г** is **х**.' },
-        { p: 'In each pair of words below, only one consonant changes.' },
-        { table: [['**го́лод** hunger', '**хо́лод** cold'], ['**плід** fruit', '**пліт** raft']], head: ['Voiced', 'Voiceless'] },
+        { p: 'Your throat hums at the start of **го́луб** and stays silent at the start of **хо́лодно**. In **плід** and **пліт**, only the last consonant changes.' },
+        { table: [['**го́луб** pigeon', '**хо́лодно** it’s cold'], ['**плід** fruit', '**пліт** raft']], head: ['Voiced', 'Voiceless'] },
         { p: 'A voiced consonant stays voiced at the end of a word. You can hear it in **хліб**, which ends in **б**, and **друг**, which ends in **г**. In **суп**, “soup”, the last consonant is a voiceless **п**.' },
         { heading: 'Exercises' },
         { exercise: { kind: 'sort', name: 'The last sound', instruction: 'Tap each word to hear it, then sort it by its last consonant.', ...exercises.lastSound } },
-        { exercise: { kind: 'quiz', name: 'Which one is it?', instruction: 'Listen and choose the word you hear.', questions: exercises.whichOne } },
+        { exercise: { kind: 'quiz', name: 'Which one is it?', instruction: 'Listen and choose the letter or the word.', questions: exercises.whichOne } },
       ],
     },
     {
