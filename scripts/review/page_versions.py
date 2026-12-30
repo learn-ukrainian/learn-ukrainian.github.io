@@ -773,6 +773,7 @@ def _check_restored_inputs(root: Path, page: str, former: dict[str, Any], ref: s
 
 
 LINK_REPAIRS = Path("plans/link-repairs")
+TEXT_REPAIRS = Path("plans/text-repairs")
 _A1_LINK_URL = re.compile(r"https://(?:[^()\s]|\([^()\s]*\))+")
 
 
@@ -804,11 +805,28 @@ def _reader(root: Path, ref: str | None = None) -> Any:
     return page_proof.Reader(raw, ref)
 
 
-def _repairs(page: str, reader: Any) -> list[dict[str, Any]]:
+def _publisher() -> Any:
+    """The publisher's rules, untyped: a release before text repairs lacks the functions for them, and a receipt fails."""
     from lu_machinery.ops import page_proof
 
-    kind, slug = page.split("/")
-    return page_proof.parse_link_repairs(page, reader.raw(page_proof.LINK_REPAIRS.format(kind=kind, slug=slug))) or []
+    return page_proof
+
+
+def _repairs(page: str, reader: Any, folder: Path = LINK_REPAIRS) -> list[dict[str, Any]]:
+    links, texts = (reader.raw(f"{name}/{page}.json") for name in (LINK_REPAIRS, TEXT_REPAIRS))
+    found: list[dict[str, Any]] | None
+    if folder == TEXT_REPAIRS:
+        found = None if texts is None else _publisher().parse_text_repairs(page, texts, links)
+    else:
+        # A page may have both kinds in turn. Releases before text repairs take only the links.
+        found = _publisher().parse_link_repairs(page, links, *([] if texts is None else [texts]))
+    return found or []
+
+
+def _leads_to(page: str, reader: Any, after: str, digest: str, folder: Path) -> bool:
+    """Whether a receipt that ends with ``after`` reaches this edition, if need be through repairs of the other kind."""
+    other = reader.raw(f"{TEXT_REPAIRS if folder == LINK_REPAIRS else LINK_REPAIRS}/{page}.json")
+    return after == digest or (other is not None and bool(_publisher()._bridged(after, digest, other)))
 
 
 def _untouched_proof_paths(page: str) -> tuple[str, ...]:
@@ -992,6 +1010,65 @@ def _is_link_repair_transition(
         return False
 
 
+def _is_text_repair(root: Path, page: str, record: dict[str, Any], old: dict[str, Any], ref: str) -> bool:
+    """Prove a repair of listed sentences since ``ref``. False without a new entry; an entry that does not hold raises.
+
+    The publisher also checks the runs that the entry names and the built page. CI has neither.
+    """
+    prior_read, cur_read = _reader(root, ref), _reader(root)
+    prior, repairs = (_repairs(page, reader, TEXT_REPAIRS) for reader in (prior_read, cur_read))
+    if len(repairs) <= len(prior):
+        return False
+    entry = repairs[-1]
+    if repairs[:-1] != prior:
+        raise ValueError("a text repair appends exactly one entry to its receipt")
+    row, before = record["selected"], old["selected"]
+    prior_meta, prior_blobs = _snapshot(root, page, ref)
+    cur_meta, cur_blobs = _snapshot(root, page)
+    if (entry["before_sha256"], entry["after_sha256"]) != (prior_meta["sha256"], cur_meta["sha256"]):
+        raise ValueError("the text repair receipt does not lead from the page on the base to this page")
+    if (
+        {**before, **{key: row[key] for key in ("date", "change", "sha256")}} != row
+        or not before["date"] <= row["date"] == entry["date"]
+        or row["sha256"] != cur_meta["sha256"]
+        or record["kept"] != old["kept"]
+    ):
+        raise ValueError("a text repair keeps the version and its history, and takes the date of its entry")
+    if prior_meta["baseline"] is None or cur_meta["baseline"] is None:
+        raise ValueError("a text repair is only for a page in before-check.json")
+    story = _link_repair_content_path(page)
+    files, prior_files = ({p: h for p, h in meta["files"].items() if p != story} for meta in (cur_meta, prior_meta))
+    if files != prior_files or any(
+        prior_read.raw(rel) != cur_read.raw(rel) for rel in (*_untouched_proof_paths(page), f"{LINK_REPAIRS}/{page}.json")
+    ):
+        raise ValueError("a text repair changes no picture, link receipt or other proof")
+    _publisher()._verify_story_text(
+        prior_blobs[prior_meta["files"][story]],
+        cur_blobs[cur_meta["files"][story]],
+        {item["old"]: item["new"] for item in entry["sentences"]},
+    )
+    return True
+
+
+def text_repair_refusal(root: Path, page: str, ref: str) -> str | None:
+    """Return why the page is no proven text repair since ``ref``, or None when it is one."""
+    try:
+        if _is_text_repair(root, page, _index(root, page), _index(root, page, ref), ref):
+            return None
+        return f"{TEXT_REPAIRS}/{page}.json has no new entry"
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        return str(exc)
+
+
+def is_text_repaired(root: Path, page: str) -> bool:
+    """Whether the page stands as its newest text repair left it. Link repairs may have followed."""
+    reader = _reader(root)
+    repairs = _repairs(page, reader, TEXT_REPAIRS)
+    return bool(repairs) and _leads_to(
+        page, reader, repairs[-1]["after_sha256"], fingerprint(root, page), TEXT_REPAIRS
+    )
+
+
 def _bound_after_link_repair(
     root: Path,
     row: dict[str, Any],
@@ -1015,26 +1092,34 @@ def _bound_after_link_repair(
         return False
 
 
-def _check_link_receipt(
-    root: Path, page: str, record: dict[str, Any], base_ref: str | None, *, prior_exists: bool, is_link_repair: bool
+def _check_receipt(
+    root: Path,
+    page: str,
+    record: dict[str, Any],
+    base_ref: str | None,
+    folder: Path,
+    *,
+    prior_exists: bool,
+    is_repair: bool,
 ) -> None:
-    """Validate any present or prior link-repair receipt, including on 0.9 and unchanged pages."""
+    """Validate any present or prior repair receipt of one kind, including on 0.9 and unchanged pages."""
+    what = "link repair" if folder == LINK_REPAIRS else "text repair"
     cur_read = _reader(root)
-    if cur_read.raw(f"{LINK_REPAIRS}/{page}.json") is None and not prior_exists:
+    if cur_read.raw(f"{folder}/{page}.json") is None and not prior_exists:
         return
-    cur_repairs = _repairs(page, cur_read)
+    cur_repairs = _repairs(page, cur_read, folder)
     if base_ref is not None:
-        prior_repairs = _repairs(page, _reader(root, base_ref)) if prior_exists else []
+        prior_repairs = _repairs(page, _reader(root, base_ref), folder) if prior_exists else []
         if cur_repairs[: len(prior_repairs)] != prior_repairs:
-            raise ValueError("link repair receipt changed or removed earlier entries")
-        if not is_link_repair and len(cur_repairs) != len(prior_repairs):
-            raise ValueError("link repair receipt changed without a valid link repair")
+            raise ValueError(f"{what} receipt changed or removed earlier entries")
+        if not is_repair and len(cur_repairs) != len(prior_repairs):
+            raise ValueError(f"{what} receipt changed without a valid {what}")
     if cur_repairs:
         known = {record["selected"]["sha256"]} | {
             row["sha256"] for row in record["kept"] if row["state"] == "former"
         }
-        if cur_repairs[-1]["after_sha256"] not in known:
-            raise ValueError("link repair receipt does not match the current or a former edition")
+        if not any(_leads_to(page, cur_read, cur_repairs[-1]["after_sha256"], digest, folder) for digest in known):
+            raise ValueError(f"{what} receipt does not match the current or a former edition")
 
 
 def _bound(root: Path, row: dict[str, Any], bundle: dict[str, Any]) -> bool:
@@ -1075,7 +1160,7 @@ def _valid_final_read_record(page: str, receipt: dict[str, Any]) -> bool:
 
 def _transition(
     root: Path, page: str, record: dict[str, Any], old: dict[str, Any] | None, ref: str
-) -> Literal["restore", "link_repair", "normal"]:
+) -> Literal["restore", "link_repair", "text_repair", "normal"]:
     """Check history against the trusted tree and classify the transition kind."""
     row = record["selected"]
     before: dict[str, Any] = old["selected"] if old else {}
@@ -1088,6 +1173,8 @@ def _transition(
         _check_binding(root, page, row)
     if changed and _is_link_repair_transition(root, page, record, old, ref):
         return "link_repair"
+    if changed and old and _is_text_repair(root, page, record, old, ref):
+        return "text_repair"
     if restore:
         if restore["state"] != "former" or _selected(restore) != (
             public_edition(page, record) if _first_lesson(page, restore) else row
@@ -1159,7 +1246,8 @@ def check(root: Path, base_ref: str | None = None, *, publication: bool = False)
     previous = set()
     if base_ref:
         tree = subprocess.check_output(
-            ["git", "ls-tree", "-r", "--name-only", "--end-of-options", base_ref, "--", str(INDEX), str(LINK_REPAIRS)],
+            ["git", "ls-tree", "-r", "--name-only", "--end-of-options", base_ref, "--"]
+            + [str(folder) for folder in (INDEX, LINK_REPAIRS, TEXT_REPAIRS)],
             cwd=root,
             timeout=30,
             text=True,
@@ -1217,15 +1305,17 @@ def check(root: Path, base_ref: str | None = None, *, publication: bool = False)
                 and (teacher.workflow_path_for_page(page, root).exists() or record["kept"] or edition["version"] != "0.9")
                 else "normal"
             )
-            _check_link_receipt(
-                root,
-                page,
-                record,
-                base_ref,
-                prior_exists=f"{LINK_REPAIRS}/{page}.json" in previous,
-                is_link_repair=kind == "link_repair",
-            )
-            if base_ref and kind not in ("restore", "link_repair") and prior:
+            for folder, repair in ((LINK_REPAIRS, "link_repair"), (TEXT_REPAIRS, "text_repair")):
+                _check_receipt(
+                    root,
+                    page,
+                    record,
+                    base_ref,
+                    folder,
+                    prior_exists=f"{folder}/{page}.json" in previous,
+                    is_repair=kind == repair,
+                )
+            if base_ref and kind == "normal" and prior:
                 old = prior["selected"]
                 if old["sha256"] != edition["sha256"] and (
                     old["date"] > edition["date"]

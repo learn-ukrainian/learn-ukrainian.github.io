@@ -46,6 +46,11 @@ the title of the chapter. A page has about a thousand. Taking a sentence out ask
 Another date in the timeline asks for its whole row, and another address of a source for the sentence that links to it.
 When a dead or hijacked outside address is replaced with a receipt in `plans/link-repairs/<page>.json` and nothing else changes, the comparison record stays untouched, as long as the receipt's net address pairs are one to one and no address is both old and new. Merged links (two old addresses to one new), splits (one old to two new), swaps and circles get no credit and need a new comparison. A sentence that was compared with both the old and the new address also needs a new comparison when only the old one is repaired, because the receipt does not say which place changed.
 
+The same holds for a text repair of an old life with a receipt in `plans/text-repairs/<page>.json`. The comparison that the
+receipt names counts for each listed new sentence, and the sentence, note and title beside it stay compared. Any other changed
+sentence needs a comparison. A sentence taken out of a paragraph is recognised by its place in the record. A whole paragraph, list
+item or note that was taken out is not, and on a page with a record it waits for the new edition.
+
 A picture size, a position on a map, a stress mark or the new number of a paragraph or note needs nothing. A whole
 paragraph that moves asks only for the title of its chapter; a second copy of it is compared like a new one.
 

@@ -17,6 +17,7 @@ import yaml
 
 from scripts.review import page_versions as versions
 from scripts.review import teacher_read as tr
+from tests.review.test_page_versions import repair_old_life
 
 VALID_TUTOR_SHA = "a" * 64
 VALID_MODEL = "gemini-4-neon"
@@ -5541,3 +5542,24 @@ def test_entrance_requires_independent_writer_even_for_staged_or_revised_reading
     assert any("writer" in fault for fault in faults())
     path.write_text(json.dumps(data | {"writer": VALID_ROLES["writer"]}))
     assert faults() == []
+
+
+def test_text_repair_moves_the_fingerprint_of_an_old_life(tmp_path: Path) -> None:
+    """Defect class: a judged mistake stays on an old life because its repair moves the fingerprint."""
+    base = repair_old_life(tmp_path)
+    assert tr.check_all(root=tmp_path, no_dist=True, base_ref=base) == ([], 1)
+
+
+@pytest.mark.parametrize("fault", ["no_receipt", "unlisted_sentence", "other_page"])
+def test_text_repair_moves_no_fingerprint_that_its_receipt_does_not_cover(tmp_path: Path, fault: str) -> None:
+    """Defect class: changed words pass on the waiting list without a receipt, beyond it, or with that of another page."""
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref=repair_old_life(tmp_path, fault))
+    assert len(faults) == 1 and "cannot change baseline fingerprint of bio/story" in faults[0], faults
+
+
+def test_text_repair_needs_the_new_fingerprint_on_the_waiting_list(tmp_path: Path) -> None:
+    """Defect class: the waiting list keeps or invents a fingerprint although the receipt is right."""
+    base = repair_old_life(tmp_path)
+    tr.waiting_path(tmp_path).write_text(json.dumps({"bio/story": "sha256-v2-b64:" + "A" * 43}), encoding="utf-8")
+    faults, _ = tr.check_all(root=tmp_path, no_dist=True, base_ref=base)
+    assert len(faults) == 1 and "learner text changed on a pre-check public page" in faults[0], faults

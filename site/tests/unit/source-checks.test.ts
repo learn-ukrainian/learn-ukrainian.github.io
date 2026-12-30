@@ -553,6 +553,28 @@ describe('the record', () => {
   });
 });
 
+const withIsolatedScript = async (
+  setup: (root: string) => void,
+  run: (mod: any, root: string) => void | Promise<void>,
+) => {
+  const root = mkdtempSync(join(tmpdir(), 'source-check-'));
+  try {
+    const scriptDir = join(root, 'site/scripts');
+    mkdirSync(scriptDir, { recursive: true });
+    const srcScript = resolve(
+      dirname(fileURLToPath(import.meta.url)),
+      '../../scripts/source-check.mjs',
+    );
+    const copyScript = join(scriptDir, 'source-check.mjs');
+    cpSync(srcScript, copyScript);
+    setup(root);
+    const mod = await import(pathToFileURL(copyScript).href);
+    await run(mod, root);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+};
+
 describe('link repairs', () => {
   const receipt = (
     repairs: Array<{ links: Array<{ old: string; new: string }> }>,
@@ -827,28 +849,6 @@ describe('link repairs', () => {
     expect(uncompared(repairedAndEdited, refreshed, undefined)).toHaveLength(1);
   });
 
-  const withIsolatedScript = async (
-    setup: (root: string) => void,
-    run: (mod: any, root: string) => void | Promise<void>,
-  ) => {
-    const root = mkdtempSync(join(tmpdir(), 'source-check-'));
-    try {
-      const scriptDir = join(root, 'site/scripts');
-      mkdirSync(scriptDir, { recursive: true });
-      const srcScript = resolve(
-        dirname(fileURLToPath(import.meta.url)),
-        '../../scripts/source-check.mjs',
-      );
-      const copyScript = join(scriptDir, 'source-check.mjs');
-      cpSync(srcScript, copyScript);
-      setup(root);
-      const mod = await import(pathToFileURL(copyScript).href);
-      await run(mod, root);
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
-  };
-
   // Defect class: publication-readers — callers that omit the repairs argument miss the page's receipt on disk.
   it('loads the page receipt from the same tree when callers omit repairs', async () => {
     const repaired = changed('https://example.org/a#1', 'https://example.org/a-repaired');
@@ -1042,6 +1042,73 @@ describe('link repairs', () => {
         expect(found[0]).not.toContain('\n');
         expect(found.join('\n')).toContain('1 sentence(s)');
       },
+    );
+  });
+});
+
+describe('text repairs', () => {
+  const run = { task: 'compare-x', sha256: 'e'.repeat(64) };
+  const texts = (sentences: Array<[string, string]>, overrides: Record<string, unknown> = {}) => [
+    undefined,
+    {
+      schema: 'text-repairs.v1',
+      page: 'bio/x',
+      repairs: [
+        { sentences: sentences.map(([old, to]) => ({ old, new: to, ...(to && { comparison: run }) })) },
+      ],
+      ...overrides,
+    },
+  ];
+  const [old, now] = ['Це було 1528 р. восени.', 'Це було 1528 р. навесні.'];
+  const repaired = () => changed('восени', 'навесні');
+
+  // Defect class: the record stays unchanged, so a repaired sentence, the one after it, its note and its title stay open.
+  it.each([
+    ['one sentence', 'восени', 'навесні', old, now],
+    ['a sentence that becomes two', 'восени.', 'навесні. Хан приїхав сам.', old, `${now} Хан приїхав сам.`],
+    ['a sentence before another', 'Прибув ', 'Приїхав ', 'Прибув гонець від царевича.', 'Приїхав гонець від царевича.'],
+    ['a note with its number and address', 'с. 190</a>', 'с. 19</a>', '1. Лист короля, с. 190.', '1. Лист короля, с. 19.'],
+    ['a sentence taken out', ' Це було 1528 р. восени.', '', old, ''],
+  ])('counts the comparison that the receipt names for %s', (_, from, to, was, is) => {
+    const page = changed(from, to);
+    expect(uncompared(page, compared, [undefined, undefined])).not.toEqual([]);
+    expect(uncompared(page, compared, texts([[was, is]]))).toEqual([]);
+    expect(problems('bio/x', page, compared, texts([[was, is]]))).toEqual([]);
+  });
+
+  // Defect class: with a receipt for one sentence, another changed sentence of the page or the passage passes too.
+  it.each([
+    ['Хан чекав', 'Хан довго чекав', 'Хан довго чекав'],
+    ['Прибув ', 'Приїхав ', 'Приїхав гонець'],
+  ])('asks for a sentence that the receipt does not list: %s', (from, to, text) => {
+    const more = JSON.parse(JSON.stringify(repaired()).replace(from, to));
+    const [found, ...others] = problems('bio/x', more, compared, texts([[old, now]]));
+    expect(others).toEqual([]);
+    expect(found).toContain(text);
+  });
+
+  it.each([
+    ['another page', { page: 'bio/y' }, 'is for bio/y'],
+    ['another schema', { schema: 'link-repairs.v1' }, 'needs the schema'],
+    ['no comparison', { repairs: [{ sentences: [{ old, new: now }] }] }, 'names no comparison'],
+  ])('gives no credit to a receipt with %s', (_, overrides, reason) => {
+    const found = problems('bio/x', repaired(), compared, texts([[old, now]], overrides));
+    expect(found[0]).toContain(reason);
+    expect(found[1]).toContain('sentence(s) are new, changed or moved');
+  });
+
+  it('reads the receipt of the page from the disk', async () => {
+    await withIsolatedScript(
+      (root) => {
+        for (const [file, data] of [
+          ['site/src/data/bio/entries/x/entry.json', repaired()],
+          ['plans/text-repairs/bio/x.json', texts([[old, now]])[1]],
+        ] as const) {
+          mkdirSync(dirname(join(root, file)), { recursive: true });
+          writeFileSync(join(root, file), JSON.stringify(data));
+        }
+      },
+      (mod) => expect(mod.problems('bio/x', mod.loadPage('bio/x'), compared)).toEqual([]),
     );
   });
 });

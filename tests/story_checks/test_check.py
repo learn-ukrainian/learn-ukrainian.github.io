@@ -9,6 +9,7 @@ from unittest.mock import patch
 import pytest
 
 from scripts.a1_course.page import ACUTE
+from scripts.review import page_versions
 from scripts.story_checks import __main__ as command
 
 VESUM = {
@@ -290,3 +291,54 @@ def test_public_page_needs_a_receipt_and_a_hidden_one_does_not(
     write(tmp_path, life())
     assert run(tmp_path) == 1
     assert "receipt is missing" in capsys.readouterr().out
+
+
+def repair(root: Path, new: str, capsys: pytest.CaptureFixture[str], receipt_of: str | None = "bio/test") -> str:
+    """Repair the sentence of a checked life, with the receipt of a page. Return what CI says before the author asks again."""
+    old = "Князь їхав до міста."
+    check(root, life(old), capsys)
+    before = page_versions.fingerprint(root, "bio/test")
+    write(root, life(new))
+    run_named = {"task": "compare-test", "sha256": "e" * 64}
+    sentence = {"old": old, "new": new, "authority": "Правопис 2019, § 1", "comparison": run_named, "reading": run_named}
+    sentence["point"] = {"place": "chapters 1", "issue": "Не те слово.", "quote": "їхав"}
+    entry = {"date": "2026-12-28", "before_sha256": before, "sentences": [sentence]}
+    entry["after_sha256"] = page_versions.fingerprint(root, "bio/test")
+    if receipt_of:
+        path = root / "plans/text-repairs/bio/test.json"
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps({"schema": "text-repairs.v1", "page": receipt_of, "repairs": [entry]}), encoding="utf-8")
+    assert run(root) == 1
+    return capsys.readouterr().out
+
+
+def test_text_repair_keeps_the_first_receipt_and_asks_about_the_new_text(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: a repair rewrites the receipt that the publisher wants unchanged, or nobody asks about its words."""
+    first = tmp_path / command.RECEIPTS / "bio/test.json"
+    assert "receipt is missing" in repair(tmp_path, "Козак їхав до міста.", capsys)
+    kept = first.read_bytes()
+    assert run(tmp_path, "bio/test", "--receipts") == 0
+    assert run(tmp_path) == 0
+    assert first.read_bytes() == kept
+    # The next change of the text has no entry in the receipt. It needs the first receipt again.
+    write(tmp_path, life("Козак їхав."))
+    assert run(tmp_path) == 1
+    assert "receipt is old" in capsys.readouterr().out
+
+
+def test_text_repair_with_an_unknown_word_fails(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: the receipt of a repair lets a misspelt word through."""
+    repair(tmp_path, "Князь їхва до міста.", capsys)
+    assert run(tmp_path, "bio/test", "--receipts") == 1
+    assert "no dictionary has “їхва”" in capsys.readouterr().out
+    assert run(tmp_path) == 1
+
+
+@pytest.mark.parametrize(("receipt_of", "fault"), [(None, "receipt is old"), ("bio/other", "wrong text repair schema or page")])
+def test_changed_text_without_its_own_repair_receipt_fails(
+    receipt_of: str | None, fault: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: the first receipt counts for a changed text without a repair, or with that of another page."""
+    assert fault in repair(tmp_path, "Козак їхав до міста.", capsys, receipt_of)
