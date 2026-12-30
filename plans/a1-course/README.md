@@ -114,13 +114,13 @@ the unit sequence, and the grammar and words taught earlier.
 Keep recordings by people. Look first for Anna Ohoiko, then on Wikimedia Commons.
 When no suitable human recording serves, use [Google Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation).
 In lessons 1–9, give each person one voice and one model for the whole lesson. Use both for every conversation and single line, including the part marked “You”.
-From lesson 10 on, keep the same voice and model whenever a person returns. Record the choice in [persons.tsv](persons.tsv) with the first lesson it applies to and a sample file under `site/public`. Leave a choice open until the listening test settles it.
+From lesson 10 on, keep the same voice and model whenever a person returns. Record the choice in [persons.tsv](persons.tsv) with the first lesson it applies to and a sample file under `site/public`. A new voice has an empty `reference` until the first lesson with it lands; that lesson fills it. Leave a choice open until the listening test settles it.
 Never use `gemini-3.8-flash-lite-tts` or `gemini-3.1-flash-tts-preview` for a person in the story. The reader says single words and phrases in Leda’s voice on `gemini-3.1-flash-tts-preview`.
 The storyteller uses Leda. A person must check Leda’s lines in the text, where the check cannot tell the reader from someone in the story.
 Nazar is Achird and Olha has a voice made for this course, both on `gemini-3.8-flash-tts`. The credit of such a voice says “made for this course”; the registers carry its identifier. Gacrux sounds like a man on the 3.8 models.
 Order each whole conversation in one take. With one speaker, `gemini-2.5-flash-preview-tts` sometimes reads the directions aloud. Order two takes of a single line on that model.
 Mariia and Vira speak with Achernar, because they never meet in a scene. Olena speaks with Autonoe, Nina and the editor with Gacrux, Mum with Leda. Andrii, Dad and the other men without a voice of their own speak with Puck.
-Lessons 1, 4, 6, 7 and 8 still have Leda for Mariia and Olena until their next edition.
+Lessons 1–9 keep their earlier voices for Mariia, Vira and Olena until their next edition.
 Use neither Sulafat nor Zephyr for a new recording. A person whose voice is still open, an empty cell in `persons.tsv`, needs one before the first recording.
 Do not put Gacrux and Leda together in a new scene: in most takes they cannot be told apart. Do not put Gacrux and Sulafat together in a longer one.
 Gacrux usually sounds like a man beside Puck, as in lessons 1, 2 and 9. In a scene with Gacrux, use Achernar or Autonoe for an unnamed “You”, visitor or child, whichever nobody else in the scene has. Use Leda for an unnamed “You” speaking to Puck.
