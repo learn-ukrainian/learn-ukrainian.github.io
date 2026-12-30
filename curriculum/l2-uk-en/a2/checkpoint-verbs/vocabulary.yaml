@@ -1,9 +1,9 @@
 - word: контрольна точка
   translation: checkpoint
-  pos: noun
+  pos: phrase
   example: "Контрольна точка допомагає повторити блок."
 - word: перевірка
-  translation: review, check
+  translation: check, test
   pos: noun
   example: "Сьогодні коротка перевірка дієслів."
 - word: самоперевірка
@@ -19,11 +19,11 @@
   pos: noun
   example: "Знайдіть дієслівну помилку."
 - word: виправити
-  translation: to correct
+  translation: to correct (perfective)
   pos: verb
   example: "Виправте речення і поясніть вибір."
 - word: обрати
-  translation: to choose
+  translation: to choose (perfective)
   pos: verb
   example: "Оберіть правильну форму дієслова."
 - word: впевнено
@@ -37,7 +37,7 @@
 - word: видова пара
   translation: aspect pair
   pos: grammar term
-  example: "Писати / написати - видова пара."
+  example: "«Писати» й «написати» — видова пара."
 - word: недоконаний вид
   translation: imperfective aspect
   pos: grammar term
@@ -49,60 +49,64 @@
 - word: процес
   translation: process
   pos: noun
-  example: "Довго готувала - це процес."
+  example: "«Я довго готувала вечерю» — це процес."
 - word: результат
   translation: result
   pos: noun
-  example: "Приготувала вечерю - це результат."
+  example: "«Я приготувала вечерю» — це результат."
 - word: звичка
   translation: habit
   pos: noun
-  example: "Щодня ходжу до парку - це звичка."
+  example: "«Щодня ходжу до парку» — це звичка."
 - word: одноразова подія
   translation: one-time event
   pos: noun phrase
-  example: "Учора купив квиток - одноразова подія."
+  example: "«Учора я купив квиток» — одноразова подія."
 - word: тло
   translation: background
   pos: noun
-  example: "Фонова дія створює тло історії."
-- word: доконаний майбутній
-  translation: perfective future
+  example: "Ми слухали музику в дорозі. Це тло розповіді."
+- word: проста форма майбутнього часу
+  translation: future (perfective, one word — напишу)
   pos: grammar term
-  example: "Напишу - це доконаний майбутній."
-- word: складений майбутній
-  translation: compound future
+  example: "«Напишу» — проста форма майбутнього часу."
+- word: складена форма майбутнього часу
+  translation: future (imperfective, two words — буду писати)
   pos: grammar term
-  example: "Буду писати - це складений майбутній."
+  example: "«Буду писати» — складена форма майбутнього часу."
+- word: складна форма майбутнього часу
+  translation: future (imperfective, one word — писатиму)
+  pos: grammar term
+  example: «Писатиму» означає те саме, що й «буду писати».
 - word: дієслова руху
   translation: motion verbs
   pos: grammar term
-  example: "Іти і ходити - дієслова руху."
+  example: "«Іти» й «ходити» — дієслова руху."
 - word: односпрямований рух
-  translation: one-directional motion
+  translation: unidirectional motion
   pos: grammar term
-  example: "Зараз я іду додому - односпрямований рух."
+  example: "Я йду до школи. Це односпрямований рух."
 - word: різноспрямований рух
   translation: multidirectional motion
   pos: grammar term
-  example: "Щодня я ходжу до школи - різноспрямований рух."
+  example: "Я ходжу кімнатою туди й назад. Це різноспрямований рух."
 - word: напрямок
   translation: direction
   pos: noun
-  example: "До показує напрямок."
+  example: "У фразі «їду до Львова» прийменник «до» показує напрямок."
 - word: наказовий спосіб
   translation: imperative mood
   pos: grammar term
   example: "Наказовий спосіб потрібен для порад."
 - word: побажання
-  translation: wish, blessing
+  translation: good wish
   pos: noun
-  example: "Оленко, будь щасливою - це побажання."
+  example: "«Оленко, будь щасливою!» — це побажання."
 - word: кличний відмінок
   translation: vocative case
   pos: grammar term
-  example: "Оленко - це кличний відмінок."
+  example: "У звертанні «Оленко» ім’я стоїть у кличному відмінку."
 - word: орудний відмінок
   translation: instrumental case
   pos: grammar term
-  example: "Щасливою - це орудний відмінок."
+  example: "У побажанні «Будь щасливою!» прикметник стоїть в орудному відмінку."

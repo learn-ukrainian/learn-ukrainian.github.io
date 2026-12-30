@@ -1,36 +1,38 @@
 """Product admission policy (#12680, AC-01): stub and real policy agree; no policy refuses.
 
-The stub takes content agent types and learner paths from machinery. The v1 policy
-ceiling and floors supply review seats and receipts. The equivalence cases check
-that the real policy makes the same decisions as the stub.
+The stub takes content agent types and learner paths from machinery. The v2 seat
+ceiling (CLAUDE-UK-REVIEW-1129) and the v1 receipt floors supply review seats and
+receipts. The equivalence cases check that the real policy makes the same decisions
+as the stub.
 """
 
 from __future__ import annotations
 
 import json
+from dataclasses import asdict
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 from lu_machinery.lib import rules_core
 from lu_machinery.orchestration import dispatch_admission, product_policy
-from lu_machinery.review import reviewer_resolver, ukrainian_seats
+from lu_machinery.review import reviewer_resolver, second_seat, ukrainian_seats
 
 REAL = product_policy.default_policy_path()
+POLICY_NAME = Path(product_policy.POLICY_REL_V2).name
 
 
 def _stub_document() -> dict:
-    # The v1 safety envelope (product_policy), not machinery's current seats: machinery 0.1.88 admits the
-    # Opus seat, but a v1 product policy may not admit it (CTO decision B; schema v2 is a separate change).
+    # The v2 safety envelope (product_policy): the v1 seats plus native Claude Opus, receipts as in v1.
     document = {
         "schema": product_policy.SCHEMA,
-        "schema_version": product_policy.SCHEMA_VERSION,
-        "origin": product_policy.POLICY_REL,
+        "schema_version": product_policy.SCHEMA_VERSION_V2,
+        "origin": product_policy.POLICY_REL_V2,
         "seats": {
             "content_agent_types": sorted(rules_core.CONTENT_AGENT_TYPES),
             "ukrainian_content_families": sorted(reviewer_resolver._UKRAINIAN_CONTENT_FAMILIES),
             "ukrainian_review_seats": [
-                {"route": route, "family": family} for route, family in sorted(product_policy._V1_REVIEW_SEAT_CEILING)
+                asdict(seat) for seat in sorted(product_policy._V2_REVIEW_SEAT_CEILING, key=lambda seat: seat.route)
             ],
         },
         "receipts": {
@@ -46,7 +48,7 @@ def _stub_document() -> dict:
 
 
 def _write(directory: Path, document: dict) -> Path:
-    path = directory / "admission_policy.v1.json"
+    path = directory / POLICY_NAME
     path.write_text(json.dumps(document, indent=2), encoding="utf-8")
     return path
 
@@ -112,12 +114,16 @@ SEAT_CASES = [
 ]
 
 REVIEW_SEAT_CASES = [
-    ("gemini-seat", ("agy", "google"), True),
-    ("sol-seat", ("codex", "openai"), True),
-    ("claude-not-a-seat", ("claude", "anthropic"), False),
-    ("crossed-route", ("agy", "openai"), False),
-    ("route-lookalike", ("Codex", "openai"), LOOKALIKE),
-    ("family-lookalike", ("codex", "0penai"), LOOKALIKE),
+    # (route, family, model, transport, sources available)
+    ("gemini-seat", ("agy", "google", None, "agy", True), True),
+    ("sol-seat", ("codex", "openai", None, "native_codex", True), True),
+    ("opus-seat", ("claude", "anthropic", ukrainian_seats.OPUS, "native_claude", True), True),
+    ("other-claude-model", ("claude", "anthropic", "claude-sonnet-5-6", "native_claude", True), False),
+    ("claude-without-a-model", ("claude", "anthropic", None, "native_claude", True), False),
+    ("opus-without-sources", ("claude", "anthropic", ukrainian_seats.OPUS, "native_claude", False), False),
+    ("crossed-route", ("agy", "openai", None, "agy", True), False),
+    ("route-lookalike", ("Codex", "openai", None, "native_codex", True), LOOKALIKE),
+    ("family-lookalike", ("codex", "0penai", None, "native_codex", True), LOOKALIKE),
 ]
 
 FAMILY_CASES = [
@@ -174,9 +180,35 @@ def test_content_seat_decision(policy, case, agent_type, expected) -> None:
 
 @pytest.mark.parametrize(("case", "seat", "expected"), REVIEW_SEAT_CASES, ids=[c[0] for c in REVIEW_SEAT_CASES])
 def test_ukrainian_review_seat_decision(policy, case, seat, expected) -> None:
-    assert _outcome(lambda: policy.is_ukrainian_review_seat(*seat)) == expected
-    if isinstance(expected, bool):
-        assert (seat in product_policy._V1_REVIEW_SEAT_CEILING) is expected
+    route, family, model, transport, sources = seat
+    decision = _outcome(
+        lambda: policy.is_ukrainian_review_seat(
+            route, family, model=model, transport=transport, sources_available=sources
+        )
+    )
+    assert decision == expected
+
+
+# The families the rules admit as a sampled lesson's second reviewer, per (writer, first reviewer).
+SECOND_SEAT_CASES = [
+    ("openai", "google", {"anthropic"}),
+    ("google", "openai", {"anthropic"}),
+    ("openai", "anthropic", {"google"}),
+    ("google", "anthropic", {"openai"}),
+    ("anthropic", "google", {"openai"}),
+    ("anthropic", "openai", {"google"}),
+    # The first reviewer is of the writer's own family: no valid first review, so no second one.
+    ("openai", "openai", set()),
+    ("google", "google", set()),
+    ("anthropic", "anthropic", set()),
+]
+
+
+@pytest.mark.parametrize(("writer", "first", "expected"), SECOND_SEAT_CASES)
+def test_sampled_lesson_second_seat(writer, first, expected) -> None:
+    """Defect class (#13466): the shipped policy leaves a valid pairing without a second reviewer."""
+    seats = second_seat.eligible_second_seats(writer, first, policy=product_policy.load_policy(REAL))
+    assert {seat.family for seat in seats} == expected
 
 
 @pytest.mark.parametrize(("case", "family", "expected"), FAMILY_CASES, ids=[c[0] for c in FAMILY_CASES])
@@ -193,12 +225,11 @@ def test_review_receipt_decision(policy, case, authors, expected) -> None:
     if expected not in (LOOKALIKE, INVALID):
         contributing, remaining = ukrainian_seats.ukrainian_quorum(authors, ukrainian_seats.UKRAINIAN_SEAT_FAMILIES)
         if case == "mixed-authors":
-            # Designated approval C-9148 (machinery #1906) replaced the 0.1.88 ruling: with openai and google both
-            # authors, the one independent family left (anthropic) is the quorum from 0.1.92 (remaining 0); 0.1.91
-            # still reports 1. Pin only what holds in both: anthropic alone contributes, no author family does.
+            # With openai and google both authors, anthropic is the sole independent family left and
+            # satisfies the Ukrainian quorum on its own (remaining == 0; machinery #1906).
             assert contributing == ("anthropic",)
             assert not set(contributing) & authors
-            assert remaining in (0, 1)
+            assert remaining == 0
         else:
             assert remaining == 0 and frozenset(contributing) == frozenset(expected)
 
@@ -210,7 +241,9 @@ def test_stub_and_real_policy_are_the_same_decisions(tmp_path: Path) -> None:
 def test_admission_interface_reads_the_real_policy() -> None:
     assert dispatch_admission.is_content_seat("curriculum-orchestrator") is True
     assert dispatch_admission.ukrainian_content_family_allowed("google") is True
-    assert dispatch_admission.is_ukrainian_review_seat("codex", "openai") is True
+    assert dispatch_admission.is_ukrainian_review_seat(
+        "codex", "openai", transport="native_codex", sources_available=True
+    ) is True
     assert dispatch_admission.requires_ukrainian_review([("curriculum/x.md", "docs/x.md")]) is True
     assert dispatch_admission.required_review_receipts({"openai"}) == frozenset({"google"})
 
@@ -220,7 +253,7 @@ def test_admission_interface_reads_the_real_policy() -> None:
 
 @pytest.fixture
 def no_policy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    missing = tmp_path / "absent" / "admission_policy.v1.json"
+    missing = tmp_path / "absent" / POLICY_NAME
     monkeypatch.setattr(product_policy, "default_policy_path", lambda: missing)
     return missing
 
@@ -273,5 +306,5 @@ def test_wrong_schema_version_is_refused(tmp_path: Path, version) -> None:
 
 def test_missing_policy_file_is_refused(tmp_path: Path) -> None:
     with pytest.raises(product_policy.ProductPolicyError) as raised:
-        product_policy.load_policy(tmp_path / "admission_policy.v1.json")
+        product_policy.load_policy(tmp_path / POLICY_NAME)
     assert raised.value.code == "policy_missing"

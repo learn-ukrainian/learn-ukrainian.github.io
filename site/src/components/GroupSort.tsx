@@ -2,6 +2,7 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import styles from './Activities.module.css';
 import { shuffle } from './utils';
 import ActivityHelp from './ActivityHelp';
+import { Choice, Spoken, withRecordings } from './Spoken';
 import { playSound } from './SayWord';
 import { pickChipColor } from './chipColors';
 import {
@@ -53,7 +54,7 @@ interface GroupSortProps {
   isUkrainian?: boolean;
 }
 
-export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkrainian, sounds, englishOnly = false }: GroupSortProps) {
+function GroupSort({ groups, instruction, isUkrainian: bakedIsUkrainian, sounds, englishOnly = false }: GroupSortProps) {
   const followsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
   const siteLocale = useChromeLocale();
   const isUkrainian = followsUkrainian && !englishOnly;
@@ -102,12 +103,18 @@ export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkr
   // focus next so it never falls back to document.body.
   const [pendingFocusId, setPendingFocusId] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  // A tile with a recording of its own plays when it is tapped, also after the check. If another tile needs a button beside
+  // it, every tile gets the same room, so the room tells nothing.
+  const withoutOwnSound = allItems.map(({ word }) => word).filter((word) => !sounds?.[word]);
   const hasAnyWhy = allItems.some((item) => item.why);
 
   useEffect(() => {
     if (!pendingFocusId) return;
     const el = containerRef.current?.querySelector<HTMLElement>(`[data-focus-id="${pendingFocusId}"]`);
-    el?.focus();
+    // A plain focus() puts an element from outside the screen in the middle of it, and the learner loses the exercise.
+    // 'nearest' does not move an element that is already on the screen.
+    el?.focus({ preventScroll: true });
+    el?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     setPendingFocusId(null);
   }, [pendingFocusId]);
 
@@ -329,7 +336,7 @@ export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkr
         <ActivityHelp activityType="group-sort" isUkrainian={isUkrainian} />
       </div>
       {chromeFacingBilingual(instruction, locale) && (
-        <p className={styles.instruction}><strong>{chromeFacingBilingual(instruction, locale)}</strong></p>
+        <p className={styles.instruction}><strong><Spoken text={chromeFacingBilingual(instruction, locale)!} choices={allItems.map(({ word }) => word)} /></strong></p>
       )}
 
       <div className={styles.groupSortContainer}>
@@ -383,12 +390,13 @@ export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkr
               onDragLeave={handleDragLeave}
               onDrop={(e) => handleDropOnGroup(e, groupName)}
             >
-              <h4 className={styles.groupTitle}>{groupName}</h4>
+              <h4 className={styles.groupTitle}><Spoken text={groupName} /></h4>
               <div className={styles.groupItems}>
                 {sorted[groupName].map((item) => {
                   const isCorrect = item.correctGroup === groupName;
                   const isSelected = selectedItemId === item.id;
                   const tile = (
+                    <Choice text={item.word} among={withoutOwnSound} answered={showResult}>
                     <button
                       className={`${styles.wordTile} ${
                         showResult ? (isCorrect ? styles.correct : styles.incorrect) : (isSelected ? styles.selectedWord : '')
@@ -407,6 +415,7 @@ export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkr
                     >
                       {item.word}
                     </button>
+                    </Choice>
                   );
                   const chooser = isSelected && !showResult ? renderChooser(item.id, groupName) : null;
                   // Only wrap in an extra element (and gain the why paragraph)
@@ -431,7 +440,7 @@ export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkr
                           role="status"
                           aria-live="polite"
                         >
-                          {item.why}
+                          <Spoken text={item.why} />
                         </p>
                       )}
                     </div>
@@ -446,29 +455,34 @@ export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkr
         </div>
       </div>
 
-      <div className={styles.buttonRow}>
-        {remaining.length === 0 && !showResult && (
-          <button className={styles.submitButton} onClick={handleCheck} data-focus-id="group-sort-check">
-            {checkBtnLabel}
-          </button>
-        )}
+      {/* Stays on the screen (styles/course.css): after a check the reasons can push its place far below. */}
+      <div data-activity="group-sort-result">
+        <div className={styles.buttonRow}>
+          {remaining.length === 0 && !showResult && (
+            <button className={styles.submitButton} onClick={handleCheck} data-focus-id="group-sort-check">
+              {checkBtnLabel}
+            </button>
+          )}
+          {showResult && (
+            <button className={styles.resetButton} onClick={handleReset} data-focus-id="group-sort-retry">
+              {retryBtnLabel}
+            </button>
+          )}
+        </div>
+
         {showResult && (
-          <button className={styles.resetButton} onClick={handleReset} data-focus-id="group-sort-retry">
-            {retryBtnLabel}
-          </button>
+          <div
+            className={`${styles.feedback} ${isAllCorrect() ? styles.feedbackCorrect : styles.feedbackIncorrect}`}
+            data-activity="group-sort-feedback"
+            data-correct={isAllCorrect() ? 'true' : 'false'}
+            {...(hasAnyWhy ? { role: 'status' as const, 'aria-live': 'polite' as const } : {})}
+          >
+            {isAllCorrect() ? successLabel : errorLabel}
+          </div>
         )}
       </div>
-
-      {showResult && (
-        <div
-          className={`${styles.feedback} ${isAllCorrect() ? styles.feedbackCorrect : styles.feedbackIncorrect}`}
-          data-activity="group-sort-feedback"
-          data-correct={isAllCorrect() ? 'true' : 'false'}
-          {...(hasAnyWhy ? { role: 'status' as const, 'aria-live': 'polite' as const } : {})}
-        >
-          {isAllCorrect() ? successLabel : errorLabel}
-        </div>
-      )}
     </div>
   );
 }
+
+export default withRecordings(GroupSort);

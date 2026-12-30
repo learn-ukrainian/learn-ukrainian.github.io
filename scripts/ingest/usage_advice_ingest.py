@@ -44,12 +44,21 @@ from typing import Any
 import requests
 from bs4 import BeautifulSoup
 
+try:
+    import scripts  # binds the product roots for the installed release
+except ModuleNotFoundError:  # run by path: put the repository root on sys.path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    import scripts  # noqa: F401  (binds the product roots for the installed release)
+
+from scripts.lib.request_identity import build_user_agent
+
 logger = logging.getLogger("usage_advice_ingest")
 
-DEFAULT_USER_AGENT = (
-    "learn-ukrainian-usage-ingest/1.0 "
-    "(noncommercial educational research; "
-    "https://github.com/learn-ukrainian/learn-ukrainian.github.io)"
+DEFAULT_USER_AGENT = build_user_agent(
+    "learn-ukrainian-usage-ingest",
+    "1.0",
+    "noncommercial educational research",
+    plus_contact=False,
 )
 
 DEFAULT_MOVNE_DB = Path("data/movne_pytannya.db")

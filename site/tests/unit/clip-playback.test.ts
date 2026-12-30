@@ -19,6 +19,7 @@ class FakeMediaElement implements ClipMediaElement {
   ended = false;
   seeking = false;
   readyState = 0;
+  error: Pick<MediaError, 'code'> | null = null;
   playbackRate = 1;
   playCalls = 0;
   pauseCalls = 0;
@@ -34,6 +35,7 @@ class FakeMediaElement implements ClipMediaElement {
   set src(value: string) {
     this._src = value;
     this.srcAssignments.push(value);
+    this.error = null;
     this.readyState = 0;
     this.currentTime = 0;
   }
@@ -45,6 +47,7 @@ class FakeMediaElement implements ClipMediaElement {
 
   play(): Promise<void> {
     this.playCalls += 1;
+    if (this.error) return Promise.reject(this.error);
     if (this.nextPlayRejection) {
       const err = this.nextPlayRejection;
       this.nextPlayRejection = null;
@@ -472,6 +475,33 @@ describe('createClipPlaybackController', () => {
     fakeAudio.emit('ended');
     expect(fakeAudio.paused).toBe(true);
     expect(endedCount).toBe(1);
+  });
+
+  test.each([
+    { kind: 'whole file before metadata', first: {}, retry: {}, fragment: '' },
+    { kind: 'another clip after metadata', first: { start: 1, end: 2 }, retry: { start: 3, end: 4 }, fragment: '#t=3' },
+  ])('retries a failed source instead of replaying a stale error ($kind)', async ({ first, retry, fragment }) => {
+    const audio = new FakeMediaElement();
+    const controller = createClipPlaybackController({ createMediaElement: () => audio });
+    const url = '/audio/example.mp3';
+    const states: string[] = [];
+    const callbacks = { onStateChange: (state: string) => states.push(state) };
+
+    controller.play({ url, ...first }, callbacks);
+    if (first.start !== undefined) audio.loadMetadata();
+    audio.error = { code: 2 };
+    audio.emit('error');
+
+    controller.play({ url, ...retry }, callbacks);
+    await Promise.resolve();
+    expect(states).toEqual(['playing', 'error', 'playing']);
+    expect(audio.srcAssignments).toHaveLength(2);
+    expect(audio.src).toBe(url + fragment);
+
+    audio.loadMetadata();
+    controller.play({ url, ...retry }, callbacks);
+    expect(audio.srcAssignments).toHaveLength(2);
+    controller.dispose();
   });
 
   test('defect class: clip_playback_invalid_input_creates_audio fails closed without touching audio element', () => {

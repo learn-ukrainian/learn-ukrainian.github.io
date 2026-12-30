@@ -1,0 +1,66 @@
+{
+  "page": "a1/lesson-06",
+  "fingerprint": "sha256-v2-b64:4aP0-ku4rZMZ2I7VvrJ8tUVEkaLT05glWVO71cxp78M",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "f7e3889f15b4eb46c401f64ef957922d02376c2d41b1d11de9de3b03d49f3481",
+  "model": "gemini-4-neon",
+  "date": "2026-12-29",
+  "recordings_checked": false,
+  "could_count": 13,
+  "about_plan": [
+    "Exercise 11: The plan's Exercises table says to complete the city item with Ки́єві, while the paragraph directly below says to play Ки́їв for the map; the page sensibly tests Ки́їв, so the table row should be aligned to Ки́їв.",
+    "Pictures (Night call): The plan assigns sleeping-lions to 'Mark the change of time without another sentence', but that illustration shows a bright sun with rays rather than night, so it does not visually signal a late-night call.",
+    "Words already taught vs ось and готе́ль: The plan omits both ось and готе́ль from 'Words already taught' (Lessons 1–5) while noting that approved scenes of lessons 4–9 use ось earlier and listing готе́ль among already-public earlier files; recording the exact first lesson for each would prevent ambiguity in Section 6.",
+    "Pictures table (Night call -> sleeping-lions): the plan assigns sleeping-lions to 'Mark the change of time without another sentence', but that illustration depicts a bright daytime sun with rays rather than evening or night.",
+    "Exercises table vs. prose (Exercise 11) and Exercise 7 Q2: the Exercise 11 table specifies completing the city answer with Ки́єві while the prose specifies playing Ки́їв for the map (the page sensibly resolved this by testing Ки́їв instead of untaught locative production); in Exercise 7 Q2 the plan proposed Ки́єві for Є, and the page improved on it with initial-є є́вро."
+  ],
+  "must": [
+    {
+      "place": "Section 5, The two photos (before Exercise 10)",
+      "issue": "Untaught Ukrainian words (написи, на, карті) appear without English meanings in the learner text/image label in a Unit 1 English-directions lesson, violating the untaught-word and Unit 1 English-directions rules; moreover, 'на карті' ('on the map') wrongly calls the four numbered café-table pictures (woman, man, food basket, phone) a map, misleading a beginner or screen-reader user.",
+      "status": "declined",
+      "proof": "These words do not stand on the page, neither in print nor in a label for screen readers. The program that writes page.txt for the readers puts them before the text of a drawing. The page shows only the numbers 1 to 4 under the pictures."
+    },
+    {
+      "place": "Section 3, Where the pen leaves the paper (Ф ф handwriting guide)",
+      "issue": "The join instruction contradicts both the red-circled фо join diagram directly above it and the фото tracing model in Exercise 6: the drawn stroke from the bottom of the right oval of ф enters the lower-left side of о, not the top of о, so a beginner following the text draws a different join than the model they are copying.",
+      "status": "declined",
+      "proof": "Measured on the stroke data of the drawing: the joining line starts at the foot of the right oval of ф, meets о on its left side at 55 to 66 percent of its height, above the middle, and runs on over the top, where the oval begins. The sentence describes this path. The red circle marks the start of the join."
+    }
+  ],
+  "sound_sha256": "sha256-b64:jw5ee080t6cGye6AzhZ4mlxL1_eJFv2ML0O4Q1a_dxo",
+  "sound_check_run": {
+    "run_id": "7d39af33bc2447f6ad610f264e86f55d",
+    "runner": "lead9-s06b"
+  },
+  "response": "{\"fingerprint\": \"sha256-v2-b64:SaqRgSWd2dvJ9hokeFP0A8saqFMMjKT_sNOVqPp6BMc\", \"plan_sha256\": \"f7e3889f15b4eb46c401f64ef957922d02376c2d41b1d11de9de3b03d49f3481\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"Section 5, The two photos (before Exercise 10)\", \"issue\": \"Untaught Ukrainian words (написи, на, карті) appear without English meanings in the learner text/image label in a Unit 1 English-directions lesson, violating the untaught-word and Unit 1 English-directions rules; moreover, 'на карті' ('on the map') wrongly calls the four numbered café-table pictures (woman, man, food basket, phone) a map, misleading a beginner or screen-reader user.\", \"quote\": \"Написи на карті: 1, 2, 3, 4\"}, {\"place\": \"Section 3, Where the pen leaves the paper (Ф ф handwriting guide)\", \"issue\": \"The join instruction contradicts both the red-circled фо join diagram directly above it and the фото tracing model in Exercise 6: the drawn stroke from the bottom of the right oval of ф enters the lower-left side of о, not the top of о, so a beginner following the text draws a different join than the model they are copying.\", \"quote\": \"Join. Lift the pen. From the bottom of the right oval, rise to the top of о in фото.\"}], \"could\": [\"Section 5, A late call (illustration): The sleeping-lions picture shows a bright yellow sun with rays in a daytime sky directly under 'A late call' and before 'That night… both ready for bed… Добра́ніч!', which clashes visually with the bedtime setting.\", \"Section 3, Where the pen leaves the paper (Ф ф handwriting guide and Exercise 6): Capital Ф ends with a long rightward bottom sweep under the whole letter in the guide and tracing strip, whereas the text only says 'hook it to the left on the writing line' (unlike capital Ґ, which stops at the hook); aligning the drawing and description would help learners trace it confidently.\", \"Section 3, Where the pen leaves the paper: The intro sentence promises print and italics 'beside the handwritten forms below', but the three handwriting cards below display only print headers ('Щ щ in print', 'Ф ф in print', 'Ґ ґ in print'), while italics appear only in the intro sentence.\", \"Section 5, Exercise 10 (At the table): Numbering the four '___?' rows 1–4 to match the four numbered pictures above would make pairing each row with its picture clearer.\", \"Section 4, Exercise 9 (Q4 feedback for ’): Calling я 'the final vowel' right next to 'one letter gives й and а' is slightly loose right after teaching that я represents two sounds; 'the final letter' or 'the vowel letter я' would be more precise.\", \"Section 6, Words you’ve met before: ось is filed under 'Words you’ve met before' even though Section 5 introduces it with a full gloss ('On its own, ось means “here is”') and it is not listed under Lessons 1–5 taught words; if it did not appear earlier, filing it with the lesson's words (and checking whether glossed reading words готе́ль and є́вро belong under 'For reading') would keep Section 6 consistent.\", \"Section 3, Handwriting guide and Exercise 6 audio pills: Minor UI polish — trailing full stops sit inside the Join audio buttons ('що.', 'фото.', 'ґудзик.'), and Exercise 6 pairs unstressed 'фото' with stressed 'ґу́дзик'.\", \"Recordings were compared with their words by a separate sound run; they cannot be heard here and are not judged.\"], \"about_plan\": [\"Exercise 11: The plan's Exercises table says to complete the city item with Ки́єві, while the paragraph directly below says to play Ки́їв for the map; the page sensibly tests Ки́їв, so the table row should be aligned to Ки́їв.\", \"Pictures (Night call): The plan assigns sleeping-lions to 'Mark the change of time without another sentence', but that illustration shows a bright sun with rays rather than night, so it does not visually signal a late-night call.\", \"Words already taught vs ось and готе́ль: The plan omits both ось and готе́ль from 'Words already taught' (Lessons 1–5) while noting that approved scenes of lessons 4–9 use ось earlier and listing готе́ль among already-public earlier files; recording the exact first lesson for each would prevent ambiguity in Section 6.\"]}\n{\"fingerprint\": \"sha256-v2-b64:4aP0-ku4rZMZ2I7VvrJ8tUVEkaLT05glWVO71cxp78M\", \"plan_sha256\": \"f7e3889f15b4eb46c401f64ef957922d02376c2d41b1d11de9de3b03d49f3481\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [\"Exercise 9, Q4 feedback for the apostrophe option ('The apostrophe sits before the final vowel.'): calling я 'the final letter' or 'the final vowel letter' would stay consistent with Section 2's letter-versus-sound distinction and the next option's feedback ('one letter gives й and а'), since я after the apostrophe starts with the consonant sound й.\", \"Section 5, A late call illustration (page-4.png): the sleeping-lions art shows a bright yellow sun with rays in a light daytime sky right above a night-time bedtime call ('That night... ready for bed... Добра́ніч!'); although the text keeps the meaning unambiguous, a night or moonlit scene would fit better.\", \"Exercise 10 (At the table, page-4.png): numbering the four blank rows 1–4 to match the four numbered pictures above would help beginners keep their place once the pictures scroll off a phone screen.\", \"Section 3 handwriting cards and Exercise 6 (page-2.png, page-3.png): the three Join captions put the trailing period inside the audio pill ('що.', 'фото.', 'ґудзик.') unlike other inline pills on the page, and Exercise 6 shows 'Word to copy — фото' without a stress mark right above the stressed reference pill 'ґу́дзик'.\", \"Recordings were compared with their words by a separate sound run and cannot be heard here, so audio is not judged.\"], \"about_plan\": [\"Pictures table (Night call -> sleeping-lions): the plan assigns sleeping-lions to 'Mark the change of time without another sentence', but that illustration depicts a bright daytime sun with rays rather than evening or night.\", \"Exercises table vs. prose (Exercise 11) and Exercise 7 Q2: the Exercise 11 table specifies completing the city answer with Ки́єві while the prose specifies playing Ки́їв for the map (the page sensibly resolved this by testing Ки́їв instead of untaught locative production); in Exercise 7 Q2 the plan proposed Ки́єві for Є, and the page improved on it with initial-є є́вро.\"]}\n",
+  "response_sha256": "2f2f65c0fda8630b9a2229447764f1460e1450c512757a8afeb7c89273ad1000",
+  "verdicts": {
+    "ukrainian_check": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14940#issuecomment-8182592282",
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14940#issuecomment-8186895966"
+  },
+  "must_count": 2,
+  "before_fingerprint": "sha256-v2-b64:SaqRgSWd2dvJ9hokeFP0A8saqFMMjKT_sNOVqPp6BMc",
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "reviewer": "gemini-4-neon",
+  "recorded_at": "2026-12-29T14:09:33Z",
+  "step_timestamps": {
+    "sources": "2026-12-24T23:38:03Z",
+    "plan": "2026-12-27T00:38:56Z",
+    "write": "2026-12-28T03:29:53Z",
+    "edit": "2026-12-28T16:42:32Z",
+    "teacher_read": "2026-12-29T10:16:07Z",
+    "ukrainian_check": "2026-12-29T10:34:17Z",
+    "teacher_repairs": "2026-12-29T10:25:16Z",
+    "teacher_reread": "2026-12-29T10:38:00Z",
+    "sound": "2026-12-29T13:12:57Z",
+    "final_read": "2026-12-29T13:21:33Z",
+    "auto_checks": "2026-12-29T14:09:32Z",
+    "publish": "2026-12-29T14:09:33Z"
+  },
+  "task": [
+    "lead9-teach-l06",
+    "lead9-teach-l06b"
+  ]
+}

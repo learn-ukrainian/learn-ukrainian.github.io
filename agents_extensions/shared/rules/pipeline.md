@@ -20,6 +20,7 @@ paths:
 - **Pipeline reviewer: Codex** (`codex-tools`) for the per-dim LLM QG; cross-agent, no self-review (`SELF_REVIEW_DETECTED` audit gate enforces). Cultural and linguistic dimensions use the review-loop ukrainian seats, with no Claude seat. See [`docs/decisions/2026-04-26-reboot-agent-responsibilities.md`](../../docs/decisions/2026-04-26-reboot-agent-responsibilities.md) §2.
 - **Reviewer-as-fixer policy: NO LLM regeneration during review.** Reviewer outputs `<fixes>` find/replace pairs, pipeline applies deterministically. Enforced by ADR-007 (`docs/decisions/2026-04-23-rewrite-strategies-kill-or-revert.md`) and the structural invariant test `tests/test_no_rewrite_contract.py`. V7's REVISE/REJECT path is fail-fast, no scoped regen — see [Phase 4 brief](../../.worktree-briefs/codex-phase-4-a1-20-exemplar.md).
 - **Plans**: DRAFT → REVIEWED → LOCKED lifecycle. Review plan before content build.
+- **Teacher reading before publication (all curricula):** Every page with Ukrainian text for learners goes through Gemini Neon's teacher reading (`scripts/review/teacher_read.py`, with the tutor text, the finished page and its plan), repair and re-read until nothing wrong is left, before the review of record and publication; CI refuses any new or changed learner page without a settled record in `plans/teacher-reads/`.
 - **CF before build (all curriculum content — CORE, seminar, upgrade, repair):**
   Independent cross-family exact-head CF must be **clear** (APPROVE, or
   COMMENT-bound `VERDICT: APPROVE` when GitHub rejects own-PR reviews) on the

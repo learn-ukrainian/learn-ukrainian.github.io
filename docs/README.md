@@ -90,6 +90,9 @@ When in doubt: V7 doc overrides → V6 doc fills in → V5 doc fills in.
 
 ### Operational
 
+- `docs/onboarding/writer.md` — first page for a writer (sources, rules, runbooks, whom to ask)
+- `docs/runbooks/new-page.md` — build and publish a new A1 lesson, biography, or history lesson
+- `docs/runbooks/repair-page.md` — repair a reported fault on a public Ukrainian page
 - `docs/SCRIPTS.md` — commands and scripts
 - `docs/MONITOR-API.md` — Monitor API endpoints
 - `docs/agent-runtime-guide.md` — agent CLI invocation adapter layer
@@ -113,7 +116,7 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 
 <!-- BEGIN GENERATED: catalogue families. Edit docs/knowledge/catalogue.yaml, then run python -m scripts.docs.catalogue readme -->
 
-117 document families and 33 local data stores, generated from `docs/knowledge/catalogue.yaml`. Status words: current = `active`, historical = `archive`.
+118 document families and 33 local data stores, generated from `docs/knowledge/catalogue.yaml`. Status words: current = `active`, historical = `archive`.
 
 ### Document families
 
@@ -123,7 +126,7 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 | `docs-entry-map` | doc_family | current | `docs/README.md` | Cold-start documentation map for humans and agents. It names the one search entry point (python -m lu_machinery.docs.find, mirrored at GET /api/knowledge/find) and ends with the family and store tables generated from this catalogue; its topic prose still dates from the V7 era. |
 | `docs-knowledge-system` | doc_family | current | `docs/knowledge/**`, `docs/architecture/docs-authority-lifecycle.md`, `docs/plans/2026-09-17-docs-knowledge-rollout.md` | Repository knowledge system - this catalogue and its schema, the deterministic docs inventory contract, the authority and lifecycle contract, and the docs-knowledge rollout plan. |
 | `corpus-inventory` | doc_family | current | `docs/corpus-inventory.md` | Prose inventory of data/sources.db tables and the local versus bulk-root storage layout; table counts were last refreshed 2026-07-31 and are stale against the live store. |
-| `top-level-references` | doc_family | current | `docs/ACTIVITY-YAML-REFERENCE.md`, `docs/CLAUDE-CODE-FEATURES.md`, `docs/DICTIONARY-PIPELINE-STATUS.md`, `docs/RUNBOOK-BUILD.md`, `docs/SCRIPTS.md`, `docs/WORKSTREAMS.md`, `docs/agent-bridge-setup-guide.md`, `docs/agent-runtime-guide.md`, `docs/review-protocol.md` | Maintained top-level references for scripts and commands, workstreams, the agent runtime, the review protocol, activity YAML and the dictionary pipeline status. |
+| `top-level-references` | doc_family | current | `docs/ACTIVITY-YAML-REFERENCE.md`, `docs/CLAUDE-CODE-FEATURES.md`, `docs/DICTIONARY-PIPELINE-STATUS.md`, `docs/RUNBOOK-BUILD.md`, `docs/SCRIPTS.md`, `docs/WORKSTREAMS.md`, `docs/agent-runtime-guide.md`, `docs/review-protocol.md` | Maintained top-level references for scripts and commands, workstreams, the agent runtime, the review protocol, activity YAML and the dictionary pipeline status. |
 | `monitor-api-docs` | doc_family | current | `docs/MONITOR-API.md`, `docs/monitor-api/**` | Monitor (Ops) API reference and the agent cold-start measurement log. |
 | `machinery-cutover` | doc_family | current | `docs/machinery/**` | Plans for moving product code off the in-tree machinery mirror. Each plan waits on designated approval before anyone executes it. |
 | `core-lesson-contracts` | doc_family | current | `docs/north-star.md`, `docs/lesson-contract.md`, `docs/lesson-schema-design.md`, `docs/style-guide.md`, `docs/lesson-schema.yaml` | Curriculum north star, lesson contract v4, lesson schema design and the generated lesson schema, plus the human-editor style guide. |
@@ -139,7 +142,8 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 | `strategy` | doc_family | current | `docs/strategy/*` | Strategic direction for the Ukrainian open-model data infrastructure. |
 | `gemma-finetuning-guides` | doc_family | historical | `docs/guides/**` | July 2026 Gemma fine-tuning, Hugging Face plan and trial budget guides tied to the retired fine-tuning plan. |
 | `best-practices` | doc_family | current | `docs/best-practices/**` | Engineering and content standards that CLAUDE.md and the rules point to - code, git, review, prompts, activities, audit, fleet doctrine, module quality, V7 and ULP presentation. |
-| `runbooks` | doc_family | current | `docs/runbooks/*`, `docs/ci/data-tier-selection.md` | Operating procedures for driver seats, harnesses, review isolation, sessions, handoffs, CI, storage, backup, worktree cleanup, module gates and builds. |
+| `onboarding` | doc_family | current | `docs/onboarding/**` | Short role-specific onboarding pages delivered at task start so an unfamiliar agent can begin safely without searching the repository. |
+| `runbooks` | doc_family | current | `docs/runbooks/*`, `docs/ci/data-tier-selection.md`, `docs/workflow/tutor.sha256` | Operating procedures for driver seats, harnesses, review isolation, sessions, handoffs, CI, storage, backup, worktree cleanup, module gates and builds. |
 | `runbooks-atlas` | doc_family | current | `docs/runbooks/atlas-*.md`, `docs/runbooks/word-atlas-*.md`, `docs/runbooks/teacher-curated-*.md`, `docs/runbooks/stem-textbook-*.md` | Word Atlas runbooks - entry model, source census and scope, static API, 20k runner durability, re-enrich campaign, teacher seed rebuild and textbook ingest. |
 | `runbooks-data-foundry` | doc_family | current | `docs/runbooks/ukrainian-data-foundry-*.md` | Ukrainian Data Foundry build, admission, treatment, correction and model-view recipes. |
 | `templates` | doc_family | current | `docs/templates/**` | Task handoff templates (issue, infrastructure, batch review, module correction, plan review, bug investigation) and the bio research dossier template. |
@@ -241,7 +245,7 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 
 | Store | Names | Status | How to query |
 | --- | --- | --- | --- |
-| `data-sources-db` | `data/sources.db` | current | mcp: sources MCP search_sources / search_text / search_literary / query_sum20 / search_esum; api: GET /api/sources/search_text?q=<term>; sqlite: read-only SQL on data/sources.db (table list via sources MCP collection_stats) |
+| `data-sources-db` | `data/sources.db` | current | mcp: sources MCP search_sources / search_text / search_literary / query_sum20 / search_esum; sqlite: read-only SQL on data/sources.db (table list via sources MCP collection_stats) |
 | `data-sum20-staging` | `data/sum20_slovnyk_staging.db`, `data/sum20_staging.db` | current | sqlite: read-only SQL on data/sum20_slovnyk_staging.db or data/sum20_staging.db when present |
 | `data-vesum-db` | `data/vesum.db`, `data/vesum.db.bak`, `data/vesum.db.bak.*`, `data/vesum_shadow_v680.db` | current | mcp: sources MCP verify_word / verify_words / verify_lemma / inspect_word |
 | `data-grac-frequency-db` | `data/grac_frequency.db`, `data/grac-10.db` | current | mcp: sources MCP query_grac with mode frequency or lemma_forms; cache_only=true for offline snapshot lookups |

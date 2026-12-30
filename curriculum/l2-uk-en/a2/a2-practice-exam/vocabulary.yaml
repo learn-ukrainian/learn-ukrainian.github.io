@@ -25,7 +25,7 @@
 - word: письмо
   translation: writing
   pos: noun
-  example: "Письмо має бути коротким і зв'язним."
+  example: "Письмо має бути коротким і зв’язним."
 - word: граматика
   translation: grammar
   pos: noun
@@ -65,7 +65,7 @@
 - word: деталь
   translation: detail
   pos: noun
-  example: "Другий раз читайте для деталей."
+  example: "Перечитайте текст, щоб знайти потрібні деталі."
 - word: головна думка
   translation: main idea
   pos: phrase
@@ -73,7 +73,7 @@
 - word: критерій
   translation: criterion
   pos: noun
-  example: "Критерій письма показує, що оцінюється."
+  example: "Один із критеріїв оцінювання письма — зв’язність тексту."
 - word: доречний
   translation: appropriate
   pos: adjective

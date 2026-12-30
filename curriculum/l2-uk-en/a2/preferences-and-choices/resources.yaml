@@ -1,10 +1,10 @@
-- title: "ULP: Hobbies in Ukrainian"
+- title: "Захоплення і вільний час"
   role: article
   source_ref: "docs/resources/external_resources.yaml: a2-preferences-and-choices"
   url: "https://www.ukrainianlessons.com/fmu23/"
-  notes: "Catalog-backed vocabulary support for talking about preferences and free-time choices."
-- title: "ULP: Expressing Opinions"
+  notes: "Дізнайтеся, як розповісти про свої улюблені заняття."
+- title: "Як висловити думку"
   role: article
   source_ref: "docs/resources/external_resources.yaml: b1-expressing-opinions"
   url: "https://www.ukrainianlessons.com/expressing-opinions/"
-  notes: "Optional follow-up for opinion phrases; use selectively at A2."
+  notes: "Виберіть одну фразу й поясніть свій вибір."

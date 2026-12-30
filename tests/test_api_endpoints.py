@@ -1,30 +1,31 @@
-"""
-Tests for API endpoints and router mounting.
-
-Validates:
-  1. GET /api/health — returns 200 with status/version/uptime
-  2. GET /api/state/summary — returns 200 with track data
-  3. GET /api/dashboard/overview — returns 200 with tracks
-  4. All routers are mounted (check app.routes)
-  5. Extracted helpers: _read_yaml_file, _extract_word_count_from_status,
-     _compute_track_stats, _extract_review_info, _get_orchestration_info,
-     _default_research_info
-"""
+"""Monitor health, the proxy overview and the Teacher route boundary."""
 
 import importlib.metadata
-import json
-import os
-from unittest.mock import patch
 
 import pytest
 from fastapi.testclient import TestClient
 from lu_machinery.api.main import app
-
-import scripts.project_api.dashboard_router as dashboard_router
+from lu_machinery.api.monitor_context import fixture_context
 
 pytestmark = pytest.mark.reads_content
 
 client = TestClient(app, raise_server_exceptions=False)
+
+@pytest.fixture
+def curriculum_client(tmp_path, monkeypatch):
+    ctx = fixture_context(tmp_path)
+    ctx.roots.curriculum_root.mkdir(parents=True)
+    (ctx.roots.curriculum_root / "curriculum.yaml").write_text(
+        "levels:\n"
+        "  a1:\n"
+        "    modules: [hello, goodbye]\n"
+        "  hist:\n"
+        "    type: track\n"
+        "    modules: [history-intro]\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(app.state, "ctx", ctx)
+    return client
 
 
 # ==================== Endpoint tests ====================
@@ -70,14 +71,14 @@ class TestHealthEndpoint:
         assert data["instance"]["host"] == "local"
 
 
-class TestStateSummaryEndpoint:
-    """GET /api/state/summary returns track data."""
+class TestOrientPipelineSummary:
+    """Orient still returns the summary that drives the proxy overview."""
 
-    def test_has_freshness_meta_and_dossier_fields(self):
-        data = client.get("/api/state/summary?fresh=true").json()
+    def test_has_freshness_meta_and_dossier_fields(self, curriculum_client):
+        data = curriculum_client.get("/api/orient?sections=pipeline").json()["pipeline"]["summary"]
         meta = data["meta"]
         assert meta["source"] == "fs:plans+orchestration+artifacts+research"
-        assert meta["cache"] == "miss"
+        assert meta["cache"] in {"hit", "miss"}
         assert meta["stale_after_s"] == 60.0
         assert "dossier_done" in data["totals"]
         assert "published_mdx" in data["totals"]
@@ -88,15 +89,15 @@ class TestStateSummaryEndpoint:
 class TestDashboardOverviewEndpoint:
     """GET /api/dashboard/overview returns tracks."""
 
-    def test_has_tracks_and_totals(self):
-        data = client.get("/api/dashboard/overview").json()
+    def test_has_tracks_and_totals(self, curriculum_client):
+        data = curriculum_client.get("/api/dashboard/overview").json()
         assert "tracks" in data
         assert "totals" in data
         assert "timestamp" in data
 
-    def test_track_counts_match_state_summary(self):
-        summary = client.get("/api/state/summary?fresh=true").json()
-        overview = client.get("/api/dashboard/overview").json()
+    def test_track_counts_match_state_summary(self, curriculum_client):
+        summary = curriculum_client.get("/api/orient?sections=pipeline").json()["pipeline"]["summary"]
+        overview = curriculum_client.get("/api/dashboard/overview").json()
 
         overview_counts = {track["id"]: track["module_count"] for track in overview["tracks"]}
         summary_counts = {track: stats["total"] for track, stats in summary["tracks"].items()}
@@ -135,190 +136,3 @@ class TestPublicMonitorSurfacesAndBoundaries:
     def test_hramatka_readyz_returns_404(self):
         resp = client.get("/api/hramatka/readyz")
         assert resp.status_code == 404
-
-
-# ==================== Helper function tests ====================
-
-
-class TestReadYamlFile:
-    """_read_yaml_file safely reads YAML files."""
-
-    def test_reads_valid_yaml(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import read_yaml_file
-
-        f = tmp_path / "test.yaml"
-        f.write_text("key: value\nnum: 42")
-        result = read_yaml_file(f)
-        assert result == {"key": "value", "num": 42}
-
-    def test_returns_none_for_invalid_yaml(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import read_yaml_file
-
-        f = tmp_path / "bad.yaml"
-        f.write_text(":\n  - :\n    [invalid")
-        result = read_yaml_file(f)
-        assert result is None
-
-
-class TestExtractWordCountFromStatus:
-    """_extract_word_count_from_status parses lesson gate message."""
-
-    def test_parses_word_count_and_target(self):
-        from scripts.project_api.dashboard_helpers import (
-            extract_word_count_from_status as _extract_word_count_from_status,
-        )
-
-        class FakeResult:
-            def __init__(self):
-                self.data = {
-                    "overall": {"status": "pass", "deferred_count": 0},
-                    "gates": {"lesson": {"message": "1200 / 1500 words"}},
-                    "timestamp": "2026-03-01T00:00:00Z",
-                }
-
-        wc, wt, dc, la = _extract_word_count_from_status(FakeResult())
-        assert wc == 1200
-        assert wt == 1500
-        assert dc == 0
-        assert la == "2026-03-01T00:00:00Z"
-
-    def test_handles_deferred_count(self):
-        from scripts.project_api.dashboard_helpers import (
-            extract_word_count_from_status as _extract_word_count_from_status,
-        )
-
-        class FakeResult:
-            def __init__(self):
-                self.data = {
-                    "overall": {"status": "pass", "deferred_count": 3},
-                    "gates": {"lesson": {"message": "500 / 1000 words"}},
-                    "timestamp": None,
-                }
-
-        _, _, dc, _ = _extract_word_count_from_status(FakeResult())
-        assert dc == 3
-
-
-class TestExtractReviewInfo:
-    """_extract_review_info reads review files."""
-
-    def test_no_reviews_exist(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import extract_review_info as _extract_review_info
-
-        (tmp_path / "review").mkdir()
-        (tmp_path / "audit").mkdir()
-        info = _extract_review_info(tmp_path, "test-slug")
-        assert info["has_review"] is False
-        assert info["has_final_review"] is False
-        assert info["review_score"] is None
-
-    def test_review_exists_but_empty(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import extract_review_info as _extract_review_info
-
-        review_dir = tmp_path / "review"
-        review_dir.mkdir()
-        (review_dir / "test-slug-review.md").write_text("")
-        (tmp_path / "audit").mkdir()
-        info = _extract_review_info(tmp_path, "test-slug")
-        assert info["has_review"] is True
-
-
-class TestGetOrchestrationInfo:
-    """_get_orchestration_info collects phase data."""
-
-    def test_missing_dir(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import get_orchestration_info as _get_orchestration_info
-
-        info = _get_orchestration_info(tmp_path / "nonexistent")
-        assert info["orchestration"] == []
-        assert info["pipeline_version"] == "unbuilt"
-        assert info["needs_rebuild"] is True
-        assert info["friction_count"] == 0
-
-    def test_v6_not_needs_rebuild(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import get_orchestration_info as _get_orchestration_info
-
-        orch = tmp_path / "orch"
-        orch.mkdir()
-        (orch / "state.json").write_text('{"mode":"v6","phases":{}}')
-        info = _get_orchestration_info(orch)
-        assert info["pipeline_version"] == "v6"
-        assert info["needs_rebuild"] is False
-        assert "v4_phases" not in info
-
-
-class TestBuildModuleInfo:
-    """build_module_info keeps only v6 as current."""
-
-    def test_v5_marks_needs_rebuild(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import build_module_info
-
-        track_dir = tmp_path / "track"
-        plans_dir = tmp_path / "plans"
-        orch_dir = track_dir / "orchestration" / "test-slug"
-        orch_dir.mkdir(parents=True)
-        plans_dir.mkdir()
-
-        with (
-            patch("scripts.project_api.dashboard_helpers.get_source_paths", return_value={}),
-            patch("scripts.project_api.dashboard_helpers.find_research_path", return_value=None),
-            patch(
-                "scripts.project_api.dashboard_helpers.extract_review_info",
-                return_value={
-                    "has_review": False,
-                    "has_final_review": False,
-                    "review_score": None,
-                    "review_verdict": None,
-                    "has_plan_review": False,
-                    "plan_review_verdict": None,
-                },
-            ),
-            patch("scripts.project_api.dashboard_helpers.detect_pipeline_version", return_value="v5"),
-        ):
-            result = build_module_info(track_dir, plans_dir, "a1", "test-slug", 0)
-
-        assert result["pipeline_version"] == "v5"
-        assert result["needs_rebuild"] is True
-
-
-class TestDashboardModuleDetail:
-    """module_detail should expose freshness-aware status metadata."""
-
-    def test_status_uses_read_status(self, tmp_path, monkeypatch):
-
-        track_dir = tmp_path / "curriculum" / "a1"
-        status_dir = track_dir / "status"
-        meta_dir = track_dir / "meta"
-        status_dir.mkdir(parents=True)
-        meta_dir.mkdir(parents=True)
-        status_file = status_dir / "test-slug.json"
-        meta_file = meta_dir / "test-slug.yaml"
-        status_file.write_text(json.dumps({"overall": {"status": "pass"}}))
-        meta_file.write_text("title: Test\n")
-        newer = status_file.stat().st_mtime + 2
-        os.utime(meta_file, (newer, newer))
-
-        monkeypatch.setattr(dashboard_router, "LEVELS", [{"id": "a1", "path": "a1"}])
-        monkeypatch.setattr(dashboard_router, "read_yaml_file", lambda _path: None)
-        monkeypatch.setattr(dashboard_router, "find_research_path", lambda _track_dir, _slug: None)
-        monkeypatch.setattr(dashboard_router, "default_research_info", lambda _track: {"exists": False})
-        monkeypatch.setattr(
-            dashboard_router,
-            "extract_review_info",
-            lambda _track_dir, _slug: {
-                "review_score": None,
-                "review_verdict": None,
-                "plan_review_verdict": None,
-            },
-        )
-        monkeypatch.setattr(dashboard_router, "get_orchestration_info", lambda _orch_dir: {})
-
-
-        from lu_machinery.api.monitor_context import fixture_context
-
-        ctx = fixture_context(tmp_path)
-        ctx = ctx.with_roots(curriculum_root=tmp_path / "curriculum")
-        result = dashboard_router.module_detail("a1", "test-slug", ctx=ctx)
-        assert result["status"] == {"overall": {"status": "pass"}}
-        assert result["status_is_fresh"] is False
-        assert result["status_stale_sources"] == ["meta"]

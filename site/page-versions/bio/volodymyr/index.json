@@ -1,0 +1,11 @@
+{
+  "schema": "page-versions.v1",
+  "page": "bio/volodymyr",
+  "selected": {
+    "version": "0.9",
+    "date": "2026-12-26",
+    "change": "Додали дату й номер версії.",
+    "sha256": "556ef965e9fa3ca02fceed40dd8bb2659e110c3da9038c2d6eaa9d5754a87ae8"
+  },
+  "kept": []
+}

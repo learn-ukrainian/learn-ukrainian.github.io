@@ -45,6 +45,8 @@
     overflow-wrap: break-word;
   }
   p { max-width: 64ch; margin: 0 0 1.1rem; }
+  /* Only a serif italic gives т, и, п, д and г the shapes of handwriting; a sans-serif merely leans them. */
+  p i { font-family: Georgia, 'Times New Roman', 'Noto Serif', serif; font-size: 1.12em; }
   a { color: var(--lu-primary); text-underline-offset: 0.24em; }
   button { font-family: inherit; }
 
@@ -108,6 +110,8 @@
   .scene > * { display: block; width: 100%; height: auto; }
   .cover .scene { transform: rotate(1.2deg); }
   article .scene { max-width: 40rem; margin: 0 0 1.8rem; }
+  .next-picture { flex: none; width: min(24vw, 9rem); }
+  .next-picture .scene { margin: 0; padding: 4px; transform: rotate(-2deg); }
   .pictures {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -171,6 +175,20 @@
   /* ---------- Parts ---------- */
   section { scroll-margin-top: 1.5rem; }
   section + section { margin-top: 5.5rem; }
+  /* Skip offscreen layout while the lesson HTML arrives. Resolve all section
+     heights when the trail initializes, before learners can navigate between
+     exercises. Fragment links need their final positions from the outset. */
+  @media screen {
+    .trail:not([data-ready]) + article[data-below-cover]:not(:has(:target)) {
+      content-visibility: hidden;
+      contain-intrinsic-block-size: 100vh;
+    }
+    .trail:not([data-ready]) + article:not(:has(:target)) > section {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 100vh;
+      overflow-clip-margin: 3rem;
+    }
+  }
   .part { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
   .part::after { content: ''; flex: 1; height: 1px; background: var(--tp-rule); }
   .stamp {
@@ -257,6 +275,17 @@
   .two li { grid-template-columns: 9.5rem minmax(0, 1fr); }
   .two li:last-child { border-bottom: 0; }
 
+  table { width: 100%; margin: 1.2rem 0 1.5rem; border-collapse: collapse; border-bottom: 1px solid var(--tp-rule); }
+  th, td { padding: 0.55rem 1rem 0.55rem 0; vertical-align: baseline; text-align: left; overflow-wrap: normal; border-top: 1px solid var(--tp-rule); }
+  td:first-child { white-space: nowrap; }
+  th { font-size: 0.9rem; color: var(--lu-text-muted); }
+  th:last-child, td:last-child { padding-right: 0; }
+  td b { font-size: 1.2rem; }
+  /* A conversation without a recording: each word of a sentence is a small button of its own. */
+  table:has(td:nth-child(2) > button + button) button[data-say] { min-height: 36px; margin: 2px 0; padding: 0 0.6em 0 0.25em; }
+  table:has(td:nth-child(2) > button + button) button[data-say] > [aria-hidden] { width: 1.5rem; height: 1.5rem; }
+  p:has(> button:nth-of-type(8)) { line-height: 2.3; }
+
   /* A word inside a sentence must not push the lines apart. */
   p:not(.row, .lead, .alone) > button[data-say] { min-height: 32px; margin: -3px 0; padding: 0 0.6em 0 0.25em; }
   p:not(.row, .lead, .alone) > button[data-say] > [aria-hidden] { width: 1.5rem; height: 1.5rem; }
@@ -303,6 +332,9 @@
   .find { padding: 1.1rem 0; border-top: 1px solid var(--tp-rule); }
   .find:last-child { padding-bottom: 0; }
   .find .big { margin-bottom: 0.7rem; }
+  .find > img { display: block; width: min(100%, 20rem); height: auto; margin-bottom: 1rem; border: 1px solid var(--tp-rule); }
+  .aloud { margin: 0.8rem 0 0; }
+  .aloud:empty { display: none; }
 
   .exercise [class*='activityContainer'], .exercise [class*='dialogueContainer'] { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
   /* The kind of exercise and its help stand in the corner, on the line of the number. */
@@ -315,7 +347,7 @@
   .exercise [class*='quizQuestion'] { margin: 0; padding: 0 0 1.5rem; }
   .exercise [class*='quizQuestion']:last-child { padding-bottom: 0; }
   .exercise [class*='questionImage'], .exercise [data-activity='quiz-options'] img { border: 1px solid var(--tp-stamp-ink); border-radius: 6px; }
-  .exercise [class*='questionImage'] { width: 100%; }
+  .exercise [class*='questionImage'] { width: 100%; height: auto; }
   .exercise [data-activity='quiz-options'] img { width: 100%; max-width: none; height: auto; }
   .exercise button { border-radius: 8px; }
   .exercise button[data-say] { border-radius: 999px; }
@@ -375,6 +407,9 @@
   .exercise .practice-stress button.stress-vowel { min-width: 46px; font-size: inherit; color: var(--lu-text); background: color-mix(in srgb, var(--vowel) 10%, var(--lu-surface)); border-color: var(--vowel); }
   .exercise .practice-stress button.stress-vowel:is(.correct, .wrong), .exercise [data-activity='order'] button:disabled:not([class*='submit']) { color: var(--lu-text); opacity: 1; }
   .exercise :is(.stress-vowel-key, .practice-stress-verdict) { display: none; }
+  /* The places between the letters are narrow, so that a word stays on one line on a phone. */
+  .exercise [data-activity='divide-words-letters'] { --co-gray-300: var(--lu-text-muted); --co-blue-deep: var(--lu-primary); }
+  .exercise button[data-activity='divide-words-split'] { min-width: 34px; }
 
   @media (min-width: 640px) {
     /* A question about a picture: the picture on the left, the answers beside it. */
@@ -382,6 +417,34 @@
     .exercise [class*='quizQuestion'] > [class*='questionImage'] { grid-area: 1 / 1 / 4 / 2; width: 100%; margin: 0; }
     .exercise [class*='quizQuestion']:has(> [class*='questionImage']) > :not([class*='questionImage']) { grid-column: 2; }
   }
+
+  /* ---------- A lesson in which every recorded word has its button (everyWordAloud) ---------- */
+  /* The small button of a running text, wherever the word stands. Its mark is not text, so a sentence stays a sentence. */
+  [data-inline] { min-height: 32px; min-width: 0; margin: -3px 0; padding: 0 0.6em 0 0.25em; }
+  [data-inline] > [aria-hidden] { width: 1.5rem; height: 1.5rem; }
+  [data-inline] > [aria-hidden]::before { content: '▶'; }
+  .exercise button[data-say][data-inline] { font-size: inherit; }
+  /* The handwriting guide gives its own buttons a frame; the button of a word keeps its shape there too. */
+  [data-activity='handwriting-guide'] button[data-say][data-inline] { min-height: 32px; margin: -3px 0; padding: 0 0.6em 0 0.25em; font-weight: 700; border-width: 1px; border-radius: 999px; }
+  .exercise [class*='feedback'] > p:last-child:has([data-inline]) { margin-bottom: 0; }
+  /* A word that would give the answer away keeps the room of its button until the learner has answered. */
+  [data-waiting] { background: none; border-color: transparent; cursor: inherit; }
+  [data-waiting] > [aria-hidden] { visibility: hidden; }
+  /* The button of a choice stands beside it, in a room that is there from the start. */
+  [data-aloud-choice] { display: inline-flex; align-items: center; gap: 0.3rem; max-width: 100%; }
+  [data-aloud-choice] > button { min-width: 0; }
+  [data-aloud-room] { flex: none; width: 34px; height: 34px; }
+  [data-aloud-room] > button[data-say][data-inline][data-state] { width: 34px; height: 34px; min-width: 34px; min-height: 34px; margin: 0; border-width: 3px; }
+  .exercise [data-activity='order'] [data-aloud-choice] { display: flex; }
+  .exercise [data-activity='quiz-options']:has(img) [data-aloud-choice] { flex-direction: column; }
+  /* TrueFalseAloud prints the statement itself. */
+  .exercise [data-activity='tf-question'] > p:empty { display: none; }
+
+  /* One recording of a whole conversation. The mark shows what the next press does. */
+  button[data-say][data-whole] { flex: none; }
+  .row:has([data-whole]) { margin: 0 0 0.6rem; font-size: 1.05rem; }
+  [data-whole] > [aria-hidden]::before { content: '▶'; }
+  [data-whole][data-state='playing'] > [aria-hidden]::before { content: '■'; }
 
   /* ---------- Credits ---------- */
   .credits { margin-top: 5.5rem; padding-top: 1.4rem; border-top: 1px solid var(--tp-rule); font-size: 0.88rem; line-height: 1.55; color: var(--lu-text-muted); }
@@ -436,13 +499,20 @@
     .subtitle { margin-bottom: 1.3rem; }
     .pictures { grid-template-columns: 1fr 1fr; }
     .pictures figure { transform: none !important; padding: 6px; }
-    .pictures figure:nth-child(2) { grid-area: 2 / 1 / 3 / 3; }
+    .pictures figure:nth-child(2):nth-last-child(2) { grid-area: 2 / 1 / 3 / 3; }
     .vowels { grid-template-columns: 1fr 1fr; }
     .two { grid-template-columns: 1fr; }
     section + section, .credits { margin-top: 4rem; }
     h3 { margin-top: 2.4rem; font-size: 1.45rem; }
   }
   @media (max-width: 480px) {
+    /* A conversation: speaker, line, English. On a phone the English stands under the line, which keeps the whole width. */
+    table:not(:has(thead)):has(td:nth-child(2) > button) tbody { display: grid; grid-template-columns: minmax(4rem, min-content) minmax(0, 1fr); }
+    table:not(:has(thead)):has(td:nth-child(2) > button) tr { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+    table:not(:has(thead)):has(td:nth-child(2) > button) td:first-child { white-space: normal; }
+    table:not(:has(thead)):has(td:nth-child(2) > button) td:nth-child(2) { padding-right: 0; }
+    table:not(:has(thead)):has(td:nth-child(2) > button) td:nth-child(3) { grid-column: 2; padding-top: 0; border-top: 0; }
+    :scope[data-every-word-aloud] td:first-child { white-space: normal; }
     .letters { display: grid; grid-template-columns: repeat(7, minmax(0, 3.4rem)); gap: 0.35rem; }
     .letters span { width: auto; height: 3.4rem; font-size: 1.75rem; box-shadow: none; }
     .hands { display: grid; grid-template-columns: 1fr 1fr; }
@@ -458,6 +528,14 @@
     .exercise form > button[data-say] { margin-bottom: 0.6rem; }
     .exercise { margin-inline: -0.4rem; }
     .exercise [data-activity='quiz-options']:has(img) button { padding: 0.35rem; }
+  }
+  /* The smallest phones: a word stays in one piece, and the kind of exercise does not lie over its number. */
+  @media (max-width: 360px) {
+    .vowel { padding-inline: 0.45rem; }
+    .vowel li button { margin-right: 0; font-size: 1rem; white-space: nowrap; }
+    .dictionary li { grid-template-columns: 1fr; gap: 0.2rem; }
+    .two li { grid-template-columns: minmax(0, 1fr) 6.2rem; gap: 0.5rem; }
+    .exercise [class*='activityHeader'] > span:not([class*='activityIcon']) { display: none; }
   }
   @media (forced-colors: active) { .exercise::before, .trim { visibility: hidden; } }
 }

@@ -11,6 +11,7 @@
  * - Exemptions for unconfirmed ULIF stresses live in `stressExemptions` ({ slug, word, reason }).
  * - Recorded reasons for Wikipedia citations live in `wikipediaReasons` ({ slug, url, reason }).
  * - Recorded reasons for all-approximate map stops live in `approxStopsReasons` ({ slug, reason }).
+ * - Mistakes that later checks found on published pages live in KNOWN_CASES below, under the same rule.
  *
  * One-off command to shrink the baseline after fixing biographies
  * (preserves existing `stressExemptions`, `wikipediaReasons`, and `approxStopsReasons`;
@@ -22,10 +23,11 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { setImmediate as nextTurn } from 'node:timers/promises';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
 import sharp from 'sharp';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, describe, expect, it } from 'vitest';
 import people from '../../src/data/bio/people.json';
 import PersonPage from '../../src/pages/bio/[person].astro';
 import { loadPublished } from '../../src/trail-post/bio/catalog';
@@ -71,7 +73,11 @@ type CheckId =
   | 'in-page-navigation-markdown'
   | 'inert-button'
   | 'paragraph-rhythm'
-  | 'picture-credit-address';
+  | 'picture-credit-address'
+  | 'store-id-or-production-note'
+  | 'repeated-neighbouring-note'
+  | 'second-glossary'
+  | 'short-dash';
 
 interface Violation {
   slug: string;
@@ -1087,6 +1093,9 @@ const htmlParseWindow = new Window({
 afterAll(async () => {
   await htmlParseWindow.happyDOM.close();
 });
+// happy-dom holds its query results in WeakRefs, and those keep every parsed page in memory until
+// the event loop turns. Synchronous cases never let it turn: 41 lives filled the 2 GB heap.
+afterEach(() => nextTurn());
 
 // --- Check 13: data-reveal button visible text missing before its controlled panel in Markdown ---
 function section(
@@ -1556,6 +1565,139 @@ function detectPictureCreditAddresses(entry: LoadedBiography): Violation[] {
   });
 }
 
+// --- Check: IDs of our stores and notes of our own production in the list of sources ---
+// Record and file names, a source letter with a zero-padded record number, a dictionary record.
+const STORE_ID_RE =
+  /[0-9a-f]{8}_c\d+|\d+-klas-[\w-]+|ukrlib-[\w-]+|[\w.-]+\.(?:pdf|djvu|txt|json|md)(?!\w)|(?<![\p{L}\d])[А-ЯІЇЄҐ]{1,2} 0\d{3}(?!\d)|(?<!\p{L})запис \d{6,}/gu;
+// Only sentences about our own checking and editing. «Лист скорочено» tells the reader about a
+// quotation, and «столицю перенесено до Києва» tells history: both stay.
+const PRODUCTION_NOTE_RE =
+  /(?<!\p{L})(?:(?:звірено|перевірено) (?:за|з|із)|відкрито (?:звичайну|титульну) сторінку|в оповіді скорочено|в оповідь не перенесено|(?:епізод|розповідь|припущення)(?: \p{L}+){0,4} перенесено до)(?!\p{L})/giu;
+
+/** The text of a fragment with the content of <code>, where record IDs like to stand. */
+function fragmentText(html: string): string {
+  return decodeHtmlEntities(html.replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Only our own words: a quotation keeps the wording and the dash of its source. */
+function withoutQuotations(text: string): string {
+  const shorter = text.replace(/«[^«»]*»|„[^„“”]*[“”]|“[^“”]*”/g, '…');
+  return shorter === text ? text : withoutQuotations(shorter);
+}
+
+function detectStoreIdsAndProductionNotes(entry: LoadedBiography): Violation[] {
+  const { slug, story } = entry;
+  const check = 'store-id-or-production-note';
+  const violations: Violation[] = [];
+  for (const { location, html } of sourceSections(story)) {
+    const text = fragmentText(html).replace(/https?:\/\/\S+/g, ' ');
+    const found = [...(text.match(STORE_ID_RE) ?? [])];
+    // The introduction may say how the facts were checked.
+    if (location !== 'sourceIntro') {
+      found.push(...(withoutQuotations(text).match(PRODUCTION_NOTE_RE) ?? []));
+    }
+    for (const match of found) violations.push({ slug, check, detail: `${location} | ${match}` });
+  }
+  return dedupeViolations(violations);
+}
+
+// --- Check: the same note twice in neighbouring places ---
+function detectRepeatedNeighbouringNotes(entry: LoadedBiography): Violation[] {
+  const { slug, story } = entry;
+  const check = 'repeated-neighbouring-note';
+  const withoutParagraphNumber = (note: string) =>
+    note.replace(/^(?:Абзац\p{L}* )?\d+\p{L}?(?:[–-]\d+\p{L}?)?\. ?/u, '');
+  const lists = [
+    story.chapters.flatMap(({ paragraphs }) =>
+      paragraphs.map((p) => ({
+        place: `p.${p.n}`,
+        note: withoutParagraphNumber(fragmentText(p.evidence ?? '')),
+      })),
+    ),
+    ...story.sources.map(({ id, body }) =>
+      [...parseFragment(body.join('\n')).content.querySelectorAll('p,li,tr')]
+        .filter((node) => !node.closest('blockquote') && !node.querySelector('p,li,tr'))
+        .map((node, index) => {
+          const note = fragmentText(node.innerHTML);
+          return {
+            place: `sources.${id}.${index + 1}`,
+            // Only ev1 numbers its notes by paragraph. Elsewhere the number is a year and counts.
+            note: id === 'ev1' ? withoutParagraphNumber(note) : note,
+          };
+        }),
+    ),
+  ];
+  return lists.flatMap((notes) =>
+    notes.flatMap(({ place, note }, index) => {
+      const before = notes[index - 1];
+      if (!note || note !== before?.note || /^Там само(?!\p{L})/u.test(note)) return [];
+      return [{ slug, check, detail: `${place} repeats ${before.place}` }];
+    }),
+  );
+}
+
+// --- Check: a glossary block that stands twice ---
+function detectSecondGlossary(entry: LoadedBiography): Violation[] {
+  const { slug, story } = entry;
+  const check = 'second-glossary';
+  const plain = (html: string) => fragmentText(html).replaceAll('\u0301', '').toLowerCase();
+  const meanings = story.glossary.map(({ meaning }) => plain(meaning));
+  const cards = story.glossary.map(({ word, meaning }) => plain(`${word} — ${meaning}`));
+  const places = cards.flatMap((card, index) =>
+    cards.indexOf(card) < index ? [`glossary | ${story.glossary[index].word}`] : [],
+  );
+  // A note may explain a few words again. Half of the meanings in one section are a copy.
+  for (const { location, html } of collectHtmlSections(story)) {
+    const text = plain(html);
+    const copied = meanings.filter((meaning) => text.includes(meaning)).length;
+    if (copied >= Math.max(2, meanings.length / 2)) places.push(location);
+  }
+  return places.map((detail) => ({ slug, check, detail }));
+}
+
+// --- Check: a short dash (–) between spaces where the long one (—) belongs ---
+const NUMBER = '(?:\\d|(?<!\\p{L})[IVXLC]+(?!\\p{L}))';
+const RANGE_START_RE = new RegExp(`${NUMBER}\\S*(?: \\S+)?$`, 'u');
+const RANGE_END_RE = new RegExp(`^(?:\\S+ )?\\S*${NUMBER}`, 'u');
+
+function detectShortDashes(entry: LoadedBiography): Violation[] {
+  const { slug, story } = entry;
+  const check = 'short-dash';
+  const passages = [
+    { location: 'sentence', text: joinPassages(story.sentence) },
+    ...story.chapters.flatMap((chapter) =>
+      chapter.paragraphs.map((p) => ({ location: `p.${p.n}`, text: joinPassages(p.text) })),
+    ),
+  ];
+  // A passage with a dictionary word is stored in parts, which only make sense joined.
+  const strings = storyStrings(story).filter(
+    ({ location }) => !/^sentence\.|^chapters\.\d+\.paragraphs\.\d+\.text\./.test(location),
+  );
+  const violations: Violation[] = [];
+  for (const { location, text } of [...passages, ...strings]) {
+    if (!text.includes('–')) continue;
+    const { content } = parseFragment(text);
+    content.querySelectorAll('q,blockquote,cite,code').forEach((node) => node.replaceWith('…'));
+    content
+      .querySelectorAll('p,li,td,th,h3,h4,div,br,figcaption,text')
+      .forEach((node) => node.after(' '));
+    const own = withoutQuotations(content.textContent.replace(/\s+/g, ' '));
+    for (const { index } of own.matchAll(/(?<= )–(?= )/g)) {
+      const before = own.slice(0, index).trimEnd();
+      const after = own.slice(index + 1).trimStart();
+      // «XI – початок XII століття» and «27 травня – 5 червня» are ranges.
+      if (RANGE_START_RE.test(before) && RANGE_END_RE.test(after)) continue;
+      const [left, right] = [before.split(' ').at(-1)!, after.split(' ')[0]];
+      // A foreign title keeps its own dash.
+      if (/\p{Script=Latin}/u.test(left + right)) continue;
+      violations.push({ slug, check, detail: `${location} | ${left} – ${right}` });
+    }
+  }
+  return dedupeViolations(violations);
+}
+
 function runCheckAcrossEntries(
   check: CheckId,
   entries: LoadedBiography[],
@@ -1684,6 +1826,18 @@ function runCheckAcrossEntries(
     case 'picture-credit-address':
       violations = entries.flatMap(detectPictureCreditAddresses);
       break;
+    case 'store-id-or-production-note':
+      violations = entries.flatMap(detectStoreIdsAndProductionNotes);
+      break;
+    case 'repeated-neighbouring-note':
+      violations = entries.flatMap(detectRepeatedNeighbouringNotes);
+      break;
+    case 'second-glossary':
+      violations = entries.flatMap(detectSecondGlossary);
+      break;
+    case 'short-dash':
+      violations = entries.flatMap(detectShortDashes);
+      break;
   }
 
   return { violations: sortViolations(violations), unusedExemptions: [], invalidReasons };
@@ -1767,6 +1921,10 @@ const ALL_CHECKS: CheckId[] = [
   'inert-button',
   'paragraph-rhythm',
   'picture-credit-address',
+  'store-id-or-production-note',
+  'repeated-neighbouring-note',
+  'second-glossary',
+  'short-dash',
 ];
 
 function loadBaseline(): Baseline {
@@ -1789,6 +1947,13 @@ function findAddedBaselineViolations(
 ): Violation[] {
   const baseKeys = new Set(baseViolations.map(violationKey));
   return proposed.filter((v) => !baseKeys.has(violationKey(v)));
+}
+
+function findAddedKnownCases(baseSource: string, cases: Violation[]): Violation[] {
+  return cases.filter(
+    ({ slug, check, detail }) =>
+      !baseSource.includes(`{ slug: '${slug}', check: '${check}', detail: '${detail}' }`),
+  );
 }
 
 function shrinkBaseline(existing: Baseline, actual: Violation[], allowBootstrap = false): Baseline {
@@ -1869,6 +2034,35 @@ function loadBaseMainBaseline(): Baseline | null {
   });
 }
 
+// Mistakes that stood on published pages when their check began. Repair the page and delete the
+// line; a new line is refused.
+// prettier-ignore
+const KNOWN_CASES: Violation[] = [
+  { slug: 'danylo-romanovych', check: 'store-id-or-production-note', detail: 'sources.ev8 | звірено з' },
+  { slug: 'ivan-franko', check: 'store-id-or-production-note', detail: 'sources.ev1 | звірено за' },
+  { slug: 'ivan-franko', check: 'store-id-or-production-note', detail: 'sources.ev1 | розповідь перенесено до' },
+  { slug: 'ivan-franko', check: 'store-id-or-production-note', detail: 'sources.ev1 | Припущення про ревматоїдний поліартрит перенесено до' },
+  { slug: 'anna-yaroslavna', check: 'repeated-neighbouring-note', detail: 'p.3 repeats p.2' },
+  { slug: 'ivan-bohun', check: 'repeated-neighbouring-note', detail: 'p.8 repeats p.7' },
+  { slug: 'ivan-bohun', check: 'repeated-neighbouring-note', detail: 'p.78 repeats p.77' },
+  { slug: 'ivan-bohun', check: 'repeated-neighbouring-note', detail: 'p.97 repeats p.96' },
+  { slug: 'ivan-sirko', check: 'repeated-neighbouring-note', detail: 'p.7 repeats p.6' },
+  { slug: 'ivan-sirko', check: 'repeated-neighbouring-note', detail: 'p.50 repeats p.49' },
+  { slug: 'ivan-sirko', check: 'repeated-neighbouring-note', detail: 'p.53 repeats p.52' },
+  { slug: 'ivan-sirko', check: 'repeated-neighbouring-note', detail: 'p.54 repeats p.53' },
+  { slug: 'ivan-sirko', check: 'repeated-neighbouring-note', detail: 'p.55 repeats p.54' },
+  { slug: 'ivan-sirko', check: 'repeated-neighbouring-note', detail: 'p.56 repeats p.55' },
+  { slug: 'ivan-sirko', check: 'repeated-neighbouring-note', detail: 'p.57 repeats p.56' },
+  { slug: 'ivan-sirko', check: 'repeated-neighbouring-note', detail: 'p.60 repeats p.59' },
+  { slug: 'ivan-sirko', check: 'repeated-neighbouring-note', detail: 'p.61 repeats p.60' },
+  { slug: 'ivan-sirko', check: 'repeated-neighbouring-note', detail: 'p.64 repeats p.63' },
+  { slug: 'ivan-sirko', check: 'repeated-neighbouring-note', detail: 'p.65 repeats p.64' },
+  { slug: 'ivan-sirko', check: 'repeated-neighbouring-note', detail: 'p.66 repeats p.65' },
+  { slug: 'ivan-sirko', check: 'repeated-neighbouring-note', detail: 'p.85 repeats p.84' },
+  { slug: 'kost-hordiyenko', check: 'repeated-neighbouring-note', detail: 'p.28 repeats p.27' },
+  { slug: 'ostafii-dashkevych', check: 'repeated-neighbouring-note', detail: 'p.108 repeats p.107' },
+];
+
 const seriesEntries = loadSeriesEntries();
 
 if (process.env.UPDATE_BIO_SERIES_BASELINE === '1') {
@@ -1876,9 +2070,12 @@ if (process.env.UPDATE_BIO_SERIES_BASELINE === '1') {
     throw new Error('UPDATE_BIO_SERIES_BASELINE=1 is forbidden in CI');
   }
   const existing = loadBaseline();
+  const known = new Set(KNOWN_CASES.map(violationKey));
   const generated: Violation[] = [];
   for (const check of ALL_CHECKS) {
-    generated.push(...runCheckAcrossEntries(check, seriesEntries, existing).violations);
+    const { violations } = runCheckAcrossEntries(check, seriesEntries, existing);
+    generated.push(...violations.filter((violation) => !known.has(violationKey(violation))));
+    await nextTurn(); // see the afterEach above
   }
   const updated = shrinkBaseline(existing, generated, process.env.ALLOW_BASELINE_BOOTSTRAP === '1');
   writeFileSync(BASELINE_PATH, formatBaselineJson(updated), 'utf8');
@@ -1990,7 +2187,7 @@ describe.each(seriesEntries)('biography series apparatus checks of /bio/$slug/',
   const own = <T extends { slug: string }>(items: T[]) =>
     items.filter(({ slug }) => slug === entry.slug);
   const baseline: Baseline = {
-    violations: own(checkedInBaseline.violations),
+    violations: own([...checkedInBaseline.violations, ...KNOWN_CASES]),
     stressExemptions: own(checkedInBaseline.stressExemptions),
     wikipediaReasons: own(checkedInBaseline.wikipediaReasons),
     approxStopsReasons: own(checkedInBaseline.approxStopsReasons),
@@ -2073,12 +2270,30 @@ describe.each(seriesEntries)('biography series apparatus checks of /bio/$slug/',
   it('requires a Commons file page and a free licence behind every picture (defect class: bio_series_picture_credit_address)', () => {
     assertLifeClean('picture-credit-address');
   });
+
+  it('catches store IDs and notes of our own production in the list of sources (defect class: bio_series_store_id_or_production_note)', () => {
+    assertLifeClean('store-id-or-production-note');
+  });
+
+  it('catches the same note twice in neighbouring places (defect class: bio_series_repeated_neighbouring_note)', () => {
+    assertLifeClean('repeated-neighbouring-note');
+  });
+
+  it('catches a glossary that stands twice (defect class: bio_series_second_glossary)', () => {
+    assertLifeClean('second-glossary');
+  });
+
+  it('catches a short dash where a long one belongs, outside quotations (defect class: bio_series_short_dash)', () => {
+    assertLifeClean('short-dash');
+  });
 });
 
 it('records violations, exemptions and reasons only for lives of the series (defect class: bio_series_baseline_names_unknown_life)', () => {
   const slugs = seriesEntries.map(({ slug }) => slug);
   expect(slugs).not.toHaveLength(0);
-  const recorded = Object.values(checkedInBaseline).flat() as { slug: string }[];
+  const recorded = [...Object.values(checkedInBaseline).flat(), ...KNOWN_CASES] as {
+    slug: string;
+  }[];
   expect(recorded.filter(({ slug }) => !slugs.includes(slug))).toEqual([]);
 });
 
@@ -2092,6 +2307,15 @@ it('adds no Wikipedia citation to those recorded on main (defect class: bio_seri
       ),
     ).toEqual([]);
   }
+});
+
+it('adds no known case to those recorded on main (defect class: bio_series_known_case_added)', () => {
+  if (!loadBaseMainBaseline()) return;
+  const file = 'origin/main:site/tests/unit/trail-post-bio-series.test.ts';
+  const base = execFileSync('git', ['show', file], { encoding: 'utf8', timeout: 30000 });
+  // The list itself reaches main with the change that brings it.
+  if (!base.includes('const KNOWN_CASES')) return;
+  expect(findAddedKnownCases(base, KNOWN_CASES)).toEqual([]);
 });
 
 const hiddenEntries = loadHiddenEntries();
@@ -2664,6 +2888,110 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     expect(problems()).toEqual(['portrait | no Commons file page', 'portrait | no free licence']);
   });
 
+  // The body of ev1 holds the notes to the paragraphs, the body of ev2 the notes to the years.
+  const withSources = (ev1: string[], ev2: string[] = []) =>
+    makeCleanSyntheticEntry({
+      sources: [
+        { id: 'ev1', title: 'Абзаци оповіді', body: ev1 },
+        { id: 'ev2', title: 'До хронології', body: ev2 },
+        { id: 'credit', title: 'Світлини', body: [] },
+      ],
+    });
+
+  it('rejects store IDs and notes of our own production, and keeps addresses, quotations and history (defect class: bio_series_store_id_or_production_note_synthetic)', () => {
+    const found = (note: string) =>
+      detectStoreIdsAndProductionNotes(withSources([`<p>${note}</p>`])).map(({ detail }) =>
+        detail.replace('sources.ev1 | ', ''),
+      );
+    for (const [note, match] of [
+      ['Відтворено за <code>adaa4e99_c0000</code>.', 'adaa4e99_c0000'],
+      ['Записи 11-klas-istoriya-ukr-gisem-2024_s.', '11-klas-istoriya-ukr-gisem-2024_s'],
+      ['Відтворено за ukrlib-stus.', 'ukrlib-stus'],
+      ['Копія vlukbit_2014_8_8.pdf.', 'vlukbit_2014_8_8.pdf'],
+      ['Г 0177, с. 101.', 'Г 0177'],
+      ['УМІФ, запис 148470, опока.', 'запис 148470'],
+      ['Текст звірено з наданою копією.', 'звірено з'],
+      ['Відкрито звичайну сторінку публікації.', 'Відкрито звичайну сторінку'],
+      ['Роботу редактором в оповіді скорочено.', 'в оповіді скорочено'],
+      ['Цей епізод перенесено до З8.', 'епізод перенесено до'],
+    ]) {
+      expect(found(note), note).toEqual([match]);
+    }
+    for (const note of [
+      '<a href="https://example.org/ukrlib-stus/book.pdf">Книжка, с. 8</a>.',
+      'https://example.org/book.pdf',
+      '«Текст звірено з рукописом», писав видавець.',
+      'Лист скорочено.',
+      'Столицю перенесено до Києва 1934 року.',
+      'Архів, ф. 3, № 1177, запис 1708 року.',
+    ]) {
+      expect(found(note), note).toEqual([]);
+    }
+  });
+
+  it('rejects one note under two neighbouring paragraphs, and keeps years, distant notes and «Там само» (defect class: bio_series_repeated_neighbouring_note_synthetic)', () => {
+    const details = (entry: LoadedBiography) =>
+      detectRepeatedNeighbouringNotes(entry).map(({ detail }) => detail);
+    const withEvidence = (...evidence: string[]) => {
+      const entry = makeCleanSyntheticEntry();
+      const [paragraph] = entry.story.chapters[0].paragraphs;
+      entry.story.chapters[0].paragraphs = evidence.map((note, index) => ({
+        ...paragraph,
+        n: index + 1,
+        evidence: note,
+      })) as (typeof entry.story.chapters)[0]['paragraphs'];
+      return entry;
+    };
+    expect(details(withEvidence('<b>1.</b> Літопис.', '<b>2.</b> Літопис.'))).toEqual([
+      'p.2 repeats p.1',
+    ]);
+    expect(details(withEvidence('1. Літопис.', '2. Грушевський.', '3. Літопис.'))).toEqual([]);
+    expect(details(withEvidence('1. Там само.', '2. Там само.'))).toEqual([]);
+    const notes = ['<p>4. Луганськ. А.</p>', '<p>Абзац 5. Луганськ. А.</p>'];
+    expect(details(withSources(notes))).toEqual(['sources.ev1.2 repeats sources.ev1.1']);
+    // Two years may rest on one source: the year makes each note its own.
+    const years = ['<p>980. Літопис.</p>', '<p>988. Літопис.</p>'];
+    expect(details(withSources([], years))).toEqual([]);
+    expect(details(withSources([], [years[0], years[0]]))).toHaveLength(1);
+  });
+
+  it('rejects a glossary copied into the sources or pasted twice, and keeps one word explained again (defect class: bio_series_second_glossary_synthetic)', () => {
+    const { glossary } = makeCleanSyntheticEntry().story;
+    const rows = glossary.map(({ word, meaning }) => `<p><b>${word}</b> — ${meaning}</p>`);
+    const details = (entry: LoadedBiography) =>
+      detectSecondGlossary(entry).map(({ detail }) => detail);
+    expect(details(withSources([], rows))).toEqual(['sources.ev2']);
+    expect(details(withSources([], rows.slice(0, 1)))).toEqual([]);
+    expect(details(makeCleanSyntheticEntry({ glossary: [...glossary, ...glossary] }))).toEqual([
+      'glossary | ку́зня',
+      'glossary | ціп',
+    ]);
+  });
+
+  it('rejects a short dash in our own words, and keeps ranges, quotations and foreign titles (defect class: bio_series_short_dash_synthetic)', () => {
+    const inNote = (note: string) =>
+      detectShortDashes(withSources([`<p>${note}</p>`])).map(({ detail }) =>
+        detail.replace('sources.0.body.0 | ', ''),
+      );
+    expect(inNote('Київ – столиця. 1654 – рік ради.')).toEqual(['Київ – столиця.', '1654 – рік']);
+    for (const note of [
+      'Київ — столиця.',
+      'XI – початок XII століття, 27 травня – 5 червня 1620, арк. 50 зв. – 51.',
+      'Пише: «Лізка – така, “Костя – той” і край».',
+      '<q>Київ – столиця</q>',
+      'Bogdan Chmielnicki – szkic.',
+    ]) {
+      expect(inNote(note), note).toEqual([]);
+    }
+    // A dictionary word splits a passage into parts; the dash stands at the edge of one.
+    const split = makeCleanSyntheticEntry({
+      sentence: [{ word: 0, label: 'Кузня' }, ' – місце праці.'],
+    });
+    expect(detectShortDashes(split).map(({ detail }) => detail)).toEqual([
+      'sentence | Кузня – місце',
+    ]);
+  });
+
   it('rejects a missing section and a real item named under the wrong section (defect class: bio_series_missing_section_cross_reference_synthetic)', () => {
     const entry = makeCleanSyntheticEntry({
       witness: ['<p><strong>Перший день.</strong> Розповідь очевидця.</p>'],
@@ -2735,10 +3063,13 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     expect(detectChoppyNarrative(short).map(({ detail }) => detail)).toEqual([
       '14 / 2 = 7.00 p/min (limit 6.50)',
     ]);
-    short.story.duration = '1 частина · ≈ 0 хв читання';
-    expect(detectChoppyNarrative(short).map(({ detail }) => detail)).toEqual([
-      'invalid reading time: 1 частина · ≈ 0 хв читання',
-    ]);
+    // «11 частин» is the header that the page of Stus once had, without any time.
+    for (const duration of ['1 частина · ≈ 0 хв читання', '11 частин']) {
+      short.story.duration = duration;
+      expect(detectChoppyNarrative(short).map(({ detail }) => detail)).toEqual([
+        `invalid reading time: ${duration}`,
+      ]);
+    }
   });
 
   it('fails check 8 on a family node with an empty note (defect class: bio_series_empty_family_note_synthetic)', () => {
@@ -3031,6 +3362,11 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     const leftover = compareRatchet('missing-exercises', [clean], exactBaseline);
     expect(leftover.unexpected).toEqual([]);
     expect(leftover.stale).toEqual([expectedViolation]);
+
+    // A known case that main does not record is refused.
+    const recorded = `{ slug: 'synthetic-life', check: 'missing-exercises', detail: '${expectedViolation.detail}' },`;
+    expect(findAddedKnownCases(recorded, [expectedViolation])).toEqual([]);
+    expect(findAddedKnownCases('', [expectedViolation])).toEqual([expectedViolation]);
 
     // Regeneration helper allows shrinking to zero and refuses adding new violations.
     expect(shrinkBaseline(exactBaseline, []).violations).toEqual([]);

@@ -1,0 +1,40 @@
+{
+  "page": "hist/dignity-2014",
+  "fingerprint": "sha256-v2-b64:7tG97EWTZQW0SiRqgVthxrZd5ZaVFWQF_MyTc-Uq-9U",
+  "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d",
+  "plan_sha256": "e7d1ef067b941414db466095c1130d2a856bb3d514857edf54c5b8675009b3c5",
+  "model": "gemini-4-neon",
+  "date": "2026-12-26",
+  "recordings_checked": false,
+  "could_count": 7,
+  "about_plan": [],
+  "must": [
+    {
+      "place": "«Нікого нема…»",
+      "issue": "Factually inaccurate and misleads the learner: the Deep and Comprehensive Free Trade Area (ПВЗВТ) was not an appendix («додаток») to the EU–Ukraine Association Agreement, but its main economic body — Title IV («Торгівля і питання, пов’язані з торгівлею»), later signed as the economic part on 27 June 2014 (the annexes only contained tariff schedules and technical lists). Calling it «у додатку» leads the learner to conclude that the free-trade area was a minor attachment rather than the core economic part of the treaty.",
+      "status": "repaired",
+      "proof": "Note 3 now links directly to the agreement, Title IV, chapter 1, article 25, which provides «Сторони поступово створюють зону вільної торгівлі». The lesson places the provision in the text of the agreement.",
+      "before_count": [
+        1,
+        1
+      ],
+      "correct_before": 0
+    }
+  ],
+  "response": "{\"fingerprint\": \"sha256-v2-b64:Hb7s_2eqny9XUz5m8pbhdURmc5PT1pUpNnFnUumM8y4\", \"plan_sha256\": \"2a1a85e71f4509a944ea6dda195c5360ab789d53d879b3ef11e71d457621b8a5\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [{\"place\": \"«Нікого нема…»\", \"quote\": \"У додатку до угоди йшлося про створення зони вільної торгівлі.\", \"issue\": \"Factually inaccurate and misleads the learner: the Deep and Comprehensive Free Trade Area (ПВЗВТ) was not an appendix («додаток») to the EU–Ukraine Association Agreement, but its main economic body — Title IV («Торгівля і питання, пов’язані з торгівлею»), later signed as the economic part on 27 June 2014 (the annexes only contained tariff schedules and technical lists). Calling it «у додатку» leads the learner to conclude that the free-trade area was a minor attachment rather than the core economic part of the treaty.\"}], \"could\": [{\"place\": \"Ялинка\", \"quote\": \"Люди прикрасили його самі, прапорами й плакатами, і прозвали «Йолкою».\", \"issue\": \"A B2/C1 learner who does not know the 2010 Yanukovych gaffe may miss the irony or wonder whether «йолка» is a real Ukrainian word. A brief gloss noting that it was a mocking Russianism from Yanukovych's slip of the tongue would make the nickname clear (also, the caption below writes «пошти Майдану» lowercase and unquoted, whereas notes 11, 15 and the stamp caption write «Пошти Майдану»).\"}, {\"place\": \"Ключі від дзвіниці\", \"quote\": \"«Усі хто хочуть допомогти людям на Майдані, яких оточив Беркут, можуть вийти на станції „Театральна“».\", \"issue\": \"The opening comma of the medial subordinate clause after «Усі» is missing (matching the original Texty publication, though the page already normalized the inner quotation marks around «Театральна»). Restoring «Усі, хто…» avoids modelling a Ukrainian punctuation slip for learners.\"}, {\"place\": \"Два прапори / Слова\", \"quote\": \"стіноби́тне знаря́ддя — машина, якою пробивали мури. У літописі читаємо про «пороки».\", \"issue\": \"Unlike every other glossary entry, the headword «стінобитне знаряддя» does not appear in the story (which underlines «пороки»), and «пороки» is left unstressed in the word list even though it is a homograph of modern «поро́ки» (vices). Putting «поро́ки (стіноби́тне знаря́ддя)» or showing the headword from the text would make scanning the word list easier.\"}, {\"place\": \"Карта, зупинка 5 (Дзвіниця)\", \"quote\": \"Менше коло — 200 метрів, більше — 500. Воно зачіпає тільки край площі. А дзвонар казав, що на Майдані їх чули.\", \"issue\": \"Inside stop 5, the plural pronoun «їх» has no antecedent («дзвони» is not named in the item, only singular feminine «Дзвіниця»), and the main story does not quote Sydor saying people on Maidan heard the bells. Naming «дзвони» explicitly would make the map note self-contained.\"}, {\"place\": \"Карта\", \"quote\": \"Київ узимку 2013–2014 років, а на другій карті — місця, звідки люди прийшли.\", \"issue\": \"Two minor map-list mismatches: stops 2 («Уся Україна») and 13 («Межигір’я») carry numbered badges in the list even though the Ukraine map has no numbers (only pins 1, 3–12, 14 appear on the Kyiv map), and the second map also marks «Межигір’я» and «Крим», which are not places protesters came from.\"}]}\n{\"fingerprint\": \"sha256-v2-b64:7tG97EWTZQW0SiRqgVthxrZd5ZaVFWQF_MyTc-Uq-9U\", \"plan_sha256\": \"e7d1ef067b941414db466095c1130d2a856bb3d514857edf54c5b8675009b3c5\", \"tutor_sha256\": \"3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d\", \"must\": [], \"could\": [{\"place\": \"page.txt:13\", \"issue\": \"Attaching «якщо виконає всі вимоги» directly to «прагнула підписати» slightly compresses the logic (the condition governed whether signing could happen, not Ukraine's aspiration itself) and leaves unstated whose requirements they were; phrasing such as «розраховувала підписати» or «могла підписати … якщо виконає вимоги ЄС» would read a touch more smoothly.\", \"quote\": \"Цю угоду з Європейським Союзом Україна прагнула підписати за тиждень, на саміті у Вільнюсі, якщо виконає всі вимоги.\"}, {\"place\": \"page.txt:13\", \"issue\": \"Unlike «Європейським Союзом» earlier in the paragraph, «СНД» is not expanded on first mention or glossed in «Слова»; spelling it out once or adding a brief gloss could help intermediate learners unfamiliar with the acronym.\", \"quote\": \"Уряд пояснив, що треба відновити торгівлю з Росією та іншими країнами СНД.\"}]}\n",
+  "response_sha256": "27e852c68215e1042cbcedccdb1575650d9827991eea9ff88ea1a86a244a9db7",
+  "must_count": 1,
+  "before_plan": "# Plan of this page and standing decisions of the owner\n\nThe page belongs to a series of true stories for adult readers of Ukrainian at level B2 to C1: a lesson of history. The whole page is in Ukrainian on purpose. A story is told in scenes with people, places and choices, not as a list of dates. Every statement has a source; the numbers in brackets point to the list of sources at the end. The questions after the story are open; they are no quiz.\n\nStanding decisions:\n- The Ukrainian is natural, as an educated Ukrainian writes today: no translated phrases, no Russianisms, no bureaucratic padding. Quotations of old texts keep their wording.\n- Stress marks stand only in the word list. A stress mark there must be right for the form shown.\n- Ukrainian history is told from Ukrainian sources and from the Ukrainian point of view. Russian imperial and Soviet claims are named as such. Uncertain facts are called uncertain on the page.\n- Dates, names and quotations must agree with each other everywhere on the page: story, map, time line, word list, picture captions.\n- Difficult words of the story are explained in the word list; the explanation must fit the sense in this story.\n",
+  "before_fingerprint": "sha256-v2-b64:Hb7s_2eqny9XUz5m8pbhdURmc5PT1pUpNnFnUumM8y4",
+  "recorded_at": "2026-12-26T23:49:37Z",
+  "step_timestamps": {
+    "teacher_reread": "2026-12-27T00:25:00Z",
+    "final_read": "2026-12-27T03:19:53Z"
+  },
+  "writer": "gpt-6.3-astra",
+  "editor": "claude-opus-5-6",
+  "reviewer": "gemini-4-neon",
+  "verdicts": {
+    "final_read": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14756#issuecomment-8110696139"
+  }
+}
