@@ -254,11 +254,9 @@ Project-local wrappers for interactive agent sessions:
 ```bash
 ./start-claude.sh      # native Anthropic Claude Code (original config)
 ./start-codex.sh       # native Codex
-./start-grok.sh        # native Grok Build TUI
 ./start-gemini.sh      # native Gemini / Antigravity AGY Build TUI
 ./start-claude-driver.sh --epic devops
 ./start-codex-driver.sh --epic devops
-./start-grok-driver.sh --epic devops
 ```
 
 Kimi models are retired (OO-58, #11327). Do not dispatch `--agent kimi` or start a Kimi model.
@@ -899,8 +897,6 @@ local dictionary-cache state.
 .venv/bin/python -m lu_machinery.tools.task_scratch run --task-id atlas-8307-410k -- COMMAND [ARGS...]
 # inventory / reclaim interrupted runs (the scheduled hygiene runner applies this)
 .venv/bin/python -m lu_machinery.tools.task_scratch recover [--apply]
-# ad-hoc /tmp leak sweep (exact Atlas/QA legacy names drain; other atlas-*/qa-* are inventory only)
-.venv/bin/python -m lu_machinery.orchestration.tmp_leak_sweep [--apply]
 ```
 
 `$LU_TASK_SCRATCH_DIR` (also `TMPDIR`) is the payload directory; it is removed on
@@ -908,6 +904,7 @@ exit, failure and interrupt. From a dispatch worktree, run the Atlas 410k exampl
 the primary checkout's interpreter, source DB and deck dir via an exported
 `PRIMARY_REPO` (`run --help` prints the copyable form). Full contract and the Atlas
 410k invocation: `docs/runbooks/worktree-cleanup.md` § Task-owned scratch.
+The hourly `lu_machinery.hygiene.tmp_sweep` service handles system temporary files.
 
 ### Host test slots (#10662)
 
@@ -1190,7 +1187,6 @@ Use this before content generation to verify plan files still match `scripts/aud
 | `scripts/vocab/vocab_enrich_nlp.py` | Enrich vocabulary YAML | `.venv/bin/python scripts/vocab/vocab_enrich_nlp.py <vocab.yaml>` |
 | `scripts/vocab_init.py` | Initialize vocabulary DB | `npm run vocab:init` |
 | `scripts/populate_vocab_db.py` | Scan modules into vocabulary DB | `npm run vocab:scan` |
-| `scripts/assess_research.py` | Assess and upgrade research | `.venv/bin/python scripts/assess_research.py hist --upgrade` |
 | `scripts/consultation_cli.py` | Review consultation proposals | `.venv/bin/python scripts/consultation_cli.py list` |
 | `scripts/check_decisions.py` | Audit decision journal expiry | `.venv/bin/python scripts/check_decisions.py` |
 | `lu_machinery/ci/check_issue_task_quality.py` | Advisory DoR/DoD field check for issue bodies (#7854) | `.venv/bin/python -m lu_machinery.ci.check_issue_task_quality --issue N` |
@@ -1557,36 +1553,6 @@ Optional activity quality validation:
 
 ---
 
-## Research Quality Assessment
-
-### `assess_research.py`
-
-Research assessment and upgrade pipeline.
-
-```bash
-# Assess
-.venv/bin/python scripts/assess_research.py a1
-.venv/bin/python scripts/assess_research.py a1 5
-.venv/bin/python scripts/assess_research.py a1 --gaps
-.venv/bin/python scripts/assess_research.py --all
-
-# Upgrade and downstream actions
-.venv/bin/python scripts/assess_research.py a1 --upgrade
-.venv/bin/python scripts/assess_research.py a1 --upgrade --dry-run
-.venv/bin/python scripts/assess_research.py a1 --enrich
-.venv/bin/python scripts/assess_research.py a1 --refresh
-
-# Coverage
-.venv/bin/python scripts/assess_research.py a1 --coverage
-.venv/bin/python scripts/assess_research.py --all --coverage
-.venv/bin/python scripts/assess_research.py c1 --coverage --strict
-.venv/bin/python scripts/assess_research.py c1 --coverage --json
-```
-
-Use `--upgrade` to regenerate weak research, `--enrich` to push strong research into plans, and `--refresh` to rebuild content that depends on upgraded research.
-
----
-
 ## Consultation Approval Workflow
 
 The consultation loop proposes prompt or template changes for human review.
@@ -1917,13 +1883,6 @@ The original 1:1 broker (separate from channels) is still available for low-leve
 | `handoff` | Transfer a task with context |
 | `context` | Share state or findings |
 | `feedback` | Review or comment |
-
-### Helper tools
-
-```bash
-.venv/bin/python scripts/tools/signal_claude.py "Your message here"
-.venv/bin/python -m lu_machinery.tools.message_viewer   # archive viewer on http://localhost:5055
-```
 
 ---
 
