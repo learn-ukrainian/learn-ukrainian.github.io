@@ -161,3 +161,15 @@ The full Yakovenko download has 587 pages. Printed p. 105 is PDF p. 107. Both So
 4. Taken in 40, 44 and further reading. The same spelling rules apply to the author’s prose, translations, questions, cards, years, notes and exercises. Printed quotations retain the source wording.
 5. Taken for the translator in 47, whose name distinguishes his addition from the chronicler’s words. No new identification in 2. The chronicle gives «Грьцина» and note 2 already explains the uncertainty.
 6. Declined. The photograph shows the arches, column and light named in the alternative text. The angle is a framing preference.
+
+## Checks on record, 30 December 2026
+
+The comparisons hist20-rc-mykhailo, hist20-rc2-mykhailo and hist20-rc3-mykhailo2 stand in the source-check record. The teacher readings hist20-teach-mykhailo and hist20-teach3-mykhailo stand in the teacher record.
+
+The teacher rereading hist20-teach2-mykhailo (29 December 2026, 14:24:44 to 14:29:01 UTC, gemini-4-neon-high) was made and raised no required point. The teacher record cannot hold it. Its order gave the plan digest of the first version (c735c2d7…), while the plan of the text it read has e568bea4…, and that text was replaced by the next repair. Its whole reply:
+
+```json
+{"fingerprint": "sha256-v2-b64:1E1m6ItQEksWnhIZO_7icI1nYPvrbhsglIUBOfUbnds", "plan_sha256": "c735c2d7fab81dc17154cb3e69131215e293d186ac0b86ce34e6a0205eaaea25", "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d", "must": [], "could": ["Картка «че́рмний» (абз. 14): наголос (УМІФ) і значення «Червоний.» (ВТС) правильні, але для послідовності з картками «наві́дати» й «поку́та» варто додати позначку давнього/книжного вжитку (у ВТС — «ц.-с.»), щоб учень не сприймав слово як нейтральний сучасний синонім."]}
+```
+
+No decision has been made yet on this optional point or on the two optional points of hist20-teach3-mykhailo.
