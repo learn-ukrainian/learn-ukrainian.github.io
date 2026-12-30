@@ -41,7 +41,7 @@
 | --- | --- | --- |
 | Груш. 4 | [М. Грушевський. Історія України-Руси, т. 1, розд. VIII, вебсторінка 4](http://litopys.org.ua/hrushrus/iur10804.htm) | Класична праця. Східні походи, оцінка князя. Друкованих сторінок у вебтексті нема. |
 | Груш. 5 | [Там само, вебсторінка 5](http://litopys.org.ua/hrushrus/iur10805.htm) | Балканські війни, смерть, примітки з критикою джерел. |
-| ЕІУ | Енциклопедія історії України: [Святослав Ігоревич](https://history.org.ua/?termin=Sviatoslav_I) (О. Филипчук), [Малуша](https://history.org.ua/?termin=Malusha) (О. Толочко, т. 6, 2009), [Свенельд воєвода](https://history.org.ua/?termin=Sveneld) (Вадим Арістов), [Претич](https://history.org.ua/?termin=Pretych) (О. Толочко), [Куря](https://history.org.ua/?termin=Kurya) (Андрій Плахонін, 2008), [Печеніги](https://history.org.ua/?termin=Pechenihy), [Хозарський каганат](https://history.org.ua/?termin=Khozarskyj_kahanat) (О. Комар, т. 10, 2013), [Ярополк Святославич](https://history.org.ua/?termin=Yaropolk_S) (М. Котляр, т. 10, 2013), [Тмуторокань](https://history.org.ua/?termin=Tmutorokan) (В. Чхаїдзе), [Олег](https://history.org.ua/?termin=Oleh_D) (М. Котляр, т. 7, 2010), [Вознесенка](https://history.org.ua/?termin=Voznesenka) (Олег Приходнюк, т. 1, 2003) | Найнадійніший сучасний довідник. Електронні статті без сторінок. |
+| ЕІУ | Енциклопедія історії України: [Святослав Ігорович](https://archive.org/details/9_2012/page/n486/mode/1up) (О. М. Филипчук, т. 9, 2012, с. 487–488), [Малуша](https://archive.org/details/6_2009/page/n481/mode/1up) (О. П. Толочко, т. 6, 2009, с. 482), [Свенельд](https://archive.org/details/9_2012/page/n467/mode/1up) (В. Ю. Арістов, т. 9, 2012, с. 468–469), [Претич](https://archive.org/details/8_2011/page/n495/mode/1up) (О. П. Толочко, т. 8, 2011, с. 496), [Куря](https://archive.org/details/5_2008/page/n532/mode/1up) (А. Г. Плахонін, т. 5, 2008, с. 533), [Печеніги](https://history.org.ua/?termin=Pechenihy), [Хозарський каганат](https://archive.org/details/10_2013/page/n398/mode/1up) (О. В. Комар, т. 10, 2013, с. 398–400), [Ярополк Святославич](https://archive.org/details/10_2013/page/n757/mode/1up) (М. Ф. Котляр, т. 10, 2013, с. 757–758), [Тмуторокань](https://history.org.ua/?termin=Tmutorokan) (В. Чхаїдзе), [Олег](https://history.org.ua/?termin=Oleh_D) (М. Котляр, т. 7, 2010), [Вознесенка](https://archive.org/details/eiu01/page/n599/mode/1up) (О. М. Приходнюк, т. 1, 2003, с. 600–601) | Сторінки вказано за друкованим виданням. |
 | ЕУ | [Sviatoslav I Ihorovych. Encyclopedia of Ukraine, т. 5, 1993](https://www.encyclopediaofukraine.com/pages/S/V/SviatoslavIIhorovych.htm) (М. Ждан, А. Жуковський) | Довідник діаспори. Має помилку: пише про «сердечні стосунки з дружиною», яких у прочитаному літописі нема. |
 | Войт. 2000 | [Л. Войтович. Князівські династії Східної Європи. Львів, 2000, розд. 3.1](http://litopys.org.ua/dynasty/dyn23.htm) | Родовід. Збирає всі дати народження. Опис зовнішності переказує вільно. |
 | Войт. 2015 | [Л. Войтович. Гольмґард: де правили руські князі… // Український історичний журнал. 2015. № 3. С. 37–55](https://nasu-periodicals.org.ua/index.php/uhj/article/download/29526/23616/46723) | Наукова стаття. Доводить власну, не загальноприйняту версію. |
@@ -49,7 +49,7 @@
 | Яков. | [Н. Яковенко. Нарис історії середньовічної та ранньомодерної України. Київ, 2006, с. 38–42](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259.pdf&IMAGE_FILE_DOWNLOAD=0#page=41) | Авторитетний огляд. Обидва уривки про портрет звірено на с. 39 (сторінка 41 у PDF). |
 | Комар 2021 | [О. Комар. Хозарський каганат і творення Русі. ZAXID.NET, 2021](https://zaxid.net/hozarskiy_kaganat_i_tvorennya_rusi_n1532224) | Археолог НАН України, розмова. Сторінок нема. |
 | Комар 2016 | [О. Комар. Княжі знаки з Десятинної церкви. Київ, 2016, с. 28–39](https://web.archive.org/web/20240607013208/https://shron1.chtyvo.org.ua/Komar_Oleksii/Kniazhi_znaky_z_Desiatynnoi_tserkvy.pdf) | Наукова брошура про двозуб і так звану печатку Святослава. |
-| Горд. | [Д. Гордієнко. Міфи про середньовічну Україну. ZAXID.NET, 5 лютого 2023](https://zaxid.net/mifi_pro_serednovichnu_ukrayinu_n1557360) | Візантиніст, розмова. Гострі оцінки без посилань на джерела. |
+| Горд. | [Д. Гордієнко. Міфи про середньовічну Україну. ZAXID.NET, 5 лютого 2023](https://zaxid.net/mifi_pro_serednovichnu_ukrayinu_n1557360) | Розмова про Русь і Візантію. Гострі оцінки без посилань на джерела. |
 | П.-Вас. | [Н. Полонська-Василенко. Історія України, т. 1. Мюнхен, 1972, с. 106](https://spadok.org.ua/books/natalia-polonska-istoriya-tom1.pdf#page=109) | Огляд історикині з діаспори. Прочитано в базі Sources. |
 | Міллер | [М. Міллер. Могила князя Святослава. 1951, с. 9–16](https://web.archive.org/web/20241113021007/https://shron1.chtyvo.org.ua/Miller_Mykhailo/Mohyla_kniazia_Sviatoslava.pdf) | Археолог, свідок розкопок на Дніпрельстані. Факти цінні, висновок застарів (C119). |
 | Hanak | [W. K. Hanak. The Infamous Svjatoslav: Master of Duplicity in War and Peace? 1995](https://deremilitari.org/2014/05/the-infamous-svjatoslav-master-of-duplicity-in-war-and-peace/) | Американський візантиніст. Вебтекст без сторінок. |
@@ -74,7 +74,7 @@
 
 **C06 · спір.** Чи княжив малий Святослав у Новгороді? ЕІУ приймає свідчення Константина. Д. Гордієнко нагадує, що літопис про це мовчить, а самого Новгорода тоді, на його думку, ще не було. «в збірнику настанов "Про управління імперією" повідомляється, що С.І. княжив у Новгороді» — [ЕІУ, Святослав][eiu-sv]; «Новгород виник наприкінці Х століття», «В наших джерелах про це жодної згадки немає» — [Горд.][hor]
 
-**C07 · спір.** Де був той «Немогард»? Войтович називає думки: Новгород, частина Києва, Ладога (А. Кірпічников). Сам він шукає місто на Дніпрі. «археологічні матеріали та джерела дають підстави стверджувати, що Гольмґард знаходився на Дніпрі» — [Войт. 2015, с. 52][voj15]
+**C07 · спір.** Де був той «Немогард»? Войтович називає думки: Новгород, частина Києва, Ладога (А. Кірпічников). Сам він шукає місто на Дніпрі. «Не всі дослідники погодилися з ототожненням Немогарда з Новгородом.» — [Войт. 2015, с. 41][voj15] «археологічні матеріали та джерела дають підстави стверджувати, що Гольмґард знаходився на Дніпрі» — [Войт. 2015, с. 52][voj15]
 
 **C08 · факт †.** Після загибелі Ігоря хлопець живе з матір'ю в Києві. При ньому вихователь («кормилець») Асмуд і воєвода Свенельд. «Ольга ж перебувала в Києві з сином своїм, малим Святославом, і кормилець його [тут] був Асмуд, і воєвода [тут] був Свенельд» — [ЛР, с. 30][lr3]
 
@@ -192,7 +192,7 @@
 
 **C59 · факт †.** Вона померла за три дні. Син, якого звуть безжальним воїном, плакав. «І плакав за нею син її, і внуки її, і люди всі плачем великим» — [ЛР, с. 39][lr4]
 
-**C60 · факт.** Любов до Дунаю — не вигадка літопису: війна за Болгарію з іншого боку це підтверджує. «Усі джерела одностайні в тому, що завойовані землі на Дунаї припали до душі С.І. більше, аніж Середнє Подніпров’я.» — [ЕІУ, Святослав][eiu-sv]
+**C60 · факт.** За О. Филипчуком, Святославові більше сподобалися землі на Дунаї. «Усі джерела одностайні в тому, що завойовані землі на Дунаї припали до душі С.І. більше, аніж Середнє Подніпров’я.» — [ЕІУ, Святослав][eiu-sv]
 
 **C61 · здогад.** Д. Гордієнко: докір про чужу землю вклав у текст книжник, який жив через 150 років. «І вже заднім числом літописець, який живе через 150 років і вже має місцевий патріотизм» — [Горд.][hor]
 
@@ -300,7 +300,7 @@
 
 ### Two men or one: Sphengelos and Svenald
 
-**C107 · спір.** Лев знає воєначальника Сфенкела, вбитого під Доростолом. Літописний Свенельд дожив до Києва. Вадим Арістов: імовірніше, Лев помилився. «Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше.» — [ЕІУ, Свенельд воєвода][eiu-sven]
+**C107 · спір.** Лев знає воєначальника Сфенкела, вбитого під Доростолом. Літописний Свенельд дожив до Києва. Вадим Арістов: імовірніше, Лев помилився. «Тож або Лев Діакон помилився, або С. і Сфенкел — дві різні особи; хоча вірогідніше перше.» — [ЕІУ, Свенельд][eiu-sven]
 
 **C108 · спір.** Филипчук сумнівається, що Свенельд і Сфенкел — та сама людина. «ідентифікація його саме як Свенельда не видається вже такою ж переконливою» — [Фил.][fil]
 
@@ -564,9 +564,9 @@
 [lr3]: http://litopys.org.ua/litop/lit03.htm
 [lr4]: http://litopys.org.ua/litop/lit04.htm
 [lr5]: http://litopys.org.ua/litop/lit05.htm
-[eiu-yar]: https://history.org.ua/?termin=Yaropolk_S
+[eiu-yar]: https://archive.org/details/10_2013/page/n757/mode/1up
 [eiu-tmu]: https://history.org.ua/?termin=Tmutorokan
-[eiu-kur]: https://history.org.ua/?termin=Kurya
+[eiu-kur]: https://archive.org/details/5_2008/page/n532/mode/1up
 [pv]: https://spadok.org.ua/books/natalia-polonska-istoriya-tom1.pdf#page=109
 [mil]: https://web.archive.org/web/20241113021007/https://shron1.chtyvo.org.ua/Miller_Mykhailo/Mohyla_kniazia_Sviatoslava.pdf
 [yar3]: http://litopys.org.ua/pvlyar/yar03.htm
@@ -574,12 +574,12 @@
 [sky]: https://archive.org/details/GeorgiusCedrenusCompendiumHistoriarumTomusAlterGRLT
 [g4]: http://litopys.org.ua/hrushrus/iur10804.htm
 [g5]: http://litopys.org.ua/hrushrus/iur10805.htm
-[eiu-sv]: https://history.org.ua/?termin=Sviatoslav_I
-[eiu-hoz]: https://history.org.ua/?termin=Khozarskyj_kahanat
-[eiu-pre]: https://history.org.ua/?termin=Pretych
-[eiu-mal]: https://history.org.ua/?termin=Malusha
-[eiu-sven]: https://history.org.ua/?termin=Sveneld
-[eiu-voz]: https://history.org.ua/?termin=Voznesenka
+[eiu-sv]: https://archive.org/details/9_2012/page/n486/mode/1up
+[eiu-hoz]: https://archive.org/details/10_2013/page/n398/mode/1up
+[eiu-pre]: https://archive.org/details/8_2011/page/n495/mode/1up
+[eiu-mal]: https://archive.org/details/6_2009/page/n481/mode/1up
+[eiu-sven]: https://archive.org/details/9_2012/page/n467/mode/1up
+[eiu-voz]: https://archive.org/details/eiu01/page/n599/mode/1up
 [ieu]: https://www.encyclopediaofukraine.com/pages/S/V/SviatoslavIIhorovych.htm
 [voj]: http://litopys.org.ua/dynasty/dyn23.htm
 [dai]: https://archive.org/details/constantine-porphyrogenitus-de-administrando-imperio-1967
