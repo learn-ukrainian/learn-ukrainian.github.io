@@ -61,4 +61,67 @@ Nine, all from Wikimedia Commons under a free licence, with author and licence o
 
 ## Language
 
-Word forms were checked in VESUM. It lacks only surnames, one place name and old words inside quotations («Коморовим», «фіґа», «їлисьте», «зросши»). Stress marks are from ULIF; «очерет» has none there, so its stress is from СУМ-20. Meanings are from СУМ-20 in the copy on slovnyk.me, and from ВТС where the card says so. Old spelling is modernised in the story and kept in the notes. No Russian-language source was used, and no СУМ-11.
+Word forms were checked in VESUM. It lacks only surnames, one place name and old words inside quotations («Коморовим», «їлисьте», «зросши»). Stress marks are from ULIF; «очерет» has none there, so its stress is from СУМ-20. Meanings are from СУМ-20 in the copy on slovnyk.me, and from ВТС where the card says so. Old spelling is modernised in the story and kept in the notes. No Russian-language source was used, and no СУМ-11.
+
+## 28 December 2026: made ready for the first full teacher reading
+
+Editor: Claude Opus 5.6. The page was public at 0.9. No fact changed.
+
+**Links.** No address on the page is dead. The library card of the article of 2021 (`nasplib.isofts.kiev.ua`) first asks whether the visitor is a robot, so its content could not be seen from here. The notes link to the whole issue on archive.org, which opens.
+
+**«й» after й, я, ю, є, ї.** Правопис 2019, § 24, item 4, asks for «і» or «та» there. 5 places on the page changed, and the same places in `draft.md`: кіннотою і загукав; від царя і від Хмельницького; передмістя і два нижні міста; пересувається і б’ється (word card); в бою і подався (sources).
+
+Left as they are:
+
+| Words | Why |
+| --- | --- |
+| «є й погроза» | «й» means "also" |
+| «лишається й інше» | «й» means "also" |
+| «узявся й за самого Скуратова» | «й» means "also" |
+| «серед замішання й огню» | a quotation keeps its letters |
+| «воєнну ситуацію й за цих умов» | a quotation keeps its letters |
+| «сміливою й сильною людиною», twice | a quotation keeps its letters |
+
+**Teacher reading of 25 December.** Neither these notes nor #14553 hold a point of it on this life.
+
+## 29 December 2026: the first whole source comparison and the teacher reading
+
+The comparison of the whole page with its sources found no fault. The teacher reading asked for the changes below; the table with the passages stands in `additions.md`.
+
+- **3:** Двоє поляків, яких дали козакам за провідників, увійшли до монастиря і тепер їдять із Богуном. Було незрозуміло, чиї це провідники і де вони.
+- **14:** Польський уряд збудував цю фортецю, щоб відрізати Запорозьку Січ від українських земель, що належали Польщі. «Польська влада» і «польською владою» стояли в одному реченні.
+- **19, «Кодак чи Донець»:** на річці Донець. Сучасна назва річки — Донець.
+- **26:** Ополонки взялися тонкою кригою. «Вони» могло означати козаків.
+- **28:** за лінію не переходжу. Стара форма лишилася в примітці 28 і рядках цієї таблиці.
+- **29:** «такої ваги, як фіга». Сучасний правопис.
+- **66:** бувши вашим товаришем. Сучасний правопис.
+- **67:** Ні ми, ні діти наші. Бракувало коми.
+- **72, примітка 72:** московський вістун Юдін. Читач тепер знає, хто це переказав.
+- **94:** «Тут спочиває полковник — наказний гетьман Іван Богун». Тире таке, як на всій сторінці.
+- **96, роки:** але Господь покарав його інакше. Сучасний правопис.
+- **Хто це розповів:** Без Чернишова. Його було названо серед тих, хто записав слова Богуна.
+- **Картки:** допі́ро, роз’ї́зд, держа́к, лях, вісту́н, сейм, па́ля. Сім слів не мали пояснення.
+- **Notes:** a quotation that keeps the letters of the edition stands in the note; note 28 says that the edition prints «перехожу», and its inner quotation marks are now „…“.
+
+Left as they are:
+
+| Words | Why |
+| --- | --- |
+| «мокрим», paragraph 71 | Left at this stage. The scan consulted on 30 December resolves the missing noun below. |
+| «у нас все», paragraph 73 | a quotation keeps its words |
+
+No paragraph was added or removed, so every paragraph number stands.
+
+## Source recheck of 29 December 2026
+
+The card for «допіро» now gives the dialect label. Note 90 and the timeline citation include the end of the king’s name on the following page. Note 23 and its timeline copy now use Ukrainian inner quotation marks around „якийсь полковник Богун“. The source pack keeps the print typography.
+
+## 30 December 2026 · Ivan Bohun
+
+The printed page 1042 reads «коцами» twice. The line in the web transcription with «копами» is a transcription error. Note 71 links the scan. The story now distinguishes wet blankets on roofs from the wet sheepskin coats used to put out incendiary projectiles.
+
+The two jokes in 32 and 43 stay in reported speech. The contemporary's words in 43 form one quotation. The diary, the comparison with a fox, the offer and the sortie in 35, 55, 64 and 70 have explicit attribution. Hulevych negotiated with Cossack captains (30 and the first exercise). The family notes now identify Iskra and limit the statement about Bohun’s wife to the cited testimony.
+
+The story glosses «відбуватися кров’ю», «зросши», «їлисьте» and «козаком» in context. The third exercise repeats the last gloss. Thirteen cards explain words on first use. The original cards for «орда» and «ротмістр» also open on their next occurrence. The map, chronology and announcement still describe the same events.
+
+The 63 answers for Bohun in hist20-rc-vyb on 59fd6af14e91 already stand in source check 9, with both findings settled. The order and all 160 answers in hist20-rc2-14992 on 5de94b1ecf26 concern three other biographies. None of their IDs matches a sentence of Bohun. No answer from that run has been assigned to him. Both teacher answers (hist20-teach-bohun and hist20-teach-bohun5) read the text brought over from 4df7c857f487. The changed text still needs its own reading and comparison.

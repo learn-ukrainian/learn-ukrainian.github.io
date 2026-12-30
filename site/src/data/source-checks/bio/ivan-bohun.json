@@ -38,7 +38,7 @@
           "kind": "reference",
           "said": "Той відповів, що це заступництво було «такої ваги, як фіґа».",
           "why": "У прямій цитаті додано кому перед «як» («такої ваги, як фіґа»), якої немає в джерелі («такої ваги як фіґа»).",
-          "settled": "kept: Only the capital letter at the start or the comma differs; the words are those of the source, and the note leads to them"
+          "settled": "corrected"
         },
         {
           "words": "4bb04cfe",
@@ -59,7 +59,7 @@
           "kind": "reference",
           "said": "Показує собакам «то зуби, то хвіст».",
           "why": "У прямій цитаті додано кому («то зуби, то хвіст»), якої немає в джерелі («то зуби то хвіст»).",
-          "settled": "kept: Only the capital letter at the start or the comma differs; the words are those of the source, and the note leads to them"
+          "settled": "corrected"
         },
         {
           "words": "f0c36700",
@@ -94,7 +94,7 @@
           "kind": "uncheckable",
           "said": "Дахи застелили мокрим, вогняні кулі гасили мокрими кожухами.",
           "why": "Уривки з Грушевського (iur90912.htm, «позастелювали дахи мокрими копами і гасили сі запальні кулі») підтверджено через search_web, але «Смолій, Степанков 1993, с. 400» (DjVu на files.znu.edu.ua) не вдалося відкрити: адреса відповіла HTTP 403, локальна БД sources недоступна, search_web не знайшов дослівного тексту з цього видання.",
-          "settled": "kept: Hrushevskyi (IX, 9, p. 12) was opened: wet covers on the roofs, balls put out. The furs and Potocki's words are copied from p. 400 of the 1993 book in the source collection of the page; that DjVu file could not be read again today"
+          "settled": "corrected"
         },
         {
           "words": "d23f7c75",
@@ -115,14 +115,14 @@
           "kind": "uncheckable",
           "said": "IX, ел. стор. 12 ⟨http://litopys.org.ua/hrushrus/iur90912.htm⟩: «Залога, котрою кермував Богун, спалила передмістя, монастирі, що стояли за містом, і два дол…",
           "why": "Уривки з Грушевського (iur90912.htm, «позастелювали дахи мокрими копами і гасили сі запальні кулі») підтверджено через search_web, але «Смолій, Степанков 1993, с. 400» (DjVu на files.znu.edu.ua) не вдалося відкрити: адреса відповіла HTTP 403, локальна БД sources недоступна, search_web не знайшов дослівного тексту з цього видання.",
-          "settled": "kept: Hrushevskyi (IX, 9, p. 12) was opened: wet covers on the roofs, balls put out. The furs and Potocki's words are copied from p. 400 of the 1993 book in the source collection of the page; that DjVu file could not be read again today"
+          "settled": "corrected"
         },
         {
           "words": "5a7e6153",
           "kind": "uncheckable",
           "said": "За словами Потоцького, вони “ні до чого не хотіли схилитися”».",
           "why": "Уривки з Грушевського (iur90912.htm, «позастелювали дахи мокрими копами і гасили сі запальні кулі») підтверджено через search_web, але «Смолій, Степанков 1993, с. 400» (DjVu на files.znu.edu.ua) не вдалося відкрити: адреса відповіла HTTP 403, локальна БД sources недоступна, search_web не знайшов дослівного тексту з цього видання.",
-          "settled": "kept: Hrushevskyi (IX, 9, p. 12) was opened: wet covers on the roofs, balls put out. The furs and Potocki's words are copied from p. 400 of the 1993 book in the source collection of the page; that DjVu file could not be read again today"
+          "settled": "corrected"
         },
         {
           "words": "d99a283d",
@@ -311,7 +311,7 @@
           "kind": "uncheckable",
           "said": "Самовидець, с. 95 ⟨http://litopys.org.ua/samovyd/sam03.htm⟩: «а ріка юже почала псоватися — наступовало тепло»; Яковлєва 1991, с. 140 ⟨https://archive.org/do…",
           "why": "PDF Яковлєвої 1991 (УІЖ, № 5, с. 139–141, archive.org/download/uizhur/1991_5.pdf) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише перекази без дослівних сторінок PDF та тексту ЕІУ).",
-          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 140–141, https://archive.org/download/uizhur/1991_5.pdf#page=142; Самовидець, с. 95) and found: «17 (27) лютого […] стояв табором у Chominie […] Вдень усі старшини були викликані на раду»"
+          "settled": "corrected"
         },
         {
           "words": "bf100f55",
@@ -402,7 +402,7 @@
           "kind": "uncheckable",
           "said": "Яковенко 2006, с. 383 ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259.pdf&IMAGE_FILE_D…",
           "why": "PDF Яковенко 2006 (с. 383) не вдалося відкрити (HTTP 403, search_web без дослівної цитати); для речення 80c2f565 («Чи справді він там лежить, ніхто не довів») у примітці 94 джерела немає, а «Укрінформ» пише «народ давно визначив відповідне місце».",
-          "settled": "kept: GPT-6.2 Sol opened the source (Укрінформ, https://www.ukrinform.ua/rubric-society/3671137-ivan-bogun-kozackij-strateg.html; Яковенко 2006, с. 383) and found: «висока Іванова гора над Десною […] Тут спочиває полковник – наказний гетьман Іван Богун»"
+          "settled": "corrected"
         },
         {
           "words": "2b7c1a2f",
@@ -437,7 +437,7 @@
           "kind": "uncheckable",
           "said": "Я наказав його заарештувати, думаючи покарати його рукою ката, …але господь покарав його інакше».",
           "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); вторинні перецитування (library.vn.ua, edu.vn.ua) наводять той самий текст листа, але датують його 14 березня 1664 р.",
-          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, переклад листа Яна Казиміра, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Богун найзліша людина на світі […] мене попередили інші козацькі офіцери […] господь покарав його інакше»"
+          "settled": "corrected"
         },
         {
           "words": "448effc6",
@@ -500,7 +500,7 @@
           "kind": "uncheckable",
           "said": "II, ел. стор. 10 ⟨http://litopys.org.ua/hrushrus/iur90210.htm⟩: «хтось з наших їх настрашив, що “вас в полю витнуть”», «Почали наші до них тиснутись, почали …",
           "why": "Частину примітки 98 із Грушевського (iur90210.htm) підтверджено дослівно, але PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна).",
-          "settled": "kept: GPT-6.2 Sol opened the source (Грушевський, т. IX, II.10, https://diasporiana.org.ua/wp-content/uploads/books/3929/file.pdf#page=201; Яковлєва 1991, с. 141, https://archiv) and found: «хтось з наших їх настрашив […] мене попередили інші козацькі офіцери»"
+          "settled": "corrected"
         },
         {
           "words": "b72d12fa",
@@ -661,7 +661,7 @@
           "kind": "uncheckable",
           "said": "кіннота: Військо, що пересувається й б’ється верхи. УМІФ · СУМ-20 (копія slovnyk.me)",
           "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
-          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/кіннота) and found: «для бойових дій та пересування використовували верхових коней»"
+          "settled": "corrected"
         },
         {
           "words": "1177fc8a",
@@ -976,7 +976,7 @@
           "kind": "uncheckable",
           "said": "24 березня 1664: Король пише дружині, що «господь покарав його інакше».",
           "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна). Примітка для перевірки в PDF: вторинні цитування цієї статті (library.vn.ua, edu.vn.ua) подають дату листа Яна Казимира як «14 березня 1664 року», а не «24 березня 1664».",
-          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «до своєї дружини Марії Людовіки від 14 (24) березня»"
+          "settled": "corrected"
         },
         {
           "words": "87c681b2",
@@ -1004,14 +1004,14 @@
           "kind": "uncheckable",
           "said": "Імені не знаємо.",
           "why": "PDF Гуржія 1998 (с. 106, history.org.ua/JournALL/journal/1998/1/10.pdf#page=8) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web дав лише переказ свідчення Грицька Задяца від 4 травня без дослівного тексту).",
-          "settled": "kept: It says what the sources of this page give; neither checker found a name in them"
+          "settled": "corrected"
         },
         {
           "words": "8f84a524",
           "kind": "uncheckable",
           "said": "За словами одного полоненого, 1651 року гетьман звелів її закувати.",
           "why": "PDF Гуржія 1998 (с. 106, history.org.ua/JournALL/journal/1998/1/10.pdf#page=8) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web дав лише переказ свідчення Грицька Задяца від 4 травня без дослівного тексту).",
-          "settled": "kept: GPT-6.2 Sol opened the source (Гуржій 1998, с. 106, цитує свідчення Грицька Задяца, https://history.org.ua/JournALL/journal/1998/1/10.pdf#page=8) and found: «Полонений 4 травня […] а дружину его Хмельницкий приказал заковать»"
+          "settled": "corrected"
         },
         {
           "words": "55f7660b",
@@ -1032,7 +1032,7 @@
           "kind": "uncheckable",
           "said": "Полковник у гетьмана Якова Остряниці.",
           "why": "PDF Яковлєвої 2000 (№ 4, с. 147, nasu-periodicals.org.ua) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівної цитати про полковника Василя Богуна).",
-          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 2000, № 4, с. 147, https://nasu-periodicals.org.ua/index.php/uhj/article/download/23269/21129/41438#page=4) and found: «Серед старшин Іскри був полковник Василь Богун, очевидно, родич Івана»"
+          "settled": "corrected"
         },
         {
           "words": "722fc2c3",
@@ -1116,7 +1116,7 @@
           "kind": "uncheckable",
           "said": "Решту його слів записали інші: польський учасник облоги, хроніст Коховський, московські посланці Чернишов і Скуратов, московський вістун Юдін.",
           "why": "Польського учасника облоги, Коховського, Скуратова та Юдіна підтверджено в Грушевського (iur90210.htm, iurt100105.htm, iurt100301.htm), але джерело для «московського посланця Чернишова» не названо ні тут, ні в добірці джерел; пошук «Чернишов» на litopys.org.ua і в search_web не виявив такого посланця XVII ст., а частину PDF (Гуржій 1998, Яковлєва 2000, Таїрова-Яковлева 2021) не вдалося відкрити через HTTP 403.",
-          "settled": "kept: Chernyshov is in Hrushevskyi, X, 1, p. 5 (opened): the captain whom the voivode sent to the council of Korsun"
+          "settled": "corrected"
         },
         {
           "words": "66f2cb48",
@@ -1221,7 +1221,7 @@
           "kind": "uncheckable",
           "said": "Наголоси — за УМІФ, у слові «очерет» — за СУМ-20.",
           "why": "Копія СУМ-20 на slovnyk.me відкрилася і підтверджує наголос «ОЧЕРЕ́Т», однак локальна база словників (ВЕСУМ/УМІФ/СУМ-20/ВТС) у цьому середовищі недоступна (sources_db_missing), а словничок сторінки не входить до частини 3, тому відповідність словоформ, наголосів і тлумачень перевірити неможливо.",
-          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+          "settled": "corrected"
         },
         {
           "words": "044d8318",
@@ -1353,7 +1353,7 @@
           "kind": "reference",
           "said": "Той відповів, що це заступництво було «такої ваги, як фіґа».",
           "why": "У прямій цитаті додано кому перед «як».",
-          "settled": "kept: Only the capital letter at the start or the comma differs; the words are those of the source, and the note leads to them"
+          "settled": "corrected"
         },
         {
           "words": "4bb04cfe",
@@ -1409,7 +1409,7 @@
           "kind": "reference",
           "said": "Показує собакам «то зуби, то хвіст».",
           "why": "У прямій цитаті додано кому після «зуби».",
-          "settled": "kept: Only the capital letter at the start or the comma differs; the words are those of the source, and the note leads to them"
+          "settled": "corrected"
         },
         {
           "words": "800d535e",
@@ -1458,21 +1458,21 @@
           "kind": "reference",
           "said": "Ні ми ні діти наші кінця її не діждуть, а все буде відбуватися кров’ю нашою православною, і на нашій землі будуть ті війни чинитися!»",
           "why": "У прямій цитаті додано апостроф.",
-          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+          "settled": "corrected"
         },
         {
           "words": "5be946a1",
           "kind": "reference",
           "said": "Вали полили водою, і вони «блищали на сонці, як шкло».",
           "why": "У цитаті додано кому перед «як».",
-          "settled": "kept: Only the capital letter at the start or the comma differs; the words are those of the source, and the note leads to them"
+          "settled": "corrected"
         },
         {
           "words": "bd840f3f",
           "kind": "uncheckable",
           "said": "Дахи застелили мокрим, вогняні кулі гасили мокрими кожухами.",
           "why": "Грушевський підтверджує мокре накриття й гасіння. Для мокрих кожухів потрібна друга праця. Запит до її DjVu завершився тайм-аутом.",
-          "settled": "kept: Hrushevskyi (IX, 9, p. 12) was opened: wet covers on the roofs, balls put out. The furs and Potocki's words are copied from p. 400 of the 1993 book in the source collection of the page; that DjVu file could not be read again today"
+          "settled": "corrected"
         },
         {
           "words": "d23f7c75",
@@ -1486,14 +1486,14 @@
           "kind": "uncheckable",
           "said": "IX, ел. стор. 12 ⟨http://litopys.org.ua/hrushrus/iur90912.htm⟩: «Залога, котрою кермував Богун, спалила передмістя, монастирі, що стояли за містом, і два дол…",
           "why": "Уривок Грушевського відкрився. DjVu зі словами про кожухи й наведеною фразою Потоцького завершився тайм-аутом.",
-          "settled": "kept: Hrushevskyi (IX, 9, p. 12) was opened: wet covers on the roofs, balls put out. The furs and Potocki's words are copied from p. 400 of the 1993 book in the source collection of the page; that DjVu file could not be read again today"
+          "settled": "corrected"
         },
         {
           "words": "5a7e6153",
           "kind": "uncheckable",
           "said": "За словами Потоцького, вони “ні до чого не хотіли схилитися”».",
           "why": "Уривок Грушевського відкрився. DjVu зі словами про кожухи й наведеною фразою Потоцького завершився тайм-аутом.",
-          "settled": "kept: Hrushevskyi (IX, 9, p. 12) was opened: wet covers on the roofs, balls put out. The furs and Potocki's words are copied from p. 400 of the 1993 book in the source collection of the page; that DjVu file could not be read again today"
+          "settled": "corrected"
         },
         {
           "words": "feb01634",
@@ -1612,7 +1612,7 @@
           "kind": "uncheckable",
           "said": "Імені не знаємо.",
           "why": "У свідченні полоненого й у розмові імені дружини немає. Джерела для ширшого твердження про стан пошуків не наведено.",
-          "settled": "kept: It says what the sources of this page give; neither checker found a name in them"
+          "settled": "corrected"
         },
         {
           "words": "93c20534",
@@ -1633,14 +1633,14 @@
           "kind": "uncheckable",
           "said": "Самого Богуна тут чути у двох листах: у листі з Бару і в спільному листі старшин.",
           "why": "Спільний лист відкрився. Відкрити посилання на лист із Бару та звірити повний перелік прямих висловлювань у відсутньому в цьому checkout entry.json не вдалося.",
-          "settled": "kept: Both letters are quoted in the story with their notes; paragraph 21 has the one from Bar"
+          "settled": "corrected"
         },
         {
           "words": "55ae3d79",
           "kind": "uncheckable",
           "said": "Решту його слів записали інші: польський учасник облоги, хроніст Коховський, московські посланці Чернишов і Скуратов, московський вістун Юдін.",
           "why": "У перевірених місцях є Коховський, Юдін, Скуратов і польський учасник облоги. Для Чернишова й вичерпного «решту» не вдалося звірити повний перелік місць у тексті сторінки.",
-          "settled": "kept: Chernyshov is in Hrushevskyi, X, 1, p. 5 (opened): the captain whom the voivode sent to the council of Korsun"
+          "settled": "corrected"
         },
         {
           "words": "444d7451",
@@ -1710,7 +1710,7 @@
           "kind": "reference",
           "said": "VII, ел. стор. 1 ⟨http://litopys.org.ua/hrushrus/iur90701.htm⟩: «стрів їх син Богуна Тимофій з сотнею козаків під корогвою», «або як його зве посольське звід…",
           "why": "Електронний текст має крапку після «сотнею». Цитата на сторінці її прибрала.",
-          "settled": "kept: Only the capital letter at the start or the comma differs; the words are those of the source, and the note leads to them"
+          "settled": "corrected"
         },
         {
           "words": "c9b874cc",
@@ -1731,7 +1731,7 @@
           "kind": "uncheckable",
           "said": "Наголоси — за УМІФ, у слові «очерет» — за СУМ-20.",
           "why": "Виняток для «очерет» підтверджено. Записи УМІФ і сервіс наголосів були недоступні для перевірки загальної атрибуції.",
-          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+          "settled": "corrected"
         },
         {
           "words": "044d8318",
@@ -1855,6 +1855,51 @@
       "of": 1071,
       "text": "05c2a580",
       "faults": []
+    },
+    {
+      "page": "bio/ivan-bohun",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 20,
+      "of": 1071,
+      "text": "948ecd09",
+      "ids": "cd69f703 48b2e28c 98971c28 0c426068 58974f52 7362f072 647e2fdc 4db125d0 e1f67450 d225a463 97524fbd b3dd2546 ce67f1ab 1cebe2b2 11f9bd52 88e793c5 9385d9fd 6195ce78 143f691e 361ad4fe",
+      "faults": []
+    },
+    {
+      "page": "bio/ivan-bohun",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 63,
+      "of": 1080,
+      "text": "fa47a938",
+      "ids": "2f316c4a 9e37985b 190c0991 f4936f15 06bb3364 3f2ffbcc 990ac36e 86bfe8f4 df06b62e 39dc076b 556357e8 32cb2e8b ddb04a2d 060f7f09 9415c33c afbc4499 cb09ccba ab8b6441 ae15136b b87c5ec4 9127f215 fa265463 26afbcef 3a5eaf99 156e9a5a a0538868 65294922 b45093e3 cd898baf 414d769c 4a530aff 295136bc d1a77512 4b0d19bc 219b748b d0463738 534780eb b4328eb1 30d8291e 99d39ac0 9128c562 1d1af0ee a1315f73 6d967a4d d151523d 3a0647dd 98ffbd31 15274e32 83e0555f de94cb4d 5de8a14b 06fb1230 24edeac3 318d4949 321ee9b3 100757ff 6faae013 11e3b60a 46d2f0f7 d4e23d60 b0c06511 33644054 3211bd38",
+      "faults": [
+        {
+          "words": "9de776cc",
+          "kind": "wrong",
+          "said": "допіро: Старе слово: щойно, тільки що. ВТС",
+          "why": "У ВТС слово «допіро» має ремарку «діал.» (діалектне), а не «заст.»; називати його «Старе слово» з посиланням на ВТС суперечить джерелу.",
+          "settled": "corrected"
+        },
+        {
+          "words": "6285c19b",
+          "kind": "uncheckable",
+          "said": "Решту його слів записали інші: польський учасник облоги, хроніст Коховський, московський посланець Скуратов, московський вістун Юдін.",
+          "why": "Частину про Скуратова («московський посланець Скуратов») неможливо перевірити за вказаним джерелом: http://litopys.org.ua/hrushrus/iurt100301.htm вилучено з вхідного файлу через розмір, а пошук у сервері sources (search_literary, search_sources за запитами «Скуратов Богун», «Воєводи нам не потрібні Скуратов Богун», «Скуратов поскаржився гетьманові», «не виїдеш здоров Скуратов») не знайшов цього розділу Грушевського (знайдено лише переказ В. Голобуцького, де Скуратова названо чигиринським воєводою). Інші три свідки (учасник облоги, Коховський, Юдін) підтверджені у iur90210.htm та iurt100105.htm.",
+          "settled": "kept: Грушевський, т. X, розд. III, ел. стор. 1 (http://litopys.org.ua/hrushrus/iurt100301.htm), «писав Скуратов цареві», «Скуратову довелось почути, що викрикав на цю тему в дорозі Богун» і далі «Воєводи нам не потрібні!»."
+        }
+      ],
+      "started_at": "2026-12-29T06:21:25Z",
+      "finished_at": "2026-12-29T06:34:59Z"
     }
   ],
   "sentences": {
@@ -1863,29 +1908,29 @@
     "role": "641d5d22",
     "period": "dc1cc3e7",
     "opening": "e331bab2 a08c136f 27592af8 c4948ba7",
-    "chapters 1": "9216705c 41571b23 ebef9d82 b386b236 4666e794 e8d8edba a0411070 ce8080b8 4429c038 0a4062eb 7c51f6a4 448f4691 59245159 50c817bd 01b74678 d0f02503 9f486478 b528c1d8 4b834daa cd6d5487 bfa52f03 1d25c567 8099b2ae b4d3141b 9fa9d664 39fe7a75 a52b8ea2 460b61e3 84c40880 cdaad2ea c81e20b9 2f5b7ae3 cffd8b01 0bff4420 99970c48 d7f1d32a 6b2c21c4 00dbb532 1479d22d f992ce72 974658e1 a92b0e0b eb612b2e f1aa0011 7d54ebd5 6809fbb7 b5ae3cbf 8a47f50b ac026de5 8225ed5b f9f01ecc aa66d822 f60449b3 08c5726c 4b1c4695",
-    "chapters 2": "a4e10ba1 14b09728 b98b959f 3f53b02a 98050e54 5eba3e55 724f755c fd91c38a 345edfb4 2eca579f c3d010ec 5c41777f 5f31df10 8b518ab5 9aefa0fc e61926a6 8fab6f62 ff46c1d9 6e1aa680 9c6284f9 52adc322 d68a75c2 14c0abba 07dec590 d45e7c6c ddadeee1 b5b5bcb5 a17c6922 e6851939 a512166a 0b811b99 6e6a0377 1f58b5d5 19b745cc c058f78f a86b3030 a41830b7 613a2718 87596959 b71ccabb d60ec580 f017dbd3 bd84f2df d524de4e 570d59ca b61d6589 083f91cb a0537cfe a05fff73",
-    "chapters 3": "d7283dd4 eebb937b 973415c9 a6e39020 9bd3b035 7d2ec93a dc97156a a4af88b5 4e74866e ceb3304e ebf69a87 9efd8f65 c7aa3f14 e96222ef 08e641aa 3a299ca6 d552c0aa 34ac847d 40bf40b2 488d17e4 0da0baa7 141cdf8b 052cfba1 727e9093 70e51349 d82e5ee5 bfe880e1 a700f119 3a7eb12b 9f0712ce 26875376 940ce76a d260464f 3cccd0f3 092aef8a 56526090 f9650842 7bb09745 a5af3a37 b54c821a 8adee8b8 7581f8d4 eb6a6d49 10a333c8 1e1f3150 75e2c0d9 17c2d838 84afeb56 943a1020 43c3de90 749414a7 1ccce447 d01057f6 5dfffdd6 296fd2c2 b808dbe3 40a3a59a 6c06f036 1597ec76 45ee922e 2c650ec5 16d94a51 0391a9fc 92e39ca3 e435ddfc 13fb1e2b 870bd8a4",
-    "chapters 4": "ef4d869f dc6021c2 8202d2db e0cde764 44d12438 ef8cf740 49049948 f1fa316e a7685f40 cfbb595b 81a17c34 80296c58 67b37505 72fb4e4e e23531d9 8f437356 f9c7b824 f24289d5 4adab8d7 c5c03199 711ee088 10cd8cb9 717dbc36 3d4a8ac2 afe267ae d9bd481d 7479724d 82d7b38d 43d7cabd 9e140c68 94370cfe 18399134 11dfbba1 654f8dbd 2108d0a0 10297872 7bd2a29e 8378b8ae c20dcdf7 831f32d3 b4c9a23c d9e2c15c 2f35442c 178bc2b2 10f20fdb 3ee926e1 ab90fb20 ff82a9ee 5f36c473 9f4415aa 7dd71672 4dc4a16f b50d5a25 223434d9 1ddf55a0 c0ff0884 9b1c1cb9 d6055777",
-    "chapters 5": "c44ee264 4c70e32d 270e6d99 4b278d0d 21d11852 c65896f0 a70e7119 b46ca871 876d18d2 78d6ddac a0df705a 774d1391 df0edc2a 88b12a37 bde9589d 5322c90b 69e1a59a b8b9fe13 147bcd15 5ae29270 4a5b4084 f2782eb4 92ed5bd9 1fd7b763 96f6dc5d ff014fc8 5b8bf689 6eb7c2ca ee9f8559 59a61e04 eaaa2670 749a1f58 eb715541 76fff32a 71d23e68 fd1eba46 2e9a6edf 422fa00b 71d84c7b 7987a66d c659b85d a422b987 8c864e23 5e1982be 1f182f3f abd5cce5 cd118ec6 2cf3ab34 ae1119c5 87e0b154 c73a8268 362432de f7d81d14 ec6f042d febfadee 22486566 3391ca94 2e08df53 b3ec2745 af24d463 765bee3d b814fce4 8dd1250b 0ec33522 b046abe7 440637ba 50a1dcab 41ba7d26 e9177fd7 c5bddb6c 8f81558a 1dd91a8e d868c1d4 2a5c6dee 09c1413a bf590289 3db85f9a afbf9113 29a5e6cc 20bc1973",
-    "chapters 6": "c7e4ddc5 2bbf8940 4e71d7c0 496fa89e bd981492 eef48476 537298a3 7dfec739 40376d24 d9a66eb2 66767f08 7fa97a47 02c5a1ba e00d0ea3 9a0c5c7c f8358b83 6fe66e91 e36f3e7a d95634a6 b1c2a65d 7da842fe 35dc29bd cddf4214 936bb609 b606ba72 bc3ae90f 04a8795f c71bcc4f c7278c0e 322747d6 6aab3283 994efd39 b2f5bf04 90ae0fb7 0ebd5585 19dc75e5 966f9003 1ddf0018 4707c7df d9518d10 72bac45e 9cde7dfb cf4f81fd 528bd5c7 98991daf db0f99cc 2bfcfa4a 259367d6 ce9d3613 c521943b 51d3cc88 9a190495 a1059944 2dc761e1 dcabccf5 5f843fc6 d841007c",
-    "chapters 7": "1b257e9b c01cdc2e d396c7ef 1686876d 33ecdd4f 2d61b1fd e6e77f57 dba796bb 0afc7939 ef573c95 7fa4979f 3369fd54 b8dbf7ff b5c388ca 15f239b7 101580fd 0061b5cb d3c6a50f 4ab50ec5 4d8436d7 83d7df35 9594b5ee d50340a1 d1f2be7f d095776b 184e4918 e8eb2070 17893bf9 caff3b1f cb029492 3853f590 d28a6c46 77b336ec 7dbde2f5 76f01813 c9bcd39e d8e70efc 078cefed 078096e2 5b2ca897 a4e41c47 a670c120 2492aaa6 512bc5a6 be1b9901 324ecf2f 299c393f 24518a9f 262197e8 826622f9 e52f562a 90445233 58849896 d34d9039 104b8ba6 af75b2bc d3678c66 38fafa93 7ca093be 107f59b8 8ea5428a e49e4365 f8a8481e 95d3b52f b5e5b5be a5cfa541 33acad69 eeb91761 4bbb6131 8a25bd90 9d8be768 211dda7e 1724e7e7",
-    "chapters 8": "e6296652 24c1362c 8b0a11fe 90f9bec1 754782dc 75157d03 9fb87aee 5d62db0a 10af4e23 02c3ba9a d72a304c 29bd1e7f f978d473 bf4f015d 84f73f6b 4e000f43 3282ff3c 0d19a715 255f8254 aecfe3ec de1f051a d761c258 2ebd9f72 470df889 666e9480 03adfdb0 1662b1f4 ba0d90f7 5f991a25 c004c33c a648eeaf 83abb643 237f72cd eb56d621 59ab1924 144abe0e a5f22e6b e2f8e137 80fe8164 9bf7e120 eeb0199a e8309fbf c6cfb1ce 602aab00 9db325d2 90192c3d 7929f890 480da3a9 1e7d625c b5c5d194 b1b26e73 431c8265 36be046d ddb0e162 d3debb01 1d2c92ef 45969648 3ba6f521",
+    "chapters 1": "9216705c ebef9d82 b386b236 4666e794 e8d8edba ce8080b8 7c51f6a4 448f4691 9e37985b 190c0991 9f486478 f4936f15 cd6d5487 bfa52f03 8099b2ae b4d3141b 9fa9d664 39fe7a75 460b61e3 84c40880 c81e20b9 2f5b7ae3 cffd8b01 99970c48 d7f1d32a 6b2c21c4 1479d22d f992ce72 a92b0e0b eb612b2e f1aa0011 7d54ebd5 b5ae3cbf 8a47f50b ac026de5 8225ed5b aa66d822 f60449b3 08c5726c 4b1c4695",
+    "chapters 2": "a4e10ba1 b98b959f 3f53b02a 98050e54 5eba3e55 724f755c fd91c38a 990ac36e 86bfe8f4 c3d010ec 5c41777f 5f31df10 8b518ab5 9aefa0fc e61926a6 8fab6f62 ff46c1d9 6e1aa680 52adc322 d68a75c2 14c0abba 07dec590 d45e7c6c a17c6922 a512166a 0b811b99 6e6a0377 1f58b5d5 df06b62e 39dc076b 556357e8 a41830b7 613a2718 87596959 b71ccabb d60ec580 f017dbd3 bd84f2df d524de4e 570d59ca b61d6589 083f91cb a0537cfe",
+    "chapters 3": "d7283dd4 973415c9 a6e39020 ceb3304e ebf69a87 9efd8f65 c7aa3f14 e96222ef 08e641aa 3a299ca6 d552c0aa 34ac847d ddb04a2d 060f7f09 0da0baa7 9415c33c afbc4499 cb09ccba 70e51349 d82e5ee5 bfe880e1 a700f119 3a7eb12b 9f0712ce 26875376 ab8b6441 ae15136b b87c5ec4 9127f215 092aef8a 56526090 fa265463 26afbcef 3a5eaf99 8adee8b8 10a333c8 943a1020 43c3de90 d01057f6 5dfffdd6 296fd2c2 b808dbe3 2c650ec5 16d94a51 0391a9fc 92e39ca3 e435ddfc 13fb1e2b 870bd8a4",
+    "chapters 4": "ef4d869f 8202d2db e0cde764 44d12438 f1fa316e a7685f40 80296c58 67b37505 8f437356 f9c7b824 f24289d5 4adab8d7 c5c03199 711ee088 10cd8cb9 717dbc36 3d4a8ac2 afe267ae d9bd481d 7479724d 82d7b38d 43d7cabd 9e140c68 94370cfe 18399134 11dfbba1 654f8dbd 2108d0a0 10297872 7bd2a29e 8378b8ae c20dcdf7 b4c9a23c d9e2c15c 178bc2b2 10f20fdb 3ee926e1 ab90fb20 ff82a9ee 5f36c473 1ddf55a0 c0ff0884 9b1c1cb9 d6055777",
+    "chapters 5": "c44ee264 270e6d99 4b278d0d 21d11852 a70e7119 b46ca871 78d6ddac a0df705a 88b12a37 bde9589d 5322c90b 69e1a59a b8b9fe13 147bcd15 5ae29270 4a5b4084 f2782eb4 92ed5bd9 1fd7b763 96f6dc5d ff014fc8 5b8bf689 6eb7c2ca ee9f8559 59a61e04 eaaa2670 749a1f58 eb715541 76fff32a 71d23e68 fd1eba46 2e9a6edf 422fa00b 71d84c7b c659b85d a422b987 5e1982be 1f182f3f 48b2e28c 98971c28 2cf3ab34 ae1119c5 87e0b154 0c426068 2e08df53 b3ec2745 af24d463 765bee3d b814fce4 8dd1250b 0ec33522 b046abe7 440637ba 50a1dcab 41ba7d26 e9177fd7 c5bddb6c 8f81558a 1dd91a8e d868c1d4 2a5c6dee 09c1413a bf590289 3db85f9a afbf9113 29a5e6cc 20bc1973",
+    "chapters 6": "c7e4ddc5 4e71d7c0 496fa89e bd981492 eef48476 537298a3 7dfec739 66767f08 7fa97a47 02c5a1ba e00d0ea3 9a0c5c7c 6fe66e91 e36f3e7a d95634a6 b1c2a65d 7da842fe 35dc29bd cddf4214 936bb609 b606ba72 bc3ae90f 04a8795f c71bcc4f c7278c0e 322747d6 994efd39 b2f5bf04 90ae0fb7 0ebd5585 19dc75e5 966f9003 72bac45e 9cde7dfb cf4f81fd 65294922 b45093e3 cd898baf 2bfcfa4a 414d769c 51d3cc88 9a190495 a1059944 2dc761e1 dcabccf5 5f843fc6 d841007c",
+    "chapters 7": "1b257e9b d396c7ef 1686876d 33ecdd4f 2d61b1fd e6e77f57 dba796bb 0afc7939 ef573c95 7fa4979f 0061b5cb b3dd2546 d095776b 184e4918 4b0d19bc 219b748b d0463738 534780eb b4328eb1 3853f590 d28a6c46 77b336ec 7dbde2f5 76f01813 d8e70efc 078cefed 078096e2 5b2ca897 a4e41c47 a670c120 2492aaa6 512bc5a6 be1b9901 324ecf2f 299c393f 24518a9f 262197e8 826622f9 e52f562a 90445233 58849896 d34d9039 104b8ba6 af75b2bc d3678c66 38fafa93 7ca093be 107f59b8 8ea5428a e49e4365 f8a8481e 95d3b52f b5e5b5be a5cfa541 33acad69 eeb91761 8a25bd90 9d8be768 211dda7e 1724e7e7",
+    "chapters 8": "e6296652 8b0a11fe 90f9bec1 754782dc 75157d03 9fb87aee 5d62db0a 10af4e23 02c3ba9a d72a304c 29bd1e7f 84f73f6b 4e000f43 3282ff3c 0d19a715 255f8254 aecfe3ec de1f051a d761c258 2ebd9f72 470df889 666e9480 03adfdb0 1662b1f4 5f991a25 c004c33c a648eeaf 83abb643 237f72cd eb56d621 59ab1924 144abe0e a5f22e6b e2f8e137 80fe8164 99d39ac0 9128c562 c6cfb1ce 602aab00 9db325d2 90192c3d a1315f73 6d967a4d d151523d 3a0647dd b1b26e73 431c8265 36be046d ddb0e162 d3debb01 1d2c92ef 45969648",
     "maps": "8e4ed21b 2bdb1202 2009649d",
-    "stops": "b5514274 c73270be cad45d2c ccfa8fc9 8156702c a58728a4 c78a1ad3 d4f3b2cf e40cccd8 8ff20465 2c5d0fdb 996983de",
-    "glossary": "30cff7d0 6275db1a 9d129d16 54588c09 147b4cf1 be14bfeb 602fa8c2 577d76d5 d1ed0c0f e7ceb01d f62faffe 7e81cf0c 5c2664b1 892ce411 e33a3bcb e591f690 91cc944b 5de1e15d 079ea1f4 26029a73 8ea7fe43 8ee9365a f12486bf aa89e65c c0c799bb ee35b82f 676d0fcc 38cf48cc c9c28d4b 93a84e46 277b8d81 08b03785 f19f8c66 6d4beefe 26ee105f a0a63fc3 8cde4870 a63ce9d7 d3eeef2e 9d2d79b5 d27baacf b3c9c80f 2401e971 19936c1f 43e6f4bb 83813eb0 16629b0a 0eb05bc0 6bf829ce 4b3fb4ba facab379 1d82f0b3 0f551628 c9ebb3bb baea8b80",
-    "years": "91d5f988 63d1fb35 209b7711 e2a070eb 511c9529 006fd21b 29e4fb21 78a866bf b5c7ce28 bc18fa08 ef1f3ddb d141e599 2d48da9f 6eb387b0 2b9371dc 3b6e26ac 1466cc04 57e736f2 ffbd956a dd9efd09 ddefa543 256b9f27 f8207ba9 7e8077dd df6fc816 7c395aea 37b68e4c 5fe9c7f9 a70b1196 5aa99b8b 75320a26 98045702 685770b5 78a9e33e 19527bb3 863d01e6 4cd14e73 7fd5cf93 68310647 23b68658 1f7d1cf2 b0f70e19 c1b92dc1 a8a1a309 9b9ed548 4c34b7f8 f6617d4a 8deb29aa e777e41f e8cc4a8a",
-    "family": "59b95c0d ad9a5346 561a0aec c18ad705 73dacc83 89d15732 a1dbd6c4 88f143c9 aaee94a6 f6ef4d81 62241742 521c6e45 46cc77b3 e4f86be3 766b867f f12741b6 f29c6129 f0616ec1 a5942ec8",
+    "stops": "b5514274 98ffbd31 cad45d2c ccfa8fc9 a58728a4 c78a1ad3 d4f3b2cf 15274e32 2c5d0fdb 996983de",
+    "glossary": "30cff7d0 6275db1a 9d129d16 54588c09 147b4cf1 be14bfeb 602fa8c2 577d76d5 d1ed0c0f e7ceb01d f62faffe 7e81cf0c 5c2664b1 892ce411 e33a3bcb e591f690 91cc944b 9385d9fd 079ea1f4 26029a73 8ea7fe43 8ee9365a f12486bf aa89e65c c0c799bb ee35b82f 676d0fcc 38cf48cc c9c28d4b 93a84e46 277b8d81 08b03785 f19f8c66 6d4beefe 26ee105f a0a63fc3 8cde4870 a63ce9d7 d3eeef2e 9d2d79b5 d27baacf b3c9c80f 2401e971 19936c1f 43e6f4bb 83813eb0 16629b0a 0eb05bc0 6bf829ce 4b3fb4ba facab379 1d82f0b3 0f551628 c9ebb3bb baea8b80 de94cb4d 5de8a14b 06fb1230 24edeac3 318d4949 321ee9b3",
+    "years": "91d5f988 63d1fb35 209b7711 e2a070eb 511c9529 006fd21b 29e4fb21 78a866bf b5c7ce28 bc18fa08 ef1f3ddb d141e599 2d48da9f 6eb387b0 2b9371dc 3b6e26ac 1466cc04 57e736f2 ffbd956a dd9efd09 ddefa543 256b9f27 f8207ba9 7e8077dd df6fc816 7c395aea 37b68e4c 5fe9c7f9 a70b1196 5aa99b8b 75320a26 98045702 685770b5 78a9e33e 19527bb3 863d01e6 4cd14e73 7fd5cf93 68310647 23b68658 1f7d1cf2 b0f70e19 c1b92dc1 a8a1a309 9b9ed548 4c34b7f8 f6617d4a 8deb29aa 100757ff 6faae013",
+    "family": "59b95c0d ad9a5346 561a0aec c18ad705 73dacc83 89d15732 aaee94a6 f6ef4d81 62241742 521c6e45 46cc77b3 e4f86be3 766b867f f12741b6 f29c6129",
     "world": "12bcf649 068b97e3 546c1060 1536f161 95c7e6ee 005e7e5d 362a1fda 65e3bf34 4e14f635 8ddf4dcb",
-    "witness": "d673e394 66147ca5 2fc0c6b2 3b7e390d e815b902 475e0394 079620c4 84e83a24 e1b42a1f f2f95a93",
+    "witness": "3b7e390d e815b902 475e0394 079620c4 84e83a24 e1b42a1f f2f95a93",
     "unknown": "2963194f 545f0456 3e8577a2 493dd469 90208b03 19de2493 4a0b1244 8a8a3dfe 0d75c4e1 83119e87 793ff8c3 a2f5686d 41025732 42675b31 011bc93d 46e54a52 e87ca5c1 6839e59c a54ecbe4 8240e199 fbfec5eb",
     "sourceIntro": "25e1b8fa 7a7a4300 b27bd12e 764ed647 c26eb335 f0d466e5 16e787ba 10304f33 16363a79",
-    "sources": "fe5c1635 1674e9f5 10fbf57b 3df52992 1698fd38 3d12f91f 5daa75be 6d26c6a9 52484553 63e7f16a a463e958 39af18ff 31160c43 6bbd7389 8a1d212d 67b3b5a0 73e34bc8 8b161cbc e207f40a a4e99bb8 c7da0180 2a120690 51ce342d f8447851 0ec0a3ba c665c539 88202e14 3ed5797a 2c3b71ad 421c41f3 42a0d611 3f6ff13e b0ca3c29 6bd7a6dd 3e59635d 2217d66a a954a9d6 983ac2f5 d723229f f44735b7 681e0c41 06c77959 f4a8cf76 b3fcbee5 8fe2d283 c6aa2c42 bde4e241 44d2a3a8 b7f4a464 6fd018f0 9fb755dd bd3293cf 6c058be4 36496790 f2ccbdda 5698b7bb 0201d548 82ad5beb 13b03f67 9fd361ca bd0718ce 4e6cb433 bc9fd86d 450fb807 320d84fd 6b427c4c b9d3cd59 bbd22fb0 1e0df906 710a2892 da402436 db7ce42b 399556f9 8e2da35a fdbb422d 2952742c 02c96879 63f373da 26f583ab 040d6f4e f060b64f e9bba9e4 fdabc32f 67f7a6d3 e11de325 89b7fc07 2f443540 194b0f58 540cc624 dc2f9d32 4d98cdc5 c69b0368 c97a9b1a 24464eb0 763b36e0 9fa1fe84 b1012a86 69a5838b 0b90c19d 7e818d85 f3234184 9066e21c 7a9dca5a 3bff62f8 5c408f3f 6dfa4029 0aa1bdd9 aa1a2e97 f559fbe9 b5749322 c684c0db 921a39ef b845f059 17ca5f4e b99603c2 f31035cf 42b8577a 2a6035ec 93b7754b 260a8ee3 72d07c15 beca73af a3adad0b 5ff0493a 6c058be4 9fc40ae1 5526e46e f16a2062 7bd69d79 dbb3502e 30e48132 25e27f2b eefda108 5f40de2d bb0c89e1 31e2f2f7 4e56c73e 56a1676e 28ccc5e3 5fd660c2 d229a797 36f1ae68 ada242e3 b33930b4 1ad084e7 ed733693 f5c2571b 35f2618c f8caed08 b1a67a41 f1253ffc 121a11c9 f54ce753 c1b6878b c06968dd 61f9d56e b9cbb169 876ac43f af71b1d4 c6294c5f a21d36cc 549ad8a4 fe24a1dd 48034f6b f6dd97c7 f788d808 ea4ed14b 9f6640c8 43e73f46 85e92269 ae339302 f45cdf3b ff581e42 0507bc04 cee6bf67 a50c3e0b 02362db7 ba0efca7 d8355033 5781795b 33576d78 9d7c8c18 03fe3620 2c5d89bc 0e118cd6 f1b28267 3e9c4463 dc555f3f a857c6e7 053935dd 771de49f 0ad5ba9b 36c3f258 fddbe158 706d2deb d1903a7e 1a5b6977 c070e3b0 b2438501 231951e3 e41c91fa e57ee89d 08a99a5b 6ce757b8 285565cc 828d8768 0cd43e61 2353f6d8 6a5d6221 f50c7edd df714e02 75203d55 285565cc 828d8768 406780c1 d2ee6a19 fdab8896 b335be27 9a577f53 ffae4a80 32c5a83d fdc23a44 96bee4a1 f8230643 6824f79b 1b3dea52 e8cae9dc 86ca7b4d 2cef838f 1021cc51 579e0106 5ae38cad bf70df8d b4bb7b0a 1af5fc52 1d692c5d 1af5fc52 7918e421 17f7c9b9 b203fc2b 5ff4ea2f fd99ad59 579e0106 ffb0508d 37748a3c bad5fa40 6223da94 8b6622d7 5b2a56a0 cb6ed7c8 45481b86 9cc58ce8 b6d26fd0 1b481cd1 3cfd0fa4 73a4ccb6",
+    "sources": "fe5c1635 1674e9f5 10fbf57b 3df52992 1698fd38 3d12f91f 5daa75be 6d26c6a9 52484553 63e7f16a a463e958 39af18ff 31160c43 6bbd7389 8a1d212d 67b3b5a0 73e34bc8 8b161cbc e207f40a a4e99bb8 c7da0180 2a120690 f8447851 0ec0a3ba c665c539 88202e14 421c41f3 42a0d611 3f6ff13e b0ca3c29 6bd7a6dd 3e59635d 2217d66a a954a9d6 983ac2f5 d723229f f44735b7 681e0c41 06c77959 f4a8cf76 b3fcbee5 8fe2d283 c6aa2c42 bde4e241 44d2a3a8 d4e23d60 b0c06511 9fb755dd bd3293cf 6c058be4 36496790 f2ccbdda 5698b7bb 0201d548 82ad5beb 13b03f67 9fd361ca bd0718ce 4e6cb433 bc9fd86d 450fb807 320d84fd 6b427c4c b9d3cd59 bbd22fb0 1e0df906 710a2892 da402436 db7ce42b 399556f9 8e2da35a fdbb422d 2952742c 02c96879 63f373da 143f691e 361ad4fe f060b64f e9bba9e4 fdabc32f 67f7a6d3 e11de325 89b7fc07 2f443540 194b0f58 540cc624 dc2f9d32 4d98cdc5 c69b0368 c97a9b1a 24464eb0 763b36e0 9fa1fe84 b1012a86 69a5838b 0b90c19d 7e818d85 f3234184 9066e21c 7a9dca5a 3bff62f8 5c408f3f 6dfa4029 0aa1bdd9 aa1a2e97 f559fbe9 b5749322 921a39ef b845f059 17ca5f4e b99603c2 f31035cf 42b8577a 2a6035ec 93b7754b 260a8ee3 72d07c15 beca73af a3adad0b 5ff0493a 6c058be4 9fc40ae1 5526e46e f16a2062 7bd69d79 dbb3502e eefda108 5f40de2d bb0c89e1 31e2f2f7 4e56c73e 56a1676e 28ccc5e3 5fd660c2 d229a797 36f1ae68 ada242e3 b33930b4 1ad084e7 ed733693 f5c2571b 35f2618c f8caed08 b1a67a41 f1253ffc 121a11c9 f54ce753 c1b6878b c06968dd 61f9d56e b9cbb169 876ac43f af71b1d4 c6294c5f a21d36cc 549ad8a4 fe24a1dd 48034f6b f6dd97c7 f788d808 ea4ed14b 9f6640c8 43e73f46 85e92269 ae339302 f45cdf3b ff581e42 0507bc04 cee6bf67 a50c3e0b 02362db7 ba0efca7 d8355033 5781795b 33576d78 9d7c8c18 03fe3620 2c5d89bc 0e118cd6 f1b28267 3e9c4463 dc555f3f a857c6e7 053935dd 771de49f fddbe158 706d2deb d1903a7e 1a5b6977 b2438501 231951e3 e41c91fa e57ee89d 08a99a5b 6ce757b8 285565cc 828d8768 0cd43e61 2353f6d8 df714e02 75203d55 285565cc 828d8768 406780c1 fdab8896 b335be27 9a577f53 ffae4a80 32c5a83d fdc23a44 96bee4a1 f8230643 6824f79b 1b3dea52 e8cae9dc 86ca7b4d 2cef838f 579e0106 5ae38cad 1af5fc52 1d692c5d 1af5fc52 7918e421 17f7c9b9 b203fc2b 5ff4ea2f fd99ad59 579e0106 ffb0508d 37748a3c bad5fa40 33644054 8b6622d7 3211bd38 cb6ed7c8 45481b86 9cc58ce8 b6d26fd0 1b481cd1 3cfd0fa4 73a4ccb6",
     "pictures": "b2d54538 38b0f2fc d3d2a130 64f748fe 8a0d1eea 17bef9bc 5bafa147 88c60e00 ee6ecfac 22bfe29a 7d5ae087 a2ffe7e9 f3eedfbf abaa465b b9554220 1c023cbf 0b7b24f9 a26fa1dd 171a3259 9f39c631 440ddbbb dcdc9b21 c9abab40 4d69898c b36371ea 68f6e0c8 01a4316c 65d1fa07 85aeddac 2dd56878 8c33457c d821b88e 3655702c",
     "visit": "00928414 d894990a 4f4b6387 bc762798 b5580fa8 6e6320b4 57b058b4 67522f55 d41f721e da4a8f96 515a5bb2 0320c15a 38c8440a e5513501 3eb8c267 cb516fae d1ab07ae 5cb28716 de00c222",
     "reading": "58a24312 0552652c 0ce10bb3 b2072488",
     "sentence": "20f0a4ac",
     "attribution": "5f24c7c9",
-    "exercises": "fb2b52de e6d9ef3a 0feee3e5 5170de24 fcef8673 931b9b0c 69f56a8b 4fa9e647 7e27e230 34c52c3b 4f413286 2830895f a2d98948 37a662d6 8d3ff772 cdbdddf8 4ef4fd8f c03e3126 d0646a1a 744c1662 f9b51ea3 a13a8ea7 57954a0a 30d69d3f 58e30288 9daa5e8e 887aa9e9 78dbbabf 4e4e87c5 059dda18 b54223f6 43ae5099 30803cf7 a4d154b7 1991677f 3ba30d95 d5700545 66affd5b af2679f9 b622fffa 6b716581 2e3a65e9 6885a6b4 b81307fb 6cfd03d0 eb47bc19 b201cbc5 b146aa7d f4a63fc0 96ce93a1 af18d89b bf43c311 ee1129bc 221642af 78d26cfa 2db852dd a5c01f02 28ed6a31 7adf9bc3 69ef6ddf 1adda279 815c93d8"
+    "exercises": "fb2b52de e6d9ef3a 0feee3e5 5170de24 fcef8673 931b9b0c 69f56a8b 4fa9e647 7e27e230 34c52c3b 4f413286 2830895f a2d98948 37a662d6 c03e3126 d0646a1a 744c1662 f9b51ea3 a13a8ea7 57954a0a 30d69d3f 58e30288 9daa5e8e 887aa9e9 78dbbabf 4e4e87c5 059dda18 b54223f6 43ae5099 30803cf7 66affd5b af2679f9 b622fffa 6b716581 b81307fb 6cfd03d0 eb47bc19 b201cbc5 b146aa7d f4a63fc0 96ce93a1 af18d89b 221642af 78d26cfa 2db852dd a5c01f02 28ed6a31 7adf9bc3 69ef6ddf 1adda279 815c93d8"
   }
 }
