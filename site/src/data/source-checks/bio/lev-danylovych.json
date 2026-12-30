@@ -329,9 +329,7 @@
           "why": "У прикріпленому файлі hist20-rc-lev.txt для цього PDF є лише 1 порожня OCR-сторінка ([page 1 of the PDF]), сторінка 33 відсутня; на сервері sources книжки Я. Дашкевича «Постаті» немає.",
           "settled": "kept: the page was opened later: Дашкевич, «Постаті», с. 33, «місто Львів заснував Данило Романович на місці давнішого поселення та назвав його від імені свого сина Львовом». (hist20-fix-lev). The later comparison hist20-rc2-lev answered ok."
         }
-      ],
-      "started_at": "2026-12-29T10:48:07Z",
-      "finished_at": "2026-12-29T11:03:46Z"
+      ]
     },
     {
       "page": "bio/lev-danylovych",
@@ -345,9 +343,43 @@
       "of": 1178,
       "text": "0f8fe964",
       "ids": "04e9e170 2dab83f4 f935e85a c3b761fd 38435ed0 dff86561 98aa4ba6 b5d48609 581f3123 69559892 b9df3715 40575284 7b19c4bc f474d856 7c893850 e41ab4b3 58a6c158 9c366033 02ace096 86a6ffe3 4e0b70f2 81eb9de8 070261a2 bf6446f0 8baee378 98ea8042 75260563 a7cbf50f f1450175 8bfcc3a9 ad90b010 cd653697 239c8c8b a731f211 9e59dece 156dc6c6 2edce7d0 648728d3 e5665bf4 fe6fafe2 95b368c3 8547db16 cb4e9397 eb8d53aa 62c81481 a5cd5518 bc589dc6 b37b39c3 355f12c7 33175c46 53f26c0f ae050988 816bd3fd 5e45dd00 84c9f655 715a728d 317e75ef 80840493 0c37a421 1d0afbdc 7603641a c140f9b1 e75ada80 440c5916 cf8c5cb3 619e2101 1226cce9 235eb5d8 9af4041e 3442e5ab b8a1c352 4eaf7ef7 13f363e2 93f4ba47 607eaee8 1cb9749d b42632b1 4e67fe72 ff2ec07e 72db3f34 5ff5688e 9c55765e e0af1900 a94b3a19",
-      "faults": [],
-      "started_at": "2026-12-29T15:52:40Z",
-      "finished_at": "2026-12-29T16:02:25Z"
+      "faults": []
+    },
+    {
+      "page": "bio/lev-danylovych",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 3,
+      "of": 1178,
+      "text": "2192e59c",
+      "ids": "def01cd7 a08ae5bf 3e74da1c",
+      "faults": [
+        {
+          "words": "4aa67b3a",
+          "kind": "stronger",
+          "said": "Слова «город», «домовина» й «дружина» пояснено за УМІФ.",
+          "why": "Для слів «домовина» і «дружина» картки відповідають УМІФ, але для «го́род» картка 21 на сторінці пояснює слово як «Давнє слово на позначення міста або фортеці.», тоді як УМІФ (запис 54477) подає лише «місто - арх.» (окрім спортивного значення) і не згадує «фортецю».",
+          "settled": "kept: The source note stayed. hist20-fix-lev5 reported “a08ae5bf repaired. Removed «або фортеці» only.” Commit 0fb74d0379d9ad3c2ed46cef4495ea86e3f756b1 changed the «го́род» card. hist20-rc5-lev5 answered ok for 316e586d against УМІФ 54477."
+        }
+      ]
+    },
+    {
+      "page": "bio/lev-danylovych",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 1178,
+      "text": "5668fac1",
+      "ids": "316e586d",
+      "faults": []
     }
   ],
   "sentences": {
@@ -368,7 +400,7 @@
     "chapters 10": "0aeff75f 33175c46 2d6040e8 53f26c0f ae050988 816bd3fd 5e45dd00 84c9f655 2a9af5be 91ef92b3 74c52492 ff3b86b3 4bc126d4 0eaaa830 4233fceb f51acf2b 4fec5152 5dc0437e 003ac90b 18cc368e 5730cfed 4a1f330a 715a728d acb8ef7e c26357bf ca147694 eaa36682 e586bf82 e9fd5041 37d5ba65 c193f6c5 eb34ca89 179fdca2 317e75ef abc3ccc8 bbc1210c 3a9ef0b7 3b55868f 085d89c7 80840493 3496499a 914c816a a3447b32 6cca30e8 fab03a4f 330b05f5 e0e442e4 516eaee9 1d715da6 0c37a421 d0abdb40 3179c8a8 1d0afbdc 71233b97 14a09082 7c6b32bf",
     "maps": "17d6bad8",
     "stops": "20da3ef1 fc6373cb 7603641a d78e80dc f07a5101 9925bd5f 44b652d4 85034833 63a0ee11 e3dc0a76 91fe20ff 3759b52a fada6636 f65203f3 f292c326",
-    "glossary": "9afbd084 85ee4095 e907ade3 66fd1dfb 7dfbdeb0 0ec227ae 20579f0f 4dcfa495 c140f9b1 653cf979 4fe64e9b 17aee760 64e1c63c 6482d2cd 862b7108 1716453d 2f8bb70f 421d8c8c 0a1882c5 b47e699c 1fdd1ab1 ed74d484 ceaf6b1e daefb365 544d1069 b22f0731 4e4cedeb fac1cc3d 2fe4fbe2 af041af6 9f2bc859 1591c17a cb8bbd6d 6cc4ecdb fdd69ea9 06d6f88d e52d3fb5 a56b71e3 7c02601c 6f1b23a4 7a1dcb80 b89d3bf2 074f5961 dc77c827 23bd7898 bbedc40f 2ab56499 bebbf784 e4e0fc25 4e918425 5b94bfb7 b5776b73 e75ada80",
+    "glossary": "9afbd084 85ee4095 e907ade3 66fd1dfb 7dfbdeb0 0ec227ae 20579f0f 4dcfa495 c140f9b1 653cf979 4fe64e9b 17aee760 64e1c63c 6482d2cd 862b7108 1716453d 2f8bb70f 421d8c8c 0a1882c5 b47e699c 1fdd1ab1 316e586d ceaf6b1e daefb365 544d1069 b22f0731 4e4cedeb fac1cc3d 2fe4fbe2 af041af6 9f2bc859 1591c17a cb8bbd6d 6cc4ecdb fdd69ea9 06d6f88d e52d3fb5 a56b71e3 7c02601c 6f1b23a4 7a1dcb80 b89d3bf2 074f5961 dc77c827 23bd7898 bbedc40f 2ab56499 bebbf784 e4e0fc25 4e918425 5b94bfb7 b5776b73 e75ada80",
     "years": "3a9a0cbd ac5a2355 4992008d 9335ae10 54ec6226 267338c6 a5be1547 d91569a5 59260b15 6d986c03 6a135676 687f58a9 a09b0438 a70514d4 34962a90 64774c51 06863fd3 77fe8a42 e9804cc6 1fc50778 b90ab038 66f73bf5 bfe9874e cdfe5391 18f9fad6 85222214 0f569ccd 1d8a3547 e83e4845 e4b7936f 3405149c 80be612c 10b787f7 7f781c53 70a5e8e0",
     "family": "e340cab5 a550c855 1010e017 955cbd94 e562dd4e 0b4e685c 9c62720c 2118aa45 2aeacbd7 6378344e 51127ef6 c52703a4 f887f4d3 eacdd169 23dbe19b d7a10a5f e24a1eaf 7e6b7b92 f232ae39 3defe537 0f3da202 3928d4dd b2153c7c",
     "afterword": "b46394b9 b8a0d66f 635115a5 fba29c77 93d49dff cf2b423c 550a3b1e 015f4c1d 9871deeb 7a684be2 547fe6ce 5a81e56c 96cef09c c0714d5c 4c92ee44 e1272c19 8f78ee5c 440c5916 bedcb4f5",
@@ -376,7 +408,7 @@
     "witness": "caebaa7b 86efb8a5 cf8c5cb3 3ade18a1 c3f4a324 ade63a9e a3242d38 94b58d4e 82cba518 2761a54b fc35c672 e73f80bf",
     "unknown": "2963194f 545f0456 48c5238c 755a60b7 e4c137c1 255872f2 e6b0a742 1190e6dc cecfaa1d 6d0b2e80 c1fbb46e a0f145b4 fdb6b22d 7a1827e8 72dda819 e5701c2a 0af2c5f5 a7407c62 c9b69b9d 4245412f a9becbc1",
     "sourceIntro": "25e1b8fa 7a7a4300 b27bd12e 6458d2a0 6fd73452 c31393a8 aede2b64 9fafb18f",
-    "sources": "75b7a328 34815a96 50a8cc79 6c438906 9e437245 c0e8a19c 2f160fd8 6baf0bf9 d4bde0d4 6676fd2e 29c66d35 0cc23a05 b4e0540a 3041ef90 619e2101 1226cce9 c58e08dd edbacf88 40ad3c9e 14c3fd83 6abe1b6c 068c50ab b5cb663a 7acb2448 235eb5d8 07266b38 9af4041e 75a361ba 7bd65125 a8a604d8 b669e66b 3a0fed2f b9b70427 822ac596 f50cd155 58fdd8e0 3442e5ab 20e29d7c d5d31e7c d55df987 b8a1c352 c877ed73 6f9894f3 1db5c6bc 5a64ac22 892eafcd 551e2794 5b5ceaf0 4f26d64c 851981f2 32222236 34785aff 4862e8f7 bc95cbc0 36c31098 165c835b f62f8d1d 72c4246f 1a55de2b 9ce545ef 476066fa f9620cee 6ed13f4b 4cc3181a c1e6a76e b28b9be7 6c7c456b f1965efa 6c24476c 01aa5cd2 f9877274 72a40c22 c5856a16 9bab4248 fd1ddb36 e0ad4322 4eaf7ef7 8aef50fd fb68f0fd 65493e20 a68950db 31bff30c c3ebce45 13f363e2 41cbe79e cc124924 b5749322 c4748f03 921a39ef b845f059 e672d2bf 7e70c93f 1f822867 3102e0fd 27533c82 f92359c0 61663b31 bc4698c5 91ab2432 8e159c2e 91eb04cb c5d6dced d55df987 4bcba9dc 73fb669b 612ff150 324294d6 690ce08d 61530f8e 4dbc4175 90c3eead af35681c d55ba4da 4eac230b 44cf2bed fe6fd382 cdfb9612 b58c8b5d 18a5c783 0619caa0 76c52122 a7965a5b 92deb35c e562195d 07f77fd9 ba89f929 9da7281c 695bf645 07c9e0b1 95e8bc45 1c28b35f 22278df8 2b7a35a3 3f061a2a d6552c16 8ef9b0e4 07232b30 bbf4afac 17e7b94b 6fd137cf ebb4f4e1 8e3168a3 17b8190d 4701e82b deeb4cfd b7782204 a60ee1bf afb66a39 808b473d 93f4ba47 b25181f9 dd9351de db8871c9 f52920e0 7e941e56 4e71879f d47b1e93 607eaee8 1cb9749d 5225524d 18f322c0 6fda4855 3b0064eb 097cff85 205de783 fb3428a9 5ea7acf7 c563a43e 4c8f7a9b ad66d90c 923a0c1b 9d55bc76 ddb84ed3 55d0d70a 7f3607d1 217d0ece a0b22b82 258fdddd c6d07261 68b759cf a1ef1885 36689177 d8a46301 21b4985f 52ce4138 1d5c29e7 f28c05ef 86b6abd2 e06f8068 08e5f555 8c4a0e14 b585ab58 ac2f0218 5ff93386 8966753f f17e1cb3 94786e7b 18969ef8 1dc3d24a 72301e33 0fe977f5 9990dba3 41e7b956 b42632b1 07ce951a 754153db 9790f407 14c65586 8df2b78d eea2441d 2efb9044 22886227 ca6d0096 462dfdcf 4e67fe72 745d2aa0 e2e80972 09171202 3deadfc5 deeb4cfd c962eaa4 c49a0f37 ff2ec07e 72db3f34 9beb3671 c71e1ed6 e174012c a6e159a1 e03f96aa 31bfe409 8fc350ad f8ffd4bd d0c6e8e4 ac34d866 5ff5688e 36f0273a 2d7b04e6 926228c3 b5725042 5902a7ca 754e4165 bdde58c8 fe445b17 d032e71d 2d807e3d ac2031cc 8cf207c4 e81cfadf d69644b0 15d7b827 29ad6e1f",
+    "sources": "75b7a328 34815a96 50a8cc79 6c438906 9e437245 c0e8a19c 2f160fd8 6baf0bf9 d4bde0d4 6676fd2e 29c66d35 0cc23a05 b4e0540a 3041ef90 619e2101 1226cce9 c58e08dd edbacf88 40ad3c9e 14c3fd83 6abe1b6c 068c50ab b5cb663a 7acb2448 235eb5d8 07266b38 9af4041e 75a361ba 7bd65125 a8a604d8 b669e66b 3a0fed2f b9b70427 822ac596 f50cd155 58fdd8e0 3442e5ab 20e29d7c d5d31e7c d55df987 b8a1c352 c877ed73 6f9894f3 1db5c6bc 5a64ac22 892eafcd 551e2794 5b5ceaf0 4f26d64c 851981f2 32222236 34785aff 4862e8f7 bc95cbc0 36c31098 165c835b f62f8d1d 72c4246f 1a55de2b 9ce545ef 476066fa f9620cee 6ed13f4b 4cc3181a c1e6a76e b28b9be7 6c7c456b f1965efa 6c24476c 01aa5cd2 f9877274 72a40c22 c5856a16 9bab4248 fd1ddb36 e0ad4322 4eaf7ef7 8aef50fd fb68f0fd 65493e20 a68950db 31bff30c c3ebce45 13f363e2 41cbe79e cc124924 b5749322 c4748f03 921a39ef b845f059 e672d2bf 7e70c93f 1f822867 3102e0fd 27533c82 f92359c0 61663b31 bc4698c5 91ab2432 8e159c2e 91eb04cb c5d6dced d55df987 4bcba9dc 73fb669b 612ff150 324294d6 690ce08d 61530f8e 4dbc4175 90c3eead af35681c d55ba4da 4eac230b 44cf2bed fe6fd382 cdfb9612 b58c8b5d 18a5c783 0619caa0 76c52122 a7965a5b 92deb35c e562195d 07f77fd9 ba89f929 9da7281c 695bf645 07c9e0b1 95e8bc45 1c28b35f 22278df8 2b7a35a3 3f061a2a d6552c16 8ef9b0e4 07232b30 bbf4afac 17e7b94b 6fd137cf ebb4f4e1 8e3168a3 17b8190d 4701e82b deeb4cfd b7782204 a60ee1bf afb66a39 808b473d 93f4ba47 b25181f9 dd9351de db8871c9 f52920e0 7e941e56 4e71879f d47b1e93 607eaee8 1cb9749d 5225524d 18f322c0 6fda4855 3b0064eb 097cff85 205de783 fb3428a9 5ea7acf7 c563a43e 4c8f7a9b ad66d90c 923a0c1b 9d55bc76 ddb84ed3 55d0d70a 7f3607d1 217d0ece a0b22b82 258fdddd c6d07261 68b759cf a1ef1885 36689177 d8a46301 21b4985f 52ce4138 1d5c29e7 f28c05ef 86b6abd2 e06f8068 08e5f555 8c4a0e14 b585ab58 ac2f0218 5ff93386 8966753f f17e1cb3 94786e7b 18969ef8 1dc3d24a 72301e33 0fe977f5 9990dba3 41e7b956 b42632b1 07ce951a 754153db 9790f407 14c65586 8df2b78d eea2441d 2efb9044 22886227 ca6d0096 462dfdcf 4e67fe72 745d2aa0 e2e80972 09171202 3deadfc5 deeb4cfd c962eaa4 c49a0f37 ff2ec07e 72db3f34 9beb3671 c71e1ed6 e174012c a6e159a1 e03f96aa 31bfe409 8fc350ad f8ffd4bd d0c6e8e4 ac34d866 5ff5688e 36f0273a 2d7b04e6 926228c3 b5725042 5902a7ca def01cd7 bdde58c8 fe445b17 d032e71d a08ae5bf 3e74da1c 8cf207c4 e81cfadf d69644b0 15d7b827 29ad6e1f",
     "pictures": "e8ef5f58 bff0aff1 1a102571 49cc6103 ad75f8fa 87595db7 706df0b3 485e2f8e 970e5388 ac7a9532 4f45ad79 61324b17 3046fec6 5298e495 9b75dc3e be150d67 9d76a42e d955ff31 82941891 9f23f67b 69d45502 eb7d3b1e a3a8547a ed1967eb 7a01452d 3ee64333 c6c3fd1c 268609bb 3d555b16 367ffb8e 5df87e60",
     "visit": "00928414 271d4aaf b4d8b967 46b053ff fbe85d08 ee1d4ee5 c0fb70d2 ccf0097a 35b7ebe3 be2f9241 f63c8e01 b7f45eda caeffef1 8c6de3a3 8c531332 6a9beada",
     "sentence": "75d36cb8",
