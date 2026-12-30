@@ -229,7 +229,7 @@ The owner of the course chose the six scenes of the first visit. `plan.md` has t
 
 ## Edition 1.1: public English around the new scenes
 
-The public lesson supplies the English introductions, explanations, headings and exercise directions. The photo and house captions take the place of Olena’s introductions, the wrapped paintings take the place of the print on the wall, and the cat’s lines follow the picture of the empty chest. The English after the evening quiz gives the public caption translations and the new cat exchange. The thanks section uses the six recorded lines, so its introduction includes the greeting and offer and the practice asks for three replies.
+The public lesson supplies the English introductions, explanations, headings and exercise directions. The photo and house captions take the place of Olena’s introductions, the wrapped paintings take the place of the print on the wall, and the cat’s lines follow the picture of the empty chest. The English after the evening quiz gives the public caption translations and the new cat exchange. The thanks section introduces the offer and the two lines of thanks. The practice plays all six recorded turns and asks for three replies.
 
 The listening exercises retain whole answers, playable choices and the questions that fit the new pictures and conversations. The credits describe the voices and the art in this edition. The Ukrainian in the recordings, its stress marks and all audio files are the same as in the previous edition 1.1 draft.
 

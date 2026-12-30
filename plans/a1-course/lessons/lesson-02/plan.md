@@ -51,7 +51,7 @@ Why each person asks:
 
 A picture that shows an answer stands after the line that says it. Two captions belong to pictures and to no conversation: «Це ма́ма, а це та́то.» under the photograph and «Ма́ма тут, а та́то там.» under the house. The second returns in part 5 with «Це Оле́на, а це Ні́на.» and «сік».
 
-Two more conversations keep their lines: the glass of juice on another evening (part 6 and exercise 13) and the thank-you at the door (after exercise 16).
+Two more conversations keep their lines. Part 6 plays the offer of juice, the thank-you and the reply, and exercise 13 plays all six turns. The thank-you at the door follows exercise 16.
 
 ### Models
 

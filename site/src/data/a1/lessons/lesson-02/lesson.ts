@@ -457,7 +457,7 @@ export const lesson: Lesson = {
       id: 'thank-you',
       title: 'Thank you',
       blocks: [
-        { p: 'Olena and Nina say “{olena-hi}” and “{guest-hi}”, then Olena asks “{olena-juice}” (“Juice?”) and hands Nina a glass when Nina replies “{you-yes-please}” (“Yes, please!”). Nina replies {guest-thanks} “Thank you.” Olena says {olena-offer} This time it means “You’re welcome.”' },
+        { p: 'Olena offers Nina juice with “{olena-juice}”, then hands her a glass. Nina replies {guest-thanks} “Thank you.” Olena says {olena-offer} This time it means “You’re welcome.”' },
         { p: 'It can also mean “please”. At a café, **Сік, будь ла́ска.** (“Juice, please”) is all you need to place an order.' },
         { p: 'You can learn both phrases by ear before you know all the letters.' },
         { list: cards('diakuiu', 'bud-laska', 'you-are-welcome') },

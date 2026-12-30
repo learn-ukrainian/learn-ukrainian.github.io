@@ -336,10 +336,12 @@ describe('A1 lesson 2: every exercise can be solved, explains a mistake and play
     }
   });
 
-  test('defect class: the exercise has the learner say another scene than the one just read, or a person changes voice in it', () => {
+  test('the short juice example plays three turns from the practice dialogue in order and keeps each voice', () => {
     const story = lesson.parts.find(({ id }) => id === 'thank-you')!.blocks.flatMap((block) => ('p' in block ? [block.p] : []))[0];
-    const read = [...story.matchAll(/\{([\w-]+)\}|\*\*(.+?)\*\*/g)].map(([, key, print]) => key ?? print);
-    expect(exercises.talk.map(({ audioUrl }) => file(audioUrl)!.replace('.mp3', ''))).toEqual(read);
+    const read = [...story.matchAll(/\{([\w-]+)\}/g)].map(([, key]) => key);
+    const practice = exercises.talk.map(({ audioUrl }) => file(audioUrl)!.replace('.mp3', ''));
+    expect(read).toHaveLength(3);
+    expect(practice.filter((key) => read.includes(key))).toEqual(read);
     for (const { speaker, text, audioUrl } of exercises.talk) {
       const { voice, uk } = recordings[file(audioUrl)!.replace('.mp3', '') as data.Key];
       expect(voice, text).toBe(speaker === 'Olena' ? 'computer-Autonoe' : 'computer-Gacrux');
