@@ -225,6 +225,13 @@ are listed in `site/scripts/source-check.mjs` and stay valid.
 (`required_since`). For a page published before 26 December 2026 the reading alone is enough: no other times, models or links.
 The dictionary and source checks have their own records and stay necessary.
 
+**Repairing an outside link on a public page** keeps the page's version number and existing proofs when only the
+target address changes (no other text, formatting or proof files change), `site/page-versions/<page>/index.json`
+updates the digest and matches the repair date, and `plans/link-repairs/<page>.json` (`schema: "link-repairs.v1"`)
+appends a receipt entry listing `date`, `before_sha256`, `after_sha256` and `links` (`old`, `new` and `reason`)
+without changing earlier entries. One exception: an address written with `&amp;` in the HTML text of a life or
+history lesson needs a new version of the page until the publisher supports it.
+
 Prepare another reading after changing either size of a picture or the announcement on a life or history lesson.
 The reader sees the scenes, course outline and unit sources when present. The packet includes the A1 plan
 up to `Changes to the text` and the SHA-256 digests of the whole plan and `fact-check.md`. This binds the

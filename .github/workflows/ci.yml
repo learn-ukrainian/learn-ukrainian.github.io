@@ -403,10 +403,84 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  # Run beside hydration. The record checks read the candidate, its history and
+  # GitHub comments. Sound contrasts and full teacher reads need the built site.
+  pr-scope:
+    name: Reading records and PR pytest scope
+    outputs:
+      full-suite: ${{ steps.scope.outputs.full-suite }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          fetch-depth: 0  # origin/main merge-base diffs
+          filter: blob:none  # git fetches the few old blobs the checks read
+      - name: Second try at the checkout
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+      - uses: ./.github/actions/python-ci-env
+        with:
+          hydrate-manifest: 'false'
+      - name: Record check base
+        id: record-base
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = pull_request ]; then
+            if ! git rev-parse --verify --quiet 'HEAD^2^{commit}' >/dev/null \
+              || ! BASE_SHA="$(git rev-parse --verify --quiet 'HEAD^1^{commit}')"; then
+              echo "::error::Pull request checkout HEAD must be a merge commit with a readable first parent." >&2
+              exit 1
+            fi
+          fi
+          printf 'sha=%s\n' "${BASE_SHA:-origin/main}" >> "$GITHUB_OUTPUT"
+      - name: Page version records
+        env:
+          BASE_SHA: ${{ steps.record-base.outputs.sha }}
+        run: .venv/bin/python -m scripts.review.page_versions --base-ref "${BASE_SHA:-origin/main}"
+      - name: Teacher read records
+        env:
+          BASE_SHA: ${{ steps.record-base.outputs.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          QUEUE_REF: ${{ github.event.merge_group.head_ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$QUEUE_REF" =~ /pr-([0-9]+)-[0-9a-f]+$ ]]; then PR_NUMBER="${BASH_REMATCH[1]}"; fi
+          .venv/bin/python -m scripts.review.teacher_read check --no-dist --verify-github-comments \
+            --base-ref "${BASE_SHA:-origin/main}" ${PR_NUMBER:+--pull-request "$PR_NUMBER"}
+
+      # Share the checkout and runner. A failed record check leaves the PR
+      # without a full-suite decision, so the pytest matrix cannot start.
+      - name: Decide the PR pytest scope
+        id: scope
+        if: github.event_name == 'pull_request'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          LU_PRODUCT_ROOT: ${{ github.workspace }}
+          LEARN_UKRAINIAN_PRIMARY_REPO_ROOT: ${{ github.workspace }}
+        run: .venv/bin/python -I -m lu_machinery.ci.gate --pr-scope
+
+  # Only PRs stop early. Full runs still exercise every check after a record failure.
   checks:
     name: Checks
-    needs: [hydrate-release-assets]
-    if: ${{ !cancelled() }}
+    needs: [hydrate-release-assets, pr-scope]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.pr-scope.result == 'success') }}
     permissions:
       contents: read
       actions: read
@@ -577,35 +651,6 @@ jobs:
           git diff --exit-code HEAD -- package-lock.json
           echo "package-lock.json matches HEAD after npm ci."
           PATH="$PWD/.venv/bin:$PATH" bash scripts/ci/checks.sh
-      - name: Record check base
-        id: record-base
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.merge_group.base_sha }}
-        run: |
-          set -euo pipefail
-          if [ "$EVENT_NAME" = pull_request ]; then
-            if ! git rev-parse --verify --quiet 'HEAD^2^{commit}' >/dev/null \
-              || ! BASE_SHA="$(git rev-parse --verify --quiet 'HEAD^1^{commit}')"; then
-              echo "::error::Pull request checkout HEAD must be a merge commit with a readable first parent." >&2
-              exit 1
-            fi
-          fi
-          printf 'sha=%s\n' "${BASE_SHA:-origin/main}" >> "$GITHUB_OUTPUT"
-      - name: Page version records
-        env:
-          BASE_SHA: ${{ steps.record-base.outputs.sha }}
-        run: .venv/bin/python -m scripts.review.page_versions --base-ref "${BASE_SHA:-origin/main}"
-      - name: Teacher read records
-        env:
-          BASE_SHA: ${{ steps.record-base.outputs.sha }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          QUEUE_REF: ${{ github.event.merge_group.head_ref }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [[ "$QUEUE_REF" =~ /pr-([0-9]+)-[0-9a-f]+$ ]]; then PR_NUMBER="${BASH_REMATCH[1]}"; fi
-          .venv/bin/python -m scripts.review.teacher_read check --no-dist --verify-github-comments \
-            --base-ref "${BASE_SHA:-origin/main}" ${PR_NUMBER:+--pull-request "$PR_NUMBER"}
       # A pull request still waits for its last review, so it only gets the report. The merge group blocks.
       - name: Teacher read open conditions
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
@@ -680,8 +725,8 @@ jobs:
     # Runs beside Frontend, which spent three minutes on these tests before its build.
     # Same checkout, assets and toolchain as Frontend; CI Gate requires it on every event.
     name: MDX compiler checks
-    needs: [hydrate-release-assets]
-    if: ${{ !cancelled() }}
+    needs: [hydrate-release-assets, pr-scope]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.pr-scope.result == 'success') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
@@ -739,6 +784,38 @@ jobs:
             exit 1
           fi
           /opt/google/chrome/chrome --version
+      - &site-scope
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+          LU_PRODUCT_ROOT: ${{ github.workspace }}
+          LEARN_UKRAINIAN_PRIMARY_REPO_ROOT: ${{ github.workspace }}
+        run: .venv/bin/python -m lu_machinery.ci.frontend_change_scope --event "$EVENT_NAME" --base "$BASE_SHA" --head "$HEAD_SHA"
+      # These files also check dist when present. Keep them on the verified build,
+      # alongside the two files that test:built-output owns.
+      - name: Unit tests on hydrated sources
+        if: steps.scope.outputs.run == 'true'
+        working-directory: site
+        env:
+          DIST_TESTS: &dist-tests >-
+            tests/unit/atlas-redirects.test.ts
+            tests/unit/noto-sans-self-hosted.test.ts
+            tests/unit/trail-post-bio-amelina.test.ts
+            tests/unit/trail-post-bio-stepaniv.test.ts
+          PYTHON: ${{ github.workspace }}/.venv/bin/python
+        run: |
+          set -euo pipefail
+          sudo -n /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid "$(id -u)" --regid "$(id -g)" --init-groups --no-new-privs \
+            /usr/bin/env PATH="$PATH" HOME="$HOME" CI="$CI" npm run hydrate
+          read -ra built <<< "$DIST_TESTS"
+          exclude=()
+          for file in "${built[@]}"; do exclude+=(--exclude "$file"); done
+          ./node_modules/.bin/vitest run --fileParallelism --maxWorkers=3 "${exclude[@]}" \
+            --exclude tests/unit/build-renders.test.ts --exclude tests/unit/etymology-handler-built-output.test.ts \
+            --reporter=verbose
       # Required even when Frontend skips its build because of the changed-path scope.
       # Include tests/build/, normally excluded by pytest default traversal.
       - name: MDX compiler and Chrome sandbox regressions
@@ -751,8 +828,11 @@ jobs:
     # (site/ plus the backend inputs hydrate reads) or the base is unknown.
     # The unit and browser tests of this build run in parallel in frontend-tests.
     name: Frontend
-    needs: [hydrate-release-assets]
-    if: ${{ !cancelled() }}
+    permissions:
+      contents: read
+      actions: read  # elapsed times from successful PR jobs
+    needs: [hydrate-release-assets, pr-scope]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.pr-scope.result == 'success') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     outputs:
@@ -802,14 +882,7 @@ jobs:
           npm rebuild --ignore-scripts=false
           git diff --exit-code HEAD -- package-lock.json
           echo "site/package-lock.json matches HEAD after npm ci."
-      - id: scope
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
-          LU_PRODUCT_ROOT: ${{ github.workspace }}
-          LEARN_UKRAINIAN_PRIMARY_REPO_ROOT: ${{ github.workspace }}
-        run: .venv/bin/python -m lu_machinery.ci.frontend_change_scope --event "$EVENT_NAME" --base "$BASE_SHA" --head "$HEAD_SHA"
+      - *site-scope
       # Compiled lessons, so the build compiles only those that changed. The plugin
       # (site/plugins/mdx-compile-cache.mjs) checks every entry against its own exact key;
       # this key only decides when main saves again. deploy-pages.yml never uses the cache.
@@ -821,7 +894,7 @@ jobs:
           path: ${{ runner.temp }}/mdx-compile-cache
           key: mdx-compile-v1-${{ hashFiles('.nvmrc', 'site/package-lock.json', 'site/plugins/mdx-compile-cache.mjs', 'site/plugins/remark-admonitions.mjs', 'site/plugins/vocab-etymology-link.mjs', 'site/src/data/etymology-lemma-index.mjs', 'site/src/data/etymology-manifest.json', 'site/src/data/vesum-vocab-lemmas.json') }}-${{ hashFiles('site/src/**/*.mdx') }}
           restore-keys: mdx-compile-v1-${{ hashFiles('.nvmrc', 'site/package-lock.json', 'site/plugins/mdx-compile-cache.mjs', 'site/plugins/remark-admonitions.mjs', 'site/plugins/vocab-etymology-link.mjs', 'site/src/data/etymology-lemma-index.mjs', 'site/src/data/etymology-manifest.json', 'site/src/data/vesum-vocab-lemmas.json') }}-
-      # Hydrate and build once (#9718). The record binds the build's log, exit code and
+      # Record the one site build (#9718). The record binds the build's log, exit code and
       # dist/ to the hydrated inputs; test:unit:ci and build-renders in frontend-tests
       # fail closed unless that exact build and those inputs are still current.
       # The drift check stays directly after the build (#7673).
@@ -867,13 +940,6 @@ jobs:
           mkdir -p dist/atlas
           cp -a "$ATLAS_RUNTIME/atlas/." dist/atlas/
 
-      - if: steps.scope.outputs.run == 'true'
-        name: Phone performance on the built site
-        working-directory: site
-        run: |
-          node --test tests/performance/budget.test.mjs
-          node tests/performance/phone.mjs
-
       # Only main writes entries shared across refs: the nightly run.
       - if: github.ref == 'refs/heads/main' && steps.scope.outputs.run == 'true' && steps.mdx-cache.outputs.cache-hit != 'true'
         name: Save the compiled lessons
@@ -903,6 +969,22 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         run: .venv/bin/python -m scripts.review.teacher_read check --base-ref "${BASE_SHA:-origin/main}"
 
+      # Collect after the build: lesson specs discover tests from dist. The list
+      # reporter in completed PR runs supplies weights only. All parts read this plan.
+      - if: steps.scope.outputs.run == 'true'
+        name: Collect browser tests on the built site
+        working-directory: site
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/frontend-build/browser.json
+          PYTHON: ${{ github.workspace }}/.venv/bin/python
+          ASTRO_PREVIEW_BACKGROUND: '0'
+        run: ./node_modules/.bin/playwright test --forbid-only --list --reporter=json
+      - if: steps.scope.outputs.run == 'true'
+        name: Balance browser files by elapsed time
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .venv/bin/python tests/ci/frontend_parts.py "$RUNNER_TEMP/frontend-build"
+
       # dist/, its record and every hydrated input the record binds: files Git does not
       # track or that differ from the commit. frontend-tests unpacks them over its checkout.
       - if: steps.scope.outputs.run == 'true'
@@ -923,13 +1005,14 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # The browser suite in four parts, the first with the unit tests, all on the one build of
+  # The browser suite in four parts, the first with the phone and built-output tests, all on the one build of
   # the frontend job. CI Gate requires every part whenever that job built the site. Four is
   # what the runner-slot budget leaves (lu_machinery.ci.slot_inventory, 58 slots).
   frontend-tests:
     name: Frontend tests (${{ matrix.part }})
     needs: [frontend]
-    if: needs.frontend.outputs.run == 'true'
+    # A full run can build successfully even when its records ancestor failed.
+    if: ${{ !cancelled() && needs.frontend.result == 'success' && needs.frontend.outputs.run == 'true' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 25
     strategy:
@@ -990,90 +1073,38 @@ jobs:
             exit 1
           fi
           /opt/google/chrome/chrome --version
+      - if: matrix.part == '1/4'
+        name: Phone performance on the built site
+        working-directory: site
+        run: |
+          node --test tests/performance/budget.test.mjs
+          node tests/performance/phone.mjs
       # Each script first verifies that the build and its inputs are the recorded ones.
       - if: matrix.part == '1/4'
-        name: Unit and built-output tests
+        name: Built-output tests
         working-directory: site
         env:
+          DIST_TESTS: *dist-tests
           FRONTEND_BUILD_RECORD: ${{ runner.temp }}/frontend-build/record.json
         run: |
           set -euo pipefail
-          npm run test:unit:ci
+          read -ra built <<< "$DIST_TESTS"
+          npm run test:unit:ci -- "${built[@]}" --reporter=verbose
           node --experimental-strip-types tests/helpers/ci-build-artifact.ts verify --record "$FRONTEND_BUILD_RECORD"
-          npm run test:built-output
-      # Playwright puts every test into exactly one part. The weights are tests per part and
-      # only even out the time: about 140 s each on 2026-12-25, the unit tests in part 1 included.
+          npm run test:built-output -- --reporter=verbose
       - name: Playwright suite against dist
         working-directory: site
         env:
           ASTRO_PREVIEW_BACKGROUND: '0'
           PYTHON: ${{ github.workspace }}/.venv/bin/python
           PART: ${{ matrix.part }}
-          PWTEST_SHARD_WEIGHTS: '24:130:160:371'
-        run: ./node_modules/.bin/playwright test --workers=2 --forbid-only --shard="$PART"
-
-  # A PR that changes pytest infrastructure runs guards only in pr-affected, so it runs
-  # the full pytest shards; the installed gate reads this job's output and requires them.
-  pr-scope:
-    name: PR pytest scope
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
-    outputs:
-      full-suite: ${{ steps.scope.outputs.full-suite }}
-    steps:
-      # The test merge and both parents; sparse implies blob:none, and the diff reads trees only.
-      - id: checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        timeout-minutes: 3
-        continue-on-error: true
-        with:
-          persist-credentials: false
-          fetch-depth: 2
-          sparse-checkout: |
-            scripts/
-            uv.lock
-            .github/actions/python-ci-env/action.yml
-            .python-version
-          sparse-checkout-cone-mode: false
-      - name: Second try at the checkout
-        if: steps.checkout.outcome == 'failure'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        timeout-minutes: 3
-        with:
-          persist-credentials: false
-          fetch-depth: 2
-          sparse-checkout: |
-            scripts/
-            uv.lock
-            .github/actions/python-ci-env/action.yml
-            .python-version
-          sparse-checkout-cone-mode: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: '.python-version'
-      - name: Fetch the locked lu-machinery wheel
-        id: machinery-wheel
-        uses: ./.github/actions/python-ci-env
-        with:
-          machinery-wheel-only: 'true'
-      # The locked lu-machinery wheel alone (no dependencies); the lock's hash decides which bytes install.
-      - name: Install the locked lu-machinery release
-        env:
-          MACHINERY_WHEELHOUSE: ${{ steps.machinery-wheel.outputs.machinery-wheelhouse }}
-          MACHINERY_REQUIREMENT: ${{ steps.machinery-wheel.outputs.machinery-requirement }}
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/result.json
         run: |
           set -euo pipefail
-          wheelhouse="${MACHINERY_WHEELHOUSE}"
-          python3 -m pip install --disable-pip-version-check --quiet --no-index --no-deps --require-hashes \
-            --find-links "$wheelhouse" -r "${MACHINERY_REQUIREMENT}"
-      - name: Decide the PR pytest scope
-        id: scope
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          LU_PRODUCT_ROOT: ${{ github.workspace }}
-          LEARN_UKRAINIAN_PRIMARY_REPO_ROOT: ${{ github.workspace }}
-        run: python3 -m lu_machinery.ci.gate --pr-scope
+          plan="$RUNNER_TEMP/frontend-build"
+          ./node_modules/.bin/playwright test --workers=2 --forbid-only --reporter=github,list,json \
+            --test-list="$plan/part-${PART%/*}.txt"
+          "$PYTHON" ../tests/ci/frontend_parts.py "$plan" "${PART%/*}" "$PLAYWRIGHT_JSON_OUTPUT_FILE"
 
   # One snapshot per run, then every shard downloads that same artifact (#11040).
   # Lookup failure keeps the committed weights and exits 0; it must not fail CI.
@@ -1444,8 +1475,8 @@ jobs:
 
   pr-affected:
     name: PR changed tests and guards
-    needs: [hydrate-release-assets]
-    if: ${{ !cancelled() }}
+    needs: [hydrate-release-assets, pr-scope]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.pr-scope.result == 'success') }}
     runs-on: ubuntu-26.04
     # PR #11922 measured supported selection at 402s/567s and a 660s superset
     # with two workers. Invariants run independently in pr-invariants.
@@ -1524,8 +1555,8 @@ jobs:
 
   pr-invariants:
     name: PR repository invariants
-    needs: [hydrate-release-assets]
-    if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+    needs: [hydrate-release-assets, pr-scope]
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.pr-scope.result == 'success' }}
     runs-on: ubuntu-26.04
     # The 1,500s invariant subprocess ceiling and setup fit this job budget.
     timeout-minutes: 40
@@ -1597,6 +1628,8 @@ jobs:
 
   fleet-security:
     name: Fleet security
+    needs: [pr-scope]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.pr-scope.result == 'success') }}
     uses: agentic-machinery/machinery/.github/workflows/fleet-security.yml@16b60914b42fca8e649fe2f35552e5fb00c1c7e2
     permissions:
       contents: read
@@ -1837,6 +1870,16 @@ jobs:
           import sys
 
           needs = json.loads(os.environ["NEEDS_JSON"])
+          # The locked gate reads pr-scope on PRs only. Require its record
+          # checks on every event before handing off the PR decision.
+          scope = needs.get("pr-scope", {})
+          if scope.get("result") != "success":
+              sys.exit(f"Reading records: {scope.get('result')}, expected success")
+          if os.environ["EVENT_NAME"] != "pull_request":
+              if scope.get("outputs", {}).get("full-suite"):
+                  sys.exit("Unexpected PR scope on a full run")
+              needs.pop("pr-scope")
+
           for job in ("fleet-security", "mdx-compiler"):
               job_result = needs.pop(job, {}).get("result")
               print(f"{job}: {job_result}, expected success", file=sys.stderr)

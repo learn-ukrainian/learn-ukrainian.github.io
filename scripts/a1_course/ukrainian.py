@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Set
 from typing import Any
 
 from scripts.a1_course.course import teaching
@@ -176,7 +176,8 @@ def _stress_faults(places: dict[str, str], facts: dict[str, Any], table: list[di
 
 
 def _table_faults(
-    page: Page, places: dict[str, str], facts: dict[str, Any], row: dict, table: list[dict], right: set[str]
+    page: Page, places: dict[str, str], facts: dict[str, Any], row: dict, table: list[dict], right: set[str],
+    met: Set[str],
 ) -> Found:
     def lemmas(text: str) -> set[str]:
         return {
@@ -199,7 +200,7 @@ def _table_faults(
         lesson = min((taught[lemma] for lemma in known if lemma in taught), default=None)
         # “Роман” is a man, “роман” is a novel
         is_name = plain(word) not in small and (fact.get("name") == "always" or (lesson is None and "name" in fact))
-        if not fact["lemmas"] or is_name or known & presented or plain(word) in known_forms:
+        if not fact["lemmas"] or is_name or known & presented or plain(word) in known_forms | met:
             continue
         if "review" in topics and lesson == page.lesson:
             yield place, f"“{plain(word)}” is new in a review"
@@ -254,8 +255,12 @@ def doubts(page: Page, facts: dict[str, Any], table: list[dict]) -> list[str]:
             for other in facts["words"][plain(word)]["stress"] if word not in either(other)]  # fmt: skip
 
 
-def ukrainian_faults(page: Page, facts: dict[str, Any] | None, row: dict, table: list[dict]) -> list[Fault]:
-    """``row`` is the lesson in lessons.tsv, ``table`` the rows of words.tsv."""
+def ukrainian_faults(
+    page: Page, facts: dict[str, Any] | None, row: dict, table: list[dict], met: Set[str] = frozenset()
+) -> list[Fault]:
+    """``row`` is the lesson in lessons.tsv, ``table`` the rows of words.tsv. ``met`` has the words that an earlier
+    lesson with new letters gave with their meaning, before their lesson in the table. Only that very form counts:
+    “до́брий” does not teach “до́бре”."""
     if not facts or facts["sha256"] != digest(page):
         state = "is old: the Ukrainian changed after it" if facts else "is missing"
         return [Fault(page.lesson, "receipt", f"the dictionary receipt {state}; run the check with --receipts")]
@@ -269,6 +274,6 @@ def ukrainian_faults(page: Page, facts: dict[str, Any] | None, row: dict, table:
         (place, f"VESUM has no form “{w}”") for w, place in places.items() if not facts["words"][plain(w)]["lemmas"]
     ]
     found += [(bad["place"], f"Russianism “{bad['form']}”") for bad in facts["russianisms"]]
-    found += [*_stress_faults(places, facts, table, right), *_table_faults(page, places, facts, row, table, right)]
+    found += [*_stress_faults(places, facts, table, right), *_table_faults(page, places, facts, row, table, right, met)]
     found += [(place, reason) for place, reason in [*facts.get("phrases", []), *now["phrases"]]]
     return [Fault(page.lesson, place, reason) for place, reason in dict.fromkeys(found)]
