@@ -1,0 +1,18 @@
+{
+  "schema": "link-repairs.v1",
+  "page": "bio/hryhorii-skovoroda",
+  "repairs": [
+    {
+      "date": "2026-12-29",
+      "before_sha256": "da7e257d4ccc132d0b89d376b1b1cb10dd28a2cbdba3da608912df7799304fba",
+      "after_sha256": "75f5c01223ec60b3f2bc574c82b6f5b1cadac506e473e9cdb23875c0618c0823",
+      "links": [
+        {
+          "old": "https://pmu.in.ua/museum_pedagogics/school_museums/%D1%81chysty_chetver/",
+          "new": "https://web.archive.org/web/20250517160031/https://pmu.in.ua/museum_pedagogics/school_museums/%D1%81chysty_chetver/",
+          "reason": "The live article on pmu.in.ua now contains injected casino text; replaced with the clean 2025-05-17 Wayback Machine snapshot of the Pedagogical Museum of Ukraine article about Kovrai."
+        }
+      ]
+    }
+  ]
+}

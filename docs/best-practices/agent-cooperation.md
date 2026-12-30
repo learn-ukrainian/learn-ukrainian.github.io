@@ -679,9 +679,9 @@ filesystem spelunking:
 
 | Question | Endpoint |
 |---|---|
-| What's module `{slug}` doing right now? | `GET /api/dashboard/module/{track}/{slug}` |
-| Every module of {track} | `GET /api/dashboard/track/{track}` |
-| Recent GH Pages deployments | `GET /api/site/deployments` |
+| What's module `{slug}` doing right now? | `.venv/bin/python -m scripts.build.verify_shippable <track> <slug>` |
+| Every module of {track} | `.venv/bin/python scripts/manifest_utils.py level <track>` |
+| Recent GH Pages deployments | `gh run list --workflow deploy-pages.yml --limit 5` |
 | Active worktrees | `GET /api/worktrees` |
 | Open issues grouped + supersede metadata | `GET /api/issues/map` |
 | Per-agent auth mode | `GET /api/runtime/auth` |

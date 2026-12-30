@@ -134,19 +134,16 @@ Routers are mounted by domain from `lu_machinery/api/main.py`. The product half 
 from the configured product entry (`scripts/project_api/entry.py`, C-4687) and is
 mounted ahead of the machinery routers; the static catch-all stays last:
 
-- Curriculum state and dashboards (product, `scripts/project_api/`):
-  `state_router.py` (curriculum half), `dashboard_router.py`,
-  `dashboard_helpers.py`, `state_*`, `batch_progress.py`.
+- Product contributions (`scripts/project_api/`): the proxy overview and batch
+  heartbeat, curriculum summary for orient, and fleet batch and Atlas providers.
 - Agent communication (machinery, `lu_machinery/api/`): `comms_router.py`, with legacy
   broker routes marked deprecated and channel routes as the current surface.
 - Operational dashboards: `runtime_router.py`, `delegate_router.py` and
-  `telemetry_router.py` (machinery); `module_builds.py` (product).
-- Content tooling (product): `sources_router.py`, `artifacts_router.py`.
+  `telemetry_router.py` (machinery).
 - Agent bootstrap: `rules_router.py`, `session_router.py`, `/api/orient`, and
   `/api/state/manifest`.
 
-The full route and playground consumer inventory lives in
-`docs/api-endpoint-consumer-map-2026-05-06.md`.
+Open `/machinery` for the Monitor home and `/docs` for the live API inventory.
 
 ## Endpoint Design Rules
 
@@ -183,7 +180,7 @@ The full route and playground consumer inventory lives in
 ## Deprecating An Endpoint
 
 1. Prove the endpoint has no active consumer with `rg` across `dashboards/`,
-   `scripts/` (including the product pages in `scripts/project_api/static/`), and `docs/`.
+   `scripts/` and `docs/`. The installed machinery release supplies the Monitor pages.
 2. Mark the FastAPI route `deprecated=True` and add a response header or docs
    pointer to the replacement when compatibility clients still exist.
 3. Remove or hide the playground consumer first; do not delete a router section

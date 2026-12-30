@@ -264,24 +264,6 @@ def detect_pipeline_version(orch_dir: Path) -> str:
     return "unbuilt"
 
 
-# ==================== BACKWARD-COMPAT STATE READERS ====================
-
-
-def read_v2_state(orch_dir: Path) -> dict:
-    """Read state.json (v2 pipeline), return {} if missing or invalid."""
-    try:
-        # trusted_join: literal component in the per-module scan hot loop (#4931 perf).
-        state_file = trusted_join(orch_dir, "state.json")
-    except ValueError:
-        return {}
-    if not state_file.exists():
-        return {}
-    try:
-        return json.loads(state_file.read_text()) or {}
-    except Exception:
-        return {}
-
-
 # ==================== PHASE STATUS PARSING ====================
 
 
