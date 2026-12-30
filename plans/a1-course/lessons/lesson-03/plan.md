@@ -142,7 +142,7 @@ The four short texts of each letter use the words and the order agreed with the 
 
 ## Sound
 
-Two kinds of recordings: Anna Ohoiko’s, and the computer voices Gacrux, Leda, Puck and Sulafat. Recordings by other people are no longer used. Gacrux reads Nina. Leda reads Olena, the friend in the exercises, the single sentences and some of the single words. Puck reads the learner’s part, and Sulafat reads Vira.
+Two kinds of recordings: Anna Ohoiko’s, and the computer voices Achernar, Autonoe, Gacrux, Leda and Puck. Recordings by other people are no longer used. Gacrux reads Nina, Autonoe reads Olena and Achernar reads Vira. Leda reads the friend in the exercises, the single sentences and some of the single words. Puck reads the learner’s part.
 The page plays 101 recordings: 86 of its own and 15 of lesson 1.
 
 | Word | Voice | Where it comes from |
@@ -155,7 +155,7 @@ The page plays 101 recordings: 86 of its own and 15 of lesson 1.
 | Як тебе́ зва́ти? | Anna Ohoiko | podcast episode 1-03, 302.74 to 304.04 s, one unbroken stretch |
 | приві́т, хто, де, вода́, сир, рестора́н, кіт, кит, вона́, ні, тут, так, три, Мене́ зва́ти …, Ду́же приє́мно! | Anna Ohoiko | files of lesson 1, public already |
 | the names, сло́во, теа́тр, метро́, не | Leda | takes of 28 December 2026, files of this lesson; [`voices.tsv`](voices.tsv) gives the reason for each word |
-| the conversations, the exchanges in the exercises | the four computer voices | one take of each whole conversation; every line is cut from it |
+| the conversations, the exchanges in the exercises | the five computer voices | one take of each whole conversation; every line is cut from it |
 | the other sentences | Leda | one take each |
 
 [`recordings.tsv`](recordings.tsv) names the model and the take of each computer recording.

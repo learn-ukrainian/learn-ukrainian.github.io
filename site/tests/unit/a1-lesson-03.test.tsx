@@ -46,7 +46,7 @@ describe('A1 lesson 3: recordings', () => {
       expect(recording, key).not.toHaveProperty('parts');
       expect(used, key).toContain(`${audio}${key}.mp3`);
     }
-    const names = { anna: 'Anna Ohoiko', 'computer-Leda': 'Leda', 'computer-Gacrux': 'Gacrux', 'computer-Puck': 'Puck', 'computer-Sulafat': 'Sulafat' };
+    const names = { anna: 'Anna Ohoiko', 'computer-Achernar': 'Achernar', 'computer-Autonoe': 'Autonoe', 'computer-Gacrux': 'Gacrux', 'computer-Leda': 'Leda', 'computer-Puck': 'Puck' };
     for (const { voice } of Object.values(own)) expect(lesson.credits.text.join(' ')).toContain(names[voice]);
     expect(local).toEqual(files);
   });
@@ -84,7 +84,7 @@ describe('A1 lesson 3: every exercise can be solved', () => {
     }
     expect(new Set(voices.values()).size).toBe(2);
     exercises.talk.slice(1).forEach(({ speaker }, index) => expect(speaker, `line ${index + 2}`).not.toBe(exercises.talk[index].speaker));
-    expect(voices.get('Vira')).toBe('computer-Sulafat');
+    expect(voices.get('Vira')).toBe('computer-Achernar');
     expect(voices.get('You')).toBe('computer-Puck');
     const mine = exercises.talk.filter(({ speaker }) => speaker === 'You').map(({ text }) => text);
     expect(mine.some((text) => text.endsWith('…'))).toBe(true);

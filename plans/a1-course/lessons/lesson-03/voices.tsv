@@ -21,60 +21,60 @@ tam	там	Anna Ohoiko		https://e786f826.delivery.rocketcdn.me/wp-content/upload
 tse	це	Anna Ohoiko		https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/39_tse.mp3
 odyn	оди́н	Anna Ohoiko		https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_odyn.mp3
 dva	два	Anna Ohoiko		https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dva.mp3
-conversation-lesson-03-photo	Хто це? Це Ві́ра. А це хто? Це Павло́. А це Дмитро́? Ні, це не Дмитро́. Це Іва́н. А де Дмитро́? Він там. А Окса́на? Вона́ тут.	computer-Gacrux and computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
-conversation-lesson-03-tail	А це хто? Це кіт!	computer-Gacrux and computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
-conversation-lesson-03-selfie	Три, два, оди́н! А де кіт? Він там!	computer-Leda and computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-conversation-lesson-03-door	Хто там? Це Ві́ра! Приві́т! Приві́т! Як тебе́ зва́ти? Мене́ зва́ти Ні́на. Ду́же приє́мно!	computer-Gacrux and computer-Sulafat		https://ai.google.dev/gemini-api/docs/speech-generation
-conversation-lesson-03-vira	Приві́т! Мене́ зва́ти Ві́ра. Як тебе́ зва́ти? Приві́т! Мене́ зва́ти … Ду́же приє́мно! Хто це? Це Павло́. А це Дмитро́? Так, це він.	computer-Sulafat and computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
-conversation-lesson-03-next-ivan	Хто це? Це Іва́н.	computer-Gacrux and computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
-conversation-lesson-03-next-vira	А де Ві́ра? Вона́ там.	computer-Gacrux and computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
-conversation-lesson-03-next-pavlo	Це Павло́? Ні, це не Павло́. Це Дмитро́.	computer-Gacrux and computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
-conversation-lesson-03-next-de-ivan	А де Іва́н? Він тут.	computer-Gacrux and computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
-conversation-lesson-03-next-oksana	Це Окса́на. А це хто?	computer-Leda and computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-conversation-lesson-03-where-dmytro	А де Дмитро́? Він тут.	computer-Gacrux and computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+conversation-lesson-03-photo	Хто це? Це Ві́ра. А це хто? Це Павло́. А це Дмитро́? Ні, це не Дмитро́. Це Іва́н. А де Дмитро́? Він там. А Окса́на? Вона́ тут.	computer-Gacrux and computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
+conversation-lesson-03-tail	А це хто? Це кіт!	computer-Gacrux and computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
+conversation-lesson-03-selfie	Три, два, оди́н! А де кіт? Він там!	computer-Autonoe and computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
+conversation-lesson-03-door	Хто там? Це Ві́ра! Приві́т! Приві́т! Як тебе́ зва́ти? Мене́ зва́ти Ні́на. Ду́же приє́мно!	computer-Gacrux and computer-Achernar		https://ai.google.dev/gemini-api/docs/speech-generation
+conversation-lesson-03-vira	Приві́т! Мене́ зва́ти Ві́ра. Як тебе́ зва́ти? Приві́т! Мене́ зва́ти … Ду́же приє́мно! Хто це? Це Павло́. А це Дмитро́? Так, це він.	computer-Achernar and computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
+conversation-lesson-03-next-ivan	Хто це? Це Іва́н.	computer-Gacrux and computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
+conversation-lesson-03-next-vira	А де Ві́ра? Вона́ там.	computer-Gacrux and computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
+conversation-lesson-03-next-pavlo	Це Павло́? Ні, це не Павло́. Це Дмитро́.	computer-Gacrux and computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
+conversation-lesson-03-next-de-ivan	А де Іва́н? Він тут.	computer-Gacrux and computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
+conversation-lesson-03-next-oksana	Це Окса́на. А це хто?	computer-Autonoe and computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
+conversation-lesson-03-where-dmytro	А де Дмитро́? Він тут.	computer-Gacrux and computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
 conversation-lesson-03-your-name	Як тебе́ зва́ти? Мене́ зва́ти …	computer-Leda and computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
 next-khto-tse	Хто це?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
 check-a-de-dmytro	А де Дмитро́?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
 friend-asks-name	Як тебе́ зва́ти?	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
 khto-tse	Хто це?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-tse-vira	Це Ві́ра.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+tse-vira	Це Ві́ра.	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
 a-tse-khto	А це хто?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-tse-pavlo	Це Павло́.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+tse-pavlo	Це Павло́.	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
 a-tse-dmytro	А це Дмитро́?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-ni-tse-ne-dmytro	Ні, це не Дмитро́.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
-tse-ivan	Це Іва́н.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+ni-tse-ne-dmytro	Ні, це не Дмитро́.	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
+tse-ivan	Це Іва́н.	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
 a-de-dmytro	А де Дмитро́?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-vin-tam	Він там.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+vin-tam	Він там.	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
 a-oksana	А Окса́на?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-vona-tut	Вона́ тут.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+vona-tut	Вона́ тут.	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
 tail-who	А це хто?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-tse-kit-cat	Це кіт!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
-try-dva-odyn	Три, два, оди́н!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+tse-kit-cat	Це кіт!	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
+try-dva-odyn	Три, два, оди́н!	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
 a-de-kit	А де кіт?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-vin-tam-cat	Він там!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+vin-tam-cat	Він там!	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
 door-nina-knock	Хто там?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-door-vira-outside	Це Ві́ра!	computer-Sulafat		https://ai.google.dev/gemini-api/docs/speech-generation
+door-vira-outside	Це Ві́ра!	computer-Achernar		https://ai.google.dev/gemini-api/docs/speech-generation
 door-nina-welcome	Приві́т!	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-door-vira-ask	Приві́т! Як тебе́ зва́ти?	computer-Sulafat		https://ai.google.dev/gemini-api/docs/speech-generation
+door-vira-ask	Приві́т! Як тебе́ зва́ти?	computer-Achernar		https://ai.google.dev/gemini-api/docs/speech-generation
 door-nina-name	Мене́ зва́ти Ні́на.	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-door-vira-pleased	Ду́же приє́мно!	computer-Sulafat		https://ai.google.dev/gemini-api/docs/speech-generation
-vira-vira-introduce	Приві́т! Мене́ зва́ти Ві́ра. Як тебе́ зва́ти?	computer-Sulafat		https://ai.google.dev/gemini-api/docs/speech-generation
+door-vira-pleased	Ду́же приє́мно!	computer-Achernar		https://ai.google.dev/gemini-api/docs/speech-generation
+vira-vira-introduce	Приві́т! Мене́ зва́ти Ві́ра. Як тебе́ зва́ти?	computer-Achernar		https://ai.google.dev/gemini-api/docs/speech-generation
 vira-you-name	Приві́т! Мене́ зва́ти …	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
-vira-vira-pleased	Ду́же приє́мно!	computer-Sulafat		https://ai.google.dev/gemini-api/docs/speech-generation
+vira-vira-pleased	Ду́же приє́мно!	computer-Achernar		https://ai.google.dev/gemini-api/docs/speech-generation
 vira-you-face	Хто це?	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
-vira-vira-pavlo	Це Павло́.	computer-Sulafat		https://ai.google.dev/gemini-api/docs/speech-generation
+vira-vira-pavlo	Це Павло́.	computer-Achernar		https://ai.google.dev/gemini-api/docs/speech-generation
 vira-you-dmytro	А це Дмитро́?	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
-vira-vira-him	Так, це він.	computer-Sulafat		https://ai.google.dev/gemini-api/docs/speech-generation
-next-tse-ivan	Це Іва́н.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+vira-vira-him	Так, це він.	computer-Achernar		https://ai.google.dev/gemini-api/docs/speech-generation
+next-tse-ivan	Це Іва́н.	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
 a-de-vira	А де Ві́ра?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-vona-tam	Вона́ там.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+vona-tam	Вона́ там.	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
 tse-pavlo-question	Це Павло́?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-ni-tse-ne-pavlo	Ні, це не Павло́. Це Дмитро́.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+ni-tse-ne-pavlo	Ні, це не Павло́. Це Дмитро́.	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
 a-de-ivan	А де Іва́н?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-vin-tut	Він тут.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
-tse-oksana	Це Окса́на.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+vin-tut	Він тут.	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
+tse-oksana	Це Окса́на.	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
 next-a-tse-khto	А це хто?	computer-Gacrux		https://ai.google.dev/gemini-api/docs/speech-generation
-check-vin-tut	Він тут.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+check-vin-tut	Він тут.	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
 you-give-name	Мене́ зва́ти …	computer-Puck		https://ai.google.dev/gemini-api/docs/speech-generation
 de-ivan	Де Іва́н?	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
 ni-tse-ne-vin-leda	Ні, це не він.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
@@ -83,6 +83,6 @@ tse-ty	Це ти?	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-ge
 khto-vin	Хто він?	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
 de-vona	Де вона́?	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
 tse-dmytro	Це Дмитро́.	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
-pryvit-leda	Приві́т!	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
-ty-de	Ти де?	computer-Leda		https://ai.google.dev/gemini-api/docs/speech-generation
+pryvit-leda	Приві́т!	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
+ty-de	Ти де?	computer-Autonoe		https://ai.google.dev/gemini-api/docs/speech-generation
 	а	no recording		The conjunction is heard at the start of the questions where it means “and”. A word on its own would sound like the letter.

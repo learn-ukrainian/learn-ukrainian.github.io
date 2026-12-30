@@ -167,3 +167,16 @@ This section wins over the ones above. The owner of the course chose the scene a
 | Credits | Nina, Olena, the friend, Vira and three other people | The same four computer voices, and Anna Ohoiko | They name exactly who is heard. |
 
 29 December 2026: the owner of the course heard the talk with Vira (exercise 14) and accepted its recordings. What the owner has heard and accepted is not judged again by a listening model. The five doubts of the sound check on this scene are settled by rows in `scripts/a1_course/vowels.py` and the course README, each bound to the full checksum of its file. A row never covers another recording. settled: the scene stays with these recordings.
+
+## Edition 1.1, new voices for Olena and Vira
+
+30 December 2026. This section wins over the ones above wherever they name a voice or a recording of Olena, Nina with Olena, or Vira. No Ukrainian word and no other sentence of the page changes.
+
+| Place | Before | Now | Why |
+| --- | --- | --- | --- |
+| Olena in all her scenes, her message «Приві́т!» «Ти де?» | Leda | Autonoe | Beside Gacrux, who reads Nina, Leda sounded like the same woman. |
+| Vira at the door and at the table | Sulafat | Achernar | One voice in both of her scenes, and clearly another one than Nina’s. |
+| Nina and the learner in these scenes | Gacrux and Puck | The same voices, new recordings | Every line is cut from one take of its whole conversation. |
+| Credits | Four computer voices: Gacrux, Leda, Puck and Sulafat | Five: Gacrux reads Nina, Autonoe Olena, Achernar Vira. Leda reads the friend in the exercises and the single words and names. Puck reads the learner’s lines. | They name exactly who is heard. |
+
+The recordings of 28 and 29 December of these scenes are no longer in the lesson, and the rows of settled sound doubts that were bound to them went out with them. settled: the new recordings are judged on their own.

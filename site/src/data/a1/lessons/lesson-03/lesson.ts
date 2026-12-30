@@ -18,7 +18,7 @@ const anna = 'https://www.ukrainianlessons.com/';
 const honchar = 'https://honchar.org.ua/collections/detail/';
 const museum = 'https://museum.mincult.gov.ua/';
 const google = 'https://ai.google.dev/gemini-api/docs/speech-generation';
-type Computer = 'Gacrux' | 'Leda' | 'Puck' | 'Sulafat';
+type Computer = 'Achernar' | 'Autonoe' | 'Gacrux' | 'Leda' | 'Puck';
 type Voice = 'anna' | `computer-${Computer}`;
 interface Recording { uk: string; en: string; voice: Voice; source: string }
 const line = (voice: Computer, uk: string, en: string): Recording => ({ uk, en, voice: `computer-${voice}`, source: google });
@@ -52,44 +52,44 @@ export const own = {
   'check-a-de-dmytro': line('Gacrux', 'А де Дмитро́?', 'And where’s Dmytro?'),
   'friend-asks-name': line('Leda', 'Як тебе́ зва́ти?', 'What’s your name?'),
   'khto-tse': line('Gacrux', 'Хто це?', 'Who’s this?'),
-  'tse-vira': line('Leda', 'Це Ві́ра.', 'This is Vira.'),
+  'tse-vira': line('Autonoe', 'Це Ві́ра.', 'This is Vira.'),
   'a-tse-khto': line('Gacrux', 'А це хто?', 'And who’s this?'),
-  'tse-pavlo': line('Leda', 'Це Павло́.', 'This is Pavlo.'),
+  'tse-pavlo': line('Autonoe', 'Це Павло́.', 'This is Pavlo.'),
   'a-tse-dmytro': line('Gacrux', 'А це Дмитро́?', 'Is this Dmytro?'),
-  'ni-tse-ne-dmytro': line('Leda', 'Ні, це не Дмитро́.', 'No, that’s not Dmytro.'),
-  'tse-ivan': line('Leda', 'Це Іва́н.', 'That’s Ivan.'),
+  'ni-tse-ne-dmytro': line('Autonoe', 'Ні, це не Дмитро́.', 'No, that’s not Dmytro.'),
+  'tse-ivan': line('Autonoe', 'Це Іва́н.', 'That’s Ivan.'),
   'a-de-dmytro': line('Gacrux', 'А де Дмитро́?', 'So where’s Dmytro?'),
-  'vin-tam': line('Leda', 'Він там.', 'He’s over there.'),
+  'vin-tam': line('Autonoe', 'Він там.', 'He’s over there.'),
   'a-oksana': line('Gacrux', 'А Окса́на?', 'And Oksana?'),
-  'vona-tut': line('Leda', 'Вона́ тут.', 'She’s here.'),
+  'vona-tut': line('Autonoe', 'Вона́ тут.', 'She’s here.'),
   'tail-who': line('Gacrux', 'А це хто?', 'And who’s this?'),
-  'tse-kit-cat': line('Leda', 'Це кіт!', 'It’s the cat!'),
-  'try-dva-odyn': line('Leda', 'Три, два, оди́н!', 'Three, two, one!'),
+  'tse-kit-cat': line('Autonoe', 'Це кіт!', 'It’s the cat!'),
+  'try-dva-odyn': line('Autonoe', 'Три, два, оди́н!', 'Three, two, one!'),
   'a-de-kit': line('Gacrux', 'А де кіт?', 'Where’s the cat?'),
-  'vin-tam-cat': line('Leda', 'Він там!', 'He’s over there!'),
+  'vin-tam-cat': line('Autonoe', 'Він там!', 'He’s over there!'),
   'door-nina-knock': line('Gacrux', 'Хто там?', 'Who’s there?'),
-  'door-vira-outside': line('Sulafat', 'Це Ві́ра!', 'It’s Vira!'),
+  'door-vira-outside': line('Achernar', 'Це Ві́ра!', 'It’s Vira!'),
   'door-nina-welcome': line('Gacrux', 'Приві́т!', 'Hi!'),
-  'door-vira-ask': line('Sulafat', 'Приві́т! Як тебе́ зва́ти?', 'Hi! What’s your name?'),
+  'door-vira-ask': line('Achernar', 'Приві́т! Як тебе́ зва́ти?', 'Hi! What’s your name?'),
   'door-nina-name': line('Gacrux', 'Мене́ зва́ти Ні́на.', 'I’m Nina.'),
-  'door-vira-pleased': line('Sulafat', 'Ду́же приє́мно!', 'Nice to meet you!'),
-  'vira-vira-introduce': line('Sulafat', 'Приві́т! Мене́ зва́ти Ві́ра. Як тебе́ зва́ти?', 'Hi! I’m Vira. What’s your name?'),
+  'door-vira-pleased': line('Achernar', 'Ду́же приє́мно!', 'Nice to meet you!'),
+  'vira-vira-introduce': line('Achernar', 'Приві́т! Мене́ зва́ти Ві́ра. Як тебе́ зва́ти?', 'Hi! I’m Vira. What’s your name?'),
   'vira-you-name': line('Puck', 'Приві́т! Мене́ зва́ти …', 'Hi! I’m …'),
-  'vira-vira-pleased': line('Sulafat', 'Ду́же приє́мно!', 'Nice to meet you!'),
+  'vira-vira-pleased': line('Achernar', 'Ду́же приє́мно!', 'Nice to meet you!'),
   'vira-you-face': line('Puck', 'Хто це?', 'Who’s this?'),
-  'vira-vira-pavlo': line('Sulafat', 'Це Павло́.', 'That’s Pavlo.'),
+  'vira-vira-pavlo': line('Achernar', 'Це Павло́.', 'That’s Pavlo.'),
   'vira-you-dmytro': line('Puck', 'А це Дмитро́?', 'And is this Dmytro?'),
-  'vira-vira-him': line('Sulafat', 'Так, це він.', 'Yes, that’s him.'),
-  'next-tse-ivan': line('Leda', 'Це Іва́н.', 'That’s Ivan.'),
+  'vira-vira-him': line('Achernar', 'Так, це він.', 'Yes, that’s him.'),
+  'next-tse-ivan': line('Autonoe', 'Це Іва́н.', 'That’s Ivan.'),
   'a-de-vira': line('Gacrux', 'А де Ві́ра?', 'And where’s Vira?'),
-  'vona-tam': line('Leda', 'Вона́ там.', 'She’s over there.'),
+  'vona-tam': line('Autonoe', 'Вона́ там.', 'She’s over there.'),
   'tse-pavlo-question': line('Gacrux', 'Це Павло́?', 'Is this Pavlo?'),
-  'ni-tse-ne-pavlo': line('Leda', 'Ні, це не Павло́. Це Дмитро́.', 'No, that’s not Pavlo. That’s Dmytro.'),
+  'ni-tse-ne-pavlo': line('Autonoe', 'Ні, це не Павло́. Це Дмитро́.', 'No, that’s not Pavlo. That’s Dmytro.'),
   'a-de-ivan': line('Gacrux', 'А де Іва́н?', 'And where’s Ivan?'),
-  'vin-tut': line('Leda', 'Він тут.', 'He’s here.'),
-  'tse-oksana': line('Leda', 'Це Окса́на.', 'This is Oksana.'),
+  'vin-tut': line('Autonoe', 'Він тут.', 'He’s here.'),
+  'tse-oksana': line('Autonoe', 'Це Окса́на.', 'This is Oksana.'),
   'next-a-tse-khto': line('Gacrux', 'А це хто?', 'And who’s this?'),
-  'check-vin-tut': line('Leda', 'Він тут.', 'He’s here.'),
+  'check-vin-tut': line('Autonoe', 'Він тут.', 'He’s here.'),
   'you-give-name': line('Puck', 'Мене́ зва́ти …', 'My name is …'),
   'de-ivan': line('Leda', 'Де Іва́н?', 'Where’s Ivan?'),
   'ni-tse-ne-vin-leda': line('Leda', 'Ні, це не він.', 'No, that’s not him.'),
@@ -98,8 +98,8 @@ export const own = {
   'khto-vin': line('Leda', 'Хто він?', 'Who’s he?'),
   'de-vona': line('Leda', 'Де вона́?', 'Where is she?'),
   'tse-dmytro': line('Leda', 'Це Дмитро́.', 'That’s Dmytro.'),
-  'pryvit-leda': line('Leda', 'Приві́т!', 'Hi!'),
-  'ty-de': line('Leda', 'Ти де?', 'Where are you?'),
+  'pryvit-leda': line('Autonoe', 'Приві́т!', 'Hi!'),
+  'ty-de': line('Autonoe', 'Ти де?', 'Where are you?'),
 } satisfies Record<string, Recording>;
 
 const reused = ['khto', 'de', 'voda', 'syr', 'restoran', 'kit', 'kyt', 'vona', 'ni', 'tut', 'tak', 'try', 'mene-zvaty', 'duzhe-pryiemno'] as const;
@@ -109,7 +109,7 @@ type Reused = (typeof reused)[number];
 const lineRecordings = {
   ...own,
   // Exercise 13 prints the line of the photo scene without its exclamation mark and plays the same recording.
-  'tse-kit': line('Leda', 'Це кіт.', 'It’s a cat.'),
+  'tse-kit': line('Autonoe', 'Це кіт.', 'It’s a cat.'),
   ...(Object.fromEntries(reused.map((key) => [key, first[key]])) as Record<Reused, Recording>),
   pryvit: { ...first.pryvit, uk: 'приві́т', en: 'hi' } as Recording,
 };
@@ -494,7 +494,7 @@ export const lesson: Lesson = {
   credits: {
     title: 'Voices and pictures',
     text: [
-      `The conversations, most of the sentences, the names and the words for “word”, “not”, “theatre” and “metro” use four computer-made voices from [Google Gemini](${google}). Gacrux reads Nina. Leda reads Olena, the friend in the exercises and the single words and names. Puck reads your lines, and Sulafat reads Vira.`,
+      `The conversations, most of the sentences, the names and the words for “word”, “not”, “theatre” and “metro” use five computer-made voices from [Google Gemini](${google}). Gacrux reads Nina, Autonoe reads Olena and Achernar reads Vira. Leda reads the friend in the exercises and the single words and names. Puck reads your lines.`,
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the other words. They come from her free recordings about ${annaReads}. The [letter videos](${anna}ukrainian-alphabet/) are hers too.`,
       'Learn Ukrainian provided the illustrations and handwriting.',
       `The birds under the umbrella are based on [a Petrykivka painting](${museum}en/collections/panno-buket-kvitiv-petrykivskyy-rozpys) by Liubov Davydenko. The flower under the lens comes from [a towel](${museum}collections/rushnyk-tkanyy-krolevetskyy-136419) woven by Valentyna Hetsevych in Krolevets.`,
