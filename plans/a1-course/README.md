@@ -430,7 +430,7 @@ both lengths and the cut time. CI checks the signed times and both checksums. We
 6 and 8 and tested them on other recordings from lessons 2, 3, 5, 7, 9 and 10, including Anna Ohoiko, Commons
 and computer voices. Each trial compares two readings of real speech or cuts a line short. Only the last rule
 settled at least half the right examples and let no wrong one through. The other three still need a listener
-unless a row below already settles them. A wrong verdict stands, except for the two files in `MISHEARD_SURE`.
+unless a row below already settles them. A wrong verdict stands, except for the files in `MISHEARD_SURE`.
 
 | Measurement tried | Right examples settled | Wrong examples let through | Use it? |
 | --- | ---: | ---: | --- |
@@ -576,10 +576,6 @@ Recordings the stress model mishears:
 | Lesson 1, `conversation-lesson-01-strangers.mp3` | `db9750a31f29` | оле́на | о́лена | — | Its line `strangers-you-introduce.mp3` comes from the same take. A listening model heard «Оле́на» there in 4 of 4 answers; its controls were right. ULIF entry 147206 gives оле́на here. |
 | Lesson 2, `welcome-thanks.mp3` | `568840c72433` | дя́кую | дяку́ю | — | A listening model heard «дя́кую» in 8 of 8 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
 | Lesson 2, `conversation-lesson-02-welcome.mp3` | `264965679fc2` | дя́кую | дяку́ю | — | Its line `welcome-thanks.mp3` comes from the same take. A listening model heard «дя́кую» there in 8 of 8 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
-| Lesson 5, `magazine-editor-magazine.mp3` | `b763f5dcc4aa` | дя́кую | дяку́ю | — | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
-| Lesson 5, `magazine-mariia-leave.mp3` | `6d4a14341281` | дя́кую | дяку́ю | — | A listening model heard «дя́кую» in 4 of 4 answers; its controls were right. ULIF entry 66678 gives дя́кую here. |
-| Lesson 5, `conversation-lesson-05-magazine.mp3` | `b4bb7f8e88e0` | дя́кую | дяку́ю | — | Its lines `magazine-editor-magazine.mp3` and `magazine-mariia-leave.mp3` come from the same take. A listening model heard «дя́кую» in 4 of 4 answers for each; its controls were right. ULIF entry 66678 gives дя́кую here. |
-| Lesson 5, `conversation-lesson-05-magazine.mp3` | `b4bb7f8e88e0` | живете́ | живе́те | — | Its line `magazine-editor-home.mp3` comes from the same take and alone raises no doubt about this stress. ULIF entry 70870 gives живете́ here. |
 | Lesson 6, `yes-goodnight.mp3` | `93e549dc083c` | добра́ніч | до́браніч | — | A listening model heard «добра́ніч» in 4 of 4 answers; its controls were right. ULIF entry 62121 gives добра́ніч here. |
 | Lesson 6, `goodnight-andrii.mp3` | `6d61fe90d559` | добра́ніч | добрані́ч | — | A listening model heard «добра́ніч» in 4 of 4 answers; its controls were right. ULIF entry 62121 gives добра́ніч here. |
 | Lesson 6, `conversation-lesson-06-call.mp3` | `61ff32d89b02` | добра́ніч | добрані́ч | — | Its lines `yes-goodnight.mp3` and `goodnight-andrii.mp3` come from the same take. A listening model heard «добра́ніч» in 4 of 4 answers for each; its controls were right. ULIF entry 62121 gives добра́ніч here. |
@@ -675,8 +671,6 @@ Near vowels confirmed by listening:
 | Lesson 10, `conversation-lesson-10-fence.mp3` | `6051e01077d1` | Приві́т! Як спра́ви? Приві́т! Норма́льно, дя́кую! А ти як? До́бре! Бува́й! Бува́й! | 44 | 0.63 Bark from і. A blind listener heard и. |
 | Lesson 10, `conversation-lesson-10-coffee.mp3` | `6f7d460a6d2a` | Приві́т! Як тебе́ зва́ти? Мене́ зва́ти Андрі́й. Ду́же приє́мно! Мене́ зва́ти Ні́на. | 3 | 0.596 Bark from і. A blind listener heard и. |
 | Lesson 5, `kyievi.mp3` | `8f40b4bc0bdb` | Ки́єві | 2 | 0.3 Bark from і. A listening model heard «и» in 4 of 4 answers; its controls were right. |
-| Lesson 5, `magazine-mariia-kyiv.mp3` | `e2ba8a87c850` | Я живу́ в Ки́єві. | 11 | 0.6 Bark from і. A listening model heard «и» in 4 of 4 answers; its controls were right. |
-| Lesson 5, `conversation-lesson-05-magazine.mp3` | `b4bb7f8e88e0` | До́брий день! Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Як вас зва́ти? Мене́ зва́ти Марі́я. Де ви живете́? Я живу́ в Ки́єві. Дя́кую! Ось журна́л. Ду́же дя́кую! До поба́чення! До поба́чення! | 112 | 0.1 Bark from і. Its line `magazine-mariia-kyiv.mp3` comes from the same take. A listening model heard «и» there in 4 of 4 answers; its controls were right. |
 | Lesson 8, `moie-misto-kyiv.mp3` | `802c4da4e641` | Моє́ мі́сто — Ки́їв. | 12 | 0.2 Bark from і. A listening model heard «и» in 4 of 4 answers; its controls were right. |
 | Lesson 8, `kyiv-stolytsia.mp3` | `21bf3a3893cc` | Ки́їв — столи́ця. | 2 | 0.7 Bark from і. A listening model heard «и» in 4 of 4 answers; its controls were right. |
 | Lesson 3, `door-nina-name.mp3` | `0164ebe4cfcb` | Мене́ зва́ти Ні́на. | 10 | 0.36 Bark from і. A listening model heard «и» in «зва́ти» in 4 of 4 answers; its controls were right. |
@@ -738,7 +732,6 @@ Recordings the letter model mishears:
 | Lesson 4, `conversation-lesson-04-street.mp3` | `5226d96c10e1` | привіт як справи привіт добре а ти як добре а де віра вона там де банк дякую | привід як справи привіт добре а ти як добре а де віра вона там де банк дякую | 0.3 | A blind listener heard both greetings as «Приві́т!». By 0.3, away 0.01. |
 | Lesson 3, `vira-vira-pavlo.mp3` | `f2c93b737702` | це павло | це павла | — | A listening model heard «Павло́» in 4 of 4 answers; its controls were right. |
 | Lesson 3, `door-vira-pleased.mp3` | `3dd60f89d684` | дуже приємно | дуже приємна | — | A listening model heard «приє́мно» in 4 of 4 answers; its controls were right. |
-| Lesson 5, `magazine-editor-home.mp3` | `2e724f0c7803` | де ви живете | де ви живети | — | A listening model heard «живете́» in 4 of 4 answers; its controls were right. |
 | Lesson 7, `two-doors-mariia-open.mp3` | `6444732d03b3` | кафе відчинено | кафе відчинена | — | A listening model heard «відчи́нено» in 4 of 4 answers; its controls were right. |
 | Lesson 8, `conversation-lesson-08-family.mp3` | `0506d2e78fb9` | хто це це моя мама а це це мій тато а де ти ось я а це мій кіт | хто це це моя мама а це це мій тато а де ти ось я а це мій кід | — | Each line alone, cut from the same take, is heard with the right sounds. |
 | Lesson 3, `door-nina-welcome.mp3` | `a0505b980cb5` | привіт | привід | — | A listening model heard a voiceless [т], and the «и» too, in 4 of 4 answers; its controls were right. |
@@ -762,11 +755,10 @@ Recordings the sure letter model mishears:
 | File | SHA-256 begins | Printed | It hears | By | What the sound shows |
 | --- | --- | --- | --- | ---: | --- |
 | Lesson 3, `vira-vira-pleased.mp3` | `a190e16d81bf` | дуже приємно | дуже приємна | — | A listening model heard [о] in «приє́мно» in 4 of 4 answers; its controls were right. |
-| Lesson 5, `iryna-editor-pleased.mp3` | `1a1c1f7f5bb2` | дуже приємно | дуже приємна | — | A listening model heard [о] in «приє́мно» in 4 of 4 answers; its controls were right. |
 
 The letter model calls «приє́мно» of two computer voices «приємна» and is sure. A listening model that doesn’t know the
 expected word heard the [о] every time, and heard [а] in every «приємна» that was wrong on purpose. `MISHEARD_SURE` in
-`scripts/a1_course/vowels.py` names exactly these two files. A sure verdict on any other file stands.
+`scripts/a1_course/vowels.py` names exactly the files of this table. A sure verdict on any other file stands.
 
 Words whose vowels cannot be measured:
 

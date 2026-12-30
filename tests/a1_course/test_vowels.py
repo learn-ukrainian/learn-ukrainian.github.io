@@ -228,19 +228,22 @@ def test_a_listener_can_settle_only_the_vowel_they_confirmed() -> None:
     assert judge(text, heard | {"vowels": [[2, 3.88, 15.24], [10, 3.88, 15.24]]}, middle, computer=True)[1]
 
 
-def test_two_misheard_stresses_of_one_conversation_are_settled_and_a_third_is_not() -> None:
+def test_two_misheard_stresses_of_one_conversation_are_settled_and_a_third_is_not(monkeypatch: pytest.MonkeyPatch) -> None:
     """Defect class: a right conversation waits for a person because one file can have only one row, or its rows excuse
     another stress or another file."""
     text = (
         "До́брий день! Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Як вас зва́ти? Мене́ зва́ти Марі́я. "
         "Де ви живете́? Я живу́ в Ки́єві. Дя́кую! Ось журна́л. Ду́же дя́кую! До поба́чення! До поба́чення!"
     )
-    word = letters(text)
+    word, recording = letters(text), "1" * 64  # rows of its own, so no new take of a lesson changes this test
+    monkeypatch.setitem(vowels.MISHEARD, recording, ("дя́кую", "дяку́ю"))
+    monkeypatch.setattr(vowels, "MISHEARD_ALSO", {(recording, "живете́", "живе́те")})
+    monkeypatch.setitem(vowels.NEAR_Y, recording, word)
     live, first, second = word.index("живете"), word.index("дякую"), word.rindex("дякую")
     middle = centres([("computer-Leda and computer-Gacrux", text, {"vowels": []})])["computer-Leda and computer-Gacrux"]
     heard = says(
         word,
-        sha256="b4bb7f8e88e0c6c7b2fb8ee9386e7f46de22823e3f6459205880f6d7f94c810f",
+        sha256=recording,
         stress=[[live + 5, live + 3, 9.0], [first + 1, first + 3, 20.0], [second + 1, second + 3, 20.0]],
         vowels=[[word.index("києві") + 1, *middle[0]]],
     )

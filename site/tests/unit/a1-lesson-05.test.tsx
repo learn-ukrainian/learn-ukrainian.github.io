@@ -93,7 +93,7 @@ describe('At the magazine table', () => {
     const given = parseProse(before.table[0][1], lesson.sounds).flatMap(token => token.type === 'sound' ? [token.sound.url] : []);
     const files = [...given, ...cards.map(card => task.sounds![card])];
     const said = files.map(file => recordings[file.split('/').at(-1)!.replace('.mp3', '') as keyof typeof recordings]);
-    expect(said.map(({ voice }) => voice)).toEqual(['Gacrux', 'Leda', 'Gacrux', 'Leda', 'Gacrux'].map(name => 'computer-' + name));
+    expect(said.map(({ voice }) => voice)).toEqual(['Gacrux', 'Achernar', 'Gacrux', 'Achernar', 'Gacrux'].map(name => 'computer-' + name));
     expect(said.map(({ uk }) => uk)).toEqual(['До́брий день!', ...cards]);
     expect(new Set(files).size).toBe(5);
     expect(task.conversation).toEqual({
@@ -102,7 +102,7 @@ describe('At the magazine table', () => {
   });
 
   it('gives each line at the table one recording in the voice of its speaker, then plays the whole scene last', () => {
-    const voices: Record<string, string> = { Editor: 'computer-Gacrux', Mariia: 'computer-Leda' };
+    const voices: Record<string, string> = { Editor: 'computer-Gacrux', Mariia: 'computer-Achernar' };
     const tables = lesson.parts.find(part => part.id === 'main-text')!.blocks.filter(block => 'table' in block).slice(0, 3);
     const spoken = tables.flatMap(block => block.table).map(([speaker, line]) => {
       const tokens = parseProse(line, lesson.sounds, soundsForEveryText(lesson));

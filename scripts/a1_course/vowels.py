@@ -173,9 +173,6 @@ MISHEARD = {
     "db9750a31f29130d4e523cd7105534c8a9bbf2d1034d04ac9ad40d185ce67de3": ("оле́на", "о́лена"),
     "568840c72433c296a4fe1803f4d4d9abae72fc50c2e0aacd1e6b1522f8d5f3f8": ("дя́кую", "дяку́ю"),
     "264965679fc2edc471558f42a94858fbf07cf4a617b98f78caf555b8155b7496": ("дя́кую", "дяку́ю"),
-    "b763f5dcc4aac8866d3d80ca86ea3d13e265beb9219ca21d914799f8de4fe3a1": ("дя́кую", "дяку́ю"),
-    "6d4a143412815105efe60c2203bb8e5cb6ed9e8588621e9d7d86add092d7484e": ("дя́кую", "дяку́ю"),
-    "b4bb7f8e88e0c6c7b2fb8ee9386e7f46de22823e3f6459205880f6d7f94c810f": ("дя́кую", "дяку́ю"),
     "93e549dc083c5986604ca0b3e9432752650decdb7620b8ff9e3be5a4bf2ad712": ("добра́ніч", "до́браніч"),
     "6d61fe90d5590f19a8aeef1e0980177df3a487d485afe0806569318ad0a3e331": ("добра́ніч", "добрані́ч"),
     "61ff32d89b028fd8923e3238952ea130f8f8c440800075ec96befb9d1da3f0e6": ("добра́ніч", "добрані́ч"),
@@ -192,9 +189,7 @@ MISHEARD = {
     "bada96635a30df5f2d2799e6ca003edfdfeaf3ac5651f3231fcdc807c00ccc52": ("ім'я́", "і́м'я"),
 }
 # A second stress that the model mishears in a recording of the table above, with its own row in the same README table.
-MISHEARD_ALSO = {
-    ("b4bb7f8e88e0c6c7b2fb8ee9386e7f46de22823e3f6459205880f6d7f94c810f", "живете́", "живе́те"),
-}
+MISHEARD_ALSO: set[tuple[str, str, str]] = set()
 # Recordings that are right although the letter model hears another sound in them: SHA-256 of the file, all its words
 # as printed, the same as heard. The proof of each stands in the table “Recordings the letter model mishears” there.
 MISHEARD_SOUND = {
@@ -266,7 +261,6 @@ MISHEARD_SOUND = {
     ),
     "f2c93b7377028deef58922e1cdff8462f0da7c2ccd4a21f779b274b303eaad90": ("це павло", "це павла"),
     "3dd60f89d68470dfce4c01f083ac818f7186a1164ce9b3bc5ac23b5ab480e87d": ("дуже приємно", "дуже приємна"),
-    "2e724f0c78030194e76dd5263cbc55d5becb4bdc5f23b1ffa037faca8c7f32e2": ("де ви живете", "де ви живети"),
     "6444732d03b3a74d58412f65a3d6b4c84621736118256f6627044b5b431a2fe8": ("кафе відчинено", "кафе відчинена"),
     "0506d2e78fb9696f0dea587c87b6607e984b2dd4e488ce871172d83eb0c9cbb2": (
         "хто це це моя мама а це це мій тато а де ти ось я а це мій кіт",
@@ -280,11 +274,10 @@ MISHEARD_SOUND = {
     "928cb4f63fe4aad6e438bc1d5a6fe90d2e475fe2c7a761b814d0177859c8ad62": ("це борщ", "це боршть"),
     "7788cbe4986a55d9253ba0346517f49c97fb55af8b00f5e7ecd0d0f1bc7b1bd0": ("дуже приємно", "дуже приємна"),
 }
-# The same for two files in which the letter model is sure of its mistake. Only these settle a sure verdict; the proof
+# The same for files in which the letter model is sure of its mistake. Only these settle a sure verdict; the proof
 # stands in the README table “Recordings the sure letter model mishears”.
 MISHEARD_SURE = {
     "a190e16d81bf44ef3d1b0848f9dbc18da155e735ba0a9a1034348e0f696bdb77": ("дуже приємно", "дуже приємна"),
-    "1a1c1f7f5bb2f308c82c5aaf8bcc5fc280442c83c66a77a063603a9d9f0d909e": ("дуже приємно", "дуже приємна"),
 }
 # A person accepted the whole take. Only the missing і reference is settled, by file and words.
 # See “Recordings without a measured і” in the course README.
@@ -314,8 +307,6 @@ NEAR_Y = {
     "a1d3613b87a4b84b2e110888750f13e3523e293d70a87de1316a2b1397225571": "це київ",
     "6051e01077d13b3a683b0a434de810516957ecb270e171e5657b8d97a817b705": "привіт як справи привіт нормально дякую а ти як добре бувай бувай",
     "8f40b4bc0bdb24c2ac1031c0220f61567f036020e511a803e382cfc86bbc3449": "києві",
-    "e2ba8a87c85048c7b1b621c8c4e306ad8839b414c5b7bf803b097830fbbe06d4": "я живу в києві",
-    "b4bb7f8e88e0c6c7b2fb8ee9386e7f46de22823e3f6459205880f6d7f94c810f": "добрий день як вас звати добрий день повторіть будь ласка як вас звати мене звати марія де ви живете я живу в києві дякую ось журнал дуже дякую до побачення до побачення",
     "802c4da4e641cb2b53a404640e320771c131321854a63b4ca7deb13cf30c654c": "моє місто київ",
     "21bf3a3893cc41f2f86341cfc1db2af36811a5293fe670ef3654b847c3fb3404": "київ столиця",
 }

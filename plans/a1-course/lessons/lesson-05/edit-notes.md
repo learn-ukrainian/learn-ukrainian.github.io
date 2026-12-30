@@ -69,7 +69,7 @@ This section wins over the ones above. The owner of the course chose both scenes
 | Word list | — | «Де ви живете́?» and «Дя́кую! Ось журна́л.» | Two new lines to use. «Ось, будь ла́ска.» stays for lesson 9. |
 | Last page | “a picture of their own” | “pictures of their own” | In lesson 6 the magazine wants two. |
 | Button for the whole conversation | Above the lines | Below the lines | The learner hears each line alone first. |
-| Voices | Anna Ohoiko, four other people and the computer voices | Anna Ohoiko and the computer voices Gacrux and Leda | жі́нка is Anna Ohoiko’s now. |
+| Voices | Anna Ohoiko, four other people and the computer voices | Anna Ohoiko and the computer voices Gacrux, Achernar and Leda | жі́нка is Anna Ohoiko’s now. Mariia is Achernar and the editor Gacrux, so that the learner can hear who speaks. Leda reads only the words and the examples. |
 
 - The answers in all twelve exercises stay the same except for the order of the lines in exercise 10.
 - The sounds of the two scenes are recorded separately and come with the next change of this lesson.

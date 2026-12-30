@@ -12,6 +12,7 @@ const essential = (uk: string, en: string) => ohoiko(uk, en, 'ph-essential/');
 const google = 'https://ai.google.dev/gemini-api/docs/speech-generation';
 const leda = by('computer-Leda', google);
 const gacrux = by('computer-Gacrux', google);
+const achernar = by('computer-Achernar', google);
 
 // Each key names a file. Anna Ohoiko’s recordings from earlier lessons keep their address.
 const lines = {
@@ -35,22 +36,22 @@ const lines = {
   druzi: ohoiko('дру́зі', 'friends', 'ph-education/'),
   // At the magazine table: nine lines cut from one take.
   'magazine-editor-ask-name': gacrux('До́брий день! Як вас зва́ти?', 'Hello! What’s your name?'),
-  'magazine-mariia-repeat': leda('До́брий день! Повторі́ть, будь ла́ска.', 'Hello! Could you say that again, please?'),
+  'magazine-mariia-repeat': achernar('До́брий день! Повторі́ть, будь ла́ска.', 'Hello! Could you say that again, please?'),
   'magazine-editor-repeat': gacrux('Як вас зва́ти?', 'What’s your name?'),
-  'magazine-mariia-name': leda('Мене́ зва́ти Марі́я.', 'I’m Mariia.'),
+  'magazine-mariia-name': achernar('Мене́ зва́ти Марі́я.', 'I’m Mariia.'),
   'magazine-editor-home': gacrux('Де ви живете́?', 'Where do you live?'),
-  'magazine-mariia-kyiv': leda('Я живу́ в Ки́єві.', 'I live in Kyiv.'),
+  'magazine-mariia-kyiv': achernar('Я живу́ в Ки́єві.', 'I live in Kyiv.'),
   'magazine-editor-magazine': gacrux('Дя́кую! Ось журна́л.', 'Thank you! Here’s your magazine.'),
-  'magazine-mariia-leave': leda('Ду́же дя́кую! До поба́чення!', 'Thank you very much! Goodbye!'),
+  'magazine-mariia-leave': achernar('Ду́же дя́кую! До поба́чення!', 'Thank you very much! Goodbye!'),
   'magazine-editor-goodbye': gacrux('До поба́чення!', 'Goodbye!'),
   // A quieter moment: five lines cut from another take.
   'iryna-editor-hello': gacrux('До́брий день!', 'Hello!'),
-  'iryna-mariia-hello': leda('До́брий день!', 'Hello!'),
+  'iryna-mariia-hello': achernar('До́брий день!', 'Hello!'),
   'iryna-editor-iryna': gacrux('Мене́ зва́ти Іри́на. Як вас зва́ти?', 'I’m Iryna. What’s your name?'),
-  'iryna-mariia-name': leda('Мене́ зва́ти Марі́я.', 'I’m Mariia.'),
+  'iryna-mariia-name': achernar('Мене́ зва́ти Марі́я.', 'I’m Mariia.'),
   'iryna-editor-pleased': gacrux('Ду́же приє́мно!', 'Nice to meet you!'),
   // Phrases and words on their own.
-  'mariia-repeat': leda('Повторі́ть, будь ла́ска.', 'Could you say that again, please?'),
+  'mariia-repeat': achernar('Повторі́ть, будь ла́ска.', 'Could you say that again, please?'),
   'editor-copy': gacrux('Ось, будь ла́ска.', 'Here you are.'),
   povtorit: leda('Повторі́ть', 'say that again'),
   kyiv: leda('Ки́їв', 'Kyiv'),
@@ -116,7 +117,7 @@ const cards: Key[] = ['iryna-mariia-name', 'iryna-editor-pleased', 'iryna-mariia
 const order = [2, 3, 0, 1];
 
 // The editor opens both scenes, so her voice comes first.
-const whole = (keys: Key[]) => by('computer-Gacrux and computer-Leda', google)(keys.map(key => lines[key].uk).join(' '), 'Play the conversation');
+const whole = (keys: Key[]) => by('computer-Gacrux and computer-Achernar', google)(keys.map(key => lines[key].uk).join(' '), 'Play the conversation');
 const scenes = {
   'conversation-lesson-05-magazine': whole(table.map(([, key]) => key)),
   'conversation-lesson-05-iryna': whole(['iryna-editor-hello', ...order.map(index => cards[index])]),
@@ -337,7 +338,7 @@ export const lesson: Lesson = {
     title: 'Voices and pictures',
     text: [
       `Anna Ohoiko of [Ukrainian Lessons](${anna}) reads the [greetings, the name exchange, “man” and thanks](${anna}ph-essential/), [to repeat](${anna}ph-language/), [friends](${anna}ph-education/), [woman](${anna}ph-legal/), [food](${anna}ph-needs/), [bread](${anna}ph-food/) and [school and village](${anna}ph-places/). © Ukrainian Lessons. The [alphabet videos](${anna}ukrainian-alphabet/) are hers too.`,
-      `The editor speaks with Gacrux and Mariia with Leda. Leda also reads the other words and the examples. Both are computer-made voices from [Google Gemini](${google}).`,
+      `The editor speaks with Gacrux and Mariia with Achernar. Leda reads the other words and the examples. All three are computer-made voices from [Google Gemini](${google}).`,
       'Learn Ukrainian drew the illustrations and handwriting. The [ram from Pistyn](https://honchar.org.ua/collections/detail/2977) and the [jug from Malyi Rozhyn](https://honchar.org.ua/collections/detail/1128) are in the Ivan Honchar Museum in Kyiv. Our drawings are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).',
     ],
   },

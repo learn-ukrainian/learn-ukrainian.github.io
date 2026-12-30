@@ -2,20 +2,20 @@ file	text	speaker	original	reason
 v	в	no recording	The learner hears the preposition with the place name, as in в Ки́єві.	—
 y	й	no recording	The learner hears this sound at the start of the vowels in the letter examples.	—
 magazine-editor-ask-name	До́брий день! Як вас зва́ти?	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—
-magazine-mariia-repeat	До́брий день! Повторі́ть, будь ла́ска.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—
+magazine-mariia-repeat	До́брий день! Повторі́ть, будь ла́ска.	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—
 magazine-editor-repeat	Як вас зва́ти?	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—
-magazine-mariia-name	Мене́ зва́ти Марі́я.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—
+magazine-mariia-name	Мене́ зва́ти Марі́я.	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—
 magazine-editor-home	Де ви живете́?	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—
-magazine-mariia-kyiv	Я живу́ в Ки́єві.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—
+magazine-mariia-kyiv	Я живу́ в Ки́єві.	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—
 magazine-editor-magazine	Дя́кую! Ось журна́л.	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—
-magazine-mariia-leave	Ду́же дя́кую! До поба́чення!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—
+magazine-mariia-leave	Ду́же дя́кую! До поба́чення!	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—
 magazine-editor-goodbye	До поба́чення!	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—
 iryna-editor-hello	До́брий день!	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—
-iryna-mariia-hello	До́брий день!	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—
+iryna-mariia-hello	До́брий день!	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—
 iryna-editor-iryna	Мене́ зва́ти Іри́на. Як вас зва́ти?	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—
-iryna-mariia-name	Мене́ зва́ти Марі́я.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—
+iryna-mariia-name	Мене́ зва́ти Марі́я.	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—
 iryna-editor-pleased	Ду́же приє́мно!	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—
-mariia-repeat	Повторі́ть, будь ла́ска.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—
+mariia-repeat	Повторі́ть, будь ла́ска.	computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—
 editor-copy	Ось, будь ла́ска.	computer-Gacrux	https://ai.google.dev/gemini-api/docs/speech-generation	—
 povtorit	Повторі́ть	computer-Leda	Anna Ohoiko says it only in the whole request.	none exists
 kyiv	Ки́їв	computer-Leda	Anna Ohoiko has no recording of this word alone on the pages the course uses.	none exists
@@ -36,5 +36,5 @@ andrii	Андрі́й	computer-Leda	Anna Ohoiko has no recording of this word al
 mariia	Марі́я	computer-Leda	Anna Ohoiko has no recording of this word alone on the pages the course uses.	none exists
 andrii-i-mariia	Андрі́й і Марі́я — дру́зі.	computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—
 zhinka	жі́нка	Anna Ohoiko	https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_zhinka.mp3	—
-conversation-lesson-05-magazine	До́брий день! Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Як вас зва́ти? Мене́ зва́ти Марі́я. Де ви живете́? Я живу́ в Ки́єві. Дя́кую! Ось журна́л. Ду́же дя́кую! До поба́чення! До поба́чення!	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—
-conversation-lesson-05-iryna	До́брий день! До́брий день! Мене́ зва́ти Іри́на. Як вас зва́ти? Мене́ зва́ти Марі́я. Ду́же приє́мно!	computer-Gacrux and computer-Leda	https://ai.google.dev/gemini-api/docs/speech-generation	—
+conversation-lesson-05-magazine	До́брий день! Як вас зва́ти? До́брий день! Повторі́ть, будь ла́ска. Як вас зва́ти? Мене́ зва́ти Марі́я. Де ви живете́? Я живу́ в Ки́єві. Дя́кую! Ось журна́л. Ду́же дя́кую! До поба́чення! До поба́чення!	computer-Gacrux and computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—
+conversation-lesson-05-iryna	До́брий день! До́брий день! Мене́ зва́ти Іри́на. Як вас зва́ти? Мене́ зва́ти Марі́я. Ду́же приє́мно!	computer-Gacrux and computer-Achernar	https://ai.google.dev/gemini-api/docs/speech-generation	—

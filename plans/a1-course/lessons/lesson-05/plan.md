@@ -123,7 +123,7 @@ Use the day and night prints from `site/src/trail-post/art/register.json` unchan
 
 ## Sound
 
-Two kinds of recordings: Anna Ohoiko’s, and the computer voices Gacrux and Leda. Recordings by other people are no longer used. Gacrux reads the editor. Leda reads Mariia, the examples and the single words that Anna Ohoiko has not recorded alone.
+Two kinds of recordings: Anna Ohoiko’s, and the computer voices Gacrux, Achernar and Leda. Recordings by other people are no longer used. Gacrux reads the editor and Achernar reads Mariia. Leda reads the examples and the single words that Anna Ohoiko has not recorded alone.
 
 | Word | Voice | Where it comes from |
 | --- | --- | --- |
@@ -133,8 +133,8 @@ Two kinds of recordings: Anna Ohoiko’s, and the computer voices Gacrux and Led
 | Добрий день!, Як вас звати?, Мене звати …, Дуже приємно!, школа | Anna Ohoiko | files of lesson 1, public already |
 | Дякую!, село | Anna Ohoiko | files of lesson 2, public already |
 | друг, подруга, друзі, хліб, До побачення! | Anna Ohoiko | files of lesson 4, public already |
-| the two scenes | Gacrux and Leda | one take of each whole conversation; every line is cut from it |
-| Повторіть, будь ласка. and Ось, будь ласка. | Leda and Gacrux | each a line on its own |
+| the two scenes | Gacrux and Achernar | one take of each whole conversation; every line is cut from it |
+| Повторіть, будь ласка. and Ось, будь ласка. | Achernar and Gacrux | each a line on its own |
 | the other words and examples | Leda | takes of 28 December 2026, files of this lesson; [`voices.tsv`](voices.tsv) gives the reason for each single word |
 
 [`recordings.tsv`](recordings.tsv) names the model and the take of each computer recording. No button plays a gap or a word put together from pieces. The letters в and й are heard inside words only.
