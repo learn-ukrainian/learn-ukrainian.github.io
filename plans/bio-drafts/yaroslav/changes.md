@@ -102,3 +102,31 @@ The draft and fact-check table carry the same corrections where they repeat thes
 - Source collection F2. Paragraph 45 counts only the domes over the central rooms, exactly the area Zharkykh specifies (№ 117).
 - Source collection F3. Keep the disclosed English translation of Laing in the saga notes (28–29, 58–60). The relevant passages are in the linked Heimskringla, including the Ladoga episode in chapter 95 of the saga of Olaf. The ‡ marker identifies saga testimony. The older request for an original or Ukrainian text remains a limitation of that collection.
 - Source collection F4. Keep Edmund's sons out. Hrushevskyi treats the stay as a possibility (№ 160).
+
+## Corrections to the held 0.9 draft of 29 December 2026
+
+The earlier counts and decisions describe the previous edit. Paragraph numbers 1–86 still refer to the same passages. The additional evidence is in [additions.md](additions.md).
+
+| Required point | Decision |
+| --- | --- |
+| 1 | Added ору́жжя at its first occurrence in 32. The card marks it as obsolete and gives зброя (УЛІФ 149507, ВЕСУМ arch, СУМ-20 mirror). |
+| 2 | Identified the bronze object, its century and the trident on each face in the visit list. The attribution to Sudyslav remains qualified (Sigillum VZ-5). |
+| 3 | Read the printed «бути» in the image of vol. II, p. 37 (PDF 45). Note 66 now links to the scan. The rest of the quoted spelling stands. |
+
+| Optional point | Decision and reason |
+| --- | --- |
+| 1 | Taken. The two descriptions of the redactions now use lower case, following Юшков, передмова, § 1. The name Коротка Правда remains distinct. |
+| 2 | Taken. Explained the command мостіте with the attested infinitive мости́ти, the expression на схов, the chronicle’s count лічба́ and the genitive по́сту of піст. Each opens at first use. No stress was inferred for мостіте. |
+| 3 | Taken for identification. Added Андрій Галушка, Дмитро Вортман and Михайло Грушевський at their narrative introductions, removed the doubled surname in note 17 and identified Vortman in further reading. Vortman calls the scholar Марсель Пру. The French edition names Maurice Prou in the preface (p. X). Paragraph 69 identifies him as editor of the charters of Philip I and cites his own tentative date (pp. XXII–XXIII). Vortman reads the inscription as Anna Reine, «королева Анна». Short citations retain their bibliographic form. |
+| 4 | Taken. The exercise gives the historical meaning in УЛІФ 65845 before asking whom the speakers count as their own. |
+| 5 | Taken. The new brothers note pairs Mahnovets pp. 46 and 67. The daughters reference now reaches 71. Notes 6, 18 and 46 use у after a dash before a consonant (§ 23.1.6). |
+
+| Source question | Decision |
+| --- | --- |
+| 06b769f6 | Kept the inheritance in 38. Placed Kotliar’s conclusion after the imprisonment in 39 and added his article to that note. Removed «бездітного» from claim 81 because Mstyslav outlived his son. |
+| 98275239 | Removed the unsupported universal claim from 46 and the opening picture. The disagreement over the fresco stays. |
+| d2cca44e, 19b34644 | Asked the question about the daughters directly in 71 and dropped the assertion of silence in the note. Limited 60 to the speaker in Harald’s verse. |
+| 5455dad8, 9c63d931 | Checked the wording in Vortman’s 2025 article and the original charter reference in Actes royaux XVIa. Retained both possible writers, the recipient and the repository. Capitalized Святого in the abbey name and Святого and Святої in the two monastery names in 57 (§ 53.2, note 1 and § 53.7). The spelling Кріспіна follows § 129.I.3. |
+| 79612a1d | Card 52 distinguishes the feast from Korniienko’s interpretation of the inscription. Removed the general definition in note 77. |
+
+The § 24.2 sweep covers 22, the family list, the introduction to the legends, the questions on the wife and the books, the two source notes on the killings and the inscriptions, the travel advice and the first dialogue. The § 25 sweep covers 82, the builders’ picture and the question after the first dialogue. Quotations, work titles, contrasted pairs, repeated і and emphatic particles retain their readings. The two stress notices were checked against УЛІФ 244751 (Успі́ння) and ВТС (ора́нта). The unpublished intermediate draft remains in Git. The edition history preserves the public 0.9 from main.
