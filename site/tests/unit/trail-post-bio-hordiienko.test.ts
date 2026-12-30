@@ -54,7 +54,7 @@ test('person 49 cannot drop out between Mazepa and Orlyk or lose either route in
 test('prose drift, missing Markdown notes and leaked working labels break the reading edition', async () => {
   validateReferences(story);
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '333499898ab37e707759490f3b701acf8539af9873472b60df34b33523f05dc7',
+    '7982314f92496bfa0097898fe52a4bcbd8453161bda12a40f678c24346744df7',
   );
   const route = markdownPaths().find((item) => item.params.person === slug);
   expect(route?.props.story.person).toBe(49);

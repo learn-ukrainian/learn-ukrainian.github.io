@@ -2455,9 +2455,13 @@
 
 [Natural Earth, електронне видання](<https://www.naturalearthdata.com/downloads/50m-physical-vectors/>)
 
+> Coastline Includes major islands.
+>
+> Rivers, Lake Centerlines Single-line drainages including optional lake centerlines.
+>
 > Natural Earth » 1:50m Physical Vectors - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales Free vector
 
-Рядки 445, 446, 789, 790.
+Рядки 445, 446, 789.
 
 ### K250
 
@@ -2831,7 +2835,7 @@
 
 [Козацькі січі, титульний аркуш (PDF 2)](<https://indragop.at.ua/books/kozacki_sichi.pdf#page=2>)
 
-> КОЗАЦЬКІ СІЧІ (нариси з історії українського козацтва XVI—XIX ст.) Київ — Запоріжжя 1998
+> ІНСТИТУТ ІСТОРІЇ УКРАЇНИ НАН УКРАЇНИ НАУКОВО-ДОСЛІДНИЙ ІНСТИТУТ КОЗАЦТВА Серія «КОЗАЦЬКА СПАДЩИНА» КОЗАЦЬКІ СІЧІ (нариси з історії українського козацтва XVI—XIX ст.) Київ — Запоріжжя 1998
 
 Рядки 649, 650, 652, 654, 655.
 
@@ -3040,6 +3044,8 @@
 [Громадська хвиля, електронне видання](<https://hromadske.radio/podcasts/hromadska-hvylya/mify-pro-konstytutsiiu-pylypa-orlyka-nespodivani-vysnovky-doslidzhennia-serhiia-holovatoho>)
 
 > Міфи про «Конституцію» Пилипа Орлика: несподівані висновки дослідження Сергія Головатого
+>
+> "id3_duration_track":{… "H:i:s":"0:36:33"}
 
 Рядки 822, 823.
 
@@ -3048,5 +3054,7 @@
 [Ранкова хвиля, електронне видання](<https://hromadske.radio/podcasts/rankova-hvylya/konstytuciyu-pylypa-orlyka-pochynav-pysaty-ivan-mazepa-u-vygnanni-istoryk>)
 
 > Конституцію Пилипа Орлика починав писати Іван Мазепа у вигнанні, — історик
+>
+> "id3_duration_track":{… "H:i:s":"0:23:38"}
 
 Рядки 824, 825.

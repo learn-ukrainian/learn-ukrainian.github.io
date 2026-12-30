@@ -459,3 +459,18 @@ The shared family heading still awaits the series lead’s option for «Суча
 5. Taken. The reference to Chukhlib in paragraph 34 distinguishes his account from Krman’s own words.
 6. Taken in part. Stanislavskyi enters as a historian in paragraph 4. Horobets and Yakovenko already enter by full name with an attribution and a linked work. There is no ambiguity about who participated in the events in paragraphs 39 and 59.
 7. Taken. Readers can now find Chukhlib’s «Август III Саксонський» in the bibliography as well as note 11.
+
+## 30 December 2026 · last open sentences of 0.9
+
+The order now has 956 rows. Row 790 is gone. Each change below gives the old wording, then the new.
+
+- Paragraph 4 · 4da9864d — «Про його батька й матір годі розповісти бодай стільки, щоб уявити собі дім, у якому він виріс.» → «Про батьків Гордієнка в статті Станіславського теж не сказано.» The article does not mention the parents. It does not say that nothing can be known.
+- Map note, former c9e7ba2e — «На карті показано сучасні обриси берегів.» → left out. The Natural Earth page names «Coastline» and «Rivers, Lake Centerlines» and does not date the outlines.
+- «й» → «і» after «я» and «є» (Правопис 2019, § 24, п. 4): paragraph 22 «не має і міг би», the notes to paragraphs 4 and 13 «місця і дати», «взяття і спалення», paragraphs 14 and 16 «від царя і про», «на землю і поклали», the card for думний дяк «царя і султана», the first exercise «очевидця і дві». Чухліб’s own words in K073 keep «й».
+
+These stay, because the opened source carries them:
+
+- 60a36c7c, 2f8aa977 · The title page (PDF 2) begins «ІНСТИТУТ ІСТОРІЇ УКРАЇНИ НАН УКРАЇНИ».
+- 6969240f, da4110c4 · The first page of the list gives its title, the ministry, «28 лютого 2025 року № 376» and the amendment of «24 жовтня 2026 року № 2291».
+- f2f64733 · The Natural Earth page lists «Coastline» and «Rivers, Lake Centerlines».
+- 7e5d8d32, 4e180bb8 · The data of the two Hromadske Radio pages give «0:36:33» and «0:23:38».
