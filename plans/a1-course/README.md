@@ -191,6 +191,8 @@ promise and the lesson just taught? A greeting and thanks alone won’t practise
 
 The exact ordered workflow and its proof records live in [`plans/workflow/a1.json`](../workflow/a1.json). A step without
 its record stops any step that depends on it. Removing a step or making it optional requires a link to the owner's decision.
+A new lesson also adds its line to [`plans/prompt-language.tsv`](../prompt-language.tsv), which says whether it was
+written from an English or a Ukrainian prompt.
 
 Owner readings and workflow decisions link one full GitHub comment URL (`#issuecomment-<ID>` or `#discussion_r<ID>`)
 with an explicit non-negated owner approval line naming the page and fingerprint (or workflow file and step). Because

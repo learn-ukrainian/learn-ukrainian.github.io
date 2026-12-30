@@ -1,0 +1,100 @@
+# From which prompt each text was written: en = an English prompt, uk = a Ukrainian prompt.
+# For our own comparison only: no page reads this file and no learner sees it.
+# A new text adds its own line, sorted by kind and slug, in the pull request that brings it.
+kind	slug	prompt_language	written	note
+a1	lesson-01	en	2026-12-25	en by the owner's word
+a1	lesson-02	en	2026-12-27	en by the owner's word
+a1	lesson-03	en	2026-12-27	en by the owner's word
+a1	lesson-04	en	2026-12-27	en by the owner's word
+a1	lesson-05	en	2026-12-27	en by the owner's word
+a1	lesson-06	en	2026-12-27	en by the owner's word
+a1	lesson-07	en	2026-12-27	en by the owner's word
+a1	lesson-08	en	2026-12-27	en by the owner's word
+a1	lesson-09	en	2026-12-27	en by the owner's word
+a1	lesson-10	en	2026-12-27	en by the owner's word
+a1	lesson-11	en		draft, pull request #14814
+a1	lesson-12	en		draft, pull request #14810
+a1	lesson-13	en		draft, pull request #14822
+a1	lesson-14	en		draft, pull request #14831
+a1	lesson-15	en		draft, pull request #14836
+a1	lesson-16	en		draft, pull request #14834
+a1	lesson-17	en		draft, pull request #14837
+a1	lesson-18	en		draft, pull request #14857
+a1	lesson-19	en		draft, pull request #14859
+a1	lesson-20	en		draft, pull request #14864
+a1	lesson-21	en		draft, pull request #14866
+a1	lesson-22	en		draft, pull request #14876
+a1	lesson-23	en		draft, pull request #14887
+a1	lesson-24	en		draft, pull request #14886
+a1	lesson-25	en		draft, pull request #14899
+a1	lesson-26	en		draft, pull request #14903
+a1	lesson-27	en		draft, pull request #14920
+a1	lesson-28	en		draft, pull request #14919
+a1	lesson-29	en		draft, pull request #14921
+history	baturyn-1708	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-lessons1 (2026-12-24): 985 English words, 0 Ukrainian
+history	budynok-slovo	en	2026-12-26	last stored order on the text before it came to main: cto-finish-slovo (2026-12-26): 790 English words, 1 Ukrainian; hidden page
+history	chornobyl-1986	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-h-chornobyl-1986 (2026-12-23): 645 English words, 2 Ukrainian
+history	dignity-2014	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+history	granite-1990	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+history	holodomor-testimony	en	2026-12-26	last stored order on the text before it came to main: cto-finish-holodomor (2026-12-26): 789 English words, 1 Ukrainian; hidden page
+history	khreshchennia-988	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+history	konotop-1659	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+history	kruty-1918	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-lessons1 (2026-12-24): 985 English words, 0 Ukrainian
+history	kyiv-1240	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+history	orange-2004	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+history	orsha-1514	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-histsection (2026-12-23): 668 English words, 0 Ukrainian
+history	pereiaslav-1654	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-lessons1 (2026-12-24): 985 English words, 0 Ukrainian
+history	rusalka-dnistrova-1837	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-lessons2 (2026-12-24): 1033 English words, 0 Ukrainian
+history	sich-1775	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-lessons2 (2026-12-24): 1033 English words, 0 Ukrainian
+history	sofia-walls	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+history	surgunlik-1944	en	2026-12-26	last stored order on the text before it came to main: surgunlik-14616-commit (2026-12-26): 640 English words, 86 Ukrainian; hidden page
+history	trypillia	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+history	vistula-1947	en	2026-12-26	last stored order on the text before it came to main: cto-finish-vistula (2026-12-26): 770 English words, 1 Ukrainian; hidden page
+life	anna-yaroslavna	en	2026-12-23	last stored order on the text before it came to main: cto-opus56-life-anna-f2 (2026-12-23): 523 English words, 2 Ukrainian
+life	bohdan-khmelnytskyi	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-batch6b (2026-12-24): 667 English words, 0 Ukrainian
+life	danylo-romanovych	en	2026-12-18	last stored order on the text before it came to main: c0c81-bio-danylo (2026-12-18): 959 English words, 29 Ukrainian
+life	demian-mnohohrishnyi	en	2026-12-26	last stored order on the text before it came to main: cto-finish-mnohohrishnyi (2026-12-26): 770 English words, 1 Ukrainian
+life	dmytro-vyshnevetskyi	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+life	hryhorii-kvitka-osnovianenko	en	2026-12-26	last stored order on the text before it came to main: kvitka2-records-2 (2026-12-26): 650 English words, 0 Ukrainian; hidden page
+life	hryhorii-skovoroda	en	2026-12-19	order of the text not found, order of its sources cto-opus56-src-hryhorii-skovoroda is English; en by the owner's word
+life	iov-boretskyi	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+life	ivan-bohun	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-batch6b (2026-12-24): 667 English words, 0 Ukrainian
+life	ivan-franko	en	2026-12-19	order not found; en by the owner's word
+life	ivan-kotliarevskyi	en	2026-12-26	order of the text not found, order of its sources cto-ny-src-kotliarevskyi is English; en by the owner's word; hidden page
+life	ivan-mazepa	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-batch7 (2026-12-24): 1004 English words, 3 Ukrainian
+life	ivan-samoilovych	en	2026-12-26	last stored order on the text before it came to main: cto-finish-samoilovych (2026-12-26): 770 English words, 1 Ukrainian
+life	ivan-sirko	en	2026-12-20	order not found; en by the owner's word
+life	ivan-skoropadskyi	en	2026-12-26	last stored order on the text before it came to main: cto-finish-skoropadskyi (2026-12-26): 770 English words, 1 Ukrainian
+life	ivan-vyhovskyi	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-batch6b (2026-12-24): 667 English words, 0 Ukrainian
+life	kost-hordiyenko	en	2026-12-20	order of the text not found, order of its sources cto-opus56-src-kost-hordiyenko is English; en by the owner's word
+life	kostiantyn-ostrozkyi	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+life	kostiantyn-vasyl-ostrozkyi	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+life	kryshtof-kosynskyi	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+life	lev-danylovych	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+life	marko-vovchok	en	2026-12-27	last stored order on the text before it came to main: cto-lifepub1 (2026-12-27): 671 English words, 4 Ukrainian
+life	meletii-smotrytskyi	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+life	monomakh	en	2026-12-23	last stored order on the text before it came to main: cto-opus56-olha-rich (2026-12-23): 654 English words, 2 Ukrainian
+life	mykhailo-chernihivskyi	en	2026-12-23	last stored order on the text before it came to main: cto-opus56-life-mykhailo-f2 (2026-12-23): 419 English words, 0 Ukrainian
+life	nataliya-kobrynska	en	2026-12-27	last stored order on the text before it came to main: cto-lifepub1 (2026-12-27): 671 English words, 4 Ukrainian
+life	nestor	en	2026-12-23	last stored order on the text before it came to main: cto-opus56-olha-rich (2026-12-23): 654 English words, 2 Ukrainian
+life	oleksa-dovbush	en	2026-12-25	last stored order on the text before it came to main: cto-neon-prowner (2026-12-25): 880 English words, 0 Ukrainian
+life	olena-stepaniv	en	2026-12-20	order not found; en by the owner's word
+life	olha-kyivska	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+life	ostafii-dashkevych	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+life	petro-doroshenko	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-batch7 (2026-12-24): 1004 English words, 3 Ukrainian
+life	petro-kalnyshevskyi	en	2026-12-25	last stored order on the text before it came to main: cto-neon-prowner (2026-12-25): 880 English words, 0 Ukrainian
+life	petro-mohyla	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+life	petro-sahaidachnyi	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+life	pylyp-orlyk	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-batch7 (2026-12-24): 1004 English words, 3 Ukrainian
+life	roksolana	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+life	roman-mstyslavych	en	2026-12-23	last stored order on the text before it came to main: cto-opus56-life-roman-f1 (2026-12-23): 521 English words, 2 Ukrainian
+life	semen-palii	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-lessons2 (2026-12-24): 1033 English words, 0 Ukrainian
+life	severyn-nalyvaiko	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-sourcegate2 (2026-12-24): 642 English words, 0 Ukrainian
+life	sviatoslav	en	2026-12-23	last stored order on the text before it came to main: cto-opus56-life-anna-f1 (2026-12-23): 524 English words, 2 Ukrainian
+life	vasyl-stus	en	2026-12-18	order not found; en by the owner's word
+life	viktoriia-amelina	en	2026-12-20	order not found; en by the owner's word
+life	volodymyr	en	2026-12-23	last stored order on the text before it came to main: cto-opus56-lines1 (2026-12-23): 792 English words, 2 Ukrainian
+life	yaroslav	en	2026-12-23	last stored order on the text before it came to main: cto-opus56-ownerpages1 (2026-12-23): 530 English words, 0 Ukrainian
+life	yurii-khmelnytskyi	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-batch7 (2026-12-24): 1004 English words, 3 Ukrainian
+life	yurii-lvovych	en	2026-12-23	last stored order on the text before it came to main: cto-opus56-life-yurii-f1 (2026-12-23): 522 English words, 2 Ukrainian
+life	yurii-nemyrych	en	2026-12-24	last stored order on the text before it came to main: cto-opus56-batch6b (2026-12-24): 667 English words, 0 Ukrainian
