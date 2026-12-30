@@ -13,27 +13,28 @@ This pack tells the writer how Ukrainian teachers introduce each point, and give
 - I read the podcast episodes (ULP, FMU) through the lesson notes in our corpus, and Anna Ohoiko sells those notes. Never copy a conversation or a table from them.
 - Under “How teachers introduce it”, order and tasks are what the page or the course does. A line that starts with *Picture idea* or **For our lesson** is my suggestion.
 - Names in the sentences are examples. The outline does not name the people of the course.
-- In the sentences and word tables, every word of two or more syllables carries a stress mark, checked in the exact inflected form used in the sentence, except the entry names after “under” and `вай-фай` (no dictionary stress).
+- In the sentences and word tables, every word of two or more syllables carries a stress mark checked through `verify_stresses` and ULIF paradigms, except the entry names after “under” and unresolved items (`вай-фай`, `прикордонниця`, marked `<!-- VERIFY -->`). Where a stress comes from a СУМ-20 override (`во́ду`, `пове́рнетеся`, `пове́рнемося`), preposition-shifted pronoun stress (`у ме́не`, `на те́бе`, Авраменко 6, § 102, p. 200), or a labelled trie fallback, “Take care” and “How this pack was checked” say so.
 
 ## Sources and short names
 
 | Short name | Source | Rights |
 | --- | --- | --- |
-| Standard | State Standard of Ukrainian as a foreign language, 2024, our text file `docs/l2-uk-en/UKRAINIAN-STATE-STANDARD-2024.txt` (announcements 251–252, reading 300, 310, 316–323, writing 348–352, 377, topics 521–526, 551, cases 615–627, 639–650, 680, future 718–719, requests 736–737) | public document |
+| Standard | State Standard of Ukrainian as a foreign language, 2024, our text file `docs/l2-uk-en/UKRAINIAN-STATE-STANDARD-2024.txt` (announcements 251–252, reading 300, 310, 316–323, writing 348–352, 377, topics 521–526, 551, cases 615–627, 639–650, 680, vocative 698–699, future 718–719, requests 736–737) | public document |
 | Жаркова 1, 4 | Жаркова, Я досліджую світ, class 1 (2024, part 2) and class 4 (2021, parts 1 and 2) | school textbook, method and facts |
 | Грущинська 2 | Грущинська, Я досліджую світ, class 2, 2019 | school textbook, method |
-| Большакова 2 | Большакова, Українська мова, class 2, 2019, part 2 | school textbook, method |
-| Морзе 2 | Морзе, Я досліджую світ, class 2, 2019 | school textbook, method |
 | Листопад 3 | Листопад, Математика, class 3, 2020, parts 1 and 2 | school textbook, method |
 | Пономарьова 4 | Пономарьова, Українська мова, class 4, 2021, part 1 | school textbook, method |
 | Кравцова 4 | Кравцова, Українська мова, class 4, 2021, part 1 | school textbook, method |
 | Захарійчук 4 | Захарійчук, Українська мова, class 4, 2021, part 1 | school textbook, method |
 | Щупак 5 | Щупак, Вступ до історії України та громадянської освіти, class 5, 2022 | school textbook, method |
+| Авраменко 6 | Авраменко, Тищенко, Українська мова, class 6, 2023 (§ 102 authored by Тищенко) | school textbook, method |
 | Літвінова 6 | Літвінова, Українська мова, class 6, 2023 | school textbook, method |
+| Тарасенкова 6 | Тарасенкова, Математика, class 6, 2023, part 1 | school textbook, facts |
 | Запотоцький 6 | Запотоцький, Географія, class 6, 2023 | school textbook, method |
-| Авраменко 7 | Авраменко, Українська мова, class 7, 2024 | school textbook, method |
+| Авраменко 7 | Авраменко, Тищенко, Українська мова, class 7, 2024 (§ 78 authored by Тищенко) | school textbook, method |
 | Гущина 7 | Гущина, Здоров'я, безпека та добробут, class 7, 2024 | school textbook, method |
 | Гільберг 8 | Гільберг, Географія, class 8, 2025 | school textbook, facts |
+| Бойко 9 | Бойко, Географія, class 9, 2026 | school textbook, facts |
 | Назаренко 10–11 | Назаренко, Мистецтво, classes 10–11, 2018 | school textbook, facts |
 | PodorozhiUA | Alla Nedashkivska and Olena Sivachenko, University of Alberta, <https://podorozhiua.com/course-map/> | CC BY-NC-ND 4.0: use whole and unchanged, with credit |
 | ULP, FMU | Ukrainian Lessons Podcast and Five-Minute Ukrainian, Anna Ohoiko | © Ukrainian Lessons, free to hear; link to it as Anna’s, put nothing from the paid notes on a page |
@@ -56,9 +57,9 @@ Podcast lengths come from the public Buzzsprout RSS feeds of ULP and FMU. Length
 
 ### 1. How teachers introduce it
 
-1. **Листопад 3, part 1, p. 113.** A real departure and arrival board stands at the top of the page (ВІДПРАВЛЕННЯ: Чернівці — 20:05, Запоріжжя — 20:12, Ворохта — 20:19; ПРИБУТТЯ: Хмельницький — 19:41, Дніпро — 20:16). The child reads the board first and answers questions about how many minutes remain and when a train arrives. *Typical task:* read a departure/arrival time from the board and calculate the journey time.
+1. **Листопад 3, part 1, p. 113.** A real departure and arrival board stands at the top of the page (ВІДПРАВЛЕННЯ: Чернівці — 20:05, Запоріжжя — 20:12, Ворохта — 20:19; ПРИБУТТЯ: Хмельницький — 19:41, Дніпро — 20:16). The child reads the board first and answers questions about how many minutes remain and when a train arrives. *Typical task:* read an arrival time from the board and, given the journey duration, calculate the departure time.
 2. **Літвінова 6, § 52, p. 247.** A short station dialogue about checking the departure board and wagon number comes first, followed by reading a real railway ticket to find the wagon, arrival time, price and included services. *Typical task:* inspect a railway ticket and answer four factual questions from it.
-3. **PodorozhiUA 21.5.** Six picture words come first (вокзал, каса, квиток, люкс, купе, плацкарт), then a real Ukrainian train ticket with abbreviations (відпр., приб.), then a listening dialogue at the ticket office. *Typical task:* listen to a passenger buying a ticket and fill in a short booking form (departure city, destination, date, time).
+3. **PodorozhiUA 21.5.** Opens with a weekend story; the ticket section then starts with six picture words (вокзал, каса, квиток, люкс, купе, плацкарт), followed by a real Ukrainian train ticket with abbreviations (відпр., приб.) and a listening dialogue at the ticket office. *Typical task:* listen to a passenger buying a ticket and fill in the destination, date and time on a short booking form (which already supplies `Харків`).
 4. **Standard, lines 310, 316–317, 736–737.** Reading a timetable (Розклад руху поїздів) and finding data on a ticket sit alongside the model request: Дайте, будь ласка, два квитки.
 
 **For our lesson:** show a clean departure board (Київ, Львів, Одеса, Харків) with times, tracks and platforms first, then a short ticket-office dialogue. *Picture idea:* a station screen with ВІДПРАВЛЕННЯ, ПОЇЗД, ЧАС, КОЛІЯ, ПЛАТФОРМА.
@@ -85,15 +86,15 @@ Podcast lengths come from the public Buzzsprout RSS feeds of ULP and FMU. Length
 | Сього́дні є затри́мка на два́дцять хвили́н. | B | Standard, line 252 |
 | Час відпра́влення — дев'я́та годи́на. | B | PodorozhiUA 21.5 |
 | Я хо́чу купи́ти квито́к туди́ й наза́д. | B | Standard, line 736 |
-| Мо́жна плати́ти ка́рткою? | B | ULP 1-31 / lesson 35 pattern |
-| Покажі́ть, будь ла́ска, ваш квито́к і чек. | B | Standard, lines 310, 470 |
+| Мо́жна плати́ти ка́рткою? | B | ULP 1-12 («Можна заплатити карткою?»); GRAC «платити карткою»; lesson 35 vocab |
+| Покажі́ть, будь ла́ска, ваш квито́к і чек. | B | Standard, lines 310, 736 |
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
 
 — До́брий день! Два квитки́ до Льво́ва на за́втра, будь ла́ска.  
 — До́брий день! На ра́нок чи на ве́чір?  
 — На ве́чір. Коли́ вируша́є по́їзд?  
-— О двана́дцятій но́чі, у купе́. Це сімсо́т гри́вень за оди́н квито́к.  
+— О деся́тій ве́чора, у купе́. Це сімсо́т гри́вень за оди́н квито́к.  
 — До́бре, беремо́. Мо́жна плати́ти ка́рткою?  
 — Так, звича́йно. Ось ва́ші квитки́.  
 
@@ -106,7 +107,7 @@ Podcast lengths come from the public Buzzsprout RSS feeds of ULP and FMU. Length
 — Цей авто́бус ї́де без переса́дки чи з переса́дкою?  
 — Без переса́дки.  
 
-**Take care:** Ready phrases used here: `до Львова`, `до Києва`, `з якої платформи`, `без пересадки`, `з пересадкою`, `о сьомій годині`, `о дванадцятій ночі` (genitive and instrumental patterns already met as chunks). All vocabulary is in lessons 1–84 (`туди` lesson 76, `назад` lesson 77, `дешевий` lesson 32). Keep sentence stresses exact: `о во́сьмій`, `два квитки́`, and `затри́мка` (ULIF allows dual stress `за́три́мка`).
+**Take care:** Ready phrases used here: `до Львова`, `до Києва`, `з якої платформи`, `без пересадки`, `з пересадкою`, `о сьомій годині`, `о десятій вечора` (genitive and instrumental patterns already met as chunks). All vocabulary is in lessons 1–84 (`туди` lesson 76, `назад` lesson 77, `дешевий` lesson 32). In Dialogue 1, `сімсот гривень` is an example fare for dialogue practice, not a current ticket price. Keep sentence stresses exact: `о во́сьмій`, `два квитки́`, and `затри́мка` (ULIF allows dual stress `за́три́мка`).
 
 ### 3. New words
 
@@ -129,12 +130,12 @@ Podcast lengths come from the public Buzzsprout RSS feeds of ULP and FMU. Length
 | відхо́дити |  | to depart (train, bus); to walk away | understand | ULIF ("walk away"); СУМ-20 (copy) ("depart") | ULIF |
 | переса́дка |  | change (of train, of bus) | understand | СУМ-20 (copy) | ULIF |
 
-**Doubtful:** `за́три́мка`: ULIF allows both stresses (`за́тримка` and `затри́мка`); the course word list keeps both marks. `до́рого` (adverb) differs in stress from `доро́го` (vocative of `доро́га`). `по́тяг` (train) differs from `потя́г` (past of `потягти`). `ко́лія` (railway track) differs from `колія́` (form of another word). `відхо́дити` (imperfective, to depart / walk away) differs in stress from `відходи́ти` (perfective, to finish walking). Teach `вирушати` (not `відправлятися`) for setting off, and `квиток` (never `білет`) for a ticket.
+**Doubtful:** `за́три́мка`: ULIF allows both stresses (`за́тримка` and `затри́мка`); the course word list keeps both marks. `до́рого` (adverb) differs in stress from `доро́го` (vocative of `доро́га`). `по́тяг` (train) differs from `потя́г` (past of `потягти`). `ко́лія` (railway track) differs from `колія́` (form of another word). `відхо́дити` (imperfective, to depart / walk away) differs in stress from `відходи́ти` (perfective, to finish walking). СУМ-20 (copy) defines `відправлятися` as «вирушати в дорогу, відходити, від'їжджати і т. ін. куди-небудь»; this course chooses `вирушати` as its main verb. For `білет`, СУМ-20 (copy) marks the ticket sense as dated («заст.»); teach `квиток` for a modern ticket.
 
 ### 4. What English speakers get wrong
 
 - **Two words for “train”.** Teacher: “`Поїзд` and `потяг` both mean train; you will hear both on the station board and in speech.”
-- **“Platform” vs “track”.** Ukrainian stations announce both `платформа` and `колія` (track number). Teacher: “Check the `колія` number on the board — one platform has two tracks.”
+- **“Platform” vs “track”.** Ukrainian stations announce both `платформа` and `колія` (track number). Teacher: “Check the `колія` number on the board — one platform can serve two tracks.”
 - **“Ticket to Lviv”.** Teacher: “Say `квиток до Львова`, not `в Львів` when buying a ticket at the desk.”
 - **Купе never changes.** Teacher: “`Купе` is neuter and keeps the same ending everywhere: `у купе`, `два купе`.”
 
@@ -155,8 +156,8 @@ Podcast lengths come from the public Buzzsprout RSS feeds of ULP and FMU. Length
 
 ### 6. One fact of Ukrainian life
 
-The first regular railway line on Ukrainian territory opened on **4 November 1861**, when the steam locomotive «Ярослав» ran from Перемишль to **Львів**, linking Galicia with the European railway network. Since 2002 Ukraine marks Railway Worker’s Day on 4 November each year.
-Source: <https://zaxid.net/pershiy_poyizd_do_lvova_n1529400>; <https://photomuseum.lviv.ua/4-lystopada-1861-roku-do-lvova-prybula-persha-zaliznytsya/>.
+The first passenger train on Ukrainian territory ran on **4 November 1861**, when the steam locomotive «Ярослав» arrived in **Львів** from Перемишль, linking Galicia with the European railway network. Since 2002 Ukraine marks Railway Worker’s Day on 4 November each year.
+Source: ZAXID.NET railway history (<https://zaxid.net/zaliznitseyu_lvivperemishl_n1373684/amp>).
 
 ## Lesson 85. On the train
 
@@ -167,7 +168,7 @@ Source: <https://zaxid.net/pershiy_poyizd_do_lvova_n1529400>; <https://photomuse
 1. **Standard, lines 251–252.** Short station and onboard announcements are presented as listening recognition models with slow, clear delivery: Прошу вийти з вагона. Поїзд зупинено на десять хвилин.
 2. **Літвінова 6, § 52, p. 247.** Opens with an exchange at the platform about the announced train and wagon number, then asks learners to read ticket details including paid onboard services (`білизна`, `чай`).
 3. **PodorozhiUA 21.5.** Teaches the layout of Ukrainian overnight trains (`люкс`, `купе`, `плацкарт`) and ticket abbreviations (`біл.` = білизна) through labelled pictures before listening to a passenger conversation.
-4. **Гущина 7, section p. 56 (printed p. 54).** Pair discussion on rules of behaviour at a station and on a journey: what to do if you get lost and how to look after your luggage.
+4. **Гущина 7, § 6, p. 54 (scan p. 56).** Pair discussion on rules of behaviour at a station and on a journey: what to do if you get lost and how to look after your belongings.
 
 **For our lesson:** a compartment sketch with upper and lower berths (`верхнє місце`, `нижнє місце`), luggage space, and the attendant’s visit. Short announcements come as listening-only strips. *Picture idea:* a cross-section of a four-berth Ukrainian `купе` showing numbers 1–4, a table with glasses of tea, and a suitcase under the lower seat.
 
@@ -192,7 +193,7 @@ Source: <https://zaxid.net/pershiy_poyizd_do_lvova_n1529400>; <https://photomuse
 | Ми сі́ли в по́їзд о во́сьмій годи́ні. | B | СУМ-20 (copy) «сідати» |
 | Сіда́йте, будь ла́ска, бі́ля вікна́! | B | Standard, line 724 |
 | Воді́й зупини́в авто́бус бі́ля вокза́лу. | B | ВТС «зупиняти» |
-| У пасажи́рки вели́ка валі́за й мале́нький бага́ж. | B | СУМ-20 (copy) «валіза», СУМ-20 «багаж» |
+| У пасажи́рки ті́льки одна́ валі́за. | B | СУМ-20 (copy) «валіза», «пасажир» |
 | У на́шому купе́ ти́хо й те́пло. | B | СУМ-20 (copy) «купе» |
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
@@ -230,14 +231,14 @@ Source: <https://zaxid.net/pershiy_poyizd_do_lvova_n1529400>; <https://photomuse
 | відчини́ти |  | to open (a door, a window) | use | СУМ-20 (copy), under відчиняти | ULIF |
 | зачини́ти |  | to close (a door, a window) | use | ВТС, under зачиняти | ULIF |
 | попроси́ти |  | to ask for | use | СУМ-20 (copy) | ULIF |
-| провідни́к | провідни́ця | train attendant | use | ULIF | ULIF |
+| провідни́к | провідни́ця | train attendant | use | СУМ-20 (copy) | ULIF |
 | зупини́ти |  | to stop (something) | understand | ВТС, under зупиняти | ULIF |
 | ве́рхній |  | upper | understand | СУМ-20 (copy) | ULIF |
 | ни́жній |  | lower | understand | СУМ-20 (copy) | ULIF |
 | по́стіль |  | bedding | understand | СУМ-20 (copy) | ULIF (dual: по́сті́ль) |
-| запі́знення |  | delay | understand | ВТС, under запізнюватися | ULIF |
+| запі́знення |  | lateness; delay (of a train) | understand | ВТС (запізнення → запізнитися → запізнюватися) | ULIF |
 
-**Doubtful:** `по́стіль`: ULIF and СУМ-20 (copy) allow two stresses (`по́сті́ль`); the course word list (`words.tsv`) chooses `по́стіль`. `зупиня́тися` in ВТС covers stopping; staying at a hotel is attested in GRAC (`зупинилися в готелі`) and СУМ-20 (copy) under `готель` ("що зупиняються в готелях"). `бага́ж` is singular only (uncountable), like English "luggage". `провідни́к` also means "guide" or "conductor (physics)"; on a train it is the carriage attendant.
+**Doubtful:** `по́стіль`: ULIF and СУМ-20 (copy) allow two stresses (`по́сті́ль`); the course word list (`words.tsv`) chooses `по́стіль`. `зупиня́тися` in ВТС covers stopping; staying at a hotel is attested in GRAC (`зупинилися в готелі`) and СУМ-20 (copy) under `готель` ("що зупиняються в готелях"). `бага́ж` is usually singular in this travel context (though ВЕСУМ also attests plural forms `багажі`, `багажів`). `провідни́к` in ULIF has only the short gloss `(супровідник; залізничник; керівник)`; СУМ-20 (copy) defines the railway carriage attendant specifically (and notes other senses such as "guide" or "conductor"). `запі́знення` in ВТС is defined as «Дія та її результат за знач. запізнитися» (→ `запізнюватися`), used here for train lateness/delay.
 
 ### 4. What English speakers get wrong
 
@@ -260,11 +261,11 @@ Source: <https://zaxid.net/pershiy_poyizd_do_lvova_n1529400>; <https://photomuse
 | Wikimedia Commons: `File:Uk-відчинити.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%B2%D1%96%D0%B4%D1%87%D0%B8%D0%BD%D0%B8%D1%82%D0%B8.ogg> | CC BY 3.0 us | 0:02 (1.8 s) |
 | Wikimedia Commons: `File:Uk-зачинити.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%B7%D0%B0%D1%87%D0%B8%D0%BD%D0%B8%D1%82%D0%B8.ogg> | CC BY 3.0 us | 0:02 (1.7 s) |
 
-There is no free audio of Ukrainian onboard train announcements; the course needs its own recording for the announcement lines.
+No matching recording of Ukrainian onboard train announcements was found in our ULP/FMU catalogue or Wikimedia Commons `File:Uk-*.ogg` searches; the course needs its own recording for the announcement lines.
 
 ### 6. One fact of Ukrainian life
 
-Ukrainian night trains have three main sleeping classes: **люкс** (two-berth compartment), **купе** (four-berth compartment with a door) and **плацкарт** (open-plan sleeping car). You can order bedding (**постіль**) and hot tea directly on your ticket or from the **провідник** / **провідниця**.
+Ukrainian night trains feature three sleeping classes illustrated in teaching materials: **люкс**, **купе** and **плацкарт**, and tickets can include paid onboard services such as bedding (**білизна** / **постіль**) and tea (**чай**). Exact berth counts and whether bedding or tea can be bought directly from every attendant depend on the specific train and operator and remain open for verification against Ukrzaliznytsia before promising them to learners.
 Source: PodorozhiUA 21.5 (<https://podorozhiua.com/21-5/>); Літвінова 6, p. 247.
 
 ## Lesson 86. At the airport
@@ -275,10 +276,10 @@ Source: PodorozhiUA 21.5 (<https://podorozhiua.com/21-5/>); Літвінова 6
 
 1. **ULP 3-81 and 3-82.** Lesson 81 opens with a dialogue between two neighbours on a plane flying to Kyiv; lesson 82 follows the passenger out of the airport into a taxi. Vocabulary comes from the scene first, then short questions.
 2. **Standard, lines 522–523.** Lists airport and border travel as one connected domain: `аеропорт (летовище); перетин кордону (митний контроль)`.
-3. **Жаркова 4, part 2, p. 115.** Introduces state borders and neighbouring countries by asking learners to locate Ukraine’s land borders on a map and talk about respecting borders and neighbours.
+3. **Жаркова 4, part 2, p. 115.** Introduces state borders and neighbouring countries by asking which countries share a land border with Ukraine, discussing respect for borders and neighbours, and examining a table of neighbouring countries’ state and folk symbols.
 4. **ULP 6-202.** Tells a real story of crossing the Polish–Ukrainian border, with five factual questions placed before listening (including how many hours the border crossing took).
 
-**For our lesson:** follow one traveller through four airport/border desks in order: check-in (`реєстрація`), passport control (`паспортний контроль`), customs (`митниця`), and boarding (`посадка`). *Picture idea:* four airport pictograms in a strip with Ukrainian signs underneath.
+**For our lesson:** distinguish the two border checks clearly — border/passport control (passports and travel purpose with a `прикордонник`) versus customs (`митниця`, checking goods and luggage) — alongside check-in (`реєстрація`) and boarding (`посадка`), without prescribing one universal sequence of desks because the order varies by airport and direction of travel. *Picture idea:* four airport/border pictograms with Ukrainian signs underneath.
 
 ### 2. Sentences and dialogues
 
@@ -292,9 +293,9 @@ Source: PodorozhiUA 21.5 (<https://podorozhiua.com/21-5/>); Літвінова 6
 | Куди́ ви летите́? — Я лечу́ в Кана́ду. | B | GRAC «літак летить» |
 | У вас є ві́за? — Ні, мені́ ві́за не тре́ба. | B | СУМ-20 (copy) «віза» |
 | У ме́не є па́спорт і квито́к на літа́к. | B | СУМ-20 (copy) «паспорт» |
-| Це ми́тний контро́ль. Покажі́ть па́спорт, будь ла́ска. | B | СУМ-20 (copy) «контроль», «паспорт» |
-| Прикордо́нник ди́виться мій па́спорт. | B | СУМ-20 (copy) «прикордонник» |
-| Прикордо́нниця пита́є про мету́ по́дорожі. | B | GRAC «мета поїздки» |
+| Це контро́ль на кордо́ні. Покажі́ть па́спорт, будь ла́ска. | B | СУМ-20 (copy) «контроль», «кордон», «паспорт» |
+| Прикордо́нник про́сить мій па́спорт. | B | СУМ-20 (copy) «прикордонник», «паспорт» |
+| Прикордо́нник пита́є про мету́ по́дорожі. | B | GRAC «мета поїздки» |
 | Яка́ мета́ ва́шої по́дорожі? — Відпочи́нок. | B | GRAC «мета поїздки» |
 | Відкри́йте, будь ла́ска, ва́шу валі́зу. | B | GRAC «відкрийте валізу» |
 | Дя́кую, мо́жна закри́ти валі́зу. | B | ВТС «закривати» |
@@ -312,7 +313,7 @@ Source: PodorozhiUA 21.5 (<https://podorozhiua.com/21-5/>); Літвінова 6
 — Я з Кана́ди.  
 — Яка́ мета́ по́дорожі?  
 — Я ї́ду на відпочи́нок і до дру́зів.  
-— Дя́кую. Мо́жна йти на ми́тний контро́ль.  
+— Дя́кую. Мо́жна йти да́лі.  
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
@@ -321,9 +322,9 @@ Source: PodorozhiUA 21.5 (<https://podorozhiua.com/21-5/>); Літвінова 6
 — А коли́ поса́дка?  
 — О двана́дцятій три́дцять.  
 — Дя́кую! А на ми́тниці тре́ба відкри́ти валі́зу?  
-— Ті́льки якщо́ попро́сить прикордо́нник.  
+— Ті́льки якщо́ попро́сять.  
 
-**Take care:** All vocabulary is in lessons 1–86 (`тривати` lesson 52, `зал` lesson 80). `вашої подорожі`, `до друзів`, `перетин кордону` are ready phrases. Note sentence stress: `у ме́не` (stress shifts onto the first syllable after a preposition) and neuter `старе́` (not `ста́ре`). `прикордо́нниця` is attested in VESUM as the feminine of `прикордо́нник`, though not yet entered in ULIF.
+**Take care:** All vocabulary is in lessons 1–86 (`тривати` lesson 52, `зал` lesson 80, `далі` lesson 40, `просити` lesson 79). `вашої подорожі`, `до друзів`, `перетин кордону` are ready phrases. Note sentence stress: `у ме́не` (stress shifts onto the first syllable after a preposition; Авраменко 6, § 102, p. 200) and neuter `старе́` (not `ста́ре`). The stress of the feminine noun `прикордонниця` remains open (attested in ВЕСУМ, but absent from ULIF, СУМ-20 and ВТС; `<!-- VERIFY -->`), so the sentences use `прикордо́нник`.
 
 ### 3. New words
 
@@ -335,26 +336,26 @@ Source: PodorozhiUA 21.5 (<https://podorozhiua.com/21-5/>); Літвінова 6
 | літа́к |  | plane | use | СУМ-20 (copy) | ULIF |
 | леті́ти |  | to fly (in a specific direction) | use | СУМ-20 (copy) | ULIF |
 | ві́за |  | visa | use | СУМ-20 (copy) | ULIF |
-| рейс |  | flight; scheduled trip | use | ULIF | ULIF |
+| рейс |  | flight; transport trip | use | СУМ-20 (copy) ("transport trip"); GRAC «рейс до Варшави» ("flight") | ULIF |
 | реєстра́ція |  | check-in; registration | use | СУМ-20 (copy), under реєструвати; GRAC «реєстрація на рейс» | ULIF |
 | контро́ль |  | control; check | use | СУМ-20 (copy) | ULIF |
-| ми́тниця |  | customs | use | ULIF | ULIF |
+| ми́тниця |  | customs | use | СУМ-20 (copy) | ULIF |
 | мета́ |  | purpose; goal | use | СУМ-20 (copy) | ULIF |
 | лето́вище |  | airport; airfield | understand | СУМ-20 (copy) ("airfield"); Standard ("airport") | ULIF |
 | ми́тний |  | customs (adjective) | understand | СУМ-20 (copy) | ULIF |
 | пере́тин |  | crossing | understand | СУМ-20 (copy), under перетинати; GRAC «перетин кордону» | ULIF |
-| прикордо́нник | прикордо́нниця | border guard | understand | СУМ-20 (copy) | ULIF |
+| прикордо́нник | прикордонниця <!-- VERIFY --> | border guard | understand | СУМ-20 (copy) (masc.); ВЕСУМ (fem. form) | ULIF (masc.); none for fem. <!-- VERIFY --> |
 | поса́дка |  | boarding | understand | ULIF | ULIF |
 | відкри́ти |  | to open (a suitcase, a bottle, an account; for a door: відчинити) | understand | СУМ-20 (copy), under відкривати | ULIF |
 | закри́ти |  | to close (a suitcase, eyes, an account; for a door: зачинити) | understand | ВТС, under закривати | ULIF |
 
-**Doubtful:** `реєстра́ція` in СУМ-20 (copy) defines general registration; airport check-in rests on GRAC (`реєстрація на рейс`). `лето́вище` is marked western/airfield in СУМ-20 (copy) and paired with `аеропорт` in the Standard (line 522). `відкрити` and `закрити` appear here for a suitcase at customs, contrasting directly with lesson 85’s `відчинити` / `зачинити` (doors and windows).
+**Doubtful:** `рейс` in ULIF has only the short gloss `(шлях транспорту)`; СУМ-20 (copy) defines a transport route/trip (including `чартерний рейс` by aircraft), and GRAC (`рейс до Варшави`) supports the airline-flight sense. `ми́тниця` in ULIF has only `(установа)`; СУМ-20 (copy) and ВТС define it as «Установа, що здійснює контроль за провезенням товарів через кордон і за їх оподаткуванням». `реєстра́ція` in СУМ-20 (copy) defines general registration; airport check-in rests on GRAC (`реєстрація на рейс`). `лето́вище` is marked western/airfield in СУМ-20 (copy) and paired with `аеропорт` in the Standard (line 522). `прикордонниця` is attested in ВЕСУМ, but has no dictionary entry or stress in ULIF, СУМ-20 or ВТС; its stress remains open (`<!-- VERIFY -->`). `відкрити` and `закрити` appear here for a suitcase at customs, contrasting directly with lesson 85’s `відчинити` / `зачинити` (doors and windows).
 
 ### 4. What English speakers get wrong
 
 - **Open a suitcase vs open a door.** Teacher: “At customs you hear `Відкрийте валізу`, because a suitcase has a lid or zip. For a door or window it is `Відчиніть`.”
-- **Flying one way now (`летіти`).** Teacher: “`Я лечу` has the consonant change `т → ч`, and `ми летимо, ви летите` — just like `іти` it is for one trip right now.”
-- **“At the airport” (`в аеропорту`).** Teacher: “Notice the ending `-у`: `в аеропорту́`, not `в аеропорті`.”
+- **Flying in one direction (`летіти`).** Teacher: “`Я лечу` has the consonant change `т → ч`, and `ми летимо, ви летите` — just like `іти` it is for one direction, including a planned trip (such as `У червні вони летять у Туреччину`).”
+- **“At the airport” (`в аеропорту`).** Teacher: “Teach the ULIF locative form `в аеропорту́` with `-у` (ВЕСУМ also attests `в аеропорті`, so present `-у` as the taught model without rejecting `-і`).”
 - **“Customs” is singular.** Teacher: “`Митниця` is one feminine noun (`на митниці`), not a plural.”
 
 ### 5. Free recordings
@@ -367,7 +368,7 @@ Source: PodorozhiUA 21.5 (<https://podorozhiua.com/21-5/>); Літвінова 6
 | Wikimedia Commons: `File:Uk-аеропорт.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%B0%D0%B5%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82.ogg> | CC BY 3.0 us | 0:02 (1.5 s) |
 | Wikimedia Commons: `File:Uk-паспорт.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%BF%D0%B0%D1%81%D0%BF%D0%BE%D1%80%D1%82.ogg> | CC BY 3.0 us | 0:02 (1.5 s) |
 | Wikimedia Commons: `File:Uk-кордон.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%BA%D0%BE%D1%80%D0%B4%D0%BE%D0%BD.ogg> | CC BY 3.0 us | 0:01 (1.5 s) |
-| Wikimedia Commons: `File:Uk-літак.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%BB%D1%96%D1%82%D0%B0%D0%BA.ogg> | CC BY 3.0 us | 0:01 (1.3 s) |
+| Wikimedia Commons: `File:Uk-літак.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%BB%D1%96%D1%82%D0%B0%D0%BA.ogg> | CC BY 3.0 us | 0:01 (1.1 s) |
 | Wikimedia Commons: `File:Uk-летіти.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%BB%D0%B5%D1%82%D1%96%D1%82%D0%B8.ogg> | CC BY 3.0 us | 0:02 (1.6 s) |
 | Wikimedia Commons: `File:Uk-віза.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%B2%D1%96%D0%B7%D0%B0.ogg> | CC BY 3.0 us | 0:01 (1.2 s) |
 | Wikimedia Commons: `File:Uk-митниця.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%BC%D0%B8%D1%82%D0%BD%D0%B8%D1%86%D1%8F.ogg> | CC BY 3.0 us | 0:02 (1.5 s) |
@@ -375,8 +376,8 @@ Source: PodorozhiUA 21.5 (<https://podorozhiua.com/21-5/>); Літвінова 6
 
 ### 6. One fact of Ukrainian life
 
-Ukraine’s civil airspace has been closed since **24 February 2022** because of Russia’s full-scale invasion, so airports such as **Бориспіль** near Kyiv do not run passenger flights. Travellers entering or leaving Ukraine cross the land border by train or bus through neighbouring European countries (Poland, Slovakia, Hungary, Romania or Moldova).
-Source: UkSATSE closure notice reported by Slovo i Dilo (<https://www.slovoidilo.ua/2022/02/24/novyna/suspilstvo/ukrayina-zakryla-povitryanyj-prostir-cyvilnyx-litakiv>); Гільберг 8, pp. 252–253 (Ukraine’s western land borders).
+Ukraine closed its civil airspace on **24 February 2022** because of Russia’s full-scale invasion; while civil airspace remains closed (status should be re-checked if conditions change), airports such as **Бориспіль** near Kyiv do not run passenger flights, and travellers entering or leaving Ukraine can cross the land border by train or bus through neighbouring European countries (Poland, Slovakia, Hungary, Romania or Moldova).
+Source: UkSATSE closure notice reported by Slovo i Dilo (24 February 2022, <https://www.slovoidilo.ua/2022/02/24/novyna/suspilstvo/ukrayina-zakryla-povitryanyj-prostir>); Гільберг 8, pp. 248–249 (scan pp. 252–253; Ukraine’s western land borders and transport links).
 
 ## Lesson 87. At the hotel
 
@@ -385,9 +386,9 @@ Source: UkSATSE closure notice reported by Slovo i Dilo (<https://www.slovoidilo
 ### 1. How teachers introduce it
 
 1. **PodorozhiUA 23.1.** Opens with nine labelled pictures (`одномісний номер`, `двомісний номер`, `ключі`, `холодильник`…), followed by a brief personal list of what amenities the learner wants, and then a two-card role-play choosing between two Carpathian hotels and checking in. *Typical task:* scan a hotel card and answer three factual questions before booking.
-2. **ULP 3-98.** A phone call booking a room in the Carpathians (`Бронювання кімнати в Карпатах`) comes first, followed by vocabulary on lodging and booking phrases.
+2. **ULP 3-98.** The publisher page lists accommodation vocabulary before the phone conversation (`Бронювання кімнати в Карпатах`); the audio/notes open with a short introduction, then the phone call booking a room, followed by future-tense notes and key vocabulary.
 3. **Літвінова 6, § 52, p. 247.** Uses a realistic travel email naming the train arrival time and hotel check-in hour (`Час заселення в готель — 14.00`).
-4. **Standard, lines 352, 377, 615–616, 698.** Names filling in a hotel registration form (`анкета в готелі`) as a core A1 writing task, gives `готель (готель, у готелі)` for the soft masculine paradigm, and models `Дівчино, напишіть на бланку свою адресу`.
+4. **Standard, lines 352, 377, 615–616, 698–699.** Names filling in a hotel registration form (`анкета в готелі`) as a core A1 writing task, gives `готель (готель, у готелі)` for the soft masculine paradigm, and models `Дівчино, напишіть на бланку свою адресу?`.
 
 **For our lesson:** a reception desk exchange first, then a real four-line hotel form (`Ім'я`, `Прізвище`, `Країна`, `Номер паспорта`, `Підпис`) for the learner to fill in. *Picture idea:* a clean hotel registration card beside a room key with a tag reading `304`.
 
@@ -411,8 +412,8 @@ Source: UkSATSE closure notice reported by Slovo i Dilo (<https://www.slovoidilo
 | Які́ по́слуги є в готе́лі? | B | СУМ-20 (copy) «послуга» |
 | Мо́жна залиши́ти бага́ж тут до ве́чора? | B | GRAC «залишити багаж» |
 | Я покла́ла па́спорт на стіл. | B | ULIF «покласти» |
-| Де тут сві́тло? — Ось бі́ля двере́й. | B | ULIF «світло» |
-| У кімна́ті є вели́ке вікно́ й сві́тло. | B | ULIF «світло» |
+| Де тут ключ? — Ось бі́ля двере́й. | B | ULIF «ключ» |
+| У кімна́ті є вели́ке вікно́ і бага́то сві́тла. | B | ULIF «світло»; GRAC «багато світла» |
 | Зали́ште, будь ла́ска, ключ в адміністра́тора. | B | ВТС «залишати» |
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
@@ -432,7 +433,7 @@ Source: UkSATSE closure notice reported by Slovo i Dilo (<https://www.slovoidilo
 — Із сьо́мої до деся́тої ра́нку.  
 — Чудо́во! Це ду́же комфо́ртний готе́ль.  
 
-**Take care:** All vocabulary is in lessons 1–87 (`вільний` lesson 56, `ключ` lesson 41, `десятий` lesson 51, `пароль` lesson 62). `вай-фай` has no dictionary stress or definition in ULIF/СУМ-20/ВТС (`<!-- VERIFY -->`) and is left unstressed in sentences. Note `хо́чемо` (never `хоче́мо`), dual stress `залиши́ти / зали́шити` (imperative `зали́ште`), and `на дві доби́`. `за добу`, `із вікна`, `до вечора`, `біля дверей`, `із гарним краєвидом` are ready phrases.
+**Take care:** All vocabulary is in lessons 1–87 (`вільний` lesson 56, `ключ` lesson 39, `десятий` lesson 51, `пароль` lesson 62). `вай-фай` has no dictionary stress or definition in ULIF/СУМ-20/ВТС (`<!-- VERIFY -->`) and is left unstressed in sentences. Note `хо́чемо` (never `хоче́мо`), dual stress `залиши́ти / зали́шити` (imperative `зали́ште`), and `на дві доби́`. `за добу`, `із вікна`, `до вечора`, `біля дверей`, `із гарним краєвидом`, `багато світла` are ready phrases.
 
 ### 3. New words
 
@@ -440,7 +441,7 @@ Source: UkSATSE closure notice reported by Slovo i Dilo (<https://www.slovoidilo
 | --- | --- | --- | --- | --- | --- |
 | готе́ль |  | hotel | use | СУМ-20 (copy) | ULIF |
 | забронюва́ти |  | to book | use | ВТС | ULIF |
-| запо́внити |  | to fill in | use | ВТС, under заповнювати; GRAC «заповнити бланк» | ULIF |
+| запо́внити |  | to fill in | use | GRAC «заповнити бланк» ("fill in a form"); ВТС excerpt under заповнювати ("fill space") | ULIF |
 | зупини́тися |  | to stop; to stay (at a hotel) | use | ВТС, under зупинятися; GRAC «зупинилися в готелі» | ULIF |
 | двомі́сний |  | for two people | use | ВТС | ULIF |
 | одномі́сний |  | for one person | use | СУМ-20 (copy) | ULIF |
@@ -455,14 +456,14 @@ Source: UkSATSE closure notice reported by Slovo i Dilo (<https://www.slovoidilo
 | комфо́ртний |  | comfortable | understand | СУМ-20 (copy), under комфорт | ULIF |
 | по́слуга |  | service | understand | СУМ-20 (copy) | ULIF |
 
-**Doubtful:** `вай-фай`: in VESUM and PULS, but neither ULIF, СУМ-20 nor ВТС lists its stress or definition (`<!-- VERIFY -->`; for reading recognition only). `зали́ши́ти`: ULIF permits both stresses (`зали́шити` and `залиши́ти`); the word list keeps both marks. `по́слуга` ("service") has stress on the first syllable; `послу́га` in СУМ-20 (copy) is an archaic word ("servitude, servant"). `заповнити` in ВТС (under `заповнювати`) defines filling space; filling in a form rests on GRAC (`заповнити бланк`). `адміністратор` in Official СУМ-20 defines a manager/administrator; hotel receptionist rests on GRAC (`адміністратор готелю`).
+**Doubtful:** `вай-фай`: in VESUM and PULS, but neither ULIF, СУМ-20 nor ВТС lists its stress or definition (`<!-- VERIFY -->`; for reading recognition only). `зали́ши́ти`: ULIF permits both stresses (`зали́шити` and `залиши́ти`); the word list keeps both marks. `по́слуга` ("service") has stress on the first syllable; `послу́га` in СУМ-20 (copy) is an archaic word ("servitude, servant"). For `заповнити`, the inspected ВТС excerpt under `заповнювати` covers filling space; filling in a form is attributed to GRAC (`заповнити бланк`). `адміністратор` in Official СУМ-20 defines a manager/administrator; hotel receptionist rests on GRAC (`адміністратор готелю`).
 
 ### 4. What English speakers get wrong
 
-- **“Room” in a hotel is `номер`, not `кімната`.** Teacher: “In a flat you have a `кімната`; in a hotel you book a `номер` (`одномісний номер`, `двомісний номер`).”
-- **“Night” vs `доба`.** Ukrainian hotel prices are often quoted `за добу` (per 24-hour stay/night). Teacher: “`Дві доби` means two nights (two 24-hour stays).”
-- **“Put” upright vs flat.** Teacher: “`Поставити` is for things that stand (`поставити валізу`); `покласти` is for things that lie flat (`покласти паспорт на стіл`).”
-- **“Leave” a place vs “leave” a thing.** Teacher: “`Залишити` is for leaving something behind (`залишити багаж`); leaving a place is `виїхати` or `піти`.”
+- **Usual hotel booking word: `номер`.** СУМ-20 (copy) defines `номер` as an individual room in a hotel («Окрема кімната в готелі»), and `кімната` also appears in booking contexts such as ULP 3-98 (`Бронювання кімнати в Карпатах`). Teacher: “Use `номер` as the usual hotel booking word (`одномісний номер`, `двомісний номер`).”
+- **“Night” vs `доба`.** ВТС defines `доба` as 24 hours (day and night), and Ukrainian hotel prices are often quoted `за добу`. Teacher: “Prices are often listed `за добу`, though actual check-in and check-out hours follow the hotel’s schedule rather than a full 24 hours.”
+- **“Put” in these examples (`поставити` vs `покласти`).** Teacher: “In these examples, use `поставити` for things set upright (`поставити валізу`) and `покласти` for things laid down (`покласти паспорт на стіл`).”
+- **“Leave” an object vs a place.** Teacher: “At A1 we teach `залишити` for leaving an object behind (`залишити багаж`, `залишити ключ`) and `виїхати` or `піти` for leaving a place, though in wider Ukrainian usage `залишити` can also take a place (GRAC «залишив місто»).”
 
 ### 5. Free recordings
 
@@ -481,8 +482,8 @@ Source: UkSATSE closure notice reported by Slovo i Dilo (<https://www.slovoidilo
 
 ### 6. One fact of Ukrainian life
 
-Hotel **«Жорж»** in central **Львів** is the oldest continuously operating hotel in Ukraine: a hotel opened on that site in **1811** (later named after its owner George Hoffmann), and the present Neo-Renaissance building opened in **1901**.
-Source: Lviv City Council (<https://city-adm.lviv.ua/news/culture/283363-hotelu-zhorzh-120-rokiv>); Center for Urban History of East Central Europe (<https://lia.lvivcenter.org/uk/objects/hotel-george/>).
+Hotel **«Жорж»** in central **Львів** is one of Lviv’s oldest hotels: the first inn on the site dates to **1793**, its replacement opened in **1811** (later named after its owner George Hoffmann), and the present building opened in **1901**.
+Source: Center for Urban History of East Central Europe (<https://lia.lvivcenter.org/uk/objects/mitskevycha-1/>).
 
 ## Lesson 88. I can come at five
 
@@ -490,8 +491,8 @@ Source: Lviv City Council (<https://city-adm.lviv.ua/news/culture/283363-hotelu-
 
 ### 1. How teachers introduce it
 
-1. **Авраменко 7, § 31, p. 71.** Places the three future forms side by side in a single paradigm table: perfective simple (`помию, помиєш…`) beside imperfective compound (`буду мити`) and synthetic (`митиму`). *Typical task:* form the future of a given verb and spot the false statement (“future verbs change by gender”).
-2. **ULP 3-96.** Opens with a dialogue about New Year plans at school (`я подумаю`, `зайди`), then contrasts `буду + imperfective` with the one-word perfective future in a small side-by-side table. *Typical task:* write the perfective future forms of ten common aspect pairs.
+1. **Авраменко 7, § 31, pp. 67–68 (scan pp. 70–71).** Places the three future forms side by side in a single paradigm table: perfective simple (`помию, помиєш…`) beside imperfective compound (`буду мити`) and synthetic (`митиму`). *Typical task:* form the future of a given verb and spot the false statement (“future verbs change by gender”).
+2. **ULP 3-96.** Opens with a short introduction (`Вступ`) before a dialogue about New Year celebrations at school (`я подумаю`, `зайдіть`), then contrasts future forms in a grammar table. *Typical task (described from `ulp-3-00-lesson-notes`, Bonus Exercises, Exercise 1; never copied):* write first-person singular imperfective and perfective future forms for ten aspect pairs.
 3. **PodorozhiUA 22.5.** Teaches perfective future directly through trip-planning phrases paired with pictures: `спланувати поїздку (я спланую)`, `купити квитки (я куплю квитки)`, `замовити готель (я замовлю готель)`.
 4. **Standard, lines 718–719.** Explicitly limits A1 perfective future to a small set of high-frequency forms: `зможу, скажете, прочитають`.
 
@@ -536,7 +537,7 @@ Source: Lviv City Council (<https://city-adm.lviv.ua/news/culture/283363-hotelu-
 — Дя́кую! А коли́ ви пове́рнетеся в Ки́їв?  
 — У п'я́тницю. Я обов'язко́во принесу́ докуме́нти.  
 
-**Take care:** All vocabulary is in lessons 1–88 (`домовитися` lesson 61, `документ` lesson 71). Note the stresses `о четве́ртій` (never `четверті́й`), `ви пове́рнетеся` vs `я поверну́ся`, and `на те́бе` (stress shifts onto the first syllable after a preposition). Do not introduce the synthetic imperfective future (`читатиму`) at A1.
+**Take care:** All vocabulary is in lessons 1–88 (`домовитися` lesson 61, `документ` lesson 71). Note the stresses `о четве́ртій` (never `четверті́й`), `ви пове́рнетеся` (corrected after СУМ-20; raw ULIF has `повернете́ся`) vs `я поверну́ся`, and `на те́бе` (stress shifts onto the first syllable after a preposition; Авраменко 6, § 102, p. 200). Do not introduce the synthetic imperfective future (`читатиму`) at A1.
 
 ### 3. New words
 
@@ -552,20 +553,20 @@ Source: Lviv City Council (<https://city-adm.lviv.ua/news/culture/283363-hotelu-
 | почека́ти | зачека́ти | to wait a little | use | СУМ-20 (copy) | ULIF |
 | поба́чити |  | to see | use | СУМ-20 (copy) | ULIF |
 | обов'язко́во |  | certainly; without fail | use | СУМ-20 (copy), under обов'язковий | ULIF |
-| пізні́ше |  | later | use | ВТС, under пізніший; СУМ-20 (copy), under пізній | ULIF |
+| пізні́ше |  | later | use | ВТС (пізніше → пізніший → пізній); СУМ-20 (copy), under пізній (adj. base) | ULIF |
 | переда́ти |  | to pass on; to hand over | understand | СУМ-20 (copy), under передавати | ULIF |
 | ви́рішити |  | to decide | understand | СУМ-20 (copy), under вирішувати | ULIF |
 | дізна́тися |  | to find out | understand | ВТС, under дізнаватися | ULIF |
 | одра́зу | відра́зу | at once | understand | СУМ-20 (copy), under відразу | ULIF |
 | спро́бувати |  | to try | understand | СУМ-20 (copy) | ULIF |
 
-**Doubtful:** `розпові́сти`: ULIF and СУМ-20 (copy) allow two stresses (`розпові́сти́`); the course word list (`words.tsv`) chooses `розпові́сти`. `пізні́ше` and `одра́зу` have only bare headwords in СУМ-20 (copy); the definitions stand under `пізній` (via ВТС `пізніший`) and `відразу`. `взяти` / `узяти` and `одразу` / `відразу` follow euphony: `взяти` after a vowel, `узяти` after a consonant or pause.
+**Doubtful:** `розпові́сти`: ULIF and СУМ-20 (copy) allow two stresses (`розпові́сти́`); the course word list (`words.tsv`) chooses `розпові́сти`. For `пізні́ше`, ВТС defines `пізніше` as «Присл. до пізніший» and `пізніший` as «Вищ. ст. до пізній», while СУМ-20 (copy) defines the base adjective `пізній` (the adverbial sense "later" follows from that chain and context, rather than being defined directly under `пізній`). `одра́зу` redirects to `відразу` in СУМ-20 (copy). `взяти` / `узяти` and `одразу` / `відразу` are euphony variants; speakers often prefer `взяти` after a vowel and `узяти` after a consonant or pause, though the preference is not absolute (compare `Я взяв` in lesson 91).
 
 ### 4. What English speakers get wrong
 
 - **Adding `буду` to a perfective verb.** Teacher: “Never say `буду прочитати` or `буду змогти`. Finished verbs make the future in one word: `прочитаю`, `зможу`.”
 - **Reading `прочитаю` as present tense.** Because the endings look like present-tense endings, beginners translate `я напишу` as “I write”. Teacher: “A finished verb has no present tense — those endings always point to the future.”
-- **Stem changes in `могти → зможу`, `сказати → скажу`, `взяти → візьму`.** Teacher: “Learn `я зможу`, `я скажу`, `я візьму` as whole sound patterns first.”
+- **Stem changes in `змогти → зможу` (beside `могти → можу`), `сказати → скажу`, `взяти → візьму`.** Teacher: “Learn `я зможу`, `я скажу`, `я візьму` as whole sound patterns first.”
 
 ### 5. Free recordings
 
@@ -583,8 +584,8 @@ Source: Lviv City Council (<https://city-adm.lviv.ua/news/culture/283363-hotelu-
 
 ### 6. One fact of Ukrainian life
 
-All of Ukraine uses one time zone — **київський час** (UTC+2 in winter, UTC+3 in summer) — and railway and bus timetables always write the **24-hour clock** (`17:00`, never `5 PM`), even when people say `о п'ятій вечора` in speech. Although Parliament passed a bill in July 2024 to end seasonal clock changes, it was not signed into law, so clocks still move under the 1996 Cabinet resolution.
-Source: Cabinet of Ministers of Ukraine Resolution № 509 (13 May 1996), reported by Suspilne (<https://suspilne.media/>) and Tribun (<https://tribun.com.ua/>); Листопад 3, part 1, p. 113 (24-hour train board).
+All of Ukraine uses one time zone — **київський час** (UTC+2 in winter, UTC+3 in summer) — and the railway departure and arrival board on p. 113 of Листопад 3 uses the **24-hour clock** (`20:05`, `20:12`), even when people say `о п'ятій вечора` in speech. As documented by the Ministry of Economy, Ukraine’s timekeeping and seasonal clock changes remain governed by Cabinet of Ministers Resolution № 509 (13 May 1996); the July 2024 parliamentary bill to end seasonal clock changes had not been signed into law (current legal status should be re-checked if legislation changes).
+Source: Ministry of Economy of Ukraine (<https://me.gov.ua/News/Print/d9a8e60f-9c0e-476c-8237-0363f099a528?lang=uk-UA>, confirming Kyiv time and Resolution № 509 of 13 May 1996); Tribun (<https://tribun.com.ua/>); Листопад 3, part 1, p. 113 (24-hour train board).
 
 ## Lesson 89. I'm going to Spain
 
@@ -592,7 +593,7 @@ Source: Cabinet of Ministers of Ukraine Resolution № 509 (13 May 1996), report
 
 ### 1. How teachers introduce it
 
-1. **Грущинська 2, pp. 83 and 86.** Page 83 teaches the four compass points (`північ`, `південь`, `захід`, `схід`) from where the sun rises and sets, then asks which classroom windows face each direction. Page 86 introduces the six continents and explains that Eurasia holds two parts of the world: `Європа` and `Азія`.
+1. **Грущинська 2, pp. 82–83 and 86.** Pages 82–83 teach the four compass points (`північ`, `південь`, `захід`, `схід`) from where the sun rises and sets, then ask which classroom windows face each direction. Page 86 introduces the six continents (`материки`: Євразія, Африка, Північна Америка, Південна Америка, Австралія, Антарктида) and explains that Eurasia holds two parts of the world: `Європа` and `Азія`.
 2. **Жаркова 4, part 1, pp. 85–87.** Shows continents and oceans on a physical map of the hemispheres first, then asks pupils to locate each continent and ocean on the map.
 3. **PodorozhiUA 3.1 and 21.3.** Meeting 3.1 puts numbered countries on a world map (`Україна`, `Польща`, `Італія`, `Франція`, `Канада`, `Німеччина`) and asks learners to make two lists: countries visited and countries to visit. Meeting 21.3 contrasts `де` (locative) with `куди` (accusative) inside a phone call.
 4. **Standard, lines 525, 619–620, 625–627.** Names parts of the world (`назви частин світу`) and explicitly pairs accusative and locative for `-а` and `-ія` geographical names: `Україна (Україну, в Україні)`, `Європа (Європу, у Європі)`, `Іспанія (Іспанію, в Іспанії)`.
@@ -606,8 +607,8 @@ Source: Cabinet of Ministers of Ukraine Resolution № 509 (13 May 1996), report
 | Я був в Іта́лії. | B | outline; GRAC «був в Італії» |
 | Вона́ ї́де в Іспа́нію. | B | outline; Standard, line 627; GRAC «їде в Іспанію» |
 | Украї́на — вели́ка краї́на в Євро́пі. | B | Standard, line 620 |
-| У сві́ті шість части́н сві́ту. | B | Грущинська 2, p. 86; ULIF «світ» |
-| Євро́па, А́зія, А́фрика, Аме́рика, Австра́лія і Антаркти́да — це части́ни сві́ту. | B | Грущинська 2, p. 86 |
+| У сві́ті шість части́н сві́ту. | B | Тарасенкова 6, part 1, p. 182; Грущинська 2, p. 86; ULIF «світ» |
+| Євро́па, А́зія, А́фрика, Аме́рика, Австра́лія і Антаркти́да — це части́ни сві́ту. | B | Тарасенкова 6, part 1, p. 182; Грущинська 2, p. 86 |
 | Львів — на за́ході Украї́ни. | B | GRAC «на заході України» |
 | Оде́са — на пі́вдні Украї́ни. | B | GRAC «на півдні України» |
 | Ха́рків — на схо́ді, а Черні́гів — на пі́вночі. | B | Грущинська 2, p. 83 |
@@ -615,32 +616,32 @@ Source: Cabinet of Ministers of Ukraine Resolution № 509 (13 May 1996), report
 | У че́рвні вони́ летя́ть у Туре́ччину. | B | Standard, line 619 pattern |
 | Мій брат живе́ в Япо́нії. | B | Standard, line 627 pattern |
 | Я мрі́ю пої́хати в Япо́нію. | B | Standard, line 627 pattern |
-| Австра́лія — це і краї́на, і вели́кий о́стрів. | B | Жаркова 4, part 1, p. 85 |
-| Між Євро́пою і Аме́рикою є океа́н. | B | Жаркова 4, part 1, p. 87 (see Take care) |
-| У Фра́нції й в Іта́лії ду́же ціка́во. | B | Standard, line 627 pattern |
+| Австра́лія — це і краї́на, і части́на сві́ту. | B | Бойко 9, pp. 298–299; Тарасенкова 6, part 1, p. 182 |
+| Між Євро́пою і Аме́рикою є океа́н. | B | Жаркова 4, part 1, p. 87; GRAC «Між Європою і Америкою»; Правопис 2019, § 24.4 (see Take care) |
+| У Фра́нції та в Іта́лії ду́же ціка́во. | B | Standard, line 627 pattern; Правопис 2019, § 24.4 |
 | Куди́ ти лети́ш у ли́пні? — В А́нглію! | B | Standard, line 627 pattern |
 | Ми вже були́ в По́льщі й Німе́ччині. | B | PodorozhiUA 3.1 |
 | За́втра я ї́ду в Украї́ну! | B | Standard, line 619 |
-| Антаркти́да — ду́же холо́дна части́на сві́ту. | B | Грущинська 2, p. 86 |
+| Антаркти́да — ду́же холо́дна части́на сві́ту. | B | Жаркова 4, part 2, p. 19; Тарасенкова 6, part 1, p. 182 |
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
 
 — Приві́т! Куди́ ти ї́деш у се́рпні?  
 — В Іспа́нію! Я ще ніко́ли там не була́.  
 — Чудо́во! А де ти була́ мину́лого лі́та?  
-— В Іта́лії й у Фра́нції. Мені́ ду́же сподо́балося!  
+— В Іта́лії та у Фра́нції. Мені́ ду́же сподо́балося!  
 — А куди́ ти мрі́єш пої́хати по́тім?  
 — У Япо́нію або́ в Австра́лію!  
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
-— Скажі́ть, будь ла́ска, де це мі́сто — на пі́вночі чи на пі́вдні Украї́ни?  
-— На за́ході! Це Іва́но-Франкі́вськ.  
+— Скажі́ть, будь ла́ска, де Іва́но-Франкі́вськ — на пі́вночі чи на пі́вдні Украї́ни?  
+— На за́ході!  
 — А Оде́са?  
 — Оде́са на пі́вдні, бі́ля мо́ря.  
 — Дя́кую! Я хо́чу поба́чити й за́хід, і пі́вдень.  
 
-**Take care:** `Між Європою і Америкою` uses instrumental (not yet taught systematically; in learner exercises prefer `На карті є великий океан` or `Я бачив океан`). Remember euphony before `Я, Ю, Є, Ї, Й`: write `і Японію`, `і Європу`, `і Антарктида`, never `й` before `я/є` (Правопис 2019, § 24). Also note that `в` vs `у` before `Італія`/`Іспанія` is `в Італії`, `в Іспанію`, while before `Європа` it is `в Європі` or `у Європі` (Standard line 620 writes `у Європі`). Note `у північ` / `на півночі`: vowel alternation `і → о` in `пі́вніч → на пі́вночі` (and `пі́вдень → на пі́вдні`, `за́хід → на за́ході`, `схід → на схо́ді`). Note that `біля моря` is a ready phrase.
+**Take care:** `Між Європою і Америкою` uses instrumental (not yet taught systematically; in learner exercises prefer `На карті є великий океан` or `Я бачив океан`; `і` follows `Європою` under Правопис 2019 § 24.4 because the word ends in `ю`, and GRAC attests `Між Європою і Америкою`). Remember Правопис 2019 § 24 euphony: use `і` before words starting with `й, є, ї, ю, я` (`і Японію`, `і Європу`, § 24.3.2), and use `і` or `та` after `й, я, ю, є, ї` (`Між Євро́пою і Аме́рикою`, `У Фра́нції та в Іта́лії`, `В Іта́лії та у Фра́нції`, § 24.4). Also note that `в` vs `у` before `Італія`/`Іспанія` is `в Італії`, `в Іспанію`, while before `Європа` it is `в Європі` or `у Європі` (Standard line 620 writes `у Європі`). For compass-point stems, vowel alternation `і → о` applies to `пі́вніч → на пі́вночі`, `за́хід → на за́ході`, `схід → на схо́ді`, while `пі́вдень → на пі́вдні` loses `е` and retains `і`. For the time contrast ("at midnight"), use the adverb `опі́вночі` (СУМ-20 copy: «Серед ночі, о дванадцятій чи близько дванадцятої години ночі»). Note that `біля моря` is a ready phrase.
 
 ### 3. New words
 
@@ -664,12 +665,12 @@ Source: Cabinet of Ministers of Ukraine Resolution № 509 (13 May 1996), report
 | о́стрів |  | island | understand | СУМ-20 (copy) | ULIF |
 | океа́н |  | ocean | understand | СУМ-20 (copy) | ULIF |
 
-**Doubtful:** `за́хід` ("west") has first-syllable stress; ULIF lists a dual `за́хі́д` for another homonym ("measure/event; setting of the sun"). `пі́вніч` means both "north" and "midnight", and `пі́вдень` both "south" and "midday" (both in ULIF); explain that context (`на півночі` vs `о півночі`) makes them clear. Notice the spelling change in `на пі́вночі`, `на пі́вдні`, `на за́ході`, `на схо́ді`.
+**Doubtful:** `за́хід` ("west") has first-syllable stress; ULIF lists a dual `за́хі́д` for another homonym ("measure/event; setting of the sun"). `пі́вніч` means both "north" and "midnight", and `пі́вдень` both "south" and "midday" (both in ULIF); explain that context (`на пі́вночі` vs the adverb `опі́вночі`, СУМ-20 copy) makes them clear. Notice the stem changes in `на пі́вночі`, `на за́ході`, `на схо́ді` (`і → о`) and `на пі́вдні` (fleeting `е`).
 
 ### 4. What English speakers get wrong
 
 - **`-ія` changes to `-ію` (where to) and `-ії` (where).** Teacher: “`Іспанія` loses `-я`: `в Іспанію` (moving there), `в Іспанії` (already there). The same rule works for `Італія`, `Англія`, `Франція`, `Австралія`, `Японія`, `Азія`.”
-- **Compass points take `на`, not `в`.** Teacher: “Say `на заході`, `на півдні`, `на півночі`, `на сході` — always `на` with directions.”
+- **Compass points take `на`, not `в`.** Teacher: “In these four regional expressions, use `на`: `на заході`, `на півдні`, `на півночі`, `на сході`.”
 - **Capital letters.** Unlike English, compass points are lowercase unless they start a sentence: `на заході України`, not `на Заході України` (except in fixed regional names).
 - **One word for two things.** Teacher: “`Південь` is both south and noon; `північ` is both north and midnight. Listen to the preposition: `на півдні` = in the south.”
 
@@ -686,7 +687,7 @@ Source: Cabinet of Ministers of Ukraine Resolution № 509 (13 May 1996), report
 | Wikimedia Commons: `File:Uk-захід.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%B7%D0%B0%D1%85%D1%96%D0%B4.ogg> | CC BY 3.0 us | 0:01 (1.3 s) |
 | Wikimedia Commons: `File:Uk-схід.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D1%81%D1%85%D1%96%D0%B4.ogg> | CC BY 3.0 us | 0:01 (1.2 s) |
 
-Wikimedia Commons has no `File:Uk-*.ogg` for the continent and country names of this lesson (`Європа`, `Іспанія`, `Італія`, etc.); record them with the lesson audio.
+Wikimedia Commons `File:Uk-*.ogg` searches returned no recordings for the continent and country names of this lesson (`Європа`, `Іспанія`, `Італія`, etc.); record them with the lesson audio.
 
 ### 6. One fact of Ukrainian life
 
@@ -701,7 +702,7 @@ Source: Carpathian Biosphere Reserve (<https://kbz.in.ua/>); Rakhiv local travel
 
 1. **Літвінова 6, § 42, p. 201.** Opens with a short shop dialogue full of noun–adjective pairs (`оригінальний подарунок`, `цікаві комікси`, `чудову пораду`), asks learners to pull out each adjective with its noun and identify gender, number and case, and only then gives the declension table.
 2. **Пономарьова 4, part 1, p. 66.** An investigation task: the pupil marks the noun case in paired phrases, marks the adjective ending, notices that the adjective follows the noun’s case, and checks against the rule box.
-3. **Жаркова 1, part 2, p. 85.** Introduces historical landmarks of Ukraine (`Пам'ятки старовини України та рідного краю`) through photos and short captions of historic sites across the country.
+3. **Жаркова 1, part 2, p. 82 (scan p. 85).** Introduces historical landmarks of Ukraine (`Пам'ятки старовини України та рідного краю`) through photos and short captions of historic sites across the country.
 4. **Standard, lines 526, 639–650, 680.** Lists tourist sights (`туристичні принади`) and gives the accusative adjective model: `Віра читає цікаву книжку`.
 
 **For our lesson:** show four photos of Ukrainian sights with captions (`старий замок`, `гарна церква`, `велике озеро`, `старі будинки`), then put `Ми бачили…` in front of all four so the learner sees at once that only the feminine changes (`гарна церква → гарну церкву`). *Picture idea:* a travel photo album page with four captions under `Що ми бачили?`.
@@ -714,7 +715,7 @@ Source: Carpathian Biosphere Reserve (<https://kbz.in.ua/>); Rakhiv local travel
 | Учо́ра ми відві́дали істори́чний музе́й. | B | GRAC «відвідали музей» |
 | Вони́ ба́чили висо́ку ве́жу й стару́ форте́цю. | B | GRAC «стара фортеця» |
 | Я хо́чу поба́чити прекра́сний пала́ц у Ки́єві. | B | СУМ-20 (copy) «палац», «прекрасний» |
-| Тури́сти огля́нули га́рну архітекту́ру Льво́ва. | B | GRAC «гарна архітектура» |
+| Тури́сти огля́нули стари́й пала́ц. | B | GRAC «оглянули палац» |
 | Я купи́ла ма́мі мале́нький сувені́р. | B | GRAC «купити сувенір» |
 | Ми ба́чили відо́мий па́м'ятник Шевче́нку. | B | СУМ-20 (copy) «пам'ятник» |
 | Гід розпові́в ціка́ву леге́нду про за́мок. | B | ULIF «легенда»; СУМ-20 (copy) «гід» |
@@ -742,18 +743,18 @@ Source: Carpathian Biosphere Reserve (<https://kbz.in.ua/>); Rakhiv local travel
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
 — Що ти ба́чила в Кам'янці́-Поді́льському?  
-— Я огля́нула стару́ форте́цю й істори́чний центр.  
+— Я огля́нула стару́ форте́цю та істори́чний центр.  
 — Там га́рна архітекту́ра?  
 — Ду́же! Ми ба́чили вели́кий пала́ц і ціка́ву ви́ставку в музе́ї.  
 — Я теж хо́чу відві́дати це мі́сто!  
 
-**Take care:** All vocabulary is in lessons 1–90 (`турист` lesson 75, `відомий` lesson 75, `фотографувати` lesson 56). `історичних пам'яток` is a genitive plural chunk (for simpler A1 drills use singular `Це цікава історична пам'ятка`). Note `у ме́не` (stress on first syllable after a preposition).
+**Take care:** All vocabulary is in lessons 1–90 (`турист` lesson 75, `відомий` lesson 75, `фотографувати` lesson 56). `історичних пам'яток` is a genitive plural chunk (for simpler A1 drills use singular `Це цікава історична пам'ятка`). Note `у ме́не` (stress shifts onto the first syllable after a preposition; Авраменко 6, § 102, p. 200).
 
 ### 3. New words
 
 | Word | Also | English | Use or understand | Meaning checked in | Stress checked in |
 | --- | --- | --- | --- | --- | --- |
-| за́мок |  | castle | use | ULIF | ULIF |
+| за́мок |  | castle | use | ВТС | ULIF |
 | па́м'ятник |  | monument | use | СУМ-20 (copy) | ULIF |
 | пала́ц |  | palace | use | СУМ-20 (copy) | ULIF |
 | сувені́р |  | souvenir | use | СУМ-20 (copy) | ULIF |
@@ -766,15 +767,15 @@ Source: Carpathian Biosphere Reserve (<https://kbz.in.ua/>); Rakhiv local travel
 | па́м'ятка |  | place of interest; monument | understand | СУМ-20 (copy) | ULIF |
 | форте́ця |  | fortress | understand | СУМ-20 (copy) | ULIF |
 | огля́нути |  | to look round; to examine | understand | СУМ-20 (copy), under оглядати | ULIF |
-| леге́нда |  | legend | understand | ULIF | ULIF |
+| леге́нда |  | legend | understand | СУМ-20 (copy) | ULIF |
 | вра́ження |  | impression | understand | ULIF | ULIF |
 | архітекту́ра |  | architecture | understand | СУМ-20 | ULIF |
 
-**Doubtful:** `за́мок` ("castle") has first-syllable stress; `замо́к` is "lock" (both in ULIF). `па́м'ятник` is a statue or memorial structure; `па́м'ятка` is a historic site, cultural monument or landmark (both in СУМ-20 copy; also beware `пам'ятка́`, the feminine form of the adjective `пам'яткий`).
+**Doubtful:** `за́мок` ("castle") has first-syllable stress; `замо́к` is "lock" (both in ULIF for stress; ULIF gives only `(будівля)` for `за́мок`, so the castle definition «Укріплене житло феодала доби середньовіччя» comes from ВТС). `леге́нда` in ULIF has only `(оповідання)`, so the folk-legend definition comes from СУМ-20 (copy). `па́м'ятник` is a statue or memorial structure; `па́м'ятка` is a historic site, cultural monument or landmark (both in СУМ-20 copy; also beware `пам'ятка́`, the feminine form of the adjective `пам'яткий`).
 
 ### 4. What English speakers get wrong
 
-- **Changing masculine or neuter objects.** Teacher: “For things, only feminine changes in the accusative: `гарна церква → гарну церкву`, `синя вежа → синю вежу`. `Старий замок` and `велике озеро` stay as they are.”
+- **Changing masculine or neuter objects.** Teacher: “For **inanimate singular** objects, only feminine changes in the accusative: `гарна церква → гарну церкву`, `синя вежа → синю вежу`. Inanimate masculine singular (`старий замок`) and neuter singular (`велике озеро`) stay unchanged (Пономарьова 4, p. 66 notes that masculine accusative matches either nominative or genitive depending on animacy).”
 - **Forgetting to change the adjective with the noun.** Teacher: “Both words move together: `стару фортецю`, not `стара фортецю`.”
 - **`За́мок` vs `замо́к`.** Teacher: “Stress the first syllable for a castle (`старий за́мок`); the second syllable is a door lock (`замо́к`).”
 - **`Пам'ятник` vs `пам'ятка`.** Teacher: “A statue is `пам'ятник`; a historic church or castle is `пам'ятка`.”
@@ -799,8 +800,8 @@ Note: listen to `File:Uk-замок.ogg` before using it, to confirm it says `з
 
 ### 6. One fact of Ukrainian life
 
-The 14th-century **Замок Любарта** (Луцький замок) in Lutsk is one of the best-preserved medieval castles in Ukraine, and its Entrance Tower (**В'їзна вежа**) appears on the back of Ukraine’s **200-hryvnia banknote**. Visitors often take a photo holding a 200-hryvnia note up in front of the real tower.
-Source: Назаренко 10–11, p. 197 (history of the 14th-century castle of Prince Liubart); National Bank of Ukraine 200-hryvnia banknote design (<https://bank.gov.ua/>).
+The 14th-century **Замок Любарта** (Луцький замок) in Lutsk was the largest castle in Volhynia, and its Entrance Tower (**В'їзна вежа**) appears on the back of Ukraine’s **200-hryvnia banknote**. Visitors often take a photo holding a 200-hryvnia note up in front of the real tower.
+Source: Назаренко 10–11, p. 197 (scan p. 198; history of the 14th-century castle of Prince Liubart); Lutsk City Council (<https://www.lutskrada.gov.ua/pages/worth-seeing>); National Bank of Ukraine 200-hryvnia banknote design (<https://bank.gov.ua/>).
 
 ## Lesson 91. Mountains and sea
 
@@ -809,8 +810,8 @@ Source: Назаренко 10–11, p. 197 (history of the 14th-century castle o
 ### 1. How teachers introduce it
 
 1. **Жаркова 4, part 2, pp. 27–31.** Introduces Ukraine’s water bodies (oceans, seas, rivers, lakes) with map questions first, then short descriptions of real Ukrainian lakes (`Ялпуг`, `Світязь`, `Синевир`) and the Black and Azov Seas. *Typical task:* locate rivers, lakes and seas on a physical map of Ukraine.
-2. **Запотоцький 6, § 41, p. 203.** Explains rivers and lakes from landscape pictures — starting with mountain streams and following water down to the sea.
-3. **Кравцова 4, part 1, p. 48.** Contrasts locative phrases (`де? на чому? в чому?`) using nature and place words so pupils notice endings (`-і`, `-у`, `-ю`, plural `-ах`).
+2. **Запотоцький 6, § 41, pp. 200–201 (rivers) and § 43, pp. 211–212 (lakes) (scan pp. 202–203, 213–214).** Explains rivers and lakes from landscape diagrams and Ukrainian examples (`Дніпро`, `Світязь`, `Бребенескул`), starting from mountain streams down to the mouth.
+3. **Кравцова 4, part 1, pp. 48 and 59.** Page 48 contrasts dative singular (`кому? чому?`) and locative singular (`(на/у) кому? (на/у) чому?`) endings (`-і`, `-у`, `-ові`) using an Euler–Venn diagram; p. 59 introduces plural locative endings `-ах`, `-ях`.
 4. **Standard, lines 551, 616.** Names the five core natural features (`ліс, озеро, річка, гори, море`) and explicitly includes the irregular locative `край (край, на краю / у краї)`.
 
 **For our lesson:** one panoramic Ukrainian landscape (mountains, lake, forest, river, field, sky) with labels, then four short place phrases under photos: `у горах`, `у лісі`, `на березі річки`, `на краю лісу`. *Picture idea:* a Carpathian hiking scene with a tent, campfire, backpack and mountain lake.
@@ -835,7 +836,7 @@ Source: Назаренко 10–11, p. 197 (history of the 14th-century castle o
 | На мо́рі сього́дні висо́кі хви́лі. | B | ULIF «хвиля» |
 | У Ки́єві є вели́ка рі́чка Дніпро́. | B | СУМ-20 (copy) «ріка» |
 | Украї́на — на́ша рі́дна земля́. | B | ULIF «земля» |
-| У лі́сі сві́же пові́тря й ти́хо. | B | СУМ-20 (copy) «ліс» |
+| У лі́сі сві́же пові́тря і ти́хо. | B | СУМ-20 (copy) «ліс»; Правопис 2019, § 24.4 |
 | Ми йдемо́ вузько́ю сте́жкою до о́зера. | B | СУМ-20 (copy) «стежка» (see Take care) |
 | На бе́резі мо́ря стої́ть мале́нький буди́нок. | B | СУМ-20 (copy) «берег» |
 
@@ -846,7 +847,7 @@ Source: Назаренко 10–11, p. 197 (history of the 14th-century castle o
 — Ви жили́ в готе́лі?  
 — Ні, у наме́ті на краю́ лі́су!  
 — І як? Не було́ хо́лодно?  
-— Уве́чері ми сиді́ли бі́ля бага́ття й диви́лися на зірки́ на не́бі.  
+— Ні, було́ те́пло. Уве́чері ми сиді́ли бі́ля бага́ття і диви́лися на зірки́ на не́бі.  
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
@@ -895,7 +896,7 @@ Source: Назаренко 10–11, p. 197 (history of the 14th-century castle o
 | Ukrainian Lessons Podcast 4-123, Похід у Карпати: як підготуватися (hiking in the Carpathians) | <https://www.ukrainianlessons.com/episode123/> | © Ukrainian Lessons, no open licence | 32:10 |
 | Ukrainian Lessons Podcast 1-27, Winter traveling in Ukraine (Carpathians) | <https://www.ukrainianlessons.com/episode27/> | © Ukrainian Lessons, no open licence | 14:07 |
 | Wikimedia Commons: `File:Uk-гора.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%B3%D0%BE%D1%80%D0%B0.ogg> | CC BY 3.0 us | 0:01 (1.3 s) |
-| Wikimedia Commons: `File:Uk-озеро.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%BE%D0%B7%D0%B5%D1%80%D0%BE.ogg> | CC BY 3.0 us | 0:01 (1.3 s) |
+| Wikimedia Commons: `File:Uk-озеро.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%BE%D0%B7%D0%B5%D1%80%D0%BE.ogg> | CC BY 3.0 us | 0:01 (1.2 s) |
 | Wikimedia Commons: `File:Uk-річка.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D1%80%D1%96%D1%87%D0%BA%D0%B0.ogg> | CC BY 3.0 us | 0:01 (1.2 s) |
 | Wikimedia Commons: `File:Uk-край.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%BA%D1%80%D0%B0%D0%B9.ogg> | CC BY 3.0 us | 0:01 (1.1 s) |
 | Wikimedia Commons: `File:Uk-природа.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%BF%D1%80%D0%B8%D1%80%D0%BE%D0%B4%D0%B0.ogg> | CC BY 3.0 us | 0:01 (1.4 s) |
@@ -906,7 +907,7 @@ Source: Назаренко 10–11, p. 197 (history of the 14th-century castle o
 ### 6. One fact of Ukrainian life
 
 Ukraine has over 60,000 rivers, two seas (**Чорне море** and **Азовське море**), and famous lakes: **Ялпуг** in the south is the largest freshwater lake (149 km²), **Світязь** in the north is the deepest (over 50 m), and **Синевир** is the best-known mountain lake in the Carpathians.
-Source: Жаркова 4, part 2, pp. 29–31; Гільберг 8, p. 118.
+Source: Жаркова 4, part 2, pp. 29–31; Гільберг 8, pp. 112–114 (scan pp. 116–118).
 
 ## Lesson 92. A postcard from Lviv
 
@@ -915,8 +916,8 @@ Source: Жаркова 4, part 2, pp. 29–31; Гільберг 8, p. 118.
 ### 1. How teachers introduce it
 
 1. **Standard, lines 300, 323, 348–351.** Explicitly sets writing or copying a short postcard greeting from a travel destination as an A1 writing goal, with model lines: `Привіт із Києва. Дякую Вам.`
-2. **Авраменко 7, § 78, p. 171.** Teaches how to format a postal address in Ukrainian (`вулиця`, `будинок`, `квартира`, `місто`, `поштовий індекс`, `країна`), starting from real address lines.
-3. **Захарійчук 4, part 1, p. 24.** Shows a short card layout in three clear parts: vocative greeting (`Дорогі бабусю та дідусю!`), short message in the middle, and warm sign-off (`Ваш онук Микола`).
+2. **Авраменко 7, § 78, p. 168 (scan p. 171).** Begins with a list of address components (`назва вулиці`, `поштовий індекс`, `назва міста`, `країна`, etc.) followed by two questions, then sets out postal-address rules and a sample filled-in form.
+3. **Захарійчук 4, part 1, p. 24.** Presents an invitation model (`Запрошення`) in three clear parts — vocative greeting (`Дорогі бабусю та дідусю!`), short message in the middle, and warm sign-off (`Ваш онук Микола`) — whose layout can be adapted for a postcard.
 4. **ULP 2-70.** Compares an informal message to a friend with a formal one, highlighting opening greetings and closing lines (`Обіймаю!`, `Цілую!`, `Щиро ваш…`).
 
 **For our lesson:** show the back of a real Ukrainian postcard from Lviv — message on the left, Ukrainian address lines on the right — then have the learner write a five-line postcard from a city they like. *Picture idea:* a two-sided postcard showing Lviv’s Market Square on the front and handwritten lines with a stamp on the back.
@@ -926,13 +927,13 @@ Source: Жаркова 4, part 2, pp. 29–31; Гільберг 8, p. 118.
 | Sentence | A/B | Source |
 | --- | --- | --- |
 | Приві́т зі Льво́ва! Тут ду́же га́рно. | B | outline; GRAC «привіт зі Львова», «тут дуже гарно» |
-| Приві́т із Ки́єва! | A | Standard, line 351 |
+| Приві́т із Ки́єва. | A | Standard, line 351 |
 | Я надсила́ю тобі́ листі́вку з Оде́си. | B | GRAC «надіслати листівку» |
 | Віта́ння з Карпа́т! | B | СУМ-20 (copy) «вітання» |
 | Пого́да тут те́пла й га́рна. | B | СУМ-20 (copy) «теплий» |
 | Сього́дні була́ ціка́ва приго́да! | B | СУМ-20 (copy) «пригода» |
 | Я ду́же суму́ю за тобо́ю! | B | СУМ-20 (copy) «сумувати»; GRAC «дуже сумую» (see Take care) |
-| Обійма́ю й цілу́ю! | B | СУМ-20 (copy) «обіймати», «цілувати» |
+| Обійма́ю і цілу́ю! | B | СУМ-20 (copy) «обіймати», «цілувати»; Правопис 2019, § 24.4 |
 | Незаба́ром я поверну́ся додо́му! | B | СУМ-20 (copy) «незабаром» |
 | Це була́ моя́ найкра́ща по́дорож! | B | СУМ-20 (copy) «найкращий» |
 | Місце́ві лю́ди ду́же до́брі й весе́лі. | B | СУМ-20 (copy) «місцевий» |
@@ -941,23 +942,23 @@ Source: Жаркова 4, part 2, pp. 29–31; Гільберг 8, p. 118.
 | Щи́ро дя́кую за те́плі слова́! | B | СУМ-20 (copy) «щиро», «теплий» |
 | Це дале́кий, але́ прекра́сний край! | B | ВТС «далекий» |
 | Мій друг — відо́мий мандрі́вник. | B | СУМ-20 (copy) «мандрівник» |
-| Ця мандрі́вниця вже була́ в А́зії й А́фриці. | B | СУМ-20 (copy) «мандрівник» |
+| Ця мандрі́вниця вже була́ в А́зії та А́фриці. | B | СУМ-20 (copy) «мандрівниця»; Правопис 2019, § 24.4 |
 | Я купи́в листі́вку на по́шті. | B | СУМ-20 (copy) «листівка» |
 | У Льво́ві так га́рно вве́чері! | B | СУМ-20 (copy) «гарно» |
 
 **Dialogue 1** (B, built from the lines above and from earlier lessons)
 
 — Приві́т, ма́мо! Ти вже отри́мала мою́ листі́вку зі Льво́ва?  
-— Приві́т, до́нько! Так, сього́дні вра́нці! Ду́же га́рна листі́вка!  
-— Там усе́ до́бре?  
-— Так! Я теж ду́же суму́ю! Як пого́да у Льво́ві?  
+— Приві́т, до́нько! Так, сього́дні вра́нці! Ду́же га́рна листі́вка! У вас усе́ до́бре?  
+— Так, усе́ до́бре, але́ я ду́же суму́ю за тобо́ю!  
+— І я теж ду́же суму́ю! Як пого́да у Льво́ві?  
 — Те́пло й со́нячно. Незаба́ром поверну́ся додо́му! Обійма́ю!  
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
 — До́брий день! Мо́жна купи́ти дві листі́вки?  
 — До́брий день! Які́ са́ме? Ось є листі́вки з краєви́дами Льво́ва.  
-— Чудо́во! Я хо́чу надісла́ти листі́вку в Кана́ду.  
+— Дві з краєви́дами Льво́ва, будь ла́ска. Хо́чу надісла́ти листі́вку в Кана́ду.  
 — До́бре, ось ва́ші листі́вки!  
 — Щи́ро дя́кую!  
 
@@ -982,9 +983,9 @@ Source: Жаркова 4, part 2, pp. 29–31; Гільберг 8, p. 118.
 | надсила́ти |  | to send | understand | СУМ-20 (copy) | ULIF |
 | щи́ро |  | sincerely | understand | СУМ-20 (copy), under щирий | ULIF |
 | незаба́ром |  | soon; before long | understand | СУМ-20 (copy) | ULIF |
-| мандрі́вник | мандрі́вниця | traveller | understand | СУМ-20 (copy) | ULIF (dual: мандрі́вни́к) |
+| мандрі́вник | мандрі́вниця | traveller | understand | СУМ-20 (copy) (both entries) | ULIF (dual: мандрі́вни́к, мандрі́вни́ця) |
 
-**Doubtful:** `мандрі́вник`: ULIF and СУМ-20 (copy) allow two stresses (`мандрі́вни́к`); the course word list (`words.tsv`) chooses `мандрі́вник`. `сумува́ти` takes `за` + instrumental for missing someone (`сумувати за тобою`, `сумувати за Україною` — attested in СУМ-20 copy). `обійма́ти` is standard; `обніма́ти` is a variant.
+**Doubtful:** `мандрі́вник` and `мандрі́вниця` each have their own СУМ-20 (copy) entry (`МАНДРІ́ВНИ́ЦЯ, і, ж. Жін. до мандрі́вни́к`) and allow dual stress in both ULIF and СУМ-20 (copy) (`мандрі́вни́к`, `мандрі́вни́ця`); the course word list (`words.tsv`) and this pack choose `мандрі́вник` / `мандрі́вниця`. `сумува́ти` takes `за` + instrumental for missing someone (`сумувати за тобою`, `сумувати за Україною` — attested in СУМ-20 copy). `обійма́ти` is standard; `обніма́ти` is a variant.
 
 ### 4. What English speakers get wrong
 
@@ -999,7 +1000,7 @@ Source: Жаркова 4, part 2, pp. 29–31; Гільберг 8, p. 118.
 | --- | --- | --- | --- |
 | Ukrainian Lessons Podcast 2-70, Електронний лист (greetings and sign-offs in informal and formal messages) | <https://www.ukrainianlessons.com/episode70/> | © Ukrainian Lessons, no open licence | 24:05 |
 | Ukrainian Lessons Podcast 3-91, Рекомендації (asking where to send a postcard in Kyiv) | <https://www.ukrainianlessons.com/episode91/> | © Ukrainian Lessons, no open licence | 22:04 |
-| Wikimedia Commons: `File:Uk-листівка.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%BB%D0%B8%D1%81%D1%82%D1%96%D0%B2%D0%BA%D0%B0.ogg> | CC BY 3.0 us | 0:02 (1.5 s) |
+| Wikimedia Commons: `File:Uk-листівка.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%BB%D0%B8%D1%81%D1%82%D1%96%D0%B2%D0%BA%D0%B0.ogg> | CC BY 3.0 us | 0:02 (1.7 s) |
 | Wikimedia Commons: `File:Uk-вітання.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%B2%D1%96%D1%82%D0%B0%D0%BD%D0%BD%D1%8F.ogg> | CC BY 3.0 us | 0:01 (1.3 s) |
 | Wikimedia Commons: `File:Uk-гарно.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D0%B3%D0%B0%D1%80%D0%BD%D0%BE.ogg> | CC BY 3.0 us | 0:01 (1.4 s) |
 | Wikimedia Commons: `File:Uk-сумувати.ogg` | <https://commons.wikimedia.org/wiki/File:Uk-%D1%81%D1%83%D0%BC%D1%83%D0%B2%D0%B0%D1%82%D0%B8.ogg> | CC BY 3.0 us | 0:02 (1.8 s) |
@@ -1010,8 +1011,8 @@ Source: Жаркова 4, part 2, pp. 29–31; Гільберг 8, p. 118.
 
 ### 6. One fact of Ukrainian life
 
-The first regular European-style postal service on Ukrainian territory started in **Львів** in **1629**, run by the Florentine merchant **Роберто Бандінеллі** from his Renaissance townhouse on Market Square (`площа Ринок, 2`). Today that building houses the Lviv Postal Museum alongside an active **Укрпошта** branch where travellers can get a commemorative «Пошта на Ринку. 1629» postmark on their postcards.
-Source: Lviv City Council (<https://city-adm.lviv.ua/>); Lviv Historical Museum / Bandinelli Palace (<https://spadshchyna.lviv.ua/>).
+The first regular European-style postal service in **Львів** started in **1629**, run by the Florentine merchant **Роберто Бандінеллі** from his Renaissance townhouse on Market Square (`площа Ринок, 2`). That building houses the Bandinelli Palace / Postal Museum alongside an **Укрпошта** branch, where a published museum report documents a commemorative «Пошта на Ринку. 1629» postmark; current availability of that postmark at the branch remains open and needs checking before promising it to travellers.
+Source: Lviv Historical Museum / Bandinelli Palace (<https://lhm.lviv.ua/location/bandinelli.html>); Postal Museum report (<https://natalia18.com.ua/muzej-poshty-u-lvovi/>).
 
 ## Lesson 93. Review: a trip across Ukraine
 
@@ -1019,8 +1020,8 @@ Source: Lviv City Council (<https://city-adm.lviv.ua/>); Lviv Historical Museum 
 
 ### 1. How teachers introduce it
 
-1. **Щупак 5, p. 83.** A step-by-step map project «Подорожуємо Україною»: mark your home town on the map, mark four Ukrainian destinations (`Львів`, `Софійський собор у Києві`, `Чернігів`, `Чигирин`), connect them into a route, and add pictures of the sights.
-2. **ULP 3-99.** A review voice message (`План подорожі`) where the speaker outlines a trip across Ukraine to her mother, with comprehension questions placed before listening so learners know what details to catch.
+1. **Щупак 5, p. 83.** A step-by-step map project «Подорожуємо Україною»: mark your home town on a contour map, mark four Ukrainian destinations (`Львів`, `Софійський собор у Києві`, `П’ятницька церква в Чернігові`, `гетьманська столиця — м. Чигирин на Черкащині`), connect them into a route, find images of those landmarks in a collage and draw their outlines onto the map, and add a legend.
+2. **ULP 3-99.** A review voice message (`План подорожі`) where the speaker outlines a trip across Ukraine to her mother; the published episode page presents the voice message followed by 11 comprehension questions (in the printed lesson notes preview, the 11 comprehension questions appear before the transcript).
 3. **ULP 6-202.** A real narrative of a trip across Ukraine (`Наша подорож в Україну`), also framed by five listening questions about route, border crossing and stops.
 4. **PodorozhiUA 21.5.** Retelling a trip step by step with time connectors (`Спочатку…`, `Потім…`, `Після того…`), first for oneself and then for a partner.
 
@@ -1056,7 +1057,7 @@ Source: Lviv City Council (<https://city-adm.lviv.ua/>); Lviv Historical Museum 
 — Ти вже забронюва́в готе́ль?  
 — Так, у Ки́єві й у Льво́ві. А в го́рах ми бу́демо жи́ти в наме́ті на краю́ лі́су!  
 — Чудо́во! Не забу́дь надісла́ти мені́ листі́вку!  
-— Обов'язко́во напишу́!  
+— Обов'язко́во надішлю́!  
 
 **Dialogue 2** (B, built from the lines above and from earlier lessons)
 
@@ -1065,9 +1066,9 @@ Source: Lviv City Council (<https://city-adm.lviv.ua/>); Lviv Historical Museum 
 — А на мо́рі були́?  
 — Так, в Оде́сі! Там було́ те́пло й со́нячно.  
 — Коли́ ми зустрі́немося?  
-— У субо́ту! Я покажу́ фо́то й розпові́м усі́ приго́ди!  
+— У субо́ту! Я покажу́ фо́то й розпові́м про всі приго́ди!  
 
-**Take care:** All vocabulary is in lessons 1–93 (`спочатку` lesson 44, `планувати` lesson 60, `зустрітися` lesson 61, `надіслати` lesson 62, `парасолька` lesson 69). `подорож Україною` uses the instrumental of route as a ready phrase. Keep checked sentence stresses: `о во́сьмій`, `у го́рах`, `на краю́ лі́су`.
+**Take care:** All vocabulary is in lessons 1–93 (`спочатку` lesson 44, `планувати` lesson 60, `зустрітися` lesson 61, `надіслати` lesson 62, `парасолька` lesson 69). `подорож Україною` uses the instrumental of route as a ready phrase. Keep checked sentence stresses: `о во́сьмій`, `у го́рах`, `на краю́ лі́су`, and `ми пове́рнемося` (corrected after СУМ-20; raw ULIF has `повернемо́ся`).
 
 ### 3. New words
 
@@ -1094,22 +1095,22 @@ None. The review uses only words from lessons 1 to 92.
 
 ### 6. One fact of Ukrainian life
 
-Ukraine has **8 sites** on the UNESCO World Heritage List (7 cultural and 1 natural), including **Saint-Sophia Cathedral and Kyiv-Pechersk Lavra** in Kyiv (inscribed 1990), the **Historic Centre of Lviv** (1998), the **Residence of Bukovinian and Dalmatian Metropolitans** in Chernivtsi (2011), and the **Historic Centre of Odesa** (2023).
-Source: UNESCO World Heritage List (<https://whc.unesco.org/en/statesparties/ua>); Ministry of Foreign Affairs of Ukraine (<https://mfa.gov.ua/>).
+As listed on the UNESCO Ukraine state-party page (checked 2026), Ukraine has **8 sites** on the World Heritage List (7 cultural and 1 natural), including **Kyiv: Saint-Sophia Cathedral and Related Monastic Buildings, Kyiv-Pechersk Lavra** (inscribed 1990), the **Historic Centre of Lviv** (1998), the **Residence of Bukovinian and Dalmatian Metropolitans** in Chernivtsi (2011), and the **Historic Centre of Odesa** (2023).
+Source: UNESCO World Heritage List (<https://whc.unesco.org/en/statesparties/ua>).
 
 ## How this pack was checked
 
 - **Sentences and vocabulary scope:** 190 sentences (4 A, 186 B) and 20 short dialogues across lessons 84–93. Every non-proper Ukrainian word in all 190 sentences and 20 dialogues belongs to `plans/a1-course/words.tsv` at or before that lesson (0 out-of-lesson words).
-- **Forms (`verify_words` / ВЕСУМ):** all 148 new-word entries + 9 `also` forms (157/157) and all regular Ukrainian word forms across the entire file (927/927) are attested in ВЕСУМ. The only 28 non-matching Cyrillic tokens in the file are 4 textbook author surnames (`Грущинська`, `Гільберг`, `Захарійчук`, `Щупак`), 4 capitalized proper-noun/title forms (`Рахівський`, `Ринку`, `Ринок`, `Софійський`), 3 dictionary acronyms (`ВЕСУМ`, `ВТС`, `СУМ`), and 17 single-letter, suffix, or abbreviation labels (`Ї`, `Г`, `Ю`, `Льв`, `ах`, `біл`, `відпр`, `г`, `ить`, `приб`, `т`, `ч`, `ю`, `іть`, `ію`, `ія`, `ії`).
-- **Stress in sentences (`verify_stresses` + `query_ulif_records`):** all 695 unique stressed tokens in the file were checked against `verify_stresses` and exact ULIF inflected paradigms (0 stress errors in sentences, dialogues, or word tables; 0 monosyllabic stress marks; 0 misplaced accents). Four deliberately mis-stressed forms (`воду́`, `ста́ре`, `хоче́мо`, `четверті́й`) appear only inside “Take care” notes warning against them; two forms (`у ме́не`, `на те́бе`) carry sentence stress after prepositions. `прикордо́нниця` is attested in ВЕСУМ as the feminine of ULIF `прикордо́нник` (no ULIF entry yet); `вай-фай` has no dictionary stress and is marked `<!-- VERIFY -->`.
-- **Meanings and stress sources (148 new-word rows, lessons 84–92; lesson 93 is Review):** every cited dictionary entry was opened directly. Meaning sources: 21 ULIF, 5 official СУМ-20 (`багаж`, `аеропорт`, `адміністратор` + GRAC collocation for “receptionist”, `архітектура`, `багаття`), 92 СУМ-20 (copy), 20 ВТС, 9 proper names (countries and continents in lesson 89), 1 unverified (`вай-фай`, `<!-- VERIFY -->`). Stress sources: 147 ULIF (including dual-stress entries `за́три́мка`, `по́сті́ль`, `зали́ши́ти`, `розпові́сти́`, `мандрі́вни́к`, `че́рга́`, `ко́штува́ти`), 1 unverified (`вай-фай`, `<!-- VERIFY -->`).
-- **Recordings:** ULP and FMU titles and durations were pulled from the public Buzzsprout podcast feeds (`1370836.rss`, `1370695.rss`); Wikimedia Commons titles, licences and durations were queried from the Wikimedia Commons API. None of the recordings have been listened to yet.
+- **Forms (`verify_words` / ВЕСУМ):** all 148 new-word entries + 9 `also` forms (157/157) and all distinct normalized forms across the 190 sentences and 20 dialogues (632/632) are attested in ВЕСУМ. Across the rest of the file (prose, citations and headings, normalized for sentence/title-initial case), every regular Ukrainian word form is attested; the only ВЕСУМ misses are 5 textbook author surnames (`Грущинська`, `Гільберг`, `Захарійчук`, `Тарасенкова`, `Щупак`) and 21 grammatical-suffix, single-letter, or dictionary/ticket abbreviation tokens (`Вищ`, `Г`, `Жін`, `Льв`, `Присл`, `біл`, `відпр`, `заст`, `ить`, `ові`, `приб`, `ст`, `ч`, `ю`, `ях`, `ін`, `іть`, `ію`, `ія`, `ії`, `ї`). Acronyms and labels that ВЕСУМ returns as found (`ВЕСУМ`, `ВТС`, `СУМ`, `ах`, `г`, `е`, `ж`, `знач`, `м`, `т`) are excluded from misses.
+- **Stress (`verify_stresses` + `query_ulif_records`):** Counting convention: distinct case-sensitive stressed spellings across lessons 84–93 (before this summary). Across all 700 distinct case-sensitive stressed spellings, `verify_stresses` returned **670 ULIF**, **22 labelled trie fallback**, **7 СУМ-20 override** (`во́ду`, `пове́рнетеся`, `пове́рнемося`, `її́`, plus the raw-ULIF contrast forms `воду́`, `повернете́ся`, `повернемо́ся` cited only in notes), **1 mixed** (`цьо́му`), and **0 pending** results (0 stress errors in sentences, dialogues or word tables; 0 monosyllabic stress marks). Six deliberately mis-stressed or raw-ULIF contrast forms (`воду́`, `повернете́ся`, `повернемо́ся`, `ста́ре`, `хоче́мо`, `четверті́й`) appear only inside “Take care” notes; two forms (`у ме́не`, `на те́бе`) carry preposition-shifted sentence stress per Авраменко 6, § 102, p. 200. Two forms without dictionary stress in ULIF, СУМ-20 or ВТС — `вай-фай` (lesson 87) and `прикордонниця` (lesson 86) — are left unstressed and marked `<!-- VERIFY -->`.
+- **Meanings and stress sources (148 new-word rows, lessons 84–92; lesson 93 is Review):** every cited dictionary entry was opened directly. Meaning sources: **15 ULIF only**, **4 official СУМ-20 only** (`багаж`, `аеропорт`, `архітектура`, `багаття`), **91 СУМ-20 (copy) only**, **17 ВТС only**, **11 mixed-source rows** (`відходити`: ULIF + СУМ-20 copy; `зупинятися`, `зупинитися`: ВТС + GRAC; `рейс`, `реєстрація`, `перетин`: СУМ-20 copy + GRAC; `летовище`: СУМ-20 copy + Standard; `прикордонник` / `прикордонниця`: СУМ-20 copy masc. + ВЕСУМ fem.; `заповнити`: GRAC + ВТС excerpt; `адміністратор`: official СУМ-20 + GRAC; `пізніше`: ВТС chain + СУМ-20 copy adj. base), **9 proper names** (countries and continents in lesson 89), and **1 unverified** (`вай-фай`, `<!-- VERIFY -->`). Stress sources: **146 ULIF** (including dual-stress entries `за́три́мка`, `по́сті́ль`, `зали́ши́ти`, `розпові́сти́`, `мандрі́вни́к` / `мандрі́вни́ця`), **1 ULIF (masc.) + unverified fem.** (`прикордо́нник` / `прикордонниця <!-- VERIFY -->`), and **1 unverified** (`вай-фай`, `<!-- VERIFY -->`).
+- **Recordings:** ULP and FMU titles and durations were checked against the public Buzzsprout podcast feeds (`1370836.rss`, `1370695.rss`, including ULP 3-108 at 27:54); all 72 Wikimedia Commons titles, licences and durations were checked against the Wikimedia Commons API (rounded half-up to 0.1 s). None of the recordings have been listened to yet.
 - **Not used:** СУМ-11 and sources in Russian.
 
 ## Open questions
 
-1. **Closed airspace in lesson 86.** Ukraine’s civil airspace has been closed since February 2022, so real travel to Ukraine today goes by land (train/bus) across the border, even though the Standard lists airports and flights at A1. Should lesson 86 frame the airport scene as flying to a hub such as Warsaw and crossing into Ukraine by train, or keep a generic international flight?
-2. **`Вай-фай` in lesson 87.** It is in ВЕСУМ and PULS, but neither ULIF, СУМ-20 nor ВТС lists its stress or definition (`<!-- VERIFY -->`). Keep it for reading recognition only?
+1. **Closed airspace in lesson 86.** Ukraine closed its civil airspace on 24 February 2022; while airspace remains closed, travellers can enter or leave Ukraine by land (train or bus) across the border, even though the Standard lists airports and flights at A1. Should lesson 86 frame the airport scene as flying to a hub such as Warsaw and crossing into Ukraine by train, or keep a generic international flight?
+2. **`Вай-фай` (lesson 87) and `прикордонниця` (lesson 86).** `Вай-фай` is in ВЕСУМ and PULS, but ULIF, СУМ-20 and ВТС have no stress or definition (`<!-- VERIFY -->`); `прикордонниця` is in ВЕСУМ, but ULIF, СУМ-20 and ВТС have no stress or separate entry (`<!-- VERIFY -->`). Keep `вай-фай` for reading recognition only and leave `прикордонниця` unstressed until sourced?
 3. **Travel vocabulary not in `words.tsv`.** `перевіряти` (“to check” a ticket/passport), `прибувати` (“to arrive”, train announcement), `запізнитися` (pf of lesson 59 `запізнюватися`), `прямий` (“direct” train/bus), and `марка` (“postage stamp”) are natural in Unit 10 but absent from `words.tsv`. All sentences in this pack work around them using already-taught words (`покажіть`, `приїжджає`, `буде затримка`, `без пересадки`, `листівку на пошті`); should any of these be added to `words.tsv`?
 4. **Ready phrases with later cases.** `до Львова`, `до Києва`, `без пересадки`, `з пересадкою`, `біля вікна`, `на краю лісу`, `на березі річки`, `сумую за тобою`, `подорож Україною`, and `історичних пам'яток` use genitive or instrumental forms before full A2 tables. Keep them as ready chunks?
-5. **Missing free audio and listening check.** Wikimedia Commons has single-word recordings for most Unit 10 nouns and verbs, but lacks continent/country names (`Європа`, `Іспанія`, `Італія`…) and there is no free recording of Ukrainian onboard train announcements. Someone must also listen to every linked podcast episode and Wikimedia Commons file before a lesson uses it.
+5. **Audio search gaps, listening check, and changing travel details.** Wikimedia Commons `File:Uk-*.ogg` searches returned no recordings for continent/country names (`Європа`, `Іспанія`, `Італія`…), and ULP/FMU and Wikimedia Commons searches returned no free recording of Ukrainian onboard train announcements. Someone must also listen to every linked podcast episode and Wikimedia Commons file before a lesson uses it, and re-check live travel details (such as Ukrzaliznytsia berth/service rules and current Bandinelli postmark availability) before publishing learner guidance.
