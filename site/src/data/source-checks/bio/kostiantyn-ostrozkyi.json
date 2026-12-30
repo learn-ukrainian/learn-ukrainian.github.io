@@ -131,6 +131,142 @@
       "of": 982,
       "text": "1d85e318",
       "faults": []
+    },
+    {
+      "page": "bio/kostiantyn-ostrozkyi",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 140,
+      "of": 983,
+      "text": "f8e21f90",
+      "ids": "62486eda 95641278 8a9a5e0c aa62c5ab 7ba13576 101dc38a 05467679 07250577 f196fcb1 42116e58 813d97da 5d9fa8fd 1af48c20 e65500a1 d99a7429 991fbbf3 b7a75cef b8e79a32 94cac904 a7f89b85 f5bf7043 58dc288c 7ddaa892 d095510f b17f0df1 e6000a9e 685a4dca 837d64ca 7e560416 124302e5 7ae0856a 5c20f11a 92f0e61d 9d444ab8 195d53bc 5eb68777 f593235a 5ca1d2e3 93a1e42c 987a7804 a3132806 b23dd90e ae6ecf71 0667fc56 a8791271 21ebee4c 35bf2721 27d80be2 27ac71ef 5ed41dfb 5c4c9101 51c0c75c 84705d4e b5070ad5 62592f84 8724dd15 59d00fd4 85a1592d 35521e0c 58ef9c8c 32cc5c85 6bcf30df 2b791544 8c3fc7ea eb394b11 edbb7256 198cf701 ab5a07ae a8912df8 a9789120 43f08ace 52b93881 5abe0bf2 5fbf602a 59e4c807 79c8459d 556ff84b 64544560 20c56723 5e4eec14 2aa74136 6b2c900c 8f40de90 80ad534b 31c283af 8f6e1acb 38e19251 7c2a987d 7c0851c3 2037a42e 2e85bf55 97d9716d cd8a7582 5c87bbe2 ba3d09ef 5fb6e9bb 20a6a659 b57c319f 3f53cb97 050317d1 fb64173f b2e70624 ad1952d0 5c8596d2 ab1da4f4 1f9b1c1a 8d79e937 7e1ac3f7 8bb6bfa4 fedd5a2e c1dd815d fd39660f b7cd4672 c15088e1 e7e223a2 197ac077 55829b76 369cc952 83508adb 7387ac99 56074352 32e28f80 e1e6e598 600bf239 46f844f3 bf3c4c0e 43e356c8 10eebf92 e767e312 b5f13453 75bc5632 e0e7021e 4eabf92b 977c1a2f 7e8c6285 b40c9b90 c1245f67 fad7f219 c5a182e0 352a767c",
+      "faults": [
+        {
+          "words": "c3762179",
+          "kind": "stronger",
+          "said": "Про коня: «Заяць» (Ульяновський), «сама ця традиція, можливо, є настільки ж «автентичною»», як і пізня пісня про Оршу (Русина).",
+          "why": "Русина не називає пісню про Оршу «пізньою» — вона пише «середньовічна «народна пісня про битву під Оршею»», ставлячи в лапки сумнівність її автентичності, але не датуючи її як пізню.",
+          "settled": "corrected"
+        },
+        {
+          "words": "bd722c97",
+          "kind": "stronger",
+          "said": "шляхта: Люди вищого стану, які мали землю і воювали на заклик володаря. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "УМІФ і СУМ-20 (копія slovnyk.me) тлумачать «шляхту» як дворянство і не говорять, що шляхта обов’язково мала землю й воювала на заклик володаря; сам СУМ-20 згадує маломаєтну «сірячкову» та «чиншеву» шляхту, що сплачувала чинш за державну землю.",
+          "settled": "corrected"
+        },
+        {
+          "words": "5d6e841e",
+          "kind": "wrong",
+          "said": "Їхні листи цитує історик Василій Ульяновський.",
+          "why": "У попередньому реченні названо короля, канцлера й лікаря королеви (у «До свідчень»: король — абзац 20, Гаштовт — абзац 56, Валентіно — абзац 73), однак королівські похвали, які цитує Ульяновський (с. 30–31, 65, 80), походять із королівських привілеїв, а не з листів; листами є лише тексти Гаштовта й Валентіно.",
+          "settled": "corrected"
+        },
+        {
+          "words": "2f8cd3e3",
+          "kind": "stronger",
+          "said": "Скільки б істориків його не переказувало, це одна розповідь.",
+          "why": "Твердження подає Гваньїні як єдине першоджерело («його ... це одна розповідь»), хоча Кулаковський (с. 77) прямо посилається передусім на М. Бельського, а вже слідом за ним на А. Гваньїні, й Ульяновський (с. 60–61) не стверджує, що це свідчення єдиного хроніста.",
+          "settled": "corrected"
+        },
+        {
+          "words": "7bce85b1",
+          "kind": "stronger",
+          "said": "Вершники, вояки з гарматами й полонені заповнюють усю картину; праворуч угорі блищить річка",
+          "why": "На зображенні orsha@2x.webp видно вершників, вояків із гарматами, переправу, бій, потопаючих ліворуч унизу та річку праворуч угорі, але полонених, що заповнюють картину, не вирізнити, і в описі картини в Ульяновського (с. 11–12) полонені не згадані.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/kostiantyn-ostrozkyi",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 111,
+      "of": 990,
+      "text": "5e2d2e8a",
+      "ids": "04ccd8ab dc5a68ef adf32a6b 5801df64 75d35320 b093a357 9f74b963 a347293c ff3ad137 730e1661 f76551c0 ff31255d 23b71747 29aa55fe a2179a83 0eb28f7c 9692b816 c9c6f339 494620d6 7ec30517 893c7f59 6e0502b6 e84158b6 eb6a3a9f d74c83cf ff355af1 21beb710 232cbe66 a28528c2 dffd12bc d52f8c9f fff4c346 0074a238 9f929f08 a9c0b691 fe91358d a5b573f4 8635a545 0a3b1e6e f2325387 3573183d 452b7d46 c76b527c 6a414cd7 e7cb742e 307e38a4 34096b0b b9e91b07 af4dcbbd c220a4aa 3adbcc9d 14e274d3 4a6bf159 94fc0fc5 dc4f982b 11adff50 cd13dca7 98fc2c4f e4616f4d 988216d7 3802b22d 888979a4 78bf090e 75c13885 d1221599 e3e88001 3be24792 36443c67 b5540711 aa0ab1ff 07e83bd7 206f0550 bb066819 b38170e1 ff906183 b953ca14 aaaefe62 176f878f db0d44e7 9409da5c b4582251 26e45d59 a3c8fd3d d39f5529 a85f58ef 908ce857 8d9276d9 5b9673bb d03b0e24 58445284 92e3decc 4d571356 e414c75c 753cbd60 054fbbd2 4dc9d4b7 0ac18366 433a4062 1703d49b 495879e9 0aea29ee bf07444f 31804d1a c5a8d8e7 1cf192c2 c4a05eff a1d9722f 3edebbb6 b4299bc7 52c28b98 8f6e71a6",
+      "faults": [
+        {
+          "words": "3f29d005",
+          "kind": "uncheckable",
+          "said": "Ульяновський ⟨https://heritage.oa.edu.ua/assets/files/ulyanovskyi_KIO.pdf⟩, с. 47, 52–53; Русина ⟨https://nasu-periodicals.org.ua/index.php/uhj/article/downl…",
+          "why": "Ульяновський (с. 47, 52–53) і Русина (с. 147) підтверджують перші три цитати, але електронну статтю А. Галушки й Д. Вортмана «Оршанська битва 1514» (web.archive.org/...Orshanska_bytva_1514...) не прикладено (повернула HTTP 429) і її немає в сервері sources; друкована стаття в ЕІУ т. 7 (с. 641) належить Ю.А. Мицику (інший текст), тому адресу Галушки й Вортмана та цитату «збудував 2 православних храми у Вільні» неможливо перевірити.",
+          "settled": "corrected"
+        },
+        {
+          "words": "9f0b9428",
+          "kind": "reference",
+          "said": "За три роки перед тим його військо й військо коронного гетьмана Миколи Фірлея не змогли спинити татар.",
+          "why": "Примітка до абзацу 59 посилається лише на Ульяновського (с. 36, 57, 68, 70–71), але на с. 68 Ульяновський не вказує року цього набігу (попередня дата там — 1523 р.). Дату 1524 р. («за три роки перед тим» щодо зими 1527 р.) дає Кулаковський (с. 78), якого у примітці 59 не зазначено.",
+          "settled": "kept: Виправлено посилання. Розповідь збережено. Ульяновський, с. 36, 57, 68, 70–71; Кулаковський, с. 78 (1524 рік). Кулаковський, с. 78, «У червні 1524 р.», «Вслід за цією турецькою акцією», «К. Острозький та його польський колега – коронний гетьман Миколай Фірлей не змогли організувати належну відсіч цьому нападу». Ульяновський, с. 68, «аж під Перемишль та Ярослав»"
+        }
+      ]
+    },
+    {
+      "page": "bio/kostiantyn-ostrozkyi",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 8,
+      "of": 991,
+      "text": "6f2bbc77",
+      "ids": "1201e2ed 53e932e5 a766a4fe 86bd9b70 a329538f edafcf5f 36959c65 27619db6",
+      "faults": [
+        {
+          "words": "7b08fade",
+          "kind": "uncheckable",
+          "said": "підканцлер: У Польщі — заступник коронного канцлера, один із керівників державної канцелярії. Тут так названо посаду Кшиштофа Шидловецького. Саме з його ініц…",
+          "why": "Неможливо відкрити й перевірити статтю П. М. Саса «Підканцлер коронний» (ЕІУ, т. 8, 2011, с. 236, https://archive.org/details/8_2011/page/236/mode/1up), на якій ґрунтується визначення посади в Польщі: у доданому файлі джерел блок для https://archive.org/details/8_2011 попри примітку «(pages around [236] only; machine text)» містить лише сторінки PDF 163–169 (друковані с. 163–169, статті «ПЕРША СВІТОВА ВІЙНА» – «ПЕРШИЙ ВСЕУКРАЇНСЬКИЙ З’ЇЗД „ПРОСВІТ“» у битому кодуванні cp1251/latin1), с. 236 відсутня; друкований блок ЕІУ містить лише т. 7 («Оршанська битва 1514»); пошук на сервері sources (search_sources, search_text, search_literary, search_external, search_resources, query_wikipedia_cached, query_sum20, query_slovnyk_me) не знайшов ЕІУ, т. 8, с. 236. Перевірено лише УМІФ (наголос «підка́нцлер») та Русину, с. 148 (Кшиштоф Шидловецький і його ініціатива).",
+          "settled": "kept: Сас, «Підканцлер коронний», ЕІУ, т. 8 (2011), с. 236, https://archive.org/details/8_2011 «вищий урядовець Королівства Польського і Речі Посполитої, один із керівників держ. канцелярії; заступник канцлера коронного»"
+        },
+        {
+          "words": "d6949007",
+          "kind": "uncheckable",
+          "said": "Слово «правиця» пояснено за УМІФ, а слова «кондиція» й «підканцлер» ⟨https://archive.org/details/8_2011/page/236/mode/1up⟩ — за працями істориків.",
+          "why": "Частини про «правиця» (УМІФ, id 184376: «(права рука)») і «кондиція» (Ульяновський, с. 78) перевірено, але неможливо відкрити й перевірити посилання для слова «підканцлер» — https://archive.org/details/8_2011/page/236/mode/1up (ЕІУ, т. 8, 2011, с. 236): у доданому файлі джерел для https://archive.org/details/8_2011 є лише сторінки PDF 163–169 (друковані с. 163–169, «ПЕРША СВІТОВА ВІЙНА» – «ПЕРШИЙ ВСЕУКРАЇНСЬКИЙ З’ЇЗД „ПРОСВІТ“» у битому кодуванні cp1251/latin1), с. 236 відсутня, друкований блок ЕІУ містить лише т. 7, а пошук на сервері sources (search_sources, search_text, search_literary, search_external, search_resources, query_wikipedia_cached, query_sum20, query_slovnyk_me) цієї сторінки ЕІУ не дав.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/kostiantyn-ostrozkyi",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 991,
+      "text": "a53ebf32",
+      "ids": "25db50a8",
+      "faults": []
+    },
+    {
+      "page": "bio/kostiantyn-ostrozkyi",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 991,
+      "text": "a53ebf32",
+      "ids": "cd7422b0",
+      "faults": []
     }
   ],
   "sentences": {
@@ -139,29 +275,29 @@
     "role": "60e4f23b",
     "period": "6d1445e1",
     "opening": "45668c08 81be0f68 1b374bd0",
-    "chapters 1": "9216705c 78664571 2dbebaa2 cf7bab91 7e6a23b2 12283d16 2e40b328 77dcdcd4 57387693 0905c130 aadd357c 77608101 76d0939a 35c7e75a 1f8a3d61 e58b16df 9e009471 13dcd3ac 872edf1a d3dcb0ad 546ec107 1134e8e8 ea5a5ab5 f5f47566 c7681cb3 abc8ab0c 958630ec 4797bb85 6cbafdb7 fc43216c 4402f60c f1da4429 4a174638 f9d066c8 1a0022a1 fbb9b141 d0eaaf8b 4739d3ea 41119273 95891781 0c66e0a7 ebb61497 2901fc2e f13088a6 b1f70857 919be91b 964129ef a23616e5 dd1073db 2cde8f0d aa003850 2e152e4f 3232acc3 a1e778bd 4cd5b9d7 7d4b5411 fffd97f5 d79e96e5 f4c77285 d0b6a9c1 f71c47e2 476bc34d 79d0c25d 50dd607f 03ba4d18 0850d38b b0c2a607 f2ccd726 162ea955 6f6623f7 65769e9b 7aeedb44 1171bf0f b5861ff3 18d4f931 2928c722 bd7863a5 73def7b9 c00881fc 579f0a36 957726c6 5a966a08 bd74a5f6 3f738b62 749ed881 0c1fab9b 65822aab 34e5567e caa7d9c2 862e4f90 c4c94c9f 5efd3bdc",
-    "chapters 2": "a4e10ba1 20cafb0b fd20aca5 d5c8d839 a9d65607 c3d03b9f 3ad066f9 3d8b4c89 5660c13b 69101416 3718b077 7b44771c be8cede7 f17935df 220c9536 4b5c2563 0e4230a5 67d4dbaf 031a37d5 05aa12c8 7c21891b 742650e9 436053f3 cf5e04ec a5c18b2e a59958dc bc56640a b4bcecb9 978cfd8d ef06f979 7f699f70 fc224246 0c70b820 e5cf2ba0 d4d2d031 e88e689c c8267b50 b3df7d50 7858b868 7047b12e 743113d8 5e33deac f89d34a8 ceacaafd c1bd9f23 46dfbad0 2c33bfd3 9680d4ab c2cb80d3 1af7cf38 67f75d33",
-    "chapters 3": "d7283dd4 58a44a85 d6330cd4 7740667f 98c3e302 f7c045ed fc85b776 a1ae25a5 98b2ea28 521019ff 434232ac c3c7efe9 2cd74772 34aa7f2b 9c5700c0 b6a7b434 6b7be62a 250360ef b89215fb 3441e660 4e4f0ebd 9b0980ac 79e67981 8355cff2 554fbdc7 157a018f 9538ec6f bbdd465f 30bb16ca 6b34a876 f491068f f7224d92 74f293cf 1587f073 6808beae 2d408ef3 51a4c9b1 7cb3ae34 9950c4a9 e3ab9c3b c33f397a ed7b85be e9f1155c f2086477 ac09f202 3baf9ae3 c3201d2e 0554a705 3735e62b c42feef4 00a9ccf9 d66c73cb 372aebfe 8eadbd9c 1bc4b4b0 579f8c1d 6a69fe45 bf835f6d 026ca542 58c8d878 5ffd5653 ccb86b28 333850ff c298af4d 72b0b97f cbcd0954 4f1ff449 fc82e738 00700b21 f057464d f2012465 f174d317 9e21eb21 3437fbd8 46a3d9df 797c01e5 ca5f0f2d",
-    "chapters 4": "ef4d869f eee63a00 b3884252 5d10f738 4b8ef0e5 1fea98ec c108cdbe a452611c 348fe588 ec7e2303 44d327a7 2db5e634 79f81369 3c5ea31a 78589aad 5f9e7912 6d41b47a 1be40217 f53c8229 27a9059b 1f2d935b e8c0d649 bdd66590 d2f08dff 77749c92 cdccfd92 8468fb30 4e0df27d d427e935 4d671a3e 72b23623 d498fda3 32f693c7 c632a62f 3f9e6560 2bec5670 db686a7a 2b7e2660 c71bea93 43490dd8 c619005f 5b993c1d e32c5e47 7c92f44d 9ed0b0d6 9b69ae5c 76f77661 75d981b6 e2531478 fa5fde32 f7239c95 2c45550b 66580914 5ab693a3 116be1c6 416b8297 d0a6402b 1acb90b3 285346c0 9c85ccdd 9860e9e8 60f3e256 5a25b36b 670af021 d82e19ac 38fb3ce3 3a34107b bb0eb39a 672c80da 7601ad7d c041cdc7 c96fc0a5 0509a7ae 4671ebf7 325ad5fd aeea21a8 e19dcb00 d1b424c6 34273f2a d5313f8e",
-    "chapters 5": "c44ee264 3b79b569 a5864bdb c5056e24 1eecc5be 6433af5a 0bc19b60 473b4001 f9cc8e75 7759b042 3668a15e b425553d de058f67 45f180ca 9ba2accd 55210139 34458b0f 8774b461 d28837c1 606d8490 ef0994cd efebdfc0 e9e0300d 02d15b04 3491c607 ab1ae078 060af547 23da1b5a",
-    "chapters 6": "c7e4ddc5 67675a1b 1c17142d 5122ecef cfe0909c 33011dc9 351ab06f ae9d049a ed23b8b4 e41326cc 496b5f8c 7fec8fe1 8831db0f 7cd9a585 92def42d b5eab57c c0b68b99 14d25303 b6363533 3a59d753 9a8dced9 2b8cba3e 35be9c67 47bc0587 8a0719a2 86a903cf b9e1effc b199cd33 dfe78f6e 14bc682a 8e0a41ff e4493b29 de0e0d7d 1d1ab3c3 08e95b9a b199fcf4 177efb87 a291d4d0 63367689 ab66b10d 48dccf01 9a6fcb3a afb9c702 3d64f2e4 cf3ea20b 0b354530 08c1d79b",
-    "chapters 7": "1b257e9b 091a3fc1 d0e11399 694a1297 fa4d8182 73f92bc1 d17ad6c1 66516f20 4f2a29e9 e6e27f8d fc5f1e7b 196ac775 082db8ee 1f25f85c c4a9b182 0b8a8cde 651cf762 08863b86 50c8ec87 2a8d59f0 be544183 06a38872 1dc5f722 63a54951 1a72932b 603fcde5 481d6c14 b22036e4 e5e02e15 3dde989f c39e761e 6bb10636 98dbc669 1800609a 04787ef7 f2fc6bd6 0a063f30 f9fc23d4 e2167476 e2386716 15fd8b2d 7df40e19 b8754521 231016c7 8bc87354 9cdc9b45 6e978e73 3fef7aee e0b7467f 4b6b9187 1690e37a a819e385 8ff49d98 0520a524 c1daad8c ed28f7fc 59140ee2 7550ab0c ec431d0f 9e061a69 061c2b94 5a9ee96d 91ba0d3d",
-    "chapters 8": "e6296652 d4cf6d3b c4ba1b64 2de7d018 b072e0c4 db03fdc2 cf9e46d7 9740d813 5cca66e7 131dd827 d9bbe8ab ba1438ca 63f4e9cc 410f04b7 0800cbe8 512afc15 d0ceb697 eba62792 4a9c6051 28d467ce 289a1c21 96f1fb65 f827b217 0b799e7f 615652d0 d264f8bd beb1c78f eb7c7a0a 1a566e7d 2e062c2e bfce1b75 7e3b0553 36df2e1e",
-    "chapters 9": "13e30861 0f9da3ba d3b10a23 3588f7f9 d1bc55ab 06421ab6 623999ff 347c7454 09ac2e40 16e673f2 31dcfb31 0459e32d b7309fbb c3e76f47 320a932e 7a1c775e 803fc704 290685e8 cf030d60 711053af be5217bc 1d269644 c1a8871f bd565065 097ed8ed 2a2ba81a c90dc635 236b87d1 7c817f38 bba56682 24c850b0 3f7ed0c2 7f712c48 be2a66bf 28abdb36 11b7ddad 2683ab4c b26b6fa1 0648af98 f15b1143 2a860bae 173bdf9d 5ee9374f bcf2a08e 320918ae 17341d33 715f25a0 95077751 c478ba01",
+    "chapters 1": "9216705c 04ccd8ab 2dbebaa2 cf7bab91 7e6a23b2 12283d16 2e40b328 77dcdcd4 57387693 0905c130 aadd357c 77608101 76d0939a 35c7e75a 1f8a3d61 e58b16df dc5a68ef adf32a6b 872edf1a 5801df64 75d35320 b093a357 9f74b963 f5f47566 c7681cb3 abc8ab0c 958630ec 4797bb85 95641278 8a9a5e0c 4402f60c f1da4429 4a174638 aa62c5ab 7ba13576 101dc38a 05467679 4739d3ea 41119273 95891781 0c66e0a7 ebb61497 2901fc2e f13088a6 b1f70857 919be91b 964129ef a23616e5 dd1073db 2cde8f0d aa003850 07250577 a347293c ff3ad137 730e1661 7d4b5411 fffd97f5 f76551c0 ff31255d 23b71747 f71c47e2 476bc34d 79d0c25d 50dd607f 03ba4d18 0850d38b b0c2a607 f2ccd726 162ea955 6f6623f7 65769e9b 7aeedb44 1171bf0f b5861ff3 18d4f931 2928c722 bd7863a5 73def7b9 c00881fc 579f0a36 957726c6 5a966a08 bd74a5f6 3f738b62 749ed881 0c1fab9b 65822aab 34e5567e caa7d9c2 862e4f90 c4c94c9f 29aa55fe",
+    "chapters 2": "a4e10ba1 a2179a83 fd20aca5 d5c8d839 a9d65607 c3d03b9f 3ad066f9 3d8b4c89 5660c13b 69101416 1af48c20 e65500a1 d99a7429 991fbbf3 0eb28f7c 9692b816 0e4230a5 67d4dbaf 031a37d5 c9c6f339 7c21891b 742650e9 436053f3 cf5e04ec a5c18b2e a59958dc bc56640a b4bcecb9 978cfd8d ef06f979 7f699f70 fc224246 0c70b820 e5cf2ba0 d4d2d031 e88e689c c8267b50 b3df7d50 b7a75cef b8e79a32 94cac904 a7f89b85 f89d34a8 ceacaafd c1bd9f23 46dfbad0 2c33bfd3 9680d4ab c2cb80d3 1af7cf38 67f75d33",
+    "chapters 3": "d7283dd4 494620d6 d6330cd4 7740667f 98c3e302 f7c045ed fc85b776 58dc288c 7ddaa892 521019ff 7ec30517 893c7f59 b17f0df1 34aa7f2b 6e0502b6 e84158b6 eb6a3a9f d74c83cf ff355af1 3441e660 4e4f0ebd 9b0980ac 21beb710 232cbe66 554fbdc7 157a018f 9538ec6f bbdd465f 7ae0856a 5c20f11a f491068f f7224d92 74f293cf 1587f073 6808beae 2d408ef3 51a4c9b1 7cb3ae34 9950c4a9 e3ab9c3b c33f397a a28528c2 dffd12bc f2086477 ac09f202 d52f8c9f fff4c346 0074a238 3735e62b c42feef4 00a9ccf9 d66c73cb 372aebfe 8eadbd9c 1bc4b4b0 579f8c1d 6a69fe45 bf835f6d 026ca542 58c8d878 5ffd5653 92f0e61d 9d444ab8 c298af4d 195d53bc cbcd0954 4f1ff449 fc82e738 9f929f08 f057464d f2012465 f174d317 9e21eb21 3437fbd8 46a3d9df 797c01e5 ca5f0f2d",
+    "chapters 4": "ef4d869f a9c0b691 b3884252 5d10f738 4b8ef0e5 1fea98ec c108cdbe a452611c f593235a 5ca1d2e3 93a1e42c 2db5e634 79f81369 3c5ea31a 987a7804 5f9e7912 6d41b47a 1be40217 f53c8229 27a9059b 1f2d935b e8c0d649 a3132806 d2f08dff 77749c92 cdccfd92 8468fb30 4e0df27d d427e935 4d671a3e 1201e2ed 53e932e5 32f693c7 c632a62f 3f9e6560 2bec5670 db686a7a 2b7e2660 b23dd90e ae6ecf71 c619005f 5b993c1d e32c5e47 0667fc56 a8791271 21ebee4c 76f77661 75d981b6 e2531478 35bf2721 27d80be2 2c45550b 66580914 5ab693a3 116be1c6 416b8297 d0a6402b 1acb90b3 285346c0 9c85ccdd 9860e9e8 60f3e256 5a25b36b 670af021 d82e19ac 38fb3ce3 3a34107b bb0eb39a 27ac71ef 7601ad7d c041cdc7 8635a545 0a3b1e6e 5c4c9101 325ad5fd a766a4fe 3573183d 452b7d46 c76b527c",
+    "chapters 5": "c44ee264 3b79b569 a5864bdb c5056e24 1eecc5be 6433af5a 6a414cd7 e7cb742e f9cc8e75 7759b042 3668a15e b425553d 8724dd15 45f180ca 9ba2accd 55210139 307e38a4 34096b0b 85a1592d 606d8490 ef0994cd efebdfc0 35521e0c 02d15b04 3491c607 ab1ae078 060af547 58ef9c8c",
+    "chapters 6": "c7e4ddc5 b9e91b07 1c17142d af4dcbbd c220a4aa 3adbcc9d 14e274d3 ae9d049a ed23b8b4 e41326cc 496b5f8c 7fec8fe1 8831db0f 7cd9a585 92def42d b5eab57c c0b68b99 32cc5c85 6bcf30df 3a59d753 4a6bf159 94fc0fc5 35be9c67 47bc0587 dc4f982b 11adff50 cd13dca7 98fc2c4f dfe78f6e 14bc682a 8e0a41ff e4493b29 de0e0d7d 1d1ab3c3 08e95b9a b199fcf4 177efb87 e4616f4d 988216d7 3802b22d 888979a4 9a6fcb3a afb9c702 3d64f2e4 cf3ea20b 0b354530 78bf090e",
+    "chapters 7": "1b257e9b 75c13885 d0e11399 694a1297 fa4d8182 8c3fc7ea eb394b11 edbb7256 d1221599 e3e88001 a8912df8 3be24792 36443c67 b5540711 1f25f85c aa0ab1ff 07e83bd7 651cf762 86bd9b70 50c8ec87 2a8d59f0 be544183 06a38872 1dc5f722 63a54951 1a72932b 603fcde5 481d6c14 b22036e4 e5e02e15 3dde989f c39e761e 6bb10636 98dbc669 1800609a 04787ef7 f2fc6bd6 0a063f30 a9789120 43f08ace 52b93881 5abe0bf2 7df40e19 5fbf602a 59e4c807 79c8459d 556ff84b 64544560 3fef7aee e0b7467f 4b6b9187 1690e37a a819e385 8ff49d98 0520a524 c1daad8c bb066819 b38170e1 7550ab0c ec431d0f 9e061a69 061c2b94 5a9ee96d 91ba0d3d",
+    "chapters 8": "e6296652 ff906183 c4ba1b64 2de7d018 b072e0c4 db03fdc2 20c56723 5e4eec14 5cca66e7 131dd827 d9bbe8ab 2aa74136 63f4e9cc 410f04b7 0800cbe8 512afc15 d0ceb697 b953ca14 aaaefe62 28d467ce 289a1c21 96f1fb65 f827b217 0b799e7f 176f878f db0d44e7 beb1c78f eb7c7a0a 1a566e7d 2e062c2e bfce1b75 7e3b0553 36df2e1e",
+    "chapters 9": "13e30861 6b2c900c d3b10a23 3588f7f9 d1bc55ab 06421ab6 623999ff 347c7454 09ac2e40 16e673f2 31dcfb31 0459e32d 8f40de90 80ad534b 320a932e 7a1c775e 803fc704 290685e8 cf030d60 711053af be5217bc 1d269644 c1a8871f 31c283af 8f6e1acb 38e19251 7c2a987d 7c0851c3 2037a42e 7c817f38 bba56682 24c850b0 3f7ed0c2 7f712c48 be2a66bf 28abdb36 11b7ddad 2683ab4c b26b6fa1 0648af98 f15b1143 2a860bae 173bdf9d 5ee9374f bcf2a08e 320918ae 2e85bf55 97d9716d cd8a7582 5c87bbe2",
     "maps": "e86e3983 7f111826",
-    "stops": "805e7afc 5450138f 7ea4e7b3 d9405c2c e213063a 5556cbc0 1cb95714 3eed7d36 f99a756f cc3187e5 32af7db6 aad8f14b",
-    "glossary": "3e56e074 d73edc28 d3f51aaa 515a266f af9fff0f e3f347c1 43cea501 34ee926f cf478311 ce25b6cd 78414fd3 3d3c6c30 753aacd7 b3a19669 11aded8d 7d4d6692 fb0c055e 318d4949 6a3cea08 5597cc4a 60403709 763db9c9 0c906263 a51ddab2 f8948b12 84314191 58602676 662c0f6b f0bd19bf 63cb7442 c393c8cd eb2e771c e36088ec d44d519f 1bc93434 2cdee68f 55eeb00f 7037307c bb123590 f8a47bf6 45137978 7f277856 69c11ae4 7b0c286a f7a9ddbc 550dbc9d 5f378d67 c7788fe7 656312d6 870ee174 d8ee6038 63a63226 91c51390 d9d833c3",
-    "years": "03388cf7 a5084389 a15be940 571c5750 6a740f02 154bd3d1 f8d55d3c a8706a40 951e28ab c398fc82 1638c904 a638c390 0fee5190 99294710 4499c6e8 2c5a0ec0 2a99b2bd ea83d8d6 51dd15ba 6bc090fc 6762833e f01ac2c5 302ad7f5 49f2a5d8 d2c676ce 3d202c74 edb5faf5 9c9f6778 29f07f69 82927323 631d1831 bc0b0b81 e6c6180e 15b4a8f7 85580be2 f6900c39 dba0d8d7 4304c25c 11100d4d",
+    "stops": "805e7afc 5450138f 7ea4e7b3 d9405c2c 9409da5c 5556cbc0 b4582251 3eed7d36 5fb6e9bb cc3187e5 32af7db6 aad8f14b",
+    "glossary": "3e56e074 d73edc28 d3f51aaa 515a266f af9fff0f e3f347c1 43cea501 34ee926f cf478311 ce25b6cd 78414fd3 3d3c6c30 753aacd7 b3a19669 11aded8d 7d4d6692 fb0c055e 318d4949 a329538f 5597cc4a 60403709 763db9c9 0c906263 a51ddab2 f8948b12 84314191 58602676 662c0f6b f0bd19bf 63cb7442 c393c8cd eb2e771c e36088ec d44d519f 1bc93434 2cdee68f b57c319f 7037307c 3f53cb97 f8a47bf6 45137978 7f277856 69c11ae4 7b0c286a f7a9ddbc 550dbc9d 5f378d67 a3c8fd3d 656312d6 870ee174 d8ee6038 63a63226 91c51390 d9d833c3 d39f5529 edafcf5f 908ce857 8d9276d9 5b9673bb d03b0e24 58445284",
+    "years": "03388cf7 a5084389 a15be940 571c5750 6a740f02 154bd3d1 f8d55d3c a8706a40 951e28ab c398fc82 92e3decc 4d571356 0fee5190 99294710 4499c6e8 2c5a0ec0 2a99b2bd ea83d8d6 51dd15ba 6bc090fc 6762833e f01ac2c5 302ad7f5 49f2a5d8 d2c676ce 3d202c74 edb5faf5 9c9f6778 29f07f69 82927323 631d1831 bc0b0b81 e6c6180e 15b4a8f7 85580be2 050317d1 fb64173f 4304c25c 11100d4d",
     "family": "b4ae6ccd 092c7346 06cdf2d5 cbe4e0c0 c949f812 6c8c2d25 1b73f3ae 889e1572 52b08b10 aaaa4475 5d66c5a1 9d6c70c2 3460b3bd 64e814d4 1d551440 acb856b7 91c9994e e929b931 90add29b 82bee411 dcafc695 bed28b6e",
     "world": "e7cca4eb 7ba026a8 a0124aed ccd45ad4 d68cdd49 f4b72847 f17ae26a 23331a7f ab6cddb7 49aed119 e5d27913",
-    "witness": "b779b089 b672fb29 1cc0ed06 d51780f5 d7384995 8426c3f4 2d2b0269 c26c8c5e e8790d20 42ae5f04 9a279548 1785444a 2de463dc",
-    "unknown": "d1b299ae 694ec459 2724a238 a92cdf73 722f7082 d1482713 db079740 6ef02199 fe9ffe25 048677f0 125a24fd 60497c84 1c137c42 7302e86c fb7dfc55 072f61b2 e0098d57 54c4a30d 71c84945 d1f49a2a b2ecefa5 80b8b124 230d109b 5c31ecd4",
+    "witness": "b779b089 b672fb29 1cc0ed06 d51780f5 d7384995 8426c3f4 e414c75c c26c8c5e e8790d20 42ae5f04 9a279548 1785444a 2de463dc",
+    "unknown": "d1b299ae 694ec459 2724a238 a92cdf73 722f7082 d1482713 db079740 6ef02199 fe9ffe25 048677f0 125a24fd 60497c84 1c137c42 7302e86c fb7dfc55 072f61b2 ad1952d0 5c8596d2 71c84945 d1f49a2a b2ecefa5 80b8b124 230d109b 5c31ecd4",
     "sourceIntro": "25e1b8fa 7a7a4300 91e0f15f 2cc27eba 6e5b75a7 f222e744",
-    "sources": "43e39d92 3a985a89 9caba71b ff5a0ac1 35140ea1 4faec642 dabaebd9 0fb1f8c8 45772a20 d7b84ea3 d44be443 f102b050 1161423d fae20f4f 63618ac2 eb17d1c1 0d8e312e 099c1ebb 338f3356 85948799 3beb5529 8db0ca31 642d5f54 7a2e32af 6c97d0c8 8a6d502a e6765171 f793059e f98ab030 591fba65 973e10c4 ca226a35 5c62a603 636a04e9 7c356c69 33549dfa 32725376 80781365 0bb10654 9c1e85ce 88c11f2f 9298ea00 3134fdb1 40fc8c64 7508948d 499a746c b5749322 5f280f7f 4bec7e38 58a3e0b2 f3dddf2e 2570cf7f db3a57fe 30d93b83 bd1d47e9 7f38711e 864cf812 f8a5b0ad 7aec45c1 a9b854e4 ec259b77 0bc8272a 84ec8b4a e423a85a 86ef7e68 3aa5b347 17884453 bb5625a4 8c07ee4e 0c47e47d da98b2bf b1e3ea5e 253ca1da 3d9c99b3 35988d74 c93b7a6c 9e862857 28676f8d a87b21c3 8667c435 82a41373 79073bf1 319bd6b2 964ceb55 d7d31054 ea1d983f f13e4a44 b25181f9 2297a003 7cd946c7 d6628e5f 11e432a5 3faf5809 94794b83 84816278 27b5f754 4e99d9e1 d1ad4c1e d0209345 4f054778 f62c9af6 2fc38a12 3399e4bc de7bcadb cc6fcf73 d129fc57 49f755b8 751b97bd d76dcac6 575fc09d 85a91b50 cd00af60 15d5a13c c512fda4 cc6f8108 b0097d07 635faae9 3a461f53 ec63f291 ad7f5b35 760dcf5d 3740eb47 fb766bc9 48b93bba 82026e18 e3633b3b 32527bb4 dd46ec44 bf7a64cf d8217f48 a29373a7 aa09058c 8b6622d7 43f40179 4c4662e9 f3a09f6b 995d564b b0f8f243 83cfa603 d69644b0 ceade9d8 2d68919f",
-    "pictures": "e3cbcddc 30e47f33 c5366e92 1ecbb3ee cd74a09a 40ee5bbe c25c2665 79bee352 0c753fa0 d8f1dc97 81e2b80a a484c472 d805d69c 05863625 53d26d17 e75ffc89 e759945d a656b3b2 98c50210 e1782887 a3485577 be467aa0 9c309368 52014710 0c3953a0 7d7e6598 205ef468 9757d2a1 8dff5f43 d7c3140b f53c7cfc 1a62328d c1cf0672 5f35db3b c950dd3a 34dc9f2d 1743b6ea b8a2ab8f 033b917c e1f54343 ee4bf23b",
+    "sources": "753cbd60 3a985a89 9caba71b ff5a0ac1 35140ea1 4faec642 054fbbd2 4dc9d4b7 7e1ac3f7 0ac18366 433a4062 f102b050 1161423d fae20f4f 63618ac2 8bb6bfa4 fedd5a2e c1dd815d fd39660f b7cd4672 3beb5529 8db0ca31 642d5f54 7a2e32af 6c97d0c8 1703d49b e6765171 e7e223a2 197ac077 495879e9 973e10c4 ca226a35 5c62a603 636a04e9 7c356c69 33549dfa 32725376 80781365 0bb10654 9c1e85ce 88c11f2f 9298ea00 3134fdb1 0aea29ee bf07444f 31804d1a b5749322 5f280f7f 4bec7e38 58a3e0b2 f3dddf2e 2570cf7f db3a57fe 30d93b83 bd1d47e9 7f38711e 864cf812 f8a5b0ad 7aec45c1 a9b854e4 ec259b77 0bc8272a 84ec8b4a e423a85a 86ef7e68 3aa5b347 17884453 bb5625a4 8c07ee4e 0c47e47d da98b2bf b1e3ea5e 253ca1da 3d9c99b3 35988d74 c93b7a6c 9e862857 28676f8d a87b21c3 8667c435 82a41373 79073bf1 319bd6b2 964ceb55 d7d31054 ea1d983f 56074352 b25181f9 32e28f80 7cd946c7 d6628e5f 11e432a5 c5a8d8e7 94794b83 84816278 1cf192c2 4e99d9e1 d1ad4c1e d0209345 4f054778 f62c9af6 2fc38a12 c4a05eff de7bcadb cc6fcf73 d129fc57 49f755b8 751b97bd a1d9722f 575fc09d 85a91b50 cd00af60 15d5a13c c512fda4 cc6f8108 b0097d07 635faae9 3a461f53 ec63f291 ad7f5b35 760dcf5d 3740eb47 fb766bc9 48b93bba 82026e18 e3633b3b 32527bb4 dd46ec44 bf7a64cf d8217f48 a29373a7 cd7422b0 8b6622d7 43f40179 4c4662e9 f3a09f6b 25db50a8 995d564b b0f8f243 83cfa603 d69644b0 ceade9d8 2d68919f",
+    "pictures": "3edebbb6 30e47f33 c5366e92 1ecbb3ee cd74a09a 40ee5bbe c25c2665 79bee352 0c753fa0 d8f1dc97 81e2b80a a484c472 d805d69c 05863625 53d26d17 e75ffc89 e759945d a656b3b2 98c50210 e1782887 a3485577 be467aa0 9c309368 52014710 0c3953a0 7d7e6598 205ef468 9757d2a1 b4299bc7 d7c3140b f53c7cfc 1a62328d c1cf0672 5f35db3b c950dd3a 600bf239 46f844f3 b8a2ab8f 033b917c e1f54343 ee4bf23b",
     "visit": "00928414 3e4fcb1f 1bd59323 8b580ae8 9d12b6b0 d17a0acf 6c0f6f60 17859960 7cc7dee9 2305bcd4 6547c37c ac24b002 de5fd2d2 38da4aeb",
     "sentence": "ba765cea",
-    "attribution": "88b9048c 8932575e",
-    "exercises": "fb2b52de ca38ee90 eaea5097 5170de24 184bc6d8 51d54213 c7512e9d 76cc01ef 724e2585 614ea0db ce6ee02d 45fb5750 d214617e 47dfd89a 74a0f77a ccc2109c 53f79438 4b499bd6 05063466 19c47b19 f167b905 40f5793f 8ce4ef4b 0b8960d4 79d07680 9431b9ec 86921d4e cd7a7773 a246837c 2ebc1e81 4e117170 fc08f6a0 e1464751 9fe2fc17 0c909dff 88528309 fb2e25f6 0367d7c1 faded52b 1882758c dc2720c3 e02d7790 34259069 59bb76ee f60a7b3e 543d844d a1438d9e c9fc8d03 5bc61f1d 9d442d33 94469df6 503fc865 1485d1dc fa5cf458 357c8035 62d12d9a a76e10cb 3f53e90a 39f4f786 2c7bc682 519e6258 833f1e10 eb089e0d 01845123 b0d01f77 a253cd53 82b4372e 79cdc6d3"
+    "attribution": "88b9048c bf3c4c0e",
+    "exercises": "fb2b52de ca38ee90 eaea5097 5170de24 184bc6d8 51d54213 c7512e9d 76cc01ef 724e2585 614ea0db ce6ee02d 45fb5750 d214617e 47dfd89a 43e356c8 10eebf92 e767e312 4b499bd6 05063466 19c47b19 f167b905 40f5793f 8ce4ef4b 0b8960d4 79d07680 9431b9ec 86921d4e cd7a7773 a246837c b5f13453 75bc5632 e0e7021e 4eabf92b 977c1a2f 0c909dff 88528309 fb2e25f6 0367d7c1 faded52b 1882758c dc2720c3 e02d7790 34259069 7e8c6285 b40c9b90 543d844d a1438d9e c9fc8d03 5bc61f1d 9d442d33 94469df6 503fc865 1485d1dc fa5cf458 357c8035 62d12d9a a76e10cb 3f53e90a 52c28b98 8f6e71a6 519e6258 833f1e10 eb089e0d c1245f67 fad7f219 c5a182e0 352a767c 79cdc6d3"
   }
 }
