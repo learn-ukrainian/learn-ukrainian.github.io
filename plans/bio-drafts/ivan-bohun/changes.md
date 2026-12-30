@@ -124,4 +124,59 @@ The two jokes in 32 and 43 stay in reported speech. The contemporary's words in 
 
 The story glosses «відбуватися кров’ю», «зросши», «їлисьте» and «козаком» in context. The third exercise repeats the last gloss. Thirteen cards explain words on first use. The original cards for «орда» and «ротмістр» also open on their next occurrence. The map, chronology and announcement still describe the same events.
 
-The 63 answers for Bohun in hist20-rc-vyb on 59fd6af14e91 already stand in source check 9, with both findings settled. The order and all 160 answers in hist20-rc2-14992 on 5de94b1ecf26 concern three other biographies. None of their IDs matches a sentence of Bohun. No answer from that run has been assigned to him. Both teacher answers (hist20-teach-bohun and hist20-teach-bohun5) read the text brought over from 4df7c857f487. The changed text still needs its own reading and comparison.
+The 63 answers for Bohun in hist20-rc-vyb on 59fd6af14e91 already stand in source check 9, with both findings settled. The order and all 160 answers in hist20-rc2-14992 on 5de94b1ecf26 concern three other biographies. None of their IDs matches a sentence of Bohun. No answer from that run has been assigned to him. Both teacher answers (hist20-teach-bohun and hist20-teach-bohun5) read the text brought over from 4df7c857f487.
+
+## Comparison and rereading on 30 December 2026
+
+Comparison 10 (hist20-rc6-bohun2) covered 160 passages. The checker confirmed 135 and found no claim in 14. For the other eleven, the record quotes the encyclopedia and the two journal issues consulted separately. Scans of the issues are available for [1998, no. 1](https://archive.org/download/uizhur/1998_1.pdf) and [2000, no. 2](https://archive.org/download/uizhur/2000_2.pdf).
+
+The teacher reread the revised text (hist20-teach6-bohun) and found no required changes. We declined the suggestion to expand the card for «здоров». Paragraph 78 gives the threat in context, and the card already explains the short form and identifies the threat to Skuratov.
+
+## Editorial notes for the revised text
+
+All three teacher answers identify the same plan. The scene list and the original fact check retain the versions sent to the teacher. The following amendments apply to those records. The scene numbers and the sentence numbers in the two tables refer to the original draft.
+
+Тетяна Яковлєва й Тетяна Таїрова-Яковлева — одна дослідниця. У посиланнях збережено прізвище, під яким вийшла кожна праця.
+
+| № | Де й коли | Люди, дія, слова й ціна вибору | Яке свідчення, № | Місце в оповіді |
+|---|---|---|---|---|
+| 46 | Умань, січень 1655 | Залога палить передмістя. Обмерзлі вали блищать на сонці. Дахи вкривають мокрими ковдрами. Міщани гасять запальні кулі мокрими кожухами. | Запис 125–128 | Основна |
+| 54 | Київ і Торчиця, серпень 1658, старий стиль | Не вдалося вибити московську залогу. За Сербином, Богун прийшов у самій сорочці. | Запис 146 | Основна |
+| 62 | Десна й королівський табір, 27 лютого 1664, новий стиль | Лід псується. Ян Казимир кличе на раду старшину. Почобут-Одланицький пише про раптове викриття й наказ убити. Що встиг Богун? | Запис 163–166, суперечки 168, 170, здогад 169 | Основна, не відтворювати сутички |
+| 63 | Лист від 24 березня 1664, місце не вказане | Ян Казимир пише дружині «Насправді Богун найзліша людина на світі». Короля попередили козацькі офіцери. | Запис 167, 171 | Основна, повернення до першого попередження |
+
+| Абзац і речення | Остаточне речення | № | Висновок | Зміна або застереження |
+|---|---|---|---|---|
+| 20.4 | У хроніста Веспасіана Коховського козаки ще напередодні прикрили їх сіном, у Степанкова ополонки сховані під соломою й снігом. | 44 | У межах версії | — |
+| 23.1 | Польський ротмістр Гулевич, що брав участь у переговорах, уважав Богуна за «чоловіка, правда, лицарського, але при тім дуже зухвалого». | 55, 58 | Відповідає | Грушевський називає з козацького боку кількох сотників. |
+| 66.2 | Дахи застелили мокрими ковдрами. | 127 | Відповідає | На с. 1042 двічі «коцами». УМІФ, «коц» — «ковдра». |
+
+## Уточнення до оповіді для читачів
+
+Нумерація в цьому розділі відповідає сторінці.
+
+| Абзац | Слова | Як перевірено |
+| --- | --- | --- |
+| 32 | Богун відповідає, що вони віддячили йому купіллю за купіль. | «він відповідав, що Поляки віддячили» (57). Непряма мова. |
+| 43 | А король нібито пожартував, що в них, мабуть, ноги заболіли. | Грушевський, т. IX, розд. III, ел. стор. 5, «король мав іронічно завважити, що мабуть ноги». Це переказ. |
+| 67 | Тобто за цю війну доведеться розплачуватися власною кров’ю. | Лист Олекшича (116) і вислів «розплачуватися кров’ю» у статті «розплачуватися» СУМ-20 (копія slovnyk.me). |
+| 83 | «Зросши» — це сучасне «зрісши», а «хліб їлисьте» означає «ви їли хліб». | Липинський, с. 164, «спільно зросши в Україні», «разом хліб їлисьте». УМІФ, «зрости», «їсти». |
+| 87 | «Козаком» тут означає «козакам». | Самовидець, с. 94, «А козаком Богунові Борзна здалася», «которим кривди не было». УМІФ, давальний множини «козакам». |
+
+### Нові картки в порядку появи
+
+| Абзац | Слово в тексті | Заголовок | Джерело |
+| --- | --- | --- | --- |
+| 1 | міщани | міщани́н | УМІФ · ЕІУ, «Міщани» |
+| 10 | сотники | со́тник | УМІФ · СУМ-20 (копія slovnyk.me) |
+| 14 | злотих | зло́тий | УМІФ |
+| 28 | лінію | лі́нія | СУМ-20 (копія slovnyk.me) · Грушевський, т. IX, розд. II, ел. стор. 7 |
+| 31 | Хроніст | хроні́ст | УМІФ · СУМ-20 (копія slovnyk.me) |
+| 36 | хан | хан | УМІФ · СУМ-20 (копія slovnyk.me) |
+| 44 | обозних | обо́зний | УМІФ · СУМ-20 (копія slovnyk.me) |
+| 57 | се | сей | УМІФ · СУМ-20 (копія slovnyk.me) |
+| 65 | шляхетство | шляхе́тство | УМІФ · СУМ-20 (копія slovnyk.me) |
+| 73 | ласкав | ласка́вий | УМІФ · СУМ-20 (копія slovnyk.me) |
+| 73 | начальні | нача́льний | УМІФ · СУМ-20 (копія slovnyk.me) |
+| 74 | замішання | заміша́ння | УМІФ · ВТС |
+| 78 | здоров | здоро́вий | УМІФ · ВТС · Грушевський, т. X, розд. III, ел. стор. 1 |
