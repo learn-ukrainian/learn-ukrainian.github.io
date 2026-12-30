@@ -246,6 +246,460 @@
       "of": 1017,
       "text": "8f6c97e4",
       "faults": []
+    },
+    {
+      "page": "bio/anna-yaroslavna",
+      "date": "2026-12-29",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 129,
+      "of": 1020,
+      "text": "691e26a5",
+      "ids": "4d07da06 89a4f09e 400987ad e574cc43 e3540fe1 0bad6a6c 65f000f5 6f6257df ecfcca2e 0989f0b8 fd40640b c78fb458 0b8df4e1 c0fc28ee 4c7e34f2 64588893 1a8b19da 46bc2729 23361d30 7a5387f8 ce175a17 5e4563c1 3614e76d 24b68135 7f226299 49e9767f 0e95a74f 34bf4bb9 86f46dcb 16d80b83 e4fcbadf 3d5cd229 46e06b7a 89f5b11c 1532609a 024033bd 7dafb874 1123a4b7 e082386e 2be9366e e74896b2 e9e094c4 932fafbc 2c0662b4 4017a96c 43ab8471 d7e496f9 09bba0b6 ad5c6c74 97e39319 d6438a9b f4a5a0bd 74fc7a57 f903cdc5 83014d7e 699fd862 5c56e8e5 2d9d5b60 612e240d 7853ab95 d27247dd 8edbd7c2 710ae748 a1bd8ce4 a22304b0 b1ba2a47 6de0eeba 24e3d369 7dfd7cf1 e5039b9e e2a7bfa0 89803021 dc94fd15 7fe8475c d2df1796 529a2bf1 537fbf15 a7c11359 a78a4416 c751bc29 3de0ba61 81db8ad8 12a4ecca be8ef620 6e1a446e 2e91d87b 8c5b5984 daee62d2 b519c3c6 8ae24672 5baef6b1 2ee4a06c 66292d85 2066a087 687eca0d 2025980d 72b7e986 19a7794a 19b98b5c 0652edf9 0ba3af91 4f58b09c 0d34d6ab 40e3789d f1aa6437 27905972 2e5d7b8e ce7b2ee5 319b218d 646b3b35 2cdbfdee aa01bab5 e4b0c6d6 6d13bb35 eb78803e dc960e3e dd5687fd 4e63b453 4a25f096 f02d50e1 3b771c47 7446baee 950f66d8 613f4527 19552a7b d863995e 0b7e746b 2f24b9dd adb9285d",
+      "faults": [
+        {
+          "words": "32277efe",
+          "kind": "uncheckable",
+          "said": "Нікітенко, с. 137 ⟨https://nrpcult.ukma.edu.ua/article/view/361957⟩.",
+          "why": "У прикріпленому файлі є лише вебсторінка статті https://nrpcult.ukma.edu.ua/article/view/361957 з анотацією та бібліографією, без PDF-тексту статті (с. 137); на сервері sources цього тексту немає, а відкрити мережевий PDF неможливо.",
+          "settled": "kept: Нікітенко, Printed p. 137, PDF 18 «Всі інші персонажі портрета»."
+        },
+        {
+          "words": "aca3355a",
+          "kind": "uncheckable",
+          "said": "«Всі інші персонажі портрета належать до родини Володимира і Анни».",
+          "why": "Цитату віднесено до с. 137 статті Нікітенко 2026, але прикріплено лише HTML-сторінку з анотацією (https://nrpcult.ukma.edu.ua/article/view/361957) без повного PDF-тексту; у sources тексту немає.",
+          "settled": "kept: Нікітенко, p. 137 «належать до родини Володимира і Анни»."
+        },
+        {
+          "words": "a9313f34",
+          "kind": "uncheckable",
+          "said": "Нікітенко, с. 125 ⟨https://nrpcult.ukma.edu.ua/article/view/361957⟩. «дуже ранні софійські графіті.",
+          "why": "Прикріплено лише сторінку анотації https://nrpcult.ukma.edu.ua/article/view/361957 без PDF-тексту с. 125; перевірити цитату й номер сторінки неможливо, у sources тексту немає.",
+          "settled": "kept: Нікітенко, Printed p. 125, PDF 6 «дуже ранні софійські графіті.»"
+        },
+        {
+          "words": "a02f058f",
+          "kind": "uncheckable",
+          "said": "Найдавніші з них містять дати 1018 та 1019 рр., коли діти Ярослава ще навіть не народилися».",
+          "why": "Продовження цитати зі с. 125 статті Нікітенко 2026; прикріплено лише HTML-сторінку з анотацією без повного PDF-тексту, у sources тексту немає.",
+          "settled": "kept: Нікітенко, p. 125 «1018 та 1019 рр., коли діти Ярослава ще навіть не народилися»."
+        },
+        {
+          "words": "32277efe",
+          "kind": "uncheckable",
+          "said": "Нікітенко, с. 137 ⟨https://nrpcult.ukma.edu.ua/article/view/361957⟩.",
+          "why": "У прикріпленому файлі є лише вебсторінка статті https://nrpcult.ukma.edu.ua/article/view/361957 з анотацією без PDF-тексту с. 137; у sources тексту немає.",
+          "settled": "kept: Нікітенко, Printed p. 137, PDF 18 «Всі інші персонажі портрета»."
+        },
+        {
+          "words": "aca3355a",
+          "kind": "uncheckable",
+          "said": "«Всі інші персонажі портрета належать до родини Володимира і Анни».",
+          "why": "Цитату віднесено до с. 137 статті Нікітенко 2026, але повного PDF-тексту не прикріплено (лише сторінка анотації https://nrpcult.ukma.edu.ua/article/view/361957); у sources тексту немає.",
+          "settled": "kept: Нікітенко, p. 137 «належать до родини Володимира і Анни»."
+        },
+        {
+          "words": "a9313f34",
+          "kind": "uncheckable",
+          "said": "Нікітенко, с. 125 ⟨https://nrpcult.ukma.edu.ua/article/view/361957⟩. «дуже ранні софійські графіті.",
+          "why": "У прикріпленому файлі є лише сторінка анотації https://nrpcult.ukma.edu.ua/article/view/361957 без PDF-тексту с. 125; перевірити цитату й сторінку неможливо, у sources тексту немає.",
+          "settled": "kept: Нікітенко, Printed p. 125, PDF 6 «дуже ранні софійські графіті.»"
+        },
+        {
+          "words": "a02f058f",
+          "kind": "uncheckable",
+          "said": "Найдавніші з них містять дати 1018 та 1019 рр., коли діти Ярослава ще навіть не народилися».",
+          "why": "Продовження цитати зі с. 125 статті Нікітенко 2026; прикріплено лише сторінку анотації без повного PDF-тексту, у sources тексту немає.",
+          "settled": "kept: Нікітенко, p. 125 «1018 та 1019 рр., коли діти Ярослава ще навіть не народилися»."
+        },
+        {
+          "words": "521bccc0",
+          "kind": "uncheckable",
+          "said": "Херсонес стояв там, де тепер Севастополь (ЕІУ ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIu&P21DBN=ELIB&S21CNR=20&S21COLORTERM…",
+          "why": "Сторінку ЕІУ https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIu&P21DBN=ELIB&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Khersones_zapovidnyk&Z21ID= не прикріплено, а на сервері sources цієї статті ЕІУ немає.",
+          "settled": "kept: Зубар, Буйських, ЕІУ, т. 10, с. 373. «нині — городище, розташоване на території м. Севастополь»."
+        },
+        {
+          "words": "f431428a",
+          "kind": "uncheckable",
+          "said": "Загалом Вортман налічив двадцять вісім документів, укладених від імені Анни або за її участю як королеви (ЕІУ ⟨https://resource.history.org.ua/cgi-bin/eiu/hi…",
+          "why": "Прикріплена копія сторінки ЕІУ Anna_Y — це архівний знімок Internet Archive від 21.07.2019, де є лише стаття М. Котляра 2003 р., без статті Д. Вортмана 2025 р.; на сервері sources статті Вортмана немає, а відкрити живу сторінку неможливо.",
+          "settled": "corrected"
+        },
+        {
+          "words": "40ca6724",
+          "kind": "uncheckable",
+          "said": "Луняк датує Аннину грамоту 1060 роком, в описі абатства в путівнику Санліса стоїть 1066-й, а Вортман залишає проміжок від 1065 до 1069 року.",
+          "why": "Частини про 1060 р. у Луняка (Sources.html) та 1066 р. у путівнику Санліса (PDF с. 6: «12 Abbaye royale Saint-Vincent / 1066 (Anne de Kiev)») підтверджуються, але частину про Вортмана (1065–1069) перевірити неможливо: прикріплена копія ЕІУ Anna_Y є знімком Internet Archive 2019 р. і містить лише статтю Котляра 2003 р. без статті Вортмана; у sources її немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f593239b",
+          "kind": "uncheckable",
+          "said": "Вортман, ЕІУ ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21…",
+          "why": "Прикріплена копія ЕІУ Anna_Y — це знімок Internet Archive від 2019 р., який містить лише статтю Котляра 2003 р. і не містить статті Вортмана 2025 р.; живу сторінку відкрити неможливо, у sources тексту немає.",
+          "settled": "kept: Вортман, ЕІУ online: «Вортман Д.Я. АННА ЯРОСЛАВНА [Електронний ресурс]»"
+        },
+        {
+          "words": "776dd594",
+          "kind": "uncheckable",
+          "said": "«Між 1065 і 1069 А.Я. заснувала (або відновила) монастир св. Вікентія у м. Санліс».",
+          "why": "Цитату взято зі статті Д. Вортмана в ЕІУ (Anna_Y), якої немає в прикріпленому знімку Internet Archive 2019 р. (там лише стаття Котляра 2003 р.); у sources її немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "8a045831",
+          "kind": "uncheckable",
+          "said": "Вортман, ЕІУ ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21…",
+          "why": "Прикріплена копія ЕІУ Anna_Y є знімком Internet Archive 2019 р. і містить лише статтю Котляра 2003 р. (де сказано «одного з керівників 1-го Хрестового походу»), без статті Вортмана 2025 р.; живу сторінку відкрити неможливо, у sources статті Вортмана немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "b584d0d7",
+          "kind": "uncheckable",
+          "said": "«Енциклопедія України» ⟨https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CA%5CN%5CAnnaYaroslavna.htm⟩ (англійською), Реймська бібліотека ⟨ht…",
+          "why": "Сторінки IEU (AnnaYaroslavna.htm) та Реймської бібліотеки (manuscrits.aspx) прикріплено й підтверджено, але адресу Національної бібліотеки Франції https://archivesetmanuscrits.bnf.fr/ark:/12148/cc97529g/cb1 не прикріплено, і її неможливо відкрити.",
+          "settled": "kept: BnF, Picardie 294 (38). «Diplôme de Philippe Ier, concernant les autels de Pernant et Colombes, avec la souscription de la reine Anne de Kyiv»."
+        },
+        {
+          "words": "2d2d72ad",
+          "kind": "uncheckable",
+          "said": "Дві статті про Анну ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P0…",
+          "why": "Прикріплена копія сторінки ЕІУ Anna_Y є архівним знімком Internet Archive від 21.07.2019, на якому міститься лише одна стаття (М. Котляр, 2003), а не дві статті; живу сторінку відкрити неможливо, у sources статті Вортмана 2025 р. немає.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/anna-yaroslavna",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 55,
+      "of": 1025,
+      "text": "4137393b",
+      "ids": "fa5d3d60 3b0fed44 d6f6b28c a0cfcdf7 ce175a17 5e4563c1 3614e76d 24b68135 0e95a74f 34bf4bb9 86f46dcb 16d80b83 e74896b2 691c747f 59cfb663 07668d6c 64fd2fa1 3b36ee14 e85a5356 6554ea2d 8c5b5984 8ae24672 5baef6b1 936f8ed4 e72f27b6 949027fa 8594e207 7a4458c5 a34bbf51 385a87fd 3fcc1f13 adab1c77 4e9b4a5f 42adee1f 1bf5e2cc 69d86d2b b4be1a85 880b0abd fb1c62fe c78e5969 f77cbc97 3a765e47 75d5e62c 4e63b453 97b0b555 3f3d45ce c40bdc82 f6def3a7 996b5f41 420024ee 0b7e746b ce5bda05 b86fb813 1b9623f7 41962114",
+      "faults": [
+        {
+          "words": "3eb8d202",
+          "kind": "uncheckable",
+          "said": "Близько 1024 року пише Ворд ⟨https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf⟩, близько 1032-го — Котляр в ЕІУ ⟨https://resource.histor…",
+          "why": "Ward 2021, p. 399 (PDF p. 1, https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf) confirms 'Queen Anne of Kyiv ( c. 1024–c. 1075 )', but the second named source — Котляр в ЕІУ (https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21P02=0&S21P03=TRN%3D&S21COLORTERMS=0&S21STR=Anna_Y) — is listed as not attached, not present in the sources server, and the writer's excerpt is not the source.",
+          "settled": "kept: Ward, p. 399, «Queen Anne of Kyiv (c. 1024–c. 1075)», Котляр, ЕІУ, т. 1, с. 91, «АННА ЯРОСЛАВНА (бл. 1032 - після 1075, не пізніше 1089)» (hist20-rc3-anna)."
+        },
+        {
+          "words": "521bccc0",
+          "kind": "uncheckable",
+          "said": "Херсонес стояв там, де тепер Севастополь (ЕІУ ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIu&P21DBN=ELIB&S21CNR=20&S21COLORTERM…",
+          "why": "The named EIU URL (https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIu&P21DBN=ELIB&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Khersones_zapovidnyk&Z21ID=) is listed as not attached, EIU is not in the sources server, and the writer's excerpt is not the source.",
+          "settled": "kept: Зубар, Буйських, ЕІУ, т. 10, с. 373. «нині — городище, розташоване на території м. Севастополь»."
+        },
+        {
+          "words": "8b0b8c89",
+          "kind": "uncheckable",
+          "said": "А Вортман припускає, що вдова могла шукати для себе й синів захисту в могутнього графа.",
+          "why": "The named source (Вортман, ЕІУ, https://resource.history.org.ua/...Anna_Y) is listed as not attached; searched all attached sources and the sources server for 'Вортман' with no match; the writer's excerpt is not the source.",
+          "settled": "corrected"
+        },
+        {
+          "words": "6d425b36",
+          "kind": "uncheckable",
+          "said": "За Вортманом, відомо двадцять вісім актових документів, укладених від імені Анни або за її участю як королеви (ЕІУ ⟨https://resource.history.org.ua/cgi-bin/e…",
+          "why": "The named source (Вортман, ЕІУ, https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21P02=0&S21P03=TRN%3D&S21COLORTERMS=0&S21STR=Anna_Y) is listed as not attached, not in the sources server, and the writer's excerpt is not the source.",
+          "settled": "corrected"
+        },
+        {
+          "words": "40ca6724",
+          "kind": "uncheckable",
+          "said": "Луняк датує Аннину грамоту 1060 роком, в описі абатства в путівнику Санліса стоїть 1066-й, а Вортман залишає проміжок від 1065 до 1069 року.",
+          "why": "Luniak (Sources.html: 'З хартії королеви Анни... (1060 р.)') and Senlis Guide (PDF p. 6, item 12: '12 Abbaye royale Saint-Vincent 1066 (Anne de Kiev)') are verified, but the third named source — Вортман, ЕІУ (1065–1069) — is not attached, not in the sources server, and the writer's excerpt is not the source.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f593239b",
+          "kind": "uncheckable",
+          "said": "Вортман, ЕІУ ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21…",
+          "why": "The named EIU URL (https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21P02=0&S21P03=TRN%3D&S21COLORTERMS=0&S21STR=Anna_Y) is listed as not attached, not in the sources server, and the writer's excerpt is not the source.",
+          "settled": "kept: Вортман, ЕІУ online: «Вортман Д.Я. АННА ЯРОСЛАВНА [Електронний ресурс]»"
+        },
+        {
+          "words": "776dd594",
+          "kind": "uncheckable",
+          "said": "«Між 1065 і 1069 А.Я. заснувала (або відновила) монастир св. Вікентія у м. Санліс».",
+          "why": "This quotation is from Вортман, ЕІУ (Anna_Y), which is listed as not attached, not in the sources server, and the writer's excerpt is not the source.",
+          "settled": "corrected"
+        },
+        {
+          "words": "8a045831",
+          "kind": "uncheckable",
+          "said": "Вортман, ЕІУ ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21…",
+          "why": "Explicitly cites and quotes Вортман, ЕІУ (https://resource.history.org.ua/...Anna_Y), which is listed as not attached, not in the sources server, and the writer's excerpt is not the source.",
+          "settled": "corrected"
+        },
+        {
+          "words": "b584d0d7",
+          "kind": "uncheckable",
+          "said": "«Енциклопедія України» ⟨https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CA%5CN%5CAnnaYaroslavna.htm⟩ (англійською), Реймська бібліотека ⟨ht…",
+          "why": "Internet Encyclopedia of Ukraine (https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CA%5CN%5CAnnaYaroslavna.htm) and Bibliothèque municipale de Reims (https://www.bm-reims.fr/PATRIMOINE/manuscrits.aspx) are attached and verified, but the third named address — Bibliothèque nationale de France (https://archivesetmanuscrits.bnf.fr/ark:/12148/cc97529g/cb1) — is listed as not attached and could not be opened.",
+          "settled": "kept: BnF, Picardie 294 (38). «Diplôme de Philippe Ier, concernant les autels de Pernant et Colombes, avec la souscription de la reine Anne de Kyiv»."
+        },
+        {
+          "words": "2d2d72ad",
+          "kind": "uncheckable",
+          "said": "Дві статті про Анну ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P0…",
+          "why": "The named EIU URL (https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21P02=0&S21P03=TRN%3D&S21COLORTERMS=0&S21STR=Anna_Y) is listed as not attached, not in the sources server, and the writer's excerpt is not the source.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/anna-yaroslavna",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 10,
+      "of": 1025,
+      "text": "4137393b",
+      "ids": "a0cfcdf7 e74896b2 07668d6c e85a5356 8c5b5984 8ae24672 5baef6b1 a34bbf51 4e63b453 0b7e746b",
+      "faults": [
+        {
+          "words": "8b0b8c89",
+          "kind": "uncheckable",
+          "said": "А Вортман припускає, що вдова могла шукати для себе й синів захисту в могутнього графа.",
+          "why": "newer edition: checked the attached printed Енциклопедія історії України, т. 1 (2003), с. 91 under Anna_Y, which contains only М. Ф. Котляр's 2003 article without Вортман's text or this supposition; the page cites Вортман's 2025 EIU article, and searching the attached file and the sources server returned no copy of it.",
+          "settled": "corrected"
+        },
+        {
+          "words": "6d425b36",
+          "kind": "uncheckable",
+          "said": "За Вортманом, відомо двадцять вісім актових документів, укладених від імені Анни або за її участю як королеви (ЕІУ ⟨https://resource.history.org.ua/cgi-bin/e…",
+          "why": "newer edition: checked the attached printed Енциклопедія історії України, т. 1 (2003), с. 91 under Anna_Y, which contains only М. Ф. Котляр's 2003 article (no mention of Вортман or 28 charter documents); the page cites Вортман's 2025 EIU article, and searching the attached file and the sources server returned no copy of it.",
+          "settled": "corrected"
+        },
+        {
+          "words": "40ca6724",
+          "kind": "uncheckable",
+          "said": "Луняк датує Аннину грамоту 1060 роком, в описі абатства в путівнику Санліса стоїть 1066-й, а Вортман залишає проміжок від 1065 до 1069 року.",
+          "why": "newer edition: Luniak (Sources.html: «З хартії королеви Анни, виданої на честь заснування та утримання обителі святого Вінсента в Санлісі (1060 р.)») and the Senlis guide (PDF p. 6: «12 Abbaye royale Saint-Vincent / 1066 (Anne de Kiev), XIIe - XVIIe s.») match, but the clause citing Вортман (1065–1069) refers to Вортман's 2025 EIU article, which is not in the attached printed ЕІУ т. 1 (2003), с. 91 (only Котляр's 2003 article, without these dates) nor in the sources server.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f593239b",
+          "kind": "uncheckable",
+          "said": "Вортман, ЕІУ ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21…",
+          "why": "newer edition: checked the attached printed Енциклопедія історії України, т. 1 (2003), с. 91 under Anna_Y, which contains only М. Ф. Котляр's 2003 article, not Вортман's 2025 EIU article; history.org.ua is silent and searching the attached file and the sources server returned no copy of Вортман's article.",
+          "settled": "kept: Вортман, ЕІУ online: «Вортман Д.Я. АННА ЯРОСЛАВНА [Електронний ресурс]»"
+        },
+        {
+          "words": "776dd594",
+          "kind": "uncheckable",
+          "said": "«Між 1065 і 1069 А.Я. заснувала (або відновила) монастир св. Вікентія у м. Санліс».",
+          "why": "newer edition: checked the attached printed Енциклопедія історії України, т. 1 (2003), с. 91 under Anna_Y, which contains only М. Ф. Котляр's 2003 article («заснувала, зокрема, монастир св. Вінцента в Санлісі, на пн. від Парижа, де вона жила після смерті Генріха І») and does not contain this quotation from Вортман's 2025 EIU article; searching the attached file and the sources server returned no copy of Вортман's article.",
+          "settled": "corrected"
+        },
+        {
+          "words": "8a045831",
+          "kind": "uncheckable",
+          "said": "Вортман, ЕІУ ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21…",
+          "why": "newer edition: checked the attached printed Енциклопедія історії України, т. 1 (2003), с. 91 under Anna_Y, which contains only М. Ф. Котляр's 2003 article with different wording («засн. династії графів Вермандуа, одного з керівників 1-го Хрестового походу»); the attributed 2025 Вортман article and exact quote («один з очільників») are not in the 2003 print attachment nor in the sources server.",
+          "settled": "corrected"
+        },
+        {
+          "words": "b584d0d7",
+          "kind": "uncheckable",
+          "said": "«Енциклопедія України» ⟨https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CA%5CN%5CAnnaYaroslavna.htm⟩ (англійською), Реймська бібліотека ⟨ht…",
+          "why": "The first two sources are attached and match (Internet Encyclopedia of Ukraine, Anna Yaroslavna, in English; Patrimoine des bibliothèques de Reims, Manuscrits), but https://archivesetmanuscrits.bnf.fr/ark:/12148/cc97529g/cb1 is not attached in the input file, the sandbox cannot open web pages, and searching the sources server returned no match.",
+          "settled": "kept: BnF, Picardie 294 (38). «Diplôme de Philippe Ier, concernant les autels de Pernant et Colombes, avec la souscription de la reine Anne de Kyiv»."
+        },
+        {
+          "words": "2d2d72ad",
+          "kind": "uncheckable",
+          "said": "Дві статті про Анну ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P0…",
+          "why": "newer edition: checked the attached printed Енциклопедія історії України, т. 1 (2003), с. 91 under Anna_Y, which contains only one article about Anna Yaroslavna (М. Ф. Котляр, 2003); verifying that the history.org.ua page carries two articles (including Вортман's 2025 edition) requires opening the live site or newer edition, which is unavailable in the attachment and the sources server.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/anna-yaroslavna",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 19,
+      "of": 1019,
+      "text": "5f0fb37b",
+      "ids": "1028d42b a53c0725 a9599713 e244d367 f105da51 f8a29762 e4b21dd3 ae2bc89c 8335cca1 9d18719d 57b8d5a2 aac3d02d 4b25a69a a8138513 8b5a884c d9e6dd5e 5d3edaa0 37551d8e e21a789c",
+      "faults": [
+        {
+          "words": "4786c914",
+          "kind": "uncheckable",
+          "said": "Дмитро Вортман, «Анна Ярославна» ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S2…",
+          "why": "Checked hist20-rc3-anna2.txt and the sources MCP server (search_sources). The history.org.ua address did not answer today, and the attached 2003 printed ЕІУ т. 1 carries only the earlier article «Анна Ярославна» signed «М.Ф. Котляр.», not the newer edition by Дмитро Вортман.",
+          "settled": "kept: Вортман, ЕІУ online: «Вортман Д.Я. АННА ЯРОСЛАВНА [Електронний ресурс]»"
+        },
+        {
+          "words": "b481adf1",
+          "kind": "stronger",
+          "said": "Стаття Катерини Богуславської ⟨https://nrpcult.ukma.edu.ua/article/download/184216/183954/409465⟩ про те, як Анну згадують тепер в Україні, Франції та Росії.",
+          "why": "The article examines Ukrainian historical politics and post-2014 commemorative practices plus the Ukraine–Russia memory dispute, not how Anna is remembered in France; France appears only as the site of Ukrainian-initiated monuments and a cultural center (Senlis, Toulouse), partners/books in Ukrainian projects, and a brief mention by Macron at a joint press conference with Poroshenko.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "page": "bio/anna-yaroslavna",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 90,
+      "of": 1019,
+      "text": "5f0fb37b",
+      "ids": "a5234cd6 5ed068ce a4f0110f 4ad38690 29b59684 e994cd13 4a96eb88 4bda5698 0e37501d 6f290828 fa672187 1624c2db f84da62c 234cf3d3 fc7b6538 c64f7359 fbef7e00 23efd782 b830a78a d789083f 3616f109 edd18540 a3631abb 75168564 cfa44e7f 9f8152a1 5860f7cd 669a39b7 311d1871 bb3806b8 d64efa45 33db4250 2354b5f4 dfb2dddf 5fe56d0a f380faa9 9f9b1577 5e9aad9b 1f286077 bc133a95 f2aad7b4 7c105717 6c018e97 d93a8d91 360d97e6 f9f148b3 bfdc2ba1 bc687352 3e1c09e6 7c27674c 7432c45f 595c885e 5d39c3ff d8d1108f 4ff2bcf6 899470de 0dc8178d 2b0a0791 8ccb9976 8c4f5295 3a996ce6 eb72f865 1ef351fc 0acc7989 e2a4a5ed 72df810d 75b72028 878d51c9 e13015d9 ec841fab d1222cf7 df5bcad0 53c8e9fc 2350ec18 24634087 d18e2f35 0a43a7d2 c3f54b80 a362d634 9c5f2cf4 10debea0 9984a498 c82fb971 4e63b453 bd94d489 53c6bde7 bc9a8d47 2eab2754 a89648c9 ec56bb4f",
+      "faults": [
+        {
+          "words": "f593239b",
+          "kind": "uncheckable",
+          "said": "Вортман, ЕІУ ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21…",
+          "why": "Живу сторінку resource.history.org.ua не вдалося відкрити (сайт блокує автоматичний доступ); у прикріпленій копії Internet Archive від 21.07.2019 міститься лише стаття М. Ф. Котляра 2003 року, а не стаття Дмитра Вортмана. Пошук у сервері sources статті Вортмана в ЕІУ також не дав.",
+          "settled": "kept: Вортман, ЕІУ online: «Вортман Д.Я. АННА ЯРОСЛАВНА [Електронний ресурс]»"
+        },
+        {
+          "words": "2a56c5f0",
+          "kind": "uncheckable",
+          "said": "«Згадується лише в західноєвроп. джерелах.» † Махновець, 1037 рік ⟨http://litopys.org.ua/litop/lit08.htm⟩.",
+          "why": "Посилання на Махновця під 1037 роком (http://litopys.org.ua/litop/lit08.htm, «У РІК 6545 [1037]») наявне й точне, але цитату «Згадується лише в західноєвроп. джерелах.» приписано статті Вортмана в ЕІУ, яку не вдалося відкрити (у копії Internet Archive від 21.07.2019 є лише стаття М. Ф. Котляра 2003 р., де сказано «Згадується лише в іноз. джерелах.»).",
+          "settled": "kept: Вортман, ЕІУ online: «Згадується лише в західноєвроп. джерелах.»"
+        },
+        {
+          "words": "e9a73a61",
+          "kind": "uncheckable",
+          "said": "Вортман, ЕІУ ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21…",
+          "why": "Живу сторінку resource.history.org.ua не вдалося відкрити (сайт блокує автоматичний доступ); у прикріпленій копії Internet Archive від 21.07.2019 міститься лише стаття М. Ф. Котляра 2003 року («На одному з них є кириличний підпис: \"Анна Ръина\", тобто \"Анна королева\" (латиною).»), а не стаття Дмитра Вортмана з цитатою «транскрипція старофранц. словосполучення „Anna Reine“».",
+          "settled": "kept: Вортман, ЕІУ online: «транскрипція старофранц. словосполучення \"Anna Reine\"»"
+        },
+        {
+          "words": "f593239b",
+          "kind": "uncheckable",
+          "said": "Вортман, ЕІУ ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21…",
+          "why": "Живу сторінку resource.history.org.ua не вдалося відкрити (сайт блокує автоматичний доступ); у прикріпленій копії Internet Archive від 21.07.2019 міститься лише стаття М. Ф. Котляра 2003 року, а не стаття Дмитра Вортмана.",
+          "settled": "kept: Вортман, ЕІУ online: «Вортман Д.Я. АННА ЯРОСЛАВНА [Електронний ресурс]»"
+        },
+        {
+          "words": "d80dcb12",
+          "kind": "uncheckable",
+          "said": "«Згадується лише в західноєвроп. джерелах.»",
+          "why": "Цитату «Згадується лише в західноєвроп. джерелах.» приписано статті Вортмана в ЕІУ, яку не вдалося відкрити; у прикріпленій копії Internet Archive від 21.07.2019 подано лише статтю М. Ф. Котляра 2003 р., де сказано «Згадується лише в іноз. джерелах.».",
+          "settled": "kept: Вортман, ЕІУ online: «Згадується лише в західноєвроп. джерелах.»"
+        },
+        {
+          "words": "e61cc275",
+          "kind": "uncheckable",
+          "said": "На давній світлині під нею можна прочитати «Anne de Russie Reine de France».",
+          "why": "Сторінку та зображення на Wikimedia Commons не додано до вхідного файлу, а пісочниця не відкриває вебадрес. Довідник 2022 р. (с. 33) подає старий напис із друкарською помилкою («Anne de Russu, reine de France») і не згадує давньої світлини.",
+          "settled": "kept: Commons, Senlis. «Anne de Russie Reine de France»"
+        },
+        {
+          "words": "ac2bbbf7",
+          "kind": "uncheckable",
+          "said": "Написи видно на давній світлині ⟨https://commons.wikimedia.org/wiki/File:Statue_Anne_de_Russie_Reine_de_France_(Senlis).jpg⟩ та на світлині 2011 року ⟨https:…",
+          "why": "Жодної з двох сторінок Wikimedia Commons та самих світлин немає у вхідному файлі, а пісочниця не відкриває вебадрес.",
+          "settled": "kept: Commons, Senlis. «Anne de Russie Reine de France» → «Anne de Kiev Reine de France» (P.poschadel, 2011, CC BY-SA 2.0 FR)."
+        },
+        {
+          "words": "4429455b",
+          "kind": "uncheckable",
+          "said": "2011, рік світлини · Санліс",
+          "why": "Рік світлини (2011) походить зі сторінки файлу на Wikimedia Commons, якої немає у вхідному файлі, а пісочниця не відкриває вебадрес.",
+          "settled": "kept: Commons, P.poschadel. «Abbaye Saint-Vincent, Senlis (Oise), France» · «17 September 2011»."
+        },
+        {
+          "words": "7bc1db3c",
+          "kind": "uncheckable",
+          "said": "Більшість будівель постала вже після АнниP.poschadel, 2011, фрагмент ⟨https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent_depu…",
+          "why": "Путівник Санліса (PDF p. 6) датує будівлі абатства Святого Вінсента XII–XVII ст. («1066 (Anne de Kiev), XIIe - XVIIe s.»), але сторінку файлу Wikimedia Commons і сторінку ліцензії не додано до вхідного файлу й пісочниця не відкриває вебадрес, тож авторство (P.poschadel), рік (2011), зміст знімка й ліцензію (CC BY-SA 2.0 FR) перевірити неможливо.",
+          "settled": "kept: Commons, P.poschadel. «Vue sur l'ancienne abbaye et l'église depuis l'est» · 20 August 2011 · CC BY-SA 2.0 FR. Guide de Senlis, PDF 6, № 12. «1066 (Anne de Kiev), XIIe - XVIIe s.»"
+        }
+      ]
+    },
+    {
+      "page": "bio/anna-yaroslavna",
+      "date": "2026-12-30",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 11,
+      "of": 1019,
+      "text": "d7b5436f",
+      "ids": "5ed068ce a4f0110f 7c27674c 75b72028 878d51c9 53c8e9fc 24634087 10debea0 53c6bde7 8ac7b92c c0ff7e63",
+      "faults": [
+        {
+          "words": "f593239b",
+          "kind": "uncheckable",
+          "said": "Вортман, ЕІУ ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21…",
+          "why": "newer edition: resource.history.org.ua was silent and the attached fallback is the printed ЕІУ, т. 1 (2003), с. 91, whose article is by М.Ф. Котляр, not Д.Я. Вортман; Вортман's newer online edition could not be opened (checked the attached file and the sources MCP server).",
+          "settled": "kept: Вортман, ЕІУ online: «Вортман Д.Я. АННА ЯРОСЛАВНА [Електронний ресурс]»"
+        },
+        {
+          "words": "2a56c5f0",
+          "kind": "uncheckable",
+          "said": "«Згадується лише в західноєвроп. джерелах.» † Махновець, 1037 рік ⟨http://litopys.org.ua/litop/lit08.htm⟩.",
+          "why": "newer edition: the quote «Згадується лише в західноєвроп. джерелах.» is from Вортман's newer online edition of ЕІУ, which could not be opened because resource.history.org.ua was silent (checked the attached file and the sources MCP server); the attached printed ЕІУ, т. 1 (2003), с. 91 (М.Ф. Котляр) reads «Згадується лише в іноз. джерелах.» and lacks «західноєвроп.». The second reference («Махновець, 1037 рік», http://litopys.org.ua/litop/lit08.htm) opens and carries the 1037 entry.",
+          "settled": "kept: Вортман, ЕІУ online: «Згадується лише в західноєвроп. джерелах.»"
+        },
+        {
+          "words": "e9a73a61",
+          "kind": "uncheckable",
+          "said": "Вортман, ЕІУ ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21…",
+          "why": "newer edition: resource.history.org.ua was silent and the attached printed ЕІУ, т. 1 (2003), с. 91 (М.Ф. Котляр) does not have Вортман or the quoted words «транскрипція старофранц. словосполучення „Anna Reine“»; Вортман's newer online edition could not be opened (checked the attached file and the sources MCP server).",
+          "settled": "kept: Вортман, ЕІУ online: «транскрипція старофранц. словосполучення \"Anna Reine\"»"
+        },
+        {
+          "words": "f593239b",
+          "kind": "uncheckable",
+          "said": "Вортман, ЕІУ ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21…",
+          "why": "newer edition: resource.history.org.ua was silent and the attached fallback is the printed ЕІУ, т. 1 (2003), с. 91, whose article is by М.Ф. Котляр, not Д.Я. Вортман; Вортман's newer online edition could not be opened (checked the attached file and the sources MCP server).",
+          "settled": "kept: Вортман, ЕІУ online: «Вортман Д.Я. АННА ЯРОСЛАВНА [Електронний ресурс]»"
+        },
+        {
+          "words": "d80dcb12",
+          "kind": "uncheckable",
+          "said": "«Згадується лише в західноєвроп. джерелах.»",
+          "why": "newer edition: the quote «Згадується лише в західноєвроп. джерелах.» is attributed to Вортман's newer online edition of ЕІУ, which could not be opened because resource.history.org.ua was silent (checked the attached file and the sources MCP server); the attached printed ЕІУ, т. 1 (2003), с. 91 (М.Ф. Котляр) reads «Згадується лише в іноз. джерелах.» and does not have «західноєвроп.».",
+          "settled": "kept: Вортман, ЕІУ online: «Згадується лише в західноєвроп. джерелах.»"
+        },
+        {
+          "words": "e61cc275",
+          "kind": "uncheckable",
+          "said": "На давній світлині під нею можна прочитати «Anne de Russie Reine de France».",
+          "why": "Only the text of the Wikimedia Commons file description page is attached, not the photograph image itself, and the sandbox cannot open web pages. The page text gives only the uploader title/description without showing the photograph to verify that «Anne de Russie Reine de France» is readable under the statue (also checked Довідник 2022, с. 33 and Луняк in the attached file, neither of which discusses this photograph); image needed.",
+          "settled": "kept: Commons, Senlis. «Anne de Russie Reine de France»"
+        },
+        {
+          "words": "ac2bbbf7",
+          "kind": "uncheckable",
+          "said": "Написи видно на давній світлині ⟨https://commons.wikimedia.org/wiki/File:Statue_Anne_de_Russie_Reine_de_France_(Senlis).jpg⟩ та на світлині 2011 року ⟨https:…",
+          "why": "Only the text of the two Wikimedia Commons file pages is attached, not the photograph images themselves, and the sandbox cannot open web pages. While the text confirms both URLs exist and that the second photo is from 2011 and mentions an inscription, the images cannot be opened to verify that the two inscriptions are visible on them; images needed.",
+          "settled": "kept: Commons, Senlis. «Anne de Russie Reine de France» → «Anne de Kiev Reine de France» (P.poschadel, 2011, CC BY-SA 2.0 FR)."
+        }
+      ]
     }
   ],
   "sentences": {
@@ -253,34 +707,34 @@
     "title": "4f928351",
     "role": "bc89bcb0",
     "period": "0c3388af",
-    "opening": "15d5bcd7 91bb4de2 83ea5a81 c2f60941",
-    "chapters 1": "9216705c a0b5e0ec e75e1574 cb446af2 35d344a5 3ee13630 d8207a1f c7d7cfb4 4d346cf5 60bbc567 f607783f f427d74a 852ef117 51cd24a5 28525b66 3f487787 5a1709c1 cc636e96 74d0d2e3 8ed6b899 c0737003 a683b34b 2429e8e5 fb9baeb8 66cee3e9 dd5f951c cece7053 0aa3f025 79758cf6 acd97a11 3c27f35e",
-    "chapters 2": "a4e10ba1 dcd309b2 9caa7f98 6fcd6762 1d29468b f414810d b59a349c 5a923259 649b43c6 ffc3e63c f8a1ae5b 6ffe3755 e554961a 86efc90d bdac7931 bcaa298c b5a0daca 6a364138 0e9f5b18 50474b26 6506ae67 862aec39 e767e6f8 88126254 824be600 77307172 8192469b 41b8993a b09f3d6d 3bc3d2ad 1047897c bbdab409 8edb99ab e35daf9a 959f4de7 da5c7a10 39c08de7 9aab326d f2168bff b1d36568 ac03323f 38be4abc 95c4e643 4ab1d0ce c282d7b4 1236e346 6be67fd8 be78c12d aeb7ae05 bac1a19c b643e3aa 44843481 03c0fc26 9cc4db74 87b17b03 352e10cc b1044e25 097b59f6 addf0bab ebb09458 6e6a9c8e 40c5e8a0 33ea8867 4ab2dacd 8194ed52 1daaac64 eaffc582",
-    "chapters 3": "d7283dd4 352e1cc8 801013e4 f34cf62b 08d85004 e659cb88 293cc35a 25b7bfb4 57e2fcda e55c9e74 8081d6e6 ad1f3e60 41170f48 7bfbac2a 4f5965f2 66d6e787 91a68c36 8c51abcd 13cdfd90 654b4823 5182df76 47e57542 ee84077c 4a23b246 91c4ef91 b270bfdd fcd466db a58685ab b9ac5298 9e0ef6fb 9ab8d6ac 777724fc ec147906 56d1feed 3232bca4 6af536d5 3e05bfea 6424626a effc707a 9acb2644 cab379a7 05668332 c8a9ba62 fdf03638 03775856 3f477940 424e7336 3c6b8ec6 f79d4044 bb4f214d 3e4e6ec1 90e66435 0f352b30 9fd6bab8 7e3ab3bd 6ab6c383 d7e5ab94 6e43d4e8 4a19d61c 5e8fe585 d6eb6c47 f09ca000 e870b901 89c78626 aa89978b bd2dfed8 4d16d6ba c2dbeaca a17f5d85",
-    "chapters 4": "ef4d869f ff81b122 0c43d786 094bf5ae 5b6271fe f5fa7ae6 3141fe5a ab36eee7 b6d05303 4a49e454 4fa6e1f4 51cfe89a 0a10554f e115df6a 7d89bbf4 f65c6be0 436e388d 2a60665d 5b92cbee 1486956e dc383d54 b22467f4 04264361 7919c32a 0cac5d9c 48c8f625 7a720f44 ba23bdb1 5e6cdd1e 37e58cd8 35b00bb3 9c0d24bf 97f15273 88f39185 1263116a 22bd9f0d efa2d259 3cce8dad ee3ae3b0 5cd9c444 2db48348 b57976f8 c6bc4bbc 30e28486 fda595a8 6aa1e0cb f1adb2fd a25d6c3c f1e5677c fef184e8 f8eb8f51 8b8a9d14 e18d3121 3930dd6b",
-    "chapters 5": "c44ee264 a7b89d48 8ca70e68 843d90ff abef963a 59e182f6 ce7311c6 e5054a90 8186baf2 fa175ff1 4a4ef17e dfdec93e 2cc2189c 1278e7d8 ac356226 24d2a45c e4d91a35 59fabcba 4d0d2d32 be530a87 59c56e44 cb486309 d4ecd1ce ccaeb04e aa52db43 370abaf8 5d91bccc 62d6daf3 ca8ddb44 d8c799f4 6158c66e bba7b5d1 f78875d1 8ecbe8a9 618c2c41 ec2ab4ba ee9cfce5 2babc9a5 c8f81c3e bbffc09f c369730d ba2f51c7 877a3f0a 4cba727f 5b75870b 64c365f6 ba5f8e5c 9e788128 4d0177e2 cc094fc1 8a7b21ef 1ba0f816 97c71807 e4b65dcd 1e724b04 1d38d301 b4c7d0b1 65906120 945dde2c 46fbe50c",
-    "chapters 6": "c7e4ddc5 b34011d9 d804d348 494e2e33 763876b7 8a175e02 81ed1916 5ff79b2c 938c2da1 14130912 0ebcafff ee82a216 caeef642 31639b43 aa4ea421 494e384e 19c3ce1c d28ecf9d cea7fa09 33716db5 7d9b8bc9 a68328b1 36497ec7 dee419a6 a2a0c4d6 9352d79b 5e57fbe9 dbf2dc85 5547b986 ef1fc173 a5a750d9 5880d73c 959e44ac 31c7d8b5 6db64d73 de2f854a e73849d5 38d0524a e6d7ca1a ebd46956",
-    "chapters 7": "1b257e9b 87c8b950 4e9405f9 ffa8c1a4 841ecd38 51f5c274 0d9a0d76 4577ea33 65e1e8f8 cfc8fa5b f9007c82 a9f728cc 023c5b5a 0dd762dd 40b822e3 7825c0f1 2c677f50 5a0c50b5 acdb7f01 e4a108ae b4b008b4 44fbeed9 78a77d8d 10e5f99e 76fbb45e 8a90df73 60a7a37d 5f4c52ec ae7f4006 ab5fb44e 5e3633ba 6d168756 a156ca61 1a88efe8 554a1879 20a6cddd da44aaf4 4bacf504 dafb8b91 81cca05b d270e67e 0fa4cd07 919649e4 deea9990 5d287de0 4fbd12b4 4399cb1a ac2fbc4a 810c3119 0b974de7 a99a185f 8fc8fc52",
-    "chapters 8": "e6296652 f67d64b9 812f1b78 edc118e2 a9f80cb6 d92ee670 8c51f6d7 eaa397bf 69f34f24 4797a311 3cf8257e edcd87f8 02b90cb4 3cfee75f 32592f91 20acfa37 6f29959b f7470b41 b7243bc2 00429ce8 903083bc 4ed3d32b 2422c724 0219e65e d95c8093 271051dc 224fed77 009508e5 e5ed6bad ecaa2a56 837db684 aca7f35e 0d669ef2 2aeb6ba7 eb754f1f 5000fdbd 4dc1c65b 6df901df 9b00c8b4 bafaef0e ad2ec6da afd73a09 b05e405e ebd20cbf cee1d94b 220123e7 a4f96ad6 076cd6fc 6ad9c250 5ee66324 67f72c5a c3a44ca3 58fa3c94 16f44bf4",
-    "chapters 9": "13e30861 114f1614 1fff55be b9afe07a 072472b4 fc2b0d2a 17d782b6 db1cd0f8 7b6b39ff 49ed291b 1536cbe8 011d2062 0d0ac709 ab16abcb e1ace223 c40855fd 7a6a9c26 053b1197 3fc81f2d f4713ced 33c1184d 1f0c626a 4f0c5363 60d1bee8 ad5c7619 6ef4a1b5 b0748f09 84a9561d 333eda15 1c37600b 27180e11 e04d127b 12804fa3 c5d15cbe c395f265 dc6ea9bc a32e0e32 2a8e7908 be181819 a800f3a8 342c4370 420b2e56 c7307511 2b49caae 27c4b9c0 d75b2295 6bd1592b de71cca0 dd10265e d572ea59",
-    "chapters 10": "0aeff75f b40e3238 c75bb942 d625d5ea 6b3e6c3e b20a5383 add46daf d0c6fe16 92f3ea87 d2c44116 0856dfca 052d0f86 c12ae639 f894f154 33d9ada3 69b92abe 49bdbe62 cff36846 b9ba45d1 7d814056 4986e28f 46484ad9 f815226c 27a5bb5d d9ef4433 d6e1e8b8 16195ad1 f88f1dc9 3a4b497b 1ff2e157 59698b1d 6d761c9d 5c9d7569 bcb9f106 fcdb1712 19ffaefd 5e0af8ea 15982b35 72cec0d1 41d681c6 5702c650 f738a128 cbb2c6ee 222180f3 62473985 ec0e72f4 11f771e5 bdb58dc3 fb827369 cc7ef3b7",
-    "chapters 11": "bf35c1fb 27b1783b cce76844 ec85667f 786c2e65 a58f8ee3 fd593960 42819677 12593e63 83424de4 54495ff0 18ea4241 371e6732 16eb1e9c 0b9a712a 76320f76 0e916c17 5d72c068 21df719f cf27070d c4d8920e cb954a68 53706ad9 d64b4e3e 0a20c269 d3cb91e2 8597bc74 2a7c4b8d 72975c56 d28c457e 9288f47e dbbaee8f c03e78bf 8e0be389 77b07cf1 599f32f0 ca16db9f 5f6f11d2 9ad28cdd b9e6505c fafd0f15 c216a5b9 b3cfda9e a775ef92 39bf3f00",
+    "opening": "15d5bcd7 91bb4de2 fa5d3d60 c2f60941",
+    "chapters 1": "9216705c a5234cd6 e75e1574 cb446af2 35d344a5 3ee13630 d8207a1f c7d7cfb4 4d346cf5 60bbc567 f607783f f427d74a 852ef117 51cd24a5 28525b66 3f487787 5a1709c1 cc636e96 74d0d2e3 8ed6b899 c0737003 a683b34b 2429e8e5 3b0fed44 5ed068ce a4f0110f 4ad38690 29b59684 e994cd13 4a96eb88 4bda5698",
+    "chapters 2": "a4e10ba1 0e37501d 9caa7f98 6fcd6762 d6f6b28c 6f290828 fa672187 1624c2db f84da62c ffc3e63c 89a4f09e 400987ad e554961a e574cc43 e3540fe1 0bad6a6c 65f000f5 6f6257df ecfcca2e 0989f0b8 fd40640b c78fb458 e767e6f8 88126254 824be600 77307172 0b8df4e1 c0fc28ee 4c7e34f2 64588893 1a8b19da 46bc2729 23361d30 e35daf9a 959f4de7 da5c7a10 39c08de7 9aab326d f2168bff b1d36568 a0cfcdf7 38be4abc 95c4e643 4ab1d0ce c282d7b4 1236e346 6be67fd8 be78c12d aeb7ae05 bac1a19c b643e3aa 44843481 7a5387f8 ce175a17 5e4563c1 3614e76d 24b68135 097b59f6 addf0bab ebb09458 7f226299 49e9767f 33ea8867 0e95a74f 34bf4bb9 86f46dcb 16d80b83",
+    "chapters 3": "d7283dd4 e4fcbadf 801013e4 3d5cd229 46e06b7a 89f5b11c 1532609a 25b7bfb4 57e2fcda e55c9e74 8081d6e6 ad1f3e60 41170f48 7bfbac2a 4f5965f2 66d6e787 91a68c36 8c51abcd 13cdfd90 654b4823 5182df76 47e57542 ee84077c 4a23b246 91c4ef91 b270bfdd fcd466db a58685ab b9ac5298 9e0ef6fb 9ab8d6ac 777724fc ec147906 56d1feed 3232bca4 6af536d5 3e05bfea 6424626a effc707a 9acb2644 cab379a7 05668332 c8a9ba62 fdf03638 024033bd 7dafb874 1123a4b7 e082386e 2be9366e bb4f214d 3e4e6ec1 90e66435 0f352b30 9fd6bab8 7e3ab3bd 6ab6c383 d7e5ab94 6e43d4e8 4a19d61c e74896b2 d6eb6c47 f09ca000 e870b901 89c78626 aa89978b bd2dfed8 4d16d6ba c2dbeaca a17f5d85",
+    "chapters 4": "ef4d869f e9e094c4 0c43d786 094bf5ae 5b6271fe f5fa7ae6 3141fe5a ab36eee7 b6d05303 4a49e454 4fa6e1f4 51cfe89a 0a10554f e115df6a 7d89bbf4 f65c6be0 436e388d 2a60665d 5b92cbee 1486956e dc383d54 b22467f4 04264361 7919c32a 0cac5d9c 48c8f625 7a720f44 ba23bdb1 5e6cdd1e 37e58cd8 35b00bb3 9c0d24bf 97f15273 932fafbc 2c0662b4 4017a96c 43ab8471 d7e496f9 09bba0b6 ad5c6c74 97e39319 d6438a9b c6bc4bbc 30e28486 fda595a8 6aa1e0cb f1adb2fd a25d6c3c f1e5677c fef184e8 f8eb8f51 8b8a9d14 e18d3121 3930dd6b",
+    "chapters 5": "c44ee264 234cf3d3 8ca70e68 843d90ff abef963a 59e182f6 ce7311c6 e5054a90 8186baf2 fa175ff1 4a4ef17e dfdec93e 2cc2189c 1278e7d8 691c747f fc7b6538 e4d91a35 c64f7359 fbef7e00 23efd782 b830a78a d789083f d4ecd1ce ccaeb04e aa52db43 370abaf8 5d91bccc 62d6daf3 ca8ddb44 d8c799f4 6158c66e bba7b5d1 f78875d1 8ecbe8a9 618c2c41 ec2ab4ba ee9cfce5 2babc9a5 c8f81c3e bbffc09f c369730d ba2f51c7 877a3f0a 4cba727f 5b75870b 64c365f6 ba5f8e5c 9e788128 4d0177e2 cc094fc1 74fc7a57 f903cdc5 83014d7e e4b65dcd 1e724b04 1d38d301 b4c7d0b1 65906120 945dde2c 46fbe50c",
+    "chapters 6": "c7e4ddc5 699fd862 d804d348 494e2e33 763876b7 5c56e8e5 2d9d5b60 612e240d 7853ab95 d27247dd 8edbd7c2 0ebcafff ee82a216 caeef642 31639b43 aa4ea421 494e384e 19c3ce1c d28ecf9d cea7fa09 33716db5 7d9b8bc9 a68328b1 36497ec7 dee419a6 a2a0c4d6 9352d79b 5e57fbe9 dbf2dc85 5547b986 ef1fc173 a5a750d9 5880d73c 959e44ac 31c7d8b5 6db64d73 de2f854a e73849d5 38d0524a e6d7ca1a ebd46956",
+    "chapters 7": "1b257e9b 1028d42b 4e9405f9 ffa8c1a4 841ecd38 51f5c274 0d9a0d76 4577ea33 65e1e8f8 a1bd8ce4 a22304b0 a9f728cc 023c5b5a 0dd762dd 40b822e3 7825c0f1 b1ba2a47 6de0eeba acdb7f01 e4a108ae 24e3d369 7dfd7cf1 e5039b9e e2a7bfa0 89803021 dc94fd15 7fe8475c 8a90df73 60a7a37d 59cfb663 3616f109 edd18540 a3631abb 75168564 cfa44e7f 9f8152a1 5860f7cd 669a39b7 311d1871 4bacf504 a53c0725 a9599713 d270e67e e244d367 f105da51 4fbd12b4 4399cb1a ac2fbc4a 810c3119 0b974de7 a99a185f 8fc8fc52",
+    "chapters 8": "e6296652 bb3806b8 64fd2fa1 d64efa45 a9f80cb6 33db4250 2354b5f4 eaa397bf 69f34f24 3b36ee14 dfb2dddf 5fe56d0a f380faa9 9f9b1577 5e9aad9b 1f286077 bc133a95 f2aad7b4 b7243bc2 00429ce8 903083bc 4ed3d32b 2422c724 0219e65e d95c8093 271051dc 224fed77 009508e5 e5ed6bad ecaa2a56 837db684 aca7f35e 0d669ef2 2aeb6ba7 eb754f1f 5000fdbd 4dc1c65b 6df901df 9b00c8b4 bafaef0e ad2ec6da afd73a09 b05e405e ebd20cbf cee1d94b 220123e7 a4f96ad6 076cd6fc 6ad9c250 5ee66324 67f72c5a c3a44ca3 58fa3c94",
+    "chapters 9": "13e30861 f8a29762 1fff55be b9afe07a 072472b4 fc2b0d2a 17d782b6 db1cd0f8 7b6b39ff 49ed291b 1536cbe8 011d2062 6554ea2d 7c105717 6c018e97 d93a8d91 360d97e6 f9f148b3 3fc81f2d f4713ced 33c1184d 1f0c626a 4f0c5363 60d1bee8 ad5c7619 6ef4a1b5 b0748f09 84a9561d 333eda15 1c37600b 27180e11 e04d127b 12804fa3 c5d15cbe c395f265 dc6ea9bc a32e0e32 2a8e7908 be181819 a800f3a8 342c4370 420b2e56 c7307511 2b49caae e4b21dd3 ae2bc89c 8335cca1 9d18719d",
+    "chapters 10": "0aeff75f bfdc2ba1 c75bb942 d625d5ea 6b3e6c3e b20a5383 add46daf d0c6fe16 92f3ea87 d2c44116 0856dfca 052d0f86 c12ae639 936f8ed4 bc687352 69b92abe e72f27b6 3e1c09e6 949027fa 7c27674c 7432c45f 595c885e 5d39c3ff 8594e207 d9ef4433 d6e1e8b8 7a4458c5 d8d1108f 4ff2bcf6 899470de 0dc8178d 2b0a0791 8ccb9976 8c4f5295 57b8d5a2 385a87fd 3a996ce6 15982b35 eb72f865 1ef351fc 0acc7989 e2a4a5ed cbb2c6ee 222180f3 62473985 ec0e72f4 11f771e5 bdb58dc3 fb827369 cc7ef3b7",
+    "chapters 11": "bf35c1fb 72df810d cce76844 ec85667f 786c2e65 a58f8ee3 fd593960 42819677 12593e63 83424de4 54495ff0 18ea4241 371e6732 16eb1e9c 0b9a712a 76320f76 3fcc1f13 75b72028 878d51c9 e13015d9 ec841fab d1222cf7 df5bcad0 d64b4e3e 0a20c269 d3cb91e2 8597bc74 2a7c4b8d 72975c56 d28c457e adab1c77 4e9b4a5f 53c8e9fc 8e0be389 77b07cf1 599f32f0 2350ec18 24634087 d18e2f35 b9e6505c fafd0f15 c216a5b9 b3cfda9e a775ef92 39bf3f00",
     "maps": "b9085d0e 34185ea2",
-    "stops": "9c24de0b 007ddfd7 49fa29ba 1eadecdb cd6be4b4 d9d47032 7e17f210 74d59c9d 0ed90158 2738eda4 d54542ff 431e66a0",
-    "glossary": "bb5eb120 273b84b0 5687a083 079a2d9d 0559c0c0 ab129601 9859d19c b3b7438d 2bf1e92c 99568013 0f9fd685 536c540a f5ba5d8a daa69ddc 3e2b4489 3ea32bd5 1c521d6a c7c1572f d9b99cda 053382ad ef1919db ab1e8c88 f4a60b92 f2de9c18 7f9772cd 2497d9ac 61537349 9d1ca9a9 4fe2d413 06b4681d f235ffff 9cea9f1a 41362e2b 8b37d20c 92473a48 368cd25f 5fc24770 cadbe6bf ef110371 43dddcb5 0ebad028 d929e7a1 e8edb4db a480c3f9 b2a913d9 11d7190e 3b926453 ef433f4d ca84a6a6 fad076b9 4bcab5d9 c0c83ce7 b78ec266 012080af",
-    "years": "e23427d4 386134b1 b32bbbd8 da78aceb eab68000 18c5e901 24802799 f35816e9 e511b7b4 62070c8d 15649f1c 1063c476 5bed35bf be92c8bc 4724da54 de112796 8f4a1963 88f6547e b2618166 a1b7ff44 bcc07216 ef3f7667 6dc86dea 26eac97d 356d0b27 99a89412 9149f392 a4106fbd 1ab85f95 62730bc4 dab11bfc e23ba082 63bf4264 3134393b 220a5ee5 04d94844",
-    "family": "a190a73c 3577b26f 4dde2324 40763a5c 04d8d0cf b290f703 65efd7fd bd0af0ca deec0abf 28b9c370 ec3b2e52 2a3f72ce c11a5892 eefa999e 0390b8e2 04c18d4a 238bad59 3c057d04 f3907006 80f38a73 82896a61 76609f32 7ffb0036 97b49960 3978eff2",
-    "afterword": "0014ab33 f200ed24 ff9455ee b5b18697 19d633b2 1b0ad1d0 1607a3e1 ef9caa92 06c1e998 3173f921 3da02af6 c69890ab 04c336b3 b7b4584a ce929d44 1910b17e f60fddcb df913990 f133f0cc fb1843b1",
-    "world": "23df24e1 d8ebcfdb 192aa3de 12ccee33 c242a604 2b9878a3 84d5d32e d5f58704 c0d7af06 12aabf50 8e894411",
-    "witness": "eb33db58 15844930 903376f0 0e7a0a8a 4ec3b672 13b07dae 7313d6ea 9b5006e8 c3a31cca a2c66a52 60ee5622 3ace4457",
+    "stops": "9c24de0b 0a43a7d2 49fa29ba 1eadecdb cd6be4b4 d9d47032 0d34d6ab c3f54b80 0ed90158 a362d634 9c5f2cf4 10debea0",
+    "glossary": "bb5eb120 273b84b0 5687a083 079a2d9d 0559c0c0 ab129601 9859d19c b3b7438d 2bf1e92c 99568013 0f9fd685 536c540a f5ba5d8a daa69ddc 3e2b4489 3ea32bd5 1c521d6a c7c1572f d9b99cda 053382ad ef1919db ab1e8c88 f4a60b92 f2de9c18 40e3789d 2497d9ac 61537349 9d1ca9a9 4fe2d413 06b4681d f235ffff 9cea9f1a 41362e2b 8b37d20c 42adee1f f1aa6437 5fc24770 1bf5e2cc 27905972 43dddcb5 0ebad028 d929e7a1 2e5d7b8e a480c3f9 b2a913d9 11d7190e 3b926453 ef433f4d ca84a6a6 fad076b9 4bcab5d9 c0c83ce7 b78ec266 012080af 69d86d2b b4be1a85 880b0abd fb1c62fe c78e5969",
+    "years": "e23427d4 386134b1 b32bbbd8 ce7b2ee5 319b218d 18c5e901 24802799 f35816e9 e511b7b4 62070c8d 15649f1c 1063c476 5bed35bf be92c8bc 4724da54 de112796 8f4a1963 88f6547e b2618166 a1b7ff44 bcc07216 ef3f7667 6dc86dea 26eac97d 356d0b27 99a89412 9149f392 a4106fbd 1ab85f95 62730bc4 dab11bfc e23ba082 63bf4264 3134393b 220a5ee5 04d94844",
+    "family": "a190a73c 3577b26f 4dde2324 40763a5c 04d8d0cf b290f703 65efd7fd bd0af0ca deec0abf 28b9c370 ec3b2e52 2a3f72ce c11a5892 eefa999e 0390b8e2 04c18d4a 238bad59 3c057d04 f3907006 80f38a73 f77cbc97 76609f32 7ffb0036 97b49960 3978eff2",
+    "afterword": "9984a498 f200ed24 ff9455ee 2cdbfdee aa01bab5 e4b0c6d6 1607a3e1 ef9caa92 06c1e998 3173f921 3da02af6 c69890ab 04c336b3 b7b4584a ce929d44 1910b17e 3a765e47 c82fb971 f133f0cc fb1843b1",
+    "world": "23df24e1 d8ebcfdb 75d5e62c 12ccee33 c242a604 2b9878a3 84d5d32e d5f58704 c0d7af06 12aabf50 8e894411",
+    "witness": "eb33db58 15844930 903376f0 0e7a0a8a 4ec3b672 6d13bb35 7313d6ea 9b5006e8 c3a31cca a2c66a52 60ee5622 3ace4457",
     "unknown": "8127cb1e accb2f52 d72ccea9 0f16bec3 1a9960a5 2a1e8504 9a72a6ce 1fe449c4 7f1e77c5 fcf8bce9 7b585a25 ffa38faa 4870cc16 d807192d e64d1b5f e928878b a9ea4bfd 1488593f 7d750f0c 9ec27c87 df92ac2e 039ca77a",
     "sourceIntro": "25e1b8fa 7a7a4300 00361c68 f9397187 8c3f7e03 f95d85e8",
-    "sources": "9b804516 8dbbc74f d6570f33 56ec9b27 e8dff3b7 671686f3 1741cef4 cae3b727 c9de9b16 da8eb42d 5af3a784 55ec6496 ef2a3e5e 33ad4adf 273d84a1 1df9d127 29f0ef7f 14d70c5b ceaa1f1b c615a7a7 9f2887b8 3a71eee4 78c7698f 3867ccd0 9ec059c9 591c60fb 3232bba6 dfb45c32 d8d880de 190ba4a4 f631b122 bda9fca8 cb963748 56067252 06ce94bd ee26beb3 a3ad7c17 b4544af9 f0dcff16 3c944c25 6a8decb0 b5749322 748cf826 fbc18b9a d5a3b8c5 1bca29b0 da110777 c386e149 cac34e12 e7ef7a74 59391f64 0d06f67a 93d045ef 933ecd25 811b92e1 a32b5450 1e80fe0b 2bdd2b64 a223def6 238a92a2 83fda7d3 210f72b0 96c07ac2 74a6967f 3faef2b5 71f93c4b bf5850cc 6ba98fbd f4f4b4f0 7361af40 148182e1 f59bf4cc e192c8cd d9232321 48693505 56d9fe60 7bebd9d1 e12852d7 577f034f ff22ba4d 9b43cdb7 b3baad54 64fcb4df 9bdfeac1 21d7e204 2390c4c0 247d8c0c 9ac93e08 93622b34 20558b44 73c199ec 06337c6d bf04c87e 2d9b131c 006ad380 3079eefe 27d72afe 5801f6f4 adaf1f78 5133e861 3803353d e4df8732 211f0680 c4a2a826 c8b8b7f6 9bde9a72 37a5aa78 cb32dce4 8f46b019 8a544a6e bdde58c8 5978c7f6 1afdcec9 63f419f2 3e0af68e 10185ba5 98c976f8 b1344243 985b0357 3c336edf",
-    "pictures": "f498caae e64f16f7 9003777a e68a35eb a34d0346 84de38a0 f913b3af 291ced05 28f9d0ff 84be9744 728ca9cc 599ee791 cf306901 6742ef2d 5c19491a 54a2d57e 7067cdf2 d15e844d b795127c d3f59ad5 8a372d9c c34b7d54 d0c3bdfc f7fd038c 2b1d5fe3 108fb784 60f4c1df 7f3bd431 b829b739 997b226a d7e3cb38 0b8ac530 5f57c8ef 6a51373e e135e79a 5c692468 8d17a415",
-    "visit": "00928414 38b4a81f ed27b6d4 6f9d5074 8c3e3c47 01393e68 328b60b8 72d92e9c f6158734 5a0e8116 27fae6e3 3d56737b 0ab6db5b 9443c432 0e55a2cf 80dd5981 1b39c215 65db4e57",
-    "reading": "e79a5797 008b2330 dc820d8c 44fd6b6e 29c8e5fe 25f78beb 1f8e0173 a97b0ac6 6de78e37",
+    "sources": "aac3d02d 8dbbc74f d6570f33 56ec9b27 e8dff3b7 671686f3 1741cef4 cae3b727 c9de9b16 4b25a69a a8138513 8b5a884c ef2a3e5e 33ad4adf 273d84a1 1df9d127 29f0ef7f 14d70c5b dc960e3e dd5687fd 4e63b453 4a25f096 78c7698f 3867ccd0 9ec059c9 591c60fb 3232bba6 dfb45c32 d8d880de f02d50e1 f631b122 bda9fca8 cb963748 56067252 06ce94bd ee26beb3 a3ad7c17 b4544af9 f0dcff16 3c944c25 6a8decb0 b5749322 748cf826 fbc18b9a d5a3b8c5 1bca29b0 da110777 c386e149 cac34e12 e7ef7a74 59391f64 0d06f67a 93d045ef 933ecd25 811b92e1 a32b5450 1e80fe0b 2bdd2b64 a223def6 238a92a2 83fda7d3 210f72b0 96c07ac2 74a6967f 3faef2b5 71f93c4b bf5850cc 6ba98fbd f4f4b4f0 7361af40 148182e1 f59bf4cc d9e6dd5e d9232321 48693505 56d9fe60 7bebd9d1 e12852d7 577f034f 5d3edaa0 9b43cdb7 b3baad54 64fcb4df 9bdfeac1 21d7e204 2390c4c0 247d8c0c 9ac93e08 93622b34 20558b44 3b771c47 06337c6d bf04c87e 2d9b131c 006ad380 3079eefe 27d72afe 7446baee 950f66d8 5133e861 613f4527 19552a7b 211f0680 c4a2a826 c8b8b7f6 9bde9a72 bd94d489 cb32dce4 97b0b555 8a544a6e bdde58c8 5978c7f6 1afdcec9 63f419f2 3e0af68e 10185ba5 98c976f8 b1344243 985b0357 3c336edf",
+    "pictures": "f498caae e64f16f7 9003777a e68a35eb a34d0346 84de38a0 f913b3af 291ced05 28f9d0ff 84be9744 728ca9cc 599ee791 cf306901 6742ef2d 5c19491a 54a2d57e 7067cdf2 d15e844d b795127c d3f59ad5 8a372d9c c34b7d54 d0c3bdfc f7fd038c 3f3d45ce c40bdc82 53c6bde7 f6def3a7 b829b739 997b226a d7e3cb38 0b8ac530 5f57c8ef 6a51373e e135e79a 5c692468 8d17a415",
+    "visit": "00928414 38b4a81f ed27b6d4 6f9d5074 8c3e3c47 996b5f41 bc9a8d47 72d92e9c 420024ee 2eab2754 27fae6e3 3d56737b 0ab6db5b 9443c432 0e55a2cf 80dd5981 1b39c215 65db4e57",
+    "reading": "e79a5797 008b2330 dc820d8c d863995e 37551d8e 8ac7b92c c0ff7e63 6de78e37",
     "sentence": "abbbb9f5",
-    "attribution": "adaf23f4 7fa87ddc",
-    "exercises": "fb2b52de ca38ee90 eaea5097 5170de24 7fc5c13c bed03757 a5050733 94464021 659301d9 07427505 2458073f 4acfd3f2 0312dc5d 6318cb35 6b05ad50 3fe0dd27 db0ab288 bf148a9b fd526692 3c502f3e 65684752 97e6e75a 5fc3eb17 4982a096 ffd84711 b28f7ae4 eba82e52 528a959b d2401368 3af9d726 7ecfe1cd d1068e5c 9af7ff17 cb894478 95656c04 cfe1f388 d433917a c619a4f5 90b7ec55 35db1558 b2d66d3e c7339914 91a1368c 5bf0555d f1b8a171 1f9c7304"
+    "attribution": "adaf23f4 ce5bda05",
+    "exercises": "fb2b52de ca38ee90 eaea5097 5170de24 7fc5c13c b86fb813 a89648c9 94464021 659301d9 07427505 2458073f 4acfd3f2 0312dc5d 6318cb35 6b05ad50 3fe0dd27 db0ab288 bf148a9b 1b9623f7 3c502f3e 65684752 97e6e75a 5fc3eb17 4982a096 ffd84711 b28f7ae4 eba82e52 528a959b d2401368 41962114 ec56bb4f d1068e5c 9af7ff17 cb894478 95656c04 cfe1f388 d433917a c619a4f5 90b7ec55 35db1558 b2d66d3e c7339914 91a1368c 5bf0555d f1b8a171 1f9c7304"
   }
 }
