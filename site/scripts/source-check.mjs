@@ -3,12 +3,15 @@
 // The rules for the checker and the steps: docs/bio-epic/source-check.md.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const RECORDS = join(repo, 'site/src/data/source-checks');
+const LINK_REPAIRS_SCHEMA = 'link-repairs.v1';
+const OUTSIDE_URL = /^https?:\/\/[^\s"<>]+$/;
+const UTF8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 const RULES = 'docs/bio-epic/source-check.md';
 const KINDS = {
   bio: { folder: 'site/src/data/bio/entries', file: 'entry.json' },
@@ -100,15 +103,17 @@ const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
  * The text between the tags of a piece of HTML, read once from start to end. A block ends its line,
  * the address of an outside link stays, and two elements that touch get a space between them.
  */
-function plain(html) {
+function plain(html, revert) {
   const pieces = html.match(/<[^>]*>|[^<]+|</g) ?? [];
   let text = '';
   let address = '';
   pieces.forEach((piece, i) => {
     const next = pieces[i + 1] ?? '';
     if (!/^<[^>]*>$/.test(piece)) text += piece;
-    else if (OUTSIDE_LINK.test(piece)) address = piece.match(OUTSIDE_LINK)[1];
-    else if (piece === '</a>' && address) {
+    else if (OUTSIDE_LINK.test(piece)) {
+      const raw = piece.match(OUTSIDE_LINK)[1];
+      address = revert?.get(raw) ?? raw;
+    } else if (piece === '</a>' && address) {
       text += ` ⟨${address}⟩`;
       address = '';
     } else if (BLOCK_END.test(piece)) text += '\n';
@@ -118,8 +123,8 @@ function plain(html) {
 }
 
 /** The words of a piece of HTML, one block to a line. */
-function words(html) {
-  return plain(html)
+function words(html, revert) {
+  return plain(html, revert)
     .replace(/&(?:#(\d+)|(\w+));/g, (all, code, name) =>
       code ? String.fromCodePoint(Number(code)) : (ENTITIES[name] ?? all),
     )
@@ -142,9 +147,9 @@ function sentences(line) {
   return found;
 }
 
-const lettering = (svg) =>
+const lettering = (svg, revert) =>
   [...svg.matchAll(/<(text|title|desc)\b[^>]*>([\s\S]*?)<\/\1>/g)]
-    .map(([, , inner]) => words(inner).join(' '))
+    .map(([, , inner]) => words(inner, revert).join(' '))
     .filter(Boolean)
     .sort();
 
@@ -156,7 +161,7 @@ const unnumbered = (html) =>
     .replace(/(\bid="e[^"]+"[^>]*>(?:<[^>]+>)*)(?:Абзаци?\s)?\d[\d,–\s]*\p{L}?\.\s*/gu, '$1');
 const unnumberedNote = (html) =>
   html.replace(/^((?:<[^>]+>)*)\d+\p{L}?\.((?:<\/\w+>)*)\s/u, '$1$2');
-const first = (html) => sentences(words(html)[0] ?? '')[0] ?? '';
+const first = (html, revert) => sentences(words(html, revert)[0] ?? '')[0] ?? '';
 
 const fingerprint = (text) => createHash('sha256').update(text).digest('hex').slice(0, 8);
 
@@ -166,8 +171,10 @@ const fingerprint = (text) => createHash('sha256').update(text).digest('hex').sl
  * for a note, label, title or caption beside its passage, picture or view. Nothing is guessed: with
  * another neighbour it is another statement.
  */
-export function readerText(page) {
+export function readerText(page, revert) {
+  const map = revert instanceof Map ? revert : undefined;
   const found = [];
+  const toWords = (html) => words(html, map);
   // The notes that paragraphs name by number. The number itself is layout.
   const texts = new Map(
     (page.sources ?? [])
@@ -178,12 +185,12 @@ export function readerText(page) {
       .map(([, , id, note]) => [id, note]),
   );
   // A note is named by its first sentence, or by all its words when another note begins alike.
-  const openings = [...texts.values()].map(first);
+  const openings = [...texts.values()].map((note) => first(note, map));
   const named = (id) => {
     const note = texts.get(id);
     if (note === undefined) return id;
-    const start = first(note);
-    return openings.filter((one) => one === start).length > 1 ? words(note).join(' ') : start;
+    const start = first(note, map);
+    return openings.filter((one) => one === start).length > 1 ? toWords(note).join(' ') : start;
   };
   // A stop of the journey names its paragraph by number.
   const numbered = new Map();
@@ -204,12 +211,12 @@ export function readerText(page) {
   // `row` stands before every sentence.
   const say = (at, html, row = '') => {
     if (html.startsWith('<svg')) {
-      const names = lettering(html);
+      const names = lettering(html, map);
       if (names.length) add(at, 'Написи на карті: ' + [...new Set(names)].join(', '));
     } else
       add(
         at,
-        ...words(unnumbered(html))
+        ...toWords(unnumbered(html))
           .flatMap(sentences)
           .map((sentence) => row + sentence),
       );
@@ -224,7 +231,7 @@ export function readerText(page) {
         // A view without a label has no button.
         for (const { label, name, to } of value.filter((one) => one.label))
           add({ ...at, owner: [[name ?? to]] }, `Напис на кнопці: ${label}`);
-      else if (/^(?:cells|heads?)$/.test(key)) add(at, value.flatMap(words).join(' | '));
+      else if (/^(?:cells|heads?)$/.test(key)) add(at, value.flatMap(toWords).join(' | '));
       else
         value.forEach((item, i) =>
           walk(
@@ -236,14 +243,14 @@ export function readerText(page) {
     } else if (value && typeof value === 'object') {
       const head = ROW.filter((name) => typeof value[name] === 'string');
       const row =
-        head.map((name) => words(value[name]).join(' ')).join(' · ') +
+        head.map((name) => toWords(value[name]).join(' ')).join(' · ') +
         (value.approx ? ' · Місце приблизне' : '');
       const rest = Object.entries(value).filter(
         ([name, item]) => !NOT_READ.has(name) && !head.includes(name) && item !== null,
       );
       if (typeof value.word === 'string' && rest.length) {
         // A word of the dictionary with its meaning and source is one statement.
-        add(at, row + ': ' + rest.flatMap(([, item]) => words(item)).join(' '));
+        add(at, row + ': ' + rest.flatMap(([, item]) => toWords(item)).join(' '));
         return;
       }
       const before = found.length;
@@ -331,29 +338,90 @@ function compared(record) {
   return count(listed.filter((id) => answered.has(id)));
 }
 
+const oneLine = (text) => String(text).replace(/\s+/g, ' ').trim();
+const isObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+const isUrl = (v) => typeof v === 'string' && OUTSIDE_URL.test(v) && !/\p{Cc}/u.test(v);
+
+/** One reverse map (new -> old) when the receipt's net pairs are 1-to-1 and disjoint. */
+function parseRepairs(name, receipt) {
+  const bad = (why) => ({ ok: false, error: `${name}: link-repair receipt ${why}`, map: null });
+  if (receipt === undefined) return { ok: true, map: null };
+  if (receipt instanceof Error) return bad(`is unreadable (${oneLine(receipt.message)})`);
+  if (!isObj(receipt)) return bad('is unreadable');
+  if (receipt.schema !== LINK_REPAIRS_SCHEMA)
+    return bad(`has schema ${oneLine(JSON.stringify(receipt.schema))}, expected "${LINK_REPAIRS_SCHEMA}"`);
+  if (receipt.page !== name)
+    return bad(`is for ${typeof receipt.page === 'string' && receipt.page.trim() ? oneLine(receipt.page) : '(missing page)'}`);
+  const okLink = (l) => isObj(l) && isUrl(l.old) && isUrl(l.new) && l.old !== l.new;
+  const okEntry = (e) => isObj(e) && Array.isArray(e.links) && e.links.every(okLink);
+  if (!Array.isArray(receipt.repairs) || !receipt.repairs.every(okEntry)) return bad('is unreadable');
+  let pairs = new Map();
+  for (const { links } of receipt.repairs) {
+    const [next, used] = [new Map(), new Set()];
+    const put = (old, to) => old !== to && next.set(`${old}\0${to}`, [old, to]);
+    for (const [orig, cur] of pairs.values()) {
+      const after = links.filter(({ old }) => old === cur);
+      if (!after.length) put(orig, cur);
+      for (const { new: to } of after) used.add(`${cur}\0${to}`) && put(orig, to);
+    }
+    for (const { old, new: to } of links) if (!used.has(`${old}\0${to}`)) put(old, to);
+    pairs = next;
+  }
+  const [olds, map] = [new Set(), new Map()];
+  for (const [old, next] of pairs.values()) {
+    if (olds.has(old) || map.has(next))
+      return bad('is not one-to-one; these sentences need a new comparison');
+    olds.add(old);
+    map.set(next, old);
+  }
+  if ([...olds].some((old) => map.has(old)))
+    return bad('uses an address as both old and new; these sentences need a new comparison');
+  return { ok: true, map: map.size ? map : null };
+}
+
+const pageOrigin = new WeakMap();
+
+function reverted(name, page, lines, raw, load = false) {
+  const origin = load && isObj(page) ? pageOrigin.get(page) : undefined;
+  if (origin && origin.name === name) raw = loadRepairs(name, origin.commit);
+  const parsed = name ? parseRepairs(name, raw) : { ok: true, map: null };
+  const copy = parsed.map ? readerText(page, parsed.map) : undefined;
+  return { ...parsed, copy: copy?.length === lines.length ? copy : undefined };
+}
+
 /** Divide sentences into those that `known` covers and the rest. A second copy needs a second count. */
-function divide(lines, known) {
+function divide(lines, known, copy) {
   const left = new Map(known);
   const [done, open] = [[], []];
-  for (const line of lines) {
-    const n = left.get(line.id) ?? 0;
-    left.set(line.id, n - 1);
-    (n > 0 ? done : open).push(line);
-  }
+  lines.forEach((line, i) => {
+    const alt = copy?.[i]?.place === line.place ? copy[i].id : undefined;
+    const hit = (left.get(line.id) ?? 0) > 0 ? line.id : (left.get(alt) ?? 0) > 0 ? alt : undefined;
+    if (hit !== undefined) {
+      left.set(hit, left.get(hit) - 1);
+      done.push(hit === line.id ? line : { ...line, id: hit });
+    } else open.push(line);
+  });
   return { done, open };
 }
 
 /** The sentences that nobody has compared as they stand on the page now. */
-export const uncompared = (page, record) => divide(readerText(page), compared(record)).open;
+export function uncompared(page, record, repairs) {
+  const lines = readerText(page);
+  const { copy } = reverted(record?.page, page, lines, repairs, arguments.length < 3);
+  return divide(lines, compared(record), copy).open;
+}
 
 /**
  * Whether a check read all of this page. It must name the page, its sentences must give the
  * fingerprint of the text it names, and most of the page must still stand as it was read.
  */
-function whole(page, record, check) {
+function whole(page, record, check, copy, lines = readerText(page)) {
   const { read, of, text, ids = '' } = check;
   if (!(of > 0) || read !== of) return false;
-  const now = [...new Set(idsOf(readerText(page)))];
+  const altOf = new Map(
+    copy ? lines.flatMap((l, i) => (copy[i].place === l.place && copy[i].id !== l.id ? [[l.id, copy[i].id]] : [])) : [],
+  );
+  const now = [...new Set(idsOf(lines))];
   const most = (stands) => now.filter(stands).length * 2 > now.length;
   if (readBefore(record, text)) {
     // Which sentences it read was not kept. Those that a later correction compared were not among them.
@@ -361,22 +429,22 @@ function whole(page, record, check) {
       record,
       record.checks.filter((one) => one.read < one.of),
     );
-    return most((id) => !corrected.has(id));
+    return most((id) => !corrected.has(id) && !corrected.has(altOf.get(id)));
   }
   const known = new Set(ids.split(' '));
   return (
     check.page === record.page &&
     known.size === of &&
     fingerprint(ids) === text &&
-    most((id) => known.has(id))
+    most((id) => known.has(id) || known.has(altOf.get(id)))
   );
 }
 
 /** How many companies read the whole page. Two count together only when both read the same text. */
-function readings(page, record) {
+function readings(page, record, copy, lines = readerText(page)) {
   const readers = new Map();
   for (const check of record?.checks ?? [])
-    if (whole(page, record, check))
+    if (whole(page, record, check, copy, lines))
       readers.set(check.text, new Set(readers.get(check.text)).add(MODELS.get(check.checker)));
   return Math.max(0, ...[...readers.values()].map(({ size }) => size));
 }
@@ -394,7 +462,7 @@ export const waits = (name, page, record) =>
   );
 
 /** Why this page may not be public. Empty means it may. */
-export function problems(name, page, record) {
+export function problems(name, page, record, repairs) {
   if (!record)
     return [
       `${name}: nobody has compared this page with its sources. ` +
@@ -402,7 +470,11 @@ export function problems(name, page, record) {
     ];
   const out = [];
   if (record.page !== name) out.push(`${name}: this is the record of ${record.page}`);
-  const open = uncompared(page, record);
+  const lines = readerText(page);
+  const { ok, error, copy: matched } = reverted(name, page, lines, repairs, arguments.length < 4);
+  if (!ok) out.push(error);
+  const copy = record.page === name ? matched : undefined;
+  const open = divide(lines, compared(record), copy).open;
   if (open.length)
     out.push(
       [
@@ -412,7 +484,7 @@ export function problems(name, page, record) {
         `Only these need comparing. Run: npm run --silent source:order -- ${name} > order.md (steps: ${RULES})`,
       ].join('\n'),
     );
-  const present = new Set(readerText(page).map(({ words }) => words));
+  const present = new Set(lines.map(({ words }) => words));
   record.checks.forEach(({ checker, wrote, date, faults }, at) => {
     if (
       ![checker, ...wrote].every((model) => MODELS.has(model)) ||
@@ -430,7 +502,7 @@ export function problems(name, page, record) {
         );
     }
   });
-  if (readings(page, record) < wanted(page))
+  if (readings(page, record, copy, lines) < wanted(page))
     out.push(
       wanted(page) === 1
         ? `${name}: a model must read the whole page`
@@ -447,15 +519,38 @@ const pageFile = (name) => {
     throw new Error(`Name a page like bio/ostafii-dashkevych or hist/orsha-1514, not ${name}`);
   return `${KINDS[kind].folder}/${slug}/${KINDS[kind].file}`;
 };
-export const loadPage = (name, commit) =>
-  JSON.parse(
+export const loadPage = (name, commit) => {
+  const page = JSON.parse(
     commit
       ? execFileSync('git', ['show', `${commit}:${pageFile(name)}`], { cwd: repo, maxBuffer: 1e8 })
       : readFileSync(join(repo, pageFile(name)), 'utf8'),
   );
+  if (isObj(page)) pageOrigin.set(page, { name, commit: commit || undefined });
+  return page;
+};
 const recordFile = (name) => join(RECORDS, name + '.json');
 export const loadRecord = (name) =>
   existsSync(recordFile(name)) ? JSON.parse(readFileSync(recordFile(name), 'utf8')) : undefined;
+export function loadRepairs(name, commit) {
+  pageFile(name);
+  const rel = `plans/link-repairs/${name}.json`;
+  try {
+    if (commit) {
+      try {
+        execFileSync('git', ['cat-file', '-e', `${commit}:${rel}`], { cwd: repo, stdio: 'ignore' });
+      } catch {
+        return undefined;
+      }
+      const bytes = execFileSync('git', ['cat-file', 'blob', `${commit}:${rel}`], { cwd: repo, maxBuffer: 1e7 });
+      return JSON.parse(UTF8.decode(bytes));
+    }
+    if (!lstatSync(join(repo, rel)).isFile()) return new Error('not a regular file');
+    return JSON.parse(UTF8.decode(readFileSync(join(repo, rel))));
+  } catch (error) {
+    if (!commit && error?.code === 'ENOENT') return undefined;
+    return error instanceof Error ? error : new Error(String(error));
+  }
+}
 export const publicPages = () =>
   Object.entries(KINDS).flatMap(([kind, { folder }]) =>
     readdirSync(join(repo, folder))
@@ -467,10 +562,12 @@ export const publicPages = () =>
 // ---------------------------------------------------------------- the two commands
 
 /** The text to give to the checker: the rules, then the sentences that need an answer. */
-export function order(name, page, record, rules, answers = []) {
+export function order(name, page, record, rules, answers = [], repairs) {
   const text = readerText(page);
+  const copy =
+    record?.page === name ? reverted(name, page, text, repairs, arguments.length < 6).copy : undefined;
   const done = new Set(answers.flatMap(({ id = '' }) => id.split(/[\s,]+/)));
-  const open = new Set(divide(text, compared(record)).open.filter(({ id }) => !done.has(id)));
+  const open = new Set(divide(text, compared(record), copy).open.filter(({ id }) => !done.has(id)));
   const places = new Set([...open].map(({ place }) => place));
   const listed = text.filter(({ place }) => places.has(place));
   return [
@@ -488,10 +585,10 @@ export function order(name, page, record, rules, answers = []) {
 }
 
 /** Add one checker's answer to the record. */
-export function addCheck(
-  record,
-  { page, checkedPage = page, answers, checker, wrote, date, keep = {} },
-) {
+export function addCheck(record, options) {
+  const { page, checkedPage = page, answers, checker, wrote, date, keep = {} } = options;
+  const present = readerText(page);
+  const { copy } = reverted(record?.page, page, present, options.repairs, !('repairs' in options));
   const read = readerText(checkedPage);
   const text = new Map(read.map((line) => [line.id, line]));
   const complaints = [];
@@ -518,7 +615,7 @@ export function addCheck(
   if (answers.length && wrote.includes(checker))
     complaints.push(`${checker} wrote this text and cannot check it`);
   const left = [...text.keys()].filter((id) => !ids.has(id));
-  if (answers.length && left.length && readings(page, record) < wanted(page))
+  if (answers.length && left.length && readings(page, record, copy, present) < wanted(page))
     complaints.push(
       `This page still needs a whole reading, and ${left.length} sentences have no answer: ` +
         `${left.slice(0, 5).join(', ')} … Let the same checker answer the rest, then record all ` +
@@ -548,13 +645,12 @@ export function addCheck(
       faults,
     });
 
-  const present = readerText(page);
   const known = compared(record);
   for (const [id, n] of count(idsOf(read)))
     if (ids.has(id)) known.set(id, Math.max(n, known.get(id) ?? 0));
   // One line for each chapter, so that two changes of a page seldom meet in one line.
   next.sentences = {};
-  for (const line of divide(present, known).done) {
+  for (const line of divide(present, known, copy).done) {
     const part = partOf(line);
     next.sentences[part] = next.sentences[part] ? next.sentences[part] + ' ' + line.id : line.id;
   }
@@ -622,7 +718,10 @@ function main([command, name, ...rest]) {
     const rules = guide.split('<!-- order -->')[1];
     if (!rules) throw new Error(`${RULES} has lost its <!-- order --> marks`);
     const record = options.all ? undefined : loadRecord(name);
-    process.stdout.write(order(name, loadPage(name, options.at), record, rules, answers));
+    const repairs = options.all ? undefined : loadRepairs(name, options.at);
+    const parsed = parseRepairs(name, repairs);
+    if (!parsed.ok) console.error(parsed.error);
+    process.stdout.write(order(name, loadPage(name, options.at), record, rules, answers, repairs));
   } else if (command === 'record' && name) {
     if (!answers.length && !loadRecord(name)) throw new Error('No answer to record');
     const page = loadPage(name);

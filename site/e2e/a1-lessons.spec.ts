@@ -37,7 +37,7 @@ for (const lesson of LESSONS) {
     await page.setViewportSize({ width: 1440, height: 900 });
     const errors = await openLesson(page, lesson);
     if (!lesson.startsWith('/preview/')) await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-    const faults = [...(await lookAround(page, 1440)), ...(await lookAround(page, 390))];
+    const faults = [...(await lookAround(page, 1440)), ...(await lookAround(page, 320)), ...(await lookAround(page, 390))];
     const english = await wordsOf(page);
     await page.setViewportSize({ width: 1440, height: 900 });
     faults.push(...(await listen(page)), ...(await solve(page, false)), ...(await lookAt(page)), ...errors);
