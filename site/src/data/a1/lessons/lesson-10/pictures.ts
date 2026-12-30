@@ -1,7 +1,7 @@
 import { HANDWRITING_SLANT, layoutHandwriting } from '../../../../components/letterStrokes';
 import type { DrawnScene, LessonPicture } from '../../../../trail-post/lesson/lesson';
 
-// Original drawings for the evening course. The people and the badges keep their looks in every picture.
+// Original drawings for the library club. The people and the badges keep their looks in every picture.
 const ink = '#472a23';
 const paper = '#fff4d9';
 const red = '#bd4021';
@@ -28,35 +28,21 @@ const picture = (body: string, alt: string, width = 300, height = 180): LessonPi
 });
 
 /** Head and shoulders on a base at y = 100; the face is about 50 wide. */
-const people = {
-  olena: { coat: red, hair: '#7a4a21', style: 'long' },
-  andrii: { coat: green, hair: '#33241c', style: 'short' },
-  nina: { coat: blue, hair: '#5b2b22', style: 'bob' },
-  other: { coat: gold, hair: '#c98a3d', style: 'bun' },
-} as const;
-function person(who: keyof typeof people) {
-  const { coat, hair, style } = people[who];
-  const back = {
-    long: path('M-31 6Q-38 -42 0 -42Q38 -42 31 6L36 52H-36Z', hair),
-    bob: path('M-33 18Q-40 -43 0 -43Q40 -43 33 18Q20 28 0 26Q-20 28 -33 18Z', hair),
-    bun: dot(0, -44, 14, hair, 2.6),
-    short: '',
-  }[style];
-  const top = {
-    long: path('M-27 2Q-32 -37 0 -37Q32 -37 27 2Q22 -12 6 -22Q-8 -6 -27 2Z', hair),
-    bob: path('M-28 -2Q-30 -38 0 -38Q30 -38 28 -2Q14 -13 0 -13Q-14 -13 -28 -2Z', hair),
-    bun: path('M-27 0Q-33 -37 0 -37Q33 -37 27 0Q20 -20 0 -22Q-20 -20 -27 0Z', hair),
-    short: path('M-27 0Q-35 -38 -2 -38Q33 -40 27 0Q22 -8 19 -20Q0 -12 -19 -20Q-22 -8 -27 0Z', hair),
-  }[style];
-  return back
-    + path('M-50 100Q-52 44 -16 38H16Q52 44 50 100Z', coat)
+function person(who: 'olha' | 'nazar') {
+  const guest = who === 'olha';
+  const hair = guest ? '#723928' : '#352628';
+  const gaze = guest ? 3 : -3;
+  return (guest ? path('M-31 6Q-38 -42 0 -42Q38 -42 31 6L36 54Q0 68 -36 54Z', hair) : '')
+    + path('M-50 100Q-52 44 -16 38H16Q52 44 50 100Z', guest ? red : blue)
     + path('M-10 22V40Q0 52 10 40V22Z', skin)
-    + (style === 'short' ? path('M-16 38L0 56L16 38', 'none', 5, paper) + path('M0 56V98', 'none', 5, paper)
-      : path('M-16 38Q0 62 16 38', 'none', 5, paper))
+    + (guest ? path('M-16 38Q0 62 16 38', 'none', 5, paper)
+      : path('M-16 38L0 56L16 38M0 56V98', 'none', 5, paper))
     + path('M-26 -8Q-26 -36 0 -36Q26 -36 26 -8V4Q22 30 0 30Q-22 30 -26 4Z', skin)
-    + top + dot(-10, 0, 2.8) + dot(10, 0, 2.8)
-    + path('M0 2L-2 9H2', 'none', 1.8) + path('M-8 16Q0 23 8 16', 'none', 2.2)
-    + (style === 'bun' ? path('M-20 0a10 9 0 1 0 20 0a10 9 0 1 0 -20 0M0 0a10 9 0 1 0 20 0a10 9 0 1 0 -20 0', 'none', 2) : '');
+    + (guest ? path('M-27 2Q-32 -37 0 -37Q32 -37 27 2Q22 -12 6 -22Q-8 -6 -27 2Z', hair)
+      : path('M-27 0Q-35 -38 -2 -38Q33 -40 27 0Q22 -8 19 -20Q0 -12 -19 -20Z', hair))
+    + at(gaze, 0, dot(-10, 0, 2.8) + dot(10, 0, 2.8) + path('M0 2L-2 9H2', 'none', 1.8)
+      + path('M-8 16Q0 23 8 16', 'none', 2.2))
+    + (guest ? dot(-25, 13, 3.4, gold, 1.3) : path('M-17 -7Q-12 -11 -7 -8M5 -8Q10 -12 15 -8', 'none', 2));
 }
 
 const text = (x: number, y: number, size: number, words: string) =>
@@ -68,72 +54,58 @@ const badge = (lines: readonly string[], ribbon = red) =>
   + path('M22 82H228M22 124H228', 'none', 1.4, '#b79a78')
   + lines.map((line, i) => text(125, 73 + 42 * i, 30, line)).join('');
 
-const sun = `<g class="art-day">${`<circle cx="104" cy="112" r="21" fill="${c('glow')}"/>`}</g>`
-  + `<path class="art-night" d="M112 88A24 24 0 1 0 128 124A20 20 0 0 1 112 88Z" fill="${c('glow')}"/>`;
-const photo = plain(0, 0, 112, 84, paper) + plain(6, 6, 100, 72, '#95d5cb')
-  + `<clipPath id="a1-10-photo"><rect x="6" y="6" width="100" height="72"/></clipPath><g clip-path="url(#a1-10-photo)">${at(33, 42, person('olena'), 0.62)}${at(79, 40, person('andrii'), 0.62)}</g>`
-  + `<rect width="112" height="84" fill="none" stroke="${ink}" stroke-width="2.6"/>`;
+const notebook = box(0, 0, 78, 96, green, 6) + path('M11 1V95M65 1V95', 'none', 3, gold)
+  + box(21, 21, 34, 20, paper, 2, 1.5) + path('M25 29H51M25 35H44', 'none', 1, blue);
+const guestList = box(0, 0, 172, 102, paper, 4)
+  + box(58, -5, 56, 13, gold, 3, 2)
+  + repeat(2, i => at(0, 40 * i, box(12, 21, 15, 15, paper, 2, 1.5)
+    + text(72, 38, 24, 'Ольга') + path('M116 36H158', 'none', 3, '#917560')));
+const pencil = box(0, 0, 86, 11, gold, 2, 1.7) + path('M0 0L-14 5L0 11Z', paper, 1.7)
+  + path('M-9 4L-14 5L-9 7Z', ink, 1) + box(76, 0, 10, 11, red, 2, 1);
+const shelf = repeat(2, row => at(0, 66 * row,
+  repeat(10, i => {
+    const h = 36 + (i * 13 + row * 7) % 23;
+    return box(i * 16, 60 - h, 16, h, [green, gold, red, paper, blue][(row + i) % 5], 2, 1.5)
+      + path(`M${i * 16 + 3} 50h10`, 'none', 2, ink);
+  }) + box(-6, 60, 172, 8, '#af6644', 2)));
 
-/** The desk at the entrance. The window goes dark with the site; the lamp and the people stay. */
+/** A close view of the list leaves the surnames unreadable until Olha answers. */
 export const cover: DrawnScene = {
   width: 600, height: 400,
-  alt: 'Nina and Olena stand at the entrance desk of an evening course. Andrii holds the list. Two badges on the desk have the same first name, Ніна.',
+  alt: 'At a library desk, Olha holds a green notebook. Nazar has a pencil by two entries beginning with Ольга.',
   svg: [
-    `<rect width="600" height="400" fill="${c('wall')}"/>`,
-    repeat(8, i => `<path d="M${40 + i * 76} 0V300" stroke="${c('gold')}" stroke-width="2" opacity=".35"/>`),
-    // The window over the town
-    `<rect x="40" y="46" width="150" height="150" fill="${c('sky')}"/>`, sun,
-    `<path d="M40 176Q82 140 122 168Q160 146 190 166V196H40Z" fill="${c('hill')}"/>`,
-    `<g fill="${c('star')}"><circle cx="66" cy="76" r="3"/><circle cx="158" cy="72" r="3"/><circle cx="172" cy="118" r="2.4"/></g>`,
-    path('M40 46H190V196H40ZM115 46V196M40 120H190', 'none', 7, '#63342b'),
-    // The photograph on the wall
-    at(446, 52, photo, 1.02, 3), dot(504, 56, 5, red, 1.6),
-    // The lamp
-    path('M300 0V38', 'none', 4), path('M262 66Q266 38 300 36Q334 38 338 66Z', red), `<path d="M268 68H332L352 110H248Z" fill="${c('glow')}" opacity=".55"/>`,
-    // Visitors on the left, Andrii behind the desk
-    at(118, 218, person('nina'), 1.28), at(236, 216, person('olena'), 1.22), at(430, 206, person('andrii'), 1.32),
-    // The desk
-    `<path d="M0 306H600V400H0Z" fill="${c('bark')}"/><path d="M0 306H600" stroke="${ink}" stroke-width="4"/>`,
-    `<path d="M0 384H600M0 372H600" stroke="${c('gold')}" stroke-width="2.4"/>`,
-    at(66, 316, badge(['Ніна']), 0.5, -5), at(214, 312, badge(['Ніна'], green), 0.5, 4),
-    // The list in Andrii's hands
-    at(384, 288, box(0, 0, 118, 84, '#fffaf0', 3) + path('M14 18H78M14 34H92M14 50H70M14 66H86', 'none', 4, '#a0a686') + path('M98 14l4 5l8 -10M98 46l4 5l8 -10', 'none', 3, green), 1, -4),
-    path('M376 322Q366 330 370 342Q374 352 392 348Q398 338 392 326Q386 318 376 322Z', skin), path('M514 314Q524 322 520 334Q516 344 498 340Q492 330 498 318Q504 310 514 314Z', skin),
-    // A bell
-    path('M536 340Q538 316 558 316Q578 316 580 340Z', gold), dot(558, 312, 4, ink), path('M530 342H586', 'none', 5),
+    plain(0, 0, 600, 400, c('wall')),
+    at(25, 23, shelf), at(415, 23, shelf),
+    plain(219, 18, 162, 143, '#343968'),
+    path('M352 33A20 20 0 1 0 369 61A22 22 0 0 1 352 33Z', paper, 0),
+    dot(239, 45, 2.6, paper), dot(319, 80, 2, paper), dot(266, 61, 2, paper),
+    path('M219 128L249 104L276 128L298 106L330 129L355 110L381 134V161H219Z', '#18213e', 0),
+    path('M238 134h10m12 0h8m26 0h8m54 2h10', 'none', 6, gold),
+    path('M219 18H381V161H219ZM300 18V161M219 93H381', 'none', 7, '#63342b'),
+    at(159, 177, person('olha'), 1.71), at(439, 194, person('nazar'), 1.56),
+    plain(0, 280, 600, 120, c('bark')), path('M0 280H600', 'none', 4),
+    path('M0 376H600M0 386H600', 'none', 2, c('gold')),
+    at(130, 266, notebook, 1.14, -13),
+    path('M113 295Q119 288 130 295L148 311Q152 328 130 329Q103 322 113 295Z', skin),
+    at(249, 280, guestList, 1.03, -3), at(423, 322, pencil, 1.17, -25),
+    path('M455 310Q451 296 465 288Q481 280 492 294Q510 312 484 322Q471 326 455 310Z', skin),
   ].join(''),
-};
-
-/** The two badges as they lie on the desk. Letters in the page can be hidden for practice. */
-export const pair: DrawnScene = {
-  width: 580, height: 170, alt: 'Two badges with the same first name. One has the surname Коваленко, the other Мельник.',
-  svg: at(20, 14, badge(['Ніна', 'Коваленко'])) + at(310, 14, badge(['Ніна', 'Мельник'], green)),
 };
 const arrow = (y: number) => path(`M2 ${y}H22M15 ${y - 7}L23 ${y}L15 ${y + 7}`, 'none', 5, red);
 const marked = (lines: string[], row: 0 | 1, ribbon: string, alt: string) =>
   picture(at(30, 8, badge(lines, ribbon)) + arrow(row ? 114 : 72), alt, 300, 158);
 /** One badge starts with the first name, the other with the surname. The arrow shows the line in question. */
 export const fields = {
-  nameFirst: (row: 0 | 1) => marked(['Ніна', 'Коваленко'], row, red, `Badge with Ніна above Коваленко. The arrow points to the ${row ? 'bottom' : 'top'} line.`),
-  surnameFirst: (row: 0 | 1) => marked(['Мельник', 'Олена'], row, blue, `Badge with Мельник above Олена. The arrow points to the ${row ? 'bottom' : 'top'} line.`),
+  nameFirst: (row: 0 | 1) => marked(['Ольга', 'Мельник'], row, red, `Badge with Ольга above Мельник. The arrow points to the ${row ? 'bottom' : 'top'} line.`),
+  surnameFirst: (row: 0 | 1) => marked(['Мельник', 'Назар'], row, blue, `Badge with Мельник above Назар. The arrow points to the ${row ? 'bottom' : 'top'} line.`),
 };
 
 const sky = plain(0, 0, 300, 180, '#95d5cb');
-export const couple = picture(
-  sky + path('M0 128Q76 74 150 116Q232 70 300 112V180H0Z', '#789747', 0) + at(96, 82, person('olena'), 1.05) + at(208, 78, person('andrii'), 1.05),
-  'A woman with long hair in red and a man in green',
-);
-const mug = box(-9, -10, 18, 20, paper, 3) + path('M9 -5Q18 -4 9 6', 'none', 3);
-export const coffee = picture(
-  plain(0, 0, 300, 180, '#f7dda4') + path('M0 44H300', 'none', 3, gold) + at(92, 86, person('other'), 1.05) + at(210, 84, person('andrii'), 1.05)
-    + plain(0, 158, 300, 22, '#9b4b28') + at(150, 148, mug) + at(26, 148, mug),
-  'A woman with round glasses and Andrii at the coffee table',
-);
-const pin = (ribbon: string) => box(-19, -11, 38, 24, paper, 3, 2) + path('M-18 -4V-10H18V-4Z', ribbon, 1.4) + text(0, 9, 12, 'Ніна');
-export const ninas = picture(
-  plain(0, 0, 300, 180, '#95d5cb') + at(92, 84, person('nina'), 1.1) + at(208, 84, person('other'), 1.1)
-    + at(62, 158, pin(red)) + at(238, 158, pin(green)),
-  'Nina and the woman with round glasses. Both badges say Ніна.',
+export const clubPhoto = picture(
+  plain(0, 0, 300, 180, '#f7dda4') + at(93, 0, shelf, 0.72)
+    + at(64, 72, person('olha'), 1.06) + at(232, 80, person('nazar'), 1.02)
+    + plain(0, 128, 300, 52, '#995432') + at(49, 121, notebook, 0.6, -8) + at(151, 119, guestList, 0.56, 2),
+  'Olha with a green notebook on the left and Nazar with the guest list on the right.',
 );
 /** A pear-shaped dome of a Kyiv church on its drum, with the lantern and the cross above it. */
 const dome = (w: number) =>
@@ -149,8 +121,6 @@ export const tiles = {
   restaurant: picture(plain(0, 0, 300, 180, '#9b4b28') + dot(150, 94, 66, paper, 3) + dot(150, 94, 46, '#f7dda4', 2)
     + path('M126 98Q130 72 154 78Q180 76 176 102Q160 116 138 110Q126 108 126 98Z', green) + dot(144, 92, 7, red, 1.6) + dot(162, 98, 7, gold, 1.6)
     + path('M58 32V64Q58 72 50 72Q42 72 42 64V32M50 32V152', 'none', 7, paper) + path('M248 152V32Q230 52 236 92H248', paper, 5, paper), 'A plate of food between a fork and a knife'),
-  man: picture(plain(0, 0, 300, 180, '#f7dda4') + at(150, 84, person('andrii'), 1.3), 'Andrii’s portrait'),
-  woman: picture(plain(0, 0, 300, 180, '#6ca4b9') + at(150, 84, person('olena'), 1.3), 'Olena’s portrait'),
   country: picture(plain(0, 0, 300, 180, '#fff1cf') + path('M74 20V172', 'none', 8, '#9b4b28')
     + path('M78 26Q128 10 172 28Q214 44 252 28V82Q214 98 172 82Q128 66 78 82Z', blue) + path('M78 82Q128 66 172 82Q214 98 252 82V136Q214 152 172 136Q128 120 78 136Z', '#f3c332') + dot(74, 16, 7, gold, 2.6), 'A flag with a blue half above a yellow half'),
   capital: picture(sky + dot(252, 38, 18, gold) + path('M0 126Q80 84 150 112Q220 84 300 122V180H0Z', '#387a62')
@@ -169,7 +139,7 @@ const byPen = (word: string) => {
 };
 /** A badge in the school hand: the learner reads it here and writes one on paper. */
 export const handwritten: DrawnScene = {
-  width: 420, height: 230, alt: 'Nina’s badge in joined handwriting, with the first name above the surname',
+  width: 420, height: 230, alt: 'Olha’s badge in joined handwriting, with the first name above the surname',
   svg: at(20, 12, box(0, 0, 380, 206, paper, 12) + path('M1 34V13Q1 1 13 1H367Q379 1 379 13V34Z', red) + box(170, 11, 40, 11, '#38251e', 5, 0)
-    + path('M30 110H350M30 182H350', 'none', 1.4, '#99bad9') + at(190, 50, byPen('Ніна')) + at(190, 122, byPen('Коваленко'))),
+    + path('M30 110H350M30 182H350', 'none', 1.4, '#99bad9') + at(190, 50, byPen('Ольга')) + at(190, 122, byPen('Мельник'))),
 };
