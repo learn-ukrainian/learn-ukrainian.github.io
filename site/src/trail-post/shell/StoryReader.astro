@@ -7,7 +7,7 @@ import FamilyTree from './FamilyTree.astro';
 import Passage from './Passage.astro';
 import Band from './Band.astro';
 import { TRAIL_POST_STRINGS as labels } from '../strings';
-import type { Story } from './story';
+import { familyHeading, type Story } from './story';
 import portrait from './portrait.svg?raw';
 import './reader.css';
 
@@ -25,7 +25,7 @@ const familyList = story.family.list;
 const contents = {
   ...(story.afterword ? { [story.afterword.id]: story.afterword.title } : {}),
   years: 'Роки',
-  family: familyList ? 'Рідні й близькі' : 'Рідні',
+  family: familyHeading(story.family),
   ...(story.world?.length ? { world: 'Тим часом у світі' } : {}),
   witness: 'Звідки ми це знаємо',
   now: 'Що залишилося сьогодні',

@@ -49,7 +49,8 @@ OTHER_STRESS = 2.0  # the same for the word with its stress on another vowel; ne
 SAME, CLOSE = 0.6, 1.0  # Bark: “и” within the speaker's own “і”, and so near that a learner may take it for “і”
 # The middle of the stressed “і” of the people whose recordings the course uses: 28, 44, 8, 4, 8 and 4 words. Then the
 # three Google voices measured in lessons 10 to 14: 24, 18 and 16 words. Gacrux and Sulafat: 13 and 6 stressed і
-# in individual lines recorded on 28 December 2026.
+# in individual lines recorded on 28 December 2026. Achernar and Autonoe: 43 and 31 stressed і in 39 and 25 individual
+# lines recorded on 30 December 2026.
 Centre = tuple[float, float]
 VOICES = {
     "halia": (3.02, 15.02),
@@ -63,6 +64,8 @@ VOICES = {
     "computer-Puck": (2.92, 15.08),
     "computer-Gacrux": (3.21, 15.26),
     "computer-Sulafat": (3.60, 15.49),
+    "computer-Achernar": (3.65, 15.37),
+    "computer-Autonoe": (3.60, 15.39),
 }
 # Keep the older readings too. The new takes (49 and 13 stressed і) place Puck more than a Bark from his old і.
 CONVERSATION_VOICES = {"computer-Leda": (3.29, 15.43), "computer-Puck": (3.03, 14.03)}

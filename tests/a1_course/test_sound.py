@@ -557,7 +557,7 @@ def test_either_voice_saying_i_for_y_stops_a_conversation(tmp_path: Path) -> Non
         assert len(sound.said_faults(page, {address: heard}, about)) == faults
 
 
-@pytest.mark.parametrize("name", ["Achird", "Umbriel", "Achernar", "Laomedeia", "Autonoe", "Aoede"])
+@pytest.mark.parametrize("name", ["Achird", "Umbriel", "Laomedeia", "Aoede"])
 def test_a_credited_new_voice_needs_a_listener_without_a_reference_for_i(tmp_path: Path, name: str) -> None:
     """Defect class: the course rejects the two credited voices or silently clears и without the і of the new one."""
     address, text = "/conversation.mp3", "Ми. Ви."
