@@ -3,9 +3,17 @@
   "page": "bio/volodymyr",
   "selected": {
     "version": "0.9",
-    "date": "2026-12-26",
-    "change": "Додали дату й номер версії.",
-    "sha256": "556ef965e9fa3ca02fceed40dd8bb2659e110c3da9038c2d6eaa9d5754a87ae8"
+    "date": "2026-12-29",
+    "change": "Відновили слова літопису, уточнили джерела й додали пояснення до шести слів.",
+    "sha256": "bbe4aac2ebcc6b1da6e0c5538d0fc02ee35301041631c2a74055397324966f40"
   },
-  "kept": []
+  "kept": [
+    {
+      "version": "0.9",
+      "date": "2026-12-26",
+      "change": "Додали дату й номер версії.",
+      "sha256": "556ef965e9fa3ca02fceed40dd8bb2659e110c3da9038c2d6eaa9d5754a87ae8",
+      "state": "former"
+    }
+  ]
 }

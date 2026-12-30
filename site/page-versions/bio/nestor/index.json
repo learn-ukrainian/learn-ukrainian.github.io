@@ -2,10 +2,15 @@
   "schema": "page-versions.v1",
   "page": "bio/nestor",
   "selected": {
-    "version": "0.9",
+    "version": "1.0",
     "date": "2026-12-30",
     "change": "Виправили літери в давніх цитатах і пояснили слова.",
-    "sha256": "6acc947bbce07d1eb1c80f2f8ca83caa4b837e09593a5d8017c4a319fab3d3ed"
+    "sha256": "6acc947bbce07d1eb1c80f2f8ca83caa4b837e09593a5d8017c4a319fab3d3ed",
+    "proof": {
+      "head": "7f0ae265fcec4e1f2dc39de3869c5c65d65dbaa7",
+      "sha256": "8c0eebebd642449056fa66c7d3b30c5731b911eec0a8ec9d3b7c83506d48ced1",
+      "inputs_sha256": "b2e1b0e7aff5d38b7c6661edab2667fc88d5a54b885091b826e735393527699e"
+    }
   },
   "kept": [
     {
