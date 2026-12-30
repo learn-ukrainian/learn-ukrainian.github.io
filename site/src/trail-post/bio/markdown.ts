@@ -1,4 +1,4 @@
-import { familyHeading, storySources, type Story } from '../shell/story';
+import { familyHeading, type Story } from '../shell/story';
 import type { loadPublished } from './catalog';
 import { CHROME_STRINGS } from '../../lib/i18n/chrome';
 
@@ -1016,7 +1016,7 @@ export function renderBiographyMarkdown(
 
   const paragraphs = story.chapters.flatMap((c) => c.paragraphs);
   const sourceParts = ['## Джерела', htmlToMarkdown(story.sourceIntro, 3, true)];
-  for (const source of storySources(story)) {
+  for (const source of story.sources) {
     const blockParts = [`### ${source.title}`];
     if (source.id === 'ev1') {
       for (const p of paragraphs) {

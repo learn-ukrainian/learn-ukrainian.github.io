@@ -1,5 +1,4 @@
 import { z } from 'astro/zod';
-import { escapeHtml } from '../reader/tabs-model';
 
 const text = z.string().trim().min(1);
 const index = z.int().nonnegative();
@@ -114,27 +113,8 @@ export type Story = z.infer<typeof storySchema> & {
   next?: { title: string; href: string; body?: string[] };
 };
 
-const listHeading = 'Рідні й близькі';
-
 export function familyHeading(family: Story['family']) {
-  return family.heading ?? (family.list ? listHeading : 'Рідні');
-}
-
-// Sources name the list in a title, a jump link, or a subheading with a quoted cross-reference.
-export function storySources({ family, sources }: Story) {
-  const { heading } = family;
-  if (!heading) return sources;
-  const label = escapeHtml(heading);
-  return sources.map((source) => ({
-    ...source,
-    title: source.title === listHeading ? heading : source.title,
-    body: source.body.map((block) =>
-      block
-        .replaceAll(`<h4>${listHeading}</h4>`, () => `<h4>${label}</h4>`)
-        .replaceAll(`«${listHeading}»`, () => `«${label}»`)
-        .replace(/<a href="#family">[^<]*<\/a>/g, () => `<a href="#family">${label}</a>`),
-    ),
-  }));
+  return family.heading ?? (family.list ? 'Рідні й близькі' : 'Рідні');
 }
 
 export function validateReferences(story: Story) {

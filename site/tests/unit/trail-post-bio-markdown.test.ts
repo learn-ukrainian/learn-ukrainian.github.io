@@ -39,10 +39,12 @@ function joinPassages(parts: (string | { word: number; label: string })[]) {
 }
 
 test.each(['Люди в цій історії', undefined])(
-  'the people list, navigation and sources agree in HTML and Markdown with heading %s',
+  'the people list and navigation use heading %s while HTML and Markdown preserve authored sources',
   async (heading) => {
     const expected = heading ?? 'Рідні й близькі';
-    const source = heading ?? 'Люди · Рідні й близькі';
+    const sourceTitle = 'Рідні й близькі';
+    const sourceLink = 'Люди · Рідні й близькі';
+    const citation = '«Рідні й близькі», п. 3';
     const entry = JSON.parse(
       readFileSync(join(ENTRIES_DIR, 'danylo-romanovych/entry.json'), 'utf8'),
     );
@@ -53,11 +55,11 @@ test.each(['Люди в цій історії', undefined])(
         ...entry.sources,
         {
           id: 'people',
-          title: 'Рідні й близькі',
+          title: sourceTitle,
           body: [
-            '<h3><a href="#family">Люди · Рідні й близькі</a></h3>',
-            '<h4>Рідні й близькі</h4>',
-            '<p>«Рідні й близькі», п. 3</p>',
+            `<h3><a href="#family">${sourceLink}</a></h3>`,
+            `<h4>${sourceTitle}</h4>`,
+            `<p>${citation}</p>`,
           ],
         },
       ],
@@ -75,22 +77,20 @@ test.each(['Люди в цій історії', undefined])(
         ['#family > summary', expected],
         ['header a[href="#family"]', expected],
         ['#index a[href="#family"]', expected],
-        ['#sources #people > summary', expected],
-        ['#sources a[href="#family"]', source],
+        ['#sources #people > summary', sourceTitle],
+        ['#sources #people a[href="#family"]', sourceLink],
       ]) {
         const element = doc.querySelector(selector);
         expect(element?.textContent, selector).toBe(label);
         expect(element, selector).toHaveAccessibleName(label);
       }
+      expect(doc.querySelector('#people h4')?.textContent).toBe(sourceTitle);
+      expect(doc.querySelector('#people p')?.textContent).toBe(citation);
       expect(md).toContain(`\n## ${expected}\n`);
-      expect(md).toContain(`\n### ${expected}\n`);
-      expect(md).toContain(`\n##### ${source}\n`);
-      expect(md).toContain(`\n###### ${expected}\n`);
-      expect(md).toContain(`«${expected}», п. 3`);
-      if (heading) {
-        expect(html).not.toContain('Рідні й близькі');
-        expect(md).not.toContain('Рідні й близькі');
-      }
+      expect(md).toContain(`\n### ${sourceTitle}\n`);
+      expect(md).toContain(`\n##### ${sourceLink}\n`);
+      expect(md).toContain(`\n###### ${sourceTitle}\n`);
+      expect(md).toContain(citation);
     } finally {
       await window.close();
     }
