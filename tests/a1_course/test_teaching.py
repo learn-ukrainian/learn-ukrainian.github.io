@@ -72,6 +72,7 @@ def test_the_reader_judges_heading_and_instruction_language_in_new_editions(tmp_
 
 
 def test_a_new_lesson_can_use_the_ukrainian_title_on_the_page(tmp_path: Path) -> None:
+    """Defect class: the outline's English title prevents a new lesson from using a Ukrainian title."""
     preview = tmp_path / "lesson-11.html"
     preview.write_text(
         f'<main><p>Lesson 11</p><h1>Звідки ти?</h1><p id="main-text">{"ми " * 15}</p></main>',

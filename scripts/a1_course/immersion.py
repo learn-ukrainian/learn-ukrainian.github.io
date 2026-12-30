@@ -79,7 +79,7 @@ def word_counts(page: Page) -> tuple[int, int]:
     # Exercise images use linked small print for credits; audio clips use the clipCredit CSS module class.
     for tag in lesson.select(
         "script, style, template, [hidden], [aria-hidden=true], .sr-only, .visually-hidden, "
-        "footer, nav, figcaption, svg desc, svg title, [data-activity$=-feedback], "
+        "footer, nav, figcaption, svg desc, svg title, [data-activity=feedback], [data-activity$=-feedback], "
         "[data-activity] small:has(> a), [class*=_clipCredit_]"
     ):
         tag.extract()

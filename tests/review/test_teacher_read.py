@@ -1654,6 +1654,7 @@ def test_the_packet_names_the_words_taught_before_and_no_later_ones() -> None:
 
 
 def test_lesson_16_packet_applies_the_immersion_step_and_the_closing_questions() -> None:
+    """Defect class: a new packet gives the wrong vocabulary step or puts the reader's questions out of order."""
     packet = tr.build_plan_packet("a1/lesson-16")
     decisions = packet.split("## Standing decisions of the owner (A1)")[1]
     readme = (tr.ROOT / tr.A1_COURSE_DIR_REL / "README.md").read_text(encoding="utf-8")
@@ -1670,6 +1671,7 @@ def test_lesson_16_packet_applies_the_immersion_step_and_the_closing_questions()
 
 
 def test_closing_packet_includes_english_edit_counts(tmp_path: Path) -> None:
+    """Defect class: formatted English edit word counts disappear from the closing packet."""
     course_dir = tmp_path / tr.A1_COURSE_DIR_REL
     notes = course_dir / "lessons/lesson-16/edit-notes.md"
     notes.parent.mkdir(parents=True)
@@ -1682,6 +1684,7 @@ def test_closing_packet_includes_english_edit_counts(tmp_path: Path) -> None:
 def test_check_keeps_the_ten_public_readings_bound_to_their_packets(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
+    """Defect class: the new immersion policy breaks the plan hashes of the ten public readings."""
     pages = [f"a1/lesson-{number:02d}" for number in range(1, 11)]
     monkeypatch.setattr(tr, "public_pages", lambda *args, **kwargs: pages)
     assert all(tr.record_path(page).is_file() for page in pages)

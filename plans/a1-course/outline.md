@@ -10,7 +10,7 @@ Each teaching lesson starts with a situation and an example before explaining a 
 
 The share follows from what learners have been taught. It rises gradually from lesson 10 toward the level of Oho! A1 and season 1 of the Ukrainian Lessons Podcast during unit 2. Writers choose language the learner can understand. The [immersion table](immersion.tsv) gives advisory ranges. When the checker reports a share outside its range, the closing reader records the reason and decides whether the page needs changes.
 
-From lesson 94, English appears only on tap to give a new word's meaning. The last unit and the beginning of A2 are entirely in easy Ukrainian. The tables `lesson-words.tsv` and `instructions.tsv` give the sequence for teaching the words and directions used in lessons.
+From lesson 94, English appears only on tap to give a new word's meaning. The last unit and the beginning of A2 are entirely in easy Ukrainian.
 
 ## Unit 1. Letters and first conversations (1–9)
 

@@ -57,6 +57,7 @@ def _island(name: str, props: dict[str, list]) -> str:
 
 
 def test_exercise_controls_only_require_english_in_the_published_editions(tmp_path: Path) -> None:
+    """Defect class: the legacy English control check blocks a new edition or misses a published edition."""
     built = tmp_path / "lesson.html"
     talk = _island("DialogueBox", {"isUkrainian": [0, True]})
     built.write_text(f"<main><h3>Exercise 1. Talk</h3><p>Take turns.</p>{talk}</main>", encoding="utf-8")

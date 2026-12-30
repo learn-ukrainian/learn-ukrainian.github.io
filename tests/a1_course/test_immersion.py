@@ -10,6 +10,7 @@ from tests.a1_course.test_teaching import page_at
 
 
 def test_vocabulary_steps_use_the_table_named_in_the_outline() -> None:
+    """Defect class: the outline loses its table link or a lesson is assigned the wrong vocabulary step."""
     text = (course.COURSE / "outline.md").read_text(encoding="utf-8")
     assert re.search(r"\[[^]]+\]\(immersion\.tsv\)", text)
     steps = immersion_steps()
@@ -47,6 +48,7 @@ def test_immersion_steps_cannot_be_delayed_dropped_or_lowered() -> None:
 
 
 def test_share_counts_words_visible_before_the_answer(tmp_path: Path) -> None:
+    """Defect class: hidden feedback, credits or addresses inflate the count, or exercise options are missed."""
     # Four Cyrillic words and four Latin ones including a word split by inline formatting.
     body = (
         "<p>Jáne, ма́<b>ма</b>, ім’я. https://example.com/Latin /a1/lesson-10/</p>"
@@ -57,7 +59,7 @@ def test_share_counts_words_visible_before_the_answer(tmp_path: Path) -> None:
             {"why": "English feedback comes later", "answer": "ма́ма"},
             '<div data-activity="quiz"><p>Choose here</p><button>ми</button><button>я</button>'
             '<small><a href="/source">Image credit</a></small><div class="_clipCredit_example_1">Audio credit</div>'
-            "</div><template>after answer</template>",
+            '<div data-activity="feedback">More feedback</div></div><template>after answer</template>',
         )
     )
     assert word_counts(page_at(tmp_path, 10, body)) == (4, 4)
@@ -66,6 +68,7 @@ def test_share_counts_words_visible_before_the_answer(tmp_path: Path) -> None:
 def test_immersion_command_prints_curve_and_advisory_for_built_lessons(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
+    """Defect class: the curve omits a built lesson or an out-of-range share becomes a fault."""
     (tmp_path / "index.html").touch()
     for number, content in [(9, "English"), (10, "English"), (18, "ми")]:
         path = tmp_path / f"a1/lesson-{number:02d}/index.html"
