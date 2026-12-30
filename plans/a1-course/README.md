@@ -121,7 +121,7 @@ Nazar is Achird and Olha has a voice made for this course, both on `gemini-3.8-f
 Order each whole conversation in one take. With one speaker, `gemini-2.5-flash-preview-tts` sometimes reads the directions aloud. Order two takes of a single line on that model.
 Mariia and Vira speak with Achernar, because they never meet in a scene. Olena speaks with Autonoe, Nina and the editor with Gacrux, Mum with Leda. Andrii, Dad and the other men without a voice of their own speak with Puck.
 Lessons 1, 4, 6, 7 and 8 still have Leda for Mariia and Olena until their next edition.
-Use neither Sulafat nor Zephyr for a new recording. The Boy and Nina Melnyk still have Sulafat in `persons.tsv` and need another voice before their next recording.
+Use neither Sulafat nor Zephyr for a new recording. A person whose voice is still open, an empty cell in `persons.tsv`, needs one before the first recording.
 Do not put Gacrux and Leda together in a new scene: in most takes they cannot be told apart. Do not put Gacrux and Sulafat together in a longer one.
 Gacrux usually sounds like a man beside Puck, as in lessons 1, 2 and 9. In a scene with Gacrux, use Achernar or Autonoe for an unnamed “You”, visitor or child, whichever nobody else in the scene has. Use Leda for an unnamed “You” speaking to Puck.
 When Nina must speak with Andrii, order three whole takes and have the listener choose.

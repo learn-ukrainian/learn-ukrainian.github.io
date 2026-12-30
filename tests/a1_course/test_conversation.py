@@ -14,7 +14,7 @@ from scripts.a1_course.sound import ANNA, COMMONS, GEMINI, RATE
 from tests.a1_course.test_check import island
 from tests.a1_course.test_lesson import NEW, built, button, gaps, play, row
 
-LEDA, PUCK, ZEPHYR, SULAFAT, GACRUX = (f"computer-{name}" for name in ("Leda", "Puck", "Zephyr", "Sulafat", "Gacrux"))
+LEDA, PUCK, ZEPHYR, GACRUX = (f"computer-{name}" for name in ("Leda", "Puck", "Zephyr", "Gacrux"))
 ACHERNAR, AUTONOE = "computer-Achernar", "computer-Autonoe"
 ASKS, SAYS = "Хто там?", "Це я!"
 FLASH = "gemini-2.5-flash-preview-tts"
@@ -55,16 +55,15 @@ def test_a_whole_conversation_passes(tmp_path: Path) -> None:
     assert rules(tmp_path, body, **about) == []
 
 
-def test_the_boy_can_speak_with_sulafat_but_cannot_share_ninas_voice(tmp_path: Path) -> None:
-    """Defect class: the check rejects the boy's voice or loses his line when the table omits its translation."""
+def test_the_boy_whose_voice_is_open_cannot_share_ninas_voice(tmp_path: Path) -> None:
+    """Defect class: the check rejects a voice for the boy, who has none in the table, or loses his line when the table omits its translation."""
     body = table(row("Boy", "a", ASKS, ""), row("Nina", "b", SAYS))
-    about = {"a": said(ASKS, SULAFAT), "b": said(SAYS, GACRUX)}
+    about = {"a": said(ASKS, AUTONOE), "b": said(SAYS, GACRUX)}
     assert gaps(tmp_path, body, **about) == []
     assert rules(tmp_path, body, **about) == []
 
     about["a"] = said(ASKS, GACRUX)
     assert any("same voice" in reason for reason in gaps(tmp_path, body, **about))
-    assert [rule for rule, _ in rules(tmp_path, body, **about)] == ["voice"]
 
 
 def test_a_phrase_cannot_play_as_separate_words(tmp_path: Path) -> None:
@@ -272,7 +271,7 @@ def test_an_unassigned_nazar_keeps_one_voice_across_scenes(tmp_path: Path, monke
 
 
 @pytest.mark.parametrize(("person", "voice"), [
-    ("Anton", PUCK), ("Nina Melnyk", SULAFAT), ("Назар", "computer-Achird"), ("Ольга", "computer-voice_h5mqoljvmpq9"),
+    ("Anton", PUCK), ("Назар", "computer-Achird"), ("Ольга", "computer-voice_h5mqoljvmpq9"),
 ])
 def test_the_new_cast_members_have_their_own_assignments(tmp_path: Path, person: str, voice: str) -> None:
     """A person with a chosen voice must not get that of another person, nor keep the one from before the choice."""
