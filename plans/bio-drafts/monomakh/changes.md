@@ -257,3 +257,44 @@ Five paragraphs are gone, so the numbers moved: 47–56 are one lower, 58–73 t
 | Джерела, перелік статей; «До місць», Берестове | Вортман, «Берестове»; Жарких, «Спаса на Берестові церква». | Івакін, «Берестове» (т. 1, с. 235–236). |
 
 Статтю в друкованому томі підписав Івакін. У дев’ятому томі про церкву є лише відсилання до статті «Берестове», тому окремий запис знято. Вортмана й Жарких називала електронна редакція, якої тепер не вдається відкрити.
+
+## Corrections and checks of 30 December 2026
+
+The four wording changes from `5e2e29a8f638` to `3d1c37cefdeb` are marked `corrected` below.
+B1 covers `56dc7d4a` → `855af6a6`, `d787050c` → `71b36eaa` and `656b74b6` → `bfe8bd37`.
+F1 covers `a764f12c` → `eebd55b1`. The attribution in source check 9.2 stands.
+
+| Point | Decision | Before | After | Evidence |
+| --- | --- | --- | --- | --- |
+| B1 | corrected | у Василя Татіщева · про характеристики князів у Татіщева · подає опис із Татіщева | у Василя Татищева · про характеристики князів у Татищева · подає опис із Татищева | Правопис 2019, § 144, п. 7, підп. 3, г «у суфіксах -ик-, -ич-, -иц-, -ищ-» […] «Ради́щев, Тати́щев». [УМІФ, «Словники України»](https://lcorp.ulif.org.ua/dictua), № 231837 «Тати́щев», родовий «Тати́щева». ВЕСУМ підтверджує «Татищева». У цитатах залишено написання джерел. |
+| F1 | corrected | який позичив у землевласника | який узяв у землевласника позичку | [УМІФ, «Словники України»](https://lcorp.ulif.org.ua/dictua), № 75695 «за́куп», «(селянин)». [Великий тлумачний словник сучасної української мови, «закуп»](https://slovnyk.me/dict/vts/закуп) «бідний селянин, який одержав позичку від землевласника і став залежним від нього». |
+| B2 · b399733b | declined | Котляр, «Мстислав Великий» | Котляр, «Мстислав Великий» | [Енциклопедія історії України, т. 7, 2010, с. 97–98](https://upload.wikimedia.org/wikipedia/commons/3/39/%D0%95%D0%BD%D1%86%D0%B8%D0%BA%D0%BB%D0%BE%D0%BF%D0%B5%D0%B4%D1%96%D1%8F_%D1%96%D1%81%D1%82%D0%BE%D1%80%D1%96%D1%97_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B8._%D0%A2._7_%28%D0%9C%D0%BB%E2%80%93%D0%9E%29._2010.pdf#page=97). Початок у правій колонці с. 97 «МСТИСЛАВ ВЕЛИКИЙ». На с. 98 у середній колонці після переліку літератури стоїть підпис «М.Ф. Котляр.» Далі починається стаття «МСТИСЛАВ ВОЛОДИМИРОВИЧ». |
+
+The fifth teacher reading (`hist20-teach5-monomakh2`) ended at 12:17:52 UTC with no required changes.
+The comparison (`hist20-rc5-monomakh7`, check 13) ended at 12:18:15 UTC. Seven statements matched their
+sources. Three headings made no claim. The six other identifiers that changed reflect the context
+of the four corrections.
+
+### Teacher readings on the intermediate plan
+
+The [teacher record](../../teacher-reads/bio/monomakh.json) pairs the first reading with the fifth.
+Readings 2–4 used a different fact-check digest. Their complete answers follow in order, as recorded
+in `5e2e29a8f638`. The previous source check ended at 10:32:10 UTC and the fourth reading at 11:06:46 UTC.
+
+#### Reading 2 · `hist20-teach2-monomakh2`
+
+```json
+{"fingerprint": "sha256-v2-b64:pxeDP5aRenwSVs_4_AbS95s9Mbi1QbMQ-OqBhBBesSM", "plan_sha256": "cbe624449434144f13718141dd7f7dc4a2aa00b659921b3ff62e7ac2e300071b", "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d", "must": [], "could": [{"place": "chapters 8 69", "note": "У реченні «Якщо слово «устави» спершу означало «постановив»…» слово «устави» з’являється в основному тексті вперше (а в примітці 67 за Юшковим цитовано форму «оуставилъ»), тож читач може на мить сприйняти «устави» як сучасну множину від «устав». Варто коротко прив’язати його до давнього тексту закону (наприклад, «давнє дієслово «устави» в тексті закону»)."}], "about_plan": ["Усі 17 виправлень і 5 доданих чи повернених карток (рілля́, при́ступ, узві́з, уста́в, дружи́на) перевірено за УМІФ, ВЕСУМ, СУМ-20 і Правописом 2019: форми, наголоси, тлумачення, розділові знаки та узгодження імені Константина IX Мономаха без помилок.", "Підстави для всіх 4 відхилених зауважень (стаття Котляра в ЕІУ, т. 3, с. 103–104, та атрибуція Канадського інституту українських студій) і для відмови від окремої картки до «Юр’євої божниці» (поруч уже є пояснення «Рештки давньої церкви») слушні."]}
+```
+
+#### Reading 3 · `hist20-teach3-monomakh2`
+
+```json
+{"fingerprint": "sha256-v2-b64:3-pf-kbg4_pVLBRCZQA79tWWcZHS4t6ylh7DA-p0GOs", "plan_sha256": "cbe624449434144f13718141dd7f7dc4a2aa00b659921b3ff62e7ac2e300071b", "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d", "must": []}
+```
+
+#### Reading 4 · `hist20-teach4-monomakh2`
+
+```json
+{"fingerprint": "sha256-v2-b64:PH_2BdL1ODop3DV9oqtft91SfYpw1s7VFOWTr__wahc", "plan_sha256": "cbe624449434144f13718141dd7f7dc4a2aa00b659921b3ff62e7ac2e300071b", "tutor_sha256": "3ac62124334774cba03c82485bb97c6c28fc1168f94d77468aa01dfa45d7b15d", "must": []}
+```
